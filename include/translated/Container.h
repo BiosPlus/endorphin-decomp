@@ -89,9 +89,11 @@ struct Container_Fields {
     // +0x60  void*                    bufC_cap  (evidence: 0x0041B140) // CONFLICT: multiple definitions at +0x60
     // +0x60  void*                    head  (evidence: 0x006A8760) // CONFLICT: multiple definitions at +0x60
     // +0x60  void**                   treeB_head  (evidence: 0x00493770) // CONFLICT: multiple definitions at +0x60
+    // +0x64  void*                    listHead  (evidence: 0x006620A0) // CONFLICT: multiple definitions at +0x64
     // +0x64  void*                    tail  (evidence: 0x006A8760) // CONFLICT: multiple definitions at +0x64
     // +0x64  uint32_t                 treeB_size  (evidence: 0x00493770) // CONFLICT: multiple definitions at +0x64
-    // +0x68  void*                    current  (evidence: 0x006A8760)
+    // +0x68  void*                    current  (evidence: 0x006A8760) // CONFLICT: multiple definitions at +0x68
+    // +0x68  uint32_t                 listSize  (evidence: 0x006620A0) // CONFLICT: multiple definitions at +0x68
     // +0x74  uint8_t[0x14]            itemsArray  (evidence: 0x006A8760)
     // +0x78  void**                   itemsData  (evidence: 0x006A8760)
     // +0x7C  int32_t                  itemsCount  (evidence: 0x006A8760)

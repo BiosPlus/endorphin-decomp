@@ -8368,3 +8368,35 @@ void __thiscall fn_00666210(void* self, uint32_t arg) {
     ext_00665CA0(self);
 }
 } // namespace lift_00666210
+
+// [0x006620A0]
+namespace lift_006620A0 {
+extern void __thiscall ext_00661F70(void* self, int32_t targetKey);
+extern void (__cdecl *mem_00925134)();
+
+// @name SeekListIteratorToLastAndNotify
+// @summary Seeks a checked list iterator to the last element's key and dispatches notification if non-empty
+// @field Self +0x04 void* container
+// @field Container +0x64 void* listHead
+// @field Container +0x68 uint32_t listSize
+// @field ListNode +0x04 void* prev
+// @field ListNode +0x08 int32_t key
+void __thiscall fn_006620A0(void* self) {
+    void* container = lift_field<void*>(self, 0x04);
+    if (lift_field<uint32_t>(container, 0x68) == 0) {
+        return;
+    }
+
+    void* head = lift_field<void*>(container, 0x64);
+    void* lastNode = lift_field<void*>(head, 0x04);
+    if (lastNode == head) {
+        mem_00925134();
+    }
+    if (lastNode == lift_field<void*>(container, 0x64)) {
+        mem_00925134();
+    }
+
+    int32_t key = lift_field<int32_t>(lastNode, 0x08);
+    ext_00661F70(self, key);
+}
+} // namespace lift_006620A0
