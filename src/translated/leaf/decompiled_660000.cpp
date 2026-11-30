@@ -10912,3 +10912,85 @@ void* fn_00668FC0(void* self, uint8_t arg1) {
     return self;
 }
 } // namespace lift_00668FC0
+
+// [0x00660770]
+namespace lift_00660770 {
+// @name Unknown::resolveAndQueryComponent_00660770
+// @class Unknown
+// @summary Resolves a component from candidate node fields, optionally validates its ancestor against a range, and queries vfunc +0x70.
+// @field Unknown +0x30 uint32_t field_0x30
+// @field Unknown +0x34 uint32_t field_0x34
+// @field Unknown +0x38 uint32_t field_0x38
+// @field Unknown +0x40 uint8_t field_0x40
+// @field Unknown +0x44 void* field_0x44
+// @field Unknown +0x54 void* field_0x54
+// @field Unknown +0x58 void* field_0x58
+
+struct PairResult_00660770 {
+    uint32_t first;
+    uint32_t second;
+};
+
+extern uint8_t __thiscall ext_006604E0(void* self, uint32_t node);
+extern uint8_t __thiscall ext_004AC060(void* self, uintptr_t* a5);
+extern void __thiscall ext_00672060(void* self);
+
+extern PairResult_00660770* __thiscall fn_00660770(void* self, PairResult_00660770* out) {
+    uintptr_t local_var = 0;
+
+    uint32_t node0 = lift_field<uint32_t>(self, 0x30);
+    if (node0 == 0 || !ext_006604E0(self, node0)) {
+        uint32_t node1 = lift_field<uint32_t>(self, 0x34);
+        if (node1 != 0 && ext_006604E0(self, node1)) {
+            if (lift_field<uint32_t>(self, 0x54) == 0) {
+                lift_field<uint32_t>(self, 0x54) = node1;
+            }
+        } else {
+            uint32_t node2 = lift_field<uint32_t>(self, 0x38);
+            if (node2 != 0) {
+                ext_006604E0(self, node2);
+            }
+        }
+    }
+
+    void* edi = lift_field<void*>(self, 0x54);
+    if (edi != nullptr) {
+        void* vec = lift_field<void*>(self, 0x58);
+        if (vec != nullptr) {
+            uint32_t begin = lift_field<uint32_t>(vec, 0x4);
+            uint32_t end = lift_field<uint32_t>(vec, 0x8);
+            if (begin != 0 && ((static_cast<int32_t>(end - begin)) >> 2) != 0) {
+                while (edi != nullptr) {
+                    auto vtbl = *reinterpret_cast<uintptr_t**>(edi);
+                    auto vfunc_14 = reinterpret_cast<uint8_t(__thiscall*)(void*)>(vtbl[0x14 / 4]);
+                    if (vfunc_14(edi) != 0) {
+                        local_var = reinterpret_cast<uintptr_t>(edi);
+                        if (ext_004AC060(vec, &local_var) == 0) {
+                            ext_00672060(static_cast<uint8_t*>(self) + 0x40);
+                        }
+                        break;
+                    }
+                    auto vfunc_10 = reinterpret_cast<void*(__thiscall*)(void*, uint32_t)>(vtbl[0x10 / 4]);
+                    edi = vfunc_10(edi, 0);
+                }
+            }
+        }
+    }
+
+    uint8_t* sub_obj = static_cast<uint8_t*>(self) + 0x40;
+    void* comp = lift_field<void*>(sub_obj, 0x4);
+    if (comp != nullptr) {
+        auto vtbl = *reinterpret_cast<uintptr_t**>(comp);
+        auto vfunc_70 = reinterpret_cast<uint32_t*(__thiscall*)(void*, uintptr_t*, void*)>(vtbl[0x70 / 4]);
+        uint32_t* res = vfunc_70(comp, &local_var, sub_obj);
+        out->first = *res;
+        out->second = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(comp));
+    } else {
+        local_var = 0;
+        out->first = static_cast<uint32_t>(local_var);
+        out->second = 0;
+    }
+
+    return out;
+}
+} // namespace lift_00660770
