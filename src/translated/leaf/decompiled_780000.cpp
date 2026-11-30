@@ -4864,3 +4864,57 @@ uint8_t fn_0078C440(const void* self, int32_t index, int32_t /*unused*/) {
     return *ptrTable[index];
 }
 } // namespace lift_0078C440
+
+// [0x0078D330]
+namespace lift_0078D330 {
+// @name TwoPointerBuffers::ResetAndPopulate
+// @class TwoPointerBuffers
+// @summary Releases both pointer arrays at +0x00 and +0x18, then allocates and appends count1 and count2 new DynamicArray objects to them respectively.
+// @field TwoPointerBuffers +0x00 int32_t firstArrayCount
+// @field TwoPointerBuffers +0x18 int32_t secondArrayCount
+
+extern void __thiscall ext_0078D6B0(void* self);
+extern void* ext_006A5C62(uint32_t size);
+extern void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+
+void __thiscall fn_0078D330(void* self, int32_t count1, int32_t count2) {
+    uint8_t* base = reinterpret_cast<uint8_t*>(self);
+    ext_0078D6B0(self);
+
+    if (count1 > 0) {
+        for (int32_t i = count1; i != 0; --i) {
+            void* obj = ext_006A5C62(0x18);
+            if (obj != nullptr) {
+                ext_006D2130(obj, 0x10, 0x10);
+                *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0x14) =
+                    reinterpret_cast<uint8_t*>(obj) + 0x10;
+            } else {
+                obj = nullptr;
+            }
+
+            int32_t idx = *reinterpret_cast<int32_t*>(base);
+            void* elem = obj;
+            ext_006D2170(base, idx, &elem);
+        }
+    }
+
+    if (count2 > 0) {
+        uint8_t* second = base + 0x18;
+        for (int32_t i = count2; i != 0; --i) {
+            void* obj = ext_006A5C62(0x18);
+            if (obj != nullptr) {
+                ext_006D2130(obj, 0x10, 0x10);
+                *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0x14) =
+                    reinterpret_cast<uint8_t*>(obj) + 0x10;
+            } else {
+                obj = nullptr;
+            }
+
+            int32_t idx = *reinterpret_cast<int32_t*>(second);
+            void* elem = obj;
+            ext_006D2170(second, idx, &elem);
+        }
+    }
+}
+} // namespace lift_0078D330
