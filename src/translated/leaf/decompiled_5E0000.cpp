@@ -2587,3 +2587,28 @@ void fn_005E0380(void* self, void* target) {
     }
 }
 } // namespace lift_005E0380
+
+// [0x005E0670] sub_005E0670 (189 bytes)
+namespace lift_005E0670 {
+// @name lookupStaticEntryByCode
+// @summary Maps a small/flag code (0-7, 0x100, 0x200, 0x400, 0x700-0x707) to a static table entry address; default entry otherwise.
+unsigned int __stdcall fn_005E0670(unsigned int code) {
+    switch (code) {
+        case 0x000: return 0xB465D0;
+        case 0x001: return 0xB465EC;
+        case 0x002: return 0xB46608;
+        case 0x004: return 0xB46624;
+        case 0x006: return 0xB46694;
+        case 0x007: return 0xB466B0;
+        case 0x100: return 0xB46640;
+        case 0x200: return 0xB4665C;
+        case 0x400: return 0xB46678;
+        case 0x700: return 0xB466CC;
+        case 0x701: return 0xB466E8;
+        case 0x702: return 0xB46704;
+        case 0x704: return 0xB46720;
+        case 0x707: return 0xB46758;
+        default:    return 0xB4673C;
+    }
+}
+} // namespace lift_005E0670
