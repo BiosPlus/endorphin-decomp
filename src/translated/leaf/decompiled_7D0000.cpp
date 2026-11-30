@@ -2307,3 +2307,64 @@ extern void* __thiscall fn_007DDF30(void* this_ptr, int32_t arg0, uint32_t /*arg
     return this_ptr;
 }
 } // namespace lift_007DDF30
+
+// [0x007D70A0]
+namespace lift_007D70A0 {
+// @name clearVelocitiesAndForces
+// @summary Zeros out velocity/force/torque vector fields on items in two indexed ranges.
+// @field Container +0x00 uint8_t** field_0x00
+// @field Container +0x04 int32_t* field_0x04
+// @field Container +0x08 int32_t* field_0x08
+// @field Container +0x14 uint8_t** field_0x14
+// @field Container +0x18 int32_t* field_0x18
+// @field Container +0x1c int32_t* field_0x1c
+void __cdecl sub_007D70A0(void* self, int32_t index) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    int32_t* start_arr1 = lift_field<int32_t*>(base, 0x18);
+    int32_t* count_arr1 = lift_field<int32_t*>(base, 0x1c);
+    int32_t i = start_arr1[index];
+    if (i < i + count_arr1[index]) {
+        uint8_t** items1 = lift_field<uint8_t**>(base, 0x14);
+        do {
+            uint8_t* item = items1[i];
+            lift_field<float>(item, 0x30) = 0.0f;
+            lift_field<float>(item, 0x34) = 0.0f;
+            lift_field<float>(item, 0x38) = 0.0f;
+            lift_field<float>(item, 0x40) = 0.0f;
+            lift_field<float>(item, 0x44) = 0.0f;
+            lift_field<float>(item, 0x48) = 0.0f;
+            lift_field<float>(item, 0xe0) = 0.0f;
+            lift_field<float>(item, 0xe4) = 0.0f;
+            lift_field<float>(item, 0xe8) = 0.0f;
+            lift_field<float>(item, 0xf0) = 0.0f;
+            lift_field<float>(item, 0xf4) = 0.0f;
+            lift_field<float>(item, 0xf8) = 0.0f;
+            lift_field<float>(item, 0xb0) = 0.0f;
+            lift_field<float>(item, 0xb4) = 0.0f;
+            lift_field<float>(item, 0xb8) = 0.0f;
+            lift_field<float>(item, 0xc0) = 0.0f;
+            lift_field<float>(item, 0xc4) = 0.0f;
+            lift_field<float>(item, 0xc8) = 0.0f;
+            i++;
+        } while (i < start_arr1[index] + count_arr1[index]);
+    }
+
+    int32_t* start_arr2 = lift_field<int32_t*>(base, 0x04);
+    int32_t* count_arr2 = lift_field<int32_t*>(base, 0x08);
+    int32_t j = start_arr2[index];
+    if (j < j + count_arr2[index]) {
+        uint8_t** items2 = lift_field<uint8_t**>(base, 0x00);
+        do {
+            uint8_t* item = items2[j];
+            for (int32_t k = 0; k < 3; k++) {
+                lift_field<float>(item, 0x00 + k * 4) = 0.0f;
+                lift_field<float>(item, 0x10 + k * 4) = 0.0f;
+                lift_field<float>(item, 0x20 + k * 4) = 0.0f;
+                lift_field<float>(item, 0x30 + k * 4) = 0.0f;
+            }
+            j++;
+        } while (j < start_arr2[index] + count_arr2[index]);
+    }
+}
+} // namespace lift_007D70A0
