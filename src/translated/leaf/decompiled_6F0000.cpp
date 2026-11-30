@@ -5824,3 +5824,35 @@ bool __thiscall fn_006FA870(void* self, void* parent) {
     return true;
 }
 } // namespace lift_006FA870
+
+// [0x006FA5A0]
+namespace lift_006FA5A0 {
+extern void* __thiscall ext_006FA4A0(void* self, uint32_t arg);
+extern void __thiscall ext_006FA950(void* self, uint32_t value, uint32_t flagBit);
+
+// @name findOrCreateAcceptingEntry
+// @summary Finds an accepting entry for arg, or creates and configures a new one via vfuncs +0x2C/+0x50 and ext_006FA950.
+// @field Entry +0x34 uint32_t flags
+void* __thiscall fn_006FA5A0(void* self, uint32_t arg) {
+    void* found = ext_006FA4A0(self, arg);
+    if (found != nullptr) {
+        return found;
+    }
+
+    auto** vtable = *reinterpret_cast<void***>(self);
+    using CreateFn = void* (__thiscall*)(void*, uint32_t);
+    using RegisterFn = void (__thiscall*)(void*, void*);
+
+    void* entry = reinterpret_cast<CreateFn>(vtable[0x2C / sizeof(void*)])(self, arg);
+    vtable = *reinterpret_cast<void***>(self);
+    reinterpret_cast<RegisterFn>(vtable[0x50 / sizeof(void*)])(self, entry);
+
+    ext_006FA950(entry, arg, 0x8);
+
+    uint32_t flags = lift_field<uint32_t>(entry, 0x34);
+    flags |= 0x10u;
+    lift_field<uint32_t>(entry, 0x34) = flags;
+
+    return entry;
+}
+} // namespace lift_006FA5A0

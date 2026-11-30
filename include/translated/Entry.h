@@ -33,6 +33,7 @@ struct Entry_Fields {
     // +0x20  uint32_t                 field_0x20  (evidence: 0x007C8490, 0x007C8850, 0x007CAF70) // CONFLICT: multiple definitions at +0x20
     // +0x20  void*                    field_0x20  (evidence: 0x0049ECB0) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint8_t                  sub_array  (evidence: 0x0061E780) // CONFLICT: multiple definitions at +0x20
+    // +0x34  uint32_t                 flags  (evidence: 0x006FA5A0)
     // +0x154 void*                    field_0x154  (evidence: 0x0051DF60)
     // +0x164 uint32_t                 field_0x164  (evidence: 0x00469E30)
     // +0x168 uint32_t                 field_0x168  (evidence: 0x00469E30)
