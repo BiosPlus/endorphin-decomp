@@ -6532,3 +6532,35 @@ void __thiscall fn_00486680(void* self) {
     ext_00486040(self, base + 0x60, base + 0x80, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0xa0)));
 }
 } // namespace lift_00486680
+
+// [0x00489A10]
+namespace lift_00489A10 {
+struct StdStringVal {
+    uint8_t data[0x1C];
+};
+
+extern void* mem_00924FE0; // basic_string::basic_string(const basic_string&) __thiscall
+extern void __cdecl sub_00489130(void* first, int32_t hole, int32_t bottom, StdStringVal val);
+
+// @name std::_Make_heap<std::string*>
+// @summary Builds a max-heap over a range of std::string elements [first, last).
+void __cdecl sub_00489A10(void* first, void* last) {
+    int32_t count = static_cast<int32_t>(
+        (reinterpret_cast<intptr_t>(last) - reinterpret_cast<intptr_t>(first)) / 0x1C);
+    int32_t hole = count / 2;
+    if (hole <= 0) {
+        return;
+    }
+
+    auto copy_ctor = reinterpret_cast<void*(__thiscall*)(void*, const void*)>(mem_00924FE0);
+    uint8_t* ptr = reinterpret_cast<uint8_t*>(first) + hole * 0x1C;
+
+    while (hole > 0) {
+        ptr -= 0x1C;
+        --hole;
+        StdStringVal val;
+        copy_ctor(&val, ptr);
+        sub_00489130(first, hole, count, val);
+    }
+}
+} // namespace lift_00489A10
