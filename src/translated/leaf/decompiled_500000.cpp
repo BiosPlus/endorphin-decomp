@@ -8321,3 +8321,67 @@ void* fn_0050F7B0(void* self, void* a1, void* a2) {
     return self;
 }
 } // namespace lift_0050F7B0
+
+// [0x0050E3F0] sub_0050E3F0 (198 bytes)
+namespace lift_0050E3F0 {
+// Known callee 0x00661980: setVtable_0093BFB4 (Stores the vtable address 0x0093BFB4 into the first dword of the object pointed to by ECX (this).)
+extern void ext_00661980(void* self);
+
+// Imports and rdata constants referenced by the original asm.
+extern int mem_00924FE8;   // MSVCP80 std::string default-ctor IAT slot
+extern int mem_00924FD4;   // MSVCP80 std::string operator=(const char*) IAT slot
+extern int mem_009324A4;   // .rdata float 0.5
+extern int mem_0093F8EC;   // .rdata float 0.1
+
+// @name Unknown::ctor_0050E3F0
+// @class Unknown
+// @summary Constructor: runs base init, sets vtable 0x009508C4, default-constructs three std::string members at +0x20/+0x3C/+0x58, and seeds numeric defaults and two string literals.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x04 int32_t field_0x04
+// @field Unknown +0x08 int32_t field_0x08
+// @field Unknown +0x0C float field_0x0C
+// @field Unknown +0x10 float field_0x10
+// @field Unknown +0x14 float field_0x14
+// @field Unknown +0x18 int32_t field_0x18
+// @field Unknown +0x1C float field_0x1C
+// @field Unknown +0x20 std::string field_0x20
+// @field Unknown +0x3C std::string field_0x3C
+// @field Unknown +0x58 std::string field_0x58
+// @field Unknown +0x74 int32_t field_0x74
+void fn_0050E3F0(void* self) {
+    // __thiscall function pointer types for the MSVCP80 std::string slots.
+    using StringCtorFn   = void (__thiscall*)(void* self);
+    using StringAssignFn = void* (__thiscall*)(void* self, const char* s);
+
+    auto string_ctor   = *reinterpret_cast<StringCtorFn*>(&mem_00924FE8);
+    auto string_assign = *reinterpret_cast<StringAssignFn*>(&mem_00924FD4);
+
+    const float half_const = *reinterpret_cast<const float*>(&mem_009324A4);
+    const float tenth_const = *reinterpret_cast<const float*>(&mem_0093F8EC);
+
+    ext_00661980(self);
+
+    lift_field<uint32_t>(self, 0x00) = 0x009508C4u;  // vtable
+
+    void* str20 = static_cast<uint8_t*>(self) + 0x20;
+    void* str3C = static_cast<uint8_t*>(self) + 0x3C;
+    void* str58 = static_cast<uint8_t*>(self) + 0x58;
+
+    string_ctor(str20);
+    string_ctor(str3C);
+    string_ctor(str58);
+
+    lift_field<float>(self, 0x0C) = half_const;
+    lift_field<float>(self, 0x10) = 1.0f;
+    lift_field<float>(self, 0x14) = 0.0f;
+    lift_field<uint32_t>(self, 0x74) = 0u;
+    lift_field<int32_t>(self, 0x04) = 100;
+    lift_field<float>(self, 0x1C) = tenth_const;
+    lift_field<int32_t>(self, 0x18) = 10;
+
+    string_assign(str20, reinterpret_cast<const char*>(0x009508AC));
+    string_assign(str58, reinterpret_cast<const char*>(0x0094F0C0));
+
+    lift_field<int32_t>(self, 0x08) = 2;
+}
+} // namespace lift_0050E3F0
