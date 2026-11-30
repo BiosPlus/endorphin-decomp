@@ -5649,3 +5649,51 @@ void* __thiscall fn_004BEC60(void* self, uint32_t /*unused*/) {
     return self;
 }
 } // namespace lift_004BEC60
+
+// [0x004BB230] sub_004BB230 (207 bytes)
+namespace lift_004BB230 {
+// Known callee 0x00500340: lowerBoundByVirtualKey (binary lower_bound over an array of object pointers).
+extern void** ext_00500340(void** first, void** last, const void* value);
+// IAT slot for the MSVCP80 string comparison import (cdecl, returns bool).
+extern void* mem_00924EF4;
+// IAT slot for _invalid_parameter_noinfo (MSVCR80); only guards asm, so it is referenced without a call.
+extern void* mem_00925134;
+
+// @name ObjectRange::findByVirtualKey
+// @class Unknown
+// @summary Lower-bounds the object-pointer range [+0x4, +0x8) for value; returns {self, element} when element's virtual key matches, else {self, end}.
+// @field Unknown +0x04 void** begin
+// @field Unknown +0x08 void** end
+struct FindResult {
+    void* owner;
+    void** element;
+};
+
+void fn_004BB230(void* self, FindResult* out, const void* value) {
+    (void)&mem_00925134;
+
+    void** begin = lift_field<void**>(self, 0x4);
+    void** end = lift_field<void**>(self, 0x8);
+
+    void** it = ext_00500340(begin, end, value);
+
+    if (it != end) {
+        void* obj = *it;
+        void** vtbl = *reinterpret_cast<void***>(obj);
+        // Virtual slot 9 (offset 0x24) yields the key, passed as `this` (thiscall).
+        auto keyOf = reinterpret_cast<const void* (__thiscall*)(void*)>(vtbl[9]);
+        const void* key = keyOf(obj);
+
+        // Import slot called with (key, value); a false result means the key matches.
+        auto cmp = *reinterpret_cast<bool (__cdecl**)(const void*, const void*)>(&mem_00924EF4);
+        if (!cmp(key, value)) {
+            out->owner = self;
+            out->element = it;
+            return;
+        }
+    }
+
+    out->owner = self;
+    out->element = end;
+}
+} // namespace lift_004BB230
