@@ -6336,3 +6336,83 @@ void __thiscall fn_00469CC0(void* self) {
     }
 }
 } // namespace lift_00469CC0
+
+// [0x004609F0]
+namespace lift_004609F0 {
+void __thiscall ext_006A5FC2(void* self, uint32_t arg1, uint32_t arg2);
+void __thiscall ext_006A5C6E(void* self);
+void __thiscall ext_004153E0(void* self);
+void* __cdecl ext_006A5C62(uint32_t size);
+void* __thiscall ext_00458C00(void* self, uint32_t arg1);
+void* __cdecl ext_00665870(void);
+void __thiscall ext_006667C0(void* self, void* arg);
+
+// @name Unknown::ctor_004609F0
+// @class Unknown
+// @summary Constructor calling base MFC constructor, setting vtables, initializing embedded subobjects, allocating a 0x58-byte helper at +0x124, and registering with global manager.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x74 uint32_t subobj_0x74_vtable
+// @field Unknown +0x78 uint32_t subobj_0x78_vtable
+// @field Unknown +0x7C uint32_t subobj_0x7C_vtable
+// @field Unknown +0xD0 uint32_t subobj_0xD0_vtable
+// @field Unknown +0x124 void* helper_0x124
+// @field Unknown +0x128 uint32_t subobj_0x128
+// @field Unknown +0x17C uint32_t subobj_0x17C_vtable
+// @field Unknown +0x1D0 uint32_t subobj_0x1D0_vtable
+// @field Unknown +0x224 uint32_t subobj_0x224_vtable
+// @field Unknown +0x278 uint32_t field_0x278
+// @field Unknown +0x27C uint32_t field_0x27C
+// @field Unknown +0x280 uint8_t field_0x280
+void* __thiscall fn_004609F0(void* self, uint32_t arg1) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    ext_006A5FC2(self, 0x173u, arg1);
+
+    void* sub_74 = base + 0x74;
+    void* sub_78 = base + 0x78;
+    *reinterpret_cast<uint32_t*>(sub_74) = 0x00938454u;
+    *reinterpret_cast<uint32_t*>(sub_78) = 0x0092A224u;
+    *reinterpret_cast<uint32_t*>(base + 0x00) = 0x009384ACu;
+    *reinterpret_cast<uint32_t*>(sub_74) = 0x009384A4u;
+    *reinterpret_cast<uint32_t*>(sub_78) = 0x00938494u;
+
+    auto init_subobj = [&](size_t offset, uint32_t vtable) {
+        void* sub = base + offset;
+        ext_006A5C6E(sub);
+        *reinterpret_cast<uint32_t*>(sub) = vtable;
+    };
+
+    init_subobj(0x7C, 0x0092F3BCu);
+    init_subobj(0xD0, 0x0092F3BCu);
+
+    *reinterpret_cast<uint32_t*>(base + 0x124) = 0;
+
+    ext_004153E0(base + 0x128);
+
+    init_subobj(0x17C, 0x009287E4u);
+    init_subobj(0x1D0, 0x00929B6Cu);
+    init_subobj(0x224, 0x00929B6Cu);
+
+    *reinterpret_cast<uint8_t*>(base + 0x280) = 1;
+
+    void* alloc = ext_006A5C62(0x58u);
+    void* helper = alloc ? ext_00458C00(alloc, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sub_78))) : nullptr;
+    void* old_helper = *reinterpret_cast<void**>(base + 0x124);
+    if (helper != old_helper && old_helper != nullptr) {
+        using DeletingDtor = void(__thiscall*)(void*, uint32_t);
+        auto* vtable = *reinterpret_cast<uintptr_t**>(old_helper);
+        reinterpret_cast<DeletingDtor>(vtable[1])(old_helper, 1);
+    }
+    *reinterpret_cast<void**>(base + 0x124) = helper;
+
+    void* mgr = ext_00665870();
+    ext_006667C0(mgr, sub_74);
+
+    void* mgr2 = ext_00665870();
+    uint32_t val = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(mgr2) + 0x8);
+    *reinterpret_cast<uint32_t*>(base + 0x278) = val;
+    *reinterpret_cast<uint32_t*>(base + 0x27C) = val;
+
+    return self;
+}
+} // namespace lift_004609F0
