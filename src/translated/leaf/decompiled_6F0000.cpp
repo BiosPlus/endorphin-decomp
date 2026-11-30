@@ -4727,3 +4727,64 @@ void* fn_006FCDC0(void* self, const void* src) {
     return self;
 }
 } // namespace lift_006FCDC0
+
+// [0x006FE1C0] sub_006FE1C0 (223 bytes)
+namespace lift_006FE1C0 {
+// Known callee 0x006BC380: sub_006BC380 (Getter returning int32_t field at offset +0x8.)
+// Used by the caller as a pointer (result is tested and dereferenced), so typed void*.
+extern void* ext_006BC380(void* self);
+// sub_006D91C0 (4B): no register args; returns the loop count.
+extern int32_t ext_006D91C0();
+// Known callee 0x006E8F70: Unknown::releaseByKey_006E8F70 (Finds the entry whose leading DWORD key equals value in the DynArray at +0x1c; if found, decrements its refcount at entry+0x4 and, when it reaches zero, removes it from the array and frees it via ext_006A5C5C. Returns true only when the entry was removed; otherwise calls ext_006E7440 (this+0x94) with index 5 (not found) or 4 (refcount still nonzero) and returns false.)
+extern bool ext_006E8F70(void* self, uint32_t value);
+// Known callee 0x006E9150: Unknown::releaseItemByKey_006E9150 (Decrements refcount of an item matching key in DynArray at +0x34, removing and freeing it if refcount reaches zero.)
+extern uint8_t ext_006E9150(void* self, uint32_t key);
+// sub_006FDF70 (32B): ecx = self, one stack arg (index); returns an entry pointer.
+extern void* ext_006FDF70(void* self, int32_t index);
+// Known callee 0x00715550: sub_00715550 (Getter returning int32_t field at offset +0xC.)
+// Used by the caller as a pointer (result is tested and dereferenced), so typed void*.
+extern void* ext_00715550(void* self);
+
+// @name Unknown::releaseAllNestedByKeys_006FE1C0
+// @class Unknown
+// @summary For each index in [0, ext_006D91C0()), takes two entries from ext_006FDF70 (one via ext_006BC380, one via ext_00715550) and releases every key in their nested DynArrays against the container at self+0x0C; then clears self+0x0C.
+// @field Unknown +0x0C void* container
+void fn_006FE1C0(void* self) {
+    if (lift_field<void*>(self, 0x0C) == nullptr) {
+        return;
+    }
+
+    // Nested-array element count: only kinds 0 and 2 expose a count at +0x08.
+    auto countOf = [](void* obj) -> int32_t {
+        const int32_t kind = lift_field<int32_t>(obj, 0x04);
+        if (kind == 0 || kind == 2) {
+            return lift_field<int32_t>(obj, 0x08);
+        }
+        return 0;
+    };
+
+    const int32_t count = ext_006D91C0();
+    for (int32_t i = 0; i < count; ++i) {
+        void* entryA = ext_006BC380(ext_006FDF70(self, i));
+        void* entryB = ext_00715550(ext_006FDF70(self, i));
+
+        if (entryA != nullptr) {
+            const int32_t n = countOf(entryA);
+            for (int32_t j = 0; j < n; ++j) {
+                const uint32_t key = lift_field<uint32_t*>(entryA, 0x18)[j];
+                ext_006E8F70(lift_field<void*>(self, 0x0C), key);
+            }
+        }
+
+        if (entryB != nullptr) {
+            const int32_t n = countOf(entryB);
+            for (int32_t j = 0; j < n; ++j) {
+                const uint32_t key = lift_field<uint32_t*>(entryB, 0x18)[j];
+                ext_006E9150(lift_field<void*>(self, 0x0C), key);
+            }
+        }
+    }
+
+    lift_field<void*>(self, 0x0C) = nullptr;
+}
+} // namespace lift_006FE1C0
