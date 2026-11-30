@@ -5811,3 +5811,31 @@ void fn_007898A0(void* self) {
     ext_00789590(self);
 }
 } // namespace lift_007898A0
+
+// [0x0078C080]
+namespace lift_0078C080 {
+// @name StreamWrapper::writeEntryBytes
+// @class StreamWrapper
+// @summary Switches active 16-byte entry if needed, loads partial entry when not overwriting all 16 bytes, and copies bytes into buffer at +0x2C.
+// @field StreamWrapper +0x20 int32_t currentEntryIndex
+// @field StreamWrapper +0x2C uint8_t[16] entryBuffer
+
+
+extern void __thiscall ext_0078C0E0(void* self, int32_t arg0);
+extern void __thiscall ext_0078C150(void* self, int32_t arg0);
+
+extern void __thiscall sub_0078C080(void* self, int32_t entryIndex, int32_t offset, int32_t size, const void* src) {
+    int32_t currentIndex = lift_field<int32_t>(self, 0x20);
+    if (entryIndex != currentIndex) {
+        if (currentIndex != -1) {
+            ext_0078C0E0(self, currentIndex);
+        }
+        if (offset != 0 || size < 16) {
+            ext_0078C150(self, entryIndex);
+        }
+        lift_field<int32_t>(self, 0x20) = entryIndex;
+    }
+
+    std::memcpy(static_cast<uint8_t*>(self) + 0x2C + offset, src, static_cast<uint32_t>(size));
+}
+} // namespace lift_0078C080
