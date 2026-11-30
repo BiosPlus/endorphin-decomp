@@ -70,3 +70,76 @@ uint32_t fn_00544040(void* self) {
     return reinterpret_cast<TailFn>(vtbl[0x68 / sizeof(void*)])(self);
 }
 } // namespace lift_00544040
+
+// [0x00544490] ForceApplicationTool::vfunc_31 (172 bytes)
+namespace lift_00544490 {
+// Known callee 0x00480430: initIdentity3x3IntoPadded (Builds a local 3x3 float identity matrix on the stack, runs sub_0067DAD0 and sub_0067B7F0 over it (once on the whole block and once per row), then copies it into the padded matrix at this via copyPacked3x3ToPaddedMatrix.)
+extern void ext_00480430(void* self);
+// Known callee 0x005434C0: sub_005434C0 (Returns 1 if this->field_0x88 is null; otherwise tail-dispatches vtable slot 8 (+0x20) on the object at field_0x88 and returns its result.)
+extern uint8_t ext_005434C0(void* self);
+// Win32/OpenGL IAT slots (OPENGL32!glPushMatrix, glMultMatrixf, glPopMatrix).
+extern void* mem_00925414;
+extern void* mem_009253C8;
+extern void* mem_00925404;
+
+using GlNoArgFn = void (*)();
+using GlMultMatrixfFn = void (*)(const float* m);
+using VMethodSlot4 = void (*)(void* self, uint32_t a1, uint32_t a2);
+using VMethodSlot6 = float (*)(void* self, float* v);
+using VMethodSlot31 = void (*)(void* self, uint32_t a1, uint32_t a2);
+
+static inline void** vtable_of(void* obj) {
+    return *static_cast<void***>(obj);
+}
+
+// @name ForceApplicationTool::vfunc_31
+// @class ForceApplicationTool
+// @summary Unless ext_005434C0 reports the field_0x88 path as taken, pushes GL matrix, multiplies in the identity-derived transform, stores a float result into +0xB8, calls two virtual methods with the two stack args, pops the GL matrix, then makes a final virtual call on field_0xA8.
+// @field ForceApplicationTool +0x04 uint8_t field_0x04[0]
+// @field ForceApplicationTool +0x34 float field_0x34
+// @field ForceApplicationTool +0x38 float field_0x38
+// @field ForceApplicationTool +0x3C float field_0x3C
+// @field ForceApplicationTool +0x40 float field_0x40
+// @field ForceApplicationTool +0x84 void* field_0x84
+// @field ForceApplicationTool +0xA8 void* field_0xA8
+// @field ForceApplicationTool +0xB0 void* field_0xB0
+// @field ForceApplicationTool +0xB8 float field_0xB8
+void fn_00544490(void* self, uint32_t arg1, uint32_t arg2) {
+    if (ext_005434C0(self)) {
+        return;
+    }
+
+    (*reinterpret_cast<GlNoArgFn*>(&mem_00925414))();  // glPushMatrix
+
+    void* sub4 = static_cast<char*>(self) + 0x04;
+    ext_00480430(sub4);
+    (*reinterpret_cast<GlMultMatrixfFn*>(&mem_009253C8))(static_cast<const float*>(sub4));  // glMultMatrixf
+
+    float v[4];
+    v[0] = lift_field<float>(self, 0x34);
+    v[1] = lift_field<float>(self, 0x38);
+    v[2] = lift_field<float>(self, 0x3C);
+    v[3] = lift_field<float>(self, 0x40);
+
+    // Table lookup: obj->[0xFC] selects an element at obj + 8 + 4*(idx*15) (idx*15 == (idx<<4) - idx).
+    void* obj84 = lift_field<void*>(self, 0x84);
+    uint32_t idx = lift_field<uint32_t>(obj84, 0xFC);
+    uint32_t scaled = idx * 15u;
+    void* elem = lift_field<void*>(obj84, static_cast<ptrdiff_t>(8u + 4u * scaled));
+    auto method = reinterpret_cast<VMethodSlot6>(vtable_of(elem)[6]);  // [vtbl+0x18]
+    float r = method(elem, v);
+    lift_field<float>(self, 0xB8) = r;
+
+    // Virtual call on the embedded object at +0xB0 (this = self+0xB0, vtable slot +0x10).
+    void* sub_b0 = static_cast<char*>(self) + 0xB0;
+    auto fnB0 = reinterpret_cast<VMethodSlot4>(static_cast<void**>(lift_field<void*>(self, 0xB0))[4]);
+    fnB0(sub_b0, arg1, arg2);
+
+    (*reinterpret_cast<GlNoArgFn*>(&mem_00925404))();  // glPopMatrix
+
+    // Virtual call on the object at +0xA8 (vtable slot +0x7C).
+    void* a8 = lift_field<void*>(self, 0xA8);
+    auto fnA8 = reinterpret_cast<VMethodSlot31>(vtable_of(a8)[31]);
+    fnA8(a8, arg1, arg2);
+}
+} // namespace lift_00544490
