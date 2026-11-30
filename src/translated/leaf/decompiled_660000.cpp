@@ -10272,3 +10272,29 @@ void* __cdecl fn_00663880(void* out, const void* path) {
     return out;
 }
 } // namespace lift_00663880
+
+// [0x00660D10]
+namespace lift_00660D10 {
+extern void* ext_00660A50();
+
+// @name SymbolResolverScope::SymbolResolverScope
+// @class SymbolResolverScope
+// @summary Sets the active SymbolResolver's symbol table pointer to the given non-empty vector (or null) and returns this.
+// @field SymbolResolver +0x08 void* field_0x08
+void* __thiscall fn_00660D10(void* self, void* table) {
+    if (table != nullptr) {
+        uintptr_t begin = lift_field<uintptr_t>(table, 0x4);
+        if (begin == 0) {
+            table = nullptr;
+        } else {
+            uintptr_t end = lift_field<uintptr_t>(table, 0x8);
+            if ((static_cast<intptr_t>(end - begin) >> 2) == 0) {
+                table = nullptr;
+            }
+        }
+    }
+    void* resolver = ext_00660A50();
+    lift_field<void*>(resolver, 0x8) = table;
+    return self;
+}
+} // namespace lift_00660D10
