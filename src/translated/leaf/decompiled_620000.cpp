@@ -9071,3 +9071,115 @@ void* __thiscall fn_006291D0(void* self, uint32_t arg1, uint32_t arg2, uint32_t 
     return self;
 }
 } // namespace lift_006291D0
+
+// [0x006249D0]
+namespace lift_006249D0 {
+// @name sub_006249D0
+// @summary Constructor: initializes vtable, zeroes fields, initializes subobjects and three red-black trees, and registers two entries in the first tree.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x0c uint32_t field_0x0c
+// @field Unknown +0x10 uint32_t field_0x10
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x1c uint32_t field_0x1c
+// @field Unknown +0x20 uint32_t field_0x20
+// @field Unknown +0x24 uint32_t field_0x24
+// @field Unknown +0x28 uint8_t[0x10] field_0x28
+// @field Unknown +0x38 uint8_t[0x10] field_0x38
+// @field Unknown +0x48 uint8_t[0x0c] tree_0x48
+// @field Unknown +0x54 uint8_t[0x0c] tree_0x54
+// @field Unknown +0x60 uint8_t[0x0c] tree_0x60
+
+
+struct MsvcString {
+    uint8_t raw[0x1c];
+};
+
+void ext_005E0060(void* self);
+void* ext_005E0180(void* self);
+void* ext_0059F5C0(void* self);
+void ext_005A0910(void* self, void* a1, void* a2, void* a3, void* a4);
+void ext_005AE480(void* self, void* node);
+void* ext_006A5C62(uint32_t size);
+void* ext_005A2540(void* self, void* out, MsvcString arg_str);
+
+extern uint32_t mem_00B4B180;
+extern uint32_t mem_00B4B17C;
+extern uint32_t mem_00924FE4;
+
+static void init_rbtree(void* tree) {
+    uint8_t* t = static_cast<uint8_t*>(tree);
+    void* head = ext_0059F5C0(tree);
+    uint8_t* h = static_cast<uint8_t*>(head);
+    *reinterpret_cast<void**>(t + 0x04) = head;
+    h[0x2d] = 1;
+    *reinterpret_cast<void**>(h + 0x04) = head;
+    *reinterpret_cast<void**>(h + 0x00) = head;
+    *reinterpret_cast<void**>(h + 0x08) = head;
+    *reinterpret_cast<uint32_t*>(t + 0x08) = 0;
+}
+
+static void* make_entry(uint32_t vtable, void* target_tree) {
+    void* obj = ext_006A5C62(8);
+    if (obj) {
+        uint8_t* p = static_cast<uint8_t*>(obj);
+        *reinterpret_cast<uint32_t*>(p + 0x00) = vtable;
+        *reinterpret_cast<void**>(p + 0x04) = target_tree;
+    }
+    return obj;
+}
+
+void* fn_006249D0(void* self) {
+    uint8_t* s = static_cast<uint8_t*>(self);
+
+    *reinterpret_cast<uint32_t*>(s + 0x00) = 0x00977284u;
+    *reinterpret_cast<uint32_t*>(s + 0x0c) = 0;
+    *reinterpret_cast<uint32_t*>(s + 0x10) = 0;
+    *reinterpret_cast<uint32_t*>(s + 0x14) = 0;
+    *reinterpret_cast<uint32_t*>(s + 0x1c) = 0;
+    *reinterpret_cast<uint32_t*>(s + 0x20) = 0;
+    *reinterpret_cast<uint32_t*>(s + 0x24) = 0;
+
+    ext_005E0060(s + 0x28);
+    ext_005E0180(s + 0x38);
+
+    void* tree1 = s + 0x48;
+    void* tree2 = s + 0x54;
+    void* tree3 = s + 0x60;
+
+    init_rbtree(tree1);
+    init_rbtree(tree2);
+    init_rbtree(tree3);
+
+    *reinterpret_cast<uint32_t*>(s + 0x04) = 0;
+
+    void* head = *reinterpret_cast<void**>(static_cast<uint8_t*>(tree1) + 0x04);
+    void* first = *reinterpret_cast<void**>(head);
+    ext_005A0910(tree1, tree1, first, tree1, head);
+
+    head = *reinterpret_cast<void**>(static_cast<uint8_t*>(tree1) + 0x04);
+    void* root = *reinterpret_cast<void**>(static_cast<uint8_t*>(head) + 0x04);
+    ext_005AE480(tree1, root);
+
+    head = *reinterpret_cast<void**>(static_cast<uint8_t*>(tree1) + 0x04);
+    uint8_t* h = static_cast<uint8_t*>(head);
+    *reinterpret_cast<void**>(h + 0x04) = head;
+    *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(tree1) + 0x08) = 0;
+    *reinterpret_cast<void**>(h + 0x00) = head;
+    *reinterpret_cast<void**>(h + 0x08) = head;
+
+    (void)mem_00924FE4;
+
+    MsvcString s1{};
+    *reinterpret_cast<uint32_t*>(s1.raw + 0x04) = mem_00B4B180;
+    void* entry1 = make_entry(0x0097721Cu, tree2);
+    ext_005A2540(tree1, entry1, s1);
+
+    MsvcString s2{};
+    *reinterpret_cast<uint32_t*>(s2.raw + 0x04) = mem_00B4B17C;
+    void* entry2 = make_entry(0x00977250u, tree3);
+    ext_005A2540(tree1, entry2, s2);
+
+    return self;
+}
+} // namespace lift_006249D0
