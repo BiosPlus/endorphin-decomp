@@ -9775,3 +9775,45 @@ extern void __thiscall fn_00553640(void* self) {
     reinterpret_cast<VFunc1C>(vtable[0x1C / 4])(obj_414, &full_path);
 }
 } // namespace lift_00553640
+
+// [0x0055DD40] sub_0055DD40 (158 bytes)
+namespace lift_0055DD40 {
+extern int mem_00924FE4; // basic_string::basic_string(const char*)
+extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
+extern int mem_00924FF4; // basic_string::~basic_string()
+extern int mem_00928B5D; // initial string literal
+
+extern void* __thiscall ext_0055DB00(void* self, const void* arg0, void* out);
+
+namespace {
+
+constexpr size_t kStdStringSize = 0x1c;
+
+using FnCtorCStr = void(__thiscall*)(void* self, const char* s);
+using FnAssign = void*(__thiscall*)(void* self, const void* rhs);
+using FnDtor = void(__thiscall*)(void* self);
+using FnGetName = const void*(__thiscall*)(void* self);
+
+} // namespace
+
+// @name resolveObjectNameFromObject
+// @summary Initializes out, then if obj is non-null gets its name via vtable +0x24 and resolves it via ext_0055DB00.
+// @field Object +0x00 void** vftable
+void* __thiscall fn_0055DD40(void* self, void* out, void* obj) {
+    (*reinterpret_cast<FnCtorCStr*>(&mem_00924FE4))(out, reinterpret_cast<const char*>(&mem_00928B5D));
+
+    if (obj != nullptr) {
+        void** vtable = *reinterpret_cast<void***>(obj);
+        auto get_name = reinterpret_cast<FnGetName>(vtable[0x24 / sizeof(void*)]);
+        const void* obj_name = get_name(obj);
+        (*reinterpret_cast<FnAssign*>(&mem_00924FDC))(out, obj_name);
+
+        unsigned char tmp[kStdStringSize];
+        void* resolved = ext_0055DB00(self, out, tmp);
+        (*reinterpret_cast<FnAssign*>(&mem_00924FDC))(out, resolved);
+        (*reinterpret_cast<FnDtor*>(&mem_00924FF4))(tmp);
+    }
+
+    return out;
+}
+} // namespace lift_0055DD40
