@@ -4479,3 +4479,48 @@ extern void fn_007B7F20(void* dst) {
     }
 }
 } // namespace lift_007B7F20
+
+// [0x007B8000]
+namespace lift_007B8000 {
+// @name readStreamStruct16
+// @summary Initializes a 16-byte struct from defaults and reads a 16-bit word and three 32-bit dwords from the stream unless a fatal stream error occurred.
+// @field Unknown +0x00 uint16_t field_0x00
+// @field Unknown +0x04 int32_t field_0x04
+// @field Unknown +0x08 int32_t field_0x08
+// @field Unknown +0x0c int32_t field_0x0c
+
+extern uint16_t ext_007B77D0(void);
+extern int32_t ext_007B7830(void);
+
+extern uint32_t mem_00999758;
+extern uint32_t mem_0099975C;
+extern uint32_t mem_00999760;
+extern uint32_t mem_00999764;
+extern uint8_t mem_00B61218;
+extern uint8_t mem_00B61219;
+
+void fn_007B8000(void* dst) {
+    auto* base = static_cast<uint8_t*>(dst);
+    *reinterpret_cast<uint32_t*>(base + 0x0) = mem_00999758;
+    *reinterpret_cast<uint32_t*>(base + 0x4) = mem_0099975C;
+    *reinterpret_cast<uint32_t*>(base + 0x8) = mem_00999760;
+    *reinterpret_cast<uint32_t*>(base + 0xC) = mem_00999764;
+
+    *reinterpret_cast<uint16_t*>(base + 0x0) = ext_007B77D0();
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+        return;
+    }
+
+    *reinterpret_cast<int32_t*>(base + 0x4) = ext_007B7830();
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+        return;
+    }
+
+    *reinterpret_cast<int32_t*>(base + 0x8) = ext_007B7830();
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+        return;
+    }
+
+    *reinterpret_cast<int32_t*>(base + 0xC) = ext_007B7830();
+}
+} // namespace lift_007B8000
