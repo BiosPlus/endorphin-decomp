@@ -2966,3 +2966,58 @@ void fn_006AE230(void* self, void* iter_container, void* iter_node, void* target
     reinterpret_cast<DtorFn>(mem_009242F4)(&str1);
 }
 } // namespace lift_006AE230
+
+// [0x006A8020] sub_006A8020 (252 bytes)
+namespace lift_006A8020 {
+extern void* __stdcall ext_006A5EDE(uint32_t* out);
+extern uint32_t __stdcall ext_006A63D0(uint32_t arg);
+extern void ext_006A7FF0(void* self, void** out);
+extern void __stdcall ext_006A60EE(void);
+extern void __stdcall ext_006A63CA(uint32_t handle, uint32_t flags);
+
+extern uintptr_t mem_00924204;
+extern uintptr_t mem_0092420C;
+
+typedef uint32_t (__stdcall* PfnInvoke6)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
+
+// @name Unknown::invokeResolvedProcWithLastError_006A8020
+// @class Unknown
+// @summary Resolves a proc via GetOrResolveProcAddress, calls the function pointer at this+0x3c with six stack args, and on 0 saves/restores GetLastError around a cleanup call.
+// @field Unknown +0x3c PfnInvoke6 pfnInvoke6
+uint32_t fn_006A8020(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5) {
+    uint32_t handle = 0;
+    void* resolved = nullptr;
+    uint32_t result = 0;
+
+    void* state = ext_006A5EDE(&handle);
+    uint32_t status = ext_006A63D0(lift_field<uint32_t>(state, 0x9c));
+
+    if (status == 0) {
+        return 0;
+    }
+
+    ext_006A7FF0(self, &resolved);
+
+    PfnInvoke6 fn = lift_field<PfnInvoke6>(self, 0x3c);
+    if (fn == nullptr) {
+        ext_006A60EE();
+    }
+
+    result = fn(a0, a1, a2, a3, a4, a5);
+
+    if (status != 2) {
+        bool failed = (result == 0);
+        uint32_t lastError = 0;
+        if (failed) {
+            lastError = static_cast<uint32_t>(
+                reinterpret_cast<uint32_t(__stdcall*)()>(mem_00924204)());
+        }
+        ext_006A63CA(handle, 0);
+        if (failed) {
+            reinterpret_cast<void(__stdcall*)(uint32_t)>(mem_0092420C)(lastError);
+        }
+    }
+
+    return result;
+}
+} // namespace lift_006A8020
