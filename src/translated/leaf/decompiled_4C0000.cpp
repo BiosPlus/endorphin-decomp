@@ -6807,3 +6807,67 @@ void* __thiscall sub_004C7FA0(void* self, const void* other) {
     return self;
 }
 } // namespace lift_004C7FA0
+
+// [0x004C00F0] sub_004C00F0 (397 bytes)
+namespace lift_004C00F0 {
+// @name CastToAnimationEventDataOrThrow
+// @summary Dynamic-cast arg to AnimationEventDataDerived; if that fails throw a message-carrying exception, if arg is null build a default AnimationEventDataSub, otherwise allocate and copy-construct a new AnimationEventDataDerived.
+
+
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast
+extern void* ext_006A6E9E(void* obj, int vfDelta, const void* srcType, const void* dstType, int isReference);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (allocator, size 0x32C)
+extern void* ext_006A5C62(unsigned int size);
+// Known callee 0x004D2F60: NMData::AnimationEventDataDerived::AnimationEventDataDerived
+extern void* ext_004D2F60(void* self, const void* other);
+// Known callee 0x0041CDA0: ExprParser::GetTypeNameInto
+extern void* ext_0041CDA0(void* dst);
+// Known callee 0x00403560: StringExceptionWithMember::ctor
+extern void* ext_00403560(void* self, const void* message);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException
+extern void ext_006A6DD2(void* obj, const void* throwInfo);
+// Known callee 0x004D2C90: NMData::AnimationEventDataSub::AnimationEventDataSub
+extern void* ext_004D2C90(void* self, const void* str_arg);
+
+// Rdata / data references (std::string and type_info objects).
+extern const char mem_00924FE4;
+extern const char mem_00924FD0;
+extern const char mem_00924FF4;
+extern const char mem_0092F9D4;   // literal prefix for the thrown message
+extern const char mem_00928B5D;   // literal name for the non-throw construction path
+extern const char mem_00A32AA8;   // target type_info
+extern const char mem_00A2E2F8;   // source type_info
+extern const char mem_009D47A4;   // _ThrowInfo
+
+void* fn_004C00F0(void* arg) {
+    (void)&mem_00924FE4;
+    (void)&mem_00924FD0;
+    (void)&mem_00924FF4;
+
+    if (arg == nullptr) {
+        void* obj = ext_006A5C62(0x32c);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        std::string name(&mem_00928B5D);
+        return ext_004D2C90(obj, &name);
+    }
+
+    void* dyn = ext_006A6E9E(arg, 0, &mem_00A2E2F8, &mem_00A32AA8, 0);
+    if (dyn == nullptr) {
+        std::string typeName;
+        ext_0041CDA0(&typeName);
+        std::string message = std::string(&mem_0092F9D4) + typeName;
+        alignas(8) unsigned char exc[0x30];
+        ext_00403560(exc, &message);
+        ext_006A6DD2(exc, &mem_009D47A4);
+        return nullptr;
+    }
+
+    void* obj = ext_006A5C62(0x32c);
+    if (obj == nullptr) {
+        return nullptr;
+    }
+    return ext_004D2F60(obj, dyn);
+}
+} // namespace lift_004C00F0
