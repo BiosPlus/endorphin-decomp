@@ -2636,3 +2636,72 @@ void fn_00530940(void* self, DWORD* args) {
     ext_0065C650(as_ptr(lockObj));
 }
 } // namespace lift_00530940
+
+// [0x0053B130]
+namespace lift_0053B130 {
+extern void (__stdcall *mem_009254A8)(const float*); // glColor4fv
+extern void (__stdcall *mem_009254D0)(float, float, float, float); // glColor4f
+extern char* mem_00AEFEF8;
+extern char mem_009553B0[];
+extern char mem_009253DC[];
+extern char mem_009253E0[];
+extern char mem_009255AC[];
+extern char mem_009255B0[];
+extern char mem_009255B4[];
+extern char mem_009255E0[];
+extern char mem_00925620[];
+extern char mem_009256A0[];
+extern char mem_009546D8[];
+extern char mem_009546F4[];
+extern char mem_009546FC[];
+extern char mem_00954718[];
+extern char mem_00954738[];
+extern char mem_0095475C[];
+extern char mem_0095477C[];
+extern float* __fastcall ext_0053AC50(void* self);
+
+// @name Renderer::setColor
+// @class Renderer
+// @summary Sets the GL current color based on a color-mode selector.
+// @field Renderer +0x00 void* vtable
+int __thiscall sub_0053B130(void* self, int mode, int unused, int arg)
+{
+    (void)mem_009553B0;
+    (void)mem_009253DC;
+    (void)mem_009253E0;
+    (void)mem_009255AC;
+    (void)mem_009255B0;
+    (void)mem_009255B4;
+    (void)mem_009255E0;
+    (void)mem_00925620;
+    (void)mem_009256A0;
+    (void)mem_009546D8;
+    (void)mem_009546F4;
+    (void)mem_009546FC;
+    (void)mem_00954718;
+    (void)mem_00954738;
+    (void)mem_0095475C;
+    (void)mem_0095477C;
+    typedef float* (__thiscall *Fn)(void*, const void*, int);
+    auto call = [&]() -> float* {
+        void** vt = *(void***)self;
+        return ((Fn)vt[0x78 / 4])(self, (const void*)0x9553b0, arg);
+    };
+    if (mode > 0x40) {
+        if (mode == 0x40000 || mode == 0x100000)
+            mem_009254A8(call());
+        return 0;
+    }
+    if (mode == 0x40) {
+        mem_009254A8((const float*)(*(char**)0xAEFEF8 + 8));
+    } else if (mode == 1) {
+        mem_009254A8(call());
+    } else if (mode == 4) {
+        float* p = call();
+        mem_009254D0(p[0], p[1], p[2], 0.02f);
+    } else if (mode == 8) {
+        mem_009254A8(ext_0053AC50(self));
+    }
+    return 0;
+}
+} // namespace lift_0053B130
