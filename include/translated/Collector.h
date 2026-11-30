@@ -9,15 +9,18 @@
 namespace lifted_layout {
 struct Collector_Fields {
     // +0x0   uint32_t                 vtable  (evidence: 0x00486300, 0x00486430)
-    // +0x10  uint32_t                 field_0x10  (evidence: 0x00486300, 0x00486430)
+    // +0x10  uint32_t                 field_0x10  (evidence: 0x00486300, 0x00486430) // CONFLICT: multiple definitions at +0x10
+    // +0x10  void*                    field_0x10  (evidence: 0x00484A70) // CONFLICT: multiple definitions at +0x10
     // +0x14  uint32_t                 field_0x14  (evidence: 0x00486300, 0x00486430) // CONFLICT: multiple definitions at +0x14
-    // +0x14  void*                    field_0x14  (evidence: 0x00484970, 0x00484C00) // CONFLICT: multiple definitions at +0x14
+    // +0x14  void*                    field_0x14  (evidence: 0x00484970, 0x00484A70, 0x00484C00) // CONFLICT: multiple definitions at +0x14
     // +0x18  std::vector<uint32_t>    collected  (evidence: 0x00483490, 0x00483550) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint8_t[12]              collectedNodes  (evidence: 0x00484970, 0x00484C00) // CONFLICT: multiple definitions at +0x18
-    // +0x1C  uint32_t                 field_0x1c  (evidence: 0x00486300, 0x00486430)
-    // +0x20  uint32_t                 field_0x20  (evidence: 0x00486300, 0x00486430)
+    // +0x1C  uint32_t                 field_0x1c  (evidence: 0x00486300, 0x00486430) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  void**                   field_0x1c  (evidence: 0x00484A70) // CONFLICT: multiple definitions at +0x1C
+    // +0x20  uint32_t                 field_0x20  (evidence: 0x00486300, 0x00486430) // CONFLICT: multiple definitions at +0x20
+    // +0x20  void**                   field_0x20  (evidence: 0x00484A70) // CONFLICT: multiple definitions at +0x20
     // +0x24  uint32_t                 field_0x24  (evidence: 0x00486300, 0x00486430)
-    // +0x28  uint8_t                  field_0x28  (evidence: 0x00486300, 0x00486430)
+    // +0x28  uint8_t                  field_0x28  (evidence: 0x00484A70, 0x00486300, 0x00486430)
     // +0x50  uint8_t                  field_0x50  (evidence: 0x00486300, 0x00486430)
     // +0x54  uint32_t                 field_0x54  (evidence: 0x00486300)
     // +0x58  uint32_t                 field_0x58  (evidence: 0x00486300)

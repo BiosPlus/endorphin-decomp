@@ -7485,3 +7485,99 @@ void __thiscall fn_0048B9E0(void* self, uint32_t arg0) {
     ext_004E8050(sel_buf);
 }
 } // namespace lift_0048B9E0
+
+// [0x00484A70]
+namespace lift_00484A70 {
+// @name Collector::applyTransforms
+// @class Collector
+// @summary Refreshes collected elements, applies transforms or scalar updates per element, and finalizes state.
+// @field Collector +0x10 void* field_0x10
+// @field Collector +0x14 void* field_0x14
+// @field Collector +0x1c void** field_0x1c
+// @field Collector +0x20 void** field_0x20
+// @field Collector +0x28 uint8_t field_0x28
+
+    void __thiscall ext_00484970(void* self);
+    void __thiscall ext_00586D00(void* self);
+    extern void (*mem_00925134)();
+    extern uint32_t mem_00B40640;
+
+void __thiscall fn_00484A70(void* self, void* arg0, void* arg1, void* arg2, float* arg3) {
+    ext_00484970(self);
+
+    uint32_t i = 0;
+    uint32_t offset64 = 0;
+    uint32_t offset16 = 0;
+
+    while (true) {
+        uint8_t** begin = lift_field<uint8_t**>(self, 0x1c);
+        if (!begin) {
+            break;
+        }
+        uint8_t** end = lift_field<uint8_t**>(self, 0x20);
+        uint32_t count = static_cast<uint32_t>(end - begin);
+        if (i >= count) {
+            break;
+        }
+
+        void* elem = begin[i];
+        void** vtbl = *reinterpret_cast<void***>(elem);
+        auto fn_c0 = reinterpret_cast<uint8_t(__thiscall*)(void*)>(vtbl[0xc0 / 4]);
+        if (fn_c0(elem) != 0) {
+            auto fn_64 = reinterpret_cast<void(__thiscall*)(void*, float)>(vtbl[0x64 / 4]);
+            fn_64(elem, *arg3);
+        } else {
+            uint8_t* arg2_begin = lift_field<uint8_t*>(arg2, 0x04);
+            if (!arg2_begin || i >= static_cast<uint32_t>(lift_field<uint8_t*>(arg2, 0x08) - arg2_begin) >> 4) {
+                mem_00925134();
+            }
+            void* p_arg2 = lift_field<uint8_t*>(arg2, 0x04) + offset16;
+            void* sub_c = static_cast<uint8_t*>(elem) + 0x0c;
+            void** vtbl_c = *reinterpret_cast<void***>(sub_c);
+            reinterpret_cast<void(__thiscall*)(void*, void*)>(vtbl_c[0x14 / 4])(sub_c, p_arg2);
+
+            uint8_t* arg0_begin = lift_field<uint8_t*>(arg0, 0x04);
+            if (!arg0_begin || i >= static_cast<uint32_t>(lift_field<uint8_t*>(arg0, 0x08) - arg0_begin) >> 6) {
+                mem_00925134();
+            }
+            void* p_arg0 = lift_field<uint8_t*>(arg0, 0x04) + offset64;
+            void* sub_4 = static_cast<uint8_t*>(elem) + 0x04;
+            void** vtbl_4 = *reinterpret_cast<void***>(sub_4);
+            reinterpret_cast<void(__thiscall*)(void*, int, void*, uint32_t)>(vtbl_4[0])(sub_4, 2, p_arg0, mem_00B40640);
+
+            uint8_t* arg1_begin = lift_field<uint8_t*>(arg1, 0x04);
+            if (!arg1_begin || i >= static_cast<uint32_t>(lift_field<uint8_t*>(arg1, 0x08) - arg1_begin) >> 6) {
+                mem_00925134();
+            }
+            void* p_arg1 = lift_field<uint8_t*>(arg1, 0x04) + offset64;
+            vtbl_4 = *reinterpret_cast<void***>(sub_4);
+            void* dst = reinterpret_cast<void*(__thiscall*)(void*)>(vtbl_4[0x2c / 4])(sub_4);
+            std::memcpy(dst, p_arg1, 0x40);
+
+            ext_00586D00(elem);
+
+            vtbl = *reinterpret_cast<void***>(elem);
+            reinterpret_cast<void(__thiscall*)(void*)>(vtbl[0xb0 / 4])(elem);
+            vtbl = *reinterpret_cast<void***>(elem);
+            reinterpret_cast<void(__thiscall*)(void*)>(vtbl[0x8c / 4])(elem);
+        }
+
+        offset16 += 0x10;
+        i += 1;
+        offset64 += 0x40;
+    }
+
+    void* f14 = lift_field<void*>(self, 0x14);
+    lift_field<uint8_t>(f14, 0xf8) = 1;
+
+    void* f10 = lift_field<void*>(self, 0x10);
+    if (f10) {
+        void** vtbl_10 = *reinterpret_cast<void***>(f10);
+        reinterpret_cast<void(__thiscall*)(void*)>(vtbl_10[0])(f10);
+    }
+
+    void* sub_28 = static_cast<uint8_t*>(self) + 0x28;
+    void** vtbl_28 = *reinterpret_cast<void***>(sub_28);
+    reinterpret_cast<void(__thiscall*)(void*)>(vtbl_28[0x08 / 4])(sub_28);
+}
+} // namespace lift_00484A70
