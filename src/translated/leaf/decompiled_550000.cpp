@@ -9445,3 +9445,86 @@ void fn_00550FD0(void* self, FILE* in, FILE* out) {
     } while (p_fgets(line, 0x800, in) != nullptr);
 }
 } // namespace lift_00550FD0
+
+// [0x00551220]
+namespace lift_00551220 {
+extern void ext_0066A8B0();
+extern void ext_00403560();
+extern void ext_006A6DD2();
+extern void ext_00663DB0();
+extern void ext_00550FD0();
+
+char* fn_0066A8B0(void* self, const char* fmt, ...);
+void* fn_00403560(void* self, const void* src);
+void fn_006A6DD2(void);
+void fn_00663DB0(const char* path);
+void fn_00550FD0(void* self, FILE* in, FILE* out);
+
+extern uint32_t mem_009252A8; // MSVCR80!fopen
+extern uint32_t mem_00924FE4; // MSVCP80!std::string::basic_string(const char*)
+extern uint32_t mem_00924FF0; // MSVCP80!std::string::c_str()
+extern uint32_t mem_00A9FAD8; // .data u32 0x00984B8C (fopen mode)
+extern uint32_t mem_00925264; // MSVCR80!fclose
+extern uint32_t mem_00924FE0; // MSVCP80!std::string::basic_string(const std::string&)
+
+extern void* ext_basic_string_ctor_cstr(void* self, const char* s);
+extern const char* ext_basic_string_c_str(const void* self);
+extern void* ext_basic_string_copy_ctor(void* self, const void* src);
+
+// @name LineContinuationReader::preprocessFile
+// @class LineContinuationReader
+// @summary Opens an input file, ensures parent directories for the output path at +0x804, copies with line continuations, closes both files, and returns the output path.
+// @field LineContinuationReader +0x804 std::string outputPath
+// @field LineContinuationReader +0x820 char* errorBuffer
+void* fn_00551220(void* self, void* ret_str, const char* src_path) {
+    (void)&ext_0066A8B0;
+    (void)&ext_00403560;
+    (void)&ext_006A6DD2;
+    (void)&ext_00663DB0;
+    (void)&ext_00550FD0;
+    (void)&mem_009252A8;
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF0;
+    (void)&mem_00A9FAD8;
+    (void)&mem_00925264;
+    (void)&mem_00924FE0;
+
+    FILE* in = std::fopen(src_path, reinterpret_cast<const char*>(0x009366D4u));
+    if (!in) {
+        void* err_buf = static_cast<uint8_t*>(self) + 0x820;
+        fn_0066A8B0(err_buf, reinterpret_cast<const char*>(0x00957188u), src_path);
+        char* msg_cstr = lift_field<char*>(self, 0x820);
+        alignas(8) uint8_t tmp_str[0x1C];
+        alignas(8) uint8_t exc[0x40];
+        ext_basic_string_ctor_cstr(tmp_str, msg_cstr);
+        fn_00403560(exc, tmp_str);
+        lift_field<uint32_t>(exc, 0x00) = 0x009570DCu;
+        fn_006A6DD2();
+    }
+
+    void* out_path_str = static_cast<uint8_t*>(self) + 0x804;
+    const char* out_path_cstr = ext_basic_string_c_str(out_path_str);
+    fn_00663DB0(out_path_cstr);
+
+    const char* out_mode = reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9FAD8));
+    FILE* out = std::fopen(ext_basic_string_c_str(out_path_str), out_mode);
+    if (!out) {
+        void* err_buf = static_cast<uint8_t*>(self) + 0x820;
+        fn_0066A8B0(err_buf, reinterpret_cast<const char*>(0x00957188u), out_path_cstr);
+        char* msg_cstr = lift_field<char*>(self, 0x820);
+        alignas(8) uint8_t tmp_str[0x1C];
+        alignas(8) uint8_t exc[0x40];
+        ext_basic_string_ctor_cstr(tmp_str, msg_cstr);
+        fn_00403560(exc, tmp_str);
+        lift_field<uint32_t>(exc, 0x00) = 0x009570DCu;
+        fn_006A6DD2();
+    }
+
+    fn_00550FD0(self, in, out);
+    std::fclose(in);
+    std::fclose(out);
+
+    ext_basic_string_copy_ctor(ret_str, out_path_str);
+    return ret_str;
+}
+} // namespace lift_00551220

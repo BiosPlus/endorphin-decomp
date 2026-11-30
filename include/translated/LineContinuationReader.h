@@ -8,6 +8,7 @@
 // Recovered field layout for LineContinuationReader:
 namespace lifted_layout {
 struct LineContinuationReader_Fields {
-    // +0x820 char*                    errorBuffer  (evidence: 0x00550FD0)
+    // +0x804 std::string              outputPath  (evidence: 0x00551220)
+    // +0x820 char*                    errorBuffer  (evidence: 0x00550FD0, 0x00551220)
 };
 } // namespace lifted_layout
