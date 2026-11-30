@@ -7848,3 +7848,74 @@ void fn_0044A0E0_tail(void) {
     ext_00469AC0(reinterpret_cast<void*>(static_cast<intptr_t>(v)));
 }
 } // namespace lift_0044A0D0
+
+// [0x0044D8E0]
+namespace lift_0044D8E0 {
+extern void* mem_00925694;
+extern void* mem_00924FE4;
+extern void* mem_00924FF0;
+extern void* mem_00924FF4;
+extern void* mem_00A3464C;
+
+extern void __thiscall ext_00495B20(void* self);
+extern int32_t __thiscall ext_00494830(void* self);
+extern void* __thiscall ext_00494860(void* self, void* out_str, int32_t index);
+extern int32_t __thiscall ext_004948C0(void* self, const void* key);
+
+// @name Unknown::repopulateFileCombo_0044D8E0
+// @class Unknown
+// @summary Resets the combo box, adds every file name from the file list, then selects the stored index at +0xa4 (recomputed from the default key when unset or out of range).
+// @field Unknown +0x74 int32_t field_0x74
+// @field Unknown +0x78 void* file_list
+// @field Unknown +0xa4 int32_t selected_index
+// @field Unknown +0xcc uintptr_t hwnd
+void __thiscall sub_0044D8E0(void* self) {
+    using SendMessageAFn = uintptr_t(__stdcall*)(uintptr_t, uint32_t, uintptr_t, uintptr_t);
+    using CtorFn = void(__thiscall*)(void*, const void*);
+    using CStrFn = const char*(__thiscall*)(void*);
+    using StrDtorFn = void(__thiscall*)(void*);
+
+    auto send_msg = reinterpret_cast<SendMessageAFn>(mem_00925694);
+    auto str_ctor = reinterpret_cast<CtorFn>(mem_00924FE4);
+    auto c_str_fn = reinterpret_cast<CStrFn>(mem_00924FF0);
+    auto str_dtor = reinterpret_cast<StrDtorFn>(mem_00924FF4);
+
+    uint8_t* base = static_cast<uint8_t*>(self);
+    void* file_list = base + 0x78;
+    uintptr_t hwnd = *reinterpret_cast<uintptr_t*>(base + 0xcc);
+    int32_t* sel_ptr = reinterpret_cast<int32_t*>(base + 0xa4);
+
+    // CB_RESETCONTENT
+    send_msg(hwnd, 0x14b, 0, 0);
+
+    ext_00495B20(file_list);
+    int32_t count = ext_00494830(file_list);
+    for (int32_t i = 0; i < count; ++i) {
+        uint8_t str_buf[0x1c];
+        ext_00494860(file_list, str_buf, i);
+        const char* cstr = c_str_fn(str_buf);
+        // CB_ADDSTRING
+        send_msg(hwnd, 0x143, 0, reinterpret_cast<uintptr_t>(cstr));
+        str_dtor(str_buf);
+    }
+
+    // CB_GETCOUNT
+    int32_t n = static_cast<int32_t>(send_msg(hwnd, 0x146, 0, 0));
+    int32_t sel = *sel_ptr;
+    if (n > 0 && *reinterpret_cast<int32_t*>(base + 0x74) != 0) {
+        if (sel == -1 || sel > n - 1) {
+            uint8_t key[0x1c];
+            str_ctor(key, mem_00A3464C);
+            sel = ext_004948C0(file_list, key);
+            str_dtor(key);
+            *sel_ptr = sel;
+        }
+    } else {
+        sel = -1;
+        *sel_ptr = sel;
+    }
+
+    // CB_SETCURSEL
+    send_msg(hwnd, 0x14e, static_cast<uintptr_t>(sel), 0);
+}
+} // namespace lift_0044D8E0
