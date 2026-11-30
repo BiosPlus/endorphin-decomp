@@ -3390,3 +3390,21 @@ void* fn_005DF5C0(void* self, MsvcStringParam key) {
     return result;
 }
 } // namespace lift_005DF5C0
+
+// [0x005DF910]
+namespace lift_005DF910 {
+// @name TreeMapHolder::containsKey
+// @class TreeMapHolder
+// @summary Checks whether a string key exists in the member tree map at +0x04.
+// @field TreeMapHolder +0x04 TreeMap field_0x04
+
+
+extern void* ext_005DF5C0(void* self, const void* key);
+extern const void* mem_00924FE0;
+
+bool fn_005DF910(void* self, const void* key) {
+    (void)mem_00924FE0;
+    void* tree_map = static_cast<uint8_t*>(self) + 0x4;
+    return ext_005DF5C0(tree_map, key) != nullptr;
+}
+} // namespace lift_005DF910
