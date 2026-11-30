@@ -4859,3 +4859,61 @@ void fn_00587180(void* self, void* arg) {
     ext_0065C650(lock);
 }
 } // namespace lift_00587180
+
+// [0x00585C10]
+namespace lift_00585C10 {
+extern void* __thiscall ext_006404E0(void* self, const char* name);
+extern void (*mem_00925134)();
+
+// @name dispatchChildCreation_00585C10
+// @summary Creates or selects a target object and dispatches vtable[0x58] on each element of a pointer vector, optionally invoking a progress callback.
+// @field Vector +0x04 void** begin
+// @field Vector +0x08 void** end
+void* __cdecl fn_00585C10(void* vec, void* baseObj, const char* name, const char* childName, void* callback) {
+    void** begin = lift_field<void**>(vec, 0x04);
+    void** end = lift_field<void**>(vec, 0x08);
+    if (!begin || (static_cast<int>(reinterpret_cast<uintptr_t>(end) - reinterpret_cast<uintptr_t>(begin)) >> 2) == 0) {
+        return reinterpret_cast<void*>(0x00B53B30);
+    }
+
+    void* result = name ? ext_006404E0(baseObj, name) : baseObj;
+
+    void** it = begin;
+    if (it > end) {
+        mem_00925134();
+    }
+    void** endCached = lift_field<void**>(vec, 0x08);
+    if (lift_field<void**>(vec, 0x04) > endCached) {
+        mem_00925134();
+    }
+
+    while (it != endCached) {
+        if (it >= lift_field<void**>(vec, 0x08)) {
+            mem_00925134();
+        }
+        void* elem = *it;
+        void** vtable = *reinterpret_cast<void***>(elem);
+        auto fn58 = reinterpret_cast<void(__thiscall*)(void*, void*)>(vtable[0x58 / sizeof(void*)]);
+
+        if (childName) {
+            void* child = ext_006404E0(result, childName);
+            fn58(elem, child);
+        } else {
+            fn58(elem, result);
+        }
+
+        if (callback) {
+            void** cbVtable = *reinterpret_cast<void***>(callback);
+            auto cbFn = reinterpret_cast<void(__thiscall*)(void*)>(cbVtable[0]);
+            cbFn(callback);
+        }
+
+        if (it >= lift_field<void**>(vec, 0x08)) {
+            mem_00925134();
+        }
+        ++it;
+    }
+
+    return result;
+}
+} // namespace lift_00585C10
