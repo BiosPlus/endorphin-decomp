@@ -9518,3 +9518,37 @@ void fn_00672860(void*** out, void** first, void** last, void* unused) {
     out[1] = Q;
 }
 } // namespace lift_00672860
+
+// [0x0067BBA0]
+namespace lift_0067BBA0 {
+// @name Vector3::toEulerFromPair
+// @class Vector3
+// @summary Computes cross product of self and other, builds a 3x3 basis matrix, and converts it to Euler angles via ext_00694D80.
+// @field Vector3 +0x00 float x
+// @field Vector3 +0x04 float y
+// @field Vector3 +0x08 float z
+
+extern bool __thiscall ext_00694D80(void* mat, void* self);
+
+bool __thiscall sub_0067BBA0(void* self, const void* other) {
+    float cx = lift_field<float>(self, 0x00);
+    float cy = lift_field<float>(self, 0x04);
+    float cz = lift_field<float>(self, 0x08);
+
+    float ax = lift_field<float>(other, 0x00);
+    float ay = lift_field<float>(other, 0x04);
+    float az = lift_field<float>(other, 0x08);
+
+    float cross_x = cy * az - cz * ay;
+    float cross_y = cz * ax - cx * az;
+    float cross_z = cx * ay - cy * ax;
+
+    float mat[9] = {
+        cx, cy, cz,
+        ax, ay, az,
+        cross_x, cross_y, cross_z
+    };
+
+    return ext_00694D80(mat, self);
+}
+} // namespace lift_0067BBA0
