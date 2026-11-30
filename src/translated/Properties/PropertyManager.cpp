@@ -373,3 +373,39 @@ void __thiscall fn_00675680(void* self, void* arg0, void* arg1) {
     }
 }
 } // namespace lift_00675680
+
+// [0x006776C0]
+namespace lift_006776C0 {
+extern void __thiscall ext_006720C0(void* self, uint32_t arg);
+extern void* __cdecl ext_00665870(void);
+extern void __thiscall ext_00666120(void* self);
+extern void __thiscall ext_00677460(void* self);
+
+// @name Properties::PropertyManager::vfunc_5
+// @class Properties::PropertyManager
+// @summary Dispatches property notification/update to target object and refreshes property manager.
+void __thiscall fn_006776C0(void* self, void* arg1) {
+    struct LocalObj {
+        uint32_t d0;
+        void* d1;
+    } local_obj;
+
+    ext_006720C0(&local_obj.d1, 0);
+
+    uint8_t* arg_bytes = static_cast<uint8_t*>(arg1);
+    void* target = lift_field<void*>(arg_bytes, 0x38);
+    using VfuncA4 = void(__thiscall*)(void*, void*, void*);
+    auto vtable_target = *reinterpret_cast<VfuncA4**>(target);
+    vtable_target[0xA4 / 4](target, arg_bytes + 0x34, &local_obj);
+
+    if (local_obj.d1 != nullptr) {
+        using Vfunc78 = void(__thiscall*)(void*, void*);
+        auto vtable_d1 = *reinterpret_cast<Vfunc78**>(local_obj.d1);
+        vtable_d1[0x78 / 4](local_obj.d1, &local_obj);
+    }
+
+    void* mgr = ext_00665870();
+    ext_00666120(mgr);
+    ext_00677460(self);
+}
+} // namespace lift_006776C0
