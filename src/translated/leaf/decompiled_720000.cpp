@@ -3582,3 +3582,73 @@ void fn_007221A0(void* a1, void* a2, void* self, int32_t n) {
     }
 }
 } // namespace lift_007221A0
+
+// [0x00724D00] sub_00724D00 (304 bytes)
+namespace lift_00724D00 {
+// Unknown::InitAndReturnSelf: zero-inits the object and sets its vtable.
+extern void* __thiscall ext_006B9D10(void* self);
+// splitTimeValue_00725A90: quotient by 1,000,000 and hundreds/mod-100 digits via out-pointers (cdecl, caller cleans).
+extern void __cdecl ext_00725A90(int32_t value, int32_t* out_quotient_1e6, int32_t* out_hundreds_of_mod1000, int32_t* out_mod100);
+// Unknown::assignCString_006B9EC0: assigns a C string, returns this.
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+// Unknown::initFromIntTemp_006BA260: appends the int (as text) onto this, returns this.
+extern void* __thiscall ext_006BA260(void* self, int32_t value);
+// Unknown::appendString_006BA220: appends a NUL-terminated string, returns this.
+extern void* __thiscall ext_006BA220(void* self, const char* str);
+// sub_006E7460: getter returning the 32-bit field at +0x0 (string data pointer of the temp).
+extern int32_t __thiscall ext_006E7460(void* self);
+// sub_007287E0: writes a string plus newline to the stream at +0x10.
+extern void __thiscall ext_007287E0(void* self, const char* text);
+// sub_006B9D70: thunk to the temp object's destructor.
+extern void __thiscall ext_006B9D70(void* self);
+
+// String literals / data referenced by address.
+extern int mem_00AACF40;   // " FBX "
+extern int mem_00AA93A0;   // "." (u32 0x2E)
+extern int mem_00AACF30;   // " project file"
+extern int mem_00AACEE4;   // " Copyright (C) 1997-2005 Systemes Alias Quebec Inc. and/or its licensors."
+extern int mem_00AACECC;   // " All rights reserved."
+extern int mem_00AACE94;   // " ----------------------------------------------------"
+extern int mem_00B5D2C0;   // global string passed to the stream writer
+
+// @name Unknown::writeFbxBanner_00724D00
+// @class Unknown
+// @summary Builds a " FBX <a>.<b>.<c> project file" string from the int at +0x04 and the split of that value, writes it and the copyright/banner lines to the stream at +0x10, and clears the flag at +0x1c8.
+// @field Unknown +0x04 int32_t field_0x04
+// @field Unknown +0x1c8 int32_t field_0x1c8
+void fn_00724D00(void* self) {
+    // Temporary string object (zero-initialised by ext_006B9D10).
+    alignas(8) uint8_t tmp[0x50] = {};
+
+    int32_t quotient = 0;
+    int32_t hundreds = 0;
+    int32_t mod100 = 0;
+
+    ext_006B9D10(tmp);
+
+    int32_t value = lift_field<int32_t>(self, 0x04);
+    ext_00725A90(value, &quotient, &hundreds, &mod100);
+
+    ext_006B9EC0(tmp, reinterpret_cast<const char*>(&mem_00AACF40));
+    ext_006BA260(tmp, quotient);
+    ext_006BA220(tmp, reinterpret_cast<const char*>(&mem_00AA93A0));
+    ext_006BA260(tmp, hundreds);
+    ext_006BA220(tmp, reinterpret_cast<const char*>(&mem_00AA93A0));
+    ext_006BA260(tmp, mod100);
+    ext_006BA220(tmp, reinterpret_cast<const char*>(&mem_00AACF30));
+
+    lift_field<int32_t>(self, 0x1c8) = 1;
+
+    uint32_t text_bits = static_cast<uint32_t>(ext_006E7460(tmp));
+    ext_007287E0(self, reinterpret_cast<const char*>(static_cast<uintptr_t>(text_bits)));
+
+    ext_007287E0(self, reinterpret_cast<const char*>(&mem_00AACEE4));
+    ext_007287E0(self, reinterpret_cast<const char*>(&mem_00AACECC));
+    ext_007287E0(self, reinterpret_cast<const char*>(&mem_00AACE94));
+    ext_007287E0(self, reinterpret_cast<const char*>(&mem_00B5D2C0));
+
+    lift_field<int32_t>(self, 0x1c8) = 0;
+
+    ext_006B9D70(tmp);
+}
+} // namespace lift_00724D00
