@@ -7956,3 +7956,96 @@ void fn_00478030(void* self, float arg0, float arg1) {
     notify(listener);
 }
 } // namespace lift_00478030
+
+// [0x0047D9F0]
+namespace lift_0047D9F0 {
+extern uint32_t mem_00924FE8;
+
+void* __thiscall ext_004C4C40(void* self);
+void* __thiscall ext_0059F5C0(void* self);
+void* __thiscall ext_0058F200(void* self);
+void* __thiscall ext_004BC800(void* self);
+void* __thiscall ext_004D01C0(void* self);
+
+static void init_rb_tree(uint8_t* tree) {
+    auto* head = static_cast<uint8_t*>(ext_0059F5C0(tree));
+    auto head_addr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(head));
+    *reinterpret_cast<uint32_t*>(tree + 0x04) = head_addr;
+    *(head + 0x2D) = 1;
+    *reinterpret_cast<uint32_t*>(head + 0x04) = head_addr;
+    *reinterpret_cast<uint32_t*>(head + 0x00) = head_addr;
+    *reinterpret_cast<uint32_t*>(head + 0x08) = head_addr;
+    *reinterpret_cast<uint32_t*>(tree + 0x08) = 0;
+}
+
+// @name Unknown::ctor_0047D9F0
+// @class Unknown
+// @summary Constructor that installs vtables, initializes RB-tree containers, constructs AnimatableTransform and subobject members, and initializes a std::string.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x04 uint8_t field_0x04
+// @field Unknown +0x08 uint8_t field_0x08
+// @field Unknown +0x18 uint8_t field_0x18
+// @field Unknown +0x24 uint32_t field_0x24
+// @field Unknown +0x28 uint32_t field_0x28
+// @field Unknown +0x2C uint32_t field_0x2C
+// @field Unknown +0x34 uint32_t field_0x34
+// @field Unknown +0x38 uint32_t field_0x38
+// @field Unknown +0x3C uint32_t field_0x3C
+// @field Unknown +0x40 uint32_t field_0x40
+// @field Unknown +0x44 uint8_t field_0x44
+// @field Unknown +0x50 uint32_t field_0x50
+// @field Unknown +0x54 uint32_t field_0x54
+// @field Unknown +0x58 uint32_t field_0x58
+// @field Unknown +0x5C uint8_t field_0x5C
+// @field Unknown +0x1B0 uint8_t field_0x1B0
+// @field Unknown +0x238 uint8_t field_0x238
+// @field Unknown +0x518 uint8_t field_0x518
+// @field Unknown +0x524 uint8_t field_0x524
+// @field Unknown +0x53C uint8_t field_0x53C
+void* __thiscall fn_0047D9F0(void* self, uint32_t /*unused*/) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    *(base + 0x04) = 1;
+    *reinterpret_cast<uint32_t*>(base + 0x00) = 0x0093C08Cu;
+    ext_004C4C40(base + 0x08);
+
+    *reinterpret_cast<uint32_t*>(base + 0x00) = 0x0093C1B8u;
+    init_rb_tree(base + 0x18);
+
+    *reinterpret_cast<uint32_t*>(base + 0x24) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x28) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x2C) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x34) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x38) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x3C) = 0;
+
+    uint8_t* sub40 = base + 0x40;
+    *reinterpret_cast<uint32_t*>(sub40) = 0x0093C1B0u;
+    init_rb_tree(sub40 + 0x04);
+
+    *reinterpret_cast<uint32_t*>(base + 0x50) = 0x0093BF7Cu;
+    *reinterpret_cast<uint32_t*>(base + 0x54) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sub40));
+    *reinterpret_cast<uint32_t*>(base + 0x58) = 0;
+
+    uint8_t* anim_xform = base + 0x5C;
+    ext_0058F200(anim_xform);
+    *reinterpret_cast<uint32_t*>(anim_xform + 0x150) = 0x00928EACu;
+    *reinterpret_cast<uint32_t*>(anim_xform + 0x00) = 0x0092912Cu;
+    *reinterpret_cast<uint32_t*>(anim_xform + 0x04) = 0x009290E4u;
+    *reinterpret_cast<uint32_t*>(anim_xform + 0x08) = 0x009290A4u;
+    *reinterpret_cast<uint32_t*>(anim_xform + 0x0C) = 0x00929054u;
+    *reinterpret_cast<uint32_t*>(anim_xform + 0x150) = 0x00929040u;
+
+    ext_004BC800(base + 0x1B0);
+    ext_004D01C0(base + 0x238);
+
+    init_rb_tree(base + 0x518);
+    init_rb_tree(base + 0x524);
+
+    using StringDefaultCtor = void(__thiscall*)(void*);
+    auto str_default_ctor = reinterpret_cast<StringDefaultCtor>(static_cast<uintptr_t>(mem_00924FE8));
+    str_default_ctor(base + 0x53C);
+
+    return self;
+}
+} // namespace lift_0047D9F0
