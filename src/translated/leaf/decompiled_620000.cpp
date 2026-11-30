@@ -9800,3 +9800,145 @@ void* fn_00625FF0(void* self, void* out, void* hint_tree, void* hint_node, const
     return insert_fallback(self, out, value);
 }
 } // namespace lift_00625FF0
+
+// [0x00626210]
+namespace lift_00626210 {
+// @name Tree64::operatorBracket
+// @class Tree64
+// @summary Lookup or insert a 64-bit key in an MSVC8 red-black tree and return a pointer to its mapped value.
+// @field Tree64 +0x04 void* head
+// @field Tree64Node +0x0c uint32_t key_lo
+// @field Tree64Node +0x10 uint32_t key_hi
+// @field Tree64Node +0x14 uint8_t value
+
+
+extern void* __fastcall ext_00624F10(void* self, void* /*edx*/, const uint32_t* key);
+extern void* __fastcall ext_00625FF0(void* self, void* /*edx*/, void* out, void* tree, void* hint, const void* val);
+extern void (__cdecl* mem_00925134)();
+
+struct Tree64Iter {
+    void* tree;
+    void* node;
+};
+
+struct Tree64KeyVal {
+    uint32_t key_lo;
+    uint32_t key_hi;
+    uint32_t value;
+};
+
+void* __fastcall fn_00626210(void* self, void* /*edx*/, const uint32_t* key) {
+    void* tree = self;
+    void* node = ext_00624F10(tree, nullptr, key);
+    void (__cdecl* invalid_param)() = mem_00925134;
+
+    if (!tree) {
+        invalid_param();
+    }
+
+    if (node == lift_field<void*>(tree, 0x04) ||
+        lift_field<uint32_t>(node, 0x0c) > key[0] ||
+        (lift_field<uint32_t>(node, 0x0c) == key[0] && key[1] < lift_field<uint32_t>(node, 0x10))) {
+        Tree64Iter out{};
+        Tree64KeyVal kv{key[0], key[1], 0};
+        Tree64Iter* res = static_cast<Tree64Iter*>(ext_00625FF0(tree, nullptr, &out, tree, node, &kv));
+        tree = res->tree;
+        node = res->node;
+    }
+
+    if (!tree) {
+        invalid_param();
+    }
+    if (node == lift_field<void*>(tree, 0x04)) {
+        invalid_param();
+    }
+
+    return static_cast<uint8_t*>(node) + 0x14;
+}
+} // namespace lift_00626210
+
+// [0x0062C8D0]
+namespace lift_0062C8D0 {
+// @name Unknown::resolveAndAddNodes_0062C8D0
+// @class Unknown
+// @summary Copies a 56-byte string-pair array from arg0+0x1D8, resolves each pair via SymbolResolver, and emplaces valid 16-byte nodes into this+0x40.
+// @field Unknown +0x3C void* field_0x3C
+// @field Unknown +0x40 NodeContainer field_0x40
+
+
+extern void* __thiscall ext_0060F990(void* self, const void* other);
+extern void* ext_00660A50();
+extern void* __thiscall ext_0062B760(void* self, const void* src1, const void* src2);
+extern void __thiscall ext_0062C600(void* self, void* arg1);
+extern void __thiscall ext_0062B6F0(void* self);
+extern void ext_0041DD40(uint32_t begin, uint32_t end);
+extern void ext_006A5C5C(void);
+
+extern uint32_t mem_00B599BC;
+extern void (*mem_00925134)(void);
+
+struct StringPairVec {
+    uint32_t begin;
+    uint32_t end;
+    uint32_t cap;
+};
+
+struct ResolvedRef {
+    uint32_t handle;
+    void* obj;
+};
+
+void __thiscall fn_0062C8D0(void* self, const void* arg0) {
+    StringPairVec vec{};
+    ext_0060F990(&vec, static_cast<const uint8_t*>(arg0) + 0x1D8);
+    if (vec.begin > vec.end) {
+        mem_00925134();
+    }
+
+    uint32_t sentinel = mem_00B599BC;
+    for (uint32_t cur = vec.begin; cur != vec.end; cur += 0x38) {
+        void* owner = lift_field<void*>(self, 0x3C);
+        void* ctx = owner ? static_cast<uint8_t*>(owner) + 4 : nullptr;
+
+        void* resolver1 = ext_00660A50();
+        ResolvedRef pair1{};
+        using ResolveFn = void (__thiscall*)(void*, ResolvedRef*, uint32_t, void*, uint32_t);
+        auto fn1 = (*reinterpret_cast<ResolveFn**>(resolver1))[0x14 / 4];
+        fn1(resolver1, &pair1, cur, ctx, 0);
+
+        owner = lift_field<void*>(self, 0x3C);
+        ctx = owner ? static_cast<uint8_t*>(owner) + 4 : nullptr;
+
+        void* resolver2 = ext_00660A50();
+        ResolvedRef pair2{};
+        auto fn2 = (*reinterpret_cast<ResolveFn**>(resolver2))[0x14 / 4];
+        fn2(resolver2, &pair2, cur + 0x1C, ctx, 0);
+
+        uintptr_t obj1 = reinterpret_cast<uintptr_t>(pair1.obj);
+        if (obj1 != 0 && obj1 != sentinel) {
+            uintptr_t obj2 = reinterpret_cast<uintptr_t>(pair2.obj);
+            if (obj2 != 0 && obj2 != sentinel) {
+                uint32_t node[4]{};
+                ext_0062B760(node, &pair1, &pair2);
+                ext_0062C600(static_cast<uint8_t*>(self) + 0x40, node);
+                ext_0062B6F0(node);
+            }
+        }
+
+        using ReleaseFn = void (__thiscall*)(void*, uint32_t*);
+        if (pair2.obj != nullptr) {
+            auto rel2 = (*reinterpret_cast<ReleaseFn**>(pair2.obj))[0x78 / 4];
+            rel2(pair2.obj, &pair2.handle);
+        }
+        if (pair1.obj != nullptr) {
+            auto rel1 = (*reinterpret_cast<ReleaseFn**>(pair1.obj))[0x78 / 4];
+            rel1(pair1.obj, &pair1.handle);
+        }
+    }
+
+    if (vec.begin != 0) {
+        ext_0041DD40(vec.begin, vec.end);
+        reinterpret_cast<void (*)(uint32_t)>(ext_006A5C5C)(vec.begin);
+    }
+}
+} // namespace lift_0062C8D0
