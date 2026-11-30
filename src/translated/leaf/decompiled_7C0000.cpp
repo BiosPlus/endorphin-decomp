@@ -4095,3 +4095,60 @@ int fn_007C1480(void* self, uint32_t n) {
 
 } // namespace lift_007C1480
 } // namespace lift_007C1480
+
+// [0x007C9130] sub_007C9130 (296 bytes)
+namespace lift_007C9130 {
+// Known callee 0x007C8E30: Vec3::normalizeLengthF (Computes the length of the 3-float vector at this; if length > 0 normalizes it in place and returns the length, otherwise sets it to (1,0,0) and returns 0.)
+extern float ext_007C8E30(void* self);
+// Known callee 0x007C8EB0: Vec3::orthoBasisFromDirection (Given a 3-float vector at src, writes two orthogonal vectors (out0, out1) built from its components, normalizing via 1/sqrt of the squared length of the two components not dominated by the larger of |x| and |y|.)
+extern void ext_007C8EB0(const float* src, float* out0, float* out1);
+// Known callee 0x007CA110: sub_007CA110 (Pure jump thunk forwarding to sub_007C9F60.) Signature inferred from the cdecl call sites: (0, vec*, int, vec*).
+extern void ext_007CA110(int32_t flag, float* vec, int32_t count, float* out);
+extern int mem_0092A278;
+extern int mem_0092A270;
+extern int mem_00968ED8;
+
+// @name Unknown::buildAndApplyOrthoFrame
+// @class Unknown
+// @summary Takes a 3-float direction (x,y,z); if |x^2+y^2+z^2 - 1| > 0.001 normalizes it, builds two orthogonal vectors from it, and passes them through sub_007CA110 against self's +0x94/+0x98 scalars and +0xBC..+0x11C vector slots.
+// @field Unknown +0x94 int32_t field_0x94
+// @field Unknown +0x98 int32_t field_0x98
+// @field Unknown +0xBC float field_0xbc[3]
+// @field Unknown +0xCC float field_0xcc[3]
+// @field Unknown +0xDC float field_0xdc[3]
+// @field Unknown +0xFC float field_0xfc[3]
+// @field Unknown +0x10C float field_0x10c[3]
+// @field Unknown +0x11C float field_0x11c[3]
+void fn_007C9130(void* self, float x, float y, float z) {
+    // Working vectors (the original stack block): v = direction, w and o = orthogonal pair.
+    float v[3] = {x, y, z};
+    float w[3] = {0.0f, 0.0f, 0.0f};
+    float o[3] = {0.0f, 0.0f, 0.0f};
+
+    // Constants from .rdata. Read as their native types through the symbol address.
+    const double c0  = *reinterpret_cast<const double*>(&mem_0092A278);
+    const double one = *reinterpret_cast<const double*>(&mem_0092A270);
+    const float  eps = *reinterpret_cast<const float*>(&mem_00968ED8);
+
+    // Partial sums are each rounded to float when stored, matching the x87 fstp dword sequence.
+    const float s = static_cast<float>(static_cast<double>(x) * static_cast<double>(x) + c0);
+    const float t = static_cast<float>(static_cast<double>(y) * static_cast<double>(y) + static_cast<double>(s));
+    const float d = static_cast<float>(static_cast<double>(z) * static_cast<double>(z) + static_cast<double>(t));
+    const float dev = static_cast<float>(std::fabs(static_cast<double>(d) - one));
+
+    // Skip normalization when dev <= eps (the x87 jnp was taken for "less" or "equal"; NaN falls through).
+    if (!(dev <= eps)) {
+        ext_007C8E30(v);
+    }
+
+    ext_007C8EB0(v, w, o);
+
+    // Six thunk calls. The scalar at +0x94 / +0x98 is re-read before each call, as the original does.
+    ext_007CA110(0, v, lift_field<int32_t>(self, 0x94), &lift_field<float>(self, 0xBC));
+    ext_007CA110(0, w, lift_field<int32_t>(self, 0x94), &lift_field<float>(self, 0xCC));
+    ext_007CA110(0, o, lift_field<int32_t>(self, 0x94), &lift_field<float>(self, 0xDC));
+    ext_007CA110(0, &y, lift_field<int32_t>(self, 0x98), &lift_field<float>(self, 0xFC));
+    ext_007CA110(0, w, lift_field<int32_t>(self, 0x98), &lift_field<float>(self, 0x10C));
+    ext_007CA110(0, o, lift_field<int32_t>(self, 0x98), &lift_field<float>(self, 0x11C));
+}
+} // namespace lift_007C9130
