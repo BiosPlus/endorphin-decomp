@@ -588,6 +588,7 @@ struct Unknown_Fields {
     // +0x8   float                    field_0x08_m  (evidence: 0x007D5A40) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 field_0x8  (evidence: 0x006609B0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t                  field_0x8  (evidence: 0x004EB8C0, 0x006C84B0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    field_0x8  (evidence: 0x00413750) // CONFLICT: multiple definitions at +0x8
     // +0x8   float                    floatArg  (evidence: 0x007DEC80) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t mode (compared with 1 to pick the stride/limit formula)  (evidence: 0x00796660) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    getterContext  (evidence: 0x007051F0) // CONFLICT: multiple definitions at +0x8
@@ -734,7 +735,7 @@ struct Unknown_Fields {
     // +0xC   void*                    field_0x0c  (evidence: 0x00438F30, 0x004473F0, 0x0049EEE0, 0x004FAD60, 0x00507850, 0x0053E290, 0x00585120, 0x0058A9A0, 0x0058AA20, 0x005B2130, 0x005B38C0, 0x005B3970, 0x005B3A20, 0x005B7040, 0x00642530, 0x007008B0, 0x00700920, 0x00700960, 0x00715660, 0x0071B7E0, 0x0071B870, 0x0071B910, 0x0071C3A0, 0x0071C4E0, 0x0071C500, 0x0071C530, 0x0071C560, 0x0071C5A0, 0x0071C5C0, 0x0071C640, 0x0071C740, 0x0071C750, 0x0071C8D0, 0x0071C970, 0x007855E0, 0x007D5A40) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 field_0xC  (evidence: 0x0046CE90, 0x00488E30, 0x004A2930, 0x004B21D0, 0x0059F920, 0x005FCC10, 0x00639730, 0x00695740) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    field_0xC  (evidence: 0x006D8E70, 0x0071CAD0, 0x0071CD00, 0x0071CDA0, 0x0071CDF0) // CONFLICT: multiple definitions at +0xC
-    // +0xC   void*                    field_0xc  (evidence: 0x007D48A0, 0x007D4B20, 0x007D8470, 0x007DAD70) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void*                    field_0xc  (evidence: 0x00413750, 0x007D48A0, 0x007D4B20, 0x007D8470, 0x007DAD70) // CONFLICT: multiple definitions at +0xC
     // +0xC   DWORD                    flags  (evidence: 0x007CAF70, 0x007CCC80) // CONFLICT: multiple definitions at +0xC
     // +0xC   u32                      flags  (evidence: 0x007CAF70, 0x007CCC30) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 flags  (evidence: 0x0079B5B0, 0x007AF240) // CONFLICT: multiple definitions at +0xC

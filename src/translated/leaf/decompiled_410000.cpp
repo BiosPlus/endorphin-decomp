@@ -5891,3 +5891,55 @@ uint32_t fn_0041AE00(void* self, const uint32_t* val) {
     return slot + 4;
 }
 } // namespace lift_0041AE00
+
+// [0x00413750] sub_00413750 (146 bytes)
+namespace lift_00413750 {
+// Known callee 0x00412CE0: Unknown::updateCountFromVector
+extern void ext_00412CE0(void* self);
+// Known callee 0x00413230: SumOrMaxElementField28
+extern void ext_00413230(void* self);
+// Known callee 0x0041A920: Unknown::push_back_0041A920 (4-byte element; asm passes a pointer to the value)
+extern void ext_0041A920(void* self, const uint32_t* valuePtr);
+// Known callee 0x0059A140: sub_0059A140 (range-insert helper; args: out, pos=vector base, count=new end pointer, value pointer)
+extern void ext_0059A140(void* self, void* out, void* pos, void* newEnd, const uint32_t* valuePtr);
+// Listed as a callee in metadata, but the original bytes never call 0x0041AE00; referenced by address only.
+extern void ext_0041AE00();
+// Data referenced by the original asm's MSVC debug-check slot (_invalid_parameter_noinfo) and an unused rdata constant.
+extern int mem_00925134;
+extern int mem_00924084;
+
+// @name Unknown::appendValueAndRefresh_00413750
+// @class Unknown
+// @summary If value is nonzero, appends count copies of value to the vector at self+0x4 (push_back when it exactly fills to the end, otherwise range-insert), then refreshes the summary fields via ext_00413230 and ext_00412CE0; returns false when value is zero.
+// @field Unknown +0x08 void* field_0x8
+// @field Unknown +0x0C void* field_0xc
+bool fn_00413750(void* self, uint32_t value, uint32_t count) {
+    // Address-only references to metadata-listed symbols the bytes do not touch; no runtime effect.
+    (void)&ext_0041AE00;
+    (void)&mem_00925134;
+    (void)&mem_00924084;
+
+    if (value == 0) {
+        return false;
+    }
+
+    // Vector header lives at self+0x4; its finish/end-of-storage pointers are at +0x8 and +0xC.
+    // The MSVC iterator-debug validity checks (calls through _invalid_parameter_noinfo) are
+    // boilerplate that only fire on corrupted state, so they are not reproduced.
+    void* vec = static_cast<uint8_t*>(self) + 0x4;
+    uint8_t* last = static_cast<uint8_t*>(lift_field<void*>(self, 0x8));
+    uint8_t* end = static_cast<uint8_t*>(lift_field<void*>(self, 0xC));
+    uint8_t* newLast = last + static_cast<size_t>(count) * 4u;
+
+    if (newLast == end) {
+        ext_0041A920(vec, &value);
+    } else {
+        uint32_t outSlot = 0;
+        ext_0059A140(vec, &outSlot, vec, newLast, &value);
+    }
+
+    ext_00413230(self);
+    ext_00412CE0(self);
+    return true;
+}
+} // namespace lift_00413750
