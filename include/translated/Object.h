@@ -29,6 +29,7 @@ struct Object_Fields {
     // +0x0   uint32_t                 vtable_0097D99C  (evidence: 0x00645E20) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    vtbl  (evidence: 0x0071130C) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 vtbl0  (evidence: 0x005F14E0, 0x005F1530, 0x005F1580) // CONFLICT: multiple definitions at +0x0
+    // +0x4   uint32_t                 count  (evidence: 0x007AD5E0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t                  dirty  (evidence: 0x005B1D60) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t                  enabled  (evidence: 0x00532900) // CONFLICT: multiple definitions at +0x4
     // +0x4   int32_t                  field_0x04  (evidence: 0x00533F10) // CONFLICT: multiple definitions at +0x4
@@ -50,6 +51,7 @@ struct Object_Fields {
     // +0x8   uint8_t                  field_0x08  (evidence: 0x00521B00) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    field_0x08  (evidence: 0x00809DF0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 length_plus_one  (evidence: 0x0080FBC0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   int32_t                  refCount  (evidence: 0x007AD5E0) // CONFLICT: multiple definitions at +0x8
     // +0x8   float                    vec4_x  (evidence: 0x00532900) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    vtable3  (evidence: 0x00682FD0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 vtable_0097D954  (evidence: 0x00645E20) // CONFLICT: multiple definitions at +0x8

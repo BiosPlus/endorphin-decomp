@@ -3084,3 +3084,49 @@ void* fn_007ADD00(void* self, void* oldPtr, uint32_t newSize) {
     return ext_0078D0C0(self, &local, oldPtr, newSize);
 }
 } // namespace lift_007ADD00
+
+// [0x007AD5E0] sub_007AD5E0 (128 bytes)
+namespace lift_007AD5E0 {
+// Known callee 0x0078CD30: createPoolAllocator_0078CD30 (Allocates and initializes a 0x28-byte pool allocator and registers it in the global DynamicArray at 0x00B60DBC.)
+extern void* ext_0078CD30(uint32_t blockSize, uint32_t align, uint32_t flags, uint32_t maxSize);
+// Known callee 0x007AD540: PoolAllocator::AllocAlignedWithStackBacking (Allocates an aligned block from the PoolAllocator in ecx, using a stack-local backing-allocator object whose vtable is mem_009989E0; returns AllocAligned's result.)
+extern void* ext_007AD540(void* self, uint32_t size);
+// Known callee 0x007AD660: releaseIfUnused (Releases a pool-allocated pointer held at +0x00 if its reference count at +0x08 is zero.)
+extern void ext_007AD660(void* self);
+// Global pool allocator pointer at 0x00B61680.
+extern void* mem_00B61680;
+
+// @name PoolAllocator::reallocateCopyOnShared_007AD5E0
+// @class Unknown
+// @summary Copy-on-write reallocation: if the object referenced by the slot at self has refcount > 1, allocates a new block from the global pool sized 4*count+0xc, copies the old block into it, drops the old refcount (releasing it when it reaches zero), and stores the new block in the slot with refcount 1.
+// @field Self +0x00 void* ptr
+// @field Object +0x04 uint32_t count
+// @field Object +0x08 int32_t refCount
+void fn_007AD5E0(void* self) {
+    void** slot = reinterpret_cast<void**>(self);
+    void* obj = *slot;
+
+    if (lift_field<int32_t>(obj, 0x8) <= 1) {
+        return;
+    }
+
+    uint32_t count = lift_field<uint32_t>(obj, 0x4);
+    uint32_t size = count * 4u + 0xcu;
+
+    if (mem_00B61680 == nullptr) {
+        mem_00B61680 = ext_0078CD30(0x20000, 2, 0, 0x200000);
+    }
+
+    void* newObj = ext_007AD540(mem_00B61680, size);
+    std::memcpy(newObj, obj, size);
+
+    int32_t remaining = lift_field<int32_t>(obj, 0x8) - 1;
+    lift_field<int32_t>(obj, 0x8) = remaining;
+    if (remaining == 0) {
+        ext_007AD660(self);
+    }
+
+    *slot = newObj;
+    lift_field<int32_t>(newObj, 0x8) = 1;
+}
+} // namespace lift_007AD5E0
