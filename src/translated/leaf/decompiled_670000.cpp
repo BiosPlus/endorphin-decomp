@@ -7255,3 +7255,32 @@ void* __thiscall fn_00674590(void* self, void* out) {
     return out;
 }
 } // namespace lift_00674590
+
+// [0x0067B9B0]
+namespace lift_0067B9B0 {
+extern uint32_t ext_00640110(uint32_t self, uint32_t name);
+extern void ext_00640BC0(uint32_t self, float value);
+
+extern uint32_t mem_00A9FAE8;
+extern uint32_t mem_00A9FAEC;
+extern uint32_t mem_00A9FAF4;
+
+// @name Unknown::feedFieldsToChild_0067B9B0
+// @class Unknown
+// @summary Looks up three child objects by global name keys via ext_00640110 and passes the float fields +0x00/+0x04/+0x08 to ext_00640BC0 on each; returns the receiver argument.
+// @field Unknown +0x00 float field_0x00
+// @field Unknown +0x04 float field_0x04
+// @field Unknown +0x08 float field_0x08
+uint32_t fn_0067B9B0(void* self, uint32_t arg) {
+    uint32_t child = ext_00640110(arg, mem_00A9FAE8);
+    ext_00640BC0(child, lift_field<float>(self, 0x00));
+
+    child = ext_00640110(arg, mem_00A9FAEC);
+    ext_00640BC0(child, lift_field<float>(self, 0x04));
+
+    child = ext_00640110(arg, mem_00A9FAF4);
+    ext_00640BC0(child, lift_field<float>(self, 0x08));
+
+    return arg;
+}
+} // namespace lift_0067B9B0
