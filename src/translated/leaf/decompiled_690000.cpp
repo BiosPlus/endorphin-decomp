@@ -4603,3 +4603,62 @@ bool fn_00696C30(std::istream& in, std::string& out, const std::string& sep) {
     return false;
 }
 } // namespace lift_00696C30
+
+// [0x00694900] sub_00694900 (361 bytes)
+namespace lift_00694900 {
+// @name Matrix3x3::invertInPlace
+// @class Matrix3x3
+// @summary Inverts a row-major 3x3 float matrix in place via adjugate/determinant; on a singular matrix writes identity and returns false.
+// @field Matrix3x3 +0x00 float m00
+// @field Matrix3x3 +0x04 float m01
+// @field Matrix3x3 +0x08 float m02
+// @field Matrix3x3 +0x0c float m10
+// @field Matrix3x3 +0x10 float m11
+// @field Matrix3x3 +0x14 float m12
+// @field Matrix3x3 +0x18 float m20
+// @field Matrix3x3 +0x1c float m21
+// @field Matrix3x3 +0x20 float m22
+bool fn_00694900(void* self) {
+    float* m = static_cast<float*>(self);
+
+    // Load all nine elements before any write, as the original does.
+    const double a = m[0], b = m[1], c = m[2];
+    const double d = m[3], e = m[4], f = m[5];
+    const double g = m[6], h = m[7], i = m[8];
+
+    // Cofactors of the matrix.
+    const double c00 = e * i - f * h;
+    const double c01 = f * g - d * i;
+    const double c02 = d * h - e * g;
+    const double c10 = c * h - b * i;
+    const double c11 = a * i - c * g;
+    const double c12 = b * g - a * h;
+    const double c20 = b * f - c * e;
+    const double c21 = c * d - a * f;
+    const double c22 = a * e - b * d;
+
+    // Determinant by expansion along column 0.
+    const double det = a * c00 + d * c10 + g * c20;
+
+    // NaN compares unequal to zero here, so it takes the invert path, as in the original.
+    if (det == 0.0) {
+        m[0] = 1.0f; m[1] = 0.0f; m[2] = 0.0f;
+        m[3] = 0.0f; m[4] = 1.0f; m[5] = 0.0f;
+        m[6] = 0.0f; m[7] = 0.0f; m[8] = 1.0f;
+        return false;
+    }
+
+    // Inverse = adjugate / det, stored row-major (inverse[r][c] = cofactor[c][r] / det).
+    const double r = 1.0 / det;
+    m[0] = static_cast<float>(c00 * r);
+    m[1] = static_cast<float>(c10 * r);
+    m[2] = static_cast<float>(c20 * r);
+    m[3] = static_cast<float>(c01 * r);
+    m[4] = static_cast<float>(c11 * r);
+    m[5] = static_cast<float>(c21 * r);
+    m[6] = static_cast<float>(c02 * r);
+    m[7] = static_cast<float>(c12 * r);
+    m[8] = static_cast<float>(c22 * r);
+    return true;
+}
+} // namespace lift_00694900

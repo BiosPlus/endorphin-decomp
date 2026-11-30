@@ -10,26 +10,28 @@ namespace lifted_layout {
 struct Matrix3x3_Fields {
     // +0x0   float                    field_0x00  (evidence: 0x00554260, 0x005542B0, 0x00554490) // CONFLICT: multiple definitions at +0x0
     // +0x0   double                   m00  (evidence: 0x006C4220) // CONFLICT: multiple definitions at +0x0
-    // +0x0   float                    m00  (evidence: 0x007C63B0) // CONFLICT: multiple definitions at +0x0
-    // +0x4   float                    field_0x04  (evidence: 0x00554260, 0x005542B0, 0x00554490)
+    // +0x0   float                    m00  (evidence: 0x00694900, 0x007C63B0) // CONFLICT: multiple definitions at +0x0
+    // +0x4   float                    field_0x04  (evidence: 0x00554260, 0x005542B0, 0x00554490) // CONFLICT: multiple definitions at +0x4
+    // +0x4   float                    m01  (evidence: 0x00694900) // CONFLICT: multiple definitions at +0x4
     // +0x8   float                    field_0x08  (evidence: 0x00554260, 0x005542B0, 0x00554490) // CONFLICT: multiple definitions at +0x8
     // +0x8   double                   m01  (evidence: 0x006C4220) // CONFLICT: multiple definitions at +0x8
+    // +0x8   float                    m02  (evidence: 0x00694900) // CONFLICT: multiple definitions at +0x8
     // +0xC   float                    field_0x0C  (evidence: 0x00554490) // CONFLICT: multiple definitions at +0xC
     // +0xC   float                    field_0x0c  (evidence: 0x00554260, 0x005542B0) // CONFLICT: multiple definitions at +0xC
-    // +0xC   float                    m10  (evidence: 0x007C63B0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   float                    m10  (evidence: 0x00694900, 0x007C63B0) // CONFLICT: multiple definitions at +0xC
     // +0x10  float                    field_0x10  (evidence: 0x00554260, 0x005542B0, 0x00554490) // CONFLICT: multiple definitions at +0x10
     // +0x10  double                   m02  (evidence: 0x006C4220) // CONFLICT: multiple definitions at +0x10
-    // +0x10  float                    m11  (evidence: 0x007C63B0) // CONFLICT: multiple definitions at +0x10
+    // +0x10  float                    m11  (evidence: 0x00694900, 0x007C63B0) // CONFLICT: multiple definitions at +0x10
     // +0x14  float                    field_0x14  (evidence: 0x00554260, 0x005542B0, 0x00554490) // CONFLICT: multiple definitions at +0x14
-    // +0x14  float                    m12  (evidence: 0x007C63B0) // CONFLICT: multiple definitions at +0x14
+    // +0x14  float                    m12  (evidence: 0x00694900, 0x007C63B0) // CONFLICT: multiple definitions at +0x14
     // +0x18  float                    field_0x18  (evidence: 0x00554260, 0x005542B0, 0x00554490) // CONFLICT: multiple definitions at +0x18
-    // +0x18  float                    m20  (evidence: 0x007C63B0) // CONFLICT: multiple definitions at +0x18
+    // +0x18  float                    m20  (evidence: 0x00694900, 0x007C63B0) // CONFLICT: multiple definitions at +0x18
     // +0x1C  float                    field_0x1C  (evidence: 0x00554490) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  float                    field_0x1c  (evidence: 0x00554260, 0x005542B0) // CONFLICT: multiple definitions at +0x1C
-    // +0x1C  float                    m21  (evidence: 0x007C63B0) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  float                    m21  (evidence: 0x00694900, 0x007C63B0) // CONFLICT: multiple definitions at +0x1C
     // +0x20  float                    field_0x20  (evidence: 0x00554260, 0x005542B0, 0x00554490) // CONFLICT: multiple definitions at +0x20
     // +0x20  double                   m10  (evidence: 0x006C4220) // CONFLICT: multiple definitions at +0x20
-    // +0x20  float                    m22  (evidence: 0x007C63B0) // CONFLICT: multiple definitions at +0x20
+    // +0x20  float                    m22  (evidence: 0x00694900, 0x007C63B0) // CONFLICT: multiple definitions at +0x20
     // +0x28  double                   m11  (evidence: 0x006C4220)
     // +0x30  double                   m12  (evidence: 0x006C4220)
     // +0x40  double                   m20  (evidence: 0x006C4220)
