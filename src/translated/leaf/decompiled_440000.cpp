@@ -4,6 +4,7 @@
 #include <string>
 #include <cstdint>
 #include <cstring>
+#include <cstddef>
 
 // [0x004409D0] sub_004409D0 (10 bytes)
 namespace lift_004409D0 {
@@ -4672,3 +4673,99 @@ double fn_00443A10(void* self, int32_t x, int32_t /*stack arg 2: popped by ret 8
     return torn_acc_d_read(acc, d);
 }
 } // namespace lift_00443A10
+
+// [0x00445EA0]
+namespace lift_00445EA0 {
+// Known callee 0x006AD940: sub_006AD940 (4B; takes its argument in ecx, returns eax).
+extern uint32_t ext_006AD940(uint32_t key);
+// Known callee 0x00492550: IsStateOneWithNonZeroField8 (Returns 1 if the dword at self+0x00 equals 1 and the dword at self+0x08 is nonzero, else 0.)
+extern int32_t ext_00492550(uint32_t self);
+// Known callee 0x0045D240: sub_0045D240 (39B; thiscall on self, takes (entry, lresult) on the stack).
+extern void ext_0045D240(uint32_t self, uint32_t entry, int32_t result);
+// Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
+extern uint32_t ext_00594000(void);
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
+extern void* ext_006A6E9E(void* obj, std::ptrdiff_t vfdelta, const void* srcType,
+                              const void* dstType, int isReference);
+extern uintptr_t mem_00925134; // IAT slot: MSVCR80!_invalid_parameter_noinfo
+extern uintptr_t mem_00925694; // IAT slot: USER32!SendMessageA
+
+using SendMessageAFn = LRESULT(__stdcall*)(HWND, UINT, WPARAM, LPARAM);
+using InvalidParamFn = void(__cdecl*)();
+// Virtual slot at byte offset 0x28 of the dynamic_cast result; returns a bool in al.
+using BoolSlotFn = uint8_t(*)(void* self);
+
+static inline void* as_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+static inline void invalid_parameter() {
+    reinterpret_cast<InvalidParamFn>(mem_00925134)();
+}
+
+// @name Unknown::sendNotifyForUnmatchedEntries
+// @class Unknown
+// @summary Walks the 32-bit entry vector at global+0x80..+0x84; for each entry that dynamic_casts to the target RTTI type and is not matched by the global's +0x26c check, sends WM_(0x110A) to self's hwnd and forwards the entry and the SendMessage result to sub_0045D240 on self+0x15c.
+// @field Unknown +0x17c uint32_t hwnd
+// @field Unknown +0x80 uint32_t entriesBegin
+// @field Unknown +0x84 uint32_t entriesEnd
+// @field Unknown +0x26c uint32_t field_0x26c
+// @field Unknown +0x00 void** vtable
+void fn_00445EA0(void* self) {
+    const uint32_t selfAddr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+    void* g = as_ptr(ext_00594000());
+    // Vector control block lives in the global object: begin at +0x80, end at +0x84.
+    uint32_t cursor = lift_field<uint32_t>(g, 0x80);
+
+    for (;;) {
+        if (cursor > lift_field<uint32_t>(g, 0x84)) {
+            invalid_parameter();
+        }
+        if (lift_field<uint32_t>(g, 0x80) > lift_field<uint32_t>(g, 0x84)) {
+            invalid_parameter();
+        }
+        if (cursor == lift_field<uint32_t>(g, 0x84)) {
+            break;
+        }
+        if (cursor >= lift_field<uint32_t>(g, 0x84)) {
+            invalid_parameter();
+        }
+
+        uint32_t entry = *reinterpret_cast<uint32_t*>(as_ptr(cursor));
+        void* obj = ext_006A6E9E(as_ptr(entry), 0,
+                                 reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00A2E2BCu)),
+                                 reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00A2FB54u)),
+                                 0);
+
+        if (obj != nullptr) {
+            void** vtable = *reinterpret_cast<void***>(obj);
+            auto slot = reinterpret_cast<BoolSlotFn>(
+                *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(vtable) + 0x28));
+            bool matched = false;
+            if (slot(obj) != 0) {
+                void* g2 = as_ptr(ext_00594000());
+                uint32_t key = lift_field<uint32_t>(g2, 0x26c);
+                matched = ext_00492550(ext_006AD940(key)) != 0;
+            }
+
+            if (!matched) {
+                auto sendMessageA = reinterpret_cast<SendMessageAFn>(mem_00925694);
+                LRESULT result = sendMessageA(
+                    reinterpret_cast<HWND>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x17c))),
+                    0x110A, 0, 0);
+
+                if (cursor >= lift_field<uint32_t>(g, 0x84)) {
+                    invalid_parameter();
+                }
+                uint32_t entryAgain = *reinterpret_cast<uint32_t*>(as_ptr(cursor));
+                ext_0045D240(selfAddr + 0x15C, entryAgain, static_cast<int32_t>(result));
+            }
+        }
+
+        if (cursor >= lift_field<uint32_t>(g, 0x84)) {
+            invalid_parameter();
+        }
+        cursor += 4;
+    }
+}
+} // namespace lift_00445EA0
