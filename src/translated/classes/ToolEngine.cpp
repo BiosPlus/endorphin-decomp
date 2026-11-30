@@ -1427,3 +1427,35 @@ extern void fn_00481CE0(void* self, void* vec, uint32_t flags) {
     }
 }
 } // namespace lift_00481CE0
+
+// [0x00481EF0]
+namespace lift_00481EF0 {
+extern void* ext_00494000(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+extern void ext_004B07E0(void* self, void* out, uint32_t a, uint32_t b, void* c, void* d);
+extern void ext_006A5C5C(void* p);
+extern void ext_004A5850(void* self);
+
+// @name ToolEngine::vfunc_0
+// @class ToolEngine
+// @summary Initializes two triples and a temp buffer, calls sub_004B07E0 on member +0x8, frees the temp buffer, and invokes sub_004A5850 on delegate_0x3B4.
+// @field ToolEngine +0x08 uint8_t field_0x08
+// @field ToolEngine +0x3B4 void* delegate_0x3B4
+extern void fn_00481EF0(void* self) {
+    uint32_t triple1[3];
+    uint32_t triple2[3];
+    uint32_t tmp[4] = {0, 0, 0, 0};
+
+    ext_00494000(triple1, 0xFFFFFFFFu, 0, 0);
+    ext_00494000(triple2, 0, 0, 0);
+
+    void* member = reinterpret_cast<char*>(self) + 0x8;
+    ext_004B07E0(member, tmp, 0, 0, triple2, triple1);
+
+    if (tmp[1] != 0) {
+        ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(tmp[1])));
+    }
+
+    void* delegate = *reinterpret_cast<void**>(reinterpret_cast<char*>(self) + 0x3B4);
+    ext_004A5850(delegate);
+}
+} // namespace lift_00481EF0
