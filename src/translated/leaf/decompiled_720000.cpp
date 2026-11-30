@@ -2376,3 +2376,67 @@ void fn_0072B990(void* self) {
     ext_006DC2C0(self);
 }
 } // namespace lift_0072B990
+
+// [0x00724190] sub_00724190 (208 bytes)
+namespace lift_00724190 {
+// MSVCR80 IAT slot for _stricmp (0x9251D0); holds the function pointer.
+extern void* mem_009251D0;
+
+// @name Unknown::readTaggedHeader_00724190
+// @class Unknown
+// @summary Asks the stream at this+0x10 whether it has data; if so reads a 21-byte tag and compares it case-insensitively to the literal at 0x00AACDF4. Reads a 1-byte skipped byte, a 1-byte big-endian flag, and a 4-byte value (byte-swapped when the flag is set). On tag match stores the flag at +0x16 and the value at +0x04 and returns 1; otherwise releases the stream handle via vtable slot 10 and returns 0.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x10 void* field_0x10
+// @field Unknown +0x16 uint8_t field_0x16
+uint8_t fn_00724190(void* self) {
+    using HasDataFn = uint8_t (*)(void* obj);
+    using GetHandleFn = uint32_t (*)(void* obj);
+    using ReadFn = void (*)(void* obj, void* buf, uint32_t count);
+    using ReleaseFn = void (*)(void* obj, uint32_t handle);
+    using StricmpFn = int (*)(const char* a, const char* b);
+
+    void* const stream = lift_field<void*>(self, 0x10);
+    void* const vtbl = lift_field<void*>(stream, 0);
+
+    if (reinterpret_cast<HasDataFn>(lift_field<void*>(vtbl, 0x2C))(stream) == 0) {
+        return 0;
+    }
+
+    const uint32_t handle = reinterpret_cast<GetHandleFn>(lift_field<void*>(vtbl, 0x24))(stream);
+    const ReadFn read = reinterpret_cast<ReadFn>(lift_field<void*>(vtbl, 0x14));
+
+    char tag[0x16] = {};
+    read(stream, tag, 0x15);
+
+    const StricmpFn stricmp_fn = *reinterpret_cast<StricmpFn*>(&mem_009251D0);
+    uint8_t matched = 0;
+    if (stricmp_fn(tag, reinterpret_cast<const char*>(uintptr_t{0x00AACDF4})) == 0) {
+        matched = 1;
+    }
+
+    uint8_t skipped = 0;
+    read(stream, &skipped, 1);
+
+    uint8_t flag = 0;
+    read(stream, &flag, 1);
+    const uint8_t bigEndian = (flag != 0) ? 1 : 0;
+
+    uint32_t value = 0;
+    read(stream, &value, 4);
+    if (bigEndian != 0) {
+        value = ((value >> 24) & 0x000000FFu) |
+                ((value >> 8) & 0x0000FF00u) |
+                ((value << 8) & 0x00FF0000u) |
+                ((value << 24) & 0xFF000000u);
+    }
+
+    if (matched == 1) {
+        lift_field<uint8_t>(self, 0x16) = bigEndian;
+        lift_field<uint32_t>(self, 0x04) = value;
+        return 1;
+    }
+
+    reinterpret_cast<ReleaseFn>(lift_field<void*>(vtbl, 0x28))(stream, handle);
+    return 0;
+}
+} // namespace lift_00724190
