@@ -7889,3 +7889,55 @@ void fn_006088E0(void* self, const char* name) {
     dtor(str);
 }
 } // namespace lift_006088E0
+
+// [0x00608830] sub_00608830 (165 bytes)
+namespace lift_00608830 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern void ext_00475960();
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void ext_0067A670();
+extern int mem_00B47810;
+extern int mem_00B4780C;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// Stack frame of the original: two DWORD slots followed by the temporary std::string (0x1C bytes).
+struct InsertNameFrame {
+    DWORD slotB;               // original [esp+0x08]: caller's ESI value slot
+    DWORD slotA;               // original [esp+0x0C]: holds address of static object
+    unsigned char str[0x1C];   // temporary std::string built from the name argument
+};
+
+// @name Unknown::InsertNameIntoSortedVectorThrowing_00608830
+// @class Unknown
+// @summary Lazily initializes the static object at 0x00B4780C, builds a temporary std::string from the name, inserts it into the sorted vector in self with throw-on-duplicate, then destroys the temporary.
+// @field Unknown +0x00 void* field_0x00
+void fn_00608830(void* self, const char* name) {
+    // One-time initialization guarded by bit 0 of the byte at 0x00B47810.
+    uint8_t* guard = reinterpret_cast<uint8_t*>(&mem_00B47810);
+    if ((*guard & 0x01) == 0) {
+        *guard |= 0x01;
+        // Stored value is the caller's ESI in the original; it is overwritten below.
+        using StoreFn = DWORD(__thiscall*)(void*, DWORD);
+        reinterpret_cast<StoreFn>(&ext_0067A670)(&mem_00B4780C, 0);
+        *reinterpret_cast<DWORD*>(&mem_00B4780C) = 0x00971434;
+    }
+
+    InsertNameFrame frame;
+    frame.slotA = static_cast<DWORD>(reinterpret_cast<uintptr_t>(&mem_00B4780C));
+    frame.slotB = 0;
+
+    // Construct temporary std::string from name (MSVCP80 ctor via IAT slot).
+    using CtorFn = void(__thiscall*)(void*, const char*);
+    (*reinterpret_cast<CtorFn*>(&mem_00924FE4))(frame.str, name);
+
+    // Insert into the sorted vector owned by self (throw on duplicate).
+    using InsertFn = bool(__thiscall*)(void*, const void*, const void*, bool);
+    void* vec = *reinterpret_cast<void**>(self);
+    reinterpret_cast<InsertFn>(&ext_00475960)(vec, &frame.slotA, &frame.slotB, true);
+
+    // Destroy the temporary std::string (MSVCP80 dtor via IAT slot).
+    using DtorFn = void(__thiscall*)(void*);
+    (*reinterpret_cast<DtorFn*>(&mem_00924FF4))(frame.str);
+}
+} // namespace lift_00608830
