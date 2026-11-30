@@ -4458,3 +4458,89 @@ extern void* __thiscall fn_006C7A10(void* self, void* out_obj) {
     return out_obj;
 }
 } // namespace lift_006C7A10
+
+// [0x006CA940] sub_006CA940 (336 bytes)
+namespace lift_006CA940 {
+// Known callee 0x006CA6A0: sub_006CA6A0 (Getter returning int32_t field at offset +0x24.)
+extern int32_t __thiscall ext_006CA6A0(void* self);
+// Known callee 0x006C9F70: sub_006C9F70 (Getter returning float field at offset +0x14.)
+extern float __thiscall ext_006C9F70(void* self);
+// Known callee 0x006CD330: setField14AndNotify (Stores a 32-bit value at +0x14, calls ext_006D03E0(self, 1, -1), and increments the counter at +0x18.)
+extern uint32_t __thiscall ext_006CD330(void* self, uint32_t value);
+// Known callee 0x006CA020: Unknown::getEntryPtr (Returns self->field_0x20[n / 100] + 40 * (n % 25), using signed division/modulo on the int argument n.)
+extern void* __thiscall ext_006CA020(void* self, int32_t n);
+// Known callee 0x006CA060: sub_006CA060 (Takes one stack index argument and returns a pointer; used as an entry lookup here.)
+extern void* __thiscall fn_006CA060(void* self, int32_t n);
+// Known callee 0x006C9F50: Unknown::GetFlagBit16 (Returns bit 16 of the dword at this+0x10 as a 0/1 byte.)
+extern uint8_t __thiscall ext_006C9F50(const void* self);
+// Known callee 0x006C9E90: Unknown::ScaleFloatField (Multiplies the float at [this+0x00] by the float argument and stores it back in place.)
+extern void __thiscall ext_006C9E90(void* self, float factor);
+// Known callee 0x006C9EA0: Unknown::ScaleFirstTwoValues (Scales the first two float parameters by a given factor when flag bits match 0x8 and 0x400/0xC00.)
+extern void __thiscall ext_006C9EA0(void* self, float scale);
+// Known callee 0x006CA4F0: sub_006CA4F0 (Auto-lifted identical-shape clone of 0x00711A90 (Unknown::TestFlag0x08At0x78).)
+extern bool __thiscall ext_006CA4F0(void* self);
+// Known callee 0x006D03E0: sub_006D03E0 (Updates an embedded RangeTracker at +0x54, increments counters at +0x18, and invokes registered callbacks if enabled.)
+extern void __thiscall ext_006D03E0(void* self, uint32_t mask, int32_t value);
+// Known callee 0x006CA520: Unknown::resetCountersAndEnable (Resets the two range fields at +0x48/+0x4c, increments the counter at +0x18, then calls ext_006D0370 with flag=1.)
+extern uint32_t __thiscall ext_006CA520(void* self);
+
+// @name Unknown::scaleEntriesAndUpdateRange
+// @class Unknown
+// @summary Scales per-entry floats (selected by a flag) and refreshes the embedded range tracker from the first/last flagged entry indices.
+// @field Unknown +0x1D uint8_t field_0x1D
+// @field Unknown +0x24 int32_t field_0x24
+// @field Unknown +0x48 int32_t field_0x48
+// @field Unknown +0x4C int32_t field_0x4C
+uint32_t fn_006CA940(void* self, uint8_t flag, float scale) {
+    lift_field<uint8_t>(self, 0x1D) = 0;
+    lift_field<int32_t>(self, 0x48) = -1;
+    lift_field<int32_t>(self, 0x4C) = 0x7FFFFFFF;
+
+    int32_t first = -1;   // asm [esp+0x14]
+    int32_t last = -1;    // asm [esp+0x18]
+    int32_t flagged = 0;  // asm [esp+0x10]
+
+    // Local helper mirroring the repeated "scale float, then setField14" block.
+    auto setField14Scaled = [&]() {
+        float v = ext_006C9F70(self) * scale;
+        ext_006CD330(self, std::bit_cast<uint32_t>(v));
+    };
+
+    if (ext_006CA6A0(self) != 0) {
+        if (flag != 0) {
+            const int32_t count = lift_field<int32_t>(self, 0x24);
+            for (int32_t i = 0; i < count; ++i) {
+                if (ext_006C9F50(fn_006CA060(self, i)) != 0) {
+                    void* entry = fn_006CA060(self, i);
+                    ext_006C9E90(entry, scale);
+                    ext_006C9EA0(entry, scale);
+                    if (flagged != 0) {
+                        last = i;
+                    } else {
+                        first = i;
+                    }
+                    ++flagged;
+                }
+            }
+        } else {
+            setField14Scaled();
+            for (int32_t i = 0; i < lift_field<int32_t>(self, 0x24); ++i) {
+                void* entry = ext_006CA020(self, i);
+                ext_006C9E90(entry, scale);
+                ext_006C9EA0(entry, scale);
+            }
+            first = 0;
+            last = lift_field<int32_t>(self, 0x24) - 1;
+        }
+    } else if (flag == 0) {
+        setField14Scaled();
+    }
+
+    lift_field<uint8_t>(self, 0x1D) = 1;
+    ext_006CA4F0(self);
+    ext_006D03E0(self, 0x10, first);
+    ext_006D03E0(self, 0x10, last);
+    ext_006CA520(self);
+    return 0;
+}
+} // namespace lift_006CA940
