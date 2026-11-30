@@ -4941,3 +4941,37 @@ void* fn_004AF600(void* self, void* owner) {
     return self;
 }
 } // namespace lift_004AF600
+
+// [0x004A7B40]
+namespace lift_004A7B40 {
+extern void ext_004A7560(void* a1, void* self);
+extern void __thiscall ext_00451670(void* self, const uint32_t* target);
+extern void ext_006A5C5C(void* ptr);
+extern void (*mem_00925134)(void);
+
+// @name eraseClearedEntries
+// @summary Collects entries from a1 via clearAndReleaseTypedEntries, erases each from a1, and frees the temporary buffer.
+void __cdecl fn_004A7B40(void* a1) {
+    struct TempVector {
+        void* reserved;
+        uint32_t* begin;
+        uint32_t* end;
+        uint32_t* cap;
+    } vec = {nullptr, nullptr, nullptr, nullptr};
+
+    ext_004A7560(a1, &vec);
+
+    if (vec.begin > vec.end) {
+        mem_00925134();
+    }
+
+    for (uint32_t* it = vec.begin; it != vec.end; ++it) {
+        uint32_t val = *it;
+        ext_00451670(a1, &val);
+    }
+
+    if (vec.begin != nullptr) {
+        ext_006A5C5C(vec.begin);
+    }
+}
+} // namespace lift_004A7B40
