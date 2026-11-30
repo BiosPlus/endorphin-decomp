@@ -8,7 +8,8 @@
 // Recovered field layout for EntryList:
 namespace lifted_layout {
 struct EntryList_Fields {
-    // +0x8   int32_t                  count  (evidence: 0x00729A00)
-    // +0x18  uint32_t                 data_ptr  (evidence: 0x00729A00)
+    // +0x10  void*                    entries  (evidence: 0x007097C0)
+    // +0x14  int32_t                  startIndex  (evidence: 0x007097C0)
+    // +0x18  int32_t                  count  (evidence: 0x007097C0)
 };
 } // namespace lifted_layout

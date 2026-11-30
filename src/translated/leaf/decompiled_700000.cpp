@@ -6937,3 +6937,69 @@ uint32_t __thiscall fn_00706A70(void* self, uint32_t arg1, uint32_t arg2) {
     return entry[1];
 }
 } // namespace lift_00706A70
+
+// [0x007097C0]
+namespace lift_007097C0 {
+// @name checkAllEntriesAcceptSelf
+// @summary Checks whether all valid entries in the list returned by findOrCreateAcceptingEntry accept self via vfunc +0x11C.
+// @field EntryList +0x10 void* entries
+// @field EntryList +0x14 int32_t startIndex
+// @field EntryList +0x18 int32_t count
+// @field EntrySlot +0x00 uint32_t key
+// @field EntrySlot +0x04 void* item
+// @field EntryItem +0x00 uint32_t key
+// @field EntryItem +0x04 void* inner
+// @field InnerObj +0x08 void* delegate
+
+
+extern uint32_t mem_00B5E400;
+extern uint32_t mem_00B5EB78;
+
+extern uint32_t ext_006FC6E0(uint32_t index);
+extern void* __thiscall ext_006FA5A0(void* self, uint32_t arg);
+
+bool __thiscall fn_007097C0(void* self) {
+    uint32_t id = ext_006FC6E0(mem_00B5E400);
+    void* list = ext_006FA5A0(self, id);
+
+    int32_t count = lift_field<int32_t>(list, 0x18);
+    if (count <= 0) {
+        return true;
+    }
+
+    for (int32_t i = 0; i >= 0 && i < count; ++i) {
+        int32_t idx = lift_field<int32_t>(list, 0x14) + i;
+        uint8_t* entries = lift_field<uint8_t*>(list, 0x10);
+        uint8_t* slot = entries + idx * 12;
+
+        void* item = lift_field<void*>(slot, 0x04);
+        if (!item) {
+            return true;
+        }
+        if (lift_field<uint32_t>(item, 0x00) != lift_field<uint32_t>(slot, 0x00)) {
+            return true;
+        }
+        void* inner = lift_field<void*>(item, 0x04);
+        if (!inner) {
+            return true;
+        }
+
+        void* delegate = lift_field<void*>(inner, 0x08);
+        void* candidate = delegate ? delegate : inner;
+
+        using VFunc14 = uint8_t (__thiscall*)(void*, uint32_t);
+        void** vtbl14 = lift_field<void**>(candidate, 0x00);
+        auto fn14 = reinterpret_cast<VFunc14>(vtbl14[0x14 / 4]);
+        if (fn14(candidate, mem_00B5EB78) != 0) {
+            using VFunc11C = uint8_t (__thiscall*)(void*, void*);
+            void** vtbl11C = lift_field<void**>(candidate, 0x00);
+            auto fn11C = reinterpret_cast<VFunc11C>(vtbl11C[0x11C / 4]);
+            if (fn11C(candidate, self) == 0) {
+                return false;
+            }
+        }
+    }
+
+    return true;
+}
+} // namespace lift_007097C0
