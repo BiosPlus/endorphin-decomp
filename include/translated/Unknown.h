@@ -1401,7 +1401,7 @@ struct Unknown_Fields {
     // +0x20  HDC                      hdc  (evidence: 0x004275C0) // CONFLICT: multiple definitions at +0x20
     // +0x20  DWORD                    hwnd  (evidence: 0x00441C10, 0x0044BF00) // CONFLICT: multiple definitions at +0x20
     // +0x20  HWND                     hwnd  (evidence: 0x004030F0, 0x0040BE90, 0x0041FEA0, 0x0041FF10, 0x0042EF30, 0x0043DEE0, 0x0043DFB0, 0x00457460, 0x006A9190, 0x006A92F0, 0x006B0E30, 0x006B1790, 0x006B5320, 0x006B53D0, 0x006B7280, 0x006BA780) // CONFLICT: multiple definitions at +0x20
-    // +0x20  uint32_t                 hwnd  (evidence: 0x0040BEE0, 0x0043CF30) // CONFLICT: multiple definitions at +0x20
+    // +0x20  uint32_t                 hwnd  (evidence: 0x00409470, 0x0040BEE0, 0x0043CF30) // CONFLICT: multiple definitions at +0x20
     // +0x20  void*                    hwnd  (evidence: 0x0043CFA0, 0x0043DEA0, 0x00454AD0) // CONFLICT: multiple definitions at +0x20
     // +0x20  int32_t field_0x20 (pair index id)  (evidence: 0x007C8C50) // CONFLICT: multiple definitions at +0x20
     // +0x20  int32_t                  index  (evidence: 0x004B4EE0) // CONFLICT: multiple definitions at +0x20
@@ -3470,6 +3470,7 @@ struct Unknown_Fields {
     // +0x1AC DWORD                    field_0x1ac  (evidence: 0x006D7E60) // CONFLICT: multiple definitions at +0x1AC
     // +0x1AC uint32_t                 field_0x1ac  (evidence: 0x00413810, 0x006D7C40, 0x0072DBE0, 0x007BF6D0) // CONFLICT: multiple definitions at +0x1AC
     // +0x1AC uint8_t                  field_0x1ac  (evidence: 0x00409320) // CONFLICT: multiple definitions at +0x1AC
+    // +0x1AC uint8_t                  flag_0x1ac  (evidence: 0x00409470) // CONFLICT: multiple definitions at +0x1AC
     // +0x1AC DWORD*                   itemData  (evidence: 0x006D5190) // CONFLICT: multiple definitions at +0x1AC
     // +0x1AD uint32_t                 field_0x1AD  (evidence: 0x0072CE00)
     // +0x1B0 float                    field_0x1B0  (evidence: 0x007C5950, 0x007C8490, 0x007CAF70) // CONFLICT: multiple definitions at +0x1B0

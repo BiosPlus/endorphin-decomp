@@ -5206,3 +5206,38 @@ void fn_004091D0(void* self) {
     }
 }
 } // namespace lift_004091D0
+
+// [0x00409470]
+namespace lift_00409470 {
+extern void ext_004564A0(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2);
+extern void ext_004091D0(void* self);
+extern void ext_00409120(void* self);
+extern uint32_t ext_006A5E00(uint32_t arg0);
+extern const uint32_t mem_00925650;
+extern const uint32_t mem_00925688;
+
+// @name Unknown::forwardAndInvalidate_00409470
+// @class Unknown
+// @summary Forwards args to child-window helper, optionally walks item pairs, updates indices, then invalidates the parent window of +0x20 via InvalidateRect(hwnd, NULL, TRUE).
+// @field Unknown +0x1AC uint8_t flag_0x1ac
+// @field Unknown +0x20 uint32_t hwnd
+extern uint32_t __thiscall fn_00409470(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2) {
+    uint8_t* p = static_cast<uint8_t*>(self);
+    ext_004564A0(self, arg0, arg1, arg2);
+    if (*(p + 0x1ac) != 0) {
+        ext_004091D0(self);
+    }
+    ext_00409120(self);
+
+    typedef uint32_t(__stdcall * GetParentFn)(uint32_t);
+    GetParentFn getParent = *reinterpret_cast<GetParentFn*>(const_cast<uint32_t*>(&mem_00925650));
+    uint32_t parent = getParent(*reinterpret_cast<uint32_t*>(p + 0x20));
+
+    uint32_t wnd = ext_006A5E00(parent);
+
+    typedef uint32_t(__stdcall * InvalidateRectFn)(uint32_t, uint32_t, uint32_t);
+    InvalidateRectFn invalidate = *reinterpret_cast<InvalidateRectFn*>(const_cast<uint32_t*>(&mem_00925688));
+    uint8_t* w = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(wnd));
+    return invalidate(*reinterpret_cast<uint32_t*>(w + 0x20), 0u, 1u);
+}
+} // namespace lift_00409470
