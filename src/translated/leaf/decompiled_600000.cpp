@@ -8691,3 +8691,43 @@ void fn_00609590()
     ext_0063C890();
 }
 } // namespace lift_00609590
+
+// [0x0060EDE0] sub_0060EDE0 (169 bytes)
+namespace lift_0060EDE0 {
+extern void* __thiscall ext_0058F200(void* self);
+extern uint32_t mem_00924FE8;
+extern float mem_0093F7B8;
+
+// @name AnimatableTransformSubclass::AnimatableTransformSubclass
+// @class AnimatableTransformSubclass
+// @summary Constructor: runs AnimatableTransform base ctor, installs five vtables, default-constructs name string at +0x154, initializes fields at +0x170..+0x17C and +0xE8; returns this.
+// @field AnimatableTransformSubclass +0x00 uint32_t vtable0
+// @field AnimatableTransformSubclass +0x04 uint32_t vtable1
+// @field AnimatableTransformSubclass +0x08 uint32_t vtable2
+// @field AnimatableTransformSubclass +0x0C uint32_t vtable3
+// @field AnimatableTransformSubclass +0xE8 uint32_t field_0xE8
+// @field AnimatableTransformSubclass +0x150 uint32_t vtable4
+// @field AnimatableTransformSubclass +0x154 std::string name
+// @field AnimatableTransformSubclass +0x170 uint32_t field_0x170
+// @field AnimatableTransformSubclass +0x174 float field_0x174
+// @field AnimatableTransformSubclass +0x178 float field_0x178
+// @field AnimatableTransformSubclass +0x17C uint32_t field_0x17C
+void* __thiscall fn_0060EDE0(void* self) {
+    uint8_t* p = static_cast<uint8_t*>(self);
+    ext_0058F200(self);
+    lift_field<uint32_t>(p, 0x150) = 0x928EAC;
+    lift_field<uint32_t>(p, 0x00) = 0x9725AC;
+    lift_field<uint32_t>(p, 0x04) = 0x972564;
+    lift_field<uint32_t>(p, 0x08) = 0x972524;
+    lift_field<uint32_t>(p, 0x0C) = 0x9724D4;
+    lift_field<uint32_t>(p, 0x150) = 0x9724BC;
+    using StringCtorFn = void(__thiscall*)(void*);
+    reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE8))(p + 0x154);
+    lift_field<float>(p, 0x174) = mem_0093F7B8;
+    lift_field<uint32_t>(p, 0x170) = 0;
+    lift_field<float>(p, 0x178) = 1.0f;
+    lift_field<uint32_t>(p, 0x17C) = 0;
+    lift_field<uint32_t>(p, 0xE8) = 0xFFFFFFFFu;
+    return self;
+}
+} // namespace lift_0060EDE0
