@@ -11,11 +11,12 @@
 namespace lifted_layout {
 struct UndoHistoryDialog_Fields {
     // +0x20  void*                    field_0x20  (evidence: 0x00460CE0)
-    // +0xB0  uint8_t                  field_0xb0  (evidence: 0x00460FB0, 0x00461040)
+    // +0xB0  uint8_t                  field_0xb0  (evidence: 0x00460FB0, 0x00461040, 0x004610E0)
     // +0xD0  HWND                     field_0xd0  (evidence: 0x00460FB0, 0x00461040)
     // +0x128 uint8_t                  field_0x128  (evidence: 0x00460D40)
     // +0x19C HWND                     field_0x19c  (evidence: 0x00460D40)
-    // +0x200 int32_t                  field_0x200  (evidence: 0x00460FB0, 0x00461040)
+    // +0x200 int32_t                  field_0x200  (evidence: 0x00460FB0, 0x00461040, 0x004610E0)
+    // +0x204 int32_t                  field_0x204  (evidence: 0x004610E0)
     // +0x280 uint8_t                  field_0x280  (evidence: 0x00460CE0)
 };
 } // namespace lifted_layout
