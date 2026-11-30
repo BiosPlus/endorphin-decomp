@@ -5357,3 +5357,24 @@ void* fn_00710310(void* self, void* arg) {
     return self;
 }
 } // namespace lift_00710310
+
+// [0x007111D0] sub_007111D0 (33 bytes)
+namespace lift_007111D0 {
+extern void* __thiscall ext_006FA030(void* self);
+extern void __thiscall ext_00710F10(void* self);
+
+// @name Unknown::initFromPoolNode_007111D0
+// @class Unknown
+// @summary Thiscall constructor-style init: acquires a pool node via ext_006FA030 on self, resets the embedded object at +0x40 via ext_00710F10, stores vtable 0x00995F50 at +0x00, zeroes the DWORD at +0x78, and returns self.
+// @field Unknown +0x00 void* _vptr
+// @field Unknown +0x40 void* field_0x40
+// @field Unknown +0x78 DWORD field_0x78
+void* fn_007111D0(void* self) {
+    ext_006FA030(self);
+    ext_00710F10(static_cast<char*>(self) + 0x40);
+
+    lift_field<void*>(self, 0x00) = reinterpret_cast<void*>(static_cast<uintptr_t>(0x00995F50));
+    lift_field<DWORD>(self, 0x78) = 0;
+    return self;
+}
+} // namespace lift_007111D0
