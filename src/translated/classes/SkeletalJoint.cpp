@@ -1,8 +1,10 @@
 // Lifted C++ translation unit: lifted/classes/SkeletalJoint.cpp
 #include "lift_compat.h"
 #include <cstring>
+#include <cmath>
+#include <cstdint>
 
-// [0x0064E3F0] SkeletalJoint::vfunc_19 (60 bytes)
+#include <cstdint>
 namespace lift_0064E3F0 {
 // Known callee 0x007C5900: getField0x1A4 (Returns the 32-bit field at offset 0x1A4 of the given object.)
 extern uint32_t ext_007C5900(uint32_t obj);
@@ -378,3 +380,67 @@ void __thiscall fn_0064E430(void* self) {
     ext_007C5A20(obj_again, 0x707);
 }
 } // namespace lift_0064E430
+
+// [0x00650AF0]
+namespace lift_00650AF0 {
+extern double mem_00A9CE00;
+extern double mem_00993828;
+
+extern double ext_006A7250(double x);
+extern void __thiscall ext_0064E8C0(void* self, float* vec);
+extern void __thiscall ext_00693F40(float* quat, const float* vec);
+extern double ext_006A7256(double x);
+extern uint8_t __cdecl ext_0056B670(double a, double b, double tol);
+extern double ext_006A6EB0(double x);
+extern void __thiscall ext_0067B7F0(float* vec);
+extern void __cdecl ext_007C5C00(void* dst, const float* src);
+
+// @name SkeletalJoint::vfunc_34
+// @class SkeletalJoint
+// @summary Clamps an angular velocity vector to joint limits and writes the resulting axis-angle vector to the target object.
+// @field SkeletalJoint +0x64 void* field_0x64
+// @field SkeletalJoint +0x7c float field_0x7c
+// @field SkeletalJoint +0x80 float field_0x80
+// @field SkeletalJoint +0x84 float field_0x84
+void __thiscall fn_00650AF0(void* self, const float* vec, uint8_t skipClamp) {
+    float outVec[3] = {0.0f, 0.0f, 0.0f};
+
+    float lenSq = vec[0] * vec[0] + vec[1] * vec[1] + vec[2] * vec[2];
+    float len = static_cast<float>(ext_006A7250(static_cast<double>(lenSq)));
+    float tol = static_cast<float>(mem_00A9CE00);
+
+    if (len > tol) {
+        float tmpVec[3] = {vec[0], vec[1], vec[2]};
+        if (skipClamp == 0) {
+            tmpVec[0] *= lift_field<float>(self, 0x7c);
+            tmpVec[1] *= lift_field<float>(self, 0x80);
+            tmpVec[2] *= lift_field<float>(self, 0x84);
+            ext_0064E8C0(self, tmpVec);
+        }
+
+        float quat[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+        ext_00693F40(quat, tmpVec);
+
+        float halfAngle = static_cast<float>(ext_006A7256(static_cast<double>(quat[0])));
+        float angle = halfAngle + halfAngle;
+
+        if (ext_0056B670(static_cast<double>(angle), 0.0, static_cast<double>(tol)) == 0) {
+            float s = static_cast<float>(ext_006A6EB0(static_cast<double>(static_cast<float>(static_cast<double>(angle) * mem_00993828))));
+            float invSin = 1.0f / s;
+            float axis[3] = {
+                quat[1] * invSin,
+                quat[2] * invSin,
+                quat[3] * invSin
+            };
+            ext_0067B7F0(axis);
+
+            outVec[0] = axis[0] * angle;
+            outVec[1] = axis[1] * angle;
+            outVec[2] = axis[2] * angle;
+        }
+    }
+
+    void* target = lift_field<void*>(self, 0x64);
+    ext_007C5C00(target, outVec);
+}
+} // namespace lift_00650AF0
