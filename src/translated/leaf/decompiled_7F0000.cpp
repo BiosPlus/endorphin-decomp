@@ -1070,3 +1070,40 @@ int32_t __cdecl fn_007F65D0(void* pair, float value, void* out) {
     return (result == 0 || result == 1) ? 1 : 0;
 }
 } // namespace lift_007F65D0
+
+// [0x007F0720] sub_007F0720 (219 bytes)
+namespace lift_007F0720 {
+extern void ext_006A743B();
+extern int mem_00AA7E40;
+extern int mem_00A25398;
+
+// @name IsIntelCpuWithFeatureBit28
+// @summary Returns CPUID leaf 1 EDX bit 28 when the CPU vendor is GenuineIntel and the family/extended-family test passes; otherwise 0.
+// (No struct field accesses: the body only touches its own stack locals and CPUID results.)
+int IsIntelCpuWithFeatureBit28(void) {
+    // Compiler-generated SEH frame / stack cookie / SEH handler (ext_006A743B, mem_00AA7E40,
+    // mem_00A25398) are boilerplate for the original EH frame and are not part of the logic.
+    (void)&ext_006A743B;
+    (void)&mem_00AA7E40;
+    (void)&mem_00A25398;
+
+    unsigned int vendorEbx = 0, vendorEdx = 0, vendorEcx = 0, dummy = 0;
+    __cpuid(0, dummy, vendorEbx, vendorEcx, vendorEdx);
+
+    unsigned int eax1 = 0, ebx1 = 0, ecx1 = 0, edx1 = 0;
+    __cpuid(1, eax1, ebx1, ecx1, edx1);
+
+    // Family == 0xF, or extended family != 0.
+    const bool familyCheck = ((eax1 & 0xF00u) == 0xF00u) || ((eax1 & 0xF00000u) != 0);
+    if (!familyCheck) {
+        return 0;
+    }
+
+    // Vendor string "GenuineIntel" (EBX="Genu", EDX="ineI", ECX="ntel").
+    if (vendorEbx != 0x756E6547u || vendorEdx != 0x49656E69u || vendorEcx != 0x6C65746Eu) {
+        return 0;
+    }
+
+    return static_cast<int>(edx1 & 0x10000000u);
+}
+} // namespace lift_007F0720
