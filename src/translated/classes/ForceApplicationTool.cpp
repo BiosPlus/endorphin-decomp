@@ -340,3 +340,28 @@ void fn_00543F00(void* self, uint32_t arg1) {
     reinterpret_cast<str_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_buf);
 }
 } // namespace lift_00543F00
+
+// [0x005440A0]
+namespace lift_005440A0 {
+// @name ForceApplicationTool::vfunc_22_off_98
+// @class ForceApplicationTool
+// @summary Rotates the tool's transform around a pivot and axis-angle, and forwards the rotation to field_0x88 if non-null.
+// @field ForceApplicationTool +0x04 TransformMatrix field_0x04
+// @field ForceApplicationTool +0x88 void* field_0x88
+
+
+extern void __thiscall ext_0067E020(void* self, const float* pivot, const float* axis, float angle);
+
+void __thiscall fn_005440A0(void* self, const float* pivot, const float* axis, float angle) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    ext_0067E020(base - 0x94, pivot, axis, angle);
+
+    void* target = lift_field<void*>(base, -0x10);
+    if (target != nullptr) {
+        using VFunc = void(__thiscall*)(void*, const float*, const float*, float);
+        void** vtable = *reinterpret_cast<void***>(target);
+        auto fn = reinterpret_cast<VFunc>(vtable[0x58 / sizeof(void*)]);
+        fn(target, pivot, axis, angle);
+    }
+}
+} // namespace lift_005440A0
