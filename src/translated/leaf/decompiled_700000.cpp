@@ -6779,3 +6779,56 @@ void* __thiscall fn_00709E30(void* self, void* arg1, uint32_t arg2, uint32_t arg
     return self;
 }
 } // namespace lift_00709E30
+
+// [0x0070CFD0]
+namespace lift_0070CFD0 {
+// @name Unknown::findNodeByTableIndex_0070CFD0
+// @class Unknown
+// @summary Looks up a path string by table index and resolves the matching node in the target object, or reports an error on the sub-object at +0x150.
+// @field Unknown +0x150 uint8_t[0] field_0x150
+
+
+    void* __thiscall ext_006B9D10(void* self);
+    void* __thiscall ext_006E7440(void* self, uint32_t index);
+    void __thiscall ext_006B9D70(void* self);
+    int32_t __thiscall ext_0070CF50(void* self, int32_t index);
+    void* __thiscall ext_006B9EC0(void* self, const char* s);
+    int32_t __thiscall ext_006B99C0(void* self);
+    int32_t __thiscall ext_006E7460(void* self);
+    int32_t __thiscall ext_006C9360(void* self);
+    void* __thiscall ext_006DE7C0(void* self, char* path);
+
+extern void* __thiscall fn_0070CFD0(void* self, void* target, int32_t index) {
+    uint8_t local_obj[0x54];
+    void* result = nullptr;
+
+    ext_006B9D10(local_obj);
+
+    if (index < 0) {
+        ext_006E7440(static_cast<uint8_t*>(self) + 0x150, 0);
+        ext_006B9D70(local_obj);
+        return nullptr;
+    }
+
+    if (target == nullptr) {
+        ext_006E7440(static_cast<uint8_t*>(self) + 0x150, 1);
+        ext_006B9D70(local_obj);
+        return nullptr;
+    }
+
+    int32_t entry = ext_0070CF50(self, index);
+    ext_006B9EC0(local_obj, reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(entry))));
+
+    if (ext_006B99C0(local_obj) != 0) {
+        int32_t path_val = ext_006E7460(local_obj);
+        int32_t root_val = ext_006C9360(target);
+        result = ext_006DE7C0(
+            reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(root_val))),
+            reinterpret_cast<char*>(static_cast<uintptr_t>(static_cast<uint32_t>(path_val)))
+        );
+    }
+
+    ext_006B9D70(local_obj);
+    return result;
+}
+} // namespace lift_0070CFD0
