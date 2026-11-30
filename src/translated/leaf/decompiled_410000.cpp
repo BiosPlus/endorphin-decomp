@@ -7268,3 +7268,86 @@ void fn_00416E00(void* self) {
     ext_006A5FDA(static_cast<uint8_t*>(self) + 0x1DC, enable);
 }
 } // namespace lift_00416E00
+
+// [0x00413DF0]
+namespace lift_00413DF0 {
+extern uint32_t mem_0093A0C4;
+extern void* mem_0092407C;
+
+void* __thiscall ext_004545D0(void* self);
+void __thiscall ext_006A5C6E(void* self);
+void* __cdecl ext_006A5C62(uint32_t size);
+void* __thiscall ext_00415BD0(void* self, uint32_t arg1, uint32_t arg2);
+void* __thiscall ext_00413850(void* self, void* owner);
+void* __thiscall ext_00413AF0(void* self, uint32_t arg0);
+void __thiscall ext_006A5FFE(void* self, void* brush);
+
+// @name Unknown::ctor_00413DF0
+// @class Unknown
+// @summary Constructor calling base init, setting vtables, allocating CEditLog and streambuf helpers, and creating a solid brush.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x144 uint32_t subobj_0x144_vtable
+// @field Unknown +0x198 uint32_t subobj_0x198_vtable
+// @field Unknown +0x19C uint32_t field_0x19C
+// @field Unknown +0x1A0 void* edit_log
+// @field Unknown +0x1A4 void* stream_buf
+// @field Unknown +0x1A8 void* wide_stream_buf
+// @field Unknown +0x1AC uint32_t field_0x1AC
+// @field Unknown +0x1B0 uint32_t field_0x1B0
+// @field Unknown +0x1B4 uint32_t brush_vtable
+// @field Unknown +0x1B8 uint32_t field_0x1B8
+void* __thiscall fn_00413DF0(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    ext_004545D0(self);
+
+    void* sub_144 = base + 0x144;
+    *reinterpret_cast<uint32_t*>(base + 0x00) = 0x0092C26Cu;
+    ext_006A5C6E(sub_144);
+    *reinterpret_cast<uint32_t*>(sub_144) = 0x00929E0Cu;
+
+    *reinterpret_cast<uint32_t*>(base + 0x19C) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x198) = 0x0092A5D4u;
+    *reinterpret_cast<uint32_t*>(base + 0x1A0) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x1A4) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x1A8) = 0;
+
+    void* sub_1B4 = base + 0x1B4;
+    *reinterpret_cast<uint32_t*>(base + 0x1B8) = 0;
+    *reinterpret_cast<uint32_t*>(sub_1B4) = 0x0092A254u;
+    *reinterpret_cast<uint32_t*>(base + 0x1AC) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x1B0) = 0;
+
+    using DeletingDtor = void(__thiscall*)(void*, uint32_t);
+    auto replace_ptr = [&](size_t offset, void* next) {
+        void* old = *reinterpret_cast<void**>(base + offset);
+        if (next != old && old != nullptr) {
+            auto* vtable = *reinterpret_cast<uintptr_t**>(old);
+            reinterpret_cast<DeletingDtor>(vtable[0])(old, 1);
+        }
+        *reinterpret_cast<void**>(base + offset) = next;
+    };
+
+    void* alloc_log = ext_006A5C62(0x64u);
+    void* edit_log = alloc_log ? ext_00415BD0(alloc_log, 0u, 0x1F4u) : nullptr;
+    replace_ptr(0x1A0, edit_log);
+
+    void* alloc_sbuf = ext_006A5C62(0x5Cu);
+    void* stream_buf = alloc_sbuf
+        ? ext_00413850(alloc_sbuf, *reinterpret_cast<void**>(base + 0x1A0))
+        : nullptr;
+    replace_ptr(0x1A4, stream_buf);
+
+    void* alloc_wbuf = ext_006A5C62(0x5Cu);
+    void* wide_buf = alloc_wbuf
+        ? ext_00413AF0(alloc_wbuf, *reinterpret_cast<uint32_t*>(base + 0x1A0))
+        : nullptr;
+    replace_ptr(0x1A8, wide_buf);
+
+    using CreateSolidBrushFn = void*(__stdcall*)(uint32_t);
+    void* brush = reinterpret_cast<CreateSolidBrushFn>(mem_0092407C)(mem_0093A0C4);
+    ext_006A5FFE(sub_1B4, brush);
+
+    return self;
+}
+} // namespace lift_00413DF0
