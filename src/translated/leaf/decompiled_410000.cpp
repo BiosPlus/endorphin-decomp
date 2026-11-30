@@ -7880,3 +7880,38 @@ void* __stdcall fn_0041D410(void* dst, void* src) {
     return dst;
 }
 } // namespace lift_0041D410
+
+// [0x0041DAD0]
+namespace lift_0041DAD0 {
+extern void* ext_006A89B0(void* self, uint32_t targetId);
+extern uint32_t ext_006AD180(void* self);
+extern void ext_0041D410(void* self, void* outPair, void* item);
+
+// @name Unknown::setItemPropertyById
+// @class Unknown
+// @summary Finds an item by ID via field_0x0c, converts its property into a temporary pair, dispatches it to field_0x04's vtable slot 1, and releases the pair holder if non-null.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x0c void* field_0x0c
+void fn_0041DAD0(void* self, uint32_t targetId) {
+    void* container = lift_field<void*>(self, 0x0c);
+    void* item = ext_006A89B0(container, targetId);
+    uint32_t val = ext_006AD180(item);
+
+    alignas(8) uint8_t pair[0x8] = {};
+    ext_0041D410(self, pair, item);
+
+    void* subobj = lift_field<void*>(self, 0x04);
+    void* subobj_vtbl = lift_field<void*>(subobj, 0x00);
+    using DispatchFn = void (*)(void* self, uint32_t val, void* pair);
+    auto dispatch = reinterpret_cast<DispatchFn>(lift_field<void*>(subobj_vtbl, 0x04));
+    dispatch(subobj, val, pair);
+
+    void* holder = lift_field<void*>(pair, 0x04);
+    if (holder != nullptr) {
+        void* holder_vtbl = lift_field<void*>(holder, 0x00);
+        using ReleaseFn = void (*)(void* self, void* pair);
+        auto release = reinterpret_cast<ReleaseFn>(lift_field<void*>(holder_vtbl, 0x78));
+        release(holder, pair);
+    }
+}
+} // namespace lift_0041DAD0
