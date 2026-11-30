@@ -10,5 +10,8 @@ namespace lifted_layout {
 struct NodeList_Fields {
     // +0x4   uint32_t                 head  (evidence: 0x00665D70)
     // +0x8   uint32_t                 size  (evidence: 0x00665D70)
+    // +0x10  float*                   matrices  (evidence: 0x007DB780)
+    // +0x14  int32_t*                 flags  (evidence: 0x007DB780)
+    // +0x1C  int32_t                  count  (evidence: 0x007DB780)
 };
 } // namespace lifted_layout

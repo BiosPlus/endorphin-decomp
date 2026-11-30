@@ -3042,3 +3042,123 @@ void fn_007DB390(void* self, const void* transform) {
     }
 }
 } // namespace lift_007DB390
+
+// [0x007DB780] sub_007DB780 (304 bytes)
+namespace lift_007DB780 {
+// Known callee 0x007D5AE0: loadDwordFromPtrArg (Returns the 32-bit value stored at the address passed as the first (cdecl) argument.)
+extern uint32_t ext_007D5AE0(void* p);
+// Known callee 0x007DEB50: mat4MulColumnMajor_007DEB50 (out = a * b, column-major 4x4 float matrices.)
+extern void ext_007DEB50(float* out, const float* a, const float* b);
+// Unlifted callee 0x007D5AF0 (sub_007D5AF0): called as (node, scratch-or-null, extra); result tested for nonzero.
+extern uint32_t ext_007D5AF0(void* node, float* secondOut, void* extra);
+// Known callee 0x007CA280: Vec3ComponentMinNanToA (out[i] = (a[i] > b[i]) ? b[i] : a[i]; NaN picks a.)
+extern void ext_007CA280(const float* a, const float* b, float* out);
+// Known callee 0x007CB8D0: vec3_ComponentwiseMax (componentwise max of a and b into out; NaN in b yields b.)
+extern void ext_007CB8D0(const float* a, const float* b, float* out);
+// Rdata float constants: 0x7F7FFFFF (FLT_MAX) and 0xFF7FFFFF (-FLT_MAX).
+extern const uint32_t mem_0099D148;
+extern const uint32_t mem_0093C1A8;
+// Compiler boilerplate from the original asm (stack probe for the 0x90 frame,
+// stack-cookie load/check). Not part of the logic; referenced by address only.
+extern void ext_006A6EC0();
+extern void ext_006A745E();
+extern const uint32_t mem_00AA7E40;
+
+namespace {
+
+template <class T>
+inline T& fieldAt(void* base, std::size_t off) {
+    return *reinterpret_cast<T*>(static_cast<unsigned char*>(base) + off);
+}
+
+inline float* matrixAt(float* base, int32_t index) {
+    // Matrices are 64 bytes (16 floats) apart.
+    return reinterpret_cast<float*>(reinterpret_cast<unsigned char*>(base) +
+                                    static_cast<std::size_t>(index) * 64u);
+}
+
+} // namespace
+
+// @name updateNodeBoundsFromMatrixList_007DB780
+// @class Node
+// @summary Walks the child list at Node+0x34; for each child whose flag is set, multiplies the list's 4x4 matrices with self's matrix into scratch buffers, folds the child's bounds into self (min at +0x08, max at +0x14), and returns 1 if sub_007D5AF0 reported a change.
+// @field Node +0x00 uint32_t listHeaderPtr
+// @field Node +0x04 float* matrix
+// @field Node +0x08 float boundsMin_x
+// @field Node +0x0c float boundsMin_y
+// @field Node +0x10 float boundsMin_z
+// @field Node +0x14 float boundsMax_x
+// @field Node +0x18 float boundsMax_y
+// @field Node +0x1c float boundsMax_z
+// @field Node +0x2c Node* nextChild
+// @field Node +0x34 Node* childList
+// @field NodeList +0x10 float* matrices
+// @field NodeList +0x14 int32_t* flags
+// @field NodeList +0x1c int32_t count
+extern int fn_007DB780(void* self, void* matB, void* extra) {
+    // Two column-major 4x4 scratch matrices (0x80 bytes, 16-byte aligned).
+    (void)&ext_006A6EC0;
+    (void)&mem_00AA7E40;
+    alignas(16) float scratch[32];
+    float* const bufA = scratch;
+    float* const bufB = scratch + 16;
+
+    const float flt_max = std::bit_cast<float>(mem_0099D148);
+    const float neg_flt_max = std::bit_cast<float>(mem_0093C1A8);
+
+    int result = 0;
+    float* secondOut = nullptr;
+
+    unsigned char* const list = reinterpret_cast<unsigned char*>(
+        static_cast<uintptr_t>(ext_007D5AE0(self)));
+
+    fieldAt<float>(self, 0x08) = flt_max;
+    fieldAt<float>(self, 0x0c) = flt_max;
+    fieldAt<float>(self, 0x10) = flt_max;
+    fieldAt<float>(self, 0x14) = neg_flt_max;
+    fieldAt<float>(self, 0x18) = neg_flt_max;
+    fieldAt<float>(self, 0x1c) = neg_flt_max;
+
+    unsigned char* node = fieldAt<unsigned char*>(self, 0x34);
+
+    for (int32_t i = 0; i < fieldAt<int32_t>(list, 0x1c); ++i) {
+        int32_t* const flags = fieldAt<int32_t*>(list, 0x14);
+        if (flags[i] != 0) {
+            if (fieldAt<float*>(node, 0x04) == nullptr) {
+                fieldAt<float*>(node, 0x04) = bufA;
+            }
+
+            float* const mats = fieldAt<float*>(list, 0x10);
+            ext_007DEB50(fieldAt<float*>(node, 0x04),
+                         fieldAt<float*>(self, 0x04),
+                         matrixAt(mats, i));
+
+            if (matB != nullptr) {
+                secondOut = bufB;
+                ext_007DEB50(bufB,
+                             static_cast<float*>(matB),
+                             matrixAt(mats, i));
+            }
+
+            if (ext_007D5AF0(node, secondOut, extra) != 0) {
+                result = 1;
+            }
+
+            ext_007CA280(reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x08),
+                         reinterpret_cast<float*>(node + 0x08),
+                         reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x08));
+            ext_007CB8D0(reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x14),
+                         reinterpret_cast<float*>(node + 0x14),
+                         reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x14));
+
+            if (fieldAt<float*>(node, 0x04) == bufA) {
+                fieldAt<float*>(node, 0x04) = nullptr;
+            }
+        }
+        node = fieldAt<unsigned char*>(node, 0x2c);
+    }
+
+    (void)&ext_006A745E;
+    return result;
+}
+} // namespace lift_007DB780
