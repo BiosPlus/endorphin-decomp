@@ -6555,3 +6555,64 @@ void fn_0070CD30(void* self) {
     ext_006D7910(self);
 }
 } // namespace lift_0070CD30
+
+// [0x0070E710] sub_0070E710 (352 bytes)
+namespace lift_0070E710 {
+// Known callee 0x006D2160: sub_006D2160 (Pure jump thunk forwarding to sub_006D2250.)
+extern void __fastcall ext_006D2160(void* self);
+// Known callee 0x006D80A0: sub_006D80A0 (Empty function (returns immediately).)
+extern void __fastcall ext_006D80A0(void* self);
+// Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk forwarding to sub_006B9970.)
+extern void __fastcall ext_006B9D70(void* self);
+extern int mem_00995B74;
+
+// @name Unknown::initSubobjectsAndDelegate_0070E710
+// @class Unknown
+// @summary Sets the vtable, then runs init/cleanup-style calls on 18 embedded subobjects (+0x2E8 down to +0x0C) via three callees (0x006D2160, 0x006D80A0, 0x006B9D70).
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x0C void field_0xC
+// @field Unknown +0x60 void field_0x60
+// @field Unknown +0xAC void field_0xAC
+// @field Unknown +0xF8 void field_0xF8
+// @field Unknown +0x148 void field_0x148
+// @field Unknown +0x168 void field_0x168
+// @field Unknown +0x188 void field_0x188
+// @field Unknown +0x1A8 void field_0x1A8
+// @field Unknown +0x1C8 void field_0x1C8
+// @field Unknown +0x1E8 void field_0x1E8
+// @field Unknown +0x208 void field_0x208
+// @field Unknown +0x228 void field_0x228
+// @field Unknown +0x248 void field_0x248
+// @field Unknown +0x270 void field_0x270
+// @field Unknown +0x290 void field_0x290
+// @field Unknown +0x2B0 void field_0x2B0
+// @field Unknown +0x2D0 void field_0x2D0
+// @field Unknown +0x2E8 void field_0x2E8
+void fn_0070E710(void* self) {
+    // The SEH frame (fs:[0] push/pop and try-level stores) and the
+    // [esp+0x10] state-code bytes are unwinder/local artifacts with no
+    // portable equivalent; they are not passed to any callee.
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    lift_field<void*>(base, 0x0) = &mem_00995B74;
+
+    ext_006D2160(base + 0x2E8);
+    ext_006D2160(base + 0x2D0);
+    ext_006D80A0(base + 0x2B0);
+    ext_006D80A0(base + 0x290);
+    ext_006D80A0(base + 0x270);
+    ext_006D80A0(base + 0x248);
+    ext_006D80A0(base + 0x228);
+    ext_006D80A0(base + 0x208);
+    ext_006D80A0(base + 0x1E8);
+    ext_006D80A0(base + 0x1C8);
+    ext_006D80A0(base + 0x1A8);
+    ext_006D80A0(base + 0x188);
+    ext_006D80A0(base + 0x168);
+    ext_006D80A0(base + 0x148);
+    ext_006B9D70(base + 0xF8);
+    ext_006B9D70(base + 0xAC);
+    ext_006B9D70(base + 0x60);
+    ext_006B9D70(base + 0x0C);
+}
+} // namespace lift_0070E710
