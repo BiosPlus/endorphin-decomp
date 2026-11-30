@@ -4704,3 +4704,97 @@ void* __thiscall fn_00566BF0(void* self) {
     return self;
 }
 } // namespace lift_00566BF0
+
+// [0x005609D0] sub_005609D0 (313 bytes)
+namespace lift_005609D0 {
+extern void* __thiscall ext_00558C10(void* self);
+extern uint8_t* __thiscall ext_00406FC0(uint8_t* self, const uint8_t* other);
+extern void* ext_006A5C62(uint32_t size);
+extern void ext_006A5C5C(void* ptr);
+
+extern void* (__thiscall* mem_00924FE8)(void* self);
+extern void* (__thiscall* mem_00924FD4)(void* self, const char* str);
+extern float mem_0094423C;
+
+// @name Unknown::ctor_005609D0
+// @class Unknown
+// @summary Constructor-style init: calls base ctor, sets vftables, constructs two std::string members, initializes scalar fields, copy-assigns subobject at +0x16C from +0x5C, allocates an 8-byte helper at +0x474, and returns this.
+// @field Unknown +0x00 uint32_t vftable
+// @field Unknown +0x04 uint32_t vftable_0x04
+// @field Unknown +0x5C uint8_t field_0x5C
+// @field Unknown +0x6C float field_0x6C
+// @field Unknown +0x70 uint8_t field_0x70
+// @field Unknown +0x78 float field_0x78
+// @field Unknown +0x84 uint32_t field_0x84
+// @field Unknown +0x88 uint32_t field_0x88
+// @field Unknown +0x16C uint8_t field_0x16C
+// @field Unknown +0x174 float field_0x174
+// @field Unknown +0x1D9 uint8_t field_0x1D9
+// @field Unknown +0x1E0 uint8_t field_0x1E0
+// @field Unknown +0x46C uint32_t field_0x46C
+// @field Unknown +0x470 uint32_t field_0x470
+// @field Unknown +0x474 void* field_0x474
+// @field Unknown +0x478 uint32_t field_0x478
+// @field Unknown +0x47C uint8_t field_0x47C
+// @field Unknown +0x498 uint8_t field_0x498
+// @field Unknown +0x4B4 uint32_t field_0x4B4
+// @field Unknown +0x4B8 uint32_t field_0x4B8
+// @field Unknown +0x4C4 uint32_t field_0x4C4
+// @field Unknown +0x4C8 uint32_t field_0x4C8
+// @field Unknown +0x4CC uint32_t field_0x4CC
+// @field Unknown +0x4D0 uint32_t field_0x4D0
+// @field Unknown +0x4D4 uint8_t field_0x4D4
+void* __thiscall fn_005609D0(void* self) {
+    ext_00558C10(self);
+
+    lift_field<uint32_t>(self, 0x00) = 0x0095884C;
+    lift_field<uint32_t>(self, 0x04) = 0x00958844;
+    lift_field<void*>(self, 0x474) = nullptr;
+
+    void* str47C = static_cast<uint8_t*>(self) + 0x47C;
+    mem_00924FE8(str47C);
+
+    void* str498 = static_cast<uint8_t*>(self) + 0x498;
+    mem_00924FE8(str498);
+
+    lift_field<uint32_t>(self, 0x4B8) = 0;
+    lift_field<uint32_t>(self, 0x4C4) = 0;
+    lift_field<uint32_t>(self, 0x4C8) = 0;
+    lift_field<uint32_t>(self, 0x4CC) = 0;
+
+    lift_field<float>(self, 0x78) = 1.0f;
+    lift_field<uint32_t>(self, 0x478) = 1;
+    lift_field<float>(self, 0x6C) = 1.0f;
+    lift_field<uint32_t>(self, 0x88) = 1;
+    lift_field<uint8_t>(self, 0x70) = 1;
+
+    lift_field<uint32_t>(self, 0x4B4) = 0;
+    lift_field<uint32_t>(self, 0x84) = 0;
+    ext_00406FC0(static_cast<uint8_t*>(self) + 0x16C, static_cast<const uint8_t*>(self) + 0x5C);
+
+    lift_field<uint32_t>(self, 0x46C) = 0;
+    lift_field<uint32_t>(self, 0x470) = 0;
+    mem_00924FD4(str498, reinterpret_cast<const char*>(0x00958950));
+
+    lift_field<float>(self, 0x174) = mem_0094423C;
+    lift_field<uint8_t>(self, 0x1D9) = 0;
+    lift_field<uint8_t>(self, 0x1E0) = 1;
+
+    void* alloc = ext_006A5C62(8);
+    if (alloc != nullptr) {
+        lift_field<uint32_t>(alloc, 0x00) = 0;
+        lift_field<uint32_t>(alloc, 0x04) = 0;
+    }
+
+    void* old_ptr = lift_field<void*>(self, 0x474);
+    if (alloc != old_ptr) {
+        ext_006A5C5C(old_ptr);
+    }
+
+    lift_field<void*>(self, 0x474) = alloc;
+    lift_field<uint32_t>(self, 0x4D0) = 0;
+    lift_field<uint8_t>(self, 0x4D4) = 0;
+
+    return self;
+}
+} // namespace lift_005609D0
