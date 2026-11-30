@@ -4933,3 +4933,22 @@ void fn_005C83D0(void* self) {
     ext_00401D20(self);
 }
 } // namespace lift_005C83D0
+
+// [0x005C0200]
+namespace lift_005C0200 {
+// @name Node::addChildToList_005C0200
+// @class Node
+// @summary Appends a non-null child pointer to the vector at +0x174 and registers it as a child via Node::addChild(child, 0).
+// @field Node +0x174 void* field_0x174
+
+extern void __thiscall ext_0041A920(void* self, uint32_t valuePtr);
+extern void __thiscall ext_00587920(void* self, void* child, uint8_t addToList);
+
+void __thiscall fn_005C0200(void* self, void* child) {
+    if (!child) {
+        return;
+    }
+    ext_0041A920(static_cast<uint8_t*>(self) + 0x174, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&child)));
+    ext_00587920(self, child, 0);
+}
+} // namespace lift_005C0200

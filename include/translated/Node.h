@@ -139,6 +139,7 @@ struct Node_Fields {
     // +0x9C  int32_t                  siblingIndex  (evidence: 0x00587920)
     // +0xAD  uint8_t                  flag  (evidence: 0x004A58E0)
     // +0x164 uint32_t                 field_0x164  (evidence: 0x007DA8E0)
+    // +0x174 void*                    field_0x174  (evidence: 0x005C0200)
     // +0x194 uint32_t                 field_0x194  (evidence: 0x005EBAC0)
     // +0x1D0 void*                    children_vec  (evidence: 0x005EBAC0) // CONFLICT: multiple definitions at +0x1D0
     // +0x1D0 void*                    children_vec_0x1D0  (evidence: 0x0055CF90) // CONFLICT: multiple definitions at +0x1D0
