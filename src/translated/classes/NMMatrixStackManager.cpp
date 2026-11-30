@@ -231,3 +231,69 @@ void fn_0054EEF0(void* self) {
     ext_00484E90(vec, block);
 }
 } // namespace lift_0054EEF0
+
+// [0x0054EA80]
+namespace lift_0054EA80 {
+extern uintptr_t mem_00925134;
+extern uintptr_t mem_009254B4;
+extern void* __thiscall ext_004875A0(void* self, void* out_buf, const void* mat);
+
+// @name NMMatrixStackManager::vfunc_4
+// @class NMMatrixStackManager
+// @summary Multiplies the top matrix on the stack by the given matrix and loads it into OpenGL
+// @field NMMatrixStackManager +0x08 uint32_t field_0x08
+// @field NMMatrixStackManager +0x0C uint32_t field_0x0C
+void __thiscall fn_0054EA80(void* self, void* mat) {
+    auto invalid_param = reinterpret_cast<void(__cdecl*)()>(mem_00925134);
+    auto glLoadMatrixf_fn = reinterpret_cast<void(__stdcall*)(const float*)>(mem_009254B4);
+
+    uint32_t low = lift_field<uint32_t>(self, 0x08);
+    uint32_t end = lift_field<uint32_t>(self, 0x0C);
+    if (low > end) {
+        invalid_param();
+    }
+
+    uint32_t top = end - 0x40;
+    if (top > lift_field<uint32_t>(self, 0x0C) || top < lift_field<uint32_t>(self, 0x08)) {
+        invalid_param();
+    }
+
+    if (top >= lift_field<uint32_t>(self, 0x0C)) {
+        invalid_param();
+    }
+
+    uint32_t end2 = lift_field<uint32_t>(self, 0x0C);
+    if (lift_field<uint32_t>(self, 0x08) > end2) {
+        invalid_param();
+    }
+
+    uint32_t top2 = end2 - 0x40;
+    if (top2 > lift_field<uint32_t>(self, 0x0C) || top2 < lift_field<uint32_t>(self, 0x08)) {
+        invalid_param();
+    }
+
+    if (top2 >= lift_field<uint32_t>(self, 0x0C)) {
+        invalid_param();
+    }
+
+    uint32_t temp_buf[16];
+    void* res = ext_004875A0(mat, temp_buf, reinterpret_cast<const void*>(static_cast<uintptr_t>(top)));
+    std::memcpy(reinterpret_cast<void*>(static_cast<uintptr_t>(top2)), res, 0x40);
+
+    uint32_t end3 = lift_field<uint32_t>(self, 0x0C);
+    if (lift_field<uint32_t>(self, 0x08) > end3) {
+        invalid_param();
+    }
+
+    uint32_t top3 = end3 - 0x40;
+    if (top3 > lift_field<uint32_t>(self, 0x0C) || top3 < lift_field<uint32_t>(self, 0x08)) {
+        invalid_param();
+    }
+
+    if (top3 >= lift_field<uint32_t>(self, 0x0C)) {
+        invalid_param();
+    }
+
+    glLoadMatrixf_fn(reinterpret_cast<const float*>(static_cast<uintptr_t>(top3)));
+}
+} // namespace lift_0054EA80
