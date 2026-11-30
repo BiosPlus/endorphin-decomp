@@ -3414,3 +3414,100 @@ void fn_005B3E90(void* self, void* parent) {
     }
 }
 } // namespace lift_005B3E90
+
+// [0x005B6610] sub_005B6610 (311 bytes)
+namespace lift_005B6610 {
+// Known callee 0x005881D0: Node::assignFrom (Copy-assigns src into this node: resets the child list at +0x80 and the +0x6c list, copies strings and flags, rebuilds the +0x6c list from src and re-adds each child via addChild.)
+extern void __thiscall ext_005881D0(void* self, void* src);
+// Known callee 0x0065F280: sub_0065ACB0 (This-adjustor thunk: adjusts `this` by +0x4 and tail-calls sub_0065F2A0.)
+extern void __thiscall ext_0065F280(void* self, void* src);
+
+// Virtual-slot helpers (object vtable at +0x00; slot offsets are byte offsets).
+namespace {
+using VFn70 = void* (__thiscall*)(void* self, void* retBuf, void* arg);
+using VFn78 = void (__thiscall*)(void* self, void* arg);
+
+inline void* vslot(void* obj, std::size_t byteOff) {
+    void** vt = *static_cast<void***>(obj);
+    return *reinterpret_cast<void**>(reinterpret_cast<std::uint8_t*>(vt) + byteOff);
+}
+} // namespace
+
+// @name Node::assignFromFull_005B6610
+// @class Node
+// @summary Copy-assigns src into this node via Node::assignFrom, then copies the +0xE4..+0x14C state: sub-object assign, dword fields, a 7-entry (value, child) table (releasing old children and re-pointing to src's), and 7 floats plus a byte and dword. Returns this.
+// @field Node +0xE4 subobject field_0xE4
+// @field Node +0xE8 uint32_t field_0xE8
+// @field Node +0xEC uint32_t field_0xEC
+// @field Node +0xF0 uint32_t field_0xF0
+// @field Node +0xF4 uint32_t field_0xF4 (table entry 0 value; stride 8)
+// @field Node +0xF8 void* field_0xF8 (table entry 0 object ptr; stride 8)
+// @field Node +0xFC uint32_t field_0xFC (table entry 1 value)
+// @field Node +0x100 void* field_0x100 (table entry 1 object ptr)
+// @field Node +0x104 uint32_t field_0x104 (table entry 2 value)
+// @field Node +0x108 void* field_0x108 (table entry 2 object ptr)
+// @field Node +0x10C uint32_t field_0x10C (table entry 3 value)
+// @field Node +0x110 void* field_0x110 (table entry 3 object ptr)
+// @field Node +0x114 uint32_t field_0x114 (table entry 4 value)
+// @field Node +0x118 void* field_0x118 (table entry 4 object ptr)
+// @field Node +0x11C uint32_t field_0x11C (table entry 5 value)
+// @field Node +0x120 void* field_0x120 (table entry 5 object ptr)
+// @field Node +0x124 uint32_t field_0x124 (table entry 6 value)
+// @field Node +0x128 void* field_0x128 (table entry 6 object ptr)
+// @field Node +0x12C float field_0x12C
+// @field Node +0x130 float field_0x130
+// @field Node +0x134 float field_0x134
+// @field Node +0x138 float field_0x138
+// @field Node +0x13C float field_0x13C
+// @field Node +0x140 float field_0x140
+// @field Node +0x144 float field_0x144
+// @field Node +0x148 uint8_t field_0x148
+// @field Node +0x14C uint32_t field_0x14C
+extern void* __thiscall fn_005B6610(void* self, void* src) {
+    auto* dst = static_cast<std::uint8_t*>(self);
+    auto* s = static_cast<std::uint8_t*>(src);
+
+    ext_005881D0(dst, src);
+    ext_0065F280(dst + 0xE4, s + 0xE4);
+
+    *reinterpret_cast<std::uint32_t*>(dst + 0xE8) = *reinterpret_cast<std::uint32_t*>(s + 0xE8);
+    *reinterpret_cast<std::uint32_t*>(dst + 0xEC) = *reinterpret_cast<std::uint32_t*>(s + 0xEC);
+    *reinterpret_cast<std::uint32_t*>(dst + 0xF0) = *reinterpret_cast<std::uint32_t*>(s + 0xF0);
+
+    // Table of 7 (value, object ptr) entries, stride 8. Skipped when dst == src.
+    if (dst != s) {
+        for (std::size_t i = 0; i < 7; ++i) {
+            const std::size_t valOff = 0xF4 + 8 * i;
+            const std::size_t ptrOff = 0xF8 + 8 * i;
+            auto* dval = dst + valOff;
+            auto* sval = s + valOff;
+            auto* dptr = reinterpret_cast<void**>(dst + ptrOff);
+            auto* sptr = reinterpret_cast<void**>(s + ptrOff);
+
+            if (*dptr != nullptr) {
+                void* obj = *dptr;
+                reinterpret_cast<VFn78>(vslot(obj, 0x78))(obj, dval);
+            }
+            *dptr = *sptr;
+
+            std::uint32_t value = 0;
+            if (*sptr != nullptr) {
+                void* obj = *sptr;
+                std::uint32_t tmp = 0;
+                void* ret = reinterpret_cast<VFn70>(vslot(obj, 0x70))(obj, &tmp, sval);
+                value = *static_cast<std::uint32_t*>(ret);
+            }
+            *reinterpret_cast<std::uint32_t*>(dval) = value;
+        }
+    }
+
+    // Seven single-precision floats, copied bit-exact.
+    for (std::size_t off = 0x12C; off <= 0x144; off += 4) {
+        *reinterpret_cast<std::uint32_t*>(dst + off) = *reinterpret_cast<std::uint32_t*>(s + off);
+    }
+    *(dst + 0x148) = *(s + 0x148);
+    *reinterpret_cast<std::uint32_t*>(dst + 0x14C) = *reinterpret_cast<std::uint32_t*>(s + 0x14C);
+
+    return self;
+}
+} // namespace lift_005B6610

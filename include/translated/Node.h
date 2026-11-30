@@ -168,9 +168,36 @@ struct Node_Fields {
     // +0x9C  uint32_t                 field_0x9c  (evidence: 0x005881D0) // CONFLICT: multiple definitions at +0x9C
     // +0x9C  int32_t                  siblingIndex  (evidence: 0x00587920) // CONFLICT: multiple definitions at +0x9C
     // +0xAD  uint8_t                  flag  (evidence: 0x004A58E0)
-    // +0xE4  uint8_t                  field_0xe4  (evidence: 0x008707F0)
-    // +0xE8  uint32_t                 field_0xe8  (evidence: 0x008707F0)
-    // +0xEC  uint32_t                 field_0xec  (evidence: 0x008707F0)
+    // +0xE4  subobject                field_0xE4  (evidence: 0x005B6610) // CONFLICT: multiple definitions at +0xE4
+    // +0xE4  uint8_t                  field_0xe4  (evidence: 0x008707F0) // CONFLICT: multiple definitions at +0xE4
+    // +0xE8  uint32_t                 field_0xE8  (evidence: 0x005B6610) // CONFLICT: multiple definitions at +0xE8
+    // +0xE8  uint32_t                 field_0xe8  (evidence: 0x008707F0) // CONFLICT: multiple definitions at +0xE8
+    // +0xEC  uint32_t                 field_0xEC  (evidence: 0x005B6610) // CONFLICT: multiple definitions at +0xEC
+    // +0xEC  uint32_t                 field_0xec  (evidence: 0x008707F0) // CONFLICT: multiple definitions at +0xEC
+    // +0xF0  uint32_t                 field_0xF0  (evidence: 0x005B6610)
+    // +0xF4  uint32_t field_0xF4 (table entry 0 value; stride 8)  (evidence: 0x005B6610)
+    // +0xF8  void* field_0xF8 (table entry 0 object ptr; stride 8)  (evidence: 0x005B6610)
+    // +0xFC  uint32_t field_0xFC (table entry 1 value)  (evidence: 0x005B6610)
+    // +0x100 void* field_0x100 (table entry 1 object ptr)  (evidence: 0x005B6610)
+    // +0x104 uint32_t field_0x104 (table entry 2 value)  (evidence: 0x005B6610)
+    // +0x108 void* field_0x108 (table entry 2 object ptr)  (evidence: 0x005B6610)
+    // +0x10C uint32_t field_0x10C (table entry 3 value)  (evidence: 0x005B6610)
+    // +0x110 void* field_0x110 (table entry 3 object ptr)  (evidence: 0x005B6610)
+    // +0x114 uint32_t field_0x114 (table entry 4 value)  (evidence: 0x005B6610)
+    // +0x118 void* field_0x118 (table entry 4 object ptr)  (evidence: 0x005B6610)
+    // +0x11C uint32_t field_0x11C (table entry 5 value)  (evidence: 0x005B6610)
+    // +0x120 void* field_0x120 (table entry 5 object ptr)  (evidence: 0x005B6610)
+    // +0x124 uint32_t field_0x124 (table entry 6 value)  (evidence: 0x005B6610)
+    // +0x128 void* field_0x128 (table entry 6 object ptr)  (evidence: 0x005B6610)
+    // +0x12C float                    field_0x12C  (evidence: 0x005B6610)
+    // +0x130 float                    field_0x130  (evidence: 0x005B6610)
+    // +0x134 float                    field_0x134  (evidence: 0x005B6610)
+    // +0x138 float                    field_0x138  (evidence: 0x005B6610)
+    // +0x13C float                    field_0x13C  (evidence: 0x005B6610)
+    // +0x140 float                    field_0x140  (evidence: 0x005B6610)
+    // +0x144 float                    field_0x144  (evidence: 0x005B6610)
+    // +0x148 uint8_t                  field_0x148  (evidence: 0x005B6610)
+    // +0x14C uint32_t                 field_0x14C  (evidence: 0x005B6610)
     // +0x154 std::string              field_0x154  (evidence: 0x008707F0)
     // +0x164 uint32_t                 field_0x164  (evidence: 0x007DA8E0)
     // +0x170 uint32_t                 field_0x170  (evidence: 0x008707F0)
