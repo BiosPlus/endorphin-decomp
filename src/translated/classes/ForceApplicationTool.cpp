@@ -365,3 +365,125 @@ void __thiscall fn_005440A0(void* self, const float* pivot, const float* axis, f
     }
 }
 } // namespace lift_005440A0
+
+// [0x00544540]
+namespace lift_00544540 {
+extern const float mem_0093F8F0;
+extern const double mem_0092C508;
+
+void ext_0047FFA0(const float* a, float* out, const float* b);
+float __thiscall ext_00486850(const void* thisPtr, const void* other);
+void __thiscall ext_00543E00(void* self, float delta);
+uint32_t __thiscall ext_005434F0(void* self, const int32_t* arg0, const int32_t* arg1, uint32_t flags);
+
+// @name ForceApplicationTool::vfunc_15
+// @class ForceApplicationTool
+// @summary Handles drag input for ForceApplicationTool, projecting screen points and updating force magnitude.
+// @field ForceApplicationTool +0x04 float field_0x04
+// @field ForceApplicationTool +0x08 float field_0x08
+// @field ForceApplicationTool +0x0C float field_0x0C
+// @field ForceApplicationTool +0x10 float field_0x10
+// @field ForceApplicationTool +0x34 float field_0x34
+// @field ForceApplicationTool +0x38 float field_0x38
+// @field ForceApplicationTool +0x3C float field_0x3C
+// @field ForceApplicationTool +0x40 float field_0x40
+// @field ForceApplicationTool +0x84 void* field_0x84
+// @field ForceApplicationTool +0x88 void* field_0x88
+// @field ForceApplicationTool +0xA0 float field_0xA0
+// @field ForceApplicationTool +0xA8 void* field_0xA8
+// @field ForceApplicationTool +0xB0 uint8_t[0] field_0xB0
+// @field ForceApplicationTool +0xC0 int32_t field_0xC0
+// @field ForceApplicationTool +0xC4 float field_0xC4
+uint32_t __thiscall fn_00544540(void* self, const int32_t* arg0, const int32_t* arg1, uint32_t flags) {
+    if ((flags & 1u) == 0) {
+        return 1;
+    }
+
+    if (lift_field<int32_t>(self, 0xC0) != 0xA) {
+        ext_005434F0(lift_field<void*>(self, 0xA8), arg0, arg1, flags);
+        return 1;
+    }
+
+    float outHit[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    float outUnused[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    float vecA[4] = {
+        lift_field<float>(self, 0x04),
+        lift_field<float>(self, 0x08),
+        lift_field<float>(self, 0x0C),
+        lift_field<float>(self, 0x10),
+    };
+    float vecB[4] = {
+        lift_field<float>(self, 0x34),
+        lift_field<float>(self, 0x38),
+        lift_field<float>(self, 0x3C),
+        lift_field<float>(self, 0x40),
+    };
+
+    void* view = lift_field<void*>(self, 0x84);
+    int32_t idx0 = lift_field<int32_t>(view, 0xF8);
+    int32_t stride0 = idx0 * 15;
+    int32_t pt0[2] = {
+        arg0[0] - lift_field<int32_t>(view, stride0 * 4 + 0x0C),
+        lift_field<int32_t>(view, stride0 * 4 + 0x18) - lift_field<int32_t>(view, 0x138) + arg0[1],
+    };
+
+    int32_t idx1 = lift_field<int32_t>(view, 0xF8);
+    int32_t stride1 = idx1 * 15;
+    int32_t pt1[2] = {
+        arg1[0] - lift_field<int32_t>(view, stride1 * 4 + 0x0C),
+        lift_field<int32_t>(view, stride1 * 4 + 0x18) - lift_field<int32_t>(view, 0x138) + arg1[1],
+    };
+
+    int32_t idx2 = lift_field<int32_t>(view, 0xF8);
+    void* target0 = lift_field<void*>(view, idx2 * 60 + 0x08);
+    using VFunc38 = uint8_t(__thiscall*)(void*, const int32_t*, const float*, const float*, float*, float);
+    VFunc38 vfn0 = (*reinterpret_cast<VFunc38**>(target0))[0x38 / 4];
+    if (!vfn0(target0, pt0, vecB, vecA, outHit, mem_0093F8F0)) {
+        return 1;
+    }
+
+    float vecA2[4] = {
+        lift_field<float>(self, 0x04),
+        lift_field<float>(self, 0x08),
+        lift_field<float>(self, 0x0C),
+        lift_field<float>(self, 0x10),
+    };
+    float vecB2[4] = {
+        lift_field<float>(self, 0x34),
+        lift_field<float>(self, 0x38),
+        lift_field<float>(self, 0x3C),
+        lift_field<float>(self, 0x40),
+    };
+
+    void* view2 = lift_field<void*>(self, 0x84);
+    int32_t idx3 = lift_field<int32_t>(view2, 0xF8);
+    void* target1 = lift_field<void*>(view2, idx3 * 60 + 0x08);
+    VFunc38 vfn1 = (*reinterpret_cast<VFunc38**>(target1))[0x38 / 4];
+    vfn1(target1, pt1, vecB2, vecA2, outUnused, 0.0f);
+
+    float vecA3[4] = {
+        lift_field<float>(self, 0x04),
+        lift_field<float>(self, 0x08),
+        lift_field<float>(self, 0x0C),
+        lift_field<float>(self, 0x10),
+    };
+    float diff[4];
+    ext_0047FFA0(vecA3, diff, outUnused);
+    float dot = ext_00486850(diff, vecA3);
+    if ((flags & 4u) != 0) {
+        dot = static_cast<float>(static_cast<double>(dot) * mem_0092C508);
+    }
+    ext_00543E00(static_cast<uint8_t*>(self) + 0xB0, dot);
+
+    void* obj88 = lift_field<void*>(self, 0x88);
+    if (obj88 != nullptr) {
+        float c4 = lift_field<float>(self, 0xC4);
+        float val = lift_field<float>(self, 0xA0) * c4 * c4;
+        using VFunc68 = void(__thiscall*)(void*, float);
+        VFunc68 vfn68 = (*reinterpret_cast<VFunc68**>(obj88))[0x68 / 4];
+        vfn68(obj88, val);
+    }
+
+    return 1;
+}
+} // namespace lift_00544540
