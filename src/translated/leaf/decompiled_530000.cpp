@@ -4140,3 +4140,81 @@ bool fn_00535330(const char* ext_name) {
     return found;
 }
 } // namespace lift_00535330
+
+// [0x00535AC0]
+namespace lift_00535AC0 {
+// @name createGLContext
+// @summary Create an OpenGL rendering context for a window, set pixel format, check GL errors, and unbind it.
+// @field GLContext +0x1c void* hwnd
+// @field GLContext +0x24 void* hdc
+// @field GLContext +0x28 void* hglrc
+// @field GLContext +0x350 uint32_t colorBits
+
+
+extern void* ext_00679C60(uint32_t arg);
+extern uint8_t __thiscall ext_00532F80(void* self, void* hdc, uint8_t colorBits);
+extern void __thiscall ext_00532CC0(void* self);
+extern const char* __stdcall ext_0063DFF4(uint32_t errorCode);
+extern void* __cdecl ext_00435D00(void* os, const char* str);
+
+    extern void* (__stdcall *mem_00925658)(void* hwnd); // USER32!GetDC
+    extern void* (__stdcall *mem_00925528)(void* hdc); // OPENGL32!wglCreateContext
+    extern int32_t (__stdcall *mem_009255E0)(void* hwnd, const char* text, const char* caption, uint32_t type); // USER32!MessageBoxA
+    extern int32_t (__stdcall *mem_009253E0)(void* hdc, void* hglrc); // OPENGL32!wglMakeCurrent
+    extern uint32_t (__stdcall *mem_00925468)(void); // OPENGL32!glGetError
+    extern void* mem_00924FA0; // std::cout
+    extern void* (__thiscall *mem_00924E5C)(void* os, int32_t val); // std::ostream::operator<<(int)
+    extern void* mem_00924E90; // std::endl
+    extern void* (__thiscall *mem_00924E98)(void* os, void* manip); // std::ostream::operator<<(endl)
+
+uint8_t __thiscall fn_00535AC0(void* self, void* hwnd) {
+    ext_00679C60(0x00954AF4);
+
+    lift_field<void*>(self, 0x1C) = hwnd;
+    void* hdc = mem_00925658(hwnd);
+    lift_field<void*>(self, 0x24) = hdc;
+
+    ext_00679C60(0x00954AD8);
+
+    uint32_t colorBits = lift_field<uint32_t>(self, 0x350);
+    ext_00532F80(self, hdc, static_cast<uint8_t>(colorBits));
+
+    ext_00679C60(0x00954ABC);
+
+    void* hglrc = mem_00925528(lift_field<void*>(self, 0x24));
+    lift_field<void*>(self, 0x28) = hglrc;
+    if (!hglrc) {
+        ext_00679C60(0x00954AA0);
+        ext_00532CC0(self);
+        ext_00679C60(0x00954A84);
+        mem_009255E0(
+            nullptr,
+            reinterpret_cast<const char*>(0x00954A5C),
+            reinterpret_cast<const char*>(0x009547CC),
+            0x30);
+        return 0;
+    }
+
+    ext_00679C60(0x00954A40);
+    mem_009253E0(lift_field<void*>(self, 0x24), lift_field<void*>(self, 0x28));
+    ext_00679C60(0x00954A24);
+
+    while (uint32_t err = mem_00925468()) {
+        const char* errStr = ext_0063DFF4(err);
+        void* os = mem_00924FA0;
+        os = ext_00435D00(os, reinterpret_cast<const char*>(0x009549FC));
+        os = ext_00435D00(os, reinterpret_cast<const char*>(0x0093BF10));
+        os = mem_00924E5C(os, 0x35B);
+        os = ext_00435D00(os, reinterpret_cast<const char*>(0x00954A10));
+        os = ext_00435D00(os, errStr);
+        os = ext_00435D00(os, reinterpret_cast<const char*>(0x009549F8));
+        mem_00924E98(os, mem_00924E90);
+    }
+
+    ext_00679C60(0x009549DC);
+    mem_009253E0(nullptr, nullptr);
+    ext_00679C60(0x009549C0);
+
+    return 1;
+}
+} // namespace lift_00535AC0
