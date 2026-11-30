@@ -8077,3 +8077,69 @@ void __thiscall_Unknown_0043E140(void* self, uint32_t a, double d) {
     }
 }
 } // namespace lift_0043E140
+
+// [0x0043BBD0] sub_0043BBD0 (195 bytes)
+namespace lift_0043BBD0 {
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* p);
+// IAT slots: MSVCR80!_invalid_parameter_noinfo and MFC80!ord_578 (member destructor-style call on ecx)
+extern int mem_00925134;
+extern int mem_009242F4;
+
+// @name MultiTrackView::MarkerTrack::~MarkerTrack
+// @class MarkerTrack
+// @summary Destructor: releases each owned element (virtual deleting dtor), frees the element array, and destroys two embedded members.
+// @field MarkerTrack +0x00 void* vptr
+// @field MarkerTrack +0x08 uint8_t field_0x08
+// @field MarkerTrack +0x0C uint8_t field_0x0C
+// @field MarkerTrack +0x18 void** elemBegin
+// @field MarkerTrack +0x1C void** elemEnd
+// @field MarkerTrack +0x20 void** elemCapacityEnd
+void fn_0043BBD0(void* self) {
+    // SEH frame setup/teardown (push -1 / __except_handler / fs:[0] restore) is compiler boilerplate and omitted.
+    auto const invalid_parameter = [] {
+        (*reinterpret_cast<void (**)(void)>(&mem_00925134))();
+    };
+    auto const addr = [](const void* p) { return reinterpret_cast<uintptr_t>(p); };
+
+    lift_field<void*>(self, 0x00) = reinterpret_cast<void*>(uintptr_t{0x00931EA4});
+
+    // Range checks from the original (assert-style): begin <= end.
+    if (!(addr(lift_field<void*>(self, 0x18)) <= addr(lift_field<void*>(self, 0x1C))))
+        invalid_parameter();
+
+    void** cur = lift_field<void**>(self, 0x18);
+    for (;;) {
+        if (!(addr(lift_field<void*>(self, 0x18)) <= addr(lift_field<void*>(self, 0x1C))))
+            invalid_parameter();
+        if (cur == lift_field<void**>(self, 0x1C))
+            break;
+        if (!(addr(cur) < addr(lift_field<void*>(self, 0x1C))))
+            invalid_parameter();
+
+        void* obj = *cur;
+        if (obj != nullptr) {
+            // Virtual deleting destructor: obj->vtbl[0](1)
+            void** vtbl = *reinterpret_cast<void***>(obj);
+            reinterpret_cast<void (__thiscall*)(void*, int)>(vtbl[0])(obj, 1);
+        }
+
+        if (!(addr(cur) < addr(lift_field<void*>(self, 0x1C))))
+            invalid_parameter();
+        cur = reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(cur) + 4);
+    }
+
+    // Free the element array (original begin pointer), then clear begin/end/cap.
+    void* begin = lift_field<void*>(self, 0x18);
+    if (begin != nullptr)
+        ext_006A5C5C(begin);
+    lift_field<void*>(self, 0x18) = nullptr;
+    lift_field<void*>(self, 0x1C) = nullptr;
+    lift_field<void*>(self, 0x20) = nullptr;
+
+    // Destroy embedded members at +0x0C then +0x08 via MFC80!ord_578 (thiscall, no args).
+    auto const member_dtor = *reinterpret_cast<void (__thiscall**)(void*)>(&mem_009242F4);
+    member_dtor(reinterpret_cast<uint8_t*>(self) + 0x0C);
+    member_dtor(reinterpret_cast<uint8_t*>(self) + 0x08);
+}
+} // namespace lift_0043BBD0
