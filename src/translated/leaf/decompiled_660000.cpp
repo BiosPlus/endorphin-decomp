@@ -7728,3 +7728,70 @@ void* __thiscall fn_00663F90(void* self, void* a1, void* a2, void* a3, void* a4,
     return self;
 }
 } // namespace lift_00663F90
+
+// [0x00660B40] sub_00660B40 (207 bytes)
+namespace lift_00660B40 {
+// Known callee 0x00665570: Unknown::copyStringRangeAndCount (cdecl, 3 stack args; return value unused here)
+extern void ext_00665570(DWORD a1, void* a2, void* a3);
+
+// IAT slot for MSVCP80 std::string::basic_string(const basic_string&)
+extern void (*mem_00924FE0)(void* self, const void* src);
+// IAT slot for MSVCP80 std::string::basic_string(const char*)
+extern void (*mem_00924FE4)(void* self, const char* s);
+// IAT slot for MSVCP80 std::string::~basic_string()
+extern void (*mem_00924FF4)(void* self);
+// Read-only string literal pushed by the original code
+extern const char mem_0092AB70[];
+// Global dword read into two fields of the object
+extern DWORD mem_00B599BC;
+
+// @name Unknown::initStringRecord
+// @class Unknown
+// @summary Copy-constructs a std::string member from a1, zeroes the begin/end/cap block at +0x1C, stores the remaining params and a global, then runs copyStringRangeAndCount on a temporary string; returns self.
+// @field Unknown +0x00 std::string field_0x00
+// @field Unknown +0x1C DWORD field_0x1C
+// @field Unknown +0x20 DWORD field_0x20
+// @field Unknown +0x24 DWORD field_0x24
+// @field Unknown +0x28 DWORD field_0x28
+// @field Unknown +0x2C DWORD field_0x2C
+// @field Unknown +0x30 DWORD field_0x30
+// @field Unknown +0x34 DWORD field_0x34
+// @field Unknown +0x38 DWORD field_0x38
+// @field Unknown +0x3C BYTE field_0x3C
+// @field Unknown +0x40 DWORD field_0x40
+// @field Unknown +0x44 DWORD field_0x44
+// @field Unknown +0x48 DWORD field_0x48
+// @field Unknown +0x4C DWORD field_0x4C
+// @field Unknown +0x50 DWORD field_0x50
+// @field Unknown +0x54 DWORD field_0x54
+// @field Unknown +0x58 DWORD field_0x58
+void* fn_00660B40(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5) {
+    // Member string at +0x00 is copy-constructed from *a1.
+    mem_00924FE0(self, reinterpret_cast<const void*>(static_cast<uintptr_t>(a1)));
+
+    lift_field<DWORD>(self, 0x20) = 0;
+    lift_field<DWORD>(self, 0x24) = 0;
+    lift_field<DWORD>(self, 0x28) = 0;
+
+    lift_field<DWORD>(self, 0x30) = a4;
+    lift_field<DWORD>(self, 0x34) = a3;
+    lift_field<DWORD>(self, 0x38) = a2;
+    lift_field<BYTE>(self, 0x3C) = static_cast<BYTE>(a5);
+    lift_field<DWORD>(self, 0x2C) = 0;
+    lift_field<DWORD>(self, 0x40) = 0;
+    lift_field<DWORD>(self, 0x44) = mem_00B599BC;
+    lift_field<DWORD>(self, 0x48) = 0;
+    lift_field<DWORD>(self, 0x4C) = mem_00B599BC;
+    lift_field<DWORD>(self, 0x50) = 0;
+    lift_field<DWORD>(self, 0x54) = 0;
+    lift_field<DWORD>(self, 0x58) = a1;
+
+    // Temporary std::string built from a literal, passed to the range helper, then destroyed.
+    alignas(4) BYTE tmp[0x1C];
+    mem_00924FE4(tmp, mem_0092AB70);
+    ext_00665570(a1, tmp, static_cast<BYTE*>(self) + 0x1C);
+    mem_00924FF4(tmp);
+
+    return self;
+}
+} // namespace lift_00660B40
