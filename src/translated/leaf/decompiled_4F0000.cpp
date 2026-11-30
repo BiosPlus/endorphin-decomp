@@ -25,6 +25,7 @@ void fn_004F28C0(void* self) {
     ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(obj)));
 }
 } // namespace lift_004F28C0
+#include <cstdlib>
 
 // [0x004F27E0]
 namespace lift_004F27E0 {
@@ -3096,3 +3097,72 @@ uint32_t fn_004FA2F0(void* self, void* arg) {
     return 0;
 }
 } // namespace lift_004FA2F0
+
+// [0x004F1EF0] sub_004F1EF0 (250 bytes)
+namespace lift_004F1EF0 {
+// Known callee 0x00673960: Unknown::buildChainString_00673960 (Builds a std::string from this node's string prefix, optional int suffix, and a walk of the +0x38 child chain; returns out.)
+std::string* ext_00673960(void* self, std::string* out);
+// Known callee 0x004F1C50: TreeMap::findOrInsertKey (Looks up a string key in the std::map-style tree; if absent or less than lower_bound, constructs a default value and inserts it via hint, returning a pointer to the node's mapped value (+0x28).)
+void* ext_004F1C50(void* self, const std::string* key);
+// Known callee 0x0041A920: Unknown::push_back_0041A920 (Vector-style push_back of a 4-byte element: appends in place when capacity allows, otherwise delegates to the range-insert helper.)
+void ext_0041A920(void* self, const uint32_t* valuePtr);
+
+// Original IAT slots for MSVCR80/MSVCP80 calls (std::string ctor/assign/dtor/empty and
+// _invalid_parameter_noinfo). Those operations are expressed natively with std::string
+// and std::abort() below; the slots are referenced only as address-of for traceability.
+extern int mem_00925134;
+extern int mem_00924FE8;
+extern int mem_00924FDC;
+extern int mem_00924FF4;
+extern int mem_00924FEC;
+
+// @name Unknown::collectChildStringsIntoMap_004F1EF0
+// @class Unknown
+// @summary For the indexed node in this->+0x24 vector, builds each child's chain string and, for non-empty results, pushes the child into the TreeMap at this+0x60 keyed by that string.
+// @field Unknown +0x24 uint32_t* nodeVecBegin
+// @field Unknown +0x28 uint32_t* nodeVecEnd
+// @field Unknown +0x60 void* keyMap
+// @field Unknown +0x0c uint32_t* childVecBegin   (on node)
+// @field Unknown +0x10 uint32_t* childVecEnd     (on node)
+// @field Unknown +0x24 int32_t childCount        (on node)
+void fn_004F1EF0(void* self, int32_t idx) {
+    // Traceability only: original asm calls through these IAT slots (see above).
+    (void)&mem_00925134;
+    (void)&mem_00924FE8;
+    (void)&mem_00924FDC;
+    (void)&mem_00924FF4;
+    (void)&mem_00924FEC;
+
+    auto toPtr = [](uint32_t v) -> void* {
+        return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+    };
+
+    // Bounds check on this->nodeVec[idx]; out-of-range is a fatal CRT invalid_parameter.
+    uint32_t* nodeBegin = lift_field<uint32_t*>(self, 0x24);
+    uint32_t nodeBytes  = lift_field<uint32_t>(self, 0x28) - reinterpret_cast<uintptr_t>(nodeBegin);
+    if (nodeBegin == nullptr || static_cast<uint32_t>(idx) >= (nodeBytes >> 2)) {
+        std::abort();
+    }
+    void* node = toPtr(nodeBegin[idx]);
+
+    std::string result; // accumulator (asm local at esp+0x0c)
+
+    for (int32_t i = 0; i < lift_field<int32_t>(node, 0x24); ++i) {
+        uint32_t* childBegin = lift_field<uint32_t*>(node, 0x0c);
+        uint32_t childBytes  = lift_field<uint32_t>(node, 0x10) - reinterpret_cast<uintptr_t>(childBegin);
+        if (childBegin == nullptr || static_cast<uint32_t>(i) >= (childBytes >> 2)) {
+            std::abort();
+        }
+        void* child = toPtr(childBegin[i]);
+
+        std::string tmp;
+        result = *ext_00673960(child, &tmp);
+
+        if (!result.empty()) {
+            void* mapped = ext_004F1C50(static_cast<uint8_t*>(self) + 0x60, &result);
+            uint32_t value = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(child));
+            ext_0041A920(mapped, &value);
+        }
+    }
+}
+} // namespace lift_004F1EF0

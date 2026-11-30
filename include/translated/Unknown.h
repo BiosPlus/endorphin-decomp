@@ -862,6 +862,7 @@ struct Unknown_Fields {
     // +0xC   std::string              name  (evidence: 0x005A2BD0) // CONFLICT: multiple definitions at +0xC
     // +0xC   CString                  name1  (evidence: 0x006B2AF0) // CONFLICT: multiple definitions at +0xC
     // +0xC   std::string field_0x0c (subobject destroyed per node)  (evidence: 0x0052AC70) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint32_t* childVecBegin (on node)  (evidence: 0x004F1EF0) // CONFLICT: multiple definitions at +0xC
     // +0xC   HGLOBAL field_0x0c (inner handle of the holder object; freed via GlobalFree if non-null)  (evidence: 0x007BD340) // CONFLICT: multiple definitions at +0xC
     // +0xC   float                    opacity  (evidence: 0x0066A350) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    out_capacity_end  (evidence: 0x006664B0) // CONFLICT: multiple definitions at +0xC
@@ -991,6 +992,7 @@ struct Unknown_Fields {
     // +0x10  void*                    list_head_container  (evidence: 0x00666210) // CONFLICT: multiple definitions at +0x10
     // +0x10  float                    m10  (evidence: 0x00480010) // CONFLICT: multiple definitions at +0x10
     // +0x10  float                    m11  (evidence: 0x00552A90) // CONFLICT: multiple definitions at +0x10
+    // +0x10  uint32_t* childVecEnd (on node)  (evidence: 0x004F1EF0) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t                 nodePoolCount  (evidence: 0x007F0B00) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint8_t                  oneShot  (evidence: 0x00640CB0, 0x00648A20) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t                 owner  (evidence: 0x00530940, 0x00530B00) // CONFLICT: multiple definitions at +0x10
@@ -1473,6 +1475,8 @@ struct Unknown_Fields {
     // +0x24  uint32_t                 itemsBegin  (evidence: 0x004EF7E0) // CONFLICT: multiple definitions at +0x24
     // +0x24  float                    m21  (evidence: 0x00480010) // CONFLICT: multiple definitions at +0x24
     // +0x24  std::string              name  (evidence: 0x0063E460) // CONFLICT: multiple definitions at +0x24
+    // +0x24  int32_t childCount (on   node)  (evidence: 0x004F1EF0) // CONFLICT: multiple definitions at +0x24
+    // +0x24  uint32_t*                nodeVecBegin  (evidence: 0x004F1EF0) // CONFLICT: multiple definitions at +0x24
     // +0x24  uint32_t                 pairVec_end  (evidence: 0x0055B780) // CONFLICT: multiple definitions at +0x24
     // +0x24  void*                    ptrMember  (evidence: 0x0041DDA0) // CONFLICT: multiple definitions at +0x24
     // +0x24  uint32_t                 rangeBegin2  (evidence: 0x004E35B0) // CONFLICT: multiple definitions at +0x24
@@ -1525,6 +1529,7 @@ struct Unknown_Fields {
     // +0x28  uint32_t                 itemsEnd  (evidence: 0x004EF7E0) // CONFLICT: multiple definitions at +0x28
     // +0x28  int32_t                  limit_b  (evidence: 0x0078C690) // CONFLICT: multiple definitions at +0x28
     // +0x28  float                    m22  (evidence: 0x00480010) // CONFLICT: multiple definitions at +0x28
+    // +0x28  uint32_t*                nodeVecEnd  (evidence: 0x004F1EF0) // CONFLICT: multiple definitions at +0x28
     // +0x28  std::string field_0x28 (compared against "" via MSVCP80 operator!=)  (evidence: 0x00440770, 0x00441C10) // CONFLICT: multiple definitions at +0x28
     // +0x28  uint8_t field_0x28 (address only, stored into out+0x0C)  (evidence: 0x00624990) // CONFLICT: multiple definitions at +0x28
     // +0x28  void*                    owner  (evidence: 0x00627530, 0x00627610, 0x006297B0) // CONFLICT: multiple definitions at +0x28
@@ -2079,6 +2084,7 @@ struct Unknown_Fields {
     // +0x60  BYTE                     flag  (evidence: 0x006B0E30, 0x006BA780) // CONFLICT: multiple definitions at +0x60
     // +0x60  uint8_t                  flag  (evidence: 0x006B7420, 0x006BA780) // CONFLICT: multiple definitions at +0x60
     // +0x60  uint8_t field_0x60 (sub-object range passed by address to fn_00442360; not dereferenced here)  (evidence: 0x00442430) // CONFLICT: multiple definitions at +0x60
+    // +0x60  void*                    keyMap  (evidence: 0x004F1EF0) // CONFLICT: multiple definitions at +0x60
     // +0x60  uint8_t[0x18]            node0  (evidence: 0x007C97F0) // CONFLICT: multiple definitions at +0x60
     // +0x60  RECT                     rect  (evidence: 0x004424E0) // CONFLICT: multiple definitions at +0x60
     // +0x60  std::string              str_0x60  (evidence: 0x0060CD40) // CONFLICT: multiple definitions at +0x60
