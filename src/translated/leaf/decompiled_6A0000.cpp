@@ -2189,3 +2189,55 @@ void* __thiscall fn_006AA260(void* self, uint32_t a1, uint32_t a2, uint32_t a3) 
     return ext_006A8760(self, item);
 }
 } // namespace lift_006AA260
+
+// [0x006AF310] sub_006AF310 (197 bytes)
+namespace lift_006AF310 {
+extern void ext_006A7B90();
+// Known callee 0x006AD150: ChainLengthViaField1C (Counts how many links are in a chain by following the 32-bit field at offset 0x1C from self until it reads as zero; returns that count (0 if self's field is already zero).)
+extern void ext_006AD150();
+extern void ext_00626440();
+extern int mem_0092564C;
+
+// @name chainRectExtent
+// @summary Gates on a helper check, counts chain links, builds a RECT from two TransformRefNode vfunc results and the four stack args, offsets it, and returns 12 * chainCount (0 if the gate fails or the chain is empty).
+// @field Unknown +0x14 TransformRefNode* transformRef
+int __thiscall fn_006AF310(void* self, int a, int b, int c, int d) {
+    void* const refNode = lift_field<void*>(self, 0x14);
+
+    // Gate: ext_006A7B90 takes refNode as `this`; bail out with 0 if it returns FALSE.
+    const uint8_t gate = reinterpret_cast<uint8_t(__thiscall*)(void*)>(&ext_006A7B90)(refNode);
+    if (gate == 0) {
+        return 0;
+    }
+
+    // Chain length from self; 0 means nothing to do.
+    const uint32_t count = reinterpret_cast<uint32_t(__thiscall*)(void*)>(&ext_006AD150)(self);
+    if (count == 0) {
+        return 0;
+    }
+
+    // Initial RECT from stack args: {a, b, c, d}.
+    RECT rc{};
+    rc.left = a;
+    rc.top = b;
+    rc.right = c;
+    rc.bottom = d;
+
+    const int32_t x = reinterpret_cast<int32_t(__thiscall*)(void*)>(&ext_00626440)(refNode);
+    rc.left = x + a - 12;
+    rc.right = x + a - 3;
+    rc.top = b + (d - b) / 2 - 4;
+    rc.bottom = rc.top + 9;
+
+    const int32_t y = reinterpret_cast<int32_t(__thiscall*)(void*)>(&ext_00626440)(refNode);
+
+    // dx = y + 12 * (count - 1), dy = 0. Applied through the USER32!OffsetRect IAT slot.
+    const int32_t width = rc.right - rc.left;
+    const int32_t dx = y + (width + 3) * static_cast<int32_t>(count - 1);
+    (*reinterpret_cast<BOOL(__stdcall**)(RECT*, int, int)>(&mem_0092564C))(&rc, dx, 0);
+
+    // Result: (right - left + 3) * count.
+    const int32_t newWidth = rc.right - rc.left;
+    return static_cast<int>(static_cast<uint32_t>(newWidth + 3) * count);
+}
+} // namespace lift_006AF310
