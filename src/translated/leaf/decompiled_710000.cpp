@@ -5584,3 +5584,48 @@ extern void __thiscall fn_007122B0(void* self, void* nameObj) {
     } while (found);
 }
 } // namespace lift_007122B0
+
+// [0x00711F00] sub_00711F00 (208 bytes)
+namespace lift_00711F00 {
+extern void* ext_006B9D80(void* self, const char* s);
+extern void __thiscall ext_007122B0(void* self, void* nameObj);
+extern void* __fastcall ext_0071E680(void* self);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern void __thiscall ext_00710FB0(void* self, const char* s);
+extern void __thiscall ext_006B9D70(void* self);
+
+// @name Unknown::setName_00711F00
+// @class Unknown
+// @summary Sets the object's name (optionally making it unique), notifies via vtable+0x3C before and after updating the name field.
+void __thiscall fn_00711F00(void* self, const char* name, uint8_t makeUnique) {
+    alignas(8) uint8_t nameObj[64] = {};
+    ext_006B9D80(nameObj, name);
+
+    if (makeUnique != 0) {
+        ext_007122B0(self, nameObj);
+    }
+
+    using VFn3C = uint8_t(__thiscall*)(void*, uint32_t, uint32_t, void*, int32_t, void*, uint32_t);
+    auto* vtbl = *reinterpret_cast<void***>(self);
+    auto vfn3c = reinterpret_cast<VFn3C>(vtbl[0x3C / sizeof(void*)]);
+
+    void* nameField = ext_0071E680(self);
+    void* oldStr = lift_field<void*>(nameField, 0x04);
+    int32_t newStr = ext_006E7460(nameObj);
+
+    if (vfn3c(self, 0, 0x1B, self, newStr, oldStr, 0) != 0) {
+        int32_t strVal = ext_006E7460(nameObj);
+        void* nf2 = ext_0071E680(self);
+        ext_00710FB0(nf2, reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(strVal))));
+
+        vtbl = *reinterpret_cast<void***>(self);
+        vfn3c = reinterpret_cast<VFn3C>(vtbl[0x3C / sizeof(void*)]);
+        void* nf3 = ext_0071E680(self);
+        void* curStr = lift_field<void*>(nf3, 0x04);
+        int32_t newStr2 = ext_006E7460(nameObj);
+        vfn3c(self, 0, 0x1C, self, newStr2, curStr, 0);
+    }
+
+    ext_006B9D70(nameObj);
+}
+} // namespace lift_00711F00
