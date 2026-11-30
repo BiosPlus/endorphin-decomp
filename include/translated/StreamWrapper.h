@@ -8,7 +8,8 @@
 // Recovered field layout for StreamWrapper:
 namespace lifted_layout {
 struct StreamWrapper_Fields {
-    // +0x0   uint32_t                 vtable  (evidence: 0x0078BEF0)
+    // +0x0   uint8_t                  opaque  (evidence: 0x0078BBF0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 vtable  (evidence: 0x0078BEF0) // CONFLICT: multiple definitions at +0x0
     // +0x4   uint32_t                 field_0x04  (evidence: 0x0078BB40, 0x0078C1D0)
     // +0x8   void*                    field_0x08  (evidence: 0x00789670)
     // +0xC   uint32_t                 field_0x0C  (evidence: 0x00789920) // CONFLICT: multiple definitions at +0xC
