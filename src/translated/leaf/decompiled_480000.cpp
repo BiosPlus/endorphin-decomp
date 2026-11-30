@@ -7415,3 +7415,73 @@ void __thiscall fn_004821F0(void* self) {
     ext_004E8050(esi + 0x8);
 }
 } // namespace lift_004821F0
+
+// [0x0048B9E0]
+namespace lift_0048B9E0 {
+// @name sub_0048B9E0
+// @summary Resolves a subobject from arg0, queries SelectionBuffer, and copies resulting object names into +0x16C.
+// @field Unknown +0x168 uint32_t field_0x168
+// @field Unknown +0x16C uint32_t[3] field_0x16c
+
+extern int32_t __cdecl ext_00594000(void);
+void __fastcall ext_00594640(void* self);
+void* __thiscall ext_004E7F30(void* self);
+void __thiscall ext_0041A920(void* self, void* valuePtr);
+void* __thiscall ext_00494000(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+void __thiscall ext_004E9900(void* self, void* a0, uint32_t a1, void* a2, uint32_t a3);
+void* __thiscall ext_004E99B0(void* self);
+void __thiscall ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+void __cdecl ext_0048B200(void* a0, void* a1);
+void __cdecl ext_004E8570(void* dst, void* src);
+void __cdecl ext_006A5C5C(uint32_t ptr);
+void __fastcall ext_004E8050(void* self);
+extern uint32_t mem_00925134;
+
+void __thiscall fn_0048B9E0(void* self, uint32_t arg0) {
+    uint8_t* p_this = static_cast<uint8_t*>(self);
+
+    int32_t global_obj = ext_00594000();
+    typedef void* (__thiscall *GetSubobjFn)(void*);
+    void* subobj = reinterpret_cast<GetSubobjFn>(ext_00594640)(reinterpret_cast<void*>(static_cast<uintptr_t>(global_obj)));
+    *reinterpret_cast<uint32_t*>(p_this + 0x168) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(subobj));
+
+    uint8_t sel_buf[0x104];
+    ext_004E7F30(sel_buf);
+
+    uint32_t vec1[4] = {0, 0, 0, 0};
+    ext_0041A920(vec1, p_this + 0x168);
+
+    uint32_t triple[3] = {0, 0, 0};
+    ext_00494000(triple, 0xFFFFFFFFu, 0, 0);
+    ext_004E9900(sel_buf, vec1, 0, triple, 1);
+
+    uint32_t vec2[4] = {0, 0, 0, 0};
+    void* vfunc3_res = ext_004E99B0(sel_buf);
+
+    int32_t* begin = reinterpret_cast<int32_t*>(static_cast<uintptr_t>(vec2[1]));
+    int32_t* end = reinterpret_cast<int32_t*>(static_cast<uintptr_t>(vec2[2]));
+    if (begin > end) {
+        reinterpret_cast<void(__cdecl*)(void)>(static_cast<uintptr_t>(mem_00925134))();
+    }
+    void* out_pair[2] = {nullptr, nullptr};
+    ext_00596660(vec2, out_pair, vec2, begin, vec2, end);
+
+    ext_0048B200(vec2, vfunc3_res);
+    ext_004E8570(p_this + 0x16C, vec2);
+
+    if (vec1[1] != 0) {
+        ext_006A5C5C(vec1[1]);
+    }
+    vec2[1] = 0;
+    vec2[2] = 0;
+    vec2[3] = 0;
+    if (vec1[1] != 0) {
+        ext_006A5C5C(vec1[1]);
+    }
+    vec1[1] = 0;
+    vec1[2] = 0;
+    vec1[3] = 0;
+
+    ext_004E8050(sel_buf);
+}
+} // namespace lift_0048B9E0
