@@ -4846,3 +4846,58 @@ void* fn_004E5C40(void* self) {
     return self;
 }
 } // namespace lift_004E5C40
+
+// [0x004E51E0] sub_004E51E0 (263 bytes)
+namespace lift_004E51E0 {
+extern void ext_00466870(void* self);
+extern void ext_004E5180(void* self);
+extern void ext_006A5C5C(void* ptr);
+
+// @name Unknown::~Unknown_004E51E0
+// @class Unknown
+// @summary Destructor that destroys two member structs at +0xCC and +0x6C, clears and frees the list at +0x60, and frees six vector buffers at +0x54, +0x44, +0x34, +0x24, +0x14, and +0x04.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0C
+// @field Unknown +0x14 void* field_0x14
+// @field Unknown +0x18 uint32_t field_0x18
+// @field Unknown +0x1C uint32_t field_0x1C
+// @field Unknown +0x24 void* field_0x24
+// @field Unknown +0x28 uint32_t field_0x28
+// @field Unknown +0x2C uint32_t field_0x2C
+// @field Unknown +0x34 void* field_0x34
+// @field Unknown +0x38 uint32_t field_0x38
+// @field Unknown +0x3C uint32_t field_0x3C
+// @field Unknown +0x44 void* field_0x44
+// @field Unknown +0x48 uint32_t field_0x48
+// @field Unknown +0x4C uint32_t field_0x4C
+// @field Unknown +0x54 void* field_0x54
+// @field Unknown +0x58 uint32_t field_0x58
+// @field Unknown +0x5C uint32_t field_0x5C
+// @field Unknown +0x64 void* field_0x64
+// @field Unknown +0x6C uint8_t field_0x6C
+// @field Unknown +0xCC uint8_t field_0xCC
+void fn_004E51E0(void* self) {
+    // SEH frame push/pop (fs:[0] unwind state) is not modeled; exception path omitted.
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    ext_00466870(base + 0xCC);
+    ext_00466870(base + 0x6C);
+
+    uint8_t* list = base + 0x60;
+    ext_004E5180(list);
+    ext_006A5C5C(lift_field<void*>(list, 0x04));
+    lift_field<void*>(list, 0x04) = nullptr;
+
+    static constexpr uint32_t kBufferOffsets[] = {0x54, 0x44, 0x34, 0x24, 0x14, 0x04};
+    for (uint32_t off : kBufferOffsets) {
+        void* buf = lift_field<void*>(self, off);
+        if (buf != nullptr) {
+            ext_006A5C5C(buf);
+        }
+        lift_field<void*>(self, off) = nullptr;
+        lift_field<uint32_t>(self, off + 0x04) = 0;
+        lift_field<uint32_t>(self, off + 0x08) = 0;
+    }
+}
+} // namespace lift_004E51E0
