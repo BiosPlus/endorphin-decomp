@@ -2840,3 +2840,58 @@ extern void fn_00806210(uint32_t unusedArg0, void* dest, uint32_t* counter) {
     (*reinterpret_cast<LocalFreeFn*>(&mem_00924210))(buf);
 }
 } // namespace lift_00806210
+
+// [0x00803DF0] sub_00803DF0 (289 bytes)
+namespace lift_00803DF0 {
+// @name accumulateMaskedWeightedVectors_00803DF0
+// @class Unknown
+// @summary For each set bit k of mask, takes v = base[0xB8 + 4*(k+4*mask)], tracks min/max/sum of v, and adds v*row(k) into out[0..2] (row = base+24k, +12 if flag). Then scales out by 1/sum when sum != 0 and returns 1 if (-max*base[0x1B8]) < min, else 0.
+// @field Unknown +0x1B8 float field_0x1B8
+// @field Unknown +0xB8 float field_0xB8 (array base; indexed by k+4*mask, 4-byte stride)
+int fn_00803DF0(float* out, int mask, int flag, void* base) {
+    float sum = 0.0f;   // [esp] local, accumulates v
+    float maxV = 0.0f;  // local, running max of v
+    float minV = 0.0f;  // local, running min of v
+
+    out[0] = 0.0f;
+    out[1] = 0.0f;
+    out[2] = 0.0f;
+
+    // Iterate bit positions k (bit = 1<<k) while bit <= mask.
+    for (int64_t k = 0, bit = 1; bit <= mask; ++k, bit += bit) {
+        if (!(static_cast<int64_t>(mask) & bit)) {
+            continue;
+        }
+
+        const float v = lift_field<float>(
+            base, static_cast<ptrdiff_t>(0xB8 + 4 * (k + 4 * static_cast<int64_t>(mask))));
+
+        if (minV > v) {
+            minV = v;
+        }
+        if (maxV < v) {
+            maxV = v;
+        }
+        sum += v;
+
+        // Row pointer: base + 24*k, offset +12 when flag is nonzero.
+        float* row = reinterpret_cast<float*>(
+            static_cast<uint8_t*>(base) + 24 * k + (flag != 0 ? 12 : 0));
+        out[0] += row[0] * v;
+        out[1] += row[1] * v;
+        out[2] += v * row[2];
+    }
+
+    // Normalize by sum when sum != 0 (unordered compares also normalize).
+    if (sum != 0.0f) {
+        const float r = 1.0f / sum;
+        out[0] *= r;
+        out[1] *= r;
+        out[2] *= r;
+    }
+
+    const float scale = lift_field<float>(base, 0x1B8);
+    const float prod = (-maxV) * scale;
+    return (prod < minV) ? 1 : 0;
+}
+} // namespace lift_00803DF0
