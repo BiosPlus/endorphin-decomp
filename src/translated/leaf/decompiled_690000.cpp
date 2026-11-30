@@ -4905,3 +4905,44 @@ void* fn_0069D4E0(void* first, void* last, void* dst_last) {
     return dst;
 }
 } // namespace lift_0069D4E0
+
+// [0x0069E600]
+namespace lift_0069E600 {
+// @name fillRecord80Range
+// @summary For each 0x50-byte element in [begin, end), assigns its std::string (+0x00, +0x2C), RecordVector44 (+0x1C), and two 32-bit fields (+0x48, +0x4C) from src.
+// @field Unknown +0x00 std::string field_0x00
+// @field Unknown +0x1C RecordVector44 field_0x1C
+// @field Unknown +0x2C std::string field_0x2C
+// @field Unknown +0x48 uint32_t field_0x48
+// @field Unknown +0x4C uint32_t field_0x4C
+
+
+extern uint32_t mem_00924FDC;
+extern void* __thiscall ext_0069A590(void* self, const void* src);
+
+using StringAssign_t = void(__thiscall*)(void* self, const void* rhs);
+
+extern void __cdecl fn_0069E600(uint32_t begin, uint32_t end, uint32_t src) {
+    if (begin == end) {
+        return;
+    }
+
+    auto assign = reinterpret_cast<StringAssign_t>(static_cast<uintptr_t>(mem_00924FDC));
+    const void* src_ptr = reinterpret_cast<const void*>(static_cast<uintptr_t>(src));
+    const void* src_1c = reinterpret_cast<const void*>(static_cast<uintptr_t>(src + 0x1C));
+    const void* src_2c = reinterpret_cast<const void*>(static_cast<uintptr_t>(src + 0x2C));
+    uint32_t val_48 = lift_field<uint32_t>(src_ptr, 0x48);
+    uint32_t val_4c = lift_field<uint32_t>(src_ptr, 0x4C);
+
+    uint32_t cur = begin;
+    do {
+        void* cur_ptr = reinterpret_cast<void*>(static_cast<uintptr_t>(cur));
+        assign(cur_ptr, src_ptr);
+        ext_0069A590(reinterpret_cast<void*>(static_cast<uintptr_t>(cur + 0x1C)), src_1c);
+        assign(reinterpret_cast<void*>(static_cast<uintptr_t>(cur + 0x2C)), src_2c);
+        lift_field<uint32_t>(cur_ptr, 0x48) = val_48;
+        lift_field<uint32_t>(cur_ptr, 0x4C) = val_4c;
+        cur += 0x50;
+    } while (cur != end);
+}
+} // namespace lift_0069E600
