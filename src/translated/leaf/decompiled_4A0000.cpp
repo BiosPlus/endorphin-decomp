@@ -7011,3 +7011,96 @@ void fn_004AF8D0(void* self) {
     ext_004E8050(local);
 }
 } // namespace lift_004AF8D0
+
+// [0x004AFA00] sub_004AFA00 (340 bytes)
+namespace lift_004AFA00 {
+// @name Unknown::dispatchElementRange
+// @class Unknown
+// @summary Caches the first element of a provider's vector that dynamic-casts to the target type, builds a scratch object, walks the vector dispatching each dynamic-castable element through a vtable slot into SelectionBuffer, then tears down the scratch object and clears the cached pointer.
+// @field Unknown +0x04 uint32_t cached_element
+// @field Unknown +0x08 uint32_t provider
+// @field ElementVector +0x04 uint32_t begin
+// @field ElementVector +0x08 uint32_t end
+
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
+extern void* ext_006A6E9E(void* inptr, int32_t vfdelta, void* srctype, void* targettype, int32_t isreference);
+// Known callee 0x004E7F30: Unknown::ctor_004E7F30 (constructor for the scratch object)
+extern void* ext_004E7F30(void* self);
+// Known callee 0x004E7EC0: Unknown::clearAndReset_004E7EC0
+extern void ext_004E7EC0(void* self);
+// Known callee 0x00494000: setDwordTriple (stores three dwords into the object; returns it)
+extern void* ext_00494000(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+// Known callee 0x004E9910: SelectionBuffer::vfunc_28 (original takes one stack argument plus ECX as self)
+extern void ext_004E9910(void* self, void* a1);
+// Known callee 0x004E77E0: Unknown::forEachSubobjectRange_004E77E0
+extern void ext_004E77E0(void* self);
+// Known callee 0x004E8050: Object::releaseAllOwnedBuffers_004E8050
+extern void ext_004E8050(void* self);
+// MSVCR80!_invalid_parameter_noinfo, reached through an IAT slot
+extern void (*mem_00925134)(void);
+
+namespace {
+
+// RTTI type descriptors passed to __RTDynamicCast (addresses in the exe image).
+constexpr uint32_t kTypeInfoSrc = 0x00A2E2D8;
+constexpr uint32_t kTypeInfoDst = 0x00A2EFEC;
+
+// Vtable slot 2 of the provider object; called with the holder address as self, returns a vector pointer.
+using ProviderSlot2Fn = void* (*)(void* self);
+// Vtable slot 8 of a cast element; original pushes (0, &out, 1) so the callee sees (1, &out, 0).
+using ElementSlot8Fn = void* (*)(void* self, uint32_t a1, void* a2, uint32_t a3);
+
+inline void* as_ptr(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+}  // namespace
+
+void fn_004AFA00(void* self) {
+    uint8_t local_obj[0x104];  // scratch object at esp+0x1c (ctor/clear/dispatch target)
+    uint8_t out_slot[8];       // out-parameter scratch for the element slot-8 call
+
+    // Resolve the provider's vector via vtable slot 2 (called with this = self + 0x08).
+    void* holder = as_ptr(lift_field<uint32_t>(self, 0x08));
+    void** holder_vt = *static_cast<void***>(holder);
+    void* vec = reinterpret_cast<ProviderSlot2Fn>(holder_vt[2])(static_cast<uint8_t*>(self) + 0x08);
+
+    // Cache the first element if the vector is non-empty and its first entry dynamic-casts.
+    const uint32_t first = lift_field<uint32_t>(vec, 0x04);
+    if (first != 0 && (static_cast<int32_t>(lift_field<uint32_t>(vec, 0x08) - first) >> 2) >= 1) {
+        if (first > lift_field<uint32_t>(vec, 0x08)) mem_00925134();
+        if (first >= lift_field<uint32_t>(vec, 0x08)) mem_00925134();
+        const uint32_t elem = lift_field<uint32_t>(as_ptr(first), 0);
+        const uintptr_t cast = reinterpret_cast<uintptr_t>(
+            ext_006A6E9E(as_ptr(elem), 0, as_ptr(kTypeInfoSrc), as_ptr(kTypeInfoDst), 0));
+        lift_field<uint32_t>(self, 0x04) = static_cast<uint32_t>(cast);
+    }
+
+    ext_004E7F30(local_obj);
+    ext_004E7EC0(local_obj);
+
+    // Walk the vector: dispatch each element that dynamic-casts to the target type.
+    uint32_t cur = lift_field<uint32_t>(vec, 0x04);
+    if (cur > lift_field<uint32_t>(vec, 0x08)) mem_00925134();
+    for (;;) {
+        const uint32_t last = lift_field<uint32_t>(vec, 0x08);
+        if (lift_field<uint32_t>(vec, 0x04) > last) mem_00925134();
+        if (cur == last) break;
+        if (cur >= lift_field<uint32_t>(vec, 0x08)) mem_00925134();
+
+        const uint32_t elem = lift_field<uint32_t>(as_ptr(cur), 0);
+        void* sel = ext_006A6E9E(as_ptr(elem), 0, as_ptr(kTypeInfoSrc), as_ptr(kTypeInfoDst), 0);
+        if (sel != nullptr) {
+            ext_00494000(local_obj, 0xFFFFFFFFu, 0u, 0u);
+            void** sel_vt = *static_cast<void***>(sel);
+            void* r = reinterpret_cast<ElementSlot8Fn>(sel_vt[2])(sel, 1u, out_slot, 0u);
+            ext_004E9910(local_obj + 0x10, r);
+        }
+        cur += 4;
+    }
+
+    ext_004E77E0(local_obj);
+    lift_field<uint32_t>(self, 0x04) = 0;
+    ext_004E8050(local_obj);
+}
+} // namespace lift_004AFA00

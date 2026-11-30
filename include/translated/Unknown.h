@@ -342,6 +342,7 @@ struct Unknown_Fields {
     // +0x4   char*                    buffer  (evidence: 0x00710FE0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t                  buffers_0x04  (evidence: 0x004A7870) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 cachedChild  (evidence: 0x0066BA00) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 cached_element  (evidence: 0x004AFA00) // CONFLICT: multiple definitions at +0x4
     // +0x4   void* field_0x04 (object whose vtable slot 43 receives the forwarded call)  (evidence: 0x0066F010, 0x0066F0C0, 0x0066F170, 0x00670880) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t (*)(void*)      callback  (evidence: 0x0080C7E0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    callback  (evidence: 0x00810C30) // CONFLICT: multiple definitions at +0x4
@@ -766,6 +767,7 @@ struct Unknown_Fields {
     // +0x8   uint8_t* field_0x08 (self end pointer)  (evidence: 0x00556950, 0x0065DAD0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void* field_0x08 (array end pointer)  (evidence: 0x00503BC0, 0x00505D00, 0x0050C4D0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void* field_0x08 (next link pointer)  (evidence: 0x00427370, 0x0043CB50, 0x0046FB80, 0x00476B80, 0x00486D40, 0x004928C0, 0x0052A1A0, 0x005AC820, 0x005E0AE0, 0x005E2C70, 0x00624CF0, 0x0065B120) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 provider  (evidence: 0x004AFA00) // CONFLICT: multiple definitions at +0x8
     // +0x8   void* field_0x08 (end pointer of the double range)  (evidence: 0x00695D40) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 range0End  (evidence: 0x005B3E90) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 range1_end  (evidence: 0x00526960, 0x0052F7D0) // CONFLICT: multiple definitions at +0x8
