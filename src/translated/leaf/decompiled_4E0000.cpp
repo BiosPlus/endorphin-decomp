@@ -4346,3 +4346,46 @@ void __thiscall fn_004E7EC0(void* self) {
     ext_004E7490(self);
 }
 } // namespace lift_004E7EC0
+
+// [0x004EC300] sub_004EC300 (115 bytes)
+namespace lift_004EC300 {
+// Known callee 0x00474F00: StringMapTree::subscript (Finds the key in the string-keyed tree, inserting it with an empty string value if absent, and returns a pointer to the mapped value.)
+// thiscall on this+0x140; stack args (std::string* str, uint32_t key); ret 8
+extern void* ext_00474F00(void* self, void* str, uint32_t key);
+
+// MSVCP80 import slots (indirect call targets; value holds the function address)
+extern int mem_00924FE4;  // std::basic_string<char>::basic_string(const char*)
+extern int mem_00924FDC;  // std::basic_string<char>::operator=(const basic_string&)
+extern int mem_00924FF4;  // std::basic_string<char>::~basic_string()
+
+// Literal "$character" in .rdata
+extern int mem_0094B880;
+
+// @name Unknown::assignCharacterEntry
+// @class Unknown
+// @summary Builds a temporary std::string from the literal "$character", looks up the entry for that key plus the 32-bit argument in the tree at this+0x140, assigns the temporary to the returned mapped string, then destroys the temporary.
+// @field Unknown +0x140 subobject field_0x140
+
+void fn_004EC300(void* self, uint32_t key) {
+    // Local std::string (28-byte MSVC 2005 layout) in the frame.
+    alignas(8) uint8_t str[0x1C] = {};
+    (void)&mem_0094B880;
+
+    using StringCtorFn = void (__thiscall*)(void*, const char*);
+    auto ctor = reinterpret_cast<StringCtorFn>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FE4)));
+    ctor(str, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x94B880u)));
+
+    void* resolved = ext_00474F00(static_cast<uint8_t*>(self) + 0x140, str, key);
+
+    using StringAssignFn = void (__thiscall*)(void*);
+    auto assign = reinterpret_cast<StringAssignFn>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FDC)));
+    assign(resolved);
+
+    using StringDtorFn = void (__thiscall*)(void*);
+    auto dtor = reinterpret_cast<StringDtorFn>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FF4)));
+    dtor(str);
+}
+} // namespace lift_004EC300
