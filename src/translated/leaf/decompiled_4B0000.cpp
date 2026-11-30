@@ -6255,3 +6255,70 @@ void* __thiscall fn_004B6F40(void* self, void* out) {
     return out;
 }
 } // namespace lift_004B6F40
+
+// [0x004B6DD0]
+namespace lift_004B6DD0 {
+// Known callee 0x00640110: thiscall lookup on props by key, returns a pointer.
+extern void* __thiscall ext_00640110(void* self, const char* key);
+// Known callee 0x00427550: ResetChildAndAssignName (thiscall; ecx is the address of a slot holding the child pointer).
+extern void __thiscall ext_00427550(void* self, const char* name);
+// Known callee 0x0067EF60: cdecl (void* self, float value, uint32 name1, uint32 name2).
+extern void __cdecl ext_0067EF60(void* self, float value, uint32_t name1, uint32_t name2);
+
+// Rodata / data references (.data globals holding constants).
+extern const uint32_t mem_00A9F838;
+extern const uint32_t mem_00A9F8FC;
+extern const uint32_t mem_00A9F4DC;
+extern const uint32_t mem_00A9F690;
+extern const uint32_t mem_00A9F490;
+extern const uint32_t mem_00A9F8B4;
+extern const uint32_t mem_00A9F4D0;
+extern const uint32_t mem_00A9F958;
+extern const uint32_t mem_00A9F4E0;
+extern const uint32_t mem_00A9F7C4;
+extern const uint32_t mem_00A9F4B4;
+extern const uint32_t mem_00A9F994;
+extern const uint32_t mem_00A9F4E8;
+
+// IAT slot: MSVCP80 std::string::c_str (thiscall, returns const char*).
+using CStrFn = const char* (__thiscall*)(void* self);
+extern CStrFn mem_00924FF0;
+
+// @name Unknown::pushFloatChildren_004B6DD0
+// @class Unknown
+// @summary Sets the child name of the first lookup from self's c_str, then forwards six floats from self (+0x1c..+0x30) to ext_0067EF60 under keyed names, and returns props.
+// @field Unknown +0x00 std::string field_0x00
+// @field Unknown +0x1c float field_0x1c
+// @field Unknown +0x20 float field_0x20
+// @field Unknown +0x24 float field_0x24
+// @field Unknown +0x28 float field_0x28
+// @field Unknown +0x2c float field_0x2c
+// @field Unknown +0x30 float field_0x30
+void* __thiscall fn_004B6DD0(void* self, void* props) {
+    auto* const base = static_cast<uint8_t*>(self);
+
+    // Lookup keyed by global 0x00958FC8; the result becomes the named child.
+    const char* const key1 =
+        reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F838));
+    void* found = ext_00640110(props, key1);
+
+    // Name the child with the c_str of self's std::string.
+    const char* const name = mem_00924FF0(self);
+    ext_00427550(&found, name);
+
+    ext_0067EF60(props, *reinterpret_cast<float*>(base + 0x1c),
+                 mem_00A9F4DC, mem_00A9F8FC);
+    ext_0067EF60(props, *reinterpret_cast<float*>(base + 0x20),
+                 mem_00A9F490, mem_00A9F690);
+    ext_0067EF60(props, *reinterpret_cast<float*>(base + 0x24),
+                 mem_00A9F4D0, mem_00A9F8B4);
+    ext_0067EF60(props, *reinterpret_cast<float*>(base + 0x28),
+                 mem_00A9F4E0, mem_00A9F958);
+    ext_0067EF60(props, *reinterpret_cast<float*>(base + 0x2c),
+                 mem_00A9F4B4, mem_00A9F7C4);
+    ext_0067EF60(props, *reinterpret_cast<float*>(base + 0x30),
+                 mem_00A9F4E8, mem_00A9F994);
+
+    return props;
+}
+} // namespace lift_004B6DD0
