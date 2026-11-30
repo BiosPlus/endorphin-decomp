@@ -90,3 +90,25 @@ void* fn_005307A0(void* self, void* arg) {
     return arg;
 }
 } // namespace lift_005307A0
+
+// [0x005304B0]
+namespace lift_005304B0 {
+extern uint32_t __thiscall ext_005442D0(void* self);
+
+// @name Input::vfunc_1_off_8
+// @class Input
+// @summary Updates field_0x64 via ext_005442D0 and dispatches vtable+0x154 on field_0x08 when field_0x64 is non-null and field_0x30 == 7.
+// @field Input +0x08 void* field_0x08
+// @field Input +0x30 uint32_t field_0x30
+// @field Input +0x64 void* field_0x64
+void __thiscall fn_005304B0(void* self) {
+    void* obj64 = lift_field<void*>(self, 0x64);
+    if (obj64 != nullptr && lift_field<uint32_t>(self, 0x30) == 7) {
+        ext_005442D0(obj64);
+        void* obj08 = lift_field<void*>(self, 0x08);
+        void** vtable = *reinterpret_cast<void***>(obj08);
+        using vfunc_t = void(__thiscall*)(void*);
+        reinterpret_cast<vfunc_t>(vtable[0x154 / 4])(obj08);
+    }
+}
+} // namespace lift_005304B0
