@@ -1,0 +1,101 @@
+// Lifted C++ translation unit: lifted/Properties/MultiSelectProxy.cpp
+#include "lift_compat.h"
+
+// [0x004EFC40] Properties::MultiSelectProxy::vfunc_1 (356 bytes)
+namespace lift_004EFC40 {
+// @name Properties::MultiSelectProxy::vfunc_1
+// @class Properties::MultiSelectProxy
+// @summary Looks up a property in the proxy's map, updates it and all corresponding target properties, and clears their dirty flags.
+// @field Properties::MultiSelectProxy +0x0C void* field_0x0C
+// @field Properties::MultiSelectProxy +0x14 void** targets_begin
+// @field Properties::MultiSelectProxy +0x18 void** targets_end
+// @field Properties::MultiSelectProxy +0x30 int32_t target_count
+// @field Properties::MultiSelectProxy +0x234 uint8_t prop_map
+
+
+extern void* fn_0041A190(void* self, void* out_iter, const void* key);
+extern void* fn_0041CF50(void* self, void* other);
+extern void* fn_00666320(void* self, void* arg1, const void* arg2);
+extern void __fastcall fn_006667D0(void* self);
+
+extern void* mem_00925134;
+extern void* mem_00924FE4;
+extern void* mem_00924FF4;
+
+#define ext_0041A190 fn_0041A190
+#define ext_0041CF50 fn_0041CF50
+#define ext_00666320 fn_00666320
+#define ext_006667D0 fn_006667D0
+
+struct TreeIter_004EFC40 {
+    void* proxy;
+    void* node;
+};
+
+void __thiscall fn_004EFC40(void* self, void* arg0, void* arg1) {
+    uint8_t* prop_map = reinterpret_cast<uint8_t*>(self) + 0x234;
+    TreeIter_004EFC40 it{};
+    ext_0041A190(prop_map, &it, &arg0);
+
+    void* proxy = it.proxy;
+    void* header = lift_field<void*>(prop_map, 0x04);
+    if (!proxy || proxy != prop_map) {
+        reinterpret_cast<void (*)()>(mem_00925134)();
+    }
+
+    void* node = it.node;
+    if (node == header) {
+        return;
+    }
+
+    if (!proxy) {
+        reinterpret_cast<void (*)()>(mem_00925134)();
+    }
+    if (node == lift_field<void*>(proxy, 0x04)) {
+        reinterpret_cast<void (*)()>(mem_00925134)();
+    }
+
+    void* vec = lift_field<void*>(node, 0x10);
+    ext_0041CF50(reinterpret_cast<uint8_t*>(arg0) + 0x40, arg1);
+
+    uint8_t msg_buf[28]{};
+    reinterpret_cast<void(__thiscall*)(void*, const char*)>(mem_00924FE4)(
+        msg_buf, reinterpret_cast<const char*>(0x0094C0A8));
+    ext_00666320(&arg0, lift_field<void*>(self, 0x0C), msg_buf);
+    reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4)(msg_buf);
+
+    int32_t count = lift_field<int32_t>(self, 0x30);
+    for (int32_t i = 0; i < count; ++i) {
+        void** targets_begin = lift_field<void**>(self, 0x14);
+        if (!targets_begin ||
+            static_cast<uint32_t>(i) >= static_cast<uint32_t>(lift_field<void**>(self, 0x18) - targets_begin)) {
+            reinterpret_cast<void (*)()>(mem_00925134)();
+        }
+
+        void* target = lift_field<void**>(self, 0x14)[i];
+        void** vec_begin = lift_field<void**>(vec, 0x04);
+        if (!vec_begin ||
+            static_cast<uint32_t>(i) >= static_cast<uint32_t>(lift_field<void**>(vec, 0x08) - vec_begin)) {
+            reinterpret_cast<void (*)()>(mem_00925134)();
+        }
+
+        void* item = lift_field<void**>(vec, 0x04)[i];
+        void* item_prop = lift_field<void*>(item, 0x40);
+        auto vfn = reinterpret_cast<void(__thiscall*)(void*, void*, void*)>(
+            lift_field<void**>(target, 0x00)[1]);
+        vfn(target, item_prop, arg1);
+
+        vec_begin = lift_field<void**>(vec, 0x04);
+        if (!vec_begin ||
+            static_cast<uint32_t>(i) >= static_cast<uint32_t>(lift_field<void**>(vec, 0x08) - vec_begin)) {
+            reinterpret_cast<void (*)()>(mem_00925134)();
+        }
+
+        void* item_after = lift_field<void**>(vec, 0x04)[i];
+        void* item_prop_after = lift_field<void*>(item_after, 0x40);
+        lift_field<uint8_t>(item_prop_after, 0x67) = 0;
+    }
+
+    ext_006667D0(&arg0);
+}
+} // namespace lift_004EFC40
