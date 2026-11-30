@@ -7528,3 +7528,74 @@ void __thiscall fn_00446080(void* self, void* vecPtr) {
     lift_field<uint8_t>(self, 0x1b8) = 1;
 }
 } // namespace lift_00446080
+
+// [0x004478C0]
+namespace lift_004478C0 {
+// @name Dialog::applySettings
+// @class Dialog
+// @summary Reads control values from dialog widgets and applies them to the target object via its vtable
+// @field Dialog +0x88 void* field_0x88
+// @field Dialog +0x8c char[0x54] field_0x8c
+// @field Dialog +0xe0 char[0x54] field_0xe0
+// @field Dialog +0x134 char[0x54] field_0x134
+// @field Dialog +0x188 char[0x54] field_0x188
+// @field Dialog +0x1fc void* field_0x1fc
+// @field Dialog +0x230 char[0x54] field_0x230
+// @field Dialog +0x284 char[0x54] field_0x284
+// @field Dialog +0x2d8 char[0x54] field_0x2d8
+// @field Dialog +0x32c char[0x54] field_0x32c
+// @field Dialog +0x3d4 uint8_t field_0x3d4
+
+
+extern void __thiscall ext_006A5F4A(void* pThis, void* pStr);
+
+    extern void (__thiscall *mem_009242FC)(void* pStr);
+    extern const char* (__thiscall *mem_00924300)(void* pStr);
+    extern void (__thiscall *mem_009242F4)(void* pStr);
+    extern int (__cdecl *mem_009251E4)(const char* str);
+    extern double (__cdecl *mem_009251F0)(const char* str);
+    extern int (__stdcall *mem_00925694)(void* hWnd, uint32_t msg, uint32_t wParam, int32_t lParam);
+
+void __thiscall fn_004478C0(void* pThis) {
+    auto* self = static_cast<uint8_t*>(pThis);
+    if (lift_field<uint8_t>(self, 0x3d4) == 0) {
+        return;
+    }
+
+    void* str = nullptr;
+    mem_009242FC(&str);
+
+    void* target = lift_field<void*>(self, 0x88);
+    auto** vtbl = *static_cast<void***>(target);
+
+    using SetIntFn = void(__thiscall*)(void*, int);
+    using SetBoolFn = void(__thiscall*)(void*, uint8_t);
+    using SetFloatFn = void(__thiscall*)(void*, float);
+
+    auto read_int = [&](size_t offset) -> int {
+        ext_006A5F4A(self + offset, &str);
+        return mem_009251E4(mem_00924300(&str));
+    };
+
+    auto read_float = [&](size_t offset) -> float {
+        ext_006A5F4A(self + offset, &str);
+        return static_cast<float>(mem_009251F0(mem_00924300(&str)));
+    };
+
+    reinterpret_cast<SetIntFn>(vtbl[0x54 / 4])(target, read_int(0x8c));
+    reinterpret_cast<SetIntFn>(vtbl[0x58 / 4])(target, read_int(0xe0));
+    reinterpret_cast<SetIntFn>(vtbl[0x5c / 4])(target, read_int(0x134));
+    reinterpret_cast<SetIntFn>(vtbl[0x60 / 4])(target, read_int(0x188));
+
+    void* hwnd = lift_field<void*>(self, 0x1fc);
+    uint8_t checked = (mem_00925694(hwnd, 0xf0, 0, 0) == 1) ? 1 : 0;
+    reinterpret_cast<SetBoolFn>(vtbl[0x64 / 4])(target, checked);
+
+    reinterpret_cast<SetFloatFn>(vtbl[0x68 / 4])(target, read_float(0x230));
+    reinterpret_cast<SetFloatFn>(vtbl[0x6c / 4])(target, read_float(0x32c));
+    reinterpret_cast<SetIntFn>(vtbl[0x70 / 4])(target, read_int(0x284));
+    reinterpret_cast<SetIntFn>(vtbl[0x74 / 4])(target, read_int(0x2d8));
+
+    mem_009242F4(&str);
+}
+} // namespace lift_004478C0
