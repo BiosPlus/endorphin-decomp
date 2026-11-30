@@ -3124,3 +3124,66 @@ void* __thiscall fn_006AF5D0(void* self, uint32_t arg0, uint32_t arg1, uint32_t 
     return item;
 }
 } // namespace lift_006AF5D0
+
+// [0x006ADD30]
+namespace lift_006ADD30 {
+// @name sub_006ADD30
+// @summary Allocates and initializes a 0x40-byte item, inserts (arg1, arg2) into the string map at +0xc, and registers the item in the container at +0x18.
+// @field Self +0xc void* field_0xc
+// @field Self +0x18 void* field_0x18
+// @field Self +0x20 uint32_t field_0x20
+
+
+    void* __cdecl ext_006A5C62(uint32_t size);
+    uint32_t __thiscall ext_0049AA40(void* self);
+    void* __thiscall ext_006ADBF0(void* self, uint32_t arg1, uint32_t arg2);
+    void* __thiscall ext_00478910(void* self, void* out, void* key_val_pair);
+    void __thiscall ext_006A6796(void* self, uint32_t index, void* item);
+
+    extern uintptr_t mem_009242F0;
+    extern uintptr_t mem_00924FE4;
+    extern uintptr_t mem_00924FE0;
+    extern uintptr_t mem_00924FF4;
+
+extern void __thiscall fn_006ADD30(void* self, const char* arg1, uint32_t arg2) {
+    uint8_t* self_bytes = static_cast<uint8_t*>(self);
+
+    void* mem = ext_006A5C62(0x40);
+    void* item = nullptr;
+    if (mem != nullptr) {
+        uint32_t val = ext_0049AA40(self);
+        item = ext_006ADBF0(mem, val, 1);
+    }
+
+    void** item_vtbl = *reinterpret_cast<void***>(item);
+    typedef void(__thiscall* vfunc_14_t)(void*, uint32_t, uint32_t);
+    reinterpret_cast<vfunc_14_t>(item_vtbl[0x14 / sizeof(void*)])(item, 0, 1);
+
+    void* cstr_val = nullptr;
+    typedef void(__thiscall* cstr_ctor_t)(void*, const char*);
+    reinterpret_cast<cstr_ctor_t>(mem_009242F0)(&cstr_val, arg1);
+
+    item_vtbl = *reinterpret_cast<void***>(item);
+    typedef void(__thiscall* vfunc_0c_t)(void*, void*);
+    reinterpret_cast<vfunc_0c_t>(item_vtbl[0x0C / sizeof(void*)])(item, cstr_val);
+
+    uint8_t str1[28] = {};
+    typedef void*(__thiscall* stdstr_ctor_cstr_t)(void*, const char*);
+    void* s1 = reinterpret_cast<stdstr_ctor_cstr_t>(mem_00924FE4)(str1, arg1);
+
+    uint8_t pair_buf[32] = {};
+    typedef void(__thiscall* stdstr_ctor_copy_t)(void*, void*);
+    reinterpret_cast<stdstr_ctor_copy_t>(mem_00924FE0)(pair_buf, s1);
+    *reinterpret_cast<uint32_t*>(pair_buf + 0x1C) = arg2;
+
+    uint8_t out_iter_pair[16] = {};
+    ext_00478910(self_bytes + 0x0C, out_iter_pair, pair_buf);
+
+    typedef void(__thiscall* stdstr_dtor_t)(void*);
+    reinterpret_cast<stdstr_dtor_t>(mem_00924FF4)(pair_buf);
+    reinterpret_cast<stdstr_dtor_t>(mem_00924FF4)(str1);
+
+    uint32_t idx = *reinterpret_cast<uint32_t*>(self_bytes + 0x20);
+    ext_006A6796(self_bytes + 0x18, idx, item);
+}
+} // namespace lift_006ADD30
