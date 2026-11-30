@@ -145,6 +145,7 @@ struct Obj_Fields {
     // +0x6C  uint32_t                 field_0x6c  (evidence: 0x00646240, 0x0069C220) // CONFLICT: multiple definitions at +0x6C
     // +0x70  float                    field_0x70  (evidence: 0x00646070, 0x00646240) // CONFLICT: multiple definitions at +0x70
     // +0x70  float[3]                 field_0x70  (evidence: 0x00574F70) // CONFLICT: multiple definitions at +0x70
+    // +0x71  uint8_t                  skipChildren  (evidence: 0x00556020)
     // +0x74  float                    field_0x74  (evidence: 0x00646070, 0x00646240) // CONFLICT: multiple definitions at +0x74
     // +0x74  uint32_t                 field_0x74  (evidence: 0x0069C220) // CONFLICT: multiple definitions at +0x74
     // +0x78  float                    field_0x78  (evidence: 0x00646070, 0x00646240) // CONFLICT: multiple definitions at +0x78
@@ -224,5 +225,8 @@ struct Obj_Fields {
     // +0x214 void*                    field_0x214  (evidence: 0x007AF420)
     // +0x218 int32_t                  field_0x218  (evidence: 0x007AF420)
     // +0x298 Msvc8String              field_0x298  (evidence: 0x0040B010)
+    // +0x414 void*                    objectMap  (evidence: 0x00556020)
+    // +0x42C uint8_t                  inlineTreeCtx  (evidence: 0x00556020)
+    // +0x438 void*                    treeCtxPtr  (evidence: 0x00556020)
 };
 } // namespace lifted_layout

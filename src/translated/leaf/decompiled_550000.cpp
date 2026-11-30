@@ -9261,3 +9261,113 @@ void* __thiscall sub_0055BD90(void* self, const void* other) {
     return self;
 }
 } // namespace lift_0055BD90
+
+// [0x00556020]
+namespace lift_00556020 {
+// @name sub_00556020
+// @summary Recursively computes and assigns transform matrices for an object hierarchy.
+// @field Obj +0x71 uint8_t skipChildren
+// @field Obj +0x414 void* objectMap
+// @field Obj +0x42c uint8_t inlineTreeCtx
+// @field Obj +0x438 void* treeCtxPtr
+// @field Target +0x190 void* parentOrNameObj
+// @field Target +0x1d4 void** childrenBegin
+// @field Target +0x1d8 void** childrenEnd
+
+
+extern uint8_t __stdcall ext_00553960(void* obj);
+extern void* __thiscall ext_005A0FF0(void* self, const void* arg0);
+extern void* __stdcall ext_0055CC10(void* outMatrix, uint32_t key, void* targetName);
+extern void* __stdcall ext_0055CB30(void* key, void* ctx);
+extern void* __thiscall ext_005A0F70(void* self, const void* key);
+extern void* __thiscall ext_0067E990(void* self, const void* rhs);
+extern void* __thiscall ext_00550F60(void* self, const void* arg0);
+extern void ext_006A6DD2(void);
+extern void (*mem_00925134)(void);
+
+static inline void** get_vtable(void* obj) {
+    return *reinterpret_cast<void***>(obj);
+}
+
+extern void __thiscall fn_00556020(
+    void* self,
+    void* arg0,
+    void* arg1,
+    uint8_t arg2,
+    void* arg3,
+    void* arg4
+) {
+    void* treeCtx = lift_field<void*>(self, 0x438);
+    if (!treeCtx) {
+        treeCtx = reinterpret_cast<uint8_t*>(self) + 0x42c;
+    }
+    (void)treeCtx;
+
+    if (ext_00553960(arg0) != 0) {
+        return;
+    }
+
+    using GetKeyFn = uint32_t (__thiscall*)(void*);
+    uint32_t key = reinterpret_cast<GetKeyFn>(get_vtable(arg0)[0x24 / 4])(arg0);
+
+    void* mapObj = lift_field<void*>(self, 0x414);
+    void* foundObj = ext_005A0FF0(mapObj, reinterpret_cast<const void*>(static_cast<uintptr_t>(key)));
+
+    if (foundObj != nullptr) {
+        uint32_t matrix0[16];
+        uint32_t matrix1[16];
+
+        if (arg2 != 0) {
+            ext_0055CC10(matrix0, key, arg1);
+        } else {
+            void* prop = ext_0055CB30(reinterpret_cast<void*>(static_cast<uintptr_t>(key)), arg1);
+            std::memcpy(matrix0, prop, sizeof(matrix0));
+
+            void* subObj = lift_field<void*>(foundObj, 0x190);
+            if (subObj != nullptr) {
+                using GetNameFn = const void* (__thiscall*)(void*);
+                const void* name = reinterpret_cast<GetNameFn>(get_vtable(subObj)[0x24 / 4])(subObj);
+                if (ext_005A0F70(arg3, name) == nullptr) {
+                    void* m1 = ext_0055CC10(matrix1, key, arg1);
+                    std::memcpy(matrix0, m1, sizeof(matrix0));
+
+                    void* arg0Sub = lift_field<void*>(arg0, 0x190);
+                    if (arg0Sub != nullptr) {
+                        using GetSubKeyFn = uint32_t (__thiscall*)(void*);
+                        uint32_t subKey = reinterpret_cast<GetSubKeyFn>(get_vtable(arg0Sub)[0x24 / 4])(arg0Sub);
+                        void* m2 = ext_0055CC10(matrix1, subKey, arg1);
+                        ext_0067E990(matrix0, m2);
+                    }
+                }
+            }
+        }
+
+        void* iface = reinterpret_cast<uint8_t*>(arg0) + 4;
+        using HasTargetFn = uint8_t (__thiscall*)(void*);
+        if (reinterpret_cast<HasTargetFn>(get_vtable(iface)[0x20 / 4])(iface) != 0) {
+            using GetOutMatrixFn = void* (__thiscall*)(void*, void*);
+            void* outMat = reinterpret_cast<GetOutMatrixFn>(get_vtable(iface)[0x0C / 4])(iface, arg4);
+            std::memcpy(outMat, matrix0, sizeof(matrix0));
+        }
+    }
+
+    if (lift_field<uint8_t>(self, 0x71) != 0) {
+        return;
+    }
+
+    void** begin = lift_field<void**>(arg0, 0x1d4);
+    void** end = lift_field<void**>(arg0, 0x1d8);
+    if (begin > end && mem_00925134) {
+        mem_00925134();
+    }
+    for (void** it = begin; it < end; ++it) {
+        fn_00556020(self, *it, arg1, 0, arg3, arg4);
+    }
+
+    if (false) {
+        uint8_t exc[56];
+        ext_00550F60(exc, nullptr);
+        ext_006A6DD2();
+    }
+}
+} // namespace lift_00556020
