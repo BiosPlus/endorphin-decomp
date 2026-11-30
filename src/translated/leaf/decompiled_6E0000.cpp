@@ -4225,3 +4225,52 @@ void fn_006E69A0(void* self, double x, double y, double z) {
     notify(owner, self);
 }
 } // namespace lift_006E69A0
+
+// [0x006E6AF0] sub_006E6AF0 (320 bytes)
+namespace lift_006E6AF0 {
+// Known callee 0x00711DB0: getSubobjectField28 (Calls ext_0071E680 on self and returns the 32-bit field at offset +0x28 of the returned pointer.)
+extern uint32_t __fastcall ext_00711DB0(void* self);
+
+// @name Unknown::fetchTypedRecord_006E6AF0
+// @class Unknown
+// @summary If this->field_0x00 is non-null and ext_00711DB0 returns 0xE or 0xF, calls virtual slot 34 on that object and copies a 24-byte record (double + 4 dwords) to out.
+// @field Unknown +0x00 void* field_0x00
+
+namespace {
+
+// Virtual slot 34 (byte offset 0x88) on the object: thiscall-style (self, buf, 0, 0, 0).
+using SlotFn = void (*)(void* self, void* buf, uint32_t a, uint32_t b, uint32_t c);
+
+void fetchRecord(void* target, void* out, bool useOneDefault) {
+    // 0x20-byte scratch buffer: [0..0x18) is the output record, [0x18..0x20) a double.
+    unsigned char buf[0x20];
+    std::memset(buf, 0, sizeof(buf));
+    if (useOneDefault) {
+        const double one = 1.0;
+        std::memcpy(buf + 0x18, &one, sizeof(one));
+    }
+
+    void** vtbl = *reinterpret_cast<void***>(target);
+    SlotFn slot = reinterpret_cast<SlotFn>(vtbl[34]);
+    slot(target, buf, 0, 0, 0);
+
+    // Copy the 24-byte result to out (double at +0, dwords at +8, +0xC, +0x10, +0x14).
+    std::memcpy(out, buf, 0x18);
+}
+
+} // namespace
+
+void fn_006E6AF0(void* self, void* out) {
+    void* target = lift_field<void*>(self, 0x00);
+    if (target == nullptr) {
+        return;
+    }
+
+    const uint32_t code = ext_00711DB0(target);
+    if (code == 0x0E) {
+        fetchRecord(target, out, true);
+    } else if (ext_00711DB0(target) == 0x0F) {
+        fetchRecord(target, out, false);
+    }
+}
+} // namespace lift_006E6AF0
