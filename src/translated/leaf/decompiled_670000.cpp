@@ -5298,3 +5298,51 @@ void fn_00678D40(void* self) {
     }
 }
 } // namespace lift_00678D40
+
+// [0x00673AB0] sub_00673AB0 (166 bytes)
+namespace lift_00673AB0 {
+extern void ext_00493D90(void* self);
+extern int mem_00924FF4;
+
+// @name DisposeDialogSubobjects
+// @class Unknown
+// @summary Calls vfunc +0x78 on each non-null child object at self+0x4C, +0x44 and +0x38 (passing the embedded member at self+0x48, +0x40, +0x34 as the argument), destroys the std::string at self+0x18 through its IAT slot, then calls AddCharacterDialog::vfunc_3 on the subobjects at self+0x10 and self+0x4.
+// @field Unknown +0x38 void* field_0x38
+// @field Unknown +0x44 void* field_0x44
+// @field Unknown +0x4C void* field_0x4c
+void fn_00673AB0(void* self) {
+    // Child 0x4C: obj->vtbl[0x78](obj, &self->field_0x48)
+    if (lift_field<void*>(self, 0x4C) != nullptr) {
+        void* obj = lift_field<void*>(self, 0x4C);
+        void** vtbl = *reinterpret_cast<void***>(obj);
+        auto fn = reinterpret_cast<void (*)(void*, void*)>(
+            static_cast<uintptr_t>(lift_field<uint32_t>(vtbl, 0x78)));
+        fn(obj, reinterpret_cast<uint8_t*>(self) + 0x48);
+    }
+
+    // Child 0x44: obj->vtbl[0x78](obj, &self->field_0x40)
+    if (lift_field<void*>(self, 0x44) != nullptr) {
+        void* obj = lift_field<void*>(self, 0x44);
+        void** vtbl = *reinterpret_cast<void***>(obj);
+        auto fn = reinterpret_cast<void (*)(void*, void*)>(
+            static_cast<uintptr_t>(lift_field<uint32_t>(vtbl, 0x78)));
+        fn(obj, reinterpret_cast<uint8_t*>(self) + 0x40);
+    }
+
+    // Child 0x38: obj->vtbl[0x78](obj, &self->field_0x34)
+    if (lift_field<void*>(self, 0x38) != nullptr) {
+        void* obj = lift_field<void*>(self, 0x38);
+        void** vtbl = *reinterpret_cast<void***>(obj);
+        auto fn = reinterpret_cast<void (*)(void*, void*)>(
+            static_cast<uintptr_t>(lift_field<uint32_t>(vtbl, 0x78)));
+        fn(obj, reinterpret_cast<uint8_t*>(self) + 0x34);
+    }
+
+    // std::string destructor at self+0x18, reached through its MSVCP80 IAT slot.
+    (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(reinterpret_cast<uint8_t*>(self) + 0x18);
+
+    // AddCharacterDialog::vfunc_3 on subobjects at self+0x10 and self+0x4.
+    ext_00493D90(reinterpret_cast<uint8_t*>(self) + 0x10);
+    ext_00493D90(reinterpret_cast<uint8_t*>(self) + 0x4);
+}
+} // namespace lift_00673AB0
