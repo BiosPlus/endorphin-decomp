@@ -7121,3 +7121,45 @@ void* __thiscall fn_00642430(void* self) {
     return base;
 }
 } // namespace lift_00642430
+
+// [0x00645350] sub_00645350 (94 bytes)
+namespace lift_00645350 {
+// Known callee 0x00647F00: sub_00647F00 (GetIndirectField_0x5c_0x00)
+extern void* ext_00647F00(void* self);
+// Known callee 0x0067E020: TransformMatrix::rotateAroundPivotAxisAngle
+extern void ext_0067E020(void* self, const float* pivot, const float* axis, float angle);
+
+// @name Unknown::RotateMatrixAroundPivotAndDispatch
+// @class Unknown
+// @summary Copies a 4x4 matrix from a sub-object, rotates it around a pivot and axis by an angle, and forwards it to a virtual method on this->field_0x04.
+// @field Unknown +0x00 void* field_0x00
+// @field Unknown +0x04 void* field_0x04
+
+namespace {
+
+inline void* load_ptr(const void* base, ptrdiff_t offset) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(base, offset)));
+}
+
+using MatrixMethod = uint32_t (*)(void* self, const float* matrix);
+
+} // namespace
+
+uint32_t fn_00645350(void* self, const float* pivot, const float* axis, float angle) {
+    void* p = load_ptr(self, 0x00);
+    void* q = load_ptr(p, 0x158);
+    void* receiver = load_ptr(q, 0xAC);
+
+    void* src = ext_00647F00(receiver);
+    float matrix[16];
+    std::memcpy(matrix, src, sizeof(matrix));
+
+    ext_0067E020(matrix, pivot, axis, angle);
+
+    void* sink = load_ptr(self, 0x04);
+    void* sink_vtbl = load_ptr(sink, 0x00);
+    uint32_t slot = lift_field<uint32_t>(sink_vtbl, 0xAC);
+    auto method = reinterpret_cast<MatrixMethod>(static_cast<uintptr_t>(slot));
+    return method(sink, matrix);
+}
+} // namespace lift_00645350
