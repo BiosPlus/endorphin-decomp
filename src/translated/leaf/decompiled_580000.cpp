@@ -5845,3 +5845,71 @@ void* fn_005881D0(void* self, void* src) {
     return self;
 }
 } // namespace lift_005881D0
+
+// [0x00581C00]
+namespace lift_00581C00 {
+// @name destroyFieldsAndVectors_00581C00
+// @summary Destroys five vector-like containers and three std::string members.
+// @field Self +0x04 uint8_t[0x1c] field_0x04
+// @field Self +0x20 uint8_t[0x1c] field_0x20
+// @field Self +0x84 uint8_t[0x10] field_0x84
+// @field Self +0x88 uint32_t field_0x88
+// @field Self +0x8c uint32_t field_0x8c
+// @field Self +0x90 uint32_t field_0x90
+// @field Self +0x94 uint8_t[0x10] field_0x94
+// @field Self +0x98 uint32_t field_0x98
+// @field Self +0x9c uint32_t field_0x9c
+// @field Self +0xa0 uint32_t field_0xa0
+// @field Self +0xa4 uint8_t[0x10] field_0xa4
+// @field Self +0xa8 uint32_t field_0xa8
+// @field Self +0xac uint32_t field_0xac
+// @field Self +0xb0 uint32_t field_0xb0
+// @field Self +0xb4 uint8_t[0x10] field_0xb4
+// @field Self +0xb8 uint32_t field_0xb8
+// @field Self +0xbc uint32_t field_0xbc
+// @field Self +0xc0 uint32_t field_0xc0
+// @field Self +0xc4 uint8_t[0x1c] field_0xc4
+// @field Self +0xe4 uint8_t[0x10] field_0xe4
+// @field Self +0xe8 uint32_t field_0xe8
+// @field Self +0xec uint32_t field_0xec
+// @field Self +0xf0 uint32_t field_0xf0
+
+
+void ext_0055B780(uint32_t first, uint32_t last, void* vec, void* self);
+void ext_0041DD40(uint32_t first, uint32_t last, void* vec, void* self);
+void ext_00558FE0(uint32_t first, uint32_t last, void* vec, void* self);
+void ext_00558F80(uint32_t first, uint32_t last, void* vec, void* self);
+void ext_00558F20(uint32_t first, uint32_t last, void* vec, void* self);
+void ext_006A5C5C(uint32_t ptr);
+extern uint32_t mem_00924FF4;
+
+using range_dtor_fn = void (*)(uint32_t first, uint32_t last, void* vec, void* self);
+using string_dtor_fn = void(__thiscall*)(void*);
+
+static void destroy_vec(void* self, uint32_t vec_offset, range_dtor_fn destroy_range) {
+    uint8_t* vec = static_cast<uint8_t*>(self) + vec_offset;
+    uint32_t first = lift_field<uint32_t>(vec, 0x4);
+    if (first != 0) {
+        uint32_t last = lift_field<uint32_t>(vec, 0x8);
+        destroy_range(first, last, vec, self);
+        ext_006A5C5C(lift_field<uint32_t>(vec, 0x4));
+    }
+    lift_field<uint32_t>(vec, 0x4) = 0;
+    lift_field<uint32_t>(vec, 0x8) = 0;
+    lift_field<uint32_t>(vec, 0xc) = 0;
+}
+
+void __thiscall fn_00581C00(void* self) {
+    auto dtor = reinterpret_cast<string_dtor_fn>(mem_00924FF4);
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    destroy_vec(self, 0xe4, ext_0055B780);
+    dtor(base + 0xc4);
+    destroy_vec(self, 0xb4, ext_0041DD40);
+    destroy_vec(self, 0xa4, ext_00558FE0);
+    destroy_vec(self, 0x94, ext_00558F80);
+    destroy_vec(self, 0x84, ext_00558F20);
+    dtor(base + 0x20);
+    dtor(base + 0x04);
+}
+} // namespace lift_00581C00
