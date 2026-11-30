@@ -5805,3 +5805,69 @@ void __thiscall fn_0065D5B0(void* self, int32_t targetKey, uint8_t notifyFlag) {
     }
 }
 } // namespace lift_0065D5B0
+
+// [0x00658D50] sub_00658D50 (302 bytes)
+namespace lift_00658D50 {
+// Known callee 0x007C6780: getFlag1C4Bit0 (Returns bit 0 of the dword at +0x1C4 of the object; cdecl, one stack argument.)
+extern int ext_007C6780(void* self);
+// Known callee 0x007D8700: sub_007D8700 (Returns its first stack argument unchanged.)
+extern uint32_t ext_007D8700(uint32_t arg0);
+// Known callee 0x007C9300: sub_007C9300_getIndexedField94 (Returns the 32-bit entry at index idx of the 4-byte array stored at +0x94 in the object.)
+uint32_t sub_007C9300_getIndexedField94(const void* self, uint32_t idx);
+// Known callee 0x007C9480: sub_007C9480_virtualSlot0xA8Thunk (Forwards the call to the function pointer stored at self+0xa8, passing self unchanged; returns the callee's result.)
+extern uint32_t ext_007C9480(void* self);
+// Known callee 0x007C9500: sub_007C9500 (78B, not lifted yet). Called with (obj, 3 floats); callee-cleans its 16 bytes of arguments.
+extern void ext_007C9500(void* obj, float a, float b, float c);
+// Known callee 0x007C9720: sub_007C9720 (126B, not lifted yet). Called with (obj, 6 floats) and caller-cleaned (add esp, 0x1c).
+extern void ext_007C9720(void* obj, float a, float b, float c, float d, float e, float f);
+
+static inline void* asPtr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+// @name refreshFlagAndSubmitIdentity
+// @class Unknown
+// @summary Re-reads the flag from +0x68 via getFlag1C4Bit0 and, when it changed, caches it at +0x6C and submits an identity 4x4 float matrix to the object's vtable slot +0xBC along with the derived sub-objects.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x64 uint32_t field_0x64
+// @field Unknown +0x68 uint32_t field_0x68
+// @field Unknown +0x6C uint32_t field_0x6C
+void fn_00658D50(void* self) {
+    uint32_t& field64 = lift_field<uint32_t>(self, 0x64);
+    uint32_t& field68 = lift_field<uint32_t>(self, 0x68);
+    uint32_t& field6C = lift_field<uint32_t>(self, 0x6C);
+
+    uint32_t flag = static_cast<uint32_t>(ext_007C6780(asPtr(field68)));
+    if (flag == field6C) {
+        return;
+    }
+
+    uint32_t obj = ext_007D8700(field64);
+    (void)sub_007C9300_getIndexedField94(asPtr(obj), 0);
+
+    // Identity 4x4 matrix in row-major order, passed by pointer to the vtable method.
+    float m[16] = {
+        1.0f, 0.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f, 0.0f,
+        0.0f, 0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 0.0f, 1.0f,
+    };
+
+    // vtable slot +0xBC, called with self as this (ECX) and &m as one stack argument.
+    const uint32_t vtableAddr = lift_field<uint32_t>(self, 0x00);
+    const uint32_t slotAddr = lift_field<uint32_t>(asPtr(vtableAddr), 0xBC);
+    auto vcall = reinterpret_cast<void (*)(void* self, float* mat)>(
+        static_cast<uintptr_t>(slotAddr));
+    vcall(self, m);
+
+    field6C = static_cast<uint32_t>(ext_007C6780(asPtr(field68)));
+
+    uint32_t fwd = ext_007D8700(field64);
+    (void)ext_007C9480(asPtr(fwd));
+
+    uint32_t obj3 = ext_007D8700(field64);
+    ext_007C9500(asPtr(obj3), m[11], m[12], m[13]);
+
+    ext_007C9720(asPtr(obj), m[0], m[1], m[2], m[4], m[5], m[6]);
+}
+} // namespace lift_00658D50
