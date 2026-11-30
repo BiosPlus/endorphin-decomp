@@ -11356,3 +11356,52 @@ void fn_00436070(void* self) {
     } while (ext_00435FF0(self) != 0);
 }
 } // namespace lift_00436070
+
+// [0x00436BE0]
+namespace lift_00436BE0 {
+// @name Unknown::primeSceneAndDispatch_00436BE0
+// @class Unknown
+// @summary Calls a vtable method on a global object, optionally requests stop on a config child, primes the scene, then forwards to the follow-up handler if this+0x100 is set.
+// @field Unknown +0x100 void* field_0x100
+
+void* __cdecl ext_00465B40(void);
+int32_t __cdecl ext_00465B30(void);
+void __fastcall ext_0046F930(void* self);
+int32_t __cdecl ext_00594000(void);
+void __fastcall ext_00493F80(uint8_t* self);
+void __fastcall ext_00436070(void* self);
+void __fastcall ext_0044B7C0(void* self);
+
+void __fastcall fn_00436BE0(void* self) {
+    using ThisFn = void(__thiscall*)(void*);
+
+    uint8_t* s = static_cast<uint8_t*>(self);
+
+    // obj = ext_00465B40(); obj->vtbl[+0x8c](obj);
+    uint8_t* obj = static_cast<uint8_t*>(ext_00465B40());
+    uint8_t* vt = *reinterpret_cast<uint8_t**>(obj);
+    ThisFn slot = *reinterpret_cast<ThisFn*>(vt + 0x8c);
+    slot(obj);
+
+    // if (ext_00465B30()->+0x14 != 0) ext_0046F930(ext_00465B30()->+0x14);
+    uint8_t* cfg = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_00465B30()));
+    if (*reinterpret_cast<int32_t*>(cfg + 0x14) != 0) {
+        uint8_t* cfg2 = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_00465B30()));
+        void* arg = *reinterpret_cast<void**>(cfg2 + 0x14);
+        ext_0046F930(arg);
+    }
+
+    // ext_00493F80(ext_00594000() + 0x258);
+    uint8_t* base = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_00594000()));
+    ext_00493F80(base + 0x258);
+
+    // ext_00436070(self);
+    ext_00436070(s);
+
+    // if (self->+0x100) ext_0044B7C0(self->+0x100);
+    void* next = *reinterpret_cast<void**>(s + 0x100);
+    if (next != nullptr) {
+        ext_0044B7C0(next);
+    }
+}
+} // namespace lift_00436BE0
