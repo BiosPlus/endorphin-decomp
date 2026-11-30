@@ -8,7 +8,8 @@
 // Recovered field layout for Holder:
 namespace lifted_layout {
 struct Holder_Fields {
-    // +0x0   FILE* field_0x00 (stream handle passed to fgets)  (evidence: 0x00788E50)
+    // +0x0   FILE* field_0x00 (stream handle passed to fgets)  (evidence: 0x00788E50) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    impl  (evidence: 0x006E7670) // CONFLICT: multiple definitions at +0x0
     // +0x4   uint8_t field_0x04 (enabled flag; zero means no read)  (evidence: 0x00788E50)
 };
 } // namespace lifted_layout
