@@ -5761,3 +5761,100 @@ void fn_007B8090(void* self) {
     }
 }
 } // namespace lift_007B8090
+
+// [0x007BAE90] sub_007BAE90 (304 bytes)
+namespace lift_007BAE90 {
+// .rdata doubles read as qwords by the original code.
+extern const double mem_00999A90;  // range upper bound for fast-out 0x7FFF
+extern const double mem_00999A88;  // range lower bound for fast-out 0xFFFF
+extern const double mem_00999A80;  // split between log-path and negative-path
+extern const double mem_00999A78;  // 1.4426950408889634 (1/ln 2)
+extern const double mem_00999A70;  // 64
+extern const double mem_00999A68;  // 256
+extern const double mem_00999A60;  // 3.051850947599719e-05 (rand scale)
+extern const double mem_00993828;  // 0.5 (rounding bias)
+extern const double mem_00999A58;  // lower bound for the negative-path cutoff
+// IAT slot for MSVCR80!rand (value is the bound function address).
+extern int mem_009252B4;
+
+// @name ComputeLogWithOptionalRandom
+// @summary Maps a double x and flag n to a 16-bit-style int: returns 0x7FFF/0xFFFF/0 for out-of-range x, otherwise scales log2(|x|) by 256 with an offset; when n != 0 adds rand()/32767-scaled jitter and subtracts 0.5 before truncation.
+//
+// Notes on the original x87 flow (kept faithful):
+//  - fcomp/fnstsw comparisons treat unordered (NaN) as "less than" (C0 set), so
+//    the helper below mirrors C0/C3 flags explicitly.
+//  - The thunk 0x00872828 is MSVCR80!_ftol (truncating double->int64, low 32 bits
+//    returned in eax). Modeled by ftol_lo32 below; the thunk takes its input from
+//    the x87 stack, so it is not called as a C++ function here.
+
+namespace {
+
+// fcomp sets C0 when st0 < k (or unordered).
+inline bool fc_c0(double x, double k) {
+    return (x < k) || std::isunordered(x, k);
+}
+// fcomp sets C3 when st0 == k (or unordered).
+inline bool fc_c3(double x, double k) {
+    return (x == k) || std::isunordered(x, k);
+}
+
+// MSVCR _ftol semantics: truncate toward zero; out-of-range/NaN yields the
+// x87 "integer indefinite" value 0x8000000000000000, whose low dword is 0.
+inline std::int32_t ftol_lo32(double v) {
+    if (!(v > -9.2233720368547758e18 && v < 9.2233720368547758e18)) {
+        return 0;
+    }
+    return static_cast<std::int32_t>(static_cast<std::uint32_t>(static_cast<std::int64_t>(v)));
+}
+
+inline int call_rand() {
+    using RandFn = int (*)();
+    auto fn = reinterpret_cast<RandFn>(
+        static_cast<std::uintptr_t>(static_cast<std::uint32_t>(mem_009252B4)));
+    return fn();
+}
+
+// ((log2(v) + 64) * 256) where v = |x| sign-adjusted by caller.
+inline double log2_scaled(double v) {
+    const double inv_ln2 = mem_00999A78;
+    const double ln_v = std::log(v);            // fldln2 / fyl2x
+    return ((ln_v * inv_ln2) + mem_00999A70) * mem_00999A68;
+}
+
+}  // namespace
+
+std::int32_t fn_007BAE90(double x, std::int32_t n) {
+    // Range checks against upper bound.
+    if (!fc_c0(x, mem_00999A90)) {
+        return 0x7FFF;
+    }
+    if (fc_c0(x, mem_00999A88) || fc_c3(x, mem_00999A88)) {
+        return static_cast<std::int32_t>(0xFFFF);
+    }
+
+    if (!(fc_c0(x, mem_00999A80) || fc_c3(x, mem_00999A80))) {
+        // x > mem_00999A80: positive branch.
+        if (n == 0) {
+            return ftol_lo32(log2_scaled(x));
+        }
+        std::int32_t r = call_rand();
+        double jitter = static_cast<double>(r) * mem_00999A60;
+        double v = (jitter + log2_scaled(x)) - mem_00993828;
+        return ftol_lo32(v);
+    }
+
+    // x <= mem_00999A80: negative branch.
+    if (!fc_c0(x, mem_00999A58)) {
+        return 0;
+    }
+    if (n == 0) {
+        return static_cast<std::int32_t>(
+            static_cast<std::uint32_t>(ftol_lo32(log2_scaled(-x))) | 0xFFFF8000u);
+    }
+    std::int32_t r = call_rand();
+    double jitter = static_cast<double>(r) * mem_00999A60;
+    double v = (jitter + log2_scaled(-x)) - mem_00993828;
+    return static_cast<std::int32_t>(
+        static_cast<std::uint32_t>(ftol_lo32(v)) | 0xFFFF8000u);
+}
+} // namespace lift_007BAE90
