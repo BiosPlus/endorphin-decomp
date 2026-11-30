@@ -6093,3 +6093,43 @@ void __stdcall sub_0048F0F0(uint8_t* dst, uint8_t* src) {
     }
 }
 } // namespace lift_0048F0F0
+
+// [0x0048A810]
+namespace lift_0048A810 {
+// @name Unknown::resetEntries
+// @class Unknown
+// @summary Iterates 0x68-byte entries from +0x04 to +0x08, calling vtable +0x3C with mem_00A8F2B8 and +0x80 on entry->+0x40.
+// @field Unknown +0x04 uint8_t* field_0x04
+// @field Unknown +0x08 uint8_t* field_0x08
+
+
+
+extern const char* mem_00A8F2B8;
+extern void* mem_00924FE4;
+extern void* mem_00924FF4;
+extern void* mem_00925134;
+
+void fn_0048A810(void* self) {
+    (void)mem_00924FE4;
+    (void)mem_00924FF4;
+    (void)mem_00925134;
+
+    uint8_t* cur = lift_field<uint8_t*>(self, 0x04);
+    uint8_t* end = lift_field<uint8_t*>(self, 0x08);
+    while (cur != end) {
+        void* obj = *reinterpret_cast<void**>(cur);
+        void* target = lift_field<void*>(obj, 0x40);
+        void** vtbl = *reinterpret_cast<void***>(target);
+
+        std::string s(mem_00A8F2B8);
+        using Fn3C = void(__thiscall*)(void*, std::string*);
+        reinterpret_cast<Fn3C>(vtbl[0x3C / sizeof(void*)])(target, &s);
+
+        using Fn80 = void(__thiscall*)(void*);
+        vtbl = *reinterpret_cast<void***>(target);
+        reinterpret_cast<Fn80>(vtbl[0x80 / sizeof(void*)])(target);
+
+        cur += 0x68;
+    }
+}
+} // namespace lift_0048A810
