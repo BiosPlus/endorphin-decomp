@@ -7269,3 +7269,47 @@ void* fn_0048B890(void* self, void* other) {
     return self;
 }
 } // namespace lift_0048B890
+
+// [0x0048C8A0]
+namespace lift_0048C8A0 {
+// @name UnknownClass::operator= (record copy)
+// @class UnknownClass
+// @summary Copy assignment copying a string, three 32-bit fields, a record vector, eight floats, and two 32-bit fields; returns self
+// @field UnknownClass +0x04 std::string field_0x04
+// @field UnknownClass +0x20 uint32_t field_0x20
+// @field UnknownClass +0x24 uint32_t field_0x24
+// @field UnknownClass +0x28 uint32_t field_0x28
+// @field UnknownClass +0x2c RecordVector field_0x2c
+// @field UnknownClass +0x3c float field_0x3c
+// @field UnknownClass +0x40 float field_0x40
+// @field UnknownClass +0x44 float field_0x44
+// @field UnknownClass +0x48 float field_0x48
+// @field UnknownClass +0x4c float field_0x4c
+// @field UnknownClass +0x50 float field_0x50
+// @field UnknownClass +0x54 float field_0x54
+// @field UnknownClass +0x58 float field_0x58
+// @field UnknownClass +0x5c uint32_t field_0x5c
+// @field UnknownClass +0x60 uint32_t field_0x60
+
+extern uint32_t mem_00924FDC;
+uint32_t __thiscall ext_0048B890(uint32_t self, uint32_t other);
+
+uint32_t __thiscall sub_0048C8A0(uint32_t self, uint32_t other) {
+    using StringAssignFn = uint32_t(__thiscall*)(uint32_t, uint32_t);
+    reinterpret_cast<StringAssignFn>(mem_00924FDC)(self + 0x4, other + 0x4);
+
+    *reinterpret_cast<uint32_t*>(self + 0x20) = *reinterpret_cast<const uint32_t*>(other + 0x20);
+    *reinterpret_cast<uint32_t*>(self + 0x24) = *reinterpret_cast<const uint32_t*>(other + 0x24);
+    *reinterpret_cast<uint32_t*>(self + 0x28) = *reinterpret_cast<const uint32_t*>(other + 0x28);
+
+    ext_0048B890(self + 0x2c, other + 0x2c);
+
+    for (uint32_t offset = 0x3c; offset <= 0x58; offset += 4) {
+        *reinterpret_cast<float*>(self + offset) = *reinterpret_cast<const float*>(other + offset);
+    }
+
+    *reinterpret_cast<uint32_t*>(self + 0x5c) = *reinterpret_cast<const uint32_t*>(other + 0x5c);
+    *reinterpret_cast<uint32_t*>(self + 0x60) = *reinterpret_cast<const uint32_t*>(other + 0x60);
+    return self;
+}
+} // namespace lift_0048C8A0
