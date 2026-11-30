@@ -4199,3 +4199,52 @@ int32_t __thiscall fn_007838E0(void* self, uint32_t a, uint32_t b, uint32_t c) {
     return 0;
 }
 } // namespace lift_007838E0
+
+// [0x007894D0] sub_007894D0 (185 bytes)
+namespace lift_007894D0 {
+extern void* __cdecl ext_006A5C62(DWORD arg);
+extern void* __fastcall ext_007AEBA0(void* ecx);
+
+// @name Unknown::tryInitObjects_007894D0
+// @class Unknown
+// @summary If the +0x08 object exists, forward to its vtable slot 1; otherwise replace the +0x14 object with a new one from ext_006A5C62/ext_007AEBA0 and forward to its vtable slot 25. Stores the boolean result in +0x0C.
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0x0C DWORD field_0x0C
+// @field Unknown +0x14 void* field_0x14
+bool __thiscall fn_007894D0(void* self, DWORD arg1, DWORD arg2) {
+    using Slot1Fn = bool(__thiscall*)(void*, DWORD, DWORD);
+    using Slot25Fn = bool(__thiscall*)(void*, DWORD, DWORD);
+    using Slot0Fn = void(__thiscall*)(void*, DWORD);
+
+    bool ok = false;
+    void* obj08 = lift_field<void*>(self, 0x08);
+    if (obj08 != nullptr) {
+        void** vt = *reinterpret_cast<void***>(obj08);
+        ok = reinterpret_cast<Slot1Fn>(vt[1])(obj08, arg1, arg2);
+    } else {
+        void* obj14 = lift_field<void*>(self, 0x14);
+        if (obj14 != nullptr) {
+            void** vt = *reinterpret_cast<void***>(obj14);
+            reinterpret_cast<Slot0Fn>(vt[0])(obj14, 1);
+        }
+
+        void* created = ext_006A5C62(100);
+        void* fresh = nullptr;
+        if (created != nullptr) {
+            fresh = ext_007AEBA0(created);
+        }
+        lift_field<void*>(self, 0x14) = fresh;
+
+        if (fresh == nullptr) {
+            // Original dereferences the null vtable here (faults); treated as failure.
+            ok = false;
+        } else {
+            void** vt = *reinterpret_cast<void***>(fresh);
+            ok = reinterpret_cast<Slot25Fn>(vt[25])(fresh, arg1, arg2);
+        }
+    }
+
+    lift_field<DWORD>(self, 0x0C) = ok ? 1u : 0u;
+    return ok;
+}
+} // namespace lift_007894D0
