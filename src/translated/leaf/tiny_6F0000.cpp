@@ -3019,3 +3019,16 @@ DWORD fn_006F7700(DWORD index) {
     return *reinterpret_cast<const DWORD*>(addr);
 }
 } // namespace lift_006F7700
+
+// [0x006FCFA0] sub_006FCFA0 (15 bytes)
+namespace lift_006FCFA0 {
+// @name Unknown::elementAt
+// @class Unknown
+// @summary Returns the address of the index-th 16-byte element in the array pointed to by this->field_0x10 (thiscall, ret 4).
+// @field Unknown +0x10 uint8_t* field_0x10
+
+void* __thiscall fn_006FCFA0(void* self, uint32_t index) {
+    uint8_t* base = lift_field<uint8_t*>(self, 0x10);
+    return base + (static_cast<uint32_t>(index) << 4);
+}
+} // namespace lift_006FCFA0
