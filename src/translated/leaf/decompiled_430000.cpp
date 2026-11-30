@@ -10744,3 +10744,120 @@ extern void __thiscall fn_00433DB0(void* self) {
     (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(filterStr);
 }
 } // namespace lift_00433DB0
+
+// [0x00439D90]
+namespace lift_00439D90 {
+// @name sub_00439D90
+// @summary Ensures renderer selection is non-empty, maps selected items via global registry, and updates sub-views.
+// @field Unknown +0x100 void* field_0x100
+// @field Unknown +0x108 void* field_0x108
+// @field Unknown +0x14c void* field_0x14c
+
+
+extern int32_t __cdecl ext_00465B30(void);
+extern void* __thiscall ext_005B11F0(void* self);
+extern int32_t __cdecl ext_00594000(void);
+extern uint32_t __thiscall ext_0040C010(void* self, uint32_t index);
+extern void __thiscall ext_0041A920(void* self, const uint32_t* valuePtr);
+extern void* __thiscall ext_00494000(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+extern void __cdecl ext_006A5C5C(void* ptr);
+extern uint32_t __thiscall ext_00599F10(void* self, uint32_t item);
+extern void* __thiscall ext_004A6970(void* self, const void* other);
+extern void __stdcall ext_00425E60(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3);
+extern void __thiscall ext_0044B7C0(void* self);
+extern void __cdecl ext_006A5E60(const char* msg, uint32_t a1, uint32_t a2);
+
+extern uint32_t mem_00924FE0;
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00925134;
+
+struct LiftVec4 {
+    uint32_t proxy;
+    uint32_t* begin;
+    uint32_t* end;
+    uint32_t* cap;
+};
+
+void __thiscall fn_00439D90(void* self) {
+    LiftVec4 vec1 = {0, nullptr, nullptr, nullptr};
+
+    int32_t g0 = ext_00465B30();
+    void* obj14 = lift_field<void*>(reinterpret_cast<void*>(g0), 0x14);
+    void* obj34 = lift_field<void*>(obj14, 0x34);
+    void* renderer = ext_005B11F0(obj34);
+
+    using GetVecFn = LiftVec4* (__thiscall*)(void*);
+    void** vtbl = *reinterpret_cast<void***>(renderer);
+    LiftVec4* selVec = reinterpret_cast<GetVecFn>(vtbl[0x1C / 4])(renderer);
+
+    if (selVec->begin == nullptr || (selVec->end - selVec->begin) == 0) {
+        LiftVec4 vec2 = {0, nullptr, nullptr, nullptr};
+        int32_t reg = ext_00594000();
+        uint32_t* regBegin = lift_field<uint32_t*>(reinterpret_cast<void*>(reg), 0x23C);
+        uint32_t* regEnd = lift_field<uint32_t*>(reinterpret_cast<void*>(reg), 0x240);
+        uint32_t idx = (regBegin != nullptr && (regEnd - regBegin) > 1) ? 1u : 0u;
+        uint32_t val = ext_0040C010(reinterpret_cast<void*>(ext_00594000()), idx);
+        ext_0041A920(&vec2, &val);
+
+        uint32_t triple[3];
+        ext_00494000(triple, 0xFFFFFFFFu, 0, 0);
+
+        using ApplySelFn = void (__thiscall*)(void*, LiftVec4*, uint32_t, uint32_t*, uint32_t);
+        void** rvtbl = *reinterpret_cast<void***>(renderer);
+        reinterpret_cast<ApplySelFn>(rvtbl[0x64 / 4])(renderer, &vec2, 0, triple, 1);
+
+        int32_t g1 = ext_00465B30();
+        void* o14 = lift_field<void*>(reinterpret_cast<void*>(g1), 0x14);
+        void* o34 = lift_field<void*>(o14, 0x34);
+        void* sub = reinterpret_cast<uint8_t*>(o34) + 0x218;
+        void** subVtbl = *reinterpret_cast<void***>(sub);
+        using NotifyFn = void (__thiscall*)(void*);
+        reinterpret_cast<NotifyFn>(subVtbl[0x8 / 4])(sub);
+
+        if (vec2.begin != nullptr) {
+            ext_006A5C5C(vec2.begin);
+        }
+    }
+
+    vtbl = *reinterpret_cast<void***>(renderer);
+    selVec = reinterpret_cast<GetVecFn>(vtbl[0x1C / 4])(renderer);
+    for (uint32_t* it = selVec->begin; it < selVec->end; ++it) {
+        if (*it != 0) {
+            void* reg = reinterpret_cast<void*>(ext_00594000());
+            uint32_t mapped = ext_00599F10(reg, *it);
+            ext_0041A920(&vec1, &mapped);
+        }
+    }
+
+    LiftVec4 vecCopy;
+    ext_004A6970(&vecCopy, &vec1);
+    ext_00425E60(vecCopy.proxy,
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vecCopy.begin)),
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vecCopy.end)),
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vecCopy.cap)));
+
+    void* f100 = lift_field<void*>(self, 0x100);
+    if (f100 != nullptr) {
+        ext_0044B7C0(f100);
+    }
+
+    void* f108 = lift_field<void*>(self, 0x108);
+    void* sub248 = reinterpret_cast<uint8_t*>(f108) + 0x248;
+    void** sub248Vtbl = *reinterpret_cast<void***>(sub248);
+    using UpdateFn = void (__thiscall*)(void*);
+    reinterpret_cast<UpdateFn>(sub248Vtbl[0x4 / 4])(sub248);
+
+    if (vec1.begin != nullptr) {
+        ext_006A5C5C(vec1.begin);
+    }
+
+    if (false) {
+        (void)mem_00924FE0;
+        (void)mem_00924FF0;
+        (void)mem_00924FF4;
+        (void)mem_00925134;
+        ext_006A5E60(nullptr, 0, 0);
+    }
+}
+} // namespace lift_00439D90
