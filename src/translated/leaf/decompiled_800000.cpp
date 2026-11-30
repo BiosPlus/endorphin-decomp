@@ -4353,3 +4353,85 @@ extern int32_t __cdecl fn_0080FF10(const void* a, const void* b) {
     return cmp == 0 ? 1 : 0;
 }
 } // namespace lift_0080FF10
+
+// [0x0080FDE0] sub_0080FDE0 (261 bytes)
+namespace lift_0080FDE0 {
+// Known callee 0x0080FF10: stringsCaseInsensitiveEqualNonNull_0080FF10 (Returns 1 if both pointers are non-null and compareStringsCaseInsensitive reports equality, otherwise 0.)
+extern int32_t ext_0080FF10(const void* a, const void* b);
+// Known callee 0x0080F700: strlen (Returns the length of a NUL-terminated string.)
+extern uint32_t ext_0080F700(const char* str);
+// Known callee 0x0080EFD0: findMatchingNode_0080EFD0 (Calls optional hook 0, walks the global list at mem_00B83EA8 comparing keys, optionally stores the match into *arg2, calls hook 1, returns the match or null.)
+extern void* ext_0080EFD0(void* arg1, void* arg2);
+// Known callee 0x008596E0: sub_008596E0 (Allocation wrapper, identical shape to 0x0079AF40 AllocGlobalMemory.)
+extern uint32_t ext_008596E0(uint32_t size);
+// Known callee 0x0080FEF0: CopyStringDuplicate (Duplicates a NUL-terminated string via AllocCopyString; returns the new buffer or 0.)
+extern uint32_t ext_0080FEF0(const char* str);
+// Global hook / list-head slots (pointer-sized values stored in 32-bit image).
+extern uintptr_t mem_00B83EA0;
+extern uintptr_t mem_00B83EA4;
+extern uintptr_t mem_00B83EA8;
+
+static inline void* lift_addr(uint32_t a) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(a));
+}
+
+// @name registerNamedValue_0080FDE0
+// @class NamedValueNode
+// @summary Registers a value under an optional name: ':'-prefixed names set hook slots, otherwise allocates a 12-byte node (next, value, name copy) and links it into the list or into the matched node.
+// @field NamedValueNode +0x00 uint32_t next
+// @field NamedValueNode +0x04 uint32_t value
+// @field NamedValueNode +0x08 uint32_t name
+uint32_t fn_0080FDE0(uint32_t value, const char* name) {
+    if (value == 0) {
+        return 0;
+    }
+
+    if (name != nullptr && name[0] == ':') {
+        if (ext_0080FF10(lift_addr(0x00AB6B14u), name) != 0) {
+            mem_00B83EA0 = value;
+            return 0;
+        }
+        if (ext_0080FF10(lift_addr(0x00AB6B1Cu), name) != 0) {
+            mem_00B83EA4 = value;
+        }
+        return 0;
+    }
+
+    void* found = nullptr;
+    if (name != nullptr) {
+        if (ext_0080F700(name) >= 0x40) {
+            return 0;
+        }
+        if (ext_0080EFD0(const_cast<char*>(name), &found) != nullptr) {
+            return 0;
+        }
+    }
+
+    uint32_t node = ext_008596E0(12);
+    if (node == 0) {
+        return 0;
+    }
+
+    if (mem_00B83EA0 != 0) {
+        reinterpret_cast<void (*)(int32_t)>(mem_00B83EA0)(0);
+    }
+
+    if (name != nullptr) {
+        if (found != nullptr) {
+            lift_field<uint32_t>(found, 0) = node;
+        } else {
+            mem_00B83EA8 = node;
+        }
+    }
+
+    lift_field<uint32_t>(lift_addr(node), 4) = value;
+    lift_field<uint32_t>(lift_addr(node), 8) = (name != nullptr) ? ext_0080FEF0(name) : 0u;
+    lift_field<uint32_t>(lift_addr(node), 0) = 0;
+
+    if (mem_00B83EA4 != 0) {
+        reinterpret_cast<void (*)(int32_t)>(mem_00B83EA4)(0);
+    }
+
+    return node;
+}
+} // namespace lift_0080FDE0
