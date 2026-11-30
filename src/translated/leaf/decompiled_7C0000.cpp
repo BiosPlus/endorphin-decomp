@@ -2997,3 +2997,66 @@ uint32_t fn_007C2930(void* self, uint32_t arg1) {
     return len <= cap ? len : cap;
 }
 } // namespace lift_007C2930
+
+// [0x007CA360] sub_007CA360 (201 bytes)
+namespace lift_007CA360 {
+// Known callee 0x007CA280: Vec3ComponentMinNanToA (Componentwise select of three floats: out[i] = (a[i] > b[i]) ? b[i] : a[i]; ties and unordered (NaN) pick a.)
+extern void ext_007CA280(const float* a, const float* b, float* out);
+// Known callee 0x007CB8D0: vec3_ComponentwiseMax (Stores componentwise max of two float[3] vectors (a at edx, b at ecx) into out (esi); NaN in b yields b.)
+extern void ext_007CB8D0(const float* a, const float* b, float* out);
+// Known callee 0x007D48A0: ReturnZeroWord (Returns zero in the low 16 bits of the result register (xor ax, ax; ret).)
+extern uint16_t ext_007D48A0();
+// Known callee 0x007D5AE0: loadDwordFromPtrArg (Returns the 32-bit value stored at the address passed as the first (cdecl) argument.)
+extern uint32_t ext_007D5AE0(void* p);
+
+// @name applyOffsetBlendVec3
+// @summary Loads obj = *(self); copies obj->+0x10 float into a temp, sets self+0x08/+0x14 from base->+0x30..+0x38 (base = low-16-cleared obj), optionally applies select/max with q->+0x30, subtracts the temp from self+0x08..+0x10 and adds it to self+0x14..+0x1c; always returns 1.
+// @field Unknown +0x08 float field_0x08
+// @field Unknown +0x0C float field_0x0C
+// @field Unknown +0x10 float field_0x10
+// @field Unknown +0x14 float field_0x14
+// @field Unknown +0x18 float field_0x18
+// @field Unknown +0x1C float field_0x1C
+int fn_007CA360(void* self, void* q) {
+    uint8_t* s = static_cast<uint8_t*>(self);
+
+    // edi = dword stored at self+0 (pointer to object "obj").
+    const uint32_t objWord = ext_007D5AE0(self);
+    // eax after ReturnZeroWord: low 16 bits cleared, upper bits kept.
+    const uint32_t baseWord = (objWord & 0xFFFF0000u) | static_cast<uint32_t>(ext_007D48A0());
+
+    auto* obj  = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(objWord));
+    auto* base = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(baseWord));
+
+    // Temp copies: all three x87 stack slots load obj->+0x10 (identical value).
+    const float t = lift_field<float>(obj, 0x10);
+
+    // self+0x08..+0x10 and self+0x14..+0x1C receive base->+0x30..+0x38 (twice).
+    lift_field<float>(s, 0x08) = lift_field<float>(base, 0x30);
+    lift_field<float>(s, 0x0C) = lift_field<float>(base, 0x34);
+    lift_field<float>(s, 0x10) = lift_field<float>(base, 0x38);
+    lift_field<float>(s, 0x14) = lift_field<float>(base, 0x30);
+    lift_field<float>(s, 0x18) = lift_field<float>(base, 0x34);
+    lift_field<float>(s, 0x1C) = lift_field<float>(base, 0x38);
+
+    if (q != nullptr) {
+        const float* qv = reinterpret_cast<const float*>(static_cast<uint8_t*>(q) + 0x30);
+        float* v08 = reinterpret_cast<float*>(s + 0x08);
+        float* v14 = reinterpret_cast<float*>(s + 0x14);
+        ext_007CA280(v08, qv, v08);
+        ext_007CB8D0(v14, qv, v14);
+    }
+
+    // self+0x08..+0x10 -= t
+    lift_field<float>(s, 0x08) = lift_field<float>(s, 0x08) - t;
+    lift_field<float>(s, 0x0C) = lift_field<float>(s, 0x0C) - t;
+    lift_field<float>(s, 0x10) = lift_field<float>(s, 0x10) - t;
+
+    // self+0x14..+0x1C += t
+    lift_field<float>(s, 0x14) = t + lift_field<float>(s, 0x14);
+    lift_field<float>(s, 0x18) = t + lift_field<float>(s, 0x18);
+    lift_field<float>(s, 0x1C) = t + lift_field<float>(s, 0x1C);
+
+    return 1;
+}
+} // namespace lift_007CA360
