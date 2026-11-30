@@ -7796,3 +7796,22 @@ void fn_006755F0(void* self, uint32_t arg) {
     ext_006754B0(r, self, static_cast<uint32_t>(mem_00A9EEC4), 1u);
 }
 } // namespace lift_006755F0
+
+// [0x0067BA20] sub_0067BA20 (63 bytes)
+namespace lift_0067BA20 {
+// Known callee 0x00575350: Quat::setAxisAngle (Sets a quaternion (w, x, y, z) from an axis vector and rotation angle in radians.)
+extern void ext_00575350(void* self, const float* axis, float angle);
+// Known callee 0x006936D0: Unknown::rotateVec3ByQuat_006936D0 (Rotates the float[3] at the stack argument in place by the quaternion at self.)
+extern void ext_006936D0(void* self, void* vec);
+
+// @name Unknown::rotateVec3ByAxisAngle_0067BA20
+// @class Unknown
+// @summary Builds a zeroed quaternion from (axis, angle) via Quat::setAxisAngle, then rotates the float[3] at self by it.
+void fn_0067BA20(void* self, const float* axis, float angle) {
+    // Zero-initialised 4-float quaternion temporary (w, x, y, z) filled by setAxisAngle.
+    float quat[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+
+    ext_00575350(quat, axis, angle);
+    ext_006936D0(quat, self);
+}
+} // namespace lift_0067BA20
