@@ -6692,3 +6692,62 @@ void* __cdecl sub_00688880(void* out_pair, void* first, void* last) {
     }
 }
 } // namespace lift_00688880
+
+// [0x00689CF0] sub_00689CF0 (302 bytes)
+namespace lift_00689CF0 {
+extern void* ext_00688880(void* out_pair, void* first, void* last);
+extern void ext_00688110(void* first, void* last, int flag);
+extern void ext_00688A40(void* first, void* last, int, int);
+extern void ext_00688D60(void* first, void* last);
+extern void ext_00689CF0(void* first, void* last, int depth);
+
+namespace {
+struct Pair56 {
+    uint8_t data[56];
+};
+
+struct CutPair {
+    Pair56* first;
+    Pair56* last;
+};
+} // namespace
+
+// @name std::_Sort<std::pair<std::string,std::string>*>
+// @summary Introsort over a range of 56-byte std::pair<std::string,std::string> elements [first, last) with depth limit; falls back to heapsort at depth 0 and insertion sort for small ranges.
+void fn_00689CF0(void* first_arg, void* last_arg, int depth) {
+    auto* first = static_cast<Pair56*>(first_arg);
+    auto* last = static_cast<Pair56*>(last_arg);
+
+    for (;;) {
+        ptrdiff_t count = last - first;
+        if (count <= 32) {
+            break;
+        }
+        if (depth <= 0) {
+            if (count > 1) {
+                ext_00688A40(first, last, 0, 0);
+            }
+            ext_00688D60(first, last);
+            return;
+        }
+
+        CutPair cut{};
+        ext_00688880(&cut, first, last);
+
+        int half = depth / 2;
+        depth = half + half / 2;
+
+        if ((cut.first - first) < (last - cut.last)) {
+            ext_00689CF0(first, cut.first, depth);
+            first = cut.last;
+        } else {
+            ext_00689CF0(cut.last, last, depth);
+            last = cut.first;
+        }
+    }
+
+    if ((last - first) > 1) {
+        ext_00688110(first, last, 0);
+    }
+}
+} // namespace lift_00689CF0
