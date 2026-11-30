@@ -5783,3 +5783,44 @@ void __thiscall fn_006FA950(void* self, uint32_t value, uint32_t flagBit) {
     }
 }
 } // namespace lift_006FA950
+
+// [0x006FA870]
+namespace lift_006FA870 {
+// @name Unknown::setParentNode
+// @class Unknown
+// @summary Updates the parent pointer at +0x08 and registers or unregisters this node with the parent's child list when flag 0x08 at +0x34 is set.
+// @field Unknown +0x00 void** vtable
+// @field Unknown +0x08 void* parent
+// @field Unknown +0x34 uint32_t flags
+
+
+void __thiscall ext_006FA430(void* self, void* item);
+void __thiscall ext_006FA460(void* self, int32_t value);
+
+bool __thiscall fn_006FA870(void* self, void* parent) {
+    void* old_parent = lift_field<void*>(self, 0x08);
+    if (old_parent == parent) {
+        return false;
+    }
+
+    if (parent != nullptr) {
+        void** vtable = lift_field<void**>(self, 0x00);
+        using VFunc = void(__thiscall*)(void*, int32_t);
+        reinterpret_cast<VFunc>(vtable[0x44 / 4])(self, 0);
+
+        uint32_t flags = lift_field<uint32_t>(self, 0x34);
+        lift_field<void*>(self, 0x08) = parent;
+        if ((flags & 0x8) == 0x8) {
+            ext_006FA430(parent, self);
+        }
+        return true;
+    }
+
+    uint32_t flags = lift_field<uint32_t>(self, 0x34);
+    if ((flags & 0x8) == 0x8 && old_parent != nullptr) {
+        ext_006FA460(old_parent, static_cast<int32_t>(reinterpret_cast<uintptr_t>(self)));
+    }
+    lift_field<void*>(self, 0x08) = nullptr;
+    return true;
+}
+} // namespace lift_006FA870
