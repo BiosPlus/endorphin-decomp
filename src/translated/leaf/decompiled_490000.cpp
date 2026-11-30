@@ -4424,3 +4424,28 @@ void __fastcall sub_00493770(void* self) {
     ext_00596660(v2, (void**)out, v2, *(int32_t**)(v2 + 4), v2, *(int32_t**)(v2 + 8));
 }
 } // namespace lift_00493770
+
+// [0x00490FD0]
+namespace lift_00490FD0 {
+extern void ext_0048B4C0(void* self);
+extern void ext_006A5C5C(void* p);
+
+// @name ArrayOwner::clear
+// @class ArrayOwner
+// @summary Releases base buffers at +0x18, frees the heap block at +0x0C and zeroes the pointer/size fields.
+// @field ArrayOwner +0x0C void* data
+// @field ArrayOwner +0x10 uint32_t field_0x10
+// @field ArrayOwner +0x14 uint32_t field_0x14
+extern void fn_00490FD0(void* self)
+{
+    char* base = reinterpret_cast<char*>(self);
+    ext_0048B4C0(base + 0x18);
+    void* data = lift_field<void*>(self, 0x0C);
+    if (data != nullptr) {
+        ext_006A5C5C(data);
+    }
+    lift_field<void*>(self, 0x0C) = nullptr;
+    lift_field<uint32_t>(self, 0x10) = 0;
+    lift_field<uint32_t>(self, 0x14) = 0;
+}
+} // namespace lift_00490FD0
