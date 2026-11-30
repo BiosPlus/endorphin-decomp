@@ -2632,3 +2632,36 @@ void* fn_006A89B0(void* self, uint32_t targetId) {
     return nullptr;
 }
 } // namespace lift_006A89B0
+
+// [0x006A4EC0]
+namespace lift_006A4EC0 {
+extern uint32_t mem_00AA6D90[256];
+extern uint32_t mem_00AA7190[256];
+extern uint32_t mem_00AA7590[256];
+extern uint32_t mem_00AA7990[256];
+
+// @name aes_inv_mix_columns_rounds
+// @class AesState
+// @summary Applies AES InvMixColumns lookup-table transformation to rounds 1..count-1
+// @field AesState +0x1C uint32_t round_count
+// @field AesState +0x30 uint8_t[] round_keys
+void __thiscall sub_006A4EC0(void* self) {
+    uint32_t count = lift_field<uint32_t>(self, 0x1C);
+    if (count <= 1) {
+        return;
+    }
+
+    uint8_t* ptr = reinterpret_cast<uint8_t*>(self) + 0x30;
+    for (uint32_t i = 1; i < count; ++i) {
+        for (int w = 0; w < 4; ++w) {
+            uint8_t* p = ptr + w * 4;
+            uint32_t val = mem_00AA7990[p[3]]
+                         ^ mem_00AA7590[p[2]]
+                         ^ mem_00AA7190[p[1]]
+                         ^ mem_00AA6D90[p[0]];
+            *reinterpret_cast<uint32_t*>(p) = val;
+        }
+        ptr += 16;
+    }
+}
+} // namespace lift_006A4EC0
