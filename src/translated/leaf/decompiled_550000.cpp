@@ -5954,3 +5954,54 @@ void* __stdcall sub_0055DA40(const void* src, void* out)
     return out;
 }
 } // namespace lift_0055DA40
+
+// [0x00553450] sub_00553450 (197 bytes)
+namespace lift_00553450 {
+// Known callee 0x0066A720: Unknown::AllocCountedBuffer (Allocates a count-byte buffer into this, sets length 0 and capacity count, and NUL-terminates both ends.)
+extern void __thiscall ext_0066A720(void* self, DWORD count);
+// Known callee 0x0066A760: sub_0066A760 (Auto-lifted identical-shape clone of 0x0046FAC0; releases the counted buffer.)
+extern void __thiscall ext_0066A760(void* self);
+// Known callee 0x0066A8B0: Unknown::appendFormat (printf-style append into the owned char buffer.)
+extern char* ext_0066A8B0(void* self, const char* fmt, ...);
+
+// .rdata / IAT slots (MSVCP80 imports and literals), used via pointer casts.
+extern uint32_t mem_00924FE4; // IAT: MSVCP80 basic_string(const char*) ctor
+extern uint32_t mem_00924FF0; // IAT: MSVCP80 basic_string::c_str
+extern const uint32_t mem_00987B44; // .rdata u32 count (low dword of 2.000000000000057)
+extern const uint32_t mem_009576F8; // .rdata double 1.123456789 (low dword read via double load)
+extern const char mem_00957704[];   // .rdata string literal passed to first string ctor
+extern const char mem_00957700[];   // .rdata string literal passed to second string ctor
+
+// @name Unknown::initFormattedStrings
+// @class Unknown
+// @summary Constructs two std::string members at +0x00 and +0x20, formats a counted temp buffer from each into +0x1C and +0x3C, and returns this.
+// @field Unknown +0x00 std::string field_0x00
+// @field Unknown +0x1C DWORD field_0x1C
+// @field Unknown +0x20 std::string field_0x20
+// @field Unknown +0x3C DWORD field_0x3C
+void* __thiscall fn_00553450(void* self) {
+    using StringCtorFn = void(__thiscall*)(void* self, const char* s);
+    using StringCStrFn = const char*(__thiscall*)(void* self);
+
+    const auto string_ctor = *reinterpret_cast<StringCtorFn*>(&mem_00924FE4);
+    const auto string_c_str = *reinterpret_cast<StringCStrFn*>(&mem_00924FF0);
+
+    string_ctor(self, reinterpret_cast<const char*>(&mem_00957704));
+    string_ctor(static_cast<uint8_t*>(self) + 0x20, reinterpret_cast<const char*>(&mem_00957700));
+
+    // Temporary counted-buffer record: +0 buf ptr, +4 length, +8 capacity.
+    alignas(8) uint8_t tmp[0x0C] = {};
+    const DWORD count = *reinterpret_cast<const uint32_t*>(&mem_00987B44);
+    ext_0066A720(tmp, count);
+
+    const double scale = *reinterpret_cast<const double*>(&mem_009576F8);
+    ext_0066A8B0(tmp, string_c_str(self), scale);
+    lift_field<DWORD>(self, 0x1C) = lift_field<DWORD>(tmp, 0x04);
+
+    ext_0066A8B0(tmp, string_c_str(static_cast<uint8_t*>(self) + 0x20), 1);
+    lift_field<DWORD>(self, 0x3C) = lift_field<DWORD>(tmp, 0x04);
+
+    ext_0066A760(tmp);
+    return self;
+}
+} // namespace lift_00553450
