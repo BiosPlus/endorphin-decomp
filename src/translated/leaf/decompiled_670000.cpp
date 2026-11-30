@@ -6767,3 +6767,64 @@ const char* __cdecl fn_00679D80() {
     }
 }
 } // namespace lift_00679D80
+
+// [0x00675C10]
+namespace lift_00675C10 {
+extern uint32_t mem_00B599BC;
+void* __thiscall ext_00661710(void* self, void* out, uint32_t key);
+void* __thiscall ext_0041CF50(void* self, void* other);
+void* __thiscall ext_006616C0(void* self);
+void* __cdecl ext_00675660(void* out, void* sub, void* arg_plus_10, uint32_t zero);
+void* __thiscall ext_00679030(void* self);
+void __thiscall ext_00493D90(void* self);
+
+// @name sub_00675C10
+// @summary Initializes out, conditionally queries arg3+0x4c via ext_00661710, falls back to subobject7 lookup via ext_00675660, and destroys the by-value obj.
+// @field Arg3 +0x4c uint32_t field_0x4c
+// @field Arg3 +0x10 uint8_t field_0x10
+struct ObjPair_00675C10 {
+    void* f0;
+    void* f4;
+};
+
+void* __stdcall fn_00675C10(void* out, ObjPair_00675C10 obj, void* arg3) {
+    struct LocalPair {
+        uint32_t f0;
+        void* f4;
+    };
+
+    auto release_local = [](LocalPair& local_obj) {
+        if (local_obj.f4 != nullptr) {
+            using ReleaseFn = void(__thiscall*)(void*, void*);
+            void** vtable = *reinterpret_cast<void***>(local_obj.f4);
+            reinterpret_cast<ReleaseFn>(vtable[0x78 / sizeof(void*)])(local_obj.f4, &local_obj.f0);
+        }
+    };
+
+    lift_field<uint32_t>(out, 0x0) = 0;
+    lift_field<uint32_t>(out, 0x4) = mem_00B599BC;
+
+    uint32_t key = lift_field<uint32_t>(arg3, 0x4c);
+    if (key != 0x384) {
+        LocalPair local_obj{};
+        void* res = ext_00661710(&obj, &local_obj, key);
+        ext_0041CF50(out, res);
+        release_local(local_obj);
+    }
+
+    uint32_t tag = lift_field<uint32_t>(out, 0x4);
+    if (tag == 0 || tag == mem_00B599BC) {
+        void* sub = ext_006616C0(&obj);
+        if (sub != nullptr) {
+            LocalPair local_obj{};
+            void* res = ext_00675660(&local_obj, sub, static_cast<char*>(arg3) + 0x10, 0);
+            void* val = ext_00679030(res);
+            ext_0041CF50(out, val);
+            release_local(local_obj);
+        }
+    }
+
+    ext_00493D90(&obj);
+    return out;
+}
+} // namespace lift_00675C10
