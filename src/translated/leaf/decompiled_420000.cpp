@@ -4722,3 +4722,83 @@ bool fn_00429250(void* self, const void* arg1, const void* arg2, uint8_t flag) {
     return false;
 }
 } // namespace lift_00429250
+
+// [0x0042BD00]
+namespace lift_0042BD00 {
+// @name Unknown::insertMatchingEntries_0042BD00
+// @class Unknown
+// @summary Zeroes the +0x08..+0x10 container slots, default-constructs and assigns the string at +0x14 from arg3, then walks the 0x24-byte entry range (begin at arg2+0x08, end at arg2+0x0C): for each entry it builds a local key record and, if ext_00427DE0 reports every entry matches, inserts the record into the container at self+0x04 via ext_00429250.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0c
+// @field Unknown +0x10 uint32_t field_0x10
+// @field Unknown +0x14 uint8_t[0x1C] field_0x14 (std::string)
+
+bool ext_00427DE0(void* self, const uint8_t* other);
+bool ext_00429250(void* self, const void* arg1, const void* arg2, uint8_t flag);
+
+// MSVCP80 std::basic_string<char> members and MSVCR80 invalid-parameter handler, via IAT slots.
+extern uint32_t mem_00924FE8; // basic_string() default ctor
+extern uint32_t mem_00924FDC; // basic_string::operator=(const basic_string&)
+extern uint32_t mem_00924FE0; // basic_string(const basic_string&) copy ctor
+extern uint32_t mem_00924FF4; // basic_string::~basic_string()
+extern uint32_t mem_00925134; // _invalid_parameter_noinfo
+
+static void invalid_param_noinfo() {
+    using Fn = void (*)();
+    reinterpret_cast<Fn>(static_cast<uintptr_t>(mem_00925134))();
+}
+
+void* fn_0042BD00(void* self, uint32_t arg1, void* arg2, const void* arg3) {
+    lift_field<uint32_t>(self, 0x08) = 0;
+    lift_field<uint32_t>(self, 0x0C) = 0;
+    lift_field<uint32_t>(self, 0x10) = 0;
+
+    void* str = static_cast<uint8_t*>(self) + 0x14;
+    using StrCtorFn = void (*)(void* thisObj);
+    using StrCopyCtorFn = void (*)(void* thisObj, const void* src);
+    using StrAssignFn = void* (*)(void* thisObj, const void* src);
+    using StrDtorFn = void (*)(void* thisObj);
+
+    reinterpret_cast<StrCtorFn>(static_cast<uintptr_t>(mem_00924FE8))(str);
+    lift_field<uint32_t>(self, 0x00) = arg1;
+    reinterpret_cast<StrAssignFn>(static_cast<uintptr_t>(mem_00924FDC))(str, arg3);
+
+    uint8_t* it = static_cast<uint8_t*>(lift_field<void*>(arg2, 0x08));
+    for (;;) {
+        uint8_t* end = static_cast<uint8_t*>(lift_field<void*>(arg2, 0x0C));
+        if (static_cast<uint8_t*>(lift_field<void*>(arg2, 0x08)) > end) {
+            invalid_param_noinfo();
+        }
+        if (it == end) {
+            break;
+        }
+        if (!(it < end)) {
+            invalid_param_noinfo();
+        }
+
+        // Local key record: flag bytes at +0, +2, +5; std::string copy at +4.
+        alignas(4) uint8_t rec[0x20] = {};
+        rec[0x00] = it[0x04];
+        rec[0x02] = it[0x06];
+        rec[0x05] = it[0x05];
+        reinterpret_cast<StrCopyCtorFn>(static_cast<uintptr_t>(mem_00924FE0))(rec + 0x04, it + 0x08);
+
+        if (ext_00427DE0(self, rec)) {
+            if (!(it < end)) {
+                invalid_param_noinfo();
+            }
+            ext_00429250(static_cast<uint8_t*>(self) + 0x04, it, rec, 1);
+        }
+
+        reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4))(rec + 0x04);
+
+        if (!(it < end)) {
+            invalid_param_noinfo();
+        }
+        it += 0x24;
+    }
+
+    return self;
+}
+} // namespace lift_0042BD00
