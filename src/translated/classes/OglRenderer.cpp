@@ -718,3 +718,19 @@ void fn_00533100(void* self, uint32_t arg1, uint32_t arg2) {
     ext_0065C650(lock);
 }
 } // namespace lift_00533100
+
+// [0x00536D90] OglRenderer::vfunc_8 (23 bytes)
+namespace lift_00536D90 {
+// Known callee 0x00541B50: Unknown::applyVec4ToNodeList (Stores a flag at +0x13D, computes two values from the element selected by index field_0xF8, then walks the list at +0x10C and forwards those values to each node's +0x28 object.)
+extern void ext_00541B50(void* self, uint8_t flag);
+
+// @name OglRenderer::vfunc_8
+// @class OglRenderer
+// @summary Passes the subobject at this+0x9C to ext_00541B50 with flag = (subobject+0x13D == 0).
+// @field OglRenderer +0x1D9 uint8_t field_0x1D9
+void fn_00536D90(void* self) {
+    uint8_t* sub = static_cast<uint8_t*>(self) + 0x9C;
+    uint8_t flag = (sub[0x13D] == 0) ? 1 : 0;
+    ext_00541B50(sub, flag);
+}
+} // namespace lift_00536D90

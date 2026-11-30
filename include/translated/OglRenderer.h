@@ -26,6 +26,7 @@ struct OglRenderer_Fields {
     // +0x9C  void* field_0x9C (embedded subobject; its first dword is the vtable pointer)  (evidence: 0x00533C70) // CONFLICT: multiple definitions at +0x9C
     // +0xB8  uint8_t                  table_0xB8  (evidence: 0x00536D00, 0x00536E20)
     // +0x194 uint32_t                 field_0x194  (evidence: 0x00536D00, 0x00536E20)
+    // +0x1D9 uint8_t                  field_0x1D9  (evidence: 0x00536D90)
     // +0x1DA uint8_t                  field_0x1DA  (evidence: 0x00535610, 0x00536D70, 0x00545B80)
     // +0x1DC uint8_t                  field_0x1DC  (evidence: 0x00533910) // CONFLICT: multiple definitions at +0x1DC
     // +0x1DC void*                    field_0x1DC  (evidence: 0x005338B0) // CONFLICT: multiple definitions at +0x1DC
