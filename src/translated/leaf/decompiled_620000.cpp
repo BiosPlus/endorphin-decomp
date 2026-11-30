@@ -8518,3 +8518,29 @@ extern void* fn_006233F0(void* self, MsvcString arg_str, void* out) {
     return out;
 }
 } // namespace lift_006233F0
+
+// [0x00623970] sub_00623970 (44 bytes)
+namespace lift_00623970 {
+// Known callee 0x006233F0: Unknown::insertUniqueOrThrow_006233F0 (Copies the key string, throws via ext_006A6DD2 if ext_005DF5C0(self) is nonzero, otherwise inserts the key into the string-keyed tree via ext_00478910 and returns out.)
+extern void* __thiscall ext_006233F0(void* self, void* arg_str, void* out);
+// MSVCP80 std::string copy-constructor, reached through its IAT slot.
+extern int mem_00924FE0;
+
+// @name Unknown::insertUniqueKeyCopy_00623970
+// @class Unknown
+// @summary If arg2 is nonzero, copy-constructs a std::string from arg1 and forwards it to ext_006233F0 on the subobject at +0x20.
+// @field Unknown +0x20 uint8_t field_0x20
+extern void __thiscall fn_00623970(void* self, const void* arg1, void* arg2) {
+    if (arg2 == nullptr) {
+        return;
+    }
+
+    // Local MSVC std::string (28 bytes) used as the by-value key argument.
+    alignas(8) uint8_t tmp[0x1c];
+    using CopyCtor = void(__thiscall*)(void* this_, const void* src);
+    CopyCtor copy_ctor = *reinterpret_cast<CopyCtor*>(&mem_00924FE0);
+    copy_ctor(tmp, arg1);
+
+    ext_006233F0(static_cast<uint8_t*>(self) + 0x20, tmp, const_cast<void*>(arg1));
+}
+} // namespace lift_00623970
