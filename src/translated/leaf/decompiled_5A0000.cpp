@@ -5916,3 +5916,89 @@ extern void fn_005A4220(void* arg0, void* arg1) {
     }
 }
 } // namespace lift_005A4220
+
+// [0x005A17D0] sub_005A17D0 (298 bytes)
+namespace lift_005A17D0 {
+// Known callee 0x00582A70: Matrix4x4::isIdentity (Checks whether a 4x4 float matrix is the identity matrix within 1e-6 tolerance.)
+extern bool ext_00582A70(void* self, uint32_t unused);
+// Known callee 0x005A0F70: findNamedObject (Looks up a named object in two tree maps or falls back to an embedded subobject if its name matches.)
+extern void* ext_005A0F70(void* self, const void* key);
+// Known callee 0x00486E30: sub_00486E30 (Auto-lifted identical-shape clone of 0x005E0B20 (TreeIterator::increment).)
+extern void ext_00486E30(void* self);
+// Known callee 0x00586D00: Unknown::markSubtreeFlag (Sets byte flag at +0xE0 to 1, then recursively calls itself on each child pointer in [+0x80, +0x84).)
+extern void ext_00586D00(void* self);
+// Known callee 0x005A1070: sub_005A1070 (Initializes subobject +0x08, processes node +0x160 and all nodes in tree +0x58C via ext_00586300.)
+extern void ext_005A1070(void* self, uint32_t arg0);
+extern int mem_0094CE80;
+// IAT slot for MSVCR80!_invalid_parameter_noinfo: only used by MSVC iterator-debug
+// assertions (boilerplate, not part of the function's logic). Referenced for metadata only.
+extern int mem_00925134;
+
+// Virtual-slot dispatch: the object at `obj` starts with its vtable pointer;
+// the function pointer lives at byte offset `slot` inside that vtable.
+static inline void* vslot_call_ret(void* obj, ptrdiff_t slot, uint32_t arg) {
+    uint8_t* vt = *reinterpret_cast<uint8_t**>(obj);
+    auto fn = reinterpret_cast<void* (*)(void*, uint32_t)>(*reinterpret_cast<void**>(vt + slot));
+    return fn(obj, arg);
+}
+
+static inline void vslot_call_void(void* obj, ptrdiff_t slot, uint32_t arg) {
+    uint8_t* vt = *reinterpret_cast<uint8_t**>(obj);
+    auto fn = reinterpret_cast<void (*)(void*, uint32_t)>(*reinterpret_cast<void**>(vt + slot));
+    fn(obj, arg);
+}
+
+static inline void vslot_call0(void* obj, ptrdiff_t slot) {
+    uint8_t* vt = *reinterpret_cast<uint8_t**>(obj);
+    auto fn = reinterpret_cast<void (*)(void*)>(*reinterpret_cast<void**>(vt + slot));
+    fn(obj);
+}
+
+// @name Unknown::applyNamedTransforms
+// @class Unknown
+// @summary Walks a node chain from p+0x1c, finds each node's named object, copies a 4x4 matrix into it, then copies a matrix into a subobject and refreshes the tree under self.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x08 void* field_0x08
+void fn_005A17D0(void* self, uint8_t* p, uint32_t arg2) {
+    (void)&mem_00925134;
+
+    // Fast path: when p+0x10 and p+0x20 are both zero and the matrix at p+0x24 is identity, return early.
+    if (lift_field<uint32_t>(p, 0x10) == 0 && lift_field<uint32_t>(p, 0x20) == 0) {
+        if (ext_00582A70(p + 0x24, static_cast<uint32_t>(mem_0094CE80))) {
+            return;
+        }
+    }
+
+    // Phase 1: iterate over the chain headed at *(p+0x1c). `iter` is the iterator
+    // object (initialised to p+0x18); `x` is the loop sentinel, which is updated
+    // by each lookup/copy; `cur` is the first chain node and is fixed for the loop.
+    void* iter = p + 0x18;
+    uint8_t* x = *reinterpret_cast<uint8_t**>(p + 0x1c);
+    uint8_t* const cur = *reinterpret_cast<uint8_t**>(x);
+
+    while (cur != x) {
+        void* found = ext_005A0F70(self, cur + 0xc);
+        x = static_cast<uint8_t*>(found);
+        if (found != nullptr) {
+            uint8_t* obj = static_cast<uint8_t*>(found) + 4;
+            uint8_t* dst = static_cast<uint8_t*>(vslot_call_ret(obj, 0xc, arg2));
+            // rep movsd of 16 dwords: copy a 4x4 matrix from cur+0x28 to dst.
+            std::memcpy(dst, cur + 0x28, 0x40);
+            // rep movsd advances the destination pointer by 0x40.
+            x = dst + 0x40;
+            vslot_call_void(obj, 4, lift_field<uint32_t>(p, 0x80));
+        }
+        ext_00486E30(&iter);
+    }
+
+    // Phase 2: sentinel reached. Copy the matrix at p+0x24 into a buffer returned
+    // by the subobject at self+0x08, then refresh the subobject at self+0x04.
+    uint8_t* selfb = static_cast<uint8_t*>(self);
+    uint8_t* dst2 = static_cast<uint8_t*>(vslot_call_ret(selfb + 8, 0xc, arg2));
+    std::memcpy(dst2, p + 0x24, 0x40);
+
+    vslot_call0(selfb + 4, 0xb0);
+    ext_00586D00(selfb + 4);
+    ext_005A1070(self, 3);
+}
+} // namespace lift_005A17D0
