@@ -1,6 +1,7 @@
 // Lifted C++ translation unit: lifted/classes/Camera.cpp
 #include "lift_compat.h"
 #include <cmath>
+#include <cstdint>
 
 // [0x00548390] Camera::vfunc_1 (335 bytes)
 namespace lift_00548390 {
@@ -379,3 +380,72 @@ void __thiscall fn_005497B0(void* self, uint32_t arg1, float arg2, const float* 
     ext_005491F0(self, outVec);
 }
 } // namespace lift_005497B0
+
+// [0x005493F0]
+namespace lift_005493F0 {
+// @name Camera::vfunc_13
+// @class Camera
+// @summary Intersects a camera ray (from near to far unprojected points) with a plane and returns the intersection point if within [0, 1].
+// @field Camera +0x00 uint32_t* vtable
+
+
+double __thiscall ext_005481C0(void* self);
+double __thiscall ext_005481A0(void* self);
+void __thiscall ext_005491F0(void* self, float* vec);
+void ext_0047FFA0(const float* a, float* out, const float* b);
+void* __fastcall ext_00540D60(void* self);
+float* __thiscall ext_0053B470(void* self, float* out, float s);
+float* __thiscall ext_00547080(void* self, float* out, const float* b);
+
+static float dot4(const float* a, const float* b) {
+    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
+}
+
+bool __thiscall fn_005493F0(void* self, void* arg1, const float* planePoint, const float* planeNormal, float* outPoint, float epsilon) {
+    float nearPt[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    float farPt[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+
+    float nearZ = -static_cast<float>(ext_005481C0(self));
+    using VFunc20 = void(__thiscall*)(void*, void*, float*, float*);
+    uint32_t* vtable = *reinterpret_cast<uint32_t**>(self);
+    reinterpret_cast<VFunc20>(vtable[0x50 / 4])(self, arg1, &nearZ, nearPt);
+
+    float farZ = -static_cast<float>(ext_005481A0(self));
+    vtable = *reinterpret_cast<uint32_t**>(self);
+    reinterpret_cast<VFunc20>(vtable[0x50 / 4])(self, arg1, &farZ, farPt);
+
+    ext_005491F0(self, nearPt);
+    ext_005491F0(self, farPt);
+
+    float diff[4];
+    ext_0047FFA0(farPt, diff, nearPt);
+
+    float dir[4] = {diff[0], diff[1], diff[2], diff[3]};
+    ext_00540D60(dir);
+
+    float absDot = std::fabs(dot4(planeNormal, dir));
+    if (absDot < epsilon) {
+        return false;
+    }
+
+    float denom = dot4(planeNormal, diff);
+    if (denom == 0.0f) {
+        return false;
+    }
+
+    float t = (dot4(planeNormal, planePoint) - dot4(planeNormal, nearPt)) / denom;
+    if (t < 0.0f || t > 1.0f) {
+        return false;
+    }
+
+    float scaled[4];
+    float sum[4];
+    float* scaledPtr = ext_0053B470(diff, scaled, t);
+    float* resPtr = ext_00547080(nearPt, sum, scaledPtr);
+    outPoint[0] = resPtr[0];
+    outPoint[1] = resPtr[1];
+    outPoint[2] = resPtr[2];
+    outPoint[3] = resPtr[3];
+    return true;
+}
+} // namespace lift_005493F0
