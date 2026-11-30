@@ -3161,3 +3161,15 @@ void fn_00798FD0(uint32_t* slot, const void* src, uint32_t count) {
     ext_00798F10(slot, src, count * 4);
 }
 } // namespace lift_00798FD0
+
+// [0x0079AFE0]
+namespace lift_0079AFE0 {
+// @name memset_impl
+// @summary Fills a memory buffer with a byte value.
+
+uint32_t __cdecl sub_0079AFE0(void* dst, uint32_t val, uint32_t size) {
+    uint8_t byte_val = static_cast<uint8_t>(val & 0xFFu);
+    std::memset(dst, byte_val, size);
+    return static_cast<uint32_t>(byte_val) * 0x01010101u;
+}
+} // namespace lift_0079AFE0
