@@ -4046,3 +4046,107 @@ void* fn_00455020(void* self) {
     return self;
 }
 } // namespace lift_00455020
+
+// [0x004545D0]
+namespace lift_004545D0 {
+// Known callee 0x00455020: ctorInitSubobjects_00455020 (Thiscall constructor-style init; returns self.)
+extern void* __thiscall ext_00455020(void* self);
+// Known callee 0x006A61A2: thunk_MFC80_ord_347 (IAT jump thunk forwarding to MFC80!ord_347.)
+extern void __thiscall ext_006A61A2(void* self);
+// Known callee 0x006A6190: thunk_MFC80_ord_1279 (IAT jump thunk forwarding to MFC80!ord_1279.)
+extern void __thiscall ext_006A6190(void* self, std::uint32_t arg);
+// Known callee 0x004F2810: NullRenderer::vfunc_96 (EnumFontFamilies callback.)
+extern void ext_004F2810();
+// Known callee 0x006A6748: thunk_MFC80_ord_1929 (IAT jump thunk forwarding to MFC80!ord_1929.)
+extern void __thiscall ext_006A6748(void* self);
+// Known callee 0x006A619C: thunk_MFC80_ord_602 (IAT jump thunk forwarding to MFC80!ord_602.)
+extern void __thiscall ext_006A619C(void* self);
+
+// MSVC/MFC80 and GDI32 IAT slots (the slot holds the function pointer; call through it).
+extern void* mem_009242FC;   // MFC80!ord_310  (thiscall, no args)
+extern void* mem_009240AC;   // GDI32 CreateCompatibleDC (stdcall)
+extern void* mem_009240D0;   // GDI32 EnumFontFamiliesA (stdcall)
+extern void* mem_009242F8;   // MFC80!ord_784  (thiscall, one LPCSTR arg)
+
+// Rdata constants referenced by value.
+extern int mem_0087E75F;     // SEH scope table (frame setup; not lifted)
+extern int mem_009362F4;     // "PEE"
+extern int mem_009362E4;     // "Tahoma Bold"
+extern int mem_009362D8;     // "Arial Bold"
+
+namespace {
+
+using ThisFn = void(__thiscall*)(void* thisPtr);
+using ThisStrFn = void(__thiscall*)(void* thisPtr, const char* arg);
+using CreateCompatibleDCFn = void*(__stdcall*)(void* hdc);
+using EnumFontFamiliesAFn = int(__stdcall*)(void* hdc, const char* family, void* proc, std::intptr_t lparam);
+
+inline void call_this_slot(void* slot, void* thisPtr) {
+    (*reinterpret_cast<ThisFn*>(slot))(thisPtr);
+}
+
+inline void call_this_str_slot(void* slot, void* thisPtr, const char* arg) {
+    (*reinterpret_cast<ThisStrFn*>(slot))(thisPtr, arg);
+}
+
+inline void* sub_at(void* base, std::uintptr_t off) {
+    return &lift_field<std::uint8_t>(base, static_cast<ptrdiff_t>(off));
+}
+
+}  // namespace
+
+// @name Unknown::initFontsAndDc_004545D0
+// @class Unknown
+// @summary Runs base init, sets vptr and default-constructs the CString-like member at +0x12C, fills scalar fields, creates a compatible DC, enumerates "Tahoma Bold"/"Arial Bold" fonts, assigns the chosen face to +0x12C, and returns self.
+// @field Unknown +0x00 std::uint32_t vfptr
+// @field Unknown +0x124 std::uint32_t field_0x124
+// @field Unknown +0x128 std::uint8_t flag128
+// @field Unknown +0x12C std::uint32_t faceName_vfptr
+// @field Unknown +0x130 std::uint32_t field_0x130
+// @field Unknown +0x134 std::uint32_t field_0x134
+// @field Unknown +0x138 std::uint32_t field_0x138
+// @field Unknown +0x13C std::uint32_t field_0x13C
+// @field Unknown +0x140 std::uint32_t field_0x140
+void* fn_004545D0(void* self) {
+    // SEH frame (fs:[0] push/pop and the state byte writes) is compiler bookkeeping, not lifted.
+    (void)&mem_0087E75F;
+    (void)&mem_009362F4;
+    ext_00455020(self);
+
+    void* face12C = sub_at(self, 0x12C);
+    lift_field<std::uint32_t>(self, 0x00) = 0x9362F4;
+    call_this_slot(mem_009242FC, face12C);             // MFC80!ord_310 on +0x12C
+
+    lift_field<std::uint32_t>(self, 0x130) = 0x505050;
+    lift_field<std::uint32_t>(self, 0x134) = 0;
+    lift_field<std::uint32_t>(self, 0x138) = 0xCFCFCF;
+    lift_field<std::uint32_t>(self, 0x13C) = 0x9F9F9F;
+    lift_field<std::uint32_t>(self, 0x140) = 0xCFCFCF;
+    lift_field<std::uint32_t>(self, 0x124) = 0;
+
+    // Stack-local helper object (ECX = esp+0x10 in the asm); constructed by MFC80!ord_347.
+    std::uint32_t scratch[4] = {};
+    ext_006A61A2(scratch);
+
+    void* dc = (*reinterpret_cast<CreateCompatibleDCFn*>(&mem_009240AC))(nullptr);
+
+    // Second stack object (ECX = esp+0x14 path) takes the DC; the dword read back is the DC copy.
+    std::uint32_t dcObj[2] = {};
+    ext_006A6190(dcObj, reinterpret_cast<std::uintptr_t>(dc));
+    dc = reinterpret_cast<void*>(static_cast<std::uintptr_t>(dcObj[1]));
+
+    const int enumResult = (*reinterpret_cast<EnumFontFamiliesAFn*>(&mem_009240D0))(
+        dc, reinterpret_cast<const char*>(&mem_009362E4), reinterpret_cast<void*>(&ext_004F2810), 0);
+    const char* face = (enumResult != 0)
+        ? reinterpret_cast<const char*>(&mem_009362D8)   // "Arial Bold"
+        : reinterpret_cast<const char*>(&mem_009362E4);  // "Tahoma Bold"
+
+    call_this_str_slot(mem_009242F8, face12C, face);     // MFC80!ord_784 on +0x12C
+
+    ext_006A6748(scratch);
+    lift_field<std::uint8_t>(self, 0x128) = 0;
+    ext_006A619C(scratch);
+
+    return self;
+}
+} // namespace lift_004545D0
