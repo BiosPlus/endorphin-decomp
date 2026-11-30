@@ -6157,3 +6157,105 @@ void __thiscall fn_006D5E30(void* self) {
     lift_field<uint32_t>(base, 0x27C) = 0;
 }
 } // namespace lift_006D5E30
+
+// [0x006D5C50]
+namespace lift_006D5C50 {
+// @name Unknown::InitWithSubobjects_006D5C50
+// @class Unknown
+// @summary Initializes base object, allocates 8-byte helper at +0xFC, constructs subobjects, sets vtable, and resets subobjects.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0xFC void* field_0xFC
+// @field Unknown +0x104 Unknown field_0x104
+// @field Unknown +0x150 Unknown field_0x150
+// @field Unknown +0x160 Unknown field_0x160
+// @field Unknown +0x164 void* field_0x164
+// @field Unknown +0x168 uint32_t field_0x168
+// @field Unknown +0x16C Unknown field_0x16C
+// @field Unknown +0x1D4 Unknown field_0x1D4
+// @field Unknown +0x220 Unknown field_0x220
+
+
+extern uint32_t mem_0099394C;
+
+extern void* __thiscall ext_006D59C0(void* self, uint32_t arg);
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_006B9D10(void* self);
+extern void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+extern void __thiscall ext_006D5E30(void* self);
+
+void* __thiscall fn_006D5C50(void* self, uint32_t arg) {
+    ext_006D59C0(self, arg);
+
+    void* alloc = ext_006A5C62(8);
+    if (alloc != nullptr) {
+        lift_field<uint32_t>(alloc, 0x04) = 0;
+    }
+    lift_field<void*>(self, 0xFC) = alloc;
+
+    ext_006B9D10(static_cast<uint8_t*>(self) + 0x104);
+
+    uint8_t* sub_150 = static_cast<uint8_t*>(self) + 0x150;
+    ext_006D2130(sub_150, 0x10, 4);
+    lift_field<void*>(sub_150, 0x14) = sub_150 + 0x10;
+
+    ext_006B9D10(static_cast<uint8_t*>(self) + 0x16C);
+    ext_006B9D10(static_cast<uint8_t*>(self) + 0x1D4);
+    ext_006B9D10(static_cast<uint8_t*>(self) + 0x220);
+
+    uint32_t* ptr_fc = static_cast<uint32_t*>(lift_field<void*>(self, 0xFC));
+    lift_field<uint32_t>(self, 0x00) = mem_0099394C;
+    *ptr_fc = 0;
+    lift_field<uint32_t>(self, 0x168) = 0;
+
+    ext_006D5E30(self);
+    return self;
+}
+} // namespace lift_006D5C50
+
+// [0x006D5D60]
+namespace lift_006D5D60 {
+// @name UnknownClass_0099394c::dtor
+// @class UnknownClass_0099394c
+// @summary Destructor that resets vtable to 0x0099394C, cleans up +0xfc and subobjects, and delegates to base destructor 0x006D5A60.
+// @field UnknownClass_0099394c +0x00 void* vftable
+// @field UnknownClass_0099394c +0xfc void* field_0xfc
+// @field UnknownClass_0099394c +0x104 char field_0x104
+// @field UnknownClass_0099394c +0x150 char field_0x150
+// @field UnknownClass_0099394c +0x16c char field_0x16c
+// @field UnknownClass_0099394c +0x1d4 char field_0x1d4
+// @field UnknownClass_0099394c +0x220 char field_0x220
+
+
+extern const uint8_t mem_0099394C[];
+
+extern void __cdecl ext_006A5C5C(void* ptr);
+extern void __thiscall ext_006D2160(void* self);
+extern void __fastcall ext_006D5A60(void* self);
+extern void __thiscall ext_006D5E30(void* self);
+extern void __thiscall ext_006B9D70(void* self);
+
+void __thiscall fn_006D5D60(void* self) {
+    lift_field<const void*>(self, 0x0) = mem_0099394C;
+    ext_006D5E30(self);
+
+    void* edi = lift_field<void*>(self, 0xfc);
+    if (edi != nullptr) {
+        void* ecx = lift_field<void*>(edi, 0x4);
+        if (ecx != nullptr) {
+            using deleting_dtor_t = void(__thiscall*)(void*, int);
+            auto vtable = lift_field<deleting_dtor_t*>(ecx, 0x0);
+            vtable[0](ecx, 1);
+        }
+        lift_field<void*>(edi, 0x4) = nullptr;
+        ext_006A5C5C(edi);
+    }
+
+    auto* base = static_cast<uint8_t*>(self);
+    ext_006B9D70(base + 0x220);
+    ext_006B9D70(base + 0x1d4);
+    ext_006B9D70(base + 0x16c);
+    ext_006D2160(base + 0x150);
+    ext_006B9D70(base + 0x104);
+    ext_006D5A60(self);
+}
+} // namespace lift_006D5D60
