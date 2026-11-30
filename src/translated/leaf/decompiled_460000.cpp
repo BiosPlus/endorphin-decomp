@@ -4168,3 +4168,46 @@ extern void __fastcall sub_00465D00(void* self) {
     ext_006A6A18();
 }
 } // namespace lift_00465D00
+
+// [0x0046AC80]
+namespace lift_0046AC80 {
+extern void __fastcall ext_004026E0(void* this_ptr);
+extern void __fastcall ext_006246B0(void* self);
+extern void __fastcall ext_0065C660(void* self);
+extern void ext_006A5C5C(void* p);
+
+// @name SomeObject::~SomeObject
+// @class SomeObject
+// @summary Destructor: frees two MFC-allocated buffers, tears down member vectors/ranges, then resets base vtable.
+// @field SomeObject +0x04 std_vector_string strings_04
+// @field SomeObject +0x14 OwnedPointerRange range_14
+// @field SomeObject +0x24 OwnedPointerRange range_24
+// @field SomeObject +0x34 OwnedPointerRange range_34
+// @field SomeObject +0x48 void* buf_begin_48
+// @field SomeObject +0x4C void* buf_end_4C
+// @field SomeObject +0x50 void* buf_cap_50
+// @field SomeObject +0x54 std_vector_string strings_54
+// @field SomeObject +0x68 void* buf_begin_68
+// @field SomeObject +0x6C void* buf_end_6C
+// @field SomeObject +0x70 void* buf_cap_70
+extern void __fastcall fn_0046AC80(void* this_ptr) {
+    char* self = static_cast<char*>(this_ptr);
+    void*& b68 = *reinterpret_cast<void**>(self + 0x68);
+    if (b68) ext_006A5C5C(b68);
+    b68 = nullptr;
+    *reinterpret_cast<void**>(self + 0x6C) = nullptr;
+    *reinterpret_cast<void**>(self + 0x70) = nullptr;
+    ext_004026E0(self + 0x54);
+
+    void*& b48 = *reinterpret_cast<void**>(self + 0x48);
+    if (b48) ext_006A5C5C(b48);
+    b48 = nullptr;
+    *reinterpret_cast<void**>(self + 0x4C) = nullptr;
+    *reinterpret_cast<void**>(self + 0x50) = nullptr;
+    ext_006246B0(self + 0x34);
+    ext_006246B0(self + 0x24);
+    ext_006246B0(self + 0x14);
+    ext_004026E0(self + 0x04);
+    ext_0065C660(self);
+}
+} // namespace lift_0046AC80
