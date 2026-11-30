@@ -3829,3 +3829,22 @@ void fn_00782F20(void* self, uint32_t index) {
     lift_field<uint32_t>(self, 0x04) -= 1;
 }
 } // namespace lift_00782F20
+
+// [0x00782E30]
+namespace lift_00782E30 {
+extern uint32_t __thiscall ext_00782E70(void* self, uint32_t key, int32_t* outIndex); // ext_00782E70
+extern void ext_00782F20(void* self, uint32_t index); // ext_00782F20
+
+// @name Unknown::removeStringArrayEntryByKey
+// @class Unknown
+// @summary Looks up a key in the sorted array and, if found, removes the entry at that index; returns whether it was removed.
+bool __thiscall fn_00782E30(void* self, uint32_t key)
+{
+    int32_t index = 0;
+    if (ext_00782E70(self, key, &index) == 0) {
+        return false;
+    }
+    ext_00782F20(self, (uint32_t)index);
+    return true;
+}
+} // namespace lift_00782E30
