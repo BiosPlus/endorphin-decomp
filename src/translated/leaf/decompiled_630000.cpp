@@ -4544,3 +4544,37 @@ uint8_t __thiscall sub_0063FEE0(void* self) {
     return 1;
 }
 } // namespace lift_0063FEE0
+
+// [0x0063FF60]
+namespace lift_0063FF60 {
+extern void* __thiscall ext_0063E240(void* self, uint32_t arg1, uint32_t arg2);
+extern uint8_t __thiscall ext_0063FEE0(void* self);
+extern void* __thiscall ext_0063E980(void* self, const void* src);
+extern void ext_006A6DD2(void* exceptionObject, const void* throwInfo);
+extern uint32_t mem_00A9B148;
+
+// @name UnknownClass_initFromEntityKey_0063FF60
+// @class UnknownClass
+// @summary Thiscall init taking a key string: runs the base init (ext_0063E240) with the global at 0x00A9B148, sets vtable 0x0097CCE8, clears the flag at +0x24, and if the entity lookup misses, throws a temporary UnknownClass built from the key string; otherwise returns this.
+// @field UnknownClass +0x24 uint8_t entityFlag
+void* fn_0063FF60(void* self, uint32_t arg) {
+    ext_0063E240(self, mem_00A9B148, arg);
+
+    // this->vtable = 0x0097CCE8
+    *static_cast<uint32_t*>(self) = 0x0097CCE8u;
+
+    // this->entityFlag = false; the lookup overwrites it on a hit.
+    uint8_t* entityFlag = static_cast<uint8_t*>(self) + 0x24;
+    *entityFlag = 0;
+
+    if (ext_0063FEE0(self) == 0) {
+        // Temporary object (0x28 bytes, size inferred from the +0x24 flag) built from the key string,
+        // then thrown with the RTTI ThrowInfo at 0x00A11020.
+        alignas(8) unsigned char tmp[0x28];
+        ext_0063E980(tmp, reinterpret_cast<const void*>(static_cast<uintptr_t>(arg)));
+        ext_006A6DD2(tmp, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00A11020u)));
+    }
+
+    return self;
+}
+} // namespace lift_0063FF60
