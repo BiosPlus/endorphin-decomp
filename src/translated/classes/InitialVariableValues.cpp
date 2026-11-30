@@ -104,3 +104,73 @@ void __thiscall fn_00527700(void* self, void* arg) {
     ext_005058B0(self, arg);
 }
 } // namespace lift_00527700
+
+// [0x00527740] InitialVariableValues::vfunc_13 (201 bytes)
+namespace lift_00527740 {
+// Original ABI: thiscall (this in ECX), two stack args, ret 8.
+// Portable form: self = this, a1 = first stack arg, a2 = second stack arg.
+
+// Callee declarations (original ABI noted per callee).
+extern void* ext_0046F7D0(void* obj);                    // initAndReturnObject, cdecl, 1 arg
+extern void* ext_005049B0(void* self, uint32_t idx);      // GetElementPtr, thiscall + 1 stack arg
+extern DWORD ext_00527660(void);                          // sub_00527660, cdecl, returns DWORD
+extern void* ext_0055DA20(void* self, DWORD a, DWORD b);  // initDwordPair, thiscall + 2 stack args
+extern void  ext_00661650(void* self, void* elem);        // thiscall + 1 stack arg
+extern void* ext_0066A820(void* self, const char* fmt, ...);  // Unknown::appendFormat (not called here)
+
+// Data / import-slot globals.
+extern DWORD mem_00A9F3B4;  // const char* literal used by first compare
+extern DWORD mem_00924FC0;  // MSVCP80 operator==(const std::string&, const char*) slot
+extern DWORD mem_00AED318;  // lazy-init flag (bit 0)
+extern DWORD mem_00AED314;  // lazily cached DWORD from ext_00527660
+extern DWORD mem_00A9EDB4;  // const char* literal used by second compare
+extern DWORD mem_00924FF0;  // rdata constant (not accessed by this body)
+
+// @name InitialVariableValues::vfunc_13
+// @class InitialVariableValues
+// @summary Compares a2 against two C-string keys; on the first match lazily caches a DWORD and initializes the pair at this+0x3C, on the second match indexes element 0 of the array at this+0x24..+0x28 and forwards it to ext_00661650(a1, elem); otherwise calls ext_0046F7D0(a1). Returns a2 or a1 accordingly.
+// @field InitialVariableValues +0x20 uint8_t field_0x20 // header passed as this for ext_005049B0 (address only)
+// @field InitialVariableValues +0x24 DWORD field_0x24 // element-array begin
+// @field InitialVariableValues +0x28 DWORD field_0x28 // element-array end
+// @field InitialVariableValues +0x3C uint8_t field_0x3C // address only, passed as DWORD to ext_0055DA20
+void* fn_00527740(void* self, void* a1, void* a2) {
+    // Import slot for std::operator==(const basic_string&, const char*).
+    using StrEqFn = bool (*)(const void* str, const char* cstr);
+    auto str_eq = reinterpret_cast<StrEqFn>(static_cast<uintptr_t>(mem_00924FC0));
+    auto cstr_of = [](DWORD v) { return reinterpret_cast<const char*>(static_cast<uintptr_t>(v)); };
+
+    // Metadata-only references (not accessed by the 201-byte body).
+    (void)&ext_0066A820;
+    (void)&mem_00924FF0;
+
+    uint8_t* const obj = static_cast<uint8_t*>(self);
+
+    if (str_eq(a2, cstr_of(mem_00A9F3B4))) {
+        // Lazy one-time init of the cached DWORD.
+        if ((mem_00AED318 & 1u) == 0) {
+            mem_00AED318 |= 1u;
+            mem_00AED314 = ext_00527660();
+        }
+        DWORD b = static_cast<DWORD>(reinterpret_cast<uintptr_t>(obj + 0x3C));
+        ext_0055DA20(a2, mem_00AED314, b);
+        return a2;
+    }
+
+    if (str_eq(a2, cstr_of(mem_00A9EDB4))) {
+        DWORD begin = lift_field<DWORD>(obj, 0x24);
+        if (begin != 0) {
+            DWORD end = lift_field<DWORD>(obj, 0x28);
+            // Signed element count: (end - begin) / 104.
+            int32_t count = static_cast<int32_t>(end - begin) / 104;
+            if (count != 0) {
+                void* elem = ext_005049B0(obj + 0x20, 0);
+                ext_00661650(a1, elem);
+                return a1;
+            }
+        }
+    }
+
+    ext_0046F7D0(a1);
+    return a1;
+}
+} // namespace lift_00527740
