@@ -4825,3 +4825,23 @@ extern void __stdcall fn_00517530(void *self, uint32_t **oldChild, uint32_t *new
     ext_00666120(ext_00665870());
 }
 } // namespace lift_00517530
+
+// [0x0051EC40]
+namespace lift_0051EC40 {
+extern void ext_0048B4C0(void* self);
+
+// @name Owner::destroy
+// @class Owner
+// @summary Clears the back-reference in the linked object, then releases buffers of the embedded member at +0x5c and of the object itself.
+// @field Owner +0xBC void* linked
+// @field Owner +0x5C uint8_t member_0x5c
+void fn_0051EC40(void* self) {
+    char* base = reinterpret_cast<char*>(self);
+    char* linked = *reinterpret_cast<char**>(base + 0xBC);
+    if (linked != nullptr) {
+        *reinterpret_cast<unsigned int*>(linked + 0xC4) = 0;
+    }
+    ext_0048B4C0(base + 0x5C);
+    ext_0048B4C0(base);
+}
+} // namespace lift_0051EC40
