@@ -7776,3 +7776,29 @@ void __thiscall fn_0040F550(void* self, int32_t nIndex, void* newElement) {
     ((void(__thiscall*)(void*))mem_009242F4)(&newElement);
 }
 } // namespace lift_0040F550
+
+// [0x0040F700]
+namespace lift_0040F700 {
+extern void ext_0040F550(void* self, int32_t nIndex, void* newElement);
+extern void* mem_00924494; // MFC80!ord_297 (CString::CString(const CString&))
+extern void* mem_009242F4; // MFC80!ord_578 (CString::~CString())
+
+// @name CStringArray::Add
+// @class CStringArray
+// @summary Appends a CString element to the end of the array via SetAtGrow and returns its index.
+// @field CStringArray +0x08 int32_t m_nSize
+int32_t fn_0040F700(void* self, void* newElement) {
+    int32_t nIndex = lift_field<int32_t>(self, 0x08);
+
+    uint32_t argCopy = 0;
+    using CStringCopyCtor = void (__thiscall*)(void*, void*);
+    reinterpret_cast<CStringCopyCtor>(mem_00924494)(&argCopy, &newElement);
+
+    ext_0040F550(self, nIndex, reinterpret_cast<void*>(argCopy));
+
+    using CStringDtor = void (__thiscall*)(void*);
+    reinterpret_cast<CStringDtor>(mem_009242F4)(&newElement);
+
+    return nIndex;
+}
+} // namespace lift_0040F700

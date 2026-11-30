@@ -10,7 +10,7 @@ namespace lifted_layout {
 struct CStringArray_Fields {
     // +0x4   void*                    m_pData  (evidence: 0x0040F320) // CONFLICT: multiple definitions at +0x4
     // +0x4   void**                   m_pData  (evidence: 0x0040F550) // CONFLICT: multiple definitions at +0x4
-    // +0x8   int32_t                  m_nSize  (evidence: 0x0040F320, 0x0040F550)
+    // +0x8   int32_t                  m_nSize  (evidence: 0x0040F320, 0x0040F550, 0x0040F700)
     // +0xC   int32_t                  m_nMaxSize  (evidence: 0x0040F320)
     // +0x10  int32_t                  m_nGrowBy  (evidence: 0x0040F320)
 };
