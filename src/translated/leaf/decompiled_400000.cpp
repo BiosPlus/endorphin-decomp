@@ -5906,3 +5906,83 @@ int32_t fn_00408AF0(void* self, int32_t arg) {
     return 0;
 }
 } // namespace lift_00408AF0
+
+// [0x00407BB0]
+namespace lift_00407BB0 {
+void* __cdecl ext_00465B30(void);
+    void* __thiscall ext_00666320(void* self, void* arg1, const void* arg2);
+    void __thiscall ext_006A5F4A(void* self, void* arg0);
+    void __thiscall ext_004686A0(void* self, int32_t arg0);
+    void* __cdecl ext_00465B40(void);
+    bool __cdecl ext_0056B670(double val, double target, double eps);
+    void __thiscall ext_0046FA50(void* self, float arg0);
+    void __fastcall ext_006667D0(void* self);
+
+    extern uintptr_t mem_009242FC;
+    extern uintptr_t mem_00924FE4;
+    extern uintptr_t mem_00924FF4;
+    extern uintptr_t mem_00924300;
+    extern uintptr_t mem_009251E4;
+    extern uintptr_t mem_009251F0;
+    extern double mem_0092A208;
+    extern uintptr_t mem_009242F4;
+    extern const char mem_00928B5D[];
+
+// @name SimulationSettingsDialog::ApplySettings
+// @class SimulationSettingsDialog
+// @summary Reads simulation parameters from four dialog controls and applies them to the active simulation/scene.
+// @field SimulationSettingsDialog +0x198 uint8_t[] field_0x198
+// @field SimulationSettingsDialog +0x1EC uint8_t[] field_0x1EC
+// @field SimulationSettingsDialog +0x240 uint8_t[] field_0x240
+// @field SimulationSettingsDialog +0x294 uint8_t[] field_0x294
+void __thiscall fn_00407BB0(void* self) {
+    uint8_t cstring_buf[16]{};
+    uint8_t lock_obj[16]{};
+    uint8_t std_str_buf[32]{};
+
+    auto mfc_cstr_ctor = reinterpret_cast<void(__thiscall*)(void*)>(mem_009242FC);
+    auto mfc_cstr_dtor = reinterpret_cast<void(__thiscall*)(void*)>(mem_009242F4);
+    auto mfc_cstr_cstr = reinterpret_cast<const char*(__thiscall*)(void*)>(mem_00924300);
+    auto std_str_ctor = reinterpret_cast<void(__thiscall*)(void*, const char*)>(mem_00924FE4);
+    auto std_str_dtor = reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4);
+    auto fn_atoi = reinterpret_cast<int32_t(__cdecl*)(const char*)>(mem_009251E4);
+    auto fn_atof = reinterpret_cast<double(__cdecl*)(const char*)>(mem_009251F0);
+
+    mfc_cstr_ctor(cstring_buf);
+    std_str_ctor(std_str_buf, mem_00928B5D);
+
+    void* g0 = ext_00465B30();
+    void* g0_38 = lift_field<void*>(g0, 0x38);
+    ext_00666320(lock_obj, g0_38, std_str_buf);
+    std_str_dtor(std_str_buf);
+
+    ext_006A5F4A(static_cast<uint8_t*>(self) + 0x198, cstring_buf);
+    int32_t val1 = fn_atoi(mfc_cstr_cstr(cstring_buf));
+    ext_004686A0(ext_00465B30(), val1);
+
+    ext_006A5F4A(static_cast<uint8_t*>(self) + 0x1EC, cstring_buf);
+    int32_t val2 = fn_atoi(mfc_cstr_cstr(cstring_buf));
+    void* g1 = ext_00465B40();
+    void** vtbl1 = *reinterpret_cast<void***>(g1);
+    reinterpret_cast<void(__thiscall*)(void*, int32_t)>(vtbl1[0x70 / 4])(g1, val2);
+
+    ext_006A5F4A(static_cast<uint8_t*>(self) + 0x240, cstring_buf);
+    int32_t val3 = fn_atoi(mfc_cstr_cstr(cstring_buf));
+    void* g2 = ext_00465B40();
+    void** vtbl2 = *reinterpret_cast<void***>(g2);
+    reinterpret_cast<void(__thiscall*)(void*, int32_t)>(vtbl2[0x78 / 4])(g2, val3);
+
+    ext_006A5F4A(static_cast<uint8_t*>(self) + 0x294, cstring_buf);
+    double val4 = fn_atof(mfc_cstr_cstr(cstring_buf));
+    if (ext_0056B670(val4, 0.0, mem_0092A208)) {
+        val4 = mem_0092A208;
+    }
+
+    float inv_val4 = static_cast<float>(1.0 / val4);
+    void* g3 = ext_00465B30();
+    ext_0046FA50(lift_field<void*>(g3, 0x14), inv_val4);
+
+    ext_006667D0(lock_obj);
+    mfc_cstr_dtor(cstring_buf);
+}
+} // namespace lift_00407BB0
