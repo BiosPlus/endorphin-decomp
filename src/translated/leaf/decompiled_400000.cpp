@@ -6962,3 +6962,78 @@ void* __thiscall sub_00402E50(void* self, const void* other) {
     return self;
 }
 } // namespace lift_00402E50
+
+// [0x00401100]
+namespace lift_00401100 {
+void __thiscall ext_006A5E12(void* self);
+void __thiscall ext_006A5C6E(void* self);
+void* __cdecl ext_006A5C62(uint32_t size);
+void* __thiscall ext_0044A820(void* self, uint32_t arg0);
+void* __thiscall ext_00447680(void* self);
+void* __thiscall ext_0041BBF0(void* self);
+void* __thiscall ext_0045AF50(void* self);
+void __thiscall ext_006A5E0C(void* self, void* arg0);
+
+// @name Unknown::ctor_00401100
+// @class Unknown
+// @summary Constructor calling base init, setting vtables, initializing two embedded subobjects, allocating four member objects, and registering them.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0xAC void* field_0xAC
+// @field Unknown +0xB0 void* field_0xB0
+// @field Unknown +0xB4 void* field_0xB4
+// @field Unknown +0xB8 void* field_0xB8
+// @field Unknown +0xBC uint32_t subobj_0xBC_vtable
+// @field Unknown +0x110 uint32_t subobj_0x110_vtable
+void* __thiscall fn_00401100(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    ext_006A5E12(self);
+    *reinterpret_cast<uint32_t*>(base + 0x00) = 0x0092892Cu;
+
+    *reinterpret_cast<uint32_t*>(base + 0xAC) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0xB0) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0xB4) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0xB8) = 0;
+
+    void* sub_BC = base + 0xBC;
+    ext_006A5C6E(sub_BC);
+    *reinterpret_cast<uint32_t*>(sub_BC) = 0x009287E4u;
+
+    void* sub_110 = base + 0x110;
+    ext_006A5C6E(sub_110);
+    *reinterpret_cast<uint32_t*>(sub_110) = 0x009287E4u;
+
+    using DeletingDtor = void(__thiscall*)(void*, uint32_t);
+    auto replace_ptr = [&](size_t offset, void* next) {
+        void* old = *reinterpret_cast<void**>(base + offset);
+        if (next != old && old != nullptr) {
+            auto* vtable = *reinterpret_cast<uintptr_t**>(old);
+            reinterpret_cast<DeletingDtor>(vtable[1])(old, 1);
+        }
+        *reinterpret_cast<void**>(base + offset) = next;
+    };
+
+    void* alloc_ac = ext_006A5C62(0x24Cu);
+    void* obj_ac = alloc_ac ? ext_0044A820(alloc_ac, 0) : nullptr;
+    replace_ptr(0xAC, obj_ac);
+
+    void* alloc_b4 = ext_006A5C62(0x3D8u);
+    void* obj_b4 = alloc_b4 ? ext_00447680(alloc_b4) : nullptr;
+    replace_ptr(0xB4, obj_b4);
+
+    void* alloc_b0 = ext_006A5C62(0x1F4u);
+    void* obj_b0 = alloc_b0 ? ext_0041BBF0(alloc_b0) : nullptr;
+    replace_ptr(0xB0, obj_b0);
+
+    void* alloc_b8 = ext_006A5C62(0x380u);
+    void* obj_b8 = alloc_b8 ? ext_0045AF50(alloc_b8) : nullptr;
+    replace_ptr(0xB8, obj_b8);
+
+    ext_006A5E0C(self, *reinterpret_cast<void**>(base + 0xAC));
+    ext_006A5E0C(self, *reinterpret_cast<void**>(base + 0xB0));
+    ext_006A5E0C(self, *reinterpret_cast<void**>(base + 0xB4));
+    ext_006A5E0C(self, *reinterpret_cast<void**>(base + 0xB8));
+
+    return self;
+}
+} // namespace lift_00401100
