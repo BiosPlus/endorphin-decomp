@@ -270,3 +270,74 @@ void __thiscall fn_00650980(void* self, const float* in_vec, uint8_t flag) {
     ext_007C5BD0(obj, local_out);
 }
 } // namespace lift_00650980
+
+// [0x0064FAA0]
+namespace lift_0064FAA0 {
+// @name SkeletalJoint::vfunc_48
+// @class SkeletalJoint
+// @summary Initializes a SkeletalJoint from two target objects, allocates a joint, registers it, and copies joint limits.
+// @field SkeletalJoint +0x64 void* field_0x64
+// @field SkeletalJoint +0x68 uint32_t field_0x68
+// @field SkeletalJoint +0x6c uint32_t field_0x6c
+// @field SkeletalJoint +0x98 float field_0x98
+// @field SkeletalJoint +0x9c float field_0x9c
+// @field SkeletalJoint +0xa0 float field_0xa0
+// @field SkeletalJoint +0xa4 float field_0xa4
+// @field SkeletalJoint +0xa8 float field_0xa8
+// @field SkeletalJoint +0xac float field_0xac
+
+
+extern void* mem_00B55748;
+
+extern void* ext_007C5D00(void* self);
+extern uint32_t ext_007D8700(uint32_t arg0);
+extern uint32_t ext_007C9480(void* self, uint32_t a, uint32_t b);
+extern void ext_007C5A20(void* self, uint32_t value);
+extern void ext_007C97A0(void* self, uint32_t value);
+extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
+
+void __thiscall fn_0064FAA0(void* self, void* arg0, void* /*arg1*/) {
+    lift_field<uint32_t>(self, 0x6c) = 1;
+
+    void* p228 = lift_field<void*>(arg0, 0x228);
+    uint32_t val228 = 0;
+    if (p228 != nullptr) {
+        void* p158 = lift_field<void*>(p228, 0x158);
+        void* pac = lift_field<void*>(p158, 0xac);
+        uint32_t* pa4 = lift_field<uint32_t*>(pac, 0xa4);
+        val228 = *pa4;
+    }
+    lift_field<uint32_t>(self, 0x68) = val228;
+
+    void* p22c = lift_field<void*>(arg0, 0x22c);
+    uint32_t val22c = 0;
+    if (p22c != nullptr) {
+        void* p158 = lift_field<void*>(p22c, 0x158);
+        void* pac = lift_field<void*>(p158, 0xac);
+        uint32_t* pa4 = lift_field<uint32_t*>(pac, 0xa4);
+        val22c = *pa4;
+    }
+
+    void* global_obj = *reinterpret_cast<void**>(&mem_00B55748);
+    void* edi = lift_field<void*>(global_obj, 0x28);
+    void* joint = ext_007C5D00(lift_field<void*>(edi, 0x40));
+    lift_field<void*>(self, 0x64) = joint;
+    uint32_t ebp = ext_007D8700(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(joint)));
+
+    uint32_t joint_arg = ext_007D8700(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(lift_field<void*>(self, 0x64))));
+    ext_007C9480(reinterpret_cast<void*>(static_cast<uintptr_t>(joint_arg)), val22c, lift_field<uint32_t>(self, 0x68));
+
+    using VFuncF8 = uint32_t(__thiscall*)(void*);
+    uint32_t vres = (*reinterpret_cast<VFuncF8**>(arg0))[0xf8 / 4](arg0);
+    ext_007C5A20(lift_field<void*>(self, 0x64), vres);
+
+    uint32_t id = lift_field<uint32_t>(edi, 0x38);
+    lift_field<uint32_t>(edi, 0x38) = id + 1;
+    ext_007C97A0(reinterpret_cast<void*>(static_cast<uintptr_t>(ebp)), id);
+
+    void* dyn = ext_006A6E9E(arg0, 0, reinterpret_cast<void*>(0x00a2fbbc), reinterpret_cast<void*>(0x00a8f318), 1);
+    for (int i = 0; i < 6; ++i) {
+        lift_field<float>(self, 0x98 + i * 4) = lift_field<float>(dyn, 0x30c + i * 4);
+    }
+}
+} // namespace lift_0064FAA0
