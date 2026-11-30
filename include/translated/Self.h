@@ -348,6 +348,7 @@ struct Self_Fields {
     // +0x250 void*                    field_0x250  (evidence: 0x00726710, 0x007267D0)
     // +0x268 uint8_t*                 field_0x268  (evidence: 0x007025C0)
     // +0x26C uint32_t                 field_0x26C  (evidence: 0x005947B0)
+    // +0x2D1 uint8_t                  field_0x2D1  (evidence: 0x004A60C0)
     // +0x2EC void*                    tree  (evidence: 0x005ED370)
     // +0x340 char[0x1C]               field_0x340  (evidence: 0x0040D6E0)
     // +0x414 void*                    field_0x414  (evidence: 0x005638D0)

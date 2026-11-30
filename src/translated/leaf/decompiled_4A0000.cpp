@@ -5860,3 +5860,55 @@ extern void __thiscall fn_004A8030(void* self) {
     }
 }
 } // namespace lift_004A8030
+
+// [0x004A60C0]
+namespace lift_004A60C0 {
+void* __cdecl ext_00594000(void);
+    void* __thiscall ext_006AD940(void* self);
+    int __thiscall ext_00492550(void* self);
+    void __thiscall ext_00493370(void* self);
+    extern void (__cdecl* mem_00925134)(void);
+
+// @name sub_004A60C0
+// @summary Updates payload states if active, otherwise sets item state at +0x5F0 to 1 or 3 based on +0x2D1.
+// @field Self +0x2D1 uint8_t field_0x2D1
+void __thiscall fn_004A60C0(void* self) {
+    uint8_t* global_obj = static_cast<uint8_t*>(ext_00594000());
+    void* target = ext_006AD940(*reinterpret_cast<void**>(global_obj + 0x26C));
+    if (static_cast<uint8_t>(ext_00492550(target)) != 0) {
+        uint8_t* global_obj2 = static_cast<uint8_t*>(ext_00594000());
+        void* target2 = ext_006AD940(*reinterpret_cast<void**>(global_obj2 + 0x26C));
+        ext_00493370(target2);
+        return;
+    }
+
+    uint8_t* vec_base = static_cast<uint8_t*>(ext_00594000()) + 0x238;
+    void (**invalid_param)(void) = &mem_00925134;
+    uint32_t* it = *reinterpret_cast<uint32_t**>(vec_base + 0x04);
+    if (it > *reinterpret_cast<uint32_t**>(vec_base + 0x08)) {
+        (*invalid_param)();
+    }
+
+    for (;;) {
+        uint32_t* end_ptr = *reinterpret_cast<uint32_t**>(vec_base + 0x08);
+        if (*reinterpret_cast<uint32_t**>(vec_base + 0x04) > end_ptr) {
+            (*invalid_param)();
+        }
+        if (it == end_ptr) {
+            break;
+        }
+
+        uint8_t flag = *reinterpret_cast<uint8_t*>(static_cast<uint8_t*>(self) + 0x2D1);
+        if (it >= *reinterpret_cast<uint32_t**>(vec_base + 0x08)) {
+            (*invalid_param)();
+        }
+        uint8_t* item = reinterpret_cast<uint8_t*>(*it);
+        *reinterpret_cast<uint32_t*>(item + 0x5F0) = (flag == 0) ? 1u : 3u;
+
+        if (it >= *reinterpret_cast<uint32_t**>(vec_base + 0x08)) {
+            (*invalid_param)();
+        }
+        ++it;
+    }
+}
+} // namespace lift_004A60C0
