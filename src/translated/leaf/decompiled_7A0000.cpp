@@ -2437,3 +2437,38 @@ void fn_007A24A0(void* self) {
     *pp = nullptr;
 }
 } // namespace lift_007A24A0
+
+// [0x007AD100]
+namespace lift_007AD100 {
+extern void ext_007AA510(uint32_t idx);
+extern uint8_t mem_00B61219;
+extern uint32_t mem_009251D8; // import slot: free
+extern uint32_t mem_0092522C; // import slot: calloc
+
+// @name EntryTable::allocEntryBuffer
+// @class EntryTable
+// @summary Frees and reallocates the 2-byte-element buffer of entry idx (24-byte stride) in the table.
+// @field EntryTable +0xB4 uint16_t enabled
+// @field EntryTable +0x128 uint16_t maxIndex
+// @field EntryTable +0x12C uint8_t* entries
+void fn_007AD100(uint8_t* self, uint32_t idx, uint32_t count) {
+    if (!self || (uint16_t)count == 0) {
+        ext_007AA510(2);
+        if (!mem_00B61219) return;
+    }
+    if (*(uint16_t*)(self + 0xB4) == 0 || (uint16_t)idx > *(uint16_t*)(self + 0x128)) {
+        ext_007AA510(3);
+        if (!mem_00B61219) return;
+    }
+    uint32_t off = (idx & 0xFFFF) * 24;
+    void* old = *(void**)(*(uint8_t**)(self + 0x12C) + off + 0x14);
+    if (old) {
+        ((void(__cdecl*)(void*))(uintptr_t)mem_009251D8)(old);
+    }
+    void* p = ((void*(__cdecl*)(uint32_t, uint32_t))(uintptr_t)mem_0092522C)(count & 0xFFFF, 2);
+    *(void**)(*(uint8_t**)(self + 0x12C) + off + 0x14) = p;
+    if (!*(void**)(*(uint8_t**)(self + 0x12C) + off + 0x14)) {
+        ext_007AA510(1);
+    }
+}
+} // namespace lift_007AD100

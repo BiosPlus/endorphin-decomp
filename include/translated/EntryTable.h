@@ -14,5 +14,8 @@ struct EntryTable_Fields {
     // +0x10  uint8_t*                 entries  (evidence: 0x006FBCE0)
     // +0x14  int32_t                  baseIndex  (evidence: 0x006FBCE0)
     // +0x18  int32_t                  count  (evidence: 0x006FBCE0)
+    // +0xB4  uint16_t                 enabled  (evidence: 0x007AD100)
+    // +0x128 uint16_t                 maxIndex  (evidence: 0x007AD100)
+    // +0x12C uint8_t*                 entries  (evidence: 0x007AD100)
 };
 } // namespace lifted_layout
