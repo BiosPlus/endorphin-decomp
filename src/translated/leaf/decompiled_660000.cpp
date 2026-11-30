@@ -28,6 +28,7 @@ void __thiscall fn_0066A760(void* self) {
 }
 } // namespace lift_0046FAC0
 } // namespace lift_0066A760
+#include <fstream>
 
 // [0x00661840] sub_00661840 (32 bytes)
 namespace lift_00661840 {
@@ -10537,3 +10538,61 @@ void fn_00663DB0(const char* path) {
     ext_0066A760(&str1);
 }
 } // namespace lift_00663DB0
+
+// [0x00663110]
+namespace lift_00663110 {
+// @name writeStringToFile
+// @summary Open a file for writing, write a std::string's contents, flush and close, or log and throw on failure.
+
+
+void ext_00679C40(const void* msg);
+void* ext_00403560(void* self, const void* src);
+extern void ext_006A6DD2(void);
+
+extern uint32_t mem_00925008;
+extern uint32_t mem_009250DC;
+extern uint32_t mem_00924EAC;
+extern uint32_t mem_00924FFC;
+extern uint32_t mem_00925094;
+extern uint32_t mem_00924E8C;
+extern uint32_t mem_009250E0;
+extern uint32_t mem_00925004;
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FD0;
+extern uint32_t mem_00924ECC;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_009F8908;
+
+void fn_00663110(const char* filename, const std::string* data) {
+    (void)mem_00925008;
+    (void)mem_009250DC;
+    (void)mem_00924EAC;
+    (void)mem_00924FFC;
+    (void)mem_00925094;
+    (void)mem_00924E8C;
+    (void)mem_009250E0;
+    (void)mem_00925004;
+    (void)mem_00924FE4;
+    (void)mem_00924FD0;
+    (void)mem_00924ECC;
+    (void)mem_00924FF4;
+    (void)mem_009F8908;
+
+    std::ofstream ofs(filename, std::ios::out | std::ios::binary | std::ios::trunc);
+    if (ofs) {
+        ofs.write(data->data(), static_cast<std::streamsize>(data->size()));
+        ofs.flush();
+        ofs.close();
+        return;
+    }
+
+    std::string msg = std::string(reinterpret_cast<const char*>(0x95975C)) + filename +
+                      reinterpret_cast<const char*>(0x95977C);
+    ext_00679C40(&msg);
+
+    uint8_t exc[0x28]{};
+    ext_00403560(exc, &msg);
+    *reinterpret_cast<uint32_t*>(exc) = 0x9570DC;
+    ext_006A6DD2();
+}
+} // namespace lift_00663110
