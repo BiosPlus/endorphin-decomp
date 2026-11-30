@@ -29,6 +29,7 @@ uint32_t* fn_00507450(void* self, uint32_t* out, uint32_t key) {
 }
 } // namespace lift_0050AA70
 } // namespace lift_00507450
+#include <cstdint>
 
 // [0x00507450]
 namespace lift_00507450 {
@@ -399,3 +400,88 @@ void __thiscall fn_00527810(void* self) {
     }
 }
 } // namespace lift_00527810
+
+// [0x005283C0]
+namespace lift_005283C0 {
+extern void* __thiscall ext_00514B20(void* self);
+extern void __thiscall ext_005241E0(void* self, uint32_t count);
+extern void __thiscall ext_004A2500(void* self, uint32_t count);
+extern void __thiscall ext_00514E00(void* self, uint32_t mode);
+
+extern void (*mem_00925134)();
+extern const char mem_009533A4[];
+extern void (__thiscall *mem_00924FE4)(void* self, const char* str);
+extern void* (__thiscall *mem_00924FDC)(void* self, const void* other);
+extern void (__thiscall *mem_00924FF4)(void* self);
+
+// @name InitialVariableValues::vfunc_23
+// @class InitialVariableValues
+// @summary Links variable value elements to this owner and initializes the first chromosome holder.
+// @field InitialVariableValues +0x20 uint8_t field_0x20
+// @field InitialVariableValues +0x40 uint32_t* field_0x40
+// @field InitialVariableValues +0x44 uint32_t* field_0x44
+void __thiscall fn_005283C0(void* self, uint32_t mode) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    for (uint32_t i = 0; ; ++i) {
+        uint32_t* vec_begin = lift_field<uint32_t*>(base, 0x40);
+        if (!vec_begin) {
+            break;
+        }
+        uint32_t* vec_end = lift_field<uint32_t*>(base, 0x44);
+        uint32_t count = static_cast<uint32_t>(
+            static_cast<int32_t>(reinterpret_cast<uintptr_t>(vec_end) - reinterpret_cast<uintptr_t>(vec_begin)) >> 2
+        );
+        if (i >= count) {
+            break;
+        }
+
+        uint8_t* elem = reinterpret_cast<uint8_t*>(vec_begin[i]);
+        *reinterpret_cast<void**>(elem + 0x4) = self;
+        *reinterpret_cast<uint32_t*>(elem + 0x8) = i;
+    }
+
+    uint8_t holder[0x68];
+    ext_00514B20(holder);
+
+    uint8_t* vec_holder = base + 0x20;
+    ext_005241E0(vec_holder, 1);
+
+    uint32_t* vec_begin = lift_field<uint32_t*>(base, 0x40);
+    uint32_t var_count = 0;
+    if (vec_begin) {
+        uint32_t* vec_end = lift_field<uint32_t*>(base, 0x44);
+        var_count = static_cast<uint32_t>(
+            static_cast<int32_t>(reinterpret_cast<uintptr_t>(vec_end) - reinterpret_cast<uintptr_t>(vec_begin)) >> 2
+        );
+    }
+
+    uint8_t* holder_begin = lift_field<uint8_t*>(vec_holder, 0x4);
+    uint8_t* holder_end = lift_field<uint8_t*>(vec_holder, 0x8);
+    if (!holder_begin || (static_cast<intptr_t>(holder_end - holder_begin) / 0x68) == 0) {
+        mem_00925134();
+    }
+
+    ext_004A2500(holder_begin + 0x14, var_count);
+
+    uint8_t temp_str[0x1C];
+    mem_00924FE4(temp_str, mem_009533A4);
+
+    holder_begin = lift_field<uint8_t*>(vec_holder, 0x4);
+    holder_end = lift_field<uint8_t*>(vec_holder, 0x8);
+    if (!holder_begin || (static_cast<intptr_t>(holder_end - holder_begin) / 0x68) == 0) {
+        mem_00925134();
+    }
+
+    mem_00924FDC(holder_begin + 0x14 + 0x8, temp_str);
+    mem_00924FF4(temp_str);
+
+    holder_begin = lift_field<uint8_t*>(vec_holder, 0x4);
+    holder_end = lift_field<uint8_t*>(vec_holder, 0x8);
+    if (!holder_begin || (static_cast<intptr_t>(holder_end - holder_begin) / 0x68) == 0) {
+        mem_00925134();
+    }
+
+    ext_00514E00(holder_begin, mode);
+}
+} // namespace lift_005283C0
