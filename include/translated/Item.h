@@ -8,8 +8,11 @@
 // Recovered field layout for Item:
 namespace lifted_layout {
 struct Item_Fields {
-    // +0x10  float                    field_0x10  (evidence: 0x007F8500)
+    // +0xC   uint32_t                 subsBegin  (evidence: 0x004EF7E0)
+    // +0x10  float                    field_0x10  (evidence: 0x007F8500) // CONFLICT: multiple definitions at +0x10
+    // +0x10  uint32_t                 subsEnd  (evidence: 0x004EF7E0) // CONFLICT: multiple definitions at +0x10
     // +0x20  double                   key  (evidence: 0x0050FA40, 0x0050FD30)
+    // +0x24  int32_t                  subCount  (evidence: 0x004EF7E0)
     // +0x28  int32_t                  score  (evidence: 0x00412F80)
     // +0x4C  int32_t                  field_0x4c  (evidence: 0x006E7340)
 };

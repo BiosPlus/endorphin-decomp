@@ -1125,6 +1125,7 @@ struct Unknown_Fields {
     // +0x24  void (*)(void*, void*)   field_0x24  (evidence: 0x007C15A0, 0x007CAF70) // CONFLICT: multiple definitions at +0x24
     // +0x24  void*                    field_0x24  (evidence: 0x00441C10, 0x0050BBD0, 0x00518030, 0x0051A000, 0x0058A9A0, 0x0058AA20, 0x00699A50, 0x007DB130) // CONFLICT: multiple definitions at +0x24
     // +0x24  float                    field_0x24_m  (evidence: 0x007D5A40) // CONFLICT: multiple definitions at +0x24
+    // +0x24  uint32_t                 itemsBegin  (evidence: 0x004EF7E0) // CONFLICT: multiple definitions at +0x24
     // +0x24  float                    m21  (evidence: 0x00480010) // CONFLICT: multiple definitions at +0x24
     // +0x24  std::string              name  (evidence: 0x0063E460) // CONFLICT: multiple definitions at +0x24
     // +0x24  void*                    ptrMember  (evidence: 0x0041DDA0) // CONFLICT: multiple definitions at +0x24
@@ -1162,6 +1163,7 @@ struct Unknown_Fields {
     // +0x28  void**                   field_0x28  (evidence: 0x00567190, 0x0078D420) // CONFLICT: multiple definitions at +0x28
     // +0x28  uint8_t                  field_0x28[32]  (evidence: 0x006E8670) // CONFLICT: multiple definitions at +0x28
     // +0x28  float                    field_0x28_m  (evidence: 0x007D5A40) // CONFLICT: multiple definitions at +0x28
+    // +0x28  uint32_t                 itemsEnd  (evidence: 0x004EF7E0) // CONFLICT: multiple definitions at +0x28
     // +0x28  int32_t                  limit_b  (evidence: 0x0078C690) // CONFLICT: multiple definitions at +0x28
     // +0x28  float                    m22  (evidence: 0x00480010) // CONFLICT: multiple definitions at +0x28
     // +0x28  std::string field_0x28 (compared against "" via MSVCP80 operator!=)  (evidence: 0x00440770, 0x00441C10) // CONFLICT: multiple definitions at +0x28

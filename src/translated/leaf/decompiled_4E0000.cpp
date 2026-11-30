@@ -3541,3 +3541,71 @@ void fn_004E3AB0(void* self) {
     lift_field<uint32_t>(base, 0x34) = 0;
 }
 } // namespace lift_004E3AB0
+
+// [0x004EF7E0] sub_004EF7E0 (168 bytes)
+namespace lift_004EF7E0 {
+extern int mem_00925134;  // IAT slot: MSVCR80!_invalid_parameter_noinfo
+
+// @name Unknown::countKeyRunAfterMatch
+// @class Unknown
+// @summary Selects items[index], finds the first entry in that item's sub-vector equal to value, and returns how many consecutive entries after it have sub->+0x38 == value.
+// @field Unknown +0x24 uint32_t itemsBegin
+// @field Unknown +0x28 uint32_t itemsEnd
+// @field Item +0x0C uint32_t subsBegin
+// @field Item +0x10 uint32_t subsEnd
+// @field Item +0x24 int32_t subCount
+// @field Sub +0x38 uint32_t key
+
+namespace {
+
+using InvalidParamFn = void(__cdecl*)();
+
+uint8_t* guest(uint32_t addr) {
+    return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(addr));
+}
+
+// Reads element `index` of the 32-bit guest vector whose begin/end pointers live at
+// base+beginOff / base+endOff. Mirrors the `cmp index, (end-begin)>>2; jb` guard.
+// A failed guard calls _invalid_parameter_noinfo, which does not return.
+uint32_t vec_at(const void* base, ptrdiff_t beginOff, ptrdiff_t endOff, uint32_t index) {
+    uint32_t begin = lift_field<uint32_t>(base, beginOff);
+    uint32_t end = lift_field<uint32_t>(base, endOff);
+    int32_t size = static_cast<int32_t>(end - begin) >> 2;
+    if (begin == 0 || index >= static_cast<uint32_t>(size)) {
+        (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+        std::abort();
+    }
+    return lift_field<uint32_t>(guest(begin), static_cast<ptrdiff_t>(index) * 4);
+}
+
+} // namespace
+
+int __thiscall fn_004EF7E0(void* self, uint32_t index, uint32_t value) {
+    // mov esi, [items + index*4]
+    uint8_t* item = guest(vec_at(self, 0x24, 0x28, index));
+    int32_t count = lift_field<int32_t>(item, 0x24);
+
+    // Phase 1: find first sub-entry equal to value (raw pointer compare).
+    // pos ends as (index of match + 1), or count + 1 if absent, or 1 if count <= 0.
+    int32_t pos = 0;
+    if (count > 0) {
+        for (pos = 0; pos < count; ++pos) {
+            if (vec_at(item, 0x0C, 0x10, static_cast<uint32_t>(pos)) == value) {
+                break;
+            }
+        }
+    }
+    pos += 1;
+
+    // Phase 2: count consecutive following entries whose key (+0x38) equals value.
+    uint32_t matches = 0;
+    for (; pos < count; ++pos) {
+        uint32_t sub = vec_at(item, 0x0C, 0x10, static_cast<uint32_t>(pos));
+        if (lift_field<uint32_t>(guest(sub), 0x38) != value) {
+            break;
+        }
+        ++matches;
+    }
+    return static_cast<int>(matches);
+}
+} // namespace lift_004EF7E0
