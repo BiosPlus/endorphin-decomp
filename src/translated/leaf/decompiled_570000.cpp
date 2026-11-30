@@ -6074,3 +6074,98 @@ void* sub_0057DB70(void* first, void* last, void* d_last)
     return dst;
 }
 } // namespace lift_0057DB70
+
+// [0x0057DB10] sub_0057DB10 (83 bytes)
+namespace lift_0057DB10 {
+extern void* (__thiscall* mem_00924FDC)(void* self, const void* src);
+extern void* (__thiscall* ext_00406940)(void* self, const void* other);
+
+// @name CopyVec3StringVecRange
+// @summary Copy-assigns a range of 0x38-byte elements (3 floats, std::string, StringVector) [first, last) into dest and returns dest past the last element.
+// @field Elem +0x00 float field_0x00
+// @field Elem +0x04 float field_0x04
+// @field Elem +0x08 float field_0x08
+// @field Elem +0x0C std::string field_0x0c
+// @field Elem +0x28 StringVector field_0x28
+uint8_t* fn_0057DB10(const uint8_t* first, const uint8_t* last, uint8_t* dest) {
+    if (first == last) {
+        return dest;
+    }
+    do {
+        lift_field<float>(dest, 0x00) = lift_field<float>(first, 0x00);
+        lift_field<float>(dest, 0x04) = lift_field<float>(first, 0x04);
+        lift_field<float>(dest, 0x08) = lift_field<float>(first, 0x08);
+        mem_00924FDC(dest + 0x0C, first + 0x0C);
+        ext_00406940(dest + 0x28, first + 0x28);
+        first += 0x38;
+        dest += 0x38;
+    } while (first != last);
+    return dest;
+}
+} // namespace lift_0057DB10
+
+// [0x0057DAC0]
+namespace lift_0057DAC0 {
+extern void* (__thiscall* ext_00406940)(void* self, const void* other);
+
+// @name CopyVec3StringVectorRange
+// @summary Copy-assigns a range of 0x1c-byte (3 floats + StringVector) elements [first, last) into dest, returning dest past the last copied element.
+// @field Vec3StringVector +0x00 float field_0x00
+// @field Vec3StringVector +0x04 float field_0x04
+// @field Vec3StringVector +0x08 float field_0x08
+// @field Vec3StringVector +0x0c StringVector field_0x0c
+uint8_t* fn_0057DAC0(const uint8_t* first, const uint8_t* last, uint8_t* dest) {
+    if (first == last) {
+        return dest;
+    }
+    do {
+        *reinterpret_cast<float*>(dest) = *reinterpret_cast<const float*>(first);
+        *reinterpret_cast<float*>(dest + 0x04) = *reinterpret_cast<const float*>(first + 0x04);
+        *reinterpret_cast<float*>(dest + 0x08) = *reinterpret_cast<const float*>(first + 0x08);
+        ext_00406940(dest + 0x0c, first + 0x0c);
+        first += 0x1c;
+        dest += 0x1c;
+    } while (first != last);
+    return dest;
+}
+} // namespace lift_0057DAC0
+
+// [0x0057DC00]
+namespace lift_0057DC00 {
+extern uint32_t mem_00924FDC;
+extern void* __thiscall ext_00406940(void* self, const void* other);
+
+// @name CopyBackwardStringVectorRecordRange
+// @summary Copy-backward over 0x38-byte records containing three floats, a std::string, and a StringVector; returns d_last when first == last, otherwise the new destination begin.
+// @field Record +0x00 float field_0x00
+// @field Record +0x04 float field_0x04
+// @field Record +0x08 float field_0x08
+// @field Record +0x0C std::string field_0x0C
+// @field Record +0x28 StringVector field_0x28
+void* sub_0057DC00(void* first, void* last, void* d_last)
+{
+    typedef void* (__thiscall *StrAssign_t)(void* self, const void* src);
+    StrAssign_t assign = *(StrAssign_t*)&mem_00924FDC;
+
+    constexpr uintptr_t kRecordSize = 0x38;
+
+    if (first == last)
+        return d_last;
+
+    uint8_t* src = (uint8_t*)last;
+    uint8_t* dst = (uint8_t*)d_last;
+
+    do {
+        src -= kRecordSize;
+        dst -= kRecordSize;
+
+        *(float*)(dst + 0x00) = *(const float*)(src + 0x00);
+        *(float*)(dst + 0x04) = *(const float*)(src + 0x04);
+        *(float*)(dst + 0x08) = *(const float*)(src + 0x08);
+        assign(dst + 0x0C, src + 0x0C);
+        ext_00406940(dst + 0x28, src + 0x28);
+    } while (src != (uint8_t*)first);
+
+    return dst;
+}
+} // namespace lift_0057DC00
