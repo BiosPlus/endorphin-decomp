@@ -5357,3 +5357,96 @@ extern void __fastcall fn_005702F0(void* self) {
     ext_00558920(esi);
 }
 } // namespace lift_005702F0
+
+// [0x005797D0]
+namespace lift_005797D0 {
+// @name Unknown::~Unknown_005797D0
+// @class Unknown
+// @summary Destructor that resets vtable pointers, clears and frees a red-black tree, destroys an embedded string, and calls base destructor.
+// @field Unknown +0x00 uint32_t vftable_0x00
+// @field Unknown +0x04 uint32_t vftable_0x04
+// @field Unknown +0x46c uint8_t nameString
+// @field Unknown +0x48c uint32_t vftable_0x48c
+// @field Unknown +0x490 uint8_t tree
+// @field Unknown +0x494 void* treeHead
+// @field Unknown +0x498 uint32_t treeSize
+
+
+struct TreeIter {
+    void* cont;
+    void* node;
+};
+
+extern void (__thiscall *mem_00924FF4)(void* self);
+TreeIter* __thiscall ext_005AEC70(void* self, TreeIter* ret, void* firstCont, void* firstNode, void* lastCont, void* lastNode);
+void __cdecl ext_006A5C5C(void* ptr);
+void __fastcall ext_00558920(void* self);
+
+extern void __fastcall fn_005797D0(void* self) {
+    lift_field<uint32_t>(self, 0x0) = 0x957dac;
+    lift_field<uint32_t>(self, 0x4) = 0x957da0;
+
+    void* tree = static_cast<uint8_t*>(self) + 0x490;
+    lift_field<uint32_t>(self, 0x48c) = 0x9577c0;
+
+    void* head = lift_field<void*>(tree, 0x4);
+    void* firstNode = *static_cast<void**>(head);
+    TreeIter ret{};
+    ext_005AEC70(tree, &ret, tree, firstNode, tree, head);
+
+    ext_006A5C5C(lift_field<void*>(tree, 0x4));
+    lift_field<void*>(tree, 0x4) = nullptr;
+    lift_field<uint32_t>(tree, 0x8) = 0;
+
+    mem_00924FF4(static_cast<uint8_t*>(self) + 0x46c);
+
+    ext_00558920(self);
+}
+} // namespace lift_005797D0
+
+// [0x00570230] sub_00570230 (181 bytes)
+namespace lift_00570230 {
+extern void* ext_004F15A0(void* self, void* out, void* firstContainer, void* firstNode, void* lastContainer, void* lastNode);
+extern void ext_006A5C5C(void* ptr);
+extern void ext_00558920(void* self);
+
+// @name Unknown::~Unknown_00570230
+// @class Unknown
+// @summary Destructor that resets vtables, erases and frees the tree at +0x480, frees the buffer at +0x470, and calls base cleanup ext_00558920.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x470 void* field_0x470
+// @field Unknown +0x474 uint32_t field_0x474
+// @field Unknown +0x478 uint32_t field_0x478
+// @field Unknown +0x47C uint32_t field_0x47C
+// @field Unknown +0x484 void* field_0x484
+// @field Unknown +0x488 uint32_t field_0x488
+void fn_00570230(void* self) {
+    // SEH frame push/pop (fs:[0] unwind state) is not modeled; exception path omitted.
+    lift_field<uint32_t>(self, 0x00) = 0x009579CCu;
+    lift_field<uint32_t>(self, 0x04) = 0x009579C0u;
+
+    uint8_t* tree = static_cast<uint8_t*>(self) + 0x480;
+    lift_field<uint32_t>(self, 0x47C) = 0x009577C8u;
+
+    {
+        uint32_t ret[4] = {};
+        void* head = lift_field<void*>(tree, 0x04);
+        void* first = *static_cast<void**>(head);
+        ext_004F15A0(tree, ret, tree, first, tree, head);
+        ext_006A5C5C(lift_field<void*>(tree, 0x04));
+        lift_field<void*>(tree, 0x04) = nullptr;
+        lift_field<uint32_t>(tree, 0x08) = 0;
+    }
+
+    void* buf = lift_field<void*>(self, 0x470);
+    if (buf != nullptr) {
+        ext_006A5C5C(buf);
+    }
+    lift_field<void*>(self, 0x470) = nullptr;
+    lift_field<uint32_t>(self, 0x474) = 0;
+    lift_field<uint32_t>(self, 0x478) = 0;
+
+    ext_00558920(self);
+}
+} // namespace lift_00570230
