@@ -6504,3 +6504,45 @@ uint8_t fn_0040AE20(void* self, const void* arg1) {
     return result;
 }
 } // namespace lift_0040AE20
+
+// [0x004035D0]
+namespace lift_004035D0 {
+extern void* ext_004030F0(void* self);
+extern void* ext_00403560(void* self, const void* src);
+extern void ext_006A6DD2(void* pExceptionObject, const void* pThrowInfo);
+extern void* mem_00924FE4;
+
+// @name throw_hr_exception
+// @summary Checks an HRESULT error code and throws a StringExceptionWithMember for specific COM/D3D/DirectShow error codes.
+void __thiscall fn_004035D0(void* self, int32_t hr) {
+    const char* msg = nullptr;
+    if (hr > static_cast<int32_t>(0x80044067)) {
+        if (hr == static_cast<int32_t>(0x8004406d)) {
+            msg = reinterpret_cast<const char*>(0x00929544);
+        } else if (hr == static_cast<int32_t>(0x8004406f)) {
+            msg = reinterpret_cast<const char*>(0x00929570);
+        } else {
+            return;
+        }
+    } else if (hr == static_cast<int32_t>(0x80044067)) {
+        msg = reinterpret_cast<const char*>(0x0092959c);
+    } else if (hr == static_cast<int32_t>(0x80040154)) {
+        msg = reinterpret_cast<const char*>(0x009295d4);
+    } else if (hr == static_cast<int32_t>(0x80044066)) {
+        msg = reinterpret_cast<const char*>(0x00929614);
+    } else {
+        return;
+    }
+
+    ext_004030F0(self);
+
+    using string_ctor_t = void(__thiscall*)(void* str, const char* s);
+    uint8_t str_buf[28]{};
+    reinterpret_cast<string_ctor_t>(mem_00924FE4)(str_buf, msg);
+
+    uint8_t exc_buf[40]{};
+    ext_00403560(exc_buf, str_buf);
+    *reinterpret_cast<uint32_t*>(exc_buf) = 0x00928f28;
+    ext_006A6DD2(exc_buf, reinterpret_cast<const void*>(0x009ce04c));
+}
+} // namespace lift_004035D0
