@@ -3043,6 +3043,7 @@ struct Unknown_Fields {
     // +0xF4  DWORD                    field_0xf4  (evidence: 0x0044A820) // CONFLICT: multiple definitions at +0xF4
     // +0xF4  DynamicArray             field_0xf4  (evidence: 0x006C5940) // CONFLICT: multiple definitions at +0xF4
     // +0xF4  float                    field_0xf4  (evidence: 0x004E7A20, 0x004E7F30, 0x007D8EB0) // CONFLICT: multiple definitions at +0xF4
+    // +0xF4  int32_t                  field_0xf4  (evidence: 0x005973F0) // CONFLICT: multiple definitions at +0xF4
     // +0xF4  std::string              field_0xf4  (evidence: 0x00402B60, 0x006B8600) // CONFLICT: multiple definitions at +0xF4
     // +0xF4  uint32_t                 field_0xf4  (evidence: 0x00457460, 0x006F9B30, 0x006F9BE0, 0x006F9CD0) // CONFLICT: multiple definitions at +0xF4
     // +0xF4  uint8_t                  field_0xf4  (evidence: 0x00430260, 0x00430430, 0x00441C10) // CONFLICT: multiple definitions at +0xF4
@@ -4000,8 +4001,10 @@ struct Unknown_Fields {
     // +0x298 std::string              field_0x298  (evidence: 0x0040B5B0, 0x0040B8A0) // CONFLICT: multiple definitions at +0x298
     // +0x298 uint32_t                 field_0x298  (evidence: 0x006C0610) // CONFLICT: multiple definitions at +0x298
     // +0x298 uint8_t                  field_0x298  (evidence: 0x0040C1D0) // CONFLICT: multiple definitions at +0x298
+    // +0x29C uint32_t field_0x29c (vector begin)  (evidence: 0x005973F0) // CONFLICT: multiple definitions at +0x29C
     // +0x29C float                    field_0x29C  (evidence: 0x005E02F0) // CONFLICT: multiple definitions at +0x29C
     // +0x29C uint32_t                 field_0x29c  (evidence: 0x006C0610) // CONFLICT: multiple definitions at +0x29C
+    // +0x2A0 uint32_t field_0x2a0 (vector end)  (evidence: 0x005973F0) // CONFLICT: multiple definitions at +0x2A0
     // +0x2A0 float                    field_0x2A0  (evidence: 0x005E02F0) // CONFLICT: multiple definitions at +0x2A0
     // +0x2A0 uint32_t                 field_0x2A0  (evidence: 0x0070AC80, 0x0070AD00) // CONFLICT: multiple definitions at +0x2A0
     // +0x2A4 float                    field_0x2A4  (evidence: 0x005E02F0) // CONFLICT: multiple definitions at +0x2A4

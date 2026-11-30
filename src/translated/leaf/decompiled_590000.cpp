@@ -5986,3 +5986,54 @@ void* fn_00593520(void* self) {
     return self;
 }
 } // namespace lift_00593520
+
+// [0x005973F0]
+namespace lift_005973F0 {
+extern uintptr_t mem_00925134;
+extern uint8_t __stdcall ext_00661B10(void* self);
+extern void __thiscall ext_0049E700(void* self, uint32_t arg);
+
+// @name Unknown::forwardVectorElementsIfReady_005973F0
+// @class Unknown
+// @summary When field +0xF4 >= 6 and ext_00661B10 on +0x1C8 reports false, forwards a derived argument to each element of the vector at +0x298 via ext_0049E700.
+// @field Unknown +0xF4 int32_t field_0xf4
+// @field Unknown +0x29C uint32_t field_0x29c (vector begin)
+// @field Unknown +0x2A0 uint32_t field_0x2a0 (vector end)
+void __thiscall fn_005973F0(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    if (*reinterpret_cast<int32_t*>(base + 0xF4) < 6) {
+        return;
+    }
+    if (ext_00661B10(base + 0x1C8)) {
+        return;
+    }
+
+    uint8_t* vec = base + 0x298;
+    uint32_t arg = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x1C8));
+    auto invalid_param = reinterpret_cast<void(__cdecl*)()>(mem_00925134);
+
+    uint32_t it = *reinterpret_cast<uint32_t*>(vec + 0x4);
+    if (it > *reinterpret_cast<uint32_t*>(vec + 0x8)) {
+        invalid_param();
+    }
+
+    for (;;) {
+        uint32_t end = *reinterpret_cast<uint32_t*>(vec + 0x8);
+        if (*reinterpret_cast<uint32_t*>(vec + 0x4) > end) {
+            invalid_param();
+        }
+        if (it == end) {
+            break;
+        }
+        if (it >= *reinterpret_cast<uint32_t*>(vec + 0x8)) {
+            invalid_param();
+        }
+        uint32_t elem = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(it));
+        ext_0049E700(reinterpret_cast<void*>(static_cast<uintptr_t>(elem)), arg);
+        if (it >= *reinterpret_cast<uint32_t*>(vec + 0x8)) {
+            invalid_param();
+        }
+        it += 4;
+    }
+}
+} // namespace lift_005973F0
