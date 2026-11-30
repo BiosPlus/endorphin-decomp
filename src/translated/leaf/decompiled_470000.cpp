@@ -5846,3 +5846,88 @@ void fn_00472350(void* self) {
     }
 }
 } // namespace lift_00472350
+
+// [0x00474F00] sub_00474F00 (207 bytes)
+namespace lift_00474F00 {
+// Known callee 0x00472780: TreeMap::lowerBound (Walks the red-black tree and returns the first node whose key is not less than the probe key, or the header node if none.)
+extern void* ext_00472780(void* self, const void* key);
+// Known callee 0x0046FB20: Unknown::ctor_0046FB20 (Two-string constructor: copy-constructs the std::string argument a into self+0x00 and the std::string argument b into self+0x1C, then returns self.)
+extern void* ext_0046FB20(void* self, const void* a, const void* b);
+// Known callee 0x00474A00: StringMapTree::insertWithHint_00474A00 (Hint-based insert of value into the red-black tree; returns {tree, node} via out.)
+extern void* ext_00474A00(void* self, void* out, void* tree, void* hint, void* value);
+// Known callee 0x0046FAD0: sub_0046FAD0 (Destroys two std::string members at +0x1c and +0x00)
+extern void ext_0046FAD0(void* self);
+// Metadata-only callees (listed for this function but never called in its asm).
+extern void* ext_00472730(void* self, const void* key);
+extern void ext_004757F0(void* self);
+extern void* ext_00475900(void* self, void* src);
+extern void* ext_00476150(void* self, void* out_iter, void* hint_tree, void* hint_node, void* val);
+extern void ext_00672D10(void* self);
+
+// MSVCR80 / MSVCP80 import slots (IAT). Read the slot value and call through it.
+extern void* mem_00925134;  // _invalid_parameter_noinfo
+extern void* mem_00924EF4;  // std::operator<(const string&, const string&)
+extern void* mem_00924FE8;  // std::basic_string<char>::basic_string()
+extern void* mem_00924FF4;  // std::basic_string<char>::~basic_string()
+
+namespace {
+using NoArgFn = void (*)();
+using StringLessFn = bool (*)(const void* lhs, const void* rhs);
+using StringCtorFn = void (*)(void* self);
+using StringDtorFn = void (*)(void* self);
+}  // namespace
+
+// @name StringMapTree::subscript
+// @class StringMapTree
+// @summary Finds the key in the string-keyed tree, inserting it with an empty string value if absent, and returns a pointer to the mapped value.
+// @field StringMapTree +0x04 void* head
+void* fn_00474F00(void* self, const void* key) {
+    // Metadata-only references: not called by this function's asm; no runtime effect.
+    (void)&ext_00472730;
+    (void)&ext_004757F0;
+    (void)&ext_00475900;
+    (void)&ext_00476150;
+    (void)&ext_00672D10;
+
+    void* node = ext_00472780(self, key);  // lower bound of key
+
+    if (self == nullptr) {
+        (*reinterpret_cast<NoArgFn*>(&mem_00925134))();
+    }
+
+    void* head = lift_field<void*>(self, 0x04);
+    void* tree = self;
+    void* result = node;
+
+    // Insert when the lower bound is the head sentinel, or when key < node->key.
+    bool insert = (node == head) ||
+                  (*reinterpret_cast<StringLessFn*>(&mem_00924EF4))(
+                      key, reinterpret_cast<uint8_t*>(node) + 0x0C);
+
+    if (insert) {
+        alignas(8) unsigned char temp[0x1C];   // default-constructed std::string value
+        alignas(8) unsigned char pair[0x38];   // {key string @+0x00, value string @+0x1C}
+
+        (*reinterpret_cast<StringCtorFn*>(&mem_00924FE8))(temp);
+        void* pairObj = ext_0046FB20(pair, key, temp);
+
+        void* outBuf[2] = {nullptr, nullptr};
+        void** ret = static_cast<void**>(
+            ext_00474A00(self, outBuf, self, node, pairObj));
+        tree = ret[0];
+        result = ret[1];
+
+        ext_0046FAD0(pair);
+        (*reinterpret_cast<StringDtorFn*>(&mem_00924FF4))(temp);
+    }
+
+    if (tree == nullptr) {
+        (*reinterpret_cast<NoArgFn*>(&mem_00925134))();
+    }
+    if (result == lift_field<void*>(tree, 0x04)) {
+        (*reinterpret_cast<NoArgFn*>(&mem_00925134))();
+    }
+
+    return reinterpret_cast<uint8_t*>(result) + 0x28;
+}
+} // namespace lift_00474F00
