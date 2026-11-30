@@ -2486,3 +2486,61 @@ void __cdecl sub_007AF0C0(unsigned char* buf, unsigned int count)
     }
 }
 } // namespace lift_007AF0C0
+
+// [0x007AA710] sub_007AA710 (222 bytes)
+namespace lift_007AA710 {
+// Known callee 0x0079B9C0: ctor_0079B9C0 (Constructor: calls base ctor, installs vtable 0x997530, then runs init routine)
+extern void* __fastcall ext_0079B9C0(void* self);
+// Callee 0x006A6C99 (77B, unnamed): initializes an array of 0x12 elements of 0x4c bytes using ctor/dtor pointers.
+extern void __stdcall ext_006A6C99(void* base, uint32_t elemSize, uint32_t count, void* ctorFn, void* dtorFn);
+// Known callee 0x006B9D10: Unknown::InitAndReturnSelf (Calls sub_006B9910 on the object (zero-inits fields, sets vtable) and returns the same object pointer.)
+extern void* __fastcall ext_006B9D10(void* self);
+// Known callee 0x006B9EC0: Unknown::assignCString_006B9EC0 (Assigns a C string: a null pointer resets via sub_006B9920, otherwise forwards strlen(s) and s to allocAndCopy; always returns this.)
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+
+// @name Unknown::Unknown_007AA710
+// @class Unknown
+// @summary Constructor body: base ctor, init 0x12-entry array of 0x4c-byte sub-objects, set vtable 0x9981BC and default fields; returns this.
+// @field Unknown +0x000 uint32_t vtable
+// @field Unknown +0x0F0 uint32_t field_0xF0 (array, 0x12 dwords, stride 4)
+// @field Unknown +0x138 uint8_t field_0x138 (array, 0x12 bytes, stride 1)
+// @field Unknown +0x14C uint32_t field_0x14C (array, 0x12 dwords, stride 4)
+// @field Unknown +0x194 uint32_t field_0x194 (array, 0x12 dwords, stride 4; set to 0/1)
+// @field Unknown +0x1DC uint8_t field_0x1DC (array of 0x12 elements, stride 0x4c; each element assigned a C string)
+// @field Unknown +0x734 uint32_t field_0x734 (array, 0x12 dwords, stride 4; zeroed)
+// @field Unknown +0x77C uint32_t field_0x77C
+// @field Unknown +0x780 uint8_t field_0x780
+// @field Unknown +0x781 uint8_t field_0x781
+// @field Unknown +0x784 uint32_t field_0x784
+// @field Unknown +0x788 uint8_t field_0x788 (sub-object initialized via InitAndReturnSelf)
+void* __fastcall fn_007AA710(void* self) {
+    ext_0079B9C0(self);
+
+    ext_006A6C99(static_cast<uint8_t*>(self) + 0x1DC, 0x4C, 0x12,
+                 reinterpret_cast<void*>(static_cast<uintptr_t>(0x006B9D10)),
+                 reinterpret_cast<void*>(static_cast<uintptr_t>(0x006B9D70)));
+
+    ext_006B9D10(static_cast<uint8_t*>(self) + 0x788);
+
+    lift_field<uint32_t>(self, 0x00) = 0x009981BC;
+
+    for (int i = 0; i < 0x12; ++i) {
+        lift_field<uint32_t>(self, 0xF0 + 4 * i) = 0;
+        lift_field<uint8_t>(self, 0x138 + i) = 0;
+        lift_field<uint32_t>(self, 0x14C + 4 * i) = 2;
+        lift_field<uint32_t>(self, 0x194 + 4 * i) = (i > 0) ? 1u : 0u;
+
+        ext_006B9EC0(static_cast<uint8_t*>(self) + 0x1DC + 0x4C * i,
+                     reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00B5D2C0)));
+
+        lift_field<uint32_t>(self, 0x734 + 4 * i) = 0;
+    }
+
+    lift_field<uint32_t>(self, 0x77C) = 4;
+    lift_field<uint8_t>(self, 0x780) = 0;
+    lift_field<uint8_t>(self, 0x781) = 0;
+    lift_field<uint32_t>(self, 0x784) = 1;
+
+    return self;
+}
+} // namespace lift_007AA710
