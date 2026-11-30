@@ -4878,3 +4878,104 @@ void* __thiscall fn_00458C00(void* self, uint32_t arg1) {
     return self;
 }
 } // namespace lift_00458C00
+
+// [0x00454E80]
+namespace lift_00454E80 {
+extern void ext_006A61C6(void* pDC, const RECT* lpRect, COLORREF clrTopLeft, COLORREF clrBottomRight);
+extern int ext_006A6010(void* pDC, int nBkMode);
+extern BOOL ext_006A617E(void* pFont, int nPointSize, const char* lpszFaceName, void* pDC);
+extern void ext_006A5FF2(void* pGdiObject);
+
+extern uint32_t mem_00925680; // USER32!GetSysColor
+extern uint32_t mem_009240CC; // GDI32!GetTextColor
+extern uint32_t mem_0092A5D4; // CFont::`vftable'
+extern uint32_t mem_009240FC; // GDI32!GetDeviceCaps
+extern uint32_t mem_00924218; // KERNEL32!MulDiv
+extern uint32_t mem_009366D8; // "Marlett"
+extern uint32_t mem_009366D4; // "r"
+extern uint32_t mem_009242F0; // MFC80!ord_304 (CString::CString(LPCTSTR))
+extern uint32_t mem_0092431C; // MFC80!ord_2902 (CString::GetLength)
+extern uint32_t mem_00924300; // MFC80!ord_876 (CString::operator LPCTSTR)
+extern uint32_t mem_009242F4; // MFC80!ord_578 (CString::~CString)
+extern uint32_t mem_0092A23C; // CGdiObject::`vftable'
+
+// @name DrawMarlettGlyphBox
+// @summary Draws a 11x11 3D border box and renders a Marlett "r" glyph inside it.
+// @field MarlettBox +0x00 int field_0x00
+// @field MarlettBox +0x04 int field_0x04
+// @field MarlettBox +0x08 int field_0x08
+// @field MarlettBox +0x0C int field_0x0c
+// @field MarlettBox +0x10 COLORREF field_0x10
+void fn_00454E80(void* self, void* pDC) {
+    auto* base = static_cast<uint8_t*>(self);
+    auto* dc = static_cast<uint8_t*>(pDC);
+
+    using GetSysColorFn = COLORREF (*)(int);
+    using GetTextColorFn = COLORREF (*)(HDC);
+    using GetDeviceCapsFn = int (*)(HDC, int);
+    using MulDivFn = int (*)(int, int, int);
+    using CStringCtorFn = void* (*)(void*, const char*);
+    using CStringGetLengthFn = int (*)(void*);
+    using CStringCStrFn = const char* (*)(void*);
+    using CStringDtorFn = void (*)(void*);
+    using SetTextColorFn = COLORREF (*)(void*, COLORREF);
+    using SelectObjectFontFn = void* (*)(void*, void*);
+    using TextOutFn = BOOL (*)(void*, int, int, const char*, int);
+
+    int x = *reinterpret_cast<int*>(base + 0x08);
+    int y = *reinterpret_cast<int*>(base + 0x0C);
+    RECT rect = {x, y, x + 0xB, y + 0xB};
+
+    auto getSysColor = reinterpret_cast<GetSysColorFn>(static_cast<uintptr_t>(mem_00925680));
+    if (*reinterpret_cast<int*>(base + 0x00) != 0) {
+        COLORREF clrBottomRight = getSysColor(0x14);
+        COLORREF clrTopLeft = getSysColor(0x10);
+        ext_006A61C6(pDC, &rect, clrTopLeft, clrBottomRight);
+    } else if (*reinterpret_cast<int*>(base + 0x04) != 0) {
+        COLORREF clrBottomRight = getSysColor(0x10);
+        COLORREF clrTopLeft = getSysColor(0x14);
+        ext_006A61C6(pDC, &rect, clrTopLeft, clrBottomRight);
+    }
+
+    HDC hdc = *reinterpret_cast<HDC*>(dc + 0x08);
+    COLORREF oldTextColor = reinterpret_cast<GetTextColorFn>(static_cast<uintptr_t>(mem_009240CC))(hdc);
+
+    auto** vtable = *reinterpret_cast<void***>(pDC);
+    auto setTextColor = reinterpret_cast<SetTextColorFn>(vtable[0x38 / sizeof(void*)]);
+    setTextColor(pDC, *reinterpret_cast<COLORREF*>(base + 0x10));
+
+    int oldBkMode = ext_006A6010(pDC, 1);
+
+    uintptr_t fontObj[2] = {static_cast<uintptr_t>(mem_0092A5D4), 0};
+    int logPixelsY = reinterpret_cast<GetDeviceCapsFn>(static_cast<uintptr_t>(mem_009240FC))(
+        *reinterpret_cast<HDC*>(dc + 0x08), 0x58);
+    int pointSize = reinterpret_cast<MulDivFn>(static_cast<uintptr_t>(mem_00924218))(0x3C, logPixelsY, 0x60);
+    ext_006A617E(fontObj, pointSize, reinterpret_cast<const char*>(&mem_009366D8), nullptr);
+
+    auto selectFont = reinterpret_cast<SelectObjectFontFn>(vtable[0x30 / sizeof(void*)]);
+    void* oldFont = selectFont(pDC, fontObj);
+
+    alignas(8) uint8_t strGlyph[16] = {};
+    void* strPtr = reinterpret_cast<CStringCtorFn>(static_cast<uintptr_t>(mem_009242F0))(
+        strGlyph, reinterpret_cast<const char*>(&mem_009366D4));
+
+    int drawX = *reinterpret_cast<int*>(base + 0x08) + 2;
+    int drawY = *reinterpret_cast<int*>(base + 0x0C) + 2;
+    vtable = *reinterpret_cast<void***>(pDC);
+    int len = reinterpret_cast<CStringGetLengthFn>(static_cast<uintptr_t>(mem_0092431C))(strPtr);
+    const char* text = reinterpret_cast<CStringCStrFn>(static_cast<uintptr_t>(mem_00924300))(strPtr);
+    auto textOut = reinterpret_cast<TextOutFn>(vtable[0x64 / sizeof(void*)]);
+    textOut(pDC, drawX, drawY, text, len);
+
+    reinterpret_cast<CStringDtorFn>(static_cast<uintptr_t>(mem_009242F4))(strGlyph);
+
+    vtable = *reinterpret_cast<void***>(pDC);
+    reinterpret_cast<SelectObjectFontFn>(vtable[0x30 / sizeof(void*)])(pDC, oldFont);
+    ext_006A6010(pDC, oldBkMode);
+    vtable = *reinterpret_cast<void***>(pDC);
+    reinterpret_cast<SetTextColorFn>(vtable[0x38 / sizeof(void*)])(pDC, oldTextColor);
+
+    fontObj[0] = static_cast<uintptr_t>(mem_0092A23C);
+    ext_006A5FF2(fontObj);
+}
+} // namespace lift_00454E80
