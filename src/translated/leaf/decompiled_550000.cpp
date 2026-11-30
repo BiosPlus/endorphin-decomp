@@ -7758,3 +7758,50 @@ bool __stdcall fn_00558A30(const uint32_t* key, const RangeSrc* src, uint8_t fla
     return false;
 }
 } // namespace lift_00558A30
+
+// [0x00558E90]
+namespace lift_00558E90 {
+extern void* __thiscall ext_00553980(void* self);
+extern bool __thiscall ext_00558A30(void* self, const uint32_t* key, const void* src, uint8_t flag);
+extern void(__cdecl* mem_00925134)(void);
+
+// @name Unknown::insertRangeRecordRecursive_00558E90
+// @class Unknown
+// @summary Recursively walks a child-pointer vector at obj+0x1d4..0x1d8, inserting a range record for obj into the sorted set and recursing into each child.
+// @field Unknown +0x1d4 uint8_t* field_0x1d4
+// @field Unknown +0x1d8 uint8_t* field_0x1d8
+void __thiscall fn_00558E90(void* self, void* obj) {
+    if (obj == nullptr) {
+        return;
+    }
+    uint8_t* ob = reinterpret_cast<uint8_t*>(obj);
+
+    uint8_t local[0x1C];
+    ext_00553980(local);
+    ext_00558A30(self, reinterpret_cast<const uint32_t*>(&obj), local, 1);
+
+    uint8_t* it = *reinterpret_cast<uint8_t**>(ob + 0x1d4);
+    if (it > *reinterpret_cast<uint8_t**>(ob + 0x1d8)) {
+        mem_00925134();
+    }
+
+    for (;;) {
+        uint8_t* end = *reinterpret_cast<uint8_t**>(ob + 0x1d8);
+        if (*reinterpret_cast<uint8_t**>(ob + 0x1d4) > end) {
+            mem_00925134();
+        }
+        if (it == end) {
+            break;
+        }
+        if (it >= *reinterpret_cast<uint8_t**>(ob + 0x1d8)) {
+            mem_00925134();
+        }
+        void* elem = *reinterpret_cast<void**>(it);
+        fn_00558E90(self, elem);
+        if (it >= *reinterpret_cast<uint8_t**>(ob + 0x1d8)) {
+            mem_00925134();
+        }
+        it += 4;
+    }
+}
+} // namespace lift_00558E90
