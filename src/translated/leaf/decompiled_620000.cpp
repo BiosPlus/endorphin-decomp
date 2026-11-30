@@ -8357,3 +8357,53 @@ uint32_t __thiscall fn_006236D0(void* self, uint32_t key, uint32_t value) {
     return value;
 }
 } // namespace lift_006236D0
+
+// [0x006242F0]
+namespace lift_006242F0 {
+// Callee 0x00624240: __thiscall(this, int32_t* key) -> bool (callee pops 4 bytes).
+extern bool __thiscall ext_00624240(void* self, int32_t* key);
+// Callee 0x00404F00: cdecl formatter, (out_str, int value) -> returns out_str.
+extern void* __cdecl ext_00404F00(void* out_str, int32_t value);
+// Callee 0x005DF210: returns the address of the lazily-initialized static object (cdecl, no args).
+extern void* ext_005DF210();
+// Callee 0x004142E0: __thiscall(this, arg1, arg2), two stack args.
+extern void __thiscall ext_004142E0(void* self, void* a, void* b);
+// Callee 0x006A6DD2: MSVCR80!_CxxThrowException thunk (object, throw info).
+extern void ext_006A6DD2(void* exc_obj, const void* throw_info);
+
+// Throw-info descriptor for the exception raised below (asm: push 0x9d1278).
+#define LIFT_EXC_THROW_INFO_006242F0 reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278u))
+
+// @name Unknown::insertIntUniqueOrThrow_006242F0
+// @class Unknown
+// @summary Inserts the int32 key at *key_ptr if absent and returns true; otherwise returns false, or when flag is set builds a message from the key and throws.
+bool __thiscall fn_006242F0(void* self, const int32_t* key_ptr, const float* vec, uint8_t flag) {
+    // Local copy of the key used for the lookup/insert.
+    int32_t key = *key_ptr;
+
+    // Original asm copies the 16-byte float[4] argument into a stack temporary; the value is not otherwise used.
+    float vec_copy[4];
+    for (int i = 0; i < 4; ++i) {
+        vec_copy[i] = vec[i];
+    }
+    (void)vec_copy;
+
+    if (ext_00624240(self, &key)) {
+        return true;
+    }
+
+    if (flag == 0) {
+        return false;
+    }
+
+    // Error path: format the key into a string, build the exception object, then throw.
+    uint8_t str_buf[0x1C] = {};
+    uint8_t exc_obj[0x20] = {};
+
+    void* formatted = ext_00404F00(str_buf, key);
+    void* static_obj = ext_005DF210();
+    ext_004142E0(exc_obj, static_obj, formatted);
+    ext_006A6DD2(exc_obj, LIFT_EXC_THROW_INFO_006242F0);
+    return false;
+}
+} // namespace lift_006242F0
