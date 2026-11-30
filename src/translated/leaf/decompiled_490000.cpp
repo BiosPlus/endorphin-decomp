@@ -5922,3 +5922,98 @@ void* __thiscall sub_00491150(void* self, const void* other) {
     return self;
 }
 } // namespace lift_00491150
+
+// [0x00491290]
+namespace lift_00491290 {
+// Import slot for MSVCP80 std::basic_string<char>::operator= (IAT entry, bound at load time).
+// Thiscall: self in ecx, rhs pushed; returns a reference to self.
+extern void* (__thiscall* mem_00924FDC)(void* self, const void* rhs);
+
+// Copy-assign helpers for sub-objects (thiscall in the original; called directly here).
+void* ext_004AFF30(void* self, const void* src);
+void* ext_00505F00(void* self, const void* src);
+void* ext_00490C80(void* self, const void* src);
+
+static inline uint8_t* as_ptr(uint32_t v) {
+    return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(v));
+}
+
+// Reads the function pointer stored at byte offset `off` in the object's vtable.
+static inline void* vtable_slot(void* obj, uintptr_t off) {
+    uint32_t vt = *reinterpret_cast<uint32_t*>(obj);
+    uint32_t fn = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(vt) + off);
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(fn));
+}
+
+using ThisCallVoid1 = void(__thiscall*)(void* self, void* arg);
+using ThisCallPtr2 = void*(__thiscall*)(void* self, void* out, void* arg);
+
+// @name CopyAssignRange7C
+// @class Unknown
+// @summary Copy-assigns a range of 0x7c-byte elements src[first,last) into dst element-wise; sub-objects are copy-assigned via helpers, the handle at +0x70 is released/replaced (self-assign skipped), the value at +0x6c is refreshed via vtable slot +0x70, and two floats are copied. Returns dst advanced past the copied elements.
+// @field Unknown +0x00 uint8_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 Vector field_0x08
+// @field Unknown +0x18 std::string field_0x18
+// @field Unknown +0x34 uint32_t field_0x34
+// @field Unknown +0x38 uint8_t field_0x38
+// @field Unknown +0x3c RangeVector8 field_0x3c
+// @field Unknown +0x4c RangeVector8 field_0x4c
+// @field Unknown +0x5c Vector field_0x5c
+// @field Unknown +0x6c uint32_t field_0x6c
+// @field Unknown +0x70 uint32_t field_0x70
+// @field Unknown +0x74 float field_0x74
+// @field Unknown +0x78 float field_0x78
+uint8_t* fn_00491290(uint8_t* first, uint8_t* last, uint8_t* dst) {
+    if (first == last) {
+        return dst;
+    }
+
+    uint8_t* s = first;
+    uint8_t* d = dst;
+    do {
+        lift_field<uint8_t>(d, 0x00) = lift_field<uint8_t>(s, 0x00);
+        lift_field<uint32_t>(d, 0x04) = lift_field<uint32_t>(s, 0x04);
+
+        ext_004AFF30(d + 0x08, s + 0x08);
+        mem_00924FDC(d + 0x18, s + 0x18);
+
+        lift_field<uint32_t>(d, 0x34) = lift_field<uint32_t>(s, 0x34);
+        lift_field<uint8_t>(d, 0x38) = lift_field<uint8_t>(s, 0x38);
+
+        ext_00505F00(d + 0x3c, s + 0x3c);
+        ext_00490C80(d + 0x4c, s + 0x4c);
+        ext_004AFF30(d + 0x5c, s + 0x5c);
+
+        if (d != s) {
+            // Release the old handle at +0x70 via vtable slot +0x78.
+            uint32_t dst_handle = lift_field<uint32_t>(d, 0x70);
+            if (dst_handle != 0) {
+                void* obj = as_ptr(dst_handle);
+                reinterpret_cast<ThisCallVoid1>(vtable_slot(obj, 0x78))(obj, d + 0x6c);
+            }
+
+            uint32_t src_handle = lift_field<uint32_t>(s, 0x70);
+            lift_field<uint32_t>(d, 0x70) = src_handle;
+
+            // Fetch the value via vtable slot +0x70; the callee returns a pointer to it.
+            uint32_t value = 0;
+            if (src_handle != 0) {
+                void* obj = as_ptr(src_handle);
+                uint32_t out = 0;
+                void* ret = reinterpret_cast<ThisCallPtr2>(vtable_slot(obj, 0x70))(obj, &out, s + 0x6c);
+                value = *static_cast<uint32_t*>(ret);
+            }
+            lift_field<uint32_t>(d, 0x6c) = value;
+        }
+
+        lift_field<float>(d, 0x74) = lift_field<float>(s, 0x74);
+        lift_field<float>(d, 0x78) = lift_field<float>(s, 0x78);
+
+        s += 0x7c;
+        d += 0x7c;
+    } while (s != last);
+
+    return d;
+}
+} // namespace lift_00491290
