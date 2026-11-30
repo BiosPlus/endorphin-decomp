@@ -9736,3 +9736,42 @@ void __thiscall fn_00556EF0(void* self, void* /*iter_cont*/, uint8_t* where_ptr,
     }
 }
 } // namespace lift_00556EF0
+
+// [0x00553640]
+namespace lift_00553640 {
+// @name sub_00553640
+// @summary Builds a file path from a static indexed-3 entry and passes it to two virtual methods on field_0x414.
+// @field Unknown +0x414 void* field_0x414
+
+
+extern void* __cdecl ext_006690D0();
+extern std::string __thiscall ext_00669180(void* self, const std::string* key);
+
+extern uint32_t mem_00924ECC;
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_00924FF4;
+
+extern void __thiscall fn_00553640(void* self) {
+    (void)mem_00924ECC;
+    (void)mem_00924FE4;
+    (void)mem_00924FF0;
+    (void)mem_00924FF4;
+
+    uint8_t* esi = static_cast<uint8_t*>(self);
+
+    std::string key(reinterpret_cast<const char*>(0x00957098));
+    std::string entry = ext_00669180(ext_006690D0(), &key);
+    std::string full_path = entry + reinterpret_cast<const char*>(0x0095770C);
+
+    void* obj_414 = *reinterpret_cast<void**>(esi + 0x414);
+    void** vtable = *reinterpret_cast<void***>(obj_414);
+    using VFunc24 = void(__thiscall*)(void*, const char*, int);
+    reinterpret_cast<VFunc24>(vtable[0x24 / 4])(obj_414, full_path.c_str(), 1);
+
+    obj_414 = *reinterpret_cast<void**>(esi + 0x414);
+    vtable = *reinterpret_cast<void***>(obj_414);
+    using VFunc1C = void(__thiscall*)(void*, std::string*);
+    reinterpret_cast<VFunc1C>(vtable[0x1C / 4])(obj_414, &full_path);
+}
+} // namespace lift_00553640
