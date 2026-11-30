@@ -5064,3 +5064,71 @@ void __attribute__((thiscall)) sub_00709CB0(void* self, uint32_t* out, uint32_t,
     for (int i = 0; i < 8; ++i) out[i] = cache[i];
 }
 } // namespace lift_00709CB0
+
+// [0x00706E30] sub_00706E30 (188 bytes)
+namespace lift_00706E30 {
+// Known callee 0x00706DD0: AllocAndInitUnknown_00706DD0 (Allocates 0x4C bytes via MFC operator new and initializes the Unknown object if allocation succeeds.)
+extern void* __thiscall ext_00706DD0(void* self);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void __cdecl ext_006A5C5C(void* ptr);
+// Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk forwarding to sub_006B9970.)
+extern void __fastcall ext_006B9D70(void* self);
+// Known callee 0x006B9EC0: Unknown::assignCString_006B9EC0 (Assigns a C string: a null pointer resets via sub_006B9920, otherwise forwards strlen(s) and s to allocAndCopy; always returns this.)
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+// Known callee 0x006E7460: sub_006E7460 (Getter returning int32_t field at offset +0x0.)
+extern int32_t __fastcall ext_006E7460(void* self);
+extern int mem_00B5EB80;
+
+// Read virtual slot at byte offset `byteOff` of `obj`'s vtable (32-bit layout: 4-byte slots).
+static inline void* vslot(void* obj, uintptr_t byteOff) {
+    void* const* vt = *reinterpret_cast<void* const* const*>(obj);
+    return vt[byteOff / sizeof(uint32_t)];
+}
+
+// @name Unknown::resetChildString_00706E30
+// @class Unknown
+// @summary Ensures child object at +0x58 exists, refreshes it through vtable slots with a C string, and frees the child when its string getter reports empty.
+// @field Unknown +0x00 void* field_0x00
+// @field Unknown +0x58 void* field_0x58
+void __thiscall fn_00706E30(void* self, const char* s) {
+    void* child = lift_field<void*>(self, 0x58);
+    if (child == nullptr) {
+        child = ext_00706DD0(self);
+        lift_field<void*>(self, 0x58) = child;
+    }
+
+    using SlotA4 = void(__thiscall*)(void*, int, const void*, const char*, int);
+    using SlotA0 = void(__thiscall*)(void*, int);
+    using Slot3CStr = void(__thiscall*)(void*, int, int, void*, const char*, int32_t);
+    using Slot3C = void(__thiscall*)(void*, int, int, void*, int32_t);
+
+    const void* memArg = static_cast<const void*>(&mem_00B5EB80);
+
+    reinterpret_cast<SlotA4>(vslot(self, 0xa4))(self, 0xb, memArg, s, -1);
+
+    int32_t g1 = ext_006E7460(lift_field<void*>(self, 0x58));
+    reinterpret_cast<Slot3CStr>(vslot(self, 0x3c))(self, 0, 0x1d, self, s, g1);
+
+    ext_006B9EC0(lift_field<void*>(self, 0x58), s);
+
+    reinterpret_cast<SlotA0>(vslot(self, 0xa0))(self, 1);
+
+    reinterpret_cast<SlotA4>(vslot(self, 0xa4))(self, 0xf, memArg, s, -1);
+
+    int32_t g2 = ext_006E7460(lift_field<void*>(self, 0x58));
+    reinterpret_cast<Slot3C>(vslot(self, 0x3c))(self, 0, 0x1d, self, g2);
+
+    child = lift_field<void*>(self, 0x58);
+    if (child != nullptr) {
+        const char* str = reinterpret_cast<const char*>(
+            static_cast<uintptr_t>(static_cast<uint32_t>(ext_006E7460(child))));
+        if (*str == '\0') {
+            ext_006B9D70(child);
+            ext_006A5C5C(child);
+            lift_field<void*>(self, 0x58) = nullptr;
+            return;
+        }
+    }
+    lift_field<void*>(self, 0x58) = child;
+}
+} // namespace lift_00706E30
