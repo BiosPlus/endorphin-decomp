@@ -1,7 +1,9 @@
 // Lifted C++ translation unit: lifted/VMCSModes/SimulationMode.cpp
 #include "lift_compat.h"
+#include <cstddef>
+#include <cstdint>
 
-// [0x004F2DB0] VMCSModes::SimulationMode::vfunc_21 (39 bytes)
+#include <cstdint>
 namespace lift_004F2DB0 {
 // Known callee 0x00469530: Unknown::dispatchToChildAtIndex (Bounds-checks an index into the pointer vector at +0x54 and calls virtual slot 1 of that element with the given argument.)
 extern void __thiscall ext_00469530(void* self, uint32_t index, int arg);
@@ -32,3 +34,91 @@ uintptr_t fn_004F2DB0(void* self) {
     return reinterpret_cast<Fn>(slot)(child);
 }
 } // namespace lift_004F2DB0
+
+// [0x004F2C60]
+namespace lift_004F2C60 {
+// Known callee 0x00472350: Object::ReleaseAndStopTimer
+extern void ext_00472350(void* self);
+// Known callee 0x00468750: sub_00468750 (auto-lifted clone of ForwardIfFlagSet)
+extern uint8_t ext_00468750(void* self);
+// Known callee 0x00468790: Unknown::replaceChildIfChanged_00468790
+extern void ext_00468790(void* self, uint32_t arg0);
+// Known callee 0x00468660: sub_00468660 (returns object pointer, dereferenced as vtable owner)
+extern uint32_t ext_00468660(void* self);
+// Known callee 0x00468810: sub_00468810 (auto-lifted clone of replaceChildIfChanged_00468790)
+extern void ext_00468810(void* self, uint32_t arg0);
+// Known callee 0x00468770: ForwardIfFlagSet
+extern uint8_t ext_00468770(void* self);
+// Known callee 0x00468890: Unknown::replaceChildIfPairChanged_00468890
+extern void ext_00468890(void* self, uint32_t arg0);
+// Known callee 0x00468920: Unknown::initFromChildPairIfChanged_00468920
+extern void ext_00468920(void* self, uint32_t arg0);
+// Known callee 0x00469530: Unknown::dispatchToChildAtIndex
+extern void ext_00469530(void* self, uint32_t index, int arg);
+// Known callee 0x004667A0: Unknown::selectIndexAndDispatch
+extern void ext_004667A0(void* self, uint32_t index);
+// Known callee 0x0046F930: Unknown::RequestStop
+extern void ext_0046F930(void* self);
+extern int mem_00AD89B4;
+
+// Load the function pointer stored at byte offset `off` in the vtable of `obj`.
+static inline void* vslot(void* obj, ptrdiff_t off) {
+    void* vt = lift_field<void*>(obj, 0);
+    return lift_field<void*>(vt, off);
+}
+
+// Convert a 32-bit object pointer value returned by a callee into a void*.
+static inline void* as_obj(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+// Invoke vtable slot `off` of `obj` (no extra args) and return its 32-bit result.
+static inline uint32_t call_vslot_u32(void* obj, ptrdiff_t off) {
+    return reinterpret_cast<uint32_t (*)(void*)>(vslot(obj, off))(obj);
+}
+
+// @name VMCSModes::SimulationMode::vfunc_35
+// @class VMCSModes::SimulationMode
+// @summary Refreshes the nesting-counted timer/state of the child at self->+0x08->+0x14, runs the replace/forward chains on the sub-object at +0x08, dispatches child index 5 and selects entry 1 on the vector at self+0x04, then releases the child's stop state under the nesting counter.
+// @field VMCSModes::SimulationMode +0x04 void* field_0x04
+// @field VMCSModes::SimulationMode +0x08 void* delegate_0x8
+void fn_004F2C60(void* self) {
+    void* obj8 = lift_field<void*>(self, 0x08);      // self->+0x08
+    void* edi  = lift_field<void*>(obj8, 0x14);      // obj8->+0x14 (may be null)
+
+    if (edi) {
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(edi, 0x153) = 1;
+            ext_00472350(edi);
+        }
+        mem_00AD89B4 += 1;
+    }
+
+    ext_00472350(lift_field<void*>(obj8, 0x14));     // obj8->+0x14 (unconditional)
+
+    if (ext_00468750(obj8) == 0) {
+        ext_00468790(obj8, 0);
+        void* o = as_obj(ext_00468660(obj8));
+        uint32_t r = call_vslot_u32(o, 0xA0);
+        ext_00468810(obj8, r - 1);
+    }
+
+    if (ext_00468770(obj8) == 0) {
+        ext_00468890(obj8, 0);
+        void* o = as_obj(ext_00468660(obj8));
+        uint32_t r = call_vslot_u32(o, 0xA0);
+        ext_00468920(obj8, r - 1);
+    }
+
+    ext_00469530(obj8, 5, 0);
+    ext_004667A0(lift_field<void*>(self, 0x04), 1);
+
+    if (edi) {
+        mem_00AD89B4 -= 1;
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(edi, 0x153) = 0;
+            ext_0046F930(edi);
+        }
+    }
+}
+} // namespace lift_004F2C60
