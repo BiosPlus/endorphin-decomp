@@ -5277,9 +5277,11 @@ void __thiscall fn_00678C00(void* self, const char* name) {
 // [0x00678D40] sub_00678D40 (42 bytes)
 namespace lift_00678D40 {
 // Known callee 0x00678CB0: sub_00678CB0 (Auto-lifted identical-shape clone of 0x00476430 (Unknown::lookupStringKeyedValue).)
-extern void ext_00678CB0();
+// thiscall: ECX = self, stack = (out, key).
+extern uint32_t* ext_00678CB0(void* self, uint32_t* out, uint32_t key);
 // Known callee 0x00678C00: Unknown::InsertCStringIntoSortedVectorWithStaticInit_00678C00 (Guarded one-time init of a static object at mem_00B59E8C, then builds a std::string from the C string argument and inserts it into the sorted vector at *self (throwing on duplicate via ext_00475960 with a3=true).)
-extern void ext_00678C00();
+// thiscall: ECX = self, stack = (name).
+extern void ext_00678C00(void* self, const char* name);
 // Known callee 0x005B72F0: ASFData::Root::vfunc_1 (3-byte stub returning a bool in AL; ECX is not set up by the caller).
 extern uint8_t ext_005B72F0();
 // C string literal at 0x0098C454 passed to ext_00678C00.
@@ -5290,9 +5292,9 @@ extern const char mem_0098C454[];
 // @summary Runs the string-keyed lookup with key 0 into a local slot, then if ASFData::Root::vfunc_1 returns true, inserts the literal string at 0x0098C454 into the sorted vector via ext_00678C00 using that slot as self.
 void fn_00678D40(void* self) {
     uint32_t slot = 0;
-    ext_00678CB0();
+    ext_00678CB0(self, &slot, 0);
     if (ext_005B72F0()) {
-        ext_00678C00();
+        ext_00678C00(&slot, mem_0098C454);
     }
 }
 } // namespace lift_00678D40
