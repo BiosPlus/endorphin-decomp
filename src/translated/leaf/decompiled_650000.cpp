@@ -6712,3 +6712,92 @@ void fn_0065E8A0(void* self, void* iter) {
     }
 }
 } // namespace lift_0065E8A0
+
+// [0x0065E350]
+namespace lift_0065E350 {
+// @name sub_0065E350
+// @summary Appends an element to a vector at +0x40 and updates each list node's uint8 vector at +0x3c with the element's vtable[0] uint8 value.
+// @field Unknown +0x40 void* field_0x40
+// @field Unknown +0x44 void* field_0x44
+// @field Unknown +0x48 void* field_0x48
+// @field Unknown +0x60 void* field_0x60
+// @field Unknown +0x64 void* field_0x64
+// @field Unknown +0x74 void* field_0x74
+// @field Unknown +0x78 uint32_t field_0x78
+
+
+extern void ext_0041A920(void* self, uint32_t valuePtr);
+extern void ext_00536600(void* self, uint32_t n, uint8_t value);
+extern void (*mem_00925134)();
+
+uint32_t __thiscall fn_0065E350(void* self, uint32_t arg0) {
+    uint8_t* edi = (uint8_t*)self;
+    uint8_t* esi = edi + 0x40;
+
+    uint32_t begin = lift_field<uint32_t>(edi, 0x44);
+    uint32_t index = 0;
+    if (begin != 0) {
+        int32_t end = lift_field<int32_t>(esi, 0x08);
+        index = (uint32_t)((end - (int32_t)begin) >> 2);
+    }
+
+    ext_0041A920(esi, (uint32_t)(uintptr_t)&arg0);
+
+    uint32_t field74 = lift_field<uint32_t>(edi, 0x74);
+    uint32_t* sentinelPtr = (uint32_t*)(uintptr_t)lift_field<uint32_t>(edi, 0x64);
+    uint32_t head = *sentinelPtr;
+    uint8_t* ebp = edi + 0x60;
+
+    if (field74 == 0 || field74 != (uint32_t)(uintptr_t)ebp) {
+        mem_00925134();
+    }
+
+    if (lift_field<uint32_t>(edi, 0x78) == head) {
+        return index;
+    }
+
+    void* obj = (void*)(uintptr_t)arg0;
+    uint32_t* vtable = *(uint32_t**)obj;
+    typedef uint8_t (__thiscall *VFn0)(void*);
+    VFn0 fn0 = (VFn0)(uintptr_t)vtable[0];
+    uint8_t val = fn0(obj);
+
+    uint32_t vecBegin = lift_field<uint32_t>(esi, 0x04);
+    uint32_t newSize = 0;
+    if (vecBegin != 0) {
+        int32_t vecEnd = lift_field<int32_t>(esi, 0x08);
+        newSize = (uint32_t)((vecEnd - (int32_t)vecBegin) >> 2);
+    }
+
+    uint32_t* listSentinel = (uint32_t*)(uintptr_t)lift_field<uint32_t>(ebp, 0x04);
+    uint32_t node = *listSentinel;
+
+    while (true) {
+        uint32_t curSentinel = lift_field<uint32_t>(ebp, 0x04);
+        if (node == curSentinel) {
+            break;
+        }
+        if (node == lift_field<uint32_t>(ebp, 0x04)) {
+            mem_00925134();
+        }
+
+        uint8_t* nodeVec = (uint8_t*)(uintptr_t)(node + 0x3c);
+        ext_00536600(nodeVec, newSize, 0);
+
+        uint32_t nodeVecBegin = lift_field<uint32_t>(nodeVec, 0x04);
+        if (nodeVecBegin == 0 || index >= (uint32_t)(lift_field<int32_t>(nodeVec, 0x08) - (int32_t)nodeVecBegin)) {
+            mem_00925134();
+        }
+
+        uint8_t* dst = (uint8_t*)(uintptr_t)lift_field<uint32_t>(nodeVec, 0x04);
+        dst[index] = val;
+
+        if (node == lift_field<uint32_t>(ebp, 0x04)) {
+            mem_00925134();
+        }
+        node = *(uint32_t*)(uintptr_t)node;
+    }
+
+    return index;
+}
+} // namespace lift_0065E350
