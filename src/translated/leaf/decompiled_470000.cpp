@@ -6619,3 +6619,95 @@ void fn_0047CAD0(void* self) {
     ext_004D0050(obj + 0x238);
 }
 } // namespace lift_0047CAD0
+
+// [0x00472540]
+namespace lift_00472540 {
+// @name Unknown::resetStateAndNotify_00472540
+// @class Unknown
+// @summary Resets state fields, releases field_0x34 if non-null, invokes virtual slot 0x84 on field_0xcc, initializes embedded struct at +0x24, and notifies field_0x30 under its critical section lock.
+// @field Unknown +0x10 uint32_t field_0x10
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x18 uint32_t field_0x18
+// @field Unknown +0x1c uint32_t field_0x1c
+// @field Unknown +0x24 uint32_t field_0x24
+// @field Unknown +0x28 uint32_t field_0x28
+// @field Unknown +0x2c uint8_t field_0x2c
+// @field Unknown +0x30 void* field_0x30
+// @field Unknown +0x34 void* field_0x34
+// @field Unknown +0xcc void* field_0xcc
+// @field Unknown +0x108 uint32_t field_0x108
+// @field Unknown +0x150 uint8_t field_0x150
+// @field Unknown +0x151 uint8_t field_0x151
+// @field Unknown +0x158 uint32_t field_0x158
+// @field Unknown +0x15c uint32_t field_0x15c
+// @field Unknown +0x174 uint32_t field_0x174
+// @field Unknown +0x178 uint32_t field_0x178
+// @field Unknown +0x17c uint8_t field_0x17c
+// @field Unknown +0x288 uint32_t field_0x288
+// @field Unknown +0x290 uint8_t field_0x290
+// @field Unknown +0x291 uint8_t field_0x291
+// @field Unknown +0x292 uint8_t field_0x292
+// @field Unknown +0x293 uint8_t field_0x293
+// @field Unknown +0x295 uint8_t field_0x295
+
+
+void ext_004804A0(void* self);
+void ext_00480530(void* self);
+void ext_0065C640(void* self);
+void ext_0065C650(void* self);
+
+void __thiscall sub_00472540(void* self) {
+    void* field34 = lift_field<void*>(self, 0x34);
+
+    lift_field<uint32_t>(self, 0x108) = 0;
+    lift_field<uint32_t>(self, 0x174) = 0;
+    lift_field<uint32_t>(self, 0x178) = 0;
+    lift_field<uint32_t>(self, 0x15c) = 0;
+    lift_field<uint32_t>(self, 0x158) = 0;
+    lift_field<uint8_t>(self, 0x290) = 0;
+    lift_field<uint8_t>(self, 0x291) = 0;
+    lift_field<uint8_t>(self, 0x292) = 0;
+    lift_field<uint8_t>(self, 0x293) = 0;
+    lift_field<uint8_t>(self, 0x17c) = 0;
+    lift_field<uint8_t>(self, 0x295) = 1;
+    lift_field<uint32_t>(self, 0x288) = 0;
+    lift_field<uint8_t>(self, 0x150) = 0;
+    lift_field<uint8_t>(self, 0x151) = 0;
+
+    if (field34 != nullptr) {
+        ext_004804A0(field34);
+        ext_00480530(lift_field<void*>(self, 0x34));
+    }
+
+    void* fieldCC = lift_field<void*>(self, 0xcc);
+    using Vfn84 = void (__thiscall*)(void*);
+    void** vtableCC = *reinterpret_cast<void***>(fieldCC);
+    reinterpret_cast<Vfn84>(vtableCC[0x84 / sizeof(void*)])(fieldCC);
+
+    lift_field<uint32_t>(self, 0x10) = 0;
+    lift_field<uint32_t>(self, 0x14) = 0;
+    lift_field<uint32_t>(self, 0x18) = 0;
+    lift_field<uint32_t>(self, 0x1c) = 0;
+
+    void* edi = reinterpret_cast<uint8_t*>(self) + 0x24;
+    lift_field<uint32_t>(edi, 0x0) = 0xc;
+    lift_field<uint32_t>(edi, 0x4) = 0;
+    lift_field<uint8_t>(edi, 0x8) = 1;
+
+    void* field30 = lift_field<void*>(self, 0x30);
+    if (field30 != nullptr) {
+        using Vfn1D8 = void* (__thiscall*)(void*);
+        void** vtable30 = *reinterpret_cast<void***>(field30);
+        void* lock = reinterpret_cast<Vfn1D8>(vtable30[0x1d8 / sizeof(void*)])(field30);
+
+        ext_0065C640(lock);
+        void* field30Inner = lift_field<void*>(self, 0x30);
+        using Vfn10 = void (__thiscall*)(void*, void*);
+        void** vtable30Inner = *reinterpret_cast<void***>(field30Inner);
+        reinterpret_cast<Vfn10>(vtable30Inner[0x10 / sizeof(void*)])(field30Inner, edi);
+        ext_0065C650(lock);
+    }
+
+    lift_field<uint32_t>(self, 0x288) = 0;
+}
+} // namespace lift_00472540
