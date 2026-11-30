@@ -95,3 +95,41 @@ void fn_00461040(void* self, uint32_t id) {
     reinterpret_cast<UpdateWindowFn>(mem_0092568C)(hwnd);
 }
 } // namespace lift_00461040
+
+// [0x00460D40]
+namespace lift_00460D40 {
+// @name UndoHistoryDialog::vfunc_84
+// @class UndoHistoryDialog
+// @summary Refreshes the history edit text from a global int (or clears it if -1) and sends EM message 0xF1 to the child control.
+// @field UndoHistoryDialog +0x128 uint8_t field_0x128
+// @field UndoHistoryDialog +0x19c HWND field_0x19c
+
+extern void ext_006A5FC8(void);
+extern int32_t ext_00665870(void);
+extern void ext_006A5F50(const char* text);
+extern void* ext_00404F00(void* out_str, int32_t value);
+extern const char mem_00928B5D[];
+extern const char* (__thiscall* mem_00924FF0)(void*);
+extern void (__thiscall* mem_00924FF4)(void*);
+extern LRESULT (__stdcall* mem_00925694)(HWND, UINT, WPARAM, LPARAM);
+
+extern int32_t __fastcall fn_00460D40(void* self)
+{
+    uint8_t* base = reinterpret_cast<uint8_t*>(self);
+    ext_006A5FC8();
+    int32_t* g = reinterpret_cast<int32_t*>(static_cast<intptr_t>(ext_00665870()));
+    int32_t v = g[2];
+    HWND ctl = *reinterpret_cast<HWND*>(base + 0x19c);
+    if (v == -1) {
+        ext_006A5F50(mem_00928B5D);
+        mem_00925694(ctl, 0xF1, 0, 0);
+    } else {
+        uint8_t str[32];
+        void* s = ext_00404F00(str, v);
+        ext_006A5F50(mem_00924FF0(s));
+        mem_00924FF4(str);
+        mem_00925694(ctl, 0xF1, 1, 0);
+    }
+    return 1;
+}
+} // namespace lift_00460D40
