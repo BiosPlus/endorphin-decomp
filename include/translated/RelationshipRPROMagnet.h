@@ -10,11 +10,13 @@
 // Recovered field layout for RelationshipRPROMagnet:
 namespace lifted_layout {
 struct RelationshipRPROMagnet_Fields {
+    // +0x10  void*                    field_0x10  (evidence: 0x0064BAA0)
+    // +0x14  void*                    field_0x14  (evidence: 0x0064BAA0)
     // +0x64  uint8_t                  field_0x64  (evidence: 0x006498A0, 0x0064B970)
     // +0x68  uint32_t                 field_0x68  (evidence: 0x006498A0, 0x0064B970)
     // +0x90  uint32_t                 field_0x90  (evidence: 0x006498A0, 0x0064B970)
     // +0x94  uint32_t                 field_0x94  (evidence: 0x00648EF0, 0x00648F10, 0x00648F50, 0x00648F90) // CONFLICT: multiple definitions at +0x94
-    // +0x94  void*                    field_0x94  (evidence: 0x006498A0, 0x0064B970, 0x0064C010) // CONFLICT: multiple definitions at +0x94
-    // +0x98  uint8_t                  field_0x98  (evidence: 0x00648FD0)
+    // +0x94  void*                    field_0x94  (evidence: 0x006498A0, 0x0064B970, 0x0064BAA0, 0x0064C010) // CONFLICT: multiple definitions at +0x94
+    // +0x98  uint8_t                  field_0x98  (evidence: 0x00648FD0, 0x0064BAA0)
 };
 } // namespace lifted_layout

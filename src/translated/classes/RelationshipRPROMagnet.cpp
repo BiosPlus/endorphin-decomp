@@ -355,3 +355,98 @@ void __thiscall fn_0064B970(void* self, void* arg0, void* arg1) {
     ext_007C97A0(joint_handle, counter);
 }
 } // namespace lift_0064B970
+
+// [0x0064BAA0]
+namespace lift_0064BAA0 {
+// @name RelationshipRPROMagnet::vfunc_0
+// @class RelationshipRPROMagnet
+// @summary Updates magnet transform matrix and applies RPRO magnet forces/constraints from buffered parameters
+// @field RelationshipRPROMagnet +0x10 void* field_0x10
+// @field RelationshipRPROMagnet +0x14 void* field_0x14
+// @field RelationshipRPROMagnet +0x94 void* field_0x94
+// @field RelationshipRPROMagnet +0x98 uint8_t field_0x98
+
+
+extern void (__cdecl *mem_00925134)();
+extern void __thiscall ext_0067E560(void* self, const void* p);
+extern void __cdecl ext_007C9B90(void* a, float b, float c, float d);
+extern void __cdecl ext_007C9B60(void* a, float b, float c, float d);
+
+static void check_vec_index(const uint8_t* begin, const uint8_t* end, size_t idx) {
+    if (!begin || (size_t)((end - begin) / 24) <= idx) {
+        mem_00925134();
+    }
+}
+
+void __fastcall fn_0064BAA0(void* self, void* /*edx*/) {
+    float mat[16] = {
+        1.0f, 0.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f, 0.0f,
+        0.0f, 0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 0.0f, 1.0f,
+    };
+
+    const uint8_t* begin = lift_field<const uint8_t*>(self, 0x10);
+    const uint8_t* end = lift_field<const uint8_t*>(self, 0x14);
+
+    check_vec_index(begin, end, 5);
+    check_vec_index(begin, end, 4);
+    check_vec_index(begin, end, 3);
+
+    begin = lift_field<const uint8_t*>(self, 0x10);
+    end = lift_field<const uint8_t*>(self, 0x14);
+    mat[12] = (float)(*reinterpret_cast<const double*>(begin + 0x48 + 0x08));
+    mat[13] = (float)(*reinterpret_cast<const double*>(begin + 0x60 + 0x08));
+    mat[14] = (float)(*reinterpret_cast<const double*>(begin + 0x78 + 0x08));
+    mat[15] = 1.0f;
+
+    check_vec_index(begin, end, 2);
+    check_vec_index(begin, end, 1);
+    check_vec_index(begin, end, 0);
+
+    begin = lift_field<const uint8_t*>(self, 0x10);
+    float vec[3] = {
+        (float)(*reinterpret_cast<const double*>(begin + 0x00 + 0x08)),
+        (float)(*reinterpret_cast<const double*>(begin + 0x18 + 0x08)),
+        (float)(*reinterpret_cast<const double*>(begin + 0x30 + 0x08)),
+    };
+
+    ext_0067E560(mat, vec);
+
+    if (lift_field<uint8_t>(self, 0x98) == 0) {
+        void** vtbl = *reinterpret_cast<void***>(self);
+        using Vfunc43 = void(__thiscall*)(void*, float*);
+        reinterpret_cast<Vfunc43>(vtbl[0xAC / 4])(self, mat);
+    }
+
+    begin = lift_field<const uint8_t*>(self, 0x10);
+    end = lift_field<const uint8_t*>(self, 0x14);
+    check_vec_index(begin, end, 5);
+    check_vec_index(begin, end, 4);
+    check_vec_index(begin, end, 3);
+
+    begin = lift_field<const uint8_t*>(self, 0x10);
+    void* obj = lift_field<void*>(self, 0x94);
+    ext_007C9B90(
+        obj,
+        (float)(*reinterpret_cast<const double*>(begin + 0x48)),
+        (float)(*reinterpret_cast<const double*>(begin + 0x60)),
+        (float)(*reinterpret_cast<const double*>(begin + 0x78))
+    );
+
+    begin = lift_field<const uint8_t*>(self, 0x10);
+    end = lift_field<const uint8_t*>(self, 0x14);
+    check_vec_index(begin, end, 2);
+    check_vec_index(begin, end, 1);
+    check_vec_index(begin, end, 0);
+
+    begin = lift_field<const uint8_t*>(self, 0x10);
+    obj = lift_field<void*>(self, 0x94);
+    ext_007C9B60(
+        obj,
+        (float)(*reinterpret_cast<const double*>(begin + 0x00)),
+        (float)(*reinterpret_cast<const double*>(begin + 0x18)),
+        (float)(*reinterpret_cast<const double*>(begin + 0x30))
+    );
+}
+} // namespace lift_0064BAA0
