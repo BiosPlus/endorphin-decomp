@@ -5652,3 +5652,58 @@ extern void __cdecl fn_007CC610(void* arg0, void* arg1) {
     ext_007C97F0(ext_007D8700(edi));
 }
 } // namespace lift_007CC610
+
+// [0x007C9550]
+namespace lift_007C9550 {
+extern float ext_007C8E30(void* self);
+extern void ext_007CA110(int arg0, float* vec, uint32_t field, void* out);
+
+    extern const uint32_t mem_0092A278;
+    extern const double mem_0092A270;
+    extern const float mem_00968ED8;
+
+// @name sub_007C9550
+// @summary Normalizes two input vectors if not unit length, computes their cross product, and stores the resulting basis vectors.
+// @field Self +0x94 uint32_t field_0x94
+// @field Self +0x98 uint32_t field_0x98
+// @field Self +0xBC void* field_0xBC
+// @field Self +0xCC void* field_0xCC
+// @field Self +0xDC void* field_0xDC
+// @field Self +0xFC void* field_0xFC
+// @field Self +0x10C void* field_0x10C
+// @field Self +0x11C void* field_0x11C
+extern void fn_007C9550(void* self, int flag, float x1, float /*unused*/, float y1, float z1, float x2, float y2, float z2) {
+    float v1[3] = { x1, y1, z1 };
+    float v2[3] = { x2, y2, z2 };
+
+    float lenSq1 = x1 * x1 + static_cast<float>(mem_0092A278) + y1 * y1 + z1 * z1;
+    float diff1 = std::fabs(lenSq1 - static_cast<float>(mem_0092A270));
+    if (diff1 > mem_00968ED8) {
+        ext_007C8E30(v1);
+    }
+
+    float lenSq2 = x2 * x2 + static_cast<float>(mem_0092A278) + y2 * y2 + z2 * z2;
+    float diff2 = std::fabs(lenSq2 - static_cast<float>(mem_0092A270));
+    if (diff2 > mem_00968ED8) {
+        ext_007C8E30(v2);
+    }
+
+    float v3[3];
+    v3[0] = v1[1] * v2[2] - v1[2] * v2[1];
+    v3[1] = v1[2] * v2[0] - v1[0] * v2[2];
+    v3[2] = v1[0] * v2[1] - v1[1] * v2[0];
+
+    auto* base = static_cast<uint8_t*>(self);
+    if (flag == 0) {
+        uint32_t f94 = lift_field<uint32_t>(base, 0x94);
+        ext_007CA110(0, v1, f94, base + 0xbc);
+        ext_007CA110(0, v2, lift_field<uint32_t>(base, 0x94), base + 0xcc);
+        ext_007CA110(0, v3, lift_field<uint32_t>(base, 0x94), base + 0xdc);
+    } else {
+        uint32_t f98 = lift_field<uint32_t>(base, 0x98);
+        ext_007CA110(0, v1, f98, base + 0xfc);
+        ext_007CA110(0, v2, lift_field<uint32_t>(base, 0x98), base + 0x10c);
+        ext_007CA110(0, v3, lift_field<uint32_t>(base, 0x98), base + 0x11c);
+    }
+}
+} // namespace lift_007C9550
