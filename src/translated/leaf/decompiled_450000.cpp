@@ -4703,3 +4703,81 @@ int32_t fn_00458340(void* self, int32_t arg1, int32_t arg2) {
     return ext_00454D10(self, arg1, arg2);
 }
 } // namespace lift_00458340
+
+// [0x0045D960]
+namespace lift_0045D960 {
+// Callee (0x00584A10): returns this+0x30 if the string there equals the literal at mem_00928B5D, otherwise this+0x14.
+extern void* __fastcall ext_00584A10(void* self);
+
+// Imported MSVCP80 entry points (original asm called through IAT slots).
+extern void* ext_basic_string_ctor_cstr(void* self, const char* s);                          // mem_00924FE4
+extern void* ext_basic_string_assign(void* self, const void* src);                           // mem_00924FDC
+extern bool ext_string_eq_cstr(const void* lhs, const char* rhs);                            // mem_00924FC8
+extern void* ext_string_concat_cstr_str(void* ret, const char* lhs, const void* rhs);        // mem_00924FCC
+extern void* ext_string_concat_str_cstr(void* ret, const void* lhs, const char* rhs);       // mem_00924ECC
+extern void* ext_basic_string_append(void* self, const void* src);                           // mem_00924FD8
+extern void ext_basic_string_dtor(void* self);                                               // mem_00924FF4
+
+extern int mem_00924FE4;
+extern int mem_00924FDC;
+extern int mem_00924FC8;
+extern int mem_00924FCC;
+extern int mem_00924ECC;
+extern int mem_00924FD8;
+extern int mem_00924FF4;
+
+// Process-global SEH scope table referenced by the original prologue (metadata only).
+extern int mem_0087FC3E;
+
+// String literals / tables in .rdata and .data.
+extern const char mem_00928B5D[];   // "" (empty literal, used as initial value and compare target)
+extern const char mem_00937F28[];   // ": '"
+extern const char mem_00937F24[];   // "'"
+extern uint8_t mem_00AD4F70[];      // array of 28-byte std::string entries, indexed by virtual result
+
+// @name BuildQuotedNodeLabel
+// @summary Sets out to "" then, if obj is non-null, assigns out = table[obj->vfn62()] and appends ": 'X'" where X is the name string from fn_00584A10 (when it equals "") or obj->vfn9(). Returns out.
+void* fn_0045D960(void* out, void* obj) {
+    // Metadata-only references to the original indirect calls, IAT slots and SEH scope.
+    (void)&mem_0087FC3E;
+    (void)&mem_00924FE4;
+    (void)&mem_00924FDC;
+    (void)&mem_00924FC8;
+    (void)&mem_00924FCC;
+    (void)&mem_00924ECC;
+    (void)&mem_00924FD8;
+    (void)&mem_00924FF4;
+    (void)&ext_00584A10;
+
+    ext_basic_string_ctor_cstr(out, mem_00928B5D);
+
+    if (obj == nullptr) {
+        return out;
+    }
+
+    // Virtual dispatch through the object's vtable: slot 62 (0xF8) returns an index.
+    void* const* vt = *reinterpret_cast<void* const* const*>(obj);
+    const int idx = reinterpret_cast<int (*)(void*)>(vt[62])(obj);
+    ext_basic_string_assign(out, mem_00AD4F70 + static_cast<std::ptrdiff_t>(idx) * 28);
+
+    alignas(8) uint8_t t1[0x1C];
+    alignas(8) uint8_t t2[0x1C];
+
+    if (ext_string_eq_cstr(ext_00584A10(obj), mem_00928B5D)) {
+        void* s = ext_00584A10(obj);
+        ext_string_concat_cstr_str(t1, mem_00937F28, s);          // ": '" + s
+        ext_string_concat_str_cstr(t2, t1, mem_00937F24);         // (...) + "'"
+    } else {
+        // Virtual slot 9 (0x24) returns the name string for this object.
+        void* s = reinterpret_cast<void* (*)(void*)>(vt[9])(obj);
+        ext_string_concat_cstr_str(t1, mem_00937F28, s);          // ": '" + s
+        ext_string_concat_str_cstr(t2, t1, mem_00937F24);         // (...) + "'"
+    }
+
+    ext_basic_string_append(out, t2);
+    ext_basic_string_dtor(t2);
+    ext_basic_string_dtor(t1);
+
+    return out;
+}
+} // namespace lift_0045D960
