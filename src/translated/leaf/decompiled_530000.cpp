@@ -2825,3 +2825,22 @@ void __thiscall fn_005306A0(void* self, const void* key) {
     ext_0065C650(lock);
 }
 } // namespace lift_005306A0
+
+// [0x00532C30]
+namespace lift_00532C30 {
+// @name sub_00532C30
+// @summary Sets OpenGL matrix mode to GL_PROJECTION, loads identity, and tail-calls vtable[4] on field_0x00
+// @field Self +0x00 void* field_0x00
+
+
+extern void* mem_009253D8;
+extern void* mem_009253D4;
+
+void __thiscall sub_00532C30(void* self) {
+    reinterpret_cast<void(__stdcall*)(uint32_t)>(mem_009253D8)(0x1701);
+    reinterpret_cast<void(__stdcall*)()>(mem_009253D4)();
+    void* obj = lift_field<void*>(self, 0x00);
+    void** vtable = *reinterpret_cast<void***>(obj);
+    reinterpret_cast<void(__thiscall*)(void*)>(vtable[4])(obj);
+}
+} // namespace lift_00532C30
