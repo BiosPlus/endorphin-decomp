@@ -2555,3 +2555,27 @@ void __thiscall fn_004FAB30(void* self, void* arg1, void* arg2) {
     reinterpret_cast<VfuncAC>(self_vtbl[0xac / 4])(ebx);
 }
 } // namespace lift_004FAB30
+
+// [0x004F1D50] sub_004F1D50 (52 bytes)
+namespace lift_004F1D50 {
+extern void ext_004F15A0(void* self, void* out, void* firstContainer, void* firstNode, void* lastContainer, void* lastNode);
+extern void ext_006A5C5C(DWORD arg);
+
+// @name TreeMap::clearAndDestroy
+// @class TreeMap
+// @summary Erases all nodes from the tree map, frees the sentinel node via MFC80!ord_764, and resets head/size fields to zero.
+// @field TreeMap +0x04 void* head
+// @field TreeMap +0x08 DWORD size
+void fn_004F1D50(void* self) {
+    DWORD local[2] = {0, 0};
+    DWORD* fields = reinterpret_cast<DWORD*>(self);
+    DWORD* head = reinterpret_cast<DWORD*>(fields[1]);
+    void* firstNode = reinterpret_cast<void*>(*head);
+
+    ext_004F15A0(self, local, self, firstNode, self, reinterpret_cast<void*>(head));
+    ext_006A5C5C(fields[1]);
+
+    fields[1] = 0;
+    fields[2] = 0;
+}
+} // namespace lift_004F1D50
