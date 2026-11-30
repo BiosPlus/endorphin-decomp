@@ -5925,3 +5925,26 @@ void* fn_00648220(void* self) {
     return self;
 }
 } // namespace lift_00648220
+
+// [0x0064DE00] sub_0064DE00 (119 bytes)
+namespace lift_0064DE00 {
+extern void ext_007C59F0(uint32_t handle, float* out);
+extern void ext_007C5BD0(uint32_t handle, const float* quat);
+extern void ext_00693FE0(void* self, float* out);
+extern void ext_00693C30(void* self, const float* v);
+
+// @name Unknown::setFloatAtIndexAndRebuildQuat_0064DE00
+// @class Unknown
+// @summary Zeroes a 8-float scratch block, refreshes it via ext_007C59F0 and fn_00693FE0, stores value at scratch[1+index], rebuilds a quaternion via fn_00693C30, then passes it to ext_007C5BD0 with self->+0x64.
+// @field Unknown +0x64 uint32_t field_0x64
+void __thiscall fn_0064DE00(void* self, int32_t index, float value) {
+    float a[8] = {};
+    const uint32_t handle = *reinterpret_cast<const uint32_t*>(static_cast<const uint8_t*>(self) + 0x64);
+    ext_007C59F0(handle, &a[4]);
+    ext_00693FE0(&a[4], &a[1]);
+    a[1 + index] = value;
+    ext_00693C30(&a[4], &a[1]);
+    const uint32_t handle2 = *reinterpret_cast<const uint32_t*>(static_cast<const uint8_t*>(self) + 0x64);
+    ext_007C5BD0(handle2, &a[4]);
+}
+} // namespace lift_0064DE00
