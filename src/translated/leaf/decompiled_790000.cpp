@@ -3135,3 +3135,18 @@ void fn_00791840(void* self) {
     }
 }
 } // namespace lift_00791840
+
+// [0x0079EEC0]
+namespace lift_0079EEC0 {
+// @name getStreamPosition
+// @summary Calls ext_0079EBE0 to obtain a FILE* stream and returns its current position via MSVCR80!ftell.
+
+
+extern int32_t __cdecl ext_0079EBE0(void);
+extern int32_t (__cdecl *mem_00925184)(int32_t);
+
+extern int32_t __cdecl fn_0079EEC0(void) {
+    int32_t stream = ext_0079EBE0();
+    return mem_00925184(stream);
+}
+} // namespace lift_0079EEC0
