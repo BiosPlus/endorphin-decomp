@@ -382,3 +382,79 @@ void sub_007ED4E0(const float* dir, const float* origin, float** outPtr, const f
     p1[2] = dir[2] * tMax + origin[2];
 }
 } // namespace lift_007ED4E0
+
+// [0x007ED5A0]
+namespace lift_007ED5A0 {
+// @name clipRayToBox
+// @summary Clips a ray segment [-1, 1] against a box slab and appends intersection points to an output buffer.
+
+
+extern const float mem_0093F7B8;
+extern const double mem_00958CC8;
+extern int ext_007E6480(const float* a, const float* b, const float* c, float* tMin, float* tMax, const float* d, float eps);
+
+void sub_007ED5A0(
+    const float* dir,
+    const float* box,
+    const float* origin,
+    float** outCursor,
+    float epsScale)
+{
+    float tMin = mem_0093F7B8;
+    float tMax = 1.0f;
+    float eps = static_cast<float>(static_cast<double>(epsScale) * mem_00958CC8);
+
+    if (ext_007E6480(dir, box, nullptr, &tMin, &tMax, origin, eps) == 0) {
+        return;
+    }
+
+    if (tMin > mem_0093F7B8 && tMin < 1.0f) {
+        float* out = *outCursor;
+        *outCursor = out + 3;
+        out[0] = origin[0] + dir[0] * tMin;
+        out[1] = origin[1] + dir[1] * tMin;
+        out[2] = origin[2] + dir[2] * tMin;
+    }
+
+    if (tMax > mem_0093F7B8 && tMax < 1.0f) {
+        float* out = *outCursor;
+        *outCursor = out + 3;
+        out[0] = origin[0] + dir[0] * tMax;
+        out[1] = origin[1] + dir[1] * tMax;
+        out[2] = origin[2] + dir[2] * tMax;
+    }
+}
+} // namespace lift_007ED5A0
+
+// [0x007E6580]
+namespace lift_007E6580 {
+// @name clipRayToBox
+// @summary Clips a 3D ray segment against a box slab, appending the entry point and (if tMax < 1.0f) the exit point to an output buffer.
+
+
+int __cdecl ext_007E6480(const float* a, const float* b, const float* c, float* tMin, float* tMax, const float* d, float eps);
+
+void sub_007E6580(const float* dir, const float* origin, float** outPtr, const float* box, float eps) {
+    float tMin = 0.0f;
+    float tMax = 1.0f;
+
+    if (ext_007E6480(dir, nullptr, box, &tMin, &tMax, origin, eps) == 0) {
+        return;
+    }
+
+    float* p0 = *outPtr;
+    float* p1 = p0 + 3;
+    *outPtr = p1;
+
+    p0[0] = dir[0] * tMin + origin[0];
+    p0[1] = dir[1] * tMin + origin[1];
+    p0[2] = dir[2] * tMin + origin[2];
+
+    if (tMax < 1.0f) {
+        *outPtr = p1 + 3;
+        p1[0] = dir[0] * tMax + origin[0];
+        p1[1] = dir[1] * tMax + origin[1];
+        p1[2] = dir[2] * tMax + origin[2];
+    }
+}
+} // namespace lift_007E6580
