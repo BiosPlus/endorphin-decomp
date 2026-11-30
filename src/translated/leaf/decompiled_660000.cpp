@@ -9492,3 +9492,91 @@ void fn_006640A0(void* self, const void* a2, const void* a3, uint8_t appendFlag)
     strDtor(pathStr);
 }
 } // namespace lift_006640A0
+
+// [0x00665670]
+namespace lift_00665670 {
+extern uint32_t ext_00665570(uint32_t a1, uint32_t a2, uint32_t a3, void* self);
+extern void ext_006651D0(void* self);
+extern void ext_006A5C5C(void* ptr);
+
+extern void* mem_00924FE4;
+extern void* mem_00924FF4;
+extern void* mem_00924EA8;
+extern void* mem_00925134;
+extern void* mem_00924FE0;
+extern void* mem_00924ECC;
+extern void* mem_00924FD8;
+
+// @name filterNonEmptyLines
+// @summary Splits a string by a delimiter, filters out entries that become empty after character removal, and rejoins the remaining entries.
+void fn_00665670(void* str) {
+    struct MsvcVec {
+        uint32_t pad;
+        uint8_t* begin;
+        uint8_t* end;
+        uint8_t* end_cap;
+    };
+
+    MsvcVec vec{};
+    uint8_t temp1[0x1C]{};
+    using CtorCStrFn = void(__thiscall*)(void*, const char*);
+    using DtorFn = void(__thiscall*)(void*);
+    using ClearFn = void(__thiscall*)(void*);
+    using CopyCtorFn = void(__thiscall*)(void*, const void*);
+    using AddCStrFn = void*(__cdecl*)(void*, const void*, const char*);
+    using AppendFn = void*(__thiscall*)(void*, const void*);
+    using InvalidParamFn = void(__cdecl*)();
+
+    const char* delim = reinterpret_cast<const char*>(0x00941F08);
+    reinterpret_cast<CtorCStrFn>(mem_00924FE4)(temp1, delim);
+    ext_00665570(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(str)),
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(temp1)),
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&vec)),
+                 nullptr);
+    reinterpret_cast<DtorFn>(mem_00924FF4)(temp1);
+    reinterpret_cast<ClearFn>(mem_00924EA8)(str);
+
+    uint8_t* esi = vec.begin;
+    if (esi > vec.end) {
+        reinterpret_cast<InvalidParamFn>(mem_00925134)();
+    }
+
+    for (;;) {
+        uint8_t* edi = vec.end;
+        if (vec.begin > edi) {
+            reinterpret_cast<InvalidParamFn>(mem_00925134)();
+        }
+        if (esi == edi) {
+            break;
+        }
+        if (esi >= vec.end) {
+            reinterpret_cast<InvalidParamFn>(mem_00925134)();
+        }
+
+        uint8_t temp2[0x1C]{};
+        reinterpret_cast<CopyCtorFn>(mem_00924FE0)(temp2, esi);
+        ext_006651D0(temp2);
+
+        uint32_t size = *reinterpret_cast<uint32_t*>(temp2 + 0x14);
+        if (size != 0) {
+            uint8_t temp3[0x1C]{};
+            void* res = reinterpret_cast<AddCStrFn>(mem_00924ECC)(temp3, esi, delim);
+            reinterpret_cast<AppendFn>(mem_00924FD8)(str, res);
+            reinterpret_cast<DtorFn>(mem_00924FF4)(temp3);
+        }
+
+        reinterpret_cast<DtorFn>(mem_00924FF4)(temp2);
+        if (esi >= vec.end) {
+            reinterpret_cast<InvalidParamFn>(mem_00925134)();
+        }
+        esi += 0x1C;
+    }
+
+    if (vec.begin != nullptr) {
+        for (uint8_t* it = vec.begin; it != vec.end; it += 0x1C) {
+            reinterpret_cast<DtorFn>(mem_00924FF4)(it);
+        }
+        ext_006A5C5C(vec.begin);
+    }
+}
+} // namespace lift_00665670
