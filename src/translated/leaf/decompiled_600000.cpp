@@ -8154,3 +8154,41 @@ void fn_00603130(void* self, float t) {
     lift_field<float>(self, 0x58) = static_cast<float>(2.0 * static_cast<double>(q) - mem_0092A270);
 }
 } // namespace lift_00603130
+
+// [0x006032B0]
+namespace lift_006032B0 {
+// Known callee 0x00603130: Unknown::blendVirtualSamplesWithEpsilon_00603130
+extern void ext_00603130(void* self, float t);
+// Metadata-only callees: not called by the 55-byte body (only 0x00603130 is). Address-only refs below, no runtime effect.
+extern void ext_004765B0();
+extern void ext_0060B8D0();
+extern void ext_006A6DD2();
+
+// @name Unknown::scaledDeltaFromVirtualSample_006032B0
+// @class Unknown
+// @summary Stores -x/divisor to +0x30, subtracts it from virtual slot 8 sample on this+0x04, and forwards the difference to ext_00603130.
+// @field Unknown +0x04 void* target
+// @field Unknown +0x30 float field_0x30
+// @field Unknown +0x34 uint32_t field_0x34
+// @field Unknown +0x4C float field_0x4c
+void fn_006032B0(void* self, float x) {
+    // Address-only references to metadata callees; the asm never calls them.
+    (void)&ext_004765B0;
+    (void)&ext_0060B8D0;
+    (void)&ext_006A6DD2;
+
+    void* const target = lift_field<void*>(self, 0x04);
+    const float divisor = lift_field<float>(self, 0x4C);
+    const float v = (-x) / divisor;
+    lift_field<float>(self, 0x30) = v;
+
+    // Virtual slot at byte offset 0x20 (index 8) on target's vtable.
+    void* const vt = lift_field<void*>(target, 0);
+    const uint32_t arg = lift_field<uint32_t>(self, 0x34);
+    auto const sample = reinterpret_cast<float (*)(void*, uint32_t)>(lift_field<void*>(vt, 0x20));
+    const float r = sample(target, arg);
+
+    const float diff = r - lift_field<float>(self, 0x30);
+    ext_00603130(self, diff);
+}
+} // namespace lift_006032B0
