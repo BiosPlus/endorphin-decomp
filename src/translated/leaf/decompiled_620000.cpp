@@ -7802,3 +7802,36 @@ void fn_0062B680(void* self) {
     ext_0062B570(&slot, reinterpret_cast<const char*>(uintptr_t{0x0094F89C}));
 }
 } // namespace lift_0062B680
+
+// [0x0062F660] sub_0062F660 (165 bytes)
+namespace lift_0062F660 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+// Called here as a thiscall on the function-local static object (ECX = &mem_00B5236C); the stored argument is overwritten by the vtable store that follows, so its value is not observable.
+extern DWORD ext_0067A670(void* self, DWORD value);
+extern BYTE mem_00B52370;   // guard byte for the function-local static (bit 0 = initialized)
+extern DWORD mem_00B5236C;  // function-local static object; first DWORD is its vtable pointer
+// MSVCP80 std::string ctor/dtor import slots used by the original asm; std::string provides these natively.
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::InsertCStringIntoSortedVectorThrowing_0062F660
+// @class Unknown
+// @summary Builds a std::string from the C string argument and inserts it into the sorted vector at self->field_0x00 with throw-on-duplicate; the static object at 0x00B5236C is lazily initialized on first use.
+// @field Unknown +0x00 void* field_0x00
+void fn_0062F660(void* self, const char* name) {
+    // Lazy one-time initialization of the function-local static object.
+    if ((mem_00B52370 & 1) == 0) {
+        mem_00B52370 |= 1;
+        ext_0067A670(reinterpret_cast<void*>(&mem_00B5236C), 0);
+        mem_00B5236C = 0x979934;
+    }
+
+    (void)&mem_00924FE4;  // std::string ctor import slot (metadata reference; not a real access)
+    (void)&mem_00924FF4;  // std::string dtor import slot (metadata reference; not a real access)
+    std::string tmp(name);
+    const void* slot = reinterpret_cast<const void*>(&mem_00B5236C);
+    ext_00475960(lift_field<void*>(self, 0x00), &tmp, &slot, true);
+}
+} // namespace lift_0062F660
