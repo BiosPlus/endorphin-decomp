@@ -6216,3 +6216,38 @@ void* __thiscall sub_00715EB0(void* self, const double* translation, const doubl
     return self;
 }
 } // namespace lift_00715EB0
+
+// [0x0071E6F0] sub_0071E6F0 (90 bytes)
+namespace lift_0071E6F0 {
+extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+extern int32_t __thiscall ext_006C2860(void* self, uint32_t recursive);
+extern void* __thiscall ext_006C28D0(void* self, int32_t index);
+
+// @name Unknown::collectMatchingNodes_0071E6F0
+// @class Unknown
+// @summary Conditionally appends the node to the DynamicArray at +0x08 when vfunc +0x0C returns nonzero, then recursively visits each non-recursive child via vfunc +0x08.
+// @field Unknown +0x00 void** vtbl
+// @field Unknown +0x08 int32_t field_0x08
+extern void __thiscall fn_0071E6F0(void* self, void* node) {
+    void** vtbl = lift_field<void**>(self, 0x00);
+    auto predicate = lift_field<uint8_t (__thiscall*)(void*, void*)>(vtbl, 0x0C);
+    if (predicate(self, node) != 0) {
+        void* array = static_cast<uint8_t*>(self) + 0x08;
+        int32_t count = lift_field<int32_t>(self, 0x08);
+        ext_006D2170(array, count, &node);
+    }
+
+    int32_t childCount = ext_006C2860(node, 0);
+    if (childCount > 0) {
+        int32_t index = 0;
+        do {
+            void* child = ext_006C28D0(node, index);
+            void** curVtbl = lift_field<void**>(self, 0x00);
+            auto visit = lift_field<void (__thiscall*)(void*, void*)>(curVtbl, 0x08);
+            visit(self, child);
+            ++index;
+            childCount = ext_006C2860(node, 0);
+        } while (index < childCount);
+    }
+}
+} // namespace lift_0071E6F0
