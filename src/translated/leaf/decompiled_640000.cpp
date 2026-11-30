@@ -6027,3 +6027,59 @@ void fn_00647980() {
     ext_00647880(std::string(mem_0096AFE8), 0);
 }
 } // namespace lift_00647980
+
+// [0x0064F9B0]
+namespace lift_0064F9B0 {
+// @name getClampedScaledDimensions
+// @summary Queries sub-object vtable+0x118 three times to extract and clamp three float values
+// @field Obj +0x17C void* field_0x17C
+
+
+extern void __fastcall ext_0065F440(void* self);
+extern const double mem_00993828;
+extern const float mem_00982740;
+extern const float mem_0098273C;
+
+extern void __stdcall fn_0064F9B0(
+    void* self,
+    float* out1,
+    float* out2,
+    float* out3,
+    uint32_t a4,
+    uint32_t a5)
+{
+    void* sub = lift_field<void*>(self, 0x17C);
+    using VFn = void* (__thiscall*)(void*, void*, uint32_t, uint32_t);
+    uint8_t tmp[24];
+
+    void** vtbl1 = *reinterpret_cast<void***>(sub);
+    auto fn1 = reinterpret_cast<VFn>(vtbl1[0x118 / sizeof(void*)]);
+    void* res1 = fn1(sub, tmp, a4, a5);
+    float v1 = static_cast<float>(static_cast<double>(lift_field<float>(res1, 0x8)) * mem_00993828);
+    *out1 = v1;
+    ext_0065F440(tmp);
+    if (v1 < mem_00982740) {
+        *out1 = mem_00982740;
+    }
+
+    void** vtbl2 = *reinterpret_cast<void***>(sub);
+    auto fn2 = reinterpret_cast<VFn>(vtbl2[0x118 / sizeof(void*)]);
+    void* res2 = fn2(sub, tmp, a4, a5);
+    float v2 = lift_field<float>(res2, 0xC);
+    *out2 = v2;
+    ext_0065F440(tmp);
+    if (v2 < mem_0098273C) {
+        *out2 = mem_0098273C;
+    }
+
+    void** vtbl3 = *reinterpret_cast<void***>(sub);
+    auto fn3 = reinterpret_cast<VFn>(vtbl3[0x118 / sizeof(void*)]);
+    void* res3 = fn3(sub, tmp, a4, a5);
+    float v3 = lift_field<float>(res3, 0x14);
+    *out3 = v3;
+    ext_0065F440(tmp);
+    if (v3 < mem_0098273C) {
+        *out3 = mem_0098273C;
+    }
+}
+} // namespace lift_0064F9B0
