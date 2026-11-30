@@ -5625,3 +5625,37 @@ void fn_0070BEA0(void* self, double x) {
     ext_006CD330(r);
 }
 } // namespace lift_0070BEA0
+
+// [0x00700A40] sub_00700A40 (128 bytes)
+namespace lift_00700A40 {
+extern void* ext_006DC460(void* self);
+extern void* ext_006C9490(void* self, float value);
+extern void* ext_006C94B0(void* self, float value);
+extern void* ext_006C94D0(void* self, float value);
+extern void ext_006CD330(void* self);
+extern void* ext_00708000(void* self, const char* name);
+extern char mem_00AA8CEC;
+
+// @name Unknown::ForwardVec3ToNamedChild
+// @class Unknown
+// @summary If field +0x04 is set, forwards three doubles as floats through it; then invokes the virtual method (slot +0x8C) of the child named "mem_00AA8CEC" under field +0x0C.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x0C void* field_0x0C
+void fn_00700A40(void* self, const double* vec) {
+    void* first = lift_field<void*>(self, 0x04);
+    if (first != nullptr) {
+        void* r = ext_006DC460(first);
+        ext_006CD330(ext_006C9490(r, static_cast<float>(vec[0])));
+        ext_006CD330(ext_006C94B0(r, static_cast<float>(vec[1])));
+        ext_006CD330(ext_006C94D0(r, static_cast<float>(vec[2])));
+    }
+
+    void* child = ext_00708000(lift_field<void*>(self, 0x0C),
+                               reinterpret_cast<const char*>(&mem_00AA8CEC));
+
+    using VirtualFn = void (*)(void*, const double*, uint32_t, uint32_t, uint32_t);
+    uint8_t* vtable = *reinterpret_cast<uint8_t**>(child);
+    VirtualFn fn = *reinterpret_cast<VirtualFn*>(vtable + 0x8C);
+    fn(child, vec, 0, 0, 0);
+}
+} // namespace lift_00700A40
