@@ -2853,3 +2853,163 @@ void fn_004FA330(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4,
     }
 }
 } // namespace lift_004FA330
+
+// [0x004FC890]
+namespace lift_004FC890 {
+// @name VMCSModes::DefaultImplementation::vfunc_11
+// @class VMCSModes::DefaultImplementation
+// @summary Guarded re-entrant render/export step: resolves the render item for index arg3, rebuilds the per-object state via sub-calls, and cleans up the guard counter on exit.
+// @field VMCSModes::DefaultImplementation +0x08 void* field_0x08
+// @field VMCSModes::DefaultImplementation +0x0 void* vtable
+// @field VMCSModes::DefaultImplementation +0x3C uint32_t field_0x3c
+
+extern uint32_t mem_00AD89B4;
+extern uint32_t mem_00925134;
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_00924FDC;
+extern uint32_t mem_00924FF4;
+
+extern void ext_00472350(void* self);
+extern void* ext_00594000(void);
+extern void* ext_005B11F0(void* self);
+extern void* ext_00466F00(void* self, const void* src);
+extern void ext_00521350(void* self, void* arg);
+extern void ext_0065C640(void* self);
+extern void ext_0065C650(void* self);
+extern void ext_0065F100(void* self);
+extern void ext_005A9110(void* self);
+extern float ext_00661A30(void* self);
+extern void ext_0065D0A0(void* self, float value);
+extern void ext_005A1070(void* self, uint32_t arg0);
+extern void ext_005865D0(void* self, void* arg1, void* arg2);
+extern void ext_0059A8D0(void* self, void* arg1, void* arg2);
+extern void ext_00557B20(void* self, void* a0, void* a1, void* a2, void* a3, void* a4);
+extern void ext_00559180(void* self, void* arg);
+extern void ext_00599E40(void* self, void* arg);
+extern void ext_005A9970(void* self);
+extern void ext_004E51E0(void* self);
+extern void ext_00466910(void* self);
+
+void __thiscall fn_004FC890(void* self, void* arg1, void* arg2, uint32_t arg3) {
+    void* field08 = lift_field<void*>(self, 0x08);
+    void* guard = lift_field<void*>(field08, 0x14);
+    void* saved_guard = guard;
+
+    if (guard != nullptr) {
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(guard, 0x153) = 1;
+            ext_00472350(guard);
+        }
+        mem_00AD89B4 += 1;
+    }
+
+    void* global_obj = ext_00594000();
+    void* renderer_owner = lift_field<void*>(lift_field<void*>(self, 0x08), 0x14);
+    void* renderer = ext_005B11F0(lift_field<void*>(renderer_owner, 0x34));
+
+    // renderer->vtable[0x1C/4](renderer) -> vector-like item list
+    using GetListFn = void* (__thiscall*)(void*);
+    void** renderer_vtable = lift_field<void**>(renderer, 0x00);
+    auto get_list = reinterpret_cast<GetListFn>(renderer_vtable[0x1C / sizeof(void*)]);
+    void* list = get_list(renderer);
+
+    void* element = nullptr;
+    uint32_t list_begin = lift_field<uint32_t>(list, 0x04);
+    uint32_t list_end = lift_field<uint32_t>(list, 0x08);
+
+    if (list_begin != 0 && (static_cast<int32_t>(list_end - list_begin) >> 2) != 0) {
+        (void)mem_00925134;
+        void* list2 = get_list(renderer);
+        uint32_t* first = lift_field<uint32_t*>(list2, 0x04);
+        element = reinterpret_cast<void*>(static_cast<uintptr_t>(*first));
+    } else {
+        void* items = lift_field<void*>(global_obj, 0x23C);
+        uint32_t items_begin = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(items));
+        uint32_t items_end = lift_field<uint32_t>(global_obj, 0x240);
+        if (items_begin == 0 || arg3 >= static_cast<uint32_t>((items_end - items_begin) >> 2)) {
+            (void)mem_00925134;
+        }
+        void** arr = lift_field<void**>(global_obj, 0x23C);
+        element = arr[arg3];
+    }
+
+    void* node_base = static_cast<uint8_t*>(global_obj) + 0x168;
+    uint8_t obj_a[0x40]{};
+    ext_00466F00(obj_a, node_base);
+
+    uint8_t str_a[0x20]{};
+    using StrCtorFn = void (__thiscall*)(void*, const char*);
+    auto str_ctor = reinterpret_cast<StrCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    str_ctor(str_a, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0094E138)));
+
+    ext_00521350(arg2, str_a);
+
+    using CStrFn = const char* (__thiscall*)(void*);
+    auto str_c_str = reinterpret_cast<CStrFn>(static_cast<uintptr_t>(mem_00924FF0));
+    const char* cpath = str_c_str(str_a);
+    (void)cpath;
+
+    if (lift_field<uint8_t>(arg2, 0x224) == 0) {
+        ext_005A1070(arg2, 0);
+        ext_00559180(arg2, element);
+        lift_field<void*>(arg2, 0x420) = element;
+        using VFn = void (__thiscall*)(void*, void*);
+        void** vt = lift_field<void**>(arg2, 0x00);
+        auto vslot = reinterpret_cast<VFn>(vt[0x34 / sizeof(void*)]);
+        vslot(arg2, arg1);
+    } else {
+        void* child = lift_field<void*>(global_obj, 0x258);
+        void** child_vt = lift_field<void**>(child, 0x00);
+        using GetPtrFn = void* (__thiscall*)(void*);
+        auto get_ptr = reinterpret_cast<GetPtrFn>(child_vt[0x1D8 / sizeof(void*)]);
+        void* lock = get_ptr(child);
+        ext_0065C640(lock);
+
+        uint8_t node_a[0x88]{};
+        ext_0065F100(node_a);
+
+        uint8_t node_b[0x40]{};
+        ext_005A9110(node_b);
+
+        float fv = ext_00661A30(static_cast<uint8_t*>(global_obj) + 0x168);
+        ext_0065D0A0(node_a, fv);
+
+        ext_005A1070(arg2, 2);
+        ext_005865D0(node_a, element, node_b);
+        ext_0059A8D0(global_obj, node_b, node_a);
+        ext_00557B20(arg2, node_a, element, node_b, arg1, lift_field<void*>(arg2, 0x16C));
+        ext_00559180(arg2, node_b);
+        lift_field<void*>(arg2, 0x420) = node_b;
+
+        using VFn2 = void (__thiscall*)(void*, void*);
+        void** vt2 = lift_field<void**>(arg2, 0x00);
+        auto vslot2 = reinterpret_cast<VFn2>(vt2[0x34 / sizeof(void*)]);
+        vslot2(arg2, arg1);
+
+        ext_00599E40(global_obj, node_a);
+        ext_005A9970(node_a);
+        ext_004E51E0(node_b);
+        ext_0065C650(lock);
+    }
+
+    using StrAssignFn = void* (__thiscall*)(void*, void*);
+    auto str_assign = reinterpret_cast<StrAssignFn>(static_cast<uintptr_t>(mem_00924FDC));
+    if (arg1 != nullptr) {
+        str_assign(lift_field<void*>(arg2, 0x490), arg1);
+    }
+
+    using StrDtorFn = void (__thiscall*)(void*);
+    auto str_dtor = reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+    str_dtor(str_a);
+
+    ext_00466910(obj_a);
+
+    if (saved_guard != nullptr) {
+        mem_00AD89B4 -= 1;
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(saved_guard, 0x153) = 0;
+        }
+    }
+}
+} // namespace lift_004FC890
