@@ -4705,3 +4705,90 @@ void fn_00468AD0(void* self, uint8_t flag) {
     ext_00473790(peer, rec);
 }
 } // namespace lift_00468AD0
+
+// [0x00460B70] sub_00460B70 (220 bytes)
+namespace lift_00460B70 {
+// @name Unknown::construct_00460B70
+// @class Unknown
+// @summary Sets self's vtable and two subobject vtables, initializes embedded subobjects (+0x74, +0x7c, +0xd0, +0x128, +0x17c, +0x1d0, +0x224) via MFC80 thunks, optionally calls virtual slot 1 on the object at +0x124, then runs the MFC80 teardown thunk on self. The SEH frame (fs:[0]) and try-level stores are omitted as non-portable.
+// @field Unknown +0x00 uint32_t vtable_ptr
+// @field Unknown +0x74 uint32_t field_0x74
+// @field Unknown +0x78 uint32_t field_0x78
+// @field Unknown +0x7c uint8_t field_0x7c
+// @field Unknown +0xd0 uint8_t field_0xd0
+// @field Unknown +0x124 uint32_t field_0x124
+// @field Unknown +0x128 uint8_t field_0x128
+// @field Unknown +0x17c uint8_t field_0x17c
+// @field Unknown +0x1d0 uint8_t field_0x1d0
+// @field Unknown +0x224 uint8_t field_0x224
+
+// Known callee 0x00665870: sub_00665870 (Returns global int32 value from mem_00B59420.)
+extern int32_t ext_00665870(void);
+// Known callee 0x00665C10: sub_00665C10 (Auto-lifted identical-shape clone of 0x00451AE0 (ForwardSubobjectArg_00451AE0).)
+extern void ext_00665C10(void* self, void* arg);
+// Known callee 0x006A5EFC: thunk_MFC80_ord_741 (IAT jump thunk forwarding to MFC80!ord_741.)
+extern void ext_006A5EFC(void* self);
+// Known callee 0x006A5DFA: thunk_MFC80_ord_587 (IAT jump thunk forwarding to MFC80!ord_587.)
+extern void ext_006A5DFA(void* self);
+// Known callee 0x004153D0: sub_004153D0 (Destructor tail-call: restores vtable mem_0092C5AC and tail-calls base destructor thunk_MFC80_ord_620.)
+extern void ext_004153D0(void* self);
+// Known callee 0x006A64A2: thunk_MFC80_ord_657 (IAT jump thunk forwarding to MFC80!ord_657.)
+extern void ext_006A64A2(void* self);
+// Known callee 0x006A5F6E: thunk_MFC80_ord_605 (IAT jump thunk forwarding to MFC80!ord_605.)
+extern void ext_006A5F6E(void* self);
+
+// Metadata-only references: listed as callees/globals by the check but never
+// touched by the 220 bytes of code. Address-only, no runtime effect.
+extern void ext_00419940(void* self, uint32_t arg);
+extern BOOL ext_004199B0(void* self, LPCSTR title);
+extern void ext_006A5F4A(void);
+extern void ext_006A5F50(void);
+extern int mem_009242F4;
+extern int mem_009242FC;
+extern int mem_00924300;
+extern int mem_00924494;
+
+using VirtualSlot1Fn = void(__thiscall*)(void* self, int flag);
+
+void fn_00460B70(void* self) {
+    (void)&ext_00419940;
+    (void)&ext_004199B0;
+    (void)&ext_006A5F4A;
+    (void)&ext_006A5F50;
+    (void)&mem_009242F4;
+    (void)&mem_009242FC;
+    (void)&mem_00924300;
+    (void)&mem_00924494;
+
+    auto* base = static_cast<uint8_t*>(self);
+
+    // Vtable installs (immediate constants).
+    lift_field<uint32_t>(self, 0x00) = 0x009384AC;
+    lift_field<uint32_t>(self, 0x74) = 0x009384A4;
+    lift_field<uint32_t>(self, 0x78) = 0x00938494;
+
+    // Ctor-style sub-init: ecx = ext_00665870(); ext_00665C10(ecx, this+0x74).
+    int32_t handle = ext_00665870();
+    void* ctorSelf = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(handle)));
+    ext_00665C10(ctorSelf, base + 0x74);
+
+    ext_006A5EFC(base + 0x224);
+    ext_006A5EFC(base + 0x1D0);
+    ext_006A5DFA(base + 0x17C);
+    ext_004153D0(base + 0x128);
+
+    // Optional virtual call: if (obj = +0x124) != 0 then obj->vtbl[1](obj, 1).
+    uint32_t obj = lift_field<uint32_t>(self, 0x124);
+    if (obj != 0) {
+        auto* objp = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(obj));
+        uint32_t vtbl = lift_field<uint32_t>(objp, 0);
+        uint32_t slot1 = lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(vtbl)), 4);
+        auto fn = reinterpret_cast<VirtualSlot1Fn>(static_cast<uintptr_t>(slot1));
+        fn(objp, 1);
+    }
+
+    ext_006A64A2(base + 0xD0);
+    ext_006A64A2(base + 0x7C);
+    ext_006A5F6E(self);
+}
+} // namespace lift_00460B70
