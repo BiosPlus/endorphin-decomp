@@ -6671,3 +6671,104 @@ extern void* __thiscall fn_007165E0(const void* self, void* out_ptr) {
     return out_ptr;
 }
 } // namespace lift_007165E0
+
+// [0x0071EB40]
+namespace lift_0071EB40 {
+extern int32_t __fastcall ext_006D91C0(void* self);
+extern void* __thiscall ext_006FDF70(void* self, int32_t index);
+extern void* __fastcall ext_00715550(void* self);
+extern int32_t __fastcall ext_006C9FD0(void* self);
+extern void* __thiscall ext_006E9000(void* self, int32_t index);
+extern const char* __fastcall ext_006BADB0(void* self);
+extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+
+// @name sub_0071EB40
+// @summary Collects elements from a container into +0x88 or +0xA0 based on name matching and flag +0x22.
+// @field Unknown +0x22 uint8_t field_0x22
+// @field Unknown +0x88 int32_t field_0x88
+// @field Unknown +0x98 void** field_0x98
+// @field Unknown +0xA0 int32_t field_0xA0
+// @field Unknown +0x118 void* field_0x118
+extern uint8_t __thiscall fn_0071EB40(void* self, void* arg1) {
+    uint8_t result = 0;
+    int32_t outer_count = ext_006D91C0(arg1);
+    if (outer_count <= 0) {
+        return result;
+    }
+
+    for (int32_t i = 0; i < outer_count; ++i) {
+        void* item = ext_006FDF70(arg1, i);
+        void* obj = ext_00715550(item);
+        if (!obj || lift_field<int32_t>(obj, 0x4) == 1) {
+            continue;
+        }
+
+        int32_t inner_count = lift_field<int32_t>(obj, 0x8);
+        for (int32_t j = 0; j < inner_count; ++j) {
+            void** elems = lift_field<void**>(obj, 0x18);
+            void* elem = elems[j];
+
+            if (lift_field<uint8_t>(self, 0x22) == 0) {
+                void* elem_copy = elem;
+                void* arr88 = static_cast<uint8_t*>(self) + 0x88;
+                ext_006D2170(arr88, lift_field<int32_t>(self, 0x88), &elem_copy);
+                continue;
+            }
+
+            bool matched = false;
+            void* f118 = lift_field<void*>(self, 0x118);
+            if (f118) {
+                int32_t cnt118 = ext_006C9FD0(f118);
+                for (int32_t k = 0; k < cnt118; ++k) {
+                    void* other = ext_006E9000(lift_field<void*>(self, 0x118), k);
+                    const char* s1 = ext_006BADB0(other);
+                    const char* s2 = ext_006BADB0(elem);
+                    if (std::strcmp(s2, s1) == 0) {
+                        void* elem_copy = elem;
+                        void* arra0 = static_cast<uint8_t*>(self) + 0xA0;
+                        ext_006D2170(arra0, lift_field<int32_t>(self, 0xA0), &elem_copy);
+                        result = 1;
+                        matched = true;
+                        break;
+                    }
+                }
+            }
+
+            if (!matched) {
+                int32_t cnt88 = lift_field<int32_t>(self, 0x88);
+                for (int32_t k = 0; k < cnt88; ++k) {
+                    void* other = lift_field<void**>(self, 0x98)[k];
+                    const char* s1 = ext_006BADB0(other);
+                    const char* s2 = ext_006BADB0(elem);
+                    if (std::strcmp(s2, s1) == 0) {
+                        void* elem_copy = elem;
+                        void* arra0 = static_cast<uint8_t*>(self) + 0xA0;
+                        ext_006D2170(arra0, lift_field<int32_t>(self, 0xA0), &elem_copy);
+                        result = 1;
+                        break;
+                    }
+                }
+            }
+
+            int32_t cnt88 = lift_field<int32_t>(self, 0x88);
+            bool found = false;
+            if (cnt88 > 0) {
+                void** data88 = lift_field<void**>(self, 0x98);
+                for (int32_t k = 0; k < cnt88; ++k) {
+                    if (data88[k] == elem) {
+                        found = true;
+                        break;
+                    }
+                }
+            }
+            if (!found) {
+                void* elem_copy = elem;
+                void* arr88 = static_cast<uint8_t*>(self) + 0x88;
+                ext_006D2170(arr88, lift_field<int32_t>(self, 0x88), &elem_copy);
+            }
+        }
+    }
+
+    return result;
+}
+} // namespace lift_0071EB40
