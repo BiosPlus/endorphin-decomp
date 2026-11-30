@@ -5433,3 +5433,66 @@ void* fn_0071DBD0(void* self) {
     return self;
 }
 } // namespace lift_0071DBD0
+
+// [0x0071E380]
+namespace lift_0071E380 {
+// @name Unknown::ctorInitTenClampedLists_0071E380
+// @class Unknown
+// @summary Constructor: calls ext_0071EFD0 base init, initializes ten embedded 0x18-byte list sub-objects at +0x28..+0x108 (count 16, arg 4) each self-linked at sub+0x14, stores stack arg at +0x118, sets vtable 0x0099679C and flag bytes at +0x20..+0x24; returns this.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x20 uint8_t field_0x20
+// @field Unknown +0x21 uint8_t field_0x21
+// @field Unknown +0x22 uint8_t field_0x22
+// @field Unknown +0x23 uint8_t field_0x23
+// @field Unknown +0x24 uint8_t field_0x24
+// @field Unknown +0x28 uint8_t field_0x28[0x18]
+// @field Unknown +0x3C void* field_0x3C
+// @field Unknown +0x40 uint8_t field_0x40[0x18]
+// @field Unknown +0x54 void* field_0x54
+// @field Unknown +0x58 uint8_t field_0x58[0x18]
+// @field Unknown +0x6C void* field_0x6C
+// @field Unknown +0x70 uint8_t field_0x70[0x18]
+// @field Unknown +0x84 void* field_0x84
+// @field Unknown +0x88 uint8_t field_0x88[0x18]
+// @field Unknown +0x9C void* field_0x9C
+// @field Unknown +0xA0 uint8_t field_0xA0[0x18]
+// @field Unknown +0xB4 void* field_0xB4
+// @field Unknown +0xB8 uint8_t field_0xB8[0x18]
+// @field Unknown +0xCC void* field_0xCC
+// @field Unknown +0xD0 uint8_t field_0xD0[0x18]
+// @field Unknown +0xE4 void* field_0xE4
+// @field Unknown +0xE8 uint8_t field_0xE8[0x18]
+// @field Unknown +0xFC void* field_0xFC
+// @field Unknown +0x100 uint8_t field_0x100[0x18]
+// @field Unknown +0x114 void* field_0x114
+// @field Unknown +0x118 int32_t field_0x118
+
+void* ext_0071EFD0(void* self);
+void ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+
+void* fn_0071E380(void* self, int32_t arg1) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    ext_0071EFD0(self);
+
+    // Ten embedded list sub-objects, each 0x18 bytes apart, self-linked at sub+0x14.
+    static const int32_t kSubOffsets[10] = {
+        0x28, 0x40, 0x58, 0x70, 0x88, 0xA0, 0xB8, 0xD0, 0xE8, 0x100,
+    };
+    for (int32_t off : kSubOffsets) {
+        uint8_t* sub = base + off;
+        ext_006D2130(sub, 0x10, 4);
+        *reinterpret_cast<void**>(sub + 0x14) = sub + 0x10;
+    }
+
+    *reinterpret_cast<int32_t*>(base + 0x118) = arg1;
+    *reinterpret_cast<uint32_t*>(base + 0x00) = 0x0099679C;
+    *reinterpret_cast<uint8_t*>(base + 0x20) = 1;
+    *reinterpret_cast<uint8_t*>(base + 0x21) = 0;
+    *reinterpret_cast<uint8_t*>(base + 0x22) = 0;
+    *reinterpret_cast<uint8_t*>(base + 0x23) = 0;
+    *reinterpret_cast<uint8_t*>(base + 0x24) = 1;
+
+    return self;
+}
+} // namespace lift_0071E380
