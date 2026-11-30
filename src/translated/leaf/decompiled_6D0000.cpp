@@ -6443,3 +6443,44 @@ bool fn_006D2C90(void) {
     return res;
 }
 } // namespace lift_006D2C90
+
+// [0x006D7500]
+namespace lift_006D7500 {
+extern bool __cdecl ext_00728D90(void);
+extern uint32_t mem_00925284;
+extern uint32_t mem_00B5D770;
+extern double mem_00B5D778;
+extern uint32_t mem_00B5D780;
+extern uint32_t mem_00B5D784;
+
+// @name setField0xFCPtrValue
+// @summary Dereferences the pointer at offset 0xFC and stores a 32-bit value through it
+// @field Unknown +0xFC uint32_t* field_0xFC
+void __thiscall sub_006D7500(void* thisPtr, uint32_t val)
+{
+    uint32_t* target = lift_field<uint32_t*>(thisPtr, 0xfc);
+    *target = val;
+}
+
+static void initHugePos_006D7520()
+{
+    const uint32_t* src = reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(mem_00925284));
+    mem_00B5D780 = src[0];
+    mem_00B5D784 = src[1];
+}
+
+static void initHugeNeg_006D7550()
+{
+    const double* src = reinterpret_cast<const double*>(static_cast<uintptr_t>(mem_00925284));
+    mem_00B5D778 = -(*src);
+}
+
+static void initRef_006D7500()
+{
+    if (mem_00B5D770 == 0) {
+        ext_00728D90();
+    }
+    initHugePos_006D7520();
+    initHugeNeg_006D7550();
+}
+} // namespace lift_006D7500
