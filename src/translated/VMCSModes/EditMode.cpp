@@ -1264,3 +1264,75 @@ void __thiscall fn_004F44D0(void* self, void* arg0) {
     }
 }
 } // namespace lift_004F44D0
+
+// [0x004F3440] VMCSModes::EditMode::vfunc_112 (288 bytes)
+namespace lift_004F3440 {
+// @name VMCSModes::EditMode::vfunc_112
+// @class VMCSModes::EditMode
+// @summary Conditionally runs a re-entrant edit sequence on the container at +0x08 if vtable slot 0x1A0 returns true, updating global nesting depth and edit state.
+// @field VMCSModes::EditMode +0x00 void* vtable
+// @field VMCSModes::EditMode +0x08 void* field_0x08
+
+
+extern int mem_00AD89B4;
+extern int mem_009542B8;
+
+extern void ext_00472350(void* self);
+extern void ext_0046F930(void* self);
+extern void ext_00530290(void* self, uint32_t arg0);
+extern int32_t ext_00594000(void);
+extern void ext_00666120(void* self);
+extern void* ext_006AD190(void* self);
+
+static inline void* vslot(void* obj, ptrdiff_t off) {
+    void* vt = lift_field<void*>(obj, 0);
+    return lift_field<void*>(vt, off);
+}
+
+void fn_004F3440(void* self) {
+    if (!reinterpret_cast<uint8_t (*)(void*)>(vslot(self, 0x1A0))(self))
+        return;
+
+    void* a   = lift_field<void*>(self, 0x08);
+    void* ctx = lift_field<void*>(a, 0x14);
+
+    if (ctx) {
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(ctx, 0x153) = 1;
+            ext_00472350(ctx);
+        }
+        mem_00AD89B4 += 1;
+    }
+
+    void* c = lift_field<void*>(ctx, 0x30);
+    int32_t ebx = mem_009542B8;
+    void* d = reinterpret_cast<void* (*)(void*)>(vslot(c, 0xB4))(c);
+    if (d)
+        ebx = lift_field<int32_t>(d, 0x38);
+
+    reinterpret_cast<void (*)(void*)>(vslot(self, 0xD4))(self);
+
+    ext_00666120(lift_field<void*>(lift_field<void*>(self, 0x08), 0x38));
+
+    int32_t g = ext_00594000();
+    void* base = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(g)));
+    void* obj = lift_field<void*>(base, 0x26C);
+    lift_field<uint8_t>(obj, 0x04) = 1;
+
+    void* s = ext_006AD190(lift_field<void*>(lift_field<void*>(self, 0x08), 0x14));
+    reinterpret_cast<void (*)(void*, int)>(vslot(s, 0x38))(s, 1);
+    reinterpret_cast<void (*)(void*)>(vslot(s, 0xD8))(s);
+    reinterpret_cast<void (*)(void*)>(vslot(s, 0x3C))(s);
+
+    if (d)
+        ext_00530290(d, static_cast<uint32_t>(ebx));
+
+    if (ctx) {
+        mem_00AD89B4 -= 1;
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(ctx, 0x153) = 0;
+            ext_0046F930(ctx);
+        }
+    }
+}
+} // namespace lift_004F3440
