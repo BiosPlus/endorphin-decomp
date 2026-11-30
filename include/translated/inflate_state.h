@@ -8,8 +8,12 @@
 // Recovered field layout for inflate_state:
 namespace lifted_layout {
 struct inflate_state_Fields {
+    // +0x0   uint32_t                 mode  (evidence: 0x007C15F0)
     // +0x8   int32_t                  wrap  (evidence: 0x007BFE40)
     // +0x1C  int32_t                  wbits  (evidence: 0x007BFE40)
     // +0x2C  void*                    window  (evidence: 0x007BFE40)
+    // +0x30  uint32_t                 hold  (evidence: 0x007C15F0)
+    // +0x34  uint32_t                 bits  (evidence: 0x007C15F0)
+    // +0x60  uint32_t                 have  (evidence: 0x007C15F0)
 };
 } // namespace lifted_layout
