@@ -5553,3 +5553,32 @@ void fn_00670F10(void* self) {
     lift_field<uint32_t>(self, 0x10) = 0;
 }
 } // namespace lift_00670F10
+
+// [0x00671040] sub_00671040 (104 bytes)
+namespace lift_00671040 {
+// Known callee 0x0065F440: sub_0065F440 (Stores address of mem_0093BF24 into field at offset +0x0.)
+extern void ext_0065F440(void* self);
+// Known callee 0x00670F10: Unknown::freeAlignedBlocksAndReset_00670F10 (Asserts the [first,last) range at this+0x8..0xC is valid, aligned-frees every block pointer in it, clears the sub-object at this+0x14, frees the first pointer's buffer via the MFC80 thunk, and zeroes this+0x8/0xC/0x10.)
+extern void ext_00670F10(void* self);
+
+// @name Unknown::cleanupSubObjects_00671040
+// @class Unknown
+// @summary Releases the block range at this+0x8 and runs the sub-object cleanup at this+0x4; a null this only runs the +0x4 cleanup with a null argument.
+// @field Unknown +0x04 uint8_t field_0x04
+// @field Unknown +0x08 uint8_t field_0x08
+void fn_00671040(void* self) {
+    // Address-of-subobject helper: avoids UB from pointer arithmetic on a null base.
+    auto subobject = [](void* base, uintptr_t off) -> void* {
+        return reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(base) + off);
+    };
+
+    ext_00670F10(subobject(self, 0x08));
+
+    if (self == nullptr) {
+        ext_0065F440(nullptr);
+        return;
+    }
+
+    ext_0065F440(subobject(self, 0x04));
+}
+} // namespace lift_00671040
