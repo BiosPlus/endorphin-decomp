@@ -179,3 +179,65 @@ void fn_0040D290(void* self) {
     (void)mem_00924FF4;
 }
 } // namespace lift_0040D290
+
+// [0x0040E5C0]
+namespace lift_0040E5C0 {
+// @name NewCharacterDialog::vfunc_86
+// @class NewCharacterDialog
+// @summary Updates character dialog path fields by checking asset existence or extracting the filename from field_0x340.
+// @field NewCharacterDialog +0x2B4 void* field_0x2B4
+// @field NewCharacterDialog +0x2D0 void* field_0x2D0
+// @field NewCharacterDialog +0x2EC void* field_0x2EC
+// @field NewCharacterDialog +0x308 void* field_0x308
+// @field NewCharacterDialog +0x324 void* field_0x324
+// @field NewCharacterDialog +0x340 void* field_0x340
+
+
+extern void __thiscall ext_0040E2F0(void* self);
+extern uint8_t __thiscall ext_0040B860(void* self);
+extern uint8_t __thiscall ext_0040B010(void* self, const void* arg0, int arg1);
+extern uint8_t __thiscall ext_0040B880(void* self);
+extern void* ext_006639E0(void* out_str, const char* path);
+
+extern uint32_t mem_00924FD4;
+extern uint32_t mem_00924FDC;
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_00924FF4;
+
+void __thiscall fn_0040E5C0(void* self) {
+    ext_0040E2F0(self);
+
+    uint8_t* base = reinterpret_cast<uint8_t*>(self);
+    using AssignCStrFn = void* (__thiscall*)(void*, const char*);
+
+    if (ext_0040B860(self) != 0) {
+        void* field_2b4 = base + 0x2B4;
+        if (ext_0040B010(self, field_2b4, 1) != 0 &&
+            ext_0040B010(self, field_2b4, 0) == 0) {
+            const char* default_str = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00928B5D));
+            auto assign_cstr = reinterpret_cast<AssignCStrFn>(static_cast<uintptr_t>(mem_00924FD4));
+            assign_cstr(base + 0x2D0, default_str);
+            assign_cstr(base + 0x2EC, default_str);
+            return;
+        }
+    }
+
+    if (ext_0040B880(self) != 0) {
+        using CStrFn = const char* (__thiscall*)(void*);
+        using AssignStrFn = void* (__thiscall*)(void*, const void*);
+        using DtorFn = void (__thiscall*)(void*);
+
+        void* field_340 = base + 0x340;
+        const char* path = reinterpret_cast<CStrFn>(static_cast<uintptr_t>(mem_00924FF0))(field_340);
+
+        uint8_t tmp_str[32];
+        void* filename = ext_006639E0(tmp_str, path);
+
+        auto assign_str = reinterpret_cast<AssignStrFn>(static_cast<uintptr_t>(mem_00924FDC));
+        assign_str(base + 0x308, filename);
+
+        reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924FF4))(tmp_str);
+        assign_str(base + 0x324, field_340);
+    }
+}
+} // namespace lift_0040E5C0
