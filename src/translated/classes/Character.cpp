@@ -17,3 +17,40 @@ void* fn_0065F450(void* self, void* a1, uint32_t a2) {
     return a1;
 }
 } // namespace lift_0065F450
+
+// [0x006248E0]
+namespace lift_006248E0 {
+// @name Character::findSymbol
+// @class Character
+// @summary Looks up a symbol by name in the character's symbol map or returns built-in symbol pointers.
+// @field Character +0x28 void* field_0x28
+// @field Character +0x38 void* field_0x38
+// @field Character +0x48 TreeMap field_0x48
+
+
+struct MsvcStringStorage {
+    uint8_t data[0x1c];
+};
+
+extern void* ext_005DF5C0(void* self, MsvcStringStorage key);
+extern void (*mem_00924FE0)(void* dst, const void* src);
+extern uint8_t (*mem_00924FC0)(const void* lhs, const char* rhs);
+extern const char* mem_00B4B18C;
+extern const char* mem_00B4B190;
+
+void* fn_006248E0(void* self, const void* key) {
+    uint8_t* obj = static_cast<uint8_t*>(self);
+    MsvcStringStorage keyCopy{};
+    mem_00924FE0(&keyCopy, key);
+    if (void* found = ext_005DF5C0(obj + 0x48, keyCopy)) {
+        return found;
+    }
+    if (mem_00924FC0(key, mem_00B4B18C)) {
+        return obj + 0x28;
+    }
+    if (mem_00924FC0(key, mem_00B4B190)) {
+        return obj + 0x38;
+    }
+    return nullptr;
+}
+} // namespace lift_006248E0
