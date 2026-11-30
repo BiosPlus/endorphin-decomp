@@ -4985,3 +4985,68 @@ void fn_006867B0(void* self) {
     lift_field<DWORD>(self, 0xC) = 0;
 }
 } // namespace lift_006867B0
+
+// [0x0068ED90] sub_0068ED90 (205 bytes)
+namespace lift_0068ED90 {
+// @name Unknown::registerBuiltinNameTable_0068ED90
+// @class Unknown
+// @summary Builds a temporary std::string from a literal, registers it via the StaticRegistry helper, then inserts a fixed table of C-string names into the sorted containers.
+
+// IAT slot: std::string(const char*) constructor (MSVCP80).
+extern uint32_t mem_00924FE4;
+
+extern void ext_0068EBE0();                                   // StaticRegistry::registerTypeNameEntry (stack-frame argument)
+extern void* ext_006798D0(void* out, uint32_t flag);          // one-time guarded init, returns global container
+extern void ext_0068ECD0(void* self, void* out, uint32_t key); // Unknown::lookupStringKeyedValue clone
+extern void ext_0068E540(void* self, const char* name);       // InsertCStringIntoSortedVectorStaticInit
+extern void ext_0068E5F0(uint32_t this_ptr, uint32_t arg0);   // InvokeWithStaticInitAndStringArg clone
+extern void ext_0068E670(uint32_t this_ptr, uint32_t arg0);   // InvokeWithStaticInitAndStringArg clone
+extern void ext_0068E6F0(void* self, const char* name);       // InsertCStringIntoSortedVectorWithStaticSlot
+extern void ext_0068E7A0(uint32_t this_ptr, uint32_t arg0);   // InvokeWithStaticInitAndStringArg clone
+extern void ext_0068E820(void* self, const char* a1);         // InsertCStringIntoSortedVectorWithStaticAlloc
+extern void ext_0068E8D0(uint32_t this_ptr, uint32_t arg0);   // InvokeWithStaticInitAndStringArg clone
+extern void ext_0068E950(void* self, const char* a1);         // InsertCStringIntoSortedVectorStaticCtx
+extern void ext_0068EA00(void* self, const char* name);       // insertUniqueNameOrThrow
+extern void ext_0068EAB0(void* self, const char* a1);         // InsertCStringIntoSortedVectorWithStaticInit
+extern void ext_0068EB60(uint32_t this_ptr, uint32_t arg0);   // InvokeWithStaticInitAndStringArg clone
+
+namespace {
+
+// Literal string addresses from .rdata (VA constants in the original asm).
+inline const char* lit(uintptr_t va) {
+    return reinterpret_cast<const char*>(va);
+}
+
+inline uint32_t addr32(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+} // namespace
+
+void fn_0068ED90(void) {
+    // 0x1c-byte std::string temporary on the stack.
+    alignas(4) uint8_t frame[0x20] = {};
+    uint8_t* const str = frame;          // std::string temp at [esp]
+    uint8_t* const slot = frame + 4;     // "lea ecx,[esp+4]" base for thiscall helpers
+
+    using StrCtor = void(__thiscall*)(void* self, const char* s);
+    (*reinterpret_cast<StrCtor*>(&mem_00924FE4))(str, lit(0x00928B5D));
+
+    ext_0068EBE0();
+
+    void* container = ext_006798D0(str, 0);
+    ext_0068ECD0(container, str, 0);
+
+    ext_0068E540(slot, lit(0x0098EA84));
+    ext_0068E5F0(addr32(slot), 0x0098EA7C);
+    ext_0068E670(addr32(slot), 0x0098EA74);
+    ext_0068E6F0(slot, lit(0x0098EA68));
+    ext_0068E7A0(addr32(slot), 0x0098EA5C);
+    ext_0068E820(slot, lit(0x0098EA50));
+    ext_0068E8D0(addr32(slot), 0x0098EA48);
+    ext_0068E950(slot, lit(0x0098EA3C));
+    ext_0068EA00(slot, lit(0x0098EA30));
+    ext_0068EAB0(slot, lit(0x0098EA28));
+    ext_0068EB60(addr32(slot), 0x0098EA1C);
+}
+} // namespace lift_0068ED90
