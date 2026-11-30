@@ -1,5 +1,6 @@
 // Lifted C++ translation unit: lifted/Commands/SetTriggeredEventEnabledCommand.cpp
 #include "lift_compat.h"
+#include <sstream>
 
 // [0x0048EB50]
 namespace lift_0048EB50 {
@@ -163,3 +164,37 @@ uint32_t fn_0048F240(void* self) {
     return reinterpret_cast<VFnRet>(lift_field<uintptr_t>(vt3, 0x4))(sub2);
 }
 } // namespace lift_0048F240
+
+// [0x0048E860] Commands::SetTriggeredEventEnabledCommand::vfunc_3 (182 bytes)
+namespace lift_0048E860 {
+extern void* ext_00435D00(void* os, const char* text);
+// MSVCP80 import slots used by the original (ostringstream ctor/str()/dtor, and ostream::operator<<(bool)).
+// Replaced here by std::ostringstream; the slot addresses are kept as references for differential mapping.
+extern int mem_00924E4C;
+extern int mem_00924E54;
+extern int mem_00924E58;
+extern int mem_00925000;
+
+// @name Commands::SetTriggeredEventEnabledCommand::vfunc_3
+// @class Commands::SetTriggeredEventEnabledCommand
+// @summary Builds the string "Enable Event<bool>" or "Disable Event<bool>" via an ostringstream based on field_0x14 and returns it through the sret buffer.
+// @field Commands::SetTriggeredEventEnabledCommand +0x14 uint8_t field_0x14
+void* __thiscall fn_0048E860(void* self, void* out) {
+    (void)&mem_00924E4C; // ostringstream ctor slot
+    std::ostringstream ss;
+    (void)&mem_00924E54; // str() slot
+    (void)&mem_00924E58; // dtor slot
+    (void)&mem_00925000; // ostream::operator<<(bool) slot
+
+    const uint8_t enabled = lift_field<uint8_t>(self, 0x14);
+    // Text literals at VAs 0x0093E6B4 ("Enable Event") and 0x0093E6A4 (.rdata, "Disable Event").
+    const uintptr_t text_va = enabled ? 0x0093E6B4u : 0x0093E6A4u;
+    const char* text = reinterpret_cast<const char*>(text_va);
+    ext_00435D00(&ss, text);
+    ss << (enabled != 0);
+
+    // sret: construct the returned std::string in place in the caller's buffer.
+    new (out) std::string(ss.str());
+    return out;
+}
+} // namespace lift_0048E860
