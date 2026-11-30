@@ -5437,3 +5437,28 @@ void __thiscall fn_005CFFE0(void* self, const float* dir) {
     setMatrix(transform, 0, mat, mem_00B40644);
 }
 } // namespace lift_005CFFE0
+
+// [0x005CFBE0]
+namespace lift_005CFBE0 {
+// @name getInvertedTransform
+// @summary Fetches a 64-byte transform via vtable+0x14 on subobject +0x4, copies it to +0x284, inverts it in place, and returns &field_0x284.
+// @field unknown +0x04 void* field_0x04
+// @field unknown +0x284 uint8_t[64] field_0x284
+
+
+extern uint32_t mem_00B40644;
+extern void __thiscall ext_0067E880(void* self);
+
+void* __thiscall fn_005CFBE0(void* self) {
+    auto* subobj = reinterpret_cast<uint8_t*>(self) + 0x4;
+    auto* vtable = *reinterpret_cast<void***>(subobj);
+    using GetTransformFn = void* (__thiscall*)(void*, uint32_t);
+    auto get_transform = reinterpret_cast<GetTransformFn>(vtable[0x14 / 4]);
+    void* src = get_transform(subobj, mem_00B40644);
+
+    void* dst = reinterpret_cast<uint8_t*>(self) + 0x284;
+    std::memcpy(dst, src, 0x10 * sizeof(uint32_t));
+    ext_0067E880(dst);
+    return dst;
+}
+} // namespace lift_005CFBE0
