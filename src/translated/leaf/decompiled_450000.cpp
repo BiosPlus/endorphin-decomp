@@ -3378,3 +3378,56 @@ void __thiscall fn_0045C260(void* self, uint32_t arg1, uint32_t arg2, uint32_t a
     reinterpret_cast<void(__thiscall*)(void*, void*)>(vt[0])(lift_field<void*>(self, 0x54), forwarded);
 }
 } // namespace lift_0045C260
+
+// [0x00451670]
+namespace lift_00451670 {
+extern void (__cdecl *mem_00925134)();
+extern int (__cdecl *mem_009251EC)(void* dest, size_t destsz, const void* src, size_t count);
+
+// @name Vector::eraseValue
+// @class Vector
+// @summary Searches for *target in the vector [begin, end) and erases the first matching element if found.
+// @field Vector +0x04 uint32_t* begin
+// @field Vector +0x08 uint32_t* end
+void __thiscall fn_00451670(void* self, const uint32_t* target) {
+    uint8_t* base = reinterpret_cast<uint8_t*>(self);
+    uint32_t* end = *reinterpret_cast<uint32_t**>(base + 0x08);
+    uint32_t* begin = *reinterpret_cast<uint32_t**>(base + 0x04);
+
+    if (begin > end) {
+        mem_00925134();
+    }
+
+    uint32_t* it = *reinterpret_cast<uint32_t**>(base + 0x04);
+    if (it > *reinterpret_cast<uint32_t**>(base + 0x08)) {
+        mem_00925134();
+    }
+
+    if (it != end) {
+        uint32_t val = *target;
+        while (it != end) {
+            if (*it == val) {
+                break;
+            }
+            ++it;
+        }
+    }
+
+    uint32_t* cur_end = *reinterpret_cast<uint32_t**>(base + 0x08);
+    if (*reinterpret_cast<uint32_t**>(base + 0x04) > cur_end) {
+        mem_00925134();
+    }
+    if (!self) {
+        mem_00925134();
+    }
+
+    if (it != cur_end) {
+        ptrdiff_t count = cur_end - (it + 1);
+        if (count > 0) {
+            size_t bytes = static_cast<size_t>(count) * 4;
+            mem_009251EC(it, bytes, it + 1, bytes);
+        }
+        *reinterpret_cast<uint32_t**>(base + 0x08) = cur_end - 1;
+    }
+}
+} // namespace lift_00451670
