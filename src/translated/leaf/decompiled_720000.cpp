@@ -3246,3 +3246,39 @@ extern uint8_t __thiscall fn_00725840(void* self, uint32_t arg1, uint32_t arg2) 
     return 1;
 }
 } // namespace lift_00725840
+
+// [0x007257F0]
+namespace lift_007257F0 {
+// @name Unknown::writeKeyBlockAndFooter
+// @class Unknown
+// @summary Builds a 16-byte key block, writes it to the stream, and writes the header/footer.
+// @field Unknown +0x10 void* field_0x10
+// @field Unknown +0x1a4 uint32_t* field_0x1a4
+// @field Unknown +0x1bc uint32_t* field_0x1bc
+// @field Unknown +0x1c4 int32_t field_0x1c4
+
+
+extern void __fastcall ext_00725BE0(void* self, void* /*edx*/, uint8_t* out);
+extern void __fastcall ext_00725840(void* self, void* /*edx*/, uint32_t arg0, uint32_t arg1);
+
+void __fastcall fn_007257F0(void* self, void* /*edx*/) {
+    uint8_t keyBlock[16];
+    ext_00725BE0(self, nullptr, keyBlock);
+
+    void* stream = lift_field<void*>(self, 0x10);
+    using StreamWriteFn = void(__fastcall*)(void* self, void* /*edx*/, const void* buf, uint32_t size);
+    void** vtbl = *reinterpret_cast<void***>(stream);
+    reinterpret_cast<StreamWriteFn>(vtbl[0x1c / 4])(stream, nullptr, keyBlock, 0x10);
+
+    int32_t index = lift_field<int32_t>(self, 0x1c4);
+    uint32_t arg0 = 0;
+    if (index > 0) {
+        uint32_t* arrA = lift_field<uint32_t*>(self, 0x1a4);
+        arg0 = arrA[index];
+    }
+    uint32_t* arrB = lift_field<uint32_t*>(self, 0x1bc);
+    uint32_t arg1 = arrB[index];
+
+    ext_00725840(self, nullptr, arg0, arg1);
+}
+} // namespace lift_007257F0
