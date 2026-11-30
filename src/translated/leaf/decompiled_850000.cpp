@@ -4394,3 +4394,88 @@ void fn_0085A650(void* self) {
     (void)ext_00859730(self);
 }
 } // namespace lift_0085A650
+
+// [0x0085CF60] sub_0085CF60 (342 bytes)
+namespace lift_0085CF60 {
+extern void* ext_0081CEBA(uint32_t size);  // allocator, called with 0x1c
+extern void ext_0084D8E8(void* p);         // release
+
+// @name TlvNode::parse
+// @class TlvNode
+// @summary Parses one BER-style TLV element (tag, length, value) from a buffer of `limit` bytes; constructed elements recurse, and the consumed byte count is written to *out.
+// @field TlvNode +0x00 uint32_t tag
+// @field TlvNode +0x04 uint32_t length
+// @field TlvNode +0x08 uint32_t payload
+// @field TlvNode +0x0c uint32_t field_0x0c
+// @field TlvNode +0x10 uint32_t field_0x10
+// @field TlvNode +0x14 uint32_t child
+// @field TlvNode +0x18 uint32_t next
+void* fn_0085CF60(const uint8_t* p, uint32_t limit, uint32_t* out) {
+    uint32_t consumed_child = 0;  // local at [esp+0x10]
+    uint32_t len_bytes = 0;       // ebx: number of extra length bytes (long form)
+
+    void* node = ext_0081CEBA(0x1c);
+    if (!node) {
+        return nullptr;
+    }
+
+    // tag byte
+    const uint32_t tag = p[0];
+    ++p;
+    lift_field<uint32_t>(node, 0x00) = tag;
+    lift_field<uint32_t>(node, 0x04) = 0;
+    lift_field<uint32_t>(node, 0x08) = 0;
+    lift_field<uint32_t>(node, 0x14) = 0;
+    lift_field<uint32_t>(node, 0x18) = 0;
+    lift_field<uint32_t>(node, 0x10) = 0;
+    lift_field<uint32_t>(node, 0x0c) = 1;
+
+    // length: short form (bit7 clear) or long form (low 7 bits = byte count)
+    const uint8_t hdr = p[0];
+    if (hdr & 0x80) {
+        len_bytes = hdr & 0x7f;
+        uint32_t value = 0;
+        for (uint32_t i = 0; i < len_bytes; ++i) {
+            value = (value << 8) | p[i + 1];
+            lift_field<uint32_t>(node, 0x04) = value;
+        }
+    } else {
+        lift_field<uint32_t>(node, 0x04) = hdr;
+    }
+
+    const uint32_t length = lift_field<uint32_t>(node, 0x04);
+    if (limit < length) {
+        ext_0084D8E8(node);
+        return nullptr;
+    }
+
+    uint32_t consumed = len_bytes + 2;                  // tag + length header
+    const uint8_t* cur = p + len_bytes + 1;             // start of payload
+    const uint8_t* payload = cur;
+
+    if (lift_field<uint32_t>(node, 0x00) & 0x20) {
+        // constructed: parse the payload as a child element
+        void* child = fn_0085CF60(payload, length, &consumed_child);
+        lift_field<uint32_t>(node, 0x14) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(child));
+        consumed += consumed_child;
+        cur += consumed_child;
+    } else {
+        // primitive: remember where the payload is
+        lift_field<uint32_t>(node, 0x08) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(payload));
+        consumed += length;
+        cur += length;
+    }
+
+    // more data after this element: parse the sibling
+    if (limit > consumed) {
+        void* next = fn_0085CF60(cur, limit - consumed, &consumed_child);
+        lift_field<uint32_t>(node, 0x18) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(next));
+        consumed += consumed_child;
+    }
+
+    if (out) {
+        *out = consumed;
+    }
+    return node;
+}
+} // namespace lift_0085CF60
