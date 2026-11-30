@@ -6391,3 +6391,79 @@ void fn_00448C90(void* self, uint32_t negate) {
     cstr_dtor(text);
 }
 } // namespace lift_00448C90
+
+// [0x00447680] sub_00447680 (329 bytes)
+namespace lift_00447680 {
+// Known callee 0x006A6220: thunk_MFC80_ord_516 (IAT jump thunk forwarding to MFC80!ord_516.)
+extern void ext_006A6220();
+// Known callee 0x006A5C6E: thunk_MFC80_ord_572 (IAT jump thunk forwarding to MFC80!ord_572.)
+// Thiscall-style: object pointer is passed in ecx.
+extern void __fastcall ext_006A5C6E(void* self);
+
+// @name Unknown::initVtablesAndSubobjects_00447680
+// @class Unknown
+// @summary Stamps the object's vtable pointer, zeroes the +0x88 slot, runs the MFC80 base-init thunk on ten embedded subobjects (each followed by a vtable stamp), clears the flag at +0x3D4, and returns self.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x88 uint32_t field_0x88
+// @field Unknown +0x8C uint32_t subobj0_vtable
+// @field Unknown +0xE0 uint32_t subobj1_vtable
+// @field Unknown +0x134 uint32_t subobj2_vtable
+// @field Unknown +0x188 uint32_t subobj3_vtable
+// @field Unknown +0x1DC uint32_t subobj4_vtable
+// @field Unknown +0x230 uint32_t subobj5_vtable
+// @field Unknown +0x284 uint32_t subobj6_vtable
+// @field Unknown +0x2D8 uint32_t subobj7_vtable
+// @field Unknown +0x32C uint32_t subobj8_vtable
+// @field Unknown +0x380 uint32_t subobj9_vtable
+// @field Unknown +0x3D4 uint8_t field_0x3d4
+void* fn_00447680(void* self) {
+    ext_006A6220();
+
+    lift_field<uint32_t>(self, 0x00) = 0x00932C8Cu;
+    lift_field<uint32_t>(self, 0x88) = 0u;
+
+    void* sub8c = static_cast<uint8_t*>(self) + 0x8C;
+    ext_006A5C6E(sub8c);
+    lift_field<uint32_t>(sub8c, 0x00) = 0x00929E0Cu;
+
+    void* sub0e0 = static_cast<uint8_t*>(self) + 0xE0;
+    ext_006A5C6E(sub0e0);
+    lift_field<uint32_t>(sub0e0, 0x00) = 0x00929E0Cu;
+
+    void* sub134 = static_cast<uint8_t*>(self) + 0x134;
+    ext_006A5C6E(sub134);
+    lift_field<uint32_t>(sub134, 0x00) = 0x00929E0Cu;
+
+    void* sub188 = static_cast<uint8_t*>(self) + 0x188;
+    ext_006A5C6E(sub188);
+    lift_field<uint32_t>(sub188, 0x00) = 0x00929E0Cu;
+
+    void* sub1dc = static_cast<uint8_t*>(self) + 0x1DC;
+    ext_006A5C6E(sub1dc);
+    lift_field<uint32_t>(sub1dc, 0x00) = 0x009287E4u;
+
+    void* sub230 = static_cast<uint8_t*>(self) + 0x230;
+    ext_006A5C6E(sub230);
+    lift_field<uint32_t>(sub230, 0x00) = 0x00929E0Cu;
+
+    void* sub284 = static_cast<uint8_t*>(self) + 0x284;
+    ext_006A5C6E(sub284);
+    lift_field<uint32_t>(sub284, 0x00) = 0x00929E0Cu;
+
+    void* sub2d8 = static_cast<uint8_t*>(self) + 0x2D8;
+    ext_006A5C6E(sub2d8);
+    lift_field<uint32_t>(sub2d8, 0x00) = 0x00929E0Cu;
+
+    void* sub32c = static_cast<uint8_t*>(self) + 0x32C;
+    ext_006A5C6E(sub32c);
+    lift_field<uint32_t>(sub32c, 0x00) = 0x00929E0Cu;
+
+    void* sub380 = static_cast<uint8_t*>(self) + 0x380;
+    ext_006A5C6E(sub380);
+    lift_field<uint32_t>(sub380, 0x00) = 0x009287E4u;
+
+    lift_field<uint8_t>(self, 0x3D4) = 0;
+
+    return self;
+}
+} // namespace lift_00447680
