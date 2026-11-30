@@ -494,6 +494,7 @@ struct Unknown_Fields {
     // +0x4   uint32_t                 rangeLength  (evidence: 0x006BA4D0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t*                rangeStartB  (evidence: 0x007C79E0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    range_0x04  (evidence: 0x00620350) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t*                 recordsBegin  (evidence: 0x0048B890) // CONFLICT: multiple definitions at +0x4
     // +0x4   int32_t                  rectLeft  (evidence: 0x00540DD0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 refCount  (evidence: 0x00666170) // CONFLICT: multiple definitions at +0x4
     // +0x4   Container                registry  (evidence: 0x0062FC30) // CONFLICT: multiple definitions at +0x4
@@ -711,6 +712,7 @@ struct Unknown_Fields {
     // +0x8   uint32_t*                rangeCountB  (evidence: 0x007C79E0) // CONFLICT: multiple definitions at +0x8
     // +0x8   DWORD                    rangeEnd  (evidence: 0x004D9A00) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    rangeEnd  (evidence: 0x00505F00) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint8_t*                 recordsEnd  (evidence: 0x0048B890) // CONFLICT: multiple definitions at +0x8
     // +0x8   int32_t                  rectTop  (evidence: 0x00540DD0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    resolvedA  (evidence: 0x0050F7B0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void* field_0x08 (subobject field; old value released, then replaced with result)  (evidence: 0x0072B1E0) // CONFLICT: multiple definitions at +0x8
@@ -877,6 +879,7 @@ struct Unknown_Fields {
     // +0xC   void*                    rangeCap  (evidence: 0x00505F00) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 rangeEnd  (evidence: 0x00412D70) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 rangeFirst  (evidence: 0x004F0250) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint8_t*                 recordsCap  (evidence: 0x0048B890) // CONFLICT: multiple definitions at +0xC
     // +0xC   void* field_0x0c (address taken only; no type information recovered)  (evidence: 0x00440770, 0x00441C10) // CONFLICT: multiple definitions at +0xC
     // +0xC   int32_t                  rectRight  (evidence: 0x00540DD0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint8_t                  result  (evidence: 0x0053A5E0) // CONFLICT: multiple definitions at +0xC

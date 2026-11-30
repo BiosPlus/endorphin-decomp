@@ -7189,3 +7189,83 @@ void __thiscall fn_00486520(void* self) {
     ext_00665810(base);
 }
 } // namespace lift_00486520
+
+// [0x0048B890] sub_0048B890 (321 bytes)
+namespace lift_0048B890 {
+extern void ext_0048B730(void* self);
+extern void* ext_00489A80(const void* first, const void* last, void* out);
+extern int32_t ext_00553E40(void* self);
+extern void ext_006A5C5C(void* ptr);
+extern bool ext_004898A0(void* self, uint32_t count);
+extern void* ext_0048A9C0(void* self, const void* first, const void* last, void* out);
+
+namespace {
+
+constexpr std::ptrdiff_t kRecordSize = 20;
+
+// (last - first) / 20 with signed truncation, or 0 for a null first.
+int32_t recordCount(const uint8_t* first, const uint8_t* last) {
+    if (first == nullptr) {
+        return 0;
+    }
+    return static_cast<int32_t>(last - first) / static_cast<int32_t>(kRecordSize);
+}
+
+} // namespace
+
+// @name Unknown::assignRecords_0048B890
+// @class Unknown
+// @summary Copy-assigns this 20-byte record vector from other (self != other): handles empty sources, copies in place when capacity allows, otherwise reallocates via reserve; returns self.
+// @field Unknown +0x04 uint8_t* recordsBegin
+// @field Unknown +0x08 uint8_t* recordsEnd
+// @field Unknown +0x0C uint8_t* recordsCap
+void* fn_0048B890(void* self, void* other) {
+    if (self == other) {
+        return self;
+    }
+
+    uint8_t* const srcBegin = lift_field<uint8_t*>(other, 0x04);
+    uint8_t* const srcEnd = lift_field<uint8_t*>(other, 0x08);
+    if (srcBegin == nullptr) {
+        ext_0048B730(self);
+        return self;
+    }
+    const int32_t srcCount = recordCount(srcBegin, srcEnd);
+    if (srcCount == 0) {
+        ext_0048B730(self);
+        return self;
+    }
+
+    uint8_t*& dstBegin = lift_field<uint8_t*>(self, 0x04);
+    uint8_t*& dstEnd = lift_field<uint8_t*>(self, 0x08);
+    uint8_t*& dstCap = lift_field<uint8_t*>(self, 0x0C);
+
+    // Enough existing records: copy in place and set end.
+    const int32_t dstSize = recordCount(dstBegin, dstEnd);
+    if (srcCount <= dstSize) {
+        ext_00489A80(srcBegin, srcEnd, dstBegin);
+        dstEnd = dstBegin + static_cast<std::ptrdiff_t>(srcCount) * kRecordSize;
+        return self;
+    }
+
+    // Fits in existing capacity: copy the first `keep` records, then append the rest.
+    const int32_t dstCapCount = recordCount(dstBegin, dstCap);
+    if (srcCount <= dstCapCount) {
+        const int32_t keep = ext_00553E40(self);
+        const uint8_t* const split = srcBegin + static_cast<std::ptrdiff_t>(keep) * kRecordSize;
+        ext_00489A80(srcBegin, split, dstBegin);
+        dstEnd = static_cast<uint8_t*>(ext_0048A9C0(self, split, srcEnd, dstEnd));
+        return self;
+    }
+
+    // Needs reallocation: release old storage, reserve, then copy everything.
+    if (dstBegin != nullptr) {
+        ext_006A5C5C(dstBegin);
+    }
+    const uint32_t otherCount = static_cast<uint32_t>(ext_00553E40(other));
+    if (ext_004898A0(self, otherCount)) {
+        dstEnd = static_cast<uint8_t*>(ext_0048A9C0(self, srcBegin, srcEnd, dstBegin));
+    }
+    return self;
+}
+} // namespace lift_0048B890
