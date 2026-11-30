@@ -114,3 +114,44 @@ int SelectionTool_vfunc_15(void* self, int a1, const int32_t* pos, uint32_t flag
     return 1;
 }
 } // namespace lift_0053FA10
+
+// [0x0053F900] SelectionTool::vfunc_3 (90 bytes)
+namespace lift_0053F900 {
+// Known callee 0x00640110: Unknown::findOrCreateChild_00640110 (Looks up an element by name via ext_0063F620; if that result (or the receiver) is a sentinel, allocates a 0x3c-byte child built from the name, appends the result to self+0x3c, and returns it (null on allocation failure). Sentinel receivers return 0x00B53A34.)
+extern void* ext_00640110(void* self, int name);
+// Known callee 0x00640A50: FormatAndAssignChildName (Formats the int argument into a 16-byte buffer with sprintf and assigns the result as the child name of the object referenced by the first argument.)
+extern void ext_00640A50(void* unused, int a1);
+// Known callee 0x00640AA0: ResetChildFromFormattedId (Formats the integer argument with the rdata format string into a 16-byte buffer and passes it to ResetChildAndAssignName on the address of the first argument.)
+extern void ext_00640AA0(void* a, uint32_t b);
+extern int mem_00A9F8A0;
+extern int mem_00A44B84;
+extern int mem_00AF1420;
+extern int mem_00AF1424;
+extern int mem_00A9F6E0;
+
+// @name SelectionTool::vfunc_3
+// @class SelectionTool
+// @summary Resolves a child named by the global string constant (via findOrCreateChild), formats the global int id into its name, then resets a child named from the element count of the global range (begin/end pointers) and returns the argument.
+
+void* __thiscall fn_0053F900(void* self, void* a1) {
+    (void)self;
+    void* const target = a1;
+
+    // First lookup: name taken from the global at 0x00A9F8A0.
+    void* const child = ext_00640110(target, mem_00A9F8A0);
+    ext_00640A50(child, mem_00A44B84);
+
+    // Element count of the global range [begin, end) in 4-byte units; 0 if begin is null.
+    int32_t count = 0;
+    const uint32_t begin = static_cast<uint32_t>(mem_00AF1420);
+    if (begin != 0) {
+        const uint32_t end = static_cast<uint32_t>(mem_00AF1424);
+        count = static_cast<int32_t>(end - begin) >> 2;
+    }
+
+    void* const child2 = ext_00640110(target, mem_00A9F6E0);
+    ext_00640AA0(child2, static_cast<uint32_t>(count));
+
+    return target;
+}
+} // namespace lift_0053F900
