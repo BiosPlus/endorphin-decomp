@@ -3195,3 +3195,51 @@ void fn_00610390() {
     ext_00610290(std::string(reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9ED44))), 0);
 }
 } // namespace lift_00610390
+
+// [0x0061CF90] sub_0061CF90 (170 bytes)
+namespace lift_0061CF90 {
+// Known callee 0x005B11E0: ReadFloatArrayElement (Returns float element `index` from the float array at this+0x10 (thiscall, ret 4).)
+extern float ext_005B11E0(void* self, int32_t index);
+// sub_00610AF0 (37B, not lifted): thiscall on the output object, no arguments.
+extern void ext_00610AF0(void* self);
+// Known callee 0x00611120: Unknown::getFloatSlot (Maps an index to a slot via mapIndexToOffset and returns the float stored at this+0xA0 + 4*slot.)
+extern float ext_00611120(void* self, uint32_t index);
+// Known callee 0x00611140: getFloatBySlotIndex (Maps the argument index to a slot (0..4) via mapIndexToOffset, then returns the float at this+0xAC+4*slot (x87 st0); thiscall, callee pops 4.)
+extern float ext_00611140(void* self, uint32_t index);
+// Known callee 0x00661980: setVtable_0093BFB4 (Stores the vtable address 0x0093BFB4 into the first dword of the object pointed to by ECX (this).)
+extern void ext_00661980(void* self);
+// Known callee 0x006110A0: mapIndexToOffset (Maps an unsigned index (0..3) to a slot index (0, 1, 1, 2) or 4 if out of range.)
+extern uint32_t ext_006110A0(uint32_t index);
+
+// @name NMData::JointLimit::initFromSlotIndex_0061CF90
+// @class NMData::JointLimit
+// @summary Initializes a JointLimit at out from self's float slots for index (base init, vtable 0x00958C0C, copies slot floats and byte at +0x04); returns out.
+// @field NMData::JointLimit +0x00 uint32_t vtable
+// @field NMData::JointLimit +0x04 uint8_t field_0x04
+// @field NMData::JointLimit +0x08 float field_0x08
+// @field NMData::JointLimit +0x0C float field_0x0C
+// @field NMData::JointLimit +0x14 float field_0x14
+void* fn_0061CF90(void* self, void* out, uint32_t index) {
+    // Base initializer, then install this class's vtable.
+    ext_00661980(out);
+    lift_field<uint32_t>(out, 0x00) = 0x00958C0C;
+    ext_00610AF0(out);
+
+    // Store the slot floats in the same order as the original.
+    float f1 = ext_00611140(self, index);
+    lift_field<float>(out, 0x14) = f1;
+
+    float f2 = ext_00611120(self, index);
+    lift_field<float>(out, 0x0C) = f2;
+
+    float f3 = ext_005B11E0(static_cast<uint8_t*>(self) + 8, static_cast<int32_t>(index));
+    lift_field<float>(out, 0x08) = f3;
+
+    // Byte at self + slot + 4 (slot from mapIndexToOffset).
+    uint32_t slot = ext_006110A0(index);
+    lift_field<uint8_t>(out, 0x04) =
+        lift_field<uint8_t>(self, static_cast<ptrdiff_t>(slot) + 4);
+
+    return out;
+}
+} // namespace lift_0061CF90
