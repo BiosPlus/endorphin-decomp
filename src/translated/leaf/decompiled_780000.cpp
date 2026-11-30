@@ -5743,3 +5743,47 @@ uint8_t __thiscall fn_0078BB40(void* self, Arg0_0078BB40 arg0, uint32_t arg1, ui
     return 0;
 }
 } // namespace lift_0078BB40
+
+// [0x00789920]
+namespace lift_00789920 {
+// @name StreamWrapper::verifyCrc32
+// @class StreamWrapper
+// @summary Checks if the stream mode is 1 and its CRC-32 checksum matches 0xC704DD7B.
+// @field StreamWrapper +0x0C uint32_t field_0x0C
+
+
+extern uint32_t ext_00789980(void* self);
+
+bool sub_00789920(void* self) {
+    if (lift_field<uint32_t>(self, 0x0C) != 1) {
+        return false;
+    }
+    return ext_00789980(self) == 0xC704DD7Bu;
+}
+} // namespace lift_00789920
+
+// [0x0078C030]
+namespace lift_0078C030 {
+// @name StreamWrapper::readBlockBytes
+// @class StreamWrapper
+// @summary Reads bytes from a cached 16-byte block at +0x2C, seeking and reading the block via ext_0078C150 if needed.
+// @field StreamWrapper +0x20 int32_t currentBlockIndex
+// @field StreamWrapper +0x28 int32_t maxBlockIndex
+// @field StreamWrapper +0x2c uint8_t[16] blockBuffer
+
+
+extern void __thiscall ext_0078C150(void* self, int32_t arg0);
+
+extern bool __thiscall sub_0078C030(void* self, int32_t blockIndex, int32_t offset, uint32_t size, void* dst) {
+    if (blockIndex > lift_field<int32_t>(self, 0x28)) {
+        return false;
+    }
+    if (blockIndex != lift_field<int32_t>(self, 0x20)) {
+        ext_0078C150(self, blockIndex);
+        lift_field<int32_t>(self, 0x20) = blockIndex;
+    }
+    const uint8_t* src = reinterpret_cast<const uint8_t*>(self) + 0x2c + offset;
+    std::memcpy(dst, src, size);
+    return true;
+}
+} // namespace lift_0078C030
