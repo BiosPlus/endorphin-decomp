@@ -6507,3 +6507,74 @@ uint32_t __thiscall sub_004991E0(uint32_t this_ptr, uint32_t out_ptr) {
     return out_ptr;
 }
 } // namespace lift_004991E0
+
+// [0x0049F300] sub_0049F300 (395 bytes)
+namespace lift_0049F300 {
+// Known callee 0x0049EEE0: Unknown::copyEightByteRange_0049EEE0
+extern void* ext_0049EEE0(void* self, void* src);
+// MSVCP80 IAT slot 0x00924FE0: std::basic_string<char> copy constructor (thiscall, this in ECX).
+extern void* mem_00924FE0;
+
+// @name Unknown::Unknown
+// @class Unknown
+// @summary Copy constructor for Unknown: copies flags at +0x04/+0x05, installs vtables at +0x00/+0x08/+0x0C/+0x10, copy-constructs std::string members at +0x14/+0x30/+0x4C/+0x68, copies 8-byte range at +0x84, and copies scalar fields from +0x94 through +0xC8.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint8_t field_0x04
+// @field Unknown +0x05 uint8_t field_0x05
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0C
+// @field Unknown +0x10 uint32_t field_0x10
+// @field Unknown +0x14 uint8_t field_0x14
+// @field Unknown +0x30 uint8_t field_0x30
+// @field Unknown +0x4C uint8_t field_0x4C
+// @field Unknown +0x68 uint8_t field_0x68
+// @field Unknown +0x84 uint8_t field_0x84
+// @field Unknown +0x94 uint32_t field_0x94
+// @field Unknown +0x98 uint32_t field_0x98
+// @field Unknown +0x9C uint32_t field_0x9C
+// @field Unknown +0xA0 uint32_t field_0xA0
+// @field Unknown +0xA4 uint32_t field_0xA4
+// @field Unknown +0xA8 uint32_t field_0xA8
+// @field Unknown +0xAC uint32_t field_0xAC
+// @field Unknown +0xB0 uint32_t field_0xB0
+// @field Unknown +0xB4 uint8_t field_0xB4
+// @field Unknown +0xB8 uint32_t field_0xB8
+// @field Unknown +0xBC uint32_t field_0xBC
+// @field Unknown +0xC0 uint8_t field_0xC0
+// @field Unknown +0xC4 uint32_t field_0xC4
+// @field Unknown +0xC8 uint32_t field_0xC8
+void* fn_0049F300(void* self, void* src) {
+    lift_field<uint8_t>(self, 0x04) = lift_field<uint8_t>(src, 0x04);
+    lift_field<uint8_t>(self, 0x05) = lift_field<uint8_t>(src, 0x05);
+
+    lift_field<uint32_t>(self, 0x00) = 0x0093F854u;
+    lift_field<uint32_t>(self, 0x08) = 0x0093F7FCu;
+    lift_field<uint32_t>(self, 0x0C) = 0x0093F7F4u;
+    lift_field<uint32_t>(self, 0x10) = 0x0093F7C8u;
+
+    auto string_copy_ctor = reinterpret_cast<void (*)(void*, void*)>(&mem_00924FE0);
+    string_copy_ctor(static_cast<uint8_t*>(self) + 0x14, static_cast<uint8_t*>(src) + 0x14);
+    string_copy_ctor(static_cast<uint8_t*>(self) + 0x30, static_cast<uint8_t*>(src) + 0x30);
+    string_copy_ctor(static_cast<uint8_t*>(self) + 0x4C, static_cast<uint8_t*>(src) + 0x4C);
+    string_copy_ctor(static_cast<uint8_t*>(self) + 0x68, static_cast<uint8_t*>(src) + 0x68);
+
+    ext_0049EEE0(static_cast<uint8_t*>(self) + 0x84, static_cast<uint8_t*>(src) + 0x84);
+
+    lift_field<uint32_t>(self, 0x94) = lift_field<uint32_t>(src, 0x94);
+    lift_field<uint32_t>(self, 0x98) = lift_field<uint32_t>(src, 0x98);
+    lift_field<uint32_t>(self, 0x9C) = lift_field<uint32_t>(src, 0x9C);
+    lift_field<uint32_t>(self, 0xA0) = lift_field<uint32_t>(src, 0xA0);
+    lift_field<uint32_t>(self, 0xA4) = lift_field<uint32_t>(src, 0xA4);
+    lift_field<uint32_t>(self, 0xA8) = lift_field<uint32_t>(src, 0xA8);
+    lift_field<uint32_t>(self, 0xAC) = lift_field<uint32_t>(src, 0xAC);
+    lift_field<uint32_t>(self, 0xB0) = lift_field<uint32_t>(src, 0xB0);
+    lift_field<uint8_t>(self, 0xB4) = lift_field<uint8_t>(src, 0xB4);
+    lift_field<uint32_t>(self, 0xB8) = lift_field<uint32_t>(src, 0xB8);
+    lift_field<uint32_t>(self, 0xBC) = lift_field<uint32_t>(src, 0xBC);
+    lift_field<uint8_t>(self, 0xC0) = lift_field<uint8_t>(src, 0xC0);
+    lift_field<uint32_t>(self, 0xC4) = lift_field<uint32_t>(src, 0xC4);
+    lift_field<uint32_t>(self, 0xC8) = lift_field<uint32_t>(src, 0xC8);
+
+    return self;
+}
+} // namespace lift_0049F300
