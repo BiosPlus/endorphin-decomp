@@ -9,10 +9,13 @@
 namespace lifted_layout {
 struct WalkState_Fields {
     // +0x0   void*                    parent  (evidence: 0x0085BFF0)
-    // +0x4   void*                    table  (evidence: 0x0085BFF0)
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x0080DB30) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    table  (evidence: 0x0085BFF0) // CONFLICT: multiple definitions at +0x4
     // +0x8   int32_t                  index  (evidence: 0x0085BFF0)
     // +0xC   int32_t                  depth  (evidence: 0x0085BFF0)
-    // +0x10  int32_t                  saved10  (evidence: 0x0085BFF0)
-    // +0x14  int32_t                  saved14  (evidence: 0x0085BFF0)
+    // +0x10  uint32_t                 field_0x10  (evidence: 0x0080DB30) // CONFLICT: multiple definitions at +0x10
+    // +0x10  int32_t                  saved10  (evidence: 0x0085BFF0) // CONFLICT: multiple definitions at +0x10
+    // +0x14  uint32_t                 field_0x14  (evidence: 0x0080DB30) // CONFLICT: multiple definitions at +0x14
+    // +0x14  int32_t                  saved14  (evidence: 0x0085BFF0) // CONFLICT: multiple definitions at +0x14
 };
 } // namespace lifted_layout

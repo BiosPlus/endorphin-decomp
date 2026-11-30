@@ -2983,3 +2983,76 @@ int32_t fn_00802E90(void* self, int32_t bitMask, int32_t* outFlag, int32_t* outS
     return acc;
 }
 } // namespace lift_00802E90
+
+// [0x0080DB30] sub_0080DB30 (227 bytes)
+namespace lift_0080DB30 {
+extern void* ext_00859DA0(void);
+extern void* ext_0085BFB0(void);
+// Known callee 0x0085BFF0: walkRecordChain_0085BFF0 (Walks a chain of 100-byte records from state->index, calling visit(code, state) on non-matching records and recursing into a saved copy of the state for type-0x0a records; returns a status code.)
+extern uint32_t ext_0085BFF0(void* state, int (*visit)(int, void*));
+// Known callee 0x0085C270: serializeRecordTree (Serializes a record, then recursively serializes its child at +0x20 (when header bit 0x20000000 is set) and its sibling at +0x1C; returns total items written.)
+extern uint32_t ext_0085C270(uint8_t* stream, void* self);
+// Known callee 0x0085C260: setFlagBit1Offset14 (Sets bit 1 (0x2) in the 32-bit word at +0x14 of the object passed as the first argument.)
+extern void ext_0085C260(void* self);
+// Known callee 0x00859E50: ResolveDwordThroughFlaggedIndirection (Returns the dword at p+0x00; if bit 0x04 of the byte at p+0x14 is set, returns the dword that value points to instead.)
+extern uint32_t ext_00859E50(void* self);
+// Known callee 0x00859A90: releaseRefCountedBuffer (Decrements a reference-counted buffer's refcount and frees it (and optionally its linked buffer) when zero.)
+extern void ext_00859A90(void* node);
+// Known callee 0x00859AF0: destroyTreeNode (Recursively destroys a node's right/child (+0x20 if flag 0x20000000 set) and left/next (+0x1c) pointers, then frees the node.)
+extern void ext_00859AF0(void* node);
+// Known callee 0x0085BFE0: GlobalFreeForwarder_0085BFE0 (Forwards its single stack argument (an HGLOBAL) to ext_00859730 (GlobalFree wrapper) and returns the result.)
+extern uint32_t ext_0085BFE0(void* hMem);
+
+// @name buildAndWalkRecordTree_0080DB30
+// @class WalkState
+// @summary Allocates a walk state, walks the record chain, serializes and releases the resulting tree, and reports root and item count through out-pointers.
+// @field WalkState +0x04 uint32_t field_0x04
+// @field WalkState +0x10 uint32_t field_0x10
+// @field WalkState +0x14 uint32_t field_0x14
+uint32_t fn_0080DB30(uint32_t a1, uint32_t a2, uint32_t* outRoot, uint32_t* outCount) {
+    if (*outRoot != 0) {
+        return 0xdd;
+    }
+
+    void* node = ext_00859DA0();
+    if (node == nullptr) {
+        return 0xc;
+    }
+
+    void* state = ext_0085BFB0();
+    if (state == nullptr) {
+        return 0xc;
+    }
+
+    // Local block passed to the walker: five dwords, the first is the stream result, the last is 1.
+    uint32_t local[5] = {0, 0, 0, 0, 1};
+
+    lift_field<uint32_t>(state, 0x04) = a2;
+    lift_field<uint32_t>(state, 0x10) = a1;
+    lift_field<uint32_t>(state, 0x14) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(local));
+
+    // Visit callback at code address 0x0080D820 (passed by address, not a named callee).
+    int (*visit)(int, void*) = reinterpret_cast<int (*)(int, void*)>(static_cast<uintptr_t>(0x0080D820u));
+
+    uint32_t count = 0;
+    if (ext_0085BFF0(state, visit) == 0) {
+        uint8_t* stream = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(local[0]));
+        count = ext_0085C270(stream, node);
+        ext_0085C260(node);
+        *outRoot = ext_00859E50(node);
+        ext_00859A90(node);
+    }
+
+    void* root = reinterpret_cast<void*>(static_cast<uintptr_t>(local[0]));
+    if (root != nullptr) {
+        ext_00859AF0(root);
+    }
+
+    ext_0085BFE0(state);
+
+    if (outCount != nullptr) {
+        *outCount = count;
+    }
+    return 0;
+}
+} // namespace lift_0080DB30
