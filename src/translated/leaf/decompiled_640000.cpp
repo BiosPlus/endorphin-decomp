@@ -7067,3 +7067,57 @@ void* __thiscall fn_00648C50(void* self) {
     return self;
 }
 } // namespace lift_00648C50
+
+// [0x00642430]
+namespace lift_00642430 {
+void __thiscall ext_00661980(void* self);
+void* __cdecl ext_006A5C62(uint32_t size);
+void __cdecl ext_006A5C5C(void* p);
+void* __thiscall ext_00648C50(void* self);
+void __thiscall ext_00648AB0(void* self);
+
+// @name Unknown::ctor_00642430
+// @class Unknown
+// @summary Constructor installing vtables, initializing embedded subobject at +0x08, allocating and constructing a 0x34-byte owned object at +0x0C (releasing any previous one), and zeroing trailing fields.
+// @field Unknown +0x00 uint32_t vtable_0x00
+// @field Unknown +0x04 uint32_t vtable_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C void* field_0x0C
+// @field Unknown +0x10 uint8_t field_0x10
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x18 uint8_t field_0x18
+// @field Unknown +0x1C uint32_t field_0x1C
+// @field Unknown +0x20 uint32_t field_0x20
+void* __thiscall fn_00642430(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    *reinterpret_cast<uint32_t*>(base + 0x00) = 0x00928EFCu;
+    *reinterpret_cast<uint32_t*>(base + 0x04) = 0x0097CDE4u;
+    ext_00661980(base + 0x08);
+
+    *reinterpret_cast<uint32_t*>(base + 0x00) = 0x0097D880u;
+    *reinterpret_cast<uint32_t*>(base + 0x04) = 0x0097D874u;
+    *reinterpret_cast<uint32_t*>(base + 0x08) = 0x0097D81Cu;
+    *reinterpret_cast<uint32_t*>(base + 0x0C) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x1C) = 0x0097CDF0u;
+    *reinterpret_cast<uint32_t*>(base + 0x20) = 0x3Fu;
+
+    void* allocated = ext_006A5C62(0x34u);
+    void* created = nullptr;
+    if (allocated != nullptr) {
+        created = ext_00648C50(allocated);
+    }
+
+    void* prev = *reinterpret_cast<void**>(base + 0x0C);
+    if (created != prev && prev != nullptr) {
+        ext_00648AB0(prev);
+        ext_006A5C5C(prev);
+    }
+    *reinterpret_cast<void**>(base + 0x0C) = created;
+
+    *reinterpret_cast<uint8_t*>(base + 0x10) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x14) = 0;
+    *reinterpret_cast<uint8_t*>(base + 0x18) = 0;
+    return base;
+}
+} // namespace lift_00642430
