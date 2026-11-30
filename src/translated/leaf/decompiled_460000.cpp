@@ -6927,3 +6927,78 @@ void fn_004690F0(void* self) {
     ext_004FFF70(target2);
 }
 } // namespace lift_004690F0
+
+// [0x00464AC0] sub_00464AC0 (285 bytes)
+namespace lift_00464AC0 {
+// Known callee 0x00679BE0: sub_00679BE0 (initStaticObjectOnce_004C9860)
+extern void* ext_00679BE0();
+// Known callee 0x00663690: splitFullPath
+extern void __cdecl ext_00663690(const char* path, void* outDir, void* outFname);
+// Known callee 0x00662B20: ensureTrailingBackslash
+extern void* __cdecl ext_00662B20(void* dst, void* src);
+// Known callee 0x00679C60: sub_00679C60
+extern void* __cdecl ext_00679C60(uint32_t arg);
+
+// IAT slot: KERNEL32!GetModuleFileNameA
+extern uint32_t mem_0092423C;
+// IAT slot: KERNEL32!SetCurrentDirectoryA
+extern uint32_t mem_00924238;
+// IAT slot: MSVCP80 std::string default constructor
+extern uint32_t mem_00924FE8;
+// IAT slot: MSVCP80 std::string operator=
+extern uint32_t mem_00924FDC;
+// IAT slot: MSVCP80 std::string destructor
+extern uint32_t mem_00924FF4;
+// IAT slot: MSVCP80 std::string::c_str
+extern uint32_t mem_00924FF0;
+// IAT slot: MSVCP80 std::operator+(const std::string&, const char*)
+extern uint32_t mem_00924ECC;
+
+// @name initLogFileAndWorkingDirectory
+// @summary Sets the current directory to the executable's directory, configures the global logger's path to "endorphinLog.txt", and logs "Created log file".
+
+void fn_00464AC0() {
+    using GetModuleFileNameAFn = uint32_t(__stdcall*)(void* hModule, char* lpFilename, uint32_t nSize);
+    using SetCurrentDirectoryAFn = int(__stdcall*)(const char* lpPathName);
+    using StrDefaultCtorFn = void(__thiscall*)(void* self);
+    using StrAssignFn = void*(__thiscall*)(void* self, const void* other);
+    using StrDtorFn = void(__thiscall*)(void* self);
+    using StrCStrFn = const char*(__thiscall*)(const void* self);
+    using StrConcatCStrFn = void*(__cdecl*)(void* sret, const void* lhs, const char* rhs);
+
+    auto getModuleFileNameA = reinterpret_cast<GetModuleFileNameAFn>(static_cast<uintptr_t>(mem_0092423C));
+    auto setCurrentDirectoryA = reinterpret_cast<SetCurrentDirectoryAFn>(static_cast<uintptr_t>(mem_00924238));
+    auto strDefaultCtor = reinterpret_cast<StrDefaultCtorFn>(static_cast<uintptr_t>(mem_00924FE8));
+    auto strAssign = reinterpret_cast<StrAssignFn>(static_cast<uintptr_t>(mem_00924FDC));
+    auto strDtor = reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+    auto strCStr = reinterpret_cast<StrCStrFn>(static_cast<uintptr_t>(mem_00924FF0));
+    auto strConcatCStr = reinterpret_cast<StrConcatCStrFn>(static_cast<uintptr_t>(mem_00924ECC));
+
+    void* logger = ext_00679BE0();
+    *(reinterpret_cast<uint8_t*>(logger) + 1) = 1;
+
+    alignas(4) char modulePath[0x104] = {};
+    getModuleFileNameA(nullptr, modulePath, 0x104);
+
+    alignas(4) uint8_t dir[0x1C] = {};
+    alignas(4) uint8_t tempDir[0x1C] = {};
+    alignas(4) uint8_t logPath[0x1C] = {};
+
+    strDefaultCtor(dir);
+    ext_00663690(modulePath, dir, nullptr);
+    void* trailed = ext_00662B20(tempDir, dir);
+    strAssign(dir, trailed);
+    strDtor(tempDir);
+
+    setCurrentDirectoryA(strCStr(dir));
+
+    strConcatCStr(logPath, dir, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00939750)));
+    logger = ext_00679BE0();
+    strAssign(reinterpret_cast<uint8_t*>(logger) + 0x4, logPath);
+
+    ext_00679C60(0x0093973C);
+
+    strDtor(logPath);
+    strDtor(dir);
+}
+} // namespace lift_00464AC0
