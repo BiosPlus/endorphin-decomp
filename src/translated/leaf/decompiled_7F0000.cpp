@@ -2706,3 +2706,105 @@ void fn_007F6880(void* list, const float* point, const float* normal) {
     lift_field<float>(endNode, 0x04) = scalarTripleProduct(point, endPt, endNextPt, normal);
 }
 } // namespace lift_007F6880
+
+// [0x007F3F00]
+namespace lift_007F3F00 {
+extern int32_t ext_006A6DE0(float val);
+extern const __m128 mem_0099EDA0;
+extern const __m128 mem_0099ED90;
+
+// @name findMaxAbsMaskedBoundsSimd
+// @summary Computes lower/upper bound masks and finds the maximum absolute value across 4-float SIMD lanes masked by those bounds.
+void sub_007F3F00(
+    int32_t* out_index,
+    int32_t* out_lane,
+    const float* arr_a,
+    int32_t count,
+    uint32_t /*unused_18*/,
+    const float* arr_b,
+    uint32_t /*unused_20*/,
+    uint32_t /*unused_24*/,
+    const float* arr_c,
+    uint32_t /*unused_2c*/,
+    uint32_t /*unused_30*/,
+    const float* arr_d,
+    uint32_t /*unused_38*/,
+    uint32_t /*unused_3c*/,
+    float* out_mask2,
+    uint32_t /*unused_44*/,
+    uint32_t /*unused_48*/,
+    float* out_mask1,
+    uint32_t /*unused_50*/,
+    uint32_t /*unused_54*/,
+    float init_val)
+{
+    float best_val = init_val;
+    int32_t n = count / 4;
+    int32_t best_lane = -1;
+
+    __m128 xmm4 = _mm_set1_ps(init_val);
+    __m128 xmm7 = _mm_setzero_ps();
+    __m128 xmm0 = xmm7;
+    __m128 xmm5 = xmm7;
+
+    if (n > 0) {
+        const char* p_a = reinterpret_cast<const char*>(arr_a);
+        const char* p_b = reinterpret_cast<const char*>(arr_b);
+        const char* p_c = reinterpret_cast<const char*>(arr_c);
+        const char* p_d = reinterpret_cast<const char*>(arr_d);
+        char* p_out1 = reinterpret_cast<char*>(out_mask1);
+        char* p_out2 = reinterpret_cast<char*>(out_mask2);
+
+        std::ptrdiff_t off_a = p_a - p_b;
+        std::ptrdiff_t off_c = p_c - p_b;
+        std::ptrdiff_t off_d = p_d - p_b;
+        std::ptrdiff_t off_out1 = p_out1 - p_b;
+        std::ptrdiff_t off_out2 = p_out2 - p_b;
+
+        for (int32_t i = 0; i < n; ++i) {
+            __m128 b_val = _mm_load_ps(reinterpret_cast<const float*>(p_b));
+            __m128 c_val = _mm_load_ps(reinterpret_cast<const float*>(p_b + off_c));
+            __m128 d_val = _mm_load_ps(reinterpret_cast<const float*>(p_b + off_d));
+            __m128 a_val = _mm_load_ps(reinterpret_cast<const float*>(p_b + off_a));
+
+            __m128 mask_c = _mm_cmplt_ps(c_val, b_val);
+            __m128 mask_d = _mm_cmplt_ps(b_val, d_val);
+            _mm_store_ps(reinterpret_cast<float*>(const_cast<char*>(p_b) + off_out2), mask_c);
+            _mm_store_ps(reinterpret_cast<float*>(const_cast<char*>(p_b) + off_out1), mask_d);
+
+            __m128 abs_a = _mm_andnot_ps(mem_0099EDA0, a_val);
+            __m128 neg_a = _mm_cmplt_ps(a_val, xmm7);
+            __m128 pos_a = _mm_cmplt_ps(xmm7, a_val);
+
+            __m128 valid = _mm_or_ps(_mm_and_ps(neg_a, mask_d), _mm_and_ps(pos_a, mask_c));
+            __m128 gt_best = _mm_cmplt_ps(xmm4, abs_a);
+            __m128 update = _mm_and_ps(valid, gt_best);
+
+            xmm4 = _mm_or_ps(_mm_and_ps(update, abs_a), _mm_andnot_ps(update, xmm4));
+            xmm0 = _mm_or_ps(_mm_and_ps(update, xmm5), _mm_andnot_ps(update, xmm0));
+            xmm5 = _mm_add_ps(xmm5, mem_0099ED90);
+            p_b += 16;
+        }
+    }
+
+    alignas(16) float vals[4];
+    alignas(16) float idxs[4];
+    _mm_store_ps(vals, xmm4);
+    _mm_store_ps(idxs, xmm0);
+
+    for (int32_t lane = 0; lane < 4; ++lane) {
+        if (vals[lane] > best_val) {
+            best_val = vals[lane];
+            best_lane = lane;
+        }
+    }
+
+    if (best_lane == -1) {
+        *out_index = -1;
+        *out_lane = -1;
+    } else {
+        *out_index = ext_006A6DE0(idxs[best_lane]);
+        *out_lane = best_lane;
+    }
+}
+} // namespace lift_007F3F00
