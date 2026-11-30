@@ -9,7 +9,7 @@
 namespace lifted_layout {
 struct PropertyGrid_Fields {
     // +0x20  void*                    hwnd  (evidence: 0x006AB4F0) // CONFLICT: multiple definitions at +0x20
-    // +0x20  HWND                     m_hWnd  (evidence: 0x006AC660) // CONFLICT: multiple definitions at +0x20
+    // +0x20  HWND                     m_hWnd  (evidence: 0x006AB710, 0x006AC660) // CONFLICT: multiple definitions at +0x20
     // +0xE4  int32_t                  field_0xe4  (evidence: 0x006AB4F0)
     // +0xEC  int32_t                  field_0xec  (evidence: 0x006AB4F0)
     // +0xF5  uint8_t                  field_0xf5  (evidence: 0x006AB4F0)

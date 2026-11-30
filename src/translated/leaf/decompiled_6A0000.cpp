@@ -4646,3 +4646,53 @@ void __thiscall fn_006AC660(void* self, uint32_t nFlags, POINT pt) {
     ext_006A5EA8(self);
 }
 } // namespace lift_006AC660
+
+// [0x006AB710]
+namespace lift_006AB710 {
+// @name PropertyGrid::OnSetCursor
+// @class PropertyGrid
+// @summary Handles WM_SETCURSOR by setting resize cursors for splitter/bottom bar or delegating to the hit item.
+// @field PropertyGrid +0x20 HWND m_hWnd
+
+
+int32_t __thiscall ext_006AB4F0(void* self, POINT* pt);
+void ext_006A5EDE(void);
+void* __thiscall ext_006AA1B0(void* self, POINT* pt);
+int32_t __thiscall ext_006A5EA8(void* self, void* pWnd, uint32_t nHitTest, uint32_t message);
+
+extern int32_t(__stdcall* mem_00925718)(POINT* lpPoint);
+extern int32_t(__stdcall* mem_0092570C)(HWND hWnd, POINT* lpPoint);
+extern HCURSOR(__stdcall* mem_0092571C)(HINSTANCE hInstance, const char* lpCursorName);
+extern HCURSOR(__stdcall* mem_00925704)(HCURSOR hCursor);
+
+int32_t __thiscall fn_006AB710(void* self, void* pWnd, uint32_t nHitTest, uint32_t message) {
+    POINT pt{};
+    mem_00925718(&pt);
+
+    HWND hWnd = lift_field<HWND>(self, 0x20);
+    mem_0092570C(hWnd, &pt);
+
+    int32_t hit = ext_006AB4F0(self, &pt);
+    if (hit == 0x16) {
+        ext_006A5EDE();
+        mem_00925704(mem_0092571C(nullptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x7F84))));
+        return 1;
+    }
+    if (hit == 0x19) {
+        ext_006A5EDE();
+        mem_00925704(mem_0092571C(nullptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x7F85))));
+        return 1;
+    }
+
+    void* owner = ext_006AA1B0(self, &pt);
+    if (owner != nullptr) {
+        using VFunc = int32_t(__thiscall*)(void*, POINT*);
+        VFunc* vtable = *reinterpret_cast<VFunc**>(owner);
+        if (vtable[0x24 / sizeof(void*)](owner, &pt) != 0) {
+            return 1;
+        }
+    }
+
+    return ext_006A5EA8(self, pWnd, nHitTest, message);
+}
+} // namespace lift_006AB710
