@@ -2510,3 +2510,84 @@ void fn_0086B2E0() {
     lift_field<uint16_t>(mem_00BC7884, 0) = r;
 }
 } // namespace lift_0086B2A0
+
+// [0x00867230] sub_00867230 (304 bytes)
+namespace lift_00867230 {
+// Known callee 0x0085E030: strcpy_impl (Copies a null-terminated C string from src to dst and returns dst.)
+extern char* ext_0085E030(char* dst, const char* src);
+// Known callee 0x0085E1F0: strlen (Returns the length of a NUL-terminated byte string (equivalent to C strlen).)
+extern uint32_t ext_0085E1F0(const char* str);
+// Known callee 0x00867360: ParseDecimalPrefix_00867360 (Parses leading ASCII decimal digits of a string into a uint32; stops at the first non-digit.)
+extern uint32_t ext_00867360(const char* s);
+// Known callee 0x0085D530: copyBytesForward (Forward byte-by-byte copy of `count` bytes from src to dst (cdecl, no return value).)
+extern void ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count);
+
+extern uint32_t (*mem_00BC6658)(void* s);
+extern void* (*mem_00BC671C)(void* s);
+extern const char* (*mem_00BC6734)(uint32_t v);
+extern uint32_t mem_00AB9638;
+extern uint8_t mem_00BC68B8[];
+extern uint16_t mem_00BC6738[];
+
+// @name ParseTaggedEntry_00867230
+// @summary Splits "prefix:value" text, parses the value's leading decimal digits, resolves the prefix via lookup slots, and appends an entry (32-byte stride) with a u16 companion.
+void fn_00867230(const char* src) {
+    // Stack frame of 0xCC bytes; offsets below mirror the original ESP-relative accesses.
+    uint8_t frame[0xCC];
+    char* buf = reinterpret_cast<char*>(frame + 0x04);
+    char* out = reinterpret_cast<char*>(frame + 0x00);
+    char* val = reinterpret_cast<char*>(frame + 0x68);
+
+    uint16_t si = 0x0BE7;
+    uint16_t di = 0;
+
+    ext_0085E030(buf, src);
+
+    bool found = false;
+    if (ext_0085E1F0(buf) != 0) {
+        for (;;) {
+            if (buf[di] == ':') {
+                found = true;
+                break;
+            }
+            ++di;
+            if (ext_0085E1F0(buf) <= di) {
+                break;
+            }
+        }
+    }
+
+    if (found) {
+        ext_0085E030(val, buf + di + 1);
+        uint32_t parsed = ext_00867360(val);
+        buf[di] = 0;
+        si = static_cast<uint16_t>(parsed);
+    }
+
+    uint32_t v = mem_00BC6658(buf);
+    if (v == 0xFFFFFFFFu) {
+        void* p = mem_00BC671C(buf);
+        if (p != nullptr) {
+            uint8_t* q = lift_field<uint8_t*>(p, 0x0C);
+            uint32_t n = lift_field<uint32_t>(q, 0x00);
+            if (n != 0) {
+                ext_0085D530(reinterpret_cast<uint8_t*>(frame), reinterpret_cast<const uint8_t*>(static_cast<uintptr_t>(n)), 4);
+                uint32_t value = lift_field<uint32_t>(frame, 0x00);
+                const char* resolved = mem_00BC6734(value);
+                ext_0085E030(out, resolved);
+            }
+        }
+    }
+
+    uint32_t v2 = mem_00BC6658(buf);
+    if (v2 != 0xFFFFFFFFu) {
+        mem_00AB9638 += 1;
+        uint32_t idx = mem_00AB9638;
+        ext_0085E030(reinterpret_cast<char*>(mem_00BC68B8 + idx * 32u), buf);
+        if (si == 0) {
+            si = 0x0BE7;
+        }
+        mem_00BC6738[idx] = si;
+    }
+}
+} // namespace lift_00867230
