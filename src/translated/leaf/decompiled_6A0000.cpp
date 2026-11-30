@@ -2,6 +2,7 @@
 #include "lift_compat.h"
 #include <cstdint>
 #include <cstdarg>
+#include <string>
 
 // [0x006AD0A0] sub_006AD0A0 (17 bytes)
 namespace lift_006AD0A0 {
@@ -3518,3 +3519,67 @@ uint32_t fn_006A7E00(void* self, uint32_t a1, uint32_t a2) {
     return result;
 }
 } // namespace lift_006A7E00
+
+// [0x006A3200] sub_006A3200 (312 bytes)
+namespace lift_006A3200 {
+// MSVCP80 basic_string<char> member thunks are reached through their IAT slots.
+extern void* mem_00924FD4; // basic_string::operator=(const char*)
+extern void* mem_00924ED0; // basic_string::operator+=(const char*)
+extern void* mem_00924EC0; // basic_string::operator+=(char)
+// .rdata string literals (their addresses are passed directly).
+extern int mem_00928B5D; // ""
+extern int mem_00941F08; // "\n"
+// .data pointer to the 64-entry base64 alphabet.
+extern int mem_00AA4B54;
+
+// @name encodeBase64Wrapped
+// @summary Base64-encodes len bytes into *out (replacing its contents); when wrap is set, inserts "\n" before every 76th output character.
+void fn_006A3200(const uint8_t* data, uint32_t len, std::string* out, bool wrap) {
+    using AssignCStr = void(__thiscall*)(void*, const char*);
+    using AppendChar = void(__thiscall*)(void*, char);
+    using AppendCStr = void(__thiscall*)(void*, const char*);
+
+    auto put = [&](char c) {
+        (*reinterpret_cast<AppendChar*>(&mem_00924EC0))(out, c);
+    };
+    auto put_cstr = [&](const char* s) {
+        (*reinterpret_cast<AppendCStr*>(&mem_00924ED0))(out, s);
+    };
+
+    (*reinterpret_cast<AssignCStr*>(&mem_00924FD4))(
+        out, reinterpret_cast<const char*>(&mem_00928B5D));
+    if (len == 0) {
+        return;
+    }
+
+    const uint8_t* table = *reinterpret_cast<const uint8_t* const*>(&mem_00AA4B54);
+    const char* newline = reinterpret_cast<const char*>(&mem_00941F08);
+
+    uint32_t ctr = 0; // output characters emitted so far (advances by 4 per group)
+    for (uint32_t i = 0; i < len; i += 3) {
+        uint32_t rem = len - i;
+        const uint8_t* p = data + i;
+
+        if (wrap && ctr != 0 && (ctr % 76) == 0) {
+            put_cstr(newline);
+        }
+
+        put(static_cast<char>(table[p[0] >> 2]));
+        if (--rem == 0) {
+            put(static_cast<char>(table[(p[0] & 0x3) << 4]));
+            put('=');
+            put('=');
+        } else {
+            put(static_cast<char>(table[((p[0] & 0x3) << 4) | (p[1] >> 4)]));
+            if (--rem == 0) {
+                put(static_cast<char>(table[(p[1] & 0xF) << 2]));
+                put('=');
+            } else {
+                put(static_cast<char>(table[((p[1] & 0xF) << 2) | (p[2] >> 6)]));
+                put(static_cast<char>(table[p[2] & 0x3F]));
+            }
+        }
+        ctr += 4;
+    }
+}
+} // namespace lift_006A3200
