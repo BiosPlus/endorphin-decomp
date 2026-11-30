@@ -5960,3 +5960,51 @@ void __thiscall fn_0071DE60(void* this_ptr) {
     lift_field<uint8_t>(this_ptr, 0x0C) = 0;
 }
 } // namespace lift_0071DE60
+
+// [0x00712590] sub_00712590 (256 bytes)
+namespace lift_00712590 {
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_007124C0(void* self);
+extern void __thiscall ext_00712690(void* self, uint32_t arg1);
+extern void __thiscall ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4);
+extern uint32_t __cdecl ext_006FC6E0(uint32_t index);
+extern void __thiscall ext_006FA950(void* self, uint32_t value, uint32_t flagBit);
+extern void __thiscall ext_00711D70(void* self, uint32_t a, uint32_t b);
+extern void* __thiscall ext_0071E680(void* self);
+extern void __thiscall ext_00710FB0(void* self, const char* s);
+extern void __thiscall ext_00710F80(void* target, uint32_t mask, uint32_t flag);
+
+// @name Unknown::createAndInit_00712590
+// @summary Allocates 0x90 bytes, constructs an Unknown object via ext_007124C0, initializes its fields, subobjects, and vtable[0xD4], and notifies arg1->vtable[0xE0].
+// @field Unknown +0x34 uint32_t flags
+// @field Unknown +0x78 uint32_t field_0x78
+void* fn_00712590(void* arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7) {
+    void* mem = ext_006A5C62(0x90);
+    void* self = mem ? ext_007124C0(mem) : nullptr;
+    lift_field<uint32_t>(self, 0x78) = arg7;
+    ext_00712690(self, 0);
+    ext_00711D40(self, arg2, arg1, 0, 0);
+
+    void* self_vtbl = lift_field<void*>(self, 0x00);
+    auto self_slot = reinterpret_cast<void(__thiscall*)(void*, uint32_t, uint32_t)>(lift_field<void*>(self_vtbl, 0xD4));
+    self_slot(self, arg5, arg4);
+
+    uint32_t val = ext_006FC6E0(arg4);
+    ext_006FA950(self, val, arg3);
+
+    uint32_t flags = lift_field<uint32_t>(self, 0x34);
+    lift_field<uint32_t>(self, 0x34) = (flags & ~0x7u) | arg6;
+
+    ext_00711D70(self, arg2, 9);
+    void* subobj = ext_0071E680(self);
+    ext_00710FB0(subobj, reinterpret_cast<const char*>(static_cast<uintptr_t>(arg2)));
+    subobj = ext_0071E680(self);
+    ext_00710F80(subobj, 1, 1);
+
+    void* arg1_vtbl = lift_field<void*>(arg1, 0x00);
+    auto arg1_slot = reinterpret_cast<void(__thiscall*)(void*, void*)>(lift_field<void*>(arg1_vtbl, 0xE0));
+    arg1_slot(arg1, self);
+
+    return self;
+}
+} // namespace lift_00712590
