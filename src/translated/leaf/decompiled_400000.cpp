@@ -7747,3 +7747,32 @@ void __thiscall fn_00408470(void* self)
     ext_006A6016(base);
 }
 } // namespace lift_00408470
+
+// [0x0040F550]
+namespace lift_0040F550 {
+// @name CStringArray::SetAtGrow
+// @class CStringArray
+// @summary Sets the element at nIndex, growing the array if nIndex >= m_nSize, then destroys the by-value CString argument.
+// @field CStringArray +0x04 void** m_pData
+// @field CStringArray +0x08 int32_t m_nSize
+
+
+extern void ext_006A60EE(void);
+extern void __thiscall ext_0040F320(void* self, int32_t nNewSize, int32_t nGrowBy);
+extern uintptr_t mem_009244D4;
+extern uintptr_t mem_009242F4;
+
+void __thiscall fn_0040F550(void* self, int32_t nIndex, void* newElement) {
+    if (nIndex < 0) {
+        ext_006A60EE();
+    }
+
+    if (nIndex >= lift_field<int32_t>(self, 0x08)) {
+        ext_0040F320(self, nIndex + 1, -1);
+    }
+
+    void** pData = lift_field<void**>(self, 0x04);
+    ((void(__thiscall*)(void*, const void*))mem_009244D4)(&pData[nIndex], &newElement);
+    ((void(__thiscall*)(void*))mem_009242F4)(&newElement);
+}
+} // namespace lift_0040F550
