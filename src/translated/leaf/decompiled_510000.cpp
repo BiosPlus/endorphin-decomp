@@ -5019,3 +5019,86 @@ void __thiscall fn_0051FBB0(void* self) {
     ext_0065F440(self);
 }
 } // namespace lift_0051FBB0
+
+// [0x00515890]
+namespace lift_00515890 {
+extern void* __cdecl ext_00404F00(void* out_str, int32_t value);
+extern uint32_t* ext_0050E360(void* self, uint32_t index);
+extern void* ext_006647A0(void* out, double value);
+
+// Imported MSVCP80 entry points (original asm called through IAT slots).
+extern void* ext_basic_string_ctor_cstr(void* self, const char* s);                        // mem_00924FE4
+extern void* ext_basic_string_concat(void* ret, const void* lhs, const void* rhs);         // mem_00924FD0
+extern void* ext_basic_string_append_cstr(void* self, const char* s);                      // mem_00924ED0
+extern void* ext_basic_string_append(void* self, const void* rhs);                         // mem_00924FD8
+extern void ext_basic_string_dtor(void* self);                                             // mem_00924FF4
+
+extern int mem_00924FE4;
+extern int mem_00924FD0;
+extern int mem_00924ED0;
+extern int mem_00924FD8;
+extern int mem_00924FF4;
+
+extern const char mem_00951B34[];
+extern const char mem_00936128[];
+
+// @name formatIndexedItemLabel_00515890
+// @summary Formats an indexed item label string, appending fields from an optional element entry when present.
+// @field Self +0x04 void* field_0x04
+void* fn_00515890(void* self, void* out_str, uint32_t index) {
+    (void)&mem_00924FE4;
+    (void)&mem_00924FD0;
+    (void)&mem_00924ED0;
+    (void)&mem_00924FD8;
+    (void)&mem_00924FF4;
+
+    alignas(8) uint8_t buf1[0x1C];
+    alignas(8) uint8_t lit1[0x1C];
+
+    void* idx_str = ext_00404F00(buf1, static_cast<int32_t>(index));
+    ext_basic_string_ctor_cstr(lit1, mem_00951B34);
+    ext_basic_string_concat(out_str, lit1, idx_str);
+    ext_basic_string_dtor(lit1);
+    ext_basic_string_dtor(buf1);
+
+    void* obj = lift_field<void*>(self, 0x04);
+    void* sub = lift_field<void*>(obj, 0xA0);
+    if (sub != nullptr && lift_field<uint8_t>(sub, 0x30) != 0) {
+        uint32_t begin_ptr = lift_field<uint32_t>(sub, 0x20);
+        if (begin_ptr != 0) {
+            void* arr = static_cast<uint8_t*>(sub) + 0x1C;
+            uint32_t end_ptr = lift_field<uint32_t>(arr, 0x08);
+            int32_t count = static_cast<int32_t>(end_ptr - begin_ptr) >> 2;
+            if (index < static_cast<uint32_t>(count)) {
+                uint32_t* slot = ext_0050E360(arr, index);
+                void* elem = reinterpret_cast<void*>(static_cast<uintptr_t>(*slot));
+
+                ext_basic_string_append_cstr(out_str, mem_00936128);
+
+                alignas(8) uint8_t buf2[0x1C];
+                int32_t elem_val = lift_field<int32_t>(elem, 0x2C);
+                void* val_str = ext_00404F00(buf2, elem_val);
+                ext_basic_string_append(out_str, val_str);
+                ext_basic_string_dtor(buf2);
+
+                if (lift_field<uint8_t>(elem, 0x28) != 0) {
+                    alignas(8) uint8_t buf3[0x1C];
+                    alignas(8) uint8_t lit2[0x1C];
+                    alignas(8) uint8_t tmp[0x1C];
+
+                    double dval = lift_field<double>(elem, 0x20);
+                    void* dval_str = ext_006647A0(buf3, dval);
+                    ext_basic_string_ctor_cstr(lit2, mem_00936128);
+                    ext_basic_string_concat(tmp, lit2, dval_str);
+                    ext_basic_string_append(out_str, tmp);
+                    ext_basic_string_dtor(tmp);
+                    ext_basic_string_dtor(lit2);
+                    ext_basic_string_dtor(buf3);
+                }
+            }
+        }
+    }
+
+    return out_str;
+}
+} // namespace lift_00515890
