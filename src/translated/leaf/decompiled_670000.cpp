@@ -5649,3 +5649,57 @@ void* fn_00674150(void* self, const void* key) {
     return static_cast<uint8_t*>(second) + 0x28;
 }
 } // namespace lift_00674150
+
+// [0x00679590] sub_00679590 (195 bytes)
+namespace lift_00679590 {
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+// Used here as a cdecl free (operator delete-style) on one heap pointer.
+extern void ext_006A5C5C(void* p);
+// IAT slot holding the MSVCP80 basic_string<char> destructor (thiscall, called via pointer).
+extern int mem_00924FF4;
+
+// @name releaseNodeChain
+// @class Node
+// @summary Walks a linked list of nodes: for each node, recursively releases the child at +0x08, destroys the string at +0x0c and the 0x20-byte element buffer at +0x2c, frees the node, and stops at the first node whose +0x39 flag is set.
+// @field Node +0x00 void* field_0x00
+// @field Node +0x08 void* field_0x08
+// @field Node +0x0c std::string field_0x0c
+// @field Node +0x2c void* field_0x2c
+// @field Node +0x30 void* field_0x30
+// @field Node +0x34 void* field_0x34
+// @field Node +0x39 uint8_t field_0x39
+void fn_00679590(void* self, void* node) {
+    // The original SEH frame (push -1 / handler / fs:[0] link) is compiler exception
+    // scaffolding around the string destructors and has no portable equivalent; omitted.
+    // `self` is the register argument (ecx) that is forwarded to the recursive call.
+    void* cur = node;
+    if (lift_field<uint8_t>(cur, 0x39) != 0) {
+        return;
+    }
+    do {
+        fn_00679590(self, lift_field<void*>(cur, 0x08));
+        void* next = lift_field<void*>(cur, 0x00);
+
+        void* begin = lift_field<void*>(cur, 0x2c);
+        if (begin != nullptr) {
+            void* end = lift_field<void*>(cur, 0x30);
+            for (uint8_t* e = static_cast<uint8_t*>(begin); e != end; e += 0x20) {
+                // Destroy each 0x20-byte element's basic_string through the IAT slot.
+                (*reinterpret_cast<void (__thiscall**)(void*)>(&mem_00924FF4))(e);
+            }
+            ext_006A5C5C(begin);
+        }
+
+        lift_field<void*>(cur, 0x2c) = nullptr;
+        lift_field<void*>(cur, 0x30) = nullptr;
+        lift_field<void*>(cur, 0x34) = nullptr;
+
+        // Destroy the string member at +0x0c, then free the node itself.
+        (*reinterpret_cast<void (__thiscall**)(void*)>(&mem_00924FF4))(
+            static_cast<uint8_t*>(cur) + 0x0c);
+        ext_006A5C5C(cur);
+
+        cur = next;
+    } while (lift_field<uint8_t>(cur, 0x39) == 0);
+}
+} // namespace lift_00679590
