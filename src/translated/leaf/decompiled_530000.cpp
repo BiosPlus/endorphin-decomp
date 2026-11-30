@@ -3784,3 +3784,29 @@ void __stdcall sub_0053C720(const Vec3f* verts, int32_t count, const Vec3f* orig
     mem_0092552C();
 }
 } // namespace lift_0053C720
+
+// [0x0053FF80]
+namespace lift_0053FF80 {
+extern uint32_t mem_00AF141C;
+extern uint32_t mem_00AF1420;
+extern uint32_t mem_00AF1424;
+
+extern void __thiscall ext_004B69A0(void* self, uint32_t n, uint32_t value);
+
+// @name doubleGlobalVectorIfInvalidIndex
+// @summary Doubles the size of the global uint32_t vector at 0x00AF141C if index == -1, returning 0; otherwise returns 1.
+uint8_t __stdcall fn_0053FF80(int32_t index) {
+    if (index != -1) {
+        return 1;
+    }
+
+    uint32_t begin = mem_00AF1420;
+    int32_t count = 0;
+    if (begin != 0) {
+        count = static_cast<int32_t>(mem_00AF1424 - begin) >> 2;
+    }
+
+    ext_004B69A0(&mem_00AF141C, static_cast<uint32_t>(count * 2), 0);
+    return 0;
+}
+} // namespace lift_0053FF80
