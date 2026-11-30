@@ -5598,3 +5598,122 @@ extern void* fn_005C3CB0(void* self, const float* pt) {
     return &mem_00B4440C;
 }
 } // namespace lift_005C3CB0
+
+// [0x005C0360]
+namespace lift_005C0360 {
+// @name sub_005C0360
+// @summary Collects matching entries from a sub-object's tree by name, erases them from the tree, and removes them from this+0x7c vector
+// @field Unknown +0x14 uint8_t[28] field_0x14
+// @field Unknown +0x7c uint32_t[4] field_0x7c
+// @field Unknown +0x20c void* field_0x20c
+
+
+extern void ext_0041A920(void* self, uint32_t valuePtr);
+extern void ext_00673C20(void* self);
+extern void __thiscall ext_005BFFE0(void* self, uint8_t key_buf[28]);
+extern uint32_t* ext_00586BE0(uint32_t* out, void* container, uint32_t* begin, void* expectedContainer, uint32_t* end, const uint32_t* key);
+extern void ext_006A5C5C(void* ptr);
+
+extern void* mem_00925134; // MSVCR80!_invalid_parameter_noinfo
+extern void* mem_00924FC4; // MSVCP80!std::operator==(std::string, std::string)
+extern void* mem_00924FE0; // MSVCP80!std::string::basic_string(const std::string&)
+extern void* mem_00924FF4; // MSVCP80!std::string::~basic_string()
+extern void* mem_009251EC; // MSVCR80!memmove_s
+
+void __thiscall fn_005C0360(void* self) {
+    uint8_t* obj0 = lift_field<uint8_t*>(self, 0x20c);
+    uint8_t* target = lift_field<uint8_t*>(obj0, 0x18c);
+    if (!target) {
+        return;
+    }
+
+    struct Vec3 {
+        uint32_t* begin;
+        uint32_t* end;
+        uint32_t* cap;
+    } vec = {nullptr, nullptr, nullptr};
+
+    uint8_t* tree = target + 0x5e0;
+    struct TreeIter {
+        uint8_t* container;
+        uint32_t* node;
+    } it;
+    uint32_t* head = lift_field<uint32_t*>(tree, 0x04);
+    it.container = tree;
+    it.node = reinterpret_cast<uint32_t*>(head[0]);
+
+    using StrEqFn = bool(__cdecl*)(const void*, const void*);
+    auto str_eq = reinterpret_cast<StrEqFn>(mem_00924FC4);
+
+    while (it.node != lift_field<uint32_t*>(tree, 0x04)) {
+        uint8_t* item = lift_field<uint8_t*>(it.node, 0x28);
+        if (str_eq(item + 0x154, static_cast<uint8_t*>(self) + 0x14)) {
+            uint32_t val = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(item));
+            ext_0041A920(&vec, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&val)));
+        }
+        ext_00673C20(&it);
+    }
+
+    using StrCopyFn = void(__thiscall*)(void*, const void*);
+    using StrDtorFn = void(__thiscall*)(void*);
+    using InvalidParamFn = void(__cdecl*)();
+    auto str_copy = reinterpret_cast<StrCopyFn>(mem_00924FE0);
+    auto str_dtor = reinterpret_cast<StrDtorFn>(mem_00924FF4);
+    auto invalid_param = reinterpret_cast<InvalidParamFn>(mem_00925134);
+
+    if (vec.begin > vec.end) {
+        invalid_param();
+    }
+
+    for (uint32_t* p = vec.begin; p != vec.end; ++p) {
+        void* item = reinterpret_cast<void*>(static_cast<uintptr_t>(*p));
+        if (item) {
+            using GetKeyFn = const void*(__thiscall*)(void*);
+            uintptr_t* vtable = *reinterpret_cast<uintptr_t**>(item);
+            auto get_key = reinterpret_cast<GetKeyFn>(vtable[0x24 / sizeof(uintptr_t)]);
+            const void* key_src = get_key(item);
+
+            uint8_t tmp_str[28];
+            str_copy(tmp_str, key_src);
+
+            uint8_t key_arg[28];
+            str_copy(key_arg, tmp_str);
+            ext_005BFFE0(tree, key_arg);
+
+            str_dtor(tmp_str);
+        }
+    }
+
+    using MemmoveSFn = int(__cdecl*)(void*, size_t, const void*, size_t);
+    auto memmove_s_fn = reinterpret_cast<MemmoveSFn>(mem_009251EC);
+
+    uint8_t* vec2 = static_cast<uint8_t*>(self) + 0x7c;
+    for (uint32_t* p = vec.begin; p != vec.end; ++p) {
+        uint32_t val = *p;
+        if (val != 0) {
+            uint32_t* old_end = lift_field<uint32_t*>(vec2, 0x08);
+            uint32_t* cur_begin = lift_field<uint32_t*>(vec2, 0x04);
+            uint32_t out[2] = {0, 0};
+            ext_00586BE0(out, vec2, cur_begin, vec2, old_end, &val);
+            uint32_t* new_pos = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(out[1]));
+            if (new_pos != old_end) {
+                int32_t count = static_cast<int32_t>(
+                    reinterpret_cast<uintptr_t>(lift_field<uint32_t*>(vec2, 0x08)) -
+                    reinterpret_cast<uintptr_t>(old_end)
+                ) >> 2;
+                size_t bytes = static_cast<size_t>(count) * 4;
+                if (count > 0) {
+                    memmove_s_fn(new_pos, bytes, old_end, bytes);
+                }
+                lift_field<uint32_t*>(vec2, 0x08) = reinterpret_cast<uint32_t*>(
+                    reinterpret_cast<uintptr_t>(new_pos) + bytes
+                );
+            }
+        }
+    }
+
+    if (vec.begin) {
+        ext_006A5C5C(vec.begin);
+    }
+}
+} // namespace lift_005C0360
