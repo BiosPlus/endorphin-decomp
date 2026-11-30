@@ -3982,3 +3982,40 @@ uint32_t fn_007BA980(uint32_t a1, uint32_t a2) {
     return ext_007BA3E0(a1, 0x12d, a2, count, colormap_ptr);
 }
 } // namespace lift_007BA980
+
+// [0x007BA270]
+namespace lift_007BA270 {
+// @name TIFFWriteDirectoryTagShortPerSample
+// @summary Writes a SHORT array TIFF directory tag with one value per sample, using a stack buffer for <= 10 samples or GlobalAlloc otherwise.
+// @field TIFF +0x4e uint16_t td_samplesperpixel
+
+
+extern uint32_t ext_007990D0(uint32_t a1, uint32_t a2, uint32_t a3);
+extern uint32_t ext_0079AF40(uint32_t size);
+extern uint32_t ext_0079AF50(uint32_t hMem);
+extern uint32_t ext_007BA4B0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
+
+uint32_t fn_007BA270(uint32_t a1, uint32_t a2, uint32_t a3) {
+    uint16_t local_buf[10];
+    uint32_t count = lift_field<uint16_t>(reinterpret_cast<const void*>(static_cast<uintptr_t>(a1)), 0x4e);
+    uint16_t* buf = local_buf;
+    if (count > 10) {
+        buf = reinterpret_cast<uint16_t*>(static_cast<uintptr_t>(ext_0079AF40(count * 2)));
+    }
+
+    uint32_t val_slot = a1;
+    ext_007990D0(a1, a2, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&val_slot)));
+
+    uint16_t sample_val = static_cast<uint16_t>(val_slot & 0xFFFFu);
+    for (uint32_t i = 0; i < count; ++i) {
+        buf[i] = sample_val;
+    }
+
+    uint32_t res = ext_007BA4B0(a1, 3, a2, a3, count, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(buf)));
+
+    if (buf != local_buf) {
+        ext_0079AF50(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(buf)));
+    }
+    return res;
+}
+} // namespace lift_007BA270

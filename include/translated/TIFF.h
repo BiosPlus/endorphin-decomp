@@ -9,6 +9,7 @@
 namespace lifted_layout {
 struct TIFF_Fields {
     // +0x40  uint8_t                  tif_samplesperpixel_shift  (evidence: 0x007BA3E0)
+    // +0x4E  uint16_t                 td_samplesperpixel  (evidence: 0x007BA270)
     // +0x150 uint16_t                 tif_header_magic  (evidence: 0x007BA4B0)
     // +0x174 uint32_t                 tif_dataoff  (evidence: 0x007BA3E0)
 };
