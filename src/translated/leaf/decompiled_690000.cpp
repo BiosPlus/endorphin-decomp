@@ -3385,3 +3385,46 @@ void fn_00694720(void* self, const float* v, double limit) {
     }
 }
 } // namespace lift_00694720
+
+// [0x006940C0] sub_006940C0 (212 bytes)
+namespace lift_006940C0 {
+// Known callee 0x00693CC0: Quat4f::normalize (Normalizes a 4-component float vector/quaternion in place if its length is non-zero, returning this.)
+extern uint32_t __fastcall ext_00693CC0(uint32_t ecx, uint32_t /*edx*/);
+extern int mem_0098F374;
+
+// @name Quat4f::toAxisAngle
+// @class Quat4f
+// @summary Converts a unit-ish quaternion (w,x,y,z) to axis-angle: angle = 2*acos(w), axis = xyz/sin(half-angle), or (1,0,0) when the sine is below 1e-6; normalizes first when w > 1.
+// @field Quat4f +0x00 float field_0x00
+// @field Quat4f +0x04 float field_0x04
+// @field Quat4f +0x08 float field_0x08
+// @field Quat4f +0x0c float field_0x0c
+void fn_006940C0(float* self, float* axis, float* angle) {
+    float q[4] = {self[0], self[1], self[2], self[3]};
+
+    if (1.0f < q[0]) {
+        // Callee normalizes the local copy in place and returns its address.
+        uint32_t r = ext_00693CC0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(q)), 0);
+        const float* n = reinterpret_cast<const float*>(static_cast<uintptr_t>(r));
+        q[0] = n[0];
+        q[1] = n[1];
+        q[2] = n[2];
+        q[3] = n[3];
+    }
+
+    const float w = q[0];
+    *angle = 2.0f * std::acos(w);
+
+    const float s = std::sqrt(1.0f - w * w);
+    const float eps = std::bit_cast<float>(static_cast<uint32_t>(mem_0098F374));
+    if (s < eps) {
+        axis[0] = 1.0f;
+        axis[1] = 0.0f;
+        axis[2] = 0.0f;
+    } else {
+        axis[0] = q[1] / s;
+        axis[1] = q[2] / s;
+        axis[2] = q[3] / s;
+    }
+}
+} // namespace lift_006940C0
