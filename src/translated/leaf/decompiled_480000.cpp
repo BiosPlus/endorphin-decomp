@@ -5746,3 +5746,66 @@ void sub_0048D390(void* self)
     *reinterpret_cast<uint32_t*>(base + 0xC) = 0;
 }
 } // namespace lift_0048D390
+
+// [0x0048DC60] sub_0048DC60 (202 bytes)
+namespace lift_0048DC60 {
+// Known callee 0x0048D390: Container::destroy (Releases sub-object at +0x10, destroys and frees the element array at +0x04..+0x08, then clears the pointers.)
+extern void ext_0048D390(void* self);
+// Known callee 0x004C2330: sub_004C2330 (Destructor that resets vtable pointers, tidies a std::string vector at +0x16C, destroys subobject at +0x158, and runs base Object destructor.)
+extern void ext_004C2330(void* self);
+// Known callee 0x005B0D90: Unknown::reset_005B0D90 (Sets vtables, destroys the std::string at +0x64, erases both tree-like members (heads at +0x1C and +0x0C), frees their header nodes, zeroes head/size, then calls ext_0065C660 on self.)
+extern void ext_005B0D90(void* self);
+// Known callee 0x0065F440: sub_0065F440 (Stores address of mem_0093BF24 into field at offset +0x0.)
+extern void ext_0065F440(void* self);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764; called cdecl with one argument.)
+extern void ext_006A5C5C(void* arg);
+// IAT slot holding the address of the MSVCP80 std::string destructor (thiscall).
+extern void* mem_00924FF4;
+
+// @name Unknown::destroyAndResetMembers
+// @class Unknown
+// @summary Destructor body: installs vtables, releases the owned container at +0x234, resets the members at +0x224 and +0x19C, destroys the std::string at +0x180, then runs the base destructor.
+// @field Unknown +0x00 uint32_t vtable0
+// @field Unknown +0x04 uint32_t vtable1
+// @field Unknown +0x08 uint32_t vtable2
+// @field Unknown +0x0C uint32_t vtable3
+// @field Unknown +0x150 uint32_t vtable4
+// @field Unknown +0x154 uint32_t vtable5
+// @field Unknown +0x158 uint32_t vtable6
+// @field Unknown +0x180 std::string strMember
+// @field Unknown +0x19C uint8_t field_0x19C
+// @field Unknown +0x224 uint8_t field_0x224
+// @field Unknown +0x234 uint32_t containerPtr
+void fn_0048DC60(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    // Install vtable pointers (32-bit x86 layout).
+    lift_field<uint32_t>(base, 0x00) = 0x0093E39C;
+    lift_field<uint32_t>(base, 0x04) = 0x0093E354;
+    lift_field<uint32_t>(base, 0x08) = 0x0093E314;
+    lift_field<uint32_t>(base, 0x0C) = 0x0093E2C4;
+    lift_field<uint32_t>(base, 0x150) = 0x0093E2AC;
+    lift_field<uint32_t>(base, 0x154) = 0x0093E29C;
+    lift_field<uint32_t>(base, 0x158) = 0x0093E270;
+
+    // Release the owned container, if any.
+    const uint32_t containerValue = lift_field<uint32_t>(base, 0x234);
+    if (containerValue != 0) {
+        void* container = reinterpret_cast<void*>(static_cast<uintptr_t>(containerValue));
+        ext_0048D390(container);
+        ext_006A5C5C(container);
+    }
+
+    // Reset the member sub-objects.
+    ext_0065F440(base + 0x224);
+    ext_005B0D90(base + 0x19C);
+
+    // Destroy the std::string at +0x180 through the IAT slot (thiscall).
+    using StrDtorFn = void (*)(void*);
+    auto strDtor = reinterpret_cast<StrDtorFn>(reinterpret_cast<uintptr_t>(mem_00924FF4));
+    strDtor(base + 0x180);
+
+    // Run the base destructor.
+    ext_004C2330(self);
+}
+} // namespace lift_0048DC60
