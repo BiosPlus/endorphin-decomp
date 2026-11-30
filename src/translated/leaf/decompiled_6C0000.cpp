@@ -4165,3 +4165,34 @@ void fn_006CA500(void* self, int32_t n) {
     ext_006CA570(self, n);
 }
 } // namespace lift_006CA500
+
+// [0x006CAE80]
+namespace lift_006CAE80 {
+extern void ext_006CA570(void* self, int32_t n);
+extern void* ext_006CA020(void* self, int32_t n, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
+extern void ext_006C9AB0(void* self, uint32_t a1, uint32_t a2, int32_t a3, uint32_t a4, uint32_t a5, float a6, float a7, uint32_t a8);
+
+// @name Unknown::appendEntry_006CAE80
+// @class Unknown
+// @summary Increments the element count at +0x24, grows the chunk table, initializes the new entry slot and returns the previous count.
+// @field Unknown +0x18 int32_t field_0x18
+// @field Unknown +0x24 int32_t count
+// @field Unknown +0x48 int32_t field_0x48
+// @field Unknown +0x4C int32_t field_0x4C
+int32_t fn_006CAE80(void* self, uint32_t a1, uint32_t a2, uint32_t a3) {
+    int32_t oldCount = lift_field<int32_t>(self, 0x24);
+    ext_006CA570(self, oldCount + 1);
+
+    int32_t count = lift_field<int32_t>(self, 0x24);
+    lift_field<int32_t>(self, 0x24) = count + 1;
+
+    void* entry = ext_006CA020(self, oldCount, a1, a2, a3, 8);
+    ext_006C9AB0(entry, 0x100, 0, 0, 0, 0x3eaaaaab, 0.33333334f, 0.0f, 0);
+
+    lift_field<int32_t>(self, 0x48) = -1;
+    lift_field<int32_t>(self, 0x4C) = 0x7fffffff;
+    lift_field<int32_t>(self, 0x18) = lift_field<int32_t>(self, 0x18) + 1;
+
+    return oldCount;
+}
+} // namespace lift_006CAE80
