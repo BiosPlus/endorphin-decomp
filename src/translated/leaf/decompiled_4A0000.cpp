@@ -6945,3 +6945,69 @@ void fn_004A0780(void* self, void* os) {
     }
 }
 } // namespace lift_004A0780
+
+// [0x004AF8D0] sub_004AF8D0 (289 bytes)
+namespace lift_004AF8D0 {
+// Known callee 0x004E7F30: Unknown::ctor_004E7F30 (Constructor: installs vtable 0x0094137C, runs initDefaults on the sub-object at +0x04, zeroes/initializes the fields below (flag bytes set to 1, +0xEC/+0xF0/+0xF4 set to 0.0f), reinstalls vtable 0x009413F4, and returns self.)
+extern void* ext_004E7F30(void* self);
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
+extern void* ext_006A6E9E(void* pVar, int vfDelta, void* srcType, void* targetType, int isReference);
+// Known callee 0x004E7EC0: Unknown::clearAndReset_004E7EC0 (Clears flag at +0x20, and if the vector at +0x04 is non-empty, runs forEachSubobjectRange_004E77E0, erases all elements, and tail-calls sub_004E7490.)
+extern void ext_004E7EC0(void* self);
+// Known callee 0x00494000: setDwordTriple (Stores three stack arguments into the first three DWORD slots of the object at ECX and returns that object.)
+extern void* ext_00494000(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+// Known callee 0x004E9910: SelectionBuffer::vfunc_28 (fastcall; one stack argument.)
+extern void ext_004E9910(void* self, int edx_unused, void* a1);
+// Known callee 0x004E7970: Unknown::forEachRangeElementDispatch_004E7970 (self, arg1, arg2.)
+extern void ext_004E7970(void* self, uint32_t arg1, uint32_t arg2);
+// Known callee 0x004E8050: Object::releaseAllOwnedBuffers_004E8050 (Frees the eleven owned buffer slots and zeroes each slot's state fields.)
+extern void ext_004E8050(void* self);
+extern int mem_0088937B;
+extern int mem_00925134;
+extern int mem_00A2EFEC;
+extern int mem_00A2E2D8;
+
+// @name Unknown::processSingleEntryRange_004AF8D0
+// @class Unknown
+// @summary Calls vfunc 2 on the sub-object at +0x08 to get a range; if it holds exactly one entry, constructs a local helper, dynamic-casts each entry and, on match, drives the helper through setup/dispatch calls, then releases the helper.
+// @field Unknown +0x08 void* m_subobject
+void fn_004AF8D0(void* self) {
+    // SEH frame and debug iterator checks from the original are omitted (no portable equivalent).
+    (void)&mem_00925134;  // _invalid_parameter_noinfo pointer used only by debug iterator checks
+    void* thisP = static_cast<uint8_t*>(self) + 0x08;
+    void** vtbl = *static_cast<void***>(thisP);
+    void* vec = reinterpret_cast<void* (*)(void*)>(vtbl[2])(thisP);
+
+    uint32_t begin = lift_field<uint32_t>(vec, 0x04);
+    uint32_t end = lift_field<uint32_t>(vec, 0x08);
+    if (begin == 0 || ((end - begin) >> 2) != 1) {
+        return;
+    }
+
+    // Local helper object (original lives at esp+0x1c within this frame).
+    alignas(8) uint8_t frame[0x120] = {};
+    void* local = frame + 0x1c;
+    ext_004E7F30(local);
+
+    for (uintptr_t it = begin; it != end; it += 4) {
+        uint32_t elem = *reinterpret_cast<uint32_t*>(it);
+        void* obj = ext_006A6E9E(reinterpret_cast<void*>(static_cast<uintptr_t>(elem)), 0,
+                                 static_cast<void*>(&mem_00A2E2D8),
+                                 static_cast<void*>(&mem_00A2EFEC), 0);
+        if (obj != nullptr) {
+            ext_004E7EC0(local);
+            ext_00494000(local, 0xFFFFFFFFu, 0, 0);
+
+            void** objVtbl = *static_cast<void***>(obj);
+            uint32_t outSlot = 0;
+            void* r = reinterpret_cast<void* (*)(void*, int, void*, int)>(objVtbl[2])(
+                obj, 1, &outSlot, 0);
+
+            ext_004E9910(frame + 0x28, 0, r);
+            ext_004E7970(local, 2, 0);
+        }
+    }
+
+    ext_004E8050(local);
+}
+} // namespace lift_004AF8D0
