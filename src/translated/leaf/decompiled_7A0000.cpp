@@ -2929,3 +2929,58 @@ extern uint32_t fn_007AF3A0(void* a1) {
     return ext_0079B850(a1);
 }
 } // namespace lift_007AF3A0
+
+// [0x007AE280] sub_007AE280 (283 bytes)
+namespace lift_007AE280 {
+// Known callee 0x006CA6A0: sub_006CA6A0 (Getter returning int32_t field at offset +0x24.)
+extern int32_t __thiscall ext_006CA6A0(void* self);
+// Known callee 0x006CA6B0: CopyTenDwordsFromResolved (Resolve a source block via ext_006CA060(arg2), then copy 10 dwords (40 bytes) into arg1 (stdcall, ret 8).)
+extern void* __thiscall ext_006CA6B0(void* self, void* dst, int32_t index);
+// Known callee 0x006C9F00: Unknown::GetField0x08Pair (Copies the two DWORDs at this+0x08 and this+0x0C into the caller-supplied out buffer and returns it (thiscall, hidden out pointer, ret 4).)
+extern DWORD* __thiscall ext_006C9F00(void* self, DWORD* out);
+// Known callee 0x006E7410: Unknown::assignStringByIndexAndForward_006E7410 (Passes the first stack argument as the index to assignStringByIndex (006E7440) on self, then forwards the second stack argument to the subobject call (006E7430) on self and returns its result.)
+extern void* __thiscall ext_006E7410(void* self, uint32_t arg1, uint32_t arg2);
+
+// @name Unknown::validateBlockKeysAgainstFirst
+// @class Unknown
+// @summary Checks that every block in an array has the same count as the first, then that each per-index (dword, dword) key matches; reports an error via +0x20 subobject and returns true on mismatch.
+// @field Unknown +0x20 uint8_t field_0x20
+uint8_t fn_007AE280(void* self, void* const* arr, int32_t n) {
+    const int32_t count = ext_006CA6A0(arr[0]);
+
+    // All blocks must report the same count as the first.
+    for (int32_t i = 1; i < n; ++i) {
+        if (ext_006CA6A0(arr[i]) != count) {
+            ext_006E7410(static_cast<uint8_t*>(self) + 0x20, 2, 0x00AB0B6C);
+            return 1;
+        }
+    }
+
+    if (count <= 0) {
+        return 0;
+    }
+
+    for (int32_t k = 0; k < count; ++k) {
+        // Reference key from the first block at index k.
+        uint32_t ref_block[10];
+        uint32_t ref_out[2];
+        DWORD* ref_pair = static_cast<DWORD*>(
+            ext_006C9F00(ext_006CA6B0(arr[0], ref_block, k), ref_out));
+        const uint32_t ref_lo = ref_pair[0];
+        const uint32_t ref_hi = ref_pair[1];
+
+        for (int32_t i = 1; i < n; ++i) {
+            uint32_t blk[10];
+            uint32_t out[2];
+            DWORD* pair = static_cast<DWORD*>(
+                ext_006C9F00(ext_006CA6B0(arr[i], blk, k), out));
+            if (pair[0] != ref_lo || pair[1] != ref_hi) {
+                ext_006E7410(static_cast<uint8_t*>(self) + 0x20, 3, 0x00AB0B40);
+                return 1;
+            }
+        }
+    }
+
+    return 0;
+}
+} // namespace lift_007AE280
