@@ -6854,3 +6854,46 @@ void __thiscall fn_0055CF90(void* self, void* node, void* parent) {
     }
 }
 } // namespace lift_0055CF90
+
+// [0x005596D0] sub_005596D0 (158 bytes)
+namespace lift_005596D0 {
+extern void __thiscall ext_00557960(void* self, void* src);
+extern void __thiscall ext_00558B90(void* self);
+extern void ext_006A6DD2(void* obj, const void* throw_info);
+extern uint32_t mem_00924FE0;
+
+namespace {
+using StringCopyCtorFn = void(__thiscall*)(void* self, const void* src);
+constexpr uintptr_t kElemSize = 0x2c;
+constexpr uintptr_t kElemBufferOff = 0x1c;
+} // namespace
+
+// @name copyConstructStringAndBufferRange_005596D0
+// @summary Copy-constructs 0x2c-byte elements (std::string at +0x00 and ElementBuffer at +0x1c) from [src, src_end) into dst (skipping construction when dst is null, but still advancing); on exception destroys already-built elements and rethrows. Returns the advanced destination cursor.
+// @field StringAndBuffer44 +0x00 std_string_28B name
+// @field StringAndBuffer44 +0x1c ElementBuffer buffer
+uint8_t* fn_005596D0(uint8_t* src, uint8_t* src_end, uint8_t* dst) {
+    uint8_t* const dst_begin = dst;
+    uint8_t* cursor = dst;
+
+    try {
+        while (src != src_end) {
+            if (cursor != nullptr) {
+                reinterpret_cast<StringCopyCtorFn>(static_cast<uintptr_t>(mem_00924FE0))(
+                    cursor, src);
+                ext_00557960(cursor + kElemBufferOff, src + kElemBufferOff);
+            }
+            cursor += kElemSize;
+            src += kElemSize;
+        }
+    } catch (...) {
+        for (uint8_t* p = dst_begin; p != cursor; p += kElemSize) {
+            ext_00558B90(p);
+        }
+        ext_006A6DD2(nullptr, nullptr);
+        throw;
+    }
+
+    return cursor;
+}
+} // namespace lift_005596D0
