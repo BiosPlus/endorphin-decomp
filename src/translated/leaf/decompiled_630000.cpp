@@ -49,6 +49,7 @@ __thiscall void* fn_0063E240(void* self, DWORD arg1, DWORD arg2) {
 #include <stdexcept>
 #include <cmath>
 #include <cstdlib>
+#include <algorithm>
 
 // [0x0063F600] sub_0063F600 (32 bytes)
 namespace lift_0063F600 {
@@ -4678,3 +4679,63 @@ void __thiscall fn_0063CE60(void* this_, const void* arg0) {
     }
 }
 } // namespace lift_0063CE60
+
+// [0x0063D4A0]
+namespace lift_0063D4A0 {
+extern uint32_t __thiscall ext_0041C7C0(uint32_t self, uint32_t index);
+extern void __thiscall ext_0063CE60(void* this_, const void* arg0);
+
+// @name sub_0063D4A0
+// @summary Samples a value, records |diff| in a ring buffer, clamps -gain*diff, applies it, and updates via sub_0063CE60.
+// @field sub_0063D4A0 +0x04 void* field_0x04
+// @field sub_0063D4A0 +0x2c float field_0x2c
+// @field sub_0063D4A0 +0x34 uint32_t field_0x34
+// @field sub_0063D4A0 +0x4c float field_0x4c
+// @field sub_0063D4A0 +0x50 float field_0x50
+// @field sub_0063D4A0 +0x78 uint8_t field_0x78
+// @field sub_0063D4A0 +0x7c uint32_t field_0x7c
+// @field sub_0063D4A0 +0x84 uint32_t field_0x84
+// @field sub_0063D4A0 +0x88 uint32_t field_0x88
+void __thiscall fn_0063D4A0(void* this_) {
+    uint8_t* self = static_cast<uint8_t*>(this_);
+    void* obj = lift_field<void*>(self, 0x04);
+    uintptr_t* vtable = *reinterpret_cast<uintptr_t**>(obj);
+
+    using GetValueFn = float(__thiscall*)(void*, int32_t);
+    float val = reinterpret_cast<GetValueFn>(vtable[0x20 / 4])(obj, 0);
+    float diff = val - lift_field<float>(self, 0x2c);
+    float abs_diff = std::fabs(diff);
+
+    uint32_t vec_begin = lift_field<uint32_t>(self, 0x7c);
+    uint8_t* ring_vec = self + 0x78;
+    uint32_t cap = 0;
+    if (vec_begin != 0) {
+        cap = static_cast<uint32_t>(
+            static_cast<int32_t>(lift_field<uint32_t>(ring_vec, 0x0c) - vec_begin) >> 2);
+    }
+
+    uint32_t idx = lift_field<uint32_t>(ring_vec, 0x10);
+    uint32_t slot = idx % cap;
+    if (slot == 0 && idx != 0) {
+        lift_field<uint32_t>(ring_vec, 0x10) = cap;
+    }
+    lift_field<uint32_t>(ring_vec, 0x10) += 1;
+
+    uint32_t elem_addr = ext_0041C7C0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ring_vec)), slot);
+    *reinterpret_cast<float*>(static_cast<uintptr_t>(elem_addr)) = abs_diff;
+
+    uint8_t* params = self + 0x4c;
+    float gain = lift_field<float>(params, 0x00);
+    float max_val = lift_field<float>(params, 0x04);
+    float scaled = -(gain * diff);
+    float clamped = std::clamp(scaled, -max_val, max_val);
+
+    void* obj2 = lift_field<void*>(self, 0x04);
+    uintptr_t* vtable2 = *reinterpret_cast<uintptr_t**>(obj2);
+    using SetValueFn = void(__thiscall*)(void*, uint32_t, double);
+    reinterpret_cast<SetValueFn>(vtable2[0x10 / 4])(
+        obj2, lift_field<uint32_t>(self, 0x34), static_cast<double>(clamped));
+
+    ext_0063CE60(this_, params);
+}
+} // namespace lift_0063D4A0
