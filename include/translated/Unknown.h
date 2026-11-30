@@ -1145,7 +1145,7 @@ struct Unknown_Fields {
     // +0x15  uint8_t                  active  (evidence: 0x00728230) // CONFLICT: multiple definitions at +0x15
     // +0x15  BYTE                     field_0x15  (evidence: 0x006D9030) // CONFLICT: multiple definitions at +0x15
     // +0x15  uint8                    field_0x15  (evidence: 0x004CCC30, 0x004CF910) // CONFLICT: multiple definitions at +0x15
-    // +0x15  uint8_t                  field_0x15  (evidence: 0x0048F740, 0x00723A40, 0x00724C60, 0x00728260, 0x00728370, 0x007283B0, 0x00728570, 0x007287E0, 0x0074B080) // CONFLICT: multiple definitions at +0x15
+    // +0x15  uint8_t                  field_0x15  (evidence: 0x0048F740, 0x00723A40, 0x00724C60, 0x00726CB0, 0x00728260, 0x00728370, 0x007283B0, 0x00728570, 0x007287E0, 0x0074B080) // CONFLICT: multiple definitions at +0x15
     // +0x15  uint8_t                  flag  (evidence: 0x004CC610) // CONFLICT: multiple definitions at +0x15
     // +0x15  uint8_t                  flag15  (evidence: 0x0054F300) // CONFLICT: multiple definitions at +0x15
     // +0x15  uint8_t                  flag_0x15  (evidence: 0x00728410) // CONFLICT: multiple definitions at +0x15
@@ -3523,7 +3523,7 @@ struct Unknown_Fields {
     // +0x1C4 void* subobject1C4 (vptr set to mem_00929B6C; constructed via ext_006A5C6E)  (evidence: 0x00464BE0) // CONFLICT: multiple definitions at +0x1C4
     // +0x1C4 void*                    fallbackHelper  (evidence: 0x006D5110) // CONFLICT: multiple definitions at +0x1C4
     // +0x1C4 int32_t                  field_0x1C4  (evidence: 0x00722E20) // CONFLICT: multiple definitions at +0x1C4
-    // +0x1C4 uint32_t                 field_0x1C4  (evidence: 0x006D5E30, 0x007C2E50, 0x007C6780) // CONFLICT: multiple definitions at +0x1C4
+    // +0x1C4 uint32_t                 field_0x1C4  (evidence: 0x006D5E30, 0x00726CB0, 0x007C2E50, 0x007C6780) // CONFLICT: multiple definitions at +0x1C4
     // +0x1C4 uint8_t                  field_0x1C4  (evidence: 0x00421E00, 0x005B6B90, 0x006D4E10, 0x006D5090, 0x006D5210, 0x006D5300, 0x006D53F0, 0x006D54F0, 0x006D7CE0) // CONFLICT: multiple definitions at +0x1C4
     // +0x1C4 void                     field_0x1C4  (evidence: 0x00449A30) // CONFLICT: multiple definitions at +0x1C4
     // +0x1C4 void*                    field_0x1C4  (evidence: 0x006D4B30, 0x006D4C90, 0x006D4D10, 0x006D4E90, 0x006D7D00) // CONFLICT: multiple definitions at +0x1C4

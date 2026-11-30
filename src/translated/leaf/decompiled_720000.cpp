@@ -3822,3 +3822,51 @@ void fn_00726DB0(void* self, uint32_t key, void* dst, const void* src, uint32_t 
     }
 }
 } // namespace lift_00726DB0
+
+// [0x00726CB0] sub_00726CB0 (144 bytes)
+namespace lift_00726CB0 {
+// Known callee 0x00726980: Unknown::getCurrentEntryLastByte (Looks up the entry via field 0x250 and returns the last byte of the string at its indexed position, or 'S' if unavailable.)
+extern uint8_t ext_00726980(void* self);
+// Known callee 0x00725A60 (48B, unlifted): thiscall(self) with one stack argument; returns a signed int compared against 0x7D1.
+extern int32_t ext_00725A60(void* self, uint32_t arg);
+// Known callee 0x00726B80: Unknown::readLastCounted64 (Looks up a sub-object, increments its counter at +0x1C, then reads the 64-bit value at the previous index.)
+extern uint64_t ext_00726B80(void* self);
+// Known callee 0x00726BE0: Unknown::readNextDouble_00726BE0 (Fetches the indexed source object, advances its cursor (+0x1C), and reads a double at the previous index; returns the default constant when any step yields null.)
+extern double ext_00726BE0(void* self);
+// Known callee 0x006DAE00: Unknown::storeScaledInt64_006DAE00 (Multiplies constant 0xAC0E8D7B0 by the given double, truncates to int64 and stores it at this+0.)
+extern void ext_006DAE00(void* self, void* /*edx*/, double scale);
+
+// @name Unknown::readDispatchedInt64_00726CB0
+// @class Unknown
+// @summary Dispatches on the byte at +0x15 and the value at +0x1C4 to either read a 64-bit value directly or read a double, scale it and truncate it to int64; the result is written through the out pointer.
+// @field Unknown +0x15 uint8_t field_0x15
+// @field Unknown +0x1C4 uint32_t field_0x1C4
+extern void fn_00726CB0(void* self, uint64_t* out) {
+    bool useDirect = false;
+
+    if (lift_field<uint8_t>(self, 0x15) != 0) {
+        if (ext_00726980(self) == 0x4C /* 'L' */) {
+            useDirect = true;
+        } else if (lift_field<uint8_t>(self, 0x15) != 0) {
+            useDirect = false;
+        } else {
+            // Byte cleared by the helper: fall through to the threshold test.
+            uint32_t idx = lift_field<uint32_t>(self, 0x1C4);
+            useDirect = ext_00725A60(self, idx) >= 0x7D1;
+        }
+    } else {
+        uint32_t idx = lift_field<uint32_t>(self, 0x1C4);
+        useDirect = ext_00725A60(self, idx) >= 0x7D1;
+    }
+
+    if (useDirect) {
+        *out = ext_00726B80(self);
+        return;
+    }
+
+    uint64_t scaled = 0;
+    double value = ext_00726BE0(self);
+    ext_006DAE00(&scaled, nullptr, value);
+    *out = scaled;
+}
+} // namespace lift_00726CB0
