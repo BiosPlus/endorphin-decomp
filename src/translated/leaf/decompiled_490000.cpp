@@ -5153,3 +5153,60 @@ void* __thiscall fn_0049F7F0(void* self, const void* src) {
     return self;
 }
 } // namespace lift_0049F7F0
+
+// [0x004934E0]
+namespace lift_004934E0 {
+// @name collectNodeTransforms
+// @summary Recursively transforms and inserts node positions into a tree/map for a node and its children.
+// @field Node +0x04 void* vtable_or_base
+// @field Node +0x1d4 void** children_begin
+// @field Node +0x1d8 void** children_end
+
+
+extern int __cdecl ext_004928A0(void* self);
+extern void* __cdecl ext_00492C30(void* out, void* node, float x, float y, float z, float w);
+extern void* __thiscall ext_00493270(void* tree, void* out, void* key_val);
+extern void __thiscall ext_004934E0(void* self, void* node, void* tree);
+
+extern uintptr_t mem_00B40640;
+extern uintptr_t mem_00925134;
+
+struct TransformResult {
+    uint32_t key;
+    float v[4];
+};
+
+void __thiscall fn_004934E0(void* self, void* node, void* tree) {
+    if (!ext_004928A0(node)) {
+        return;
+    }
+
+    void* sub = static_cast<char*>(node) + 4;
+    void** vtable = *reinterpret_cast<void***>(sub);
+    using GetTransformFn = void* (__thiscall*)(void*, uintptr_t);
+    auto getTransform = reinterpret_cast<GetTransformFn>(vtable[0x14 / 4]);
+    char* transform = static_cast<char*>(getTransform(sub, mem_00B40640));
+
+    float x = *reinterpret_cast<float*>(transform + 0x30);
+    float y = *reinterpret_cast<float*>(transform + 0x34);
+    float z = *reinterpret_cast<float*>(transform + 0x38);
+
+    TransformResult tmp_out{};
+    TransformResult* res = static_cast<TransformResult*>(
+        ext_00492C30(&tmp_out, node, x, y, z, 1.0f)
+    );
+
+    TransformResult entry = *res;
+    uint8_t insert_result[16]{};
+    ext_00493270(tree, insert_result, &entry);
+
+    void** begin = *reinterpret_cast<void***>(static_cast<char*>(node) + 0x1d4);
+    void** end = *reinterpret_cast<void***>(static_cast<char*>(node) + 0x1d8);
+    if (begin > end) {
+        reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+    }
+    for (void** it = begin; it != end; ++it) {
+        ext_004934E0(self, *it, tree);
+    }
+}
+} // namespace lift_004934E0
