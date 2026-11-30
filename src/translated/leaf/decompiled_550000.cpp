@@ -6005,3 +6005,46 @@ void* __thiscall fn_00553450(void* self) {
     return self;
 }
 } // namespace lift_00553450
+
+// [0x00554040] sub_00554040 (202 bytes)
+namespace lift_00554040 {
+// Known callee 0x00553F00: ThreeStringsCopyCtor (Copy-constructs a struct containing three std::string fields at +0x00, +0x1c, and +0x38)
+extern void* ext_00553F00(void* self, const void* other);
+// MSVCP80 std::basic_string<char> copy constructor, called through its IAT slot
+extern int mem_00924FE0;
+
+using StringCopyCtorFn = void* (__thiscall*)(void* self, const void* other);
+
+// @name Unknown::copyFromOther
+// @class Unknown
+// @summary Copy-constructs the base struct from other, then copies the std::string at +0x54 and the twelve floats at +0x70..+0x9c.
+// @field Unknown +0x54 std::string field_0x54
+// @field Unknown +0x70 float field_0x70
+// @field Unknown +0x74 float field_0x74
+// @field Unknown +0x78 float field_0x78
+// @field Unknown +0x7c float field_0x7c
+// @field Unknown +0x80 float field_0x80
+// @field Unknown +0x84 float field_0x84
+// @field Unknown +0x88 float field_0x88
+// @field Unknown +0x8c float field_0x8c
+// @field Unknown +0x90 float field_0x90
+// @field Unknown +0x94 float field_0x94
+// @field Unknown +0x98 float field_0x98
+// @field Unknown +0x9c float field_0x9c
+void* fn_00554040(void* self, const void* other) {
+    // Base copy: ThreeStringsCopyCtor(self, other) (thiscall; self in ecx)
+    ext_00553F00(self, other);
+
+    // Copy-construct the std::string member at +0x54 from other's +0x54
+    auto* dst_str = static_cast<unsigned char*>(self) + 0x54;
+    const auto* src_str = static_cast<const unsigned char*>(other) + 0x54;
+    (*reinterpret_cast<StringCopyCtorFn*>(&mem_00924FE0))(dst_str, src_str);
+
+    // Copy the float block at +0x70..+0x9c (inclusive, 12 floats)
+    for (std::ptrdiff_t off = 0x70; off <= 0x9c; off += 4) {
+        lift_field<float>(self, off) = lift_field<float>(other, off);
+    }
+
+    return self;
+}
+} // namespace lift_00554040
