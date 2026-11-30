@@ -1157,3 +1157,51 @@ void fn_004F4690(void* self) {
     }
 }
 } // namespace lift_004F4690
+
+// [0x004F4750] VMCSModes::EditMode::vfunc_21 (181 bytes)
+namespace lift_004F4750 {
+// Known callee 0x0046F930: Unknown::RequestStop (Marks stop-requested flags and signals the event at this+0x160 using index this+0x148 if active.)
+extern void ext_0046F930(void* self);
+// Known callee 0x00472350: Object::ReleaseAndStopTimer (Optionally runs cleanup on sub-object +0xcc, releases/clears state at +0x150 and +0x290..+0x292, stops the timer at +0x10c under the lock at +0x170, and invokes the vtable method of the object at +0xa8.)
+extern void ext_00472350(void* self);
+// Known callee 0x00472650: Object::startTimerWithSettings (Stores the stick/scale settings, refreshes the timer state, and starts either the multimedia timer or the timer-wait variant depending on the second stack argument.)
+extern void ext_00472650(void* self, std::uint8_t a, std::uint8_t b);
+extern int mem_00AD89B4;
+
+// @name VMCSModes::EditMode::vfunc_21
+// @class VMCSModes::EditMode
+// @summary Gates on a virtual predicate (vtable+0x178); if true, toggles a global nesting counter around a timer start/stop on the sub-object at this+0x08+0x14.
+// @field VMCSModes::EditMode +0x00 void* vtable
+// @field VMCSModes::EditMode +0x08 void* field_0x08
+void fn_004F4750(void* self) {
+    void** vt = static_cast<void**>(lift_field<void*>(self, 0x00));
+    auto canProceed = reinterpret_cast<bool (*)(void*)>(lift_field<void*>(vt, 0x178));
+    if (!canProceed(self)) {
+        return;
+    }
+
+    void* p = lift_field<void*>(self, 0x08);
+    void* q = lift_field<void*>(p, 0x14);
+    if (q != nullptr) {
+        if (mem_00AD89B4 == 0) {
+            lift_field<std::uint8_t>(q, 0x153) = 1;
+            ext_00472350(q);
+        }
+        mem_00AD89B4 += 1;
+    }
+
+    vt = static_cast<void**>(lift_field<void*>(self, 0x00));
+    auto refresh = reinterpret_cast<void (*)(void*)>(lift_field<void*>(vt, 0xd4));
+    refresh(self);
+
+    ext_00472650(q, 0, 0);
+
+    if (q != nullptr) {
+        mem_00AD89B4 -= 1;
+        if (mem_00AD89B4 == 0) {
+            lift_field<std::uint8_t>(q, 0x153) = 0;
+            ext_0046F930(q);
+        }
+    }
+}
+} // namespace lift_004F4750
