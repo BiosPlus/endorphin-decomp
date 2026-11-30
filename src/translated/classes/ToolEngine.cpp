@@ -1230,3 +1230,136 @@ void __thiscall fn_00481000(void* self, uint32_t arg) {
     ext_00493D30(nodeMatcher);
 }
 } // namespace lift_00481000
+
+// [0x00481360]
+namespace lift_00481360 {
+// @name ToolEngine::vfunc_50
+// @class ToolEngine
+// @summary Finds the closest matching candidate node in a vector relative to the first selected node and updates the output delta vector.
+// @field ToolEngine +0x10 void* field_0x10
+
+
+extern int32_t __cdecl ext_00594000(void);
+extern void __thiscall ext_0065D120(void* self);
+extern void* __cdecl ext_006A6E9E(void* ptr, int32_t vfDelta, void* srcType, void* dstType, int32_t isReference);
+extern bool __stdcall ext_004801C0(uint32_t a, uint32_t b);
+extern float* __thiscall ext_0047FFA0(const float* a, float* out, const float* b);
+extern double __cdecl ext_006A7250(double x);
+
+extern void* mem_00925134;
+extern uint32_t mem_00B40640;
+extern void* mem_00A2E2BC;
+extern void* mem_00A2E35C;
+extern double mem_0093C2B0;
+
+namespace {
+struct PtrVec {
+    uint32_t unk0;
+    void** begin;
+    void** end;
+};
+} // namespace
+
+uint8_t __thiscall fn_00481360(void* self, PtrVec* candidates, float* outDelta) {
+    uint8_t foundInVec = 0;
+
+    int32_t g = ext_00594000();
+    ext_0065D120(reinterpret_cast<uint8_t*>(g) + 0xFC);
+
+    void* field10 = lift_field<void*>(self, 0x10);
+    using GetVecFn = PtrVec* (__thiscall*)(void*);
+    void** vtbl10 = *reinterpret_cast<void***>(field10);
+    PtrVec* vec = reinterpret_cast<GetVecFn>(vtbl10[0x10 / 4])(reinterpret_cast<uint8_t*>(self) + 0x10);
+
+    if (!vec->begin) {
+        return foundInVec;
+    }
+    int32_t count = static_cast<int32_t>(vec->end - vec->begin);
+    if (count < 1) {
+        return foundInVec;
+    }
+    if (vec->begin > vec->end || vec->begin >= vec->end) {
+        reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+    }
+
+    void* firstNode = vec->begin[0];
+    if (!firstNode) {
+        return foundInVec;
+    }
+
+    using GetTransformFn = const float* (__thiscall*)(void*, uint32_t);
+    void* sub4 = reinterpret_cast<uint8_t*>(firstNode) + 4;
+    void** vtbl4 = *reinterpret_cast<void***>(sub4);
+    const float* t0 = reinterpret_cast<GetTransformFn>(vtbl4[0x14 / 4])(sub4, mem_00B40640);
+
+    float vecA[4] = { t0[0x30 / 4], t0[0x34 / 4], t0[0x38 / 4], 1.0f };
+    void* bestNode = nullptr;
+
+    if (candidates->begin > candidates->end) {
+        reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+    }
+
+    for (void** it = candidates->begin; it != candidates->end; ++it) {
+        if (it >= candidates->end) {
+            reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+        }
+        void* item = *it;
+        void* obj8 = lift_field<void*>(item, 0x8);
+        void* casted = ext_006A6E9E(obj8, 0, &mem_00A2E35C, &mem_00A2E2BC, 0);
+        if (!casted) {
+            continue;
+        }
+
+        bool diffAnc = ext_004801C0(
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(firstNode)),
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(casted)));
+        foundInVec = 0;
+        for (void** s = vec->begin; s != vec->end; ++s) {
+            if (*s != nullptr && !foundInVec && *s == casted) {
+                foundInVec = 1;
+            }
+        }
+
+        if (diffAnc && !foundInVec) {
+            void* cSub4 = reinterpret_cast<uint8_t*>(casted) + 4;
+            void** cVtbl4 = *reinterpret_cast<void***>(cSub4);
+            const float* tc = reinterpret_cast<GetTransformFn>(cVtbl4[0x14 / 4])(cSub4, mem_00B40640);
+
+            float vecB[4] = { tc[0x30 / 4], tc[0x34 / 4], tc[0x38 / 4], 1.0f };
+            float diffBuf[4];
+            float* diff = ext_0047FFA0(vecB, diffBuf, vecA);
+
+            float len1 = static_cast<float>(ext_006A7250(
+                static_cast<double>(diff[0] * diff[0] + diff[1] * diff[1] + diff[2] * diff[2])));
+            float len2 = static_cast<float>(ext_006A7250(
+                static_cast<double>(outDelta[0] * outDelta[0] + outDelta[1] * outDelta[1] + outDelta[2] * outDelta[2])));
+
+            void* node94 = lift_field<void*>(firstNode, 0x94);
+            if (node94 != nullptr) {
+                void* nSub4 = reinterpret_cast<uint8_t*>(node94) + 4;
+                void** nVtbl4 = *reinterpret_cast<void***>(nSub4);
+                const float* tn = reinterpret_cast<GetTransformFn>(nVtbl4[0x14 / 4])(nSub4, mem_00B40640);
+
+                float vecC[4] = { tn[0x30 / 4], tn[0x34 / 4], tn[0x38 / 4], 1.0f };
+                float diff2Buf[4];
+                ext_0047FFA0(vecC, diff2Buf, vecA);
+                float len3 = static_cast<float>(ext_006A7250(
+                    static_cast<double>(diff2Buf[0] * diff2Buf[0] + diff2Buf[1] * diff2Buf[1] + diff2Buf[2] * diff2Buf[2])));
+                if (static_cast<double>(len3) < mem_0093C2B0) {
+                    continue;
+                }
+            }
+
+            if (bestNode == nullptr || len1 < len2) {
+                bestNode = casted;
+                outDelta[0] = diff[0];
+                outDelta[1] = diff[1];
+                outDelta[2] = diff[2];
+                outDelta[3] = diff[3];
+            }
+        }
+    }
+
+    return bestNode != nullptr ? 1 : 0;
+}
+} // namespace lift_00481360
