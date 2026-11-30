@@ -3205,3 +3205,62 @@ void fn_007C8EB0(const float* src, float* out0, float* out1) {
     }
 }
 } // namespace lift_007C8EB0
+
+// [0x007CBB80] sub_007CBB80 (208 bytes)
+namespace lift_007CBB80 {
+// Known callee 0x007D5AE0: loadDwordFromPtrArg (Returns the 32-bit value stored at the address passed as the first (cdecl) argument.)
+// The returned value is used as a record pointer (+0x10, +0x14 accesses in the asm), so it is treated as a pointer.
+extern uint32_t __cdecl ext_007D5AE0(void* p);
+// Known callee 0x007D48A0: ReturnZeroWord (Returns zero in the low 16 bits of the result register (xor ax, ax; ret).)
+// The asm pushes the same first argument before calling it and uses eax as a record pointer (+0x20..+0x38), so it is treated as a pointer.
+extern void* __cdecl ext_007D48A0(void* p);
+extern const double mem_009453D8; //  9.999999747378752e-05
+extern const double mem_0099D8B8; // -9.999999747378752e-05
+
+// @name transformVec3Accumulate
+// @summary Writes out[0..2] from the record R (+0x30..+0x38), adds +/-P.+0x14 scaled R row (+0x20..+0x28) when dot(b, R row) is outside +/-1e-4, then adds b scaled by P.+0x10.
+// @field Unknown +0x10 float field_0x10
+// @field Unknown +0x14 float field_0x14
+// @field Unknown +0x20 float field_0x20
+// @field Unknown +0x24 float field_0x24
+// @field Unknown +0x28 float field_0x28
+// @field Unknown +0x30 float field_0x30
+// @field Unknown +0x34 float field_0x34
+// @field Unknown +0x38 float field_0x38
+// Note: +0x10/+0x14 belong to the record P returned by loadDwordFromPtrArg; +0x20..+0x38 belong to the record R returned by ReturnZeroWord.
+void fn_007CBB80(void* a, const float* b, float* out) {
+    auto* p = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_007D5AE0(a)));
+    auto* r = static_cast<uint8_t*>(ext_007D48A0(a));
+
+    // dot = R.+0x20*b[0] + R.+0x24*b[1] + R.+0x28*b[2]
+    float dot = (lift_field<float>(r, 0x24) * b[1] + b[0] * lift_field<float>(r, 0x20))
+              + lift_field<float>(r, 0x28) * b[2];
+
+    out[0] = lift_field<float>(r, 0x30);
+    out[1] = lift_field<float>(r, 0x34);
+    out[2] = lift_field<float>(r, 0x38);
+
+    // Sign-selected scalar from P.+0x14, applied only when |dot| > 1e-4.
+    // NaN falls through to the skip path, matching the x87 unordered handling in the asm.
+    bool apply = false;
+    float s = 0.0f;
+    if (dot > mem_009453D8) {
+        s = lift_field<float>(p, 0x14);
+        apply = true;
+    } else if (dot < mem_0099D8B8) {
+        s = -lift_field<float>(p, 0x14);
+        apply = true;
+    }
+    if (apply) {
+        out[0] = out[0] + s * lift_field<float>(r, 0x20);
+        out[1] = out[1] + s * lift_field<float>(r, 0x24);
+        out[2] = out[2] + s * lift_field<float>(r, 0x28);
+    }
+
+    // out += b * P.+0x10
+    float s2 = lift_field<float>(p, 0x10);
+    out[0] = out[0] + b[0] * s2;
+    out[1] = out[1] + b[1] * s2;
+    out[2] = out[2] + b[2] * s2;
+}
+} // namespace lift_007CBB80
