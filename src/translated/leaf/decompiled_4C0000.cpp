@@ -4990,3 +4990,31 @@ void* __thiscall fn_004C4880(void* self, const MsvcStringParam* key) {
     return ext_005DF5C0(self, *key);
 }
 } // namespace lift_004C4880
+
+// [0x004C49C0]
+namespace lift_004C49C0 {
+// @name TreeMap::getFloatValue
+// @class TreeMap
+// @summary Looks up a string key in the tree map and returns its float value via virtual slot +0x1c, or 0.0f if not found.
+
+
+struct MsvcStringParam {
+    uint8_t data[28];
+};
+
+extern uint32_t mem_00924FE0;
+extern void* __thiscall ext_005DF5C0(void* self, MsvcStringParam key);
+
+float __thiscall fn_004C49C0(void* self, const void* key) {
+    using CopyCtorFn = void(__thiscall*)(void*, const void*);
+    MsvcStringParam keyCopy{};
+    reinterpret_cast<CopyCtorFn>(mem_00924FE0)(&keyCopy, key);
+    void* entry = ext_005DF5C0(self, keyCopy);
+    if (!entry) {
+        return 0.0f;
+    }
+    using VirtualFn = float(__thiscall*)(void*);
+    void** vtable = *reinterpret_cast<void***>(entry);
+    return reinterpret_cast<VirtualFn>(vtable[7])(entry);
+}
+} // namespace lift_004C49C0
