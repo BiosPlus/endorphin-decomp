@@ -3752,3 +3752,84 @@ int32_t sub_007BFE40(void* strm, int32_t windowBits, const char* version, int32_
     return ext_007BFDF0(strm);
 }
 } // namespace lift_007BFE40
+
+// [0x007BAA40]
+namespace lift_007BAA40 {
+// @name TIFFWriteDirectoryEntryData
+// @summary Byte-swaps, seeks, and writes a TIFF directory entry's out-of-line data, updating the write offset.
+// @field TiffContext +0x00 uint32_t field_0x00
+// @field TiffContext +0x0c uint8_t flags
+// @field TiffContext +0x174 uint32_t dataOffset
+// @field TiffContext +0x1f8 uint32_t clientData
+// @field TiffContext +0x200 WriteProc writeProc
+// @field TiffContext +0x204 SeekProc seekProc
+// @field TiffDirEntry +0x00 uint16_t tag
+// @field TiffDirEntry +0x02 uint16_t type
+// @field TiffDirEntry +0x04 uint32_t count
+// @field TiffDirEntry +0x08 uint32_t offset
+
+extern uint32_t mem_009993C8[];
+extern uint8_t mem_00AB17E0[];
+
+extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3);
+extern void ext_007AF010(uint8_t* buffer, uint32_t count);
+extern void ext_007AF040(uint8_t* data, uint32_t count);
+extern void ext_007AF080(uint8_t* data, uint32_t count);
+extern uint32_t ext_007AF5E0(uint32_t a1, uint32_t a2);
+
+uint32_t fn_007BAA40(uint32_t a1, uint32_t a2, uint32_t a3) {
+    uint8_t* ctx = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(a1));
+    uint8_t* entry = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(a2));
+    uint8_t* buf = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(a3));
+
+    if ((lift_field<uint8_t>(ctx, 0xc) & 0x80) != 0) {
+        uint16_t type = lift_field<uint16_t>(entry, 0x2);
+        uint32_t count = lift_field<uint32_t>(entry, 0x4);
+        switch (type) {
+            case 3:
+            case 8:
+                ext_007AF010(buf, count);
+                break;
+            case 4:
+            case 9:
+            case 11:
+                ext_007AF040(buf, count);
+                break;
+            case 5:
+            case 10:
+                ext_007AF040(buf, count << 1);
+                break;
+            case 12:
+                ext_007AF080(buf, count);
+                break;
+            default:
+                break;
+        }
+    }
+
+    uint32_t data_offset = lift_field<uint32_t>(ctx, 0x174);
+    uint16_t type = lift_field<uint16_t>(entry, 0x2);
+    lift_field<uint32_t>(entry, 0x8) = data_offset;
+
+    uint32_t client_data = lift_field<uint32_t>(ctx, 0x1f8);
+    uint32_t byte_size = mem_009993C8[type] * lift_field<uint32_t>(entry, 0x4);
+
+    using SeekFn = uint32_t (*)(uint32_t, uint32_t, uint32_t);
+    auto seek_fn = lift_field<SeekFn>(ctx, 0x204);
+    if (seek_fn(client_data, data_offset, 0) == lift_field<uint32_t>(entry, 0x8)) {
+        using WriteFn = uint32_t (*)(uint32_t, uint32_t, uint32_t);
+        auto write_fn = lift_field<WriteFn>(ctx, 0x200);
+        if (write_fn(lift_field<uint32_t>(ctx, 0x1f8), a3, byte_size) == byte_size) {
+            lift_field<uint32_t>(ctx, 0x174) += (byte_size + 1) & ~1u;
+            return 1;
+        }
+    }
+
+    uint32_t tag_info = ext_007AF5E0(a1, lift_field<uint16_t>(entry, 0x0));
+    uint32_t tag_name = lift_field<uint32_t>(reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(tag_info)), 0x10);
+    ext_0079B140(lift_field<uint32_t>(ctx, 0x0),
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AB17E0)),
+                 tag_name);
+    return 0;
+}
+} // namespace lift_007BAA40
