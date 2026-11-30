@@ -3522,7 +3522,7 @@ struct Unknown_Fields {
     // +0x150 int32_t                  arg_field_0x150  (evidence: 0x00759D40, 0x00777B90) // CONFLICT: multiple definitions at +0x150
     // +0x150 int32_t                  childCount  (evidence: 0x0072B990) // CONFLICT: multiple definitions at +0x150
     // +0x150 Unknown                  field_0x150  (evidence: 0x006D5C50) // CONFLICT: multiple definitions at +0x150
-    // +0x150 int32_t                  field_0x150  (evidence: 0x0072BC70) // CONFLICT: multiple definitions at +0x150
+    // +0x150 int32_t                  field_0x150  (evidence: 0x0072BC70, 0x0072BEC0) // CONFLICT: multiple definitions at +0x150
     // +0x150 uint32_t                 field_0x150  (evidence: 0x00447290, 0x00454420, 0x005F05E0, 0x005F9A70, 0x00687230, 0x006877B0, 0x00689E20, 0x006D5E30, 0x006D6CB0, 0x007641D0, 0x00870A50) // CONFLICT: multiple definitions at +0x150
     // +0x150 uint8_t                  field_0x150  (evidence: 0x0046F930, 0x00472540, 0x006D73A0, 0x0070CBF0, 0x0070CE90, 0x0070CF10, 0x0070CF50) // CONFLICT: multiple definitions at +0x150
     // +0x150 void*                    field_0x150  (evidence: 0x006200A0) // CONFLICT: multiple definitions at +0x150
@@ -3612,7 +3612,7 @@ struct Unknown_Fields {
     // +0x160 uint32_t*                field_0x160  (evidence: 0x0072BC70) // CONFLICT: multiple definitions at +0x160
     // +0x160 uint8_t                  field_0x160  (evidence: 0x004E5C40, 0x0059D740, 0x005A3C10, 0x006F52F0) // CONFLICT: multiple definitions at +0x160
     // +0x160 void*                    field_0x160  (evidence: 0x0046F930, 0x005A0F70, 0x005A0FF0, 0x005A3DF0, 0x005BEDD0) // CONFLICT: multiple definitions at +0x160
-    // +0x160 void**                   field_0x160  (evidence: 0x006D5E30) // CONFLICT: multiple definitions at +0x160
+    // +0x160 void**                   field_0x160  (evidence: 0x006D5E30, 0x0072BEC0) // CONFLICT: multiple definitions at +0x160
     // +0x160 void*                    head_0x160  (evidence: 0x005BE8B0) // CONFLICT: multiple definitions at +0x160
     // +0x160 uint32_t*                mask_table  (evidence: 0x007B0FC0) // CONFLICT: multiple definitions at +0x160
     // +0x160 uint32_t field_0x160 (on element object)  (evidence: 0x0047D870) // CONFLICT: multiple definitions at +0x160

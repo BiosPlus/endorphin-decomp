@@ -4550,3 +4550,40 @@ extern void __thiscall fn_00727800(void* self, char val) {
     }
 }
 } // namespace lift_00727800
+
+// [0x0072BEC0]
+namespace lift_0072BEC0 {
+// @name sub_0072BEC0
+// @summary Searches an array of objects at +0x160 for one matching arg1 and compares its matrix at +0x50 against arg2.
+// @field Unknown +0x150 int32_t field_0x150
+// @field Unknown +0x160 void** field_0x160
+
+extern bool __thiscall ext_006BA780(void* self, void* item);
+extern bool __thiscall ext_007146C0(const void* self, const void* other);
+
+bool __thiscall fn_0072BEC0(void* self, void* arg1, const void* arg2, int32_t* out_index) {
+    *out_index = -1;
+    int32_t count = lift_field<int32_t>(self, 0x150);
+    if (count == 0) {
+        return true;
+    }
+
+    bool not_found = true;
+    for (int32_t i = 0; i < lift_field<int32_t>(self, 0x150); ++i) {
+        void** items = lift_field<void**>(self, 0x160);
+        void* item = items[i];
+        if (ext_006BA780(arg1, item)) {
+            not_found = false;
+            *out_index = i;
+            if (ext_007146C0(arg2, static_cast<const uint8_t*>(item) + 0x50)) {
+                return true;
+            }
+        }
+        if (*out_index != -1) {
+            break;
+        }
+    }
+
+    return not_found;
+}
+} // namespace lift_0072BEC0
