@@ -3598,3 +3598,42 @@ void fn_0063BBC0(void* self, const char* name) {
     reinterpret_cast<InsertFn>(&ext_00475960)(vec, tmp.str, &staticAddrSlot, true);
 }
 } // namespace lift_0063BBC0
+
+// [0x0063BFE0] sub_0063BFE0 (165 bytes)
+namespace lift_0063BFE0 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern DWORD ext_0067A670(void* self, DWORD value);
+// Function-local static guard byte (bit 0) and static object storage.
+extern int mem_00B52B20;
+extern int mem_00B52B1C;
+// MSVCP80 IAT slots for std::string ctor/dtor (replaced by std::string below).
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::InsertCStringIntoSortedVectorWithStaticTag_0063BFE0
+// @class Unknown
+// @summary Lazily initializes the static tag object at mem_00B52B1C, then inserts a copy of the C string a1 into the sorted vector owned by self (throwing on duplicates).
+// @field Unknown +0x00 void* sortedVector
+void fn_0063BFE0(void* self, const char* a1) {
+    // Function-local static guard (mem_00B52B20 bit 0) around the static object at mem_00B52B1C.
+    auto* guard = reinterpret_cast<unsigned char*>(&mem_00B52B20);
+    if ((*guard & 1) == 0) {
+        *guard |= 1;
+        ext_0067A670(&mem_00B52B1C, 0);
+        *reinterpret_cast<uint32_t*>(&mem_00B52B1C) = 0x0097BD9Cu;
+    }
+
+    // Temporary std::string built from a1 (was MSVCP80 ctor via mem_00924FE4; dtor via mem_00924FF4).
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+    std::string tmp(a1);
+
+    // Static tag object's address, passed by pointer as a2.
+    const void* tagObj = &mem_00B52B1C;
+
+    void* vec = lift_field<void*>(self, 0x00);
+    ext_00475960(vec, &tmp, &tagObj, true);
+}
+} // namespace lift_0063BFE0
