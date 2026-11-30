@@ -4684,3 +4684,47 @@ void* fn_007177C0(void* self, void* dst, const double* in) {
     return dst;
 }
 } // namespace lift_007177C0
+
+// [0x00710FE0] sub_00710FE0 (208 bytes)
+namespace lift_00710FE0 {
+// Callees (direct calls; asm reference in comments).
+extern void* ext_006B9D10(void* self);                      // Unknown::InitAndReturnSelf: zero-inits and returns self
+extern void ext_006B9D70(void* self);                       // thunk -> sub_006B9970 (local object teardown)
+extern void* ext_006BA200(void* self, uint32_t arg);        // Unknown::appendOneByte_006BA200
+extern int32_t ext_006B99C0(void* self);                    // getter: int32 at +0x4
+extern int32_t ext_006E7460(void* self);                    // getter: int32 at +0x0
+extern uint8_t __stdcall ext_007110B0(uint8_t ch);          // isNotDoubleQuote
+
+// Import slot for malloc (MSVCR80), called as `call dword ptr [0x925208]`.
+extern void* mem_00925208;
+
+// @name Unknown::copyStringSkipDoubleQuotes
+// @class Unknown
+// @summary Copies the string argument, dropping double-quote characters, into a local object, then allocates this->+0x04 with (local length + 1) bytes and copies the local buffer into it with strlen+1 bytes.
+// @field Unknown +0x04 char* buffer
+void fn_00710FE0(void* self, const char* s) {
+    // Local object; its size was not recovered, so it is kept as opaque storage.
+    alignas(8) uint32_t local[8];
+    ext_006B9D10(local);
+
+    using MallocFn = void* (*)(size_t);
+
+    const size_t n = std::strlen(s);
+    for (size_t i = 0; i < n; ++i) {
+        const uint8_t ch = static_cast<uint8_t>(s[i]);
+        if (ext_007110B0(ch) != 0) {
+            ext_006BA200(local, ch);
+        }
+    }
+
+    const int32_t length = ext_006B99C0(local);
+    lift_field<void*>(self, 0x04) =
+        (*reinterpret_cast<MallocFn*>(&mem_00925208))(static_cast<size_t>(length) + 1);
+
+    const uint32_t srcBits = static_cast<uint32_t>(ext_006E7460(local));
+    const char* src = reinterpret_cast<const char*>(static_cast<uintptr_t>(srcBits));
+    std::memcpy(lift_field<void*>(self, 0x04), src, std::strlen(src) + 1);
+
+    ext_006B9D70(local);
+}
+} // namespace lift_00710FE0

@@ -287,6 +287,7 @@ struct Unknown_Fields {
     // +0x4   void*                    begin  (evidence: 0x00503BC0, 0x00506A80, 0x0050B960, 0x0050C4D0, 0x005DFA60) // CONFLICT: multiple definitions at +0x4
     // +0x4   void**                   begin  (evidence: 0x004BB230, 0x004BC5B0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void** field_0x04 (container element begin)  (evidence: 0x00518550) // CONFLICT: multiple definitions at +0x4
+    // +0x4   char*                    buffer  (evidence: 0x00710FE0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 cachedChild  (evidence: 0x0066BA00) // CONFLICT: multiple definitions at +0x4
     // +0x4   void* field_0x04 (object whose vtable slot 43 receives the forwarded call)  (evidence: 0x0066F010, 0x0066F0C0, 0x0066F170, 0x00670880) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    callback  (evidence: 0x00810C30) // CONFLICT: multiple definitions at +0x4
