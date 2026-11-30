@@ -6861,3 +6861,72 @@ void* __thiscall fn_00448460(void* self) {
     return self;
 }
 } // namespace lift_00448460
+
+// [0x00449270]
+namespace lift_00449270 {
+void __thiscall ext_006A5FC2(void* self, uint32_t arg1, uint32_t arg2);
+void __thiscall ext_006A5C6E(void* self);
+void* __cdecl ext_006A5C62(uint32_t size);
+void* __thiscall ext_00458C00(void* self, uint32_t arg1);
+
+// @name Unknown::ctor_00449270
+// @class Unknown
+// @summary Constructor calling base MFC constructor, setting vtables, initializing embedded subobjects at +0x78 and +0xD0, and allocating two 0x58-byte helpers at +0xCC and +0x124.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x74 uint32_t subobj_0x74_vtable
+// @field Unknown +0x78 uint32_t subobj_0x78_vtable
+// @field Unknown +0xCC void* helper_0xCC
+// @field Unknown +0xD0 uint32_t subobj_0xD0_vtable
+// @field Unknown +0x124 void* helper_0x124
+// @field Unknown +0x128 uint32_t field_0x128
+// @field Unknown +0x12C uint32_t field_0x12C
+// @field Unknown +0x140 uint8_t field_0x140
+// @field Unknown +0x144 uint32_t field_0x144
+// @field Unknown +0x148 uint32_t field_0x148
+void* __thiscall fn_00449270(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    ext_006A5FC2(self, 0x20Du, arg3);
+
+    void* sub_74 = base + 0x74;
+    *reinterpret_cast<uint32_t*>(sub_74) = 0x0092A224u;
+    *reinterpret_cast<uint32_t*>(base + 0x00) = 0x0093363Cu;
+    *reinterpret_cast<uint32_t*>(sub_74) = 0x0093362Cu;
+
+    void* sub_78 = base + 0x78;
+    ext_006A5C6E(sub_78);
+    *reinterpret_cast<uint32_t*>(sub_78) = 0x00929E0Cu;
+
+    *reinterpret_cast<uint32_t*>(base + 0xCC) = 0;
+
+    void* sub_D0 = base + 0xD0;
+    ext_006A5C6E(sub_D0);
+    *reinterpret_cast<uint32_t*>(sub_D0) = 0x00929E0Cu;
+
+    *reinterpret_cast<uint32_t*>(base + 0x124) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x128) = arg1;
+    *reinterpret_cast<uint32_t*>(base + 0x12C) = arg2;
+    *reinterpret_cast<uint8_t*>(base + 0x140) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x144) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x148) = 0;
+
+    using DeletingDtor = void(__thiscall*)(void*, uint32_t);
+    const uint32_t sub_74_val = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sub_74));
+
+    auto replace_helper = [&](size_t offset) {
+        void* alloc = ext_006A5C62(0x58u);
+        void* helper = alloc ? ext_00458C00(alloc, sub_74_val) : nullptr;
+        void* old_helper = *reinterpret_cast<void**>(base + offset);
+        if (helper != old_helper && old_helper != nullptr) {
+            auto* vtable = *reinterpret_cast<uintptr_t**>(old_helper);
+            reinterpret_cast<DeletingDtor>(vtable[1])(old_helper, 1);
+        }
+        *reinterpret_cast<void**>(base + offset) = helper;
+    };
+
+    replace_helper(0xCC);
+    replace_helper(0x124);
+
+    return self;
+}
+} // namespace lift_00449270
