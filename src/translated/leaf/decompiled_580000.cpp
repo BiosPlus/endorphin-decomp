@@ -5983,3 +5983,72 @@ void fn_00583AE0(void* self, void* arg0, void* arg1, void* arg2) {
     }
 }
 } // namespace lift_00583AE0
+
+// [0x00581390] sub_00581390 (101 bytes)
+namespace lift_00581390 {
+void* __thiscall ext_0057EEA0(void* self, const void* other);
+void* __thiscall ext_00406940(void* self, const void* other);
+
+// @name CopyFillRange_00581390
+// @class Unknown
+// @summary Copy-fills each 0x3C-byte entry in [first, last) from src: copies dwords at +0x00..+0x14, byte at +0x18, EntryVector at +0x1C, and StringVector at +0x2C.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0c
+// @field Unknown +0x10 uint32_t field_0x10
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x18 uint8_t field_0x18
+// @field Unknown +0x1C EntryVector field_0x1c
+// @field Unknown +0x2C StringVector field_0x2c
+void fn_00581390(uint8_t* first, uint8_t* last, const uint8_t* src) {
+    if (first == last) {
+        return;
+    }
+    for (uint8_t* dst = first; dst != last; dst += 0x3C) {
+        *reinterpret_cast<uint32_t*>(dst + 0x00) = *reinterpret_cast<const uint32_t*>(src + 0x00);
+        *reinterpret_cast<uint32_t*>(dst + 0x04) = *reinterpret_cast<const uint32_t*>(src + 0x04);
+        *reinterpret_cast<uint32_t*>(dst + 0x08) = *reinterpret_cast<const uint32_t*>(src + 0x08);
+        *reinterpret_cast<uint32_t*>(dst + 0x0C) = *reinterpret_cast<const uint32_t*>(src + 0x0C);
+        *reinterpret_cast<uint32_t*>(dst + 0x10) = *reinterpret_cast<const uint32_t*>(src + 0x10);
+        *reinterpret_cast<uint32_t*>(dst + 0x14) = *reinterpret_cast<const uint32_t*>(src + 0x14);
+        *reinterpret_cast<uint8_t*>(dst + 0x18) = *reinterpret_cast<const uint8_t*>(src + 0x18);
+        ext_0057EEA0(dst + 0x1C, src + 0x1C);
+        ext_00406940(dst + 0x2C, src + 0x2C);
+    }
+}
+} // namespace lift_00581390
+
+// [0x00581480] sub_00581480 (116 bytes)
+namespace lift_00581480 {
+extern void* (__thiscall* ext_0057EEA0)(void* self, const void* other);
+extern void* (__thiscall* ext_00406940)(void* self, const void* other);
+
+// @name CopyRecordRange_00581480
+// @summary Copy-assigns a range of 0x3C-byte records [first, last) into dest, returning dest past the last copied element.
+// @field Record_0x3C +0x00 uint32_t field_0x00
+// @field Record_0x3C +0x04 uint32_t field_0x04
+// @field Record_0x3C +0x08 uint32_t field_0x08
+// @field Record_0x3C +0x0C uint32_t field_0x0c
+// @field Record_0x3C +0x10 uint32_t field_0x10
+// @field Record_0x3C +0x14 uint32_t field_0x14
+// @field Record_0x3C +0x18 uint8_t field_0x18
+// @field Record_0x3C +0x1C EntryVector field_0x1c
+// @field Record_0x3C +0x2C StringVector field_0x2c
+uint8_t* fn_00581480(const uint8_t* first, const uint8_t* last, uint8_t* dest) {
+    while (first != last) {
+        lift_field<uint32_t>(dest, 0x00) = lift_field<uint32_t>(first, 0x00);
+        lift_field<uint32_t>(dest, 0x04) = lift_field<uint32_t>(first, 0x04);
+        lift_field<uint32_t>(dest, 0x08) = lift_field<uint32_t>(first, 0x08);
+        lift_field<uint32_t>(dest, 0x0C) = lift_field<uint32_t>(first, 0x0C);
+        lift_field<uint32_t>(dest, 0x10) = lift_field<uint32_t>(first, 0x10);
+        lift_field<uint32_t>(dest, 0x14) = lift_field<uint32_t>(first, 0x14);
+        lift_field<uint8_t>(dest, 0x18) = lift_field<uint8_t>(first, 0x18);
+        ext_0057EEA0(dest + 0x1C, first + 0x1C);
+        ext_00406940(dest + 0x2C, first + 0x2C);
+        first += 0x3C;
+        dest += 0x3C;
+    }
+    return dest;
+}
+} // namespace lift_00581480
