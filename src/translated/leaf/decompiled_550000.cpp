@@ -7086,3 +7086,80 @@ bool __thiscall fn_005585B0(void* self, const uint32_t* val) {
     return true;
 }
 } // namespace lift_005585B0
+
+// [0x0055C8F0] sub_0055C8F0 (185 bytes)
+namespace lift_0055C8F0 {
+extern void* ext_0055C5D0(void* self, void* ret, uint8_t off, void* where, const int32_t* val);
+extern void ext_0055C4E0(void* self);
+
+namespace {
+
+struct TreeIter {
+    void* cont;
+    void* node;
+};
+
+struct InsertResult {
+    TreeIter it;
+    uint8_t inserted;
+};
+
+inline void*& node_left(void* n)    { return lift_field<void*>(n, 0x00); }
+inline void*& node_parent(void* n)  { return lift_field<void*>(n, 0x04); }
+inline void*& node_right(void* n)   { return lift_field<void*>(n, 0x08); }
+inline int32_t& node_key(void* n)   { return lift_field<int32_t>(n, 0x0C); }
+inline uint8_t& node_isnil(void* n) { return lift_field<uint8_t>(n, 0x15); }
+
+inline void*& tree_head(void* t)    { return lift_field<void*>(t, 0x04); }
+
+} // namespace
+
+// @name _Tree::insertUniqueByKeyInt32
+// @class _Tree
+// @summary Unique-key insert into an int32-keyed red-black tree: finds the insertion point, returns {existing, false} on duplicate, otherwise inserts via InsertNodeAtHint and returns {newNode, true}.
+// @field _Tree +0x04 void* head
+// @field _Tree_node +0x00 void* left
+// @field _Tree_node +0x04 void* parent
+// @field _Tree_node +0x08 void* right
+// @field _Tree_node +0x0C int32_t key
+// @field _Tree_node +0x15 uint8_t isnil
+void fn_0055C8F0(void* self, void* ret, const int32_t* val) {
+    InsertResult* out = static_cast<InsertResult*>(ret);
+    const int32_t key = *val;
+
+    void* head = tree_head(self);
+    void* last = head;
+    void* cur = node_parent(head);
+    bool went_left = true;
+    while (node_isnil(cur) == 0) {
+        last = cur;
+        went_left = key < node_key(cur);
+        cur = went_left ? node_left(cur) : node_right(cur);
+    }
+
+    TreeIter pos{self, last};
+    if (went_left) {
+        if (last == node_left(tree_head(self))) {
+            TreeIter tmp{};
+            TreeIter* inserted_it = static_cast<TreeIter*>(
+                ext_0055C5D0(self, &tmp, 1, last, val));
+            out->it = *inserted_it;
+            out->inserted = 1;
+            return;
+        }
+        ext_0055C4E0(&pos);
+    }
+
+    if (node_key(pos.node) < key) {
+        TreeIter tmp{};
+        TreeIter* inserted_it = static_cast<TreeIter*>(
+            ext_0055C5D0(self, &tmp, went_left ? 1 : 0, last, val));
+        out->it = *inserted_it;
+        out->inserted = 1;
+        return;
+    }
+
+    out->it = pos;
+    out->inserted = 0;
+}
+} // namespace lift_0055C8F0

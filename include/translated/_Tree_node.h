@@ -9,15 +9,17 @@
 namespace lifted_layout {
 struct _Tree_node_Fields {
     // +0x0   void*                    _Left  (evidence: 0x004A8DA0, 0x005992E0, 0x0059A1D0, 0x006232B0, 0x0063FAB0, 0x00667180) // CONFLICT: multiple definitions at +0x0
-    // +0x0   void*                    left  (evidence: 0x006413D0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    left  (evidence: 0x0055C8F0, 0x006413D0) // CONFLICT: multiple definitions at +0x0
     // +0x4   void*                    _Parent  (evidence: 0x004A8DA0, 0x005992E0, 0x0059A1D0, 0x006232B0, 0x00667180) // CONFLICT: multiple definitions at +0x4
-    // +0x4   void*                    parent  (evidence: 0x006413D0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    parent  (evidence: 0x0055C8F0, 0x006413D0) // CONFLICT: multiple definitions at +0x4
     // +0x8   void*                    _Right  (evidence: 0x004A8DA0, 0x005992E0, 0x0059A1D0, 0x006232B0, 0x00667180) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    field_0x08  (evidence: 0x0063FAB0) // CONFLICT: multiple definitions at +0x8
-    // +0x8   void*                    right  (evidence: 0x006413D0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    right  (evidence: 0x0055C8F0, 0x006413D0) // CONFLICT: multiple definitions at +0x8
     // +0xC   uint8_t                  field_0x0C  (evidence: 0x0059A1D0, 0x006232B0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   int32_t                  key  (evidence: 0x0055C8F0) // CONFLICT: multiple definitions at +0xC
     // +0xC   int8_t                   key  (evidence: 0x006413D0) // CONFLICT: multiple definitions at +0xC
     // +0xC   std::basic_string<char>  key  (evidence: 0x0063FAB0) // CONFLICT: multiple definitions at +0xC
+    // +0x15  uint8_t                  isnil  (evidence: 0x0055C8F0)
     // +0x2D  uint8_t                  isnil  (evidence: 0x006413D0)
     // +0x39  uint8_t                  _Isnil  (evidence: 0x0059A1D0, 0x006232B0)
     // +0xAC  uint8_t                  _Color  (evidence: 0x004A8DA0, 0x005992E0, 0x00667180)
