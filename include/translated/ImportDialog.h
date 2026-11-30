@@ -10,39 +10,97 @@
 // Recovered field layout for ImportDialog:
 namespace lifted_layout {
 struct ImportDialog_Fields {
-    // +0x74  void*                    predObj  (evidence: 0x00423B50)
-    // +0x78  void*                    settings  (evidence: 0x00423B50)
+    // +0x20  HWND                     m_hWnd  (evidence: 0x00424F40)
+    // +0x74  void*                    predObj  (evidence: 0x00423B50, 0x00424F40)
+    // +0x78  void*                    settings  (evidence: 0x00423B50, 0x00424F40)
+    // +0x7C  uint8_t                  field_0x7C  (evidence: 0x00424F40)
     // +0x7D  uint8_t                  field_0x7D  (evidence: 0x00423B50)
+    // +0x80  void*                    field_0x80  (evidence: 0x00424F40)
+    // +0x84  std::string              field_0x84  (evidence: 0x00424F40)
     // +0xA0  uint8_t                  field_0xA0[0x1C]  (evidence: 0x00423B50)
-    // +0x150 void*                    hwndCombo1  (evidence: 0x00423B50)
-    // +0x1A4 void*                    hwndCombo2  (evidence: 0x00423B50)
-    // +0x1D8 uint8_t                  editCtrl1[0x54]  (evidence: 0x00423B50)
-    // +0x24C void*                    hwndCombo3  (evidence: 0x00423B50)
-    // +0x280 uint8_t                  comboCtrl1[0x20]  (evidence: 0x00423B50)
-    // +0x2A0 void*                    hwndCombo4  (evidence: 0x00423B50)
-    // +0x2D4 uint8_t                  editCtrl2[0x54]  (evidence: 0x00423B50)
-    // +0x328 uint8_t                  editCtrl3[0x54]  (evidence: 0x00423B50)
-    // +0x37C uint8_t                  editCtrl4[0x54]  (evidence: 0x00423B50)
-    // +0x3F0 void*                    hwndCheck1  (evidence: 0x00423B50)
-    // +0x444 void*                    hwndCheck2  (evidence: 0x00423B50)
-    // +0x498 void*                    hwndCheck3  (evidence: 0x00423B50)
-    // +0x4EC void*                    hwndCheck4  (evidence: 0x00423B50)
+    // +0xBC  object                   field_0xBC  (evidence: 0x00424F40)
+    // +0xC8  object                   field_0xC8  (evidence: 0x00424F40)
+    // +0xCC  object                   field_0xCC  (evidence: 0x00424F40)
+    // +0xD0  object                   field_0xD0  (evidence: 0x00424F40)
+    // +0x130 object                   field_0x130  (evidence: 0x00424F40)
+    // +0x150 HWND                     hwndCombo1  (evidence: 0x00424F40) // CONFLICT: multiple definitions at +0x150
+    // +0x150 void*                    hwndCombo1  (evidence: 0x00423B50) // CONFLICT: multiple definitions at +0x150
+    // +0x184 object                   field_0x184  (evidence: 0x00424F40)
+    // +0x1A4 HWND                     hwndCombo2  (evidence: 0x00424F40) // CONFLICT: multiple definitions at +0x1A4
+    // +0x1A4 void*                    hwndCombo2  (evidence: 0x00423B50) // CONFLICT: multiple definitions at +0x1A4
+    // +0x1D8 object                   editCtrl1  (evidence: 0x00424F40) // CONFLICT: multiple definitions at +0x1D8
+    // +0x1D8 uint8_t                  editCtrl1[0x54]  (evidence: 0x00423B50) // CONFLICT: multiple definitions at +0x1D8
+    // +0x22C object                   field_0x22C  (evidence: 0x00424F40)
+    // +0x24C HWND                     hwndCombo3  (evidence: 0x00424F40) // CONFLICT: multiple definitions at +0x24C
+    // +0x24C void*                    hwndCombo3  (evidence: 0x00423B50) // CONFLICT: multiple definitions at +0x24C
+    // +0x280 object                   comboCtrl1  (evidence: 0x00424F40) // CONFLICT: multiple definitions at +0x280
+    // +0x280 uint8_t                  comboCtrl1[0x20]  (evidence: 0x00423B50) // CONFLICT: multiple definitions at +0x280
+    // +0x2A0 HWND                     hwndCombo4  (evidence: 0x00424F40) // CONFLICT: multiple definitions at +0x2A0
+    // +0x2A0 void*                    hwndCombo4  (evidence: 0x00423B50) // CONFLICT: multiple definitions at +0x2A0
+    // +0x2D4 object                   editCtrl2  (evidence: 0x00424F40) // CONFLICT: multiple definitions at +0x2D4
+    // +0x2D4 uint8_t                  editCtrl2[0x54]  (evidence: 0x00423B50) // CONFLICT: multiple definitions at +0x2D4
+    // +0x328 object                   editCtrl3  (evidence: 0x00424F40) // CONFLICT: multiple definitions at +0x328
+    // +0x328 uint8_t                  editCtrl3[0x54]  (evidence: 0x00423B50) // CONFLICT: multiple definitions at +0x328
+    // +0x37C object                   editCtrl4  (evidence: 0x00424F40) // CONFLICT: multiple definitions at +0x37C
+    // +0x37C uint8_t                  editCtrl4[0x54]  (evidence: 0x00423B50) // CONFLICT: multiple definitions at +0x37C
+    // +0x3D0 object                   field_0x3D0  (evidence: 0x00424F40)
+    // +0x3F0 HWND                     hwndCheck1  (evidence: 0x00424F40) // CONFLICT: multiple definitions at +0x3F0
+    // +0x3F0 void*                    hwndCheck1  (evidence: 0x00423B50) // CONFLICT: multiple definitions at +0x3F0
+    // +0x424 object                   field_0x424  (evidence: 0x00424F40)
+    // +0x444 HWND                     hwndCheck2  (evidence: 0x00424F40) // CONFLICT: multiple definitions at +0x444
+    // +0x444 void*                    hwndCheck2  (evidence: 0x00423B50) // CONFLICT: multiple definitions at +0x444
+    // +0x478 object                   field_0x478  (evidence: 0x00424F40)
+    // +0x498 HWND                     hwndCheck3  (evidence: 0x00424F40) // CONFLICT: multiple definitions at +0x498
+    // +0x498 void*                    hwndCheck3  (evidence: 0x00423B50) // CONFLICT: multiple definitions at +0x498
+    // +0x4CC object                   field_0x4CC  (evidence: 0x00424F40)
+    // +0x4EC HWND                     hwndCheck4  (evidence: 0x00424F40) // CONFLICT: multiple definitions at +0x4EC
+    // +0x4EC void*                    hwndCheck4  (evidence: 0x00423B50) // CONFLICT: multiple definitions at +0x4EC
+    // +0x520 object                   field_0x520  (evidence: 0x00424F40)
     // +0x540 void*                    hwndCheck5  (evidence: 0x00423B50)
-    // +0x574 uint8_t                  editCtrl5[0x54]  (evidence: 0x00423B50)
-    // +0x5C8 uint8_t                  editCtrl6[0x54]  (evidence: 0x00423B50)
-    // +0x63C void*                    hwndCheck6  (evidence: 0x00423B50)
-    // +0x690 void*                    hwndCheck7  (evidence: 0x00423B50)
-    // +0x6E4 void*                    hwndCheck8  (evidence: 0x00423B50)
-    // +0x738 void*                    hwndCheck9  (evidence: 0x00423B50)
-    // +0x78C void*                    hwndCheck10  (evidence: 0x00423B50)
-    // +0x984 void*                    hwndCombo5  (evidence: 0x00423B50)
-    // +0x9B8 uint8_t                  comboCtrl2[0x20]  (evidence: 0x00423B50)
+    // +0x574 object                   editCtrl5  (evidence: 0x00424F40) // CONFLICT: multiple definitions at +0x574
+    // +0x574 uint8_t                  editCtrl5[0x54]  (evidence: 0x00423B50) // CONFLICT: multiple definitions at +0x574
+    // +0x5C8 object                   editCtrl6  (evidence: 0x00424F40) // CONFLICT: multiple definitions at +0x5C8
+    // +0x5C8 uint8_t                  editCtrl6[0x54]  (evidence: 0x00423B50) // CONFLICT: multiple definitions at +0x5C8
+    // +0x61C object                   field_0x61C  (evidence: 0x00424F40)
+    // +0x63C HWND                     hwndCheck6  (evidence: 0x00424F40) // CONFLICT: multiple definitions at +0x63C
+    // +0x63C void*                    hwndCheck6  (evidence: 0x00423B50) // CONFLICT: multiple definitions at +0x63C
+    // +0x670 object                   field_0x670  (evidence: 0x00424F40)
+    // +0x690 HWND                     hwndCheck7  (evidence: 0x00424F40) // CONFLICT: multiple definitions at +0x690
+    // +0x690 void*                    hwndCheck7  (evidence: 0x00423B50) // CONFLICT: multiple definitions at +0x690
+    // +0x6C4 object                   field_0x6C4  (evidence: 0x00424F40)
+    // +0x6E4 HWND                     hwndCheck8  (evidence: 0x00424F40) // CONFLICT: multiple definitions at +0x6E4
+    // +0x6E4 void*                    hwndCheck8  (evidence: 0x00423B50) // CONFLICT: multiple definitions at +0x6E4
+    // +0x718 object                   field_0x718  (evidence: 0x00424F40)
+    // +0x738 HWND                     hwndCheck9  (evidence: 0x00424F40) // CONFLICT: multiple definitions at +0x738
+    // +0x738 void*                    hwndCheck9  (evidence: 0x00423B50) // CONFLICT: multiple definitions at +0x738
+    // +0x76C object                   field_0x76C  (evidence: 0x00424F40)
+    // +0x78C HWND                     hwndCheck10  (evidence: 0x00424F40) // CONFLICT: multiple definitions at +0x78C
+    // +0x78C void*                    hwndCheck10  (evidence: 0x00423B50) // CONFLICT: multiple definitions at +0x78C
+    // +0x8BC object                   field_0x8BC  (evidence: 0x00424F40)
+    // +0x8DC HWND                     field_0x8DC  (evidence: 0x00424F40)
+    // +0x910 object                   field_0x910  (evidence: 0x00424F40)
+    // +0x964 object                   field_0x964  (evidence: 0x00424F40)
+    // +0x984 HWND                     hwndCombo5  (evidence: 0x00424F40) // CONFLICT: multiple definitions at +0x984
+    // +0x984 void*                    hwndCombo5  (evidence: 0x00423B50) // CONFLICT: multiple definitions at +0x984
+    // +0x9B8 object                   comboCtrl2  (evidence: 0x00424F40) // CONFLICT: multiple definitions at +0x9B8
+    // +0x9B8 uint8_t                  comboCtrl2[0x20]  (evidence: 0x00423B50) // CONFLICT: multiple definitions at +0x9B8
     // +0x9D8 void*                    hwndCombo6  (evidence: 0x00423B50)
-    // +0xA0C uint8_t                  comboCtrl3[0x20]  (evidence: 0x00423B50)
+    // +0xA0C object                   comboCtrl3  (evidence: 0x00424F40) // CONFLICT: multiple definitions at +0xA0C
+    // +0xA0C uint8_t                  comboCtrl3[0x20]  (evidence: 0x00423B50) // CONFLICT: multiple definitions at +0xA0C
     // +0xA2C void*                    hwndCombo7  (evidence: 0x00423B50)
-    // +0xA80 void*                    hwndCheck11  (evidence: 0x00423B50)
-    // +0xAD4 void*                    hwndCheck12  (evidence: 0x00423B50)
-    // +0xB28 void*                    hwndCombo8  (evidence: 0x00423B50)
-    // +0xBB0 uint8_t                  pathCtrl[0x20]  (evidence: 0x00423B50)
+    // +0xA60 object                   field_0xA60  (evidence: 0x00424F40)
+    // +0xA80 HWND                     hwndCheck11  (evidence: 0x00424F40) // CONFLICT: multiple definitions at +0xA80
+    // +0xA80 void*                    hwndCheck11  (evidence: 0x00423B50) // CONFLICT: multiple definitions at +0xA80
+    // +0xAB4 object                   field_0xAB4  (evidence: 0x00424F40)
+    // +0xAD4 HWND                     hwndCheck12  (evidence: 0x00424F40) // CONFLICT: multiple definitions at +0xAD4
+    // +0xAD4 void*                    hwndCheck12  (evidence: 0x00423B50) // CONFLICT: multiple definitions at +0xAD4
+    // +0xB08 object                   field_0xB08  (evidence: 0x00424F40)
+    // +0xB28 HWND                     hwndCombo8  (evidence: 0x00424F40) // CONFLICT: multiple definitions at +0xB28
+    // +0xB28 void*                    hwndCombo8  (evidence: 0x00423B50) // CONFLICT: multiple definitions at +0xB28
+    // +0xB5C object                   field_0xB5C  (evidence: 0x00424F40)
+    // +0xBB0 object                   pathCtrl  (evidence: 0x00424F40) // CONFLICT: multiple definitions at +0xBB0
+    // +0xBB0 uint8_t                  pathCtrl[0x20]  (evidence: 0x00423B50) // CONFLICT: multiple definitions at +0xBB0
+    // +0xBD0 HWND                     field_0xBD0  (evidence: 0x00424F40)
+    // +0xC0C object                   field_0xC0C  (evidence: 0x00424F40)
 };
 } // namespace lifted_layout
