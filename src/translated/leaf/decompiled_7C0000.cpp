@@ -5296,3 +5296,40 @@ void fn_007C9860(void* self) {
     }
 }
 } // namespace lift_007C9860
+
+// [0x007C6610]
+namespace lift_007C6610 {
+// @name updateTreeNodes
+// @summary Removes one or two embedded RBTree nodes from their trees, updates the key field, and reinserts them.
+// @field Object +0x17c uint8_t* field_0x17c
+// @field Object +0x180 void* field_0x180
+// @field Object +0x184 uint8_t field_0x184
+// @field Object +0x19c uint8_t field_0x19c
+// @field Object +0x1c4 uint8_t field_0x1c4
+
+
+extern void* ext_007D4B90(void* tree, void* node);
+extern void ext_007D4970(void* tree, void* node, void* key);
+
+void sub_007C6610(void* self, void* key) {
+    uint8_t* treeBase = lift_field<uint8_t*>(self, 0x17c);
+    void* node1 = static_cast<uint8_t*>(self) + 0x184;
+    ext_007D4B90(treeBase, node1);
+
+    if (lift_field<uint8_t>(self, 0x1c4) & 0x1) {
+        uint8_t* tree2 = lift_field<uint8_t*>(self, 0x17c) + 0x70;
+        void* node2 = static_cast<uint8_t*>(self) + 0x19c;
+        ext_007D4B90(tree2, node2);
+    }
+
+    lift_field<void*>(self, 0x180) = key;
+    treeBase = lift_field<uint8_t*>(self, 0x17c);
+    ext_007D4970(treeBase, node1, key);
+
+    if (lift_field<uint8_t>(self, 0x1c4) & 0x1) {
+        uint8_t* tree2 = lift_field<uint8_t*>(self, 0x17c) + 0x70;
+        void* node2 = static_cast<uint8_t*>(self) + 0x19c;
+        ext_007D4970(tree2, node2, key);
+    }
+}
+} // namespace lift_007C6610
