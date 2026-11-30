@@ -315,3 +315,108 @@ void __thiscall fn_006B08E0(void* self, void* dc, uint32_t arg2) {
     }
 }
 } // namespace lift_006B08E0
+
+// [0x006B3750]
+namespace lift_006B3750 {
+extern uint8_t ext_006AF840(void* self);
+extern uint32_t ext_006AD150(void* self);
+extern int32_t ext_00626440(void* self);
+extern uintptr_t ext_006A7C00(void* self);
+extern void* ext_006A5E00(void* hwnd);
+extern int32_t ext_004545A0(void* self, void* child);
+extern uint32_t ext_006A7D70(void* self);
+extern uint32_t ext_006A7D50(void* self);
+extern void ext_006A61AE(void* brush, uint32_t color);
+extern void ext_006A6148(void* pen, int32_t style, int32_t width, uint32_t color);
+extern void* ext_006A610C(void* dc, void* pen);
+extern void* ext_006A6106(void* dc, void* out_pt, int32_t x, int32_t y);
+extern int32_t ext_006A6100(void* dc, int32_t x, int32_t y);
+extern uint8_t ext_006AEC90(void* self);
+extern void ext_006A5FF2(void* gdi_obj);
+
+extern int32_t (*mem_0092564C)(int32_t* rect, int32_t dx, int32_t dy);
+extern void* (*mem_00925654)(void);
+extern int32_t (*mem_00925604)(void* hdc, const int32_t* rect, void* hbrush);
+extern void* (*mem_00924070)(void* hdc, void* hgdiobj);
+
+// @name GWCCategoryWithButtonsItem::vfunc_14
+// @class GWCCategoryWithButtonsItem
+// @summary Draws the indented expand/collapse +/- box for a category with buttons item when it has visible children.
+// @field GWCCategoryWithButtonsItem +0x14 void* field_0x14
+// @field GWCCategoryWithButtonsItem +0x58 int32_t field_0x58
+void fn_006B3750(void* self, void* dc, const int32_t* rect_ptr) {
+    if (lift_field<int32_t>(self, 0x58) == 0) {
+        return;
+    }
+    if (ext_006AF840(self) == 0) {
+        return;
+    }
+
+    uint32_t depth = ext_006AD150(self);
+
+    int32_t box[4];
+    box[0] = rect_ptr[0];
+    box[1] = rect_ptr[1];
+    box[2] = rect_ptr[2];
+    box[3] = rect_ptr[3];
+
+    int32_t pad = ext_00626440(lift_field<void*>(self, 0x14));
+    box[2] = pad + box[0] - 3;
+    box[0] = box[2] - 9;
+
+    int32_t cy = (rect_ptr[3] - rect_ptr[1]) / 2 + rect_ptr[1] - 4;
+    box[1] = cy;
+    box[3] = cy + 9;
+
+    int32_t box_w = box[2] - box[0];
+    int32_t pad2 = ext_00626440(lift_field<void*>(self, 0x14));
+    int32_t offset_x = pad2 + (box_w + 3) * (static_cast<int32_t>(depth) - 1);
+    mem_0092564C(box, offset_x, 0);
+
+    void* ctrl = lift_field<void*>(self, 0x14);
+    uint32_t color;
+    if (ext_006A7C00(ctrl) == reinterpret_cast<uintptr_t>(self)) {
+        void* focus_hwnd = mem_00925654();
+        void* focus_wnd = ext_006A5E00(focus_hwnd);
+        void* cur_ctrl = lift_field<void*>(self, 0x14);
+        if (focus_wnd == cur_ctrl || ext_004545A0(cur_ctrl, focus_wnd) != 0) {
+            color = ext_006A7D70(lift_field<void*>(self, 0x14));
+        } else {
+            color = ext_006A7D50(lift_field<void*>(self, 0x14));
+        }
+    } else {
+        color = ext_006A7D50(lift_field<void*>(self, 0x14));
+    }
+
+    using set_color_fn = uint32_t (*)(void*, uint32_t);
+    auto dc_vtable = *reinterpret_cast<void***>(dc);
+    auto set_color = reinterpret_cast<set_color_fn>(dc_vtable[0x38 / sizeof(void*)]);
+    uint32_t old_color = set_color(dc, color);
+
+    uint8_t brush[8] = {};
+    ext_006A61AE(brush, color);
+    mem_00925604(lift_field<void*>(dc, 4), box, lift_field<void*>(brush, 4));
+
+    int32_t mid_y = (box[3] + box[1]) / 2;
+    int32_t mid_x = (box[2] + box[0]) / 2;
+
+    uint8_t pen[8] = {};
+    ext_006A6148(pen, 0, 1, color);
+    void* old_pen = ext_006A610C(dc, pen);
+
+    uint8_t pt_buf[8] = {};
+    ext_006A6106(dc, pt_buf, mid_x - 2, mid_y);
+    ext_006A6100(dc, mid_x + 3, mid_y);
+
+    if (ext_006AEC90(self) == 0) {
+        ext_006A6106(dc, pt_buf, mid_x, mid_y - 2);
+        ext_006A6100(dc, mid_x, mid_y + 3);
+    }
+
+    mem_00924070(lift_field<void*>(dc, 4), old_pen);
+    set_color(dc, old_color);
+
+    ext_006A5FF2(pen);
+    ext_006A5FF2(brush);
+}
+} // namespace lift_006B3750
