@@ -5418,3 +5418,36 @@ void fn_00593C10(void* self, void* arg1, void* arg2, void* arg3) {
     ext_0067EBB0(target, r);
 }
 } // namespace lift_00593C10
+
+// [0x00597150] sub_00597150 (126 bytes)
+namespace lift_00597150 {
+// Known callee 0x005A3C10: sub_005A3C10 (dispatchRangesAndReset)
+// Known callee 0x00642510: sub_00642510 (28 bytes)
+// Known callee 0x00594040: sub_00594040 (UnknownClass::RaiseFieldF4ToMax)
+extern void __thiscall ext_005A3C10(void* node, void* range_block);
+extern void __thiscall ext_00642510(void* obj);
+extern void __thiscall ext_00594040(void* self, int32_t value);
+extern int mem_00925134;
+
+// @name UnknownClass::dispatchNodeRangeAndRaiseF4_597150
+// @class UnknownClass
+// @summary Walks the uint32 node range at self+0x238 (begin +0x23C, end +0x240), dispatching each node to ext_005A3C10 with the sub-object at self+0x168; then calls ext_00642510 on the object at self+0xF8 and raises self+0xF4 to at least 3.
+// @field UnknownClass +0xF4 int32_t field_0xF4
+// @field UnknownClass +0xF8 uint32_t field_0xF8
+// @field UnknownClass +0x168 uint8_t field_0x168
+// @field UnknownClass +0x23C uint32_t field_0x23C
+// @field UnknownClass +0x240 uint32_t field_0x240
+void fn_00597150(void* self) {
+    (void)&mem_00925134; // metadata only: original's _invalid_parameter_noinfo guard slot (bounds checks omitted)
+    uint32_t cur = lift_field<uint32_t>(self, 0x23C);
+    while (cur != lift_field<uint32_t>(self, 0x240)) {
+        const uint32_t node = *reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(cur));
+        ext_005A3C10(reinterpret_cast<void*>(static_cast<uintptr_t>(node)),
+                     static_cast<uint8_t*>(self) + 0x168);
+        cur += sizeof(uint32_t);
+    }
+    void* owned = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0xF8)));
+    ext_00642510(owned);
+    ext_00594040(self, 3);
+}
+} // namespace lift_00597150
