@@ -5546,3 +5546,38 @@ void fn_00483750(void* srcVec, void* self) {
     }
 }
 } // namespace lift_00483750
+
+// [0x00483490]
+namespace lift_00483490 {
+extern void* __cdecl ext_006A6E9E(void* obj, int vfDelta, void* srcType, void* dstType, int isRef);
+extern void __thiscall ext_00483450(void* self, uint32_t value);
+extern uint32_t mem_00925134;
+
+// @name Collector::collectNode
+// @class Collector
+// @summary Recursively collects nodes passing virtual checks into a vector, walking child list at node+0x7c.
+// @field Collector +0x18 std::vector<uint32_t> collected
+void __thiscall fn_00483490(void* self, void* node)
+{
+    if (!node) return;
+    if (ext_006A6E9E(node, 0, (void*)0xA2E2BC, (void*)0xA32C4C, 0) != nullptr) return;
+
+    void** vtbl = *(void***)node;
+    typedef uint8_t (__thiscall *VFn)(void*);
+    if (!((VFn)vtbl[0xB4 / 4])(node)) {
+        vtbl = *(void***)node;
+        if (!((VFn)vtbl[0xB8 / 4])(node)) return;
+    }
+
+    ext_00483450(self, (uint32_t)(uintptr_t)node);
+
+    uint8_t* child = (uint8_t*)node + 0x7c;
+    uint32_t* it = *(uint32_t**)(child + 4);
+    uint32_t* end = *(uint32_t**)(child + 8);
+    if (it > end) ((void (*)(void))mem_00925134)();
+    while (it != end) {
+        fn_00483490(self, (void*)(uintptr_t)*it);
+        ++it;
+    }
+}
+} // namespace lift_00483490
