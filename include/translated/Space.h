@@ -11,7 +11,9 @@
 namespace lifted_layout {
 struct Space_Fields {
     // +0x0   uint32_t                 vtable  (evidence: 0x0065BD80, 0x0065F280)
-    // +0xC   float                    field_0x0C  (evidence: 0x0065BD80, 0x0065F280)
+    // +0x4   int32_t                  field_0x04  (evidence: 0x0065BC70)
+    // +0x8   int32_t                  field_0x08  (evidence: 0x0065BC70)
+    // +0xC   float                    field_0x0C  (evidence: 0x0065BC70, 0x0065BD80, 0x0065F280)
     // +0x10  uint32_t                 field_0x10  (evidence: 0x0065BD80, 0x0065F280)
     // +0x18  uint32_t                 field_0x18  (evidence: 0x0065BD80, 0x0065F280)
 };
