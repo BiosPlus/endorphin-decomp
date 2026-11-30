@@ -4981,3 +4981,45 @@ void* __stdcall fn_0058AFF0(void* self, void* arg1, void* arg2, [[maybe_unused]]
     }
 }
 } // namespace lift_0058AFF0
+
+// [0x00580060]
+namespace lift_00580060 {
+// @name Unknown::getOrInsertEntry_00580060
+// @class Unknown
+// @summary Looks up key in map at +0x18; if missing, initializes empty default, inserts it, appends key to vector at +0x28, and returns lookup result.
+// @field Unknown +0x18 MapTree field_0x18
+// @field Unknown +0x28 Vector field_0x28
+
+void __thiscall ext_0040ECB0(void* self, const void* value);
+void* __thiscall ext_0057CCE0(void* self, const void* key);
+void* __thiscall ext_0057CD50(void* self, const void* key);
+bool __thiscall ext_0057FF70(void* self, const void* name, const void* src, uint8_t flag);
+void __cdecl ext_006A6C87(void* fn);
+
+extern uint8_t mem_00B3D738[];
+extern uint32_t mem_00B3D73C;
+extern uint32_t mem_00B3D740;
+extern uint32_t mem_00B3D744;
+extern uint32_t mem_00B3D748;
+
+void* __stdcall fn_00580060(void* self, const void* key) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    void* map = base + 0x18;
+    void* found = ext_0057CCE0(map, key);
+    if (found != nullptr) {
+        return found;
+    }
+
+    if ((mem_00B3D748 & 1u) == 0) {
+        mem_00B3D748 |= 1u;
+        mem_00B3D73C = 0;
+        mem_00B3D740 = 0;
+        mem_00B3D744 = 0;
+        ext_006A6C87(reinterpret_cast<void*>(0x0091CD80));
+    }
+
+    ext_0057FF70(map, key, mem_00B3D738, 1);
+    ext_0040ECB0(base + 0x28, key);
+    return ext_0057CD50(map, key);
+}
+} // namespace lift_00580060
