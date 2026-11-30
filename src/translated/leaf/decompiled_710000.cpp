@@ -5067,3 +5067,55 @@ uint32_t fn_00712A80(void* self) {
     return eax;
 }
 } // namespace lift_00712A80
+
+// [0x0071CB00]
+namespace lift_0071CB00 {
+// @name Unknown::buildDoubleQuad_0071CB00
+// @class Unknown
+// @summary Writes a 4-double (32B) quad to out: from three float getters on the object at field_0x04 plus 1.0 when field_0x04 is set, otherwise from the child found by name at field_0x0C via vtable slot 0x88 (or the same 1.0 fill).
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x0C void* field_0x0c
+
+extern void* __thiscall ext_006DC460(void* self);
+extern void* __thiscall ext_0077FB40(void* self);
+extern void* __thiscall ext_006C9590(void* self);
+extern float __thiscall ext_006C9F70(void* self);
+extern void* __thiscall ext_006C95B0(void* self);
+extern void* __thiscall ext_006C95D0(void* self);
+extern void* __thiscall ext_00708000(void* self, const char* name);
+extern void __cdecl ext_006D80A0(void);
+extern const char mem_00AA8D70[];
+
+extern void* __thiscall fn_0071CB00(void* self, void* out) {
+    double quad[4];
+
+    void* obj4 = lift_field<void*>(self, 0x04);
+    if (obj4 != nullptr) {
+        void* sub = ext_006DC460(obj4);
+
+        ext_0077FB40(quad);
+
+        quad[0] = static_cast<double>(ext_006C9F70(ext_006C9590(sub)));
+        quad[1] = static_cast<double>(ext_006C9F70(ext_006C95B0(sub)));
+        quad[2] = static_cast<double>(ext_006C9F70(ext_006C95D0(sub)));
+
+        std::memcpy(out, quad, sizeof(quad));
+        ext_006D80A0();
+        return out;
+    }
+
+    ext_0077FB40(quad);
+
+    void* container = lift_field<void*>(self, 0x0C);
+    void* child = ext_00708000(container, mem_00AA8D70);
+
+    using VFn88 = void (__thiscall*)(void* self, void* buf, uint32_t a, uint32_t b, uint32_t c);
+    void** vtable = *reinterpret_cast<void***>(child);
+    auto fn88 = reinterpret_cast<VFn88>(vtable[0x88 / sizeof(void*)]);
+    fn88(child, quad, 0, 0, 0);
+
+    std::memcpy(out, quad, sizeof(quad));
+    ext_006D80A0();
+    return out;
+}
+} // namespace lift_0071CB00
