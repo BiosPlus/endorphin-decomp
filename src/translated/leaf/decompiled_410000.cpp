@@ -6180,3 +6180,14 @@ void __thiscall fn_0041BE00(void* self) {
     (void)&mem_009242F4;
 }
 } // namespace lift_0041BE00
+
+// [0x00415420]
+namespace lift_00415420 {
+extern uint32_t ext_006A5EA8(void);
+
+// @name getMfcFlagsWith0x80
+// @summary Calls MFC80!ord_1903 and sets bit 0x80 on the returned value.
+uint32_t fn_00415420(void) {
+    return ext_006A5EA8() | 0x80u;
+}
+} // namespace lift_00415420
