@@ -19,5 +19,7 @@ struct EvolvedIndividual_Fields {
     // +0xC   void**                   rangeEnd  (evidence: 0x00517D00) // CONFLICT: multiple definitions at +0xC
     // +0x10  uint32_t                 field_0x10  (evidence: 0x00516E60, 0x005171B0) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t*                field_0x10  (evidence: 0x00516E10) // CONFLICT: multiple definitions at +0x10
+    // +0x20  double                   field_0x20  (evidence: 0x00507ED0)
+    // +0x28  uint8_t                  field_0x28  (evidence: 0x00507ED0)
 };
 } // namespace lifted_layout

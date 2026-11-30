@@ -240,3 +240,28 @@ void __thiscall fn_00517D00(void* self, void* out) {
     }
 }
 } // namespace lift_00517D00
+
+// [0x00507ED0]
+namespace lift_00507ED0 {
+extern int mem_00A9F64C;
+extern int mem_00A9F48C;
+float ext_0067EE80(const void* arg0, uint32_t p1, uint32_t p2);
+void ext_00517C80(void* self, void* arg0);
+
+// @name EvolvedIndividual::vfunc_1
+// @class EvolvedIndividual
+// @summary Calls ext_0067EE80 with arg0 and two constant words, stores the float result as a double at +0x20, clears the flag at +0x28, then calls Individual::vfunc_1 on self with arg0.
+// @field EvolvedIndividual +0x20 double field_0x20
+// @field EvolvedIndividual +0x28 uint8_t field_0x28
+void fn_00507ED0(void* self, void* arg0) {
+    uint32_t v64C = *reinterpret_cast<uint32_t*>(&mem_00A9F64C);
+    uint32_t v48C = *reinterpret_cast<uint32_t*>(&mem_00A9F48C);
+
+    double result = static_cast<double>(ext_0067EE80(arg0, v48C, v64C));
+    *reinterpret_cast<double*>(static_cast<char*>(self) + 0x20) = result;
+
+    *reinterpret_cast<uint8_t*>(static_cast<char*>(self) + 0x28) = 0;
+
+    ext_00517C80(self, arg0);
+}
+} // namespace lift_00507ED0
