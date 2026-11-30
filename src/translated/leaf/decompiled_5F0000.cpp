@@ -5088,3 +5088,76 @@ void __thiscall fn_005F59B0(void* self, const float* v) {
     ext_0067DE10(tmp);
 }
 } // namespace lift_005F59B0
+
+// [0x005FBF40] sub_005FBF40 (243 bytes)
+namespace lift_005FBF40 {
+// @name Unknown::registerBuiltinNameTable_005FBF40
+// @class Unknown
+// @summary Builds a temporary std::string from a literal, registers it via the StaticRegistry helper, then inserts a fixed table of names into the sorted containers.
+
+
+// IAT slot: std::string(const char*) constructor (MSVCP80).
+extern uint32_t mem_00924FE4;
+
+// Global string/name pointer slots in .data.
+extern uint32_t mem_00A9F944;
+extern uint32_t mem_00A9FA6C;
+extern uint32_t mem_00A9EDD0;
+extern uint32_t mem_00A9FAD4;
+extern uint32_t mem_00A9F1B0;
+extern uint32_t mem_00A9F150;
+
+extern void ext_005FBDB0();                                    // registerTypedObjectCreator_005FBDB0 (stack-frame argument)
+extern void* ext_006798D0(void* out, uint32_t flag);           // one-time guarded init, returns global container
+extern void fn_005FBEB0(void* self, void* out, uint32_t key);  // container lookup/init
+extern void fn_005FB4C0(void* self, uint32_t arg0);
+extern void fn_005FB570(void* self, uint32_t arg0);
+extern void fn_005FB620(void* self, uint32_t arg0);
+extern void fn_005FB6D0(void* self, const char* name);
+extern void fn_005FB780(void* self, const char* name);
+extern void fn_005FB830(void* self, uint32_t arg0);
+extern void fn_005FB8E0(void* self, uint32_t arg0);
+extern void fn_005FB990(void* self, const char* name);
+extern void fn_005FBA40(void* self, const char* name);
+extern void fn_005FBAF0(void* self, const char* name);
+extern void fn_005FBBA0(void* self, uint32_t arg0);
+extern void fn_005FBC50(void* self, const char* name);
+extern void fn_005FBD00(void* self, const char* name);
+
+namespace {
+
+inline const char* lit(uintptr_t va) {
+    return reinterpret_cast<const char*>(va);
+}
+
+} // namespace
+
+void fn_005FBF40(void) {
+    // 0x1c-byte std::string temporary on the stack.
+    alignas(4) uint8_t frame[0x20] = {};
+    uint8_t* const str = frame;
+    uint8_t* const slot = frame + 4;
+
+    using StrCtor = void(__thiscall*)(void* self, const char* s);
+    (*reinterpret_cast<StrCtor*>(&mem_00924FE4))(str, lit(0x00928B5D));
+
+    ext_005FBDB0();
+
+    void* container = ext_006798D0(str, 0);
+    fn_005FBEB0(container, str, 0);
+
+    fn_005FB4C0(slot, mem_00A9F944);
+    fn_005FB570(slot, mem_00A9FA6C);
+    fn_005FB620(slot, mem_00A9EDD0);
+    fn_005FB6D0(slot, lit(0x0096E59C));
+    fn_005FB780(slot, lit(0x0096CCD4));
+    fn_005FB830(slot, mem_00A9FAD4);
+    fn_005FB8E0(slot, mem_00A9F1B0);
+    fn_005FB990(slot, lit(0x009631C4));
+    fn_005FBA40(slot, lit(0x009631B4));
+    fn_005FBAF0(slot, lit(0x0096E58C));
+    fn_005FBBA0(slot, mem_00A9F150);
+    fn_005FBC50(slot, lit(0x0096E580));
+    fn_005FBD00(slot, lit(0x0096E578));
+}
+} // namespace lift_005FBF40
