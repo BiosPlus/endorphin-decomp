@@ -3075,3 +3075,43 @@ void __thiscall fn_0063B850(void* self, const char* a1) {
     reinterpret_cast<StringDtor>(static_cast<uintptr_t>(mem_00924FF4))(tmp);
 }
 } // namespace lift_0063B850
+
+// [0x0063B6F0] sub_0063B6F0 (165 bytes)
+namespace lift_0063B6F0 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern DWORD ext_0067A670(void* self, DWORD value);
+
+// Static-init guard and the function-static object it guards.
+extern uint32_t mem_00B52AB8;
+extern int mem_00B52AB4;
+// MSVCP80 IAT slots (std::string ctor from const char* / dtor).
+extern void* mem_00924FE4;
+extern void* mem_00924FF4;
+
+// @name Unknown::InsertCStringIntoSortedVectorOrThrow_0063B6F0
+// @class Unknown
+// @summary Builds a std::string from a C string and inserts it into the sorted vector at self->[0] (throwing on duplicates); lazily initializes a function-static object on first call.
+// @field Unknown +0x00 void* vectorPtr
+void fn_0063B6F0(void* self, const char* a1) {
+    // Function-local static init guard (bit 0 of mem_00B52AB8).
+    if ((mem_00B52AB8 & 1u) == 0) {
+        mem_00B52AB8 |= 1u;
+        ext_0067A670(&mem_00B52AB4, 0);
+        *reinterpret_cast<DWORD*>(&mem_00B52AB4) = 0x97A7ACu;
+    }
+
+    // Temporary std::string (MSVC 2005 layout, 0x1C bytes) built from a1.
+    alignas(8) unsigned char tmp[0x1C];
+    using StrCtorFn = void(__thiscall*)(void* self_str, const char* s);
+    using StrDtorFn = void(__thiscall*)(void* self_str);
+    reinterpret_cast<StrCtorFn>(mem_00924FE4)(tmp, a1);
+
+    // Pointer-to-slot passed as a2; the slot holds the address of the static object.
+    const void* slot = &mem_00B52AB4;
+    ext_00475960(*static_cast<void**>(self), tmp, &slot, true);
+
+    reinterpret_cast<StrDtorFn>(mem_00924FF4)(tmp);
+}
+} // namespace lift_0063B6F0
