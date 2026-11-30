@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <cstdarg>
 #include <string>
+#include <cstring>
 
 // [0x006AD0A0] sub_006AD0A0 (17 bytes)
 namespace lift_006AD0A0 {
@@ -3856,3 +3857,106 @@ void* fn_006A2940(void* ret_buf, void* obj) {
     return ret_buf;
 }
 } // namespace lift_006A2940
+
+// [0x006A4CE0]
+namespace lift_006A4CE0 {
+// @name AesCipher::expandKey
+// @class AesCipher
+// @summary Expands an AES cipher key into the round key schedule
+// @field AesCipher +0x1c uint32_t nr
+// @field AesCipher +0x20 uint32_t[60] roundKeys
+
+
+extern uint32_t mem_00AA7D90;
+extern uint32_t mem_00AA4B90;
+
+void __thiscall sub_006A4CE0(void* self, const void* key) {
+    uint32_t nr = lift_field<uint32_t>(self, 0x1c);
+    int32_t nk = static_cast<int32_t>(nr) - 6;
+    uint32_t tk[8]{};
+    int32_t eax = 0;
+
+    if (nk > 0) {
+        std::memcpy(tk, key, static_cast<size_t>(nk) * 4);
+    }
+
+    uint32_t* roundKeys = reinterpret_cast<uint32_t*>(self);
+    uint32_t round = 0;
+    int32_t c = 0;
+
+    if (nk > 0) {
+        uint32_t base = 8;
+        while (c < nk) {
+            if (round > nr) {
+                break;
+            }
+            while (c < nk && eax < 4) {
+                roundKeys[base + eax] = tk[c];
+                c++;
+                eax++;
+            }
+            if (eax == 4) {
+                round++;
+                base += 4;
+                eax = 0;
+            }
+        }
+    }
+
+    if (round > nr) {
+        return;
+    }
+
+    const uint8_t* sbox = reinterpret_cast<const uint8_t*>(&mem_00AA4B90);
+    const uint8_t* rcon = reinterpret_cast<const uint8_t*>(&mem_00AA7D90);
+
+    do {
+        uint8_t* tk0 = reinterpret_cast<uint8_t*>(&tk[0]);
+        const uint8_t* last = reinterpret_cast<const uint8_t*>(&tk[nk - 1]);
+        tk0[0] ^= sbox[last[1]] ^ rcon[0];
+        rcon += 4;
+        tk0[1] ^= sbox[last[2]];
+        tk0[2] ^= sbox[last[3]];
+        tk0[3] ^= sbox[last[0]];
+
+        if (nk != 8) {
+            for (int32_t i = 1; i < nk; ++i) {
+                tk[i] ^= tk[i - 1];
+            }
+        } else {
+            for (int32_t i = 1; i < 4; ++i) {
+                tk[i] ^= tk[i - 1];
+            }
+            uint8_t* tk4 = reinterpret_cast<uint8_t*>(&tk[4]);
+            const uint8_t* tk3 = reinterpret_cast<const uint8_t*>(&tk[3]);
+            tk4[0] ^= sbox[tk3[0]];
+            tk4[1] ^= sbox[tk3[1]];
+            tk4[2] ^= sbox[tk3[2]];
+            tk4[3] ^= sbox[tk3[3]];
+            for (int32_t i = 5; i < 8; ++i) {
+                tk[i] ^= tk[i - 1];
+            }
+        }
+
+        c = 0;
+        if (nk > 0) {
+            uint32_t base = round * 4 + 8;
+            while (c < nk) {
+                if (round > nr) {
+                    break;
+                }
+                while (c < nk && eax < 4) {
+                    roundKeys[base + eax] = tk[c];
+                    c++;
+                    eax++;
+                }
+                if (eax == 4) {
+                    round++;
+                    base += 4;
+                    eax = 0;
+                }
+            }
+        }
+    } while (round <= nr);
+}
+} // namespace lift_006A4CE0
