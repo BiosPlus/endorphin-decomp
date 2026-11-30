@@ -6522,3 +6522,60 @@ void* __thiscall fn_004A7690(void* self, uint32_t arg1) {
     return self;
 }
 } // namespace lift_004A7690
+
+// [0x004AED20] sub_004AED20 (278 bytes)
+namespace lift_004AED20 {
+extern void __thiscall fn_004F1D90(void* self);
+extern void* __thiscall fn_004F21C0(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+extern void __thiscall fn_00676C90(void* self);
+extern void* __thiscall fn_006775F0(void* self, uint32_t arg1, uint32_t arg2);
+extern void fn_006A5C5C(void* ptr);
+extern void* fn_006A5C62(size_t size);
+
+// @name Sub_004AED20::resetSubObjects
+// @class Sub_004AED20
+// @summary Destroys and recreates the owned 0x7C-byte PropertyManager at +0x08 and 0x260-byte subobject at +0x0C using (arg1, arg2).
+// @field Sub_004AED20 +0x08 void* field_0x08
+// @field Sub_004AED20 +0x0C void* field_0x0c
+extern void __thiscall fn_004AED20(void* self, uint32_t arg1, uint32_t arg2) {
+    void* old_08 = lift_field<void*>(self, 0x08);
+    if (old_08 != nullptr) {
+        fn_00676C90(old_08);
+        fn_006A5C5C(old_08);
+    }
+    lift_field<void*>(self, 0x08) = nullptr;
+
+    void* raw_08 = fn_006A5C62(0x7C);
+    void* new_08 = nullptr;
+    if (raw_08 != nullptr) {
+        new_08 = fn_006775F0(raw_08, arg1, arg2);
+    }
+
+    void* cur_08 = lift_field<void*>(self, 0x08);
+    if (new_08 != cur_08 && cur_08 != nullptr) {
+        fn_00676C90(cur_08);
+        fn_006A5C5C(cur_08);
+    }
+    lift_field<void*>(self, 0x08) = new_08;
+
+    void* old_0c = lift_field<void*>(self, 0x0C);
+    if (old_0c != nullptr) {
+        fn_004F1D90(old_0c);
+        fn_006A5C5C(old_0c);
+    }
+    lift_field<void*>(self, 0x0C) = nullptr;
+
+    void* raw_0c = fn_006A5C62(0x260);
+    void* new_0c = nullptr;
+    if (raw_0c != nullptr) {
+        new_0c = fn_004F21C0(raw_0c, arg1, arg2, 0);
+    }
+
+    void* cur_0c = lift_field<void*>(self, 0x0C);
+    if (new_0c != cur_0c && cur_0c != nullptr) {
+        fn_004F1D90(cur_0c);
+        fn_006A5C5C(cur_0c);
+    }
+    lift_field<void*>(self, 0x0C) = new_0c;
+}
+} // namespace lift_004AED20
