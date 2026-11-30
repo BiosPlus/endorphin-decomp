@@ -2602,3 +2602,60 @@ static void init_007AD710() {
     mem_00B6167C = 5u;
 }
 } // namespace lift_007AD6B0
+
+// [0x007A65C0]
+namespace lift_007A65C0 {
+// @name Unknown::DestroyWithCleanup
+// @class Unknown
+// @summary Frees nested sub-objects and the object itself, resetting the pointer to null unless aborted by global flags.
+// @field Unknown +0x38 void* field_0x38
+// @field Unknown +0x3C void* field_0x3C
+
+
+extern void ext_007AA510(uint32_t idx);
+extern void ext_007B3250(void* self);
+extern uint8_t mem_00B61218;
+extern uint8_t mem_00B61219;
+extern void* mem_009251D8;
+
+void fn_007A65C0(void** pObj) {
+    if (*pObj == nullptr) {
+        ext_007AA510(2);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    void* field38 = static_cast<uint8_t*>(*pObj) + 0x38;
+    if (*static_cast<void**>(field38) != nullptr) {
+        ext_007B3250(field38);
+    }
+
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+        return;
+    }
+
+    auto free_fn = reinterpret_cast<void (*)(void*)>(mem_009251D8);
+    void* sub = *reinterpret_cast<void**>(static_cast<uint8_t*>(*pObj) + 0x3C);
+    if (sub != nullptr) {
+        void* inner = *reinterpret_cast<void**>(static_cast<uint8_t*>(sub) + 0x44);
+        if (inner != nullptr) {
+            free_fn(inner);
+        }
+
+        if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+            return;
+        }
+
+        sub = *reinterpret_cast<void**>(static_cast<uint8_t*>(*pObj) + 0x3C);
+        free_fn(sub);
+    }
+
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+        return;
+    }
+
+    free_fn(*pObj);
+    *pObj = nullptr;
+}
+} // namespace lift_007A65C0
