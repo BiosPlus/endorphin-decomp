@@ -5327,3 +5327,57 @@ void fn_00687A40(void* first, int32_t hole, int32_t top, StdStringPairVal val) {
     dtor(val.first);
 }
 } // namespace lift_00687A40
+
+// [0x00687660]
+namespace lift_00687660 {
+// @name resolveAndAssignString
+// @summary Looks up a property in arg1 to assign to dst, falling back to a secondary property or the first element of a Vector56 at +0x118 if empty.
+// @field Self +0x118 Vector56 field_0x118
+
+
+    uint32_t __thiscall ext_0063EFE0(void* self, const char* name);
+    void __cdecl ext_004275E0(void* dst, void* obj);
+    void* __thiscall ext_0041CD10(void* self, uint32_t index);
+
+    extern uint32_t mem_00924FDC;
+    extern uint32_t mem_00924FF4;
+
+void __thiscall sub_00687660(uint8_t* self, void* arg1, void* dst) {
+    uint32_t obj = ext_0063EFE0(arg1, reinterpret_cast<const char*>(0x00928CE0));
+
+    using StringAssignFn = void* (__thiscall*)(void* self, void* rhs);
+    using StringDtorFn = void (__thiscall*)(void* self);
+    auto stringAssign = reinterpret_cast<StringAssignFn>(mem_00924FDC);
+    auto stringDtor = reinterpret_cast<StringDtorFn>(mem_00924FF4);
+
+    if (obj != 0x00B53A34 &&
+        obj != 0x00B53B30 &&
+        obj != 0x00B53AB0 &&
+        obj != 0x00B53A70 &&
+        obj != 0x00B53AF0) {
+        uint8_t tmp_str[28];
+        void** vtable = *reinterpret_cast<void***>(obj);
+        using GetStrFn = void* (__thiscall*)(void* self, void* out);
+        auto getStr = reinterpret_cast<GetStrFn>(vtable[2]);
+        void* str_ptr = getStr(reinterpret_cast<void*>(obj), tmp_str);
+        stringAssign(dst, str_ptr);
+        stringDtor(tmp_str);
+    } else {
+        uint32_t fallback_obj = ext_0063EFE0(arg1, reinterpret_cast<const char*>(0x0098D8B4));
+        ext_004275E0(dst, reinterpret_cast<void*>(fallback_obj));
+    }
+
+    if (lift_field<uint32_t>(dst, 0x14) == 0) {
+        uint8_t* vec = self + 0x118;
+        uint32_t first = lift_field<uint32_t>(vec, 0x04);
+        if (first != 0) {
+            uint32_t last = lift_field<uint32_t>(vec, 0x08);
+            int32_t count = static_cast<int32_t>(last - first) / 56;
+            if (count != 0) {
+                void* elem = ext_0041CD10(vec, 0);
+                stringAssign(dst, elem);
+            }
+        }
+    }
+}
+} // namespace lift_00687660
