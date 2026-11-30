@@ -5373,3 +5373,122 @@ void __thiscall sub_0045C980(void* self, void* obj) {
     str_dtor(pathStr);
 }
 } // namespace lift_0045C980
+
+// [0x0045CB50]
+namespace lift_0045CB50 {
+extern uint32_t __thiscall ext_0045C620(void* self, const void* pathStr);
+extern uint32_t __thiscall ext_006A683E(void* self, uint32_t hItem, uint32_t nStateMask);
+extern uint32_t __thiscall ext_006A6442(
+    void* self,
+    uint32_t hItem,
+    uint32_t nMask,
+    const char* lpszItem,
+    int32_t nImage,
+    int32_t nSelectedImage,
+    uint32_t nState,
+    uint32_t nStateMask,
+    uint32_t lParam);
+
+extern void* mem_00924FE8;
+extern void* mem_00925694;
+extern void* mem_00924FF4;
+
+// @name CTreeCtrl::toggleItemBoldAndSelect
+// @class CTreeCtrl
+// @summary Finds a tree item by the target's path string and toggles its bold/selected state (selecting via TVM_SELECTITEM when enabling).
+// @field CTreeCtrl +0x20 uint32_t m_hWnd
+extern "C++" void __thiscall fn_0045CB50(void* self, void* target) {
+    using StrDefaultCtor = void(__thiscall*)(void*);
+    using StrDtor = void(__thiscall*)(void*);
+    using GetPathFn = void(__thiscall*)(void*, void*);
+    using SendMessageAFn = uint32_t(__stdcall*)(uint32_t, uint32_t, uint32_t, uint32_t);
+
+    alignas(8) unsigned char pathStr[0x1C];
+    (*reinterpret_cast<StrDefaultCtor*>(&mem_00924FE8))(pathStr);
+
+    void** vtable = *reinterpret_cast<void***>(target);
+    auto getPath = reinterpret_cast<GetPathFn>(vtable[0x74 / sizeof(void*)]);
+    getPath(target, pathStr);
+
+    uint32_t hItem = ext_0045C620(self, pathStr);
+    if (hItem != 0) {
+        uint32_t state = ext_006A683E(self, hItem, 0x8);
+        if ((state & 0x10) != 0) {
+            ext_006A6442(self, hItem, 0x8, nullptr, 0, 0, 0x0, 0x2, 0);
+            ext_006A6442(self, hItem, 0x8, nullptr, 0, 0, 0x0, 0x10, 0);
+        } else {
+            uint32_t hwnd = lift_field<uint32_t>(self, 0x20);
+            (*reinterpret_cast<SendMessageAFn*>(&mem_00925694))(hwnd, 0x110B, 0, hItem);
+            ext_006A6442(self, hItem, 0x8, nullptr, 0, 0, 0x2, 0x2, 0);
+            ext_006A6442(self, hItem, 0x8, nullptr, 0, 0, 0x10, 0x10, 0);
+        }
+    }
+
+    (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(pathStr);
+}
+} // namespace lift_0045CB50
+
+// [0x0045C8C0]
+namespace lift_0045C8C0 {
+extern uint32_t __thiscall ext_0045C620(void* self, const void* pathStr);
+extern void* __thiscall ext_00584A10(void* self);
+extern uint32_t __thiscall ext_006A6616(
+    void* self,
+    uint32_t nMask,
+    const char* lpszItem,
+    uint32_t nImage,
+    uint32_t nSelectedImage,
+    uint32_t nState,
+    uint32_t nStateMask,
+    uint32_t lParam,
+    uint32_t hParent,
+    uint32_t hInsertAfter);
+
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_00924FF4;
+
+// @name CTreeCtrl::findOrInsertItem
+// @class CTreeCtrl
+// @summary Finds a tree item by path via vslot 0x74, or inserts a new item using getStringFieldOrFallback_00584A10 if not found.
+uint32_t __thiscall fn_0045C8C0(
+    void* self,
+    uint32_t obj,
+    uint32_t nImage,
+    uint32_t nSelectedImage,
+    uint32_t hParent,
+    uint32_t hInsertAfter) {
+    using str_ctor_fn = void(__thiscall*)(void*, const char*);
+    using str_cstr_fn = const char*(__thiscall*)(void*);
+    using str_dtor_fn = void(__thiscall*)(void*);
+    using get_path_fn = void(__thiscall*)(uint32_t, void*);
+
+    uint8_t path_str[0x1C]{};
+    reinterpret_cast<str_ctor_fn>(static_cast<uintptr_t>(mem_00924FE4))(
+        path_str, reinterpret_cast<const char*>(0x00928B5D));
+
+    uint32_t vtable = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(obj));
+    uint32_t vfn = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(vtable + 0x74));
+    reinterpret_cast<get_path_fn>(static_cast<uintptr_t>(vfn))(obj, path_str);
+
+    uint32_t item = ext_0045C620(self, path_str);
+    if (item == 0) {
+        void* str_obj = ext_00584A10(reinterpret_cast<void*>(static_cast<uintptr_t>(obj)));
+        const char* label = reinterpret_cast<str_cstr_fn>(static_cast<uintptr_t>(mem_00924FF0))(str_obj);
+        item = ext_006A6616(
+            self,
+            0x23,
+            label,
+            nImage,
+            nSelectedImage,
+            0,
+            0,
+            0,
+            hParent,
+            hInsertAfter);
+    }
+
+    reinterpret_cast<str_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(path_str);
+    return item;
+}
+} // namespace lift_0045C8C0
