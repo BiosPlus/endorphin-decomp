@@ -5127,3 +5127,28 @@ void __fastcall fn_004C80A0(void* this_ptr) {
     (void)&ext_005DF5C0;
 }
 } // namespace lift_004C80A0
+
+// [0x004C4A00]
+namespace lift_004C4A00 {
+extern void ext_005A0910(void* a1, void* a2, void* a3, void* a4);
+extern void __thiscall ext_005AE480(void* self, uint32_t node);
+
+// @name Tree_clear_004C4A00
+// @class TreeNode
+// @summary Walks the container's head range, releases the root subtree, then resets the head node to self-loops with size 0.
+// @field TreeNode +0x00 void* _Left
+// @field TreeNode +0x04 void* _Parent
+// @field TreeNode +0x08 void* _Right
+void fn_004C4A00(void* self) {
+    void* head = lift_field<void*>(self, 0x04);
+    ext_005A0910(self, lift_field<void*>(head, 0x00), self, head);
+    ext_005AE480(self, lift_field<uint32_t>(lift_field<void*>(self, 0x04), 0x04));
+    head = lift_field<void*>(self, 0x04);
+    lift_field<void*>(head, 0x04) = head;
+    head = lift_field<void*>(self, 0x04);
+    lift_field<uint32_t>(self, 0x08) = 0;
+    lift_field<void*>(head, 0x00) = head;
+    head = lift_field<void*>(self, 0x04);
+    lift_field<void*>(head, 0x08) = head;
+}
+} // namespace lift_004C4A00
