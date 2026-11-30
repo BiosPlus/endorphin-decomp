@@ -8,7 +8,8 @@
 // Recovered field layout for std::_Tree:
 namespace lifted_layout {
 struct std__Tree_Fields {
-    // +0x4   void*                    _Myhead  (evidence: 0x00577500, 0x00625A30, 0x0063F7B0, 0x00667390)
+    // +0x4   void*                    _Head  (evidence: 0x00625C30) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    _Myhead  (evidence: 0x00577500, 0x00625A30, 0x0063F7B0, 0x00667390) // CONFLICT: multiple definitions at +0x4
     // +0x8   uint32_t                 _Mysize  (evidence: 0x00625A30)
 };
 } // namespace lifted_layout

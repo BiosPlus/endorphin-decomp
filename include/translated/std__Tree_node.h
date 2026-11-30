@@ -8,10 +8,13 @@
 // Recovered field layout for std::_Tree_node:
 namespace lifted_layout {
 struct std__Tree_node_Fields {
-    // +0x0   void*                    _Left  (evidence: 0x00577500, 0x0063F7B0, 0x00667390)
-    // +0x4   void*                    _Parent  (evidence: 0x00577500, 0x0063F7B0, 0x00667390)
+    // +0x0   void*                    _Left  (evidence: 0x00577500, 0x00625C30, 0x0063F7B0, 0x00667390)
+    // +0x4   void*                    _Parent  (evidence: 0x00577500, 0x00625C30, 0x0063F7B0, 0x00667390)
     // +0x8   void*                    _Right  (evidence: 0x00577500, 0x0063F7B0, 0x00667390)
-    // +0xC   std::string              _Key  (evidence: 0x00577500, 0x0063F7B0, 0x00667390)
+    // +0xC   std::string              _Key  (evidence: 0x00577500, 0x0063F7B0, 0x00667390) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint32_t                 _KeyLo  (evidence: 0x00625C30) // CONFLICT: multiple definitions at +0xC
+    // +0x10  uint32_t                 _KeyHi  (evidence: 0x00625C30)
+    // +0x19  uint8_t                  _Isnil  (evidence: 0x00625C30)
     // +0x2D  bool                     _Isnil  (evidence: 0x00577500, 0x0063F7B0, 0x00667390)
 };
 } // namespace lifted_layout

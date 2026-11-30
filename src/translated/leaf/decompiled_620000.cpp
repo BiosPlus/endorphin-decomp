@@ -8151,3 +8151,75 @@ uint8_t* fn_0062B930(uint8_t* first, uint8_t* last, uint8_t* d_last) {
     return dst;
 }
 } // namespace lift_0062B930
+
+// [0x00625C30] sub_00625C30 (218 bytes)
+namespace lift_00625C30 {
+// Known callee 0x00625A30: std::_Tree::_Insert_at (Links a new node (from allocRecord28) at `where` as left or right child (or as the sole root if `where` is the header), bumps _Mysize, rebalances the red-black tree, and writes the iterator {tree, node} through the hidden return pointer.)
+extern void* ext_00625A30(void* self, void* outIter, bool addLeft, void* where, const uint32_t* src);
+// Known callee 0x00624D30: TreeIterator::decrement (Decrements an MSVC8 red-black tree iterator to the previous in-order node.)
+extern void ext_00624D30(void* it);
+
+// @name std::_Tree::_Insert_unique_64
+// @class std::_Tree
+// @summary Looks up a 64-bit key in an MSVC8 red-black tree; inserts it if absent, and writes {tree, node} plus a bool through outIter.
+// @field std::_Tree +0x04 void* _Head
+// @field std::_Tree_node +0x00 void* _Left
+// @field std::_Tree_node +0x04 void* _Parent
+// @field std::_Tree_node +0x0C uint32_t _KeyLo
+// @field std::_Tree_node +0x10 uint32_t _KeyHi
+// @field std::_Tree_node +0x19 uint8_t _Isnil
+void* fn_00625C30(void* self, void* outIter, const uint32_t* key) {
+    void* head = lift_field<void*>(self, 0x04);
+    void* y = head;
+    void* x = lift_field<void*>(head, 0x04);  // root
+    const uint32_t k1 = key[0];
+    const uint32_t k2 = key[1];
+    bool comp = true;
+
+    // Descend to the insertion point; comp == (key < node).
+    while (lift_field<uint8_t>(x, 0x19) == 0) {
+        y = x;
+        const uint32_t n1 = lift_field<uint32_t>(x, 0x0C);
+        const uint32_t n2 = lift_field<uint32_t>(x, 0x10);
+        comp = (n1 > k1) || (n1 == k1 && k2 < n2);
+        x = lift_field<void*>(x, comp ? 0x00 : 0x08);
+    }
+
+    void* p = y;
+    if (comp) {
+        if (y == lift_field<void*>(head, 0x00)) {
+            // Insert before the leftmost node.
+            void* r = ext_00625A30(self, outIter, true, y, key);
+            lift_field<void*>(outIter, 0x00) = lift_field<void*>(r, 0x00);
+            lift_field<void*>(outIter, 0x04) = lift_field<void*>(r, 0x04);
+            lift_field<uint8_t>(outIter, 0x08) = 1;
+            return outIter;
+        }
+        // Step to the in-order predecessor of y.
+        struct {
+            void* tree;
+            void* node;
+        } it = {self, y};
+        ext_00624D30(&it);
+        p = it.node;
+    }
+
+    // Check whether the key already exists at p.
+    const uint32_t pk1 = lift_field<uint32_t>(p, 0x0C);
+    const uint32_t pk2 = lift_field<uint32_t>(p, 0x10);
+    const bool greater = (k1 > pk1) || (k1 == pk1 && pk2 < k2);
+    if (greater) {
+        void* r = ext_00625A30(self, outIter, comp, y, key);
+        lift_field<void*>(outIter, 0x00) = lift_field<void*>(r, 0x00);
+        lift_field<void*>(outIter, 0x04) = lift_field<void*>(r, 0x04);
+        lift_field<uint8_t>(outIter, 0x08) = 1;
+        return outIter;
+    }
+
+    // Key already present: return iterator to p, bool false.
+    lift_field<void*>(outIter, 0x00) = self;
+    lift_field<void*>(outIter, 0x04) = p;
+    lift_field<uint8_t>(outIter, 0x08) = 0;
+    return outIter;
+}
+} // namespace lift_00625C30
