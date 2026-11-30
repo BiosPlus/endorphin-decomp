@@ -6467,3 +6467,91 @@ void* fn_007052F0(void* self) {
     return self;
 }
 } // namespace lift_007052F0
+
+// [0x0070CD30]
+namespace lift_0070CD30 {
+// Callees (external, differentially tested against endorphin.exe).
+extern int32_t ext_006CD320(void* self);
+extern DWORD ext_0070CE90(void* self, int32_t index);
+extern void ext_0070CEF0(void* self);
+extern int32_t ext_0070CF00(void* self);
+extern DWORD ext_0070CF10(void* self, int32_t index);
+extern void ext_006D2250(void* self);
+extern void ext_006B9D70(void* self);
+extern void ext_006A5C5C(void* arg);
+extern void ext_007641C0(void* self);
+extern void ext_006D80A0(void* self);
+extern void ext_006D2160(void* self);
+extern void ext_006D7910(void* self);
+extern int mem_00995B50;
+
+// Calls virtual slot `slotOffset` (byte offset into the vtable) of `obj` as a
+// thiscall-style method taking one DWORD argument. Portable: the function
+// pointer is read from memory at the slot address.
+static inline void callVirtualDword(void* obj, ptrdiff_t slotOffset, DWORD arg) {
+    uint8_t* vtbl = lift_field<uint8_t*>(obj, 0);
+    using Slot = void (*)(void*, DWORD);
+    Slot fn = lift_field<Slot>(vtbl, slotOffset);
+    fn(obj, arg);
+}
+
+// @name Unknown::initAndPopulateChildren_0070CD30
+// @class Unknown
+// @summary Sets the vtable, forwards each indexed entry of the getter-sized list to the object at +0x08 (slots +0x7C and +0x84), resets the sub-objects at +0x58/+0x70/+0x150/+0xD0/+0xB8/+0xA0/+0x88/+0x40, and tears down self.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x08 void* target
+// @field Unknown +0x70 uint32_t childCount
+// @field Unknown +0x80 void** childArray
+void fn_0070CD30(void* self) {
+    lift_field<uint32_t>(self, 0x00) = 0x00995B50u;
+    (void)&mem_00995B50;
+
+    // First loop: for i in [0, ext_006CD320(self)) call target->vtbl[+0x7C](ext_0070CE90(self, i)).
+    int32_t count = ext_006CD320(self);
+    for (int32_t i = 0; i < count; ++i) {
+        void* target = lift_field<void*>(self, 0x08);
+        DWORD value = ext_0070CE90(self, i);
+        callVirtualDword(target, 0x7C, value);
+        count = ext_006CD320(self);
+    }
+
+    ext_0070CEF0(self);
+
+    // Second loop: for i in [0, ext_0070CF00(self)) call target->vtbl[+0x84](ext_0070CF10(self, i)).
+    count = ext_0070CF00(self);
+    for (int32_t i = 0; i < count; ++i) {
+        void* target = lift_field<void*>(self, 0x08);
+        DWORD value = ext_0070CF10(self, i);
+        callVirtualDword(target, 0x84, value);
+        count = ext_0070CF00(self);
+    }
+
+    ext_006D2250(static_cast<uint8_t*>(self) + 0x58);
+
+    // Release the array at +0x80 back to front (count at +0x70).
+    uint32_t n = lift_field<uint32_t>(self, 0x70);
+    if (n != 0) {
+        uint32_t idx = n;
+        do {
+            --idx;
+            void** items = lift_field<void**>(self, 0x80);
+            void* p = items[idx];
+            if (p != nullptr) {
+                ext_006B9D70(p);
+                ext_006A5C5C(p);
+            }
+        } while (idx != 0);
+    }
+
+    ext_006D2250(static_cast<uint8_t*>(self) + 0x70);
+    ext_007641C0(static_cast<uint8_t*>(self) + 0x150);
+    ext_006D80A0(static_cast<uint8_t*>(self) + 0xD0);
+    ext_006D2160(static_cast<uint8_t*>(self) + 0xB8);
+    ext_006D2160(static_cast<uint8_t*>(self) + 0xA0);
+    ext_006D2160(static_cast<uint8_t*>(self) + 0x88);
+    ext_006D2160(static_cast<uint8_t*>(self) + 0x70);
+    ext_006D2160(static_cast<uint8_t*>(self) + 0x58);
+    ext_006D2160(static_cast<uint8_t*>(self) + 0x40);
+    ext_006D7910(self);
+}
+} // namespace lift_0070CD30
