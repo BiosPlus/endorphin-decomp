@@ -3781,3 +3781,50 @@ extern bool __fastcall fn_004EF680(void* self, int edx_unused, void* X) {
     return true;
 }
 } // namespace lift_004EF680
+
+// [0x004E1BA0] sub_004E1BA0 (174 bytes)
+namespace lift_004E1BA0 {
+// Known callee 0x00489880: CallChildVtableSlot1EIfPresent (If self->+0x04 is non-null, tail-calls child's vtable slot 0x78/4 with child as this and self as the argument; otherwise returns self.)
+extern void* ext_00489880(void* self);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* exc, void* throw_info);
+
+// @name CopyPairsFromSourceWithRollback
+// @summary Fills `count` 8-byte cells starting at dst from src (first = child vtable result, second = src->child); on exception rolls back already-filled cells and rethrows.
+// @field Cell8 +0x00 uint32_t field_0x00
+// @field Cell8 +0x04 void* field_0x04
+// @field SourceRef +0x04 void* field_0x04
+void fn_004E1BA0(void* dst, uint32_t count, void* src, void* ctx) {
+    (void)ctx; // the original passes this via ecx to the rollback callee only; fn_00489880 takes just self
+
+    uint8_t* const base = static_cast<uint8_t*>(dst);
+    uint8_t* cur = base; // last position that has been fully filled (advanced after each cell)
+
+    try {
+        while (count != 0) {
+            if (cur != nullptr) {
+                void* child = lift_field<void*>(src, 0x04);
+                uint32_t first = 0;
+                if (child != nullptr) {
+                    void** vtbl = *reinterpret_cast<void***>(child);
+                    void* target = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(vtbl) + 0x70);
+                    auto slot = reinterpret_cast<void* (*)(void*, void*, void*)>(target);
+                    uint32_t scratch = 0;
+                    auto* ret = static_cast<uint32_t*>(slot(child, &scratch, src));
+                    first = *ret;
+                }
+                lift_field<uint32_t>(cur, 0x00) = first;
+                lift_field<void*>(cur, 0x04) = child;
+            }
+            --count;
+            cur += 8;
+        }
+    } catch (...) {
+        // Roll back every cell that was completed before the failing one.
+        for (uint8_t* p = base; p != cur; p += 8) {
+            ext_00489880(p);
+        }
+        ext_006A6DD2(nullptr, nullptr); // rethrow
+    }
+}
+} // namespace lift_004E1BA0
