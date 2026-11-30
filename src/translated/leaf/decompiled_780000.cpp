@@ -6171,3 +6171,97 @@ const char* __thiscall fn_0078C490(void* self, int32_t index, uint8_t swap) {
     return reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006E7460(esi_38))));
 }
 } // namespace lift_0078C490
+
+// [0x007851B0]
+namespace lift_007851B0 {
+extern void ext_006A7270();
+extern void* __thiscall ext_006B9D20(void* self, void* obj);
+extern int32_t __thiscall ext_006E7460(void* self);
+extern uint32_t __thiscall ext_00782EC0(void* self, int32_t index, uint32_t* out);
+extern void __thiscall ext_006B9D70(void* self);
+
+extern void* (__cdecl* mem_009252A8)(const char* filename, const char* mode);
+extern int (__cdecl* mem_00925264)(void* stream);
+extern int (__cdecl* mem_009252C8)(const char* str, void* stream);
+extern int (__cdecl* mem_00925218)(char* buffer, const char* format, ...);
+extern int (__cdecl* mem_009252CC)(const char* filename);
+extern int (__cdecl* mem_009252A4)(const char* oldname, const char* newname);
+
+// @name IniFile::writeSections_007851B0
+// @class IniFile
+// @summary Writes INI-style sections and key-value pairs from a nested map to disk using a temp file swap if the target exists.
+// @field IniFile +0x00 uint8_t[76] targetPath
+// @field IniFile +0x4C uint8_t[76] tempPath
+extern void __thiscall fn_007851B0(void* self, void* sections) {
+    ext_006A7270();
+    uint8_t local_str1[0x4C];
+    uint8_t local_str2[0x4C];
+
+    ext_006B9D20(local_str1, self);
+    ext_006B9D20(local_str2, static_cast<uint8_t*>(self) + 0x4C);
+
+    void* existing_file = mem_009252A8(reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(local_str1))),
+                                       reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00AAE64C)));
+    void* out_file = nullptr;
+
+    if (existing_file != nullptr) {
+        out_file = mem_009252A8(reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(local_str2))),
+                                reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00AAF400)));
+        if (out_file == nullptr) {
+            mem_00925264(existing_file);
+            ext_006B9D70(local_str2);
+            ext_006B9D70(local_str1);
+            return;
+        }
+    } else {
+        out_file = mem_009252A8(reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(local_str1))),
+                                reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00AAF400)));
+        if (out_file == nullptr) {
+            ext_006B9D70(local_str2);
+            ext_006B9D70(local_str1);
+            return;
+        }
+    }
+
+    int32_t section_count = lift_field<int32_t>(sections, 0x4);
+    for (int32_t i = 0; i < section_count; ++i) {
+        uint32_t section_name = 0;
+        uint32_t section_map = ext_00782EC0(sections, i, &section_name);
+        if (section_map != 0) {
+            if (i > 0) {
+                mem_009252C8(reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00AAD034)), out_file);
+            }
+
+            char line_buf[0x1000];
+            mem_00925218(line_buf, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00AAF3F8)), section_name);
+            mem_009252C8(line_buf, out_file);
+
+            void* sub_map = reinterpret_cast<void*>(static_cast<uintptr_t>(section_map));
+            int32_t entry_count = lift_field<int32_t>(sub_map, 0x4);
+            for (int32_t j = 0; j < entry_count; ++j) {
+                uint32_t key = 0;
+                uint32_t val = ext_00782EC0(sub_map, j, &key);
+
+                char entry_buf[0x1000];
+                mem_00925218(entry_buf, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00AAF404)), key, val);
+                mem_009252C8(entry_buf, out_file);
+            }
+        }
+        section_count = lift_field<int32_t>(sections, 0x4);
+    }
+
+    if (existing_file != nullptr) {
+        mem_00925264(existing_file);
+    }
+    mem_00925264(out_file);
+
+    if (existing_file != nullptr) {
+        mem_009252CC(reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(local_str1))));
+        mem_009252A4(reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(local_str2))),
+                     reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(local_str1))));
+    }
+
+    ext_006B9D70(local_str2);
+    ext_006B9D70(local_str1);
+}
+} // namespace lift_007851B0
