@@ -8099,3 +8099,94 @@ bool fn_00551D20(void* self) {
     return result;
 }
 } // namespace lift_00551D20
+
+// [0x0055C220] sub_0055C220 (397 bytes)
+namespace lift_0055C220 {
+void* ext_0043AB10();
+void ext_0055AF20(void* name, uint32_t flag);
+void ext_005592A0(void* name, uint32_t flag);
+void ext_0055C120(void* name, uint32_t flag);
+void ext_0055BED0(void* name, uint32_t flag);
+void ext_0055B020(void* name, uint32_t flag);
+void ext_0055B120(void* name, uint32_t flag);
+void ext_0055B220(void* name, uint32_t flag);
+void ext_005593A0(void* name, uint32_t flag);
+void ext_005594A0(void* name, uint32_t flag);
+void ext_0055B320(void* name, uint32_t flag);
+void ext_0055B420(void* name, uint32_t flag);
+void ext_0055B520(void* name, uint32_t flag);
+void ext_0055B620(void* name, uint32_t flag);
+
+extern int mem_00924FE0; // IAT slot: basic_string<char>::basic_string(const basic_string&) (__thiscall)
+extern int mem_00924FE4; // IAT slot: basic_string<char>::basic_string(const char*) (__thiscall)
+
+extern int mem_00B59208; // global std::string
+extern int mem_00B591EC; // global std::string
+extern int mem_00958274; // .rdata "ASF"
+extern int mem_0092CE48; // .rdata "AMC"
+extern int mem_0092FE18; // .rdata "BVH"
+extern int mem_0092FE0C; // .rdata "CDL"
+extern int mem_0092A0D4; // .rdata "CSM"
+extern int mem_0092CE50; // .rdata "FBX"
+extern int mem_0092CE4C; // .rdata "XSI"
+extern int mem_0092FE24; // .rdata "OBJ"
+extern int mem_0092FE14; // .rdata "VST"
+extern int mem_0092FE10; // .rdata "VSK"
+extern int mem_0092F190; // .rdata "V"
+
+static void construct_string_copy(void* obj, const void* other) {
+    using CopyCtorFn = void(__thiscall*)(void* self, const void* other);
+    CopyCtorFn ctor = reinterpret_cast<CopyCtorFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FE0)));
+    ctor(obj, other);
+}
+
+static void construct_string_from_literal(void* obj, const char* s) {
+    using CtorFn = void(__thiscall*)(void* self, const char* s);
+    CtorFn ctor = reinterpret_cast<CtorFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FE4)));
+    ctor(obj, s);
+}
+
+// @name registerFileFormatTypes_0055C220
+// @summary Initializes the static registry once and registers 13 file format type names.
+void fn_0055C220() {
+    ext_0043AB10();
+
+    using RegFn = void (*)(void*, uint32_t);
+    struct CopyEntry {
+        const void* src;
+        RegFn reg;
+    };
+    const CopyEntry copy_entries[] = {
+        {&mem_00B59208, ext_0055AF20},
+        {&mem_00B591EC, ext_005592A0},
+    };
+    for (const auto& entry : copy_entries) {
+        alignas(8) unsigned char tmp[0x1C];
+        construct_string_copy(tmp, entry.src);
+        entry.reg(tmp, 0);
+    }
+
+    struct LiteralEntry {
+        const void* str;
+        RegFn reg;
+    };
+    const LiteralEntry literal_entries[] = {
+        {&mem_00958274, ext_0055C120},
+        {&mem_0092CE48, ext_0055BED0},
+        {&mem_0092FE18, ext_0055B020},
+        {&mem_0092FE0C, ext_0055B120},
+        {&mem_0092A0D4, ext_0055B220},
+        {&mem_0092CE50, ext_005593A0},
+        {&mem_0092CE4C, ext_005594A0},
+        {&mem_0092FE24, ext_0055B320},
+        {&mem_0092FE14, ext_0055B420},
+        {&mem_0092FE10, ext_0055B520},
+        {&mem_0092F190, ext_0055B620},
+    };
+    for (const auto& entry : literal_entries) {
+        alignas(8) unsigned char tmp[0x1C];
+        construct_string_from_literal(tmp, reinterpret_cast<const char*>(entry.str));
+        entry.reg(tmp, 0);
+    }
+}
+} // namespace lift_0055C220
