@@ -5552,3 +5552,34 @@ void __thiscall sub_00462BA0(void* self, void* str)
     ext_004629E0(self, str, *(DWORD*)(sub + 8));
 }
 } // namespace lift_00462BA0
+
+// [0x00462C30]
+namespace lift_00462C30 {
+extern DWORD __thiscall ext_00462860(void* self, void* str);
+extern DWORD __thiscall ext_00447530(void* self, DWORD arg);
+extern DWORD __thiscall ext_00447540(void* self, DWORD arg);
+extern void __thiscall ext_004629E0(void* self, void* arg1, uint32_t arg2);
+extern DWORD mem_00924FF0;
+
+// @name Unknown::checkNameThenDispatch
+// @class Unknown
+// @summary Returns early unless the argument contains the target name and both callee checks pass; otherwise dispatches to sub_004629E0 with a value read from the sub-object at +0x0C.
+// @field Unknown +0x00 void* target
+// @field Unknown +0x04 void* subObject
+void __thiscall sub_00462C30(void* self, void* str)
+{
+    typedef const char* (__thiscall *CStrFn)(void*);
+    CStrFn c_str = *(CStrFn*)&mem_00924FF0;
+
+    if ((uint8_t)ext_00462860(self, str) == 0) return;
+
+    void* target = *(void**)self;
+    if ((uint8_t)ext_00447530(target, (DWORD)(uintptr_t)c_str(str)) == 0) return;
+
+    target = *(void**)self;
+    if ((uint8_t)ext_00447540(target, (DWORD)(uintptr_t)c_str(str)) != 0) return;
+
+    char* sub = *(char**)((char*)self + 4);
+    ext_004629E0(self, str, *(uint32_t*)(sub + 0x0C));
+}
+} // namespace lift_00462C30

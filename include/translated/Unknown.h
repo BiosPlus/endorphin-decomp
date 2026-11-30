@@ -198,7 +198,7 @@ struct Unknown_Fields {
     // +0x0   void*                    subobj  (evidence: 0x0079DFC0, 0x0079E130, 0x0079E2E0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    subobject  (evidence: 0x006616C0, 0x0079E410) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    table  (evidence: 0x0077F4E0) // CONFLICT: multiple definitions at +0x0
-    // +0x0   void*                    target  (evidence: 0x00466910, 0x004685F0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    target  (evidence: 0x00462C30, 0x00466910, 0x004685F0) // CONFLICT: multiple definitions at +0x0
     // +0x0   <unknown> (not accessed directly; the frame-local at [ebp-0x18] is passed as the release target)  (evidence: 0x00559A30) // CONFLICT: multiple definitions at +0x0
     // +0x0   void* field_0x00 (pointer to a sub-object; dereferenced to reach the target)  (evidence: 0x006BB780) // CONFLICT: multiple definitions at +0x0
     // +0x0   void* field_0x00 (embedded object; address only, passed as this)  (evidence: 0x0072B0A0) // CONFLICT: multiple definitions at +0x0
@@ -486,7 +486,7 @@ struct Unknown_Fields {
     // +0x4   const char*              str_ptr  (evidence: 0x00648A20) // CONFLICT: multiple definitions at +0x4
     // +0x4   void* in_p1 (arg2 dword 1: pointer to second struct)  (evidence: 0x00803C40) // CONFLICT: multiple definitions at +0x4
     // +0x4   void* second second      sub-object  (evidence: 0x007CD050) // CONFLICT: multiple definitions at +0x4
-    // +0x4   void*                    subObject  (evidence: 0x004C5120, 0x006620E0, 0x00662100) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    subObject  (evidence: 0x00462C30, 0x004C5120, 0x006620E0, 0x00662100) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    subVptr  (evidence: 0x0079ADA0, 0x0079C1F0, 0x0079DCE0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t field_0x04 (address of the embedded tree passed as `this` to sub_00667390)  (evidence: 0x00667AB0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    subobj_0x04  (evidence: 0x005BE8B0) // CONFLICT: multiple definitions at +0x4
