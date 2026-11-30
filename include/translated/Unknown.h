@@ -3283,6 +3283,10 @@ struct Unknown_Fields {
     // +0x654 uint8_t                  field_0x654  (evidence: 0x00788D00)
     // +0x684 int32_t                  field_0x684  (evidence: 0x004030F0, 0x00405160, 0x0040BE90) // CONFLICT: multiple definitions at +0x684
     // +0x684 DWORD                    recordIndex  (evidence: 0x004030F0, 0x0040BE90) // CONFLICT: multiple definitions at +0x684
+    // +0x6C8 uint32_t field_0x6C8 (range A begin, char* as address)  (evidence: 0x005772B0)
+    // +0x6CC uint32_t field_0x6CC (range A end, char* as address)  (evidence: 0x005772B0)
+    // +0x6E8 uint32_t field_0x6E8 (range B begin, char* as address)  (evidence: 0x005772B0)
+    // +0x6EC uint32_t field_0x6EC (range B end, char* as address)  (evidence: 0x005772B0)
     // +0x734 uint32_t field_0x734 (base of 18-entry dword array; element i at +0x734 + 4*i, valid i = 1..17)  (evidence: 0x007AA7F0, 0x007AAA00)
     // +0x738 DWORD                    field_0x738  (evidence: 0x007155B0, 0x00719BB0) // CONFLICT: multiple definitions at +0x738
     // +0x738 uint32_t                 field_0x738  (evidence: 0x0071C750) // CONFLICT: multiple definitions at +0x738

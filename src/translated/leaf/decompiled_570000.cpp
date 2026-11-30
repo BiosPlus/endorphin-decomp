@@ -5054,3 +5054,56 @@ float fn_00574C20(void* self) {
     return f;
 }
 } // namespace lift_00574C20
+
+// [0x005772B0] sub_005772B0 (213 bytes)
+namespace lift_005772B0 {
+extern void* mem_00925094; // IAT slot: std::basic_ostream<char>::write (MSVCP80)
+extern void* mem_00925134; // IAT slot: _invalid_parameter_noinfo (MSVCR80)
+
+// __thiscall on MSVC; plain member-style call on other hosts.
+using OstreamWriteFn = void* (__thiscall*)(void* self, const char* s, int count);
+using InvalidParamFn = void (*)();
+
+static void invalidParameter() {
+    InvalidParamFn fn = *reinterpret_cast<InvalidParamFn*>(&mem_00925134);
+    fn();
+}
+
+static void writeCharAt(void* os, uint32_t addr) {
+    char ch = *reinterpret_cast<const char*>(static_cast<uintptr_t>(addr));
+    OstreamWriteFn write = *reinterpret_cast<OstreamWriteFn*>(&mem_00925094);
+    (void)write(os, &ch, 1);
+}
+
+// Walks [begin, end) at this+rec+beginOff / this+rec+beginOff+4 and writes each
+// byte to the stream. The MSVC debug bound checks are kept as real conditionals.
+static void writeCharRange(void* self, void* os, int32_t rec, ptrdiff_t beginOff) {
+    const ptrdiff_t base = static_cast<ptrdiff_t>(rec);
+    const ptrdiff_t endOff = beginOff + 4;
+
+    uint32_t cur = lift_field<uint32_t>(self, base + beginOff);
+    for (;;) {
+        uint32_t begin = lift_field<uint32_t>(self, base + beginOff);
+        uint32_t end = lift_field<uint32_t>(self, base + endOff);
+        if (begin > end) invalidParameter();
+        if (!(cur < end)) break;
+        if (!(cur < lift_field<uint32_t>(self, base + endOff))) invalidParameter();
+        writeCharAt(os, cur);
+        if (!(cur < lift_field<uint32_t>(self, base + endOff))) invalidParameter();
+        ++cur;
+    }
+}
+
+// @name Unknown::writeCharRangesForIndex
+// @class Unknown
+// @summary For record index (this + index*16), write bytes of two char ranges (+0x6C8..+0x6CC and +0x6E8..+0x6EC) to the ostream argument.
+// @field Unknown +0x6C8 uint32_t field_0x6C8 (range A begin, char* as address)
+// @field Unknown +0x6CC uint32_t field_0x6CC (range A end, char* as address)
+// @field Unknown +0x6E8 uint32_t field_0x6E8 (range B begin, char* as address)
+// @field Unknown +0x6EC uint32_t field_0x6EC (range B end, char* as address)
+void fn_005772B0(void* self, void* os, int index) {
+    const int32_t rec = static_cast<int32_t>(static_cast<uint32_t>(index) << 4);
+    writeCharRange(self, os, rec, 0x6C8);
+    writeCharRange(self, os, rec, 0x6E8);
+}
+} // namespace lift_005772B0
