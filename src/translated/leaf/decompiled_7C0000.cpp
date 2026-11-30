@@ -5054,3 +5054,69 @@ void fn_007CAD50(void* self, const void* xform) {
     }
 }
 } // namespace lift_007CAD50
+
+// [0x007CC220]
+namespace lift_007CC220 {
+extern void* ext_007D48A0(void*);
+extern void ext_007CA280(const float* a, const float* b, float* out);
+extern void ext_007CB8D0(const float* a, const float* b, float* out);
+
+extern uint32_t mem_0093C1A8;
+extern uint32_t mem_0099D148;
+extern double mem_0099DCA0;
+extern double mem_0099DC98;
+
+// @name initClipPlanesFromNormals
+// @summary Initializes min/max clip plane bounds from one or two plane/normal structures.
+// @field ClipBounds +0x08 float[3] min_bounds
+// @field ClipBounds +0x14 float[3] max_bounds
+// @field PlaneData +0x20 float[3] normal
+// @field PlaneData +0x30 float[3] point
+int32_t sub_007CC220(void* out_bounds, void* plane_b) {
+    float neg_max = *reinterpret_cast<const float*>(&mem_0093C1A8);
+    float pos_max = *reinterpret_cast<const float*>(&mem_0099D148);
+    double pos_thresh = mem_0099DCA0;
+    double neg_thresh = mem_0099DC98;
+
+    float* min_out = reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(out_bounds) + 0x8);
+    float* max_out = reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(out_bounds) + 0x14);
+
+    void* plane_a = ext_007D48A0(out_bounds);
+
+    min_out[0] = neg_max;
+    min_out[1] = neg_max;
+    min_out[2] = neg_max;
+
+    max_out[0] = pos_max;
+    max_out[1] = pos_max;
+    max_out[2] = pos_max;
+
+    auto apply_plane = [&](const void* plane, float* min_dst, float* max_dst) {
+        const float* normal = reinterpret_cast<const float*>(reinterpret_cast<const uint8_t*>(plane) + 0x20);
+        const float* point = reinterpret_cast<const float*>(reinterpret_cast<const uint8_t*>(plane) + 0x30);
+        for (int i = 0; i < 3; ++i) {
+            double n = static_cast<double>(normal[i]);
+            if (n > pos_thresh) {
+                max_dst[i] = point[i];
+                return;
+            }
+            if (n < neg_thresh) {
+                min_dst[i] = point[i];
+                return;
+            }
+        }
+    };
+
+    apply_plane(plane_a, min_out, max_out);
+
+    if (plane_b != nullptr) {
+        float local_min[3] = { neg_max, neg_max, neg_max };
+        float local_max[3] = { pos_max, pos_max, pos_max };
+        apply_plane(plane_b, local_min, local_max);
+        ext_007CA280(min_out, local_min, min_out);
+        ext_007CB8D0(max_out, local_max, max_out);
+    }
+
+    return 1;
+}
+} // namespace lift_007CC220
