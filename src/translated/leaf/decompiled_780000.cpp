@@ -3957,3 +3957,36 @@ extern uint8_t __fastcall fn_007856F0(void* self, void* /*edx*/, void* src, uint
     return ok;
 }
 } // namespace lift_007856F0
+
+// [0x0078C2F0]
+namespace lift_0078C2F0 {
+// @name Unknown::Destroy
+// @class Unknown
+// @summary Destructor: releases each pointer in the array at +0x14, frees owned buffers, and tears down the sub-objects at +0x04 and +0x38.
+// @field Unknown +0x04 int count
+// @field Unknown +0x14 void** items
+// @field Unknown +0x20 void* buffer
+// @field Unknown +0x2c void* field_0x2c
+// @field Unknown +0x34 uint8_t ownsBuffer
+// @field Unknown +0x38 uint8_t sub_0x38
+
+extern void ext_006A5C5C(void* p);
+extern void ext_006D2250(void* self);
+extern void ext_006B9D70(void* self);
+extern void ext_006D2160(void* self);
+extern void (*mem_009251D8)(void*);
+
+void fn_0078C2F0(void* self) {
+    char* base = (char*)self;
+    int* count = (int*)(base + 0x04);
+    for (int i = 0; i < *count; i++) {
+        ext_006A5C5C((*(void***)(base + 0x14))[i]);
+    }
+    ext_006D2250(count);
+    void (*free_fn)(void*) = mem_009251D8;
+    if (*(void**)(base + 0x2c)) free_fn(*(void**)(base + 0x2c));
+    if (*(void**)(base + 0x20) && *(uint8_t*)(base + 0x34)) free_fn(*(void**)(base + 0x20));
+    ext_006B9D70(base + 0x38);
+    ext_006D2160(count);
+}
+} // namespace lift_0078C2F0
