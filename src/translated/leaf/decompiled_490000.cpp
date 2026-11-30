@@ -4884,3 +4884,128 @@ uint8_t __thiscall fn_004990C0(void* self, void* other) {
     return 0;
 }
 } // namespace lift_004990C0
+
+// [0x004919B0]
+namespace lift_004919B0 {
+// @name sub_004919B0
+// @summary Constructor initializing vtables, fields, double values at +0x50/+0x58, and registering subobject +0x04 in global vector 0x00A34418
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0c uint32_t field_0x0c
+// @field Unknown +0x10 uint32_t field_0x10
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x1c uint32_t field_0x1c
+// @field Unknown +0x20 uint32_t field_0x20
+// @field Unknown +0x24 uint32_t field_0x24
+// @field Unknown +0x2c uint32_t field_0x2c
+// @field Unknown +0x30 uint32_t field_0x30
+// @field Unknown +0x34 uint32_t field_0x34
+// @field Unknown +0x38 uint32_t field_0x38
+// @field Unknown +0x3c uint32_t field_0x3c
+// @field Unknown +0x40 uint32_t field_0x40
+// @field Unknown +0x44 uint32_t field_0x44
+// @field Unknown +0x48 uint8_t field_0x48
+// @field Unknown +0x50 double field_0x50
+// @field Unknown +0x58 double field_0x58
+// @field Unknown +0x60 uint32_t field_0x60
+
+
+extern void __thiscall ext_005A6300(void* self, const uint32_t* target);
+
+extern void* __thiscall fn_004919B0(void* self, uint32_t arg0) {
+    lift_field<uint32_t>(self, 0x00) = 0x0093E950;
+    lift_field<uint32_t>(self, 0x04) = 0x0093E948;
+    lift_field<uint32_t>(self, 0x08) = 0x0093E940;
+    lift_field<uint32_t>(self, 0x0C) = 0x0093E938;
+    lift_field<uint32_t>(self, 0x10) = 0x0093E904;
+
+    lift_field<uint32_t>(self, 0x14) = arg0;
+    lift_field<uint32_t>(self, 0x1C) = 0;
+    lift_field<uint32_t>(self, 0x20) = 0;
+    lift_field<uint32_t>(self, 0x24) = 0;
+    lift_field<uint32_t>(self, 0x2C) = 0;
+    lift_field<uint32_t>(self, 0x30) = 0;
+    lift_field<uint32_t>(self, 0x34) = 0;
+    lift_field<double>(self, 0x50) = 1.0;
+
+    uint32_t target = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(static_cast<uint8_t*>(self) + 0x04));
+    ext_005A6300(reinterpret_cast<void*>(0x00A34418), &target);
+
+    lift_field<double>(self, 0x58) = 0.0;
+    lift_field<uint32_t>(self, 0x44) = 0;
+    lift_field<uint32_t>(self, 0x40) = 0;
+    lift_field<uint8_t>(self, 0x48) = 0;
+    lift_field<uint32_t>(self, 0x60) = 0;
+    lift_field<uint32_t>(self, 0x3C) = 0;
+    lift_field<uint32_t>(self, 0x38) = 0;
+
+    return self;
+}
+} // namespace lift_004919B0
+
+// [0x00491A90]
+namespace lift_00491A90 {
+extern uint32_t mem_0093E950;
+extern uint32_t mem_0093E948;
+extern uint32_t mem_0093E940;
+extern uint32_t mem_0093E938;
+extern uint32_t mem_0093E904;
+extern uint32_t mem_00A34418;
+
+extern void __thiscall ext_00451670(void* self, const uint32_t* target);
+extern void ext_006A5C5C(void* p);
+extern void ext_00491730(char* first, char* last);
+extern void __fastcall ext_0065F440(void* self);
+
+// @name Unknown::destroyAndUnregister
+// @class Unknown
+// @summary Restores vtables, unregisters this+4 from global vector mem_00A34418, releases buffers at +0x2C and +0x1C..+0x24, and resets subobject at +0x10.
+// @field Unknown +0x00 uint32_t vtable_0x00
+// @field Unknown +0x04 uint32_t vtable_0x04
+// @field Unknown +0x08 uint32_t vtable_0x08
+// @field Unknown +0x0C uint32_t vtable_0x0C
+// @field Unknown +0x10 uint32_t vtable_0x10
+// @field Unknown +0x1C uint32_t field_0x1C
+// @field Unknown +0x20 uint32_t field_0x20
+// @field Unknown +0x24 uint32_t field_0x24
+// @field Unknown +0x2C uint32_t field_0x2C
+// @field Unknown +0x30 uint32_t field_0x30
+// @field Unknown +0x34 uint32_t field_0x34
+void __thiscall fn_00491A90(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    lift_field<uint32_t>(self, 0x00) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_0093E950));
+    lift_field<uint32_t>(self, 0x04) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_0093E948));
+    lift_field<uint32_t>(self, 0x08) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_0093E940));
+    lift_field<uint32_t>(self, 0x0C) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_0093E938));
+    lift_field<uint32_t>(self, 0x10) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_0093E904));
+
+    uint32_t target = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x04));
+    ext_00451670(&mem_00A34418, &target);
+
+    uint32_t p2c = lift_field<uint32_t>(self, 0x2C);
+    if (p2c != 0) {
+        ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(p2c)));
+    }
+    lift_field<uint32_t>(self, 0x2C) = 0;
+    lift_field<uint32_t>(self, 0x30) = 0;
+    lift_field<uint32_t>(self, 0x34) = 0;
+
+    uint32_t first = lift_field<uint32_t>(self, 0x1C);
+    if (first != 0) {
+        uint32_t last = lift_field<uint32_t>(self, 0x20);
+        ext_00491730(
+            reinterpret_cast<char*>(static_cast<uintptr_t>(first)),
+            reinterpret_cast<char*>(static_cast<uintptr_t>(last))
+        );
+        uint32_t p1c = lift_field<uint32_t>(self, 0x1C);
+        ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(p1c)));
+    }
+    lift_field<uint32_t>(self, 0x1C) = 0;
+    lift_field<uint32_t>(self, 0x20) = 0;
+    lift_field<uint32_t>(self, 0x24) = 0;
+
+    ext_0065F440(base + 0x10);
+}
+} // namespace lift_00491A90
