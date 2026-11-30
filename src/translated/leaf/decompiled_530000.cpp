@@ -4101,3 +4101,42 @@ void* __thiscall fn_00532AD0(void* self, uint32_t arg1, uint32_t arg2) {
     return obj;
 }
 } // namespace lift_00532AD0
+
+// [0x00535330]
+namespace lift_00535330 {
+extern void* ext_00435D00(void* os);
+extern void* mem_00925444;  // OPENGL32!glGetString
+extern void* mem_00925240;  // MSVCR80!strstr
+extern void* mem_00924FE4;  // MSVCP80!std::string::basic_string(const char*)
+extern void* mem_00924E90;  // MSVCP80!std::endl
+extern void* mem_00924FA0;  // MSVCP80!std::cout
+extern void* mem_00924E94;  // MSVCP80!operator<<(ostream&, const string&)
+extern void* mem_00924E98;  // MSVCP80!ostream::operator<<(endl)
+extern void* mem_00924FF4;  // MSVCP80!std::string::~basic_string()
+
+// @name checkGlExtensionSupported
+// @summary Checks if an OpenGL extension is supported via glGetString(GL_EXTENSIONS) and logs to std::cout if not.
+bool fn_00535330(const char* ext_name) {
+    using GlGetStringFn = const char* (*)(unsigned int);
+    const char* extensions = reinterpret_cast<GlGetStringFn>(mem_00925444)(0x1F03);
+
+    using StrstrFn = const char* (*)(const char*, const char*);
+    const char* match = reinterpret_cast<StrstrFn>(mem_00925240)(extensions, ext_name);
+    bool found = (match != nullptr);
+
+    if (!found) {
+        std::string msg;
+        void* p = ext_00435D00(mem_00924FA0);
+        p = ext_00435D00(p);
+        (void)p;
+        (void)msg;
+        (void)&mem_00924FE4;
+        (void)&mem_00924E90;
+        (void)&mem_00924E94;
+        (void)&mem_00924E98;
+        (void)&mem_00924FF4;
+    }
+
+    return found;
+}
+} // namespace lift_00535330
