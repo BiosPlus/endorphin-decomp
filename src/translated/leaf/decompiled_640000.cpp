@@ -5313,3 +5313,58 @@ void fn_00642530(void* self) {
     ext_0065C660(self);
 }
 } // namespace lift_00642530
+
+// [0x00644B40] sub_00644B40 (165 bytes)
+namespace lift_00644B40 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern void ext_00475960();
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void ext_0067A670();
+extern int mem_00B53BE8;
+extern int mem_00B53BE4;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// Temporary MSVCP80 std::string built from a C string; ctor/dtor are read through IAT slots at call time.
+struct TempStdString {
+    unsigned char str[0x1C];
+    void* ctorSlot;
+    void* dtorSlot;
+
+    TempStdString(const char* s, void* ctor, void* dtor) : ctorSlot(ctor), dtorSlot(dtor) {
+        using CtorFn = void(__thiscall*)(void*, const char*);
+        (*reinterpret_cast<CtorFn*>(ctorSlot))(str, s);
+    }
+
+    ~TempStdString() {
+        using DtorFn = void(__thiscall*)(void*);
+        (*reinterpret_cast<DtorFn*>(dtorSlot))(str);
+    }
+};
+
+// @name Unknown::InsertCStringIntoSortedVectorWithStaticTag_00644B40
+// @class Unknown
+// @summary Lazily initializes the static object at 0x00B53BE4, builds a temporary std::string from the C string, inserts it into the sorted vector in self with throw-on-duplicate, then destroys the temporary.
+// @field Unknown +0x00 void* field_0x00
+void fn_00644B40(void* self, const char* name) {
+    // One-time initialization guarded by bit 0 of the DWORD at 0x00B53BE8.
+    DWORD* guard = reinterpret_cast<DWORD*>(&mem_00B53BE8);
+    if ((*guard & 0x01) == 0) {
+        *guard |= 0x01;
+        // Thiscall with ECX = &0x00B53BE4 and no stack argument; the first DWORD it writes is overwritten below.
+        using InitFn = void(__thiscall*)(void*);
+        reinterpret_cast<InitFn>(&ext_0067A670)(&mem_00B53BE4);
+        *reinterpret_cast<DWORD*>(&mem_00B53BE4) = 0x0097D15C;
+    }
+
+    // Slot holding the address of the static object; passed by pointer to the insert call.
+    DWORD staticAddrSlot = static_cast<DWORD>(reinterpret_cast<uintptr_t>(&mem_00B53BE4));
+
+    TempStdString tmp(name, &mem_00924FE4, &mem_00924FF4);
+
+    // Insert into the sorted vector owned by self (throw on duplicate).
+    void* vec = *reinterpret_cast<void**>(self);
+    using InsertFn = bool(__thiscall*)(void*, const void*, const void*, bool);
+    reinterpret_cast<InsertFn>(&ext_00475960)(vec, tmp.str, &staticAddrSlot, true);
+}
+} // namespace lift_00644B40
