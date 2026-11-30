@@ -4073,3 +4073,31 @@ void fn_00532A10(void* self, void* obj, uint32_t /*unused*/) {
     *reinterpret_cast<uint8_t*>(base + 0x04) = flag;
 }
 } // namespace lift_00532A10
+
+// [0x00532AD0]
+namespace lift_00532AD0 {
+// @name sub_00532AD0_ctor
+// @summary Constructor that initializes vtable, flag at +0x4, vec4 at +0x8, std::string at +0x18, and populates fields from entries.
+// @field Object +0x00 uint32_t vtable
+// @field Object +0x04 uint8_t field_0x04
+// @field Object +0x08 uint8_t field_0x08
+// @field Object +0x18 uint8_t field_0x18
+
+
+void __thiscall ext_0066A310(void* self);
+void __thiscall ext_00532A10(void* self, uint32_t arg1, uint32_t arg2);
+extern void (__thiscall* mem_00924FE8)(void* self);
+
+void* __thiscall fn_00532AD0(void* self, uint32_t arg1, uint32_t arg2) {
+    uint8_t* obj = static_cast<uint8_t*>(self);
+
+    lift_field<uint8_t>(obj, 0x4) = 1;
+    lift_field<uint32_t>(obj, 0x0) = 0x009543B4u;
+    ext_0066A310(obj + 0x8);
+
+    mem_00924FE8(obj + 0x18);
+    ext_00532A10(obj, arg1, arg2);
+
+    return obj;
+}
+} // namespace lift_00532AD0
