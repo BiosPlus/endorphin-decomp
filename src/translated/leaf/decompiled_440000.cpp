@@ -7195,3 +7195,25 @@ void __thiscall fn_004447A0(void* self) {
     ext_0045C3E0(treeCtrl, hRoot, reinterpret_cast<void*>(static_cast<uintptr_t>(node)));
 }
 } // namespace lift_004447A0
+
+// [0x00446710] sub_00446710 (44 bytes)
+namespace lift_00446710 {
+extern void __fastcall ext_004447A0(void* self);
+extern void __fastcall ext_00444490(void* self);
+extern void __fastcall ext_00445D80(void* self);
+extern void __fastcall ext_00445EA0(void* self);
+extern void __fastcall ext_004444B0(void* self);
+extern void __fastcall ext_004447E0(void* self);
+
+// @name TreeSync::refreshTreeEntries
+// @class TreeSync
+// @summary Prunes unmatched tree children, notifies casted and unmatched entries, runs child refresh, and triggers the window refresh sequence.
+void __fastcall fn_00446710(void* self) {
+    ext_004447A0(self);
+    ext_00444490(self);
+    ext_00445D80(self);
+    ext_00445EA0(self);
+    ext_004444B0(self);
+    ext_004447E0(self);
+}
+} // namespace lift_00446710
