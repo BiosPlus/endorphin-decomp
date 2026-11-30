@@ -14,7 +14,8 @@ struct Transform_Fields {
     // +0x20  float                    normalX  (evidence: 0x007FAF80)
     // +0x24  float                    normalY  (evidence: 0x007FAF80)
     // +0x28  float                    normalZ  (evidence: 0x007FAF80)
-    // +0x30  float                    posX  (evidence: 0x007FAF80)
+    // +0x30  float                    posX  (evidence: 0x007FAF80) // CONFLICT: multiple definitions at +0x30
+    // +0x30  float[3]                 translation  (evidence: 0x006457F0) // CONFLICT: multiple definitions at +0x30
     // +0x34  float                    posY  (evidence: 0x007FAF80)
     // +0x38  float                    posZ  (evidence: 0x007FAF80)
     // +0xE4  void*                    field_0xE4  (evidence: 0x00593630)

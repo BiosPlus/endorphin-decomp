@@ -7797,3 +7797,35 @@ void __thiscall fn_0064C970(void* self, float /*unused*/, float angle) {
     ext_0064BDE0(self, local_vec, angle);
 }
 } // namespace lift_0064C970
+
+// [0x006457F0]
+namespace lift_006457F0 {
+// @name Vec3Container::setFromTransform
+// @class Vec3Container
+// @summary Extracts translation from src+0x30 via ext_00645730, extracts 3x3 rotation via ext_0067DAD0, converts to Euler angles, and stores them via ext_00645670.
+// @field Transform +0x30 float[3] translation
+
+
+void __thiscall ext_00645730(void* self, const float* v);
+void __thiscall ext_0067DAD0(const void* self, float* out);
+bool __thiscall ext_00694D80(void* self, float* outAngles);
+void __thiscall ext_00645670(void* self, const float* v);
+
+void __thiscall fn_006457F0(void* self, const void* src) {
+    float v[3];
+    v[0] = lift_field<float>(src, 0x30);
+    v[1] = lift_field<float>(src, 0x34);
+    v[2] = lift_field<float>(src, 0x38);
+    ext_00645730(self, v);
+
+    float angles[3] = {0.0f, 0.0f, 0.0f};
+    float m[9] = {
+        1.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 1.0f
+    };
+    ext_0067DAD0(src, m);
+    ext_00694D80(m, angles);
+    ext_00645670(self, angles);
+}
+} // namespace lift_006457F0
