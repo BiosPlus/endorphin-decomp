@@ -3053,3 +3053,85 @@ unsigned fn_0085BA70(unsigned char* stream, unsigned value)
     return ext_0085B330(buf, n, 1, stream);
 }
 } // namespace lift_0085BA70
+
+// [0x00859E90] sub_00859E90 (208 bytes)
+namespace lift_00859E90 {
+// Known callee 0x00859730: LocalFreeWrapper (Calls KERNEL32!LocalFree on the first stack argument and returns its result.)
+extern uint32_t ext_00859730(void* hMem);
+// Known callee 0x0086CCE0: sub_0086CCE0 (32B). Its low byte of eax is the node's type tag.
+extern uint32_t ext_0086CCE0(void* node);
+// Self-recursive call target: sub_00859E90.
+extern void ext_00859E90(void* node);
+
+// Loads a 32-bit pointer-sized field at base+off as a host pointer.
+static inline void* load_ptr(const void* base, ptrdiff_t off) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(base, off)));
+}
+
+// @name Unknown::destroyTaggedNode
+// @class Unknown
+// @summary Frees a type-tagged node. Tag 1 frees the +0x04 child (unless flag bit 1 is set) and the node; tag 2 frees each 16-byte element's +0x04 pointer (unless its flag bit 0 is set) and the element array at +0x08, then the node; tag 3 recursively destroys the +0x04 child, relinks the +0x08/+0x0c pointers, and frees the node; any other tag just frees the node.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0c uint32_t field_0x0c
+// @field Unknown::Elem +0x04 uint32_t field_0x04
+// @field Unknown::Elem +0x0c uint8_t field_0x0c
+void fn_00859E90(void* self) {
+    uint32_t tag = ext_0086CCE0(self) & 0xFFu;
+
+    switch (tag) {
+    case 1: {
+        uint32_t flags = lift_field<uint32_t>(self, 0x0c);
+        if (flags & 0x2u) {
+            return;
+        }
+        if (flags & 0x1u) {
+            ext_00859730(self);
+            return;
+        }
+        ext_00859730(load_ptr(self, 0x04));
+        ext_00859730(self);
+        return;
+    }
+
+    case 2: {
+        uint32_t count = lift_field<uint32_t>(self, 0x04);
+        uint8_t* elems = static_cast<uint8_t*>(load_ptr(self, 0x08));
+        for (uint32_t i = 0; i < count; ++i) {
+            uint8_t* elem = elems + static_cast<size_t>(i) * 0x10u;
+            if ((lift_field<uint8_t>(elem, 0x0c) & 0x1u) == 0) {
+                ext_00859730(load_ptr(elem, 0x04));
+            }
+        }
+        void* arr = load_ptr(self, 0x08);
+        if (arr != nullptr) {
+            ext_00859730(arr);
+        }
+        ext_00859730(self);
+        return;
+    }
+
+    case 3: {
+        ext_00859E90(load_ptr(self, 0x04));
+
+        void* next = load_ptr(self, 0x08);
+        if (next != nullptr) {
+            lift_field<uint32_t>(next, 0x0c) = lift_field<uint32_t>(self, 0x0c);
+        }
+
+        void* link = load_ptr(self, 0x0c);
+        if (link == nullptr) {
+            ext_00859730(self);
+            return;
+        }
+        lift_field<uint32_t>(link, 0x08) = lift_field<uint32_t>(self, 0x08);
+        ext_00859730(self);
+        return;
+    }
+
+    default:
+        ext_00859730(self);
+        return;
+    }
+}
+} // namespace lift_00859E90
