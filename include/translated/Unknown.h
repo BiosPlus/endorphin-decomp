@@ -945,6 +945,7 @@ struct Unknown_Fields {
     // +0xC   uint32_t                 mode  (evidence: 0x00666210) // CONFLICT: multiple definitions at +0xC
     // +0xC   std::string              name  (evidence: 0x005A2BD0) // CONFLICT: multiple definitions at +0xC
     // +0xC   CString                  name1  (evidence: 0x006B2AF0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint32_t                 names_begin  (evidence: 0x00495B20) // CONFLICT: multiple definitions at +0xC
     // +0xC   std::string field_0x0c (subobject destroyed per node)  (evidence: 0x0052AC70) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t* childVecBegin (on node)  (evidence: 0x004F1EF0) // CONFLICT: multiple definitions at +0xC
     // +0xC   void**                   nodesBegin  (evidence: 0x00674320) // CONFLICT: multiple definitions at +0xC
@@ -1091,6 +1092,7 @@ struct Unknown_Fields {
     // +0x10  void*                    list_head_container  (evidence: 0x00666210) // CONFLICT: multiple definitions at +0x10
     // +0x10  float                    m10  (evidence: 0x00480010) // CONFLICT: multiple definitions at +0x10
     // +0x10  float                    m11  (evidence: 0x00552A90) // CONFLICT: multiple definitions at +0x10
+    // +0x10  uint32_t                 names_end  (evidence: 0x00495B20) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t* childVecEnd (on node)  (evidence: 0x004F1EF0) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t                 nodePoolCount  (evidence: 0x007F0B00) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t                 nodePtr  (evidence: 0x006AEB40) // CONFLICT: multiple definitions at +0x10

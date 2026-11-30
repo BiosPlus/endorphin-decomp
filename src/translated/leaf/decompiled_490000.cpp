@@ -8327,3 +8327,82 @@ void fn_0049B090(void* self, const void* path) {
     dtor(saved);
 }
 } // namespace lift_0049B090
+
+// [0x00495B20] sub_00495B20 (393 bytes)
+namespace lift_00495B20 {
+extern uint32_t ext_00406510(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
+extern void* ext_006690D0();
+extern void* ext_00669180(void* self, void* out, const void* key);
+extern uint32_t ext_006640A0(void* self, const void* a2, const void* a3, uint32_t appendFlag);
+extern uint32_t ext_00494310(const void* a1, const void* a2);
+
+extern void (*mem_00925134)(void);
+extern void (__thiscall *mem_00924FE4)(void* self, const char* cstr);
+extern void (__thiscall *mem_00924FF4)(void* self);
+extern void (*mem_00924FCC)(void* sret, const char* lhs, const void* rhs);
+extern void (__thiscall *mem_00925120)(void* self, void* sret, uint32_t off, uint32_t count);
+extern void* (__thiscall *mem_00924FDC)(void* self, const void* rhs);
+extern const char* mem_00A34644;
+extern const char mem_0093F150[];
+extern const uint8_t mem_00B59208[];
+
+// @name Unknown::buildFileListStripExtensions_00495B20
+// @class Unknown
+// @summary Resets the file-name vector at +0x08, appends the matches of the search pattern (prefix + suffix) from the static object, then strips the dotted extension from every entry in place.
+// @field Unknown +0x0C uint32_t names_begin
+// @field Unknown +0x10 uint32_t names_end
+void fn_00495B20(void* self) {
+    auto P = [](uintptr_t a) -> void* { return reinterpret_cast<void*>(a); };
+    auto rd32 = [](const uint8_t* base, uintptr_t off) -> uint32_t {
+        return *reinterpret_cast<const uint32_t*>(base + off);
+    };
+    uint8_t* esi = static_cast<uint8_t*>(self) + 0x08;
+    uint8_t* const esi_ = esi;
+
+    uint32_t last = rd32(esi_, 0x08);
+    if (rd32(esi_, 0x04) > last) mem_00925134();
+    uint32_t first = rd32(esi_, 0x04);
+    if (first > rd32(esi_, 0x08)) mem_00925134();
+
+    uint32_t sret_pair[2] = {0, 0};
+    ext_00406510(esi_,
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sret_pair)),
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(esi_)),
+                 first,
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(esi_)),
+                 last);
+
+    void* st = ext_006690D0();
+
+    uint8_t tmp_a[28];
+    mem_00924FE4(tmp_a, mem_00A34644);
+    uint8_t out_x[28];
+    ext_00669180(st, out_x, tmp_a);
+    mem_00924FF4(tmp_a);
+
+    uint8_t tmp_b[28];
+    mem_00924FCC(tmp_b, mem_0093F150, mem_00B59208);
+    ext_006640A0(esi_, out_x, tmp_b, 1);
+    mem_00924FF4(tmp_b);
+
+    uint32_t it = rd32(esi_, 0x04);
+    for (;;) {
+        if (rd32(esi_, 0x04) > rd32(esi_, 0x08)) mem_00925134();
+        uint32_t end = rd32(esi_, 0x08);
+        if (it == end) break;
+        if (it >= rd32(esi_, 0x08)) mem_00925134();
+
+        uint32_t idx = ext_00494310(P(it), mem_00B59208);
+        if (it >= rd32(esi_, 0x08)) mem_00925134();
+
+        uint8_t tmp_s[28];
+        mem_00925120(P(it), tmp_s, 0, idx);
+        mem_00924FDC(P(it), tmp_s);
+        mem_00924FF4(tmp_s);
+
+        if (it >= rd32(esi_, 0x08)) mem_00925134();
+        it += 0x1c;
+    }
+    mem_00924FF4(out_x);
+}
+} // namespace lift_00495B20
