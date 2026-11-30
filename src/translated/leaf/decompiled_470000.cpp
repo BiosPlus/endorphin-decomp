@@ -6126,3 +6126,64 @@ void fn_00473790(void* self, const uint32_t* src) {
     }
 }
 } // namespace lift_00473790
+
+// [0x00472BA0]
+namespace lift_00472BA0 {
+// @name sub_00472BA0
+// @summary Updates cached frame/range bounds from field_0xf8 under critical section locks.
+// @field Unknown +0x10 int32_t field_0x10
+// @field Unknown +0x14 int32_t field_0x14
+// @field Unknown +0x18 int32_t field_0x18
+// @field Unknown +0x1c int32_t field_0x1c
+// @field Unknown +0x20 void* field_0x20
+// @field Unknown +0xf8 void* field_0xf8
+
+
+void __thiscall ext_0065C640(void* self);
+int32_t __thiscall ext_0065D570(void* self);
+void __thiscall ext_0065C650(void* self);
+
+extern uint8_t mem_00AEE8AC[];
+extern void (*mem_00925134)();
+
+void __thiscall sub_00472BA0(void* self) {
+    void* lock = &lift_field<uint8_t>(self, 0x20);
+    ext_0065C640(lock);
+    ext_0065C640(mem_00AEE8AC);
+
+    void* obj = lift_field<void*>(self, 0xf8);
+    void* iter = &lift_field<uint8_t>(obj, 0xcc);
+
+    void* container = lift_field<void*>(iter, 0x8);
+    if (!container) {
+        mem_00925134();
+    }
+    container = lift_field<void*>(iter, 0x8);
+    void* node = lift_field<void*>(iter, 0xc);
+    if (node == lift_field<void*>(container, 0x4)) {
+        mem_00925134();
+    }
+
+    void* cur_node = lift_field<void*>(iter, 0xc);
+    int32_t val10 = lift_field<int32_t>(cur_node, 0x8) - 1;
+    if (val10 < 0) {
+        val10 = 0;
+    }
+    lift_field<int32_t>(self, 0x10) = val10;
+
+    int32_t val14 = ext_0065D570(lift_field<void*>(self, 0xf8)) - 1;
+    if (val14 < 0) {
+        val14 = 0;
+    }
+    lift_field<int32_t>(self, 0x14) = val14;
+
+    void* obj2 = lift_field<void*>(self, 0xf8);
+    int32_t val1c = lift_field<int32_t>(obj2, 0x134) - 1;
+    int32_t val18 = lift_field<int32_t>(obj2, 0x130) - 1;
+    lift_field<int32_t>(self, 0x1c) = val1c;
+    lift_field<int32_t>(self, 0x18) = val18;
+
+    ext_0065C650(mem_00AEE8AC);
+    ext_0065C650(lock);
+}
+} // namespace lift_00472BA0
