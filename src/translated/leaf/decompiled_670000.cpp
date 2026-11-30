@@ -5412,3 +5412,44 @@ void* fn_0067FA00(void* self) {
     return self;
 }
 } // namespace lift_0067FA00
+
+// [0x006751B0] sub_006751B0 (129 bytes)
+namespace lift_006751B0 {
+// Known callee 0x0067FA00: Unknown::initFromGlobal_0067FA00 (Constructs the object: builds an std::string at +0x00, zeroes state words, and initializes the embedded sub-object at +0x54 from the global mem_00B599BC via assignFromOther.)
+extern void* ext_0067FA00(void* self);
+
+// MSVCP80 std::string constructors, reached through their IAT slots.
+extern void* mem_00924FE8;   // basic_string() (IAT slot)
+extern void* mem_00924FE4;   // basic_string(const char*) (IAT slot)
+extern const char mem_0098C11C[];  // string literal passed to the second string ctor
+extern uint32_t mem_00B599BC;      // global word copied into +0x98 and +0xA0
+
+// @name Unknown::initStringsAndGlobal_006751B0
+// @class Unknown
+// @summary Default-constructs an std::string at +0x00, constructs a second std::string at +0x1C from a literal, calls ext_0067FA00 on the sub-object at +0x38, then zeroes/copies state words at +0x94..+0xA4; returns self.
+// @field Unknown +0x00 std::string field_0x00
+// @field Unknown +0x1C std::string field_0x1C
+// @field Unknown +0x38 uint8_t field_0x38
+// @field Unknown +0x94 uint32_t field_0x94
+// @field Unknown +0x98 uint32_t field_0x98
+// @field Unknown +0x9c uint32_t field_0x9C
+// @field Unknown +0xa0 uint32_t field_0xA0
+// @field Unknown +0xa4 uint8_t field_0xA4
+void* fn_006751B0(void* self) {
+    using StringDefaultCtor = void(__thiscall*)(void* thisPtr);
+    using StringCStrCtor = void(__thiscall*)(void* thisPtr, const char* s);
+
+    reinterpret_cast<StringDefaultCtor>(mem_00924FE8)(static_cast<unsigned char*>(self) + 0x00);
+    reinterpret_cast<StringCStrCtor>(mem_00924FE4)(static_cast<unsigned char*>(self) + 0x1C, mem_0098C11C);
+
+    ext_0067FA00(static_cast<unsigned char*>(self) + 0x38);
+
+    lift_field<uint32_t>(self, 0x94) = 0;
+    lift_field<uint32_t>(self, 0x98) = mem_00B599BC;
+    lift_field<uint32_t>(self, 0x9C) = 0;
+    lift_field<uint32_t>(self, 0xA0) = mem_00B599BC;
+    lift_field<uint8_t>(self, 0xA4) = 0;
+
+    return self;
+}
+} // namespace lift_006751B0
