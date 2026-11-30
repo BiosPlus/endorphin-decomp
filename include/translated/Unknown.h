@@ -186,6 +186,7 @@ struct Unknown_Fields {
     // +0x0   Vector*                  vector  (evidence: 0x004CD940, 0x00526D40) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    vector  (evidence: 0x0048C530, 0x005C1860) // CONFLICT: multiple definitions at +0x0
     // +0x0   void* field_0x00 (pointer to sorted string vector)  (evidence: 0x005DE360, 0x005DE990) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    vectorOwner  (evidence: 0x0068EAB0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 vectorPtr  (evidence: 0x00514F70) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    vectorPtr  (evidence: 0x004B5F40, 0x004CD7E0, 0x004CD890, 0x004DB2F0, 0x004E4D90, 0x0050DFF0, 0x005C2610, 0x005CD3D0, 0x005CDD70, 0x005DE150, 0x0063B6F0, 0x0063C2A0) // CONFLICT: multiple definitions at +0x0
     // +0x0   DWORD                    vector_ptr  (evidence: 0x0063B900) // CONFLICT: multiple definitions at +0x0

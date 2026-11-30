@@ -4633,3 +4633,42 @@ void fn_0068F650(void* self, const char* name) {
     reinterpret_cast<void (*)(void*)>(mem_00924FF4)(tmp);
 }
 } // namespace lift_0068F650
+
+// [0x0068EAB0] sub_0068EAB0 (165 bytes)
+namespace lift_0068EAB0 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self, then stores the stack argument into the first DWORD of self; returns that value.)
+extern DWORD ext_0067A670(void* self, DWORD value);
+extern uint32_t mem_00B5AE28; // guard word for the function-local static (bit 0 = initialized)
+extern uint32_t mem_00B5AE24; // function-local static object
+extern uint32_t mem_00924FE4; // MSVCP80 basic_string(const char*) IAT slot
+extern uint32_t mem_00924FF4; // MSVCP80 ~basic_string() IAT slot
+
+using StrCtorFn = void (*)(void* self, const char* s);
+using StrDtorFn = void (*)(void* self);
+
+// @name Unknown::InsertCStringIntoSortedVectorWithStaticInit_0068EAB0
+// @class Unknown
+// @summary Lazily initializes a function-local static, builds a temporary std::string from the C string a1, inserts it into the sorted vector owned by self (throws on duplicate), then destroys the temporary.
+// @field Unknown +0x00 void* vectorOwner
+void fn_0068EAB0(void* self, const char* a1) {
+    if ((mem_00B5AE28 & 1u) == 0) {
+        mem_00B5AE28 |= 1u;
+        ext_0067A670(&mem_00B5AE24, static_cast<DWORD>(reinterpret_cast<uintptr_t>(self)));
+        mem_00B5AE24 = 0x0098E79Cu;
+    }
+
+    // Temporary std::string (MSVC layout, 0x1C bytes).
+    uint8_t tmp[0x1C] = {};
+    auto ctor = reinterpret_cast<StrCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    ctor(tmp, a1);
+
+    const void* slot = reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00B5AE24u));
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec, tmp, &slot, true);
+
+    auto dtor = reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+    dtor(tmp);
+}
+} // namespace lift_0068EAB0
