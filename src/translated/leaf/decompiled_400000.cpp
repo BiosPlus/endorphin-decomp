@@ -7328,3 +7328,81 @@ void __thiscall fn_00403980(void* self) {
     ext_006A6DD2(exc_buf, reinterpret_cast<const void*>(0x009CE04C));
 }
 } // namespace lift_00403980
+
+// [0x0040BC70]
+namespace lift_0040BC70 {
+extern void ext_0040AC20();
+void* __thiscall fn_0040AC20(void* self, void* out_str);
+
+extern void* ext_basic_string_assign(void* self, const void* src);                 // mem_00924FDC
+extern void* ext_basic_string_concat(void* out, const void* lhs, const void* rhs); // mem_00924FD0
+extern void ext_basic_string_dtor(void* self);                                     // mem_00924FF4
+
+extern int mem_00924FDC;
+extern int mem_00924FD0;
+extern int mem_00924FF4;
+
+extern const char mem_00AC88A0[];
+extern const char mem_00AC8884[];
+
+// @name BuildDerivedStringPaths_0040BC70
+// @class unknown
+// @summary Copies +0x340 to +0x2b4/+0x2d0, appends a suffix to +0x308, and builds two concatenated strings at +0x2ec and +0x324.
+// @field unknown +0x298 uint8_t[28] field_0x298
+// @field unknown +0x2b4 uint8_t[28] field_0x2b4
+// @field unknown +0x2d0 uint8_t[28] field_0x2d0
+// @field unknown +0x2ec uint8_t[28] field_0x2ec
+// @field unknown +0x308 uint8_t[28] field_0x308
+// @field unknown +0x324 uint8_t[28] field_0x324
+// @field unknown +0x340 uint8_t[28] field_0x340
+void __thiscall fn_0040BC70(void* self) {
+    (void)&mem_00924FDC;
+    (void)&mem_00924FD0;
+    (void)&mem_00924FF4;
+    (void)&ext_0040AC20;
+
+    uint8_t* base = static_cast<uint8_t*>(self);
+    void* src_340 = base + 0x340;
+    void* str_2b4 = base + 0x2b4;
+    void* str_2d0 = base + 0x2d0;
+
+    ext_basic_string_assign(str_2b4, src_340);
+    ext_basic_string_assign(str_2d0, src_340);
+
+    alignas(8) uint8_t tmp1[0x1C];
+    alignas(8) uint8_t t1[0x1C];
+    alignas(8) uint8_t t2[0x1C];
+    alignas(8) uint8_t t3[0x1C];
+
+    void* tmp1_ptr = fn_0040AC20(self, tmp1);
+    void* t1_ptr = ext_basic_string_concat(t1, base + 0x298, mem_00AC88A0);
+    void* t2_ptr = ext_basic_string_concat(t2, t1_ptr, str_2d0);
+    void* t3_ptr = ext_basic_string_concat(t3, t2_ptr, tmp1_ptr);
+    ext_basic_string_assign(base + 0x2ec, t3_ptr);
+    ext_basic_string_dtor(t3);
+    ext_basic_string_dtor(t2);
+    ext_basic_string_dtor(t1);
+    ext_basic_string_dtor(tmp1);
+
+    alignas(8) uint8_t t4[0x1C];
+    void* t4_ptr = ext_basic_string_concat(t4, src_340, mem_00AC8884);
+    void* str_308 = base + 0x308;
+    ext_basic_string_assign(str_308, t4_ptr);
+    ext_basic_string_dtor(t4);
+
+    alignas(8) uint8_t tmp2[0x1C];
+    alignas(8) uint8_t t5[0x1C];
+    alignas(8) uint8_t t6[0x1C];
+    alignas(8) uint8_t t7[0x1C];
+
+    void* tmp2_ptr = fn_0040AC20(self, tmp2);
+    void* t5_ptr = ext_basic_string_concat(t5, base + 0x298, mem_00AC88A0);
+    void* t6_ptr = ext_basic_string_concat(t6, t5_ptr, str_308);
+    void* t7_ptr = ext_basic_string_concat(t7, t6_ptr, tmp2_ptr);
+    ext_basic_string_assign(base + 0x324, t7_ptr);
+    ext_basic_string_dtor(t7);
+    ext_basic_string_dtor(t6);
+    ext_basic_string_dtor(t5);
+    ext_basic_string_dtor(tmp2);
+}
+} // namespace lift_0040BC70
