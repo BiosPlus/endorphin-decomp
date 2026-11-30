@@ -3164,6 +3164,7 @@ struct Unknown_Fields {
     // +0x478 std::string              field_0x478  (evidence: 0x00564F10)
     // +0x47C uint32_t                 field_0x47C  (evidence: 0x004030F0)
     // +0x480 uint32_t                 field_0x480  (evidence: 0x004030F0)
+    // +0x48C void*                    field_0x48C  (evidence: 0x00574C20)
     // +0x490 DWORD                    field_0x490  (evidence: 0x00702780)
     // +0x494 void*                    field_0x494  (evidence: 0x00564F10, 0x00565120) // CONFLICT: multiple definitions at +0x494
     // +0x494 void*                    scene  (evidence: 0x00564E60, 0x00564FE0, 0x00565060) // CONFLICT: multiple definitions at +0x494

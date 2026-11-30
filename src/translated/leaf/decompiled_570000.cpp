@@ -4996,3 +4996,61 @@ bool __thiscall fn_00570790(void* self, void* stream) {
     return true;
 }
 } // namespace lift_00570790
+
+// [0x00574C20] sub_00574C20 (206 bytes)
+namespace lift_00574C20 {
+// MSVC x86 calling-convention shapes for the indirect calls below.
+typedef void* (__thiscall* VFn)(void* self, void* out);
+typedef void* (__thiscall* SubstrFn)(void* self, void* hidden, uint32_t pos, uint32_t count);
+typedef void (__thiscall* DtorFn)(void* self);
+typedef const char* (__thiscall* CStrFn)(void* self);
+typedef double (__cdecl* AtofFn)(const char* s);
+
+extern int mem_00924EC4;  // holds &std::string::npos
+extern int mem_00925120;  // MSVCP80 basic_string::substr IAT slot
+extern int mem_00924FF4;  // MSVCP80 basic_string::~basic_string IAT slot
+extern int mem_00924FF0;  // MSVCP80 basic_string::c_str IAT slot
+extern int mem_009251F0;  // MSVCR80 atof IAT slot
+extern int mem_00993830;  // double -1.0
+
+// @name Unknown::readFloatFromVirtualLookup
+// @class Unknown
+// @summary Calls vtable slot 0 of the object at this+0x48C; if it returns a float pointer, returns that float, otherwise parses the returned string (substr from index 1, negated when the second lookup hits).
+// @field Unknown +0x48C void* field_0x48C
+float fn_00574C20(void* self) {
+    // Locals: str = std::string at esp+0x34, tmp = substr result at esp+0x10.
+    alignas(8) unsigned char str[0x18];
+    alignas(8) unsigned char tmp[0x18];
+
+    void* const obj = static_cast<unsigned char*>(self) + 0x48C;
+    void** const vt = *static_cast<void***>(obj);
+
+    void* r = reinterpret_cast<VFn>(vt[0])(obj, str);
+    if (r != nullptr) {
+        float f = *static_cast<float*>(r);
+        auto dtor = *reinterpret_cast<DtorFn*>(&mem_00924FF4);
+        dtor(str);
+        return f;
+    }
+
+    const uint32_t npos = **reinterpret_cast<uint32_t**>(&mem_00924EC4);
+    auto substr = *reinterpret_cast<SubstrFn*>(&mem_00925120);
+    substr(str, tmp, 1u, npos);
+
+    auto dtor = *reinterpret_cast<DtorFn*>(&mem_00924FF4);
+    void* r2 = reinterpret_cast<VFn>(vt[0])(obj, tmp);
+    dtor(tmp);
+
+    float f;
+    if (r2 != nullptr) {
+        f = static_cast<float>(*(static_cast<float*>(r2)) * *reinterpret_cast<double*>(&mem_00993830));
+    } else {
+        auto c_str = *reinterpret_cast<CStrFn*>(&mem_00924FF0);
+        auto atof_fn = *reinterpret_cast<AtofFn*>(&mem_009251F0);
+        f = static_cast<float>(atof_fn(c_str(str)));
+    }
+
+    dtor(str);
+    return f;
+}
+} // namespace lift_00574C20
