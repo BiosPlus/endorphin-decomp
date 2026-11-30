@@ -6010,3 +6010,34 @@ uint32_t fn_006B1800(void* self, uint32_t /*arg0*/, uint32_t /*arg1*/, uint32_t 
     return ext_006B16F0(self, 0, 0);
 }
 } // namespace lift_006B1800
+
+// [0x006BA6C0]
+namespace lift_006BA6C0 {
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+extern void* __thiscall ext_006BA9B0(void* self, void* out);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern int32_t __thiscall ext_006BA660(void* self, int32_t other);
+extern void __thiscall ext_006B9D70(void* self);
+
+// @name String::compareIgnoreCase
+// @class String
+// @summary Case-insensitively compares this string with a C-string by upper-casing both copies and comparing them.
+int32_t __thiscall fn_006BA6C0(void* self, const char* other) {
+    alignas(4) uint8_t tmp1[0x4c];
+    alignas(4) uint8_t upperOther[0x4c];
+    alignas(4) uint8_t upperSelf[0x4c];
+
+    void* tmp1Ptr = ext_006B9D80(tmp1, other);
+    void* upperOtherPtr = ext_006BA9B0(tmp1Ptr, upperOther);
+    void* upperSelfPtr = ext_006BA9B0(self, upperSelf);
+
+    int32_t otherBuf = ext_006E7460(upperOtherPtr);
+    int32_t result = ext_006BA660(upperSelfPtr, otherBuf);
+
+    ext_006B9D70(upperSelf);
+    ext_006B9D70(upperOther);
+    ext_006B9D70(tmp1);
+
+    return result;
+}
+} // namespace lift_006BA6C0
