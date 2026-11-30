@@ -78,3 +78,27 @@ extern uint32_t __thiscall fn_00660C90(
     return res;
 }
 } // namespace lift_00660C90
+
+// [0x00660D50]
+namespace lift_00660D50 {
+extern void* __thiscall ext_00660B40(
+    void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
+extern void* __thiscall ext_00660770(void* self, void* out);
+extern void __thiscall ext_00660C10(void* self);
+
+// @name SymbolResolver::vfunc_5
+// @class SymbolResolver
+// @summary Constructs a temporary record from the resolver's fields and arguments, resolves and queries a component into out, and destroys the temporary.
+// @field SymbolResolver +0x04 uint32_t field_0x04
+// @field SymbolResolver +0x08 uint32_t field_0x08
+extern void* __thiscall fn_00660D50(
+    void* self, void* out, uint32_t a1, uint32_t a2, uint32_t a3) {
+    uint32_t buf[23];
+    uint32_t f04 = lift_field<uint32_t>(self, 0x04);
+    uint32_t f08 = lift_field<uint32_t>(self, 0x08);
+    ext_00660B40(buf, a1, f08, f04, a2, a3, 0);
+    ext_00660770(buf, out);
+    ext_00660C10(buf);
+    return out;
+}
+} // namespace lift_00660D50
