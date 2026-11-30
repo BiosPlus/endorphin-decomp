@@ -4911,3 +4911,54 @@ extern void* sub_00514B20(void* self)
     return self;
 }
 } // namespace lift_00514B20
+
+// [0x00511330] sub_00511330 (219 bytes)
+namespace lift_00511330 {
+extern double ext_005112F0(double value);
+// Known callee 0x00664840: formatFloatTrimmedString (Formats a float with the format at mem_0097CD20 into a 50-byte buffer, strips trailing '0' chars after the decimal point (keeping at least one digit), and placement-constructs a std::string at the caller's sret slot, returning it.)
+extern std::string* ext_00664840(std::string* out, float value);
+// Separator literal appended between the two formatted values (IAT/rdata at 0x009357B8).
+extern int mem_009357B8;
+// MSVCP80 operator+= / dtor IAT slots (replaced by std::string::append / std::destroy_at).
+extern int mem_00924ED0;
+extern int mem_00924FD8;
+extern int mem_00924FF4;
+// .rdata: 0.0 double constant (negative-scale fadd) and string constant.
+extern int mem_0093BD38;
+extern int mem_00925134;
+
+// @name formatScaledFloatPair
+// @class Unknown
+// @summary Scales two float fields by an int field via ext_005112F0, formats both results with formatFloatTrimmedString, and joins them with a literal separator into the output string.
+// @field Unknown +0x24 int32_t field_0x24
+// @field Unknown +0x30 float field_0x30
+// @field Unknown +0x34 float field_0x34
+std::string* fn_00511330(void* self, std::string* out) {
+    double scale = static_cast<double>(lift_field<int32_t>(self, 0x24));
+    if (scale < 0.0) {
+        scale += *reinterpret_cast<const double*>(&mem_0093BD38);
+    }
+    (void)&mem_00925134;
+    (void)&mem_00924ED0;
+    (void)&mem_00924FD8;
+    (void)&mem_00924FF4;
+
+    const double r1 = ext_005112F0(static_cast<double>(lift_field<float>(self, 0x30)));
+    const float x = static_cast<float>(r1 * scale);
+
+    const double r2 = ext_005112F0(static_cast<double>(lift_field<float>(self, 0x34)));
+    const float y = static_cast<float>(r2 * scale);
+
+    // out is placement-constructed by the formatter (caller's sret slot).
+    ext_00664840(out, x);
+    out->append(reinterpret_cast<const char*>(&mem_009357B8));
+
+    alignas(std::string) unsigned char tmpbuf[sizeof(std::string)];
+    auto* tmp = reinterpret_cast<std::string*>(tmpbuf);
+    ext_00664840(tmp, y);
+    out->append(*tmp);
+    std::destroy_at(tmp);
+
+    return out;
+}
+} // namespace lift_00511330
