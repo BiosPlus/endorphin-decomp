@@ -3756,3 +3756,54 @@ void fn_0085DE20(void* self) {
     if (t2 > 30) mem_00AB9F34 = 30;
 }
 } // namespace lift_0085DE20
+
+// [0x0085E0E0]
+namespace lift_0085E0E0 {
+// @name appendParsedRecords_0085E0E0
+// @summary Resets a 100-entry table of 13-byte records, parses str into a 12-byte token, appends flagged records while the table is not full, then post-processes every record and returns 1 (0 on parse failure).
+
+
+void ext_0085D510(uint8_t* dst, uint8_t val, uint32_t count);
+uint32_t ext_0085E1F0(const char* str);
+uint32_t ext_0081743A(const char* str, void* out);
+uint32_t ext_0081D9A4(uint32_t a, void* b, uint32_t n);
+void ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count);
+int32_t ext_00843D46(uint32_t v);
+void ext_0085E210(void* rec);
+
+extern uint32_t mem_00AB9F38;
+extern uint8_t mem_00AB9F40[0x514];
+
+extern uint32_t fn_0085E0E0(const char* str) {
+    ext_0085D510(mem_00AB9F40, 0, 0x514);
+    mem_00AB9F38 = 0;
+
+    if (ext_0085E1F0(str) == 0) {
+        return 0;
+    }
+
+    uint32_t buf[4] = {};
+    if (ext_0081743A(str, buf) == 0) {
+        return 0;
+    }
+
+    while (mem_00AB9F38 < 100) {
+        uint32_t r = ext_0081D9A4(buf[0], &buf[1], 12);
+        if (r != 12) {
+            break;
+        }
+        uint32_t k = mem_00AB9F38;
+        ext_0085D530(mem_00AB9F40 + 13 * k + 1,
+                     reinterpret_cast<const uint8_t*>(&buf[1]), 12);
+        mem_00AB9F38 = k + 1;
+        mem_00AB9F40[13 * k] = 1;
+    }
+
+    ext_00843D46(buf[0]);
+
+    for (uint32_t i = 0; i < mem_00AB9F38; ++i) {
+        ext_0085E210(mem_00AB9F40 + 13 * i);
+    }
+    return 1;
+}
+} // namespace lift_0085E0E0
