@@ -5193,3 +5193,136 @@ int32_t sub_0085C2E0(const char* nptr, char** endptr, int32_t base) {
     return static_cast<int32_t>(result);
 }
 } // namespace lift_0085C2E0
+
+// [0x0085C490]
+namespace lift_0085C490 {
+// @name CountDeviceInterfacesById
+// @summary Counts present device interfaces for a GUID table index using SetupAPI
+
+extern uint32_t __stdcall ext_0085C430(uint32_t index);
+
+extern uintptr_t mem_009241D4; // KERNEL32.dll!LoadLibraryA
+extern uintptr_t mem_009241D8; // KERNEL32.dll!GetProcAddress
+extern uintptr_t mem_009241DC; // KERNEL32.dll!FreeLibrary
+extern uintptr_t mem_00924204; // KERNEL32.dll!GetLastError
+extern uintptr_t mem_00924210; // KERNEL32.dll!LocalFree
+extern uintptr_t mem_00924214; // KERNEL32.dll!LocalAlloc
+
+uint32_t __stdcall fn_0085C490(uint32_t index, uint32_t* outCount) {
+    using LoadLibraryAFn = void* (__stdcall*)(const char*);
+    using GetProcAddressFn = void* (__stdcall*)(void*, const char*);
+    using FreeLibraryFn = int32_t (__stdcall*)(void*);
+    using GetLastErrorFn = uint32_t (__stdcall*)();
+    using LocalFreeFn = void* (__stdcall*)(void*);
+    using LocalAllocFn = void* (__stdcall*)(uint32_t, uint32_t);
+
+    using SetupDiGetClassDevsAFn = void* (__stdcall*)(uint32_t, uint32_t, uint32_t, uint32_t);
+    using SetupDiEnumDeviceInterfacesFn = int32_t (__stdcall*)(void*, uint32_t, uint32_t, uint32_t, void*);
+    using SetupDiGetDeviceInterfaceDetailAFn = int32_t (__stdcall*)(void*, void*, void*, uint32_t, uint32_t*, void*);
+    using SetupDiDestroyDeviceInfoListFn = int32_t (__stdcall*)(void*);
+
+    auto loadLibraryA = reinterpret_cast<LoadLibraryAFn>(mem_009241D4);
+    auto getProcAddress = reinterpret_cast<GetProcAddressFn>(mem_009241D8);
+    auto freeLibrary = reinterpret_cast<FreeLibraryFn>(mem_009241DC);
+    auto getLastError = reinterpret_cast<GetLastErrorFn>(mem_00924204);
+    auto localFree = reinterpret_cast<LocalFreeFn>(mem_00924210);
+    auto localAlloc = reinterpret_cast<LocalAllocFn>(mem_00924214);
+
+    uint32_t guidRef = ext_0085C430(index);
+    if (guidRef == 0) {
+        return 7;
+    }
+
+    *outCount = 0;
+
+    void* hMod = loadLibraryA(reinterpret_cast<const char*>(0x00AB9000));
+    if (hMod == nullptr) {
+        freeLibrary(nullptr);
+        return 2;
+    }
+
+    auto fnGetClassDevsA = reinterpret_cast<SetupDiGetClassDevsAFn>(
+        getProcAddress(hMod, reinterpret_cast<const char*>(0x00AB9010)));
+    if (fnGetClassDevsA == nullptr) {
+        freeLibrary(hMod);
+        return 3;
+    }
+
+    auto fnEnumDeviceInterfaces = reinterpret_cast<SetupDiEnumDeviceInterfacesFn>(
+        getProcAddress(hMod, reinterpret_cast<const char*>(0x00AB9028)));
+    if (fnEnumDeviceInterfaces == nullptr) {
+        freeLibrary(hMod);
+        return 3;
+    }
+
+    auto fnGetDeviceInterfaceDetailA = reinterpret_cast<SetupDiGetDeviceInterfaceDetailAFn>(
+        getProcAddress(hMod, reinterpret_cast<const char*>(0x00AB9044)));
+    if (fnGetDeviceInterfaceDetailA == nullptr) {
+        freeLibrary(hMod);
+        return 3;
+    }
+
+    auto fnDestroyDeviceInfoList = reinterpret_cast<SetupDiDestroyDeviceInfoListFn>(
+        getProcAddress(hMod, reinterpret_cast<const char*>(0x00AB9068)));
+    if (fnDestroyDeviceInfoList == nullptr) {
+        freeLibrary(hMod);
+        return 3;
+    }
+
+    void* hDevInfo = fnGetClassDevsA(guidRef, 0, 0, 0x12);
+    if (hDevInfo == reinterpret_cast<void*>(static_cast<uintptr_t>(-1))) {
+        freeLibrary(hMod);
+        return 4;
+    }
+
+    uint32_t count = 0;
+    uint32_t requiredSize = 0;
+    void* detail = nullptr;
+    uint32_t ifaceData[7] = {};
+    ifaceData[0] = 0x1c;
+
+    while (true) {
+        if (!fnEnumDeviceInterfaces(hDevInfo, 0, guidRef, count, ifaceData)) {
+            if (getLastError() == 0x103) {
+                break;
+            }
+            localFree(detail);
+            detail = nullptr;
+            continue;
+        }
+
+        if (detail != nullptr) {
+            localFree(detail);
+        }
+
+        fnGetDeviceInterfaceDetailA(hDevInfo, ifaceData, nullptr, 0, &requiredSize, nullptr);
+        detail = localAlloc(0x40, requiredSize);
+        if (detail == nullptr) {
+            fnDestroyDeviceInfoList(hDevInfo);
+            freeLibrary(hMod);
+            return 4;
+        }
+
+        *reinterpret_cast<uint32_t*>(detail) = 5;
+        if (!fnGetDeviceInterfaceDetailA(hDevInfo, ifaceData, detail, requiredSize, &requiredSize, nullptr)) {
+            fnDestroyDeviceInfoList(hDevInfo);
+            localFree(detail);
+            freeLibrary(hMod);
+            return 4;
+        }
+
+        ++count;
+    }
+
+    fnDestroyDeviceInfoList(hDevInfo);
+    if (detail == nullptr) {
+        freeLibrary(hMod);
+        return 5;
+    }
+
+    localFree(detail);
+    freeLibrary(hMod);
+    *outCount = count;
+    return 0;
+}
+} // namespace lift_0085C490
