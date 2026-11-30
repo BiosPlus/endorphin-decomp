@@ -4654,3 +4654,62 @@ uint32_t fn_0085CE90(uint8_t* dst, void* node) {
     return size;
 }
 } // namespace lift_0085CE00
+
+// [0x00859450] sub_00859450 (352 bytes)
+namespace lift_00859450 {
+// Base64 alphabet (64 chars + NUL) at .data 0x00AB8D30
+extern const char mem_00AB8D30[65];
+
+// @name Base64Encode_00859450
+// @summary Base64-encodes len bytes from in into out (4 chars per 3-byte group, '=' padded); stores bytes written in *outLen; returns 0
+int fn_00859450(char* out, int32_t* outLen, const uint8_t* in, uint32_t len) {
+    *outLen = 0;
+    if (len == 0) {
+        return 0;
+    }
+
+    uint32_t p = 0;   // consumed input bytes
+    char* dst = out;
+    do {
+        uint32_t n = len - p;
+        if (n > 3) {
+            n = 3;
+        }
+
+        const uint8_t b0 = in[p];
+        const uint8_t i0 = static_cast<uint8_t>(b0 >> 2);
+        uint8_t i1;
+        if (n > 1) {
+            i1 = static_cast<uint8_t>((in[p + 1] >> 4) | ((b0 & 3) << 4));
+        } else {
+            i1 = static_cast<uint8_t>((b0 & 3) << 4);
+        }
+
+        dst[0] = mem_00AB8D30[i0 & 0x3f];
+        dst[1] = mem_00AB8D30[i1 & 0x3f];
+
+        if (n == 1) {
+            dst[2] = '=';
+            dst[3] = '=';
+        } else {
+            uint8_t i2;
+            if (n > 2) {
+                i2 = static_cast<uint8_t>((in[p + 2] >> 6) | ((in[p + 1] & 0x0f) << 2));
+            } else {
+                i2 = static_cast<uint8_t>((in[p + 1] & 0x0f) << 2);
+            }
+            dst[2] = mem_00AB8D30[i2 & 0x3f];
+            if (n == 2) {
+                dst[3] = '=';
+            } else {
+                dst[3] = mem_00AB8D30[in[p + 2] & 0x3f];
+            }
+        }
+
+        dst += 4;
+        *outLen += 4;
+        p += 3;
+    } while (p < len);
+    return 0;
+}
+} // namespace lift_00859450
