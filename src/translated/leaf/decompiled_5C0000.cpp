@@ -5308,3 +5308,80 @@ void* __thiscall fn_005CC100(void* self) {
     return self;
 }
 } // namespace lift_005CC100
+
+// [0x005C0E70]
+namespace lift_005C0E70 {
+// @name AnimatableTransformSub::AnimatableTransformSub
+// @class AnimatableTransformSub
+// @summary Constructs an AnimatableTransform subclass, sets vtables, initializes two RB-tree containers, and zeroes float/state fields.
+// @field AnimatableTransformSub +0x00 uint32_t vtable
+// @field AnimatableTransformSub +0x04 uint32_t vtable_04
+// @field AnimatableTransformSub +0x08 uint32_t vtable_08
+// @field AnimatableTransformSub +0x0C uint32_t vtable_0c
+// @field AnimatableTransformSub +0x150 uint32_t vtable_150
+// @field AnimatableTransformSub +0x154 uint32_t vtable_154
+// @field AnimatableTransformSub +0x158 uint32_t field_0x158
+// @field AnimatableTransformSub +0x15C uint8_t tree_0x15c
+// @field AnimatableTransformSub +0x160 void* tree_0x15c_head
+// @field AnimatableTransformSub +0x164 uint32_t tree_0x15c_size
+// @field AnimatableTransformSub +0x168 uint8_t tree_0x168
+// @field AnimatableTransformSub +0x16C void* tree_0x168_head
+// @field AnimatableTransformSub +0x170 uint32_t tree_0x168_size
+// @field AnimatableTransformSub +0x178 uint32_t field_0x178
+// @field AnimatableTransformSub +0x17C uint32_t field_0x17c
+// @field AnimatableTransformSub +0x180 uint32_t field_0x180
+// @field AnimatableTransformSub +0x184 uint32_t field_0x184
+// @field AnimatableTransformSub +0x188 float[33] field_0x188
+// @field AnimatableTransformSub +0x20C uint32_t field_0x20c
+// @field AnimatableTransformSub +0x210 uint8_t field_0x210
+// @field AnimatableTransformSub +0x214 float field_0x214
+// @field AnimatableTransformSub +0x218 float field_0x218
+// @field AnimatableTransformSub +0x21C float field_0x21c
+
+
+extern void* ext_0058F200(void* self);
+extern void* ext_0059F5C0(void* self);
+
+static void init_rb_tree(uint8_t* base, size_t offset) {
+    void* node = ext_0059F5C0(base + offset);
+    lift_field<void*>(base, offset + 0x04) = node;
+    lift_field<uint8_t>(node, 0x2D) = 1;
+    lift_field<void*>(node, 0x04) = node;
+    lift_field<void*>(node, 0x00) = node;
+    lift_field<void*>(node, 0x08) = node;
+    lift_field<uint32_t>(base, offset + 0x08) = 0;
+}
+
+void* fn_005C0E70(void* self) {
+    ext_0058F200(self);
+
+    lift_field<uint32_t>(self, 0x00) = 0x00962F64;
+    lift_field<uint32_t>(self, 0x04) = 0x00962F1C;
+    lift_field<uint32_t>(self, 0x08) = 0x00962EDC;
+    lift_field<uint32_t>(self, 0x0C) = 0x00962E8C;
+    lift_field<uint32_t>(self, 0x150) = 0x00962E78;
+    lift_field<uint32_t>(self, 0x154) = 0x00962E70;
+    lift_field<uint32_t>(self, 0x158) = 0;
+
+    uint8_t* base = static_cast<uint8_t*>(self);
+    init_rb_tree(base, 0x15C);
+    init_rb_tree(base, 0x168);
+
+    lift_field<uint32_t>(self, 0x178) = 0;
+    lift_field<uint32_t>(self, 0x17C) = 0;
+    lift_field<uint32_t>(self, 0x180) = 0;
+    lift_field<uint32_t>(self, 0x184) = 0;
+
+    for (size_t off = 0x188; off <= 0x208; off += 4) {
+        lift_field<float>(self, off) = 0.0f;
+    }
+
+    lift_field<uint32_t>(self, 0x20C) = 0;
+    lift_field<uint8_t>(self, 0x210) = 1;
+    lift_field<float>(self, 0x214) = 0.0f;
+    lift_field<float>(self, 0x218) = 0.0f;
+    lift_field<float>(self, 0x21C) = 0.0f;
+
+    return self;
+}
+} // namespace lift_005C0E70
