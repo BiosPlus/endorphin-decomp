@@ -5808,3 +5808,81 @@ void fn_00491B60(void* self, uint32_t count) {
     lift_field<uint32_t>(self, 0x04) = newAddr;
 }
 } // namespace lift_00491B60
+
+// [0x00490C80] sub_00490C80 (317 bytes)
+namespace lift_00490C80 {
+// Known callee 0x00490B80: sub_00490B80 (Auto-lifted identical-shape clone of 0x0044C500 (Vector::clear).) thiscall, no args.
+extern void ext_00490B80(void* self);
+// Known callee 0x00490810: moveRangeWithReleaseCount_00490810 (Moves the 8-byte-element range [first,last) into dest, returns dest advanced by the range's element count.) cdecl, 3 stack args.
+extern void* ext_00490810(const void* first, const void* last, void* dest);
+// Known callee 0x0048A120: ForEachEntryDispatchVirtual_0048A120 (Walks 8-byte entries from begin up to end, calling each entry's virtual slot 0x78.) cdecl; caller pushes a third argument (the owning object) that the asm passes.
+extern void ext_0048A120(void* begin, void* end, void* owner);
+// Known callee 0x004E31A0: sub_004E31A0 (Auto-lifted identical-shape clone of 0x0044C4D0 (DWORD_RangeCopy_thiscall).) thiscall, 3 stack args (first, last, out); returns new end pointer in eax.
+extern void* ext_004E31A0(void* self, const void* first, const void* last, void* out);
+// Callee 0x0048A9A0: sub_0048A9A0 (22B). thiscall, 2 stack args (begin, end) used to tear down the old element range.
+extern void ext_0048A9A0(void* self, void* begin, void* end);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.) cdecl, one pointer arg (freed buffer).
+extern void ext_006A5C5C(void* block);
+// Known callee 0x00490640: Unknown::initElementRange8_00490640 (Resets the three range pointers of an 8-byte element buffer and allocates `count` elements; returns false when count is 0.) thiscall, one stack arg; returns bool in al.
+extern bool ext_00490640(void* self, uint32_t count);
+
+// @name Unknown::assignRange8_00490C80
+// @class Unknown
+// @summary Copy-assigns an 8-byte-element range vector from src: self-assign is a no-op, an empty source clears self, otherwise reuses or reallocates storage and copies the elements. Returns self.
+// @field Unknown +0x04 uint8_t* field_0x04
+// @field Unknown +0x08 uint8_t* field_0x08
+// @field Unknown +0x0C uint8_t* field_0x0C
+void* fn_00490C80(void* self, const void* src) {
+    if (self == src) {
+        return self;
+    }
+
+    uint8_t* const srcBegin = lift_field<uint8_t*>(src, 0x04);
+    if (srcBegin == nullptr) {
+        ext_00490B80(self);
+        return self;
+    }
+    uint8_t* const srcEnd = lift_field<uint8_t*>(src, 0x08);
+    const std::ptrdiff_t srcCount = (srcEnd - srcBegin) >> 3;
+    if (srcCount == 0) {
+        ext_00490B80(self);
+        return self;
+    }
+
+    uint8_t* const begin = lift_field<uint8_t*>(self, 0x04);
+    const std::ptrdiff_t size = begin ? (lift_field<uint8_t*>(self, 0x08) - begin) >> 3 : 0;
+
+    if (srcCount <= size) {
+        // Copy over the existing storage, destroy the stale tail [copyEnd, oldEnd),
+        // then shrink end to begin + srcCount.
+        uint8_t* const oldEnd = lift_field<uint8_t*>(self, 0x08);
+        uint8_t* const copyEnd = static_cast<uint8_t*>(ext_00490810(srcBegin, srcEnd, begin));
+        ext_0048A120(copyEnd, oldEnd, self);
+        lift_field<uint8_t*>(self, 0x08) = begin + (srcCount << 3);
+        return self;
+    }
+
+    const std::ptrdiff_t capacity = begin ? (lift_field<uint8_t*>(self, 0x0C) - begin) >> 3 : 0;
+    if (srcCount <= capacity) {
+        // Overwrite the first `size` elements, then append the remainder of the source at the old end.
+        uint8_t* const tail = srcBegin + (size << 3);
+        ext_00490810(srcBegin, tail, begin);
+        uint8_t* const oldEnd = lift_field<uint8_t*>(self, 0x08);
+        lift_field<uint8_t*>(self, 0x08) =
+            static_cast<uint8_t*>(ext_004E31A0(self, tail, srcEnd, oldEnd));
+        return self;
+    }
+
+    // Not enough capacity: tear down old storage, free it, and reallocate for all of src.
+    if (begin != nullptr) {
+        ext_0048A9A0(self, begin, lift_field<uint8_t*>(self, 0x08));
+        ext_006A5C5C(begin);
+    }
+    if (ext_00490640(self, static_cast<uint32_t>(srcCount))) {
+        uint8_t* const newBegin = lift_field<uint8_t*>(self, 0x04);
+        lift_field<uint8_t*>(self, 0x08) =
+            static_cast<uint8_t*>(ext_004E31A0(self, srcBegin, srcEnd, newBegin));
+    }
+    return self;
+}
+} // namespace lift_00490C80
