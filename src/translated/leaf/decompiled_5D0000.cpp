@@ -3854,3 +3854,79 @@ float __thiscall fn_005DFB80(void* self, uint32_t p1, const void* p2) {
     return *static_cast<const float*>(result);
 }
 } // namespace lift_005DFB80
+
+// [0x005D0980]
+namespace lift_005D0980 {
+// @name Unknown::serialize_005D0980
+// @class Unknown
+// @summary Serializes object fields (name string, ints, bool, and float pairs) into child nodes of the target node.
+// @field Unknown +0x04 std::string field_0x04
+// @field Unknown +0x20 int32_t field_0x20
+// @field Unknown +0x24 int32_t field_0x24
+// @field Unknown +0x28 int32_t field_0x28
+// @field Unknown +0x2C float field_0x2C
+// @field Unknown +0x30 uint8_t field_0x30
+// @field Unknown +0x34 float field_0x34
+// @field Unknown +0x38 float field_0x38
+// @field Unknown +0x3C float field_0x3C
+// @field Unknown +0x40 float field_0x40
+
+
+extern void* (__thiscall* const ext_00640390)(void* self, uint32_t key, uint32_t flag);
+extern void* (__thiscall* const ext_00640110)(void* self, uint32_t key);
+extern void (__thiscall* const ext_00427550)(void* self, const char* name);
+extern void (__cdecl* const ext_00640A50)(void* node, int32_t value);
+extern void (__cdecl* const ext_00640BC0)(void* node, float value);
+extern void (__cdecl* const ext_00640A80)(void* node, uint8_t flag);
+
+extern uint32_t mem_00A9F3CC;
+extern uint32_t mem_00A9F644;
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_00A9F684;
+extern uint32_t mem_00A9F688;
+extern uint32_t mem_00A9FA20;
+extern uint32_t mem_00A9F9B0;
+extern uint32_t mem_00A9F608;
+extern uint32_t mem_00A9F238;
+extern uint32_t mem_00A9FAE8;
+extern uint32_t mem_00A9FAEC;
+extern uint32_t mem_00A9F148;
+
+void* __thiscall fn_005D0980(void* self, void* arg1) {
+    void* edi = ext_00640390(arg1, mem_00A9F3CC, 0);
+
+    void* tmp = ext_00640110(edi, mem_00A9F644);
+    using c_str_fn = const char* (__thiscall*)(const void*);
+    const char* str_04 = reinterpret_cast<c_str_fn>(mem_00924FF0)(static_cast<const char*>(self) + 0x04);
+    ext_00427550(&tmp, str_04);
+
+    void* node_28 = ext_00640110(edi, mem_00A9F684);
+    ext_00640A50(node_28, lift_field<int32_t>(self, 0x28));
+
+    void* node_2c = ext_00640110(edi, mem_00A9F688);
+    ext_00640BC0(node_2c, lift_field<float>(self, 0x2C));
+
+    void* node_30 = ext_00640110(edi, mem_00A9FA20);
+    ext_00640A80(node_30, lift_field<uint8_t>(self, 0x30));
+
+    void* node_20 = ext_00640110(edi, mem_00A9F9B0);
+    ext_00640A50(node_20, lift_field<int32_t>(self, 0x20));
+
+    void* node_24 = ext_00640110(edi, mem_00A9F608);
+    ext_00640A50(node_24, lift_field<int32_t>(self, 0x24));
+
+    void* ebx = ext_00640390(edi, mem_00A9F238, 0);
+    void* node_34 = ext_00640110(ebx, mem_00A9FAE8);
+    ext_00640BC0(node_34, lift_field<float>(self, 0x34));
+    void* node_38 = ext_00640110(ebx, mem_00A9FAEC);
+    ext_00640BC0(node_38, lift_field<float>(self, 0x38));
+
+    void* edi2 = ext_00640390(edi, mem_00A9F148, 0);
+    void* node_3c = ext_00640110(edi2, mem_00A9FAE8);
+    ext_00640BC0(node_3c, lift_field<float>(self, 0x3C));
+    void* node_40 = ext_00640110(edi2, mem_00A9FAEC);
+    ext_00640BC0(node_40, lift_field<float>(self, 0x40));
+
+    return arg1;
+}
+} // namespace lift_005D0980
