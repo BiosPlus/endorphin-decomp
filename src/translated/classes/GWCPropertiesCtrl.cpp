@@ -307,3 +307,215 @@ void __thiscall fn_006AACE0(void* self) {
     reinterpret_cast<VFunc82>(self_vtbl[0x148 / 4])(self);
 }
 } // namespace lift_006AACE0
+
+// [0x006AAE10]
+namespace lift_006AAE10 {
+extern void* __cdecl ext_006AEC60(void);
+extern int __thiscall ext_006A63BE(void* self, void* runtimeClass);
+extern void* __cdecl ext_006B2AB0(void);
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_006B2AF0(void* self, const void* src);
+extern void* __thiscall ext_006AD2E0(void* self, void* src);
+extern void __thiscall ext_006A6796(void* self, int32_t index, void* elem);
+extern void* __thiscall ext_006AD100(void* self);
+extern void* __thiscall ext_006AD010(void* self, void* outStr);
+extern void __thiscall ext_00872784(void* self, int32_t index, int32_t count);
+extern void __thiscall ext_006A67E4(void* self, int32_t index, void* elem, int32_t count);
+extern uint8_t __thiscall ext_006AD090(void* self);
+extern void* __thiscall ext_006ACFD0(void* self);
+extern void* __thiscall ext_006AD190(void* self);
+extern void __cdecl ext_006A60EE(void);
+extern void __thiscall ext_006AD0E0(void* self, int32_t value);
+extern void __thiscall ext_006AD0F0(void* self, uint32_t value);
+extern void __thiscall ext_006AD070(void* self, uint32_t value);
+extern void __thiscall ext_006AD080(void* self, int32_t value);
+extern void __thiscall ext_006A8980(void* self);
+extern void __thiscall ext_006AA2E0(void* self);
+
+extern uint32_t mem_00924300;
+extern uint32_t mem_00924C90;
+extern uint32_t mem_009242F4;
+extern uint32_t mem_0092557C;
+extern uint32_t mem_00925688;
+
+// @name GWCPropertiesCtrl::vfunc_92
+// @class GWCPropertiesCtrl
+// @summary Flattens, sorts by name, re-links, and refreshes property items in the control.
+// @field GWCPropertiesCtrl +0x00 void** vptr
+// @field GWCPropertiesCtrl +0x20 void* m_hWnd
+// @field GWCPropertiesCtrl +0x54 uint32_t field_0x54
+// @field GWCPropertiesCtrl +0x58 void* field_0x58
+// @field GWCPropertiesCtrl +0x5C void* field_0x5c
+// @field GWCPropertiesCtrl +0x60 void* field_0x60
+// @field GWCPropertiesCtrl +0x64 void* field_0x64
+// @field GWCPropertiesCtrl +0x68 void* field_0x68
+// @field GWCPropertiesCtrl +0x6C void* field_0x6c
+// @field GWCPropertiesCtrl +0x70 void* field_0x70
+// @field GWCPropertiesCtrl +0x88 uint8_t field_0x88
+// @field GWCPropertiesCtrl +0x8C void** field_0x8c
+// @field GWCPropertiesCtrl +0x90 int32_t field_0x90
+// @field GWCPropertiesCtrl +0xFD uint8_t field_0xfd
+// @field GWCPropertiesCtrl +0x108 uint8_t field_0x108
+// @field GWCPropertiesCtrl +0x128 void* field_0x128
+void __thiscall fn_006AAE10(void* self) {
+    uint8_t* s = (uint8_t*)self;
+    void* tail = *(void**)(s + 0x64);
+    void* item = *(void**)(s + 0x60);
+
+    *(uint8_t*)(s + 0xFD) = 0;
+    *(void**)(s + 0x6C) = item;
+    *(void**)(s + 0x70) = tail;
+
+    while (item != nullptr) {
+        if (ext_006A63BE(item, ext_006AEC60()) != 0) {
+            if (ext_006AD090(item) != 0) {
+                item = ext_006AD100(item);
+                continue;
+            }
+            void* parent = ext_006ACFD0(item);
+            item = ext_006AD190(item);
+            if (item != nullptr) {
+                continue;
+            }
+            while (parent != nullptr) {
+                item = ext_006AD190(parent);
+                parent = ext_006ACFD0(parent);
+                if (item != nullptr) {
+                    break;
+                }
+            }
+            continue;
+        }
+
+        void* copy = nullptr;
+        if (ext_006A63BE(item, ext_006B2AB0()) != 0) {
+            void* mem = ext_006A5C62(0x5C);
+            if (mem != nullptr) {
+                copy = ext_006B2AF0(mem, item);
+            }
+        } else {
+            void* mem = ext_006A5C62(0x50);
+            if (mem != nullptr) {
+                copy = ext_006AD2E0(mem, item);
+            }
+        }
+
+        int32_t count = *(int32_t*)(s + 0x90);
+        ext_006A6796(s + 0x88, count, copy);
+        item = ext_006AD100(item);
+    }
+
+    int32_t total = *(int32_t*)(s + 0x90);
+    for (int32_t i = 0; i < total - 1; ++i) {
+        int32_t innerLimit = *(int32_t*)(s + 0x90) - i - 1;
+        for (int32_t j = 0; j < innerLimit; ++j) {
+            int32_t arrCount = *(int32_t*)(s + 0x90);
+            if (j < 0 || j >= arrCount) {
+                ext_006A60EE();
+            }
+            void** arrData = *(void***)(s + 0x8C);
+            void* item0 = arrData[j];
+
+            int32_t j1 = j + 1;
+            if (j1 < 0 || j1 >= *(int32_t*)(s + 0x90)) {
+                ext_006A60EE();
+            }
+            arrData = *(void***)(s + 0x8C);
+            void* item1 = arrData[j1];
+
+            uint32_t tmp1 = 0;
+            uint32_t tmp0 = 0;
+            void* str1 = ext_006AD010(item1, &tmp1);
+            void* str0 = ext_006AD010(item0, &tmp0);
+
+            typedef const char* (__thiscall* GetCStrFn)(void*);
+            typedef int (__thiscall* CompareFn)(void*, const char*);
+            typedef void (__thiscall* DtorFn)(void*);
+
+            const char* cstr1 = ((GetCStrFn)(uintptr_t)mem_00924300)(str1);
+            int cmp = ((CompareFn)(uintptr_t)mem_00924C90)(str0, cstr1);
+            bool gt = (cmp > 0);
+
+            ((DtorFn)(uintptr_t)mem_009242F4)(&tmp0);
+            ((DtorFn)(uintptr_t)mem_009242F4)(&tmp1);
+
+            if (gt) {
+                ext_00872784(s + 0x88, j, 1);
+                ext_006A67E4(s + 0x88, j1, item0, 1);
+            }
+        }
+    }
+
+    *(void**)(s + 0x68) = nullptr;
+    *(void**)(s + 0x58) = nullptr;
+    *(void**)(s + 0x5C) = nullptr;
+
+    for (int32_t idx = 0; idx < *(int32_t*)(s + 0x90); ++idx) {
+        if (idx < 0 || idx >= *(int32_t*)(s + 0x90)) {
+            ext_006A60EE();
+        }
+        void* cur = (*(void***)(s + 0x8C))[idx];
+
+        if (idx == 0) {
+            *(void**)(s + 0x60) = cur;
+        } else if (idx == *(int32_t*)(s + 0x90) - 1) {
+            *(void**)(s + 0x64) = cur;
+        }
+
+        if (idx < *(int32_t*)(s + 0x90) - 1) {
+            int32_t nextIdx = idx + 1;
+            if (nextIdx < 0 || nextIdx >= *(int32_t*)(s + 0x90)) {
+                ext_006A60EE();
+            }
+            void* nextItem = (*(void***)(s + 0x8C))[nextIdx];
+            ext_006AD0E0(cur, (int32_t)(uintptr_t)nextItem);
+        }
+
+        if (idx > 0) {
+            int32_t prevIdx = idx - 1;
+            if (prevIdx < 0 || prevIdx >= *(int32_t*)(s + 0x90)) {
+                ext_006A60EE();
+            }
+            void* prevItem = (*(void***)(s + 0x8C))[prevIdx];
+            ext_006AD0F0(cur, (uint32_t)(uintptr_t)prevItem);
+        }
+
+        for (int32_t k = idx + 1; k < *(int32_t*)(s + 0x90); ++k) {
+            if (k < 0 || k >= *(int32_t*)(s + 0x90)) {
+                ext_006A60EE();
+            }
+            void* cand = (*(void***)(s + 0x8C))[k];
+            if (ext_006AD090(cand) != 0) {
+                ext_006AD070(cur, (uint32_t)(uintptr_t)cand);
+                ext_006AD080(cand, (int32_t)(uintptr_t)cur);
+                break;
+            }
+        }
+
+        if (*(void**)(s + 0x68) == nullptr && ext_006AD090(cur) != 0) {
+            *(void**)(s + 0x58) = cur;
+            *(void**)(s + 0x68) = cur;
+        }
+        if (ext_006AD090(cur) != 0) {
+            *(void**)(s + 0x5C) = cur;
+        }
+    }
+
+    ext_006A8980(self);
+    *(uint32_t*)(s + 0x54) = 0;
+
+    uint8_t* scrollObj = s + 0x108;
+    if (scrollObj != nullptr && *(uint32_t*)(scrollObj + 0x20) != 0) {
+        typedef void (__stdcall* SetScrollPosFn)(void*, int, int, int);
+        ((SetScrollPosFn)(uintptr_t)mem_0092557C)(*(void**)(s + 0x128), 2, 0, 1);
+        ext_006AA2E0(self);
+    }
+
+    typedef void (__stdcall* InvalidateRectFn)(void*, void*, int);
+    ((InvalidateRectFn)(uintptr_t)mem_00925688)(*(void**)(s + 0x20), nullptr, 1);
+
+    void** vtable = *(void***)s;
+    typedef void (__thiscall* VfuncFn)(void*);
+    ((VfuncFn)vtable[0x148 / 4])(self);
+}
+} // namespace lift_006AAE10
