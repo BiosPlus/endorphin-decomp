@@ -5043,3 +5043,60 @@ void __thiscall sub_00567780(void* thisPtr, void* os) {
     }
 }
 } // namespace lift_00567780
+
+// [0x005646D0]
+namespace lift_005646D0 {
+// @name sub_005646D0
+// @summary Opens an XSI scene file and updates scene/progress UI state.
+// @field Unknown +0x27C void* field_0x27c
+// @field Unknown +0x414 void* field_0x414
+// @field Unknown +0x494 void* field_0x494
+
+extern std::string __cdecl ext_00663B30(const char* path);
+extern int __thiscall ext_007C569A(void* self, char* path);
+
+extern uint32_t mem_00924FD0;
+extern uint32_t mem_00924FE0;
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_00924FF4;
+
+extern uint8_t __thiscall fn_005646D0(void* self, const std::string* path) {
+    (void)mem_00924FD0;
+    (void)mem_00924FE0;
+    (void)mem_00924FF0;
+    (void)mem_00924FF4;
+
+    uint8_t* esi = static_cast<uint8_t*>(self);
+
+    void* obj_414 = *reinterpret_cast<void**>(esi + 0x414);
+    void* iface_414 = static_cast<uint8_t*>(obj_414) + 0x4;
+    auto vtable_414 = *reinterpret_cast<void***>(iface_414);
+    using VFunc84 = void(__thiscall*)(void*);
+    reinterpret_cast<VFunc84>(vtable_414[0x84 / 4])(iface_414);
+
+    std::string str_28 = *reinterpret_cast<const std::string*>(0x00B39FE0);
+    std::string stem = ext_00663B30(path->c_str());
+    std::string str_0c = stem + *reinterpret_cast<const std::string*>(0x00B3A018);
+
+    obj_414 = *reinterpret_cast<void**>(esi + 0x414);
+    iface_414 = static_cast<uint8_t*>(obj_414) + 0x4;
+    vtable_414 = *reinterpret_cast<void***>(iface_414);
+    using VFunc5C = void(__thiscall*)(void*, void*);
+    reinterpret_cast<VFunc5C>(vtable_414[0x5C / 4])(iface_414, &str_28);
+
+    obj_414 = *reinterpret_cast<void**>(esi + 0x414);
+    iface_414 = static_cast<uint8_t*>(obj_414) + 0x4;
+    vtable_414 = *reinterpret_cast<void***>(iface_414);
+    using VFunc60 = void(__thiscall*)(void*, void*);
+    reinterpret_cast<VFunc60>(vtable_414[0x60 / 4])(iface_414, &str_0c);
+
+    void* obj_27c = esi + 0x27C;
+    auto vtable_27c = *reinterpret_cast<void***>(obj_27c);
+    reinterpret_cast<VFunc84>(vtable_27c[0x84 / 4])(obj_27c);
+
+    void* scene = *reinterpret_cast<void**>(esi + 0x494);
+    int open_res = ext_007C569A(scene, const_cast<char*>(path->c_str()));
+
+    return (open_res == 0) ? 1 : 0;
+}
+} // namespace lift_005646D0
