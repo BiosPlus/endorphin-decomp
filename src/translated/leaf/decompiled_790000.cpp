@@ -4284,3 +4284,72 @@ uint32_t fn_00798330(void* self, uint32_t idx) {
     return 1;
 }
 } // namespace lift_00798330
+
+// [0x00798150]
+namespace lift_00798150 {
+// @name TIFFReadEncodedStrip
+// @class TIFF
+// @summary Reads and decodes a strip of image data from a TIFF object into a buffer.
+// @field TIFF +0x00 uint32_t field_0x00
+// @field TIFF +0x28 uint32_t image_length
+// @field TIFF +0x50 uint32_t rows_per_strip
+// @field TIFF +0xC8 uint32_t strips_per_image
+// @field TIFF +0xCC uint32_t num_strips
+// @field TIFF +0x1A8 void* decode_strip_fn
+// @field TIFF +0x210 void* post_decode_fn
+
+
+    uint32_t ext_007985F0(void* self, uint32_t flag);
+    void ext_0079B140(uint32_t a1, const char* fmt, uint32_t a3, uint32_t a4);
+    uint32_t ext_00798750(void* self, uint32_t rows);
+    uint32_t ext_00798330(void* self, uint32_t strip);
+    extern const char mem_00AAF820[];
+
+int32_t fn_00798150(void* self, uint32_t strip, void* buf, int32_t size) {
+    if (ext_007985F0(self, 0) == 0) {
+        return -1;
+    }
+
+    uint32_t num_strips = lift_field<uint32_t>(self, 0xCC);
+    if (strip >= num_strips) {
+        ext_0079B140(lift_field<uint32_t>(self, 0x00), mem_00AAF820, strip, num_strips);
+        return -1;
+    }
+
+    uint32_t rows_per_strip = lift_field<uint32_t>(self, 0x50);
+    uint32_t image_length = lift_field<uint32_t>(self, 0x28);
+    uint32_t strips_per_plane = 1;
+    if (rows_per_strip < image_length) {
+        strips_per_plane = (image_length + rows_per_strip - 1) / rows_per_strip;
+    }
+
+    uint32_t rows = rows_per_strip;
+    if ((strip % strips_per_plane) == (strips_per_plane - 1)) {
+        uint32_t rem = image_length % rows_per_strip;
+        if (rem != 0) {
+            rows = rem;
+        }
+    }
+
+    int32_t byte_size = static_cast<int32_t>(ext_00798750(self, rows));
+    int32_t read_size = size;
+    if (read_size == -1 || read_size > byte_size) {
+        read_size = byte_size;
+    }
+
+    if (ext_00798330(self, strip) == 0) {
+        return -1;
+    }
+
+    uint32_t sample_plane = strip / lift_field<uint32_t>(self, 0xC8);
+    using DecodeStripFn = uint32_t (*)(void*, void*, int32_t, uint32_t);
+    if (lift_field<DecodeStripFn>(self, 0x1A8)(self, buf, read_size, sample_plane) == 0) {
+        return -1;
+    }
+
+    using PostDecodeFn = void (*)(void*, void*, int32_t);
+    lift_field<PostDecodeFn>(self, 0x210)(self, buf, read_size);
+
+    return read_size;
+}
+} // namespace lift_00798150
