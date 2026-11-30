@@ -5203,7 +5203,6 @@ uint8_t fn_00711DE0(void* self, void* other) {
 
 // [0x00717EC0]
 namespace lift_00717EC0 {
-namespace lift_00717EC0 {
 // Known callee 0x006D7970: Unknown::ResetSubobjectAndSetCount (thiscall: this in ecx, one stack arg).
 extern void ext_006D7970(void* self, uint32_t n);
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk, cdecl free-like, one stack arg).
@@ -5292,5 +5291,4 @@ void fn_00717EC0(void* self, int32_t a1, uint32_t a2, int32_t a3, uint32_t a4) {
     }
 }
 
-} // namespace lift_00717EC0
 } // namespace lift_00717EC0
