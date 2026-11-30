@@ -6467,3 +6467,73 @@ void* fn_00447680(void* self) {
     return self;
 }
 } // namespace lift_00447680
+
+// [0x00441AC0] sub_00441AC0 (331 bytes)
+namespace lift_00441AC0 {
+// Known callee 0x00441020: int32_t ext_00441020(void* self) (adds mem_0092BD70 to this+0x50, rounds to int32).
+// Note: symbols.json lists 0x00441020 as GetStringLiteral_00440680 (const char*), which conflicts
+// with the lifted body in lifted/leaf/tiny_440000.cpp. The result is used as an integer here.
+extern int32_t ext_00441020(void* self);
+// Known callee 0x00441040: Unknown::addConstantAndTruncateToInt (Adds the double constant at mem_0092BD70 to the double at this+0x58 and returns the result converted to a 32-bit int (round-to-nearest, INT32_MIN on overflow).)
+extern int32_t ext_00441040(void* self);
+// Known callee 0x00441060: Unknown::roundedFieldPlusConstToInt (Returns (int32) round-to-nearest of (this->field_0x90 + mem_0092BD70), x87 fistp semantics.)
+extern int32_t ext_00441060(void* self);
+// Known callee 0x00441090: MemberToInt32RoundedOffsetField98 (Returns (int32) round-to-nearest of (this->field_0x98 + mem_0092BD70), x87 fistp semantics.)
+extern int32_t ext_00441090(void* self);
+// .rdata qword at 0x0092BD70 (read with fadd qword; metadata lists only the low dword 0xE1796495).
+extern const double mem_0092BD70;
+
+// @name Unknown::updateRangeRecordFromScaledCallees
+// @class Unknown
+// @summary Calls four rounded-int getters, maps each through (r - S->+0x110) * S->+0x120 + S->+0x118 + mem_0092BD70 (S = this->+0x48) with fistp rounding, then updates a 0x22-byte range record (min/max, counters, flags) in the stack-argument out pointer.
+// @field Unknown +0x48 void* field_0x48
+// @field Unknown +0x48 ... sub-object S offsets used: +0xFC int32 (limit), +0x110 double, +0x118 double, +0x120 double
+// @field RangeRecord +0x00 int32 maxWithLimitA
+// @field RangeRecord +0x04 int32 counterInc
+// @field RangeRecord +0x08 int32 minWithB
+// @field RangeRecord +0x0C int32 counterDec
+// @field RangeRecord +0x10 int32 maxWithLimitA2
+// @field RangeRecord +0x14 int32 valueB
+// @field RangeRecord +0x18 int32 maxWithLimitC
+// @field RangeRecord +0x1C int32 valueD
+// @field RangeRecord +0x20 uint8_t flagALessThanLimit
+// @field RangeRecord +0x21 uint8_t flagBGreaterThanMin
+void fn_00441AC0(void* self, void* out) {
+    // x87 path: ((double)r - S->+0x110) * S->+0x120 + S->+0x118 + mem_0092BD70, then fistp to int32 (round-to-nearest; INT32_MIN if out of range/NaN).
+    auto scaleRound = [self](int32_t r) -> int32_t {
+        void* s = lift_field<void*>(self, 0x48);
+        double v = static_cast<double>(r);
+        v = v - lift_field<double>(s, 0x110);
+        v = v * lift_field<double>(s, 0x120);
+        v = v + lift_field<double>(s, 0x118);
+        v = v + mem_0092BD70;
+        const double rounded = std::nearbyint(v);
+        if (!(rounded >= -2147483648.0 && rounded <= 2147483647.0)) {
+            return INT32_MIN;
+        }
+        return static_cast<int32_t>(rounded);
+    };
+
+    const int32_t a = scaleRound(ext_00441020(self));
+    const int32_t b = scaleRound(ext_00441040(self));
+    const int32_t c = scaleRound(ext_00441060(self));
+    const int32_t d = scaleRound(ext_00441090(self));
+
+    void* s = lift_field<void*>(self, 0x48);
+    const int32_t limit = lift_field<int32_t>(s, 0xFC);
+
+    const int32_t maxAL = (a > limit) ? a : limit;
+    const int32_t oldMin = lift_field<int32_t>(out, 0x08);
+
+    lift_field<int32_t>(out, 0x04) += 1;
+    lift_field<int32_t>(out, 0x00) = maxAL;
+    lift_field<int32_t>(out, 0x0C) -= 1;
+    lift_field<int32_t>(out, 0x08) = (oldMin < b) ? oldMin : b;
+    lift_field<int32_t>(out, 0x10) = maxAL;
+    lift_field<int32_t>(out, 0x14) = b;
+    lift_field<int32_t>(out, 0x18) = (c > limit) ? c : limit;
+    lift_field<int32_t>(out, 0x1C) = d;
+    lift_field<uint8_t>(out, 0x20) = static_cast<uint8_t>(a < limit);
+    lift_field<uint8_t>(out, 0x21) = static_cast<uint8_t>(b > oldMin);
+}
+} // namespace lift_00441AC0

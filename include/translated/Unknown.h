@@ -1885,6 +1885,7 @@ struct Unknown_Fields {
     // +0x48  float field_0x48         (bulk-copied)  (evidence: 0x00506310) // CONFLICT: multiple definitions at +0x48
     // +0x48  uint32_t                 baseIndex  (evidence: 0x00796660) // CONFLICT: multiple definitions at +0x48
     // +0x48  float                    comp0  (evidence: 0x0062E2D0) // CONFLICT: multiple definitions at +0x48
+    // +0x48  ... sub-object S offsets used: +0xFC int32 (limit), +0x110 double, +0x118 double, +0x120 double  (evidence: 0x00441AC0) // CONFLICT: multiple definitions at +0x48
     // +0x48  std::uint32_t            end  (evidence: 0x00790EE0) // CONFLICT: multiple definitions at +0x48
     // +0x48  BYTE                     field_0x48  (evidence: 0x006B43F0) // CONFLICT: multiple definitions at +0x48
     // +0x48  DWORD                    field_0x48  (evidence: 0x005B3500, 0x00660B40, 0x006ACFE0, 0x006B2AC0) // CONFLICT: multiple definitions at +0x48
@@ -1898,7 +1899,7 @@ struct Unknown_Fields {
     // +0x48  uint32_t*                field_0x48  (evidence: 0x0042F970) // CONFLICT: multiple definitions at +0x48
     // +0x48  uint8_t                  field_0x48  (evidence: 0x004155E0, 0x004919B0, 0x004E7F30, 0x00624B70, 0x00669AD0, 0x00669B10) // CONFLICT: multiple definitions at +0x48
     // +0x48  uint8_t[6]               field_0x48  (evidence: 0x007149E0) // CONFLICT: multiple definitions at +0x48
-    // +0x48  void*                    field_0x48  (evidence: 0x00486520, 0x004FDC80, 0x005B1CA0, 0x00660C10) // CONFLICT: multiple definitions at +0x48
+    // +0x48  void*                    field_0x48  (evidence: 0x00441AC0, 0x00486520, 0x004FDC80, 0x005B1CA0, 0x00660C10) // CONFLICT: multiple definitions at +0x48
     // +0x48  void* field_0x48 (embedded sub-object, copied via fn_0041CF50)  (evidence: 0x00685890) // CONFLICT: multiple definitions at +0x48
     // +0x48  uint8_t* field_0x48 (pointer to sub-object; +0x1B4 is passed to the pen lookup)  (evidence: 0x004425C0) // CONFLICT: multiple definitions at +0x48
     // +0x48  void*                    quadric  (evidence: 0x0053BA10, 0x0053C060) // CONFLICT: multiple definitions at +0x48
