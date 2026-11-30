@@ -4925,3 +4925,25 @@ extern void fn_00541000(void* self, int32_t width, int32_t height) {
     }
 }
 } // namespace lift_00541000
+
+// [0x00541220] sub_00541220 (50 bytes)
+namespace lift_00541220 {
+extern void __thiscall ext_00541000(void* self, int32_t width, int32_t height);
+
+// @name ViewportManager::setSplitViewAndRelayout
+// @class ViewportManager
+// @summary Sets the split-view flag at +0x108, updates viewport pane rects via ext_00541000 using dimensions at +0x134/+0x138, and copies +0xf8 to +0xfc.
+// @field ViewportManager +0xf8 DWORD field_0xf8
+// @field ViewportManager +0xfc DWORD field_0xfc
+// @field ViewportManager +0x108 DWORD field_0x108
+// @field ViewportManager +0x134 int32_t width
+// @field ViewportManager +0x138 int32_t height
+
+void __thiscall fn_00541220(void* self, DWORD arg1) {
+    lift_field<DWORD>(self, 0x108) = arg1;
+    int32_t width = lift_field<int32_t>(self, 0x134);
+    int32_t height = lift_field<int32_t>(self, 0x138);
+    ext_00541000(self, width, height);
+    lift_field<DWORD>(self, 0xfc) = lift_field<DWORD>(self, 0xf8);
+}
+} // namespace lift_00541220
