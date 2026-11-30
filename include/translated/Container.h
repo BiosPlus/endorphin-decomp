@@ -19,6 +19,7 @@ struct Container_Fields {
     // +0x8   uint32_t*                begin  (evidence: 0x00412E60) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 buffer  (evidence: 0x00491910) // CONFLICT: multiple definitions at +0x8
     // +0x8   DWORD                    end  (evidence: 0x004BC4B0, 0x006752D0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    end  (evidence: 0x004775A0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 end_ptr  (evidence: 0x004B4930) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 field_0x08  (evidence: 0x00410D40, 0x004E3140, 0x00505D50, 0x00536230, 0x00586BE0, 0x005DFC70) // CONFLICT: multiple definitions at +0x8
     // +0x8   uintptr_t                field_0x08  (evidence: 0x004B6680) // CONFLICT: multiple definitions at +0x8

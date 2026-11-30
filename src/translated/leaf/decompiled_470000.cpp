@@ -5581,3 +5581,41 @@ void fn_00472D80(void* self) {
     ext_0065C650(cs);
 }
 } // namespace lift_00472D80
+
+// [0x004775A0] sub_004775A0 (178 bytes)
+namespace lift_004775A0 {
+extern uint8_t __thiscall ext_00476940(const void* self, const void* other);
+extern int mem_00925134;
+extern int mem_00924FDC;
+extern int mem_00924FF4;
+
+struct StdString28 { uint8_t bytes[0x1C]; };
+
+// @name remove_copy_if_string_equal
+// @summary Copies each std::string in [first,last) that is not equal-or-dot-prefixed by the given string into a checked-iterator destination, returning the final iterator.
+// @field CheckedIterator +0x00 void* container
+// @field CheckedIterator +0x04 void* ptr
+// @field Container +0x08 void* end
+struct CheckedIter { void* container; void* ptr; };
+
+CheckedIter* __cdecl fn_004775A0(CheckedIter* out, uint8_t* first, uint8_t* last,
+                                 void* dst_container, uint8_t* dst_ptr, StdString28 pattern) {
+    auto assign = *reinterpret_cast<void* (__thiscall**)(void*, const void*)>(0x00924FDC);
+    auto dtor = *reinterpret_cast<void (__thiscall**)(void*)>(0x00924FF4);
+
+    auto invalid = *reinterpret_cast<void (__cdecl**)()>(0x00925134);
+    while (first != last) {
+        if (!ext_00476940(&pattern, first)) {
+            if (!dst_container) invalid();
+            if (dst_ptr >= *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(dst_container) + 8)) invalid();
+            assign(dst_ptr, first);
+            dst_ptr += 0x1C;
+        }
+        first += 0x1C;
+    }
+    out->container = dst_container;
+    out->ptr = dst_ptr;
+    dtor(&pattern);
+    return out;
+}
+} // namespace lift_004775A0
