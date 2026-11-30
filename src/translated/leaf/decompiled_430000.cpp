@@ -7497,3 +7497,56 @@ void fn_0043DA60(void* self) {
     }
 }
 } // namespace lift_0043DA60
+
+// [0x00435EF0] sub_00435EF0 (168 bytes)
+namespace lift_00435EF0 {
+// Known callee 0x0046FAD0: sub_0046FAD0 (Destroys two std::string members at +0x1c and +0x00)
+extern void ext_0046FAD0(void* self);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2();
+// MSVCP80 basic_string copy-constructor IAT slot (call dword ptr [0x924fe0])
+extern void* mem_00924FE0;
+
+// @name Unknown::CopyStringPairsFrom_00435EF0
+// @class Unknown
+// @summary Copy-constructs two std::string members (+0x00 and +0x1c) of each 0x38-byte element in an array from a source object; on exception destroys already-built elements and rethrows.
+// @field Unknown +0x00 std::string str0
+// @field Unknown +0x1c std::string str1
+
+namespace {
+
+using StringCopyCtor = void(__thiscall*)(void* self, const void* src);
+
+constexpr std::size_t kElemStride = 0x38;
+constexpr std::size_t kStrB = 0x1c;
+
+inline void copyStringAt(void* dst, const void* src) {
+    (*reinterpret_cast<StringCopyCtor*>(&mem_00924FE0))(dst, src);
+}
+
+} // namespace
+
+void fn_00435EF0(void* self, std::uint32_t count, const void* src) {
+    auto* base = static_cast<std::uint8_t*>(self);
+    auto* cur = base;
+    std::uint32_t remaining = count;
+
+    try {
+        while (remaining != 0) {
+            --remaining;
+            if (cur != nullptr) {
+                copyStringAt(cur, src);
+                copyStringAt(cur + kStrB,
+                             static_cast<const std::uint8_t*>(src) + kStrB);
+            }
+            cur += kElemStride;
+        }
+    } catch (...) {
+        // Destroy every element fully constructed before the failing one.
+        for (std::uint8_t* p = base; p != cur; p += kElemStride) {
+            ext_0046FAD0(p);
+        }
+        throw;
+    }
+}
+} // namespace lift_00435EF0

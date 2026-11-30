@@ -168,6 +168,7 @@ struct Unknown_Fields {
     // +0x0   float                    src_x  (evidence: 0x007C8490, 0x007CA310, 0x007CAF70) // CONFLICT: multiple definitions at +0x0
     // +0x0   char*                    str  (evidence: 0x006BA2F0) // CONFLICT: multiple definitions at +0x0
     // +0x0   std::string              str  (evidence: 0x004CF910) // CONFLICT: multiple definitions at +0x0
+    // +0x0   std::string              str0  (evidence: 0x00435EF0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint8_t* field_0x00 (pointer to range-holder struct)  (evidence: 0x0067A670, 0x0067F8F0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void* sortedVector (dereferenced; passed as ECX to sub_00475960)  (evidence: 0x00526CC0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    subobj  (evidence: 0x0079E130, 0x0079E2E0) // CONFLICT: multiple definitions at +0x0
@@ -1033,6 +1034,7 @@ struct Unknown_Fields {
     // +0x1C  uint32_t                 rangeEnd  (evidence: 0x00466BA0) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  void*                    selfLink  (evidence: 0x007B2220) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  SrcStream*               src  (evidence: 0x007C1F90) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  std::string              str1  (evidence: 0x00435EF0) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  uint32_t                 stringPairsHead  (evidence: 0x004F0430) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  uint32_t                 table  (evidence: 0x007D4720) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  float                    vec_y  (evidence: 0x004CC610) // CONFLICT: multiple definitions at +0x1C
