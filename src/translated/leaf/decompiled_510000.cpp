@@ -3817,3 +3817,48 @@ void fn_005114D0(void* self, uint32_t a1) {
     reinterpret_cast<VSlotArgFn>(vt[3])(obj, reinterpret_cast<uintptr_t>(child));
 }
 } // namespace lift_005114D0
+
+// [0x0051C820]
+namespace lift_0051C820 {
+// Callee 0x0051C440: __thiscall(this, const float* key) -> bool (callee pops 4 bytes).
+extern bool __thiscall ext_0051C440(void* self, const float* key);
+// Callee 0x00664840: formats a float into a std::string at the sret slot; returns the slot.
+extern void* ext_00664840(void* out_str, float value);
+// Callee 0x0051A210: returns the address of the lazily-initialized static string (cdecl, no args).
+extern void* ext_0051A210();
+// Callee 0x004142E0: __thiscall(this, arg1, arg2), two stack args.
+extern void __thiscall ext_004142E0(void* self, void* a, void* b);
+// Callee 0x006A6DD2: MSVCR80!_CxxThrowException thunk (object, throw info).
+extern void ext_006A6DD2(void* exc_obj, const void* throw_info);
+
+// Throw-info descriptor for the exception raised below (asm: push 0x9d1278).
+#define LIFT_EXC_THROW_INFO_0051C820 reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278u))
+
+// @name Vector::insertSortedFloatUniqueOrThrow
+// @class Vector
+// @summary Inserts *a (as a float key) into the sorted vector if absent and returns true; otherwise returns false, or when flag is set builds a message from *a and throws.
+bool __thiscall fn_0051C820(void* self, const float* a, const float* b, uint8_t flag) {
+    // Local copy of *a used as the insertion key.
+    float key = *a;
+    if (ext_0051C440(self, &key)) {
+        return true;
+    }
+
+    // Original asm reads *b unconditionally and stores it in a stack slot; the value is not otherwise used.
+    (void)*b;
+
+    if (flag == 0) {
+        return false;
+    }
+
+    // Error path: format a message from *a, then throw.
+    uint8_t str_buf[0x1C] = {};
+    uint8_t exc_obj[0x20] = {};
+
+    void* formatted = ext_00664840(str_buf, *a);
+    void* static_str = ext_0051A210();
+    ext_004142E0(exc_obj + 4, static_str, formatted);
+    ext_006A6DD2(exc_obj, LIFT_EXC_THROW_INFO_0051C820);
+    return false;
+}
+} // namespace lift_0051C820
