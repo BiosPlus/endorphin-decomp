@@ -6751,3 +6751,106 @@ void fn_0055C880(void* self) {
     }
 }
 } // namespace lift_0055C880
+
+// [0x0055C4E0]
+namespace lift_0055C4E0 {
+// @name TreeIterator::decrement
+// @class TreeIterator
+// @summary Decrements a red-black tree iterator to the previous in-order node, invoking _invalid_parameter_noinfo on invalid state.
+// @field TreeIterator +0x00 void* container
+// @field TreeIterator +0x04 TreeNode* node
+
+
+extern void (*mem_00925134)(void);
+
+void __thiscall sub_0055C4E0(void* self) {
+    auto* it = static_cast<uint8_t*>(self);
+    auto invalid_param = mem_00925134;
+
+    if (lift_field<uint32_t>(it, 0x0) == 0) {
+        invalid_param();
+    }
+
+    uint8_t* node = lift_field<uint8_t*>(it, 0x4);
+    if (lift_field<uint8_t>(node, 0x15) != 0) {
+        node = lift_field<uint8_t*>(node, 0x8);
+        lift_field<uint8_t*>(it, 0x4) = node;
+        if (lift_field<uint8_t>(node, 0x15) != 0) {
+            invalid_param();
+        }
+        return;
+    }
+
+    uint8_t* left = lift_field<uint8_t*>(node, 0x0);
+    if (lift_field<uint8_t>(left, 0x15) == 0) {
+        uint8_t* right = lift_field<uint8_t*>(left, 0x8);
+        while (lift_field<uint8_t>(right, 0x15) == 0) {
+            left = right;
+            right = lift_field<uint8_t*>(left, 0x8);
+        }
+        lift_field<uint8_t*>(it, 0x4) = left;
+        return;
+    }
+
+    uint8_t* parent = lift_field<uint8_t*>(node, 0x4);
+    while (lift_field<uint8_t>(parent, 0x15) == 0 &&
+           lift_field<uint8_t*>(it, 0x4) == lift_field<uint8_t*>(parent, 0x0)) {
+        lift_field<uint8_t*>(it, 0x4) = parent;
+        parent = lift_field<uint8_t*>(parent, 0x4);
+    }
+
+    if (lift_field<uint8_t>(lift_field<uint8_t*>(it, 0x4), 0x15) != 0) {
+        invalid_param();
+        return;
+    }
+
+    lift_field<uint8_t*>(it, 0x4) = parent;
+}
+} // namespace lift_0055C4E0
+
+// [0x0055CF90]
+namespace lift_0055CF90 {
+extern void* __thiscall ext_0055CF10(void* self, const void* key);
+extern void (*mem_00925134)();
+
+// @name TreeBuilder::buildHierarchy
+// @class TreeBuilder
+// @summary Recursively inserts a node's key into the target parent and processes its children.
+// @field Node +0x1D0 void* children_vec_0x1D0
+// @field Node +0x1D4 uint32_t* children_begin
+// @field Node +0x1D8 uint32_t* children_end
+void __thiscall fn_0055CF90(void* self, void* node, void* parent) {
+    void** vtable = *reinterpret_cast<void***>(node);
+    using GetKeyFn = const void*(__thiscall*)(void*);
+    const void* key = reinterpret_cast<GetKeyFn>(vtable[0x24 / 4])(node);
+
+    void* new_parent = ext_0055CF10(parent, key);
+
+    uint8_t* vec = reinterpret_cast<uint8_t*>(node) + 0x1D0;
+    uint32_t* it = *reinterpret_cast<uint32_t**>(vec + 0x4);
+    uint32_t* end = *reinterpret_cast<uint32_t**>(vec + 0x8);
+    if (it > end) {
+        mem_00925134();
+    }
+
+    while (true) {
+        end = *reinterpret_cast<uint32_t**>(vec + 0x8);
+        uint32_t* begin = *reinterpret_cast<uint32_t**>(vec + 0x4);
+        if (begin > end) {
+            mem_00925134();
+        }
+        if (it == end) {
+            break;
+        }
+        if (it >= *reinterpret_cast<uint32_t**>(vec + 0x8)) {
+            mem_00925134();
+        }
+        void* child = reinterpret_cast<void*>(static_cast<uintptr_t>(*it));
+        fn_0055CF90(self, child, new_parent);
+        if (it >= *reinterpret_cast<uint32_t**>(vec + 0x8)) {
+            mem_00925134();
+        }
+        ++it;
+    }
+}
+} // namespace lift_0055CF90
