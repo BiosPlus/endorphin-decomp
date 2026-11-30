@@ -9215,3 +9215,91 @@ void __thiscall fn_0043D050(void* self, int mode, int amount, int arg3) {
     ext_006A65FE(self, mode, result, arg3);
 }
 } // namespace lift_0043D050
+
+// [0x00435B50] Unknown::forwardChildSubobjects_00435B50 (287 bytes)
+namespace lift_00435B50 {
+// Known callee 0x004470D0: Object::ForwardSubobjectToGlobal (fastcall, this in ecx).
+extern void ext_004470D0(void* self);
+// Known callee 0x0045E8A0: Unknown::forwardSubobjects_0045E8A0 (thiscall, this in ecx).
+extern void ext_0045E8A0(void* self);
+// Known callee 0x004609C0: ForwardSubobjectArg_004609C0 (thiscall, this in ecx).
+extern void ext_004609C0(void* self);
+// Known callee 0x0044BD20: Unknown::forwardSubobjectAddrs_0044BD20 (thiscall, this in ecx).
+extern void ext_0044BD20(void* self);
+// Allocator thunk 0x006A5C62 -> MFC80!ord_762 (cdecl, byte count, returns block).
+extern void* ext_006A5C62(size_t size);
+// Known callee 0x0041B3D0: Unknown::initBrushedSubobjects_0041B3D0 (thiscall, this in ecx, one stack arg).
+extern void* ext_0041B3D0(void* self, uint32_t arg);
+// Thunk 0x006A6532 -> MFC80!ord_3109 (object in ecx, three stack args, returns BOOL-like).
+extern int ext_006A6532(void* thisObj, uint32_t a0, uint32_t a1, uint32_t a2);
+// Thunk 0x006A5E72 -> MFC80!ord_6090 (object in ecx, one stack arg).
+extern void ext_006A5E72(void* thisObj, uint32_t a0);
+extern int mem_0093A078;
+extern int mem_0093A068;
+extern int mem_00925668;   // USER32!RedrawWindow IAT slot
+
+// Read the vtable slot at byte offset `off` of object `obj`.
+static inline void* lift_vslot(void* obj, ptrdiff_t off) {
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(vtbl) + off);
+}
+
+// @name Unknown::forwardChildSubobjects_00435B50
+// @class Unknown
+// @summary Forwards this+0x114, +0x108 and +0x110 to three global-forward helpers, then tail-calls ext_0044BD20 with this+0x100; the second entry at 0x00435B80 is an SEH-guarded init that creates the object at this+0x124.
+// @field Unknown +0x100 void* field_0x100
+// @field Unknown +0x108 void* field_0x108
+// @field Unknown +0x110 void* field_0x110
+// @field Unknown +0x114 void* field_0x114
+// @field Unknown +0x124 void* field_0x124
+void fn_00435B50(void* self) {
+    ext_004470D0(lift_field<void*>(self, 0x114));
+    ext_0045E8A0(lift_field<void*>(self, 0x108));
+    ext_004609C0(lift_field<void*>(self, 0x110));
+    // asm: mov ecx,[self+0x100]; pop esi; jmp ext_0044BD20  (tail call)
+    ext_0044BD20(lift_field<void*>(self, 0x100));
+}
+
+// Second entry at 0x00435B80 (same byte range as above, reached separately).
+// The SEH frame push/pop through fs:[0] and the state-number writes are dropped
+// (no portable equivalent). The SEH handler at 0x00876A9A is not modelled.
+void fn_00435B80(void* self) {
+    if (lift_field<void*>(self, 0x124) != nullptr) {
+        return;
+    }
+
+    void* alloc = ext_006A5C62(0x208);
+    void* obj = nullptr;
+    if (alloc != nullptr) {
+        obj = ext_0041B3D0(alloc, 0);
+    }
+
+    // Re-read of this+0x124 (still null unless ext_0041B3D0 changed it).
+    void* old = lift_field<void*>(self, 0x124);
+    if (obj != old && old != nullptr) {
+        // vtable slot +0x04, called with arg 1 (scalar deleting destructor).
+        auto release = reinterpret_cast<void (*)(void*, uint32_t)>(lift_vslot(old, 0x04));
+        release(old, 1);
+    }
+    lift_field<void*>(self, 0x124) = obj;
+
+    int ok = ext_006A6532(reinterpret_cast<void*>(static_cast<uintptr_t>(0x00AD6BC8)),
+                          static_cast<uint32_t>(mem_0093A068),
+                          static_cast<uint32_t>(mem_0093A078),
+                          1);
+    lift_field<uint8_t>(obj, 0x11C) = (ok != 0) ? 1 : 0;
+
+    void* obj2 = lift_field<void*>(self, 0x124);
+    using VFn = void (*)(void*, uint32_t, uint32_t);
+    reinterpret_cast<VFn>(lift_vslot(obj2, 0x13C))(obj2, 0x320, 0);
+
+    ext_006A5E72(lift_field<void*>(self, 0x124), 5);
+
+    void* child = lift_field<void*>(self, 0x100);
+    if (child != nullptr) {
+        void* hwnd = lift_field<void*>(child, 0x20);
+        using RedrawFn = int(__stdcall*)(void*, void*, void*, uint32_t);
+        (*reinterpret_cast<RedrawFn*>(&mem_00925668))(hwnd, nullptr, nullptr, 0x105);
+    }
+}
+} // namespace lift_00435B50
