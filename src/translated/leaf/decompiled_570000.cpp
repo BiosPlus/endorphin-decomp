@@ -5107,3 +5107,69 @@ void fn_005772B0(void* self, void* os, int index) {
     writeCharRange(self, os, rec, 0x6E8);
 }
 } // namespace lift_005772B0
+
+// [0x00572590]
+namespace lift_00572590 {
+// @name Vec3Vector::Vec3Vector
+// @class Vec3Vector
+// @summary Copy constructor for a std::vector of 12-byte (3 x float) elements.
+// @field Vec3Vector +0x04 void* _Myfirst
+// @field Vec3Vector +0x08 void* _Mylast
+// @field Vec3Vector +0x0c void* _Myend
+
+
+extern void ext_00405FB0(void* self);
+extern void* ext_00539490(uint32_t count);
+extern void* ext_00539800(const void* src_begin, const void* src_end, void* dst);
+extern void ext_00436F30(void* self);
+extern void ext_006A6DD2(void);
+extern void (*mem_00925134)(void);
+
+void* __thiscall fn_00572590(void* self, const void* other) {
+    uint8_t* other_bytes = reinterpret_cast<uint8_t*>(const_cast<void*>(other));
+    uint8_t* other_first = *reinterpret_cast<uint8_t**>(other_bytes + 0x04);
+
+    uint32_t count = 0;
+    if (other_first != nullptr) {
+        uint8_t* other_last = *reinterpret_cast<uint8_t**>(other_bytes + 0x08);
+        int32_t byte_diff = static_cast<int32_t>(other_last - other_first);
+        count = static_cast<uint32_t>(byte_diff / 12);
+    }
+
+    uint8_t* self_bytes = reinterpret_cast<uint8_t*>(self);
+    *reinterpret_cast<void**>(self_bytes + 0x04) = nullptr;
+    *reinterpret_cast<void**>(self_bytes + 0x08) = nullptr;
+    *reinterpret_cast<void**>(self_bytes + 0x0c) = nullptr;
+
+    if (count == 0) {
+        return self;
+    }
+
+    if (count > 0x15555555u) {
+        ext_00405FB0(self);
+    }
+
+    uint8_t* buf = static_cast<uint8_t*>(ext_00539490(count));
+    *reinterpret_cast<void**>(self_bytes + 0x04) = buf;
+    *reinterpret_cast<void**>(self_bytes + 0x08) = buf;
+    *reinterpret_cast<void**>(self_bytes + 0x0c) = buf + count * 12;
+
+    try {
+        uint8_t* other_last = *reinterpret_cast<uint8_t**>(other_bytes + 0x08);
+        if (other_first > other_last) {
+            mem_00925134();
+        }
+        other_first = *reinterpret_cast<uint8_t**>(other_bytes + 0x04);
+        if (other_first > *reinterpret_cast<uint8_t**>(other_bytes + 0x08)) {
+            mem_00925134();
+        }
+        void* new_last = ext_00539800(other_first, other_last, buf);
+        *reinterpret_cast<void**>(self_bytes + 0x08) = new_last;
+    } catch (...) {
+        ext_00436F30(self);
+        ext_006A6DD2();
+    }
+
+    return self;
+}
+} // namespace lift_00572590
