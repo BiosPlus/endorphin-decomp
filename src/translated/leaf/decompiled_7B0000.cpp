@@ -4451,3 +4451,31 @@ void fn_007B7D10(uint32_t* outWord, int32_t* outDword) {
     }
 }
 } // namespace lift_007B7D10
+
+// [0x007B7F20]
+namespace lift_007B7F20 {
+// @name readStreamQuadWordOrFail
+// @summary Initializes an 8-byte output buffer with default constants and reads up to four 16-bit words from the stream, aborting early if mem_00B61218 is set without mem_00B61219.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x02 uint16_t field_0x02
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x06 uint16_t field_0x06
+
+extern uint16_t ext_007B77D0(void);
+extern uint32_t mem_00999750;
+extern uint32_t mem_00999754;
+extern uint8_t mem_00B61218;
+extern uint8_t mem_00B61219;
+
+extern void fn_007B7F20(void* dst) {
+    lift_field<uint32_t>(dst, 0x0) = mem_00999750;
+    lift_field<uint32_t>(dst, 0x4) = mem_00999754;
+
+    for (size_t offset = 0; offset <= 0x6; offset += 2) {
+        lift_field<uint16_t>(dst, offset) = ext_007B77D0();
+        if (offset < 0x6 && mem_00B61218 != 0 && mem_00B61219 == 0) {
+            return;
+        }
+    }
+}
+} // namespace lift_007B7F20
