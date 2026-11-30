@@ -2324,3 +2324,41 @@ uint32_t __cdecl sub_00860700(void) {
     return 1;
 }
 } // namespace lift_00860700
+
+// [0x008688E0] sub_008688E0 (272 bytes)
+namespace lift_008688E0 {
+// @name applyTTableRoundBlocks_008688E0
+// @summary For each 16-byte block after the first 16 bytes of a buffer, applies a table-driven byte-mix (four 256-entry uint32 T-tables) in place; returns 0.
+
+extern const uint32_t mem_00AC2880[256];
+extern const uint32_t mem_00AC2C80[256];
+extern const uint32_t mem_00AC3080[256];
+extern const uint32_t mem_00AC3480[256];
+
+// state: byte buffer; blockCount: number of 16-byte blocks to process (<= 1 is a no-op).
+// Processes n-1 blocks starting at state + 0x10, stride 16.
+int __cdecl fn_008688E0(uint8_t* state, int32_t blockCount)
+{
+    if (blockCount <= 1) {
+        return 0;
+    }
+
+    uint8_t* block = state + 0x10;
+    for (int32_t remaining = blockCount - 1; remaining != 0; --remaining, block += 16) {
+        uint8_t s[16];
+        memcpy(s, block, sizeof(s));
+
+        const uint32_t w0 = mem_00AC3480[s[3]]  ^ mem_00AC3080[s[2]]  ^ mem_00AC2C80[s[1]]  ^ mem_00AC2880[s[0]];
+        const uint32_t w1 = mem_00AC3480[s[7]]  ^ mem_00AC3080[s[6]]  ^ mem_00AC2C80[s[5]]  ^ mem_00AC2880[s[4]];
+        const uint32_t w2 = mem_00AC3480[s[11]] ^ mem_00AC3080[s[10]] ^ mem_00AC2C80[s[9]]  ^ mem_00AC2880[s[8]];
+        const uint32_t w3 = mem_00AC3480[s[15]] ^ mem_00AC3080[s[14]] ^ mem_00AC2C80[s[13]] ^ mem_00AC2880[s[12]];
+
+        memcpy(block + 0,  &w0, sizeof(uint32_t));
+        memcpy(block + 4,  &w1, sizeof(uint32_t));
+        memcpy(block + 8,  &w2, sizeof(uint32_t));
+        memcpy(block + 12, &w3, sizeof(uint32_t));
+    }
+
+    return 0;
+}
+} // namespace lift_008688E0
