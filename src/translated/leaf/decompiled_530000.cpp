@@ -4417,3 +4417,146 @@ void fn_00536AB0(void* self) {
     lift_field<uint32_t>(base, 0x00) = 0x00954474u;
 }
 } // namespace lift_00536AB0
+
+// [0x005317D0]
+namespace lift_005317D0 {
+// @name Unknown::processAndSelectNext
+// @class Unknown
+// @summary Processes an item under a critical section lock, updates state via sub-objects, and selects the next matching element in the list.
+// @field Unknown +0x10 void* field_0x10
+// @field Unknown +0x38 uint32_t field_0x38
+// @field Unknown +0x4c void* field_0x4c
+// @field Unknown +0x54 uint32_t field_0x54
+// @field Unknown +0x58 uint32_t* field_0x58
+// @field Unknown +0x5c uint32_t* field_0x5c
+// @field Unknown +0x68 void* field_0x68
+
+extern void ext_0065C640(void* self);
+extern void ext_00540F00(void* self, uint32_t arg0, uint32_t arg1);
+extern void ext_0065C650(void* self);
+extern uint32_t ext_00543620(void* self, uint32_t* arg0, uint32_t arg1);
+extern int32_t ext_00543530(void* self, uint32_t* arg0, uint32_t arg1);
+extern uint32_t* ext_00489320(void* self, uint32_t* out);
+extern void ext_00530290(void* self, uint32_t arg0);
+
+extern void (*mem_00925134)(void);
+
+void fn_005317D0(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2) {
+    void* obj10 = lift_field<void*>(self, 0x10);
+    void** vtbl10 = *reinterpret_cast<void***>(obj10);
+    using Fn1D8 = void* (__thiscall*)(void*);
+    void* lock = reinterpret_cast<Fn1D8>(vtbl10[0x1d8 / 4])(obj10);
+
+    ext_0065C640(lock);
+    uint8_t* obj10_9c = reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0x10)) + 0x9c;
+    ext_00540F00(obj10_9c, arg1, arg2);
+    ext_0065C650(lock);
+
+    obj10 = lift_field<void*>(self, 0x10);
+    vtbl10 = *reinterpret_cast<void***>(obj10);
+    using Fn1DC = void (__thiscall*)(void*);
+    reinterpret_cast<Fn1DC>(vtbl10[0x1dc / 4])(obj10);
+
+    void* obj4c = lift_field<void*>(self, 0x4c);
+    uint32_t status = ext_00543620(obj4c, &arg1, arg0);
+    if (status == 0) {
+        void* obj68 = lift_field<void*>(self, 0x68);
+        int32_t idx = ext_00543530(obj68, &arg1, arg0);
+        if (idx >= 0) {
+            obj4c = lift_field<void*>(self, 0x4c);
+            void** vtbl4c = *reinterpret_cast<void***>(obj4c);
+            using Fn70 = void (__thiscall*)(void*, uint32_t*, int32_t);
+            reinterpret_cast<Fn70>(vtbl4c[0x70 / 4])(obj4c, &arg1, idx);
+
+            obj4c = lift_field<void*>(self, 0x4c);
+            uint32_t status2 = ext_00543620(obj4c, &arg1, arg0);
+            bool hasError = (status2 != 0);
+
+            obj10 = lift_field<void*>(self, 0x10);
+            vtbl10 = *reinterpret_cast<void***>(obj10);
+            using Fn1E0 = void (__thiscall*)(void*);
+            reinterpret_cast<Fn1E0>(vtbl10[0x1e0 / 4])(obj10);
+
+            if (!hasError) {
+                obj4c = lift_field<void*>(self, 0x4c);
+                vtbl4c = *reinterpret_cast<void***>(obj4c);
+                using Fn38 = uint8_t (__thiscall*)(void*);
+                if (reinterpret_cast<Fn38>(vtbl4c[0x38 / 4])(obj4c) != 0) {
+                    uint32_t target = lift_field<uint32_t>(self, 0x38);
+                    uint8_t* vec = reinterpret_cast<uint8_t*>(self) + 0x54;
+                    uint32_t cursor[2] = {0, 0};
+                    ext_00489320(vec, cursor);
+
+                    for (;;) {
+                        uint32_t* begin = lift_field<uint32_t*>(self, 0x58);
+                        uint32_t* end = lift_field<uint32_t*>(self, 0x5c);
+                        if (begin > end) {
+                            mem_00925134();
+                        }
+                        uint8_t* container = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(cursor[0]));
+                        if (!container || container != vec) {
+                            mem_00925134();
+                        }
+                        uint32_t* it = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(cursor[1]));
+                        if (it == end) {
+                            break;
+                        }
+                        if (!container) {
+                            mem_00925134();
+                        }
+                        uint32_t* containerEnd = lift_field<uint32_t*>(container, 0x8);
+                        if (it >= containerEnd) {
+                            mem_00925134();
+                        }
+                        if (*it == target) {
+                            if (it >= containerEnd) {
+                                mem_00925134();
+                            }
+                            uint32_t* next = it + 1;
+                            uint32_t* vecEnd = lift_field<uint32_t*>(vec, 0x8);
+                            if (lift_field<uint32_t*>(self, 0x58) > vecEnd) {
+                                mem_00925134();
+                            }
+                            if (container != vec) {
+                                mem_00925134();
+                            }
+                            uint8_t* nextContainer = container;
+                            if (next == vecEnd) {
+                                uint32_t tmpCursor[2] = {0, 0};
+                                uint32_t* res = ext_00489320(vec, tmpCursor);
+                                nextContainer = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(res[0]));
+                                next = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(res[1]));
+                            }
+                            if (!nextContainer) {
+                                mem_00925134();
+                            }
+                            if (next >= lift_field<uint32_t*>(nextContainer, 0x8)) {
+                                mem_00925134();
+                            }
+                            ext_00530290(self, *next);
+                            container = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(cursor[0]));
+                            it = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(cursor[1]));
+                        }
+                        if (it >= lift_field<uint32_t*>(container, 0x8)) {
+                            mem_00925134();
+                        }
+                        cursor[1] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(it + 1));
+                    }
+                }
+            }
+            goto finalize;
+        }
+    }
+
+    obj10 = lift_field<void*>(self, 0x10);
+    vtbl10 = *reinterpret_cast<void***>(obj10);
+    using Fn1E0 = void (__thiscall*)(void*);
+    reinterpret_cast<Fn1E0>(vtbl10[0x1e0 / 4])(obj10);
+
+finalize:
+    obj10 = lift_field<void*>(self, 0x10);
+    vtbl10 = *reinterpret_cast<void***>(obj10);
+    using Fn158 = void (__thiscall*)(void*, uint32_t);
+    reinterpret_cast<Fn158>(vtbl10[0x158 / 4])(obj10, 0);
+}
+} // namespace lift_005317D0
