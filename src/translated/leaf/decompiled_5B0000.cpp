@@ -3511,3 +3511,71 @@ extern void* __thiscall fn_005B6610(void* self, void* src) {
     return self;
 }
 } // namespace lift_005B6610
+
+// [0x005BF5F0]
+namespace lift_005BF5F0 {
+// @name propagateToPeersAndHierarchy
+// @summary Iterates the intrusive list at +0x160 and forwards each peer (+0x28) to the owner (+0x20c->+0x228), sibling entries (+0x20c->+0x190->+0x1d4..+0x1d8), and ancestor chain based on flags at +0x19c..+0x19e.
+// @field Self +0x15c void* field_0x15c
+// @field Self +0x160 void* field_0x160
+// @field Self +0x20c void* field_0x20c
+
+extern void ext_005BED50(void* self, void* arg);
+extern void ext_00673C20(void* iter);
+extern void* mem_00925134;
+
+struct ListIter {
+    void* container;
+    void* node;
+};
+
+void __fastcall fn_005BF5F0(void* self) {
+    (void)mem_00925134;
+    uint8_t* s = static_cast<uint8_t*>(self);
+    void* end = lift_field<void*>(s, 0x160);
+    void* node = *static_cast<void**>(end);
+
+    void* link = lift_field<void*>(s, 0x20c);
+    if (!link) return;
+    if (lift_field<void*>(link, 0x22c) != self) return;
+    void* owner = lift_field<void*>(link, 0x228);
+    if (!owner) return;
+
+    ListIter iter{ s + 0x15c, node };
+
+    while (iter.node != end) {
+        uint8_t* peer = lift_field<uint8_t*>(iter.node, 0x28);
+
+        if (lift_field<uint8_t>(peer, 0x19c) == 0) {
+            ext_005BED50(owner, peer);
+        }
+
+        if (lift_field<uint8_t>(peer, 0x19d) == 0) {
+            void* cur_link = lift_field<void*>(s, 0x20c);
+            void* group = lift_field<void*>(cur_link, 0x190);
+            if (group) {
+                void** vec_begin = lift_field<void**>(group, 0x1d4);
+                void** vec_end = lift_field<void**>(group, 0x1d8);
+                for (void** it = vec_begin; it != vec_end; ++it) {
+                    void* item = *it;
+                    void* target = lift_field<void*>(item, 0x22c);
+                    if (target && target != owner) {
+                        ext_005BED50(target, peer);
+                    }
+                }
+            }
+        }
+
+        if (lift_field<uint8_t>(peer, 0x19e) == 0) {
+            void* cur = owner;
+            while (cur) {
+                ext_005BED50(cur, peer);
+                void* next_link = lift_field<void*>(cur, 0x20c);
+                cur = next_link ? lift_field<void*>(next_link, 0x228) : nullptr;
+            }
+        }
+
+        ext_00673C20(&iter);
+    }
+}
+} // namespace lift_005BF5F0

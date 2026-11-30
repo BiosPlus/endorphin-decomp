@@ -318,9 +318,11 @@ struct Self_Fields {
     // +0x158 BYTE field_0x158 (address taken only, passed to ext_00661A90; not dereferenced here)  (evidence: 0x005947B0, 0x0059DC60) // CONFLICT: multiple definitions at +0x158
     // +0x15C DWORD                    field_0x15C  (evidence: 0x007B1E20) // CONFLICT: multiple definitions at +0x15C
     // +0x15C uint32_t                 field_0x15C  (evidence: 0x00697290) // CONFLICT: multiple definitions at +0x15C
+    // +0x15C void*                    field_0x15c  (evidence: 0x005BF5F0) // CONFLICT: multiple definitions at +0x15C
     // +0x15C uint8_t                  tree_base  (evidence: 0x005BEC50) // CONFLICT: multiple definitions at +0x15C
     // +0x160 DWORD                    field_0x160  (evidence: 0x007B1E20) // CONFLICT: multiple definitions at +0x160
     // +0x160 uint8_t                  field_0x160  (evidence: 0x005A1070) // CONFLICT: multiple definitions at +0x160
+    // +0x160 void*                    field_0x160  (evidence: 0x005BF5F0) // CONFLICT: multiple definitions at +0x160
     // +0x160 uintptr_t                m_nTimerID  (evidence: 0x00430FA0) // CONFLICT: multiple definitions at +0x160
     // +0x160 void*                    tree_head  (evidence: 0x005BEC50) // CONFLICT: multiple definitions at +0x160
     // +0x164 float                    field_0x164  (evidence: 0x005AA890) // CONFLICT: multiple definitions at +0x164
@@ -343,7 +345,7 @@ struct Self_Fields {
     // +0x1E8 void*                    field_0x1e8  (evidence: 0x0041BE00)
     // +0x1EC void*                    field_0x1EC  (evidence: 0x0041BAE0)
     // +0x1FA uint8_t                  field_0x1fa  (evidence: 0x004D9BC0)
-    // +0x20C void*                    field_0x20c  (evidence: 0x004D9BC0)
+    // +0x20C void*                    field_0x20c  (evidence: 0x004D9BC0, 0x005BF5F0)
     // +0x228 uint32_t*                vecBegin  (evidence: 0x004A6D20)
     // +0x22C uint32_t*                vecEnd  (evidence: 0x004A6D20)
     // +0x238 uint8_t[]                field_0x238  (evidence: 0x005963F0)
