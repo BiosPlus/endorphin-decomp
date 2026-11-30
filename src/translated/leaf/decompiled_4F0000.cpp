@@ -4128,3 +4128,107 @@ void __thiscall fn_004F2390(void* self, void* arg0, int32_t* arg1) {
     *arg1 += count;
 }
 } // namespace lift_004F2390
+
+// [0x004F2590]
+namespace lift_004F2590 {
+// @name Unknown::rebuildItems_004F2590
+// @class Unknown
+// @summary Clears cached lists/trees, rebuilds items from +0x24[0]->+0xc via +0x60 map, and notifies +0x4c.
+// @field Unknown +0x24 void* vec_begin
+// @field Unknown +0x28 void* vec_end
+// @field Unknown +0x30 uint32_t item_count
+// @field Unknown +0x4c void* listener
+// @field Unknown +0x50 uint8_t list_0x50
+// @field Unknown +0x5c uint8_t is_rebuilding
+// @field Unknown +0x60 uint8_t map_0x60
+// @field Unknown +0x1c8 uint8_t field_0x1c8
+// @field Unknown +0x204 uint32_t field_0x204
+// @field Unknown +0x230 uint32_t field_0x230
+// @field Unknown +0x234 uint8_t tree_0x234
+// @field Unknown +0x240 uint8_t tree_0x240
+// @field Unknown +0x25c uint32_t field_0x25c
+
+
+extern void __thiscall ext_004AEE60(void* ecx);
+extern void __thiscall ext_005DF270(void* self, uint32_t node);
+extern uint8_t __thiscall ext_006872E0(void* self);
+extern std::string* __thiscall ext_00673960(void* self, std::string* out);
+extern void* __thiscall ext_004F1C50(void* self, void* key);
+extern bool __thiscall ext_004EF5E0(void* self, void* vec);
+extern void __thiscall ext_004F2390(void* self, void* arg0, int32_t* arg1);
+extern void __thiscall ext_004F1850(void* self, void* arg0);
+extern uint32_t mem_00925134;
+extern uint32_t mem_00924FF4;
+
+static void clear_rb_tree(uint8_t* tree) {
+    uint8_t* head = *reinterpret_cast<uint8_t**>(tree + 0x4);
+    uint32_t root = *reinterpret_cast<uint32_t*>(head + 0x4);
+    ext_005DF270(tree, root);
+    head = *reinterpret_cast<uint8_t**>(tree + 0x4);
+    *reinterpret_cast<uint8_t**>(head + 0x4) = head;
+    head = *reinterpret_cast<uint8_t**>(tree + 0x4);
+    *reinterpret_cast<uint32_t*>(tree + 0x8) = 0;
+    *reinterpret_cast<uint8_t**>(head + 0x0) = head;
+    head = *reinterpret_cast<uint8_t**>(tree + 0x4);
+    *reinterpret_cast<uint8_t**>(head + 0x8) = head;
+}
+
+void __thiscall fn_004F2590(void* self) {
+    (void)mem_00925134;
+    (void)mem_00924FF4;
+    uint8_t* esi = reinterpret_cast<uint8_t*>(self);
+
+    void* listener = *reinterpret_cast<void**>(esi + 0x4c);
+    *reinterpret_cast<uint8_t*>(esi + 0x5c) = 1;
+    void** vtbl = *reinterpret_cast<void***>(listener);
+    reinterpret_cast<void(__thiscall*)(void*)>(vtbl[2])(listener);
+
+    ext_004AEE60(esi + 0x50);
+
+    listener = *reinterpret_cast<void**>(esi + 0x4c);
+    *reinterpret_cast<uint32_t*>(esi + 0x25c) = 0;
+    vtbl = *reinterpret_cast<void***>(listener);
+    reinterpret_cast<void(__thiscall*)(void*)>(vtbl[1])(listener);
+
+    clear_rb_tree(esi + 0x234);
+    clear_rb_tree(esi + 0x240);
+
+    listener = *reinterpret_cast<void**>(esi + 0x4c);
+    vtbl = *reinterpret_cast<void***>(listener);
+    uint32_t item_count = *reinterpret_cast<uint32_t*>(esi + 0x30);
+    uint32_t res = reinterpret_cast<uint32_t(__thiscall*)(void*, void*, uint32_t, uint32_t)>(vtbl[0])(
+        listener, esi + 0x1c8, 0, 0);
+    *reinterpret_cast<uint32_t*>(esi + 0x230) = res;
+    *reinterpret_cast<uint32_t*>(esi + 0x204) = res;
+
+    if (item_count != 0) {
+        uint8_t** vec_begin = *reinterpret_cast<uint8_t***>(esi + 0x24);
+        uint8_t* ebx = vec_begin[0];
+        int32_t count = *reinterpret_cast<int32_t*>(ebx + 0x24);
+        for (int32_t idx = 0; idx < count; ++idx) {
+            uint8_t** inner_begin = *reinterpret_cast<uint8_t***>(ebx + 0xc);
+            uint8_t* edi = inner_begin[idx];
+            uint8_t** p40 = *reinterpret_cast<uint8_t***>(edi + 0x40);
+            uint8_t* ebp = p40[0];
+            if (ext_006872E0(ebp) != 0) {
+                std::string str;
+                std::string* s = ext_00673960(edi, &str);
+                void* mapped = ext_004F1C50(esi + 0x60, s);
+                if (ext_004EF5E0(esi, mapped)) {
+                    if (*reinterpret_cast<uint8_t*>(ebp + 0xb9) != 0 &&
+                        *reinterpret_cast<uint32_t*>(ebp + 0x48) == 0x15) {
+                        ext_004F2390(esi, mapped, &idx);
+                    } else {
+                        ext_004F1850(esi, mapped);
+                    }
+                }
+            }
+        }
+    }
+
+    listener = *reinterpret_cast<void**>(esi + 0x4c);
+    vtbl = *reinterpret_cast<void***>(listener);
+    reinterpret_cast<void(__thiscall*)(void*)>(vtbl[3])(listener);
+    *reinterpret_cast<uint8_t*>(esi + 0x5c) = 0;
+}
+} // namespace lift_004F2590
