@@ -6498,3 +6498,72 @@ void fn_00463B70(void* self) {
     ext_006A5F6E(self);
 }
 } // namespace lift_00463B70
+
+// [0x004605F0]
+namespace lift_004605F0 {
+void __thiscall ext_006A5E12(void* self);
+void __thiscall ext_006A5C6E(void* self);
+void* __cdecl ext_006A5C62(uint32_t size);
+void* __thiscall ext_00416CA0(void* self);
+void* __thiscall ext_00416820(void* self);
+void __thiscall ext_006A5E0C(void* self, void* arg);
+
+// @name Unknown::ctor_004605F0
+// @class Unknown
+// @summary Constructor initializing base MFC object, three embedded subobjects, two allocated helper objects (+0xAC, +0xB0), and registering them.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0xAC void* helper_0xAC
+// @field Unknown +0xB0 void* helper_0xB0
+// @field Unknown +0xB4 uint32_t field_0xB4
+// @field Unknown +0xB8 uint32_t subobj_0xB8_vtable
+// @field Unknown +0x10C uint32_t subobj_0x10C_vtable
+// @field Unknown +0x160 uint32_t subobj_0x160_vtable
+void* __thiscall fn_004605F0(void* self, uint32_t arg1) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    ext_006A5E12(self);
+    *reinterpret_cast<uint32_t*>(base + 0x00) = 0x0093822Cu;
+    *reinterpret_cast<uint32_t*>(base + 0xAC) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0xB0) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0xB4) = arg1;
+
+    auto init_subobj = [&](size_t offset) {
+        void* sub = base + offset;
+        ext_006A5C6E(sub);
+        *reinterpret_cast<uint32_t*>(sub) = 0x009287E4u;
+    };
+
+    init_subobj(0xB8);
+    init_subobj(0x10C);
+    init_subobj(0x160);
+
+    using ScalarDtorFn = void(__thiscall*)(void*, uint32_t);
+    auto replace_helper = [&](size_t offset, void* new_obj) {
+        void* old_obj = *reinterpret_cast<void**>(base + offset);
+        if (new_obj != old_obj && old_obj != nullptr) {
+            auto* vtable = *reinterpret_cast<uintptr_t**>(old_obj);
+            reinterpret_cast<ScalarDtorFn>(vtable[1])(old_obj, 1u);
+        }
+        *reinterpret_cast<void**>(base + offset) = new_obj;
+    };
+
+    void* alloc1 = ext_006A5C62(0x230u);
+    void* helper1 = alloc1 ? ext_00416CA0(alloc1) : nullptr;
+    replace_helper(0xAC, helper1);
+
+    void* alloc2 = ext_006A5C62(0x1DCu);
+    void* helper2 = alloc2 ? ext_00416820(alloc2) : nullptr;
+    replace_helper(0xB0, helper2);
+
+    void* h1 = *reinterpret_cast<void**>(base + 0xAC);
+    ext_006A5E0C(self, h1);
+    void* h2 = *reinterpret_cast<void**>(base + 0xB0);
+    ext_006A5E0C(self, h2);
+
+    uint32_t val = *reinterpret_cast<uint32_t*>(base + 0xB4);
+    *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(*reinterpret_cast<void**>(base + 0xAC)) + 0x88) = val;
+    *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(*reinterpret_cast<void**>(base + 0xB0)) + 0x184) = val;
+
+    return self;
+}
+} // namespace lift_004605F0
