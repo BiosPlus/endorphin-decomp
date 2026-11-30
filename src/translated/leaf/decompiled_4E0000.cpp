@@ -75,6 +75,7 @@ uint32_t __thiscall sub_004ECA40(void* self, uint32_t index) {
     return ptr + index * 8u;
 }
 } // namespace lift_004ECA40
+#include <utility>
 
 // [0x004EBE30] sub_004EBE30 (55 bytes)
 namespace lift_004EBE30 {
@@ -6022,3 +6023,84 @@ void __thiscall fn_004EC580(void* self) {
     ext_0049F8D0(base);
 }
 } // namespace lift_004EC580
+
+// [0x004E7B80] sub_004E7B80 (438 bytes)
+namespace lift_004E7B80 {
+extern void ext_004E75C0(void** first, void** mid, void** last, void* unused);
+extern uint8_t ext_004E7390(void* self, void* lhs, void* rhs);
+
+// @name partitionByMedianPivot_004E7B80
+// @summary Three-way partition of [first,last) around a median-of-nine pivot; writes the equal-to-pivot range [begin,end) to out[0], out[1].
+void fn_004E7B80(void*** out, void** first, void** last, void* cmp) {
+    void* c = cmp;
+    auto less = [&c](void* a, void* b) { return ext_004E7390(&c, a, b) != 0; };
+
+    void** P = first + (last - first) / 2;
+    ext_004E75C0(first, P, last - 1, cmp);
+    void** Q = P + 1;
+
+    if (first < P) {
+        do {
+            if (less(P[-1], *P)) break;
+            if (less(*P, P[-1])) break;
+            --P;
+        } while (first < P);
+    }
+
+    if (Q < last) {
+        do {
+            if (less(*Q, *P)) break;
+            if (less(*P, *Q)) break;
+            ++Q;
+        } while (Q < last);
+    }
+
+    void** I = Q;
+    void** J = P;
+
+    for (;;) {
+        while (I < last) {
+            if (less(*P, *I)) { ++I; continue; }
+            if (less(*I, *P)) break;
+            std::swap(*Q, *I);
+            ++Q;
+            ++I;
+        }
+
+        while (first < J) {
+            if (less(J[-1], *P)) { --J; continue; }
+            if (less(*P, J[-1])) break;
+            std::swap(P[-1], J[-1]);
+            --P;
+            --J;
+        }
+
+        if (J == first) {
+            if (I == last) break;
+            if (Q != I) {
+                std::swap(*P, *Q);
+            }
+            std::swap(*P, *I);
+            ++Q;
+            ++P;
+            ++I;
+        } else {
+            --J;
+            if (I == last) {
+                --P;
+                if (J != P) {
+                    std::swap(*P, *J);
+                }
+                std::swap(*P, Q[-1]);
+                --Q;
+            } else {
+                std::swap(*I, *J);
+                ++I;
+            }
+        }
+    }
+
+    out[0] = P;
+    out[1] = Q;
+}
+} // namespace lift_004E7B80
