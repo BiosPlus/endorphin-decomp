@@ -5590,3 +5590,38 @@ extern void* __thiscall fn_0070BCC0(void* self, const double* values) {
     return ext_006CD330(h2);
 }
 } // namespace lift_0070BCC0
+
+// [0x0070BEA0] sub_0070BEA0 (96 bytes)
+namespace lift_0070BEA0 {
+extern int32_t ext_006DC460(void* self);
+extern void* ext_006C98F0(float v);
+extern void ext_006CD330(void* self);
+
+extern int mem_0092A278;
+extern int mem_0092A270;
+extern int mem_00995B40;
+
+// @name Unknown::ClampScaleAndForward
+// @class Unknown
+// @summary Calls GetValueIfCountPositive on self, clamps x to [0.0, 1.0] (NaN and negatives become 0.0), scales by 128.0, and forwards the float result through ext_006C98F0 into ext_006CD330.
+void fn_0070BEA0(void* self, double x) {
+    ext_006DC460(self);
+
+    const double lo = *reinterpret_cast<const double*>(&mem_0092A278);
+    const double hi = *reinterpret_cast<const double*>(&mem_0092A270);
+    const double scale = *reinterpret_cast<const double*>(&mem_00995B40);
+
+    double clamped;
+    if (!(x >= lo)) {
+        clamped = lo;
+    } else if (x > hi) {
+        clamped = hi;
+    } else {
+        clamped = x;
+    }
+
+    float v = static_cast<float>(clamped * scale);
+    void* r = ext_006C98F0(v);
+    ext_006CD330(r);
+}
+} // namespace lift_0070BEA0
