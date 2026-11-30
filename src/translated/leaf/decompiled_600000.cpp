@@ -7807,3 +7807,45 @@ void __thiscall fn_00608620(void* self, const char* a1) {
     reinterpret_cast<StringDtor>(static_cast<uintptr_t>(mem_00924FF4))(tmp);
 }
 } // namespace lift_00608620
+
+// [0x0060B750] sub_0060B750 (165 bytes)
+namespace lift_0060B750 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern DWORD ext_0067A670(void* self, DWORD value);
+extern int mem_00B478E8;
+extern int mem_00B478E4;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::InsertNameIntoSortedVectorThrowing_0060B750
+// @class Unknown
+// @summary Lazily builds a static tag object once, then inserts a temporary std::string built from the argument into the sorted vector held at this+0x00 (duplicates throw).
+// @field Unknown +0x00 void* field_0x00
+void fn_0060B750(void* self, const char* name) {
+    // Temporary MSVC std::string (28 bytes), constructed/destroyed via the MSVCP80 import slots.
+    alignas(8) unsigned char tmp[0x1C] = {};
+
+    // One-time initialisation of the static tag object at mem_00B478E4 (guard bit 0 of mem_00B478E8).
+    if (!(mem_00B478E8 & 1)) {
+        mem_00B478E8 |= 1;
+        // The stack argument is unused here; the next store overwrites the first DWORD anyway.
+        (void)ext_0067A670(&mem_00B478E4, 0);
+        mem_00B478E4 = 0x00971C34;
+    }
+
+    // basic_string(const char*) constructor via import slot.
+    using StrCtor = void (*)(void*, const char*);
+    reinterpret_cast<StrCtor>(static_cast<intptr_t>(mem_00924FE4))(tmp, name);
+
+    // The asm stores the static's address into a stack slot and passes that slot's address as a2.
+    void* tagSlot = &mem_00B478E4;
+    void* vec = lift_field<void*>(self, 0);
+    (void)ext_00475960(vec, tmp, &tagSlot, true);
+
+    // basic_string destructor via import slot.
+    using StrDtor = void (*)(void*);
+    reinterpret_cast<StrDtor>(static_cast<intptr_t>(mem_00924FF4))(tmp);
+}
+} // namespace lift_0060B750
