@@ -6452,7 +6452,6 @@ void* fn_007052F0(void* self) {
     *reinterpret_cast<void**>(sub1 + 0x14) = sub1 + 0x10;
 
     uint8_t* sub2 = base + 0xA4;
-    *reinterpret_cast<uint8_t*>(base + 0xA4 + 0x0) = *reinterpret_cast<uint8_t*>(base + 0xA4);
     ext_006D2130(sub2, 16, 4);
     *reinterpret_cast<void**>(sub2 + 0x14) = sub2 + 0x10;
 
