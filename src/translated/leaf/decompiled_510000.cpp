@@ -3251,14 +3251,14 @@ extern void* ext_004A6970(void* self, const void* other);
 // @field Unknown +0x18 double field_0x18
 // @field Unknown +0x20 double field_0x20
 // @field Unknown +0x28 uint8_t field_0x28
-// @field Unknown +0x30 uint8_t field_0x30[0x10]
+// @field Unknown +0x30 uint8_t field_0x30
 // @field Unknown +0x40 uint32_t field_0x40
 // @field Unknown +0x44 uint32_t field_0x44
 // @field Unknown +0x48 uint32_t field_0x48
 // @field Unknown +0x4C uint32_t field_0x4C
 // @field Unknown +0x50 double field_0x50
 // @field Unknown +0x58 double field_0x58
-// @field Unknown +0x60 uint8_t field_0x60[0x4]
+// @field Unknown +0x60 uint8_t field_0x60
 void* fn_00510B00(void* self, const void* src) {
     // Vtable pointer for the completed object (the earlier 0x950A74 store is overwritten before any call).
     lift_field<uint32_t>(self, 0x00) = 0x00950A9Cu;
