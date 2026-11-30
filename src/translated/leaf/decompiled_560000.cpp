@@ -3803,3 +3803,52 @@ void* __thiscall fn_00569C80(void* self, const void* src) {
     return self;
 }
 } // namespace lift_00569C80
+
+// [0x0056A000] sub_0056A000 (178 bytes)
+namespace lift_0056A000 {
+// Known callee 0x00569C80: Unknown::copyConstruct_00569C80 (Copy constructor: sets vtable, copies a dword, then copy-constructs the string at +0x08, the vector at +0x24, and two string-range members at +0x34 and +0x44 from the source object; returns self.)
+extern void* ext_00569C80(void* self, const void* src);
+extern void ext_006A729B();
+extern int mem_00924FE0;
+
+// MSVC std::string copy constructor (thiscall, one stack argument), reached via IAT slot 0x924FE0.
+using MsvcStringCopyCtorFn = void (__thiscall*)(void* self, const void* src);
+
+// @name Unknown::copyConstructDerived_0056A000
+// @class Unknown
+// @summary Copy constructor for a derived object: runs Unknown::copyConstruct on self/src, reassigns the vtable, copy-constructs the strings at +0x54 and +0x70, copies six floats at +0x8C..+0xA0, and returns self.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x54 MsvcString field_0x54
+// @field Unknown +0x70 MsvcString field_0x70
+// @field Unknown +0x8C float field_0x8c
+// @field Unknown +0x90 float field_0x90
+// @field Unknown +0x94 float field_0x94
+// @field Unknown +0x98 float field_0x98
+// @field Unknown +0x9C float field_0x9c
+// @field Unknown +0xA0 float field_0xa0
+void* fn_0056A000(void* self, const void* src) {
+    // ext_006A729B is listed in callee metadata but the bytes never call it;
+    // take the address only so nothing changes at runtime.
+    (void)&ext_006A729B;
+
+    ext_00569C80(self, src);
+
+    auto* const dst = static_cast<unsigned char*>(self);
+    const auto* const from = static_cast<const unsigned char*>(src);
+
+    lift_field<uint32_t>(dst, 0x00) = 0x958F74u;
+
+    auto const string_copy = *reinterpret_cast<MsvcStringCopyCtorFn*>(&mem_00924FE0);
+    string_copy(static_cast<void*>(dst + 0x54), static_cast<const void*>(from + 0x54));
+    string_copy(static_cast<void*>(dst + 0x70), static_cast<const void*>(from + 0x70));
+
+    lift_field<float>(dst, 0x8C) = lift_field<float>(from, 0x8C);
+    lift_field<float>(dst, 0x90) = lift_field<float>(from, 0x90);
+    lift_field<float>(dst, 0x94) = lift_field<float>(from, 0x94);
+    lift_field<float>(dst, 0x98) = lift_field<float>(from, 0x98);
+    lift_field<float>(dst, 0x9C) = lift_field<float>(from, 0x9C);
+    lift_field<float>(dst, 0xA0) = lift_field<float>(from, 0xA0);
+
+    return self;
+}
+} // namespace lift_0056A000
