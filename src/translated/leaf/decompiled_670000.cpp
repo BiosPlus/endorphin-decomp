@@ -7877,3 +7877,63 @@ std::string* fn_00673960(void* self, std::string* out) {
     return out;
 }
 } // namespace lift_00673960
+
+// [0x0067A260]
+namespace lift_0067A260 {
+void* __cdecl ext_006A5C62(uint32_t size);
+    void* __thiscall ext_00689E20(void* self, void* arg1, uint32_t arg2);
+    uint32_t __thiscall ext_0063EFE0(void* self, const char* name);
+    void __thiscall ext_0041A920(void* self, void* valuePtr);
+    void* __thiscall ext_0067A110(void* self, void* value, uint32_t flag);
+
+    extern uintptr_t mem_00A9F838;
+    extern uintptr_t mem_00924FDC;
+    extern uintptr_t mem_00924FF4;
+
+// @name Unknown::createNamedItem_0067A260
+// @class Unknown
+// @summary Allocates and constructs a 0x158-byte item from (self, arg1 container, arg2 owner, arg3 flag), assigns its name from the global key via lookup in arg2, registers it into self+0x34 (flag set) or the arg1 container (flag clear), calls vtbl[1](item, arg2), and returns the item.
+// @field Unknown +0x34 void* field_0x34
+extern void* __thiscall fn_0067A260(void* self, void* arg1, void* arg2, uint32_t arg3) {
+    uint8_t* self_bytes = static_cast<uint8_t*>(self);
+
+    void* mem = ext_006A5C62(0x158);
+    void* item = nullptr;
+    if (mem != nullptr) {
+        item = ext_00689E20(mem, self, arg3);
+    }
+
+    // Look up the named entry in arg2's item vector using the global key string.
+    const char* key = reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F838));
+    uint32_t found = ext_0063EFE0(arg2, key);
+
+    // Temporary std::string (MSVC 2005 layout, 28 bytes) filled by found->vtbl[2](found, &tmp).
+    uint8_t name_tmp[28] = {};
+    void** found_vtbl = *reinterpret_cast<void***>(static_cast<uintptr_t>(found));
+    typedef void* (__thiscall* get_name_t)(void*, void*);
+    void* name_ref = reinterpret_cast<get_name_t>(found_vtbl[0x08 / sizeof(void*)])(
+        reinterpret_cast<void*>(static_cast<uintptr_t>(found)), name_tmp);
+
+    // item->name (+0x10) = *name_ref  (std::string::operator=)
+    typedef void* (__thiscall* stdstr_assign_t)(void*, void*);
+    reinterpret_cast<stdstr_assign_t>(mem_00924FDC)(static_cast<uint8_t*>(item) + 0x10, name_ref);
+
+    // Destroy temporary std::string.
+    typedef void (__thiscall* stdstr_dtor_t)(void*);
+    reinterpret_cast<stdstr_dtor_t>(mem_00924FF4)(name_tmp);
+
+    if (arg3 != 0) {
+        void* item_slot = item;
+        ext_0041A920(self_bytes + 0x34, static_cast<void*>(&item_slot));
+    } else {
+        ext_0067A110(arg1, item, 0);
+    }
+
+    // item->vtbl[1](item, arg2)
+    void** item_vtbl = *reinterpret_cast<void***>(item);
+    typedef void (__thiscall* init_t)(void*, void*);
+    reinterpret_cast<init_t>(item_vtbl[0x04 / sizeof(void*)])(item, arg2);
+
+    return item;
+}
+} // namespace lift_0067A260
