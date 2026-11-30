@@ -3677,3 +3677,85 @@ void* fn_00569890(void* self, const void* src) {
     return self;
 }
 } // namespace lift_00569890
+
+// [0x0056B200] sub_0056B200 (222 bytes)
+namespace lift_0056B200 {
+// Known callee 0x00402800: ArrayBlock::assignFrom (Copy-assigns the 28-byte element range of src into self: reallocates self for src's element count, copy-constructs the range, and returns self.)
+extern void* ext_00402800(void* self, void* src);
+// Known callee 0x0056B120: sub_0056B120 (Auto-lifted identical-shape clone of 0x00508210 (Vector_copyAssign).)
+extern void ext_0056B120(void* dst, void* src);
+// Known callee 0x0056B190: sub_0056B190 (Auto-lifted identical-shape clone of 0x00508210 (Vector_copyAssign).)
+extern void ext_0056B190(void* dst, void* src);
+// Known callee 0x007C563A: thunk_XSIFtk-3.6.2.1_?GetJointCount@CSLIKRoot@@QAEHXZ (IAT jump thunk forwarding to XSIFtk-3.6.2.1!?GetJointCount@CSLIKRoot@@QAEHXZ.)
+extern void ext_007C563A();
+// Known callee 0x007C5640: thunk_XSIFtk-3.6.2.1_?GetEffector@CSLIKRoot@@QAEPAVCSLModel@@XZ (IAT jump thunk forwarding to XSIFtk-3.6.2.1!?GetEffector@CSLIKRoot@@QAEPAVCSLModel@@XZ.)
+extern void ext_007C5640();
+// Known callee 0x007C5646: thunk_XSIFtk-3.6.2.1_?GetJointList@CSLIKRoot@@QAEPAPAVCSLModel@@XZ (IAT jump thunk forwarding to XSIFtk-3.6.2.1!?GetJointList@CSLIKRoot@@QAEPAPAVCSLModel@@XZ.)
+extern void ext_007C5646();
+// MSVCP80 basic_string copy-constructor IAT slot (0x00924FE0). Metadata only:
+// the portable lift uses placement-new std::string instead of calling through the slot.
+extern int mem_00924FE0;
+
+// @name Unknown::copyAssign_0056B200
+// @class Unknown
+// @summary Copy-assigns a record from src into self: float head, zeroed vector heads, copied dwords, two strings, an ArrayBlock range and a flag byte.
+// @field ArrayBlock +0x00 float field_0x00
+// @field ArrayBlock +0x04 uint32_t field_0x04
+// @field ArrayBlock +0x08 uint32_t field_0x08
+// @field ArrayBlock +0x0c uint32_t field_0x0c
+// @field ArrayBlock +0x14 uint32_t field_0x14
+// @field ArrayBlock +0x18 uint32_t field_0x18
+// @field ArrayBlock +0x1c uint32_t field_0x1c
+// @field ArrayBlock +0x20 uint32_t field_0x20
+// @field ArrayBlock +0x24 uint32_t field_0x24
+// @field ArrayBlock +0x28 uint32_t field_0x28
+// @field ArrayBlock +0x2c uint32_t field_0x2c
+// @field ArrayBlock +0x30 uint32_t field_0x30
+// @field ArrayBlock +0x34 uint32_t field_0x34
+// @field ArrayBlock +0x38 uint32_t field_0x38
+// @field ArrayBlock +0x3c std::string field_0x3c
+// @field ArrayBlock +0x58 std::string field_0x58
+// @field ArrayBlock +0x74 ArrayBlock field_0x74
+// @field ArrayBlock +0x84 uint8_t field_0x84
+void fn_0056B200(void* self, void* src) {
+    (void)&mem_00924FE0;
+    // Metadata-only references: these IAT thunks are listed as callees but the
+    // 222-byte body never calls them. Address-taking only; emits no call.
+    (void)&ext_007C563A;
+    (void)&ext_007C5640;
+    (void)&ext_007C5646;
+
+    auto* dst = static_cast<unsigned char*>(self);
+    auto* s   = static_cast<unsigned char*>(src);
+
+    // float head
+    lift_field<float>(dst, 0x00) = lift_field<float>(s, 0x00);
+
+    // zero three dwords at +4 and three at +0x18..+0x20
+    lift_field<uint32_t>(dst, 0x04) = 0;
+    lift_field<uint32_t>(dst, 0x08) = 0;
+    lift_field<uint32_t>(dst, 0x0c) = 0;
+    lift_field<uint32_t>(dst, 0x18) = 0;
+    lift_field<uint32_t>(dst, 0x1c) = 0;
+    lift_field<uint32_t>(dst, 0x20) = 0;
+
+    // dword block +0x24..+0x38
+    for (ptrdiff_t off = 0x24; off <= 0x38; off += 4) {
+        lift_field<uint32_t>(dst, off) = lift_field<uint32_t>(s, off);
+    }
+
+    // std::string copy-construct at +0x3c and +0x58
+    new (dst + 0x3c) std::string(*reinterpret_cast<std::string*>(s + 0x3c));
+    new (dst + 0x58) std::string(*reinterpret_cast<std::string*>(s + 0x58));
+
+    // ArrayBlock element-range copy at +0x74
+    ext_00402800(dst + 0x74, s + 0x74);
+
+    // flag byte at +0x84
+    lift_field<uint8_t>(dst, 0x84) = lift_field<uint8_t>(s, 0x84);
+
+    // vector copy-assigns
+    ext_0056B120(dst + 0x14, s + 0x14);
+    ext_0056B190(dst + 0x04, s + 0x04);
+}
+} // namespace lift_0056B200

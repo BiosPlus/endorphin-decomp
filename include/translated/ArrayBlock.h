@@ -8,7 +8,25 @@
 // Recovered field layout for ArrayBlock:
 namespace lifted_layout {
 struct ArrayBlock_Fields {
-    // +0x4   void*                    begin  (evidence: 0x00402800, 0x00559980)
-    // +0x8   void*                    end  (evidence: 0x00402800, 0x00559980)
+    // +0x0   float                    field_0x00  (evidence: 0x0056B200)
+    // +0x4   void*                    begin  (evidence: 0x00402800, 0x00559980) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x0056B200) // CONFLICT: multiple definitions at +0x4
+    // +0x8   void*                    end  (evidence: 0x00402800, 0x00559980) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x0056B200) // CONFLICT: multiple definitions at +0x8
+    // +0xC   uint32_t                 field_0x0c  (evidence: 0x0056B200)
+    // +0x14  uint32_t                 field_0x14  (evidence: 0x0056B200)
+    // +0x18  uint32_t                 field_0x18  (evidence: 0x0056B200)
+    // +0x1C  uint32_t                 field_0x1c  (evidence: 0x0056B200)
+    // +0x20  uint32_t                 field_0x20  (evidence: 0x0056B200)
+    // +0x24  uint32_t                 field_0x24  (evidence: 0x0056B200)
+    // +0x28  uint32_t                 field_0x28  (evidence: 0x0056B200)
+    // +0x2C  uint32_t                 field_0x2c  (evidence: 0x0056B200)
+    // +0x30  uint32_t                 field_0x30  (evidence: 0x0056B200)
+    // +0x34  uint32_t                 field_0x34  (evidence: 0x0056B200)
+    // +0x38  uint32_t                 field_0x38  (evidence: 0x0056B200)
+    // +0x3C  std::string              field_0x3c  (evidence: 0x0056B200)
+    // +0x58  std::string              field_0x58  (evidence: 0x0056B200)
+    // +0x74  ArrayBlock               field_0x74  (evidence: 0x0056B200)
+    // +0x84  uint8_t                  field_0x84  (evidence: 0x0056B200)
 };
 } // namespace lifted_layout
