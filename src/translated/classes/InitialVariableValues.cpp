@@ -244,3 +244,38 @@ void fn_00527410(void* self, void* out) {
     }
 }
 } // namespace lift_00527410
+
+// [0x005282A0]
+namespace lift_005282A0 {
+extern void __fastcall ext_00507D10(void* self, int edx_unused, uint32_t name);
+extern void* __fastcall ext_0063F530(void* self, int edx_unused, uint32_t key, int a, int b);
+extern void __fastcall ext_00528150(void* self, int edx_unused, uint32_t name, void* out, uint32_t aux, int clear);
+extern uint32_t mem_00A9F3B4;
+extern uint32_t mem_00A9F3B0;
+
+static inline uint32_t pick(uint32_t v) {
+    if (v == 0xB53A34u || v == 0xB53B30u || v == 0xB53AB0u || v == 0xB53A70u || v == 0xB53AF0u)
+        return 0xB53B30u;
+    return v;
+}
+
+// @name InitialVariableValues::vfunc_21
+// @class InitialVariableValues
+// @summary Resolves a named entry via Interpreter::vfunc_21, normalizes the finder result, clones matching named entries from the embedded vector at +0x3C into self's output, then calls vtable slot 0x5C with 0.
+// @field InitialVariableValues +0x00 void** vtable
+// @field InitialVariableValues +0x3C PtrVector field_0x3C
+extern void __fastcall fn_005282A0(void* self, int edx_unused, uint32_t name) {
+    (void)edx_unused;
+    char* base = (char*)self;
+    void* ctx = (void*)(uintptr_t)name;
+
+    ext_00507D10(self, 0, name);
+
+    uint32_t key = pick((uint32_t)(uintptr_t)ext_0063F530(ctx, 0, mem_00A9F3B4, 0, 1));
+
+    void* out = (void*)(base + 0x3c);
+    ext_00528150((void*)(uintptr_t)mem_00A9F3B0, (int)(uintptr_t)out, key, out, mem_00A9F3B0, 1);
+
+    (*(void(__thiscall**)(void*, uint32_t))(*(char**)self + 0x5c))(self, 0u);
+}
+} // namespace lift_005282A0

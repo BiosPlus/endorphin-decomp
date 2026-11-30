@@ -10,7 +10,7 @@
 // Recovered field layout for InitialVariableValues:
 namespace lifted_layout {
 struct InitialVariableValues_Fields {
-    // +0x0   void**                   vtable  (evidence: 0x005272B0, 0x00535610, 0x00545B80)
+    // +0x0   void**                   vtable  (evidence: 0x005272B0, 0x005282A0, 0x00535610, 0x00545B80)
     // +0x4   float                    field_0x04  (evidence: 0x00543350)
     // +0x8   float                    field_0x08  (evidence: 0x00543350)
     // +0xC   float                    field_0x0C  (evidence: 0x00543350)
@@ -28,7 +28,7 @@ struct InitialVariableValues_Fields {
     // +0x30  float                    field_0x30  (evidence: 0x00543350)
     // +0x34  float                    field_0x34  (evidence: 0x00543350)
     // +0x38  float                    field_0x38  (evidence: 0x00543350)
-    // +0x3C  PtrVector                field_0x3C  (evidence: 0x00527700) // CONFLICT: multiple definitions at +0x3C
+    // +0x3C  PtrVector                field_0x3C  (evidence: 0x00527700, 0x005282A0) // CONFLICT: multiple definitions at +0x3C
     // +0x3C  float                    field_0x3C  (evidence: 0x00543350) // CONFLICT: multiple definitions at +0x3C
     // +0x3C  uint8_t                  field_0x3C  (evidence: 0x00527740) // CONFLICT: multiple definitions at +0x3C
     // +0x40  DWORD                    field_0x40  (evidence: 0x00527410) // CONFLICT: multiple definitions at +0x40
