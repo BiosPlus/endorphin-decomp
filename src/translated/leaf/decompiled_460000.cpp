@@ -4792,3 +4792,30 @@ void fn_00460B70(void* self) {
     ext_006A5F6E(self);
 }
 } // namespace lift_00460B70
+
+// [0x00468A80] sub_00468A80 (57 bytes)
+namespace lift_00468A80 {
+// Known callee 0x00473790: Unknown::updateRangeAndCommit_00473790 (Latches three dwords from src into self's range fields, recomputes the derived value under the lock at +0x154, runs a locked vtable sequence on the object at +0x30, and calls the stop check when the range grew.)
+void __thiscall ext_00473790(void* self, void* src);
+
+// @name Unknown::forwardRangeToCommit_00468A80
+// @class Unknown
+// @summary Builds a 3-dword range {arg or 1, inner->+0x28, inner->+0x2c} from the inner object at self+0x14 and forwards it to updateRangeAndCommit_00473790.
+// @field Unknown +0x14 void* field_0x14
+void __thiscall fn_00468A80(void* self, uint32_t arg) {
+    uint8_t* inner = lift_field<uint8_t*>(self, 0x14);
+
+    struct RangeTmp {
+        uint32_t v0;
+        uint32_t v1;
+        uint32_t v2;
+    };
+
+    RangeTmp tmp;
+    tmp.v0 = arg != 0 ? arg : 1u;
+    tmp.v1 = lift_field<uint32_t>(inner, 0x28);
+    tmp.v2 = lift_field<uint32_t>(inner, 0x2c);
+
+    ext_00473790(inner, &tmp);
+}
+} // namespace lift_00468A80
