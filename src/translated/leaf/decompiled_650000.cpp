@@ -6087,3 +6087,111 @@ void __thiscall fn_0065ABE0(void* self, void* shape, float density) {
     ext_007C6490(body, inertia);
 }
 } // namespace lift_0065ABE0
+
+// [0x0065B3C0]
+namespace lift_0065B3C0 {
+extern void (*mem_00925134)();
+extern int (*mem_009251EC)(void*, size_t, const void*, size_t);
+extern void __thiscall ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+extern uint32_t __cdecl ext_007C6FF0(void* self);
+extern void __thiscall ext_0041A920(void* self, uint32_t valuePtr);
+
+// @name clearAndRebuildActiveNodes
+// @summary Clears active-node flag (+0x46) and neighbor list (+0x48) for all nodes in +0x18..+0x20, erases the vector, then rebuilds active nodes and neighbor lists from +0x34.
+// @field Self +0x18 uint8_t vecHeader
+// @field Self +0x1C uint32_t* vecBegin
+// @field Self +0x20 uint32_t* vecEnd
+// @field Self +0x34 uint8_t* field_0x34
+
+void __thiscall sub_0065B3C0(void* self) {
+    uint8_t* selfBytes = reinterpret_cast<uint8_t*>(self);
+    uint8_t* vec = selfBytes + 0x18;
+    uint32_t*& vecBegin = *reinterpret_cast<uint32_t**>(vec + 0x4);
+    uint32_t*& vecEnd = *reinterpret_cast<uint32_t**>(vec + 0x8);
+
+    uint32_t* cursor = vecBegin;
+    if (cursor > vecEnd) {
+        mem_00925134();
+    }
+
+    uint32_t* endSnapshot = vecEnd;
+    if (vecBegin > endSnapshot) {
+        mem_00925134();
+    }
+
+    while (cursor != endSnapshot) {
+        if (cursor >= vecEnd) {
+            mem_00925134();
+        }
+        uint8_t* item = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(*cursor));
+        item[0x46] = 0;
+
+        if (cursor >= vecEnd) {
+            mem_00925134();
+        }
+        item = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(*cursor));
+        uint8_t* itemVec = item + 0x48;
+        uint32_t* itemVecBegin = *reinterpret_cast<uint32_t**>(itemVec + 0x4);
+        uint32_t*& itemVecEnd = *reinterpret_cast<uint32_t**>(itemVec + 0x8);
+        uint32_t* itemVecEndSnapshot = itemVecEnd;
+        if (itemVecBegin > itemVecEndSnapshot) {
+            mem_00925134();
+        }
+        itemVecBegin = *reinterpret_cast<uint32_t**>(itemVec + 0x4);
+        if (itemVecBegin > itemVecEnd) {
+            mem_00925134();
+        }
+        if (itemVecBegin != itemVecEndSnapshot) {
+            int32_t n = static_cast<int32_t>(itemVecEnd - itemVecEndSnapshot);
+            uint32_t* newLast = itemVecBegin + n;
+            if (n > 0) {
+                size_t bytes = static_cast<size_t>(n) * 4;
+                mem_009251EC(itemVecBegin, bytes, itemVecEndSnapshot, bytes);
+            }
+            itemVecEnd = newLast;
+        }
+
+        if (cursor >= vecEnd) {
+            mem_00925134();
+        }
+        ++cursor;
+    }
+
+    uint32_t* delLast = vecEnd;
+    if (vecBegin > delLast) {
+        mem_00925134();
+    }
+    uint32_t* delFirst = vecBegin;
+    if (delFirst > vecEnd) {
+        mem_00925134();
+    }
+    void* out[2] = {nullptr, nullptr};
+    ext_00596660(vec, out, vec, reinterpret_cast<int32_t*>(delFirst), vec, reinterpret_cast<int32_t*>(delLast));
+
+    uint8_t* obj34 = *reinterpret_cast<uint8_t**>(selfBytes + 0x34);
+    int32_t count = *reinterpret_cast<int32_t*>(obj34 + 0x14);
+    uint8_t* arr = *reinterpret_cast<uint8_t**>(obj34 + 0x10);
+    if (count > 0) {
+        for (int32_t i = 0; i < count; ++i, arr += 0x20) {
+            if (*reinterpret_cast<uint32_t*>(arr + 0x1C) != 0) {
+                uint32_t* pair = *reinterpret_cast<uint32_t**>(arr);
+                uint32_t nodeA = ext_007C6FF0(reinterpret_cast<void*>(static_cast<uintptr_t>(pair[0])));
+                uint32_t nodeB = ext_007C6FF0(reinterpret_cast<void*>(static_cast<uintptr_t>(pair[1])));
+
+                uint8_t* nodeABytes = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(nodeA));
+                uint8_t* nodeBBytes = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(nodeB));
+
+                nodeABytes[0x46] = 1;
+                uint32_t valB = nodeB;
+                ext_0041A920(nodeABytes + 0x48, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&valB)));
+                ext_0041A920(vec, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&valB)));
+
+                nodeBBytes[0x46] = 1;
+                uint32_t valA = nodeA;
+                ext_0041A920(nodeBBytes + 0x48, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&valA)));
+                ext_0041A920(vec, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&valA)));
+            }
+        }
+    }
+}
+} // namespace lift_0065B3C0
