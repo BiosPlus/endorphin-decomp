@@ -9632,3 +9632,57 @@ void fn_0043E550(void* self, const uint32_t* value) {
     lift_field<uint32_t>(self, 0x0C) = idx;
 }
 } // namespace lift_0043E550
+
+// [0x0043EAA0]
+namespace lift_0043EAA0 {
+// @name Unknown::registerRecordByKey_0043EAA0
+// @class Unknown
+// @summary Looks up rec->key in the tree at self+0xa4; if the lookup hits a node (not the head), returns 0, otherwise inserts {key, rec} into the tree and appends rec to the U32Buffer at self+0xb0, returning 1.
+// @field Unknown +0xa4 uint8_t field_0xa4
+// @field Unknown +0xa8 uint32_t header
+// @field Unknown +0xb0 U32Buffer slots
+// @field RecordArg +0x14 uint32_t key
+
+struct TreeIter {
+    void* container;
+    uint32_t node;
+};
+
+struct PairU32 {
+    uint32_t first;
+    uint32_t second;
+};
+
+struct InsertResult {
+    TreeIter it;
+    uint8_t inserted;
+};
+
+extern TreeIter* __thiscall ext_005DF6B0(void* self, TreeIter* out, const uint32_t* key);
+extern InsertResult* __thiscall ext_0055C8F0(void* self, InsertResult* out, const PairU32* val);
+extern void __thiscall ext_0043E550(void* self, const uint32_t* value);
+extern void(__cdecl* mem_00925134)();
+
+extern uint8_t __thiscall sub_0043EAA0(void* self, void* rec) {
+    void* tree = static_cast<uint8_t*>(self) + 0xa4;
+    uint32_t key = lift_field<uint32_t>(rec, 0x14);
+
+    TreeIter res{};
+    ext_005DF6B0(tree, &res, &key);
+    if (res.container != tree) {
+        mem_00925134();
+    }
+    uint32_t header = lift_field<uint32_t>(tree, 0x04);
+    if (res.node != header) {
+        return 0;
+    }
+
+    uint32_t recVal = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(rec));
+    PairU32 pair{key, recVal};
+    InsertResult ins{};
+    ext_0055C8F0(tree, &ins, &pair);
+
+    ext_0043E550(static_cast<uint8_t*>(self) + 0xb0, &recVal);
+    return 1;
+}
+} // namespace lift_0043EAA0
