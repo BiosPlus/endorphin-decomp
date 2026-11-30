@@ -988,3 +988,85 @@ float sub_007FA0F0(int count, const float* data) {
     return sum;
 }
 } // namespace lift_007FA0F0
+
+// [0x007F65D0] sub_007F65D0 (186 bytes)
+namespace lift_007F65D0 {
+// Known callee 0x007C6F20: descriptiveName: ReadBytePointeeAt44 (Loads the pointer at this+0x44 and returns the byte it points to, zero-extended.)
+extern uint8_t ext_007C6F20(void* self);
+// Known callee 0x007C89F0: GetElement24Ptr (Returns a pointer to element (self->field_0x00 * b + a) in the 24-byte-stride array at self->field_0x28.)
+extern void* ext_007C89F0(void* self, int32_t a, int32_t b);
+
+namespace {
+
+inline void* ptr_from(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+inline uint32_t addr_of(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+// Swaps the two 32-bit pointers stored at the start of a pair.
+inline void swap_pair_dwords(void* pair) {
+    uint32_t first = lift_field<uint32_t>(pair, 0x00);
+    uint32_t second = lift_field<uint32_t>(pair, 0x04);
+    lift_field<uint32_t>(pair, 0x00) = second;
+    lift_field<uint32_t>(pair, 0x04) = first;
+}
+
+using CallbackFn = int32_t(__cdecl*)(void* pair, float value, void* out);
+
+}  // namespace
+
+// @name Unknown::tryDispatchPairElement_007F65D0
+// @summary Resolves an element from the pair's two objects, optionally swaps the pair around an element callback, and returns 1 when the callback result is 0 or 1; otherwise stores the float into out+4 and returns 0.
+// @field DispatchPair +0x00 uint32_t field_0x00
+// @field DispatchPair +0x04 uint32_t field_0x04
+// @field DispatchObject +0x00 uint32_t field_0x00
+// @field DispatchObject +0x10 uint32_t field_0x10
+// @field DispatchObject +0x14 uint32_t field_0x14
+// @field DispatchObject +0x18 uint32_t field_0x18
+// @field DispatchElement +0x08 uint32_t fn_callback
+// @field DispatchElement +0x0c uint32_t field_0x0c
+// @field DispatchOut +0x00 uint32_t field_0x00
+// @field DispatchOut +0x04 float field_0x04
+int32_t __cdecl fn_007F65D0(void* pair, float value, void* out) {
+    const uint32_t objP = lift_field<uint32_t>(pair, 0x00);
+    const uint32_t objQ = lift_field<uint32_t>(pair, 0x04);
+    void* p = ptr_from(objP);
+    void* q = ptr_from(objQ);
+
+    const int32_t byteP = ext_007C6F20(p);
+    const int32_t byteQ = ext_007C6F20(q);
+    void* element = ext_007C89F0(ptr_from(lift_field<uint32_t>(p, 0x00)), byteP, byteQ);
+
+    const bool valid = lift_field<uint32_t>(element, 0x08) != 0 &&
+                       lift_field<uint32_t>(p, 0x10) != 0 &&
+                       lift_field<uint32_t>(q, 0x10) != 0 &&
+                       lift_field<uint32_t>(p, 0x14) != 0 &&
+                       lift_field<uint32_t>(q, 0x14) != 0 &&
+                       lift_field<uint32_t>(p, 0x18) != 0 &&
+                       lift_field<uint32_t>(q, 0x18) != 0;
+    if (!valid) {
+        lift_field<float>(out, 0x04) = value;
+        return 0;
+    }
+
+    lift_field<uint32_t>(out, 0x00) = addr_of(pair);
+
+    if (lift_field<uint32_t>(element, 0x0c) != 0) {
+        swap_pair_dwords(pair);
+    }
+
+    CallbackFn callback = reinterpret_cast<CallbackFn>(
+        static_cast<uintptr_t>(lift_field<uint32_t>(element, 0x08)));
+    const int32_t result = callback(pair, value, out);
+
+    // The original re-reads the element flag after the callback returns.
+    if (lift_field<uint32_t>(element, 0x0c) != 0) {
+        swap_pair_dwords(ptr_from(lift_field<uint32_t>(out, 0x00)));
+    }
+
+    return (result == 0 || result == 1) ? 1 : 0;
+}
+} // namespace lift_007F65D0
