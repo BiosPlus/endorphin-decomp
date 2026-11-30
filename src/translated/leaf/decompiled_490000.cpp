@@ -4150,3 +4150,50 @@ void fn_004931C0(void* self) {
     clearFlag8dInPointerVector(obj + 0x40, invalid_param);
 }
 } // namespace lift_004931C0
+
+// [0x00495140] sub_00495140 (172 bytes)
+namespace lift_00495140 {
+// Known callee 0x004948C0: FindIndexByLeadingString (thiscall, key arg; returns index or -1)
+extern int32_t ext_004948C0(void* self, const void* key);
+// Known callee 0x00494830: entry count getter (thiscall, no stack args)
+extern int32_t ext_00494830(void* self);
+// Known callee 0x004950B0: Unknown::assignStringAt (thiscall; out_str, index; returns out pointer)
+extern void* ext_004950B0(void* self, void* out_str, int32_t index);
+// Sub-object helper 0x00586140 (thiscall on this+0x28+4; stack args pass through to the cast)
+extern void* ext_00586140(void* ecx_this, void* obj, int32_t zero0, const void* src_type,
+                              const void* dst_type, int32_t zero1);
+// IAT thunk 0x006A6E9E -> MSVCR80!__RTDynamicCast(inptr, vfDelta, srcType, dstType, isRef)
+extern void* ext_006A6E9E(void* inptr, void* obj, int32_t vf_delta, const void* src_type,
+                              const void* dst_type);
+// IAT slot 0x00924FF4: MSVCP80 basic_string<char> destructor (thiscall)
+extern void* mem_00924FF4;
+
+// @name Unknown::castFoundEntry_00495140
+// @class Unknown
+// @summary Finds the index of a key, fetches that entry as a string, then returns a dynamic_cast of the entry's sub-object (NULL if not found or out of range).
+// @field Unknown +0x28 void* field_0x28
+void* fn_00495140(void* self, const void* key) {
+    const int32_t index = ext_004948C0(self, key);
+    if (index < 0) {
+        return nullptr;
+    }
+    if (index >= ext_00494830(self)) {
+        return nullptr;
+    }
+
+    alignas(8) unsigned char out_str[0x1C];
+    void* obj = ext_004950B0(self, out_str, index);
+
+    auto* sub_ecx = reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0x28)) + 4;
+    const auto* src_type = reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00A2E2BCu));
+    const auto* dst_type = reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00A30158u));
+    void* sub = ext_00586140(sub_ecx, obj, 0, src_type, dst_type, 0);
+
+    void* result = ext_006A6E9E(sub, obj, 0, src_type, dst_type);
+
+    // Destroy the local std::string (thiscall through IAT slot).
+    using dtor_fn = void (*)(void*);
+    (*reinterpret_cast<dtor_fn*>(&mem_00924FF4))(out_str);
+    return result;
+}
+} // namespace lift_00495140
