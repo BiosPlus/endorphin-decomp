@@ -215,3 +215,95 @@ void fn_006B4630(void* self, void* arg1, uint32_t arg2, uint32_t arg3, uint32_t 
     cstrDtor(cstr);
 }
 } // namespace lift_006B4630
+
+// [0x006B4500]
+namespace lift_006B4500 {
+// Known callee 0x006A5FFE: thunk_MFC80_ord_1280 (IAT jump thunk forwarding to MFC80!ord_1280; thiscall on a wrapper, takes an HFONT).
+extern void ext_006A5FFE(void* self, void* hfont);
+// Known callee 0x006B12F0: roundDoubleToInt (Truncates x via ext_006A6DE0, then corrects to the nearest integer (ties away from zero, NaN/zero take the -1 branch).)
+extern int32_t ext_006B12F0(double x);
+// Known callee 0x006A5FF2: thunk_MFC80_ord_1934 (IAT jump thunk forwarding to MFC80!ord_1934; thiscall on a wrapper, no args).
+extern void ext_006A5FF2(void* self);
+
+// IAT slots (call [slot] in the original).
+extern void* mem_00924100;  // GDI32!GetStockObject
+extern void* mem_00924094;  // GDI32!GetObjectA
+extern void* mem_00925658;  // USER32!GetDC
+extern void* mem_009240FC;  // GDI32!GetDeviceCaps
+extern void* mem_00925620;  // USER32!ReleaseDC
+extern void* mem_009242FC;  // MFC80!ord_310 (CStringT ctor)
+extern void* mem_00924410;  // MFC80!ord_2322 (CStringT::Format, cdecl with this as first stack arg)
+
+// .rdata constants / vtable slots.
+extern const double mem_00991A60;  // double 72.0 (points per inch)
+extern const char mem_00991A50[];  // "%s (%d pts)"
+extern void* mem_0092A5D4;         // vtable slot used as the wrapper's vptr
+extern void* mem_0092A23C;         // vtable slot stored into the wrapper before its dtor
+
+// @name GWCFontPropertyValue::vfunc_2
+// @class GWCFontPropertyValue
+// @summary Resets arg to an empty CString; if the font object at +0x40 has an HFONT, derives the point size from its LOGFONT and the screen LOGPIXELSY and formats "<face> (<pts> pts)" into arg. Returns arg.
+// @field GWCFontPropertyValue +0x40 void* field_0x40
+void* fn_006B4500(void* self, void* arg) {
+    using GetStockObjectFn = void*(__stdcall*)(int32_t);
+    using GetObjectAFn = int32_t(__stdcall*)(void*, int32_t, void*);
+    using GetDCFn = void*(__stdcall*)(void*);
+    using GetDeviceCapsFn = int32_t(__stdcall*)(void*, int32_t);
+    using ReleaseDCFn = int32_t(__stdcall*)(void*, void*);
+    using CStringCtorFn = void(__thiscall*)(void*);
+    using CStringFormatFn = void(__cdecl*)(void*, const char*, const char*, int32_t);
+
+    // CStringT ctor on the output string (arg).
+    auto cstrCtor = *reinterpret_cast<CStringCtorFn*>(&mem_009242FC);
+    cstrCtor(arg);
+
+    void* fontObj = lift_field<void*>(self, 0x40);
+    const uint32_t fontHandle = lift_field<uint32_t>(fontObj, 0x04);
+    if (fontHandle == 0) {
+        return arg;
+    }
+
+    // Temporary GDI wrapper: [0] = vptr slot, [1] = HFONT (filled in by the attach thunk).
+    uint32_t wrapper[2] = {static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_0092A5D4)), 0};
+
+    auto getStockObject = *reinterpret_cast<GetStockObjectFn*>(&mem_00924100);
+    void* stock = getStockObject(17);  // DEFAULT_GUI_FONT
+    ext_006A5FFE(&wrapper[1], stock);
+
+    auto getObjectA = *reinterpret_cast<GetObjectAFn*>(&mem_00924094);
+    uint8_t stockLogfont[0x3C];  // LOGFONT of the attached stock font (not used further)
+    getObjectA(reinterpret_cast<void*>(static_cast<uintptr_t>(wrapper[1])), 0x3C, stockLogfont);
+
+    uint8_t logfont[0x3C] = {};
+    getObjectA(reinterpret_cast<void*>(static_cast<uintptr_t>(fontHandle)), 0x3C, logfont);
+
+    auto getDC = *reinterpret_cast<GetDCFn*>(&mem_00925658);
+    void* hdc = getDC(nullptr);
+
+    const int32_t lfHeight = lift_field<int32_t>(logfont, 0x00);
+    auto getDeviceCaps = *reinterpret_cast<GetDeviceCapsFn*>(&mem_009240FC);
+    const int32_t ppi = getDeviceCaps(hdc, 90);  // LOGPIXELSY
+
+    // lfHeight / (ppi / 72.0), as x87 computed it.
+    const double ptsExact = static_cast<double>(lfHeight) /
+                            (static_cast<double>(ppi) / mem_00991A60);
+    const int32_t size = ext_006B12F0(ptsExact);
+
+    auto releaseDC = *reinterpret_cast<ReleaseDCFn*>(&mem_00925620);
+    releaseDC(nullptr, hdc);
+
+    // abs(size) via sign-mask trick (wraps for INT_MIN, as the original does).
+    const uint32_t sign = static_cast<uint32_t>(size >> 31);
+    const uint32_t absSize = (static_cast<uint32_t>(size) ^ sign) - sign;
+
+    auto cstrFormat = *reinterpret_cast<CStringFormatFn*>(&mem_00924410);
+    const char* faceName = reinterpret_cast<const char*>(logfont + 0x1C);  // LOGFONT.lfFaceName
+    cstrFormat(arg, mem_00991A50, faceName, static_cast<int32_t>(absSize));
+
+    // Tear down the wrapper with its second vtable slot.
+    wrapper[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_0092A23C));
+    ext_006A5FF2(wrapper);
+
+    return arg;
+}
+} // namespace lift_006B4500
