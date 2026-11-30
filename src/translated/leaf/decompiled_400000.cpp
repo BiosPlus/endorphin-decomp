@@ -5762,3 +5762,80 @@ void* fn_00406940(void* self, void* other) {
     return self;
 }
 } // namespace lift_00406940
+
+// [0x00406640] sub_00406640 (391 bytes)
+namespace lift_00406640 {
+extern void __thiscall ext_00402B60(void* self);
+extern void ext_00406380(void* begin, void* end, void* ctx, void* self);
+extern void ext_006A5C5C(void* arg);
+extern void __thiscall ext_006A5F38(void* self);
+extern void __thiscall ext_006A5EFC(void* self);
+extern void __thiscall ext_006A5DFA(void* self);
+extern void __thiscall ext_006A5E84(void* self);
+extern void __thiscall ext_006A5F2C(void* self);
+extern void __thiscall ext_006A5F6E(void* self);
+
+extern uint32_t mem_00AC6EB0;
+
+// @name Class_00406640::~Class_00406640
+// @class Class_00406640
+// @summary Destructor: clears global mem_00AC6EB0, destroys string/vector members at +0x570 and +0x560..+0x56C, destroys 15 MFC control members (+0x50C down to +0x74), and calls base destructor ext_006A5F6E.
+// @field Class_00406640 +0x00 uint32_t vtable
+// @field Class_00406640 +0x74 uint8_t field_0x74
+// @field Class_00406640 +0xC8 uint8_t field_0xc8
+// @field Class_00406640 +0x11C uint8_t field_0x11c
+// @field Class_00406640 +0x170 uint8_t field_0x170
+// @field Class_00406640 +0x1C4 uint8_t field_0x1c4
+// @field Class_00406640 +0x218 uint8_t field_0x218
+// @field Class_00406640 +0x26C uint8_t field_0x26c
+// @field Class_00406640 +0x2C0 uint8_t field_0x2c0
+// @field Class_00406640 +0x314 uint8_t field_0x314
+// @field Class_00406640 +0x368 uint8_t field_0x368
+// @field Class_00406640 +0x3BC uint8_t field_0x3bc
+// @field Class_00406640 +0x410 uint8_t field_0x410
+// @field Class_00406640 +0x464 uint8_t field_0x464
+// @field Class_00406640 +0x4B8 uint8_t field_0x4b8
+// @field Class_00406640 +0x50C uint8_t field_0x50c
+// @field Class_00406640 +0x560 uint32_t field_0x560
+// @field Class_00406640 +0x564 void* range_begin
+// @field Class_00406640 +0x568 void* range_end
+// @field Class_00406640 +0x56C uint32_t field_0x56c
+// @field Class_00406640 +0x570 uint8_t field_0x570
+void __thiscall fn_00406640(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    lift_field<uint32_t>(self, 0x00) = 0x00929F64;
+    mem_00AC6EB0 = 0;
+
+    ext_00402B60(base + 0x570);
+
+    void* begin = lift_field<void*>(self, 0x564);
+    if (begin != nullptr) {
+        void* end = lift_field<void*>(self, 0x568);
+        ext_00406380(begin, end, base + 0x560, self);
+        ext_006A5C5C(lift_field<void*>(self, 0x564));
+    }
+
+    lift_field<void*>(self, 0x564) = nullptr;
+    lift_field<void*>(self, 0x568) = nullptr;
+    lift_field<uint32_t>(self, 0x56C) = 0;
+
+    ext_006A5F38(base + 0x50C);
+    ext_006A5EFC(base + 0x4B8);
+    ext_006A5DFA(base + 0x464);
+    ext_006A5DFA(base + 0x410);
+    ext_006A5EFC(base + 0x3BC);
+    ext_006A5EFC(base + 0x368);
+    ext_006A5EFC(base + 0x314);
+    ext_006A5DFA(base + 0x2C0);
+    ext_006A5F38(base + 0x26C);
+    ext_006A5F38(base + 0x218);
+    ext_006A5F38(base + 0x1C4);
+    ext_006A5E84(base + 0x170);
+    ext_006A5DFA(base + 0x11C);
+    ext_006A5DFA(base + 0x0C8);
+    ext_006A5F2C(base + 0x074);
+
+    ext_006A5F6E(self);
+}
+} // namespace lift_00406640
