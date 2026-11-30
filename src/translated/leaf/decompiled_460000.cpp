@@ -5977,3 +5977,85 @@ void __thiscall fn_00461190(void* self) {
     sendMessage(hwnd, 0xF1 /* BM_SETCHECK */, 0, 0);
 }
 } // namespace lift_00461190
+
+// [0x004664A0]
+namespace lift_004664A0 {
+extern void ext_00466360(void* self);
+extern void* ext_006A5C62(uint32_t size);
+extern void* ext_004481F0(void* self, uint32_t parent);
+extern void ext_006A5F50(void* self, const char* text);
+extern void ext_006A6454(void* self, uint32_t arg);
+extern void ext_006A5E72(void* self, uint32_t arg);
+extern int32_t ext_00594000();
+
+extern uint32_t mem_00ACDB40;
+extern const char mem_00939CAC[];
+extern const char mem_00939CC8[];
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_009255E4;
+extern uint32_t mem_0092568C;
+
+// @name UnknownClass::createSaveProgressDialog
+// @class UnknownClass
+// @summary Resets the subobject at +0xD8, allocates and creates a 0x120-byte progress dialog (template 0x16A), sets its text, brings it to top and updates it, then stores the dialog's +0x74 subobject in the global context.
+// @field UnknownClass +0xd8 void* field_0xd8
+void fn_004664A0(void* self) {
+    // SEH frame setup/teardown is compiler boilerplate and not reproduced.
+    alignas(8) uint8_t str[0x20] = {};
+
+    using StringCtorFn = void (*)(void*, const char*);
+    using StringDtorFn = void (*)(void*);
+    using HwndFn = void (*)(uint32_t);
+    using VirtSetTextFn = void (*)(void*, void*);
+    using VirtCreateFn = void (*)(void*, uint32_t, uint32_t);
+
+    ext_00466360(self);
+
+    // Allocate 0x120-byte dialog object; construct it only if allocation succeeded.
+    void* alloc = ext_006A5C62(0x120);
+    void* dlg = nullptr;
+    if (alloc != nullptr) {
+        dlg = ext_004481F0(alloc, 0);
+    }
+    lift_field<void*>(self, 0xd8) = dlg;
+
+    // Create dialog through vtable slot at +0x13C: (template 0x16A, parent mem_00ACDB40).
+    uint32_t parent = mem_00ACDB40;
+    uint32_t vtbl = lift_field<uint32_t>(dlg, 0);
+    uint32_t create_fn = lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(vtbl)), 0x13C);
+    auto create = reinterpret_cast<VirtCreateFn>(static_cast<uintptr_t>(create_fn));
+    create(dlg, 0x16A, parent);
+
+    ext_006A5F50(dlg, mem_00939CC8);
+
+    // Construct std::string("Initialising for save...") and pass it to dialog+0x74 vtable slot 3.
+    auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    str_ctor(str, mem_00939CAC);
+
+    void* sub74 = static_cast<uint8_t*>(dlg) + 0x74;
+    uint32_t sub_vtbl = lift_field<uint32_t>(sub74, 0);
+    uint32_t set_text_fn = lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(sub_vtbl)), 0x0C);
+    auto set_text = reinterpret_cast<VirtSetTextFn>(static_cast<uintptr_t>(set_text_fn));
+    set_text(sub74, str);
+
+    auto str_dtor = reinterpret_cast<StringDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+    str_dtor(str);
+
+    // BringWindowToTop, ord_1395(0), ord_6090(5), UpdateWindow on dialog HWND at dialog+0x20.
+    uint32_t hwnd = lift_field<uint32_t>(dlg, 0x20);
+    auto bring_to_top = reinterpret_cast<HwndFn>(static_cast<uintptr_t>(mem_009255E4));
+    bring_to_top(hwnd);
+    ext_006A6454(dlg, 0);
+    ext_006A5E72(dlg, 5);
+    hwnd = lift_field<uint32_t>(dlg, 0x20);
+    auto update_window = reinterpret_cast<HwndFn>(static_cast<uintptr_t>(mem_0092568C));
+    update_window(hwnd);
+
+    // Store dialog+0x74 (or null) into global context sub-object at +0x26C, field +0x558.
+    uint32_t sub_ptr = dlg != nullptr ? static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sub74)) : 0u;
+    uint32_t ctx = static_cast<uint32_t>(ext_00594000());
+    uint32_t inner = lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(ctx)), 0x26C);
+    lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(inner)), 0x558) = sub_ptr;
+}
+} // namespace lift_004664A0

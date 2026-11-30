@@ -187,7 +187,7 @@ struct UnknownClass_Fields {
     // +0xC8  uint8_t[0x54]            field_0xC8  (evidence: 0x00462F60)
     // +0xD0  uint32_t field_0xD0 (on object referenced by +0x88)  (evidence: 0x0043CC60)
     // +0xD4  uint32_t                 field_0xd4  (evidence: 0x0049EFC0)
-    // +0xD8  void*                    field_0xd8  (evidence: 0x004665D0) // CONFLICT: multiple definitions at +0xD8
+    // +0xD8  void*                    field_0xd8  (evidence: 0x004664A0, 0x004665D0) // CONFLICT: multiple definitions at +0xD8
     // +0xD8  void*                    ownedObject  (evidence: 0x00466360) // CONFLICT: multiple definitions at +0xD8
     // +0xDC  uint32_t                 field_0xDC  (evidence: 0x00705760) // CONFLICT: multiple definitions at +0xDC
     // +0xDC  uint32_t                 field_0xdc  (evidence: 0x0049EFC0) // CONFLICT: multiple definitions at +0xDC
