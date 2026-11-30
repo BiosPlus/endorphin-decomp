@@ -6294,3 +6294,77 @@ void* __stdcall fn_0070DB50(void* out, Str4c src) {
     return out;
 }
 } // namespace lift_0070DB50
+
+// [0x00709350] sub_00709350 (327 bytes)
+namespace lift_00709350 {
+// Callees (thiscall/fastcall as in the disassembly).
+extern void* __thiscall ext_006B9D80(void* self, const char* s);    // Unknown::initAssignCString_006B9D80
+extern int32_t __fastcall ext_00706AF0(void* self);             // sub_00706AF0 (identical-shape clone of 0x00706EF0)
+extern int32_t __fastcall ext_006E7460(void* self);             // sub_006E7460 (int32 getter at +0x0)
+extern void __thiscall ext_006B9D70(void* self);                    // sub_006B9D70 (jump thunk to 0x006B9970, object teardown)
+
+// @name Unknown::applyFlaggedOps_00709350
+// @class Unknown
+// @summary Conditionally dispatches virtual calls on self and p per flag bits (0x2, 0x4, 0x8, 0x40); the 0x40 path builds two temp strings from virtual/getter results and tears them down. Returns true when 0x2 or 0x40 is set.
+bool __thiscall fn_00709350(void* self, void* p, uint32_t flags, uint32_t a3, uint32_t a4) {
+    using VFnP1  = void(__thiscall*)(void* self, uint32_t arg);
+    using VFnPtr1 = void(__thiscall*)(void* self, void* arg);
+    using VFnS4  = void(__thiscall*)(void* self, int32_t mode, void* who, void* other, uint32_t extra);
+    using VFnRet = const char*(__thiscall*)(void* self);
+    using VFnI1  = void(__thiscall*)(void* self, int32_t v);
+
+    bool result = false;
+
+    // flag 0x2: p->vt[63](self)
+    if (flags & 0x2) {
+        void** vt = *reinterpret_cast<void***>(p);
+        reinterpret_cast<VFnPtr1>(vt[63])(p, self);
+        result = true;
+    }
+
+    // flag 0x4: self->vt[69](self, 2, self, p, a4)
+    if (flags & 0x4) {
+        void** vt = *reinterpret_cast<void***>(self);
+        reinterpret_cast<VFnS4>(vt[69])(self, 2, self, p, a4);
+    }
+
+    // flag 0x8: self->vt[69](self, 1, self, p, a4)
+    if (flags & 0x8) {
+        void** vt = *reinterpret_cast<void***>(self);
+        reinterpret_cast<VFnS4>(vt[69])(self, 1, self, p, a4);
+    }
+
+    // flag 0x40: build two temp strings and tear them down.
+    if (flags & 0x40) {
+        alignas(4) uint8_t obj1[16] = {};
+        alignas(4) uint8_t obj2[16] = {};
+
+        void** vtp = *reinterpret_cast<void***>(p);
+        const char* s = reinterpret_cast<VFnRet>(vtp[35])(p);
+        ext_006B9D80(obj1, s);
+
+        int32_t v = ext_00706AF0(p);
+        ext_006B9D80(obj2, reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(v))));
+
+        vtp = *reinterpret_cast<void***>(p);
+        reinterpret_cast<VFnP1>(vtp[70])(p, a3);
+        vtp = *reinterpret_cast<void***>(p);
+        reinterpret_cast<VFnP1>(vtp[1])(p, 0);
+
+        int32_t g2 = ext_006E7460(obj2);
+        void** vts = *reinterpret_cast<void***>(self);
+        reinterpret_cast<VFnI1>(vts[36])(self, g2);
+
+        int32_t g1 = ext_006E7460(obj1);
+        vts = *reinterpret_cast<void***>(self);
+        reinterpret_cast<VFnI1>(vts[34])(self, g1);
+
+        result = true;
+
+        ext_006B9D70(obj2);
+        ext_006B9D70(obj1);
+    }
+
+    return result;
+}
+} // namespace lift_00709350
