@@ -8280,3 +8280,80 @@ extern unsigned* fn_0043D4B0(unsigned* out, unsigned a1, char* srcDeque, unsigne
     return out;
 }
 } // namespace lift_0043D4B0
+
+// [0x0043DEE0] sub_0043DEE0 (206 bytes)
+namespace lift_0043DEE0 {
+// Known callee 0x004132D0: SetFlagAndRunVectorSummaries (Stores the flag byte at +0x37, walks the [+0x08, +0x0C) range in 4-byte steps with bounds asserts, then calls the two helper routines (0x00412C20, 0x00413230) on self.)
+extern void ext_004132D0(void* self, uint8_t flag);
+// Known callee 0x0043DC90: sub_0043DC90 (If arg1 is negative, re-sums active entries into this+0xF8 and uses that sum; otherwise uses arg1. Passes the chosen value to sub_0043CC60 on the sub-object at this+0x18C.)
+extern void ext_0043DC90(void* self, int32_t arg1);
+// _invalid_parameter_noinfo IAT slot (bounds-assert failure path)
+extern int mem_00925134;
+// USER32!InvalidateRect / USER32!UpdateWindow IAT slots
+extern int mem_00925688;
+extern int mem_0092568C;
+
+static void call_invalid_parameter() {
+    reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+}
+
+static void* guest_ptr(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+// @name Unknown::flushRangeAndRefresh
+// @class Unknown
+// @summary Walks the chunked index range at this+0xB0 (one ext_004132D0 call per non-null node), then invalidates and updates the window at this+0x20 and re-runs ext_0043DC90 with -1.
+// @field Unknown +0x20 HWND hwnd
+// @field Unknown +0xB4 DWORD rangeMap
+// @field Unknown +0xB8 DWORD rangeMapBase
+// @field Unknown +0xBC DWORD rangeFirst
+// @field Unknown +0xC0 DWORD rangeCount
+void fn_0043DEE0(void* self) {
+    // Range descriptor at self+0xB0:
+    //   +0x04 rangeMap (array of row pointers), +0x08 rangeMapBase,
+    //   +0x0C rangeFirst, +0x10 rangeCount.
+    uint32_t i = lift_field<uint32_t>(self, 0xBC);
+    if (i > i + lift_field<uint32_t>(self, 0xC0)) {
+        call_invalid_parameter();
+    }
+    if (lift_field<uint32_t>(self, 0xBC) > lift_field<uint32_t>(self, 0xBC) + lift_field<uint32_t>(self, 0xC0)) {
+        call_invalid_parameter();
+    }
+
+    const uint32_t end = lift_field<uint32_t>(self, 0xBC) + lift_field<uint32_t>(self, 0xC0);
+    while (i != end) {
+        const uint32_t limit = lift_field<uint32_t>(self, 0xC0) + lift_field<uint32_t>(self, 0xBC);
+        if (i >= limit) {
+            call_invalid_parameter();
+        }
+
+        uint32_t blk = i >> 2;
+        const uint32_t slot = i & 3u;
+        const uint32_t mapBase = lift_field<uint32_t>(self, 0xB8);
+        if (mapBase <= blk) {
+            blk -= mapBase;
+        }
+
+        auto* map = reinterpret_cast<uint32_t*>(guest_ptr(lift_field<uint32_t>(self, 0xB4)));
+        auto* row = reinterpret_cast<uint32_t*>(guest_ptr(map[blk]));
+        const uint32_t node = row[slot];
+        if (node != 0) {
+            ext_004132D0(guest_ptr(node), 0);
+        }
+
+        if (lift_field<uint32_t>(self, 0xC0) + lift_field<uint32_t>(self, 0xBC) <= i) {
+            call_invalid_parameter();
+        }
+        i += 1;
+    }
+
+    void* hwnd = guest_ptr(lift_field<uint32_t>(self, 0x20));
+    using InvalidateRectFn = int(__stdcall*)(void*, const void*, int);
+    using UpdateWindowFn = int(__stdcall*)(void*);
+    reinterpret_cast<InvalidateRectFn>(static_cast<uintptr_t>(mem_00925688))(hwnd, nullptr, 1);
+    reinterpret_cast<UpdateWindowFn>(static_cast<uintptr_t>(mem_0092568C))(hwnd);
+
+    ext_0043DC90(self, -1);
+}
+} // namespace lift_0043DEE0
