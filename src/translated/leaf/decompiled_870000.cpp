@@ -1301,3 +1301,93 @@ void fn_00871EA0(void* self, uint32_t arg1) {
     ext_00640240(self, node);
 }
 } // namespace lift_00871EA0
+
+// [0x00871A70] sub_00871A70 (341 bytes)
+namespace lift_00871A70 {
+// Known callee 0x00870F40: StreamReader::matchString (Matches a null-terminated string against the stream, restoring state on mismatch.)
+extern bool ext_00870F40(void* self, const char* str);
+// Known callee 0x00871450: Unknown::checkXmlTagAndThrow (cdecl; returns 0 on failure, 1 on success)
+extern uint8_t ext_00871450(void* self, void* obj);
+// Known callee 0x00870E40: sub_00870E40 (Builds a 0x14-byte exception object and throws it.)
+extern void ext_00870E40(void* self, uint32_t arg1);
+// Known callee 0x008710B0: skips blank lines backward; return value unused by this function.
+extern uint8_t ext_008710B0(void* self);
+// Known callee 0x00870E90: reads one character from the stream.
+extern uint8_t ext_00870E90(void* self);
+// Known callee 0x0063E050: sub_0063E050 (Extracts a substring from a buffer range (minus trailing length) into the destination std::string)
+extern void ext_0063E050(void* self, void* dst_str, uint32_t tail_len);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762; cdecl allocator)
+extern void* ext_006A5C62(uint32_t size);
+// Known callee 0x0063E610: Unknown::Unknown(uint32_t, const std::string&, const std::string&)
+extern void* ext_0063E610(void* self, uint32_t arg0, const void* arg1, const void* arg2);
+
+// .rdata string literals
+extern const char mem_0097CD38[];   // "<?"
+extern const char mem_0097CD34[];   // "?>"
+
+// MSVC std::string constructor / destructor IAT slots (indirect call targets)
+extern void (__thiscall* mem_00924FE8)(void* self);
+extern void (__thiscall* mem_00924FF4)(void* self);
+
+// @name StreamReader::readProcessingInstruction
+// @class StreamReader
+// @summary Matches "<?", skips blanks, then reads up to "?>" and builds a node from the captured text; returns the node or nullptr.
+// @field StreamReader +0x08 uint32_t field_0x08
+// @field StreamReader +0x10 uint32_t field_0x10
+// @field StreamReader +0x14 uint32_t field_0x14
+void* fn_00871A70(void* self, uint32_t arg1) {
+    // Range descriptor handed to ext_0063E050: {owner, [self+0x08], [self+0x10], [self+0x14]}.
+    struct Range {
+        void* owner;
+        uint32_t f04;
+        uint32_t f08;
+        uint32_t f0c;
+    };
+
+    if (!ext_00870F40(self, mem_0097CD38)) {
+        return nullptr;
+    }
+
+    alignas(4) uint8_t str_a[0x1C];
+    mem_00924FE8(str_a);
+    if (!ext_00871450(self, str_a)) {
+        ext_00870E40(self, 0x18);
+    }
+    ext_008710B0(self);
+
+    const uint32_t field_0x08 = lift_field<uint32_t>(self, 0x08);
+    const uint32_t field_0x10 = lift_field<uint32_t>(self, 0x10);
+    const uint32_t field_0x14 = lift_field<uint32_t>(self, 0x14);
+    Range range{self, field_0x08, field_0x10, field_0x14};
+
+    if (!ext_00870F40(self, mem_0097CD34)) {
+        for (;;) {
+            const uint8_t ch = ext_00870E90(self);
+            const bool is_ws = (ch == 9 || ch == 10 || ch == 13);
+            if (!is_ws && static_cast<int8_t>(ch) < 0x20) {
+                ext_00870E40(self, 2);
+                // Not reached: ext_00870E40 throws.
+                mem_00924FF4(str_a);
+                return nullptr;
+            }
+            if (ext_00870F40(self, mem_0097CD34)) {
+                break;
+            }
+        }
+    }
+
+    alignas(4) uint8_t str_b[0x1C];
+    mem_00924FE8(str_b);
+    ext_0063E050(&range, str_b, 2);
+
+    void* result = nullptr;
+    void* node_mem = ext_006A5C62(0x40);
+    if (node_mem != nullptr) {
+        result = ext_0063E610(node_mem, arg1, str_a, str_b);
+    }
+
+    mem_00924FF4(str_b);
+    mem_00924FF4(str_a);
+    return result;
+}
+} // namespace lift_00871A70
