@@ -15,9 +15,12 @@ struct KeyMappingManager_Fields {
     // +0x4   uint32_t                 field_0x04  (evidence: 0x0042E950) // CONFLICT: multiple definitions at +0x4
     // +0x14  uint32_t                 field_0x14  (evidence: 0x0042E950)
     // +0x24  void*                    subVtable  (evidence: 0x0042E950)
-    // +0x2C  uint32_t                 field_0x2C  (evidence: 0x0042E950)
+    // +0x28  void*                    field_0x28  (evidence: 0x00428470)
+    // +0x2C  uint32_t                 field_0x2C  (evidence: 0x0042E950) // CONFLICT: multiple definitions at +0x2C
+    // +0x2C  void*                    field_0x2C  (evidence: 0x00428470) // CONFLICT: multiple definitions at +0x2C
     // +0x30  uint32_t                 field_0x30  (evidence: 0x0042E950)
-    // +0x34  uint32_t                 field_0x34  (evidence: 0x0042E950)
+    // +0x34  uint32_t                 field_0x34  (evidence: 0x0042E950) // CONFLICT: multiple definitions at +0x34
+    // +0x34  void*                    field_0x34  (evidence: 0x00428470) // CONFLICT: multiple definitions at +0x34
     // +0x50  uint32_t                 hAccel  (evidence: 0x0042E950)
 };
 } // namespace lifted_layout
