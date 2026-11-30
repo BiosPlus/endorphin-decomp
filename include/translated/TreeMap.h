@@ -20,5 +20,6 @@ struct TreeMap_Fields {
     // +0x8   uint32_t                 field_0x08  (evidence: 0x00624640) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    field_0x08  (evidence: 0x00598ED0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 size  (evidence: 0x004AE210, 0x004F19C0, 0x0052AEB0, 0x005DF5C0, 0x00668880) // CONFLICT: multiple definitions at +0x8
+    // +0xC   uint32_t                 field_0x0c  (evidence: 0x004C48B0)
 };
 } // namespace lifted_layout

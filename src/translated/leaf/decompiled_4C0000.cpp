@@ -5044,3 +5044,86 @@ void __thiscall fn_004C4970(void* self, const void* key) {
     }
 }
 } // namespace lift_004C4970
+
+// [0x004C48B0]
+namespace lift_004C48B0 {
+// @name TreeMap::getOrCreateObject
+// @class TreeMap
+// @summary Looks up an object by string key in the tree map, or creates, initializes, and inserts a new one by type index if not found.
+// @field TreeMap +0x0c uint32_t field_0x0c
+// @field Object +0x04 std::string name
+// @field Object +0x24 uint32_t field_0x24
+
+extern void* ext_005DF5C0(void* self, const std::string& key);
+extern void* ext_0051DC90(uint32_t index);
+extern void* ext_0048EE20(void* self, void* out, std::string arg_str);
+extern uint32_t mem_00924FDC;
+extern uint32_t mem_00924FE0;
+
+void* fn_004C48B0(void* self, const std::string* key, uint32_t typeIndex) {
+    (void)mem_00924FE0;
+    (void)mem_00924FDC;
+
+    void* found = ext_005DF5C0(self, *key);
+    if (found != nullptr) {
+        return found;
+    }
+
+    void* obj = ext_0051DC90(typeIndex);
+    if (obj != nullptr) {
+        lift_field<std::string>(obj, 0x04) = *key;
+        lift_field<uint32_t>(obj, 0x24) = lift_field<uint32_t>(self, 0x0c);
+        ext_0048EE20(self, obj, *key);
+        return obj;
+    }
+
+    return nullptr;
+}
+} // namespace lift_004C48B0
+
+// [0x004C80A0]
+namespace lift_004C80A0 {
+// @name sub_004C80A0
+// @summary Destructor that resets vtable pointers, frees a buffer struct at +0x19C, destroys a std::string at +0x180, and calls base destructor sub_004C2330.
+// @field Unknown +0x00 uint32_t vtable_0x00
+// @field Unknown +0x04 uint32_t vtable_0x04
+// @field Unknown +0x08 uint32_t vtable_0x08
+// @field Unknown +0x0C uint32_t vtable_0x0C
+// @field Unknown +0x150 uint32_t vtable_0x150
+// @field Unknown +0x154 uint32_t vtable_0x154
+// @field Unknown +0x158 uint32_t vtable_0x158
+// @field Unknown +0x180 std::string field_0x180
+// @field Unknown +0x19C void* field_0x19C
+
+
+extern void __fastcall ext_004C2330(void* this_ptr);
+extern void __cdecl ext_006A5C5C(void* ptr);
+extern void* __fastcall ext_005DF5C0(void* self, void* key);
+extern void (__thiscall* mem_00924FF4)(void* this_ptr);
+
+void __fastcall fn_004C80A0(void* this_ptr) {
+    lift_field<uint32_t>(this_ptr, 0x00) = 0x00945DA4u;
+    lift_field<uint32_t>(this_ptr, 0x04) = 0x00945D5Cu;
+    lift_field<uint32_t>(this_ptr, 0x08) = 0x00945D1Cu;
+    lift_field<uint32_t>(this_ptr, 0x0C) = 0x00945CCCu;
+    lift_field<uint32_t>(this_ptr, 0x150) = 0x00945CB4u;
+    lift_field<uint32_t>(this_ptr, 0x154) = 0x00945CA4u;
+    lift_field<uint32_t>(this_ptr, 0x158) = 0x00945C78u;
+
+    void* block = lift_field<void*>(this_ptr, 0x19C);
+    if (block != nullptr) {
+        void* inner = lift_field<void*>(block, 0x08);
+        if (inner != nullptr) {
+            ext_006A5C5C(inner);
+        }
+        lift_field<uint32_t>(block, 0x08) = 0;
+        lift_field<uint32_t>(block, 0x0C) = 0;
+        lift_field<uint32_t>(block, 0x10) = 0;
+        ext_006A5C5C(block);
+    }
+
+    mem_00924FF4(static_cast<uint8_t*>(this_ptr) + 0x180);
+    ext_004C2330(this_ptr);
+    (void)&ext_005DF5C0;
+}
+} // namespace lift_004C80A0
