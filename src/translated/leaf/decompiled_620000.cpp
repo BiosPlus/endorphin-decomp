@@ -8671,3 +8671,68 @@ void* __thiscall fn_00623010(void* self, void* parent) {
     return result;
 }
 } // namespace lift_00623010
+
+// [0x00623500]
+namespace lift_00623500 {
+// @name TreeMap::eraseOrThrowMissing_00623500
+// @class TreeMap
+// @summary Looks up a std::string key in a map-like tree; throws if absent, otherwise frees the mapped value, erases the node, and destroys the key argument.
+// @field TreeMap +0x04 void* head
+
+extern void* fn_005A07A0(void* self, void* out_iter, const void* key);
+extern void* fn_005AE1B0(void* self, void* out_iter, void* it_proxy, void* it_node);
+extern void* fn_0041FF30(void* self, const void* msg, const void* key);
+extern void fn_006A6DD2(void* exc, void* throw_info);
+extern void fn_006A5C5C(void* p);
+
+extern void* mem_00925134;
+extern void* mem_00A97D5C;
+extern void* mem_00924FE4;
+extern void* mem_00924FF4;
+
+#define ext_005A07A0 fn_005A07A0
+#define ext_005AE1B0 fn_005AE1B0
+#define ext_0041FF30 fn_0041FF30
+#define ext_006A6DD2 fn_006A6DD2
+#define ext_006A5C5C fn_006A5C5C
+
+struct TreeIter {
+    void* proxy;
+    void* node;
+};
+
+void __thiscall fn_00623500(void* self, uint8_t key_buf[28]) {
+    TreeIter it{};
+    ext_005A07A0(self, &it, key_buf);
+
+    void* proxy = it.proxy;
+    void* head = lift_field<void*>(self, 0x4);
+    if (!proxy || proxy != self) {
+        (*reinterpret_cast<void (**)()>(&mem_00925134))();
+    }
+
+    void* node = it.node;
+    if (node == head) {
+        uint8_t msg_buf[28]{};
+        const char* err_str = *reinterpret_cast<const char* const*>(&mem_00A97D5C);
+        reinterpret_cast<void(__thiscall*)(void*, const char*)>(*reinterpret_cast<void**>(&mem_00924FE4))(msg_buf, err_str);
+
+        uint8_t exc_buf[64]{};
+        ext_0041FF30(exc_buf, msg_buf, key_buf);
+        ext_006A6DD2(exc_buf, reinterpret_cast<void*>(0x009D3748));
+        return;
+    }
+
+    if (!proxy) {
+        (*reinterpret_cast<void (**)()>(&mem_00925134))();
+    }
+    if (node == lift_field<void*>(proxy, 0x4)) {
+        (*reinterpret_cast<void (**)()>(&mem_00925134))();
+    }
+
+    ext_006A5C5C(lift_field<void*>(node, 0x28));
+    ext_005AE1B0(self, &it, proxy, node);
+
+    reinterpret_cast<void(__thiscall*)(void*)>(*reinterpret_cast<void**>(&mem_00924FF4))(key_buf);
+}
+} // namespace lift_00623500
