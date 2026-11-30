@@ -28,6 +28,8 @@ struct this_Fields {
     // +0xF1  uint8_t                  g  (evidence: 0x0044A2D0)
     // +0xF2  uint8_t                  b  (evidence: 0x0044A2D0)
     // +0x108 uint32_t                 field_0x108  (evidence: 0x00434040)
+    // +0x10C uint32_t                 field_0x10C  (evidence: 0x007024A0)
+    // +0x110 uint32_t                 field_0x110  (evidence: 0x007024A0)
     // +0x114 void*                    child  (evidence: 0x00430260, 0x00430310, 0x00433B70) // CONFLICT: multiple definitions at +0x114
     // +0x114 uint32_t                 field_0x114  (evidence: 0x0041B540) // CONFLICT: multiple definitions at +0x114
     // +0x118 uint32_t                 field_0x118  (evidence: 0x0041B540)
@@ -36,5 +38,6 @@ struct this_Fields {
     // +0x198 uint32_t                 field_0x198  (evidence: 0x005C3EA0)
     // +0x230 uint32_t                 field_0x230  (evidence: 0x004EFBA0)
     // +0x240 uint32_t                 field_0x240  (evidence: 0x004EFBA0)
+    // +0x268 void*                    field_0x268  (evidence: 0x007024A0)
 };
 } // namespace lifted_layout

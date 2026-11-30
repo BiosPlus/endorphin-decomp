@@ -5438,3 +5438,67 @@ extern void __thiscall fn_00709250(void* self, void* other) {
     }
 }
 } // namespace lift_00709250
+
+// [0x007024A0]
+namespace lift_007024A0 {
+// @name setCameraMode
+// @summary Sets the camera/view mode at +0x10C and updates the target object's mode at +0x268 -> +0x380.
+// @field this +0x10C uint32_t field_0x10C
+// @field this +0x110 uint32_t field_0x110
+// @field this +0x268 void* field_0x268
+
+
+void __thiscall sub_007024A0(void* self, uint32_t mode) {
+    lift_field<uint32_t>(self, 0x10C) = mode;
+
+    void* target = nullptr;
+    uint32_t mapped = 0;
+
+    switch (mode) {
+        case 1: {
+            uint32_t sub = lift_field<uint32_t>(self, 0x110);
+            if (sub == 0) {
+                mapped = 2;
+            } else if (sub == 1) {
+                mapped = 3;
+            } else if (sub == 2) {
+                mapped = 1;
+            } else {
+                return;
+            }
+            target = lift_field<void*>(self, 0x268);
+            break;
+        }
+        case 2:
+            target = lift_field<void*>(self, 0x268);
+            mapped = 4;
+            break;
+        case 3:
+            target = lift_field<void*>(self, 0x268);
+            mapped = 5;
+            break;
+        case 4:
+            target = lift_field<void*>(self, 0x268);
+            mapped = 8;
+            break;
+        case 5:
+            target = lift_field<void*>(self, 0x268);
+            mapped = 9;
+            break;
+        case 6:
+            target = lift_field<void*>(self, 0x268);
+            mapped = 0;
+            break;
+        case 7:
+            target = lift_field<void*>(self, 0x268);
+            mapped = 6;
+            break;
+        default:
+            target = lift_field<void*>(self, 0x268);
+            mapped = 10;
+            break;
+    }
+
+    lift_field<uint32_t>(target, 0x380) = mapped;
+}
+} // namespace lift_007024A0
