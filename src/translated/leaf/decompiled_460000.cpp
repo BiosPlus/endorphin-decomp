@@ -41,6 +41,7 @@ void fn_00467330() {
 } // namespace lift_00437DE0
 } // namespace lift_00467330
 #include <iostream>
+#include <memory>
 
 // [0x00467380] sub_00467380 (8 bytes)
 namespace lift_00467380 {
@@ -7501,3 +7502,63 @@ void fn_00469060(void* self) {
     ext_004AFC60(thisPtr, 0);
 }
 } // namespace lift_00469060
+
+// [0x00468310] sub_00468310 (417 bytes)
+namespace lift_00468310 {
+// Known callee 0x006690D0: getStaticObject_00B59548 (One-time guarded init of the static object at 0xB59548; returns its address.)
+extern void* ext_006690D0();
+// Known callee 0x00669A90: SubobjectDispatch_00669A90 (Forwards args plus this+0x48 to ext_00669140, passes result to ext_00669370, returns the first argument.)
+extern void* __thiscall ext_00669A90(void* self, std::string* out, const std::string* a2, const std::string* a3);
+
+// .rdata string literals used as the lookup keys / owner names.
+extern const char mem_0093A458[];
+extern const char mem_0093A49C[];
+extern const char mem_0093A4AC[];
+
+// MSVCP80 IAT slots used by the original std::string ctor/assign/dtor/c_str calls; the
+// portable std::string operations above replace them, so these are metadata-only.
+extern int mem_00924FDC;
+extern int mem_00924FE4;
+extern int mem_00924FE8;
+extern int mem_00924FF0;
+extern int mem_00924FF4;
+
+// @name applyPathPair_00468310
+// @summary Stdcall helper: fetches the static object, picks one of two key/owner literal pairs based on whether both int args exceed 3, resolves the result via ext_00669A90, and passes the resolved string to the static object's virtual slot 10 (flag 0).
+void __stdcall fn_00468310(int32_t a1, int32_t a2) {
+    (void)&mem_00924FDC;
+    (void)&mem_00924FE4;
+    (void)&mem_00924FE8;
+    (void)&mem_00924FF0;
+    (void)&mem_00924FF4;
+
+    void* obj = ext_006690D0();
+
+    std::string resolved;
+
+    if (a1 > 3 && a2 > 3) {
+        std::string owner(mem_0093A4AC);
+        std::string key(mem_0093A458);
+
+        alignas(std::string) unsigned char outBuf[sizeof(std::string)];
+        auto* out = reinterpret_cast<std::string*>(outBuf);
+        void* ret = ext_00669A90(obj, out, &key, &owner);
+        resolved = *static_cast<std::string*>(ret);
+        std::destroy_at(out);
+    } else {
+        std::string owner(mem_0093A49C);
+        std::string key(mem_0093A458);
+
+        alignas(std::string) unsigned char outBuf[sizeof(std::string)];
+        auto* out = reinterpret_cast<std::string*>(outBuf);
+        void* ret = ext_00669A90(obj, out, &key, &owner);
+        resolved = *static_cast<std::string*>(ret);
+        std::destroy_at(out);
+    }
+
+    // Virtual slot 10 (offset 0x28) on the static object, called with flag 0 and the resolved path.
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    using VFn = void(__thiscall*)(void* self, int32_t flag, const char* path);
+    reinterpret_cast<VFn>(vtbl[10])(obj, 0, resolved.c_str());
+}
+} // namespace lift_00468310
