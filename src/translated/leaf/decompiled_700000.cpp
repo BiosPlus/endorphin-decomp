@@ -7160,3 +7160,76 @@ uint8_t __thiscall fn_007072A0(void* self, uint32_t arg1, uint32_t arg2, uint32_
     return 1;
 }
 } // namespace lift_007072A0
+
+// [0x00709040]
+namespace lift_00709040 {
+extern uint32_t __fastcall ext_00711DB0(void* self);
+extern void* __thiscall ext_007120B0(void* self);
+extern uint8_t __thiscall ext_00711A50(void* self);
+extern uint8_t __thiscall ext_00711A80(void* self);
+extern uint32_t __thiscall ext_00712010(void* self);
+extern uint32_t __cdecl ext_00712A80(uint32_t ptr);
+extern uint32_t __fastcall ext_00712000(void* self);
+extern double __fastcall ext_00711BB0(void* self);
+extern double __fastcall ext_00711BA0(void* self);
+extern uint8_t __thiscall ext_00711AA0(void* self, double val1, double val2);
+
+// @name createMappedObjectFromNode
+// @summary Creates an object via vtable +0xDC using node properties and initializes its two double fields.
+// @field Self +0x00 void** vtable
+extern void* __thiscall fn_00709040(void* self, void* node) {
+    if (!node) {
+        return nullptr;
+    }
+
+    void* linked = nullptr;
+    if (ext_00711DB0(node) == 0x11) {
+        linked = ext_007120B0(node);
+    }
+
+    uint8_t flag = ext_00711A50(node);
+    void** vtable = *reinterpret_cast<void***>(self);
+
+    using CreateFn = void* (__thiscall*)(
+        void* self,
+        uint32_t field04,
+        uint32_t typeOrClass,
+        uint32_t switchedVal,
+        uint8_t arg4,
+        uint8_t arg5,
+        void* linked);
+
+    uint32_t arg5 = ext_00711A80(node);
+    uint32_t arg4 = ext_00711A50(node);
+    uint32_t arg3 = 0;
+    uint32_t arg2 = 0;
+
+    if (flag != 0) {
+        arg3 = ext_00712010(node);
+        arg2 = ext_00712A80(ext_00712010(node));
+    } else {
+        arg2 = ext_00711DB0(node);
+    }
+
+    uint32_t arg1 = ext_00712000(node);
+    auto create_fn = reinterpret_cast<CreateFn>(vtable[0xDC / sizeof(void*)]);
+    void* created = create_fn(
+        self,
+        arg1,
+        arg2,
+        arg3,
+        static_cast<uint8_t>(arg4),
+        static_cast<uint8_t>(arg5),
+        linked);
+
+    if (!created) {
+        return nullptr;
+    }
+
+    double val2 = ext_00711BB0(node);
+    double val1 = ext_00711BA0(node);
+    ext_00711AA0(created, val1, val2);
+
+    return created;
+}
+} // namespace lift_00709040
