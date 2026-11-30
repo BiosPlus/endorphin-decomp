@@ -1605,3 +1605,45 @@ void* fn_004FA9F0(void* self, void* out) {
     return out;
 }
 } // namespace lift_004FA9F0
+
+// [0x004FB080] VMCSModes::DefaultImplementation::vfunc_46 (61 bytes)
+namespace lift_004FB080 {
+// Known callee 0x004667A0: Unknown::selectIndexAndDispatch (Selects entry `index` of the pointer vector at +0x24 (if different from the current index), notifies the current and newly selected objects via vtable slots, then calls vtable slot 0 of every object in the range [+0x14, +0x18) passing the newly selected object.)
+extern void ext_004667A0(void* self, uint32_t arg);
+// Known callee 0x00530290: Unknown::selectIndex3Adjusted (Selects index arg0 (remapping 3 to 7 when the field at +0x88 already equals 3), stores it at +0x70, updates the container at +0x38, then invokes vtable slot 0x154 on the object at +0x10.)
+extern void ext_00530290(void* self, uint32_t arg0);
+
+// @name VMCSModes::DefaultImplementation::vfunc_46
+// @class VMCSModes::DefaultImplementation
+// @summary If vtable slot 0x10C on this returns true, calls ext_004667A0(this->+0x4, 1), then if slot 0xB4 on this->+0x8->+0x14->+0x30 returns non-null calls ext_00530290(result, 5).
+// @field VMCSModes::DefaultImplementation +0x04 void* field_0x04
+// @field VMCSModes::DefaultImplementation +0x08 void* field_0x08
+void fn_004FB080(void* self) {
+    // Virtual predicate: call [vtable + 0x10C] with this = self; al is the boolean result.
+    void* vt0 = lift_field<void*>(self, 0x00);
+    using VFnBool = uint8_t (*)(void*);
+    VFnBool pred = reinterpret_cast<VFnBool>(lift_field<void*>(vt0, 0x10C));
+    if (pred(self) == 0) {
+        return;
+    }
+
+    // ecx = this->+0x4; push 1; call ext_004667A0
+    void* p4 = lift_field<void*>(self, 0x04);
+    ext_004667A0(p4, 1);
+
+    // eax = this->+0x8 -> +0x14 -> +0x30 (intermediate layouts unrecovered)
+    void* p8 = lift_field<void*>(self, 0x08);
+    void* p14 = lift_field<void*>(p8, 0x14);
+    void* obj = lift_field<void*>(p14, 0x30);
+
+    // Virtual call: call [vtable + 0xB4] with this = obj
+    void* vt1 = lift_field<void*>(obj, 0x00);
+    using VFnPtr = void* (*)(void*);
+    VFnPtr slot = reinterpret_cast<VFnPtr>(lift_field<void*>(vt1, 0xB4));
+    void* result = slot(obj);
+
+    if (result != nullptr) {
+        ext_00530290(result, 5);
+    }
+}
+} // namespace lift_004FB080
