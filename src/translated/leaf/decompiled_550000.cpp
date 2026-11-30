@@ -6573,3 +6573,49 @@ void* fn_00557820(void* self, const void* other) {
     return self;
 }
 } // namespace lift_00557820
+
+// [0x00557380]
+namespace lift_00557380 {
+extern void __thiscall ext_00552F90(void* self);
+extern void (__thiscall* mem_00924FE8)(void* self);
+
+// @name sub_00557380_ctor
+// @summary Constructor that initializes float and integer fields, constructs five std::string members, and calls sub_00552F90.
+// @field Object +0x1C float field_0x1C
+// @field Object +0x20 float field_0x20
+// @field Object +0x24 float field_0x24
+// @field Object +0x28 uint32_t field_0x28
+// @field Object +0x2C uint32_t field_0x2C
+// @field Object +0x30 uint32_t field_0x30
+// @field Object +0x3C uint32_t field_0x3C
+// @field Object +0x40 uint32_t field_0x40
+// @field Object +0x44 uint32_t field_0x44
+// @field Object +0x50 uint8_t field_0x50
+// @field Object +0x8C uint8_t field_0x8C
+// @field Object +0xBC uint8_t field_0xBC
+// @field Object +0xD8 uint8_t field_0xD8
+// @field Object +0xF4 uint8_t field_0xF4
+void* __thiscall fn_00557380(void* self) {
+    uint8_t* obj = static_cast<uint8_t*>(self);
+
+    lift_field<float>(obj, 0x20) = 1.0f;
+    lift_field<uint32_t>(obj, 0x28) = 0;
+    lift_field<float>(obj, 0x24) = 1.0f;
+    lift_field<uint32_t>(obj, 0x2C) = 0;
+    lift_field<float>(obj, 0x1C) = 1.0f;
+    lift_field<uint32_t>(obj, 0x30) = 0;
+    lift_field<uint32_t>(obj, 0x3C) = 0;
+    lift_field<uint32_t>(obj, 0x40) = 0;
+    lift_field<uint32_t>(obj, 0x44) = 0;
+
+    mem_00924FE8(obj + 0x50);
+    mem_00924FE8(obj + 0x8C);
+    mem_00924FE8(obj + 0xBC);
+    mem_00924FE8(obj + 0xD8);
+    mem_00924FE8(obj + 0xF4);
+
+    ext_00552F90(obj);
+
+    return obj;
+}
+} // namespace lift_00557380
