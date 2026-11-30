@@ -6020,3 +6020,54 @@ extern int32_t fn_006FC3A0(void* entry, int32_t id) {
     return id;
 }
 } // namespace lift_006FC3A0
+
+// [0x006FE6A0]
+namespace lift_006FE6A0 {
+// @name extractDriveOrUncRoot_006FE6A0
+// @summary Extracts the drive letter (e.g. "C:") or UNC share root (e.g. "\\\\SERVER\\SHARE") from a path and upper-cases it into out.
+
+extern void* ext_006B9D80(void* ecx, const char* s);
+extern void* __thiscall ext_006BA9B0(void* self, void* out);
+extern void ext_006B9D70(void);
+extern const void* mem_00925278;
+
+static void* upperCaseToOut(const char* src, void* out) {
+    uint8_t tmp[0x4c] = {};
+    void* s = ext_006B9D80(tmp, src);
+    ext_006BA9B0(s, out);
+    ext_006B9D70();
+    return out;
+}
+
+extern void* fn_006FE6A0(void* out, const char* path) {
+    char buf[0x400];
+    std::strcpy(buf, path);
+
+    using strrchr_fn = char* (*)(const char*, int);
+    char* colon = reinterpret_cast<strrchr_fn>(mem_00925278)(buf, ':');
+    if (colon != nullptr) {
+        colon[1] = '\0';
+        return upperCaseToOut(buf, out);
+    }
+
+    std::size_t len = std::strlen(buf);
+    if (len > 2 && ((buf[0] == '/' && buf[1] == '/') || (buf[0] == '\\' && buf[1] == '\\'))) {
+        int slashes = 0;
+        for (char* p = buf; *p != '\0'; ++p) {
+            if (*p == '\\' || *p == '/') {
+                ++slashes;
+                if (slashes == 4) {
+                    *p = '\0';
+                    return upperCaseToOut(buf, out);
+                }
+            }
+        }
+        if (slashes == 3) {
+            return upperCaseToOut(buf, out);
+        }
+    }
+
+    ext_006B9D80(out, "");
+    return out;
+}
+} // namespace lift_006FE6A0
