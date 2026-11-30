@@ -7374,3 +7374,33 @@ void* __thiscall fn_005780C0(void* self, uint32_t* out, void* iter_cont, uint8_t
     return out;
 }
 } // namespace lift_005780C0
+
+// [0x00578EA0]
+namespace lift_00578EA0 {
+// @name VectorU8::push_back
+// @class VectorU8
+// @summary Appends one byte to the vector, falling back to the slow insert path when full.
+// @field VectorU8 +0x04 char* first
+// @field VectorU8 +0x08 char* last
+// @field VectorU8 +0x0C char* end
+
+extern void ext_005780C0(void* self, void* out, void* a, char* pos, const char* val);
+extern void (*mem_00925134)(); // MSVCR80!_invalid_parameter_noinfo
+
+void sub_00578EA0(void* self, const char* val) {
+    char** f = reinterpret_cast<char**>(self);
+    char*& first = f[1];
+    char*& last = f[2];
+    char*& endp = f[3];
+    unsigned size = first ? static_cast<unsigned>(last - first) : 0;
+    if (first && size < static_cast<unsigned>(endp - first)) {
+        *last = *val;
+        last = last + 1;
+        return;
+    }
+    char* pos = last;
+    if (first > pos) mem_00925134();
+    unsigned out[2];
+    ext_005780C0(self, out, self, pos, val);
+}
+} // namespace lift_00578EA0
