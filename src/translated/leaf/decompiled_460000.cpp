@@ -6900,3 +6900,30 @@ void __thiscall fn_0046FEA0(void* self, float arg0) {
     }
 }
 } // namespace lift_0046FEA0
+
+// [0x004690F0] sub_004690F0 (60 bytes)
+namespace lift_004690F0 {
+extern uint8_t ext_004690C0(void* self);
+extern int32_t __cdecl ext_00594000(void);
+extern void ext_004FFF70(void* self);
+
+// @name sub_004690F0
+// @summary Gate on ext_004690C0; if true, copy field_0x28 into global context's +0x270->+0x140->+0x18 and tail-call ext_004FFF70.
+// @field Unknown +0x28 int32_t field_0x28
+void fn_004690F0(void* self) {
+    if (!ext_004690C0(self)) {
+        return;
+    }
+
+    int32_t val = lift_field<int32_t>(self, 0x28);
+    void* ctx1 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
+    void* obj1 = lift_field<void*>(ctx1, 0x270);
+    void* target1 = lift_field<void*>(obj1, 0x140);
+    lift_field<int32_t>(target1, 0x18) = val;
+
+    void* ctx2 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
+    void* obj2 = lift_field<void*>(ctx2, 0x270);
+    void* target2 = lift_field<void*>(obj2, 0x140);
+    ext_004FFF70(target2);
+}
+} // namespace lift_004690F0
