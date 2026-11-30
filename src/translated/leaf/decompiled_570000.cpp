@@ -5315,3 +5315,19 @@ void* fn_0057E960(void* base, uint32_t count, void* src) {
     return static_cast<uint8_t*>(base) + count * 0x38u;
 }
 } // namespace lift_0057E960
+
+// [0x0057DF40] sub_0057DF40 (99 bytes)
+namespace lift_0057DF40 {
+extern uint32_t ext_0057DBB0(uint32_t first, uint32_t last, uint32_t d_last, uint32_t d_last2, uint32_t tag1, uint32_t tag2);
+
+// @name copyBackwardStruct1CResultIter
+// @summary Runs ext_0057DBB0 over [first, last) into d_last and returns d_last minus the element count (in 0x1C-byte units).
+uint32_t fn_0057DF40(uint32_t first, uint32_t last, uint32_t d_last) {
+    ext_0057DBB0(first, last, d_last, d_last, 0, 0);
+
+    // Element count = (last - first) / sizeof(0x1C struct), signed division.
+    const int32_t diff = static_cast<int32_t>(last - first);
+    const int32_t count = diff / 28;
+    return d_last - static_cast<uint32_t>(count * 28);
+}
+} // namespace lift_0057DF40
