@@ -7663,3 +7663,107 @@ void* __thiscall fn_005ABA70(void* self, const void* other) {
     return self;
 }
 } // namespace lift_005ABA70
+
+// [0x005AFB30]
+namespace lift_005AFB30 {
+void* __thiscall ext_005AD180(void* self);
+void* __thiscall ext_0059F5C0(void* self);
+void* __thiscall ext_0046A3C0(void* self);
+void* __thiscall ext_00697290(void* self, uint32_t a1, uint32_t a2);
+
+static void init_rb_tree_29(uint8_t* tree) {
+    auto* head = static_cast<uint8_t*>(ext_005AD180(tree));
+    auto head_addr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(head));
+    *reinterpret_cast<uint32_t*>(tree + 0x04) = head_addr;
+    *(head + 0x29) = 1;
+    *reinterpret_cast<uint32_t*>(head + 0x04) = head_addr;
+    *reinterpret_cast<uint32_t*>(head + 0x00) = head_addr;
+    *reinterpret_cast<uint32_t*>(head + 0x08) = head_addr;
+    *reinterpret_cast<uint32_t*>(tree + 0x08) = 0;
+}
+
+static void init_rb_tree_2d(uint8_t* tree) {
+    auto* head = static_cast<uint8_t*>(ext_0059F5C0(tree));
+    auto head_addr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(head));
+    *reinterpret_cast<uint32_t*>(tree + 0x04) = head_addr;
+    *(head + 0x2D) = 1;
+    *reinterpret_cast<uint32_t*>(head + 0x04) = head_addr;
+    *reinterpret_cast<uint32_t*>(head + 0x00) = head_addr;
+    *reinterpret_cast<uint32_t*>(head + 0x08) = head_addr;
+    *reinterpret_cast<uint32_t*>(tree + 0x08) = 0;
+}
+
+static void init_rb_tree_11(uint8_t* tree) {
+    auto* head = static_cast<uint8_t*>(ext_0046A3C0(tree));
+    auto head_addr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(head));
+    *reinterpret_cast<uint32_t*>(tree + 0x04) = head_addr;
+    *(head + 0x11) = 1;
+    *reinterpret_cast<uint32_t*>(head + 0x04) = head_addr;
+    *reinterpret_cast<uint32_t*>(head + 0x00) = head_addr;
+    *reinterpret_cast<uint32_t*>(head + 0x08) = head_addr;
+    *reinterpret_cast<uint32_t*>(tree + 0x08) = 0;
+}
+
+// @name Unknown::ctor_005AFB30
+// @class Unknown
+// @summary Constructor that initializes ten RB-tree containers, installs a vtable, constructs a PropertyManager-based subobject, and initializes float/pointer fields.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint8_t field_0x04
+// @field Unknown +0x10 uint8_t field_0x10
+// @field Unknown +0x1C uint8_t field_0x1C
+// @field Unknown +0x28 uint8_t field_0x28
+// @field Unknown +0x34 uint8_t field_0x34
+// @field Unknown +0x40 uint8_t field_0x40
+// @field Unknown +0x4C uint8_t field_0x4C
+// @field Unknown +0x58 uint32_t vtable_0x58
+// @field Unknown +0x5C uint8_t field_0x5C
+// @field Unknown +0x6C uint32_t field_0x6C
+// @field Unknown +0x70 uint32_t field_0x70
+// @field Unknown +0x74 uint32_t field_0x74
+// @field Unknown +0x7C uint32_t field_0x7C
+// @field Unknown +0x80 uint32_t field_0x80
+// @field Unknown +0x84 uint32_t field_0x84
+// @field Unknown +0x88 uint8_t field_0x88
+// @field Unknown +0x94 uint8_t field_0x94
+// @field Unknown +0xA0 uint8_t field_0xA0
+// @field Unknown +0x200 float field_0x200
+// @field Unknown +0x204 float field_0x204
+// @field Unknown +0x208 float field_0x208
+// @field Unknown +0x20C float field_0x20C
+// @field Unknown +0x210 uint32_t field_0x210
+// @field Unknown +0x214 uint32_t field_0x214
+void* __thiscall fn_005AFB30(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    *reinterpret_cast<uint32_t*>(base + 0x00) = a0;
+
+    static constexpr uint32_t kTreeOffsets[] = {0x04, 0x10, 0x1C, 0x28, 0x34, 0x40, 0x4C};
+    for (uint32_t off : kTreeOffsets) {
+        init_rb_tree_29(base + off);
+    }
+
+    *reinterpret_cast<uint32_t*>(base + 0x58) = 0x0095F6C4u;
+    init_rb_tree_2d(base + 0x5C);
+
+    *reinterpret_cast<uint32_t*>(base + 0x6C) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x70) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x74) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x7C) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x80) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x84) = 0;
+
+    init_rb_tree_11(base + 0x88);
+    init_rb_tree_11(base + 0x94);
+
+    ext_00697290(base + 0xA0, a1, a2);
+
+    *reinterpret_cast<float*>(base + 0x200) = 1.0f;
+    *reinterpret_cast<float*>(base + 0x204) = 0.0f;
+    *reinterpret_cast<float*>(base + 0x208) = 0.0f;
+    *reinterpret_cast<float*>(base + 0x20C) = 0.0f;
+    *reinterpret_cast<uint32_t*>(base + 0x210) = a2;
+    *reinterpret_cast<uint32_t*>(base + 0x214) = a3;
+
+    return self;
+}
+} // namespace lift_005AFB30
