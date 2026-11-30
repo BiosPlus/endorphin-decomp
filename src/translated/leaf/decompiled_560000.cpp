@@ -3596,3 +3596,84 @@ void fn_00563810(void* self, void* arg1, void* arg2) {
     reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924FF4))(tmpA);
 }
 } // namespace lift_00563810
+
+// [0x00569890] sub_00569890 (221 bytes)
+namespace lift_00569890 {
+// Known callee 0x00405FB0: throwErrorFromLiteral (Builds a std::string from the .rdata literal at 0x928F30 and throws it wrapped in a std::exception-derived object.)
+extern void ext_00405FB0(void* self);
+// Known callee 0x00480310: allocArrayChecked (Allocates n*16 bytes via MFC80 ord_762 after an overflow check on n; throws std::exception otherwise)
+extern void* ext_00480310(size_t n);
+// Known callee 0x005691C0: std_string_range_uninitialized_copy (Copy-constructs 16-byte string elements from [first, last) into dest, advancing dest; on exception destroys the already-built prefix and rethrows. Returns one past the last constructed element.)
+extern void* ext_005691C0(void* first, void* last, void* dest);
+// Known callee 0x00569970: ReleaseAndClearHandles (If field +0x04 is non-zero, call ext_005693E0 with the two fields and self, then release +0x04 via ext_006A5C5C; finally zero fields +0x04, +0x08, +0x0C.)
+extern void ext_00569970(void* self);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo
+extern int mem_00925134;
+
+static inline void* u32_to_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+static inline uint32_t ptr_to_u32(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+static void call_invalid_parameter_noinfo() {
+    const uint32_t target = static_cast<uint32_t>(mem_00925134);
+    auto fn = reinterpret_cast<void (*)()>(static_cast<uintptr_t>(target));
+    fn();
+}
+
+// @name Unknown::copyStringRange_00569890
+// @class Unknown
+// @summary Resets the destination string-vector (self) from the source vector at src: allocates count*16 bytes, copy-constructs the source range into it, and sets the end pointer; returns self.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0x0C void* field_0x0C
+void* fn_00569890(void* self, const void* src) {
+    const uint32_t src_begin = lift_field<uint32_t>(src, 4);
+
+    uint32_t count = 0;
+    if (src_begin != 0) {
+        const int32_t diff = static_cast<int32_t>(lift_field<uint32_t>(src, 8) - src_begin);
+        count = static_cast<uint32_t>(diff >> 4);
+    }
+
+    lift_field<uint32_t>(self, 4) = 0;
+    lift_field<uint32_t>(self, 8) = 0;
+    lift_field<uint32_t>(self, 0xC) = 0;
+
+    if (count != 0) {
+        if (count > 0x0FFFFFFFu) {
+            ext_00405FB0(nullptr);
+        }
+
+        void* block = ext_00480310(count);
+        const uint32_t block_u = ptr_to_u32(block);
+        lift_field<uint32_t>(self, 4) = block_u;
+        lift_field<uint32_t>(self, 8) = block_u;
+        lift_field<uint32_t>(self, 0xC) = block_u + (count << 4);
+
+        try {
+            const uint32_t src_end = lift_field<uint32_t>(src, 8);
+            if (src_begin > src_end) {
+                call_invalid_parameter_noinfo();
+            }
+            if (lift_field<uint32_t>(src, 4) > lift_field<uint32_t>(src, 8)) {
+                call_invalid_parameter_noinfo();
+            }
+
+            void* first = u32_to_ptr(src_begin);
+            void* last = u32_to_ptr(src_end);
+            void* dest = u32_to_ptr(lift_field<uint32_t>(self, 4));
+            void* end = ext_005691C0(first, last, dest);
+            lift_field<uint32_t>(self, 8) = ptr_to_u32(end);
+        } catch (...) {
+            ext_00569970(self);
+            throw;
+        }
+    }
+
+    return self;
+}
+} // namespace lift_00569890
