@@ -6115,3 +6115,60 @@ void* __thiscall fn_007120B0(void* self) {
     return lift_field<void*>(node, 0x04);
 }
 } // namespace lift_007120B0
+
+// [0x007121A0]
+namespace lift_007121A0 {
+// @name resolveSlotValue
+// @summary Resolves the active object (via global context if needed) and returns the validated value at the given slot index.
+// @field Self +0x10 void* array_base
+// @field Self +0x14 int32_t base_index
+// @field Self +0x18 int32_t count
+
+
+extern uint32_t mem_00B5F1F8;
+extern uint32_t mem_00B5E400;
+uint32_t ext_006FC6E0(uint32_t index);
+void* __thiscall ext_006FA5A0(void* self, uint32_t arg);
+
+uint32_t __thiscall fn_007121A0(void* self, int32_t index) {
+    if (!self) {
+        return 0;
+    }
+
+    uint32_t global_id = mem_00B5F1F8;
+    int32_t count;
+    if (global_id != 0xFFFFFFFFu && global_id != mem_00B5E400) {
+        uint32_t entry_c = ext_006FC6E0(global_id);
+        void* obj = ext_006FA5A0(self, entry_c);
+        count = lift_field<int32_t>(obj, 0x18);
+        global_id = mem_00B5F1F8;
+    } else {
+        count = lift_field<int32_t>(self, 0x18);
+    }
+
+    if (index >= count) {
+        return 0;
+    }
+
+    void* target = self;
+    if (global_id != 0xFFFFFFFFu && global_id != mem_00B5E400) {
+        uint32_t entry_c = ext_006FC6E0(global_id);
+        target = ext_006FA5A0(self, entry_c);
+    }
+
+    int32_t base_idx = lift_field<int32_t>(target, 0x14);
+    uint8_t* arr = lift_field<uint8_t*>(target, 0x10);
+    uint8_t* slot = arr + (base_idx + index) * 12;
+
+    void* ptr = lift_field<void*>(slot, 0x4);
+    if (!ptr) {
+        return 0;
+    }
+
+    if (lift_field<uint32_t>(ptr, 0x0) != lift_field<uint32_t>(slot, 0x0)) {
+        return 0;
+    }
+
+    return lift_field<uint32_t>(ptr, 0x4);
+}
+} // namespace lift_007121A0
