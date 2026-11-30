@@ -7332,3 +7332,55 @@ extern void* __cdecl fn_007070D0(void* arg1, void* arg2, void* out) {
     return out;
 }
 } // namespace lift_007070D0
+
+// [0x00705960]
+namespace lift_00705960 {
+// @name parseResourcePath_00705960
+// @summary Splits a path/URI string into up to four components by finding the last occurrences of three separator strings and returns true.
+
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+extern void* __thiscall ext_006B9D10(void* self);
+extern int32_t __thiscall ext_006E7460(void* self);
+extern void* __thiscall ext_006B9E60(void* self, void* arg);
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+extern void __thiscall ext_006B9D70(void* self);
+extern char* (*mem_00925240)(const char*, const char*);
+
+static void splitLastSeparator(uint8_t* localStr1, uint8_t* localStr2, void* outPart,
+                               const char* sep, size_t advance, size_t skipAfter) {
+    char* base = reinterpret_cast<char*>(static_cast<uintptr_t>(ext_006E7460(localStr1)));
+    char* match = mem_00925240(base, sep);
+    char* last = nullptr;
+    while (match != nullptr) {
+        last = match;
+        match = mem_00925240(match + advance, sep);
+    }
+    if (last != nullptr) {
+        *last = '\0';
+        ext_006B9E60(outPart, localStr1);
+        *last = ':';
+        ext_006B9EC0(localStr2, last + skipAfter);
+        ext_006B9E60(localStr1, localStr2);
+    } else {
+        ext_006B9EC0(outPart, reinterpret_cast<const char*>(0x00b5d2c0));
+    }
+}
+
+extern uint8_t __cdecl fn_00705960(const char* src, void* out1, void* out2, void* out3, void* out4) {
+    uint8_t localStr1[0x4C];
+    uint8_t localStr2[0x4C];
+
+    ext_006B9D80(localStr1, src);
+    ext_006B9D10(localStr2);
+
+    splitLastSeparator(localStr1, localStr2, out1, reinterpret_cast<const char*>(0x00aabd64), 2, 3);
+    splitLastSeparator(localStr1, localStr2, out2, reinterpret_cast<const char*>(0x00aa870c), 2, 2);
+    splitLastSeparator(localStr1, localStr2, out3, reinterpret_cast<const char*>(0x00aab948), 1, 1);
+
+    ext_006B9E60(out4, localStr1);
+    ext_006B9D70(localStr2);
+    ext_006B9D70(localStr1);
+
+    return 1;
+}
+} // namespace lift_00705960
