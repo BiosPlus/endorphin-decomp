@@ -323,3 +323,66 @@ void __thiscall fn_00630BD0(void* self, float scale) {
     }
 }
 } // namespace lift_00630BD0
+
+// [0x00630F80] EffectorSkeletal::vfunc_21 (306 bytes)
+namespace lift_00630F80 {
+// MSVCP80 std::string(const char*) ctor / dtor import slots (thiscall).
+extern void (__thiscall* mem_00924FE4)(void* self, const char* s);
+extern void (__thiscall* mem_00924FF4)(void* self);
+// Literal "Normal" in .rdata.
+extern const char mem_00979AF8[];
+// Helper at 0x005DFAD0: thiscall(this = self+0x0C, arg0 = self+0x08, arg1 = &str), returns object pointer.
+extern void* __thiscall ext_005DFAD0(void* self, void* arg0, void* arg1);
+// Helper at 0x00630CB0 (sub_00630CB0, 43B): thiscall(this = self, float arg0).
+extern void __thiscall ext_00630CB0(void* self, float v);
+
+// @name EffectorSkeletal::vfunc_21
+// @class EffectorSkeletal
+// @summary Builds a "Normal" std::string, looks up an object via ext_005DFAD0, scales eight of its vfunc float results by the argument into +0xD0..+0xEC, then forwards the unscaled vfunc +0x3C result to ext_00630CB0.
+// @field EffectorSkeletal +0x08 void* field_0x08
+// @field EffectorSkeletal +0x0C void* field_0x0C
+// @field EffectorSkeletal +0xCC float field_0xCC
+// @field EffectorSkeletal +0xD0 float field_0xD0
+// @field EffectorSkeletal +0xD4 float field_0xD4
+// @field EffectorSkeletal +0xD8 float field_0xD8
+// @field EffectorSkeletal +0xDC float field_0xDC
+// @field EffectorSkeletal +0xE0 float field_0xE0
+// @field EffectorSkeletal +0xE4 float field_0xE4
+// @field EffectorSkeletal +0xE8 float field_0xE8
+// @field EffectorSkeletal +0xEC float field_0xEC
+void __thiscall fn_00630F80(void* self, float scale) {
+    // MSVC std::string is 0x1C bytes; treat as opaque storage.
+    alignas(8) unsigned char str[0x1C];
+    mem_00924FE4(str, mem_00979AF8);
+
+    void* obj = ext_005DFAD0(lift_field<void*>(self, 0x0C),
+                             lift_field<void*>(self, 0x08),
+                             str);
+
+    mem_00924FF4(str);
+
+    if (obj == nullptr) {
+        return;
+    }
+
+    using VFloatFn = float(__thiscall*)(void*);
+    // Call vtable slot `off` on obj (thiscall, no args) and return its float result.
+    auto callVf = [obj](uint32_t off) -> float {
+        void* vtbl = *reinterpret_cast<void**>(obj);
+        return reinterpret_cast<VFloatFn>(lift_field<void*>(vtbl, off))(obj);
+    };
+
+    lift_field<float>(self, 0xD0) = callVf(0x1C) * scale;
+    lift_field<float>(self, 0xEC) = callVf(0x38) * scale;
+    lift_field<float>(self, 0xCC) = callVf(0x18) * scale;
+    lift_field<float>(self, 0xDC) = callVf(0x28) * scale;
+    lift_field<float>(self, 0xE0) = callVf(0x2C) * scale;
+    lift_field<float>(self, 0xE8) = callVf(0x34) * scale;
+    lift_field<float>(self, 0xE4) = callVf(0x30) * scale;
+    lift_field<float>(self, 0xD8) = callVf(0x24) * scale;
+    lift_field<float>(self, 0xD4) = callVf(0x20) * scale;
+
+    // Final vfunc +0x3C result is passed unscaled.
+    ext_00630CB0(self, callVf(0x3C));
+}
+} // namespace lift_00630F80
