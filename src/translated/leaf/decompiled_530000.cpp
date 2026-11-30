@@ -3957,3 +3957,70 @@ void* fn_0053FFC0(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint3
     return self;
 }
 } // namespace lift_0053FFC0
+
+// [0x00536600] sub_00536600 (173 bytes)
+namespace lift_00536600 {
+extern void ext_0041A260(void* self, void* iter_cont, uint8_t* where_ptr, uint32_t count, const uint8_t* val_ptr);
+extern void ext_005361D0(void* self, void** out, void* a2, uint8_t* first, void* a4, uint8_t* last);
+extern int mem_00925134;
+
+// @name VectorU8::resize
+// @class VectorU8
+// @summary Resizes a std::vector<uint8_t> (begin at +0x04, end at +0x08) to n bytes: grows via VectorU8::_Insert_n (ext_0041A260), shrinks by erasing the tail via ext_005361D0.
+// @field VectorU8 +0x04 uint32_t begin
+// @field VectorU8 +0x08 uint32_t end
+void fn_00536600(void* self, uint32_t n, uint8_t value) {
+    uint32_t begin = lift_field<uint32_t>(self, 0x04);
+    uint32_t size = 0;
+    if (begin != 0) {
+        size = lift_field<uint32_t>(self, 0x08) - begin;
+    }
+
+    if (size < n) {
+        // Grow path.
+        uint32_t cur_size = 0;
+        if (begin != 0) {
+            cur_size = lift_field<uint32_t>(self, 0x08) - begin;
+        }
+        uint32_t end = lift_field<uint32_t>(self, 0x08);
+        if (begin > end) {
+            (void)&mem_00925134; // _invalid_parameter_noinfo
+        }
+        ext_0041A260(self,
+                     self,
+                     reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(end)),
+                     n - cur_size,
+                     &value);
+        return;
+    }
+
+    // Shrink path (size >= n).
+    if (begin == 0) {
+        return;
+    }
+    uint32_t end = lift_field<uint32_t>(self, 0x08);
+    if (n >= end - begin) {
+        return;
+    }
+
+    if (begin > end) {
+        (void)&mem_00925134; // _invalid_parameter_noinfo
+    }
+    begin = lift_field<uint32_t>(self, 0x04);
+    if (begin > lift_field<uint32_t>(self, 0x08)) {
+        (void)&mem_00925134; // _invalid_parameter_noinfo
+    }
+    uint32_t first = begin + n;
+    if (first > lift_field<uint32_t>(self, 0x08) || first < lift_field<uint32_t>(self, 0x04)) {
+        (void)&mem_00925134; // _invalid_parameter_noinfo
+    }
+
+    void* out[2] = {nullptr, nullptr};
+    ext_005361D0(self,
+                 out,
+                 self,
+                 reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(first)),
+                 self,
+                 reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(end)));
+}
+} // namespace lift_00536600
