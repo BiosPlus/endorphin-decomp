@@ -4398,3 +4398,37 @@ extern void fn_007B7EB0(void* arg) {
     ext_007B7790(p[3]);
 }
 } // namespace lift_007B7EB0
+
+// [0x007B7F90]
+namespace lift_007B7F90 {
+// @name writeWordAndThreeDwords
+// @summary Writes a uint16 at arg+0x0 and up to three uint32s at arg+0x4, +0x8, +0xC to stream, gated by two global byte flags.
+// @field Args +0x00 uint16_t field_0x00
+// @field Args +0x04 uint32_t field_0x04
+// @field Args +0x08 uint32_t field_0x08
+// @field Args +0x0C uint32_t field_0x0C
+
+extern void ext_007B7790(uint16_t value);
+extern void ext_007B7890(uint32_t value);
+
+extern uint8_t mem_00B61218;
+extern uint8_t mem_00B61219;
+
+extern void fn_007B7F90(void* arg) {
+    uint8_t* p = static_cast<uint8_t*>(arg);
+
+    ext_007B7790(*reinterpret_cast<uint16_t*>(p));
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+        return;
+    }
+    ext_007B7890(*reinterpret_cast<uint32_t*>(p + 0x4));
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+        return;
+    }
+    ext_007B7890(*reinterpret_cast<uint32_t*>(p + 0x8));
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+        return;
+    }
+    ext_007B7890(*reinterpret_cast<uint32_t*>(p + 0xC));
+}
+} // namespace lift_007B7F90
