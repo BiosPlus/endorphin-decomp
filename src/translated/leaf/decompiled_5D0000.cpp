@@ -3593,3 +3593,72 @@ DWORD __stdcall fn_005DFB10(void* arg) {
     return 0;
 }
 } // namespace lift_005DFB10
+
+// [0x005D0860]
+namespace lift_005D0860 {
+// Callees and data kept from the original asm (leaf is differentially tested).
+// Original calling conventions: ext_0063EFE0/ext_0063F530/ext_004B7060/ext_004974E0 are
+// __thiscall (self in ecx, remaining args on stack, callee-cleaned); the rest are __cdecl.
+extern uint32_t ext_0063EFE0(void* self, uint32_t name);
+extern void ext_004275E0(void* dst, uint32_t obj);
+extern void ext_0053F5F0(void* out, uint32_t* item);
+extern void ext_0046C0A0(void* out, uint32_t* item);
+extern void ext_00427640(void* out, uint32_t* item);
+extern void ext_004B7060(void* self, void* lookup);
+extern uint32_t ext_0063F530(void* self, uint32_t a, uint32_t b, uint32_t c);
+extern void ext_004974E0(void* self, uint32_t container);
+extern int mem_00A9F644;
+extern int mem_00A9F684;
+extern int mem_00A9F688;
+extern int mem_00A9FA20;
+extern int mem_00A9F238;
+extern int mem_00A9F148;
+
+// @name Unknown::parseNamedFields_005D0860
+// @class Unknown
+// @summary Parses named string/int/float/bool properties from obj into this object's fields and refreshes two named sub-objects.
+// @field Unknown +0x04 std::string field_0x04
+// @field Unknown +0x20 uint8_t[12] field_0x20
+// @field Unknown +0x28 int32_t field_0x28
+// @field Unknown +0x2c float field_0x2c
+// @field Unknown +0x30 uint8_t field_0x30
+// @field Unknown +0x34 uint8_t[8] field_0x34
+// @field Unknown +0x3c uint8_t[8] field_0x3c
+void fn_005D0860(void* self, void* obj) {
+    // Maps any of the five "not found" sentinels to 0x00B53B30; other values pass through.
+    auto normalize = [](uint32_t r) -> uint32_t {
+        switch (r) {
+            case 0x00B53A34u:
+            case 0x00B53B30u:
+            case 0x00B53AB0u:
+            case 0x00B53A70u:
+            case 0x00B53AF0u:
+                return 0x00B53B30u;
+            default:
+                return r;
+        }
+    };
+
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    uint32_t s = ext_0063EFE0(obj, static_cast<uint32_t>(mem_00A9F644));
+    ext_004275E0(base + 0x04, s);
+
+    uint32_t item1 = ext_0063EFE0(obj, static_cast<uint32_t>(mem_00A9F684));
+    ext_0053F5F0(base + 0x28, &item1);
+
+    uint32_t item2 = ext_0063EFE0(obj, static_cast<uint32_t>(mem_00A9F688));
+    ext_0046C0A0(base + 0x2C, &item2);
+
+    uint32_t item3 = ext_0063EFE0(obj, static_cast<uint32_t>(mem_00A9FA20));
+    ext_00427640(base + 0x30, &item3);
+
+    ext_004B7060(base + 0x20, obj);
+
+    uint32_t r1 = ext_0063F530(obj, static_cast<uint32_t>(mem_00A9F238), 0u, 1u);
+    ext_004974E0(base + 0x34, normalize(r1));
+
+    uint32_t r2 = ext_0063F530(obj, static_cast<uint32_t>(mem_00A9F148), 0u, 1u);
+    ext_004974E0(base + 0x3C, normalize(r2));
+}
+} // namespace lift_005D0860
