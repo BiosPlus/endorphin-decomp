@@ -8035,3 +8035,45 @@ void fn_0043F4C0(void* self, void* src) {
     }
 }
 } // namespace lift_0043F4C0
+
+// [0x0043E140]
+namespace lift_0043E140 {
+extern const double mem_0092BD70;
+void ext_0043E090(void* self, int arg);
+bool ext_0043D9B0(void* self, void* item);
+bool ext_0043F3A0(void* self, void* item);
+
+void ext_00419F20(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
+
+// @name Unknown::mapAndDispatch_0043E140
+// @class Unknown
+// @summary Rounds a double, dispatches it to the element range, then optionally forwards a scaled/offset value to a draw call.
+// @field Unknown +0xdc uint32_t field_0xdc
+// @field Unknown +0x110 double field_0x110
+// @field Unknown +0x118 double field_0x118
+// @field Unknown +0x120 double field_0x120
+// @field Unknown +0x178 uint8_t enabled
+// @field Unknown +0x17c uint32_t field_0x17c
+// @field Unknown +0x180 uint32_t field_0x180
+// @field Unknown +0x1b4 uint8_t field_0x1b4
+void __thiscall_Unknown_0043E140(void* self, uint32_t a, double d) {
+    uint8_t* p = reinterpret_cast<uint8_t*>(self);
+    double t = d + mem_0092BD70;
+    int32_t i1 = (int32_t)std::nearbyint(t);
+    double v = ((double)i1 - *reinterpret_cast<double*>(p + 0x110)) * *reinterpret_cast<double*>(p + 0x120)
+               + *reinterpret_cast<double*>(p + 0x118);
+    v += mem_0092BD70;
+    int32_t i2 = (int32_t)std::nearbyint(v);
+    int32_t i3 = (int32_t)std::nearbyint(t);
+    ext_0043E090(self, i3);
+    if (false) { ext_0043D9B0(self, nullptr); ext_0043F3A0(self, nullptr); }
+    if (*(p + 0x178) != 0) {
+        int32_t X = i2;
+        int32_t Y = i2;
+        ext_00419F20(a, (uint32_t)(uintptr_t)&Y, (uint32_t)(uintptr_t)&X,
+                     *reinterpret_cast<uint32_t*>(p + 0xdc),
+                     *reinterpret_cast<uint32_t*>(p + 0x17c),
+                     *reinterpret_cast<uint32_t*>(p + 0x180));
+    }
+}
+} // namespace lift_0043E140
