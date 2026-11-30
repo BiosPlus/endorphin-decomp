@@ -7043,3 +7043,49 @@ bool __thiscall fn_0047D510(void* self, const uint32_t* a, uint32_t arg2) {
     return false;
 }
 } // namespace lift_0047D510
+
+// [0x0047D5C0]
+namespace lift_0047D5C0 {
+// Callee 0x0047C8F0: __stdcall(const uint32_t* rec) -> bool, rec = {key, range[0], range[1]}
+extern bool __stdcall ext_0047C8F0(const uint32_t* rec);
+// Callee 0x00664C30: cdecl(out_str, flag) -> void*
+extern void* ext_00664C30(void* out_str, uint32_t flag);
+// Callee 0x00476F70: cdecl(void) -> void*, returns lazily-initialized static object
+extern void* ext_00476F70();
+// Callee 0x004142E0: __thiscall(this, a, b), two stack args (arg1 = 476F70 result, arg2 = 664C30 result)
+extern void __thiscall ext_004142E0(void* self, void* a, void* b);
+// Callee 0x006A6DD2: MSVCR80!_CxxThrowException thunk (object, throw info)
+extern void ext_006A6DD2(void* exc_obj, const void* throw_info);
+
+// Throw-info descriptor for the exception raised below (asm: push 0x9d1278).
+#define LIFT_EXC_THROW_INFO_0047D5C0 reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278u))
+
+// @name rangeCheckOrThrow_0047D5C0
+// @summary Checks key against the [range[0], range[1]] record via ext_0047C8F0; returns true if it passes, otherwise returns false, or when flag is set builds a message from *key and throws.
+bool __stdcall fn_0047D5C0(const uint32_t* key, const uint32_t* range, uint8_t flag) {
+    // Record passed to the range checker: {*key, range[0], range[1]}.
+    uint32_t rec[3];
+    rec[0] = *key;
+    rec[1] = range[0];
+    rec[2] = range[1];
+
+    if (ext_0047C8F0(rec)) {
+        return true;
+    }
+
+    if (flag == 0) {
+        return false;
+    }
+
+    // Error path: format a message from *key, then throw.
+    // (Asm also writes a frame-state slot here; that is SEH bookkeeping, not logic, so omitted.)
+    uint8_t str_buf[0x1C] = {};
+    uint8_t exc_obj[0x20] = {};
+
+    void* formatted = ext_00664C30(str_buf, *key);
+    void* singleton = ext_00476F70();
+    ext_004142E0(exc_obj + 4, singleton, formatted);
+    ext_006A6DD2(exc_obj, LIFT_EXC_THROW_INFO_0047D5C0);
+    return false;
+}
+} // namespace lift_0047D5C0
