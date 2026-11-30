@@ -5099,3 +5099,27 @@ fail:
     return 0;
 }
 } // namespace lift_007B06F0
+
+// [0x007B0ED0]
+namespace lift_007B0ED0 {
+// @name ComputeNormalizedRatio
+// @summary Reads a TIFF directory entry value into a 2-dword buffer, then divides buf[0] by buf[1] into a float; returns 1.0f if either step fails.
+
+uint32_t ext_007B06F0(uint32_t a1, uint32_t a2, uint32_t a3);
+uint32_t ext_007B0F30(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, float* a5);
+extern uint8_t mem_00993860[];
+
+float fn_007B0ED0(uint32_t a1, uint32_t a2) {
+    uint32_t buf[2] = {0, 0};
+    float result = 0.0f;
+    const float one = *reinterpret_cast<const float*>(mem_00993860);
+
+    if (ext_007B06F0(a1, a2, (uint32_t)(uintptr_t)buf) == 0) {
+        return one;
+    }
+    if (ext_007B0F30(a1, a2, buf[0], buf[1], &result) == 0) {
+        return one;
+    }
+    return result;
+}
+} // namespace lift_007B0ED0
