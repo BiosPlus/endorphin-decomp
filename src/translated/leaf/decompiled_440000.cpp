@@ -5391,3 +5391,86 @@ void fn_0044C160(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3) {
     ext_0044C130(self, arg1, arg2, arg3);
 }
 } // namespace lift_0044C160
+
+// [0x00446790]
+namespace lift_00446790 {
+// @name dispatchNodeActionByType
+// @summary Dispatches a node traversal handler and status update based on action code, then notifies the target.
+
+extern void __thiscall ext_004461B0(void* this_ptr, void* node, uint32_t arg1);
+extern void __thiscall ext_00446240(void* this_ptr, void* node, uint32_t arg1);
+extern void __thiscall ext_004462D0(void* this_ptr, void* node, uint32_t arg1);
+extern void __thiscall ext_00446360(void* this_ptr, void* node, uint32_t arg1);
+extern void __thiscall ext_00446430(void* this_ptr, void* node, uint32_t arg1);
+extern void __thiscall ext_004464D0(void* this_ptr, void* node, uint32_t arg1);
+extern void __thiscall ext_00446560(void* this_ptr, void* node, uint32_t arg1);
+extern void __thiscall ext_004465F0(void* this_ptr, void* node, uint32_t arg1);
+extern void __thiscall ext_00446680(void* this_ptr, void* node, uint32_t arg1);
+extern void __thiscall ext_00430310(void* this_ptr, int32_t arg);
+extern void __fastcall ext_004444B0(void* this_ptr);
+extern void* mem_00ACDB40;
+
+void __thiscall fn_00446790(void* this_ptr, void* node, int32_t action) {
+    if (node == nullptr) {
+        return;
+    }
+
+    uint32_t flag = (action < 0x10) ? 1u : 0u;
+    int32_t notify_code = -1;
+
+    switch (action) {
+    case 6:
+    case 17:
+        ext_00446240(this_ptr, node, flag);
+        notify_code = 0x0;
+        break;
+    case 7:
+    case 18:
+        ext_004462D0(this_ptr, node, flag);
+        notify_code = 0x4;
+        break;
+    case 8:
+    case 19:
+        ext_00446360(this_ptr, node, flag);
+        notify_code = 0xa;
+        break;
+    case 9:
+    case 20:
+        ext_004464D0(this_ptr, node, flag);
+        notify_code = 0x1;
+        break;
+    case 10:
+    case 21:
+        ext_00446560(this_ptr, node, flag);
+        notify_code = 0x2;
+        break;
+    case 11:
+    case 22:
+        ext_00446680(this_ptr, node, flag);
+        notify_code = 0x5;
+        break;
+    case 13:
+    case 24:
+        ext_004465F0(this_ptr, node, flag);
+        notify_code = 0x7;
+        break;
+    case 14:
+    case 25:
+        ext_004461B0(this_ptr, node, flag);
+        notify_code = 0xb;
+        break;
+    case 15:
+    case 26:
+        ext_00446430(this_ptr, node, flag);
+        notify_code = 0xc;
+        break;
+    default:
+        break;
+    }
+
+    if (notify_code >= 0) {
+        ext_00430310(mem_00ACDB40, notify_code);
+    }
+    ext_004444B0(this_ptr);
+}
+} // namespace lift_00446790
