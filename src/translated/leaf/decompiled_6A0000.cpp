@@ -3301,3 +3301,23 @@ void* __thiscall fn_006AFA60(void* self, uint32_t a1, uint32_t a2) {
     return ext_006AF770(self, item);
 }
 } // namespace lift_006AFA60
+
+// [0x006AFCD0] sub_006AFCD0 (107 bytes)
+namespace lift_006AFCD0 {
+extern void* ext_006AF960(void* self, uint32_t arg0, void* arg1, uint32_t arg2, uint32_t arg3, void* arg4);
+extern unsigned int mem_009242F0;  // IAT: MFC80!ord_304 (string ctor)
+extern unsigned int mem_009242F4;  // IAT: MFC80!ord_578 (string dtor)
+
+// @name GWCTreeItem::addChildItemWithString
+// @class GWCTreeItem
+// @summary Builds a temporary MFC string from arg1, forwards to GWCTreeItem::addChildItem (0x006AF960), and destroys the temporary.
+void* fn_006AFCD0(void* self, uint32_t arg0, void* arg1, uint32_t arg2, uint32_t arg3, void* arg4) {
+    typedef void* (__attribute__((thiscall)) *CtorFn)(void*, void*);
+    typedef void (__attribute__((thiscall)) *DtorFn)(void*);
+    void* tmp = nullptr;
+    void* s = reinterpret_cast<CtorFn>(static_cast<uintptr_t>(mem_009242F0))(&tmp, arg1);
+    void* r = ext_006AF960(self, arg0, s, arg2, arg3, arg4);
+    reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_009242F4))(&tmp);
+    return r;
+}
+} // namespace lift_006AFCD0
