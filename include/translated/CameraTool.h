@@ -24,6 +24,10 @@ struct CameraTool_Fields {
     // +0x84  void*                    field_0x84  (evidence: 0x00543D70)
     // +0x88  void*                    field_0x88  (evidence: 0x005433F0, 0x00543470)
     // +0x98  void*                    field_0x98  (evidence: 0x00543D70)
-    // +0xC4  uint8_t                  field_0xc4  (evidence: 0x00543D70)
+    // +0xB4  float                    field_0xb4  (evidence: 0x00543C60)
+    // +0xB8  float                    field_0xb8  (evidence: 0x00543C60)
+    // +0xBC  float                    field_0xbc  (evidence: 0x00543C60)
+    // +0xC0  float                    field_0xc0  (evidence: 0x00543C60)
+    // +0xC4  uint8_t                  field_0xc4  (evidence: 0x00543C60, 0x00543D70)
 };
 } // namespace lifted_layout

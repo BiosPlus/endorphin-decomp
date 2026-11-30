@@ -136,3 +136,71 @@ extern void __attribute__((thiscall)) fn_00543D70(uint8_t* self, int msg, int ar
         (*(CapFn*)&mem_00925418)(0xB50);
 }
 } // namespace lift_00543D70
+
+// [0x00543C60] CameraTool::vfunc_2 (269 bytes)
+namespace lift_00543C60 {
+extern uint32_t __thiscall ext_0063F530(void* self, uint32_t name, uint32_t a, uint32_t b);
+extern uint32_t __thiscall ext_0063EFE0(void* self, uint32_t name);
+extern void ext_0046C0A0(float* out, const uint32_t* slot);
+extern void ext_00427640(uint8_t* out, const uint32_t* slot);
+
+extern const uint32_t mem_00A9F0E0;
+extern const uint32_t mem_00A9FAF0;
+extern const uint32_t mem_00A9F874;
+extern const uint32_t mem_00A9F80C;
+extern const uint32_t mem_00A9FADC;
+extern const uint32_t mem_00A9F978;
+
+namespace lift_00543C60 {
+
+constexpr uint32_t kSentinelNotFound = 0x00B53A34;
+constexpr uint32_t kSentinelDefault  = 0x00B53B30;
+constexpr uint32_t kSentinelB        = 0x00B53AB0;
+constexpr uint32_t kSentinelC        = 0x00B53A70;
+constexpr uint32_t kSentinelD        = 0x00B53AF0;
+
+inline bool is_sentinel(uint32_t v) {
+    return v == kSentinelNotFound || v == kSentinelDefault ||
+           v == kSentinelB || v == kSentinelC || v == kSentinelD;
+}
+
+inline uint32_t normalize_sentinel(uint32_t v) {
+    return is_sentinel(v) ? kSentinelDefault : v;
+}
+
+} // namespace lift_00543C60
+
+// @name CameraTool::vfunc_2
+// @class CameraTool
+// @summary Loads camera tool float parameters from a named sub-entry and a boolean flag from the root entry.
+// @field CameraTool +0xB4 float field_0xb4
+// @field CameraTool +0xB8 float field_0xb8
+// @field CameraTool +0xBC float field_0xbc
+// @field CameraTool +0xC0 float field_0xc0
+// @field CameraTool +0xC4 uint8_t field_0xc4
+void __thiscall fn_00543C60(uint8_t* self, void* arg1) {
+    uint32_t entry = lift_00543C60::normalize_sentinel(
+        ext_0063F530(arg1, mem_00A9F0E0, 0, 1));
+
+    struct FloatAttr {
+        uint32_t key;
+        size_t offset;
+    };
+    const FloatAttr attrs[] = {
+        {mem_00A9FAF0, 0xB4},
+        {mem_00A9F874, 0xB8},
+        {mem_00A9F80C, 0xBC},
+        {mem_00A9FADC, 0xC0},
+    };
+
+    for (const auto& attr : attrs) {
+        uint32_t slot = ext_0063EFE0(reinterpret_cast<void*>(static_cast<uintptr_t>(entry)), attr.key);
+        ext_0046C0A0(reinterpret_cast<float*>(self + attr.offset), &slot);
+    }
+
+    uint8_t* flag_ptr = self + 0xC4;
+    *flag_ptr = 1;
+    uint32_t flag_slot = ext_0063EFE0(arg1, mem_00A9F978);
+    ext_00427640(flag_ptr, &flag_slot);
+}
+} // namespace lift_00543C60
