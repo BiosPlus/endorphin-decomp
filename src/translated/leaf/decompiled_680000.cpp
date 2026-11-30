@@ -6282,3 +6282,44 @@ void fn_006883E0(StdStringPairVal* first, StdStringPairVal* last, StdStringPairV
     (*reinterpret_cast<StringDtorFn*>(&mem_00924FF4))(tmp.raw);
 }
 } // namespace lift_006883E0
+
+// [0x00688A40] sub_00688A40 (175 bytes)
+namespace lift_00688A40 {
+// MSVCP80 import slot: basic_string::basic_string(const basic_string&) thiscall.
+extern int mem_00924FE0;
+
+// By-value 56-byte heap entry: std::pair<std::string, std::string>
+// (.first string at +0x00, .second string at +0x1C; 28 bytes per std::string on MSVC x86).
+struct StdStringPairVal {
+    uint8_t bytes[56];
+};
+
+using StrCopyCtorFn = void(__thiscall*)(void* self, const void* src);
+
+// Sift-down heap adjust for pair<string,string> (cdecl, val passed by value).
+extern void ext_00688280(void* first, int32_t hole, int32_t bottom, StdStringPairVal val);
+
+// @name std::_Make_heap<std::pair<std::string, std::string>>
+// @summary Floyd-style heap construction over pair<string,string> entries: sifts down every internal node from the last parent to the root by copying each node into a temporary and calling _Adjust_heap.
+// @field StdStringPairVal +0x00 std::string field_0x00
+// @field StdStringPairVal +0x1c std::string field_0x1c
+void fn_00688A40(void* first, void* last) {
+    auto* base = static_cast<uint8_t*>(first);
+    const auto strCopy = *reinterpret_cast<StrCopyCtorFn*>(&mem_00924FE0);
+
+    const int32_t count = static_cast<int32_t>(
+        static_cast<uint8_t*>(last) - base) / 56;
+    int32_t hole = count / 2;
+
+    while (hole > 0) {
+        --hole;
+        uint8_t* entry = base + static_cast<ptrdiff_t>(hole) * 56;
+
+        StdStringPairVal value{};
+        strCopy(value.bytes + 0x00, entry + 0x00);
+        strCopy(value.bytes + 0x1C, entry + 0x1C);
+
+        ext_00688280(base, hole, count, value);
+    }
+}
+} // namespace lift_00688A40
