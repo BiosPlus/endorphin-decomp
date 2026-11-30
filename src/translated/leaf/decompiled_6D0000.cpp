@@ -5816,3 +5816,21 @@ void fn_006DD1D0(void* self, uint32_t a1, uint32_t a2, uint32_t a3) {
     ext_006D0450(target, static_cast<int32_t>(0x006DD7A0u), static_cast<int32_t>(node));
 }
 } // namespace lift_006DD1D0
+
+// [0x006D7910] sub_006D7910 (96 bytes)
+namespace lift_006D7910 {
+// Known callee 0x006D2160: sub_006D2160 (Pure jump thunk forwarding to sub_006D2250.)
+extern void __fastcall ext_006D2160(void* self);
+// Known callee 0x006FD420: Unknown::destructorBody (Destructor body: sets the vptr to Unknown's vtable, destroys all children in the child array at +0x10, tears down the subobject at +0x10, then resets the vptr to the base vtable.)
+extern void __fastcall ext_006FD420(void* self);
+
+// @name dtorWrapper_006D7910
+// @summary Sets the vtable to 0x0099396C, tears down the embedded subobject at +0x28 via 0x006D2160, then runs the Unknown destructor body on self. The MSVC SEH frame setup/teardown is omitted.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x28 uint8_t field_0x28
+void fn_006D7910(void* self) {
+    lift_field<uint32_t>(self, 0x00) = 0x0099396Cu;
+    ext_006D2160(static_cast<char*>(self) + 0x28);
+    ext_006FD420(self);
+}
+} // namespace lift_006D7910
