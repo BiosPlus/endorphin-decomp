@@ -8376,3 +8376,86 @@ extern void __thiscall fn_006D66D0(void* self, void* dst) {
     }
 }
 } // namespace lift_006D66D0
+
+// [0x006D68B0]
+namespace lift_006D68B0 {
+// @name Unknown::CopyFrom_006D68B0
+// @class Unknown
+// @summary Clears and frees the element array at +0x150, deep-copies elements from src+0xF0/+0x100, recreates +0x168 from src+0x154, copies two sub-objects, and copies 11 byte flags from src slots into +0x1B8..+0x1C2.
+// @field Unknown +0xA8 void* field_0xA8
+// @field Unknown +0x104 uint8_t field_0x104
+// @field Unknown +0x150 int32_t field_0x150
+// @field Unknown +0x160 void** field_0x160
+// @field Unknown +0x168 void* field_0x168
+// @field Unknown +0x16C uint8_t field_0x16C
+// @field Unknown +0x1B8 uint8_t[11] field_0x1B8
+
+extern void __thiscall ext_006B9D70(void* self);
+extern void ext_006A5C5C(void* ptr);
+extern void __thiscall ext_006D2250(void* self);
+extern void* ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_006F9BE0(void* self, void* other);
+extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+extern void* __thiscall ext_006D3D30(void* self);
+extern void* __thiscall ext_0072B0A0(void* self, void* other);
+extern void* __thiscall ext_006B9E60(void* self, void* arg);
+extern uint8_t __thiscall ext_0072CF10(void* self, int32_t index);
+
+extern void __thiscall fn_006D68B0(void* self, void* src) {
+    uint8_t* dst_bytes = static_cast<uint8_t*>(self);
+    uint8_t* src_bytes = static_cast<uint8_t*>(src);
+    uint8_t* dst_arr = dst_bytes + 0x150;
+
+    uint32_t dst_count = *reinterpret_cast<uint32_t*>(dst_arr);
+    while (dst_count != 0) {
+        void** buf = *reinterpret_cast<void***>(dst_arr + 0x10);
+        --dst_count;
+        void* elem = buf[dst_count];
+        if (elem != nullptr) {
+            uint8_t* elem_bytes = static_cast<uint8_t*>(elem);
+            ext_006B9D70(elem_bytes + 0x98);
+            ext_006B9D70(elem_bytes + 0x4C);
+            ext_006B9D70(elem);
+            ext_006A5C5C(elem);
+        }
+    }
+
+    ext_006D2250(dst_arr);
+
+    int32_t src_count = *reinterpret_cast<int32_t*>(src_bytes + 0xF0);
+    for (int32_t i = 0; i < src_count; ++i) {
+        void* mem = ext_006A5C62(0x118);
+        void* copied = nullptr;
+        if (mem != nullptr) {
+            void** src_buf = *reinterpret_cast<void***>(src_bytes + 0x100);
+            copied = ext_006F9BE0(mem, src_buf[i]);
+        }
+        int32_t insert_idx = *reinterpret_cast<int32_t*>(dst_arr);
+        ext_006D2170(dst_arr, insert_idx, &copied);
+    }
+
+    void* old_obj = *reinterpret_cast<void**>(dst_bytes + 0x168);
+    if (old_obj != nullptr) {
+        void* host = *reinterpret_cast<void**>(dst_bytes + 0xA8);
+        auto vtable = *reinterpret_cast<void(__thiscall***)(void*, void*)>(host);
+        vtable[0xA4 / 4](host, old_obj);
+    }
+    *reinterpret_cast<void**>(dst_bytes + 0x168) = nullptr;
+
+    void* src_obj = *reinterpret_cast<void**>(src_bytes + 0x154);
+    if (src_obj != nullptr) {
+        void* host = *reinterpret_cast<void**>(dst_bytes + 0xA8);
+        void* new_obj = ext_006D3D30(host);
+        *reinterpret_cast<void**>(dst_bytes + 0x168) = new_obj;
+        ext_0072B0A0(new_obj, *reinterpret_cast<void**>(src_bytes + 0x154));
+    }
+
+    ext_006B9E60(dst_bytes + 0x16C, src_bytes + 0x108);
+    ext_006B9E60(dst_bytes + 0x104, src_bytes + 0x15C);
+
+    static constexpr int32_t kSlotIndices[11] = {0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11};
+    for (int32_t i = 0; i < 11; ++i) {
+        dst_bytes[0x1B8 + i] = ext_0072CF10(src_bytes, kSlotIndices[i]);
+    }
+}
+} // namespace lift_006D68B0
