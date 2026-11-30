@@ -5291,3 +5291,40 @@ void* fn_004AFF30(void* self, const void* src) {
     return self;
 }
 } // namespace lift_004AFF30
+
+// [0x004AFEB0]
+namespace lift_004AFEB0 {
+extern void ext_004E7EC0(void* self);
+extern void* ext_006A5C62(size_t size);
+extern void* ext_004AFD40(void* self, uint32_t arg);
+extern int32_t ext_00665870(void);
+extern uint32_t ext_00666670(void* self, uint32_t arg);
+
+// @name Unknown::allocAndInitIfEnabled_004AFEB0
+// @class Unknown
+// @summary If the flag at +0x04 is set, clears the sub-object at +0x264, allocates and initializes a 0x78-byte object with self, then forwards the result and the global value from ext_00665870 to ext_00666670.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x264 uint8_t field_0x264
+void fn_004AFEB0(void* self) {
+    auto* base = reinterpret_cast<uint8_t*>(self);
+
+    if (*reinterpret_cast<uint32_t*>(base + 0x04) == 0) {
+        return;
+    }
+
+    ext_004E7EC0(base + 0x264);
+
+    void* obj = ext_006A5C62(0x78);
+
+    uint32_t result = 0;
+    if (obj != nullptr) {
+        void* init = ext_004AFD40(obj,
+                                  static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)));
+        result = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(init));
+    }
+
+    int32_t global = ext_00665870();
+    void* ctx = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(global)));
+    ext_00666670(ctx, result);
+}
+} // namespace lift_004AFEB0
