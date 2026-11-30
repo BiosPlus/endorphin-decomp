@@ -6982,3 +6982,32 @@ void fn_004174F0(void* self) {
     push_to(0x7b4, flag());
 }
 } // namespace lift_004174F0
+
+// [0x00418870]
+namespace lift_00418870 {
+// @name Unknown::syncCheckStateFromWindow_00418870
+// @class Unknown
+// @summary Sends BM_GETCHECK (0xF0) to the control at +0x630, stores (state==1) into sub-object +0x78 +0xB8, then refreshes state flags and the UI callback.
+// @field Unknown +0x78 void* subObject
+// @field Unknown +0x630 uint32_t hwnd
+
+extern uint32_t mem_00925694;
+extern void __thiscall ext_004174F0(void* self);
+extern void __fastcall ext_00417650(void* self, void* edx, uint8_t flag);
+
+extern void __thiscall fn_00418870(void* self) {
+    using SendMessageAFn = int(__stdcall*)(void* hwnd, unsigned msg, uintptr_t wParam, intptr_t lParam);
+    auto* base = static_cast<uint8_t*>(self);
+
+    uint32_t hwnd = *reinterpret_cast<uint32_t*>(base + 0x630);
+    auto sendMessageA = *reinterpret_cast<SendMessageAFn*>(&mem_00925694);
+    int state = sendMessageA(reinterpret_cast<void*>(static_cast<uintptr_t>(hwnd)), 0xF0, 0, 0);
+
+    uint8_t* sub = *reinterpret_cast<uint8_t**>(base + 0x78);
+    uint8_t flag = (state == 1) ? 1 : 0;
+    sub[0xB8] = flag;
+
+    ext_004174F0(self);
+    ext_00417650(self, reinterpret_cast<void*>(static_cast<uintptr_t>(flag)), flag);
+}
+} // namespace lift_00418870

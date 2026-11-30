@@ -2241,6 +2241,7 @@ struct Unknown_Fields {
     // +0x78  float                    matrix4x4_symmetric  (evidence: 0x008044A0) // CONFLICT: multiple definitions at +0x78
     // +0x78  void                     member_78  (evidence: 0x00447F20) // CONFLICT: multiple definitions at +0x78
     // +0x78  uint8_t[0x18]            node1  (evidence: 0x007C97F0) // CONFLICT: multiple definitions at +0x78
+    // +0x78  void*                    subObject  (evidence: 0x00418870) // CONFLICT: multiple definitions at +0x78
     // +0x78  PtrVector                vec78  (evidence: 0x00608010) // CONFLICT: multiple definitions at +0x78
     // +0x78  uint8_t                  vec_0x78  (evidence: 0x00501DC0) // CONFLICT: multiple definitions at +0x78
     // +0x7C  int32_t                  count  (evidence: 0x006E97C0) // CONFLICT: multiple definitions at +0x7C
@@ -4070,6 +4071,7 @@ struct Unknown_Fields {
     // +0x604 float                    field_0x604  (evidence: 0x005A3C10)
     // +0x610 void                     field_0x610  (evidence: 0x004174F0)
     // +0x61C HWND                     hwnd  (evidence: 0x00441C10, 0x0044DA90)
+    // +0x630 uint32_t                 hwnd  (evidence: 0x00418870)
     // +0x654 uint8_t                  field_0x654  (evidence: 0x00788D00)
     // +0x664 void                     field_0x664  (evidence: 0x004174F0)
     // +0x684 int32_t                  field_0x684  (evidence: 0x004030F0, 0x00405160, 0x0040BE90) // CONFLICT: multiple definitions at +0x684
