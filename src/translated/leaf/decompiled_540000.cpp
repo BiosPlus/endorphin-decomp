@@ -3449,3 +3449,26 @@ void __fastcall sub_00540C30(void* self, void* /*edx*/) {
     ((RotatefFn)mem_009254CC)(mem_00955A30, x, y, z);
 }
 } // namespace lift_00540C30
+
+// [0x005465D0] sub_005465D0 (52 bytes)
+namespace lift_005465D0 {
+// Known callee 0x006943B0: Vec4::transformByMatrixCopy (Zeroes a 4-float output, copies a 4x4 float matrix (src) to a local temp, runs ext_00693D40 on the temp, then writes dest[r] = dot(temp row r, self[0..3]).)
+extern void __thiscall ext_006943B0(void* self, float* dest, const float* src);
+
+// @name Vec4::transformByMatrixInPlace
+// @class Vec4
+// @summary Transforms self by the 4x4 matrix src via ext_006943B0 into a local temp, then stores the 4 resulting floats back into self.
+// @field Vec4 +0x00 float field_0x00
+// @field Vec4 +0x04 float field_0x04
+// @field Vec4 +0x08 float field_0x08
+// @field Vec4 +0x0c float field_0x0c
+void __thiscall fn_005465D0(void* self, const float* src) {
+    float tmp[4];
+    ext_006943B0(self, tmp, src);
+
+    lift_field<float>(self, 0x00) = tmp[0];
+    lift_field<float>(self, 0x04) = tmp[1];
+    lift_field<float>(self, 0x08) = tmp[2];
+    lift_field<float>(self, 0x0c) = tmp[3];
+}
+} // namespace lift_005465D0
