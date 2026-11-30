@@ -47,6 +47,7 @@ struct Container_Fields {
     // +0x14  uint8_t**                field_0x14  (evidence: 0x007D70A0) // CONFLICT: multiple definitions at +0x14
     // +0x14  void*                    field_0x14  (evidence: 0x0054C640) // CONFLICT: multiple definitions at +0x14
     // +0x14  void*                    nodeSlot  (evidence: 0x00783FD0) // CONFLICT: multiple definitions at +0x14
+    // +0x14  uint8_t field_0x14 (std::string, address only)  (evidence: 0x00493940) // CONFLICT: multiple definitions at +0x14
     // +0x18  void**                   begin  (evidence: 0x0054C640) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t*                end  (evidence: 0x00517530) // CONFLICT: multiple definitions at +0x18
     // +0x18  int32_t*                 field_0x18  (evidence: 0x007D70A0) // CONFLICT: multiple definitions at +0x18
