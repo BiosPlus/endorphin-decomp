@@ -3633,3 +3633,55 @@ void fn_007B32C0(StrVec** pvec, const char* str)
     }
 }
 } // namespace lift_007B32C0
+
+// [0x007BF570]
+namespace lift_007BF570 {
+extern uint32_t ext_007BF630(void* self);
+
+// @name RowDecoder::InstallDecoders
+// @class RowDecoder
+// @summary Validates the decoder, configures the row decoder, and installs sample-mode specific callbacks (swapping in alternate handlers when flag 0x80 is set).
+// @field RowDecoder +0x0c uint8_t flags
+// @field RowDecoder +0x40 uint16_t bitsPerSample
+// @field RowDecoder +0x1a0 uint32_t callback_0x1a0
+// @field RowDecoder +0x1a8 uint32_t callback_0x1a8
+// @field RowDecoder +0x1b0 uint32_t callback_0x1b0
+// @field RowDecoder +0x1cc uint32_t state
+// @field RowDecoder +0x210 uint32_t field_0x210
+uint32_t fn_007BF570(void* self)
+{
+    uint8_t* s = reinterpret_cast<uint8_t*>(self);
+    uint32_t* st = *reinterpret_cast<uint32_t**>(s + 0x1cc);
+
+    typedef uint32_t (*ValidateFn)(void*);
+    ValidateFn validate = reinterpret_cast<ValidateFn>(static_cast<uintptr_t>(st[0x28 / 4]));
+    if (!validate(self))
+        return 0;
+    if (!ext_007BF630(self))
+        return 0;
+
+    if (st[0] == 2) {
+        uint32_t bits = *reinterpret_cast<uint16_t*>(s + 0x40);
+        if (bits == 8)
+            st[0xc / 4] = 0x7bf760;
+        else if (bits == 0x10)
+            st[0xc / 4] = 0x7bf930;
+
+        uint32_t* f1a0 = reinterpret_cast<uint32_t*>(s + 0x1a0);
+        uint32_t* f1a8 = reinterpret_cast<uint32_t*>(s + 0x1a8);
+        uint32_t* f1b0 = reinterpret_cast<uint32_t*>(s + 0x1b0);
+        st[0x10 / 4] = *f1a0;
+        st[0x14 / 4] = *f1a8;
+        *f1a0 = 0x7bf9c0;
+        st[0x18 / 4] = *f1b0;
+        *f1a8 = 0x7bfa10;
+        *f1b0 = 0x7bfa10;
+
+        if ((s[0xc] & 0x80) && st[0xc / 4] == 0x7bf930) {
+            st[0xc / 4] = 0x7bf890;
+            *reinterpret_cast<uint32_t*>(s + 0x210) = 0x6d80a0;
+        }
+    }
+    return 1;
+}
+} // namespace lift_007BF570
