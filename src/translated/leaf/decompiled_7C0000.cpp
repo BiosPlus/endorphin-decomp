@@ -4559,3 +4559,52 @@ void fn_007CC770(uint8_t* self, uint8_t* target) {
     lift_field<uint32_t>(self, 0x28) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(target));
 }
 } // namespace lift_007CC770
+
+// [0x007CB9E0]
+namespace lift_007CB9E0 {
+void* ext_007D5AE0(void* p);
+void* ext_007D48A0(void* p);
+void ext_007CA280(const float* a, const float* b, float* out);
+void ext_007CB8D0(const float* a, const float* b, float* out);
+
+// @name computeBoundsFromObjects
+// @summary Computes an axis-aligned bounding box from one or two objects using scaled extents and centers.
+// @field Bounds +0x08 float[3] min
+// @field Bounds +0x14 float[3] max
+// @field Context +0x10 float offset
+// @field Context +0x14 float scale
+// @field Object +0x20 float[3] halfExtents
+// @field Object +0x30 float[3] center
+int sub_007CB9E0(void* bounds, const void* secondObj) {
+    const uint8_t* ctx = static_cast<const uint8_t*>(ext_007D5AE0(bounds));
+    const float offset = lift_field<float>(ctx, 0x10);
+    const float scale = lift_field<float>(ctx, 0x14);
+
+    const uint8_t* firstObj = static_cast<const uint8_t*>(ext_007D48A0(bounds));
+    float* minOut = reinterpret_cast<float*>(static_cast<uint8_t*>(bounds) + 0x08);
+    float* maxOut = reinterpret_cast<float*>(static_cast<uint8_t*>(bounds) + 0x14);
+
+    for (int i = 0; i < 3; ++i) {
+        const float r = std::fabs(lift_field<float>(firstObj, 0x20 + i * 4)) * scale + offset;
+        const float c = lift_field<float>(firstObj, 0x30 + i * 4);
+        minOut[i] = c - r;
+        maxOut[i] = c + r;
+    }
+
+    if (secondObj != nullptr) {
+        const uint8_t* obj2 = static_cast<const uint8_t*>(secondObj);
+        float min2[3];
+        float max2[3];
+        for (int i = 0; i < 3; ++i) {
+            const float r = std::fabs(lift_field<float>(obj2, 0x20 + i * 4)) * scale + offset;
+            const float c = lift_field<float>(obj2, 0x30 + i * 4);
+            min2[i] = c - r;
+            max2[i] = c + r;
+        }
+        ext_007CA280(minOut, min2, minOut);
+        ext_007CB8D0(maxOut, max2, maxOut);
+    }
+
+    return 1;
+}
+} // namespace lift_007CB9E0

@@ -10,6 +10,8 @@ namespace lifted_layout {
 struct Context_Fields {
     // +0x0   uint32_t                 field_0x00  (evidence: 0x007BBA50, 0x007DFA40)
     // +0xC   uint32_t                 flags  (evidence: 0x007994D0)
+    // +0x10  float                    offset  (evidence: 0x007CB9E0)
+    // +0x14  float                    scale  (evidence: 0x007CB9E0)
     // +0x18  uint8_t[0x138]           state_block  (evidence: 0x007994D0)
     // +0x2C  uint32_t                 field_0x2c  (evidence: 0x007994D0)
     // +0x30  int32_t                  field_0x30  (evidence: 0x007994D0)
