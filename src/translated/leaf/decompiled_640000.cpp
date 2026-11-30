@@ -6884,3 +6884,38 @@ void* __thiscall fn_00640040(void* self, uint32_t arg1, uint32_t arg2) {
     return self;
 }
 } // namespace lift_00640040
+
+// [0x006400A0]
+namespace lift_006400A0 {
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
+// Cdecl, one stack argument (size). Returns heap pointer.
+extern void* ext_006A5C62(uint32_t size);
+// Known callee 0x0063FF60: UnknownClass_initFromEntityKey_0063FF60
+// __thiscall, one stack arg (key pointer), returns this.
+extern void* ext_0063FF60(void* self, uint32_t arg);
+
+// @name Unknown::allocAndInitFromEntityKey_006400A0
+// @class Unknown
+// @summary Allocates a 0x28-byte object, initializes it from the key at this+0x04 when allocation succeeds, copies this+0x24 flag into the result, and returns the result.
+// @field Unknown +0x24 uint8_t field_0x24
+void* fn_006400A0(void* self, uint32_t arg) {
+    (void)arg; // Unused: the asm reads no stack argument beyond the callee-cleaned ret 4 slot.
+
+    uint8_t* obj = static_cast<uint8_t*>(self);
+
+    // Allocate 0x28 bytes.
+    void* block = ext_006A5C62(0x28);
+
+    void* result = nullptr;
+    if (block != nullptr) {
+        // Initialize the new object from the key at this+0x04.
+        result = ext_0063FF60(block, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj + 0x04)));
+    }
+
+    // Copy the flag byte at this+0x24 into the result's +0x24 slot.
+    uint8_t flag = obj[0x24];
+    static_cast<uint8_t*>(result)[0x24] = flag;
+
+    return result;
+}
+} // namespace lift_006400A0
