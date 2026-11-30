@@ -4442,3 +4442,149 @@ extern int32_t __thiscall fn_006AB4F0(void* self, POINT* pt) {
     return 1;
 }
 } // namespace lift_006AB4F0
+
+// [0x006AA2E0]
+namespace lift_006AA2E0 {
+struct AdjustedRecord {
+    int32_t left;
+    int32_t top;
+    int32_t right;
+    int32_t bottom;
+};
+
+struct ScrollInfo {
+    uint32_t cbSize;
+    uint32_t fMask;
+    int32_t nMin;
+    int32_t nMax;
+    uint32_t nPage;
+    int32_t nPos;
+    int32_t nTrackPos;
+};
+
+extern void ext_006A9210(void* self, RECT* rc);
+extern uint32_t ext_006A88A0(void* self);
+extern void ext_006A680E(void* self, int nBar, ScrollInfo* lpScrollInfo, BOOL bRedraw);
+extern uint32_t __fastcall ext_006AD120(uint32_t self);
+extern uint8_t ext_006ACFC0(void* self);
+extern RECT* ext_006ACE20(void* self, RECT* out);
+extern AdjustedRecord* ext_006ACF10(void* self, AdjustedRecord* out, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
+extern void* ext_0046C090(void* self);
+extern void ext_006A8980(void* self);
+
+extern uintptr_t mem_009256CC; // USER32!IsWindowVisible
+extern uintptr_t mem_00925710; // USER32!ShowScrollBar
+extern uintptr_t mem_00925668; // USER32!RedrawWindow
+extern uintptr_t mem_0092557C; // USER32!SetScrollPos
+extern uintptr_t mem_00925580; // USER32!GetScrollPos
+
+// @name TreeListView::updateScrollBarAndSelection
+// @class TreeListView
+// @summary Updates vertical scrollbar visibility/range/position and repositions or clears the active selection/editor widget.
+// @field TreeListView +0x20 HWND hwnd
+// @field TreeListView +0x54 void* field_0x54
+// @field TreeListView +0x58 uint32_t firstItem
+// @field TreeListView +0x68 uint32_t selectedItem
+// @field TreeListView +0xe8 int32_t rowHeight
+// @field TreeListView +0x100 uint32_t field_0x100
+// @field TreeListView +0x108 uint8_t[1] scrollTarget
+// @field TreeListView +0x128 HWND scrollHwnd
+void __thiscall fn_006AA2E0(void* self) {
+    uint8_t* scrollTarget = reinterpret_cast<uint8_t*>(self) + 0x108;
+    if (!scrollTarget || lift_field<uint32_t>(scrollTarget, 0x20) == 0) {
+        return;
+    }
+
+    RECT rc{};
+    ext_006A9210(self, &rc);
+    int32_t clientHeight = rc.bottom - rc.top;
+    if (clientHeight == 0) {
+        return;
+    }
+
+    auto pIsWindowVisible = reinterpret_cast<BOOL(__stdcall*)(HWND)>(mem_009256CC);
+    auto pShowScrollBar = reinterpret_cast<BOOL(__stdcall*)(HWND, int, BOOL)>(mem_00925710);
+    auto pRedrawWindow = reinterpret_cast<BOOL(__stdcall*)(HWND, const RECT*, HRGN, UINT)>(mem_00925668);
+    auto pSetScrollPos = reinterpret_cast<int(__stdcall*)(HWND, int, int, BOOL)>(mem_0092557C);
+    auto pGetScrollPos = reinterpret_cast<int(__stdcall*)(HWND, int)>(mem_00925580);
+
+    int32_t itemCount = static_cast<int32_t>(ext_006A88A0(self));
+    clientHeight = rc.bottom - rc.top;
+    int32_t rowHeight = lift_field<int32_t>(self, 0xe8);
+    HWND scrollHwnd = lift_field<HWND>(self, 0x128);
+
+    if (rowHeight * itemCount > clientHeight) {
+        if (!pIsWindowVisible(scrollHwnd)) {
+            pShowScrollBar(lift_field<HWND>(self, 0x128), 2, TRUE);
+            pRedrawWindow(lift_field<HWND>(self, 0x20), nullptr, nullptr, 0x105);
+        }
+        int32_t availHeight = rc.bottom - rc.top;
+        ScrollInfo si{};
+        si.cbSize = sizeof(ScrollInfo);
+        si.fMask = 0x3;
+        si.nMin = 0;
+        si.nMax = itemCount - 1;
+        si.nPage = static_cast<uint32_t>(availHeight / rowHeight);
+        ext_006A680E(scrollTarget, 2, &si, TRUE);
+    } else if (pIsWindowVisible(scrollHwnd)) {
+        pShowScrollBar(lift_field<HWND>(self, 0x128), 2, FALSE);
+        pSetScrollPos(lift_field<HWND>(self, 0x128), 2, 0, TRUE);
+        ScrollInfo si{};
+        si.cbSize = sizeof(ScrollInfo);
+        si.fMask = 0x3;
+        si.nMin = 0;
+        si.nMax = 0;
+        si.nPage = 0;
+        ext_006A680E(scrollTarget, 2, &si, TRUE);
+    }
+
+    uint32_t cur = lift_field<uint32_t>(self, 0x58);
+    int32_t pos = 0;
+    if (cur != 0) {
+        uint32_t target = lift_field<uint32_t>(self, 0x68);
+        while (cur != target) {
+            cur = ext_006AD120(cur);
+            ++pos;
+            if (cur == 0) {
+                break;
+            }
+        }
+    }
+
+    if (pos != pGetScrollPos(lift_field<HWND>(self, 0x128), 2)) {
+        pSetScrollPos(lift_field<HWND>(self, 0x128), 2, pos, TRUE);
+    }
+
+    void* obj = lift_field<void*>(self, 0x54);
+    if (!obj || !ext_006ACFC0(obj)) {
+        return;
+    }
+
+    RECT itemRect{};
+    ext_006ACE20(obj, &itemRect);
+    AdjustedRecord adjBuf{};
+    AdjustedRecord* adj = ext_006ACF10(
+        obj,
+        &adjBuf,
+        static_cast<uint32_t>(itemRect.left),
+        static_cast<uint32_t>(itemRect.top),
+        static_cast<uint32_t>(itemRect.right),
+        static_cast<uint32_t>(itemRect.bottom));
+
+    AdjustedRecord finalRect = *adj;
+    void* widget = ext_0046C090(obj);
+    if (!widget) {
+        return;
+    }
+
+    if (finalRect.top < 0 || finalRect.bottom > rc.bottom) {
+        ext_006A8980(self);
+        return;
+    }
+
+    using VFn = uint32_t(__thiscall*)(void*, AdjustedRecord, void*);
+    void** vtable = *reinterpret_cast<void***>(widget);
+    auto fn = reinterpret_cast<VFn>(vtable[0x14 / sizeof(void*)]);
+    lift_field<uint32_t>(self, 0x100) = fn(widget, finalRect, obj);
+}
+} // namespace lift_006AA2E0
