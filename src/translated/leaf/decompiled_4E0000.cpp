@@ -3681,3 +3681,56 @@ void __thiscall fn_004E7970(void* self, uint32_t arg1, uint32_t arg2) {
     }
 }
 } // namespace lift_004E7970
+
+// [0x004E35B0] sub_004E35B0 (172 bytes)
+namespace lift_004E35B0 {
+// Known callee 0x0048A120: ForEachEntryDispatchVirtual_0048A120 (Walks 8-byte entries from begin up to (not including) end; for each entry whose +4 pointer is non-null, calls that object's virtual slot 0x78 (index 30) with the entry address as its single argument.)
+extern void ext_0048A120(uint8_t* begin, uint8_t* end);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* p);
+
+// Slot words are 32-bit (target is 32-bit x86); read them as pointers via a cast.
+static inline uint8_t* word_as_ptr(void* base, ptrdiff_t off) {
+    return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(lift_field<uint32_t>(base, off)));
+}
+
+// @name Unknown::resetOwnedRanges_004E35B0
+// @class Unknown
+// @summary Releases three owned slot groups (+0x04, +0x14..+0x1C, +0x24..+0x2C), walking the two ranges first, then zeroes their words.
+// @field Unknown +0x04 uint32_t ownedPtr0
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0C
+// @field Unknown +0x14 uint32_t rangeBegin1
+// @field Unknown +0x18 uint32_t rangeEnd1
+// @field Unknown +0x1C uint32_t field_0x1C
+// @field Unknown +0x24 uint32_t rangeBegin2
+// @field Unknown +0x28 uint32_t rangeEnd2
+// @field Unknown +0x2C uint32_t field_0x2C
+void fn_004E35B0(void* self) {
+    // Group at +0x24: walk [begin, end) then free begin.
+    if (lift_field<uint32_t>(self, 0x24) != 0) {
+        ext_0048A120(word_as_ptr(self, 0x24), word_as_ptr(self, 0x28));
+        ext_006A5C5C(word_as_ptr(self, 0x24));
+    }
+    lift_field<uint32_t>(self, 0x24) = 0;
+    lift_field<uint32_t>(self, 0x28) = 0;
+    lift_field<uint32_t>(self, 0x2C) = 0;
+
+    // Group at +0x14: same pattern.
+    if (lift_field<uint32_t>(self, 0x14) != 0) {
+        ext_0048A120(word_as_ptr(self, 0x14), word_as_ptr(self, 0x18));
+        ext_006A5C5C(word_as_ptr(self, 0x14));
+    }
+    lift_field<uint32_t>(self, 0x14) = 0;
+    lift_field<uint32_t>(self, 0x18) = 0;
+    lift_field<uint32_t>(self, 0x1C) = 0;
+
+    // Single pointer at +0x04: free only.
+    if (lift_field<uint32_t>(self, 0x04) != 0) {
+        ext_006A5C5C(word_as_ptr(self, 0x04));
+    }
+    lift_field<uint32_t>(self, 0x04) = 0;
+    lift_field<uint32_t>(self, 0x08) = 0;
+    lift_field<uint32_t>(self, 0x0C) = 0;
+}
+} // namespace lift_004E35B0
