@@ -3891,3 +3891,34 @@ void fn_00697210(void* self) {
     ext_004F0430(base);
 }
 } // namespace lift_00697210
+
+// [0x0069C150] sub_0069C150 (112 bytes)
+namespace lift_0069C150 {
+extern void* (*mem_00924FE0)(void* self, const void* other);
+extern void* ext_0069B6A0(void* self, const void* other);
+
+namespace lift_0069C150 {
+
+// @name Unknown::copyConstruct_0069C150
+// @class Unknown
+// @summary Copy-constructs a 0x50-byte aggregate containing two std::string members at +0x00 and +0x2C, a Vector44 at +0x1C, and two 32-bit fields at +0x48 and +0x4C; returns this.
+// @field Unknown +0x00 uint8_t[0x1C] field_0x00
+// @field Unknown +0x1C uint8_t[0x10] field_0x1C
+// @field Unknown +0x2C uint8_t[0x1C] field_0x2C
+// @field Unknown +0x48 uint32_t field_0x48
+// @field Unknown +0x4C uint32_t field_0x4C
+void* fn_0069C150(void* self, const void* other) {
+    uint8_t* dst = static_cast<uint8_t*>(self);
+    const uint8_t* src = static_cast<const uint8_t*>(other);
+
+    mem_00924FE0(dst + 0x00, src + 0x00);
+    ext_0069B6A0(dst + 0x1C, src + 0x1C);
+    mem_00924FE0(dst + 0x2C, src + 0x2C);
+    lift_field<uint32_t>(dst, 0x48) = lift_field<uint32_t>(src, 0x48);
+    lift_field<uint32_t>(dst, 0x4C) = lift_field<uint32_t>(src, 0x4C);
+
+    return self;
+}
+
+} // namespace lift_0069C150
+} // namespace lift_0069C150
