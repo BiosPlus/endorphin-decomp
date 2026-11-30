@@ -10,13 +10,18 @@
 // Recovered field layout for NMCamera::Orthogonal:
 namespace lifted_layout {
 struct NMCamera_Orthogonal_Fields {
-    // +0x0   void*                    vtable_ptr  (evidence: 0x00551B50, 0x00551C10)
+    // +0x0   uint32_t                 vtable  (evidence: 0x00552020) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    vtable_ptr  (evidence: 0x00551B50, 0x00551C10) // CONFLICT: multiple definitions at +0x0
     // +0x2C  uint8_t                  field_0x2c  (evidence: 0x00551DE0)
-    // +0x30  float                    field_0x30  (evidence: 0x00551AF0)
+    // +0x30  float[14]                cameraTransformBase  (evidence: 0x00552020) // CONFLICT: multiple definitions at +0x30
+    // +0x30  float                    field_0x30  (evidence: 0x00551AF0) // CONFLICT: multiple definitions at +0x30
     // +0x34  float                    field_0x34  (evidence: 0x00551AF0)
     // +0x3C  void*                    field_0x3c  (evidence: 0x00551AF0)
-    // +0x58  void*                    field_0x58  (evidence: 0x00551AF0)
-    // +0x68  float                    field_0x68  (evidence: 0x00551AF0, 0x00551DE0)
+    // +0x48  float[4]                 defaultUp  (evidence: 0x00552020)
+    // +0x58  float[4]                 defaultRightOrAxis  (evidence: 0x00552020) // CONFLICT: multiple definitions at +0x58
+    // +0x58  void*                    field_0x58  (evidence: 0x00551AF0) // CONFLICT: multiple definitions at +0x58
+    // +0x68  float[14]                cameraTransformCopy  (evidence: 0x00552020) // CONFLICT: multiple definitions at +0x68
+    // +0x68  float                    field_0x68  (evidence: 0x00551AF0, 0x00551DE0) // CONFLICT: multiple definitions at +0x68
     // +0x6C  float                    field_0x6c  (evidence: 0x00551AF0, 0x00551DE0)
     // +0x74  float                    field_0x74  (evidence: 0x00551DE0) // CONFLICT: multiple definitions at +0x74
     // +0x74  void*                    field_0x74  (evidence: 0x00551AF0) // CONFLICT: multiple definitions at +0x74
@@ -31,8 +36,10 @@ struct NMCamera_Orthogonal_Fields {
     // +0xB0  double                   field_0xb0  (evidence: 0x00551C30, 0x00551CB0)
     // +0xB8  double                   field_0xb8  (evidence: 0x00551C30, 0x00551CB0, 0x00551F30)
     // +0xC0  double                   field_0xc0  (evidence: 0x00551A80, 0x00551C30)
-    // +0xC8  double                   field_0xc8  (evidence: 0x00551A80)
-    // +0xD0  double                   field_0xd0  (evidence: 0x00551A80)
+    // +0xC8  double                   field_0xc8  (evidence: 0x00551A80) // CONFLICT: multiple definitions at +0xC8
+    // +0xC8  double                   nearOrUpperBound  (evidence: 0x00552020) // CONFLICT: multiple definitions at +0xC8
+    // +0xD0  double                   farOrLowerBound  (evidence: 0x00552020) // CONFLICT: multiple definitions at +0xD0
+    // +0xD0  double                   field_0xd0  (evidence: 0x00551A80) // CONFLICT: multiple definitions at +0xD0
     // +0xD8  float                    field_0xd8  (evidence: 0x00551DE0)
     // +0xDC  float                    field_0xdc  (evidence: 0x00551DE0)
     // +0xE0  float                    field_0xe0  (evidence: 0x00551DE0)
@@ -41,6 +48,7 @@ struct NMCamera_Orthogonal_Fields {
     // +0xEC  float                    field_0xec  (evidence: 0x00551DE0)
     // +0xF0  float                    field_0xf0  (evidence: 0x00551DE0)
     // +0xF4  float                    field_0xf4  (evidence: 0x00551DE0)
-    // +0xF8  std::string              field_0xf8  (evidence: 0x00551B50)
+    // +0xF8  std::string              field_0xf8  (evidence: 0x00551B50) // CONFLICT: multiple definitions at +0xF8
+    // +0xF8  std::string              name  (evidence: 0x00552020) // CONFLICT: multiple definitions at +0xF8
 };
 } // namespace lifted_layout
