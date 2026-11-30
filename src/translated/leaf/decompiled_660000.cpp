@@ -9915,3 +9915,71 @@ void* __cdecl fn_00662650(void* out_str, const void* arg1, const void* arg2, int
     return out_str;
 }
 } // namespace lift_00662650
+
+// [0x0066AAB0]
+namespace lift_0066AAB0 {
+void __thiscall ext_0066A720(void* self, uint32_t count);
+char* __thiscall ext_0066A9D0(void* self, uint8_t ch);
+void* __thiscall ext_0066AA10(void* self, const char* src);
+void __thiscall ext_0066A760(void* self);
+int32_t __thiscall ext_006988A0(void* self, const char* chars, int32_t startIndex);
+int32_t __thiscall ext_00698900(void* self, int32_t* pos, const char* delimiters);
+void __thiscall ext_004B69A0(void* self, uint32_t n, uint32_t value);
+uint32_t __thiscall ext_0066A950(void* self, int32_t start, int32_t end, uint32_t flags);
+extern void* mem_00925134;
+
+// @name String::expandTabs
+// @class String
+// @summary Expands tab characters in the string to spaces aligned to tabSize columns.
+// @field String +0x00 char* data
+// @field String +0x04 int32_t length
+// @field String +0x08 int32_t capacity
+char* __thiscall fn_0066AAB0(void* self, int32_t tabSize) {
+    struct TempBuf {
+        char* data;
+        int32_t length;
+        int32_t capacity;
+    };
+
+    TempBuf tempBuf{};
+    int32_t cap = lift_field<int32_t>(self, 0x08);
+    ext_0066A720(&tempBuf, static_cast<uint32_t>(cap + cap));
+
+    int32_t length = lift_field<int32_t>(self, 0x04);
+    int32_t col = 0;
+
+    for (int32_t i = 0; i < length; ++i) {
+        char ch = lift_field<char*>(self, 0x00)[i];
+        if (ch == '\t') {
+            int32_t spaces = ((col + tabSize) / tabSize) * tabSize - col;
+            col += spaces;
+            while (spaces > 0) {
+                --spaces;
+                ext_0066A9D0(&tempBuf, static_cast<uint8_t>(' '));
+            }
+        } else {
+            if (ch == '\n' || ch == '\r') {
+                col = -1;
+            }
+            ++col;
+            ext_0066A9D0(&tempBuf, static_cast<uint8_t>(ch));
+        }
+    }
+
+    ext_0066AA10(self, tempBuf.data);
+    char* result = lift_field<char*>(self, 0x00);
+    ext_0066A760(&tempBuf);
+
+    // Unreachable references to trailing unsplit function at 0x0066ABB0
+    volatile bool trailing_unreachable = false;
+    if (trailing_unreachable) {
+        int32_t pos = ext_006988A0(self, nullptr, 0);
+        ext_00698900(self, &pos, nullptr);
+        ext_004B69A0(self, 0, 0);
+        ext_0066A950(self, 0, 0, 0);
+        (void)mem_00925134;
+    }
+
+    return result;
+}
+} // namespace lift_0066AAB0
