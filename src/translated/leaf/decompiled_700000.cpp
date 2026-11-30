@@ -6386,3 +6386,85 @@ void fn_007057B0(void* self) {
     }
 }
 } // namespace lift_007057B0
+
+// [0x007052F0]
+namespace lift_007052F0 {
+// @name Unknown::ctorInitThreeArrays_007052F0
+// @class Unknown
+// @summary Constructor: calls base initializer ext_006FA030, zeroes header fields, sets vtable to 0x995744, and initializes three embedded array sub-objects at +0x8C, +0xA4, +0xC0 via ext_006D2130; returns this.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x40 int32_t field_0x40
+// @field Unknown +0x44 int32_t field_0x44
+// @field Unknown +0x48 int32_t field_0x48
+// @field Unknown +0x4C int32_t field_0x4C
+// @field Unknown +0x50 int32_t field_0x50
+// @field Unknown +0x54 int32_t field_0x54
+// @field Unknown +0x58 int32_t field_0x58
+// @field Unknown +0x5C int32_t field_0x5C
+// @field Unknown +0x60 int32_t field_0x60
+// @field Unknown +0x64 uint8_t field_0x64
+// @field Unknown +0x68 int32_t field_0x68
+// @field Unknown +0x6C int32_t field_0x6C
+// @field Unknown +0x70 uint8_t field_0x70
+// @field Unknown +0x74 int32_t field_0x74
+// @field Unknown +0x78 int32_t field_0x78
+// @field Unknown +0x7C int32_t field_0x7C
+// @field Unknown +0x80 int32_t field_0x80
+// @field Unknown +0x84 int32_t field_0x84
+// @field Unknown +0x88 int32_t field_0x88
+// @field Unknown +0x8C void* field_0x8C
+// @field Unknown +0xA4 void* field_0xA4
+// @field Unknown +0xBC int32_t field_0xBC
+// @field Unknown +0xC0 void* field_0xC0
+// @field Unknown +0xD8 int32_t field_0xD8
+// @field Unknown +0xDC int32_t field_0xDC
+
+void ext_006FA030(void* self);
+void ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+extern uint32_t mem_00995744[];
+
+void* fn_007052F0(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    ext_006FA030(self);
+
+    *reinterpret_cast<int32_t*>(base + 0x40) = 0;
+    *reinterpret_cast<int32_t*>(base + 0x44) = -2;
+    *reinterpret_cast<int32_t*>(base + 0x48) = 0;
+    *reinterpret_cast<int32_t*>(base + 0x4C) = 0;
+    *reinterpret_cast<int32_t*>(base + 0x50) = 0;
+    *reinterpret_cast<int32_t*>(base + 0x54) = 0;
+    *reinterpret_cast<int32_t*>(base + 0x58) = 0;
+    *reinterpret_cast<int32_t*>(base + 0x5C) = 0;
+    *reinterpret_cast<int32_t*>(base + 0x60) = 0;
+    *reinterpret_cast<uint8_t*>(base + 0x64) = 1;
+    *reinterpret_cast<int32_t*>(base + 0x68) = 0;
+    *reinterpret_cast<int32_t*>(base + 0x6C) = 0;
+    *reinterpret_cast<uint8_t*>(base + 0x70) = 0;
+    *reinterpret_cast<int32_t*>(base + 0x74) = 0x13DF;
+    *reinterpret_cast<int32_t*>(base + 0x78) = 0;
+    *reinterpret_cast<int32_t*>(base + 0x7C) = 0;
+    *reinterpret_cast<int32_t*>(base + 0x80) = 0;
+    *reinterpret_cast<int32_t*>(base + 0x84) = 0;
+    *reinterpret_cast<int32_t*>(base + 0x88) = 0;
+
+    uint8_t* sub1 = base + 0x8C;
+    ext_006D2130(sub1, 16, 16);
+    *reinterpret_cast<void**>(sub1 + 0x14) = sub1 + 0x10;
+
+    uint8_t* sub2 = base + 0xA4;
+    *reinterpret_cast<uint8_t*>(base + 0xA4 + 0x0) = *reinterpret_cast<uint8_t*>(base + 0xA4);
+    ext_006D2130(sub2, 16, 4);
+    *reinterpret_cast<void**>(sub2 + 0x14) = sub2 + 0x10;
+
+    uint8_t* sub3 = base + 0xC0;
+    *reinterpret_cast<int32_t*>(base + 0xBC) = 0;
+    ext_006D2130(sub3, 16, 4);
+    *reinterpret_cast<void**>(sub3 + 0x14) = sub3 + 0x10;
+
+    *reinterpret_cast<int32_t*>(base + 0xD8) = 0;
+    *reinterpret_cast<int32_t*>(base + 0xDC) = 0;
+    *reinterpret_cast<void**>(base) = static_cast<void*>(mem_00995744);
+
+    return self;
+}
+} // namespace lift_007052F0
