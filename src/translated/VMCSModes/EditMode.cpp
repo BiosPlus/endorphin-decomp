@@ -1410,3 +1410,51 @@ void fn_004F3560(void* self) {
     }
 }
 } // namespace lift_004F3560
+
+// [0x004F4810] VMCSModes::EditMode::vfunc_22 (182 bytes)
+namespace lift_004F4810 {
+// @name VMCSModes::EditMode::vfunc_22
+// @class VMCSModes::EditMode
+// @summary Gate on vtable slot 0x9C against the int argument; otherwise brackets a nested-timer start on the sub-object (+0x08 -> +0x14) with a global nesting counter, calling the sub-object's +0x38 helper and the +0x14 dispatch in between.
+// @field VMCSModes::EditMode +0x00 void* vtable
+// @field VMCSModes::EditMode +0x08 void* field_0x08
+
+// Known callee 0x00472350: Object::ReleaseAndStopTimer
+extern void ext_00472350(void* self);
+// Known callee 0x00666120: sub_00666120 (65B, unnamed)
+extern void ext_00666120(void* self);
+// Known callee 0x00473570: Unknown::lockedDispatchWithKey_00473570
+extern void ext_00473570(void* self, int32_t arg);
+// Known callee 0x0046F930: Unknown::RequestStop
+extern void ext_0046F930(void* self);
+extern int32_t mem_00AD89B4;
+
+void fn_004F4810(void* self, int32_t arg) {
+    // Gate: vtable slot 0x9C returns a value; if it equals arg, nothing to do.
+    void* vt = lift_field<void*>(self, 0);
+    auto slot9c = reinterpret_cast<int32_t (*)(void*)>(lift_field<void*>(vt, 0x9C));
+    if (slot9c(self) == arg)
+        return;
+
+    void* esi = lift_field<void*>(lift_field<void*>(self, 0x08), 0x14);
+
+    if (esi) {
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(esi, 0x153) = 1;
+            ext_00472350(esi);
+        }
+        mem_00AD89B4 += 1;
+    }
+
+    ext_00666120(lift_field<void*>(lift_field<void*>(self, 0x08), 0x38));
+    ext_00473570(lift_field<void*>(lift_field<void*>(self, 0x08), 0x14), arg);
+
+    if (esi) {
+        mem_00AD89B4 -= 1;
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(esi, 0x153) = 0;
+            ext_0046F930(esi);
+        }
+    }
+}
+} // namespace lift_004F4810
