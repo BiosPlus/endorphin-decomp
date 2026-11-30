@@ -5018,3 +5018,29 @@ float __thiscall fn_004C49C0(void* self, const void* key) {
     return reinterpret_cast<VirtualFn>(vtable[7])(entry);
 }
 } // namespace lift_004C49C0
+
+// [0x004C4970]
+namespace lift_004C4970 {
+// @name TreeMap::eraseAndDeleteIfPresent
+// @class TreeMap
+// @summary Checks if a string key exists in the tree map and erases/deletes it if found.
+
+
+struct MsvcStringParam {
+    uint8_t data[28];
+};
+
+extern uint32_t mem_00924FE0;
+extern void* __thiscall ext_005DF5C0(void* self, MsvcStringParam key);
+extern void __thiscall ext_004C4780(void* self, MsvcStringParam key);
+
+void __thiscall fn_004C4970(void* self, const void* key) {
+    (void)mem_00924FE0;
+    MsvcStringParam key_copy{};
+    std::memcpy(&key_copy, key, sizeof(key_copy));
+    if (ext_005DF5C0(self, key_copy) != nullptr) {
+        std::memcpy(&key_copy, key, sizeof(key_copy));
+        ext_004C4780(self, key_copy);
+    }
+}
+} // namespace lift_004C4970
