@@ -10,10 +10,11 @@
 // Recovered field layout for NMCAutoCompleteEdit:
 namespace lifted_layout {
 struct NMCAutoCompleteEdit_Fields {
-    // +0x20  void*                    hwnd  (evidence: 0x006B8BE0)
+    // +0x20  void*                    hwnd  (evidence: 0x006B8BE0, 0x006B9350)
     // +0x54  DWORD                    field_0x54  (evidence: 0x006B8470)
     // +0x58  void*                    subobject  (evidence: 0x006B8470)
-    // +0x5C  void*                    subobject  (evidence: 0x006B8BE0)
-    // +0x7C  void*                    popupHwnd  (evidence: 0x006B8BE0)
+    // +0x5C  void*                    subobject  (evidence: 0x006B8BE0, 0x006B9350)
+    // +0x7C  void*                    popupHwnd  (evidence: 0x006B8BE0, 0x006B9350)
+    // +0x114 uint32_t                 field_0x114  (evidence: 0x006B9350)
 };
 } // namespace lifted_layout

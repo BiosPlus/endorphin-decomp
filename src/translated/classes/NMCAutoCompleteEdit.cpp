@@ -106,3 +106,119 @@ void fn_006B8BE0(void* self) {
     ext_006A5FF2(localObj);
 }
 } // namespace lift_006B8BE0
+
+// [0x006B9350] NMCAutoCompleteEdit::vfunc_66 (385 bytes)
+namespace lift_006B9350 {
+#ifndef __stdcall
+#define __stdcall
+#endif
+#ifndef __thiscall
+#define __thiscall
+#endif
+
+// Known callee 0x006B8B70: IsOwnerWindowVisibleAndAlive
+int32_t __thiscall ext_006B8B70(void* self);
+// Known callee 0x006B87F0 (unlifted, sub_006B87F0): one stack int argument, thiscall.
+void __thiscall ext_006B87F0(void* self, int32_t arg);
+// Known callee 0x006B8CE0 (unlifted, sub_006B8CE0): one stack int argument, thiscall.
+void __thiscall ext_006B8CE0(void* self, int32_t arg);
+// Known callee 0x006B87B0: SubobjectWindowRedrawNotify
+void __thiscall ext_006B87B0(void* self);
+// Known callee 0x006A5DA0: thunk_MFC80_ord_5214 (base-class message handler fallback)
+int32_t __thiscall ext_006A5DA0(void* self, void* pMsg);
+
+extern uintptr_t mem_00925660; // USER32!KillTimer
+extern uintptr_t mem_009255A0; // USER32!PeekMessageA
+extern uintptr_t mem_00925664; // USER32!SetTimer
+
+using KillTimerFn = int32_t (__stdcall *)(void* hWnd, uintptr_t nIDEvent);
+using PeekMessageAFn = int32_t (__stdcall *)(void* lpMsg, void* hWnd, uint32_t wMsgFilterMin, uint32_t wMsgFilterMax, uint32_t wRemoveMsg);
+using SetTimerFn = uintptr_t (__stdcall *)(void* hWnd, uintptr_t nIDEvent, uint32_t uElapse, void* lpTimerFunc);
+
+// @name NMCAutoCompleteEdit::PreTranslateMessage
+// @class NMCAutoCompleteEdit
+// @summary Handles WM_KEYDOWN for tab, enter/end, navigation keys, and escape for the autocomplete edit, managing a popup timer; other keys re-arm the timer and defer to the base class.
+// @field NMCAutoCompleteEdit +0x20 void* hwnd
+// @field NMCAutoCompleteEdit +0x5C void* subobject
+// @field NMCAutoCompleteEdit +0x7C void* popupHwnd
+// @field NMCAutoCompleteEdit +0x114 uint32_t field_0x114
+int32_t __thiscall fn_006B9350(void* self, void* pMsg) {
+    uint8_t* const obj = reinterpret_cast<uint8_t*>(self);
+    void* const sub = obj + 0x5C;
+
+    // Fallback to base-class handler (the original's 006B9440 path).
+    auto fallback = [&]() -> int32_t {
+        return ext_006A5DA0(self, pMsg);
+    };
+
+    uint32_t message = lift_field<uint32_t>(pMsg, 0x4);
+    if (message != 0x100) {
+        return fallback();
+    }
+
+    uint32_t key = lift_field<uint32_t>(pMsg, 0x8);
+
+    if (key == 0x9) {
+        // VK_TAB
+        void* hwnd = lift_field<void*>(self, 0x20);
+        reinterpret_cast<KillTimerFn>(mem_00925660)(hwnd, 1);
+        hwnd = lift_field<void*>(self, 0x20);
+        reinterpret_cast<PeekMessageAFn>(mem_009255A0)(pMsg, hwnd, 0, 0, 1);
+        if (ext_006B8B70(sub)) {
+            ext_006B87F0(self, 1);
+        } else {
+            ext_006B8CE0(self, 1);
+        }
+        return 1;
+    }
+
+    if (key == 0xD || key == 0x27) {
+        // VK_RETURN / VK_END
+        if (!ext_006B8B70(sub)) {
+            return fallback();
+        }
+        void* hwnd = lift_field<void*>(self, 0x20);
+        reinterpret_cast<KillTimerFn>(mem_00925660)(hwnd, 1);
+        hwnd = lift_field<void*>(self, 0x20);
+        reinterpret_cast<PeekMessageAFn>(mem_009255A0)(pMsg, hwnd, 0, 0, 1);
+        ext_006B87F0(self, 1);
+        return 1;
+    }
+
+    if (key == 0x26 || key == 0x28 || key == 0x21 || key == 0x22 || key == 0x24 || key == 0x23) {
+        // VK_UP / VK_DOWN / VK_PRIOR / VK_NEXT / VK_HOME / VK_END-group navigation
+        void* hwnd = lift_field<void*>(self, 0x20);
+        reinterpret_cast<KillTimerFn>(mem_00925660)(hwnd, 1);
+        if (!ext_006B8B70(sub)) {
+            return fallback();
+        }
+        hwnd = lift_field<void*>(self, 0x20);
+        reinterpret_cast<PeekMessageAFn>(mem_009255A0)(pMsg, hwnd, 0, 0, 1);
+        // Original writes the subobject's +0x20 (popup hwnd, +0x7C) into msg->hwnd.
+        void* popup = lift_field<void*>(sub, 0x20);
+        lift_field<void*>(pMsg, 0x0) = popup;
+        return 0;
+    }
+
+    if (key == 0x1B) {
+        // VK_ESCAPE
+        if (!ext_006B8B70(sub)) {
+            return fallback();
+        }
+        void* hwnd = lift_field<void*>(self, 0x20);
+        reinterpret_cast<KillTimerFn>(mem_00925660)(hwnd, 1);
+        hwnd = lift_field<void*>(self, 0x20);
+        reinterpret_cast<PeekMessageAFn>(mem_009255A0)(pMsg, hwnd, 0, 0, 1);
+        ext_006B87B0(self);
+        return 1;
+    }
+
+    // Default: re-arm the timer, then defer to the base class.
+    {
+        void* hwnd = lift_field<void*>(self, 0x20);
+        uint32_t timerId = lift_field<uint32_t>(self, 0x114);
+        reinterpret_cast<SetTimerFn>(mem_00925664)(hwnd, timerId, 1, nullptr);
+    }
+    return fallback();
+}
+} // namespace lift_006B9350
