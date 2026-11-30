@@ -3871,3 +3871,20 @@ uint8_t __thiscall fn_006EA300(void* self, uint32_t newValue) {
     return 1;
 }
 } // namespace lift_006EA300
+
+// [0x006E9B00]
+namespace lift_006E9B00 {
+// @name setIntValueViaSubObject
+// @summary Converts an integer argument to float, passes it to a sub-object retrieved from field_0x04, and notifies.
+// @field Unknown +0x04 void* field_0x04
+
+extern void* __fastcall ext_006DC460(void* self);
+extern void* __fastcall ext_006C95F0(void* self, void* /*edx*/, float value);
+extern uint32_t __fastcall ext_006CD330(void* self);
+
+extern uint32_t __thiscall fn_006E9B00(void* self, int32_t value) {
+    void* obj = ext_006DC460(lift_field<void*>(self, 0x04));
+    void* sub = ext_006C95F0(obj, nullptr, static_cast<float>(value));
+    return ext_006CD330(sub);
+}
+} // namespace lift_006E9B00
