@@ -4250,3 +4250,56 @@ void fn_007289E0(void* self) {
     }
 }
 } // namespace lift_007289E0
+
+// [0x00725E40] sub_00725E40 (256 bytes)
+namespace lift_00725E40 {
+// Known callee 0x006B9D10: Unknown::InitAndReturnSelf
+extern void* ext_006B9D10(void* ecx);
+// Known callee 0x006B9D20: Unknown::initOrCopy_006B9D20 (thiscall, one stack arg)
+extern void* ext_006B9D20(void* ecx, void* obj);
+// Known callee 0x00726180: Unknown::buildXorMixedStringByValue_00726180
+extern void ext_00726180(void* args);
+// Known callee 0x006B9D80: Unknown::initAssignCString_006B9D80
+extern void* ext_006B9D80(void* ecx, const char* s);
+// Known callee 0x006BA780: returns bool in al (asm tests al); metadata note disagrees
+extern bool ext_006BA780(void* ecx, void* arg);
+// Known callee 0x006B9D70: pure thunk to sub_006B9970
+extern void ext_006B9D70(void* ecx);
+
+// @name Unknown::initTempsAndValidate_00725E40
+// @class Unknown
+// @summary If this+0x1e8 is set, builds two temporaries and validates them via ext_006BA780; clears the flag on success and returns the validation result.
+// @field Unknown +0x1e8 uint8_t field_0x1e8
+// @field Unknown +0x1ec void* field_0x1ec
+bool fn_00725E40(void* self) {
+    uint8_t* const esi = static_cast<uint8_t*>(self);
+    if (lift_field<uint8_t>(esi, 0x1e8) == 0) {
+        return true;
+    }
+
+    alignas(8) uint8_t a_obj[0x4c] = {};   // local A, initialised by ext_006B9D10
+    alignas(8) uint8_t b_obj[0x4c] = {};   // object at esp (ecx for ext_006B9D20)
+    alignas(8) uint8_t d_obj[0x60] = {};   // object at esp+0x58; +0x00 = &b_obj, +0x54 = state, +0x5c = string arg
+
+    ext_006B9D10(a_obj);
+    lift_field<void*>(d_obj, 0x00) = b_obj;
+    ext_006B9D20(b_obj, esi + 0x1ec);
+    ext_00726180(esi);
+    ext_006B9D80(d_obj, lift_field<const char*>(d_obj, 0x5c));
+    lift_field<uint8_t>(d_obj, 0x54) = 1;
+
+    uint8_t* const x_obj = b_obj + 0x0c;
+    const bool ok = ext_006BA780(d_obj, x_obj);
+
+    if (ok) {
+        lift_field<uint8_t>(esi, 0x1e8) = 0;
+    }
+
+    lift_field<uint8_t>(d_obj, 0x54) = 0;
+    ext_006B9D70(d_obj);
+    lift_field<int32_t>(d_obj, 0x54) = -1;
+    ext_006B9D70(x_obj);
+
+    return ok;
+}
+} // namespace lift_00725E40
