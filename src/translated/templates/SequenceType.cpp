@@ -271,3 +271,64 @@ void fn_00522F00(void* a1, void* a2) {
     }
 }
 } // namespace lift_00522F00
+
+// [0x00495910] Properties::SequenceType<UnsortedSet<NMData::SourceRigNode *>, Properties::GetPropertySource, DeRefPointer>::vfunc_3 (208 bytes)
+namespace lift_00495910 {
+// Known callee 0x00494FF0: initWithOneAndArg (Calls ext_00661680 on arg1 with (1, arg2) and returns arg1.)
+extern void* __stdcall ext_00494FF0(void* arg1, uint32_t arg2);
+// Callee 0x00493D90: AddCharacterDialog::vfunc_3 (1 byte, invoked on a temporary at esp+0x18)
+extern void __thiscall ext_00493D90(void* self);
+extern uint32_t mem_00925134;  // import slot: _invalid_parameter_noinfo (MSVCR80)
+
+// @name Properties::SequenceType::vfunc_3
+// @class Properties::SequenceType<UnsortedSet<NMData::SourceRigNode *>, Properties::GetPropertySource, DeRefPointer>
+// @summary Iterates the range [begin,end) held at self->range, calls ext_00494FF0 to build a pair per element, passes the pair to visitor vfunc_0, and stops when it returns false.
+// @field Properties::SequenceType +0x00 uint32_t range
+// @field SequenceType_range +0x04 uint32_t field_0x04
+// @field SequenceType_range +0x08 uint32_t field_0x08
+void __stdcall fn_00495910(void* self, void* visitor) {
+    auto invalid_param = reinterpret_cast<void(__cdecl*)()>(static_cast<uintptr_t>(mem_00925134));
+
+    // self->range is the range object; range+0x04 = begin, range+0x08 = end.
+    uint8_t* range = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x00)));
+    uint32_t cur = lift_field<uint32_t>(range, 0x04);
+    if (cur > lift_field<uint32_t>(range, 0x08)) {
+        invalid_param();
+    }
+
+    uint8_t local_18[4]{};   // temporary passed as `this` to ext_00493D90 (esp+0x18)
+    uint32_t pair_buf[2]{};  // out-buffer for ext_00494FF0 (esp+0x1c)
+
+    for (;;) {
+        uint32_t end = lift_field<uint32_t>(range, 0x08);
+        if (lift_field<uint32_t>(range, 0x04) > end) {
+            invalid_param();
+        }
+        if (cur == end) {
+            break;
+        }
+        if (cur >= lift_field<uint32_t>(range, 0x08)) {
+            invalid_param();
+        }
+
+        uint32_t elem = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(cur));
+        uint8_t* pair = reinterpret_cast<uint8_t*>(ext_00494FF0(pair_buf, elem));
+        uint32_t first = lift_field<uint32_t>(pair, 0x00);
+        uint32_t second = lift_field<uint32_t>(pair, 0x04);
+
+        void** vtable = *reinterpret_cast<void***>(visitor);
+        auto visit_fn = reinterpret_cast<uint8_t(__thiscall*)(void*, uint32_t, uint32_t)>(vtable[0]);
+        uint8_t keep_going = visit_fn(visitor, first, second);
+
+        ext_00493D90(local_18);
+
+        if (keep_going == 0) {
+            break;
+        }
+        if (cur >= lift_field<uint32_t>(range, 0x08)) {
+            invalid_param();
+        }
+        cur += 4;
+    }
+}
+} // namespace lift_00495910

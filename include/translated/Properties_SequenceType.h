@@ -10,5 +10,6 @@ namespace lifted_layout {
 struct Properties_SequenceType_Fields {
     // +0x0   uint32_t                 field_0x00  (evidence: 0x0050AD30) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    field_0x00  (evidence: 0x004C2160) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 range  (evidence: 0x00495910) // CONFLICT: multiple definitions at +0x0
 };
 } // namespace lifted_layout
