@@ -5563,3 +5563,60 @@ extern void __stdcall fn_0044BFE0(void* self, uint32_t a1, uint32_t a2, uint32_t
     }
 }
 } // namespace lift_0044BFE0
+
+// [0x00449A30] sub_00449A30 (257 bytes)
+namespace lift_00449A30 {
+extern void ext_006A6250(void* self, uint32_t a0, uint32_t a1, uint32_t a2);
+extern void ext_006A5C6E(void* self);
+extern void* ext_0040F0B0(void* self);
+extern void ext_006A5FFE(void* self, void* a0);
+
+extern void* mem_00924FE4;
+extern uint32_t mem_0093A0E8;
+extern void* mem_0092407C;
+
+// @name Unknown::initDialogSubobjects_00449A30
+// @class Unknown
+// @summary Initializes MFC base class, vtables, two MFC subobjects, two std::string fields, two Unknown subobjects, and creates a solid brush for the embedded child at +0x114.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x74 uint32_t vtable_0x74
+// @field Unknown +0x114 uint32_t subobject_vtable
+// @field Unknown +0x118 uint32_t subobject_word_0x118
+// @field Unknown +0x11C uint32_t subobject_vtable_0x11C
+// @field Unknown +0x170 uint32_t subobject_vtable_0x170
+// @field Unknown +0x1C4 void field_0x1C4
+// @field Unknown +0x1E0 void field_0x1E0
+// @field Unknown +0x1FC void field_0x1FC
+// @field Unknown +0x270 void field_0x270
+void* fn_00449A30(void* self, uint32_t arg) {
+    ext_006A6250(self, 0x31Du, 0x32Cu, arg);
+
+    lift_field<uint32_t>(self, 0x00) = 0x0093386Cu;
+    lift_field<uint32_t>(self, 0x74) = 0x00933840u;
+    lift_field<uint32_t>(self, 0x118) = 0u;
+    lift_field<uint32_t>(self, 0x114) = 0x0092A254u;
+
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    ext_006A5C6E(base + 0x11C);
+    lift_field<uint32_t>(self, 0x11C) = 0x00929E0Cu;
+
+    ext_006A5C6E(base + 0x170);
+    lift_field<uint32_t>(self, 0x170) = 0x00929E0Cu;
+
+    using StringCtorFn = void(__thiscall*)(void*, const char*);
+    auto string_ctor = *reinterpret_cast<StringCtorFn*>(&mem_00924FE4);
+    string_ctor(base + 0x1C4, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00928B5Du)));
+    string_ctor(base + 0x1E0, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00928B5Du)));
+
+    ext_0040F0B0(base + 0x1FC);
+    ext_0040F0B0(base + 0x270);
+
+    using CreateSolidBrushFn = void*(__stdcall*)(uint32_t);
+    auto create_solid_brush = *reinterpret_cast<CreateSolidBrushFn*>(&mem_0092407C);
+    void* brush = create_solid_brush(mem_0093A0E8);
+    ext_006A5FFE(base + 0x114, brush);
+
+    return self;
+}
+} // namespace lift_00449A30
