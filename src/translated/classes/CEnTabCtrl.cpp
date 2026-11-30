@@ -198,3 +198,199 @@ void fn_00416520(void* self, void* item) {
     (void)item;
 }
 } // namespace lift_00416520
+
+// [0x004161B0]
+namespace lift_004161B0 {
+// @name CEnTabCtrl::DrawItem
+// @class CEnTabCtrl
+// @summary Draws a tab item with optional gradient fill, icon, and text.
+// @field CEnTabCtrl +0x20 HWND m_hWnd
+// @field CEnTabCtrl +0x54 int32_t field_0x54
+
+
+struct RECT32 {
+    int32_t left;
+    int32_t top;
+    int32_t right;
+    int32_t bottom;
+};
+
+struct Size32 {
+    int32_t cx;
+    int32_t cy;
+};
+
+struct TCITEMA32 {
+    uint32_t mask;
+    uint32_t dwState;
+    uint32_t dwStateMask;
+    char* pszText;
+    int32_t cchTextMax;
+    int32_t iImage;
+    int32_t lParam;
+};
+
+void* ext_006A6004(void* hdc); // CDC::FromHandle
+uint32_t ext_00415D50(uint32_t packed, float factor);
+void ext_006A6172(void* pDC, const RECT32* lpRect, uint32_t crColor); // CDC::FillSolidRect
+void ext_006A6010(void* pDC, int32_t nIndex); // CDC::SetBkMode
+Size32* __cdecl ext_004160F0(Size32* out_size, void* str, void* dc, int32_t right);
+
+extern uint32_t mem_00925694; // USER32!SendMessageA
+extern uint32_t mem_00AC9CD8; // global flags
+extern uint32_t mem_00925670; // USER32!CopyRect
+extern uint32_t mem_009240FC; // GDI32!GetDeviceCaps
+extern uint32_t mem_00925680; // USER32!GetSysColor
+extern float mem_0092C8C8;    // 0.7f ("333?")
+extern uint32_t mem_009242FC; // MFC80!ord_310 (CString::CString)
+extern uint32_t mem_00924558; // MFC80!ord_2468 (CString::GetBuffer)
+extern uint32_t mem_00924554; // MFC80!ord_5403 (CString::ReleaseBuffer)
+extern uint32_t mem_00924060; // COMCTL32!ImageList_Draw
+extern uint32_t mem_0092431C; // MFC80!ord_2902
+extern uint32_t mem_00924300; // MFC80!ord_876
+extern uint32_t mem_009242F4; // MFC80!ord_578 (CString::~CString)
+
+void __thiscall fn_004161B0(void* self, void* lpDrawItemStruct) {
+    using SendMessageA_t = int32_t(__stdcall*)(void* hWnd, uint32_t Msg, uint32_t wParam, intptr_t lParam);
+    using CopyRect_t = int32_t(__stdcall*)(RECT32* lprcDst, const RECT32* lprcSrc);
+    using GetDeviceCaps_t = int32_t(__stdcall*)(void* hdc, int32_t index);
+    using GetSysColor_t = uint32_t(__stdcall*)(int32_t nIndex);
+    using ImageList_Draw_t = int32_t(__stdcall*)(void* himl, int32_t i, void* hdcDst, int32_t x, int32_t y, uint32_t fStyle);
+    using CStringCtor_t = void(__thiscall*)(void* str);
+    using CStringDtor_t = void(__thiscall*)(void* str);
+    using CStringGetBuffer_t = char*(__thiscall*)(void* str, int32_t nMinBufLength);
+    using CStringReleaseBuffer_t = void(__thiscall*)(void* str, int32_t nNewLength);
+    using CStringOp_t = void*(__thiscall*)(void* str, void* arg1, uint32_t arg2);
+    using VfuncTabColor_t = uint32_t(__thiscall*)(void* self, int32_t bSelected);
+    using DCSetColor_t = uint32_t(__thiscall*)(void* pDC, uint32_t crColor);
+    using DCDrawText_t = int32_t(__thiscall*)(void* pDC, void* str);
+
+    void* hDC = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(lpDrawItemStruct) + 0x18);
+    void* pDC = ext_006A6004(hDC);
+
+    void* hWnd = self ? *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x20) : nullptr;
+    auto sendMessage = reinterpret_cast<SendMessageA_t>(mem_00925694);
+    void* hImageList = reinterpret_cast<void*>(static_cast<uintptr_t>(sendMessage(hWnd, 0x1302, 0, 0)));
+
+    void* hWnd2 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x20);
+    int32_t curSel = sendMessage(hWnd2, 0x130B, 0, 0);
+    int32_t itemID = *reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(lpDrawItemStruct) + 0x8);
+    int32_t bSelected = (itemID == curSel) ? 1 : 0;
+    uint32_t flag2 = mem_00AC9CD8 & 2;
+
+    RECT32 rect;
+    auto copyRect = reinterpret_cast<CopyRect_t>(mem_00925670);
+    copyRect(&rect, reinterpret_cast<const RECT32*>(reinterpret_cast<uint8_t*>(lpDrawItemStruct) + 0x1C));
+
+    if (bSelected) {
+        rect.bottom -= 1;
+    } else {
+        rect.bottom += 2;
+    }
+    rect.left -= 2;
+
+    void** vtbl = *reinterpret_cast<void***>(self);
+    auto getTabColor = reinterpret_cast<VfuncTabColor_t>(vtbl[0x150 / 4]);
+    uint32_t crFrom = getTabColor(self, bSelected);
+
+    if ((mem_00AC9CD8 & 8) != 0 &&
+        reinterpret_cast<GetDeviceCaps_t>(mem_009240FC)(
+            *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pDC) + 0x8), 0xC) >= 0x10) {
+        uint32_t crTo;
+        if (bSelected) {
+            crTo = reinterpret_cast<GetSysColor_t>(mem_00925680)(0xF);
+        } else {
+            uint32_t baseColor;
+            if (flag2 != 0 && *reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(self) + 0x54) != -1) {
+                baseColor = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x54);
+            } else {
+                baseColor = reinterpret_cast<GetSysColor_t>(mem_00925680)(0xF);
+            }
+            crTo = ext_00415D50(baseColor, mem_0092C8C8);
+        }
+
+        int32_t r0 = static_cast<uint8_t>(crFrom);
+        int32_t g0 = static_cast<uint8_t>(crFrom >> 8);
+        int32_t b0 = static_cast<uint8_t>(crFrom >> 16);
+
+        int32_t dr = static_cast<uint8_t>(crTo) - r0;
+        int32_t dg = static_cast<uint8_t>(crTo >> 8) - g0;
+        int32_t db = static_cast<uint8_t>(crTo >> 16) - b0;
+
+        int32_t height = rect.bottom - rect.top;
+        if (height > 0) {
+            int32_t stepR = dr * 2;
+            int32_t stepG = dg * 2;
+            int32_t stepB = db * 2;
+            int32_t accR = 0;
+            int32_t accG = 0;
+            int32_t accB = 0;
+
+            for (int32_t y = 0; y < height; y += 2) {
+                int32_t r = r0 + (accR / height);
+                int32_t g = g0 + (accG / height);
+                int32_t b = b0 + (accB / height);
+
+                RECT32 rcBand;
+                rcBand.left = rect.left;
+                rcBand.top = rect.top + y;
+                rcBand.right = rect.right;
+                rcBand.bottom = rect.top + y + 2;
+
+                uint32_t bandColor = (static_cast<uint32_t>(static_cast<uint8_t>(b)) << 16) |
+                                     (static_cast<uint32_t>(static_cast<uint8_t>(g)) << 8) |
+                                     static_cast<uint32_t>(static_cast<uint8_t>(r));
+                ext_006A6172(pDC, &rcBand, bandColor);
+
+                accR += stepR;
+                accG += stepG;
+                accB += stepB;
+            }
+        }
+    } else {
+        ext_006A6172(pDC, &rect, crFrom);
+    }
+
+    rect.left += 3;
+    rect.top += (bSelected ? 1 : 0) + 3;
+    ext_006A6010(pDC, 1);
+
+    uint8_t cstrBuf[16];
+    reinterpret_cast<CStringCtor_t>(mem_009242FC)(cstrBuf);
+    char* pszBuf = reinterpret_cast<CStringGetBuffer_t>(mem_00924558)(cstrBuf, 0x64);
+
+    TCITEMA32 tci;
+    tci.mask = 3;
+    tci.pszText = pszBuf;
+    tci.cchTextMax = 0x63;
+
+    int32_t itemIdx = *reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(lpDrawItemStruct) + 0x8);
+    void* hWnd3 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x20);
+    sendMessage(hWnd3, 0x1305, static_cast<uint32_t>(itemIdx), reinterpret_cast<intptr_t>(&tci));
+
+    reinterpret_cast<CStringReleaseBuffer_t>(mem_00924554)(cstrBuf, -1);
+
+    if (hImageList != nullptr) {
+        void* hdcDst = pDC ? *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pDC) + 0x4) : nullptr;
+        reinterpret_cast<ImageList_Draw_t>(mem_00924060)(
+            hImageList, tci.iImage, hdcDst, rect.left, rect.top, 1);
+        rect.left += 0x13;
+    }
+
+    rect.right -= 3;
+    Size32 textSize;
+    ext_004160F0(&textSize, cstrBuf, pDC, rect.right - rect.left);
+
+    void** dcVtbl = *reinterpret_cast<void***>(pDC);
+    auto getTextColor = reinterpret_cast<VfuncTabColor_t>(vtbl[0x154 / 4]);
+    uint32_t crText = getTextColor(self, bSelected);
+    reinterpret_cast<DCSetColor_t>(dcVtbl[0x38 / 4])(pDC, crText);
+
+    void* formatted = reinterpret_cast<CStringOp_t>(mem_0092431C)(cstrBuf, &textSize, 0x801);
+    uint8_t tmpStr[16];
+    void* drawArg = reinterpret_cast<CStringOp_t>(mem_00924300)(tmpStr, formatted, 0);
+    reinterpret_cast<DCDrawText_t>(dcVtbl[0x70 / 4])(pDC, drawArg);
+
+    reinterpret_cast<CStringDtor_t>(mem_009242F4)(cstrBuf);
+}
+} // namespace lift_004161B0

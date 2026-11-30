@@ -10,8 +10,9 @@
 // Recovered field layout for CEnTabCtrl:
 namespace lifted_layout {
 struct CEnTabCtrl_Fields {
-    // +0x20  HWND                     field_0x20  (evidence: 0x00416520)
-    // +0x54  int32_t                  field_0x54  (evidence: 0x00415F00)
+    // +0x20  HWND                     field_0x20  (evidence: 0x00416520) // CONFLICT: multiple definitions at +0x20
+    // +0x20  HWND                     m_hWnd  (evidence: 0x004161B0) // CONFLICT: multiple definitions at +0x20
+    // +0x54  int32_t                  field_0x54  (evidence: 0x00415F00, 0x004161B0)
     // +0x58  int32_t                  field_0x58  (evidence: 0x00416010)
 };
 } // namespace lifted_layout
