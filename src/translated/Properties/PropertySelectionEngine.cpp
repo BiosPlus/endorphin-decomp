@@ -42,3 +42,140 @@ int __thiscall fn_004AECA0(void* self, uint32_t a1, uint32_t a2, uint32_t a3) {
     return ext_00677FB0(target, a1, a2, a3 != 0 ? 1u : 0u);
 }
 } // namespace lift_004AECA0
+
+// [0x004AF670]
+namespace lift_004AF670 {
+// @name Properties::PropertySelectionEngine::vfunc_0
+// @class Properties::PropertySelectionEngine
+// @summary Calls the listener vtable gate (+0x50); on success tears down the child at this+0x0C and this+0x08 and notifies via vtable; otherwise copies the +0x70 value into the child at this+0x0C, and if the source vector at the listener's +0x08 result is non-empty and within a single element, tears down and notifies, else rebuilds a temporary u32 vector from it and dispatches.
+// @field Properties::PropertySelectionEngine +0x08 void* field_0x08
+// @field Properties::PropertySelectionEngine +0x0C void* field_0x0C
+
+extern void __thiscall ext_004AEE60(void* self);
+extern void __thiscall ext_004EFDB0(void* self);
+extern void __thiscall ext_00677D10(void* self);
+extern void __thiscall ext_00677E40(void* self, uint32_t value);
+extern void __thiscall ext_00676850(void* self);
+extern void __thiscall ext_00676830(void* self);
+extern uint32_t __thiscall ext_00661650(void* self, uint32_t value);
+extern void __thiscall ext_004AF570(void* self, uint32_t value);
+extern void __thiscall ext_00493D90(void* self);
+extern void __thiscall ext_004F1400(void* self);
+extern void __thiscall ext_004F2750(void* self, void* a1, uint32_t value);
+extern void __thiscall ext_00677D40(void* self, void* src);
+extern void __thiscall ext_00466BA0(void* self, void* arg1, uint32_t arg2);
+extern void __thiscall ext_004AEFF0(void* self);
+extern void (*mem_00925134)();
+
+namespace {
+
+// Reads the function pointer stored at vtable slot `off` of `obj`.
+void* vslot(void* obj, uint32_t off) {
+    uint8_t* vt = *reinterpret_cast<uint8_t**>(obj);
+    return *reinterpret_cast<void**>(vt + off);
+}
+
+// Equivalent of the _invalid_parameter_noinfo guard branches (never taken in practice).
+void invalid_param_check(bool bad) {
+    if (bad) {
+        (*mem_00925134)();
+    }
+}
+
+uint32_t load_u32(uint32_t addr) {
+    return *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(addr));
+}
+
+} // namespace
+
+void __thiscall fn_004AF670(void* self, void* arg) {
+    void* const ebx = arg;
+
+    const uint8_t gate = reinterpret_cast<uint8_t (__thiscall*)(void*)>(vslot(ebx, 0x50))(ebx);
+
+    if (gate != 0) {
+        ext_004AEE60(static_cast<uint8_t*>(lift_field<void*>(self, 0x0C)) + 0x50);
+        ext_004EFDB0(lift_field<void*>(self, 0x0C));
+        ext_00677D10(lift_field<void*>(self, 0x08));
+
+        // Pushed as stack argument (not consumed by the callee chain below).
+        const uint32_t a = reinterpret_cast<uint32_t (__thiscall*)(void*, uint32_t)>(vslot(ebx, 0x08))(ebx, 1);
+        (void)a;
+        const uint32_t b = reinterpret_cast<uint32_t (__thiscall*)(void*)>(vslot(ebx, 0x54))(ebx);
+        ext_00677E40(lift_field<void*>(self, 0x08), b);
+        return;
+    }
+
+    // gate == 0 path
+    uint8_t* c = static_cast<uint8_t*>(lift_field<void*>(self, 0x0C));
+    *reinterpret_cast<uint32_t*>(c + 0x34) =
+        *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(lift_field<void*>(self, 0x08)) + 0x70);
+
+    uint8_t* edi = static_cast<uint8_t*>(
+        reinterpret_cast<void* (__thiscall*)(void*)>(vslot(ebx, 0x08))(ebx));
+
+    const uint32_t begin = *reinterpret_cast<uint32_t*>(edi + 0x04);
+    bool rebuild = false;
+    if (begin != 0) {
+        const int32_t count = static_cast<int32_t>(*reinterpret_cast<uint32_t*>(edi + 0x08) - begin) >> 2;
+        rebuild = static_cast<uint32_t>(count) > 1u;
+    }
+
+    if (!rebuild) {
+        ext_004AEE60(static_cast<uint8_t*>(lift_field<void*>(self, 0x0C)) + 0x50);
+        ext_004EFDB0(lift_field<void*>(self, 0x0C));
+        ext_00677D10(lift_field<void*>(self, 0x08));
+        const uint32_t b = reinterpret_cast<uint32_t (__thiscall*)(void*, void*, uint32_t)>(vslot(ebx, 0x54))(ebx, edi, 1);
+        ext_00677E40(lift_field<void*>(self, 0x08), b);
+        return;
+    }
+
+    // Rebuild path: tear down listener child, copy the u32 vector at edi into a local vector.
+    ext_00676850(lift_field<void*>(self, 0x08));
+    ext_00676830(lift_field<void*>(self, 0x08));
+
+    alignas(8) uint8_t L[0x48] = {};
+    *reinterpret_cast<uint32_t*>(L + 0x24) = 0;
+    *reinterpret_cast<uint32_t*>(L + 0x28) = 0;
+    *reinterpret_cast<uint32_t*>(L + 0x2C) = 0;
+    *reinterpret_cast<uint32_t*>(L + 0x3C) = 0;
+
+    {
+        const uint32_t b0 = *reinterpret_cast<uint32_t*>(edi + 0x04);
+        const uint32_t e0 = *reinterpret_cast<uint32_t*>(edi + 0x08);
+        invalid_param_check(b0 > e0);
+    }
+
+    uint32_t cur = *reinterpret_cast<uint32_t*>(edi + 0x04);
+    for (;;) {
+        const uint32_t end = *reinterpret_cast<uint32_t*>(edi + 0x08);
+        invalid_param_check(*reinterpret_cast<uint32_t*>(edi + 0x04) > end);
+        if (cur == end) {
+            break;
+        }
+        invalid_param_check(cur >= *reinterpret_cast<uint32_t*>(edi + 0x08));
+
+        const uint32_t value = load_u32(cur);
+        const uint32_t conv = ext_00661650(L + 0x1C, value);
+        L[0x40] = 1;
+        ext_004AF570(L + 0x24, conv);
+        L[0x3C] = 0;
+        ext_00493D90(L + 0x18);
+
+        invalid_param_check(cur >= *reinterpret_cast<uint32_t*>(edi + 0x08));
+        cur += 4;
+    }
+
+    ext_004F1400(lift_field<void*>(self, 0x0C));
+    const uint32_t tail = reinterpret_cast<uint32_t (__thiscall*)(void*)>(vslot(ebx, 0x54))(ebx);
+    ext_004F2750(reinterpret_cast<void*>(static_cast<uintptr_t>(cur)), L + 0x24, tail);
+
+    ext_00677D40(lift_field<void*>(self, 0x08), edi);
+
+    void* esi8 = lift_field<void*>(self, 0x08);
+    ext_00466BA0(static_cast<uint8_t*>(esi8) + 0x44, edi, 0);
+
+    *reinterpret_cast<uint32_t*>(L + 0x3C) = 0xFFFFFFFFu;
+    ext_004AEFF0(L + 0x20);
+}
+} // namespace lift_004AF670
