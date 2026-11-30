@@ -7472,3 +7472,32 @@ void __thiscall sub_00469AC0(void* self) {
     str_dtor(key_c);
 }
 } // namespace lift_00469AC0
+
+// [0x00469060] sub_00469060 (27 bytes)
+namespace lift_00469060 {
+// Known callee 0x004AFC60: Unknown::resetAndDispatchFlag_004AFC60 (Resets the +0x104 sub-object, stores arg1 at +0x04, then either drives two vtable-dispatched helpers over the +0x04 object or runs ext_004AF8D0, and finally dispatches the +0x23c sub-object with the flag address.)
+extern void ext_004AFC60(void* self, uint32_t arg1);
+
+// @name Unknown::callSubObjectReset_00469060
+// @class Unknown
+// @summary If self->+0x10 is set and self->+0x14 is non-null, calls resetAndDispatchFlag on (object->+0x34 + 8) with arg 0.
+// @field Unknown +0x10 uint8_t flag_0x10
+// @field Unknown +0x14 void* target
+void fn_00469060(void* self) {
+    // [0x00469060] cmp byte ptr [ecx+0x10], 0 ; je ret
+    if (lift_field<uint8_t>(self, 0x10) == 0) {
+        return;
+    }
+    // [0x00469066] mov eax, [ecx+0x14] ; test eax,eax ; je ret
+    void* target = lift_field<void*>(self, 0x14);
+    if (target == nullptr) {
+        return;
+    }
+    // [0x0046906D] mov ecx, [eax+0x34] ; add ecx, 8  (value at +0x34 of target, offset by 8)
+    // Note: +0x34 is read as a dword on the pointee object; its class is not yet identified.
+    uint32_t subBase = lift_field<uint32_t>(target, 0x34);
+    void* thisPtr = reinterpret_cast<void*>(static_cast<uintptr_t>(subBase) + 8);
+    // [0x00469070] push 0 ; call sub_004AFC60 (thiscall: ecx = thisPtr, arg1 = 0)
+    ext_004AFC60(thisPtr, 0);
+}
+} // namespace lift_00469060

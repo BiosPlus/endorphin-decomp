@@ -1077,6 +1077,7 @@ struct Unknown_Fields {
     // +0x10  uint8_t                  field_0x10[20]  (evidence: 0x006FD3A0) // CONFLICT: multiple definitions at +0x10
     // +0x10  float                    field_0x10_m  (evidence: 0x007D5A40) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint8_t                  flag  (evidence: 0x004689B0) // CONFLICT: multiple definitions at +0x10
+    // +0x10  uint8_t                  flag_0x10  (evidence: 0x00469060) // CONFLICT: multiple definitions at +0x10
     // +0x10  DWORD                    flags  (evidence: 0x006C1BB0, 0x006C9CE0) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t                 flags  (evidence: 0x006C1BB0, 0x006C9D60, 0x006C9DA0) // CONFLICT: multiple definitions at +0x10
     // +0x10  float                    float_10  (evidence: 0x0050E680) // CONFLICT: multiple definitions at +0x10
@@ -1251,6 +1252,7 @@ struct Unknown_Fields {
     // +0x14  uint8_t                  subobj_0x14  (evidence: 0x00587650) // CONFLICT: multiple definitions at +0x14
     // +0x14  void* field_0x14 (pointer to holder whose +0x04 is the lookup table)  (evidence: 0x0080D220) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint8_t*                 table16  (evidence: 0x00859FC0) // CONFLICT: multiple definitions at +0x14
+    // +0x14  void*                    target  (evidence: 0x00469060) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t                 transferred  (evidence: 0x007C1F90) // CONFLICT: multiple definitions at +0x14
     // +0x14  TransformRefNode*        transformRef  (evidence: 0x006AF310) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t                 transformRef  (evidence: 0x006AF3E0) // CONFLICT: multiple definitions at +0x14
