@@ -3696,3 +3696,135 @@ void fn_007C97F0(void* self) {
     }
 }
 } // namespace lift_007C97F0
+
+// [0x007CE060]
+namespace lift_007CE060 {
+// @name applyConstraintImpulse
+// @summary Applies a 6-DOF linear and angular impulse to one or two bodies based on a constraint threshold.
+// @field Body +0x10 float field_0x10
+// @field Body +0x14 float field_0x14
+// @field Body +0x18 float field_0x18
+// @field Body +0x20 float field_0x20
+// @field Body +0x24 float field_0x24
+// @field Body +0x28 float field_0x28
+// @field Constraint +0x28 float field_0x28
+// @field Constraint +0x54 float field_0x54
+// @field Constraint +0x58 float field_0x58
+
+
+void sub_007CE060(
+    void** bodies,
+    void* constraint,
+    const int32_t* indices,
+    const float* linearDir,
+    const float* angularDir0,
+    const float* angularDir1)
+{
+    float thresh = lift_field<float>(constraint, 0x54);
+    float value = lift_field<float>(constraint, 0x28);
+    float impulse = lift_field<float>(constraint, 0x58);
+    if (value >= thresh) {
+        impulse = -impulse;
+    }
+
+    void* body0 = bodies[indices[0]];
+    lift_field<float>(body0, 0x10) += impulse * linearDir[0];
+    lift_field<float>(body0, 0x14) += impulse * linearDir[1];
+    lift_field<float>(body0, 0x18) += impulse * linearDir[2];
+    lift_field<float>(body0, 0x20) += impulse * angularDir0[0];
+    lift_field<float>(body0, 0x24) += impulse * angularDir0[1];
+    lift_field<float>(body0, 0x28) += impulse * angularDir0[2];
+
+    if (indices[1] != -1) {
+        float negImpulse = -impulse;
+        void* body1 = bodies[indices[1]];
+        lift_field<float>(body1, 0x10) += negImpulse * linearDir[0];
+        lift_field<float>(body1, 0x14) += negImpulse * linearDir[1];
+        lift_field<float>(body1, 0x18) += negImpulse * linearDir[2];
+        lift_field<float>(body1, 0x20) += negImpulse * angularDir1[0];
+        lift_field<float>(body1, 0x24) += negImpulse * angularDir1[1];
+        lift_field<float>(body1, 0x28) += negImpulse * angularDir1[2];
+    }
+}
+} // namespace lift_007CE060
+
+// [0x007C15F0]
+namespace lift_007C15F0 {
+// @name inflateSync
+// @summary Synchronizes a deflate stream to the next 00 00 FF FF flush marker
+// @field z_stream +0x00 uint8_t* next_in
+// @field z_stream +0x04 uint32_t avail_in
+// @field z_stream +0x08 uint32_t total_in
+// @field z_stream +0x14 uint32_t adler
+// @field z_stream +0x1c uint8_t* state
+// @field inflate_state +0x00 uint32_t mode
+// @field inflate_state +0x30 uint32_t hold
+// @field inflate_state +0x34 uint32_t bits
+// @field inflate_state +0x60 uint32_t have
+
+extern uint32_t __cdecl ext_007C16F0(uint32_t* statePtr, const uint8_t* data, uint32_t length);
+extern int32_t __cdecl ext_007BFDF0(void* strm);
+
+int32_t __cdecl sub_007C15F0(void* strm) {
+    if (strm == nullptr) {
+        return -2;
+    }
+    uint8_t* s = static_cast<uint8_t*>(strm);
+    uint8_t* state = lift_field<uint8_t*>(s, 0x1c);
+    if (state == nullptr) {
+        return -2;
+    }
+
+    uint32_t avail_in = lift_field<uint32_t>(s, 0x04);
+    if (avail_in == 0 && lift_field<uint32_t>(state, 0x34) < 8) {
+        return -5;
+    }
+
+    if (lift_field<uint32_t>(state, 0x00) != 0x1d) {
+        uint32_t bits = lift_field<uint32_t>(state, 0x34);
+        uint32_t hold = lift_field<uint32_t>(state, 0x30);
+        uint32_t shift = bits & 7;
+        lift_field<uint32_t>(state, 0x00) = 0x1d;
+        hold <<= shift;
+        bits -= shift;
+        lift_field<uint32_t>(state, 0x34) = bits;
+        lift_field<uint32_t>(state, 0x30) = hold;
+
+        uint8_t buf[4];
+        uint32_t len = 0;
+        while (lift_field<uint32_t>(state, 0x34) >= 8) {
+            buf[len] = static_cast<uint8_t>(lift_field<uint32_t>(state, 0x30) & 0xff);
+            uint32_t cur_bits = lift_field<uint32_t>(state, 0x34) - 8;
+            uint32_t cur_hold = lift_field<uint32_t>(state, 0x30) >> 8;
+            len++;
+            lift_field<uint32_t>(state, 0x30) = cur_hold;
+            lift_field<uint32_t>(state, 0x34) = cur_bits;
+        }
+
+        lift_field<uint32_t>(state, 0x60) = 0;
+        ext_007C16F0(&lift_field<uint32_t>(state, 0x60), buf, len);
+    }
+
+    uint32_t consumed = ext_007C16F0(
+        &lift_field<uint32_t>(state, 0x60),
+        lift_field<const uint8_t*>(s, 0x00),
+        lift_field<uint32_t>(s, 0x04)
+    );
+
+    lift_field<uint32_t>(s, 0x04) -= consumed;
+    lift_field<const uint8_t*>(s, 0x00) += consumed;
+    lift_field<uint32_t>(s, 0x08) += consumed;
+
+    if (lift_field<uint32_t>(state, 0x60) != 4) {
+        return -3;
+    }
+
+    uint32_t saved_total_in = lift_field<uint32_t>(s, 0x08);
+    uint32_t saved_adler = lift_field<uint32_t>(s, 0x14);
+    ext_007BFDF0(strm);
+    lift_field<uint32_t>(s, 0x08) = saved_total_in;
+    lift_field<uint32_t>(s, 0x14) = saved_adler;
+    lift_field<uint32_t>(state, 0x00) = 0x0b;
+    return 0;
+}
+} // namespace lift_007C15F0
