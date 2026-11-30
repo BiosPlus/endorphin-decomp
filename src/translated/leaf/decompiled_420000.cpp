@@ -4875,3 +4875,56 @@ extern int __fastcall fn_0042F970(void* self, int edx_unused, void* src) {
     return ok;
 }
 } // namespace lift_0042F970
+
+// [0x00425EE0] sub_00425EE0 (305 bytes)
+namespace lift_00425EE0 {
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* p);
+extern int mem_00925134;
+extern int mem_00924FF0;
+extern int mem_00924FF4;
+
+// IAT slots: mem_00925134 = MSVCR80!_invalid_parameter_noinfo,
+// mem_00924FF0 = MSVCP80 std::string::c_str, mem_00924FF4 = MSVCP80 std::string::~string.
+typedef void (__cdecl* InvalidParamFn)(void);
+typedef const char* (__thiscall* CStrFn)(const void* self);
+typedef void (__thiscall* DtorFn)(void* self);
+
+// @name findStringInRangeAndFree
+// @summary Linear search of a std::string array [first,last) for key by strcmp of c_str(); destroys the whole array and frees it when first != null. Returns index+1 on hit, 1 on miss.
+int fn_00425EE0(void* a0, void* first, void* last, void* a3, const void* key) {
+    (void)a0;
+    (void)a3;
+
+    // Element size of MSVC80 std::string (0x1C bytes).
+    constexpr std::size_t kStringStride = 0x1C;
+
+    uint8_t* const begin = static_cast<uint8_t*>(first);
+    uint8_t* const end = static_cast<uint8_t*>(last);
+
+    if (begin > end) {
+        (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+    }
+
+    int count = 0;
+    bool found = false;
+    for (uint8_t* cur = begin; cur != end; cur += kStringStride) {
+        ++count;
+        const char* keyStr = (*reinterpret_cast<CStrFn*>(&mem_00924FF0))(key);
+        const char* elemStr = (*reinterpret_cast<CStrFn*>(&mem_00924FF0))(cur);
+        if (std::strcmp(elemStr, keyStr) == 0) {
+            found = true;
+            break;
+        }
+    }
+
+    if (begin != nullptr) {
+        for (uint8_t* p = begin; p != end; p += kStringStride) {
+            (*reinterpret_cast<DtorFn*>(&mem_00924FF4))(p);
+        }
+        ext_006A5C5C(begin);
+    }
+
+    return found ? count : 1;
+}
+} // namespace lift_00425EE0
