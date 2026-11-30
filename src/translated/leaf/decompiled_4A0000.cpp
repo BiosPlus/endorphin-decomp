@@ -4918,3 +4918,26 @@ void sub_004A7630(void* dst, void* src)
     }
 }
 } // namespace lift_004A7630
+
+// [0x004AF600] sub_004AF600 (99 bytes)
+namespace lift_004AF600 {
+extern void ext_005A6300(void* self, const uint32_t* target);
+
+// @name initObjectAndRegisterWithOwner
+// @class <unknown>
+// @summary Constructor: sets vptr to 0x941f44, stores owner at +0x04, zeroes +0x08/+0x0c, registers self in owner+0x224 vector via ext_005A6300, returns self.
+// @field <unknown> +0x00 DWORD _vptr
+// @field <unknown> +0x04 DWORD field_0x04
+// @field <unknown> +0x08 DWORD field_0x08
+// @field <unknown> +0x0c DWORD field_0x0c
+void* fn_004AF600(void* self, void* owner) {
+    lift_field<uint32_t>(self, 0x00) = 0x941f44;
+    lift_field<uint32_t>(self, 0x04) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(owner));
+    lift_field<uint32_t>(self, 0x08) = 0;
+    lift_field<uint32_t>(self, 0x0c) = 0;
+
+    uint32_t self_val = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+    ext_005A6300(static_cast<uint8_t*>(owner) + 0x224, &self_val);
+    return self;
+}
+} // namespace lift_004AF600
