@@ -4477,3 +4477,32 @@ extern void fn_00491730(char* first, char* last)
     } while (first != last);
 }
 } // namespace lift_00491730
+
+// [0x004918D0] sub_004918D0 (63 bytes)
+namespace lift_004918D0 {
+// Known callee 0x00491730: destroyRange7C (Destroys each 0x7C-byte element in [first, last): releases buffers at +0x18, frees pointer at +0xC, and clears +0xC/+0x10/+0x14.)
+// Called with four cdecl stack args: (first, last, self, self).
+extern void ext_00491730(uint32_t first, uint32_t last, uint32_t self, uint32_t self2);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+// Called with one cdecl stack arg.
+extern void ext_006A5C5C(uint32_t arg);
+
+// @name Range::releaseAndReset
+// @class Range
+// @summary If the begin pointer is non-null, destroys the 0x7C-byte element range [begin, end) and frees the begin pointer via ext_006A5C5C, then zeroes begin/end/+0xC.
+// @field Range +0x04 uint32_t elems_begin
+// @field Range +0x08 uint32_t elems_end
+// @field Range +0x0C uint32_t field_0x0C
+void fn_004918D0(void* self) {
+    if (lift_field<uint32_t>(self, 0x04) != 0) {
+        ext_00491730(lift_field<uint32_t>(self, 0x04),
+                     lift_field<uint32_t>(self, 0x08),
+                     static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)),
+                     static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)));
+        ext_006A5C5C(lift_field<uint32_t>(self, 0x04));
+    }
+    lift_field<uint32_t>(self, 0x04) = 0;
+    lift_field<uint32_t>(self, 0x08) = 0;
+    lift_field<uint32_t>(self, 0x0C) = 0;
+}
+} // namespace lift_004918D0
