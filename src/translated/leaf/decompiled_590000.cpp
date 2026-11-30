@@ -4995,3 +4995,47 @@ void __thiscall sub_0059DBA0(void* self, int32_t arg1) {
     }
 }
 } // namespace lift_0059DBA0
+
+// [0x0059D5B0] sub_0059D5B0 (166 bytes)
+namespace lift_0059D5B0 {
+// Known callee 0x004275E0: assignVirtualString (Calls vtable[2] on obj to obtain a temporary std::string, assigns it to dst, and destroys the temporary.)
+extern void ext_004275E0(void* dst, void* obj);
+// Known callee 0x0063EFE0: sub_0063EFE0 (Searches a vector of item pointers at +0x3c for an item whose std::string at +0x04 matches the given C-string, returning it or a sentinel at 0x00B53A34.)
+extern uint32_t ext_0063EFE0(uint8_t* self, const char* name);
+extern int mem_00A9FA74;
+// MSVCP80 IAT slots (copy-ctor, operator==, operator=) replaced by std::string ops; kept as metadata-only refs.
+extern int mem_00924FE0;
+extern int mem_00924FC0;
+extern int mem_00924FDC;
+
+// @name Unknown::copyOrResolveVirtualString_0059D5B0
+// @class Unknown
+// @summary Copy-constructs dst from this+0x458; if this->vtable[10]() is false, resolves obj via sub_0063EFE0 and assigns the virtual string into dst, replacing a sentinel "0x928b5d" value with the static string at 0x00B41B9C. Returns dst.
+// @field Unknown +0x00 void** vtable
+// @field Unknown +0x458 std::string field_0x458
+std::string* fn_0059D5B0(void* self, std::string* dst, void* obj) {
+    (void)&mem_00924FE0;
+    (void)&mem_00924FC0;
+    (void)&mem_00924FDC;
+
+    // Copy-construct the result from this->field_0x458 (sret destination).
+    new (dst) std::string(lift_field<std::string>(self, 0x458));
+
+    // Virtual probe: vtable slot 10 (offset 0x28). Non-zero result returns dst unchanged.
+    using VirtFn = uint8_t(__thiscall*)(void*);
+    void** vtbl = lift_field<void**>(self, 0x00);
+    auto probe = reinterpret_cast<VirtFn>(vtbl[10]);
+    if (probe(self) != 0) {
+        return dst;
+    }
+
+    const char* name = *reinterpret_cast<const char* const*>(&mem_00A9FA74);
+    uint32_t item = ext_0063EFE0(static_cast<uint8_t*>(obj), name);
+    ext_004275E0(dst, reinterpret_cast<void*>(static_cast<uintptr_t>(item)));
+
+    if (*dst == reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00928B5DU))) {
+        *dst = *reinterpret_cast<const std::string*>(static_cast<uintptr_t>(0x00B41B9CU));
+    }
+    return dst;
+}
+} // namespace lift_0059D5B0
