@@ -3021,3 +3021,63 @@ void fn_00569B00(void* self) {
     lift_field<float>(self, 0x208) = mem_0093F7B8;
 }
 } // namespace lift_00569B00
+
+// [0x00569F20] sub_00569F20 (155 bytes)
+namespace lift_00569F20 {
+// Known callee 0x00569B00: SomeObject::initDefaults (thiscall, self in ECX)
+extern void __thiscall ext_00569B00(void* self);
+// Known callee 0x00569DF0: SomeObject::SomeObject (cdecl, self on stack)
+extern void ext_00569DF0(void* self);
+// Unknown 77-byte callee 0x006A6C99: five stack arguments, callee-cleanup (no add esp in caller)
+extern void __stdcall ext_006A6C99(void* dst, int32_t a2, int32_t a3, void* a4, void* a5);
+// MSVCP80 std::basic_string<char> default-ctor IAT slot (call dword ptr [0x924fe8])
+extern void* mem_00924FE8;
+
+// @name Unknown::ctor_00569F20
+// @class Unknown
+// @summary Derived-class constructor: runs base ctor 0x00569DF0, sets vtable 0x00958F80, zeroes six floats, constructs two std::string members and a sub-object, then calls initDefaults 0x00569B00.
+// @field Unknown +0x00 uint32_t vptr
+// @field Unknown +0x54 float field_0x54
+// @field Unknown +0x58 float field_0x58
+// @field Unknown +0x5c float field_0x5c
+// @field Unknown +0x64 float field_0x64
+// @field Unknown +0x68 float field_0x68
+// @field Unknown +0x6c float field_0x6c
+// @field Unknown +0x70 std::string field_0x70
+// @field Unknown +0x8c void field_0x8c
+// @field Unknown +0x1e8 std::string field_0x1e8
+void fn_00569F20(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    // Base constructor.
+    ext_00569DF0(self);
+
+    // Derived vtable pointer (asm: mov dword ptr [esi], 0x958f80).
+    lift_field<uint32_t>(self, 0x00) = 0x00958F80u;
+
+    // Six float fields set to 0.0 (asm: fldz / fst / fstp).
+    lift_field<float>(self, 0x5C) = 0.0f;
+    lift_field<float>(self, 0x58) = 0.0f;
+    lift_field<float>(self, 0x54) = 0.0f;
+    lift_field<float>(self, 0x6C) = 0.0f;
+    lift_field<float>(self, 0x68) = 0.0f;
+    lift_field<float>(self, 0x64) = 0.0f;
+
+    // std::string default-construct at +0x70 via IAT slot (thiscall).
+    using StrCtorFn = void(__thiscall*)(void*);
+    (*reinterpret_cast<StrCtorFn*>(&mem_00924FE8))(base + 0x70);
+
+    // Stack call: ext_006A6C99(this+0x8c, 0x18, 0x0e, 0x566FF0, 0x5B1130).
+    ext_006A6C99(base + 0x8C,
+                 0x18,
+                 0x0E,
+                 reinterpret_cast<void*>(uintptr_t{0x566FF0}),
+                 reinterpret_cast<void*>(uintptr_t{0x5B1130}));
+
+    // std::string default-construct at +0x1e8 via IAT slot (thiscall).
+    (*reinterpret_cast<StrCtorFn*>(&mem_00924FE8))(base + 0x1E8);
+
+    // Initialise defaults on the object itself (thiscall, ECX = this).
+    ext_00569B00(self);
+}
+} // namespace lift_00569F20
