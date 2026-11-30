@@ -44,6 +44,7 @@ struct Unknown_Fields {
     // +0x0   uint8_t*                 buffer  (evidence: 0x006B9B40) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    buffer  (evidence: 0x00788E50) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint8_t[0x1C] str0 (MSVC std::string; assigned from arg and read via c_str)  (evidence: 0x005535B0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void** vtable (of each constructed node; slot +0x14 is called)  (evidence: 0x006ADC80) // CONFLICT: multiple definitions at +0x0
     // +0x0   void* field_0x00 (container header pointer, passed through to compareIndexedElementsGreater)  (evidence: 0x00518700) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t ptr_0x00 (pointer value used as "self" for copyFieldsFrom)  (evidence: 0x004BF710) // CONFLICT: multiple definitions at +0x0
     // +0x0   int                      count  (evidence: 0x00564530, 0x007839B0) // CONFLICT: multiple definitions at +0x0
@@ -895,6 +896,7 @@ struct Unknown_Fields {
     // +0x18  uint8_t field_0x18 (3 bytes, indexed by 0..2)  (evidence: 0x005539B0) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t field_0x18 (vtable pointer 0x00944540)  (evidence: 0x004C2AE0) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t flags (read through GetFlag08)  (evidence: 0x006DE5F0) // CONFLICT: multiple definitions at +0x18
+    // +0x18  void* field_0x18 (address passed as this to MFC80!ord_5714)  (evidence: 0x006ADC80) // CONFLICT: multiple definitions at +0x18
     // +0x18  float                    a_col1_row2  (evidence: 0x007DEB50) // CONFLICT: multiple definitions at +0x18
     // +0x18  void*                    activeIterator  (evidence: 0x007839F0) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint8_t* field_0x18 (begin of element-pointer array)  (evidence: 0x0052F7D0) // CONFLICT: multiple definitions at +0x18
@@ -1043,6 +1045,7 @@ struct Unknown_Fields {
     // +0x1E  BYTE                     field_0x1E  (evidence: 0x005555D0) // CONFLICT: multiple definitions at +0x1E
     // +0x1E  uint8_t                  field_0x1e  (evidence: 0x00402630) // CONFLICT: multiple definitions at +0x1E
     // +0x20  HWND field_0x20 (of the child at +0x114)  (evidence: 0x004331D0) // CONFLICT: multiple definitions at +0x20
+    // +0x20  uint32_t field_0x20 (value passed to MFC80!ord_5714)  (evidence: 0x006ADC80) // CONFLICT: multiple definitions at +0x20
     // +0x20  float                    a_col2_row0  (evidence: 0x007DEB50) // CONFLICT: multiple definitions at +0x20
     // +0x20  BYTE field_0x20 (base of byte array indexed by first argument)  (evidence: 0x0071E660) // CONFLICT: multiple definitions at +0x20
     // +0x20  void*                    child  (evidence: 0x005940E0, 0x005947B0, 0x00672590) // CONFLICT: multiple definitions at +0x20

@@ -1,6 +1,7 @@
 // Lifted C++ translation unit: lifted/leaf/decompiled_6A0000.cpp
 #include "lift_compat.h"
 #include <cstdint>
+#include <cstdarg>
 
 // [0x006AD0A0] sub_006AD0A0 (17 bytes)
 namespace lift_006AD0A0 {
@@ -1773,3 +1774,59 @@ void fn_006AD4D0(void* self, void* a1, void* a2, void* a3) {
     ext_006A5FF2(tmp);
 }
 } // namespace lift_006AD4D0
+
+// [0x006ADC80] sub_006ADC80 (168 bytes)
+namespace lift_006ADC80 {
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
+// cdecl: one stack argument (allocation size), caller cleans; returns eax.
+extern void* ext_006A5C62(uint32_t size);
+// Known callee 0x006A6796: thunk_MFC80_ord_5714 (IAT jump thunk forwarding to MFC80!ord_5714.)
+// thiscall-style: ecx = this, two stack arguments, callee cleans.
+extern void ext_006A6796(void* self, uint32_t arg, void* obj);
+// Known callee 0x006ADBF0: sub_006ADBF0 (Constructor initializing vtable, std::map-like tree at +0xc, MFC object at +0x18, and fields)
+// thiscall-style: ecx = this (the new object), two stack arguments; returns eax.
+extern void* ext_006ADBF0(void* self, uint32_t arg1, uint32_t arg2);
+
+// @name Unknown::CreateAndRegisterEntries_006ADC80
+// @class Unknown
+// @summary Walks a null-terminated vararg list; for each entry allocates a 0x40-byte object, constructs it, and registers it with the MFC object at self+0x18.
+// @field Unknown +0x00 void** vtable (of each constructed node; slot +0x14 is called)
+// @field Unknown +0x18 void* field_0x18 (address passed as this to MFC80!ord_5714)
+// @field Unknown +0x20 uint32_t field_0x20 (value passed to MFC80!ord_5714)
+//
+// The SEH frame setup/teardown (fs:[0] push/restore) is compiler boilerplate and is omitted.
+extern void fn_006ADC80(void* self, uint32_t arg2, ...) {
+    va_list ap;
+    va_start(ap, arg2);
+
+    uint32_t item = va_arg(ap, uint32_t);
+    if (item == 0) {
+        va_end(ap);
+        return;
+    }
+
+    uint32_t counter = 0;
+    do {
+        void* node = nullptr;
+        void* allocated = ext_006A5C62(0x40);
+        if (allocated != nullptr) {
+            node = ext_006ADBF0(allocated, counter, arg2);
+            ++counter;
+        }
+
+        // Virtual call through vtable slot at +0x14 (32-bit vtable layout): node->vt[5](item, item == 0)
+        void* const* vtable = *reinterpret_cast<void* const* const*>(node);
+        auto vcall = reinterpret_cast<void (*)(void*, uint32_t, uint32_t)>(vtable[5]);
+        vcall(node, item, static_cast<uint32_t>(item == 0));
+
+        // MFC call with this = self + 0x18, args (self->field_0x20, node)
+        void* mfcThis = static_cast<uint8_t*>(self) + 0x18;
+        uint32_t fieldValue = lift_field<uint32_t>(self, 0x20);
+        ext_006A6796(mfcThis, fieldValue, node);
+
+        item = va_arg(ap, uint32_t);
+    } while (item != 0);
+
+    va_end(ap);
+}
+} // namespace lift_006ADC80
