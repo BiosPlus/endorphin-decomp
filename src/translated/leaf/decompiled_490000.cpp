@@ -5886,3 +5886,39 @@ void* fn_00490C80(void* self, const void* src) {
     return self;
 }
 } // namespace lift_00490C80
+
+// [0x00491150]
+namespace lift_00491150 {
+extern uint32_t mem_00924FDC;
+extern void* __thiscall ext_00505F00(void* self, const void* src);
+extern void* __thiscall ext_00490C80(void* self, const void* src);
+extern void* __thiscall ext_004AFF30(void* self, const void* src);
+extern void* __thiscall ext_0041CF50(void* self, const void* other);
+
+// @name Unknown::assignFields_00491150
+// @class Unknown
+// @summary Copy-assigns this object from other: string assign via mem_00924FDC, copies u32 at +0x1c and u8 at +0x20, then copy-assigns the range/vector members at +0x24, +0x34, +0x44 and +0x54 via their helpers.
+// @field Unknown +0x1c uint32_t field_0x1c
+// @field Unknown +0x20 uint8_t field_0x20
+// @field Unknown +0x24 uint8_t field_0x24
+// @field Unknown +0x34 uint8_t field_0x34
+// @field Unknown +0x44 uint8_t field_0x44
+// @field Unknown +0x54 uint8_t field_0x54
+void* __thiscall sub_00491150(void* self, const void* other) {
+    auto* dst = static_cast<uint8_t*>(self);
+    const auto* src = static_cast<const uint8_t*>(other);
+
+    using AssignFn = void* (__thiscall*)(void*, const void*);
+    reinterpret_cast<AssignFn>(static_cast<uintptr_t>(mem_00924FDC))(dst, src);
+
+    *reinterpret_cast<uint32_t*>(dst + 0x1c) = *reinterpret_cast<const uint32_t*>(src + 0x1c);
+    *reinterpret_cast<uint8_t*>(dst + 0x20) = *reinterpret_cast<const uint8_t*>(src + 0x20);
+
+    ext_00505F00(dst + 0x24, src + 0x24);
+    ext_00490C80(dst + 0x34, src + 0x34);
+    ext_004AFF30(dst + 0x44, src + 0x44);
+    ext_0041CF50(dst + 0x54, src + 0x54);
+
+    return self;
+}
+} // namespace lift_00491150
