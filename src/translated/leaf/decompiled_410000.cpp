@@ -7215,3 +7215,56 @@ int32_t fn_00414070(void* self, int32_t arg) {
     return 0;
 }
 } // namespace lift_00414070
+
+// [0x00416E00]
+namespace lift_00416E00 {
+extern void* ext_00404F00(void* out_str, int32_t value);
+extern void ext_006A5F50(void* self, const char* text);
+extern void ext_006A5FDA(void* self, int enable);
+
+extern int mem_00925694;  // IAT slot: USER32!SendMessageA
+extern int mem_00924FF0;  // IAT slot: MSVCP80 std::string::c_str
+extern int mem_00924FF4;  // IAT slot: MSVCP80 std::string dtor
+
+using SendMessageFn = intptr_t(__stdcall*)(void* hwnd, unsigned msg, uintptr_t wParam, intptr_t lParam);
+using CStrFn = const char*(__thiscall*)(void* self);
+using StringDtorFn = void(__thiscall*)(void* self);
+
+// @name syncDialogControls
+// @summary Syncs a checkbox state, three formatted integer edit controls, and their enabled states from the backing object at +0x88.
+// @field Dialog +0x88 void* field_0x88
+// @field Dialog +0x8C CWnd edit_1
+// @field Dialog +0xE0 CWnd edit_2
+// @field Dialog +0x154 void* checkbox_hwnd
+// @field Dialog +0x1DC CWnd edit_3
+void fn_00416E00(void* self) {
+    void* target = lift_field<void*>(self, 0x88);
+    uint8_t checked = lift_field<uint8_t>(target, 0x165);
+
+    auto sendMessage = reinterpret_cast<SendMessageFn>(static_cast<uintptr_t>(mem_00925694));
+    constexpr unsigned kBmSetCheck = 0x00F1;
+    sendMessage(lift_field<void*>(self, 0x154), kBmSetCheck, static_cast<uintptr_t>(checked), 0);
+
+    auto cstrFn = reinterpret_cast<CStrFn>(static_cast<uintptr_t>(mem_00924FF0));
+    auto dtorFn = reinterpret_cast<StringDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+
+    auto setEditInt = [&](size_t editOffset, size_t valueOffset) {
+        void* obj = lift_field<void*>(self, 0x88);
+        int32_t val = lift_field<int32_t>(obj, valueOffset);
+        alignas(8) uint8_t strBuf[0x1C];
+        void* s = ext_00404F00(strBuf, val);
+        const char* text = cstrFn(s);
+        ext_006A5F50(static_cast<uint8_t*>(self) + editOffset, text);
+        dtorFn(strBuf);
+    };
+
+    setEditInt(0x8C, 0x168);
+    setEditInt(0xE0, 0x16C);
+    setEditInt(0x1DC, 0x174);
+
+    int enable = (lift_field<uint8_t>(lift_field<void*>(self, 0x88), 0x165) != 0) ? 1 : 0;
+    ext_006A5FDA(static_cast<uint8_t*>(self) + 0x8C, enable);
+    ext_006A5FDA(static_cast<uint8_t*>(self) + 0xE0, enable);
+    ext_006A5FDA(static_cast<uint8_t*>(self) + 0x1DC, enable);
+}
+} // namespace lift_00416E00
