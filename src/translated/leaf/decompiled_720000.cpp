@@ -2498,3 +2498,63 @@ void fn_007268D0(void* self) {
     ext_0078ABA0(replacementPtr);
 }
 } // namespace lift_007268D0
+
+// [0x00724F00] sub_00724F00 (160 bytes)
+namespace lift_00724F00 {
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* p);
+// Known callee 0x006B9EC0: Unknown::assignCString_006B9EC0 (Assigns a C string: a null pointer resets via sub_006B9920, otherwise forwards strlen(s) and s to allocAndCopy; always returns this.)
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+// Known callee 0x00789AD0: Unknown::releaseEntriesAndReset (Releases the child at +0x3C, frees the +0x24 buffer if owned, releases each indexed entry, then resets the +0x04 owned array.)
+extern void __thiscall ext_00789AD0(void* self);
+// Known callee 0x00789BE0: Unknown::resetAndZeroIndexedEntries (Releases the child at +0x3C (if any), clears it and +0x00, then zeroes the entry-0x18 block for each indexed entry reported by the getter.)
+extern void __thiscall ext_00789BE0(void* self);
+extern int mem_00B5D2C0;
+
+// @name Unknown::resetStateAndAssignName_00724F00
+// @class Unknown
+// @summary Releases owned children (via 0x789BE0 or 0x789AD0 + free), clears bookkeeping fields, assigns the C string at mem_00B5D2C0 into the sub-object at +0x1EC, and zeroes three counters at +0xEE4..+0xEEC. Returns TRUE.
+// @field Unknown +0x1C4 int32_t field_0x1c4
+// @field Unknown +0x1C8 uint32_t field_0x1c8
+// @field Unknown +0x1E8 uint8_t field_0x1e8
+// @field Unknown +0x1EC void* field_0x1ec (sub-object; passed as this to assignCString)
+// @field Unknown +0x24C void* field_0x24c
+// @field Unknown +0x250 uint32_t field_0x250
+// @field Unknown +0x254 uint8_t field_0x254
+// @field Unknown +0x258 void* field_0x258
+// @field Unknown +0x25C uint32_t field_0x25c
+// @field Unknown +0x260 uint32_t field_0x260
+// @field Unknown +0x264 uint32_t field_0x264
+// @field Unknown +0xEE4 uint32_t field_0xee4
+// @field Unknown +0xEE8 uint32_t field_0xee8
+// @field Unknown +0xEEC uint32_t field_0xeec
+extern BOOLEAN __thiscall fn_00724F00(void* self) {
+    if (lift_field<int32_t>(self, 0x1c4) == 0 && lift_field<uint8_t>(self, 0x254) != 0) {
+        ext_00789BE0(lift_field<void*>(self, 0x258));
+    } else {
+        void* buf = lift_field<void*>(self, 0x24c);
+        if (buf != nullptr) {
+            ext_00789AD0(buf);
+            ext_006A5C5C(buf);
+        }
+    }
+
+    lift_field<void*>(self, 0x24c) = nullptr;
+    lift_field<uint32_t>(self, 0x250) = 0;
+    lift_field<int32_t>(self, 0x1c4) = -1;
+    lift_field<uint32_t>(self, 0x1c8) = 0;
+    lift_field<uint8_t>(self, 0x1e8) = 0;
+
+    ext_006B9EC0(&lift_field<uint8_t>(self, 0x1ec),
+                 reinterpret_cast<const char*>(&mem_00B5D2C0));
+
+    lift_field<uint32_t>(self, 0x25c) = 0;
+    lift_field<uint32_t>(self, 0x260) = 0;
+    lift_field<uint32_t>(self, 0x264) = 0;
+    lift_field<uint32_t>(self, 0xee4) = 0;
+    lift_field<uint32_t>(self, 0xee8) = 0;
+    lift_field<uint32_t>(self, 0xeec) = 0;
+
+    return 1;
+}
+} // namespace lift_00724F00
