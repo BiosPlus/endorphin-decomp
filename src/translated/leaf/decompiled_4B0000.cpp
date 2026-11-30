@@ -6322,3 +6322,73 @@ void* __thiscall fn_004B6DD0(void* self, void* props) {
     return props;
 }
 } // namespace lift_004B6DD0
+
+// [0x004B0300] sub_004B0300 (355 bytes)
+namespace lift_004B0300 {
+// Known callee 0x004AFF30: Vector::assignFrom_004AFF30 (Copy-assigns a u32 vector from another (src): self-assign is a no-op, empty source clears self, and otherwise reuses/reallocates storage and copies the elements. Returns self.)
+extern void* ext_004AFF30(void* self, const void* src);
+
+// @name CopyableState::assignFrom
+// @class CopyableState
+// @summary Copy-assigns this state from src: assigns 11 vectors (each followed by a flag byte), a header block at +0x04 with a vector, three u32s and a byte, and three floats plus a byte. Returns self.
+// @field CopyableState +0x04 Vector field_0x04
+// @field CopyableState +0x14 uint32_t field_0x14
+// @field CopyableState +0x18 uint32_t field_0x18
+// @field CopyableState +0x1c uint32_t field_0x1c
+// @field CopyableState +0x20 uint8_t field_0x20
+// @field CopyableState +0x24 Vector field_0x24
+// @field CopyableState +0x34 uint8_t field_0x34
+// @field CopyableState +0x38 Vector field_0x38
+// @field CopyableState +0x48 uint8_t field_0x48
+// @field CopyableState +0x4c Vector field_0x4c
+// @field CopyableState +0x5c uint8_t field_0x5c
+// @field CopyableState +0x60 Vector field_0x60
+// @field CopyableState +0x70 uint8_t field_0x70
+// @field CopyableState +0x74 Vector field_0x74
+// @field CopyableState +0x84 uint8_t field_0x84
+// @field CopyableState +0x88 Vector field_0x88
+// @field CopyableState +0x98 uint8_t field_0x98
+// @field CopyableState +0x9c Vector field_0x9c
+// @field CopyableState +0xac uint8_t field_0xac
+// @field CopyableState +0xb0 Vector field_0xb0
+// @field CopyableState +0xc0 uint8_t field_0xc0
+// @field CopyableState +0xc4 Vector field_0xc4
+// @field CopyableState +0xd4 uint8_t field_0xd4
+// @field CopyableState +0xd8 Vector field_0xd8
+// @field CopyableState +0xe8 uint8_t field_0xe8
+// @field CopyableState +0xec float field_0xec
+// @field CopyableState +0xf0 float field_0xf0
+// @field CopyableState +0xf4 float field_0xf4
+// @field CopyableState +0xf8 uint8_t field_0xf8
+void* fn_004B0300(void* self, const void* src) {
+    uint8_t* d = static_cast<uint8_t*>(self);
+    const uint8_t* s = static_cast<const uint8_t*>(src);
+
+    // Header block at +0x04: vector assign, then u32 x3 at +0x14/+0x18/+0x1c and byte at +0x20.
+    // (The original passes src+4 to the vector assign and reads from it; a null src is
+    //  passed through as null, which the original also dereferences.)
+    const uint8_t* srcSub = s ? s + 0x04 : nullptr;
+    ext_004AFF30(d + 0x04, srcSub);
+    lift_field<uint32_t>(d, 0x14) = lift_field<uint32_t>(srcSub, 0x10);
+    lift_field<uint32_t>(d, 0x18) = lift_field<uint32_t>(srcSub, 0x14);
+    lift_field<uint32_t>(d, 0x1c) = lift_field<uint32_t>(srcSub, 0x18);
+    lift_field<uint8_t>(d, 0x20) = lift_field<uint8_t>(srcSub, 0x1c);
+
+    // Eleven vector blocks: vector assign at base, then flag byte at base+0x10.
+    static constexpr ptrdiff_t kBlocks[] = {
+        0x24, 0x38, 0x4c, 0x60, 0x74, 0x88, 0x9c, 0xb0, 0xc4, 0xd8,
+    };
+    for (ptrdiff_t base : kBlocks) {
+        ext_004AFF30(d + base, s + base);
+        lift_field<uint8_t>(d, base + 0x10) = lift_field<uint8_t>(s, base + 0x10);
+    }
+
+    // Trailing scalars.
+    lift_field<float>(d, 0xec) = lift_field<float>(s, 0xec);
+    lift_field<float>(d, 0xf0) = lift_field<float>(s, 0xf0);
+    lift_field<float>(d, 0xf4) = lift_field<float>(s, 0xf4);
+    lift_field<uint8_t>(d, 0xf8) = lift_field<uint8_t>(s, 0xf8);
+
+    return self;
+}
+} // namespace lift_004B0300
