@@ -7050,3 +7050,92 @@ void fn_006B0770(void* self, void* arg1, void* arg2) {
     (void)prev;
 }
 } // namespace lift_006B0770
+
+// [0x006B0520]
+namespace lift_006B0520 {
+extern void __thiscall ext_006B3320(void* self, void* arg1, void* arg2);
+extern void* __cdecl ext_006B0490(void* out, void* arg2, void* arg3);
+extern void* __cdecl ext_00430E20(void* out, void* str1, const void* psz2);
+
+extern uint32_t mem_009242FC;  // MFC80!ord_310 (CStringT::CStringT)
+extern uint32_t mem_009242F8;  // MFC80!ord_784 (CStringT::operator=(const char*))
+extern uint32_t mem_009244D4;  // MFC80!ord_781 (CStringT::operator=(const CStringT&))
+extern uint32_t mem_009242F4;  // MFC80!ord_578 (CStringT::~CStringT)
+
+extern void* mem_009911EC;
+extern void* mem_0092A5D4;
+extern char mem_0092F144[];
+extern char mem_0092F140[];
+
+// @name sub_006B0520_ctor
+// @summary Constructs the object via ext_006B3320, initializes member fields and CStringT members at +0x8c, +0xa0, +0xa4, and formats the +0xa0/+0xa4 strings.
+// @field Self +0x00 void* vptr
+// @field Self +0x88 uint8_t field_0x88
+// @field Self +0x8c void* field_0x8c
+// @field Self +0x90 void* field_0x90
+// @field Self +0x94 uint32_t field_0x94
+// @field Self +0x98 const char* field_0x98
+// @field Self +0x9c const char* field_0x9c
+// @field Self +0xa0 void* field_0xa0
+// @field Self +0xa4 void* field_0xa4
+// @field Self +0xa8 uint32_t field_0xa8
+// @field Self +0xac uint32_t field_0xac
+void* __thiscall fn_006B0520(
+    void* self,
+    void* arg1,
+    void* arg2,
+    uint8_t arg3,
+    const char* arg4,
+    const char* arg5,
+    uint32_t arg6,
+    uint32_t arg7)
+{
+    using cstr_ctor_t = void (__thiscall*)(void*);
+    using cstr_assign_cstr_t = void (__thiscall*)(void*, const char*);
+    using cstr_assign_t = void (__thiscall*)(void*, void*);
+    using cstr_dtor_t = void (__thiscall*)(void*);
+
+    auto cstr_ctor = reinterpret_cast<cstr_ctor_t>(static_cast<uintptr_t>(mem_009242FC));
+    auto cstr_assign_cstr = reinterpret_cast<cstr_assign_cstr_t>(static_cast<uintptr_t>(mem_009242F8));
+    auto cstr_assign = reinterpret_cast<cstr_assign_t>(static_cast<uintptr_t>(mem_009244D4));
+    auto cstr_dtor = reinterpret_cast<cstr_dtor_t>(static_cast<uintptr_t>(mem_009242F4));
+
+    ext_006B3320(self, arg1, arg2);
+
+    lift_field<void*>(self, 0x00) = &mem_009911EC;
+    lift_field<uint8_t>(self, 0x88) = arg3;
+
+    void* str_8c = &lift_field<uint8_t>(self, 0x8C);
+    cstr_ctor(str_8c);
+
+    lift_field<uint32_t>(self, 0x94) = 0;
+    lift_field<void*>(self, 0x90) = &mem_0092A5D4;
+    lift_field<const char*>(self, 0x9C) = arg5;
+    lift_field<const char*>(self, 0x98) = arg4;
+
+    void* str_a0 = &lift_field<uint8_t>(self, 0xA0);
+    cstr_ctor(str_a0);
+
+    void* str_a4 = &lift_field<uint8_t>(self, 0xA4);
+    cstr_ctor(str_a4);
+
+    lift_field<uint32_t>(self, 0xA8) = arg6;
+    lift_field<uint32_t>(self, 0xAC) = arg7;
+
+    auto format_member_str = [&](void* member_str, const char* src) {
+        cstr_assign_cstr(member_str, src);
+        void* tmp1 = nullptr;
+        void* tmp2 = nullptr;
+        void* r1 = ext_006B0490(&tmp1, mem_0092F144, member_str);
+        void* r2 = ext_00430E20(&tmp2, r1, mem_0092F140);
+        cstr_assign(member_str, r2);
+        cstr_dtor(&tmp2);
+        cstr_dtor(&tmp1);
+    };
+
+    format_member_str(str_a0, lift_field<const char*>(self, 0x98));
+    format_member_str(str_a4, lift_field<const char*>(self, 0x9C));
+
+    return self;
+}
+} // namespace lift_006B0520
