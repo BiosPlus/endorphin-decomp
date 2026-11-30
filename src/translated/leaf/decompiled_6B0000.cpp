@@ -6624,3 +6624,69 @@ int32_t fn_006B13F0(double h, double s, double l) {
     return ((hi & 0xFF) << 16) | ((mid & 0xFF) << 8) | (lo & 0xFF);
 }
 } // namespace lift_006B13F0
+
+// [0x006B84A0]
+namespace lift_006B84A0 {
+extern uint32_t mem_00924FDC; // std::basic_string<char>::operator=(const std::basic_string<char>&)
+extern uint32_t mem_00924FD4; // std::basic_string<char>::operator=(const char*)
+extern uint32_t mem_00924FF4; // std::basic_string<char>::~basic_string()
+
+// @name Unknown::setTargetAndCacheProps
+// @class Unknown
+// @summary Stores a target object, caches its string and int properties via vtable calls (or resets them to defaults when target is null), and stores the second argument at +0x54.
+// @field Unknown +0x54 uint32_t value_0x54
+// @field Unknown +0x58 void* target_0x58
+// @field Unknown +0xBC std::string str_0xbc
+// @field Unknown +0xF4 std::string str_0xf4
+// @field Unknown +0x110 int32_t int_0x110
+// @field Unknown +0x114 int32_t int_0x114
+
+void __thiscall fn_006B84A0(void* this_ptr, void* target, uint32_t value) {
+    uint8_t* self = static_cast<uint8_t*>(this_ptr);
+
+    using AssignCStrFn = void* (__thiscall*)(void*, const char*);
+    using AssignStrFn = void* (__thiscall*)(void*, const void*);
+    using StrRetFn = void* (__thiscall*)(void*, void*);
+    using IntGetFn = int32_t (__thiscall*)(void*);
+    using DtorFn = void (__thiscall*)(void*);
+
+    auto assign_cstr = reinterpret_cast<AssignCStrFn>(static_cast<uintptr_t>(mem_00924FD4));
+    auto assign_str = reinterpret_cast<AssignStrFn>(static_cast<uintptr_t>(mem_00924FDC));
+    auto dtor_str = reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+    const char* empty = reinterpret_cast<const char*>(0x00928B5D);
+
+    if (!target) {
+        *reinterpret_cast<void**>(self + 0x58) = nullptr;
+        assign_cstr(self + 0xBC, empty);
+        assign_cstr(self + 0xF4, empty);
+        *reinterpret_cast<uint32_t*>(self + 0x54) = value;
+        *reinterpret_cast<int32_t*>(self + 0x114) = 10;
+        *reinterpret_cast<int32_t*>(self + 0x110) = 10;
+        return;
+    }
+
+    *reinterpret_cast<void**>(self + 0x58) = target;
+
+    // First string property: vtable[0x04] fills a temp string and returns a string ref.
+    uint8_t tmp1[0x1C]{};
+    void** vtbl = *reinterpret_cast<void***>(target);
+    void* r1 = reinterpret_cast<StrRetFn>(vtbl[0x04 / 4])(target, tmp1);
+    assign_str(self + 0xBC, r1);
+    dtor_str(tmp1);
+
+    // Second string property: vtable[0x10] fills a temp string and returns a string ref.
+    uint8_t tmp2[0x1C]{};
+    vtbl = *reinterpret_cast<void***>(target);
+    void* r2 = reinterpret_cast<StrRetFn>(vtbl[0x10 / 4])(target, tmp2);
+    assign_str(self + 0xF4, r2);
+    dtor_str(tmp2);
+
+    // Two int properties via vtable[0x14] and vtable[0x18].
+    vtbl = *reinterpret_cast<void***>(target);
+    *reinterpret_cast<int32_t*>(self + 0x114) = reinterpret_cast<IntGetFn>(vtbl[0x14 / 4])(target);
+    vtbl = *reinterpret_cast<void***>(target);
+    *reinterpret_cast<int32_t*>(self + 0x110) = reinterpret_cast<IntGetFn>(vtbl[0x18 / 4])(target);
+
+    *reinterpret_cast<uint32_t*>(self + 0x54) = value;
+}
+} // namespace lift_006B84A0
