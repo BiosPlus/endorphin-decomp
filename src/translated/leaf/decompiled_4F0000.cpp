@@ -3166,3 +3166,42 @@ void fn_004F1EF0(void* self, int32_t idx) {
     }
 }
 } // namespace lift_004F1EF0
+
+// [0x004F1FF0] sub_004F1FF0 (71 bytes)
+namespace lift_004F1FF0 {
+// Known callee 0x004F0FB0: TreeMap::eraseSubtree (Recursively erases a red-black tree node and its left/right subtrees, freeing associated value buffer and string key.)
+extern void ext_004F0FB0(void* self, void* node);
+// Known callee 0x004F1EF0: Unknown::collectChildStringsIntoMap_004F1EF0 (For the indexed node in this->+0x24 vector, builds each child's chain string and, for non-empty results, pushes the child into the TreeMap at this+0x60 keyed by that string.)
+extern void ext_004F1EF0(void* self, int32_t idx);
+
+// @name Unknown::clearKeyMapAndCollectAll_004F1FF0
+// @class Unknown
+// @summary Erases the TreeMap at this+0x60 (rooted at the node pointed to by this+0x64), resets it to empty, then runs collectChildStringsIntoMap for every index in [0, this+0x30).
+// @field Unknown +0x30 int32_t field_0x30
+// @field Unknown +0x60 void* keyMap
+// @field Unknown +0x64 uint32_t* keyMapSrcPtr
+void fn_004F1FF0(void* self) {
+    auto toPtr = [](uint32_t v) -> void* {
+        return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+    };
+
+    // Map header lives at this+0x60; its root is node->+0x04 of the node referenced by this+0x64.
+    void* mapHdr  = static_cast<char*>(self) + 0x60;
+    void* srcNode = toPtr(lift_field<uint32_t>(self, 0x64));
+    void* root    = toPtr(lift_field<uint32_t>(srcNode, 0x04));
+    ext_004F0FB0(mapHdr, root);
+
+    // Reset the map header to the empty state (head self-linked, size 0).
+    uint32_t head = lift_field<uint32_t>(mapHdr, 0x04);
+    lift_field<uint32_t>(toPtr(head), 0x04) = head;
+    lift_field<uint32_t>(mapHdr, 0x08)      = 0;
+    lift_field<uint32_t>(toPtr(head), 0x00) = head;
+    head = lift_field<uint32_t>(mapHdr, 0x04);
+    lift_field<uint32_t>(toPtr(head), 0x08) = head;
+
+    // for (i = 0; i < this->+0x30; ++i) collectChildStringsIntoMap(this, i);
+    for (int32_t i = 0; i < lift_field<int32_t>(self, 0x30); ++i) {
+        ext_004F1EF0(self, i);
+    }
+}
+} // namespace lift_004F1FF0
