@@ -6267,3 +6267,112 @@ void __thiscall fn_0058AE60(void* self, int index, void* arg1) {
     }
 }
 } // namespace lift_0058AE60
+
+// [0x00581D90]
+namespace lift_00581D90 {
+extern uint32_t mem_00959050;
+extern uint32_t mem_00924EA8;
+extern uint32_t mem_00925134;
+
+extern void __thiscall ext_00696DB0(void* self);
+extern void* __thiscall ext_0057E9E0(void* self, void* out_iter, void* first_container, uint32_t first_ptr, void* last_container, uint32_t last_ptr);
+extern void* __thiscall ext_0057EA40(void* self, void* out_iter, void* first_container, uint32_t first_ptr, void* last_container, uint32_t last_ptr);
+extern void* __thiscall ext_0057EAB0(void* self, void* out_iter, void* first_container, uint32_t first_ptr, void* last_container, uint32_t last_ptr);
+extern void __thiscall ext_00688E20(void* self, void* out_iter, void* first_container, uint32_t first_ptr, void* last_container, uint32_t last_ptr);
+extern void __thiscall ext_00581780(void* self, void* out_iter, void* first_container, uint32_t first_ptr, void* last_container, uint32_t last_ptr);
+
+// @name sub_00581D90_reset
+// @summary Resets object fields, clears strings, initializes subobject at +0x6c, and erases five vector ranges.
+// @field Self +0x00 float field_0x00
+// @field Self +0x04 std::string field_0x04
+// @field Self +0x20 std::string field_0x20
+// @field Self +0x3c float field_0x3c
+// @field Self +0x40 float field_0x40
+// @field Self +0x44 float field_0x44
+// @field Self +0x48 uint32_t field_0x48
+// @field Self +0x4c uint32_t field_0x4c
+// @field Self +0x50 uint32_t field_0x50
+// @field Self +0x54 uint8_t field_0x54
+// @field Self +0x55 uint8_t field_0x55
+// @field Self +0x56 uint8_t field_0x56
+// @field Self +0x58 uint32_t field_0x58
+// @field Self +0x5c uint32_t field_0x5c
+// @field Self +0x60 uint32_t field_0x60
+// @field Self +0x64 uint32_t field_0x64
+// @field Self +0x68 uint8_t field_0x68
+// @field Self +0x69 uint8_t field_0x69
+// @field Self +0x6a uint8_t field_0x6a
+// @field Self +0x6c uint8_t[20] field_0x6c
+// @field Self +0x80 uint8_t field_0x80
+// @field Self +0x81 uint8_t field_0x81
+// @field Self +0x84 void* field_0x84
+// @field Self +0x94 void* field_0x94
+// @field Self +0xa4 void* field_0xa4
+// @field Self +0xb4 void* field_0xb4
+// @field Self +0xc4 std::string field_0xc4
+// @field Self +0xe0 uint32_t field_0xe0
+// @field Self +0xe4 void* field_0xe4
+// @field Self +0xf4 uint8_t field_0xf4
+void __thiscall sub_00581D90(void* self) {
+    using StringClearFn = void(__thiscall*)(void*);
+    using InvalidParamFn = void(__cdecl*)();
+    using EraseRangeFn = void*(__thiscall*)(void*, void*, void*, uint32_t, void*, uint32_t);
+
+    auto string_clear = reinterpret_cast<StringClearFn>(static_cast<uintptr_t>(mem_00924EA8));
+    auto invalid_param = reinterpret_cast<InvalidParamFn>(static_cast<uintptr_t>(mem_00925134));
+
+    auto* base = static_cast<uint8_t*>(self);
+
+    *reinterpret_cast<float*>(base + 0x00) = *reinterpret_cast<const float*>(&mem_00959050);
+    string_clear(base + 0x20);
+
+    *reinterpret_cast<float*>(base + 0x40) = 1.0f;
+    *reinterpret_cast<float*>(base + 0x44) = 1.0f;
+    *reinterpret_cast<float*>(base + 0x3c) = 1.0f;
+    *reinterpret_cast<uint32_t*>(base + 0x48) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x4c) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x50) = 0;
+    string_clear(base + 0x04);
+
+    ext_00696DB0(base + 0x6c);
+
+    *reinterpret_cast<uint32_t*>(base + 0x58) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x5c) = 1;
+    *reinterpret_cast<uint8_t*>(base + 0x68) = 0;
+
+    uint64_t out_iter = 0;
+    auto erase_all = [&](uint32_t offset, auto erase_fn) {
+        uint8_t* vec = base + offset;
+        uint32_t end = *reinterpret_cast<uint32_t*>(vec + 0x08);
+        if (*reinterpret_cast<uint32_t*>(vec + 0x04) > end) {
+            invalid_param();
+        }
+        uint32_t begin = *reinterpret_cast<uint32_t*>(vec + 0x04);
+        if (begin > *reinterpret_cast<uint32_t*>(vec + 0x08)) {
+            invalid_param();
+        }
+        erase_fn(vec, &out_iter, vec, begin, vec, end);
+    };
+
+    erase_all(0x84, reinterpret_cast<EraseRangeFn>(ext_0057E9E0));
+    erase_all(0x94, reinterpret_cast<EraseRangeFn>(ext_0057EA40));
+    erase_all(0xa4, reinterpret_cast<EraseRangeFn>(ext_0057EAB0));
+    erase_all(0xb4, reinterpret_cast<EraseRangeFn>(ext_00688E20));
+
+    *reinterpret_cast<uint32_t*>(base + 0x60) = 0xFFFFFFFFu;
+    *reinterpret_cast<uint32_t*>(base + 0x64) = 0xFFFFFFFFu;
+    string_clear(base + 0xc4);
+
+    *reinterpret_cast<uint8_t*>(base + 0xf4) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0xe0) = 0;
+    *reinterpret_cast<uint8_t*>(base + 0x80) = 0;
+    *reinterpret_cast<uint8_t*>(base + 0x81) = 0;
+    *reinterpret_cast<uint8_t*>(base + 0x69) = 0;
+    *reinterpret_cast<uint8_t*>(base + 0x6a) = 0;
+    *reinterpret_cast<uint8_t*>(base + 0x56) = 0;
+    *reinterpret_cast<uint8_t*>(base + 0x54) = 0;
+    *reinterpret_cast<uint8_t*>(base + 0x55) = 0;
+
+    erase_all(0xe4, reinterpret_cast<EraseRangeFn>(ext_00581780));
+}
+} // namespace lift_00581D90
