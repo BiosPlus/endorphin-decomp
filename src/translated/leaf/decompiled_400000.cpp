@@ -6804,3 +6804,81 @@ void __thiscall fn_0040AAB0(void* self) {
     mem_009242F4(keyCStr);
 }
 } // namespace lift_0040AAB0
+
+// [0x0040CAF0] sub_0040CAF0 (362 bytes)
+namespace lift_0040CAF0 {
+extern void* __thiscall ext_00419C20(void* self, void* arg0, const void* arg1, const void* arg2, uint32_t arg3, void* arg4);
+extern int __thiscall ext_00419CD0(void* self);
+extern void* __thiscall ext_0040A910(void* self, void* out);
+extern int __cdecl ext_006629B0(void* str);
+extern void __thiscall ext_0040AAB0(void* self);
+extern void __thiscall ext_0040C300(void* self);
+extern void __thiscall ext_0040B5B0(void* self);
+extern void __thiscall ext_00419E30(void* self);
+
+extern void* mem_00924FF0; // std::basic_string::c_str()
+extern void* mem_009242F0; // MFC80!ord_304 (CString::CString(const char*))
+extern void* mem_009242F4; // MFC80!ord_578 (~CString)
+extern void* mem_00924300; // MFC80!ord_876 (CString::operator const char*)
+extern void* mem_00924FE4; // std::basic_string(const char*)
+extern void* mem_00924FDC; // std::basic_string::operator=(const std::string&)
+extern void* mem_00924FF4; // ~std::basic_string()
+
+extern int mem_00AC88BC;
+
+// @name Dialog::onBrowseFolder_0040CAF0
+// @class Dialog
+// @summary Opens a folder browser dialog, verifies the selected path exists, updates the path field, and refreshes the dialog.
+// @field Dialog +0x298 std::string field_0x298
+extern void __thiscall fn_0040CAF0(void* self) {
+    using StrCStr = const char*(__thiscall*)(const void*);
+    using CStrFromCStr = void*(__thiscall*)(void*, const char*);
+    using CStrDtor = void(__thiscall*)(void*);
+    using CStrToCStr = const char*(__thiscall*)(const void*);
+    using StrFromCStr = void*(__thiscall*)(void*, const char*);
+    using StrAssign = void*(__thiscall*)(void*, const void*);
+    using StrDtor = void(__thiscall*)(void*);
+    using VMethod = void(__thiscall*)(void*);
+
+    const char* titleCStr = (*reinterpret_cast<StrCStr*>(&mem_00924FF0))(&mem_00AC88BC);
+    alignas(8) unsigned char titleStr[0x8];
+    (*reinterpret_cast<CStrFromCStr*>(&mem_009242F0))(titleStr, titleCStr);
+
+    void* pathField = static_cast<char*>(self) + 0x298;
+    const char* initCStr = (*reinterpret_cast<StrCStr*>(&mem_00924FF0))(pathField);
+    alignas(8) unsigned char initStr[0x8];
+    (*reinterpret_cast<CStrFromCStr*>(&mem_009242F0))(initStr, initCStr);
+
+    alignas(8) unsigned char folderDlg[0x70];
+    ext_00419C20(folderDlg, self, initStr, titleStr, 0x70, nullptr);
+
+    (*reinterpret_cast<CStrDtor*>(&mem_009242F4))(initStr);
+    (*reinterpret_cast<CStrDtor*>(&mem_009242F4))(titleStr);
+
+    if (ext_00419CD0(folderDlg) == 1) {
+        alignas(8) unsigned char pathCStr[0x8];
+        void* pathRet = ext_0040A910(folderDlg, pathCStr);
+        const char* pathRaw = (*reinterpret_cast<CStrToCStr*>(&mem_00924300))(pathRet);
+
+        alignas(8) unsigned char pathStdStr[0x1C];
+        (*reinterpret_cast<StrFromCStr*>(&mem_00924FE4))(pathStdStr, pathRaw);
+        (*reinterpret_cast<CStrDtor*>(&mem_009242F4))(pathCStr);
+
+        if (ext_006629B0(pathStdStr) != 0) {
+            (*reinterpret_cast<StrAssign*>(&mem_00924FDC))(pathField, pathStdStr);
+            ext_0040AAB0(self);
+            ext_0040C300(self);
+
+            void** vtable = *reinterpret_cast<void***>(self);
+            reinterpret_cast<VMethod>(vtable[0x164 / 4])(self);
+            ext_0040B5B0(self);
+            vtable = *reinterpret_cast<void***>(self);
+            reinterpret_cast<VMethod>(vtable[0x168 / 4])(self);
+        }
+
+        (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(pathStdStr);
+    }
+
+    ext_00419E30(folderDlg);
+}
+} // namespace lift_0040CAF0

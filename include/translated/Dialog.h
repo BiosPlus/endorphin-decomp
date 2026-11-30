@@ -18,5 +18,6 @@ struct Dialog_Fields {
     // +0xFC  HWND                     field_0xFC  (evidence: 0x004237D0)
     // +0x154 void*                    checkbox_hwnd  (evidence: 0x00416E00)
     // +0x1DC CWnd                     edit_3  (evidence: 0x00416E00)
+    // +0x298 std::string              field_0x298  (evidence: 0x0040CAF0)
 };
 } // namespace lifted_layout
