@@ -5871,3 +5871,52 @@ void __thiscall fn_004C0C80(
     ext_006A6DD2();
 }
 } // namespace lift_004C0C80
+
+// [0x004C1B50]
+namespace lift_004C1B50 {
+// @name compareStringVectorsOrThrow
+// @summary Validates begin/end iterators of two string vectors and forwards their ranges to ext_004C0C80.
+// @field StringVector +0x04 uint32_t begin
+// @field StringVector +0x08 uint32_t end
+
+
+extern void __thiscall ext_004C0C80(
+    void* self,
+    uint32_t begin1_cont, uint32_t begin1_ptr,
+    uint32_t end1_cont, uint32_t end1_ptr,
+    uint32_t begin2_cont, uint32_t begin2_ptr,
+    uint32_t end2_cont, uint32_t end2_ptr,
+    const char* name, uint32_t unused_arg9);
+
+extern void (*mem_00925134)();
+
+void __thiscall fn_004C1B50(void* self, void* vec1, void* vec2, const char* name) {
+    uint32_t end2 = lift_field<uint32_t>(vec2, 0x08);
+    if (lift_field<uint32_t>(vec2, 0x04) > end2) {
+        mem_00925134();
+    }
+
+    uint32_t begin2 = lift_field<uint32_t>(vec2, 0x04);
+    if (begin2 > lift_field<uint32_t>(vec2, 0x08)) {
+        mem_00925134();
+    }
+
+    uint32_t end1 = lift_field<uint32_t>(vec1, 0x08);
+    if (lift_field<uint32_t>(vec1, 0x04) > end1) {
+        mem_00925134();
+    }
+
+    uint32_t begin1 = lift_field<uint32_t>(vec1, 0x04);
+    if (begin1 > lift_field<uint32_t>(vec1, 0x08)) {
+        mem_00925134();
+    }
+
+    ext_004C0C80(
+        self,
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec1)), begin1,
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec1)), end1,
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec2)), begin2,
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec2)), end2,
+        name, 0);
+}
+} // namespace lift_004C1B50
