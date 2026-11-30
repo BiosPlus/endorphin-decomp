@@ -7941,3 +7941,65 @@ void fn_00608830(void* self, const char* name) {
     (*reinterpret_cast<DtorFn*>(&mem_00924FF4))(frame.str);
 }
 } // namespace lift_00608830
+
+// [0x006094E0] sub_006094E0 (161 bytes)
+namespace lift_006094E0 {
+// Known callee 0x006798D0: sub_006798D0 (One-time guarded init of the global container at 0x00B59E94; returns the container address.)
+// Asm passes two stack args (pointer to saved this-slot, immediate 0x0096CC8C) and returns the container in eax.
+extern void* __cdecl ext_006798D0(void** slot, uint32_t tag);
+// Known callee 0x00609450: sub_00609450 (Auto-lifted identical-shape clone of 0x00476430 (Unknown::lookupStringKeyedValue).)
+extern void __thiscall ext_00609450(void* self);
+// Known callee 0x00608620: Unknown::InsertCStringIntoSortedVector_00608620
+extern void __thiscall ext_00608620(void* self, const char* a1);
+// Known callee 0x006086D0: Unknown::InsertNameIntoSortedVectorOrThrow_006086D0
+extern void __thiscall ext_006086D0(void* self, const char* name);
+// Known callee 0x00608780: Unknown::InsertNameIntoSortedVectorStaticThrow_00608780
+extern void __thiscall ext_00608780(void* self, const char* name);
+// Known callee 0x00608830: Unknown::InsertNameIntoSortedVectorThrowing_00608830
+extern void __thiscall ext_00608830(void* self, const char* name);
+// Known callee 0x006088E0: Unknown::InsertStaticGuardedNameIntoSortedVectorThrowing_006088E0
+extern void __thiscall ext_006088E0(void* self, const char* name);
+// Known callee 0x00608F10: sub_00608F10 (Auto-lifted clone of 0x0048C1A0 (InvokeWithStaticInitAndStringArg).)
+extern void __thiscall ext_00608F10(void* self, uint32_t arg0);
+// Known callee 0x00608F90: sub_00608F90 (Auto-lifted clone of 0x0048C1A0.)
+extern void __thiscall ext_00608F90(void* self, uint32_t arg0);
+// Known callee 0x00609010: sub_00609010 (Auto-lifted clone of 0x0048C1A0.)
+extern void __thiscall ext_00609010(void* self, uint32_t arg0);
+// Known callee 0x00609090: sub_00609090 (Auto-lifted clone of 0x0048C1A0.)
+extern void __thiscall ext_00609090(void* self, uint32_t arg0);
+// Known callee 0x0063CDF0: sub_0063CDF0 (Auto-lifted clone of 0x00527280 (tickFromSavedSelf_00527280).)
+extern void __thiscall ext_0063CDF0(void* self);
+
+// Data words loaded by value from .data (RDATA constants).
+extern uint32_t mem_00A9EF24;
+extern uint32_t mem_00A9EF5C;
+extern uint32_t mem_00A9EF60;
+
+// @name Unknown::InitStaticSortedNameTables_006094E0
+// @class Unknown
+// @summary Initializes the global container, then inserts a fixed set of named entries into sorted vectors via helper calls and tail-calls 0x0063CDF0.
+void fn_006094E0(void* self) {
+    void* slot = self;                                   // push ecx (saved this)
+    void* container = ext_006798D0(&slot, 0x0096CC8Cu);  // guarded init; returns container
+    ext_00609450(container);
+
+    const char* v1 = reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9EF24));
+    ext_00608620(container, v1);
+
+    const char* v2 = reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9EF5C));
+    ext_006086D0(container, v2);
+
+    const char* v3 = reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9EF60));
+    ext_00608780(container, v3);
+
+    ext_00608830(container, reinterpret_cast<const char*>(uintptr_t{0x00971A60}));
+    ext_006088E0(container, reinterpret_cast<const char*>(uintptr_t{0x00971A4C}));
+
+    ext_00608F10(container, 0x00971A38u);
+    ext_00608F90(container, 0x00971A24u);
+    ext_00609010(container, 0x00971A14u);
+    ext_00609090(container, 0x00971A04u);
+
+    ext_0063CDF0(self);                                  // tail call
+}
+} // namespace lift_006094E0
