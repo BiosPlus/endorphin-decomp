@@ -88,3 +88,49 @@ void fn_00507D10(void* self, uint32_t name) {
     ext_00507B50(r, static_cast<uint8_t*>(self) + 0x20, mem_00A9EDB4);
 }
 } // namespace lift_00507D10
+
+// [0x00504B00]
+namespace lift_00504B00 {
+extern int mem_00925134;
+extern void __thiscall ext_00514E00(void* self, uint32_t mode);
+
+// @name Interpreter::initRandomSamples
+// @class Interpreter
+// @summary Iterates over 104-byte elements in [this+0x24, this+0x28) and initializes random samples on each with mode.
+// @field Interpreter +0x24 uint32_t field_0x24
+// @field Interpreter +0x28 uint32_t field_0x28
+void __thiscall fn_00504B00(void* self, uint32_t mode) {
+    auto invalid_parameter = []() {
+        reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+    };
+
+    uint32_t index = 0;
+    uint32_t offset = 0;
+
+    for (;;) {
+        uint32_t begin = lift_field<uint32_t>(self, 0x24);
+        if (begin == 0) {
+            break;
+        }
+        uint32_t count = static_cast<uint32_t>(
+            static_cast<int32_t>(lift_field<uint32_t>(self, 0x28) - begin) / 0x68);
+        if (index >= count) {
+            break;
+        }
+
+        begin = lift_field<uint32_t>(self, 0x24);
+        count = static_cast<uint32_t>(
+            static_cast<int32_t>(lift_field<uint32_t>(self, 0x28) - begin) / 0x68);
+        if (begin == 0 || index >= count) {
+            invalid_parameter();
+        }
+
+        void* elem = reinterpret_cast<void*>(
+            static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x24) + offset));
+        ext_00514E00(elem, mode);
+
+        index += 1;
+        offset += 0x68;
+    }
+}
+} // namespace lift_00504B00
