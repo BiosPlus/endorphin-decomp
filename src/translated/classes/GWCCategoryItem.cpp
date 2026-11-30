@@ -364,3 +364,26 @@ void fn_006AFAD0(void* self, void* dc, const int32_t* rect_ptr) {
     ext_006A5FF2(pen);
 }
 } // namespace lift_006AFAD0
+
+// [0x006AF910]
+namespace lift_006AF910 {
+// @name GWCCategoryItem::toggleExpanded
+// @class GWCCategoryItem
+// @summary Toggles the expanded state of this category item recursively and ensures root items remain expanded if collapsed.
+// @field GWCCategoryItem +0x10 uint32_t field_0x10
+
+
+extern uint8_t __thiscall ext_006AEC90(void* self);
+extern void __thiscall ext_006AF7E0(void* self, uint8_t expanded);
+extern void __thiscall ext_006AEC70(void* self, uint8_t expanded);
+
+void __thiscall fn_006AF910(void* self, uint32_t arg1) {
+    (void)arg1;
+    uint8_t isExpanded = ext_006AEC90(self);
+    ext_006AF7E0(self, isExpanded == 0 ? 1 : 0);
+
+    if (lift_field<uint32_t>(self, 0x10) == 0 && ext_006AEC90(self) == 0) {
+        ext_006AEC70(self, 1);
+    }
+}
+} // namespace lift_006AF910
