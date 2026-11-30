@@ -4562,3 +4562,71 @@ bool __thiscall fn_004E88F0(void* self, void* other) {
     return ext_00481B50(first1, last1, other, first2, last1, last1);
 }
 } // namespace lift_004E88F0
+
+// [0x004E9540]
+namespace lift_004E9540 {
+// @name collectFilteredObjects_004E9540
+// @summary Iterates a pointer vector, filters elements via __RTDynamicCast and sub_00584C20, appends matches to outVec, and maps flag bits 2 and 3 to 0..3.
+// @field PtrVec +0x04 void** begin
+// @field PtrVec +0x08 void** end
+// @field ItemWrapper +0x08 void* object
+
+
+extern void* mem_00925134; // MSVCR80!_invalid_parameter_noinfo
+
+extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, uint32_t srcType, uint32_t targetType, int32_t isReference);
+extern uint8_t __thiscall ext_00584C20(void* self);
+extern void __thiscall ext_0041A920(void* self, uint32_t valuePtr);
+
+uint32_t __cdecl fn_004E9540(void* vec, uint32_t flags, void* outVec) {
+    using InvalidParamFn = void(__cdecl*)();
+    InvalidParamFn invalid_param = reinterpret_cast<InvalidParamFn>(mem_00925134);
+
+    void** it = lift_field<void**>(vec, 0x04);
+    if (it > lift_field<void**>(vec, 0x08)) {
+        invalid_param();
+    }
+
+    while (true) {
+        void** end = lift_field<void**>(vec, 0x08);
+        if (lift_field<void**>(vec, 0x04) > end) {
+            invalid_param();
+        }
+        if (it == end) {
+            break;
+        }
+
+        if (it >= lift_field<void**>(vec, 0x08)) {
+            invalid_param();
+        }
+        void* item = *it;
+        if (lift_field<void*>(item, 0x08) != nullptr) {
+            if (it >= lift_field<void**>(vec, 0x08)) {
+                invalid_param();
+            }
+            void* obj = lift_field<void*>(*it, 0x08);
+            void* targetA = ext_006A6E9E(obj, 0, 0x00A2E35Cu, 0x00A2E2D8u, 0);
+
+            if (it >= lift_field<void**>(vec, 0x08)) {
+                invalid_param();
+            }
+            void* obj2 = lift_field<void*>(*it, 0x08);
+            void* targetB = ext_006A6E9E(obj2, 0, 0x00A2E35Cu, 0x00A2E2BCu, 0);
+
+            if (targetA != nullptr && targetB != nullptr && ext_00584C20(targetB) != 0) {
+                uint32_t castedVal = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(targetA));
+                ext_0041A920(outVec, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&castedVal)));
+            }
+        }
+
+        if (it >= lift_field<void**>(vec, 0x08)) {
+            invalid_param();
+        }
+        ++it;
+    }
+
+    uint32_t hasBit3 = (flags & 0x8u) != 0 ? 1u : 0u;
+    uint32_t hasBit2 = (flags & 0x4u) != 0 ? 2u : 0u;
+    return hasBit3 | hasBit2;
+}
+} // namespace lift_004E9540
