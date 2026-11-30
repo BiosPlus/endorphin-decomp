@@ -70,3 +70,64 @@ void fn_006B3980(void* self, void* dc, void* rect_ptr) {
     reinterpret_cast<SetTextColorFn>(dc_vtable3[0x38 / sizeof(void*)])(dc, old_color);
 }
 } // namespace lift_006B3980
+
+// [0x006B0B60]
+namespace lift_006B0B60 {
+// @name GWCCategoryWithButtonsItem::vfunc_10
+// @class GWCCategoryWithButtonsItem
+// @summary Handles a click/hit-test at the given point and sends a message for the hit button.
+// @field GWCCategoryWithButtonsItem +0x14 void* field_0x14
+// @field GWCCategoryWithButtonsItem +0x88 uint8_t field_0x88
+// @field GWCCategoryWithButtonsItem +0x90 uint8_t field_0x90
+// @field GWCCategoryWithButtonsItem +0x94 uint32_t field_0x94
+// @field GWCCategoryWithButtonsItem +0xa8 uint32_t field_0xa8
+// @field GWCCategoryWithButtonsItem +0xac uint32_t field_0xac
+
+
+extern void __thiscall ext_006B0770(void* self, void* arg1, void* arg2);
+
+extern uint32_t mem_00925628;
+extern uint32_t mem_00925694;
+
+struct Rect32 {
+    int32_t left;
+    int32_t top;
+    int32_t right;
+    int32_t bottom;
+};
+
+struct Point32 {
+    int32_t x;
+    int32_t y;
+};
+
+using PtInRectFn = int32_t (__stdcall*)(const Rect32* lprc, int32_t x, int32_t y);
+using SendMessageAFn = uint32_t (__stdcall*)(uint32_t hWnd, uint32_t Msg, uint32_t wParam, uint32_t lParam);
+
+void __thiscall fn_006B0B60(void* self, const Point32* pt) {
+    uint8_t* field90 = reinterpret_cast<uint8_t*>(self) + 0x90;
+    if (field90 == nullptr || lift_field<uint32_t>(field90, 0x4) == 0) {
+        return;
+    }
+
+    Rect32 rect1{};
+    Rect32 rect2{};
+    ext_006B0770(self, &rect1, &rect2);
+
+    auto ptInRect = reinterpret_cast<PtInRectFn>(static_cast<uintptr_t>(mem_00925628));
+    uint32_t msg = 0;
+
+    if (lift_field<uint8_t>(self, 0x88) != 0 && ptInRect(&rect1, pt->x, pt->y) != 0) {
+        msg = lift_field<uint32_t>(self, 0xa8);
+    } else if (ptInRect(&rect2, pt->x, pt->y) != 0) {
+        msg = lift_field<uint32_t>(self, 0xac);
+    } else {
+        return;
+    }
+
+    void* obj14 = lift_field<void*>(self, 0x14);
+    uint32_t hwnd = lift_field<uint32_t>(obj14, 0x20);
+    auto sendMessageA = reinterpret_cast<SendMessageAFn>(static_cast<uintptr_t>(mem_00925694));
+    sendMessageA(hwnd, msg, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), 0);
+}
+} // namespace lift_006B0B60
