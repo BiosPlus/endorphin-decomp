@@ -6419,3 +6419,63 @@ void __thiscall fn_004C6E30(void* self, void* arg1) {
     lift_field<float>(self, 0x14) = lift_field<float>(arg1, 0x180);
 }
 } // namespace lift_004C6E30
+
+// [0x004C9560]
+namespace lift_004C9560 {
+extern void __thiscall ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+extern void* ext_00660A50(void);
+extern void __thiscall ext_004C6B10(void* self, void* src, void* outVec, uint32_t flag);
+extern void __thiscall ext_0059A140(void* self, void* out, void* vec, uint32_t* pos, const uint32_t* valuePtr);
+extern void ext_006A5C5C(void* ptr);
+extern void (*mem_00925134)(void);
+
+// @name Unknown::rebuildFromResolverRange_004C9560
+// @class Unknown
+// @summary Clears the vector at this+0x04, collects elements via SymbolResolver::submitRangeToChildren_004C6B10 from arg0+0x16C, and appends each element's +0x20C field into this+0x04.
+// @field Unknown +0x04 uint32_t* field_0x04_begin
+// @field Unknown +0x08 uint32_t* field_0x08_end
+// @field Unknown +0x0C uint32_t* field_0x0C_cap
+void __thiscall fn_004C9560(void* self, void* arg0) {
+    struct TempVector {
+        void* reserved;
+        uint32_t* begin;
+        uint32_t* end;
+        uint32_t* cap;
+    };
+
+    auto* base = static_cast<uint8_t*>(self);
+    auto* vec = reinterpret_cast<TempVector*>(base + 0x04);
+    (void)&mem_00925134;  // CRT _invalid_parameter_noinfo guard (failure path only, omitted)
+
+    void* out[2] = {nullptr, nullptr};
+    ext_00596660(vec, out, vec,
+                 reinterpret_cast<int32_t*>(vec->begin), vec,
+                 reinterpret_cast<int32_t*>(vec->end));
+
+    TempVector tmp{};
+    void* resolver = ext_00660A50();
+    ext_004C6B10(resolver, static_cast<uint8_t*>(arg0) + 0x16C, &tmp, 0);
+
+    for (uint32_t* cur = tmp.begin; cur != tmp.end; ++cur) {
+        auto* elem = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(*cur));
+        uint32_t value = *reinterpret_cast<uint32_t*>(elem + 0x20C);
+
+        if (vec->begin != nullptr) {
+            ptrdiff_t size = vec->end - vec->begin;
+            ptrdiff_t cap = vec->cap - vec->begin;
+            if (size < cap) {
+                *vec->end = value;
+                ++vec->end;
+                continue;
+            }
+        }
+
+        void* insertOut[2] = {nullptr, nullptr};
+        ext_0059A140(vec, insertOut, vec, vec->end, &value);
+    }
+
+    if (tmp.begin != nullptr) {
+        ext_006A5C5C(tmp.begin);
+    }
+}
+} // namespace lift_004C9560
