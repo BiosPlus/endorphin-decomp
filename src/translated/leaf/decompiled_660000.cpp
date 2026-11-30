@@ -7703,9 +7703,7 @@ using ReplaceFn    = void* (__thiscall*)(void* self, void* first_cont, void* fir
                                          void* last_cont, void* last_ptr, const void* right);
 
 // @name StringBuilder-based string replace (sub_00663F90)
-// @class <Unknown> (member; this is returned in eax)
 // @summary Builds a temporary std::string from a char range via ext_00663910, replaces the target string (this) with it, destroys the temporary, and returns this. Callee-cleans 9 stack dwords (ret 0x24).
-// @field <Unknown> +0x00 void* field_0x00
 void* __thiscall fn_00663F90(void* self, void* a1, void* a2, void* a3, void* a4,
                              void* a5, void* a6, void* a7, void* a8, void* a9) {
     (void)a8;
