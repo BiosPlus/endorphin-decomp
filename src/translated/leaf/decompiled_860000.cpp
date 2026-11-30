@@ -3544,3 +3544,69 @@ uint32_t sub_00868180() {
     return 1;
 }
 } // namespace lift_00868180
+
+// [0x00867FC0] sub_00867FC0 (240 bytes)
+namespace lift_00867FC0 {
+namespace lift_00867FC0 {
+
+// Known callee 0x0085D510: memsetBytes (Fills a memory buffer with a byte value for a given count.)
+extern void __cdecl sub_0085D510(uint8_t* dst, uint8_t val, uint32_t count);
+// Known callee 0x00868180: initDynamicModule (Initializes a dynamic library and invokes its startup function with version 0x101, returning 1 on success or if already initialized.)
+extern uint32_t __cdecl sub_00868180();
+
+using SocketFn = uint32_t(__stdcall*)(int32_t af, int32_t type, int32_t protocol);
+using BindFn = int32_t(__stdcall*)(uint32_t s, const void* name, int32_t namelen);
+using GetsocknameFn = int32_t(__stdcall*)(uint32_t s, void* name, int32_t* namelen);
+using ClosesocketFn = int32_t(__stdcall*)(uint32_t s);
+using SetsockoptFn = int32_t(__stdcall*)(uint32_t s, int32_t level, int32_t optname, const void* optval, int32_t optlen);
+using IoctlsocketFn = int32_t(__stdcall*)(uint32_t s, uint32_t cmd, uint32_t* argp);
+
+extern SocketFn mem_00BC70E4;
+extern BindFn mem_00BC6724;
+extern GetsocknameFn mem_00BC70EC;
+extern ClosesocketFn mem_00BC7100;
+extern SetsockoptFn mem_00BC70C0;
+extern IoctlsocketFn mem_00BC672C;
+
+extern uint8_t mem_00BC63D0[16];
+extern uint16_t mem_00BC63DC;
+extern uint8_t mem_00BC63F0[16];
+extern uint32_t mem_00AB960C;
+extern uint32_t mem_00AB9608;
+
+// @name initIpxDatagramSocket
+// @summary Initializes Winsock, creates and binds a non-blocking IPX datagram socket, queries its bound address, sets the IPX packet type option, and outputs the socket handle.
+int32_t __cdecl fn_00867FC0(uint32_t* outSocket) {
+    int32_t addrLen = 0x10;
+
+    if (sub_00868180() == 0) {
+        return 1;
+    }
+
+    uint32_t sock = mem_00BC70E4(6, 2, 0x3e8);
+    if (sock == 0xFFFFFFFFu) {
+        return 1;
+    }
+
+    sub_0085D510(mem_00BC63D0, 0, 0x0e);
+    *reinterpret_cast<uint16_t*>(mem_00BC63D0) = 6;
+    mem_00BC63DC = 0;
+
+    if (mem_00BC6724(sock, mem_00BC63D0, 0x10) == -1) {
+        mem_00BC7100(sock);
+        return 1;
+    }
+
+    if (mem_00BC70EC(sock, mem_00BC63F0, &addrLen) == -1) {
+        mem_00BC7100(sock);
+        return 1;
+    }
+
+    mem_00BC70C0(sock, 0x3e8, 0x4000, &mem_00AB960C, 4);
+    *outSocket = sock;
+    mem_00BC672C(sock, 0x8004667Eu, &mem_00AB9608);
+    return 0;
+}
+
+} // namespace lift_00867FC0
+} // namespace lift_00867FC0
