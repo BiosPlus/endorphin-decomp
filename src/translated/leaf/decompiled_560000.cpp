@@ -4798,3 +4798,80 @@ void* __thiscall fn_005609D0(void* self) {
     return self;
 }
 } // namespace lift_005609D0
+
+// [0x0056C010]
+namespace lift_0056C010 {
+// @name parseTransformOrder
+// @summary Parses a transform order string (TX/TY/TZ/RX/RY/RZ) and registers axis channels on the target object.
+// @field Target +0x168 uint8_t[12] field_0x168
+
+
+void ext_006651D0(void* str);
+void* ext_00664ED0(void* str);
+uint32_t __thiscall ext_0048EF80(void* self, void* ret_iter, void* first_proxy, uint32_t first_ptr, void* last_proxy, uint32_t last_ptr);
+void __thiscall ext_005EEB90(void* self, uint32_t axis);
+
+extern void* (__thiscall *mem_00924FE0)(void* self, void* other);
+extern void* (__thiscall *mem_00924FE8)(void* self);
+extern void (*mem_00925134)(void);
+extern uint32_t (__thiscall *mem_00924EAC)(void* self);
+extern char* (__thiscall *mem_0092500C)(void* self, uint32_t idx);
+extern void* (__thiscall *mem_00924EC0)(void* self, char ch);
+extern void (__thiscall *mem_00924FF4)(void* self);
+
+void __stdcall fn_0056C010(void* self, void* src_str) {
+    uint8_t str1[28];
+    uint8_t str2[28];
+    uint8_t iter_tmp[8];
+
+    mem_00924FE0(str1, src_str);
+    ext_006651D0(str1);
+    ext_00664ED0(str1);
+    mem_00924FE8(str2);
+
+    uint8_t* vec = static_cast<uint8_t*>(self) + 0x168;
+    uint32_t last = lift_field<uint32_t>(vec, 0x08);
+    uint32_t first = lift_field<uint32_t>(vec, 0x04);
+    if (first > last) {
+        mem_00925134();
+    }
+    first = lift_field<uint32_t>(vec, 0x04);
+    if (first > lift_field<uint32_t>(vec, 0x08)) {
+        mem_00925134();
+    }
+    ext_0048EF80(vec, iter_tmp, vec, first, vec, last);
+
+    uint32_t i = 0;
+    if (mem_00924EAC(str1) > 0) {
+        do {
+            char ch = *mem_0092500C(str1, i);
+            if (ch == 'T') {
+                i += 1;
+                if (*mem_0092500C(str1, i) == 'X') {
+                    ext_005EEB90(self, 3);
+                } else if (*mem_0092500C(str1, i) == 'Y') {
+                    ext_005EEB90(self, 4);
+                } else if (*mem_0092500C(str1, i) == 'Z') {
+                    ext_005EEB90(self, 5);
+                }
+            } else if (*mem_0092500C(str1, i) == 'R') {
+                i += 1;
+                if (*mem_0092500C(str1, i) == 'X') {
+                    ext_005EEB90(self, 0);
+                    mem_00924EC0(str2, 'X');
+                } else if (*mem_0092500C(str1, i) == 'Y') {
+                    ext_005EEB90(self, 1);
+                    mem_00924EC0(str2, 'Y');
+                } else if (*mem_0092500C(str1, i) == 'Z') {
+                    ext_005EEB90(self, 2);
+                    mem_00924EC0(str2, 'Z');
+                }
+            }
+            i += 1;
+        } while (i < mem_00924EAC(str1));
+    }
+
+    mem_00924FF4(str2);
+    mem_00924FF4(str1);
+}
+} // namespace lift_0056C010
