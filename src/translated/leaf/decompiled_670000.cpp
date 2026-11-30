@@ -5346,3 +5346,69 @@ void fn_00673AB0(void* self) {
     ext_00493D90(reinterpret_cast<uint8_t*>(self) + 0x4);
 }
 } // namespace lift_00673AB0
+
+// [0x0067FA00] sub_0067FA00 (169 bytes)
+namespace lift_0067FA00 {
+// Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (Self-assignment guarded copy: if other differs, releases the current field_0x04 via vtable slot 0x78, copies other's field_0x04, then sets field_0x00 to the value written by other's field_0x04 vtable slot 0x70 (0 when that pointer is null). Returns self.)
+extern void* ext_0041CF50(void* self, void* other);
+// Known callee 0x00671F30: sub_00671F30 (Zeroes the first dword of the output buffer and stores the global mem_00B599BC into the second dword.)
+// Return value is the eax left by the callee; the original code forwards it as the `other` argument.
+extern void* ext_00671F30(uint32_t* out);
+extern int mem_00924FE8;
+extern int mem_00B599BC;
+
+// @name Unknown::initFromGlobal_0067FA00
+// @class Unknown
+// @summary Constructs the object: builds an std::string at +0x00, zeroes state words, and initializes the embedded sub-object at +0x54 from the global mem_00B599BC via assignFromOther.
+// @field Unknown +0x00 std::string field_0x00
+// @field Unknown +0x1C uint32_t field_0x1C
+// @field Unknown +0x20 uint8_t field_0x20
+// @field Unknown +0x28 uint32_t field_0x28
+// @field Unknown +0x2C uint32_t field_0x2C
+// @field Unknown +0x30 uint32_t field_0x30
+// @field Unknown +0x38 uint32_t field_0x38
+// @field Unknown +0x3C uint32_t field_0x3C
+// @field Unknown +0x40 uint32_t field_0x40
+// @field Unknown +0x48 uint32_t field_0x48
+// @field Unknown +0x4C uint32_t field_0x4C
+// @field Unknown +0x50 uint32_t field_0x50
+// @field Unknown +0x54 uint32_t field_0x54
+// @field Unknown +0x58 uint32_t field_0x58
+void* fn_0067FA00(void* self) {
+    // std::string default constructor at self+0x00 (MSVC CRT slot mem_00924FE8)
+    using StrCtorFn = void(__thiscall*)(void*);
+    reinterpret_cast<StrCtorFn>(static_cast<uintptr_t>(mem_00924FE8))(self);
+
+    lift_field<uint32_t>(self, 0x1C) = 0;
+    lift_field<uint8_t>(self, 0x20) = 1;
+    lift_field<uint32_t>(self, 0x28) = 0;
+    lift_field<uint32_t>(self, 0x2C) = 0;
+    lift_field<uint32_t>(self, 0x30) = 0;
+    lift_field<uint32_t>(self, 0x38) = 0;
+    lift_field<uint32_t>(self, 0x3C) = 0;
+    lift_field<uint32_t>(self, 0x40) = 0;
+    lift_field<uint32_t>(self, 0x48) = 0;
+    lift_field<uint32_t>(self, 0x4C) = 0;
+    lift_field<uint32_t>(self, 0x50) = 0;
+
+    // Embedded sub-object at self+0x54: field_0x00 = 0, field_0x04 = global.
+    void* sub = static_cast<uint8_t*>(self) + 0x54;
+    lift_field<uint32_t>(sub, 0x00) = 0;
+    lift_field<uint32_t>(sub, 0x04) = static_cast<uint32_t>(mem_00B599BC);
+
+    uint32_t buf[2];
+    void* other = ext_00671F30(buf);           // buf[0] = 0, buf[1] = mem_00B599BC
+    ext_0041CF50(sub, other);                  // assignFromOther on the sub-object
+
+    // Release buf[1] (if non-null) via its vtable slot 0x78, passing &buf[0].
+    void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(buf[1]));
+    if (obj != nullptr) {
+        void** vtbl = *reinterpret_cast<void***>(obj);
+        using ReleaseFn = void(__thiscall*)(void*, void*);
+        auto release = reinterpret_cast<ReleaseFn>(lift_field<void*>(vtbl, 0x78));
+        release(obj, buf);
+    }
+
+    return self;
+}
+} // namespace lift_0067FA00
