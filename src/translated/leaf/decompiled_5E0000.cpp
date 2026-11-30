@@ -3679,3 +3679,175 @@ uint32_t __stdcall sub_005E0770(const void* str) {
     return 0x700;
 }
 } // namespace lift_005E0770
+
+// [0x005E0C10]
+namespace lift_005E0C10 {
+extern bool __thiscall ext_0056B690(void* self, float a, float b, float c, double d);
+extern int __thiscall ext_005E0BB0(const void* self, float tol);
+
+// @name Mat3::isOrthonormal
+// @class Mat3
+// @summary Checks whether a 3x3 matrix is right-handed orthonormal within a tolerance.
+// @field Mat3 +0x00 float[3] row0
+// @field Mat3 +0x0C float[3] row1
+// @field Mat3 +0x18 float[3] row2
+int __thiscall fn_005E0C10(const void* self, float tol) {
+    const float* v0 = reinterpret_cast<const float*>(reinterpret_cast<const char*>(self) + 0x00);
+    const float* v1 = reinterpret_cast<const float*>(reinterpret_cast<const char*>(self) + 0x0C);
+    const float* v2 = reinterpret_cast<const float*>(reinterpret_cast<const char*>(self) + 0x18);
+
+    float cross[3];
+
+    cross[0] = v1[2] * v0[1] - v0[2] * v1[1];
+    cross[1] = v0[2] * v1[0] - v0[0] * v1[2];
+    cross[2] = v0[0] * v1[1] - v1[0] * v0[1];
+    if (!ext_0056B690(cross, v2[0], v2[1], v2[2], static_cast<double>(tol))) {
+        return 0;
+    }
+
+    cross[0] = v1[1] * v2[2] - v1[2] * v2[1];
+    cross[1] = v1[2] * v2[0] - v1[0] * v2[2];
+    cross[2] = v1[0] * v2[1] - v1[1] * v2[0];
+    if (!ext_0056B690(cross, v0[0], v0[1], v0[2], static_cast<double>(tol))) {
+        return 0;
+    }
+
+    cross[0] = v0[2] * v2[1] - v2[2] * v0[1];
+    cross[1] = v2[2] * v0[0] - v2[0] * v0[2];
+    cross[2] = v2[0] * v0[1] - v2[1] * v0[0];
+    if (!ext_0056B690(cross, v1[0], v1[1], v1[2], static_cast<double>(tol))) {
+        return 0;
+    }
+
+    if (!ext_005E0BB0(v0, tol)) {
+        return 0;
+    }
+    if (!ext_005E0BB0(v1, tol)) {
+        return 0;
+    }
+    if (!ext_005E0BB0(v2, tol)) {
+        return 0;
+    }
+
+    return 1;
+}
+} // namespace lift_005E0C10
+
+// [0x005ED750] sub_005ED750 (523 bytes)
+namespace lift_005ED750 {
+struct MsvcString28 {
+    uint8_t data[0x1C];
+};
+
+extern void* __cdecl ext_00664ED0(void* self);
+extern void* __thiscall ext_005DF5C0(void* self, MsvcString28 key);
+extern void* __thiscall ext_005ED5D0(void* self, MsvcString28 key);
+extern uint32_t __cdecl ext_00594000(void);
+extern uint32_t __thiscall ext_0040C010(void* self, uint32_t index);
+extern void __thiscall ext_00587470(void* self, uint32_t nodeAddr);
+extern void __thiscall ext_00587920(void* self, void* child, uint8_t addToList);
+
+extern int mem_00924FEC; // basic_string::empty()
+extern int mem_00924FD4; // basic_string::operator=(const char*)
+extern int mem_00924FDC; // basic_string::operator=(const string&)
+extern int mem_00924FE0; // basic_string::basic_string(const string&)
+extern int mem_00924FC0; // operator==(const string&, const char*)
+extern int mem_00924FC8; // operator!=(const string&, const char*)
+extern int mem_00924FF4; // basic_string::~basic_string()
+
+namespace {
+using EmptyFn    = bool(__thiscall*)(const void* self);
+using AssignCstr = void*(__thiscall*)(void* self, const char* s);
+using AssignFn   = void*(__thiscall*)(void* self, const void* src);
+using CopyCtorFn = void(__thiscall*)(void* self, const void* src);
+using EqCstrFn   = bool(__cdecl*)(const void* lhs, const char* rhs);
+using NeCstrFn   = bool(__cdecl*)(const void* lhs, const char* rhs);
+using DtorFn     = void(__thiscall*)(void* self);
+
+MsvcString28 makeStringParam(CopyCtorFn copy_ctor, const void* src) {
+    MsvcString28 p{};
+    copy_ctor(&p, src);
+    return p;
+}
+} // namespace
+
+// @name Node::resolveLinkedTargets
+// @class Node
+// @summary Resolves linked node references by name from the parent context's map (with fallback to global index 0) and reattaches the target node at +0x22c to this node.
+// @field Node +0x18c void* context
+// @field Node +0x190 void* fallbackNode
+// @field Node +0x198 MsvcString targetNameA
+// @field Node +0x1b4 MsvcString targetNameB
+// @field Node +0x228 void* resolvedA
+// @field Node +0x22c void* resolvedB
+void __thiscall fn_005ED750(void* self) {
+    auto empty       = reinterpret_cast<EmptyFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FEC)));
+    auto assign_cstr = reinterpret_cast<AssignCstr>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FD4)));
+    auto assign      = reinterpret_cast<AssignFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FDC)));
+    auto copy_ctor   = reinterpret_cast<CopyCtorFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FE0)));
+    auto eq_cstr     = reinterpret_cast<EqCstrFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FC0)));
+    auto ne_cstr     = reinterpret_cast<NeCstrFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FC8)));
+    auto dtor        = reinterpret_cast<DtorFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FF4)));
+
+    const char* empty_lit = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0095CFC8u));
+    auto* base = static_cast<uint8_t*>(self);
+
+    void* nameA = base + 0x198;
+    if (empty(nameA)) {
+        void* fallback = lift_field<void*>(self, 0x190);
+        const void* src = fallback != nullptr
+            ? static_cast<const void*>(static_cast<uint8_t*>(fallback) + 0x1B4)
+            : assign_cstr(nameA, empty_lit);
+        assign(nameA, src);
+    }
+
+    void* nameB = base + 0x1B4;
+    if (empty(nameB)) {
+        assign_cstr(nameB, empty_lit);
+    }
+
+    unsigned char str1[0x1C] = {};
+    copy_ctor(str1, nameB);
+    ext_00664ED0(str1);
+
+    unsigned char str2[0x1C] = {};
+    copy_ctor(str2, nameA);
+    ext_00664ED0(str2);
+
+    void* resolvedA = nullptr;
+    if (!eq_cstr(str2, empty_lit)) {
+        auto* ctx = static_cast<uint8_t*>(lift_field<void*>(self, 0x18C));
+        resolvedA = ext_005DF5C0(ctx + 0x598, makeStringParam(copy_ctor, nameA));
+    }
+    lift_field<void*>(self, 0x228) = resolvedA;
+
+    void* resolvedB = nullptr;
+    if (!eq_cstr(str1, empty_lit)) {
+        auto* ctx = static_cast<uint8_t*>(lift_field<void*>(self, 0x18C));
+        resolvedB = ext_005ED5D0(ctx + 0x598, makeStringParam(copy_ctor, nameB));
+    }
+    lift_field<void*>(self, 0x22C) = resolvedB;
+
+    auto* ctx = static_cast<uint8_t*>(lift_field<void*>(self, 0x18C));
+    if (ext_005DF5C0(ctx + 0x598, makeStringParam(copy_ctor, nameA)) == nullptr && ne_cstr(str2, empty_lit)) {
+        uint32_t arr = ext_00594000();
+        uint32_t obj = ext_0040C010(reinterpret_cast<void*>(static_cast<uintptr_t>(arr)), 0u);
+        auto* obj_bytes = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(obj));
+        lift_field<void*>(self, 0x228) = ext_005DF5C0(obj_bytes + 0x598, makeStringParam(copy_ctor, nameA));
+    }
+
+    void* target = lift_field<void*>(self, 0x22C);
+    if (target != nullptr) {
+        void* owner = lift_field<void*>(target, 0x20C);
+        if (owner != nullptr) {
+            ext_00587470(owner, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(target)));
+        }
+        ext_00587920(self, lift_field<void*>(self, 0x22C), 0u);
+        target = lift_field<void*>(self, 0x22C);
+        lift_field<void*>(target, 0x20C) = self;
+    }
+
+    dtor(str2);
+    dtor(str1);
+}
+} // namespace lift_005ED750

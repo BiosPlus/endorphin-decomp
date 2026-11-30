@@ -8,6 +8,9 @@
 // Recovered field layout for Mat3:
 namespace lifted_layout {
 struct Mat3_Fields {
-    // +0x0   float[9]                 m  (evidence: 0x006497C0)
+    // +0x0   float[9]                 m  (evidence: 0x006497C0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   float[3]                 row0  (evidence: 0x005E0C10) // CONFLICT: multiple definitions at +0x0
+    // +0xC   float[3]                 row1  (evidence: 0x005E0C10)
+    // +0x18  float[3]                 row2  (evidence: 0x005E0C10)
 };
 } // namespace lifted_layout
