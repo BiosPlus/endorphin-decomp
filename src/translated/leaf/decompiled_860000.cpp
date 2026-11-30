@@ -2878,3 +2878,73 @@ int fn_00860380(uint8_t* src, uint32_t id, uint8_t* out, int32_t mode) {
     return status;
 }
 } // namespace lift_00860380
+
+// [0x008676F0] sub_008676F0 (348 bytes)
+namespace lift_008676F0 {
+// Known callee 0x00867850: clampInt32InPlace (Clamps a signed 32-bit integer in-place to the inclusive range [min_val, max_val].)
+// Known callee 0x0085D530: copyBytesForward (Forward byte-by-byte copy of `count` bytes from src to dst.)
+extern void ext_00867850(int32_t* val, int32_t min_val, int32_t max_val);
+extern void ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count);
+extern uint32_t mem_00BC63C8;
+extern uint32_t mem_00AB962C;
+extern void* mem_00BC70BC;
+extern void* mem_00BC70F4;
+
+// @name queryTaggedObjectWithCopy
+// @class Object
+// @summary Clamps arg3 to [1,3], runs two IAT query calls, and returns 1 when obj's tag at +0x00 is 0x802A, +0xDA equals w, and +0x22 <= 0x16 (copying 4 bytes to +0xFA for selected +0x24 kinds); returns 0 on IAT failure and retries otherwise.
+// @field Object +0x00 uint16_t field_0x00
+// @field Object +0x22 uint16_t field_0x22
+// @field Object +0x24 uint16_t field_0x24
+// @field Object +0x26 uint16_t field_0x26
+// @field Object +0x2A uint16_t field_0x2A
+// @field Object +0xDA uint16_t field_0xDA
+// @field Object +0xFA uint8_t field_0xFA
+int32_t __cdecl fn_008676F0(void* obj, uint16_t w, int32_t n) {
+    using StdcallCall5 = int32_t(__stdcall*)(uint32_t, void*, uint32_t, uint32_t, void*);
+    using StdcallCall6 = int32_t(__stdcall*)(uint32_t, void*, uint32_t, uint32_t, void*, void*);
+
+    lift_field<uint16_t>(obj, 0x26) = 8;
+    lift_field<uint16_t>(obj, 0x2A) = 0;
+
+    for (;;) {
+        // Stack slots used as out-parameters by the IAT calls below.
+        uint32_t cntOut = 0;     // first call arg5 (asm never writes it before the call)
+        uint32_t outA = 0;       // first call arg2
+        uint8_t out14[16] = {};  // second call arg5; bytes [4..8) are the copy source
+        uint32_t cb = 0x10;      // second call arg6 (in/out buffer size)
+
+        ext_00867850(&n, 1, 3);
+
+        // Dead store in the asm (never read afterwards); kept for fidelity.
+        [[maybe_unused]] const uint32_t size =
+            static_cast<uint32_t>(n) * mem_00AB962C * 1000u;
+
+        const int32_t r2 = (*reinterpret_cast<StdcallCall5*>(&mem_00BC70BC))(
+            mem_00BC63C8 + 1u, &outA, 0, 0, &cntOut);
+        if (r2 < 1) {
+            return 0;
+        }
+
+        const int32_t r = (*reinterpret_cast<StdcallCall6*>(&mem_00BC70F4))(
+            mem_00BC63C8, obj, 0x5FAu, 0, out14, &cb);
+
+        // Upper 16 bits of r must be zero; -1 also has them set, so it returns 0 here too.
+        if ((static_cast<uint32_t>(r) & 0xFFFF0000u) != 0) {
+            return 0;
+        }
+
+        if (lift_field<uint16_t>(obj, 0x00) == 0x802A &&
+            lift_field<uint16_t>(obj, 0xDA) == w &&
+            lift_field<uint16_t>(obj, 0x22) <= 0x16) {
+            const uint16_t kind = lift_field<uint16_t>(obj, 0x24);
+            if (kind == 0x0000 || kind == 0x0041 || kind == 0x0100 ||
+                kind == 0x011F || kind == 0x0028 || kind == 0x0046) {
+                ext_0085D530(static_cast<uint8_t*>(obj) + 0xFA, out14 + 4, 4);
+            }
+            return 1;
+        }
+        // Otherwise retry the whole sequence.
+    }
+}
+} // namespace lift_008676F0
