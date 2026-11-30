@@ -5152,3 +5152,88 @@ char* fn_006FFD60(char* buf, int n, FILE* stream) {
     return buf;
 }
 } // namespace lift_006FFD60
+
+// [0x006F8B60]
+namespace lift_006F8B60 {
+// @name Unknown::initTables_006F8B60
+// @class Unknown
+// @summary Zeroes the header fields, runs the 0xBF-element and 0x2C-element table initializers, zero-fills a 0x38-stride table, and sets 14 flag bytes to 1.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint8_t field_0x08
+// @field Unknown +0x09 uint8_t field_0x09
+// @field Unknown +0x0A uint8_t field_0x0A
+// @field Unknown +0x0C uint8_t table0_0x0C
+// @field Unknown +0x3BBC uint8_t table1_0x3BBC
+// @field Unknown +0x3BC1 uint8_t field_0x3BC1
+// @field Unknown +0x3BC2 uint8_t field_0x3BC2
+// @field Unknown +0x3BCD uint8_t field_0x3BCD
+// @field Unknown +0x3BCE uint8_t field_0x3BCE
+// @field Unknown +0x3BCF uint8_t field_0x3BCF
+// @field Unknown +0x3BD0 uint8_t field_0x3BD0
+// @field Unknown +0x3BD9 uint8_t field_0x3BD9
+// @field Unknown +0x3BDA uint8_t field_0x3BDA
+// @field Unknown +0x3BDB uint8_t field_0x3BDB
+// @field Unknown +0x3BDC uint8_t field_0x3BDC
+// @field Unknown +0x3BE5 uint8_t field_0x3BE5
+// @field Unknown +0x3BE7 uint8_t field_0x3BE7
+// @field Unknown +0x3BF1 uint8_t field_0x3BF1
+// @field Unknown +0x3BF3 uint8_t field_0x3BF3
+// @field Unknown +0x3DCC uint8_t table2_0x3DCC
+
+extern void __stdcall ext_006A6C99(void* ptr, uint32_t elemSize, uint32_t count, uint32_t ctor, uint32_t dtor);
+extern void __thiscall ext_006F8B10(void* self);
+extern void __thiscall ext_006F8AF0(void* self);
+extern void* __thiscall ext_006F8AC0(void* self);
+
+extern void* __thiscall fn_006F8B60(void* self) {
+    uint8_t* const base = static_cast<uint8_t*>(self);
+
+    lift_field<uint32_t>(self, 0x00) = 0;
+    lift_field<uint32_t>(self, 0x04) = 0;
+    lift_field<uint8_t>(self, 0x08) = 0;
+    lift_field<uint8_t>(self, 0x09) = 0;
+    lift_field<uint8_t>(self, 0x0A) = 0;
+
+    ext_006A6C99(base + 0x0C, 0x50, 0xBF, 0x006F8A70u, 0x006F7900u);
+
+    // Table 1: 0x2C entries, stride 0x0C, each reset via fn_006F8AF0.
+    uint8_t* p = base + 0x3BBC;
+    for (uint32_t i = 0; i < 0x2C; ++i, p += 0x0C) {
+        ext_006F8AF0(p);
+    }
+
+    // Table 0: 0xBF entries, stride 0x50, each initialized via fn_006F8AC0.
+    uint8_t* q = base + 0x0C;
+    for (uint32_t i = 0; i < 0xBF; ++i, q += 0x50) {
+        ext_006F8AC0(q);
+    }
+
+    // Table 2: 0x2C entries, stride 0x38 zero-filled (14 dwords), paired with table 1 entries.
+    uint8_t* r = base + 0x3BBC;
+    uint8_t* s = base + 0x3DCC;
+    for (uint32_t i = 0; i < 0x2C; ++i, r += 0x0C, s += 0x38) {
+        ext_006F8B10(r);
+        for (uint32_t k = 0; k < 0x0E; ++k) {
+            lift_field<uint32_t>(s, k * 4) = 0;
+        }
+    }
+
+    lift_field<uint8_t>(self, 0x3BC1) = 1;
+    lift_field<uint8_t>(self, 0x3BC2) = 1;
+    lift_field<uint8_t>(self, 0x3BCD) = 1;
+    lift_field<uint8_t>(self, 0x3BCE) = 1;
+    lift_field<uint8_t>(self, 0x3BCF) = 1;
+    lift_field<uint8_t>(self, 0x3BD0) = 1;
+    lift_field<uint8_t>(self, 0x3BD9) = 1;
+    lift_field<uint8_t>(self, 0x3BDA) = 1;
+    lift_field<uint8_t>(self, 0x3BDB) = 1;
+    lift_field<uint8_t>(self, 0x3BDC) = 1;
+    lift_field<uint8_t>(self, 0x3BE5) = 1;
+    lift_field<uint8_t>(self, 0x3BE7) = 1;
+    lift_field<uint8_t>(self, 0x3BF1) = 1;
+    lift_field<uint8_t>(self, 0x3BF3) = 1;
+
+    return self;
+}
+} // namespace lift_006F8B60
