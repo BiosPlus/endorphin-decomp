@@ -3959,3 +3959,34 @@ void* fn_0054EE80(void* self) {
     return self;
 }
 } // namespace lift_0054EE80
+
+// [0x0054EF50] sub_0054EF50 (97 bytes)
+namespace lift_0054EF50 {
+// SEH frame setup/teardown omitted (not part of the portable body).
+
+extern void* ext_0054EE80(void* self);
+extern uint32_t mem_00957000;   // vtable for this object
+extern uint32_t mem_00956FB8;   // vtable for the sub-object at +0x20
+extern uint32_t mem_00925474;   // IAT slot: OPENGL32!glGetIntegerv
+
+using GlGetIntegervFn = void(__stdcall*)(uint32_t pname, int32_t* data);
+
+// @name Unknown::ctorGlQuery_0054EF50
+// @class Unknown
+// @summary Installs the vtable at +0x00, zeroes +0x04, constructs the sub-object at +0x0c via ext_0054EE80, installs the second vtable at +0x20, queries GL state 0xD36 into +0x08 and subtracts 3 from it; returns this.
+// @field Unknown +0x00 void* vptr
+// @field Unknown +0x04 DWORD field_0x04
+// @field Unknown +0x08 DWORD field_0x08
+// @field Unknown +0x0c void* field_0x0c
+// @field Unknown +0x20 void* vptr_0x20
+extern void* fn_0054EF50(void* self) {
+    lift_field<void*>(self, 0x00) = &mem_00957000;
+    lift_field<DWORD>(self, 0x04) = 0;
+    ext_0054EE80(static_cast<uint8_t*>(self) + 0x0c);
+    lift_field<void*>(self, 0x20) = &mem_00956FB8;
+    (*reinterpret_cast<GlGetIntegervFn*>(&mem_00925474))(
+        0x0D36u, &lift_field<int32_t>(self, 0x08));
+    lift_field<int32_t>(self, 0x08) -= 3;
+    return self;
+}
+} // namespace lift_0054EF50
