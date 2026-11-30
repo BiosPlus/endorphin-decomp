@@ -3291,3 +3291,14 @@ void sub_0085DC90(uint16_t* data, uint16_t state) {
     }
 }
 } // namespace lift_0085DC90
+
+// [0x00859360]
+namespace lift_00859360 {
+// @name mul64
+// @summary Multiplies two 64-bit integers and returns the 64-bit product.
+
+
+uint64_t sub_00859360(uint64_t a, uint64_t b) {
+    return a * b;
+}
+} // namespace lift_00859360
