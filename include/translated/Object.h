@@ -197,11 +197,13 @@ struct Object_Fields {
     // +0x78  void*                    field_0x78  (evidence: 0x004E8050) // CONFLICT: multiple definitions at +0x78
     // +0x7C  int                      field_0x7c  (evidence: 0x004E8050) // CONFLICT: multiple definitions at +0x7C
     // +0x7C  uint32_t                 field_0x7c  (evidence: 0x007C2E50) // CONFLICT: multiple definitions at +0x7C
+    // +0x7C  uint8_t                  field_0x7c  (evidence: 0x004238A0) // CONFLICT: multiple definitions at +0x7C
     // +0x80  uint32_t                 block_0  (evidence: 0x00709CB0) // CONFLICT: multiple definitions at +0x80
     // +0x80  int                      field_0x80  (evidence: 0x004E8050) // CONFLICT: multiple definitions at +0x80
     // +0x80  uint64_t                 field_0x80  (evidence: 0x00785E00) // CONFLICT: multiple definitions at +0x80
     // +0x80  uint32_t                 payload_0x80  (evidence: 0x00709D70) // CONFLICT: multiple definitions at +0x80
-    // +0x84  uint32_t                 block_1  (evidence: 0x00709CB0)
+    // +0x84  uint32_t                 block_1  (evidence: 0x00709CB0) // CONFLICT: multiple definitions at +0x84
+    // +0x84  std::string              field_0x84  (evidence: 0x004238A0) // CONFLICT: multiple definitions at +0x84
     // +0x88  uint32_t                 block_2  (evidence: 0x00709CB0) // CONFLICT: multiple definitions at +0x88
     // +0x88  CStringA                 field_0x88  (evidence: 0x00418130) // CONFLICT: multiple definitions at +0x88
     // +0x88  uint64_t                 field_0x88  (evidence: 0x00785E00) // CONFLICT: multiple definitions at +0x88
@@ -223,6 +225,7 @@ struct Object_Fields {
     // +0x98  uint64_t                 field_0x98  (evidence: 0x00785E00) // CONFLICT: multiple definitions at +0x98
     // +0x9C  uint32_t                 block_7  (evidence: 0x00709CB0) // CONFLICT: multiple definitions at +0x9C
     // +0x9C  int32_t                  field_0x9c  (evidence: 0x004E7390) // CONFLICT: multiple definitions at +0x9C
+    // +0xA0  std::string              field_0xa0  (evidence: 0x004238A0) // CONFLICT: multiple definitions at +0xA0
     // +0xA0  uint32_t                 field_0xa0  (evidence: 0x00547E80) // CONFLICT: multiple definitions at +0xA0
     // +0xA0  uint64_t                 field_0xa0  (evidence: 0x00785E00) // CONFLICT: multiple definitions at +0xA0
     // +0xA0  void*                    field_0xa0  (evidence: 0x004E8050) // CONFLICT: multiple definitions at +0xA0
@@ -242,6 +245,7 @@ struct Object_Fields {
     // +0xB8  int                      field_0xb8  (evidence: 0x004E8050) // CONFLICT: multiple definitions at +0xB8
     // +0xBC  uint8_t                  field_0xBC  (evidence: 0x00557380) // CONFLICT: multiple definitions at +0xBC
     // +0xBC  int                      field_0xbc  (evidence: 0x004E8050) // CONFLICT: multiple definitions at +0xBC
+    // +0xC4  CStringA                 field_0xc4  (evidence: 0x004238A0)
     // +0xC8  void*                    field_0xc8  (evidence: 0x004E8050)
     // +0xCC  int                      field_0xcc  (evidence: 0x004E8050) // CONFLICT: multiple definitions at +0xCC
     // +0xCC  uint8_t*                 field_0xcc  (evidence: 0x00472350) // CONFLICT: multiple definitions at +0xCC
