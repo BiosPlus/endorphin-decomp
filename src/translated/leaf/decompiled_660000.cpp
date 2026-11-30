@@ -9048,3 +9048,37 @@ void __thiscall fn_00666670(void* self, void* arg) {
     vcall_delete(arg);
 }
 } // namespace lift_00666670
+
+// [0x00662810] sub_00662810 (49 bytes)
+namespace lift_00662810 {
+// Known callee 0x00640110: Unknown::findOrCreateChild_00640110 (looks up / allocates a child by name and returns it)
+extern void* __thiscall ext_00640110(void* self, const void* arg);
+// Known callee 0x00427550: ResetChildAndAssignName (clears owned objects, assigns C string name)
+extern void __thiscall ext_00427550(void* self, const char* name);
+// Import slot 0x00924FF0 holds a function pointer to std::string::c_str (MSVCP80).
+extern int mem_00924FF0;
+
+namespace {
+
+using CStrFn = const char* (__thiscall*)(void* self);
+
+} // namespace
+
+// @name Unknown::setChildNameFromStr_00662810
+// @class Unknown
+// @summary If the name object's +0x14 field is non-zero, find/create a child via ext_00640110 and assign the object's C string as its name via ext_00427550.
+// @field Unknown +0x14 uint32_t field_0x14
+void fn_00662810(void* self, const void* arg, void* name_obj) {
+    if (lift_field<uint32_t>(name_obj, 0x14) == 0) {
+        return;
+    }
+
+    void* child = ext_00640110(self, arg);
+
+    auto c_str = *reinterpret_cast<CStrFn*>(&mem_00924FF0);
+    const char* name = c_str(name_obj);
+
+    void* slot = child;
+    ext_00427550(&slot, name);
+}
+} // namespace lift_00662810
