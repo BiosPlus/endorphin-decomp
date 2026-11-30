@@ -92,3 +92,102 @@ void* fn_006AFF20(void* self, void* out, void* obj, int flag, const void* rect) 
     return out;
 }
 } // namespace lift_006AFF20
+
+// [0x006AFDF0]
+namespace lift_006AFDF0 {
+// MFC80 CString helpers (imported via IAT slots; signatures inferred from call sites).
+extern int mem_0092431C; // MFC80!ord_2902  CString::GetLength() const
+extern int mem_00924CA0; // MFC80!ord_865   CString::GetAt(int) const -> char
+extern int mem_00924300; // MFC80!ord_876   CString::GetBuffer(int) -> char*
+extern int mem_009242F4; // MFC80!ord_578   CString::~CString()
+extern int mem_009244EC; // MFC80!ord_3997  CString::Left(int) const -> CString (hidden return ptr)
+extern int mem_00924518; // MFC80!ord_911   CString::operator=(LPCSTR)
+// Read-only string literal used as the replacement text when the line was truncated.
+extern const char mem_0092F680[];
+
+// @name NMCSingleLineLook::vfunc_1
+// @class NMCSingleLineLook
+// @summary Fetches the child's text into a CString, cuts it at the first CR/LF (replacing it with a literal if truncated), then calls a callback taken from obj->+0x70 with the text buffer and an int out-value.
+// @field NMCSingleLineLook +0x04 void* field_0x04
+void fn_006AFDF0(void* self, void* obj, void* a1, void* a2, void* a3, void* a4, void* a5, void* a6) {
+    // Stack args a1..a6 are not read by the asm, except a1 (reused as an out temp) and a3 (copied to a dead local).
+    (void)a1;
+    (void)a2;
+    (void)a3;
+    (void)a4;
+    (void)a5;
+    (void)a6;
+
+    using LenFn = int(__thiscall*)(void*);
+    using AtFn = char(__thiscall*)(void*, int);
+    using BufFn = char*(__thiscall*)(void*, int);
+    using DtorFn = void(__thiscall*)(void*);
+    using AssignFn = void*(__thiscall*)(void*, const char*);
+    using LeftFn = void(__thiscall*)(void*, void*, int); // (this, hidden ret CString*, nCount)
+    using VSlot2Fn = void(__thiscall*)(void*, int*, void*, int, void**);
+    using StrFillFn = void(__thiscall*)(void*, void*);
+    using CbFn = void(__thiscall*)(void*, char*, int*, int);
+
+    auto get_len = [](void* s) -> int { return (*reinterpret_cast<LenFn*>(&mem_0092431C))(s); };
+    auto get_at = [](void* s, int i) -> char { return (*reinterpret_cast<AtFn*>(&mem_00924CA0))(s, i); };
+    auto get_buf = [](void* s, int n) -> char* { return (*reinterpret_cast<BufFn*>(&mem_00924300))(s, n); };
+    auto dtor = [](void* s) { (*reinterpret_cast<DtorFn*>(&mem_009242F4))(s); };
+    auto assign = [](void* s, const char* lit) { (*reinterpret_cast<AssignFn*>(&mem_00924518))(s, lit); };
+    auto left = [](void* s, void* ret, int n) { (*reinterpret_cast<LeftFn*>(&mem_009244EC))(s, ret, n); };
+
+    void* p0 = obj;
+    void* str0 = nullptr; // a0 CString local (asm reuses the first arg slot)
+    void* str3 = nullptr; // L3 CString local
+    int out_val = 0;      // L1 int out-value
+    void* tmp_a1 = nullptr; // a1 slot is overwritten as an out temp
+
+    // self->vslot2(&out_val, p0, 0, &tmp_a1)
+    {
+        void** vt = *reinterpret_cast<void***>(self);
+        reinterpret_cast<VSlot2Fn>(vt[2])(self, &out_val, p0, 0, &tmp_a1);
+    }
+    out_val += 2;
+
+    // child->vslot2(&str0): fill the CString with the child's text.
+    {
+        void* child = lift_field<void*>(self, 0x04);
+        void** cvt = *reinterpret_cast<void***>(child);
+        reinterpret_cast<StrFillFn>(cvt[2])(child, &str0);
+    }
+
+    // Find the first CR/LF (or end of text); k is its index or the length.
+    int k = 0;
+    int n = get_len(str0);
+    if (n > 0) {
+        for (;;) {
+            char c = get_at(str0, k);
+            if (c == '\r' || c == '\n') {
+                break;
+            }
+            ++k;
+            n = get_len(str0);
+            if (k >= n) {
+                break;
+            }
+        }
+    }
+
+    // str3 = str0.Left(k); if it was truncated, replace it with the literal.
+    left(&str3, str0, k);
+    if (get_len(&str3) != get_len(str0)) {
+        assign(&str3, mem_0092F680);
+    }
+
+    // Callback: (*p0)->[+0x70](p0, buf, &out_val, 0x8024), buf = str3.GetBuffer(str3.GetLength()).
+    int len3 = get_len(&str3);
+    char* buf = get_buf(&str3, len3);
+    {
+        void* x = *reinterpret_cast<void**>(p0);
+        void* fn = *reinterpret_cast<void**>(static_cast<char*>(x) + 0x70);
+        reinterpret_cast<CbFn>(fn)(p0, buf, &out_val, 0x8024);
+    }
+
+    dtor(&str3);
+    dtor(&str0);
+}
+} // namespace lift_006AFDF0
