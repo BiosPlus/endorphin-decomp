@@ -7632,3 +7632,97 @@ void* __cdecl fn_00705B60(void* out_str, void* /*unused*/, const char* s1, const
     return out_str;
 }
 } // namespace lift_00705B60
+
+// [0x00706010]
+namespace lift_00706010 {
+// @name Unknown::setStringProperty_00706010
+// @class Unknown
+// @summary Updates string property at +0x50 (with backup at +0x54) if changed, notifying via virtual methods and freeing empty string objects.
+// @field Unknown +0x50 void* field_0x50
+// @field Unknown +0x54 void* field_0x54
+
+
+    int32_t __fastcall ext_006E7460(void* self);
+    void* __fastcall ext_006B9D80(void* ecx, int32_t edx_unused, const char* s);
+    void* __cdecl ext_006A5C62(uint32_t size);
+    void* __fastcall ext_006B9D10(void* ecx);
+    void* __fastcall ext_006B9E60(void* self, int32_t edx_unused, void* arg);
+    void __fastcall ext_006B9D70(void* ecx);
+    void __cdecl ext_006A5C5C(void* ptr);
+
+    extern uint8_t mem_00B5D268[];
+    extern const char mem_00AABD68[];
+    extern uint8_t mem_00B5EB80[];
+
+extern void __fastcall fn_00706010(void* self, int32_t edx_unused, const char* arg0) {
+    void* p50 = lift_field<void*>(self, 0x50);
+    const char* cur = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(p50 ? p50 : mem_00B5D268)));
+    if (std::strcmp(arg0, cur) == 0) {
+        return;
+    }
+
+    const char* p = arg0;
+    while (*p == ' ') {
+        ++p;
+    }
+    const char* init_str = (*p != '\0') ? arg0 : mem_00AABD68;
+
+    uint8_t local_obj[0x4c];
+    ext_006B9D80(local_obj, 0, init_str);
+
+    p50 = lift_field<void*>(self, 0x50);
+    if (!p50) {
+        void* mem = ext_006A5C62(0x4c);
+        p50 = mem ? ext_006B9D10(mem) : nullptr;
+    }
+    lift_field<void*>(self, 0x50) = p50;
+
+    void* p54 = lift_field<void*>(self, 0x54);
+    if (!p54) {
+        void* mem = ext_006A5C62(0x4c);
+        p54 = mem ? ext_006B9D10(mem) : nullptr;
+    }
+    lift_field<void*>(self, 0x54) = p54;
+
+    using FnA4 = void (__thiscall*)(void*, int32_t, void*, int32_t, int32_t);
+    using Fn3C = void (__thiscall*)(void*, int32_t, int32_t, void*, int32_t, int32_t, int32_t);
+    using FnA0 = void (__thiscall*)(void*, int32_t);
+
+    void** vtable = *reinterpret_cast<void***>(self);
+    reinterpret_cast<FnA4>(vtable[0xa4 / 4])(self, 8, mem_00B5EB80, ext_006E7460(local_obj), -1);
+
+    vtable = *reinterpret_cast<void***>(self);
+    reinterpret_cast<Fn3C>(vtable[0x3c / 4])(self, 0, 0x1b, self, ext_006E7460(local_obj), ext_006E7460(lift_field<void*>(self, 0x50)), 0);
+
+    ext_006B9E60(lift_field<void*>(self, 0x54), 0, local_obj);
+    ext_006B9E60(local_obj, 0, lift_field<void*>(self, 0x50));
+    ext_006B9E60(lift_field<void*>(self, 0x50), 0, lift_field<void*>(self, 0x54));
+
+    vtable = *reinterpret_cast<void***>(self);
+    reinterpret_cast<FnA0>(vtable[0xa0 / 4])(self, 0);
+
+    vtable = *reinterpret_cast<void***>(self);
+    reinterpret_cast<FnA4>(vtable[0xa4 / 4])(self, 0xc, mem_00B5EB80, ext_006E7460(lift_field<void*>(self, 0x50)), -1);
+
+    vtable = *reinterpret_cast<void***>(self);
+    reinterpret_cast<Fn3C>(vtable[0x3c / 4])(self, 0, 0x1c, self, ext_006E7460(lift_field<void*>(self, 0x50)), ext_006E7460(local_obj), 0);
+
+    void* f50 = lift_field<void*>(self, 0x50);
+    if (f50 && *reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(f50))) == '\0') {
+        ext_006B9D70(f50);
+        ext_006A5C5C(f50);
+        f50 = nullptr;
+    }
+    lift_field<void*>(self, 0x50) = f50;
+
+    void* f54 = lift_field<void*>(self, 0x54);
+    if (f54 && *reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(f54))) == '\0') {
+        ext_006B9D70(f54);
+        ext_006A5C5C(f54);
+        f54 = nullptr;
+    }
+    lift_field<void*>(self, 0x54) = f54;
+
+    ext_006B9D70(local_obj);
+}
+} // namespace lift_00706010
