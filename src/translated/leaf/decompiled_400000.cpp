@@ -7037,3 +7037,54 @@ void* __thiscall fn_00401100(void* self) {
     return self;
 }
 } // namespace lift_00401100
+
+// [0x0040B010]
+namespace lift_0040B010 {
+// @name checkAssetFileExists
+// @summary Checks whether a constructed asset file path exists for mode 0 or 1.
+// @field Obj +0x298 Msvc8String field_0x298
+
+
+extern void* __stdcall ext_0040AC20(void* out_str);
+extern int ext_006629B0(void* self);
+
+extern void* (__cdecl *mem_00924FD0)(void* out, const void* lhs, const void* rhs);
+extern void (__thiscall *mem_00924FF4)(void* self);
+
+extern uint8_t mem_00AC8884[];
+extern uint8_t mem_00AC88A0[];
+
+uint8_t __thiscall fn_0040B010(void* self, const void* arg0, int arg1) {
+    if (arg1 != 0 && arg1 != 1) {
+        return 0;
+    }
+
+    uint8_t str_base[28];
+    uint8_t tmp1[28];
+    uint8_t tmp2[28];
+    uint8_t tmp3[28];
+    uint8_t path[28];
+
+    void* base_ptr = ext_0040AC20(str_base);
+    const void* field_298 = static_cast<const uint8_t*>(self) + 0x298;
+
+    void* t1 = mem_00924FD0(tmp1, field_298, mem_00AC88A0);
+    void* t2 = mem_00924FD0(tmp2, t1, arg0);
+
+    if (arg1 == 0) {
+        mem_00924FD0(path, t2, base_ptr);
+    } else {
+        void* t3 = mem_00924FD0(tmp3, t2, mem_00AC8884);
+        mem_00924FD0(path, t3, base_ptr);
+        mem_00924FF4(tmp3);
+    }
+
+    mem_00924FF4(tmp2);
+    mem_00924FF4(tmp1);
+    mem_00924FF4(str_base);
+
+    uint8_t res = static_cast<uint8_t>(ext_006629B0(path));
+    mem_00924FF4(path);
+    return res;
+}
+} // namespace lift_0040B010

@@ -223,5 +223,6 @@ struct Obj_Fields {
     // +0x1C8 int32_t                  field_0x1c8  (evidence: 0x00803CF0)
     // +0x214 void*                    field_0x214  (evidence: 0x007AF420)
     // +0x218 int32_t                  field_0x218  (evidence: 0x007AF420)
+    // +0x298 Msvc8String              field_0x298  (evidence: 0x0040B010)
 };
 } // namespace lifted_layout
