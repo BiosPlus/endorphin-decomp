@@ -7772,3 +7772,53 @@ void __thiscall fn_0044C540(void* self, void* /*iter_cont*/, uint32_t* where_ptr
     ext_00469C90(where_ptr, where_ptr + count, &val);
 }
 } // namespace lift_0044C540
+
+// [0x0044FF40]
+namespace lift_0044FF40 {
+extern void __thiscall ext_006A617E(void* self, uint32_t a0, uint32_t a1, uint32_t a2);
+extern void __thiscall ext_00404770(void* self, void* arg1, void* arg2);
+extern int32_t __thiscall ext_00404720(void* self, uint32_t mode);
+extern void ext_004160A0(uint32_t arg0, uint32_t arg1);
+extern void __thiscall ext_00404700(void* self, uint32_t value);
+extern void __thiscall ext_004046E0(void* self, uint32_t value);
+extern void __thiscall ext_006A5F3E(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
+extern void __thiscall ext_0044F780(void* self);
+
+extern uint32_t mem_0093A0BC;
+extern uint32_t mem_0093A0B0;
+extern uint32_t mem_0093A0C0;
+extern uint32_t mem_0093A0CC;
+extern uint32_t mem_0093A0C8;
+extern uint8_t mem_00AD29A8;
+extern uint8_t mem_00AD29AC;
+extern uint32_t (__thiscall* mem_00924300)(void* self);
+
+// @name TabDialog::initTabControl
+// @class TabDialog
+// @summary Initializes the tab control's fonts, style, colors, tab items, and updates tab visibility.
+// @field TabDialog +0xCF4 unknown field_0xCF4
+// @field TabDialog +0xD6C unknown field_0xD6C
+// @field TabDialog +0xD74 unknown field_0xD74
+extern void __thiscall fn_0044FF40(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    void* tab_ctrl = base + 0xCF4;
+    void* font1 = base + 0xD6C;
+    void* font2 = base + 0xD74;
+
+    ext_006A617E(font1, mem_0093A0B0, mem_0093A0BC, 0);
+    ext_006A617E(font2, mem_0093A0B0, mem_0093A0C0, 0);
+    ext_00404770(tab_ctrl, font1, font2);
+    ext_00404720(tab_ctrl, 2);
+    ext_004160A0(1, 0x13);
+    ext_00404700(tab_ctrl, mem_0093A0CC);
+    ext_004046E0(tab_ctrl, mem_0093A0C8);
+
+    uint32_t label0 = mem_00924300(&mem_00AD29A8);
+    ext_006A5F3E(tab_ctrl, 1, 0, label0, 0, 0);
+
+    uint32_t label1 = mem_00924300(&mem_00AD29AC);
+    ext_006A5F3E(tab_ctrl, 1, 1, label1, 0, 0);
+
+    ext_0044F780(self);
+}
+} // namespace lift_0044FF40

@@ -13,7 +13,10 @@ struct TabDialog_Fields {
     // +0x598 uint8_t                  m_tab0FocusCtrl  (evidence: 0x0044F780)
     // +0x748 uint8_t                  m_tab1FocusCtrl  (evidence: 0x0044F780)
     // +0xC80 uint8_t                  m_tab0ConditionalCtrl  (evidence: 0x0044F780)
-    // +0xCF4 uint8_t                  m_ctrl0  (evidence: 0x0044F780)
+    // +0xCF4 unknown                  field_0xCF4  (evidence: 0x0044FF40) // CONFLICT: multiple definitions at +0xCF4
+    // +0xCF4 uint8_t                  m_ctrl0  (evidence: 0x0044F780) // CONFLICT: multiple definitions at +0xCF4
     // +0xD14 void*                    m_tabCtrlHwnd  (evidence: 0x0044F780)
+    // +0xD6C unknown                  field_0xD6C  (evidence: 0x0044FF40)
+    // +0xD74 unknown                  field_0xD74  (evidence: 0x0044FF40)
 };
 } // namespace lifted_layout
