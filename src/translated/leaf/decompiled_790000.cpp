@@ -2913,3 +2913,66 @@ extern void fn_0079D8B0(void* self)
     ext_006B9D70(p + 0x08);
 }
 } // namespace lift_0079D8B0
+
+// [0x0079B5B0] sub_0079B5B0 (208 bytes)
+namespace lift_0079B5B0 {
+extern uint32_t ext_0079AF40(uint32_t size);
+extern uint32_t ext_0079AF50(uint32_t hMem);
+extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3);
+
+// @name Unknown::reserveGlobalBuffer
+// @class Unknown
+// @summary Releases the owned GlobalAlloc block at +0x1d8 if any, then either allocates a new block (size from arg3, or from +0x188/+0x1d0 with a 0x2000 minimum when arg3 == -1) or adopts arg4 as the handle; returns 1 on success, 0 if allocation fails.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x0c uint32_t flags
+// @field Unknown +0x188 uint32_t field_0x188
+// @field Unknown +0x1d0 uint32_t field_0x1d0
+// @field Unknown +0x1d8 uint32_t globalHandle
+// @field Unknown +0x1dc uint32_t blockSize
+// @field Unknown +0x1e0 uint32_t field_0x1e0
+// @field Unknown +0x1e4 uint32_t field_0x1e4
+uint32_t fn_0079B5B0(void* self, uint32_t /*unused*/, uint32_t sizeArg, uint32_t flagArg) {
+    // Release the previously owned block (flag 0x200 = we own the handle).
+    if (lift_field<uint32_t>(self, 0x1d8) != 0) {
+        if ((lift_field<uint32_t>(self, 0x0c) & 0x200u) != 0) {
+            ext_0079AF50(lift_field<uint32_t>(self, 0x1d8));
+            lift_field<uint32_t>(self, 0x0c) &= ~0x200u;
+        }
+        lift_field<uint32_t>(self, 0x1d8) = 0;
+    }
+
+    uint32_t size = sizeArg;
+    uint32_t handle;
+    uint32_t flags;
+
+    if (sizeArg == 0xFFFFFFFFu || flagArg == 0) {
+        if (sizeArg == 0xFFFFFFFFu) {
+            // Pick a size: +0x188 when flag 0x400 is set, otherwise +0x1d0; clamp to >= 0x2000 (signed).
+            const bool useAltSize = (lift_field<uint32_t>(self, 0x0c) & 0x400u) != 0;
+            int32_t n = static_cast<int32_t>(useAltSize ? lift_field<uint32_t>(self, 0x188)
+                                                        : lift_field<uint32_t>(self, 0x1d0));
+            if (n < 0x2000) {
+                n = 0x2000;
+            }
+            size = static_cast<uint32_t>(n);
+        }
+
+        handle = ext_0079AF40(size);
+        if (handle == 0) {
+            ext_0079B140(0x00997504u, 0x00AAFDB8u, lift_field<uint32_t>(self, 0x00));
+            return 0;
+        }
+        flags = lift_field<uint32_t>(self, 0x0c) | 0x200u; // we now own the block
+    } else {
+        handle = flagArg; // adopt the caller-supplied handle
+        flags = lift_field<uint32_t>(self, 0x0c) & ~0x200u;
+    }
+
+    lift_field<uint32_t>(self, 0x1d8) = handle;
+    lift_field<uint32_t>(self, 0x1e0) = handle;
+    lift_field<uint32_t>(self, 0x0c) = flags | 0x10u;
+    lift_field<uint32_t>(self, 0x1dc) = size;
+    lift_field<uint32_t>(self, 0x1e4) = 0;
+    return 1;
+}
+} // namespace lift_0079B5B0
