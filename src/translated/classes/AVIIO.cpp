@@ -279,3 +279,41 @@ extern void __thiscall fn_00402220(void* self, const void* filename) {
     lift_field<float>(self, 0x64) = static_cast<float>(mem_00928E78 / static_cast<double>(duration_ms));
 }
 } // namespace lift_00402220
+
+// [0x0065C6D0] AVIIO::vfunc_9 (146 bytes)
+namespace lift_0065C6D0 {
+extern void ext_00663DB0(const char* filename);
+extern void ext_00663470(const char* filename, const void* data);
+extern void ext_00663110(const char* filename, const void* data);
+
+extern uint32_t mem_00924FE8; // MSVCP80!basic_string::basic_string()
+extern uint32_t mem_00924FF4; // MSVCP80!basic_string::~basic_string()
+
+// @name AVIIO::saveToFile
+// @class AVIIO
+// @summary Ensures parent directories exist, serializes the object to a string via vfunc +0x10, and writes it to a file.
+// @field AVIIO +0x00 void* vtable
+extern void __fastcall fn_0065C6D0(void* self, void* edx, const char* filename, uint32_t flag) {
+    (void)edx;
+
+    ext_00663DB0(filename);
+
+    uint8_t str_buf[28];
+    using StringCtorFn = void(__fastcall*)(void* self, void* edx);
+    (*reinterpret_cast<StringCtorFn*>(&mem_00924FE8))(str_buf, nullptr);
+
+    void* const vtable = lift_field<void*>(self, 0x00);
+    using VFunc4Fn = void(__fastcall*)(void* self, void* edx, void* out_str, uint32_t arg);
+    const VFunc4Fn vfunc4 = *reinterpret_cast<VFunc4Fn*>(static_cast<uint8_t*>(vtable) + 0x10);
+    vfunc4(self, nullptr, str_buf, 1);
+
+    if (static_cast<uint8_t>(flag) != 0) {
+        ext_00663470(filename, str_buf);
+    } else {
+        ext_00663110(filename, str_buf);
+    }
+
+    using StringDtorFn = void(__fastcall*)(void* self, void* edx);
+    (*reinterpret_cast<StringDtorFn*>(&mem_00924FF4))(str_buf, nullptr);
+}
+} // namespace lift_0065C6D0
