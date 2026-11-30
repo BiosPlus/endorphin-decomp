@@ -138,3 +138,126 @@ uint32_t __thiscall fn_00666880(void* self, const char* path, void* arg2) {
     return ext_0067CFF0(self, path, arg2);
 }
 } // namespace lift_00666880
+
+// [0x00669CD0] FileProject::vfunc_1 (368 bytes)
+namespace lift_00669CD0 {
+extern void ext_00668C90(void* self);
+extern uint32_t ext_0063EFE0(void* self, uint32_t name);
+extern void ext_004275E0(void* dst, uint32_t obj);
+extern uint32_t ext_0063F530(void* self, uint32_t key, uint32_t a1, uint32_t a2);
+extern void ext_006695C0(void* self, uint32_t slot, uint32_t item);
+extern void ext_00427A60(void* iter);
+
+extern int mem_00A9F5BC;
+extern int mem_00A9F050;
+extern int mem_00925134;
+extern int mem_00A9F1D4;
+extern int mem_00924FC0;
+extern int mem_00A9EFB4;
+extern int mem_00A9EEB8;
+
+namespace {
+
+struct CheckedIter {
+    uint32_t container;
+    uint32_t proxy;
+    uint32_t ptr;
+};
+
+inline void* addr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+inline uint32_t slot_value(int v) {
+    return static_cast<uint32_t>(v);
+}
+
+inline void invalid_parameter() {
+    using Handler = void (*)();
+    reinterpret_cast<Handler>(addr(slot_value(mem_00925134)))();
+}
+
+inline bool string_equals(void* lhs, uint32_t rhs) {
+    using EqFn = bool (*)(void*, const char*);
+    return reinterpret_cast<EqFn>(addr(slot_value(mem_00924FC0)))(
+        lhs, reinterpret_cast<const char*>(addr(rhs)));
+}
+
+inline bool is_sentinel(uint32_t v) {
+    return v == 0x00B53A34u || v == 0x00B53B30u || v == 0x00B53AB0u ||
+           v == 0x00B53A70u || v == 0x00B53AF0u;
+}
+
+}  // namespace
+
+// @name FileProject::vfunc_1
+// @class FileProject
+// @summary Resets project trees, loads project metadata and entry at slot 3, then dispatches child items matching three global names to slots 0..2.
+// @field FileProject +0x64 std::string field_0x64
+void fn_00669CD0(void* self, void* arg0) {
+    ext_00668C90(self);
+
+    uint32_t found = ext_0063EFE0(arg0, slot_value(mem_00A9F5BC));
+    ext_004275E0(static_cast<uint8_t*>(self) + 0x64, found);
+
+    uint32_t entry = ext_0063F530(arg0, slot_value(mem_00A9F050), 0, 1);
+    if (is_sentinel(entry)) {
+        entry = 0x00B53B30u;
+    }
+    ext_006695C0(self, 3, entry);
+
+    uint8_t* vec = static_cast<uint8_t*>(arg0) + 0x24;
+    uint32_t vec_addr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec));
+    uint32_t begin_ptr = *reinterpret_cast<uint32_t*>(vec + 0x04);
+    uint32_t end_ptr = *reinterpret_cast<uint32_t*>(vec + 0x08);
+    if (begin_ptr > end_ptr) {
+        invalid_parameter();
+    }
+
+    CheckedIter it{vec_addr, vec_addr, begin_ptr};
+    ext_00427A60(&it);
+
+    end_ptr = *reinterpret_cast<uint32_t*>(vec + 0x08);
+    if (*reinterpret_cast<uint32_t*>(vec + 0x04) > end_ptr) {
+        invalid_parameter();
+    }
+
+    CheckedIter end_it{vec_addr, vec_addr, end_ptr};
+    ext_00427A60(&end_it);
+
+    for (;;) {
+        if (it.proxy == 0 || it.proxy != end_it.proxy) {
+            invalid_parameter();
+        }
+        uint32_t cur = it.ptr;
+        if (cur >= end_it.ptr) {
+            break;
+        }
+        if (it.proxy == 0) {
+            invalid_parameter();
+        }
+        uint8_t* proxy_ptr = reinterpret_cast<uint8_t*>(addr(it.proxy));
+        if (cur >= *reinterpret_cast<uint32_t*>(proxy_ptr + 0x08)) {
+            invalid_parameter();
+        }
+
+        uint32_t elem = *reinterpret_cast<uint32_t*>(addr(cur));
+        void* elem_name = static_cast<uint8_t*>(addr(elem)) + 0x04;
+
+        if (string_equals(elem_name, slot_value(mem_00A9F1D4))) {
+            ext_006695C0(self, 0, elem);
+        } else if (string_equals(elem_name, slot_value(mem_00A9EFB4))) {
+            ext_006695C0(self, 1, elem);
+        } else if (string_equals(elem_name, slot_value(mem_00A9EEB8))) {
+            ext_006695C0(self, 2, elem);
+        }
+
+        proxy_ptr = reinterpret_cast<uint8_t*>(addr(it.proxy));
+        if (cur >= *reinterpret_cast<uint32_t*>(proxy_ptr + 0x08)) {
+            invalid_parameter();
+        }
+        it.ptr = cur + 4;
+        ext_00427A60(&it);
+    }
+}
+} // namespace lift_00669CD0
