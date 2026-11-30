@@ -200,3 +200,126 @@ uint8_t __thiscall fn_00547590(void* self, int32_t arg1, const int32_t* arg2, ui
     return 1;
 }
 } // namespace lift_00547590
+
+// [0x005472E0]
+namespace lift_005472E0 {
+extern void __thiscall ext_00552860(void* self, int32_t index);
+extern float* __thiscall ext_0047FFA0(const float* a, float* out, const float* b);
+extern void* __thiscall ext_0043B3E0(void* self, const void* src);
+
+// @name TranslateTool::vfunc_28
+// @class TranslateTool
+// @summary Projects a screen-space point onto the active translation axis/plane/view and updates the translation delta.
+// @field TranslateTool +0x04 float[16] field_0x04
+// @field TranslateTool +0x34 float field_0x34
+// @field TranslateTool +0x38 float field_0x38
+// @field TranslateTool +0x3C float field_0x3C
+// @field TranslateTool +0x40 float field_0x40
+// @field TranslateTool +0x84 void* field_0x84
+// @field TranslateTool +0x98 void* field_0x98
+// @field TranslateTool +0xA8 int32_t field_0xA8
+// @field TranslateTool +0xB4 float[4] field_0xB4
+// @field TranslateTool +0xC4 float field_0xC4
+void __thiscall fn_005472E0(void* self, const int32_t* pt, int32_t index) {
+    ext_00552860(&lift_field<uint8_t>(self, 0x98), index);
+
+    int32_t mode = lift_field<int32_t>(self, 0xA8);
+    if (mode < 0) {
+        return;
+    }
+
+    void* ctx = lift_field<void*>(self, 0x84);
+    int32_t view_idx = lift_field<int32_t>(ctx, 0xF8);
+    uint8_t* view_entry = &lift_field<uint8_t>(ctx, view_idx * 60);
+
+    int32_t screen_pt[2];
+    screen_pt[0] = pt[0] - lift_field<int32_t>(view_entry, 0x0C);
+    screen_pt[1] = lift_field<int32_t>(view_entry, 0x18) - lift_field<int32_t>(ctx, 0x138) + pt[1];
+
+    float vec_0C[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    float vec_1C[4];
+    float vec_2C[4];
+
+    void* obj = lift_field<void*>(view_entry, 0x08);
+    void** vtbl = *reinterpret_cast<void***>(obj);
+
+    if (mode == 6) {
+        vec_1C[0] = lift_field<float>(self, 0x34);
+        vec_1C[1] = lift_field<float>(self, 0x38);
+        vec_1C[2] = lift_field<float>(self, 0x3C);
+        vec_1C[3] = lift_field<float>(self, 0x40);
+
+        using VFunc2C = void(__thiscall*)(void*, const int32_t*, const float*, float*);
+        reinterpret_cast<VFunc2C>(vtbl[0x2C / 4])(obj, screen_pt, vec_1C, vec_0C);
+
+        vec_1C[0] = lift_field<float>(self, 0x34);
+        vec_1C[1] = lift_field<float>(self, 0x38);
+        vec_1C[2] = lift_field<float>(self, 0x3C);
+        vec_1C[3] = lift_field<float>(self, 0x40);
+
+        float* res = ext_0047FFA0(vec_0C, vec_2C, vec_1C);
+        lift_field<float>(self, 0xB4) = res[0];
+        lift_field<float>(self, 0xB8) = res[1];
+        lift_field<float>(self, 0xBC) = res[2];
+        lift_field<float>(self, 0xC0) = res[3];
+    } else if (mode == 5 || mode == 3 || mode == 4) {
+        const float* src = &lift_field<float>(self, mode * 16 - 0x2C);
+        vec_2C[0] = src[0];
+        vec_2C[1] = src[1];
+        vec_2C[2] = src[2];
+        vec_2C[3] = src[3];
+
+        vec_1C[0] = lift_field<float>(self, 0x34);
+        vec_1C[1] = lift_field<float>(self, 0x38);
+        vec_1C[2] = lift_field<float>(self, 0x3C);
+        vec_1C[3] = lift_field<float>(self, 0x40);
+
+        using VFunc34 = uint8_t(__thiscall*)(void*, const int32_t*, const float*, const float*, float*, float);
+        uint8_t ok = reinterpret_cast<VFunc34>(vtbl[0x34 / 4])(
+            obj, screen_pt, vec_1C, vec_2C, vec_0C, lift_field<float>(self, 0xC4));
+        if (!ok) {
+            return;
+        }
+
+        vec_2C[0] = lift_field<float>(self, 0x34);
+        vec_2C[1] = lift_field<float>(self, 0x38);
+        vec_2C[2] = lift_field<float>(self, 0x3C);
+        vec_2C[3] = lift_field<float>(self, 0x40);
+
+        float* res = ext_0047FFA0(vec_0C, vec_1C, vec_2C);
+        lift_field<float>(self, 0xB4) = res[0];
+        lift_field<float>(self, 0xB8) = res[1];
+        lift_field<float>(self, 0xBC) = res[2];
+        lift_field<float>(self, 0xC0) = res[3];
+    } else {
+        const float* src = &lift_field<float>(self, mode * 16 + 0x04);
+        vec_1C[0] = src[0];
+        vec_1C[1] = src[1];
+        vec_1C[2] = src[2];
+        vec_1C[3] = src[3];
+
+        vec_2C[0] = lift_field<float>(self, 0x34);
+        vec_2C[1] = lift_field<float>(self, 0x38);
+        vec_2C[2] = lift_field<float>(self, 0x3C);
+        vec_2C[3] = lift_field<float>(self, 0x40);
+
+        using VFunc38 = uint8_t(__thiscall*)(void*, const int32_t*, const float*, const float*, float*, float);
+        uint8_t ok = reinterpret_cast<VFunc38>(vtbl[0x38 / 4])(
+            obj, screen_pt, vec_2C, vec_1C, vec_0C, lift_field<float>(self, 0xC4));
+        if (ok) {
+            vec_2C[0] = lift_field<float>(self, 0x34);
+            vec_2C[1] = lift_field<float>(self, 0x38);
+            vec_2C[2] = lift_field<float>(self, 0x3C);
+            vec_2C[3] = lift_field<float>(self, 0x40);
+
+            float* res = ext_0047FFA0(vec_0C, vec_1C, vec_2C);
+            ext_0043B3E0(&lift_field<uint8_t>(self, 0xB4), res);
+        } else {
+            lift_field<float>(self, 0xB4) = 0.0f;
+            lift_field<float>(self, 0xB8) = 0.0f;
+            lift_field<float>(self, 0xBC) = 0.0f;
+            lift_field<float>(self, 0xC0) = 0.0f;
+        }
+    }
+}
+} // namespace lift_005472E0
