@@ -4469,3 +4469,29 @@ float fn_004C46D0(void* self) {
     return maxVal;
 }
 } // namespace lift_004C46D0
+
+// [0x004C5010] sub_004C5010 (167 bytes)
+namespace lift_004C5010 {
+// Known callee 0x0067DAD0: sub_0067DAD0 (59 bytes, takes one pointer argument and pops it).
+extern void ext_0067DAD0(void* m);
+// Known callee 0x0067DB10: copyPacked3x3ToPaddedMatrix (Copies a packed 3x3 float matrix (36 bytes) from src into a 4-float-stride matrix at self (rows at +0x00, +0x10, +0x20), leaving the padding slots untouched.)
+extern void ext_0067DB10(void* self, const void* src);
+
+// @name Unknown::scaleIdentity3x3IntoPadded_004C5010
+// @class Unknown
+// @summary Builds a local 3x3 identity matrix, runs sub_0067DAD0 on it, scales all nine floats by the float argument, then copies the result into the padded matrix at this via copyPacked3x3ToPaddedMatrix.
+void fn_004C5010(void* self, float scale) {
+    // Packed 3x3 identity (36 bytes), rows at m[0..2], m[3..5], m[6..8].
+    float m[9] = {1.0f, 0.0f, 0.0f,
+                  0.0f, 1.0f, 0.0f,
+                  0.0f, 0.0f, 1.0f};
+
+    ext_0067DAD0(m);
+
+    for (float& v : m) {
+        v = v * scale;
+    }
+
+    ext_0067DB10(self, m);
+}
+} // namespace lift_004C5010

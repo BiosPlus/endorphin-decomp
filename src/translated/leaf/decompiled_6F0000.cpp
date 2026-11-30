@@ -4042,3 +4042,28 @@ void fn_006F9F10(void* self) {
     ext_006D2160(self);
 }
 } // namespace lift_006F9F10
+
+// [0x006F9ED0]
+namespace lift_006F9ED0 {
+// @name ReleaseGlobalBufferOnLastRef_006F9ED0
+// @summary Decrements the global refcount at mem_00B5E420; on reaching zero, tears down the buffer at mem_00B5E41C (if set) and clears it.
+
+extern void ext_006F9F10(void* self);
+extern void ext_006A5C5C(void* p);
+extern uint32_t mem_00B5E420;
+extern void* mem_00B5E41C;
+
+extern void fn_006F9ED0(void) {
+    uint32_t refs = mem_00B5E420 - 1;
+    mem_00B5E420 = refs;
+    if (refs != 0) {
+        return;
+    }
+    void* buf = mem_00B5E41C;
+    if (buf != nullptr) {
+        ext_006F9F10(buf);
+        ext_006A5C5C(buf);
+    }
+    mem_00B5E41C = nullptr;
+}
+} // namespace lift_006F9ED0
