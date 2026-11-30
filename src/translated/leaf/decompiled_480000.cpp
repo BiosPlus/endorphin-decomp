@@ -5809,3 +5809,53 @@ void fn_0048DC60(void* self) {
     ext_004C2330(self);
 }
 } // namespace lift_0048DC60
+
+// [0x00487A30] sub_00487A30 (207 bytes)
+namespace lift_00487A30 {
+// Known callee 0x004765B0: sub_004765B0_ctor (Constructor initializing four std::string fields (one default, three from arguments) and a bool flag at +0x70)
+extern void* ext_004765B0(void* self, const void* arg1, const void* arg2, const void* arg3);
+// Known callee 0x00486880: formatDoubleToString (Formats a double into a stack buffer with _snprintf and constructs a std::string.)
+extern void* ext_00486880(void* out, double val);
+// Not lifted: sub_004868F0 (100B). cdecl, three double arguments, bool result in al.
+extern uint8_t ext_004868F0(double x, double y, double z);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* exception, const void* throwInfo);
+// IAT slot for MSVCP80 std::basic_string<char>::basic_string(const char*) (thiscall).
+extern int mem_00924FE4;
+
+// MSVC std::string is 0x1C bytes. The exception object is 4 strings (0x70) plus the bool at +0x70.
+static constexpr std::size_t kStdStringSize = 0x1C;
+static constexpr std::size_t kExceptionSize = 0x74;
+// RTTI ThrowInfo descriptor for the thrown exception.
+static constexpr std::uintptr_t kThrowInfoVA = 0x009DFD38u;
+
+// @name Unknown::checkRangeOrThrow
+// @class Unknown
+// @summary Calls the validator sub_004868F0(a, b, self->double); if it returns false, formats a and b, builds the exception object from msg and both strings, and throws it.
+// @field Unknown +0x00 double field_0x00
+void fn_00487A30(void* self, float a, float b, const char* msg) {
+    using StrCtorCStr_t = void (*)(void* thisObj, const char* s);
+
+    const double d = lift_field<double>(self, 0x00);
+    if (ext_004868F0(static_cast<double>(a), static_cast<double>(b), d) != 0) {
+        return;
+    }
+
+    alignas(8) uint8_t strA[kStdStringSize];
+    alignas(8) uint8_t strB[kStdStringSize];
+    alignas(8) uint8_t strC[kStdStringSize];
+    alignas(8) uint8_t exception[kExceptionSize];
+
+    // strA = std::string(msg)
+    auto strCtor = *reinterpret_cast<StrCtorCStr_t*>(&mem_00924FE4);
+    strCtor(strA, msg);
+
+    // strB = formatDoubleToString(b); the original keeps the returned pointer (esi).
+    void* const strBPtr = ext_00486880(strB, static_cast<double>(b));
+    // strC = formatDoubleToString(a); the original keeps the returned pointer (eax).
+    void* const strCPtr = ext_00486880(strC, static_cast<double>(a));
+
+    ext_004765B0(exception, strCPtr, strBPtr, strA);
+    ext_006A6DD2(exception, reinterpret_cast<const void*>(kThrowInfoVA));
+}
+} // namespace lift_00487A30
