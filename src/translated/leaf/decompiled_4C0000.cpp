@@ -5329,3 +5329,60 @@ void fn_004C6130(float* out, void* range, void* arg3) {
     }
 }
 } // namespace lift_004C6130
+
+// [0x004C3F40] sub_004C3F40 (291 bytes)
+namespace lift_004C3F40 {
+extern void ext_004C3640(void* name, uint32_t flag);
+extern void ext_004C3740(void* name, uint32_t flag);
+extern void ext_004C3840(void* name, uint32_t flag);
+extern void ext_004C3940(void* name, uint32_t flag);
+extern void ext_004C3A40(void* name, uint32_t flag);
+extern void ext_004C3B40(void* name, uint32_t flag);
+extern void ext_004C3C40(void* name, uint32_t flag);
+extern void ext_004C3D40(void* name, uint32_t flag);
+extern void ext_004C3E40(void* name, uint32_t flag);
+extern void ext_0048CE40();
+extern void ext_004E5970();
+extern void ext_004D3910();
+extern void ext_004CE4B0();
+
+extern int mem_00924FE4; // IAT slot: basic_string<char>::basic_string(const char*) (__thiscall)
+extern int mem_00928B5D; // .rdata empty string literal
+
+static void construct_string_from_literal(void* obj, const char* s) {
+    using CtorFn = void(__thiscall*)(void* self, const char* s);
+    CtorFn ctor = reinterpret_cast<CtorFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FE4)));
+    ctor(obj, s);
+}
+
+// @name registerEmptyNameEntries_004C3F40
+// @summary Registers nine empty-named string entries (each via a temporary std::string) into the static registries, then runs three follow-up registration routines.
+// (Note: callee signatures for 004E5970, 004D3910 and 004CE4B0 are taken as no-arg calls;
+//  the asm relies on ECX left over from the last temporary, which portable C++ cannot express.)
+void fn_004C3F40() {
+    const char* empty_str = reinterpret_cast<const char*>(&mem_00928B5D);
+    using RegFn = void (*)(void*, uint32_t);
+    const RegFn callees[] = {
+        ext_004C3640,
+        ext_004C3740,
+        ext_004C3840,
+        ext_004C3940,
+        ext_004C3A40,
+        ext_004C3B40,
+        ext_004C3C40,
+        ext_004C3D40,
+        ext_004C3E40,
+    };
+
+    for (RegFn reg : callees) {
+        alignas(8) unsigned char tmp[0x1C];
+        construct_string_from_literal(tmp, empty_str);
+        reg(tmp, 0);
+    }
+
+    ext_0048CE40();
+    ext_004E5970();
+    ext_004D3910();
+    ext_004CE4B0();
+}
+} // namespace lift_004C3F40
