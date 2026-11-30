@@ -69,3 +69,79 @@ void fn_004201B0(void* self, void* pDX) {
     reinterpret_cast<StrDtor_t>(static_cast<uintptr_t>(mem_00924FF4))(str);
 }
 } // namespace lift_004201B0
+
+// [0x00421AC0]
+namespace lift_00421AC0 {
+// @name HotkeyDialog::PreTranslateMessage
+// @class HotkeyDialog
+// @summary Handles double-click and key-down (F2, Escape, Return) messages for the hotkey dialog and its list-view edit control.
+// @field HotkeyDialog +0x74 uint8_t field_0x74
+// @field HotkeyDialog +0x94 void* field_0x94
+// @field HotkeyDialog +0x128 uint8_t field_0x128
+
+
+extern uint32_t mem_00925694;
+
+uint32_t __thiscall ext_006A6418(void* self);
+void __thiscall ext_004216F0(void* self);
+uint32_t __thiscall ext_0041FEA0(void* self);
+uint32_t __thiscall ext_0041FEC0(void* self, int32_t* pIndex);
+void __thiscall ext_0041FEF0(void* self, uint32_t arg);
+uintptr_t __stdcall ext_006A5E00(uint32_t hwnd);
+void* __thiscall ext_0041FF10(void* self);
+uint32_t __thiscall ext_006A5F7A(void* self, void* msg);
+
+using SendMessageA_t = uint32_t(__stdcall*)(void* hWnd, uint32_t Msg, uint32_t wParam, uint32_t lParam);
+using PreTranslateMessage_t = uint32_t(__thiscall*)(void* self, void* msg);
+
+uint32_t __thiscall fn_00421AC0(void* self, void* msg) {
+    uint32_t message = lift_field<uint32_t>(msg, 0x04);
+
+    if (message == 0x203) {
+        if (ext_006A6418(static_cast<uint8_t*>(self) + 0x128) != 0) {
+            ext_004216F0(self);
+        }
+        return 1;
+    }
+
+    if (message == 0x100) {
+        uint32_t wParam = lift_field<uint32_t>(msg, 0x08);
+        auto sendMessage = reinterpret_cast<SendMessageA_t>(static_cast<uintptr_t>(mem_00925694));
+
+        if (wParam == 0x71) {
+            void* listView = static_cast<uint8_t*>(self) + 0x74;
+            int32_t index = static_cast<int32_t>(ext_0041FEA0(listView));
+            uint32_t next = ext_0041FEC0(listView, &index);
+            ext_0041FEF0(listView, next);
+            return 1;
+        }
+
+        if (wParam == 0x1B) {
+            void* hwnd = lift_field<void*>(self, 0x94);
+            uint32_t editHwnd = sendMessage(hwnd, 0x1018, 0, 0);
+            if (ext_006A5E00(editHwnd) != 0) {
+                void* editWnd = ext_0041FF10(static_cast<uint8_t*>(self) + 0x74);
+                void** vtable = *reinterpret_cast<void***>(editWnd);
+                auto preTranslate = reinterpret_cast<PreTranslateMessage_t>(vtable[0x108 / sizeof(void*)]);
+                return preTranslate(editWnd, msg);
+            }
+            wParam = 0x0D;
+        }
+
+        if (wParam == 0x0D) {
+            void* hwnd = lift_field<void*>(self, 0x94);
+            uint32_t editHwnd = sendMessage(hwnd, 0x1018, 0, 0);
+            if (ext_006A5E00(editHwnd) != 0) {
+                void* hwnd2 = lift_field<void*>(self, 0x94);
+                uint32_t editHwnd2 = sendMessage(hwnd2, 0x1018, 0, 0);
+                void* editWnd = reinterpret_cast<void*>(ext_006A5E00(editHwnd2));
+                void** vtable = *reinterpret_cast<void***>(editWnd);
+                auto preTranslate = reinterpret_cast<PreTranslateMessage_t>(vtable[0x108 / sizeof(void*)]);
+                return preTranslate(editWnd, msg);
+            }
+        }
+    }
+
+    return ext_006A5F7A(self, msg);
+}
+} // namespace lift_00421AC0
