@@ -270,6 +270,7 @@ struct Self_Fields {
     // +0x44  std::string              field_0x44  (evidence: 0x00681820) // CONFLICT: multiple definitions at +0x44
     // +0x44  uint8_t[0x10]            field_0x44  (evidence: 0x00569BB0) // CONFLICT: multiple definitions at +0x44
     // +0x44  void*                    field_0x44  (evidence: 0x0065E7B0, 0x006AD3C0) // CONFLICT: multiple definitions at +0x44
+    // +0x48  std::string              basePath  (evidence: 0x00669B50) // CONFLICT: multiple definitions at +0x48
     // +0x48  float                    field_0x48  (evidence: 0x0063DC20) // CONFLICT: multiple definitions at +0x48
     // +0x48  uint32_t                 field_0x48  (evidence: 0x00402970, 0x00406FC0, 0x00569BB0, 0x00581D90, 0x00687230, 0x006AD440) // CONFLICT: multiple definitions at +0x48
     // +0x48  uint8_t                  field_0x48  (evidence: 0x0048FC70) // CONFLICT: multiple definitions at +0x48
