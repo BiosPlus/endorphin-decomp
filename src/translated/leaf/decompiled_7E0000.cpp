@@ -1026,3 +1026,122 @@ void fn_007EFF60(void* self, int32_t index) {
     field_ref<uint32_t>(self, 0x04) = field_ref<uint32_t>(self, 0x114) + q;
 }
 } // namespace lift_007EFF60
+
+// [0x007E1760] sub_007E1760 (623 bytes)
+namespace lift_007E1760 {
+// Known callee 0x007C6F70: GetField_0x44Thunk (Tail-calls getField_0x04 with arg0 + 0x44, returning the 32-bit value at object offset +0x48.)
+extern uint32_t ext_007C6F70(uint32_t arg0);
+// Known callee 0x007C6F30: readFloatAt1C (Returns the float stored at offset +0x1C of the object pointed to by the single argument.)
+extern float ext_007C6F30(void* self);
+// Known callee 0x007C7000: sub_007C7000_derefDwordAt44Thunk (Adjusts the first argument by +0x44 and tail-forwards to derefDword (ext_007D5AE0), returning the dword read from that address.)
+extern uint32_t ext_007C7000(uint32_t self);
+// Known callee 0x007DFE90: ClampProjectPointToSegment_007DFE90 (Projects point P onto the line Q + r*D (D not normalised), clamps r to [-limit, limit], writes Q + r*D to out.)
+extern void ext_007DFE90(const float* base, const float* dir, float limit, const float* point, float* out);
+// Known callee 0x007DFE30: sub_007DFE30 (96B). Asm passes its argument in ECX and reads the result from EAX (axis index).
+extern int ext_007DFE30(const float* sq);
+// Known callee 0x007E46B0: Vec3::normalize (Normalizes a 3D float vector in-place (setting to (1,0,0) if length <= 0) and returns its original length.)
+extern float ext_007E46B0(void* vec);
+// Known callee 0x007DFF50: addOrientedSegment (Transforms a point and normal, appends a 40-byte vertex/segment entry to a buffer, and optionally appends an extruded endpoint if length is non-zero.)
+extern void ext_007DFF50(const float* pos, const float* dir, float radius, uint32_t flagsLow, uint8_t flagsHigh, const float* extrudeDir, float extrudeLen, const float* matrix, void* buffer);
+// IAT thunk 0x006A7250 (MSVCR80!_CIsqrt) is replaced by std::sqrt.
+// Rdata constant 0x0099EC78 is read as a qword (fmul qword ptr).
+extern double mem_0099EC78;
+
+// @name SegmentPair::emitPerpendicularOrientedSegment
+// @class SegmentPair
+// @summary Projects the endpoint B point onto the segment from endpoint A's axis, builds a unit separation or perpendicular direction, and emits an oriented segment into out; returns out->field_0x1C.
+// @field SegmentPair +0x00 uint32_t endpointAObj
+// @field SegmentPair +0x04 uint32_t endpointBObj
+// @field SegmentEndpoint +0x20 float dirX
+// @field SegmentEndpoint +0x24 float dirY
+// @field SegmentEndpoint +0x28 float dirZ
+// @field SegmentEndpoint +0x30 float posX
+// @field SegmentEndpoint +0x34 float posY
+// @field SegmentEndpoint +0x38 float posZ
+// @field SegmentNode +0x1C float field_0x1C
+// @field NodeGeom +0x10 float field_0x10
+// @field NodeGeom +0x14 float field_0x14
+// @field ParamBlock +0xA0 float radius
+// @field OrientedSegmentOut +0x0C uint32_t field_0x0C
+// @field OrientedSegmentOut +0x10 float field_0x10
+// @field OrientedSegmentOut +0x14 float field_0x14
+// @field OrientedSegmentOut +0x18 float field_0x18
+// @field OrientedSegmentOut +0x1C uint32_t field_0x1C
+uint32_t fn_007E1760(void* self, void* out) {
+    uint8_t* const outBytes = static_cast<uint8_t*>(out);
+    uint8_t* const selfBytes = static_cast<uint8_t*>(self);
+
+    // Object addresses are stored as 32-bit values in the pair.
+    auto addrOf = [](uint32_t v) { return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(v)); };
+
+    // Call order matches the original: a, b, f, c, g0, g1.
+    const uint32_t a = ext_007C6F70(*reinterpret_cast<uint32_t*>(selfBytes + 0x00));
+    const uint32_t b = ext_007C6F70(*reinterpret_cast<uint32_t*>(selfBytes + 0x04));
+    const float f = ext_007C6F30(addrOf(*reinterpret_cast<uint32_t*>(selfBytes + 0x04)));
+    const float c = ext_007C6F30(addrOf(*reinterpret_cast<uint32_t*>(selfBytes + 0x00)));
+    const float sumFC = static_cast<float>(static_cast<double>(f) + static_cast<double>(c));
+    const uint32_t g0 = ext_007C7000(*reinterpret_cast<uint32_t*>(selfBytes + 0x00));
+    const uint32_t g1 = ext_007C7000(*reinterpret_cast<uint32_t*>(selfBytes + 0x04));
+    const uint32_t k = *reinterpret_cast<uint32_t*>(addrOf(*reinterpret_cast<uint32_t*>(selfBytes + 0x00)));
+
+    *reinterpret_cast<uint32_t*>(outBytes + 0x0C) = 0;
+    *reinterpret_cast<uint32_t*>(outBytes + 0x1C) = 0;
+
+    const float limitT = *reinterpret_cast<float*>(addrOf(g0) + 0x14);
+    const float* dir = reinterpret_cast<const float*>(addrOf(a) + 0x20);
+    const float* base = reinterpret_cast<const float*>(addrOf(a) + 0x30);
+    const float* point = reinterpret_cast<const float*>(addrOf(b) + 0x30);
+
+    float proj[3];
+    ext_007DFE90(base, dir, limitT, point, proj);
+
+    float v[3] = {proj[0] - point[0], proj[1] - point[1], proj[2] - point[2]};
+    const float lenSq = v[0] * v[0] + v[1] * v[1] + v[2] * v[2];
+
+    const float rK = *reinterpret_cast<float*>(addrOf(k) + 0xA0);
+    const double crr = (static_cast<double>(rK) * mem_0099EC78) * static_cast<double>(rK);
+
+    float t = 0.0f;
+    if (crr < static_cast<double>(lenSq)) {
+        // Normalise (proj - point) and keep its length term.
+        const float len = static_cast<float>(std::sqrt(static_cast<double>(lenSq)));
+        const float inv = 1.0f / len;
+        t = inv * lenSq;
+        v[0] = v[0] * inv;
+        v[1] = v[1] * inv;
+        v[2] = v[2] * inv;
+    } else {
+        // Degenerate: build an axis perpendicular to dir using the axis of smallest |dir|^2.
+        const float sq[3] = {dir[0] * dir[0], dir[1] * dir[1], dir[2] * dir[2]};
+        const int axis = ext_007DFE30(sq);
+        float w[3] = {0.0f, 0.0f, 0.0f};
+        w[axis] = 1.0f;
+        v[0] = dir[1] * w[2] - dir[2] * w[1];
+        v[1] = dir[2] * w[0] - dir[0] * w[2];
+        v[2] = dir[0] * w[1] - dir[1] * w[0];
+        ext_007E46B0(v);
+        t = 0.0f;
+    }
+
+    const float gf = *reinterpret_cast<float*>(addrOf(g0) + 0x10);
+    const float ff = *reinterpret_cast<float*>(addrOf(g1) + 0x10);
+    const float s1 = static_cast<float>(static_cast<double>(t) - (static_cast<double>(ff) + static_cast<double>(gf)));
+
+    if (!(sumFC > s1)) {
+        return *reinterpret_cast<uint32_t*>(outBytes + 0x1C);
+    }
+
+    const float a1 = static_cast<float>(-static_cast<double>(gf) - static_cast<double>(s1));
+    float pos[3];
+    pos[0] = proj[0] + a1 * v[0];
+    pos[1] = proj[1] + v[1] * a1;
+    pos[2] = proj[2] + a1 * v[2];
+
+    *reinterpret_cast<float*>(outBytes + 0x10) = 0.0f;
+    *reinterpret_cast<float*>(outBytes + 0x14) = 0.0f;
+    *reinterpret_cast<float*>(outBytes + 0x18) = 0.0f;
+
+    ext_007DFF50(pos, v, s1, 3u, 3u, dir, 0.0f, nullptr, out);
+    return *reinterpret_cast<uint32_t*>(outBytes + 0x1C);
+}
+} // namespace lift_007E1760
