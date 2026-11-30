@@ -4428,3 +4428,104 @@ void fn_006936D0(void* self, void* vec) {
     b[2] = r2;
 }
 } // namespace lift_006936D0
+
+// [0x00695E40] sub_00695E40 (325 bytes)
+namespace lift_00695E40 {
+extern uint32_t ext_0048EF80(void* self, void* ret_iter, uint32_t first_proxy, uint32_t first_ptr, uint32_t last_proxy, uint32_t last_ptr);
+extern void ext_00427A60(void* self);
+extern void* ext_0067EC60(void* self);
+extern void ext_0067ED40(void* self, void* owner);
+extern void ext_00412690(void* self, const void* value);
+extern void ext_00493D90(void* self);
+// .rdata 0x00925134: MSVCR80!_invalid_parameter_noinfo import slot.
+extern int mem_00925134;
+
+// @name parseOwnerNumbersIntoVector_00695E40
+// @class ElementVector
+// @summary Erases [first,last) of this vector via ext_0048EF80, then walks owner's item range at owner+0x24 and appends each item parsed to a double via ext_0067ED40 and ext_00412690.
+// @field ElementVector +0x04 uint32_t first
+// @field ElementVector +0x08 uint32_t last
+// @field RangeOwner +0x28 uint32_t field_0x28
+// @field RangeOwner +0x2c uint32_t field_0x2c
+
+static inline void* as_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+static inline uint32_t as_u32(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+// CRT _invalid_parameter_noinfo path: the original calls it on a failed range check and it does not return.
+[[noreturn]] static void invalid_parameter() {
+    (void)&mem_00925134;
+    std::abort();
+}
+
+// Checked-iterator state as laid out on the stack by the original: {proxy, container, cur}.
+struct CheckedIter {
+    uint32_t proxy;
+    uint32_t container;
+    uint32_t cur;
+};
+
+void fn_00695E40(void* self, void* owner) {
+    // self's range must be ordered: first <= last
+    uint32_t first = lift_field<uint32_t>(self, 0x04);
+    uint32_t last = lift_field<uint32_t>(self, 0x08);
+    if (first > last) {
+        invalid_parameter();
+    }
+
+    uint32_t self_u = as_u32(self);
+    uint32_t ret_buf[2] = {0, 0};
+    ext_0048EF80(self, ret_buf, self_u, first, self_u, last);
+
+    // owner+0x24 is the item range container; its first/last live at owner+0x28 / owner+0x2c.
+    uint32_t base_u = as_u32(static_cast<uint8_t*>(owner) + 0x24);
+    if (lift_field<uint32_t>(owner, 0x28) > lift_field<uint32_t>(owner, 0x2c)) {
+        invalid_parameter();
+    }
+
+    CheckedIter it1{base_u, base_u, lift_field<uint32_t>(owner, 0x28)};
+    ext_00427A60(&it1);
+
+    if (lift_field<uint32_t>(owner, 0x28) > lift_field<uint32_t>(owner, 0x2c)) {
+        invalid_parameter();
+    }
+
+    CheckedIter it2{base_u, base_u, lift_field<uint32_t>(owner, 0x2c)};
+    ext_00427A60(&it2);
+
+    double tmp = 0.0;
+    ext_0067EC60(&tmp);
+
+    for (;;) {
+        if (it1.container == 0 || it1.container != it2.container) {
+            invalid_parameter();
+        }
+        if (it1.cur >= it2.cur) {
+            break;
+        }
+
+        void* cont = as_ptr(it1.container);
+        if (it1.cur >= lift_field<uint32_t>(cont, 0x08)) {
+            invalid_parameter();
+        }
+
+        uint32_t item = *reinterpret_cast<uint32_t*>(as_ptr(it1.cur));
+        ext_0067ED40(&tmp, as_ptr(item));
+
+        double v = tmp;
+        ext_00412690(self, &v);
+
+        if (it1.cur >= lift_field<uint32_t>(cont, 0x08)) {
+            invalid_parameter();
+        }
+        it1.cur += 4;
+        ext_00427A60(&it1);
+    }
+
+    ext_00493D90(&tmp);
+}
+} // namespace lift_00695E40
