@@ -5435,3 +5435,41 @@ void* __thiscall fn_00687B40(void* self, void* arg1, void* arg2, uint32_t arg3) 
     return self;
 }
 } // namespace lift_00687B40
+
+// [0x00685DA0] sub_00685DA0 (159 bytes)
+namespace lift_00685DA0 {
+extern void* ext_0049BD50(void* self, void* src);
+extern void ext_00682FD0(void* self);
+extern void ext_006A6DD2(void);
+
+// @name copyConstructRange_00685DA0
+// @summary Copy-constructs 0x94-byte records from [srcBegin, srcEnd) into dstBegin, returning one past the last constructed element; on exception destroys the already-constructed records and rethrows.
+// @field Record_00685DA0 +0x00 uint32_t field_0x00
+// @field Record_00685DA0 +0x04 uint8_t[0x90] field_0x04
+extern void* fn_00685DA0(void* srcBegin, void* srcEnd, void* dstBegin) {
+    const uintptr_t kStride = 0x94;
+    uintptr_t src = reinterpret_cast<uintptr_t>(srcBegin);
+    const uintptr_t end = reinterpret_cast<uintptr_t>(srcEnd);
+    uintptr_t dst = reinterpret_cast<uintptr_t>(dstBegin);
+    const uintptr_t dstStart = dst;
+
+    try {
+        while (src != end) {
+            if (dst != 0) {
+                *reinterpret_cast<uint32_t*>(dst) = *reinterpret_cast<const uint32_t*>(src);
+                ext_0049BD50(reinterpret_cast<void*>(dst + 4),
+                             reinterpret_cast<void*>(src + 4));
+            }
+            dst += kStride;
+            src += kStride;
+        }
+    } catch (...) {
+        for (uintptr_t p = dstStart; p != dst; p += kStride) {
+            ext_00682FD0(reinterpret_cast<void*>(p + 4));
+        }
+        throw;
+    }
+
+    return reinterpret_cast<void*>(dst);
+}
+} // namespace lift_00685DA0
