@@ -2030,3 +2030,52 @@ void fn_007D8EB0(void** objects, void* rows, int unused3, int unused4, int count
     } while (i != count);
 }
 } // namespace lift_007D8EB0
+
+// [0x007D6B00]
+namespace lift_007D6B00 {
+extern void* ext_007D8710(void* self); // ext_007D8710
+
+// @name expandObjectsIntoList
+// @class ObjectList
+// @summary For each group, appends each object (or the chain of linked nodes from its resolved object) to an output list.
+// @field ObjectList +0x00 uint32_t* items
+// @field ObjectList +0x04 int count
+// @field Resolved +0x160 int field_0x160
+// @field Resolved +0x168 uint8_t* chainHead
+// @field Node +0x5c uint8_t* next
+struct ObjectList {
+    uintptr_t* items;
+    int count;
+};
+
+void sub_007D6B00(ObjectList* out, uintptr_t** bases, char* a2, char* a3, int n)
+{
+    int outIdx = 0;
+    if (n == 0) return;
+    int* counts = (int*)a3;
+    ptrdiff_t delta = a2 - a3;
+    do {
+        int idx = *(int*)((char*)counts + delta);
+        uintptr_t* arr = (uintptr_t*)bases + idx;
+        for (int i = 0; i < *counts; ++i) {
+            // preserve original: loop is do-while after initial check
+            void* obj = (void*)arr[i];
+            char* r = (char*)ext_007D8710(obj);
+            if (r && *(int*)(r + 0x160) == 0) {
+                char* node = *(char**)(r + 0x168);
+                while (node) {
+                    out->items[outIdx] = (uintptr_t)node;
+                    out->count++;
+                    ++outIdx;
+                    node = *(char**)(node + 0x5c);
+                }
+            } else {
+                out->items[outIdx] = (uintptr_t)obj;
+                out->count++;
+                ++outIdx;
+            }
+        }
+        ++counts;
+    } while (--n);
+}
+} // namespace lift_007D6B00

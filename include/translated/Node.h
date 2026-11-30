@@ -78,6 +78,7 @@ struct Node_Fields {
     // +0x3C  void*                    childChain  (evidence: 0x006FAD00) // CONFLICT: multiple definitions at +0x3C
     // +0x51  uint8_t                  isNil  (evidence: 0x005ED330)
     // +0x59  uint8_t                  field_0x59  (evidence: 0x004275C0)
+    // +0x5C  uint8_t*                 next  (evidence: 0x007D6B00)
     // +0x68  uint8_t                  field_0x68  (evidence: 0x00489390)
     // +0x69  uint8_t                  field_0x69  (evidence: 0x00489390)
     // +0x7C  void* children_begin (via +0x80)  (evidence: 0x00446430) // CONFLICT: multiple definitions at +0x7C

@@ -8,6 +8,8 @@
 // Recovered field layout for ObjectList:
 namespace lifted_layout {
 struct ObjectList_Fields {
+    // +0x0   uint32_t*                items  (evidence: 0x007D6B00)
+    // +0x4   int                      count  (evidence: 0x007D6B00)
     // +0x2C  VecHdr                   items  (evidence: 0x005F4480)
 };
 } // namespace lifted_layout
