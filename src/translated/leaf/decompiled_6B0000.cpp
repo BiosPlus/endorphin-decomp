@@ -5193,3 +5193,20 @@ void fn_006B5720(void* self, int arg1, int x, int y) {
     ext_006A5EA8(self);
 }
 } // namespace lift_006B5720
+
+// [0x006BAF80] sub_006BAF80 (48 bytes)
+namespace lift_006BAF80 {
+// Known callee 0x006BAFB0: buildStringFromCode (Builds a temporary string from a 1..12 code's constant text, then initializes/copies it into the output object and returns it.)
+extern void* ext_006BAFB0(void* out, int code);
+
+// @name buildStringFromVirtualCode
+// @summary Calls vtable slot 2 of the object in ECX with argument 0 to obtain a code, passes that code and the out pointer to fn_006BAFB0 (buildStringFromCode), and returns out.
+// @field <unknown> +0x00 void* vtable
+extern void* __thiscall fn_006BAF80(void* self, void* out) {
+    void** vtbl = *reinterpret_cast<void***>(self);
+    using VSlot2Fn = int (__thiscall*)(void* self, int arg);
+    const int code = reinterpret_cast<VSlot2Fn>(vtbl[2])(self, 0);
+    ext_006BAFB0(out, code);
+    return out;
+}
+} // namespace lift_006BAF80
