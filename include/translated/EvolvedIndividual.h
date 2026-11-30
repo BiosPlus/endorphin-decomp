@@ -11,10 +11,12 @@
 namespace lifted_layout {
 struct EvolvedIndividual_Fields {
     // +0x0   void*                    vtable  (evidence: 0x00477EA0)
-    // +0x8   uint32_t                 rangeBegin  (evidence: 0x005173B0)
+    // +0x8   uint32_t                 rangeBegin  (evidence: 0x005173B0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void**                   rangeBegin  (evidence: 0x00517D00) // CONFLICT: multiple definitions at +0x8
     // +0xC   uint32_t                 field_0x0C  (evidence: 0x00516E60) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t*                field_0x0C  (evidence: 0x00516E10) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 rangeEnd  (evidence: 0x005173B0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void**                   rangeEnd  (evidence: 0x00517D00) // CONFLICT: multiple definitions at +0xC
     // +0x10  uint32_t                 field_0x10  (evidence: 0x00516E60, 0x005171B0) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t*                field_0x10  (evidence: 0x00516E10) // CONFLICT: multiple definitions at +0x10
 };

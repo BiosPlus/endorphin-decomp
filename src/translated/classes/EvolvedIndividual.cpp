@@ -192,3 +192,51 @@ void* fn_005173B0(void* self, void* arg) {
     }
 }
 } // namespace lift_005173B0
+
+// [0x00517D00] EvolvedIndividual::vfunc_6_off_C (175 bytes)
+namespace lift_00517D00 {
+// Known callee 0x0040ECB0: Unknown::PushBackString_0040ECB0 (push_back of one 28-byte std::string onto a vector-like {begin,end,capacity} container; fast path constructs in place, slow path defers to ext_0040EBF0.)
+extern void __thiscall ext_0040ECB0(void* self, const void* value);
+// Known callee 0x0065F8E0: CalibrationManager::vfunc_9 (Lazily initializes and returns a static std::string singleton)
+extern void* __thiscall ext_0065F8E0(void* self);
+extern void ext_006A6C87(uint32_t arg);
+extern uint32_t mem_00AEC0DC;  // guard byte for the singleton at mem_00AEC0D8
+extern uint32_t mem_00AEC0D8;  // singleton object storage (vptr at +0)
+extern uint32_t mem_00924FB0;  // imported std::operator==(basic_string, basic_string) entry
+extern uint32_t mem_00925134;  // imported _invalid_parameter_noinfo (MSVC iterator-debug trap; unreachable in valid use)
+
+// @name EvolvedIndividual::vfunc_6_off_C
+// @class EvolvedIndividual
+// @summary For each element in the range container at this+4 (begin +0x8, end +0xC), call its vtable slot 9 to get a std::string; if it equals the CalibrationManager singleton string, push_back that string onto the out container. Lazily initializes the singleton on first use.
+// @field EvolvedIndividual +0x08 void** rangeBegin
+// @field EvolvedIndividual +0x0C void** rangeEnd
+void __thiscall fn_00517D00(void* self, void* out) {
+    using VfuncFn = void* __thiscall (*)(void*);
+    using EqFn = bool (*)(void*, void*);
+
+    // One-time initialization of the singleton at mem_00AEC0D8.
+    if ((mem_00AEC0DC & 1u) == 0u) {
+        mem_00AEC0DC |= 1u;
+        mem_00AEC0D8 = 0x93BF24u;
+        ext_006A6C87(0x919E00u);
+    }
+
+    // Iterate [begin, end) over the element pointers; end is re-read every pass.
+    // MSVC iterator-debug invalid_parameter checks from the original are omitted;
+    // the import is referenced only as metadata.
+    static_cast<void>(&mem_00925134);
+    for (void** cur = lift_field<void**>(self, 0x8);
+         cur != lift_field<void**>(self, 0xC);
+         ++cur) {
+        void* obj = *cur;
+        void** vtbl = *reinterpret_cast<void***>(obj);
+        void* str = reinterpret_cast<VfuncFn>(vtbl[9])(obj);  // [vptr+0x24]
+
+        void* static_str = ext_0065F8E0(&mem_00AEC0D8);
+        const bool eq = reinterpret_cast<EqFn>(static_cast<uintptr_t>(mem_00924FB0))(str, static_str);
+        if (eq) {
+            ext_0040ECB0(out, str);
+        }
+    }
+}
+} // namespace lift_00517D00
