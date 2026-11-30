@@ -6849,3 +6849,21 @@ void fn_005356F0(void* self) {
     ext_00534F30(self);
 }
 } // namespace lift_005356F0
+
+// [0x00491270]
+namespace lift_00491270 {
+// @name GraphEngine::vfunc_0_off_8
+// @class GraphEngine
+// @summary Tail-calls sub_00491030 on GraphEngine if field_0x58 is non-null and its byte at +0x18 is non-zero
+// @field GraphEngine +0x60 void* field_0x60 (accessed as +0x58 from +0x8 subobject)
+
+
+extern void __thiscall ext_00491030(void* self);
+
+void __thiscall fn_00491270(void* self) {
+    uint8_t* obj = lift_field<uint8_t*>(self, 0x58);
+    if (obj != nullptr && lift_field<uint8_t>(obj, 0x18) != 0) {
+        ext_00491030(static_cast<uint8_t*>(self) - 0x8);
+    }
+}
+} // namespace lift_00491270
