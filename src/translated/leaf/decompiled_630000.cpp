@@ -4478,3 +4478,69 @@ void __thiscall fn_00630600(void* self, float* p) {
     lift_field<float>(self, 0x98) = z - q[2];
 }
 } // namespace lift_00630600
+
+// [0x0063FEE0]
+namespace lift_0063FEE0 {
+extern uint32_t mem_00B53A30;
+extern uint32_t mem_00B53A28;
+extern uint32_t mem_00B53A2C;
+extern uint32_t mem_00925134;
+void ext_0063FDA0(void);
+extern uint32_t __thiscall ext_005A07A0(void* self, uint32_t out_iter, uint32_t key_ptr);
+
+// @name Unknown::lookupEntityFlag
+// @class Unknown
+// @summary Look up the key at this+4 in the lazily-initialized static entity map at 0x00B53A28; on hit, copy the byte at the node's +0x28 into this+0x24 and return true, else return false.
+// @field Unknown +0x04 uint32_t field_0x4
+// @field Unknown +0x24 uint8_t field_0x24
+// @field RbNode +0x28 uint8_t field_0x28
+
+static inline uint32_t lift_addr(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+static inline void* guest_ptr(uint32_t a) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(a));
+}
+
+static void invalid_parameter_noinfo() {
+    reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+}
+
+uint8_t __thiscall sub_0063FEE0(void* self) {
+    uint8_t* p = static_cast<uint8_t*>(self);
+    const uint32_t entity_map = 0x00B53A28u; // address of the static map object
+    (void)&mem_00B53A28;
+
+    if (mem_00B53A30 == 0) {
+        ext_0063FDA0();
+    }
+
+    // out_iter receives the lookup result; key is the value at this+4 (passed by address)
+    uint32_t out_iter[2] = {0, 0};
+    uint32_t ret = ext_005A07A0(guest_ptr(entity_map), lift_addr(out_iter), lift_addr(p + 4));
+
+    uint32_t esi = lift_field<uint32_t>(guest_ptr(ret), 0); // iterator tree/container
+    uint32_t edi = lift_field<uint32_t>(guest_ptr(ret), 4); // iterator node
+    uint32_t ebx = mem_00B53A2C;                            // header/end node
+
+    if (esi == 0 || esi != entity_map) {
+        invalid_parameter_noinfo();
+    }
+
+    if (edi == ebx) {
+        return 0; // not found
+    }
+
+    if (esi == 0) {
+        invalid_parameter_noinfo();
+    }
+    if (edi == lift_field<uint32_t>(guest_ptr(esi), 4)) {
+        invalid_parameter_noinfo();
+    }
+
+    uint8_t dl = lift_field<uint8_t>(guest_ptr(edi), 0x28);
+    p[0x24] = dl;
+    return 1;
+}
+} // namespace lift_0063FEE0

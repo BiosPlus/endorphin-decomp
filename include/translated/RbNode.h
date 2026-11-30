@@ -9,5 +9,6 @@
 namespace lifted_layout {
 struct RbNode_Fields {
     // +0x10  uint32_t                 field_0x10  (evidence: 0x0043DCF0)
+    // +0x28  uint8_t                  field_0x28  (evidence: 0x0063FEE0)
 };
 } // namespace lifted_layout
