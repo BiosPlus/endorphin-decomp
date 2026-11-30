@@ -4094,3 +4094,58 @@ void fn_006CC3E0(void* self, int32_t index, float arg2, float arg3, uint32_t arg
     ext_006C9DF0(target, index, arg7);
 }
 } // namespace lift_006CC3E0
+
+// [0x006CA570] sub_006CA570 (304 bytes)
+namespace lift_006CA570 {
+// Known callee 0x006CA0C0: AllocZeroedAndAdvanceTotal (Adds n to the global running total at mem_00B5D768, then returns calloc(n, 1).)
+extern void* ext_006CA0C0(int32_t n);
+// Known callee 0x006CA090: FreeTrackedBlock_006CA090 (Frees a heap block, subtracting its size from the global counter when the pointer is non-null.)
+extern void ext_006CA090(void* block, uint32_t size);
+
+// @name Unknown::reserveChunkedElems_006CA570
+// @class Unknown
+// @summary Grows a chunk-pointer table (capacity in 1600-element steps, 25 elements per 1024-byte chunk) to hold n elements, copying and freeing the old table on growth.
+// @field Unknown +0x20 void** chunkTable
+// @field Unknown +0x28 int32_t capacity
+// @field Unknown +0x2c int32_t chunkCount
+// @field Unknown +0x48 int32_t field_0x48
+// @field Unknown +0x4c int32_t field_0x4c
+void __thiscall fn_006CA570(void* self, int32_t n) {
+    void**& chunkTable = lift_field<void**>(self, 0x20);
+    int32_t& capacity = lift_field<int32_t>(self, 0x28);
+    int32_t& chunkCount = lift_field<int32_t>(self, 0x2c);
+
+    if (n > capacity) {
+        // New table: ceil(n / 1600) blocks of 256 bytes, zero-filled.
+        int32_t newBytes = ((n + 1599) / 1600) * 256;
+        uint8_t* newTable = static_cast<uint8_t*>(ext_006CA0C0(newBytes));
+        std::memset(newTable, 0, static_cast<size_t>(newBytes));
+
+        void** oldTable = chunkTable;
+        if (oldTable != nullptr && capacity != 0) {
+            // Copy the old table's (capacity / 25) pointer slots into the new table.
+            int32_t oldCopyBytes = (capacity / 25) * 4;
+            std::memcpy(newTable, oldTable, static_cast<size_t>(oldCopyBytes));
+            chunkTable = reinterpret_cast<void**>(newTable);
+            // Free the old table, sized from the old capacity.
+            uint32_t oldBytes = static_cast<uint32_t>(((capacity + 1599) / 1600) * 256);
+            ext_006CA090(static_cast<void*>(oldTable), oldBytes);
+        } else {
+            chunkTable = reinterpret_cast<void**>(newTable);
+        }
+        // capacity = blocks * 64 slots * 25 elements per slot
+        capacity = (newBytes / 4) * 25;
+    }
+
+    if (chunkTable != nullptr) {
+        int32_t target = (n - 1) / 25;
+        for (int32_t i = chunkCount + 1; i <= target; ++i) {
+            chunkTable[i] = ext_006CA0C0(1024);
+            chunkCount = i;
+        }
+    }
+
+    lift_field<int32_t>(self, 0x48) = -1;
+    lift_field<int32_t>(self, 0x4c) = 0x7fffffff;
+}
+} // namespace lift_006CA570
