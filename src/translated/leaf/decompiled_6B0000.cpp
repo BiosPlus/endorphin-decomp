@@ -6402,3 +6402,52 @@ int32_t __stdcall fn_006B30B0(int32_t x, int32_t y, uint32_t flags) {
     return 0x12340042;
 }
 } // namespace lift_006B30B0
+
+// [0x006B3170]
+namespace lift_006B3170 {
+// @name Platform::GetMonitorInfoA
+// @summary Wrapper for GetMonitorInfoA with a fallback using SystemParametersInfoA and GetSystemMetrics when dynamic Win32 APIs are unavailable.
+
+extern int (__cdecl* ext_006B2FB0)();
+extern int (__stdcall* mem_00B5D23C)(uint32_t, void*);
+extern int (__stdcall* mem_009256B8)(uint32_t, uint32_t, void*, uint32_t);
+extern int (__stdcall* mem_0092563C)(int);
+extern int (__cdecl* mem_0092526C)(char*, uint32_t, const char*, uint32_t);
+extern const char* mem_00991934;
+
+int __stdcall fn_006B3170(uint32_t hMonitor, void* lpmi) {
+    if (ext_006B2FB0() != 0) {
+        return mem_00B5D23C(hMonitor, lpmi);
+    }
+
+    if (hMonitor != 0x12340042 || lpmi == nullptr) {
+        return 0;
+    }
+
+    uint32_t* mi = reinterpret_cast<uint32_t*>(lpmi);
+    if (mi[0] < 0x28) {
+        return 0;
+    }
+
+    int32_t workArea[4] = {};
+    if (mem_009256B8(0x30, 0, workArea, 0) == 0) {
+        return 0;
+    }
+
+    mi[1] = 0;
+    mi[2] = 0;
+    mi[3] = static_cast<uint32_t>(mem_0092563C(0));
+    mi[4] = static_cast<uint32_t>(mem_0092563C(1));
+    mi[5] = static_cast<uint32_t>(workArea[0]);
+    mi[6] = static_cast<uint32_t>(workArea[1]);
+    mi[7] = static_cast<uint32_t>(workArea[2]);
+    mi[8] = static_cast<uint32_t>(workArea[3]);
+    mi[9] = 1;
+
+    if (mi[0] >= 0x48) {
+        mem_0092526C(reinterpret_cast<char*>(lpmi) + 0x28, 0x20, mem_00991934, 0x1f);
+    }
+
+    return 1;
+}
+} // namespace lift_006B3170
