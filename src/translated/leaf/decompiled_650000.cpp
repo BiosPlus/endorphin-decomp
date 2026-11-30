@@ -5666,3 +5666,57 @@ void __cdecl fn_0051A890(void* range, void* iter, float x, float y) {
     }
 }
 } // namespace lift_0051A890
+
+// [0x0051A2D0] sub_0051A2D0 (265 bytes)
+namespace lift_0051A2D0 {
+// Not lifted: sub_004868F0 (100B). cdecl, three double arguments, bool result in al.
+extern uint8_t ext_004868F0(double x, double y, double z);
+// Known callee 0x004766A0: formatIntWithLiteralAffixes
+extern void* __cdecl ext_004766A0(void* dest, int32_t value);
+// Known callee 0x00476630: constructStdStringFromCStr
+extern void* __cdecl ext_00476630(void* out, const char* s);
+// Known callee 0x00486880: formatDoubleToString
+extern void* __cdecl ext_00486880(void* out_str, double val);
+// Known callee 0x004765B0: sub_004765B0_ctor
+extern void* ext_004765B0(void* self, const void* arg1, const void* arg2, const void* arg3);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException
+extern void ext_006A6DD2(void* exception, const void* throwInfo);
+// IAT slot for MSVCP80 std::operator+(const std::string&, const std::string&) (cdecl, sret).
+extern int mem_00924FD0;
+
+static constexpr std::size_t kStdStringSize = 0x1C;
+static constexpr std::size_t kExceptionSize = 0x74;
+static constexpr std::uintptr_t kThrowInfoVA = 0x009DFD38u;
+
+// @name Unknown::checkRangeWithIndexOrThrow
+// @class Unknown
+// @summary Validates (a, b, self->field_0x00) via sub_004868F0; on failure, formats a, b, and msg + formatted index into an exception object and throws it.
+// @field Unknown +0x00 double field_0x00
+void fn_0051A2D0(void* self, float a, float b, const char* msg, int32_t index) {
+    using StrOpPlus_t = void* (__cdecl*)(void* out, const void* lhs, const void* rhs);
+
+    const double d = lift_field<double>(self, 0x00);
+    if (ext_004868F0(static_cast<double>(a), static_cast<double>(b), d) != 0) {
+        return;
+    }
+
+    alignas(8) uint8_t strSuffix[kStdStringSize];
+    alignas(8) uint8_t strMsg[kStdStringSize];
+    alignas(8) uint8_t strCombined[kStdStringSize];
+    alignas(8) uint8_t strB[kStdStringSize];
+    alignas(8) uint8_t strA[kStdStringSize];
+    alignas(8) uint8_t exception[kExceptionSize];
+
+    void* const suffixPtr = ext_004766A0(strSuffix, index);
+    void* const msgPtr = ext_00476630(strMsg, msg);
+
+    auto strOpPlus = *reinterpret_cast<StrOpPlus_t*>(&mem_00924FD0);
+    void* const combinedPtr = strOpPlus(strCombined, msgPtr, suffixPtr);
+
+    void* const strBPtr = ext_00486880(strB, static_cast<double>(b));
+    void* const strAPtr = ext_00486880(strA, static_cast<double>(a));
+
+    ext_004765B0(exception, strAPtr, strBPtr, combinedPtr);
+    ext_006A6DD2(exception, reinterpret_cast<const void*>(kThrowInfoVA));
+}
+} // namespace lift_0051A2D0
