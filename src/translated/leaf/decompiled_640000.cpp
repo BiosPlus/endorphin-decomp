@@ -6298,3 +6298,35 @@ void __cdecl fn_00640AD0(void* self, double value) {
     mem_00924FF4(str_storage);
 }
 } // namespace lift_00640AD0
+
+// [0x00645CA0] sub_00645CA0 (138 bytes)
+namespace lift_00645CA0 {
+extern void* __thiscall ext_00645BB0(void* self, const void* other);
+
+// @name Unknown::copyCtor_00645CA0
+// @class Unknown
+// @summary Copy-constructs this object from src: installs vtable pointers at +0x00/+0x04/+0x08, copy-constructs the 0x18-element vector at +0x0C, copies 0x40 bytes at +0x1C..+0x5B, copies dwords at +0x5C and +0x60, and returns this.
+// @field Unknown +0x00 uint32_t vtablePtr0
+// @field Unknown +0x04 uint32_t vtablePtr1
+// @field Unknown +0x08 uint32_t vtablePtr2
+// @field Unknown +0x0C uint8_t vec_0x0C
+// @field Unknown +0x1C uint8_t data_0x1C[0x40]
+// @field Unknown +0x5C uint32_t field_0x5C
+// @field Unknown +0x60 uint32_t field_0x60
+void* __thiscall fn_00645CA0(void* self, const void* src) {
+    lift_field<uint32_t>(self, 0x00) = 0x0097D99Cu;
+    lift_field<uint32_t>(self, 0x04) = 0x0097D988u;
+    lift_field<uint32_t>(self, 0x08) = 0x0097D954u;
+
+    ext_00645BB0(static_cast<uint8_t*>(self) + 0x0C, static_cast<const uint8_t*>(src) + 0x0C);
+
+    for (uint32_t i = 0; i < 0x10; ++i) {
+        lift_field<uint32_t>(self, 0x1C + i * 4) = lift_field<const uint32_t>(src, 0x1C + i * 4);
+    }
+
+    lift_field<uint32_t>(self, 0x5C) = lift_field<const uint32_t>(src, 0x5C);
+    lift_field<uint32_t>(self, 0x60) = lift_field<const uint32_t>(src, 0x60);
+
+    return self;
+}
+} // namespace lift_00645CA0
