@@ -4392,3 +4392,40 @@ int32_t __cdecl fn_00528D80(const void* header) {
     }
 }
 } // namespace lift_00528D80
+
+// [0x00529120]
+namespace lift_00529120 {
+// @name swapBitmapChannelBytes
+// @summary Swaps byte 1 and byte 3 of each 4-byte pixel in a bitmap buffer when flag is zero.
+// @field Bitmap +0x04 int32_t width
+// @field Bitmap +0x08 int32_t height
+// @field Bitmap +0x28 uint8_t[] pixels
+
+
+extern int32_t __cdecl ext_00528D80(const void* header);
+
+void* __cdecl fn_00529120(void* bitmap, uint8_t skipSwap) {
+    uint8_t* base = static_cast<uint8_t*>(bitmap);
+    int32_t height = lift_field<int32_t>(base, 0x08);
+    int32_t width = lift_field<int32_t>(base, 0x04);
+
+    if (height <= 0) {
+        return bitmap;
+    }
+
+    for (int32_t y = 0; y < height; ++y) {
+        for (int32_t x = 0; x < width; ++x) {
+            int32_t stride = ext_00528D80(bitmap);
+            int32_t offset = stride * y + 4 * x;
+            uint8_t b1 = base[offset + 0x29];
+            uint8_t b3 = base[offset + 0x2b];
+            if (skipSwap == 0) {
+                base[offset + 0x29] = b3;
+                base[offset + 0x2b] = b1;
+            }
+        }
+    }
+
+    return bitmap;
+}
+} // namespace lift_00529120
