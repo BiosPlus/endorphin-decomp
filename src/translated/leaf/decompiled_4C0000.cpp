@@ -5386,3 +5386,68 @@ void fn_004C3F40() {
     ext_004CE4B0();
 }
 } // namespace lift_004C3F40
+
+// [0x004C2790] sub_004C2790 (246 bytes)
+namespace lift_004C2790 {
+// Known callee 0x0040ECB0: Unknown::PushBackString_0040ECB0 (push_back of one 28-byte std::string onto a vector-like {begin,end,capacity} container; fast path constructs in place, slow path defers to ext_0040EBF0.)
+extern void ext_0040ECB0(void* self, const void* value);
+// Known callee 0x00662880: uniqueKeyInList (Strips trailing delimiter-run from key, then rewrites key as prefix+index (index counting up from 1) while an equal string is present in the list.)
+extern void ext_00662880(void* container, void* key);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.) Used here as operator delete(ptr).
+extern void ext_006A5C5C(void* ptr);
+extern int mem_00AE29D0;
+extern int mem_00925134;  // IAT slot: MSVCR80!_invalid_parameter_noinfo
+extern int mem_00924FF4;  // IAT slot: MSVCP80 basic_string::~basic_string (thiscall)
+
+// @name uniqueNameAgainstOthers_004C2790
+// @summary Collects the names of all items in the global list except self (ecx), then uniquifies the key argument against them and frees the temporary name vector.
+// @field Unknown +0x34 void** itemsBegin
+// @field Unknown +0x38 void** itemsEnd
+void fn_004C2790(void* self, void* key) {
+    typedef void (*InvalidParamFn)(void);
+    typedef void (*DtorFn)(void* self);
+    typedef const void* (*GetStringFn)(void* self);
+
+    // Global object pointer; nothing to do if absent.
+    uint8_t* obj = *reinterpret_cast<uint8_t**>(&mem_00AE29D0);
+    if (obj == nullptr) {
+        return;
+    }
+
+    // Local std::vector<std::string> {begin, end, capacity}.
+    void* names[3] = {nullptr, nullptr, nullptr};
+
+    void** cur = *reinterpret_cast<void***>(obj + 0x34);
+    void** end = *reinterpret_cast<void***>(obj + 0x38);
+    if (cur > end) {
+        (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+    }
+
+    while (cur != end) {
+        if (cur > end) {
+            (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+        }
+        void* elem = *cur;
+        if (elem != self) {
+            // Virtual slot at +0x24 (index 9) returns the item's name string.
+            void** vtbl = *reinterpret_cast<void***>(elem);
+            GetStringFn getName = reinterpret_cast<GetStringFn>(vtbl[9]);
+            const void* value = getName(elem);
+            ext_0040ECB0(names, value);
+        }
+        ++cur;
+    }
+
+    ext_00662880(names, key);
+
+    // Destroy the temporary strings and free their buffer if one was allocated.
+    uint8_t* begin = static_cast<uint8_t*>(names[0]);
+    uint8_t* last = static_cast<uint8_t*>(names[1]);
+    if (begin != nullptr) {
+        for (uint8_t* p = begin; p != last; p += 0x1c) {
+            (*reinterpret_cast<DtorFn*>(&mem_00924FF4))(p);
+        }
+        ext_006A5C5C(begin);
+    }
+}
+} // namespace lift_004C2790
