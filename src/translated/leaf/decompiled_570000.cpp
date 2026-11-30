@@ -6221,3 +6221,86 @@ void* fn_005790C0(void* begin, void* end, void* dst) {
     return out;
 }
 } // namespace lift_005790C0
+
+// [0x00577060]
+namespace lift_00577060 {
+extern uint32_t ext_0063EFE0(void* self, const char* name);
+extern void ext_00427A60(void* iter);
+
+extern std::string mem_00B3D27C;
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_00924FC4;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00925134;
+
+namespace {
+
+struct CheckedVecIter {
+    void* container;
+    void* container2;
+    uint32_t* cur;
+};
+
+using StringGetterFn = const std::string* (__thiscall*)(void* self, std::string* out);
+
+static const std::string* call_string_getter_slot2(void* obj, std::string* out) {
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    StringGetterFn fn = reinterpret_cast<StringGetterFn>(vtbl[2]);
+    return fn(obj, out);
+}
+
+} // namespace
+
+// @name findNodeByName
+// @summary Recursively searches a node and its filtered children at +0x24 for a node whose item name matches the target string.
+// @field Node +0x24 uint32_t* children_begin
+// @field Node +0x28 uint32_t* children_end
+void* __thiscall fn_00577060(void* self, void* node, const std::string* targetName) {
+    // Keep original import/data references for differential tests.
+    (void)&mem_00924FF0;
+    (void)&mem_00924FC4;
+    (void)&mem_00924FF4;
+    (void)&mem_00925134;
+
+    uint32_t itemAddr = ext_0063EFE0(node, mem_00B3D27C.c_str());
+    void* item = reinterpret_cast<void*>(static_cast<uintptr_t>(itemAddr));
+
+    std::string tempName;
+    call_string_getter_slot2(item, &tempName);
+    if (tempName == *targetName) {
+        return node;
+    }
+
+    uint8_t* vec = reinterpret_cast<uint8_t*>(node) + 0x24;
+    CheckedVecIter it{
+        vec,
+        vec,
+        *reinterpret_cast<uint32_t**>(vec + 0x04),
+    };
+    ext_00427A60(&it);
+
+    for (;;) {
+        CheckedVecIter endIt{
+            vec,
+            vec,
+            *reinterpret_cast<uint32_t**>(vec + 0x08),
+        };
+        ext_00427A60(&endIt);
+
+        if (it.cur >= endIt.cur) {
+            break;
+        }
+
+        void* child = reinterpret_cast<void*>(static_cast<uintptr_t>(*it.cur));
+        void* found = fn_00577060(self, child, targetName);
+        if (found != nullptr) {
+            return found;
+        }
+
+        ++it.cur;
+        ext_00427A60(&it);
+    }
+
+    return nullptr;
+}
+} // namespace lift_00577060
