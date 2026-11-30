@@ -4851,3 +4851,100 @@ void __cdecl fn_007C6250(void* self, const float* mat3x3) {
     ext_007D5170(quat, mat4);
 }
 } // namespace lift_007C6250
+
+// [0x007CDDE0]
+namespace lift_007CDDE0 {
+extern uint32_t mem_00993860;
+extern uint32_t mem_0092A278;
+
+// @name sub_007CDDE0
+// @summary Computes constraint/solver step values and updates array buffers
+// @field Arg0 +0x00 float field_0x00
+// @field Arg0 +0x04 float field_0x04
+// @field Arg0 +0x08 float field_0x08
+// @field Ctx +0x10 float* field_0x10
+// @field Ctx +0x14 uint32_t field_0x14
+// @field Ctx +0x1c float* field_0x1c
+// @field Ctx +0x20 uint32_t field_0x20
+// @field Ctx +0x28 float* field_0x28
+// @field Ctx +0x2c uint32_t field_0x2c
+// @field Ctx +0x4c float* field_0x4c
+// @field Ctx +0x50 uint32_t field_0x50
+// @field Edi +0x04 float field_0x04
+// @field Edi +0x08 float field_0x08
+// @field Edi +0x0c float field_0x0c
+// @field Ebx +0x0c uint32_t field_0x0c
+// @field Ebx +0x10 float field_0x10
+// @field Ebx +0x28 float field_0x28
+// @field Ebx +0x2c float field_0x2c
+bool sub_007CDDE0(void* ecx_ptr, uint32_t edx_idx, void* edi_ptr, void* ebx_ptr, float* arg0) {
+    uint8_t* ecx_b = static_cast<uint8_t*>(ecx_ptr);
+    uint8_t* edi_b = static_cast<uint8_t*>(edi_ptr);
+    uint8_t* ebx_b = static_cast<uint8_t*>(ebx_ptr);
+
+    float edi_04 = *reinterpret_cast<float*>(edi_b + 0x04);
+    float ebx_2c = *reinterpret_cast<float*>(ebx_b + 0x2c);
+
+    if (ebx_2c > edi_04) {
+        float edi_08 = *reinterpret_cast<float*>(edi_b + 0x08);
+        float denom = arg0[0] * edi_04 + edi_08;
+        float inv_denom = 1.0f / denom;
+        float val = inv_denom - arg0[1];
+
+        uint32_t idx50 = *reinterpret_cast<uint32_t*>(ecx_b + 0x50) + edx_idx;
+        float* buf4c = *reinterpret_cast<float**>(ecx_b + 0x4c);
+        buf4c[idx50] = val;
+        if (buf4c[idx50] < 0.0f) {
+            buf4c[idx50] = 0.0f;
+        }
+
+        float out_val;
+        if (edi_08 == 0.0f) {
+            out_val = 1.0f - arg0[2];
+        } else {
+            out_val = (inv_denom * arg0[0] * edi_04) - arg0[2];
+        }
+
+        uint32_t idx14 = *reinterpret_cast<uint32_t*>(ecx_b + 0x14) + edx_idx;
+        float* buf10 = *reinterpret_cast<float**>(ecx_b + 0x10);
+        buf10[idx14] = out_val;
+
+        uint32_t idx2c = *reinterpret_cast<uint32_t*>(ecx_b + 0x2c) + edx_idx;
+        float* buf28 = *reinterpret_cast<float**>(ecx_b + 0x28);
+        buf28[idx2c] = *reinterpret_cast<float*>(ebx_b + 0x10);
+        return true;
+    }
+
+    float edi_0c = *reinterpret_cast<float*>(edi_b + 0x0c);
+    float ebx_28 = *reinterpret_cast<float*>(ebx_b + 0x28);
+    float ebx_10 = *reinterpret_cast<float*>(ebx_b + 0x10);
+    float temp = (-edi_0c) * ebx_28;
+    float ratio = (temp * arg0[0]) / (arg0[2] * ebx_10);
+    float one = *reinterpret_cast<float*>(&mem_00993860);
+    uint32_t flag = (fabsf(ratio) < one) ? 1u : 0u;
+    *reinterpret_cast<uint32_t*>(ebx_b + 0x0c) = flag;
+
+    double zero_d = static_cast<double>(*reinterpret_cast<float*>(&mem_0092A278));
+    if (static_cast<double>(ebx_28 * ebx_10) < zero_d) {
+        if (flag == 0) {
+            return false;
+        }
+    } else {
+        uint32_t idx20 = *reinterpret_cast<uint32_t*>(ecx_b + 0x20) + edx_idx;
+        float* buf1c = *reinterpret_cast<float**>(ecx_b + 0x1c);
+        buf1c[idx20] = temp;
+        if (*reinterpret_cast<uint32_t*>(ebx_b + 0x0c) == 0) {
+            return true;
+        }
+    }
+
+    uint32_t idx20 = *reinterpret_cast<uint32_t*>(ecx_b + 0x20) + edx_idx;
+    float* buf1c = *reinterpret_cast<float**>(ecx_b + 0x1c);
+    buf1c[idx20] = 0.0f;
+
+    uint32_t idx2c = *reinterpret_cast<uint32_t*>(ecx_b + 0x2c) + edx_idx;
+    float* buf28 = *reinterpret_cast<float**>(ecx_b + 0x28);
+    buf28[idx2c] = ebx_10;
+    return true;
+}
+} // namespace lift_007CDDE0

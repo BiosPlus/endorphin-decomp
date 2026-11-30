@@ -8,6 +8,14 @@
 // Recovered field layout for Ctx:
 namespace lifted_layout {
 struct Ctx_Fields {
+    // +0x10  float*                   field_0x10  (evidence: 0x007CDDE0)
+    // +0x14  uint32_t                 field_0x14  (evidence: 0x007CDDE0)
+    // +0x1C  float*                   field_0x1c  (evidence: 0x007CDDE0)
+    // +0x20  uint32_t                 field_0x20  (evidence: 0x007CDDE0)
+    // +0x28  float*                   field_0x28  (evidence: 0x007CDDE0)
+    // +0x2C  uint32_t                 field_0x2c  (evidence: 0x007CDDE0)
+    // +0x4C  float*                   field_0x4c  (evidence: 0x007CDDE0)
+    // +0x50  uint32_t                 field_0x50  (evidence: 0x007CDDE0)
     // +0x5F0 uint32_t field_0x5f0 passed to ext_007D8860  (evidence: 0x007CD050)
 };
 } // namespace lifted_layout
