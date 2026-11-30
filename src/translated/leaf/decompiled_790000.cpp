@@ -3976,3 +3976,90 @@ uint32_t fn_0079B3B0(void* self, uint32_t a2, uint32_t a3) {
     return 1;
 }
 } // namespace lift_0079B3B0
+
+// [0x0079BEF0]
+namespace lift_0079BEF0 {
+void* __thiscall ext_00722E20(void* self);
+void* __thiscall ext_0071F100(void* self);
+void* __cdecl ext_006A5C62(uint32_t size);
+void __thiscall ext_00782D00(void* self, uint32_t arg);
+void __thiscall ext_00784620(void* self, uint32_t arg);
+
+// @name Unknown::ctor_0079BEF0
+// @class Unknown
+// @summary Constructor setting vtables 0x995080/0x997670/0x99765C, initializing subobjects at +0x04 and +0xF54, zeroing scalar fields at +0xF6C..+0xF8A, and allocating three 0x14-byte helpers stored at +0xF64/+0xF68/+0xF74.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0xF50 uint32_t subobj_0xF50_vtable
+// @field Unknown +0xF54 uint8_t field_0xF54
+// @field Unknown +0xF5D uint32_t field_0xF5D
+// @field Unknown +0xF64 void* helper_0xF64
+// @field Unknown +0xF68 void* helper_0xF68
+// @field Unknown +0xF6C uint32_t field_0xF6C
+// @field Unknown +0xF70 uint32_t field_0xF70
+// @field Unknown +0xF74 void* helper_0xF74
+// @field Unknown +0xF78 uint8_t field_0xF78
+// @field Unknown +0xF7C uint32_t field_0xF7C
+// @field Unknown +0xF80 uint32_t field_0xF80
+// @field Unknown +0xF84 uint32_t field_0xF84
+// @field Unknown +0xF88 uint8_t field_0xF88
+// @field Unknown +0xF89 uint8_t field_0xF89
+// @field Unknown +0xF8A uint8_t field_0xF8A
+void* __thiscall fn_0079BEF0(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    *reinterpret_cast<uint32_t*>(base + 0x00) = 0x00995080u;
+    ext_00722E20(base + 0x04);
+
+    *reinterpret_cast<uint32_t*>(base + 0xF50) = 0x00995080u;
+    ext_0071F100(base + 0xF54);
+
+    *reinterpret_cast<uint32_t*>(base + 0xF70) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0xF6C) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0xF80) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0xF7C) = 0;
+
+    *reinterpret_cast<uint8_t*>(base + 0xF88) = 0;
+    *reinterpret_cast<uint8_t*>(base + 0xF89) = 0;
+    *reinterpret_cast<uint8_t*>(base + 0xF8A) = 0;
+
+    *reinterpret_cast<uint32_t*>(base + 0x00) = 0x00997670u;
+    *reinterpret_cast<uint32_t*>(base + 0x04) = 0x00997668u;
+    *reinterpret_cast<uint32_t*>(base + 0xF50) = 0x0099765Cu;
+
+    // First helper: allocate 0x14 bytes, init via 0x782D00 when allocation succeeds.
+    void* alloc1 = ext_006A5C62(0x14u);
+    void* helper1 = nullptr;
+    if (alloc1 != nullptr) {
+        ext_00782D00(alloc1, 0x14u);
+        helper1 = alloc1;
+    }
+    *reinterpret_cast<void**>(base + 0xF64) = helper1;
+
+    // Second helper: flag byte +0x11 of previous helper (mirrors original order), then allocate.
+    *reinterpret_cast<uint8_t*>(static_cast<uint8_t*>(helper1) + 0x11) = 1;
+    void* alloc2 = ext_006A5C62(0x14u);
+    void* helper2 = nullptr;
+    if (alloc2 != nullptr) {
+        ext_00782D00(alloc2, 0x14u);
+        helper2 = alloc2;
+    }
+    *reinterpret_cast<void**>(base + 0xF68) = helper2;
+
+    // Third helper: flag byte +0x11 of previous helper, allocate, init via 0x784620.
+    *reinterpret_cast<uint8_t*>(static_cast<uint8_t*>(helper2) + 0x11) = 1;
+    void* alloc3 = ext_006A5C62(0x14u);
+    void* helper3 = nullptr;
+    if (alloc3 != nullptr) {
+        ext_00784620(alloc3, 0x14u);
+        helper3 = alloc3;
+    }
+    *reinterpret_cast<void**>(base + 0xF74) = helper3;
+
+    *reinterpret_cast<uint8_t*>(base + 0xF78) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0xF84) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0xF5D) = 0;
+
+    return self;
+}
+} // namespace lift_0079BEF0
