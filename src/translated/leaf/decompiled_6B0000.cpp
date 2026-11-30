@@ -6271,3 +6271,42 @@ void fn_006B4AA0(void* self) {
     strDtor(strBuf);
 }
 } // namespace lift_006B4AA0
+
+// [0x006BA3D0]
+namespace lift_006BA3D0 {
+extern void ext_006A7270(void);
+extern int32_t __thiscall ext_006BA370(void* self, const char* needle, uint32_t offset);
+extern int32_t __fastcall ext_006B99C0(void* self);
+extern uint32_t __thiscall ext_006B9B40(void* self, uint32_t len, const uint8_t* src);
+
+extern char* (*mem_009252D0)(char*, const char*, size_t);
+extern char* (*mem_00925280)(char*, const char*, size_t);
+
+// @name Unknown::replaceSubstring_006BA3D0
+// @class Unknown
+// @summary Replaces the first occurrence of needle from offset with replacement in a 4096-byte stack buffer and updates the object's buffer.
+// @field Unknown +0x00 const char* buffer
+// @field Unknown +0x04 int32_t length
+extern uint8_t __thiscall fn_006BA3D0(void* self, const char* needle, const char* replacement, uint32_t offset) {
+    (void)&ext_006A7270;
+    char buf[0x1000];
+    int32_t pos = ext_006BA370(self, needle, offset);
+    if (pos >= 0x1000 || pos == -1) {
+        return 0;
+    }
+
+    const char* src = *reinterpret_cast<const char* const*>(self);
+    mem_009252D0(buf, src, static_cast<size_t>(pos));
+    buf[pos] = '\0';
+    std::strcat(buf, replacement);
+
+    int32_t totalLen = ext_006B99C0(self);
+    size_t needleLen = std::strlen(needle);
+    size_t tailLen = static_cast<size_t>(totalLen - pos) - needleLen;
+    const char* tail = *reinterpret_cast<const char* const*>(self) + pos + needleLen;
+    mem_00925280(buf, tail, tailLen);
+
+    ext_006B9B40(self, static_cast<uint32_t>(std::strlen(buf)), reinterpret_cast<const uint8_t*>(buf));
+    return 1;
+}
+} // namespace lift_006BA3D0
