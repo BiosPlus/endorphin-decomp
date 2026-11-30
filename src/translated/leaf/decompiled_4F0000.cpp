@@ -2985,3 +2985,74 @@ void fn_004F3690(void* self, uint32_t arg1, uint32_t arg2, uint8_t arg3) {
     }
 }
 } // namespace lift_004F3690
+
+// [0x004F0E70] sub_004F0E70 (318 bytes)
+namespace lift_004F0E70 {
+// Known callee 0x004F06C0: Unknown::eraseFromBeginToEnd8 (Validates that begin <= end on a vector-like container (fields +0x04/+0x08), then erases [begin, end) via ext_004F0340, using the container itself as both sentinels.)
+extern void ext_004F06C0(void* self);
+// Callee 0x00490690: sub_00490690 (54B). cdecl, 3 stack args (first, last, dest).
+extern void ext_00490690(const void* first, const void* last, void* dest);
+// Known callee 0x004AEF30: destroyRange_8byte (Iterates over a range of 8-byte objects [begin, end) and calls ext_00493D90 on each element.) stdcall (begin, end).
+extern void ext_004AEF30(void* begin, void* end);
+// Known callee 0x00599C10: sub_00599C10 (Auto-lifted identical-shape clone of 0x0044C4D0 (DWORD_RangeCopy_thiscall).) thiscall, 3 stack args (first, last, out); returns end in eax.
+extern void* ext_00599C10(void* self, const void* first, const void* last, void* out);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.) cdecl, one pointer arg (freed buffer).
+extern void ext_006A5C5C(void* block);
+// Known callee 0x00490640: Unknown::initElementRange8_00490640 (Resets the three range pointers of an 8-byte element buffer and allocates `count` elements; returns false when count is 0.) thiscall, one stack arg; returns bool in al.
+extern bool ext_00490640(void* self, uint32_t count);
+
+// @name Vector8::assignFrom_004F0E70
+// @class Vector8
+// @summary Copy-assigns an 8-byte-element vector from another (src): self-assign is a no-op, an empty source clears self via ext_004F06C0, otherwise reuses storage when it fits, else reallocates. Returns self.
+// @field Vector8 +0x04 uint8_t* field_0x04
+// @field Vector8 +0x08 uint8_t* field_0x08
+// @field Vector8 +0x0C uint8_t* field_0x0C
+void* fn_004F0E70(void* self, const void* src) {
+    if (self == src) {
+        return self;
+    }
+
+    uint8_t* const srcBegin = lift_field<uint8_t*>(src, 0x04);
+    uint8_t* const srcEnd = lift_field<uint8_t*>(src, 0x08);
+    const std::ptrdiff_t srcCount = (srcBegin != nullptr) ? (srcEnd - srcBegin) >> 3 : 0;
+    if (srcCount == 0) {
+        ext_004F06C0(self);
+        return self;
+    }
+
+    uint8_t* const begin = lift_field<uint8_t*>(self, 0x04);
+    const std::ptrdiff_t size = (begin != nullptr) ? (lift_field<uint8_t*>(self, 0x08) - begin) >> 3 : 0;
+
+    if (srcCount <= size) {
+        // Copy over the existing elements, destroy the old range, then shrink end to begin + count.
+        ext_00490690(srcBegin, srcEnd, begin);
+        ext_004AEF30(begin, lift_field<uint8_t*>(self, 0x08));
+        lift_field<uint8_t*>(self, 0x08) = begin + (srcCount << 3);
+        return self;
+    }
+
+    const std::ptrdiff_t capacity = (begin != nullptr) ? (lift_field<uint8_t*>(self, 0x0C) - begin) >> 3 : 0;
+    if (srcCount <= capacity) {
+        // Overwrite the first `size` elements, then append the rest of the source at the old end.
+        uint8_t* const tail = srcBegin + (size << 3);
+        ext_00490690(srcBegin, tail, begin);
+        uint8_t* const oldEnd = lift_field<uint8_t*>(self, 0x08);
+        lift_field<uint8_t*>(self, 0x08) =
+            static_cast<uint8_t*>(ext_00599C10(self, tail, srcEnd, oldEnd));
+        return self;
+    }
+
+    // Not enough capacity: destroy and release old storage, then allocate fresh and copy everything.
+    if (begin != nullptr) {
+        ext_004AEF30(begin, lift_field<uint8_t*>(self, 0x08));
+        ext_006A5C5C(begin);
+    }
+
+    if (ext_00490640(self, static_cast<uint32_t>(srcCount))) {
+        lift_field<uint8_t*>(self, 0x08) =
+            static_cast<uint8_t*>(ext_00599C10(self, srcBegin, srcEnd, lift_field<uint8_t*>(self, 0x04)));
+    }
+
+    return self;
+}
+} // namespace lift_004F0E70
