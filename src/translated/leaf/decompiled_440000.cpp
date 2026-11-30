@@ -5342,3 +5342,38 @@ void __thiscall sub_00444660(void* self) {
     send_msg(hwnd, 0x111d, 0, bg_color);
 }
 } // namespace lift_00444660
+
+// [0x0044C790] sub_0044C790 (159 bytes)
+namespace lift_0044C790 {
+// Known callee 0x004026E0: std_vector_string_Tidy (Destroys all std::string elements in a vector, frees the buffer, and resets pointers to null.)
+extern void ext_004026E0(void* this_ptr);
+// Known callee 0x005306A0: Unknown::selectEntryLocked (Acquires lock via vtable+0x1D8, calls selectEntryByName on +0x10/+0x9C, invokes vtable+0x154, and releases lock.)
+extern void ext_005306A0(void* self, const void* key);
+// Known callee 0x00530720: sub_00530720
+extern int ext_00530720(void* self, void* out);
+
+// @name Unknown::selectElementAtIndex
+// @class Unknown
+// @summary Fills a temporary vector from the child object at +0x68, and if index is in range, calls selectEntryLocked on the child with the element at that index; always tidies the temporary.
+// @field Unknown +0x68 void* field_0x68
+void fn_0044C790(void* self, uint32_t index) {
+    // Temporary: word 0 is unused by this path, words 1..3 are the vector's begin/end/cap.
+    uint32_t tmp[4] = {0, 0, 0, 0};
+    void* child = lift_field<void*>(self, 0x68);
+
+    ext_00530720(child, tmp);
+
+    uintptr_t begin = tmp[1];
+    uintptr_t end = tmp[2];
+
+    if (begin != 0) {
+        uint32_t count = static_cast<uint32_t>(static_cast<int32_t>(end - begin) / 28);
+        if (index < count) {
+            const void* elem = reinterpret_cast<const void*>(begin + static_cast<uintptr_t>(index) * 28);
+            ext_005306A0(lift_field<void*>(self, 0x68), elem);
+        }
+    }
+
+    ext_004026E0(tmp);
+}
+} // namespace lift_0044C790
