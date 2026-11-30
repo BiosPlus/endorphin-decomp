@@ -7119,3 +7119,73 @@ void __thiscall fn_00480A10(void* self) {
     }
 }
 } // namespace lift_00480A10
+
+// [0x00486520] sub_00486520 (320 bytes)
+namespace lift_00486520 {
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* p);
+// Known callee 0x00678DE0: sub_00678DE0 (Auto-lifted identical-shape clone of 0x00503CD0 (fn_00503CD0).)
+extern void ext_00678DE0(void* self);
+// Known callee 0x00665810: sub_00665810 (Stores address of mem_00987A04 into field at offset +0x0.)
+extern void __fastcall ext_00665810(void* self);
+
+// @name Unknown::ReleaseOwnedBuffers_00486520
+// @class Unknown
+// @summary Frees each owned pointer slot (+0xA4, +0x94, +0x84, +0x74, +0x64, +0x54, +0x40, +0x1C) and zeroes its slot group, resets the +0x28 sub-object via fn_00503CD0, then calls fn_00665810 on this.
+// @field Unknown +0x1c void* field_0x1c
+// @field Unknown +0x20 void* field_0x20
+// @field Unknown +0x24 void* field_0x24
+// @field Unknown +0x40 void* field_0x40
+// @field Unknown +0x44 void* field_0x44
+// @field Unknown +0x48 void* field_0x48
+// @field Unknown +0x54 void* field_0x54
+// @field Unknown +0x58 void* field_0x58
+// @field Unknown +0x5c void* field_0x5c
+// @field Unknown +0x64 void* field_0x64
+// @field Unknown +0x68 void* field_0x68
+// @field Unknown +0x6c void* field_0x6c
+// @field Unknown +0x74 void* field_0x74
+// @field Unknown +0x78 void* field_0x78
+// @field Unknown +0x7c void* field_0x7c
+// @field Unknown +0x84 void* field_0x84
+// @field Unknown +0x88 void* field_0x88
+// @field Unknown +0x8c void* field_0x8c
+// @field Unknown +0x94 void* field_0x94
+// @field Unknown +0x98 void* field_0x98
+// @field Unknown +0x9c void* field_0x9c
+// @field Unknown +0xa4 void* field_0xa4
+// @field Unknown +0xa8 void* field_0xa8
+// @field Unknown +0xac void* field_0xac
+void __thiscall fn_00486520(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    auto f = [&](int off) -> void*& { return *reinterpret_cast<void**>(base + off); };
+
+    if (f(0xa4)) ext_006A5C5C(f(0xa4));
+    f(0xa4) = nullptr; f(0xa8) = nullptr; f(0xac) = nullptr;
+
+    if (f(0x94)) ext_006A5C5C(f(0x94));
+    f(0x94) = nullptr; f(0x98) = nullptr; f(0x9c) = nullptr;
+
+    if (f(0x84)) ext_006A5C5C(f(0x84));
+    f(0x84) = nullptr; f(0x88) = nullptr; f(0x8c) = nullptr;
+
+    if (f(0x74)) ext_006A5C5C(f(0x74));
+    f(0x74) = nullptr; f(0x78) = nullptr; f(0x7c) = nullptr;
+
+    if (f(0x64)) ext_006A5C5C(f(0x64));
+    f(0x64) = nullptr; f(0x68) = nullptr; f(0x6c) = nullptr;
+
+    if (f(0x54)) ext_006A5C5C(f(0x54));
+    f(0x54) = nullptr; f(0x58) = nullptr; f(0x5c) = nullptr;
+
+    // Sub-object at +0x28: its slots are +0x40, +0x44, +0x48 of this.
+    if (f(0x40)) ext_006A5C5C(f(0x40));
+    f(0x40) = nullptr; f(0x44) = nullptr; f(0x48) = nullptr;
+    ext_00678DE0(base + 0x28);
+
+    if (f(0x1c)) ext_006A5C5C(f(0x1c));
+    f(0x1c) = nullptr; f(0x20) = nullptr; f(0x24) = nullptr;
+
+    ext_00665810(base);
+}
+} // namespace lift_00486520
