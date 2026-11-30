@@ -8,7 +8,9 @@
 // Recovered field layout for MultiSymbolMap:
 namespace lifted_layout {
 struct MultiSymbolMap_Fields {
-    // +0x8   uint32_t                 field_0x08  (evidence: 0x005A55B0)
-    // +0xC   uint32_t                 field_0x0C  (evidence: 0x005A55B0)
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x005A55B0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void**                   m_mapsBegin  (evidence: 0x005A2CF0) // CONFLICT: multiple definitions at +0x8
+    // +0xC   uint32_t                 field_0x0C  (evidence: 0x005A55B0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void**                   m_mapsEnd  (evidence: 0x005A2CF0) // CONFLICT: multiple definitions at +0xC
 };
 } // namespace lifted_layout

@@ -59,3 +59,39 @@ void __thiscall fn_005A55B0(void* self, void* out) {
     }
 }
 } // namespace lift_005A55B0
+
+// [0x005A2CF0]
+namespace lift_005A2CF0 {
+// @name MultiSymbolMap::findSymbol
+// @class MultiSymbolMap
+// @summary Iterates through registered symbol maps and returns the first non-null lookup result for the given key.
+// @field MultiSymbolMap +0x08 void** m_mapsBegin
+// @field MultiSymbolMap +0x0C void** m_mapsEnd
+
+
+extern void* ext_005DF5C0(void* self, const void* key);
+extern void ext_0040ECB0(void* self, const void* value);
+extern void ext_00673C20(void* self);
+extern uint32_t mem_00924FE0;
+extern uint32_t mem_00925134;
+
+void* __thiscall fn_005A2CF0(void* self, const void* key) {
+    (void)ext_0040ECB0;
+    (void)ext_00673C20;
+    (void)mem_00924FE0;
+    (void)mem_00925134;
+
+    void** it = lift_field<void**>(self, 0x08);
+    void** end = lift_field<void**>(self, 0x0C);
+
+    while (it != end) {
+        void* result = ext_005DF5C0(*it, key);
+        if (result != nullptr) {
+            return result;
+        }
+        ++it;
+    }
+
+    return nullptr;
+}
+} // namespace lift_005A2CF0
