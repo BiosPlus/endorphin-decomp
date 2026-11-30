@@ -6212,3 +6212,46 @@ void* __thiscall fn_004B1010(void* self, void* xmlNode) {
     return xmlNode;
 }
 } // namespace lift_004B1010
+
+// [0x004B6F40]
+namespace lift_004B6F40 {
+extern uint32_t mem_00A9F838;
+extern uint32_t mem_00A9F7BC;
+extern uint32_t mem_00A9F7C0;
+extern uint32_t mem_00A9F6F8;
+extern uint32_t mem_00924FF0;
+
+extern void* __thiscall ext_00640110(void* self, uint32_t arg);
+extern void __thiscall ext_00427550(void* self, const char* name);
+
+// @name Unknown::appendFourNameChildren_004B6F40
+// @class Unknown
+// @summary Appends four named children to out; each child's name is the C string of a std::string member of self (+0x04, +0x20, +0x3c, +0x58).
+// @field Unknown +0x04 std::string field_0x04
+// @field Unknown +0x20 std::string field_0x20
+// @field Unknown +0x3c std::string field_0x3c
+// @field Unknown +0x58 std::string field_0x58
+void* __thiscall fn_004B6F40(void* self, void* out) {
+    using CStrFn = const char* (__thiscall*)(void*);
+    auto c_str = reinterpret_cast<CStrFn>(mem_00924FF0);
+    auto* base = static_cast<uint8_t*>(self);
+
+    void* child = ext_00640110(out, mem_00A9F838);
+    const char* name0 = c_str(base + 0x04);
+    ext_00427550(&child, name0);
+
+    child = ext_00640110(out, mem_00A9F7BC);
+    const char* name1 = c_str(base + 0x20);
+    ext_00427550(&child, name1);
+
+    child = ext_00640110(out, mem_00A9F7C0);
+    const char* name2 = c_str(base + 0x3c);
+    ext_00427550(&child, name2);
+
+    child = ext_00640110(out, mem_00A9F6F8);
+    const char* name3 = c_str(base + 0x58);
+    ext_00427550(&child, name3);
+
+    return out;
+}
+} // namespace lift_004B6F40
