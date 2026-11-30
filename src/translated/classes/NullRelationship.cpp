@@ -140,3 +140,38 @@ void __thiscall NullRelationship_vfunc_42(void* self, const float* v) {
     }
 }
 } // namespace lift_00645940
+
+// [0x00645AD0]
+namespace lift_00645AD0 {
+// @name NullRelationship::vfunc_47
+// @class NullRelationship
+// @summary Computes a 4x4 transform matrix by multiplying field_0x6c with either field_0x68's matrix or identity.
+// @field NullRelationship +0x68 void* field_0x68
+// @field NullRelationship +0x6c float[16] field_0x6c
+
+
+extern uint32_t ext_00647F00(void* self);
+extern void* __thiscall ext_004875A0(void* self, void* out_tmp, void* rhs);
+
+void __thiscall fn_00645AD0(void* self, float* out_matrix) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    void* target = *reinterpret_cast<void**>(base + 0x68);
+    if (target != nullptr) {
+        const float* src = reinterpret_cast<const float*>(ext_00647F00(target));
+        for (int i = 0; i < 16; ++i) {
+            out_matrix[i] = src[i];
+        }
+    } else {
+        for (int i = 0; i < 16; ++i) {
+            out_matrix[i] = (i % 5 == 0) ? 1.0f : 0.0f;
+        }
+    }
+
+    float tmp[16];
+    const float* result = reinterpret_cast<const float*>(
+        ext_004875A0(base + 0x6C, tmp, out_matrix));
+    for (int i = 0; i < 16; ++i) {
+        out_matrix[i] = result[i];
+    }
+}
+} // namespace lift_00645AD0

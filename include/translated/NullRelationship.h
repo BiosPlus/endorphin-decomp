@@ -14,7 +14,9 @@ struct NullRelationship_Fields {
     // +0x0   void*                    vtable  (evidence: 0x00646220) // CONFLICT: multiple definitions at +0x0
     // +0x10  uint32_t                 field_0x10  (evidence: 0x00645730, 0x00645880, 0x00645940)
     // +0x14  uint32_t                 field_0x14  (evidence: 0x00645730, 0x00645880, 0x00645940)
-    // +0x68  uint32_t                 field_0x68  (evidence: 0x00645570, 0x00645A80)
-    // +0x6C  uint32_t                 field_0x6c[16]  (evidence: 0x00645570)
+    // +0x68  uint32_t                 field_0x68  (evidence: 0x00645570, 0x00645A80) // CONFLICT: multiple definitions at +0x68
+    // +0x68  void*                    field_0x68  (evidence: 0x00645AD0) // CONFLICT: multiple definitions at +0x68
+    // +0x6C  float[16]                field_0x6c  (evidence: 0x00645AD0) // CONFLICT: multiple definitions at +0x6C
+    // +0x6C  uint32_t                 field_0x6c[16]  (evidence: 0x00645570) // CONFLICT: multiple definitions at +0x6C
 };
 } // namespace lifted_layout
