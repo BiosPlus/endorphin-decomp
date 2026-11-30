@@ -5791,3 +5791,47 @@ void fn_00468920(void* self, uint32_t arg0) {
     ext_00666670(reinterpret_cast<void*>(static_cast<uintptr_t>(handlerAddr)), result);
 }
 } // namespace lift_00468920
+
+// [0x00468890] sub_00468890 (135 bytes)
+namespace lift_00468890 {
+// Known callee 0x0046FD70: Unknown::getPairFrom268Chain (thiscall; writes two DWORDs into out[2] and returns out).
+extern void* ext_0046FD70(void* self, uint32_t* out);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (cdecl; takes a size and returns a freshly allocated pointer).
+extern void* ext_006A5C62(uint32_t size);
+// Known callee 0x0048E200: sub_0048E200 (thiscall; initializes base object, stores two args, returns self).
+extern void* ext_0048E200(void* self, uint32_t arg0, uint32_t arg1);
+// Known callee 0x00666670: Unknown::DispatchOrDrain_00666670 (thiscall, one stack arg, callee-cleans).
+extern void ext_00666670(void* self, void* arg0);
+
+// @name Unknown::replaceChildIfPairChanged_00468890
+// @class Unknown
+// @summary If the enabled flag at +0x10 is set and the child at +0x14 does not yield arg0 as its first pair DWORD, allocates a 0x1C object, initializes it from the child and arg0, then forwards the result to the handler at +0x38.
+// @field Unknown +0x10 uint8_t field_0x10
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x38 uint32_t field_0x38
+void fn_00468890(void* self, uint32_t arg0) {
+    // The MSVC SEH frame (fs:[0] push/pop) from the original prologue/epilogue is omitted;
+    // no exception handling is modeled here.
+    if (lift_field<uint8_t>(self, 0x10) == 0) {
+        return;
+    }
+
+    const uint32_t childAddr = lift_field<uint32_t>(self, 0x14);
+    void* child = reinterpret_cast<void*>(static_cast<uintptr_t>(childAddr));
+
+    uint32_t pair[2] = {0, 0};
+    const uint32_t* pairOut = static_cast<const uint32_t*>(ext_0046FD70(child, pair));
+    if (*pairOut == arg0) {
+        return;
+    }
+
+    void* result = nullptr;
+    void* allocated = ext_006A5C62(0x1C);
+    if (allocated != nullptr) {
+        result = ext_0048E200(allocated, childAddr, arg0);
+    }
+
+    const uint32_t handlerAddr = lift_field<uint32_t>(self, 0x38);
+    ext_00666670(reinterpret_cast<void*>(static_cast<uintptr_t>(handlerAddr)), result);
+}
+} // namespace lift_00468890
