@@ -4091,3 +4091,64 @@ bool fn_0063EC90(void* self, const char* name, void* arg, void* iter) {
     }
 }
 } // namespace lift_0063EC90
+
+// [0x0063F530] sub_0063F530 (197 bytes)
+namespace lift_0063F530 {
+// Known callee 0x0063EC90: Unknown::findNamedEntry_0063EC90 (Scan the pointer vector at this+0x28..+0x2C with iterator iter; return true for the first entry whose name equals `name` and whose vfunc[3](arg) accepts `arg`.)
+extern bool __thiscall ext_0063EC90(void* self, uint32_t name, uint32_t arg, void* iter);
+extern uint32_t mem_00A9B148;
+extern int mem_00925134;
+
+// @name Unknown::findNamedEntryValue_0063F530
+// @class Unknown
+// @summary Run the named-entry finder count+1 times on a shared cursor (advancing 4 bytes between hits) and return the 32-bit value at the final cursor; returns mem_00A9B148 when any lookup fails.
+// @field Unknown +0x28 uintptr_t entriesBegin
+// @field Unknown +0x2C uintptr_t entriesEnd
+
+// Iterator block passed by address to ext_0063EC90.
+// container: address of the vector descriptor (this+0x24); cur: current slot address.
+struct EntryIter {
+    uintptr_t container;
+    uintptr_t cur;
+};
+
+[[noreturn]] static void invalid_param() {
+    (void)&mem_00925134;
+    std::abort();
+}
+
+uint32_t __thiscall fn_0063F530(void* self, uint32_t name, uint32_t count, uint32_t arg) {
+    EntryIter iter{};
+    iter.container = reinterpret_cast<uintptr_t>(self) + 0x24;
+    iter.cur = lift_field<uintptr_t>(self, 0x28);
+    if (iter.cur > lift_field<uintptr_t>(self, 0x2C)) {
+        invalid_param();
+    }
+
+    for (uint32_t i = 0; i < count; ++i) {
+        if (!ext_0063EC90(self, name, arg, &iter)) {
+            return mem_00A9B148;
+        }
+        auto* cont = reinterpret_cast<uint8_t*>(iter.container);
+        if (cont == nullptr) {
+            invalid_param();
+        }
+        if (iter.cur >= lift_field<uintptr_t>(cont, 8)) {
+            invalid_param();
+        }
+        iter.cur += 4;
+    }
+
+    if (!ext_0063EC90(self, name, arg, &iter)) {
+        return mem_00A9B148;
+    }
+    auto* cont = reinterpret_cast<uint8_t*>(iter.container);
+    if (cont == nullptr) {
+        invalid_param();
+    }
+    if (iter.cur >= lift_field<uintptr_t>(cont, 8)) {
+        invalid_param();
+    }
+    return *reinterpret_cast<uint32_t*>(iter.cur);
+}
+} // namespace lift_0063F530
