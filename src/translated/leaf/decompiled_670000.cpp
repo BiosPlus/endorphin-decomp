@@ -5909,3 +5909,44 @@ void fn_00675110(uint32_t self) {
     reinterpret_cast<str_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(self);
 }
 } // namespace lift_00675110
+
+// [0x0067C550]
+namespace lift_0067C550 {
+extern double ext_006A6EA4(double y, double x);
+extern double ext_006A73C0(double v);
+extern const double mem_00957788;
+extern const float mem_00957754;
+extern const float mem_0098C634;
+extern const double mem_0098C5F8;
+
+// @name Vec3::angleXZ
+// @class Vec3
+// @summary Returns the angle in [0, 2*pi) of the (x, z) components via atan2/atan.
+// @field Vec3 +0x00 float x
+// @field Vec3 +0x08 float z
+float sub_0067C550(void *self)
+{
+    float x = lift_field<float>(self, 0x0);
+    float z = lift_field<float>(self, 0x8);
+
+    if (x > 0.0) {
+        float r = (float)ext_006A6EA4((double)z, (double)x);
+        if (z < 0.0) {
+            r = (float)((double)r + mem_00957788);
+        }
+        return r;
+    }
+    if (x == 0.0) {
+        if (0.0 < z) {
+            return mem_00957754;
+        }
+        return mem_0098C634;
+    }
+    if (x < 0.0) {
+        float q = z / x;
+        float r = (float)ext_006A73C0((double)q);
+        return (float)((double)r + mem_0098C5F8);
+    }
+    return 0.0f;
+}
+} // namespace lift_0067C550
