@@ -4808,3 +4808,92 @@ void __thiscall sub_004C4440(uint8_t* self, void* arg0)
     ext_004275E0(self, (void*)(uintptr_t)ext_0063EFE0(esi, mem_00945328));
 }
 } // namespace lift_004C4440
+
+// [0x004CFCE0] sub_004CFCE0 (216 bytes)
+namespace lift_004CFCE0 {
+// Known callee 0x00594640: sub_00594640 (Member forwarding thunk: loads subobject pointer at +0x26C and tail-calls sub_0047A580.)
+// Called as thiscall-style: ecx = self, one stack argument (index); returns eax.
+extern void* ext_00594640(void* self, uint32_t arg);
+// Known callee 0x00594000: sub_00594000 (Returns global pointer value from mem_00B40D08.)
+extern void* ext_00594000(void);
+// Known callee 0x00586AD0: Unknown::ApplyToChildTree (Forwards (a0, a1, a2) to the sub-object at this+0x0C, then recursively applies the same call to every child pointer stored in the vector at this+0x80..this+0x84.)
+extern void ext_00586AD0(void* self, uint32_t a0, uint32_t a1, uint32_t a2);
+// Known callee 0x00586A50: forwardToChildAndRecurseRange (Forwards (arg0, arg1) to the sub-object at this+0x0C via 0x00528BB0, then recursively calls itself on each DWORD pointer in the range [this->field_0x80, this->field_0x84).)
+extern void ext_00586A50(void* self, uint32_t arg0, uint32_t arg1);
+
+// IAT slot for MSVCR80!_invalid_parameter_noinfo (called via `call dword ptr [0x925134]`).
+extern void* mem_00925134;
+// .rdata u32 0x0000000D (compared against [owner->+0x26C]->+0x538).
+extern uint32_t mem_009849C0;
+
+static inline uint32_t as_u32(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+// Calls the CRT invalid-parameter handler through its IAT slot. It does not return in practice.
+static void invalid_parameter() {
+    using Fn = void (*)();
+    (*reinterpret_cast<Fn*>(&mem_00925134))();
+}
+
+// @name Unknown::updateIndexedAndDispatch
+// @class Unknown
+// @summary Validates index field_0x170 against field_0x174, stores the element pointer, index-derived DWORD and float into the out struct, and when the flag at +0x17C is set, dispatches two child-tree calls.
+// @field Unknown +0x170 uint32_t field_0x170
+// @field Unknown +0x174 uint32_t field_0x174
+// @field Unknown +0x17C uint8_t field_0x17c
+// @field Unknown +0x180 uint32_t field_0x180
+// @field Unknown +0x18C float field_0x18c
+void __fastcall fn_004CFCE0(void* out, void* self) {
+    auto* const obj = static_cast<unsigned char*>(self);
+
+    // Bounds checks: [+0x170] must be <= [+0x174] at entry; if equal there is nothing to do.
+    const uint32_t endAtEntry = lift_field<uint32_t>(obj, 0x174);
+    if (lift_field<uint32_t>(obj, 0x170) > endAtEntry) {
+        invalid_parameter();
+    }
+    if (lift_field<uint32_t>(obj, 0x170) > lift_field<uint32_t>(obj, 0x174)) {
+        invalid_parameter();
+    }
+    if (lift_field<uint32_t>(obj, 0x170) == endAtEntry) {
+        return;
+    }
+
+    // Element pointer from the global accessor; also used as the base for the child-tree call below.
+    void* const elem = ext_00594000();
+    if (lift_field<uint32_t>(obj, 0x170) >= lift_field<uint32_t>(obj, 0x174)) {
+        invalid_parameter();
+    }
+    const uint32_t idx = lift_field<uint32_t>(obj, 0x170);
+    void* const elemResult = ext_00594640(elem, idx);
+
+    // Out struct: { pointer, DWORD, float }.
+    lift_field<void*>(out, 0x00) = elemResult;
+    lift_field<uint32_t>(out, 0x04) = lift_field<uint32_t>(obj, 0x180);
+    lift_field<float>(out, 0x08) = lift_field<float>(obj, 0x18C);
+
+    if (lift_field<unsigned char>(obj, 0x17C) == 0) {
+        return;
+    }
+
+    // Flag = (owner->+0x26C->+0x538 < 0x0D), unsigned.
+    void* const owner = ext_00594000();
+    void* const sub = lift_field<void*>(owner, 0x26C);
+    const uint32_t countField = lift_field<uint32_t>(sub, 0x538);
+    const uint8_t flag = (countField < static_cast<uint32_t>(mem_009849C0)) ? 1u : 0u;
+
+    // The original stores the flag byte into the stack argument slot (the `self` argument) and then
+    // reloads it as a DWORD, so the upper 24 bits are still those of `self`. Reproduced exactly.
+    const uint32_t flagArg = (as_u32(self) & 0xFFFFFF00u) | flag;
+
+    const uint32_t childArg = as_u32(elem) + 0x168u;
+
+    // First dispatch: this = out->ptr + 4, args (0x200000, flagArg, elem + 0x168).
+    void* const thisA = static_cast<unsigned char*>(lift_field<void*>(out, 0x00)) + 0x04;
+    ext_00586AD0(thisA, 0x00200000u, flagArg, childArg);
+
+    // Second dispatch: this = out->ptr + 4 (reloaded), args (0x200000, flagArg).
+    void* const thisB = static_cast<unsigned char*>(lift_field<void*>(out, 0x00)) + 0x04;
+    ext_00586A50(thisB, 0x00200000u, flagArg);
+}
+} // namespace lift_004CFCE0
