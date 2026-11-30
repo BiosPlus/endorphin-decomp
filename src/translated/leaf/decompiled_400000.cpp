@@ -112,6 +112,7 @@ void fn_004064B0(void* self, int edx_unused, int a1, int a2) {
 } // namespace lift_005694F0
 } // namespace lift_004064B0
 #include <cmath>
+#include <cstdlib>
 
 // [0x00403400] sub_00403400 (30 bytes)
 namespace lift_00403400 {
@@ -7567,3 +7568,182 @@ void __thiscall fn_0040F320(void* self, int32_t nNewSize, int32_t nGrowBy) {
     lift_field<int32_t>(self, 0x08) = nNewSize;
 }
 } // namespace lift_0040F320
+
+// [0x00405730]
+namespace lift_00405730 {
+// @name sub_00405730
+// @summary Updates an item's integer field and three string fields from four edit controls
+// @field this +0x1c4 uint8_t[1] field_0x1c4
+// @field this +0x218 uint8_t[1] field_0x218
+// @field this +0x26c uint8_t[1] field_0x26c
+// @field this +0x50c uint8_t[1] nameEditCtrl
+// @field this +0x564 uint8_t* itemsBegin
+// @field this +0x568 uint8_t* itemsEnd
+
+
+
+    void ext_006A5F4A(void* self, void* outCStr);
+    extern uintptr_t mem_009242FC; // MFC80!ord_310 (CString::CString)
+    extern uintptr_t mem_00924FE8; // MSVCP80 std::string::string()
+    extern uintptr_t mem_00924300; // MFC80!ord_876 (CString::operator const char*)
+    extern uintptr_t mem_00924FD4; // MSVCP80 std::string::operator=(const char*)
+    extern uintptr_t mem_00925134; // MSVCR80!_invalid_parameter_noinfo
+    extern uintptr_t mem_00924FF0; // MSVCP80 std::string::c_str()
+    extern uintptr_t mem_009251E4; // MSVCR80!atoi
+    extern uintptr_t mem_00924FDC; // MSVCP80 std::string::operator=(const std::string&)
+    extern uintptr_t mem_00924FF4; // MSVCP80 std::string::~string()
+    extern uintptr_t mem_009242F4; // MFC80!ord_578 (CString::~CString)
+
+static uint8_t* get_item_ptr(void* self, int32_t index) {
+    auto invalidParam = reinterpret_cast<void(__cdecl*)()>(mem_00925134);
+    uint8_t* begin = lift_field<uint8_t*>(self, 0x564);
+    if (!begin) {
+        invalidParam();
+    } else {
+        uint8_t* end = lift_field<uint8_t*>(self, 0x568);
+        ptrdiff_t count = (end - begin) / 0x58;
+        if (static_cast<uint32_t>(index) >= static_cast<uint32_t>(count)) {
+            invalidParam();
+        }
+    }
+    return lift_field<uint8_t*>(self, 0x564) + static_cast<ptrdiff_t>(index) * 0x58;
+}
+
+void __thiscall fn_00405730(void* self, int32_t index) {
+    if (index < 0) {
+        return;
+    }
+
+    (void)mem_009242FC;
+    (void)mem_00924FE8;
+    (void)mem_00924300;
+    (void)mem_00924FD4;
+    (void)mem_00924FF0;
+    (void)mem_009251E4;
+    (void)mem_00924FDC;
+    (void)mem_00924FF4;
+    (void)mem_009242F4;
+
+    const char* cstr = nullptr;
+    std::string tempStr;
+
+    ext_006A5F4A(static_cast<uint8_t*>(self) + 0x1c4, &cstr);
+    tempStr = cstr ? cstr : "";
+    uint8_t* item = get_item_ptr(self, index);
+    *reinterpret_cast<int32_t*>(item) = std::atoi(tempStr.c_str());
+
+    const size_t ctrlOffsets[3] = {0x218, 0x26c, 0x50c};
+    const size_t itemOffsets[3] = {0x04, 0x20, 0x3c};
+    for (size_t i = 0; i < 3; ++i) {
+        ext_006A5F4A(static_cast<uint8_t*>(self) + ctrlOffsets[i], &cstr);
+        tempStr = cstr ? cstr : "";
+        uint8_t* targetItem = get_item_ptr(self, index);
+        *reinterpret_cast<std::string*>(targetItem + itemOffsets[i]) = tempStr;
+    }
+}
+} // namespace lift_00405730
+
+// [0x00408470]
+namespace lift_00408470 {
+extern int32_t __cdecl ext_00465B30(void);
+extern void __thiscall ext_00482080(void* thisp, uint32_t index, uint32_t value);
+extern void __thiscall ext_00451670(void* self, const uint32_t* target);
+extern void ext_00531AE0(void* self);
+extern void __thiscall ext_006A5FF2(void* self);
+extern void __cdecl ext_006A5C5C(void* p);
+extern void __thiscall ext_006A5EFC(void* self);
+extern void __fastcall ext_004153D0(void* self);
+extern void __thiscall ext_006A601C(void* self);
+extern void __thiscall ext_006A6016(void* self);
+
+extern void* mem_00ACDB40;
+
+// @name sub_00408470
+// @summary Destructor that resets vtable pointers, unregisters from global containers, destroys owned subobjects/vectors, and calls base destructors.
+// @field Self +0x000 void* vtable_0
+// @field Self +0x0A4 void* vtable_A4
+// @field Self +0x0A8 void* vtable_A8
+// @field Self +0x0AC void* vtable_AC
+// @field Self +0x0B0 void* vtable_B0
+// @field Self +0x0B8 char[0x70] subobj_B8
+// @field Self +0x128 char[0x70] subobj_128
+// @field Self +0x198 char[0x54] subobj_198
+// @field Self +0x1EC char[0x54] subobj_1EC
+// @field Self +0x240 char[0x54] subobj_240
+// @field Self +0x294 char[0x54] subobj_294
+// @field Self +0x2E8 void* owned_2E8
+// @field Self +0x2EC void* owned_2EC
+// @field Self +0x2F0 void* owned_2F0
+// @field Self +0x2F4 void* owned_2F4
+// @field Self +0x2F8 char[0x54] subobj_2F8
+// @field Self +0x34C char[0x54] subobj_34C
+// @field Self +0x3A0 char[0x54] subobj_3A0
+// @field Self +0x3F4 char[0x54] subobj_3F4
+// @field Self +0x448 char[0x5C] subobj_448
+// @field Self +0x4A4 void* vec_4A4_begin
+// @field Self +0x4A8 void* vec_4A4_end
+// @field Self +0x4AC void* vec_4A4_cap
+// @field Self +0x4B4 void* vec_4B4_begin
+// @field Self +0x4B8 void* vec_4B4_end
+// @field Self +0x4BC void* vec_4B4_cap
+// @field Self +0x4C0 void* subobj_4C0
+// @field Self +0x4C8 char[0x0C] ptr_vec_4C8
+void __thiscall fn_00408470(void* self)
+{
+    char* base = static_cast<char*>(self);
+
+    *reinterpret_cast<uint32_t*>(base + 0x000) = 0x0092A2C4u;
+    *reinterpret_cast<uint32_t*>(base + 0x0A4) = 0x0092A2B8u;
+    *reinterpret_cast<uint32_t*>(base + 0x0A8) = 0x0092A2B0u;
+    *reinterpret_cast<uint32_t*>(base + 0x0AC) = 0x0092A2A0u;
+    *reinterpret_cast<uint32_t*>(base + 0x0B0) = 0x0092A298u;
+
+    void* container = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00465B30()));
+    ext_00482080(container, 5u, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x0A4)));
+
+    if (mem_00ACDB40 != nullptr) {
+        uint32_t target = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x0A8));
+        ext_00451670(static_cast<char*>(mem_00ACDB40) + 0x17C, &target);
+    }
+
+    ext_00531AE0(base + 0x4C8);
+
+    *reinterpret_cast<uint32_t*>(base + 0x4C0) = 0x0092A23Cu;
+    ext_006A5FF2(base + 0x4C0);
+
+    static constexpr uint32_t kVecOffsets[] = { 0x4B4u, 0x4A4u };
+    for (uint32_t offset : kVecOffsets) {
+        void** vec = reinterpret_cast<void**>(base + offset);
+        if (vec[0] != nullptr) {
+            ext_006A5C5C(vec[0]);
+        }
+        vec[0] = nullptr;
+        vec[1] = nullptr;
+        vec[2] = nullptr;
+    }
+
+    static constexpr uint32_t kMfc741Offsets[] = { 0x448u, 0x3F4u, 0x3A0u, 0x34Cu, 0x2F8u };
+    for (uint32_t offset : kMfc741Offsets) {
+        ext_006A5EFC(base + offset);
+    }
+
+    using DeletingDtor = void (__thiscall*)(void*, int);
+    static constexpr uint32_t kOwnedOffsets[] = { 0x2F4u, 0x2F0u, 0x2ECu, 0x2E8u };
+    for (uint32_t offset : kOwnedOffsets) {
+        void* obj = *reinterpret_cast<void**>(base + offset);
+        if (obj != nullptr) {
+            void** vtable = *reinterpret_cast<void***>(obj);
+            reinterpret_cast<DeletingDtor>(vtable[1])(obj, 1);
+        }
+    }
+
+    static constexpr uint32_t kSub4153D0Offsets[] = { 0x294u, 0x240u, 0x1ECu, 0x198u };
+    for (uint32_t offset : kSub4153D0Offsets) {
+        ext_004153D0(base + offset);
+    }
+
+    ext_006A601C(base + 0x128);
+    ext_006A601C(base + 0x0B8);
+    ext_006A6016(base);
+}
+} // namespace lift_00408470
