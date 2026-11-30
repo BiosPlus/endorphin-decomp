@@ -6906,3 +6906,18 @@ extern void* __thiscall fn_006D5750(void* self, const char* name) {
     return item;
 }
 } // namespace lift_006D56C0
+
+// [0x006D9120]
+namespace lift_006D9120 {
+extern void ext_0077FB70(void* self, unsigned a1, unsigned a2, unsigned a3, unsigned a4, unsigned a5, unsigned a6, unsigned lo, unsigned hi);
+
+// @name Object::createDefaultColor
+// @class Object
+// @summary Constructs a Color4d in out with RGBA (0.8, 0.8, 0.8, 1.0) via Color4d::Color4d and returns out.
+void* fn_006D9120(void* self, void* out)
+{
+    (void)self;
+    ext_0077FB70(out, 0x9999999au, 0x3fe99999u, 0x9999999au, 0x3fe99999u, 0x9999999au, 0x3fe99999u, 0u, 0x3ff00000u);
+    return out;
+}
+} // namespace lift_006D9120
