@@ -3020,3 +3020,33 @@ void* fn_0069A7B0(void* self) {
     return self;
 }
 } // namespace lift_0069A7B0
+
+// [0x006977E0] sub_006977E0 (88 bytes)
+namespace lift_006977E0 {
+// Known callee 0x00697730: Unknown::rebuildVectorAndSumFloats_00697730 (Zeroes the float accumulator at +0x18, erases the whole [begin,end) range via ext_00596660, resizes the vector to the returned count via ext_004909E0, then sums every float element into +0x18 (also records begin at +0x14 and self at +0x10).)
+extern void ext_00697730(void* self);
+
+// @name Unknown::initAndRebuildSum_006977E0
+// @class Unknown
+// @summary Clears the begin/end/selfPtr/cursorStart fields, then calls ext_00697730 to rebuild the vector and sum its floats; returns this.
+// @field Unknown +0x04 uint32_t begin
+// @field Unknown +0x08 uint32_t end
+// @field Unknown +0x0C uint32_t field_0x0C
+// @field Unknown +0x10 uint32_t selfPtr
+// @field Unknown +0x14 uint32_t cursorStart
+void* fn_006977E0(void* self, uint32_t arg1, float arg2) {
+    lift_field<uint32_t>(self, 0x04) = 0u;
+    lift_field<uint32_t>(self, 0x08) = 0u;
+    lift_field<uint32_t>(self, 0x0C) = 0u;
+    lift_field<uint32_t>(self, 0x10) = 0u;
+    lift_field<uint32_t>(self, 0x14) = 0u;
+
+    // Original pushes arg1 and arg2 as stack arguments for the callee; the
+    // lifted callee takes only self and reads its state from the object.
+    (void)arg1;
+    (void)arg2;
+    ext_00697730(self);
+
+    return self;
+}
+} // namespace lift_006977E0
