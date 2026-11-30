@@ -8041,3 +8041,55 @@ uint8_t __thiscall fn_006679D0(void* self) {
     }
 }
 } // namespace lift_006679D0
+
+// [0x006632B0]
+namespace lift_006632B0 {
+void* ext_00403560(void* self, const void* src);
+void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
+
+extern uint32_t mem_00924270;
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924ED0;
+extern uint32_t mem_0092426C;
+extern uint32_t mem_00925058;
+extern uint32_t mem_0092500C;
+extern uint32_t mem_00924268;
+extern uint32_t mem_009241E0;
+
+// @name readFileToString
+// @summary Open a file, read its entire contents into a std::string, or throw a StringExceptionWithMember on failure.
+void fn_006632B0(const char* path, void* out_str) {
+    using CreateFileA_t = void*(__stdcall*)(const char*, uint32_t, uint32_t, void*, uint32_t, uint32_t, void*);
+    using GetFileSize_t = uint32_t(__stdcall*)(void*, uint32_t*);
+    using ReadFile_t = int(__stdcall*)(void*, void*, uint32_t, uint32_t*, void*);
+    using CloseHandle_t = int(__stdcall*)(void*);
+    using str_ctor_t = void*(__thiscall*)(void*, const char*);
+    using str_append_t = void*(__thiscall*)(void*, const char*);
+    using str_resize_t = void(__thiscall*)(void*, uint32_t);
+    using str_index_t = char*(__thiscall*)(void*, uint32_t);
+
+    void* handle = reinterpret_cast<CreateFileA_t>(mem_00924270)(
+        path, 0x80000000u, 1u, nullptr, 3u, 0x08000000u, nullptr);
+
+    if (handle == reinterpret_cast<void*>(static_cast<intptr_t>(-1))) {
+        uint8_t msg[0x1C];
+        reinterpret_cast<str_ctor_t>(mem_00924FE4)(msg, reinterpret_cast<const char*>(0x0095975C));
+        reinterpret_cast<str_append_t>(mem_00924ED0)(msg, path);
+        reinterpret_cast<str_append_t>(mem_00924ED0)(msg, reinterpret_cast<const char*>(0x009877E8));
+
+        uint8_t exc[0x28];
+        ext_00403560(exc, msg);
+        *reinterpret_cast<uint32_t*>(exc) = 0x009570DCu;
+        ext_006A6DD2(exc, reinterpret_cast<void*>(0x009F8908));
+        return;
+    }
+
+    uint32_t file_size = reinterpret_cast<GetFileSize_t>(mem_0092426C)(handle, nullptr);
+    reinterpret_cast<str_resize_t>(mem_00925058)(out_str, file_size);
+    char* buf = reinterpret_cast<str_index_t>(mem_0092500C)(out_str, 0);
+
+    uint32_t bytes_read = 0;
+    reinterpret_cast<ReadFile_t>(mem_00924268)(handle, buf, file_size, &bytes_read, nullptr);
+    reinterpret_cast<CloseHandle_t>(mem_009241E0)(handle);
+}
+} // namespace lift_006632B0
