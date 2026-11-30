@@ -3003,3 +3003,64 @@ void __thiscall fn_005EBAC0(void* self, void* arg) {
     }
 }
 } // namespace lift_005EBAC0
+
+// [0x005ED370]
+namespace lift_005ED370 {
+// @name sub_005ED370
+// @summary Recursively traverses nodes and inserts transformed entries into the map at this+0x2EC
+// @field Node +0x04 void* vtable
+// @field Node +0x8D uint8_t isLeaf
+// @field Node +0x1D4 void** childrenBegin
+// @field Node +0x1D8 void** childrenEnd
+// @field Self +0x2EC void* tree
+
+
+extern uint32_t mem_00B40640;
+extern void (*mem_00925134)();
+
+struct Matrix64 {
+    uint32_t words[16];
+};
+
+struct TreeEntry68 {
+    uint32_t head;
+    uint32_t words[16];
+};
+
+extern TreeEntry68* ext_005E2C70(TreeEntry68* out, void* node, Matrix64 mat);
+extern void* ext_005ED200(void* tree, void* outPair, const TreeEntry68* entry);
+
+void __thiscall sub_005ED370(void* self, void* node) {
+    if (!node) {
+        return;
+    }
+
+    if (lift_field<uint8_t>(node, 0x8D) != 0) {
+        void* subobj = static_cast<uint8_t*>(node) + 0x04;
+        void** vtable = *reinterpret_cast<void***>(subobj);
+        using GetMatrixFn = void(__thiscall*)(void*, Matrix64*, uint32_t, uint32_t);
+        auto getMatrix = reinterpret_cast<GetMatrixFn>(vtable[4]);
+
+        Matrix64 mat{};
+        getMatrix(subobj, &mat, 0, mem_00B40640);
+
+        TreeEntry68 sret{};
+        TreeEntry68* res = ext_005E2C70(&sret, node, mat);
+
+        TreeEntry68 entry = *res;
+        uint8_t outPair[8]{};
+        void* tree = static_cast<uint8_t*>(self) + 0x2EC;
+        ext_005ED200(tree, outPair, &entry);
+        return;
+    }
+
+    void** begin = lift_field<void**>(node, 0x1D4);
+    void** end = lift_field<void**>(node, 0x1D8);
+    if (begin > end) {
+        mem_00925134();
+    }
+    for (void** it = begin; it != end; ++it) {
+        sub_005ED370(self, *it);
+    }
+}
+} // namespace lift_005ED370
