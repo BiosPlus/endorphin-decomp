@@ -5695,3 +5695,65 @@ void fn_006B8090(void* self, void* arg) {
     lift_field<BYTE>(self, 0x1A8) = 1;
 }
 } // namespace lift_006B8090
+
+// [0x006BB440] sub_006BB440 (220 bytes)
+namespace lift_006BB440 {
+// Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk forwarding to sub_006B9970.)
+extern void ext_006B9D70(void* self);
+// Known callee 0x006B9D80: Unknown::initAssignCString_006B9D80 (Zero-initializes the object, assigns the C string argument to it, and returns this.)
+extern void* ext_006B9D80(void* self, const char* s);
+// Known callee 0x006E7460: sub_006E7460 (Getter returning int32_t field at offset +0x0.)
+extern int32_t ext_006E7460(void* self);
+
+// @name Unknown::dispatchTildeSegments_006BB440
+// @class Unknown
+// @summary Copies the C string argument into a temporary string object, splits it at '~' (terminating each piece in place), dispatches each non-empty piece through vtable slot 0x08, and returns the last dispatch result (0 if none).
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x04 int32_t field_0x04
+int32_t fn_006BB440(void* self, const char* s) {
+    // Temporary string object; its +0 field is the char* buffer. Size is over-allocated
+    // so the constructor/getter/destructor callees have room; only the callees touch it.
+    alignas(8) unsigned char tmp[0x40] = {};
+    ext_006B9D80(tmp, s);
+
+    using SlotFn = void (__thiscall*)(void* self);
+    using DispatchFn = int32_t (__thiscall*)(void* self, int32_t tag, char* segment, int32_t zero);
+
+    void** vtbl = lift_field<void**>(self, 0x00);
+
+    auto buffer = [&]() -> char* {
+        return reinterpret_cast<char*>(
+            static_cast<uintptr_t>(static_cast<uint32_t>(ext_006E7460(tmp))));
+    };
+    auto dispatch = [&](char* segment) -> int32_t {
+        auto fn = reinterpret_cast<DispatchFn>(vtbl[0x08 / sizeof(void*)]);
+        return fn(self, lift_field<int32_t>(self, 0x04), segment, 0);
+    };
+
+    int32_t result = 0;
+
+    reinterpret_cast<SlotFn>(vtbl[0x10 / sizeof(void*)])(self);
+
+    if (buffer()[0] != '\0') {
+        size_t start = 0;
+        size_t i = 0;
+        for (;;) {
+            if (buffer()[i] == '~') {
+                buffer()[i] = '\0';
+                result = dispatch(buffer() + start);
+                start = i + 1;
+            }
+            ++i;
+            if (buffer()[i] == '\0') {
+                break;
+            }
+        }
+        if (start != i) {
+            result = dispatch(buffer() + start);
+        }
+    }
+
+    ext_006B9D70(tmp);
+    return result;
+}
+} // namespace lift_006BB440
