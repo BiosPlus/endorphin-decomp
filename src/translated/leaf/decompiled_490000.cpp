@@ -42,6 +42,7 @@ void __thiscall fn_00495A20(uint8_t* self) {
 #include <cstdlib>
 #include <stdexcept>
 #include <cmath>
+#include <cstring>
 
 // [0x004940D0] sub_004940D0 (8 bytes)
 namespace lift_004940D0 {
@@ -7055,3 +7056,136 @@ void __thiscall fn_004964F0(void* self, void* targetParent, void* srcNode) {
     }
 }
 } // namespace lift_004964F0
+
+// [0x0049F540] sub_0049F540 (457 bytes)
+namespace lift_0049F540 {
+extern uint32_t ext_00406510(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
+extern void ext_00427A60(void* self);
+extern uint32_t ext_0063EFE0(uint8_t* self, const char* name);
+extern void ext_0040ECB0(void* self, const void* value);
+
+extern int mem_00925134;
+extern int mem_00924FC0;
+extern int mem_00924FE8;
+extern int mem_00924FDC;
+extern int mem_00924FF4;
+
+// @name collectMatchingRecordStrings_0049F540
+// @class RangeOwner
+// @summary Clears vec via ext_00406510, then walks owner's checked range at +0x24 and push-backs a string from each matching record (or its sub-item by subItemName) into vec.
+// @field RangeOwner +0x24 uint32_t field_0x24
+// @field RangeOwner +0x28 uint32_t field_0x28
+// @field RangeOwner +0x2c uint32_t field_0x2c
+// @field StringVector +0x04 uint32_t begin
+// @field StringVector +0x08 uint32_t end
+
+namespace {
+
+inline void* as_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+inline uint32_t as_u32(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+struct CheckedIter {
+    uint32_t head;
+    uint32_t container;
+    uint32_t cursor;
+};
+
+struct MsvcString {
+    uint32_t proxy;
+    union {
+        char buf[16];
+        uint32_t ptr;
+    } bx;
+    uint32_t size;
+    uint32_t res;
+};
+
+[[noreturn]] void invalid_parameter() {
+    (void)&mem_00925134;
+    std::abort();
+}
+
+bool recordNameEquals(void* rec, const char* name) {
+    (void)&mem_00924FC0;
+    uint32_t res = lift_field<uint32_t>(rec, 0x1c);
+    const char* s = (res >= 16)
+        ? static_cast<const char*>(as_ptr(lift_field<uint32_t>(rec, 0x08)))
+        : reinterpret_cast<const char*>(static_cast<uint8_t*>(rec) + 0x08);
+    return std::strcmp(s, name) == 0;
+}
+
+using GetStringVfunc = MsvcString* (__thiscall*)(void* self, MsvcString* out);
+
+} // namespace
+
+void fn_0049F540(void* owner, void* vec, const char* filterName, const char* subItemName) {
+    (void)&mem_00924FE8;
+    (void)&mem_00924FDC;
+    (void)&mem_00924FF4;
+
+    uint32_t vecEnd = lift_field<uint32_t>(vec, 0x08);
+    if (lift_field<uint32_t>(vec, 0x04) > vecEnd) {
+        invalid_parameter();
+    }
+    uint32_t vecBegin = lift_field<uint32_t>(vec, 0x04);
+    if (vecBegin > lift_field<uint32_t>(vec, 0x08)) {
+        invalid_parameter();
+    }
+
+    uint32_t sretPair[2] = {0, 0};
+    ext_00406510(vec, as_u32(sretPair), as_u32(vec), vecBegin, as_u32(vec), vecEnd);
+
+    uint8_t* rangeBase = static_cast<uint8_t*>(owner) + 0x24;
+    uint32_t first = lift_field<uint32_t>(owner, 0x28);
+    if (first > lift_field<uint32_t>(rangeBase, 0x08)) {
+        invalid_parameter();
+    }
+
+    CheckedIter itBegin{as_u32(rangeBase), as_u32(rangeBase), first};
+    ext_00427A60(&itBegin);
+
+    uint32_t last = lift_field<uint32_t>(rangeBase, 0x08);
+    if (lift_field<uint32_t>(rangeBase, 0x04) > last) {
+        invalid_parameter();
+    }
+
+    CheckedIter itEnd{as_u32(rangeBase), as_u32(rangeBase), last};
+    ext_00427A60(&itEnd);
+
+    while (true) {
+        if (itBegin.container == 0 || itBegin.container != itEnd.container) {
+            invalid_parameter();
+        }
+        if (itBegin.cursor >= itEnd.cursor) {
+            break;
+        }
+        if (itBegin.container == 0 || itBegin.cursor >= lift_field<uint32_t>(as_ptr(itBegin.container), 0x08)) {
+            invalid_parameter();
+        }
+
+        void* rec = as_ptr(lift_field<uint32_t>(as_ptr(itBegin.cursor), 0x00));
+        if (filterName == nullptr || recordNameEquals(rec, filterName)) {
+            void* target = (subItemName != nullptr)
+                ? as_ptr(ext_0063EFE0(static_cast<uint8_t*>(rec), subItemName))
+                : rec;
+
+            uint32_t vtable = lift_field<uint32_t>(target, 0x00);
+            auto fn = reinterpret_cast<GetStringVfunc>(as_ptr(lift_field<uint32_t>(as_ptr(vtable), 0x08)));
+            MsvcString tmpStr{};
+            MsvcString* result = fn(target, &tmpStr);
+            ext_0040ECB0(vec, result);
+        }
+
+        if (itBegin.cursor >= lift_field<uint32_t>(as_ptr(itBegin.container), 0x08)) {
+            invalid_parameter();
+        }
+        itBegin.cursor += 4;
+        ext_00427A60(&itBegin);
+    }
+}
+} // namespace lift_0049F540
