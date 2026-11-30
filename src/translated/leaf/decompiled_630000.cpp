@@ -3390,3 +3390,48 @@ void fn_0063BC70(void* self, const char* a1) {
     ext_00475960(vec, &tmp, &staticObj, true);
 }
 } // namespace lift_0063BC70
+
+// [0x0063BB10] sub_0063BB10 (165 bytes)
+namespace lift_0063BB10 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern DWORD ext_0067A670(void* self, DWORD value);
+// MSVCP80 IAT slots: basic_string(const char*) ctor and basic_string dtor.
+extern void* mem_00924FE4;
+extern void* mem_00924FF4;
+// Static object guarded by bit 0 of mem_00B52AE8.
+extern int mem_00B52AE8;
+extern int mem_00B52AE4;
+
+// @name Unknown::InsertCStringIntoSortedVectorThrowingCtx_0063BB10
+// @class Unknown
+// @summary One-time initializes the static object at mem_00B52AE4 (guard bit 0 of mem_00B52AE8, vptr 0x0097B1CC), builds a temporary std::string from the C string argument, inserts it into the sorted vector pointed to by self's first DWORD via ext_00475960 (throwing on duplicate), then destroys the temporary. The original MSVC SEH frame (fs:[0] push/restore, try state -1) is not reproduced; exception unwinding is not modelled.
+// @field Unknown +0x00 void* field_0x00
+void fn_0063BB10(void* self, const char* a1) {
+    // One-time init of the static object (guard bit 0 of mem_00B52AE8).
+    if ((mem_00B52AE8 & 1) == 0) {
+        mem_00B52AE8 |= 1;
+        ext_0067A670(&mem_00B52AE4, 0u);
+        mem_00B52AE4 = 0x0097B1CC;
+    }
+
+    // Temporary std::string (MSVC x86 layout, 0x1C bytes).
+    alignas(8) unsigned char tmp[0x1C];
+
+    // basic_string(const char*) via the MSVCP80 IAT slot.
+    using CtorFn = void(__thiscall*)(void*, const char*);
+    (*reinterpret_cast<CtorFn*>(&mem_00924FE4))(static_cast<void*>(tmp), a1);
+
+    // Second argument: a slot holding the address of the static object.
+    void* a2_slot = &mem_00B52AE4;
+
+    // Insert into the vector referenced by self's first DWORD.
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec, static_cast<const void*>(tmp), static_cast<const void*>(&a2_slot), true);
+
+    // basic_string dtor via the MSVCP80 IAT slot.
+    using DtorFn = void(__thiscall*)(void*);
+    (*reinterpret_cast<DtorFn*>(&mem_00924FF4))(static_cast<void*>(tmp));
+}
+} // namespace lift_0063BB10
