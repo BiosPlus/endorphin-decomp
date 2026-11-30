@@ -3489,3 +3489,50 @@ extern int32_t fn_007BC550(void* self) {
     return 0;
 }
 } // namespace lift_007BC550
+
+// [0x007B3060]
+namespace lift_007B3060 {
+extern void ext_007AA510(uint32_t idx);
+extern uint8_t mem_00B61219;
+extern void* (__cdecl* mem_00925208)(uint32_t);            // malloc
+extern void* (__cdecl* mem_0092522C)(uint32_t, uint32_t);  // calloc
+
+// @name allocArray8
+// @class Array8Header
+// @summary Allocates an Array8Header (if absent) at *out and a zeroed calloc'd array of count 8-byte entries.
+// @field Array8Header +0x00 uint32_t count
+// @field Array8Header +0x04 uint32_t* items
+void sub_007B3060(uint32_t** out, uint32_t count) {
+    struct Hdr { uint32_t count; uint32_t* items; };
+    Hdr** pp = reinterpret_cast<Hdr**>(out);
+
+    if (pp == nullptr) {
+        ext_007AA510(2);
+        if (!mem_00B61219) return;
+    }
+    if (*pp == nullptr) {
+        *pp = static_cast<Hdr*>(mem_00925208(8));
+        if (*pp == nullptr) {
+            ext_007AA510(1);
+            if (!mem_00B61219) return;
+        }
+    }
+    (*pp)->count = count;
+    (*pp)->items = nullptr;
+    if (count != 0) {
+        uint32_t* items = static_cast<uint32_t*>(mem_0092522C(count, 8));
+        (*pp)->items = items;
+        if (*pp == nullptr) {
+            ext_007AA510(1);
+            if (!mem_00B61219) return;
+        }
+    }
+    uint32_t i = 0;
+    if (count == 0) return;
+    do {
+        ++i;
+        (*pp)->items[2 * i - 2] = 0;
+        (*pp)->items[2 * i - 1] = 0;
+    } while (i < count);
+}
+} // namespace lift_007B3060
