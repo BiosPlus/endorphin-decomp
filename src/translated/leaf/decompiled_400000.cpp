@@ -5071,3 +5071,43 @@ extern void __thiscall fn_0040D5B0(void* self) {
     ext_0040C1D0(base);
 }
 } // namespace lift_0040D5B0
+
+// [0x0040F5D0] sub_0040F5D0 (293 bytes)
+namespace lift_0040F5D0 {
+// Known callee 0x0040F170: drawWithTempPen_0040F170 (Creates a 1px solid pen of the given color, selects it into the DC, runs two DC calls with the remaining arguments, restores the previous pen and destroys the temporary pen.)
+void __stdcall ext_0040F170(void* dc, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t color);
+
+// USER32!InflateRect IAT slot (called through the slot, not by declared name).
+extern uint32_t mem_00925678;
+
+// @name Unknown::drawBeveledFrame_0040F5D0
+// @class Unknown
+// @summary Draws a 1px beveled rectangle frame (eight pen segments) using a color chosen by flags bit 3, then shrinks the rect by 1 via InflateRect.
+// @field Unknown +0x5C uint32_t field_0x5c
+// @field Unknown +0x68 uint32_t field_0x68
+extern void __thiscall fn_0040F5D0(void* self, void* dc, int32_t x1, int32_t y1, int32_t x2, int32_t y2, uint32_t flags) {
+    using InflateRectFn = int32_t(__stdcall*)(int32_t* lprc, int32_t dx, int32_t dy);
+
+    const uint32_t color = lift_field<uint32_t>(self, (flags & 0x8u) != 0 ? 0x5C : 0x68);
+
+    ext_0040F170(dc, static_cast<uint32_t>(x1 + 2), static_cast<uint32_t>(y1),
+                static_cast<uint32_t>(x2 - 2), static_cast<uint32_t>(y1), color);
+    ext_0040F170(dc, static_cast<uint32_t>(x2 - 3), static_cast<uint32_t>(y1),
+                static_cast<uint32_t>(x2), static_cast<uint32_t>(y1 + 3), color);
+    ext_0040F170(dc, static_cast<uint32_t>(x2 - 1), static_cast<uint32_t>(y1 + 2),
+                static_cast<uint32_t>(x2 - 1), static_cast<uint32_t>(y2 - 2), color);
+    ext_0040F170(dc, static_cast<uint32_t>(x2 - 1), static_cast<uint32_t>(y2 - 3),
+                static_cast<uint32_t>(x2 - 4), static_cast<uint32_t>(y2), color);
+    ext_0040F170(dc, static_cast<uint32_t>(x2 - 3), static_cast<uint32_t>(y2 - 1),
+                static_cast<uint32_t>(x1 + 1), static_cast<uint32_t>(y2 - 1), color);
+    ext_0040F170(dc, static_cast<uint32_t>(x1 + 2), static_cast<uint32_t>(y2 - 1),
+                static_cast<uint32_t>(x1 - 1), static_cast<uint32_t>(y2 - 4), color);
+    ext_0040F170(dc, static_cast<uint32_t>(x1), static_cast<uint32_t>(y2 - 3),
+                static_cast<uint32_t>(x1), static_cast<uint32_t>(y1 + 1), color);
+    ext_0040F170(dc, static_cast<uint32_t>(x1), static_cast<uint32_t>(y1 + 2),
+                static_cast<uint32_t>(x1 + 3), static_cast<uint32_t>(y1 - 1), color);
+
+    int32_t rc[4] = {x1, y1, x2, y2};
+    (*reinterpret_cast<InflateRectFn*>(&mem_00925678))(rc, -1, -1);
+}
+} // namespace lift_0040F5D0
