@@ -1830,3 +1830,35 @@ extern void fn_006ADC80(void* self, uint32_t arg2, ...) {
     va_end(ap);
 }
 } // namespace lift_006ADC80
+
+// [0x006ADE30] sub_006ADE30 (68 bytes)
+namespace lift_006ADE30 {
+extern uint32_t ext_0049AA40(void);
+// Known callee 0x006ADC80: Unknown::CreateAndRegisterEntries_006ADC80 (Walks a null-terminated vararg list; for each entry allocates a 0x40-byte object, constructs it, and registers it with the MFC object at self+0x18.)
+extern void ext_006ADC80(void* self, uint32_t arg2, ...);
+// Known callee 0x006A60EE: thunk_MFC80_ord_1185 (IAT jump thunk forwarding to MFC80!ord_1185.)
+extern void ext_006A60EE(void);
+
+// @name Unknown::GetEntryOrRegister_006ADE30
+// @class Unknown
+// @summary Returns table entry [index] from self+0x1c when 0 <= index < self+0x20; otherwise calls MFC80 thunk. Registers entries first when ext_0049AA40 returns 0 and self+0x04 == 3.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x1c uint32_t field_0x1c
+// @field Unknown +0x20 int32_t field_0x20
+uint32_t fn_006ADE30(void* self, int32_t index) {
+    if (ext_0049AA40() == 0 && lift_field<uint32_t>(self, 0x04) == 3) {
+        ext_006ADC80(self, 1u, 0xB5D1F8u, 0xB5D1FCu, 0u);
+    }
+
+    if (index >= 0 && index < lift_field<int32_t>(self, 0x20)) {
+        // field_0x1c holds a 32-bit table address (x86 image pointer).
+        const uint32_t* table = reinterpret_cast<const uint32_t*>(
+            static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x1c)));
+        return table[index];
+    }
+
+    // Original disassembly ends with a call (no ret); treat as non-returning path.
+    ext_006A60EE();
+    return 0;
+}
+} // namespace lift_006ADE30
