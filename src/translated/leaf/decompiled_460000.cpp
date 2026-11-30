@@ -4619,3 +4619,27 @@ void* fn_00464BE0(void* self) {
     return self;
 }
 } // namespace lift_00464BE0
+
+// [0x00464DD0] sub_00464DD0 (94 bytes)
+namespace lift_00464DD0 {
+// Known callee 0x00464BE0: Unknown::initObjectWithBrush_00464BE0 (Constructs embedded sub-objects at +0x114/+0x11C/+0x170/+0x1C4/+0x218, sets vtables, and passes a new solid brush to the +0x114 sub-object; returns this.)
+extern void* ext_00464BE0(void* self);
+// Known callee 0x00464CC0: sub_00464CC0_dtor (Destructor: destroys member objects at +0x218, +0x1C4, +0x170, +0x11C, restores vtable mem_0092A23C at +0x114, and calls base destructor.)
+extern void ext_00464CC0(void* self);
+// Known callee 0x006A5FA4: thunk_MFC80_ord_2020 (IAT jump thunk forwarding to MFC80!ord_2020.)
+extern void ext_006A5FA4();
+
+// @name Unknown::initAndDestroyTempObject_00464DD0
+// @class <unknown>
+// @summary Builds a 0x28c-byte stack object via initObjectWithBrush, calls the MFC80 ord_2020 thunk on it, then runs its destructor (SEH frame boilerplate omitted).
+void fn_00464DD0(void) {
+    // SEH frame push/restore (fs:[0] accesses) is compiler boilerplate and is omitted.
+    // The 0x28c-byte local object at [esp] is the implicit `this` (ecx) for every call below.
+    alignas(8) unsigned char obj[0x28c] = {};
+
+    ext_00464BE0(obj);
+    // ecx = obj for this thunk; the thunk takes no further arguments in metadata.
+    ext_006A5FA4();
+    ext_00464CC0(obj);
+}
+} // namespace lift_00464DD0
