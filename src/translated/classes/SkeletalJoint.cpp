@@ -757,3 +757,37 @@ extern void __thiscall fn_0064FBD0(void* self, void* param) {
     }
 }
 } // namespace lift_0064FBD0
+
+// [0x0064E110]
+namespace lift_0064E110 {
+extern void __thiscall ext_0067E820(void* self, const float* mat);
+extern uint32_t __cdecl ext_007D8700(uint32_t arg0);
+extern void __cdecl ext_007C9550(void* self, int flag, float x1, float y1, float z1, float x2, float y2, float z2);
+extern void __cdecl ext_007C9490(void* self, int32_t flag, float x, float y, float z);
+
+// @name SkeletalJoint::vfunc_43
+// @class SkeletalJoint
+// @summary Copies a 4x4 transform matrix (optionally multiplying by field_0x88) and updates the joint's basis and position via field_0x64.
+// @field SkeletalJoint +0x64 uint32_t field_0x64
+// @field SkeletalJoint +0x88 void* field_0x88
+extern void __thiscall fn_0064E110(void* self, const float* mat_in) {
+    float mat[16];
+    for (int i = 0; i < 16; ++i) {
+        mat[i] = mat_in[i];
+    }
+
+    void* parent_tm = lift_field<void*>(self, 0x88);
+    if (parent_tm != nullptr) {
+        const float* parent_mat = static_cast<const float*>(parent_tm);
+        for (int i = 0; i < 16; ++i) {
+            mat[i] = parent_mat[i];
+        }
+        ext_0067E820(mat, mat_in);
+    }
+
+    void* target = reinterpret_cast<void*>(static_cast<uintptr_t>(
+        ext_007D8700(lift_field<uint32_t>(self, 0x64))));
+    ext_007C9550(target, 0, mat[0], mat[1], mat[2], mat[4], mat[5], mat[6]);
+    ext_007C9490(target, 0, mat[12], mat[13], mat[14]);
+}
+} // namespace lift_0064E110
