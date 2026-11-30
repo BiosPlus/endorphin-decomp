@@ -5152,3 +5152,48 @@ void fn_004C4A00(void* self) {
     lift_field<void*>(head, 0x08) = head;
 }
 } // namespace lift_004C4A00
+
+// [0x004CA0C0] sub_004CA0C0 (217 bytes)
+namespace lift_004CA0C0 {
+extern void* ext_004C9860();
+extern void ext_004C99C0(void* name, uint32_t flag);
+extern void ext_004C9AC0(void* name, uint32_t flag);
+extern void ext_004C9BC0(void* name, uint32_t flag);
+extern void ext_004C9CC0(void* name, uint32_t flag);
+extern void ext_004C9DC0(void* name, uint32_t flag);
+extern void ext_004C9EC0(void* name, uint32_t flag);
+extern void ext_004C9FC0(void* name, uint32_t flag);
+
+extern int mem_00924FE4; // IAT slot: basic_string<char>::basic_string(const char*) (__thiscall)
+extern int mem_00928B5D; // .rdata empty string literal
+
+static void construct_string_from_literal(void* obj, const char* s) {
+    using CtorFn = void(__thiscall*)(void* self, const char* s);
+    CtorFn ctor = reinterpret_cast<CtorFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FE4)));
+    ctor(obj, s);
+}
+
+// @name registerDefaultEntries_004CA0C0
+// @summary Initializes the static object once and registers seven default entries with empty names.
+void fn_004CA0C0() {
+    ext_004C9860();
+
+    const char* empty_str = reinterpret_cast<const char*>(&mem_00928B5D);
+    using RegFn = void (*)(void*, uint32_t);
+    const RegFn callees[] = {
+        ext_004C99C0,
+        ext_004C9AC0,
+        ext_004C9BC0,
+        ext_004C9CC0,
+        ext_004C9DC0,
+        ext_004C9EC0,
+        ext_004C9FC0,
+    };
+
+    for (RegFn reg : callees) {
+        alignas(8) unsigned char tmp[0x1C];
+        construct_string_from_literal(tmp, empty_str);
+        reg(tmp, 0);
+    }
+}
+} // namespace lift_004CA0C0
