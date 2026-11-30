@@ -4844,3 +4844,34 @@ void* fn_00545680(void* self, uint32_t a1, uint32_t a2) {
     return self;
 }
 } // namespace lift_00545680
+
+// [0x00544B30]
+namespace lift_00544B30 {
+// @name sub_00544B30
+// @summary Constructor: initializes base, sets vtables, constructs subobject at +0x9C via sub_00544FD0, and registers +0x98 with it.
+// @field Self +0x00 uint32_t vtable
+// @field Self +0x98 uint32_t field_0x98
+// @field Self +0x9C uint8_t subobject_0x9C
+
+
+extern void* ext_005436B0(void* self, uint32_t a1, uint32_t a2);
+extern void* ext_00544FD0(void* self, uint32_t a1, uint32_t a2);
+extern void ext_005434E0(void* self, void* a1);
+
+void* fn_00544B30(void* self, uint32_t a1, uint32_t a2) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    void* obj_98 = base + 0x98;
+    void* obj_9c = base + 0x9C;
+
+    ext_005436B0(self, a1, a2);
+
+    lift_field<uint32_t>(obj_98, 0x0) = 0x0093C2E4;
+    lift_field<uint32_t>(self, 0x0) = 0x0095651C;
+    lift_field<uint32_t>(obj_98, 0x0) = 0x0095641C;
+
+    ext_00544FD0(obj_9c, a1, a2);
+    ext_005434E0(obj_9c, obj_98);
+
+    return self;
+}
+} // namespace lift_00544B30
