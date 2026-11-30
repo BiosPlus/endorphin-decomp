@@ -1114,3 +1114,38 @@ extern uint8_t __thiscall fn_0074AF50(void* self, int32_t a, int32_t b, int32_t 
     return 1;
 }
 } // namespace lift_0074AF50
+
+// [0x0074B0B0]
+namespace lift_0074B0B0 {
+extern void ext_0074AEF0(void* self);
+extern void ext_006A5C5C(void* p);
+extern int32_t ext_00784750(void* self, int32_t idx, uint32_t* outKey);
+extern void ext_00784640(void* self);
+extern void ext_006D2160(void* self);
+
+// @name EntryContainer::destroyEntries
+// @class EntryContainer
+// @summary Destroys and frees every sub-list (and its items) held by the entry table, then runs final teardown.
+// @field EntryContainer +0x04 int32_t count
+extern void sub_0074B0B0(void* self)
+{
+    int32_t count = *reinterpret_cast<int32_t*>(reinterpret_cast<char*>(self) + 0x4);
+    for (int32_t i = 0; i < count; ++i) {
+        char* list = reinterpret_cast<char*>(static_cast<uintptr_t>(ext_00784750(self, i, nullptr)));
+        int32_t n = *reinterpret_cast<int32_t*>(list);
+        for (int32_t j = 0; j < n; ++j) {
+            void** items = *reinterpret_cast<void***>(list + 0x10);
+            void* item = items[j];
+            if (item) {
+                ext_0074AEF0(item);
+                ext_006A5C5C(item);
+            }
+        }
+        if (list) {
+            ext_006D2160(list);
+            ext_006A5C5C(list);
+        }
+    }
+    ext_00784640(self);
+}
+} // namespace lift_0074B0B0
