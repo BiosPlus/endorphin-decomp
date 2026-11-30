@@ -9583,3 +9583,29 @@ extern void fn_0050A930(void* first, void* last, void* dest, Entry36 value) {
     ext_00508790(&value);
 }
 } // namespace lift_0050A930
+
+// [0x00508B40]
+namespace lift_00508B40 {
+extern void* __thiscall ext_00640110(void* self, uint32_t arg);
+extern void __thiscall ext_00427550(void* self, const char* name);
+extern void __cdecl ext_0067EF60(void* self, float value, uint32_t name1, uint32_t name2);
+extern uint32_t mem_00A9FA04;
+extern uint32_t mem_00A9FAC0;
+extern uint32_t mem_00A9F478;
+extern void* mem_00924FF0; // MSVCP80 basic_string::c_str IAT slot
+
+// @name Unknown::createNamedChildFromString_00508B40
+// @class Unknown
+// @summary Finds or creates a child of the argument by the name stored at this+0x04, resets that child's name from the string, then sets the float at this+0x20 on the child via setNamedFloatChildren_0067EF60; returns the argument.
+// @field Unknown +0x04 std::string name
+// @field Unknown +0x20 float value
+extern void* __thiscall fn_00508B40(void* self, void* arg) {
+    using CStrFn = const char* (__thiscall*)(void*);
+    void* child = ext_00640110(arg, mem_00A9FA04);
+    const char* name = (*reinterpret_cast<CStrFn*>(&mem_00924FF0))(static_cast<uint8_t*>(self) + 0x04);
+    ext_00427550(&child, name);
+    float value = lift_field<float>(self, 0x20);
+    ext_0067EF60(arg, value, mem_00A9F478, mem_00A9FAC0);
+    return arg;
+}
+} // namespace lift_00508B40

@@ -445,7 +445,7 @@ struct Unknown_Fields {
     // +0x4   void*                    m_begin  (evidence: 0x00503BC0, 0x00505DC0, 0x0050C4D0, 0x00518030, 0x0051E560) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    m_first  (evidence: 0x005205A0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t                  member[0x28]  (evidence: 0x00466910) // CONFLICT: multiple definitions at +0x4
-    // +0x4   std::string              name  (evidence: 0x00503BC0, 0x00506D40, 0x00506ED0, 0x005088D0, 0x005DC650) // CONFLICT: multiple definitions at +0x4
+    // +0x4   std::string              name  (evidence: 0x00503BC0, 0x00506D40, 0x00506ED0, 0x005088D0, 0x00508B40, 0x005DC650) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    nameVector  (evidence: 0x00589590) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t[0x1c]            name_str  (evidence: 0x0051C640) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t*                 next  (evidence: 0x008103A0, 0x008103F0) // CONFLICT: multiple definitions at +0x4
@@ -1385,6 +1385,7 @@ struct Unknown_Fields {
     // +0x20  void*                    subObject  (evidence: 0x007853D0) // CONFLICT: multiple definitions at +0x20
     // +0x20  std::string              text1  (evidence: 0x004030F0, 0x00404E40) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint8_t                  treeMap2  (evidence: 0x0048F980) // CONFLICT: multiple definitions at +0x20
+    // +0x20  float                    value  (evidence: 0x00508B40) // CONFLICT: multiple definitions at +0x20
     // +0x20  double                   value_0x20  (evidence: 0x00620350) // CONFLICT: multiple definitions at +0x20
     // +0x20  int32_t                  value_offset  (evidence: 0x0078C690) // CONFLICT: multiple definitions at +0x20
     // +0x20  float                    vec_z  (evidence: 0x004CC610) // CONFLICT: multiple definitions at +0x20
