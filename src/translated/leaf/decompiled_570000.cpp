@@ -6528,3 +6528,66 @@ uint8_t* fn_0057DCA0(const uint8_t* first, const uint8_t* last, uint8_t* dest) {
     return dest;
 }
 } // namespace lift_0057DCA0
+
+// [0x00574F70]
+namespace lift_00574F70 {
+// @name setVectorComponentByName
+// @summary Parses two single-character keys from a string to set a float component (x/y/z) on one of four vec3 fields
+// @field Obj +0x70 float[3] field_0x70
+// @field Obj +0x7c float[3] field_0x7c
+// @field Obj +0x88 float[3] field_0x88
+// @field Obj +0x94 float[3] field_0x94
+
+extern const char mem_0092b49c[];
+extern const char mem_0092f150[];
+extern const char mem_00959968[];
+extern const char mem_0092f1e4[];
+extern const char mem_00959964[];
+extern const char mem_0092f198[];
+extern const char mem_0092f188[];
+extern const char mem_0092f184[];
+extern const char mem_0092f180[];
+
+extern const uint32_t mem_00924fc0;
+extern const uint32_t mem_00924ff4;
+extern const uint32_t mem_00925098;
+extern const uint32_t mem_00925120;
+
+uint8_t __stdcall sub_00574F70(void* obj, const std::string* key, float value) {
+    (void)mem_00924fc0;
+    (void)mem_00924ff4;
+    (void)mem_00925098;
+    (void)mem_00925120;
+    std::size_t pos1 = key->find_first_of(mem_0092b49c, 0) + 1;
+    std::string sub1 = key->substr(pos1, 1);
+
+    std::size_t pos2 = key->find_first_of(mem_0092f150, pos1) + 1;
+    std::string sub2 = key->substr(pos2, 1);
+
+    std::size_t offset = 0;
+    if (sub1 == mem_00959968) {
+        offset = 0x7c;
+    } else if (sub1 == mem_0092f1e4) {
+        offset = 0x94;
+    } else if (sub1 == mem_00959964) {
+        offset = 0x70;
+    } else if (sub1 == mem_0092f198) {
+        offset = 0x88;
+    } else {
+        return 1;
+    }
+
+    float* vec = reinterpret_cast<float*>(static_cast<uint8_t*>(obj) + offset);
+    if (sub2 == mem_0092f188) {
+        vec[0] = value;
+    } else if (sub2 == mem_0092f184) {
+        vec[1] = value;
+    } else if (sub2 == mem_0092f180) {
+        vec[2] = value;
+    } else {
+        return 1;
+    }
+
+    return 0;
+}
+} // namespace lift_00574F70

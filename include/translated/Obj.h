@@ -142,19 +142,22 @@ struct Obj_Fields {
     // +0x6C  float                    field_0x6c  (evidence: 0x00646070) // CONFLICT: multiple definitions at +0x6C
     // +0x6C  float[3]                 field_0x6c  (evidence: 0x00803CF0) // CONFLICT: multiple definitions at +0x6C
     // +0x6C  uint32_t                 field_0x6c  (evidence: 0x00646240, 0x0069C220) // CONFLICT: multiple definitions at +0x6C
-    // +0x70  float                    field_0x70  (evidence: 0x00646070, 0x00646240)
+    // +0x70  float                    field_0x70  (evidence: 0x00646070, 0x00646240) // CONFLICT: multiple definitions at +0x70
+    // +0x70  float[3]                 field_0x70  (evidence: 0x00574F70) // CONFLICT: multiple definitions at +0x70
     // +0x74  float                    field_0x74  (evidence: 0x00646070, 0x00646240) // CONFLICT: multiple definitions at +0x74
     // +0x74  uint32_t                 field_0x74  (evidence: 0x0069C220) // CONFLICT: multiple definitions at +0x74
     // +0x78  float                    field_0x78  (evidence: 0x00646070, 0x00646240) // CONFLICT: multiple definitions at +0x78
     // +0x78  uint16_t                 field_0x78  (evidence: 0x0079A1C0) // CONFLICT: multiple definitions at +0x78
     // +0x78  uint32_t                 field_0x78  (evidence: 0x0069C220) // CONFLICT: multiple definitions at +0x78
     // +0x7C  float                    field_0x7c  (evidence: 0x00646070, 0x00646240) // CONFLICT: multiple definitions at +0x7C
+    // +0x7C  float[3]                 field_0x7c  (evidence: 0x00574F70) // CONFLICT: multiple definitions at +0x7C
     // +0x7C  uint32_t                 field_0x7c  (evidence: 0x0069C220, 0x0079A1C0) // CONFLICT: multiple definitions at +0x7C
     // +0x80  float                    field_0x80  (evidence: 0x00646070, 0x00646240) // CONFLICT: multiple definitions at +0x80
     // +0x80  uint32_t                 field_0x80  (evidence: 0x0069C220) // CONFLICT: multiple definitions at +0x80
     // +0x84  float                    field_0x84  (evidence: 0x00646070, 0x00646240) // CONFLICT: multiple definitions at +0x84
     // +0x84  uint32_t                 field_0x84  (evidence: 0x0069C220) // CONFLICT: multiple definitions at +0x84
     // +0x88  float                    field_0x88  (evidence: 0x00646070) // CONFLICT: multiple definitions at +0x88
+    // +0x88  float[3]                 field_0x88  (evidence: 0x00574F70) // CONFLICT: multiple definitions at +0x88
     // +0x88  uint32_t                 field_0x88  (evidence: 0x00646240, 0x0069C220) // CONFLICT: multiple definitions at +0x88
     // +0x88  float*                   points_begin  (evidence: 0x00498A50) // CONFLICT: multiple definitions at +0x88
     // +0x8C  float                    field_0x8c  (evidence: 0x00646070, 0x00646240) // CONFLICT: multiple definitions at +0x8C
@@ -168,6 +171,7 @@ struct Obj_Fields {
     // +0x92  uint8_t                  field_0x92  (evidence: 0x0069C220)
     // +0x93  uint8_t                  field_0x93  (evidence: 0x0069C220)
     // +0x94  float                    field_0x94  (evidence: 0x00646240) // CONFLICT: multiple definitions at +0x94
+    // +0x94  float[3]                 field_0x94  (evidence: 0x00574F70) // CONFLICT: multiple definitions at +0x94
     // +0x94  uint32_t                 field_0x94  (evidence: 0x00646070, 0x0069C220) // CONFLICT: multiple definitions at +0x94
     // +0x98  uint32_t                 field_0x98  (evidence: 0x00646240, 0x0069C220) // CONFLICT: multiple definitions at +0x98
     // +0x98  uint8_t                  field_0x98  (evidence: 0x00646070) // CONFLICT: multiple definitions at +0x98
