@@ -7350,3 +7350,27 @@ extern void __fastcall fn_00497320(void* self, uint32_t arg0, uint8_t arg1) {
     *reinterpret_cast<uint32_t*>(reinterpret_cast<uintptr_t>(self) + 0xC8u) = r;
 }
 } // namespace lift_00497320
+
+// [0x004953D0] sub_004953D0 (59 bytes)
+namespace lift_004953D0 {
+extern void* __thiscall ext_0058F200(void* self);
+
+// @name AnimatableTransformSub_004953D0
+// @class AnimatableTransformSub
+// @summary Constructs an AnimatableTransform-derived object by calling ext_0058F200 on self, installing four vtable pointers (+0x00..+0x0C) and a pointer at +0x150, and returning self.
+// @field AnimatableTransformSub +0x00 DWORD _vptr_00
+// @field AnimatableTransformSub +0x04 DWORD _vptr_04
+// @field AnimatableTransformSub +0x08 DWORD _vptr_08
+// @field AnimatableTransformSub +0x0C DWORD _vptr_0C
+// @field AnimatableTransformSub +0x150 DWORD field_0x150
+void* __thiscall fn_004953D0(void* self) {
+    ext_0058F200(self);
+    lift_field<DWORD>(self, 0x150) = 0x00928EAC;
+    lift_field<DWORD>(self, 0x00) = 0x00935AFC;
+    lift_field<DWORD>(self, 0x04) = 0x00935AB4;
+    lift_field<DWORD>(self, 0x08) = 0x00935A74;
+    lift_field<DWORD>(self, 0x0C) = 0x00935A24;
+    lift_field<DWORD>(self, 0x150) = 0x00935A10;
+    return self;
+}
+} // namespace lift_004953D0
