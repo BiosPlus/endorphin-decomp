@@ -5161,3 +5161,42 @@ void fn_005FBF40(void) {
     fn_005FBD00(slot, lit(0x0096E578));
 }
 } // namespace lift_005FBF40
+
+// [0x005F27C0]
+namespace lift_005F27C0 {
+// @name registerStaticRegistryEntries_005F27C0
+// @summary Initializes the static registry object and registers 8 named entries.
+
+extern void* ext_004CDEE0();
+extern void ext_005F1FC0(std::string, int);
+extern void ext_005F20C0(std::string, int);
+extern void ext_005F21C0(std::string, int);
+extern void ext_005F22C0(std::string, int);
+extern void ext_005F23C0(std::string, int);
+extern void ext_005F24C0(std::string, int);
+extern void ext_005F25C0(std::string, int);
+extern void ext_005F26C0(std::string, int);
+
+extern const char* mem_00A9EF9C;
+extern const char* mem_00A9F1E4;
+extern const char* mem_00A9F1E8;
+extern const char* mem_00A9EF14;
+extern const char* mem_00A9F118;
+extern const char* mem_00A9F224;
+extern const char* mem_00A9F280;
+extern const char mem_009482D0[];
+extern uintptr_t mem_00924FE4;
+
+void fn_005F27C0() {
+    (void)mem_00924FE4;
+    ext_004CDEE0();
+    ext_005F1FC0(std::string(mem_00A9EF9C), 0);
+    ext_005F20C0(std::string(mem_00A9F1E4), 0);
+    ext_005F21C0(std::string(mem_00A9F1E8), 0);
+    ext_005F22C0(std::string(mem_00A9EF14), 0);
+    ext_005F23C0(std::string(mem_00A9F118), 0);
+    ext_005F24C0(std::string(mem_00A9F224), 0);
+    ext_005F25C0(std::string(mem_00A9F280), 1);
+    ext_005F26C0(std::string(mem_009482D0), 1);
+}
+} // namespace lift_005F27C0
