@@ -8803,3 +8803,27 @@ std::string* fn_0067B5F0(const void* self, std::string* out) {
     return new (out) std::string(std::move(result));
 }
 } // namespace lift_0067B5F0
+
+// [0x0067E7B0]
+namespace lift_0067E7B0 {
+// @name ensureOrthonormalPadded_0067E7B0
+// @summary Extracts a 3x3 matrix from self into a local buffer, orthonormalizes it if not within tol, and copies it back into the padded matrix at self.
+
+void ext_0067DAD0(void* self, float* out);
+int ext_005E0C10(const void* self, float tol);
+void ext_0067D840(void* self);
+void ext_0067DB10(void* self, const void* src);
+
+void fn_0067E7B0(void* self, float tol) {
+    float m[9] = {
+        1.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 1.0f
+    };
+    ext_0067DAD0(self, m);
+    if (!ext_005E0C10(m, tol)) {
+        ext_0067D840(m);
+    }
+    ext_0067DB10(self, m);
+}
+} // namespace lift_0067E7B0
