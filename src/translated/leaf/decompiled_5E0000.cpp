@@ -2612,3 +2612,23 @@ unsigned int __stdcall fn_005E0670(unsigned int code) {
     }
 }
 } // namespace lift_005E0670
+
+// [0x005E0E40]
+namespace lift_005E0E40 {
+extern unsigned int ext_005E0670(void* self, unsigned int code);
+extern float ext_005B11E0(void* self, int index);
+
+// @name Object::resolveStaticEntry
+// @class Object
+// @summary Calls virtual slot at vtable+0xF8 and maps the returned code to a static table entry via fn_005E0670.
+// @field Object +0x00 void* vtable
+unsigned int fn_005E0E40(void* self)
+{
+    typedef unsigned int (__thiscall *VFn)(void*);
+    void** vtbl = *reinterpret_cast<void***>(self);
+    VFn fn = reinterpret_cast<VFn>(vtbl[0xF8 / sizeof(void*)]);
+    (void)&ext_005B11E0;
+    unsigned int code = fn(self);
+    return ext_005E0670(self, code);
+}
+} // namespace lift_005E0E40
