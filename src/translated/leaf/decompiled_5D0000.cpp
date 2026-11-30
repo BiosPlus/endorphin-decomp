@@ -3303,3 +3303,30 @@ uint32_t fn_005DF780(uint32_t self, uint32_t out, uint32_t key) {
     return out;
 }
 } // namespace lift_005DF780
+
+// [0x005DFA60]
+namespace lift_005DFA60 {
+extern void* ext_005DF780(void* self, void* out, void* arg);
+extern unsigned char mem_00925134[];
+
+// @name Unknown::findBoundedNodeData
+// @class Unknown
+// @summary Finds a node in range [+0x04,+0x08) via ext_005DF780; returns pointer to node+4 or null.
+// @field Unknown +0x04 void* begin
+// @field Unknown +0x08 void* end
+void* fn_005DFA60(void* self, void* key) {
+    typedef void (*InvalidFn)();
+    InvalidFn inv = *(InvalidFn*)mem_00925134;
+    void* out[2];
+    ext_005DF780(self, out, key);
+    char* end = *(char**)((char*)self + 8);
+    if (*(char**)((char*)self + 4) > end) inv();
+    char* owner = (char*)out[0];
+    if (!owner || owner != (char*)self) inv();
+    char* node = (char*)out[1];
+    if (node == end) return nullptr;
+    if (!owner) inv();
+    if (node >= *(char**)(owner + 8)) inv();
+    return node + 4;
+}
+} // namespace lift_005DFA60
