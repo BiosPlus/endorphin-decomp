@@ -6958,3 +6958,88 @@ extern void __fastcall fn_005A1150(void* self, void* /*edx*/, int32_t arg1, uint
     lift_field<int32_t>(self, 0x5f4) = state;
 }
 } // namespace lift_005A1150
+
+// [0x005AE720]
+namespace lift_005AE720 {
+// @name UnknownClass::FilterStringsByReplacedSet
+// @class UnknownClass
+// @summary Clears the tree at +0x4C, then iterates over +0x28, replacing characters in each string and inserting the original string into +0x4C if the replaced string is in +0x34, or into +0x40 otherwise.
+// @field UnknownClass +0x28 void* field_0x28
+// @field UnknownClass +0x34 void* field_0x34
+// @field UnknownClass +0x40 void* field_0x40
+// @field UnknownClass +0x4C void* field_0x4C
+
+struct InsertResult {
+    void* node;
+    uint8_t inserted;
+    uint8_t pad[3];
+};
+
+struct TreeIterator {
+    void* container;
+    void* node;
+};
+
+extern void* fn_005AC4D0(void* dst, std::string src);
+extern void fn_005AC8C0(void* it);
+extern void* __thiscall fn_005AD010(void* self, const void* key);
+extern InsertResult* __thiscall fn_005ADD30(void* self, InsertResult* ret, const void* val);
+extern void __thiscall fn_005AE170(void* self, void* arg);
+
+extern uint32_t mem_00924EF4;
+extern uint32_t mem_00924FE0;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00925134;
+
+void __thiscall fn_005AE720(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    void* tree_4c = base + 0x4C;
+    void* head_4c = lift_field<void*>(base, 0x50);
+    fn_005AE170(tree_4c, lift_field<void*>(head_4c, 0x04));
+
+    lift_field<void*>(head_4c, 0x04) = head_4c;
+    lift_field<uint32_t>(tree_4c, 0x08) = 0;
+    lift_field<void*>(head_4c, 0x00) = head_4c;
+    lift_field<void*>(head_4c, 0x08) = head_4c;
+
+    void* tree_28 = base + 0x28;
+    void* head_28 = lift_field<void*>(tree_28, 0x04);
+    TreeIterator it{tree_28, lift_field<void*>(head_28, 0x00)};
+
+    void* tree_34 = base + 0x34;
+    void* tree_40 = base + 0x40;
+
+    while (it.node != head_28) {
+        const std::string* key_str = reinterpret_cast<const std::string*>(static_cast<uint8_t*>(it.node) + 0x0C);
+        alignas(std::string) uint8_t replaced_buf[sizeof(std::string)];
+        fn_005AC4D0(replaced_buf, *key_str);
+        std::string* replaced_str = reinterpret_cast<std::string*>(replaced_buf);
+
+        void* lb_node = fn_005AD010(tree_34, replaced_str);
+        void* head_34 = lift_field<void*>(tree_34, 0x04);
+
+        bool found = (lb_node != head_34);
+        if (found) {
+            const std::string* lb_key = reinterpret_cast<const std::string*>(static_cast<uint8_t*>(lb_node) + 0x0C);
+            if (*replaced_str < *lb_key) {
+                found = false;
+            }
+        }
+
+        InsertResult res{};
+        if (found) {
+            fn_005ADD30(tree_4c, &res, key_str);
+        } else {
+            fn_005ADD30(tree_40, &res, key_str);
+        }
+
+        replaced_str->~basic_string();
+        fn_005AC8C0(&it);
+    }
+
+    (void)mem_00924EF4;
+    (void)mem_00924FE0;
+    (void)mem_00924FF4;
+    (void)mem_00925134;
+}
+} // namespace lift_005AE720
