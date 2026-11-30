@@ -913,3 +913,55 @@ extern void __thiscall fn_0058A3E0(void* self, void* treeMap, int32_t idx, uint8
     }
 }
 } // namespace lift_0058A3E0
+
+// [0x0058EE90]
+namespace lift_0058EE90 {
+// @name AnimatableTransform::vfunc_13_off_8
+// @class AnimatableTransform
+// @summary Updates one of seven animation channel bindings on AnimatableTransform by index (0..6)
+// @field AnimatableTransform +0xF4 void* field_0xF4
+// @field AnimatableTransform +0xFC void* field_0xFC
+// @field AnimatableTransform +0x104 void* field_0x104
+// @field AnimatableTransform +0x10C void* field_0x10C
+// @field AnimatableTransform +0x114 void* field_0x114
+// @field AnimatableTransform +0x11C void* field_0x11C
+// @field AnimatableTransform +0x124 void* field_0x124
+
+
+    DWORD* ext_0058D850(DWORD* dst, void* value);
+    DWORD* ext_0058D870(DWORD* dst, void* value);
+    DWORD* ext_0058D890(DWORD* dst, void* value);
+    DWORD* ext_0058D8B0(DWORD* dst, void* value);
+    DWORD* ext_0058D8D0(DWORD* dst, void* value);
+    DWORD* ext_0058D8F0(DWORD* dst, void* value);
+    DWORD* ext_0058D910(DWORD* dst, void* value);
+    void* __thiscall ext_0041CF50(void* self, void* other);
+    void __thiscall ext_00401CC0(void* self);
+
+void __thiscall fn_0058EE90(void* self, uint32_t index) {
+    if (index > 6) {
+        return;
+    }
+
+    struct ChannelEntry {
+        uint32_t offset;
+        DWORD* (*construct)(DWORD* dst, void* value);
+    };
+
+    static const ChannelEntry kChannels[7] = {
+        { 0x0EC, ext_0058D870 },
+        { 0x0F4, ext_0058D890 },
+        { 0x0FC, ext_0058D8B0 },
+        { 0x104, ext_0058D8D0 },
+        { 0x10C, ext_0058D8F0 },
+        { 0x114, ext_0058D910 },
+        { 0x11C, ext_0058D850 },
+    };
+
+    void* animatable = static_cast<char*>(self) - 0x8;
+    DWORD tmp[2] = { 0, 0 };
+    DWORD* constructed = kChannels[index].construct(tmp, animatable);
+    ext_0041CF50(static_cast<char*>(self) + kChannels[index].offset, constructed);
+    ext_00401CC0(tmp);
+}
+} // namespace lift_0058EE90
