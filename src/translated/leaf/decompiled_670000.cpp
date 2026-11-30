@@ -7006,3 +7006,47 @@ void fn_0067FAB0(void* self, uint32_t newCap) {
     lift_field<uint32_t>(self, 0x04) = newBufAddr;
 }
 } // namespace lift_0067FAB0
+
+// [0x0067D900]
+namespace lift_0067D900 {
+extern void __thiscall ext_0067BF50(void* self, void* out);
+extern void __thiscall ext_0067B7F0(void* self);
+
+// @name Matrix3::buildOrthonormalBasis
+// @class Matrix3
+// @summary Builds a right-handed orthonormal basis from the first column/row vector at +0x00
+// @field Matrix3 +0x00 float x0
+// @field Matrix3 +0x04 float y0
+// @field Matrix3 +0x08 float z0
+// @field Matrix3 +0x0C float x1
+// @field Matrix3 +0x10 float y1
+// @field Matrix3 +0x14 float z1
+// @field Matrix3 +0x18 float x2
+// @field Matrix3 +0x1C float y2
+// @field Matrix3 +0x20 float z2
+void __thiscall sub_0067D900(void* self) {
+    float ortho[3] = {0.0f, 0.0f, 0.0f};
+    ext_0067BF50(self, ortho);
+    ext_0067B7F0(self);
+
+    float* v0 = reinterpret_cast<float*>(self);
+    float* v1 = reinterpret_cast<float*>(reinterpret_cast<char*>(self) + 0x0C);
+    float* v2 = reinterpret_cast<float*>(reinterpret_cast<char*>(self) + 0x18);
+
+    float r2x = v0[1] * ortho[2] - v0[2] * ortho[1];
+    float r2y = v0[2] * ortho[0] - v0[0] * ortho[2];
+    float r2z = v0[0] * ortho[1] - v0[1] * ortho[0];
+    v2[0] = r2x;
+    v2[1] = r2y;
+    v2[2] = r2z;
+    ext_0067B7F0(v2);
+
+    float r1x = v0[2] * v2[1] - v0[1] * v2[2];
+    float r1y = v0[0] * v2[2] - v0[2] * v2[0];
+    float r1z = v0[1] * v2[0] - v0[0] * v2[1];
+    v1[0] = r1x;
+    v1[1] = r1y;
+    v1[2] = r1z;
+    ext_0067B7F0(v1);
+}
+} // namespace lift_0067D900

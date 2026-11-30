@@ -8,6 +8,15 @@
 // Recovered field layout for Matrix3:
 namespace lifted_layout {
 struct Matrix3_Fields {
-    // +0x0   float[9]                 m  (evidence: 0x0067D9E0)
+    // +0x0   float[9]                 m  (evidence: 0x0067D9E0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   float                    x0  (evidence: 0x0067D900) // CONFLICT: multiple definitions at +0x0
+    // +0x4   float                    y0  (evidence: 0x0067D900)
+    // +0x8   float                    z0  (evidence: 0x0067D900)
+    // +0xC   float                    x1  (evidence: 0x0067D900)
+    // +0x10  float                    y1  (evidence: 0x0067D900)
+    // +0x14  float                    z1  (evidence: 0x0067D900)
+    // +0x18  float                    x2  (evidence: 0x0067D900)
+    // +0x1C  float                    y2  (evidence: 0x0067D900)
+    // +0x20  float                    z2  (evidence: 0x0067D900)
 };
 } // namespace lifted_layout
