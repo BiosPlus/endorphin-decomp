@@ -4957,3 +4957,53 @@ extern void __fastcall fn_0071CE40(void* self, void* /*edx*/, const double* vec3
     }
 }
 } // namespace lift_0071CE40
+
+// [0x007149E0]
+namespace lift_007149E0 {
+// @name Unknown::InitThreeSubstructsAndArg
+// @class Unknown
+// @summary Initializes three 0x48-byte sub-objects, stores an optional pointer at +0xd8, zeroes +0xdc..+0xde, and clears its +0x1d8 byte if non-null.
+// @field Unknown +0x00 uint8_t[6] field_0x00
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0x28 void* field_0x28
+// @field Unknown +0x48 uint8_t[6] field_0x48
+// @field Unknown +0x50 void* field_0x50
+// @field Unknown +0x70 void* field_0x70
+// @field Unknown +0x90 uint8_t[6] field_0x90
+// @field Unknown +0x98 void* field_0x98
+// @field Unknown +0xb8 void* field_0xb8
+// @field Unknown +0xd8 void* field_0xd8
+// @field Unknown +0xdc uint8_t field_0xdc
+// @field Unknown +0xdd uint8_t field_0xdd
+// @field Unknown +0xde uint8_t field_0xde
+
+
+extern void __thiscall ext_006D2370(void* self);
+extern void __thiscall ext_006C78B0(void* self, uint8_t value);
+
+static void init_substruct(uint8_t* base) {
+    ext_006D2370(base + 0x08);
+    ext_006D2370(base + 0x28);
+    for (int i = 0; i < 6; ++i) {
+        base[i] = 0;
+    }
+}
+
+void* __thiscall fn_007149E0(void* self, void* arg0) {
+    auto* base = static_cast<uint8_t*>(self);
+    init_substruct(base + 0x00);
+    init_substruct(base + 0x48);
+    init_substruct(base + 0x90);
+
+    lift_field<void*>(self, 0xd8) = arg0;
+    lift_field<uint8_t>(self, 0xdc) = 0;
+    lift_field<uint8_t>(self, 0xdd) = 0;
+    lift_field<uint8_t>(self, 0xde) = 0;
+
+    if (arg0 != nullptr) {
+        ext_006C78B0(arg0, 0);
+    }
+
+    return self;
+}
+} // namespace lift_007149E0
