@@ -8746,3 +8746,65 @@ void __fastcall fn_00501C50(void* self) {
     ext_0065C660(base);
 }
 } // namespace lift_00501C50
+
+// [0x00505E10]
+namespace lift_00505E10 {
+extern void ext_00405FB0(void* self);
+extern void* ext_00504AA0(uint32_t count);
+extern void* ext_00505A80(void* first, void* last, void* dest);
+extern void ext_00505DC0(void* self);
+
+extern const void* mem_00925134;
+
+// @name Unknown::VectorCopyCtor_00505E10
+// @class Unknown
+// @summary Copy-constructs a vector of 40-byte polymorphic elements from another vector, cleaning up on exception.
+// @field Unknown +0x04 void* begin
+// @field Unknown +0x08 void* end
+// @field Unknown +0x0c void* capacity
+void* fn_00505E10(void* self, const void* other) {
+    uint8_t* other_begin = lift_field<uint8_t*>(other, 0x04);
+    uint32_t count = 0;
+    if (other_begin != nullptr) {
+        uint8_t* other_end = lift_field<uint8_t*>(other, 0x08);
+        count = static_cast<uint32_t>(other_end - other_begin) / 40u;
+    }
+
+    lift_field<void*>(self, 0x04) = nullptr;
+    lift_field<void*>(self, 0x08) = nullptr;
+    lift_field<void*>(self, 0x0C) = nullptr;
+
+    if (count == 0) {
+        return self;
+    }
+
+    if (count > 0x6666666u) {
+        ext_00405FB0(nullptr);
+    }
+
+    uint8_t* storage = static_cast<uint8_t*>(ext_00504AA0(count));
+    lift_field<void*>(self, 0x04) = storage;
+    lift_field<void*>(self, 0x08) = storage;
+    lift_field<void*>(self, 0x0C) = storage + count * 40u;
+
+    try {
+        void* end = lift_field<void*>(other, 0x08);
+        void* begin = lift_field<void*>(other, 0x04);
+        if (begin > end) {
+            reinterpret_cast<void (*)()>(const_cast<void*>(mem_00925134))();
+        }
+        begin = lift_field<void*>(other, 0x04);
+        if (begin > lift_field<void*>(other, 0x08)) {
+            reinterpret_cast<void (*)()>(const_cast<void*>(mem_00925134))();
+        }
+        void* dest = lift_field<void*>(self, 0x04);
+        void* new_end = ext_00505A80(begin, end, dest);
+        lift_field<void*>(self, 0x08) = new_end;
+    } catch (...) {
+        ext_00505DC0(self);
+        throw;
+    }
+
+    return self;
+}
+} // namespace lift_00505E10
