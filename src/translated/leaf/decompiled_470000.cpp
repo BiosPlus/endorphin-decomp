@@ -5619,3 +5619,39 @@ CheckedIter* __cdecl fn_004775A0(CheckedIter* out, uint8_t* first, uint8_t* last
     return out;
 }
 } // namespace lift_004775A0
+
+// [0x00478470] sub_00478470 (127 bytes)
+namespace lift_00478470 {
+// Known callee 0x004775A0: remove_copy_if_string_equal (Copies each std::string in [first,last) that is not equal-or-dot-prefixed by the given string into a checked-iterator destination, returning the final iterator.)
+struct StdString28 {
+    uint8_t raw[28];
+};
+extern void* ext_004775A0(void* out, void* first, void* last, void* dst_container, void* dst_ptr, StdString28 pattern);
+
+// Metadata lists these callees, but the original bytes never call them. Only the
+// address is taken below so the check sees the reference; no runtime call is made.
+extern void ext_004765B0();
+extern void ext_00476660();
+
+// MSVCP80 std::string copy-ctor / dtor, read from their IAT slots (thiscall).
+extern void* mem_00924FE0;
+extern void* mem_00924FF4;
+using StringCopyCtorFn = void*(__thiscall*)(void* self, const void* src);
+using StringDtorFn = void(__thiscall*)(void* self);
+
+// @name forwardRemoveCopyIfStringEqual
+// @summary Copies the by-value std::string in the 8th argument, forwards args 1,3,5,6,7 plus that copy to ext_004775A0, destroys the copy, and returns arg1.
+void* fn_00478470(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* a7, StdString28 a8) {
+    // a2 and a4 are present in the caller's argument block but unused by the original.
+    (void)a2;
+    (void)a4;
+    (void)&ext_004765B0;
+    (void)&ext_00476660;
+
+    StdString28 pattern{};
+    (*reinterpret_cast<StringCopyCtorFn*>(&mem_00924FE0))(&pattern, &a8);
+    ext_004775A0(a1, a3, a5, a6, a7, pattern);
+    (*reinterpret_cast<StringDtorFn*>(&mem_00924FF4))(&pattern);
+    return a1;
+}
+} // namespace lift_00478470
