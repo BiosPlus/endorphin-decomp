@@ -6141,3 +6141,32 @@ void* __thiscall fn_004B01F0(void* self) {
     return self;
 }
 } // namespace lift_004B01F0
+
+// [0x004B4890] sub_004B4890 (67 bytes)
+namespace lift_004B4890 {
+// Known callee 0x00640110: Unknown::findOrCreateChild_00640110 (thiscall: this=child, one stack arg = name)
+extern void __thiscall ext_00640110(void* self, uintptr_t name);
+// Known callee 0x00640A80: ResetChildNameFromBool (cdecl: name, flag)
+extern void __cdecl ext_00640A80(uintptr_t name, uintptr_t flag);
+// Known callee 0x004B4650: sub_004B4650 (cdecl, 5 stack args; caller cleans up)
+extern void __cdecl ext_004B4650(uintptr_t a0, uintptr_t a1, uintptr_t a2, uintptr_t a3, uintptr_t a4);
+
+extern uint32_t mem_00A9FA88;   // .data u32 0x00984C90
+extern uint32_t mem_00A9EF68;   // .data u32 0x00986E58
+extern uint32_t mem_00A9EF64;   // .data u32 0x00986E68
+
+// @name Unknown::initChildFromFlag_004B4890
+// @class Unknown
+// @summary Creates/looks up a child by the global name, resets its name from self+0x19, runs the 5-arg helper, and returns the child.
+// @field Unknown +0x19 uint8_t field_0x19
+void* __thiscall fn_004B4890(void* self, void* child) {
+    uint32_t name = mem_00A9FA88;
+    ext_00640110(child, name);
+    uint8_t flag = lift_field<uint8_t>(self, 0x19);
+    ext_00640A80(name, flag);
+    ext_004B4650(0, mem_00A9EF68, mem_00A9EF64,
+                 reinterpret_cast<uintptr_t>(child),
+                 reinterpret_cast<uintptr_t>(self) + 0x8);
+    return child;
+}
+} // namespace lift_004B4890

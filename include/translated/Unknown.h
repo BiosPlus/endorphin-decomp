@@ -1211,7 +1211,7 @@ struct Unknown_Fields {
     // +0x18  uint32_t field_0x18 (arg2 table word)  (evidence: 0x00865C00) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t                 zero18  (evidence: 0x004B76A0) // CONFLICT: multiple definitions at +0x18
     // +0x19  uint8_t field_0x19 (bool result written by ext_00427640)  (evidence: 0x004B58C0) // CONFLICT: multiple definitions at +0x19
-    // +0x19  uint8_t                  field_0x19  (evidence: 0x004B5820, 0x00538530, 0x00538550, 0x00553980, 0x00553A10) // CONFLICT: multiple definitions at +0x19
+    // +0x19  uint8_t                  field_0x19  (evidence: 0x004B4890, 0x004B5820, 0x00538530, 0x00538550, 0x00553980, 0x00553A10) // CONFLICT: multiple definitions at +0x19
     // +0x1A  uint8_t                  field_0x1A  (evidence: 0x00553A10) // CONFLICT: multiple definitions at +0x1A
     // +0x1A  uint8_t                  field_0x1a  (evidence: 0x00553980) // CONFLICT: multiple definitions at +0x1A
     // +0x1C  DWORD field_0x1c         (zeroed)  (evidence: 0x00517AD0) // CONFLICT: multiple definitions at +0x1C
