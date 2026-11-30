@@ -6323,3 +6323,51 @@ void fn_00688A40(void* first, void* last) {
     }
 }
 } // namespace lift_00688A40
+
+// [0x00688D60]
+namespace lift_00688D60 {
+// Known callee 0x006883E0: std::_Pop_heap<pair<std::string,std::string>> (Copy-assigns *first to *dest, adjusts the pair<string,string> max-heap in [first, last) with a copy of val, and destroys that copy.)
+// Import slot 0x00924FE0: MSVCP80 basic_string copy constructor (thiscall, 1 stack arg).
+extern int mem_00924FE0;
+
+// By-value 56-byte heap entry: std::pair<std::string, std::string>
+// (.first string at +0x00, .second string at +0x1C; 28 bytes per std::string on MSVC x86).
+struct StdStringPairVal {
+    uint8_t bytes[56];
+};
+
+extern void ext_006883E0(void* first, void* last, void* dest, StdStringPairVal val);
+
+using StrCopyCtorFn = void(__thiscall*)(void* self, const void* src);
+
+// @name std::_Sort_heap<pair<std::string,std::string>>
+// @summary Heap-sort tail over pair<string,string> entries: while more than one entry remains, copies the entry at the end of the heap and pops the max into that slot via _Pop_heap, shrinking the heap by one each step.
+// @field StdStringPairVal +0x00 std::string field_0x00
+// @field StdStringPairVal +0x1c std::string field_0x1c
+void fn_00688D60(void* first_arg, void* last_arg) {
+    auto* const first = static_cast<uint8_t*>(first_arg);
+    auto* const last = static_cast<uint8_t*>(last_arg);
+    const auto strCopy = *reinterpret_cast<StrCopyCtorFn*>(&mem_00924FE0);
+
+    // Byte offsets from first; count = span / 56 (signed, truncating).
+    const std::ptrdiff_t span = last - first;
+    std::ptrdiff_t count = span / 56;
+    if (count <= 1) {
+        return;
+    }
+
+    std::ptrdiff_t hole_off = span - 56;
+    do {
+        uint8_t* const hole = first + hole_off;
+
+        StdStringPairVal value{};
+        strCopy(value.bytes + 0x00, hole + 0x00);
+        strCopy(value.bytes + 0x1C, hole + 0x1C);
+
+        ext_006883E0(first, hole, hole, value);
+
+        hole_off -= 56;
+        count = (hole_off + 56) / 56;
+    } while (count > 1);
+}
+} // namespace lift_00688D60

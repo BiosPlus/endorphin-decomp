@@ -8,7 +8,7 @@
 // Recovered field layout for StdStringPairVal:
 namespace lifted_layout {
 struct StdStringPairVal_Fields {
-    // +0x0   std::string              field_0x00  (evidence: 0x00688A40)
-    // +0x1C  std::string              field_0x1c  (evidence: 0x00688A40)
+    // +0x0   std::string              field_0x00  (evidence: 0x00688A40, 0x00688D60)
+    // +0x1C  std::string              field_0x1c  (evidence: 0x00688A40, 0x00688D60)
 };
 } // namespace lifted_layout
