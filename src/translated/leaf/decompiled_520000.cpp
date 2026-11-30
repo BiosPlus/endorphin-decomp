@@ -4665,3 +4665,93 @@ void* fn_0052AD00(void* self, const void* key) {
     return nullptr;
 }
 } // namespace lift_0052AD00
+
+// [0x00527B40]
+namespace lift_00527B40 {
+extern void* ext_006657F0(void* self, uint32_t arg);
+extern void* ext_006A6E9E(void* ptr, int32_t vf_delta, void* src_type, void* dst_type, int32_t is_reference);
+extern void (*mem_00925134)(void);
+
+// @name Unknown::InitWithCastAndIndex_00527B40
+// @class Unknown
+// @summary Initializes vtable 0x00953390, casts arg1 via __RTDynamicCast, and stores an element index into arg0's vector (clamped to its size).
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0x10 void* field_0x10
+// @field Unknown +0x14 void* field_0x14
+// @field Unknown +0x18 uint32_t field_0x18
+// @field Unknown +0x1C uint32_t field_0x1C
+// @field Unknown +0x20 uint32_t field_0x20
+// @field Unknown +0x24 uint32_t field_0x24
+void* __thiscall fn_00527B40(void* self, void* arg0, void* arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4) {
+    ext_006657F0(self, 0);
+
+    lift_field<uint32_t>(self, 0x00) = 0x00953390u;
+    lift_field<void*>(self, 0x10) = arg0;
+
+    void* cast_res = ext_006A6E9E(arg1, 0, reinterpret_cast<void*>(0x00A2F4F4u),
+                                  reinterpret_cast<void*>(0x00A43F48u), 0);
+    lift_field<void*>(self, 0x14) = cast_res;
+    lift_field<uint32_t>(self, 0x18) = arg2;
+    lift_field<uint32_t>(self, 0x1C) = arg2;
+    lift_field<uint32_t>(self, 0x24) = arg4;
+
+    if (cast_res == nullptr) {
+        lift_field<void*>(self, 0x08) = arg1;
+    }
+
+    if (arg3 != 0) {
+        // Vector sanity check (begin <= end); the original repeats this check three times
+        // and each failure path is a noreturn _invalid_parameter_noinfo call.
+        void* vec = lift_field<void*>(self, 0x10);
+        uint32_t* vec_end = lift_field<uint32_t*>(vec, 0x08);
+        if (lift_field<uint32_t*>(vec, 0x04) > vec_end) {
+            mem_00925134();
+        }
+
+        // Linear search for arg3 in [begin, end).
+        uint32_t* it = lift_field<uint32_t*>(vec, 0x04);
+        while (it != vec_end) {
+            if (*it == arg3) {
+                break;
+            }
+            ++it;
+        }
+
+        if (vec == nullptr || vec != arg0) {
+            mem_00925134();
+        }
+
+        int32_t diff = static_cast<int32_t>(reinterpret_cast<uintptr_t>(it) - reinterpret_cast<uintptr_t>(arg1));
+        lift_field<uint32_t>(self, 0x20) = static_cast<uint32_t>((diff >> 2) + 1);
+    } else {
+        // Element count of the vector (0 when begin is null).
+        void* vec = lift_field<void*>(self, 0x10);
+        uint32_t* begin = lift_field<uint32_t*>(vec, 0x04);
+        uint32_t count = 0;
+        if (begin != nullptr) {
+            uint32_t* end = lift_field<uint32_t*>(vec, 0x08);
+            count = static_cast<uint32_t>(static_cast<int32_t>(reinterpret_cast<uintptr_t>(end) -
+                                                              reinterpret_cast<uintptr_t>(begin)) >> 2);
+        }
+        lift_field<uint32_t>(self, 0x20) = count;
+    }
+
+    // Clamp field +0x20 to the vector's current element count.
+    {
+        void* vec = lift_field<void*>(self, 0x10);
+        uint32_t* begin = lift_field<uint32_t*>(vec, 0x04);
+        uint32_t size = 0;
+        if (begin != nullptr) {
+            uint32_t* end = lift_field<uint32_t*>(vec, 0x08);
+            size = static_cast<uint32_t>(static_cast<int32_t>(reinterpret_cast<uintptr_t>(end) -
+                                                             reinterpret_cast<uintptr_t>(begin)) >> 2);
+        }
+        if (lift_field<uint32_t>(self, 0x20) > size) {
+            lift_field<uint32_t>(self, 0x20) = size;
+        }
+    }
+
+    return self;
+}
+} // namespace lift_00527B40
