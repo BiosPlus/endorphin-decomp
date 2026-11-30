@@ -5659,3 +5659,74 @@ void fn_00700A40(void* self, const double* vec) {
     fn(child, vec, 0, 0, 0);
 }
 } // namespace lift_00700A40
+
+// [0x00708B00]
+namespace lift_00708B00 {
+// @name Container::InsertItem
+// @class Container
+// @summary Inserts an item at the end of the dynamic array at +0xC0 with pre/post virtual notifications.
+// @field Container +0x00 void** vtable
+// @field Container +0xC0 uint32_t array_count
+
+
+uint32_t __thiscall ext_00711A60(void* self, int32_t arg);
+int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+void __thiscall ext_006D2200(void* self, int32_t index);
+
+int32_t __thiscall fn_00708B00(void* self, void* item) {
+    void** vtable = *reinterpret_cast<void***>(self);
+    auto notify = reinterpret_cast<void(__thiscall*)(void*, int32_t, void*, uint32_t)>(
+        vtable[0xD0 / sizeof(void*)]
+    );
+
+    uint32_t flag0 = ext_00711A60(item, 0);
+    notify(self, 8, item, flag0);
+
+    uint32_t count = lift_field<uint32_t>(self, 0xC0);
+    void* arr = reinterpret_cast<uint8_t*>(self) + 0xC0;
+    ext_006D2170(arr, static_cast<int32_t>(count), &item);
+
+    vtable = *reinterpret_cast<void***>(self);
+    notify = reinterpret_cast<void(__thiscall*)(void*, int32_t, void*, uint32_t)>(
+        vtable[0xD0 / sizeof(void*)]
+    );
+    uint32_t flag1 = ext_00711A60(item, 0);
+    notify(self, 11, item, flag1);
+
+    return -1;
+}
+
+int32_t __thiscall fn_00708B60(void* self, int32_t index) {
+    if (index <= -1) {
+        return 1;
+    }
+
+    void** data = lift_field<void**>(self, 0xD0);
+    void* item = data[index];
+
+    void** vtable = *reinterpret_cast<void***>(self);
+    auto notify = reinterpret_cast<void(__thiscall*)(void*, int32_t, void*, uint32_t)>(
+        vtable[0xD0 / sizeof(void*)]
+    );
+    uint32_t flag0 = ext_00711A60(item, 0);
+    notify(self, 9, item, flag0);
+
+    vtable = *reinterpret_cast<void***>(self);
+    auto on_remove = reinterpret_cast<void(__thiscall*)(void*, void*)>(
+        vtable[0xEC / sizeof(void*)]
+    );
+    on_remove(self, item);
+
+    void* arr = reinterpret_cast<uint8_t*>(self) + 0xC0;
+    ext_006D2200(arr, index);
+
+    vtable = *reinterpret_cast<void***>(self);
+    notify = reinterpret_cast<void(__thiscall*)(void*, int32_t, void*, uint32_t)>(
+        vtable[0xD0 / sizeof(void*)]
+    );
+    uint32_t flag1 = ext_00711A60(item, 0);
+    notify(self, 12, item, flag1);
+
+    return 0;
+}
+} // namespace lift_00708B00

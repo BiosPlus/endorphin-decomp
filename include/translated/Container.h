@@ -11,6 +11,7 @@ struct Container_Fields {
     // +0x0   uint8_t                  field_0x00  (evidence: 0x00679770) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint8_t**                field_0x00  (evidence: 0x007D70A0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    head  (evidence: 0x005DFC70) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void**                   vtable  (evidence: 0x00708B00) // CONFLICT: multiple definitions at +0x0
     // +0x4   DWORD                    begin  (evidence: 0x004BC4B0, 0x006752D0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t*                 begin  (evidence: 0x0048D390) // CONFLICT: multiple definitions at +0x4
     // +0x4   void**                   begin  (evidence: 0x004EF510) // CONFLICT: multiple definitions at +0x4
@@ -94,7 +95,8 @@ struct Container_Fields {
     // +0x74  uint8_t[0x14]            itemsArray  (evidence: 0x006A8760)
     // +0x78  void**                   itemsData  (evidence: 0x006A8760)
     // +0x7C  int32_t                  itemsCount  (evidence: 0x006A8760)
-    // +0xC0  int                      childCount  (evidence: 0x00784110, 0x00784160)
+    // +0xC0  uint32_t                 array_count  (evidence: 0x00708B00) // CONFLICT: multiple definitions at +0xC0
+    // +0xC0  int                      childCount  (evidence: 0x00784110, 0x00784160) // CONFLICT: multiple definitions at +0xC0
     // +0xD0  void**                   children  (evidence: 0x00784110, 0x00784160)
     // +0x214 uint32_t*                field_0x214  (evidence: 0x007AF580)
     // +0x218 int32_t                  field_0x218  (evidence: 0x007AF580)
