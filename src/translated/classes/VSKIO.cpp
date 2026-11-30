@@ -1,5 +1,6 @@
 // Lifted C++ translation unit: lifted/classes/VSKIO.cpp
 #include "lift_compat.h"
+#include <string>
 
 // [0x005749C0] VSKIO::vfunc_3 (37 bytes)
 namespace lift_005749C0 {
@@ -52,3 +53,42 @@ void fn_005762C0(void* self, int edx_unused, void* a1) {
     ext_00574CF0(tmp);
 }
 } // namespace lift_005762C0
+
+// [0x00576340] VSKIO::vfunc_10 (192 bytes)
+namespace lift_00576340 {
+extern void __fastcall ext_005760E0(void* self, int edx_unused, uint32_t arg);
+extern std::string ext_006639E0(const char* path);
+extern void __fastcall ext_00574CF0(void* self);
+
+extern int mem_00924FF0;
+extern int mem_00924FF4;
+
+// @name VSKIO::vfunc_10
+// @class VSKIO
+// @summary Initializes a local helper with this, sets field_0x488 to 1, invokes virtual +0x20 on the helper with path->c_str() and 0, extracts the filename, and passes it to virtual +0x60 on (field_0x414 + 4).
+// @field VSKIO +0x414 void* field_0x414
+// @field VSKIO +0x488 uint32_t field_0x488
+void __thiscall fn_00576340(void* self, const std::string* path) {
+    (void)&mem_00924FF0;
+    (void)&mem_00924FF4;
+
+    uint8_t helper[12]{};
+    ext_005760E0(helper, 0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)));
+
+    lift_field<uint32_t>(self, 0x488) = 1;
+
+    void* vtable = lift_field<void*>(helper, 0x00);
+    auto vfunc_20 = lift_field<void(__thiscall*)(void*, const char*, uint32_t)>(vtable, 0x20);
+    vfunc_20(helper, path->c_str(), 0);
+
+    std::string filename = ext_006639E0(path->c_str());
+
+    void* sub = lift_field<void*>(self, 0x414);
+    void* sub_iface = static_cast<uint8_t*>(sub) + 0x04;
+    void* sub_vtable = lift_field<void*>(sub_iface, 0x00);
+    auto vfunc_60 = lift_field<void(__thiscall*)(void*, const std::string*)>(sub_vtable, 0x60);
+    vfunc_60(sub_iface, &filename);
+
+    ext_00574CF0(helper);
+}
+} // namespace lift_00576340

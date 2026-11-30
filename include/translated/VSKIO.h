@@ -11,6 +11,7 @@
 namespace lifted_layout {
 struct VSKIO_Fields {
     // +0x20  void*                    field_0x20  (evidence: 0x005762C0)
-    // +0x488 uint32_t                 field_0x488  (evidence: 0x005762C0)
+    // +0x414 void*                    field_0x414  (evidence: 0x00576340)
+    // +0x488 uint32_t                 field_0x488  (evidence: 0x005762C0, 0x00576340)
 };
 } // namespace lifted_layout
