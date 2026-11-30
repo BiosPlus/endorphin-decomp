@@ -6946,3 +6946,61 @@ extern int32_t fn_007BB330(double a1, double a2) {
     return mem_00B61DBC[idx];
 }
 } // namespace lift_007BB330
+
+// [0x007BB1D0]
+namespace lift_007BB1D0 {
+// @name lookupAngleTableDithered
+// @summary Looks up an angular table index for (a1, a2) with optional stochastic dithering, falling back to lookupAngleTable when out of range.
+
+extern int32_t ext_007BB330(double a1, double a2);
+
+extern int32_t (__cdecl *mem_009252B4)(void);
+extern const double mem_00999B08;
+extern const double mem_00999B00;
+extern const double mem_00999A60;
+extern const double mem_00993828;
+
+namespace {
+struct AngleGridRow {
+    float minVal;
+    int16_t count;
+    int16_t baseOffset;
+};
+} // namespace
+
+extern AngleGridRow mem_00AB1A48[163];
+
+extern int32_t fn_007BB1D0(double a1, double a2, int32_t useDither) {
+    if (a2 < mem_00999B08) {
+        return ext_007BB330(a1, a2);
+    }
+
+    auto randFn = mem_009252B4;
+    double rowScaled = (a2 - mem_00999B08) * mem_00999B00;
+    if (useDither != 0) {
+        rowScaled = static_cast<double>(randFn()) * mem_00999A60 + rowScaled - mem_00993828;
+    }
+
+    int32_t rowIdx = static_cast<int32_t>(rowScaled);
+    if (rowIdx >= 163) {
+        return ext_007BB330(a1, a2);
+    }
+
+    double minVal = static_cast<double>(mem_00AB1A48[rowIdx].minVal);
+    if (minVal > a1) {
+        return ext_007BB330(a1, a2);
+    }
+
+    double colScaled = (a1 - minVal) * mem_00999B00;
+    if (useDither != 0) {
+        colScaled = static_cast<double>(randFn()) * mem_00999A60 + colScaled - mem_00993828;
+    }
+
+    int32_t colIdx = static_cast<int32_t>(colScaled);
+    if (colIdx >= static_cast<int32_t>(mem_00AB1A48[rowIdx].count)) {
+        return ext_007BB330(a1, a2);
+    }
+
+    return static_cast<int32_t>(mem_00AB1A48[rowIdx].baseOffset) + colIdx;
+}
+} // namespace lift_007BB1D0
