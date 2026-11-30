@@ -7004,3 +7004,103 @@ extern void __thiscall fn_00449D30(void* self) {
     (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(filterStr);
 }
 } // namespace lift_00449D30
+
+// [0x0044F9D0] sub_0044F9D0 (409 bytes)
+namespace lift_0044F9D0 {
+extern void ext_006A5FC2();
+extern void ext_006A5C6E();
+extern void* ext_0040F0B0(void* self);
+extern void ext_006A5FFE();
+
+extern void* mem_00924FE4;   // MSVCP80 basic_string::basic_string(const char*)
+extern void* mem_0092407C;   // GDI32 CreateSolidBrush
+extern std::uint32_t mem_0093A0C4;
+extern std::uint32_t mem_0093A0C8;
+
+namespace {
+
+using StringCtorCStrFn = void(__thiscall*)(void* thisPtr, const char* s);
+using CreateSolidBrushFn = void*(__stdcall*)(std::uint32_t color);
+
+inline void call_string_ctor_cstr(void* thisPtr, const char* s) {
+    (*reinterpret_cast<StringCtorCStrFn*>(&mem_00924FE4))(thisPtr, s);
+}
+
+inline void* create_solid_brush(std::uint32_t color) {
+    return (*reinterpret_cast<CreateSolidBrushFn*>(&mem_0092407C))(color);
+}
+
+inline void* sub_at(void* base, std::uintptr_t off) {
+    return &lift_field<std::uint8_t>(base, static_cast<ptrdiff_t>(off));
+}
+
+}  // namespace
+
+// @name Unknown::initDialog_0044F9D0
+// @class Unknown
+// @summary Initializes a dialog object with base MFC80 class, three std::strings, six sub-objects, two 0x40F0B0 sub-objects, and two solid brushes; returns self.
+// @field Unknown +0x00 std::uint32_t vfptr
+// @field Unknown +0x74 std::uint32_t field_0x74
+// @field Unknown +0x78 std::string str_0x78
+// @field Unknown +0x94 std::string str_0x94
+// @field Unknown +0xB0 std::string str_0xB0
+// @field Unknown +0xCC std::uint32_t field_0xCC
+// @field Unknown +0xD0 std::uint32_t field_0xD0
+// @field Unknown +0xD4 std::uint32_t subobj_0xD4_vfptr
+// @field Unknown +0x128 std::uint32_t subobj_0x128_vfptr
+// @field Unknown +0x17C std::uint32_t subobj_0x17C_vfptr
+// @field Unknown +0x1D0 std::uint32_t subobj_0x1D0_vfptr
+// @field Unknown +0x224 std::uint32_t subobj_0x224_vfptr
+// @field Unknown +0x278 std::uint32_t subobj_0x278_vfptr
+// @field Unknown +0x2CC std::uint8_t subobj_0x2CC
+// @field Unknown +0x340 std::uint8_t subobj_0x340
+// @field Unknown +0x3B4 std::uint32_t brush_0x3B4_vfptr
+// @field Unknown +0x3B8 std::uint32_t field_0x3B8
+// @field Unknown +0x3BC std::uint32_t brush_0x3BC_vfptr
+// @field Unknown +0x3C0 std::uint32_t field_0x3C0
+void* fn_0044F9D0(void* self, std::uint32_t arg1, void* arg2) {
+    (void)arg2;
+    ext_006A5FC2();
+
+    lift_field<std::uint32_t>(self, 0x74) = arg1;
+    lift_field<std::uint32_t>(self, 0x00) = 0x9357CC;
+
+    const char* emptyStr = reinterpret_cast<const char*>(0x928B5D);
+    call_string_ctor_cstr(sub_at(self, 0x78), emptyStr);
+    call_string_ctor_cstr(sub_at(self, 0x94), emptyStr);
+    call_string_ctor_cstr(sub_at(self, 0xB0), emptyStr);
+
+    lift_field<std::uint32_t>(self, 0xCC) = 0;
+    lift_field<std::uint32_t>(self, 0xD0) = 0;
+
+    static constexpr std::uintptr_t kSubobjOffsets[] = {
+        0xD4, 0x128, 0x17C, 0x1D0, 0x224
+    };
+    for (std::uintptr_t off : kSubobjOffsets) {
+        ext_006A5C6E();
+        lift_field<std::uint32_t>(self, static_cast<ptrdiff_t>(off)) = 0x929B6C;
+    }
+
+    ext_006A5C6E();
+    lift_field<std::uint32_t>(self, 0x278) = 0x929E0C;
+
+    ext_0040F0B0(sub_at(self, 0x2CC));
+    ext_0040F0B0(sub_at(self, 0x340));
+
+    lift_field<std::uint32_t>(self, 0x3B8) = 0;
+    lift_field<std::uint32_t>(self, 0x3B4) = 0x92A254;
+
+    lift_field<std::uint32_t>(self, 0x3C0) = 0;
+    lift_field<std::uint32_t>(self, 0x3BC) = 0x92A254;
+
+    void* brush1 = create_solid_brush(mem_0093A0C4);
+    (void)brush1;
+    ext_006A5FFE();
+
+    void* brush2 = create_solid_brush(mem_0093A0C8);
+    (void)brush2;
+    ext_006A5FFE();
+
+    return self;
+}
+} // namespace lift_0044F9D0
