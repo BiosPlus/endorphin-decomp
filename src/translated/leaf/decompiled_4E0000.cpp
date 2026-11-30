@@ -5189,3 +5189,34 @@ void fn_004E76B0(DWORD* first, DWORD* mid, DWORD* last) {
     sort2(a1, mid);
 }
 } // namespace lift_004E76B0
+
+// [0x004E8340] sub_004E8340 (58 bytes)
+namespace lift_004E8340 {
+// Known callee 0x004E7EC0: Unknown::clearAndReset_004E7EC0 (thiscall, no stack args)
+extern void __thiscall ext_004E7EC0(void* self);
+// Known callee 0x004AFF30: Vector::assignFrom_004AFF30 (thiscall, one stack arg: src; returns self)
+extern void* __thiscall ext_004AFF30(void* self, const void* src);
+// Callee 0x004E7490 (thiscall, no stack args as far as the disassembly shows)
+extern void __thiscall ext_004E7490(void* self);
+
+// @name Unknown::copyFrom_004E8340
+// @class Unknown
+// @summary Resets self via ext_004E7EC0, copy-assigns the u32 vector at +0x04 from src, copies the scalar fields from src (+0x10..+0x1C) into self (+0x14..+0x20), then calls ext_004E7490 on self.
+// @field Unknown +0x04 uint8_t field_0x04 (embedded u32 vector subobject; size unknown)
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x18 uint32_t field_0x18
+// @field Unknown +0x1C uint32_t field_0x1c
+// @field Unknown +0x20 uint8_t field_0x20
+void fn_004E8340(void* self, const void* src) {
+    ext_004E7EC0(self);
+
+    ext_004AFF30(reinterpret_cast<uint8_t*>(self) + 0x04, src);
+
+    lift_field<uint8_t>(self, 0x20) = lift_field<uint8_t>(src, 0x1C);
+    lift_field<uint32_t>(self, 0x14) = lift_field<uint32_t>(src, 0x10);
+    lift_field<uint32_t>(self, 0x18) = lift_field<uint32_t>(src, 0x14);
+    lift_field<uint32_t>(self, 0x1C) = lift_field<uint32_t>(src, 0x18);
+
+    ext_004E7490(self);
+}
+} // namespace lift_004E8340
