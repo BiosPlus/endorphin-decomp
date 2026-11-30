@@ -3550,3 +3550,66 @@ float sub_006CD6D0(float (*fn)(float, uint32_t, uint32_t, uint32_t),
     return x_prev;
 }
 } // namespace lift_006CD6D0
+
+// [0x006C2F50]
+namespace lift_006C2F50 {
+// @name Unknown::SetChild0158
+// @class Unknown
+// @summary Replaces the child pointer at +0x158, detaching the old child and attaching the new one, then updates state flags at +0x160 and +0x164.
+// @field Unknown +0x158 void* field_0x158
+// @field Child +0x04 void* parent
+
+
+void* __thiscall ext_006C3070(void* self);
+int32_t __thiscall ext_00715550(void* self);
+void __thiscall ext_006F52F0(void* self, uint8_t val);
+void* __thiscall ext_006C31E0(void* self);
+void* __thiscall ext_006C3180(void* self);
+void __thiscall ext_006C2F30(void* self, int32_t value);
+
+extern void* __thiscall fn_006C2F50(void* self, void* newChild) {
+    void* oldChild = lift_field<void*>(self, 0x158);
+    if (newChild == oldChild) {
+        return nullptr;
+    }
+
+    lift_field<void*>(self, 0x158) = newChild;
+
+    if (oldChild != nullptr) {
+        auto vtbl = *reinterpret_cast<void***>(oldChild);
+        reinterpret_cast<void(__thiscall*)(void*)>(vtbl[3])(oldChild);
+    }
+
+    if (newChild != nullptr) {
+        void* prevParent = lift_field<void*>(newChild, 0x4);
+        if (prevParent != nullptr) {
+            fn_006C2F50(prevParent, nullptr);
+        }
+        void* child = lift_field<void*>(self, 0x158);
+        auto vtbl = *reinterpret_cast<void***>(child);
+        reinterpret_cast<void(__thiscall*)(void*, void*)>(vtbl[2])(child, self);
+    }
+
+    uint8_t flag = 0;
+    if (ext_006C3070(self) != nullptr) {
+        int32_t val = ext_00715550(ext_006C3070(self));
+        if (val == 2 || ext_00715550(ext_006C3070(self)) == 3) {
+            flag = 1;
+        }
+    }
+    ext_006F52F0(self, flag);
+
+    if (ext_006C31E0(self) != nullptr || ext_006C3180(self) != nullptr) {
+        ext_006C2F30(self, 0);
+        return oldChild;
+    }
+
+    if (ext_006C3070(self) != nullptr && ext_00715550(ext_006C3070(self)) == 1) {
+        ext_006C2F30(self, 0);
+        return oldChild;
+    }
+
+    ext_006C2F30(self, 1);
+    return oldChild;
+}
+} // namespace lift_006C2F50
