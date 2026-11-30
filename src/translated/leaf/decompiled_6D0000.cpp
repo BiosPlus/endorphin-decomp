@@ -7206,3 +7206,70 @@ extern void __thiscall fn_006D5B10(void* self, void* a0, const char* s, const ch
     }
 }
 } // namespace lift_006D5B10
+
+// [0x006D2810] sub_006D2810 (304 bytes)
+namespace lift_006D2810 {
+extern double mem_0092A278; // .rdata qword compared against n (zero threshold)
+extern double mem_0092C510; // .rdata double 2.0
+extern double mem_0092A270; // .rdata double 1.0
+
+// @name Quaternion::toRotationMatrix4x4
+// @class Quaternion
+// @summary Converts a quaternion (4 doubles) into a 3x3 rotation block of a 4x4 double matrix (row stride 32 bytes); unwritten cells are untouched.
+// @field Quaternion +0x00 double field_0x00
+// @field Quaternion +0x08 double field_0x08
+// @field Quaternion +0x10 double field_0x10
+// @field Quaternion +0x18 double field_0x18
+// @field RotationMatrix4x4 +0x00 double field_0x00
+// @field RotationMatrix4x4 +0x08 double field_0x08
+// @field RotationMatrix4x4 +0x10 double field_0x10
+// @field RotationMatrix4x4 +0x20 double field_0x20
+// @field RotationMatrix4x4 +0x28 double field_0x28
+// @field RotationMatrix4x4 +0x30 double field_0x30
+// @field RotationMatrix4x4 +0x40 double field_0x40
+// @field RotationMatrix4x4 +0x48 double field_0x48
+// @field RotationMatrix4x4 +0x50 double field_0x50
+void fn_006D2810(void* out_ptr, const void* quat_ptr) {
+    auto* out = static_cast<double*>(out_ptr);
+    const auto* q = static_cast<const double*>(quat_ptr);
+
+    const double a = q[0];  // +0x00
+    const double b = q[1];  // +0x08
+    const double c = q[2];  // +0x10
+    const double d = q[3];  // +0x18
+
+    // n = a^2 + b^2 + c^2 + d^2; s = 2/n unless n equals the threshold (or is unordered).
+    const double n = a * a + b * b + c * c + d * d;
+    double s = n;
+    if (!(std::isunordered(n, mem_0092A278) || n == mem_0092A278)) {
+        s = mem_0092C510 / n;
+    }
+
+    const double sa = s * a;
+    const double sb = s * b;
+    const double sc = s * c;
+
+    const double sad = sa * d;
+    const double sbd = sb * d;
+    const double scd = sc * d;
+
+    const double saa = sa * a;
+    const double sab = sb * a;
+    const double sac = sc * a;
+    const double sbb = sb * b;
+    const double sbc = sc * b;
+    const double scc = sc * c;
+
+    const double one = mem_0092A270;
+
+    out[0] = (one - sbb) - scc;   // +0x00
+    out[1] = sab + scd;           // +0x08
+    out[2] = sac - sbd;           // +0x10
+    out[4] = sab - scd;           // +0x20
+    out[5] = (one - saa) - scc;   // +0x28
+    out[6] = sbc + sad;           // +0x30
+    out[8] = sac + sbd;           // +0x40
+    out[9] = sbc - sad;           // +0x48
+    out[10] = (one - saa) - sbb;  // +0x50
+}
+} // namespace lift_006D2810
