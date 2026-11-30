@@ -11,6 +11,18 @@
 namespace lifted_layout {
 struct CImageButton_Fields {
     // +0x20  void*                    field_0x20  (evidence: 0x00422BC0)
-    // +0x8E  BYTE                     field_0x8e  (evidence: 0x00422BC0)
+    // +0x54  uint32_t                 field_0x54  (evidence: 0x004226E0)
+    // +0x58  uint32_t                 field_0x58  (evidence: 0x004226E0)
+    // +0x5C  uint32_t                 field_0x5c  (evidence: 0x004226E0)
+    // +0x60  uint32_t                 field_0x60  (evidence: 0x004226E0)
+    // +0x64  uint32_t                 field_0x64  (evidence: 0x004226E0)
+    // +0x6C  uint8_t                  field_0x6c  (evidence: 0x004226E0)
+    // +0x70  uint32_t                 field_0x70  (evidence: 0x004226E0)
+    // +0x74  uint32_t                 field_0x74  (evidence: 0x004226E0)
+    // +0x78  uint32_t                 field_0x78  (evidence: 0x004226E0)
+    // +0x80  uint32_t                 field_0x80  (evidence: 0x004226E0)
+    // +0x8D  uint8_t                  field_0x8d  (evidence: 0x004226E0)
+    // +0x8E  BYTE                     field_0x8e  (evidence: 0x00422BC0) // CONFLICT: multiple definitions at +0x8E
+    // +0x8E  uint8_t                  field_0x8e  (evidence: 0x004226E0) // CONFLICT: multiple definitions at +0x8E
 };
 } // namespace lifted_layout
