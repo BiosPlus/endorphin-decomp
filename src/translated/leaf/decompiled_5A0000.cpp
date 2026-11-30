@@ -5500,3 +5500,39 @@ void* fn_005AC9C0(void* self, void* peer, uint32_t mode, const float* vals) {
     return self;
 }
 } // namespace lift_005AC9C0
+
+// [0x005AFA60] sub_005AFA60 (140 bytes)
+namespace lift_005AFA60 {
+extern void ext_005AF940(void* self, void* vec, void* srcObj);
+extern void ext_005AFA60(void* self, void* vec, void* srcObj);
+extern void (*mem_00925134)();
+
+// @name Unknown::recurseChildrenCopyResolvedStrings
+// @class Unknown
+// @summary Walks the pointer vector at src+0x80..+0x84; for each child whose vtable slot +0xC4 reports false, copies its resolved string into vec via ext_005AF940 and recurses into the child.
+// @field Unknown +0x80 void** field_0x80
+// @field Unknown +0x84 void** field_0x84
+void fn_005AFA60(void* self, void* vec, void* src) {
+    void** it = lift_field<void**>(src, 0x80);
+    if (it > lift_field<void**>(src, 0x84)) mem_00925134();
+
+    for (;;) {
+        void** end = lift_field<void**>(src, 0x84);
+        if (lift_field<void**>(src, 0x80) > end) mem_00925134();
+        if (it == end) break;
+        if (it >= lift_field<void**>(src, 0x84)) mem_00925134();
+
+        void* child = *it;
+        void** vtable = *reinterpret_cast<void***>(child);
+        void* slot = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(vtable) + 0xC4);
+        bool handled = reinterpret_cast<bool (*)(void*)>(slot)(child);
+        if (!handled) {
+            ext_005AF940(self, vec, child);
+            ext_005AFA60(self, vec, child);
+        }
+
+        if (it >= lift_field<void**>(src, 0x84)) mem_00925134();
+        ++it;
+    }
+}
+} // namespace lift_005AFA60

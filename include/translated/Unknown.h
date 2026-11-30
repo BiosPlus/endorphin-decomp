@@ -2155,7 +2155,7 @@ struct Unknown_Fields {
     // +0x80  uint8_t*                 field_0x80  (evidence: 0x005872C0, 0x00587350) // CONFLICT: multiple definitions at +0x80
     // +0x80  uint8_t[1]               field_0x80  (evidence: 0x005480F0) // CONFLICT: multiple definitions at +0x80
     // +0x80  void*                    field_0x80  (evidence: 0x005427E0, 0x005867A0, 0x006CA250, 0x006D0490) // CONFLICT: multiple definitions at +0x80
-    // +0x80  void**                   field_0x80  (evidence: 0x00586540, 0x00586D00, 0x00587110) // CONFLICT: multiple definitions at +0x80
+    // +0x80  void**                   field_0x80  (evidence: 0x00586540, 0x00586D00, 0x00587110, 0x005AFA60) // CONFLICT: multiple definitions at +0x80
     // +0x80  int32_t                  field_80  (evidence: 0x00530660) // CONFLICT: multiple definitions at +0x80
     // +0x80  void**                   rangeBegin  (evidence: 0x005866C0) // CONFLICT: multiple definitions at +0x80
     // +0x80  uint8_t[0x18]            sub_0x80  (evidence: 0x006CA140) // CONFLICT: multiple definitions at +0x80
@@ -2191,7 +2191,7 @@ struct Unknown_Fields {
     // +0x84  uint8_t*                 field_0x84  (evidence: 0x005872C0, 0x00587350) // CONFLICT: multiple definitions at +0x84
     // +0x84  uint8_t[]                field_0x84  (evidence: 0x004030F0, 0x0040BE90, 0x0040C300) // CONFLICT: multiple definitions at +0x84
     // +0x84  void*                    field_0x84  (evidence: 0x005867A0, 0x0070CBF0) // CONFLICT: multiple definitions at +0x84
-    // +0x84  void**                   field_0x84  (evidence: 0x00586540, 0x00586D00, 0x00587110) // CONFLICT: multiple definitions at +0x84
+    // +0x84  void**                   field_0x84  (evidence: 0x00586540, 0x00586D00, 0x00587110, 0x005AFA60) // CONFLICT: multiple definitions at +0x84
     // +0x84  void*                    field_84  (evidence: 0x00543640) // CONFLICT: multiple definitions at +0x84
     // +0x84  uint8_t                  listBox[0x20]  (evidence: 0x0040C5E0) // CONFLICT: multiple definitions at +0x84
     // +0x84  void**                   rangeEnd  (evidence: 0x005866C0) // CONFLICT: multiple definitions at +0x84
