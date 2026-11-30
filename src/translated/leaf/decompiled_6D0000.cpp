@@ -6484,3 +6484,24 @@ static void initRef_006D7500()
     initHugeNeg_006D7550();
 }
 } // namespace lift_006D7500
+
+// [0x006D5AD0] sub_006D5AD0 (64 bytes)
+namespace lift_006D5AD0 {
+// @name Unknown::setString0x5C
+// @class Unknown
+// @summary Assigns a C string to the sub-object at offset 0x5C and returns 1.
+// @field Unknown +0x5C BYTE field_0x5C
+
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+extern void* __thiscall ext_006B9D20(void* self, void* obj);
+
+extern uint8_t __thiscall fn_006D5AD0(void* self, const char* s) {
+    ext_006B9EC0(static_cast<uint8_t*>(self) + 0x5C, s);
+    return 1;
+}
+
+extern void* __thiscall fn_006D5AF0(void* self, void* out) {
+    ext_006B9D20(out, static_cast<uint8_t*>(self) + 0x5C);
+    return out;
+}
+} // namespace lift_006D5AD0

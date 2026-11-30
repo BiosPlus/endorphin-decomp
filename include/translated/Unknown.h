@@ -1787,6 +1787,7 @@ struct Unknown_Fields {
     // +0x5C  void**                   data  (evidence: 0x006E9390) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  uint32_t*                entries  (evidence: 0x006D4B30) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  uint8_t field_0x5c[0x4] (member destroyed via ext_006B0CD0)  (evidence: 0x00448540) // CONFLICT: multiple definitions at +0x5C
+    // +0x5C  BYTE                     field_0x5C  (evidence: 0x006D5AD0) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  DWORD                    field_0x5C  (evidence: 0x004BC800, 0x0051CCC0, 0x006B6C60, 0x006D59C0) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  float                    field_0x5C  (evidence: 0x004E3A30, 0x0060CCC0, 0x006267B0) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  int32_t                  field_0x5C  (evidence: 0x0053C910, 0x00706AF0, 0x00706EF0, 0x0070AD00, 0x0070E390, 0x0070E3B0, 0x0070EC70) // CONFLICT: multiple definitions at +0x5C
