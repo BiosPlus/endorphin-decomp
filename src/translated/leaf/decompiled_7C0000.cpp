@@ -4691,3 +4691,64 @@ extern uint32_t __cdecl fn_007C27C0(uint8_t* s, uint32_t cur_match) {
     return (best_len <= lookahead) ? best_len : lookahead;
 }
 } // namespace lift_007C27C0
+
+// [0x007C6490]
+namespace lift_007C6490 {
+extern void ext_007C63B0(const float* mat, float* row0, float* row1, float* row2);
+
+// @name sub_007C6490
+// @summary Clamps the diagonal of a 3x3 matrix, stores it as 3 padded rows, and computes its symmetric inverse.
+// @field Self +0x50 float[4] invRow0
+// @field Self +0x60 float[4] invRow1
+// @field Self +0x70 float[4] invRow2
+// @field Self +0x80 float[4] matRow0
+// @field Self +0x90 float[4] matRow1
+// @field Self +0xa0 float[4] matRow2
+// @field Self +0x17c const void* params
+void sub_007C6490(uint8_t* self, const float* mat) {
+    const uint8_t* params = lift_field<const uint8_t*>(self, 0x17c);
+    float f1 = lift_field<float>(params, 0x1f4);
+    float f2 = lift_field<float>(params, 0x1f8);
+    float inv_min = f1 * (f2 * f1);
+    float max_val = lift_field<float>(params, 0x200);
+
+    float lo = inv_min / max_val;
+    float hi = inv_min * max_val;
+
+    float m[9];
+    for (int i = 0; i < 9; ++i) {
+        m[i] = mat[i];
+    }
+
+    auto clamp_diag = [lo, hi](float v) -> float {
+        if (v < lo) return lo;
+        if (v > hi) return hi;
+        return v;
+    };
+
+    m[0] = clamp_diag(m[0]);
+    m[4] = clamp_diag(m[4]);
+    m[8] = clamp_diag(m[8]);
+
+    float* row0_out = reinterpret_cast<float*>(self + 0x80);
+    float* row1_out = reinterpret_cast<float*>(self + 0x90);
+    float* row2_out = reinterpret_cast<float*>(self + 0xa0);
+
+    row0_out[0] = m[0];
+    row1_out[0] = m[3];
+    row2_out[0] = m[6];
+    row0_out[1] = m[1];
+    row1_out[1] = m[4];
+    row2_out[1] = m[7];
+    row0_out[2] = m[2];
+    row1_out[2] = m[5];
+    row2_out[2] = m[8];
+
+    ext_007C63B0(
+        m,
+        reinterpret_cast<float*>(self + 0x50),
+        reinterpret_cast<float*>(self + 0x60),
+        reinterpret_cast<float*>(self + 0x70)
+    );
+}
+} // namespace lift_007C6490
