@@ -11,7 +11,7 @@
 namespace lifted_layout {
 struct OglRenderer_Fields {
     // +0x0   void*                    vtable  (evidence: 0x00533100, 0x005333C0, 0x005373F0) // CONFLICT: multiple definitions at +0x0
-    // +0x0   void**                   vtable  (evidence: 0x00533BC0, 0x005372F0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void**                   vtable  (evidence: 0x00533480, 0x00533BC0, 0x005372F0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 vtable_0x00  (evidence: 0x00536AB0) // CONFLICT: multiple definitions at +0x0
     // +0x4   uint8_t                  running_flag  (evidence: 0x00537950)
     // +0x8   Thread                   base_0x08  (evidence: 0x005372F0) // CONFLICT: multiple definitions at +0x8
@@ -39,6 +39,8 @@ struct OglRenderer_Fields {
     // +0x9C  void* field_0x9C (embedded subobject; its first dword is the vtable pointer)  (evidence: 0x00533C70) // CONFLICT: multiple definitions at +0x9C
     // +0xB8  uint8_t                  table_0xB8  (evidence: 0x00536D00, 0x00536E20)
     // +0x194 uint32_t                 field_0x194  (evidence: 0x00536D00, 0x00536E20)
+    // +0x1C4 void*                    field_0x1C4  (evidence: 0x00533480)
+    // +0x1C8 void*                    field_0x1C8  (evidence: 0x00533480)
     // +0x1D9 uint8_t                  field_0x1D9  (evidence: 0x00536D90)
     // +0x1DA uint8_t                  field_0x1DA  (evidence: 0x00535610, 0x00536D70, 0x00545B80)
     // +0x1DC uint8_t                  field_0x1DC  (evidence: 0x00533910, 0x00536AB0) // CONFLICT: multiple definitions at +0x1DC
@@ -57,7 +59,7 @@ struct OglRenderer_Fields {
     // +0x2A8 uint8_t                  field_0x2A8  (evidence: 0x00536AB0)
     // +0x2D4 uint32_t* field_0x18 (address only: this+0x18 is passed on, not dereferenced field_0x2D4  (evidence: 0x00532E60) // CONFLICT: multiple definitions at +0x2D4
     // +0x2D4 uint8_t                  field_0x2D4  (evidence: 0x00536AB0) // CONFLICT: multiple definitions at +0x2D4
-    // +0x300 uint8_t                  field_0x300  (evidence: 0x00533250, 0x00534450, 0x00535400, 0x00536AB0) // CONFLICT: multiple definitions at +0x300
+    // +0x300 uint8_t                  field_0x300  (evidence: 0x00533250, 0x00533480, 0x00534450, 0x00535400, 0x00536AB0) // CONFLICT: multiple definitions at +0x300
     // +0x300 void*                    field_0x300  (evidence: 0x005336B0, 0x00533790) // CONFLICT: multiple definitions at +0x300
     // +0x314 uint8_t                  field_0x314  (evidence: 0x00536AB0)
     // +0x33C uint8_t                  field_0x33C  (evidence: 0x00533BC0, 0x00536AB0) // CONFLICT: multiple definitions at +0x33C
@@ -95,7 +97,9 @@ struct OglRenderer_Fields {
     // +0x408 float                    field_0x408  (evidence: 0x00533AD0, 0x00535610, 0x00545B80, 0x005FF1C0)
     // +0x42C uint32_t                 field_0x42C  (evidence: 0x00536AB0) // CONFLICT: multiple definitions at +0x42C
     // +0x42C uint8_t                  field_0x42C  (evidence: 0x00533BC0) // CONFLICT: multiple definitions at +0x42C
-    // +0x430 uint8_t                  field_0x430  (evidence: 0x005332A0, 0x00533340, 0x00533380, 0x005333C0, 0x00533400, 0x00535400)
+    // +0x430 uint8_t                  field_0x430  (evidence: 0x005332A0, 0x00533340, 0x00533380, 0x005333C0, 0x00533400, 0x00533480, 0x00535400)
+    // +0x440 void*                    field_0x440  (evidence: 0x00533480)
+    // +0x444 void*                    field_0x444  (evidence: 0x00533480)
     // +0x44C uint32_t                 field_0x44C  (evidence: 0x005332A0, 0x00533400)
     // +0x450 uint32_t                 field_0x450  (evidence: 0x005332A0, 0x005333C0)
     // +0x454 float                    field_0x454  (evidence: 0x005332A0, 0x00533340)
@@ -110,5 +114,7 @@ struct OglRenderer_Fields {
     // +0x498 int32_t                  event_index  (evidence: 0x00537950) // CONFLICT: multiple definitions at +0x498
     // +0x498 uint32_t                 field_0x498  (evidence: 0x00533D10) // CONFLICT: multiple definitions at +0x498
     // +0x49C uint8_t                  field_0x49C  (evidence: 0x005360F0)
+    // +0x4AC void*                    field_0x4AC  (evidence: 0x00533480)
+    // +0x4B0 void*                    field_0x4B0  (evidence: 0x00533480)
 };
 } // namespace lifted_layout

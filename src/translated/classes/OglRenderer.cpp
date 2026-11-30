@@ -1304,3 +1304,125 @@ void fn_00537950(void* self) {
     } while (lift_field<uint8_t>(self, 0x04) != 0);
 }
 } // namespace lift_00537950
+
+// [0x00533480] OglRenderer::vfunc_109 (560 bytes)
+namespace lift_00533480 {
+extern void __thiscall ext_0052B1A0(void* self);
+// Known callee 0x0052AD00: Unknown::lookupOrThrow_0052AD00 (Looks up key in the SearchableMap at self+0x04; if missing, retries with the literal at 0x00928CE0 and, if still missing, builds a decorated exception and throws it.)
+extern void* __thiscall ext_0052AD00(void* self, const void* key);
+extern void* __thiscall ext_0052ADA0(void* self, const void* str);
+extern void* mem_00A44154;
+extern void* mem_00924FE4;
+extern void* mem_00924FF4;
+extern void* mem_009253E4;
+extern void* mem_00A44158;
+extern void* mem_00A9F444;
+
+// @name OglRenderer::initThemeColorsAndCaches
+// @class OglRenderer
+// @summary Caches theme color/key lookups in the renderer, sets the GL clear color from a theme color, and invokes virtual hooks at vtable slots 0x1DC/0x1E0/0x154.
+// @field OglRenderer +0x00 void** vtable
+// @field OglRenderer +0x300 uint8_t field_0x300
+// @field OglRenderer +0x430 uint8_t field_0x430
+// @field OglRenderer +0x440 void* field_0x440
+// @field OglRenderer +0x444 void* field_0x444
+// @field OglRenderer +0x4AC void* field_0x4AC
+// @field OglRenderer +0x4B0 void* field_0x4B0
+// @field OglRenderer +0x1C4 void* field_0x1C4
+// @field OglRenderer +0x1C8 void* field_0x1C8
+void fn_00533480(void* self) {
+    using StrCtorFn = void(__thiscall*)(void*, const char*);
+    using StrDtorFn = void(__thiscall*)(void*);
+    using GlClearColorFn = void(__stdcall*)(float, float, float, float);
+    using VoidMethodFn = void(__thiscall*)(void*);
+
+    auto str_ctor = reinterpret_cast<StrCtorFn>(mem_00924FE4);
+    auto str_dtor = reinterpret_cast<StrDtorFn>(mem_00924FF4);
+    void* map = &lift_field<uint8_t>(self, 0x300);
+
+    ext_0052B1A0(map);
+
+    // Loop over 15 entries of 0x1C-byte string objects at 0x00AEF490..0x00AEF634,
+    // storing each lookup result into the pointer array at 0x00AEFED0.
+    for (uintptr_t i = 0; i < 15; ++i) {
+        const void* key = reinterpret_cast<const void*>(0x00AEF490u + 0x1Cu * i);
+        void* found = ext_0052AD00(map, key);
+        reinterpret_cast<void**>(0x00AEFED0u)[i] = found;
+    }
+
+    // Virtual call at vtable slot +0x1DC.
+    {
+        void* vt = lift_field<void*>(self, 0);
+        auto fn = reinterpret_cast<VoidMethodFn>(lift_field<void*>(vt, 0x1DC));
+        fn(self);
+    }
+
+    // Block 1: theme color object from literal mem_00A44154 -> self+0x4AC.
+    void* color = nullptr;
+    {
+        uint8_t str[0x1C];
+        str_ctor(str, static_cast<const char*>(mem_00A44154));
+        color = ext_0052ADA0(map, str);
+        str_dtor(str);
+        lift_field<void*>(self, 0x4AC) = color;
+    }
+
+    // glClearColor(r, g, b, a) from the 4 floats of the color object.
+    {
+        const float* c = static_cast<const float*>(color);
+        auto gl_clear_color = reinterpret_cast<GlClearColorFn>(mem_009253E4);
+        gl_clear_color(c[0], c[1], c[2], c[3]);
+    }
+
+    // Virtual call at vtable slot +0x1E0.
+    {
+        void* vt = lift_field<void*>(self, 0);
+        auto fn = reinterpret_cast<VoidMethodFn>(lift_field<void*>(vt, 0x1E0));
+        fn(self);
+    }
+
+    // Block 2: color object from mem_00A44158 -> self+0x4B0.
+    {
+        uint8_t str[0x1C];
+        str_ctor(str, static_cast<const char*>(mem_00A44158));
+        void* r = ext_0052ADA0(map, str);
+        str_dtor(str);
+        lift_field<void*>(self, 0x4B0) = r;
+    }
+
+    // Blocks 3-6: lookup -> +8 -> stored into self fields.
+    {
+        uint8_t str[0x1C];
+        str_ctor(str, static_cast<const char*>(mem_00A9F444));
+        lift_field<void*>(self, 0x1C8) = static_cast<uint8_t*>(ext_0052AD00(map, str)) + 8;
+        str_dtor(str);
+    }
+    {
+        uint8_t str[0x1C];
+        str_ctor(str, reinterpret_cast<const char*>(0x0093439Cu));
+        lift_field<void*>(self, 0x1C4) = static_cast<uint8_t*>(ext_0052AD00(map, str)) + 8;
+        str_dtor(str);
+    }
+    {
+        uint8_t str[0x1C];
+        str_ctor(str, reinterpret_cast<const char*>(0x009343FCu));
+        lift_field<void*>(self, 0x440) = static_cast<uint8_t*>(ext_0052AD00(map, str)) + 8;
+        str_dtor(str);
+    }
+    {
+        uint8_t str[0x1C];
+        str_ctor(str, reinterpret_cast<const char*>(0x009343D4u));
+        lift_field<void*>(self, 0x444) = static_cast<uint8_t*>(ext_0052AD00(map, str)) + 8;
+        str_dtor(str);
+    }
+
+    lift_field<uint8_t>(self, 0x430) = 1;
+
+    // Virtual call at vtable slot +0x154.
+    {
+        void* vt = lift_field<void*>(self, 0);
+        auto fn = reinterpret_cast<VoidMethodFn>(lift_field<void*>(vt, 0x154));
+        fn(self);
+    }
+}
+} // namespace lift_00533480
