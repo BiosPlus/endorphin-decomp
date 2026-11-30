@@ -3374,3 +3374,31 @@ void fn_00569D90(void* self) {
     ext_00569BB0(self);
 }
 } // namespace lift_00569D90
+
+// [0x00569D10] sub_00569D10 (120 bytes)
+namespace lift_00569D10 {
+// Known callee 0x00569BB0: destroyFieldsAndVectors (Destroys two vector-like containers, frees a third buffer, and destroys a std::string member.)
+extern void ext_00569BB0(void* self);
+extern void ext_006A6D5C(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+extern int mem_00924FF4;
+
+// std::basic_string<char> destructor, reached through the IAT slot at 0x924FF4.
+static inline void call_string_dtor(void* str) {
+    using DtorFn = void (*)(void*);
+    auto fn = reinterpret_cast<DtorFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FF4)));
+    fn(str);
+}
+
+// @name Unknown::resetStringsAndFields
+// @class Unknown
+// @summary Destroys the std::string at +0x1e8, re-initialises the block at +0x8c, destroys the std::string at +0x70, then runs the field/vector teardown helper.
+// @field Unknown +0x70 std::string field_0x70
+// @field Unknown +0x8c uint8_t field_0x8c
+// @field Unknown +0x1e8 std::string field_0x1e8
+void fn_00569D10(void* self) {
+    call_string_dtor(static_cast<uint8_t*>(self) + 0x1e8);
+    ext_006A6D5C(static_cast<uint8_t*>(self) + 0x8c, 0x18, 0xe, 0x5b1130);
+    call_string_dtor(static_cast<uint8_t*>(self) + 0x70);
+    ext_00569BB0(self);
+}
+} // namespace lift_00569D10
