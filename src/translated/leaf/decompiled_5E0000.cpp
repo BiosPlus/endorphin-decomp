@@ -3255,3 +3255,37 @@ extern void __thiscall fn_005E1610(void* self, const float* scale, float* out) {
     out[3] = result[3];
 }
 } // namespace lift_005E1610
+
+// [0x005E4990] sub_005E4990 (97 bytes)
+namespace lift_005E4990 {
+// Known callee 0x005E1610: Unknown::scaleXyzMinusSelf_005E1610 (Takes the delta between this+0x4 transform's Vec3 and (optionally) the sub-object at +0x190's Vec3, then writes ((scale * d.xyz) - d.xyz, 0) to out.)
+extern void __thiscall fn_005E1610(void* self, const float* scale, float* out);
+
+// @name Unknown::scaledDeltaThenUpdate_005E4990
+// @class Unknown
+// @summary If vtable slot +0x70 returns true, computes a scaled delta into a local Vec4 via fn_005E1610, passes it to the sub-object at +0x0C's slot +8, then calls vtable slot +0x8C.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x0C void* field_0x0C
+void fn_005E4990(void* self, const float* scale) {
+    void** vt = *reinterpret_cast<void***>(self);
+
+    // vtable slot +0x70: bool predicate on this
+    auto pred = reinterpret_cast<bool(__thiscall*)(void*)>(lift_field<void*>(vt, 0x70));
+    if (!pred(self)) {
+        return;
+    }
+
+    float out[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    fn_005E1610(self, scale, out);
+
+    // Sub-object at +0x0C; its slot +8 is called with this = &self->field_0x0C
+    void* sub = lift_field<void*>(self, 0x0C);
+    auto subFn = reinterpret_cast<void(__thiscall*)(void*, float*)>(lift_field<void*>(sub, 0x08));
+    subFn(static_cast<unsigned char*>(self) + 0x0C, out);
+
+    // Re-read vtable (as the original does) and call slot +0x8C
+    vt = *reinterpret_cast<void***>(self);
+    auto finish = reinterpret_cast<void(__thiscall*)(void*)>(lift_field<void*>(vt, 0x8C));
+    finish(self);
+}
+} // namespace lift_005E4990
