@@ -8538,3 +8538,78 @@ void fn_0043DFB0(void* self) {
     ext_0043DC90(self, -1);
 }
 } // namespace lift_0043DFB0
+
+// [0x00431050] sub_00431050 (133 bytes)
+namespace lift_00431050 {
+// Known callee 0x004658C0: sub_004658C0 (Returns global int32 value from mem_00AD6C80.)
+extern uint32_t ext_004658C0(void);
+// Known callee 0x00465B30: get_global_field_0x58 (Calls ext_004658C0 and returns the int32_t field at offset +0x58.)
+extern uint32_t ext_00465B30(void);
+// Known callee 0x00465B40: sub_00465B40 (Auto-lifted identical-shape clone of 0x00430330 (sub_00430330).)
+extern uint32_t ext_00465B40(void);
+// Known callee 0x00472350: Object::ReleaseAndStopTimer (Optionally runs cleanup on sub-object +0xcc, releases/clears state at +0x150 and +0x290..+0x292, stops the timer at +0x10c under the lock at +0x170, and invokes the vtable method of the object at +0xa8.)
+extern void ext_00472350(void* self);
+// Known callee 0x006679D0: Unknown::hasMatchInNestedTrees_006679D0 (Walks the outer tree (header self+0x0C, sentinel *(self+0x10)); for each outer node walks its inner tree (header node+0x2C, sentinel *(node+0x30)) and returns 1 on the first element with ext_00666CC0(element = inner_node+0x28) nonzero, else 0.)
+extern uint8_t ext_006679D0(uint32_t tree);
+// Known callee 0x006A5E60: thunk_MFC80_ord_1123 (IAT jump thunk forwarding to MFC80!ord_1123; cdecl, three stack args pushed as (str, 3, 0).)
+extern int32_t ext_006A5E60(uint32_t str, uint32_t mode, uint32_t prot);
+// Known callee 0x006A64FC: thunk_MFC80_ord_4250 (IAT jump thunk forwarding to MFC80!ord_4250; tail-called with ecx = self.)
+extern void ext_006A64FC(void* self);
+extern int mem_00924FF0;   // IAT slot holding std::string::c_str
+extern int mem_00ACDF8C;   // global std::string
+
+using ThiscallBoolFn = uint8_t (__thiscall*)(void* self);
+using ThiscallVoidFn = void (__thiscall*)(void* self);
+using ThiscallU32Fn = uint32_t (__thiscall*)(void* self);
+using ThiscallCStrFn = const char* (__thiscall*)(void* self);
+
+// @name Unknown::conditionalStopAndRelease_00431050
+// @class Unknown
+// @summary Calls ext_00465B40 and, if its object's vtable slot +0x84 returns nonzero, calls that object's slot +0x8c on a fresh ext_00465B40 object. Then, if ext_006679D0 matches the tree at ext_004658C0()+0x54, it converts the global std::string to a C string and passes (str, 3, 0) to MFC80 ord_1123: result 2 returns early, result 6 returns early only if slot +0xa4 of ext_004658C0() is zero. Otherwise it stops and releases the sub-object at ext_00465B30()+0x14 via ext_00472350, then tail-calls thunk ord_4250 on self.
+
+static inline void* lift_ptr(uint32_t va) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(va));
+}
+
+// Returns the function address stored at vtable[offset] of obj.
+static inline void* vslot(void* obj, uint32_t offset) {
+    uint32_t vtbl = lift_field<uint32_t>(obj, 0);
+    return lift_ptr(lift_field<uint32_t>(lift_ptr(vtbl), offset));
+}
+
+void fn_00431050(void* self) {
+    // 0x431053: obj = ext_00465B40(); if (obj->vtbl[+0x84](obj)) { obj2 = ext_00465B40(); obj2->vtbl[+0x8c](obj2); }
+    void* obj = lift_ptr(ext_00465B40());
+    if (reinterpret_cast<ThiscallBoolFn>(vslot(obj, 0x84))(obj) != 0) {
+        void* obj2 = lift_ptr(ext_00465B40());
+        reinterpret_cast<ThiscallVoidFn>(vslot(obj2, 0x8C))(obj2);
+    }
+
+    // 0x431079: if (ext_006679D0(ext_004658C0()->+0x54)) { ... } else goto stop.
+    void* g = lift_ptr(ext_004658C0());
+    uint32_t tree = lift_field<uint32_t>(g, 0x54);
+    if (ext_006679D0(tree) != 0) {
+        // 0x43108A..0x43109A: str = mem_00ACDF8C.c_str(); r = ord_1123(str, 3, 0);
+        auto cstr = reinterpret_cast<ThiscallCStrFn>(lift_ptr(static_cast<uint32_t>(mem_00924FF0)));
+        const char* text = cstr(reinterpret_cast<void*>(&mem_00ACDF8C));
+        int32_t r = ext_006A5E60(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(text)), 3, 0);
+
+        if (r == 2) {
+            return;
+        }
+        if (r == 6) {
+            // 0x4310A9: if (ext_004658C0()->vtbl[+0xa4](...) == 0) return;
+            void* g2 = lift_ptr(ext_004658C0());
+            if (reinterpret_cast<ThiscallU32Fn>(vslot(g2, 0xA4))(g2) == 0) {
+                return;
+            }
+        }
+    }
+
+    // 0x4310BE: stop path. ext_00472350(ext_00465B30()->+0x14); then tail-call ord_4250 with ecx = self.
+    void* o = lift_ptr(ext_00465B30());
+    uint32_t sub = lift_field<uint32_t>(o, 0x14);
+    ext_00472350(lift_ptr(sub));
+    ext_006A64FC(self);
+}
+} // namespace lift_00431050
