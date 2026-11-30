@@ -139,3 +139,54 @@ void fn_005F5770(void* self, void* arg) {
     ext_005F53E0(static_cast<uint8_t*>(self) - 0x15C, element);
 }
 } // namespace lift_005F5770
+
+// [0x005F52A0]
+namespace lift_005F52A0 {
+// @name HelperGraphic::vfunc_22
+// @class HelperGraphic
+// @summary Forwards to CollisionModelDataBase::vfunc_22, sets name/momentum child values from the object's fields, and saves the name/color/flag block to XML; returns arg.
+// @field HelperGraphic +0x160 float field_0x160
+// @field HelperGraphic +0x168 uint8_t field_0x168
+// @field HelperGraphic +0x1A4 uint8_t field_0x1a4
+// @field HelperGraphic +0x210 uint32_t field_0x210
+
+extern uint32_t mem_00A9F944;
+extern uint32_t mem_00A9F06C;
+extern uint8_t mem_00B46F80[];
+extern const char mem_0096CCE0[];
+extern const char mem_0096CCD4[];
+
+extern void* (__thiscall* const mem_00924FF0)(void* str); // std::string::c_str
+
+extern void __thiscall ext_0058F650(void* self, void* arg);
+extern void* __thiscall ext_00640110(void* self, const void* key);
+extern void __thiscall ext_00427550(void* self, const char* name);
+extern void __cdecl ext_00640BC0(void* node, float value);
+extern void* __thiscall ext_00640390(void* self, uint32_t key, uint32_t flag);
+extern void* __thiscall ext_005329A0(void* self, void* xmlNode);
+
+void* __thiscall fn_005F52A0(void* self, void* arg) {
+    ext_0058F650(self, arg);
+
+    void* node = ext_00640110(arg, mem_0096CCE0);
+    const char* name = static_cast<const char*>(
+        mem_00924FF0(static_cast<uint8_t*>(self) + 0x1A4));
+    ext_00427550(&node, name);
+
+    void* momentum_node = ext_00640110(
+        arg, reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00A9F944)));
+    float momentum_scale = lift_field<float>(self, 0x160);
+    ext_00640BC0(momentum_node, momentum_scale);
+
+    void* node2 = ext_00640110(arg, mem_0096CCD4);
+    uint32_t idx = lift_field<uint32_t>(self, 0x210);
+    void* str_ptr = mem_00B46F80 + idx * 28;
+    const char* name2 = static_cast<const char*>(mem_00924FF0(str_ptr));
+    ext_00427550(&node2, name2);
+
+    void* entry = ext_00640390(arg, static_cast<uint32_t>(mem_00A9F06C), 0);
+    ext_005329A0(static_cast<uint8_t*>(self) + 0x168, entry);
+
+    return arg;
+}
+} // namespace lift_005F52A0
