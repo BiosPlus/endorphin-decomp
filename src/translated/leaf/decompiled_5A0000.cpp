@@ -7279,3 +7279,55 @@ void fn_005A73B0(void* self, void* arg0) {
     }
 }
 } // namespace lift_005A73B0
+
+// [0x005ABD70] sub_005ABD70 (175 bytes)
+namespace lift_005ABD70 {
+extern void* ext_0058F200(void* self);
+extern void (*mem_00924FE8)(void* self);
+
+// @name AnimatableTransformSub::AnimatableTransformSub
+// @class AnimatableTransformSub
+// @summary Constructs an AnimatableTransform-derived object: calls AnimatableTransform::AnimatableTransform, installs vtables at +0x00/+0x04/+0x08/+0x0C/+0x150, zeroes fields at +0x154..+0x16C, constructs a std::string at +0x170, zeroes +0x18C and +0x190, and returns this.
+// @field AnimatableTransformSub +0x00 DWORD vtable0 (set to 0x0095F3AC)
+// @field AnimatableTransformSub +0x04 DWORD vtable1 (set to 0x0095F364)
+// @field AnimatableTransformSub +0x08 DWORD vtable2 (set to 0x0095F324)
+// @field AnimatableTransformSub +0x0C DWORD vtable3 (set to 0x0095F2D4)
+// @field AnimatableTransformSub +0x150 DWORD vtable4 (set to 0x00928EAC, then 0x0095F2C0)
+// @field AnimatableTransformSub +0x154 DWORD field_0x154 (zeroed)
+// @field AnimatableTransformSub +0x158 float field_0x158 (zeroed)
+// @field AnimatableTransformSub +0x15C float field_0x15c (zeroed)
+// @field AnimatableTransformSub +0x160 float field_0x160 (zeroed)
+// @field AnimatableTransformSub +0x164 float field_0x164 (zeroed)
+// @field AnimatableTransformSub +0x168 float field_0x168 (zeroed)
+// @field AnimatableTransformSub +0x16C float field_0x16c (zeroed)
+// @field AnimatableTransformSub +0x170 std::string field_0x170 (default-constructed via mem_00924FE8)
+// @field AnimatableTransformSub +0x18C BYTE field_0x18c (zeroed)
+// @field AnimatableTransformSub +0x190 DWORD field_0x190 (zeroed)
+void* fn_005ABD70(void* self) {
+    uint8_t* obj = static_cast<uint8_t*>(self);
+
+    ext_0058F200(self);
+
+    lift_field<DWORD>(obj, 0x150) = 0x00928EAC;
+    lift_field<DWORD>(obj, 0x00) = 0x0095F3AC;
+    lift_field<DWORD>(obj, 0x04) = 0x0095F364;
+    lift_field<DWORD>(obj, 0x08) = 0x0095F324;
+    lift_field<DWORD>(obj, 0x0C) = 0x0095F2D4;
+    lift_field<DWORD>(obj, 0x150) = 0x0095F2C0;
+
+    lift_field<DWORD>(obj, 0x154) = 0;
+    lift_field<float>(obj, 0x160) = 0.0f;
+    lift_field<float>(obj, 0x15C) = 0.0f;
+    lift_field<float>(obj, 0x158) = 0.0f;
+    lift_field<float>(obj, 0x16C) = 0.0f;
+    lift_field<float>(obj, 0x168) = 0.0f;
+    lift_field<float>(obj, 0x164) = 0.0f;
+
+    mem_00924FE8(obj + 0x170);
+
+    lift_field<BYTE>(obj, 0x18C) = 0;
+    lift_field<DWORD>(obj, 0x190) = 0;
+
+    return self;
+}
+} // namespace lift_005ABD70
