@@ -5371,3 +5371,45 @@ void fn_00499BA0(void* self) {
     ext_004EB9D0(self);
 }
 } // namespace lift_00499BA0
+
+// [0x0049EBF0] sub_0049EBF0 (179 bytes)
+namespace lift_0049EBF0 {
+// Known callee 0x00499BA0: Unknown::Unknown_00499BA0 (Installs the vtables, clears the pointer state at +0xC4/+0x88, destroys four embedded strings, and runs the sub-object init/teardown calls.)
+extern void ext_00499BA0();
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* p);
+extern int mem_00925134;
+
+// @name Unknown::eraseNodeByValueAddr
+// @class Unknown
+// @summary Walks the intrusive list and unlinks every node whose value address equals the argument, destroying the element and freeing the node.
+// @field Unknown +0x04 void* head
+// @field Unknown +0x08 uint32_t size
+void fn_0049EBF0(void* self, void* value_addr) {
+    (void)&mem_00925134; // debug-only _invalid_parameter_noinfo guards in the original; not reachable on valid lists
+
+    auto* list = static_cast<unsigned char*>(self);
+    void* sentinel = *reinterpret_cast<void**>(list + 0x04);
+    auto* node = static_cast<unsigned char*>(*reinterpret_cast<void**>(sentinel));
+
+    while (node != static_cast<unsigned char*>(sentinel)) {
+        void** links = reinterpret_cast<void**>(node);
+        auto* next = static_cast<unsigned char*>(links[0]);
+
+        if (static_cast<void*>(node + 0x08) == value_addr) {
+            auto* prev = static_cast<unsigned char*>(links[1]);
+            // prev->next = next
+            *reinterpret_cast<void**>(prev) = next;
+            // next->prev = prev
+            *(reinterpret_cast<void**>(next) + 1) = prev;
+
+            ext_00499BA0();                 // destroy element at node+0x08 (ECX = value)
+            ext_006A5C5C(node);             // operator delete(node)
+
+            (*reinterpret_cast<uint32_t*>(list + 0x08))--;
+        }
+
+        node = next;
+    }
+}
+} // namespace lift_0049EBF0

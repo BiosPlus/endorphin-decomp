@@ -400,7 +400,7 @@ struct Unknown_Fields {
     // +0x4   void* field_0x04 (destination operand holder; inner object's vtable slot 6 returns float* to 4 floats)  (evidence: 0x0066D190) // CONFLICT: multiple definitions at +0x4
     // +0x4   HDC                      hDC  (evidence: 0x0042EA50) // CONFLICT: multiple definitions at +0x4
     // +0x4   HDC                      hdc  (evidence: 0x00419FC0) // CONFLICT: multiple definitions at +0x4
-    // +0x4   void*                    head  (evidence: 0x0046A550, 0x004A6350, 0x00576B50, 0x00597980, 0x00667490, 0x00667D40) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    head  (evidence: 0x0046A550, 0x0049EBF0, 0x004A6350, 0x00576B50, 0x00597980, 0x00667490, 0x00667D40) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    headNode  (evidence: 0x00559B60) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 header  (evidence: 0x0041A530, 0x0045E700) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    header  (evidence: 0x004774B0, 0x00641350) // CONFLICT: multiple definitions at +0x4
@@ -676,7 +676,7 @@ struct Unknown_Fields {
     // +0x8   uint32_t                 seedValue  (evidence: 0x0068BC50) // CONFLICT: multiple definitions at +0x8
     // +0x8   void* field_0x08 (object whose vtable slot 3 is invoked with this = self+8)  (evidence: 0x005869C0) // CONFLICT: multiple definitions at +0x8
     // +0x8   float                    self_2  (evidence: 0x0049CE90) // CONFLICT: multiple definitions at +0x8
-    // +0x8   uint32_t                 size  (evidence: 0x0046A550, 0x004A6350, 0x00576B50, 0x00597980, 0x00667490, 0x00667D40, 0x00667E10) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 size  (evidence: 0x0046A550, 0x0049EBF0, 0x004A6350, 0x00576B50, 0x00597980, 0x00667490, 0x00667D40, 0x00667E10) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    slotTable  (evidence: 0x005417E0, 0x00541890, 0x00541940) // CONFLICT: multiple definitions at +0x8
     // +0x8   float                    src_z  (evidence: 0x007C8490, 0x007CA310, 0x007CAF70) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    str_obj  (evidence: 0x00648A20) // CONFLICT: multiple definitions at +0x8
