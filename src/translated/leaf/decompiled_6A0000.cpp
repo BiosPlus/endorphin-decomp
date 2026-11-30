@@ -1726,3 +1726,50 @@ RECT* __thiscall fn_006AF3E0(void* self, RECT* out, int32_t left, int32_t top, i
     return out;
 }
 } // namespace lift_006AF3E0
+
+// [0x006AD4D0] sub_006AD4D0 (167 bytes)
+namespace lift_006AD4D0 {
+// Known callee 0x006A5FF2: thunk_MFC80_ord_1934 (IAT jump thunk forwarding to MFC80!ord_1934.)
+extern void ext_006A5FF2(void* self);
+// Known callee 0x006A6100: thunk_MFC80_ord_4001 (IAT jump thunk forwarding to MFC80!ord_4001.)
+extern void ext_006A6100(void* self, DWORD a, DWORD b);
+// Known callee 0x006A6106: thunk_MFC80_ord_4123 (IAT jump thunk forwarding to MFC80!ord_4123.)
+extern void ext_006A6106(void* self, uintptr_t out, DWORD b, DWORD c);
+// Known callee 0x006A610C: thunk_MFC80_ord_5641 (IAT jump thunk forwarding to MFC80!ord_5641.)
+extern DWORD ext_006A610C(void* self, uintptr_t arg);
+// Known callee 0x006A6148: thunk_MFC80_ord_502 (IAT jump thunk forwarding to MFC80!ord_502.)
+extern void ext_006A6148(void* self, DWORD a, DWORD b, DWORD c);
+extern DWORD ext_006A7BA0(void* self);
+extern int mem_008B7418;
+extern int mem_0092A23C;
+
+// @name Unknown::ApplyMfcStringSequence_006AD4D0
+// @class Unknown
+// @summary Builds a temporary MFC string from self->field_0x14 and drives four MFC calls on a1 using a2's fields, then tears down the temporary.
+// @field Unknown +0x14 void* field_0x14
+void fn_006AD4D0(void* self, void* a1, void* a2, void* a3) {
+    // SEH scope-table reference (frame setup/teardown boilerplate, not a data access).
+    (void)&mem_008B7418;
+    (void)a3;
+
+    void* obj = lift_field<void*>(self, 0x14);
+    DWORD r1 = ext_006A7BA0(obj);
+
+    alignas(8) uint8_t tmp[16] = {};
+    ext_006A6148(tmp, 0, 1, r1);
+
+    DWORD rb = ext_006A610C(a1, reinterpret_cast<uintptr_t>(tmp));
+
+    DWORD c1 = lift_field<DWORD>(a2, 0x04);
+    DWORD c2 = lift_field<DWORD>(a2, 0x08);
+    ext_006A6106(a1, reinterpret_cast<uintptr_t>(tmp + 8), c2, c1);
+
+    DWORD c3 = lift_field<DWORD>(a2, 0x0C);
+    ext_006A6100(a1, c2, c3);
+
+    ext_006A610C(a1, static_cast<uintptr_t>(rb));
+
+    lift_field<void*>(tmp, 0) = &mem_0092A23C;
+    ext_006A5FF2(tmp);
+}
+} // namespace lift_006AD4D0
