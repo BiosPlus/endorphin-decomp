@@ -8758,3 +8758,91 @@ TreeIter* __cdecl sub_00437E80(TreeIter* out, void* first_proxy, void* first_nod
     return out;
 }
 } // namespace lift_00437E80
+
+// [0x00437360]
+namespace lift_00437360 {
+// @name selectSceneObjectByCommand
+// @summary Selects a scene object by command ID offset and dispatches update/selection notifications.
+// @field Unknown +0x26c void* field_0x26c
+// @field Unknown +0x18 void* field_0x18
+// @field Unknown +0x1c void* field_0x1c
+// @field Unknown +0x24 void* field_0x24
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x28 void* field_0x28
+
+
+extern int32_t __cdecl ext_00594000(void);
+extern void* __thiscall ext_006AD940(void* self);
+extern uint8_t __thiscall ext_00492550(void* self);
+extern void __thiscall ext_00673C20(void* self);
+extern void* __cdecl ext_00465B40(void);
+extern uint8_t __thiscall ext_00584C00(void* self);
+extern void* __cdecl ext_00465B30(void);
+extern void __thiscall ext_00468550(void* self, void* arg0);
+extern void __thiscall ext_004684D0(void* self, void* obj);
+
+extern uintptr_t mem_00925134;
+
+struct ListIter_00437360 {
+    void* container;
+    void* node;
+};
+
+void __stdcall fn_00437360(int32_t arg0) {
+    void* mgr = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
+    void* sub = lift_field<void*>(mgr, 0x26c);
+    void* state = ext_006AD940(sub);
+
+    int32_t idx = arg0 + static_cast<int32_t>(0xffff7dc9u);
+    if (!ext_00492550(state)) {
+        idx -= 1;
+    }
+
+    void* target = nullptr;
+    if (idx < 0) {
+        void* mgr2 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
+        void* sub2 = lift_field<void*>(mgr2, 0x26c);
+        target = lift_field<void*>(sub2, 0x24);
+    } else {
+        void* mgr2 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
+        void* sub2 = lift_field<void*>(mgr2, 0x26c);
+        void* head = lift_field<void*>(sub2, 0x1c);
+        ListIter_00437360 iter;
+        iter.container = static_cast<uint8_t*>(sub2) + 0x18;
+        iter.node = *reinterpret_cast<void**>(head);
+
+        if (idx > 0) {
+            do {
+                ext_00673C20(&iter);
+                idx -= 1;
+            } while (idx != 0);
+        }
+
+        if (iter.container == nullptr) {
+            reinterpret_cast<void(__cdecl*)(void)>(mem_00925134)();
+        }
+        if (iter.node == lift_field<void*>(iter.container, 0x4)) {
+            reinterpret_cast<void(__cdecl*)(void)>(mem_00925134)();
+        }
+        target = lift_field<void*>(iter.node, 0x28);
+    }
+
+    if (target == nullptr) {
+        return;
+    }
+
+    if (ext_00492550(state)) {
+        void* obj = ext_00465B40();
+        void** vtable = *reinterpret_cast<void***>(obj);
+        reinterpret_cast<void(__thiscall*)(void*)>(vtable[0xd4 / sizeof(void*)])(obj);
+    }
+
+    if (ext_00584C00(static_cast<uint8_t*>(target) + 0x4)) {
+        void* ctx = ext_00465B30();
+        ext_00468550(ctx, target);
+    } else {
+        void* ctx = ext_00465B30();
+        ext_004684D0(ctx, target);
+    }
+}
+} // namespace lift_00437360
