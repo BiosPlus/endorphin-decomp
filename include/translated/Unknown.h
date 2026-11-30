@@ -831,6 +831,7 @@ struct Unknown_Fields {
     // +0xC   DWORD subobject (vtable set to 0x0093A444)  (evidence: 0x004B0D50) // CONFLICT: multiple definitions at +0xC
     // +0xC   void* handler (handler pointer at table[kind*40 + 0x0C])  (evidence: 0x007D5B30) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t elem_f0c (read through the element pointer returned by GetElement24Ptr)  (evidence: 0x00803C40) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint8_t field_0x0C (cleared to 0 on WM_DESTROY)  (evidence: 0x00537290) // CONFLICT: multiple definitions at +0xC
     // +0xC   float                    a_col0_row3  (evidence: 0x007DEB50) // CONFLICT: multiple definitions at +0xC
     // +0xC   DWORD                    arg_0x0C  (evidence: 0x00712EB0) // CONFLICT: multiple definitions at +0xC
     // +0xC   DWORD subobject (embedded object; its first dword is set to vtable 0x00951FB4 after the base init call)  (evidence: 0x00517AD0) // CONFLICT: multiple definitions at +0xC

@@ -4823,3 +4823,33 @@ extern uint8_t __fastcall fn_00535160(void* self, uint32_t /*edx*/, uint32_t msg
     }
 }
 } // namespace lift_00535160
+
+// [0x00537290] sub_00537290 (86 bytes)
+namespace lift_00537290 {
+extern void* ext_005371F0(void);
+extern uint8_t __fastcall ext_00535160(void* self, uint32_t /*edx*/, uint32_t msg, uint32_t wParam, uint32_t lParam);
+
+extern void* mem_009255BC; // USER32!DefWindowProcA
+extern void* mem_0092559C; // USER32!PostQuitMessage
+
+// @name WndProc_00537290
+// @summary Window procedure that initializes the singleton handler, dispatches messages to ext_00535160, handles WM_DESTROY with PostQuitMessage(0), and falls back to DefWindowProcA.
+// @field Unknown +0x0C uint8_t field_0x0C (cleared to 0 on WM_DESTROY)
+extern uint32_t __stdcall fn_00537290(uint32_t hwnd, uint32_t msg, uint32_t wParam, uint32_t lParam) {
+    using DefWindowProcFn = uint32_t (__stdcall*)(uint32_t, uint32_t, uint32_t, uint32_t);
+    using PostQuitMessageFn = void (__stdcall*)(int32_t);
+
+    void* obj = ext_005371F0();
+    if (ext_00535160(obj, 0, msg, wParam, lParam) != 0) {
+        return 0;
+    }
+
+    if (msg == 2) { // WM_DESTROY
+        lift_field<uint8_t>(obj, 0x0C) = 0;
+        reinterpret_cast<PostQuitMessageFn>(mem_0092559C)(0);
+        return 0;
+    }
+
+    return reinterpret_cast<DefWindowProcFn>(mem_009255BC)(hwnd, msg, wParam, lParam);
+}
+} // namespace lift_00537290
