@@ -134,3 +134,102 @@ float __thiscall fn_006596B0(void* self, uint32_t index) {
     return angles[index];
 }
 } // namespace lift_006596B0
+
+// [0x00659890]
+namespace lift_00659890 {
+// @name RelationshipRPROJoint::vfunc_0
+// @class RelationshipRPROJoint
+// @summary Reads joint vectors from buffered data, builds joint matrix/constraint state, and dispatches to RPRO joint helpers
+// @field RelationshipRPROJoint +0x10 void* field_0x10
+// @field RelationshipRPROJoint +0x14 void* field_0x14
+// @field RelationshipRPROJoint +0x64 uint8_t flag
+// @field RelationshipRPROJoint +0x68 uint32_t field_0x68
+// @field RelationshipRPROJoint +0x6c uint32_t field_0x6c
+// @field RelationshipRPROJoint +0x70 uint8_t field_0x70
+// @field RelationshipRPROJoint +0xf4 uint32_t field_0xf4
+
+
+extern void (__cdecl *mem_00925134)();
+extern void __thiscall ext_0067E560(void* self, const void* p);
+extern void __thiscall ext_0067E820(void* self, uint32_t a);
+extern void __thiscall ext_0067E990(void* self, const void* p);
+extern void __thiscall ext_0065C320(void* self, void* dst);
+extern void __thiscall ext_006943B0(void* self, float* dest, const float* src);
+extern void __thiscall ext_006944D0(void* self, void* src);
+extern void __cdecl ext_007C9AA0(void* self, float x, float y, float z, int32_t flag);
+extern void __cdecl ext_007C9B30(int32_t flag, void* dst);
+extern void __cdecl ext_007C9B60(int32_t flag, float a, float b, float c);
+extern void __cdecl ext_007C9B90(int32_t flag, float a, float b, float c);
+
+static void check_vec_index(const uint8_t* begin, const uint8_t* end, ptrdiff_t idx) {
+    if (!begin || (end - begin) / 24 <= idx) {
+        mem_00925134();
+    }
+}
+
+static void check_vec(void* self, ptrdiff_t idx) {
+    const uint8_t* begin = lift_field<const uint8_t*>(self, 0x10);
+    const uint8_t* end = lift_field<const uint8_t*>(self, 0x14);
+    check_vec_index(begin, end, idx);
+}
+
+static float elem_d(const uint8_t* base, size_t off) {
+    return (float)(*reinterpret_cast<const double*>(base + off));
+}
+
+void __fastcall fn_00659890(void* self, void* /*edx*/) {
+    check_vec(self, 3);
+    float s58 = elem_d(lift_field<const uint8_t*>(self, 0x10), 0x50);
+    check_vec(self, 4);
+    float s5c = elem_d(lift_field<const uint8_t*>(self, 0x10), 0x68);
+    check_vec(self, 5);
+    float s60 = elem_d(lift_field<const uint8_t*>(self, 0x10), 0x80);
+    check_vec(self, 2);
+    check_vec(self, 1);
+    check_vec(self, 0);
+
+    const uint8_t* begin = lift_field<const uint8_t*>(self, 0x10);
+    const uint8_t* ebx = begin + 0x30;
+    const uint8_t* edi = begin + 0x18;
+    float s24 = elem_d(edi, 0x08);
+    float s14 = elem_d(ebx, 0x08);
+    float s7c = elem_d(begin, 0x08);
+
+    float vecbuf[4] = {0.0f, s7c, 0.0f, s14};
+    float mat[16] = {0.0f};
+    ext_0067E560(mat, vecbuf);
+    (void)s24;
+
+    if (lift_field<uint8_t>(self, 0x64) != 0) {
+        uint8_t buf94[64];
+        ext_0065C320(static_cast<uint8_t*>(self) + 0x68, buf94);
+        ext_0067E820(static_cast<uint8_t*>(self) + 0x98, lift_field<uint32_t>(self, 0x68));
+        ext_0067E990(mat, buf94);
+    }
+
+    float v[3] = {s58, s5c, s60};
+    (void)v;
+
+    uint8_t* out = static_cast<uint8_t*>(self) + 0x68;
+    ext_006943B0(out, vecbuf, vecbuf);
+
+    uint32_t f4 = lift_field<uint32_t>(self, 0xf4);
+    ext_007C9AA0(self, s58, s5c, s60, static_cast<int32_t>(f4));
+
+    ext_006944D0(self, vecbuf);
+    ext_007C9B30(static_cast<int32_t>(f4), vecbuf);
+
+    begin = lift_field<const uint8_t*>(self, 0x10);
+    edi = begin + 0x18;
+    ebx = begin + 0x30;
+    float a = (float)(*reinterpret_cast<const double*>(begin + 0x48));
+    float b = (float)(*reinterpret_cast<const double*>(begin + 0x60));
+    float c = (float)(*reinterpret_cast<const double*>(begin + 0x78));
+    ext_007C9B90(static_cast<int32_t>(f4), a, b, c);
+
+    float x = (float)(*reinterpret_cast<const double*>(begin + 0x00));
+    float y = (float)(*reinterpret_cast<const double*>(edi));
+    float z = (float)(*reinterpret_cast<const double*>(ebx));
+    ext_007C9B60(static_cast<int32_t>(f4), x, y, z);
+}
+} // namespace lift_00659890

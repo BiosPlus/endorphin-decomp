@@ -10,10 +10,12 @@
 // Recovered field layout for RelationshipRPROJoint:
 namespace lifted_layout {
 struct RelationshipRPROJoint_Fields {
-    // +0x64  uint8_t                  flag  (evidence: 0x006595F0)
-    // +0x68  uint32_t                 field_0x68  (evidence: 0x00659770)
-    // +0x6C  uint32_t                 field_0x6c  (evidence: 0x00659770)
-    // +0x70  uint8_t                  field_0x70  (evidence: 0x00659770)
-    // +0xF4  uint32_t                 field_0xf4  (evidence: 0x00659770)
+    // +0x10  void*                    field_0x10  (evidence: 0x00659890)
+    // +0x14  void*                    field_0x14  (evidence: 0x00659890)
+    // +0x64  uint8_t                  flag  (evidence: 0x006595F0, 0x00659890)
+    // +0x68  uint32_t                 field_0x68  (evidence: 0x00659770, 0x00659890)
+    // +0x6C  uint32_t                 field_0x6c  (evidence: 0x00659770, 0x00659890)
+    // +0x70  uint8_t                  field_0x70  (evidence: 0x00659770, 0x00659890)
+    // +0xF4  uint32_t                 field_0xf4  (evidence: 0x00659770, 0x00659890)
 };
 } // namespace lifted_layout
