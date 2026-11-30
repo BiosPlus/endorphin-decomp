@@ -3168,3 +3168,62 @@ void fn_0069B920(void* self)
     ext_00672D10(base + 0x20);
 }
 } // namespace lift_0069B920
+
+// [0x0069C330] sub_0069C330 (195 bytes)
+namespace lift_0069C330 {
+// Known callee 0x004E3D30: Vector8::push_back (push_back for an 8-byte-element vector: constructs in place if capacity remains, else calls the reallocating insert.)
+extern void ext_004E3D30(void* thisp, void* value);
+// Callee 0x006720E0 (43B, not yet lifted): thiscall, ecx = out slot, one stack arg = const std::string*.
+extern void ext_006720E0(void* thisp, void* str);
+
+// MSVCP80 std::string ctor/dtor IAT slots (0x0092501C, 0x00924FF4). The portable
+// version uses std::string directly; these are referenced for metadata only.
+extern int mem_0092501C;
+extern int mem_00924FF4;
+
+// @name Parser::readQuotedStringAndPush
+// @class Parser
+// @summary Reads a double-quoted run from *cursor (advancing it past the closing quote), wraps it in a std::string, and if flag is set converts it via ext_006720E0 and pushes the resulting 8-byte pair into self's vector at +0x08 (then calls the object's vtable slot 30 when non-null).
+// @field Parser +0x08 void* m_pairVector (passed as Vector8* to push_back)
+
+namespace {
+struct Pair8 {
+    void* first;   // stack slot at frame+4 (uninitialized in asm; zeroed here)
+    void* second;  // stack slot at frame+8: receives ext_006720E0's this
+};
+} // namespace
+
+void fn_0069C330(void* self, char** cursor, uint8_t flag) {
+    // Skip the opening quote.
+    ++*cursor;
+    const char* start = *cursor;
+
+    // Scan until NUL or closing quote, advancing *cursor as we go.
+    while (**cursor != '\0' && **cursor != '"') {
+        ++*cursor;
+    }
+    const char* end = *cursor;
+
+    // Skip the closing quote (or the NUL, if the string was unterminated).
+    std::string text(start, end);
+    ++*cursor;
+
+    if (flag != 0) {
+        Pair8 pair{};
+        ext_006720E0(&pair.second, &text);
+
+        void* vec = lift_field<void*>(self, 0x08);
+        ext_004E3D30(vec, &pair);
+
+        void* obj = pair.second;
+        if (obj != nullptr) {
+            void** vtable = *reinterpret_cast<void***>(obj);
+            auto slot30 = reinterpret_cast<void (*)(void*, void*)>(vtable[30]);
+            slot30(obj, &pair);
+        }
+    }
+    // std::string 'text' is destroyed here (replaces MSVCP80 dtor thunk).
+    (void)&mem_0092501C;
+    (void)&mem_00924FF4;
+}
+} // namespace lift_0069C330
