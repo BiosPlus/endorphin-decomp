@@ -6461,3 +6461,66 @@ void* __thiscall fn_00646070(void* self, const void* other) {
     return self;
 }
 } // namespace lift_00646070
+
+// [0x00646240]
+namespace lift_00646240 {
+extern void* __thiscall ext_00645CA0(void* self, const void* src);
+
+// @name copyCtor_0097E0BC
+// @summary Copy-constructs an object with vtables 0x0097E0BC/0x0097E0A4/0x0097E070 from another instance.
+// @field Obj +0x00 uint32_t vtable_0x00
+// @field Obj +0x04 uint32_t vtable_0x04
+// @field Obj +0x08 uint32_t vtable_0x08
+// @field Obj +0x64 uint32_t field_0x64
+// @field Obj +0x68 uint32_t field_0x68
+// @field Obj +0x6C uint32_t field_0x6c
+// @field Obj +0x70 float field_0x70
+// @field Obj +0x74 float field_0x74
+// @field Obj +0x78 float field_0x78
+// @field Obj +0x7C float field_0x7c
+// @field Obj +0x80 float field_0x80
+// @field Obj +0x84 float field_0x84
+// @field Obj +0x88 uint32_t field_0x88
+// @field Obj +0x8C float field_0x8c
+// @field Obj +0x90 float field_0x90
+// @field Obj +0x94 float field_0x94
+// @field Obj +0x98 uint32_t field_0x98
+// @field Obj +0x9C uint32_t field_0x9c
+// @field Obj +0xA0 uint32_t field_0xa0
+// @field Obj +0xA4 uint32_t field_0xa4
+// @field Obj +0xA8 uint32_t field_0xa8
+// @field Obj +0xAC uint32_t field_0xac
+void* __thiscall fn_00646240(void* self, const void* other) {
+    ext_00645CA0(self, other);
+
+    lift_field<uint32_t>(self, 0x00) = 0x0097E0BCu;
+    lift_field<uint32_t>(self, 0x04) = 0x0097E0A4u;
+    lift_field<uint32_t>(self, 0x08) = 0x0097E070u;
+
+    lift_field<uint32_t>(self, 0x64) = lift_field<uint32_t>(other, 0x64);
+    lift_field<uint32_t>(self, 0x68) = lift_field<uint32_t>(other, 0x68);
+    lift_field<uint32_t>(self, 0x6C) = lift_field<uint32_t>(other, 0x6C);
+
+    lift_field<float>(self, 0x70) = lift_field<float>(other, 0x70);
+    lift_field<float>(self, 0x74) = lift_field<float>(other, 0x74);
+    lift_field<float>(self, 0x78) = lift_field<float>(other, 0x78);
+    lift_field<float>(self, 0x7C) = lift_field<float>(other, 0x7C);
+    lift_field<float>(self, 0x80) = lift_field<float>(other, 0x80);
+    lift_field<float>(self, 0x84) = lift_field<float>(other, 0x84);
+
+    lift_field<uint32_t>(self, 0x88) = lift_field<uint32_t>(other, 0x88);
+
+    lift_field<float>(self, 0x8C) = lift_field<float>(other, 0x8C);
+    lift_field<float>(self, 0x90) = lift_field<float>(other, 0x90);
+    lift_field<float>(self, 0x94) = lift_field<float>(other, 0x94);
+
+    lift_field<uint32_t>(self, 0x98) = lift_field<uint32_t>(other, 0x98);
+    lift_field<uint32_t>(self, 0x9C) = lift_field<uint32_t>(other, 0x9C);
+    lift_field<uint32_t>(self, 0xA0) = lift_field<uint32_t>(other, 0xA0);
+    lift_field<uint32_t>(self, 0xA4) = lift_field<uint32_t>(other, 0xA4);
+    lift_field<uint32_t>(self, 0xA8) = lift_field<uint32_t>(other, 0xA8);
+    lift_field<uint32_t>(self, 0xAC) = lift_field<uint32_t>(other, 0xAC);
+
+    return self;
+}
+} // namespace lift_00646240
