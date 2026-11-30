@@ -4405,3 +4405,51 @@ void* __cdecl fn_00587AF0(void** out, uint32_t arg1, uint32_t* begin, uint32_t a
     return out;
 }
 } // namespace lift_00587AF0
+
+// [0x00587470] sub_00587470 (168 bytes)
+namespace lift_00587470 {
+// Known callee 0x00527D60: VectorPtrErase (Erases an element from a vector of pointers, deleting the pointed-to object if non-null.)
+extern void* ext_00527D60(void* self, void* ret_iter, void* container, uintptr_t* pos);
+// Known callee 0x00586030: assignChildDepthsAndIndices (Stores depth on this node, then recursively visits each child pointer in the child vector at +0x80..+0x84, setting each child's depth+1 and its sibling index at +0x9c.)
+extern void ext_00586030(void* self, uint32_t depth);
+// Known callee 0x005873E0: Unknown::findKeyThenEraseTail (Finds *key in the [begin, end) range stored in self, compacts the tail after the match, then erases the trimmed range via eraseInt32Range.)
+extern void ext_005873E0(void* self, const uint32_t* key);
+// Callee 0x00587450 (18B, no metadata): called as thiscall with one stack argument (pushed 0).
+extern void ext_00587450(void* self, uint32_t arg);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo (iterator-range debug assertions); only reached on failed assertions.
+extern int mem_00925134;
+
+// @name Unknown::detachNodeAndResetDepth_00587470
+// @class Unknown
+// @summary Removes a node pointer from the range at self+0x7C, resets the node's depth and sibling index, then erases it from the pointer vector at self+0x6C if present.
+// @field Unknown +0x70 uint32_t field_0x70
+// @field Unknown +0x74 uint32_t field_0x74
+// @field Unknown +0x9C uint32_t siblingIndex
+void fn_00587470(void* self, uint32_t nodeAddr) {
+    if (nodeAddr == 0) {
+        return;
+    }
+    void* node = reinterpret_cast<void*>(static_cast<uintptr_t>(nodeAddr));
+
+    ext_005873E0(static_cast<uint8_t*>(self) + 0x7C, &nodeAddr);
+    ext_00587450(node, 0);
+    ext_00586030(node, 0);
+    lift_field<uint32_t>(node, 0x9C) = 0;
+
+    // Pointer vector at self+0x6C: begin at +0x70, end at +0x74.
+    // Iterator-range debug checks from the original are omitted; the
+    // invalid-parameter slot is referenced only to keep the global accounted for.
+    (void)&mem_00925134;
+    uint32_t end = lift_field<uint32_t>(self, 0x74);
+    uint32_t it = lift_field<uint32_t>(self, 0x70);
+    while (it != end && *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(it)) != nodeAddr) {
+        it += 4;
+    }
+
+    if (it != end) {
+        uint32_t ret_iter[4] = {};
+        auto* pos = reinterpret_cast<uintptr_t*>(static_cast<uintptr_t>(it));
+        ext_00527D60(self, ret_iter, self, pos);
+    }
+}
+} // namespace lift_00587470
