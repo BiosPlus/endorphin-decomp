@@ -6937,3 +6937,116 @@ uint8_t fn_006BC800(void* self, const char* s) {
     return bl;
 }
 } // namespace lift_006BC800
+
+// [0x006B0770]
+namespace lift_006B0770 {
+// Known callee 0x006A6004: thunk_MFC80_ord_2367 (IAT jump thunk; FromHandle-style wrapper returning the CDC object).
+extern void* ext_006A6004(void* hdc);
+// Known callee 0x006ACE20: RectOwner::getClientRect (fills out with the client RECT of self).
+extern void* ext_006ACE20(void* self, void* out);
+// Known callee 0x006ACE40: Unknown::copyRecordRebased (copies the 16-byte record in into out, rebased).
+extern void* ext_006ACE40(void* self, void* out, void* in);
+
+// IAT slots (values used as function pointers, matching the existing leaf convention).
+extern int mem_00925658; // USER32!GetDC
+extern int mem_0092431C; // MFC80!ord_2902
+extern int mem_00924300; // MFC80!ord_876
+extern int mem_009242F0; // MFC80!ord_304
+extern int mem_00924080; // GDI32!GetTextExtentPoint32A
+extern int mem_009242F4; // MFC80!ord_578
+extern int mem_00925620; // USER32!ReleaseDC
+extern int mem_00925678; // USER32!InflateRect
+
+// @name Unknown::measureTextPairIntoRects
+// @class Unknown
+// @summary Measures two CString-held texts (self+0xa0 and self+0xa4) on the CDC from self->+0x14->+0x20 and writes two rects into the out-params: out gets the text-start rect, in-param gets the right-aligned rect minus the second text width.
+// @field Unknown +0x14 void* ownerObj
+// @field Unknown +0x90 uint8_t field_0x90
+// @field Unknown +0x94 uint32_t field_0x94
+// @field Unknown +0xa0 uint8_t field_0xa0
+// @field Unknown +0xa4 uint8_t field_0xa4
+void fn_006B0770(void* self, void* arg1, void* arg2) {
+    using GetDCFn = void*(__stdcall*)(void*);
+    using ReleaseDCFn = int(__stdcall*)(void*, void*);
+    using TextExtentFn = int(__stdcall*)(void*, const void*, int, void*);
+    using InflateRectFn = int(__stdcall*)(void*, int, int);
+    using OrdNoArgFn = uintptr_t(__thiscall*)(void*);
+    using OrdOneArgFn = void(__thiscall*)(void*, uintptr_t);
+    using VoidThisFn = void(__thiscall*)(void*);
+    using VThisArgFn = void*(__thiscall*)(void*, void*);
+
+    // f[i] mirrors the stack slot [S + 4*i] of the original frame.
+    uint32_t f[20] = {};
+    uint32_t* const tmp = &f[4]; // CString-like temporary at S+0x10
+
+    uint8_t* const sub90 = static_cast<uint8_t*>(self) + 0x90;
+    if (sub90 == nullptr || lift_field<uint32_t>(sub90, 0x4) == 0) {
+        return;
+    }
+
+    // mov eax,[self+0x14]; mov eax,[eax+0x20]; GetDC(hwnd)
+    void* const ownerObj = lift_field<void*>(self, 0x14);
+    void* const hwnd = lift_field<void*>(ownerObj, 0x20);
+    void* const hdc = reinterpret_cast<GetDCFn>(static_cast<uintptr_t>(mem_00925658))(hwnd);
+
+    // CDC wrapper for hdc.
+    uint8_t* const cdc = static_cast<uint8_t*>(ext_006A6004(hdc));
+
+    // Vtable slot 0x30: select sub90 into cdc, previous object kept in ebx.
+    void** const vtbl = *reinterpret_cast<void***>(cdc);
+    void* prev = reinterpret_cast<VThisArgFn>(vtbl[0x30 / sizeof(void*)])(cdc, sub90);
+
+    // First text: ord_876(self+0xa0) -> ord_304(tmp, s) -> count/str -> GetTextExtentPoint32A into f[5] (cx).
+    const uintptr_t s1 = reinterpret_cast<OrdNoArgFn>(static_cast<uintptr_t>(mem_00924300))(
+        static_cast<uint8_t*>(self) + 0xa0);
+    reinterpret_cast<OrdOneArgFn>(static_cast<uintptr_t>(mem_009242F0))(tmp, s1);
+    const uintptr_t count1 = reinterpret_cast<OrdNoArgFn>(static_cast<uintptr_t>(mem_0092431C))(tmp);
+    const uintptr_t str1 = reinterpret_cast<OrdNoArgFn>(static_cast<uintptr_t>(mem_00924300))(tmp);
+    reinterpret_cast<TextExtentFn>(static_cast<uintptr_t>(mem_00924080))(
+        lift_field<void*>(cdc, 0x8), reinterpret_cast<const void*>(str1), static_cast<int>(count1), &f[5]);
+    reinterpret_cast<VoidThisFn>(static_cast<uintptr_t>(mem_009242F4))(tmp);
+
+    // Second text: ord_876(self+0xa4) -> ord_304(tmp, s) -> count/str -> GetTextExtentPoint32A into f[7] (width).
+    const uintptr_t s4 = reinterpret_cast<OrdNoArgFn>(static_cast<uintptr_t>(mem_00924300))(
+        static_cast<uint8_t*>(self) + 0xa4);
+    reinterpret_cast<OrdOneArgFn>(static_cast<uintptr_t>(mem_009242F0))(tmp, s4);
+    const uintptr_t count2 = reinterpret_cast<OrdNoArgFn>(static_cast<uintptr_t>(mem_0092431C))(tmp);
+    const uintptr_t str2 = reinterpret_cast<OrdNoArgFn>(static_cast<uintptr_t>(mem_00924300))(tmp);
+    reinterpret_cast<TextExtentFn>(static_cast<uintptr_t>(mem_00924080))(
+        lift_field<void*>(cdc, 0x8), reinterpret_cast<const void*>(str2), static_cast<int>(count2), &f[7]);
+    reinterpret_cast<VoidThisFn>(static_cast<uintptr_t>(mem_009242F4))(tmp);
+
+    // Restore the previous selection on the CDC.
+    void** const vtbl2 = *reinterpret_cast<void***>(cdc);
+    reinterpret_cast<VThisArgFn>(vtbl2[0x30 / sizeof(void*)])(cdc, prev);
+
+    // ReleaseDC(hwnd, cdc->+4)
+    void* const ownerObj2 = lift_field<void*>(self, 0x14);
+    void* const hwnd2 = lift_field<void*>(ownerObj2, 0x20);
+    reinterpret_cast<ReleaseDCFn>(static_cast<uintptr_t>(mem_00925620))(hwnd2, lift_field<void*>(cdc, 0x4));
+
+    // Client rect into f[13] (S+0x34), then rebased copy into f[10] (S+0x28).
+    ext_006ACE20(self, &f[13]);
+    ext_006ACE40(self, &f[10], &f[13]);
+
+    // Inflate the rect at S+0x24 by (-3, 0); its slots are reloaded from f[11] and f[15].
+    f[9] = f[11];
+    f[11] = f[15];
+    reinterpret_cast<InflateRectFn>(static_cast<uintptr_t>(mem_00925678))(&f[9], -3, 0);
+
+    // out = { left, top, left + textCx, bottom }
+    uint32_t* const out = static_cast<uint32_t*>(arg1);
+    out[0] = f[9];
+    out[1] = f[10];
+    out[3] = f[12];
+    out[2] = f[9] + f[5];
+
+    // in = { right - textWidth2, top, right, bottom }
+    uint32_t* const in = static_cast<uint32_t*>(arg2);
+    in[1] = f[10];
+    in[3] = f[12];
+    in[0] = f[11] - f[7];
+    in[2] = f[11];
+    (void)prev;
+}
+} // namespace lift_006B0770
