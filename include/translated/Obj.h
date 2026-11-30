@@ -228,5 +228,8 @@ struct Obj_Fields {
     // +0x414 void*                    objectMap  (evidence: 0x00556020)
     // +0x42C uint8_t                  inlineTreeCtx  (evidence: 0x00556020)
     // +0x438 void*                    treeCtxPtr  (evidence: 0x00556020)
+    // +0x598 void*                    treeMapLookup  (evidence: 0x005A63F0)
+    // +0x650 void*                    treeContainer  (evidence: 0x005A63F0)
+    // +0x654 void*                    treeHead  (evidence: 0x005A63F0)
 };
 } // namespace lifted_layout

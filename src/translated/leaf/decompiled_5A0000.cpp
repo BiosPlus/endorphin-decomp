@@ -7891,3 +7891,130 @@ void fn_005A9970(void* self) {
     ext_0065C660(base);
 }
 } // namespace lift_005A9970
+
+// [0x005A63F0]
+namespace lift_005A63F0 {
+// @name collectUnmatchedNamedObjects
+// @summary Sorts a pointer vector, iterates a tree map of string-keyed entries with string lists, and appends named objects whose list has no entry matching the sorted vector to an output vector.
+// @field Obj +0x598 void* treeMapLookup
+// @field Obj +0x650 void* treeContainer
+// @field Obj +0x654 void* treeHead
+
+struct MsvcStringParam {
+    uint8_t bytes[0x1C];
+};
+
+extern void ext_005A4740(DWORD* first, DWORD* last, int ideal);
+extern void* __thiscall ext_005DF5C0(void* self, MsvcStringParam key);
+extern void* __thiscall ext_005A0F70(void* self, const MsvcStringParam* key);
+extern void __thiscall ext_00667030(void* self);
+extern void __thiscall ext_0059A140(void* self, void* out, void* pos, const void* value);
+
+extern void (__cdecl* mem_00925134)();
+extern void (__thiscall* mem_00924FE0)(void* self, const void* other);
+
+struct TreeIter {
+    void* container;
+    uint8_t* node;
+};
+
+struct PtrVec {
+    uint32_t pad;
+    DWORD* first;
+    DWORD* last;
+    DWORD* end_cap;
+};
+
+extern void __thiscall fn_005A63F0(void* self, PtrVec* filterVec, PtrVec* outVec) {
+    uint8_t* selfBytes = static_cast<uint8_t*>(self);
+
+    if (filterVec->first > filterVec->last) {
+        mem_00925134();
+    }
+    DWORD* first = filterVec->first;
+    DWORD* last = filterVec->last;
+    if (first > last) {
+        mem_00925134();
+    }
+    ext_005A4740(first, last, static_cast<int>(last - first));
+
+    void* container = selfBytes + 0x650;
+    uint8_t* head = lift_field<uint8_t*>(selfBytes, 0x654);
+    TreeIter iter{container, *reinterpret_cast<uint8_t**>(head)};
+
+    while (true) {
+        uint8_t* curHead = lift_field<uint8_t*>(selfBytes, 0x654);
+        if (!iter.container || iter.container != selfBytes + 0x650) {
+            mem_00925134();
+        }
+        if (iter.node == curHead) {
+            break;
+        }
+        if (!iter.container || iter.node == *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(iter.container) + 4)) {
+            mem_00925134();
+        }
+
+        const MsvcStringParam* nodeName = reinterpret_cast<const MsvcStringParam*>(iter.node + 0x0C);
+        uint8_t* strBegin = lift_field<uint8_t*>(iter.node, 0x2C);
+        uint8_t* strEnd = lift_field<uint8_t*>(iter.node, 0x30);
+        if (strBegin > strEnd) {
+            mem_00925134();
+        }
+
+        bool matched = false;
+        for (uint8_t* strIt = strBegin; strIt != strEnd; strIt += 0x1C) {
+            if (strIt >= lift_field<uint8_t*>(iter.node, 0x30)) {
+                mem_00925134();
+            }
+
+            MsvcStringParam keyCopy;
+            mem_00924FE0(&keyCopy, strIt);
+            DWORD val = static_cast<DWORD>(reinterpret_cast<uintptr_t>(ext_005DF5C0(selfBytes + 0x598, keyCopy)));
+
+            DWORD* searchEnd = filterVec->last;
+            DWORD* searchBegin = filterVec->first;
+            if (searchBegin > searchEnd) {
+                mem_00925134();
+            }
+
+            intptr_t count = searchEnd - searchBegin;
+            DWORD* pos = searchBegin;
+            while (count > 0) {
+                intptr_t half = count / 2;
+                if (pos[half] < val) {
+                    pos += half + 1;
+                    count -= half + 1;
+                } else {
+                    count = half;
+                }
+            }
+
+            if (pos != searchEnd && val >= *pos) {
+                matched = true;
+                break;
+            }
+        }
+
+        if (!matched) {
+            void* obj = ext_005A0F70(self, nodeName);
+            DWORD objVal = static_cast<DWORD>(reinterpret_cast<uintptr_t>(obj));
+            DWORD* outFirst = outVec->first;
+            intptr_t size = outFirst ? (outVec->last - outFirst) : 0;
+            intptr_t cap = outFirst ? (outVec->end_cap - outFirst) : 0;
+            if (outFirst && size < cap) {
+                *outVec->last = objVal;
+                outVec->last += 1;
+            } else {
+                DWORD* outLast = outVec->last;
+                if (outFirst > outLast) {
+                    mem_00925134();
+                }
+                void* dummyOut = nullptr;
+                ext_0059A140(outVec, &dummyOut, outLast, &objVal);
+            }
+        }
+
+        ext_00667030(&iter);
+    }
+}
+} // namespace lift_005A63F0
