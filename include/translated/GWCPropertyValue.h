@@ -9,8 +9,10 @@
 // Recovered field layout for GWCPropertyValue:
 namespace lifted_layout {
 struct GWCPropertyValue_Fields {
-    // +0x4   uint32_t                 field_0x04  (evidence: 0x006AD980)
-    // +0x8   void*                    field_0x08  (evidence: 0x006AD980)
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x006AD980, 0x006AE360)
+    // +0x8   void*                    field_0x08  (evidence: 0x006AD980, 0x006AE360)
+    // +0xC   uint32_t                 field_0x0c  (evidence: 0x006AE360)
+    // +0x10  uint32_t*                field_0x10  (evidence: 0x006AE360)
     // +0x34  uint8_t                  field_0x34  (evidence: 0x006AD980)
 };
 } // namespace lifted_layout

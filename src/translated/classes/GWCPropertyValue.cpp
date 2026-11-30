@@ -107,3 +107,187 @@ void __thiscall fn_006AD980(void* self, void* value_ptr, uint8_t own_value) {
     }
 }
 } // namespace lift_006AD980
+
+// [0x006AE360]
+namespace lift_006AE360 {
+// @name GWCPropertyValue::vfunc_2
+// @class GWCPropertyValue
+// @summary Formats the property value into a CString based on its type tag (field_0x04).
+// @field GWCPropertyValue +0x04 uint32_t field_0x04
+// @field GWCPropertyValue +0x08 void* field_0x08
+// @field GWCPropertyValue +0x0c uint32_t field_0x0c
+// @field GWCPropertyValue +0x10 uint32_t* field_0x10
+
+
+extern uint32_t __thiscall ext_006ADE30(void* self, int32_t index);
+extern uint32_t __thiscall ext_0049AA40(void* self);
+extern uint8_t __thiscall ext_0049AD40(void* self, const void* other);
+extern void* __thiscall ext_00673DD0(void* self);
+extern void __thiscall ext_00673C20(void* self);
+
+extern uint32_t mem_00924494;
+extern uint32_t mem_009242FC;
+extern uint32_t mem_00924410;
+extern uint32_t mem_009242F4;
+extern uint32_t mem_009242F0;
+
+using CStringCtorDefault = void(__thiscall*)(void* self);
+using CStringCtorCopy = void(__thiscall*)(void* self, const void* other);
+using CStringCtorCStr = void(__thiscall*)(void* self, const char* str);
+using CStringDtor = void(__thiscall*)(void* self);
+using CStringFormat = void(__cdecl*)(void* self, const char* fmt, ...);
+using EntryToStringFn = void*(__thiscall*)(void* self, void* out_cstr);
+
+void* __thiscall fn_006AE360(void* self, void* out_cstr) {
+    uint32_t type_tag = lift_field<uint32_t>(self, 0x04);
+    void* val_ptr = lift_field<void*>(self, 0x08);
+
+    auto ctor_default = reinterpret_cast<CStringCtorDefault>(mem_009242FC);
+    auto ctor_copy = reinterpret_cast<CStringCtorCopy>(mem_00924494);
+    auto ctor_cstr = reinterpret_cast<CStringCtorCStr>(mem_009242F0);
+    auto dtor = reinterpret_cast<CStringDtor>(mem_009242F4);
+    auto format_fn = reinterpret_cast<CStringFormat>(mem_00924410);
+
+    switch (type_tag) {
+    case 1: {
+        ctor_copy(out_cstr, val_ptr);
+        return out_cstr;
+    }
+    case 2: {
+        uint32_t cap = lift_field<uint32_t>(val_ptr, 0x18);
+        const char* s = (cap >= 0x10)
+            ? lift_field<const char*>(val_ptr, 0x04)
+            : reinterpret_cast<const char*>(reinterpret_cast<uint8_t*>(val_ptr) + 0x04);
+        ctor_cstr(out_cstr, s);
+        return out_cstr;
+    }
+    case 3: {
+        uint32_t tmp_cstr = 0;
+        uint32_t tmp_entry_cstr = 0;
+        ctor_default(&tmp_cstr);
+        int32_t idx = (*reinterpret_cast<uint8_t*>(val_ptr) != 0) ? 1 : 0;
+        void* entry = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006ADE30(self, idx)));
+        void** vtbl = *reinterpret_cast<void***>(entry);
+        auto to_str = reinterpret_cast<EntryToStringFn>(vtbl[2]);
+        void* ret = to_str(entry, &tmp_entry_cstr);
+        format_fn(&tmp_cstr, reinterpret_cast<const char*>(0x009548E8), *reinterpret_cast<const char**>(ret));
+        dtor(&tmp_entry_cstr);
+        ctor_copy(out_cstr, &tmp_cstr);
+        dtor(&tmp_cstr);
+        return out_cstr;
+    }
+    case 4: {
+        uint32_t tmp_cstr = 0;
+        ctor_default(&tmp_cstr);
+        uint32_t val = *reinterpret_cast<uint32_t*>(val_ptr);
+        if (ext_0049AA40(self) == 0) {
+            format_fn(&tmp_cstr, reinterpret_cast<const char*>(0x00929F48), val);
+        } else {
+            uint32_t tmp_entry_cstr = 0;
+            void* entry = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006ADE30(self, static_cast<int32_t>(val))));
+            void** vtbl = *reinterpret_cast<void***>(entry);
+            auto to_str = reinterpret_cast<EntryToStringFn>(vtbl[2]);
+            void* ret = to_str(entry, &tmp_entry_cstr);
+            format_fn(&tmp_cstr, reinterpret_cast<const char*>(0x009548E8), *reinterpret_cast<const char**>(ret));
+            dtor(&tmp_entry_cstr);
+        }
+        ctor_copy(out_cstr, &tmp_cstr);
+        dtor(&tmp_cstr);
+        return out_cstr;
+    }
+    case 5: {
+        uint32_t tmp_cstr = 0;
+        ctor_default(&tmp_cstr);
+        uint32_t val = *reinterpret_cast<uint32_t*>(val_ptr);
+        if (ext_0049AA40(self) == 0) {
+            format_fn(&tmp_cstr, reinterpret_cast<const char*>(0x009720E8), val);
+        } else {
+            uint32_t tmp_entry_cstr = 0;
+            void* entry = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006ADE30(self, static_cast<int32_t>(val))));
+            void** vtbl = *reinterpret_cast<void***>(entry);
+            auto to_str = reinterpret_cast<EntryToStringFn>(vtbl[2]);
+            void* ret = to_str(entry, &tmp_entry_cstr);
+            format_fn(&tmp_cstr, reinterpret_cast<const char*>(0x009548E8), *reinterpret_cast<const char**>(ret));
+            dtor(&tmp_entry_cstr);
+        }
+        ctor_copy(out_cstr, &tmp_cstr);
+        dtor(&tmp_cstr);
+        return out_cstr;
+    }
+    case 6: {
+        uint32_t tmp_cstr = 0;
+        ctor_default(&tmp_cstr);
+        double val = *reinterpret_cast<double*>(val_ptr);
+        format_fn(&tmp_cstr, reinterpret_cast<const char*>(0x0093C670), val);
+        ctor_copy(out_cstr, &tmp_cstr);
+        dtor(&tmp_cstr);
+        return out_cstr;
+    }
+    case 7: {
+        uint32_t tmp_cstr = 0;
+        ctor_default(&tmp_cstr);
+        double val = static_cast<double>(*reinterpret_cast<float*>(val_ptr));
+        format_fn(&tmp_cstr, reinterpret_cast<const char*>(0x009910E0), val);
+        ctor_copy(out_cstr, &tmp_cstr);
+        dtor(&tmp_cstr);
+        return out_cstr;
+    }
+    case 8: {
+        uint32_t tmp_cstr = 0;
+        ctor_default(&tmp_cstr);
+        int32_t val = static_cast<int32_t>(*reinterpret_cast<int16_t*>(val_ptr));
+        format_fn(&tmp_cstr, reinterpret_cast<const char*>(0x009910DC), val);
+        ctor_copy(out_cstr, &tmp_cstr);
+        dtor(&tmp_cstr);
+        return out_cstr;
+    }
+    case 9: {
+        uint32_t tmp_cstr = 0;
+        ctor_default(&tmp_cstr);
+        uint32_t val = static_cast<uint32_t>(*reinterpret_cast<uint16_t*>(val_ptr));
+        format_fn(&tmp_cstr, reinterpret_cast<const char*>(0x009910D8), val);
+        ctor_copy(out_cstr, &tmp_cstr);
+        dtor(&tmp_cstr);
+        return out_cstr;
+    }
+    case 10: {
+        uint32_t tmp_cstr = 0;
+        ctor_default(&tmp_cstr);
+        uint32_t val = static_cast<uint32_t>(*reinterpret_cast<uint8_t*>(val_ptr));
+        format_fn(&tmp_cstr, reinterpret_cast<const char*>(0x009910D4), val);
+        ctor_copy(out_cstr, &tmp_cstr);
+        dtor(&tmp_cstr);
+        return out_cstr;
+    }
+    case 11: {
+        uint32_t* head_ptr = lift_field<uint32_t*>(self, 0x10);
+        uint32_t end_node = *head_ptr;
+        uint8_t* list_base = reinterpret_cast<uint8_t*>(self) + 0x0C;
+        uint32_t it_end[2] = { static_cast<uint32_t>(reinterpret_cast<uintptr_t>(list_base)), end_node };
+        uint32_t it_cur[2] = { static_cast<uint32_t>(reinterpret_cast<uintptr_t>(list_base)), lift_field<uint32_t>(list_base, 0x04) };
+        while (ext_0049AD40(it_end, it_cur) != 0) {
+            void* node = ext_00673DD0(it_cur);
+            if (lift_field<uint32_t>(node, 0x1C) == *reinterpret_cast<uint32_t*>(val_ptr)) {
+                void* s_node = ext_00673DD0(it_cur);
+                uint32_t cap = lift_field<uint32_t>(s_node, 0x18);
+                const char* s = (cap >= 0x10)
+                    ? lift_field<const char*>(s_node, 0x04)
+                    : reinterpret_cast<const char*>(reinterpret_cast<uint8_t*>(s_node) + 0x04);
+                uint32_t tmp_cstr = 0;
+                ctor_cstr(&tmp_cstr, s);
+                ctor_copy(out_cstr, &tmp_cstr);
+                dtor(&tmp_cstr);
+                return out_cstr;
+            }
+            ext_00673C20(it_cur);
+        }
+        break;
+    }
+    default:
+        break;
+    }
+
+    ctor_cstr(out_cstr, reinterpret_cast<const char*>(0x00928B5D));
+    return out_cstr;
+}
+} // namespace lift_006AE360
