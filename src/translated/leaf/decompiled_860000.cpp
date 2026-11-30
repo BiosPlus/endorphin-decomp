@@ -3610,3 +3610,96 @@ int32_t __cdecl fn_00867FC0(uint32_t* outSocket) {
 
 } // namespace lift_00867FC0
 } // namespace lift_00867FC0
+
+// [0x00867E30]
+namespace lift_00867E30 {
+// @name initHardlockNetwork
+// @summary Initializes Hardlock network transport, IPX broadcast socket, and HLS_*/HL_SEARCH environment settings.
+
+extern uint32_t ext_0082132A();
+extern uint32_t ext_0085D5F0();
+extern int32_t ext_00867FC0(uint32_t* outSocket);
+extern uint32_t ext_00860800(uint32_t s);
+extern char* ext_008671C0(const char* name);
+extern uint32_t ext_00867360(const char* s);
+extern void ext_00867850(int32_t* val, int32_t min_val, int32_t max_val);
+extern char* ext_0085E030(char* dst, const char* src);
+extern uint32_t ext_008680B0(char* str);
+
+extern uint32_t mem_00AB9620;
+extern uint32_t mem_00AB9644;
+extern uint32_t mem_00AB9648;
+extern uint32_t mem_00AB9614;
+extern uint32_t mem_00BC70E0;
+extern const char mem_00AC0630[];
+extern uint32_t mem_00AB9628;
+extern uint32_t mem_00AB9630;
+extern uint32_t mem_00AB9624;
+extern uint32_t mem_00AB962C;
+extern const char mem_00AC063C[];
+extern char mem_00BC67B8[];
+extern const char mem_00AC0648[];
+extern uint32_t mem_00AB9634;
+extern const char mem_00AC065C[];
+extern uint32_t mem_00AB9618;
+
+uint32_t __cdecl fn_00867E30() {
+    if (mem_00AB9620 != 0) {
+        return 0;
+    }
+    mem_00AB9620 = 1;
+
+    if (mem_00AB9644 == 0) {
+        mem_00AB9644 = 1;
+        uint32_t version = ext_0082132A();
+        if ((version & 0x80000000u) != 0 && (version & 0x40000000u) == 0) {
+            mem_00AB9648 = 1;
+            return 0;
+        }
+    }
+
+    if (ext_0085D5F0() != 0) {
+        return 1;
+    }
+
+    mem_00AB9614 = 1;
+    if (ext_00867FC0(&mem_00BC70E0) != 0 || ext_00860800(mem_00BC70E0) != 0) {
+        mem_00AB9614 = 0;
+    }
+
+    mem_00AB9628 = 4;
+    mem_00AB9630 = 4;
+    mem_00AB9648 = 0;
+    mem_00AB9624 = 200;
+    mem_00AB962C = 1000;
+
+    char* waitEnv = ext_008671C0(mem_00AC0630);
+    if (waitEnv != nullptr) {
+        mem_00AB9624 = ext_00867360(waitEnv);
+        ext_00867850(reinterpret_cast<int32_t*>(&mem_00AB9624), 2, 30000);
+        mem_00AB962C = mem_00AB9624;
+    }
+
+    char* retriesEnv = ext_008671C0(mem_00AC063C);
+    if (retriesEnv != nullptr) {
+        mem_00AB9628 = ext_00867360(retriesEnv);
+        ext_00867850(reinterpret_cast<int32_t*>(&mem_00AB9628), 2, 30);
+        mem_00AB9630 = mem_00AB9628;
+    }
+
+    mem_00BC67B8[0] = '\0';
+    char* excludeEnv = ext_008671C0(mem_00AC0648);
+    if (excludeEnv != nullptr) {
+        ext_0085E030(mem_00BC67B8, excludeEnv);
+    }
+
+    mem_00AB9634 = 1;
+    char* searchEnv = ext_008671C0(mem_00AC065C);
+    if (searchEnv != nullptr) {
+        mem_00AB9634 = ext_008680B0(searchEnv);
+    }
+
+    mem_00AB9618 = 1;
+    return 0;
+}
+} // namespace lift_00867E30
