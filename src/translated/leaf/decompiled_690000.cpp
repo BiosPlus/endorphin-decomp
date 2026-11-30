@@ -5139,3 +5139,58 @@ void __thiscall fn_006944D0(void* self, void* src) {
     ext_00694330(self, m);
 }
 } // namespace lift_006944D0
+
+// [0x00697070]
+namespace lift_00697070 {
+// @name parseFourIntsAndUpdate
+// @summary Splits an input string, parses four integers into fields +0x04..+0x10, and calls sub_00696DD0.
+// @field Unknown +0x04 int32_t field_0x04
+// @field Unknown +0x08 int32_t field_0x08
+// @field Unknown +0x0c int32_t field_0x0c
+// @field Unknown +0x10 int32_t field_0x10
+
+extern uint32_t ext_006655F0(void* src_str, void* delim_str, void* out_vec);
+extern void __thiscall ext_00696DD0(void* self);
+extern void __thiscall ext_004026E0(void* vec);
+
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00925134;
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_00925234;
+
+void __thiscall fn_00697070(void* self, void* src_str) {
+    struct Vec {
+        uint32_t proxy;
+        uint8_t* begin;
+        uint8_t* end;
+        uint8_t* cap;
+    } vec = {0, nullptr, nullptr, nullptr};
+
+    uint8_t delim_str[28] = {};
+    using StrCtorCstrFn = void (__thiscall*)(void*, const char*);
+    using StrDtorFn = void (__thiscall*)(void*);
+    using VoidFn = void (*)();
+    using StrCStrFn = const char* (__thiscall*)(const void*);
+    using AtolFn = int32_t (*)(const char*);
+
+    reinterpret_cast<StrCtorCstrFn>(mem_00924FE4)(delim_str, reinterpret_cast<const char*>(0x0098F664));
+    ext_006655F0(src_str, delim_str, &vec);
+    reinterpret_cast<StrDtorFn>(mem_00924FF4)(delim_str);
+
+    auto atol_fn = reinterpret_cast<AtolFn>(mem_00925234);
+    auto c_str_fn = reinterpret_cast<StrCStrFn>(mem_00924FF0);
+    auto invalid_param_fn = reinterpret_cast<VoidFn>(mem_00925134);
+
+    for (uint32_t i = 0; i < 4; ++i) {
+        if (!vec.begin || static_cast<uint32_t>((vec.end - vec.begin) / 28) <= i) {
+            invalid_param_fn();
+        }
+        const char* s = c_str_fn(vec.begin + i * 28);
+        lift_field<int32_t>(self, 0x04 + i * 4) = atol_fn(s);
+    }
+
+    ext_00696DD0(self);
+    ext_004026E0(&vec);
+}
+} // namespace lift_00697070
