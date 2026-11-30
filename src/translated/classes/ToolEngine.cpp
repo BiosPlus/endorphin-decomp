@@ -804,3 +804,49 @@ extern void __thiscall fn_004810B0(void* self, int32_t arg0, int32_t arg1, float
     }
 }
 } // namespace lift_004810B0
+
+// [0x00483150] ToolEngine::vfunc_53 (150 bytes)
+namespace lift_00483150 {
+extern int32_t __cdecl ext_00594000(void);
+extern void ext_00586D00(void* self);
+extern void ext_00481D80(void* self);
+extern void ext_0041A920(void* self, uint32_t valuePtr);
+extern void (*mem_00925134)();
+
+// @name ToolEngine::vfunc_53
+// @class ToolEngine
+// @summary Marks the global subtree flag, clears the vector at +0x3CC, and repopulates it from +0x10's vfunc(+0xC) items via vfunc(+0x44).
+// @field ToolEngine +0x10 void* field_0x10
+// @field ToolEngine +0x3CC void* field_0x3CC
+void fn_00483150(void* self) {
+    void* globalObj = (void*)(uintptr_t)ext_00594000();
+    ext_00586D00(globalObj);
+
+    void* vec3CC = (char*)self + 0x3CC;
+    ext_00481D80(vec3CC);
+
+    void* sub10 = (char*)self + 0x10;
+    void* vec = ((void* (*)(void*))(*(void***)sub10)[0xC / 4])(sub10);
+
+    void** it = *(void***)((char*)vec + 4);
+    void** end = *(void***)((char*)vec + 8);
+    if (it > end) mem_00925134();
+
+    while (true) {
+        end = *(void***)((char*)vec + 8);
+        if (*(void***)((char*)vec + 4) > end) mem_00925134();
+        if (it == end) break;
+        if (it >= end) mem_00925134();
+
+        void* itemSub = (char*)(*it) + 0xC;
+        void* res = ((void* (*)(void*))(*(void***)itemSub)[0x44 / 4])(itemSub);
+        if (res) {
+            void* ptr = (char*)res + 0xC;
+            ext_0041A920(vec3CC, (uint32_t)(uintptr_t)&ptr);
+        }
+
+        if (it >= *(void***)((char*)vec + 8)) mem_00925134();
+        ++it;
+    }
+}
+} // namespace lift_00483150
