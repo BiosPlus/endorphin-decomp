@@ -9183,3 +9183,52 @@ void* fn_006249D0(void* self) {
     return self;
 }
 } // namespace lift_006249D0
+
+// [0x0062FF30]
+namespace lift_0062FF30 {
+extern void* ext_00610480();
+extern void* ext_006798D0();
+extern void __stdcall ext_006790C0(void* self, const void* a, const void* b);
+extern void ext_0062FC30(const char* name, std::uint32_t flag);
+extern void ext_0062FD30(const char* name, std::uint32_t flag);
+extern void ext_0062FE30(const char* name, std::uint32_t flag);
+
+extern std::uintptr_t mem_00924FE4;
+extern std::uintptr_t mem_00924FF4;
+
+// @name registerEngineProperties_0062FF30
+// @summary Initializes static state and registers engine string/bool properties into global containers.
+void fn_0062FF30() {
+    using StrCtor = void(__thiscall*)(void*, const char*);
+    using StrDtor = void(__thiscall*)(void*);
+    auto str_ctor = reinterpret_cast<StrCtor>(mem_00924FE4);
+    auto str_dtor = reinterpret_cast<StrDtor>(mem_00924FF4);
+
+    ext_00610480();
+
+    alignas(4) std::uint8_t s1[28];
+    alignas(4) std::uint8_t s2[28];
+
+    str_ctor(s1, reinterpret_cast<const char*>(0x00979A88));
+    str_ctor(s2, reinterpret_cast<const char*>(0x00979A70));
+    ext_006790C0(ext_006798D0(), s2, s1);
+    str_dtor(s2);
+    str_dtor(s1);
+
+    str_ctor(s2, reinterpret_cast<const char*>(0x00979A54));
+    str_ctor(s1, reinterpret_cast<const char*>(0x00979A70));
+    ext_006790C0(ext_006798D0(), s1, s2);
+    str_dtor(s1);
+    str_dtor(s2);
+
+    str_ctor(s1, reinterpret_cast<const char*>(0x00979A34));
+    str_ctor(s2, reinterpret_cast<const char*>(0x00979A70));
+    ext_006790C0(ext_006798D0(), s2, s1);
+    str_dtor(s2);
+    str_dtor(s1);
+
+    ext_0062FC30(reinterpret_cast<const char*>(0x00979A24), 0);
+    ext_0062FD30(reinterpret_cast<const char*>(0x00979A14), 0);
+    ext_0062FE30(reinterpret_cast<const char*>(0x00979A04), 0);
+}
+} // namespace lift_0062FF30
