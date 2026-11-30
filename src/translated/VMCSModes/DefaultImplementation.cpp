@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <string>
 #include <cstddef>
+#include <vector>
 
 // [0x004F9E50] VMCSModes::DefaultImplementation::vfunc_133 (16 bytes)
 namespace lift_004F9E50 {
@@ -3229,3 +3230,219 @@ void fn_004FAC40(void* self, void* arg) {
     }
 }
 } // namespace lift_004FAC40
+
+// [0x004FC280]
+namespace lift_004FC280 {
+// @name VMCSModes::DefaultImplementation::vfunc_10
+// @class VMCSModes::DefaultImplementation
+// @summary Executes mode transition/import logic with critical section locking, renderer setup, and command dispatch.
+// @field VMCSModes::DefaultImplementation +0x4 void* field_0x04
+// @field VMCSModes::DefaultImplementation +0x8 void* field_0x08
+
+
+    extern uint32_t mem_00AD89B4;
+    extern uint32_t mem_00924E90;
+    extern uint32_t mem_00924E94;
+    extern uint32_t mem_00924E98;
+    extern uint32_t mem_00924FA0;
+    extern uint32_t mem_00924FE0;
+    extern uint32_t mem_00924FE4;
+    extern uint32_t mem_00924FF0;
+    extern uint32_t mem_00924FF4;
+    extern uint32_t mem_00925134;
+
+    void* __cdecl ext_00435D00(void* os, const char* s);
+    void __thiscall ext_00472350(void* self);
+    uint8_t* __cdecl ext_00594000(void);
+    void __thiscall ext_0065C640(void* self);
+    void __thiscall ext_0065C650(void* self);
+    void __thiscall ext_004FAB30(void* self, void* arg0, void* arg1);
+    void* __thiscall ext_005B11F0(void* self);
+    void __cdecl ext_004FBE90(void* src, void* dst);
+    void __cdecl ext_006639E0(std::string* out, const char* path);
+    int32_t __cdecl ext_00662F80(const std::string* text, const std::string* caption);
+    void __cdecl ext_006A5C5C(void* ptr);
+    void* __thiscall ext_004FB710(void* self, void* arg0, void* arg1);
+    void* __thiscall ext_0047C380(void* self, uint32_t a, uint32_t b, uint32_t c, uint32_t d, void* e);
+    void* __cdecl ext_006A6E9E(void* ptr, uint32_t vfDelta, void* srcType, void* dstType, uint32_t isRef);
+    void __thiscall ext_004E52F0(void* self, void* arg0, void* arg1, uint32_t arg2, uint32_t arg3);
+    void* __thiscall ext_00666320(void* self, void* arg1, const std::string* arg2);
+    bool __thiscall ext_00477FA0(void* self, void* arg);
+    void* __thiscall ext_005D0790(void* self, void* arg);
+    void* __cdecl ext_006A5C62(uint32_t size);
+    void* __thiscall ext_0048F510(void* self, void* arg0, void* arg1);
+    void __thiscall ext_00666670(void* self, void* arg);
+    void __thiscall ext_006667D0(void* self);
+    void __thiscall ext_00469530(void* self, uint32_t index, int32_t arg);
+    void __thiscall ext_004667A0(void* self, uint32_t index);
+    void __thiscall ext_0046F930(void* self);
+
+void __thiscall fn_004FC280(void* self, void* arg0, void* arg1, uint32_t arg2, uint32_t arg3) {
+    uint8_t* self_bytes = static_cast<uint8_t*>(self);
+    void* field_08 = *reinterpret_cast<void**>(self_bytes + 0x8);
+    void* obj_14 = *reinterpret_cast<void**>(static_cast<uint8_t*>(field_08) + 0x14);
+
+    if (obj_14 != nullptr) {
+        if (mem_00AD89B4 == 0) {
+            *(static_cast<uint8_t*>(obj_14) + 0x153) = 1;
+            ext_00472350(obj_14);
+        }
+        mem_00AD89B4 += 1;
+    }
+
+    uint8_t* global_obj = ext_00594000();
+    void* sub_258 = *reinterpret_cast<void**>(global_obj + 0x258);
+    auto vfn_1d8 = *reinterpret_cast<void* (__thiscall**)(void*)>(*reinterpret_cast<uint8_t**>(sub_258) + 0x1d8);
+    void* lock_obj = vfn_1d8(sub_258);
+    ext_0065C640(lock_obj);
+
+    auto vfn_d4 = *reinterpret_cast<void (__thiscall**)(void*)>(*reinterpret_cast<uint8_t**>(self_bytes) + 0xd4);
+    vfn_d4(self);
+
+    auto vfn_e4 = *reinterpret_cast<uint8_t (__thiscall**)(void*)>(*reinterpret_cast<uint8_t**>(arg1) + 0xe4);
+    if ((vfn_e4(arg1) & 0x4) != 0) {
+        ext_004FAB30(self, arg0, arg1);
+    } else {
+        void* f08 = *reinterpret_cast<void**>(self_bytes + 0x8);
+        void* o14 = *reinterpret_cast<void**>(static_cast<uint8_t*>(f08) + 0x14);
+        void* o34 = *reinterpret_cast<void**>(static_cast<uint8_t*>(o14) + 0x34);
+        void* renderer = ext_005B11F0(o34);
+
+        uint32_t vec_buf[4] = {0, 0, 0, 0};
+        ext_004FBE90(static_cast<uint8_t*>(renderer) + 0x4, vec_buf);
+
+        bool flag_77 = false;
+        void* scene = *reinterpret_cast<void**>(ext_00594000() + 0x26c);
+
+        std::string* str_begin = *reinterpret_cast<std::string**>(static_cast<uint8_t*>(arg0) + 0x4);
+        std::string first_str(*str_begin);
+        std::string filename;
+        ext_006639E0(&filename, first_str.c_str());
+
+        auto vfn_1c = *reinterpret_cast<void* (__thiscall**)(void*)>(*reinterpret_cast<uint8_t**>(renderer) + 0x1c);
+        uint8_t* vec_ptr = static_cast<uint8_t*>(vfn_1c(renderer));
+        void** v_begin = *reinterpret_cast<void***>(vec_ptr + 0x4);
+        void** v_end = *reinterpret_cast<void***>(vec_ptr + 0x8);
+
+        void* selected_obj = nullptr;
+        void* casted_obj = nullptr;
+        bool early_exit = false;
+
+        if (v_begin == nullptr || (v_end - v_begin) == 0) {
+            *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(arg1) + 0x41c) = 0;
+            if ((vfn_e4(arg1) & 0x1) == 0) {
+                std::string cap("");
+                std::string txt("");
+                ext_00662F80(&txt, &cap);
+                early_exit = true;
+            } else {
+                selected_obj = ext_004FB710(self, arg0, arg1);
+            }
+        } else {
+            uint8_t* vec_ptr2 = static_cast<uint8_t*>(vfn_1c(renderer));
+            selected_obj = **reinterpret_cast<void***>(vec_ptr2 + 0x4);
+            *reinterpret_cast<void**>(static_cast<uint8_t*>(arg1) + 0x41c) = selected_obj;
+        }
+
+        if (!early_exit) {
+            if ((vfn_e4(arg1) & 0x2) != 0 && *(static_cast<uint8_t*>(arg1) + 0x428) != 0) {
+                flag_77 = true;
+                void* tmp = ext_0047C380(scene, 8, arg2, arg2 + 1, arg3, selected_obj);
+                casted_obj = ext_006A6E9E(tmp, 0, reinterpret_cast<void*>(0x00A2E914), reinterpret_cast<void*>(0x00A397B0), 0);
+                auto vfn_60 = *reinterpret_cast<void (__thiscall**)(void*, std::string*)>(*reinterpret_cast<uint8_t**>(casted_obj) + 0x60);
+                vfn_60(casted_obj, &filename);
+                ext_004E52F0(casted_obj, arg0, arg1, arg2, 1);
+            }
+
+            std::string cmd_name("");
+            void* delegate_38 = *reinterpret_cast<void**>(static_cast<uint8_t*>(*reinterpret_cast<void**>(self_bytes + 0x8)) + 0x38);
+            uint8_t guard_7c[16] = {0};
+            ext_00666320(guard_7c, delegate_38, &cmd_name);
+
+            if (*(static_cast<uint8_t*>(arg1) + 0x74) != 0 && selected_obj != nullptr && casted_obj != nullptr && !ext_00477FA0(scene, selected_obj)) {
+                void* obj_holder = nullptr;
+                uint32_t id_15c = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(casted_obj) + 0x15c);
+                void* c1 = ext_0047C380(scene, 0, id_15c, 0, 0, nullptr);
+                ext_005D0790(&obj_holder, c1);
+
+                uint8_t* sel_plus4 = static_cast<uint8_t*>(selected_obj) + 0x4;
+                auto vfn_24 = *reinterpret_cast<uint32_t (__thiscall**)(void*)>(*reinterpret_cast<uint8_t**>(sel_plus4) + 0x24);
+                uint32_t val24 = vfn_24(sel_plus4);
+
+                auto vfn_144 = *reinterpret_cast<void (__thiscall**)(void*, uint32_t)>(*reinterpret_cast<uint8_t**>(obj_holder) + 0x144);
+                vfn_144(obj_holder, val24);
+
+                void* dyn = ext_006A6E9E(obj_holder, 0, reinterpret_cast<void*>(0x00A2E914), reinterpret_cast<void*>(0x00A32928), 0);
+                auto vfn_138 = *reinterpret_cast<void (__thiscall**)(void*, uint32_t)>(*reinterpret_cast<uint8_t**>(dyn) + 0x138);
+                vfn_138(dyn, 0);
+
+                void* mem1 = ext_006A5C62(0x2c);
+                void* cmd1 = mem1 ? ext_0048F510(mem1, obj_holder, scene) : nullptr;
+                if (mem1) obj_holder = nullptr;
+                void* d38 = *reinterpret_cast<void**>(static_cast<uint8_t*>(*reinterpret_cast<void**>(self_bytes + 0x8)) + 0x38);
+                ext_00666670(d38, cmd1);
+
+                uint32_t id_160 = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(casted_obj) + 0x160);
+                void* c2 = ext_0047C380(scene, 0, id_160, 0, 0, nullptr);
+                ext_005D0790(&obj_holder, c2);
+
+                auto vfn_24_b = *reinterpret_cast<uint32_t (__thiscall**)(void*)>(*reinterpret_cast<uint8_t**>(selected_obj) + 0x24);
+                uint32_t val24_b = vfn_24_b(selected_obj);
+                auto vfn_144_b = *reinterpret_cast<void (__thiscall**)(void*, uint32_t)>(*reinterpret_cast<uint8_t**>(obj_holder) + 0x144);
+                vfn_144_b(obj_holder, val24_b);
+
+                void* mem2 = ext_006A5C62(0x2c);
+                void* cmd2 = nullptr;
+                if (mem2) {
+                    cmd2 = ext_0048F510(mem2, obj_holder, scene);
+                    obj_holder = nullptr;
+                }
+                void* d38_b = *reinterpret_cast<void**>(static_cast<uint8_t*>(*reinterpret_cast<void**>(self_bytes + 0x8)) + 0x38);
+                ext_00666670(d38_b, cmd2);
+
+                if (obj_holder != nullptr) {
+                    auto vfn_0 = *reinterpret_cast<void (__thiscall**)(void*, uint32_t)>(*reinterpret_cast<uint8_t**>(obj_holder) + 0x0);
+                    vfn_0(obj_holder, 1);
+                }
+            }
+
+            if (casted_obj != nullptr && flag_77) {
+                void* mem3 = ext_006A5C62(0x2c);
+                void* cmd3 = mem3 ? ext_0048F510(mem3, casted_obj, scene) : nullptr;
+                void* d38_c = *reinterpret_cast<void**>(static_cast<uint8_t*>(*reinterpret_cast<void**>(self_bytes + 0x8)) + 0x38);
+                ext_00666670(d38_c, cmd3);
+            }
+
+            ext_006667D0(guard_7c);
+            ext_00469530(*reinterpret_cast<void**>(self_bytes + 0x8), 5, 0);
+            ext_004667A0(*reinterpret_cast<void**>(self_bytes + 0x4), 1);
+        }
+
+        if (vec_buf[1] != 0) {
+            ext_006A5C5C(reinterpret_cast<void*>(vec_buf[1]));
+        }
+    }
+
+    (void)mem_00924E90;
+    (void)mem_00924E94;
+    (void)mem_00924E98;
+    (void)mem_00924FA0;
+    (void)mem_00924FE0;
+    (void)mem_00924FE4;
+    (void)mem_00924FF0;
+    (void)mem_00924FF4;
+    (void)mem_00925134;
+    if (false) {
+        ext_00435D00(nullptr, nullptr);
+    }
+
+    ext_0065C650(lock_obj);
+    if (obj_14 != nullptr) {
+        mem_00AD89B4 -= 1;
+        if (mem_00AD89B4 == 0) {
+            *(static_cast<uint8_t*>(obj_14) + 0x153) = 0;
+            ext_0046F930(obj_14);
+        }
+    }
+}
+} // namespace lift_004FC280
