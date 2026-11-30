@@ -3,6 +3,7 @@
 #include <string>
 #include <new>
 #include <cstring>
+#include <cstdint>
 
 // [0x005DF1F0] AnimatableTransform::vfunc_15 (30 bytes)
 namespace lift_005DF1F0 {
@@ -1145,3 +1146,128 @@ void fn_00586F70(void* self, const float* pivot, const float* axis, float angle)
     }
 }
 } // namespace lift_00586F70
+
+// [0x0058EB60]
+namespace lift_0058EB60 {
+extern void __thiscall ext_00593910(void* self, void* arg);
+extern uint32_t __thiscall ext_0063EFE0(void* self, uint32_t name);
+extern void __cdecl ext_00427640(void* out_bool, void* obj_ptr_ptr);
+extern uint32_t __thiscall ext_0063F530(void* self, uint32_t a0, uint32_t a1, uint32_t a2);
+extern void __cdecl ext_0046C0A0(float* out_val, uint32_t* obj_ptr_ptr);
+extern void __thiscall ext_00427A60(void* iter);
+extern int __cdecl ext_00519C40(const void* str_ptr);
+extern int __thiscall ext_0058A2B0(void* self, const std::string* key);
+extern void* __cdecl ext_00594000(void);
+extern void* __thiscall ext_004C48B0(void* self, int typeIndex, const std::string* key);
+
+extern uint32_t mem_00A9F448;
+extern uint32_t mem_00A9ED2C;
+extern uint32_t mem_00925134;
+extern uint32_t mem_00A9F838;
+extern uint32_t mem_00924FE8;
+extern uint32_t mem_00924FDC;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00924ECC;
+extern uint32_t mem_00924FD0;
+
+static inline bool is_sentinel_0058EB60(uint32_t p) {
+    return p == 0x00B53A34u || p == 0x00B53B30u || p == 0x00B53AB0u ||
+           p == 0x00B53A70u || p == 0x00B53AF0u;
+}
+
+static inline void* addr_to_ptr_0058EB60(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+// @name AnimatableTransform::vfunc_21
+// @class AnimatableTransform
+// @summary Calls Transform::vfunc_21, reads animation flag and animation node from the input node, and registers animatable channels in the global tree map.
+// @field AnimatableTransform +0x148 uint8_t field_0x148
+void __thiscall fn_0058EB60(void* self, void* node) {
+    (void)&mem_00925134;
+    (void)&mem_00924FE8;
+    (void)&mem_00924FDC;
+    (void)&mem_00924FF4;
+    (void)&mem_00924ECC;
+    (void)&mem_00924FD0;
+
+    ext_00593910(self, node);
+
+    uint32_t item = ext_0063EFE0(node, mem_00A9F448);
+    if (!is_sentinel_0058EB60(item)) {
+        uint32_t found = ext_0063EFE0(node, mem_00A9F448);
+        ext_00427640(&lift_field<uint8_t>(self, 0x148), &found);
+    }
+
+    uint32_t anim_node = ext_0063F530(node, mem_00A9ED2C, 0, 1);
+    if (is_sentinel_0058EB60(anim_node)) {
+        return;
+    }
+
+    void* anim_ptr = addr_to_ptr_0058EB60(anim_node);
+    uint32_t fps_item = ext_0063EFE0(anim_ptr, 0x0094539Cu);
+    float fps = 0.0f;
+    ext_0046C0A0(&fps, &fps_item);
+
+    struct CheckedIter {
+        void* container0;
+        void* container1;
+        uint32_t cur;
+    };
+
+    void* vec = static_cast<uint8_t*>(anim_ptr) + 0x24;
+    uint32_t cur = lift_field<uint32_t>(vec, 0x4);
+    CheckedIter it{vec, vec, cur};
+    ext_00427A60(&it);
+
+    for (;;) {
+        uint32_t end = lift_field<uint32_t>(vec, 0x8);
+        CheckedIter end_it{vec, vec, end};
+        ext_00427A60(&end_it);
+
+        if (it.cur >= end_it.cur) {
+            break;
+        }
+
+        uint32_t elem_addr = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(it.cur));
+        void* elem = addr_to_ptr_0058EB60(elem_addr);
+
+        uint32_t attr_addr = ext_0063EFE0(elem, mem_00A9F838);
+        void* attr = addr_to_ptr_0058EB60(attr_addr);
+
+        using GetStrFn = const std::string* (__thiscall*)(void*, std::string*);
+        void** attr_vtbl = *reinterpret_cast<void***>(attr);
+        GetStrFn get_attr_str = reinterpret_cast<GetStrFn>(attr_vtbl[2]);
+        std::string tmp_attr;
+        std::string key_str = *get_attr_str(attr, &tmp_attr);
+
+        int idx = ext_00519C40(static_cast<uint8_t*>(elem) + 0x4);
+        ext_0058A2B0(self, &key_str);
+
+        void** self_vtbl = *reinterpret_cast<void***>(self);
+        GetStrFn get_self_name = reinterpret_cast<GetStrFn>(self_vtbl[3]);
+        std::string tmp_name;
+        const std::string* self_name = get_self_name(self, &tmp_name);
+
+        const char* sep = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092AB70u));
+        std::string full_name = *self_name + sep + key_str;
+
+        void* mgr = ext_00594000();
+        uint8_t* tree_map = lift_field<uint8_t*>(mgr, 0x26C) + 0x8;
+        void* obj = ext_004C48B0(tree_map, idx, &full_name);
+
+        if (obj != nullptr) {
+            using InitFn = void (__thiscall*)(void*, void*, float);
+            void** obj_vtbl = *reinterpret_cast<void***>(obj);
+            InitFn init_fn = reinterpret_cast<InitFn>(obj_vtbl[1]);
+            init_fn(obj, elem, fps);
+
+            *reinterpret_cast<std::string*>(static_cast<uint8_t*>(obj) + 0x4) = full_name;
+            lift_field<uint8_t>(self, 0x148) = 1;
+        }
+
+        it.cur += 4;
+        ext_00427A60(&it);
+    }
+}
+} // namespace lift_0058EB60

@@ -72,7 +72,7 @@ struct AnimatableTransform_Fields {
     // +0x13C float                    field_0x13c  (evidence: 0x0058F200, 0x0058F2F0)
     // +0x140 float                    field_0x140  (evidence: 0x0058F200, 0x0058F2F0)
     // +0x144 float                    field_0x144  (evidence: 0x0058F200, 0x0058F2F0)
-    // +0x148 uint8_t                  field_0x148  (evidence: 0x0058F200, 0x0058F2F0)
+    // +0x148 uint8_t                  field_0x148  (evidence: 0x0058EB60, 0x0058F200, 0x0058F2F0)
     // +0x150 uint32_t                 field_0x150  (evidence: 0x005557A0, 0x0055F3D0, 0x0056BC30)
 };
 } // namespace lifted_layout
