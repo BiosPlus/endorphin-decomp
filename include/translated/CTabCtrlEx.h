@@ -8,7 +8,9 @@
 // Recovered field layout for CTabCtrlEx:
 namespace lifted_layout {
 struct CTabCtrlEx_Fields {
-    // +0x20  void*                    m_hWnd  (evidence: 0x004049F0)
+    // +0x20  HWND                     m_hWnd  (evidence: 0x004047B0) // CONFLICT: multiple definitions at +0x20
+    // +0x20  void*                    m_hWnd  (evidence: 0x004049F0) // CONFLICT: multiple definitions at +0x20
+    // +0x54  DWORD                    m_bgColor  (evidence: 0x004047B0)
     // +0x5C  uint32_t                 field_0x5c  (evidence: 0x004049F0)
     // +0x60  uint32_t                 field_0x60  (evidence: 0x004049F0)
     // +0x64  uint32_t                 field_0x64  (evidence: 0x004049F0)

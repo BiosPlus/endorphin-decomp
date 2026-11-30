@@ -7802,3 +7802,88 @@ int32_t fn_0040F700(void* self, void* newElement) {
     return nIndex;
 }
 } // namespace lift_0040F700
+
+// [0x004047B0] sub_004047B0 (564 bytes)
+namespace lift_004047B0 {
+// Known callee 0x006A5EA8: thunk_MFC80_ord_1903
+extern void ext_006A5EA8(void);
+
+extern BOOL(__stdcall* mem_0092566C)(HWND hWnd, RECT* lpRect);                          // USER32!GetClientRect
+extern intptr_t(__stdcall* mem_00925694)(HWND hWnd, UINT msg, uintptr_t wParam, intptr_t lParam); // USER32!SendMessageA
+extern BOOL(__stdcall* mem_0092567C)(RECT* lprc);                                       // USER32!SetRectEmpty
+extern BOOL(__stdcall* mem_00925674)(RECT* lprcDst, const RECT* lprcSrc1, const RECT* lprcSrc2); // USER32!UnionRect
+extern BOOL(__stdcall* mem_00925678)(RECT* lprc, int dx, int dy);                       // USER32!InflateRect
+extern DWORD(__stdcall* mem_00925680)(int nIndex);                                      // USER32!GetSysColor
+extern BOOL(__stdcall* mem_00924078)(HDC hdc, int x, int y, UINT options, const RECT* lprect, LPCSTR lpString, UINT c, const INT* lpDx); // GDI32!ExtTextOutA
+
+extern void(__thiscall* mem_009242F0)(void* self, const char* pszSrc); // MFC80!ord_304 (CString::CString)
+extern UINT(__thiscall* mem_0092431C)(void* self);                     // MFC80!ord_2902 (CString::GetLength)
+extern LPCSTR(__thiscall* mem_00924300)(void* self);                   // MFC80!ord_876 (CString::operator LPCSTR)
+extern void(__thiscall* mem_009242F4)(void* self);                     // MFC80!ord_578 (CString::~CString)
+
+extern char mem_00928B5D;
+
+using LiftThiscallVoidFn = void(__thiscall*)(void*);
+using LiftThiscallSetColorFn = void(__thiscall*)(void*, DWORD);
+
+// @name CTabCtrlEx::OnEraseBkgnd
+// @class CTabCtrlEx
+// @summary Erases the background around a tab control's tab strip by computing the union of all tab item rects and filling the surrounding strips with ExtTextOutA.
+// @field CTabCtrlEx +0x20 HWND m_hWnd
+// @field CTabCtrlEx +0x54 DWORD m_bgColor
+int __thiscall fn_004047B0(void* self, void* pDC) {
+    reinterpret_cast<LiftThiscallVoidFn>(&ext_006A5EA8)(self);
+
+    HWND hwnd = lift_field<HWND>(self, 0x20);
+    RECT clientRect{};
+    mem_0092566C(hwnd, &clientRect);
+
+    int count = static_cast<int>(mem_00925694(lift_field<HWND>(self, 0x20), 0x1304, 0, 0));
+    RECT unionRect{};
+    mem_0092567C(&unionRect);
+
+    while (count != 0) {
+        count -= 1;
+        RECT itemRect{};
+        mem_00925694(lift_field<HWND>(self, 0x20), 0x130A, static_cast<uintptr_t>(count), reinterpret_cast<intptr_t>(&itemRect));
+        mem_00925674(&unionRect, &unionRect, &itemRect);
+    }
+
+    LONG height = unionRect.bottom - unionRect.top;
+    mem_00925678(&unionRect, 2, 3);
+
+    DWORD color = lift_field<DWORD>(self, 0x54);
+    if (color == 0xFFFFFFFFu) {
+        color = mem_00925680(15);
+    }
+
+    void** vtable = lift_field<void**>(pDC, 0);
+    reinterpret_cast<LiftThiscallSetColorFn>(vtable[0x34 / sizeof(void*)])(pDC, color);
+
+    auto fillRect = [&](const RECT& r) {
+        void* cstr = nullptr;
+        mem_009242F0(&cstr, &mem_00928B5D);
+        UINT len = mem_0092431C(&cstr);
+        LPCSTR str = mem_00924300(&cstr);
+        HDC hdc = lift_field<HDC>(pDC, 0x4);
+        mem_00924078(hdc, r.left, r.top, 6, &r, str, len, nullptr);
+        mem_009242F4(&cstr);
+    };
+
+    RECT drawRect = clientRect;
+    drawRect.bottom = unionRect.top + 3;
+    fillRect(drawRect);
+
+    drawRect = clientRect;
+    drawRect.right = 2;
+    drawRect.bottom = clientRect.top + height + 2;
+    fillRect(drawRect);
+
+    drawRect = clientRect;
+    drawRect.left = (clientRect.left - unionRect.left) + unionRect.right - 2;
+    drawRect.bottom = clientRect.top + height + 2;
+    fillRect(drawRect);
+
+    return 1;
+}
+} // namespace lift_004047B0
