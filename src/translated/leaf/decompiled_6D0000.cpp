@@ -6030,3 +6030,46 @@ void fn_006D83C0(void* self, uint32_t n) {
     ext_006D2300(base, n);
 }
 } // namespace lift_006D83C0
+
+// [0x006DD6C0] sub_006DD6C0 (212 bytes)
+namespace lift_006DD6C0 {
+// Known callee 0x006B9D20: Unknown::initOrCopy_006B9D20 (Initializes self; if ext_006B9940(obj) is nonzero, passes ext_006E7460(obj) as src and ext_006B99C0(obj) as len to ext_006B9B40, otherwise calls ext_006B9920. Returns self.)
+extern void* __thiscall ext_006B9D20(void* self, void* obj);
+// Known callee 0x006BA7C0: String::equals (Returns 1 if String::compare(self, other) is zero (equal), otherwise 0.)
+extern int32_t __thiscall ext_006BA7C0(const char* const* self, const char* other);
+// Known callee 0x006B9EC0: Unknown::assignCString_006B9EC0 (Assigns a C string: a null pointer resets via sub_006B9920, otherwise forwards strlen(s) and s to allocAndCopy; always returns this.)
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+// Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk forwarding to sub_006B9970.) Used as String destructor.
+extern void __thiscall ext_006B9D70(void* self);
+
+// Rodata string literals referenced by the original asm.
+extern const char mem_00AA88EC[];  // compare token 1
+extern const char mem_00AA88DC[];  // compare token 2
+extern const char mem_00AA88D0[];  // compare token 3
+extern const char mem_00AA8CAC[];  // replacement for token 1
+extern const char mem_00AA8C9C[];  // replacement for token 2
+extern const char mem_00AA8C98[];  // replacement for token 3
+
+// @name Unknown::copyMappedString_006DD6C0
+// @summary Copies the String src into dst, first replacing the temp copy with a mapped literal when src equals one of three known tokens; destroys temporaries and returns dst.
+extern void* fn_006DD6C0(void* dst, void* src) {
+    // String is a single char* pointer; the temp lives in a local slot.
+    uint32_t tmp = 0;
+
+    ext_006B9D20(&tmp, src);
+
+    const auto* srcStr = reinterpret_cast<const char* const*>(src);
+    if (ext_006BA7C0(srcStr, mem_00AA88EC)) {
+        ext_006B9EC0(&tmp, mem_00AA8CAC);
+    } else if (ext_006BA7C0(srcStr, mem_00AA88DC)) {
+        ext_006B9EC0(&tmp, mem_00AA8C9C);
+    } else if (ext_006BA7C0(srcStr, mem_00AA88D0)) {
+        ext_006B9EC0(&tmp, mem_00AA8C98);
+    }
+
+    ext_006B9D20(dst, &tmp);
+    ext_006B9D70(&tmp);
+    ext_006B9D70(src);
+    return dst;
+}
+} // namespace lift_006DD6C0
