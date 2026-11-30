@@ -3348,3 +3348,33 @@ void* fn_004555A0(void* self) {
     return self;
 }
 } // namespace lift_004555A0
+
+// [0x0045C260]
+namespace lift_0045C260 {
+void* __thiscall ext_006A6832(void* self, uint32_t arg2, uint32_t arg3, uint32_t* out_val);
+void __thiscall ext_0045C130(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+void* __thiscall ext_006A6820(void* self, void* item, uint32_t* arg2_ptr);
+
+// @name Unknown::ForwardItemAndDispatch
+// @class Unknown
+// @summary Looks up an item via MFC80 ord_3799, dispatches item flags via sub_0045C130, and forwards the MFC80 ord_2867 result to the handler at +0x54.
+// @field Unknown +0x54 void* field_0x54
+void __thiscall fn_0045C260(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3) {
+    void* handler = lift_field<void*>(self, 0x54);
+    if (handler == nullptr) {
+        return;
+    }
+
+    uint32_t local_val = 0;
+    void* item = ext_006A6832(self, arg2, arg3, &local_val);
+    if (item == nullptr) {
+        return;
+    }
+
+    ext_0045C130(self, arg1, arg2, arg3);
+
+    void** vt = *reinterpret_cast<void***>(lift_field<void*>(self, 0x54));
+    void* forwarded = ext_006A6820(self, item, &arg2);
+    reinterpret_cast<void(__thiscall*)(void*, void*)>(vt[0])(lift_field<void*>(self, 0x54), forwarded);
+}
+} // namespace lift_0045C260
