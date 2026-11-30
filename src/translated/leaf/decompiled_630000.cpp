@@ -4383,3 +4383,53 @@ void* fn_0063FCE0(void* self, const void* key) {
     return static_cast<uint8_t*>(second) + 0x28;
 }
 } // namespace lift_0063FCE0
+
+// [0x0063FDA0]
+namespace lift_0063FDA0 {
+extern uint8_t mem_00B53A28;
+extern void* mem_00924FE4;
+extern void* mem_00924FF4;
+
+extern void* __thiscall fn_0063FCE0(void* self, const void* key);
+
+// @name Unknown::initXmlEntityTable_0063FDA0
+// @summary Populates the static entity map with lt, gt, amp, apos and quot mapped to their characters.
+void sub_0063FDA0(void) {
+    using StrCtorFn = void(__thiscall*)(void*, const char*);
+    using StrDtorFn = void(__thiscall*)(void*);
+
+    auto str_ctor = reinterpret_cast<StrCtorFn>(mem_00924FE4);
+    auto str_dtor = reinterpret_cast<StrDtorFn>(mem_00924FF4);
+    void* map = &mem_00B53A28;
+
+    // "lt" -> '<'
+    uint8_t key1[0x1c];
+    str_ctor(key1, reinterpret_cast<const char*>(0x0097CCE0));
+    *static_cast<char*>(fn_0063FCE0(map, key1)) = '<';
+    str_dtor(key1);
+
+    // "gt" -> '>'
+    uint8_t key2[0x1c];
+    str_ctor(key2, reinterpret_cast<const char*>(0x0097CCDC));
+    *static_cast<char*>(fn_0063FCE0(map, key2)) = '>';
+    str_dtor(key2);
+
+    // "amp" -> '&'
+    uint8_t key3[0x1c];
+    str_ctor(key3, reinterpret_cast<const char*>(0x0097CCD8));
+    *static_cast<char*>(fn_0063FCE0(map, key3)) = '&';
+    str_dtor(key3);
+
+    // "apos" -> '\''
+    uint8_t key4[0x1c];
+    str_ctor(key4, reinterpret_cast<const char*>(0x0097CCD0));
+    *static_cast<char*>(fn_0063FCE0(map, key4)) = '\'';
+    str_dtor(key4);
+
+    // "quot" -> '"'
+    uint8_t key5[0x1c];
+    str_ctor(key5, reinterpret_cast<const char*>(0x0097CCC8));
+    *static_cast<char*>(fn_0063FCE0(map, key5)) = '"';
+    str_dtor(key5);
+}
+} // namespace lift_0063FDA0
