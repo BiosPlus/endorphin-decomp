@@ -66,3 +66,99 @@ void* fn_0048F920(void* self, uint8_t flags) {
 } // namespace lift_0048F920
 } // namespace lift_004B0130
 } // namespace lift_0048F920
+
+// [0x0048ED30] Commands::SetTriggeredEventFrameRangeCommand::vfunc_2 (238 bytes)
+namespace lift_0048ED30 {
+// Import slot 0x00925134 holding the MSVCR80 _invalid_parameter_noinfo pointer.
+extern uint32_t mem_00925134;
+
+// @name Commands::SetTriggeredEventFrameRangeCommand::vfunc_2
+// @class Commands::SetTriggeredEventFrameRangeCommand
+// @summary Restores/updates frame ranges and triggered state on saved entries via vtable+0x124/+0x120, then applies the command's own range and flag to target (+0x10).
+// @field Commands::SetTriggeredEventFrameRangeCommand +0x10 void* target
+// @field Commands::SetTriggeredEventFrameRangeCommand +0x18 uint32_t rangeStart
+// @field Commands::SetTriggeredEventFrameRangeCommand +0x20 uint32_t rangeEnd
+// @field Commands::SetTriggeredEventFrameRangeCommand +0x24 uint32_t field_0x24
+// @field Commands::SetTriggeredEventFrameRangeCommand +0x30 void* field_0x30
+// @field Commands::SetTriggeredEventFrameRangeCommand +0x34 uint32_t field_0x34
+// @field Commands::SetTriggeredEventFrameRangeCommand +0x40 void* field_0x40
+// @field Commands::SetTriggeredEventFrameRangeCommand +0x44 uint32_t field_0x44
+void fn_0048ED30(void* self) {
+    auto invalid_parameter = [] {
+        reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+    };
+
+    uintptr_t cur1 = reinterpret_cast<uintptr_t>(lift_field<void*>(self, 0x30));
+    if (cur1 > lift_field<uint32_t>(self, 0x34)) {
+        invalid_parameter();
+    }
+
+    for (;;) {
+        uintptr_t end1 = lift_field<uint32_t>(self, 0x34);
+        if (reinterpret_cast<uintptr_t>(lift_field<void*>(self, 0x30)) > end1) {
+            invalid_parameter();
+        }
+        if (cur1 == end1) {
+            break;
+        }
+        if (cur1 >= lift_field<uint32_t>(self, 0x34)) {
+            invalid_parameter();
+        }
+        void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(cur1)));
+        auto vtable = *reinterpret_cast<uintptr_t*>(obj);
+        auto vfunc = reinterpret_cast<void(__thiscall*)(void*, void*)>(
+            *reinterpret_cast<uintptr_t*>(vtable + 0x124));
+        vfunc(obj, reinterpret_cast<void*>(cur1 + 4));
+        if (cur1 >= lift_field<uint32_t>(self, 0x34)) {
+            invalid_parameter();
+        }
+        cur1 += 0xC;
+    }
+
+    uintptr_t cur2 = reinterpret_cast<uintptr_t>(lift_field<void*>(self, 0x40));
+    if (cur2 > lift_field<uint32_t>(self, 0x44)) {
+        invalid_parameter();
+    }
+
+    for (;;) {
+        uintptr_t end2 = lift_field<uint32_t>(self, 0x44);
+        if (reinterpret_cast<uintptr_t>(lift_field<void*>(self, 0x40)) > end2) {
+            invalid_parameter();
+        }
+        if (cur2 == end2) {
+            break;
+        }
+        if (cur2 >= lift_field<uint32_t>(self, 0x44)) {
+            invalid_parameter();
+        }
+        void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(cur2)));
+        uint32_t arg = *reinterpret_cast<uint32_t*>(cur2 + 4);
+        auto vtable = *reinterpret_cast<uintptr_t*>(obj);
+        auto vfunc = reinterpret_cast<void(__thiscall*)(void*, uint32_t)>(
+            *reinterpret_cast<uintptr_t*>(vtable + 0x120));
+        vfunc(obj, arg);
+        if (cur2 >= lift_field<uint32_t>(self, 0x44)) {
+            invalid_parameter();
+        }
+        cur2 += 0x8;
+    }
+
+    struct RangePair {
+        uint32_t start;
+        uint32_t end;
+    };
+    RangePair pair{lift_field<uint32_t>(self, 0x18), lift_field<uint32_t>(self, 0x20)};
+
+    void* target = lift_field<void*>(self, 0x10);
+    auto vtable1 = *reinterpret_cast<uintptr_t*>(target);
+    auto vfunc_124 = reinterpret_cast<void(__thiscall*)(void*, RangePair*)>(
+        *reinterpret_cast<uintptr_t*>(vtable1 + 0x124));
+    vfunc_124(target, &pair);
+
+    target = lift_field<void*>(self, 0x10);
+    auto vtable2 = *reinterpret_cast<uintptr_t*>(target);
+    auto vfunc_120 = reinterpret_cast<void(__thiscall*)(void*, uint32_t)>(
+        *reinterpret_cast<uintptr_t*>(vtable2 + 0x120));
+    vfunc_120(target, lift_field<uint32_t>(self, 0x24));
+}
+} // namespace lift_0048ED30
