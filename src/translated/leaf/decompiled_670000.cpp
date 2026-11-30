@@ -7349,3 +7349,37 @@ uint32_t fn_0067C620(void* self, void* arg) {
     return ext_0067B9B0(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(child)));
 }
 } // namespace lift_0067C620
+
+// [0x0067EF60] sub_0067EF60 (107 bytes)
+namespace lift_0067EF60 {
+// Callee signatures match existing lifted leaves (thiscall/cdecl as observed in the asm).
+// Known callee 0x006788E0: getStaticObject_00B59E70 (lazy-init global, returns its pointer)
+extern void* __cdecl ext_006788E0(void);
+// Known callee 0x0067ECF0: formatDwordHex (thiscall: self=ecx, buf and size on stack)
+extern int __thiscall ext_0067ECF0(void* self, char* buf, int size);
+// Known callee 0x00640110: Unknown::findOrCreateChild_00640110 (thiscall: self=ecx, name on stack)
+extern void* __thiscall ext_00640110(void* self, uint32_t name);
+// Known callee 0x00427550: ResetChildAndAssignName (thiscall: self=&child, name on stack)
+extern void __thiscall ext_00427550(void* self, const char* name);
+// Known callee 0x00640BC0: Unknown::setFloatValue (cdecl: node, float value)
+extern void __cdecl ext_00640BC0(void* node, float value);
+
+// @name setNamedFloatChildren_0067EF60
+// @summary If the global object at 0x00B59E70 has its flag byte (+4) set, formats the float's bit pattern as 8 hex digits, assigns that string as the name of the child found under self by name1, then sets the float value of the child found under self by name2.
+void __cdecl fn_0067EF60(void* self, float value, uint32_t name1, uint32_t name2) {
+    uint8_t* global = static_cast<uint8_t*>(ext_006788E0());
+    if (lift_field<uint8_t>(global, 4) == 0) {
+        return;
+    }
+
+    float bits = value;
+    char buf[0x14];
+    ext_0067ECF0(&bits, buf, 0x14);
+
+    void* child = ext_00640110(self, name1);
+    ext_00427550(&child, buf);
+
+    void* node = ext_00640110(self, name2);
+    ext_00640BC0(node, value);
+}
+} // namespace lift_0067EF60
