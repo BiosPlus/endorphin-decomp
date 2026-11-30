@@ -122,3 +122,19 @@ extern bool __fastcall fn_00666DE0(void* self, uint32_t edx, const char* arg1, c
     return true;
 }
 } // namespace lift_00666DE0
+
+// [0x00666880] FileProject::vfunc_10 (41 bytes)
+namespace lift_00666880 {
+extern void ext_00663690(const char* path, void* outDir, void* outFname);
+extern uint32_t __thiscall ext_0067CFF0(void* self, const char* path, void* arg2);
+
+// @name FileProject::vfunc_10
+// @class FileProject
+// @summary Splits the full path into the directory field at +0x48 and forwards to LoadableFromXMLStrict::vfunc_10.
+// @field FileProject +0x48 void* field_0x48
+uint32_t __thiscall fn_00666880(void* self, const char* path, void* arg2) {
+    auto* base = static_cast<uint8_t*>(self);
+    ext_00663690(path, base + 0x48, nullptr);
+    return ext_0067CFF0(self, path, arg2);
+}
+} // namespace lift_00666880

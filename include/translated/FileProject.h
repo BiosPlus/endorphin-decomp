@@ -10,6 +10,7 @@
 // Recovered field layout for FileProject:
 namespace lifted_layout {
 struct FileProject_Fields {
+    // +0x48  void*                    field_0x48  (evidence: 0x00666880)
     // +0x84  void*                    field_0x84  (evidence: 0x00666DE0, 0x00666FC0)
 };
 } // namespace lifted_layout
