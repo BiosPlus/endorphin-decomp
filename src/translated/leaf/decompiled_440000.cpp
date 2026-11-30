@@ -5689,3 +5689,60 @@ void __thiscall fn_0044E190(void* self) {
     strDtor(title);
 }
 } // namespace lift_0044E190
+
+// [0x0044DAE0] sub_0044DAE0 (267 bytes)
+namespace lift_0044DAE0 {
+// @name getTrimmedComboBoxText_0044DAE0
+// @summary Reads the currently selected combobox item text, trims whitespace in place, and returns it as a std::string (or returns a default string if the combobox is empty).
+// @field unknown +0xAC uint8_t[32] field_0xAC
+// @field unknown +0xCC void* field_0xCC
+
+extern void __thiscall ext_006A6238(void* self, int index, void* rString);
+extern void __cdecl ext_006649D0(void* self);
+
+extern int mem_00925694; // USER32!SendMessageA
+extern int mem_00A3464C; // default const char*
+extern int mem_00924FE4; // MSVCP80!std::string::string(const char*)
+extern int mem_009242FC; // MFC80!ord_310 (CString::CString)
+extern int mem_00924300; // MFC80!ord_876 (CString::operator LPCTSTR)
+extern int mem_00924FE0; // MSVCP80!std::string::string(const std::string&)
+extern int mem_00924FF4; // MSVCP80!std::string::~string()
+extern int mem_009242F4; // MFC80!ord_578 (CString::~CString)
+
+void* __thiscall fn_0044DAE0(void* self, void* out) {
+    using SendMessageAFn = int (__stdcall*)(void* hWnd, uint32_t msg, uintptr_t wParam, intptr_t lParam);
+    using StringCtorCStrFn = void (__thiscall*)(void* self, const char* str);
+    using StringCopyCtorFn = void (__thiscall*)(void* self, const void* other);
+    using StringDtorFn = void (__thiscall*)(void* self);
+    using CStringCtorFn = void (__thiscall*)(void* self);
+    using CStringCStrFn = const char* (__thiscall*)(void* self);
+    using CStringDtorFn = void (__thiscall*)(void* self);
+
+    void* hwnd = lift_field<void*>(self, 0xCC);
+    int count = (*reinterpret_cast<SendMessageAFn*>(&mem_00925694))(hwnd, 0x146, 0, 0);
+    if (count == 0) {
+        const char* fallback = *reinterpret_cast<const char**>(&mem_00A3464C);
+        (*reinterpret_cast<StringCtorCStrFn*>(&mem_00924FE4))(out, fallback);
+        return out;
+    }
+
+    uint32_t cstr_obj = 0;
+    (*reinterpret_cast<CStringCtorFn*>(&mem_009242FC))(&cstr_obj);
+
+    void* hwnd2 = lift_field<void*>(self, 0xCC);
+    int cur_sel = (*reinterpret_cast<SendMessageAFn*>(&mem_00925694))(hwnd2, 0x147, 0, 0);
+    ext_006A6238(static_cast<uint8_t*>(self) + 0xAC, cur_sel, &cstr_obj);
+
+    const char* text = (*reinterpret_cast<CStringCStrFn*>(&mem_00924300))(&cstr_obj);
+
+    uint8_t temp_str[28] = {};
+    (*reinterpret_cast<StringCtorCStrFn*>(&mem_00924FE4))(temp_str, text);
+    ext_006649D0(temp_str);
+
+    (*reinterpret_cast<StringCopyCtorFn*>(&mem_00924FE0))(out, temp_str);
+    (*reinterpret_cast<StringDtorFn*>(&mem_00924FF4))(temp_str);
+    (*reinterpret_cast<CStringDtorFn*>(&mem_009242F4))(&cstr_obj);
+
+    return out;
+}
+} // namespace lift_0044DAE0
