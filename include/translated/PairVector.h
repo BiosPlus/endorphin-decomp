@@ -8,8 +8,8 @@
 // Recovered field layout for PairVector:
 namespace lifted_layout {
 struct PairVector_Fields {
-    // +0x4   uint32_t                 begin  (evidence: 0x005148F0)
-    // +0x8   uint32_t                 end  (evidence: 0x005148F0)
-    // +0xC   uint32_t                 capacityEnd  (evidence: 0x005148F0)
+    // +0x4   uint32_t                 begin  (evidence: 0x005148F0, 0x0067FAB0)
+    // +0x8   uint32_t                 end  (evidence: 0x005148F0, 0x0067FAB0)
+    // +0xC   uint32_t                 capacityEnd  (evidence: 0x005148F0, 0x0067FAB0)
 };
 } // namespace lifted_layout

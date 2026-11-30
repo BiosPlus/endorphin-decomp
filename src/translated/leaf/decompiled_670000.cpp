@@ -6926,3 +6926,83 @@ void __thiscall sub_0067C060(void* self, const void* other) {
     ext_0067B7F0(self);
 }
 } // namespace lift_0067C060
+
+// [0x0067FAB0] sub_0067FAB0 (270 bytes)
+namespace lift_0067FAB0 {
+extern void ext_00405FB0(void* self);
+extern void* ext_00519D50(uint32_t count);
+extern void* ext_00490760(void* begin, void* end, void* dst, void* extra);
+extern void ext_0048A120(uint8_t* begin, uint8_t* end);
+extern void ext_006A5C5C(void* ptr);
+extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
+extern int mem_00925134;
+
+namespace {
+using InvalidParamFn = void(__cdecl*)(void);
+
+inline void callInvalidParameter() {
+    (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+}
+
+inline void* addrToMutPtr(uint32_t a) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(a));
+}
+
+inline uint32_t ptrToAddr(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+} // namespace
+
+// @name PairVector::reserve
+// @class PairVector
+// @summary Reserves capacity for at least newCap 8-byte elements, copying entries with child vtable values and destroying old entries.
+// @field PairVector +0x04 uint32_t begin
+// @field PairVector +0x08 uint32_t end
+// @field PairVector +0x0c uint32_t capacityEnd
+void fn_0067FAB0(void* self, uint32_t newCap) {
+    if (newCap > 0x1FFFFFFFu) {
+        ext_00405FB0(nullptr);
+    }
+
+    uint32_t begin = lift_field<uint32_t>(self, 0x04);
+    uint32_t cap = 0;
+    if (begin != 0) {
+        cap = static_cast<uint32_t>(
+            static_cast<int32_t>(lift_field<uint32_t>(self, 0x0c) - begin) >> 3);
+    }
+    if (cap >= newCap) {
+        return;
+    }
+
+    void* newBuf = ext_00519D50(newCap);
+    try {
+        uint32_t end = lift_field<uint32_t>(self, 0x08);
+        if (lift_field<uint32_t>(self, 0x04) > end) {
+            callInvalidParameter();
+        }
+        uint32_t curBegin = lift_field<uint32_t>(self, 0x04);
+        if (curBegin > lift_field<uint32_t>(self, 0x08)) {
+            callInvalidParameter();
+        }
+        ext_00490760(addrToMutPtr(curBegin), addrToMutPtr(end), newBuf, self);
+    } catch (...) {
+        ext_006A5C5C(newBuf);
+        ext_006A6DD2(nullptr, nullptr);
+    }
+
+    uint32_t oldBegin = lift_field<uint32_t>(self, 0x04);
+    uint32_t size = 0;
+    if (oldBegin != 0) {
+        size = static_cast<uint32_t>(
+            static_cast<int32_t>(lift_field<uint32_t>(self, 0x08) - oldBegin) >> 3);
+        ext_0048A120(static_cast<uint8_t*>(addrToMutPtr(oldBegin)),
+                     static_cast<uint8_t*>(addrToMutPtr(lift_field<uint32_t>(self, 0x08))));
+        ext_006A5C5C(addrToMutPtr(oldBegin));
+    }
+
+    uint32_t newBufAddr = ptrToAddr(newBuf);
+    lift_field<uint32_t>(self, 0x0c) = newBufAddr + newCap * 8;
+    lift_field<uint32_t>(self, 0x08) = newBufAddr + size * 8;
+    lift_field<uint32_t>(self, 0x04) = newBufAddr;
+}
+} // namespace lift_0067FAB0
