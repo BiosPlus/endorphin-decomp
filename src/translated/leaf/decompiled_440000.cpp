@@ -4998,3 +4998,58 @@ void* fn_004473F0(void* self) {
     return self;
 }
 } // namespace lift_004473F0
+
+// [0x0044A820] sub_0044A820 (216 bytes)
+namespace lift_0044A820 {
+// Known callee 0x006A5C6E: thunk_MFC80_ord_572 (IAT jump thunk forwarding to MFC80!ord_572.)
+// Thiscall: `this` in ecx, no stack arguments.
+extern void ext_006A5C6E(void* self);
+// Known callee 0x006A6220: thunk_MFC80_ord_516 (IAT jump thunk forwarding to MFC80!ord_516.)
+// Stdcall: three stack arguments, callee-cleaned.
+extern void ext_006A6220(uint32_t a, uint32_t b, uint32_t c);
+// Known callee 0x0044A360: sub_0044A360 (32B). Thiscall, `this` in ecx.
+extern void ext_0044A360(void* self);
+
+// @name Unknown::initSubobjects_0044A820
+// @class Unknown
+// @summary Constructor-style initializer: sets vtables on the object and five embedded sub-objects, runs their init, clears trailing fields, and returns this.
+// @field Unknown +0x00 DWORD field_0x00
+// @field Unknown +0x88 DWORD field_0x88
+// @field Unknown +0xdc DWORD field_0xdc
+// @field Unknown +0xe0 DWORD field_0xe0
+// @field Unknown +0xf0 DWORD field_0xf0
+// @field Unknown +0xf4 DWORD field_0xf4
+// @field Unknown +0x148 DWORD field_0x148
+// @field Unknown +0x19c void field_0x19c
+// @field Unknown +0x1f8 DWORD field_0x1f8
+void* fn_0044A820(void* self) {
+    // Original SEH frame setup/teardown and unwind-state stores are dropped:
+    // they only track construction progress for exception unwinding.
+    ext_006A6220(0x251, 0, 0x34);
+
+    lift_field<DWORD>(self, 0x00) = 0x933cfc;
+    void* sub = static_cast<uint8_t*>(self) + 0x88;
+    ext_006A5C6E(sub);
+    lift_field<DWORD>(sub, 0) = 0x92f3bc;
+
+    sub = static_cast<uint8_t*>(self) + 0xf4;
+    lift_field<DWORD>(self, 0xe0) = 0;
+    ext_006A5C6E(sub);
+    lift_field<DWORD>(sub, 0) = 0x929e0c;
+
+    sub = static_cast<uint8_t*>(self) + 0x148;
+    ext_006A5C6E(sub);
+    lift_field<DWORD>(sub, 0) = 0x933e8c;
+
+    ext_0044A360(static_cast<uint8_t*>(self) + 0x19c);
+
+    sub = static_cast<uint8_t*>(self) + 0x1f8;
+    ext_006A5C6E(sub);
+    lift_field<DWORD>(sub, 0) = 0x9287e4;
+
+    lift_field<int32_t>(self, 0xdc) = -1;
+    lift_field<int32_t>(self, 0xf0) = 0;
+
+    return self;
+}
+} // namespace lift_0044A820
