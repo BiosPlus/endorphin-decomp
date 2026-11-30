@@ -3927,3 +3927,63 @@ extern void __thiscall fn_00726D40(void* self, uint64_t* out, uint32_t key) {
     out[1] = second;
 }
 } // namespace lift_00726D40
+
+// [0x00722A50] sub_00722A50 (336 bytes)
+namespace lift_00722A50 {
+// Callees (cdecl, three doubles pushed as a, c, b; result returned in ST0 as double).
+extern double ext_00722BA0(double a, double c, double b);
+extern double ext_007226A0(double a, double c, double b);
+extern double ext_00722C20(double a, double c, double b);
+extern double ext_00722730(double a, double c, double b);
+extern double ext_00722660(double a, double c, double b);
+
+// Rdata constants: 500.0 and -500.0.
+extern const double mem_009967F0;
+extern const double mem_009967E8;
+
+// @name BlendSelectOverRange500
+// @summary Selects one of five blend helpers from the value of *a (range checks against +/-500 and +/-100) and the ordering of *b vs *c, and stores the double result into *out.
+void fn_00722A50(double* out, const double* a, const double* b, const double* c) {
+    // Exact bit-pattern checks for +100.0 and -100.0.
+    // Note: the original writes *c / *b into *out here and then falls through
+    // into the general path, which overwrites *out. Kept for fidelity.
+    const uint64_t abits = std::bit_cast<uint64_t>(*a);
+    if (abits == 0x4059000000000000ull) {
+        *out = *c;
+    } else if (abits == 0xC059000000000000ull) {
+        *out = *b;
+    }
+
+    const double av = *a;
+
+    // a > 500 (ordered): compare b with c; equal or unordered selects 7226A0, else 722BA0.
+    if (av > mem_009967F0) {
+        const double bv = *b;
+        const double cv = *c;
+        const bool bc_equal_or_unordered = !(bv < cv) && !(bv > cv);
+        if (bc_equal_or_unordered) {
+            *out = ext_007226A0(av, cv, bv);
+        } else {
+            *out = ext_00722BA0(av, cv, bv);
+        }
+        return;
+    }
+
+    // a <= 500 or unordered. If a < -500 (or unordered), compare b with c:
+    // equal or unordered selects 722730, else 722C20.
+    if (av < mem_009967E8 || !(av >= mem_009967E8)) {
+        const double bv = *b;
+        const double cv = *c;
+        const bool bc_equal_or_unordered = !(bv < cv) && !(bv > cv);
+        if (bc_equal_or_unordered) {
+            *out = ext_00722730(av, cv, bv);
+        } else {
+            *out = ext_00722C20(av, cv, bv);
+        }
+        return;
+    }
+
+    // -500 <= a <= 500: plain blend.
+    *out = ext_00722660(av, *c, *b);
+}
+} // namespace lift_00722A50
