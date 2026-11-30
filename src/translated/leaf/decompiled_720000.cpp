@@ -2920,3 +2920,22 @@ uint8_t __thiscall sub_007269C0(void* self)
     return ext_0078C440(obj, idx, flag);
 }
 } // namespace lift_007269C0
+
+// [0x00726A00]
+namespace lift_00726A00 {
+extern bool __thiscall ext_00726770(void* self, uint32_t key);
+extern uint8_t __thiscall ext_007269C0(void* self);
+extern void __thiscall ext_00726840(void* self);
+
+// @name selectKeyAndReadByteOrDefault
+// @summary If key selection succeeds, reads a byte then finalizes and returns it; otherwise returns the default argument.
+extern uint8_t __thiscall fn_00726A00(void* self, uint32_t key, uint8_t defaultValue)
+{
+    if (ext_00726770(self, key)) {
+        uint8_t result = ext_007269C0(self);
+        ext_00726840(self);
+        return result;
+    }
+    return defaultValue;
+}
+} // namespace lift_00726A00
