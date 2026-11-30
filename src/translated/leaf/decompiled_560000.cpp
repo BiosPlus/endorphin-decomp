@@ -4875,3 +4875,34 @@ void __stdcall fn_0056C010(void* self, void* src_str) {
     mem_00924FF4(str1);
 }
 } // namespace lift_0056C010
+
+// [0x00567300]
+namespace lift_00567300 {
+extern uint32_t mem_00924E90;
+extern uint32_t mem_00924E94;
+extern uint32_t mem_00924E98;
+extern char mem_00958CA4[];
+extern void* __cdecl ext_00435D00(void* os, const char* str);
+
+// @name printObjectNameToOstream
+// @summary Prints a prefix string, the std::string at (*this)+0x58, and std::endl to the given ostream.
+// @field Object +0x00 void* inner
+// @field Inner +0x58 std::string field_0x58
+void* __thiscall sub_00567300(void* self, void* os) {
+    using StreamPtr = void*;
+    using EndlFn = StreamPtr (__cdecl*)(StreamPtr);
+    using PrintStrFn = StreamPtr (__cdecl*)(StreamPtr, const void*);
+    using StreamManipFn = StreamPtr (__thiscall*)(StreamPtr, EndlFn);
+
+    EndlFn endl_fn = reinterpret_cast<EndlFn>(static_cast<uintptr_t>(mem_00924E90));
+    PrintStrFn print_str = reinterpret_cast<PrintStrFn>(static_cast<uintptr_t>(mem_00924E94));
+    StreamManipFn stream_manip = reinterpret_cast<StreamManipFn>(static_cast<uintptr_t>(mem_00924E98));
+
+    void* inner = *reinterpret_cast<void**>(self);
+    const void* str_ptr = reinterpret_cast<const uint8_t*>(inner) + 0x58;
+
+    StreamPtr s = ext_00435D00(os, mem_00958CA4);
+    s = print_str(s, str_ptr);
+    return stream_manip(s, endl_fn);
+}
+} // namespace lift_00567300
