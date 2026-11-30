@@ -2662,3 +2662,23 @@ void __thiscall fn_0072CD20(void* self) {
     ext_0079BA90(obj);
 }
 } // namespace lift_0072CD20
+
+// [0x00728D90]
+namespace lift_00728D90 {
+// @name initSubsystemAndBumpRefCount_00728D90
+// @summary Initializes singleton and global allocator if mem_00B60018 is zero, increments mem_00B60018, and returns true.
+
+extern uint32_t mem_00B60018;
+
+extern void ext_006FC700(void);
+extern bool ext_0078CC10(void);
+
+bool fn_00728D90(void) {
+    if (mem_00B60018 == 0) {
+        ext_006FC700();
+        ext_0078CC10();
+    }
+    mem_00B60018++;
+    return true;
+}
+} // namespace lift_00728D90
