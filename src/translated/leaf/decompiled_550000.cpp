@@ -8990,3 +8990,53 @@ void __thiscall fn_00550640(void* self, FILE* file, void* model, char* buf) {
     } while (mem_009252C0(buf, 0x800, file) != nullptr);
 }
 } // namespace lift_00550640
+
+// [0x0055D9F0] sub_0055D9F0 (42 bytes)
+namespace lift_0055D9F0 {
+extern void* __thiscall ext_00402E50(void* self, const void* other);
+
+// @name fn_0055D9F0
+// @summary Copy-constructs base object via ext_00402E50, sets vtable pointers, clears field_0x46c, and returns self.
+// @field <unknown> +0x00 uint32_t field_0x00
+// @field <unknown> +0x04 uint32_t field_0x04
+// @field <unknown> +0x46C uint32_t field_0x46c
+void* __thiscall fn_0055D9F0(void* self_raw, const void* other) {
+    uint8_t* self = static_cast<uint8_t*>(self_raw);
+
+    ext_00402E50(self, other);
+
+    *reinterpret_cast<uint32_t*>(self + 0x00) = 0x00958454u;
+    *reinterpret_cast<uint32_t*>(self + 0x04) = 0x00958448u;
+    *reinterpret_cast<uint32_t*>(self + 0x46C) = 0x00000000u;
+
+    return self;
+}
+} // namespace lift_0055D9F0
+
+// [0x0055A070]
+namespace lift_0055A070 {
+extern void* (__thiscall* ext_00402E50)(void* self, const void* other);
+extern uint8_t mem_00957AC4[];
+extern uint8_t mem_00957AB8[];
+extern uint32_t mem_00924FE0;
+
+// @name sub_0055A070
+// @summary Copy-constructs a derived composite object with two vtables and a std::string at +0x46c.
+// @field CompositeObject +0x00 void* vftable
+// @field CompositeObject +0x04 void* vftable_0x4
+// @field CompositeObject +0x46c std::string field_0x46c
+void* __thiscall sub_0055A070(void* self, const void* other) {
+    uint8_t* s = static_cast<uint8_t*>(self);
+    const uint8_t* o = static_cast<const uint8_t*>(other);
+
+    ext_00402E50(s, o);
+
+    *reinterpret_cast<uintptr_t*>(s) = reinterpret_cast<uintptr_t>(mem_00957AC4);
+    *reinterpret_cast<uintptr_t*>(s + 0x4) = reinterpret_cast<uintptr_t>(mem_00957AB8);
+
+    using StringCopyCtor = void*(__thiscall*)(void*, const void*);
+    reinterpret_cast<StringCopyCtor>(mem_00924FE0)(s + 0x46c, o + 0x46c);
+
+    return self;
+}
+} // namespace lift_0055A070

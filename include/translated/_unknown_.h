@@ -13,7 +13,7 @@ struct _unknown__Fields {
     // +0x0   void*                    delegate  (evidence: 0x00493E60, 0x00494050) // CONFLICT: multiple definitions at +0x0
     // +0x0   DWORD                    field_0x00  (evidence: 0x0046F3A0, 0x0049E440, 0x00543300, 0x005EAEE0, 0x00782D00, 0x00784620, 0x00788E50) // CONFLICT: multiple definitions at +0x0
     // +0x0   float                    field_0x00  (evidence: 0x00669E40) // CONFLICT: multiple definitions at +0x0
-    // +0x0   uint32_t                 field_0x00  (evidence: 0x004030F0, 0x0040BE90, 0x0040FDC0, 0x004584C0, 0x0046CE90, 0x00481BB0, 0x00488E30, 0x004A2930, 0x004B21D0, 0x0059F920, 0x005FCC10, 0x00639730, 0x00695740, 0x00710F10, 0x007155B0, 0x007D59C0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x004030F0, 0x0040BE90, 0x0040FDC0, 0x004584C0, 0x0046CE90, 0x00481BB0, 0x00488E30, 0x004A2930, 0x004B21D0, 0x0055D9F0, 0x0059F920, 0x005FCC10, 0x00639730, 0x00695740, 0x00710F10, 0x007155B0, 0x007D59C0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint8_t                  field_0x00  (evidence: 0x00710F50, 0x007155B0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    field_0x00  (evidence: 0x00493EC0, 0x004CDC80, 0x004EE630, 0x005E0AB0, 0x005E2C70, 0x006BB820) // CONFLICT: multiple definitions at +0x0
     // +0x0   void* field_0x00 (entry's function pointer, read via* found)  (evidence: 0x0050F6B0) // CONFLICT: multiple definitions at +0x0
@@ -29,7 +29,7 @@ struct _unknown__Fields {
     // +0x4   uint32_t field_0x04 (object pointer; receiver of the slot 0xB4 dispatch)  (evidence: 0x004BCEC0) // CONFLICT: multiple definitions at +0x4
     // +0x4   DWORD                    field_0x04  (evidence: 0x0041E070, 0x0049E440, 0x004AF600, 0x00506DB0, 0x00782D00, 0x00784620, 0x00788E50) // CONFLICT: multiple definitions at +0x4
     // +0x4   float                    field_0x04  (evidence: 0x00669E40) // CONFLICT: multiple definitions at +0x4
-    // +0x4   uint32_t                 field_0x04  (evidence: 0x00406590, 0x00414E60, 0x004584C0, 0x00481D80, 0x005577E0, 0x005587E0, 0x005597C0, 0x00559800, 0x00559B20, 0x00559F50, 0x0055B880, 0x00672E70, 0x006816F0, 0x00699B80, 0x0069B680, 0x00710F10, 0x007155B0, 0x007D48A0, 0x007D59C0, 0x007D5BA0, 0x007D8470) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x00406590, 0x00414E60, 0x004584C0, 0x00481D80, 0x005577E0, 0x005587E0, 0x005597C0, 0x00559800, 0x00559B20, 0x00559F50, 0x0055B880, 0x0055D9F0, 0x00672E70, 0x006816F0, 0x00699B80, 0x0069B680, 0x00710F10, 0x007155B0, 0x007D48A0, 0x007D59C0, 0x007D5BA0, 0x007D8470) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t*                field_0x04  (evidence: 0x006AD170) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    field_0x04  (evidence: 0x00494DE0, 0x0056B2E0, 0x00662080, 0x00662090, 0x00710F50, 0x007155B0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t                  field_0x04[0x1C]  (evidence: 0x0063D970, 0x0063DDF0, 0x0063E0C0) // CONFLICT: multiple definitions at +0x4
@@ -163,7 +163,8 @@ struct _unknown__Fields {
     // +0x1DC void*                    field_0x1DC  (evidence: 0x00417190)
     // +0x1F4 float                    field_0x1F4  (evidence: 0x005480D0)
     // +0x234 uint32_t                 field_0x234  (evidence: 0x005E1740, 0x005E2C70)
-    // +0x46C void*                    aviFile  (evidence: 0x004030F0, 0x00403290, 0x0040BE90)
+    // +0x46C void*                    aviFile  (evidence: 0x004030F0, 0x00403290, 0x0040BE90) // CONFLICT: multiple definitions at +0x46C
+    // +0x46C uint32_t                 field_0x46c  (evidence: 0x0055D9F0) // CONFLICT: multiple definitions at +0x46C
     // +0x470 void*                    aviStreamA  (evidence: 0x004030F0, 0x00403290, 0x0040BE90)
     // +0x500 void*                    aviStreamB  (evidence: 0x004030F0, 0x00403290, 0x0040BE90)
     // +0x9A0 int32_t                  field_0x9A0  (evidence: 0x004E1D10)
