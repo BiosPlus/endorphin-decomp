@@ -1098,3 +1098,50 @@ void __thiscall fn_0058B110(void* self, void* arg0, void* arg1) {
     ext_0058A6D0(animatable_transform, arg1);
 }
 } // namespace lift_0058B110
+
+// [0x00586F70]
+namespace lift_00586F70 {
+extern void ext_0067E020(void* self, const float* pivot, const float* axis, float angle);
+extern void ext_0067E7B0(void* self, float tol);
+extern void ext_00586D00(void* self);
+extern int32_t mem_00B40640;
+extern double mem_00A85988;
+
+// @name AnimatableTransform::vfunc_3_off_C
+// @class AnimatableTransform
+// @summary Rotates the transform matrix around a pivot and axis-angle, orthonormalizes it, updates the subtree flag, and copies the 64-byte matrix if slot 7 returns true.
+// @field AnimatableTransform +0x04 void** TransformInterface_vptr
+void fn_00586F70(void* self, const float* pivot, const float* axis, float angle) {
+    using VFnSlot4 = void (*)(void* self, void* out, int32_t zero, int32_t g);
+    using VFnSlot0 = void (*)(void* self, int32_t zero, void* out, int32_t g);
+    using VFnSlot7 = uint8_t (*)(void* self);
+    using VFnSlot3 = void* (*)(void* self, int32_t g);
+    using VFnSlot11 = void* (*)(void* self);
+
+    uint8_t* base = reinterpret_cast<uint8_t*>(self) - 0xC;
+    uint8_t* ti = reinterpret_cast<uint8_t*>(self) - 0x8;
+    alignas(4) uint8_t out[64] = {};
+
+    {
+        void** vt = *reinterpret_cast<void***>(ti);
+        reinterpret_cast<VFnSlot4>(vt[4])(ti, out, 0, mem_00B40640);
+    }
+
+    ext_0067E020(out, pivot, axis, angle);
+    ext_0067E7B0(out, static_cast<float>(mem_00A85988));
+
+    {
+        void** vt = *reinterpret_cast<void***>(ti);
+        reinterpret_cast<VFnSlot0>(vt[0])(ti, 0, out, mem_00B40640);
+    }
+
+    ext_00586D00(base);
+
+    void** vt = *reinterpret_cast<void***>(ti);
+    if (reinterpret_cast<VFnSlot7>(vt[7])(ti) != 0) {
+        void* src = reinterpret_cast<VFnSlot3>(vt[3])(ti, mem_00B40640);
+        void* dst = reinterpret_cast<VFnSlot11>(vt[11])(ti);
+        std::memcpy(dst, src, 64);
+    }
+}
+} // namespace lift_00586F70
