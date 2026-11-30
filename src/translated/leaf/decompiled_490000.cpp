@@ -6361,3 +6361,82 @@ void fn_0049E700(void* self, void* owner) {
     }
 }
 } // namespace lift_0049E700
+
+// [0x00493370] sub_00493370 (367 bytes)
+namespace lift_00493370 {
+extern void ext_00673C20(void* self);
+extern int ext_00492590(void* self);
+extern bool __thiscall ext_004925D0(void* self, uint32_t mode);
+extern int mem_00925134;
+
+namespace {
+
+inline void* G(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+struct NodeIter {
+    uint32_t cur;
+    uint32_t nxt;
+};
+
+using VtableCheckFn = uint8_t(__thiscall*)(void*);
+
+inline void resetListPayloads(void* self, uint32_t stateVal) {
+    uint32_t listPtr = lift_field<uint32_t>(self, 0x04);
+    uint32_t head = lift_field<uint32_t>(G(listPtr), 0x04);
+    NodeIter it{listPtr, lift_field<uint32_t>(G(head), 0x00)};
+
+    while (it.nxt != lift_field<uint32_t>(G(lift_field<uint32_t>(self, 0x04)), 0x04)) {
+        uint32_t payload = lift_field<uint32_t>(G(it.nxt), 0x28);
+        if (payload != 0) {
+            uint32_t vtable = lift_field<uint32_t>(G(payload), 0x00);
+            auto checkFn = reinterpret_cast<VtableCheckFn>(
+                static_cast<uintptr_t>(lift_field<uint32_t>(G(vtable), 0x28)));
+            if (checkFn(G(payload)) == 0) {
+                lift_field<uint8_t>(G(payload), 0x4E2) = 0;
+                lift_field<uint8_t>(G(payload), 0x4E4) = 0;
+                lift_field<uint32_t>(G(payload), 0x5F0) = stateVal;
+            }
+        }
+        ext_00673C20(&it);
+    }
+}
+
+} // namespace
+
+// @name Unknown::updatePayloadStates
+// @class Unknown
+// @summary Resets flags and state on list items at +0x04 based on +0x00, then updates objects at +0x08, +0x0C, and +0x10 when +0x00 is nonzero.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0C
+// @field Unknown +0x10 uint32_t field_0x10
+void __thiscall fn_00493370(void* self) {
+    (void)&mem_00925134;
+
+    if (lift_field<uint32_t>(self, 0x00) == 0) {
+        resetListPayloads(self, 6);
+        return;
+    }
+
+    resetListPayloads(self, 0);
+
+    uint32_t obj8 = lift_field<uint32_t>(self, 0x08);
+    if (obj8 != 0 && ext_00492590(self) != 0) {
+        lift_field<uint8_t>(G(obj8), 0x4E2) = 1;
+        lift_field<uint32_t>(G(obj8), 0x5F0) = 1;
+    }
+
+    uint32_t objC = lift_field<uint32_t>(self, 0x0C);
+    if (objC != 0) {
+        lift_field<uint8_t>(G(objC), 0x4E4) = ext_004925D0(self, 0) ? 0 : 1;
+    }
+
+    uint32_t obj10 = lift_field<uint32_t>(self, 0x10);
+    if (obj10 != 0) {
+        lift_field<uint8_t>(G(obj10), 0x4E4) = ext_004925D0(self, 1) ? 0 : 1;
+    }
+}
+} // namespace lift_00493370
