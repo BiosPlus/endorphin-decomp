@@ -866,6 +866,7 @@ struct Unknown_Fields {
     // +0x14  void* insertTarget (sub-object passed as this to sub_0043A910)  (evidence: 0x004C3C40) // CONFLICT: multiple definitions at +0x14
     // +0x14  void* field_0x14 (pointer to holder whose +0x04 is the lookup table)  (evidence: 0x0080D220) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t                 transferred  (evidence: 0x007C1F90) // CONFLICT: multiple definitions at +0x14
+    // +0x14  uint32_t                 transformRef  (evidence: 0x006AF3E0) // CONFLICT: multiple definitions at +0x14
     // +0x14  int32_t                  type  (evidence: 0x00871450) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t                 vftable_0x14  (evidence: 0x0052FFD0) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t                 vptr_secondary  (evidence: 0x0052F7D0, 0x0052FC10) // CONFLICT: multiple definitions at +0x14

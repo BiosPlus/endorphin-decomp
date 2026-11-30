@@ -1671,3 +1671,58 @@ bool fn_006A06E0(void* self, uint32_t* arg1) {
     return false;
 }
 } // namespace lift_006A06E0
+
+// [0x006AF3E0] sub_006AF3E0 (167 bytes)
+namespace lift_006AF3E0 {
+// Known callee 0x006AD150: ChainLengthViaField1C (Counts how many links are in a chain by following the 32-bit field at offset 0x1C from self until it reads as zero; returns that count (0 if self's field is already zero).)
+extern uint32_t __thiscall ext_006AD150(void* self);
+// Known callee 0x00626440: TransformRefNode::vfunc_6_off_4 (7B), thiscall, no stack args.
+extern uint32_t __thiscall ext_00626440(void* self);
+// IAT slots: mem_00925678 -> USER32!InflateRect, mem_0092564C -> USER32!OffsetRect.
+extern uint32_t mem_00925678;
+extern uint32_t mem_0092564C;
+
+// @name Unknown::LayoutChainRectWithStep
+// @class Unknown
+// @summary Writes the rect (l,t,r,b) to *out, inflates it by -4 both ways, nudges it up 1px, rescales right/bottom by +1, then inflates vertically by half the height delta and offsets horizontally by a chain-count-scaled step; returns out (thiscall, ret 0x14).
+// @field Unknown +0x14 uint32_t transformRef
+RECT* __thiscall fn_006AF3E0(void* self, RECT* out, int32_t left, int32_t top, int32_t right, int32_t bottom) {
+    using InflateRectFn = BOOL(__stdcall*)(RECT*, int, int);
+    using OffsetRectFn = BOOL(__stdcall*)(RECT*, int, int);
+
+    const int32_t count = static_cast<int32_t>(ext_006AD150(self));
+
+    out->left = left;
+    out->top = top;
+    out->right = right;
+    out->bottom = bottom;
+
+    uint8_t* selfBytes = static_cast<uint8_t*>(self);
+    uint32_t child = *reinterpret_cast<uint32_t*>(selfBytes + 0x14);
+    out->right = static_cast<LONG>(ext_00626440(reinterpret_cast<void*>(static_cast<uintptr_t>(child))));
+
+    auto inflateRect = reinterpret_cast<InflateRectFn>(static_cast<uintptr_t>(mem_00925678));
+    auto offsetRect = reinterpret_cast<OffsetRectFn>(static_cast<uintptr_t>(mem_0092564C));
+
+    inflateRect(out, -4, -4);
+    offsetRect(out, 0, -1);
+    out->right += 1;
+    out->bottom += 1;
+
+    const int32_t half = (out->left - out->top - out->right + out->bottom) / 2;
+    if (half != 0) {
+        inflateRect(out, 0, -half);
+    }
+
+    if (count > 0) {
+        const int32_t width = out->right - out->left;
+        child = *reinterpret_cast<uint32_t*>(selfBytes + 0x14);
+        const int32_t t = static_cast<int32_t>(
+            ext_00626440(reinterpret_cast<void*>(static_cast<uintptr_t>(child))));
+        const uint32_t step = (static_cast<uint32_t>(width) + 3u) * (static_cast<uint32_t>(count) - 1u);
+        offsetRect(out, static_cast<int>(static_cast<uint32_t>(t) + step), 0);
+    }
+
+    return out;
+}
+} // namespace lift_006AF3E0
