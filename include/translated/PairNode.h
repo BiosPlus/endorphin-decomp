@@ -8,10 +8,10 @@
 // Recovered field layout for PairNode:
 namespace lifted_layout {
 struct PairNode_Fields {
-    // +0x0   void*                    next  (evidence: 0x007DCDD0)
-    // +0x4   void*                    prev  (evidence: 0x007DCDD0)
-    // +0x8   uint32_t                 key  (evidence: 0x007DCDD0)
-    // +0xC   void*                    entry  (evidence: 0x007DCDD0)
-    // +0x10  void*                    hash_next  (evidence: 0x007DCDD0)
+    // +0x0   void*                    next  (evidence: 0x007DCC90, 0x007DCDD0)
+    // +0x4   void*                    prev  (evidence: 0x007DCC90, 0x007DCDD0)
+    // +0x8   uint32_t                 key  (evidence: 0x007DCC90, 0x007DCDD0)
+    // +0xC   void*                    entry  (evidence: 0x007DCC90, 0x007DCDD0)
+    // +0x10  void*                    hash_next  (evidence: 0x007DCC90, 0x007DCDD0)
 };
 } // namespace lifted_layout

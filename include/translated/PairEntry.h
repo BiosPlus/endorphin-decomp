@@ -8,6 +8,6 @@
 // Recovered field layout for PairEntry:
 namespace lifted_layout {
 struct PairEntry_Fields {
-    // +0x8   uint32_t                 state  (evidence: 0x007DCDD0)
+    // +0x8   uint32_t                 state  (evidence: 0x007DCC90, 0x007DCDD0)
 };
 } // namespace lifted_layout

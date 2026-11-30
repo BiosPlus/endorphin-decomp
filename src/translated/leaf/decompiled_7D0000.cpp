@@ -3232,3 +3232,92 @@ void __cdecl accumulateWeightedNodeRows_007D6BB0(void* obj, float* out, float* w
     } while (node != nullptr);
 }
 } // namespace lift_007D6BB0
+
+// [0x007DCC90]
+namespace lift_007DCC90 {
+// @name PairTable_InsertPair
+// @class PairTable
+// @summary Builds an ordered pair key from two items' ids; if the key exists in state 3 it is reset to 2 and unlinked, otherwise a new node+entry is allocated, initialized via ext_007DFCE0, hashed into the bucket table and pushed on the active list (or the fail callback runs if allocation fails).
+// @field PairTable +0x00 void* list_head
+// @field PairTable +0x28 void* hash_table
+// @field PairTable +0x2c void* entry_pool
+// @field PairTable +0x30 void* node_pool
+// @field PairTable +0x34 void* fail_callback
+// @field PairTable +0x3c int32_t active_count
+// @field PairItem +0x20 uint32_t id
+// @field PairNode +0x00 void* next
+// @field PairNode +0x04 void* prev
+// @field PairNode +0x08 uint32_t key
+// @field PairNode +0x0c void* entry
+// @field PairNode +0x10 void* hash_next
+// @field PairEntry +0x08 uint32_t state
+
+extern void ext_007DFCE0(void* self, void* a2, uint32_t a3);
+extern void* (*mem_00AB28C4)(void* pool);
+
+uint32_t fn_007DCC90(void* arg0, void* arg1, void* arg2) {
+    uint32_t id_b = lift_field<uint32_t>(arg1, 0x20);
+    uint32_t id_a = lift_field<uint32_t>(arg2, 0x20);
+
+    uint32_t mask = ((id_a - id_b) >> 31) - 1;
+    uint32_t hi = (~mask & id_a) | (mask & id_b);
+    uint32_t lo = (mask & id_a) | (~mask & id_b);
+    uint32_t key = (hi << 16) | lo;
+
+    void* table = lift_field<void*>(arg0, 0x28);
+    uint32_t hash = static_cast<uint32_t>(static_cast<int32_t>(key) >> 16) ^ (key & 0xffffu);
+    uint32_t bucket_idx = hash & (lift_field<uint32_t>(table, 0x8) - 1);
+    void** buckets = lift_field<void**>(table, 0x0);
+
+    void* found = buckets[bucket_idx];
+    while (found != nullptr) {
+        if (lift_field<uint32_t>(found, 0x8) == key) {
+            break;
+        }
+        found = lift_field<void*>(found, 0x10);
+    }
+
+    if (found != nullptr) {
+        void* entry = lift_field<void*>(found, 0xc);
+        if (lift_field<uint32_t>(entry, 0x8) != 3) {
+            return 0;
+        }
+        lift_field<uint32_t>(entry, 0x8) = 2;
+
+        void* next = lift_field<void*>(found, 0x0);
+        void* prev = lift_field<void*>(found, 0x4);
+        lift_field<void*>(next, 0x4) = prev;
+        lift_field<void*>(prev, 0x0) = next;
+        return 1;
+    }
+
+    void* new_node = mem_00AB28C4(lift_field<void*>(arg0, 0x30));
+    uint32_t a3_word = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg2));
+    if (new_node == nullptr) {
+        auto callback = lift_field<void (*)(void*, uint32_t)>(arg0, 0x34);
+        callback(arg1, a3_word);
+        return 1;
+    }
+
+    lift_field<uint32_t>(new_node, 0x8) = key;
+    void* entry = mem_00AB28C4(lift_field<void*>(arg0, 0x2c));
+    lift_field<void*>(new_node, 0xc) = entry;
+    ext_007DFCE0(entry, arg1, a3_word);
+    lift_field<uint32_t>(entry, 0x8) = 1;
+    lift_field<int32_t>(arg0, 0x3c) += 1;
+
+    void* ins_table = lift_field<void*>(arg0, 0x28);
+    uint32_t ins_hash = static_cast<uint32_t>(static_cast<int32_t>(key) >> 16) ^ (key & 0xffffu);
+    uint32_t ins_idx = ins_hash & (lift_field<uint32_t>(ins_table, 0x8) - 1);
+    void** ins_buckets = lift_field<void**>(ins_table, 0x0);
+    lift_field<void*>(new_node, 0x10) = ins_buckets[ins_idx];
+    ins_buckets[ins_idx] = new_node;
+
+    void* first = lift_field<void*>(arg0, 0x0);
+    lift_field<void*>(new_node, 0x0) = first;
+    lift_field<void*>(new_node, 0x4) = arg0;
+    lift_field<void*>(first, 0x4) = new_node;
+    lift_field<void*>(arg0, 0x0) = new_node;
+    return 1;
+}
+} // namespace lift_007DCC90
