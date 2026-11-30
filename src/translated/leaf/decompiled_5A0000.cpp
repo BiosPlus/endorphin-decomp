@@ -5364,3 +5364,71 @@ void* __stdcall sub_005AC3D0(void* dst_str, const void* src_str) {
     return dst_str;
 }
 } // namespace lift_005AC3D0
+
+// [0x005AF940] sub_005AF940 (287 bytes)
+namespace lift_005AF940 {
+// Known callee 0x005AC3D0: swapPairedSubstring (Copies a std::string and swaps occurrences of one paired global string for the other if present.)
+// Declared with the two-pointer signature; caller passes self in ecx (ignored by the stdcall callee).
+extern void* ext_005AC3D0(void* dst_str, const void* src_str);
+
+// Known callee 0x005AF8E0 (84B, unnamed): thiscall, self in ecx, then (srcObj, value) on the stack.
+extern void ext_005AF8E0(void* self, void* srcObj, uint32_t value);
+
+// Import / rdata constants referenced by the original asm.
+// mem_00924FF4 is the MSVCP80 basic_string destructor IAT slot.
+extern int mem_00924FF4;
+// mem_00925134 is MSVCR80!_invalid_parameter_noinfo, reached only from compiler-inserted vector iterator checks (not modeled).
+extern int mem_00925134;
+
+// @name Unknown::copyResolvedStringAndAppendIfMissing
+// @class Unknown
+// @summary Asks the object at arg2 for a std::string, copies it via swapPairedSubstring, queries the member object at +0x58 for a value, and when that value is absent from the vector argument calls ext_005AF8E0.
+// @field Unknown +0x58 void* field_0x58
+void fn_005AF940(void* self, void* vec, void* srcObj) {
+    // The original returns immediately when the source object is null.
+    if (srcObj == nullptr) {
+        return;
+    }
+
+    (void)&mem_00925134;
+
+    using StrDtorFn = void (*)(void*);
+    using VirtFn = void* (*)(void*, void*);
+    auto strDtor = reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+
+    // Slot 3 (+0x0c) of the source object's vtable fills a std::string.
+    alignas(8) uint8_t srcStr[0x1c]{};
+    void** srcVtbl = *reinterpret_cast<void***>(srcObj);
+    reinterpret_cast<VirtFn>(srcVtbl[3])(srcObj, srcStr);
+
+    alignas(8) uint8_t dstStr[0x1c]{};
+    ext_005AC3D0(dstStr, srcStr);
+
+    // Slot 0 of the vtable of the member object at +0x58 returns a pointer to a 32-bit key.
+    void* memberObj = static_cast<uint8_t*>(self) + 0x58;
+    void** memberVtbl = *reinterpret_cast<void***>(memberObj);
+    void* keyPtr = reinterpret_cast<VirtFn>(memberVtbl[0])(memberObj, dstStr);
+
+    if (keyPtr != nullptr) {
+        uint32_t key = *static_cast<uint32_t*>(keyPtr);
+
+        // vec is a vector of 32-bit entries: +0x04 = begin, +0x08 = end.
+        uint32_t* first = lift_field<uint32_t*>(vec, 0x04);
+        uint32_t* last = lift_field<uint32_t*>(vec, 0x08);
+
+        uint32_t* it = first;
+        for (; it != last; ++it) {
+            if (*it == key) {
+                break;
+            }
+        }
+
+        if (it == last) {
+            ext_005AF8E0(self, srcObj, key);
+        }
+    }
+
+    strDtor(dstStr);
+    strDtor(srcStr);
+}
+} // namespace lift_005AF940
