@@ -2295,3 +2295,68 @@ uint32_t fn_008078D0(void* self, uint32_t flag, uint32_t mode, uint32_t value, u
     return ext_0080B060(result);
 }
 } // namespace lift_008078D0
+
+// [0x00803C40] sub_00803C40 (170 bytes)
+namespace lift_00803C40 {
+// Known callee 0x007C6F20: ReadBytePointeeAt44 (loads pointer at this+0x44, returns the byte it points to, zero-extended)
+extern uint8_t ext_007C6F20(void* self);
+// Known callee 0x007C89F0: GetElement24Ptr (returns pointer to element in 24-byte-stride array at self->field_0x28)
+extern void* ext_007C89F0(void* self, int32_t a, int32_t b);
+// Callee 0x007F56E0 (42B): takes a raw dword (float bits), returns float
+extern float ext_007F56E0(uint32_t raw);
+
+// @name computePairSumAndBindPointers_00803C40
+// @summary Stores floatSum(in->p0->f1c, in->p1->f1c) at out+0x2c, selects between p0+0x44 / p1+0x44 slots based on an element lookup, then writes float results of ext_007F56E0 into out+0x24/+0x28 and constant 0/1 floats into the remaining out slots.
+// @field Unknown +0x00 void* in_p0 (arg2 dword 0: pointer to first struct)
+// @field Unknown +0x04 void* in_p1 (arg2 dword 1: pointer to second struct)
+// @field Unknown +0x1c float p0_f1c (read through in_p0)
+// @field Unknown +0x1c float p1_f1c (read through in_p1)
+// @field Unknown +0x44 uint8_t p0_f44 (address taken, p0+0x44)
+// @field Unknown +0x44 uint8_t p1_f44 (address taken, p1+0x44)
+// @field Unknown +0x0c uint32_t elem_f0c (read through the element pointer returned by GetElement24Ptr)
+void fn_00803C40(void* out, void* in) {
+    uint8_t* o = static_cast<uint8_t*>(out);
+    uint8_t* p0 = *reinterpret_cast<uint8_t**>(in);
+    uint8_t* p1 = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(in) + 0x04);
+
+    // out->f2c = p0->f1c + p1->f1c
+    float a = *reinterpret_cast<float*>(p0 + 0x1c);
+    float b = *reinterpret_cast<float*>(p1 + 0x1c);
+    *reinterpret_cast<float*>(o + 0x2c) = a + b;
+
+    // r1 = (int16)ReadBytePointeeAt44(p1); r2 = (int16)ReadBytePointeeAt44(p0)
+    int32_t r1 = static_cast<int16_t>(ext_007C6F20(p1));
+    int32_t r2 = static_cast<int16_t>(ext_007C6F20(p0));
+
+    // elem = GetElement24Ptr(*(void**)p0, r2, r1)
+    void* self = *reinterpret_cast<void**>(p0);
+    uint8_t* elem = static_cast<uint8_t*>(ext_007C89F0(self, r2, r1));
+
+    if (*reinterpret_cast<uint32_t*>(elem + 0x0c) == 0) {
+        *reinterpret_cast<uint8_t**>(o + 0x34) = p0 + 0x44;
+        *reinterpret_cast<uint8_t**>(o + 0x38) = p1 + 0x44;
+    } else {
+        *reinterpret_cast<uint8_t**>(o + 0x38) = p0 + 0x44;
+        *reinterpret_cast<uint8_t**>(o + 0x34) = p1 + 0x44;
+    }
+
+    // out->f24 = ext_007F56E0(*(uint32_t*)out->f34)
+    uint8_t* s34 = *reinterpret_cast<uint8_t**>(o + 0x34);
+    *reinterpret_cast<float*>(o + 0x24) =
+        ext_007F56E0(*reinterpret_cast<uint32_t*>(s34));
+
+    // out->f28 = ext_007F56E0(*(uint32_t*)out->f38)
+    uint8_t* s38 = *reinterpret_cast<uint8_t**>(o + 0x38);
+    *reinterpret_cast<float*>(o + 0x28) =
+        ext_007F56E0(*reinterpret_cast<uint32_t*>(s38));
+
+    // Constant tail: f30 = 1.0; f00 = f08 = f0c = f10 = f14 = 0.0; f04 = 1.0
+    *reinterpret_cast<float*>(o + 0x30) = 1.0f;
+    *reinterpret_cast<float*>(o + 0x00) = 0.0f;
+    *reinterpret_cast<float*>(o + 0x04) = 1.0f;
+    *reinterpret_cast<float*>(o + 0x08) = 0.0f;
+    *reinterpret_cast<float*>(o + 0x0c) = 0.0f;
+    *reinterpret_cast<float*>(o + 0x10) = 0.0f;
+    *reinterpret_cast<float*>(o + 0x14) = 0.0f;
+}
+} // namespace lift_00803C40
