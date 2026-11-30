@@ -1379,3 +1379,23 @@ uint32_t __thiscall fn_00485310(void* self) {
     return ext_00483D20(field_ptr, 1);
 }
 } // namespace lift_00485310
+
+// [0x004852F0]
+namespace lift_004852F0 {
+// @name ToolEngine::vfunc_55
+// @class ToolEngine
+// @summary Calls vfunc_0 on this and then invokes sub_00483D20 with &field_0x3CC and 1.
+// @field ToolEngine +0x00 void* vptr
+// @field ToolEngine +0x3CC void* field_0x3CC
+
+extern void __thiscall ext_00483D20(void* self, void* arg1, uint32_t arg2);
+
+void __thiscall ToolEngine_vfunc_55(void* self) {
+    void** vtable = *reinterpret_cast<void***>(self);
+    using vfunc_0_t = void(__thiscall*)(void*);
+    reinterpret_cast<vfunc_0_t>(vtable[0])(self);
+
+    void* field_3cc = reinterpret_cast<uint8_t*>(self) + 0x3CC;
+    ext_00483D20(self, field_3cc, 1);
+}
+} // namespace lift_004852F0
