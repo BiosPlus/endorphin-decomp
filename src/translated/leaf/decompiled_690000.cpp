@@ -4946,3 +4946,18 @@ extern void __cdecl fn_0069E600(uint32_t begin, uint32_t end, uint32_t src) {
     } while (cur != end);
 }
 } // namespace lift_0069E600
+
+// [0x0069E660]
+namespace lift_0069E660 {
+// @name copyRangeBackward50
+// @summary Copies a range of 0x50-byte elements backward via ext_0069D4E0 and returns the adjusted destination pointer.
+
+extern void ext_0069D4E0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
+
+extern uint32_t sub_0069E660(uint32_t arg1, uint32_t arg2, uint32_t arg3) {
+    ext_0069D4E0(arg1, arg2, arg3, arg3, 0, 0);
+    int32_t diff = static_cast<int32_t>(arg2 - arg1);
+    int32_t count = diff / 0x50;
+    return arg3 - static_cast<uint32_t>(count * 0x50);
+}
+} // namespace lift_0069E660
