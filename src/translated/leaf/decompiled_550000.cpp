@@ -9371,3 +9371,77 @@ extern void __thiscall fn_00556020(
     }
 }
 } // namespace lift_00556020
+
+// [0x00550FD0]
+namespace lift_00550FD0 {
+// @name LineContinuationReader::copyWithLineContinuations
+// @class LineContinuationReader
+// @summary Reads lines from an input stream, joins backslash-continued lines, and writes them to an output stream.
+// @field LineContinuationReader +0x820 char* errorBuffer
+
+
+    extern const uint32_t mem_009252C0; // MSVCR80!fgets
+    extern const uint32_t mem_009252C8; // MSVCR80!fputs
+    extern const uint32_t mem_00924FE4; // MSVCP80!std::string::ctor(const char*)
+
+    void ext_006A7270(void);
+    char* ext_0066A8B0(void* self, const char* fmt, ...);
+    void* ext_00403560(void* self, const void* src);
+    void ext_006A6DD2(void);
+
+void fn_00550FD0(void* self, FILE* in, FILE* out) {
+    ext_006A7270();
+    char line[0x800];
+    char cont[0x800];
+
+    using fgets_t = char* (*)(char*, int, FILE*);
+    using fputs_t = int (*)(const char*, FILE*);
+    auto p_fgets = reinterpret_cast<fgets_t>(static_cast<uintptr_t>(mem_009252C0));
+    auto p_fputs = reinterpret_cast<fputs_t>(static_cast<uintptr_t>(mem_009252C8));
+
+    if (!p_fgets(line, 0x800, in)) {
+        return;
+    }
+
+    do {
+        size_t len = std::strlen(line);
+        if (len >= 2 && line[len - 2] == '\\') {
+            while (true) {
+                if (!p_fgets(cont, 0x800, in)) {
+                    void* errBuf = static_cast<uint8_t*>(self) + 0x820;
+                    ext_0066A8B0(errBuf, reinterpret_cast<const char*>(0x00957140));
+                    uint8_t strObj[32];
+                    uint8_t excObj[64];
+                    using str_ctor_t = void* (*)(void*, const char*);
+                    auto p_str_ctor = reinterpret_cast<str_ctor_t>(static_cast<uintptr_t>(mem_00924FE4));
+                    void* s = p_str_ctor(strObj, *reinterpret_cast<const char**>(errBuf));
+                    ext_00403560(excObj, s);
+                    *reinterpret_cast<uint32_t*>(excObj) = 0x009570DC;
+                    ext_006A6DD2();
+                }
+
+                size_t contLen = std::strlen(cont);
+                if (len + contLen >= 0x800) {
+                    void* errBuf = static_cast<uint8_t*>(self) + 0x820;
+                    ext_0066A8B0(errBuf, reinterpret_cast<const char*>(0x009570E8), 0x800);
+                    uint8_t strObj[32];
+                    uint8_t excObj[64];
+                    using str_ctor_t = void* (*)(void*, const char*);
+                    auto p_str_ctor = reinterpret_cast<str_ctor_t>(static_cast<uintptr_t>(mem_00924FE4));
+                    void* s = p_str_ctor(strObj, *reinterpret_cast<const char**>(errBuf));
+                    ext_00403560(excObj, s);
+                    *reinterpret_cast<uint32_t*>(excObj) = 0x009570DC;
+                    ext_006A6DD2();
+                }
+
+                line[len - 2] = '\0';
+                std::strcat(line, cont);
+                if (line[len - 2] != '\\') {
+                    break;
+                }
+            }
+        }
+        p_fputs(line, out);
+    } while (p_fgets(line, 0x800, in) != nullptr);
+}
+} // namespace lift_00550FD0
