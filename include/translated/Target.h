@@ -21,5 +21,6 @@ struct Target_Fields {
     // +0x80  uint32_t                 field_0x80  (evidence: 0x007CDBC0)
     // +0x88  uint32_t*                field_0x88  (evidence: 0x007CDBC0)
     // +0x8C  uint32_t                 field_0x8C  (evidence: 0x007CDBC0)
+    // +0x3D0 uint32_t                 field_0x3d0  (evidence: 0x004FAB30)
 };
 } // namespace lifted_layout

@@ -2469,3 +2469,89 @@ void fn_004F0D90(void* self, uint32_t limit) {
     }
 }
 } // namespace lift_004F0D90
+
+// [0x004FAB30]
+namespace lift_004FAB30 {
+// @name sub_004FAB30
+// @summary Updates target object field_0x3d0 from renderer or fallback global list, invokes vfunc_30 on arg2, and calls vfunc_AC on self.
+// @field Self +0x08 void* field_0x08
+// @field Target +0x3d0 uint32_t field_0x3d0
+
+
+    int32_t __cdecl ext_00594000(void);
+    void* __thiscall ext_005B11F0(void* self);
+    extern uintptr_t mem_00925134;
+
+void __thiscall fn_004FAB30(void* self, void* arg1, void* arg2) {
+    uint8_t* ebx = reinterpret_cast<uint8_t*>(self);
+    uint8_t* obj8 = *reinterpret_cast<uint8_t**>(ebx + 0x8);
+    uint8_t* obj14 = *reinterpret_cast<uint8_t**>(obj8 + 0x14);
+    void* renderer = *reinterpret_cast<void**>(obj14 + 0x34);
+
+    uint8_t* esi = reinterpret_cast<uint8_t*>(ext_005B11F0(renderer));
+    uintptr_t* esi_vtbl = *reinterpret_cast<uintptr_t**>(esi);
+    using Vfunc0C = uint8_t* (__thiscall*)(void*);
+    uint8_t* edi = reinterpret_cast<Vfunc0C>(esi_vtbl[0x0c / 4])(esi);
+
+    using InvalidParamFn = void (__cdecl*)(void);
+    InvalidParamFn invalid_param = reinterpret_cast<InvalidParamFn>(mem_00925134);
+
+    uint32_t result_val = 0;
+    bool use_fallback = true;
+
+    uint32_t esi_begin = *reinterpret_cast<uint32_t*>(esi + 0x8);
+    if (esi_begin != 0) {
+        int32_t esi_end = *reinterpret_cast<int32_t*>(esi + 0xc);
+        if (((esi_end - static_cast<int32_t>(esi_begin)) >> 2) != 0 && *(esi + 0x20) == 0) {
+            uint32_t edi_begin = *reinterpret_cast<uint32_t*>(edi + 0x4);
+            if (edi_begin != 0) {
+                uint32_t edi_end = *reinterpret_cast<uint32_t*>(edi + 0x8);
+                if (((static_cast<int32_t>(edi_end) - static_cast<int32_t>(edi_begin)) >> 2) != 0) {
+                    if (edi_begin > edi_end) {
+                        invalid_param();
+                    }
+                    if (edi_begin >= *reinterpret_cast<uint32_t*>(edi + 0x8)) {
+                        invalid_param();
+                    }
+                    result_val = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(edi_begin));
+                    use_fallback = false;
+                }
+            }
+        }
+    }
+
+    if (use_fallback) {
+        uint8_t* global_obj = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_00594000()));
+        uint32_t vec_begin = *reinterpret_cast<uint32_t*>(global_obj + 0x23c);
+        uint8_t* vec = global_obj + 0x238;
+        if (vec_begin == 0 || ((*reinterpret_cast<int32_t*>(vec + 0x8) - static_cast<int32_t>(vec_begin)) >> 2) == 0) {
+            invalid_param();
+        }
+        uint32_t* ptr = *reinterpret_cast<uint32_t**>(vec + 0x4);
+        uint32_t val = *ptr;
+        result_val = (val != 0) ? (val + 4) : 0;
+    }
+
+    uint8_t* target = reinterpret_cast<uint8_t*>(arg2);
+    uint8_t* list_arg = reinterpret_cast<uint8_t*>(arg1);
+    *reinterpret_cast<uint32_t*>(target + 0x3d0) = result_val;
+
+    uint32_t list_begin = *reinterpret_cast<uint32_t*>(list_arg + 0x4);
+    if (list_begin == 0) {
+        invalid_param();
+    } else {
+        int32_t byte_diff = *reinterpret_cast<int32_t*>(list_arg + 0x8) - static_cast<int32_t>(list_begin);
+        if ((byte_diff / 28) == 0) {
+            invalid_param();
+        }
+    }
+
+    uintptr_t* target_vtbl = *reinterpret_cast<uintptr_t**>(target);
+    using Vfunc30 = void (__thiscall*)(void*, uint32_t);
+    reinterpret_cast<Vfunc30>(target_vtbl[0x30 / 4])(target, *reinterpret_cast<uint32_t*>(list_arg + 0x4));
+
+    uintptr_t* self_vtbl = *reinterpret_cast<uintptr_t**>(ebx);
+    using VfuncAC = void (__thiscall*)(void*);
+    reinterpret_cast<VfuncAC>(self_vtbl[0xac / 4])(ebx);
+}
+} // namespace lift_004FAB30
