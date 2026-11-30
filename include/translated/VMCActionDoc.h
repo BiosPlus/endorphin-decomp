@@ -10,7 +10,7 @@
 // Recovered field layout for VMCActionDoc:
 namespace lifted_layout {
 struct VMCActionDoc_Fields {
-    // +0x0   void**                   vtbl  (evidence: 0x004673A0)
+    // +0x0   void**                   vtbl  (evidence: 0x004666E0, 0x004673A0)
     // +0x60  int32_t                  field_0x60  (evidence: 0x004673A0)
 };
 } // namespace lifted_layout

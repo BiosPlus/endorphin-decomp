@@ -37,3 +37,55 @@ bool fn_004673A0(void* self) {
     return true;
 }
 } // namespace lift_004673A0
+
+// [0x004666E0] VMCActionDoc::vfunc_32 (177 bytes)
+namespace lift_004666E0 {
+// Known callee 0x004665D0: UnknownClass::initSaveProgressDialog (Resets the subobject at +0xD8, displays a temporary "Save Progress" dialog, registers its +0x74 subobject in the global context, and cleans up the local dialog.)
+extern void* __thiscall ext_004665D0(void* self);
+// Known callee 0x00465F70 (52B): sub_00465F70 (self, std::string* arg)
+extern void* __thiscall ext_00465F70(void* self, void* str);
+// Known callee 0x00466360: UnknownClass::ResetSubobjectAndRelease (Clears a counter in a sub-object reached via global context +0x26C, then invokes virtual slot 1 (deleting-style, arg 1) on the owned object at +0xD8 and nulls it.)
+extern void* __thiscall ext_00466360(void* self);
+// Known callee 0x00466050: fn_00466050 (sub_00466050) (Writes the std::string at +0x0C of the argument to std::cout followed by endl, then passes "<literal>" + that string's c_str() to thunk_MFC80_ord_1123 and destroys the temporary.)
+extern void* __thiscall ext_00466050(void* self, void* arg);
+
+// MSVCP80 imports (called through IAT slots)
+extern void* mem_00924FE4; // std::string::string(const char*)  (__thiscall)
+extern void* mem_00924FF4; // std::string::~string              (__thiscall)
+
+// @name VMCActionDoc::vfunc_32
+// @class VMCActionDoc
+// @summary Runs the save-progress sequence with a std::string built from the argument, then resets state and returns TRUE; on exception resets state, reports the argument and returns FALSE.
+// @field VMCActionDoc +0x00 void** vtbl
+BOOL __thiscall fn_004666E0(void* self, const char* name) {
+    using StrCtorFn = void(__thiscall*)(void*, const char*);
+    using StrDtorFn = void(__thiscall*)(void*);
+    using VirtualFn = void(__thiscall*)(void*, int32_t);
+
+    auto str_ctor = reinterpret_cast<StrCtorFn>(mem_00924FE4);
+    auto str_dtor = reinterpret_cast<StrDtorFn>(mem_00924FF4);
+
+    try {
+        ext_004665D0(self);
+
+        uint8_t str[0x1c];
+        str_ctor(str, name);
+        ext_00465F70(self, str);
+        str_dtor(str);
+
+        ext_00466360(self);
+
+        void** vtbl = lift_field<void**>(self, 0x00);
+        auto vfn = reinterpret_cast<VirtualFn>(lift_field<void*>(vtbl, 0x64));
+        vfn(self, 0);
+        return TRUE;
+    } catch (...) {
+        // The catch-path argument at [ebp-0x18] is written by the unwinder and
+        // is not recoverable from this function's disassembly; passed as null.
+        void* exc_arg = nullptr;
+        ext_00466360(self);
+        ext_00466050(self, exc_arg);
+        return FALSE;
+    }
+}
+} // namespace lift_004666E0
