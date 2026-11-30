@@ -4594,3 +4594,81 @@ void fn_00446360(void* self, void* obj, DWORD arg1) {
     }
 }
 } // namespace lift_00446360
+
+// [0x00443A10] sub_00443A10 (208 bytes)
+namespace lift_00443A10 {
+// Known callee 0x0043CDD0: pixelToTime (Converts a horizontal pixel coordinate in the client area to a non-negative time/value using the view's range and left margin)
+// thiscall: self in ecx, one int32 stack argument; returns double in st0.
+extern double ext_0043CDD0(void* self, int32_t x);
+// CRT import slot for _invalid_parameter_noinfo (MSVCR80), called through the IAT slot.
+extern void* mem_00925134;
+
+static inline void* addr_ptr(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+// CRT _invalid_parameter_noinfo (noreturn path in the original; fatal here).
+static inline void invalid_parameter_noinfo() {
+    (*reinterpret_cast<void (**)()>(&mem_00925134))();
+}
+
+// Reproduces the original 8-byte load at frame offset +4 from the accumulator local:
+// low dword = high dword of acc, high dword = low dword of d.
+static inline double torn_acc_d_read(double acc, double d) {
+    uint64_t accBits = std::bit_cast<uint64_t>(acc);
+    uint64_t dBits = std::bit_cast<uint64_t>(d);
+    uint64_t bits = (dBits << 32) | (accBits >> 32);
+    return std::bit_cast<double>(bits);
+}
+
+// @name MultiTrackView::MultiTrackViewStates::calcTimeSpanMinusMinOffset
+// @class MultiTrackView::MultiTrackViewStates
+// @summary Computes d = pixelToTime(view, x) - pixelToTime(view, *(self+0x04)->+0x0C), then returns d - min(0, min over vector at self+0x10..+0x14 of (elem->+0x50 + d)); returns a torn-read value when that minimum is not negative (or NaN), matching the original code.
+// @field MultiTrackView::MultiTrackViewStates +0x04 void* field_0x04
+// @field MultiTrackView::MultiTrackViewStates +0x08 void* field_0x08
+// @field MultiTrackView::MultiTrackViewStates +0x10 uint32_t field_0x10
+// @field MultiTrackView::MultiTrackViewStates +0x14 uint32_t field_0x14
+double fn_00443A10(void* self, int32_t x, int32_t /*stack arg 2: popped by ret 8, never read*/) {
+    // view = self->+0x08, passed as `this` to pixelToTime.
+    void* view = addr_ptr(lift_field<uint32_t>(self, 0x08));
+
+    // a = pixelToTime(view, x)
+    double a = ext_0043CDD0(view, x);
+
+    // b = pixelToTime(view, ref->+0x0C) where ref = self->+0x04.
+    void* ref = addr_ptr(lift_field<uint32_t>(self, 0x04));
+    int32_t refPixel = lift_field<int32_t>(ref, 0x0C);
+    double b = ext_0043CDD0(view, refPixel);
+
+    // d = a - b
+    double d = a - b;
+
+    // Vector range at self+0x10 (begin) .. self+0x14 (end).
+    uint32_t begin = lift_field<uint32_t>(self, 0x10);
+    uint32_t end = lift_field<uint32_t>(self, 0x14);
+    if (begin > end) {
+        invalid_parameter_noinfo();
+    }
+
+    // acc = min(0.0, min_i(elem_i->+0x50 + d)); the update rule is `if (!(tmp > acc)) acc = tmp;`
+    double acc = 0.0;
+    uint32_t p = begin;
+    while (p != end) {
+        if (!(p < end)) {
+            invalid_parameter_noinfo();
+        }
+        uint32_t elem = lift_field<uint32_t>(addr_ptr(p), 0);
+        double tmp = lift_field<double>(addr_ptr(elem), 0x50) + d;
+        if (!(tmp > acc)) {
+            acc = tmp;
+        }
+        p += 4;
+    }
+
+    // Final: if acc < 0 return d - acc; otherwise (acc == 0 or NaN) return the torn read.
+    if (acc < 0.0) {
+        return d - acc;
+    }
+    return torn_acc_d_read(acc, d);
+}
+} // namespace lift_00443A10
