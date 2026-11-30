@@ -1304,3 +1304,71 @@ void __thiscall fn_00742970(void* self, void* arg1) {
     }
 }
 } // namespace lift_00742970
+
+// [0x0074B230]
+namespace lift_0074B230 {
+// @name Unknown::initWithParams_0074B230
+// @class Unknown
+// @summary Initializes object via base initializer, sets parameter and zeroed fields, and initializes four sub-objects at +0x88, +0xA0, +0xB8, and +0xD0.
+// @field Unknown +0x4C int32_t field_0x4C
+// @field Unknown +0x50 int32_t field_0x50
+// @field Unknown +0x54 int32_t field_0x54
+// @field Unknown +0x58 uint8_t field_0x58
+// @field Unknown +0x5C int32_t field_0x5C
+// @field Unknown +0x60 int32_t field_0x60
+// @field Unknown +0x64 int32_t field_0x64
+// @field Unknown +0x68 int32_t field_0x68
+// @field Unknown +0x6C int32_t field_0x6C
+// @field Unknown +0x70 int32_t field_0x70
+// @field Unknown +0x74 int32_t field_0x74
+// @field Unknown +0x78 int32_t field_0x78
+// @field Unknown +0x7C int32_t field_0x7C
+// @field Unknown +0x80 int32_t field_0x80
+// @field Unknown +0x84 int32_t field_0x84
+// @field Unknown +0x88 void* field_0x88
+// @field Unknown +0x9C void* field_0x9C
+// @field Unknown +0xA0 void* field_0xA0
+// @field Unknown +0xB4 void* field_0xB4
+// @field Unknown +0xB8 void* field_0xB8
+// @field Unknown +0xCC void* field_0xCC
+// @field Unknown +0xD0 void* field_0xD0
+// @field Unknown +0xE4 void* field_0xE4
+
+
+void* ext_006B9D10(void* self);
+void ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+
+void* fn_0074B230(void* self, int32_t arg1, uint8_t arg2, int32_t arg3, int32_t arg4, int32_t arg5, int32_t arg6) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    ext_006B9D10(self);
+
+    *reinterpret_cast<int32_t*>(base + 0x4C) = arg1;
+    *reinterpret_cast<int32_t*>(base + 0x50) = arg5;
+    *reinterpret_cast<int32_t*>(base + 0x54) = arg6;
+    *reinterpret_cast<uint8_t*>(base + 0x58) = arg2;
+    *reinterpret_cast<int32_t*>(base + 0x5C) = arg3;
+    *reinterpret_cast<int32_t*>(base + 0x60) = arg4;
+
+    for (size_t off = 0x64; off <= 0x84; off += 4) {
+        *reinterpret_cast<int32_t*>(base + off) = 0;
+    }
+
+    struct SubInit {
+        size_t offset;
+        int32_t arg2;
+    };
+    const SubInit subs[] = {
+        {0x88, 4},
+        {0xA0, 8},
+        {0xB8, 8},
+        {0xD0, 4},
+    };
+    for (const auto& s : subs) {
+        uint8_t* sub = base + s.offset;
+        ext_006D2130(sub, 16, s.arg2);
+        *reinterpret_cast<void**>(sub + 0x14) = sub + 0x10;
+    }
+
+    return self;
+}
+} // namespace lift_0074B230
