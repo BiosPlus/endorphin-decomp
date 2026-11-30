@@ -6186,3 +6186,69 @@ void* fn_0070CBF0(void* self, uint32_t arg1) {
     return self;
 }
 } // namespace lift_0070CBF0
+
+// [0x00705830] sub_00705830 (302 bytes)
+namespace lift_00705830 {
+extern uint32_t mem_00AABD24; // global generation counter (u32, initial 1)
+extern uint32_t mem_00B5EB80; // tag address passed to virtual notifications
+
+// Virtual slot at vtable+0xA4: (this, code, tag, 0, -1)
+using NotifyFn = void(__thiscall*)(void* self, uint32_t code, uint32_t tag, uint32_t zero, int32_t minusOne);
+// Virtual slot at vtable+0x3C: (this, 0, code, this, 0, 0, 0)
+using CommitFn = void(__thiscall*)(void* self, uint32_t zero0, uint32_t code, void* self2,
+                                   uint32_t zero1, uint32_t zero2, uint32_t zero3);
+
+// Resolves a function pointer stored at byte offset `byteOffset` in the object's vtable.
+template <typename Fn>
+inline Fn lift_vslot(void* self, ptrdiff_t byteOffset) {
+    uint8_t* vtbl = lift_field<uint8_t*>(self, 0);
+    return reinterpret_cast<Fn>(lift_field<void*>(vtbl, byteOffset));
+}
+
+// @name Unknown::updateFlagBits_00705830
+// @class Unknown
+// @summary Stores a new flag word at +0x84; on bit0 or bit1 changes, notifies vtable slots (bit0 also bumps the global generation counter).
+// @field Unknown +0x00 void* vtablePtr
+// @field Unknown +0x84 uint32_t field_0x84
+// @field Unknown +0x88 uint32_t field_0x88
+bool __thiscall fn_00705830(void* self, uint32_t arg) {
+    uint32_t& flags = lift_field<uint32_t>(self, 0x84);
+    uint32_t& generation = lift_field<uint32_t>(self, 0x88);
+    const uint32_t tag = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00B5EB80));
+
+    const uint32_t oldFlags = flags;
+    if (oldFlags == arg) {
+        // Unchanged: only the bit0 path can still notify.
+        if (oldFlags & 1) {
+            lift_vslot<NotifyFn>(self, 0xA4)(self, 0x19, tag, 0, static_cast<int32_t>(-1));
+            lift_vslot<CommitFn>(self, 0x3C)(self, 0, 0x1A, self, 0, 0, 0);
+        }
+        return false;
+    }
+
+    const uint32_t diff = oldFlags ^ arg;
+    flags = arg;
+
+    if (diff & 1) {
+        if (arg & 1) {
+            generation = ++mem_00AABD24;
+            lift_vslot<NotifyFn>(self, 0xA4)(self, 6, tag, 0, static_cast<int32_t>(-1));
+            lift_vslot<CommitFn>(self, 0x3C)(self, 0, 0x18, self, 0, 0, 0);
+        } else {
+            lift_vslot<NotifyFn>(self, 0xA4)(self, 7, tag, 0, static_cast<int32_t>(-1));
+            lift_vslot<CommitFn>(self, 0x3C)(self, 0, 0x19, self, 0, 0, 0);
+        }
+    } else if (arg & 1) {
+        generation = ++mem_00AABD24;
+        lift_vslot<NotifyFn>(self, 0xA4)(self, 0x19, tag, 0, static_cast<int32_t>(-1));
+        lift_vslot<CommitFn>(self, 0x3C)(self, 0, 0x1A, self, 0, 0, 0);
+    }
+
+    if (diff & 2) {
+        // Bit1 changed: notify with 0x10 when newly set, 0x11 when cleared.
+        const uint32_t code = (arg & 2) ? 0x10u : 0x11u;
+        lift_vslot<NotifyFn>(self, 0xA4)(self, code, tag, 0, static_cast<int32_t>(-1));
+    }
+    return true;
+}
+} // namespace lift_00705830
