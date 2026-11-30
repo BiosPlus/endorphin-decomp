@@ -6663,3 +6663,63 @@ void __thiscall fn_004B67E0(void* self, void* /*iter_cont*/, uint32_t* where_ptr
     }
 }
 } // namespace lift_004B67E0
+
+// [0x004B69A0] sub_004B69A0 (183 bytes)
+namespace lift_004B69A0 {
+extern void ext_004B67E0(void* self, void* iter_cont, uint32_t* where_ptr, uint32_t count, const uint32_t* val_ptr);
+extern void ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+extern int mem_00925134;
+
+// @name VectorU32::resize
+// @class VectorU32
+// @summary Resizes a std::vector<uint32_t> (begin at +0x04, end at +0x08) to n elements: grows via ext_004B67E0, shrinks by erasing the tail via ext_00596660.
+// @field VectorU32 +0x04 uint32_t begin
+// @field VectorU32 +0x08 uint32_t end
+void fn_004B69A0(void* self, uint32_t n, uint32_t value) {
+    uint32_t begin = lift_field<uint32_t>(self, 0x04);
+    uint32_t end = lift_field<uint32_t>(self, 0x08);
+    uint32_t size = 0;
+    if (begin != 0) {
+        size = static_cast<uint32_t>(static_cast<int32_t>(end - begin) >> 2);
+    }
+
+    if (size < n) {
+        if (begin > end) {
+            (void)&mem_00925134; // _invalid_parameter_noinfo
+        }
+        ext_004B67E0(self,
+                     self,
+                     reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(end)),
+                     n - size,
+                     &value);
+        return;
+    }
+
+    if (begin == 0) {
+        return;
+    }
+    if (n >= size) {
+        return;
+    }
+
+    if (begin > end) {
+        (void)&mem_00925134; // _invalid_parameter_noinfo
+    }
+    begin = lift_field<uint32_t>(self, 0x04);
+    if (begin > lift_field<uint32_t>(self, 0x08)) {
+        (void)&mem_00925134; // _invalid_parameter_noinfo
+    }
+    uint32_t last = begin + n * 4u;
+    if (last > lift_field<uint32_t>(self, 0x08) || last < lift_field<uint32_t>(self, 0x04)) {
+        (void)&mem_00925134; // _invalid_parameter_noinfo
+    }
+
+    void* out[2] = {nullptr, nullptr};
+    ext_00596660(self,
+                 out,
+                 self,
+                 reinterpret_cast<int32_t*>(static_cast<uintptr_t>(last)),
+                 self,
+                 reinterpret_cast<int32_t*>(static_cast<uintptr_t>(end)));
+}
+} // namespace lift_004B69A0
