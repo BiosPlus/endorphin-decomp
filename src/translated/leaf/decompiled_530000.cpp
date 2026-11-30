@@ -3435,3 +3435,108 @@ void* __thiscall fn_005329A0(void* self, void* xmlNode) {
     return xmlNode;
 }
 } // namespace lift_005329A0
+
+// [0x0053F740] sub_0053F740 (340 bytes)
+namespace lift_0053F740 {
+// Known callee 0x0063E03C: thunk_GLU32_gluOrtho2D (IAT jump thunk forwarding to GLU32!gluOrtho2D.)
+extern void ext_0063E03C(double left, double right, double bottom, double top);
+extern int mem_00925424;
+extern int mem_00925438;
+extern int mem_00925494;
+extern int mem_00925418;
+extern int mem_009253D8;
+extern int mem_00925414;
+extern int mem_009253D4;
+extern int mem_0092551C;
+extern int mem_00AF140C;
+extern int mem_0092540C;
+extern int mem_00925490;
+extern int mem_009254E0;
+extern int mem_00925488;
+extern int mem_00925404;
+
+// @name Unknown::drawStippledQuadOrtho_0053F740
+// @class Unknown
+// @summary Saves lighting/line-stipple state, sets an ortho projection from a 4-int rect, draws a wireframe GL_QUADS rectangle from four self ints, and restores state.
+// @field Unknown +0xbc int32_t field_0xbc
+// @field Unknown +0xc0 int32_t field_0xc0
+// @field Unknown +0xc4 int32_t field_0xc4
+// @field Unknown +0xc8 int32_t field_0xc8
+// @field Unknown +0xcc int32_t field_0xcc
+void fn_0053F740(void* self, const void* rect) {
+    constexpr GLenum GL_LIGHTING = 0x0B50;
+    constexpr GLenum GL_LINE_STIPPLE = 0x0B24;
+    constexpr GLenum GL_PROJECTION = 0x1701;
+    constexpr GLenum GL_MODELVIEW = 0x1700;
+    constexpr GLenum GL_FRONT_AND_BACK = 0x0408;
+    constexpr GLenum GL_LINE = 0x1B01;
+    constexpr GLenum GL_QUADS = 0x0007;
+
+    int32_t& count = lift_field<int32_t>(self, 0xcc);
+    if (count <= 0) {
+        return;
+    }
+    count -= 1;
+
+    auto glIsEnabled_ = reinterpret_cast<GLboolean(__stdcall*)(GLenum)>(mem_00925424);
+    auto glDisable_ = reinterpret_cast<void(__stdcall*)(GLenum)>(mem_00925438);
+    auto glLineStipple_ = reinterpret_cast<void(__stdcall*)(GLint, GLushort)>(mem_00925494);
+    auto glEnable_ = reinterpret_cast<void(__stdcall*)(GLenum)>(mem_00925418);
+    auto glMatrixMode_ = reinterpret_cast<void(__stdcall*)(GLenum)>(mem_009253D8);
+    auto glPushMatrix_ = reinterpret_cast<void(__stdcall*)(void)>(mem_00925414);
+    auto glLoadIdentity_ = reinterpret_cast<void(__stdcall*)(void)>(mem_009253D4);
+    auto glPolygonMode_ = reinterpret_cast<void(__stdcall*)(GLenum, GLenum)>(mem_0092551C);
+    auto glColor3fv_ = reinterpret_cast<void(__stdcall*)(const GLfloat*)>(mem_0092540C);
+    auto glBegin_ = reinterpret_cast<void(__stdcall*)(GLenum)>(mem_00925490);
+    auto glVertex2i_ = reinterpret_cast<void(__stdcall*)(GLint, GLint)>(mem_009254E0);
+    auto glEnd_ = reinterpret_cast<void(__stdcall*)(void)>(mem_00925488);
+    auto glPopMatrix_ = reinterpret_cast<void(__stdcall*)(void)>(mem_00925404);
+
+    // Remember whether lighting was on; it is disabled for the overlay and restored at the end.
+    const GLboolean was_lighting = glIsEnabled_(GL_LIGHTING);
+    if (was_lighting) {
+        glDisable_(GL_LIGHTING);
+    }
+
+    glLineStipple_(2, 0xAAAA);
+    glEnable_(GL_LINE_STIPPLE);
+
+    glMatrixMode_(GL_PROJECTION);
+    glPushMatrix_();
+    glLoadIdentity_();
+    ext_0063E03C(static_cast<double>(lift_field<int32_t>(rect, 0x04)),
+                 static_cast<double>(lift_field<int32_t>(rect, 0x0c)),
+                 static_cast<double>(lift_field<int32_t>(rect, 0x08)),
+                 static_cast<double>(lift_field<int32_t>(rect, 0x10)));
+
+    glMatrixMode_(GL_MODELVIEW);
+    glPushMatrix_();
+    glLoadIdentity_();
+
+    glPolygonMode_(GL_FRONT_AND_BACK, GL_LINE);
+    glColor3fv_(reinterpret_cast<const GLfloat*>(&mem_00AF140C));
+
+    const GLint x0 = lift_field<int32_t>(self, 0xbc);
+    const GLint x1 = lift_field<int32_t>(self, 0xc4);
+    const GLint y0 = lift_field<int32_t>(self, 0xc0);
+    const GLint y1 = lift_field<int32_t>(self, 0xc8);
+
+    glBegin_(GL_QUADS);
+    glVertex2i_(x0, y0);
+    glVertex2i_(x1, y0);
+    glVertex2i_(x1, y1);
+    glVertex2i_(x0, y1);
+    glEnd_();
+
+    glMatrixMode_(GL_PROJECTION);
+    glPopMatrix_();
+    glMatrixMode_(GL_MODELVIEW);
+    glPopMatrix_();
+
+    glDisable_(GL_LINE_STIPPLE);
+
+    if (was_lighting) {
+        glEnable_(GL_LIGHTING);
+    }
+}
+} // namespace lift_0053F740
