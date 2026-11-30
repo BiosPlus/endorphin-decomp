@@ -6587,3 +6587,107 @@ void* fn_004114D0(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t
     return self;
 }
 } // namespace lift_004114D0
+
+// [0x00419CD0] sub_00419CD0 (279 bytes)
+namespace lift_00419CD0 {
+// Known callee 0x006A6304: thunk_MFC80_ord_1191 (IAT jump thunk forwarding to MFC80!ord_1191.)
+extern void ext_006A6304(uint32_t hr);
+// Known callee 0x00419A90: CWnd_DispatchOrThrow (BFFCALLBACK used as BROWSEINFO.lpfn)
+extern uint32_t __stdcall ext_00419A90(uint32_t arg1, uint32_t arg2, uint32_t arg3, void* obj);
+// Known callee 0x00419B90: CSomething::ReleaseBuffer (thiscall, pMalloc = nullptr means fetch SHGetMalloc)
+extern void ext_00419B90(void* self, void* pMalloc);
+
+// IAT slots (runtime addresses of imported functions)
+extern void* mem_00925540;  // SHELL32!SHGetMalloc
+extern void* mem_0092464C;  // MFC80!ord_2475  (CString::GetBuffer)
+extern void* mem_00924300;  // MFC80!ord_876   (CString::operator LPCTSTR)
+extern void* mem_00925544;  // SHELL32!SHBrowseForFolderA
+extern void* mem_00924554;  // MFC80!ord_5403  (CString::ReleaseBuffer)
+extern void* mem_00925548;  // SHELL32!SHGetPathFromIDListA
+
+namespace {
+
+// BROWSEINFOA, 32-bit layout (0x20 bytes).
+struct BrowseInfo {
+    void*       hwndOwner;
+    void*       pidlRoot;
+    char*       displayName;
+    const char* title;
+    uint32_t    flags;
+    void*       callback;
+    void*       lParam;
+    int32_t     image;
+};
+
+using CStringGetBuffer_t     = char* (__thiscall*)(void* self, int minLength);
+using CStringGetString_t     = const char* (__thiscall*)(void* self);
+using CStringReleaseBuffer_t = void (__thiscall*)(void* self, int newLength);
+using SHGetMalloc_t          = int32_t (__stdcall*)(void** ppMalloc);
+using SHBrowseForFolder_t    = void* (__stdcall*)(BrowseInfo* bi);
+using SHGetPathFromIDList_t  = int32_t (__stdcall*)(void* pidl, char* path);
+using MallocRelease_t        = uint32_t (__stdcall*)(void* self);
+
+constexpr int kMaxPath = 0x104;
+
+} // namespace
+
+// @name CSomething::BrowseForFolder
+// @class CSomething
+// @summary Shows the SHBrowseForFolder dialog owned by the CWnd at +0x64 and stores the chosen PIDL at +0x60 (returns 1 on success, 2 on cancel)
+// @field CSomething +0x54 CString displayName
+// @field CSomething +0x58 uint32_t browseFlags
+// @field CSomething +0x5c CString title
+// @field CSomething +0x60 void* pidlSelected
+// @field CSomething +0x64 void* pOwnerWnd
+// @field CSomething +0x68 CString pathBuffer
+// @field CSomething +0x6c void* pidlRoot
+uint32_t __thiscall fn_00419CD0(void* self) {
+    void* pMalloc = nullptr;
+    auto shGetMalloc = *reinterpret_cast<SHGetMalloc_t*>(&mem_00925540);
+    int32_t hr = shGetMalloc(&pMalloc);
+    if (hr < 0) {
+        ext_006A6304(static_cast<uint32_t>(hr));
+    }
+
+    auto cstrGetBuffer = *reinterpret_cast<CStringGetBuffer_t*>(&mem_0092464C);
+    auto cstrGetString = *reinterpret_cast<CStringGetString_t*>(&mem_00924300);
+    auto cstrRelease   = *reinterpret_cast<CStringReleaseBuffer_t*>(&mem_00924554);
+    auto shBrowse      = *reinterpret_cast<SHBrowseForFolder_t*>(&mem_00925544);
+    auto shGetPath     = *reinterpret_cast<SHGetPathFromIDList_t*>(&mem_00925548);
+
+    BrowseInfo bi{};
+
+    void* owner = lift_field<void*>(self, 0x64);
+    bi.hwndOwner   = owner ? lift_field<void*>(owner, 0x20) : nullptr;
+    bi.pidlRoot    = lift_field<void*>(self, 0x6c);
+    bi.displayName = cstrGetBuffer(&lift_field<uint8_t>(self, 0x54), kMaxPath);
+    bi.title       = cstrGetString(&lift_field<uint8_t>(self, 0x5c));
+    bi.flags       = lift_field<uint32_t>(self, 0x58);
+    bi.callback    = reinterpret_cast<void*>(&ext_00419A90);
+    bi.lParam      = self;
+
+    if (lift_field<void*>(self, 0x60) != nullptr) {
+        ext_00419B90(self, nullptr);
+    }
+
+    void* pidl = shBrowse(&bi);
+    lift_field<void*>(self, 0x60) = pidl;
+
+    if (pidl == nullptr) {
+        cstrRelease(&lift_field<uint8_t>(self, 0x54), -1);
+        void** vtbl = *reinterpret_cast<void***>(pMalloc);
+        auto release = reinterpret_cast<MallocRelease_t>(vtbl[2]);
+        release(pMalloc);
+        return 2;
+    }
+
+    char* path = cstrGetBuffer(&lift_field<uint8_t>(self, 0x68), kMaxPath);
+    shGetPath(lift_field<void*>(self, 0x60), path);
+    cstrRelease(&lift_field<uint8_t>(self, 0x68), -1);
+    cstrRelease(&lift_field<uint8_t>(self, 0x54), -1);
+    void** vtbl = *reinterpret_cast<void***>(pMalloc);
+    auto release = reinterpret_cast<MallocRelease_t>(vtbl[2]);
+    release(pMalloc);
+    return 1;
+}
+} // namespace lift_00419CD0

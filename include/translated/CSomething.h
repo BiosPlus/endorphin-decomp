@@ -10,11 +10,18 @@ namespace lifted_layout {
 struct CSomething_Fields {
     // +0x0   uint32_t                 vftable  (evidence: 0x00419E30) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    vtable  (evidence: 0x00461E20) // CONFLICT: multiple definitions at +0x0
-    // +0x54  void*                    field_0x54  (evidence: 0x00419E30)
-    // +0x5C  void*                    field_0x5c  (evidence: 0x00419E30)
-    // +0x60  void*                    field_0x60  (evidence: 0x00419B90)
-    // +0x68  void*                    field_0x68  (evidence: 0x00419E30)
-    // +0x6C  void*                    field_0x6c  (evidence: 0x00419E30)
+    // +0x54  CString                  displayName  (evidence: 0x00419CD0) // CONFLICT: multiple definitions at +0x54
+    // +0x54  void*                    field_0x54  (evidence: 0x00419E30) // CONFLICT: multiple definitions at +0x54
+    // +0x58  uint32_t                 browseFlags  (evidence: 0x00419CD0)
+    // +0x5C  void*                    field_0x5c  (evidence: 0x00419E30) // CONFLICT: multiple definitions at +0x5C
+    // +0x5C  CString                  title  (evidence: 0x00419CD0) // CONFLICT: multiple definitions at +0x5C
+    // +0x60  void*                    field_0x60  (evidence: 0x00419B90) // CONFLICT: multiple definitions at +0x60
+    // +0x60  void*                    pidlSelected  (evidence: 0x00419CD0) // CONFLICT: multiple definitions at +0x60
+    // +0x64  void*                    pOwnerWnd  (evidence: 0x00419CD0)
+    // +0x68  void*                    field_0x68  (evidence: 0x00419E30) // CONFLICT: multiple definitions at +0x68
+    // +0x68  CString                  pathBuffer  (evidence: 0x00419CD0) // CONFLICT: multiple definitions at +0x68
+    // +0x6C  void*                    field_0x6c  (evidence: 0x00419E30) // CONFLICT: multiple definitions at +0x6C
+    // +0x6C  void*                    pidlRoot  (evidence: 0x00419CD0) // CONFLICT: multiple definitions at +0x6C
     // +0x74  void*                    field_0x74  (evidence: 0x00461E20)
     // +0x78  void*                    field_0x78  (evidence: 0x00461E20)
     // +0x7C  void*                    field_0x7c  (evidence: 0x00461E20)
