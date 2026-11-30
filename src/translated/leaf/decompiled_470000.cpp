@@ -7286,3 +7286,88 @@ void __thiscall fn_00472910(void* self) {
     mem_00AD89B8 = 0;
 }
 } // namespace lift_00472910
+
+// [0x00478760]
+namespace lift_00478760 {
+// Callee 0x00477C60: std_sort_median_of_nine_pivot(first, mid, last), leaves pivot in *mid.
+extern void ext_00477C60(int32_t* first, int32_t* mid, int32_t* last);
+
+// @name threeWayPartitionMedianOfNine_00478760
+// @summary Three-way (signed int32) partition of [first,last) around a median-of-nine pivot; writes the equal-to-pivot range [begin,end) to out[0], out[1].
+void fn_00478760(int32_t** out, int32_t* first, int32_t* last) {
+    auto swap32 = [](int32_t& a, int32_t& b) {
+        int32_t t = a;
+        a = b;
+        b = t;
+    };
+
+    // P: pivot position (mid), Q: end of equal run, I: scan pointer, J: right-side scan pointer.
+    int32_t* P = first + (last - first) / 2;
+    ext_00477C60(first, P, last - 1);
+    int32_t* Q = P + 1;
+
+    // Extend equal run [P, Q) leftward while elements compare equal to *P.
+    if (first < P) {
+        do {
+            if (*P > P[-1]) break;
+            if (*P < P[-1]) break;
+            --P;
+        } while (first < P);
+    }
+
+    // Extend equal run rightward while elements compare equal to *P.
+    if (Q < last) {
+        do {
+            if (*P > *Q) break;
+            if (*P < *Q) break;
+            ++Q;
+        } while (Q < last);
+    }
+
+    int32_t* I = Q;
+    int32_t* J = P;
+
+    for (;;) {
+        // Scan I upward: skip greater, stop on less, swap equal into the run.
+        while (I < last) {
+            if (*I > *P) { ++I; continue; }
+            if (*I < *P) break;
+            swap32(*Q, *I);
+            ++Q;
+            ++I;
+        }
+
+        // Scan J downward: skip less, stop on greater, swap equal into the run.
+        while (first < J) {
+            if (*P > J[-1]) { --J; continue; }
+            if (*P < J[-1]) break;
+            swap32(P[-1], J[-1]);
+            --P;
+            --J;
+        }
+
+        if (J == first) {
+            if (I == last) break;
+            if (Q != I) swap32(*Q, *P);
+            swap32(*P, *I);
+            ++Q;
+            ++P;
+            ++I;
+        } else {
+            --J;
+            if (I == last) {
+                --P;
+                if (J != P) swap32(*P, *J);
+                --Q;
+                swap32(*P, *Q);
+            } else {
+                swap32(*I, *J);
+                ++I;
+            }
+        }
+    }
+
+    out[0] = P;
+    out[1] = Q;
+}
+} // namespace lift_00478760
