@@ -3585,3 +3585,23 @@ void* fn_007C6DE0(void* self, void* data) {
     return self;
 }
 } // namespace lift_007C6DE0
+
+// [0x007C7100]
+namespace lift_007C7100 {
+// @name allocateAndInitListNode
+// @summary Allocates a list node with extra payload size from ext_007CC9F0 and initializes it via ext_007C6DE0.
+
+
+extern uint32_t ext_007CC9F0(void* self);
+extern void* ext_007C6DE0(void* self, void* data);
+extern void* (*mem_00AB28C4)(uint32_t size);
+
+void* fn_007C7100(void* data) {
+    uint32_t extra_size = ext_007CC9F0(data);
+    void* node = mem_00AB28C4(extra_size + 0x4c);
+    if (!node) {
+        return nullptr;
+    }
+    return ext_007C6DE0(node, data);
+}
+} // namespace lift_007C7100
