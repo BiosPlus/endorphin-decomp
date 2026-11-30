@@ -6151,3 +6151,77 @@ void fn_0044FB70(void* self) {
     ext_006A5F6E(self);
 }
 } // namespace lift_0044FB70
+
+// [0x00448DD0] sub_00448DD0 (294 bytes)
+namespace lift_00448DD0 {
+// @name Unknown::formatAngleValue_00448DD0
+// @class Unknown
+// @summary Reads a numeric string from the object at +0xC8, converts it via ApplyAngleUnitMode, optionally negates it, formats the result and forwards the text to the MFC control at +0x5C.
+// @field Unknown +0x5C <object> field_0x5C
+// @field Unknown +0xC8 void* field_0xC8
+
+
+extern void* ext_006B4440(void* self);
+extern double ext_00448BF0(void* self, double value);
+extern void* ext_006647A0(void* out, double value);
+extern void ext_006A5F50(void* self, const char* text);
+
+extern void* mem_00924300;
+extern void* mem_00925224;
+extern void* mem_00924FF0;
+extern void* mem_009242F8;
+extern void* mem_00924FF4;
+extern void* mem_00924494;
+extern void* mem_009242F4;
+
+void fn_00448DD0(void* self, uint32_t negate) {
+    using StrGetFn = void (*)(void* self, void* out);
+    using CStrFn = const char* (*)(void* self, void* arg);
+    using CStrFromFn = const char* (*)(void* self);
+    using StrSetFn = void (*)(void* self, const char* text);
+    using StrAssignFn = void (*)(void* self, void* a, void* b);
+    using StrDtorFn = void (*)(void* self);
+    using StrtodFn = double (*)(const char* text, char** end);
+
+    auto str_get = [](void* obj, void* out) {
+        auto slot = (*reinterpret_cast<void***>(obj))[2];
+        reinterpret_cast<StrGetFn>(slot)(obj, out);
+    };
+    auto cstr_ord876 = reinterpret_cast<CStrFn>(mem_00924300);
+    auto strtod_fn = reinterpret_cast<StrtodFn>(mem_00925224);
+    auto cstr_fn = reinterpret_cast<CStrFromFn>(mem_00924FF0);
+    auto ord784 = reinterpret_cast<StrSetFn>(mem_009242F8);
+    auto dtor = reinterpret_cast<StrDtorFn>(mem_00924FF4);
+    auto ord297 = reinterpret_cast<StrAssignFn>(mem_00924494);
+    auto ord578 = reinterpret_cast<StrDtorFn>(mem_009242F4);
+
+    // First parse: string from the +0xC8 object -> double.
+    void* obj = ext_006B4440(lift_field<void*>(self, 0xC8));
+    uint8_t text_a[0x1C]{};
+    str_get(obj, text_a);
+    double v = strtod_fn(cstr_ord876(text_a, text_a), nullptr);
+
+    // Scale by angle-unit mode, apply sign flag, then add the parsed value back.
+    double d = ext_00448BF0(self, v);
+    if ((negate & 0xFFu) != 0) {
+        d = -d;
+    }
+    d += v;
+
+    // Format the result into a std::string and hand its C string to the control.
+    uint8_t formatted[0x1C]{};
+    ext_006647A0(formatted, d);
+    ord784(formatted, cstr_fn(formatted));
+    dtor(formatted);
+
+    // Second pass: fetch the string again and push it into the control at +0x5C.
+    void* obj2 = ext_006B4440(lift_field<void*>(self, 0xC8));
+    uint8_t text_b[0x1C]{};
+    str_get(obj2, text_b);
+    ord297(text_b, lift_field<void*>(self, 0xC8), text_b);
+    ext_006A5F50(static_cast<uint8_t*>(self) + 0x5C, cstr_ord876(text_b, text_b));
+
+    ord578(text_b);
+    ord578(text_a);
+}
+} // namespace lift_00448DD0
