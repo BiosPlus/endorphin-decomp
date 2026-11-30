@@ -144,3 +144,84 @@ int32_t __thiscall fn_00558080(void* self, int32_t count, void* out_vector) {
     return -1;
 }
 } // namespace lift_00558080
+
+// [0x0065CB50]
+namespace lift_0065CB50 {
+// @name AVIIO::vfunc_4
+// @class AVIIO
+// @summary Reads a key string via vtable slot 6, builds an Unknown child from it, dispatches slot 3 with the pair object (or a sentinel), optionally registers the child name, then serializes the child's XML declaration through a 18-byte record.
+// @field AVIIO +0x00 void* vtable
+
+extern void* ext_006405C0(void* self, const char* arg0);                    // Unknown ctor (thiscall)
+extern void* ext_00640110(void* self, uint32_t name);                       // findOrCreateChild (thiscall)
+extern void  ext_00640AA0(void* a, uint32_t b);                             // ResetChildFromFormattedId (cdecl)
+extern void  ext_00427550(void* self, const char* name);                    // ResetChildAndAssignName (thiscall)
+extern void  ext_006408C0(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2); // initRecord (thiscall, callee-cleans)
+extern void  ext_006410D0(void* self, void* ctx);                           // Document::vfunc_5 (thiscall)
+extern void  ext_0063F750(void* self);                                      // destroyStringsThenBase (thiscall)
+
+extern int         mem_00924FF0;   // IAT slot: std::string c_str (replaced by std::string)
+extern int         mem_00924FF4;   // IAT slot: std::string dtor (replaced by std::string)
+extern char        mem_00B53B30;   // sentinel receiver object
+extern uint32_t    mem_00A9F8E8;   // .data name id (value 0x00985164)
+extern uint32_t    mem_00A9F524;   // .data name id (value 0x00985D20)
+extern uint32_t    mem_00B58E14;   // global flag, nonzero enables the name-assign path
+extern std::string mem_00B58E00;   // global string object used as the name source
+extern char        mem_00928B5D;   // .rdata constant address (chosen when slot 5 returns true)
+extern char        mem_0092F67C;   // .rdata constant address (u32 9, default when slot 5 returns false)
+
+// Virtual dispatch through the object's vtable at byte offset Off.
+template <std::size_t Off, typename R, typename... A>
+inline R vcall(void* obj, A... args) {
+    void** vt = *reinterpret_cast<void***>(obj);
+    using Fn = R (*)(void*, A...);
+    return reinterpret_cast<Fn>(vt[Off / sizeof(void*)])(obj, args...);
+}
+
+void fn_0065CB50(void* self, uint32_t arg0, uint32_t arg1) {
+    // Stack frame: key string (0x1C bytes), child object (0x7C bytes), record (0x12 bytes).
+    // The SEH frame of the original is not reproduced; cleanup below is explicit.
+    // Address-only references to the CRT string import slots; std::string below replaces them.
+    (void)&mem_00924FF0;
+    (void)&mem_00924FF4;
+    alignas(8) uint8_t child[0x7C];
+
+    {
+        // Slot 6 (+0x18) writes a std::string through its out-pointer and returns that pointer.
+        std::string key;
+        void* keyRet = vcall<0x18, void*>(self, &key);
+        const char* cstr = reinterpret_cast<std::string*>(keyRet)->c_str();
+        ext_006405C0(child, cstr);
+    }
+
+    // The original reads a pair-object local here that nothing in this function writes.
+    // Modeled as null, so the sentinel receiver is always used.
+    void* obj = nullptr;
+    void* recv = (obj != nullptr) ? obj : static_cast<void*>(&mem_00B53B30);
+    vcall<0x0C, void>(self, recv);
+
+    if (static_cast<uint8_t>(arg1) != 0) {
+        uint32_t id1 = mem_00A9F8E8;
+        void* r1 = ext_00640110(recv, id1);
+        ext_00640AA0(r1, 0x12);
+
+        if (mem_00B58E14 != 0) {
+            uint32_t id2 = mem_00A9F524;
+            void* holder = ext_00640110(recv, id2);
+            ext_00427550(&holder, mem_00B58E00.c_str());
+        }
+    }
+
+    // Slot 5 (+0x14) returns a bool choosing the record's default name pointer.
+    bool ok = vcall<0x14, uint8_t>(self) != 0;
+    uint32_t dflt = ok ? static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00928B5D))
+                       : static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_0092F67C));
+
+    uint8_t record[0x12];
+    ext_006408C0(record, arg0, dflt, 2);
+
+    // Child serializes the XML declaration header into the record, then is destroyed.
+    ext_006410D0(child, record);
+    ext_0063F750(child);
+}
+} // namespace lift_0065CB50
