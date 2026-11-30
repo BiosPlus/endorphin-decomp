@@ -8,6 +8,7 @@
 // Recovered field layout for StdString:
 namespace lifted_layout {
 struct StdString_Fields {
-    // +0x14  uint32_t                 field_0x14  (evidence: 0x00664E40)
+    // +0x14  uint32_t                 capacity  (evidence: 0x00664F50) // CONFLICT: multiple definitions at +0x14
+    // +0x14  uint32_t                 field_0x14  (evidence: 0x00664E40) // CONFLICT: multiple definitions at +0x14
 };
 } // namespace lifted_layout

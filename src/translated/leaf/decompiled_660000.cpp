@@ -7503,3 +7503,87 @@ void* fn_006664B0(void* self, void* out) {
     return out;
 }
 } // namespace lift_006664B0
+
+// [0x00664F50] sub_00664F50 (188 bytes)
+namespace lift_00664F50 {
+// Known callee 0x00664CD0: upperCopyRangeToPair (Builds a TextRange from (a3,a4) and the span length, stores it to out, then uppercase-copies [first,last) into dest; returns out.)
+extern void* ext_00664CD0(void* out, const char* first, const char* last, uint32_t a3, uint32_t a4);
+extern int mem_009250D0;
+extern int mem_0092511C;
+extern int mem_00925134;
+extern int mem_00924E44;
+
+// @name StringUpperFirstCharRange
+// @class StdString
+// @summary Takes begin()/end() of the string, advances a second begin iterator by one char when non-empty (with MSVC debug iterator checks), then passes the range to upperCopyRangeToPair; returns self.
+// @field StdString +0x14 uint32_t capacity
+
+namespace {
+
+// MSVC 2005 _String_iterator layout as used here: {container pointer, char pointer}.
+struct StrIter {
+    uint32_t cont; // +0x00
+    uint32_t ptr;  // +0x04
+};
+
+constexpr uint32_t kInvalidCont = 0xFFFFFFFEu;
+
+using BeginEndFn = void* (__thiscall*)(void* self, StrIter* ret);
+using MyPtrFn    = char* (__thiscall*)(void* self);
+using InvalidFn  = void (__cdecl*)();
+
+// Reads an IAT slot (the slot holds the imported function pointer).
+template <typename FP>
+inline FP slot_fn(const int& slot) {
+    return reinterpret_cast<FP>(*reinterpret_cast<void* const*>(&slot));
+}
+
+} // namespace
+
+void* fn_00664F50(void* self) {
+    StrIter a{};
+    StrIter b{};
+    StrIter c{};
+
+    const auto begin_fn = slot_fn<BeginEndFn>(mem_009250D0);
+    const auto end_fn   = slot_fn<BeginEndFn>(mem_0092511C);
+    const auto myptr_fn = slot_fn<MyPtrFn>(mem_00924E44);
+    const auto invalid  = slot_fn<InvalidFn>(mem_00925134);
+
+    begin_fn(self, &a);
+    begin_fn(self, &b);
+    end_fn(self, &c);
+
+    // Container identity check on b against end iterator c.
+    if (b.cont != kInvalidCont) {
+        if (b.cont == 0 || b.cont != c.cont) {
+            invalid();
+        }
+    }
+
+    // If begin != end, validate and step the second iterator forward by one char.
+    if (b.ptr != c.ptr) {
+        if (b.cont != kInvalidCont) {
+            if (b.cont == 0) {
+                invalid();
+            }
+            char* data = myptr_fn(reinterpret_cast<void*>(static_cast<uintptr_t>(b.cont)));
+            const uintptr_t capacity =
+                *reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(b.cont) + 0x14);
+            const uint32_t limit = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(data) + capacity);
+            if (!(b.ptr < limit)) {
+                invalid();
+            }
+        }
+        b.ptr += 1;
+    }
+
+    ext_00664CD0(&c,
+                 reinterpret_cast<const char*>(static_cast<uintptr_t>(a.ptr)),
+                 reinterpret_cast<const char*>(static_cast<uintptr_t>(b.ptr)),
+                 a.cont,
+                 a.ptr);
+
+    return self;
+}
+} // namespace lift_00664F50
