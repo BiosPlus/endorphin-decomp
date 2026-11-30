@@ -4177,3 +4177,45 @@ void fn_005DCBC0(void* self, uint8_t flag) {
     ext_0065C650(lock);
 }
 } // namespace lift_005DCBC0
+
+// [0x005DD090]
+namespace lift_005DD090 {
+extern void ext_005DD020(void* self, void* key);
+extern void* ext_006A5C62(uint32_t size);
+extern void* ext_00552720(void* self, uint32_t arg1, uint32_t arg2);
+extern void* ext_00552020(void* self, uint32_t arg1, uint32_t arg2);
+extern void ext_00548190(void* self, void* arg);
+extern void ext_00531B70(void* self, void* arg);
+extern void ext_005DCBC0(void* self, uint8_t flag);
+
+// @name Unknown::initCamera_005DD090
+// @class Unknown
+// @summary Stores arg1 at +0x158; if +0x154 is null, makes key at +0x14 unique, allocates and constructs either Camera (0x100B) or NMCamera::Orthogonal (0x118B) based on +0x260, registers it, and calls SetEnabledWithLock with +0x1f0.
+// @field Unknown +0x14 uint8_t field_0x14
+// @field Unknown +0x154 void* field_0x154
+// @field Unknown +0x158 void* field_0x158
+// @field Unknown +0x1f0 uint8_t field_0x1f0
+// @field Unknown +0x260 uint32_t field_0x260
+void fn_005DD090(void* self, void* arg1) {
+    lift_field<void*>(self, 0x158) = arg1;
+    if (lift_field<void*>(self, 0x154) != nullptr) {
+        return;
+    }
+
+    ext_005DD020(self, reinterpret_cast<uint8_t*>(self) + 0x14);
+
+    void* obj = nullptr;
+    if (lift_field<uint32_t>(self, 0x260) == 0) {
+        void* mem = ext_006A5C62(0x100);
+        obj = (mem != nullptr) ? ext_00552720(mem, 0x00A8CAEC, 0x00B45258) : nullptr;
+    } else {
+        void* mem = ext_006A5C62(0x118);
+        obj = (mem != nullptr) ? ext_00552020(mem, 0x00A8CAEC, 0x00B45258) : nullptr;
+    }
+
+    ext_00548190(obj, self);
+    lift_field<void*>(self, 0x154) = obj;
+    ext_00531B70(lift_field<void*>(self, 0x158), obj);
+    ext_005DCBC0(self, lift_field<uint8_t>(self, 0x1F0));
+}
+} // namespace lift_005DD090
