@@ -3187,3 +3187,71 @@ extern void __thiscall fn_006ADD30(void* self, const char* arg1, uint32_t arg2) 
     ext_006A6796(self_bytes + 0x18, idx, item);
 }
 } // namespace lift_006ADD30
+
+// [0x006A0360]
+namespace lift_006A0360 {
+// @name sub_006A0360
+// @class Unknown
+// @summary Initializes object via ext_006657F0, sets vtable 0x0098FCB4, populates fields from four by-value handle/value pairs, and cleans up temporary handles.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0c uint32_t field_0x0c
+// @field Unknown +0x10 void* field_0x10
+// @field Unknown +0x14 void* field_0x14
+// @field Unknown +0x18 uint8_t[8] field_0x18
+// @field Unknown +0x20 uint8_t[8] field_0x20
+
+extern void* __thiscall ext_006657F0(void* self, uint32_t arg);
+extern void* __thiscall ext_004ECB40(const void* self, void* out);
+
+void* __thiscall fn_006A0360(
+    void* self,
+    void* arg0, void* arg1,
+    uint32_t arg2, uint32_t arg3,
+    void* arg4, void* arg5,
+    void* arg6, void* arg7) {
+
+    ext_006657F0(self, 0);
+    *reinterpret_cast<uint32_t*>(self) = 0x0098FCB4;
+
+    void* local_tmp = nullptr;
+    void** tmp_ptr = &local_tmp;
+    if (arg1 != nullptr) {
+        auto** vtable = *reinterpret_cast<void***>(arg1);
+        auto fn_70 = reinterpret_cast<void**(__thiscall*)(void*, void**, void**)>(vtable[0x70 / 4]);
+        tmp_ptr = fn_70(arg1, &local_tmp, &arg0);
+    }
+
+    lift_field<void*>(self, 0x10) = *tmp_ptr;
+    lift_field<void*>(self, 0x14) = arg1;
+
+    void* pair3[2] = { arg4, arg5 };
+    ext_004ECB40(pair3, static_cast<uint8_t*>(self) + 0x18);
+
+    void* pair4[2] = { arg6, arg7 };
+    ext_004ECB40(pair4, static_cast<uint8_t*>(self) + 0x20);
+
+    lift_field<uint32_t>(self, 0x08) = arg2;
+    lift_field<uint32_t>(self, 0x0c) = arg3;
+
+    if (arg1 != nullptr) {
+        auto** vtable = *reinterpret_cast<void***>(arg1);
+        auto fn_78 = reinterpret_cast<void(__thiscall*)(void*, void**)>(vtable[0x78 / 4]);
+        fn_78(arg1, &arg0);
+    }
+
+    if (pair3[1] != nullptr) {
+        auto** vtable = *reinterpret_cast<void***>(pair3[1]);
+        auto fn_78 = reinterpret_cast<void(__thiscall*)(void*, void**)>(vtable[0x78 / 4]);
+        fn_78(pair3[1], &pair3[0]);
+    }
+
+    if (pair4[1] != nullptr) {
+        auto** vtable = *reinterpret_cast<void***>(pair4[1]);
+        auto fn_78 = reinterpret_cast<void(__thiscall*)(void*, void**)>(vtable[0x78 / 4]);
+        fn_78(pair4[1], &pair4[0]);
+    }
+
+    return self;
+}
+} // namespace lift_006A0360
