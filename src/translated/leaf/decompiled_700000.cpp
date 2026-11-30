@@ -4968,3 +4968,25 @@ void* fn_0070DAA0(void* self, int32_t n) {
     return self;
 }
 } // namespace lift_0070DAA0
+
+// [0x0070B040] sub_0070B040 (119 bytes)
+namespace lift_0070B040 {
+extern void __fastcall ext_006DC2C0(void* self);
+extern void __fastcall ext_007641C0(void* self);
+extern void __fastcall ext_006B9D70(void* self);
+
+// @name Unknown::destructor_0070B040
+// @class Unknown
+// @summary Destructor: sets vtable, calls virtual slot 1 on member +0xF0 with 0, destroys sub-objects at +0x140 and +0xF4, then base teardown.
+// @field Unknown +0xF0 void* field_0xF0
+void fn_0070B040(void* self) {
+    char* p = static_cast<char*>(self);
+    *reinterpret_cast<unsigned*>(p) = 0x995B04;
+    void* obj = *reinterpret_cast<void**>(p + 0xF0);
+    void** vt = *reinterpret_cast<void***>(obj);
+    reinterpret_cast<void(__thiscall*)(void*, int)>(vt[1])(obj, 0);
+    ext_007641C0(p + 0x140);
+    ext_006B9D70(p + 0xF4);
+    ext_006DC2C0(self);
+}
+} // namespace lift_0070B040
