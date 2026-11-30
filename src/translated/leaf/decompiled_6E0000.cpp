@@ -4087,3 +4087,23 @@ void __thiscall fn_006E84E0(void* self) {
     ext_006E8900(self);
 }
 } // namespace lift_006E84E0
+
+// [0x006E8580]
+namespace lift_006E8580 {
+extern void* __thiscall ext_0077FD70(void* self, const double* src);
+extern void __cdecl ext_006D80A0(void);
+
+// @name sub_006E8580
+// @summary Forwards dereferenced pointer at +0x00 and stack Color4d argument block to Color4d::copyAndClamp.
+// @field Unknown +0x00 void* field_0x00
+extern void __thiscall fn_006E8580(
+    void* this_ptr,
+    uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3,
+    uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7)
+{
+    uint32_t args[8] = { a0, a1, a2, a3, a4, a5, a6, a7 };
+    void* target = *reinterpret_cast<void**>(this_ptr);
+    ext_0077FD70(target, reinterpret_cast<const double*>(args));
+    ext_006D80A0();
+}
+} // namespace lift_006E8580
