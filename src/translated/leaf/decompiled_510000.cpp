@@ -4604,3 +4604,58 @@ void __thiscall sub_00511870(void* self, uint32_t idx, double stddev) {
     lift_field<double*>(self, 0x8)[idx] = val;
 }
 } // namespace lift_00511870
+
+// [0x00514D30]
+namespace lift_00514D30 {
+// @name Unknown::generateGaussianSamples
+// @class Unknown
+// @summary Resizes the internal double vector to field_0x38 elements and fills it with clamped Gaussian random samples.
+// @field Unknown +0x04 void* vec_data
+// @field Unknown +0x08 uint32_t vec_begin
+// @field Unknown +0x0C uint32_t vec_end
+// @field Unknown +0x38 uint32_t sampleCount
+// @field Unknown +0x40 float stdDev
+// @field Unknown +0x5C float minVal
+// @field Unknown +0x60 float maxVal
+
+
+extern void ext_00514A70(void* self, uint32_t n, uint32_t value_lo, uint32_t value_hi);
+extern double ext_00695460(void* self);
+
+extern void* mem_00AEBE94;
+extern double mem_00993828;
+extern void (*mem_00925134)();
+
+void fn_00514D30(void* self) {
+    uint32_t count = lift_field<uint32_t>(self, 0x38);
+    void* vec = static_cast<char*>(self) + 0x4;
+    ext_00514A70(vec, count, 0, 0);
+
+    float minVal = lift_field<float>(self, 0x5C);
+    float maxVal = lift_field<float>(self, 0x60);
+    double mean = (static_cast<double>(minVal) + static_cast<double>(maxVal)) * mem_00993828;
+
+    void* rng = mem_00AEBE94;
+    for (uint32_t i = 0; i < count; ++i) {
+        float stdDev = lift_field<float>(self, 0x40);
+        double val = ext_00695460(rng) * static_cast<double>(stdDev) + mean;
+
+        double dMin = static_cast<double>(lift_field<float>(self, 0x5C));
+        double dMax = static_cast<double>(lift_field<float>(self, 0x60));
+        if (val < dMin) {
+            val = dMin;
+        } else if (val > dMax) {
+            val = dMax;
+        }
+
+        uint32_t begin = lift_field<uint32_t>(vec, 0x4);
+        uint32_t end = lift_field<uint32_t>(vec, 0x8);
+        if (begin == 0 || i >= static_cast<uint32_t>(static_cast<int32_t>(end - begin) >> 3)) {
+            mem_00925134();
+        }
+
+        double* arr = reinterpret_cast<double*>(static_cast<uintptr_t>(lift_field<uint32_t>(vec, 0x4)));
+        arr[i] = val;
+    }
+}
+} // namespace lift_00514D30
