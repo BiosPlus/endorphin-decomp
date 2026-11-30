@@ -5793,3 +5793,24 @@ void __thiscall fn_00424320(void* self) {
     }
 }
 } // namespace lift_00424320
+
+// [0x0042FF70] sub_0042FF70 (97 bytes)
+namespace lift_0042FF70 {
+// Known callee 0x00463970: Unknown::ctor_00463970 (thiscall: self in ecx, one stack arg)
+extern void* ext_00463970(void* self, uint32_t arg);
+// Known callee 0x006A5FA4: thunk_MFC80_ord_2020 (IAT thunk; asm passes self in ecx)
+extern void ext_006A5FA4(void* self);
+// Known callee 0x00463B70: Unknown::~Unknown (thiscall: self in ecx)
+extern void ext_00463B70(void* self);
+
+// @name scopedDialogInitAndDestroy
+// @summary Builds a stack-local MFC dialog/window object, runs MFC80 ord_2020 on it, then destroys it.
+void fn_0042FF70(void) {
+    alignas(16) unsigned char obj[0x61c];
+    void* self = obj;
+
+    ext_00463970(self, 0);
+    ext_006A5FA4(self);
+    ext_00463B70(self);
+}
+} // namespace lift_0042FF70
