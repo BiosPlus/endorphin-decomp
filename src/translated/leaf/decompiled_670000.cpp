@@ -9005,3 +9005,118 @@ void* __thiscall sub_0067F6C0(void* self, void* out_str) {
     return out_str;
 }
 } // namespace lift_0067F6C0
+
+// [0x006764D0]
+namespace lift_006764D0 {
+// @name sub_006764D0
+// @summary Resolves or looks up an object by type/id string, falling back to RTTI name and logging if missing.
+// @field Unknown +0x08 void* field_0x08
+// @field Target +0x10 uint8_t[28] field_0x10
+// @field Target +0x4c uint32_t field_0x4c
+// @field Target +0xb4 uint8_t field_0xb4
+
+struct SmartPtr_006764D0 {
+    uint32_t a;
+    uint32_t b;
+};
+
+extern void __thiscall ext_00493D90(void* self);
+extern uint32_t __thiscall ext_006616F0(void* self, void* arg);
+extern void* __thiscall ext_006616C0(void* self);
+extern uint32_t __cdecl ext_00692000(uint32_t index);
+extern void* __thiscall ext_0067A050(void* self, void* str);
+extern void* __cdecl ext_006A724A(void* obj);
+extern void* __cdecl ext_00662610(void* outStr, void* typeInfo);
+extern void* __cdecl ext_00435D00(void* os, const char* cstr);
+
+extern uint32_t mem_00924FE8;
+extern uint32_t mem_00924FD4;
+extern uint32_t mem_00924FC4;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00924FDC;
+extern uint32_t mem_00924E90;
+extern uint32_t mem_00924FA0;
+extern uint32_t mem_00924E94;
+extern uint32_t mem_00924E98;
+
+void* __thiscall fn_006764D0(void* self, SmartPtr_006764D0 arg0, SmartPtr_006764D0 arg1, void* target) {
+    if (target != nullptr && *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(target) + 0xb4) != 0) {
+        ext_00493D90(&arg0);
+        ext_00493D90(&arg1);
+        return target;
+    }
+
+    uint32_t id = (target == nullptr)
+        ? 0x384u
+        : *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(target) + 0x4c);
+
+    uint32_t resolvedId = ext_006616F0(&arg1, reinterpret_cast<void*>(static_cast<uintptr_t>(id)));
+    void* obj0 = ext_006616C0(&arg0);
+    if (obj0 != nullptr) {
+        void* param = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x08);
+        void** vtable = *reinterpret_cast<void***>(obj0);
+        using Vfunc44 = uint32_t(__thiscall*)(void*, uint32_t, void*, uint32_t);
+        resolvedId = reinterpret_cast<Vfunc44>(vtable[0x44 / 4])(obj0, resolvedId, param, 0);
+    }
+
+    uint8_t str1[28];
+    using StrCtor = void(__thiscall*)(void*);
+    using StrAssignCStr = void*(__thiscall*)(void*, const char*);
+    using StrAssignStr = void*(__thiscall*)(void*, void*);
+    using StrDtor = void(__thiscall*)(void*);
+    using StrEq = bool(__cdecl*)(void*, void*);
+
+    reinterpret_cast<StrCtor>(static_cast<uintptr_t>(mem_00924FE8))(str1);
+
+    bool skipTargetCheck = false;
+    if (resolvedId != 0x384u) {
+        const char* cstr = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_00692000(resolvedId)));
+        reinterpret_cast<StrAssignCStr>(static_cast<uintptr_t>(mem_00924FD4))(str1, cstr);
+    } else {
+        void* obj1 = ext_006616C0(&arg1);
+        if (obj1 != nullptr) {
+            void* ti = ext_006A724A(obj1);
+            uint8_t str2[28];
+            void* stripped = ext_00662610(str2, ti);
+            reinterpret_cast<StrAssignStr>(static_cast<uintptr_t>(mem_00924FDC))(str1, stripped);
+            reinterpret_cast<StrDtor>(static_cast<uintptr_t>(mem_00924FF4))(str2);
+        } else if (target != nullptr) {
+            reinterpret_cast<StrDtor>(static_cast<uintptr_t>(mem_00924FF4))(str1);
+            ext_00493D90(&arg0);
+            ext_00493D90(&arg1);
+            return target;
+        } else {
+            void* obj1Fallback = ext_006616C0(&arg1);
+            void* ti = ext_006A724A(obj1Fallback);
+            uint8_t str2[28];
+            void* stripped = ext_00662610(str2, ti);
+            void* os = ext_00435D00(
+                reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00924FA0)),
+                reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0098C160u)));
+            using OstreamInsertStr = void*(__cdecl*)(void*, void*);
+            using OstreamEndl = void*(__thiscall*)(void*, uint32_t);
+            os = reinterpret_cast<OstreamInsertStr>(static_cast<uintptr_t>(mem_00924E94))(os, stripped);
+            reinterpret_cast<OstreamEndl>(static_cast<uintptr_t>(mem_00924E98))(os, mem_00924E90);
+            reinterpret_cast<StrDtor>(static_cast<uintptr_t>(mem_00924FF4))(str2);
+            skipTargetCheck = true;
+        }
+    }
+
+    if (!skipTargetCheck && target != nullptr) {
+        if (reinterpret_cast<StrEq>(static_cast<uintptr_t>(mem_00924FC4))(
+                reinterpret_cast<uint8_t*>(target) + 0x10, str1)) {
+            reinterpret_cast<StrDtor>(static_cast<uintptr_t>(mem_00924FF4))(str1);
+            ext_00493D90(&arg0);
+            ext_00493D90(&arg1);
+            return target;
+        }
+    }
+
+    void* param = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x08);
+    void* res = ext_0067A050(param, str1);
+    reinterpret_cast<StrDtor>(static_cast<uintptr_t>(mem_00924FF4))(str1);
+    ext_00493D90(&arg0);
+    ext_00493D90(&arg1);
+    return (res != nullptr) ? res : target;
+}
+} // namespace lift_006764D0
