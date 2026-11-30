@@ -6059,3 +6059,92 @@ void fn_004664A0(void* self) {
     lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(inner)), 0x558) = sub_ptr;
 }
 } // namespace lift_004664A0
+
+// [0x00469E30] sub_00469E30 (323 bytes)
+namespace lift_00469E30 {
+// Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
+extern int32_t ext_00594000(void);
+// Known callee 0x00666320: Unknown::InitWithAcquiredObject (Stores arg1 at +0x00, calls AcquireConstructedObject on arg1 with arg2, and returns self.)
+extern void* __thiscall ext_00666320(void* self, void* arg1, const void* arg2);
+// Known callee 0x00469040: sub_00469040 (28B) -- thiscall, no stack args.
+extern void __thiscall ext_00469040(void* self);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762; used here as operator new(size)).
+extern void* __cdecl ext_006A5C62(size_t size);
+// Known callee 0x0048E2E0: Unknown::InitWithVtblAndFields (Initializes base via ext_006657F0(self, 0), sets vtable to 0x0093E5E8, and stores arg2 at +0x10, 0 at +0x14, and arg1 at +0x18; returns self.)
+extern void* __thiscall ext_0048E2E0(void* self, void* arg1, void* arg2);
+// Known callee 0x00666670: Unknown::DispatchOrDrain_00666670 (Dispatches through the delegate at +0x00 when set; otherwise drains/destroys the argument object based on its state.)
+extern void __thiscall ext_00666670(void* self, void* arg);
+// Known callee 0x006667D0: sub_006667D0 (Member forwarding thunk: loads subobject pointer at +0x0 and tail-calls sub_006667A0.)
+extern void __thiscall ext_006667D0(void* self);
+
+// MSVC runtime IAT slots from the original: MSVCP80 std::string ctor/dtor (0x924FE4 / 0x924FF4) and
+// MSVCR80 _invalid_parameter_noinfo (0x925134). These are CRT/EH boilerplate and are not called here.
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00925134;
+
+// @name Unknown::dispatchMatchingEntries_00469E30
+// @class Unknown
+// @summary Looks up the global owner's sub-object, and for every entry in its [+0x34,+0x38) pointer vector whose +0x168/+0x164 keys match the two stack arguments, creates a 0x1c object, initializes it against the entry, and dispatches it through this->+0x38.
+// @field Unknown +0x38 void* field_0x38
+// @field Entry +0x164 uint32_t field_0x164
+// @field Entry +0x168 uint32_t field_0x168
+void fn_00469E30(void* self, uint32_t arg1, uint32_t arg2) {
+    // Record the IAT slot references (boilerplate; see declarations above).
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+    (void)&mem_00925134;
+
+    // Global owner: ext_00594000() yields a 32-bit pointer; the sub-object lives at +0x26c.
+    uint8_t* owner = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_00594000())));
+    uint8_t* sub = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(lift_field<uint32_t>(owner, 0x26C)));
+
+    // Vector guard: begin at sub+0x34, end at sub+0x38, element size 4.
+    // Bail out when begin is null or the element count (end-begin)>>2 is zero.
+    const uint32_t begin0 = lift_field<uint32_t>(sub, 0x34);
+    if (begin0 == 0) {
+        return;
+    }
+    const int32_t count0 = static_cast<int32_t>(lift_field<uint32_t>(sub, 0x38) - begin0) >> 2;
+    if (count0 == 0) {
+        return;
+    }
+
+    // Scratch string temp (MSVC std::string ctor/dtor from literal 0x0093A5A8 is runtime boilerplate and is not reproduced).
+    alignas(8) uint8_t tmp_string[0x18] = {};
+    // Scratch acquired-object temp passed as `self` to ext_00666320.
+    uint8_t acquired[0x8] = {};
+
+    // Acquire the constructed object from this->+0x38 against the temp string.
+    ext_00666320(acquired, lift_field<void*>(self, 0x38), tmp_string);
+
+    ext_00469040(self);
+
+    uint32_t cursor = lift_field<uint32_t>(sub, 0x34);
+    for (;;) {
+        // Re-read end every iteration, as the original does.
+        const uint32_t end = lift_field<uint32_t>(sub, 0x38);
+        if (cursor == end) {
+            break;
+        }
+
+        // Entry pointer stored at the cursor slot.
+        uint8_t* cursor_ptr = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(cursor));
+        uint8_t* entry = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(lift_field<uint32_t>(cursor_ptr, 0)));
+
+        if (lift_field<uint32_t>(entry, 0x168) == arg1 && lift_field<uint32_t>(entry, 0x164) == arg2) {
+            void* created = ext_006A5C62(0x1C);
+            void* result = nullptr;
+            if (created != nullptr) {
+                result = ext_0048E2E0(created, sub, entry);
+            }
+            ext_00666670(lift_field<void*>(self, 0x38), result);
+        }
+
+        cursor += 4;
+    }
+
+    // Normal exit: forwarding teardown on the string temp region (guard at string+8).
+    ext_006667D0(tmp_string + 8);
+}
+} // namespace lift_00469E30

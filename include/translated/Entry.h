@@ -34,5 +34,7 @@ struct Entry_Fields {
     // +0x20  void*                    field_0x20  (evidence: 0x0049ECB0) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint8_t                  sub_array  (evidence: 0x0061E780) // CONFLICT: multiple definitions at +0x20
     // +0x154 void*                    field_0x154  (evidence: 0x0051DF60)
+    // +0x164 uint32_t                 field_0x164  (evidence: 0x00469E30)
+    // +0x168 uint32_t                 field_0x168  (evidence: 0x00469E30)
 };
 } // namespace lifted_layout
