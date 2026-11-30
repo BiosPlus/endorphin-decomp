@@ -8258,3 +8258,47 @@ bool __thiscall sub_005798B0(void* self, void* istream, int32_t* outInt) {
     return false;
 }
 } // namespace lift_005798B0
+
+// [0x0057A1D0]
+namespace lift_0057A1D0 {
+// @name Unknown::SkipSections_0057A1D0
+// @class Unknown
+// @summary Iteratively reads binary section headers from an istream and seeks past each section's payload until a zero-or-negative size is encountered.
+
+
+extern bool (__thiscall *ext_005798B0)(void* self, void* istream, int32_t* outInt);
+
+struct LiftFpos {
+    int32_t offset;
+    int32_t pad_04;
+    int32_t fpos_hi;
+    int32_t state_0c;
+    int32_t state_10;
+    int32_t pad_14;
+};
+
+extern LiftFpos* (__thiscall *mem_0092508C)(void* istream, LiftFpos* outPos);
+extern void* (__thiscall *mem_00925078)(void* istream, LiftFpos pos);
+
+bool __thiscall sub_0057A1D0(void* self, void* istream) {
+    LiftFpos fpos{};
+    mem_0092508C(istream, &fpos);
+
+    int32_t sectionSize = 0;
+    do {
+        LiftFpos* cur = mem_0092508C(istream, &fpos);
+        int32_t basePos = cur->fpos_hi + cur->offset;
+
+        ext_005798B0(self, istream, &sectionSize);
+
+        LiftFpos nextPos{};
+        nextPos.offset = basePos + sectionSize + 2;
+        nextPos.fpos_hi = 0;
+        nextPos.state_0c = 0;
+        nextPos.state_10 = 0;
+        mem_00925078(istream, nextPos);
+    } while (sectionSize > 0);
+
+    return false;
+}
+} // namespace lift_0057A1D0
