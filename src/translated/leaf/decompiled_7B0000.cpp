@@ -4019,3 +4019,18 @@ uint32_t fn_007BA270(uint32_t a1, uint32_t a2, uint32_t a3) {
     return res;
 }
 } // namespace lift_007BA270
+
+// [0x007BA3A0]
+namespace lift_007BA3A0 {
+// @name TIFFWriteDirectoryTagShortPair_007BA3A0
+// @summary Reads two 16-bit fields via TIFFGetField and writes them as a 2-element SHORT TIFF directory tag.
+
+extern int32_t __cdecl ext_007990D0(uint32_t a1, uint32_t a2, uint16_t* a3, uint16_t* a4);
+extern uint32_t __cdecl ext_007BA4B0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint16_t* a6);
+
+uint32_t __cdecl fn_007BA3A0(uint32_t a1, uint32_t a2, uint32_t a3) {
+    uint16_t buf[2] = {0, 0};
+    ext_007990D0(a1, a2, &buf[0], &buf[1]);
+    return ext_007BA4B0(a1, 3u, a2, a3, 2u, buf);
+}
+} // namespace lift_007BA3A0
