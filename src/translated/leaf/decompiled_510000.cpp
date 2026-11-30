@@ -3401,3 +3401,38 @@ void* fn_0051ECA0(void* self, const void* src) {
     return self;
 }
 } // namespace lift_0051ECA0
+
+// [0x0051F570] sub_0051F570 (147 bytes)
+namespace lift_0051F570 {
+// Known callee 0x0051EC40: Owner::destroy (Clears the back-reference in the linked object, then releases buffers of the embedded member at +0x5c and of the object itself.)
+extern void ext_0051EC40(void* self);
+// Known callee 0x0051ECA0: Unknown::copyAssign_0051ECA0 (Copy-constructs the record at self from src, copy-constructs the sub-record at +0x5c the same way, copies the DWORDs at +0xb8 and +0xbc from src into self, and returns self.)
+extern void* ext_0051ECA0(void* self, const void* src);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2();
+
+// @name Unknown::copyArrayAssign_0051F570
+// @class Unknown
+// @summary Copy-assigns `count` consecutive 0xC0-byte records starting at self from src; on exception, destroys the records already constructed and rethrows.
+void fn_0051F570(void* self, uint32_t count, const void* src) {
+    constexpr size_t kRecordSize = 0xC0;
+
+    unsigned char* base = static_cast<unsigned char*>(self);
+    // `cur` is the record currently being constructed; records in [base, cur) are complete.
+    unsigned char* cur = base;
+    try {
+        while (count != 0) {
+            if (cur != nullptr) {
+                ext_0051ECA0(cur, src);
+            }
+            cur += kRecordSize;
+            --count;
+        }
+    } catch (...) {
+        for (unsigned char* p = base; p != cur; p += kRecordSize) {
+            ext_0051EC40(p);
+        }
+        throw;
+    }
+}
+} // namespace lift_0051F570
