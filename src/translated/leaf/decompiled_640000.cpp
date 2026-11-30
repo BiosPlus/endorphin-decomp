@@ -7163,3 +7163,106 @@ uint32_t fn_00645350(void* self, const float* pivot, const float* axis, float an
     return method(sink, matrix);
 }
 } // namespace lift_00645350
+
+// [0x00644F50]
+namespace lift_00644F50 {
+extern void __thiscall ext_00644F00(void* self, uint8_t value);
+extern void* __thiscall ext_004C4D80(const void* self, void* out, float scale);
+
+extern float mem_00943350;
+extern float mem_009518E0;
+extern float mem_0097D8EC;
+
+// @name Unknown::setConstraintMode
+// @class Unknown
+// @summary Sets constraint/limit mode on self+0x8, configures two Vec3 limits on self+0x4 via vtable calls, and notifies nested object.
+// @field Unknown +0x4 void* field_0x4
+// @field Unknown +0x8 uint32_t mode
+void __thiscall fn_00644F50(void* self, uint32_t mode) {
+    if (mode == lift_field<uint32_t>(self, 0x8)) {
+        return;
+    }
+
+    float c100 = mem_00943350;
+    float vecC[3] = {c100, c100, c100};
+    float vecA[3] = {0.0f, 0.0f, 0.0f};
+    float vecB[3] = {0.0f, 0.0f, 0.0f};
+
+    switch (mode) {
+    case 0: {
+        vecA[0] = vecA[1] = vecA[2] = c100;
+        float c10 = mem_009518E0;
+        vecB[0] = vecB[1] = vecB[2] = c10;
+        ext_00644F00(self, 0);
+        break;
+    }
+    case 1: {
+        float c10 = mem_009518E0;
+        vecA[0] = vecA[1] = vecA[2] = c10;
+        vecB[0] = vecB[1] = vecB[2] = c100;
+        ext_00644F00(self, 0);
+        break;
+    }
+    case 2: {
+        float tmp1[3];
+        float tmp2[3];
+        float* res1 = static_cast<float*>(ext_004C4D80(vecC, tmp1, mem_009518E0));
+        vecA[0] = res1[0];
+        vecA[1] = res1[1];
+        vecA[2] = res1[2];
+        float* res2 = static_cast<float*>(ext_004C4D80(vecC, tmp2, mem_009518E0));
+        vecB[0] = res2[0];
+        vecB[1] = res2[1];
+        vecB[2] = res2[2];
+        ext_00644F00(self, 0);
+        break;
+    }
+    case 3: {
+        float fltMax = mem_0097D8EC;
+        vecA[0] = vecA[1] = vecA[2] = fltMax;
+        float c10 = mem_009518E0;
+        vecB[0] = vecB[1] = vecB[2] = c10;
+        ext_00644F00(self, 0);
+        break;
+    }
+    case 4: {
+        float c10 = mem_009518E0;
+        vecA[0] = vecA[1] = vecA[2] = c10;
+        float fltMax = mem_0097D8EC;
+        vecB[0] = vecB[1] = vecB[2] = fltMax;
+        ext_00644F00(self, 0);
+        break;
+    }
+    case 5: {
+        float fltMax = mem_0097D8EC;
+        vecA[0] = vecA[1] = vecA[2] = fltMax;
+        vecB[0] = vecB[1] = vecB[2] = fltMax;
+        ext_00644F00(self, 1);
+        break;
+    }
+    case 6: {
+        ext_00644F00(self, 0);
+        break;
+    }
+    default:
+        break;
+    }
+
+    using FnVecPtr = void (__thiscall*)(void*, const float*);
+    using FnVoid = void (__thiscall*)(void*);
+
+    void* obj1 = lift_field<void*>(self, 0x4);
+    void** vtbl1 = *reinterpret_cast<void***>(obj1);
+    reinterpret_cast<FnVecPtr>(vtbl1[0xA8 / 4])(obj1, vecA);
+
+    void* obj2 = lift_field<void*>(self, 0x4);
+    void** vtbl2 = *reinterpret_cast<void***>(obj2);
+    reinterpret_cast<FnVecPtr>(vtbl2[0xA4 / 4])(obj2, vecB);
+
+    void* obj3 = lift_field<void*>(self, 0x4);
+    void** vtbl3 = *reinterpret_cast<void***>(obj3);
+    reinterpret_cast<FnVoid>(vtbl3[0])(obj3);
+
+    lift_field<uint32_t>(self, 0x8) = mode;
+}
+} // namespace lift_00644F50

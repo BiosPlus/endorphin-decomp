@@ -424,7 +424,7 @@ struct Unknown_Fields {
     // +0x4   uint32_t                 field_0x4  (evidence: 0x0055C880, 0x0063FEE0, 0x006609B0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t                  field_0x4  (evidence: 0x004E9CB0, 0x005089C0, 0x006BAC80) // CONFLICT: multiple definitions at +0x4
     // +0x4   unknown                  field_0x4  (evidence: 0x005CFEC0) // CONFLICT: multiple definitions at +0x4
-    // +0x4   void*                    field_0x4  (evidence: 0x005F9B90, 0x0071CAD0, 0x0071CD00, 0x0071CDA0, 0x0071CDF0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    field_0x4  (evidence: 0x005F9B90, 0x00644F50, 0x0071CAD0, 0x0071CD00, 0x0071CDA0, 0x0071CDF0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    fileRecord  (evidence: 0x007833B0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 first  (evidence: 0x0047C000, 0x0047C8F0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t**               first  (evidence: 0x00670DE0) // CONFLICT: multiple definitions at +0x4
@@ -715,6 +715,7 @@ struct Unknown_Fields {
     // +0x8   void*                    m_end  (evidence: 0x00503BC0, 0x00505DC0, 0x0050C4D0, 0x00518030, 0x0051E560) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    m_last  (evidence: 0x005205A0) // CONFLICT: multiple definitions at +0x8
     // +0x8   std::uint32_t            mode  (evidence: 0x00790EE0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 mode  (evidence: 0x00644F50) // CONFLICT: multiple definitions at +0x8
     // +0x8   std::string              name  (evidence: 0x00521360) // CONFLICT: multiple definitions at +0x8
     // +0x8   CString                  name0  (evidence: 0x006B2AF0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 nodePoolBase  (evidence: 0x007F0B00) // CONFLICT: multiple definitions at +0x8
