@@ -10,7 +10,8 @@
 // Recovered field layout for Transform:
 namespace lifted_layout {
 struct Transform_Fields {
+    // +0x4   void*                    field_0x04  (evidence: 0x00593AE0)
     // +0xE4  void*                    field_0xE4  (evidence: 0x00593630)
-    // +0xEC  uint32_t                 field_0xEC  (evidence: 0x00593630)
+    // +0xEC  uint32_t                 field_0xEC  (evidence: 0x00593630, 0x00593AE0)
 };
 } // namespace lifted_layout
