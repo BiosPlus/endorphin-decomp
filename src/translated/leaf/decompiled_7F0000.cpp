@@ -1131,3 +1131,25 @@ int fn_007F0830() {
 #endif
 }
 } // namespace lift_007F0830
+
+// [0x007F0800] sub_007F0800 (40 bytes)
+namespace lift_007F0800 {
+// Known callee 0x007F0720: IsIntelCpuWithFeatureBit28 (Returns CPUID leaf 1 EDX bit 28 when the CPU vendor is GenuineIntel and the family/extended-family test passes; otherwise 0.)
+extern int ext_007F0720(void);
+
+// @name GetCpuLogicalCountByteOrOne
+// @summary Returns 1 when IsIntelCpuWithFeatureBit28 reports false; otherwise returns bits 16..23 of CPUID leaf 1 EBX (logical processor count byte).
+uint8_t fn_007F0800(void) {
+    if (ext_007F0720() == 0) {
+        return 1;
+    }
+
+    unsigned int eax1 = 0, ebx1 = 0, ecx1 = 0, edx1 = 0;
+    __cpuid(1, eax1, ebx1, ecx1, edx1);
+    (void)eax1;
+    (void)ecx1;
+    (void)edx1;
+
+    return static_cast<uint8_t>((ebx1 >> 16) & 0xFFu);
+}
+} // namespace lift_007F0800
