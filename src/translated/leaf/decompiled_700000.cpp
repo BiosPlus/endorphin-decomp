@@ -6616,3 +6616,76 @@ void fn_0070E710(void* self) {
     ext_006B9D70(base + 0x0C);
 }
 } // namespace lift_0070E710
+
+// [0x007039C0] sub_007039C0 (400 bytes)
+namespace lift_007039C0 {
+extern uint32_t* __thiscall ext_006D23B0(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3,
+                                         uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
+extern void __thiscall ext_007027F0(void* self, void* point);
+extern void __thiscall ext_007028A0(void* self, void* point);
+extern void __thiscall ext_00702950(void* self, void* point);
+extern void __thiscall ext_00702AF0(void* self, double value);
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+extern void __thiscall ext_0077FAF0(void* self, double a, double b);
+extern void __thiscall ext_006D80A0(void* self);
+
+extern const char mem_00AABBD4[];
+
+// @name TextureVideoClip::initDefaults_007039C0
+// @class TextureVideoClip
+// @summary Initializes TextureVideoClip default fields, submits default points/values to named children, sets name to "TextureVideoClip", and resets child object flags at +0x268.
+// @field TextureVideoClip +0xf0 int32_t field_0xf0
+// @field TextureVideoClip +0xf4 int32_t field_0xf4
+// @field TextureVideoClip +0xf8 int32_t field_0xf8
+// @field TextureVideoClip +0xfc int32_t field_0xfc
+// @field TextureVideoClip +0x100 int32_t field_0x100
+// @field TextureVideoClip +0x104 int32_t field_0x104
+// @field TextureVideoClip +0x108 int32_t field_0x108
+// @field TextureVideoClip +0x10c int32_t field_0x10c
+// @field TextureVideoClip +0x110 int32_t field_0x110
+// @field TextureVideoClip +0x1f8 uint8_t field_0x1f8
+// @field TextureVideoClip +0x248 uint8_t field_0x248
+// @field TextureVideoClip +0x258 uint8_t field_0x258
+// @field TextureVideoClip +0x268 void* field_0x268
+void __thiscall fn_007039C0(void* self) {
+    constexpr uint32_t kOneHi = 0x3ff00000u;
+
+    uint32_t buf1[8] = {};
+    uint32_t buf2[8] = {};
+
+    lift_field<int32_t>(self, 0xf0) = 1;
+    lift_field<int32_t>(self, 0xf4) = 1;
+    lift_field<int32_t>(self, 0x108) = 0;
+    lift_field<int32_t>(self, 0xf8) = 0;
+    lift_field<int32_t>(self, 0xfc) = 0;
+    lift_field<int32_t>(self, 0x100) = 0;
+    lift_field<int32_t>(self, 0x104) = 0;
+
+    ext_006D23B0(buf1, 0, 0, 0, 0, 0, 0, 0, kOneHi);
+    ext_006D23B0(buf2, 0, kOneHi, 0, kOneHi, 0, kOneHi, 0, kOneHi);
+
+    ext_007027F0(self, buf1);
+    ext_007028A0(self, buf1);
+    ext_00702950(self, buf2);
+    ext_00702AF0(self, 1.0);
+
+    lift_field<int32_t>(self, 0x10c) = 6;
+    lift_field<int32_t>(self, 0x110) = 0;
+
+    void* child = lift_field<void*>(self, 0x268);
+    lift_field<uint8_t>(child, 0x270) = 0;
+    lift_field<uint8_t>(child, 0x408) = 0;
+
+    ext_006B9EC0(static_cast<uint8_t*>(self) + 0x1f8, mem_00AABBD4);
+    ext_0077FAF0(static_cast<uint8_t*>(self) + 0x248, 1.0, 1.0);
+    ext_0077FAF0(static_cast<uint8_t*>(self) + 0x258, 0.0, 0.0);
+
+    lift_field<int32_t>(child, 0x160) = 0;
+    lift_field<int32_t>(child, 0x1e8) = 1;
+    lift_field<int32_t>(child, 0x490) = 0;
+    lift_field<int32_t>(child, 0x518) = 0;
+
+    ext_006D80A0(buf2);
+    ext_006D80A0(buf1);
+}
+} // namespace lift_007039C0
