@@ -3666,3 +3666,58 @@ uint8_t* fn_00699C70(uint8_t* first, uint8_t* last, uint8_t* dst) {
     return cur;
 }
 } // namespace lift_00699C70
+
+// [0x00693FE0] sub_00693FE0 (222 bytes)
+namespace lift_00693FE0 {
+// Known callee 0x006A7250: thunk_MSVCR80__CIsqrt (IAT jump thunk forwarding to MSVCR80!_CIsqrt.)
+extern double ext_006A7250(double x);
+// .rdata double 1e-06
+extern const double mem_0098F398;
+
+// @name Unknown::computeOrthoTriple_00693FE0
+// @class Unknown
+// @summary Reads two floats (+0x00,+0x04) and two more (+0x08,+0x0C); writes three floats to out (sqrt-normalized pair with a near-zero fallback path).
+// @field Unknown +0x00 float field_0x00
+// @field Unknown +0x04 float field_0x04
+// @field Unknown +0x08 float field_0x08
+// @field Unknown +0x0C float field_0x0C
+void __thiscall fn_00693FE0(void* self, float* out) {
+    float* s = static_cast<float*>(self);
+    const float x = s[0];
+    const float y = s[1];
+    const float p = s[2];
+    const float q = s[3];
+
+    // r2 = x*x + y*y, stored as float
+    const float r2 = static_cast<float>(static_cast<double>(x) * x + static_cast<double>(y) * y);
+
+    // fcom / fnstsw / test ah,0x41: branch when !(r2 > 1e-6) (also covers NaN)
+    if (!(static_cast<double>(r2) > mem_0098F398)) {
+        // Small-magnitude path: c = sqrt(1 - r2), out = (0, -q/c, p/c)
+        const float c = static_cast<float>(ext_006A7250(1.0 - static_cast<double>(r2)));
+        const float inv = static_cast<float>(1.0 / static_cast<double>(c));
+        out[0] = 0.0f;
+        out[1] = static_cast<float>(static_cast<double>(q) * -static_cast<double>(inv));
+        out[2] = static_cast<float>(static_cast<double>(p) * static_cast<double>(inv));
+        return;
+    }
+
+    // r = sqrt(r2) (stored as float)
+    const float r = static_cast<float>(ext_006A7250(static_cast<double>(r2)));
+    // k = 1 / (r * (r + 1)) (stored as float)
+    const float k = static_cast<float>(1.0 / (static_cast<double>(r) * (static_cast<double>(r) + 1.0)));
+
+    // s = (x > 0) ? r + x : x - r
+    const double sd = (x > 0.0f) ? (static_cast<double>(r) + x) : (static_cast<double>(x) - r);
+
+    out[0] = static_cast<float>(static_cast<double>(y) / sd);
+
+    // w = p*y - x*q ; out[1] = w * k
+    const double w = static_cast<double>(p) * y - static_cast<double>(x) * q;
+    out[1] = static_cast<float>(w * static_cast<double>(k));
+
+    // out[2] = k * (x*p + q*y)
+    out[2] = static_cast<float>(static_cast<double>(k) *
+                                (static_cast<double>(x) * p + static_cast<double>(q) * y));
+}
+} // namespace lift_00693FE0
