@@ -4172,3 +4172,44 @@ bool fn_00696980(void* stream, const void* term) {
     return true;
 }
 } // namespace lift_00696980
+
+// [0x00695D40] sub_00695D40 (179 bytes)
+namespace lift_00695D40 {
+// Known callee 0x0067EC60: initZeroDouble (Initializes a double at offset +0x00 to 0.0 and returns the pointer)
+extern void* ext_0067EC60(void* self);
+// Known callee 0x006404E0: Unknown::createChild_006404E0 (Allocates and constructs a 0x64-byte child object with the given name, registers it via sub_00640240, and returns it (or 0x00B53B30 for sentinel receivers).)
+extern void* ext_006404E0(void* self, const char* name);
+// Known callee 0x0067EE10: Unknown::syncDoubleValueToChildren_0067EE10 (Pushes the double at this+0x00 into a child obtained from arg, formats the double into a 20-byte buffer, assigns that buffer as the name of a second child, and returns arg.)
+extern void* ext_0067EE10(void* self, void* arg);
+// Known callee 0x00493D90: AddCharacterDialog::vfunc_3 (1B; destructor of the local double temp)
+extern void ext_00493D90(void* self);
+// MSVC SEH/iterator-debug boilerplate globals (not reproduced; see note below)
+extern int mem_008B40D8;
+extern int mem_00925134;
+
+// @name Unknown::createNamedChildrenForDoubles_00695D40
+// @class Unknown
+// @summary For each double in the self vector (+0x04..+0x08), creates a child named by `name` under arg and syncs the double into it; then destroys the temp and returns arg.
+// @field Unknown +0x04 void* field_0x04 (begin pointer of the double range)
+// @field Unknown +0x08 void* field_0x08 (end pointer of the double range)
+void* fn_00695D40(void* self, void* arg, const char* name) {
+    // Original calls _invalid_parameter_noinfo via mem_00925134 on iterator
+    // out-of-range; that is MSVC debug boilerplate, so only the reference is kept.
+    (void)&mem_00925134;
+
+    // Local double temp (constructed to 0.0, then holds each element in turn).
+    double tmp = 0.0;
+    ext_0067EC60(&tmp);
+
+    uint8_t* begin = lift_field<uint8_t*>(self, 0x04);
+    uint8_t* end = lift_field<uint8_t*>(self, 0x08);
+    for (uint8_t* p = begin; p != end; p += sizeof(double)) {
+        tmp = *reinterpret_cast<double*>(p);
+        void* child = ext_006404E0(arg, name);
+        ext_0067EE10(&tmp, child);
+    }
+
+    ext_00493D90(&tmp);
+    return arg;
+}
+} // namespace lift_00695D40

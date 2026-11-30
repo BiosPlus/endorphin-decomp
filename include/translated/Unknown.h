@@ -477,6 +477,7 @@ struct Unknown_Fields {
     // +0x4   void*                    provider  (evidence: 0x0071C2A0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 ptrToSrcPlus14  (evidence: 0x007DEC80) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    ptrToSubobject  (evidence: 0x007155B0, 0x00715710) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void* field_0x04 (begin pointer of the double range)  (evidence: 0x00695D40) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 range1_begin  (evidence: 0x00526960, 0x0052F7D0) // CONFLICT: multiple definitions at +0x4
     // +0x4   DWORD                    rangeBegin  (evidence: 0x004D9A00) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    rangeBegin  (evidence: 0x00505F00) // CONFLICT: multiple definitions at +0x4
@@ -689,6 +690,7 @@ struct Unknown_Fields {
     // +0x8   uint8_t* field_0x08 (self end pointer)  (evidence: 0x00556950, 0x0065DAD0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void* field_0x08 (array end pointer)  (evidence: 0x00503BC0, 0x00505D00, 0x0050C4D0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void* field_0x08 (next link pointer)  (evidence: 0x00427370, 0x0043CB50, 0x0046FB80, 0x00476B80, 0x00486D40, 0x004928C0, 0x0052A1A0, 0x005AC820, 0x005E0AE0, 0x005E2C70, 0x00624CF0, 0x0065B120) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void* field_0x08 (end pointer of the double range)  (evidence: 0x00695D40) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 range1_end  (evidence: 0x00526960, 0x0052F7D0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 rangeBegin  (evidence: 0x00412D70) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t*                rangeCountB  (evidence: 0x007C79E0) // CONFLICT: multiple definitions at +0x8
