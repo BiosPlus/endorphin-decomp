@@ -6778,3 +6778,84 @@ int32_t __cdecl fn_007BDA50(void* ctx, uint8_t* dst, int32_t size) {
     return 1;
 }
 } // namespace lift_007BDA50
+
+// [0x007BC6B0] sub_007BC6B0 (500 bytes)
+namespace lift_007BC6B0 {
+// Known callee 0x0079B140: DispatchThreeArgsToOptionalHook
+extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4 = 0);
+// Known callee 0x007BC550: Unknown::initBufferState_007BC550
+extern int32_t ext_007BC550(void* self);
+// Known callee 0x007BC450: Unknown::classifyAndAllocateBuffer
+extern int32_t ext_007BC450(void* self);
+
+// @name Unknown::selectBufferModeAndDispatch_007BC6B0
+// @class Unknown
+// @summary Dispatches on the mode word at +0x46 (0x804C: classify+allocate, 0x804D: init buffer state, else: forward to hook) and stores per-slot handler pointers into the slot at +0x1cc.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x44 uint16_t field_0x44
+// @field Unknown +0x46 uint16_t field_0x46
+// @field Unknown +0x1A4 uint32_t field_0x1a4
+// @field Unknown +0x1CC uint32_t field_0x1cc
+int32_t fn_007BC6B0(void* self) {
+    const uint16_t mode = lift_field<uint16_t>(self, 0x46);
+    const uint32_t slotAddr = lift_field<uint32_t>(self, 0x1cc);
+    auto* slot = reinterpret_cast<void*>(static_cast<uintptr_t>(slotAddr));
+
+    if (mode == 0x804C) {
+        if (ext_007BC450(self) == 0) {
+            return 1;
+        }
+        lift_field<uint32_t>(self, 0x1a4) = 0x007BC8B0u;
+        const uint32_t state = lift_field<uint32_t>(slot, 0x00);
+        if (state == 0) {
+            lift_field<uint32_t>(slot, 0x14) = 0x007BCF90u;
+            return 1;
+        }
+        if (state == 1) {
+            return 1;
+        }
+    } else if (mode == 0x804D) {
+        if (ext_007BC550(self) == 0) {
+            return 1;
+        }
+        const uint16_t tag = lift_field<uint16_t>(self, 0x44);
+        const uint32_t state = lift_field<uint32_t>(slot, 0x00);
+        if (tag == 0x8775) {
+            lift_field<uint32_t>(self, 0x1a4) = 0x007BCBC0u;
+            switch (state) {
+            case 0:
+                lift_field<uint32_t>(slot, 0x14) = 0x007BCFF0u;
+                return 1;
+            case 1:
+                lift_field<uint32_t>(slot, 0x14) = 0x007BD030u;
+                return 1;
+            case 2:
+                return 1;
+            default:
+                break;
+            }
+        } else {
+            lift_field<uint32_t>(self, 0x1a4) = 0x007BCCA0u;
+            switch (state) {
+            case 0:
+                lift_field<uint32_t>(slot, 0x14) = 0x007BD160u;
+                return 1;
+            case 1:
+                lift_field<uint32_t>(slot, 0x14) = 0x007BD1A0u;
+                return 1;
+            case 2:
+                return 1;
+            default:
+                break;
+            }
+        }
+    } else {
+        ext_0079B140(lift_field<uint32_t>(self, 0x00), 0x00AB1F84u, static_cast<uint32_t>(mode), 0x00AB1FCCu);
+        return 1;
+    }
+
+    const uint32_t errArg = (lift_field<uint16_t>(self, 0x46) == 0x804C) ? 0x00AB21B4u : 0x00AB21A8u;
+    ext_0079B140(lift_field<uint32_t>(self, 0x00), 0x00AB2170u, errArg);
+    return 0;
+}
+} // namespace lift_007BC6B0
