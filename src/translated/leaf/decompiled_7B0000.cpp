@@ -4365,3 +4365,36 @@ extern void fn_007B7CE0(uint16_t arg1, uint32_t arg2) {
     }
 }
 } // namespace lift_007B7CE0
+
+// [0x007B7EB0]
+namespace lift_007B7EB0 {
+// @name fn_007B7EB0
+// @summary Writes the four uint16 values at arg+0x0, +0x2, +0x4, +0x6 via ext_007B7790, gated by two global byte flags.
+// @field Args +0x00 uint16_t field_0x00
+// @field Args +0x02 uint16_t field_0x02
+// @field Args +0x04 uint16_t field_0x04
+// @field Args +0x06 uint16_t field_0x06
+
+extern void ext_007B7790(uint16_t value);
+
+extern uint8_t mem_00B61218;
+extern uint8_t mem_00B61219;
+
+extern void fn_007B7EB0(void* arg) {
+    uint16_t* p = static_cast<uint16_t*>(arg);
+
+    ext_007B7790(p[0]);
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+        return;
+    }
+    ext_007B7790(p[1]);
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+        return;
+    }
+    ext_007B7790(p[2]);
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+        return;
+    }
+    ext_007B7790(p[3]);
+}
+} // namespace lift_007B7EB0
