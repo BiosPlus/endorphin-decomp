@@ -7883,3 +7883,88 @@ extern float __stdcall fn_00669E80(float p, float q, float t) {
     return static_cast<float>(a);
 }
 } // namespace lift_00669E80
+
+// [0x00666040] sub_00666040 (216 bytes)
+namespace lift_00666040 {
+// Known callee 0x006658B0: fn_006658B0 (dword at +0x24 nonzero test) (Returns 1 if the dword at this+0x24 is nonzero, otherwise 0 (thiscall, this in ECX).)
+extern std::uint32_t ext_006658B0(void* self);
+// Known callee 0x00665990: StdList::erase (Removes a node from a doubly-linked list and returns an iterator to the next node.)
+extern void* ext_00665990(void* self, void* ret_iter, void* cont, void* node);
+// Known callee 0x00435CC0: AllocTriple (Allocates a 12-byte block and fills it with two dwords and the dword that a3 points to; returns the block or null.)
+extern void* ext_00435CC0(DWORD a1, DWORD a2, const DWORD* a3);
+// Known callee 0x006658F0: sub_006658F0 (Auto-lifted identical-shape clone of 0x0049D050 (BoundedAddToField08).)
+extern void ext_006658F0(void* self, std::uint32_t n);
+// Known callee 0x00665CA0: Unknown::DrainFront_00665CA0 (While index at +0x8 is not -1 and count at +0x18 exceeds it, unlinks the front list node, frees it, releases its value via virtual slot 0, then tail-calls ReleaseElements_00665B80.)
+extern void ext_00665CA0(void* self);
+// .rdata IAT slot for MSVCR80!_invalid_parameter_noinfo
+extern void* mem_00925134;
+
+namespace {
+
+inline std::uintptr_t ld32(const void* base, std::ptrdiff_t off) {
+    return lift_field<std::uint32_t>(base, off);
+}
+
+inline void st32(void* base, std::ptrdiff_t off, std::uintptr_t v) {
+    lift_field<std::uint32_t>(base, off) = static_cast<std::uint32_t>(v);
+}
+
+inline void* as_ptr(std::uintptr_t v) {
+    return reinterpret_cast<void*>(v);
+}
+
+[[noreturn]] void invalid_parameter_noinfo() {
+    (*reinterpret_cast<void (**)()>(&mem_00925134))();
+    std::abort();
+}
+
+} // namespace
+
+// @name Unknown::relinkFrontNode_00666040
+// @class Unknown
+// @summary Pops the front node of the list at this+0x1c, releases its value, allocates a 12-byte record linked into this+0x14, and tears down via DrainFront.
+// @field Unknown +0x10 void* field_0x10
+// @field Unknown +0x14 void* field_0x14
+// @field Unknown +0x1c void* field_0x1c
+// @field Unknown +0x20 void* field_0x20
+void fn_00666040(void* self) {
+    if (ext_006658B0(self) == 0) {
+        return;
+    }
+
+    // List object lives at this+0x1c; its sentinel head pointer is at list+4 (this+0x20).
+    void* const list = static_cast<char*>(self) + 0x1c;
+    const std::uintptr_t head = ld32(list, 4);
+    const std::uintptr_t node = ld32(as_ptr(head), 4);
+    if (node == head) {
+        invalid_parameter_noinfo();
+    }
+
+    // Value stored in the front node at +0x8.
+    const std::uintptr_t value = ld32(as_ptr(node), 8);
+
+    // Erase the front node from the list; return-iterator is discarded.
+    std::uint32_t iter_out[4] = {};
+    ext_00665990(list, iter_out, list, as_ptr(node));
+
+    // Two virtual calls on the value object (vtable slots 1 and 4).
+    const std::uintptr_t vtbl = ld32(as_ptr(value), 0);
+    reinterpret_cast<void (*)(void*)>(ld32(as_ptr(vtbl), 4))(as_ptr(value));
+    reinterpret_cast<void (*)(void*)>(ld32(as_ptr(vtbl), 0x10))(as_ptr(value));
+
+    // Allocate a record from the object at this+0x14, using its head pointer.
+    const std::uintptr_t c = ld32(self, 0x14);
+    const std::uintptr_t c_head = ld32(as_ptr(c), 4);
+    DWORD value_dw = static_cast<DWORD>(value);
+    void* const block = ext_00435CC0(static_cast<DWORD>(c), static_cast<DWORD>(c_head), &value_dw);
+
+    void* const pool = static_cast<char*>(self) + 0x10;
+    ext_006658F0(pool, 1);
+
+    st32(as_ptr(c), 4, reinterpret_cast<std::uintptr_t>(block));
+    const std::uintptr_t block_link = ld32(block, 4);
+    st32(as_ptr(block_link), 0, reinterpret_cast<std::uintptr_t>(block));
+
+    ext_00665CA0(self);
+}
+} // namespace lift_00666040
