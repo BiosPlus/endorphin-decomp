@@ -7383,3 +7383,80 @@ void __cdecl fn_0067EF60(void* self, float value, uint32_t name1, uint32_t name2
     ext_00640BC0(node, value);
 }
 } // namespace lift_0067EF60
+
+// [0x0067A110] sub_0067A110 (263 bytes)
+namespace lift_0067A110 {
+// Known callee 0x00679EB0: lowerBoundByStringField10 — lower_bound over a DWORD array, comparing the std::string at +0x10.
+// The original pushes five stack arguments (first, last, key, key copy, 0).
+extern DWORD* ext_00679EB0(DWORD* first, DWORD* last, DWORD key, DWORD value_copy, DWORD zero);
+// Known callee 0x00679DB0: getElements3Name — lazily-initialised static string for "m_elements[3]".
+extern void* ext_00679DB0();
+// Known callee 0x004142E0: ConstructPrefixedExceptionMessage_004142E0 — thiscall, ecx = exception object, one stack arg.
+extern void ext_004142E0(void* self, const void* arg1);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException — IAT jump thunk to _CxxThrowException.
+extern void ext_006A6DD2(void* exc, const void* info);
+// Known callee 0x0059A140: sub_0059A140 — thiscall, ecx = self, stack args (out, owner, pos, tmp).
+extern void ext_0059A140(void* self, void* out, void* owner, DWORD pos, void* tmp);
+// MSVCP80 operator==(const std::string&, const std::string&) IAT slot.
+extern int mem_00924FC4;
+// Throw info for the duplicate-key exception.
+extern int mem_009D1278;
+// MSVCR80!_invalid_parameter_noinfo IAT slot; original calls it on failed asserts (replaced by std::abort below).
+extern int mem_00925134;
+
+namespace {
+
+using StrEqFn = bool (*)(const void*, const void*);
+
+inline DWORD* as_ptr(DWORD v) {
+    return reinterpret_cast<DWORD*>(static_cast<uintptr_t>(v));
+}
+
+inline DWORD as_dword(const void* p) {
+    return static_cast<DWORD>(reinterpret_cast<uintptr_t>(p));
+}
+
+} // namespace
+
+// @name Container::insertUniqueStringOrThrow
+// @class Container
+// @summary Lower-bounds the sorted DWORD string-pointer array in [begin, end) for the string at value+0x10; throws if an equal string is present, otherwise inserts value via sub_0059A140. Returns value.
+// @field Container +0x04 DWORD begin
+// @field Container +0x08 DWORD end
+DWORD fn_0067A110(void* self, DWORD value) {
+    // Original asserts begin <= end (MSVCR80 _invalid_parameter_noinfo otherwise).
+    DWORD begin = lift_field<DWORD>(self, 0x4);
+    DWORD end = lift_field<DWORD>(self, 0x8);
+    (void)&mem_00925134;
+    if (begin > end) {
+        std::abort();
+    }
+
+    DWORD it = as_dword(ext_00679EB0(as_ptr(begin), as_ptr(end), value + 0x10, value, 0));
+
+    bool duplicate = false;
+    if (it != end) {
+        // Original asserts it < end before dereferencing.
+        if (!(it < lift_field<DWORD>(self, 0x8))) {
+            std::abort();
+        }
+        DWORD elem = *as_ptr(it);
+        StrEqFn str_eq = *reinterpret_cast<StrEqFn*>(&mem_00924FC4);
+        duplicate = str_eq(as_ptr(elem + 0x10), as_ptr(value + 0x10));
+    }
+
+    if (duplicate) {
+        // Duplicate: construct exception object and throw.
+        void* name = ext_00679DB0();
+        alignas(8) unsigned char exc[16] = {};
+        ext_004142E0(exc, name);
+        ext_006A6DD2(exc, &mem_009D1278);
+    }
+
+    // Insert path (original falls through here when no duplicate was found).
+    DWORD out = 0;
+    DWORD slot = value;
+    ext_0059A140(self, &out, self, it, &slot);
+    return value;
+}
+} // namespace lift_0067A110
