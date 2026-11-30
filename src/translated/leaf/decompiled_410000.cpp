@@ -8170,3 +8170,107 @@ void fn_00417CD0(void* self) {
     ext_006A5F6E(self);
 }
 } // namespace lift_00417CD0
+
+// [0x00417750] sub_00417750 (573 bytes)
+namespace lift_00417750 {
+extern void __thiscall ext_006A5F68(void* self, int bOpenFileDialog, const void* lpszDefExt, const void* lpszFileName, uint32_t dwFlags, const void* lpszFilter, void* pParentWnd, uint32_t dwSize);
+extern int __thiscall ext_006A5F62(void* self);
+extern void* __thiscall ext_006A6232(void* self, void* out);
+extern void* __cdecl ext_00664ED0(void* str);
+extern void* __thiscall ext_006A5F5C(void* self, void* out);
+extern void __thiscall ext_00417420(void* self);
+extern void __thiscall ext_00417340(void* self);
+extern void __thiscall ext_006A5F56(void* self);
+
+extern void* mem_00924FE4; // std::basic_string(const char*)
+extern void* mem_00924FDC; // std::basic_string::operator=(const std::string&)
+extern void* mem_00924FD4; // std::basic_string::operator=(const char*)
+extern void* mem_00924FF0; // std::basic_string::c_str()
+extern void* mem_00924300; // MFC80!ord_876 (CString::operator const char*)
+extern void* mem_009242F4; // MFC80!ord_578 (~CString)
+extern void* mem_00924FC4; // std::operator==(const std::string&, const std::string&)
+extern void* mem_00924FF4; // ~std::basic_string()
+
+extern char mem_00928B5D;
+extern char mem_00AD7BBC;
+extern char mem_0092CE50;
+extern char mem_00AD7C48;
+extern char mem_0092CE4C;
+extern char mem_00AD7ADC;
+extern char mem_0092CE48;
+
+// @name Unknown::onBrowseFile_00417750
+// @class Unknown
+// @summary Opens a file dialog filtered by the target type, verifies the selected extension, updates the path, and refreshes labels.
+// @field Unknown +0x74 void* field_0x74
+// @field Unknown +0x78 void* field_0x78
+extern void __thiscall fn_00417750(void* self) {
+    using StrFromCStr = void*(__thiscall*)(void*, const char*);
+    using StrAssign = void*(__thiscall*)(void*, const void*);
+    using StrAssignCStr = void*(__thiscall*)(void*, const char*);
+    using StrCStr = const char*(__thiscall*)(const void*);
+    using StrEq = bool(__cdecl*)(const void*, const void*);
+    using StrDtor = void(__thiscall*)(void*);
+    using CStrToCStr = const char*(__thiscall*)(const void*);
+    using CStrDtor = void(__thiscall*)(void*);
+    using VBoolMethod = bool(__thiscall*)(void*);
+
+    alignas(8) unsigned char filterStr[0x1C];
+    (*reinterpret_cast<StrFromCStr*>(&mem_00924FE4))(filterStr, &mem_00928B5D);
+
+    alignas(8) unsigned char extStr[0x1C];
+    (*reinterpret_cast<StrFromCStr*>(&mem_00924FE4))(extStr, &mem_00928B5D);
+
+    void* obj74 = lift_field<void*>(self, 0x74);
+    void** vtbl74 = *reinterpret_cast<void***>(obj74);
+    if (reinterpret_cast<VBoolMethod>(vtbl74[0x44 / 4])(obj74)) {
+        (*reinterpret_cast<StrAssign*>(&mem_00924FDC))(filterStr, &mem_00AD7BBC);
+        (*reinterpret_cast<StrAssignCStr*>(&mem_00924FD4))(extStr, &mem_0092CE50);
+    } else if (reinterpret_cast<VBoolMethod>(vtbl74[0x48 / 4])(obj74)) {
+        (*reinterpret_cast<StrAssign*>(&mem_00924FDC))(filterStr, &mem_00AD7C48);
+        (*reinterpret_cast<StrAssignCStr*>(&mem_00924FD4))(extStr, &mem_0092CE4C);
+    } else if (reinterpret_cast<VBoolMethod>(vtbl74[0x4C / 4])(obj74)) {
+        (*reinterpret_cast<StrAssign*>(&mem_00924FDC))(filterStr, &mem_00AD7ADC);
+        (*reinterpret_cast<StrAssignCStr*>(&mem_00924FD4))(extStr, &mem_0092CE48);
+    }
+
+    const char* filterCStr = (*reinterpret_cast<StrCStr*>(&mem_00924FF0))(filterStr);
+    alignas(8) unsigned char fileDlg[0x1C8];
+    ext_006A5F68(fileDlg, 1, &mem_00928B5D, nullptr, 0x1000, filterCStr, self, 0);
+
+    if (ext_006A5F62(fileDlg) == 1) {
+        alignas(8) unsigned char extCStr[0x8];
+        void* extRet = ext_006A6232(fileDlg, extCStr);
+        const char* extRaw = (*reinterpret_cast<CStrToCStr*>(&mem_00924300))(extRet);
+
+        alignas(8) unsigned char chosenExt[0x1C];
+        (*reinterpret_cast<StrFromCStr*>(&mem_00924FE4))(chosenExt, extRaw);
+        (*reinterpret_cast<CStrDtor*>(&mem_009242F4))(extCStr);
+
+        ext_00664ED0(extStr);
+        ext_00664ED0(chosenExt);
+
+        if ((*reinterpret_cast<StrEq*>(&mem_00924FC4))(chosenExt, extStr)) {
+            alignas(8) unsigned char pathCStr[0x8];
+            void* pathRet = ext_006A5F5C(fileDlg, pathCStr);
+            const char* pathRaw = (*reinterpret_cast<CStrToCStr*>(&mem_00924300))(pathRet);
+
+            alignas(8) unsigned char pathStr[0x1C];
+            (*reinterpret_cast<StrFromCStr*>(&mem_00924FE4))(pathStr, pathRaw);
+            (*reinterpret_cast<CStrDtor*>(&mem_009242F4))(pathCStr);
+
+            void* obj78 = lift_field<void*>(self, 0x78);
+            (*reinterpret_cast<StrAssign*>(&mem_00924FDC))(static_cast<char*>(obj78) + 0x8C, pathStr);
+            ext_00417420(self);
+            (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(pathStr);
+        }
+
+        ext_00417340(self);
+        (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(chosenExt);
+    }
+
+    ext_006A5F56(fileDlg);
+    (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(extStr);
+    (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(filterStr);
+}
+} // namespace lift_00417750
