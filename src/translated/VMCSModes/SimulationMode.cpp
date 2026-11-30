@@ -122,3 +122,49 @@ void fn_004F2C60(void* self) {
     }
 }
 } // namespace lift_004F2C60
+
+// [0x004F2A80] VMCSModes::SimulationMode::vfunc_14 (176 bytes)
+namespace lift_004F2A80 {
+extern void* __cdecl ext_00594000(void);
+extern void __thiscall ext_0065F260(void* self);
+extern void __thiscall ext_0059C770(void* self, uint32_t arg);
+extern void __thiscall ext_00473390(void* self);
+extern void __thiscall ext_00469530(void* self, uint32_t index, int32_t arg);
+extern void __thiscall ext_00473280(void* self, uint32_t arg);
+extern void __thiscall ext_0046FF50(void* self, uint32_t value);
+extern void __thiscall ext_00474300(void* self, uint8_t synchronous);
+
+// @name VMCSModes::SimulationMode::vfunc_14
+// @class VMCSModes::SimulationMode
+// @summary Resets simulation state, dispatches notifications to delegate_0x8, forwards value, and starts synchronous playback.
+// @field VMCSModes::SimulationMode +0x08 void* delegate_0x8
+void __thiscall fn_004F2A80(void* self, uint32_t value) {
+    uint8_t* global_obj = static_cast<uint8_t*>(ext_00594000());
+    ext_0065F260(global_obj + 0xfc);
+
+    void* global_obj2 = ext_00594000();
+    ext_0059C770(global_obj2, 3);
+
+    void* delegate = lift_field<void*>(self, 0x08);
+    void* controller = lift_field<void*>(delegate, 0x14);
+    ext_00473390(controller);
+
+    delegate = lift_field<void*>(self, 0x08);
+    ext_00469530(delegate, 5, 0);
+
+    delegate = lift_field<void*>(self, 0x08);
+    controller = lift_field<void*>(delegate, 0x14);
+    ext_00473280(controller, 0);
+
+    delegate = lift_field<void*>(self, 0x08);
+    ext_00469530(delegate, 5, 0);
+
+    delegate = lift_field<void*>(self, 0x08);
+    controller = lift_field<void*>(delegate, 0x14);
+    ext_0046FF50(controller, value);
+
+    delegate = lift_field<void*>(self, 0x08);
+    controller = lift_field<void*>(delegate, 0x14);
+    ext_00474300(controller, 1);
+}
+} // namespace lift_004F2A80
