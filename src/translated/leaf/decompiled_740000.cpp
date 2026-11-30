@@ -2004,3 +2004,75 @@ extern uint8_t __thiscall fn_0074EFF0(void* self, void* trackList, const char* s
     return 1;
 }
 } // namespace lift_0074EFF0
+
+// [0x0074F910] sub_0074F910 (127 bytes)
+namespace lift_0074F910 {
+extern bool ext_007721B0(void* self);
+extern void ext_00782D20(void* self);
+extern void ext_007ABCA0(void* self);
+extern void ext_006B9D70(void* self);
+extern void ext_0072CFB0(void* self);
+
+// @name Unknown::dtor_0074F910
+// @class Unknown
+// @summary Destructor: sets the Unknown vtable (0x00996BBC), closes/resets the file and string state, destroys embedded subobjects at +0x128, +0x104, and +0xb0, then calls the base destructor ext_0072CFB0 on self.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0xb0 uint8_t field_0xb0
+// @field Unknown +0x104 uint8_t field_0x104
+// @field Unknown +0x128 uint8_t field_0x128
+void fn_0074F910(void* self) {
+    lift_field<uint32_t>(self, 0x00) = 0x00996BBCu;
+
+    (void)ext_007721B0(self);
+
+    ext_00782D20(static_cast<uint8_t*>(self) + 0x128);
+    ext_007ABCA0(static_cast<uint8_t*>(self) + 0x104);
+    ext_006B9D70(static_cast<uint8_t*>(self) + 0xB0);
+
+    ext_0072CFB0(self);
+}
+} // namespace lift_0074F910
+
+// [0x0074B860] sub_0074B860 (239 bytes)
+namespace lift_0074B860 {
+extern bool __thiscall ext_007721B0(void* self);
+extern void ext_006D2160(void* self);
+extern void ext_00782D20(void* self);
+extern void __fastcall ext_007ABCA0(void* self);
+extern void ext_006B9D70(void* self);
+extern void __thiscall ext_0072CFB0(void* self);
+
+// @name Unknown::dtor_0074B860
+// @class Unknown
+// @summary Destructor: sets vtable 0x00996BA0, closes file and resets string via ext_007721B0, destroys embedded subobjects at +0x1bc, +0x1a4, +0x18c, +0x174, +0x15c, +0x148, +0x134, +0x120, +0x100, and +0xb0, then calls base destructor ext_0072CFB0.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0xb0 uint8_t field_0xb0
+// @field Unknown +0x100 uint8_t field_0x100
+// @field Unknown +0x120 uint8_t field_0x120
+// @field Unknown +0x134 uint8_t field_0x134
+// @field Unknown +0x148 uint8_t field_0x148
+// @field Unknown +0x15c uint8_t field_0x15c
+// @field Unknown +0x174 uint8_t field_0x174
+// @field Unknown +0x18c uint8_t field_0x18c
+// @field Unknown +0x1a4 uint8_t field_0x1a4
+// @field Unknown +0x1bc uint8_t field_0x1bc
+void __thiscall fn_0074B860(void* self) {
+    lift_field<uint32_t>(self, 0x00) = 0x00996BA0u;
+
+    (void)ext_007721B0(self);
+
+    auto* base = static_cast<uint8_t*>(self);
+    ext_006D2160(base + 0x1BC);
+    ext_006D2160(base + 0x1A4);
+    ext_006D2160(base + 0x18C);
+    ext_006D2160(base + 0x174);
+    ext_006D2160(base + 0x15C);
+    ext_00782D20(base + 0x148);
+    ext_00782D20(base + 0x134);
+    ext_00782D20(base + 0x120);
+    ext_007ABCA0(base + 0x100);
+    ext_006B9D70(base + 0x0B0);
+
+    ext_0072CFB0(self);
+}
+} // namespace lift_0074B860
