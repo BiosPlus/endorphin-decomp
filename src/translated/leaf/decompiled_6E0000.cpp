@@ -3539,3 +3539,110 @@ void fn_006E3690(void* dst, const void* src) {
     }
 }
 } // namespace lift_006E3690
+
+// [0x006E71C0]
+namespace lift_006E71C0 {
+extern void __thiscall ext_006B9D70(void* self);
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+extern int32_t __thiscall ext_006BA7C0(const void* self, const char* other);
+
+extern const char mem_00AA94AC[];
+extern const char mem_00AA94A4[];
+extern const char mem_00AA8CEC[];
+extern const char mem_00AA949C[];
+extern const char mem_00AA9494[];
+
+// @name parsePropertyTypeName
+// @summary Maps a property type name string ("Bool", "Real", "Color", "Integer", "Vector") to its integer type ID (1..5), or 0 if null or unknown.
+int32_t __cdecl fn_006E71C0(const char* name) {
+    if (!name) {
+        return 0;
+    }
+
+    uint8_t str_buf[0x4c];
+    ext_006B9D80(str_buf, name);
+
+    int32_t result = 0;
+    if (static_cast<uint8_t>(ext_006BA7C0(str_buf, mem_00AA94AC))) {
+        result = 1;
+    } else if (static_cast<uint8_t>(ext_006BA7C0(str_buf, mem_00AA94A4))) {
+        result = 2;
+    } else if (static_cast<uint8_t>(ext_006BA7C0(str_buf, mem_00AA8CEC))) {
+        result = 3;
+    } else if (static_cast<uint8_t>(ext_006BA7C0(str_buf, mem_00AA949C))) {
+        result = 4;
+    } else if (static_cast<uint8_t>(ext_006BA7C0(str_buf, mem_00AA9494))) {
+        result = 5;
+    }
+
+    ext_006B9D70(str_buf);
+    return result;
+}
+} // namespace lift_006E71C0
+
+// [0x006E98E0]
+namespace lift_006E98E0 {
+// @name Unknown::clearAndResetArrays_006E98E0
+// @class Unknown
+// @summary Clears child state flags, deletes elements in two pointer arrays, and resets three array buffers.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 int32_t field_0x04
+// @field Unknown +0x14 void** field_0x14
+// @field Unknown +0x1c uint32_t field_0x1c
+// @field Unknown +0x2c void** field_0x2c
+// @field Unknown +0x34 uint32_t field_0x34
+// @field Unknown +0x44 void** field_0x44
+
+
+void __cdecl ext_006A5C5C(void* ptr);
+void* __thiscall ext_006C30A0(void* self);
+void __thiscall ext_006D2250(void* self);
+int32_t __thiscall ext_0070CF00(void* self);
+uintptr_t __thiscall ext_0070CF10(void* self, int32_t index);
+
+void __thiscall sub_006E98E0(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    int32_t count = lift_field<int32_t>(base, 0x04);
+
+    for (int32_t i = 0; i < count; ++i) {
+        void** arr = lift_field<void**>(base, 0x14);
+        uint8_t* item = static_cast<uint8_t*>(arr[i]);
+        lift_field<uint32_t>(item, 0x10c) = 0;
+
+        item = static_cast<uint8_t*>(lift_field<void**>(base, 0x14)[i]);
+        if (lift_field<void*>(item, 0x158) != nullptr) {
+            void* child = ext_006C30A0(item);
+            if (child != nullptr) {
+                lift_field<uint32_t>(child, 0x0c) = 0;
+                int32_t sub_count = ext_0070CF00(child);
+                for (int32_t j = 0; j < sub_count; sub_count = ext_0070CF00(child)) {
+                    uintptr_t entry = ext_0070CF10(child, j);
+                    lift_field<uint32_t>(reinterpret_cast<void*>(entry), 0x0c) = 0;
+                    ++j;
+                }
+            }
+        }
+    }
+
+    lift_field<uint32_t>(base, 0x00) = 0;
+    ext_006D2250(base + 0x04);
+
+    uint8_t* arr1 = base + 0x1c;
+    uint32_t count1 = lift_field<uint32_t>(arr1, 0x00);
+    while (count1 != 0) {
+        --count1;
+        void** data1 = lift_field<void**>(arr1, 0x10);
+        ext_006A5C5C(data1[count1]);
+    }
+    ext_006D2250(arr1);
+
+    uint8_t* arr2 = base + 0x34;
+    uint32_t count2 = lift_field<uint32_t>(arr2, 0x00);
+    while (count2 != 0) {
+        --count2;
+        void** data2 = lift_field<void**>(arr2, 0x10);
+        ext_006A5C5C(data2[count2]);
+    }
+    ext_006D2250(arr2);
+}
+} // namespace lift_006E98E0
