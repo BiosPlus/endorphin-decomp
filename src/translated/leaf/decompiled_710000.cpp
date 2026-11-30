@@ -4920,3 +4920,40 @@ void __thiscall sub_0071DE80(void* self, uint32_t arg0, uint32_t arg1) {
     lift_field<uint8_t>(self, 0x0C) = 1;
 }
 } // namespace lift_0071DE80
+
+// [0x0071CE40]
+namespace lift_0071CE40 {
+// @name Unknown::SetVector3_0071CE40
+// @class Unknown
+// @summary Sets a 3D vector on a child object found by name and updates three float properties if field_0x4 is non-null.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x0C void* field_0x0C
+
+
+extern uint32_t __fastcall ext_00708000(void* self, void* edx, const char* name);
+extern int32_t __fastcall ext_006DC460(void* self);
+extern void* __fastcall ext_006C9590(void* self, void* edx, float value);
+extern void* __fastcall ext_006C95B0(void* self, void* edx, float value);
+extern void* __fastcall ext_006C95D0(void* self, void* edx, float value);
+extern uint32_t __fastcall ext_006CD330(void* self);
+
+extern void __fastcall fn_0071CE40(void* self, void* /*edx*/, const double* vec3) {
+    double vec4[4] = { vec3[0], vec3[1], vec3[2], 1.0 };
+
+    void* child = reinterpret_cast<void*>(
+        ext_00708000(lift_field<void*>(self, 0x0C), nullptr, reinterpret_cast<const char*>(0x00AA8D70))
+    );
+
+    using VTableFn = void(__thiscall*)(void*, double*, uint32_t, uint32_t, uint32_t);
+    void** vtable = *reinterpret_cast<void***>(child);
+    reinterpret_cast<VTableFn>(vtable[0x8C / 4])(child, vec4, 0, 0, 0);
+
+    void* f04 = lift_field<void*>(self, 0x04);
+    if (f04 != nullptr) {
+        void* obj = reinterpret_cast<void*>(ext_006DC460(f04));
+        ext_006CD330(ext_006C9590(obj, nullptr, static_cast<float>(vec3[0])));
+        ext_006CD330(ext_006C95B0(obj, nullptr, static_cast<float>(vec3[1])));
+        ext_006CD330(ext_006C95D0(obj, nullptr, static_cast<float>(vec3[2])));
+    }
+}
+} // namespace lift_0071CE40
