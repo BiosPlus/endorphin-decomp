@@ -9,7 +9,9 @@
 namespace lifted_layout {
 struct Child_Fields {
     // +0x4   void*                    parent  (evidence: 0x006C2F50)
+    // +0x9   uint8_t                  field_0x09  (evidence: 0x0051E800)
     // +0x28  DWORD                    field_0x28  (evidence: 0x00468730, 0x00468A30)
+    // +0x150 void* field_0x150 (back-link to owner)  (evidence: 0x0051E800)
     // +0x18C Owner*                   owner  (evidence: 0x005A35D0)
 };
 } // namespace lifted_layout

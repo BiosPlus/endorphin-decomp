@@ -36,6 +36,10 @@ struct SubObject_Fields {
     // +0xA0  char                     field_0xA0  (evidence: 0x0079D8B0) // CONFLICT: multiple definitions at +0xA0
     // +0xA0  uint32_t                 field_0xA0  (evidence: 0x00548200) // CONFLICT: multiple definitions at +0xA0
     // +0xAC  void*                    targetObject  (evidence: 0x005A1710)
+    // +0x11C void* field_0x11c (debug-iterator proxy; checks only, not lifted)  (evidence: 0x0051E800)
+    // +0x120 void** field_0x120 (item array begin)  (evidence: 0x0051E800)
+    // +0x124 void** field_0x124 (item array end)  (evidence: 0x0051E800)
+    // +0x12C void* field_0x12c (back-link to owner)  (evidence: 0x0051E800)
     // +0x150 uint32_t                 field_0x150  (evidence: 0x005CC390)
     // +0x154 uint32_t                 field_0x154  (evidence: 0x005CC390)
     // +0x158 uint32_t                 field_0x158  (evidence: 0x005CC390)

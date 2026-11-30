@@ -3993,3 +3993,71 @@ void fn_0051FD80(void* self, uint32_t newCap) {
     recField(self, 0x04) = newAddr;
 }
 } // namespace lift_0051FD80
+
+// [0x0051E800] sub_0051E800 (313 bytes)
+namespace lift_0051E800 {
+// Known callee 0x005011B0: LookupOrThrow_005011B0 (Advances/looks up cursor via ext_00501140 and throws an exception if null.)
+// __thiscall: this in ecx (here self+0x158), one stack argument (key).
+extern void* ext_005011B0(void* self, const void* key);
+// IAT slot of MSVCR80!_invalid_parameter_noinfo (debug-iterator guards; see Notes).
+extern int mem_00925134;
+
+// @name Unknown::bindItemsAndRecurseChildren_0051E800
+// @class Unknown
+// @summary Clears self+0x09, back-links sub-object self+0x154 to self, binds every item in the sub-object's pointer array (virtual slot 9 key -> ext_005011B0 -> item+0x8c), then clears the flag and back-links each child in the self+0x144..0x148 array (stride 0x168) and recurses into each child.
+// @field Unknown +0x09 uint8_t field_0x09
+// @field Unknown +0x144 void* field_0x144 (child array begin)
+// @field Unknown +0x148 void* field_0x148 (child array end)
+// @field Unknown +0x154 void* field_0x154 (sub-object pointer)
+// @field Unknown +0x158 void* field_0x158 (this for ext_005011B0)
+// @field SubObject +0x11C void* field_0x11c (debug-iterator proxy; checks only, not lifted)
+// @field SubObject +0x120 void** field_0x120 (item array begin)
+// @field SubObject +0x124 void** field_0x124 (item array end)
+// @field SubObject +0x12C void* field_0x12c (back-link to owner)
+// @field Item +0x8C void* field_0x8c (result of ext_005011B0)
+// @field Child +0x09 uint8_t field_0x09
+// @field Child +0x150 void* field_0x150 (back-link to owner)
+//
+// Notes:
+//   The original contains many MSVC debug-iterator checks (`cmp` against
+//   [edi+8]/[esi+8] followed by `call [0x925134]` = _invalid_parameter_noinfo).
+//   These are boilerplate guard calls that never fire on valid state, so they
+//   are omitted here along with the mem_00925134 IAT slot they call through.
+//   Loop bounds are re-read from memory where the original re-reads them.
+void fn_0051E800(void* self) {
+    (void)&mem_00925134;  // metadata-only reference; guard calls omitted
+    void* sub = lift_field<void*>(self, 0x154);
+
+    lift_field<uint8_t>(self, 0x09) = 0;
+    lift_field<void*>(sub, 0x12C) = self;
+
+    // Loop 1: for each item pointer in sub->[0x120..0x124) (end re-read each pass).
+    void** slot = lift_field<void**>(sub, 0x120);
+    while (slot != lift_field<void**>(sub, 0x124)) {
+        void* item = *slot;
+        const unsigned char* vtable = *reinterpret_cast<const unsigned char* const*>(item);
+        auto key_fn = reinterpret_cast<void* (*)(void*)>(
+            *reinterpret_cast<void* const*>(vtable + 0x24));
+        void* key = key_fn(item);
+        lift_field<void*>(item, 0x8C) =
+            ext_005011B0(static_cast<char*>(self) + 0x158, key);
+        ++slot;
+    }
+
+    // Loop 2: for each child in self->[0x144..0x148) (stride 0x168, end re-read each pass).
+    uint8_t* child = lift_field<uint8_t*>(self, 0x144);
+    while (child != lift_field<uint8_t*>(self, 0x148)) {
+        lift_field<uint8_t>(child, 0x09) = 0;
+        lift_field<void*>(child, 0x150) = self;
+        child += 0x168;
+    }
+
+    // Loop 3: recurse into each child (end captured once, as in the original).
+    uint8_t* end = lift_field<uint8_t*>(self, 0x148);
+    uint8_t* p = lift_field<uint8_t*>(self, 0x144);
+    while (p != end) {
+        fn_0051E800(p);
+        p += 0x168;
+    }
+}
+} // namespace lift_0051E800
