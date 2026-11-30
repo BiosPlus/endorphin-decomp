@@ -2625,3 +2625,76 @@ extern void __thiscall fn_005B1D60(void* self, float value)
     ext_0065C650(lock);
 }
 } // namespace lift_005B1D60
+
+// [0x005B5260] sub_005B5260 (184 bytes)
+namespace lift_005B5260 {
+// Known callee 0x005739E0: sub_005739E0 (43 bytes). Thiscall on the sub-object at this+0x34
+// with two stack arguments (callee cleans up).
+extern void __thiscall ext_005739E0(void* self, DWORD arg1, DWORD arg2);
+// Known callee 0x005B1140: sub_005B1140 (Stores address of mem_0095F7EC into field at offset +0x0.)
+extern void __fastcall ext_005B1140(void* self);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk to MFC80!ord_764).
+// cdecl: the caller pushes one DWORD and cleans up the stack.
+extern void ext_006A5C5C(DWORD value);
+
+namespace {
+
+// Equivalent of: if (*(base + off) != 0) MFC80_ord_764(*(base + off));
+inline void releaseIfNonZero(void* base, ptrdiff_t off) {
+    const DWORD value = lift_field<DWORD>(base, off);
+    if (value != 0) {
+        ext_006A5C5C(value);
+    }
+}
+
+// Zeroes three consecutive DWORD slots starting at base + off.
+inline void zeroThreeSlots(void* base, ptrdiff_t off) {
+    lift_field<DWORD>(base, off + 0x0) = 0;
+    lift_field<DWORD>(base, off + 0x4) = 0;
+    lift_field<DWORD>(base, off + 0x8) = 0;
+}
+
+} // namespace
+
+// @name Unknown::releaseOwnedHandlesAndReset
+// @class Unknown
+// @summary Releases the non-null DWORD handles held in the object's slot groups (via MFC80 ord_764), clears those slots, and then calls sub_005B1140 on the object. The slot group at +0x34 is handed (as `this`) to sub_005739E0 when its +0x38 member is non-null.
+// @field Unknown +0x08 DWORD field_0x08
+// @field Unknown +0x0C DWORD field_0x0c
+// @field Unknown +0x10 DWORD field_0x10
+// @field Unknown +0x18 DWORD field_0x18
+// @field Unknown +0x1C DWORD field_0x1c
+// @field Unknown +0x20 DWORD field_0x20
+// @field Unknown +0x28 DWORD field_0x28
+// @field Unknown +0x2C DWORD field_0x2c
+// @field Unknown +0x30 DWORD field_0x30
+// @field Unknown +0x38 DWORD field_0x38
+// @field Unknown +0x3C DWORD field_0x3c
+// @field Unknown +0x40 DWORD field_0x40
+void fn_005B5260(void* self) {
+    // edi in the original is this+0x34; it is used as a sub-object base, not dereferenced directly.
+    void* sub = static_cast<uint8_t*>(self) + 0x34;
+
+    if (lift_field<DWORD>(self, 0x38) != 0) {
+        // ext_005739E0(this=sub, eax=[this+0x38], [sub+0x8]) -- arguments read before the call.
+        const DWORD first = lift_field<DWORD>(self, 0x38);
+        const DWORD second = lift_field<DWORD>(sub, 0x8);
+        ext_005739E0(sub, first, second);
+        // The original re-reads [sub+0x4] after the call.
+        ext_006A5C5C(lift_field<DWORD>(sub, 0x4));
+    }
+
+    zeroThreeSlots(sub, 0x4);   // [this+0x38], [this+0x3C], [this+0x40]
+
+    releaseIfNonZero(self, 0x28);
+    zeroThreeSlots(self, 0x28); // [this+0x28], [this+0x2C], [this+0x30]
+
+    releaseIfNonZero(self, 0x18);
+    zeroThreeSlots(self, 0x18); // [this+0x18], [this+0x1C], [this+0x20]
+
+    releaseIfNonZero(self, 0x08);
+    zeroThreeSlots(self, 0x08); // [this+0x08], [this+0x0C], [this+0x10]
+
+    ext_005B1140(self);
+}
+} // namespace lift_005B5260
