@@ -4129,3 +4129,51 @@ void fn_005DC970(void* self, const void* newPath) {
     ext_0065C650(lock);
 }
 } // namespace lift_005DC970
+
+// [0x005DCBC0] sub_005DCBC0 (184 bytes)
+namespace lift_005DCBC0 {
+extern uint32_t ext_00594000(void);
+extern void ext_0065C640(void* self);
+extern void ext_005DC7D0(void* self);
+extern void ext_00547CD0(void* self, void* arg);
+extern void ext_005DC930(void* self);
+extern void* ext_00493EE0(void* ecx);
+extern void ext_0065C650(void* self);
+
+// @name SetEnabledWithLock
+// @summary Stores a boolean flag in self, acquires the global sub-object's lock, initializes or resets the sub-object at +0x1a8 and updates +0x154, dispatches slot 0x154, and releases the lock.
+// @field Unknown +0x154 uint32_t field_0x154
+// @field Unknown +0x1a8 uint8_t field_0x1a8
+// @field Unknown +0x1f0 uint8_t field_0x1f0
+void fn_005DCBC0(void* self, uint8_t flag) {
+    uint32_t root = ext_00594000();
+    void* rootPtr = reinterpret_cast<void*>(static_cast<uintptr_t>(root));
+
+    uint32_t sub = lift_field<uint32_t>(rootPtr, 0x258);
+    void* subPtr = reinterpret_cast<void*>(static_cast<uintptr_t>(sub));
+    uint32_t vtbl = lift_field<uint32_t>(subPtr, 0);
+    void* vtblPtr = reinterpret_cast<void*>(static_cast<uintptr_t>(vtbl));
+
+    auto slot1d8 = reinterpret_cast<void* (*)(void*)>(
+        static_cast<uintptr_t>(lift_field<uint32_t>(vtblPtr, 0x1d8)));
+    void* lock = slot1d8(subPtr);
+
+    ext_0065C640(lock);
+
+    lift_field<uint8_t>(self, 0x1f0) = flag;
+    void* field1a8 = static_cast<uint8_t*>(self) + 0x1a8;
+    void* field154 = reinterpret_cast<void*>(
+        static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x154)));
+
+    if (flag != 0) {
+        ext_005DC7D0(field1a8);
+        ext_00547CD0(field154, field1a8);
+    } else {
+        ext_00547CD0(field154, nullptr);
+        ext_005DC930(field1a8);
+    }
+
+    ext_00493EE0(&lift_field<uint32_t>(rootPtr, 0x258));
+    ext_0065C650(lock);
+}
+} // namespace lift_005DCBC0
