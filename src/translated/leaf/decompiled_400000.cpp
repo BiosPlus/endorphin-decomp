@@ -7406,3 +7406,26 @@ void __thiscall fn_0040BC70(void* self) {
     ext_basic_string_dtor(tmp2);
 }
 } // namespace lift_0040BC70
+
+// [0x0040D6A0]
+namespace lift_0040D6A0 {
+bool __stdcall ext_0040B6B0(const void* str);
+void __thiscall ext_0040BC70(void* self);
+uint8_t __thiscall ext_0040AE20(void* self, const void* arg1);
+
+extern void* (__thiscall *mem_00924FDC)(void* self, const void* rhs);
+
+// @name AssetManager::SetPathAndCheckExists
+// @class AssetManager
+// @summary Rejects known sentinel strings, assigns the path to +0x340, rebuilds derived paths, and checks if asset files exist.
+// @field AssetManager +0x340 std::string field_0x340
+uint8_t __thiscall fn_0040D6A0(void* self, const void* str) {
+    if (ext_0040B6B0(str)) {
+        return 0;
+    }
+
+    mem_00924FDC(static_cast<uint8_t*>(self) + 0x340, str);
+    ext_0040BC70(self);
+    return ext_0040AE20(self, str);
+}
+} // namespace lift_0040D6A0

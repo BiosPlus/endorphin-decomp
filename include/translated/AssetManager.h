@@ -9,5 +9,6 @@
 namespace lifted_layout {
 struct AssetManager_Fields {
     // +0x298 std::string              field_0x298  (evidence: 0x0040AE20)
+    // +0x340 std::string              field_0x340  (evidence: 0x0040D6A0)
 };
 } // namespace lifted_layout
