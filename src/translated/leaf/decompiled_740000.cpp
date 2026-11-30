@@ -1247,3 +1247,60 @@ void* __thiscall fn_0074B010(void* self, void* out, uint32_t index) {
     return out;
 }
 } // namespace lift_0074B010
+
+// [0x00742970]
+namespace lift_00742970 {
+// @name Unknown::PopulateSubObjectArrays
+// @class Unknown
+// @summary Populates sub-object dynamic arrays at +0x8 from this+0x1c8 up to indices in +0x30.
+// @field Unknown +0x1b8 int32_t field_0x1b8
+// @field Unknown +0x1c8 uint32_t* field_0x1c8
+
+extern int32_t __thiscall ext_006FDF30(void* self, uint32_t index);
+extern void* __thiscall ext_006FDF90(void* self, uint32_t ordinal, uint32_t index);
+extern void* __fastcall ext_00715550(void* self);
+extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+
+void __thiscall fn_00742970(void* self, void* arg1) {
+    int32_t count = ext_006FDF30(arg1, 3);
+    if (count <= 1) {
+        return;
+    }
+
+    int32_t total = ext_006FDF30(arg1, 3);
+    if (total <= 0) {
+        return;
+    }
+
+    for (int32_t i = 0; i < total; ++i) {
+        void* entry = ext_006FDF90(arg1, static_cast<uint32_t>(i), 3);
+        void* obj = ext_00715550(entry);
+
+        if (lift_field<int32_t>(obj, 0x4) != 2) {
+            continue;
+        }
+        int32_t self_count = lift_field<int32_t>(self, 0x1b8);
+        if (self_count == 0) {
+            continue;
+        }
+        int32_t obj_count = lift_field<int32_t>(obj, 0x20);
+        if (obj_count <= 0) {
+            continue;
+        }
+
+        void* arr = static_cast<uint8_t*>(obj) + 0x8;
+        int32_t* indices = lift_field<int32_t*>(obj, 0x30);
+
+        for (int32_t j = 0; j < obj_count; ++j) {
+            int32_t target = indices[j];
+            int32_t cur = lift_field<int32_t>(arr, 0x0);
+            while (cur <= target) {
+                uint32_t* src = lift_field<uint32_t*>(self, 0x1c8);
+                uint32_t val = (cur < lift_field<int32_t>(self, 0x1b8)) ? src[cur] : src[0];
+                ext_006D2170(arr, cur, &val);
+                cur = lift_field<int32_t>(arr, 0x0);
+            }
+        }
+    }
+}
+} // namespace lift_00742970
