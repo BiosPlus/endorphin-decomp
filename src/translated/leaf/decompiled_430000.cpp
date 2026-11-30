@@ -11455,3 +11455,43 @@ void fn_00436E50(void* self) {
     }
 }
 } // namespace lift_00436E50
+
+// [0x00436EB0] sub_00436EB0 (101 bytes)
+namespace lift_00436EB0 {
+// Known callee 0x00436070: Unknown::primeAndPollSceneType6_00436070 (Calls the MFC thunk, invokes vtable slot +0xD4 on the object from ext_00465B40, runs ext_00469060 on ext_00465B30's result, invokes vtable slot +0xF4 on a second ext_00465B40 object, then polls ext_00435FF0 on self until it returns false.)
+extern void ext_00436070();
+// Known callee 0x00465B40: sub_00465B40 (Auto-lifted identical-shape clone of 0x00430330 (sub_00430330).)
+extern void* ext_00465B40();
+
+// @name Unknown::dispatchSceneVtableSlots_00436EB0
+// @summary Primes the scene type-6 state, then dispatches vtable slots +0x8C, +0x6C, +0x70 and +0x98 on objects returned by ext_00465B40, using a counter decremented between the +0x6C query and the +0x70 call.
+void fn_00436EB0(void* self) {
+    (void)self;
+
+    ext_00436070();
+
+    // Slot +0x8C: no arguments, result unused.
+    void* obj = ext_00465B40();
+    void* vt = lift_field<void*>(obj, 0);
+    reinterpret_cast<void (*)(void*)>(lift_field<void*>(vt, 0x8C))(obj);
+
+    // Slot +0x6C: takes &counter, returns bool.
+    int32_t counter = 0;
+    obj = ext_00465B40();
+    vt = lift_field<void*>(obj, 0);
+    const bool more = reinterpret_cast<bool (*)(void*, int32_t*)>(lift_field<void*>(vt, 0x6C))(obj, &counter);
+
+    if (more && counter > 0) {
+        counter -= 1;
+        // Slot +0x70: takes the decremented counter by value.
+        obj = ext_00465B40();
+        vt = lift_field<void*>(obj, 0);
+        reinterpret_cast<void (*)(void*, int32_t)>(lift_field<void*>(vt, 0x70))(obj, counter);
+    }
+
+    // Slot +0x98: takes the constant 5.
+    obj = ext_00465B40();
+    vt = lift_field<void*>(obj, 0);
+    reinterpret_cast<void (*)(void*, int32_t)>(lift_field<void*>(vt, 0x98))(obj, 5);
+}
+} // namespace lift_00436EB0
