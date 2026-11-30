@@ -7468,3 +7468,84 @@ void* __thiscall fn_00570A90(void* self, void* dst) {
     return dst;
 }
 } // namespace lift_00570A90
+
+// [0x00577600]
+namespace lift_00577600 {
+// @name sub_00577600
+// @summary Look up a sentinel node in arg1, advance to a matching child element, and dispatch transform registration or log an error
+// @field Unknown +0x27c void* field_0x27c
+
+
+void* mem_00924FE8;
+void* mem_00924FF0;
+void* mem_00925134;
+void* mem_00924E90;
+void* mem_00924FA0;
+void* mem_00924E98;
+void* mem_00924FF4;
+
+uint32_t __thiscall ext_0063F530(uint32_t self, const char* key, uint32_t a2, uint32_t a3);
+void __thiscall ext_00427A60(void* iter);
+void __thiscall ext_005749F0(void* self, void* arg1, uint32_t arg2);
+void __thiscall ext_00576EE0(void* self, void* arg1, uint32_t arg2);
+void* __cdecl ext_00435D00(void* os, const char* str);
+
+struct CheckedVecIter_00577600 {
+    uint32_t container0;
+    uint32_t container1;
+    uint32_t ptr;
+};
+
+static bool is_sentinel_node_00577600(uint32_t addr) {
+    return addr == 0x00B53A34u || addr == 0x00B53B30u || addr == 0x00B53AB0u ||
+           addr == 0x00B53A70u || addr == 0x00B53AF0u;
+}
+
+void __thiscall sub_00577600(void* self, uint32_t arg1) {
+    uint8_t* obj = reinterpret_cast<uint8_t*>(self);
+    void* field_27c = obj + 0x27c;
+    uint32_t vtbl_27c = *reinterpret_cast<uint32_t*>(field_27c);
+    auto vfunc_84 = reinterpret_cast<void(__thiscall*)(void*)>(
+        *reinterpret_cast<uint32_t*>(vtbl_27c + 0x84));
+    vfunc_84(field_27c);
+
+    uint8_t local_str[28];
+    reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FE8)(local_str);
+
+    const char* key = reinterpret_cast<const char*(__thiscall*)(void*)>(mem_00924FF0)(
+        reinterpret_cast<void*>(0x00B3D490u));
+    uint32_t node = ext_0063F530(arg1, key, 0, 1);
+
+    if (is_sentinel_node_00577600(node)) {
+        node = 0x00B53B30u;
+    }
+
+    if (is_sentinel_node_00577600(node)) {
+        void* os = ext_00435D00(mem_00924FA0, reinterpret_cast<const char*>(0x0095996Cu));
+        reinterpret_cast<void*(__thiscall*)(void*, void*)>(mem_00924E98)(os, mem_00924E90);
+    } else {
+        uint32_t begin_ptr = *reinterpret_cast<uint32_t*>(node + 0x28);
+        uint32_t end_ptr = *reinterpret_cast<uint32_t*>(node + 0x2c);
+        uint32_t vec_ptr = node + 0x24;
+        if (begin_ptr > end_ptr) {
+            reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+        }
+
+        CheckedVecIter_00577600 it{vec_ptr, vec_ptr, begin_ptr};
+        ext_00427A60(&it);
+        ext_005749F0(self, field_27c, 0x00B3D490u);
+
+        if (it.container1 == 0) {
+            reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+        }
+        uint32_t vec_end = *reinterpret_cast<uint32_t*>(it.container1 + 0x8);
+        if (it.ptr >= vec_end) {
+            reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+        }
+        uint32_t elem = *reinterpret_cast<uint32_t*>(it.ptr);
+        ext_00576EE0(self, field_27c, elem);
+    }
+
+    reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4)(local_str);
+}
+} // namespace lift_00577600
