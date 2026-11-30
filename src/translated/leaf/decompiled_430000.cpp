@@ -8613,3 +8613,88 @@ void fn_00431050(void* self) {
     ext_006A64FC(self);
 }
 } // namespace lift_00431050
+
+// [0x0043D620]
+namespace lift_0043D620 {
+extern uint32_t mem_00925134; // MSVCR80!_invalid_parameter_noinfo
+extern uint32_t mem_00925628; // USER32!PtInRect
+
+struct Rect32 {
+    int32_t left;
+    int32_t top;
+    int32_t right;
+    int32_t bottom;
+};
+
+struct Point32 {
+    int32_t x;
+    int32_t y;
+};
+
+// @name findItemAtPoint
+// @summary Iterates a std::deque of item pointers and returns the first active item whose rect contains the given point.
+// @field Class +0xb0 uint32_t field_0xb0
+// @field Class +0xb4 uint32_t deque_map
+// @field Class +0xb8 uint32_t deque_mapsize
+// @field Class +0xbc uint32_t deque_myoff
+// @field Class +0xc0 uint32_t deque_mysize
+void* __thiscall sub_0043D620(void* self, const Point32* pt) {
+    using InvalidParamFn = void (__cdecl*)();
+    using PtInRectFn = int32_t (__stdcall*)(const Rect32*, int32_t, int32_t);
+
+    auto* invalid_param = reinterpret_cast<InvalidParamFn>(mem_00925134);
+    uint8_t* deque_base = static_cast<uint8_t*>(self) + 0xb0;
+
+    uint32_t idx = lift_field<uint32_t>(self, 0xbc);
+    uint32_t end_init = idx + lift_field<uint32_t>(self, 0xc0);
+    if (idx > end_init) {
+        invalid_param();
+    }
+
+    while (true) {
+        uint32_t myoff = lift_field<uint32_t>(deque_base, 0x0c);
+        uint32_t end = myoff + lift_field<uint32_t>(deque_base, 0x10);
+        if (myoff > end) {
+            invalid_param();
+        }
+        if (idx == end) {
+            return nullptr;
+        }
+
+        uint32_t cur_end = lift_field<uint32_t>(deque_base, 0x10) + lift_field<uint32_t>(deque_base, 0x0c);
+        if (idx >= cur_end) {
+            reinterpret_cast<InvalidParamFn>(mem_00925134)();
+        }
+
+        uint32_t block = idx >> 2;
+        uint32_t offset = idx & 3;
+        uint32_t mapsize = lift_field<uint32_t>(deque_base, 0x08);
+        if (mapsize <= block) {
+            block -= mapsize;
+        }
+
+        void*** map = lift_field<void***>(deque_base, 0x04);
+        void* item = map[block][offset];
+
+        if (lift_field<uint8_t>(item, 0x34) != 0) {
+            Rect32 rect;
+            rect.left = lift_field<int32_t>(item, 0x3c);
+            rect.top = lift_field<int32_t>(item, 0x40);
+            rect.right = lift_field<int32_t>(item, 0x44);
+            rect.bottom = lift_field<int32_t>(item, 0x48);
+
+            auto pt_in_rect = reinterpret_cast<PtInRectFn>(mem_00925628);
+            if (pt_in_rect(&rect, pt->x, pt->y) != 0) {
+                return item;
+            }
+        }
+
+        uint32_t next_end = lift_field<uint32_t>(deque_base, 0x10) + lift_field<uint32_t>(deque_base, 0x0c);
+        if (idx >= next_end) {
+            reinterpret_cast<InvalidParamFn>(mem_00925134)();
+        }
+        invalid_param = reinterpret_cast<InvalidParamFn>(mem_00925134);
+        idx += 1;
+    }
+}
+} // namespace lift_0043D620
