@@ -5011,3 +5011,84 @@ void* __thiscall fn_00453390(void* self, void* out_str, const void* key) {
     return out_str;
 }
 } // namespace lift_00453390
+
+// [0x00453430]
+namespace lift_00453430 {
+extern void ext_008B6151(void);
+extern void ext_00495F90(void* out_vec, const void* target_name, void* container);
+extern void ext_006A5C5C(void* ptr);
+
+extern void* mem_00924FC8;
+extern void* mem_00A34650;
+extern void* mem_00925134;
+extern void* mem_00924FE0;
+extern void* mem_00924FB0;
+extern void* mem_00924FF4;
+
+// @name isNameValidAndUnique
+// @summary Checks whether the string at +0xb0 is non-empty, not equal to the default sentinel, and not equal to any matching element's name.
+// @field Self +0x74 void* field_0x74
+// @field Self +0x94 uint8_t[0x1C] field_0x94
+// @field Self +0xb0 uint8_t[0x1C] field_0xb0
+bool __thiscall fn_00453430(void* self) {
+    (void)ext_008B6151;
+    struct MsvcVec {
+        uint32_t pad;
+        uint8_t* begin;
+        uint8_t* end;
+        uint8_t* end_cap;
+    };
+
+    using StrNeqCStrFn = uint8_t(__cdecl*)(const void*, const char*);
+    using StrNeqStrFn = uint8_t(__cdecl*)(const void*, const void*);
+    using CopyCtorFn = void(__thiscall*)(void*, const void*);
+    using DtorFn = void(__thiscall*)(void*);
+    using InvalidParamFn = void(__cdecl*)();
+
+    auto* base = static_cast<uint8_t*>(self);
+    MsvcVec vec{};
+    ext_00495F90(&vec, base + 0x94, *reinterpret_cast<void**>(base + 0x74));
+
+    const void* name_str = base + 0xB0;
+    auto neq_cstr = reinterpret_cast<StrNeqCStrFn>(mem_00924FC8);
+    bool valid = neq_cstr(name_str, reinterpret_cast<const char*>(0x00928B5D)) != 0 &&
+                 neq_cstr(name_str, *reinterpret_cast<const char* const*>(mem_00A34650)) != 0;
+
+    auto invalid_param = reinterpret_cast<InvalidParamFn>(mem_00925134);
+    uint8_t* it = vec.begin;
+    if (it > vec.end) {
+        invalid_param();
+    }
+
+    for (;;) {
+        if (vec.begin > vec.end) {
+            invalid_param();
+        }
+        if (it == vec.end) {
+            break;
+        }
+        if (valid) {
+            if (it >= vec.end) {
+                invalid_param();
+            }
+            uint8_t temp_str[0x1C]{};
+            reinterpret_cast<CopyCtorFn>(mem_00924FE0)(temp_str, it);
+            valid = reinterpret_cast<StrNeqStrFn>(mem_00924FB0)(name_str, temp_str) != 0;
+            reinterpret_cast<DtorFn>(mem_00924FF4)(temp_str);
+        }
+        if (it >= vec.end) {
+            invalid_param();
+        }
+        it += 0x1C;
+    }
+
+    if (vec.begin != nullptr) {
+        for (uint8_t* cur = vec.begin; cur != vec.end; cur += 0x1C) {
+            reinterpret_cast<DtorFn>(mem_00924FF4)(cur);
+        }
+        ext_006A5C5C(vec.begin);
+    }
+
+    return valid;
+}
+} // namespace lift_00453430
