@@ -3272,3 +3272,43 @@ bool fn_0069C400(void* self, char** cursor) {
     }
 }
 } // namespace lift_0069C400
+
+// [0x00697290]
+namespace lift_00697290 {
+// @name sub_00697290
+// @summary Constructor-style init: initializes two StringPairContainer and two PropertyManager sub-objects, zeroes three fields, and registers containers with managers.
+// @field Self +0x00 StringPairContainer field_0x00
+// @field Self +0x2C StringPairContainer field_0x2C
+// @field Self +0x58 Properties::PropertyManager field_0x58
+// @field Self +0xD4 Properties::PropertyManager field_0xD4
+// @field Self +0x154 uint32_t field_0x154
+// @field Self +0x158 uint32_t field_0x158
+// @field Self +0x15C uint32_t field_0x15C
+
+
+extern void* ext_004F04A0(void* self);
+extern void* ext_006775F0(void* self, uint32_t a1, uint32_t a2);
+extern void ext_00678100(void* self, void* a1);
+
+void* fn_00697290(void* self, uint32_t a1, uint32_t a2) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    void* pair0 = self;
+    void* pair1 = base + 0x2C;
+    void* mgr0 = base + 0x58;
+    void* mgr1 = base + 0xD4;
+
+    ext_004F04A0(pair0);
+    ext_004F04A0(pair1);
+    ext_006775F0(mgr0, a1, a2);
+    ext_006775F0(mgr1, a1, a2);
+
+    lift_field<uint32_t>(self, 0x154) = 0;
+    lift_field<uint32_t>(self, 0x158) = 0;
+    lift_field<uint32_t>(self, 0x15C) = 0;
+
+    ext_00678100(mgr0, pair0);
+    ext_00678100(mgr1, pair1);
+
+    return self;
+}
+} // namespace lift_00697290
