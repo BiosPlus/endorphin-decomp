@@ -1583,3 +1583,161 @@ void* fn_00535D70(void* self, int32_t a1, int32_t a2) {
     return buf;
 }
 } // namespace lift_00535D70
+
+// [0x005366B0] OglRenderer::vfunc_107 (886 bytes)
+namespace lift_005366B0 {
+// Known callee 0x00536600: VectorU8::resize (resizes a std::vector<uint8_t> to n bytes, filling with value)
+extern void ext_00536600(void* vec, uint32_t n, uint8_t value);
+// Known callee 0x00532C90: this-adjustor thunk (this += 0x9C) tail-calling sub_00541000 (relayout of viewport manager)
+extern void __thiscall ext_00532C90(void* self, int32_t w, int32_t h);
+// Unnamed thiscall helpers (sub_005348E0 / sub_00534060): draw one pane's contents with a state mask
+extern void __thiscall ext_005348E0(void* self, uint8_t* pane, uint32_t mask);
+extern void __thiscall ext_00534060(void* self, uint8_t* pane, uint32_t mask);
+// Known callee 0x005409C0: ViewportLayout::drawCrosshairAndActiveQuad
+extern void __thiscall ext_005409C0(void* vm);
+// Unnamed thiscall (sub_005297C0): writes the captured RGB buffer to the given path
+extern void __thiscall ext_005297C0(void* writer, const char* path, int32_t w, int32_t h,
+                                        int32_t bpp, int32_t a6, int32_t a7, uint8_t* pixels);
+// Known callee 0x00435D00: ostreamInsertCString (inserts a C-string into an ostream, returns the stream)
+extern void* ext_00435D00(void* os, const char* s);
+// Known callee 0x00541220: ViewportManager::setSplitViewAndRelayout
+extern void __thiscall ext_00541220(void* vm, uint32_t splitFlag);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk, used here to free the pixel buffer)
+extern void ext_006A5C5C(void* p);
+
+// IAT slots (OPENGL32 / KERNEL32 / MSVCR80 / MSVCP80 imports).
+extern int mem_00925474;
+extern int mem_0092544C;
+extern int mem_00925440;
+extern int mem_00924248;
+extern int mem_00925400;
+extern int mem_009253FC;
+extern int mem_009253D8;
+extern int mem_009253D4;
+extern int mem_00925134;
+extern int mem_00925470;
+extern int mem_00924E90;
+extern int mem_00924FA0;
+extern int mem_00924E98;
+// String literals pushed by address.
+extern const char mem_00954B10[];
+extern const char mem_00954B18[];
+
+// Reads a function pointer out of an IAT slot.
+template <typename Fn>
+static inline Fn iat_fn(const int& slot) {
+    return reinterpret_cast<Fn>(*reinterpret_cast<void* const*>(&slot));
+}
+
+// Reads a data-import pointer (e.g. std::cout) out of an IAT slot.
+static inline void* iat_ptr(const int& slot) {
+    return *reinterpret_cast<void* const*>(&slot);
+}
+
+// Virtual call through the vtable of obj; byteOffset is the 32-bit MSVC slot offset.
+static inline void vcall_slot(void* obj, uint32_t byteOffset) {
+    void** vtable = *reinterpret_cast<void***>(obj);
+    reinterpret_cast<void(__thiscall*)(void*)>(vtable[byteOffset / sizeof(void*)])(obj);
+}
+
+// @name OglRenderer::renderAndCaptureToFile
+// @class OglRenderer
+// @summary Renders the viewport (whole, or each of 4 panes when the split-view flag at +0x1A4 is set), reads back the RGB framebuffer with glReadPixels, saves it to the given path, and prints the path to std::cout.
+// @field OglRenderer +0x00 void* vtable
+// @field OglRenderer +0x9C void* field_0x9C (embedded ViewportManager subobject; passed as this to ext_005409C0 / ext_00541220)
+// @field OglRenderer +0xA4 void* pane0_object (pane array, stride 0x3C, 4 entries; object pointer whose vfunc_4 is called)
+// @field OglRenderer +0xA8 int32_t pane0_x0
+// @field OglRenderer +0xAC int32_t pane0_y0
+// @field OglRenderer +0xB0 int32_t pane0_x1
+// @field OglRenderer +0xB4 int32_t pane0_y1
+// @field OglRenderer +0x194 uint32_t active_pane (ViewportManager +0xF8)
+// @field OglRenderer +0x198 uint32_t last_pane (ViewportManager +0xFC)
+// @field OglRenderer +0x1A4 uint32_t split_view_flag
+// @field OglRenderer +0x418 void* capture_writer (sub-object used as this for ext_005297C0)
+void __thiscall fn_005366B0(void* self, int32_t width, int32_t height, const char* path) {
+    // std::vector<uint8_t> local: MSVC layout (begin, end, capacity).
+    struct VectorU8 {
+        uint8_t* begin;
+        uint8_t* end;
+        uint8_t* cap;
+    };
+    VectorU8 pixels{nullptr, nullptr, nullptr};
+    int32_t vp[4] = {0, 0, 0, 0};  // glGetIntegerv(GL_VIEWPORT): x, y, w, h
+
+    vcall_slot(self, 0x1DC);  // this->vfunc_119()
+    iat_fn<void(__stdcall*)(uint32_t, int32_t*)>(mem_00925474)(0x0BA2, vp);
+
+    if (width == -1) width = vp[2];
+    if (height == -1) height = vp[3];
+
+    // Resize pixel buffer to width * height * 3 (RGB) if the size differs.
+    uint32_t curSize = pixels.begin ? static_cast<uint32_t>(pixels.end - pixels.begin) : 0u;
+    uint32_t needed = static_cast<uint32_t>(width * height) * 3u;
+    if (needed != curSize) ext_00536600(&pixels, needed, 0);
+
+    const int32_t splitFlag = lift_field<int32_t>(self, 0x1A4);
+    iat_fn<void(__stdcall*)(uint32_t)>(mem_0092544C)(0x0405);  // glReadBuffer(GL_BACK)
+    iat_fn<void(__stdcall*)(uint32_t)>(mem_00925440)(0x4100);  // glClear(COLOR|DEPTH)
+    ext_00532C90(self, width, height);
+    iat_fn<void(__stdcall*)(uint32_t)>(mem_00924248)(50);      // Sleep(50)
+
+    const uint32_t active = lift_field<uint32_t>(self, 0x194);
+    lift_field<uint32_t>(self, 0x198) = active;
+
+    auto paneAt = [&](uint32_t n) -> uint8_t* {
+        return static_cast<uint8_t*>(self) + 0xA4 + 60u * n;
+    };
+    auto drawPane = [&](uint8_t* b) {
+        const int32_t x0 = lift_field<int32_t>(b, 4);
+        const int32_t y0 = lift_field<int32_t>(b, 8);
+        const int32_t w = lift_field<int32_t>(b, 0x0C) - x0;
+        const int32_t h = lift_field<int32_t>(b, 0x10) - y0;
+        iat_fn<void(__stdcall*)(int32_t, int32_t, int32_t, int32_t)>(mem_00925400)(x0, y0, w, h);  // glViewport
+        iat_fn<void(__stdcall*)(int32_t, int32_t, int32_t, int32_t)>(mem_009253FC)(x0, y0, w, h);  // glScissor
+        iat_fn<void(__stdcall*)(uint32_t)>(mem_009253D8)(0x1701);  // glMatrixMode(GL_PROJECTION)
+        iat_fn<void(__stdcall*)(void)>(mem_009253D4)();            // glLoadIdentity()
+        vcall_slot(lift_field<void*>(b, 0), 0x10);                 // (*pane)->vfunc_4()
+    };
+
+    if (splitFlag == 0) {
+        uint8_t* b = paneAt(active);
+        drawPane(b);
+        ext_005348E0(self, b, 0x1C00);
+        ext_00534060(self, b, 0x1C00);
+    } else {
+        for (uint32_t i = 0; i < 4; ++i) {
+            uint8_t* b = paneAt(i);
+            lift_field<uint32_t>(self, 0x198) = i;
+            drawPane(b);
+            ext_005348E0(self, b, 0x1C00);
+            ext_00534060(self, b, 0x1C00);
+        }
+    }
+
+    uint8_t* vm = static_cast<uint8_t*>(self) + 0x9C;
+    ext_005409C0(vm);
+
+    iat_fn<void(__stdcall*)(uint32_t)>(mem_0092544C)(0x0405);  // glReadBuffer(GL_BACK)
+    uint8_t* data = pixels.begin;
+    if (!(data < pixels.end)) iat_fn<void(__cdecl*)(void)>(mem_00925134)();  // _invalid_parameter_noinfo
+    iat_fn<void(__stdcall*)(int32_t, int32_t, int32_t, int32_t, uint32_t, uint32_t, void*)>(mem_00925470)(
+        0, 0, width, height, 0x1907 /* GL_RGB */, 0x1401 /* GL_UNSIGNED_BYTE */, data);
+    data = pixels.begin;
+    if (!(data < pixels.end)) iat_fn<void(__cdecl*)(void)>(mem_00925134)();  // _invalid_parameter_noinfo
+
+    ext_005297C0(static_cast<uint8_t*>(self) + 0x418, path, width, height, 0x18, 0, 0, data);
+
+    void* cout = iat_ptr(mem_00924FA0);
+    void* endlFn = iat_ptr(mem_00924E90);
+    void* s = ext_00435D00(cout, mem_00954B10);
+    s = ext_00435D00(s, path);
+    s = ext_00435D00(s, mem_00954B18);
+    iat_fn<void*(__thiscall*)(void*, void*)>(mem_00924E98)(s, endlFn);  // << std::endl
+
+    ext_00541220(vm, static_cast<uint32_t>(splitFlag));
+    ext_00532C90(self, vp[2], vp[3]);
+    vcall_slot(self, 0x1E0);  // this->vfunc_120()
+
+    if (pixels.begin) ext_006A5C5C(pixels.begin);
+}
+} // namespace lift_005366B0

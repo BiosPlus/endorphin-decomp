@@ -10,7 +10,7 @@
 // Recovered field layout for OglRenderer:
 namespace lifted_layout {
 struct OglRenderer_Fields {
-    // +0x0   void*                    vtable  (evidence: 0x00533100, 0x005333C0, 0x00535D70, 0x005373F0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    vtable  (evidence: 0x00533100, 0x005333C0, 0x00535D70, 0x005366B0, 0x005373F0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void**                   vtable  (evidence: 0x00533480, 0x00533BC0, 0x005372F0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 vtable_0x00  (evidence: 0x00536AB0) // CONFLICT: multiple definitions at +0x0
     // +0x4   uint8_t                  running_flag  (evidence: 0x00537950)
@@ -33,19 +33,28 @@ struct OglRenderer_Fields {
     // +0x64  uint8_t                  field_0x64  (evidence: 0x00536AB0)
     // +0x80  uint32_t                 field_0x80  (evidence: 0x005353F0, 0x00535610, 0x00545B80, 0x005FF1C0) // CONFLICT: multiple definitions at +0x80
     // +0x80  uint8_t                  field_0x80  (evidence: 0x00536AB0) // CONFLICT: multiple definitions at +0x80
+    // +0x9C  void* field_0x9C (embedded ViewportManager subobject; passed as this to ext_005409C0 / ext_00541220)  (evidence: 0x005366B0) // CONFLICT: multiple definitions at +0x9C
     // +0x9C  uint8_t                  field_0x9C  (evidence: 0x00536AB0) // CONFLICT: multiple definitions at +0x9C
     // +0x9C  void*                    field_0x9C  (evidence: 0x00533D10, 0x00535D70) // CONFLICT: multiple definitions at +0x9C
     // +0x9C  void*                    field_0x9c  (evidence: 0x00533C50) // CONFLICT: multiple definitions at +0x9C
     // +0x9C  void* field_0x9C (embedded subobject; its first dword is the vtable pointer)  (evidence: 0x00533C70) // CONFLICT: multiple definitions at +0x9C
-    // +0xA4  void*                    field_0xA4  (evidence: 0x00535D70)
-    // +0xA8  int32_t                  field_0xA8  (evidence: 0x00535D70)
-    // +0xAC  int32_t                  field_0xAC  (evidence: 0x00535D70)
-    // +0xB0  int32_t                  field_0xB0  (evidence: 0x00535D70)
-    // +0xB4  int32_t                  field_0xB4  (evidence: 0x00535D70)
+    // +0xA4  void* pane0_object (pane array, stride 0x3C, 4 entries; object pointer whose vfunc_4 is called)  (evidence: 0x005366B0) // CONFLICT: multiple definitions at +0xA4
+    // +0xA4  void*                    field_0xA4  (evidence: 0x00535D70) // CONFLICT: multiple definitions at +0xA4
+    // +0xA8  int32_t                  field_0xA8  (evidence: 0x00535D70) // CONFLICT: multiple definitions at +0xA8
+    // +0xA8  int32_t                  pane0_x0  (evidence: 0x005366B0) // CONFLICT: multiple definitions at +0xA8
+    // +0xAC  int32_t                  field_0xAC  (evidence: 0x00535D70) // CONFLICT: multiple definitions at +0xAC
+    // +0xAC  int32_t                  pane0_y0  (evidence: 0x005366B0) // CONFLICT: multiple definitions at +0xAC
+    // +0xB0  int32_t                  field_0xB0  (evidence: 0x00535D70) // CONFLICT: multiple definitions at +0xB0
+    // +0xB0  int32_t                  pane0_x1  (evidence: 0x005366B0) // CONFLICT: multiple definitions at +0xB0
+    // +0xB4  int32_t                  field_0xB4  (evidence: 0x00535D70) // CONFLICT: multiple definitions at +0xB4
+    // +0xB4  int32_t                  pane0_y1  (evidence: 0x005366B0) // CONFLICT: multiple definitions at +0xB4
     // +0xB8  uint8_t                  table_0xB8  (evidence: 0x00536D00, 0x00536E20)
-    // +0x194 uint32_t                 field_0x194  (evidence: 0x00535D70, 0x00536D00, 0x00536E20)
-    // +0x198 uint32_t                 field_0x198  (evidence: 0x00535D70)
-    // +0x1A4 uint32_t                 field_0x1A4  (evidence: 0x00535D70)
+    // +0x194 uint32_t active_pane (ViewportManager +0xF8)  (evidence: 0x005366B0) // CONFLICT: multiple definitions at +0x194
+    // +0x194 uint32_t                 field_0x194  (evidence: 0x00535D70, 0x00536D00, 0x00536E20) // CONFLICT: multiple definitions at +0x194
+    // +0x198 uint32_t last_pane (ViewportManager +0xFC)  (evidence: 0x005366B0) // CONFLICT: multiple definitions at +0x198
+    // +0x198 uint32_t                 field_0x198  (evidence: 0x00535D70) // CONFLICT: multiple definitions at +0x198
+    // +0x1A4 uint32_t                 field_0x1A4  (evidence: 0x00535D70) // CONFLICT: multiple definitions at +0x1A4
+    // +0x1A4 uint32_t                 split_view_flag  (evidence: 0x005366B0) // CONFLICT: multiple definitions at +0x1A4
     // +0x1C4 void*                    field_0x1C4  (evidence: 0x00533480)
     // +0x1C8 void*                    field_0x1C8  (evidence: 0x00533480)
     // +0x1D9 uint8_t                  field_0x1D9  (evidence: 0x00536D90)
@@ -102,6 +111,7 @@ struct OglRenderer_Fields {
     // +0x400 float                    field_0x400  (evidence: 0x00533AE0, 0x00535610, 0x00545B80, 0x005FF1C0)
     // +0x404 float                    field_0x404  (evidence: 0x00533AC0, 0x00535610, 0x00545B80, 0x005FF1C0)
     // +0x408 float                    field_0x408  (evidence: 0x00533AD0, 0x00535610, 0x00545B80, 0x005FF1C0)
+    // +0x418 void* capture_writer (sub-object used as this for ext_005297C0)  (evidence: 0x005366B0)
     // +0x42C uint32_t                 field_0x42C  (evidence: 0x00536AB0) // CONFLICT: multiple definitions at +0x42C
     // +0x42C uint8_t                  field_0x42C  (evidence: 0x00533BC0) // CONFLICT: multiple definitions at +0x42C
     // +0x430 uint8_t                  field_0x430  (evidence: 0x005332A0, 0x00533340, 0x00533380, 0x005333C0, 0x00533400, 0x00533480, 0x00535400)
