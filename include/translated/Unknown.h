@@ -2150,6 +2150,7 @@ struct Unknown_Fields {
     // +0xAC  void*                    pending_subobject  (evidence: 0x0072DAD0) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  uint32_t field_0xac (read from the sub-object at self+0x158, not from self)  (evidence: 0x005B6FE0, 0x005B7040) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  FILE*                    stream  (evidence: 0x007643C0) // CONFLICT: multiple definitions at +0xAC
+    // +0xAC  void*                    subobj  (evidence: 0x00737050) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    subobjHolder  (evidence: 0x00755D70, 0x007752E0) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    subobject  (evidence: 0x0072DBB0) // CONFLICT: multiple definitions at +0xAC
     // +0xAD  BYTE                     field_0xAD  (evidence: 0x004A8D00)
@@ -3202,6 +3203,7 @@ struct Unknown_Fields {
     // +0x4F4 void                     field_0x4f4  (evidence: 0x004804A0)
     // +0x518 DWORD                    field_0x518  (evidence: 0x00702790)
     // +0x531 uint8_t                  field_0x531  (evidence: 0x00434610)
+    // +0x540 int32_t                  state  (evidence: 0x00737050)
     // +0x550 uint8_t[] field_0x550 (address only; passed as self to ext_005A1E90)  (evidence: 0x005A34C0, 0x005A3500, 0x005A3540)
     // +0x55C uint8_t[8] field_0x55c (address only; passed as self to list callees)  (evidence: 0x005A4FE0, 0x005A5110)
     // +0x560 void*                    field_0x560  (evidence: 0x005A4FE0, 0x005A5110)

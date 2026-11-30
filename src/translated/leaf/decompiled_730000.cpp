@@ -687,3 +687,55 @@ extern void __thiscall fn_00732BF0(void* self, void* out) {
     }
 }
 } // namespace lift_00732BF0
+
+// [0x00737050] sub_00737050 (208 bytes)
+namespace lift_00737050 {
+// Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk forwarding to sub_006B9970.)
+extern void ext_006B9D70(void* self);
+// Known callee 0x006B9D80: Unknown::initAssignCString_006B9D80 (Zero-initializes the object, assigns the C string argument to it, and returns this.)
+extern void* ext_006B9D80(void* self, const char* s);
+// Known callee 0x006BA660: String::compare (Compare this string's buffer with another C-string, treating null pointers as mem_00B5D2C0)
+extern int32_t ext_006BA660(void* self, const char* other);
+// Known callee 0x00726AA0: selectKeyAndFetchOrDefault (If key selection succeeds, fetches a value then finalizes and returns it; otherwise returns the default argument.)
+extern uint32_t ext_00726AA0(void* self, uint32_t key, uint32_t defaultValue);
+
+// Data referenced by the original asm: default string 0x00B5D2C0, key 0x00AAD950, and comparison literals 0x00AAD944 / 0x00AAD934 / 0x00AAD928.
+extern char mem_00B5D2C0[];
+extern char mem_00AAD950[];
+extern char mem_00AAD944[];
+extern char mem_00AAD934[];
+extern char mem_00AAD928[];
+
+// @name Unknown::classifyKeyIntoState_00737050
+// @class Unknown
+// @summary Fetches a string from this->+0xAC+4 via selectKeyAndFetchOrDefault (default mem_00B5D2C0), compares it against three literals, and stores 0, 1 or 2 into out+0x540; always returns true.
+// @field Unknown +0xac void* subobj
+// @field Unknown +0x540 int32_t state
+bool fn_00737050(void* self, void* out) {
+    void* subobj = lift_field<void*>(self, 0xac);
+    void* selector = static_cast<unsigned char*>(subobj) + 4;
+
+    // Original passes the literal VAs as 32-bit integers.
+    uint32_t key = ext_00726AA0(selector,
+                                static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AAD950)),
+                                static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00B5D2C0)));
+
+    // Frame slot used as a temporary string object (original [esp+0x00 .. esp+0x4c)).
+    alignas(8) unsigned char strTmp[0x4c];
+    ext_006B9D80(strTmp, reinterpret_cast<const char*>(static_cast<uintptr_t>(key)));
+
+    int32_t& state = lift_field<int32_t>(out, 0x540);
+    if (ext_006BA660(strTmp, mem_00AAD944) == 0) {
+        state = 0;
+    } else if (ext_006BA660(strTmp, mem_00AAD934) == 0) {
+        state = 1;
+    } else if (ext_006BA660(strTmp, mem_00AAD928) == 0) {
+        state = 2;
+    } else {
+        state = 0;
+    }
+
+    ext_006B9D70(strTmp);
+    return true;
+}
+} // namespace lift_00737050
