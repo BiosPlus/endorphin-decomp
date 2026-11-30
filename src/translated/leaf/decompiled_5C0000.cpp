@@ -4843,3 +4843,43 @@ void __thiscall fn_005CDF00(void* self, const char* name) {
     reinterpret_cast<StringDtor>(mem_00924FF4)(str_buf);
 }
 } // namespace lift_005CDF00
+
+// [0x005C1250]
+namespace lift_005C1250 {
+extern void ext_00401D20(void* thisPtr);
+extern void ext_005A6650(void* self);
+extern void ext_006246B0(void* self);
+
+// @name ObjectDerived::~ObjectDerived_scalar
+// @class ObjectDerived
+// @summary Destructor: resets vtables, clears range at +0x174, releases owned nodes at +0x168/+0x15C, deletes owned object at +0x158, then runs base destructor.
+// @field ObjectDerived +0x00 void* vtable0
+// @field ObjectDerived +0x04 void* vtable1
+// @field ObjectDerived +0x08 void* vtable2
+// @field ObjectDerived +0x0C void* vtable3
+// @field ObjectDerived +0x150 void* vtable4
+// @field ObjectDerived +0x154 void* vtable5
+// @field ObjectDerived +0x158 void* ownedObject
+// @field ObjectDerived +0x15C unsigned char ownedNodeA
+// @field ObjectDerived +0x168 unsigned char ownedNodeB
+// @field ObjectDerived +0x174 unsigned char ownedRange
+void sub_005C1250(void* thisPtr) {
+    char* self = static_cast<char*>(thisPtr);
+    *reinterpret_cast<unsigned*>(self + 0x00) = 0x962f64;
+    *reinterpret_cast<unsigned*>(self + 0x04) = 0x962f1c;
+    *reinterpret_cast<unsigned*>(self + 0x08) = 0x962edc;
+    *reinterpret_cast<unsigned*>(self + 0x0C) = 0x962e8c;
+    *reinterpret_cast<unsigned*>(self + 0x150) = 0x962e78;
+    *reinterpret_cast<unsigned*>(self + 0x154) = 0x962e70;
+    ext_006246B0(self + 0x174);
+    ext_005A6650(self + 0x168);
+    ext_005A6650(self + 0x15C);
+    void** obj = *reinterpret_cast<void***>(self + 0x158);
+    if (obj) {
+        typedef void(__thiscall* DtorFn)(void*, int);
+        DtorFn fn = reinterpret_cast<DtorFn>((*reinterpret_cast<void***>(obj))[0]);
+        fn(obj, 1);
+    }
+    ext_00401D20(self);
+}
+} // namespace lift_005C1250
