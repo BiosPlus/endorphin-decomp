@@ -9,6 +9,7 @@
 namespace lifted_layout {
 struct Self_Fields {
     // +0x0   void*                    child_a  (evidence: 0x0058AFF0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    container  (evidence: 0x00568EA0) // CONFLICT: multiple definitions at +0x0
     // +0x0   int32_t                  count  (evidence: 0x007C8820) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint8_t                  dirty  (evidence: 0x00662210) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint8_t                  dirtyFlag  (evidence: 0x00661F70) // CONFLICT: multiple definitions at +0x0
@@ -40,6 +41,7 @@ struct Self_Fields {
     // +0x2   uint8_t                  field_0x02  (evidence: 0x004B0F80)
     // +0x4   void*                    child_b  (evidence: 0x0058AFF0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    container  (evidence: 0x006620A0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   std::string              currentToken  (evidence: 0x00568EA0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    field_04  (evidence: 0x00630580) // CONFLICT: multiple definitions at +0x4
     // +0x4   char[0x20]               field_0x04  (evidence: 0x00676780) // CONFLICT: multiple definitions at +0x4
     // +0x4   char[28]                 field_0x04  (evidence: 0x006767D0) // CONFLICT: multiple definitions at +0x4

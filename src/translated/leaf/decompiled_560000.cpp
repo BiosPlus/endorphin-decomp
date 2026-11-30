@@ -4386,3 +4386,91 @@ uint32_t __stdcall sub_0056DA60(const void* str) {
     return 0;
 }
 } // namespace lift_0056DA60
+
+// [0x00568EA0]
+namespace lift_00568EA0 {
+extern bool __cdecl ext_00696980(void* stream, const void* term);
+extern bool __cdecl ext_006968D0(void* stream);
+extern uint32_t __thiscall ext_00567100(void* self, const void* key);
+extern uint32_t __thiscall ext_00567070(void* self, const void* name);
+extern bool __cdecl ext_00696B70(void* is, void* str);
+extern void __thiscall ext_0059A140(void* self, void* out, void* posVec, uint32_t pos, void* value);
+
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_009250EC;
+extern uint32_t mem_009250DC;
+extern uint32_t mem_00924FC8;
+extern uint32_t mem_00924FC0;
+extern uint32_t mem_00925134;
+extern uint32_t mem_00958F54;
+extern uint32_t mem_00958F50;
+extern uint32_t mem_0092F148;
+
+// @name parseItemDependencies
+// @class Self
+// @summary Reads item dependency lists from an istream until terminator token, resolving items and appending them to each item's vector at +0x24
+// @field Self +0x00 void* container
+// @field Self +0x04 std::string currentToken
+bool __thiscall fn_00568EA0(void* self, void* stream) {
+    (void)mem_00924FE4;
+    (void)mem_00924FF4;
+    (void)mem_009250EC;
+    (void)mem_009250DC;
+    (void)mem_00924FC8;
+    (void)mem_00924FC0;
+    (void)mem_00925134;
+
+    std::string term(reinterpret_cast<const char*>(&mem_00958F54));
+    if (!ext_00696980(stream, &term)) {
+        return false;
+    }
+
+    std::istream& is = *reinterpret_cast<std::istream*>(stream);
+    std::string* token = reinterpret_cast<std::string*>(reinterpret_cast<uint8_t*>(self) + 0x04);
+    const char* endMarker = reinterpret_cast<const char*>(&mem_00958F50);
+    const char* commentMarker = reinterpret_cast<const char*>(&mem_0092F148);
+
+    while ((is >> *token) && (*token != endMarker)) {
+        if (*token == commentMarker) {
+            ext_006968D0(stream);
+            continue;
+        }
+
+        void* container = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x00)));
+        uint32_t item = ext_00567100(container, token);
+        if (item == 0) {
+            item = ext_00567070(container, token);
+            if (item == 0) {
+                return false;
+            }
+        }
+
+        while (ext_00696B70(stream, token)) {
+            void* curContainer = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x00)));
+            uint32_t subItem = ext_00567070(curContainer, token);
+            if (subItem == 0) {
+                continue;
+            }
+
+            uint8_t* vec = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(item)) + 0x24;
+            uint32_t first = lift_field<uint32_t>(vec, 0x04);
+            uint32_t last = lift_field<uint32_t>(vec, 0x08);
+            uint32_t end = lift_field<uint32_t>(vec, 0x0c);
+
+            int32_t size = (first != 0) ? (static_cast<int32_t>(last - first) >> 2) : 0;
+            int32_t cap = (first != 0) ? (static_cast<int32_t>(end - first) >> 2) : 0;
+
+            if (first != 0 && size < cap) {
+                *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(last)) = subItem;
+                lift_field<uint32_t>(vec, 0x08) = last + 4;
+            } else {
+                uint32_t outIter = 0;
+                ext_0059A140(vec, &outIter, vec, last, &subItem);
+            }
+        }
+    }
+
+    return true;
+}
+} // namespace lift_00568EA0
