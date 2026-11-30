@@ -19,6 +19,7 @@ struct Self_Fields {
     // +0x0   uint32_t                 field_0x00  (evidence: 0x00448BF0, 0x004CDE30, 0x0062B800, 0x00676780, 0x006767D0, 0x00799040) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    field_0x00  (evidence: 0x00427550, 0x00532C30, 0x0063E050, 0x0068EA00, 0x006E6D70, 0x006E7000, 0x006E8440, 0x006E86F0, 0x0072C0B0) // CONFLICT: multiple definitions at +0x0
     // +0x0   std::string              name  (evidence: 0x004FDAA0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    node  (evidence: 0x007ADEC0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    ptr  (evidence: 0x007AD660) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    vec  (evidence: 0x005CDF00) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 vftable  (evidence: 0x00410230) // CONFLICT: multiple definitions at +0x0

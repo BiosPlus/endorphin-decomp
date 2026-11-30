@@ -2799,3 +2799,51 @@ void fn_007A64E0(void** pObj) {
     ext_007B3190(ptrArr, 0);
 }
 } // namespace lift_007A64E0
+
+// [0x007ADEC0]
+namespace lift_007ADEC0 {
+extern void __thiscall ext_007AD660(void* self);
+extern void* __cdecl ext_0078CD30(uint32_t blockSize, uint32_t align, uint32_t flags, uint32_t maxSize);
+extern void __thiscall ext_007AD6B0(void* self, void* ptr);
+extern void* mem_00B61680;
+
+// @name releaseNodeIfUnused
+// @summary Decrements child reference counts, releases unused children, and deallocates the node if its reference count at +0x08 is zero.
+// @field Self +0x00 void* node
+void __thiscall fn_007ADEC0(void* self) {
+    void** slot = reinterpret_cast<void**>(self);
+    void* node = *slot;
+    if (node == nullptr) {
+        return;
+    }
+    if (lift_field<uint32_t>(node, 0x8) != 0) {
+        return;
+    }
+
+    int32_t count = lift_field<int32_t>(node, 0x4);
+    if (count > 0) {
+        uint32_t offset = 0xC;
+        for (int32_t i = 0; i < count; ++i) {
+            void** childSlot = reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(*slot) + offset);
+            void* child = *childSlot;
+            if (child != nullptr) {
+                uint32_t refCount = lift_field<uint32_t>(child, 0x8) - 1;
+                lift_field<uint32_t>(child, 0x8) = refCount;
+                if (refCount == 0) {
+                    ext_007AD660(childSlot);
+                }
+            }
+            offset += 4;
+        }
+    }
+
+    void* pool = mem_00B61680;
+    if (pool == nullptr) {
+        pool = ext_0078CD30(0x20000, 2, 0, 0x200000);
+        mem_00B61680 = pool;
+    }
+
+    ext_007AD6B0(pool, *slot);
+    *slot = nullptr;
+}
+} // namespace lift_007ADEC0
