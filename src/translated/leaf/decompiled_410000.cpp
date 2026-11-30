@@ -7597,3 +7597,55 @@ void __thiscall fn_0041A990(void* self, void* arg1) {
     }
 }
 } // namespace lift_0041A990
+
+// [0x00417420] sub_00417420 (193 bytes)
+namespace lift_00417420 {
+extern void* ext_006639E0(void* ret_buf, const char* path);
+extern void ext_006A5F50(void* self, const char* s);
+extern int mem_00924FE4;
+extern int mem_00924FC8;
+extern int mem_00924FF0;
+extern int mem_00924FDC;
+extern int mem_00924FF4;
+extern const char mem_00928B5D[];
+
+// @name Unknown::updateLabelFromPath
+// @class Unknown
+// @summary Extracts the filename from *(this+0x78)+0x8C if non-empty and passes it to this+0x418 via thunk_MFC80_ord_6067.
+// @field Unknown +0x78 void* field_0x78
+// @field Unknown +0x418 void* field_0x418
+
+template <typename F>
+static inline F slot_fn(const void* slot) {
+    return reinterpret_cast<F>(*reinterpret_cast<void* const*>(slot));
+}
+
+using cstr_fn   = const char* (*)(void* self);
+using ctor_fn   = void        (*)(void* self, const char*);
+using neq_fn    = bool        (*)(const void* lhs, const char* rhs);
+using assign_fn = void*       (*)(void* self, void* rhs);
+using dtor_fn   = void        (*)(void* self);
+
+void fn_00417420(void* self) {
+    unsigned char* const base = static_cast<unsigned char*>(self);
+    alignas(8) unsigned char tmp_a[0x1c];
+    alignas(8) unsigned char tmp_b[0x1c];
+
+    slot_fn<ctor_fn>(&mem_00924FE4)(tmp_a, mem_00928B5D);
+
+    unsigned char* obj = *reinterpret_cast<unsigned char**>(base + 0x78);
+    unsigned char* path_str = obj + 0x8c;
+
+    if (slot_fn<neq_fn>(&mem_00924FC8)(path_str, mem_00928B5D)) {
+        const char* path = slot_fn<cstr_fn>(&mem_00924FF0)(path_str);
+        void* result = ext_006639E0(tmp_b, path);
+        slot_fn<assign_fn>(&mem_00924FDC)(tmp_a, result);
+        slot_fn<dtor_fn>(&mem_00924FF4)(tmp_b);
+    }
+
+    const char* s = slot_fn<cstr_fn>(&mem_00924FF0)(tmp_a);
+    ext_006A5F50(base + 0x418, s);
+
+    slot_fn<dtor_fn>(&mem_00924FF4)(tmp_a);
+}
+} // namespace lift_00417420
