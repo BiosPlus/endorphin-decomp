@@ -5450,3 +5450,205 @@ uint8_t* sub_007C9950(uint8_t* self, uint8_t* arg2) {
     return self;
 }
 } // namespace lift_007C9950
+
+// [0x007C5760]
+namespace lift_007C5760 {
+// @name Unknown::initObject2
+// @class Unknown
+// @summary Calls initObject and initializes object fields, vtable/callback pointers, zeroed float array, cos(pi/8) values, and FLT_MAX bounds.
+// @field Unknown +0xa0 uint32_t field_0xa0
+// @field Unknown +0xa4 uint32_t field_0xa4
+// @field Unknown +0xa8 uint32_t field_0xa8
+// @field Unknown +0xac uint32_t field_0xac
+// @field Unknown +0xb0 uint32_t field_0xb0
+// @field Unknown +0x160 float field_0x160
+// @field Unknown +0x164 float field_0x164
+// @field Unknown +0x168 float field_0x168
+// @field Unknown +0x16c float field_0x16c
+// @field Unknown +0x170 float field_0x170
+// @field Unknown +0x174 float field_0x174
+// @field Unknown +0x178 float field_0x178
+// @field Unknown +0x17c float field_0x17c
+// @field Unknown +0x180 float field_0x180
+// @field Unknown +0x184 float field_0x184
+// @field Unknown +0x188 float field_0x188
+// @field Unknown +0x18c float field_0x18c
+// @field Unknown +0x190 float field_0x190
+// @field Unknown +0x194 float field_0x194
+// @field Unknown +0x198 float field_0x198
+// @field Unknown +0x19c float field_0x19c
+// @field Unknown +0x1a0 uint32_t field_0x1a0
+// @field Unknown +0x1a4 uint32_t field_0x1a4
+// @field Unknown +0x1a8 float field_0x1a8
+// @field Unknown +0x1ac float field_0x1ac
+// @field Unknown +0x1b0 float field_0x1b0
+// @field Unknown +0x1b4 float field_0x1b4
+// @field Unknown +0x1b8 uint32_t field_0x1b8
+// @field Unknown +0x1bc float field_0x1bc
+// @field Unknown +0x1c0 float field_0x1c0
+// @field Unknown +0x1c4 float field_0x1c4
+// @field Unknown +0x1c8 float field_0x1c8
+// @field Unknown +0x1cc float field_0x1cc
+// @field Unknown +0x1d0 float field_0x1d0
+// @field Unknown +0x1d4 float field_0x1d4
+// @field Unknown +0x1d8 float field_0x1d8
+// @field Unknown +0x1dc float field_0x1dc
+// @field Unknown +0x1e0 float field_0x1e0
+// @field Unknown +0x1e4 uint32_t field_0x1e4
+// @field Unknown +0x1e8 float field_0x1e8
+// @field Unknown +0x1ec float field_0x1ec
+// @field Unknown +0x1f0 float field_0x1f0
+// @field Unknown +0x1f4 uint32_t field_0x1f4
+// @field Unknown +0x1f8 float field_0x1f8
+// @field Unknown +0x1fc float field_0x1fc
+// @field Unknown +0x200 float field_0x200
+// @field Unknown +0x204 float field_0x204
+// @field Unknown +0x208 float field_0x208
+// @field Unknown +0x20c float field_0x20c
+
+
+extern void ext_007C8F80(uint8_t* self, uint8_t* arg2);
+extern void ext_006A6EAA(void);
+
+extern const double mem_0099D150;
+extern const uint32_t mem_0099D148;
+
+uint8_t* sub_007C5760(uint8_t* self, uint8_t* arg2) {
+    ext_007C8F80(self, arg2);
+
+    for (uint32_t off = 0x160; off <= 0x19C; off += 4) {
+        lift_field<float>(self, off) = 0.0f;
+    }
+
+    lift_field<uint32_t>(self, 0xB0) = 9;
+    lift_field<uint32_t>(self, 0xA0) = 0x007CFF30u;
+    lift_field<uint32_t>(self, 0xA4) = 9;
+    lift_field<uint32_t>(self, 0xA8) = 0x007C97C0u;
+    lift_field<uint32_t>(self, 0xAC) = 0x007C9130u;
+    lift_field<uint32_t>(self, 0x1A0) = 0x700u;
+    lift_field<uint32_t>(self, 0x1A4) = 0;
+    lift_field<float>(self, 0x1A8) = 1.0f;
+
+    (void)&ext_006A6EAA;
+    float cos_val = static_cast<float>(std::cos(mem_0099D150));
+
+    lift_field<uint32_t>(self, 0x1B8) = 0;
+    lift_field<float>(self, 0x1AC) = cos_val;
+    lift_field<uint32_t>(self, 0x1E4) = 0;
+    lift_field<float>(self, 0x1B0) = cos_val;
+    lift_field<uint32_t>(self, 0x1F4) = 0;
+    lift_field<float>(self, 0x1B4) = cos_val;
+    lift_field<float>(self, 0x1BC) = 1.0f;
+
+    float flt_max = *reinterpret_cast<const float*>(&mem_0099D148);
+    lift_field<float>(self, 0x1C0) = flt_max;
+    lift_field<float>(self, 0x1C4) = flt_max;
+    lift_field<float>(self, 0x1CC) = flt_max;
+    lift_field<float>(self, 0x1D0) = flt_max;
+    lift_field<float>(self, 0x1DC) = flt_max;
+    lift_field<float>(self, 0x1E0) = flt_max;
+
+    lift_field<float>(self, 0x1C8) = cos_val;
+    lift_field<float>(self, 0x1D4) = cos_val;
+    lift_field<float>(self, 0x1D8) = cos_val;
+
+    lift_field<float>(self, 0x1E8) = flt_max;
+    lift_field<float>(self, 0x1EC) = flt_max;
+    lift_field<float>(self, 0x1F0) = flt_max;
+    lift_field<float>(self, 0x1F8) = flt_max;
+    lift_field<float>(self, 0x1FC) = flt_max;
+    lift_field<float>(self, 0x200) = flt_max;
+    lift_field<float>(self, 0x204) = flt_max;
+    lift_field<float>(self, 0x208) = flt_max;
+    lift_field<float>(self, 0x20C) = flt_max;
+
+    return self;
+}
+} // namespace lift_007C5760
+
+// [0x007CC610]
+namespace lift_007CC610 {
+// @name updatePairAndReactivate
+// @summary Validates an object pair against a descriptor and updates/reactivates or removes it from trees.
+// @field PairDescriptor +0x00 uint32_t field_0x00
+// @field PairDescriptor +0x04 uint32_t field_0x04
+// @field PairDescriptor +0x08 void* field_0x08
+// @field PairDescriptor +0x0C uint32_t field_0x0C
+
+
+void* ext_007D8710(void* self);
+uint32_t ext_007D8740(void* self);
+uint32_t ext_007CC9F0(void* self);
+DWORD ext_007CC600(const void* self);
+bool ext_007C8C50(void* first, void* second);
+void ext_007D5950(uint32_t a1, uint32_t a2, uint32_t a3);
+void* ext_007D8700(void* arg0);
+uint32_t ext_007C9300(const void* self, uint32_t idx);
+void ext_007C9860(void* self);
+void ext_007C9930(void* self);
+void ext_007D8860(void* self, uint32_t a1, uint32_t a2);
+void ext_007C97F0(void* self);
+
+extern void __cdecl fn_007CC610(void* arg0, void* arg1) {
+    void* edi = ext_007D8710(arg0);
+    if (!edi) {
+        return;
+    }
+
+    uint32_t pairAddr = ext_007D8740(edi);
+    if (!pairAddr) {
+        return;
+    }
+
+    uint32_t* pair = reinterpret_cast<uint32_t*>(pairAddr);
+    uint32_t ebx = pair[0];
+    uint8_t* esi = reinterpret_cast<uint8_t*>(arg1);
+    uint32_t ecx = *reinterpret_cast<uint32_t*>(esi + 0x8);
+
+    if (ebx != ecx && pair[1] != ecx) {
+        return;
+    }
+
+    uint32_t esi_04 = *reinterpret_cast<uint32_t*>(esi + 0x4);
+    uint32_t esi_0C = *reinterpret_cast<uint32_t*>(esi + 0xC);
+    if (esi_04 == 0 || esi_0C == 0) {
+        ext_007C9860(ext_007D8700(edi));
+        ext_007C9930(ext_007D8700(edi));
+        return;
+    }
+
+    if (ebx == ecx) {
+        ebx = pair[1];
+    }
+
+    if (ext_007CC9F0(reinterpret_cast<void*>(ebx)) != esi_0C) {
+        ext_007C9860(ext_007D8700(edi));
+        ext_007C9930(ext_007D8700(edi));
+        return;
+    }
+
+    if (ext_007CC600(reinterpret_cast<const void*>(ebx)) == esi_04) {
+        if (!ext_007C8C50(reinterpret_cast<void*>(ecx), reinterpret_cast<void*>(ebx))) {
+            ext_007C9860(ext_007D8700(edi));
+            ext_007C9930(ext_007D8700(edi));
+            return;
+        }
+        uint32_t edx = *reinterpret_cast<uint32_t*>(esi + 0x8);
+        uint32_t eax = *reinterpret_cast<uint32_t*>(edx);
+        uint32_t v1 = *reinterpret_cast<uint32_t*>(eax + 0xB0);
+        ext_007D5950(1, v1, 0x0099DCC0);
+    }
+
+    uint32_t val0 = ext_007C9300(ext_007D8700(edi), 0);
+    uint32_t ebp = ext_007C9300(ext_007D8700(edi), 1);
+    ext_007C9860(ext_007D8700(edi));
+
+    if (ext_007C9300(ext_007D8700(edi), 0) == *reinterpret_cast<uint32_t*>(esi)) {
+        ext_007D8860(edi, esi_04, ebp);
+    } else {
+        ext_007D8860(edi, val0, esi_04);
+    }
+
+    ext_007C97F0(ext_007D8700(edi));
+}
+} // namespace lift_007CC610
