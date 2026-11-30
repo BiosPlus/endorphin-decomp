@@ -10078,3 +10078,85 @@ void* fn_00501970(void* self, void* out, uint32_t unused_arg2) {
     return out;
 }
 } // namespace lift_00501970
+
+// [0x0050B550] sub_0050B550 (332 bytes)
+namespace lift_0050B550 {
+// @name Unknown::insertionSortByName_0050B550
+// @class Unknown
+// @summary Ascending insertion sort over a [first, last) range of 0x24-byte records keyed by the std::string at +0x04; float at +0x20 travels with each record.
+// @field Unknown +0x04 std::string name
+// @field Unknown +0x20 float field_0x20
+
+// Known callee 0x0050A720: CopyBackwardElements24Wrapper (Copies 0x24-byte elements backward from [first, last) to d_last and returns the new destination start.)
+extern void* ext_0050A720(void* first, void* last, void* d_last);
+// Known callee 0x00508790: ClassName::~ClassName (Destructor: resets vtable, destroys the std::string member at +0x04, then runs base cleanup via ext_0065F440.)
+extern void ext_00508790(void* self);
+
+// MSVCP80 IAT slots (called through the slot; see liftwork-win32-imports-use-iat-slots).
+extern int mem_00924FE0;   // basic_string copy constructor
+extern int mem_00924EF4;   // operator<(const basic_string&, const basic_string&)
+extern int mem_00924FDC;   // basic_string operator=(const basic_string&)
+
+namespace {
+
+using StrCopyCtorFn = void(__thiscall*)(void* self, const void* src);
+using StrAssignFn   = void(__thiscall*)(void* self, const void* src);
+using StrLessFn     = bool(__cdecl*)(const void* lhs, const void* rhs);
+
+inline void StrCopyConstruct(void* dst, const void* src) {
+    (*reinterpret_cast<StrCopyCtorFn*>(&mem_00924FE0))(dst, src);
+}
+
+inline void StrAssign(void* dst, const void* src) {
+    (*reinterpret_cast<StrAssignFn*>(&mem_00924FDC))(dst, src);
+}
+
+inline bool StrLess(const void* lhs, const void* rhs) {
+    return (*reinterpret_cast<StrLessFn*>(&mem_00924EF4))(lhs, rhs);
+}
+
+constexpr std::ptrdiff_t kRecordSize = 0x24;
+constexpr std::ptrdiff_t kNameOffset = 0x04;
+constexpr std::ptrdiff_t kValueOffset = 0x20;
+
+} // namespace
+
+extern void __cdecl fn_0050B550(void* first_arg, void* last_arg) {
+    auto* const first = static_cast<uint8_t*>(first_arg);
+    auto* const last = static_cast<uint8_t*>(last_arg);
+    if (first == last) {
+        return;
+    }
+
+    for (uint8_t* cur = first + kRecordSize; cur != last; cur += kRecordSize) {
+        // Temporary record holding a copy of cur's key (vtable at +0x00, string at +0x04).
+        alignas(8) uint8_t key[kRecordSize];
+        *reinterpret_cast<uint32_t*>(key) = 0x0094F92Cu;
+        StrCopyConstruct(key + kNameOffset, cur + kNameOffset);
+        const float saved_value = lift_field<float>(cur, kValueOffset);
+
+        if (StrLess(key + kNameOffset, first + kNameOffset)) {
+            // Key sorts before the head: shift [first, cur) up one slot and place key at first.
+            ext_0050A720(first, cur, cur + kRecordSize);
+            StrAssign(first + kNameOffset, key + kNameOffset);
+            lift_field<float>(first, kValueOffset) = saved_value;
+        } else {
+            // Unguarded linear insert: shift predecessors up while key < predecessor.
+            uint8_t* hole = cur;
+            uint8_t* src = cur - kRecordSize;
+            if (StrLess(key + kNameOffset, src + kNameOffset)) {
+                do {
+                    StrAssign(hole + kNameOffset, src + kNameOffset);
+                    lift_field<float>(hole, kValueOffset) = lift_field<float>(src, kValueOffset);
+                    hole = src;
+                    src -= kRecordSize;
+                } while (StrLess(key + kNameOffset, src + kNameOffset));
+            }
+            StrAssign(hole + kNameOffset, key + kNameOffset);
+            lift_field<float>(hole, kValueOffset) = saved_value;
+        }
+
+        ext_00508790(key);
+    }
+}
+} // namespace lift_0050B550
