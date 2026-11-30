@@ -5703,3 +5703,89 @@ void fn_00679590(void* self, void* node) {
     } while (lift_field<uint8_t>(cur, 0x39) == 0);
 }
 } // namespace lift_00679590
+
+// [0x006775F0] sub_006775F0 (199 bytes)
+namespace lift_006775F0 {
+extern uint32_t ext_004EF890();   // sub_004EF890, thiscall on this+0x14 (this passed in ecx)
+// Known callee 0x0067ADA0: thunk_KERNEL32_GetCurrentThreadId (IAT jump thunk forwarding to KERNEL32!GetCurrentThreadId.)
+extern uint32_t ext_0067ADA0();
+extern int mem_00B59DB8;
+
+// @name Properties::PropertyManager::PropertyManager
+// @class Properties::PropertyManager
+// @summary Constructor: installs vtables, stores two ctor args, runs base init at +0x14, records thread id, and registers the first instance in mem_00B59DB8.
+// @field Properties::PropertyManager +0x00 uint32_t field_0x00
+// @field Properties::PropertyManager +0x04 uint32_t field_0x04
+// @field Properties::PropertyManager +0x08 uint32_t field_0x08
+// @field Properties::PropertyManager +0x0c uint32_t field_0x0c
+// @field Properties::PropertyManager +0x10 uint32_t field_0x10
+// @field Properties::PropertyManager +0x18 uint32_t field_0x18
+// @field Properties::PropertyManager +0x1c uint32_t field_0x1c
+// @field Properties::PropertyManager +0x24 uint32_t field_0x24
+// @field Properties::PropertyManager +0x28 uint32_t field_0x28
+// @field Properties::PropertyManager +0x2c uint32_t field_0x2c
+// @field Properties::PropertyManager +0x34 uint32_t field_0x34
+// @field Properties::PropertyManager +0x38 uint32_t field_0x38
+// @field Properties::PropertyManager +0x3c uint32_t field_0x3c
+// @field Properties::PropertyManager +0x40 uint32_t field_0x40
+// @field Properties::PropertyManager +0x44 uint32_t field_0x44
+// @field Properties::PropertyManager +0x4c uint32_t field_0x4c
+// @field Properties::PropertyManager +0x50 uint32_t field_0x50
+// @field Properties::PropertyManager +0x54 uint32_t field_0x54
+// @field Properties::PropertyManager +0x5c uint32_t field_0x5c
+// @field Properties::PropertyManager +0x60 uint32_t field_0x60
+// @field Properties::PropertyManager +0x64 uint32_t field_0x64
+// @field Properties::PropertyManager +0x68 uint32_t field_0x68
+// @field Properties::PropertyManager +0x6c uint32_t field_0x6c
+// @field Properties::PropertyManager +0x70 uint32_t field_0x70
+// @field Properties::PropertyManager +0x74 uint32_t field_0x74
+// @field Properties::PropertyManager +0x78 uint32_t field_0x78
+//
+// Notes: the original pushes/restores an SEH frame via fs:[0]; that is
+// exception-handling bookkeeping with no observable effect on the non-throwing
+// path, so it is omitted. The stack-local EH state byte is likewise dropped.
+// The +0x14 sub-object is passed as `this` to ext_004EF890 (ecx = esi+0x14).
+void* fn_006775F0(void* self, uint32_t a1, uint32_t a2) {
+    auto field = [self](ptrdiff_t off) -> uint32_t& {
+        return lift_field<uint32_t>(self, off);
+    };
+
+    field(0x04) = 0x93b424;
+    field(0x0c) = a2;
+    field(0x00) = 0x98c194;
+    field(0x04) = 0x98c18c;
+    field(0x08) = a1;
+    field(0x10) = 0;
+
+    // Sub-object at this+0x14: store the callee's return value in its +0x4 slot.
+    uint32_t sub_ret = ext_004EF890();
+    field(0x18) = sub_ret;
+    field(0x1c) = 0;
+
+    field(0x24) = 0;
+    field(0x28) = 0;
+    field(0x2c) = 0;
+    field(0x34) = 0;
+    field(0x38) = 0;
+    field(0x3c) = 0;
+    field(0x40) = 0;
+    field(0x4c) = 0;
+    field(0x50) = 0;
+    field(0x54) = 0;
+    field(0x44) = 0x98c178;
+    field(0x5c) = 0;
+    field(0x60) = 0;
+    field(0x64) = 0;
+    field(0x68) = 0;
+    field(0x6c) = 0;
+    field(0x70) = 0;
+
+    field(0x74) = ext_0067ADA0();   // GetCurrentThreadId
+    field(0x78) = 0;
+
+    if (mem_00B59DB8 == 0) {
+        mem_00B59DB8 = static_cast<int>(reinterpret_cast<intptr_t>(self));
+    }
+    return self;
+}
+} // namespace lift_006775F0
