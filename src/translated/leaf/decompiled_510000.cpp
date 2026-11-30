@@ -3436,3 +3436,37 @@ void fn_0051F570(void* self, uint32_t count, const void* src) {
     }
 }
 } // namespace lift_0051F570
+
+// [0x0051F4A0] sub_0051F4A0 (157 bytes)
+namespace lift_0051F4A0 {
+// Known callee 0x0051EC40: Owner::destroy (Clears the back-reference in the linked object, then releases buffers of the embedded member at +0x5c and of the object itself.)
+extern void ext_0051EC40(void* self);
+// Known callee 0x0051ECA0: Unknown::copyAssign_0051ECA0 (Copy-constructs the record at self from src, copy-constructs the sub-record at +0x5c the same way, copies the DWORDs at +0xb8 and +0xbc from src into self, and returns self.)
+extern void* ext_0051ECA0(void* self, const void* src);
+
+// @name Unknown::copyRecordRange_0051F4A0
+// @summary Copy-constructs 0xC0-byte records from [first, last) into dst; on exception destroys the already-built records and rethrows; returns one past the last record written.
+// @field none: the function touches no fields directly; it only advances 0xC0-byte record pointers and calls ext_0051ECA0 / ext_0051EC40.
+void* fn_0051F4A0(void* first, const void* last, void* dst) {
+    unsigned char* const dstBegin = static_cast<unsigned char*>(dst);
+    unsigned char* cur = dstBegin;
+    const unsigned char* it = static_cast<const unsigned char*>(first);
+    const unsigned char* const end = static_cast<const unsigned char*>(last);
+
+    try {
+        while (it != end) {
+            if (cur != nullptr) {
+                ext_0051ECA0(cur, it);
+            }
+            cur += 0xC0;
+            it += 0xC0;
+        }
+    } catch (...) {
+        for (unsigned char* p = dstBegin; p != cur; p += 0xC0) {
+            ext_0051EC40(p);
+        }
+        throw;
+    }
+    return cur;
+}
+} // namespace lift_0051F4A0
