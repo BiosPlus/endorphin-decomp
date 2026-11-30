@@ -7490,3 +7490,110 @@ void __thiscall fn_0041A260(void* self, void* /*iter_cont*/, uint8_t* where_ptr,
     }
 }
 } // namespace lift_0041A260
+
+// [0x0041A990] sub_0041A990 (483 bytes)
+namespace lift_0041A990 {
+// Known callee 0x0041A700: RangeView::sliceInto (Validates the [begin,end) range, calls ext_0041A260 on it, then writes {this, newEnd} to *out.)
+// thiscall: this=range, stack: out, range, end, val
+void __thiscall ext_0041A700(void* self, void* out, void* range, uint32_t end, uint8_t* val);
+// Known callee 0x006A610C: thunk_MFC80_ord_5641 (IAT jump thunk forwarding to MFC80!ord_5641.)
+uint32_t __thiscall ext_006A610C(void* self, uint32_t value);
+// Known callee 0x006A6322: thunk_MFC80_ord_5136 (IAT jump thunk forwarding to MFC80!ord_5136.)
+void __thiscall ext_006A6322(void* self, uint32_t a, uint32_t b, uint32_t c);
+// Imported slot 0x00925134: MSVCR80!_invalid_parameter_noinfo
+extern void (*mem_00925134)();
+
+// @name Unknown::emitTagBytesForChildren_0041A990
+// @class Unknown
+// @summary Iterates child objects in +0x48..+0x4c, emits (itemCount - tagUsed)/2 pairs of tag bytes {0x06, 0x02} into +0x28, and reports each child's item range to arg1.
+// @field Unknown +0x28 uint32_t tagBegin
+// @field Unknown +0x2c uint32_t tagEnd
+// @field Unknown +0x30 uint32_t tagCap
+// @field Unknown +0x48 uint32_t childBegin
+// @field Unknown +0x4c uint32_t childEnd
+void __thiscall fn_0041A990(void* self, void* arg1) {
+    uint32_t it = lift_field<uint32_t>(self, 0x48);
+    if (it > lift_field<uint32_t>(self, 0x4c)) {
+        mem_00925134();
+    }
+
+    void* range = static_cast<uint8_t*>(self) + 0x24;
+
+    while (true) {
+        uint32_t childEnd = lift_field<uint32_t>(self, 0x4c);
+        if (lift_field<uint32_t>(self, 0x48) > childEnd) {
+            mem_00925134();
+        }
+        if (it == childEnd) {
+            break;
+        }
+        if (it >= lift_field<uint32_t>(self, 0x4c)) {
+            mem_00925134();
+        }
+
+        uint32_t childAddr = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(it));
+        void* child = reinterpret_cast<void*>(static_cast<uintptr_t>(childAddr));
+        uint32_t itemBegin = lift_field<uint32_t>(child, 0x0c);
+        if (itemBegin != 0) {
+            uint32_t itemEnd = lift_field<uint32_t>(child, 0x10);
+            int32_t count = static_cast<int32_t>(itemEnd - itemBegin) >> 3;
+            if (count != 0) {
+                uint32_t tagBegin = lift_field<uint32_t>(self, 0x28);
+                uint32_t used = tagBegin != 0 ? lift_field<uint32_t>(self, 0x2c) - tagBegin : 0u;
+                int32_t diff = static_cast<int32_t>(static_cast<uint32_t>(count) - used);
+                int32_t pairs = diff / 2;
+
+                auto emitTag = [&](uint8_t tag) {
+                    uint8_t val = tag;
+                    uint32_t begin = lift_field<uint32_t>(self, 0x28);
+                    uint32_t curUsed = begin != 0 ? lift_field<uint32_t>(self, 0x2c) - begin : 0u;
+                    if (begin != 0 && curUsed < lift_field<uint32_t>(self, 0x30) - begin) {
+                        uint32_t end = lift_field<uint32_t>(self, 0x2c);
+                        *reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(end)) = val;
+                        lift_field<uint32_t>(self, 0x2c) = end + 1;
+                        return;
+                    }
+                    uint32_t end = lift_field<uint32_t>(self, 0x2c);
+                    if (begin > end) {
+                        mem_00925134();
+                    }
+                    uint32_t out[2] = {};
+                    ext_0041A700(range, out, range, end, &val);
+                };
+
+                for (int32_t i = 0; i < pairs; ++i) {
+                    emitTag(0x06);
+                    emitTag(0x02);
+                }
+
+                if (it >= lift_field<uint32_t>(self, 0x4c)) {
+                    mem_00925134();
+                }
+                uint32_t prev = ext_006A610C(arg1, *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(it)));
+
+                uint32_t curTagBegin = lift_field<uint32_t>(self, 0x28);
+                if (curTagBegin == 0 || (lift_field<uint32_t>(self, 0x2c) - curTagBegin) == 0) {
+                    mem_00925134();
+                }
+
+                uint32_t curItemBegin = lift_field<uint32_t>(child, 0x0c);
+                if (curItemBegin == 0 || (static_cast<int32_t>(lift_field<uint32_t>(child, 0x10) - curItemBegin) >> 3) == 0) {
+                    mem_00925134();
+                }
+
+                ext_006A6322(
+                    arg1,
+                    lift_field<uint32_t>(child, 0x0c),
+                    lift_field<uint32_t>(self, 0x28),
+                    static_cast<uint32_t>(count));
+                ext_006A610C(arg1, prev);
+            }
+        }
+
+        if (it >= lift_field<uint32_t>(self, 0x4c)) {
+            mem_00925134();
+        }
+        it += 4;
+    }
+}
+} // namespace lift_0041A990
