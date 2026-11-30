@@ -3544,3 +3544,55 @@ void* __stdcall fn_00563520(void* a1, void* a2) {
     return a1;
 }
 } // namespace lift_00563520
+
+// [0x00563810] sub_00563810 (183 bytes)
+namespace lift_00563810 {
+// Known callee 0x00563520: ExtractAfterLastDelimiter (Copies a CSIBCString's text into a std::string; if a global delimiter is found in it, keeps only the text after its last occurrence.)
+extern void __thiscall ext_00563520(void* self, void* out, void* src);
+// Known callee 0x005634D0: FormatCSIBCStringToStdString (Copies the text of the CSIBCString at obj+0x04 into the std::string at out (first assigning a default value if the string differs from ""), and returns out.)
+extern void* __thiscall ext_005634D0(void* self, void* out, void* obj);
+// Import slots (value = resolved MSVCP80 function address)
+extern int mem_00924E48; // std::string::compare(const char*) const
+extern int mem_00924FDC; // std::string::operator=(const std::string&)
+extern int mem_00924FF4; // std::string::~basic_string()
+extern const char mem_00928B5D[]; // literal "" compared against the name string
+
+// @name FormatCSIBCStringIntoMember
+// @summary If the virtual name string of arg1 is empty, fills a temp std::string from arg2 (via ExtractAfterLastDelimiter and a virtual 0x5C hook) and assigns the formatted CSIBCString text into arg1+0x4C.
+void fn_00563810(void* self, void* arg1, void* arg2) {
+    using CompareFn  = int (__thiscall*)(void* str, const char* s);
+    using AssignFn   = void* (__thiscall*)(void* dst, const void* src);
+    using DtorFn     = void (__thiscall*)(void* str);
+    using NameGetFn  = void* (__thiscall*)(void* obj);
+    using VHookFn    = void (__thiscall*)(void* obj, void* out);
+
+    void* vtbl = *reinterpret_cast<void**>(arg1);
+
+    // name = arg1->vslot[0x24/4]()  ; if (name->compare("") != 0) return;
+    void* name = reinterpret_cast<NameGetFn>(*reinterpret_cast<void**>(static_cast<char*>(vtbl) + 0x24))(arg1);
+    int cmp = reinterpret_cast<CompareFn>(static_cast<uintptr_t>(mem_00924E48))(name, mem_00928B5D);
+    if (cmp != 0) {
+        return;
+    }
+
+    // Temporary std::string objects (MSVC80 std::string is 0x1C bytes).
+    alignas(8) unsigned char tmpA[0x1C];
+    alignas(8) unsigned char tmpB[0x1C];
+
+    // ExtractAfterLastDelimiter(tmpA, arg2)
+    ext_00563520(self, tmpA, arg2);
+
+    // arg1->vslot[0x5C/4](&tmpA)
+    reinterpret_cast<VHookFn>(*reinterpret_cast<void**>(static_cast<char*>(vtbl) + 0x5c))(arg1, tmpA);
+
+    // FormatCSIBCStringToStdString(tmpB, arg2)
+    ext_005634D0(self, tmpB, arg2);
+
+    // arg1->member_0x4C.operator=(tmpB)
+    reinterpret_cast<AssignFn>(static_cast<uintptr_t>(mem_00924FDC))(static_cast<char*>(arg1) + 0x4c, tmpB);
+
+    // Destroy temporaries (reverse order).
+    reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924FF4))(tmpB);
+    reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924FF4))(tmpA);
+}
+} // namespace lift_00563810
