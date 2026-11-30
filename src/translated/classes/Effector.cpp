@@ -227,3 +227,57 @@ void __thiscall fn_006032F0(void* self, uint32_t key) {
     lift_field<float>(self, 0x50) = reinterpret_cast<FloatGetter>(vtable[1])(obj);
 }
 } // namespace lift_006032F0
+
+// [0x00603830]
+namespace lift_00603830 {
+extern void __thiscall ext_0067DAD0(void* self, float* mat);
+extern void __thiscall ext_00694B60(void* self, int index, float* outVec);
+
+extern const double mem_0092C528;
+extern const double mem_0092A270;
+
+// @name Effector::vfunc_31
+// @class Effector
+// @summary Computes normalized [-1, 1] effector coordinate from negated X component clamped to joint bounds
+// @field Effector +0x04 void* field_0x04
+// @field Effector +0x34 uint32_t field_0x34
+void __thiscall Effector_vfunc_31(void* self, float* outVec, void* arg1) {
+    outVec[0] = 0.0f;
+    outVec[1] = 0.0f;
+    outVec[2] = 0.0f;
+    outVec[3] = 0.0f;
+
+    float vec3[3] = {0.0f, 0.0f, 0.0f};
+    float mat[9] = {
+        1.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 1.0f
+    };
+
+    ext_0067DAD0(arg1, mat);
+    ext_00694B60(mat, 0, vec3);
+
+    float val = -vec3[0];
+
+    void* obj = lift_field<void*>(self, 0x04);
+    uint32_t param = lift_field<uint32_t>(self, 0x34);
+    void** vtable = *reinterpret_cast<void***>(obj);
+
+    using GetBoundFn = float(__thiscall*)(void*, uint32_t);
+    auto getMin = reinterpret_cast<GetBoundFn>(vtable[0x9C / 4]);
+    auto getMax = reinterpret_cast<GetBoundFn>(vtable[0x98 / 4]);
+
+    float minBound = static_cast<float>(static_cast<double>(getMin(obj, param)) + mem_0092C528);
+    float maxBound = static_cast<float>(static_cast<double>(getMax(obj, param)) - mem_0092C528);
+
+    if (val < minBound) {
+        val = minBound;
+    } else if (val > maxBound) {
+        val = maxBound;
+    }
+
+    float range = maxBound - minBound;
+    float t = (val - minBound) / range;
+    outVec[0] = static_cast<float>(static_cast<double>(t + t) - mem_0092A270);
+}
+} // namespace lift_00603830
