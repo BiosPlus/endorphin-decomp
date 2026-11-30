@@ -4481,3 +4481,81 @@ int fn_007C6AA0(void* self, const float* b) {
     return 0;
 }
 } // namespace lift_007C6AA0
+
+// [0x007CC770]
+namespace lift_007CC770 {
+// @name fn_007CC770
+// @summary Updates the target link at +0x28, detaching from any previous target and attaching to the new target or clearing matching fields.
+// @field Unknown +0x28 uint32_t field_0x28
+// @field Unknown +0x170 uint8_t field_0x170
+// @field Unknown +0x210 uint32_t field_0x210
+
+
+extern uint32_t ext_007CC9F0(void* self);
+extern uint32_t ext_007C6810(uint32_t self, uint32_t callback, uint32_t context);
+extern uint32_t ext_007C5F80(uint32_t arg0);
+extern void ext_007C6F80(void* self, uint32_t value);
+extern uint32_t ext_007C6060(uint32_t a1);
+extern void ext_007C6F90(void* self, uint32_t value);
+extern uint32_t ext_007C60A0(uint32_t arg0);
+extern void ext_007C6FB0(void* self, uint32_t value);
+extern void ext_007C6FD0(void* self, uint32_t value);
+extern int ext_007C6780(void* self);
+extern uint8_t ext_007C8B50(void* self);
+extern uint8_t ext_007C8B30(void* obj);
+extern uint32_t ext_007C6F70(uint32_t arg0);
+extern uint32_t ext_007C6FA0(const void* ptr);
+extern uint32_t ext_007C6FC0(const void* self);
+extern uint32_t ext_007DB720(void* self);
+
+void fn_007CC770(uint8_t* self, uint8_t* target) {
+    uint8_t* prev = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x28)));
+    if (prev != nullptr) {
+        uint32_t ctx[4];
+        ctx[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(prev));
+        ctx[1] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(target));
+        ctx[2] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+        ctx[3] = ext_007CC9F0(self);
+        ext_007C6810(
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(prev)),
+            0x007CC610u,
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx))
+        );
+        if (lift_field<uint32_t>(prev, 0x210) == static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self))) {
+            lift_field<uint32_t>(prev, 0x210) = 0;
+        }
+    }
+
+    if (target != nullptr) {
+        uint32_t targetAddr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(target));
+        lift_field<uint32_t>(target, 0x210) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+        ext_007C6F80(self, ext_007C5F80(targetAddr));
+        ext_007C6F90(self, ext_007C6060(targetAddr));
+        ext_007C6FB0(self, ext_007C60A0(targetAddr));
+        ext_007C6FD0(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(target + 0x170)));
+        if (ext_007CC9F0(self) != 0) {
+            if (ext_007C6780(target) != 0) {
+                ext_007C8B50(self);
+            } else {
+                ext_007C8B30(self);
+            }
+        }
+    } else if (prev != nullptr) {
+        uint32_t prevAddr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(prev));
+        if (ext_007C6F70(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self))) == ext_007C5F80(prevAddr)) {
+            ext_007C6F80(self, 0);
+        }
+        if (ext_007C6FA0(self) == ext_007C6060(prevAddr)) {
+            ext_007C6F90(self, 0x0099DCB4u);
+        }
+        if (ext_007C6FC0(self) == ext_007C60A0(prevAddr)) {
+            ext_007C6FB0(self, 0x0099DCB4u);
+        }
+        if (ext_007DB720(self) == static_cast<uint32_t>(reinterpret_cast<uintptr_t>(prev + 0x170))) {
+            ext_007C6FD0(self, 0x0099DCB4u);
+        }
+    }
+
+    lift_field<uint32_t>(self, 0x28) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(target));
+}
+} // namespace lift_007CC770
