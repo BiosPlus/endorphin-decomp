@@ -346,3 +346,85 @@ bool __thiscall RelationshipHinge_vfunc_54(void* this_ptr) {
     return false;
 }
 } // namespace lift_00659470
+
+// [0x00658E80]
+namespace lift_00658E80 {
+// @name RelationshipHinge::vfunc_48
+// @class RelationshipHinge
+// @summary Creates/initializes hinge relationship state, transforms, and increments counter
+// @field RelationshipHinge +0x64 uint32_t field_0x64
+// @field RelationshipHinge +0x68 uint32_t field_0x68
+// @field RelationshipHinge +0x6c uint32_t field_0x6c
+
+
+extern void* ext_007C9C60(void* self);
+extern uint32_t ext_007D8700(uint32_t arg0);
+extern uint32_t ext_007C9480(void* self, uint32_t arg1, uint32_t arg2);
+extern uint32_t __thiscall ext_00552130(uintptr_t this_ptr, uintptr_t out_ptr, uint32_t index);
+extern void ext_007C9500(uint32_t arg0, float x, float y, float z);
+extern void ext_007C9720(uint32_t arg0, float x0, float y0, float z0, float x1, float y1, float z1);
+extern void ext_007C97A0(void* self, uint32_t value);
+
+extern uint8_t* mem_00B55748;
+
+static uint32_t read_nested_u32(uint8_t* ptr) {
+    if (!ptr) return 0;
+    uint8_t* p1 = *reinterpret_cast<uint8_t**>(ptr + 0x158);
+    uint8_t* p2 = *reinterpret_cast<uint8_t**>(p1 + 0xAC);
+    uint32_t* p3 = *reinterpret_cast<uint32_t**>(p2 + 0xA4);
+    return *p3;
+}
+
+void __thiscall fn_00658E80(void* self, void* arg0, uint32_t arg1) {
+    uint8_t* s = static_cast<uint8_t*>(self);
+    uint8_t* a0 = static_cast<uint8_t*>(arg0);
+
+    *reinterpret_cast<uint32_t*>(s + 0x6C) = 1;
+
+    uint32_t valA = read_nested_u32(*reinterpret_cast<uint8_t**>(a0 + 0x228));
+    *reinterpret_cast<uint32_t*>(s + 0x68) = valA;
+
+    uint32_t valB = read_nested_u32(*reinterpret_cast<uint8_t**>(a0 + 0x22C));
+
+    uint8_t* g_ptr = mem_00B55748;
+    uint8_t* ebx_obj = *reinterpret_cast<uint8_t**>(g_ptr + 0x28);
+    void* arg_40 = *reinterpret_cast<void**>(ebx_obj + 0x40);
+    uint32_t f64 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_007C9C60(arg_40)));
+    *reinterpret_cast<uint32_t*>(s + 0x64) = f64;
+
+    uint32_t ebp = ext_007D8700(f64);
+
+    ext_007C9480(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D8700(*reinterpret_cast<uint32_t*>(s + 0x64)))), valB, valA);
+
+    void* sub4 = a0 + 4;
+    uintptr_t vtable4 = *reinterpret_cast<uintptr_t*>(sub4);
+    typedef uintptr_t (__thiscall *VFunc14)(void*, uint32_t);
+    uintptr_t mat = (*reinterpret_cast<VFunc14*>(vtable4 + 0x14))(sub4, arg1);
+
+    float r3_0[4], r3_1[4], r3_2[4];
+    ext_00552130(mat, reinterpret_cast<uintptr_t>(r3_0), 3);
+    ext_00552130(mat, reinterpret_cast<uintptr_t>(r3_1), 3);
+    ext_00552130(mat, reinterpret_cast<uintptr_t>(r3_2), 3);
+    ext_007C9500(ext_007D8700(*reinterpret_cast<uint32_t*>(s + 0x64)), r3_2[0], r3_1[1], r3_0[2]);
+
+    float r1_0[4], r1_1[4], r1_2[4];
+    ext_00552130(mat, reinterpret_cast<uintptr_t>(r1_0), 1);
+    ext_00552130(mat, reinterpret_cast<uintptr_t>(r1_1), 1);
+    ext_00552130(mat, reinterpret_cast<uintptr_t>(r1_2), 1);
+
+    float r0_0[4], r0_1[4], r0_2[4];
+    ext_00552130(mat, reinterpret_cast<uintptr_t>(r0_0), 0);
+    ext_00552130(mat, reinterpret_cast<uintptr_t>(r0_1), 0);
+    ext_00552130(mat, reinterpret_cast<uintptr_t>(r0_2), 0);
+
+    ext_007C9720(ebp, r0_2[0], r0_1[1], r0_0[2], r1_2[0], r1_1[1], r1_0[2]);
+
+    uintptr_t vtable = *reinterpret_cast<uintptr_t*>(s);
+    typedef void (__thiscall *VFuncCC)(void*, void*);
+    (*reinterpret_cast<VFuncCC*>(vtable + 0xCC))(s, arg0);
+
+    uint32_t counter = *reinterpret_cast<uint32_t*>(ebx_obj + 0x38);
+    *reinterpret_cast<uint32_t*>(ebx_obj + 0x38) = counter + 1;
+    ext_007C97A0(reinterpret_cast<void*>(static_cast<uintptr_t>(ebp)), counter);
+}
+} // namespace lift_00658E80
