@@ -3267,3 +3267,72 @@ void fn_007AD3F0(void* self, void* range, uint32_t fill) {
     newBuf[1] = a[1];
 }
 } // namespace lift_007AD3F0
+
+// [0x007ADD50] sub_007ADD50 (159 bytes)
+namespace lift_007ADD50 {
+// Known callee 0x007ADDF0: Unknown::copyOnWriteSlot_007ADDF0 (Copy-on-write slot replacement: if the node held in the slot at self has refcount > 1, copies it into a new pool block of 4*count+0xc bytes, addrefs its children, drops the old node's refcount (releasing it at zero), then stores the new node in the slot with refcount 1 and clears its +0x00 field.)
+extern void ext_007ADDF0(void* self);
+// Known callee 0x007AD660: releaseIfUnused (Releases a pool-allocated pointer held at +0x00 if its reference count at +0x08 is zero.)
+extern void ext_007AD660(void* self);
+// MSVCR80!memmove IAT slot
+extern uint32_t mem_0092528C;
+
+using memmove_fn_t = void* (*)(void*, const void*, size_t);
+
+// @name Unknown::removeSlotEntry_007ADD50
+// @class Unknown
+// @summary Finds target among the node's element slots (array at +0x0c, 4-byte entries); if found, copy-on-writes a shared node, releases the entry's child (dropping its refcount), shifts later entries down with memmove, and zeroes the vacated last slot.
+// @field Unknown +0x00 uint8_t* node
+// @field PoolNode +0x04 int32_t count
+// @field PoolNode +0x08 uint32_t refCount
+void fn_007ADD50(void* self, void* target) {
+    if (target == nullptr) {
+        return;
+    }
+
+    uint8_t* node = lift_field<uint8_t*>(self, 0x00);
+    int32_t count = node != nullptr ? lift_field<int32_t>(node, 0x04) : 0;
+    if (count <= 0) {
+        return;
+    }
+
+    // Linear search for target among element slots.
+    int32_t i = 0;
+    uint8_t* slot = node + 0x0c;
+    while (slot != target) {
+        ++i;
+        slot += 4;
+        if (i >= count) {
+            return;
+        }
+    }
+
+    // Copy-on-write if the node is shared.
+    if (node != nullptr && lift_field<uint32_t>(node, 0x08) > 1) {
+        ext_007ADDF0(self);
+    }
+
+    // Release the child held in the slot.
+    void* child = *reinterpret_cast<void**>(slot);
+    if (child != nullptr) {
+        uint32_t rc = lift_field<uint32_t>(child, 0x08) - 1;
+        lift_field<uint32_t>(child, 0x08) = rc;
+        if (rc == 0) {
+            ext_007AD660(slot);
+        }
+    }
+
+    // Shift the remaining entries down by one slot.
+    int32_t n = i + 1;
+    uint8_t* cur = lift_field<uint8_t*>(self, 0x00);
+    size_t bytes = static_cast<size_t>(count - n) * 4;
+    uint8_t* dst = cur + 0x0c + 4 * static_cast<size_t>(i);
+    uint8_t* src = cur + 0x10 + 4 * static_cast<size_t>(i);
+    auto memmove_fn = reinterpret_cast<memmove_fn_t>(static_cast<uintptr_t>(mem_0092528C));
+    memmove_fn(dst, src, bytes);
+
+    // Clear the vacated last slot (index count-1).
+    cur = lift_field<uint8_t*>(self, 0x00);
+    lift_field<uint32_t>(cur, 0x08 + 4 * static_cast<ptrdiff_t>(count)) = 0;
+}
+} // namespace lift_007ADD50
