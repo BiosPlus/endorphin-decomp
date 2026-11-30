@@ -5262,3 +5262,37 @@ void sub_007C8F80(uint8_t* self, uint8_t* arg2) {
     ext_007D4970(arg2 + 0x38, node, lift_field<uint32_t>(self, 0x44));
 }
 } // namespace lift_007C8F80
+
+// [0x007C9860]
+namespace lift_007C9860 {
+uint32_t ext_007C9260(void* self);
+    void* ext_007D4B90(void* tree, void* node);
+
+// @name Unknown::removeFromTrees
+// @class Unknown
+// @summary Clears bit 0 of field_0x9C, decrements a counter at field_0x40+0x158, and removes two embedded nodes from their respective red-black trees if present.
+// @field Unknown +0x40 void* field_0x40
+// @field Unknown +0x60 uint8_t[0x30] field_0x60
+// @field Unknown +0x94 void*[2] field_0x94
+// @field Unknown +0x9C uint32_t field_0x9C
+void fn_007C9860(void* self) {
+    if (!ext_007C9260(self)) {
+        return;
+    }
+
+    auto* base = static_cast<uint8_t*>(self);
+    void* obj40 = lift_field<void*>(self, 0x40);
+    lift_field<uint32_t>(self, 0x9C) &= ~1u;
+    lift_field<int32_t>(obj40, 0x158) -= 1;
+
+    uint8_t* node = base + 0x60;
+    void** tree_owner = reinterpret_cast<void**>(base + 0x94);
+    for (int i = 0; i < 2; ++i) {
+        if (tree_owner[i] != nullptr) {
+            void* tree = static_cast<uint8_t*>(tree_owner[i]) + 0x1D4;
+            ext_007D4B90(tree, node);
+        }
+        node += 0x18;
+    }
+}
+} // namespace lift_007C9860
