@@ -5880,3 +5880,78 @@ void fn_007BCF90(void* self, const float* src, int32_t count) {
     }
 }
 } // namespace lift_007BCF90
+
+// [0x007BBC80] sub_007BBC80 (310 bytes)
+namespace lift_007BBC80 {
+// Known callee 0x0079B140: DispatchThreeArgsToOptionalHook (If the global hook pointer mem_00AAFC2C is non-null, call it with (a1, a2, &a3); otherwise do nothing.)
+extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
+// Known callee 0x007BC550: Unknown::initBufferState_007BC550
+extern int32_t ext_007BC550(void* self);
+// Known callee 0x007BC450: Unknown::classifyAndAllocateBuffer
+extern int32_t ext_007BC450(void* self);
+
+// @name Unknown::selectBufferModeAndDispatch_007BBC80
+// @class Unknown
+// @summary Dispatches on the mode word at +0x46 (0x804C: classify+allocate, 0x804D: init buffer state, else: forward to hook) and stores per-slot handler pointers into the slot at +0x1cc.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x44 uint16_t field_0x44
+// @field Unknown +0x46 uint16_t field_0x46
+// @field Unknown +0x1A0 uint32_t field_0x1a0
+// @field Unknown +0x1CC uint32_t field_0x1cc
+// @field Unknown +0x210 uint32_t field_0x210
+int32_t fn_007BBC80(void* self) {
+    // Slot pointer at +0x1cc, read before any call (callee-saved in the original).
+    const uint32_t slotAddr = lift_field<uint32_t>(self, 0x1cc);
+    lift_field<uint32_t>(self, 0x210) = 0x006D80A0u;
+
+    const uint16_t mode = lift_field<uint16_t>(self, 0x46);
+
+    if (mode == 0x804C) {
+        // classifyAndAllocateBuffer path
+        if (ext_007BC450(self) == 0) {
+            return 0;
+        }
+        lift_field<uint32_t>(self, 0x1a0) = 0x007BBDC0u;
+        auto* slot = reinterpret_cast<void*>(static_cast<uintptr_t>(slotAddr));
+        const uint32_t state = lift_field<uint32_t>(slot, 0x00);
+        if (state == 0) {
+            lift_field<uint32_t>(slot, 0x14) = 0x007BC120u;
+        } else if (state == 3) {
+            lift_field<uint32_t>(slot, 0x14) = 0x007BC160u;
+        }
+        return 1;
+    }
+
+    if (mode == 0x804D) {
+        // initBufferState path
+        if (ext_007BC550(self) == 0) {
+            return 0;
+        }
+        auto* slot = reinterpret_cast<void*>(static_cast<uintptr_t>(slotAddr));
+        const uint16_t tag = lift_field<uint16_t>(self, 0x44);
+        const uint32_t state = lift_field<uint32_t>(slot, 0x00);
+        if (tag == 0x8775) {
+            lift_field<uint32_t>(self, 0x1a0) = 0x007BBF10u;
+            switch (state) {
+            case 0: lift_field<uint32_t>(slot, 0x14) = 0x007BC1D0u; break;
+            case 1: lift_field<uint32_t>(slot, 0x14) = 0x007BC210u; break;
+            case 2: lift_field<uint32_t>(slot, 0x14) = 0x007BC2D0u; break;
+            default: break;
+            }
+        } else {
+            lift_field<uint32_t>(self, 0x1a0) = 0x007BBFD0u;
+            switch (state) {
+            case 0: lift_field<uint32_t>(slot, 0x14) = 0x007BC320u; break;
+            case 1: lift_field<uint32_t>(slot, 0x14) = 0x007BC360u; break;
+            case 2: lift_field<uint32_t>(slot, 0x14) = 0x007BC400u; break;
+            default: break;
+            }
+        }
+        return 1;
+    }
+
+    // Any other mode: forward to the optional hook and fail.
+    ext_0079B140(lift_field<uint32_t>(self, 0x00), 0x00AB1F84u, mode, 0x00AB1FCCu);
+    return 0;
+}
+} // namespace lift_007BBC80
