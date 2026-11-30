@@ -6505,3 +6505,53 @@ extern void* __thiscall fn_006D5AF0(void* self, void* out) {
     return out;
 }
 } // namespace lift_006D5AD0
+
+// [0x006D03E0]
+namespace lift_006D03E0 {
+// @name sub_006D03E0
+// @summary Updates an embedded RangeTracker at +0x54, increments counters at +0x18, and invokes registered callbacks if enabled.
+// @field unknown +0x18 uint32_t field_0x18
+// @field unknown +0x1c uint8_t field_0x1c
+// @field unknown +0x1d uint8_t field_0x1d
+// @field unknown +0x54 uint8_t field_0x54
+// @field unknown +0x68 int32_t field_0x68
+// @field unknown +0x78 void** field_0x78
+// @field unknown +0x90 void** field_0x90
+
+
+extern void __fastcall ext_006C9A60(void* self, void* edx, uint32_t mask, int32_t value);
+extern void __fastcall ext_006D03D0(void* self);
+
+using CallbackFn = void(__cdecl*)(void* self, void* tracker, void* userData);
+
+extern void __fastcall fn_006D03E0(void* self, void* /*edx*/, uint32_t mask, int32_t value) {
+    if (lift_field<uint8_t>(self, 0x1d) == 0) {
+        return;
+    }
+
+    void* tracker = static_cast<uint8_t*>(self) + 0x54;
+    ext_006C9A60(tracker, nullptr, mask, value);
+
+    uint32_t counter = lift_field<uint32_t>(self, 0x18);
+    if (mask == 0x100) {
+        counter += 0x10000;
+    } else {
+        counter += 1;
+    }
+    lift_field<uint32_t>(self, 0x18) = counter;
+
+    if (lift_field<uint8_t>(self, 0x1c) == 0) {
+        return;
+    }
+
+    int32_t count = lift_field<int32_t>(self, 0x68);
+    for (int32_t i = 0; i < count; ++i) {
+        void** userDataArr = lift_field<void**>(self, 0x90);
+        CallbackFn* fnArr = lift_field<CallbackFn*>(self, 0x78);
+        fnArr[i](self, tracker, userDataArr[i]);
+        count = lift_field<int32_t>(self, 0x68);
+    }
+
+    ext_006D03D0(self);
+}
+} // namespace lift_006D03E0
