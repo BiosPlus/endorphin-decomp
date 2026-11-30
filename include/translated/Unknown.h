@@ -24,6 +24,7 @@ struct Unknown_Fields {
     // +0x0   uint32_t field_0x00 (vtable pointer 0x955BDC)  (evidence: 0x0053C910) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t field_0x00 (vtable pointer, set to 0x993990)  (evidence: 0x006D7AE0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t field_0x00 (vtable pointer, set to 0x994FE0)  (evidence: 0x006F9A10) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t field_0x00 (vtable pointer, set to 0x996310)  (evidence: 0x00717CD0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void* vtable (vtable pointer read for the virtual call at slot 0xD8)  (evidence: 0x00707FB0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void* vtable (read to dispatch the virtual call at slot 0xF4)  (evidence: 0x00708FF0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void** vtable vtable pointer (slot 0 called with arg 1)  (evidence: 0x006DE130) // CONFLICT: multiple definitions at +0x0
@@ -3280,6 +3281,7 @@ struct Unknown_Fields {
     // +0x1C8 uint32_t*                field_0x1c8  (evidence: 0x00742970) // CONFLICT: multiple definitions at +0x1C8
     // +0x1C8 uint8_t                  field_0x1c8  (evidence: 0x00463400) // CONFLICT: multiple definitions at +0x1C8
     // +0x1C8 uint8_t[]                field_0x1c8  (evidence: 0x00463340) // CONFLICT: multiple definitions at +0x1C8
+    // +0x1C8 uint32_t field_0x1C8 (state, zeroed)  (evidence: 0x00717CD0) // CONFLICT: multiple definitions at +0x1C8
     // +0x1CC void* field_0x1cc (pointer to a handle-holder object; freed via GlobalFree)  (evidence: 0x007BD340) // CONFLICT: multiple definitions at +0x1CC
     // +0x1CC uint32_t                 field_0x1CC  (evidence: 0x006D5E30, 0x00725B50) // CONFLICT: multiple definitions at +0x1CC
     // +0x1CC void*                    field_0x1CC  (evidence: 0x007BFBD0, 0x007BFCF0) // CONFLICT: multiple definitions at +0x1CC
@@ -3289,6 +3291,7 @@ struct Unknown_Fields {
     // +0x1CC ptr field_0x1cc (sub-object: +0x08 int chunkSize, +0x0c chunk callback, +0x18 begin hook)  (evidence: 0x007BFA10) // CONFLICT: multiple definitions at +0x1CC
     // +0x1CC void*                    slot  (evidence: 0x007BC450) // CONFLICT: multiple definitions at +0x1CC
     // +0x1CC void*                    subobject  (evidence: 0x007BEDE0) // CONFLICT: multiple definitions at +0x1CC
+    // +0x1CC uint32_t field_0x1CC (state, zeroed)  (evidence: 0x00717CD0) // CONFLICT: multiple definitions at +0x1CC
     // +0x1D0 int32_t                  field_0x1D0  (evidence: 0x007BF4A0) // CONFLICT: multiple definitions at +0x1D0
     // +0x1D0 uint32_t                 field_0x1D0  (evidence: 0x00725B50) // CONFLICT: multiple definitions at +0x1D0
     // +0x1D0 uint8_t                  field_0x1D0  (evidence: 0x006D5E30) // CONFLICT: multiple definitions at +0x1D0
@@ -3297,6 +3300,7 @@ struct Unknown_Fields {
     // +0x1D0 uint8_t                  field_0x1d0  (evidence: 0x00460B70) // CONFLICT: multiple definitions at +0x1D0
     // +0x1D0 void*                    field_0x1d0  (evidence: 0x004D1F00) // CONFLICT: multiple definitions at +0x1D0
     // +0x1D0 void*                    field_1D0  (evidence: 0x005B6BC0) // CONFLICT: multiple definitions at +0x1D0
+    // +0x1D0 uint32_t field_0x1D0 (state, zeroed)  (evidence: 0x00717CD0) // CONFLICT: multiple definitions at +0x1D0
     // +0x1D4 LONG field_0x1D4 (read through the pointer stored at +0xB4)  (evidence: 0x0053F9D0) // CONFLICT: multiple definitions at +0x1D4
     // +0x1D4 Unknown                  field_0x1D4  (evidence: 0x006D5C50) // CONFLICT: multiple definitions at +0x1D4
     // +0x1D4 uint32_t                 field_0x1D4  (evidence: 0x005ED470, 0x00725B50) // CONFLICT: multiple definitions at +0x1D4
@@ -3309,6 +3313,7 @@ struct Unknown_Fields {
     // +0x1D4 void**                   field_0x1d4  (evidence: 0x005ECCA0) // CONFLICT: multiple definitions at +0x1D4
     // +0x1D4 void**                   itemsBegin  (evidence: 0x005EB9E0) // CONFLICT: multiple definitions at +0x1D4
     // +0x1D4 void*                    rangeBegin  (evidence: 0x005EBB60) // CONFLICT: multiple definitions at +0x1D4
+    // +0x1D4 uint32_t field_0x1D4 (state, zeroed)  (evidence: 0x00717CD0) // CONFLICT: multiple definitions at +0x1D4
     // +0x1D8 uint32_t                 field_0x1D8  (evidence: 0x005ED470, 0x00725B50) // CONFLICT: multiple definitions at +0x1D8
     // +0x1D8 uint8_t                  field_0x1D8  (evidence: 0x00468730, 0x0046F8F0, 0x005304A0, 0x006C78B0, 0x007008C0, 0x00700910, 0x00700930, 0x00700950, 0x00715650, 0x0071B900, 0x0071C390, 0x0071C4D0, 0x0071C4F0, 0x0071C510, 0x0071C540, 0x0071C550, 0x0071C590, 0x0071C5B0, 0x0071C730, 0x0071C8C0, 0x0071C950, 0x0071C980) // CONFLICT: multiple definitions at +0x1D8
     // +0x1D8 void**                   field_0x1D8  (evidence: 0x005EEB10, 0x005EED30) // CONFLICT: multiple definitions at +0x1D8

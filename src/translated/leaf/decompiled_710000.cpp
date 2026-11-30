@@ -5119,3 +5119,28 @@ extern void* __thiscall fn_0071CB00(void* self, void* out) {
     return out;
 }
 } // namespace lift_0071CB00
+
+// [0x00717CD0] sub_00717CD0 (102 bytes)
+namespace lift_00717CD0 {
+extern void* ext_0070CBF0(void* self, uint32_t arg1);
+extern void ext_00717DE0(void* self);
+
+// @name Unknown::ctor_00717CD0
+// @class Unknown
+// @summary Constructor: runs ext_0070CBF0 on this with arg1, zeroes four state dwords at +0x1C8..+0x1D4, stores vtable 0x996310 at +0x00, runs ext_00717DE0 (reset) on this, and returns this.
+// @field Unknown +0x00 uint32_t field_0x00 (vtable pointer, set to 0x996310)
+// @field Unknown +0x1C8 uint32_t field_0x1C8 (state, zeroed)
+// @field Unknown +0x1CC uint32_t field_0x1CC (state, zeroed)
+// @field Unknown +0x1D0 uint32_t field_0x1D0 (state, zeroed)
+// @field Unknown +0x1D4 uint32_t field_0x1D4 (state, zeroed)
+void* fn_00717CD0(void* self, uint32_t arg1) {
+    ext_0070CBF0(self, arg1);
+    lift_field<uint32_t>(self, 0x1C8) = 0u;
+    lift_field<uint32_t>(self, 0x1CC) = 0u;
+    lift_field<uint32_t>(self, 0x1D0) = 0u;
+    lift_field<uint32_t>(self, 0x1D4) = 0u;
+    lift_field<uint32_t>(self, 0x00) = 0x996310u;
+    ext_00717DE0(self);
+    return self;
+}
+} // namespace lift_00717CD0
