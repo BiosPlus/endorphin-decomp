@@ -8357,3 +8357,46 @@ void fn_0043DEE0(void* self) {
     ext_0043DC90(self, -1);
 }
 } // namespace lift_0043DEE0
+
+// [0x0043E490] sub_0043E490 (185 bytes)
+namespace lift_0043E490 {
+// Known callee 0x0043D4B0: deque_copy_uint32 (Copies 32-bit elements between two block-based (4 per block) deques by index range; fills result struct.)
+extern int mem_00925134;
+
+// cdecl callee 0x0043D4B0. Its first stack word is a hidden result pointer;
+// the two struct-by-value blocks {0,a3,a4} and {0,a6,a7} and {0,a9,a10} are
+// flattened into the parameter list below.
+extern unsigned* ext_0043D4B0(unsigned* out, unsigned a1, char* srcDeque, unsigned cur,
+                                  unsigned a4, unsigned a5, unsigned end, unsigned a7,
+                                  char* dstDeque, unsigned dstIdx);
+
+static inline void invalid_param() {
+    (*reinterpret_cast<void (__cdecl **)()>(&mem_00925134))();
+}
+
+// @name Deque::copyRangeUint32
+// @class Deque
+// @summary Validates the destination index against dst deque bounds, writes result {0, dst, dstEnd}, then copies uint32 range [a4,a7) from src to dst starting at a10.
+// @field Deque +0x0C unsigned first
+// @field Deque +0x10 unsigned count
+unsigned* fn_0043E490(unsigned* out, unsigned a2, char* a3, unsigned a4, unsigned a5,
+                      unsigned a6, unsigned a7, unsigned a8, char* a9, unsigned a10) {
+    (void)a2;
+    (void)a5;   // original passes &a5 as the callee's hidden result buffer (see tmp below)
+    (void)a8;   // only feeds ignored trailing stack words of the original call
+
+    unsigned dstEnd = a10 + (a7 - a4);
+    if (!a9) invalid_param();
+    unsigned first = *reinterpret_cast<unsigned*>(a9 + 0x0C);
+    unsigned limit = first + *reinterpret_cast<unsigned*>(a9 + 0x10);
+    if (dstEnd > limit || dstEnd < first) invalid_param();
+
+    out[0] = 0;
+    out[1] = (unsigned)(size_t)a9;
+    out[2] = dstEnd;
+
+    unsigned tmp[3] = {0, 0, 0};
+    ext_0043D4B0(tmp, 0, a3, a4, 0, a6, a7, 0, a9, a10);
+    return out;
+}
+} // namespace lift_0043E490
