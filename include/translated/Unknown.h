@@ -2710,7 +2710,7 @@ struct Unknown_Fields {
     // +0x100 uint8_t                  field_0x100  (evidence: 0x004A6C70, 0x006C1580, 0x007641D0, 0x007642D0) // CONFLICT: multiple definitions at +0x100
     // +0x100 uint8_t[0x4C]            field_0x100  (evidence: 0x006D73A0) // CONFLICT: multiple definitions at +0x100
     // +0x100 void                     field_0x100  (evidence: 0x0071E510) // CONFLICT: multiple definitions at +0x100
-    // +0x100 void*                    field_0x100  (evidence: 0x00430260, 0x004305A0, 0x004305F0, 0x00430660, 0x004306C0, 0x00430720, 0x00430780, 0x004307C0, 0x00430CE0, 0x00435380, 0x004354A0, 0x004355C0, 0x004356E0) // CONFLICT: multiple definitions at +0x100
+    // +0x100 void*                    field_0x100  (evidence: 0x00430260, 0x004305A0, 0x004305F0, 0x00430660, 0x004306C0, 0x00430720, 0x00430780, 0x004307C0, 0x00430CE0, 0x00435380, 0x004354A0, 0x004355C0, 0x004356E0, 0x00435A40) // CONFLICT: multiple definitions at +0x100
     // +0x100 void**                   field_0x100  (evidence: 0x0072CE00) // CONFLICT: multiple definitions at +0x100
     // +0x100 void**                   items  (evidence: 0x0072CD20) // CONFLICT: multiple definitions at +0x100
     // +0x100 char[]                   m_name  (evidence: 0x00764930) // CONFLICT: multiple definitions at +0x100
