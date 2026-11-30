@@ -4898,3 +4898,42 @@ uint32_t __stdcall fn_005771F0(uint8_t* self) {
     return count;
 }
 } // namespace lift_005771F0
+
+// [0x00575170] sub_00575170 (181 bytes)
+namespace lift_00575170 {
+extern int mem_00924FDC;
+
+// @name ParamSet::operator=
+// @class ParamSet
+// @summary Copy-assigns four std::string members and twelve float members from another instance.
+// @field ParamSet +0x00 std_string str_00
+// @field ParamSet +0x1c std_string str_1c
+// @field ParamSet +0x38 std_string str_38
+// @field ParamSet +0x54 std_string str_54
+// @field ParamSet +0x70 float f_70
+// @field ParamSet +0x74 float f_74
+// @field ParamSet +0x78 float f_78
+// @field ParamSet +0x7c float f_7c
+// @field ParamSet +0x80 float f_80
+// @field ParamSet +0x84 float f_84
+// @field ParamSet +0x88 float f_88
+// @field ParamSet +0x8c float f_8c
+// @field ParamSet +0x90 float f_90
+// @field ParamSet +0x94 float f_94
+// @field ParamSet +0x98 float f_98
+// @field ParamSet +0x9c float f_9c
+void* fn_00575170(void* self, void* other) {
+    using AssignFn = void* (*)(void*, const void*);
+    AssignFn assign = *reinterpret_cast<AssignFn*>(&mem_00924FDC);
+    char* s = static_cast<char*>(self);
+    char* o = static_cast<char*>(other);
+    assign(s, o);
+    assign(s + 0x1c, o + 0x1c);
+    assign(s + 0x38, o + 0x38);
+    assign(s + 0x54, o + 0x54);
+    for (int off = 0x70; off <= 0x9c; off += 4) {
+        lift_field<float>(self, off) = lift_field<float>(other, off);
+    }
+    return self;
+}
+} // namespace lift_00575170
