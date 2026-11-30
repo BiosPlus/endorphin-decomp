@@ -6352,3 +6352,91 @@ uint32_t fn_007BBFD0(void* self, uint32_t a2, int32_t a3) {
     return 1;
 }
 } // namespace lift_007BBFD0
+
+// [0x007B17C0] sub_007B17C0 (352 bytes)
+namespace lift_007B17C0 {
+// Known callee 0x007AF240: Unknown::ComputeImageByteSize (Computes total byte size of an image/surface (row bytes * height * depth), with padded block-aligned path for mode 1 / format 6.)
+extern uint32_t ext_007AF240(const void* self, uint32_t height);
+// Known callee 0x007B04C0: AllocZeroOrNotifyHook (Allocates a zeroed global block of the given size; on failure, dispatches (*out, 0x00AB13D8, arg3) to the optional hook and returns 0.)
+extern uint32_t* ext_007B04C0(void* out, uint32_t size, uint32_t arg3);
+extern void ext_00798FF0(void* self, uint32_t arg1, uint32_t arg2);
+// Known callee 0x0079AF50: FreeGlobalMemory (Frees the global memory handle passed as its single stack argument via GlobalFree and returns GlobalFree's result.)
+extern uint32_t ext_0079AF50(void* hMem);
+
+// @name Unknown::rebuildBlockTables_007B17C0
+// @class Unknown
+// @summary Splits a byte total into fixed-size chunks and rebuilds the size/offset tables stored at +0xd0/+0xd4, freeing the previous tables.
+// @field Unknown +0x50 uint32_t field_0x50
+// @field Unknown +0xc8 uint32_t field_0xc8
+// @field Unknown +0xcc uint32_t field_0xcc
+// @field Unknown +0xd0 uint32_t* offsetTable
+// @field Unknown +0xd4 uint32_t* sizeTable
+void fn_007B17C0(void* self) {
+    uint32_t*& offsetTable = lift_field<uint32_t*>(self, 0xd0);
+    uint32_t*& sizeTable   = lift_field<uint32_t*>(self, 0xd4);
+
+    // Both reads happen before the callee call, as in the original.
+    uint32_t cursor = offsetTable[0];
+    uint32_t remaining = sizeTable[0];
+
+    const int32_t total = static_cast<int32_t>(ext_007AF240(self, 1));
+
+    uint32_t chunk;
+    uint32_t perBlock;
+    if (total > 0x2000) {
+        chunk = static_cast<uint32_t>(total);
+        perBlock = 1;
+    } else {
+        perBlock = static_cast<uint32_t>(0x2000 / total);
+        chunk = perBlock * static_cast<uint32_t>(total);
+    }
+
+    if (perBlock >= lift_field<uint32_t>(self, 0x50)) {
+        return;
+    }
+
+    const uint32_t blockCount = (chunk + remaining - 1) / chunk;
+    const uint32_t arraySize = blockCount * 4u;
+
+    uint32_t* sizes = ext_007B04C0(self, arraySize, 0x00AB1594);
+    uint32_t* offsets = ext_007B04C0(self, arraySize, 0x00AB1570);
+
+    if (sizes == nullptr) {
+        if (offsets != nullptr) {
+            ext_0079AF50(offsets);
+        }
+        return;
+    }
+    if (offsets == nullptr) {
+        ext_0079AF50(sizes);
+        return;
+    }
+
+    if (blockCount != 0) {
+        uint32_t step = chunk;
+        uint32_t left = blockCount;
+        size_t i = 0;
+        do {
+            if (static_cast<int32_t>(step) > static_cast<int32_t>(remaining)) {
+                step = remaining;
+            }
+            sizes[i] = step;
+            offsets[i] = cursor;
+            cursor += step;
+            remaining -= step;
+            ++i;
+        } while (--left != 0);
+    }
+
+    lift_field<uint32_t>(self, 0xcc) = blockCount;
+    lift_field<uint32_t>(self, 0xc8) = blockCount;
+
+    ext_00798FF0(self, 0x116, perBlock);
+
+    ext_0079AF50(sizeTable);
+    ext_0079AF50(offsetTable);
+
+    sizeTable = sizes;
+    offsetTable = offsets;
+}
+} // namespace lift_007B17C0
