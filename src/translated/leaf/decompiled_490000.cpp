@@ -5009,3 +5009,63 @@ void __thiscall fn_00491A90(void* self) {
     ext_0065F440(base + 0x10);
 }
 } // namespace lift_00491A90
+
+// [0x0049BD50] sub_0049BD50 (256 bytes)
+namespace lift_0049BD50 {
+// MSVCP80 std::basic_string<char> copy constructor, reached through its IAT slot.
+extern int mem_00924FE0;
+
+// @name Unknown::copyConstruct_0049BD50
+// @class Unknown
+// @summary Thiscall copy-constructor: sets vtable words, copy-constructs four std::strings (+0x0c, +0x2c, +0x50, +0x6c), copies fields at +0x28, +0x48/+0x4c (via virtual clone at vtable+0x70 when +0x4c is non-null), +0x88, and +0x8c, and returns this.
+// @field Unknown +0x00 void* vtable_00
+// @field Unknown +0x04 void* vtable_04
+// @field Unknown +0x08 void* vtable_08
+// @field Unknown +0x0c char[28] field_0x0c
+// @field Unknown +0x28 uint32_t field_0x28
+// @field Unknown +0x2c char[28] field_0x2c
+// @field Unknown +0x48 uint32_t field_0x48
+// @field Unknown +0x4c void* field_0x4c
+// @field Unknown +0x50 char[28] field_0x50
+// @field Unknown +0x6c char[28] field_0x6c
+// @field Unknown +0x88 uint32_t field_0x88
+// @field Unknown +0x8c uint32_t field_0x8c
+extern void* __thiscall fn_0049BD50(void* self, void* src) {
+    lift_field<uint32_t>(self, 0x04) = 0x0093FA30;
+    lift_field<uint32_t>(self, 0x08) = 0x00928EFC;
+    lift_field<uint32_t>(self, 0x00) = 0x0093FD44;
+    lift_field<uint32_t>(self, 0x04) = 0x0093FD3C;
+    lift_field<uint32_t>(self, 0x08) = 0x0093FD10;
+
+    using StrCopyFn = void(__thiscall*)(void* self, const void* rhs);
+    auto strCopy = reinterpret_cast<StrCopyFn>(static_cast<intptr_t>(mem_00924FE0));
+
+    auto* selfBytes = static_cast<unsigned char*>(self);
+    auto* srcBytes = static_cast<unsigned char*>(src);
+
+    strCopy(selfBytes + 0x0c, srcBytes + 0x0c);
+
+    lift_field<uint32_t>(self, 0x28) = lift_field<uint32_t>(src, 0x28);
+    strCopy(selfBytes + 0x2c, srcBytes + 0x2c);
+
+    uint32_t tmp48 = 0;
+    uint32_t* p48 = &tmp48;
+    void* obj4c = lift_field<void*>(src, 0x4c);
+    if (obj4c != nullptr) {
+        using VMethod70 = uint32_t*(__thiscall*)(void* obj, uint32_t* out, void* arg);
+        auto vtable = lift_field<uintptr_t*>(obj4c, 0x00);
+        auto fn70 = reinterpret_cast<VMethod70>(vtable[0x70 / sizeof(uintptr_t)]);
+        p48 = fn70(obj4c, &tmp48, srcBytes + 0x48);
+    }
+    lift_field<uint32_t>(self, 0x48) = *p48;
+    lift_field<void*>(self, 0x4c) = lift_field<void*>(src, 0x4c);
+
+    strCopy(selfBytes + 0x50, srcBytes + 0x50);
+    strCopy(selfBytes + 0x6c, srcBytes + 0x6c);
+
+    lift_field<uint32_t>(self, 0x88) = lift_field<uint32_t>(src, 0x88);
+    lift_field<uint32_t>(self, 0x8c) = lift_field<uint32_t>(src, 0x8c);
+
+    return self;
+}
+} // namespace lift_0049BD50
