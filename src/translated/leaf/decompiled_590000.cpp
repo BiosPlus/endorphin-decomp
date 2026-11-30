@@ -5365,3 +5365,56 @@ uint32_t __thiscall fn_00598D10(void* self) {
     return total;
 }
 } // namespace lift_00598D10
+
+// [0x00593C10]
+namespace lift_00593C10 {
+// Known callee 0x004769F0: assertIntsEqualOrThrow (thiscall, guard object in ecx, three stack args).
+extern void __thiscall ext_004769F0(void* self, const uint32_t* first, const uint32_t* second, const char* name);
+// Known callee 0x0067EBB0: Unknown::compareFourFloatRangePairs (thiscall, one stack arg as used here).
+extern void __thiscall ext_0067EBB0(void* self, void* arg1);
+
+// Rodata / data references.
+extern const char mem_0095CFE4[];  // .rdata diagnostic name string
+extern uint32_t mem_00B40640;      // .data dword passed as first virtual-call argument
+
+// Virtual slot at holder+0x18: thiscall on the slot address, returns a pointer to an int.
+using GetIntPtrFn = void* (__thiscall*)(void* self);
+// Virtual slot at holder+0x08: thiscall with three stack args, returns a pointer.
+using ThreeArgFn = void* (__thiscall*)(void* self, uint32_t first, uint32_t second, uint32_t third);
+
+// @name Unknown::assertIntFieldMatchesThenForward
+// @class Unknown
+// @summary Reads an int through the object at arg1+4, asserts it equals self->field_0xec via ext_004769F0, then forwards a virtual-call result into ext_0067EBB0 on self->field_0xe4.
+// @field Unknown +0xe4 void* field_0xe4
+// @field Unknown +0xec uint32_t field_0xec
+void fn_00593C10(void* self, void* arg1, void* arg2, void* arg3) {
+    (void)arg2;
+    (void)arg3;
+
+    // esi = arg1 + 4: the slot holding the holder object.
+    void* const slot = static_cast<uint8_t*>(arg1) + 4;
+
+    // holder = *slot; getter = holder->[+0x18]; p = getter(slot).
+    void* const holder = lift_field<void*>(arg1, 4);
+    void* const getter = lift_field<void*>(holder, 0x18);
+    void* const p = reinterpret_cast<GetIntPtrFn>(getter)(slot);
+
+    // a = *p
+    const uint32_t a = lift_field<uint32_t>(p, 0);
+
+    // b = self->field_0xec
+    const uint32_t b = lift_field<uint32_t>(self, 0xec);
+
+    // Assert a == b with a diagnostic name. The guard object is the callee's this.
+    uint32_t guard[4] = {};
+    ext_004769F0(&guard, &b, &a, mem_0095CFE4);
+
+    // Second virtual call: holder->[+0x08](slot, global, a, guard[0]).
+    void* const holder2 = *static_cast<void**>(slot);
+    void* const method8 = lift_field<void*>(holder2, 0x08);
+    void* const r = reinterpret_cast<ThreeArgFn>(method8)(slot, mem_00B40640, a, guard[0]);
+
+    void* const target = lift_field<void*>(self, 0xe4);
+    ext_0067EBB0(target, r);
+}
+} // namespace lift_00593C10
