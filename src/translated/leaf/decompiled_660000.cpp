@@ -7432,3 +7432,22 @@ void fn_006649D0(void* self) {
     dtor(tmp);
 }
 } // namespace lift_006649D0
+
+// [0x00664C60] sub_00664C60 (99 bytes)
+namespace lift_00664C60 {
+// Known callee 0x006649D0: std::string trim (trimStringInPlace_006649D0) (Trims leading/trailing characters found in the literal set at 0x009879D0 from a std::string in place; clears it if no characters remain.)
+extern void ext_006649D0(void* self);
+// MSVCP80 basic_string copy-constructor import slot (IAT). The copy itself is expressed
+// below as std::string copy-construction; the slot is referenced only so the original
+// import dependency stays visible to the differential harness.
+extern int mem_00924FE0;
+
+// @name trimmedStringCopy_00664C60
+// @summary Copy-constructs a std::string from *src into *out, trims it in place, and returns out (sret-style).
+void* fn_00664C60(void* out, const void* src) {
+    (void)&mem_00924FE0;
+    std::string* dst = new (out) std::string(*static_cast<const std::string*>(src));
+    ext_006649D0(dst);
+    return out;
+}
+} // namespace lift_00664C60
