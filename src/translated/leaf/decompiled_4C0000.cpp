@@ -4645,3 +4645,50 @@ extern void __fastcall fn_004CCC60(void* self) {
     ext_0050BE20(self);
 }
 } // namespace lift_004CCC60
+
+// [0x004CA5E0] sub_004CA5E0 (189 bytes)
+namespace lift_004CA5E0 {
+// Known callee 0x006A6C99: ext_006A6C99 (array constructor helper: constructs `count` elements of `size` bytes at base using ctor/dtor).
+// Known callee 0x006A6C87: ext_006A6C87 (one-pointer-argument registration helper, called once after the array is constructed).
+extern void ext_006A6C87(const void* arg);
+extern void ext_006A6C99(void* base, uint32_t size, uint32_t count, void* ctor, void* dtor);
+extern int mem_00AE447C;
+extern void* mem_00924FF4;
+extern void* mem_00924FE8;
+extern int mem_00AE43EC;
+extern uint8_t mem_00AE43F0[];
+extern void* mem_00924FD4;
+extern void* mem_00945F78[5];
+
+// @name StringTable::elementForIndex_004CA5E0
+// @class StringTable
+// @summary Lazily constructs a 5-element std::string-like table once, assigns its entries from a constant pointer table, and returns the element selected by this->+0x184.
+// @field StringTable +0x184 int32_t elementIndex
+void* fn_004CA5E0(void* self) {
+    constexpr uint32_t kElemSize = 0x1c;
+    constexpr uint32_t kCount = 5;
+
+    // First-run construction guarded by bit 0 of mem_00AE447C.
+    if ((mem_00AE447C & 1) == 0) {
+        mem_00AE447C |= 1;
+        ext_006A6C99(mem_00AE43F0, kElemSize, kCount, mem_00924FE8, mem_00924FF4);
+        ext_006A6C87(reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00918BE0u)));
+    }
+
+    // One-time assignment of each table element from the constant pointer table.
+    if (*reinterpret_cast<uint8_t*>(&mem_00AE43EC) == 0) {
+        using AssignFn = void* (*)(void* self, const void* src);
+        auto assign = *reinterpret_cast<AssignFn*>(&mem_00924FD4);
+        uint8_t* dst = mem_00AE43F0;
+        for (uint32_t i = 0; i < kCount; ++i) {
+            assign(dst, mem_00945F78[i]);
+            dst += kElemSize;
+        }
+        *reinterpret_cast<uint8_t*>(&mem_00AE43EC) = 1;
+    }
+
+    // Return &table[self->elementIndex] (element stride 0x1c).
+    int32_t index = lift_field<int32_t>(self, 0x184);
+    return mem_00AE43F0 + static_cast<ptrdiff_t>(index) * kElemSize;
+}
+} // namespace lift_004CA5E0
