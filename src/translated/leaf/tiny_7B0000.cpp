@@ -196,3 +196,13 @@ void sub_007B8BA0() {
     }
 }
 } // namespace lift_007B8BA0
+
+// [0x007BAE30]
+namespace lift_007BAE30 {
+// @name copyU16
+// @summary Copies a 16-bit value from src to dst.
+
+void __cdecl sub_007BAE30(const uint16_t* src, uint16_t* dst) {
+    *dst = *src;
+}
+} // namespace lift_007BAE30
