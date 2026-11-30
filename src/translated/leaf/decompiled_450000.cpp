@@ -2678,3 +2678,27 @@ extern void __fastcall fn_00451B20(void* self) {
     ext_00454BA0(self);
 }
 } // namespace lift_00451B20
+
+// [0x0045DB90] sub_0045DB90 (60 bytes)
+namespace lift_0045DB90 {
+// Known callee 0x0063F530: Unknown::findNamedEntryValue_0063F530 (Run the named-entry finder count+1 times on a shared cursor (advancing 4 bytes between hits) and return the 32-bit value at the final cursor; returns mem_00A9B148 when any lookup fails.)
+extern uint32_t ext_0063F530(uint32_t a, uint32_t b, uint32_t c);
+
+// @name fn_0045DB90
+// @class (none)
+// @summary Looks up a named entry and maps any of five known sentinel IDs to the canonical ID 0xB53B30; other results pass through unchanged.
+// @field none
+uint32_t __stdcall fn_0045DB90(uint32_t a, uint32_t b) {
+    const uint32_t r = ext_0063F530(a, b, 1);
+    switch (r) {
+        case 0x00B53A34u:
+        case 0x00B53B30u:
+        case 0x00B53AB0u:
+        case 0x00B53A70u:
+        case 0x00B53AF0u:
+            return 0x00B53B30u;
+        default:
+            return r;
+    }
+}
+} // namespace lift_0045DB90
