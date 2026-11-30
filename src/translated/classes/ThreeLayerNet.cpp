@@ -207,3 +207,172 @@ void __thiscall fn_005228A0(void* self, FloatVec* input, FloatVec* output) {
     }
 }
 } // namespace lift_005228A0
+
+// [0x00522AE0]
+namespace lift_00522AE0 {
+// @name ThreeLayerNet::vfunc_24
+// @class ThreeLayerNet
+// @summary Formats the ThreeLayerNet topology and weights as a delimited text table into an output string buffer.
+// @field ThreeLayerNet +0x20 void* field_0x20
+// @field ThreeLayerNet +0x24 void* field_0x24
+// @field ThreeLayerNet +0x28 void* field_0x28
+// @field ThreeLayerNet +0x40 void** field_0x40
+// @field ThreeLayerNet +0x44 void** field_0x44
+// @field ThreeLayerNet +0x54 void** field_0x54
+// @field ThreeLayerNet +0x58 void** field_0x58
+// @field ThreeLayerNet +0xC0 int32_t num_inputs
+// @field ThreeLayerNet +0xC4 int32_t num_hidden
+// @field ThreeLayerNet +0xC8 int32_t num_outputs
+
+
+extern void* __thiscall ext_005049B0(void* self, uint32_t idx);
+extern char* __thiscall ext_0066A980(void* self, const char* src);
+extern char* __cdecl ext_0066A820(void* self, const char* fmt, ...);
+
+extern void* mem_00925134; // MSVCR80!_invalid_parameter_noinfo
+extern void* mem_00924FF0; // MSVCP80!std::string::c_str
+
+static inline void call_invalid_parameter() {
+    ((void(__cdecl*)())mem_00925134)();
+}
+
+static inline const char* call_vfunc24_cstr(void* obj) {
+    void* vtbl = *(void**)obj;
+    void* str_obj = ((void* (__thiscall*)(void*))((void**)vtbl)[0x24 / 4])(obj);
+    return ((const char* (__thiscall*)(void*))mem_00924FF0)(str_obj);
+}
+
+void __thiscall fn_00522AE0(void* self, void* out_buf) {
+    char* vec_ptr = (char*)self + 0x20;
+    char* begin = lift_field<char*>(self, 0x24);
+    if (!begin) {
+        return;
+    }
+
+    char* end = lift_field<char*>(vec_ptr, 0x08);
+    int32_t count = (int32_t)(end - begin) / 104;
+    if (count == 0) {
+        return;
+    }
+
+    char* begin2 = lift_field<char*>(vec_ptr, 0x04);
+    if (!begin2 || (int32_t)(lift_field<char*>(vec_ptr, 0x08) - begin2) / 104 == 0) {
+        call_invalid_parameter();
+    }
+
+    char* first_elem = lift_field<char*>(vec_ptr, 0x04);
+    char* sub_begin = lift_field<char*>(first_elem, 0x08);
+    if (!sub_begin) {
+        return;
+    }
+    char* sub_end = lift_field<char*>(first_elem + 4, 0x08);
+    if (((int32_t)(sub_end - sub_begin) >> 3) == 0) {
+        return;
+    }
+
+    char* elem = (char*)ext_005049B0(vec_ptr, 0);
+    double* weights = lift_field<double*>(elem, 0x08);
+    double* weights_end = lift_field<double*>(elem + 4, 0x08);
+    if (weights > weights_end) {
+        call_invalid_parameter();
+    }
+    if (weights >= weights_end) {
+        call_invalid_parameter();
+    }
+
+    ext_0066A980(out_buf, (const char*)0x00952BD0);
+
+    int32_t num_inputs = lift_field<int32_t>(self, 0xC0);
+    for (int32_t i = 0; i < num_inputs; ++i) {
+        ext_0066A980(out_buf, (const char*)0x0092F67C);
+    }
+
+    ext_0066A980(out_buf, (const char*)0x00952BC0);
+    ext_0066A980(out_buf, (const char*)0x00952BAC);
+
+    void** in_it = lift_field<void**>(self, 0x40);
+    void** in_end = lift_field<void**>(self, 0x44);
+    if (in_it > in_end) {
+        call_invalid_parameter();
+    }
+
+    for (;;) {
+        void** cur_end = lift_field<void**>(self, 0x44);
+        if (lift_field<void**>(self, 0x40) > cur_end) {
+            call_invalid_parameter();
+        }
+        if (in_it == cur_end) {
+            break;
+        }
+        if (in_it >= cur_end) {
+            call_invalid_parameter();
+        }
+        const char* s = call_vfunc24_cstr(*in_it);
+        ext_0066A820(out_buf, (const char*)0x00952BA4, s);
+        if (in_it >= lift_field<void**>(self, 0x44)) {
+            call_invalid_parameter();
+        }
+        ++in_it;
+    }
+
+    int32_t num_hidden = lift_field<int32_t>(self, 0xC4);
+    for (int32_t i = 0; i < num_hidden; ++i) {
+        ext_0066A820(out_buf, (const char*)0x00952B9C, i);
+    }
+
+    ext_0066A980(out_buf, (const char*)0x0093F198);
+
+    for (int32_t h = 0; h < num_hidden; ++h) {
+        double d0 = weights[0];
+        double d1 = weights[1];
+        weights += 2;
+        ext_0066A820(out_buf, (const char*)0x00952B94, h);
+        ext_0066A820(out_buf, (const char*)0x00952B84, d0, d1);
+
+        for (int32_t i = 0; i < num_inputs; ++i) {
+            ext_0066A820(out_buf, (const char*)0x00952B7C, *weights++);
+        }
+        for (int32_t j = 0; j < num_hidden; ++j) {
+            ext_0066A980(out_buf, (const char*)0x0092F67C);
+        }
+        ext_0066A820(out_buf, (const char*)0x00952B6C, h);
+    }
+
+    void** out_it = lift_field<void**>(self, 0x54);
+    void** out_end = lift_field<void**>(self, 0x58);
+    if (out_it > out_end) {
+        call_invalid_parameter();
+    }
+
+    int32_t num_outputs = lift_field<int32_t>(self, 0xC8);
+    for (int32_t o = 0; o < num_outputs; ++o) {
+        double d0 = weights[0];
+        double d1 = weights[1];
+        weights += 2;
+
+        if (out_it >= lift_field<void**>(self, 0x58)) {
+            call_invalid_parameter();
+        }
+        const char* s1 = call_vfunc24_cstr(*out_it);
+        ext_0066A820(out_buf, (const char*)0x00952B64, s1);
+        ext_0066A820(out_buf, (const char*)0x00952B84, d0, d1);
+
+        for (int32_t i = 0; i < num_inputs; ++i) {
+            ext_0066A980(out_buf, (const char*)0x0092F67C);
+        }
+        for (int32_t h = 0; h < num_hidden; ++h) {
+            ext_0066A820(out_buf, (const char*)0x00952B7C, *weights++);
+        }
+
+        if (out_it >= lift_field<void**>(self, 0x58)) {
+            call_invalid_parameter();
+        }
+        const char* s2 = call_vfunc24_cstr(*out_it);
+        ext_0066A820(out_buf, (const char*)0x00952B54, s2);
+        if (out_it >= lift_field<void**>(self, 0x58)) {
+            call_invalid_parameter();
+        }
+        ++out_it;
+    }
+}
+} // namespace lift_00522AE0
