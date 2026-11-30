@@ -527,3 +527,17 @@ uint32_t __thiscall sub_006D5620(void* self, int32_t index) {
     return arr[index];
 }
 } // namespace lift_006D5620
+
+// [0x006D2CB0] sub_006D2CB0 (11 bytes)
+namespace lift_006D2CB0 {
+// Known callee 0x00728DC0: ReleaseGlobalRefCount_00728DC0 (Decrements the global refcount at mem_00B60018; when it reaches zero, tears down the bucket sets and releases the global objects.)
+extern void ext_00728DC0();
+extern int mem_00B5D770;
+
+// @name ReleaseGlobalRefCount_006D2CB0
+// @summary Decrements the global counter at mem_00B5D770, then tail-calls ReleaseGlobalRefCount_00728DC0.
+void fn_006D2CB0(void) {
+    --mem_00B5D770;
+    ext_00728DC0();
+}
+} // namespace lift_006D2CB0
