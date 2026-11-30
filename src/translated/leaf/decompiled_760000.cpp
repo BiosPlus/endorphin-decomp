@@ -1237,3 +1237,94 @@ extern void __stdcall fn_00766040(void* obj, Vec4d* dst, int32_t /*unused*/) {
     }
 }
 } // namespace lift_00766040
+
+// [0x00763F50]
+namespace lift_00763F50 {
+extern void ext_006B9D10();
+extern void ext_006B9D80();
+extern void ext_006E7090();
+extern void ext_006B9F80();
+extern void ext_006B9E60();
+extern void ext_006B9D70();
+extern void ext_006B99C0();
+extern void ext_006BA920();
+extern void ext_006BA780();
+extern void ext_006BA890();
+
+extern void* __fastcall fn_006B9D10(void* self);
+extern void* __fastcall fn_006B9D80(void* self, void* edx_unused, const char* s);
+extern const char* __cdecl fn_006E7090(int32_t val);
+extern void* __cdecl fn_006B9F80(void* out, void* a, void* b);
+extern void* __fastcall fn_006B9E60(void* self, void* edx_unused, void* arg);
+extern void __fastcall fn_006B9D70(void* self);
+extern int32_t __fastcall fn_006B99C0(void* self);
+extern void* __fastcall fn_006BA920(void* self, void* edx_unused, void* dst, uint32_t count);
+extern uint8_t __fastcall fn_006BA780(void* self, void* edx_unused, void* other);
+extern void* __fastcall fn_006BA890(void* self, void* edx_unused, void* out, int32_t count);
+
+extern const char mem_00AAE558[];
+extern const char mem_00AAE554[];
+
+// @name StripIndexedSuffix_00763F50
+// @summary Checks if the input string ends with a suffix built from indices 1..5 and strips the matching suffix.
+void __cdecl fn_00763F50(void* arg0) {
+    (void)&ext_006B9D10;
+    (void)&ext_006B9D80;
+    (void)&ext_006E7090;
+    (void)&ext_006B9F80;
+    (void)&ext_006B9E60;
+    (void)&ext_006B9D70;
+    (void)&ext_006B99C0;
+    (void)&ext_006BA920;
+    (void)&ext_006BA780;
+    (void)&ext_006BA890;
+
+    alignas(8) uint8_t var_str[0x4C];
+    fn_006B9D10(var_str);
+
+    for (int32_t i = 0; i < 5; ++i) {
+        int32_t idx = i + 1;
+
+        alignas(8) uint8_t str1[0x4C];
+        alignas(8) uint8_t str2[0x4C];
+        alignas(8) uint8_t str3[0x4C];
+        alignas(8) uint8_t tmp1[0x4C];
+        alignas(8) uint8_t tmp2[0x4C];
+
+        void* s1 = fn_006B9D80(str1, nullptr, mem_00AAE558);
+        const char* num_str = fn_006E7090(idx);
+        void* s2 = fn_006B9D80(str2, nullptr, num_str);
+        void* s3 = fn_006B9D80(str3, nullptr, mem_00AAE554);
+
+        void* t1 = fn_006B9F80(tmp1, s3, s2);
+        void* t2 = fn_006B9F80(tmp2, t1, s1);
+        fn_006B9E60(var_str, nullptr, t2);
+
+        fn_006B9D70(tmp2);
+        fn_006B9D70(tmp1);
+        fn_006B9D70(str3);
+        fn_006B9D70(str2);
+        fn_006B9D70(str1);
+
+        int32_t suffix_len = fn_006B99C0(var_str);
+        alignas(8) uint8_t tail[0x4C];
+        void* tail_ptr = fn_006BA920(arg0, nullptr, tail, static_cast<uint32_t>(suffix_len));
+        uint8_t matched = fn_006BA780(tail_ptr, nullptr, var_str);
+        fn_006B9D70(tail);
+
+        if (matched != 0) {
+            int32_t total_len = fn_006B99C0(arg0);
+            int32_t var_len = fn_006B99C0(var_str);
+            int32_t prefix_len = total_len - var_len;
+
+            alignas(8) uint8_t prefix[0x4C];
+            void* prefix_ptr = fn_006BA890(arg0, nullptr, prefix, prefix_len);
+            fn_006B9E60(arg0, nullptr, prefix_ptr);
+            fn_006B9D70(prefix);
+            break;
+        }
+    }
+
+    fn_006B9D70(var_str);
+}
+} // namespace lift_00763F50
