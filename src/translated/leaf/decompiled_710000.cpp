@@ -5787,3 +5787,78 @@ void __thiscall sub_00717570(void* self, const double* translation, const double
     m[14] = translation[2];
 }
 } // namespace lift_00717570
+
+// [0x00717920]
+namespace lift_00717920 {
+// @name Matrix4x3d::inverse
+// @class Matrix4x3d
+// @summary Computes the inverse of an orthogonal-basis 4x3 double-precision affine transform matrix.
+// @field Matrix4x3d +0x00 double m00
+// @field Matrix4x3d +0x08 double m01
+// @field Matrix4x3d +0x10 double m02
+// @field Matrix4x3d +0x20 double m10
+// @field Matrix4x3d +0x28 double m11
+// @field Matrix4x3d +0x30 double m12
+// @field Matrix4x3d +0x40 double m20
+// @field Matrix4x3d +0x48 double m21
+// @field Matrix4x3d +0x50 double m22
+// @field Matrix4x3d +0x60 double tx
+// @field Matrix4x3d +0x68 double ty
+// @field Matrix4x3d +0x70 double tz
+
+
+    void* __thiscall ext_00714570(void* self);
+    void* __thiscall ext_00715E10(void* self, const void* src);
+    void __thiscall ext_006D80A0(void* self);
+    extern double mem_0092A270;
+
+struct Matrix4x3dLayout {
+    double m[4][4];
+};
+
+void* __thiscall fn_00717920(void* self, void* out) {
+    Matrix4x3dLayout tmp;
+    ext_00714570(&tmp);
+
+    const auto* src = static_cast<const Matrix4x3dLayout*>(self);
+
+    double x0 = src->m[0][0];
+    double y0 = src->m[0][1];
+    double z0 = src->m[0][2];
+    double invLenSq0 = mem_0092A270 / (x0 * x0 + y0 * y0 + z0 * z0);
+
+    double x1 = src->m[1][0];
+    double y1 = src->m[1][1];
+    double z1 = src->m[1][2];
+    double invLenSq1 = mem_0092A270 / (x1 * x1 + y1 * y1 + z1 * z1);
+
+    double x2 = src->m[2][0];
+    double y2 = src->m[2][1];
+    double z2 = src->m[2][2];
+    double invLenSq2 = mem_0092A270 / (x2 * x2 + y2 * y2 + z2 * z2);
+
+    tmp.m[0][0] = invLenSq0 * x0;
+    tmp.m[0][1] = invLenSq1 * x1;
+    tmp.m[0][2] = invLenSq2 * x2;
+
+    tmp.m[1][0] = invLenSq0 * y0;
+    tmp.m[1][1] = invLenSq1 * y1;
+    tmp.m[1][2] = invLenSq2 * y2;
+
+    tmp.m[2][0] = invLenSq0 * z0;
+    tmp.m[2][1] = invLenSq1 * z1;
+    tmp.m[2][2] = invLenSq2 * z2;
+
+    double negTx = -src->m[3][0];
+    double negTy = -src->m[3][1];
+    double negTz = -src->m[3][2];
+
+    tmp.m[3][0] = negTz * tmp.m[2][0] + negTx * tmp.m[0][0] + negTy * tmp.m[1][0];
+    tmp.m[3][1] = negTy * tmp.m[1][1] + negTz * tmp.m[2][1] + negTx * tmp.m[0][1];
+    tmp.m[3][2] = negTz * tmp.m[2][2] + negTy * tmp.m[1][2] + negTx * tmp.m[0][2];
+
+    ext_00715E10(out, &tmp);
+    ext_006D80A0(&tmp);
+    return out;
+}
+} // namespace lift_00717920
