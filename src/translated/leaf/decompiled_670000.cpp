@@ -7050,3 +7050,43 @@ void __thiscall sub_0067D900(void* self) {
     ext_0067B7F0(v1);
 }
 } // namespace lift_0067D900
+
+// [0x0067EBB0] sub_0067EBB0 (167 bytes)
+namespace lift_0067EBB0 {
+// Known callee 0x005B28E0: Unknown::compareFloatRangesThenThrowOnLengthMismatch (Walks two float ranges in lockstep calling ext_0051A2D0 per pair; if the ranges differ in length, builds a std::string message from context and throws.)
+extern void __thiscall ext_005B28E0(void* ctx, const void* a_begin, const void* a_end, const void* b_begin, const void* b_end, const char* name, uint32_t flag);
+extern int mem_0098C658;
+extern int mem_0098C648;
+extern int mem_0098C638;
+extern int mem_0098C788;
+
+// @name Unknown::compareFourFloatRangePairs
+// @class Unknown
+// @summary Compares four consecutive 0x10-byte ranges of two objects via ext_005B28E0, labelled m_elements[0..3].
+// @field Unknown +0x00 uint8_t field_0x00
+// @field Unknown +0x10 uint8_t field_0x10
+// @field Unknown +0x20 uint8_t field_0x20
+// @field Unknown +0x30 uint8_t field_0x30
+// @field Unknown +0x40 uint8_t field_0x40
+void __thiscall fn_0067EBB0(void* self, void* arg1, uint32_t arg2, uint32_t arg3) {
+    (void)arg2;
+    (void)arg3;
+
+    // Scratch object passed as the callee's `this` (caller's stack temporary at esp+0x34).
+    uint8_t ctx[16] = {};
+    // The asm stores a zero byte and reads it back as a dword; the flag is 0.
+    const uint32_t flag = 0;
+
+    const char* lhs = reinterpret_cast<const char*>(self);
+    const char* rhs = reinterpret_cast<const char*>(arg1);
+
+    ext_005B28E0(ctx, lhs + 0x00, lhs + 0x10, rhs + 0x00, rhs + 0x10,
+                 reinterpret_cast<const char*>(&mem_0098C658), flag);
+    ext_005B28E0(ctx, lhs + 0x10, lhs + 0x20, rhs + 0x10, rhs + 0x20,
+                 reinterpret_cast<const char*>(&mem_0098C648), flag);
+    ext_005B28E0(ctx, lhs + 0x20, lhs + 0x30, rhs + 0x20, rhs + 0x30,
+                 reinterpret_cast<const char*>(&mem_0098C638), flag);
+    ext_005B28E0(ctx, lhs + 0x30, lhs + 0x40, rhs + 0x30, rhs + 0x40,
+                 reinterpret_cast<const char*>(&mem_0098C788), flag);
+}
+} // namespace lift_0067EBB0
