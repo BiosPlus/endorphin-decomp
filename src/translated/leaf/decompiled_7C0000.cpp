@@ -2792,3 +2792,71 @@ extern void* fn_007CD050(void* esi, void* ctx)
     return node;
 }
 } // namespace lift_007CD050
+
+// [0x007CBC50] sub_007CBC50 (186 bytes)
+namespace lift_007CBC50 {
+extern int mem_0099D8C0;
+extern int mem_0099D6C0;
+extern int mem_00993CA0;
+extern int mem_00993828;
+extern int mem_009576E8;
+
+// @name Unknown::buildIdentityAndDerivedScalars_007CBC50
+// @class Unknown
+// @summary Reads two floats from src, writes derived scalars to out_a, resets mat4 to identity, and writes a scaled product to out_c.
+// @field Unknown +0x10 float field_0x10
+// @field Unknown +0x14 float field_0x14
+uint32_t fn_007CBC50(const void* src, void* mat4, void* out_a, void* out_c) {
+    // x87 intermediates are rounded to float only at the stores below; mirror those rounding points.
+    const double k_a = *reinterpret_cast<const double*>(&mem_0099D8C0); // ~0.6708199977874756
+    const double k_b = *reinterpret_cast<const double*>(&mem_0099D6C0); // ~1/12
+    const double k_c = *reinterpret_cast<const double*>(&mem_00993CA0); // 0.25
+    const double k_d = *reinterpret_cast<const double*>(&mem_00993828); // 0.5
+    const double k_pi = *reinterpret_cast<const double*>(&mem_009576E8); // ~pi
+
+    const float a = lift_field<float>(src, 0x10);
+    const float b = lift_field<float>(src, 0x14);
+
+    // t2 = 2 * (a * k_a + b), stored to a float temporary.
+    const float t2 = static_cast<float>(2.0 * (static_cast<double>(a) * k_a + static_cast<double>(b)));
+
+    // S = 0.25 * a^2 + k_b * t2^2, stored as float.
+    const double t2d = static_cast<double>(t2);
+    const float s = static_cast<float>(static_cast<double>(a) * k_c * static_cast<double>(a) + k_b * t2d * t2d);
+
+    // out_a: scalars (fields 0x04..0x1C cleared, 0x00 and 0x10 = s, 0x20 = 0.5 * a^2).
+    lift_field<float>(out_a, 0x04) = 0.0f;
+    lift_field<float>(out_a, 0x08) = 0.0f;
+    lift_field<float>(out_a, 0x0C) = 0.0f;
+    lift_field<float>(out_a, 0x14) = 0.0f;
+    lift_field<float>(out_a, 0x18) = 0.0f;
+    lift_field<float>(out_a, 0x1C) = 0.0f;
+    lift_field<float>(out_a, 0x00) = s;
+    lift_field<float>(out_a, 0x10) = s;
+    lift_field<float>(out_a, 0x20) = static_cast<float>(k_d * static_cast<double>(a) * static_cast<double>(a));
+
+    // mat4 <- 4x4 identity (row-major floats).
+    lift_field<float>(mat4, 0x00) = 1.0f;
+    lift_field<float>(mat4, 0x04) = 0.0f;
+    lift_field<float>(mat4, 0x08) = 0.0f;
+    lift_field<float>(mat4, 0x0C) = 0.0f;
+    lift_field<float>(mat4, 0x10) = 0.0f;
+    lift_field<float>(mat4, 0x14) = 1.0f;
+    lift_field<float>(mat4, 0x18) = 0.0f;
+    lift_field<float>(mat4, 0x1C) = 0.0f;
+    lift_field<float>(mat4, 0x20) = 0.0f;
+    lift_field<float>(mat4, 0x24) = 0.0f;
+    lift_field<float>(mat4, 0x28) = 1.0f;
+    lift_field<float>(mat4, 0x2C) = 0.0f;
+    lift_field<float>(mat4, 0x30) = 0.0f;
+    lift_field<float>(mat4, 0x34) = 0.0f;
+    lift_field<float>(mat4, 0x38) = 0.0f;
+    lift_field<float>(mat4, 0x3C) = 1.0f;
+
+    // out_c = pi * a * a * t2 (x87 order: ((pi*a)*a)*t2), stored as float.
+    lift_field<float>(out_c, 0x00) = static_cast<float>(k_pi * static_cast<double>(a) * static_cast<double>(a) * t2d);
+
+    // Original returns eax = out_c pointer with low 16 bits cleared (xor ax, ax).
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(out_c)) & 0xFFFF0000u;
+}
+} // namespace lift_007CBC50
