@@ -5742,3 +5742,106 @@ void* fn_00587650(void* self) {
     return self;
 }
 } // namespace lift_00587650
+
+// [0x005881D0] sub_005881D0 (352 bytes)
+namespace lift_005881D0 {
+// Known callee 0x00596660: eraseInt32Range
+extern void ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+// Known callee 0x0050BE20: Vector_eraseTailChecked
+extern void ext_0050BE20(void* self);
+// Known callee 0x00587B90: Vector::resetAndTransformRange_00587B90
+extern void ext_00587B90(void* self, void* src);
+// Known callee 0x00587920: Node::addChild
+extern void ext_00587920(void* self, void* child, uint8_t addToList);
+// Known callee 0x00586D00: Unknown::markSubtreeFlag
+extern void ext_00586D00(void* self);
+// IAT slots / globals referenced by the original asm
+extern uint32_t mem_00924FDC;   // MSVCP80 std::string::operator=
+extern uint32_t mem_00925134;   // MSVCR80 _invalid_parameter_noinfo
+extern uint32_t mem_00B40640;   // global value passed to virtual calls
+
+// Call shapes used by the lifted body.
+using StrAssignFn = void*(__thiscall*)(void* self, const void* rhs);
+using SrcSlot4Fn  = void*(__thiscall*)(void* self, void* out, uint32_t zero, void* g1, void* g2);
+using SelfSlot0Fn = void(__thiscall*)(void* self, uint32_t zero, void* arg);
+
+// @name Node::assignFrom
+// @class Node
+// @summary Copy-assigns src into this node: resets the child list at +0x80 and the +0x6c list, copies strings and flags, rebuilds the +0x6c list from src and re-adds each child via addChild.
+// @field Node +0x04 void* field_0x04
+// @field Node +0x14 std::string field_0x14
+// @field Node +0x30 std::string field_0x30
+// @field Node +0x4C std::string field_0x4c
+// @field Node +0x68 uint8_t field_0x68
+// @field Node +0x69 uint8_t field_0x69
+// @field Node +0x70 void** field_0x70
+// @field Node +0x74 void** field_0x74
+// @field Node +0x80 void** field_0x80
+// @field Node +0x84 void** field_0x84
+// @field Node +0x8C uint8_t field_0x8c
+// @field Node +0x94 uint32_t field_0x94
+// @field Node +0x98 uint32_t field_0x98
+// @field Node +0x9C uint32_t field_0x9c
+void* fn_005881D0(void* self, void* src) {
+    if (self == src) {
+        return self;
+    }
+
+    lift_field<uint32_t>(self, 0x98) = 0;
+    lift_field<uint32_t>(self, 0x9c) = 0;
+    lift_field<uint32_t>(self, 0x94) = 0;
+
+    // std::string::operator= (MSVCP80) through its IAT slot.
+    auto strAssign = [](void* dst, const void* rhs) {
+        reinterpret_cast<StrAssignFn>(static_cast<uintptr_t>(mem_00924FDC))(dst, rhs);
+    };
+    strAssign(static_cast<uint8_t*>(self) + 0x14, static_cast<uint8_t*>(src) + 0x14);
+    strAssign(static_cast<uint8_t*>(self) + 0x30, static_cast<uint8_t*>(src) + 0x30);
+    strAssign(static_cast<uint8_t*>(self) + 0x4c, static_cast<uint8_t*>(src) + 0x4c);
+
+    lift_field<uint8_t>(self, 0x68) = lift_field<uint8_t>(src, 0x68);
+    lift_field<uint8_t>(self, 0x69) = lift_field<uint8_t>(src, 0x69);
+    lift_field<uint8_t>(self, 0x8c) = lift_field<uint8_t>(src, 0x8c);
+
+    // Erase the whole child-pointer range at +0x80..+0x84 (no ownership).
+    void* childVec = static_cast<uint8_t*>(self) + 0x7c;
+    void* childFirst = lift_field<void*>(self, 0x80);
+    void* childLast = lift_field<void*>(self, 0x84);
+    if (childFirst > childLast) {
+        // Debug iterator check: _invalid_parameter_noinfo (MSVCR80) through its IAT slot.
+        reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+    }
+    void* erased[2] = {nullptr, nullptr};
+    ext_00596660(childVec, erased, childVec, static_cast<int32_t*>(childFirst),
+                 childVec, static_cast<int32_t*>(childLast));
+
+    // Clear the owned list at +0x6c, then copy src's list into it.
+    ext_0050BE20(static_cast<uint8_t*>(self) + 0x6c);
+    ext_00587B90(static_cast<uint8_t*>(self) + 0x6c, static_cast<uint8_t*>(src) + 0x6c);
+
+    // Re-add each element of this->+0x6c as a child (addToList = 0).
+    void** p = lift_field<void**>(self, 0x70);
+    void** last = lift_field<void**>(self, 0x74);
+    for (; p != last; ++p) {
+        ext_00587920(self, *p, 0);
+    }
+
+    // Virtual calls through the sub-object at +0x04 and src's sub-object at +0x04.
+    void* selfVtbl = lift_field<void*>(self, 0x04);
+    void* selfSlot0 = lift_field<void*>(selfVtbl, 0x00);
+
+    void* srcVtbl = lift_field<void*>(src, 0x04);
+    void* srcSlot4 = lift_field<void*>(srcVtbl, 0x10);
+    uint32_t g = mem_00B40640;
+    void* sretOut = nullptr;
+    void* ret = reinterpret_cast<SrcSlot4Fn>(srcSlot4)(
+        static_cast<uint8_t*>(src) + 0x04, &sretOut, 0u,
+        reinterpret_cast<void*>(static_cast<uintptr_t>(g)),
+        reinterpret_cast<void*>(static_cast<uintptr_t>(g)));
+
+    reinterpret_cast<SelfSlot0Fn>(selfSlot0)(static_cast<uint8_t*>(self) + 0x04, 0u, ret);
+
+    ext_00586D00(self);
+    return self;
+}
+} // namespace lift_005881D0
