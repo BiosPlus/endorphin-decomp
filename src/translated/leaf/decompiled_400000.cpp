@@ -3833,3 +3833,47 @@ void fn_0040B7B0(void* self) {
     ext_0040FD50(sub_b, mem_0093A0D0);
 }
 } // namespace lift_0040B7B0
+
+// [0x00409320] sub_00409320 (170 bytes)
+namespace lift_00409320 {
+// Known callee 0x00454BE0: SetValueAndForward (Stores arg at this+0x120, then forwards it to the sub-object at this+0x10C via sub_00454BB0.)
+extern void __fastcall ext_00454BE0(void* self, void* edx, int arg);
+// Known callee 0x00455F10: Unknown::setBackgroundColor (Stores the COLORREF argument at +0x104, creates a GDI solid brush of that color, and passes the brush to the embedded sub-object at +0xFC (ret 4).)
+extern void __thiscall ext_00455F10(void* self, uint32_t color);
+// Unlifted callee 0x004581C0: sub_004581C0 (56B), called with this in ecx.
+extern void __thiscall ext_004581C0(void* self);
+// Known callee 0x006A609A: thunk_MFC80_ord_563 (IAT jump thunk forwarding to MFC80!ord_563.)
+extern void __thiscall ext_006A609A(void* self);
+// Known callee 0x006A60B8: thunk_MFC80_ord_416 (IAT jump thunk forwarding to MFC80!ord_416.)
+extern void __thiscall ext_006A60B8(void* self);
+extern uint32_t mem_0093A0C4;
+extern uint32_t mem_0093A0C8;
+
+// @name Unknown::init_00409320
+// @class Unknown
+// @summary Sets the vtable, zeroes the state dwords at +0x130..+0x138, initializes two embedded sub-objects (+0x13C, +0x1B0), sets the second vtable at +0x1B8, then calls setBackgroundColor and SetValueAndForward with globals; returns this.
+// @field Unknown +0x000 uint32_t vtable
+// @field Unknown +0x130 uint32_t field_0x130
+// @field Unknown +0x134 uint32_t field_0x134
+// @field Unknown +0x138 uint32_t field_0x138
+// @field Unknown +0x13C void* subObject_0x13c
+// @field Unknown +0x1AC uint8_t field_0x1ac
+// @field Unknown +0x1B0 void* subObject_0x1b0
+// @field Unknown +0x1B8 uint32_t vtable2
+// @field Unknown +0x1BC uint32_t field_0x1bc
+void* __thiscall fn_00409320(void* self) {
+    ext_004581C0(self);
+    lift_field<uint32_t>(self, 0x000) = 0x0092A5EC;
+    lift_field<uint32_t>(self, 0x130) = 0;
+    lift_field<uint32_t>(self, 0x134) = 0;
+    lift_field<uint32_t>(self, 0x138) = 0;
+    ext_006A609A(static_cast<uint8_t*>(self) + 0x13C);
+    lift_field<uint8_t>(self, 0x1AC) = 0;
+    ext_006A60B8(static_cast<uint8_t*>(self) + 0x1B0);
+    lift_field<uint32_t>(self, 0x1BC) = 0;
+    lift_field<uint32_t>(self, 0x1B8) = 0x0092A5D4;
+    ext_00455F10(self, mem_0093A0C4);
+    ext_00454BE0(self, nullptr, static_cast<int>(mem_0093A0C8));
+    return self;
+}
+} // namespace lift_00409320
