@@ -5492,3 +5492,68 @@ void fn_005975A0(void* self, void* range) {
     }
 }
 } // namespace lift_005975A0
+
+// [0x0059B6E0]
+namespace lift_0059B6E0 {
+// @name Unknown::iterateChildrenAndCommit_0059B6E0
+// @class Unknown
+// @summary Snapshots subobject +0x168, walks the list in state object +0x26c applying named transforms per node, then copy-commits the snapshot back into +0x168 and sets its flag byte.
+// @field Unknown +0x168 void* subobj_0x168
+// @field Unknown +0x26C void* state_0x26c
+
+extern void* __thiscall ext_00466F00(void* self, const void* src);
+extern void __thiscall ext_00661F70(void* self, int32_t targetKey);
+extern void* __thiscall ext_00594640(void* self, void* elem, uint32_t tag, uint32_t global);
+extern void __thiscall ext_005A17D0(void* self);
+extern void __thiscall ext_00673C20(void* self);
+extern void* __thiscall ext_006619D0(void* self, const void* src);
+extern void __thiscall ext_00466870(void* self);
+extern void (*mem_00925134)(void);
+extern uint32_t mem_00B40640;
+
+namespace {
+struct ListIter {
+    void* container;
+    void* node;
+};
+} // namespace
+
+void __thiscall fn_0059B6E0(void* self) {
+    char* base = static_cast<char*>(self);
+    void* dst = base + 0x168;
+
+    alignas(8) uint8_t local_copy[0x60];
+    ext_00466F00(local_copy, dst);
+    ext_00661F70(dst, 1);
+
+    char* state = *reinterpret_cast<char**>(base + 0x26C);
+    ListIter it;
+    it.container = state + 0x524;
+    it.node = *reinterpret_cast<void**>(*reinterpret_cast<char**>(state + 0x528));
+
+    for (;;) {
+        char* cur_state = *reinterpret_cast<char**>(base + 0x26C);
+        void* head = *reinterpret_cast<void**>(cur_state + 0x528);
+        void* expected_container = cur_state + 0x524;
+        if (it.container == nullptr || it.container != expected_container) {
+            mem_00925134();
+        }
+        if (it.node == head) {
+            break;
+        }
+        if (it.node == *reinterpret_cast<void**>(static_cast<char*>(it.container) + 0x4)) {
+            mem_00925134();
+        }
+
+        void* elem = static_cast<char*>(it.node) + 0x0C;
+        uint32_t tag = *reinterpret_cast<uint32_t*>(static_cast<char*>(elem) + 0x1C);
+        void* obj = ext_00594640(base, elem, tag, mem_00B40640);
+        ext_005A17D0(obj);
+        ext_00673C20(&it);
+    }
+
+    ext_006619D0(dst, local_copy);
+    *static_cast<uint8_t*>(dst) = 1;
+    ext_00466870(local_copy);
+}
+} // namespace lift_0059B6E0
