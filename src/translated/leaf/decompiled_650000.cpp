@@ -6489,3 +6489,21 @@ void* __thiscall fn_0065F940(void* self, void* arg1, void* arg2) {
     return res;
 }
 } // namespace lift_0065F940
+
+// [0x0065C590]
+namespace lift_0065C590 {
+extern uint32_t ext_007D8700(uint32_t arg0);
+extern uint32_t ext_007C9480(void* self, uint32_t arg1, uint32_t arg0);
+extern void __thiscall ext_0065C3F0(void* self, const float* src_mat);
+
+// @name sub_0065C590
+// @summary Forwards two arguments to a virtual slot on field_0x8c, copies a 4x4 matrix to +0x4c, and updates transform via ext_0065C3F0.
+// @field Self +0x4c float[16] field_0x4c
+// @field Self +0x8c void* field_0x8c
+void __thiscall fn_0065C590(void* self, uint32_t arg0, uint32_t arg1, const float* src_mat) {
+    void* target = reinterpret_cast<void*>(ext_007D8700(lift_field<uint32_t>(self, 0x8c)));
+    ext_007C9480(target, arg1, arg0);
+    std::memcpy(static_cast<uint8_t*>(self) + 0x4c, src_mat, 16 * sizeof(float));
+    ext_0065C3F0(self, src_mat);
+}
+} // namespace lift_0065C590
