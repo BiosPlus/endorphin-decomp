@@ -3780,3 +3780,45 @@ extern double __thiscall fn_00726C20(void* self, uint32_t key, double dflt) {
     return value;
 }
 } // namespace lift_00726C20
+
+// [0x00726DB0] sub_00726DB0 (112 bytes)
+namespace lift_00726DB0 {
+// Known callee 0x00726770: selectAndClearSubobjectField (Looks up a key in the subobject at +0x250, sets its index, and clears offset +0x1C of its indexed entry.)
+extern bool ext_00726770(void* self, uint32_t key);
+// Known callee 0x00726BE0: Unknown::readNextDouble_00726BE0 (Fetches the indexed source object, advances its cursor (+0x1C), and reads a double at the previous index; returns the default constant when any step yields null.)
+extern double ext_00726BE0(void* self);
+// Known callee 0x00726840 (32B, no name)
+extern void ext_00726840(void* self);
+
+// @name Unknown::readDoublesOrCopyQwords_00726DB0
+// @class Unknown
+// @summary If the key selects a subobject, fill count doubles at dst via readNextDouble and finish; otherwise copy count 8-byte entries from src to dst (when src is non-null).
+void fn_00726DB0(void* self, uint32_t key, void* dst, const void* src, uint32_t count) {
+    if (ext_00726770(self, key)) {
+        double* out = static_cast<double*>(dst);
+        for (uint32_t i = 0; i < count; ++i) {
+            out[i] = ext_00726BE0(self);
+        }
+        ext_00726840(self);
+        return;
+    }
+
+    if (src == nullptr || count == 0) {
+        return;
+    }
+
+    auto* d = static_cast<uint8_t*>(dst);
+    const auto* s = static_cast<const uint8_t*>(src);
+    for (uint32_t i = 0; i < count; ++i) {
+        // Two 32-bit moves per entry, in the same order as the original loop.
+        uint32_t lo;
+        std::memcpy(&lo, s, 4);
+        std::memcpy(d, &lo, 4);
+        uint32_t hi;
+        std::memcpy(&hi, s + 4, 4);
+        std::memcpy(d + 4, &hi, 4);
+        s += 8;
+        d += 8;
+    }
+}
+} // namespace lift_00726DB0
