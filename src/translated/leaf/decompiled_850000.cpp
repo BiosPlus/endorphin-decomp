@@ -3892,3 +3892,71 @@ uint32_t fn_00859BB0(void* ctx, void** slot) {
     return ext_00859BD0(ctx, slot, 0u);
 }
 } // namespace lift_00859BB0
+
+// [0x008595B0] sub_008595B0 (304 bytes)
+namespace lift_008595B0 {
+extern uint8_t mem_00AB8D74[256];
+
+// @name base64DecodeGroups_008595B0
+// @summary Decodes 4-char base64 groups (with '=' padding) from src into dst via the reverse table at mem_00AB8D74 (bit 7 set = invalid); stores decoded byte count in *outLen; returns 0 on success or 0x403 on bad length or invalid input.
+// @field none
+
+uint32_t fn_008595B0(uint8_t* dst, uint32_t* outLen, const uint8_t* src, uint32_t srcLen) {
+    if (srcLen & 3) {
+        return 0x403;
+    }
+    if (srcLen == 0) {
+        *outLen = 0;
+        return 0;
+    }
+
+    uint32_t count = 0;
+    uint32_t remaining = srcLen;
+    do {
+        const uint8_t c1 = src[0];
+        if (c1 & 0x80) return 0x403;
+        const uint8_t v1 = mem_00AB8D74[c1];
+        if (v1 & 0x80) return 0x403;
+
+        const uint8_t c2 = src[1];
+        if (c2 & 0x80) return 0x403;
+        const uint8_t v2 = mem_00AB8D74[c2];
+        if (v2 & 0x80) return 0x403;
+
+        uint8_t v3 = 0;
+        uint8_t v4 = 0;
+        const uint8_t c3 = src[2];
+        if (c3 == '=') {
+            // Two-byte group: XX==
+            count += 1;
+            if (src[3] != '=') return 0x403;
+        } else {
+            if (c3 & 0x80) return 0x403;
+            v3 = mem_00AB8D74[c3];
+            if (v3 & 0x80) return 0x403;
+
+            const uint8_t c4 = src[3];
+            if (c4 == '=') {
+                // Three-byte group: XXX=
+                count += 2;
+            } else {
+                if (c4 & 0x80) return 0x403;
+                v4 = mem_00AB8D74[c4];
+                if (v4 & 0x80) return 0x403;
+                count += 3;
+            }
+        }
+
+        dst[0] = static_cast<uint8_t>((v1 << 2) | (v2 >> 4));
+        dst[1] = static_cast<uint8_t>((v2 << 4) | (v3 >> 2));
+        dst[2] = static_cast<uint8_t>((v3 << 6) | v4);
+
+        dst += 3;
+        src += 4;
+        remaining -= 4;
+    } while (remaining != 0);
+
+    *outLen = count;
+    return 0;
+}
+} // namespace lift_008595B0
