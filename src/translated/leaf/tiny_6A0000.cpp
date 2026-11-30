@@ -520,3 +520,20 @@ void fn_006AFDC0(void* self) {
 }
 } // namespace lift_00661980
 } // namespace lift_006AFDC0
+
+// [0x006AEC70]
+namespace lift_006AEC70 {
+extern void __thiscall ext_006ABE30(void* self, void* item);
+
+// @name TreeListItem::setExpanded
+// @class TreeListItem
+// @summary Sets the expanded state of a tree-list item and notifies its owning TreeListView if changed.
+// @field TreeListItem +0x14 void* owner
+// @field TreeListItem +0x64 uint8_t expanded
+void __thiscall fn_006AEC70(void* self, uint8_t expanded) {
+    if (lift_field<uint8_t>(self, 0x64) != expanded) {
+        lift_field<uint8_t>(self, 0x64) = expanded;
+        ext_006ABE30(lift_field<void*>(self, 0x14), self);
+    }
+}
+} // namespace lift_006AEC70
