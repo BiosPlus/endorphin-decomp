@@ -2870,3 +2870,22 @@ extern void __thiscall fn_004F5040(void* self, float a, float b, float c) {
     ext_0065C650(lockObj);
 }
 } // namespace lift_004F5040
+
+// [0x004F7110]
+namespace lift_004F7110 {
+// @name Unknown::setFromSinCosDegrees_004F7110
+// @class Unknown
+// @summary Reads two float inputs from self's helpers and forwards them with an angle in degrees converted to radians into ext_004F5040.
+
+extern float ext_004F4EA0(void* self);
+extern float ext_004F4D90(void* self);
+extern void __thiscall ext_004F5040(void* self, float a, float b, float c);
+extern const double mem_0094DDB8;
+
+void __thiscall fn_004F7110(void* self, float angle_deg) {
+    float a = ext_004F4EA0(self);
+    float c = ext_004F4D90(self);
+    float b = static_cast<float>(static_cast<double>(angle_deg) * mem_0094DDB8);
+    ext_004F5040(self, a, b, c);
+}
+} // namespace lift_004F7110
