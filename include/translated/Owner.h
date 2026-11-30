@@ -16,11 +16,17 @@ struct Owner_Fields {
     // +0x10  uint32_t                 field_0x10  (evidence: 0x007DD040) // CONFLICT: multiple definitions at +0x10
     // +0x10  void*                    field_0x10  (evidence: 0x00531B70) // CONFLICT: multiple definitions at +0x10
     // +0x14  uint32_t                 field_0x14  (evidence: 0x00668F50, 0x007DD040)
-    // +0x20  void*                    field_0x20  (evidence: 0x007CAF70)
-    // +0x24  void*                    elemVector  (evidence: 0x0047BCE0)
+    // +0x18  uint32_t                 field_0x18  (evidence: 0x0078AAF0)
+    // +0x20  void*                    field_0x20  (evidence: 0x007CAF70) // CONFLICT: multiple definitions at +0x20
+    // +0x20  uint8_t                  flag_0x20  (evidence: 0x0078AAF0) // CONFLICT: multiple definitions at +0x20
+    // +0x21  uint8_t                  flag_0x21  (evidence: 0x0078AAF0)
+    // +0x24  void*                    elemVector  (evidence: 0x0047BCE0) // CONFLICT: multiple definitions at +0x24
+    // +0x24  uint32_t                 field_0x24  (evidence: 0x0078AAF0) // CONFLICT: multiple definitions at +0x24
     // +0x28  void*                    field_0x28  (evidence: 0x00648DB0)
     // +0x2C  uint32_t                 field_0x2c  (evidence: 0x007DD040)
-    // +0x30  void*                    field_0x30  (evidence: 0x00648DB0)
+    // +0x30  uint32_t                 field_0x30  (evidence: 0x0078AAF0) // CONFLICT: multiple definitions at +0x30
+    // +0x30  void*                    field_0x30  (evidence: 0x00648DB0) // CONFLICT: multiple definitions at +0x30
+    // +0x3C  void*                    child  (evidence: 0x0078AAF0)
     // +0xA4  int32_t                  field_0xa4  (evidence: 0x007F0E30)
     // +0xB0  void*                    field_0xb0  (evidence: 0x007CAF70)
     // +0xE8  uint8_t                  field_0xE8[8]  (evidence: 0x00437230)

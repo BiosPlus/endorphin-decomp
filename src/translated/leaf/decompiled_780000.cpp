@@ -3879,3 +3879,81 @@ void __stdcall sub_00784D50(void* self)
     ext_00782D30(self);
 }
 } // namespace lift_00784D50
+
+// [0x0078AAF0]
+namespace lift_0078AAF0 {
+extern void* ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_00789A30(void* self, uint32_t arg1, uint32_t arg2, uint8_t arg3, uint8_t arg4, uint32_t arg5);
+extern void __fastcall ext_006CD310(void* self, int edx_unused, int32_t value);
+
+// @name CreateChild
+// @class Owner
+// @summary Allocates and constructs a 0x44-byte child object, stores it at +0x3c, and registers this with it.
+// @field Owner +0x18 uint32_t field_0x18
+// @field Owner +0x20 uint8_t flag_0x20
+// @field Owner +0x21 uint8_t flag_0x21
+// @field Owner +0x24 uint32_t field_0x24
+// @field Owner +0x30 uint32_t field_0x30
+// @field Owner +0x3c void* child
+extern uint32_t __thiscall fn_0078AAF0(void* self, uint32_t arg) {
+    uint8_t* p = (uint8_t*)self;
+    uint8_t flag20 = *(uint8_t*)(p + 0x20);
+    uint32_t f24 = *(uint32_t*)(p + 0x24);
+    void* obj = ext_006A5C62(0x44);
+    void* result = nullptr;
+    if (obj) {
+        uint32_t a5 = 0;
+        if (flag20 && f24) {
+            a5 = *(uint32_t*)(p + 0x30) + *(uint32_t*)(p + 0x24);
+        }
+        result = ext_00789A30(obj, *(uint32_t*)(p + 0x18), arg,
+                              *(uint8_t*)(p + 0x20), *(uint8_t*)(p + 0x21), a5);
+    }
+    *(void**)(p + 0x3c) = result;
+    ext_006CD310(result, 0, (int32_t)(intptr_t)self);
+    return *(uint32_t*)(p + 0x3c);
+}
+} // namespace lift_0078AAF0
+
+// [0x007856F0]
+namespace lift_007856F0 {
+extern int32_t __fastcall ext_006DEEC0(void* self);
+
+// @name Visitor::visitChildren
+// @class Visitor
+// @summary Iterates children of arg (optionally), forwarding each via vtable calls, then forwards arg's +0x38 field; returns accumulated flag.
+// @field Visitor +0x00 void* vtable
+extern uint8_t __fastcall fn_007856F0(void* self, void* /*edx*/, void* src, uint8_t recurse)
+{
+    typedef int32_t (__fastcall *Fn0)(void*, void*);
+    typedef int32_t (__fastcall *Fn1)(void*, void*, int32_t);
+    typedef int32_t (__fastcall *Fn2)(void*, void*, int32_t, int32_t);
+
+    void** selfVt = *(void***)self;
+    void** srcVt = *(void***)src;
+    uint8_t ok = 1;
+
+    if (recurse) {
+        int32_t n = ((Fn0)srcVt[0x14 / 4])(src, nullptr);
+        for (int32_t i = 0; i < n; ++i) {
+            selfVt = *(void***)self;
+            srcVt = *(void***)src;
+            int32_t item = ((Fn2)srcVt[0x18 / 4])(src, nullptr, i, (int32_t)recurse);
+            if (ok) {
+                ((Fn1)selfVt[0x18 / 4])(self, nullptr, item);
+            } else {
+                ok = (uint8_t)((Fn1)selfVt[0x18 / 4])(self, nullptr, item);
+            }
+            n = ((Fn0)(*(void***)src)[0x14 / 4])(src, nullptr);
+        }
+    }
+
+    int32_t v = ext_006DEEC0(src);
+    if (v) {
+        selfVt = *(void***)self;
+        uint8_t r = (uint8_t)((Fn1)selfVt[0x10 / 4])(self, nullptr, v);
+        return ok ? ok : r;
+    }
+    return ok;
+}
+} // namespace lift_007856F0
