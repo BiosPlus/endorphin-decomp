@@ -5821,3 +5821,73 @@ void* fn_00415BD0(void* self, uint32_t arg1, uint32_t arg2) {
     return self;
 }
 } // namespace lift_00415BD0
+
+// [0x0041AE00] sub_0041AE00 (217 bytes)
+namespace lift_0041AE00 {
+// Known callee 0x004115D0: Vector::InsertCountAndGetIterator_004115D0 (Validates the vector range, calls ext_00411280 to insert at a3, advances begin by the computed element count, then writes {container, iterator} to out.)
+// thiscall: this in ecx; four stack args (out, self_value, pos, value_ref); callee-cleaned; returns pointer to out struct in eax.
+extern uint32_t ext_004115D0(void* self, uint32_t* out, uint32_t self_value, uint32_t pos, const uint32_t* value_ref);
+// cdecl: (begin, end, val_ref, hint, zero) -> slot position.
+extern uint32_t ext_00477A30(uint32_t begin, uint32_t end, const uint32_t* val, uint32_t hint, uint32_t zero);
+// RDATA/IAT slot holding the MSVCR80!_invalid_parameter_noinfo function pointer.
+extern int mem_00925134;
+
+static inline void* addr_to_ptr(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+static void call_invalid_parameter_noinfo() {
+    using invalid_param_fn = void (*)();
+    (*reinterpret_cast<invalid_param_fn*>(&mem_00925134))();
+}
+
+// @name Vector::LocateOrInsert_0041AE00
+// @class Vector
+// @summary Finds the slot for *val via sub_00477A30; if *val is not less than the slot value it inserts through sub_004115D0 and takes the iterator from its out struct; validates against the container end and returns slot + 4.
+// @field Vector +0x04 uint32_t field_0x04
+// @field Vector +0x08 uint32_t field_0x08
+uint32_t fn_0041AE00(void* self, const uint32_t* val) {
+    // Original zeroes only the low byte of this stack slot before the search call.
+    const uint32_t hint = 0;
+
+    const uint32_t begin = lift_field<uint32_t>(self, 0x04);
+    if (begin > lift_field<uint32_t>(self, 0x08)) {
+        call_invalid_parameter_noinfo();
+    }
+
+    const uint32_t pos = ext_00477A30(begin, lift_field<uint32_t>(self, 0x08), val, hint, 0);
+
+    const uint32_t end = lift_field<uint32_t>(self, 0x08);
+    if (lift_field<uint32_t>(self, 0x04) > end) {
+        call_invalid_parameter_noinfo();
+    }
+
+    void* container = self;
+    uint32_t slot = pos;
+
+    bool insert = true;
+    if (pos != end) {
+        if (pos >= end) {
+            call_invalid_parameter_noinfo();
+        }
+        insert = *val < lift_field<uint32_t>(addr_to_ptr(pos), 0);
+    }
+
+    if (insert) {
+        const uint32_t value = *val;
+        uint32_t out_slot[2] = {0, 0};
+        const uint32_t self_value = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+        const uint32_t res = ext_004115D0(self, out_slot, self_value, pos, &value);
+        container = addr_to_ptr(lift_field<uint32_t>(addr_to_ptr(res), 0x00));
+        slot = lift_field<uint32_t>(addr_to_ptr(res), 0x04);
+    }
+
+    if (container == nullptr) {
+        call_invalid_parameter_noinfo();
+    }
+    if (slot >= lift_field<uint32_t>(container, 0x08)) {
+        call_invalid_parameter_noinfo();
+    }
+    return slot + 4;
+}
+} // namespace lift_0041AE00
