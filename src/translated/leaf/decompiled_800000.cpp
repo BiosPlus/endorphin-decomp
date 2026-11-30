@@ -3518,3 +3518,25 @@ uint32_t fn_0080AF20(uint64_t unixSeconds, uint32_t* outDay, uint32_t* outMonth,
     return 24;
 }
 } // namespace lift_0080AF20
+
+// [0x008074E0]
+namespace lift_008074E0 {
+extern void ext_0080F7F0(char* buf, const char* fmt, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
+extern void ext_0080A750(uint32_t str);
+extern uint32_t ext_0080AE20(uint32_t day, uint32_t month, uint32_t year, uint32_t hour, uint32_t minute, uint32_t second, int64_t* out);
+extern void ext_0080A800(uint32_t fmt, uint32_t arg1);
+extern int mem_00AB45A8;
+extern int mem_00AB45F4;
+
+// @name logDateTimeToHasptime
+// @class <none>
+// @summary Logs entry/exit trace for __hasp_datetime_to_hasptime around the SYSTEMTIME-to-Unix conversion and returns its status.
+uint32_t fn_008074E0(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, int64_t* out) {
+    char buf[0x200];
+    ext_0080F7F0(buf, reinterpret_cast<const char*>(&mem_00AB45A8), a0, a1, a2, a3, a4, a5);
+    ext_0080A750(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(buf)));
+    const uint32_t status = ext_0080AE20(a0, a1, a2, a3, a4, a5, out);
+    ext_0080A800(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AB45F4)), status);
+    return status;
+}
+} // namespace lift_008074E0
