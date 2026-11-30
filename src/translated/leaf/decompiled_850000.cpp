@@ -4863,3 +4863,95 @@ int32_t __cdecl fn_0085EF70(const char* str, int32_t defaultVal) {
     return defaultVal;
 }
 } // namespace lift_0085EF70
+
+// [0x0085F7E0]
+namespace lift_0085F7E0 {
+// @name sendNetworkPacket
+// @summary Copies destination info, dispatches IPX (type 1) or UDP (type 8) encrypted/plain packet, and clears error code.
+
+
+    extern uint8_t mem_00AB98D0[];
+    extern uint8_t mem_00AB98B4[];
+    extern uint8_t mem_00AB98EC[];
+    extern uint8_t mem_00AB9884[];
+    extern uint8_t mem_00BC70DC[];
+    extern uint8_t mem_00BC70F8[];
+    extern uint8_t mem_00BC66AF[];
+    extern uint8_t mem_00BC6671[];
+    extern uint8_t mem_00BC6598[];
+    extern uint8_t mem_00BC659A[];
+    extern uint8_t mem_00BC659C[];
+    extern uint8_t mem_00BC659E[];
+    extern uint8_t mem_00BC6670[];
+    extern uint8_t mem_00BC65A0[];
+    extern uint8_t mem_00BC65A1[];
+
+    void ext_0085FA70();
+    void __cdecl ext_0085D510(uint8_t* dst, uint8_t val, uint32_t count);
+    void __cdecl ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count);
+    uint16_t __cdecl ext_0085F9D0(uint8_t key, uint8_t* buf, uint32_t len);
+    void __cdecl ext_0085FC10(const uint8_t* arg0);
+    void __cdecl ext_0085FB40(const uint8_t* arg0);
+    void ext_0085FCE0();
+    void __cdecl ext_0085FE90(const uint8_t* packet, const uint8_t* addr_info);
+    void __cdecl ext_0085FDB0(const uint8_t* arg0);
+
+static void prepareAndEncryptPacket() {
+    ext_0085D510(mem_00BC6598, 0, 0xad);
+    *(uint16_t*)mem_00BC659A = *(uint16_t*)mem_00AB98B4;
+    *(uint16_t*)mem_00BC6598 = 0x2309;
+    *(uint16_t*)mem_00BC659C = 0x12c;
+    *(uint16_t*)mem_00BC659E = 0xa5;
+    ext_0085D530(mem_00BC65A0, mem_00BC6670, 0xa5);
+    ext_0085F9D0(*(uint8_t*)mem_00BC6670, mem_00BC65A1, 0xa4);
+}
+
+uint32_t __cdecl fn_0085F7E0(const uint8_t* addr_info, uint32_t increment_seq) {
+    *(uint32_t*)(mem_00AB98D0 + 0x0) = *(const uint32_t*)(addr_info + 0x0);
+    *(uint32_t*)(mem_00AB98D0 + 0x4) = *(const uint32_t*)(addr_info + 0x4);
+    *(uint32_t*)(mem_00AB98D0 + 0x8) = *(const uint32_t*)(addr_info + 0x8);
+    *(uint8_t*)(mem_00AB98D0 + 0xc) = *(const uint8_t*)(addr_info + 0xc);
+
+    if (increment_seq != 0) {
+        (*(uint16_t*)mem_00AB98B4)++;
+    }
+
+    uint32_t type = addr_info[0];
+    using FnHtons = uint16_t (__stdcall*)(uint16_t);
+
+    if (type == 1) {
+        *(uint16_t*)mem_00BC66AF = (*(FnHtons*)mem_00BC70F8)(*(uint16_t*)mem_00BC70DC);
+        if (increment_seq != 0) {
+            ext_0085FA70();
+        }
+        uint8_t mode = *(uint8_t*)mem_00BC6671;
+        if (mode == 0x31 || mode == 0x62 || mode == 0x60) {
+            ext_0085FB40(addr_info);
+        } else {
+            prepareAndEncryptPacket();
+            ext_0085FC10(addr_info);
+        }
+        *(uint32_t*)mem_00AB98EC = 0;
+        return 0;
+    }
+
+    if (type == 8) {
+        *(uint16_t*)mem_00BC66AF = (*(FnHtons*)mem_00BC70F8)(*(uint16_t*)mem_00AB9884);
+        if (increment_seq != 0) {
+            ext_0085FCE0();
+        }
+        uint8_t mode = *(uint8_t*)mem_00BC6671;
+        if (mode == 0x31 || mode == 0x62 || mode == 0x60) {
+            ext_0085FDB0(addr_info);
+        } else {
+            prepareAndEncryptPacket();
+            ext_0085FE90(addr_info, mem_00BC6598);
+        }
+        *(uint32_t*)mem_00AB98EC = 0;
+        return 0;
+    }
+
+    *(uint32_t*)mem_00AB98EC = 0xa;
+    return 0xfffffef1u;
+}
+} // namespace lift_0085F7E0
