@@ -3064,3 +3064,72 @@ void __thiscall sub_005ED370(void* self, void* node) {
     }
 }
 } // namespace lift_005ED370
+
+// [0x005ED960]
+namespace lift_005ED960 {
+// @name sub_005ED960
+// @summary Clears the map at +0x2EC, checks vtable+0x70, and if false iterates over vector at +0x1D0 calling sub_005ED370 on each element
+// @field unknown +0x1D0 uint32_t field_0x1D0
+// @field unknown +0x1D4 uint32_t* field_0x1D4
+// @field unknown +0x1D8 uint32_t* field_0x1D8
+// @field unknown +0x2EC uint32_t field_0x2EC
+// @field unknown +0x2F0 void* field_0x2F0
+// @field unknown +0x2F4 uint32_t field_0x2F4
+
+
+extern uint32_t mem_00925134;
+extern void __thiscall ext_005ED330(void* self, void* node);
+extern void __thiscall ext_005ED370(void* self, void* node);
+
+void __thiscall fn_005ED960(void* self) {
+    uint8_t* self_bytes = static_cast<uint8_t*>(self);
+    uint8_t* map_ptr = self_bytes + 0x2EC;
+
+    void* head = *reinterpret_cast<void**>(self_bytes + 0x2F0);
+    void* root = *reinterpret_cast<void**>(static_cast<uint8_t*>(head) + 0x04);
+    ext_005ED330(map_ptr, root);
+
+    uint8_t* map_head = *reinterpret_cast<uint8_t**>(map_ptr + 0x04);
+    *reinterpret_cast<void**>(map_head + 0x04) = map_head;
+    map_head = *reinterpret_cast<uint8_t**>(map_ptr + 0x04);
+    *reinterpret_cast<uint32_t*>(map_ptr + 0x08) = 0;
+    *reinterpret_cast<void**>(map_head) = map_head;
+    map_head = *reinterpret_cast<uint8_t**>(map_ptr + 0x04);
+    *reinterpret_cast<void**>(map_head + 0x08) = map_head;
+
+    void** vtable = *reinterpret_cast<void***>(self);
+    auto vfunc_70 = reinterpret_cast<uint8_t(__thiscall*)(void*)>(vtable[0x70 / 4]);
+    if (vfunc_70(self) != 0) {
+        return;
+    }
+
+    uint8_t* vec = self_bytes + 0x1D0;
+    auto invalid_param = reinterpret_cast<void(__cdecl*)()>(mem_00925134);
+
+    uint32_t* it = *reinterpret_cast<uint32_t**>(vec + 0x04);
+    if (it > *reinterpret_cast<uint32_t**>(vec + 0x08)) {
+        invalid_param();
+    }
+
+    for (;;) {
+        uint32_t* end = *reinterpret_cast<uint32_t**>(vec + 0x08);
+        if (*reinterpret_cast<uint32_t**>(vec + 0x04) > end) {
+            invalid_param();
+        }
+        if (it == end) {
+            break;
+        }
+        if (it >= *reinterpret_cast<uint32_t**>(vec + 0x08)) {
+            invalid_param();
+        }
+
+        void* elem = reinterpret_cast<void*>(*it);
+        ext_005ED370(self, elem);
+
+        if (it >= *reinterpret_cast<uint32_t**>(vec + 0x08)) {
+            invalid_param();
+        }
+        ++it;
+    }
+}
+} // namespace lift_005ED960
