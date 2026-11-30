@@ -832,3 +832,51 @@ bool fn_00871910(void* self, void* arg1, uint32_t arg2) {
     return false;
 }
 } // namespace lift_00871910
+
+// [0x00871BD0] sub_00871BD0 (113 bytes)
+namespace lift_00871BD0 {
+// Known callee 0x00871910: TextCursor::ReadQuotedIdentifierAfterKeyword_00871910 (thiscall: self=ECX, arg1, arg2 on stack)
+extern bool __thiscall ext_00871910(void* self, void* arg1, void* arg2);
+// Known callee 0x00871980: TextCursor::ReadQuotedIdentifierField_00871980 (thiscall: self=ECX, cursor, dst_addr on stack)
+extern bool __thiscall ext_00871980(void* self, void* cursor, void* dst_addr);
+// Known callee 0x008719F0: parseStandaloneDeclaration (thiscall: self=ECX, cursor, out on stack; writes 1/0 to *out)
+extern bool __thiscall ext_008719F0(void* self, void* cursor, void* out);
+// Known callee 0x00870F40: StreamReader::matchString (thiscall: stream=ECX, str on stack)
+extern bool __thiscall ext_00870F40(void* self, const char* str);
+// Known callee 0x00870E40: sub_00870E40 (thiscall: self=ECX, code on stack; builds and throws an exception)
+extern void __thiscall ext_00870E40(void* self, uint32_t code);
+// Known callee 0x008710B0: TextCursor::SkipBlankLinesBack_008710B0 (thiscall: cursor=ECX, no stack args)
+extern bool __thiscall ext_008710B0(void* self);
+
+// @name TextCursor::readXmlDeclarationBackward_00871BD0
+// @class TextCursor
+// @summary Matches the 0x00984B00 string on the stream, reads three quoted/standalone fields into this+0x3C, +0x58, +0x74, skips blank lines back, then requires the 0x0097CD34 string; throws 0x11/0x12 on mismatch.
+// @field TextCursor +0x3C uint8_t field_0x3C
+// @field TextCursor +0x58 uint8_t field_0x58
+// @field TextCursor +0x74 uint8_t standalone
+bool fn_00871BD0(void* self, void* cursor) {
+    const char* kw_open = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00984B00u));
+    const char* kw_close = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0097CD34u));
+
+    if (!ext_00870F40(cursor, kw_open)) {
+        return false;
+    }
+
+    if (!ext_00871910(self, cursor, &lift_field<uint8_t>(self, 0x3C))) {
+        ext_00870E40(cursor, 0x11);
+    }
+
+    ext_00871980(self, cursor, &lift_field<uint8_t>(self, 0x58));
+    ext_008719F0(self, cursor, &lift_field<uint8_t>(self, 0x74));
+
+    ext_008710B0(cursor);
+
+    if (!ext_00870F40(cursor, kw_close)) {
+        // The asm does not set ECX before this call; ECX is whatever sub_008710B0 left.
+        // Modeled here as the cursor, which is the only object in scope.
+        ext_00870E40(cursor, 0x12);
+    }
+
+    return true;
+}
+} // namespace lift_00871BD0
