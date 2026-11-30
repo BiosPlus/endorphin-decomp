@@ -6877,3 +6877,52 @@ void __thiscall sub_0067BF50(void* self, void* out) {
     ext_0067B7F0(out);
 }
 } // namespace lift_0067BF50
+
+// [0x0067C060]
+namespace lift_0067C060 {
+// @name Vector3::setOrthogonal
+// @class Vector3
+// @summary Sets this vector to a normalized vector orthogonal to the given vector
+// @field Vector3 +0x00 float x
+// @field Vector3 +0x04 float y
+// @field Vector3 +0x08 float z
+
+
+void __thiscall ext_0067B7F0(void* self);
+extern const double mem_00993830;
+
+void __thiscall sub_0067C060(void* self, const void* other) {
+    float x = lift_field<float>(other, 0x00);
+    float y = lift_field<float>(other, 0x04);
+    float z = lift_field<float>(other, 0x08);
+
+    float ax = std::fabs(x);
+    float ay = std::fabs(y);
+    float az = std::fabs(z);
+
+    int max_idx;
+    if (ay < ax) {
+        max_idx = (az >= ax) ? 2 : 0;
+    } else {
+        max_idx = (az >= ay) ? 2 : 1;
+    }
+
+    float v[3] = {x, y, z};
+    int other_idx = (max_idx == 0) ? 1 : 0;
+
+    v[max_idx] = static_cast<float>(static_cast<double>(v[max_idx]) * mem_00993830);
+    float tmp = v[max_idx];
+    v[max_idx] = v[other_idx];
+    v[other_idx] = tmp;
+
+    float rx = z * v[1] - y * v[2];
+    float ry = x * v[2] - z * v[0];
+    float rz = y * v[0] - x * v[1];
+
+    lift_field<float>(self, 0x00) = rx;
+    lift_field<float>(self, 0x04) = ry;
+    lift_field<float>(self, 0x08) = rz;
+
+    ext_0067B7F0(self);
+}
+} // namespace lift_0067C060
