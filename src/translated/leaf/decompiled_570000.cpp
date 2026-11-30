@@ -6044,3 +6044,33 @@ uint8_t* fn_0057DA80(const uint8_t* first, const uint8_t* last, uint8_t* dest) {
     return dest;
 }
 } // namespace lift_0057DA80
+
+// [0x0057DB70]
+namespace lift_0057DB70 {
+extern void* __thiscall ext_00406940(void* self, const void* other);
+
+// @name CopyBackwardFloatStringVecRange
+// @summary Copy-backward over 0x14-byte (float, StringVector) records from [first, last) into destination ending at d_last.
+// @field FloatStringVecPair +0x00 float field_0x00
+// @field FloatStringVecPair +0x04 StringVector field_0x04
+void* sub_0057DB70(void* first, void* last, void* d_last)
+{
+    constexpr uintptr_t kRecordSize = 0x14;
+    constexpr uintptr_t kVecOffset  = 0x04;
+
+    uint8_t* src = (uint8_t*)last;
+    uint8_t* dst = (uint8_t*)d_last;
+
+    if (first == last)
+        return d_last;
+
+    do {
+        src -= kRecordSize;
+        dst -= kRecordSize;
+        *(float*)dst = *(const float*)src;
+        ext_00406940(dst + kVecOffset, src + kVecOffset);
+    } while (src != (uint8_t*)first);
+
+    return dst;
+}
+} // namespace lift_0057DB70
