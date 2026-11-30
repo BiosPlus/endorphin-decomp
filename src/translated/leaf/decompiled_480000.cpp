@@ -8173,3 +8173,104 @@ void __thiscall fn_00484CA0(void* self, void* arg0, void* arg1, void* arg2) {
     reinterpret_cast<void(__thiscall*)(void*)>(vtbl_28[0x08 / 4])(sub_28);
 }
 } // namespace lift_00484CA0
+
+// [0x00484770]
+namespace lift_00484770 {
+// @name sub_00484770
+// @summary Updates filtered element list and accumulates vec3 if the cached list differs from the source list.
+// @field Unknown +0x10 void* sourceListProvider
+// @field Unknown +0x3f8 void* vec3Accumulator
+// @field Unknown +0x4f0 uint8_t dirtyFlag
+// @field Unknown +0x4f4 void* targetList
+
+
+    void* ext_004A6970(void* self, const void* other);
+    uint8_t ext_00481E60(const void* a, const void* b);
+    void* ext_004940D0(void* self);
+    void ext_00494060(void* self, uint32_t mask);
+    void ext_00483800(const void* src, void* dst);
+    void ext_005A6300(void* self, const uint32_t* target);
+    void* ext_00494000(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+    void ext_006A5C5C(void* ptr);
+    void* ext_004E7A20(void* self);
+    extern void (*mem_00925134)(void);
+
+void* __thiscall fn_00484770(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    void* sourceProvider = base + 0x10;
+    void* sourceVtable = *reinterpret_cast<void**>(sourceProvider);
+    auto getSourceList = *reinterpret_cast<const void* (__thiscall**)(void*)>(static_cast<uint8_t*>(sourceVtable) + 0x0c);
+    const void* sourceList = getSourceList(sourceProvider);
+
+    uint32_t local_vec1[4] = {0, 0, 0, 0};
+    ext_004A6970(local_vec1, sourceList);
+
+    void* targetList = base + 0x4f4;
+    void* targetVtable = *reinterpret_cast<void**>(targetList);
+    auto getTargetList = *reinterpret_cast<const void* (__thiscall**)(void*)>(static_cast<uint8_t*>(targetVtable) + 0x0c);
+    const void* currentTarget = getTargetList(targetList);
+
+    if (ext_00481E60(local_vec1, currentTarget) == 0) {
+        uint32_t local_obj1[4] = {0, 0, 0, 0};
+        ext_004940D0(local_obj1);
+        ext_00494060(local_obj1, 0x1);
+        ext_00494060(local_obj1, 0x200);
+        ext_00494060(local_obj1, 0x40);
+        ext_00494060(local_obj1, 0x80);
+        ext_00494060(local_obj1, 0x800);
+
+        uint32_t local_vec2[4] = {0, 0, 0, 0};
+        ext_00483800(local_vec1, local_vec2);
+
+        uint32_t* begin = reinterpret_cast<uint32_t*>(local_vec2[1]);
+        uint32_t* end = reinterpret_cast<uint32_t*>(local_vec2[2]);
+        if (begin > end && mem_00925134) {
+            mem_00925134();
+        }
+        for (uint32_t* it = begin; it != end; ++it) {
+            void* elem = reinterpret_cast<void*>(*it);
+            void* elemVtable = *reinterpret_cast<void**>(elem);
+            auto checkFn = *reinterpret_cast<uint8_t (__thiscall**)(void*)>(static_cast<uint8_t*>(elemVtable) + 0x28);
+            if (checkFn(elem) == 0) {
+                uint32_t val = *it + 0x160;
+                ext_005A6300(local_vec1, &val);
+            }
+        }
+
+        auto updateTarget = *reinterpret_cast<void (__thiscall**)(void*, void*, uint32_t, void*, uint32_t)>(
+            static_cast<uint8_t*>(*reinterpret_cast<void**>(targetList)) + 0x60);
+        updateTarget(targetList, local_vec1, 0, local_obj1, 1);
+
+        uint32_t targetBegin = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(targetList) + 0x08);
+        uint32_t targetEnd = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(targetList) + 0x0c);
+        uint8_t targetFlag = *reinterpret_cast<uint8_t*>(static_cast<uint8_t*>(targetList) + 0x20);
+        if (targetBegin != 0 && ((static_cast<int32_t>(targetEnd - targetBegin)) >> 2) != 0 && targetFlag == 0) {
+            uint32_t local_obj2[4] = {0, 0, 0, 0};
+            ext_00494000(local_obj2, static_cast<uint32_t>(-1), 0, 0);
+
+            void* accum = base + 0x3f8;
+            uint8_t* accumObj = *reinterpret_cast<uint8_t**>(accum);
+            auto accumFn = *reinterpret_cast<void (__thiscall**)(void*, const void*, uint32_t, void*, uint32_t)>(accumObj + 0x60);
+
+            auto getUpdatedTarget = *reinterpret_cast<const void* (__thiscall**)(void*)>(
+                static_cast<uint8_t*>(*reinterpret_cast<void**>(targetList)) + 0x0c);
+            const void* updatedTarget = getUpdatedTarget(targetList);
+            accumFn(accum, updatedTarget, 0, local_obj2, 1);
+        }
+
+        if (local_vec2[1] != 0) {
+            ext_006A5C5C(reinterpret_cast<void*>(local_vec2[1]));
+        }
+    }
+
+    base[0x4f0] = 1;
+    void* result = ext_004E7A20(base + 0x3f8);
+
+    if (local_vec1[1] != 0) {
+        ext_006A5C5C(reinterpret_cast<void*>(local_vec1[1]));
+    }
+
+    return result;
+}
+} // namespace lift_00484770
