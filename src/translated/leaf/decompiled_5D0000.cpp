@@ -22,8 +22,10 @@ float fn_005D06D0(uint32_t ecx) {
 } // namespace lift_005D06D0
 #include <cstring>
 #include <cmath>
+#include <cstddef>
+#include <cstdlib>
 
-// [0x005D07E0] sub_005D07E0 (12 bytes)
+#include <cstdlib>
 namespace lift_005D07E0 {
 extern uint32_t ext_005CFCB0();
 // Known callee 0x005CFCC0: sub_005CFCC0 (Auto-lifted identical-shape clone of 0x004CE810 (Unknown::GetRecordByIndex).)
@@ -3564,3 +3566,30 @@ float __fastcall fn_005D12A0(void* self) {
     return (float)((atan_val + atan_val) * 57.29577951308232);
 }
 } // namespace lift_005D12A0
+
+// [0x005DFB10] sub_005DFB10 (112 bytes)
+namespace lift_005DFB10 {
+// @name sub_005DFB10
+// @summary Auto-lifted identical-shape clone of 0x00427FE0 (checkBoundedIndexOrThrow_00427FE0).
+DWORD ext_005DFA60(void* self, DWORD arg);
+    void* ext_00404F00(void* out_str, uint8_t flag);
+    void* ext_005DF210(void);
+    void* __thiscall ext_0041FF30(void* self, void* a1, void* a2);
+    void ext_006A6DD2(void* exc, void* throw_info);
+
+DWORD __stdcall fn_005DFB10(void* arg) {
+    DWORD res = ext_005DFA60(arg, 0);
+    if (res != 0) {
+        return res;
+    }
+
+    uint8_t out_str[32];
+    uint8_t exc[64];
+    uint32_t flag = *reinterpret_cast<uint32_t*>(arg);
+    void* s1 = ext_00404F00(out_str, static_cast<uint8_t>(flag));
+    void* s2 = ext_005DF210();
+    ext_0041FF30(exc, s2, s1);
+    ext_006A6DD2(exc, reinterpret_cast<void*>(0x009D3748));
+    return 0;
+}
+} // namespace lift_005DFB10
