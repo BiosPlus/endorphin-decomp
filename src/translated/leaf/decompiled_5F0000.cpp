@@ -4572,3 +4572,44 @@ void fn_005FB620(void* self, const char* name) {
     reinterpret_cast<std_string_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_buf);
 }
 } // namespace lift_005FB620
+
+// [0x005FB8E0] sub_005FB8E0 (165 bytes)
+namespace lift_005FB8E0 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern void ext_00475960();
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void ext_0067A670();
+extern int mem_00B46918;
+extern int mem_00B46914;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::InsertNameIntoSortedVectorThrowing_005FB8E0
+// @class Unknown
+// @summary Lazily builds a static tag object once, then inserts a temporary std::string built from the argument into the sorted vector held at this+0x00 (duplicates throw).
+// @field Unknown +0x00 void* sortedVector
+void fn_005FB8E0(void* self, const char* name) {
+    // Temporary MSVC std::string (28 bytes), constructed/destroyed via the MSVCP80 import slots.
+    alignas(8) unsigned char tmp[0x1C] = {};
+
+    // One-time initialisation of the static tag object at mem_00B46914 (guard bit 0 of mem_00B46918).
+    if (!(mem_00B46918 & 1)) {
+        mem_00B46918 |= 1;
+        ext_0067A670();
+        mem_00B46914 = 0x96d794;
+    }
+
+    // basic_string(const char*) constructor via import slot.
+    using StrCtor = void (*)(void*, const char*);
+    reinterpret_cast<StrCtor>(static_cast<intptr_t>(mem_00924FE4))(tmp, name);
+
+    // Insert: self's first field is the vector pointer; a1 = temp string, a2 = static tag, a3 = true.
+    using InsertFn = bool (*)(void*, const void*, const void*, bool);
+    void* vec = lift_field<void*>(self, 0);
+    (void)reinterpret_cast<InsertFn>(ext_00475960)(vec, tmp, &mem_00B46914, true);
+
+    // basic_string destructor via import slot.
+    using StrDtor = void (*)(void*);
+    reinterpret_cast<StrDtor>(static_cast<intptr_t>(mem_00924FF4))(tmp);
+}
+} // namespace lift_005FB8E0
