@@ -5404,3 +5404,32 @@ void* fn_007124C0(void* self) {
     return self;
 }
 } // namespace lift_007124C0
+
+// [0x0071DBD0]
+namespace lift_0071DBD0 {
+extern void __thiscall ext_007052F0(void* self);
+extern void __thiscall ext_007111D0(void* self);
+extern int32_t __thiscall ext_00708B00(void* self, void* item);
+extern int32_t __cdecl ext_006D7E50(void);
+extern void __thiscall ext_00711DA0(void* self, uint32_t value);
+extern void __thiscall ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4);
+
+// @name Unknown::ctorInitSubobjectAndNotify_0071DBD0
+// @class Unknown
+// @summary Constructor-style init: runs base init ext_007052F0 on self, initializes the embedded subobject at +0xE0 (vtable 0x9934B0, zeroes +0x80/+0x84), sets self vtable 0x996648, inserts the subobject into the container via ext_00708B00, then configures the subobject via ext_00711DA0/ext_00711D40; returns self.
+// @field Unknown +0x00 uint32_t vtable
+void* fn_0071DBD0(void* self) {
+    ext_007052F0(self);
+    void* sub = reinterpret_cast<uint8_t*>(self) + 0xE0;
+    ext_007111D0(sub);
+    lift_field<uint32_t>(sub, 0x80) = 0;
+    lift_field<uint32_t>(sub, 0x84) = 0;
+    lift_field<uint32_t>(sub, 0x00) = 0x9934B0;
+    lift_field<uint32_t>(self, 0x00) = 0x996648;
+    ext_00708B00(self, sub);
+    uint32_t r = static_cast<uint32_t>(ext_006D7E50());
+    ext_00711DA0(sub, r);
+    ext_00711D40(sub, 0xAA9190, self, 0x6D9460, 0x6D9450);
+    return self;
+}
+} // namespace lift_0071DBD0
