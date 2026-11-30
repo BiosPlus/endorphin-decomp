@@ -6304,3 +6304,20 @@ void* __thiscall fn_00577060(void* self, void* node, const std::string* targetNa
     return nullptr;
 }
 } // namespace lift_00577060
+
+// [0x0057DD90] sub_0057DD90 (94 bytes)
+namespace lift_0057DD90 {
+// @name CopyVec3StringVectorRangeReturnEnd
+// @summary Copies a range of 0x1c-byte (Vec3 + StringVector) elements via sub_0057DAC0, then returns dest advanced by count * 0x1c.
+
+
+extern uint8_t* ext_0057DAC0(const uint8_t* first, const uint8_t* last, uint8_t* dest);
+
+extern uint8_t* __cdecl fn_0057DD90(const uint8_t* first, const uint8_t* last, uint8_t* dest) {
+    ext_0057DAC0(first, last, dest);
+
+    const ptrdiff_t bytes = last - first;
+    const ptrdiff_t count = bytes / 28;
+    return dest + count * 28;
+}
+} // namespace lift_0057DD90
