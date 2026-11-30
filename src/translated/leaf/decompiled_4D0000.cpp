@@ -2973,3 +2973,62 @@ void* fn_004D9DF0(void* self, uint32_t arg1, uint32_t arg2, uint8_t arg3) {
     return self;
 }
 } // namespace lift_004D9DF0
+
+// [0x004D9780] sub_004D9780 (254 bytes)
+namespace lift_004D9780 {
+extern uint32_t ext_005E1740(void* self);
+extern void* ext_00435D00(void* os, const char* str);
+extern void ext_004D9780(void* self, void* node, int arg1);
+
+extern void* mem_00924E90;  // std::endl
+extern void* mem_00924FA0;  // std::cout
+extern void* mem_00924E94;  // std::operator<<(ostream&, const string&)
+extern void* mem_00924E5C;  // std::ostream::operator<<(int)
+extern void* mem_00924E98;  // std::ostream::operator<<(ostream& (*)(ostream&))
+extern int mem_00925134;    // _invalid_parameter_noinfo
+
+// @name Unknown::dumpHierarchy_004D9780
+// @class Unknown
+// @summary Logs node info to std::cout if ext_005E1740 returns false, then recursively traverses children in [node+0x1D4, node+0x1D8).
+// @field Unknown +0x18C void* field_0x18C
+// @field Unknown +0x1D4 uint32_t field_0x1D4
+// @field Unknown +0x1D8 uint32_t field_0x1D8
+void fn_004D9780(void* self, void* node, int arg1) {
+    (void)&mem_00925134;
+
+    if (static_cast<uint8_t>(ext_005E1740(node)) == 0) {
+        void* endl_fn = mem_00924E90;
+        void* child = static_cast<uint8_t*>(lift_field<void*>(node, 0x18C)) + 4;
+
+        using VFunc24 = void* (__thiscall*)(void*, uintptr_t);
+        void* str1 = reinterpret_cast<VFunc24>(lift_field<void*>(lift_field<void*>(node, 0), 0x24))(node, 0x94999C);
+        void* str2 = reinterpret_cast<VFunc24>(lift_field<void*>(lift_field<void*>(child, 0), 0x24))(child, 0x92B4A8);
+
+        using OStreamStrFn = void* (*)(void*, void*);
+        auto os_str = reinterpret_cast<OStreamStrFn>(mem_00924E94);
+
+        void* os = os_str(mem_00924FA0, str2);
+        os = ext_00435D00(os, static_cast<const char*>(str1));
+        os = os_str(os, reinterpret_cast<void*>(static_cast<intptr_t>(arg1)));
+        os = ext_00435D00(os, reinterpret_cast<const char*>(0x9499C4));
+
+        using OStreamIntFn = void* (__thiscall*)(void*, int);
+        os = reinterpret_cast<OStreamIntFn>(mem_00924E5C)(os, arg1);
+        os = ext_00435D00(os, reinterpret_cast<const char*>(0x9499C4));
+
+        using OStreamManipFn = void* (__thiscall*)(void*, void*);
+        reinterpret_cast<OStreamManipFn>(mem_00924E98)(os, endl_fn);
+    }
+
+    uint32_t cur = lift_field<uint32_t>(node, 0x1D4);
+    for (;;) {
+        uint32_t end = lift_field<uint32_t>(node, 0x1D8);
+        if (cur >= end) {
+            break;
+        }
+        void* child_node = *reinterpret_cast<void**>(static_cast<uintptr_t>(cur));
+        ext_004D9780(self, child_node, arg1);
+        cur += 4;
+    }
+}
+} // namespace lift_004D9780
