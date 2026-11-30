@@ -4560,3 +4560,125 @@ finalize:
     reinterpret_cast<Fn158>(vtbl10[0x158 / 4])(obj10, 0);
 }
 } // namespace lift_005317D0
+
+// [0x005311E0]
+namespace lift_005311E0 {
+// @name Unknown::updateStateTransition
+// @class Unknown
+// @summary Handles state transitions involving mode 6 and mode 3/7, managing timer/stop guards and updating sub-objects.
+// @field Unknown +0x10 void* field_0x10
+// @field Unknown +0x38 uint32_t field_0x38
+// @field Unknown +0x68 void* field_0x68
+// @field Unknown +0x7e uint8_t field_0x7e
+// @field Unknown +0x88 uint32_t field_0x88
+// @field Unknown +0x8c uint32_t field_0x8c
+// @field Unknown +0x94 uint8_t field_0x94
+
+
+extern uint32_t mem_00AD89B4;
+
+extern void* __cdecl ext_00468180(void);
+extern void __thiscall ext_00472350(void* self);
+extern void __thiscall ext_00530290(void* self, uint32_t arg0);
+extern void __thiscall ext_0046F930(void* self);
+extern void* __thiscall ext_00468660(void* self);
+extern void* __thiscall ext_004685F0(void* self, void* a1, uint8_t a2);
+extern void __thiscall ext_00468630(void* self);
+
+struct StateGuard005311E0 {
+    void* target;
+    uint8_t flag;
+};
+
+static inline void call_vfunc(void* obj, size_t offset) {
+    auto** vtbl = *reinterpret_cast<void***>(obj);
+    using Fn = void(__thiscall*)(void*);
+    reinterpret_cast<Fn>(vtbl[offset / sizeof(void*)])(obj);
+}
+
+void __thiscall fn_005311E0(void* self) {
+    uint32_t state8c = lift_field<uint32_t>(self, 0x8c);
+    uint32_t state88 = lift_field<uint32_t>(self, 0x88);
+
+    if (state8c == 6 && state88 != 6) {
+        void* mgr = ext_00468180();
+        void* edi = lift_field<void*>(mgr, 0x14);
+        if (edi != nullptr) {
+            if (mem_00AD89B4 == 0) {
+                lift_field<uint8_t>(edi, 0x153) = 1;
+                ext_00472350(edi);
+            }
+            mem_00AD89B4 += 1;
+        }
+
+        void* sub68 = lift_field<void*>(self, 0x68);
+        void* sub88 = lift_field<void*>(sub68, 0x88);
+        uint32_t prev38 = lift_field<uint32_t>(self, 0x38);
+        call_vfunc(sub88, 0x30);
+
+        ext_00530290(self, 1);
+        ext_00530290(self, prev38);
+
+        if (edi != nullptr) {
+            mem_00AD89B4 -= 1;
+            if (mem_00AD89B4 == 0) {
+                lift_field<uint8_t>(edi, 0x153) = 0;
+                ext_0046F930(edi);
+            }
+        }
+    } else if (state88 == 6 && state8c != 6) {
+        void* mgr = ext_00468180();
+        void* edi = lift_field<void*>(mgr, 0x14);
+        if (edi != nullptr) {
+            if (mem_00AD89B4 == 0) {
+                lift_field<uint8_t>(edi, 0x153) = 1;
+                ext_00472350(edi);
+            }
+            mem_00AD89B4 += 1;
+        }
+
+        ext_00530290(self, 1);
+        void* sub68 = lift_field<void*>(self, 0x68);
+        void* sub88 = lift_field<void*>(sub68, 0x88);
+        call_vfunc(sub88, 0xc4);
+
+        ext_00530290(self, 6);
+        void* mgr2 = ext_00468180();
+        void* obj = ext_00468660(mgr2);
+        call_vfunc(obj, 0xb4);
+
+        if (edi != nullptr) {
+            mem_00AD89B4 -= 1;
+            if (mem_00AD89B4 == 0) {
+                lift_field<uint8_t>(edi, 0x153) = 0;
+            }
+        }
+    } else if (lift_field<uint8_t>(self, 0x94) == 0 && state88 == 6 && state8c == 6) {
+        void* mgr = ext_00468180();
+        void* target = lift_field<void*>(mgr, 0x14);
+        StateGuard005311E0 guard{};
+        ext_004685F0(&guard, target, 0);
+
+        void* sub68 = lift_field<void*>(self, 0x68);
+        void* sub88 = lift_field<void*>(sub68, 0x88);
+        uint32_t prev38 = lift_field<uint32_t>(self, 0x38);
+        call_vfunc(sub88, 0xc4);
+
+        ext_00530290(self, 1);
+        ext_00530290(self, prev38);
+        ext_00468630(&guard);
+    }
+
+    if (lift_field<uint32_t>(self, 0x88) == 3) {
+        if (lift_field<uint32_t>(self, 0x38) == 3) {
+            ext_00530290(self, 7);
+        }
+    } else if (lift_field<uint32_t>(self, 0x38) == 7) {
+        ext_00530290(self, 3);
+    }
+
+    void* obj10 = lift_field<void*>(self, 0x10);
+    call_vfunc(obj10, 0x154);
+    lift_field<uint8_t>(self, 0x7e) = 0;
+}
+} // namespace lift_005311E0
