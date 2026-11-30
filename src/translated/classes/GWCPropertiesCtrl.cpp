@@ -204,3 +204,106 @@ int fn_006AC020(void* self, void* msg) {
     return ext_006A5DA0(self, msg);
 }
 } // namespace lift_006AC020
+
+// [0x006AACE0]
+namespace lift_006AACE0 {
+extern uint8_t __thiscall ext_006AD090(void* self);
+extern uint32_t __thiscall ext_006ACFB0(void* self);
+extern void* __thiscall ext_006A89B0(void* self, uint32_t targetId);
+extern void __thiscall ext_006A6790(void* self, int32_t nNewSize, int32_t nGrowBy);
+extern void __thiscall ext_006A8980(void* self);
+extern void __thiscall ext_006AA2E0(void* self);
+extern void ext_006A60EE(void);
+
+extern int (__stdcall *mem_0092557C)(void* hWnd, int nBar, int nPos, int bRedraw);
+extern int (__stdcall *mem_00925688)(void* hWnd, const void* lpRect, int bErase);
+
+// @name GWCPropertiesCtrl::vfunc_91
+// @class GWCPropertiesCtrl
+// @summary Resets property control state, updates item arrays, resets scrollbar and invalidates window.
+// @field GWCPropertiesCtrl +0x20 void* m_hWnd
+// @field GWCPropertiesCtrl +0x54 uint32_t field_0x54
+// @field GWCPropertiesCtrl +0x58 uint32_t field_0x58
+// @field GWCPropertiesCtrl +0x5C uint32_t field_0x5c
+// @field GWCPropertiesCtrl +0x60 uint32_t field_0x60
+// @field GWCPropertiesCtrl +0x64 uint32_t field_0x64
+// @field GWCPropertiesCtrl +0x68 uint32_t field_0x68
+// @field GWCPropertiesCtrl +0x6C uint32_t field_0x6c
+// @field GWCPropertiesCtrl +0x70 uint32_t field_0x70
+// @field GWCPropertiesCtrl +0x78 void** field_0x78
+// @field GWCPropertiesCtrl +0x7C int32_t field_0x7c
+// @field GWCPropertiesCtrl +0x88 uint8_t field_0x88
+// @field GWCPropertiesCtrl +0x8C void** field_0x8c
+// @field GWCPropertiesCtrl +0x90 int32_t field_0x90
+// @field GWCPropertiesCtrl +0xFD uint8_t field_0xfd
+// @field GWCPropertiesCtrl +0x108 uint8_t field_0x108
+// @field GWCPropertiesCtrl +0x128 void* field_0x128
+void __thiscall fn_006AACE0(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    uint32_t v6c = lift_field<uint32_t>(self, 0x6C);
+    uint32_t v70 = lift_field<uint32_t>(self, 0x70);
+
+    lift_field<uint8_t>(self, 0xFD) = 1;
+    lift_field<uint32_t>(self, 0x58) = 0;
+    lift_field<uint32_t>(self, 0x5C) = 0;
+    lift_field<uint32_t>(self, 0x60) = v6c;
+    lift_field<uint32_t>(self, 0x64) = v70;
+    lift_field<uint32_t>(self, 0x54) = 0;
+    lift_field<uint32_t>(self, 0x68) = 0;
+
+    int32_t count1 = lift_field<int32_t>(self, 0x7C);
+    for (int32_t i = 0; i < count1; ++i) {
+        if (i < 0 || i >= lift_field<int32_t>(self, 0x7C)) {
+            ext_006A60EE();
+            return;
+        }
+        void** arr1 = lift_field<void**>(self, 0x78);
+        void* item = arr1[i];
+        uint8_t val = ext_006AD090(item);
+        using VFunc5 = void (__thiscall *)(void*, uint32_t, int32_t);
+        void** vtbl = *static_cast<void***>(item);
+        reinterpret_cast<VFunc5>(vtbl[5])(item, static_cast<uint32_t>(val), 1);
+        count1 = lift_field<int32_t>(self, 0x7C);
+    }
+
+    int32_t count2 = lift_field<int32_t>(self, 0x90);
+    for (int32_t j = 0; j < count2; ++j) {
+        if (j < 0 || j >= lift_field<int32_t>(self, 0x90)) {
+            ext_006A60EE();
+            return;
+        }
+        void** arr2 = lift_field<void**>(self, 0x8C);
+        void* elem = arr2[j];
+        uint32_t id = ext_006ACFB0(elem);
+        ext_006A89B0(self, id);
+
+        if (j >= lift_field<int32_t>(self, 0x90)) {
+            ext_006A60EE();
+            return;
+        }
+        void* elem2 = lift_field<void**>(self, 0x8C)[j];
+        if (elem2 != nullptr) {
+            using VFunc1 = void (__thiscall *)(void*, int32_t);
+            void** vtbl = *static_cast<void***>(elem2);
+            reinterpret_cast<VFunc1>(vtbl[1])(elem2, 1);
+        }
+        count2 = lift_field<int32_t>(self, 0x90);
+    }
+
+    ext_006A6790(base + 0x88, 0, -1);
+    ext_006A8980(self);
+
+    void* sub = base + 0x108;
+    if (lift_field<uint32_t>(sub, 0x20) != 0) {
+        mem_0092557C(lift_field<void*>(self, 0x128), 2, 0, 1);
+        ext_006AA2E0(self);
+    }
+
+    mem_00925688(lift_field<void*>(self, 0x20), nullptr, 1);
+
+    using VFunc82 = void (__thiscall *)(void*);
+    void** self_vtbl = *static_cast<void***>(self);
+    reinterpret_cast<VFunc82>(self_vtbl[0x148 / 4])(self);
+}
+} // namespace lift_006AACE0
