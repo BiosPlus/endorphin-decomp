@@ -9528,3 +9528,60 @@ void* fn_00551220(void* self, void* ret_str, const char* src_path) {
     return ret_str;
 }
 } // namespace lift_00551220
+
+// [0x0055DB00] sub_0055DB00 (206 bytes)
+namespace lift_0055DB00 {
+extern int mem_00924FE0; // basic_string::basic_string(const basic_string&)
+extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
+extern int mem_00924FF4; // basic_string::~basic_string()
+
+extern void* __thiscall ext_005A0F70(void* self, const void* key);
+extern void* __thiscall ext_005A0D10(void* self, const void* arg0);
+extern void* __stdcall ext_0055DA40(void* out, const void* src);
+
+namespace {
+
+constexpr size_t kStdStringSize = 0x1c;
+
+using FnCopyCtor = void(__thiscall*)(void* self, const void* rhs);
+using FnAssign = void*(__thiscall*)(void* self, const void* rhs);
+using FnDtor = void(__thiscall*)(void* self);
+using FnVtableGetName = const void*(__thiscall*)(void* self);
+
+} // namespace
+
+// @name resolveObjectName
+// @summary Resolves an object name via +0x41C lookup or truncated prefix fallback, returning out.
+// @field Unknown +0x41C void* field_0x41c
+void* __thiscall fn_0055DB00(void* self, const void* arg0, void* out) {
+    (*reinterpret_cast<FnCopyCtor*>(&mem_00924FE0))(out, arg0);
+
+    void* container = lift_field<void*>(self, 0x41c);
+    if (container == nullptr) {
+        return out;
+    }
+
+    void* found = ext_005A0F70(container, arg0);
+    if (found == nullptr) {
+        found = ext_005A0D10(container, arg0);
+        if (found == nullptr) {
+            unsigned char tmp[kStdStringSize];
+            void* truncated = ext_0055DA40(tmp, arg0);
+            (*reinterpret_cast<FnAssign*>(&mem_00924FDC))(out, truncated);
+            (*reinterpret_cast<FnDtor*>(&mem_00924FF4))(tmp);
+
+            container = lift_field<void*>(self, 0x41c);
+            found = ext_005A0D10(container, out);
+            if (found == nullptr) {
+                return out;
+            }
+        }
+    }
+
+    void** vtable = *reinterpret_cast<void***>(found);
+    auto get_name = reinterpret_cast<FnVtableGetName>(vtable[0x24 / sizeof(void*)]);
+    const void* resolved = get_name(found);
+    (*reinterpret_cast<FnAssign*>(&mem_00924FDC))(out, resolved);
+    return out;
+}
+} // namespace lift_0055DB00
