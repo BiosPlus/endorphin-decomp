@@ -7822,3 +7822,72 @@ void fn_00479AC0(void* self, uint32_t /*arg0*/, float* pos, uint32_t count, cons
     }
 }
 } // namespace lift_00479AC0
+
+// [0x0047D300]
+namespace lift_0047D300 {
+// @name Unknown::updateOverlappingObjects
+// @class Unknown
+// @summary Collects matching objects, resets a flag via vtable+0x12C(0), then marks objects whose +0x160 falls strictly inside another's (+0x15C, +0x160) range via vtable+0x12C(1).
+// @field Unknown +0x15C int32_t field_0x15C
+// @field Unknown +0x160 int32_t field_0x160
+// @field Unknown +0x17C uint8_t field_0x17C
+
+
+extern void __thiscall ext_0047C7F0(void* self, void* dst, uint32_t filterValue);
+extern void ext_006A5C5C(void* ptr);
+extern uintptr_t mem_00925134;
+
+void __thiscall fn_0047D300(void* self, uint32_t filterValue) {
+    struct MsvcVec {
+        void** begin;
+        void** end;
+        void** cap;
+    } vec = {nullptr, nullptr, nullptr};
+
+    ext_0047C7F0(self, &vec, filterValue);
+    if (!vec.begin) {
+        return;
+    }
+
+    if (vec.begin > vec.end) {
+        reinterpret_cast<void(*)()>(mem_00925134)();
+    }
+
+    size_t count = static_cast<size_t>(vec.end - vec.begin);
+    if (count > 0) {
+        for (size_t i = 0; i < count; ++i) {
+            void* obj = vec.begin[i];
+            auto vtable = *reinterpret_cast<void***>(obj);
+            auto fn = reinterpret_cast<void(__thiscall*)(void*, uint32_t)>(vtable[0x12C / 4]);
+            fn(obj, 0);
+        }
+
+        for (size_t i = 0; i < count; ++i) {
+            void* outerObj = vec.begin[i];
+            int32_t outerEnd = lift_field<int32_t>(outerObj, 0x160);
+            int32_t outerStart = lift_field<int32_t>(outerObj, 0x15C);
+
+            for (size_t j = 0; j < count; ++j) {
+                if (j == i) {
+                    continue;
+                }
+                void* innerObj = vec.begin[j];
+                if (lift_field<uint8_t>(innerObj, 0x17C) == 0) {
+                    continue;
+                }
+                if (lift_field<uint8_t>(outerObj, 0x17C) == 0) {
+                    continue;
+                }
+                int32_t innerEnd = lift_field<int32_t>(innerObj, 0x160);
+                if (outerStart < innerEnd && outerEnd > innerEnd) {
+                    auto vtable = *reinterpret_cast<void***>(innerObj);
+                    auto fn = reinterpret_cast<void(__thiscall*)(void*, uint32_t)>(vtable[0x12C / 4]);
+                    fn(innerObj, 1);
+                }
+            }
+        }
+    }
+
+    ext_006A5C5C(vec.begin);
+}
+} // namespace lift_0047D300
