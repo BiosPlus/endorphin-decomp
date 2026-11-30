@@ -3725,3 +3725,32 @@ void __thiscall sub_006E8B50(void* self) {
     ext_006D2160(base + 0x04);
 }
 } // namespace lift_006E8B50
+
+// [0x006E0810]
+namespace lift_006E0810 {
+// @name Quatd::mul
+// @class Quatd
+// @summary Multiplies two double-precision quaternions (x, y, z, w) and stores the result in out.
+// @field Quatd +0x00 double x
+// @field Quatd +0x08 double y
+// @field Quatd +0x10 double z
+// @field Quatd +0x18 double w
+double* __cdecl sub_006E0810(double* out, const double* q1, const double* q2) {
+    double x1 = q1[0];
+    double y1 = q1[1];
+    double z1 = q1[2];
+    double w1 = q1[3];
+
+    double x2 = q2[0];
+    double y2 = q2[1];
+    double z2 = q2[2];
+    double w2 = q2[3];
+
+    out[0] = w1 * x2 + x1 * w2 + y1 * z2 - z1 * y2;
+    out[1] = w1 * y2 - x1 * z2 + y1 * w2 + z1 * x2;
+    out[2] = w1 * z2 + x1 * y2 - y1 * x2 + z1 * w2;
+    out[3] = w1 * w2 - x1 * x2 - y1 * y2 - z1 * z2;
+
+    return out;
+}
+} // namespace lift_006E0810
