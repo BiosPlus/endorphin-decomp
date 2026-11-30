@@ -1530,3 +1530,59 @@ void fn_004F4370(void* self, void* arg) {
     ext_005B1870(geom);
 }
 } // namespace lift_004F4370
+
+// [0x004F45B0] VMCSModes::EditMode::vfunc_131 (212 bytes)
+namespace lift_004F45B0 {
+extern void* ext_00594000(void);
+extern void ext_00472350(void* self);
+extern void ext_00666120(void* self);
+extern void ext_00485700(void* self);
+extern void ext_0046F930(void* self);
+extern int mem_00AD89B4;
+
+static inline void* vslot(void* obj, ptrdiff_t off) {
+    void* vt = lift_field<void*>(obj, 0);
+    return lift_field<void*>(vt, off);
+}
+
+// @name VMCSModes::EditMode::vfunc_131
+// @class VMCSModes::EditMode
+// @summary Toggles a nesting counter (mem_00AD89B4) around a timer-stop/RequestStop pair on self+0x08->+0x14, invokes self vfunc +0xd4, updates state via ext_00666120 and ext_00594000, and drives vtable/method calls on +0x34.
+// @field VMCSModes::EditMode +0x00 void* vtable
+// @field VMCSModes::EditMode +0x08 void* field_0x08
+void fn_004F45B0(void* self) {
+    void* obj8 = lift_field<void*>(self, 0x08);
+    void* edi  = lift_field<void*>(obj8, 0x14);
+
+    if (edi) {
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(edi, 0x153) = 1;
+            ext_00472350(edi);
+        }
+        mem_00AD89B4 += 1;
+    }
+
+    reinterpret_cast<void (*)(void*)>(vslot(self, 0xD4))(self);
+
+    ext_00666120(lift_field<void*>(obj8, 0x38));
+
+    void* p = ext_00594000();
+    void* q = lift_field<void*>(p, 0x26C);
+    lift_field<uint8_t>(q, 0x04) = 1;
+
+    void* o14 = lift_field<void*>(obj8, 0x14);
+    void* esi = lift_field<void*>(o14, 0x34);
+
+    reinterpret_cast<void (*)(void*, int)>(vslot(esi, 0x38))(esi, 1);
+    ext_00485700(esi);
+    reinterpret_cast<void (*)(void*)>(vslot(esi, 0x3C))(esi);
+
+    if (edi) {
+        mem_00AD89B4 -= 1;
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(edi, 0x153) = 0;
+            ext_0046F930(edi);
+        }
+    }
+}
+} // namespace lift_004F45B0
