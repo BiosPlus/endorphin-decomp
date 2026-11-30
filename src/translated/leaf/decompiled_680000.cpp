@@ -6179,3 +6179,67 @@ void* fn_00682AD0(void* self, void* out) {
     return out;
 }
 } // namespace lift_00682AD0
+
+// [0x00688280] sub_00688280 (340 bytes)
+namespace lift_00688280 {
+// MSVCP80 import slots (IAT entries, resolved at load time).
+extern void* mem_00924EF4; // bool operator<(const basic_string&, const basic_string&) cdecl
+extern void* mem_00924FDC; // basic_string& basic_string::operator=(const basic_string&) thiscall
+extern void* mem_00924FE0; // basic_string::basic_string(const basic_string&) thiscall
+extern void* mem_00924FF4; // basic_string::~basic_string() thiscall
+
+struct StdStringPairVal {
+    uint8_t bytes[56];
+};
+
+extern void ext_00687A40(void* first, int32_t hole, int32_t top, StdStringPairVal val);
+
+// @name std::_Adjust_heap<std::pair<std::string, std::string>>
+// @summary Sifts a hole down a max-heap of pair<string,string> comparing .first, then pushes val up from the resulting hole via ext_00687A40 and destroys the original val.
+void fn_00688280(void* first, int32_t hole, int32_t bottom, StdStringPairVal val) {
+    constexpr ptrdiff_t kStride = 56; // sizeof(std::pair<std::string, std::string>) on MSVC x86
+    constexpr ptrdiff_t kSecond = 28; // offset of the second std::string (sizeof(std::string))
+
+    using LessFn     = bool (__cdecl*)(const void* lhs, const void* rhs);
+    using AssignFn   = void* (__thiscall*)(void* self, const void* src);
+    using CopyCtorFn = void* (__thiscall*)(void* self, const void* src);
+    using DtorFn     = void (__thiscall*)(void* self);
+
+    auto elem = [first](int32_t i) -> uint8_t* {
+        return static_cast<uint8_t*>(first) + static_cast<ptrdiff_t>(i) * kStride;
+    };
+    auto less     = reinterpret_cast<LessFn>(mem_00924EF4);
+    auto assign   = reinterpret_cast<AssignFn>(mem_00924FDC);
+    auto copyctor = reinterpret_cast<CopyCtorFn>(mem_00924FE0);
+    auto dtor     = reinterpret_cast<DtorFn>(mem_00924FF4);
+
+    // Assigns both members of pair `src` into pair `dst` (first, then second).
+    auto assignPair = [&](uint8_t* dst, uint8_t* src) {
+        assign(dst, src);
+        assign(dst + kSecond, src + kSecond);
+    };
+
+    int32_t top = hole;
+    int32_t idx = 2 * hole + 2;
+    while (idx < bottom) {
+        if (less(elem(idx), elem(idx - 1))) {
+            idx -= 1;
+        }
+        assignPair(elem(hole), elem(idx));
+        hole = idx;
+        idx = 2 * hole + 2;
+    }
+    if (idx == bottom) {
+        assignPair(elem(hole), elem(bottom - 1));
+        hole = bottom - 1;
+    }
+
+    StdStringPairVal val_copy;
+    copyctor(val_copy.bytes, val.bytes);
+    copyctor(val_copy.bytes + kSecond, val.bytes + kSecond);
+    ext_00687A40(first, hole, top, val_copy);
+
+    dtor(val.bytes + kSecond);
+    dtor(val.bytes);
+}
+} // namespace lift_00688280
