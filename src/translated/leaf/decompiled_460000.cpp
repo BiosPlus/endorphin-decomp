@@ -6148,3 +6148,85 @@ void fn_00469E30(void* self, uint32_t arg1, uint32_t arg2) {
     ext_006667D0(tmp_string + 8);
 }
 } // namespace lift_00469E30
+
+// [0x00464210] sub_00464210 (342 bytes)
+namespace lift_00464210 {
+// Known callee 0x006A63FA: thunk_MFC80_ord_2882 (CListCtrl::GetItemText-style; hidden CString return buffer, returns it in eax.)
+extern void* ext_006A63FA(void* self, void* retbuf, int32_t nItem, int32_t nSubItem);
+// Known callee 0x00662B20: sub_00662B20 (appends trailing backslash to a std::string; copy-constructs result into dst, returns it.)
+extern void* ext_00662B20(void* dst, void* src);
+// Known callee 0x0040ECB0: Unknown::PushBackString_0040ECB0 (leaf defines it as ext_0040ECB0)
+extern void ext_0040ECB0(void* self, const void* value);
+
+extern uint32_t mem_00925694; // USER32!SendMessageA
+extern uint32_t mem_00924300; // MFC80!ord_876 (CString::operator LPCTSTR)
+extern uint32_t mem_00924FE4; // MSVCP80 std::string::basic_string(const char*)
+extern uint32_t mem_009242F4; // MFC80!ord_578 (CString::~CString)
+extern uint32_t mem_00924FDC; // MSVCP80 std::string::operator=(const std::string&)
+extern uint32_t mem_00924FD8; // MSVCP80 std::string::operator+=(const std::string&)
+extern uint32_t mem_00924FF4; // MSVCP80 std::string::~basic_string
+
+// @name Unknown::collectListItemPaths_00464210
+// @class Unknown
+// @summary For each list item, concatenates column 1 (with trailing backslash ensured) and column 0 text, then push_backs the string into the caller's string vector.
+// @field Unknown +0x2C4 uint8_t field_0x2c4
+// @field Unknown +0x2E4 void* hwnd
+void fn_00464210(void* self, void* out) {
+    using SendMessageA_t = intptr_t(__stdcall*)(void* hwnd, uint32_t msg, uintptr_t wParam, intptr_t lParam);
+    using CStringLPCTSTR_t = const char*(__thiscall*)(void* self);
+    using CStringDtor_t = void(__thiscall*)(void* self);
+    using StrCtorCStr_t = void*(__thiscall*)(void* self, const char* s);
+    using StrAssign_t = void*(__thiscall*)(void* self, const void* rhs);
+    using StrAppend_t = void*(__thiscall*)(void* self, const void* rhs);
+    using StrDtor_t = void(__thiscall*)(void* self);
+
+    auto send_message = reinterpret_cast<SendMessageA_t>(static_cast<uintptr_t>(mem_00925694));
+    auto cstring_to_cstr = reinterpret_cast<CStringLPCTSTR_t>(static_cast<uintptr_t>(mem_00924300));
+    auto cstring_dtor = reinterpret_cast<CStringDtor_t>(static_cast<uintptr_t>(mem_009242F4));
+    auto str_ctor = reinterpret_cast<StrCtorCStr_t>(static_cast<uintptr_t>(mem_00924FE4));
+    auto str_assign = reinterpret_cast<StrAssign_t>(static_cast<uintptr_t>(mem_00924FDC));
+    auto str_append = reinterpret_cast<StrAppend_t>(static_cast<uintptr_t>(mem_00924FD8));
+    auto str_dtor = reinterpret_cast<StrDtor_t>(static_cast<uintptr_t>(mem_00924FF4));
+
+    auto* base = static_cast<uint8_t*>(self);
+    void* list_ctrl = base + 0x2C4;
+
+    const int32_t initial_count = static_cast<int32_t>(
+        send_message(lift_field<void*>(self, 0x2E4), 0x1004u, 0, 0));
+    if (initial_count <= 0) {
+        return;
+    }
+
+    int32_t i = 0;
+    int32_t count = initial_count;
+    do {
+        // Column 1 text -> s1, ensure trailing backslash via temp.
+        uint8_t cs1[4];
+        void* r1 = ext_006A63FA(list_ctrl, cs1, i, 1);
+        uint8_t s1[0x1C];
+        str_ctor(s1, cstring_to_cstr(r1));
+        cstring_dtor(cs1);
+
+        uint8_t tmp[0x1C];
+        void* ensured = ext_00662B20(tmp, s1);
+        str_assign(s1, ensured);
+        str_dtor(tmp);
+
+        // Column 0 text -> appended to s1.
+        uint8_t cs0[4];
+        void* r0 = ext_006A63FA(list_ctrl, cs0, i, 0);
+        uint8_t tmp2[0x1C];
+        str_ctor(tmp2, cstring_to_cstr(r0));
+        str_append(s1, tmp2);
+        str_dtor(tmp2);
+        cstring_dtor(cs0);
+
+        ext_0040ECB0(out, s1);
+        str_dtor(s1);
+
+        ++i;
+        count = static_cast<int32_t>(
+            send_message(lift_field<void*>(self, 0x2E4), 0x1004u, 0, 0));
+    } while (i < count);
+}
+} // namespace lift_00464210
