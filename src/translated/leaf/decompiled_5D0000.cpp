@@ -3930,3 +3930,87 @@ void* __thiscall fn_005D0980(void* self, void* arg1) {
     return arg1;
 }
 } // namespace lift_005D0980
+
+// [0x005D9F90] (379 bytes)
+namespace lift_005D9F90 {
+extern void     ext_00663580(const char* path, void* drive_str, void* dir_str, void* fname_str, void* ext_str);
+extern void*    ext_00664ED0(void* str);
+extern void*    ext_00559770(void* ext_str);
+extern void     ext_005D0790(void* self_plus_4, int arg);
+
+extern uintptr_t mem_00924FE8;  // std::string default ctor import slot
+extern uintptr_t mem_00924FF0;  // std::string::c_str import slot
+extern uintptr_t mem_00924FF4;  // std::string dtor import slot
+extern uintptr_t mem_00924E90;  // std::endl manipulator import slot
+extern uintptr_t mem_00925074;  // std::cerr import slot
+extern uintptr_t mem_00924E94;  // ostream << std::string import slot
+extern uintptr_t mem_00924E98;  // ostream endl-apply import slot
+
+// @name loadFileByExtension
+// @summary Splits a file path, uppercases its extension, creates a handler via ext_00559770, and initializes it; on exception, resets state and logs to std::cerr.
+// @field Self +0x00 uint32_t field_0x00
+// @field Self +0x04 void* handler
+void __stdcall fn_005D9F90(void* self, void* arg) {
+    alignas(4) uint8_t ext_str[0x1c];
+    alignas(4) uint8_t drive_str[0x1c];
+    alignas(4) uint8_t dir_str[0x1c];
+    alignas(4) uint8_t fname_str[0x1c];
+
+    auto str_ctor = reinterpret_cast<void (__thiscall*)(void*)>(mem_00924FE8);
+    auto str_cstr = reinterpret_cast<const char* (__thiscall*)(void*)>(mem_00924FF0);
+    auto str_dtor = reinterpret_cast<void (__thiscall*)(void*)>(mem_00924FF4);
+
+    str_ctor(ext_str);
+    str_ctor(drive_str);
+    str_ctor(dir_str);
+    str_ctor(fname_str);
+
+    try {
+        void* path_str = static_cast<uint8_t*>(arg) + 4;
+        const char* path = str_cstr(path_str);
+        ext_00663580(path, drive_str, dir_str, fname_str, ext_str);
+        ext_00664ED0(ext_str);
+        void* new_handler = ext_00559770(ext_str);
+
+        void* old_handler = lift_field<void*>(self, 4);
+        if (new_handler != old_handler && old_handler != nullptr) {
+            void* vtbl = lift_field<void*>(old_handler, 0);
+            auto dtor = reinterpret_cast<void (__thiscall*)(void*, int)>(lift_field<void*>(vtbl, 0));
+            dtor(old_handler, 1);
+        }
+
+        lift_field<void*>(self, 4) = new_handler;
+        if (new_handler != nullptr) {
+            void* vtbl = lift_field<void*>(new_handler, 0);
+            auto slot54 = reinterpret_cast<void (__thiscall*)(void*, uint32_t)>(lift_field<void*>(vtbl, 0x54));
+            slot54(new_handler, 0x100);
+
+            void* cur = lift_field<void*>(self, 4);
+            void* cur_vtbl = lift_field<void*>(cur, 0);
+            auto slot58 = reinterpret_cast<void (__thiscall*)(void*, uint32_t)>(lift_field<void*>(cur_vtbl, 0x58));
+            slot58(cur, 0x100);
+
+            void* cur2 = lift_field<void*>(self, 4);
+            lift_field<uint32_t>(cur2, 0x420) = lift_field<uint32_t>(self, 0);
+
+            void* cur3 = lift_field<void*>(self, 4);
+            void* cur3_vtbl = lift_field<void*>(cur3, 0);
+            auto slot2c = reinterpret_cast<void (__thiscall*)(void*, void*)>(lift_field<void*>(cur3_vtbl, 0x2c));
+            slot2c(cur3, path_str);
+        }
+    } catch (const uint8_t* exc) {
+        ext_005D0790(static_cast<uint8_t*>(self) + 4, 0);
+        auto opStr = reinterpret_cast<uint32_t (__cdecl*)(uint32_t, const void*)>(mem_00924E94);
+        auto opEnd = reinterpret_cast<uint32_t (__thiscall*)(uint32_t, uint32_t)>(mem_00924E98);
+        uint32_t s = opStr(static_cast<uint32_t>(mem_00925074), exc + 0xc);
+        (void)opEnd(s, static_cast<uint32_t>(mem_00924E90));
+    } catch (...) {
+        ext_005D0790(static_cast<uint8_t*>(self) + 4, 0);
+    }
+
+    str_dtor(fname_str);
+    str_dtor(dir_str);
+    str_dtor(drive_str);
+    str_dtor(ext_str);
+}
+} // namespace lift_005D9F90
