@@ -1951,7 +1951,7 @@ struct Unknown_Fields {
     // +0x3C  int32_t                  field_0x3C  (evidence: 0x004030F0) // CONFLICT: multiple definitions at +0x3C
     // +0x3C  std::string              field_0x3C  (evidence: 0x004B6FF0, 0x0050E3F0, 0x0056B5D0, 0x0063F6B0) // CONFLICT: multiple definitions at +0x3C
     // +0x3C  uint32_t                 field_0x3C  (evidence: 0x004135C0, 0x0043BB40, 0x0047D9F0, 0x0048C960, 0x0049FF90, 0x004E51E0, 0x00518080, 0x0052FFD0, 0x00553520, 0x0055B990, 0x00622B40, 0x006296A0, 0x00665DC0, 0x006738D0, 0x00673D00, 0x0067FA00, 0x006AD2E0, 0x006AD890, 0x006B2AF0, 0x006CA140, 0x006CE720, 0x006FA030) // CONFLICT: multiple definitions at +0x3C
-    // +0x3C  void*                    field_0x3C  (evidence: 0x005069B0, 0x006ACEE0, 0x0071E380, 0x00789AD0, 0x007A65C0) // CONFLICT: multiple definitions at +0x3C
+    // +0x3C  void*                    field_0x3C  (evidence: 0x005069B0, 0x0062C8D0, 0x006ACEE0, 0x0071E380, 0x00789AD0, 0x007A65C0) // CONFLICT: multiple definitions at +0x3C
     // +0x3C  DWORD                    field_0x3c  (evidence: 0x005B5260, 0x006AD1D0) // CONFLICT: multiple definitions at +0x3C
     // +0x3C  DynamicArray             field_0x3c  (evidence: 0x006BC460, 0x006BC540, 0x006BC630) // CONFLICT: multiple definitions at +0x3C
     // +0x3C  RangeVector8             field_0x3c  (evidence: 0x00491290) // CONFLICT: multiple definitions at +0x3C
@@ -1990,6 +1990,7 @@ struct Unknown_Fields {
     // +0x40  BYTE                     field_0x40  (evidence: 0x004BC800) // CONFLICT: multiple definitions at +0x40
     // +0x40  Buffer                   field_0x40  (evidence: 0x0071E5F0) // CONFLICT: multiple definitions at +0x40
     // +0x40  DWORD                    field_0x40  (evidence: 0x00518030, 0x0051C5A0, 0x00540F60, 0x005B5260, 0x0065BE20, 0x00660B40, 0x007C8490, 0x007C9930, 0x007CAF70) // CONFLICT: multiple definitions at +0x40
+    // +0x40  NodeContainer            field_0x40  (evidence: 0x0062C8D0) // CONFLICT: multiple definitions at +0x40
     // +0x40  Vec4d                    field_0x40  (evidence: 0x0074F530) // CONFLICT: multiple definitions at +0x40
     // +0x40  const float*             field_0x40  (evidence: 0x008033C0) // CONFLICT: multiple definitions at +0x40
     // +0x40  double                   field_0x40  (evidence: 0x00620F80, 0x006211F0, 0x006215D0, 0x00622B40, 0x007177C0, 0x00766240) // CONFLICT: multiple definitions at +0x40
