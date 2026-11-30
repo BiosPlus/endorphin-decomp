@@ -143,6 +143,7 @@ struct Unknown_Fields {
     // +0x0   uint32_t field_0x00 (pointer to grid owner)  (evidence: 0x007F63D0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    ownerRef  (evidence: 0x0050EDF0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    pVector  (evidence: 0x006088E0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    pendingArrayBase  (evidence: 0x00782F00) // CONFLICT: multiple definitions at +0x0
     // +0x0   DWORD subtable_count (signed; read from the container pointed to by a group-table pointer)  (evidence: 0x0078D510) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t field_0x00 (vtable pointer)  (evidence: 0x0063DB50) // CONFLICT: multiple definitions at +0x0
     // +0x0   void* field_0x00 (arg1 -> object pointer)  (evidence: 0x007D5B30) // CONFLICT: multiple definitions at +0x0

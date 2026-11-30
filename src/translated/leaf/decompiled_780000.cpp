@@ -3749,3 +3749,19 @@ void fn_00782F70(void* self) {
     (void)&mem_009252B8;
 }
 } // namespace lift_00782F70
+
+// [0x00782F00] sub_00782F00 (32 bytes)
+namespace lift_00782F00 {
+// Known callee 0x00782F70: Unknown::sortPendingStringArray_00782F70 (If the flag at +0x10 is set, qsorts the 8-byte-element array at +0x00 (count at +0x04) with a string comparator chosen by the flag at +0x11, then clears the +0x10 flag.)
+extern void ext_00782F70(void* self);
+
+// @name Unknown::getPendingStringArrayEntry_00782F00
+// @class Unknown
+// @summary Flushes pending string array via ext_00782F70, then returns the address of entry idx (8-byte stride, base +4).
+// @field Unknown +0x00 void* pendingArrayBase
+void* fn_00782F00(void* self, uint32_t idx) {
+    ext_00782F70(self);
+    uint8_t* base = *reinterpret_cast<uint8_t**>(self);
+    return base + 8 * static_cast<size_t>(idx) + 4;
+}
+} // namespace lift_00782F00
