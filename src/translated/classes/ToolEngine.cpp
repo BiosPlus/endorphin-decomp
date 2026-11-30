@@ -1668,3 +1668,84 @@ void __thiscall fn_00483910(void* self, uint32_t arg1)
     }
 }
 } // namespace lift_00483910
+
+// [0x004824B0]
+namespace lift_004824B0 {
+extern void ext_00472F70(void* self);
+extern void* ext_004A6970(void* self, const void* other);
+extern void* ext_00494000(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+extern void ext_004940E0(void* self, uint32_t mask, uint8_t flag);
+extern void ext_004AFC60(void* self, uint32_t arg);
+extern void ext_004B07E0(void* self, void* out, uint32_t a, uint32_t b, void* c, void* d);
+extern void ext_006A5C5C(void* p);
+extern int32_t ext_00665870(void);
+extern void ext_00666120(int32_t self);
+
+// Virtual slot calls: thiscall methods modeled as plain functions taking the object first.
+// Slot index = vtable byte offset / 4 (32-bit target layout).
+static inline void call_void_slot(void* obj, std::size_t slot) {
+    void** vtable = *reinterpret_cast<void***>(obj);
+    auto fn = reinterpret_cast<void (*)(void*)>(vtable[slot]);
+    fn(obj);
+}
+
+static inline uint8_t call_bool_slot(void* obj, std::size_t slot) {
+    void** vtable = *reinterpret_cast<void***>(obj);
+    auto fn = reinterpret_cast<uint8_t (*)(void*)>(vtable[slot]);
+    return fn(obj);
+}
+
+static inline void* call_ptr_slot(void* obj, std::size_t slot) {
+    void** vtable = *reinterpret_cast<void***>(obj);
+    auto fn = reinterpret_cast<void* (*)(void*)>(vtable[slot]);
+    return fn(obj);
+}
+
+// @name ToolEngine::vfunc_14
+// @class ToolEngine
+// @summary Conditionally (flag != 0) builds a 4-dword vector copy from the +0x10 subobject's slot-2 result, computes two triples, calls ext_004B07E0 on member +0x8, frees the returned buffer if non-null, and clears the vector; otherwise (flag == 0) invokes vfunc slot 0 on self. Finishes by calling ext_00665870 and passing its result to ext_00666120.
+// @field ToolEngine +0x00 void* vptr
+// @field ToolEngine +0x08 uint8_t field_0x08
+// @field ToolEngine +0x10 void* field_0x10
+// @field ToolEngine +0x368 uint8_t field_0x368
+// @field ToolEngine +0x3B0 void* field_0x3B0
+extern void fn_004824B0(void* self, uint8_t flag) {
+    ext_00472F70(lift_field<void*>(self, 0x3B0));
+
+    if (flag == 0) {
+        call_void_slot(self, 0);
+    } else {
+        lift_field<uint8_t>(self, 0x368) = 1;
+
+        void* sub = reinterpret_cast<uint8_t*>(self) + 0x10;
+        if (call_bool_slot(sub, 0x50 / 4) == 0) {
+            void* other = call_ptr_slot(sub, 0x8 / 4);
+
+            uint32_t vec[4];
+            ext_004A6970(vec, other);
+
+            uint32_t triple1[3];
+            uint32_t triple2[3];
+
+            ext_00494000(triple1, 0xFFFFFFFFu, 0, 0);
+            ext_004940E0(triple1, 0x1000, 0);
+
+            void* member = reinterpret_cast<uint8_t*>(self) + 0x8;
+            ext_004AFC60(member, 0);
+
+            ext_00494000(triple2, 0xFFFFFFFFu, 0, 0);
+            ext_004B07E0(member, vec, 0, 0, triple1, triple2);
+
+            if (vec[1] != 0) {
+                ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(vec[1])));
+            }
+            vec[1] = 0;
+            vec[2] = 0;
+            vec[3] = 0;
+        }
+    }
+
+    int32_t value = ext_00665870();
+    ext_00666120(value);
+}
+} // namespace lift_004824B0
