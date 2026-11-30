@@ -5787,3 +5787,27 @@ extern bool __thiscall sub_0078C030(void* self, int32_t blockIndex, int32_t offs
     return true;
 }
 } // namespace lift_0078C030
+
+// [0x007898A0]
+namespace lift_007898A0 {
+// @name StreamWrapper::finalizeCrc32
+// @class StreamWrapper
+// @summary If mode at +0x0C is 2, computes inverted CRC-32, writes its 4 bytes big-endian, then releases the child stream.
+// @field StreamWrapper +0x0C uint32_t mode
+
+extern uint32_t ext_00789980(void* self);
+extern void ext_007895F0(void* self, void* a1, void* a2);
+extern void ext_00789590(void* self);
+
+void fn_007898A0(void* self) {
+    if (lift_field<uint32_t>(self, 0x0C) == 2) {
+        uint32_t crc = ~ext_00789980(self);
+        uint8_t byte_buf = 0;
+        for (int shift = 24; shift >= 0; shift -= 8) {
+            byte_buf = static_cast<uint8_t>(crc >> shift);
+            ext_007895F0(self, &byte_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(1)));
+        }
+    }
+    ext_00789590(self);
+}
+} // namespace lift_007898A0
