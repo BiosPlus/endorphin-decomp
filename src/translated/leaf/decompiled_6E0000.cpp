@@ -4061,3 +4061,29 @@ extern void __fastcall fn_006E3EA0(void* self, void* /*edx*/, double* out) {
     }
 }
 } // namespace lift_006E3EA0
+
+// [0x006E84E0] sub_006E84E0 (160 bytes)
+namespace lift_006E84E0 {
+extern void __thiscall ext_0077FC70(void* self, double r, double g, double b, double a);
+extern int32_t __fastcall ext_006E8900(void* self);
+
+// @name resetRenderSettings
+// @summary Initializes default color, fog/clipping, and rendering parameters on the inner state object and calls ext_006E8900.
+// @field State +0x00 void* inner
+void __thiscall fn_006E84E0(void* self) {
+    void* obj = lift_field<void*>(self, 0x00);
+    ext_0077FC70(obj, 0.4, 0.4, 0.4, 0.0);
+    lift_field<uint8_t>(obj, 0x20) = 0;
+
+    ext_0077FC70(reinterpret_cast<uint8_t*>(obj) + 0x28, 1.0, 1.0, 1.0, 0.0);
+    lift_field<uint32_t>(obj, 0x48) = 0;
+    lift_field<double>(obj, 0x50) = 0.3;
+    lift_field<double>(obj, 0x58) = 1000.0;
+    lift_field<double>(obj, 0x60) = 0.002;
+    lift_field<uint8_t>(obj, 0x68) = 0;
+    lift_field<uint32_t>(obj, 0x70) = 0;
+    lift_field<uint32_t>(obj, 0x74) = 0;
+
+    ext_006E8900(self);
+}
+} // namespace lift_006E84E0

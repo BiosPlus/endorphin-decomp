@@ -10,7 +10,8 @@
 // Recovered field layout for State:
 namespace lifted_layout {
 struct State_Fields {
-    // +0x0   uint8_t                  field_0x00  (evidence: 0x007A5E50, 0x007A64E0)
+    // +0x0   uint8_t                  field_0x00  (evidence: 0x007A5E50, 0x007A64E0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    inner  (evidence: 0x006E84E0) // CONFLICT: multiple definitions at +0x0
     // +0xC   uint32_t                 field_0x0c  (evidence: 0x007A5E50, 0x007A64E0)
     // +0x10  uint32_t                 field_0x10  (evidence: 0x007A5E50, 0x007A64E0)
     // +0x14  uint32_t                 field_0x14  (evidence: 0x007A5E50, 0x007A64E0)
