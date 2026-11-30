@@ -6392,3 +6392,67 @@ void* fn_004B0300(void* self, const void* src) {
     return self;
 }
 } // namespace lift_004B0300
+
+// [0x004BC2B0]
+namespace lift_004BC2B0 {
+// @name formatTwoWordName
+// @summary Splits the string at +0x04; if it has 2 parts, capitalizes both and joins them, otherwise copies it.
+// @field Unknown +0x04 uint8_t[28] field_0x04
+
+extern uint32_t ext_00665570(void* self, void* delim, void* out_vec);
+extern void* ext_00664F50(void* str);
+extern void __thiscall ext_004026E0(void* vec);
+
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00925134;
+extern uint32_t mem_00924ECC;
+extern uint32_t mem_00924FD0;
+extern uint32_t mem_00924FE0;
+
+void* __thiscall fn_004BC2B0(void* self, void* out_str) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    void* src_str = base + 0x04;
+
+    struct Vec {
+        uint32_t proxy;
+        uint8_t* begin;
+        uint8_t* end;
+        uint8_t* cap;
+    } vec = {0, nullptr, nullptr, nullptr};
+
+    uint8_t delim_str[28] = {};
+    using StrCtorCstrFn = void (__thiscall*)(void*, const char*);
+    using StrDtorFn = void (__thiscall*)(void*);
+    using VoidFn = void (*)();
+    using StrPlusCstrFn = void* (*)(void*, const void*, const char*);
+    using StrPlusStrFn = void* (*)(void*, const void*, const void*);
+    using StrCopyFn = void (__thiscall*)(void*, const void*);
+
+    reinterpret_cast<StrCtorCstrFn>(mem_00924FE4)(delim_str, reinterpret_cast<const char*>(0x009441DC));
+    uint32_t count = ext_00665570(src_str, delim_str, &vec);
+    reinterpret_cast<StrDtorFn>(mem_00924FF4)(delim_str);
+
+    if (count == 2) {
+        if (!vec.begin || (vec.end - vec.begin) / 28 == 0) {
+            reinterpret_cast<VoidFn>(mem_00925134)();
+        }
+        void* first = ext_00664F50(vec.begin);
+        uint8_t temp_str[28] = {};
+        void* joined_left = reinterpret_cast<StrPlusCstrFn>(mem_00924ECC)(
+            temp_str, first, reinterpret_cast<const char*>(0x0092F150));
+
+        if (!vec.begin || static_cast<uint32_t>((vec.end - vec.begin) / 28) <= 1) {
+            reinterpret_cast<VoidFn>(mem_00925134)();
+        }
+        void* second = ext_00664F50(vec.begin + 0x1C);
+        reinterpret_cast<StrPlusStrFn>(mem_00924FD0)(out_str, joined_left, second);
+        reinterpret_cast<StrDtorFn>(mem_00924FF4)(temp_str);
+    } else {
+        reinterpret_cast<StrCopyFn>(mem_00924FE0)(out_str, src_str);
+    }
+
+    ext_004026E0(&vec);
+    return out_str;
+}
+} // namespace lift_004BC2B0
