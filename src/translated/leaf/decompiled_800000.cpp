@@ -2601,3 +2601,78 @@ int fn_0080A900(uint32_t key, uint32_t a2, const uint32_t* src, uint32_t* out) {
     return 0;
 }
 } // namespace lift_0080A900
+
+// [0x0080C940] sub_0080C940 (208 bytes)
+namespace lift_0080C940 {
+// Known callee 0x008596F0: LocalResize (Resize a LocalAlloc'd block (LocalReAlloc, LMEM_MOVEABLE); free it if size is 0; allocate if ptr is NULL.)
+extern void* ext_008596F0(void* hMem, UINT uBytes);
+// Known callee 0x00859730: LocalFreeWrapper (Calls KERNEL32!LocalFree on the first stack argument and returns its result.)
+extern uint32_t ext_00859730(void* hMem);
+// Known callee 0x00859780: copyMemoryDwordThenBytes (Copies n bytes from src to dst (whole dwords first, then remaining bytes) and returns dst.)
+extern void* ext_00859780(void* dst, const void* src, size_t n);
+// Known callee 0x00859E90: Unknown::destroyTaggedNode (Frees a type-tagged node. Tag 1 frees the +0x04 child (unless flag bit 1 is set) and the node; tag 2 frees each 16-byte element's +0x04 pointer (unless its flag bit 0 is set) and the element array at +0x08, then the node; tag 3 recursively destroys the +0x04 child, relinks the +0x08/+0x0c pointers, and frees the node; any other tag just frees the node.)
+extern void ext_00859E90(void* node);
+extern uint32_t mem_00B73C90; // entry count (DWORD)
+extern uint32_t mem_00B73C94; // 32-bit address of the entry-pointer array
+
+static inline void* u32_to_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+static inline uint32_t ptr_to_u32(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+// @name Unknown::removeEntryAndDestroy_0080C940
+// @class Unknown
+// @summary Finds self in the global pointer array, calls its +0x04 callback (returns early if nonzero), otherwise removes it from the array, shrinks the array via LocalResize, and destroys the tagged node at +0x00 and self; returns 2000 if not found or the array is empty.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+uint32_t fn_0080C940(void* self) {
+    uint32_t count = mem_00B73C90;
+    if (count == 0) {
+        return 2000;
+    }
+
+    uint8_t* arr = static_cast<uint8_t*>(u32_to_ptr(mem_00B73C94));
+    const uint32_t selfVal = ptr_to_u32(self);
+    uint32_t idx = 0;
+    for (; idx < count; ++idx) {
+        if (*reinterpret_cast<uint32_t*>(arr + 4u * idx) == selfVal) {
+            break;
+        }
+    }
+    if (idx == count) {
+        return 2000;
+    }
+
+    // Callback at +0x04 receives a pointer to the local {1, 0, 0} block.
+    uint32_t tmp[3] = {1u, 0u, 0u};
+    using Callback = uint32_t (*)(void*);
+    Callback cb = reinterpret_cast<Callback>(u32_to_ptr(lift_field<uint32_t>(self, 0x04)));
+    uint32_t r = cb(tmp);
+    if (r != 0) {
+        return r;
+    }
+
+    // Re-read globals: the callback may have changed them.
+    arr = static_cast<uint8_t*>(u32_to_ptr(mem_00B73C94));
+    uint32_t n = mem_00B73C90;
+    // Shift the tail down one slot (byte count = n - idx - 1, as in the original).
+    ext_00859780(arr + 4u * idx, arr + 4u * idx + 4u, static_cast<size_t>(n - idx - 1));
+
+    uint32_t newCount = mem_00B73C90 - 1u;
+    mem_00B73C90 = newCount;
+    arr = static_cast<uint8_t*>(u32_to_ptr(mem_00B73C94));
+    void* res = ext_008596F0(arr, static_cast<UINT>(4u * newCount));
+
+    if (res != nullptr || mem_00B73C90 == 0) {
+        mem_00B73C94 = ptr_to_u32(res);
+    }
+
+    void* node = u32_to_ptr(lift_field<uint32_t>(self, 0x00));
+    ext_00859E90(node);
+    ext_00859730(self);
+    return 0;
+}
+} // namespace lift_0080C940
