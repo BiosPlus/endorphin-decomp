@@ -3975,3 +3975,36 @@ void fn_0069B790(void* self, uint32_t n, const uint32_t* val) {
     lift_field<uint32_t*>(self, 0x08) = dst + n;
 }
 } // namespace lift_0069B790
+
+// [0x00692F50] (114 bytes)
+namespace lift_00692F50 {
+// Known callee 0x004ECB40: sub_004ECB40 (thiscall: self in ecx, out on stack).
+extern void* ext_004ECB40(const void* self, void* out);
+// Known callee 0x004E3D30: Vector8::push_back (thiscall: thisp in ecx, value on stack).
+extern void ext_004E3D30(void* thisp, void* value);
+
+// Calls vtable slot 0x78 (thiscall: this in ecx, one stack arg) on `obj`.
+static void call_vslot_0x78(void* obj, void* arg) {
+    void** vtbl = lift_field<void**>(obj, 0);
+    void* slot = lift_field<void*>(vtbl, 0x78);
+    reinterpret_cast<void (*)(void*, void*)>(slot)(obj, arg);
+}
+
+// @name sub_00692F50
+// @summary Copies an object handle pair via sub_004ECB40, appends it to the Vector8 at this+0x8, cleans up the temporary handle if non-null via vtable+0x78, and returns arg.
+// @field Unknown +0x08 void* field_0x08
+void* fn_00692F50(void* self, void* arg) {
+    uint8_t* obj = reinterpret_cast<uint8_t*>(self);
+    uint32_t frame[2] = {};
+
+    ext_004ECB40(arg, &frame[0]);
+    ext_004E3D30(obj + 0x8, &frame[0]);
+
+    void* cleanup = reinterpret_cast<void*>(static_cast<uintptr_t>(frame[1]));
+    if (cleanup != nullptr) {
+        call_vslot_0x78(cleanup, &frame[0]);
+    }
+
+    return arg;
+}
+} // namespace lift_00692F50
