@@ -7587,3 +7587,58 @@ void* fn_00664F50(void* self) {
     return self;
 }
 } // namespace lift_00664F50
+
+// [0x00662C30] sub_00662C30 (201 bytes)
+namespace lift_00662C30 {
+// MSVCP80 std::string member imports, read through their IAT slots.
+extern int mem_008B2653; // SEH scope table (frame setup is compiler boilerplate)
+extern int mem_00924FE8; // basic_string::basic_string()
+extern int mem_00924EAC; // basic_string::size() const
+extern int mem_00924FFC; // basic_string::operator[](size_type) const
+extern int mem_00925120; // basic_string::substr(size_type, size_type) const
+extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
+extern int mem_00924FF4; // basic_string::~basic_string()
+
+namespace {
+
+// sizeof(std::string) in this MSVC 8.0 build (see ThreeStringsCopyCtor at 0x00553F00).
+constexpr size_t kStdStringSize = 0x1c;
+
+using FnCtor = void(__thiscall*)(void* self);
+using FnSize = uint32_t(__thiscall*)(const void* self);
+using FnIndex = const char*(__thiscall*)(const void* self, uint32_t idx);
+using FnSubstr = void*(__thiscall*)(const void* self, void* ret, uint32_t pos, uint32_t count);
+using FnAssign = void*(__thiscall*)(void* self, const void* rhs);
+using FnDtor = void(__thiscall*)(void* self);
+
+inline uint32_t str_size(const void* s) {
+    return (*reinterpret_cast<FnSize*>(&mem_00924EAC))(s);
+}
+
+} // namespace
+
+// @name StripTrailingBackslash
+// @summary Assigns src to out, dropping one trailing '\\' if present; returns out.
+// @field std::string +0x14 uint32_t field_0x14
+void* fn_00662C30(void* out, const void* src) {
+    (void)&mem_008B2653; // SEH scope table reference only; no data access.
+
+    (*reinterpret_cast<FnCtor*>(&mem_00924FE8))(out);
+
+    if (lift_field<uint32_t>(src, 0x14) != 0) {
+        uint32_t last = str_size(src) - 1;
+        const char* c = (*reinterpret_cast<FnIndex*>(&mem_00924FFC))(src, last);
+        if (*c == '\\') {
+            unsigned char tmp[kStdStringSize];
+            uint32_t count = str_size(src) - 1;
+            void* piece = (*reinterpret_cast<FnSubstr*>(&mem_00925120))(src, tmp, 0, count);
+            (*reinterpret_cast<FnAssign*>(&mem_00924FDC))(out, piece);
+            (*reinterpret_cast<FnDtor*>(&mem_00924FF4))(tmp);
+            return out;
+        }
+    }
+
+    (*reinterpret_cast<FnAssign*>(&mem_00924FDC))(out, src);
+    return out;
+}
+} // namespace lift_00662C30
