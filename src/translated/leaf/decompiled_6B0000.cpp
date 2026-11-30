@@ -7139,3 +7139,23 @@ void* __thiscall fn_006B0520(
     return self;
 }
 } // namespace lift_006B0520
+
+// [0x006B0280]
+namespace lift_006B0280 {
+extern const char* mem_00AA80E8;
+extern const char* mem_00AA80E4;
+
+extern void* __thiscall ext_006B0520(void* self, void* arg1, void* arg2, uint8_t arg3, const char* arg4, const char* arg5, uint32_t arg6, uint32_t arg7);
+
+// @name sub_006B0280_ctor
+// @summary Constructs the object via ext_006B0520 with default string constants, sets its vtable to 0x009911A4, and zeroes field_0xb0.
+// @field +0x00 uint32_t vtable
+// @field +0xb0 uint32_t field_0xb0
+void* __thiscall fn_006B0280(void* self, void* arg1, void* arg2, uint8_t arg3, uint32_t arg4) {
+    (void)arg4;
+    ext_006B0520(self, arg1, arg2, arg3, mem_00AA80E4, mem_00AA80E8, 0, 0);
+    lift_field<uint32_t>(self, 0x00) = 0x009911A4;
+    lift_field<uint32_t>(self, 0xb0) = 0;
+    return self;
+}
+} // namespace lift_006B0280
