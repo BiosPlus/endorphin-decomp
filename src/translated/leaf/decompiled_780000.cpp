@@ -6299,3 +6299,190 @@ extern void __thiscall fn_00784A00(void* self) {
     ext_006B9D70(self);
 }
 } // namespace lift_00784A00
+
+// [0x0078A660]
+namespace lift_0078A660 {
+// @name Unknown::readChunkedRecords
+// @class Unknown
+// @summary Reads a linked list of named record chunks from a stream, optionally buffering them, and parses each chunk's opcode table.
+// @field Unknown +0x18 void* stream
+// @field Unknown +0x1C uint32_t startOffset
+// @field Unknown +0x21 uint8_t bigEndian
+// @field Unknown +0x24 uint8_t* buffer
+// @field Unknown +0x28 uint8_t useBuffer
+// @field Unknown +0x2C uint32_t bufferCapacity
+// @field Unknown +0x30 uint32_t bufferUsed
+// @field Unknown +0x34 uint32_t field_0x34
+
+
+extern void* (__cdecl *mem_00925208)(size_t);
+extern void* __thiscall ext_00789CA0(void* self, const char* key);
+extern uint32_t __thiscall ext_0078CB90(void* self);
+extern uint8_t __thiscall ext_0078C920(void* self, int32_t count, uint32_t a, const uint8_t* script, uint8_t swapLength, uint8_t c);
+extern void __thiscall ext_00789BA0(void* self, int32_t value);
+
+static inline uint32_t bswap32(uint32_t v) {
+    return ((v & 0x000000FFu) << 24) |
+           ((v & 0x0000FF00u) << 8)  |
+           ((v & 0x00FF0000u) >> 8)  |
+           ((v & 0xFF000000u) >> 24);
+}
+
+static inline uint32_t stream_read(void* stream, void* buf, uint32_t size) {
+    void** vtbl = *reinterpret_cast<void***>(stream);
+    using Fn = uint32_t(__thiscall*)(void*, void*, uint32_t);
+    return reinterpret_cast<Fn>(vtbl[0x14 / 4])(stream, buf, size);
+}
+
+static inline uint32_t stream_tell(void* stream) {
+    void** vtbl = *reinterpret_cast<void***>(stream);
+    using Fn = uint32_t(__thiscall*)(void*);
+    return reinterpret_cast<Fn>(vtbl[0x24 / 4])(stream);
+}
+
+static inline void stream_seek(void* stream, uint32_t pos) {
+    void** vtbl = *reinterpret_cast<void***>(stream);
+    using Fn = void(__thiscall*)(void*, uint32_t);
+    reinterpret_cast<Fn>(vtbl[0x28 / 4])(stream, pos);
+}
+
+static inline uint8_t stream_is_valid(void* stream) {
+    void** vtbl = *reinterpret_cast<void***>(stream);
+    using Fn = uint8_t(__thiscall*)(void*);
+    return reinterpret_cast<Fn>(vtbl[0x2C / 4])(stream);
+}
+
+uint8_t __thiscall fn_0078A660(void* self) {
+    uint8_t ok = 1;
+    void* stream = lift_field<void*>(self, 0x18);
+    if (!stream_is_valid(stream)) {
+        return ok;
+    }
+
+    uint32_t startOffset = lift_field<uint32_t>(self, 0x1C);
+    uint32_t endOffset = startOffset;
+    uint32_t nextOffset = 0;
+    uint32_t recordCount = 0;
+    uint32_t dataSize = 0;
+    uint8_t nameLen = 0;
+
+    stream_seek(stream, endOffset);
+    if (!stream_read(stream, &nextOffset, 4)) {
+        return 0;
+    }
+
+    while (true) {
+        uint32_t cur = nextOffset;
+        if (lift_field<uint8_t>(self, 0x21) != 0) {
+            cur = bswap32(cur);
+            nextOffset = cur;
+        }
+        if (cur == 0) {
+            break;
+        }
+        endOffset = cur;
+        stream_seek(lift_field<void*>(self, 0x18), cur);
+        if (nextOffset == 0) {
+            break;
+        }
+        if (!stream_read(lift_field<void*>(self, 0x18), &nextOffset, 4)) {
+            return 0;
+        }
+    }
+
+    uint32_t totalSize = (endOffset - lift_field<uint32_t>(self, 0x1C)) + 1;
+    uint8_t usePerEntryAlloc = 0;
+    if (totalSize > 0x0FA00000u) {
+        usePerEntryAlloc = 1;
+    } else {
+        lift_field<uint32_t>(self, 0x2C) = totalSize;
+        lift_field<uint32_t>(self, 0x30) = 0;
+        lift_field<uint32_t>(self, 0x34) = 0;
+        if (lift_field<uint8_t>(self, 0x28) != 0) {
+            uint8_t* buf = static_cast<uint8_t*>(mem_00925208(totalSize));
+            lift_field<uint8_t*>(self, 0x24) = buf;
+            if (buf == nullptr) {
+                usePerEntryAlloc = 1;
+            }
+        }
+    }
+
+    stream_seek(lift_field<void*>(self, 0x18), lift_field<uint32_t>(self, 0x1C));
+
+    char nameBuf[256];
+    while (true) {
+        stream_read(lift_field<void*>(self, 0x18), &nextOffset, 4);
+        if (lift_field<uint8_t>(self, 0x21) != 0) {
+            nextOffset = bswap32(nextOffset);
+        }
+
+        stream_read(lift_field<void*>(self, 0x18), &recordCount, 4);
+        if (lift_field<uint8_t>(self, 0x21) != 0) {
+            recordCount = bswap32(recordCount);
+        }
+
+        stream_read(lift_field<void*>(self, 0x18), &dataSize, 4);
+        if (lift_field<uint8_t>(self, 0x21) != 0) {
+            dataSize = bswap32(dataSize);
+        }
+
+        stream_read(lift_field<void*>(self, 0x18), &nameLen, 1);
+        if (nameLen != 0) {
+            stream_read(lift_field<void*>(self, 0x18), nameBuf, static_cast<uint32_t>(nameLen));
+            nameBuf[static_cast<uint32_t>(nameLen)] = '\0';
+        }
+
+        if (nextOffset == 0) {
+            break;
+        }
+
+        void* entry = ext_00789CA0(self, nameBuf);
+        uint32_t streamPos = stream_tell(lift_field<void*>(self, 0x18));
+
+        if (recordCount != 0) {
+            uint8_t* recBuf = nullptr;
+            if (usePerEntryAlloc != 0) {
+                recBuf = static_cast<uint8_t*>(mem_00925208(dataSize));
+                if (recBuf == nullptr) {
+                    return 0;
+                }
+            } else {
+                uint32_t used = lift_field<uint32_t>(self, 0x30);
+                recBuf = lift_field<uint8_t*>(self, 0x24) + used;
+                used += dataSize;
+                lift_field<uint32_t>(self, 0x30) = used;
+                if (static_cast<int32_t>(used) > static_cast<int32_t>(lift_field<uint32_t>(self, 0x2C))) {
+                    ok = 0;
+                }
+            }
+
+            stream_read(lift_field<void*>(self, 0x18), recBuf, dataSize);
+            void* item = reinterpret_cast<void*>(ext_0078CB90(entry));
+            uint8_t res = ext_0078C920(
+                item,
+                static_cast<int32_t>(recordCount),
+                dataSize,
+                recBuf,
+                lift_field<uint8_t>(self, 0x21),
+                usePerEntryAlloc
+            );
+            if (res == 0) {
+                ok = 0;
+            }
+        }
+
+        uint32_t endPos = streamPos + dataSize;
+        if (endPos < nextOffset) {
+            void* item = reinterpret_cast<void*>(ext_0078CB90(entry));
+            ext_00789BA0(item, static_cast<int32_t>(endPos));
+        }
+
+        stream_seek(lift_field<void*>(self, 0x18), nextOffset);
+        if (nextOffset == 0) {
+            break;
+        }
+    }
+
+    return ok;
+}
+} // namespace lift_0078A660
