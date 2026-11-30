@@ -992,3 +992,50 @@ void __thiscall fn_004F2E20(void* self) {
     ext_00666120(second);
 }
 } // namespace lift_004F2E20
+
+// [0x004F4C70] VMCSModes::EditMode::vfunc_6 (170 bytes)
+namespace lift_004F4C70 {
+// Known callee 0x004667A0: Unknown::selectIndexAndDispatch (Selects entry `index` of the pointer vector at +0x24 (if different from the current index), notifies the current and newly selected objects via vtable slots, then calls vtable slot 0 of every object in the range [+0x14, +0x18) passing the newly selected object.)
+extern void ext_004667A0(void* self, uint32_t index, uint32_t* selected);
+// Known callee 0x0046F930: Unknown::RequestStop (Marks stop-requested flags and signals the event at this+0x160 using index this+0x148 if active.)
+extern void ext_0046F930(void* self);
+// Known callee 0x00472350: Object::ReleaseAndStopTimer (Optionally runs cleanup on sub-object +0xcc, releases/clears state at +0x150 and +0x290..+0x292, stops the timer at +0x10c under the lock at +0x170, and invokes the vtable method of the object at +0xa8.)
+extern void ext_00472350(void* self);
+extern int mem_00AD89B4;
+
+// @name VMCSModes::EditMode::vfunc_6
+// @class VMCSModes::EditMode
+// @summary Selects entry 2 on the sub-object at +0x04 and dispatches the newly selected object through the vtable slot at +0x18 of the sub-object at +0x0c, bracketed by an ownership count on the target at +0x14 of the object at +0x08.
+// @field VMCSModes::EditMode +0x04 void* field_0x04
+// @field VMCSModes::EditMode +0x08 void* field_0x08
+void fn_004F4C70(void* self) {
+    void* owner = lift_field<void*>(self, 0x08);
+    void* target = lift_field<void*>(owner, 0x14);
+    uint32_t selected = 0;
+
+    if (target != nullptr) {
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(target, 0x153) = 1;
+            ext_00472350(target);
+        }
+        mem_00AD89B4 += 1;
+    }
+
+    void* sub = lift_field<void*>(self, 0x04);
+    ext_004667A0(sub, 2, &selected);
+
+    void* dispatcher = lift_field<void*>(sub, 0x0c);
+    void* vtable = *reinterpret_cast<void**>(dispatcher);
+    auto slot6 = reinterpret_cast<void (*)(void*, uint32_t)>(
+        lift_field<void*>(vtable, 0x18));
+    slot6(dispatcher, selected);
+
+    if (target != nullptr) {
+        mem_00AD89B4 -= 1;
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(target, 0x153) = 0;
+            ext_0046F930(target);
+        }
+    }
+}
+} // namespace lift_004F4C70
