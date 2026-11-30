@@ -6265,3 +6265,127 @@ void __cdecl fn_007CB630(void* arg0, const float* arg1, float* arg2) {
     arg2[2] += vz * scale;
 }
 } // namespace lift_007CB630
+
+// [0x007C5D30]
+namespace lift_007C5D30 {
+extern uint32_t mem_0099D148;
+extern double mem_009552D0;
+
+extern void ext_007D4B30(uint8_t* self, uint32_t value);
+extern void ext_007D4B50(uint8_t* self, uint32_t arg1, uint32_t arg2);
+extern void ext_007D4AE0(void* self);
+
+// @name sub_007C5D30
+// @summary Initializes a 0x110-byte rigid body / physics object, sets inertia tensor and identity transforms, and links it to the parent object.
+// @field Self +0x00 uint32_t field_0x00
+// @field Self +0x04 uint32_t field_0x04
+// @field Self +0x08 float invMass
+// @field Self +0x0C uint32_t field_0x0C
+// @field Self +0x50 float invInertiaX
+// @field Self +0x64 float invInertiaY
+// @field Self +0x78 float invInertiaZ
+// @field Self +0x80 float inertiaX
+// @field Self +0x94 float inertiaY
+// @field Self +0xA8 float inertiaZ
+// @field Self +0xD0 float field_0xD0
+// @field Self +0x17C uint32_t parent
+// @field Self +0x180 uint32_t field_0x180
+// @field Self +0x198 uint32_t selfPtr1
+// @field Self +0x1B0 uint32_t selfPtr2
+// @field Self +0x1B4 uint32_t field_0x1B4
+// @field Self +0x1B8 uint32_t field_0x1B8
+// @field Self +0x1BC uint32_t field_0x1BC
+// @field Self +0x1C0 uint32_t field_0x1C0
+// @field Self +0x1C4 uint32_t field_0x1C4
+// @field Self +0x1C8 float mass
+// @field Self +0x1CC float field_0x1CC
+// @field Self +0x1D0 float field_0x1D0
+// @field Self +0x20C float field_0x20C
+// @field Self +0x210 uint32_t field_0x210
+// @field Self +0x214 float field_0x214
+extern uint8_t* sub_007C5D30(uint8_t* self, uint8_t* parent) {
+    lift_field<float>(self, 0x20C) = 0.0f;
+    lift_field<uint32_t>(self, 0x214) = mem_0099D148;
+
+    lift_field<uint32_t>(self, 0x1BC) = 0xFFFFFFFFu;
+    lift_field<uint32_t>(self, 0x1C0) = 0xFFFFFFFFu;
+    lift_field<uint32_t>(self, 0x1B8) = 0xFFFFFFFFu;
+
+    lift_field<uint32_t>(self, 0x17C) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(parent));
+    lift_field<uint32_t>(self, 0x00) = 0x64u;
+    lift_field<uint32_t>(self, 0x04) = 0x110u;
+    lift_field<uint32_t>(self, 0x180) = 0u;
+    lift_field<uint32_t>(self, 0x210) = 0u;
+    lift_field<uint32_t>(self, 0x1C4) = 0u;
+
+    ext_007D4B30(self + 0x184, 0u);
+
+    uint32_t val180 = lift_field<uint32_t>(self, 0x180);
+    lift_field<uint32_t>(self, 0x198) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+    ext_007D4B30(self + 0x19C, val180);
+
+    lift_field<uint32_t>(self, 0x1B0) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+    ext_007D4B50(self + 0x1D4, 0xF4240u, 0x7C9F40u);
+    ext_007D4AE0(self + 0x1D4);
+
+    lift_field<int32_t>(parent, 0x10C) += 1;
+
+    float mass = lift_field<float>(parent, 0x1F8);
+    lift_field<uint32_t>(self, 0x0C) = 0u;
+    lift_field<float>(self, 0x08) = 1.0f / mass;
+
+    static constexpr uint32_t kZeroOffsets[] = {
+        0x10, 0x20, 0x30, 0x40, 0x70, 0x60, 0x50,
+        0xA0, 0x90, 0x80, 0xB0, 0xC0, 0xD0, 0xE0,
+        0xF0, 0x100, 0x150, 0x160
+    };
+    for (uint32_t i = 0; i < 4; ++i) {
+        for (uint32_t base : kZeroOffsets) {
+            lift_field<float>(self, base + i * 4) = 0.0f;
+        }
+    }
+
+    lift_field<float>(self, 0xD0) = 1.0f;
+
+    float diag = static_cast<float>(static_cast<double>(mass) * mem_009552D0);
+    lift_field<float>(self, 0xA8) = diag;
+    lift_field<float>(self, 0x94) = diag;
+    lift_field<float>(self, 0x80) = diag;
+
+    float invDiag = static_cast<float>(1.0 / (mem_009552D0 * static_cast<double>(mass)));
+    lift_field<float>(self, 0x78) = invDiag;
+    lift_field<float>(self, 0x64) = invDiag;
+    lift_field<float>(self, 0x50) = invDiag;
+
+    lift_field<float>(self, 0x100) = 0.0f;
+    lift_field<float>(self, 0x108) = 0.0f;
+    lift_field<float>(self, 0x104) = 1.0f;
+    lift_field<float>(self, 0x110) = 1.0f;
+    lift_field<float>(self, 0x114) = 0.0f;
+    lift_field<float>(self, 0x118) = 0.0f;
+    lift_field<float>(self, 0x11C) = 0.0f;
+    lift_field<float>(self, 0x120) = 0.0f;
+    lift_field<float>(self, 0x128) = 0.0f;
+    lift_field<float>(self, 0x12C) = 0.0f;
+    lift_field<float>(self, 0x130) = 0.0f;
+    lift_field<float>(self, 0x134) = 0.0f;
+    lift_field<float>(self, 0x13C) = 0.0f;
+    lift_field<float>(self, 0x140) = 0.0f;
+    lift_field<float>(self, 0x144) = 0.0f;
+    lift_field<float>(self, 0x148) = 0.0f;
+    lift_field<float>(self, 0x124) = 1.0f;
+    lift_field<float>(self, 0x138) = 1.0f;
+    lift_field<float>(self, 0x14C) = 1.0f;
+
+    lift_field<float>(self, 0x170) = 0.0f;
+    lift_field<float>(self, 0x174) = 0.0f;
+    lift_field<float>(self, 0x178) = 0.0f;
+    lift_field<float>(self, 0x1CC) = 0.0f;
+    lift_field<float>(self, 0x1D0) = 0.0f;
+
+    lift_field<uint32_t>(self, 0x1B4) = 0u;
+    lift_field<float>(self, 0x1C8) = lift_field<float>(parent, 0x1F8);
+
+    return self;
+}
+} // namespace lift_007C5D30
