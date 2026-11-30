@@ -5671,3 +5671,97 @@ void fn_004E5990(void* self) {
     lift_field<uint32_t>(self, 0x20) = 0;
 }
 } // namespace lift_004E5990
+
+// [0x004E7A20] sub_004E7A20 (349 bytes)
+namespace lift_004E7A20 {
+// Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
+extern int32_t ext_00594000();
+extern int mem_00925134;
+extern int mem_0092A270;
+
+// Address-to-pointer helper for 32-bit VAs held in struct fields.
+template <typename T>
+static inline T* at_va(uint32_t addr) {
+    return reinterpret_cast<T*>(static_cast<uintptr_t>(addr));
+}
+
+// @name Unknown::accumulateAndNormalizeVec3_004E7A20
+// @class Unknown
+// @summary When the guard byte at +0xf8 is set, sums a vec3 (+0x30 of each element's returned sub-object) over a pointer range into +0xec..+0xf4, then scales it by 1/count and clears the guard; otherwise returns &+0xec.
+// @field Unknown +0xec float field_0xec
+// @field Unknown +0xf0 float field_0xf0
+// @field Unknown +0xf4 float field_0xf4
+// @field Unknown +0xf8 uint8_t field_0xf8
+float* fn_004E7A20(void* self) {
+    if (lift_field<uint8_t>(self, 0xf8) == 0) {
+        return &lift_field<float>(self, 0xec);
+    }
+
+    lift_field<float>(self, 0xec) = 0.0f;
+    lift_field<float>(self, 0xf0) = 0.0f;
+    lift_field<float>(self, 0xf4) = 0.0f;
+
+    // vtable slot 3 (offset 0x0c): returns the range container for this.
+    void** vtbl = *reinterpret_cast<void***>(self);
+    auto getRange = reinterpret_cast<void* (*)(void*)>(vtbl[3]);
+    void* container = getRange(self);
+
+    auto invalidParam = [] {
+        (*reinterpret_cast<void (**)()>(&mem_00925134))();
+    };
+
+    float count = 0.0f;
+    uint32_t it = lift_field<uint32_t>(container, 4);
+    if (it > lift_field<uint32_t>(container, 8)) {
+        invalidParam();
+    }
+
+    while (true) {
+        uint32_t end = lift_field<uint32_t>(container, 8);
+        if (lift_field<uint32_t>(container, 4) > end) {
+            invalidParam();
+        }
+        if (it == end) {
+            break;
+        }
+        if (it >= end) {
+            invalidParam();
+        }
+
+        uint32_t obj = *at_va<uint32_t>(it);
+        uint32_t sub = obj + 4;
+        uint32_t arg = static_cast<uint32_t>(ext_00594000()) + 0x1c8;
+
+        // sub-object vtable slot 5 (offset 0x14), thiscall with one stack arg.
+        void** subVtbl = *reinterpret_cast<void***>(at_va<void>(sub));
+        auto method = reinterpret_cast<void* (*)(void*, uint32_t)>(subVtbl[5]);
+        void* r = method(at_va<void>(sub), arg);
+
+        lift_field<float>(self, 0xec) += lift_field<float>(r, 0x30);
+        lift_field<float>(self, 0xf0) += lift_field<float>(r, 0x34);
+        lift_field<float>(self, 0xf4) += lift_field<float>(r, 0x38);
+
+        if (it >= lift_field<uint32_t>(container, 8)) {
+            invalidParam();
+        }
+        count = static_cast<float>(count + *reinterpret_cast<const double*>(&mem_0092A270));
+        it += 4;
+    }
+
+    if (count > 0.0f) {
+        float inv = 1.0f / count;
+        float x = lift_field<float>(self, 0xec) * inv;
+        float y = lift_field<float>(self, 0xf0) * inv;
+        lift_field<uint8_t>(self, 0xf8) = 1;
+        float z = inv * lift_field<float>(self, 0xf4);
+        lift_field<float>(self, 0xec) = x;
+        lift_field<float>(self, 0xf0) = y;
+        lift_field<float>(self, 0xf4) = z;
+        lift_field<uint8_t>(self, 0xf8) = 0;
+    } else {
+        lift_field<uint8_t>(self, 0xf8) = 0;
+    }
+
+    return &lift_field<float>(self, 0xec);
+}
+} // namespace lift_004E7A20
