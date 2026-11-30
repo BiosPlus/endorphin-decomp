@@ -4945,3 +4945,52 @@ void fn_005FBBA0(void* self, const char* a1) {
     reinterpret_cast<StringDtor>(*reinterpret_cast<void**>(&mem_00924FF4))(tmp);
 }
 } // namespace lift_005FBBA0
+
+// [0x005FBAF0] sub_005FBAF0 (165 bytes)
+namespace lift_005FBAF0 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern int mem_00B46930;
+extern int mem_00B4692C;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::InsertStaticNameIntoSortedVectorThrowing_005FBAF0
+// @class Unknown
+// @summary Lazily initializes the static object at 0xB4692C, copies the C string a1 into a temporary std::string, and inserts it into the sorted vector at self->[0], throwing on duplicates.
+// @field Unknown +0x00 void* sortedVector
+void fn_005FBAF0(void* self, const char* a1) {
+    // One-time guard init of the static object at 0xB4692C.
+    if ((mem_00B46930 & 1) == 0) {
+        mem_00B46930 |= 1;
+        // The original pushes the caller's ESI as the stack argument here; the
+        // callee's store into [0xB4692C] is overwritten immediately below, so the
+        // final memory state does not depend on this value.
+        ext_0067A670(&mem_00B4692C, 0);
+        mem_00B4692C = 0x96dca4;
+    }
+
+    // Pointer slot that the original stores 0xB4692C into and passes by address.
+    void* static_ptr = &mem_00B4692C;
+
+    // Temporary std::string (MSVC80 layout, 0x1C bytes).
+    alignas(8) unsigned char name_str[0x1c];
+
+    // MSVCP80 string ctor/dtor are reached through their IAT slots (thiscall).
+    auto str_ctor = *reinterpret_cast<void(__thiscall**)(void*, const char*)>(&mem_00924FE4);
+    auto str_dtor = *reinterpret_cast<void(__thiscall**)(void*)>(&mem_00924FF4);
+
+    str_ctor(name_str, a1);
+
+    void* vec = lift_field<void*>(self, 0x00);
+    try {
+        ext_00475960(vec, name_str, &static_ptr, true);
+    } catch (...) {
+        str_dtor(name_str);
+        throw;
+    }
+    str_dtor(name_str);
+}
+} // namespace lift_005FBAF0
