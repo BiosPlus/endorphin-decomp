@@ -86,3 +86,41 @@ void fn_005ACF20(void* self) {
 }
 } // namespace lift_005ACC90
 } // namespace lift_005ACF20
+
+// [0x005ACF80] Commands::RemoveFluidObjectCommand::vfunc_2 (49 bytes)
+namespace lift_005ACF80 {
+// Known callee 0x00587180: Unknown::dispatchGuarded_00587180 (Guards a dispatch under a lock taken from a vtable-returned object of a global context, then calls ext_005866C0 with the owner's inner pointer.)
+// thiscall: self (owner) in ecx, arg pushed.
+extern void ext_00587180(void* self, void* arg);
+// Known callee 0x005BF510: sub_005BF510 (Auto-lifted identical-shape clone of 0x005BF400 (Registrar::attach).)
+// thiscall: self (owner) in ecx, the object value pushed.
+extern void ext_005BF510(void* self, void* obj);
+
+// @name Commands::RemoveFluidObjectCommand::vfunc_2
+// @class Commands::RemoveFluidObjectCommand
+// @summary If owner (+0x14) and previousObject (+0x18) are both set, moves previousObject into object (+0x10), clears previousObject, then calls the registrar attach on the owner with it and the dispatch guard on the owner with the object.
+// @field Commands::RemoveFluidObjectCommand +0x10 void* object
+// @field Commands::RemoveFluidObjectCommand +0x14 void* owner
+// @field Commands::RemoveFluidObjectCommand +0x18 void* previousObject
+
+void fn_005ACF80(void* self) {
+    if (lift_field<void*>(self, 0x14) == nullptr) {
+        return;
+    }
+    void* previous = lift_field<void*>(self, 0x18);
+    if (previous == nullptr) {
+        return;
+    }
+
+    lift_field<void*>(self, 0x10) = previous;
+    lift_field<void*>(self, 0x18) = nullptr;
+
+    // Registrar attach on owner, passing the object value.
+    void* owner = lift_field<void*>(self, 0x14);
+    ext_005BF510(owner, previous);
+
+    // Guarded dispatch on owner, passing the (now stored) object.
+    owner = lift_field<void*>(self, 0x14);
+    ext_00587180(owner, lift_field<void*>(self, 0x10));
+}
+} // namespace lift_005ACF80
