@@ -4626,3 +4626,60 @@ void* __thiscall fn_00490AA0(void* self, void* src) {
     return self;
 }
 } // namespace lift_00490AA0
+
+// [0x00490BC0] sub_00490BC0 (179 bytes)
+namespace lift_00490BC0 {
+// Known callee 0x0049EEE0: Unknown::copyEightByteRange_0049EEE0 (Thiscall copy of an 8-byte-element range [begin,end) from src into a fresh buffer owned by self; zeroes self first, and on exception destroys self and rethrows.)
+extern void* ext_0049EEE0(void* self, void* src);
+// Known callee 0x00490AA0: Unknown::copyEntryRange_00490AA0 (Replaces the 8-byte entry buffer at this with a fresh copy of the entry range [src.begin, src.end) via 0x00490760; zeroes it when the range is empty.)
+extern void* ext_00490AA0(void* self, void* src);
+// Known callee 0x004A6970: PtrVector::PtrVector (Copy constructor for a 4-byte-element vector/container, allocating storage and copying elements via memmove_s.)
+extern void* ext_004A6970(void* self, const void* other);
+// MSVCP80 std::basic_string<char> copy-constructor IAT slot (0x00924FE0).
+extern void* mem_00924FE0;
+
+// @name Unknown::copyConstructRecord_00490BC0
+// @class Unknown
+// @summary Copy-constructs a record: copies a std::string at +0x00, two scalars, and three embedded sub-objects, then copies the trailing object pointer and its vtable-produced value from src.
+// @field Unknown +0x1c uint32_t field_0x1c
+// @field Unknown +0x20 uint8_t field_0x20
+// @field Unknown +0x24 uint8_t field_0x24 (sub-object, passed to ext_0049EEE0)
+// @field Unknown +0x34 uint8_t field_0x34 (sub-object, passed to ext_00490AA0)
+// @field Unknown +0x44 uint8_t field_0x44 (sub-object, passed to ext_004A6970)
+// @field Unknown +0x54 uint32_t field_0x54
+// @field Unknown +0x58 uint32_t field_0x58
+void* fn_00490BC0(void* self, const void* src) {
+    auto* dst = static_cast<uint8_t*>(self);
+    auto* s = const_cast<uint8_t*>(static_cast<const uint8_t*>(src));
+
+    // std::string copy-construct at +0x00 via the MSVCP80 IAT slot (thiscall, one stack arg).
+    using StringCopyFn = void (*)(void* self, const void* other);
+    (*reinterpret_cast<StringCopyFn*>(&mem_00924FE0))(self, src);
+
+    lift_field<uint32_t>(dst, 0x1c) = lift_field<uint32_t>(s, 0x1c);
+    lift_field<uint8_t>(dst, 0x20) = lift_field<uint8_t>(s, 0x20);
+
+    ext_0049EEE0(dst + 0x24, s + 0x24);
+    ext_00490AA0(dst + 0x34, s + 0x34);
+    ext_004A6970(dst + 0x44, s + 0x44);
+
+    // Trailing object at src+0x54: if its pointer (src+0x58) is non-null, call
+    // vtable slot 0x70 on it with (src+0x54, &tmp); otherwise tmp stays 0.
+    uint8_t* sf = s + 0x54;
+    uint32_t tmp = 0;
+    uint32_t obj_raw = lift_field<uint32_t>(sf, 0x4);
+    if (obj_raw != 0) {
+        void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(obj_raw));
+        void** vtbl = *reinterpret_cast<void***>(obj);
+        using VCall = void (*)(void* self, void* a, void* out);
+        auto fn = reinterpret_cast<VCall>(
+            *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(vtbl) + 0x70));
+        fn(obj, sf, &tmp);
+    }
+
+    lift_field<uint32_t>(dst, 0x54) = tmp;
+    lift_field<uint32_t>(dst, 0x58) = lift_field<uint32_t>(sf, 0x4);
+
+    return self;
+}
+} // namespace lift_00490BC0
