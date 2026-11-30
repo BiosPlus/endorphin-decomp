@@ -113,3 +113,95 @@ void fn_00593AE0(void* self, void* parent) {
     str_dtor(name_str);
 }
 } // namespace lift_00593AE0
+
+// [0x00593910]
+namespace lift_00593910 {
+// @name Transform::vfunc_21
+// @class Transform
+// @summary Resets the transform matrix to identity and populates its rows and mode from a named property node.
+// @field Transform +0x04 void* field_0x04
+// @field Transform +0xEC uint32_t field_0xEC
+
+
+extern uint32_t mem_00B40640;
+extern uint32_t mem_00A9F34C;
+extern uint32_t mem_00A9F3C8;
+extern uint32_t mem_00A9F3EC;
+extern uint32_t mem_00A9F3F0;
+extern uint32_t mem_00A9F3F4;
+extern uint32_t mem_00A9F8D8;
+
+extern uint32_t __thiscall ext_0063F530(void* self, uint32_t key, uint32_t a2, uint32_t a3);
+extern float* __cdecl ext_0067EFD0(void* out_buf, uint32_t node);
+extern uint32_t __thiscall ext_0063EFE0(void* self, uint32_t name);
+extern uint32_t __cdecl ext_00593710(uint8_t str_val[28]);
+
+static bool is_sentinel_00593910(uint32_t ptr) {
+    return ptr == 0x00B53A34u || ptr == 0x00B53B30u || ptr == 0x00B53AB0u ||
+           ptr == 0x00B53A70u || ptr == 0x00B53AF0u;
+}
+
+void __thiscall fn_00593910(void* self, void* arg0) {
+    uint8_t* iface = reinterpret_cast<uint8_t*>(self) + 0x4;
+    void** vtbl = *reinterpret_cast<void***>(iface);
+    using GetMatrixFn = float* (__thiscall*)(void*, uint32_t);
+    auto get_matrix = reinterpret_cast<GetMatrixFn>(vtbl[0xC / 4]);
+    float* mat = get_matrix(iface, mem_00B40640);
+
+    mat[0] = 1.0f;
+    mat[1] = 0.0f;
+    mat[2] = 0.0f;
+    mat[3] = 0.0f;
+    mat[4] = 0.0f;
+    mat[5] = 1.0f;
+    mat[6] = 0.0f;
+    mat[7] = 0.0f;
+    mat[8] = 0.0f;
+    mat[9] = 0.0f;
+    mat[10] = 1.0f;
+    mat[11] = 0.0f;
+    mat[12] = 0.0f;
+    mat[13] = 0.0f;
+    mat[14] = 0.0f;
+    mat[15] = 1.0f;
+
+    lift_field<uint32_t>(self, 0xEC) = 2u;
+
+    uint32_t node = ext_0063F530(arg0, mem_00A9F34C, 0u, 1u);
+    if (is_sentinel_00593910(node)) {
+        node = 0x00B53B30u;
+    }
+    if (is_sentinel_00593910(node)) {
+        return;
+    }
+
+    uint32_t keys[4] = { mem_00A9F3C8, mem_00A9F3EC, mem_00A9F3F0, mem_00A9F3F4 };
+    float* row = mat + 2;
+    for (int i = 0; i < 4; ++i) {
+        uint32_t sub = ext_0063F530(reinterpret_cast<void*>(static_cast<uintptr_t>(node)), keys[i], 0u, 1u);
+        if (is_sentinel_00593910(sub)) {
+            sub = 0x00B53B30u;
+        }
+        if (!is_sentinel_00593910(sub)) {
+            uint8_t vec_buf[16];
+            float* v = ext_0067EFD0(vec_buf, sub);
+            row[-2] = v[0];
+            row[-1] = v[1];
+            row[0] = v[2];
+        }
+        row += 4;
+    }
+
+    uint32_t item = ext_0063EFE0(reinterpret_cast<void*>(static_cast<uintptr_t>(node)), mem_00A9F8D8);
+    void* item_ptr = reinterpret_cast<void*>(static_cast<uintptr_t>(item));
+    void** item_vtbl = *reinterpret_cast<void***>(item_ptr);
+    using GetStrFn = void (__thiscall*)(void*, void*);
+    auto get_str = reinterpret_cast<GetStrFn>(item_vtbl[0x8 / 4]);
+
+    struct StrVal {
+        uint8_t data[28];
+    } str_val;
+    get_str(item_ptr, &str_val);
+    lift_field<uint32_t>(self, 0xEC) = ext_00593710(str_val.data);
+}
+} // namespace lift_00593910
