@@ -4150,3 +4150,51 @@ void* fn_004545D0(void* self) {
     return self;
 }
 } // namespace lift_004545D0
+
+// [0x00454420] sub_00454420 (201 bytes)
+namespace lift_00454420 {
+extern void __fastcall ext_004545D0(void* self);
+extern void __fastcall ext_004543F0(void* self, int edx_unused, void* arg);
+extern int32_t __cdecl ext_00594000(void);
+extern int32_t __cdecl ext_00468180(void);
+extern void __fastcall ext_00468F30(void* self);
+
+// @name Unknown::initVtablesAndSubobjects_00454420
+// @class Unknown
+// @summary Runs base init, stores vtables and arg in embedded sub-objects, wires two global-owned subobjects, calls the 0x468F30 forwarder, and returns self.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x144 void* sub_vtable_144
+// @field Unknown +0x148 void* sub_vtable_148
+// @field Unknown +0x14C void* sub_vtable_14C
+// @field Unknown +0x150 uint32_t field_0x150
+extern void* __fastcall fn_00454420(void* self, int edx_unused, void* arg) {
+    char* base = reinterpret_cast<char*>(self);
+
+    ext_004545D0(self);
+
+    *reinterpret_cast<uintptr_t*>(base + 0x144) = 0x9328b8;
+    *reinterpret_cast<uintptr_t*>(base + 0x148) = 0x9355dc;
+    *reinterpret_cast<uintptr_t*>(base + 0x14C) = 0x9328cc;
+
+    *reinterpret_cast<uintptr_t*>(base + 0x150) = reinterpret_cast<uintptr_t>(arg);
+
+    *reinterpret_cast<uintptr_t*>(base + 0x00) = 0x935c1c;
+    *reinterpret_cast<uintptr_t*>(base + 0x144) = 0x935c08;
+    *reinterpret_cast<uintptr_t*>(base + 0x148) = 0x935bf4;
+    *reinterpret_cast<uintptr_t*>(base + 0x14C) = 0x935bec;
+
+    char* g = reinterpret_cast<char*>(static_cast<uintptr_t>(ext_00594000()));
+    void* obj = *reinterpret_cast<void**>(g + 0x2DC);
+    ext_004543F0(obj, 0, base + 0x144);
+
+    g = reinterpret_cast<char*>(static_cast<uintptr_t>(ext_00594000()));
+    char* o2 = *reinterpret_cast<char**>(g + 0x26C);
+    obj = *reinterpret_cast<void**>(o2 + 0x58);
+    ext_004543F0(obj, 0, base + 0x148);
+
+    void* h = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468180()));
+    ext_00468F30(h);
+
+    return self;
+}
+} // namespace lift_00454420
