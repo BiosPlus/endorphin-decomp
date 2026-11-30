@@ -6866,3 +6866,95 @@ void __thiscall fn_005AE5B0(void* self) {
     }
 }
 } // namespace lift_005AE5B0
+
+// [0x005A1150]
+namespace lift_005A1150 {
+// @name sub_005A1150
+// @summary Updates state if enabled and changed, notifies subobject at +0x160 and list at +0x58c, and propagates to list at +0x598 when state > 1 and increasing.
+// @field Self +0x160 void* subobject
+// @field Self +0x58c void* list1_sentinel
+// @field Self +0x590 void* list1_head
+// @field Self +0x598 void* list2_sentinel
+// @field Self +0x59c void* list2_head
+// @field Self +0x5ec int32_t enabled_flag
+// @field Self +0x5f0 int32_t default_state
+// @field Self +0x5f4 int32_t current_state
+
+
+extern void __fastcall ext_00673C20(void* iter);
+extern void __fastcall ext_005BF5F0(void* self);
+extern void (*mem_00925134)(void);
+
+namespace {
+struct ListIter {
+    void* container;
+    void* node;
+};
+
+using VCall2Fn = void(__fastcall*)(void* self, void* edx, int32_t arg1, uint32_t arg2);
+} // namespace
+
+extern void __fastcall fn_005A1150(void* self, void* /*edx*/, int32_t arg1, uint32_t arg2) {
+    if (lift_field<int32_t>(self, 0x5ec) == 0) {
+        return;
+    }
+
+    int32_t state = (arg1 == 7) ? lift_field<int32_t>(self, 0x5f0) : arg1;
+    if (state == lift_field<int32_t>(self, 0x5f4)) {
+        return;
+    }
+
+    void* subobj = static_cast<char*>(self) + 0x160;
+    void* vtbl = lift_field<void*>(subobj, 0x0);
+    lift_field<VCall2Fn>(vtbl, 0xfc)(subobj, nullptr, state, arg2);
+
+    void* list1_container = static_cast<char*>(self) + 0x58c;
+    void* list1_head_ptr = lift_field<void*>(self, 0x590);
+    ListIter iter1{list1_container, lift_field<void*>(list1_head_ptr, 0x0)};
+
+    for (;;) {
+        void* list1_end = lift_field<void*>(list1_container, 0x4);
+        if (!iter1.container || iter1.container != list1_container) {
+            mem_00925134();
+        }
+        if (iter1.node == list1_end) {
+            break;
+        }
+        if (!iter1.container || iter1.node == lift_field<void*>(iter1.container, 0x4)) {
+            mem_00925134();
+        }
+
+        void* peer = lift_field<void*>(iter1.node, 0x28);
+        void* peer_vtbl = lift_field<void*>(peer, 0x0);
+        lift_field<VCall2Fn>(peer_vtbl, 0xfc)(peer, nullptr, state, arg2);
+
+        ext_00673C20(&iter1);
+    }
+
+    if (state > lift_field<int32_t>(self, 0x5f4) && state > 1) {
+        void* list2_container = static_cast<char*>(self) + 0x598;
+        void* list2_head_ptr = lift_field<void*>(self, 0x59c);
+        ListIter iter2{list2_container, lift_field<void*>(list2_head_ptr, 0x0)};
+
+        for (;;) {
+            void* list2_end = lift_field<void*>(list2_container, 0x4);
+            if (!iter2.container || iter2.container != list2_container) {
+                mem_00925134();
+            }
+            if (iter2.node == list2_end) {
+                break;
+            }
+            if (!iter2.container || iter2.node == lift_field<void*>(iter2.container, 0x4)) {
+                mem_00925134();
+            }
+
+            void* peer = lift_field<void*>(iter2.node, 0x28);
+            ext_005BF5F0(peer);
+
+            ext_00673C20(&iter2);
+        }
+    }
+
+    lift_field<int32_t>(self, 0x5f4) = state;
+}
+} // namespace lift_005A1150
