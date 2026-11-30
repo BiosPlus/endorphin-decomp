@@ -1983,3 +1983,52 @@ void fn_004D1F00(void* self) {
     }
 }
 } // namespace lift_004D1F00
+
+// [0x004D02B0] sub_004D02B0 (164 bytes)
+namespace lift_004D02B0 {
+// Known callee 0x004CFFE0: sub_004CFFE0 (Auto-lifted identical-shape clone of 0x00622380 (NMData::SkeletalCalibrationVariables::vfunc_28).)
+// Constructs a std::string at `out` from the literal at 0x009770F4; `unused` is ignored.
+void fn_004CFFE0(std::string* out, void* unused);
+// Known callee 0x00694720: Unknown::checkVec4AgainstLimit (For each of the four float components, calls checkRangeOrThrow(this[i], v[i], &limit, msg_i).)
+void fn_00694720(void* self, const float* v, double limit);
+
+#define ext_004CFFE0 fn_004CFFE0
+#define ext_00694720 fn_00694720
+
+// MSVCP80 std::string import slots referenced by the original asm. The portable
+// version below uses std::string directly; the slots are kept as references only.
+extern int mem_00924FEC; // std::string::empty
+extern int mem_00924ED0; // std::string::operator+=(const char*)
+extern int mem_00924FD8; // std::string::operator+=(const std::string&)
+extern int mem_00924FDC; // std::string::operator=(const std::string&)
+
+// .rdata literal at 0x0092AB70, appended to the diagnostic when the field is non-empty.
+extern char mem_0092AB70[];
+
+// @name Unknown::checkVec4AgainstLimitWithContext
+// @class Unknown
+// @summary Runs checkVec4AgainstLimit(a1, v, limit-at-self); on any exception, rebuilds the diagnostic string at self+0x1c (prefixed with the literal when non-empty) and rethrows.
+// @field Unknown +0x00 double field_0x00
+// @field Unknown +0x1c std::string field_0x1c
+void fn_004D02B0(void* self, void* a1, const float* v) {
+    try {
+        ext_00694720(a1, v, *reinterpret_cast<double*>(self));
+    } catch (...) {
+        (void)&mem_00924FEC;
+        (void)&mem_00924ED0;
+        (void)&mem_00924FD8;
+        (void)&mem_00924FDC;
+
+        std::string msg;
+        ext_004CFFE0(&msg, self);
+
+        std::string& field = lift_field<std::string>(self, 0x1c);
+        if (!field.empty()) {
+            msg += mem_0092AB70;
+            msg += field;
+        }
+        field = msg;
+        throw; // original: CxxThrowException(NULL, NULL) == rethrow
+    }
+}
+} // namespace lift_004D02B0
