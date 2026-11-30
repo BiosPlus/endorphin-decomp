@@ -2674,3 +2674,61 @@ uint16_t fn_0086B3D0(void) {
     return result;
 }
 } // namespace lift_0086B3D0
+
+// [0x0086BE10] sub_0086BE10 (304 bytes)
+namespace lift_0086BE10 {
+// Known callee 0x0086B3D0: buildWeightTables_0086B3D0 (Fills global 16-bit tables by stepping powers of 2 mod 317, then stores and returns bitMaskWeightSearch(157).)
+extern void ext_0086B3D0();
+
+// Globals written/read by this function (addresses in .data/.bss).
+extern uint8_t mem_00BC7D80[];  // uint16_t[158], indexed by 2*i
+extern uint8_t mem_00BC7EBC[];  // uint16_t[158], indexed by 2*i
+extern uint8_t mem_00BC7888[];  // uint32_t[158], indexed by 4*i
+extern uint8_t mem_00BC7B00[];  // uint32_t[158], indexed by 4*i
+extern uint8_t mem_00BC7FF8[];  // uint16_t
+extern uint8_t mem_00BC7D78[];  // uint32_t
+extern uint8_t mem_00BC8000[];  // uint8_t[256] bit-count table
+extern uint8_t mem_00BC8800[];  // uint8_t[256] parity-flag table
+
+// @name initBitMaskTables_0086BE10
+// @summary Calls buildWeightTables, fills 158-entry mod-317 power-of-2 shift/weight tables, then builds 256-entry bit-count and parity tables.
+void fn_0086BE10(void) {
+    ext_0086B3D0();
+
+    // Phase 1: step d = 2^i mod 317 (d starts at 1) and derive per-index tables.
+    uint32_t d = 1;
+    for (uint32_t i = 0; i < 158; ++i) {
+        lift_field<uint16_t>(mem_00BC7D80, 2 * i) = static_cast<uint16_t>(9 - (d >> 5));
+        lift_field<uint32_t>(mem_00BC7888, 4 * i) = 1u << (d & 31);
+        lift_field<uint16_t>(mem_00BC7EBC, 2 * i) = static_cast<uint16_t>(9 - ((317 - d) >> 5));
+        lift_field<uint32_t>(mem_00BC7B00, 4 * i) = 1u << (static_cast<uint8_t>(0xFD - d) & 0x1F);
+        d = (2 * d) % 317;
+    }
+
+    // Seed the single-slot mirrors from entry 0.
+    lift_field<uint16_t>(mem_00BC7FF8, 0) = lift_field<uint16_t>(mem_00BC7D80, 0);
+    lift_field<uint32_t>(mem_00BC7D78, 0) = lift_field<uint32_t>(mem_00BC7888, 0);
+
+    // Phase 2: 256-entry bit-count table at mem_00BC8000.
+    std::memset(mem_00BC8000 + 1, 0, 255);
+    mem_00BC8000[0] = 1;
+    for (uint16_t cx = 2; cx < 256; cx = static_cast<uint16_t>(cx * 2)) {
+        uint16_t x = 0;
+        do {
+            uint16_t idx = x;
+            x = static_cast<uint16_t>(x + cx);
+            mem_00BC8000[idx]++;
+        } while (x < 256);
+    }
+
+    // Phase 3: 256-entry table at mem_00BC8800 (toggled per power-of-2 bit).
+    std::memset(mem_00BC8800, 0, 256);
+    for (uint16_t cx = 1; cx < 256; cx = static_cast<uint16_t>(cx * 2)) {
+        for (uint16_t x = cx; x < 256; ++x) {
+            if (x & cx) {
+                mem_00BC8800[x] ^= 1;
+            }
+        }
+    }
+}
+} // namespace lift_0086BE10
