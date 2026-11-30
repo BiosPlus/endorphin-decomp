@@ -1376,3 +1376,50 @@ uint8_t __thiscall fn_00760140(void* self, void* src) {
     return 1;
 }
 } // namespace lift_00760140
+
+// [0x00760070] sub_00760070 (208 bytes)
+namespace lift_00760070 {
+// Known callee 0x007275F0: Unknown::serializeStringRecord_007275F0 (Gated on byte +0x15: either quotes the input string into a temporary and emits it through the object at +0x10, or stores the unquoted string length/pointer and writes a 16-byte record at +0x264 indexed by +0x260; then refreshes +0xEE8/+0xEEC from +0xEE4 and optionally assigns index 11 via the subobject at +0xEF0.)
+extern void ext_007275F0(void* self, void* str);
+// Known callee 0x00727C80: Unknown::writeInt32_00727C80 (Writes a 32-bit integer value to the stream in text or binary mode, updating counts and error state.)
+extern void ext_00727C80(void* self, int32_t val);
+// Known callee 0x007283B0: Unknown::conditionalRefresh_007283B0 (If the getter at this+0xEF0 returns a value <= -1 and the object at +0x10 reports true via vslot 11, clears +0x25C, and if vslot 12 returns nonzero calls assignStringByIndex on this+0xEF0 with index 11.)
+extern void ext_007283B0(void* self);
+
+// @name Unknown::serializeIndexedTable_00760070
+// @class Unknown
+// @summary Emits a string record and a sequence of int32 values from obj, negating the entries that terminate each run of a counted table, then refreshes the stream state.
+// @field Unknown +0xAC void* subobject
+// @field Unknown +0x1C4 int32_t countA
+// @field Unknown +0x1D4 void* runTable
+// @field Unknown +0x1DC int32_t valueCount
+// @field Unknown +0x1EC void* valueArray
+bool fn_00760070(void* self, void* obj) {
+    char* s = (char*)self;
+    char* o = (char*)obj;
+
+    if (*(int32_t*)(o + 0x1C4) == 0) {
+        return true;
+    }
+
+    ext_007275F0(*(char**)(s + 0xAC) + 4, (void*)(uintptr_t)0xAAE000u);
+
+    int32_t ebp = 1;
+    for (int32_t i = 0; i < *(int32_t*)(o + 0x1DC); ++i) {
+        int32_t val = ((int32_t*)*(char**)(o + 0x1EC))[i];
+        if (ebp < *(int32_t*)(o + 0x1C4)) {
+            int32_t rec = *(int32_t*)(*(char**)(o + 0x1D4) + 12 * ebp);
+            if (i == rec - 1) {
+                val = -1 - val;
+                ++ebp;
+            }
+        } else if (i == *(int32_t*)(o + 0x1DC) - 1) {
+            val = -1 - val;
+        }
+        ext_00727C80(*(char**)(s + 0xAC) + 4, val);
+    }
+
+    ext_007283B0(*(char**)(s + 0xAC) + 4);
+    return true;
+}
+} // namespace lift_00760070
