@@ -317,3 +317,90 @@ extern void __thiscall fn_004082E0(void* self, int32_t frame) {
     reinterpret_cast<CStringDtorFn>(mem_009242F4)(str_buf);
 }
 } // namespace lift_004082E0
+
+// [0x00407DB0] BottomPanel::vfunc_0_off_AC (289 bytes)
+namespace lift_00407DB0 {
+// Known callee 0x00465B30: get_global_field_0x58 (returns the object pointer used as `this` by the callers below)
+extern void* ext_00465B30(void);
+// Known callee 0x00468660: sub_00468660 (returns an object pointer; its vtable slot +0x9c is queried)
+extern void* ext_00468660(void* self);
+// Known callee 0x004686A0: Unknown::forwardClampedAllocation_004686A0
+extern void ext_004686A0(void* self, int32_t arg0);
+// Known callee 0x00469530: Unknown::dispatchToChildAtIndex
+extern void ext_00469530(void* self, uint32_t index, int32_t arg);
+// Known callee 0x00465B40: sub_00465B40 (returns an object pointer)
+extern void* ext_00465B40(void);
+// Known callee 0x0046FA50: called with `this` and one float argument
+extern void ext_0046FA50(void* self, float value);
+// .rdata double constant 0.01 at 0x0092A280
+extern const double mem_0092A280;
+
+// Virtual-slot helpers. Byte offsets from the asm (e.g. +0x6c) are converted to slot indices.
+static inline void** lift_vtbl(void* obj) {
+    return *reinterpret_cast<void***>(obj);
+}
+
+static inline void lift_call_vslot_ptr(void* obj, uint32_t byte_off, int32_t* arg) {
+    using Fn = void (*)(void*, int32_t*);
+    reinterpret_cast<Fn>(lift_vtbl(obj)[byte_off / 4])(obj, arg);
+}
+
+static inline void lift_call_vslot_int(void* obj, uint32_t byte_off, int32_t arg) {
+    using Fn = void (*)(void*, int32_t);
+    reinterpret_cast<Fn>(lift_vtbl(obj)[byte_off / 4])(obj, arg);
+}
+
+static inline int32_t lift_call_vslot_ret(void* obj, uint32_t byte_off) {
+    using Fn = int32_t (*)(void*);
+    return reinterpret_cast<Fn>(lift_vtbl(obj)[byte_off / 4])(obj);
+}
+
+// @name BottomPanel::dispatchIndexRangeAC
+// @class BottomPanel
+// @summary Maps an index in [0x441,0x444] to one of four handlers, then always dispatches index 5 on the global object.
+void fn_00407DB0(void* self, int32_t arg) {
+    (void)self;
+    (void)&mem_0092A280;
+
+    switch (static_cast<uint32_t>(arg) - 0x441u) {
+    case 0: {
+        void* a = ext_00465B30();
+        void* b = ext_00468660(a);
+        int32_t r = lift_call_vslot_ret(b, 0x9c);
+        ext_004686A0(ext_00465B30(), r + 1);
+        break;
+    }
+    case 1: {
+        void* o = ext_00465B40();
+        lift_call_vslot_ptr(o, 0x6c, &arg);
+        o = ext_00465B40();
+        lift_call_vslot_int(o, 0x70, arg + 1);
+        break;
+    }
+    case 2: {
+        void* o = ext_00465B40();
+        lift_call_vslot_ptr(o, 0x74, &arg);
+        o = ext_00465B40();
+        lift_call_vslot_int(o, 0x78, arg + 1);
+        break;
+    }
+    case 3: {
+        void* g = ext_00465B30();
+        void* sub = *reinterpret_cast<void**>(static_cast<char*>(g) + 0x14);
+        float tmp = *reinterpret_cast<float*>(static_cast<char*>(sub) + 0x28c);
+        // Only positive, non-NaN values take the forwarding path.
+        if (tmp > 0.0f) {
+            float v = static_cast<float>(static_cast<double>(tmp) - mem_0092A280);
+            void* g2 = ext_00465B30();
+            void* sub2 = *reinterpret_cast<void**>(static_cast<char*>(g2) + 0x14);
+            ext_0046FA50(sub2, v);
+        }
+        break;
+    }
+    default:
+        break;
+    }
+
+    ext_00469530(ext_00465B30(), 5u, 0);
+}
+} // namespace lift_00407DB0
