@@ -5331,3 +5331,29 @@ uint32_t fn_0057DF40(uint32_t first, uint32_t last, uint32_t d_last) {
     return d_last - static_cast<uint32_t>(count * 28);
 }
 } // namespace lift_0057DF40
+
+// [0x005702F0] sub_005702F0 (93 bytes)
+namespace lift_005702F0 {
+// @name Unknown::~Unknown_005702F0
+// @class Unknown
+// @summary Destructor that resets two vtable pointers, destroys an embedded std::string at +0x46C, and calls base destructor ext_00558920.
+// @field Unknown +0x00 uint32_t vtable_0
+// @field Unknown +0x04 uint32_t vtable_1
+// @field Unknown +0x46C std::string field_0x46C
+
+
+extern void __fastcall ext_00558920(void* self);
+extern char mem_00957AC4[];
+extern char mem_00957AB8[];
+extern char mem_00924FF4[];
+
+extern void __fastcall fn_005702F0(void* self) {
+    char* esi = static_cast<char*>(self);
+    *reinterpret_cast<uint32_t*>(esi + 0x00) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00957AC4));
+    *reinterpret_cast<uint32_t*>(esi + 0x04) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00957AB8));
+    auto string_dtor = reinterpret_cast<void(__fastcall*)(void*)>(
+        *reinterpret_cast<uintptr_t*>(mem_00924FF4));
+    string_dtor(esi + 0x46C);
+    ext_00558920(esi);
+}
+} // namespace lift_005702F0
