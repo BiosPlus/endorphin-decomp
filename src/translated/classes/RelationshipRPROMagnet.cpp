@@ -225,3 +225,48 @@ void* __thiscall fn_00648FD0(void* self, void* arg1, void* arg2) {
     return reinterpret_cast<Vfunc0>(vtable[0])(self);
 }
 } // namespace lift_00648FD0
+
+// [0x00649A50]
+namespace lift_00649A50 {
+// @name RelationshipRPROMagnet::vfunc_8
+// @class RelationshipRPROMagnet
+// @summary Computes an Euler angle or translation component for the magnet's transform by querying its 4x4 matrix.
+
+void __thiscall ext_0067DAD0(void* self, float* outMat3);
+bool __thiscall ext_00694D80(void* self, float* outAngles);
+void __thiscall ext_004F9950(void* self, float* outVec4);
+
+float __thiscall fn_00649A50(void* self, uint32_t index) {
+    float mat1[16] = {
+        1.0f, 0.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f, 0.0f,
+        0.0f, 0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 0.0f, 1.0f,
+    };
+
+    void** vtable = *reinterpret_cast<void***>(self);
+    auto vfunc = reinterpret_cast<void(__thiscall*)(void*, float*)>(vtable[0xBC / 4]);
+    vfunc(self, mat1);
+
+    if (index < 3) {
+        float angles[3] = {0.0f, 0.0f, 0.0f};
+        float mat2[9] = {
+            1.0f, 0.0f, 0.0f,
+            0.0f, 1.0f, 0.0f,
+            0.0f, 0.0f, 1.0f,
+        };
+
+        ext_0067DAD0(mat1, mat2);
+        ext_00694D80(mat2, angles);
+        return angles[index];
+    }
+
+    if (index < 6) {
+        float vec[4];
+        ext_004F9950(mat1, vec);
+        return vec[index - 3];
+    }
+
+    return 0.0f;
+}
+} // namespace lift_00649A50
