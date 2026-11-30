@@ -11,5 +11,7 @@
 namespace lifted_layout {
 struct GWCPropertiesCtrl_Fields {
     // +0x0   void*                    vptr  (evidence: 0x006A7A60)
+    // +0xDC  void*                    field_0xDC  (evidence: 0x006A83E0)
+    // +0xE8  int32_t                  field_0xE8  (evidence: 0x006A83E0)
 };
 } // namespace lifted_layout
