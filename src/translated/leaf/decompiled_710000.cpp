@@ -4595,3 +4595,43 @@ void* __fastcall sub_0071C7B0(void* self, void* /*edx*/, void* out)
     return out;
 }
 } // namespace lift_0071C7B0
+
+// [0x0071D460] sub_0071D460 (207 bytes)
+namespace lift_0071D460 {
+// Known callee 0x006C9360: sub_006C9360 (Getter returning int32_t field at offset +0x4C.)
+// Returns the object pointer that the caller uses as `this` for vtable dispatch.
+extern void* ext_006C9360(void* self);
+// Known callee 0x00732CB0: sub_00732CB0 (Empty function (returns immediately).)
+extern void ext_00732CB0(uint32_t a1);
+
+// @name Unknown::dispatchKeysToChildThenNotify
+// @class Unknown
+// @summary Resolves a child object via ext_006C9360(arg), then for each of seven fixed key constants calls vtable slot 10 (+0x28) on the child; when that returns a value other than -1 it calls vtable slot 4 (+0x10) with that value. Finally calls ext_00732CB0(arg).
+void fn_0071D460(void* self, uint32_t arg) {
+    (void)self;
+
+    using KeyLookupFn = int32_t (*)(void* self, uint32_t key);
+    using KeyNotifyFn = void (*)(void* self, int32_t value);
+
+    // Fixed key constants pushed in order by the original code.
+    static constexpr uint32_t kKeys[] = {
+        0x00AA8D10u, 0x00AA8D1Cu, 0x00AA8D2Cu, 0x00AA8D3Cu,
+        0x00AA8D4Cu, 0x00AA8D5Cu, 0x00AA8D64u,
+    };
+
+    void* const child = ext_006C9360(reinterpret_cast<void*>(static_cast<uintptr_t>(arg)));
+
+    for (uint32_t key : kKeys) {
+        void** vtbl = lift_field<void**>(child, 0);
+        // Vtable slot 10 (byte offset 0x28 on a 32-bit target).
+        const int32_t result = reinterpret_cast<KeyLookupFn>(vtbl[10])(child, key);
+        if (result != -1) {
+            vtbl = lift_field<void**>(child, 0);
+            // Vtable slot 4 (byte offset 0x10 on a 32-bit target).
+            reinterpret_cast<KeyNotifyFn>(vtbl[4])(child, result);
+        }
+    }
+
+    ext_00732CB0(arg);
+}
+} // namespace lift_0071D460
