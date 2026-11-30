@@ -72,6 +72,7 @@ struct Node_Fields {
     // +0x10  uint32_t                 field_0x10  (evidence: 0x007C6DE0) // CONFLICT: multiple definitions at +0x10
     // +0x10  void*                    field_0x10  (evidence: 0x007DB6C0) // CONFLICT: multiple definitions at +0x10
     // +0x14  float                    boundsMax_x  (evidence: 0x007DB780) // CONFLICT: multiple definitions at +0x14
+    // +0x14  int32_t                  childCount  (evidence: 0x006C2860) // CONFLICT: multiple definitions at +0x14
     // +0x14  intptr_t                 field_0x14  (evidence: 0x00673B90) // CONFLICT: multiple definitions at +0x14
     // +0x14  std::string              field_0x14  (evidence: 0x005881D0, 0x008707F0) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t                 field_0x14  (evidence: 0x007C6DE0, 0x007C8490, 0x007CAF70) // CONFLICT: multiple definitions at +0x14

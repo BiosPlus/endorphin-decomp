@@ -4744,3 +4744,43 @@ uint32_t __thiscall fn_006C28D0(void* self, int32_t index) {
     return ext_006C1B30(as_ptr(payload));
 }
 } // namespace lift_006C28D0
+
+// [0x006C2860]
+namespace lift_006C2860 {
+// @name countChildNodes
+// @summary Counts the node's child entries (resolved via global state or directly) and optionally recurses into each child.
+// @field Node +0x14 int32_t childCount
+
+
+extern uint32_t mem_00B5D448;
+extern uint32_t mem_00B5E400;
+
+extern uint32_t ext_006FC6E0(uint32_t index);
+extern void* __thiscall ext_006FA5A0(void* self, uint32_t arg);
+extern void* __thiscall ext_006C28D0(void* self, uint32_t index, uint32_t arg);
+
+int32_t __thiscall fn_006C2860(void* self, uint32_t recursive) {
+    using VFuncC = void* (__thiscall*)(void*);
+    void** vtable = *reinterpret_cast<void***>(self);
+    void* obj = reinterpret_cast<VFuncC>(vtable[0x0C / sizeof(void*)])(self);
+
+    uint32_t key = mem_00B5D448;
+    int32_t count = 0;
+    if (key != 0xFFFFFFFFu && key != mem_00B5E400) {
+        uint32_t entryArg = ext_006FC6E0(key);
+        void* resolved = ext_006FA5A0(obj, entryArg);
+        count = lift_field<int32_t>(resolved, 0x14);
+    } else {
+        count = lift_field<int32_t>(obj, 0x14);
+    }
+
+    int32_t total = count;
+    if (static_cast<uint8_t>(recursive) != 0) {
+        for (int32_t i = 0; i < count; ++i) {
+            void* child = ext_006C28D0(self, static_cast<uint32_t>(i), recursive);
+            total += fn_006C2860(child, recursive);
+        }
+    }
+    return total;
+}
+} // namespace lift_006C2860
