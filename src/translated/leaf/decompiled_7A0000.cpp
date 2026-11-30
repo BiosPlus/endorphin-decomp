@@ -3935,3 +3935,138 @@ void __thiscall fn_007AD9A0(void* self, void* arg1, void* arg2, void* arg3) {
     }
 }
 } // namespace lift_007AD9A0
+
+// [0x007AD740]
+namespace lift_007AD740 {
+// @name Bitset::findBit
+// @class Bitset
+// @summary Finds the first bit matching a target value within an optional bit range
+// @field Bitset +0x00 void* chunksHeader
+
+
+extern uint32_t mem_00B6167C;
+extern uint8_t mem_00BC87CC;
+extern uint32_t mem_00BC87D0;
+
+void __thiscall sub_007AD740(void* self, int32_t* outIndex, int32_t /*unused*/, const int32_t* startBitPtr, const int32_t* endBitPtr, const uint8_t* targetValPtr) {
+    int32_t result = -1;
+    bool keepSearching = true;
+    bool searchForZero = (targetValPtr == nullptr || *targetValPtr == 0);
+    int32_t startBit = (startBitPtr != nullptr) ? *startBitPtr : 0;
+
+    uint8_t* hdr = *reinterpret_cast<uint8_t**>(self);
+    int32_t numChunks = (hdr != nullptr) ? *reinterpret_cast<int32_t*>(hdr + 4) : 0;
+
+    if (numChunks <= 0) {
+        *outIndex = result;
+        return;
+    }
+
+    uint32_t offset = 0x0C;
+    for (int32_t i = 0; i < numChunks; ++i, offset += 4) {
+        if (!keepSearching) {
+            break;
+        }
+
+        uint8_t* currentHdr = *reinterpret_cast<uint8_t**>(self);
+        uint8_t* chunk = *reinterpret_cast<uint8_t**>(currentHdr + offset);
+        if (chunk == nullptr) {
+            continue;
+        }
+
+        int32_t chunkBase = *reinterpret_cast<int32_t*>(chunk + 0);
+        int32_t chunkCount = *reinterpret_cast<int32_t*>(chunk + 4);
+        uint32_t shift = mem_00B6167C;
+        int32_t chunkMaxBit = ((chunkBase + chunkCount - 1) << shift) + 0x1F;
+
+        if (chunkMaxBit < startBit) {
+            continue;
+        }
+
+        if (searchForZero) {
+            int32_t chunkMinBit = chunkBase << shift;
+            if (startBit < chunkMinBit) {
+                for (int32_t b = startBit; b < chunkMinBit; ++b) {
+                    if (!keepSearching) {
+                        break;
+                    }
+                    result = b;
+                    keepSearching = false;
+                }
+                continue;
+            }
+        }
+
+        bool innerKeep = true;
+        int32_t wordIdx = (startBit >> shift) - chunkBase;
+        int32_t bitPos;
+        uint32_t bitMask;
+
+        if (wordIdx < 0) {
+            wordIdx = 0;
+            bitPos = chunkBase << shift;
+            bitMask = 1;
+        } else {
+            bitPos = startBit;
+            int32_t bitInWord = startBit & 0x1F;
+            bitMask = 1u << bitInWord;
+        }
+
+        int32_t maxWordIdx = (endBitPtr != nullptr)
+            ? ((*endBitPtr >> mem_00B6167C) - chunkBase)
+            : (chunkCount - 1);
+
+        if (wordIdx <= maxWordIdx) {
+            uint32_t wordByteOffset = static_cast<uint32_t>(wordIdx) * 4 + 0x0C;
+            while (wordIdx <= maxWordIdx && innerKeep) {
+                while (true) {
+                    uint32_t wordVal = *reinterpret_cast<uint32_t*>(chunk + wordByteOffset);
+                    bool bitSet = (wordVal & bitMask) != 0;
+
+                    bool matched = false;
+                    if (targetValPtr == nullptr) {
+                        matched = true;
+                    } else {
+                        uint8_t target = *targetValPtr;
+                        if (target != 0) {
+                            matched = bitSet;
+                        } else {
+                            matched = !bitSet;
+                        }
+                    }
+
+                    if (matched) {
+                        innerKeep = false;
+                        result = bitPos;
+                    }
+
+                    if ((mem_00BC87CC & 1) == 0) {
+                        mem_00BC87CC |= 1;
+                        mem_00BC87D0 = 0x80000000u;
+                    }
+
+                    ++bitPos;
+                    if (bitMask == mem_00BC87D0) {
+                        break;
+                    }
+                    bitMask <<= 1;
+                    if (!innerKeep) {
+                        break;
+                    }
+                }
+                wordByteOffset += 4;
+                ++wordIdx;
+                bitMask = 1;
+            }
+        }
+
+        keepSearching = innerKeep;
+        int32_t chunkEndBit = ((chunkBase + chunkCount - 1) << mem_00B6167C) + 0x20;
+        if (endBitPtr != nullptr && chunkEndBit >= *endBitPtr) {
+            break;
+        }
+    }
+
+    *outIndex = result;
+}
+} // namespace lift_007AD740
