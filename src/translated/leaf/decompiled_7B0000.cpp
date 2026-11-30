@@ -4140,3 +4140,34 @@ extern void fn_007B7E40(void* arg) {
     }
 }
 } // namespace lift_007B7E40
+
+// [0x007BA6D0] sub_007BA6D0 (48 bytes)
+namespace lift_007BA6D0 {
+extern uint32_t ext_007BAA40(uint32_t a1, uint32_t a2, uint32_t a3);
+
+// @name TIFFWriteDirectoryEntryChecked
+// @summary Populates a TIFF directory entry's tag, type, and count fields, then writes its out-of-line data via TIFFWriteDirectoryEntryData.
+uint32_t fn_007BA6D0(uint32_t a1, uint32_t a2, uint32_t a3, void* a4, uint32_t a5, uint32_t a6) {
+    lift_field<uint16_t>(a4, 0x02) = static_cast<uint16_t>(a2);
+    lift_field<uint16_t>(a4, 0x00) = static_cast<uint16_t>(a3);
+    lift_field<uint32_t>(a4, 0x04) = a5;
+    return ext_007BAA40(a1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(a4)), a6);
+}
+} // namespace lift_007BA6D0
+
+// [0x007BC1D0]
+namespace lift_007BC1D0 {
+extern void ext_007BB610(uint32_t packedColor, float* outXYZ);
+
+// @name packedColorArrayToXYZ
+// @summary Converts count packed colors from a table at self+0xc into CIE XYZ float3 records.
+// @field Self +0x0c uint32_t* field_0x0c
+extern void sub_007BC1D0(void* self, float* dst, int count)
+{
+    uint32_t* table = lift_field<uint32_t*>(self, 0x0c);
+    for (int i = 0; i < count; ++i) {
+        ext_007BB610(table[i], dst);
+        dst += 3;
+    }
+}
+} // namespace lift_007BC1D0
