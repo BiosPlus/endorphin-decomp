@@ -3208,3 +3208,44 @@ void* fn_00534E60(void* self, void* arg1, void* arg2, uint32_t arg3) {
     return obj;
 }
 } // namespace lift_00534E60
+
+// [0x00532E90]
+namespace lift_00532E90 {
+// @name Unknown::lookupAndBuild_00532E90
+// @class Unknown
+// @summary Allocates a 0x20-byte object; if non-null, looks up a fixed key in the SearchableMap at self+0x300 and initialises the object with the result. Always runs the post-step on self and returns the object (null when arg is null or allocation fails).
+// @field Unknown +0x300 void* field_0x300
+
+
+
+extern void* ext_006A5C62(unsigned int size);
+extern void* ext_0052AD00(void* self, const void* key);
+extern void* ext_00539310(void* self, void* arg, void* found);
+extern void ext_00532E20(void* self, void* arg);
+
+extern const char mem_00924FE4;
+extern const char mem_00924FF4;
+extern const char mem_00928D10;
+
+void* fn_00532E90(void* self, void* arg) {
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+
+    if (arg == nullptr) {
+        return nullptr;
+    }
+
+    void* obj = ext_006A5C62(0x20);
+    void* result = nullptr;
+    if (obj != nullptr) {
+        std::string key(&mem_00928D10);
+        std::uint32_t slot = 1;
+        void* map = static_cast<unsigned char*>(self) + 0x300;
+        void* found = ext_0052AD00(map, &slot);
+        result = ext_00539310(obj, arg, found);
+    }
+
+    ext_00532E20(self, result);
+    return result;
+}
+} // namespace lift_00532E90
