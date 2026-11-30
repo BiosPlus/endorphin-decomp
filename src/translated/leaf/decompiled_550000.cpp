@@ -6642,3 +6642,50 @@ void* fn_0055CF10(void* self, const void* key) {
     return obj;
 }
 } // namespace lift_0055CF10
+
+// [0x005581C0]
+namespace lift_005581C0 {
+// @name Unknown::tidyVector_005581C0
+// @class Unknown
+// @summary Validates vector bounds, erases/copies the remaining range via ext_005565C0 if non-empty, frees the buffer via ext_006A5C5C, and zeroes begin/end/capacity pointers.
+// @field Unknown +0x04 uint8_t* field_0x04
+// @field Unknown +0x08 uint8_t* field_0x08
+// @field Unknown +0x0c uint8_t* field_0x0c
+
+extern void* ext_005565C0(const void* first, const void* last, void* dest);
+extern void ext_006A5C5C(void* ptr);
+extern int mem_00925134; // _invalid_parameter_noinfo
+
+namespace {
+using InvalidParamFn = void (*)();
+}
+
+extern void __fastcall fn_005581C0(void* ecx) {
+    InvalidParamFn invalid_param = reinterpret_cast<InvalidParamFn>(static_cast<intptr_t>(mem_00925134));
+
+    uint8_t* const original_end = lift_field<uint8_t*>(ecx, 0x08);
+    if (lift_field<uint8_t*>(ecx, 0x04) > original_end) {
+        invalid_param();
+    }
+
+    uint8_t* const begin = lift_field<uint8_t*>(ecx, 0x04);
+    if (begin > lift_field<uint8_t*>(ecx, 0x08)) {
+        invalid_param();
+    }
+
+    if (begin != original_end) {
+        void* const last = lift_field<uint8_t*>(ecx, 0x08);
+        lift_field<uint8_t*>(ecx, 0x08) = static_cast<uint8_t*>(
+            ext_005565C0(original_end, last, begin));
+    }
+
+    uint8_t* const buf = lift_field<uint8_t*>(ecx, 0x04);
+    if (buf != nullptr) {
+        ext_006A5C5C(buf);
+    }
+
+    lift_field<uint8_t*>(ecx, 0x04) = nullptr;
+    lift_field<uint8_t*>(ecx, 0x08) = nullptr;
+    lift_field<uint8_t*>(ecx, 0x0c) = nullptr;
+}
+} // namespace lift_005581C0
