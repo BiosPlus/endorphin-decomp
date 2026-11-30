@@ -3721,3 +3721,86 @@ void __thiscall fn_00693FE0(void* self, float* out) {
                                 (static_cast<double>(x) * p + static_cast<double>(q) * y));
 }
 } // namespace lift_00693FE0
+
+// [0x00699FA0]
+namespace lift_00699FA0 {
+// @name sub_00699FA0
+// @summary Copies 8-byte polymorphic items from a vector of 0x2c-byte entries into a target vector when index >= minIdx
+// @field Class +0x08 uint32_t vec1_proxy
+// @field Class +0x0c uint8_t* vec1_begin
+// @field Class +0x10 uint8_t* vec1_end
+// @field Class +0x1c uint8_t* vec2_begin
+// @field Class +0x20 uint8_t* vec2_end
+
+
+extern void (*mem_00925134)();
+
+void __thiscall sub_00699FA0(void* self, int32_t min_idx) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    uint8_t* it = lift_field<uint8_t*>(base, 0x0c);
+    uint8_t* end = lift_field<uint8_t*>(base, 0x10);
+    if (it > end) {
+        mem_00925134();
+    }
+
+    while (true) {
+        end = lift_field<uint8_t*>(base, 0x10);
+        uint8_t* vec1_begin = lift_field<uint8_t*>(base, 0x0c);
+        uint8_t* vec1_base = base + 0x08;
+        if (vec1_begin > end) {
+            mem_00925134();
+        }
+        if (vec1_base == nullptr) {
+            mem_00925134();
+        }
+        if (it == end) {
+            break;
+        }
+        if (vec1_base == nullptr) {
+            mem_00925134();
+        }
+        if (it >= lift_field<uint8_t*>(vec1_base, 0x08)) {
+            mem_00925134();
+        }
+
+        int32_t idx = lift_field<int32_t>(it, 0x1c);
+        if (idx >= min_idx) {
+            uint8_t* vec2_begin = lift_field<uint8_t*>(base, 0x1c);
+            if (vec2_begin == nullptr) {
+                mem_00925134();
+            } else {
+                int32_t count = static_cast<int32_t>(lift_field<uint8_t*>(base, 0x20) - vec2_begin) >> 3;
+                if (static_cast<uint32_t>(idx) >= static_cast<uint32_t>(count)) {
+                    mem_00925134();
+                }
+            }
+
+            uint8_t* dst = lift_field<uint8_t*>(base, 0x1c) + static_cast<intptr_t>(idx) * 8;
+            uint8_t* src = it + 0x24;
+            if (dst != src) {
+                void* dst_obj = lift_field<void*>(dst, 0x04);
+                if (dst_obj != nullptr) {
+                    uintptr_t* vtable = *reinterpret_cast<uintptr_t**>(dst_obj);
+                    using Fn78 = void (__thiscall*)(void*, void*);
+                    reinterpret_cast<Fn78>(vtable[0x78 / 4])(dst_obj, dst);
+                }
+                void* src_obj = lift_field<void*>(src, 0x04);
+                lift_field<void*>(dst, 0x04) = src_obj;
+                uint32_t tmp = 0;
+                uint32_t* res_ptr = &tmp;
+                if (src_obj != nullptr) {
+                    uintptr_t* vtable = *reinterpret_cast<uintptr_t**>(src_obj);
+                    using Fn70 = uint32_t* (__thiscall*)(void*, uint32_t*, void*);
+                    res_ptr = reinterpret_cast<Fn70>(vtable[0x70 / 4])(src_obj, &tmp, src);
+                }
+                lift_field<uint32_t>(dst, 0x00) = *res_ptr;
+            }
+        }
+
+        if (it >= lift_field<uint8_t*>(base, 0x10)) {
+            mem_00925134();
+        }
+        it += 0x2c;
+    }
+}
+} // namespace lift_00699FA0
