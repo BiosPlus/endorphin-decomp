@@ -7450,3 +7450,25 @@ void fn_0065DB60(void* self, uint32_t n, Vec64Val val) {
     ext_0065D710(self, out_iter, self, newpos, self, end);
 }
 } // namespace lift_0065DB60
+
+// [0x0065DD10]
+namespace lift_0065DD10 {
+struct Vec64Val {
+    float m[16];
+};
+
+extern void ext_0065DB60(void* self, uint32_t n, Vec64Val val);
+
+// @name Vector64::resizeIdentity
+// @class Vector64
+// @summary Resizes a vector of 4x4 matrices (64-byte elements) to n, filling new elements with the identity matrix.
+void __thiscall fn_0065DD10(void* self, uint32_t n) {
+    Vec64Val identity = {
+        1.0f, 0.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f, 0.0f,
+        0.0f, 0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 0.0f, 1.0f,
+    };
+    ext_0065DB60(self, n, identity);
+}
+} // namespace lift_0065DD10
