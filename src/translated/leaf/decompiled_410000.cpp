@@ -6050,3 +6050,33 @@ uint32_t fn_00415D50(uint32_t packed, float factor) {
     return (v2 << 16) | (v1 << 8) | v0;
 }
 } // namespace lift_00415D50
+
+// [0x0041604C] sub_0041604C (76 bytes)
+namespace lift_0041604C {
+// Known callee 0x00415D50: ScaleRgbByFactor_00415D50 (Clamps a float factor to [0,1] (NaN -> 1) and scales the three low bytes of the packed DWORD (bits 23..16, 15..8, 7..0) by it, truncating toward zero; returns the rebuilt DWORD.)
+extern uint32_t ext_00415D50(uint32_t packed, float factor);
+extern int mem_0092C8C4;
+extern int mem_00925680;
+
+// @name Unknown::scaleSysColorByFactor_0041604C
+// @class Unknown
+// @summary Picks a packed RGB DWORD (the field at +0x58 unless it is -1, in which case COLOR_BTNFACE via USER32!GetSysColor(15)) and scales it by 0.75 through ext_00415D50; when both edx and eax are zero it uses GetSysColor(15) unconditionally.
+// @field Unknown +0x58 int32_t field_0x58
+uint32_t fn_0041604C(void* self, uint32_t edx_in, uint32_t eax_in, uint32_t stack_arg) {
+    (void)stack_arg; // popped by "ret 4"; not read by the body
+    using GetSysColorFn = uint32_t(__stdcall*)(int nIndex);
+    auto getSysColor = reinterpret_cast<GetSysColorFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00925680)));
+    const float kFactor = *reinterpret_cast<const float*>(&mem_0092C8C4); // 0.75f
+
+    if (edx_in == 0 && eax_in == 0) {
+        const uint32_t color = getSysColor(15);
+        return ext_00415D50(color, kFactor);
+    }
+
+    uint32_t packed = static_cast<uint32_t>(lift_field<int32_t>(self, 0x58));
+    if (packed == 0xFFFFFFFFu) {
+        packed = getSysColor(15);
+    }
+    return ext_00415D50(packed, kFactor);
+}
+} // namespace lift_0041604C
