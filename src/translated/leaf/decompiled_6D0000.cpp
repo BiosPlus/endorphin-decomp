@@ -7346,3 +7346,116 @@ void fn_006D80B0(void* self, int32_t arg1, int32_t arg2) {
     lift_field<int32_t>(base, 12 * (m - 1) + 4) += 1;
 }
 } // namespace lift_006D80B0
+
+// [0x006DD7A0] sub_006DD7A0 (337 bytes)
+namespace lift_006DD7A0 {
+// Known callee 0x006C9F70: sub_006C9F70 (Getter returning float field at offset +0x14.)
+extern float ext_006C9F70(void* self);
+// Known callee 0x00712010: getSwitchedGlobalValue (Returns subobject+0x0C if nonzero; otherwise maps (ext_00711DB0(self) - 4) through a 12-entry jump table to one of six globals, defaulting to 0.)
+extern uint32_t ext_00712010(void* self);
+// Known callee 0x006B99C0: sub_006B99C0 (Getter returning int32_t field at offset +0x4.)
+extern int32_t ext_006B99C0(void* self);
+// Known callee 0x006BC380: sub_006BC380 (Getter returning int32_t field at offset +0x8.)
+extern int32_t ext_006BC380(void* self);
+// Known callee 0x00711DB0: getSubobjectField28 (Calls ext_0071E680 on self and returns the 32-bit field at offset +0x28 of the returned pointer.)
+extern uint32_t ext_00711DB0(void* self);
+// Known callee 0x006DD240: Unknown::RemoveAndDeleteItem (Finds an item pointer in the DynamicArray at +0xD0, unregisters it if it has a parent at +0x8, removes it from the array, frees it, and nulls the caller's pointer.)
+extern void ext_006DD240(void* self, void** pItem);
+// Byte table (15 used entries, indexed by getSubobjectField28 - 1) and 4-entry code-address jump table.
+extern const uint8_t mem_006DD904[];
+extern const uint32_t mem_006DD8F4[];
+
+// @name dispatchScaledFloatByFlags_006DD7A0
+// @summary If a is non-null and bit0 of *b is set, computes a double from c->sub, dispatches a virtual call on c->obj chosen by getSwitchedGlobalValue and a table lookup, and then, if bit1 of b[1] is set, removes c from the container at c+0xC.
+// @field Unknown +0x00 void* field_0x00
+// @field Unknown +0x04 int32_t field_0x04
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0x0C void* field_0x0C
+void fn_006DD7A0(void* a, void* b, void* c) {
+    if (a == nullptr || b == nullptr || c == nullptr) {
+        return;
+    }
+
+    // Common tail: if bit1 of b[1] is set, remove c from the container at c+0xC.
+    auto tail = [&]() {
+        if ((lift_field<uint8_t>(b, 1) & 0x02) != 0) {
+            void* item = c;
+            ext_006DD240(lift_field<void*>(c, 0x0C), &item);
+        }
+    };
+
+    if ((lift_field<uint8_t>(b, 0) & 0x01) != 0) {
+        void* obj = lift_field<void*>(c, 0x00);
+        float fx = ext_006C9F70(lift_field<void*>(c, 0x08));
+        double dval = static_cast<double>(fx);
+
+        // Virtual slot 0x78: (obj, int32 truncated from dval).
+        auto h1 = [&]() {
+            int32_t iv = static_cast<int32_t>(dval);
+            void* vt = lift_field<void*>(obj, 0);
+            auto fn = reinterpret_cast<void (*)(void*, int32_t)>(lift_field<void*>(vt, 0x78));
+            fn(obj, iv);
+        };
+
+        // Virtual slot 0x80: (obj, dval).
+        auto h2 = [&]() {
+            void* vt = lift_field<void*>(obj, 0);
+            auto fn = reinterpret_cast<void (*)(void*, double)>(lift_field<void*>(vt, 0x80));
+            fn(obj, dval);
+        };
+
+        // Virtual slot 0x88: (obj, &out, 0, 0, 0).
+        auto callSlot88 = [&]() {
+            double out = 0.0;
+            void* vt = lift_field<void*>(obj, 0);
+            auto fn = reinterpret_cast<void (*)(void*, void*, uint32_t, uint32_t, uint32_t)>(
+                lift_field<void*>(vt, 0x88));
+            fn(obj, &out, 0u, 0u, 0u);
+        };
+
+        // Store dval at arr[c->index], then virtual slot 0x8C: (obj, arr).
+        auto h4 = [&]() {
+            double arr[33] = {};
+            arr[static_cast<size_t>(lift_field<int32_t>(c, 0x04))] = dval;
+            void* vt = lift_field<void*>(obj, 0);
+            auto fn = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(vt, 0x8C));
+            fn(obj, arr);
+        };
+
+        // Table dispatch on getSubobjectField28(obj) - 1.
+        auto dispatchByTable = [&]() {
+            uint32_t v = ext_00711DB0(obj);
+            uint32_t idx = v - 1u;
+            if (idx > 0x0Eu) {
+                return;
+            }
+            uint8_t k = mem_006DD904[idx];
+            static_cast<void>(&mem_006DD8F4);
+            switch (k) {
+                case 0: h1(); break;
+                case 1: h2(); break;
+                case 2: callSlot88(); h4(); break;
+                default: break;
+            }
+        };
+
+        uint32_t g1 = ext_00712010(obj);
+        if (g1 != 0) {
+            uint32_t g2 = ext_00712010(obj);
+            int32_t n = ext_006B99C0(reinterpret_cast<void*>(static_cast<uintptr_t>(g2)));
+            if (static_cast<uint32_t>(n) <= 0x20u) {
+                uint32_t g3 = ext_00712010(obj);
+                int32_t m = ext_006BC380(reinterpret_cast<void*>(static_cast<uintptr_t>(g3)));
+                if (m > lift_field<int32_t>(c, 0x04)) {
+                    callSlot88();
+                    h4();
+                }
+            }
+        } else {
+            dispatchByTable();
+        }
+    }
+
+    tail();
+}
+} // namespace lift_006DD7A0
