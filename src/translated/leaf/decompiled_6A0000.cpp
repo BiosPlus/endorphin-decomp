@@ -3583,3 +3583,98 @@ void fn_006A3200(const uint8_t* data, uint32_t len, std::string* out, bool wrap)
     }
 }
 } // namespace lift_006A3200
+
+// [0x006AAAD0] sub_006AAAD0 (333 bytes)
+namespace lift_006AAAD0 {
+// Known callee 0x006A7BB0: sub_006A7BB0 (4B), thiscall-style, returns a 32-bit handle/value.
+extern uint32_t __fastcall ext_006A7BB0(void* self);
+// Known callee 0x006A9210: ClientRectAdjust::adjustClientRect (Fills RECT with the window client area, then shrinks/shifts it for optional header, scrollbar and border insets.)
+extern void __thiscall ext_006A9210(void* self, RECT* rc);
+// Known callee 0x006A7BD0: sub_006A7BD0 (7B), thiscall, returns a 32-bit signed offset.
+extern int32_t __thiscall ext_006A7BD0(void* self);
+// Known callee 0x006AD110: sub_006AD110_getField24 (Returns the 32-bit value at offset +0x24 if the pointer is non-null, otherwise 0.)
+extern uint32_t __thiscall ext_006AD110(uintptr_t self);
+// Known callee 0x006AD120: get_field_0x20 (Returns the 32-bit field at offset 0x20, or 0 if self is null.)
+extern uint32_t __fastcall ext_006AD120(uint32_t self);
+// IAT slot: mem_0092564C -> USER32!OffsetRect (loaded at run time).
+extern uint32_t mem_0092564C;
+
+// @name Unknown::computeAdjustedRangeRect_006AAAD0
+// @class Unknown
+// @summary Builds a RECT from the adjusted client rect, offsets it by callee-chain values until a target handle is reached, and writes the result to the output RECT (or all -1 when the chain is empty).
+void fn_006AAAD0(void* self, RECT* out, uint32_t target) {
+    using OffsetRectFn = int(__stdcall*)(RECT*, int, int);
+    auto* offsetRect = reinterpret_cast<OffsetRectFn>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_0092564C)));
+
+    auto copyOut = [&](const RECT& r) {
+        out->left = r.left;
+        out->top = r.top;
+        out->right = r.right;
+        out->bottom = r.bottom;
+    };
+
+    uint32_t edi = ext_006A7BB0(self);
+
+    RECT rc{};
+    ext_006A9210(self, &rc);
+
+    RECT r{};
+    r.left = rc.left;
+    r.top = rc.top;
+    r.right = rc.right;
+    r.bottom = ext_006A7BD0(self) + rc.top;
+
+    if (edi != 0) {
+        if (edi == target) {
+            copyOut(r);
+            return;
+        }
+        // Walk the chain via +0x24, subtracting the offset each step.
+        do {
+            edi = ext_006AD110(edi);
+            const int32_t dy = ext_006A7BD0(self);
+            offsetRect(&r, 0, -dy);
+        } while (edi != 0 && edi != target);
+        if (edi == target) {
+            copyOut(r);
+            return;
+        }
+    }
+
+    // Main path: rebuild r from rc, bottom = offset + top.
+    r.left = rc.left;
+    r.top = rc.top;
+    r.right = rc.right;
+    r.bottom = ext_006A7BD0(self) + rc.top;
+
+    edi = ext_006A7BB0(self);
+    if (edi == 0) {
+        out->left = -1;
+        out->top = -1;
+        out->right = -1;
+        out->bottom = -1;
+        return;
+    }
+    if (edi == target) {
+        copyOut(r);
+        return;
+    }
+    // Walk the chain via +0x20, adding the offset each step.
+    do {
+        const uint32_t next = ext_006AD120(edi);
+        const int32_t dy = ext_006A7BD0(self);
+        offsetRect(&r, 0, dy);
+        edi = next;
+    } while (edi != 0 && edi != target);
+
+    if (edi == 0) {
+        out->left = -1;
+        out->top = -1;
+        out->right = -1;
+        out->bottom = -1;
+        return;
+    }
+    copyOut(r);
+}
+} // namespace lift_006AAAD0
