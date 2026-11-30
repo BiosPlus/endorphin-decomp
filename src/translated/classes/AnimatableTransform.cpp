@@ -965,3 +965,21 @@ void __thiscall fn_0058EE90(void* self, uint32_t index) {
     ext_00401CC0(tmp);
 }
 } // namespace lift_0058EE90
+
+// [0x0065F5B0] sub_0065F5B0 (37 bytes)
+namespace lift_0065F5B0 {
+// Known callee 0x006A724A: thunk_MSVCR80___RTtypeid (IAT jump thunk to MSVCR80!__RTtypeid; returns type_info*)
+extern void* ext_006A724A(void* a1, void* a2, void* a3);
+// Known callee 0x00662610: TypeInfo::nameThenStripSuffix (fetches type_info name, strips suffix, returns string)
+extern void* ext_00662610(void* a1, void* a2);
+
+// @name AnimatableTransform::vfunc_8
+// @class AnimatableTransform
+// @summary Runs the RTTI typeid thunk on (self, arg1, 0), passes its result and arg1 to TypeInfo::nameThenStripSuffix, and returns arg1.
+// @field AnimatableTransform +0x00 void* vtable (not accessed; ECX is only forwarded to the typeid thunk)
+void* AnimatableTransform_vfunc_8(void* self, void* arg1) {
+    void* typeInfo = ext_006A724A(self, arg1, nullptr);
+    ext_00662610(typeInfo, arg1);
+    return arg1;
+}
+} // namespace lift_0065F5B0
