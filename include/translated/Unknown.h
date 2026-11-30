@@ -4404,7 +4404,7 @@ struct Unknown_Fields {
     // +0x294 void*                    field_0x294  (evidence: 0x004086E0) // CONFLICT: multiple definitions at +0x294
     // +0x295 BYTE                     field_0x295  (evidence: 0x0046FD40) // CONFLICT: multiple definitions at +0x295
     // +0x295 uint8_t                  field_0x295  (evidence: 0x0046F8B0, 0x0046F8D0, 0x00472540) // CONFLICT: multiple definitions at +0x295
-    // +0x298 std::string              field_0x298  (evidence: 0x0040B5B0, 0x0040B8A0) // CONFLICT: multiple definitions at +0x298
+    // +0x298 std::string              field_0x298  (evidence: 0x0040AAB0, 0x0040B5B0, 0x0040B8A0) // CONFLICT: multiple definitions at +0x298
     // +0x298 uint32_t                 field_0x298  (evidence: 0x006C0610) // CONFLICT: multiple definitions at +0x298
     // +0x298 uint8_t                  field_0x298  (evidence: 0x0040C1D0) // CONFLICT: multiple definitions at +0x298
     // +0x29C uint32_t field_0x29c (vector begin)  (evidence: 0x005973F0) // CONFLICT: multiple definitions at +0x29C

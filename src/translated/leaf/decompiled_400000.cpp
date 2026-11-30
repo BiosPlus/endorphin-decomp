@@ -6774,3 +6774,33 @@ uint8_t* __thiscall fn_00402970(uint8_t* self, const uint8_t* other) {
     return self;
 }
 } // namespace lift_00402970
+
+// [0x0040AAB0]
+namespace lift_0040AAB0 {
+// Callees
+extern void __stdcall ext_00467670(void* keyCStr, const void* pathStdStr);
+
+// Imports / Globals
+extern bool (__cdecl *mem_00924FC8)(const void* stdStr, const char* cstr);
+extern const char mem_00928B5D[];
+extern const char* mem_0093A094;
+extern void (__thiscall *mem_009242F0)(void* self, const char* s);
+extern void (__thiscall *mem_009242F4)(void* self);
+extern void* mem_00ACDB40;
+
+// @name saveRecentDirectoryIfNonEmpty
+// @summary Saves the directory of the non-empty std::string path at +0x298 to the application profile.
+// @field Unknown +0x298 std::string field_0x298
+void __thiscall fn_0040AAB0(void* self) {
+    const void* pathStdStr = static_cast<const char*>(self) + 0x298;
+    if (!mem_00924FC8(pathStdStr, mem_00928B5D)) {
+        return;
+    }
+
+    alignas(4) unsigned char keyCStr[4];
+    mem_009242F0(keyCStr, mem_0093A094);
+    (void)mem_00ACDB40;
+    ext_00467670(keyCStr, pathStdStr);
+    mem_009242F4(keyCStr);
+}
+} // namespace lift_0040AAB0
