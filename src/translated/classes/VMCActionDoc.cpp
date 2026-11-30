@@ -89,3 +89,20 @@ BOOL __thiscall fn_004666E0(void* self, const char* name) {
     }
 }
 } // namespace lift_004666E0
+
+// [0x00466D00] VMCActionDoc::vfunc_31 (36 bytes)
+namespace lift_00466D00 {
+// @name VMCActionDoc::vfunc_31
+// @class VMCActionDoc
+// @summary Calls MFC80!ord_4739 on (this, arg); if non-zero, forwards to sub_00466A30 and returns its result, otherwise returns 0.
+
+extern uint32_t __thiscall ext_006A6A9C(void* self, uint32_t arg);
+extern uint32_t __thiscall ext_00466A30(void* self, uint32_t arg);
+
+uint32_t __thiscall fn_00466D00(void* self, uint32_t arg) {
+    if (ext_006A6A9C(self, arg) == 0) {
+        return 0;
+    }
+    return ext_00466A30(self, arg);
+}
+} // namespace lift_00466D00
