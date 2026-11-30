@@ -6670,3 +6670,150 @@ void fn_006D7990(void* self, int32_t n) {
     ext_006D2300(container, static_cast<uint32_t>(targetCount));
 }
 } // namespace lift_006D7990
+
+// [0x006D8580] sub_006D8580 (256 bytes)
+namespace lift_006D8580 {
+extern void* ext_006A5C62(uint32_t size);
+extern int32_t __fastcall ext_006BC380(void* self);
+extern void ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+extern void ext_006D2250(void* self);
+extern void ext_006D2300(void* self, uint32_t n);
+extern void __fastcall ext_006FC9B0(void* self, int edx_unused, int32_t value);
+extern void* ext_006FDE80(void* self);
+extern void* ext_006FDF70(void* self, void* key);
+extern uint32_t ext_0078D720(void* self, int32_t arg1);
+
+static inline void* handle_to_ptr(int32_t h) {
+    return reinterpret_cast<void*>(static_cast<intptr_t>(h));
+}
+
+static inline int32_t ptr_to_handle(const void* p) {
+    return static_cast<int32_t>(reinterpret_cast<intptr_t>(p));
+}
+
+// @name Unknown::getOrCreateEntryAndConfigure_006D8580
+// @class Unknown
+// @summary Finds (or creates) the owner's entry, ensures its 0x38-byte child exists, resets its second container, and configures it by mode.
+// @field Unknown +0x28 uint32_t field_0x28
+// @field ChildEntry +0x00 int32_t field_0x00
+// @field ChildEntry +0x04 int32_t field_0x04
+// @field ChildEntry +0x08 uint8_t field_0x08[0x18]
+// @field ChildEntry +0x20 uint8_t field_0x20[0x18]
+void fn_006D8580(void* self, int32_t mode) {
+    void* entry = ext_006FDF70(self, nullptr);
+    if (entry == nullptr) {
+        void* key = ext_006FDE80(self);
+        entry = ext_006FDF70(self, key);
+    }
+
+    void* obj = handle_to_ptr(ext_006BC380(entry));
+    if (obj == nullptr) {
+        obj = ext_006A5C62(0x38);
+        if (obj != nullptr) {
+            lift_field<int32_t>(obj, 0x00) = 0;
+            lift_field<int32_t>(obj, 0x04) = 0;
+
+            uint8_t* a = static_cast<uint8_t*>(obj) + 0x08;
+            ext_006D2130(a, 0x10, 0x04);
+            lift_field<int32_t>(a, 0x14) = ptr_to_handle(a + 0x10);
+
+            uint8_t* b = static_cast<uint8_t*>(obj) + 0x20;
+            ext_0078D720(b, 0x10);
+        }
+        ext_006FC9B0(entry, 0, ptr_to_handle(obj));
+    }
+
+    uint8_t* b = static_cast<uint8_t*>(obj) + 0x20;
+    lift_field<int32_t>(obj, 0x04) = 2;
+    ext_006D2250(b);
+
+    if (mode == 1) {
+        uint32_t count = lift_field<uint32_t>(self, 0x28);
+        if (count != 0) {
+            lift_field<int32_t>(obj, 0x00) = 1;
+            ext_006D2300(b, count);
+        }
+    } else if (mode == 3) {
+        lift_field<int32_t>(obj, 0x00) = 3;
+    } else {
+        lift_field<int32_t>(obj, 0x00) = 4;
+        ext_006D2300(b, 1);
+    }
+}
+} // namespace lift_006D8580
+
+// [0x006D8730] sub_006D8730 (256 bytes)
+namespace lift_006D8730 {
+extern void* ext_006A5C62(uint32_t size);
+extern void ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+extern void ext_006D2250(void* self);
+extern void ext_006D2300(void* self, uint32_t n);
+extern void __fastcall ext_006EF800(void* self, int edx_unused, int32_t value);
+extern void* ext_006FDE80(void* self);
+extern void* ext_006FDF70(void* self, void* key);
+extern int32_t __fastcall ext_00715550(void* self);
+extern uint32_t ext_0078D720(void* self, int32_t arg1);
+
+static inline void* handle_to_ptr(int32_t h) {
+    return reinterpret_cast<void*>(static_cast<intptr_t>(h));
+}
+
+static inline int32_t ptr_to_handle(const void* p) {
+    return static_cast<int32_t>(reinterpret_cast<intptr_t>(p));
+}
+
+// @name Unknown::getOrCreateEntryAndReset_006D8730
+// @class Unknown
+// @summary Finds (or creates) the owner's entry, ensures its 0x48-byte child exists, then resets the child's second container and sets its mode.
+// @field ChildEntry +0x00 int32_t field_0x00
+// @field ChildEntry +0x04 int32_t field_0x04
+// @field ChildEntry +0x08 uint8_t field_0x08[0x18]
+// @field ChildEntry +0x20 uint8_t field_0x20[0x18]
+// @field ChildEntry +0x38 int32_t field_0x38
+// @field ChildEntry +0x40 int32_t field_0x40
+// @field ChildEntry +0x44 uint32_t field_0x44
+void fn_006D8730(void* self, int32_t mode) {
+    void* entry = ext_006FDF70(self, nullptr);
+    if (entry == nullptr) {
+        void* key = ext_006FDE80(self);
+        entry = ext_006FDF70(self, key);
+    }
+
+    int32_t child = ext_00715550(entry);
+    void* child_ptr = handle_to_ptr(child);
+    if (child_ptr == nullptr) {
+        void* obj = ext_006A5C62(0x48);
+        if (obj != nullptr) {
+            lift_field<int32_t>(obj, 0x00) = 0;
+            lift_field<int32_t>(obj, 0x04) = 0;
+
+            uint8_t* a = static_cast<uint8_t*>(obj) + 0x08;
+            ext_006D2130(a, 0x10, 0x04);
+            lift_field<int32_t>(a, 0x14) = ptr_to_handle(a + 0x10);
+
+            uint8_t* b = static_cast<uint8_t*>(obj) + 0x20;
+            ext_0078D720(b, 0x10);
+
+            lift_field<int32_t>(obj, 0x40) = 0;
+            lift_field<int32_t>(obj, 0x38) = 0;
+            lift_field<int32_t>(obj, 0x04) = 2;
+            lift_field<uint32_t>(obj, 0x44) = 0x3ff00000;
+        } else {
+            obj = nullptr;
+        }
+        ext_006EF800(entry, 0, ptr_to_handle(obj));
+        child_ptr = obj;
+    }
+
+    uint8_t* b = static_cast<uint8_t*>(child_ptr) + 0x20;
+    lift_field<int32_t>(child_ptr, 0x04) = 2;
+    ext_006D2250(b);
+
+    if (mode != 3) {
+        lift_field<int32_t>(child_ptr, 0x00) = 4;
+        ext_006D2300(b, 1);
+    } else {
+        lift_field<int32_t>(child_ptr, 0x00) = 3;
+    }
+}
+} // namespace lift_006D8730
