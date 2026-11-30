@@ -3639,3 +3639,71 @@ void* __thiscall fn_00459300(void* self, uint32_t a0, uint32_t a1, uint32_t a2, 
     return self;
 }
 } // namespace lift_00459300
+
+// [0x00450000]
+namespace lift_00450000 {
+// Known callee 0x0044DAE0: getTrimmedComboBoxText_0044DAE0
+extern void* __thiscall ext_0044DAE0(void* self, void* out);
+// Known callee 0x0044DBF0: getTrimmedListBoxText_0044DBF0
+extern void* __thiscall ext_0044DBF0(void* self, void* out, int index);
+// Known callee 0x0044DCF0: Unknown::listBoxItemString
+extern void* __thiscall ext_0044DCF0(void* self, void* out, int index);
+// Known callee 0x004951F0: Unknown::castFoundEntryChecked_004951F0 (stdcall, 2 stack args)
+extern void* __stdcall ext_004951F0(const void* key, const void* unusedArg);
+// Unlifted callee 0x00586140: thiscall, one stack arg (out buffer), returns sub-object
+extern void* __thiscall ext_00586140(void* self, void* out);
+// IAT thunk 0x006A6E9E -> MSVCR80!__RTDynamicCast(in, vfDelta, srcType, dstType, isReference)
+extern void* __cdecl ext_006A6E9E(void* in, intptr_t vfDelta, const void* srcType,
+                                  const void* dstType, int isReference);
+
+extern int mem_00924FF4; // MSVCP80 std::string::~string IAT slot
+extern int mem_00A2E2BC; // RTTI type_info object (passed as source type)
+extern int mem_00A30138; // RTTI type_info object (passed as destination type)
+
+// @name Unknown::lookupIndexedEntry_00450000
+// @class Unknown
+// @summary Returns NULL if the field at +0x74 is zero or either index is negative; otherwise reads the combobox text, the listbox text at listIndex and the list item string at itemIndex, looks up the combobox text's entry, and RTTI-casts its sub-object (NULL if not found).
+// @field Unknown +0x74 int field_0x74
+// @field Unknown +0x78 unsigned char field_0x78
+void* __thiscall fn_00450000(void* self, int listIndex, int itemIndex) {
+    // The original SEH frame setup/teardown (fs:[0] push/pop) is compiler
+    // exception-handling boilerplate and is intentionally omitted.
+    using StringDtorFn = void(__thiscall*)(void* self);
+
+    if (lift_field<int>(self, 0x74) == 0) {
+        return nullptr;
+    }
+    if (listIndex < 0) {
+        return nullptr;
+    }
+    if (itemIndex < 0) {
+        return nullptr;
+    }
+
+    // Raw storage for three MSVC std::string temporaries (28 bytes each, filled by the callees).
+    alignas(8) unsigned char comboText[0x1C];
+    alignas(8) unsigned char listText[0x1C];
+    alignas(8) unsigned char itemText[0x1C];
+    const auto stringDtor = *reinterpret_cast<StringDtorFn*>(&mem_00924FF4);
+
+    ext_0044DAE0(self, comboText);
+    ext_0044DBF0(self, listText, listIndex);
+    ext_0044DCF0(self, itemText, itemIndex);
+
+    void* result = nullptr;
+    // The original passes (comboText, listText) on the stack and sets ecx to this+0x78;
+    // the lifted callee is stdcall and does not consume ecx.
+    void* entry = ext_004951F0(comboText, listText);
+    if (entry != nullptr) {
+        alignas(8) unsigned char subOut[0x10] = {};
+        void* subObject = ext_00586140(entry, subOut);
+        result = ext_006A6E9E(subObject, 0, &mem_00A2E2BC, &mem_00A30138, 0);
+    }
+
+    // Destroy in the same order as the original: item, list, combo.
+    stringDtor(itemText);
+    stringDtor(listText);
+    stringDtor(comboText);
+    return result;
+}
+} // namespace lift_00450000
