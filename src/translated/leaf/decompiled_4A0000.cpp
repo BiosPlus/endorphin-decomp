@@ -5075,3 +5075,88 @@ void __thiscall sub_004A6D20(void* self) {
     }
 }
 } // namespace lift_004A6D20
+
+// [0x004A6710]
+namespace lift_004A6710 {
+// @name UnknownClass::dispatchAction
+// @class UnknownClass
+// @summary Dispatches an action to the current selected item or its sub-object depending on the action code.
+// @field UnknownClass +0x244 uint32_t[3] field_0x244
+
+
+    int32_t __cdecl ext_00594000(void);
+    void* __cdecl ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
+    uint32_t* __thiscall ext_00489320(void* self, uint32_t* out);
+    uint32_t* __thiscall ext_00492A50(void* self);
+    void __cdecl ext_00480920(void);
+    extern void (*mem_00925134)(void);
+
+void __thiscall fn_004A6710(uint8_t* self, int32_t arg) {
+    uint8_t* esi = self + 0x244;
+    uint32_t first = *reinterpret_cast<uint32_t*>(self + 0x248);
+    if (first == 0) {
+        ext_00480920();
+        return;
+    }
+
+    uint32_t last = *reinterpret_cast<uint32_t*>(esi + 0x8);
+    if ((static_cast<int32_t>(last - first) >> 2) == 0) {
+        ext_00480920();
+        return;
+    }
+
+    int32_t ebx = ext_00594000();
+    void (*invalid_param)(void) = mem_00925134;
+
+    auto validate_and_get = [&]() -> uint32_t* {
+        uint32_t* edi = *reinterpret_cast<uint32_t**>(esi + 0x4);
+        uint32_t* end = *reinterpret_cast<uint32_t**>(esi + 0x8);
+        if (edi > end) {
+            invalid_param();
+        }
+        if (edi >= end) {
+            invalid_param();
+        }
+        return edi;
+    };
+
+    void* ecx_target = nullptr;
+    if (arg == 0xb) {
+        uint32_t* edi = validate_and_get();
+        uint8_t* edx = reinterpret_cast<uint8_t*>(*edi);
+        uint8_t* eax = *reinterpret_cast<uint8_t**>(edx + 0x22c);
+        ecx_target = eax + 0x4;
+    } else if (arg == 0xc) {
+        uint32_t* edi = validate_and_get();
+        void* obj = reinterpret_cast<void*>(*edi);
+        void* cast_res = ext_006A6E9E(
+            obj,
+            0,
+            reinterpret_cast<void*>(0x00A2FBBC),
+            reinterpret_cast<void*>(0x00A36694),
+            0
+        );
+        if (cast_res != nullptr) {
+            uint32_t tmp[2];
+            uint32_t* cursor = ext_00489320(esi, tmp);
+            uint32_t* ptr = ext_00492A50(cursor);
+            uint8_t* obj2 = reinterpret_cast<uint8_t*>(*ptr);
+            uint8_t* eax = *reinterpret_cast<uint8_t**>(obj2 + 0x22c);
+            ecx_target = eax + 0x4;
+        } else {
+            uint32_t* edi2 = validate_and_get();
+            uint8_t* obj2 = reinterpret_cast<uint8_t*>(*edi2);
+            ecx_target = obj2 + 0x4;
+        }
+    } else {
+        uint32_t* edi = validate_and_get();
+        uint8_t* obj = reinterpret_cast<uint8_t*>(*edi);
+        ecx_target = obj + 0x4;
+    }
+
+    uint32_t* vtable = *reinterpret_cast<uint32_t**>(ecx_target);
+    typedef void (__thiscall *vfn_t)(void*, int32_t);
+    vfn_t vfn = reinterpret_cast<vfn_t>(vtable[0x14 / 4]);
+    vfn(ecx_target, ebx + 0x1c8);
+}
+} // namespace lift_004A6710
