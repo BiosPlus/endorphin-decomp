@@ -6711,3 +6711,69 @@ void __thiscall sub_00472540(void* self) {
     lift_field<uint32_t>(self, 0x288) = 0;
 }
 } // namespace lift_00472540
+
+// [0x00478B00] sub_00478B00 (274 bytes)
+namespace lift_00478B00 {
+// @name findRangeOrForwardRemoveCopy_00478B00
+// @summary Calls ext_00477520 to get a (container, index) pair; on an exact match against the a4/a5 arguments it stores the pair at a1, otherwise it forwards a1..a7 plus a copy of the by-value key to ext_00478470.
+// @field Container +0x08 uint32_t size
+
+struct StdString28 {
+    uint8_t raw[28];
+};
+
+// Known callee 0x00477520: findInRangeStoreResult_00477520 (cdecl, 5 stack args; returns a pointer to two DWORDs: container, index).
+extern void* ext_00477520(void* sret, void* a2, void* a3, void* a4, void* a5);
+// Known callee 0x00478470: forwardRemoveCopyIfStringEqual (8 stack args; the 8th is the by-value std::string).
+extern void* ext_00478470(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* a7, StdString28 a8);
+
+// MSVCP80 std::string copy-ctor / dtor and MSVCR80 invalid-parameter handler, read from their IAT slots.
+extern void* mem_00924FE0;
+extern void* mem_00924FF4;
+extern void* mem_00925134;
+
+using StringCopyCtorFn = void*(__thiscall*)(void* self, const void* src);
+using StringDtorFn = void(__thiscall*)(void* self);
+using InvalidParamFn = void(__cdecl*)();
+
+void* fn_00478B00(void* a1, void* a2, void* a3, void* a4, void* a5, StdString28 key) {
+    // a1 is the output slot (returned in eax); a2..a5 and key are forwarded to ext_00477520 / ext_00478470.
+    StdString28 keyCopy{};
+    (*reinterpret_cast<StringCopyCtorFn*>(&mem_00924FE0))(&keyCopy, &key);
+
+    std::uint32_t result[2]{};
+    auto* r = static_cast<std::uint32_t*>(ext_00477520(result, a2, a3, a4, a5));
+    std::uint32_t container = r[0];
+    std::uint32_t index = r[1];
+
+    // Container must be non-null and equal to a4; otherwise the CRT invalid-parameter handler is invoked.
+    if (container == 0 || container != static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(a4))) {
+        (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+    }
+
+    if (index == static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(a5))) {
+        auto* out = static_cast<std::uint32_t*>(a1);
+        out[0] = container;
+        out[1] = index;
+        (*reinterpret_cast<StringDtorFn*>(&mem_00924FF4))(&keyCopy);
+        return a1;
+    }
+
+    // Index must be below the container's size field at +0x08.
+    auto* containerBytes = reinterpret_cast<std::uint8_t*>(static_cast<std::uintptr_t>(container));
+    if (container == 0 || index >= lift_field<std::uint32_t>(containerBytes, 0x08)) {
+        (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+    }
+
+    ext_00478470(a1,
+                 a2,
+                 reinterpret_cast<void*>(static_cast<std::uintptr_t>(index + 0x1c)),
+                 a4,
+                 a5,
+                 reinterpret_cast<void*>(static_cast<std::uintptr_t>(container)),
+                 reinterpret_cast<void*>(static_cast<std::uintptr_t>(index)),
+                 keyCopy);
+    (*reinterpret_cast<StringDtorFn*>(&mem_00924FF4))(&keyCopy);
+    return reinterpret_cast<void*>(static_cast<std::uintptr_t>(container));
+}
+} // namespace lift_00478B00
