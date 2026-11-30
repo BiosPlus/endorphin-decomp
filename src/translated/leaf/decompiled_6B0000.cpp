@@ -5259,3 +5259,19 @@ uint32_t fn_006B9C10(void* self, uint32_t len, uint32_t src) {
     return result;
 }
 } // namespace lift_006B9C10
+
+// [0x006BA200] sub_006BA200 (32 bytes)
+namespace lift_006BA200 {
+// Known callee 0x006B9C10: Unknown::appendBytes_006B9C10 (Appends len bytes from src to the object's buffer (in place if they fit, else via a temp copy and ext_006B9B90), NUL-terminates, and returns 0; returns 1 early when ext_006B9940 reports failure.)
+extern uint32_t ext_006B9C10(void* self, uint32_t len, const void* src);
+
+// @name Unknown::appendOneByte_006BA200
+// @class Unknown
+// @summary Appends the low byte of a stack argument to the object's buffer by calling appendBytes with len=1; returns this.
+// (no direct field accesses in this function; buffer state is handled inside ext_006B9C10)
+void* fn_006BA200(void* self, uint32_t arg) {
+    // Pass the address of the stack argument as the source, len = 1; the callee's status is discarded.
+    ext_006B9C10(self, 1, &arg);
+    return self;
+}
+} // namespace lift_006BA200
