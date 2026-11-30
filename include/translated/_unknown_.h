@@ -118,7 +118,9 @@ struct _unknown__Fields {
     // +0x58  int32_t                  field_0x58  (evidence: 0x006DECA0) // CONFLICT: multiple definitions at +0x58
     // +0x58  std::string              field_0x58  (evidence: 0x0056B2E0) // CONFLICT: multiple definitions at +0x58
     // +0x58  uint32_t                 field_0x58  (evidence: 0x004030F0, 0x0040BE90, 0x0040FDC0) // CONFLICT: multiple definitions at +0x58
-    // +0x5C  uint32_t                 field_0x5C  (evidence: 0x004030F0, 0x0040BE90, 0x0040FDC0)
+    // +0x58  void*                    field_0x58  (evidence: 0x00448730) // CONFLICT: multiple definitions at +0x58
+    // +0x5C  uint32_t                 field_0x5C  (evidence: 0x004030F0, 0x0040BE90, 0x0040FDC0) // CONFLICT: multiple definitions at +0x5C
+    // +0x5C  void*                    field_0x5C  (evidence: 0x00448730) // CONFLICT: multiple definitions at +0x5C
     // +0x60  uint32_t                 field_0x60  (evidence: 0x004030F0, 0x0040BE90, 0x0040FDC0)
     // +0x64  uint32_t                 field_0x64  (evidence: 0x004030F0, 0x0040BE90, 0x0040FDC0)
     // +0x68  uint32_t                 field_0x68  (evidence: 0x004030F0, 0x0040BE90, 0x0040FDC0)
@@ -127,7 +129,8 @@ struct _unknown__Fields {
     // +0x74  DWORD                    field_0x74  (evidence: 0x00441C10, 0x00443700, 0x0044CF30) // CONFLICT: multiple definitions at +0x74
     // +0x74  std::vector<std::string> field_0x74  (evidence: 0x0056B2E0) // CONFLICT: multiple definitions at +0x74
     // +0x78  uint32_t                 field_0x78  (evidence: 0x0079ADA0, 0x0079DCE0)
-    // +0x7C  uint32_t                 field_0x7c  (evidence: 0x0079ADA0, 0x0079DCE0)
+    // +0x7C  uint32_t                 field_0x7c  (evidence: 0x0079ADA0, 0x0079DCE0) // CONFLICT: multiple definitions at +0x7C
+    // +0x7C  void*                    field_0x7c  (evidence: 0x00448730) // CONFLICT: multiple definitions at +0x7C
     // +0x88  void*                    field_0x88  (evidence: 0x00417190)
     // +0x90  uint8_t                  field_0x90  (evidence: 0x00476DF0)
     // +0x9C  void* vtable slot (called with two zero args)  (evidence: 0x0042FD70)
@@ -139,6 +142,7 @@ struct _unknown__Fields {
     // +0xB8  float                    field_0xB8  (evidence: 0x00611140)
     // +0xBC  float                    field_0xBC  (evidence: 0x00611140)
     // +0xCC  void*                    hwnd  (evidence: 0x0044E020)
+    // +0xD8  void*                    field_0xd8  (evidence: 0x00448730)
     // +0xDC  int                      field_0xdc  (evidence: 0x004562F0)
     // +0xE0  void* embedded-object vptr slot (called with this=second object)  (evidence: 0x0042FD70)
     // +0xF0  uint32_t field_0xF0 (indexed array base, slots 0x00..0x11 at +0xF0..+0x128; index 0 never read)  (evidence: 0x007AA7F0, 0x007AA910)

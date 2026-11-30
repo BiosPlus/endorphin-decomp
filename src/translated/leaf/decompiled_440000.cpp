@@ -5053,3 +5053,90 @@ void* fn_0044A820(void* self) {
     return self;
 }
 } // namespace lift_0044A820
+
+// [0x00448730] sub_00448730 (219 bytes)
+namespace lift_00448730 {
+// Known callee 0x006A5E5A: thunk_MFC80_ord_4125 (IAT jump thunk forwarding to MFC80!ord_4125.)
+extern void ext_006A5E5A();
+// Known callee 0x006A5EA8: thunk_MFC80_ord_1903 (IAT jump thunk forwarding to MFC80!ord_1903.)
+extern void ext_006A5EA8();
+// Known callee 0x006A6004: thunk_MFC80_ord_2367 (IAT jump thunk forwarding to MFC80!ord_2367.)
+extern void ext_006A6004();
+extern int mem_00925658;
+extern int mem_009242F0;
+extern int mem_0092431C;
+extern int mem_00924300;
+extern int mem_00924080;
+extern int mem_009242F4;
+extern int mem_00925620;
+
+// @name DrawTextExtentAndForward_00448730
+// @class <unknown>
+// @summary Gets the DC for this->field_0x7c, asks the CDC object for a vtable call, measures a string with GetTextExtentPoint32A, releases the DC, then calls two MFC thunks on subobjects at +0x5c/+0x58 using the measured width and arg1.
+// @field <unknown> +0x58 void* field_0x58
+// @field <unknown> +0x5C void* field_0x5C
+// @field <unknown> +0x7C void* field_0x7c
+// @field <unknown> +0xD8 void* field_0xd8
+__thiscall void fn_00448730(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2) {
+    (void)arg2;
+    auto* base = static_cast<uint8_t*>(self);
+
+    ext_006A5EA8(); // thiscall thunk, ecx = this
+
+    uint32_t hwnd = lift_field<uint32_t>(base, 0x7c);
+    using GetDCFn = void* (__stdcall*)(uint32_t);
+    void* hdc = reinterpret_cast<GetDCFn>(static_cast<uintptr_t>(mem_00925658))(hwnd);
+
+    using CdcFromHandleFn = void* (__stdcall*)(void*);
+    void* cdc = reinterpret_cast<CdcFromHandleFn>(reinterpret_cast<uintptr_t>(&ext_006A6004))(hdc);
+
+    // vtable slot at +0x30 on the CDC object; thiscall with one arg (base+0xd8)
+    using VirtFn = uint32_t (__thiscall*)(void*, void*);
+    void** vtbl = *reinterpret_cast<void***>(cdc);
+    uint32_t r = reinterpret_cast<VirtFn>(lift_field<void*>(vtbl, 0x30))(cdc, base + 0xd8);
+
+    // CString-like temporaries at stack slots esp+0x24/0x28/0x2c
+    alignas(8) uint8_t strA[8] = {};
+    alignas(8) uint8_t strB[8] = {};
+    alignas(8) uint8_t strC[8] = {};
+
+    using ThisFn1 = void (__thiscall*)(void*, uint32_t);
+    using ThisFnRet = uint32_t (__thiscall*)(void*, uint32_t);
+    reinterpret_cast<ThisFn1>(static_cast<uintptr_t>(mem_009242F0))(strB, 0x009334d0);
+    uint32_t t1 = reinterpret_cast<ThisFnRet>(static_cast<uintptr_t>(mem_0092431C))(strB, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&r)));
+    uint32_t t2 = reinterpret_cast<ThisFnRet>(static_cast<uintptr_t>(mem_00924300))(strC, t1);
+
+    // GetTextExtentPoint32A(hdc = cdc->m_hDC, str = t2, ...)
+    // The asm pushes only two values before the stdcall; count/size arguments are
+    // not recoverable from the disassembly, so they are passed as zero/null here.
+    using GetTextExtentFn = int (__stdcall*)(uint32_t, uint32_t, int, void*);
+    uint32_t cdcHdc = lift_field<uint32_t>(cdc, 0x08);
+    reinterpret_cast<GetTextExtentFn>(static_cast<uintptr_t>(mem_00924080))(cdcHdc, t2, 0, nullptr);
+
+    reinterpret_cast<ThisFn1>(static_cast<uintptr_t>(mem_009242F4))(strA, 0);
+
+    vtbl = *reinterpret_cast<void***>(cdc);
+    reinterpret_cast<VirtFn>(lift_field<void*>(vtbl, 0x30))(cdc, reinterpret_cast<void*>(static_cast<uintptr_t>(r)));
+
+    using ReleaseDCFn = int (__stdcall*)(uint32_t, uint32_t);
+    uint32_t cdcHdcOut = lift_field<uint32_t>(cdc, 0x04);
+    reinterpret_cast<ReleaseDCFn>(static_cast<uintptr_t>(mem_00925620))(hwnd, cdcHdcOut);
+
+    // edi = arg1 ; eax = (arg1 - arg0 - 1) halved (signed), +1
+    uint32_t edi = arg1;
+    int32_t t = static_cast<int32_t>(edi - arg0) - 1;
+    int32_t q = (t - (t < 0 ? -1 : 0)) >> 1;
+    q += 1;
+    uint32_t edx = edi - static_cast<uint32_t>(q);
+    uint32_t ebp = arg1 - 0x10;
+    uint32_t ebx = 0x10;
+
+    using ThisFn5 = void (__thiscall*)(void*, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
+    reinterpret_cast<ThisFn5>(reinterpret_cast<uintptr_t>(&ext_006A5E5A))(
+        base + 0x5c, 1, static_cast<uint32_t>(q), ebp - 1, edx, 0);
+
+    void* sub58 = lift_field<void*>(base, 0x58);
+    reinterpret_cast<ThisFn5>(reinterpret_cast<uintptr_t>(&ext_006A5E5A))(
+        sub58, ebp, 0, ebx, edi, 0);
+}
+} // namespace lift_00448730
