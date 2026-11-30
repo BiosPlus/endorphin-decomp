@@ -5215,3 +5215,86 @@ void __thiscall fn_0070D7A0(void* self, void* arg) {
     ext_00732CB0(static_cast<int>(reinterpret_cast<uintptr_t>(arg)));
 }
 } // namespace lift_0070D7A0
+
+// [0x00706D00] sub_00706D00 (201 bytes)
+namespace lift_00706D00 {
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* p);
+// Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk forwarding to sub_006B9970.)
+extern void ext_006B9D70(void* self);
+// Known callee 0x006B9EC0: Unknown::assignCString_006B9EC0 (thiscall; returns this.)
+extern void* ext_006B9EC0(void* self, const char* s);
+// Known callee 0x006BA7E0: sub_006BA7E0 (thiscall; bool result in AL.)
+extern uint8_t ext_006BA7E0(void* self, const char* s);
+// Known callee 0x006E7460: sub_006E7460 (Getter returning int32_t field at offset +0x0.)
+extern int32_t ext_006E7460(void* self);
+// Known callee 0x00706DD0: AllocAndInitUnknown_00706DD0 (Allocates 0x4C bytes and initializes the Unknown object.)
+extern void* ext_00706DD0();
+extern int mem_00B5EB80;
+
+// Read the slot at byte offset `off` of the vtable pointed to by obj's first word.
+static inline void* vtable_slot(void* obj, ptrdiff_t off) {
+    void* vt = lift_field<void*>(obj, 0);
+    return lift_field<void*>(vt, off);
+}
+
+// @name Unknown::setChildString_00706D00
+// @class Unknown
+// @summary Sets the child Unknown at +0x50 from a C string (allocating it if absent), via virtual calls on self; clears the child when it is empty.
+// @field Unknown +0x00 void* vptr
+// @field Unknown +0x50 void* childUnknown
+void __thiscall fn_00706D00(void* self, const char* s) {
+    using VSlot4 = void (*)(void*, intptr_t, intptr_t, intptr_t, intptr_t);
+    using VSlot6 = void (*)(void*, intptr_t, intptr_t, intptr_t, intptr_t, intptr_t, intptr_t);
+    using VSlot1 = void (*)(void*, intptr_t);
+
+    const intptr_t sVal = reinterpret_cast<intptr_t>(s);
+    const intptr_t memVal = reinterpret_cast<intptr_t>(&mem_00B5EB80);
+
+    // If a child already exists, bail out unless ext_006BA7E0 accepts the string.
+    if (lift_field<void*>(self, 0x50) != nullptr) {
+        if (!ext_006BA7E0(lift_field<void*>(self, 0x50), s)) {
+            return;
+        }
+    }
+
+    // Allocate the child on demand.
+    if (lift_field<void*>(self, 0x50) == nullptr) {
+        lift_field<void*>(self, 0x50) = ext_00706DD0();
+    }
+
+    reinterpret_cast<VSlot4>(vtable_slot(self, 0xA4))(self, 0xA, memVal, sVal, -1);
+
+    {
+        void* child = lift_field<void*>(self, 0x50);
+        int32_t v = ext_006E7460(child);
+        reinterpret_cast<VSlot6>(vtable_slot(self, 0x3C))(
+            self, 0, 0x1B, reinterpret_cast<intptr_t>(self), sVal, v, 0);
+    }
+
+    ext_006B9EC0(lift_field<void*>(self, 0x50), s);
+
+    reinterpret_cast<VSlot1>(vtable_slot(self, 0xA0))(self, 0);
+
+    reinterpret_cast<VSlot4>(vtable_slot(self, 0xA4))(self, 0xE, memVal, sVal, -1);
+
+    {
+        void* child = lift_field<void*>(self, 0x50);
+        int32_t v = ext_006E7460(child);
+        reinterpret_cast<VSlot6>(vtable_slot(self, 0x3C))(
+            self, 0, 0x1C, reinterpret_cast<intptr_t>(self), v, 0, 0);
+    }
+
+    // Drop the child when its string at +0 is empty; otherwise keep it.
+    void* child = lift_field<void*>(self, 0x50);
+    if (child != nullptr) {
+        const char* text = reinterpret_cast<const char*>(static_cast<intptr_t>(ext_006E7460(child)));
+        if (*text == '\0') {
+            ext_006B9D70(child);
+            ext_006A5C5C(child);
+            child = nullptr;
+        }
+    }
+    lift_field<void*>(self, 0x50) = child;
+}
+} // namespace lift_00706D00
