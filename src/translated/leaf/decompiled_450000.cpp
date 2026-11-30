@@ -5323,3 +5323,53 @@ uint32_t __thiscall fn_0045C820(void* self, const char* path) {
     return ext_006A6616(self, 1, path, 0, 0, 0, 0, 0, 0xFFFF0000u, 0xFFFF0002u);
 }
 } // namespace lift_0045C820
+
+// [0x0045C980]
+namespace lift_0045C980 {
+extern void* mem_00924FE8;
+extern void* mem_00924FF4;
+extern void* mem_00925694;
+
+extern uint32_t __thiscall ext_0045C620(void* self, const void* pathStr);
+extern void* __cdecl ext_006A6E9E(void* ptr, int32_t vfdelta, void* srcType, void* targetType, int32_t isReference);
+
+// @name CTreeCtrl::expandAndEnsureVisible
+// @class CTreeCtrl
+// @summary Finds a tree item by an object's path, expands it if not a specific subtype, and ensures it is visible.
+// @field CTreeCtrl +0x20 uintptr_t m_hWnd
+void __thiscall sub_0045C980(void* self, void* obj) {
+    using StrCtorFn = void(__thiscall*)(void*);
+    using StrDtorFn = void(__thiscall*)(void*);
+    using GetPathFn = void(__thiscall*)(void*, void*);
+    using SendMessageAFn = uintptr_t(__stdcall*)(uintptr_t, uint32_t, uintptr_t, uintptr_t);
+
+    auto str_ctor = reinterpret_cast<StrCtorFn>(mem_00924FE8);
+    auto str_dtor = reinterpret_cast<StrDtorFn>(mem_00924FF4);
+    auto send_msg = reinterpret_cast<SendMessageAFn>(mem_00925694);
+
+    uint8_t pathStr[0x1c];
+    str_ctor(pathStr);
+
+    void** vtable = *reinterpret_cast<void***>(obj);
+    auto get_path = reinterpret_cast<GetPathFn>(vtable[0x74 / sizeof(void*)]);
+    get_path(obj, pathStr);
+
+    uint32_t item = ext_0045C620(self, pathStr);
+    if (item != 0) {
+        void* cast_res = ext_006A6E9E(
+            obj,
+            0,
+            reinterpret_cast<void*>(0x00a2e2bc),
+            reinterpret_cast<void*>(0x00a2fb54),
+            0);
+        if (cast_res == nullptr) {
+            uintptr_t hwnd = lift_field<uintptr_t>(self, 0x20);
+            send_msg(hwnd, 0x1102, 2, item);
+        }
+        uintptr_t hwnd = lift_field<uintptr_t>(self, 0x20);
+        send_msg(hwnd, 0x1114, 0, item);
+    }
+
+    str_dtor(pathStr);
+}
+} // namespace lift_0045C980
