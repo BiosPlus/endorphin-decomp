@@ -52,3 +52,129 @@ void __thiscall fn_004EE600(void* self, void* arg1) {
     ext_004EE200(reinterpret_cast<uint8_t*>(self) - 4);
 }
 } // namespace lift_004EE600
+
+// [0x004EE080]
+namespace lift_004EE080 {
+// @name MetaBodyJointSelection::vfunc_1_off_18
+// @class MetaBodyJointSelection
+// @summary Refreshes joint selection from an input source, filters matching items, collects unmatched named objects, and sorts the result.
+// @field MetaBodyJointSelection +0x24 uint8_t field_0x24
+// @field MetaBodyJointSelection +0x38 void* field_0x38
+// @field MetaBodyJointSelection +0x3c PtrVec field_0x3c
+
+struct PtrVec {
+    uint32_t pad0;
+    uint32_t* first;
+    uint32_t* last;
+    uint32_t* end;
+};
+
+struct Range28 {
+    uint32_t pad0;
+    uint8_t* first;
+    uint8_t* last;
+    uint8_t* end;
+};
+
+extern void ext_0048AE00(uint8_t* first, uint8_t* last, int32_t count);
+extern void __thiscall ext_004EDC90(void* self);
+extern void __thiscall ext_00596660(void* self, void* out, void* a2, uint32_t* first, void* a4, uint32_t* last);
+extern void __thiscall ext_0041A920(void* self, uint32_t* valuePtr);
+extern void __thiscall ext_005A63F0(void* self, PtrVec* filterVec, PtrVec* outVec);
+extern void ext_004AC4B0(uint32_t* first, uint32_t* last, int32_t ideal, uint32_t pred);
+extern void (*mem_00925134)();
+
+void __thiscall fn_004EE080(void* self, void* arg1) {
+    uint8_t* selfBytes = static_cast<uint8_t*>(self);
+    Range28* range24 = reinterpret_cast<Range28*>(selfBytes + 0x24);
+
+    void** arg1Vtbl = *reinterpret_cast<void***>(arg1);
+    using Vfunc34Fn = void (__thiscall*)(void*, Range28*);
+    reinterpret_cast<Vfunc34Fn>(arg1Vtbl[0x34 / 4])(arg1, range24);
+
+    uint8_t* rLast = range24->last;
+    if (range24->first > rLast) {
+        mem_00925134();
+    }
+    uint8_t* rFirst = range24->first;
+    if (rFirst > range24->last) {
+        mem_00925134();
+    }
+    int32_t count = static_cast<int32_t>(rLast - rFirst) / 28;
+    ext_0048AE00(rFirst, rLast, count);
+
+    ext_004EDC90(selfBytes - 0x18);
+
+    PtrVec* vec = reinterpret_cast<PtrVec*>(selfBytes + 0x3c);
+    uint32_t* vLast = vec->last;
+    if (vec->first > vLast) {
+        mem_00925134();
+    }
+    uint32_t* vFirst = vec->first;
+    if (vFirst > vec->last) {
+        mem_00925134();
+    }
+    void* outPair[2] = {nullptr, nullptr};
+    ext_00596660(vec, outPair, vec, vFirst, vec, vLast);
+
+    using Vfunc14Fn = PtrVec* (__thiscall*)(void*);
+    PtrVec* vecB = reinterpret_cast<Vfunc14Fn>(arg1Vtbl[0x14 / 4])(arg1);
+
+    uint32_t* it = vecB->first;
+    if (it > vecB->last) {
+        mem_00925134();
+    }
+
+    uint32_t local20 = 0;
+    while (true) {
+        uint32_t* lastB = vecB->last;
+        if (vecB->first > lastB) {
+            mem_00925134();
+        }
+        if (it == lastB) {
+            break;
+        }
+        if (it >= vecB->last) {
+            mem_00925134();
+        }
+
+        void* esi = reinterpret_cast<void*>(static_cast<uintptr_t>(*it));
+        local20 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(esi));
+        while (esi != nullptr) {
+            void** vtbl = *reinterpret_cast<void***>(esi);
+            using CheckFn = uint8_t (__thiscall*)(void*);
+            if (reinterpret_cast<CheckFn>(vtbl[0x14 / 4])(esi) != 0) {
+                local20 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(esi));
+                ext_0041A920(vec, &local20);
+                break;
+            }
+            using NextFn = void* (__thiscall*)(void*, uint32_t);
+            esi = reinterpret_cast<NextFn>(vtbl[0x10 / 4])(esi, 0);
+            if (esi == nullptr) {
+                local20 = 0;
+                break;
+            }
+        }
+
+        if (it >= vecB->last) {
+            mem_00925134();
+        }
+        ++it;
+    }
+
+    void* field38 = *reinterpret_cast<void**>(selfBytes + 0x38);
+    if (field38 != nullptr) {
+        ext_005A63F0(field38, vecB, vec);
+    }
+
+    uint32_t* sortLast = vec->last;
+    if (vec->first > sortLast) {
+        mem_00925134();
+    }
+    uint32_t* sortFirst = vec->first;
+    if (sortFirst > vec->last) {
+        mem_00925134();
+    }
+    ext_004AC4B0(sortFirst, sortLast, static_cast<int32_t>(sortLast - sortFirst), local20);
+}
+} // namespace lift_004EE080

@@ -11,5 +11,8 @@
 namespace lifted_layout {
 struct MetaBodyJointSelection_Fields {
     // +0x20  uint32_t                 field_0x20  (evidence: 0x004EC700)
+    // +0x24  uint8_t                  field_0x24  (evidence: 0x004EE080)
+    // +0x38  void*                    field_0x38  (evidence: 0x004EE080)
+    // +0x3C  PtrVec                   field_0x3c  (evidence: 0x004EE080)
 };
 } // namespace lifted_layout
