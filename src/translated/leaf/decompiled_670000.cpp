@@ -6689,3 +6689,60 @@ void* __thiscall fn_00673D00(void* self, uint32_t arg1, void* arg2, const void* 
     return self;
 }
 } // namespace lift_00673D00
+
+// [0x00679C80]
+namespace lift_00679C80 {
+// @name detectCpuVendor
+// @summary Detects and caches the CPU vendor ID from the Windows registry (1=AuthenticAMD, 2=GenuineIntel, 0=unknown).
+
+
+extern uint32_t mem_00B59F08;
+extern const char mem_0098C4C4[];
+extern const char mem_0098C4B0[];
+extern const char mem_0098C4A0[];
+extern const char mem_0098C490[];
+
+extern int (__stdcall *mem_00924000)(uintptr_t hKey, const char* lpSubKey, uint32_t ulOptions, uint32_t samDesired, uintptr_t* phkResult);
+extern int (__stdcall *mem_00924004)(uintptr_t hKey, const char* lpValueName, uint32_t* lpReserved, uint32_t* lpType, uint8_t* lpData, uint32_t* lpcbData);
+extern int (__stdcall *mem_00924008)(uintptr_t hKey);
+
+extern void ext_008B3308();
+extern void __thiscall ext_0066A720(void* self, uint32_t count);
+extern int __thiscall ext_00698810(const void* self, const char* other);
+extern void __thiscall ext_0066A760(void* self);
+
+struct CountedBuffer {
+    char* data;
+    uint32_t length;
+    uint32_t capacity;
+};
+
+uint32_t __cdecl fn_00679C80() {
+    (void)&ext_008B3308;
+    if (mem_00B59F08 != 0) {
+        return mem_00B59F08;
+    }
+
+    uintptr_t hKey = 0;
+    CountedBuffer buf{};
+    ext_0066A720(&buf, 0x100);
+
+    if (mem_00924000(0x80000002u, mem_0098C4C4, 0, 1, &hKey) == 0) {
+        uint32_t cbData = buf.capacity;
+        uint32_t dwType = 1;
+        if (mem_00924004(hKey, mem_0098C4B0, nullptr, &dwType, reinterpret_cast<uint8_t*>(buf.data), &cbData) == 0) {
+            if (ext_00698810(&buf, mem_0098C4A0) == 0) {
+                mem_00B59F08 = 1;
+            } else if (ext_00698810(&buf, mem_0098C490) == 0) {
+                mem_00B59F08 = 2;
+            } else {
+                mem_00B59F08 = 0;
+            }
+        }
+        mem_00924008(hKey);
+    }
+
+    ext_0066A760(&buf);
+    return mem_00B59F08;
+}
+} // namespace lift_00679C80
