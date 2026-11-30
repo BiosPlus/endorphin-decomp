@@ -131,3 +131,69 @@ void __thiscall fn_006B0B60(void* self, const Point32* pt) {
     sendMessageA(hwnd, msg, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), 0);
 }
 } // namespace lift_006B0B60
+
+// [0x006B0AB0]
+namespace lift_006B0AB0 {
+// @name GWCCategoryWithButtonsItem::vfunc_9
+// @class GWCCategoryWithButtonsItem
+// @summary Hit-tests the item's button rects and sets the cursor if the point is inside either button.
+// @field GWCCategoryWithButtonsItem +0x88 uint8_t field_0x88
+// @field GWCCategoryWithButtonsItem +0x90 uint8_t field_0x90
+// @field GWCCategoryWithButtonsItem +0x94 uint32_t field_0x94
+
+
+extern void __thiscall ext_006B0770(void* self, void* arg1, void* arg2);
+extern void __cdecl ext_006A5EDE(void);
+extern uint32_t __stdcall ext_006A63D6(uint32_t arg1, uint32_t arg2);
+
+extern uint32_t mem_00925628;
+extern uint32_t mem_0092571C;
+extern uint32_t mem_00925704;
+
+struct Rect32 {
+    int32_t left;
+    int32_t top;
+    int32_t right;
+    int32_t bottom;
+};
+
+struct Point32 {
+    int32_t x;
+    int32_t y;
+};
+
+using PtInRectFn = int32_t (__stdcall*)(const Rect32* lprc, int32_t x, int32_t y);
+using LoadCursorAFn = uint32_t (__stdcall*)(uint32_t hInstance, uint32_t lpCursorName);
+using SetCursorFn = uint32_t (__stdcall*)(uint32_t hCursor);
+
+int32_t __thiscall fn_006B0AB0(void* self, const Point32* pt) {
+    uint8_t* field90 = reinterpret_cast<uint8_t*>(self) + 0x90;
+    if (field90 == nullptr || lift_field<uint32_t>(field90, 0x4) == 0) {
+        return 0;
+    }
+
+    Rect32 rect1{};
+    Rect32 rect2{};
+    ext_006B0770(self, &rect1, &rect2);
+
+    auto ptInRect = reinterpret_cast<PtInRectFn>(static_cast<uintptr_t>(mem_00925628));
+    bool hit = false;
+    if (lift_field<uint8_t>(self, 0x88) != 0 && ptInRect(&rect1, pt->x, pt->y) != 0) {
+        hit = true;
+    } else if (ptInRect(&rect2, pt->x, pt->y) != 0) {
+        hit = true;
+    }
+
+    if (!hit) {
+        return 0;
+    }
+
+    ext_006A5EDE();
+    uint32_t hInst = ext_006A63D6(0x2af8, 0xc);
+    auto loadCursorA = reinterpret_cast<LoadCursorAFn>(static_cast<uintptr_t>(mem_0092571C));
+    uint32_t hCursor = loadCursorA(hInst, 0x2af8);
+    auto setCursor = reinterpret_cast<SetCursorFn>(static_cast<uintptr_t>(mem_00925704));
+    setCursor(hCursor);
+    return 1;
+}
+} // namespace lift_006B0AB0
