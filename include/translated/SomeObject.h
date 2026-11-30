@@ -8,12 +8,20 @@
 // Recovered field layout for SomeObject:
 namespace lifted_layout {
 struct SomeObject_Fields {
-    // +0x0   uint32_t                 vtable  (evidence: 0x00713D10)
+    // +0x0   uint32_t                 vtable  (evidence: 0x00713D10) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    vtable  (evidence: 0x004468D0) // CONFLICT: multiple definitions at +0x0
     // +0x4   int32_t                  id  (evidence: 0x00569A40)
     // +0x8   std::string              name  (evidence: 0x00569A40)
     // +0x10  uint32_t                 field_0x10  (evidence: 0x00713D10)
     // +0x24  field_0x24               intVector  (evidence: 0x00569A40)
     // +0x34  field_0x34               vectorB  (evidence: 0x00569A40)
     // +0x44  field_0x44               vectorC  (evidence: 0x00569A40)
+    // +0x12C uint8_t                  field_0x12C  (evidence: 0x004468D0)
+    // +0x144 void*                    vtable_144  (evidence: 0x004468D0)
+    // +0x148 void*                    vtable_148  (evidence: 0x004468D0)
+    // +0x14C void*                    vtable_14C  (evidence: 0x004468D0)
+    // +0x150 void*                    vtable_150  (evidence: 0x004468D0)
+    // +0x154 uint8_t                  field_0x154  (evidence: 0x004468D0)
+    // +0x15C uint8_t                  field_0x15C  (evidence: 0x004468D0)
 };
 } // namespace lifted_layout

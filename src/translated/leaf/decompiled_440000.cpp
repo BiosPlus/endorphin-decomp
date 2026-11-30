@@ -4143,3 +4143,41 @@ int sub_0044C0A0(void* self, int a1, int a2, int a3, int a4) {
     return 0;
 }
 } // namespace lift_0044C0A0
+
+// [0x004468D0]
+namespace lift_004468D0 {
+extern void __fastcall ext_00454BA0(void* self);
+extern void __fastcall ext_0045B6B0(void* self);
+extern void __fastcall ext_006A60B2(void* self);
+extern int32_t __cdecl ext_00594000(void);
+extern void __fastcall ext_00451AE0(void* self, void* arg);
+extern void (__fastcall* mem_009242F4)(void* self);
+
+// @name SomeObject::~SomeObject
+// @class SomeObject
+// @summary Destructor: resets vtables, unregisters from global object's subobject, destroys members, calls base dtor.
+// @field SomeObject +0x00 void* vtable
+// @field SomeObject +0x12C uint8_t field_0x12C
+// @field SomeObject +0x144 void* vtable_144
+// @field SomeObject +0x148 void* vtable_148
+// @field SomeObject +0x14C void* vtable_14C
+// @field SomeObject +0x150 void* vtable_150
+// @field SomeObject +0x154 uint8_t field_0x154
+// @field SomeObject +0x15C uint8_t field_0x15C
+extern void __fastcall fn_004468D0(void* self)
+{
+    uint8_t* p = (uint8_t*)self;
+    *(uint32_t*)p = 0x93293C;
+    *(uint32_t*)(p + 0x144) = 0x932928;
+    *(uint32_t*)(p + 0x148) = 0x932920;
+    *(uint32_t*)(p + 0x14C) = 0x932918;
+    *(uint32_t*)(p + 0x150) = 0x932908;
+    uint8_t* g = (uint8_t*)(uintptr_t)(uint32_t)ext_00594000();
+    void* obj = *(void**)(g + 0x2DC);
+    ext_00451AE0(obj, p + 0x144);
+    ext_0045B6B0(p + 0x15C);
+    ext_006A60B2(p + 0x154);
+    mem_009242F4(p + 0x12C);
+    ext_00454BA0(self);
+}
+} // namespace lift_004468D0
