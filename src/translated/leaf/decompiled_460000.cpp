@@ -5086,3 +5086,26 @@ void fn_00468810(void* self, uint32_t arg0) {
     ext_00666670(reinterpret_cast<void*>(static_cast<uintptr_t>(handlerAddr)), result);
 }
 } // namespace lift_00468810
+
+// [0x00468CA0]
+namespace lift_00468CA0 {
+// @name Unknown::relinkAndDispatch_00468CA0
+// @class Unknown
+// @summary Relinks the front node of field_0x38 via ext_00666040 and tail-calls vtable+0x154 on field_0x14->field_0x30.
+// @field Unknown +0x14 void* field_0x14
+// @field Unknown +0x38 void* field_0x38
+
+
+extern void __thiscall ext_00666040(void* self);
+
+void __thiscall sub_00468CA0(void* self) {
+    void* obj38 = lift_field<void*>(self, 0x38);
+    ext_00666040(obj38);
+
+    void* obj14 = lift_field<void*>(self, 0x14);
+    void* target = lift_field<void*>(obj14, 0x30);
+    auto** vtable = *reinterpret_cast<void***>(target);
+    auto fn = reinterpret_cast<void(__thiscall*)(void*)>(vtable[0x154 / sizeof(void*)]);
+    fn(target);
+}
+} // namespace lift_00468CA0
