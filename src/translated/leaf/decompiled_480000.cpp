@@ -7045,3 +7045,77 @@ void fn_00486AA0(void* self, int value) {
     ext_004C0340(self);
 }
 } // namespace lift_00486AA0
+
+// [0x00480A10]
+namespace lift_00480A10 {
+// Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
+extern int32_t ext_00594000();
+// Known callee 0x0059B5A0: Unknown::mergeRangeEntries_0059B5A0 (merges a base subobject's list entries; thiscall-style, obj in ecx.)
+extern void __thiscall ext_0059B5A0(void* self);
+// Known callee 0x005A19D0: SceneManager::removeObjectFromNamedOwner (looks up owner by name in map at +0x598 and removes object by name.)
+extern void __thiscall ext_005A19D0(void* self, const void* ownerName, const void* objectName);
+// MSVCP80 std::string(const char*) ctor (thiscall) via IAT slot.
+extern void* mem_00924FE4;
+// MSVCP80 std::string destructor (thiscall) via IAT slot.
+extern void* mem_00924FF4;
+// MSVCR80 _invalid_parameter_noinfo via IAT slot.
+extern void* mem_00925134;
+// .rdata constant: holds pointer to a const char* literal (objectName).
+extern void* mem_0093BED8;
+// .rdata constant: holds pointer to a const char* literal (ownerName).
+extern void* mem_0093BED4;
+
+// @name Unknown::removeFromSceneOwner_00480A10
+// @class Unknown
+// @summary Calls the virtual slot 0 and ext_0059B5A0 on sub-objects, removes an object from a named owner via ext_005A19D0 using two literal std::string keys, clears a flag in a sub-object, and calls virtual slot 1 on the member at +0x04.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x04 void* field_0x04
+void __thiscall fn_00480A10(void* self) {
+    using StrCtor = void(__thiscall*)(void* thisPtr, const char* s);
+    using StrDtor = void(__thiscall*)(void* thisPtr);
+    using InvalidParam = void(__cdecl*)();
+
+    auto strCtor = reinterpret_cast<StrCtor>(*reinterpret_cast<void**>(&mem_00924FE4));
+    auto strDtor = reinterpret_cast<StrDtor>(*reinterpret_cast<void**>(&mem_00924FF4));
+    auto invalidParam = reinterpret_cast<InvalidParam>(*reinterpret_cast<void**>(&mem_00925134));
+
+    void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_00594000())));
+    ext_0059B5A0(obj);
+
+    // this->vtable[0]()
+    void* vt = lift_field<void*>(self, 0);
+    reinterpret_cast<void(__thiscall*)(void*)>(lift_field<void*>(vt, 0))(self);
+
+    {
+        alignas(4) uint8_t objectName[0x1c];  // asm: esp+0x28 (std::string from *mem_0093BED8)
+        alignas(4) uint8_t ownerName[0x1c];   // asm: esp+0x0c (std::string from *mem_0093BED4)
+
+        strCtor(objectName, *reinterpret_cast<const char* const*>(&mem_0093BED8));
+        strCtor(ownerName, *reinterpret_cast<const char* const*>(&mem_0093BED4));
+
+        void* obj2 = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_00594000())));
+        uintptr_t vecBegin = lift_field<uintptr_t>(obj2, 0x23c);
+        uintptr_t vecEnd = lift_field<uintptr_t>(obj2, 0x240);
+        int32_t count = static_cast<int32_t>(vecEnd - vecBegin) >> 2;
+        if (count == 0) {
+            invalidParam();
+        }
+        void* first = lift_field<void*>(reinterpret_cast<void*>(vecBegin), 0);
+        ext_005A19D0(first, ownerName, objectName);
+
+        strDtor(ownerName);
+        strDtor(objectName);
+    }
+
+    void* obj3 = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_00594000())));
+    void* sub = lift_field<void*>(obj3, 0x26c);
+    lift_field<uint8_t>(sub, 0x531) = 0;
+
+    // if (this->field_0x04) this->field_0x04->vtable[1]()
+    void* member = lift_field<void*>(self, 0x04);
+    if (member != nullptr) {
+        void* memberVt = lift_field<void*>(member, 0);
+        reinterpret_cast<void(__thiscall*)(void*)>(lift_field<void*>(memberVt, 4))(member);
+    }
+}
+} // namespace lift_00480A10
