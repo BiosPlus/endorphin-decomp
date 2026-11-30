@@ -1960,6 +1960,7 @@ struct Unknown_Fields {
     // +0x48  uint8_t[6]               field_0x48  (evidence: 0x007149E0) // CONFLICT: multiple definitions at +0x48
     // +0x48  void*                    field_0x48  (evidence: 0x00441AC0, 0x00486520, 0x004D0100, 0x004FDC80, 0x005B1CA0, 0x00660C10) // CONFLICT: multiple definitions at +0x48
     // +0x48  void* field_0x48 (embedded sub-object, copied via fn_0041CF50)  (evidence: 0x00685890) // CONFLICT: multiple definitions at +0x48
+    // +0x48  uint8_t* field_0x48 (pointer to sub-object; +0x1B4 is passed to pen lookup)  (evidence: 0x004426E0) // CONFLICT: multiple definitions at +0x48
     // +0x48  uint8_t* field_0x48 (pointer to sub-object; +0x1B4 is passed to the pen lookup)  (evidence: 0x004425C0) // CONFLICT: multiple definitions at +0x48
     // +0x48  void*                    quadric  (evidence: 0x0053BA10, 0x0053C060) // CONFLICT: multiple definitions at +0x48
     // +0x48  uint8_t                  record  (evidence: 0x0060C570) // CONFLICT: multiple definitions at +0x48
@@ -2474,6 +2475,7 @@ struct Unknown_Fields {
     // +0x8B  u8                       field_0x8B  (evidence: 0x00440EE0) // CONFLICT: multiple definitions at +0x8B
     // +0x8B  uint8_t                  field_0x8b  (evidence: 0x004D0050) // CONFLICT: multiple definitions at +0x8B
     // +0x8B  uint8_t field_0x8b (enable flag; function returns immediately when zero)  (evidence: 0x004425C0) // CONFLICT: multiple definitions at +0x8B
+    // +0x8B  uint8_t field_0x8b (enable flag; returns immediately when zero)  (evidence: 0x004426E0) // CONFLICT: multiple definitions at +0x8B
     // +0x8C  void**                   elements  (evidence: 0x006E97C0) // CONFLICT: multiple definitions at +0x8C
     // +0x8C  float                    f8c  (evidence: 0x006465F0) // CONFLICT: multiple definitions at +0x8C
     // +0x8C  float                    field_0x8C  (evidence: 0x00648220) // CONFLICT: multiple definitions at +0x8C
@@ -2622,7 +2624,8 @@ struct Unknown_Fields {
     // +0xA0  uint32_t                 lastAddedObj  (evidence: 0x0043F3A0) // CONFLICT: multiple definitions at +0xA0
     // +0xA1  u8                       field_0xA1  (evidence: 0x00440EE0) // CONFLICT: multiple definitions at +0xA1
     // +0xA1  uint8_t                  field_0xa1  (evidence: 0x00441C10) // CONFLICT: multiple definitions at +0xA1
-    // +0xA2  u8                       field_0xA2  (evidence: 0x00440EE0)
+    // +0xA2  u8                       field_0xA2  (evidence: 0x00440EE0) // CONFLICT: multiple definitions at +0xA2
+    // +0xA2  uint8_t field_0xa2 (enable flag; returns immediately when zero)  (evidence: 0x004426E0) // CONFLICT: multiple definitions at +0xA2
     // +0xA4  uint32_t                 cachedP3  (evidence: 0x00530820) // CONFLICT: multiple definitions at +0xA4
     // +0xA4  float                    fa4  (evidence: 0x006465F0) // CONFLICT: multiple definitions at +0xA4
     // +0xA4  DWORD*                   field_0xA4  (evidence: 0x006D4C90, 0x006D4D10) // CONFLICT: multiple definitions at +0xA4

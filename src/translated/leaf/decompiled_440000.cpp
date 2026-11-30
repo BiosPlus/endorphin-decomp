@@ -6718,3 +6718,84 @@ int32_t fn_00448A10(void* self, int32_t /*arg1: popped by ret 8, never read*/, i
     return 0;
 }
 } // namespace lift_00448A10
+
+// [0x004426E0] sub_004426E0 (373 bytes)
+namespace lift_004426E0 {
+extern void __stdcall ext_00441A60(void* dst, const void* src);
+extern uint32_t __thiscall ext_0066A180(void* self, uint32_t a, uint32_t b);
+extern uint32_t __thiscall ext_0041AEE0(void* self, uint32_t arg);
+extern void __thiscall ext_00412690(void* self, void* arg1);
+
+// @name Unknown::appendAdjustedRangeWithTwoPens
+// @class Unknown
+// @summary Gated by self+0x8B and self+0xA2: copies a 4-dword record from arg2 via ext_00441A60, looks up two pens via ext_0066A180/ext_0041AEE0 (at arg2+0x54 and arg2+0x64), and appends adjusted 8-byte entries to each pen's container at +8 (gated by arg2+0x20 and arg2+0x21).
+// @field Unknown +0x48 uint8_t* field_0x48 (pointer to sub-object; +0x1B4 is passed to pen lookup)
+// @field Unknown +0x8B uint8_t field_0x8b (enable flag; returns immediately when zero)
+// @field Unknown +0xA2 uint8_t field_0xa2 (enable flag; returns immediately when zero)
+void __thiscall fn_004426E0(void* self, uint32_t arg1, void* arg2) {
+    (void)arg1;  // stack argument at [esp+4] is never read by the original code
+    uint8_t* s = static_cast<uint8_t*>(self);
+    if (lift_field<uint8_t>(s, 0x8b) == 0) {
+        return;
+    }
+    if (lift_field<uint8_t>(s, 0xa2) == 0) {
+        return;
+    }
+
+    uint8_t* src = static_cast<uint8_t*>(arg2);
+    uint32_t rec[4] = {};
+    ext_00441A60(rec, src);
+
+    const uint32_t r0 = rec[0];
+    const uint32_t r1_plus_1 = rec[1] + 1;
+    const uint32_t r2 = rec[2];
+    const uint32_t r3_minus_1 = rec[3] - 1;
+
+    uint8_t* pen_ctx1 = lift_field<uint8_t*>(s, 0x48) + 0x1b4;
+    const uint32_t r_a = ext_0066A180(src + 0x54, 1, 0);
+    const uint32_t pen1 = ext_0041AEE0(pen_ctx1, r_a);
+
+    uint8_t* pen_ctx2 = lift_field<uint8_t*>(s, 0x48) + 0x1b4;
+    const uint32_t r_b = ext_0066A180(src + 0x64, 1, 0);
+    const uint32_t pen2 = ext_0041AEE0(pen_ctx2, r_b);
+
+    uint8_t* p1 = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(pen1)) + 8;
+    uint8_t* p2 = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(pen2)) + 8;
+
+    uint32_t pair_a[2] = {};
+    uint32_t pair_b[2] = {};
+
+    if (lift_field<uint8_t>(src, 0x20) == 0) {
+        pair_a[0] = r0 + 1;
+        pair_a[1] = r3_minus_1;
+        pair_b[0] = r0 + 1;
+        pair_b[1] = r1_plus_1;
+        ext_00412690(p1, pair_a);
+        ext_00412690(p1, pair_b);
+    }
+
+    pair_a[0] = r2;
+    pair_a[1] = r1_plus_1;
+    pair_b[0] = r0 + 1;
+    pair_b[1] = r1_plus_1;
+    ext_00412690(p1, pair_b);
+    ext_00412690(p1, pair_a);
+
+    const uint32_t r2_minus_1 = r2 - 1;
+    pair_a[0] = r2_minus_1;
+    pair_a[1] = r3_minus_1;
+    pair_b[0] = r0 + 2;
+    pair_b[1] = r3_minus_1;
+    ext_00412690(p2, pair_b);
+    ext_00412690(p2, pair_a);
+
+    if (lift_field<uint8_t>(src, 0x21) == 0) {
+        pair_a[0] = r2_minus_1;
+        pair_a[1] = r1_plus_1;
+        pair_b[0] = r2_minus_1;
+        pair_b[1] = r3_minus_1;
+        ext_00412690(p2, pair_b);
+        ext_00412690(p2, pair_a);
+    }
+}
+} // namespace lift_004426E0
