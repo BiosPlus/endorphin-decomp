@@ -4952,3 +4952,87 @@ void __thiscall fn_005C0200(void* self, void* child) {
     ext_00587920(self, child, 0);
 }
 } // namespace lift_005C0200
+
+// [0x005C0230] sub_005C0230 (301 bytes)
+namespace lift_005C0230 {
+// Known callee 0x00596660: eraseInt32Range (Validates (self-pointer) args, erases [first,last) from a 4-byte-element buffer by shifting the tail down, sets end, and writes a 2-pointer result to out.)
+extern void ext_00596660(void* self, uint32_t* out, void* a2, uint32_t first, void* a4, uint32_t last);
+// Known callee 0x005EEB10: collectTreeNodes_005EEB10 (Recursively collects child pointers from the vector at +0x1D4..+0x1D8 into outVec.)
+extern void ext_005EEB10(void* self, void* outVec);
+// Known callee 0x0050ED40: Unknown::reserveDwordVector_0050ED40 (Grows a 4-byte-element vector (begin/end/capacity-end) to hold count elements, reallocating and copying the existing contents; throws when count exceeds 0x3FFFFFFF.)
+extern void ext_0050ED40(void* self, uint32_t count);
+// Known callee 0x0041A920: Unknown::push_back_0041A920 (Vector-style push_back of a 4-byte element: appends in place when capacity allows, otherwise delegates to the range-insert helper.)
+extern void ext_0041A920(void* self, uint32_t valuePtr);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* p);
+// _invalid_parameter_noinfo IAT slot (failed range assert path below).
+extern int mem_00925134;
+
+namespace {
+inline void* as_ptr(uint32_t v) { return reinterpret_cast<void*>(static_cast<uintptr_t>(v)); }
+inline uint32_t as_u32(const void* p) { return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p)); }
+}
+
+// @name Unknown::collectChildrenIntoVector_005C0230
+// @class Unknown
+// @summary Erases [begin,end) from the vector argument, collects child nodes of self's root into a temporary vector, re-appends each node's +0x22C value into the vector argument, and frees the temporary buffer.
+// @field Unknown +0x20C void* field_0x20C (root node pointer; null means nothing to collect)
+// Vector argument (stack arg, begin/end/cap at +0x04/+0x08/+0x0C, same layout used by push_back/reserve):
+// @field Unknown +0x04 uint32_t field_0x04 (vector begin pointer)
+// @field Unknown +0x08 uint32_t field_0x08 (vector end pointer)
+// @field Unknown +0x0C uint32_t field_0x0C (vector capacity-end pointer)
+void fn_005C0230(void* self, void* vec) {
+    // The asm's ebp-indirect calls to _invalid_parameter_noinfo become std::abort().
+    (void)&mem_00925134;
+
+    const uint32_t begin = lift_field<uint32_t>(vec, 0x04);
+    const uint32_t end = lift_field<uint32_t>(vec, 0x08);
+    if (begin > end) {
+        std::abort();
+    }
+
+    // Frame temp vector: [0]=pad, [1]=begin, [2]=end, [3]=cap (asm frame +0x1C..+0x28).
+    uint32_t tmp[4] = {};
+    ext_00596660(vec, &tmp[2], vec, begin, vec, end);
+
+    const uint32_t root = lift_field<uint32_t>(self, 0x20C);
+    if (root == 0) {
+        return;
+    }
+
+    tmp[1] = 0;
+    tmp[2] = 0;
+    tmp[3] = 0;
+    ext_005EEB10(as_ptr(root), &tmp[0]);
+
+    uint32_t count = 0;
+    if (tmp[1] != 0) {
+        count = static_cast<uint32_t>(static_cast<int32_t>(tmp[2] - tmp[1]) >> 2);
+    }
+    ext_0050ED40(vec, count);
+
+    if (tmp[1] > tmp[2]) {
+        std::abort();
+    }
+    const uint32_t stop = tmp[2];
+
+    // Stack scratch pair: [0]=value, [1]=self (matches asm 0x3C/0x40).
+    uint32_t slot[2] = {0, 0};
+    for (uint32_t it = tmp[1]; it != stop; it += 4) {
+        if (it >= tmp[2]) {
+            std::abort();
+        }
+        const uint32_t node = lift_field<uint32_t>(as_ptr(it), 0);
+        slot[0] = lift_field<uint32_t>(as_ptr(node), 0x22C);
+        ext_0041A920(vec, as_u32(&slot[0]));
+    }
+
+    // Final push: asm stores self into the pair's second slot, then pushes &slot[0].
+    slot[1] = as_u32(self);
+    ext_0041A920(vec, as_u32(&slot[0]));
+
+    if (tmp[1] != 0) {
+        ext_006A5C5C(as_ptr(tmp[1]));
+    }
+}
+} // namespace lift_005C0230
