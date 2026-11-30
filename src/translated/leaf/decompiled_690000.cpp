@@ -3922,3 +3922,17 @@ void* fn_0069C150(void* self, const void* other) {
 
 } // namespace lift_0069C150
 } // namespace lift_0069C150
+
+// [0x00698EC0]
+namespace lift_00698EC0 {
+// @name ByteVector::push_back_val
+// @class ByteVector
+// @summary Appends a byte by value to the ByteVector.
+
+
+extern void ext_0041A8B0(void* self, const char* val);
+
+void __thiscall sub_00698EC0(void* self, char val) {
+    ext_0041A8B0(self, &val);
+}
+} // namespace lift_00698EC0
