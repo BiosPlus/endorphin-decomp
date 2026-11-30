@@ -5925,3 +5925,41 @@ void __thiscall fn_0078BCB0(void* self) {
     ext_00789590(self);
 }
 } // namespace lift_0078BBF0
+
+// [0x0078BDE0]
+namespace lift_0078BDE0 {
+extern uint32_t __thiscall ext_0078C220(void* self, uint32_t pos);
+extern uint32_t __thiscall ext_0078C260(void* self, uint32_t pos);
+extern void __thiscall ext_0078C080(void* self, uint32_t entryIndex, uint32_t offset, uint32_t size, const void* src);
+
+// @name StreamWrapper::write
+// @class StreamWrapper
+// @summary Writes up to size bytes from src across 16-byte blocks starting at field_0x1c, returning bytes written.
+// @field StreamWrapper +0x1C uint32_t field_0x1c
+
+extern uint32_t __thiscall fn_0078BDE0(void* self, const void* src, uint32_t size) {
+    if (size == 0 || src == nullptr) {
+        return 0;
+    }
+
+    uint32_t remaining = size;
+    while (remaining != 0) {
+        uint32_t pos = lift_field<uint32_t>(self, 0x1C);
+        uint32_t entryIndex = ext_0078C220(self, pos);
+        uint32_t offset = ext_0078C260(self, pos);
+
+        uint32_t chunk = 0x10u - offset;
+        if (chunk > remaining) {
+            chunk = remaining;
+        }
+
+        uint32_t bytesWritten = size - remaining;
+        ext_0078C080(self, entryIndex, offset, chunk, static_cast<const uint8_t*>(src) + bytesWritten);
+
+        lift_field<uint32_t>(self, 0x1C) = pos + chunk;
+        remaining -= chunk;
+    }
+
+    return size - remaining;
+}
+} // namespace lift_0078BDE0
