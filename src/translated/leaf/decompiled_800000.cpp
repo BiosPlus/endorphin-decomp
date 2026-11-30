@@ -3564,3 +3564,27 @@ uint32_t fn_00805D30(uint32_t unixSecLo, uint32_t unixSecHi, uint32_t* outDay, u
     return status;
 }
 } // namespace lift_00805D30
+
+// [0x008058F0]
+namespace lift_008058F0 {
+extern void ext_0080F7F0(char* buf, const char* fmt, uint32_t arg0);
+extern void ext_0080A6A0(const char* src);
+extern uint32_t ext_0080AF20(uint64_t unixSeconds, uint32_t* outDay, uint32_t* outMonth, uint32_t* outYear, uint32_t* outHour, uint32_t* outMinute, uint32_t* outSecond);
+extern void ext_0080A800(uint32_t fmt, uint32_t arg1);
+
+extern const char mem_00AB378C[];
+extern const char mem_00AB37B8[];
+
+// @name logUnixTimeToSystemTime_008058F0
+// @class <none>
+// @summary Formats the low dword of the Unix time into a TLS log line, converts the 64-bit time to UTC calendar fields, logs the status, and returns it.
+uint32_t fn_008058F0(uint32_t unixSecondsLo, uint32_t unixSecondsHi, uint32_t* outDay, uint32_t* outMonth, uint32_t* outYear, uint32_t* outHour, uint32_t* outMinute, uint32_t* outSecond) {
+    char buf[0x200];
+    ext_0080F7F0(buf, mem_00AB378C, unixSecondsLo);
+    ext_0080A6A0(buf);
+    const uint64_t unixSeconds = (static_cast<uint64_t>(unixSecondsHi) << 32) | static_cast<uint64_t>(unixSecondsLo);
+    const uint32_t status = ext_0080AF20(unixSeconds, outDay, outMonth, outYear, outHour, outMinute, outSecond);
+    ext_0080A800(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AB37B8)), status);
+    return status;
+}
+} // namespace lift_008058F0
