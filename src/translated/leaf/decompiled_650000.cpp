@@ -5133,3 +5133,64 @@ void fn_0065E6C0(void* self, void* iter) {
     }
 }
 } // namespace lift_0065E6C0
+
+// [0x0065F310]
+namespace lift_0065F310 {
+void ext_0065C640(void* self);
+void ext_0041A920(void* self, uint32_t valuePtr);
+void ext_0065C650(void* self);
+void ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+uint32_t ext_007C6FF0(void* self);
+extern void* (*mem_009252E4)(size_t size, size_t alignment);
+extern void* mem_00925134;
+extern void* mem_009251EC;
+
+// @name Matrix4x4Pool::alloc
+// @class Matrix4x4Pool
+// @summary Allocates a 16-byte-aligned 64-byte 4x4 float matrix from a thread-safe free list, optionally initializing it from a source matrix or to identity.
+// @field Matrix4x4Pool +0x00 void* freeListHead
+// @field Matrix4x4Pool +0x04 void* chunksVector
+// @field Matrix4x4Pool +0x14 void* lock
+void* fn_0065F310(void* self, uint8_t init, const void* src) {
+    void* lock = static_cast<char*>(self) + 0x14;
+    ext_0065C640(lock);
+
+    if (lift_field<void*>(self, 0x00) == nullptr) {
+        void* chunk = mem_009252E4(0x4000, 0x10);
+        uint32_t chunkAddr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(chunk));
+        ext_0041A920(static_cast<char*>(self) + 0x04, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&chunkAddr)));
+        lift_field<void*>(self, 0x00) = chunk;
+
+        char* cur = static_cast<char*>(chunk);
+        for (int i = 0; i < 0xFF; ++i) {
+            char* next = cur + 0x40;
+            *reinterpret_cast<void**>(cur) = next;
+            cur = next;
+        }
+        *reinterpret_cast<uint32_t*>(static_cast<char*>(chunk) + 0x3FC0) = 0;
+    }
+
+    void* block = lift_field<void*>(self, 0x00);
+    lift_field<void*>(self, 0x00) = *reinterpret_cast<void**>(block);
+
+    if (init != 0) {
+        if (src != nullptr) {
+            std::memcpy(block, src, 0x40);
+        } else {
+            float* m = static_cast<float*>(block);
+            std::memset(m, 0, 0x40);
+            m[0] = 1.0f;
+            m[5] = 1.0f;
+            m[10] = 1.0f;
+            m[15] = 1.0f;
+        }
+    }
+
+    ext_0065C650(lock);
+    (void)ext_00596660;
+    (void)ext_007C6FF0;
+    (void)mem_00925134;
+    (void)mem_009251EC;
+    return block;
+}
+} // namespace lift_0065F310
