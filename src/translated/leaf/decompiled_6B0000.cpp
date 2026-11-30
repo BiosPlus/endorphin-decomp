@@ -6582,3 +6582,45 @@ void fn_006BD650(void* a1, void* a2, void* a3, const char* a4, const char* a5, v
     ext_006B9D70(L);
 }
 } // namespace lift_006BD650
+
+// [0x006B13F0] sub_006B13F0 (282 bytes)
+namespace lift_006B13F0 {
+// Known callee 0x006B1340: hue-to-channel helper (sub_006B1340, 167B). Called as (p, q, t) -> double.
+extern double ext_006B1340(double p, double q, double t);
+// Known callee 0x006B12F0: roundDoubleToInt (Truncates x via ext_006A6DE0, then corrects to the nearest integer (ties away from zero, NaN/zero take the -1 branch).)
+extern int32_t ext_006B12F0(double x);
+extern double mem_00993828;   // .rdata 0.5
+extern double mem_0092A270;   // .rdata 1.0
+extern double mem_00991558;   // .rdata 1/3
+extern double mem_0092C518;   // .rdata 255.0
+
+// @name HslToPackedRgb
+// @summary Converts (h, s, l) to a packed 0x00RRGGBB-style word: channel(h-1/3) << 16 | channel(h) << 8 | channel(h+1/3), each scaled to 0..255 and rounded; s == 0 yields gray l.
+int32_t fn_006B13F0(double h, double s, double l) {
+    double r3;  // channel from h - 1/3 (high byte)
+    double r2;  // channel from h       (middle byte)
+    double r1;  // channel from h + 1/3 (low byte)
+
+    if (s == 0.0) {
+        r1 = l;
+        r2 = l;
+        r3 = l;
+    } else {
+        double q;  // HSL intermediate
+        if (!(l <= mem_00993828)) {
+            q = s + l - l * s;
+        } else {
+            q = (s + mem_0092A270) * l;
+        }
+        double p = 2.0 * l - q;
+        r1 = ext_006B1340(p, q, h + mem_00991558);
+        r2 = ext_006B1340(p, q, h);
+        r3 = ext_006B1340(p, q, h - mem_00991558);
+    }
+
+    int32_t hi = ext_006B12F0(r3 * mem_0092C518);
+    int32_t mid = ext_006B12F0(r2 * mem_0092C518);
+    int32_t lo = ext_006B12F0(r1 * mem_0092C518);
+    return ((hi & 0xFF) << 16) | ((mid & 0xFF) << 8) | (lo & 0xFF);
+}
+} // namespace lift_006B13F0
