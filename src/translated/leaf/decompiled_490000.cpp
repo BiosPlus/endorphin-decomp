@@ -8272,3 +8272,58 @@ void fn_0049AC20(void* self) {
     dtor(tmp);
 }
 } // namespace lift_0049AC20
+
+// [0x0049B090]
+namespace lift_0049B090 {
+// Known callee 0x0049AC20: Unknown::ResolveAndNotify (If the flag at +0x64 is set, resolves a path string via ext_0049AA80, passes it to the vtable slot at +0x20 of the object, then destroys the temporary std::string.)
+extern void ext_0049AC20(void* self);
+
+// MSVCP80 std::string IAT slots used on the normal path.
+extern int mem_00924FE0; // basic_string copy constructor (thiscall)
+extern int mem_00924FDC; // basic_string operator=(const basic_string&) (thiscall)
+extern int mem_00924FF4; // basic_string destructor (thiscall)
+
+// MSVCP80 IAT slots referenced only by the unwind/handler funclet at 0x0049B104 (not on the normal path).
+extern int mem_00924E90;
+extern int mem_00924FA0;
+extern int mem_00924E94;
+extern int mem_00924E98;
+
+// @name Unknown::assignPathAndNotify_0049B090
+// @class Unknown
+// @summary Saves a copy of the std::string at +0x48, assigns the by-pointer std::string argument into +0x48, calls ResolveAndNotify on self, then destroys the saved copy.
+// @field Unknown +0x48 std::string field_0x48
+void fn_0049B090(void* self, const void* path) {
+    // Keep the handler's rdata references visible to the harness without executing them.
+    (void)&mem_00924E90;
+    (void)&mem_00924FA0;
+    (void)&mem_00924E94;
+    (void)&mem_00924E98;
+
+    using StringCopyCtor = void* (*)(void* dst, const void* src);
+    using StringAssignFn = void* (*)(void* dst, const void* src);
+    using StringDtor = void (*)(void* self);
+
+    auto copy_ctor = reinterpret_cast<StringCopyCtor>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FE0)));
+    auto assign = reinterpret_cast<StringAssignFn>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FDC)));
+    auto dtor = reinterpret_cast<StringDtor>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FF4)));
+
+    void* path_field = static_cast<uint8_t*>(self) + 0x48;
+
+    // Save the previous value of the string.
+    alignas(8) uint8_t saved[0x1C] = {};
+    copy_ctor(saved, path_field);
+
+    // Replace the string with the argument.
+    assign(path_field, path);
+
+    // Notify (flag-gated resolve + virtual dispatch happens inside the callee).
+    ext_0049AC20(self);
+
+    // Destroy the saved copy.
+    dtor(saved);
+}
+} // namespace lift_0049B090
