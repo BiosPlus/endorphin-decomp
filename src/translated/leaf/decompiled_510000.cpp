@@ -3537,3 +3537,46 @@ void* fn_0051F730(void* self, const void* other) {
     return self;
 }
 } // namespace lift_0051F730
+
+// [0x00516D20]
+namespace lift_00516D20 {
+uint32_t* ext_00516C90(void* self, uint32_t* out, uint32_t key);
+void ext_0067A670(void* self);
+void ext_004BE400(void* self, const char* name, uint32_t arg);
+void ext_00516B30(void* self, const char* name);
+void ext_00516BE0(void* self, const char* name);
+
+extern uint32_t mem_00AEBEC0;
+extern uint32_t mem_00AEBEBC;
+extern uint32_t mem_00AEBEB8;
+extern uint32_t mem_00951CFC;
+extern uint32_t mem_00951DD4;
+extern const char mem_00951F1C[];
+extern const char mem_00951F10[];
+extern const char mem_00951F00[];
+extern const char mem_00951EE4[];
+
+// @name registerTypeHandlers_00516D20
+// @summary Registers four named handlers/properties on a label looked up from arg0, with one-time static handler initialization.
+void fn_00516D20(void* arg0) {
+    uint32_t label = 0;
+    ext_00516C90(arg0, &label, 0);
+
+    if ((mem_00AEBEC0 & 1) == 0) {
+        mem_00AEBEC0 |= 1;
+        ext_0067A670(&mem_00AEBEBC);
+        mem_00AEBEBC = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00951CFC));
+    }
+    ext_004BE400(&label, mem_00951F1C, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AEBEBC)));
+
+    if ((mem_00AEBEC0 & 2) == 0) {
+        mem_00AEBEC0 |= 2;
+        ext_0067A670(&mem_00AEBEB8);
+        mem_00AEBEB8 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00951DD4));
+    }
+    ext_004BE400(&label, mem_00951F10, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AEBEB8)));
+
+    ext_00516B30(&label, mem_00951F00);
+    ext_00516BE0(&label, mem_00951EE4);
+}
+} // namespace lift_00516D20
