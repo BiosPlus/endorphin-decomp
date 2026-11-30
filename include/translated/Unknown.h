@@ -2043,6 +2043,7 @@ struct Unknown_Fields {
     // +0xA8  void*                    field_0xa8  (evidence: 0x00544130, 0x006C8440, 0x007C2E50, 0x007C9480) // CONFLICT: multiple definitions at +0xA8
     // +0xA9  uint8_t                  flag  (evidence: 0x00441C10, 0x0044CEC0)
     // +0xAC  float field_0xac_record (record 0; 14 zeroed floats at +0xac..+0xe0, stride 0x54)  (evidence: 0x004D0050) // CONFLICT: multiple definitions at +0xAC
+    // +0xAC  void*                    config  (evidence: 0x00732BF0) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void* field_0xAC (on the object pointed to by field_0x158)  (evidence: 0x005B67A0, 0x005B7040) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  BYTE                     field_0xAC  (evidence: 0x004A8D00) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  DWORD                    field_0xAC  (evidence: 0x006D59C0, 0x007336A0, 0x00734530, 0x0074F850) // CONFLICT: multiple definitions at +0xAC
