@@ -179,6 +179,7 @@ struct Node_Fields {
     // +0x98  uint32_t                 field_0x98  (evidence: 0x005881D0) // CONFLICT: multiple definitions at +0x98
     // +0x9C  uint32_t                 field_0x9c  (evidence: 0x005881D0) // CONFLICT: multiple definitions at +0x9C
     // +0x9C  int32_t                  siblingIndex  (evidence: 0x00587920) // CONFLICT: multiple definitions at +0x9C
+    // +0xAC  std::string              field_0xAC  (evidence: 0x00577760)
     // +0xAD  uint8_t                  flag  (evidence: 0x004A58E0)
     // +0xE4  subobject                field_0xE4  (evidence: 0x005B6610) // CONFLICT: multiple definitions at +0xE4
     // +0xE4  uint8_t                  field_0xe4  (evidence: 0x008707F0) // CONFLICT: multiple definitions at +0xE4

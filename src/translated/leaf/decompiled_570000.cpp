@@ -6321,3 +6321,38 @@ extern uint8_t* __cdecl fn_0057DD90(const uint8_t* first, const uint8_t* last, u
     return dest + count * 28;
 }
 } // namespace lift_0057DD90
+
+// [0x00577760] sub_00577760 (109 bytes)
+namespace lift_00577760 {
+extern void* ext_00577060(void* self, uint32_t arg0, const void* name);
+extern int mem_00924FE0; // std::string::basic_string(const std::string&)
+extern int mem_00924FF4; // std::string::~basic_string()
+
+// @name findNodeByOwnName
+// @class Node
+// @summary Copies this+0xAC into a temporary std::string and forwards (arg0, &tmp) to ext_00577060 (findNodeByName), then destroys the temporary and returns the result.
+// @field Node +0xAC std::string field_0xAC
+
+namespace {
+
+using StrCtorCopy = void* (*)(void* self, const void* src);
+using StrDtor     = void (*)(void* self);
+
+inline void* iat_slot(const int* slot) {
+    return *reinterpret_cast<void* const*>(slot);
+}
+
+} // namespace
+
+// @ 0x00577760: __thiscall (self in ecx), 1 stack arg, callee-cleans (ret 4).
+void* fn_00577760(void* self, uint32_t arg0) {
+    alignas(8) uint8_t tmp[0x1C] = {};
+    reinterpret_cast<StrCtorCopy>(iat_slot(&mem_00924FE0))(
+        tmp, static_cast<const uint8_t*>(self) + 0xAC);
+
+    void* result = ext_00577060(self, arg0, tmp);
+
+    reinterpret_cast<StrDtor>(iat_slot(&mem_00924FF4))(tmp);
+    return result;
+}
+} // namespace lift_00577760
