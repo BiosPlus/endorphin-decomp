@@ -4849,3 +4849,32 @@ void* __thiscall fn_00458A90(void* self, uint32_t arg1, uint32_t arg2) {
     return self;
 }
 } // namespace lift_00458A90
+
+// [0x00458C00] sub_00458C00 (113 bytes)
+namespace lift_00458C00 {
+// @name sub_00458C00
+// @summary Constructor calling base MFC constructor, setting vtable, and allocating a 0x28-byte sub-object at +0x54.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x54 void* field_0x54
+
+extern void __thiscall ext_006A5C6E(void* self);
+extern void* ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_00458A90(void* self, uint32_t arg1, uint32_t arg2);
+extern int mem_0093764C;
+
+void* __thiscall fn_00458C00(void* self, uint32_t arg1) {
+    ext_006A5C6E(self);
+
+    lift_field<uint32_t>(self, 0x00) = 0x93764Cu;
+    (void)&mem_0093764C;
+
+    void* payload = ext_006A5C62(0x28);
+    void* result = nullptr;
+    if (payload != nullptr) {
+        result = ext_00458A90(payload, arg1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)));
+    }
+    lift_field<void*>(self, 0x54) = result;
+
+    return self;
+}
+} // namespace lift_00458C00
