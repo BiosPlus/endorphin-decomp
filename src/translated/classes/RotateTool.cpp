@@ -326,3 +326,183 @@ void fn_00546610(void* self, uint32_t a1, uint32_t a2) {
     }
 }
 } // namespace lift_00546610
+
+// [0x00546990]
+namespace lift_00546990 {
+// @name RotateTool::vfunc_15
+// @class RotateTool
+// @summary Handles mouse drag input for the rotate tool, translating or rotating around the pivot.
+// @field RotateTool +0x04 float[16] field_0x04
+// @field RotateTool +0x84 void* field_0x84
+// @field RotateTool +0x88 void* field_0x88
+// @field RotateTool +0xA8 int32_t field_0xA8
+// @field RotateTool +0xAC float field_0xAC
+// @field RotateTool +0xC8 int32_t field_0xC8
+// @field RotateTool +0xD4 float field_0xD4
+// @field RotateTool +0xD8 float field_0xD8
+// @field RotateTool +0xDC float field_0xDC
+// @field RotateTool +0xE0 float field_0xE0
+// @field RotateTool +0xE4 uint8_t field_0xE4
+
+
+extern void __thiscall ext_006943B0(void* self, float* dest, const float* src);
+extern void __thiscall ext_00694480(void* self, const float* mat);
+extern void __thiscall ext_005465D0(void* self, const float* src);
+extern float* __thiscall ext_0047FFA0(const float* a, float* out, const float* b);
+extern float* __thiscall ext_00540D60(float* self);
+extern void __thiscall ext_006936C0(const float* dirA, float* outAxis, float* outAngle, const float* dirB);
+extern void __thiscall ext_0067E020(void* self, const float* axis, const float* pivot, float angle);
+
+extern float mem_00956054;
+
+uint8_t __thiscall fn_00546990(void* self, const int32_t* prevPos, const int32_t* currPos, uint32_t flags) {
+    if ((flags & 1) == 0) {
+        return 0;
+    }
+
+    auto vtable = *reinterpret_cast<void***>(self);
+    using VFunc14 = uint8_t(__thiscall*)(void*);
+    if (reinterpret_cast<VFunc14>(vtable[0x38 / 4])(self) == 0) {
+        return 0;
+    }
+
+    char* viewMgr = lift_field<char*>(self, 0x84);
+    float* mat = reinterpret_cast<float*>(reinterpret_cast<char*>(self) + 0x4);
+
+    if (lift_field<uint8_t>(self, 0xE4) != 0) {
+        float delta[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+        int32_t idx = lift_field<int32_t>(viewMgr, 0xF8);
+        void* camera = *reinterpret_cast<void**>(viewMgr + idx * 60 + 0x8);
+        auto camVtable = *reinterpret_cast<void***>(camera);
+        using CamFunc28 = void(__thiscall*)(void*, int32_t, int32_t, float*, float*);
+        reinterpret_cast<CamFunc28>(camVtable[0x28 / 4])(
+            camera,
+            currPos[0] - prevPos[0],
+            currPos[1] - prevPos[1],
+            mat,
+            delta);
+
+        int32_t axis = lift_field<int32_t>(self, 0xC8);
+        if ((flags & 8) != 0) {
+            if (axis == 0) delta[0] = 0.0f;
+            if (axis == 1) delta[1] = 0.0f;
+            if (axis == 2) delta[2] = 0.0f;
+        } else {
+            if (axis == 0) {
+                delta[2] = 0.0f;
+                delta[1] = 0.0f;
+            }
+            if (axis == 1) {
+                delta[2] = 0.0f;
+                delta[0] = 0.0f;
+            }
+            if (axis == 2) {
+                delta[1] = 0.0f;
+                delta[0] = 0.0f;
+            }
+        }
+
+        float transformed[4];
+        ext_006943B0(delta, transformed, mat);
+
+        mat[12] += transformed[0];
+        mat[13] += transformed[1];
+        mat[14] += transformed[2];
+
+        lift_field<float>(self, 0xD4) = mat[12];
+        lift_field<float>(self, 0xD8) = mat[13];
+        lift_field<float>(self, 0xDC) = mat[14];
+        lift_field<float>(self, 0xE0) = 1.0f;
+        return 1;
+    }
+
+    float scale = lift_field<float>(self, 0xAC);
+    int32_t mode = lift_field<int32_t>(self, 0xA8);
+    float vecA[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    float vecB[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    float axisVec[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+
+    int32_t idx1 = lift_field<int32_t>(viewMgr, 0xF8);
+    int32_t* entry1 = reinterpret_cast<int32_t*>(viewMgr + idx1 * 60);
+    int32_t p1[2] = {
+        prevPos[0] - entry1[3],
+        prevPos[1] + entry1[6] - lift_field<int32_t>(viewMgr, 0x138)
+    };
+
+    int32_t idx2 = lift_field<int32_t>(viewMgr, 0xF8);
+    int32_t* entry2 = reinterpret_cast<int32_t*>(viewMgr + idx2 * 60);
+    int32_t p2[2] = {
+        currPos[0] - entry2[3],
+        currPos[1] + entry2[6] - lift_field<int32_t>(viewMgr, 0x138)
+    };
+
+    float* pivot = reinterpret_cast<float*>(reinterpret_cast<char*>(self) + 0xD4);
+
+    if (mode == 4) {
+        using CamFunc30 = void(__thiscall*)(void*, int32_t*, float, float*, float*);
+        void* cam1 = *reinterpret_cast<void**>(viewMgr + lift_field<int32_t>(viewMgr, 0xF8) * 60 + 0x8);
+        reinterpret_cast<CamFunc30>((*reinterpret_cast<void***>(cam1))[0x30 / 4])(cam1, p1, scale, pivot, vecA);
+
+        void* cam2 = *reinterpret_cast<void**>(viewMgr + lift_field<int32_t>(viewMgr, 0xF8) * 60 + 0x8);
+        reinterpret_cast<CamFunc30>((*reinterpret_cast<void***>(cam2))[0x30 / 4])(cam2, p2, scale, pivot, vecB);
+    } else if (mode == 3) {
+        using CamFunc2C = void(__thiscall*)(void*, int32_t*, float*, float*);
+        void* cam1 = *reinterpret_cast<void**>(viewMgr + lift_field<int32_t>(viewMgr, 0xF8) * 60 + 0x8);
+        reinterpret_cast<CamFunc2C>((*reinterpret_cast<void***>(cam1))[0x2C / 4])(cam1, p1, pivot, vecA);
+
+        void* cam2 = *reinterpret_cast<void**>(viewMgr + lift_field<int32_t>(viewMgr, 0xF8) * 60 + 0x8);
+        reinterpret_cast<CamFunc2C>((*reinterpret_cast<void***>(cam2))[0x2C / 4])(cam2, p2, pivot, vecB);
+    } else if (mode >= 0) {
+        float* plane = mat + mode * 4;
+        float planeCopy1[4] = {plane[0], plane[1], plane[2], plane[3]};
+        using CamFunc34 = uint8_t(__thiscall*)(void*, int32_t*, float*, float*, float*, float);
+        void* cam1 = *reinterpret_cast<void**>(viewMgr + lift_field<int32_t>(viewMgr, 0xF8) * 60 + 0x8);
+        uint8_t hit1 = reinterpret_cast<CamFunc34>((*reinterpret_cast<void***>(cam1))[0x34 / 4])(
+            cam1, p1, pivot, planeCopy1, vecA, mem_00956054);
+
+        uint8_t hit2 = 0;
+        if (hit1 != 0) {
+            float planeCopy2[4] = {plane[0], plane[1], plane[2], plane[3]};
+            void* cam2 = *reinterpret_cast<void**>(viewMgr + lift_field<int32_t>(viewMgr, 0xF8) * 60 + 0x8);
+            hit2 = reinterpret_cast<CamFunc34>((*reinterpret_cast<void***>(cam2))[0x34 / 4])(
+                cam2, p2, pivot, planeCopy2, vecB, mem_00956054);
+        }
+
+        if (hit1 == 0 || hit2 == 0) {
+            using CamFunc30 = void(__thiscall*)(void*, int32_t*, float, float*, float*);
+            void* cam1b = *reinterpret_cast<void**>(viewMgr + lift_field<int32_t>(viewMgr, 0xF8) * 60 + 0x8);
+            reinterpret_cast<CamFunc30>((*reinterpret_cast<void***>(cam1b))[0x30 / 4])(cam1b, p1, scale, pivot, vecA);
+
+            void* cam2b = *reinterpret_cast<void**>(viewMgr + lift_field<int32_t>(viewMgr, 0xF8) * 60 + 0x8);
+            reinterpret_cast<CamFunc30>((*reinterpret_cast<void***>(cam2b))[0x30 / 4])(cam2b, p2, scale, pivot, vecB);
+
+            ext_00694480(vecA, mat);
+            ext_00694480(vecB, mat);
+            vecA[mode] = 0.0f;
+            vecB[mode] = 0.0f;
+            ext_005465D0(vecA, mat);
+            ext_005465D0(vecB, mat);
+        }
+    }
+
+    float dirA[4];
+    float dirB[4];
+    float* normA = ext_00540D60(ext_0047FFA0(vecA, dirA, pivot));
+    float dirACopy[4] = {normA[0], normA[1], normA[2], normA[3]};
+    float* normB = ext_00540D60(ext_0047FFA0(vecB, dirB, pivot));
+    float dirBCopy[4] = {normB[0], normB[1], normB[2], normB[3]};
+
+    float angle = 0.0f;
+    ext_006936C0(dirACopy, axisVec, &angle, dirBCopy);
+    ext_0067E020(mat, axisVec, pivot, angle);
+
+    void* listener = lift_field<void*>(self, 0x88);
+    if (listener != nullptr && angle != 0.0f) {
+        using ListenerFunc58 = void(__thiscall*)(void*, float*, float*, float);
+        reinterpret_cast<ListenerFunc58>((*reinterpret_cast<void***>(listener))[0x58 / 4])(
+            listener, axisVec, pivot, angle);
+    }
+
+    return 1;
+}
+} // namespace lift_00546990
