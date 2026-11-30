@@ -5161,3 +5161,35 @@ uint32_t sub_0085D5F0() {
     return 0;
 }
 } // namespace lift_0085D5F0
+
+// [0x0085C2E0]
+namespace lift_0085C2E0 {
+extern uint32_t ext_0086D250(const char* nptr, char** endptr, int32_t base);
+extern const uint16_t mem_00AB8E00[];
+
+// @name parseInt32
+// @summary Parse a signed 32-bit integer from a string (strtol) with optional whitespace, sign, and base.
+int32_t sub_0085C2E0(const char* nptr, char** endptr, int32_t base) {
+    const char* p = nptr;
+    while (mem_00AB8E00[static_cast<int8_t>(*p)] & 0x8) {
+        ++p;
+    }
+
+    uint32_t result;
+    if (*p == '-') {
+        ++p;
+        result = 0u - ext_0086D250(p, endptr, base);
+    } else {
+        if (*p == '+') {
+            ++p;
+        }
+        result = ext_0086D250(p, endptr, base);
+    }
+
+    if (result == 0 && endptr != nullptr && *endptr == p) {
+        *endptr = const_cast<char*>(nptr);
+    }
+
+    return static_cast<int32_t>(result);
+}
+} // namespace lift_0085C2E0
