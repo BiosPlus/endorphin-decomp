@@ -8810,3 +8810,35 @@ void* __thiscall fn_0060F0D0(void* self) {
     return self;
 }
 } // namespace lift_0060F0D0
+
+// [0x0060FB70] sub_0060FB70 (105 bytes)
+namespace lift_0060FB70 {
+// Known callee 0x0060F0D0: AnimatableTransformSubclass2::AnimatableTransformSubclass2
+extern void* __thiscall ext_0060F0D0(void* self);
+
+// @name AnimatableTransformSubclass2_DerivedCtor_0060FB70
+// @summary Runs AnimatableTransformSubclass2 base constructor, installs five vtables, zeroes three DWORDs at +0x1DC..+0x1E4, and returns self.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x04 void* vtable_0x04
+// @field Unknown +0x08 void* vtable_0x08
+// @field Unknown +0x0C void* vtable_0x0C
+// @field Unknown +0x150 void* vtable_0x150
+// @field Unknown +0x1DC DWORD field_0x1DC
+// @field Unknown +0x1E0 DWORD field_0x1E0
+// @field Unknown +0x1E4 DWORD field_0x1E4
+void* __thiscall fn_0060FB70(void* self) {
+    ext_0060F0D0(self);
+
+    lift_field<DWORD>(self, 0x00) = 0x00972B9Cu;
+    lift_field<DWORD>(self, 0x04) = 0x00972B54u;
+    lift_field<DWORD>(self, 0x08) = 0x00972B14u;
+    lift_field<DWORD>(self, 0x0C) = 0x00972AC4u;
+    lift_field<DWORD>(self, 0x150) = 0x00972AACu;
+
+    lift_field<DWORD>(self, 0x1DC) = 0u;
+    lift_field<DWORD>(self, 0x1E0) = 0u;
+    lift_field<DWORD>(self, 0x1E4) = 0u;
+
+    return self;
+}
+} // namespace lift_0060FB70
