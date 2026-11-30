@@ -7562,3 +7562,78 @@ void __stdcall fn_00468310(int32_t a1, int32_t a2) {
     reinterpret_cast<VFn>(vtbl[10])(obj, 0, resolved.c_str());
 }
 } // namespace lift_00468310
+
+// [0x004659A0] sub_004659A0 (340 bytes)
+namespace lift_004659A0 {
+extern uint32_t mem_00924FDC; // MSVCP80 basic_string::operator= IAT slot
+extern uint32_t mem_00924FF4; // MSVCP80 basic_string::~basic_string IAT slot
+
+extern void ext_00465960(void* self);
+extern void* ext_006A5C62(uint32_t size); // MFC80 ord_762 (cdecl operator new-like)
+extern void* ext_0040D140(void* self);
+extern void* ext_0040D4E0(void* self);
+extern void* ext_0040AB30(void* self, void* out_str);
+extern void* ext_0040ABC0(void* self, void* out_str, uint32_t index);
+
+// @name Unknown::allocAndInit_004659A0
+// @class Unknown
+// @summary Calls ext_00465960 on self, allocates and initializes a 0x510 (flag set) or 0x340 (flag clear) object, and if it reports success, copies three derived strings into self's +0x84/+0xA0/+0xBC members before deleting the object.
+// @field Unknown +0x84 std::string str_0x84
+// @field Unknown +0xA0 std::string str_0xA0
+// @field Unknown +0xBC std::string str_0xBC
+uint8_t fn_004659A0(void* self, uint8_t flag) {
+    (void)&mem_00924FDC;
+    (void)&mem_00924FF4;
+
+    ext_00465960(self);
+
+    void* obj = nullptr;
+    if (flag != 0) {
+        void* mem = ext_006A5C62(0x510);
+        if (mem != nullptr) {
+            obj = ext_0040D140(mem);
+        }
+    } else {
+        void* mem = ext_006A5C62(0x340);
+        if (mem != nullptr) {
+            obj = ext_0040D4E0(mem);
+        }
+    }
+
+    uint8_t result = 0;
+    if (obj != nullptr) {
+        using IntMethod = uint32_t (*)(void*);
+        using DeleteFn = void (*)(void*, uint32_t);
+
+        void* vt = lift_field<void*>(obj, 0x00);
+        IntMethod query = lift_field<IntMethod>(vt, 0x14C);
+
+        if (query(obj) == 1) {
+            result = 1;
+
+            auto* dst84 = reinterpret_cast<std::string*>(reinterpret_cast<uint8_t*>(self) + 0x84);
+            auto* dstA0 = reinterpret_cast<std::string*>(reinterpret_cast<uint8_t*>(self) + 0xA0);
+            auto* dstBC = reinterpret_cast<std::string*>(reinterpret_cast<uint8_t*>(self) + 0xBC);
+
+            {
+                std::string tmp;
+                *dst84 = *static_cast<std::string*>(ext_0040AB30(obj, &tmp));
+            }
+            {
+                std::string tmp;
+                *dstA0 = *static_cast<std::string*>(ext_0040ABC0(obj, &tmp, 0));
+            }
+            {
+                std::string tmp;
+                *dstBC = *static_cast<std::string*>(ext_0040ABC0(obj, &tmp, 1));
+            }
+        }
+
+        // Scalar deleting destructor (vtable slot 1), always invoked for non-null obj.
+        DeleteFn del = lift_field<DeleteFn>(vt, 0x04);
+        del(obj, 1);
+    }
+
+    return result;
+}
+} // namespace lift_004659A0

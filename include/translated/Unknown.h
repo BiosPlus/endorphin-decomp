@@ -2719,6 +2719,7 @@ struct Unknown_Fields {
     // +0x84  uint8_t*                 items_end  (evidence: 0x005BFA80) // CONFLICT: multiple definitions at +0x84
     // +0x84  uint8_t                  listBox[0x20]  (evidence: 0x0040C5E0) // CONFLICT: multiple definitions at +0x84
     // +0x84  void**                   rangeEnd  (evidence: 0x005866C0) // CONFLICT: multiple definitions at +0x84
+    // +0x84  std::string              str_0x84  (evidence: 0x004659A0) // CONFLICT: multiple definitions at +0x84
     // +0x84  std::uint32_t            sub_0x84  (evidence: 0x0040C050) // CONFLICT: multiple definitions at +0x84
     // +0x84  void*                    target  (evidence: 0x00543BC0) // CONFLICT: multiple definitions at +0x84
     // +0x84  float                    vec4_y  (evidence: 0x00547AF0) // CONFLICT: multiple definitions at +0x84
@@ -2922,6 +2923,7 @@ struct Unknown_Fields {
     // +0xA0  void*                    field_0xa0  (evidence: 0x00547D10, 0x00547D70, 0x00547DC0, 0x00547E50) // CONFLICT: multiple definitions at +0xA0
     // +0xA0  uint8_t                  field_0xa0[4]  (evidence: 0x006B06A0) // CONFLICT: multiple definitions at +0xA0
     // +0xA0  uint32_t                 lastAddedObj  (evidence: 0x0043F3A0) // CONFLICT: multiple definitions at +0xA0
+    // +0xA0  std::string              str_0xA0  (evidence: 0x004659A0) // CONFLICT: multiple definitions at +0xA0
     // +0xA1  u8                       field_0xA1  (evidence: 0x00440EE0) // CONFLICT: multiple definitions at +0xA1
     // +0xA1  uint8_t                  field_0xa1  (evidence: 0x00441C10) // CONFLICT: multiple definitions at +0xA1
     // +0xA2  u8                       field_0xA2  (evidence: 0x00440EE0) // CONFLICT: multiple definitions at +0xA2
@@ -3122,6 +3124,7 @@ struct Unknown_Fields {
     // +0xBC  void*                    ptrBC  (evidence: 0x007AC960) // CONFLICT: multiple definitions at +0xBC
     // +0xBC  uint32_t                 rangeBegin  (evidence: 0x0043DFB0) // CONFLICT: multiple definitions at +0xBC
     // +0xBC  DWORD                    rangeFirst  (evidence: 0x0043DEE0, 0x0045E570) // CONFLICT: multiple definitions at +0xBC
+    // +0xBC  std::string              str_0xBC  (evidence: 0x004659A0) // CONFLICT: multiple definitions at +0xBC
     // +0xBC  std::string              str_0xbc  (evidence: 0x006B84A0) // CONFLICT: multiple definitions at +0xBC
     // +0xBC  uint32_t                 subobj_0xBC_vtable  (evidence: 0x00401100) // CONFLICT: multiple definitions at +0xBC
     // +0xC0  int32_t                  count  (evidence: 0x00708D70, 0x0070AD00) // CONFLICT: multiple definitions at +0xC0
