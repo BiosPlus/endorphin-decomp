@@ -171,3 +171,85 @@ void __thiscall fn_007FF160(void* self, float* out, const float* in) {
     }
 }
 } // namespace lift_007FF160
+
+// [0x007FF3F0]
+namespace lift_007FF3F0 {
+// @name keaMatrix_pcSparse_vanilla::vfunc_4
+// @class keaMatrix_pcSparse_vanilla
+// @summary Solves a symmetric positive-definite 4x4-block sparse linear system via forward and backward substitution.
+// @field keaMatrix_pcSparse_vanilla +0x04 int32_t field_0x04
+// @field keaMatrix_pcSparse_vanilla +0x08 int32_t field_0x08
+// @field keaMatrix_pcSparse_vanilla +0x14 int32_t field_0x14
+// @field keaMatrix_pcSparse_vanilla +0x18 float* field_0x18
+// @field keaMatrix_pcSparse_vanilla +0x20 float** field_0x20
+void __thiscall fn_007FF3F0(void* self, float* x, const float* b) {
+    int32_t dim_pad = lift_field<int32_t>(self, 0x08);
+    if (x != b && dim_pad != 0) {
+        for (int32_t i = 0; i < dim_pad; ++i) {
+            x[i] = b[i];
+        }
+    }
+
+    int32_t nBlocks = lift_field<int32_t>(self, 0x14);
+    float* inv_diag = lift_field<float*>(self, 0x18);
+    float** blocks = lift_field<float**>(self, 0x20);
+
+    // Forward substitution
+    for (int32_t i = 0; i < nBlocks; ++i) {
+        float sum[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+        for (int32_t j = 0; j < i; ++j) {
+            float* blk = blocks[i * nBlocks + j];
+            if (blk != nullptr) {
+                float x0 = x[4 * j + 0];
+                float x1 = x[4 * j + 1];
+                float x2 = x[4 * j + 2];
+                float x3 = x[4 * j + 3];
+                sum[0] += blk[0] * x0 + blk[4] * x1 + blk[8] * x2 + blk[12] * x3;
+                sum[1] += blk[1] * x0 + blk[5] * x1 + blk[9] * x2 + blk[13] * x3;
+                sum[2] += blk[2] * x0 + blk[6] * x1 + blk[10] * x2 + blk[14] * x3;
+                sum[3] += blk[3] * x0 + blk[7] * x1 + blk[11] * x2 + blk[15] * x3;
+            }
+        }
+
+        float* diag = blocks[i * nBlocks + i];
+        for (int32_t k = 0; k < 4; ++k) {
+            float val = (x[4 * i + k] - sum[k]) * inv_diag[4 * i + k];
+            x[4 * i + k] = val;
+            for (int32_t m = k + 1; m < 4; ++m) {
+                sum[m] += diag[4 * k + m] * val;
+            }
+        }
+    }
+
+    // Backward substitution
+    for (int32_t i = nBlocks - 1; i >= 0; --i) {
+        float sum[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+        for (int32_t j = nBlocks - 1; j > i; --j) {
+            float* blk = blocks[j * nBlocks + i];
+            if (blk != nullptr) {
+                float x0 = x[4 * j + 0];
+                float x1 = x[4 * j + 1];
+                float x2 = x[4 * j + 2];
+                float x3 = x[4 * j + 3];
+                sum[0] += blk[0] * x0 + blk[1] * x1 + blk[2] * x2 + blk[3] * x3;
+                sum[1] += blk[4] * x0 + blk[5] * x1 + blk[6] * x2 + blk[7] * x3;
+                sum[2] += blk[8] * x0 + blk[9] * x1 + blk[10] * x2 + blk[11] * x3;
+                sum[3] += blk[12] * x0 + blk[13] * x1 + blk[14] * x2 + blk[15] * x3;
+            }
+        }
+
+        float* diag = blocks[i * nBlocks + i];
+        for (int32_t k = 3; k >= 0; --k) {
+            for (int32_t m = k + 1; m < 4; ++m) {
+                sum[k] += diag[4 * k + m] * x[4 * i + m];
+            }
+            x[4 * i + k] = (x[4 * i + k] - sum[k]) * inv_diag[4 * i + k];
+        }
+    }
+
+    int32_t dim_actual = lift_field<int32_t>(self, 0x04);
+    for (int32_t k = dim_actual; k < dim_pad; ++k) {
+        x[k] = 0.0f;
+    }
+}
+} // namespace lift_007FF3F0
