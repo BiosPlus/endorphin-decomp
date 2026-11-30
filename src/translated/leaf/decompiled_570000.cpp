@@ -6801,3 +6801,68 @@ void* __thiscall fn_005727C0(void* self) {
     return self;
 }
 } // namespace lift_005727C0
+
+// [0x005796E0] sub_005796E0 (237 bytes)
+namespace lift_005796E0 {
+extern void* __thiscall ext_00558C10(void* self);
+extern void* __thiscall ext_0059F5C0(void* self);
+extern uint8_t* __thiscall ext_00406FC0(uint8_t* self, const uint8_t* other);
+
+extern void* (__thiscall* mem_00924FE8)(void* self);
+extern void* (__thiscall* mem_00924FD4)(void* self, const char* str);
+extern float mem_0094423C;
+
+// @name Unknown::ctor_005796E0
+// @class Unknown
+// @summary Constructor-style init: calls base ctor, sets vftables, constructs std::string and RB-tree sentinel, initializes scalar fields, copy-assigns subobject at +0x16C from +0x5C, and returns this.
+// @field Unknown +0x00 uint32_t vftable
+// @field Unknown +0x04 uint32_t vftable_0x04
+// @field Unknown +0x5C uint8_t field_0x5C
+// @field Unknown +0x6C float field_0x6C
+// @field Unknown +0x70 uint8_t field_0x70
+// @field Unknown +0x73 uint8_t field_0x73
+// @field Unknown +0x78 float field_0x78
+// @field Unknown +0x84 uint32_t field_0x84
+// @field Unknown +0x88 uint32_t field_0x88
+// @field Unknown +0x16C uint8_t field_0x16C
+// @field Unknown +0x174 float field_0x174
+// @field Unknown +0x1D9 uint8_t field_0x1D9
+// @field Unknown +0x46C uint8_t field_0x46C
+// @field Unknown +0x488 uint32_t field_0x488
+// @field Unknown +0x48C uint32_t vftable_0x48C
+// @field Unknown +0x490 uint8_t field_0x490
+void* __thiscall fn_005796E0(void* self) {
+    ext_00558C10(self);
+
+    void* str46C = static_cast<uint8_t*>(self) + 0x46C;
+    lift_field<uint32_t>(self, 0x00) = 0x00957DAC;
+    lift_field<uint32_t>(self, 0x04) = 0x00957DA0;
+    mem_00924FE8(str46C);
+
+    void* tree490 = static_cast<uint8_t*>(self) + 0x490;
+    lift_field<uint32_t>(self, 0x48C) = 0x009577C0;
+    void* node = ext_0059F5C0(tree490);
+    lift_field<void*>(tree490, 0x04) = node;
+    lift_field<uint8_t>(node, 0x2D) = 1;
+    lift_field<void*>(node, 0x04) = node;
+    lift_field<void*>(node, 0x00) = node;
+    lift_field<void*>(node, 0x08) = node;
+    lift_field<uint32_t>(tree490, 0x08) = 0;
+
+    lift_field<float>(self, 0x78) = 1.0f;
+    lift_field<float>(self, 0x6C) = 1.0f;
+    lift_field<uint32_t>(self, 0x88) = 2;
+    lift_field<uint32_t>(self, 0x84) = 1;
+    lift_field<uint8_t>(self, 0x70) = 0;
+    lift_field<uint8_t>(self, 0x73) = 0;
+
+    ext_00406FC0(static_cast<uint8_t*>(self) + 0x16C, static_cast<const uint8_t*>(self) + 0x5C);
+
+    lift_field<float>(self, 0x174) = mem_0094423C;
+    lift_field<uint8_t>(self, 0x1D9) = 0;
+    mem_00924FD4(str46C, reinterpret_cast<const char*>(0x00928B5D));
+    lift_field<uint32_t>(self, 0x488) = 0;
+
+    return self;
+}
+} // namespace lift_005796E0
