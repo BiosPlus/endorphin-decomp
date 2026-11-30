@@ -718,6 +718,7 @@ struct Unknown_Fields {
     // +0xC   HGLOBAL field_0x0c (inner handle of the holder object; freed via GlobalFree if non-null)  (evidence: 0x007BD340) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    out_capacity_end  (evidence: 0x006664B0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint8_t*                 out_cursor  (evidence: 0x007C1F90) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void*                    owner  (evidence: 0x0071C7B0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uintptr_t                ownerB  (evidence: 0x007D5F50) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    pObj  (evidence: 0x006D8FD0) // CONFLICT: multiple definitions at +0xC
     // +0xC   int32_t field_0x0c (multiplier applied to the lower index of the pair)  (evidence: 0x007DD160) // CONFLICT: multiple definitions at +0xC

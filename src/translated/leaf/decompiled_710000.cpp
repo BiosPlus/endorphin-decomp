@@ -4574,3 +4574,24 @@ extern bool __fastcall fn_00711960(void* self, void* /*edx*/, const char* arg)
     return false;
 }
 } // namespace lift_00711960
+
+// [0x0071C7B0]
+namespace lift_0071C7B0 {
+extern void* ext_0077FB40(void* self);
+extern void __cdecl ext_006D80A0(void);
+
+// @name Unknown::getVec4dFromOwner
+// @class Unknown
+// @summary Copies the 32-byte (4 doubles) block at owner+0x738 into the output buffer and returns it.
+// @field Unknown +0x0c void* owner
+void* __fastcall sub_0071C7B0(void* self, void* /*edx*/, void* out)
+{
+    double tmp[4];
+    ext_0077FB40(tmp);
+    uint8_t* owner = *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(self) + 0xC);
+    std::memcpy(tmp, owner + 0x738, 32);
+    std::memcpy(out, tmp, 32);
+    ext_006D80A0();
+    return out;
+}
+} // namespace lift_0071C7B0
