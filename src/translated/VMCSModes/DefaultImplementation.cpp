@@ -2283,3 +2283,23 @@ void fn_004F9B30(void* self) {
     ext_004936C0(target);
 }
 } // namespace lift_004F9B30
+
+// [0x004FB3A0]
+namespace lift_004FB3A0 {
+// @name VMCSModes::DefaultImplementation::vfunc_59
+// @class VMCSModes::DefaultImplementation
+// @summary Selects index 1 on field_0x04 and tail-calls ext_00469060 on delegate_0x8.
+// @field VMCSModes::DefaultImplementation +0x04 void* field_0x04
+// @field VMCSModes::DefaultImplementation +0x08 void* delegate_0x8
+
+
+extern void __thiscall ext_004667A0(void* self, uint32_t index);
+extern void __thiscall ext_00469060(void* self);
+
+void __thiscall fn_004FB3A0(void* self) {
+    void* obj = lift_field<void*>(self, 0x04);
+    ext_004667A0(obj, 1);
+    void* delegate = lift_field<void*>(self, 0x08);
+    ext_00469060(delegate);
+}
+} // namespace lift_004FB3A0
