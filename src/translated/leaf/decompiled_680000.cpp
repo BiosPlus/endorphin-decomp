@@ -5381,3 +5381,57 @@ void __thiscall sub_00687660(uint8_t* self, void* arg1, void* dst) {
     }
 }
 } // namespace lift_00687660
+
+// [0x00687B40] sub_00687B40 (172 bytes)
+namespace lift_00687B40 {
+extern int mem_00924FE8; // MSVCP80 std::string::basic_string()
+extern int mem_00924FC0; // MSVCP80 std::operator==(const std::string&, const char*)
+extern int mem_00924FF4; // MSVCP80 std::string::~basic_string()
+
+extern void* __thiscall ext_0067A350(void* self, uint32_t a1, uint32_t a2);
+extern void* __thiscall ext_0063EFE0(void* self, const char* name);
+extern void __thiscall ext_00687660(void* self, void* arg1, void* dst);
+
+// @name sub_00687B40
+// @summary Constructor that initializes a subobject pointer, checks a property string against a literal, and resolves a string at +0x08.
+// @field Unknown +0x00 void* field_0x00
+// @field Unknown +0x04 uint8_t field_0x04
+// @field Unknown +0x08 std::string field_0x08
+void* __thiscall fn_00687B40(void* self, void* arg1, void* arg2, uint32_t arg3) {
+    using StrCtor = void (__thiscall*)(void* self);
+    using StrEqCStr = uint8_t (__cdecl*)(const void* str, const char* cstr);
+    using StrDtor = void (__thiscall*)(void* self);
+    using VFunc2 = void* (__thiscall*)(void* self, void* out);
+
+    auto strCtor = reinterpret_cast<StrCtor>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FE8)));
+    auto strEqCStr = reinterpret_cast<StrEqCStr>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FC0)));
+    auto strDtor = reinterpret_cast<StrDtor>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FF4)));
+
+    void* strField = static_cast<uint8_t*>(self) + 0x8;
+    strCtor(strField);
+
+    void* subobj = ext_0067A350(arg2, reinterpret_cast<uintptr_t>(arg1), arg3);
+    lift_field<void*>(self, 0x0) = subobj;
+
+    const char* propName = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0098D8CCu));
+    void* item = ext_0063EFE0(arg1, propName);
+
+    void** vtable = *reinterpret_cast<void***>(item);
+    auto vfunc2 = reinterpret_cast<VFunc2>(vtable[2]);
+
+    alignas(4) uint8_t tempStr[0x1C];
+    void* strPtr = vfunc2(item, tempStr);
+
+    const char* cmpLit = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0098D8C0u));
+    lift_field<uint8_t>(self, 0x4) = strEqCStr(strPtr, cmpLit);
+
+    strDtor(tempStr);
+
+    ext_00687660(subobj, arg1, strField);
+
+    return self;
+}
+} // namespace lift_00687B40
