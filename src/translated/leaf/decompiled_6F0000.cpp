@@ -6114,3 +6114,102 @@ void* __cdecl fn_006FED50(void* out_str, const char* path) {
     return out_str;
 }
 } // namespace lift_006FED50
+
+// [0x006F93E0] sub_006F93E0 (503 bytes)
+namespace lift_006F93E0 {
+void* __thiscall ext_007052F0(void* self);
+void* __thiscall ext_007111D0(void* self);
+void* __thiscall ext_007124C0(void* self);
+void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+int32_t __thiscall ext_00708B00(void* self, void* item);
+int32_t __cdecl ext_00712A20(int32_t arg);
+void __thiscall ext_00711DA0(void* self, uint32_t value);
+void __thiscall ext_00711D40(void* self, const char* name, void* owner, void* cb1, void* cb2);
+void* __fastcall ext_0071E680(void* self);
+void __thiscall ext_00711140(void* self, void* fn);
+bool __cdecl ext_006F78A0(uint32_t target, uint32_t* out);
+void* __cdecl ext_00712590(void* arg1, uint32_t arg2, uint32_t arg3, int32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7);
+int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+uint32_t __cdecl ext_006F90D0(int32_t idx);
+
+extern const char mem_00AAB8B8[];
+extern const char mem_00AAB8A8[];
+
+// @name Unknown::ctorInit_006F93E0
+// @class Unknown
+// @summary Initializes base object, property sub-objects, and two dynamic arrays populated from lookup tables, then returns self.
+// @field Unknown +0x00 uint32_t vfptr
+// @field Unknown +0xE0 uint32_t field_0xE0
+// @field Unknown +0xE8 uint8_t prop_0xE8
+// @field Unknown +0x168 uint32_t field_0x168
+// @field Unknown +0x170 uint8_t prop_0x170
+// @field Unknown +0x1F0 uint8_t field_0x1F0
+// @field Unknown +0x1F8 uint8_t subobj_0x1F8
+// @field Unknown +0x288 uint8_t arr_0x288
+// @field Unknown +0x2A0 uint8_t arr_0x2A0
+// @field Unknown +0x2B0 uint8_t field_0x2B0
+// @field Unknown +0x2B4 void* field_0x2B4
+void* __thiscall fn_006F93E0(void* self, uint32_t arg1) {
+    ext_007052F0(self);
+    lift_field<uint32_t>(self, 0x00) = 0x00993678;
+    lift_field<uint32_t>(self, 0xE0) = arg1;
+
+    void* propE8 = &lift_field<uint8_t>(self, 0xE8);
+    ext_007111D0(propE8);
+    lift_field<uint32_t>(propE8, 0x80) = 0;
+    lift_field<uint32_t>(propE8, 0x00) = 0x00994D90;
+
+    void* prop170 = &lift_field<uint8_t>(self, 0x170);
+    ext_007111D0(prop170);
+    lift_field<uint8_t>(prop170, 0x80) = 0;
+    lift_field<uint32_t>(prop170, 0x00) = 0x009935E0;
+
+    void* subobj1F8 = &lift_field<uint8_t>(self, 0x1F8);
+    ext_007124C0(subobj1F8);
+
+    void* arr288 = &lift_field<uint8_t>(self, 0x288);
+    ext_006D2130(arr288, 0x10, 0x4);
+    lift_field<void*>(arr288, 0x14) = &lift_field<uint8_t>(arr288, 0x10);
+
+    void* arr2A0 = &lift_field<uint8_t>(self, 0x2A0);
+    ext_006D2130(arr2A0, 0x10, 0x4);
+    lift_field<void*>(self, 0x2B4) = &lift_field<uint8_t>(self, 0x2B0);
+
+    lift_field<uint32_t>(self, 0x00) = 0x00994E64;
+    lift_field<uint8_t>(self, 0x1F0) = 1;
+    ext_00708B00(self, prop170);
+
+    int32_t val = ext_00712A20(0);
+    ext_00711DA0(prop170, static_cast<uint32_t>(val));
+    ext_00711D40(prop170, mem_00AAB8B8, self, reinterpret_cast<void*>(0x006C88B0), reinterpret_cast<void*>(0x006C8DF0));
+
+    lift_field<uint32_t>(self, 0x168) = 0;
+    ext_00708B00(self, propE8);
+    ext_00711DA0(propE8, 0);
+    ext_00711D40(propE8, mem_00AAB8A8, self, reinterpret_cast<void*>(0x006C8D30), reinterpret_cast<void*>(0x006C8C70));
+    ext_00711DA0(propE8, 6);
+
+    void* subPropE8 = ext_0071E680(propE8);
+    ext_00711140(subPropE8, reinterpret_cast<void*>(0x006F9740));
+
+    for (int32_t i = 0; i < 0xBF; ++i) {
+        uint32_t outVal = 0;
+        if (ext_006F78A0(static_cast<uint32_t>(i), &outVal)) {
+            void* item = ext_00712590(self, outVal, 0, -1, 1, 3, 0);
+            lift_field<int32_t>(item, 0x0C) = i;
+            int32_t count = lift_field<int32_t>(arr288, 0x00);
+            ext_006D2170(arr288, count, &item);
+        }
+    }
+
+    for (int32_t i = 0; i < 0x2C; ++i) {
+        uint32_t entry = ext_006F90D0(i);
+        void* item = ext_00712590(self, entry, 0, -1, 0xF, 3, 0);
+        lift_field<int32_t>(item, 0x0C) = i;
+        int32_t count = lift_field<int32_t>(arr2A0, 0x00);
+        ext_006D2170(arr2A0, count, &item);
+    }
+
+    return self;
+}
+} // namespace lift_006F93E0
