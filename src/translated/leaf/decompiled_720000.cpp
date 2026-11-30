@@ -3003,3 +3003,46 @@ void __thiscall fn_0072CE00(void* self) {
     lift_field<uint8_t>(base, 0x1B5) = 0;
 }
 } // namespace lift_0072CE00
+
+// [0x0072CBF0]
+namespace lift_0072CBF0 {
+// @name Unknown::ctor_0072CBF0
+// @class Unknown
+// @summary Constructs object by calling base constructor, initializing array at +0xF0 and subobjects at +0x108 and +0x15C, setting vtable 0x9969F0, and resetting state.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0xF0 void* field_0xF0
+// @field Unknown +0x104 void* field_0x104
+// @field Unknown +0x108 void* field_0x108
+// @field Unknown +0x154 int32_t field_0x154
+// @field Unknown +0x15C void* field_0x15C
+
+
+extern void* __fastcall ext_0079B9C0(void* self);
+void ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+void* ext_006B9D10(void* self);
+void ext_0072CE00(void* self);
+
+extern uint8_t mem_008BDCD2[];
+extern uint32_t mem_009969F0[];
+
+void* fn_0072CBF0(void* self) {
+    (void)&mem_008BDCD2;
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    ext_0079B9C0(self);
+
+    uint8_t* sub0 = base + 0xF0;
+    ext_006D2130(sub0, 16, 4);
+    *reinterpret_cast<void**>(sub0 + 0x14) = sub0 + 0x10;
+
+    ext_006B9D10(base + 0x108);
+
+    *reinterpret_cast<int32_t*>(base + 0x154) = 0;
+    ext_006B9D10(base + 0x15C);
+
+    *reinterpret_cast<void**>(base) = static_cast<void*>(mem_009969F0);
+    ext_0072CE00(self);
+
+    return self;
+}
+} // namespace lift_0072CBF0
