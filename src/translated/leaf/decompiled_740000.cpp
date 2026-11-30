@@ -1218,3 +1218,32 @@ void fn_0074F6B0(void* self) {
     ext_00782D30(arr);
 }
 } // namespace lift_0074F6B0
+
+// [0x0074B010]
+namespace lift_0074B010 {
+extern void* __thiscall ext_0074AE00(void* self, uint32_t a, uint32_t b, uint32_t c);
+extern void* __thiscall ext_0074AE20(void* self, const void* src);
+extern void __cdecl ext_006D80A0(void);
+
+// @name getThreeFieldRecordAt
+// @summary Initializes a temporary 16-byte record, populates its first three dwords from three parallel arrays at index, copies it to out, calls cleanup, and returns out.
+// @field self +0x24 uint32_t* field_0x24
+// @field self +0x3c uint32_t* field_0x3c
+// @field self +0x54 uint32_t* field_0x54
+void* __thiscall fn_0074B010(void* self, void* out, uint32_t index) {
+    uint32_t temp[4];
+    ext_0074AE00(temp, 0, 0, 0);
+
+    uint32_t* arr0 = *lift_field<uint32_t**>(self, 0x24);
+    uint32_t* arr1 = *lift_field<uint32_t**>(self, 0x3c);
+    uint32_t* arr2 = *lift_field<uint32_t**>(self, 0x54);
+
+    temp[0] = arr0[index];
+    temp[1] = arr1[index];
+    temp[2] = arr2[index];
+
+    ext_0074AE20(out, temp);
+    ext_006D80A0();
+    return out;
+}
+} // namespace lift_0074B010
