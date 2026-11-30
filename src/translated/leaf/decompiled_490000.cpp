@@ -5677,3 +5677,57 @@ extern void* __cdecl fn_0049D270(void* range, void* a2, const char* a3, const ch
     return acc;
 }
 } // namespace lift_0049D270
+
+// [0x00496220]
+namespace lift_00496220 {
+extern int32_t __thiscall ext_00494830(void* self);
+extern void* __thiscall ext_00495320(void* self, int32_t index);
+extern void ext_00496150(void* src, void* vec);
+extern void __thiscall ext_0041A920(void* self, const uint32_t* valuePtr);
+extern void __thiscall ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+extern void ext_006A5C5C(void* ptr);
+extern void (*mem_00925134)(void);
+
+// @name Unknown::rebuildFromChildRange_00496220
+// @class Unknown
+// @summary Erases [first,last) from the vector at this+0x18, then if the child at index this+0x04 exists, collects its range via ext_00496150 and push_backs each element back into the vector, freeing the temporary buffer.
+// @field Unknown +0x04 int32_t field_0x04
+// @field Unknown +0x18 void* field_0x18
+// @field Unknown +0x1C int32_t* field_0x1C
+// @field Unknown +0x20 int32_t* field_0x20
+void __thiscall fn_00496220(void* self) {
+    struct TempVector {
+        void* reserved;
+        uint32_t* begin;
+        uint32_t* end;
+        uint32_t* cap;
+    };
+
+    auto* base = static_cast<uint8_t*>(self);
+    void* vec = base + 0x18;
+    (void)&mem_00925134;  // CRT _invalid_parameter_noinfo guard (failure path only, omitted)
+
+    void* out[2] = {nullptr, nullptr};
+    ext_00596660(vec, out, vec,
+                 *reinterpret_cast<int32_t**>(base + 0x1C), vec,
+                 *reinterpret_cast<int32_t**>(base + 0x20));
+
+    int32_t index = *reinterpret_cast<int32_t*>(base + 0x04);
+    if (index < ext_00494830(self)) {
+        void* obj = ext_00495320(self, index);
+        if (obj != nullptr) {
+            TempVector tmp{};
+            ext_00496150(static_cast<uint8_t*>(obj) + 0x7C, &tmp);
+
+            for (uint32_t* cur = tmp.begin; cur != tmp.end; ++cur) {
+                uint32_t value = *cur;
+                ext_0041A920(vec, &value);
+            }
+
+            if (tmp.begin != nullptr) {
+                ext_006A5C5C(tmp.begin);
+            }
+        }
+    }
+}
+} // namespace lift_00496220
