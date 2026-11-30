@@ -4827,3 +4827,57 @@ extern void __thiscall fn_00791E10(void* self) {
     }
 }
 } // namespace lift_00791E10
+
+// [0x00791400] sub_00791400 (525 bytes)
+namespace lift_00791400 {
+extern const double mem_00993840;
+
+// @name Unknown::copyAndDeriveFromSource_00791400
+// @class Unknown
+// @summary Copies 32 dwords from src into self+0xe8..+0x167, then stores derived doubles (3x and 2x of copied values) and qword copies at +0x1c8..+0x227.
+// @field Unknown +0x5c uint32_t field_0x5c
+// @field Unknown +0xe8 double field_0xe8
+// @field Unknown +0xf0 double field_0xf0
+// @field Unknown +0xf8 uint64_t field_0xf8
+// @field Unknown +0x108 double field_0x108
+// @field Unknown +0x110 double field_0x110
+// @field Unknown +0x118 uint64_t field_0x118
+// @field Unknown +0x128 double field_0x128
+// @field Unknown +0x130 double field_0x130
+// @field Unknown +0x138 uint64_t field_0x138
+// @field Unknown +0x148 double field_0x148
+// @field Unknown +0x150 double field_0x150
+// @field Unknown +0x158 uint64_t field_0x158
+// @field Unknown +0x1c8 double field_0x1c8
+// @field Unknown +0x1d0 double field_0x1d0
+// @field Unknown +0x1d8 uint64_t field_0x1d8
+// @field Unknown +0x1e0 double field_0x1e0
+// @field Unknown +0x1e8 double field_0x1e8
+// @field Unknown +0x1f0 uint64_t field_0x1f0
+// @field Unknown +0x1f8 double field_0x1f8
+// @field Unknown +0x200 double field_0x200
+// @field Unknown +0x208 uint64_t field_0x208
+// @field Unknown +0x210 double field_0x210
+// @field Unknown +0x218 double field_0x218
+// @field Unknown +0x220 uint64_t field_0x220
+void fn_00791400(void* self, const void* src) {
+    // Copy 32 dwords: self[0xe8 + 4*i] = src[4*i], applied in ascending order.
+    for (ptrdiff_t i = 0; i < 32; ++i) {
+        lift_field<uint32_t>(self, 0xe8 + 4 * i) = lift_field<uint32_t>(src, 4 * i);
+    }
+
+    lift_field<double>(self, 0x1c8) = lift_field<double>(self, 0xe8) * mem_00993840;
+    lift_field<double>(self, 0x1d0) = lift_field<double>(self, 0xf0) + lift_field<double>(self, 0xf0);
+    lift_field<uint64_t>(self, 0x1d8) = lift_field<uint64_t>(self, 0xf8);
+    lift_field<double>(self, 0x1e0) = lift_field<double>(self, 0x108) * mem_00993840;
+    lift_field<double>(self, 0x1e8) = lift_field<double>(self, 0x110) + lift_field<double>(self, 0x110);
+    lift_field<uint64_t>(self, 0x1f0) = lift_field<uint64_t>(self, 0x118);
+    lift_field<double>(self, 0x1f8) = lift_field<double>(self, 0x128) * mem_00993840;
+    lift_field<double>(self, 0x200) = lift_field<double>(self, 0x130) + lift_field<double>(self, 0x130);
+    lift_field<uint64_t>(self, 0x208) = lift_field<uint64_t>(self, 0x138);
+    lift_field<double>(self, 0x210) = lift_field<double>(self, 0x148) * mem_00993840;
+    lift_field<double>(self, 0x218) = lift_field<double>(self, 0x150) + lift_field<double>(self, 0x150);
+    lift_field<uint64_t>(self, 0x220) = lift_field<uint64_t>(self, 0x158);
+    lift_field<uint32_t>(self, 0x5c) = 1;
+}
+} // namespace lift_00791400
