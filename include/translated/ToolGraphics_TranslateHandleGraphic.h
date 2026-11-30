@@ -11,6 +11,11 @@
 namespace lifted_layout {
 struct ToolGraphics_TranslateHandleGraphic_Fields {
     // +0x0   void*                    vtable  (evidence: 0x0054A860)
+    // +0x4   float                    field_0x4  (evidence: 0x0054A8F0)
+    // +0x8   float                    field_0x8  (evidence: 0x0054A8F0)
+    // +0xC   float                    field_0xc  (evidence: 0x0054A8F0)
+    // +0x10  int32_t                  field_0x10  (evidence: 0x0054A8F0)
+    // +0x14  uint8_t                  field_0x14  (evidence: 0x0054A8F0)
     // +0x18  void*                    quadric  (evidence: 0x0054A860)
 };
 } // namespace lifted_layout
