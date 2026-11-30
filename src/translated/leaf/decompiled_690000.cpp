@@ -4529,3 +4529,16 @@ void fn_00695E40(void* self, void* owner) {
     ext_00493D90(&tmp);
 }
 } // namespace lift_00695E40
+
+// [0x006936A0] sub_006936A0 (21 bytes)
+namespace lift_006936A0 {
+// Known callee 0x0067BA20: Unknown::rotateVec3ByAxisAngle_0067BA20 (Builds a zeroed quaternion from (axis, angle) via Quat::setAxisAngle, then rotates the float[3] at self by it.)
+extern void ext_0067BA20(void* self, const float* axis, float angle);
+
+// @name Unknown::rotateVec3ByAxisAngleThunk_006936A0
+// @class Unknown
+// @summary Forwards (axis, angle) to rotateVec3ByAxisAngle_0067BA20 on the same self, passing the angle as a float.
+void fn_006936A0(void* self, const float* axis, float angle) {
+    ext_0067BA20(self, axis, angle);
+}
+} // namespace lift_006936A0
