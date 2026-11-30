@@ -6691,3 +6691,88 @@ uint32_t __thiscall fn_00419CD0(void* self) {
     return 1;
 }
 } // namespace lift_00419CD0
+
+// [0x00413480] sub_00413480 (282 bytes)
+namespace lift_00413480 {
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* p);
+// IAT slots: MSVCR80!_invalid_parameter_noinfo, MFC80!ord_578 (thiscall, no args),
+// MSVCP80 basic_string<char> dtor (thiscall, no args).
+extern int mem_00925134;
+extern int mem_009242F4;
+extern int mem_00924FF4;
+
+// @name Unknown::dtor_00413480
+// @class Unknown
+// @summary Destructor: releases each owned element (virtual deleting dtor), frees the element array, destroys a string array (stride 0x1C), and destroys two embedded members.
+// @field Unknown +0x00 void* vptr
+// @field Unknown +0x08 void** vecBegin
+// @field Unknown +0x0C void** vecEnd
+// @field Unknown +0x10 void* vecCapEnd
+// @field Unknown +0x18 uint8_t field_0x18
+// @field Unknown +0x1C uint8_t field_0x1C
+// @field Unknown +0x24 uint8_t* strBegin
+// @field Unknown +0x28 uint8_t* strEnd
+// @field Unknown +0x2C uint8_t field_0x2C
+void fn_00413480(void* self) {
+    // SEH frame setup/teardown (push -1 / __except_handler / fs:[0] restore) is compiler boilerplate and omitted.
+    using ThisCall0Slot = void (__thiscall**)(void*);
+    using ThisCall1Fn = void (__thiscall*)(void*, int);
+
+    auto const invalid_parameter = [] {
+        (*reinterpret_cast<void (**)(void)>(&mem_00925134))();
+    };
+    auto const addr = [](const void* p) { return reinterpret_cast<uintptr_t>(p); };
+
+    lift_field<void*>(self, 0x00) = reinterpret_cast<void*>(uintptr_t{0x0092C1B4});
+
+    // Vector-like range at self+0x08 (begin) / self+0x0C (end); assert-style checks begin <= end.
+    if (!(addr(lift_field<void**>(self, 0x08)) <= addr(lift_field<void**>(self, 0x0C))))
+        invalid_parameter();
+
+    void** cur = lift_field<void**>(self, 0x08);
+    for (;;) {
+        if (!(addr(lift_field<void**>(self, 0x08)) <= addr(lift_field<void**>(self, 0x0C))))
+            invalid_parameter();
+        if (cur == lift_field<void**>(self, 0x0C))
+            break;
+        if (!(addr(cur) < addr(lift_field<void**>(self, 0x0C))))
+            invalid_parameter();
+
+        void* obj = *cur;
+        if (obj != nullptr) {
+            // Virtual deleting destructor: obj->vtbl[0](1)
+            void** vtbl = *reinterpret_cast<void***>(obj);
+            reinterpret_cast<ThisCall1Fn>(vtbl[0])(obj, 1);
+        }
+
+        if (!(addr(cur) < addr(lift_field<void**>(self, 0x0C))))
+            invalid_parameter();
+        cur = reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(cur) + 4);
+    }
+
+    // Destroy string array [strBegin, strEnd) with stride 0x1C, then free its storage.
+    uint8_t* strBegin = lift_field<uint8_t*>(self, 0x24);
+    if (strBegin != nullptr) {
+        uint8_t* strEnd = lift_field<uint8_t*>(self, 0x28);
+        for (uint8_t* p = strBegin; p != strEnd; p += 0x1C)
+            (*reinterpret_cast<ThisCall0Slot>(&mem_00924FF4))(p);
+        ext_006A5C5C(lift_field<void*>(self, 0x24));
+    }
+    lift_field<void*>(self, 0x24) = nullptr;
+    lift_field<void*>(self, 0x28) = nullptr;
+    lift_field<void*>(self, 0x2C) = nullptr;
+
+    // Destroy embedded members at +0x1C then +0x18 via MFC80!ord_578 (thiscall, no args).
+    (*reinterpret_cast<ThisCall0Slot>(&mem_009242F4))(lift_field<void*>(self, 0x1C));
+    (*reinterpret_cast<ThisCall0Slot>(&mem_009242F4))(lift_field<void*>(self, 0x18));
+
+    // Free the element array (original begin pointer), then clear begin/end/cap.
+    void* begin = lift_field<void*>(self, 0x08);
+    if (begin != nullptr)
+        ext_006A5C5C(begin);
+    lift_field<void*>(self, 0x08) = nullptr;
+    lift_field<void*>(self, 0x0C) = nullptr;
+    lift_field<void*>(self, 0x10) = nullptr;
+}
+} // namespace lift_00413480
