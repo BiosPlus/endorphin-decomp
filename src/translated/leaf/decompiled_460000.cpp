@@ -6862,3 +6862,41 @@ void __thiscall fn_00463710(void* self) {
     mfc_dtor(&str3);
 }
 } // namespace lift_00463710
+
+// [0x0046FEA0]
+namespace lift_0046FEA0 {
+// @name sub_0046FEA0
+// @summary Clamps the input float against ext_0046F860, updates field +0x138 on +0xf8, stores at +0x1cc on (+0xcc)->+0x26c, and scales items if changed beyond epsilon.
+// @field Self +0xcc void* field_0xcc
+// @field Self +0xf8 void* field_0xf8
+// @field SubObj0xf8 +0x138 float field_0x138
+// @field SubObj0xcc +0x26c void* field_0x26c
+// @field TargetObj +0x1cc float field_0x1cc
+
+    float __thiscall ext_0046F860(void* self);
+    void __thiscall ext_0065D0A0(void* self, float value);
+    bool __cdecl ext_0056B670(double a, double b, double eps);
+    void __thiscall ext_00478030(void* self, float arg0, float arg1);
+    extern double mem_00A31AC8;
+
+void __thiscall fn_0046FEA0(void* self, float arg0) {
+    float maxVal = ext_0046F860(self);
+    if (maxVal < arg0) {
+        arg0 = maxVal;
+    }
+
+    void* objF8 = lift_field<void*>(self, 0xf8);
+    float prevVal = lift_field<float>(objF8, 0x138);
+    ext_0065D0A0(objF8, arg0);
+
+    void* objCC = lift_field<void*>(self, 0xcc);
+    void* target = lift_field<void*>(objCC, 0x26c);
+    lift_field<float>(target, 0x1cc) = arg0;
+
+    if (!ext_0056B670(static_cast<double>(arg0), static_cast<double>(prevVal), mem_00A31AC8)) {
+        void* objCC2 = lift_field<void*>(self, 0xcc);
+        void* target2 = lift_field<void*>(objCC2, 0x26c);
+        ext_00478030(target2, arg0, prevVal);
+    }
+}
+} // namespace lift_0046FEA0
