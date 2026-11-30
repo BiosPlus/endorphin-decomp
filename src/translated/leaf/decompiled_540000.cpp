@@ -5253,3 +5253,73 @@ extern void* __thiscall fn_00541410(void* self, void* arg0, uint8_t arg1) {
     return arg0;
 }
 } // namespace lift_00541410
+
+// [0x0054FE50] sub_0054FE50 (618 bytes)
+namespace lift_0054FE50 {
+extern void* mem_009254D4;
+extern void* mem_00925490;
+extern void* mem_0092549C;
+extern void* mem_00925498;
+extern void* mem_00925488;
+
+// @name Unknown::drawIndexedPrimitivesWithNormalsAndTexCoords
+// @class Unknown
+// @summary Immediate-mode OpenGL draw of index-referenced primitives (tri, quad, or polygon) with per-vertex texture coordinates and normals.
+// @field Unknown +0x0c int primitiveCount
+// @field Unknown +0x10 void** vertexTable
+// @field Unknown +0x14 int** primitives
+// @field Unknown +0x18 void** normalTable
+// @field Unknown +0x1c int** normalIndices
+// @field Unknown +0x20 void** texCoordTable
+// @field Unknown +0x24 int** texCoordIndices
+void fn_0054FE50(void* self) {
+    using BeginFn = void(__stdcall*)(unsigned int);
+    using VecFn = void(__stdcall*)(const void*);
+    using EndFn = void(__stdcall*)();
+
+    auto* base = reinterpret_cast<unsigned char*>(self);
+    const int count = *reinterpret_cast<int*>(base + 0x0c);
+    if (count <= 0) {
+        return;
+    }
+
+    auto glTexCoord2fv = *reinterpret_cast<VecFn*>(&mem_009254D4);
+    auto glBegin = *reinterpret_cast<BeginFn*>(&mem_00925490);
+    auto glNormal3fv = *reinterpret_cast<VecFn*>(&mem_0092549C);
+    auto glVertex3fv = *reinterpret_cast<VecFn*>(&mem_00925498);
+    auto glEnd = *reinterpret_cast<EndFn*>(&mem_00925488);
+
+    void** vertexTable = *reinterpret_cast<void***>(base + 0x10);
+    int** primitives = *reinterpret_cast<int***>(base + 0x14);
+    void** normalTable = *reinterpret_cast<void***>(base + 0x18);
+    int** normalIndices = *reinterpret_cast<int***>(base + 0x1c);
+    void** texCoordTable = *reinterpret_cast<void***>(base + 0x20);
+    int** texCoordIndices = *reinterpret_cast<int***>(base + 0x24);
+
+    for (int i = 0; i < count; ++i) {
+        int* prim = primitives[i];
+        const int type = prim[0];
+
+        unsigned int mode = 0;
+        if (type == 3) {
+            mode = 4; // GL_TRIANGLES
+        } else if (type == 4) {
+            mode = 7; // GL_QUADS
+        } else if (type > 4) {
+            mode = 9; // GL_POLYGON
+        } else {
+            continue;
+        }
+
+        glBegin(mode);
+        int* texIdx = texCoordIndices[i];
+        int* normIdx = normalIndices[i];
+        for (int k = 0; k < type; ++k) {
+            glTexCoord2fv(texCoordTable[texIdx[k]]);
+            glNormal3fv(normalTable[normIdx[k]]);
+            glVertex3fv(vertexTable[prim[k + 1]]);
+        }
+        glEnd();
+    }
+}
+} // namespace lift_0054FE50
