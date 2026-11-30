@@ -5275,3 +5275,24 @@ void* fn_006BA200(void* self, uint32_t arg) {
     return self;
 }
 } // namespace lift_006BA200
+
+// [0x006BA220] sub_006BA220 (64 bytes)
+namespace lift_006BA220 {
+extern void __thiscall ext_006B9920(void* ecx);
+// Known callee 0x006B9C10: Unknown::appendBytes_006B9C10 (Appends len bytes from src to the object's buffer (in place if they fit, else via a temp copy and ext_006B9B90), NUL-terminates, and returns 0; returns 1 early when ext_006B9940 reports failure.)
+extern uint32_t __thiscall ext_006B9C10(void* self, uint32_t len, uint32_t src);
+
+// @name Unknown::appendString_006BA220
+// @class Unknown
+// @summary Appends a NUL-terminated string to the object; a NULL string triggers the ext_006B9920 path instead. Returns the object pointer.
+void* __thiscall fn_006BA220(void* ecx, const char* str) {
+    if (str == nullptr) {
+        ext_006B9920(ecx);
+        return ecx;
+    }
+
+    const uint32_t len = static_cast<uint32_t>(std::strlen(str));
+    ext_006B9C10(ecx, len,static_cast<uint32_t>(reinterpret_cast<uintptr_t>(str)));
+    return ecx;
+}
+} // namespace lift_006BA220
