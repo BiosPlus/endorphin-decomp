@@ -9698,3 +9698,48 @@ void fn_0050B490(void* first, void* last) {
     }
 }
 } // namespace lift_0050B490
+
+// [0x0050C3B0] sub_0050C3B0 (200 bytes)
+namespace lift_0050C3B0 {
+// 36-byte heap entry: std::string key at +0x04, float at +0x20.
+struct Entry36 {
+    uint8_t raw[36];
+};
+
+// Known callee 0x0050A930: std::_Pop_heap<Entry36> (Copies *first into *dest, sifts a copy of value into the max-heap [first, last) via sub_0050A800, then destroys value.)
+extern void ext_0050A930(void* first, void* last, void* dest, Entry36 value);
+
+// Import slot holding the address of the MSVC std::string copy constructor (thiscall, 1 stack arg).
+extern int mem_00924FE0;
+
+// @name std::_Pop_heap<Entry36>
+// @summary Pops the max entry of the Entry36 heap [first, last): moves the last element's copy to the front via _Pop_heap and sifts it down, repeating while more than one element remains.
+// @field Entry36 +0x04 std::string field_0x04
+// @field Entry36 +0x20 float field_0x20
+void fn_0050C3B0(void* first_arg, void* last_arg) {
+    using CopyCtorFn = void(__thiscall*)(void* self, const void* other);
+    auto copy_ctor = reinterpret_cast<CopyCtorFn>(mem_00924FE0);
+
+    uint8_t* first = static_cast<uint8_t*>(first_arg);
+    uint8_t* last = static_cast<uint8_t*>(last_arg);
+
+    // count = (last - first) / 36 (signed, truncating); nothing to do unless count > 1.
+    std::ptrdiff_t count = (last - first) / 36;
+    if (count <= 1) {
+        return;
+    }
+
+    uint8_t* hole = last - 36;
+    do {
+        // Value copy of the element at hole: string copy-constructed, float copied by value.
+        Entry36 value{};
+        copy_ctor(value.raw + 0x04, hole + 0x04);
+        *reinterpret_cast<float*>(value.raw + 0x20) = *reinterpret_cast<float*>(hole + 0x20);
+
+        ext_0050A930(first, hole, hole, value);
+
+        hole -= 36;
+        count = (hole + 36 - first) / 36;
+    } while (count > 1);
+}
+} // namespace lift_0050C3B0
