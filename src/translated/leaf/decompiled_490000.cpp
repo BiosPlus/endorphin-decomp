@@ -6674,3 +6674,124 @@ void fn_00495F90(void* out_vec, const void* target_name, void* container) {
     }
 }
 } // namespace lift_00495F90
+
+// [0x0049FF90]
+namespace lift_0049FF90 {
+void __thiscall ext_004EB9B0(void* self);
+void __thiscall ext_00661980(void* self);
+uint32_t __thiscall ext_0049CF20(void* self);
+uint32_t __thiscall ext_0049CF40(void* self);
+extern uint32_t mem_00924FE8;
+
+// @name Unknown::ctor_0049FF90
+// @class Unknown
+// @summary Constructor setting vtables, initializing embedded subobjects, std::string members, list/tree heads, and scalar fields.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x04 uint8_t field_0x04
+// @field Unknown +0x08 uint32_t subobj_0x08_vtable
+// @field Unknown +0x10 uint32_t subobj_0x10_vtable
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x18 uint32_t field_0x18
+// @field Unknown +0x1C std::string str_0x1C
+// @field Unknown +0x3C uint32_t field_0x3C
+// @field Unknown +0x40 uint32_t field_0x40
+// @field Unknown +0x44 uint32_t field_0x44
+// @field Unknown +0x48 std::string str_0x48
+// @field Unknown +0x64 uint8_t field_0x64
+// @field Unknown +0x65 uint8_t field_0x65
+// @field Unknown +0x68 uint32_t field_0x68
+// @field Unknown +0x6C uint8_t field_0x6C
+// @field Unknown +0x70 std::string str_0x70
+// @field Unknown +0x8C std::string str_0x8C
+// @field Unknown +0xA8 std::string str_0xA8
+// @field Unknown +0xC4 uint32_t field_0xC4
+// @field Unknown +0xC8 uint32_t field_0xC8
+// @field Unknown +0xCC uint32_t field_0xCC
+// @field Unknown +0xD0 uint32_t field_0xD0
+// @field Unknown +0xD4 uint32_t field_0xD4
+// @field Unknown +0xD8 uint32_t field_0xD8
+// @field Unknown +0xDC uint32_t field_0xDC
+// @field Unknown +0xE0 uint32_t field_0xE0
+// @field Unknown +0xE4 uint32_t field_0xE4
+// @field Unknown +0xE8 float field_0xE8
+// @field Unknown +0xEC float field_0xEC
+// @field Unknown +0xF0 float field_0xF0
+// @field Unknown +0xF4 float field_0xF4
+// @field Unknown +0xF8 uint32_t field_0xF8
+// @field Unknown +0xFC uint32_t field_0xFC
+// @field Unknown +0x100 std::string str_0x100
+// @field Unknown +0x120 uint32_t field_0x120
+// @field Unknown +0x124 uint32_t field_0x124
+// @field Unknown +0x128 uint32_t field_0x128
+// @field Unknown +0x12C uint32_t field_0x12C
+// @field Unknown +0x130 uint32_t field_0x130
+// @field Unknown +0x134 uint32_t field_0x134
+void* __thiscall fn_0049FF90(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+    using StringDefaultCtor = void(__thiscall*)(void*);
+    auto string_ctor = reinterpret_cast<StringDefaultCtor>(static_cast<uintptr_t>(mem_00924FE8));
+
+    *reinterpret_cast<uint8_t*>(base + 0x4) = 1;
+    *reinterpret_cast<uint32_t*>(base + 0x0) = 0x00940484u;
+
+    uint8_t* sub_08 = base + 0x8;
+    ext_004EB9B0(sub_08);
+
+    uint8_t* sub_10 = base + 0x10;
+    ext_00661980(sub_10);
+
+    *reinterpret_cast<uint32_t*>(base + 0x14) = 0x0093F18Cu;
+    *reinterpret_cast<uint32_t*>(base + 0x18) = 0x0093F964u;
+
+    *reinterpret_cast<uint32_t*>(base + 0x0) = 0x009405E8u;
+    *reinterpret_cast<uint32_t*>(sub_08) = 0x0094054Cu;
+    *reinterpret_cast<uint32_t*>(sub_10) = 0x009404F4u;
+    *reinterpret_cast<uint32_t*>(base + 0x14) = 0x009404ECu;
+    *reinterpret_cast<uint32_t*>(base + 0x18) = 0x009404E0u;
+
+    string_ctor(base + 0x1C);
+    *reinterpret_cast<uint32_t*>(base + 0x3C) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x40) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x44) = 0;
+
+    string_ctor(base + 0x48);
+    *reinterpret_cast<uint8_t*>(base + 0x64) = 0;
+    *reinterpret_cast<uint8_t*>(base + 0x65) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x68) = 1;
+    *reinterpret_cast<uint8_t*>(base + 0x6C) = 0;
+
+    string_ctor(base + 0x70);
+    string_ctor(base + 0x8C);
+    string_ctor(base + 0xA8);
+
+    uint8_t* sub_c4 = base + 0xC4;
+    *reinterpret_cast<uint32_t*>(sub_c4 + 0x4) = ext_0049CF20(sub_c4);
+    *reinterpret_cast<uint32_t*>(sub_c4 + 0x8) = 0;
+
+    uint8_t* sub_d0 = base + 0xD0;
+    *reinterpret_cast<uint32_t*>(sub_d0 + 0x4) = ext_0049CF20(sub_d0);
+    *reinterpret_cast<uint32_t*>(sub_d0 + 0x8) = 0;
+
+    uint8_t* sub_dc = base + 0xDC;
+    *reinterpret_cast<uint32_t*>(sub_dc + 0x4) = ext_0049CF40(sub_dc);
+    *reinterpret_cast<uint32_t*>(sub_dc + 0x8) = 0;
+
+    *reinterpret_cast<float*>(base + 0xF4) = 0.0f;
+    *reinterpret_cast<float*>(base + 0xF0) = 0.0f;
+    *reinterpret_cast<float*>(base + 0xEC) = 0.0f;
+    *reinterpret_cast<float*>(base + 0xE8) = 0.0f;
+    *reinterpret_cast<uint32_t*>(base + 0xF8) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0xFC) = 0;
+
+    string_ctor(base + 0x100);
+
+    *reinterpret_cast<uint32_t*>(base + 0x120) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x124) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x128) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x12C) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x130) = 1;
+    *reinterpret_cast<uint32_t*>(base + 0x134) = 0xFFFFFFFFu;
+
+    return self;
+}
+} // namespace lift_0049FF90
