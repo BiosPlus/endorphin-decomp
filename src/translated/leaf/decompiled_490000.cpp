@@ -7393,3 +7393,148 @@ void __stdcall sub_0049CCE0(void* os, const void* value, const void* label) {
     }
 }
 } // namespace lift_0049CCE0
+
+// [0x00494100]
+namespace lift_00494100 {
+void* __thiscall ext_004AFF30(void* self, const void* src);
+void __thiscall ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+void __thiscall ext_0050ED40(void* self, uint32_t count);
+int __thiscall ext_0041CD60(void* self);
+void* __cdecl ext_00494070(uint32_t mask, void* obj);
+void __thiscall ext_005A6300(void* self, const uint32_t* target);
+extern uintptr_t mem_00925134;
+
+// @name filterObjectVector
+// @summary Filters and transforms a vector of object pointers according to flag masks, optional ancestor/type promotion, max count, and root-ancestor containment.
+// @field Self +0x00 uint32_t flags
+// @field Self +0x04 uint32_t maxCount
+// @field Self +0x08 void* rootAncestor
+void __thiscall fn_00494100(void* self, const void* src, void* dst, uint8_t flag) {
+    uint32_t flags = lift_field<uint32_t>(self, 0x00);
+    uint32_t maxCount = lift_field<uint32_t>(self, 0x04);
+    void* rootAncestor = lift_field<void*>(self, 0x08);
+
+    if ((flags == 0xFFFFFFFFu || (flags & 1u) != 0u) &&
+        maxCount == 0u &&
+        rootAncestor == nullptr &&
+        flag == 0u) {
+        ext_004AFF30(dst, src);
+        return;
+    }
+
+    auto invalid_param = []() {
+        reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+    };
+
+    void* out[2] = {nullptr, nullptr};
+    int32_t* dstEnd = lift_field<int32_t*>(dst, 0x08);
+    int32_t* dstBegin = lift_field<int32_t*>(dst, 0x04);
+    if (dstBegin > dstEnd) {
+        invalid_param();
+    }
+    dstBegin = lift_field<int32_t*>(dst, 0x04);
+    if (dstBegin > lift_field<int32_t*>(dst, 0x08)) {
+        invalid_param();
+    }
+    ext_00596660(dst, out, dst, dstBegin, dst, dstEnd);
+
+    if (flags == 0u) {
+        return;
+    }
+
+    int32_t* srcBegin = lift_field<int32_t*>(src, 0x04);
+    uint32_t count = 0u;
+    if (srcBegin != nullptr) {
+        int32_t* srcEnd = lift_field<int32_t*>(src, 0x08);
+        count = static_cast<uint32_t>((reinterpret_cast<intptr_t>(srcEnd) - reinterpret_cast<intptr_t>(srcBegin)) >> 2);
+    }
+    ext_0050ED40(dst, count);
+
+    int32_t* it = lift_field<int32_t*>(src, 0x04);
+    if (it > lift_field<int32_t*>(src, 0x08)) {
+        invalid_param();
+    }
+
+    for (;;) {
+        int32_t* srcEnd = lift_field<int32_t*>(src, 0x08);
+        if (lift_field<int32_t*>(src, 0x04) > srcEnd) {
+            invalid_param();
+        }
+        if (it == srcEnd) {
+            break;
+        }
+
+        uint32_t limit = lift_field<uint32_t>(self, 0x04);
+        if (limit != 0u && static_cast<uint32_t>(ext_0041CD60(dst)) >= limit) {
+            break;
+        }
+
+        if (it >= lift_field<int32_t*>(src, 0x08)) {
+            invalid_param();
+        }
+
+        void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(*it)));
+        if (obj != nullptr) {
+            uint32_t curFlags = lift_field<uint32_t>(self, 0x00);
+            if (((curFlags >> 12) & 1u) == 0u || flag != 0u) {
+                void* found = ext_00494070(0xC0u, obj);
+                if (found != nullptr) {
+                    obj = found;
+                }
+            }
+
+            if ((lift_field<uint32_t>(self, 0x00) & 1u) == 0u) {
+                auto vtable = *reinterpret_cast<uintptr_t**>(obj);
+                auto getFlags = reinterpret_cast<uint32_t(__thiscall*)(void*)>(vtable[0x50 / 4]);
+                uint32_t objFlags = getFlags(obj);
+                curFlags = lift_field<uint32_t>(self, 0x00);
+                if ((objFlags & curFlags) == 0u) {
+                    if (((curFlags >> 13) & 1u) == 0u) {
+                        goto next_iter;
+                    }
+                    uint32_t mask = 0u;
+                    if (((curFlags >> 6) & 1u) != 0u) {
+                        mask = 0x40u;
+                    } else if (((curFlags >> 5) & 1u) != 0u) {
+                        mask = 0x20u;
+                    } else if (((curFlags >> 3) & 1u) != 0u) {
+                        mask = 0x08u;
+                    } else {
+                        goto next_iter;
+                    }
+                    void* found = ext_00494070(mask, obj);
+                    if (found == nullptr) {
+                        goto next_iter;
+                    }
+                    obj = found;
+                }
+            }
+
+            void* root = lift_field<void*>(self, 0x08);
+            if (root != nullptr) {
+                void* cur = obj;
+                if (cur == nullptr) {
+                    goto next_iter;
+                }
+                while (cur != root) {
+                    auto vtable = *reinterpret_cast<uintptr_t**>(cur);
+                    auto getParent = reinterpret_cast<void*(__thiscall*)(void*, int)>(vtable[0x10 / 4]);
+                    cur = getParent(cur, 0);
+                    if (cur == nullptr) {
+                        goto next_iter;
+                    }
+                }
+            }
+
+            uint32_t objVal = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj));
+            ext_005A6300(dst, &objVal);
+        }
+
+    next_iter:
+        if (it >= lift_field<int32_t*>(src, 0x08)) {
+            invalid_param();
+        }
+        ++it;
+    }
+}
+} // namespace lift_00494100
