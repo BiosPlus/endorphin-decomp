@@ -3107,3 +3107,29 @@ void fn_005B3630(void* self, int32_t mode) {
     }
 }
 } // namespace lift_005B3630
+
+// [0x005B47A0] sub_005B47A0 (83 bytes)
+namespace lift_005B47A0 {
+// Known callee 0x004AFF30: Vector::assignFrom_004AFF30 (Copy-assigns a u32 vector from another (src): self-assign is a no-op, empty source clears self, and otherwise reuses/reallocates storage and copies the elements. Returns self.)
+extern void* ext_004AFF30(void* self, const void* src);
+
+// @name Vector::assignBlockRange_005B47A0
+// @summary Copies a range of 48-byte blocks (each three 16-byte u32 vectors) from [srcBegin, srcEnd) into consecutive blocks starting at dstBegin, via ext_004AFF30. Returns the end of the destination range; returns dstBegin unchanged when the source range is empty.
+// (No direct field accesses: raw pointer arithmetic on the argument buffers.)
+extern void* fn_005B47A0(const void* srcBegin, const void* srcEnd, void* dstBegin) {
+    if (srcBegin == srcEnd) {
+        return dstBegin;
+    }
+    const char* src = static_cast<const char*>(srcBegin);
+    const char* end = static_cast<const char*>(srcEnd);
+    char* dst = static_cast<char*>(dstBegin);
+    while (src != end) {
+        for (int k = 0; k < 3; ++k) {
+            ext_004AFF30(dst + 16 * k, src + 16 * k);
+        }
+        src += 0x30;
+        dst += 0x30;
+    }
+    return dst;
+}
+} // namespace lift_005B47A0
