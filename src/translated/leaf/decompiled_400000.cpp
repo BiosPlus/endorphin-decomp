@@ -4948,3 +4948,64 @@ void fn_0040D790(void* self) {
     slot(self);
 }
 } // namespace lift_0040D790
+
+// [0x0040C1D0] sub_0040C1D0 (289 bytes)
+namespace lift_0040C1D0 {
+// Known callee 0x0040EF90: sub_0040EF90 (Destructor tail-call: restores vtable mem_0092B7F4 and tail-calls base destructor thunk_MFC80_ord_587.)
+extern void ext_0040EF90(void* self);
+// Known callee 0x006A5F38: thunk_MFC80_ord_620 (IAT jump thunk forwarding to MFC80!ord_620.)
+extern void ext_006A5F38(void* self);
+// Known callee 0x0042EC80: sub_0042EC80 (Auto-lifted clone of 0x005FF040, ResourceHolder::ReleaseAndReset.)
+extern void ext_0042EC80(void* self);
+// Known callee 0x006A5FF2: thunk_MFC80_ord_1934 (IAT jump thunk forwarding to MFC80!ord_1934.)
+extern void ext_006A5FF2(void* self);
+// Known callee 0x006A5F6E: thunk_MFC80_ord_605 (IAT jump thunk forwarding to MFC80!ord_605.)
+extern void ext_006A5F6E(void* self);
+// MSVCP80 IAT slot 0x00924FF4: std::basic_string<char> destructor (thiscall, this in ECX).
+extern void* mem_00924FF4;
+
+// @name Unknown::~Unknown (ConstructorInit-style teardown; sub_0040C1D0)
+// @class Unknown
+// @summary Destructor body for a large object: installs vtables at +0x00, +0x74, +0x7C, +0x114 (only +0x00 and +0x74 are written here, +0x7C and +0x74 receive the 0x92A23C vtable), destroys the std::string members at +0x324/+0x308/+0x2EC/+0x2D0/+0x2B4/+0x298 and the subobjects at +0x224/+0x1B0/+0x13C/+0xE8/+0x84/+0x7C/+0x74, then tears down self via MFC80 ord_605. The SEH frame push/restore and the [esp+0x10] unwind-state writes from the original asm are not modeled.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x74 uint32_t field_0x74
+// @field Unknown +0x7C uint32_t field_0x7C
+// @field Unknown +0x84 uint8_t field_0x84
+// @field Unknown +0x298 uint8_t field_0x298
+// @field Unknown +0x2B4 uint8_t field_0x2B4
+// @field Unknown +0x2D0 uint8_t field_0x2D0
+// @field Unknown +0x2EC uint8_t field_0x2EC
+// @field Unknown +0x308 uint8_t field_0x308
+// @field Unknown +0x324 uint8_t field_0x324
+void fn_0040C1D0(void* self) {
+    // Primary vtable.
+    lift_field<uint32_t>(self, 0x00) = 0x0092AC14u;
+
+    // std::string member destructors (MSVCP80 thiscall dtor via IAT slot).
+    auto string_dtor = reinterpret_cast<void (*)(void*)>(&mem_00924FF4);
+    string_dtor(static_cast<uint8_t*>(self) + 0x324);
+    string_dtor(static_cast<uint8_t*>(self) + 0x308);
+    string_dtor(static_cast<uint8_t*>(self) + 0x2EC);
+    string_dtor(static_cast<uint8_t*>(self) + 0x2D0);
+    string_dtor(static_cast<uint8_t*>(self) + 0x2B4);
+    string_dtor(static_cast<uint8_t*>(self) + 0x298);
+
+    // Subobject teardowns.
+    ext_0040EF90(static_cast<uint8_t*>(self) + 0x224);
+    ext_0040EF90(static_cast<uint8_t*>(self) + 0x1B0);
+    ext_0040EF90(static_cast<uint8_t*>(self) + 0x13C);
+    ext_006A5F38(static_cast<uint8_t*>(self) + 0xE8);
+    ext_0042EC80(static_cast<uint8_t*>(self) + 0x84);
+
+    // Subobject at +0x7C: install vtable, then MFC80 thunk.
+    lift_field<uint32_t>(self, 0x7C) = 0x0092A23Cu;
+    ext_006A5FF2(static_cast<uint8_t*>(self) + 0x7C);
+
+    // Subobject at +0x74: install vtable, then MFC80 thunk.
+    lift_field<uint32_t>(self, 0x74) = 0x0092A23Cu;
+    ext_006A5FF2(static_cast<uint8_t*>(self) + 0x74);
+
+    // Tear down self through MFC80 thunk.
+    ext_006A5F6E(self);
+}
+} // namespace lift_0040C1D0
