@@ -5140,3 +5140,69 @@ __thiscall void fn_00448730(void* self, uint32_t arg0, uint32_t arg1, uint32_t a
         sub58, ebp, 0, ebx, edi, 0);
 }
 } // namespace lift_00448730
+
+// [0x00444390] sub_00444390 (223 bytes)
+namespace lift_00444390 {
+// Known callee 0x006A5EDE: thunk_MFC80_ord_1084 (IAT jump thunk; takes an out-pointer, returns a state pointer).
+extern void* ext_006A5EDE(void* out);
+// Known callee 0x006A63D0: thunk_MFC80_ord_6752 (IAT jump thunk; one DWORD arg, returns DWORD status).
+extern DWORD ext_006A63D0(DWORD arg);
+// Known callee 0x00444360: sub_00444360 (Auto-lifted clone of Unknown::GetOrResolveProcAddress; thiscall, out-pointer).
+extern void ext_00444360(void* self, void** out);
+// Known callee 0x006A60EE: thunk_MFC80_ord_1185 (IAT jump thunk; no args).
+extern void ext_006A60EE(void);
+// Known callee 0x006A63CA: thunk_MFC80_ord_6754 (IAT jump thunk; two DWORD args).
+extern void ext_006A63CA(DWORD arg0, DWORD arg1);
+
+// KERNEL32!GetLastError / SetLastError via IAT slots 0x00924204 / 0x0092420C.
+typedef DWORD(__stdcall* GetLastErrorFn)(void);
+typedef void(__stdcall* SetLastErrorFn)(DWORD);
+extern GetLastErrorFn mem_00924204;
+extern SetLastErrorFn mem_0092420C;
+
+// Callback stored at self+0x44; invoked with the three stack args (callee-cleans).
+typedef int(__stdcall* CallbackFn)(DWORD, DWORD, DWORD);
+
+// Epilogue helper at 0x00444439: preserves GetLastError across the MFC80 ord_6754 call
+// when the callback reported failure (-1). Skipped entirely when status == 2.
+static void finalize_00444439(DWORD status, int result, DWORD local) {
+    if (status == 2) {
+        return;
+    }
+    const bool failed = (result == -1);
+    DWORD savedError = 0;
+    if (failed) {
+        savedError = mem_00924204();
+    }
+    ext_006A63CA(local, 0);
+    if (failed) {
+        mem_0092420C(savedError);
+    }
+}
+
+// @name Unknown::InvokeWithLastErrorPreserved
+// @class Unknown
+// @summary Fetches a per-thread status via MFC80 thunks; if nonzero, resolves the callback at +0x44 and invokes it with the three args, then runs the error-preserving epilogue. Returns -1 when status is zero.
+// @field Unknown +0x44 DWORD field_0x44
+int fn_00444390(void* self, DWORD a, DWORD b, DWORD c) {
+    DWORD local = 0;
+    void* state = ext_006A5EDE(&local);
+    DWORD status = ext_006A63D0(lift_field<DWORD>(state, 0x9c));
+
+    if (status == 0) {
+        return -1;
+    }
+
+    void* out = nullptr;
+    ext_00444360(self, &out);
+
+    CallbackFn fn = reinterpret_cast<CallbackFn>(static_cast<uintptr_t>(lift_field<DWORD>(self, 0x44)));
+    if (fn == nullptr) {
+        ext_006A60EE();
+    }
+
+    int result = fn(a, b, c);
+    finalize_00444439(status, result, local);
+    return result;
+}
+} // namespace lift_00444390
