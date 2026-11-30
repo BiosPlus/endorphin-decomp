@@ -3284,3 +3284,85 @@ void fn_004F1D90(void* self) {
     ext_004EFE80(static_cast<uint8_t*>(self) + 0x10);
 }
 } // namespace lift_004F1D90
+
+// [0x004F2040]
+namespace lift_004F2040 {
+// @name Unknown::countMatchingRun_004F2040
+// @class Unknown
+// @summary Counts consecutive matching entries after index in item 0's sub-vector that also match across all items and pass element/string checks.
+// @field Unknown +0x24 void** items_begin
+// @field Unknown +0x28 void** items_end
+// @field Unknown +0x30 int32_t item_count
+// @field Unknown +0x60 uint8_t tree_map
+
+extern int32_t __thiscall ext_004EF7E0(void* self, int32_t index, uint32_t value);
+extern std::string* __thiscall ext_00673960(void* self, std::string* out);
+extern void* __thiscall ext_004F1C50(void* self, const std::string* key);
+extern bool __thiscall ext_004EF5E0(void* self, void* vec);
+extern bool __thiscall ext_004EF680(void* self, void* vec);
+
+extern void (*mem_00925134)();
+extern void (__thiscall *mem_00924FF4)(void*);
+
+int32_t __thiscall fn_004F2040(void* self, void* vec, int32_t start_index) {
+    uint32_t* vec_begin = lift_field<uint32_t*>(vec, 0x04);
+    uint32_t* vec_end = lift_field<uint32_t*>(vec, 0x08);
+    if (!vec_begin || (vec_end - vec_begin) == 0) {
+        mem_00925134();
+        return 0;
+    }
+
+    int32_t count = ext_004EF7E0(self, 0, vec_begin[0]);
+    int32_t item_count = lift_field<int32_t>(self, 0x30);
+
+    for (int32_t i = 1; i < item_count; ++i) {
+        vec_begin = lift_field<uint32_t*>(vec, 0x04);
+        vec_end = lift_field<uint32_t*>(vec, 0x08);
+        if (!vec_begin || static_cast<uint32_t>(i) >= static_cast<uint32_t>(vec_end - vec_begin)) {
+            mem_00925134();
+            return 0;
+        }
+        if (ext_004EF7E0(self, i, vec_begin[i]) != count) {
+            return 0;
+        }
+    }
+
+    void** items_begin = lift_field<void**>(self, 0x24);
+    void** items_end = lift_field<void**>(self, 0x28);
+    if (!items_begin || (items_end - items_begin) == 0) {
+        mem_00925134();
+        return 0;
+    }
+
+    void* item0 = items_begin[0];
+    if (count <= 0) {
+        return count;
+    }
+
+    uint32_t sub_idx = static_cast<uint32_t>(start_index + 1);
+    void* tree_map = static_cast<uint8_t*>(self) + 0x60;
+
+    for (int32_t i = 0; i < count; ++i, ++sub_idx) {
+        void** sub_begin = lift_field<void**>(item0, 0x0C);
+        void** sub_end = lift_field<void**>(item0, 0x10);
+        if (!sub_begin || sub_idx >= static_cast<uint32_t>(sub_end - sub_begin)) {
+            mem_00925134();
+            return 0;
+        }
+
+        alignas(std::string) uint8_t key_buf[sizeof(std::string)];
+        std::string* key_ptr = ext_00673960(sub_begin[sub_idx], reinterpret_cast<std::string*>(key_buf));
+        void* mapped_val = ext_004F1C50(tree_map, key_ptr);
+        mem_00924FF4(key_buf);
+
+        if (!ext_004EF5E0(self, mapped_val)) {
+            return 0;
+        }
+        if (!ext_004EF680(self, mapped_val)) {
+            return 0;
+        }
+    }
+
+    return count;
+}
+} // namespace lift_004F2040
