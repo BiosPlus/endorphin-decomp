@@ -35,3 +35,20 @@ void fn_0056D840(void* self) {
 }
 } // namespace lift_006B6090
 } // namespace lift_0056D840
+
+// [0x00565B00] sub_00565B00 (29 bytes)
+namespace lift_00565B00 {
+// Known callee 0x005654A0: Unknown::setupFCurvesFromModel (Fetches a template from the model, clears its FCurves, and (when the range and flag allow) creates six FCurves and fills their key lists.)
+extern void ext_005654A0(void* self, void* model);
+
+// @name Unknown::setupFCurvesFromModelGuarded
+// @class Unknown
+// @summary Tail-calls setupFCurvesFromModel only when the model pointer is non-null and field +0x470 is zero; otherwise returns without work.
+// @field Unknown +0x470 uint32_t field_0x470
+void fn_00565B00(void* self, void* model) {
+    if (model == nullptr || lift_field<uint32_t>(self, 0x470) != 0) {
+        return;
+    }
+    ext_005654A0(self, model);
+}
+} // namespace lift_00565B00
