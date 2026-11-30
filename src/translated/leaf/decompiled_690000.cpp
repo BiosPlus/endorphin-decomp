@@ -4806,3 +4806,63 @@ void* fn_0069A590(void* self, const void* src) {
     return self;
 }
 } // namespace lift_0069A590
+
+// [0x00694C10]
+namespace lift_00694C10 {
+// @name Unknown::applyEulerRotation_00694C10
+// @class Unknown
+// @summary Normalizes Euler angles to [0, 2*pi) and applies rotation to the matrix.
+
+
+extern uint32_t mem_00B5BD5C;
+extern float mem_00B5BD58;
+extern float mem_00B5BD54;
+extern const float mem_0098C630;
+extern const float mem_0098F3E8;
+extern const double mem_0098F3E0;
+extern const double mem_00993868;
+
+extern void __stdcall ext_00658880(float angle);
+extern uint8_t ext_006947B0(double a, double b, double eps);
+extern void __thiscall ext_0067DD40(void* self, float angle);
+extern void __thiscall ext_0067C3D0(void* self, float angle);
+extern void __thiscall ext_00554420(void* self, const float* axis, float angle);
+
+void __thiscall fn_00694C10(void* self, const float* angles) {
+    if ((mem_00B5BD5C & 1) == 0) {
+        mem_00B5BD58 = mem_0098C630;
+        mem_00B5BD5C |= 1;
+    }
+    if ((mem_00B5BD5C & 2) == 0) {
+        mem_00B5BD54 = mem_0098F3E8;
+        mem_00B5BD5C |= 2;
+    }
+
+    float x = angles[0];
+    float y = angles[1];
+    float z = angles[2];
+
+    while (x < 0.0f) {
+        x += mem_00B5BD54;
+    }
+    while (y < 0.0f) {
+        y += mem_00B5BD54;
+    }
+    while (z < 0.0f) {
+        z += mem_00B5BD54;
+    }
+
+    float axis[3] = { 0.0f, 1.0f, 0.0f };
+    ext_00658880(z);
+
+    if (ext_006947B0(static_cast<double>(z), static_cast<double>(mem_00B5BD58), mem_0098F3E0) != 0) {
+        ext_0067DD40(self, mem_00B5BD58);
+        return;
+    }
+
+    ext_0067C3D0(axis, y);
+    if (static_cast<double>(y) > mem_00993868) {
+        ext_00554420(self, axis, y);
+    }
+}
+} // namespace lift_00694C10
