@@ -7792,3 +7792,34 @@ void fn_0043CFA0(void* self, int32_t arg1, int32_t arg2, int32_t arg3) {
     ext_006A61B4(frame);
 }
 } // namespace lift_0043CFA0
+
+// [0x0043DAD0]
+namespace lift_0043DAD0 {
+extern void (__cdecl *mem_00925134)(void);
+
+// @name Object::sumActiveEntryValues
+// @class Object
+// @summary Sums field +0x4c of every active (+0x34 != 0) entry in the deque at +0xB0 into +0xF8.
+// @field Object +0xb0 uint8_t[0x14] entries_deque
+// @field Object +0xf8 int32_t total
+void __fastcall sub_0043DAD0(char *self, void *edx_unused)
+{
+    (void)edx_unused;
+    char *dq = self + 0xb0;
+    *(int32_t *)(self + 0xf8) = 0;
+
+    uint32_t begin = *(uint32_t *)(dq + 0xc);
+    uint32_t end = *(uint32_t *)(dq + 0x10) + begin;
+    if (!(begin <= end)) mem_00925134();
+    uint32_t cur = begin;
+    for (; cur != end; ++cur) {
+        uint32_t blk = cur >> 2;
+        uint32_t mapsize = *(uint32_t *)(dq + 0x8);
+        if (!(mapsize > blk)) blk -= mapsize;
+        uint32_t **map = *(uint32_t ***)(dq + 0x4);
+        char *elem = (char *)((uint32_t *)map[blk])[cur & 3];
+        if (*(uint8_t *)(elem + 0x34) != 0)
+            *(int32_t *)(self + 0xf8) += *(int32_t *)(elem + 0x4c);
+    }
+}
+} // namespace lift_0043DAD0

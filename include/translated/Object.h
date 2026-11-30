@@ -139,12 +139,14 @@ struct Object_Fields {
     // +0xA8  uint32_t                 field_0xa8  (evidence: 0x007C2E50) // CONFLICT: multiple definitions at +0xA8
     // +0xA8  uint8_t                  field_0xa8  (evidence: 0x00785E00) // CONFLICT: multiple definitions at +0xA8
     // +0xA9  uint8_t                  field_0xa9  (evidence: 0x00785E00)
-    // +0xB0  float                    field_0xb0  (evidence: 0x007C62B0, 0x007C8490, 0x007CAF70)
+    // +0xB0  uint8_t[0x14]            entries_deque  (evidence: 0x0043DAD0) // CONFLICT: multiple definitions at +0xB0
+    // +0xB0  float                    field_0xb0  (evidence: 0x007C62B0, 0x007C8490, 0x007CAF70) // CONFLICT: multiple definitions at +0xB0
     // +0xB4  float                    field_0xb4  (evidence: 0x007C62B0, 0x007C8490, 0x007CAF70)
     // +0xB8  float                    field_0xb8  (evidence: 0x007C62B0, 0x007C8490, 0x007CAF70)
     // +0xD0  uint32_t*                elements  (evidence: 0x00707960)
     // +0xE4  uint8_t                  member_0xE4  (evidence: 0x00401A70)
     // +0xF4  void*                    field_0xF4  (evidence: 0x00401D20, 0x006EA190)
+    // +0xF8  int32_t                  total  (evidence: 0x0043DAD0)
     // +0x110 float[16]                worldMatrix  (evidence: 0x007CA080)
     // +0x120 int                      value  (evidence: 0x00454BE0, 0x006B6270)
     // +0x140 float                    field_0x140  (evidence: 0x007C8490, 0x007CAF70)
