@@ -5246,3 +5246,55 @@ extern void fn_00447590(void* self) {
     ext_006A61D2(self);
 }
 } // namespace lift_00447590
+
+// [0x0044A1E0]
+namespace lift_0044A1E0 {
+// @name updateSliderFromEditText
+// @summary Parses a [0, 1] float from an edit control, clamps/normalizes text if out of range, and updates a trackbar (TBM_SETPOS) scaled to [0, 255].
+// @field TrackbarCtrl +0x20 uint32_t hwnd
+
+    void ext_006A5F4A(void); // CWnd::GetWindowTextA
+    void ext_006A5F50(void); // CWnd::SetWindowTextA
+    int32_t ext_006A6DE0(void); // _ftol2_sse
+    double ext_006A6E92(double); // floor
+
+    extern uintptr_t mem_009242FC; // MFC80!ord_310 (CString::CString)
+    extern uintptr_t mem_00924300; // MFC80!ord_876 (CString::operator const char*)
+    extern uintptr_t mem_009251F0; // MSVCR80!atof
+    extern uintptr_t mem_00925694; // USER32!SendMessageA
+    extern uintptr_t mem_009242F4; // MFC80!ord_578 (CString::~CString)
+    extern double mem_00933FD0;    // 0.0
+    extern double mem_0092C518;    // 255.0
+    extern double mem_00993828;    // 0.5
+
+void __stdcall fn_0044A1E0(void* editCtrl, void* sliderCtrl) {
+    uint32_t strBuf = 0;
+    using CtorFn = void (__thiscall*)(void*);
+    using DtorFn = void (__thiscall*)(void*);
+    using CStrFn = const char* (__thiscall*)(void*);
+    using GetTextFn = void (__thiscall*)(void*, void*);
+    using SetTextFn = void (__thiscall*)(void*, const char*);
+    using AtofFn = double (__cdecl*)(const char*);
+    using SendMsgFn = intptr_t (__stdcall*)(uint32_t, uint32_t, uintptr_t, intptr_t);
+
+    ((CtorFn)mem_009242FC)(&strBuf);
+    ((GetTextFn)ext_006A5F4A)(editCtrl, &strBuf);
+    const char* text = ((CStrFn)mem_00924300)(&strBuf);
+    double val = ((AtofFn)mem_009251F0)(text);
+
+    if (val >= 1.0) {
+        ((SetTextFn)ext_006A5F50)(editCtrl, (const char*)(uintptr_t)0x0092F17C);
+    } else if (val < mem_00933FD0) {
+        ((SetTextFn)ext_006A5F50)(editCtrl, (const char*)(uintptr_t)0x0092A0D0);
+    } else {
+        double clamped = (val < 1.0) ? val : 1.0;
+        double scaled = ext_006A6E92(clamped * mem_0092C518 + mem_00993828);
+        int32_t pos = (int32_t)scaled;
+        (void)ext_006A6DE0;
+        uint32_t hwnd = lift_field<uint32_t>(sliderCtrl, 0x20);
+        ((SendMsgFn)mem_00925694)(hwnd, 0x405, 1, pos);
+    }
+
+    ((DtorFn)mem_009242F4)(&strBuf);
+}
+} // namespace lift_0044A1E0
