@@ -3046,3 +3046,22 @@ extern uint8_t __thiscall fn_007ABD40(void* self, void* arg1) {
     return 0;
 }
 } // namespace lift_007ABD40
+
+// [0x007AD540] sub_007AD540 (80 bytes)
+namespace lift_007AD540 {
+// Known callee 0x0078CF70: PoolAllocator::AllocAligned (Critical-section-guarded aligned allocation: pops a block from a per-bucket free list, otherwise takes memory from a backing allocator (vtable slot 1); writes a size/pad header before the returned pointer.)
+extern void* ext_0078CF70(void* self, void* allocator, uint32_t size);
+// Vtable address of the stack-local backing-allocator object passed to AllocAligned.
+extern int mem_009989E0;
+
+// @name PoolAllocator::AllocAlignedWithStackBacking
+// @class PoolAllocator
+// @summary Allocates an aligned block from the PoolAllocator in ecx, using a stack-local backing-allocator object whose vtable is mem_009989E0; returns AllocAligned's result.
+void* fn_007AD540(void* self, uint32_t size) {
+    struct BackingAllocatorStub {
+        const void* vtable;
+    };
+    BackingAllocatorStub local{reinterpret_cast<const void*>(&mem_009989E0)};
+    return ext_0078CF70(self, &local, size);
+}
+} // namespace lift_007AD540
