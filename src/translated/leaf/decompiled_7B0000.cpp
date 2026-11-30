@@ -7044,3 +7044,59 @@ int32_t fn_007BB700(const float* rgb, int32_t useDither) {
     return (lumaIdx << 14) | chromaIdx;
 }
 } // namespace lift_007BB700
+
+// [0x007BD030]
+namespace lift_007BD030 {
+extern int32_t ext_007BB1D0(double a1, double a2, int32_t useDither);
+extern uint32_t mem_009252B4;
+extern double mem_00999A60;
+extern double mem_00999B70;
+extern double mem_00993CA0;
+extern double mem_00993828;
+extern double mem_00999B68;
+
+// @name packQuantizedNormals
+// @summary Quantizes and packs scalar and angular normal/direction components into 32-bit words.
+// @field Context +0x04 int32_t useDither
+// @field Context +0x0C uint32_t* outBuffer
+void fn_007BD030(void* ctx, const uint8_t* src, int32_t count) {
+    uint32_t* dst = *reinterpret_cast<uint32_t**>(static_cast<uint8_t*>(ctx) + 0x0C);
+    if (count <= 0) {
+        return;
+    }
+
+    for (int32_t i = 0; i < count; ++i) {
+        int16_t raw = *reinterpret_cast<const int16_t*>(src);
+        int32_t useDither = *reinterpret_cast<const int32_t*>(static_cast<const uint8_t*>(ctx) + 0x04);
+
+        int32_t q;
+        if (raw <= 0) {
+            q = 0;
+        } else if (raw >= 0x1CF2) {
+            q = 0x3FF;
+        } else if (useDither == 0) {
+            q = (static_cast<int32_t>(raw) - 0xCF2) >> 2;
+        } else {
+            auto randFn = reinterpret_cast<int32_t(*)(void)>(static_cast<uintptr_t>(mem_009252B4));
+            int32_t r = randFn();
+            double d = (static_cast<double>(raw) - mem_00999B70) * mem_00993CA0
+                     + static_cast<double>(r) * mem_00999A60
+                     - mem_00993828;
+            q = static_cast<int32_t>(d);
+        }
+
+        double a1 = (static_cast<double>(static_cast<uint64_t>(dst[1])) + mem_00993828) * mem_00999B68;
+        double a2 = (static_cast<double>(static_cast<uint64_t>(dst[2])) + mem_00993828) * mem_00999B68;
+        int32_t idx = ext_007BB1D0(a1, a2, useDither);
+        if (idx < 0) {
+            double fallback1 = std::bit_cast<double>(0x3FCAF286BD156C1AULL);
+            double fallback2 = std::bit_cast<double>(0x3FDE50D794B8199EULL);
+            idx = ext_007BB1D0(fallback1, fallback2, 0);
+        }
+
+        *dst = static_cast<uint32_t>((q << 14) | idx);
+        dst += 1;
+        src += 6;
+    }
+}
+} // namespace lift_007BD030

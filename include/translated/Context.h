@@ -9,7 +9,9 @@
 namespace lifted_layout {
 struct Context_Fields {
     // +0x0   uint32_t                 field_0x00  (evidence: 0x007BBA50, 0x007DFA40)
-    // +0xC   uint32_t                 flags  (evidence: 0x007994D0)
+    // +0x4   int32_t                  useDither  (evidence: 0x007BD030)
+    // +0xC   uint32_t                 flags  (evidence: 0x007994D0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint32_t*                outBuffer  (evidence: 0x007BD030) // CONFLICT: multiple definitions at +0xC
     // +0x10  float[3]                 halfExtents  (evidence: 0x007CA8E0) // CONFLICT: multiple definitions at +0x10
     // +0x10  float                    offset  (evidence: 0x007CB9E0) // CONFLICT: multiple definitions at +0x10
     // +0x14  float                    scale  (evidence: 0x007CB9E0)
