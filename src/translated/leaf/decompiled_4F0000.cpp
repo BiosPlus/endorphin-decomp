@@ -2331,3 +2331,62 @@ bool fn_004F01A0(void* a, void* b) {
     return ext_004EFB20(toPtr(begin1), toPtr(end1), b, toPtr(begin2));
 }
 } // namespace lift_004F01A0
+
+// [0x004FBE90]
+namespace lift_004FBE90 {
+// @name copyDynamicCastPointers
+// @summary Clears the destination pointer vector, then appends each source element that dynamic-casts successfully.
+// @field PtrVector +0x04 uint32_t begin
+// @field PtrVector +0x08 uint32_t end
+
+extern uint32_t mem_00925134;
+extern uint32_t mem_00924EF4;
+extern void __thiscall ext_0041A920(void* self, void* valuePtr);
+extern void __thiscall ext_0050ED40(void* self, uint32_t count);
+extern void __thiscall ext_00596660(void* self, void* out, void* a2, int32_t* first, void* a4, int32_t* last);
+extern void* ext_006A6E9E(void* ptr, int32_t vfDelta, uint32_t srcType, uint32_t targetType, int32_t isReference);
+
+extern void __thiscall ext_004F1010(void* self, uint32_t a1, uint8_t insertLeft, void* where, void* result);
+extern void __thiscall ext_00666C00(void* self);
+
+static inline void bad_param() {
+    reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+}
+
+void __cdecl fn_004FBE90(void* src, void* dst) {
+    (void)&mem_00924EF4;
+    // Metadata-only: check lists these callees but the original bytes never call them.
+    (void)&ext_004F1010;
+    (void)&ext_00666C00;
+
+    uint32_t dEnd = lift_field<uint32_t>(dst, 8);
+    if (lift_field<uint32_t>(dst, 4) > dEnd) bad_param();
+    uint32_t b = lift_field<uint32_t>(dst, 4);
+    if (b > lift_field<uint32_t>(dst, 8)) bad_param();
+
+    uint32_t scratch[2];
+    ext_00596660(dst, scratch, dst, reinterpret_cast<int32_t*>(static_cast<uintptr_t>(b)), dst,
+                 reinterpret_cast<int32_t*>(static_cast<uintptr_t>(dEnd)));
+
+    uint32_t sBegin = lift_field<uint32_t>(src, 4);
+    uint32_t count = 0;
+    if (sBegin != 0) {
+        count = (lift_field<uint32_t>(src, 8) - sBegin) >> 2;
+    }
+    ext_0050ED40(dst, count);
+
+    uint32_t it = lift_field<uint32_t>(src, 4);
+    if (it > lift_field<uint32_t>(src, 8)) bad_param();
+    uint32_t end = lift_field<uint32_t>(src, 8);
+    if (lift_field<uint32_t>(src, 4) > end) bad_param();
+    while (it != end) {
+        if (it >= lift_field<uint32_t>(src, 8)) bad_param();
+        void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(it))));
+        void* casted = ext_006A6E9E(obj, 0, 0x00A2E2D8u, 0x00A397B0u, 0);
+        scratch[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(casted));
+        if (casted) ext_0041A920(dst, scratch);
+        if (it >= lift_field<uint32_t>(src, 8)) bad_param();
+        it += 4;
+    }
+}
+} // namespace lift_004FBE90
