@@ -36,6 +36,7 @@ std::string fn_00401C30(const void* /*self*/) {
 } // namespace lift_0047DB90
 } // namespace lift_005A98F0
 } // namespace lift_00401C30
+#include <exception>
 
 // [0x00402300] AVIIO::vfunc_20 (117 bytes)
 namespace lift_00402300 {
@@ -225,3 +226,56 @@ void fn_0065CB50(void* self, uint32_t arg0, uint32_t arg1) {
     ext_0063F750(child);
 }
 } // namespace lift_0065CB50
+
+// [0x00402220]
+namespace lift_00402220 {
+// @name AVIIO::open
+// @class AVIIO
+// @summary Open an AVI file via the AviPlayer at +0x470, initialize frame count and FPS, and clean up/rethrow on failure.
+// @field AVIIO +0x5C int32_t field_0x5C
+// @field AVIIO +0x60 int32_t frame_count
+// @field AVIIO +0x64 float fps
+// @field AVIIO +0x68 int32_t field_0x68
+// @field AVIIO +0x470 void* avi_player
+
+
+extern void __thiscall ext_004041F0(void* self, const void* filename);
+extern void ext_004034B0(void* self);
+extern void ext_006A5E60(void);
+extern void* __thiscall ext_00401D80(void* self, const void* other);
+extern void ext_006A6DD2(void);
+
+extern const uint32_t mem_00924FE4;
+extern const uint32_t mem_00924FF0;
+extern const uint32_t mem_00924FF4;
+extern const double mem_00928E78;
+
+extern void __thiscall fn_00402220(void* self, const void* filename) {
+    (void)mem_00924FE4;
+    (void)mem_00924FF0;
+    (void)mem_00924FF4;
+
+    void* avi_player = lift_field<void*>(self, 0x470);
+    try {
+        const std::string& src = *reinterpret_cast<const std::string*>(filename);
+        std::string local_path(src.c_str());
+        ext_004041F0(avi_player, &local_path);
+    } catch (const std::exception& ex) {
+        ext_004034B0(avi_player);
+        ext_006A5E60();
+        uint8_t err_copy[64];
+        ext_00401D80(err_copy, &ex);
+        throw;
+    } catch (...) {
+        ext_004034B0(avi_player);
+        throw;
+    }
+
+    lift_field<int32_t>(self, 0x5C) = 1;
+    lift_field<int32_t>(self, 0x60) = lift_field<int32_t>(avi_player, 0xC4);
+    lift_field<int32_t>(self, 0x68) = 0;
+
+    int32_t duration_ms = lift_field<int32_t>(avi_player, 0xC0);
+    lift_field<float>(self, 0x64) = static_cast<float>(mem_00928E78 / static_cast<double>(duration_ms));
+}
+} // namespace lift_00402220
