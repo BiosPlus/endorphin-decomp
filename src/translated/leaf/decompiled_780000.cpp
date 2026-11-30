@@ -5259,3 +5259,46 @@ void* __thiscall fn_0078D0C0(void* self, void* allocator, void* oldPtr, uint32_t
     return result;
 }
 } // namespace lift_0078D0C0
+
+// [0x00783D60] sub_00783D60 (80 bytes)
+namespace lift_00783D60 {
+// Known callee 0x007ADDF0: Unknown::copyOnWriteSlot_007ADDF0 (Copy-on-write slot replacement: if the node held in the slot at self has refcount > 1, copies it into a new pool block of 4*count+0xc bytes, addrefs its children, drops the old node's refcount (releasing it at zero), then stores the new node in the slot with refcount 1 and clears its +0x00 field.)
+extern void ext_007ADDF0(void* self);
+// Known callee 0x007AD5E0: PoolAllocator::reallocateCopyOnShared_007AD5E0 (Copy-on-write reallocation: if the object referenced by the slot at self has refcount > 1, allocates a new block from the global pool sized 4*count+0xc, copies the old block into it, drops the old refcount (releasing it when it reaches zero), and stores the new block in the slot with refcount 1.)
+extern void ext_007AD5E0(void* self);
+
+// Reads the refcount (signed, at +0x08) of the node whose address is p.
+static inline int32_t cowNodeRefCount(DWORD p) {
+    return *reinterpret_cast<int32_t*>(static_cast<uintptr_t>(p) + 0x08);
+}
+
+// @name CowNodeArray::setElementCopyOnWrite
+// @class CowNodeArray
+// @summary Stores value at element index of the node held in the slot, first making the list head and the slot's node unshared (copy-on-write) and re-basing the slot pointer if the list head was copied; returns the (possibly re-based) slot address.
+// @field CowNode +0x08 int32_t refCount
+// @field CowNode +0x0c DWORD elements[]
+DWORD fn_00783D60(DWORD slot, DWORD list, DWORD index, DWORD value) {
+    DWORD* slotPtr = reinterpret_cast<DWORD*>(static_cast<uintptr_t>(slot));
+    DWORD* listPtr = reinterpret_cast<DWORD*>(static_cast<uintptr_t>(list));
+
+    // If the list head node is shared, un-share it and re-base the slot pointer
+    // by the index delta between the old and new head node addresses.
+    const DWORD oldHead = *listPtr;
+    if (oldHead != 0 && cowNodeRefCount(oldHead) > 1) {
+        ext_007ADDF0(listPtr);
+        const int32_t delta = static_cast<int32_t>(*listPtr - oldHead) >> 2;
+        slotPtr += delta;
+    }
+
+    // If the slot's node is shared, un-share it in place.
+    if (cowNodeRefCount(*slotPtr) > 1) {
+        ext_007AD5E0(slotPtr);
+    }
+
+    // Store value at +0x0c + 4*index of the (now private) node.
+    DWORD* node = reinterpret_cast<DWORD*>(static_cast<uintptr_t>(*slotPtr));
+    node[3 + index] = value;
+
+    return static_cast<DWORD>(reinterpret_cast<uintptr_t>(slotPtr));
+}
+} // namespace lift_00783D60
