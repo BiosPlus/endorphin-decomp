@@ -94,3 +94,86 @@ void __thiscall fn_005196C0(void* self) {
     op_endl(os, mem_00924E90);
 }
 } // namespace lift_005196C0
+
+// [0x00519AE0] SelectionMethodSteadyStateGrid::vfunc_2 (284 bytes)
+namespace lift_00519AE0 {
+extern void* __thiscall ext_006955D0(void* self);
+// Known callee 0x00435D00: ostreamInsertCString (Inserts a null-terminated C-string into an ostream with width padding and error state handling.)
+extern void* ext_00435D00(void* os, const char* str);
+extern void __thiscall ext_005193A0(void* self, uint32_t arg);
+// Known callee 0x00695240: Unknown::twistMersenneState_00695240 (MT19937 state regeneration: twists the 624-word state at this, then sets left=624 and next=this.)
+extern void __thiscall ext_00695240(void* self);
+extern void __thiscall ext_00519820(void* self);
+extern int mem_00924E90; // std::endl (function address value)
+extern int mem_00924FA0; // std::cout
+extern int mem_00924E5C; // basic_ostream<char>::operator<<(int) (thiscall)
+extern int mem_00924E98; // basic_ostream<char>::operator<<(manip) (thiscall)
+extern int mem_00AEB918; // global byte flag; nonzero aborts the grid scan
+extern double mem_0093BD38; // 2^32 (added when the signed value is negative)
+extern double mem_0094FF78; // scale factor applied to the MT output
+
+// @name SelectionMethodSteadyStateGrid::vfunc_2
+// @class SelectionMethodSteadyStateGrid
+// @summary Scans a grid of ext_005193A0 cells (printing a row header per outer index, aborting if the global flag is set), then draws one MT19937 sample and, if it is below field_0x50, prints a notice and calls ext_00519820.
+// @field SelectionMethodSteadyStateGrid +0x40 int32_t field_0x40
+// @field SelectionMethodSteadyStateGrid +0x48 int32_t field_0x48
+// @field SelectionMethodSteadyStateGrid +0x50 double field_0x50
+void __thiscall fn_00519AE0(void* self, uint32_t arg0, uint32_t arg1) {
+    (void)arg0;
+    (void)arg1;
+
+    using ShiftIntFn  = void*(__thiscall*)(void* os, int value);
+    using ShiftManipFn = void*(__thiscall*)(void* os, void* manip);
+
+    void* cout_ptr = reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00924FA0));
+    void* endl_ptr = reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00924E90));
+    auto op_int    = reinterpret_cast<ShiftIntFn>(static_cast<uintptr_t>(mem_00924E5C));
+    auto op_manip  = reinterpret_cast<ShiftManipFn>(static_cast<uintptr_t>(mem_00924E98));
+
+    void* rng = ext_006955D0(self);
+
+    for (int32_t i = 0; i < lift_field<int32_t>(self, 0x40); ++i) {
+        void* os = ext_00435D00(cout_ptr, reinterpret_cast<const char*>(0x00952140));
+        os = op_int(os, 0);
+        op_manip(os, endl_ptr);
+
+        for (int32_t j = 0; j < lift_field<int32_t>(self, 0x48); ++j) {
+            ext_005193A0(self, 0);
+            if (*reinterpret_cast<const uint8_t*>(&mem_00AEB918) != 0) {
+                return;
+            }
+        }
+    }
+
+    if (lift_field<int32_t>(rng, 0x9C4) == 0) {
+        ext_00695240(rng);
+    }
+
+    uint32_t* p = lift_field<uint32_t*>(rng, 0x9C0);
+    lift_field<int32_t>(rng, 0x9C4) -= 1;
+    uint32_t y = *p;
+    lift_field<uint32_t*>(rng, 0x9C0) = p + 1;
+
+    // MT19937 tempering, using the masks as they appear in the binary.
+    y ^= y >> 11;
+    y ^= (y & 0xff3a58adu) << 7;
+    y ^= (y & 0xffffdf8cu) << 15;
+    uint32_t r = y ^ (y >> 18);
+
+    int32_t s = static_cast<int32_t>(r);
+    double v = static_cast<double>(s);
+    if (s < 0) {
+        v += mem_0093BD38;
+    }
+    v *= mem_0094FF78;
+
+    // Proceed only when v < field_0x50 (ordered compare; NaN returns).
+    if (!(v < lift_field<double>(self, 0x50))) {
+        return;
+    }
+
+    void* os = ext_00435D00(cout_ptr, reinterpret_cast<const char*>(0x0095212C));
+    op_manip(os, endl_ptr);
+    ext_00519820(self);
+}
+} // namespace lift_00519AE0
