@@ -2709,3 +2709,46 @@ uint32_t __cdecl fn_006953F0() {
     return ext_006952F0(args);
 }
 } // namespace lift_006953F0
+
+// [0x00693130] sub_00693130 (165 bytes)
+namespace lift_00693130 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void ext_0067A670(void* self);
+extern int mem_00B5BCDC;
+extern int mem_00B5BCD8;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::InsertCStringIntoSortedVectorWithStaticKey_00693130
+// @class Unknown
+// @summary Lazily initialises a static std::string key, then inserts a copy of the C string argument into the sorted vector at *self (throwing if already present, the asm passes a3 = true).
+// @field Unknown +0x00 void* field_0x00
+void fn_00693130(void* self, const char* name) {
+    using StrCtorFn = void(__thiscall*)(void* thisptr, const char* s);
+    using StrDtorFn = void(__thiscall*)(void* thisptr);
+
+    // Static guard: bit 0 of the byte at mem_00B5BCDC.
+    uint8_t* guard = reinterpret_cast<uint8_t*>(&mem_00B5BCDC);
+    if ((*guard & 1) == 0) {
+        *guard = static_cast<uint8_t>(*guard | 1);
+        ext_0067A670(&mem_00B5BCD8);
+        // Static string's first dword is set to the literal pointer 0x0098F19C.
+        *reinterpret_cast<uint32_t*>(&mem_00B5BCD8) = 0x0098F19Cu;
+    }
+
+    // Temporary std::string built from name (MSVCP80 ctor via IAT slot).
+    alignas(8) unsigned char tmp[0x1C];
+    StrCtorFn strCtor = *reinterpret_cast<StrCtorFn*>(&mem_00924FE4);
+    strCtor(tmp, name);
+
+    // The asm passes the address of a local slot holding the static's address.
+    void* keySlot = reinterpret_cast<void*>(&mem_00B5BCD8);
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec, tmp, &keySlot, true);
+
+    StrDtorFn strDtor = *reinterpret_cast<StrDtorFn*>(&mem_00924FF4);
+    strDtor(tmp);
+}
+} // namespace lift_00693130
