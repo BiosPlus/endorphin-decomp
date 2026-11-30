@@ -9204,3 +9204,30 @@ void* fn_00668B60(void* self, const void* key) {
     return static_cast<unsigned char*>(node) + 0x28;
 }
 } // namespace lift_00668B60
+
+// [0x00669140] sub_00669140 (63 bytes)
+namespace lift_00669140 {
+// Known callee 0x00668F50: lookupIndexedEntryCached (__thiscall; self + index*16 + 8 map lookup, fallback singleton lookup).
+extern void* __thiscall ext_00668F50(void* self, uint32_t index, const void* key, void* owner);
+// Known callee 0x0041FF30: Unknown::ConstructDecoratedExceptionMessage_0041FF30 (__thiscall; ECX = exception object, two stack args; callee pops 8).
+extern void* __thiscall ext_0041FF30(void* self, const void* arg1, const void* arg2);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to MSVCR80!_CxxThrowException).
+extern void ext_006A6DD2(void* pExceptionObject, const void* pThrowInfo);
+// ThrowInfo descriptor pushed as the second argument of the throw.
+extern uint8_t mem_009D3748[];
+
+// @name LookupIndexedEntryOrThrow_00669140
+// @summary Returns ext_00668F50(self, index, key, owner) if non-null; otherwise builds a local exception object via ext_0041FF30(exc, key, owner) and throws it through ext_006A6DD2.
+void* __thiscall fn_00669140(void* self, uint32_t index, const void* key, void* owner)
+{
+    void* r = ext_00668F50(self, index, key, owner);
+    if (r != nullptr) {
+        return r;
+    }
+
+    uint8_t exc[0x44];
+    ext_0041FF30(exc, key, owner);
+    ext_006A6DD2(exc, mem_009D3748);
+    return nullptr;
+}
+} // namespace lift_00669140
