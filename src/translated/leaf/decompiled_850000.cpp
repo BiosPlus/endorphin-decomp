@@ -3135,3 +3135,52 @@ void fn_00859E90(void* self) {
     }
 }
 } // namespace lift_00859E90
+
+// [0x0085AD60] sub_0085AD60 (208 bytes)
+namespace lift_0085AD60 {
+// Known callee 0x0086D0A0: memStreamRead (dst, elemSize, count, stream)
+extern uint32_t ext_0086D0A0(void* dst, uint32_t elemSize, uint32_t count, void* stream);
+// Known callee 0x00859330: markFlagBit0AndGetHeadDword (self)
+extern uint32_t ext_00859330(void* self);
+// Known callee 0x0085BC20: GetField08 (cdecl; first arg is the object, returns its +0x08 value)
+extern uint32_t ext_0085BC20(void* self, uint32_t arg2, uint32_t arg3);
+// Known callee 0x0085A270: findOrAppendKeyedEntry (self, str, len, hint)
+extern int32_t ext_0085A270(void* self, const void* str, uint32_t len, int32_t hint);
+// Known callee 0x00859300: clearFlagIfKeyMatches (obj, key)
+extern uint32_t ext_00859300(void* obj, uint32_t key);
+// Known callee 0x00859E00: streamSeek (ctx, offset, mode)
+extern uint32_t ext_00859E00(void* ctx, uint32_t offset, uint32_t mode);
+
+// @name StreamKeyedEntryRead_0085AD60
+// @summary Reads a 4-byte key from a stream (big-endian when flag==1, else little-endian), registers it via the keyed-entry table, and seeks the stream past the payload.
+uint32_t fn_0085AD60(uint32_t flag, void* self, void* target) {
+    uint8_t buf[4] = {0, 0, 0, 0};
+    if (ext_0086D0A0(buf, 4, 1, self) != 1) {
+        return 0x20;
+    }
+
+    uint32_t value;
+    if (flag == 1) {
+        value = (uint32_t(buf[0]) << 24) | (uint32_t(buf[1]) << 16) |
+                (uint32_t(buf[2]) << 8) | uint32_t(buf[3]);
+    } else {
+        std::memcpy(&value, buf, sizeof(value));
+    }
+
+    uint32_t head = ext_00859330(self);
+    if (head == 0) {
+        return 0x20;
+    }
+
+    uint32_t base = ext_0085BC20(self, value, 0);
+    const void* str = reinterpret_cast<const void*>(static_cast<uintptr_t>(base + head));
+    int32_t index = ext_0085A270(target, str, value, 0);
+    if (index == -1) {
+        return 0x0C;
+    }
+
+    ext_00859300(self, head);
+    ext_00859E00(self, value, 0);
+    return 0;
+}
+} // namespace lift_0085AD60
