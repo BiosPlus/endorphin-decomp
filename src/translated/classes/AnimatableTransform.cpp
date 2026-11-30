@@ -488,3 +488,47 @@ void* fn_0065F480(void* ret, void* self) {
     return ret;
 }
 } // namespace lift_0065F480
+
+// [0x0058F3C0]
+namespace lift_0058F3C0 {
+// @name AnimatableTransform::vfunc_3_off_8
+// @class AnimatableTransform
+// @summary Iterates over 7 animation channels, looks each up in the map, updates its value, and triggers vfunc_2 if needed.
+
+
+struct MsvcStringParam {
+    uint8_t data[28];
+};
+
+extern void* __thiscall ext_0058A200(void* self, void* out, int32_t idx);
+extern void* __thiscall ext_005DF5C0(void* self, MsvcStringParam key);
+
+void __thiscall fn_0058F3C0(void* self, void* map, float arg1, float arg2) {
+    uint8_t* iface = static_cast<uint8_t*>(self);
+    void* anim_transform = iface - 0x8;
+
+    for (int32_t i = 0; i < 7; ++i) {
+        MsvcStringParam key{};
+        ext_0058A200(anim_transform, &key, i);
+        void* channel = ext_005DF5C0(map, key);
+        if (channel != nullptr) {
+            if (!(0.0f < arg2)) {
+                auto vfn7 = reinterpret_cast<float(__thiscall*)(void*)>(
+                    (*reinterpret_cast<uintptr_t**>(channel))[0x1c / 4]);
+                arg2 = vfn7(channel);
+            }
+            auto vfn6 = reinterpret_cast<void(__thiscall*)(void*, float, float)>(
+                (*reinterpret_cast<uintptr_t**>(channel))[0x18 / 4]);
+            vfn6(channel, arg1, arg2);
+
+            auto vfn9 = reinterpret_cast<int32_t(__thiscall*)(void*)>(
+                (*reinterpret_cast<uintptr_t**>(channel))[0x24 / 4]);
+            if (vfn9(channel) == 0) {
+                auto vfn2 = reinterpret_cast<void(__thiscall*)(void*, void*, int32_t)>(
+                    (*reinterpret_cast<uintptr_t**>(iface))[0x8 / 4]);
+                vfn2(iface, map, i);
+            }
+        }
+    }
+}
+} // namespace lift_0058F3C0
