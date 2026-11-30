@@ -43,6 +43,7 @@ extern uint32_t __fastcall fn_006C3450(void* self, int edx_unused, int32_t idx) 
     return base + stride + 0x1D18u;
 }
 } // namespace lift_006C3450
+#include <cmath>
 
 // [0x006C3470] sub_006C3470 (32 bytes)
 namespace lift_006C3470 {
@@ -3297,3 +3298,78 @@ void fn_006C3F10(void* dst, const void* src) {
     }
 }
 } // namespace lift_006C3F10
+
+// [0x006C4220]
+namespace lift_006C4220 {
+// ext_006A73BA = thunk_MSVCR80__CIasin (implemented via std::asin)
+// mem_00993800 = 0.999999, mem_009937F8 = 57.29577951308232
+// mem_009937F0 = -0.999999, mem_009937E8 = -57.29577951308232
+
+// @name Matrix3x3::toEulerDegrees
+// @class Matrix3x3
+// @summary Extracts Euler angles (degrees) from a row-major 3x3 double matrix, handling gimbal lock.
+// @field Matrix3x3 +0x00 double m00
+// @field Matrix3x3 +0x08 double m01
+// @field Matrix3x3 +0x10 double m02
+// @field Matrix3x3 +0x20 double m10
+// @field Matrix3x3 +0x28 double m11
+// @field Matrix3x3 +0x30 double m12
+// @field Matrix3x3 +0x40 double m20
+// @field Matrix3x3 +0x48 double m21
+// @field Matrix3x3 +0x50 double m22
+extern double* sub_006C4220(double* out, const double* m) {
+    const double kRad2Deg = 57.29577951308232;
+    if (!(m[2] < 0.999999)) {
+        double a = std::atan2(-m[9], -m[8]);
+        out[1] = -90.0;
+        out[2] = 0.0;
+        out[0] = a * kRad2Deg;
+        return out;
+    }
+    if (!(m[2] > -0.999999)) {
+        double a = std::atan2(m[4], m[5]);
+        out[1] = 90.0;
+        out[2] = 0.0;
+        out[0] = a * kRad2Deg;
+        return out;
+    }
+    out[0] = std::atan2(m[6], m[10]) * kRad2Deg;
+    out[1] = std::asin(m[2]) * -kRad2Deg;
+    out[2] = std::atan2(m[1], m[0]) * kRad2Deg;
+    return out;
+}
+} // namespace lift_006C4220
+
+// [0x006C9AB0]
+namespace lift_006C9AB0 {
+extern void __thiscall ext_0079E5B0(void* self, uint32_t a, uint32_t b);
+extern void __fastcall ext_00789BA0(void* self, int edx_unused, int32_t value);
+extern void __thiscall ext_006C9C40(void* self, uint32_t arg);
+extern void __thiscall ext_006C9D00(void* self, uint32_t arg);
+extern void __thiscall ext_006C9DF0(void* self, int32_t index, float value);
+extern uint32_t __thiscall ext_006C9D30(void* self, uint32_t value, uint32_t flags);
+extern void __thiscall ext_006C9F20(void* self, uint8_t flag);
+extern void __thiscall ext_006C9DA0(void* self, uint32_t arg);
+
+// @name Unknown::initParams
+// @class Unknown
+// @summary Initializes an object by forwarding 12 stack arguments to base init, field setters, bit-field setters and indexed float params, then clears two flag fields.
+extern void __thiscall fn_006C9AB0(void* self, uint32_t a1, uint32_t a2, int32_t a3,
+                                       uint32_t a4, uint32_t a5, float a6, float a7,
+                                       uint32_t a8, float a9, float a10, float a11,
+                                       float a12) {
+    ext_0079E5B0(self, a1, a2);
+    ext_00789BA0(self, 0, a3);
+    ext_006C9C40(self, a4);
+    ext_006C9D00(self, a5);
+    ext_006C9DF0(self, 0, a6);
+    ext_006C9DF0(self, 1, a7);
+    ext_006C9D30(self, a8, 0x3000000);
+    ext_006C9DF0(self, 2, a9);
+    ext_006C9DF0(self, 3, a10);
+    ext_006C9DF0(self, 4, a11);
+    ext_006C9DF0(self, 5, a12);
+    ext_006C9F20(self, 0);
+    ext_006C9DA0(self, 0);
+}
+} // namespace lift_006C9AB0

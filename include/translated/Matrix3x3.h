@@ -8,14 +8,23 @@
 // Recovered field layout for Matrix3x3:
 namespace lifted_layout {
 struct Matrix3x3_Fields {
-    // +0x0   float                    field_0x00  (evidence: 0x00554260)
+    // +0x0   float                    field_0x00  (evidence: 0x00554260) // CONFLICT: multiple definitions at +0x0
+    // +0x0   double                   m00  (evidence: 0x006C4220) // CONFLICT: multiple definitions at +0x0
     // +0x4   float                    field_0x04  (evidence: 0x00554260)
-    // +0x8   float                    field_0x08  (evidence: 0x00554260)
+    // +0x8   float                    field_0x08  (evidence: 0x00554260) // CONFLICT: multiple definitions at +0x8
+    // +0x8   double                   m01  (evidence: 0x006C4220) // CONFLICT: multiple definitions at +0x8
     // +0xC   float                    field_0x0c  (evidence: 0x00554260)
-    // +0x10  float                    field_0x10  (evidence: 0x00554260)
+    // +0x10  float                    field_0x10  (evidence: 0x00554260) // CONFLICT: multiple definitions at +0x10
+    // +0x10  double                   m02  (evidence: 0x006C4220) // CONFLICT: multiple definitions at +0x10
     // +0x14  float                    field_0x14  (evidence: 0x00554260)
     // +0x18  float                    field_0x18  (evidence: 0x00554260)
     // +0x1C  float                    field_0x1c  (evidence: 0x00554260)
-    // +0x20  float                    field_0x20  (evidence: 0x00554260)
+    // +0x20  float                    field_0x20  (evidence: 0x00554260) // CONFLICT: multiple definitions at +0x20
+    // +0x20  double                   m10  (evidence: 0x006C4220) // CONFLICT: multiple definitions at +0x20
+    // +0x28  double                   m11  (evidence: 0x006C4220)
+    // +0x30  double                   m12  (evidence: 0x006C4220)
+    // +0x40  double                   m20  (evidence: 0x006C4220)
+    // +0x48  double                   m21  (evidence: 0x006C4220)
+    // +0x50  double                   m22  (evidence: 0x006C4220)
 };
 } // namespace lifted_layout
