@@ -3555,3 +3555,66 @@ void* __thiscall fn_0045C2D0(void* self, void* node, void* parentItem) {
     return item;
 }
 } // namespace lift_0045C2D0
+
+// [0x00450120] sub_00450120 (246 bytes)
+namespace lift_00450120 {
+// Known callee 0x0044DAE0: getTrimmedComboBoxText_0044DAE0
+extern void* __thiscall ext_0044DAE0(void* self, void* out);
+// Known callee 0x0044DCF0: Unknown::listBoxItemString
+extern void* __thiscall ext_0044DCF0(void* self, void* out, int index);
+// Known callee 0x004951F0: Unknown::castFoundEntryChecked_004951F0
+extern void* __stdcall ext_004951F0(const void* key, const void* unusedArg);
+// Unlifted callee 0x00586140: thiscall, one stack arg (out buffer), returns sub-object
+extern void* __thiscall ext_00586140(void* self, void* out);
+// IAT thunk 0x006A6E9E -> MSVCR80!__RTDynamicCast(in, vfDelta, srcType, dstType, isReference)
+extern void* __cdecl ext_006A6E9E(void* in, intptr_t vfDelta, const void* srcType,
+                                      const void* dstType, int isReference);
+
+extern int mem_00924FC0; // MSVCP80 std::string operator==(const string&, const char*) IAT slot
+extern int mem_00924FF4; // MSVCP80 std::string::~string IAT slot
+extern int mem_00928B5D; // literal "" sentinel compared against the key
+extern int mem_00A2E2BC; // RTTI type_info object (passed as source type)
+extern int mem_00A30138; // RTTI type_info object (passed as destination type)
+
+// @name Unknown::lookupComboSelectionEntry_00450120
+// @class Unknown
+// @summary Rejects a sentinel key or negative index, fetches the trimmed combobox selection and the list-box item string, looks up the key's entry, and RTTI-casts its sub-object; returns NULL on any early exit.
+// @field Unknown +0x74 int field_0x74
+void* __thiscall fn_00450120(void* self, const void* key, int index) {
+    using StringEqualsFn = bool (__cdecl*)(const void* str, const char* literal);
+    using StringDtorFn = void (__thiscall*)(void* self);
+
+    if (lift_field<int>(self, 0x74) == 0) {
+        return nullptr;
+    }
+
+    const char* const sentinel = reinterpret_cast<const char*>(&mem_00928B5D);
+    const auto stringEquals = *reinterpret_cast<StringEqualsFn*>(&mem_00924FC0);
+    if (stringEquals(key, sentinel)) {
+        return nullptr;
+    }
+    if (index < 0) {
+        return nullptr;
+    }
+
+    // Raw storage for two MSVC std::string temporaries (28 bytes each, filled by the callees).
+    alignas(8) unsigned char selectionText[0x1C];
+    alignas(8) unsigned char itemText[0x1C];
+    const auto stringDtor = *reinterpret_cast<StringDtorFn*>(&mem_00924FF4);
+
+    ext_0044DAE0(self, selectionText);
+    ext_0044DCF0(self, itemText, index);
+
+    void* result = nullptr;
+    void* entry = ext_004951F0(selectionText, key);
+    if (entry != nullptr) {
+        unsigned char subOut[4] = {};
+        void* subObject = ext_00586140(entry, subOut);
+        result = ext_006A6E9E(subObject, 0, &mem_00A2E2BC, &mem_00A30138, 0);
+    }
+
+    stringDtor(itemText);
+    stringDtor(selectionText);
+    return result;
+}
+} // namespace lift_00450120
