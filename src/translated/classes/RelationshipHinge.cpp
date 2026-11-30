@@ -167,3 +167,62 @@ void fn_00658B00(void* self) {
     }
 }
 } // namespace lift_00658B00
+
+// [0x00659090]
+namespace lift_00659090 {
+// @name RelationshipHinge::vfunc_51
+// @class RelationshipHinge
+// @summary Updates hinge state and limits from the target object and its sub-object at +0x17c.
+// @field RelationshipHinge +0x64 uint32_t field_0x64
+
+
+uint32_t ext_007C9C50(uint32_t arg0);
+void ext_007C9E10(uint32_t self, float value);
+void ext_007C9E20(uint32_t p, uint32_t v);
+void __thiscall ext_0065F440(void* self);
+void __thiscall ext_00658A60(void* self, void* arg0, int32_t arg1);
+void ext_007C9E50(uint32_t self, int32_t flag);
+
+extern void __thiscall fn_00659090(void* self, void* arg0) {
+    uint32_t* vtbl0 = *reinterpret_cast<uint32_t**>(arg0);
+    using VfuncF4 = float(__thiscall*)(void*, int32_t);
+    float val = reinterpret_cast<VfuncF4>(vtbl0[0xf4 / 4])(arg0, 0);
+
+    uint32_t f64 = lift_field<uint32_t>(self, 0x64);
+    ext_007C9E10(ext_007C9C50(f64), val);
+
+    f64 = lift_field<uint32_t>(self, 0x64);
+    ext_007C9E20(ext_007C9C50(f64), 0);
+
+    void* sub = lift_field<void*>(arg0, 0x17c);
+    uint32_t* sub_vtbl = *reinterpret_cast<uint32_t**>(sub);
+    using Vfunc130 = uint8_t(__thiscall*)(void*, int32_t);
+    if (reinterpret_cast<Vfunc130>(sub_vtbl[0x130 / 4])(sub, 0) != 0) {
+        using Vfunc118 = void*(__thiscall*)(void*, void*, int32_t, int32_t);
+        uint8_t buf[16]{};
+
+        sub_vtbl = *reinterpret_cast<uint32_t**>(sub);
+        void* res0 = reinterpret_cast<Vfunc118>(sub_vtbl[0x118 / 4])(sub, buf, 0, 0);
+        uint8_t flag0 = lift_field<uint8_t>(res0, 0x4);
+        ext_0065F440(buf);
+        if (flag0 != 0) {
+            ext_00658A60(self, sub, 0);
+            f64 = lift_field<uint32_t>(self, 0x64);
+            ext_007C9E20(ext_007C9C50(f64), 1);
+        }
+
+        sub_vtbl = *reinterpret_cast<uint32_t**>(sub);
+        void* res1 = reinterpret_cast<Vfunc118>(sub_vtbl[0x118 / 4])(sub, buf, 0, 1);
+        uint8_t flag1 = lift_field<uint8_t>(res1, 0x4);
+        ext_0065F440(buf);
+        if (flag1 != 0) {
+            ext_00658A60(self, sub, 1);
+            f64 = lift_field<uint32_t>(self, 0x64);
+            ext_007C9E20(ext_007C9C50(f64), 1);
+        }
+    }
+
+    f64 = lift_field<uint32_t>(self, 0x64);
+    ext_007C9E50(ext_007C9C50(f64), 1);
+}
+} // namespace lift_00659090
