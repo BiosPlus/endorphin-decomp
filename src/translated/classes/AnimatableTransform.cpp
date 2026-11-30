@@ -424,3 +424,67 @@ bool fn_00587520(void* self, uint32_t a1, uint32_t a2) {
     return true;
 }
 } // namespace lift_00587520
+
+// [0x0065F480] AnimatableTransform::vfunc_3 (197 bytes)
+namespace lift_0065F480 {
+// MSVC thiscall, one stack arg (hidden std::string return slot), ret 4.
+// Result is a std::string written into `ret`; returns `ret`.
+// Algorithm: copy the string from self->vfn[9](); then walk the chain
+// cur = self->vfn[4](0), cur = cur->vfn[4](0), ... ; for each cur whose
+// vfn[9]() string has a nonzero dword at +0x14, prepend (name + sep) to ret.
+
+extern uint32_t mem_00924FE0; // MSVCP80 basic_string copy ctor (thiscall)
+extern uint32_t mem_00924ECC; // MSVCP80 operator+(const string&, const char*) (cdecl, hidden ret)
+extern uint32_t mem_00925080; // MSVCP80 basic_string::insert(size_t, const string&) (thiscall)
+extern uint32_t mem_00924FF4; // MSVCP80 basic_string dtor (thiscall)
+
+// @name AnimatableTransform::BuildAncestorPath
+// @class AnimatableTransform
+// @summary Builds a std::string into the hidden return slot by copying self's name (vfn+0x24) and prepending "name+sep" for each ancestor found via vfn+0x10 that has a non-empty name.
+// @field AnimatableTransform +0x00 void* vtable
+void* fn_0065F480(void* ret, void* self) {
+    using CopyCtorFn = void(__thiscall*)(void* self, const void* src);
+    using PlusFn     = void(__cdecl*)(void* ret, const void* lhs, const char* rhs);
+    using InsertFn   = void*(__thiscall*)(void* self, uint32_t pos, const void* str);
+    using DtorFn     = void(__thiscall*)(void* self);
+    using VCall0     = void*(__thiscall*)(void* self);
+    using VCall1     = void*(__thiscall*)(void* self, uint32_t arg);
+
+    auto copy_ctor = *reinterpret_cast<CopyCtorFn*>(&mem_00924FE0);
+    auto op_plus   = *reinterpret_cast<PlusFn*>(&mem_00924ECC);
+    auto insert    = *reinterpret_cast<InsertFn*>(&mem_00925080);
+    auto dtor      = *reinterpret_cast<DtorFn*>(&mem_00924FF4);
+    const char* sep = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092AB70));
+
+    // Virtual slot lookup: vtable is the first dword of the object.
+    auto vslot = [](void* obj, size_t index) -> void* {
+        void** vt = *reinterpret_cast<void***>(obj);
+        return vt[index];
+    };
+    auto call0 = [](void* fn, void* obj) -> void* {
+        return reinterpret_cast<VCall0>(reinterpret_cast<uintptr_t>(fn))(obj);
+    };
+    auto call1 = [](void* fn, void* obj, uint32_t arg) -> void* {
+        return reinterpret_cast<VCall1>(reinterpret_cast<uintptr_t>(fn))(obj, arg);
+    };
+
+    // ret = copy of self->name()  (vfn slot 0x24 / 4 = 9)
+    const void* first = call0(vslot(self, 9), self);
+    copy_ctor(ret, first);
+
+    // cur = self->parent(0)  (vfn slot 0x10 / 4 = 4)
+    void* cur = call1(vslot(self, 4), self, 0);
+    while (cur != nullptr) {
+        const void* name = call0(vslot(cur, 9), cur);
+        // dword at +0x14 of the returned string object must be nonzero
+        if (*reinterpret_cast<const uint32_t*>(static_cast<const uint8_t*>(name) + 0x14) != 0) {
+            alignas(8) uint8_t tmp[32];
+            op_plus(tmp, name, sep);       // tmp = name + sep
+            insert(ret, 0, tmp);           // ret.insert(0, tmp)
+            dtor(tmp);
+        }
+        cur = call1(vslot(cur, 4), cur, 0);
+    }
+    return ret;
+}
+} // namespace lift_0065F480
