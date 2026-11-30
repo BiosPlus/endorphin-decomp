@@ -5050,3 +5050,50 @@ void fn_0068ED90(void) {
     ext_0068EB60(addr32(slot), 0x0098EA1C);
 }
 } // namespace lift_0068ED90
+
+// [0x00681170] sub_00681170 (219 bytes)
+namespace lift_00681170 {
+// Known callee 0x0049EEE0: Unknown::copyEightByteRange_0049EEE0 (thiscall; copies the 8-byte-element range [begin,end) at src into a buffer owned by self; zeroes self first and destroys self and rethrows on exception.)
+extern void ext_0049EEE0(void* self, void* src);
+// Known callee 0x00681140: sub_00681140 (46B, thiscall destructor-style helper on one 16-byte element; this = alloc)
+extern void ext_00681140(void* self, void* elem);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764; called with one pointer argument to release the temp buffer)
+extern void ext_006A5C5C(void* p);
+
+// @name uninitCopySwapRange_00681170
+// @summary Swaps fields +0x04/+0x08/+0x0C between 16-byte elements of [first,last) and dest, constructing each dest element from a temp range; destroys constructed dest elements and rethrows on exception.
+// @field Element16 +0x04 uint32_t field_0x04
+// @field Element16 +0x08 uint32_t field_0x08
+// @field Element16 +0x0C uint32_t field_0x0C
+void* fn_00681170(void* first, void* last, void* dest, void* alloc) {
+    uint8_t* s = static_cast<uint8_t*>(first);
+    uint8_t* d = static_cast<uint8_t*>(dest);
+    uint8_t* const dest_begin = d;
+    uint32_t tmp[4] = {0, 0, 0, 0};
+
+    try {
+        while (s != last) {
+            if (d != nullptr) {
+                ext_0049EEE0(d, static_cast<void*>(tmp));
+            }
+            for (ptrdiff_t off = 0x04; off <= 0x0C; off += 0x04) {
+                uint32_t& a = lift_field<uint32_t>(s, off);
+                uint32_t& b = lift_field<uint32_t>(d, off);
+                std::swap(a, b);
+            }
+            d += 0x10;
+            s += 0x10;
+        }
+    } catch (...) {
+        for (uint8_t* p = dest_begin; p != d; p += 0x10) {
+            ext_00681140(alloc, p);
+        }
+        throw;
+    }
+
+    if (tmp[1] != 0) {
+        ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(tmp[1])));
+    }
+    return d;
+}
+} // namespace lift_00681170
