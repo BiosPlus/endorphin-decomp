@@ -5467,3 +5467,89 @@ void __thiscall fn_004E3DE0(void* self) {
     ext_00466910(scratch);
 }
 } // namespace lift_004E3DE0
+
+// [0x004EF310] sub_004EF310 (321 bytes)
+namespace lift_004EF310 {
+// MSVCP80 std::basic_string<char> copy constructor, reached through its IAT slot.
+extern int mem_00924FE0;
+
+namespace {
+using CloneFn = uint32_t*(__thiscall*)(void* obj, void* arg, uint32_t* out);
+
+// Calls obj's vtable+0x70 clone method and returns the dword it produces; 0 when obj is null.
+uint32_t cloneValue(void* obj, void* arg) {
+    if (obj == nullptr) {
+        return 0;
+    }
+    uint32_t tmp = 0;
+    auto* vtable = lift_field<uintptr_t*>(obj, 0x00);
+    auto fn = reinterpret_cast<CloneFn>(vtable[0x70 / sizeof(uintptr_t)]);
+    uint32_t* result = fn(obj, arg, &tmp);
+    return *result;
+}
+}  // namespace
+
+// @name Unknown::copyConstruct_004EF310
+// @class Unknown
+// @summary Thiscall copy-constructor: copies dwords +0x00..+0x14, copy-constructs std::string at +0x18, sets +0x34/+0x40/+0x48 from vtable+0x70 clone of the object at +0x38/+0x44/+0x4c (0 when null), copies raw pointers +0x38/+0x44/+0x4c, copies dwords +0x3c/+0x50/+0x58/+0x5c/+0x60 and bytes +0x64..+0x67, returns this.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0c uint32_t field_0x0c
+// @field Unknown +0x10 uint32_t field_0x10
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x18 char[28] field_0x18
+// @field Unknown +0x34 uint32_t field_0x34
+// @field Unknown +0x38 void* field_0x38
+// @field Unknown +0x3c uint32_t field_0x3c
+// @field Unknown +0x40 uint32_t field_0x40
+// @field Unknown +0x44 void* field_0x44
+// @field Unknown +0x48 uint32_t field_0x48
+// @field Unknown +0x4c void* field_0x4c
+// @field Unknown +0x50 uint32_t field_0x50
+// @field Unknown +0x58 uint32_t field_0x58
+// @field Unknown +0x5c uint32_t field_0x5c
+// @field Unknown +0x60 uint32_t field_0x60
+// @field Unknown +0x64 uint8_t field_0x64
+// @field Unknown +0x65 uint8_t field_0x65
+// @field Unknown +0x66 uint8_t field_0x66
+// @field Unknown +0x67 uint8_t field_0x67
+extern void* __thiscall fn_004EF310(void* self, void* src) {
+    using StrCopyFn = void(__thiscall*)(void* self, const void* rhs);
+    auto strCopy = reinterpret_cast<StrCopyFn>(static_cast<intptr_t>(mem_00924FE0));
+
+    auto* selfBytes = static_cast<unsigned char*>(self);
+    auto* srcBytes = static_cast<unsigned char*>(src);
+
+    lift_field<uint32_t>(self, 0x00) = lift_field<uint32_t>(src, 0x00);
+    lift_field<uint32_t>(self, 0x04) = lift_field<uint32_t>(src, 0x04);
+    lift_field<uint32_t>(self, 0x08) = lift_field<uint32_t>(src, 0x08);
+    lift_field<uint32_t>(self, 0x0c) = lift_field<uint32_t>(src, 0x0c);
+    lift_field<uint32_t>(self, 0x10) = lift_field<uint32_t>(src, 0x10);
+    lift_field<uint32_t>(self, 0x14) = lift_field<uint32_t>(src, 0x14);
+
+    strCopy(selfBytes + 0x18, srcBytes + 0x18);
+
+    lift_field<uint32_t>(self, 0x34) = cloneValue(lift_field<void*>(src, 0x38), srcBytes + 0x34);
+    lift_field<void*>(self, 0x38) = lift_field<void*>(src, 0x38);
+    lift_field<uint32_t>(self, 0x3c) = lift_field<uint32_t>(src, 0x3c);
+
+    lift_field<uint32_t>(self, 0x40) = cloneValue(lift_field<void*>(src, 0x44), srcBytes + 0x40);
+    lift_field<void*>(self, 0x44) = lift_field<void*>(src, 0x44);
+
+    lift_field<uint32_t>(self, 0x48) = cloneValue(lift_field<void*>(src, 0x4c), srcBytes + 0x48);
+    lift_field<void*>(self, 0x4c) = lift_field<void*>(src, 0x4c);
+
+    lift_field<uint32_t>(self, 0x50) = lift_field<uint32_t>(src, 0x50);
+    lift_field<uint32_t>(self, 0x58) = lift_field<uint32_t>(src, 0x58);
+    lift_field<uint32_t>(self, 0x5c) = lift_field<uint32_t>(src, 0x5c);
+    lift_field<uint32_t>(self, 0x60) = lift_field<uint32_t>(src, 0x60);
+
+    lift_field<uint8_t>(self, 0x64) = lift_field<uint8_t>(src, 0x64);
+    lift_field<uint8_t>(self, 0x65) = lift_field<uint8_t>(src, 0x65);
+    lift_field<uint8_t>(self, 0x66) = lift_field<uint8_t>(src, 0x66);
+    lift_field<uint8_t>(self, 0x67) = lift_field<uint8_t>(src, 0x67);
+
+    return self;
+}
+} // namespace lift_004EF310
