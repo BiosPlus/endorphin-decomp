@@ -58,6 +58,7 @@ struct Unknown_Fields {
     // +0x0   void* field_0x00 (pointer to the sorted vector object; dereferenced)  (evidence: 0x00678C00) // CONFLICT: multiple definitions at +0x0
     // +0x0   float field_0x00 (read via both pointer args: ecx and eax)  (evidence: 0x007FC2B0) // CONFLICT: multiple definitions at +0x0
     // +0x0   int32_t                  elementCount  (evidence: 0x006D2B30) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint8_t*                 elements  (evidence: 0x00782EC0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t*                elementsA  (evidence: 0x007C79E0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t[19]             entries  (evidence: 0x0086BF40) // CONFLICT: multiple definitions at +0x0
     // +0x0   void* vptr (vtable pointer of both objects returned by ext_00465B40)  (evidence: 0x0042FC90) // CONFLICT: multiple definitions at +0x0
@@ -286,7 +287,7 @@ struct Unknown_Fields {
     // +0x4   void*                    childVtbl  (evidence: 0x005865D0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    child_a  (evidence: 0x00586440) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    container  (evidence: 0x00524A60) // CONFLICT: multiple definitions at +0x4
-    // +0x4   int32_t                  count  (evidence: 0x006BB540, 0x006E8BF0, 0x006E8C60, 0x007159B0, 0x0077F4E0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   int32_t                  count  (evidence: 0x006BB540, 0x006E8BF0, 0x006E8C60, 0x007159B0, 0x0077F4E0, 0x00782EC0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t field_0x04 (inner container begin pointer; read to test emptiness and compute count)  (evidence: 0x0067B280) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    currentNode  (evidence: 0x0048A8F0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    cursor  (evidence: 0x005943D0, 0x00667030, 0x00673C20) // CONFLICT: multiple definitions at +0x4

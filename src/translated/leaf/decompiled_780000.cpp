@@ -3765,3 +3765,30 @@ void* fn_00782F00(void* self, uint32_t idx) {
     return base + 8 * static_cast<size_t>(idx) + 4;
 }
 } // namespace lift_00782F00
+
+// [0x00782EC0] sub_00782EC0 (64 bytes)
+namespace lift_00782EC0 {
+// Known callee 0x00782F70: Unknown::sortPendingStringArray_00782F70 (If the flag at +0x10 is set, qsorts the 8-byte-element array at +0x00 (count at +0x04) with a string comparator chosen by the flag at +0x11, then clears the +0x10 flag.)
+extern void ext_00782F70(void* self);
+
+// @name Unknown::getPendingStringArrayEntry_00782EC0
+// @class Unknown
+// @summary Validates index against the element count, runs the pending-sort step, copies the first dword of the indexed 8-byte element to *out (if out is non-null), and returns its second dword; returns 0 on out-of-range index.
+// @field Unknown +0x00 uint8_t* elements
+// @field Unknown +0x04 int32_t count
+uint32_t __thiscall fn_00782EC0(void* self, int32_t index, uint32_t* out) {
+    if (index < 0 || index >= lift_field<int32_t>(self, 0x04)) {
+        return 0;
+    }
+
+    ext_00782F70(self);
+
+    if (out != nullptr) {
+        uint8_t* elements = lift_field<uint8_t*>(self, 0x00);
+        *out = lift_field<uint32_t>(elements, static_cast<ptrdiff_t>(index) * 8);
+    }
+
+    uint8_t* elements = lift_field<uint8_t*>(self, 0x00);
+    return lift_field<uint32_t>(elements, static_cast<ptrdiff_t>(index) * 8 + 4);
+}
+} // namespace lift_00782EC0
