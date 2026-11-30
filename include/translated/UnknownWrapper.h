@@ -8,7 +8,7 @@
 // Recovered field layout for UnknownWrapper:
 namespace lifted_layout {
 struct UnknownWrapper_Fields {
-    // +0x0   uint32_t                 stream  (evidence: 0x00783410)
-    // +0x4   uint8_t                  active  (evidence: 0x00783410)
+    // +0x0   uint32_t                 stream  (evidence: 0x00783410, 0x007835B0)
+    // +0x4   uint8_t                  active  (evidence: 0x00783410, 0x007835B0)
 };
 } // namespace lifted_layout

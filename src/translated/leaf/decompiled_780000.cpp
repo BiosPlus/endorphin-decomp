@@ -4800,3 +4800,29 @@ bool fn_0078CC10() {
     return true;
 }
 } // namespace lift_0078CC10
+
+// [0x007835B0] sub_007835B0 (64 bytes)
+namespace lift_007835B0 {
+extern void* mem_00925184;
+extern void* mem_009252C4;
+typedef long (*ftell_fn)(void* stream);
+
+// @name Unknown::tellWrapped_007835B0
+// @class Unknown
+// @summary Returns the current file position via ftell on the wrapped FILE* when active, or 0 otherwise.
+// @field Unknown +0x04 uint32_t wrapper
+// @field UnknownWrapper +0x00 uint32_t stream
+// @field UnknownWrapper +0x04 uint8_t active
+uint32_t fn_007835B0(void* self) {
+    (void)mem_009252C4;
+    void* wrapper = reinterpret_cast<void*>(
+        static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x04)));
+    if (lift_field<uint8_t>(wrapper, 0x04) == 0) {
+        return 0;
+    }
+    void* stream = reinterpret_cast<void*>(
+        static_cast<uintptr_t>(lift_field<uint32_t>(wrapper, 0x00)));
+    ftell_fn ftell_ = reinterpret_cast<ftell_fn>(mem_00925184);
+    return static_cast<uint32_t>(ftell_(stream));
+}
+} // namespace lift_007835B0
