@@ -4635,3 +4635,52 @@ void fn_0071D460(void* self, uint32_t arg) {
     ext_00732CB0(arg);
 }
 } // namespace lift_0071D460
+
+// [0x007177C0] sub_007177C0 (208 bytes)
+namespace lift_007177C0 {
+// Known callee 0x006D2370: sub_006D2370 (32B) - constructor-style call on a local 4-byte temp.
+extern void ext_006D2370(void* self);
+// Known callee 0x006D2390: ForwardArgToCalleeReturnThis (Forwards its single stack argument to sub_007873F0 with the same this pointer, then returns this.)
+extern void* ext_006D2390(void* self, void* arg1);
+// Known callee 0x006D80A0: sub_006D80A0 (Empty function (returns immediately).) - called as the local temp's dtor.
+extern void ext_006D80A0(void* self);
+
+// @name Unknown::transformVec3ByMatrixToDest
+// @class Unknown
+// @summary Transforms the (x,y,z) doubles at `in` by the 4x4 double matrix at `self` (columns of 0x20 bytes, translation in column 3), forwards the resulting 3-double vector to ext_006D2390 on `dst`, and returns `dst`.
+// @field Unknown +0x00 double field_0x00
+// @field Unknown +0x08 double field_0x08
+// @field Unknown +0x10 double field_0x10
+// @field Unknown +0x20 double field_0x20
+// @field Unknown +0x28 double field_0x28
+// @field Unknown +0x30 double field_0x30
+// @field Unknown +0x40 double field_0x40
+// @field Unknown +0x48 double field_0x48
+// @field Unknown +0x50 double field_0x50
+// @field Unknown +0x60 double field_0x60
+// @field Unknown +0x68 double field_0x68
+// @field Unknown +0x70 double field_0x70
+void* fn_007177C0(void* self, void* dst, const double* in) {
+    // Local 4-byte temp (frame slot at esp+8); ctor is called before the math, dtor after the forward.
+    uint32_t tmp = 0;
+    ext_006D2370(&tmp);
+
+    const double x = in[0];
+    const double y = in[1];
+    const double z = in[2];
+
+    auto M = [self](ptrdiff_t off) -> double { return lift_field<double>(self, off); };
+
+    // Column-major 4x4: out_r = M[0][r]*x + M[1][r]*y + M[2][r]*z + M[3][r]
+    // Accumulation order mirrors the original x87 sequence.
+    double out[3];
+    out[0] = ((z * M(0x40) + y * M(0x20)) + x * M(0x00)) + M(0x60);
+    out[1] = ((z * M(0x48) + y * M(0x28)) + x * M(0x08)) + M(0x68);
+    out[2] = ((z * M(0x50) + y * M(0x30)) + x * M(0x10)) + M(0x70);
+
+    ext_006D2390(dst, out);
+    ext_006D80A0(&tmp);
+
+    return dst;
+}
+} // namespace lift_007177C0
