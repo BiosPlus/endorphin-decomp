@@ -2,6 +2,7 @@
 #include "lift_compat.h"
 #include <cstdint>
 #include <cfenv>
+#include <cmath>
 
 // [0x007D8850]
 namespace lift_007D8850 {
@@ -3645,3 +3646,62 @@ int fn_007DC600(void* self, uint32_t arg1, uint32_t arg2, void* obj) {
     return (static_cast<double>(finalF1c) == mem_0092C180) ? 0 : 1;
 }
 } // namespace lift_007DC600
+
+// [0x007D5170]
+namespace lift_007D5170 {
+// @name Matrix4x4::toQuaternion
+// @class Matrix4x4
+// @summary Converts a 3x3 rotation part of a 4x4 matrix to a quaternion (w, x, y, z).
+// @field Matrix4x4 +0x00 float[16] m
+
+void fn_006A7250(void); // thunk_MSVCR80__CIsqrt
+#define ext_006A7250 fn_006A7250
+
+extern const double mem_0092A270;
+extern const double mem_00993828;
+extern const uint32_t mem_0099DEB8[3];
+
+void __cdecl fn_007D5170(float* out, const float* mat) {
+    float tr = mat[5] + mat[0] + mat[10];
+    if (tr > 0.0f) {
+        double s_d = std::sqrt((double)tr + mem_0092A270);
+        float s = (float)s_d;
+        out[0] = (float)((double)s * mem_00993828);
+        float inv_s = (float)(mem_00993828 / (double)s);
+        out[1] = (mat[6] - mat[9]) * inv_s;
+        out[2] = (mat[8] - mat[2]) * inv_s;
+        out[3] = (mat[1] - mat[4]) * inv_s;
+        return;
+    }
+
+    uint32_t i = 0;
+    if (mat[5] > mat[0]) {
+        i = 1;
+    }
+    if (mat[10] > mat[5 * i]) {
+        i = 2;
+    }
+
+    uint32_t j = mem_0099DEB8[i];
+    uint32_t k = mem_0099DEB8[j];
+
+    double s_d = std::sqrt((double)(mat[5 * i] - mat[5 * j] - mat[5 * k]) + mem_0092A270);
+    float s = (float)s_d;
+
+    float q[4];
+    q[i] = (float)((double)s * mem_00993828);
+
+    if (s != 0.0f) {
+        s = (float)(mem_00993828 / (double)s);
+    }
+
+    q[3] = (mat[j * 4 + k] - mat[k * 4 + j]) * s;
+    q[j] = (mat[i * 4 + j] + mat[j * 4 + i]) * s;
+    q[k] = (mat[i * 4 + k] + mat[k * 4 + i]) * s;
+
+    out[0] = q[3];
+    out[1] = q[0];
+    out[2] = q[1];
+    out[3] = q[2];
+}
+} // namespace lift_007D5170
