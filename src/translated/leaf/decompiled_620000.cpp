@@ -8544,3 +8544,55 @@ extern void __thiscall fn_00623970(void* self, const void* arg1, void* arg2) {
     ext_006233F0(static_cast<uint8_t*>(self) + 0x20, tmp, const_cast<void*>(arg1));
 }
 } // namespace lift_00623970
+
+// [0x00620BC0]
+namespace lift_00620BC0 {
+// @name Unknown::registerTypeNameStrings_00620BC0
+// @class Unknown (free function; no receiver)
+// @summary Builds two std::string temps from globals, passes them to the guarded container init/insert helper, then runs the two type-name registration helpers.
+// @field Unknown +0x00 void* vtable
+
+// Callees and IAT slots (kept from the original asm).
+extern void* __stdcall ext_006798D0(void* a, void* b);
+extern void __thiscall ext_006790C0(void* self);
+extern void* ext_00620860();
+extern void ext_006209C0();
+extern void ext_00620AC0();
+
+extern uintptr_t mem_00A9F41C;  // value: const char* literal for first string
+extern uintptr_t mem_00A9F268;  // value: const char* literal for second string
+extern uintptr_t mem_00924FE4;  // MSVCP80 basic_string(const char*) ctor IAT slot
+extern uintptr_t mem_00924FF4;  // MSVCP80 basic_string::~basic_string IAT slot
+
+using StrCtorFn = void (__thiscall*)(void* self, const char* s);
+using StrDtorFn = void (__thiscall*)(void* self);
+
+void fn_00620BC0() {
+    // MSVC std::string objects are 0x1C bytes.
+    alignas(8) uint8_t str_a[0x1C];
+    alignas(8) uint8_t str_b[0x1C];
+    alignas(8) uint8_t name_c[0x1C];
+    alignas(8) uint8_t name_d[0x1C];
+
+    auto str_ctor = *reinterpret_cast<StrCtorFn*>(&mem_00924FE4);
+    auto str_dtor = *reinterpret_cast<StrDtorFn*>(&mem_00924FF4);
+
+    str_ctor(str_a, reinterpret_cast<const char*>(mem_00A9F41C));
+    str_ctor(str_b, reinterpret_cast<const char*>(mem_00A9F268));
+
+    // Stdcall: callee receives (str_b, str_a); returns the container address in eax.
+    void* container = ext_006798D0(str_b, str_a);
+    ext_006790C0(container);
+
+    str_dtor(str_b);
+    str_dtor(str_a);
+
+    ext_00620860();
+
+    str_ctor(name_c, reinterpret_cast<const char*>(uintptr_t{0x0096F4A4u}));
+    ext_006209C0();
+
+    str_ctor(name_d, reinterpret_cast<const char*>(uintptr_t{0x00976D84u}));
+    ext_00620AC0();
+}
+} // namespace lift_00620BC0
