@@ -5042,3 +5042,32 @@ extern void __thiscall fn_0040D1F0(void* self) {
     ext_0040C1D0(base);
 }
 } // namespace lift_0040D1F0
+
+// [0x0040D5B0]
+namespace lift_0040D5B0 {
+// @name sub_0040D5B0_dtor
+// @class sub_0040D5B0
+// @summary Destructor for object with vftable 0x0092b324; tears down an MFC control at +0x428, two sub-objects at +0x3c4/+0x360, a std::string at +0x340, then calls the base teardown at sub_0040C1D0.
+// @field sub_0040D5B0 +0x00 uint32_t vftable
+// @field sub_0040D5B0 +0x340 uint8_t field_0x340
+// @field sub_0040D5B0 +0x360 uint8_t field_0x360
+// @field sub_0040D5B0 +0x3c4 uint8_t field_0x3c4
+// @field sub_0040D5B0 +0x428 uint8_t field_0x428
+
+extern uint32_t mem_00924FF4;
+
+extern void __thiscall ext_006A5F38(void* self);
+extern void __thiscall ext_00410230(void* self);
+extern void __thiscall ext_0040C1D0(void* self);
+
+extern void __thiscall fn_0040D5B0(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+    *reinterpret_cast<uint32_t*>(base) = 0x0092b324;
+    ext_006A5F38(base + 0x428);
+    ext_00410230(base + 0x3c4);
+    ext_00410230(base + 0x360);
+    using StrDtor = void(__thiscall*)(void*);
+    reinterpret_cast<StrDtor>(static_cast<uintptr_t>(mem_00924FF4))(base + 0x340);
+    ext_0040C1D0(base);
+}
+} // namespace lift_0040D5B0
