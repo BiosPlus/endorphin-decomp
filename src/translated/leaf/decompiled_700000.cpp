@@ -7087,3 +7087,76 @@ void __thiscall fn_00706FE0(void* self, uint32_t arg1) {
     }
 }
 } // namespace lift_00706FE0
+
+// [0x007072A0]
+namespace lift_007072A0 {
+extern uint32_t mem_00B5EB78;
+
+extern uint32_t __thiscall ext_00709C90(void* self);
+extern void __thiscall ext_006FB520(void* self, void* src);
+extern uint32_t __cdecl ext_006FC6E0(uint32_t index);
+extern void* __thiscall ext_006FA5A0(void* self, uint32_t arg);
+
+// @name sub_007072A0
+// @summary Notifies an accepting entry's listeners and optionally forwards to a chained handler.
+// @field Unknown +0x48 uint32_t field_0x48
+// @field Unknown +0x4C void* field_0x4C
+// @field AcceptingEntry +0x10 void* field_0x10
+// @field AcceptingEntry +0x14 int32_t field_0x14
+// @field AcceptingEntry +0x18 int32_t field_0x18
+uint8_t __thiscall fn_007072A0(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4) {
+    if (arg1 == 1) {
+        auto** vtbl = *reinterpret_cast<void***>(self);
+        using VFunc3C = void(__stdcall*)(uint32_t, uint32_t, void*, uint32_t, uint32_t, uint32_t);
+        reinterpret_cast<VFunc3C>(vtbl[0x3C / 4])(0, 0x17, self, 0, 0, 0);
+    }
+
+    uint32_t* node = lift_field<uint32_t*>(self, 0x4C);
+    if (node != nullptr && node[0] == lift_field<uint32_t>(self, 0x48)) {
+        void* target = reinterpret_cast<void*>(ext_00709C90(static_cast<uint8_t*>(self) + 0x48));
+        uint32_t pair[2];
+        ext_006FB520(pair, self);
+        auto** targetVtbl = *reinterpret_cast<void***>(target);
+        using VFunc134 = void(__thiscall*)(void*, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
+        reinterpret_cast<VFunc134>(targetVtbl[0x134 / 4])(target, pair[0], pair[1], arg1, arg2, arg3, arg4);
+    }
+
+    uint32_t localPair[2] = {0, 0};
+    if (self != nullptr) {
+        auto** vtbl = *reinterpret_cast<void***>(self);
+        using VFunc0 = void*(__thiscall*)(void*, uint32_t, uint32_t);
+        void* res = reinterpret_cast<VFunc0>(vtbl[0])(self, 0x98ABD146u, 0);
+        if (res != nullptr) {
+            uint32_t* p = lift_field<uint32_t*>(res, 0x04);
+            localPair[1] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+            localPair[0] = *p;
+        }
+    }
+
+    uint32_t entryFieldC = ext_006FC6E0(mem_00B5EB78);
+    void* accepting = ext_006FA5A0(self, entryFieldC);
+    int32_t count = lift_field<int32_t>(accepting, 0x18);
+    if (count > 0) {
+        int32_t idx = 0;
+        while (idx >= 0 && idx < lift_field<int32_t>(accepting, 0x18)) {
+            int32_t base = lift_field<int32_t>(accepting, 0x14) + idx;
+            uint8_t* arr = lift_field<uint8_t*>(accepting, 0x10);
+            uint32_t* slot = reinterpret_cast<uint32_t*>(arr + base * 12);
+            uint32_t* entryNode = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(slot[1]));
+            if (entryNode == nullptr || entryNode[0] != slot[0]) {
+                break;
+            }
+            void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(entryNode[1]));
+            if (obj == nullptr) {
+                break;
+            }
+            auto** objVtbl = *reinterpret_cast<void***>(obj);
+            using VFuncA8 = void(__thiscall*)(void*, uint32_t, uint32_t*, uint32_t, uint32_t);
+            reinterpret_cast<VFuncA8>(objVtbl[0xA8 / 4])(obj, arg1, localPair, arg2, arg3);
+            ++idx;
+        }
+    }
+
+    return 1;
+}
+} // namespace lift_007072A0
