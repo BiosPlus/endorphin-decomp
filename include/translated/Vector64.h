@@ -8,8 +8,8 @@
 // Recovered field layout for Vector64:
 namespace lifted_layout {
 struct Vector64_Fields {
-    // +0x4   uint8_t*                 _Myfirst  (evidence: 0x00482A00)
-    // +0x8   uint8_t*                 _Mylast  (evidence: 0x00482A00)
-    // +0xC   uint8_t*                 _Myend  (evidence: 0x00482A00)
+    // +0x4   uint8_t*                 _Myfirst  (evidence: 0x00482A00, 0x0065D790)
+    // +0x8   uint8_t*                 _Mylast  (evidence: 0x00482A00, 0x0065D790)
+    // +0xC   uint8_t*                 _Myend  (evidence: 0x00482A00, 0x0065D790)
 };
 } // namespace lifted_layout
