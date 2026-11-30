@@ -4892,3 +4892,80 @@ RECT* fn_006B5410(void* self, RECT* out, uint32_t arg2) {
     return out;
 }
 } // namespace lift_006B5410
+
+// [0x006B2AF0] sub_006B2AF0 (197 bytes)
+namespace lift_006B2AF0 {
+// Known callee 0x006AD290: sub_006AD290_ctor (Constructor initializing vtable, two CString members, and zeroing object fields)
+extern void* __thiscall ext_006AD290(void* self);
+// MFC80 ord_781 (CString assignment), read through its IAT slot.
+extern void* mem_009244D4;
+
+using CStringAssignFn = void* (__thiscall*)(void* self, const void* src);
+
+// @name CopyCtor_006B2AF0
+// @summary Thiscall copy-style constructor: runs base ctor ext_006AD290, sets vtables, addrefs the shared buffer at src+0x04, assigns two CStrings via MFC ord_781, copies scalar fields from src, returns this.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x04 uint32_t sharedBuffer
+// @field Unknown +0x08 CString name0
+// @field Unknown +0x0C CString name1
+// @field Unknown +0x10 uint32_t field_0x10
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x18 uint32_t field_0x18
+// @field Unknown +0x1C uint32_t field_0x1C
+// @field Unknown +0x20 uint32_t field_0x20
+// @field Unknown +0x24 uint32_t field_0x24
+// @field Unknown +0x28 uint32_t field_0x28
+// @field Unknown +0x2C uint32_t field_0x2C
+// @field Unknown +0x30 uint32_t field_0x30
+// @field Unknown +0x34 uint32_t field_0x34
+// @field Unknown +0x38 uint8_t  field_0x38
+// @field Unknown +0x3C uint32_t field_0x3C
+// @field Unknown +0x40 uint8_t  field_0x40
+// @field Unknown +0x41 uint8_t  field_0x41
+// @field Unknown +0x48 uint32_t field_0x48
+// @field Unknown +0x50 uint32_t vtable2
+// @field Unknown +0x54 uint32_t field_0x54
+// @field Unknown +0x58 uint8_t  field_0x58
+void* __thiscall fn_006B2AF0(void* self, const void* src) {
+    uint8_t* dst = static_cast<uint8_t*>(self);
+    const uint8_t* s = static_cast<const uint8_t*>(src);
+
+    (void)ext_006AD290;
+
+    ext_006AD290(self);
+
+    lift_field<uint32_t>(dst, 0x00) = 0x00991878u;
+    lift_field<uint32_t>(dst, 0x54) = 0;
+    lift_field<uint32_t>(dst, 0x50) = 0x0092A5D4u;
+
+    lift_field<uint32_t>(dst, 0x48) = lift_field<uint32_t>(s, 0x48);
+
+    uint32_t shared = lift_field<uint32_t>(s, 0x04);
+    lift_field<uint32_t>(dst, 0x04) = shared;
+    lift_field<int32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(shared)), 0x08) += 1;
+
+    (*reinterpret_cast<CStringAssignFn*>(&mem_009244D4))(dst + 0x08, s + 0x08);
+    (*reinterpret_cast<CStringAssignFn*>(&mem_009244D4))(dst + 0x0C, s + 0x0C);
+
+    lift_field<uint32_t>(dst, 0x10) = lift_field<uint32_t>(s, 0x10);
+    lift_field<uint32_t>(dst, 0x14) = lift_field<uint32_t>(s, 0x14);
+    lift_field<uint32_t>(dst, 0x18) = lift_field<uint32_t>(s, 0x18);
+    lift_field<uint32_t>(dst, 0x1C) = lift_field<uint32_t>(s, 0x1C);
+
+    lift_field<uint32_t>(dst, 0x20) = 0;
+    lift_field<uint32_t>(dst, 0x24) = 0;
+    lift_field<uint32_t>(dst, 0x28) = 0;
+    lift_field<uint32_t>(dst, 0x2C) = 0;
+    lift_field<uint32_t>(dst, 0x34) = 0;
+    lift_field<uint32_t>(dst, 0x30) = 0;
+
+    lift_field<uint8_t>(dst, 0x38) = lift_field<uint8_t>(s, 0x38);
+    lift_field<uint32_t>(dst, 0x3C) = lift_field<uint32_t>(s, 0x3C);
+
+    lift_field<uint8_t>(dst, 0x40) = 0;
+    lift_field<uint8_t>(dst, 0x41) = 0;
+    lift_field<uint8_t>(dst, 0x58) = 0;
+
+    return self;
+}
+} // namespace lift_006B2AF0
