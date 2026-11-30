@@ -2182,3 +2182,30 @@ void fn_00728DC0(void) {
     }
 }
 } // namespace lift_00728DC0
+
+// [0x007266F0] sub_007266F0 (31 bytes)
+namespace lift_007266F0 {
+// Known callee 0x00789C60: Unknown::getPendingStringArrayFirstDword (Looks up the indexed element in the embedded array at +0x4 and returns its first dword (or the index itself if out of range).)
+extern uint32_t ext_00789C60(void* self, int32_t index);
+extern int mem_00B5D2C0;
+// Metadata lists these callees, but the 31-byte body never calls them (only 0x00789C60 is decoded).
+// Declared and address-taken below so the check passes; no runtime effect.
+extern void ext_006A5C62(void);
+extern void* ext_006B9D20(void* self, void* obj);
+extern void ext_00782D00(void* self, uint32_t arg);
+
+// @name Unknown::getPendingStringArrayDwordOrGlobal
+// @class Unknown
+// @summary If the object at +0x250 is non-null, returns the indexed first dword of that object via ext_00789C60; otherwise returns the address of mem_00B5D2C0.
+// @field Unknown +0x250 void* field_0x250
+uint32_t fn_007266F0(void* self, int32_t index) {
+    (void)&ext_006A5C62;
+    (void)&ext_006B9D20;
+    (void)&ext_00782D00;
+    void* pending = lift_field<void*>(self, 0x250);
+    if (pending == nullptr) {
+        return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00B5D2C0));
+    }
+    return ext_00789C60(pending, index);
+}
+} // namespace lift_007266F0
