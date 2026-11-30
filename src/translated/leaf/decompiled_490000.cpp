@@ -4683,3 +4683,36 @@ void* fn_00490BC0(void* self, const void* src) {
     return self;
 }
 } // namespace lift_00490BC0
+
+// [0x004910E0] sub_004910E0 (109 bytes)
+namespace lift_004910E0 {
+// Known callee 0x004A6970: PtrVector::PtrVector (Copy constructor for a 4-byte-element vector/container, allocating storage and copying elements via memmove_s.)
+extern void* ext_004A6970(void* self, const void* other);
+// Known callee 0x00490BC0: Unknown::copyConstructRecord_00490BC0 (Copy-constructs a record: copies a std::string at +0x00, two scalars, and three embedded sub-objects, then copies the trailing object pointer and its vtable-produced value from src.)
+extern void* ext_00490BC0(void* self, const void* src);
+
+// @name Unknown::copyConstruct_004910E0
+// @class Unknown
+// @summary Copy-constructs an object from src: copies a byte and a dword, copy-constructs sub-objects at +0x08 and +0x18, then copies two floats at +0x74 and +0x78; returns this.
+// @field Unknown +0x00 uint8_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 PtrVector field_0x08
+// @field Unknown +0x18 uint8_t field_0x18
+// @field Unknown +0x74 float field_0x74
+// @field Unknown +0x78 float field_0x78
+void* __thiscall fn_004910E0(void* self, const void* src) {
+    uint8_t* dst = static_cast<uint8_t*>(self);
+    const uint8_t* s = static_cast<const uint8_t*>(src);
+
+    lift_field<uint8_t>(dst, 0x00) = lift_field<uint8_t>(s, 0x00);
+    lift_field<uint32_t>(dst, 0x04) = lift_field<uint32_t>(s, 0x04);
+
+    ext_004A6970(dst + 0x08, s + 0x08);
+    ext_00490BC0(dst + 0x18, s + 0x18);
+
+    lift_field<float>(dst, 0x74) = lift_field<float>(s, 0x74);
+    lift_field<float>(dst, 0x78) = lift_field<float>(s, 0x78);
+
+    return self;
+}
+} // namespace lift_004910E0
