@@ -3828,3 +3828,35 @@ int32_t __cdecl sub_007C15F0(void* strm) {
     return 0;
 }
 } // namespace lift_007C15F0
+
+// [0x007CAB80]
+namespace lift_007CAB80 {
+uint32_t ext_007D5AE0(void*);
+uint32_t ext_007D48A0(void*);
+float ext_007CAB40(float);
+
+// @name sub_007CAB80
+// @summary Transforms a 3D direction into local space, takes signed half-extents, and transforms back to world space.
+void* sub_007CAB80(void* arg0, float* arg1) {
+    uint8_t* esi = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_007D5AE0(arg0)));
+    uint8_t* ecx = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_007D48A0(arg0)));
+
+    float vx = arg1[0];
+    float vy = arg1[1];
+    float vz = arg1[2];
+
+    float d0 = lift_field<float>(ecx, 0x00) * vx + lift_field<float>(ecx, 0x04) * vy + lift_field<float>(ecx, 0x08) * vz;
+    float d1 = lift_field<float>(ecx, 0x14) * vy + lift_field<float>(ecx, 0x10) * vx + lift_field<float>(ecx, 0x18) * vz;
+    float d2 = lift_field<float>(ecx, 0x24) * vy + lift_field<float>(ecx, 0x20) * vx + lift_field<float>(ecx, 0x28) * vz;
+
+    float s0 = ext_007CAB40(d0) * lift_field<float>(esi, 0x10);
+    float s1 = ext_007CAB40(d1) * lift_field<float>(esi, 0x14);
+    float s2 = ext_007CAB40(d2) * lift_field<float>(esi, 0x18);
+
+    arg1[0] = lift_field<float>(ecx, 0x00) * s0 + lift_field<float>(ecx, 0x10) * s1 + lift_field<float>(ecx, 0x20) * s2 + lift_field<float>(ecx, 0x30);
+    arg1[1] = lift_field<float>(ecx, 0x14) * s1 + lift_field<float>(ecx, 0x04) * s0 + lift_field<float>(ecx, 0x24) * s2 + lift_field<float>(ecx, 0x34);
+    arg1[2] = lift_field<float>(ecx, 0x18) * s1 + lift_field<float>(ecx, 0x08) * s0 + lift_field<float>(ecx, 0x28) * s2 + lift_field<float>(ecx, 0x38);
+
+    return arg1;
+}
+} // namespace lift_007CAB80
