@@ -4654,3 +4654,43 @@ void fn_005FB6D0(void* self, const char* name) {
     dtor(tmpStr);
 }
 } // namespace lift_005FB6D0
+
+// [0x005FB990] sub_005FB990 (165 bytes)
+namespace lift_005FB990 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void __thiscall ext_0067A670(void* self);
+extern int mem_00B46920;
+extern int mem_00B4691C;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::InsertNameIntoSortedVectorChecked_005FB990
+// @class Unknown
+// @summary Inserts a copy of the name into the sorted vector held at self+0x00, with the duplicate-check flag set (throws on duplicate). Lazily initializes a function-local static string on first call.
+// @field Unknown +0x00 void* field_0x00
+void __thiscall fn_005FB990(void* self, const char* name) {
+    // Function-local static guard: bit 0 of mem_00B46920, init once.
+    if ((mem_00B46920 & 1) == 0) {
+        mem_00B46920 |= 1;
+        ext_0067A670(&mem_00B4691C);
+        mem_00B4691C = 0x0096D944;
+    }
+
+    // Temporary std::string (MSVCP80 layout, 0x1C bytes) built from name.
+    uint32_t tmp[7];
+    auto ctor = reinterpret_cast<void (__thiscall*)(void*, const char*)>(
+        static_cast<uintptr_t>(mem_00924FE4));
+    auto dtor = reinterpret_cast<void (__thiscall*)(void*)>(
+        static_cast<uintptr_t>(mem_00924FF4));
+    ctor(tmp, name);
+
+    // The second argument is the address of a slot holding the static's address.
+    uint32_t slot = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00B4691C));
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec, tmp, &slot, true);
+
+    dtor(tmp);
+}
+} // namespace lift_005FB990
