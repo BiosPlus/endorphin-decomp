@@ -6401,3 +6401,80 @@ void fn_005A1900(void* self) {
     ext_0059B5A0(reinterpret_cast<void*>(result));
 }
 } // namespace lift_005A1900
+
+// [0x005A0240] sub_005A0240 (308 bytes)
+namespace lift_005A0240 {
+extern void ext_004E76B0(uint32_t* first, uint32_t* mid, uint32_t* last);
+
+// @name partitionByMedianOfThree_005A0240
+// @summary Three-way partition of DWORD range [first,last) around a median-of-3 pivot; writes the equal-to-pivot run bounds to out[0] (begin) and out[1] (end).
+void fn_005A0240(uint32_t** out, uint32_t* first, uint32_t* last) {
+    // P: pivot position (mid), Q: end of equal run [P,Q), I: scan-up pointer, J: scan-down pointer.
+    uint32_t* P = first + (last - first) / 2;
+    ext_004E76B0(first, P, last - 1);
+    uint32_t* Q = P + 1;
+
+    // Extend equal run leftward while elements equal *P.
+    if (first < P) {
+        do {
+            if (*P != P[-1]) break;
+            --P;
+        } while (first < P);
+    }
+
+    // Extend equal run rightward while elements equal *P.
+    if (Q < last) {
+        do {
+            if (*P != *Q) break;
+            ++Q;
+        } while (Q < last);
+    }
+
+    uint32_t* I = Q;
+    uint32_t* J = P;
+
+    for (;;) {
+        // Scan I upward: skip greater, stop on less, swap equal into the run.
+        while (I < last) {
+            if (*I > *P) { ++I; continue; }
+            if (*I < *P) break;
+            std::swap(*Q, *I);
+            ++Q;
+            ++I;
+        }
+
+        // Scan J downward: skip less, stop on greater, swap equal into the run.
+        while (first < J) {
+            if (*P > J[-1]) { --J; continue; }
+            if (*P < J[-1]) break;
+            std::swap(P[-1], J[-1]);
+            --P;
+            --J;
+        }
+
+        if (J != first) {
+            --J;
+            if (I != last) {
+                std::swap(*I, *J);
+                ++I;
+                continue;
+            }
+            --P;
+            if (J != P) std::swap(*P, *J);
+            std::swap(*P, Q[-1]);
+            --Q;
+            continue;
+        }
+
+        if (I == last) break;
+        if (Q != I) std::swap(*P, *Q);
+        std::swap(*P, *I);
+        ++P;
+        ++Q;
+        ++I;
+    }
+
+    out[0] = P;
+    out[1] = Q;
+}
+} // namespace lift_005A0240
