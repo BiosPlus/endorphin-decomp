@@ -7664,3 +7664,104 @@ void fn_0067F130(void* vec, void* parent, const char* name, const char* name2) {
     ext_00427550(&holder, text.c_str());
 }
 } // namespace lift_0067F130
+
+// [0x006754B0]
+namespace lift_006754B0 {
+// Known callee 0x006753D0: sub_006753D0 (Auto-lifted identical-shape clone of 0x0050BE20 (Vector_eraseTailChecked).)
+extern void ext_006753D0(void* self);
+// Known callee 0x00427A60: advanceIteratorUntilMatch (Advances a checked vector iterator until end or an element's vfunc(+0xC)(1) returns true)
+extern void ext_00427A60(void* iter);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762 (operator new))
+extern void* ext_006A5C62(std::size_t size);
+// Known callee 0x006751B0: Unknown::initStringsAndGlobal_006751B0 (returns self)
+extern void* ext_006751B0(void* self);
+// Known callee 0x006744B0: Unknown::loadNamedHandles_006744B0 (thiscall: self = new object, one stack arg = element pointer)
+extern void ext_006744B0(void* self, void* elem);
+// Known callee 0x006752D0: sub_006752D0 (thiscall: self = ecx, then (obj, 0) pushed)
+extern void ext_006752D0(void* self, void* obj, std::uint32_t zero);
+// IAT slots replaced by portable code below (not real accesses)
+extern int mem_00925134; // MSVCR80!_invalid_parameter_noinfo
+extern int mem_00924FC0; // MSVCP80 std::operator==(const string&, const char*)
+
+// Guest (32-bit) address helpers.
+static inline uint32_t guest_addr(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+static inline void* host_ptr(uint32_t a) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(a));
+}
+
+// MSVC 2005 std::string layout: 16-byte _Bx union {char* ptr; char buf[16]}, +0x10 size, +0x14 capacity.
+// Implements operator==(const std::string&, const char*).
+static bool msvc_string_equals_cstr(const void* s, const char* rhs) {
+    const uint32_t size = lift_field<uint32_t>(s, 0x10);
+    const uint32_t capacity = lift_field<uint32_t>(s, 0x14);
+    const char* data = capacity >= 16
+        ? static_cast<const char*>(host_ptr(lift_field<uint32_t>(s, 0)))
+        : static_cast<const char*>(s);
+    const std::size_t n = std::strlen(rhs);
+    return n == size && std::memcmp(data, rhs, size) == 0;
+}
+
+// MSVC _invalid_parameter_noinfo: the CRT handler terminates the process by default.
+[[noreturn]] static void msvc_invalid_parameter() {
+    std::abort();
+}
+
+// @name processMatchingEntries_006754B0
+// @summary For each element in the vector at self+0x24 whose std::string (at element+4) equals key, allocates a 0xA8-byte object, constructs it via ext_006751B0, loads its handles from the element via ext_006744B0, then calls ext_006752D0(self, obj, 0).
+void fn_006754B0(void* self, void* a2, const char* key, uint8_t flag) {
+    (void)&mem_00925134;
+    (void)&mem_00924FC0;
+
+    // flag != 0: first run ext_006753D0 on a2 (passed as ecx).
+    if (flag != 0) {
+        ext_006753D0(a2);
+    }
+
+    uint8_t* const vec = static_cast<uint8_t*>(self) + 0x24;
+    const uint32_t vec_addr = guest_addr(vec);
+
+    // Range is [begin, end) with begin at +0x4 and end at +0x8; both checked against begin <= end.
+    const uint32_t begin = lift_field<uint32_t>(vec, 0x4);
+    if (begin > lift_field<uint32_t>(vec, 0x8)) msvc_invalid_parameter();
+
+    // Iterator layout: {container, container (tag), position}.
+    uint32_t it1[3] = {vec_addr, vec_addr, begin};
+    ext_00427A60(it1);
+
+    const uint32_t end = lift_field<uint32_t>(vec, 0x8);
+    if (lift_field<uint32_t>(vec, 0x4) > end) msvc_invalid_parameter();
+
+    uint32_t it2[3] = {vec_addr, vec_addr, end};
+    ext_00427A60(it2);
+
+    for (;;) {
+        const uint32_t container = it1[1];
+        if (container == 0 || container != it2[1]) msvc_invalid_parameter();
+
+        const uint32_t pos = it1[2];
+        if (pos >= it2[2]) break;
+
+        const uint32_t last = lift_field<uint32_t>(host_ptr(container), 0x8);
+        if (pos >= last) msvc_invalid_parameter();
+
+        const uint32_t elem = lift_field<uint32_t>(host_ptr(pos), 0);
+        if (msvc_string_equals_cstr(host_ptr(elem + 4), key)) {
+            void* raw = ext_006A5C62(0xA8);
+            void* obj = nullptr;
+            if (raw != nullptr) {
+                obj = ext_006751B0(raw);
+            }
+            ext_006744B0(obj, host_ptr(elem));
+            ext_006752D0(self, obj, 0);
+        }
+
+        if (pos >= lift_field<uint32_t>(host_ptr(container), 0x8)) msvc_invalid_parameter();
+
+        it1[2] = pos + 4;
+        ext_00427A60(it1);
+    }
+}
+} // namespace lift_006754B0
