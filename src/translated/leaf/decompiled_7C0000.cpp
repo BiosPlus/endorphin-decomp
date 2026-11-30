@@ -4152,3 +4152,40 @@ void fn_007C9130(void* self, float x, float y, float z) {
     ext_007CA110(0, o, lift_field<int32_t>(self, 0x98), &lift_field<float>(self, 0x11C));
 }
 } // namespace lift_007C9130
+
+// [0x007C3790] sub_007C3790 (304 bytes)
+namespace lift_007C3790 {
+// @name adler32Update
+// @summary Adler-32 checksum update over a byte buffer (NMAX=5552 blocks, mod 65521); NULL buf returns 1
+// @field none (free function; no member fields accessed)
+uint32_t fn_007C3790(uint32_t adler, const uint8_t* buf, uint32_t len) {
+    if (buf == nullptr) {
+        return 1;
+    }
+    uint32_t a = adler & 0xffffu;
+    uint32_t b = adler >> 16;
+    const uint32_t kMod = 65521u;
+    const uint32_t kNmax = 5552u;
+
+    while (len != 0) {
+        uint32_t n = len < kNmax ? len : kNmax;
+        len -= n;
+        while (n >= 16) {
+            for (int i = 0; i < 16; ++i) {
+                a += buf[i];
+                b += a;
+            }
+            buf += 16;
+            n -= 16;
+        }
+        while (n != 0) {
+            a += *buf++;
+            b += a;
+            --n;
+        }
+        a %= kMod;
+        b %= kMod;
+    }
+    return (b << 16) | a;
+}
+} // namespace lift_007C3790
