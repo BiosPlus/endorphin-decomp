@@ -4713,3 +4713,62 @@ void __thiscall fn_0078D850(void* this_ptr) {
     }
 }
 } // namespace lift_0078D850
+
+// [0x0078CD30]
+namespace lift_0078CD30 {
+// @name createPoolAllocator_0078CD30
+// @summary Allocates and initializes a 0x28-byte pool allocator and registers it in the global DynamicArray at 0x00B60DBC.
+
+
+extern void* mem_00B60DBC;
+extern uint32_t mem_009251D8;
+extern uint32_t mem_00925208;
+extern uint32_t mem_00925218;
+extern uint32_t mem_00925264;
+extern uint32_t mem_00925290;
+extern uint32_t mem_009252A4;
+extern uint32_t mem_009252A8;
+extern uint32_t mem_009252C8;
+extern uint32_t mem_009252CC;
+
+extern void* ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_0078CE20(void* this_, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4);
+extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+extern void ext_006A7270(void);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern uint32_t __thiscall ext_00782EC0(void* self, int32_t index, uint32_t* out);
+
+[[maybe_unused]] static void lift_refs_0078CD30() {
+    (void)ext_006A7270;
+    (void)ext_006E7460;
+    (void)ext_00782EC0;
+    (void)mem_009251D8;
+    (void)mem_00925208;
+    (void)mem_00925218;
+    (void)mem_00925264;
+    (void)mem_00925290;
+    (void)mem_009252A4;
+    (void)mem_009252A8;
+    (void)mem_009252C8;
+    (void)mem_009252CC;
+}
+
+void* fn_0078CD30(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4) {
+    void* global_arr = mem_00B60DBC;
+    if (!global_arr) {
+        return nullptr;
+    }
+
+    void* obj = ext_006A5C62(0x28);
+    void* pool = nullptr;
+    if (obj) {
+        pool = ext_0078CE20(obj, arg1, arg2, arg3, arg4);
+    }
+
+    void* arr = mem_00B60DBC;
+    int32_t count = *reinterpret_cast<const int32_t*>(arr);
+    void* elem = pool;
+    ext_006D2170(arr, count, &elem);
+    return pool;
+}
+} // namespace lift_0078CD30
