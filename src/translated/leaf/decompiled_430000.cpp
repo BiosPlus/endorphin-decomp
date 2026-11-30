@@ -8446,3 +8446,23 @@ void* fn_0043E3D0(void* out, uint32_t arg2, uint32_t first, uint32_t arg4, uint3
     return out;
 }
 } // namespace lift_0043E3D0
+
+// [0x0043E760] sub_0043E760 (108 bytes)
+namespace lift_0043E760 {
+// Known callee 0x0043E490: Deque::copyRangeUint32 (Validates the destination index against dst deque bounds, writes result {0, dst, dstEnd}, then copies uint32 range [a4,a7) from src to dst starting at a10.)
+extern unsigned* ext_0043E490(unsigned* out, unsigned a2, char* a3, unsigned a4, unsigned a5,
+                                  unsigned a6, unsigned a7, unsigned a8, char* a9, unsigned a10);
+
+// @name Deque::copyRangeUint32Wrapper
+// @summary Forwards to Deque::copyRangeUint32 with zeroed scratch words, writing the result into out and returning out.
+unsigned* fn_0043E760(unsigned* out, unsigned a2, char* a3, unsigned a4, unsigned a5,
+                      unsigned a6, unsigned a7, unsigned a8, char* a9, unsigned a10) {
+    (void)a2;
+    (void)a5;
+    (void)a6;
+    (void)a8;
+
+    ext_0043E490(out, 0, a3, a4, 0, a7, a8, 0, a9, a10);
+    return out;
+}
+} // namespace lift_0043E760
