@@ -8407,3 +8407,59 @@ void fn_0050E990(void* self) {
     ext_004BE680(tmp);                    // destroy temporary (ecx = &tmp)
 }
 } // namespace lift_0050E990
+
+// [0x00509C90] sub_00509C90 (201 bytes)
+namespace lift_00509C90 {
+// Known callee 0x00508790: ClassName::~ClassName (Destructor: resets vtable, destroys the std::string member at +0x04, then runs base cleanup via ext_0065F440.)
+extern void ext_00508790(void* self);
+// MSVCP80 IAT slots (indirect calls through these addresses in the original):
+//   mem_00924EF4: std::operator<(const std::string&, const std::string&)  (cdecl)
+//   mem_00924FDC: std::string::operator=(const std::string&)              (thiscall)
+extern int mem_00924EF4;
+extern int mem_00924FDC;
+
+namespace {
+
+constexpr ptrdiff_t kEntrySize = 36;  // 9 * 4 bytes per entry
+constexpr ptrdiff_t kKeyOff = 0x04;   // std::string key
+constexpr ptrdiff_t kValueOff = 0x20; // float payload
+
+// By-value 36-byte entry, passed on the stack exactly like the original argument.
+struct Entry36 {
+    uint8_t raw[36];
+};
+
+using StrLessFn = bool(__cdecl*)(const void* lhs, const void* rhs);
+using StrAssignFn = void*(__thiscall*)(void* self, const void* src);
+
+} // namespace
+
+// @name pushHeapEntry
+// @class ClassName
+// @summary Sift-up heap insert for 36-byte entries keyed by std::string at +0x04: shifts parents down while hole > top and parent.key < value.key, then stores value at the hole and destroys it.
+// @field ClassName +0x04 std::string field_0x04
+// @field ClassName +0x20 float field_0x20
+void fn_00509C90(void* first, int32_t hole, int32_t top, Entry36 value) {
+    const auto strLess = *reinterpret_cast<StrLessFn*>(&mem_00924EF4);
+    const auto strAssign = *reinterpret_cast<StrAssignFn*>(&mem_00924FDC);
+    auto* base = static_cast<uint8_t*>(first);
+
+    int32_t parent = (hole - 1) / 2;
+    while (hole > top) {
+        uint8_t* p = base + static_cast<ptrdiff_t>(parent) * kEntrySize;
+        if (!strLess(p + kKeyOff, value.raw + kKeyOff)) {
+            break;
+        }
+        uint8_t* h = base + static_cast<ptrdiff_t>(hole) * kEntrySize;
+        strAssign(h + kKeyOff, p + kKeyOff);
+        lift_field<float>(h, kValueOff) = lift_field<float>(p, kValueOff);
+        hole = parent;
+        parent = (parent - 1) / 2;
+    }
+
+    uint8_t* h = base + static_cast<ptrdiff_t>(hole) * kEntrySize;
+    strAssign(h + kKeyOff, value.raw + kKeyOff);
+    lift_field<float>(h, kValueOff) = lift_field<float>(value.raw, kValueOff);
+    ext_00508790(&value);
+}
+} // namespace lift_00509C90
