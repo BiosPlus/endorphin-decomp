@@ -3831,3 +3831,33 @@ void fn_004FFF70(void* self) {
     ext_0067AFB0(self);
 }
 } // namespace lift_004FFF70
+
+// [0x004FFFE0]
+namespace lift_004FFFE0 {
+// @name SubObject::FlushAndReset
+// @class SubObject
+// @summary Logs a message to std::cout and resets the object if the flag at +0x04 is set.
+// @field SubObject +0x04 uint8_t flag_0x04
+
+
+extern void* mem_00924E90;
+extern void* mem_00924FA0;
+extern void* mem_00924E98;
+extern const char mem_0094EDE4[];
+extern uint8_t mem_00AEB918;
+
+extern void* ext_00435D00(void* os, const char* str);
+extern void ext_0067B050(void* self);
+
+void fn_004FFFE0(void* self) {
+    if (lift_field<uint8_t>(self, 0x04) == 0) {
+        return;
+    }
+    void* os = ext_00435D00(mem_00924FA0, mem_0094EDE4);
+    reinterpret_cast<void* (*)(void*, void*)>(mem_00924E98)(os, mem_00924E90);
+    mem_00AEB918 = 1;
+    lift_field<uint8_t>(self, 0x04) = 0;
+    ext_0067B050(self);
+    mem_00AEB918 = 0;
+}
+} // namespace lift_004FFFE0

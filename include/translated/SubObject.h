@@ -12,6 +12,7 @@ struct SubObject_Fields {
     // +0x0   uint32_t                 vtable  (evidence: 0x005CC390) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    vtable0  (evidence: 0x0079D8B0) // CONFLICT: multiple definitions at +0x0
     // +0x4   uint32_t                 field_0x04  (evidence: 0x0048AFE0, 0x005AED40, 0x005CC390) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t                  flag_0x04  (evidence: 0x004FFFE0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 record_ptr  (evidence: 0x0048B6A0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    vtable1  (evidence: 0x0079D8B0) // CONFLICT: multiple definitions at +0x4
     // +0x8   char                     field_0x08  (evidence: 0x0079D8B0) // CONFLICT: multiple definitions at +0x8
