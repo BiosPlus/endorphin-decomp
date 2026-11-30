@@ -6156,3 +6156,30 @@ uint32_t fn_005815A0(uint32_t first, uint32_t last, uint32_t d_last) {
     return d_last - static_cast<uint32_t>(count * 60);
 }
 } // namespace lift_005815A0
+
+// [0x00584490]
+namespace lift_00584490 {
+// @name Unknown::~Unknown_00584490
+// @class Unknown
+// @summary Destructor that resets two vtable pointers, tears down subobjects at +0x964 and +0x46c, and calls base destructor fn_00558920.
+// @field Unknown +0x00 uint32_t vftable
+// @field Unknown +0x04 uint32_t vftable_0x4
+// @field Unknown +0x46c uint8_t field_0x46c
+// @field Unknown +0x964 uint8_t field_0x964
+
+
+extern void __thiscall ext_00582AE0(void* self);
+extern void __thiscall ext_0056B710(void* self);
+extern void __thiscall ext_00558920(void* self);
+
+// SEH frame push/restore and the unwind-state writes ([esp+0x10]) from the
+// original asm are not modeled.
+extern void __thiscall fn_00584490(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+    *reinterpret_cast<uint32_t*>(base) = 0x0095818Cu;
+    *reinterpret_cast<uint32_t*>(base + 0x4) = 0x00958180u;
+    ext_00582AE0(base + 0x964);
+    ext_0056B710(base + 0x46c);
+    ext_00558920(base);
+}
+} // namespace lift_00584490
