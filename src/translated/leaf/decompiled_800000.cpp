@@ -3959,3 +3959,106 @@ void __thiscall fn_008033C0(void* self, const int* arg1, int32_t arg2, const int
                  lift_field<int32_t>(self, 0x00));
 }
 } // namespace lift_008033C0
+
+// [0x00803FD0]
+namespace lift_00803FD0 {
+void fn_006A7250(void);
+void fn_00803BB0(const void* src, void* out);
+
+#define ext_006A7250 fn_006A7250
+#define ext_00803BB0 fn_00803BB0
+
+static const uint32_t mem_0092A278 = 0x00000000;
+static const double mem_00993830 = -1.0;
+
+// @name computeTriangleNormalOriented
+// @summary Computes a unit normal for a 3-of-4 vertex triangle, oriented away from the 4th vertex, returning the unnormalized length.
+// @field Obj +0x1BC int32_t excludedVertexMask
+extern float fn_00803FD0(void* out_ptr, const void* obj_ptr) {
+    const auto* base = static_cast<const uint8_t*>(obj_ptr);
+    int32_t mask = *reinterpret_cast<const int32_t*>(base + 0x1BC);
+
+    int32_t idx = 0;
+    const uint8_t* pD;
+    if (mask == 0xE) {
+        pD = base;
+        idx = 1;
+    } else {
+        pD = base;
+    }
+
+    const uint8_t* pA = base + static_cast<ptrdiff_t>(idx) * 24;
+    idx += 1;
+
+    if (mask == 0xD) {
+        pD = base + static_cast<ptrdiff_t>(idx) * 24;
+        idx += 1;
+    }
+
+    const uint8_t* pB = base + static_cast<ptrdiff_t>(idx) * 24;
+    idx += 1;
+
+    if (mask == 0xB) {
+        pD = base + static_cast<ptrdiff_t>(idx) * 24;
+        idx += 1;
+    }
+
+    const uint8_t* pC = base + static_cast<ptrdiff_t>(idx) * 24;
+    if (mask == 0x7) {
+        pD = pC + 0x18;
+    }
+
+    const auto* a = reinterpret_cast<const float*>(pA);
+    const auto* b = reinterpret_cast<const float*>(pB);
+    const auto* c = reinterpret_cast<const float*>(pC);
+    const auto* d = reinterpret_cast<const float*>(pD);
+    auto* out = static_cast<float*>(out_ptr);
+
+    float v1[3] = {
+        a[0] - b[0],
+        a[1] - b[1],
+        a[2] - b[2],
+    };
+    float v2[3] = {
+        c[0] - b[0],
+        c[1] - b[1],
+        c[2] - b[2],
+    };
+
+    out[0] = v2[1] * v1[2] - v2[2] * v1[1];
+    out[1] = v2[2] * v1[0] - v2[0] * v1[2];
+    out[2] = v2[0] * v1[1] - v2[1] * v1[0];
+
+    float norm_sq = static_cast<float>(
+        static_cast<double>(out[0]) * static_cast<double>(out[0]) +
+        static_cast<double>(*reinterpret_cast<const double*>(&mem_0092A278))
+    );
+    norm_sq += out[1] * out[1];
+    norm_sq += out[2] * out[2];
+
+    float norm = std::sqrt(norm_sq);
+    (void)ext_006A7250;
+
+    if (norm == 0.0f) {
+        ext_00803BB0(v1, out);
+        return norm;
+    }
+
+    float v3[3] = {
+        d[0] - b[0],
+        d[1] - b[1],
+        d[2] - b[2],
+    };
+
+    float dot = out[1] * v3[1] + out[0] * v3[0] + out[2] * v3[2];
+    float scale = (dot > 0.0f)
+        ? static_cast<float>(mem_00993830 / static_cast<double>(norm))
+        : (1.0f / norm);
+
+    out[0] *= scale;
+    out[1] *= scale;
+    out[2] *= scale;
+
+    return norm;
+}
+} // namespace lift_00803FD0

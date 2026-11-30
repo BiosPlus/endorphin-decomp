@@ -213,7 +213,8 @@ struct Obj_Fields {
     // +0x1AC uint32_t                 field_0x1ac  (evidence: 0x007BDEF8)
     // +0x1B0 uint32_t                 field_0x1b0  (evidence: 0x007BDEF8)
     // +0x1B4 uint32_t                 field_0x1b4  (evidence: 0x007BDEF8)
-    // +0x1BC int32_t                  field_0x1bc  (evidence: 0x00803CF0)
+    // +0x1BC int32_t                  excludedVertexMask  (evidence: 0x00803FD0) // CONFLICT: multiple definitions at +0x1BC
+    // +0x1BC int32_t                  field_0x1bc  (evidence: 0x00803CF0) // CONFLICT: multiple definitions at +0x1BC
     // +0x1C0 int32_t                  field_0x1c0  (evidence: 0x00803CF0)
     // +0x1C4 int32_t                  field_0x1c4  (evidence: 0x00803CF0)
     // +0x1C8 int32_t                  field_0x1c8  (evidence: 0x00803CF0)
