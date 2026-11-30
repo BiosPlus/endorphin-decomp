@@ -4923,3 +4923,78 @@ bool fn_0044C830(void* self, uint32_t index) {
     return result;
 }
 } // namespace lift_0044C830
+
+// [0x004473F0] sub_004473F0 (213 bytes)
+namespace lift_004473F0 {
+// Known .rdata IAT slots (KERNEL32): LoadLibraryA, GetProcAddress, FreeLibrary.
+extern int mem_009241D4;
+extern int mem_009241D8;
+extern int mem_009241DC;
+
+typedef void* (__stdcall *LoadLibraryAFn)(const char* name);
+typedef void* (__stdcall *GetProcAddressFn)(void* module, const char* name);
+typedef int   (__stdcall *FreeLibraryFn)(void* module);
+
+// @name Unknown::loadLibraryProcTable
+// @class Unknown
+// @summary Loads the library named at 0x00932C14 and resolves seven procedures into +0x00..+0x18; on any missing procedure it frees the library and clears the table. +0x1C is set to 1 on exit, or 0 when the table was cleared. Returns this.
+// @field Unknown +0x00 void* field_0x00
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0x0C void* field_0x0c
+// @field Unknown +0x10 void* field_0x10
+// @field Unknown +0x14 void* field_0x14
+// @field Unknown +0x18 void* field_0x18
+// @field Unknown +0x1C uint8_t field_0x1c
+// @field Unknown +0x20 void* field_0x20
+void* fn_004473F0(void* self) {
+    auto loadLibraryA = *reinterpret_cast<LoadLibraryAFn*>(&mem_009241D4);
+    auto getProcAddress = *reinterpret_cast<GetProcAddressFn*>(&mem_009241D8);
+    auto freeLibrary = *reinterpret_cast<FreeLibraryFn*>(&mem_009241DC);
+
+    void* module = loadLibraryA(reinterpret_cast<const char*>(0x00932C14));
+    lift_field<void*>(self, 0x20) = module;
+
+    if (module != nullptr) {
+        void* p0 = getProcAddress(module, reinterpret_cast<const char*>(0x00932C0C));
+        lift_field<void*>(self, 0x00) = p0;
+        void* p1 = getProcAddress(lift_field<void*>(self, 0x20), reinterpret_cast<const char*>(0x00932C04));
+        lift_field<void*>(self, 0x04) = p1;
+        void* p2 = getProcAddress(lift_field<void*>(self, 0x20), reinterpret_cast<const char*>(0x00932BF8));
+        lift_field<void*>(self, 0x08) = p2;
+        void* p3 = getProcAddress(lift_field<void*>(self, 0x20), reinterpret_cast<const char*>(0x00932BF0));
+        lift_field<void*>(self, 0x0C) = p3;
+        void* p4 = getProcAddress(lift_field<void*>(self, 0x20), reinterpret_cast<const char*>(0x00932BE4));
+        lift_field<void*>(self, 0x10) = p4;
+        void* p5 = getProcAddress(lift_field<void*>(self, 0x20), reinterpret_cast<const char*>(0x00932BD4));
+        lift_field<void*>(self, 0x14) = p5;
+        void* p6 = getProcAddress(lift_field<void*>(self, 0x20), reinterpret_cast<const char*>(0x00932BC0));
+        lift_field<void*>(self, 0x18) = p6;
+
+        bool complete = lift_field<void*>(self, 0x00) != nullptr
+                     && lift_field<void*>(self, 0x04) != nullptr
+                     && lift_field<void*>(self, 0x08) != nullptr
+                     && lift_field<void*>(self, 0x0C) != nullptr
+                     && lift_field<void*>(self, 0x10) != nullptr
+                     && lift_field<void*>(self, 0x14) != nullptr
+                     && p6 != nullptr;
+        if (!complete) {
+            freeLibrary(lift_field<void*>(self, 0x20));
+            lift_field<void*>(self, 0x20) = nullptr;
+        }
+    }
+
+    lift_field<uint8_t>(self, 0x1C) = 1;
+    if (lift_field<void*>(self, 0x20) == nullptr) {
+        lift_field<void*>(self, 0x00) = nullptr;
+        lift_field<void*>(self, 0x04) = nullptr;
+        lift_field<void*>(self, 0x08) = nullptr;
+        lift_field<void*>(self, 0x0C) = nullptr;
+        lift_field<void*>(self, 0x10) = nullptr;
+        lift_field<void*>(self, 0x14) = nullptr;
+        lift_field<void*>(self, 0x18) = nullptr;
+        lift_field<uint8_t>(self, 0x1C) = 0;
+    }
+    return self;
+}
+} // namespace lift_004473F0
