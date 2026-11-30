@@ -5568,3 +5568,82 @@ void* fn_006FA530(void) {
     return obj;
 }
 } // namespace lift_006FA530
+
+// [0x006FBDB0] sub_006FBDB0 (352 bytes)
+namespace lift_006FBDB0 {
+// @name Unknown::walkAndDispatchChildLists_006FBDB0
+// @class Unknown
+// @summary Walks two linked chains via +0x08 while flags&8 is set, then invokes vtable slot 0x40 on each child of ownerA/ownerB with a mode-derived selector.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0x1C int field_0x1C
+// @field Unknown +0x2C void* field_0x2C
+// @field Unknown +0x34 uint32_t field_0x34
+extern bool __cdecl fn_006FBDB0(void* chainA, void* chainB, void* ownerA, void* ownerB, int mode, void* payload) {
+    // Thiscall vtable slot 0x40 (index 16): this in ECX, seven stack args, callee-cleans.
+    typedef bool(__thiscall* SlotFn)(void* self, int a1, int sel, void* a3, int a4, void* a5, int a6, void* a7);
+
+    // Mode -> (val, flag). Loop-invariant.
+    int val = 0;
+    bool flag = false;
+    if (mode == 0xC) {
+        val = 0xA;
+    } else if (mode == 0xA) {
+        val = 0xC;
+        flag = true;
+    } else if (mode == 0xB) {
+        val = 0xD;
+        flag = true;
+    } else if (mode == 0xD) {
+        val = 0xB;
+    } else {
+        val = mode;
+    }
+
+    // Walk both chains until neither advances.
+    void* cur = chainB;   // ecx
+    void* walk = chainA;  // edi
+    for (;;) {
+        void* nextCur = nullptr;
+        if (cur != nullptr && (lift_field<uint32_t>(cur, 0x34) & 8u) != 0) {
+            nextCur = lift_field<void*>(cur, 0x08);
+        }
+        void* nextWalk = nullptr;
+        if (walk != nullptr && (lift_field<uint32_t>(walk, 0x34) & 8u) != 0) {
+            nextWalk = lift_field<void*>(walk, 0x08);
+        }
+        cur = nextCur;
+        if (cur == nullptr && nextWalk == nullptr) {
+            break;
+        }
+        if (cur == nullptr) {
+            cur = ownerB;
+        }
+        walk = (nextWalk != nullptr) ? nextWalk : ownerA;
+    }
+
+    const int selA = flag ? val : mode;  // used for ownerA-side calls
+    const int selB = flag ? mode : val;  // used for ownerB-side calls
+
+    auto callSlot = [&](void* self, int sel, void* a3, void* a5) {
+        void* vt = lift_field<void*>(self, 0x00);
+        void* fp = lift_field<void*>(vt, 0x40);
+        reinterpret_cast<SlotFn>(fp)(self, 0, sel, a3, -1, a5, 0, payload);
+    };
+
+    callSlot(ownerA, selA, ownerA, ownerB);
+    callSlot(ownerB, selB, ownerB, ownerA);
+
+    for (int i = 0; i < lift_field<int>(ownerA, 0x1C); ++i) {
+        void* item = reinterpret_cast<void* const*>(lift_field<void*>(ownerA, 0x2C))[i];
+        callSlot(item, selA, ownerA, ownerB);
+    }
+
+    for (int i = 0; i < lift_field<int>(ownerB, 0x1C); ++i) {
+        void* item = reinterpret_cast<void* const*>(lift_field<void*>(ownerB, 0x2C))[i];
+        callSlot(item, selB, ownerB, ownerA);
+    }
+
+    return true;
+}
+} // namespace lift_006FBDB0
