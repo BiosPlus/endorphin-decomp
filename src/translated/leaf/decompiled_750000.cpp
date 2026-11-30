@@ -866,3 +866,54 @@ bool __stdcall fn_00754760(const char* key, void* map1, void* map2) {
     return true;
 }
 } // namespace lift_00754760
+
+// [0x00759B50] sub_00759B50 (272 bytes)
+namespace lift_00759B50 {
+// Known callees. Thiscall receivers are passed as the first argument.
+// Known callee 0x006D3DB0: Unknown::appendVirtualResultToArray_006D3DB0 (Calls virtual slot 0x68 on self; if it returns non-null, appends the result to the DynamicArray at +0x184 and returns it.)
+extern int32_t ext_006D3DB0(void* self);
+// Known callee 0x0072CBF0: Unknown::ctor_0072CBF0 (Constructs object by calling base constructor, initializing array at +0xF0 and subobjects at +0x108 and +0x15C, setting vtable 0x9969F0, and resetting state.)
+extern void* ext_0072CBF0(void* self);
+// Known callee 0x0072CEF0: Unknown::SetArray1A9Element (Stores a byte into slot [index] of a 13-entry byte array at this+0x1A9; out-of-range indices are ignored.)
+extern void ext_0072CEF0(void* self, int32_t index, uint8_t value);
+// Known callee 0x006D6EF0: Unknown::initAndDispatch_006D6EF0 (Builds a helper object from this+0xA8; if arg1 and arg2 are nonzero, stores arg1 in this+0xAC and runs the setup path, otherwise reports an error code through ext_006E7440 on this+4. Returns the setup result (al).)
+extern uint8_t ext_006D6EF0(void* self, DWORD arg1, DWORD arg2, DWORD arg3);
+// Known callee 0x006D5110: Unknown::removeValueOrDefault_006D5110 (Searches the DynArray at +0x184 for value; if found removes it, releases it via vtable slot 3 and returns true; otherwise calls the helper at +0x1c4 with 0 and returns false.)
+extern bool ext_006D5110(void* self, DWORD value);
+// Known callee 0x0072CD20: Unknown::Destruct0072CD20 (Destructor that destroys an array of 3-field elements at +0xf0, frees the array buffer, destroys two member objects at +0x15c and +0x108, and calls the base destructor.)
+extern void ext_0072CD20(void* self);
+
+// @name Unknown::appendPrepareAndRemove_00759B50
+// @class Unknown
+// @summary Appends the virtual result of this+4 to its array, builds a temporary object with 13-byte table entries 0,1,2,5,6,7,9,10,12 zeroed, dispatches it with arg1+0xB8 and this+0xAC, removes the appended value from this+4, then destroys the temporary.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0xAC uint32_t field_0xAC
+void fn_00759B50(void* self, void* arg1) {
+    // Temporary object living in the original stack frame (0x1d0 bytes max).
+    // The original SEH frame (try-state + cleanup) is not reproduced; the
+    // destructor is called explicitly on the normal path.
+    alignas(8) uint8_t tmp[0x1d0];
+
+    void* sub = lift_field<void*>(self, 0x04);
+    uint32_t appended = static_cast<uint32_t>(ext_006D3DB0(sub));
+    void* appendedPtr = reinterpret_cast<void*>(static_cast<uintptr_t>(appended));
+
+    ext_0072CBF0(tmp);
+
+    static constexpr int32_t kZeroedIndices[] = {0, 1, 2, 5, 6, 10, 7, 9, 12};
+    for (int32_t idx : kZeroedIndices) {
+        ext_0072CEF0(tmp, idx, 0);
+    }
+
+    uint32_t ac = lift_field<uint32_t>(self, 0xAC);
+    // arg1 is an unknown object; its +0xB8 slot is read as a DWORD.
+    uint32_t arg1Val = lift_field<uint32_t>(arg1, 0xB8);
+    ext_006D6EF0(appendedPtr, arg1Val,
+                 static_cast<DWORD>(reinterpret_cast<uintptr_t>(tmp)), ac);
+
+    // this+4 is re-read after the dispatch call, as in the original.
+    ext_006D5110(lift_field<void*>(self, 0x04), appended);
+
+    ext_0072CD20(tmp);
+}
+} // namespace lift_00759B50
