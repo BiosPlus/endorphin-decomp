@@ -5486,3 +5486,44 @@ void fn_00466240() {
     ext_00447DD0(dlg);
 }
 } // namespace lift_00466240
+
+// [0x00462860] sub_00462860 (278 bytes)
+namespace lift_00462860 {
+// Known callee 0x00447520: TailCallFnPtrAt10IfNonNull (loads fn ptr at this+0x10; tail-calls it if non-null, else returns 0)
+extern uint32_t ext_00447520(void* self, char* buf, uint32_t size);
+// Known callee 0x00665010: StringBeginEndDispatch (packs begin/end of std::string at self, calls 0x00664D40 twice, returns self)
+extern void* ext_00665010(void* self);
+// Known callee 0x00664B20: StdStringContainsCStr (strstr(a.c_str(), b.c_str()) != NULL)
+extern bool ext_00664B20(const void* a, const void* b);
+
+// MSVCP80 std::string IAT slots used by the original asm (ctor from const char*, copy-assign, copy-ctor, dtor).
+// Replaced by real std::string operations below; referenced here as metadata only.
+extern int mem_00924FE4;
+extern int mem_00924FDC;
+extern int mem_00924FE0;
+extern int mem_00924FF4;
+
+// @name Unknown::argContainsTargetName
+// @class Unknown
+// @summary Reads a name (up to 0x104 bytes) from the object pointed to by this, normalizes it and the argument string, and returns whether the argument contains that name.
+// @field Unknown +0x00 void* field_0x00
+bool __thiscall fn_00462860(void* self, const std::string& other) {
+    (void)&mem_00924FE4;
+    (void)&mem_00924FDC;
+    (void)&mem_00924FE0;
+    (void)&mem_00924FF4;
+
+    void* target = *static_cast<void**>(self);
+
+    char buf[0x104];
+    ext_00447520(target, buf, 0x104);
+
+    std::string name(buf);
+    name = *static_cast<std::string*>(ext_00665010(&name));
+
+    std::string copy(other);
+    copy = *static_cast<std::string*>(ext_00665010(&copy));
+
+    return ext_00664B20(&copy, &name);
+}
+} // namespace lift_00462860
