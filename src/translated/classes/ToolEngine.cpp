@@ -1489,3 +1489,69 @@ void fn_004838D0(void* self) {
     ext_004825C0(self);
 }
 } // namespace lift_004838D0
+
+// [0x00486130] ToolEngine::vfunc_34 (241 bytes)
+namespace lift_00486130 {
+extern void* ext_006A5C62(size_t size);
+extern void ext_00472350(void* self);
+extern void ext_0046F930(void* self);
+extern void ext_006A5C5C(void* ptr);
+extern void ext_004A91B0(void* self);
+extern int32_t ext_00468180(void);
+extern void ext_00408B90(void* self, uint32_t index, uint32_t value);
+
+extern int32_t mem_00AD89B4;
+
+// @name ToolEngine::vfunc_34
+// @class ToolEngine
+// @summary Invokes vfunc_16, replaces the active pause/stop guard at +0x3F4 for field_0x3B0, updates delegate_0x3B4, and dispatches index 5 to the global container.
+// @field ToolEngine +0x3B0 void* field_0x3B0
+// @field ToolEngine +0x3B4 void* delegate_0x3B4
+// @field ToolEngine +0x3F4 void* field_0x3F4
+void fn_00486130(void* self) {
+    void** vtable = lift_field<void**>(self, 0x0);
+    auto vfunc16 = reinterpret_cast<void(__thiscall*)(void*)>(vtable[0x40 / sizeof(void*)]);
+    vfunc16(self);
+
+    void* newGuard = ext_006A5C62(0x8);
+    if (newGuard != nullptr) {
+        void* obj3B0 = lift_field<void*>(self, 0x3B0);
+        lift_field<void*>(newGuard, 0x0) = obj3B0;
+        lift_field<uint8_t>(newGuard, 0x4) = 1;
+        if (obj3B0 != nullptr) {
+            if (mem_00AD89B4 == 0) {
+                lift_field<uint8_t>(obj3B0, 0x153) = 1;
+                ext_00472350(lift_field<void*>(newGuard, 0x0));
+            }
+            mem_00AD89B4 += 1;
+        }
+    } else {
+        newGuard = nullptr;
+    }
+
+    void* oldGuard = lift_field<void*>(self, 0x3F4);
+    if (newGuard != oldGuard && oldGuard != nullptr) {
+        void* inner = lift_field<void*>(oldGuard, 0x0);
+        if (inner != nullptr) {
+            mem_00AD89B4 -= 1;
+            if (mem_00AD89B4 == 0) {
+                lift_field<uint8_t>(inner, 0x153) = 0;
+                if (lift_field<uint8_t>(oldGuard, 0x4) != 0) {
+                    ext_0046F930(lift_field<void*>(oldGuard, 0x0));
+                }
+            }
+        }
+        ext_006A5C5C(oldGuard);
+    }
+
+    lift_field<void*>(self, 0x3F4) = newGuard;
+    ext_004A91B0(lift_field<void*>(self, 0x3B4));
+
+    void* delegateObj = lift_field<void*>(self, 0x3B4);
+    int32_t container = ext_00468180();
+    ext_00408B90(
+        reinterpret_cast<void*>(static_cast<uintptr_t>(container)),
+        5,
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(delegateObj)));
+}
+} // namespace lift_00486130
