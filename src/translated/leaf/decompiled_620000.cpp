@@ -7891,3 +7891,48 @@ uint8_t* fn_006211F0(uint8_t* src, uint8_t* srcEnd, uint8_t* dst) {
     return dst;
 }
 } // namespace lift_006211F0
+
+// [0x006215D0] sub_006215D0 (173 bytes)
+namespace lift_006215D0 {
+// Callee 0x0046FAD0: sub_0046FAD0 (thiscall, destroys two std::string members at +0x1c and +0x00)
+extern void ext_0046FAD0(void* self);
+// Callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (rethrow path)
+extern void ext_006A6DD2(uint32_t, uint32_t);
+// IAT slot 0x00924FE0: MSVCP80 std::string copy-constructor (thiscall, this + const string&)
+extern void* mem_00924FE0;
+
+// @name Unknown::copyConstructRecordRange_006215D0
+// @class Unknown
+// @summary Copy-constructs `count` 0x48-byte records at dest from one source record (strings at +0x00/+0x1c, doubles at +0x38/+0x40); destroys already-built records and rethrows on exception.
+// @field Unknown +0x00 MsvcStdString field_0x00
+// @field Unknown +0x1c MsvcStdString field_0x1c
+// @field Unknown +0x38 double field_0x38
+// @field Unknown +0x40 double field_0x40
+void fn_006215D0(void* dest, uint32_t count, const void* src) {
+    using StringCopyCtor = void(__thiscall*)(void* self, const void* other);
+    const auto copy_ctor = *reinterpret_cast<StringCopyCtor*>(&mem_00924FE0);
+
+    (void)&ext_006A6DD2; // rethrow is expressed as `throw;` below
+
+    uint8_t* const first = static_cast<uint8_t*>(dest);
+    uint8_t* cur = first;
+    try {
+        while (count != 0) {
+            if (cur != nullptr) {
+                copy_ctor(cur, src);                                           // +0x00 string
+                copy_ctor(cur + 0x1c, static_cast<const uint8_t*>(src) + 0x1c); // +0x1c string
+                lift_field<double>(cur, 0x38) = lift_field<double>(src, 0x38);
+                lift_field<double>(cur, 0x40) = lift_field<double>(src, 0x40);
+            }
+            --count;
+            cur += 0x48;
+        }
+    } catch (...) {
+        // Destroy the fully constructed records [first, cur), then rethrow.
+        for (uint8_t* p = first; p != cur; p += 0x48) {
+            ext_0046FAD0(p);
+        }
+        throw;
+    }
+}
+} // namespace lift_006215D0
