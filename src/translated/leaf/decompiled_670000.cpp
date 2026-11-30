@@ -6498,3 +6498,53 @@ void __thiscall fn_006744B0(void* self, void* obj) {
     release_handle78(tmp);
 }
 } // namespace lift_006744B0
+
+// [0x00677C70]
+namespace lift_00677C70 {
+extern void (*mem_00925134)();
+extern void __thiscall ext_00451670(void* self, const uint32_t* target);
+extern uint8_t** __thiscall ext_004F0340(void* self, uint8_t** out, uint8_t* sentinelA, uint8_t* first, uint8_t* sentinelB, uint8_t* last);
+extern void __thiscall ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+
+// @name Node::detachAndClear
+// @class Node
+// @summary Removes this node's sub-object pointer from its parent's vector if linked, clears the parent link, and clears two vector members.
+// @field Node +0x04 uint32_t field_0x04
+// @field Node +0x20 uint8_t[16] field_0x20
+// @field Node +0x30 uint8_t[16] field_0x30
+// @field Node +0x40 void* field_0x40
+void __thiscall fn_00677C70(void* self)
+{
+    uint8_t* base = reinterpret_cast<uint8_t*>(self);
+    uint8_t* parent = *reinterpret_cast<uint8_t**>(base + 0x40);
+    if (parent != nullptr) {
+        uint32_t target = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x4));
+        ext_00451670(parent + 0x4, &target);
+    }
+    *reinterpret_cast<uint32_t*>(base + 0x40) = 0;
+
+    auto check_range = [](uint8_t* vec) {
+        uint32_t b = *reinterpret_cast<uint32_t*>(vec + 0x4);
+        uint32_t e = *reinterpret_cast<uint32_t*>(vec + 0x8);
+        if (b > e) {
+            mem_00925134();
+        }
+    };
+
+    uint8_t* vec1 = base + 0x20;
+    uint8_t* end1 = *reinterpret_cast<uint8_t**>(vec1 + 0x8);
+    check_range(vec1);
+    uint8_t* begin1 = *reinterpret_cast<uint8_t**>(vec1 + 0x4);
+    check_range(vec1);
+    uint8_t* out1[2];
+    ext_004F0340(vec1, out1, vec1, begin1, vec1, end1);
+
+    uint8_t* vec2 = base + 0x30;
+    int32_t* end2 = *reinterpret_cast<int32_t**>(vec2 + 0x8);
+    check_range(vec2);
+    int32_t* begin2 = *reinterpret_cast<int32_t**>(vec2 + 0x4);
+    check_range(vec2);
+    void* out2[2];
+    ext_00596660(vec2, out2, vec2, begin2, vec2, end2);
+}
+} // namespace lift_00677C70
