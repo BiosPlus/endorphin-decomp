@@ -5220,3 +5220,48 @@ void fn_004E8340(void* self, const void* src) {
     ext_004E7490(self);
 }
 } // namespace lift_004E8340
+
+// [0x004E9CB0]
+namespace lift_004E9CB0 {
+// @name Unknown::createFlagChildren_004E9CB0
+// @class Unknown
+// @summary Creates six child nodes under xmlNode, each fed by a tag global and one byte flag from self (+0x4..+0x9), then returns xmlNode.
+// @field Unknown +0x04 uint8_t field_0x4
+// @field Unknown +0x05 uint8_t field_0x5
+// @field Unknown +0x06 uint8_t field_0x6
+// @field Unknown +0x07 uint8_t field_0x7
+// @field Unknown +0x08 uint8_t field_0x8
+// @field Unknown +0x09 uint8_t field_0x9
+
+void* __thiscall ext_00640110(void* self, uint32_t tag);
+void __cdecl ext_00640A80(void* child, uint8_t flag);
+
+extern uint32_t mem_00A9F6A8;
+extern uint32_t mem_00A9F574;
+extern uint32_t mem_00A9F6A4;
+extern uint32_t mem_00A9F484;
+extern uint32_t mem_00A9F8BC;
+extern uint32_t mem_00A9F694;
+
+void* __thiscall fn_004E9CB0(void* self, void* xmlNode) {
+    void* child0 = ext_00640110(xmlNode, mem_00A9F6A8);
+    ext_00640A80(child0, lift_field<uint8_t>(self, 0x4));
+
+    void* child1 = ext_00640110(xmlNode, mem_00A9F574);
+    ext_00640A80(child1, lift_field<uint8_t>(self, 0x5));
+
+    void* child2 = ext_00640110(xmlNode, mem_00A9F6A4);
+    ext_00640A80(child2, lift_field<uint8_t>(self, 0x6));
+
+    void* child3 = ext_00640110(xmlNode, mem_00A9F484);
+    ext_00640A80(child3, lift_field<uint8_t>(self, 0x8));
+
+    void* child4 = ext_00640110(xmlNode, mem_00A9F8BC);
+    ext_00640A80(child4, lift_field<uint8_t>(self, 0x9));
+
+    void* child5 = ext_00640110(xmlNode, mem_00A9F694);
+    ext_00640A80(child5, lift_field<uint8_t>(self, 0x7));
+
+    return xmlNode;
+}
+} // namespace lift_004E9CB0
