@@ -4883,3 +4883,53 @@ void sub_005C1250(void* thisPtr) {
     ext_00401D20(self);
 }
 } // namespace lift_005C1250
+
+// [0x005C83D0] sub_005C83D0 (193 bytes)
+namespace lift_005C83D0 {
+extern void ext_00648790(void* self);
+extern void ext_006A5C5C(void* p);
+extern void ext_00401D20(void* self);
+extern int mem_00924FF4;
+
+template <typename T> static inline T& fld(void* p, uintptr_t off) {
+    return *reinterpret_cast<T*>(reinterpret_cast<uint8_t*>(p) + off);
+}
+
+// @name Unknown::~Unknown_scalar
+// @class Unknown
+// @summary Destructor: resets vtables, destroys std::string member, releases owned object at +0x16C, deletes object at +0x15C, then runs base destructor.
+// @field Unknown +0x00 void* vtable0
+// @field Unknown +0x04 void* vtable1
+// @field Unknown +0x08 void* vtable2
+// @field Unknown +0x0C void* vtable3
+// @field Unknown +0x150 void* vtable4
+// @field Unknown +0x154 void* vtable5
+// @field Unknown +0x158 void* vtable6
+// @field Unknown +0x15C void* ownedObject
+// @field Unknown +0x16C void* ownedPointer
+// @field Unknown +0x17C std::string name
+void fn_005C83D0(void* self) {
+    fld<uint32_t>(self, 0x00) = 0x96542c;
+    fld<uint32_t>(self, 0x04) = 0x9653e4;
+    fld<uint32_t>(self, 0x08) = 0x9653a4;
+    fld<uint32_t>(self, 0x0C) = 0x965354;
+    fld<uint32_t>(self, 0x150) = 0x96533c;
+    fld<uint32_t>(self, 0x154) = 0x965334;
+    fld<uint32_t>(self, 0x158) = 0x965328;
+
+    auto strDtor = reinterpret_cast<void (*)(void*)>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FF4)));
+    strDtor(reinterpret_cast<uint8_t*>(self) + 0x17C);
+
+    void* p = fld<void*>(self, 0x16C);
+    if (p) {
+        ext_00648790(p);
+        ext_006A5C5C(p);
+    }
+    void* obj = fld<void*>(self, 0x15C);
+    if (obj) {
+        void** vt = *reinterpret_cast<void***>(obj);
+        reinterpret_cast<void (*)(void*, int)>(vt[0])(obj, 1);
+    }
+    ext_00401D20(self);
+}
+} // namespace lift_005C83D0
