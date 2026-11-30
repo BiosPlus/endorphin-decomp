@@ -444,3 +444,65 @@ void __thiscall fn_00650AF0(void* self, const float* vec, uint8_t skipClamp) {
     ext_007C5C00(target, outVec);
 }
 } // namespace lift_00650AF0
+
+// [0x00656D90]
+namespace lift_00656D90 {
+// @name SkeletalJoint::vfunc_54
+// @class SkeletalJoint
+// @summary Checks whether the joint's twist and swing angles are within its angular limits, logging errors to std::cout if exceeded.
+
+
+extern void* __cdecl ext_00435D00(void* os, const char* str);
+extern uintptr_t mem_0092F67C;
+extern uintptr_t mem_00924FA0;
+extern uintptr_t mem_0098432C;
+extern uintptr_t mem_00925010;
+extern uintptr_t mem_00924E90;
+extern uintptr_t mem_00924E98;
+extern uintptr_t mem_0098431C;
+
+bool __fastcall fn_00656D90(void* self) {
+    float limits[3] = { 0.0f, 0.0f, 0.0f };
+    bool ok = true;
+
+    void** vtable = *reinterpret_cast<void***>(self);
+    auto vfunc_18 = reinterpret_cast<void(__thiscall*)(void*, float*)>(vtable[0x48 / 4]);
+    vfunc_18(self, limits);
+
+    float angles[3] = { 0.0f, 0.0f, 0.0f };
+    vtable = *reinterpret_cast<void***>(self);
+    auto vfunc_12 = reinterpret_cast<void(__thiscall*)(void*, float*, int)>(vtable[0x30 / 4]);
+    vfunc_12(self, angles, 1);
+
+    float twist = angles[0];
+    float twistLimit = limits[0];
+    if (twist < -twistLimit || twist > twistLimit) {
+        float err = (twist < -twistLimit) ? (twist + twistLimit) : (twist - twistLimit);
+        void* coutObj = *reinterpret_cast<void**>(mem_00924FA0);
+        void* os = ext_00435D00(coutObj, reinterpret_cast<const char*>(mem_0098432C));
+        auto opFloat = reinterpret_cast<void*(__thiscall*)(void*, float)>(mem_00925010);
+        os = opFloat(os, err);
+        ext_00435D00(os, reinterpret_cast<const char*>(mem_0092F67C));
+        ok = false;
+    }
+
+    float swingRatioSq = (angles[1] * angles[1]) / (limits[1] * limits[1]) +
+                         (angles[2] * angles[2]) / (limits[2] * limits[2]);
+    if (swingRatioSq > 1.0f) {
+        if (!ok) {
+            void* coutObj = *reinterpret_cast<void**>(mem_00924FA0);
+            auto opManip = reinterpret_cast<void*(__thiscall*)(void*, void*)>(mem_00924E98);
+            opManip(coutObj, reinterpret_cast<void*>(mem_00924E90));
+        }
+        float swingErr = std::sqrt(1.0f / swingRatioSq);
+        void* coutObj = *reinterpret_cast<void**>(mem_00924FA0);
+        void* os = ext_00435D00(coutObj, reinterpret_cast<const char*>(mem_0098431C));
+        auto opFloat = reinterpret_cast<void*(__thiscall*)(void*, float)>(mem_00925010);
+        os = opFloat(os, swingErr);
+        ext_00435D00(os, reinterpret_cast<const char*>(mem_0092F67C));
+        return false;
+    }
+
+    return ok;
+}
+} // namespace lift_00656D90
