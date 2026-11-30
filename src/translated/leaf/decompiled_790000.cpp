@@ -3173,3 +3173,44 @@ uint32_t __cdecl sub_0079AFE0(void* dst, uint32_t val, uint32_t size) {
     return static_cast<uint32_t>(byte_val) * 0x01010101u;
 }
 } // namespace lift_0079AFE0
+
+// [0x0079B680]
+namespace lift_0079B680 {
+extern void* __cdecl ext_0079AF60(void* src, uint32_t size);
+extern uint32_t __cdecl ext_0079AFE0(void* dst, uint32_t val, uint32_t size);
+extern void __cdecl ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3);
+extern uint8_t mem_00AAFDD8[];
+
+// @name GrowAndZeroDualArrays
+// @summary Resizes two 4-byte-element arrays at +0xd0 and +0xd4, zero-fills the new slots, and updates count at +0xcc.
+// @field +0x00 uint32_t field_0x00
+// @field +0xcc uint32_t field_0xcc
+// @field +0xd0 void* field_0xd0
+// @field +0xd4 void* field_0xd4
+uint32_t __cdecl sub_0079B680(void* self, uint32_t count, uint32_t errCtx) {
+    uint32_t curCount = lift_field<uint32_t>(self, 0xcc);
+    void* buf1 = ext_0079AF60(lift_field<void*>(self, 0xd0), (curCount + count) << 2);
+    lift_field<void*>(self, 0xd0) = buf1;
+
+    curCount = lift_field<uint32_t>(self, 0xcc);
+    void* buf2 = ext_0079AF60(lift_field<void*>(self, 0xd4), (curCount + count) << 2);
+    lift_field<void*>(self, 0xd4) = buf2;
+
+    if (buf1 == nullptr || buf2 == nullptr) {
+        lift_field<uint32_t>(self, 0xcc) = 0;
+        ext_0079B140(errCtx, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AAFDD8)), lift_field<uint32_t>(self, 0x00));
+        return 0;
+    }
+
+    uint32_t byteSize = count * 4;
+    curCount = lift_field<uint32_t>(self, 0xcc);
+    ext_0079AFE0(static_cast<uint8_t*>(buf1) + 4 * curCount, 0, byteSize);
+
+    curCount = lift_field<uint32_t>(self, 0xcc);
+    buf2 = lift_field<void*>(self, 0xd4);
+    ext_0079AFE0(static_cast<uint8_t*>(buf2) + 4 * curCount, 0, byteSize);
+
+    lift_field<uint32_t>(self, 0xcc) = lift_field<uint32_t>(self, 0xcc) + count;
+    return 1;
+}
+} // namespace lift_0079B680
