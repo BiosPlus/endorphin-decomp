@@ -79,3 +79,22 @@ void* __thiscall fn_0048E7B0(void* self, void* out) {
     return out;
 }
 } // namespace lift_0048E7B0
+
+// [0x0048E3B0]
+namespace lift_0048E3B0 {
+extern void __thiscall ext_0047D7C0(uint32_t self, uint32_t arg);
+
+// @name Commands::DestroyTriggeredEventCommand::vfunc_2
+// @class Commands::DestroyTriggeredEventCommand
+// @summary Releases field_0x14 via ext_0047D7C0 on field_0x18 if field_0x18 is non-null
+// @field Commands::DestroyTriggeredEventCommand +0x14 void* field_0x14
+// @field Commands::DestroyTriggeredEventCommand +0x18 void* field_0x18
+void __thiscall fn_0048E3B0(void* self) {
+    uint32_t target = lift_field<uint32_t>(self, 0x18);
+    if (target != 0) {
+        uint32_t arg = lift_field<uint32_t>(self, 0x14);
+        lift_field<uint32_t>(self, 0x14) = 0;
+        ext_0047D7C0(target, arg);
+    }
+}
+} // namespace lift_0048E3B0

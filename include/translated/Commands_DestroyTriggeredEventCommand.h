@@ -11,7 +11,7 @@
 namespace lifted_layout {
 struct Commands_DestroyTriggeredEventCommand_Fields {
     // +0x10  void*                    field_0x10  (evidence: 0x0048E370, 0x0048E7B0)
-    // +0x14  void*                    field_0x14  (evidence: 0x0048E370)
-    // +0x18  void*                    field_0x18  (evidence: 0x0048E370)
+    // +0x14  void*                    field_0x14  (evidence: 0x0048E370, 0x0048E3B0)
+    // +0x18  void*                    field_0x18  (evidence: 0x0048E370, 0x0048E3B0)
 };
 } // namespace lifted_layout
