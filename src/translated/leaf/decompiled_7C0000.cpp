@@ -3605,3 +3605,49 @@ void* fn_007C7100(void* data) {
     return ext_007C6DE0(node, data);
 }
 } // namespace lift_007C7100
+
+// [0x007CE900]
+namespace lift_007CE900 {
+// @name JacobianBuffer::writeLinearAndAngularPair
+// @class JacobianBuffer
+// @summary Writes a pair of 3D linear/angular Jacobian vectors (and their negated/cross-product counterparts) into a 64-byte-strided buffer.
+// @field JacobianBuffer +0x00 uint8_t* data
+// @field JacobianBuffer +0x04 int32_t baseIndex
+void sub_007CE900(
+    const float* eax_vec,
+    void* ecx_this,
+    int32_t edx_offset,
+    const float* edi_vec,
+    const float* arg1,
+    int32_t arg2,
+    int32_t arg3)
+{
+    if (arg2 != 0) {
+        int32_t idx = (lift_field<int32_t>(ecx_this, 0x04) + edx_offset) << 6;
+        uint8_t* base = lift_field<uint8_t*>(ecx_this, 0x00) + idx;
+        float* lin = reinterpret_cast<float*>(base);
+        lin[0] = eax_vec[0];
+        lin[1] = eax_vec[1];
+        lin[2] = eax_vec[2];
+
+        float* ang = reinterpret_cast<float*>(base + 0x10);
+        ang[0] = eax_vec[2] * arg1[1] - eax_vec[1] * arg1[2];
+        ang[1] = arg1[2] * eax_vec[0] - eax_vec[2] * arg1[0];
+        ang[2] = eax_vec[1] * arg1[0] - eax_vec[0] * arg1[1];
+    }
+
+    if (arg3 != 0) {
+        int32_t idx = (lift_field<int32_t>(ecx_this, 0x04) + edx_offset) << 6;
+        uint8_t* base = lift_field<uint8_t*>(ecx_this, 0x00) + idx;
+        float* lin = reinterpret_cast<float*>(base + 0x20);
+        lin[0] = -eax_vec[0];
+        lin[1] = -eax_vec[1];
+        lin[2] = -eax_vec[2];
+
+        float* ang = reinterpret_cast<float*>(base + 0x30);
+        ang[0] = eax_vec[1] * edi_vec[2] - eax_vec[2] * edi_vec[1];
+        ang[1] = eax_vec[2] * edi_vec[0] - eax_vec[0] * edi_vec[2];
+        ang[2] = eax_vec[0] * edi_vec[1] - eax_vec[1] * edi_vec[0];
+    }
+}
+} // namespace lift_007CE900
