@@ -6795,3 +6795,91 @@ void* __thiscall fn_0049FF90(void* self) {
     return self;
 }
 } // namespace lift_0049FF90
+
+// [0x0049F8D0]
+namespace lift_0049F8D0 {
+extern int32_t ext_00594000(void);
+extern void ext_0065D3A0(void* self, uint32_t arg);
+extern void ext_006246B0(void* self);
+extern void ext_0049AD20(void* self);
+extern void ext_0049E8D0(void* ecx);
+extern void ext_006A5C5C(void* arg);
+extern void ext_004026E0(void* this_ptr);
+extern void ext_0065F440(void* self);
+extern void ext_004EB9D0(void* self);
+extern void ext_0065C660(void* self);
+
+extern void* mem_00924FF4;
+
+// @name Unknown::Unknown_0049F8D0
+// @class Unknown
+// @summary Installs the vtables, clears the owner/id state at +0x12C/+0x134, destroys embedded containers and strings, and runs sub-object teardown calls.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x10 uint32_t field_0x10
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x18 uint32_t field_0x18
+// @field Unknown +0x1C uint8_t field_0x1C
+// @field Unknown +0x38 uint8_t field_0x38
+// @field Unknown +0x48 uint8_t field_0x48
+// @field Unknown +0x70 uint8_t field_0x70
+// @field Unknown +0x8C uint8_t field_0x8C
+// @field Unknown +0xA8 uint8_t field_0xA8
+// @field Unknown +0xC4 uint8_t field_0xC4
+// @field Unknown +0xC8 uint32_t field_0xC8
+// @field Unknown +0xD0 uint8_t field_0xD0
+// @field Unknown +0xD4 uint32_t field_0xD4
+// @field Unknown +0xDC uint8_t field_0xDC
+// @field Unknown +0x100 uint8_t field_0x100
+// @field Unknown +0x11C uint8_t field_0x11C
+// @field Unknown +0x12C uint32_t field_0x12C
+// @field Unknown +0x134 uint32_t field_0x134
+void fn_0049F8D0(void* self) {
+    lift_field<uint32_t>(self, 0x00) = 0x9405E8u;
+    lift_field<uint32_t>(self, 0x08) = 0x94054Cu;
+    lift_field<uint32_t>(self, 0x10) = 0x9404F4u;
+    lift_field<uint32_t>(self, 0x14) = 0x9404ECu;
+    lift_field<uint32_t>(self, 0x18) = 0x9404E0u;
+
+    uint32_t owner = lift_field<uint32_t>(self, 0x12C);
+    if (owner != 0) {
+        lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(owner)), 0x154) = 0;
+    }
+
+    if (lift_field<uint32_t>(self, 0x134) != 0xFFFFFFFFu) {
+        if (ext_00594000() != 0) {
+            uint32_t base = static_cast<uint32_t>(ext_00594000());
+            ext_0065D3A0(reinterpret_cast<void*>(static_cast<uintptr_t>(base + 0xFCu)),
+                         lift_field<uint32_t>(self, 0x134));
+        }
+    }
+
+    auto destroy_string = reinterpret_cast<void(*)(void*)>(mem_00924FF4);
+    auto field_ptr = [self](size_t offset) -> void* {
+        return reinterpret_cast<void*>(static_cast<uint8_t*>(self) + offset);
+    };
+
+    ext_006246B0(field_ptr(0x11C));
+    destroy_string(field_ptr(0x100));
+    ext_0049AD20(field_ptr(0xDC));
+
+    ext_0049E8D0(field_ptr(0xD0));
+    ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0xD4))));
+    lift_field<uint32_t>(self, 0xD4) = 0;
+
+    ext_0049E8D0(field_ptr(0xC4));
+    ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0xC8))));
+    lift_field<uint32_t>(self, 0xC8) = 0;
+
+    destroy_string(field_ptr(0xA8));
+    destroy_string(field_ptr(0x8C));
+    destroy_string(field_ptr(0x70));
+    destroy_string(field_ptr(0x48));
+    ext_004026E0(field_ptr(0x38));
+    destroy_string(field_ptr(0x1C));
+
+    ext_0065F440(field_ptr(0x10));
+    ext_004EB9D0(field_ptr(0x08));
+    ext_0065C660(self);
+}
+} // namespace lift_0049F8D0
