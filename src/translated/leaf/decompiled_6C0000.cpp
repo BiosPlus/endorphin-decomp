@@ -3373,3 +3373,39 @@ extern void __thiscall fn_006C9AB0(void* self, uint32_t a1, uint32_t a2, int32_t
     ext_006C9DA0(self, 0);
 }
 } // namespace lift_006C9AB0
+
+// [0x006C7940]
+namespace lift_006C7940 {
+// Callees and globals referenced by the original asm.
+extern void* __thiscall ext_006B9D10(void* self);
+extern void* __thiscall ext_006B9D20(void* self, void* obj);
+extern void __thiscall ext_006B9D70(void* self);
+extern void* __thiscall ext_006B9E60(void* self, void* arg);
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+extern char mem_00AA8CC4[];
+
+// @name Unknown::initOrCopyFromChild_006C7940
+// @class Unknown
+// @summary Builds a temporary from the child at +0x158 (via its vtable slot 7) or a constant string, initOrCopy's it into out, then destroys the temporary; returns out.
+// @field Unknown +0x158 void* field_0x158
+void* __thiscall fn_006C7940(void* self, void* out) {
+    alignas(8) unsigned char tmp[0x4c];
+    ext_006B9D10(tmp);
+
+    void* child = lift_field<void*>(self, 0x158);
+    if (child != nullptr) {
+        alignas(8) unsigned char tmp2[0x54];
+        void** vtbl = *reinterpret_cast<void***>(child);
+        auto getter = reinterpret_cast<void* (__thiscall*)(void*, void*)>(vtbl[7]);
+        void* value = getter(child, tmp2);
+        ext_006B9E60(tmp, value);
+        ext_006B9D70(tmp2);
+    } else {
+        ext_006B9EC0(tmp, mem_00AA8CC4);
+    }
+
+    ext_006B9D20(out, tmp);
+    ext_006B9D70(tmp);
+    return out;
+}
+} // namespace lift_006C7940
