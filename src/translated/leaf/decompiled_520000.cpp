@@ -44,6 +44,7 @@ void* fn_0052F020() {
     return ext_0053B9C0(obj);
 }
 } // namespace lift_0052F020
+#include <cstdio>
 
 // [0x0052F080] sub_0052F080 (86 bytes)
 namespace lift_0052F080 {
@@ -5090,3 +5091,115 @@ void* fn_00520780(void* self, const void* src) {
     return self;
 }
 } // namespace lift_00520780
+
+// [0x00528EC0]
+namespace lift_00528EC0 {
+// @name convertDib8BitTo24Bit
+// @summary Converts an 8-bit paletted DIB in memory to a 24-bit RGB/BGR DIB and frees the source DIB.
+// @field BitmapHeader +0x00 uint32_t biSize
+// @field BitmapHeader +0x04 int32_t biWidth
+// @field BitmapHeader +0x08 int32_t biHeight
+// @field BitmapHeader +0x0C uint16_t biPlanes
+// @field BitmapHeader +0x0E uint16_t biBitCount
+// @field BitmapHeader +0x10 uint32_t biCompression
+// @field BitmapHeader +0x14 uint32_t biSizeImage
+// @field BitmapHeader +0x18 uint32_t biXPelsPerMeter
+// @field BitmapHeader +0x1C uint32_t biYPelsPerMeter
+// @field BitmapHeader +0x20 uint32_t biClrUsed
+// @field BitmapHeader +0x24 uint32_t biClrImportant
+
+extern void* __cdecl ext_006A6EF8(void* dst, const void* src, size_t size);
+extern int32_t __cdecl ext_00528D80(const void* header);
+
+extern uint32_t mem_00925208;
+extern const char mem_00953534[];
+extern uint32_t mem_00925260;
+extern uint32_t mem_0092525C;
+extern const char mem_00925258[];
+extern const char mem_00953500[];
+extern const char mem_009251D8[];
+
+extern void* __cdecl fn_00528EC0(void* src_dib, uint8_t keep_bgr) {
+    uint8_t* src = static_cast<uint8_t*>(src_dib);
+    int32_t width = lift_field<int32_t>(src, 0x04);
+    int32_t height = lift_field<int32_t>(src, 0x08);
+
+    uint32_t row_bytes_24 = static_cast<uint32_t>((width + 1) * 3) & ~3u;
+    uint32_t total_size = row_bytes_24 * static_cast<uint32_t>(height) + 0x28u;
+
+    uint32_t num_colors = lift_field<uint32_t>(src, 0x20);
+    if (num_colors == 0) {
+        uint8_t bit_count = lift_field<uint8_t>(src, 0x0E);
+        num_colors = 1u << bit_count;
+    }
+
+    auto malloc_fn = reinterpret_cast<void* (__cdecl*)(size_t)>(mem_00925208);
+    auto iob_fn = reinterpret_cast<uint8_t* (__cdecl*)()>(mem_00925260);
+    auto fprintf_fn = reinterpret_cast<int (__cdecl*)(void*, const char*, ...)>(mem_0092525C);
+    auto exit_fn = reinterpret_cast<void (__cdecl*)(int)>(reinterpret_cast<uintptr_t>(mem_00925258));
+    auto free_fn = reinterpret_cast<void (__cdecl*)(void*)>(reinterpret_cast<uintptr_t>(mem_009251D8));
+
+    uint8_t* palette = static_cast<uint8_t*>(malloc_fn(num_colors * 4u));
+    if (!palette) {
+        fprintf_fn(iob_fn() + 0x40, mem_00953534);
+        exit_fn(1);
+    }
+
+    uint32_t copy_colors = lift_field<uint32_t>(src, 0x20);
+    if (copy_colors == 0) {
+        uint8_t bit_count = lift_field<uint8_t>(src, 0x0E);
+        copy_colors = 1u << bit_count;
+    }
+    ext_006A6EF8(palette, src + 0x28, copy_colors * 4u);
+
+    uint8_t* dst = static_cast<uint8_t*>(malloc_fn(total_size));
+    if (!dst) {
+        fprintf_fn(iob_fn() + 0x40, mem_00953500);
+        exit_fn(1);
+    }
+
+    lift_field<uint32_t>(dst, 0x00) = 0x28;
+    lift_field<int32_t>(dst, 0x04) = width;
+    lift_field<int32_t>(dst, 0x08) = height;
+    lift_field<uint16_t>(dst, 0x0C) = 1;
+    lift_field<uint16_t>(dst, 0x0E) = 24;
+    lift_field<uint32_t>(dst, 0x10) = 0;
+    lift_field<uint32_t>(dst, 0x14) = 0;
+    lift_field<uint32_t>(dst, 0x18) = 0;
+    lift_field<uint32_t>(dst, 0x1C) = 0;
+    lift_field<uint32_t>(dst, 0x20) = 0;
+    lift_field<uint32_t>(dst, 0x24) = 0;
+
+    uint32_t pal_colors = lift_field<uint32_t>(src, 0x20);
+    if (pal_colors == 0) {
+        uint8_t bit_count = lift_field<uint8_t>(src, 0x0E);
+        pal_colors = 1u << bit_count;
+    }
+    const uint8_t* src_pixels = src + 0x28 + pal_colors * 4u;
+    uint8_t* dst_pixels = dst + 0x28;
+
+    for (int32_t y = 0; y < height; ++y) {
+        int32_t dst_x_off = 0;
+        for (int32_t x = 0; x < width; ++x) {
+            int32_t src_stride = ext_00528D80(src);
+            int32_t dst_stride = ext_00528D80(dst);
+            uint8_t idx = src_pixels[y * src_stride + x];
+            int32_t dst_idx = y * dst_stride + dst_x_off;
+            if (keep_bgr != 0) {
+                dst_pixels[dst_idx + 0] = palette[4 * idx + 0];
+                dst_pixels[dst_idx + 1] = palette[4 * idx + 1];
+                dst_pixels[dst_idx + 2] = palette[4 * idx + 2];
+            } else {
+                dst_pixels[dst_idx + 0] = palette[4 * idx + 2];
+                dst_pixels[dst_idx + 1] = palette[4 * idx + 1];
+                dst_pixels[dst_idx + 2] = palette[4 * idx + 0];
+            }
+            dst_x_off += 3;
+        }
+    }
+
+    free_fn(palette);
+    free_fn(src);
+    return dst;
+}
+} // namespace lift_00528EC0

@@ -8,7 +8,18 @@
 // Recovered field layout for BitmapHeader:
 namespace lifted_layout {
 struct BitmapHeader_Fields {
-    // +0x4   int32_t                  width  (evidence: 0x00528D80)
-    // +0xE   uint16_t                 bitCount  (evidence: 0x00528D80)
+    // +0x0   uint32_t                 biSize  (evidence: 0x00528EC0)
+    // +0x4   int32_t                  biWidth  (evidence: 0x00528EC0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   int32_t                  width  (evidence: 0x00528D80) // CONFLICT: multiple definitions at +0x4
+    // +0x8   int32_t                  biHeight  (evidence: 0x00528EC0)
+    // +0xC   uint16_t                 biPlanes  (evidence: 0x00528EC0)
+    // +0xE   uint16_t                 biBitCount  (evidence: 0x00528EC0) // CONFLICT: multiple definitions at +0xE
+    // +0xE   uint16_t                 bitCount  (evidence: 0x00528D80) // CONFLICT: multiple definitions at +0xE
+    // +0x10  uint32_t                 biCompression  (evidence: 0x00528EC0)
+    // +0x14  uint32_t                 biSizeImage  (evidence: 0x00528EC0)
+    // +0x18  uint32_t                 biXPelsPerMeter  (evidence: 0x00528EC0)
+    // +0x1C  uint32_t                 biYPelsPerMeter  (evidence: 0x00528EC0)
+    // +0x20  uint32_t                 biClrUsed  (evidence: 0x00528EC0)
+    // +0x24  uint32_t                 biClrImportant  (evidence: 0x00528EC0)
 };
 } // namespace lifted_layout
