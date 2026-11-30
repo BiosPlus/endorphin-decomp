@@ -5594,3 +5594,58 @@ void fn_004B58C0(void* self, void* arg1) {
                  true);
 }
 } // namespace lift_004B58C0
+
+// [0x004BEC60]
+namespace lift_004BEC60 {
+void __thiscall ext_004FDC60(void* self);
+void __thiscall ext_00507E40(void* self);
+void* __thiscall ext_0050D1E0(void* self);
+void __thiscall ext_0050E3F0(void* self);
+void __thiscall ext_00661980(void* self);
+extern uint32_t mem_00924FE8;
+
+// @name Unknown::ctor_004BEC60
+// @class Unknown
+// @summary Constructor setting vtables, initializing embedded subobjects at +0x8/+0xC/+0x2C/+0xA4/+0xE0/+0x110, and zeroing fields +0x130..+0x140.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x04 uint8_t field_0x04
+// @field Unknown +0x08 uint32_t subobj_0x08_vtable
+// @field Unknown +0x0C uint8_t subobj_0x0C
+// @field Unknown +0x2C uint8_t subobj_0x2C
+// @field Unknown +0xA4 uint8_t subobj_0xA4
+// @field Unknown +0xE0 uint8_t subobj_0xE0
+// @field Unknown +0x110 uint8_t str_0x110
+// @field Unknown +0x130 uint32_t field_0x130
+// @field Unknown +0x134 uint32_t field_0x134
+// @field Unknown +0x138 uint32_t field_0x138
+// @field Unknown +0x13C uint32_t field_0x13C
+// @field Unknown +0x140 uint32_t field_0x140
+void* __thiscall fn_004BEC60(void* self, uint32_t /*unused*/) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    *reinterpret_cast<uint8_t*>(base + 0x4) = 1;
+    *reinterpret_cast<uint32_t*>(base + 0x0) = 0x0093C08Cu;
+
+    void* sub_08 = base + 0x8;
+    ext_00661980(sub_08);
+
+    *reinterpret_cast<uint32_t*>(base + 0x0) = 0x00944314u;
+    *reinterpret_cast<uint32_t*>(sub_08) = 0x009442BCu;
+
+    ext_004FDC60(base + 0xC);
+    ext_0050E3F0(base + 0x2C);
+    ext_0050D1E0(base + 0xA4);
+    ext_00507E40(base + 0xE0);
+
+    using StringDefaultCtor = void(__thiscall*)(void*);
+    reinterpret_cast<StringDefaultCtor>(static_cast<uintptr_t>(mem_00924FE8))(base + 0x110);
+
+    *reinterpret_cast<uint32_t*>(base + 0x130) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x134) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x138) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x13C) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x140) = 0;
+
+    return self;
+}
+} // namespace lift_004BEC60
