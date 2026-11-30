@@ -5109,3 +5109,59 @@ void __thiscall sub_00468CA0(void* self) {
     fn(target);
 }
 } // namespace lift_00468CA0
+
+// [0x004651F0]
+namespace lift_004651F0 {
+// @name confirmCloseOrSave_004651F0
+// @summary Prompts the user to save unsaved changes before closing when enabled, returning true if closing may proceed.
+
+extern uint8_t mem_00AD6C6C;
+extern uint8_t mem_009399C8;
+
+extern void* __cdecl ext_00465B40(void);
+extern void* __cdecl ext_004658C0(void);
+extern uint8_t __thiscall ext_006679D0(void* self);
+extern int32_t __cdecl ext_006A5E60(const void* text, uint32_t type, uint32_t help_id);
+
+template <typename Fn>
+static inline Fn vslot(void* obj, size_t offset) {
+    return lift_field<Fn>(lift_field<void*>(obj, 0), offset);
+}
+
+uint8_t __cdecl fn_004651F0(void) {
+    if (mem_00AD6C6C == 0) {
+        return 1;
+    }
+
+    void* obj1 = ext_00465B40();
+    using fn_v84_t = uint8_t (__thiscall*)(void*);
+    if (vslot<fn_v84_t>(obj1, 0x84)(obj1) != 0) {
+        void* obj1_again = ext_00465B40();
+        using fn_v8c_t = void (__thiscall*)(void*);
+        vslot<fn_v8c_t>(obj1_again, 0x8C)(obj1_again);
+    }
+
+    void* doc = ext_004658C0();
+    using fn_v60_t = int32_t (__thiscall*)(void*);
+    int32_t modified = vslot<fn_v60_t>(doc, 0x60)(doc);
+
+    void* doc_again = ext_004658C0();
+    void* inner = lift_field<void*>(doc_again, 0x54);
+    uint8_t has_match = ext_006679D0(inner);
+
+    if (modified == 0 && has_match == 0) {
+        return 1;
+    }
+
+    int32_t choice = ext_006A5E60(&mem_009399C8, 3, 0);
+    if (choice == 6) {
+        void* doc_save = ext_004658C0();
+        using fn_va4_t = int32_t (__thiscall*)(void*);
+        return vslot<fn_va4_t>(doc_save, 0xA4)(doc_save) != 0 ? 1 : 0;
+    }
+    if (choice == 7) {
+        return 1;
+    }
+    return 0;
+}
+} // namespace lift_004651F0
