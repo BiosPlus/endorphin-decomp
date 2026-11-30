@@ -6779,3 +6779,86 @@ void __thiscall fn_004607A0(void* self) {
     initAC(objAC);
 }
 } // namespace lift_004607A0
+
+// [0x00463710]
+namespace lift_00463710 {
+extern void ext_006A63FA(void);
+void* ext_00419940(void* self, uint32_t arg);
+BOOL ext_004199B0(void* self, LPCSTR title);
+void* __cdecl ext_00430E20(void* out, void* str1, const void* psz2);
+
+extern uint32_t mem_00925694;
+extern uint32_t mem_009242F4;
+extern uint32_t mem_00924494;
+extern uint32_t mem_00924300;
+extern uint32_t mem_009241C4;
+extern uint32_t mem_009241C8;
+
+// @name browseAndPopulateListView
+// @summary Browse for a folder and populate a ListView control with matching files from FindFirstFileA/FindNextFileA.
+// @field Self +0x2c4 uint8_t field_0x2c4
+// @field Self +0x2e4 HWND hwndListView
+void __thiscall fn_00463710(void* self) {
+    using SendMessageA_t = LRESULT(__stdcall*)(HWND, UINT, WPARAM, LPARAM);
+    using MfcOrd2882_t = void(__thiscall*)(void*, void*, int, int);
+    using MfcDtor_t = void(__thiscall*)(void*);
+    using MfcCopyCtor_t = void(__thiscall*)(void*, void*);
+    using MfcGetStr_t = LPCSTR(__thiscall*)(void*);
+    using FindFirstFileA_t = HANDLE(__stdcall*)(LPCSTR, void*);
+    using FindNextFileA_t = BOOL(__stdcall*)(HANDLE, void*);
+
+    auto send_msg = reinterpret_cast<SendMessageA_t>(mem_00925694);
+    auto mfc_dtor = reinterpret_cast<MfcDtor_t>(mem_009242F4);
+    auto mfc_get_str = reinterpret_cast<MfcGetStr_t>(mem_00924300);
+
+    HWND hwnd = lift_field<HWND>(self, 0x2e4);
+    LRESULT idx = send_msg(hwnd, 0x100Cu, static_cast<WPARAM>(-1), 2);
+    int item_idx = static_cast<int>(idx);
+    send_msg(lift_field<HWND>(self, 0x2e4), 0x100Cu, static_cast<WPARAM>(item_idx), 2);
+
+    uint32_t str1 = 0;
+    uint32_t str2 = 0;
+    reinterpret_cast<MfcOrd2882_t>(ext_006A63FA)(
+        reinterpret_cast<uint8_t*>(self) + 0x2c4, &str1, item_idx, 1);
+
+    ext_00419940(&str2, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&str1)));
+
+    if (!ext_004199B0(&str1, reinterpret_cast<LPCSTR>(0x00939174))) {
+        mfc_dtor(&str1);
+        mfc_dtor(&str2);
+        return;
+    }
+
+    uint32_t str3 = 0;
+    uint32_t str4 = 0;
+    reinterpret_cast<MfcCopyCtor_t>(mem_00924494)(&str3, &str1);
+    ext_00430E20(&str4, &str1, reinterpret_cast<const void*>(0x0093916C));
+
+    uint8_t find_data[0x140]{};
+    LPCSTR pattern = mfc_get_str(&str4);
+    HANDLE hFind = reinterpret_cast<FindFirstFileA_t>(mem_009241C4)(pattern, find_data);
+
+    if (hFind != reinterpret_cast<HANDLE>(static_cast<intptr_t>(-1))) {
+        int cur_idx = 0;
+        do {
+            uint32_t lvi[15]{};
+            lvi[0] = 1; // LVIF_TEXT
+            lvi[1] = static_cast<uint32_t>(cur_idx);
+            lvi[2] = 0; // iSubItem
+            lvi[5] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(find_data + 0x2c));
+            send_msg(lift_field<HWND>(self, 0x2e4), 0x1007u, 0, reinterpret_cast<LPARAM>(lvi));
+
+            lvi[2] = 1; // iSubItem
+            lvi[5] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mfc_get_str(&str2)));
+            send_msg(lift_field<HWND>(self, 0x2e4), 0x1006u, 0, reinterpret_cast<LPARAM>(lvi));
+
+            cur_idx++;
+        } while (reinterpret_cast<FindNextFileA_t>(mem_009241C8)(hFind, find_data));
+    }
+
+    mfc_dtor(&str1);
+    mfc_dtor(&str2);
+    mfc_dtor(&str4);
+    mfc_dtor(&str3);
+}
+} // namespace lift_00463710
