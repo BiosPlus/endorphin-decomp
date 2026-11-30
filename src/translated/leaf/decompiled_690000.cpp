@@ -5500,3 +5500,53 @@ void __thiscall fn_006978C0(void* self, const std::string* source, const std::st
     *msg = ss.str();
 }
 } // namespace lift_006978C0
+
+// [0x00695070]
+namespace lift_00695070 {
+extern double mem_0092C510;  // .rdata double 2
+extern double mem_00AA3BB0;  // .data double 9.999999999999999e-06
+
+extern int __thiscall ext_005E0C10(const void* self, float tol);
+extern void __thiscall ext_0067D840(void* self);
+
+// @name Mat3::fromQuaternion
+// @class Mat3
+// @summary Converts a 4-float quaternion (w, x, y, z) into a row-major 3x3 matrix and orthonormalizes if needed.
+void __thiscall fn_00695070(float* self, const float* q) {
+    const float a = q[0];
+    const float b = q[1];
+    const float c = q[2];
+    const float d = q[3];
+
+    const float a2 = a * a;
+    const float b2 = b * b;
+    const float c2 = c * c;
+    const float d2 = d * d;
+
+    const float ka = static_cast<float>(mem_0092C510 * a);
+    const float kb = static_cast<float>(mem_0092C510 * b);
+    const float kc = static_cast<float>(mem_0092C510 * c);
+
+    const float ab2 = ka * b;
+    const float ac2 = ka * c;
+    const float ad2 = ka * d;
+    const float bc2 = kb * c;
+    const float bd2 = kb * d;
+    const float cd2 = kc * d;
+
+    self[0] = a2 + b2 - c2 - d2;
+    self[3] = bc2 - ad2;
+    self[6] = bd2 + ac2;
+    self[1] = bc2 + ad2;
+    self[4] = a2 - b2 + c2 - d2;
+    self[7] = cd2 - ab2;
+    self[2] = bd2 - ac2;
+    self[5] = ab2 + cd2;
+    self[8] = a2 - b2 - c2 + d2;
+
+    const float tol = static_cast<float>(mem_00AA3BB0);
+    if (!ext_005E0C10(self, tol)) {
+        ext_0067D840(self);
+    }
+}
+} // namespace lift_00695070
