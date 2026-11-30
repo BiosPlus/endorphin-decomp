@@ -3739,3 +3739,41 @@ void fn_0063BE80(void* self, const char* name) {
     ext_00475960(lift_field<void*>(self, 0x00), text.address(), &sentinel, true);
 }
 } // namespace lift_0063BE80
+
+// [0x0063C140] sub_0063C140 (165 bytes)
+namespace lift_0063C140 {
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void ext_0067A670(void* self);
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern int mem_00B52B30;
+extern int mem_00B52B2C;
+// MSVCP80 IAT slots (ctor/dtor); replaced by std::string below, kept referenced.
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::InsertCStringIntoSortedVectorStaticInit_0063C140
+// @class Unknown
+// @summary Lazily initializes a function-local static object (guard bit 0 of mem_00B52B30), then inserts a copy of the C string a1 into the sorted vector owned by self, throwing on duplicates.
+// @field Unknown +0x00 void* sortedVector
+void fn_0063C140(void* self, const char* a1) {
+    // Function-local static guard (bit 0 of mem_00B52B30) around static object at mem_00B52B2C.
+    auto* guard = reinterpret_cast<unsigned char*>(&mem_00B52B30);
+    if ((*guard & 1) == 0) {
+        *guard |= 1;
+        ext_0067A670(&mem_00B52B2C);
+        *reinterpret_cast<uint32_t*>(&mem_00B52B2C) = 0x0097C0FCu;
+    }
+
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+    // Temporary std::string built from a1 (was MSVCP80 ctor via mem_00924FE4; dtor via mem_00924FF4).
+    std::string tmp(a1);
+
+    // Stack slot holding the address of the static object, passed by pointer as a2.
+    const void* staticObj = &mem_00B52B2C;
+
+    void* vec = lift_field<void*>(self, 0x00);
+    ext_00475960(vec, &tmp, &staticObj, true);
+}
+} // namespace lift_0063C140
