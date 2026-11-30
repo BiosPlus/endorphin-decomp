@@ -4174,3 +4174,80 @@ void __thiscall fn_005654A0(void* self, void* model) {
     ext_005651A0(k26, count);
 }
 } // namespace lift_005654A0
+
+// [0x0056A0C0] sub_0056A0C0 (285 bytes)
+namespace lift_0056A0C0 {
+// Known callee 0x00569C80: Unknown::copyConstruct_00569C80 (copy constructor; returns self)
+extern void* ext_00569C80(void* self, const void* src);
+// Unlifted helper 0x006A729B: stdcall, six stack args, callee pops 0x18 bytes
+extern void __stdcall ext_006A729B(void* dst, const void* src, std::uint32_t a, std::uint32_t b, std::uint32_t c, std::uint32_t d);
+// MSVCP80 std::basic_string<char> copy constructor, called through its IAT slot
+extern int mem_00924FE0;
+
+using StringCopyCtorFn = void* (__thiscall*)(void* self, const void* other);
+
+// @name Unknown::copyFromOther_56A0C0
+// @class Unknown
+// @summary Copy-constructs base via 0x00569C80, copies the vtable and float fields, copy-constructs strings at +0x70 and +0x1e8, copies the 0x8c-block via helper 0x006A729B, and copies scalar fields and two floats at +0x204/+0x208.
+// @field Unknown +0x00 void* field_0x00
+// @field Unknown +0x54 float field_0x54
+// @field Unknown +0x58 float field_0x58
+// @field Unknown +0x5c float field_0x5c
+// @field Unknown +0x60 float field_0x60
+// @field Unknown +0x64 float field_0x64
+// @field Unknown +0x68 float field_0x68
+// @field Unknown +0x6c float field_0x6c
+// @field Unknown +0x70 std::string field_0x70
+// @field Unknown +0x8c unsigned char field_0x8c
+// @field Unknown +0x1dc std::int32_t field_0x1dc
+// @field Unknown +0x1e0 std::int32_t field_0x1e0
+// @field Unknown +0x1e4 std::uint8_t field_0x1e4
+// @field Unknown +0x1e5 std::uint8_t field_0x1e5
+// @field Unknown +0x1e6 std::uint8_t field_0x1e6
+// @field Unknown +0x1e7 std::uint8_t field_0x1e7
+// @field Unknown +0x1e8 std::string field_0x1e8
+// @field Unknown +0x204 float field_0x204
+// @field Unknown +0x208 float field_0x208
+void* fn_0056A0C0(void* self, const void* src) {
+    auto* dst = static_cast<unsigned char*>(self);
+    const auto* s = static_cast<const unsigned char*>(src);
+
+    // Base copy constructor (thiscall; self in ecx, src on stack)
+    ext_00569C80(self, src);
+
+    // Vtable pointer for this class
+    lift_field<std::uint32_t>(dst, 0x00) = 0x00958F80u;
+
+    // Float copies: +0x54 and +0x58..+0x6c
+    lift_field<float>(dst, 0x54) = lift_field<float>(s, 0x54);
+    lift_field<float>(dst, 0x58) = lift_field<float>(s, 0x58);
+    lift_field<float>(dst, 0x5c) = lift_field<float>(s, 0x5c);
+    lift_field<float>(dst, 0x60) = lift_field<float>(s, 0x60);
+    lift_field<float>(dst, 0x64) = lift_field<float>(s, 0x64);
+    lift_field<float>(dst, 0x68) = lift_field<float>(s, 0x68);
+    lift_field<float>(dst, 0x6c) = lift_field<float>(s, 0x6c);
+
+    // std::string copy-construct at +0x70 from src+0x70
+    (*reinterpret_cast<StringCopyCtorFn*>(&mem_00924FE0))(dst + 0x70, s + 0x70);
+
+    // Helper call on the +0x8c block: (dst+0x8c, src+0x8c, 0x18, 0x0e, 0x00567040, 0x005B1130)
+    ext_006A729B(dst + 0x8c, s + 0x8c, 0x18u, 0x0eu, 0x00567040u, 0x005B1130u);
+
+    // Scalar copies
+    lift_field<std::int32_t>(dst, 0x1dc) = lift_field<std::int32_t>(s, 0x1dc);
+    lift_field<std::int32_t>(dst, 0x1e0) = lift_field<std::int32_t>(s, 0x1e0);
+    lift_field<std::uint8_t>(dst, 0x1e4) = lift_field<std::uint8_t>(s, 0x1e4);
+    lift_field<std::uint8_t>(dst, 0x1e5) = lift_field<std::uint8_t>(s, 0x1e5);
+    lift_field<std::uint8_t>(dst, 0x1e6) = lift_field<std::uint8_t>(s, 0x1e6);
+    lift_field<std::uint8_t>(dst, 0x1e7) = lift_field<std::uint8_t>(s, 0x1e7);
+
+    // std::string copy-construct at +0x1e8 from src+0x1e8
+    (*reinterpret_cast<StringCopyCtorFn*>(&mem_00924FE0))(dst + 0x1e8, s + 0x1e8);
+
+    // Trailing float copies
+    lift_field<float>(dst, 0x204) = lift_field<float>(s, 0x204);
+    lift_field<float>(dst, 0x208) = lift_field<float>(s, 0x208);
+
+    return self;
+}
+} // namespace lift_0056A0C0
