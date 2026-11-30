@@ -1725,3 +1725,44 @@ void fn_004FAE70(void* self) {
     ext_004667A0(target, 1);
 }
 } // namespace lift_004FAE70
+
+// [0x004FB030] VMCSModes::DefaultImplementation::vfunc_45 (69 bytes)
+namespace lift_004FB030 {
+// Known callee 0x004667A0: Unknown::selectIndexAndDispatch (Selects entry `index` of the pointer vector at +0x24 (if different from the current index), notifies the current and newly selected objects via vtable slots, then calls vtable slot 0 of every object in the range [+0x14, +0x18) passing the newly selected object.)
+extern void ext_004667A0(void* self, uint32_t index);
+// Known callee 0x00469530: Unknown::dispatchToChildAtIndex (Bounds-checks an index into the pointer vector at +0x54 and calls virtual slot 1 of that element with the given argument.)
+extern void ext_00469530(void* self, uint32_t index, int32_t arg);
+// Known callee 0x00530290: Unknown::selectIndex3Adjusted (Selects index arg0 (remapping 3 to 7 when the field at +0x88 already equals 3), stores it at +0x70, updates the container at +0x38, then invokes vtable slot 0x154 on the object at +0x10.)
+extern void ext_00530290(void* self, uint32_t arg0);
+
+// @name VMCSModes::DefaultImplementation::vfunc_45
+// @class VMCSModes::DefaultImplementation
+// @summary Calls virtual slot 0xF4 on self, selects child index 1 of self->+0x4 via ext_004667A0, then if the object at self->+0x8->+0x14->+0x30 reports a nonzero value from vslot 0xB4 it passes that value to ext_00530290(arg 6); finally dispatches child index 5 of self->+0x8 via ext_00469530(arg 0).
+// @field VMCSModes::DefaultImplementation +0x04 void* field_0x04
+// @field VMCSModes::DefaultImplementation +0x08 void* delegate_0x8
+void fn_004FB030(void* self) {
+    // 1. Virtual call on self, vtable byte offset 0xF4 (thiscall, result unused).
+    void** vtable = *reinterpret_cast<void***>(self);
+    reinterpret_cast<void (*)(void*)>(vtable[0xF4 / sizeof(void*)])(self);
+
+    // 2. ext_004667A0(this = self->field_0x04, index = 1).
+    void* field04 = lift_field<void*>(self, 0x04);
+    ext_004667A0(field04, 1);
+
+    // 3. Walk self->delegate_0x8 -> +0x14 -> +0x30, then vslot 0xB4 on that object.
+    void* delegate = lift_field<void*>(self, 0x08);
+    void* mid = lift_field<void*>(delegate, 0x14);
+    void* target = lift_field<void*>(mid, 0x30);
+    void** targetVtable = *reinterpret_cast<void***>(target);
+    using RetFn = void* (*)(void*);
+    void* result = reinterpret_cast<RetFn>(targetVtable[0xB4 / sizeof(void*)])(target);
+
+    // 4. If nonzero, ext_00530290(this = result, arg0 = 6).
+    if (result != nullptr) {
+        ext_00530290(result, 6);
+    }
+
+    // 5. ext_00469530(this = self->delegate_0x8, index = 5, arg = 0).
+    ext_00469530(delegate, 5, 0);
+}
+} // namespace lift_004FB030
