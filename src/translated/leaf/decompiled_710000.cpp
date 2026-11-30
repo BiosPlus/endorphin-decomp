@@ -6627,3 +6627,47 @@ extern uint8_t __thiscall fn_0071E920(void* self, void* arg1) {
     return result;
 }
 } // namespace lift_0071E920
+
+// [0x007165E0]
+namespace lift_007165E0 {
+// @name vec3BasisSignedLengths
+// @summary Computes the lengths of three 3D vectors at +0x00, +0x20, +0x40, negated if their triple product is negative, and writes the result to out_ptr.
+// @field Basis3d +0x00 double[3] v0
+// @field Basis3d +0x20 double[3] v1
+// @field Basis3d +0x40 double[3] v2
+
+
+extern void __thiscall ext_006D2370(void* self);
+extern void __cdecl ext_006C3C10(void* out_ptr, const void* a_ptr, const void* b_ptr);
+extern void* __thiscall ext_006D2390(void* self, const void* arg1);
+extern void __cdecl ext_006D80A0(void);
+
+extern const double mem_0092A278;
+
+static double vec3_len(const double* v) {
+    return std::sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
+}
+
+extern void* __thiscall fn_007165E0(const void* self, void* out_ptr) {
+    double tmp[3];
+    ext_006D2370(tmp);
+
+    const double* v0 = reinterpret_cast<const double*>(reinterpret_cast<const uint8_t*>(self) + 0x00);
+    const double* v1 = reinterpret_cast<const double*>(reinterpret_cast<const uint8_t*>(self) + 0x20);
+    const double* v2 = reinterpret_cast<const double*>(reinterpret_cast<const uint8_t*>(self) + 0x40);
+
+    double cross[3];
+    ext_006C3C10(cross, v0, v1);
+
+    double dot = cross[2] * v2[2] + cross[1] * v2[1] + cross[0] * v2[0];
+    double sign = (dot < mem_0092A278) ? -1.0 : 1.0;
+
+    tmp[0] = sign * vec3_len(v0);
+    tmp[1] = sign * vec3_len(v1);
+    tmp[2] = sign * vec3_len(v2);
+
+    ext_006D2390(out_ptr, tmp);
+    ext_006D80A0();
+    return out_ptr;
+}
+} // namespace lift_007165E0
