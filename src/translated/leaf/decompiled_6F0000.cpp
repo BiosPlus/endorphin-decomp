@@ -4552,3 +4552,38 @@ int32_t fn_006FAB40(void* self, void* other, int32_t limit) {
     return selfCount;
 }
 } // namespace lift_006FAB40
+
+// [0x006FCFB0] sub_006FCFB0 (208 bytes)
+namespace lift_006FCFB0 {
+// Known callee 0x006D2170: DynamicArray::InsertAt (Inserts an element at the given index (clamped to count), growing the buffer via realloc if needed.)
+extern int32_t ext_006D2170(void* self, int32_t index, const void* elem);
+// Known callee 0x006D80A0: sub_006D80A0 (Empty function (returns immediately).)
+extern void ext_006D80A0();
+// Globals from the 208-byte region (tail thunks at 0x006FD030/0x006FD060, not this function's body).
+extern int mem_00925284;
+extern int mem_00B5E440;
+extern int mem_00B5E448;
+extern int mem_00B5E44C;
+
+// @name Unknown::insertArgAtStoredIndex
+// @class Unknown
+// @summary Copies the 32-byte by-value argument into a local and inserts it via InsertAt at the index stored in self+0x00; returns InsertAt's result.
+// @field Unknown +0x00 int32_t field_0x00
+
+struct Blob32 {
+    uint32_t words[8];
+};
+
+int32_t fn_006FCFB0(void* self, Blob32 arg) {
+    (void)&mem_00925284;  // metadata-only: referenced by the tail thunks in this 208-byte range
+    (void)&mem_00B5E440;
+    (void)&mem_00B5E448;
+    (void)&mem_00B5E44C;
+    Blob32 local = arg;
+    int32_t index = *reinterpret_cast<int32_t*>(self);
+    int32_t result = ext_006D2170(self, index, &local);
+    ext_006D80A0();  // destructor of local (no-op)
+    ext_006D80A0();  // destructor of by-value arg (no-op)
+    return result;
+}
+} // namespace lift_006FCFB0
