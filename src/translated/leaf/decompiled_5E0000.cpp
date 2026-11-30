@@ -2891,3 +2891,57 @@ void fn_005ECCA0(void* self) {
     }
 }
 } // namespace lift_005ECCA0
+
+// [0x005EEB10] sub_005EEB10 (117 bytes)
+namespace lift_005EEB10 {
+// @name collectTreeNodes_005EEB10
+// @summary Recursively collects child pointers from the vector at +0x1D4..+0x1D8 into outVec.
+// @field Unknown +0x1D4 void** field_0x1D4
+// @field Unknown +0x1D8 void** field_0x1D8
+
+extern int mem_00925134;
+extern void __thiscall ext_0041A920(void* self, uint32_t valuePtr);
+
+void __thiscall fn_005EEB10(void* self, void* outVec) {
+    (void)&mem_00925134;
+
+    auto* base = static_cast<unsigned char*>(self);
+    void** cur = *reinterpret_cast<void***>(base + 0x1D4);
+
+    for (;;) {
+        void** end = *reinterpret_cast<void***>(base + 0x1D8);
+        if (cur == end) {
+            break;
+        }
+        ext_0041A920(outVec, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(cur)));
+        fn_005EEB10(*cur, outVec);
+        ++cur;
+    }
+}
+} // namespace lift_005EEB10
+
+// [0x005EED30] sub_005EED30 (117 bytes)
+namespace lift_005EED30 {
+// @name Unknown::collectPostOrder_005EED30
+// @class Unknown
+// @summary Recursively traverses child pointers in [field_0x1D4, field_0x1D8) in post-order and appends each child pointer to the output vector via fn_0041A920.
+// @field Unknown +0x1D4 void** field_0x1D4
+// @field Unknown +0x1D8 void** field_0x1D8
+
+
+extern int mem_00925134; // CRT _invalid_parameter_noinfo IAT slot (bounds-check boilerplate)
+extern void __thiscall ext_0041A920(void* self, uint32_t valuePtr);
+
+void __thiscall fn_005EED30(void* self, void* outVec) {
+    (void)&mem_00925134;
+
+    auto* base = static_cast<unsigned char*>(self);
+    void** cur = *reinterpret_cast<void***>(base + 0x1D4);
+    void** const end = *reinterpret_cast<void***>(base + 0x1D8);
+
+    for (; cur != end; ++cur) {
+        fn_005EED30(*cur, outVec);
+        ext_0041A920(outVec, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(cur)));
+    }
+}
+} // namespace lift_005EED30
