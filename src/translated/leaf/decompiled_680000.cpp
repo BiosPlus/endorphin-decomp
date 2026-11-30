@@ -4360,3 +4360,41 @@ void __thiscall fn_0068E540(void* self, const char* name) {
     string_dtor(tmp);
 }
 } // namespace lift_0068E540
+
+// [0x0068E490] sub_0068E490 (165 bytes)
+namespace lift_0068E490 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
+extern void ext_0067A670(void* self);
+extern int mem_00B5ADF8;
+extern int mem_00B5ADF4;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::InsertCStringIntoSortedVectorStaticCtx_0068E490
+// @class Unknown
+// @summary Lazily initializes the static std::string at mem_00B5ADF4, then builds a std::string from the C string argument and inserts it into the sorted vector held at self+0 (throwing on duplicates).
+// @field Unknown +0x00 void* field_0x00
+void __thiscall fn_0068E490(void* self, const char* name) {
+    if ((mem_00B5ADF8 & 1) == 0) {
+        mem_00B5ADF8 |= 1;
+        ext_0067A670(&mem_00B5ADF4);
+        mem_00B5ADF4 = 0x0098E874;
+    }
+
+    using StringCtorFn = void (*)(void* self, const char* s);
+    using StringDtorFn = void (*)(void* self);
+    auto string_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    auto string_dtor = reinterpret_cast<StringDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+
+    alignas(8) uint8_t tmp[32] = {};
+    string_ctor(tmp, name);
+
+    void* static_ref = &mem_00B5ADF4;
+    void* vec = *reinterpret_cast<void**>(self);
+    ext_00475960(vec, tmp, &static_ref, true);
+
+    string_dtor(tmp);
+}
+} // namespace lift_0068E490
