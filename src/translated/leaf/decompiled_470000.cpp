@@ -5522,3 +5522,62 @@ void fn_00477BB0(float* begin, float* end) {
     }
 }
 } // namespace lift_00477BB0
+
+// [0x00472D80] sub_00472D80 (175 bytes)
+namespace lift_00472D80 {
+// Known callee 0x0065C640: CriticalSectionLock::enter (Enters the CRITICAL_SECTION whose pointer is stored at offset 0 of self.)
+extern void ext_0065C640(void* self);
+// Known callee 0x006620E0: Unknown::InitRangeAndMarkActive_006620E0 (Runs ext_0065EEB0 on the sub-object at +0x04, sets the active byte at +0x00 to 1, then dispatches the object range at +0x10 via fn_00466BA0 with arg1=0 and arg2=self.)
+extern void ext_006620E0(void* self);
+// Known callee 0x0065D570: sub_0065D570 (50B). Signature not recovered; thiscall returning a 32-bit count that the caller decrements by 1.
+extern uint32_t ext_0065D570(void* self);
+// Known callee 0x0065C650: CriticalSectionLock::leave (Releases the critical section pointed to by the first field)
+extern void ext_0065C650(void* self);
+// Import slot holding MSVCR80!_invalid_parameter_noinfo; loaded and called when a range node pointer is null or self-referential.
+extern uint32_t mem_00925134;
+
+// @name Unknown::refreshRangeAndSetCount_00472D80
+// @class Unknown
+// @summary Locks the critical section returned by vtable slot 0x1D8 of self->+0x30, re-initializes the range at self->+0xF8+0x6C, validates its two node pointers, caches the second node's +0x8 dword in self->+0x158, stores (ext_0065D570(self->+0xF8) - 1) in self->+0x14, then unlocks.
+// @field Unknown +0x14 int32_t countMinusOne
+// @field Unknown +0x30 void* owner
+// @field Unknown +0xF8 void* rangeOwner
+// @field Unknown +0x158 uint32_t cachedNodeValue
+void fn_00472D80(void* self) {
+    // Obtain the critical-section owner: call vtable slot 0x1D8 (thiscall, this = self->+0x30).
+    void* obj = lift_field<void*>(self, 0x30);
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    using GetOwnerFn = void* (*)(void* self);
+    auto getOwner = reinterpret_cast<GetOwnerFn>(
+        *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(vtbl) + 0x1D8));
+    void* cs = getOwner(obj);
+    ext_0065C640(cs);
+
+    // Re-initialize the range object at self->+0xF8 + 0x6C.
+    uint8_t* range = static_cast<uint8_t*>(lift_field<void*>(self, 0xF8)) + 0x6C;
+    ext_006620E0(range);
+
+    // Validate the range's two node pointers; the failure path calls the CRT invalid-parameter handler.
+    auto callInvalidParameter = []() {
+        reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+    };
+    if (lift_field<void*>(range, 0x8) == nullptr) {
+        callInvalidParameter();
+    }
+    uint8_t* first = lift_field<uint8_t*>(range, 0x8);
+    if (lift_field<uint8_t*>(range, 0xC) == lift_field<uint8_t*>(first, 0x4)) {
+        callInvalidParameter();
+    }
+    uint8_t* second = lift_field<uint8_t*>(range, 0xC);
+
+    // Cache second->+0x8 in self->+0x158.
+    lift_field<uint32_t>(self, 0x158) = lift_field<uint32_t>(second, 0x8);
+
+    // self->+0x14 = ext_0065D570(self->+0xF8) - 1.
+    uint32_t count = ext_0065D570(lift_field<void*>(self, 0xF8));
+    lift_field<int32_t>(self, 0x14) = static_cast<int32_t>(count - 1);
+
+    // Release the critical section.
+    ext_0065C650(cs);
+}
+} // namespace lift_00472D80
