@@ -4772,3 +4772,31 @@ void* fn_0078CD30(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4) {
     return pool;
 }
 } // namespace lift_0078CD30
+
+// [0x0078CC10]
+namespace lift_0078CC10 {
+// @name initGlobalAllocator_0078CC10
+// @summary Allocates and initializes the global DynamicArray at 0x00B60DBC and creates its initial pool allocator.
+
+
+extern void* ext_006A5C62(uint32_t size);
+extern void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+extern void ext_0078CD30(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4);
+
+extern void* mem_00B60DBC;
+
+bool fn_0078CC10() {
+    void* obj = ext_006A5C62(0x18);
+    if (obj != nullptr) {
+        ext_006D2130(obj, 0x10, 4);
+        *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0x14) =
+            reinterpret_cast<uint8_t*>(obj) + 0x10;
+    } else {
+        obj = nullptr;
+    }
+
+    mem_00B60DBC = obj;
+    ext_0078CD30(0x20000, 2, 0, 0);
+    return true;
+}
+} // namespace lift_0078CC10
