@@ -4368,3 +4368,53 @@ void __thiscall fn_00442360(void* self, uint32_t arg1, uint32_t arg2) {
     }
 }
 } // namespace lift_00442360
+
+// [0x00442430] sub_00442430 (172 bytes)
+namespace lift_00442430 {
+// Known callee 0x00442360: Unknown::intersectRangeAndPush_00442360 (Walks a 4-byte-element iterator range, intersects each element's rect (+0x64..+0x6C) with the argument rect, and pushes the element into the target container (arg2) when the intersection is non-empty.)
+// __thiscall: self is passed in ecx; arg1 = self+0x60, arg2 = output container.
+extern void ext_00442360(void* self, uint32_t arg1, uint32_t arg2);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+// cdecl, one argument (caller pushes eax and pops 4 bytes).
+extern void ext_006A5C5C(uint32_t arg);
+// IAT slot 0x00925134: MSVCR80!_invalid_parameter_noinfo (called through the slot).
+extern void* mem_00925134;
+
+// Output container filled by ext_00442360: begin/end pointers (4-byte elements) plus one extra dword.
+struct RangeResult {
+    uint32_t reserved; // +0x00 (not written by this function)
+    uint32_t begin;    // +0x04
+    uint32_t end;      // +0x08
+    uint32_t extra;    // +0x0C
+};
+
+// @name Unknown::checkRangeOwner_00442430
+// @class Unknown
+// @summary Collects matches for self via fn_00442360 into a local range, asserts the first element range is valid, and releases the first match; returns true when the first element is not self.
+// @field Unknown +0x60 uint8_t field_0x60 (sub-object range passed by address to fn_00442360; not dereferenced here)
+bool fn_00442430(void* self) {
+    RangeResult result = {};
+    ext_00442360(self,
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self) + 0x60),
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&result)));
+
+    const uint32_t first = result.begin;
+    const uint32_t last = result.end;
+    if (first > last) {
+        reinterpret_cast<void (*)()>(mem_00925134)();
+    }
+
+    const uint32_t cur = first;
+    if (cur >= last) {
+        reinterpret_cast<void (*)()>(mem_00925134)();
+    }
+
+    const uint32_t element = *reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(cur));
+    const bool isOther = element != static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+
+    if (result.begin != 0) {
+        ext_006A5C5C(result.begin);
+    }
+    return isOther;
+}
+} // namespace lift_00442430
