@@ -6623,3 +6623,67 @@ void fn_0048A150(StdStringVal* first, StdStringVal* last) {
     }
 }
 } // namespace lift_0048A150
+
+// [0x00485EF0]
+namespace lift_00485EF0 {
+// @name fn_00485EF0
+// @summary Iterates over a vector of objects at this+0x18, either storing a float to arg4 or appending 64-byte blocks to arg1/arg2 and a 16-byte vector to arg3.
+// @field Obj +0x18 uint32_t field_0x18
+// @field Obj +0x1c uint32_t begin_ptr
+// @field Obj +0x20 uint32_t end_ptr
+
+extern void __thiscall ext_00484E90(void* self, uint32_t value);
+extern void __fastcall ext_00484F20(void* self, int edx_unused, const void* value);
+
+extern uint8_t mem_00925134[];
+extern uint8_t mem_00B40640[];
+
+void __thiscall fn_00485EF0(void* self, void* arg1, void* arg2, void* arg3, float* arg4) {
+    uint32_t* it = reinterpret_cast<uint32_t*>(lift_field<uint32_t>(self, 0x1c));
+    uint32_t* end = reinterpret_cast<uint32_t*>(lift_field<uint32_t>(self, 0x20));
+
+    if (it > end) {
+        typedef void (__cdecl *InvalidParamFn)();
+        reinterpret_cast<InvalidParamFn>(lift_field<uint32_t>(mem_00925134, 0))();
+    }
+
+    for (; it != end; ++it) {
+        uint8_t* elem = reinterpret_cast<uint8_t*>(*it);
+        uint32_t vptr = lift_field<uint32_t>(elem, 0x00);
+
+        typedef uint8_t (__thiscall *VFnC0)(void*);
+        uint8_t flag = reinterpret_cast<VFnC0>(lift_field<uint32_t>(reinterpret_cast<void*>(vptr), 0xc0))(elem);
+
+        if (flag != 0) {
+            typedef float (__thiscall *VFn80)(void*);
+            uint32_t vptr_b = lift_field<uint32_t>(elem, 0x00);
+            *arg4 = reinterpret_cast<VFn80>(lift_field<uint32_t>(reinterpret_cast<void*>(vptr_b), 0x80))(elem);
+            continue;
+        }
+
+        uint32_t global_val = lift_field<uint32_t>(mem_00B40640, 0);
+
+        uint8_t* sub1 = elem + 0x04;
+        uint8_t mat64[64];
+        typedef void (__thiscall *VFn10)(void*, void*, uint32_t, uint32_t);
+        uint32_t vptr1 = lift_field<uint32_t>(sub1, 0x00);
+        reinterpret_cast<VFn10>(lift_field<uint32_t>(reinterpret_cast<void*>(vptr1), 0x10))(sub1, mat64, 2, global_val);
+
+        ext_00484E90(arg1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mat64)));
+
+        typedef uint32_t (__thiscall *VFn2C)(void*);
+        uint32_t vptr1_b = lift_field<uint32_t>(sub1, 0x00);
+        uint32_t val2 = reinterpret_cast<VFn2C>(lift_field<uint32_t>(reinterpret_cast<void*>(vptr1_b), 0x2c))(sub1);
+
+        ext_00484E90(arg2, val2);
+
+        float vec4[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+        uint8_t* sub2 = elem + 0x0c;
+        typedef void (__thiscall *VFn18)(void*, void*);
+        uint32_t vptr2 = lift_field<uint32_t>(sub2, 0x00);
+        reinterpret_cast<VFn18>(lift_field<uint32_t>(reinterpret_cast<void*>(vptr2), 0x18))(sub2, vec4);
+
+        ext_00484F20(arg3, 0, vec4);
+    }
+}
+} // namespace lift_00485EF0
