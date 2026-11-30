@@ -418,6 +418,7 @@ struct Self_Fields {
     // +0x15C DWORD                    field_0x15C  (evidence: 0x007B1E20) // CONFLICT: multiple definitions at +0x15C
     // +0x15C uint32_t                 field_0x15C  (evidence: 0x00697290) // CONFLICT: multiple definitions at +0x15C
     // +0x15C void*                    field_0x15c  (evidence: 0x005BF5F0) // CONFLICT: multiple definitions at +0x15C
+    // +0x15C uint8_t                  treeCtrl  (evidence: 0x004447A0) // CONFLICT: multiple definitions at +0x15C
     // +0x15C uint8_t                  tree_base  (evidence: 0x005BEC50) // CONFLICT: multiple definitions at +0x15C
     // +0x160 DWORD                    field_0x160  (evidence: 0x007B1E20) // CONFLICT: multiple definitions at +0x160
     // +0x160 uint8_t                  field_0x160  (evidence: 0x005A1070) // CONFLICT: multiple definitions at +0x160
@@ -436,7 +437,8 @@ struct Self_Fields {
     // +0x16C uint8_t                  subobj_16C  (evidence: 0x00545680) // CONFLICT: multiple definitions at +0x16C
     // +0x170 uint32_t                 field_0x170  (evidence: 0x00401690) // CONFLICT: multiple definitions at +0x170
     // +0x170 uint8_t[0x54]            field_0x170  (evidence: 0x0042F3C0) // CONFLICT: multiple definitions at +0x170
-    // +0x17C const void*              params  (evidence: 0x007C6490)
+    // +0x17C uint32_t                 hWndTree  (evidence: 0x004447A0) // CONFLICT: multiple definitions at +0x17C
+    // +0x17C const void*              params  (evidence: 0x007C6490) // CONFLICT: multiple definitions at +0x17C
     // +0x188 uint8_t                  field_0x188  (evidence: 0x0041BE00) // CONFLICT: multiple definitions at +0x188
     // +0x188 void*                    field_0x188  (evidence: 0x0041BAE0) // CONFLICT: multiple definitions at +0x188
     // +0x188 char[0x168]              subobj_188  (evidence: 0x004AC0D0) // CONFLICT: multiple definitions at +0x188

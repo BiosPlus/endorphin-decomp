@@ -7174,3 +7174,24 @@ void __thiscall fn_0044A900(void* self) {
     ext_00493D90(vec);
 }
 } // namespace lift_0044A900
+
+// [0x004447A0]
+namespace lift_004447A0 {
+extern int32_t __cdecl ext_00594000(void);
+extern void __thiscall ext_0045C3E0(void* self, uint32_t hParent, void* node);
+
+using SendMessageA_t = uint32_t(__stdcall*)(uint32_t hWnd, uint32_t Msg, uint32_t wParam, uint32_t lParam);
+extern SendMessageA_t mem_00925694;
+
+// @name pruneUnmatchedTreeChildren
+// @summary Gets the root tree item via SendMessageA(TVM_GETNEXTITEM) and prunes unmatched children using the global node.
+// @field Self +0x15c uint8_t treeCtrl
+// @field Self +0x17c uint32_t hWndTree
+void __thiscall fn_004447A0(void* self) {
+    uint32_t hwnd = lift_field<uint32_t>(self, 0x17c);
+    uint32_t hRoot = mem_00925694(hwnd, 0x110a, 0, 0);
+    int32_t node = ext_00594000();
+    void* treeCtrl = reinterpret_cast<uint8_t*>(self) + 0x15c;
+    ext_0045C3E0(treeCtrl, hRoot, reinterpret_cast<void*>(static_cast<uintptr_t>(node)));
+}
+} // namespace lift_004447A0
