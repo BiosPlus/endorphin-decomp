@@ -4766,3 +4766,83 @@ Pair_004ECB40* __thiscall sub_004ECB40(const void* self, Pair_004ECB40* out) {
     return out;
 }
 } // namespace lift_004ECB40
+
+// [0x004E5C40]
+namespace lift_004E5C40 {
+// @name Unknown::InitWithMatrixAndSubobjects
+// @class Unknown
+// @summary Initializes scalar fields, four embedded subobjects, and a 4x4 identity matrix.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0c
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x18 uint32_t field_0x18
+// @field Unknown +0x1C uint32_t field_0x1c
+// @field Unknown +0x20 uint32_t field_0x20
+// @field Unknown +0x24 float field_0x24
+// @field Unknown +0x30 uint8_t subobj_0x30
+// @field Unknown +0x74 uint8_t subobj_0x74
+// @field Unknown +0xB8 uint8_t subobj_0xb8
+// @field Unknown +0xFC uint8_t subobj_0xfc
+// @field Unknown +0x160 uint8_t field_0x160
+// @field Unknown +0x164 float field_0x164
+// @field Unknown +0x168 float field_0x168
+// @field Unknown +0x16C float field_0x16c
+// @field Unknown +0x170 float field_0x170
+// @field Unknown +0x174 float field_0x174
+// @field Unknown +0x178 float field_0x178
+// @field Unknown +0x17C float field_0x17c
+// @field Unknown +0x180 float field_0x180
+// @field Unknown +0x184 float field_0x184
+// @field Unknown +0x188 float field_0x188
+// @field Unknown +0x18C float field_0x18c
+// @field Unknown +0x190 float field_0x190
+// @field Unknown +0x194 float field_0x194
+// @field Unknown +0x198 float field_0x198
+// @field Unknown +0x19C float field_0x19c
+// @field Unknown +0x1A0 float field_0x1a0
+// @field Unknown +0x1A4 uint32_t field_0x1a4
+// @field Unknown +0x1A8 uint32_t field_0x1a8
+
+
+extern void* ext_0051C5A0(void* self);
+extern void* ext_0051CCC0(void* self);
+
+void* fn_004E5C40(void* self) {
+    lift_field<uint32_t>(self, 0x04) = 0;
+    lift_field<uint32_t>(self, 0x08) = 0;
+    lift_field<uint32_t>(self, 0x0C) = 0;
+    lift_field<uint32_t>(self, 0x14) = 0;
+    lift_field<uint32_t>(self, 0x18) = 0;
+    lift_field<uint32_t>(self, 0x1C) = 0;
+    lift_field<float>(self, 0x24) = 0.0f;
+    lift_field<uint32_t>(self, 0x20) = 0;
+
+    ext_0051C5A0(static_cast<uint8_t*>(self) + 0x30);
+    ext_0051C5A0(static_cast<uint8_t*>(self) + 0x74);
+    ext_0051C5A0(static_cast<uint8_t*>(self) + 0xB8);
+    ext_0051CCC0(static_cast<uint8_t*>(self) + 0xFC);
+
+    lift_field<uint8_t>(self, 0x160) = 0;
+    lift_field<float>(self, 0x164) = 1.0f;
+    lift_field<float>(self, 0x168) = 0.0f;
+    lift_field<uint32_t>(self, 0x1A4) = 0;
+    lift_field<float>(self, 0x16C) = 0.0f;
+    lift_field<uint32_t>(self, 0x1A8) = 0;
+    lift_field<float>(self, 0x170) = 0.0f;
+    lift_field<float>(self, 0x174) = 0.0f;
+    lift_field<float>(self, 0x17C) = 0.0f;
+    lift_field<float>(self, 0x180) = 0.0f;
+    lift_field<float>(self, 0x184) = 0.0f;
+    lift_field<float>(self, 0x188) = 0.0f;
+    lift_field<float>(self, 0x190) = 0.0f;
+    lift_field<float>(self, 0x194) = 0.0f;
+    lift_field<float>(self, 0x198) = 0.0f;
+    lift_field<float>(self, 0x19C) = 0.0f;
+    lift_field<float>(self, 0x178) = 1.0f;
+    lift_field<float>(self, 0x18C) = 1.0f;
+    lift_field<float>(self, 0x1A0) = 1.0f;
+
+    return self;
+}
+} // namespace lift_004E5C40
