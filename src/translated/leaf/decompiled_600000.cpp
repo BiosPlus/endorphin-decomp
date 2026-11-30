@@ -8221,3 +8221,46 @@ void* fn_00607E70(void* self) {
     return self;
 }
 } // namespace lift_00607E70
+
+// [0x00602DF0]
+namespace lift_00602DF0 {
+extern void* ext_006798D0();
+extern uint32_t* ext_00602D60(void* self, uint32_t* out, uint32_t key);
+extern void ext_005FFCB0(void* self, const char* arg);
+extern void ext_005FFD30(void* self, const char* arg);
+extern void ext_005FFDB0(void* self, const char* arg);
+extern void ext_005FFE30(void* self, const char* arg);
+extern void ext_005FFEB0(void* self, const char* arg);
+extern void ext_005FFF30(void* self, const char* arg);
+extern void ext_0062A4F0(void* self);
+extern void ext_0062A520(void* self);
+extern void ext_0062B680(void* self);
+extern void ext_00629170();
+extern void ext_00630190();
+extern uint32_t mem_00A9F420;
+extern uint32_t mem_00A9F428;
+extern uint32_t mem_00A9F430;
+
+// @name registerBuiltinNames_00602DF0
+// @summary Initializes the global container, seeds a stack-slot object with fixed C strings, then runs the registration helpers.
+void fn_00602DF0()
+{
+    uint32_t slot = 0;
+    void* container = ext_006798D0();
+    ext_00602D60(container, &slot, 0);
+    ext_005FFCB0(&slot, (const char*)0x00960940);
+    ext_005FFD30(&slot, (const char*)0x0095E77C);
+    ext_005FFDB0(&slot, (const char*)(uintptr_t)mem_00A9F420);
+    ext_005FFDB0(&slot, (const char*)0x0096F7E4);
+    ext_005FFE30(&slot, (const char*)(uintptr_t)mem_00A9F428);
+    ext_005FFE30(&slot, (const char*)0x0096F7DC);
+    ext_005FFEB0(&slot, (const char*)(uintptr_t)mem_00A9F430);
+    ext_005FFEB0(&slot, (const char*)0x0096F7D4);
+    ext_005FFF30(&slot, (const char*)0x0096E578);
+    ext_0062A4F0(&slot);
+    ext_0062A520(&slot);
+    ext_0062B680(&slot);
+    ext_00629170();
+    ext_00630190();
+}
+} // namespace lift_00602DF0
