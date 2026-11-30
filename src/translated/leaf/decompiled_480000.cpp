@@ -8331,3 +8331,118 @@ void* __thiscall sub_0048DB80(void* self, const void* other) {
     return self;
 }
 } // namespace lift_0048DB80
+
+// [0x0048FC70]
+namespace lift_0048FC70 {
+// @name fn_0048FC70
+// @summary Updates range and bounds on the target object at +0x60 and notifies listener at +0x14
+// @field Self +0x14 void* listener
+// @field Self +0x1c uint8_t* items_begin
+// @field Self +0x20 uint8_t* items_end
+// @field Self +0x38 int32_t field_0x38
+// @field Self +0x3c int32_t field_0x3c
+// @field Self +0x40 int32_t field_0x40
+// @field Self +0x44 int32_t field_0x44
+// @field Self +0x48 uint8_t field_0x48
+// @field Self +0x50 double step_scale
+// @field Self +0x60 void* target
+
+
+void __thiscall ext_004B0ED0(void* self, float* quad);
+uint8_t __thiscall ext_0048FB00(void* self);
+void __thiscall ext_004B1100(void* self, float arg0);
+void __thiscall ext_004B1130(void* self, float arg0);
+extern void* mem_00925134;
+
+void __thiscall fn_0048FC70(void* self, uint8_t flag) {
+    float f0 = 0.0f;
+    float f1 = 1.0f;
+
+    if (flag != 0) {
+        int32_t start = lift_field<int32_t>(self, 0x40);
+        int32_t len = lift_field<int32_t>(self, 0x44);
+        lift_field<int32_t>(self, 0x38) = start;
+        int32_t end = start + len;
+        void* target = lift_field<void*>(self, 0x60);
+        lift_field<int32_t>(self, 0x3c) = end;
+
+        if (target != nullptr) {
+            double scale = lift_field<double>(self, 0x50);
+            float t0 = static_cast<float>(static_cast<double>(start) * scale);
+            float t1 = static_cast<float>(static_cast<double>(end) * scale);
+            float v24 = lift_field<float>(target, 0x24);
+            float v28 = lift_field<float>(target, 0x28);
+            float v2c = lift_field<float>(target, 0x2c);
+
+            if (v2c > 0.0f) {
+                float diff = t1 - v2c;
+                if (t0 > diff) {
+                    t0 = diff;
+                }
+            }
+
+            float quad[4] = {t0, t1, v24, v28};
+            ext_004B0ED0(target, quad);
+        }
+    }
+
+    void* target = lift_field<void*>(self, 0x60);
+    if (target != nullptr) {
+        f0 = lift_field<float>(target, 0x24);
+        f1 = lift_field<float>(target, 0x28);
+    }
+
+    if (lift_field<uint8_t>(self, 0x48) != 0) {
+        bool has_any = false;
+        uint8_t* begin = lift_field<uint8_t*>(self, 0x1c);
+        if (begin != nullptr) {
+            uint8_t* end = lift_field<uint8_t*>(self, 0x20);
+            size_t count = static_cast<size_t>(end - begin) / 0x7c;
+            for (size_t i = 0; i < count; ++i) {
+                uint8_t* cur_begin = lift_field<uint8_t*>(self, 0x1c);
+                size_t cur_count = cur_begin ? static_cast<size_t>(lift_field<uint8_t*>(self, 0x20) - cur_begin) / 0x7c : 0;
+                if (i >= cur_count) {
+                    reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+                }
+                uint8_t* elem = lift_field<uint8_t*>(self, 0x1c) + i * 0x7c;
+                if (ext_0048FB00(elem) != 0) {
+                    float v74 = lift_field<float>(elem, 0x74);
+                    float v78 = lift_field<float>(elem, 0x78);
+                    if (!has_any) {
+                        f0 = v74;
+                        f1 = v78;
+                        has_any = true;
+                    } else {
+                        if (v74 < f0) {
+                            f0 = v74;
+                        }
+                        if (v78 > f1) {
+                            f1 = v78;
+                        }
+                    }
+                }
+            }
+        }
+
+        void* t = lift_field<void*>(self, 0x60);
+        if (t != nullptr) {
+            ext_004B1100(t, f0);
+            ext_004B1130(lift_field<void*>(self, 0x60), f1);
+        }
+    }
+
+    void* listener = lift_field<void*>(self, 0x14);
+    if (listener != nullptr) {
+        void* t = lift_field<void*>(self, 0x60);
+        float quad[4] = {
+            lift_field<float>(t, 0x1c),
+            lift_field<float>(t, 0x20),
+            lift_field<float>(t, 0x24),
+            lift_field<float>(t, 0x28),
+        };
+        using VFn = void(__thiscall*)(void*, float*);
+        void** vtable = *reinterpret_cast<void***>(listener);
+        reinterpret_cast<VFn>(vtable[2])(listener, quad);
+    }
+}
+} // namespace lift_0048FC70
