@@ -8,6 +8,7 @@
 // Recovered field layout for Dialog:
 namespace lifted_layout {
 struct Dialog_Fields {
+    // +0x78  CString                  field_0x78  (evidence: 0x00449D30)
     // +0x88  void*                    field_0x88  (evidence: 0x00416E00)
     // +0x8C  CWnd                     edit_1  (evidence: 0x00416E00)
     // +0xE0  CWnd                     edit_2  (evidence: 0x00416E00)

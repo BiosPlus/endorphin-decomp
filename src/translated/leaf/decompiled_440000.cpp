@@ -6930,3 +6930,77 @@ void* __thiscall fn_00449270(void* self, uint32_t arg1, uint32_t arg2, uint32_t 
     return self;
 }
 } // namespace lift_00449270
+
+// [0x00449D30] sub_00449D30 (387 bytes)
+namespace lift_00449D30 {
+extern void __thiscall ext_006A5F68(void* self, int openFileDialog, const char* defExt, const char* fileName, unsigned int flags, const char* filter, void* parentWnd, unsigned int dwSize);
+extern int __thiscall ext_006A608E(void* self, int saveAndValidate);
+extern int __thiscall ext_006A5F62(void* self);
+extern void* __thiscall ext_006A5F5C(void* self, void* out);
+extern int __cdecl ext_006629B0(void* str);
+extern void __thiscall ext_006A5F56(void* self);
+
+extern void* mem_00924FD0; // std::operator+(basic_string, basic_string)
+extern void* mem_00924FF0; // std::basic_string::c_str()
+extern void* mem_00924300; // MFC80!ord_876 (CString::operator const char*)
+extern void* mem_00924FE4; // std::basic_string(const char*)
+extern void* mem_00924FF4; // ~std::basic_string()
+extern void* mem_009242F4; // MFC80!ord_578 (~CString)
+extern void* mem_009244D4; // MFC80!ord_781 (CString::operator=)
+
+extern int mem_00B59374;
+extern int mem_00AD7A88;
+extern int mem_00B59208;
+
+// @name Dialog::onBrowseFile_00449D30
+// @class Dialog
+// @summary Opens a file dialog to browse for a file, verifies it exists, and updates the dialog's path field.
+// @field Dialog +0x78 CString field_0x78
+extern void __thiscall fn_00449D30(void* self) {
+    using StrConcat = void*(__cdecl*)(void*, const void*, const void*);
+    using StrCStr = const char*(__thiscall*)(const void*);
+    using StrFromCStr = void*(__thiscall*)(void*, const char*);
+    using StrDtor = void(__thiscall*)(void*);
+    using CStrToCStr = const char*(__thiscall*)(const void*);
+    using CStrDtor = void(__thiscall*)(void*);
+    using CStrAssign = void*(__thiscall*)(void*, const void*);
+
+    alignas(8) unsigned char filterStr[0x1C];
+    (*reinterpret_cast<StrConcat*>(&mem_00924FD0))(filterStr, &mem_00B59374, &mem_00AD7A88);
+
+    const char* filterCStr = (*reinterpret_cast<StrCStr*>(&mem_00924FF0))(filterStr);
+    const char* defExtCStr = (*reinterpret_cast<StrCStr*>(&mem_00924FF0))(&mem_00B59208);
+
+    alignas(8) unsigned char fileDlg[0x1C0];
+    ext_006A5F68(fileDlg, 1, defExtCStr, nullptr, 0x1004, filterCStr, self, 0);
+    ext_006A608E(self, 1);
+
+    void* pathField = static_cast<char*>(self) + 0x78;
+    const char* initialDir = (*reinterpret_cast<CStrToCStr*>(&mem_00924300))(pathField);
+    void* ofnPtr = *reinterpret_cast<void**>(fileDlg + 0x74);
+    *reinterpret_cast<const char**>(static_cast<char*>(ofnPtr) + 0x2C) = initialDir;
+
+    if (ext_006A5F62(fileDlg) == 1) {
+        alignas(8) unsigned char pathCStr[0x8];
+        void* pathRet = ext_006A5F5C(fileDlg, pathCStr);
+        const char* pathRaw = (*reinterpret_cast<CStrToCStr*>(&mem_00924300))(pathRet);
+
+        alignas(8) unsigned char pathStdStr[0x1C];
+        (*reinterpret_cast<StrFromCStr*>(&mem_00924FE4))(pathStdStr, pathRaw);
+        int exists = ext_006629B0(pathStdStr);
+        (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(pathStdStr);
+        (*reinterpret_cast<CStrDtor*>(&mem_009242F4))(pathCStr);
+
+        if (static_cast<unsigned char>(exists) != 0) {
+            alignas(8) unsigned char newPathCStr[0x8];
+            void* newPathRet = ext_006A5F5C(fileDlg, newPathCStr);
+            (*reinterpret_cast<CStrAssign*>(&mem_009244D4))(pathField, newPathRet);
+            (*reinterpret_cast<CStrDtor*>(&mem_009242F4))(newPathCStr);
+            ext_006A608E(self, 0);
+        }
+    }
+
+    ext_006A5F56(fileDlg);
+    (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(filterStr);
+}
+} // namespace lift_00449D30
