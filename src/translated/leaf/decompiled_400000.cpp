@@ -5593,3 +5593,95 @@ int32_t __thiscall fn_004086E0(void* self, uint32_t arg0, uint32_t arg1) {
     return 1;
 }
 } // namespace lift_004086E0
+
+// [0x00405E30]
+namespace lift_00405E30 {
+// @name sub_00405E30
+// @summary Updates the selected tab's text and corresponding item name from an edit control
+// @field this +0x190 void* tabHwnd
+// @field this +0x50c uint8_t[1] nameEditCtrl
+// @field this +0x564 uint8_t* itemsBegin
+// @field this +0x568 uint8_t* itemsEnd
+
+
+#ifndef TCM_GETCURSEL
+#define TCM_GETCURSEL 0x130B
+#endif
+#ifndef TCM_SETITEMA
+#define TCM_SETITEMA 0x1306
+#endif
+#ifndef TCIF_TEXT
+#define TCIF_TEXT 0x0001
+#endif
+
+struct LiftTCITEMA {
+    uint32_t mask;
+    uint32_t dwState;
+    uint32_t dwStateMask;
+    const char* pszText;
+    int32_t cchTextMax;
+    int32_t iImage;
+    intptr_t lParam;
+};
+
+    void ext_006A5F4A(void* self, void* outCStr);
+    extern uintptr_t mem_00925694; // USER32!SendMessageA
+    extern uintptr_t mem_009242FC; // MFC80!ord_310 (CString::CString)
+    extern uintptr_t mem_00924FE8; // MSVCP80 std::string::string()
+    extern uintptr_t mem_00924300; // MFC80!ord_876 (CString::operator const char*)
+    extern uintptr_t mem_00924FD4; // MSVCP80 std::string::operator=(const char*)
+    extern uintptr_t mem_00925134; // MSVCR80!_invalid_parameter_noinfo
+    extern uintptr_t mem_00924FDC; // MSVCP80 std::string::operator=(const std::string&)
+    extern uintptr_t mem_00924FE0; // MSVCP80 std::string::string(const std::string&)
+    extern uintptr_t mem_00924FF0; // MSVCP80 std::string::c_str()
+    extern uintptr_t mem_00924FF4; // MSVCP80 std::string::~string()
+    extern uintptr_t mem_009242F4; // MFC80!ord_578 (CString::~CString)
+
+void fn_00405E30(void* self) {
+    using SendMessageAFn = intptr_t(__stdcall*)(void*, uint32_t, uintptr_t, intptr_t);
+    using InvalidParamFn = void(__cdecl*)();
+
+    auto sendMsg = reinterpret_cast<SendMessageAFn>(mem_00925694);
+    auto invalidParam = reinterpret_cast<InvalidParamFn>(mem_00925134);
+
+    // Keep references to imported runtime symbols for parity.
+    (void)mem_009242FC;
+    (void)mem_00924FE8;
+    (void)mem_00924300;
+    (void)mem_00924FD4;
+    (void)mem_00924FDC;
+    (void)mem_00924FE0;
+    (void)mem_00924FF0;
+    (void)mem_00924FF4;
+    (void)mem_009242F4;
+
+    void* tabHwnd = lift_field<void*>(self, 0x190);
+    uint32_t curSel = static_cast<uint32_t>(sendMsg(tabHwnd, TCM_GETCURSEL, 0, 0));
+
+    char* cstrBuf = nullptr;
+    ext_006A5F4A(static_cast<uint8_t*>(self) + 0x50c, &cstrBuf);
+    std::string text(cstrBuf ? cstrBuf : "");
+
+    uint8_t* itemsBegin = lift_field<uint8_t*>(self, 0x564);
+    uint8_t* itemsEnd = lift_field<uint8_t*>(self, 0x568);
+    if (!itemsBegin || curSel >= static_cast<uint32_t>((itemsEnd - itemsBegin) / 0x58)) {
+        invalidParam();
+    }
+
+    uint8_t* item = itemsBegin + static_cast<size_t>(curSel) * 0x58;
+    *reinterpret_cast<std::string*>(item + 0x3c) = text;
+
+    itemsBegin = lift_field<uint8_t*>(self, 0x564);
+    itemsEnd = lift_field<uint8_t*>(self, 0x568);
+    if (!itemsBegin || curSel >= static_cast<uint32_t>((itemsEnd - itemsBegin) / 0x58)) {
+        invalidParam();
+    }
+
+    std::string tabText(*reinterpret_cast<const std::string*>(itemsBegin + static_cast<size_t>(curSel) * 0x58 + 0x3c));
+    LiftTCITEMA tcItem{};
+    tcItem.mask = TCIF_TEXT;
+    tcItem.pszText = tabText.c_str();
+
+    sendMsg(lift_field<void*>(self, 0x190), TCM_SETITEMA, curSel, reinterpret_cast<intptr_t>(&tcItem));
+}
+} // namespace lift_00405E30
