@@ -4716,3 +4716,58 @@ void* __thiscall fn_004910E0(void* self, const void* src) {
     return self;
 }
 } // namespace lift_004910E0
+
+// [0x0049D1C0] sub_0049D1C0 (170 bytes)
+namespace lift_0049D1C0 {
+// Known callee 0x006404E0: Unknown::createChild_006404E0 (Allocates and constructs a 0x64-byte child object with the given name, registers it via sub_00640240, and returns it (or 0x00B53B30 for sentinel receivers).)
+extern void* ext_006404E0(void* self, const char* name);
+extern int mem_00925134;
+extern int mem_00B53B30;
+
+// @name Unknown::appendChildrenFromList_0049D1C0
+// @class Unknown
+// @summary Walks the circular intrusive list owned by arg1 (list sentinel at +0x4, gate at +0x8). If the gate is zero it returns the sentinel-object address; otherwise it optionally creates a child named by arg3 as the parent for the loop, then for each list node either creates a child named by arg4 or forwards arg2 to the node's embedded object vtable slot 3, and returns the parent.
+// @field Unknown +0x04 void* list_sentinel
+// @field Unknown +0x08 uint32_t field_0x08
+void* fn_0049D1C0(void* owner, void* parent, const char* name_parent, const char* name_child) {
+    using InvalidParamFn = void (*)();
+    auto invalid_parameter = [] {
+        reinterpret_cast<InvalidParamFn>(static_cast<uintptr_t>(mem_00925134))();
+    };
+    using VoidFn2 = void (*)(void*, void*);
+
+    if (lift_field<uint32_t>(owner, 0x8) == 0) {
+        return reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00B53B30));
+    }
+
+    void* current_parent = parent;
+    if (name_parent != nullptr) {
+        current_parent = ext_006404E0(parent, name_parent);
+    }
+
+    void* sentinel = lift_field<void*>(owner, 0x4);
+    void* node = lift_field<void*>(sentinel, 0x0);
+    while (node != sentinel) {
+        void* obj = static_cast<uint8_t*>(node) + 0x18;
+        if (name_child != nullptr) {
+            if (node == lift_field<void*>(owner, 0x4)) {
+                invalid_parameter();
+            }
+            void* child = ext_006404E0(current_parent, name_child);
+            void** vtbl = *reinterpret_cast<void***>(obj);
+            reinterpret_cast<VoidFn2>(vtbl[3])(obj, child);
+        } else {
+            if (node == lift_field<void*>(owner, 0x4)) {
+                invalid_parameter();
+            }
+            void** vtbl = *reinterpret_cast<void***>(obj);
+            reinterpret_cast<VoidFn2>(vtbl[3])(obj, current_parent);
+        }
+        if (node == lift_field<void*>(owner, 0x4)) {
+            invalid_parameter();
+        }
+        node = lift_field<void*>(node, 0x0);
+    }
+    return current_parent;
+}
+} // namespace lift_0049D1C0
