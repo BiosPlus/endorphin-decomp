@@ -4035,3 +4035,36 @@ void __thiscall fn_005B0080(void* self) {
     }
 }
 } // namespace lift_005B0080
+
+// [0x005B67E0]
+namespace lift_005B67E0 {
+// @name Unknown::getEulerAngles_005B67E0
+// @class Unknown
+// @summary Extracts a 3x3 rotation matrix from the subobject at +0x158 (or identity if null) and converts it to Euler angles.
+// @field Unknown +0x158 void* field_0x158
+
+
+extern void __thiscall ext_00647F20(void* self, float* outMatrix);
+extern bool __thiscall ext_00694D80(void* self, float* outAngles);
+
+float* __thiscall fn_005B67E0(void* self, float* outAngles) {
+    float mat[9] = {
+        1.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 1.0f
+    };
+
+    void* obj = lift_field<void*>(self, 0x158);
+    if (obj != nullptr) {
+        void* subobj = lift_field<void*>(obj, 0xac);
+        ext_00647F20(subobj, mat);
+    }
+
+    outAngles[0] = 0.0f;
+    outAngles[1] = 0.0f;
+    outAngles[2] = 0.0f;
+    ext_00694D80(mat, outAngles);
+
+    return outAngles;
+}
+} // namespace lift_005B67E0
