@@ -7578,3 +7578,57 @@ void* fn_0070E570(void* self) {
     return self;
 }
 } // namespace lift_0070E570
+
+// [0x00705B60]
+namespace lift_00705B60 {
+extern uint8_t mem_00AA870C[];
+extern uint8_t mem_00AAB948[];
+
+extern void* __thiscall ext_006B9D10(void* self);
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+extern void* __cdecl ext_006BA0C0(void* arg1, void* arg2, const char* arg3);
+extern void* __cdecl ext_006B9F80(void* out, void* a, void* b);
+extern void* __thiscall ext_006B9E60(void* self, void* arg);
+extern void __thiscall ext_006B9D70(void* self);
+extern void* __thiscall ext_006B9D20(void* self, void* obj);
+
+// @name buildDelimitedString_00705B60
+// @summary Concatenates up to three C strings with delimiters into out_str, skipping empty/null first two parts.
+void* __cdecl fn_00705B60(void* out_str, void* /*unused*/, const char* s1, const char* s2, const char* s3) {
+    alignas(4) uint8_t obj[0x4c];
+    alignas(4) uint8_t tmp1[0x4c];
+    alignas(4) uint8_t tmp2[0x4c];
+    alignas(4) uint8_t tmp3[0x4c];
+
+    ext_006B9D10(obj);
+
+    if (s1 != nullptr && s1[0] != '\0') {
+        void* delim1 = ext_006B9D80(tmp1, reinterpret_cast<const char*>(mem_00AA870C));
+        void* joined1 = ext_006BA0C0(tmp3, obj, s1);
+        void* withDelim1 = ext_006B9F80(tmp2, joined1, delim1);
+        ext_006B9E60(obj, withDelim1);
+        ext_006B9D70(tmp2);
+        ext_006B9D70(tmp3);
+        ext_006B9D70(tmp1);
+    }
+
+    if (s2 != nullptr && s2[0] != '\0') {
+        void* delim2 = ext_006B9D80(tmp2, reinterpret_cast<const char*>(mem_00AAB948));
+        void* joined2 = ext_006BA0C0(tmp3, obj, s2);
+        void* withDelim2 = ext_006B9F80(tmp1, joined2, delim2);
+        ext_006B9E60(obj, withDelim2);
+        ext_006B9D70(tmp1);
+        ext_006B9D70(tmp3);
+        ext_006B9D70(tmp2);
+    }
+
+    void* joined3 = ext_006BA0C0(tmp1, obj, s3);
+    ext_006B9E60(obj, joined3);
+    ext_006B9D70(tmp1);
+
+    ext_006B9D20(out_str, obj);
+    ext_006B9D70(obj);
+
+    return out_str;
+}
+} // namespace lift_00705B60
