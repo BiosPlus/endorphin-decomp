@@ -6524,3 +6524,55 @@ void* __thiscall fn_00646240(void* self, const void* other) {
     return self;
 }
 } // namespace lift_00646240
+
+// [0x00645220]
+namespace lift_00645220 {
+uint32_t ext_00647F00(void* self);
+void ext_005ECC50(void* self);
+void ext_00644F00(void* self, uint8_t value);
+void ext_005ECCA0(void* self);
+
+// @name Unknown::updateState00645220
+// @summary Updates the subobject at +0x04 and either initializes or tears down the nested object at +0x20c based on state +0x184, then forwards 1 via ext_00644F00.
+// @field Unknown +0x00 void* field_0x00
+// @field Unknown +0x04 void* field_0x04
+void fn_00645220(void* self) {
+    void* obj0 = lift_field<void*>(self, 0x00);
+    void* obj4 = lift_field<void*>(self, 0x04);
+    void** vtbl4 = lift_field<void**>(obj4, 0x00);
+    auto fn_1c = reinterpret_cast<void(__thiscall*)(void*)>(vtbl4[0x1c / sizeof(void*)]);
+    fn_1c(obj4);
+
+    if (lift_field<uint32_t>(obj0, 0x184) == 5) {
+        void* obj0_cur = lift_field<void*>(self, 0x00);
+        void* obj4_cur = lift_field<void*>(self, 0x04);
+        void* nested158 = lift_field<void*>(obj0_cur, 0x158);
+        uint32_t val = ext_00647F00(lift_field<void*>(nested158, 0xac));
+
+        void** vtbl4_cur = lift_field<void**>(obj4_cur, 0x00);
+        auto fn_ac = reinterpret_cast<void(__thiscall*)(void*, uint32_t)>(vtbl4_cur[0xac / sizeof(void*)]);
+        fn_ac(obj4_cur, val);
+
+        void* obj4_after = lift_field<void*>(self, 0x04);
+        void** vtbl4_after = lift_field<void**>(obj4_after, 0x00);
+        auto fn_18 = reinterpret_cast<void(__thiscall*)(void*)>(vtbl4_after[0x18 / sizeof(void*)]);
+        fn_18(obj4_after);
+
+        void* nested20c = lift_field<void*>(lift_field<void*>(self, 0x00), 0x20c);
+        if (nested20c != nullptr) {
+            void* sub = static_cast<uint8_t*>(nested20c) + 0x0c;
+            void** sub_vtbl = lift_field<void**>(sub, 0x00);
+            auto fn_28 = reinterpret_cast<void(__thiscall*)(void*, uint32_t, uint32_t)>(sub_vtbl[0x28 / sizeof(void*)]);
+            fn_28(sub, 0, 1);
+            ext_005ECC50(nested20c);
+        }
+    } else {
+        void* nested20c = lift_field<void*>(lift_field<void*>(self, 0x00), 0x20c);
+        if (nested20c != nullptr) {
+            ext_005ECCA0(nested20c);
+        }
+    }
+
+    ext_00644F00(self, 1);
+}
+} // namespace lift_00645220
