@@ -6919,3 +6919,62 @@ void* fn_006400A0(void* self, uint32_t arg) {
     return result;
 }
 } // namespace lift_006400A0
+
+// [0x00640390]
+namespace lift_00640390 {
+// @name Unknown::lookupOrCreateNamedEntry_00640390
+// @class Unknown
+// @summary Returns the sentinel-free named lookup result; if the lookup yields a sentinel, allocates a 0x64-byte entry built from the name, registers it via ext_00640240, and retries until the lookup succeeds.
+
+extern void* ext_006A5C62(uint32_t size);
+extern uint32_t __thiscall ext_0063F530(void* self, const char* name, uint32_t arg1, uint32_t count);
+extern void* __thiscall ext_0063F960(void* self, uint32_t arg0, const void* name);
+extern void __thiscall ext_00640240(void* self, uint32_t value);
+
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF4;
+
+typedef void (__thiscall *StdStringCtorFn)(void* self, const char* s);
+typedef void (__thiscall *StdStringDtorFn)(void* self);
+
+static inline bool isSentinel00640390(uint32_t v) {
+    return v == 0x00B53A34 ||
+           v == 0x00B53B30 ||
+           v == 0x00B53AB0 ||
+           v == 0x00B53A70 ||
+           v == 0x00B53AF0;
+}
+
+uint32_t __thiscall fn_00640390(void* self, const char* name, uint32_t arg1) {
+    uint32_t selfValue = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+    if (isSentinel00640390(selfValue)) {
+        return 0x00B53B30;
+    }
+
+    for (;;) {
+        uint32_t found = ext_0063F530(self, name, arg1, 1);
+        if (!isSentinel00640390(found)) {
+            return found;
+        }
+
+        void* obj = ext_006A5C62(0x64);
+        uint32_t child = 0;
+        uint8_t str_buf[28];
+        bool constructed = false;
+        if (obj != nullptr) {
+            StdStringCtorFn ctor = reinterpret_cast<StdStringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+            ctor(str_buf, name);
+            constructed = true;
+            child = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(
+                ext_0063F960(obj, selfValue, str_buf)));
+        }
+
+        ext_00640240(self, child);
+
+        if (constructed) {
+            StdStringDtorFn dtor = reinterpret_cast<StdStringDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+            dtor(str_buf);
+        }
+    }
+}
+} // namespace lift_00640390
