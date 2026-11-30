@@ -69,3 +69,144 @@ void fn_00465850(void* self, void* arg) {
     ext_006A6A00(self, arg);
 }
 } // namespace lift_00465850
+
+// [0x00465540]
+namespace lift_00465540 {
+extern void ext_006A69FA(void* self);
+extern void ext_006A69F4(void* self, const void* arg);
+extern void* ext_0044B070(void* self);
+extern void* ext_0042F920(void* self);
+extern void* ext_004658A0(void);
+extern void ext_006A6898(void* self, uint32_t size, void* doc, void* frame, void* render_view);
+extern void* ext_006A5C62(uint32_t size);
+extern void ext_006A69EE(void* self, uint32_t arg);
+extern void ext_006A69E8(void* self, void* arg);
+extern void* ext_004675B0(void* self);
+extern uint32_t ext_006A3F80(uint32_t value);
+extern void ext_004652C0(void* self);
+extern void ext_006A5E72(void* self, uint32_t arg);
+extern void ext_00662F20(void);
+extern void* ext_00426960(void* self);
+extern uint8_t ext_00426A00(void* self, int32_t arg);
+extern void ext_00435B50(void* self);
+extern void ext_00504A70(void* self);
+extern void* ext_004616F0(void* self, const void* arg1, const void* arg2, uint32_t arg3);
+extern void ext_00461C70(void* self, int32_t arg);
+extern void ext_006A6886(void* self);
+extern void ext_006A69E2(void* self, void* arg);
+extern uint32_t ext_006A69DC(void* self, void* arg);
+extern void ext_006A6892(void* self);
+extern void ext_0046FAD0(void* self);
+
+extern void* (*mem_00924240)(void* attrs, int32_t initial_owner, const char* name);
+extern void (*mem_00924064)(void);
+extern void* (*mem_00924FE4)(void* self, const char* s);
+extern const char* (*mem_00924FF0)(void* self);
+extern void (*mem_009251D8)(void* ptr);
+extern char* (*mem_00925238)(const char* s);
+extern void* (*mem_00924FD4)(void* self, const char* s);
+extern void (*mem_00924FF4)(void* self);
+extern int32_t (*mem_0092568C)(void* hwnd);
+extern int32_t (*mem_00925668)(void* hwnd, const void* rect, void* rgn, uint32_t flags);
+
+extern const char mem_00939B3C[];
+extern const char mem_00939B2C[];
+extern const char mem_00939B08[];
+extern const char mem_00AD7C9C[];
+extern const char mem_00AD7CB8[];
+extern uint8_t mem_00B58E00[];
+extern uint8_t mem_00939484[];
+extern uint8_t mem_0093945C[];
+extern void* mem_00ACDB40;
+
+// @name VMCActionApp::vfunc_22
+// @class VMCActionApp
+// @summary Startup routine: creates a named mutex, replaces the app name string, builds child objects and window state, then runs an init step and returns success (1) or failure (0).
+// @field VMCActionApp +0x20 void* field_0x20
+// @field VMCActionApp +0x4c uint32_t field_0x4c
+// @field VMCActionApp +0x58 void* field_0x58
+// @field VMCActionApp +0x68 char* field_0x68
+// @field VMCActionApp +0xa4 uint8_t field_0xa4
+int32_t fn_00465540(void* self) {
+    uint8_t* esi = static_cast<uint8_t*>(self);
+    uint8_t tmpA[0x1c];
+    uint8_t tmpB[0x1c];
+    uint8_t tmpC[0x1c];
+    uint8_t tmpD[0x28];
+    uint8_t tmpE[0x1c];
+    uint8_t pair[0x40];
+    uint8_t tmpF[0x20];
+
+    mem_00924240(nullptr, 0, mem_00939B3C);   // CreateMutexA
+    mem_00924064();                           // COMCTL32 ord_17
+    ext_006A69FA(esi);
+    ext_006A69F4(esi, mem_00939B2C);
+
+    mem_00924FE4(tmpA, mem_00939B08);         // std::string(const char*)
+    void* old_name = *reinterpret_cast<void**>(esi + 0x68);
+    mem_009251D8(old_name);                   // free
+    char* dup = mem_00925238(mem_00924FF0(tmpA));  // _strdup(c_str())
+    *reinterpret_cast<char**>(esi + 0x68) = dup;
+    mem_00924FD4(mem_00B58E00, mem_00939B08); // global string = ""
+    ext_006A69EE(esi, 10);
+
+    void* edi = ext_006A5C62(0x6c);
+    if (edi != nullptr) {
+        void* render_view = ext_0044B070(nullptr);
+        void* frame = ext_0042F920(nullptr);
+        void* doc = ext_004658A0();
+        ext_006A6898(edi, 0x83, doc, frame, render_view);
+        *reinterpret_cast<void**>(edi) = mem_00939484;
+    } else {
+        edi = nullptr;
+    }
+
+    void* obj2 = ext_006A5C62(0x20);
+    void* sub_result = nullptr;
+    if (obj2 != nullptr) {
+        sub_result = ext_004675B0(obj2);
+    }
+    *reinterpret_cast<void**>(esi + 0x58) = sub_result;
+    ext_006A69E8(esi, edi);
+    ext_006A3F80(0xFFFFFFFFu);
+    ext_004652C0(esi);
+
+    uint32_t f4c = *reinterpret_cast<uint32_t*>(esi + 0x4c);
+    void* f20 = *reinterpret_cast<void**>(esi + 0x20);
+    ext_006A5E72(f20, f4c);
+    void* hwnd = *reinterpret_cast<void**>(static_cast<uint8_t*>(f20) + 0x20);
+    mem_0092568C(hwnd);                       // UpdateWindow
+    esi[0xa4] = 1;
+    ext_00662F20();
+
+    void* wnd = *reinterpret_cast<void**>(static_cast<uint8_t*>(mem_00ACDB40) + 0x100);
+    ext_00426960(tmpB);
+    uint8_t al = ext_00426A00(tmpC, 0);
+
+    if (al == 0) {
+        ext_00435B50(mem_00ACDB40);
+        ext_00504A70(tmpB);
+        mem_00924FF4(tmpA);
+        return 0;
+    }
+
+    ext_004616F0(pair, mem_00AD7C9C, mem_00AD7CB8, 0x1ca4);
+    ext_00461C70(tmpF, 0);
+    if (wnd != nullptr) {
+        void* wnd_hwnd = *reinterpret_cast<void**>(static_cast<uint8_t*>(wnd) + 0x20);
+        mem_00925668(wnd_hwnd, nullptr, nullptr, 0x105);
+    }
+
+    ext_006A6886(tmpD);
+    *reinterpret_cast<uint8_t**>(tmpD) = mem_0093945C;
+    *reinterpret_cast<void**>(tmpD + 0x24) = esi;
+    ext_006A69E2(esi, tmpD);
+    uint32_t r5225 = ext_006A69DC(esi, tmpD);
+
+    ext_006A6892(tmpD);
+    ext_0046FAD0(tmpE);
+    ext_00504A70(tmpB);
+    mem_00924FF4(tmpA);
+    return r5225 != 0 ? 1 : 0;
+}
+} // namespace lift_00465540
