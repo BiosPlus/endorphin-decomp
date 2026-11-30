@@ -5547,3 +5547,29 @@ void fn_0078BEF0(void* self, uint32_t arg0) {
 
 } // namespace lift_0078BEF0
 } // namespace lift_0078BEF0
+
+// [0x0078C1D0] sub_0078C1D0 (80 bytes)
+namespace lift_0078C1D0 {
+extern uint32_t __thiscall ext_00789650(void* self);
+extern void __thiscall ext_00789620(void* self, uint32_t a1, uint32_t a2);
+extern uint32_t __thiscall ext_00789670(void* self, uint32_t arg0);
+extern uint32_t __thiscall ext_0078C220(void* self, uint32_t arg);
+
+// @name StreamWrapper::computeLastIndex_0078C1D0
+// @class StreamWrapper
+// @summary Saves current stream position, seeks to end (2, 0), computes scaled index at +0x28 (or -1 if before field_0x04), and restores position.
+// @field StreamWrapper +0x04 uint32_t field_0x04
+// @field StreamWrapper +0x28 uint32_t field_0x28
+void __thiscall fn_0078C1D0(void* self) {
+    uint32_t savedPos = ext_00789650(self);
+    ext_00789620(self, 2, 0);
+    uint32_t endPos = ext_00789650(self);
+    if (endPos < lift_field<uint32_t>(self, 0x04)) {
+        lift_field<uint32_t>(self, 0x28) = 0xFFFFFFFFu;
+    } else {
+        uint32_t idx = ext_0078C220(self, endPos - 1);
+        lift_field<uint32_t>(self, 0x28) = idx;
+    }
+    ext_00789670(self, savedPos);
+}
+} // namespace lift_0078C1D0

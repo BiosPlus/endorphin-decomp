@@ -9,9 +9,11 @@
 namespace lifted_layout {
 struct StreamWrapper_Fields {
     // +0x0   uint32_t                 vtable  (evidence: 0x0078BEF0)
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x0078C1D0)
     // +0x8   void*                    field_0x08  (evidence: 0x00789670)
     // +0x14  void*                    field_0x14  (evidence: 0x00789670)
     // +0x1C  uint32_t                 field_0x1C  (evidence: 0x0078BEF0)
     // +0x24  uint32_t                 field_0x24  (evidence: 0x0078BEF0)
+    // +0x28  uint32_t                 field_0x28  (evidence: 0x0078C1D0)
 };
 } // namespace lifted_layout
