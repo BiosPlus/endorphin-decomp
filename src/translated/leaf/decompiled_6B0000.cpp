@@ -7801,3 +7801,118 @@ void __thiscall fn_006B0F60(void* self, void* pNewWnd) {
     sendMessage(lift_field<void*>(self, 0x20), 0xB7, 0, 0);
 }
 } // namespace lift_006B0F60
+
+// [0x006B54E0]
+namespace lift_006B54E0 {
+extern void __thiscall ext_006A5ECC(void* self, void* pWnd);
+extern void* __thiscall ext_006B48B0(void* self, void* pDC);
+extern int __thiscall ext_006A6010(void* self, int nBkMode);
+extern void* __thiscall ext_006A5EC6(void* self, void* pObject);
+extern RECT* __thiscall ext_006B5410(void* self, RECT* out, void* pDC);
+extern void __thiscall ext_006A5F4A(void* self, void* pString);
+extern int32_t* __thiscall ext_004077E0(void* self, int32_t* out_size, void* str);
+extern void* __thiscall ext_006AD1C0(void* self);
+extern uint32_t __thiscall ext_006A7D30(void* self);
+extern void __thiscall ext_006A6172(void* self, const RECT* lpRect, uint32_t clr);
+extern uint8_t __thiscall ext_006ACFC0(void* self);
+extern uint32_t __thiscall ext_006ACFA0(void* self, uint8_t arg);
+extern void* __thiscall ext_006B4440(void* self, void* pDC, const RECT* lpRect, uint32_t arg);
+extern void __thiscall ext_006AD890(void* self);
+extern void __thiscall ext_0041B860(void* self);
+extern void __thiscall ext_006A5EBA(void* self);
+
+extern uint32_t mem_0092566C; // USER32!GetClientRect
+extern uint32_t mem_009256C8; // USER32!DrawFrameControl
+extern uint32_t mem_009242FC; // MFC80!ord_310 (CString::CString)
+extern uint32_t mem_0092431C; // MFC80!ord_2902 (CString::GetLength)
+extern uint32_t mem_00924300; // MFC80!ord_876 (CString::GetString)
+extern uint32_t mem_009242F4; // MFC80!ord_578 (CString::~CString)
+
+// @name ButtonComboLike::OnPaint
+// @class ButtonComboLike
+// @summary Paints the control background, dropdown or text button, and inner content.
+// @field ButtonComboLike +0x20 HWND m_hWnd
+// @field ButtonComboLike +0x58 void* field_0x58
+// @field ButtonComboLike +0x5C uint8_t m_font
+// @field ButtonComboLike +0x64 uint8_t m_bPushed
+// @field ButtonComboLike +0xDE uint8_t m_bComboMode
+void __thiscall fn_006B54E0(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    uint8_t paintDC[0x54]{};
+    uint8_t memDC[0x34]{};
+
+    ext_006A5ECC(paintDC, self);
+    ext_006B48B0(memDC, paintDC);
+
+    HWND hWnd = lift_field<HWND>(base, 0x20);
+    RECT rcClient{};
+    using GetClientRectFn = BOOL(__stdcall*)(HWND, RECT*);
+    reinterpret_cast<GetClientRectFn>(static_cast<uintptr_t>(mem_0092566C))(hWnd, &rcClient);
+
+    ext_006A6010(memDC, 1);
+    void* pOldFont = ext_006A5EC6(memDC, base + 0x5C);
+
+    RECT rcText = rcClient;
+    RECT rcBtn{};
+    rcBtn.top = rcClient.bottom + 1;
+    ext_006B5410(self, &rcBtn, memDC);
+
+    using DrawFrameControlFn = BOOL(__stdcall*)(HDC, RECT*, UINT, UINT);
+    auto drawFrameControl = reinterpret_cast<DrawFrameControlFn>(static_cast<uintptr_t>(mem_009256C8));
+
+    if (lift_field<uint8_t>(base, 0xDE) != 0) {
+        rcBtn.left = rcBtn.right - 0x10;
+        uint32_t state = (lift_field<uint8_t>(base, 0x64) != 0 ? 0x200u : 0u) | 1u;
+        drawFrameControl(lift_field<HDC>(memDC, 4), &rcBtn, 3, state);
+        rcText.right -= 0x10;
+    } else {
+        uint32_t str = 0;
+        using CStringCtorFn = void(__thiscall*)(void*);
+        using CStringGetLenFn = int(__thiscall*)(void*);
+        using CStringGetStrFn = const char*(__thiscall*)(void*);
+        using CStringDtorFn = void(__thiscall*)(void*);
+
+        reinterpret_cast<CStringCtorFn>(static_cast<uintptr_t>(mem_009242FC))(&str);
+        ext_006A5F4A(self, &str);
+
+        int len = reinterpret_cast<CStringGetLenFn>(static_cast<uintptr_t>(mem_0092431C))(&str);
+        if (len > 0) {
+            int32_t textSize[2]{};
+            ext_004077E0(paintDC, textSize, &str);
+
+            int32_t btnLeft = rcBtn.right - textSize[0] - 4;
+            rcBtn.left = btnLeft;
+            rcText.right = btnLeft;
+
+            uint32_t state = (lift_field<uint8_t>(base, 0x64) != 0 ? 0x200u : 0u) | 0x10u;
+            drawFrameControl(lift_field<HDC>(memDC, 4), &rcBtn, 4, state);
+
+            int textLen = reinterpret_cast<CStringGetLenFn>(static_cast<uintptr_t>(mem_0092431C))(&str);
+            const char* textPtr = reinterpret_cast<CStringGetStrFn>(static_cast<uintptr_t>(mem_00924300))(&str);
+
+            void** vtable = lift_field<void**>(memDC, 0);
+            using DrawTextFn = int(__thiscall*)(void*, const char*, int, RECT*, UINT);
+            reinterpret_cast<DrawTextFn>(vtable[0x70 / 4])(memDC, textPtr, textLen, &rcBtn, 0x25);
+        }
+
+        reinterpret_cast<CStringDtorFn>(static_cast<uintptr_t>(mem_009242F4))(&str);
+    }
+
+    void* obj58 = lift_field<void*>(base, 0x58);
+    uint32_t bkColor = ext_006A7D30(ext_006AD1C0(obj58));
+    ext_006A6172(memDC, &rcText, bkColor);
+
+    rcText.right -= 1;
+
+    obj58 = lift_field<void*>(base, 0x58);
+    uint8_t b = ext_006ACFC0(obj58);
+    uint32_t u = ext_006ACFA0(lift_field<void*>(base, 0x58), b);
+    void* obj = ext_006B4440(lift_field<void*>(base, 0x58), memDC, &rcText, u);
+    ext_006AD890(obj);
+
+    ext_006A5EC6(memDC, pOldFont);
+    ext_0041B860(memDC);
+    ext_006A5EBA(paintDC);
+}
+} // namespace lift_006B54E0
