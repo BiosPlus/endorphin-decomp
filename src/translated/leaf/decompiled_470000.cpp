@@ -6777,3 +6777,90 @@ void* fn_00478B00(void* a1, void* a2, void* a3, void* a4, void* a5, StdString28 
     return reinterpret_cast<void*>(static_cast<std::uintptr_t>(container));
 }
 } // namespace lift_00478B00
+
+// [0x0047B000] sub_0047B000 (286 bytes)
+namespace lift_0047B000 {
+struct StdString28 { uint8_t bytes[0x1C]; };
+
+// Known callee 0x00478B00: findRangeOrForwardRemoveCopy_00478B00 (Calls ext_00477520 to get a (container, index) pair; on an exact match against the a4/a5 arguments it stores the pair at a1, otherwise it forwards a1..a7 plus a copy of the by-value key to ext_00478470.)
+extern void* ext_00478B00(void* a1, void* a2, void* a3, void* a4, void* a5, StdString28 key);
+// Known callee 0x00406510: Unknown::copyStringRangeTruncate (Copies a std::string range through sub_00406090, destroys the old tail past the new end, stores the new end at this+0x08 and writes {a2, a3} to the sret pair at a1.)
+extern uint32_t ext_00406510(void* self, void* a1, void* a2, void* a3, void* a4, void* a5);
+extern int mem_00925134;
+extern int mem_00924FE0;
+
+// @name Unknown::eraseKeyFromOwners
+// @class Unknown
+// @summary Walks the owner-pointer vector at this+0x34..+0x38 (stride 4); for each owner it finds the key in the owner's string range at +0x16C and, when present, erases it there and calls the owner's virtual slot at +0x14C.
+// @field Unknown +0x34 uint8_t* field_0x34
+// @field Unknown +0x38 uint8_t* field_0x38
+
+void __thiscall fn_0047B000(void* self, const void* key) {
+    using InvalidParamFn = void(__cdecl*)();
+    using CopyStringFn = void(__thiscall*)(void* dst, const void* src);
+    using VirtualFn = void(__thiscall*)(void* self);
+
+    InvalidParamFn invalid_param = *reinterpret_cast<InvalidParamFn*>(&mem_00925134);
+    CopyStringFn copy_string = *reinterpret_cast<CopyStringFn*>(&mem_00924FE0);
+
+    uint8_t* vec = reinterpret_cast<uint8_t*>(self) + 0x30;
+
+    uint8_t* it = lift_field<uint8_t*>(self, 0x34);
+    if (it > lift_field<uint8_t*>(self, 0x38)) {
+        invalid_param();
+    }
+
+    for (;;) {
+        uint8_t* last = lift_field<uint8_t*>(vec, 0x08);
+        if (lift_field<uint8_t*>(vec, 0x04) > last) {
+            invalid_param();
+        }
+        if (it == last) {
+            break;
+        }
+        if (!(it < lift_field<uint8_t*>(vec, 0x08))) {
+            invalid_param();
+        }
+
+        uint8_t* owner = lift_field<uint8_t*>(it, 0);
+        uint8_t* container = owner + 0x16C;
+
+        StdString28 key_copy{};
+        copy_string(&key_copy, key);
+
+        uint8_t* range_begin = lift_field<uint8_t*>(container, 0x04);
+        uint8_t* range_end = lift_field<uint8_t*>(container, 0x08);
+        if (range_begin > range_end) {
+            invalid_param();
+        }
+
+        uint8_t* found[2] = {nullptr, nullptr};
+        ext_00478B00(found, container, range_begin, container, range_end, key_copy);
+
+        uint8_t* range_end2 = lift_field<uint8_t*>(container, 0x08);
+        if (lift_field<uint8_t*>(container, 0x04) > range_end2) {
+            invalid_param();
+        }
+        if (found[0] != container) {
+            invalid_param();
+        }
+
+        if (found[1] != range_end2) {
+            uint8_t* tmp[2] = {nullptr, nullptr};
+            ext_00406510(container, tmp, found[0], found[1], container, range_end2);
+
+            if (!(it < lift_field<uint8_t*>(vec, 0x08))) {
+                invalid_param();
+            }
+            uint8_t* vtbl = lift_field<uint8_t*>(owner, 0);
+            VirtualFn erase_hook = lift_field<VirtualFn>(vtbl, 0x14C);
+            erase_hook(owner);
+        }
+
+        if (!(it < lift_field<uint8_t*>(vec, 0x08))) {
+            invalid_param();
+        }
+        it += 0x04;
+    }
+}
+} // namespace lift_0047B000
