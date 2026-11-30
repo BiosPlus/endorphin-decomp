@@ -10076,3 +10076,62 @@ void splitFullPath(const char* path, void* outDir, void* outFname) {
     }
 }
 } // namespace lift_00663690
+
+// [0x00660A50]
+namespace lift_00660A50 {
+// @name getSymbolResolver
+// @summary Returns the active SymbolResolver from the global stack or initializes and returns a fallback Null SymbolResolver.
+
+    void* ext_00435D00(void* os, const char* str);
+    void* __thiscall ext_006609B0(void* self, uint32_t arg1);
+    void ext_006A6C87(void* fn);
+
+    extern uint32_t mem_00B5907C;
+    extern uint32_t mem_00B59080;
+    extern uint32_t mem_00B59084;
+    extern uint32_t mem_00B59024;
+    extern uint32_t mem_00B59018;
+    extern uint32_t mem_00921460;
+    extern uint32_t mem_00924E90;
+    extern uint32_t mem_00924E98;
+    extern uint32_t mem_00924FA0;
+    extern uint32_t mem_00925134;
+    extern const char mem_0098774C[];
+
+void* fn_00660A50() {
+    uint32_t begin = mem_00B59080;
+    uint32_t end = mem_00B59084;
+
+    if (begin == 0 || ((int32_t)(end - begin) >> 2) == 0) {
+        void* os = ext_00435D00(&mem_00924FA0, mem_0098774C);
+        using EndlManipFn = void* (__thiscall*)(void* os, void* manip);
+        reinterpret_cast<EndlManipFn>(mem_00924E98)(os, reinterpret_cast<void*>(mem_00924E90));
+
+        if ((mem_00B59024 & 1) == 0) {
+            mem_00B59024 |= 1;
+            ext_006609B0(&mem_00B59018, 0);
+            ext_006A6C87(&mem_00921460);
+        }
+        return &mem_00B59018;
+    }
+
+    using InvalidParamFn = void (*)();
+    InvalidParamFn invalid_param = reinterpret_cast<InvalidParamFn>(mem_00925134);
+
+    if (begin > end) {
+        invalid_param();
+        end = mem_00B59084;
+        begin = mem_00B59080;
+    }
+
+    uint32_t last = end - 4;
+    if (last > end || last < begin) {
+        invalid_param();
+    }
+    if (last >= lift_field<uint32_t>(&mem_00B5907C, 0x8)) {
+        invalid_param();
+    }
+
+    return reinterpret_cast<void*>(*reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(last)));
+}
+} // namespace lift_00660A50
