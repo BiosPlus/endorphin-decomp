@@ -5218,3 +5218,67 @@ uint32_t fn_007B09C0(void* ctx, void* entry, void* out) {
     return 1u;
 }
 } // namespace lift_007B09C0
+
+// [0x007B1030] sub_007B1030 (160 bytes)
+namespace lift_007B1030 {
+// Known callee 0x007B04C0: AllocZeroOrNotifyHook (Allocates a zeroed global block of the given size; on failure, dispatches (*out, 0x00AB13D8, arg3) to the optional hook and returns 0.)
+extern uint32_t ext_007B04C0(uint32_t out, uint32_t size, uint32_t arg3);
+// Known callee 0x007B06F0: TIFFWriteDirectoryEntryValue (Writes a TIFF directory entry's value: copies from the in-memory buffer (flag 0x08 in byte +0x0d) or seeks and writes via the context callbacks, optionally byte-swaps the data per type (flag 0x80 in byte +0x0c), and returns the byte size (0 on failure).)
+extern uint32_t ext_007B06F0(uint32_t a1, uint32_t a2, uint32_t a3);
+// Known callee 0x007B0F30: ComputeNormalizedRatioOrError (Divides a3 by a4 into *a5 as float (unsigned a3 if a2->field_0x02 == 5, else signed), or reports an error if a4 == 0.)
+extern uint32_t ext_007B0F30(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
+// Known callee 0x0079AF50: FreeGlobalMemory (Frees the global memory handle passed as its single stack argument via GlobalFree and returns GlobalFree's result.)
+extern uint32_t ext_0079AF50(uint32_t hMem);
+// Per-type element size table (indexed by TIFF type field).
+extern const uint32_t mem_009993C8[];
+
+static inline void* AddrToPtr(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+// @name TiffDirEntryComputeRatioArray
+// @summary Allocates a buffer of count*elemSize(type) bytes, writes the entry value through ext_007B06F0, then computes one normalized ratio per 8-byte buffer element into the array at arg3; frees the buffer and returns the last ratio result (0 on any failure or zero count).
+// @field TiffDirEntry +0x02 uint16_t field_0x02
+// @field TiffDirEntry +0x04 uint32_t field_0x04
+uint32_t fn_007B1030(uint32_t arg1, uint32_t entry, uint32_t arg3) {
+    void* ent = AddrToPtr(entry);
+    const uint32_t type = lift_field<uint16_t>(ent, 0x02);
+    const uint32_t size = mem_009993C8[type] * lift_field<uint32_t>(ent, 0x04);
+
+    const uint32_t buf = ext_007B04C0(arg1, size, 0x00AB14C8);
+    if (buf == 0) {
+        return 0;
+    }
+
+    if (ext_007B06F0(arg1, entry, buf) == 0) {
+        ext_0079AF50(buf);
+        return 0;
+    }
+
+    uint32_t ratio = 0;
+    if (lift_field<uint32_t>(ent, 0x04) != 0) {
+        uint32_t i = 0;
+        uint32_t outAddr = arg3;
+        uint32_t elemAddr = buf;
+        for (;;) {
+            void* elem = AddrToPtr(elemAddr);
+            ratio = ext_007B0F30(arg1, entry,
+                                 lift_field<uint32_t>(elem, 0x00),
+                                 lift_field<uint32_t>(elem, 0x04),
+                                 outAddr);
+            if (ratio == 0) {
+                break;
+            }
+            ++i;
+            outAddr += 4;
+            elemAddr += 8;
+            if (!(i < lift_field<uint32_t>(ent, 0x04))) {
+                break;
+            }
+        }
+    }
+
+    ext_0079AF50(buf);
+    return ratio;
+}
+} // namespace lift_007B1030
