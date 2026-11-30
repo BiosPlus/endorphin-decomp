@@ -7042,3 +7042,66 @@ int64_t __cdecl sub_006DBB60(
     return val;
 }
 } // namespace lift_006DBB60
+
+// [0x006D9280]
+namespace lift_006D9280 {
+// @name Unknown::stateInitTempAndPopulate_006D9280
+// @class Unknown
+// @summary Dispatches on self+0x10 to make 1-3 vtable[2] calls on a temp inline-buffer object, constructs out_obj from it via ext_006E72D0, then frees its item pointers and buffer.
+// @field Unknown +0x10 uint32_t field_0x10
+
+extern void __thiscall ext_006E72A0(void* self);
+extern void* __fastcall ext_006E72D0(void* self, void* /*edx*/, void* arg1);
+extern void __thiscall ext_006B9D70(void* self);
+extern void __cdecl ext_006A5C5C(void* ptr);
+extern void __thiscall ext_006D2250(void* self);
+extern void __thiscall ext_006D2160(void* self);
+
+extern void* __thiscall fn_006D9280(void* self, void* out_obj) {
+    alignas(4) uint8_t local_obj[0x1C]{};
+    ext_006E72A0(local_obj);
+
+    using Vfn2 = void(__thiscall*)(void*, uint32_t, uint32_t, uint32_t);
+    auto call_vt2 = [&](uint32_t k) {
+        uint32_t* vtable = *reinterpret_cast<uint32_t**>(local_obj);
+        uint32_t arg_val = *reinterpret_cast<uint32_t*>(local_obj + 0x04);
+        reinterpret_cast<Vfn2>(vtable[2])(local_obj, arg_val, k, 0u);
+    };
+
+    const uint32_t state = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(self) + 0x10);
+    switch (state) {
+    case 0:
+    case 3:
+        call_vt2(0x00AA8CC4u);
+        call_vt2(0x00AA91B4u);
+        call_vt2(0x00AA91ACu);
+        break;
+    case 1:
+    case 2:
+        call_vt2(0x00AA91B4u);
+        break;
+    default:
+        break;
+    }
+
+    ext_006E72D0(out_obj, nullptr, local_obj);
+
+    *reinterpret_cast<uint32_t*>(local_obj) = 0x00993CE0u;
+
+    int32_t count = *reinterpret_cast<int32_t*>(local_obj + 0x04);
+    for (int32_t i = 0; i < count; ++i) {
+        void** items = *reinterpret_cast<void***>(local_obj + 0x14);
+        void* item = items[i];
+        if (item != nullptr) {
+            ext_006B9D70(item);
+            ext_006A5C5C(item);
+        }
+        count = *reinterpret_cast<int32_t*>(local_obj + 0x04);
+    }
+
+    ext_006D2250(local_obj + 0x04);
+    ext_006D2160(local_obj + 0x04);
+
+    return out_obj;
+}
+} // namespace lift_006D9280
