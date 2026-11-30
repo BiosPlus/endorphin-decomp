@@ -10981,3 +10981,49 @@ void __thiscall fn_0050D5A0(void* self, void* srcList, uint32_t fieldVal) {
     }
 }
 } // namespace lift_0050D5A0
+
+// [0x0050D7C0]
+namespace lift_0050D7C0 {
+// @name Unknown::rebuildAllSortedEntries_0050D7C0
+// @class Unknown
+// @summary Iterates over the pointer vector at +0x28 and calls rebuildSortedEntries_0050D5A0 on each element with +0x10 and its index.
+// @field Unknown +0x10 uint8_t field_0x10
+// @field Unknown +0x28 void** vec_begin
+// @field Unknown +0x2c void** vec_end
+
+
+extern void (__cdecl* mem_00925134)();
+extern void __thiscall ext_0050D5A0(void* self, void* srcList, uint32_t fieldVal);
+
+void __thiscall fn_0050D7C0(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+    auto* vecBegin = lift_field<uint8_t*>(base, 0x28);
+    uint32_t count = 0;
+    if (vecBegin != nullptr) {
+        auto* vecEnd = lift_field<uint8_t*>(base, 0x2c);
+        count = static_cast<uint32_t>(static_cast<int32_t>(vecEnd - vecBegin) >> 2);
+    }
+
+    if (count == 0) {
+        return;
+    }
+
+    void* srcList = base + 0x10;
+    for (uint32_t i = 0; i < count; ++i) {
+        auto* curBegin = lift_field<uint8_t*>(base, 0x28);
+        bool valid = false;
+        if (curBegin != nullptr) {
+            auto* curEnd = lift_field<uint8_t*>(base, 0x2c);
+            uint32_t curCount = static_cast<uint32_t>(static_cast<int32_t>(curEnd - curBegin) >> 2);
+            if (i < curCount) {
+                valid = true;
+            }
+        }
+        if (!valid) {
+            mem_00925134();
+        }
+        auto** elems = lift_field<void**>(base, 0x28);
+        ext_0050D5A0(elems[i], srcList, i);
+    }
+}
+} // namespace lift_0050D7C0
