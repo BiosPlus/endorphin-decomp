@@ -4257,7 +4257,7 @@ extern void ext_006A5F56();
 // Known callee 0x006A5F5C: thunk_MFC80_ord_3088 (IAT jump thunk forwarding to MFC80!ord_3088.)
 extern void ext_006A5F5C();
 // Known callee 0x006A5F62: thunk_MFC80_ord_2021 (IAT jump thunk forwarding to MFC80!ord_2021.)
-extern void ext_006A5F62();
+extern int ext_006A5F62();  // ord_2021 returns BOOL-style status in eax
 // Known callee 0x006A5F68: thunk_MFC80_ord_385 (IAT jump thunk forwarding to MFC80!ord_385.)
 extern void ext_006A5F68();
 extern int mem_00924300;  // IAT slot: MFC80!ord_876
@@ -4286,8 +4286,7 @@ void fn_004634C0(void* self) {
     lift_field<uint32_t>(sub, 0x30) = 0x00939128u;
 
     // Second helper at frame+0x08; ord_2021 returns a status compared against 1.
-    ext_006A5F62();
-    const int status = static_cast<int>(reinterpret_cast<uintptr_t>(frame) & 0);  // placeholder: eax from ord_2021
+    const int status = ext_006A5F62();
 
     if (status == 1) {
         // ord_3088 on frame+0x0C (thiscall on the helper at +0x0C).
