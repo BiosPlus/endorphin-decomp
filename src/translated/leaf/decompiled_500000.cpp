@@ -9085,3 +9085,42 @@ void* __thiscall fn_00507380(void* self, const void* src) {
     return self;
 }
 } // namespace lift_00507380
+
+// [0x00507690] sub_00507690 (152 bytes)
+namespace lift_00507690 {
+// Known callee 0x00507380: Unknown::copyCtor_00507380 (copy-constructs this from src: calls base copyCtor_00506D40, sets vtable 0x0094F6CC, copy-constructs members.)
+extern void* ext_00507380(void* self, const void* src);
+// Known callee 0x0049EEE0: Unknown::copyEightByteRange_0049EEE0 (thiscall copy of an 8-byte-element range [begin,end) into a buffer owned by self.)
+extern void* ext_0049EEE0(void* self, void* src);
+// Known callee 0x00505E10: Unknown::VectorCopyCtor_00505E10 (copy-constructs a vector of 40-byte polymorphic elements from other.)
+extern void* ext_00505E10(void* self, const void* other);
+
+// @name Unknown::copyCtor_00507690
+// @class Unknown
+// @summary Copy-constructs this from src: base copy via 0x00507380, sets vtable 0x0094F74C, copies dwords at +0xC0/+0xC4/+0xC8, copy-constructs the sub-objects at +0xCC (via 0x0049EEE0) and +0xDC (via 0x00505E10); returns this.
+// @field Unknown +0x00 void* vptr
+// @field Unknown +0xC0 uint32_t field_0xc0
+// @field Unknown +0xC4 uint32_t field_0xc4
+// @field Unknown +0xC8 uint32_t field_0xc8
+// @field Unknown +0xCC void* field_0xcc
+// @field Unknown +0xDC void* field_0xdc
+void* fn_00507690(void* self, const void* src) {
+    ext_00507380(self, src);
+
+    lift_field<void*>(self, 0x00) = reinterpret_cast<void*>(static_cast<uintptr_t>(0x0094F74Cu));
+
+    lift_field<uint32_t>(self, 0xC0) = lift_field<const uint32_t>(src, 0xC0);
+    lift_field<uint32_t>(self, 0xC4) = lift_field<const uint32_t>(src, 0xC4);
+    lift_field<uint32_t>(self, 0xC8) = lift_field<const uint32_t>(src, 0xC8);
+
+    void* const selfSub0 = static_cast<uint8_t*>(self) + 0xCC;
+    void* const srcSub0 = const_cast<uint8_t*>(static_cast<const uint8_t*>(src)) + 0xCC;
+    ext_0049EEE0(selfSub0, srcSub0);
+
+    void* const selfSub1 = static_cast<uint8_t*>(self) + 0xDC;
+    const void* const srcSub1 = static_cast<const uint8_t*>(src) + 0xDC;
+    ext_00505E10(selfSub1, srcSub1);
+
+    return self;
+}
+} // namespace lift_00507690
