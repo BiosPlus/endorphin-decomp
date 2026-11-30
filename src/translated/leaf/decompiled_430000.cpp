@@ -7823,3 +7823,26 @@ void __fastcall sub_0043DAD0(char *self, void *edx_unused)
     }
 }
 } // namespace lift_0043DAD0
+
+// [0x0043DC90] sub_0043DC90 (38 bytes)
+namespace lift_0043DC90 {
+// Known callee 0x0043DAD0: Object::sumActiveEntryValues (Sums field +0x4c of every active (+0x34 != 0) entry in the deque at +0xB0 into +0xF8.)
+extern void ext_0043DAD0(void* self, void* edx_unused);
+// Known callee 0x0043CC60: sub_0043CC60 (Computes a layout offset from two system metrics plus an argument and stores it into two fields; sets flag bits 0xC on a sub-object.)
+extern void ext_0043CC60(void* self, uint32_t arg1);
+
+// @name sub_0043DC90
+// @class Object
+// @summary If arg1 is negative, re-sums active entries into this+0xF8 and uses that sum; otherwise uses arg1. Passes the chosen value to sub_0043CC60 on the sub-object at this+0x18C.
+// @field Object +0xF8 uint32_t field_0xf8
+// @field Object +0x18C void* field_0x18c
+void fn_0043DC90(void* self, int32_t arg1) {
+    uint32_t value = static_cast<uint32_t>(arg1);
+    if (arg1 < 0) {
+        ext_0043DAD0(self, nullptr);
+        value = lift_field<uint32_t>(self, 0xF8);
+    }
+    void* sub = lift_field<void*>(self, 0x18C);
+    ext_0043CC60(sub, value);
+}
+} // namespace lift_0043DC90
