@@ -7805,3 +7805,44 @@ void __thiscall fn_00558E90(void* self, void* obj) {
     }
 }
 } // namespace lift_00558E90
+
+// [0x00559070]
+namespace lift_00559070 {
+// @name Unknown::appendRangeAndInsertRecord_00559070
+// @class Unknown
+// @summary Validates the range bounds at this+0x04 (begin) and this+0x08 (end), copies the range through ext_005565C0 when begin != end and stores the result back into this+0x08, then recursively inserts the record obj+0x160 via ext_00558E90 when obj is non-null.
+// @field Unknown +0x04 uint8_t* field_0x04
+// @field Unknown +0x08 uint8_t* field_0x08
+
+extern void* ext_005565C0(const void* first, const void* last, void* dest);
+extern void __thiscall ext_00558E90(void* self, void* obj);
+extern int mem_00925134; // _invalid_parameter_noinfo
+
+namespace {
+using InvalidParamFn = void (*)();
+}
+
+extern void __thiscall fn_00559070(void* self, void* obj) {
+    InvalidParamFn invalid_param = reinterpret_cast<InvalidParamFn>(static_cast<intptr_t>(mem_00925134));
+
+    uint8_t* const original_end = lift_field<uint8_t*>(self, 0x08);
+    if (lift_field<uint8_t*>(self, 0x04) > original_end) {
+        invalid_param();
+    }
+
+    uint8_t* const begin = lift_field<uint8_t*>(self, 0x04);
+    if (begin > lift_field<uint8_t*>(self, 0x08)) {
+        invalid_param();
+    }
+
+    if (begin != original_end) {
+        void* out = lift_field<uint8_t*>(self, 0x08);
+        lift_field<uint8_t*>(self, 0x08) = static_cast<uint8_t*>(
+            ext_005565C0(original_end, out, begin));
+    }
+
+    if (obj != nullptr) {
+        ext_00558E90(self, static_cast<uint8_t*>(obj) + 0x160);
+    }
+}
+} // namespace lift_00559070
