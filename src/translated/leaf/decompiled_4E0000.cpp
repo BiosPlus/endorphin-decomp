@@ -5080,3 +5080,57 @@ void* fn_004E7F30(void* self) {
     return self;
 }
 } // namespace lift_004E7F30
+
+// [0x004E8380] sub_004E8380 (279 bytes)
+namespace lift_004E8380 {
+// Known callee 0x00596660: eraseInt32Range (Validates (self-pointer) args, erases [first,last) from a 4-byte-element buffer by shifting the tail down, sets end, and writes a 2-pointer result to out.)
+extern void ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+// Known callee 0x0041A920: Unknown::push_back_0041A920 (Vector-style push_back of a 4-byte element: appends in place when capacity allows, otherwise delegates to the range-insert helper.)
+extern void ext_0041A920(void* self, uint32_t valuePtr);
+// MSVCR80!_invalid_parameter_noinfo slot: only used by the original bounds asserts (boilerplate, omitted).
+extern int mem_00925134;
+
+// @name Unknown::eraseAndRequeueOrphans
+// @class Unknown
+// @summary Erases [begin,end) from vec, then re-appends to vec every element of the returned range whose +0x94 parent chain has no member in that range.
+// @field Unknown +0x04 uint32_t begin
+// @field Unknown +0x08 uint32_t end
+// @field Unknown +0x94 uint32_t parent
+
+static inline void* ptr_from(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+void fn_004E8380(void* vec) {
+    (void)&mem_00925134;
+    void* out[2] = {nullptr, nullptr};
+    uint32_t first = lift_field<uint32_t>(vec, 0x04);
+    uint32_t last = lift_field<uint32_t>(vec, 0x08);
+    ext_00596660(vec, out, vec, reinterpret_cast<int32_t*>(ptr_from(first)), vec,
+                 reinterpret_cast<int32_t*>(ptr_from(last)));
+
+    void* range = out[1];
+    uint32_t it = lift_field<uint32_t>(range, 0x04);
+    while (it != lift_field<uint32_t>(range, 0x08)) {
+        uint32_t obj = lift_field<uint32_t>(ptr_from(it), 0x00);
+        uint32_t key = lift_field<uint32_t>(ptr_from(obj), 0x94);
+        bool keep = false;
+        while (key != 0) {
+            uint32_t j = lift_field<uint32_t>(range, 0x04);
+            uint32_t end = lift_field<uint32_t>(range, 0x08);
+            while (j != end && lift_field<uint32_t>(ptr_from(j), 0x00) != key) {
+                j += 4;
+            }
+            if (j != end) {
+                keep = true;
+                break;
+            }
+            key = lift_field<uint32_t>(ptr_from(key), 0x94);
+        }
+        if (!keep) {
+            ext_0041A920(vec, it);
+        }
+        it += 4;
+    }
+}
+} // namespace lift_004E8380
