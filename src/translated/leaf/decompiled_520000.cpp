@@ -4596,3 +4596,25 @@ void* __thiscall fn_005246A0(void* self, void* out) {
     return out;
 }
 } // namespace lift_005246A0
+
+// [0x005220C0]
+namespace lift_005220C0 {
+extern void* ext_006798D0();
+extern void __stdcall ext_006790C0(void* self, const void* a, const void* b);
+extern unsigned int mem_00A9F32C; // holds const char* pointer to the source string
+extern unsigned int mem_00924FE4; // &basic_string(const char*) ctor thunk (metadata only)
+extern unsigned int mem_00924FF4; // &basic_string dtor thunk (metadata only)
+
+// @name Unknown::registerNetworkConnectorData_005220C0
+// @summary Builds two std::strings (source text from mem_00A9F32C and "NetworkConnectorData") and inserts them into the global container's map via ext_006790C0.
+// @class Unknown
+void Unknown_registerNetworkConnectorData_005220C0()
+{
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+    std::string a(reinterpret_cast<const char*>(static_cast<std::uintptr_t>(mem_00A9F32C)));
+    std::string b("NetworkConnectorData");
+    void* container = ext_006798D0();
+    ext_006790C0(container, &a, &b);
+}
+} // namespace lift_005220C0
