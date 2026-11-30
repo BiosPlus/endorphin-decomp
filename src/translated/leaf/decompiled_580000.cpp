@@ -5086,3 +5086,42 @@ void __thiscall fn_0058AF80(void* self, void* out) {
     }
 }
 } // namespace lift_0058AF80
+
+// [0x005870B0]
+namespace lift_005870B0 {
+extern void ext_00480430(void* self);
+extern void ext_005850C0(void* self, uint32_t arg);
+extern void ext_00586D00(void* self);
+extern int32_t mem_00B40640;
+
+// @name TransformableObject::resetAndApplyTransform
+// @class TransformableObject
+// @summary Initializes a local padded 3x3 matrix via subobject vtable slot 4, ext_00480430, and ext_005850C0, writes it back via vtable slot 0, and marks the subtree dirty.
+// @field TransformableObject +0x04 void** subobj_vptr
+void fn_005870B0(void* self, uint32_t a1) {
+    using VFnSlot4 = void (*)(void* subobj, void* out, int32_t zero, int32_t g);
+    using VFnSlot0 = void (*)(void* subobj, int32_t zero, void* in, int32_t g);
+
+    uint8_t* subobj = reinterpret_cast<uint8_t*>(self) + 4;
+    alignas(4) uint8_t buf[64] = {};
+
+    {
+        void** vt = lift_field<void**>(self, 4);
+        int32_t g = mem_00B40640;
+        auto fn = reinterpret_cast<VFnSlot4>(vt[4]);
+        fn(subobj, buf, 0, g);
+    }
+
+    ext_00480430(buf);
+    ext_005850C0(buf, a1);
+
+    {
+        void** vt = lift_field<void**>(self, 4);
+        int32_t g = mem_00B40640;
+        auto fn = reinterpret_cast<VFnSlot0>(vt[0]);
+        fn(subobj, 0, buf, g);
+    }
+
+    ext_00586D00(self);
+}
+} // namespace lift_005870B0
