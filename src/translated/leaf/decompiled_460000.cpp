@@ -4562,3 +4562,60 @@ void fn_00469FD0(void* self) {
     ext_00469F80(self);
 }
 } // namespace lift_00469FD0
+
+// [0x00464BE0] sub_00464BE0 (211 bytes)
+namespace lift_00464BE0 {
+// Known callee 0x0040F0B0: Unknown::initVtableAndInit (Calls the MFC80 base-class initializer on this, sets vtable to mem_0092B7F4, then calls sub_0040EFA0(this); returns this.)
+extern void* ext_0040F0B0(void* self);
+// Known callee 0x006A5C6E: thunk_MFC80_ord_572 (IAT jump thunk forwarding to MFC80!ord_572.)
+extern void ext_006A5C6E(void* self);
+// Known callee 0x006A5FFE: thunk_MFC80_ord_1280 (IAT jump thunk forwarding to MFC80!ord_1280.)
+extern void ext_006A5FFE(void* self, void* brush);
+// Known callee 0x006A6250: thunk_MFC80_ord_350 (IAT jump thunk forwarding to MFC80!ord_350.)
+extern void ext_006A6250(void* self, uint32_t a0, uint32_t a1, uint32_t a2);
+extern int mem_0093A0E8;
+extern void* mem_0092407C; // GDI32!CreateSolidBrush IAT slot
+
+// @name Unknown::initObjectWithBrush_00464BE0
+// @class Unknown
+// @summary Constructs embedded sub-objects at +0x114/+0x11C/+0x170/+0x1C4/+0x218, sets vtables, and passes a new solid brush to the +0x114 sub-object; returns this.
+// @field Unknown +0x00 void* vptr (set to mem_00939794)
+// @field Unknown +0x74 void* vptr (set to mem_00939768)
+// @field Unknown +0x114 void* subobject114 (vptr set to mem_0092A254; this pointer for ext_006A5FFE)
+// @field Unknown +0x118 uint32_t field_0x118 (zeroed)
+// @field Unknown +0x11C void* subobject11C (vptr set to mem_00929B6C; constructed via ext_006A5C6E)
+// @field Unknown +0x170 void* subobject170 (vptr set to mem_00929B6C; constructed via ext_006A5C6E)
+// @field Unknown +0x1C4 void* subobject1C4 (vptr set to mem_00929B6C; constructed via ext_006A5C6E)
+// @field Unknown +0x218 void* subobject218 (initialized via ext_0040F0B0)
+void* fn_00464BE0(void* self) {
+    ext_006A6250(self, 0x64, 0x337, 0);
+
+    lift_field<uint32_t>(self, 0x00) = 0x00939794;
+    lift_field<uint32_t>(self, 0x74) = 0x00939768;
+
+    void* sub114 = &lift_field<uint8_t>(self, 0x114);
+    lift_field<uint32_t>(sub114, 0x04) = 0;
+    lift_field<uint32_t>(sub114, 0x00) = 0x0092A254;
+
+    void* sub11C = &lift_field<uint8_t>(self, 0x11C);
+    ext_006A5C6E(sub11C);
+    lift_field<uint32_t>(sub11C, 0x00) = 0x00929B6C;
+
+    void* sub170 = &lift_field<uint8_t>(self, 0x170);
+    ext_006A5C6E(sub170);
+    lift_field<uint32_t>(sub170, 0x00) = 0x00929B6C;
+
+    void* sub1C4 = &lift_field<uint8_t>(self, 0x1C4);
+    ext_006A5C6E(sub1C4);
+    lift_field<uint32_t>(sub1C4, 0x00) = 0x00929B6C;
+
+    ext_0040F0B0(&lift_field<uint8_t>(self, 0x218));
+
+    using CreateSolidBrushFn = void* (*)(uint32_t);
+    void* brush = (*reinterpret_cast<CreateSolidBrushFn*>(&mem_0092407C))(
+        static_cast<uint32_t>(mem_0093A0E8));
+    ext_006A5FFE(sub114, brush);
+
+    return self;
+}
+} // namespace lift_00464BE0
