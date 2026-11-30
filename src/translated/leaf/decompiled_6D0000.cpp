@@ -6595,3 +6595,78 @@ const char* fn_006D5940(const char* name) {
     return result;
 }
 } // namespace lift_006D5940
+
+// [0x006D7990] sub_006D7990 (256 bytes)
+namespace lift_006D7990 {
+extern void* ext_006A5C62(uint32_t size);
+extern int32_t __fastcall ext_006B99C0(void* self);
+extern void ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+extern void ext_006D2250(void* self);
+extern void ext_006D2300(void* self, uint32_t n);
+extern void ext_006FC9A0(void* self, int32_t value);
+extern void* ext_006FDE80(void* self);
+extern void* ext_006FDF70(void* self, void* key);
+
+static inline void* handle_to_ptr(int32_t h) {
+    return reinterpret_cast<void*>(static_cast<intptr_t>(h));
+}
+
+static inline int32_t ptr_to_handle(const void* p) {
+    return static_cast<int32_t>(reinterpret_cast<intptr_t>(p));
+}
+
+// @name Unknown::getOrCreateEntryAndSetCount_006D7990
+// @class Unknown
+// @summary Finds (or creates) the owner's entry, ensures its 0x38-byte child exists, updates mode/count, and resizes its first container.
+// @field Unknown +0x28 int32_t defaultCount
+// @field ChildEntry +0x00 int32_t mode
+// @field ChildEntry +0x04 int32_t field_0x04
+// @field ChildEntry +0x08 uint8_t containerA[0x18]
+// @field ChildEntry +0x20 uint8_t containerB[0x18]
+void fn_006D7990(void* self, int32_t n) {
+    void* entry = ext_006FDF70(self, nullptr);
+    if (entry == nullptr) {
+        void* key = ext_006FDE80(self);
+        entry = ext_006FDF70(self, key);
+        if (entry == nullptr) {
+            return;
+        }
+    }
+
+    int32_t childHandle = ext_006B99C0(entry);
+    void* child = handle_to_ptr(childHandle);
+    if (child == nullptr) {
+        void* obj = ext_006A5C62(0x38);
+        if (obj != nullptr) {
+            lift_field<int32_t>(obj, 0x00) = 0;
+            lift_field<int32_t>(obj, 0x04) = 0;
+
+            uint8_t* a = static_cast<uint8_t*>(obj) + 0x08;
+            ext_006D2130(a, 0x10, 0x20);
+            lift_field<int32_t>(a, 0x14) = ptr_to_handle(a + 0x10);
+
+            uint8_t* b = static_cast<uint8_t*>(obj) + 0x20;
+            ext_006D2130(b, 0x10, 0x04);
+            lift_field<int32_t>(b, 0x14) = ptr_to_handle(b + 0x10);
+
+            child = obj;
+        } else {
+            return;
+        }
+
+        ext_006FC9A0(entry, ptr_to_handle(child));
+    }
+
+    int32_t targetCount = lift_field<int32_t>(self, 0x28);
+    lift_field<int32_t>(child, 0x00) = 1;
+    if (n > 0 && n != targetCount) {
+        targetCount = n;
+        lift_field<int32_t>(child, 0x00) = 2;
+    }
+    lift_field<int32_t>(child, 0x04) = 0;
+
+    uint8_t* container = static_cast<uint8_t*>(child) + 0x08;
+    ext_006D2250(container);
+    ext_006D2300(container, static_cast<uint32_t>(targetCount));
+}
+} // namespace lift_006D7990

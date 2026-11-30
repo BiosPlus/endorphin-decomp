@@ -8,9 +8,12 @@
 // Recovered field layout for ChildEntry:
 namespace lifted_layout {
 struct ChildEntry_Fields {
-    // +0x0   int32_t                  field_0x00  (evidence: 0x006D83C0)
-    // +0x4   int32_t                  field_0x04  (evidence: 0x006D83C0)
-    // +0x8   uint8_t                  field_0x08[0x18]  (evidence: 0x006D83C0)
-    // +0x20  uint8_t                  field_0x20[0x18]  (evidence: 0x006D83C0)
+    // +0x0   int32_t                  field_0x00  (evidence: 0x006D83C0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   int32_t                  mode  (evidence: 0x006D7990) // CONFLICT: multiple definitions at +0x0
+    // +0x4   int32_t                  field_0x04  (evidence: 0x006D7990, 0x006D83C0)
+    // +0x8   uint8_t                  containerA[0x18]  (evidence: 0x006D7990) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint8_t                  field_0x08[0x18]  (evidence: 0x006D83C0) // CONFLICT: multiple definitions at +0x8
+    // +0x20  uint8_t                  containerB[0x18]  (evidence: 0x006D7990) // CONFLICT: multiple definitions at +0x20
+    // +0x20  uint8_t                  field_0x20[0x18]  (evidence: 0x006D83C0) // CONFLICT: multiple definitions at +0x20
 };
 } // namespace lifted_layout

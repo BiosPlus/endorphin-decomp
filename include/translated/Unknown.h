@@ -1354,6 +1354,7 @@ struct Unknown_Fields {
     // +0x28  uint8_t                  arrayB  (evidence: 0x006E82D0) // CONFLICT: multiple definitions at +0x28
     // +0x28  std::uint32_t            cachedEnd  (evidence: 0x00790EE0) // CONFLICT: multiple definitions at +0x28
     // +0x28  void**                   data_28  (evidence: 0x0078D6B0) // CONFLICT: multiple definitions at +0x28
+    // +0x28  int32_t                  defaultCount  (evidence: 0x006D7990) // CONFLICT: multiple definitions at +0x28
     // +0x28  void*                    delegate_ptr  (evidence: 0x006275A0) // CONFLICT: multiple definitions at +0x28
     // +0x28  void**                   elemFirst  (evidence: 0x0047B830) // CONFLICT: multiple definitions at +0x28
     // +0x28  int32_t                  elementCount  (evidence: 0x0078C8C0) // CONFLICT: multiple definitions at +0x28
