@@ -860,3 +860,26 @@ void fn_00735F30(void* self, void* root) {
     ext_006D2160(listA);
 }
 } // namespace lift_00735F30
+
+// [0x00737000]
+namespace lift_00737000 {
+// @name Unknown::LoadBoolAndIntFromConfig
+// @class Unknown
+// @summary Reads a boolean and an int32 value from the config object at +0xAC and stores them into the target object.
+// @field Unknown +0xAC void* field_0xAC
+
+
+extern uint32_t __fastcall ext_00726B40(void* self, void* edx, uint32_t key, uint32_t defaultValue);
+extern void __fastcall ext_006F52F0(void* self, void* edx, uint8_t val);
+extern void __fastcall ext_006C2F30(void* self, void* edx, int32_t value);
+
+extern uint8_t __fastcall fn_00737000(void* self, void* /*edx*/, void* target) {
+    uint8_t* cfg = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    uint32_t flag = ext_00726B40(cfg, nullptr, 0x00AAD91Cu, 1u);
+    ext_006F52F0(target, nullptr, static_cast<uint8_t>(flag != 0));
+    cfg = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    uint32_t val = ext_00726B40(cfg, nullptr, 0x00AAD910u, 0u);
+    ext_006C2F30(target, nullptr, static_cast<int32_t>(val));
+    return 1;
+}
+} // namespace lift_00737000
