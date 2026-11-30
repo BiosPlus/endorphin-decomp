@@ -4029,3 +4029,51 @@ void fn_0052F710(void* self) {
     ext_0053A810(self);
 }
 } // namespace lift_0052F710
+
+// [0x00523000] sub_00523000 (171 bytes)
+namespace lift_00523000 {
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+// Called with (nullptr, nullptr) to rethrow the active exception from the cleanup path.
+extern void ext_006A6DD2(const void* pExceptionObject, const void* pThrowInfo);
+// RDATA constant 0x00924FE0: IAT slot holding the MSVCP80 basic_string copy-constructor address (value 0x0062916E).
+extern uint32_t mem_00924FE0;
+
+// @name Unknown::fillCopyConstructElements_00523000
+// @class Unknown
+// @summary Copy-constructs `count` 0x28-byte elements at dst from the single source element at src (vtable, two dwords, and a std::string), rolling back and rethrowing on exception.
+// @field Unknown +0x00 void* vftable
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C std::string field_0x0C
+void fn_00523000(void* dst, uint32_t count, const void* src) {
+    using CopyCtorFn = void(__thiscall*)(void* self, const void* other);
+    using DtorFn = void(__thiscall*)(void* self, uint32_t deleteFlag);
+
+    uint8_t* const orig = static_cast<uint8_t*>(dst);
+    uint8_t* cur = orig;
+
+    try {
+        while (count != 0) {
+            if (cur != nullptr) {
+                lift_field<uint32_t>(cur, 0x00) = 0x0094F484u;
+                lift_field<uint32_t>(cur, 0x04) = lift_field<const uint32_t>(src, 0x04);
+                lift_field<uint32_t>(cur, 0x08) = lift_field<const uint32_t>(src, 0x08);
+
+                auto copyCtor = reinterpret_cast<CopyCtorFn>(static_cast<uintptr_t>(mem_00924FE0));
+                copyCtor(cur + 0x0C, static_cast<const uint8_t*>(src) + 0x0C);
+            }
+            --count;
+            cur += 0x28;
+        }
+    } catch (...) {
+        // Destroy the elements already constructed: [orig, cur)
+        for (uint8_t* p = orig; p != cur; p += 0x28) {
+            const auto* vtbl = reinterpret_cast<const uint32_t*>(
+                static_cast<uintptr_t>(lift_field<uint32_t>(p, 0x00)));
+            auto dtor = reinterpret_cast<DtorFn>(static_cast<uintptr_t>(vtbl[0]));
+            dtor(p, 0u);
+        }
+        ext_006A6DD2(nullptr, nullptr);
+    }
+}
+} // namespace lift_00523000
