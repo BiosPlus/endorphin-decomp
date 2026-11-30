@@ -2900,3 +2900,38 @@ int sub_0085F130(const char* str, int defaultValue)
     return v;
 }
 } // namespace lift_0085F130
+
+// [0x0085B9D0]
+namespace lift_0085B9D0 {
+// @name MemStream::writeSignedBE
+// @summary Encode a signed 32-bit value as the shortest big-endian two's-complement form (1-4 bytes) and write it to a stream.
+
+extern unsigned ext_0085B330(const void* src, unsigned size, unsigned count, unsigned char* stream);
+
+extern unsigned sub_0085B9D0(unsigned char* stream, int value) {
+    unsigned char buf[4];
+    unsigned n;
+
+    if (value >= -0x80 && value <= 0x7f) {
+        buf[0] = static_cast<unsigned char>(value);
+        n = 1;
+    } else if (value >= -0x8000 && value <= 0x7fff) {
+        buf[0] = static_cast<unsigned char>(value >> 8);
+        buf[1] = static_cast<unsigned char>(value);
+        n = 2;
+    } else if (value >= -0x800000 && value <= 0x7fffff) {
+        buf[0] = static_cast<unsigned char>(value >> 16);
+        buf[1] = static_cast<unsigned char>(value >> 8);
+        buf[2] = static_cast<unsigned char>(value);
+        n = 3;
+    } else {
+        buf[0] = static_cast<unsigned char>(value >> 24);
+        buf[1] = static_cast<unsigned char>(value >> 16);
+        buf[2] = static_cast<unsigned char>(value >> 8);
+        buf[3] = static_cast<unsigned char>(value);
+        n = 4;
+    }
+
+    return ext_0085B330(buf, n, 1, stream);
+}
+} // namespace lift_0085B9D0
