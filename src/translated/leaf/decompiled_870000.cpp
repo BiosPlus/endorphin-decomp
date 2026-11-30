@@ -1620,3 +1620,107 @@ extern void* __cdecl fn_00872200(void* cursor, void* parent) {
     return attr;
 }
 } // namespace lift_00872200
+
+// [0x008722F0]
+namespace lift_008722F0 {
+// @name TextCursor::readOpenTag_008722F0
+// @class TextCursor
+// @summary Parses an XML opening (or self-closing) tag, constructs an element node with its attributes and source span, and returns it.
+// @field TextCursor +0x04 uint32_t line_start
+// @field TextCursor +0x08 uint32_t line_cur
+// @field TextCursor +0x10 uint32_t line_num
+// @field TextCursor +0x14 uint32_t field_0x14
+// @field TextCursor +0x1C uint32_t node_seq
+// @field XmlElement +0x38 uint32_t seq_index
+// @field XmlElement +0x3C uint8_t[16] attrs_vec
+// @field XmlElement +0x50 uint32_t start_col
+// @field XmlElement +0x54 uint32_t start_line
+// @field XmlElement +0x58 uint32_t start_field_0x14
+// @field XmlElement +0x5C uint32_t end_col
+// @field XmlElement +0x60 uint32_t end_line
+
+
+extern void ext_008C2144(void);
+extern bool __thiscall ext_00871090(void* self, uint8_t expected);
+extern bool __thiscall ext_00871130(void* self, void* dst_str);
+extern void __thiscall ext_00870E40(void* self, uint32_t arg1);
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_0063F960(void* self, uint32_t arg0, const void* name);
+extern bool __thiscall ext_008710B0(void* self);
+extern void* __cdecl ext_00872200(void* cursor, void* parent);
+extern void __thiscall ext_008716C0(void* self, void* arg);
+extern void __thiscall ext_0041A920(void* self, uint32_t valuePtr);
+extern uint8_t __thiscall ext_00870E90(void* self);
+
+extern uint32_t mem_00924FE8;
+extern uint32_t mem_00924FF4;
+
+extern void* __cdecl fn_008722F0(void* cursor, uint8_t* out_self_closing, uint32_t parent) {
+    (void)&ext_008C2144;
+    *out_self_closing = 0;
+
+    uint32_t saved_14 = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(cursor) + 0x14);
+    uint32_t saved_col = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(cursor) + 0x08) -
+                         *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(cursor) + 0x04);
+    uint32_t saved_line = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(cursor) + 0x10);
+
+    if (!ext_00871090(cursor, 0x3C)) {
+        return nullptr;
+    }
+
+    alignas(8) uint8_t name_buf[32]{};
+    using StrCtorFn = void(__thiscall*)(void*);
+    using StrDtorFn = void(__thiscall*)(void*);
+    reinterpret_cast<StrCtorFn>(mem_00924FE8)(name_buf);
+
+    if (!ext_00871130(cursor, name_buf)) {
+        ext_00870E40(cursor, 0x0A);
+    }
+
+    void* result = nullptr;
+    void* mem = ext_006A5C62(0x64);
+    if (mem != nullptr) {
+        result = ext_0063F960(mem, parent, name_buf);
+    }
+
+    uint8_t* elem = reinterpret_cast<uint8_t*>(result);
+    *reinterpret_cast<uint32_t*>(elem + 0x54) = saved_line;
+    *reinterpret_cast<uint32_t*>(elem + 0x58) = saved_14;
+    *reinterpret_cast<uint32_t*>(elem + 0x50) = saved_col;
+
+    uint32_t* seq_ptr = reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(cursor) + 0x1C);
+    uint32_t seq = *seq_ptr;
+    *seq_ptr = seq + 1;
+    *reinterpret_cast<uint32_t*>(elem + 0x38) = seq;
+
+    if (ext_008710B0(cursor)) {
+        do {
+            void* attr = ext_00872200(cursor, result);
+            if (attr == nullptr) {
+                break;
+            }
+            ext_008716C0(result, attr);
+            uint32_t attr_val = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(attr));
+            ext_0041A920(elem + 0x3C, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&attr_val)));
+        } while (ext_008710B0(cursor));
+    }
+
+    uint8_t ch = ext_00870E90(cursor);
+    if (ch == 0x2F) {
+        if (ext_00870E90(cursor) != 0x3E) {
+            ext_00870E40(cursor, 0x0B);
+        }
+        *reinterpret_cast<uint32_t*>(elem + 0x60) =
+            *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(cursor) + 0x10);
+        *reinterpret_cast<uint32_t*>(elem + 0x5C) =
+            *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(cursor) + 0x08) -
+            *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(cursor) + 0x04);
+        *out_self_closing = 1;
+    } else if (ch != 0x3E) {
+        ext_00870E40(cursor, 0x0C);
+    }
+
+    reinterpret_cast<StrDtorFn>(mem_00924FF4)(name_buf);
+    return result;
+}
+} // namespace lift_008722F0

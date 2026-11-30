@@ -9,14 +9,18 @@
 namespace lifted_layout {
 struct TextCursor_Fields {
     // +0x4   uint32_t                 field_0x04  (evidence: 0x00870EF0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 line_start  (evidence: 0x008722F0) // CONFLICT: multiple definitions at +0x4
     // +0x4   std::string              name  (evidence: 0x008715E0) // CONFLICT: multiple definitions at +0x4
     // +0x8   uint32_t                 cursor  (evidence: 0x00870EF0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 field_0x08  (evidence: 0x008710F0, 0x00871130, 0x008711F0, 0x008712A0, 0x008718C0, 0x00871F00) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 line_cur  (evidence: 0x008722F0) // CONFLICT: multiple definitions at +0x8
     // +0xC   uint32_t                 field_0x0C  (evidence: 0x00870EF0)
-    // +0x10  uint32_t                 field_0x10  (evidence: 0x00870EF0, 0x008710F0, 0x00871130, 0x008711F0, 0x008712A0, 0x008718C0, 0x00871F00)
-    // +0x14  uint32_t                 field_0x14  (evidence: 0x00870EF0, 0x008710F0, 0x00871130, 0x008711F0, 0x008712A0, 0x008718C0, 0x00871F00)
+    // +0x10  uint32_t                 field_0x10  (evidence: 0x00870EF0, 0x008710F0, 0x00871130, 0x008711F0, 0x008712A0, 0x008718C0, 0x00871F00) // CONFLICT: multiple definitions at +0x10
+    // +0x10  uint32_t                 line_num  (evidence: 0x008722F0) // CONFLICT: multiple definitions at +0x10
+    // +0x14  uint32_t                 field_0x14  (evidence: 0x00870EF0, 0x008710F0, 0x00871130, 0x008711F0, 0x008712A0, 0x008718C0, 0x00871F00, 0x008722F0)
     // +0x18  uint32_t                 field_0x18  (evidence: 0x00870EF0)
-    // +0x1C  uint32_t                 field_0x1C  (evidence: 0x00872200)
+    // +0x1C  uint32_t                 field_0x1C  (evidence: 0x00872200) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  uint32_t                 node_seq  (evidence: 0x008722F0) // CONFLICT: multiple definitions at +0x1C
     // +0x3C  uint8_t                  field_0x3C  (evidence: 0x00871BD0)
     // +0x58  uint8_t                  field_0x58  (evidence: 0x00871BD0)
     // +0x5C  uint32_t                 span_length  (evidence: 0x008715E0)
