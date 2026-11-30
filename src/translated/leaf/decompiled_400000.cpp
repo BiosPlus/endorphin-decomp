@@ -3981,3 +3981,69 @@ void __stdcall fn_0040F170(void* dc, uint32_t arg2, uint32_t arg3, uint32_t arg4
     ext_006A5FF2(pen_obj);
 }
 } // namespace lift_0040F170
+
+// [0x0040E230] sub_0040E230 (187 bytes)
+namespace lift_0040E230 {
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* pObject, const void* pThrowInfo);
+
+// MSVCP80 std::basic_string<char> member import slots (guest function pointers).
+extern int mem_00924FE8; // default ctor
+extern int mem_00924FE0; // copy ctor (const basic_string&)
+extern int mem_00924FBC; // swap(basic_string&)
+extern int mem_00924FF4; // dtor
+
+using DefaultCtorFn = void (__thiscall*)(void* self);
+using CopyCtorFn    = void (__thiscall*)(void* self, const void* rhs);
+using SwapFn        = void (__thiscall*)(void* self, void* other);
+using DtorFn        = void (__thiscall*)(void* self);
+
+// sizeof(std::basic_string<char>) in the MSVC 2005 (MSVCP80) layout.
+constexpr uintptr_t kStringStride = 0x1C;
+
+template <typename Fn>
+inline Fn importSlot(const int& slot) {
+    return reinterpret_cast<Fn>(static_cast<uintptr_t>(lift_field<uint32_t>(static_cast<const void*>(&slot), 0)));
+}
+
+// @name moveStringRange_0040E230
+// @summary For each std::string in [first, last), copy-constructs an empty temporary into the next destination slot (stride 0x1C) and swaps it with the source string, leaving the sources empty; unwinds the already-built destinations and rethrows on exception. Returns the end of the destination range.
+void* fn_0040E230(void* first, void* last, void* out) {
+    auto defaultCtor = importSlot<DefaultCtorFn>(mem_00924FE8);
+    auto copyCtor    = importSlot<CopyCtorFn>(mem_00924FE0);
+    auto swap        = importSlot<SwapFn>(mem_00924FBC);
+    auto dtor        = importSlot<DtorFn>(mem_00924FF4);
+
+    // Local temporary std::string (ebp-0x30), default-constructed up front.
+    alignas(8) uint8_t temp[kStringStride];
+    defaultCtor(temp);
+
+    uint8_t* src = static_cast<uint8_t*>(first);
+    uint8_t* const srcEnd = static_cast<uint8_t*>(last);
+    uint8_t* dst = static_cast<uint8_t*>(out);
+    uint8_t* const dstStart = dst;
+
+    try {
+        while (src != srcEnd) {
+            // if (dst) new (dst) std::string(temp);
+            if (dst != nullptr) {
+                copyCtor(dst, temp);
+            }
+            // dst->swap(*src);
+            swap(dst, src);
+            dst += kStringStride;
+            src += kStringStride;
+        }
+    } catch (...) {
+        // Destroy every destination element that was fully advanced past, then rethrow.
+        for (uint8_t* p = dstStart; p != dst; p += kStringStride) {
+            dtor(p);
+        }
+        dtor(temp);
+        ext_006A6DD2(nullptr, nullptr);
+    }
+
+    dtor(temp);
+    return dst;
+}
+} // namespace lift_0040E230
