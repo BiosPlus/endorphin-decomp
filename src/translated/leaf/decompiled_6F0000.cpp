@@ -4449,3 +4449,49 @@ extern void* fn_006FE4B0(void* out, const char* path, char keepExt)
     return out;
 }
 } // namespace lift_006FE4B0
+
+// [0x006F9CD0] sub_006F9CD0 (207 bytes)
+namespace lift_006F9CD0 {
+// Known callee 0x006B9E60: Unknown::conditionalAllocAndCopy_006B9E60 (If the argument's type tag check passes, copies its getter values into this object's allocator; otherwise calls sub_006B9920 on this. Returns this.)
+extern void* ext_006B9E60(void* self, void* arg);
+
+// @name Unknown::copyFrom_006F9CD0
+// @class Unknown
+// @summary Copies the state of src into this object: three sub-objects at +0x00, +0x4C, +0x98 are each handled by ext_006B9E60, then the scalar block at +0xE4..+0x117 is copied field by field. Returns this.
+// @field Unknown +0x4C <object> subobject_0x4c
+// @field Unknown +0x98 <object> subobject_0x98
+// @field Unknown +0xE4 uint8_t field_0xe4
+// @field Unknown +0xE8 uint32_t field_0xe8
+// @field Unknown +0xEC uint32_t field_0xec
+// @field Unknown +0xF0 uint32_t field_0xf0
+// @field Unknown +0xF4 uint32_t field_0xf4
+// @field Unknown +0xF8 uint32_t field_0xf8
+// @field Unknown +0xFC uint32_t field_0xfc
+// @field Unknown +0x100 uint32_t field_0x100
+// @field Unknown +0x104 uint32_t field_0x104
+// @field Unknown +0x108 uint32_t field_0x108
+// @field Unknown +0x10C uint32_t field_0x10c
+// @field Unknown +0x110 uint32_t field_0x110
+// @field Unknown +0x114 uint32_t field_0x114
+void* fn_006F9CD0(void* self, void* src) {
+    ext_006B9E60(self, src);
+    ext_006B9E60(static_cast<uint8_t*>(self) + 0x4C, static_cast<uint8_t*>(src) + 0x4C);
+    ext_006B9E60(static_cast<uint8_t*>(self) + 0x98, static_cast<uint8_t*>(src) + 0x98);
+
+    lift_field<uint8_t>(self, 0xE4) = lift_field<uint8_t>(src, 0xE4);
+    lift_field<uint32_t>(self, 0xE8) = lift_field<uint32_t>(src, 0xE8);
+    lift_field<uint32_t>(self, 0xEC) = lift_field<uint32_t>(src, 0xEC);
+    lift_field<uint32_t>(self, 0xF0) = lift_field<uint32_t>(src, 0xF0);
+    lift_field<uint32_t>(self, 0xF4) = lift_field<uint32_t>(src, 0xF4);
+    lift_field<uint32_t>(self, 0xF8) = lift_field<uint32_t>(src, 0xF8);
+    lift_field<uint32_t>(self, 0xFC) = lift_field<uint32_t>(src, 0xFC);
+    lift_field<uint32_t>(self, 0x100) = lift_field<uint32_t>(src, 0x100);
+    lift_field<uint32_t>(self, 0x104) = lift_field<uint32_t>(src, 0x104);
+    lift_field<uint32_t>(self, 0x108) = lift_field<uint32_t>(src, 0x108);
+    lift_field<uint32_t>(self, 0x10C) = lift_field<uint32_t>(src, 0x10C);
+    lift_field<uint32_t>(self, 0x110) = lift_field<uint32_t>(src, 0x110);
+    lift_field<uint32_t>(self, 0x114) = lift_field<uint32_t>(src, 0x114);
+
+    return self;
+}
+} // namespace lift_006F9CD0
