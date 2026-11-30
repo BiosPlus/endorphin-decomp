@@ -4353,3 +4353,97 @@ int32_t fn_00798150(void* self, uint32_t strip, void* buf, int32_t size) {
     return read_size;
 }
 } // namespace lift_00798150
+
+// [0x00792470]
+namespace lift_00792470 {
+// @name sub_00792470
+// @class Unknown
+// @summary Computes boundary cross-product normals along enabled grid edges and fills the corresponding border rows/columns.
+// @field Unknown +0x28 int32_t field_0x28
+// @field Unknown +0x2c int32_t field_0x2c
+// @field Unknown +0x34 uint8_t* field_0x34
+// @field Unknown +0x54 const uint8_t* field_0x54
+// @field Unknown +0x58 const uint8_t* field_0x58
+// @field Unknown +0x64 uint8_t field_0x64
+// @field Unknown +0x65 uint8_t field_0x65
+// @field Unknown +0x66 uint8_t field_0x66
+// @field Unknown +0x67 uint8_t field_0x67
+
+static inline void cross_rev(const double* u, const double* v, double& cx, double& cy, double& cz) {
+    cx = u[2] * v[1] - u[1] * v[2];
+    cy = u[0] * v[2] - v[0] * u[2];
+    cz = v[0] * u[1] - u[0] * v[1];
+}
+
+static inline void write_vec3(uint8_t* dst, double cx, double cy, double cz) {
+    auto* d = reinterpret_cast<double*>(dst);
+    d[0] = cx;
+    d[1] = cy;
+    d[2] = cz;
+}
+
+void __thiscall sub_00792470(void* ecx) {
+    auto* self = static_cast<uint8_t*>(ecx);
+    int32_t countX = lift_field<int32_t>(self, 0x28);
+    int32_t countY = lift_field<int32_t>(self, 0x2c);
+    uint32_t rowStride = static_cast<uint32_t>(countX) * 32u;
+
+    if (lift_field<uint8_t>(self, 0x64) != 0) {
+        const auto* u = reinterpret_cast<const double*>(lift_field<const uint8_t*>(self, 0x54));
+        const auto* v = reinterpret_cast<const double*>(lift_field<const uint8_t*>(self, 0x58) + 0x20);
+        uint8_t* dst = lift_field<uint8_t*>(self, 0x34);
+        double cx, cy, cz;
+        cross_rev(u, v, cx, cy, cz);
+        int32_t n = countY;
+        do {
+            write_vec3(dst, cx, cy, cz);
+            dst += rowStride;
+            --n;
+        } while (n != 0);
+    }
+
+    if (lift_field<uint8_t>(self, 0x65) != 0) {
+        const auto* u = reinterpret_cast<const double*>(lift_field<const uint8_t*>(self, 0x54) + rowStride - 0x20);
+        const auto* v = reinterpret_cast<const double*>(lift_field<const uint8_t*>(self, 0x58) + rowStride - 0x40);
+        uint8_t* dst = lift_field<uint8_t*>(self, 0x34) + rowStride - 0x20;
+        double cx, cy, cz;
+        cross_rev(u, v, cx, cy, cz);
+        int32_t n = countY;
+        do {
+            write_vec3(dst, cx, cy, cz);
+            dst += rowStride;
+            --n;
+        } while (n != 0);
+    }
+
+    if (lift_field<uint8_t>(self, 0x66) != 0) {
+        const auto* u = reinterpret_cast<const double*>(lift_field<const uint8_t*>(self, 0x54) + rowStride);
+        const auto* v = reinterpret_cast<const double*>(lift_field<const uint8_t*>(self, 0x58));
+        uint8_t* dst = lift_field<uint8_t*>(self, 0x34);
+        double cx, cy, cz;
+        cross_rev(u, v, cx, cy, cz);
+        int32_t n = countX;
+        do {
+            write_vec3(dst, cx, cy, cz);
+            dst += 0x20;
+            --n;
+        } while (n != 0);
+    }
+
+    if (lift_field<uint8_t>(self, 0x67) != 0) {
+        uint32_t offPrev = static_cast<uint32_t>(countY - 2) * rowStride;
+        uint32_t offLast = static_cast<uint32_t>(countY - 1) * rowStride;
+        const auto* u = reinterpret_cast<const double*>(lift_field<const uint8_t*>(self, 0x54) + offPrev);
+        const auto* v = reinterpret_cast<const double*>(lift_field<const uint8_t*>(self, 0x58) + offLast);
+        uint8_t* dst = lift_field<uint8_t*>(self, 0x34) + offLast;
+        double cx, cy, cz;
+        cross_rev(u, v, cx, cy, cz);
+        int32_t n = countX;
+        do {
+            write_vec3(dst, cx, cy, cz);
+            dst += 0x20;
+            --n;
+        } while (n != 0);
+    }
+}
+} // namespace lift_00792470
