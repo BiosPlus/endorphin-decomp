@@ -11,5 +11,6 @@
 namespace lifted_layout {
 struct NMColourSwatch_Fields {
     // +0x0   void*                    vtable  (evidence: 0x0044A0C0, 0x00535610, 0x00545B80, 0x0055BBD0, 0x005FF1C0)
+    // +0x20  HWND                     hwnd  (evidence: 0x0044A570)
 };
 } // namespace lifted_layout
