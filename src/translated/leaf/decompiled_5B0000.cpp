@@ -2526,3 +2526,59 @@ void fn_005B1E20(void* self) {
     lift_field<float>(self, 0x14) = (v1 < 0.0f) ? 0.0f : v1;
 }
 } // namespace lift_005B1E20
+
+// [0x005B1EE0] sub_005B1EE0 (171 bytes)
+namespace lift_005B1EE0 {
+extern const double mem_00993CA0;
+
+// @name Unknown::computeClampedPair_005B1EE0
+// @class Unknown
+// @summary Picks two floats from three inputs by a mode index (1..5), clamps negatives to zero, and writes them back to +0x10/+0x14.
+// @field Unknown +0x08 int32_t field_0x08
+// @field Unknown +0x10 float field_0x10
+// @field Unknown +0x14 float field_0x14
+// @field Unknown +0x18 float field_0x18
+void fn_005B1EE0(void* self) {
+    const float x = lift_field<float>(self, 0x10);
+    const float y = lift_field<float>(self, 0x14);
+    const float z = lift_field<float>(self, 0x18);
+    const uint32_t idx = static_cast<uint32_t>(lift_field<int32_t>(self, 0x08)) - 1u;
+
+    // Locals a/b default to 0.0f (the fldz path); out-of-range modes keep them.
+    float a = 0.0f;
+    float b = 0.0f;
+    switch (idx) {
+    case 0: // mode 1
+        a = x;
+        b = x;
+        break;
+    case 1: // mode 2
+        a = static_cast<float>((static_cast<double>(x) + static_cast<double>(y)) * mem_00993CA0);
+        b = z - (a + a);
+        break;
+    case 2: // mode 3: falls to default (both 0.0f)
+        break;
+    case 3: // mode 4
+        a = x;
+        b = y - (x + x);
+        break;
+    case 4: // mode 5
+        a = x;
+        b = y;
+        break;
+    default:
+        break;
+    }
+
+    // Clamp negatives to zero (NaN passes through unchanged, as with fcom/ja).
+    if (0.0f > a) {
+        a = 0.0f;
+    }
+    if (0.0f > b) {
+        b = 0.0f;
+    }
+
+    lift_field<float>(self, 0x10) = a;
+    lift_field<float>(self, 0x14) = b;
+}
+} // namespace lift_005B1EE0
