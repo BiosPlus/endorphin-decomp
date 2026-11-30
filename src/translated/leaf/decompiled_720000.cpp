@@ -5551,3 +5551,130 @@ extern void* __stdcall fn_00728AD0(const char* s, void* out) {
     return out;
 }
 } // namespace lift_00728AD0
+
+// [0x007275F0] sub_007275F0 (528 bytes)
+namespace lift_007275F0 {
+// Known callee 0x006E7460: sub_006E7460 (Getter returning int32_t field at offset +0x0.)
+extern int32_t ext_006E7460(void* self);
+// Known callee 0x006E7410: Unknown::assignStringByIndexAndForward_006E7410 (Passes the first stack argument as the index to assignStringByIndex (006E7440) on self, then forwards the second stack argument to the subobject call (006E7430) on self and returns its result.)
+extern void* ext_006E7410(void* self, uint32_t arg1, uint32_t arg2);
+// Known callee 0x00728570: sub_00728570 (Iterates field_0xee4 times calling vtable +0x3c on field_0x10 with 0xaad0b8 when preconditions hold)
+extern void ext_00728570(void* self);
+// Known callee 0x00728AD0: quoteStringIfNeeded (Wraps a C string in double quotes if it has unmatched quotes or contains delimiter/whitespace characters, returning the result in out.)
+extern void* ext_00728AD0(const char* s, void* out);
+// Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk forwarding to sub_006B9970.) Called with ecx = string object (destructor thunk).
+extern void ext_006B9D70(void* self);
+// Known callee 0x00728880: Unknown::storeIndexedRecord (Gated on byte +0x15: stores index into the current 16-byte record at +0x264, serializes record words through the object at +0x10, then calls ext_006E7440 with (this+0xef0, 11) if the vtable check at slot +0x30 is nonzero.)
+extern void* ext_00728880(void* self, uint32_t index);
+// Known callee 0x006E7440: Unknown::assignStringByIndex_006E7440 (Stores the index in this, looks up the C string at that index in the table at +0x54, and assigns it via ext_006B9EC0 on (this + 8); returns that call's result.)
+extern void* ext_006E7440(void* self, uint32_t index);
+
+// String literals referenced by the original asm.
+extern char mem_00AAD00C[];
+extern char mem_00AAD008[];
+
+namespace {
+// Virtual-slot helpers. Slot offsets are byte offsets in the vtable (asm form [reg+off]).
+inline void** vtblOf(void* obj) { return *reinterpret_cast<void***>(obj); }
+template <class F>
+inline F vslot(void* obj, size_t byteOff) {
+    return reinterpret_cast<F>(vtblOf(obj)[byteOff / sizeof(void*)]);
+}
+using VRetU8  = uint8_t (__thiscall*)(void*);
+using VRetU32 = uint32_t (__thiscall*)(void*);
+using VRetI32 = int32_t (__thiscall*)(void*);
+using VArg1   = void (__thiscall*)(void*, void*);
+using VArg2   = void (__thiscall*)(void*, void*, uint32_t);
+} // namespace
+
+// @name Unknown::serializeStringRecord_007275F0
+// @class Unknown
+// @summary Gated on byte +0x15: either quotes the input string into a temporary and emits it through the object at +0x10, or stores the unquoted string length/pointer and writes a 16-byte record at +0x264 indexed by +0x260; then refreshes +0xEE8/+0xEEC from +0xEE4 and optionally assigns index 11 via the subobject at +0xEF0.
+// @field Unknown +0x10 void* field_0x10
+// @field Unknown +0x15 uint8_t field_0x15
+// @field Unknown +0x25C uint32_t field_0x25c
+// @field Unknown +0x260 uint32_t field_0x260
+// @field Unknown +0x264 uint32_t field_0x264 (16-byte records: words at +0x264/+0x268/+0x26C/+0x270, stride 0x10)
+// @field Unknown +0xEE4 uint32_t field_0xee4
+// @field Unknown +0xEE8 uint32_t field_0xee8
+// @field Unknown +0xEEC uint32_t field_0xeec
+// @field Unknown +0xEF0 uint8_t field_0xef0 (subobject; its address is passed to callees)
+void fn_007275F0(void* self, const char* s) {
+    auto* base = static_cast<uint8_t*>(self);
+    void* sub = base + 0xEF0;
+
+    if (ext_006E7460(sub) > -1) {
+        return;
+    }
+
+    void* obj = *reinterpret_cast<void**>(base + 0x10);
+    if (!vslot<VRetU8>(obj, 0x2C)(obj)) {
+        return;
+    }
+
+    auto& f25c = *reinterpret_cast<uint32_t*>(base + 0x25C);
+    if (f25c != 0) {
+        ext_006E7410(sub, 10u, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AAD00C)));
+    }
+
+    uint8_t mode = base[0x15];
+    f25c = 1;
+
+    if (mode == 0) {
+        ext_00728570(self);
+
+        // std::string-like temporary (destroyed at the end).
+        alignas(8) uint8_t buf[0x20] = {};
+        ext_00728AD0(s, buf);
+
+        obj = *reinterpret_cast<void**>(base + 0x10);
+        int32_t v = ext_006E7460(buf);
+        vslot<VArg2>(obj, 0x3C)(obj, obj, static_cast<uint32_t>(v));
+        obj = *reinterpret_cast<void**>(base + 0x10);
+        vslot<VArg2>(obj, 0x3C)(obj, obj, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AAD008)));
+
+        ext_006B9D70(buf);
+    } else {
+        uint8_t flag = static_cast<uint8_t>(std::strlen(s));
+        const char* p = s;
+        if (flag != 0 && p[0] == '"') {
+            ++p;
+            flag = static_cast<uint8_t>(flag - 2);
+        }
+
+        obj = *reinterpret_cast<void**>(base + 0x10);
+        uint32_t idx = vslot<VRetU32>(obj, 0x24)(obj);
+        ext_00728880(self, idx);
+
+        uint32_t rec = *reinterpret_cast<uint32_t*>(base + 0x260);
+        auto* words = reinterpret_cast<uint32_t*>(base + 0x264 + rec * 16u);
+        words[0] = idx;
+        words[1] = 0;
+        words[2] = 0;
+        words[3] = 0;
+
+        obj = *reinterpret_cast<void**>(base + 0x10);
+        vslot<VArg2>(obj, 0x1C)(obj, &words[1], 4);
+        obj = *reinterpret_cast<void**>(base + 0x10);
+        vslot<VArg2>(obj, 0x1C)(obj, &words[2], 4);
+        obj = *reinterpret_cast<void**>(base + 0x10);
+        vslot<VArg2>(obj, 0x1C)(obj, &words[3], 4);
+
+        obj = *reinterpret_cast<void**>(base + 0x10);
+        vslot<VArg2>(obj, 0x1C)(obj, &flag, 1);
+        uint32_t f = flag & 0xFFu;
+        obj = *reinterpret_cast<void**>(base + 0x10);
+        vslot<VArg2>(obj, 0x1C)(obj, const_cast<char*>(p), f);
+    }
+
+    uint32_t n = *reinterpret_cast<uint32_t*>(base + 0xEE4);
+    uint32_t sq = n * n + 4;
+    *reinterpret_cast<uint32_t*>(base + 0xEE8) = sq;
+    *reinterpret_cast<uint32_t*>(base + 0xEEC) = sq;
+
+    obj = *reinterpret_cast<void**>(base + 0x10);
+    if (vslot<VRetI32>(obj, 0x30)(obj) != 0) {
+        ext_006E7440(sub, 11u);
+    }
+}
+} // namespace lift_007275F0
