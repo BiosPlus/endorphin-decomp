@@ -10,10 +10,10 @@
 // Recovered field layout for GWCDynCategoryItem:
 namespace lifted_layout {
 struct GWCDynCategoryItem_Fields {
-    // +0x14  void*                    field_0x14  (evidence: 0x006B02F0)
-    // +0x88  uint8_t                  field_0x88  (evidence: 0x006B02F0)
-    // +0x90  uint8_t                  field_0x90  (evidence: 0x006B02F0)
-    // +0x94  uint32_t                 field_0x94  (evidence: 0x006B02F0)
-    // +0xB0  void*                    field_0xb0  (evidence: 0x006B02F0)
+    // +0x14  void*                    field_0x14  (evidence: 0x006B02F0, 0x006B03D0)
+    // +0x88  uint8_t                  field_0x88  (evidence: 0x006B02F0, 0x006B03D0)
+    // +0x90  uint8_t                  field_0x90  (evidence: 0x006B02F0, 0x006B03D0)
+    // +0x94  uint32_t                 field_0x94  (evidence: 0x006B02F0, 0x006B03D0)
+    // +0xB0  void*                    field_0xb0  (evidence: 0x006B02F0, 0x006B03D0)
 };
 } // namespace lifted_layout
