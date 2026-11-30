@@ -106,3 +106,98 @@ void __thiscall fn_0048EAA0(void* self) {
     }
 }
 } // namespace lift_0048EAA0
+
+// [0x0048F620] Commands::CreateTriggeredEventCommand::vfunc_1 (280 bytes)
+namespace lift_0048F620 {
+// Known callee 0x0048EF20: Vector12::eraseRange
+extern void* __thiscall ext_0048EF20(void* self, void* out_iter, void* first_cont, void* first_ptr, void* last_cont, void* last_ptr);
+// Known callee 0x0047D870: Unknown::validateElementRanges_0047D870
+extern void __thiscall ext_0047D870(void* self, void* target);
+// Known callee 0x0047D7C0
+extern void __thiscall ext_0047D7C0(void* self, void* arg);
+// Known callee 0x00468180: returns global int32 value from mem_00AD7CD8
+extern int32_t __cdecl ext_00468180(void);
+// Known callee 0x0041A920: Unknown::push_back_0041A920 (valuePtr is the address of the value to append)
+extern void __thiscall ext_0041A920(void* self, void* valuePtr);
+// Known callee 0x00494000: setDwordTriple
+extern void* __thiscall ext_00494000(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+// Known callee 0x00469570: getVectorElementAt
+extern uint32_t __thiscall ext_00469570(void* self, uint32_t index);
+// Known callee 0x004B07E0
+extern void __thiscall ext_004B07E0(void* self, void* a1, uint32_t a2, uint32_t a3, void* a4, void* a5);
+// Known callee 0x004AFC60
+extern void __thiscall ext_004AFC60(void* self, void* arg);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764
+extern void __cdecl ext_006A5C5C(void* arg);
+// MSVCR80 import slot [0x925134]: _invalid_parameter_noinfo
+extern void (__cdecl* const mem_00925134)();
+
+// @name Commands::CreateTriggeredEventCommand::vfunc_1
+// @class Commands::CreateTriggeredEventCommand
+// @summary Swaps the pending target at +0x14 out of the command, validates and erases the element vector at +0x1c, rebuilds a temporary vector from the target, then notifies the target's subobject through its vfunc +0x100 and frees the temporary buffer.
+// @field Commands::CreateTriggeredEventCommand +0x14 void* field_0x14
+// @field Commands::CreateTriggeredEventCommand +0x18 void* field_0x18
+// @field Commands::CreateTriggeredEventCommand +0x20 uint8_t* field_0x20
+// @field Commands::CreateTriggeredEventCommand +0x24 uint8_t* field_0x24
+void fn_0048F620(void* self) {
+    auto* obj = static_cast<uint8_t*>(self);
+    auto le = [](void* a, void* b) {
+        return reinterpret_cast<uintptr_t>(a) <= reinterpret_cast<uintptr_t>(b);
+    };
+    auto toPtr = [](int32_t v) -> uint8_t* {
+        return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(static_cast<uint32_t>(v)));
+    };
+
+    // Iterator range checks on +0x20 / +0x24 and on the vector at +0x1c.
+    uint8_t* lastPtr = lift_field<uint8_t*>(obj, 0x24);
+    if (!le(lift_field<uint8_t*>(obj, 0x20), lastPtr)) {
+        mem_00925134();
+    }
+
+    uint8_t* vec = obj + 0x1C;
+    uint8_t* firstPtr = lift_field<uint8_t*>(vec, 0x04);
+    if (!le(firstPtr, lift_field<uint8_t*>(vec, 0x08))) {
+        mem_00925134();
+    }
+
+    // Scratch frame. Offsets match the original stack locals (frame base = B).
+    // Slot at +0x30 is a small vector: {+0 proxy, +4 begin, +8 end}.
+    alignas(8) uint8_t frame[0x50] = {};
+    uint8_t* tmpVec = frame + 0x30;
+
+    ext_0048EF20(vec, frame + 0x10, vec, firstPtr, vec, lastPtr);
+
+    ext_0047D870(lift_field<void*>(obj, 0x18), vec);
+
+    void* target = lift_field<void*>(obj, 0x14);
+    lift_field<void*>(obj, 0x14) = nullptr;
+    ext_0047D7C0(lift_field<void*>(obj, 0x18), target);
+
+    uint8_t* ctx = lift_field<uint8_t*>(toPtr(ext_00468180()), 0x14);
+    uint8_t* sub = lift_field<uint8_t*>(ctx, 0x34);
+    uint8_t* sub8 = sub + 0x08;
+
+    // push_back(&tmpVec, &target)
+    lift_field<void*>(frame, 0x10) = target;
+    ext_0041A920(tmpVec, frame + 0x10);
+
+    ext_00494000(frame + 0x18, 0xFFFFFFFFu, 0, 0);
+    ext_00494000(frame + 0x24, 0xFFFFFFFFu, 0, 0);
+
+    uint32_t elem = ext_00469570(toPtr(ext_00468180()), 0);
+    ext_004B07E0(sub8, tmpVec, elem, 0, frame + 0x24, frame + 0x18);
+
+    // if (target->vfunc[+0x100]()) sub8->ext_004AFC60(target + 0x154)
+    void* vtbl = lift_field<void*>(target, 0);
+    auto vfn = reinterpret_cast<uint8_t (__thiscall*)(void*)>(lift_field<void*>(vtbl, 0x100));
+    if (vfn(target) != 0) {
+        ext_004AFC60(sub8, static_cast<uint8_t*>(target) + 0x154);
+    }
+
+    // Release the temporary vector's buffer (begin at +0x34).
+    void* begin = lift_field<void*>(tmpVec, 0x04);
+    if (begin != nullptr) {
+        ext_006A5C5C(begin);
+    }
+}
+} // namespace lift_0048F620

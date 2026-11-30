@@ -12,9 +12,9 @@ namespace lifted_layout {
 struct Commands_CreateTriggeredEventCommand_Fields {
     // +0x0   void**                   vptr  (evidence: 0x0048E0F0)
     // +0x10  void*                    field_0x10  (evidence: 0x0048EAA0)
-    // +0x14  void*                    field_0x14  (evidence: 0x0048EAA0)
-    // +0x18  void*                    field_0x18  (evidence: 0x0048EAA0)
-    // +0x20  uint8_t*                 field_0x20  (evidence: 0x0048EAA0)
-    // +0x24  uint8_t*                 field_0x24  (evidence: 0x0048EAA0)
+    // +0x14  void*                    field_0x14  (evidence: 0x0048EAA0, 0x0048F620)
+    // +0x18  void*                    field_0x18  (evidence: 0x0048EAA0, 0x0048F620)
+    // +0x20  uint8_t*                 field_0x20  (evidence: 0x0048EAA0, 0x0048F620)
+    // +0x24  uint8_t*                 field_0x24  (evidence: 0x0048EAA0, 0x0048F620)
 };
 } // namespace lifted_layout
