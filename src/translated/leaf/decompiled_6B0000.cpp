@@ -7545,3 +7545,133 @@ void __thiscall fn_006BD000(void* self) {
     }
 }
 } // namespace lift_006BD000
+
+// [0x006BD240]
+namespace lift_006BD240 {
+// @name Unknown::syncOrPruneItems_006BD240
+// @class Unknown
+// @summary Iterates over child containers and registers unmatched elements via ext_006FB650, pruning out-of-range indices.
+// @field Unknown +0x04 int32_t kind
+// @field Unknown +0x08 int32_t inner_count
+// @field Unknown +0x14 void** items
+// @field Unknown +0x18 void** inner_elements
+// @field Unknown +0x20 int32_t index_count
+// @field Unknown +0x30 int32_t* indices
+
+extern int32_t __fastcall ext_006B99C0(void* self);
+extern int32_t __fastcall ext_006C3030(void* self);
+extern uint32_t __thiscall ext_006C3150(void* self);
+extern void* __thiscall ext_006C3120(void* self);
+extern uint32_t __thiscall ext_006C30F0(void* self);
+extern int32_t __thiscall ext_006FDF30(void* self, uint32_t index);
+extern void* __thiscall ext_006FDF90(void* self, uint32_t ordinal, uint32_t index);
+extern int32_t __fastcall ext_00715550(void* self);
+extern void __thiscall ext_006FB520(void* self, uint32_t src);
+extern uint32_t __stdcall ext_006FB650(uint32_t a1, uint32_t a2, void* ecx_in);
+
+namespace {
+
+template <typename Ret>
+inline Ret vcall0(void* obj, size_t slot) {
+    auto vtbl = *reinterpret_cast<void***>(obj);
+    using Fn = Ret(__thiscall*)(void*);
+    return reinterpret_cast<Fn>(vtbl[slot])(obj);
+}
+
+struct Pair32 {
+    uint32_t first;
+    uint32_t second;
+};
+
+} // namespace
+
+void __thiscall fn_006BD240(void* self) {
+    int32_t outer_count = ext_006B99C0(reinterpret_cast<void*>(ext_006B99C0(self)));
+    for (int32_t outer_idx = 0; outer_idx < outer_count; ++outer_idx) {
+        void* root = reinterpret_cast<void*>(ext_006B99C0(self));
+        void** items = lift_field<void**>(root, 0x14);
+        void* item = items[outer_idx];
+
+        void* sub_obj = reinterpret_cast<void*>(ext_006C3030(item));
+        if (!sub_obj) {
+            continue;
+        }
+
+        int32_t type_id = vcall0<int32_t>(sub_obj, 0);
+        void* container = nullptr;
+        switch (type_id) {
+            case 4: {
+                void* r = reinterpret_cast<void*>(ext_006B99C0(self));
+                container = reinterpret_cast<void*>(ext_006C30F0(lift_field<void**>(r, 0x14)[outer_idx]));
+                break;
+            }
+            case 5: {
+                void* r = reinterpret_cast<void*>(ext_006B99C0(self));
+                container = ext_006C3120(lift_field<void**>(r, 0x14)[outer_idx]);
+                break;
+            }
+            case 6: {
+                void* r = reinterpret_cast<void*>(ext_006B99C0(self));
+                container = reinterpret_cast<void*>(ext_006C3150(lift_field<void**>(r, 0x14)[outer_idx]));
+                break;
+            }
+            default:
+                continue;
+        }
+
+        if (!container) {
+            continue;
+        }
+
+        int32_t match_count = ext_006FDF30(container, 3);
+        for (int32_t match_idx = 0; match_idx < match_count; ++match_idx) {
+            void* entry = ext_006FDF90(container, 3, static_cast<uint32_t>(match_idx));
+            void* child = reinterpret_cast<void*>(ext_00715550(entry));
+
+            int32_t kind = lift_field<int32_t>(child, 0x04);
+            if (kind != 0 && kind != 2) {
+                continue;
+            }
+
+            int32_t inner_count = lift_field<int32_t>(child, 0x08);
+            for (int32_t inner_idx = 0; inner_idx < inner_count; ++inner_idx) {
+                void* elem = lift_field<void**>(child, 0x18)[inner_idx];
+                uint32_t elem_target = vcall0<uint32_t>(elem, 3);
+
+                uint8_t* item_list_base = vcall0<uint8_t*>(item, 3);
+                uint8_t* list_hdr = item_list_base + 0x10;
+                int32_t list_count = lift_field<int32_t>(list_hdr, 0x04);
+                uint8_t* list_data = lift_field<uint8_t*>(list_hdr, 0x00);
+
+                int32_t idx = list_count - 1;
+                while (idx >= 0) {
+                    Pair32 pair{};
+                    ext_006FB520(&pair, elem_target);
+                    uint8_t* rec = list_data + idx * 12;
+                    if (lift_field<uint32_t>(rec, 0x00) == pair.first &&
+                        lift_field<uint32_t>(rec, 0x04) == pair.second) {
+                        break;
+                    }
+                    --idx;
+                }
+
+                if (idx < 0) {
+                    uint32_t elem_val = vcall0<uint32_t>(elem, 3);
+                    void* child_target = vcall0<void*>(child, 3);
+                    ext_006FB650(elem_val, 0, child_target);
+                }
+            }
+
+            if (lift_field<int32_t>(child, 0x04) == 2) {
+                int32_t index_count = lift_field<int32_t>(child, 0x20);
+                int32_t* indices = lift_field<int32_t*>(child, 0x30);
+                for (int32_t i = 0; i < index_count; ++i) {
+                    if (indices[i] >= inner_count) {
+                        indices[i] = -1;
+                    }
+                }
+            }
+        }
+    }
+}
+} // namespace lift_006BD240
