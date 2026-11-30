@@ -3011,3 +3011,51 @@ uint32_t __thiscall fn_0079C410(void* self, const char* str) {
     return ext_00782E70(table, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(str)), nullptr);
 }
 } // namespace lift_0079C410
+
+// [0x00798DB0]
+namespace lift_00798DB0 {
+// @name BuildGammaTables
+// @summary Allocates and populates 16-bit gamma lookup table(s) with exponent 2.2
+// @field struct +0x28 uint8_t bit_depth
+// @field struct +0x36 uint16_t field_0x36
+// @field struct +0x78 uint16_t field_0x78
+// @field struct +0xe0 uint16_t* gamma_table_0
+// @field struct +0xe4 uint16_t* gamma_table_1
+// @field struct +0xe8 uint16_t* gamma_table_2
+
+
+extern uint32_t ext_0079AF40(uint32_t size);
+extern void ext_0079B010(void* dst, const void* src, uint32_t count);
+extern double (*mem_009251DC)(double);
+
+extern void fn_00798DB0(void* ctx) {
+    uint8_t bit_depth = lift_field<uint8_t>(ctx, 0x28);
+    int32_t count = static_cast<int32_t>(1u << (bit_depth & 0x1Fu));
+    uint32_t byte_size = static_cast<uint32_t>(count * 2);
+
+    uint16_t* table0 = reinterpret_cast<uint16_t*>(static_cast<uintptr_t>(ext_0079AF40(byte_size)));
+    lift_field<uint16_t*>(ctx, 0xE0) = table0;
+    table0[0] = 0;
+
+    if (count > 1) {
+        double denom = static_cast<double>(count) - 1.0;
+        for (int32_t i = 1; i < count; ++i) {
+            double norm = static_cast<double>(i) / denom;
+            double val = mem_009251DC(std::pow(norm, 2.2) * 65535.0 + 0.5);
+            table0[i] = static_cast<uint16_t>(static_cast<int32_t>(val));
+        }
+    }
+
+    uint32_t val_78 = lift_field<uint16_t>(ctx, 0x78);
+    uint32_t val_36 = lift_field<uint16_t>(ctx, 0x36);
+    if (static_cast<int32_t>(val_36 - val_78) > 1) {
+        uint16_t* table1 = reinterpret_cast<uint16_t*>(static_cast<uintptr_t>(ext_0079AF40(byte_size)));
+        lift_field<uint16_t*>(ctx, 0xE4) = table1;
+        ext_0079B010(table1, table0, byte_size);
+
+        uint16_t* table2 = reinterpret_cast<uint16_t*>(static_cast<uintptr_t>(ext_0079AF40(byte_size)));
+        lift_field<uint16_t*>(ctx, 0xE8) = table2;
+        ext_0079B010(table2, table0, byte_size);
+    }
+}
+} // namespace lift_00798DB0
