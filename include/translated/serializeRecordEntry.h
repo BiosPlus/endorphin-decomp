@@ -8,9 +8,11 @@
 // Recovered field layout for serializeRecordEntry:
 namespace lifted_layout {
 struct serializeRecordEntry_Fields {
-    // +0x0   uint32_t                 header  (evidence: 0x00859D40)
+    // +0x0   uint32_t                 header  (evidence: 0x00859D40, 0x0085C270)
     // +0x4   uint32_t                 indirectSource  (evidence: 0x00859D40)
     // +0x8   uint32_t                 payloadOffset  (evidence: 0x00859D40)
-    // +0xC   uint32_t                 payloadCount  (evidence: 0x00859D40)
+    // +0xC   uint32_t                 payloadCount  (evidence: 0x00859D40, 0x0085C270)
+    // +0x1C  void*                    next  (evidence: 0x0085C270)
+    // +0x20  void*                    child  (evidence: 0x0085C270)
 };
 } // namespace lifted_layout

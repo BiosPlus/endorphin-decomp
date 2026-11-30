@@ -2972,3 +2972,42 @@ uint32_t fn_00859D40(unsigned char* stream, void* self) {
     return total;
 }
 } // namespace lift_00859D40
+
+// [0x0085C270] sub_0085C270 (112 bytes)
+namespace lift_0085C270 {
+// Known callee 0x00859D40: serializeRecordEntry (Writes a record: varuint of the header dword at +0x00, compact uint of +0x0C, then (unless header bit 0x20000000 is set) a payload of +0x0C bytes read from the resolved pointer (ResolveDwordThroughFlaggedIndirection(+0x04) + +0x08) to the stream; returns total items written.)
+extern uint32_t ext_00859D40(unsigned char* stream, void* self);
+// Known callee 0x0085B330: MemStream::write (fwrite-style write of count items into a growable/fixed memory stream; returns items written.)
+extern unsigned ext_0085B330(const void* src, unsigned size, unsigned count, unsigned char* stream);
+// Self-recursive call target (this function, 0x0085C270).
+extern uint32_t ext_0085C270(unsigned char* stream, void* self);
+// Data constant at 0x00BC5C10, used as the source buffer for the -1 count marker write.
+extern char mem_00BC5C10;
+
+// @name serializeRecordTree
+// @class serializeRecordEntry
+// @summary Serializes a record, then recursively serializes its child at +0x20 (when header bit 0x20000000 is set) and its sibling at +0x1C; returns total items written.
+// @field serializeRecordEntry +0x00 uint32_t header
+// @field serializeRecordEntry +0x0C uint32_t payloadCount
+// @field serializeRecordEntry +0x1C void* next
+// @field serializeRecordEntry +0x20 void* child
+uint32_t fn_0085C270(unsigned char* stream, void* self) {
+    // Top byte of the header, masked to bits 0xE0 (kept in bl across the call).
+    const uint32_t flags = (lift_field<uint32_t>(self, 0x00) >> 24) & 0xE0u;
+
+    uint32_t total = ext_00859D40(stream, self);
+
+    if (flags & 0x20u) {
+        total += ext_0085C270(stream, lift_field<void*>(self, 0x20));
+        if (lift_field<int32_t>(self, 0x0C) == -1) {
+            total += ext_0085B330(&mem_00BC5C10, 1, 2, stream);
+        }
+    }
+
+    void* next = lift_field<void*>(self, 0x1C);
+    if (next != nullptr) {
+        total += ext_0085C270(stream, next);
+    }
+    return total;
+}
+} // namespace lift_0085C270
