@@ -7867,3 +7867,40 @@ void fn_0043DCD0(void* self) {
     ext_0043DC90(sub, -1);
 }
 } // namespace lift_0043DCD0
+
+// [0x0043DEA0] sub_0043DEA0 (55 bytes)
+namespace lift_0043DEA0 {
+// Known callee 0x004132D0: SetFlagAndRunVectorSummaries (Stores the flag byte at +0x37, walks the [+0x08, +0x0C) range in 4-byte steps with bounds asserts, then calls the two helper routines (0x00412C20, 0x00413230) on self.)
+void __thiscall ext_004132D0(void* self, uint8_t flag);
+// Known callee 0x0043DC90: sub_0043DC90 (If arg1 is negative, re-sums active entries into this+0xF8 and uses that sum; otherwise uses arg1. Passes the chosen value to sub_0043CC60 on the sub-object at this+0x18C.)
+void __thiscall ext_0043DC90(void* self, int32_t arg1);
+
+// USER32 IAT slots (imports are read through these addresses, not declared by name).
+extern int mem_00925688;
+extern int mem_0092568C;
+
+// @name Unknown::refreshWindow_0043DEA0
+// @class Unknown
+// @summary If arg1 is nonzero, runs SetFlagAndRunVectorSummaries with flag 1; then invalidates and updates the window at +0x20, and calls sub_0043DC90 with arg1 = -1.
+// @field Unknown +0x20 void* hwnd
+void __thiscall fn_0043DEA0(void* self, int32_t arg1) {
+    if (arg1 != 0) {
+        // Original passes arg1 in ecx (the callee's this pointer) and flag 1 on the stack.
+        ext_004132D0(reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(arg1))), 1);
+    }
+
+    void* hwnd = lift_field<void*>(self, 0x20);
+
+    // BOOL InvalidateRect(HWND, const RECT*, BOOL bErase) with lpRect = NULL, bErase = TRUE.
+    using InvalidateRectFn = int32_t(__stdcall*)(void* hwnd, const void* rect, int32_t erase);
+    auto invalidate_rect = *reinterpret_cast<InvalidateRectFn*>(&mem_00925688);
+    invalidate_rect(hwnd, nullptr, 1);
+
+    // BOOL UpdateWindow(HWND).
+    using UpdateWindowFn = int32_t(__stdcall*)(void* hwnd);
+    auto update_window = *reinterpret_cast<UpdateWindowFn*>(&mem_0092568C);
+    update_window(lift_field<void*>(self, 0x20));
+
+    ext_0043DC90(self, -1);
+}
+} // namespace lift_0043DEA0
