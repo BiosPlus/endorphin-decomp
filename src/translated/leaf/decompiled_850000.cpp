@@ -4249,3 +4249,105 @@ void RemapTable_removeIndexAndRemap(void* self, uint32_t index) {
     }
 }
 } // namespace lift_0085A130
+
+// [0x0085A430] sub_0085A430 (336 bytes)
+namespace lift_0085A430 {
+// Known callee 0x00859FC0: removeEntryAndRemapIndices(self, index)
+extern void ext_00859FC0(void* self, uint32_t index);
+// Known callee 0x00859730: LocalFreeWrapper (LocalFree on first stack argument)
+extern uint32_t ext_00859730(void* hMem);
+// Known callee 0x00859780: copyMemoryDwordThenBytes (copies n bytes, returns dst)
+extern void* ext_00859780(void* dst, const void* src, uint32_t n);
+// Known callee 0x008596F0: LocalResize (LocalReAlloc with LMEM_MOVEABLE; free if 0 bytes; alloc if NULL)
+extern void* ext_008596F0(void* hMem, uint32_t uBytes);
+
+// Win32 handles and pointers are 32-bit values stored in the struct fields.
+static inline void* handleToPtr(uint32_t h) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(h));
+}
+static inline uint32_t ptrToHandle(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+// Entry layout (100 bytes each, base at self+0x10):
+//   +0x10 int32  idxA  (removed via 0x00859FC0 if != -1)
+//   +0x14 int32  idxB  (removed via 0x00859FC0 if != -1)
+//   +0x3C int32  idxC  (removed via 0x00859FC0 if != -1)
+//   +0x5C uint32 subCount
+//   +0x60 uint32 subHandle (LocalAlloc'd array of 4-byte block indices, freed after use)
+// @name Unknown::removeEntryAndCompact_0085A430
+// @class Unknown
+// @summary Removes entry `index` from the 100-byte entry array at self+0x10: releases its referenced sub-entries, frees its sub-array, shifts later entries down, and shrinks the LocalAlloc'd array (resize result stored only if non-NULL or the array is now empty).
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x10 uint32_t field_0x10
+// @field Unknown +0x14 uint32_t field_0x14
+void fn_0085A430(void* self, uint32_t index) {
+    if (index >= lift_field<uint32_t>(self, 0x04)) {
+        return;
+    }
+
+    const uint32_t entryOff = index * 100u;
+    uint8_t* entry = static_cast<uint8_t*>(handleToPtr(lift_field<uint32_t>(self, 0x10))) + entryOff;
+
+    // Release the three optional index references stored in the entry.
+    const uint32_t idxA = lift_field<uint32_t>(entry, 0x10);
+    if (idxA != 0xFFFFFFFFu) {
+        ext_00859FC0(self, idxA);
+    }
+    const uint32_t idxB = lift_field<uint32_t>(entry, 0x14);
+    if (idxB != 0xFFFFFFFFu) {
+        ext_00859FC0(self, idxB);
+    }
+    const uint32_t idxC = lift_field<uint32_t>(entry, 0x3C);
+    if (idxC != 0xFFFFFFFFu) {
+        ext_00859FC0(self, idxC);
+    }
+
+    if (lift_field<uint32_t>(entry, 0x60) != 0) {
+        // Each element of the sub-array is a 4-byte block index into self+0x14 (16-byte stride).
+        // Each block holds { uint32 index; uint32 count; uint8* items; } where items are 8-byte {tag, value}.
+        auto blockBase = [self]() -> uint8_t* {
+            return static_cast<uint8_t*>(handleToPtr(lift_field<uint32_t>(self, 0x14)));
+        };
+
+        for (uint32_t k = 0; k < lift_field<uint32_t>(entry, 0x5C); ++k) {
+            const uint32_t subIdx = static_cast<uint32_t*>(
+                handleToPtr(lift_field<uint32_t>(entry, 0x60)))[k];
+            const uint32_t blockOff = subIdx << 4;
+
+            ext_00859FC0(self, lift_field<uint32_t>(blockBase(), blockOff));
+
+            for (uint32_t j = 0; j < lift_field<uint32_t>(blockBase() + blockOff, 0x04); ++j) {
+                uint8_t* items = static_cast<uint8_t*>(
+                    handleToPtr(lift_field<uint32_t>(blockBase() + blockOff, 0x08)));
+                uint8_t* item = items + 8u * j;
+                if (lift_field<uint32_t>(item, 0x00) == 1u) {
+                    ext_00859FC0(self, lift_field<uint32_t>(item, 0x04));
+                }
+            }
+        }
+
+        ext_00859730(handleToPtr(lift_field<uint32_t>(entry, 0x60)));
+    }
+
+    // Shift all entries after `index` down by one slot (byte count as passed by the original).
+    {
+        const uint32_t count = lift_field<uint32_t>(self, 0x04);
+        const uint32_t base = lift_field<uint32_t>(self, 0x10);
+        uint8_t* base8 = static_cast<uint8_t*>(handleToPtr(base));
+        const uint32_t tail = count - index - 1u;
+        ext_00859780(base8 + entryOff, base8 + entryOff + 100u, tail);
+    }
+
+    // Shrink the entry count and resize the array to newCount * 100 bytes.
+    const uint32_t newCount = lift_field<uint32_t>(self, 0x04) - 1u;
+    lift_field<uint32_t>(self, 0x04) = newCount;
+
+    const uint32_t newBytes = newCount * 100u;
+    void* grown = ext_008596F0(handleToPtr(lift_field<uint32_t>(self, 0x10)), newBytes);
+
+    if (grown != nullptr || lift_field<uint32_t>(self, 0x04) == 0u) {
+        lift_field<uint32_t>(self, 0x10) = ptrToHandle(grown);
+    }
+}
+} // namespace lift_0085A430
