@@ -6865,3 +6865,60 @@ void* fn_004142E0(void* self, const void* arg1) {
     return self;
 }
 } // namespace lift_004142E0
+
+// [0x0041FF30]
+namespace lift_0041FF30 {
+extern void ext_00403560();
+void* fn_00403560(void* self, const void* src);
+
+// Imported MSVCP80 entry points (original asm called through IAT slots).
+extern void* ext_basic_string_ctor_cstr(void* self, const char* s);                  // mem_00924FE4
+extern void* ext_basic_string_concat(void* ret, const void* lhs, const void* rhs);  // mem_00924FD0
+extern void ext_basic_string_dtor(void* self);                                       // mem_00924FF4
+extern void* ext_basic_string_copy_ctor(void* self, const void* src);                // mem_00924FE0
+
+// String literals in .rdata
+extern const char mem_0092E2E8[];
+extern const char mem_0092C4CC[];
+
+extern int mem_00924FE4;
+extern int mem_00924FD0;
+extern int mem_00924FF4;
+extern int mem_00924FE0;
+
+// @name Unknown::ConstructDecoratedExceptionMessage_0041FF30
+// @class unknown
+// @summary Builds msg = arg1 + lit2 + arg2 + lit1 from two .rdata literals, constructs the exception-style object at self from msg via fn_00403560, sets the vtable to 0x0092E2E0, copy-constructs the std::string at +0x28 from arg2. Returns self.
+// @field unknown +0x00 uint32_t vptr
+// @field unknown +0x28 std::string message
+void* fn_0041FF30(void* self, const void* arg1, const void* arg2) {
+    // IAT slots referenced by the original indirect calls (metadata only).
+    (void)&mem_00924FE4;
+    (void)&mem_00924FD0;
+    (void)&mem_00924FF4;
+    (void)&mem_00924FE0;
+
+    alignas(8) uint8_t lit1[0x1C];  // std::string from mem_0092E2E8
+    alignas(8) uint8_t lit2[0x1C];  // std::string from mem_0092C4CC
+    alignas(8) uint8_t tmp1[0x1C];  // std::string = arg1 + lit2
+    alignas(8) uint8_t tmp2[0x1C];  // std::string = tmp1 + arg2
+    alignas(8) uint8_t msg[0x1C];   // std::string = tmp2 + lit1
+
+    ext_basic_string_ctor_cstr(lit1, mem_0092E2E8);
+    ext_basic_string_ctor_cstr(lit2, mem_0092C4CC);
+    ext_basic_string_concat(tmp1, arg1, lit2);
+    ext_basic_string_concat(tmp2, tmp1, arg2);
+    ext_basic_string_concat(msg, tmp2, lit1);
+    (void)&ext_00403560;
+    fn_00403560(self, msg);
+    ext_basic_string_dtor(msg);
+    ext_basic_string_dtor(tmp2);
+    ext_basic_string_dtor(tmp1);
+    ext_basic_string_dtor(lit2);
+    ext_basic_string_dtor(lit1);
+
+    lift_field<uint32_t>(self, 0x00) = 0x0092E2E0u;
+    ext_basic_string_copy_ctor(static_cast<uint8_t*>(self) + 0x28, arg2);
+    return self;
+}
+} // namespace lift_0041FF30
