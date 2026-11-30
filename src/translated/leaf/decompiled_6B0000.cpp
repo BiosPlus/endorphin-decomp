@@ -6494,3 +6494,91 @@ int __cdecl fn_006B3280(const int32_t* pt, void* lprcDst) {
     return mem_00925670(lprcDst, &mi[5]);
 }
 } // namespace lift_006B3280
+
+// [0x006BD650] sub_006BD650 (272 bytes)
+namespace lift_006BD650 {
+// Known callee 0x006B9D80: Unknown::initAssignCString_006B9D80 (Zero-initializes the object, assigns the C string argument to it, and returns this.)
+extern void* ext_006B9D80(void* self, const char* s);
+// Known callee 0x006B9950: sub_006B0050 (predicate; caller tests al. Declared per disassembly usage.)
+extern uint8_t ext_006B9950(void* self);
+// Known callee 0x006B9EC0: Unknown::assignCString_006B9EC0 (Assigns a C string: a null pointer resets via sub_006B9920, otherwise forwards strlen(s) and s to allocAndCopy; always returns this.)
+extern void* ext_006B9EC0(void* self, const char* s);
+// Known callee 0x006E7460: sub_006E7460 (Getter returning int32_t field at offset +0x0.)
+extern int32_t ext_006E7460(void* self);
+// Known callee 0x006D39B0: sub_006D39B0 (Auto-lifted identical-shape clone of 0x006D37E0 (Unknown::lookupAndInsertIfFound).)
+extern void* ext_006D39B0(void* self, uint32_t arg);
+// Known callee 0x00704DB0: setNameAndPropagate (Sets the object's name via its +0xF0 subobject and propagates it to type-2 child items.)
+extern void ext_00704DB0(void* self, void* arg);
+// Known callee 0x00704EC0: setNameAndPropagate_00704EC0 (Sets the object's name via its +0xF0 subobject (+0x820) and propagates it to type-2 child items.)
+extern void ext_00704EC0(void* self, void* arg);
+// Known callee 0x006FB650: fn_006FB650 (Forwards two stack arguments to ext_006FB5A0 as (arg1, incoming ECX, arg2); the original is stdcall with ret 8.)
+extern uint32_t ext_006FB650(uint32_t a1, uint32_t a2, uint32_t ecx_in);
+// Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk forwarding to sub_006B9970; used here as the destructor of the local CString.)
+extern void ext_006B9D70(void* self);
+
+namespace {
+
+// Virtual dispatch by vtable slot index (slot 3 == +0xC, slot 75 == +0x12C on 32-bit).
+template <typename Fn>
+inline Fn vslot(void* obj, size_t index) {
+    void** vt = lift_field<void**>(obj, 0);
+    return reinterpret_cast<Fn>(vt[index]);
+}
+
+inline uint32_t to_u32(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+}  // namespace
+
+// @name Unknown::createNamedChildFromCString_006BD650
+// @summary Builds a local C string, looks up a child via a1's vtable and manager, names it, and registers it with a1 and the result.
+// @field Unknown +0x00 void* field_0x00
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x10 void* field_0x10
+// @field Unknown +0x14 int32_t field_0x14
+void fn_006BD650(void* a1, void* a2, void* a3, const char* a4, const char* a5, void* mgr) {
+    // Exact size of the local CString is unknown; storage spans the frame slot used by the original.
+    alignas(8) uint8_t cstr[0x4C];
+    void* const L = cstr;
+
+    if (a2 == nullptr) {
+        return;
+    }
+
+    ext_006B9D80(L, a4);
+    if (ext_006B9950(L) != 0) {
+        ext_006B9EC0(L, a5);
+    }
+
+    void* const X = vslot<void* (*)(void*)>(a1, 3)(a1);
+    const int32_t count = lift_field<int32_t>(X, 0x14);
+
+    bool proceed = true;
+    if (count > 0) {
+        void* const Y = vslot<void* (*)(void*)>(a1, 3)(a1);
+        void* const Z = lift_field<void*>(Y, 0x10);
+        void* const W = lift_field<void*>(Z, 0x04);
+        void* cand = nullptr;
+        if (W != nullptr && lift_field<void*>(W, 0x00) == lift_field<void*>(Z, 0x00)) {
+            cand = lift_field<void*>(W, 0x04);
+        }
+        const int32_t ret = vslot<int32_t (*)(void*)>(cand, 75)(cand);
+        proceed = (ret == 0);
+    }
+
+    if (proceed) {
+        const int32_t v = ext_006E7460(L);
+        void* const M = ext_006D39B0(mgr, static_cast<uint32_t>(v));
+        ext_00704DB0(M, a2);
+        if (a3 != nullptr) {
+            ext_00704EC0(M, a3);
+        }
+        void* const RM = vslot<void* (*)(void*)>(M, 3)(M);
+        void* const RP = vslot<void* (*)(void*)>(a1, 3)(a1);
+        ext_006FB650(to_u32(RM), 0u, to_u32(RP));
+    }
+
+    ext_006B9D70(L);
+}
+} // namespace lift_006BD650
