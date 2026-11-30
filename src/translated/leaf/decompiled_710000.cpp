@@ -4501,3 +4501,43 @@ uint32_t __fastcall fn_007129D0(void* self, void* /*edx*/, uint32_t a1, uint32_t
     return ext_006FADF0(self, a1, a2, a3, a4, a5, a6, a7);
 }
 } // namespace lift_007129D0
+
+// [0x00717DE0]
+namespace lift_00717DE0 {
+extern void ext_006A5C5C(void* p);
+
+// @name Object::reset
+// @class Object
+// @summary Frees four owned buffers (via MFC80 ord_764) and resets the object's state fields to defaults.
+// @field Object +0x1a8 int field_0x1a8
+// @field Object +0x1ac int field_0x1ac
+// @field Object +0x1b0 int field_0x1b0
+// @field Object +0x1b4 int field_0x1b4
+// @field Object +0x1b8 int field_0x1b8
+// @field Object +0x1bc int field_0x1bc
+// @field Object +0x1c0 int field_0x1c0
+// @field Object +0x1c4 int field_0x1c4
+// @field Object +0x1c8 void* field_0x1c8
+// @field Object +0x1cc void* field_0x1cc
+// @field Object +0x1d0 void* field_0x1d0
+// @field Object +0x1d4 void* field_0x1d4
+// @field Object +0x1d8 int field_0x1d8
+// @field Object +0x1dc uint8_t field_0x1dc
+// @field Object +0x1dd uint8_t field_0x1dd
+extern void __attribute__((fastcall)) sub_00717DE0(char* self) {
+    for (int off = 0x1c8; off <= 0x1d4; off += 4) {
+        void*& p = *reinterpret_cast<void**>(self + off);
+        if (p != nullptr) {
+            ext_006A5C5C(p);
+            p = nullptr;
+        }
+    }
+    for (int off = 0x1a8; off <= 0x1bc; off += 4)
+        *reinterpret_cast<int*>(self + off) = 0;
+    *reinterpret_cast<int*>(self + 0x1c0) = 2;
+    *reinterpret_cast<int*>(self + 0x1c4) = 2;
+    *reinterpret_cast<int*>(self + 0x1d8) = 4;
+    *reinterpret_cast<unsigned char*>(self + 0x1dc) = 0;
+    *reinterpret_cast<unsigned char*>(self + 0x1dd) = 0;
+}
+} // namespace lift_00717DE0
