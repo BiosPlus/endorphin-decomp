@@ -3060,3 +3060,78 @@ int fn_007CA360(void* self, void* q) {
     return 1;
 }
 } // namespace lift_007CA360
+
+// [0x007C7240] sub_007C7240 (203 bytes)
+namespace lift_007C7240 {
+// Guest addresses are 32-bit values; pointers are carried as uint32_t and
+// converted only at the point of dereference.
+static inline void* lift_guest_ptr(std::uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<std::uintptr_t>(addr));
+}
+
+// Known callees (direct calls, cdecl, one or two stack args).
+// Known callee 0x007D4A70: sub_007D4A70 (single-key lookup, returns first link node or 0)
+extern std::uint32_t ext_007D4A70(std::uint32_t key);
+// Known callee 0x007D4AA0: Unknown::FindLinkPredecessor (Searches a link structure rooted at the head node (+0x04 chain, then +0x08 chain with back-link checks) for the given key; returns the predecessor node, the matching child, or 0.)
+extern std::uint32_t ext_007D4AA0(std::uint32_t key, std::uint32_t head);
+// Known callee 0x007C9930: Unknown::CallHelperThenDispatchAt15C (Calls ext_007C98C0 on the argument, then calls the indirect target in mem_00AB28C8 with (this+0x40+0x15C, this, this).)
+extern void ext_007C9930(std::uint32_t self);
+// Known callee 0x007C6DB0: sub_007C6DB0 (Initializes object via sub_007C6C60 and invokes callback at 0x00AB28C8 with field_0x17c + 0x114 and object)
+extern void ext_007C6DB0(std::uint32_t arg0);
+// Known callee 0x007D6260: sub_007D6260_freeBuffer (Frees an allocated buffer via a callback at +0x1c/+0x10 and clears pointer and size fields.)
+extern void ext_007D6260(std::uint32_t self);
+// Known callee 0x007D5DD0: terminateWorkerThreads (Terminates active worker threads in the thread pool and resets thread pool state.)
+extern void ext_007D5DD0(std::uint32_t self);
+
+// Function pointer stored in the data word at 0x00AB28BC; called indirectly (cdecl, one arg).
+extern uintptr_t mem_00AB28BC;
+using IndirectCallFn = void (*)(std::uint32_t);
+
+// @name Unknown::ProcessLinkChainsAndResetSlots
+// @class Unknown
+// @summary Walks two link chains (keyed on self+0x38 and on self) invoking helpers per node, then runs the free/callback cleanup on the fixed sub-slots and terminates worker threads.
+// @field Unknown +0x38 uint8_t field_0x38 (subobject base; address passed to link lookup, not a direct field access)
+// @field Unknown +0x0a8 uint8_t field_0xa8 (subobject base passed to sub_007D6260)
+// @field Unknown +0x0c8 uint8_t field_0xc8 (subobject base passed to sub_007D6260)
+// @field Unknown +0x0e8 uint8_t field_0xe8 (subobject base passed to sub_007D6260)
+// @field Unknown +0x114 uint8_t field_0x114 (subobject base passed to indirect callback)
+// @field Unknown +0x134 uint8_t field_0x134 (subobject base passed to sub_007D6260)
+// @field Unknown +0x15c uint8_t field_0x15c (subobject base passed to indirect callback)
+// @field Unknown +0x1bc uint8_t field_0x1bc (subobject base passed to sub_007D6260)
+// @field Unknown +0x19c uint8_t field_0x19c (subobject base passed to sub_007D6260)
+// @field LinkNode +0x14 uint32_t field_0x14 (payload passed to per-node helper)
+void fn_007C7240(void* self) {
+    const std::uint32_t self_addr = static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(self));
+    const std::uint32_t key_base = self_addr + 0x38;
+
+    // First chain: start from lookup keyed on self+0x38.
+    std::uint32_t cur = ext_007D4A70(key_base);
+    while (cur != 0) {
+        const std::uint32_t payload = lift_field<std::uint32_t>(lift_guest_ptr(cur), 0x14);
+        const std::uint32_t pred = ext_007D4AA0(key_base, cur);
+        ext_007C9930(payload);
+        cur = pred;
+    }
+
+    // Second chain: start from lookup keyed on self.
+    cur = ext_007D4A70(self_addr);
+    while (cur != 0) {
+        const std::uint32_t payload = lift_field<std::uint32_t>(lift_guest_ptr(cur), 0x14);
+        const std::uint32_t pred = ext_007D4AA0(self_addr, cur);
+        ext_007C6DB0(payload);
+        cur = pred;
+    }
+
+    const auto indirect = reinterpret_cast<IndirectCallFn>(mem_00AB28BC);
+
+    ext_007D6260(self_addr + 0x134);
+    indirect(self_addr + 0x114);
+    ext_007D6260(self_addr + 0x1bc);
+    indirect(self_addr + 0x15c);
+    ext_007D6260(self_addr + 0x19c);
+    ext_007D6260(self_addr + 0xa8);
+    ext_007D6260(self_addr + 0xc8);
+    ext_007D6260(self_addr + 0xe8);
+    ext_007D5DD0(self_addr);
+}
+} // namespace lift_007C7240
