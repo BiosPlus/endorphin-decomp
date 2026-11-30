@@ -7220,3 +7220,46 @@ char* __cdecl fn_0066A820(void* self, const char* fmt, ...) {
     return result;
 }
 } // namespace lift_0066A820
+
+// [0x006669B0] sub_006669B0 (167 bytes)
+namespace lift_006669B0 {
+// IAT slot (MSVCP80): std::basic_string<char> copy-constructor, __thiscall(this, const string& src).
+extern uint32_t mem_00924FE0;
+
+namespace {
+using StringCopyCtorFn = void(__thiscall*)(void* self, const void* src);
+} // namespace
+
+// @name Unknown::CopyStringFieldsFrom_006669B0
+// @class Unknown
+// @summary Copy-constructs five std::string members from src, copies the byte at +0x70 and the trailing byte/dword at +0x90/+0x94, and returns self.
+// @field Unknown +0x00 std::string field_0x00
+// @field Unknown +0x1c std::string field_0x1c
+// @field Unknown +0x38 std::string field_0x38
+// @field Unknown +0x54 std::string field_0x54
+// @field Unknown +0x70 uint8_t field_0x70
+// @field Unknown +0x74 std::string field_0x74
+// @field Unknown +0x90 uint8_t field_0x90
+// @field Unknown +0x94 uint32_t field_0x94
+void* fn_006669B0(void* self, const void* src) {
+    const auto copy_string = [](void* dst, const void* from) {
+        reinterpret_cast<StringCopyCtorFn>(static_cast<uintptr_t>(mem_00924FE0))(dst, from);
+    };
+
+    auto* dst = static_cast<uint8_t*>(self);
+    const auto* from = static_cast<const uint8_t*>(src);
+
+    copy_string(dst + 0x00, from + 0x00);
+    copy_string(dst + 0x1c, from + 0x1c);
+    copy_string(dst + 0x38, from + 0x38);
+    copy_string(dst + 0x54, from + 0x54);
+
+    lift_field<uint8_t>(dst, 0x70) = lift_field<uint8_t>(from, 0x70);
+    copy_string(dst + 0x74, from + 0x74);
+
+    lift_field<uint8_t>(dst, 0x90) = lift_field<uint8_t>(from, 0x90);
+    lift_field<uint32_t>(dst, 0x94) = lift_field<uint32_t>(from, 0x94);
+
+    return self;
+}
+} // namespace lift_006669B0
