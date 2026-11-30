@@ -2467,6 +2467,7 @@ struct Unknown_Fields {
     // +0x94  float                    field_0x94  (evidence: 0x00499960, 0x0052FA40, 0x00554040, 0x0056A000, 0x00630600, 0x00630740, 0x00648220) // CONFLICT: multiple definitions at +0x94
     // +0x94  int32_t                  field_0x94  (evidence: 0x006B0720, 0x006BA780, 0x006D4C90, 0x006D4D10, 0x007C9130) // CONFLICT: multiple definitions at +0x94
     // +0x94  std::string              field_0x94  (evidence: 0x00687540) // CONFLICT: multiple definitions at +0x94
+    // +0x94  u8                       field_0x94  (evidence: 0x00456510) // CONFLICT: multiple definitions at +0x94
     // +0x94  uint32_t                 field_0x94  (evidence: 0x0043CCB0, 0x004A6E20, 0x004E7F30, 0x00587650, 0x005ECBA0, 0x0060B460, 0x006667E0, 0x006669B0, 0x006751B0, 0x007C8490, 0x007C97C0, 0x007CAF70, 0x007D8860, 0x007DDF30) // CONFLICT: multiple definitions at +0x94
     // +0x94  uint8_t                  field_0x94  (evidence: 0x005435A0, 0x00689E20, 0x006E8BF0, 0x006E8C60, 0x006E8E20, 0x006E9430) // CONFLICT: multiple definitions at +0x94
     // +0x94  void*                    field_0x94  (evidence: 0x00486520, 0x00584B10, 0x00666CB0, 0x006744B0, 0x006CA140, 0x006E8B50) // CONFLICT: multiple definitions at +0x94
@@ -2997,6 +2998,7 @@ struct Unknown_Fields {
     // +0xF8  int32_t                  activeIndex  (evidence: 0x005426F0) // CONFLICT: multiple definitions at +0xF8
     // +0xF8  uint32_t                 elementIndex  (evidence: 0x00541B50) // CONFLICT: multiple definitions at +0xF8
     // +0xF8  uint32_t                 field_0x0f8  (evidence: 0x007F0160) // CONFLICT: multiple definitions at +0xF8
+    // +0xF8  i32                      field_0xF8  (evidence: 0x00456510) // CONFLICT: multiple definitions at +0xF8
     // +0xF8  uint32_t                 field_0xF8  (evidence: 0x005427E0, 0x007155B0, 0x0071C700) // CONFLICT: multiple definitions at +0xF8
     // +0xF8  uint8_t                  field_0xF8  (evidence: 0x00689E20) // CONFLICT: multiple definitions at +0xF8
     // +0xF8  void*                    field_0xF8  (evidence: 0x00468730, 0x0046C110, 0x0046F910, 0x0046FC50, 0x004732F0, 0x00473390, 0x00473430, 0x004734D0, 0x0048FB00, 0x00594700, 0x0059DE20, 0x00648930, 0x00661A30, 0x006872C0, 0x006872D0, 0x006ACFC0, 0x006AD090, 0x007835F0) // CONFLICT: multiple definitions at +0xF8

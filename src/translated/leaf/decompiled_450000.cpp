@@ -4464,3 +4464,88 @@ void fn_00459920(void* self, uint32_t owner, uint32_t rec) {
     ext_006A610C(guest_ptr(owner), e);
 }
 } // namespace lift_00459920
+
+// [0x00456510] sub_00456510 (334 bytes)
+namespace lift_00456510 {
+// Known callee 0x00455CB0: sub_00455CB0 (Auto-lifted identical-shape clone of 0x004090C0 (sub_004090C0).)
+extern int ext_00455CB0(void* self);
+// USER32!InflateRect IAT slot; the function pointer is read from this slot at call time.
+extern uint32_t mem_00925678;
+
+using InflateRectFn = int(__stdcall*)(void* rect, int dx, int dy);
+
+static inline uint32_t neg_u32(uint32_t v) { return 0u - v; }
+
+// @name Unknown::setRectAndAdjustEdgeByHitCode
+// @class Unknown
+// @summary Writes the four ints into the RECT at the last argument, optionally inflates it, calls sub_00455CB0 on this, then moves one RECT edge by this+0xF8 according to hit code (a5 - 10) and this+0x94 flag bits.
+// @field Unknown +0x94 u8 field_0x94
+// @field Unknown +0xF8 i32 field_0xF8
+int fn_00456510(void* self, int32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5, int32_t* rect) {
+    rect[0] = a1;
+    rect[1] = a2;
+    rect[2] = a3;
+    rect[3] = a4;
+
+    auto inflateRect = reinterpret_cast<InflateRectFn>(static_cast<uintptr_t>(mem_00925678));
+    const uint8_t flags = lift_field<uint8_t>(self, 0x94);
+
+    if (flags & 0x10) {
+        inflateRect(rect, -1, -1);
+    }
+
+    const int32_t calleeResult = ext_00455CB0(self);
+    const uint32_t off = static_cast<uint32_t>(lift_field<int32_t>(self, 0xf8));
+
+    // Hit code a5 in [10..15] selects an edge; anything else returns 1 with no edit.
+    const uint32_t sel = static_cast<uint32_t>(a5) - 10u;
+    if (sel > 5) {
+        return 1;
+    }
+
+    switch (sel) {
+    case 0: // flag 0x01: right = left + off
+        if (!(flags & 0x01)) return 0;
+        rect[2] = static_cast<int32_t>(off + static_cast<uint32_t>(rect[0]));
+        if (calleeResult == 0) {
+            inflateRect(rect, 0, 0);
+        } else {
+            inflateRect(rect, 0, static_cast<int32_t>(neg_u32(off)));
+        }
+        return 1;
+
+    case 1: // flag 0x02: left = right - off
+        if (!(flags & 0x02)) return 0;
+        rect[0] = static_cast<int32_t>(static_cast<uint32_t>(rect[2]) - off);
+        if (calleeResult == 0) {
+            inflateRect(rect, 0, 0);
+        } else {
+            inflateRect(rect, 0, static_cast<int32_t>(neg_u32(off)));
+        }
+        return 1;
+
+    case 2: // flag 0x04: bottom = top + off
+        if (!(flags & 0x04)) return 0;
+        rect[3] = static_cast<int32_t>(static_cast<uint32_t>(rect[1]) + off);
+        if (calleeResult == 0) {
+            inflateRect(rect, static_cast<int32_t>(neg_u32(off)), 0);
+        } else {
+            inflateRect(rect, 0, 0);
+        }
+        return 1;
+
+    case 5: // flag 0x08: top = bottom - off
+        if (!(flags & 0x08)) return 0;
+        rect[1] = static_cast<int32_t>(static_cast<uint32_t>(rect[3]) - off);
+        if (calleeResult == 0) {
+            inflateRect(rect, static_cast<int32_t>(neg_u32(off)), 0);
+        } else {
+            inflateRect(rect, 0, 0);
+        }
+        return 1;
+
+    default: // sel 3 and 4: no edit, return 1
+        return 1;
+    }
+}
+} // namespace lift_00456510
