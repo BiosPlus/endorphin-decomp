@@ -7065,3 +7065,61 @@ void* __thiscall fn_00465460(void* self) {
     return self;
 }
 } // namespace lift_00465460
+
+// [0x00467670] sub_00467670 (258 bytes)
+namespace lift_00467670 {
+extern void* __cdecl ext_00663C00(void* dest, const char* path);
+extern void* __cdecl ext_00663880(void* out, const void* path);
+extern void* __cdecl ext_006A5EDE(void);
+extern void __thiscall ext_006A64F6(void* self, int key, const char* value);
+
+extern void* mem_00924FC8; // std::operator!=(const std::string&, const char*)
+extern void* mem_00924FE0; // std::string::basic_string(const std::string&)
+extern void* mem_00924FF0; // std::string::c_str()
+extern void* mem_00924FF4; // ~std::string()
+extern void* mem_00924FDC; // std::string::operator=(const std::string&)
+extern void* mem_00924300; // MFC80!ord_876 (CString::operator const char*)
+extern int mem_0093A090;
+extern char mem_00928B5D;
+
+// @name saveRecentDirectory_00467670
+// @summary Saves the directory of a non-empty file path to the application profile under the given key.
+extern void __stdcall fn_00467670(void* keyCStr, const void* pathStdStr) {
+    using StrNeqCStr = bool(__cdecl*)(const void*, const char*);
+    using StrCopyCtor = void*(__thiscall*)(void*, const void*);
+    using StrCStr = const char*(__thiscall*)(const void*);
+    using StrDtor = void(__thiscall*)(void*);
+    using StrAssign = void*(__thiscall*)(void*, const void*);
+    using CStrToCStr = const char*(__thiscall*)(const void*);
+
+    auto strNeqCStr = *reinterpret_cast<StrNeqCStr*>(&mem_00924FC8);
+    if (!strNeqCStr(pathStdStr, &mem_00928B5D)) {
+        return;
+    }
+
+    alignas(8) unsigned char dirStr[0x1C];
+    (*reinterpret_cast<StrCopyCtor*>(&mem_00924FE0))(dirStr, pathStdStr);
+
+    const char* pathCStr = (*reinterpret_cast<StrCStr*>(&mem_00924FF0))(pathStdStr);
+    alignas(8) unsigned char extStr[0x1C];
+    void* extRet = ext_00663C00(extStr, pathCStr);
+    bool hasExt = strNeqCStr(extRet, &mem_00928B5D);
+    (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(extStr);
+
+    if (hasExt) {
+        alignas(8) unsigned char tempDir[0x1C];
+        void* dirRet = ext_00663880(tempDir, pathStdStr);
+        (*reinterpret_cast<StrAssign*>(&mem_00924FDC))(dirStr, dirRet);
+        (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(tempDir);
+    }
+
+    void* app = ext_006A5EDE();
+    void* profileObj = *reinterpret_cast<void**>(static_cast<char*>(app) + 0x4);
+    const char* dirCStr = (*reinterpret_cast<StrCStr*>(&mem_00924FF0))(dirStr);
+    const char* key = (*reinterpret_cast<CStrToCStr*>(&mem_00924300))(keyCStr);
+    ext_006A64F6(profileObj, mem_0093A090, key);
+    (void)dirCStr;
+
+    (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(dirStr);
+}
+} // namespace lift_00467670
