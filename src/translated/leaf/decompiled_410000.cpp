@@ -6121,3 +6121,62 @@ uint32_t fn_00415FB3(void* self, uint32_t eaxFlag) {
     return getSysColor(15);
 }
 } // namespace lift_00415FB3
+
+// [0x0041BE00]
+namespace lift_0041BE00 {
+// @name sub_0041BE00_dtor
+// @summary Destructor for an MFC dialog/window class, deleting 4 owned subobjects and destroying 4 embedded controls.
+// @field Self +0x00 uint32_t vftable_0x00
+// @field Self +0x88 uint32_t vftable_0x88
+// @field Self +0x8c uint8_t field_0x8c
+// @field Self +0xe0 uint8_t field_0xe0
+// @field Self +0x134 uint8_t field_0x134
+// @field Self +0x188 uint8_t field_0x188
+// @field Self +0x1dc void* field_0x1dc
+// @field Self +0x1e0 void* field_0x1e0
+// @field Self +0x1e4 void* field_0x1e4
+// @field Self +0x1e8 void* field_0x1e8
+
+
+extern void __thiscall ext_006A5F38(void* self);
+extern void __thiscall ext_006A61D2(void* self);
+extern void ext_006A6304(void);
+extern void ext_006A630A(void);
+extern uint32_t mem_00924204;
+extern uint32_t mem_009242F0;
+extern uint32_t mem_009242F4;
+
+static void delete_vtable_obj(void* obj) {
+    if (!obj) {
+        return;
+    }
+    using DeletingDtor = void(__thiscall*)(void*, int);
+    uintptr_t* vtbl = *reinterpret_cast<uintptr_t**>(obj);
+    auto dtor = reinterpret_cast<DeletingDtor>(vtbl[1]);
+    dtor(obj, 1);
+}
+
+void __thiscall fn_0041BE00(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+    *reinterpret_cast<uint32_t*>(base + 0x00) = 0x0092D904u;
+    *reinterpret_cast<uint32_t*>(base + 0x88) = 0x0092D8F4u;
+
+    delete_vtable_obj(lift_field<void*>(self, 0x1E8));
+    delete_vtable_obj(lift_field<void*>(self, 0x1E4));
+    delete_vtable_obj(lift_field<void*>(self, 0x1E0));
+    delete_vtable_obj(lift_field<void*>(self, 0x1DC));
+
+    ext_006A5F38(base + 0x188);
+    ext_006A5F38(base + 0x134);
+    ext_006A5F38(base + 0x0E0);
+    ext_006A5F38(base + 0x08C);
+
+    ext_006A61D2(self);
+
+    (void)&ext_006A6304;
+    (void)&ext_006A630A;
+    (void)&mem_00924204;
+    (void)&mem_009242F0;
+    (void)&mem_009242F4;
+}
+} // namespace lift_0041BE00
