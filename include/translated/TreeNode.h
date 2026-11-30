@@ -84,7 +84,7 @@ struct TreeNode_Fields {
     // +0x28  void*                    mapped_value  (evidence: 0x00476360) // CONFLICT: multiple definitions at +0x28
     // +0x28  TreeNode*                prevSibling  (evidence: 0x007D5CB0) // CONFLICT: multiple definitions at +0x28
     // +0x28  uint8_t[28]              value  (evidence: 0x004EC160) // CONFLICT: multiple definitions at +0x28
-    // +0x28  void*                    value  (evidence: 0x004C4780, 0x00541630, 0x00596A70, 0x005BEF60, 0x005BF230, 0x005BFDE0, 0x005BFEE0, 0x005BFFE0) // CONFLICT: multiple definitions at +0x28
+    // +0x28  void*                    value  (evidence: 0x004C4780, 0x00541630, 0x0055CB30, 0x00596A70, 0x005BEF60, 0x005BF230, 0x005BFDE0, 0x005BFEE0, 0x005BFFE0) // CONFLICT: multiple definitions at +0x28
     // +0x29  uint8_t                  field_0x29  (evidence: 0x005AC930)
     // +0x2C  uint8_t                  color  (evidence: 0x00576B50) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  char*                    field_0x2c  (evidence: 0x004AE040) // CONFLICT: multiple definitions at +0x2C

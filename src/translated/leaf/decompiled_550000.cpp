@@ -7163,3 +7163,74 @@ void fn_0055C8F0(void* self, void* ret, const int32_t* val) {
     out->inserted = 0;
 }
 } // namespace lift_0055C8F0
+
+// [0x0055CB30]
+namespace lift_0055CB30 {
+// @name findPropertyOrDefault
+// @summary Recursively searches a property tree map by name, returning the property value or a default singleton.
+// @field TreeMap +0x04 void* head
+// @field TreeNode +0x28 void* value
+
+extern void* __stdcall sub_0055CAC0(void* ctx);
+extern void* __thiscall ext_005DF5C0(void* self, void* key);
+extern void* __thiscall sub_0055C7D0(void* self, void* key);
+extern void __thiscall ext_00673C20(void* iter);
+extern void* __cdecl ext_00480920();
+extern void __cdecl ext_006A6C87(void* fn);
+
+extern uint32_t mem_00924FE0;
+extern uint32_t mem_00925134;
+extern uint32_t mem_00B385F0;
+extern uint32_t mem_00B385B0[16];
+extern uint8_t mem_0091BE80[];
+
+struct TreeIterator {
+    void* container;
+    void* node;
+};
+
+void* __stdcall fn_0055CB30(void* key, void* ctx) {
+    void* map = sub_0055CAC0(ctx);
+
+    void* found = ext_005DF5C0(map, key);
+    if (found != nullptr) {
+        return static_cast<uint8_t*>(found) + 0x10;
+    }
+
+    void* head = lift_field<void*>(map, 0x04);
+    TreeIterator iter{map, lift_field<void*>(head, 0x00)};
+
+    for (;;) {
+        void* endNode = lift_field<void*>(map, 0x04);
+        if (iter.container == nullptr || iter.container != map) {
+            (void)mem_00925134;
+        }
+        if (iter.node == endNode) {
+            break;
+        }
+        if (iter.container == nullptr || iter.node == lift_field<void*>(iter.container, 0x04)) {
+            (void)mem_00925134;
+        }
+
+        void* nodeVal = lift_field<void*>(iter.node, 0x28);
+        void* childFound = sub_0055C7D0(nodeVal, key);
+        if (childFound != nullptr) {
+            return static_cast<uint8_t*>(childFound) + 0x10;
+        }
+
+        ext_00673C20(&iter);
+    }
+
+    if ((mem_00B385F0 & 1u) == 0) {
+        mem_00B385F0 |= 1u;
+        const uint32_t* src = static_cast<const uint32_t*>(ext_00480920());
+        for (int i = 0; i < 16; ++i) {
+            mem_00B385B0[i] = src[i];
+        }
+        ext_006A6C87(mem_0091BE80);
+    }
+
+    (void)mem_00924FE0;
+    return mem_00B385B0;
+}
+} // namespace lift_0055CB30
