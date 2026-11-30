@@ -5697,3 +5697,110 @@ void fn_004BB230(void* self, FindResult* out, const void* value) {
     out->element = end;
 }
 } // namespace lift_004BB230
+
+// [0x004BC800] sub_004BC800 (220 bytes)
+namespace lift_004BC800 {
+// Known callee 0x004B7030: sub_004B7030 (Writes three RDATA float constants into the 3-float structure pointed to by the single stack argument.)
+extern void ext_004B7030(float* out);
+// Known callee 0x00661980: setVtable_0093BFB4 (Stores the vtable address 0x0093BFB4 into the first dword of the object pointed to by ECX (this).)
+extern void ext_00661980(void* self);
+// Not called directly by this function's bytes; referenced only by address (metadata, no call).
+extern void ext_00528BB0();
+extern void ext_00528C70();
+extern void ext_00584C00();
+extern int mem_00944240;
+extern int mem_0094423C;
+extern int mem_00944238;
+
+// @name Unknown::initDefaults_004BC800
+// @class Unknown
+// @summary Thiscall initializer: runs base init, sets vtable 0x009441E4, zeroes and seeds float/flag fields from RDATA constants, calls 0x004B7030 on the this+0x10 float triple, and returns this.
+// @field Unknown +0x00 DWORD vtable
+// @field Unknown +0x04 float field_0x04
+// @field Unknown +0x08 float field_0x08
+// @field Unknown +0x0C float field_0x0C
+// @field Unknown +0x10 float field_0x10
+// @field Unknown +0x14 float field_0x14
+// @field Unknown +0x18 float field_0x18
+// @field Unknown +0x1C float field_0x1C
+// @field Unknown +0x20 float field_0x20
+// @field Unknown +0x24 float field_0x24
+// @field Unknown +0x28 DWORD field_0x28
+// @field Unknown +0x2C DWORD field_0x2C
+// @field Unknown +0x30 DWORD field_0x30
+// @field Unknown +0x34 DWORD field_0x34
+// @field Unknown +0x38 DWORD field_0x38
+// @field Unknown +0x3C DWORD field_0x3C
+// @field Unknown +0x40 BYTE field_0x40
+// @field Unknown +0x41 BYTE field_0x41
+// @field Unknown +0x44 float field_0x44
+// @field Unknown +0x48 float field_0x48
+// @field Unknown +0x4C DWORD field_0x4C
+// @field Unknown +0x54 DWORD field_0x54
+// @field Unknown +0x58 DWORD field_0x58
+// @field Unknown +0x5C DWORD field_0x5C
+// @field Unknown +0x64 DWORD field_0x64
+// @field Unknown +0x68 DWORD field_0x68
+// @field Unknown +0x6C DWORD field_0x6C
+// @field Unknown +0x74 DWORD field_0x74
+// @field Unknown +0x78 DWORD field_0x78
+// @field Unknown +0x7C DWORD field_0x7C
+// @field Unknown +0x80 BYTE field_0x80
+// @field Unknown +0x81 BYTE field_0x81
+// @field Unknown +0x82 BYTE field_0x82
+// @field Unknown +0x83 BYTE field_0x83
+// @field Unknown +0x84 BYTE field_0x84
+void* fn_004BC800(void* self) {
+    (void)&ext_00528BB0;
+    (void)&ext_00528C70;
+    (void)&ext_00584C00;
+
+    ext_00661980(self);
+
+    lift_field<DWORD>(self, 0x00) = 0x009441E4;
+
+    lift_field<float>(self, 0x04) = 0.0f;
+    lift_field<float>(self, 0x08) = *reinterpret_cast<const float*>(&mem_00944240); // -9.8f
+    lift_field<float>(self, 0x0C) = 0.0f;
+
+    lift_field<float>(self, 0x10) = 0.0f;
+    lift_field<float>(self, 0x14) = 0.0f;
+    lift_field<float>(self, 0x18) = 0.0f;
+
+    lift_field<DWORD>(self, 0x28) = 0;
+    lift_field<DWORD>(self, 0x2C) = 0;
+    lift_field<DWORD>(self, 0x30) = 0;
+    lift_field<DWORD>(self, 0x34) = 0;
+    lift_field<DWORD>(self, 0x38) = 0;
+    lift_field<DWORD>(self, 0x3C) = 0;
+    lift_field<DWORD>(self, 0x54) = 0;
+    lift_field<DWORD>(self, 0x58) = 0;
+    lift_field<DWORD>(self, 0x5C) = 0;
+    lift_field<DWORD>(self, 0x64) = 0;
+    lift_field<DWORD>(self, 0x68) = 0;
+    lift_field<DWORD>(self, 0x6C) = 0;
+    lift_field<DWORD>(self, 0x74) = 0;
+    lift_field<DWORD>(self, 0x78) = 0;
+    lift_field<DWORD>(self, 0x7C) = 0;
+
+    lift_field<float>(self, 0x1C) = *reinterpret_cast<const float*>(&mem_0094423C); // 60.0f
+    lift_field<float>(self, 0x20) = *reinterpret_cast<const float*>(&mem_00944238); // 120.0f
+    lift_field<float>(self, 0x24) = 1.0f;
+
+    ext_004B7030(reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(self) + 0x10));
+
+    lift_field<float>(self, 0x44) = 1.0f;
+    lift_field<float>(self, 0x48) = 1.0f;
+    lift_field<DWORD>(self, 0x4C) = 0x2710;
+
+    lift_field<BYTE>(self, 0x40) = 0;
+    lift_field<BYTE>(self, 0x41) = 0;
+    lift_field<BYTE>(self, 0x80) = 0;
+    lift_field<BYTE>(self, 0x81) = 0;
+    lift_field<BYTE>(self, 0x82) = 0;
+    lift_field<BYTE>(self, 0x83) = 0;
+    lift_field<BYTE>(self, 0x84) = 0;
+
+    return self;
+}
+} // namespace lift_004BC800
