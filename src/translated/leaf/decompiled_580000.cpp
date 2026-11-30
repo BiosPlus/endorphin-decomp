@@ -4745,3 +4745,62 @@ void fn_00586850(void* self, DWORD arg0, DWORD arg1) {
     }
 }
 } // namespace lift_00586850
+
+// [0x005866C0] sub_005866C0 (221 bytes)
+namespace lift_005866C0 {
+// Known callee 0x00584AE0: descriptiveName_00584AE0 (Returns 1 if global flag mem_00B58DFC is set and this+0x8C is clear, else 0.)
+extern int ext_00584AE0(void* self);
+// Known callee 0x00493E70: forwardVtable198_viaFirstField (Loads the object pointed to by self's first field, then tail-dispatches to that object's vtable slot at +0x198 with it as this.)
+extern uintptr_t ext_00493E70(void* self);
+
+// MSVCR80 _invalid_parameter_noinfo IAT slot: only used by the iterator bounds asserts in the
+// original (boilerplate); referenced here so the metadata matches, never called.
+extern int mem_00925134;
+
+// @name Unknown::dispatchRangeThenFinalize_005866C0
+// @class Unknown
+// @summary Unless ext_00584AE0 gates it off, calls self's vtable+0x88 with arg1; if that returns non-null, walks the pointer range at self+0x80..+0x84 recursively with (elem, arg1, ext_00493E70 result), then calls vtable+0x0C of arg2 with the result.
+// @field Unknown +0x00 void** vtable
+// @field Unknown +0x80 void** rangeBegin
+// @field Unknown +0x84 void** rangeEnd
+
+namespace {
+// x86 thiscall-style method slot: first parameter is `this`, second is the single stack argument.
+using ThisArgFn = void* (*)(void* self, void* arg);
+} // namespace
+
+void fn_005866C0(void* self, void* arg1, void* arg2) {
+    // SEH frame setup/teardown (fs:[0] push/restore) and the iterator-bounds asserts that call
+    // mem_00925134 are compiler boilerplate; they are omitted, and the metadata-only access is noted.
+    (void)&mem_00925134;
+
+    if (ext_00584AE0(self) != 0) {
+        return;
+    }
+
+    // Virtual call at vtable+0x88 with arg1. The asm leaves ecx unset here; this=self is the
+    // intended receiver for a method on the object whose vtable is loaded from self.
+    void** vtable = *reinterpret_cast<void***>(self);
+    auto slot88 = reinterpret_cast<ThisArgFn>(lift_field<void*>(vtable, 0x88));
+    void* result = slot88(self, arg1);
+    if (result == nullptr) {
+        return;
+    }
+
+    // ext_00493E70 receives arg1 as self. The asm also pushes `result` as a stack argument;
+    // the leaf wrapper cannot forward it, so it is dropped here (see leaf comment).
+    uintptr_t dispatched = ext_00493E70(arg1);
+
+    void** cur = lift_field<void**>(self, 0x80);
+    void** end = lift_field<void**>(self, 0x84);
+    while (cur != end) {
+        fn_005866C0(*cur, arg1, reinterpret_cast<void*>(dispatched));
+        ++cur;
+    }
+
+    // Final virtual call at vtable+0x0C of arg2 with `dispatched` as its single argument.
+    void** vtable2 = *reinterpret_cast<void***>(arg2);
+    auto slot0C = reinterpret_cast<ThisArgFn>(lift_field<void*>(vtable2, 0x0C));
+    slot0C(arg2, reinterpret_cast<void*>(dispatched));
+}
+} // namespace lift_005866C0
