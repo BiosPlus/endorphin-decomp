@@ -101,6 +101,7 @@ uint8_t* CopyBytesRange(const uint8_t* first, const uint8_t* last, uint8_t* dst)
 } // namespace lift_006989B0
 #include <stdexcept>
 #include <utility>
+#include <sstream>
 
 // [0x00698A40]
 namespace lift_00698A40 {
@@ -5418,3 +5419,84 @@ uint32_t __cdecl fn_00696820(void* str, uint32_t* out_size, uint8_t flag) {
     return result;
 }
 } // namespace lift_00696820
+
+// [0x006978C0]
+namespace lift_006978C0 {
+extern uint8_t* ext_00435D00(void* os, const char* str);
+
+extern int mem_008B627C;
+extern int mem_00941F08;
+extern int mem_00925014;
+extern int mem_00924FE8;
+extern int mem_00925120;
+extern int mem_00924EC4;
+extern int mem_00924FDC;
+extern int mem_00924FF4;
+extern int mem_00924E4C;
+extern int mem_00924E90;
+extern int mem_0092B4A8;
+extern int mem_0098FA18;
+extern int mem_0098FA0C;
+extern int mem_0098F9FC;
+extern int mem_00924E94;
+extern int mem_00924E5C;
+extern int mem_00924E98;
+extern int mem_00924E54;
+extern int mem_00924E58;
+
+// @name formatParseError
+// @summary Formats a parse error message with file name, line, position, source line, and existing error message into this+0x0C.
+// @field ParseError +0x0C std::string message
+// @field ParseError +0x28 int32_t line
+// @field ParseError +0x2C int32_t position
+// @field ParseError +0x30 int32_t offset
+void __thiscall fn_006978C0(void* self, const std::string* source, const std::string* filename) {
+    (void)&mem_008B627C;
+    (void)&mem_00941F08;
+    (void)&mem_00925014;
+    (void)&mem_00924FE8;
+    (void)&mem_00925120;
+    (void)&mem_00924EC4;
+    (void)&mem_00924FDC;
+    (void)&mem_00924FF4;
+    (void)&mem_00924E4C;
+    (void)&mem_00924E90;
+    (void)&mem_0092B4A8;
+    (void)&mem_0098FA18;
+    (void)&mem_0098FA0C;
+    (void)&mem_0098F9FC;
+    (void)&mem_00924E94;
+    (void)&mem_00924E5C;
+    (void)&mem_00924E98;
+    (void)&mem_00924E54;
+    (void)&mem_00924E58;
+
+    auto* base = static_cast<uint8_t*>(self);
+    int32_t line_num = lift_field<int32_t>(base, 0x28);
+    int32_t pos = lift_field<int32_t>(base, 0x2C);
+    int32_t start = lift_field<int32_t>(base, 0x30) - pos;
+    if (start < 0) {
+        start = 0;
+    }
+
+    size_t nl_pos = source->find("\n", static_cast<size_t>(start));
+    std::string line_str;
+    if (static_cast<int32_t>(nl_pos) > 0) {
+        line_str = source->substr(static_cast<size_t>(start), nl_pos - static_cast<size_t>(start));
+    } else {
+        line_str = source->substr(static_cast<size_t>(start), std::string::npos);
+    }
+
+    auto* msg = reinterpret_cast<std::string*>(base + 0x0C);
+    std::ostringstream ss;
+    ext_00435D00(&ss, "Error in file '");
+    ss << *filename;
+    ext_00435D00(&ss, "' at line ");
+    ss << line_num;
+    ext_00435D00(&ss, ", position ");
+    ss << pos;
+    ext_00435D00(&ss, ":");
+    ss << std::endl << line_str << std::endl << *msg;
+    *msg = ss.str();
+}
+} // namespace lift_006978C0
