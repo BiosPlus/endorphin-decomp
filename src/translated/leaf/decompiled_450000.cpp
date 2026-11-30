@@ -5121,3 +5121,65 @@ void __thiscall fn_00453E20(void* self, const void* name, uint8_t make_unique) {
     }
 }
 } // namespace lift_00453E20
+
+// [0x0045C3E0]
+namespace lift_0045C3E0 {
+// @name CTreeCtrl::pruneUnmatchedChildren
+// @class CTreeCtrl
+// @summary Recursively removes tree items under a parent that do not match any child in the given node.
+// @field CTreeCtrl +0x20 uint32_t m_hWnd
+
+
+extern uint32_t (__stdcall *mem_00925694)(uint32_t hWnd, uint32_t msg, uint32_t wParam, uint32_t lParam);
+extern void (__cdecl *mem_00925134)(void);
+extern const char* (__thiscall *mem_00924300)(void* cstring);
+extern const char* (__thiscall *mem_00924FF0)(const void* stdString);
+extern void (__thiscall *mem_009242F4)(void* cstring);
+
+void* __thiscall ext_006A6826(void* self, void* outCString, uint32_t hItem);
+void* __thiscall ext_00584A10(void* self);
+
+void __thiscall fn_0045C3E0(void* self, uint32_t hParent, void* node) {
+    if (hParent == 0 || node == nullptr) {
+        return;
+    }
+
+    uint32_t hItem = mem_00925694(lift_field<uint32_t>(self, 0x20), 0x110Au, 4u, hParent);
+    while (hItem != 0) {
+        uint32_t hNext = mem_00925694(lift_field<uint32_t>(self, 0x20), 0x110Au, 1u, hItem);
+
+        void** begin = lift_field<void**>(node, 0x80);
+        void** end = lift_field<void**>(node, 0x84);
+        if (begin > end) {
+            mem_00925134();
+        }
+        bool matched = false;
+
+        for (void** it = begin; it != end; ++it) {
+            void* childNode = *it;
+            if (childNode == nullptr) {
+                continue;
+            }
+
+            uint32_t tempCString = 0;
+            void* itemTextStr = ext_006A6826(self, &tempCString, hItem);
+            const char* itemCStr = mem_00924300(itemTextStr);
+            void* nodeNameStr = ext_00584A10(childNode);
+            const char* nodeCStr = mem_00924FF0(nodeNameStr);
+            matched = (std::strcmp(nodeCStr, itemCStr) == 0);
+            mem_009242F4(&tempCString);
+
+            if (matched) {
+                fn_0045C3E0(self, hItem, childNode);
+                break;
+            }
+        }
+
+        if (!matched) {
+            mem_00925694(lift_field<uint32_t>(self, 0x20), 0x1101u, 0u, hItem);
+        }
+
+        hItem = hNext;
+    }
+}
+} // namespace lift_0045C3E0
