@@ -58,13 +58,15 @@ struct Obj_Fields {
     // +0x14  uint32_t                 field_0x14  (evidence: 0x007D6290, 0x007D8470) // CONFLICT: multiple definitions at +0x14
     // +0x18  float                    field_0x18  (evidence: 0x0063D8F0) // CONFLICT: multiple definitions at +0x18
     // +0x18  std::string              field_0x18  (evidence: 0x00507D70) // CONFLICT: multiple definitions at +0x18
-    // +0x18  uint32_t                 field_0x18  (evidence: 0x006AD290) // CONFLICT: multiple definitions at +0x18
+    // +0x18  uint32_t                 field_0x18  (evidence: 0x00486040, 0x006AD290) // CONFLICT: multiple definitions at +0x18
     // +0x18  void*                    field_0x18  (evidence: 0x004E3480) // CONFLICT: multiple definitions at +0x18
     // +0x18  void*                    tree2_head  (evidence: 0x004AEAC0) // CONFLICT: multiple definitions at +0x18
+    // +0x1C  uint32_t                 begin_ptr  (evidence: 0x00486040) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  float                    field_0x1C  (evidence: 0x0063D8F0) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  uint32_t                 field_0x1C  (evidence: 0x004E3480, 0x00594250, 0x006AD290, 0x007C8490, 0x007CAF70) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  uint8_t*                 field_0x1c  (evidence: 0x007D6290) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  uint32_t                 tree2_size  (evidence: 0x004AEAC0) // CONFLICT: multiple definitions at +0x1C
+    // +0x20  uint32_t                 end_ptr  (evidence: 0x00486040) // CONFLICT: multiple definitions at +0x20
     // +0x20  float                    field_0x20  (evidence: 0x0063D8F0, 0x007CC3F0) // CONFLICT: multiple definitions at +0x20
     // +0x20  std::string              field_0x20  (evidence: 0x005541F0) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint32_t                 field_0x20  (evidence: 0x0046C560, 0x004E3480, 0x005DC730, 0x006AD290, 0x007C8490, 0x007CAF70) // CONFLICT: multiple definitions at +0x20
