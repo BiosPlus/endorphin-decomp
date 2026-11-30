@@ -4248,3 +4248,51 @@ void __thiscall fn_005DD2D0(void* self, int32_t arg1) {
     }
 }
 } // namespace lift_005DD2D0
+
+// [0x005D0460]
+namespace lift_005D0460 {
+extern uint32_t mem_00B40644;
+extern float mem_0093F8F0;
+
+extern void __thiscall ext_005D00C0(void* self, float* outVec);
+extern const float* __thiscall ext_005CFF60(void* self, float angle);
+extern void __thiscall ext_0067E020(void* self, void* mat, const float* vec);
+extern void __thiscall ext_005CFFE0(void* self, const float* dir);
+
+// @name Unknown_UpdateTransform_005D0460
+// @summary Updates an object's transform matrix if enabled and the dot product with a computed vector exceeds 0.01.
+// @field Unknown +0x04 void* embedded_obj
+// @field Unknown +0x1F1 uint8_t disabled_flag
+void __thiscall fn_005D0460(void* self, float arg0) {
+    if (lift_field<uint8_t>(self, 0x1F1) != 0) {
+        return;
+    }
+
+    float vec4[4];
+    ext_005D00C0(self, vec4);
+
+    void* embedded = static_cast<char*>(self) + 0x4;
+    void** vtable = *reinterpret_cast<void***>(embedded);
+    using GetMatFn = const float* (__thiscall*)(void*, uint32_t);
+    const float* srcMat = reinterpret_cast<GetMatFn>(vtable[5])(embedded, mem_00B40644);
+
+    float mat[16];
+    for (int i = 0; i < 16; ++i) {
+        mat[i] = srcMat[i];
+    }
+
+    const float* pivotVec = ext_005CFF60(self, -arg0);
+    ext_0067E020(&mat[1], &mat[1], pivotVec);
+
+    float dot = mat[4] * vec4[0] + mat[5] * vec4[1] + mat[6] * vec4[2] + mat[7] * vec4[3];
+    if (dot < mem_0093F8F0) {
+        return;
+    }
+
+    vtable = *reinterpret_cast<void***>(embedded);
+    using SetMatFn = void (__thiscall*)(void*, int, float*, uint32_t);
+    reinterpret_cast<SetMatFn>(vtable[0])(embedded, 0, mat, mem_00B40644);
+
+    ext_005CFFE0(self, vec4);
+}
+} // namespace lift_005D0460
