@@ -21,6 +21,7 @@ struct Unknown_Fields {
     // +0x0   DWORD vtable0 (set to    0x00956FDC)  (evidence: 0x0054EE80) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t field_0x00 (vtable pointer, set to 0x009793d4)  (evidence: 0x0063D950, 0x0063D970, 0x0063DDF0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t vftable (0x00995080, then 0x0099500C)  (evidence: 0x006FA030) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t field_0x00 (vtable pointer, written to 0x92AE0C)  (evidence: 0x0040CE00) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t field_0x00 (vtable pointer, set to 0x94b9a0)  (evidence: 0x004EC4A0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void* field_0x00 (vtable pointer, set to 0x953B0C)  (evidence: 0x0052F7D0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t field_0x00 (vtable pointer, written to 0x953f0c)  (evidence: 0x0052F690) // CONFLICT: multiple definitions at +0x0
@@ -4777,6 +4778,7 @@ struct Unknown_Fields {
     // +0x338 void**                   componentsEnd  (evidence: 0x004D9CE0) // CONFLICT: multiple definitions at +0x338
     // +0x338 int32_t*                 field_0x338  (evidence: 0x004DB070) // CONFLICT: multiple definitions at +0x338
     // +0x33C uint8_t                  field_0x33c  (evidence: 0x005343A0, 0x00534E60)
+    // +0x340 uint8_t field_0x340[0] (embedded subobject base; passed to 0x0040FDC0)  (evidence: 0x0040CE00) // CONFLICT: multiple definitions at +0x340
     // +0x340 DWORD                    field_0x340  (evidence: 0x00545540, 0x0070ACC0) // CONFLICT: multiple definitions at +0x340
     // +0x340 std::string              field_0x340  (evidence: 0x0040D800) // CONFLICT: multiple definitions at +0x340
     // +0x340 uint32_t                 field_0x340  (evidence: 0x0070AD00) // CONFLICT: multiple definitions at +0x340

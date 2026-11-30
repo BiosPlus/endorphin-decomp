@@ -8378,3 +8378,25 @@ void* fn_0040C050(void* self, std::uint32_t arg1) {
     return self;
 }
 } // namespace lift_0040C050
+
+// [0x0040CE00]
+namespace lift_0040CE00 {
+extern void* ext_0040C050(void* self, uint32_t mode);
+extern void* ext_0040FDC0(void* self);
+
+// @name Unknown::initWithEmbedded_0040CE00
+// @class Unknown
+// @summary Base-initializes self via 0x0040C050 (mode 0x4D9), installs the vtable at +0x00, initializes the embedded subobject at +0x340 via 0x0040FDC0, and returns self.
+// @field Unknown +0x00 uint32_t field_0x00 (vtable pointer, written to 0x92AE0C)
+// @field Unknown +0x340 uint8_t field_0x340[0] (embedded subobject base; passed to 0x0040FDC0)
+
+void* fn_0040CE00(void* self) {
+    ext_0040C050(self, 0x4D9);
+
+    *reinterpret_cast<uint32_t*>(self) = 0x0092AE0Cu;
+
+    ext_0040FDC0(static_cast<std::uint8_t*>(self) + 0x340);
+
+    return self;
+}
+} // namespace lift_0040CE00
