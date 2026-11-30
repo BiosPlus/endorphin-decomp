@@ -4638,15 +4638,18 @@ struct Unknown_Fields {
     // +0x488 uint32_t                 field_0x488  (evidence: 0x00570230, 0x005796E0) // CONFLICT: multiple definitions at +0x488
     // +0x48C uint8_t                  field_0x48C  (evidence: 0x0057AB30) // CONFLICT: multiple definitions at +0x48C
     // +0x48C void*                    field_0x48C  (evidence: 0x00574C20) // CONFLICT: multiple definitions at +0x48C
+    // +0x48C uint32_t                 field_0x48c  (evidence: 0x00578CB0) // CONFLICT: multiple definitions at +0x48C
     // +0x48C uint8_t                  subobj_0x48C  (evidence: 0x0057AD10) // CONFLICT: multiple definitions at +0x48C
     // +0x48C uint32_t                 vftable_0x48C  (evidence: 0x005796E0) // CONFLICT: multiple definitions at +0x48C
     // +0x48C uint32_t                 vftable_0x48c  (evidence: 0x005797D0) // CONFLICT: multiple definitions at +0x48C
     // +0x490 DWORD                    field_0x490  (evidence: 0x00702780) // CONFLICT: multiple definitions at +0x490
+    // +0x490 std::string*             field_0x490  (evidence: 0x00578CB0) // CONFLICT: multiple definitions at +0x490
     // +0x490 uint32_t                 field_0x490  (evidence: 0x0057AB30) // CONFLICT: multiple definitions at +0x490
     // +0x490 uint8_t                  field_0x490  (evidence: 0x005796E0) // CONFLICT: multiple definitions at +0x490
     // +0x490 uint8_t                  tree  (evidence: 0x005797D0) // CONFLICT: multiple definitions at +0x490
     // +0x491 uint8_t                  field_0x491  (evidence: 0x005343A0)
     // +0x492 uint8_t                  field_0x492  (evidence: 0x00537430)
+    // +0x494 std::string*             field_0x494  (evidence: 0x00578CB0) // CONFLICT: multiple definitions at +0x494
     // +0x494 uint32_t                 field_0x494  (evidence: 0x005636D0, 0x0057AB30) // CONFLICT: multiple definitions at +0x494
     // +0x494 void*                    field_0x494  (evidence: 0x00564F10, 0x00565120) // CONFLICT: multiple definitions at +0x494
     // +0x494 void*                    ftk_obj  (evidence: 0x00563630) // CONFLICT: multiple definitions at +0x494

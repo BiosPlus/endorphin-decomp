@@ -7254,3 +7254,73 @@ void* __thiscall fn_0057AB30(void* self) {
     return self;
 }
 } // namespace lift_0057AB30
+
+// [0x00578CB0]
+namespace lift_00578CB0 {
+// @name Unknown::ParseAndRegisterPath_00578CB0
+// @class Unknown
+// @summary Parses a delimited string into three parts and registers the first part in a vector if not already present.
+// @field Unknown +0x48c uint32_t field_0x48c
+// @field Unknown +0x490 std::string* field_0x490
+// @field Unknown +0x494 std::string* field_0x494
+
+void ext_0040ECB0(void* self, const void* value);
+extern const char mem_0092B4A8[];
+extern const char mem_0092AB78[];
+extern const std::string mem_00B3D570;
+extern const uint32_t mem_00924EC4;
+extern const uint32_t mem_00924FC4;
+extern const uint32_t mem_00924FDC;
+extern const uint32_t mem_00924FE4;
+extern const uint32_t mem_00924FF4;
+extern const uint32_t mem_0092507C;
+extern const uint32_t mem_00925080;
+extern const uint32_t mem_00925098;
+extern const uint32_t mem_00925120;
+extern const uint32_t mem_00925134;
+
+void fn_00578CB0(void* self, const char* input, std::string* outParts) {
+    (void)mem_00924EC4;
+    (void)mem_00924FC4;
+    (void)mem_00924FDC;
+    (void)mem_00924FE4;
+    (void)mem_00924FF4;
+    (void)mem_0092507C;
+    (void)mem_00925080;
+    (void)mem_00925098;
+    (void)mem_00925120;
+    (void)mem_00925134;
+
+    std::string str(input);
+    std::size_t pos1 = str.find_first_of(mem_0092B4A8, 0);
+    if (pos1 == std::string::npos) {
+        str.insert(0, mem_0092B4A8);
+        str.insert(0, mem_00B3D570);
+        pos1 = str.find_first_of(mem_0092B4A8, 0);
+    }
+
+    outParts[0] = str.substr(0, pos1);
+
+    std::size_t start2 = pos1 + 1;
+    std::size_t pos2 = str.find_first_of(mem_0092AB78, start2);
+    outParts[1] = str.substr(start2, pos2 - start2);
+
+    std::size_t start3 = pos2 + 1;
+    outParts[2] = str.substr(start3, std::string::npos);
+
+    auto* vecBase = &lift_field<uint8_t>(self, 0x48c);
+    auto* begin = lift_field<std::string*>(self, 0x490);
+    auto* end = lift_field<std::string*>(self, 0x494);
+
+    bool found = false;
+    for (std::string* it = begin; it < end; ++it) {
+        if (*it == outParts[0]) {
+            found = true;
+        }
+    }
+
+    if (!found) {
+        ext_0040ECB0(vecBase, &outParts[0]);
+    }
+}
+} // namespace lift_00578CB0
