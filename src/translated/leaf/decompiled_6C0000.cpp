@@ -5194,3 +5194,74 @@ void __cdecl sub_006C7BC0(double* out, const double* a, const double* b) {
     }
 }
 } // namespace lift_006C7BC0
+
+// [0x006C1350] sub_006C1350 (526 bytes)
+namespace lift_006C1350 {
+extern void* __thiscall ext_006D2370(void* self);
+extern void* __thiscall ext_00714570(void* self);
+extern uint32_t* __thiscall ext_006D23B0(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3,
+                                             uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
+extern void* __thiscall ext_007873F0(void* self, void* arg);
+extern void __thiscall ext_006D80A0(void* self);
+
+// @name Unknown::initSubobjects_006C1350
+// @class Unknown
+// @summary Initializes sub-objects at +0x00..+0x140 and +0x168, chains them through sub_007873F0 with two 0x20-byte temporaries, sets state fields at +0x160/+0x164/+0x1e8/+0x1ec, and returns self.
+// @field Unknown +0x20 uint8_t field_0x20
+// @field Unknown +0x40 uint8_t field_0x40
+// @field Unknown +0x60 uint8_t field_0x60
+// @field Unknown +0x80 uint8_t field_0x80
+// @field Unknown +0xA0 uint8_t field_0xA0
+// @field Unknown +0xC0 uint8_t field_0xC0
+// @field Unknown +0xE0 uint8_t field_0xE0
+// @field Unknown +0x100 uint8_t field_0x100
+// @field Unknown +0x120 uint8_t field_0x120
+// @field Unknown +0x140 uint8_t field_0x140
+// @field Unknown +0x160 int32_t field_0x160
+// @field Unknown +0x164 uint8_t field_0x164
+// @field Unknown +0x168 uint8_t field_0x168
+// @field Unknown +0x1e8 uint8_t field_0x1e8
+// @field Unknown +0x1ec int32_t field_0x1ec
+void* __thiscall fn_006C1350(void* self) {
+    constexpr uint32_t kOneHi = 0x3ff00000u;
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    for (uint32_t offset = 0; offset <= 0x140; offset += 0x20) {
+        ext_006D2370(base + offset);
+    }
+    ext_00714570(base + 0x168);
+
+    uint32_t buf1[8] = {};
+    uint32_t buf2[8] = {};
+
+    ext_006D23B0(buf1, 0, 0, 0, 0, 0, 0, 0, kOneHi);
+    ext_006D23B0(buf2, 0, kOneHi, 0, kOneHi, 0, kOneHi, 0, kOneHi);
+
+    void* r1 = ext_007873F0(base + 0x60, buf1);
+    void* r2 = ext_007873F0(base + 0x20, r1);
+    ext_007873F0(self, r2);
+
+    void* r4 = ext_007873F0(base + 0xC0, buf1);
+    void* r5 = ext_007873F0(base + 0xA0, r4);
+    ext_007873F0(base + 0x80, r5);
+
+    void* r7 = ext_007873F0(base + 0x40, buf1);
+    ext_007873F0(base + 0xE0, r7);
+
+    lift_field<int32_t>(self, 0x160) = 0;
+    lift_field<uint8_t>(self, 0x164) = 0;
+
+    void* r9 = ext_007873F0(base + 0x120, buf1);
+    ext_007873F0(base + 0x100, r9);
+
+    ext_007873F0(base + 0x140, buf2);
+
+    lift_field<uint8_t>(self, 0x1e8) = 0;
+    lift_field<int32_t>(self, 0x1ec) = 1;
+
+    ext_006D80A0(buf2);
+    ext_006D80A0(buf1);
+
+    return self;
+}
+} // namespace lift_006C1350
