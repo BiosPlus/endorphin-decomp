@@ -6564,3 +6564,35 @@ void __cdecl sub_00489A10(void* first, void* last) {
     }
 }
 } // namespace lift_00489A10
+
+// [0x00489290] sub_00489290 (136 bytes)
+namespace lift_00489290 {
+struct StdStringVal {
+    uint8_t raw[28];
+};
+
+extern void fn_00489130(StdStringVal* first, int32_t hole, int32_t bottom, StdStringVal val);
+
+// MSVCP80 std::string assign / copy-ctor / dtor, read from their IAT slots (thiscall).
+extern void* mem_00924FDC;
+extern void* mem_00924FE0;
+extern void* mem_00924FF4;
+
+using StringAssignFn = void*(__thiscall*)(void* self, const void* src);
+using StringCopyCtorFn = void*(__thiscall*)(void* self, const void* src);
+using StringDtorFn = void(__thiscall*)(void* self);
+
+// @name std::_Pop_heap<std::string>
+// @summary Assigns *first to *dest, adjusts the std::string max-heap in [first, last) with a copy of val, and destroys val.
+void fn_00489290(StdStringVal* first, StdStringVal* last, StdStringVal* dest, StdStringVal val) {
+    (*reinterpret_cast<StringAssignFn*>(&mem_00924FDC))(dest, first);
+
+    StdStringVal val_copy{};
+    (*reinterpret_cast<StringCopyCtorFn*>(&mem_00924FE0))(&val_copy, &val);
+
+    int32_t count = static_cast<int32_t>(last - first);
+    fn_00489130(first, 0, count, val_copy);
+
+    (*reinterpret_cast<StringDtorFn*>(&mem_00924FF4))(&val);
+}
+} // namespace lift_00489290
