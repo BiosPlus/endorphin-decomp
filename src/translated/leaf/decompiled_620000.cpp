@@ -8407,3 +8407,57 @@ bool __thiscall fn_006242F0(void* self, const int32_t* key_ptr, const float* vec
     return false;
 }
 } // namespace lift_006242F0
+
+// [0x00623600] sub_00623600 (207 bytes)
+namespace lift_00623600 {
+// @name Unknown::insertUniqueNamedEntry_00623600
+// @class Unknown
+// @summary Inserts a std::string-keyed entry into the map at +0x04 (keyed by name); throws if the key already exists, otherwise returns the result iterator's second word + 0x28.
+// @field Unknown +0x04 std::map<std::string,...> field_0x04
+
+// Known callee 0x006232B0: _Tree::FindInsertUnique (thiscall, self=map; stack: ret buffer, key).
+extern void* ext_006232B0(void* self, void* ret, const void* key);
+// Known callee 0x00622BA0: one-time guarded initializer; takes the name and returns the address of its static object.
+extern void* ext_00622BA0(const void* name);
+// Known callee 0x004142E0: builds the exception-style object (thiscall, one stack arg).
+extern void* ext_004142E0(void* self, const void* arg1);
+// Known callee 0x006A6DD2: IAT thunk forwarding to MSVCR80!_CxxThrowException.
+extern void ext_006A6DD2(void* exc, const void* throwInfo);
+
+// IAT slots for std::string copy-ctor / dtor (referenced for metadata only; RAII std::string replaces them).
+extern int mem_00924FE0;
+extern int mem_00924FF4;
+// IAT slot holding MSVCR80!_invalid_parameter_noinfo.
+extern int mem_00925134;
+// _ThrowInfo passed to _CxxThrowException (duplicate-key error).
+extern int mem_009D1278;
+
+void* fn_00623600(void* self, const std::string* name, const void* value) {
+    (void)&mem_00924FE0;
+    (void)&mem_00924FF4;
+    // The original also copies the 16-byte float4 at *value into a local that is never read; no observable effect, so not reproduced.
+    (void)value;
+
+    // pair<iterator,bool> result: word0 = iterator node, word1 = second, byte8 = bool success.
+    unsigned char ret[12] = {};
+    {
+        std::string key(*name);
+        ext_006232B0(static_cast<unsigned char*>(self) + 4, ret, &key);
+    }
+
+    if (lift_field<uint8_t>(ret, 8) == 0) {
+        // Key already present: build the exception object and throw.
+        alignas(8) unsigned char exc[0x20] = {};
+        ext_004142E0(exc, ext_00622BA0(name));
+        ext_006A6DD2(exc, &mem_009D1278);
+    }
+
+    const uint32_t iterWord = lift_field<uint32_t>(ret, 0);
+    const uint32_t second = lift_field<uint32_t>(ret, 4);
+    void* node = reinterpret_cast<void*>(static_cast<uintptr_t>(iterWord));
+    if (iterWord == 0 || second == lift_field<uint32_t>(node, 4)) {
+        (*reinterpret_cast<void (**)()>(&mem_00925134))();
+    }
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(second) + 0x28);
+}
+} // namespace lift_00623600
