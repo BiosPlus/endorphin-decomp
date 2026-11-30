@@ -4227,3 +4227,115 @@ void __thiscall fn_006A3500(void* self, void* iter_cont, uint8_t* where_ptr, con
     ext_005356C0(first, last, where_ptr);
 }
 } // namespace lift_006A3500
+
+// [0x006AB200]
+namespace lift_006AB200 {
+// @name Unknown::Destructor
+// @class Unknown
+// @summary Destroys child objects, clears maps and arrays, and tears down base/member subobjects.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x74 uint8_t field_0x74
+// @field Unknown +0x88 uint8_t field_0x88
+// @field Unknown +0x8C uint32_t* field_0x8C
+// @field Unknown +0x90 int32_t field_0x90
+// @field Unknown +0x9C uint8_t field_0x9C
+// @field Unknown +0xA0 uint32_t* field_0xA0
+// @field Unknown +0xA4 int32_t field_0xA4
+// @field Unknown +0xB0 uint8_t field_0xB0
+// @field Unknown +0xBC uint32_t field_0xBC
+// @field Unknown +0xCC uint32_t field_0xCC
+// @field Unknown +0xD4 uint32_t field_0xD4
+// @field Unknown +0xDC uint32_t field_0xDC
+// @field Unknown +0x108 uint8_t field_0x108
+// @field Unknown +0x174 void* field_0x174
+
+
+void ext_006A63B8(void* self);
+void ext_006AA890(void* self);
+void ext_0087275A(void* self, void* pos, void* key, void* value);
+void ext_0087278A(void* self);
+void ext_006A6790(void* self, int32_t new_size, int32_t grow_by);
+void ext_0087276C(void* self);
+void ext_006A5FF2(void* self);
+void ext_0087273C(void* self);
+void ext_006A6784(void* self);
+void ext_006A6310(void* self);
+void ext_006A60EE(void);
+
+extern uint32_t mem_009242FC;
+extern uint32_t mem_009242F4;
+
+static inline void call_vtable_slot(void* obj, uint32_t slot_offset, int32_t arg) {
+    if (!obj) return;
+    uint32_t vtable = *reinterpret_cast<uint32_t*>(obj);
+    uint32_t fn_addr = *reinterpret_cast<uint32_t*>(vtable + slot_offset);
+    using Fn = void (__thiscall*)(void*, int32_t);
+    reinterpret_cast<Fn>(fn_addr)(obj, arg);
+}
+
+void __thiscall fn_006AB200(void* self) {
+    *reinterpret_cast<uint32_t*>(self) = 0x00990BB4;
+
+    void* obj_174 = lift_field<void*>(self, 0x174);
+    call_vtable_slot(obj_174, 4, 1);
+
+    ext_006A63B8(reinterpret_cast<uint8_t*>(self) + 0xDC);
+    ext_006AA890(self);
+
+    uint32_t pos = lift_field<uint32_t>(self, 0xBC) ? 0xFFFFFFFFu : 0u;
+    if (pos != 0) {
+        using CtorDtor = void (__thiscall*)(void*);
+        auto str_ctor = reinterpret_cast<CtorDtor>(mem_009242FC);
+        auto str_dtor = reinterpret_cast<CtorDtor>(mem_009242F4);
+        do {
+            uint32_t local_str = 0;
+            void* local_obj = nullptr;
+            str_ctor(&local_str);
+            ext_0087275A(reinterpret_cast<uint8_t*>(self) + 0xB0, &pos, &local_str, &local_obj);
+            call_vtable_slot(local_obj, 4, 1);
+            str_dtor(&local_str);
+        } while (pos != 0);
+    }
+
+    ext_0087278A(reinterpret_cast<uint8_t*>(self) + 0xB0);
+
+    int32_t count_a4 = lift_field<int32_t>(self, 0xA4);
+    for (int32_t i = 0; i < count_a4; ++i) {
+        if (i < 0 || i >= lift_field<int32_t>(self, 0xA4)) {
+            ext_006A60EE();
+            return;
+        }
+        void** arr_a0 = lift_field<void**>(self, 0xA0);
+        call_vtable_slot(arr_a0[i], 0, 1);
+    }
+
+    ext_006A6790(reinterpret_cast<uint8_t*>(self) + 0x9C, 0, -1);
+
+    int32_t count_90 = lift_field<int32_t>(self, 0x90);
+    for (int32_t i = 0; i < count_90; ++i) {
+        if (i < 0 || i >= lift_field<int32_t>(self, 0x90)) {
+            ext_006A60EE();
+            return;
+        }
+        void** arr_8c = lift_field<void**>(self, 0x8C);
+        call_vtable_slot(arr_8c[i], 4, 1);
+    }
+
+    ext_0087276C(reinterpret_cast<uint8_t*>(self) + 0x108);
+
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0xDC) = 0x0092A23C;
+    ext_006A5FF2(reinterpret_cast<uint8_t*>(self) + 0xDC);
+
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0xD4) = 0x0092A23C;
+    ext_006A5FF2(reinterpret_cast<uint8_t*>(self) + 0xD4);
+
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0xCC) = 0x0092A23C;
+    ext_006A5FF2(reinterpret_cast<uint8_t*>(self) + 0xCC);
+
+    ext_0087273C(reinterpret_cast<uint8_t*>(self) + 0xB0);
+    ext_006A6784(reinterpret_cast<uint8_t*>(self) + 0x9C);
+    ext_006A6784(reinterpret_cast<uint8_t*>(self) + 0x88);
+    ext_006A6784(reinterpret_cast<uint8_t*>(self) + 0x74);
+    ext_006A6310(self);
+}
+} // namespace lift_006AB200
