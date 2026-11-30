@@ -846,3 +846,69 @@ void* fn_0076A8C0(void* self, void* target, Block32 block, const char* name) {
     return state;
 }
 } // namespace lift_0076A8C0
+
+// [0x00764740]
+namespace lift_00764740 {
+extern void* __thiscall ext_006BAA50(void* self, void* out);
+extern void* __thiscall ext_006B9E60(void* self, void* arg);
+extern void __thiscall ext_006B9D70(void* self);
+extern uint8_t __thiscall ext_006BA3D0(void* self, const char* needle, const char* replacement, uint32_t offset);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern void* __cdecl ext_006FE4B0(void* out, const char* path, char keepExt);
+
+extern int mem_009252A8;
+extern int mem_0092525C;
+
+extern const char mem_00AAEBB0;
+extern const char mem_00AAEBB8;
+extern const char mem_00AAEB4C;
+extern const char mem_00AAEB90;
+extern const char mem_00AAEB94;
+extern const char mem_00AAEB5C;
+
+namespace {
+using FnFopen = void*(__cdecl*)(const char* filename, const char* mode);
+using FnFprintf = int(__cdecl*)(void* stream, const char* format);
+}  // namespace
+
+// @name Unknown::openAndWriteHeader_00764740
+// @class Unknown
+// @summary Copies and transforms a path string at +0xb4/+0x100, opens the file at +0xb0, updates the path to its base name, and writes initial header lines via fprintf.
+// @field Unknown +0xb0 void* field_0xb0
+// @field Unknown +0xb4 uint8_t field_0xb4
+// @field Unknown +0x100 uint8_t field_0x100
+uint8_t __thiscall fn_00764740(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+    alignas(8) uint8_t tmpStr1[0x50];
+    void* copied = ext_006BAA50(base + 0xb4, tmpStr1);
+    void* pathObj = base + 0x100;
+    ext_006B9E60(pathObj, copied);
+    ext_006B9D70(tmpStr1);
+
+    if (ext_006BA3D0(pathObj, &mem_00AAEBB0, &mem_00AAEBB8, 0) == 0) {
+        return 0;
+    }
+
+    auto fopenFn = *reinterpret_cast<FnFopen*>(&mem_009252A8);
+    const char* path = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(pathObj)));
+    void* fp = fopenFn(path, &mem_00AAEB4C);
+    *reinterpret_cast<void**>(base + 0xb0) = fp;
+    if (fp == nullptr) {
+        return 0;
+    }
+
+    alignas(8) uint8_t tmpStr2[0x50];
+    const char* path2 = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(pathObj)));
+    void* baseName = ext_006FE4B0(tmpStr2, path2, 1);
+    ext_006B9E60(pathObj, baseName);
+    ext_006B9D70(tmpStr2);
+
+    auto fprintfFn = *reinterpret_cast<FnFprintf*>(&mem_0092525C);
+    fprintfFn(*reinterpret_cast<void**>(base + 0xb0), &mem_00AAEB90);
+    fprintfFn(*reinterpret_cast<void**>(base + 0xb0), &mem_00AAEB94);
+    fprintfFn(*reinterpret_cast<void**>(base + 0xb0), &mem_00AAEB5C);
+    fprintfFn(*reinterpret_cast<void**>(base + 0xb0), &mem_00AAEB90);
+
+    return 1;
+}
+} // namespace lift_00764740
