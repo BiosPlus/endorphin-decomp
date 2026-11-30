@@ -825,3 +825,44 @@ bool fn_00755D70(void* self, void* argA, int32_t argB) {
     return true;
 }
 } // namespace lift_00755D70
+
+// [0x00754760]
+namespace lift_00754760 {
+// @name initAndRegisterDynamicArrays
+// @summary Allocates two DynamicArray objects (element sizes 0x20 and 0x04), inserts two zero elements into the second, and registers both in two StringMaps under key.
+// @field DynamicArray +0x00 int32_t count
+// @field DynamicArray +0x14 void* ptr_to_0x10
+
+
+extern void* ext_006A5C62(uint32_t size);
+extern void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+extern void __thiscall ext_00782D90(void* self, const char* key, uint32_t value);
+
+bool __stdcall fn_00754760(const char* key, void* map1, void* map2) {
+    void* arr1 = ext_006A5C62(0x18);
+    if (arr1 != nullptr) {
+        ext_006D2130(arr1, 0x10, 0x20);
+        lift_field<void*>(arr1, 0x14) = static_cast<uint8_t*>(arr1) + 0x10;
+    }
+
+    void* arr2 = ext_006A5C62(0x18);
+    if (arr2 != nullptr) {
+        ext_006D2130(arr2, 0x10, 0x04);
+        lift_field<void*>(arr2, 0x14) = static_cast<uint8_t*>(arr2) + 0x10;
+    }
+
+    if (arr1 == nullptr || arr2 == nullptr) {
+        return false;
+    }
+
+    uint32_t zero = 0;
+    ext_006D2170(arr2, lift_field<int32_t>(arr2, 0x00), &zero);
+    zero = 0;
+    ext_006D2170(arr2, lift_field<int32_t>(arr2, 0x00), &zero);
+
+    ext_00782D90(map1, key, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arr1)));
+    ext_00782D90(map2, key, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arr2)));
+    return true;
+}
+} // namespace lift_00754760
