@@ -3458,3 +3458,69 @@ int32_t fn_007D6CF0(int32_t idx, void* obj, uint8_t* out, uintptr_t a4, uintptr_
     return total;
 }
 } // namespace lift_007D6CF0
+
+// [0x007DC8F0] sub_007DC8F0 (316 bytes)
+namespace lift_007DC8F0 {
+// Known callee 0x007DC8C0: SearchKeyedTable16 (fastcall: p in ECX, key in EDX)
+extern uint8_t* __fastcall ext_007DC8C0(uint8_t* p, int32_t key);
+extern void ext_007D5870(uint32_t a0, void* a1, void* a2);
+extern void ext_007D58E0(uint32_t a0, void* a1, void* a2);
+extern void ext_007D5950(uint32_t a0, void* a1, void* a2);
+// Known callee 0x006A745E: stack-cookie check tail (boilerplate; referenced, not called)
+extern void ext_006A745E();
+
+extern uint8_t mem_00928B5D;
+extern const char mem_0099EBD0[];
+extern const char mem_0099EBA0[];
+extern const char mem_0099EB74[];
+extern int mem_00AA7E40;   // stack cookie global (boilerplate)
+extern int mem_00925218;   // IAT slot MSVCR80!sprintf
+
+typedef int (*SprintfFn)(char*, const char*, ...);
+
+// @name ReportMcdError
+// @class <none>
+// @summary Formats "Mcd function %s (in file %s at line %d): %s%s" into a 512-byte local buffer
+//          (appending a no-repeat note when the entry count is 1), then dispatches the buffer to
+//          one of three handlers selected by the entry's kind field.
+// @field <none> +0x02 int16_t kind
+// @field <none> +0x04 int16_t count
+// @field <none> +0x08 uint32_t text
+void fn_007DC8F0(int32_t arg1, const char* arg2, const char* arg3, int32_t arg4,
+                 uint8_t* arg5, int32_t arg6, void* arg7) {
+    (void)arg4;
+
+    char buf[0x200];
+
+    (void)&mem_00AA7E40; // stack cookie global; the /GS check itself is ext_006A745E
+    (void)&ext_006A745E; // cookie-check tail; not called (it needs the cookie in ECX)
+
+    uint8_t* r = ext_007DC8C0(arg5, arg1);
+
+    buf[0] = static_cast<char>(mem_00928B5D);
+    std::memset(buf + 1, 0, 0x1ff);
+
+    const uint32_t idx = static_cast<uint32_t>(arg1) - 1u;
+    const char* msg = (idx <= 0x22u)
+        ? reinterpret_cast<const char*>(static_cast<uintptr_t>(lift_field<uint32_t>(r, 8)))
+        : mem_0099EBD0;
+
+    const int16_t count = lift_field<int16_t>(r, 4);
+    if (count > 0) {
+        (*reinterpret_cast<SprintfFn*>(&mem_00925218))(buf, mem_0099EBA0, arg2,
+            reinterpret_cast<const char*>(arg5), arg6, msg, arg3);
+
+        if (count == 1) {
+            char* dst = buf + std::strlen(buf);
+            std::memcpy(dst, mem_0099EB74, 0x2c);
+        }
+
+        switch (lift_field<int16_t>(r, 2)) {
+            case 0: ext_007D5950(0, arg7, buf); break;
+            case 1: ext_007D58E0(0, arg7, buf); break;
+            case 2: ext_007D5870(0, arg7, buf); break;
+            default: break;
+        }
+    }
+}
+} // namespace lift_007DC8F0
