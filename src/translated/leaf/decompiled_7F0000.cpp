@@ -2098,3 +2098,60 @@ int32_t __cdecl sub_007FAF80(void* arg0, void* arg1) {
     return 1;
 }
 } // namespace lift_007FAF80
+
+// [0x007F7A30]
+namespace lift_007F7A30 {
+// @name findRootHybrid
+// @summary Hybrid Newton-Raphson and regula falsi/secant root finder for a polynomial
+
+extern double mem_0099EDE0;
+
+float sub_007F7A30(float x1, float x2, float f1, float f2, int degree, const float* poly, const float* deriv) {
+    float x = (x1 * f2 - x2 * f1) / (f2 - f1);
+    float dx_prev = 0.0f;
+
+    for (int iter = 23; iter > 0; --iter) {
+        float f = poly[degree];
+        for (int i = degree; i > 0; --i) {
+            f = f * x + poly[i - 1];
+        }
+
+        if (f * f1 <= 0.0f) {
+            x2 = x;
+            f2 = f;
+        } else {
+            if (f * f2 > 0.0f) {
+                return 0.0f;
+            }
+            x1 = x;
+            f1 = f;
+        }
+
+        float df = deriv[degree - 1];
+        for (int i = degree - 1; i > 0; --i) {
+            df = df * x + deriv[i - 1];
+        }
+
+        int df_pos = (df > 0.0f) ? 1 : 0;
+        int out_hi = (((x - x1) * df - f) > 0.0f) ? 1 : 0;
+        int out_lo = (((x - x2) * df - f) > 0.0f) ? 1 : 0;
+
+        float x_new;
+        if (out_hi != df_pos || out_lo != df_pos) {
+            x_new = (x2 * f1 - x1 * f2) / (f1 - f2);
+        } else {
+            x_new = x - f / df;
+        }
+
+        float dx = x - x_new;
+        x = x_new;
+
+        if ((double)(dx * dx) <= (double)(x * x) * mem_0099EDE0) {
+            break;
+        }
+        (void)dx_prev;
+    }
+
+    return x;
+}
+} // namespace lift_007F7A30
