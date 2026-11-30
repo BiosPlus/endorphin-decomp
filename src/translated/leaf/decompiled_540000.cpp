@@ -4108,3 +4108,66 @@ void fn_005419F0(void* self, float arg1, float arg2) {
     }
 }
 } // namespace lift_005419F0
+
+// [0x00549A30] sub_00549A30 (289 bytes)
+namespace lift_00549A30 {
+// Known callee 0x0063E018: thunk_GLU32_gluPartialDisk (IAT jump thunk forwarding to GLU32!gluPartialDisk.)
+extern void __stdcall ext_0063E018(void* quad, double inner, double outer, int slices, int loops,
+                                       double start, double sweep);
+// OPENGL32 / GLU32 IAT slots (the stored value is the function pointer).
+extern void* mem_00925490; // glBegin
+extern void* mem_0092548C; // glVertex3f
+extern void* mem_00925488; // glEnd
+extern void* mem_00925414; // glPushMatrix
+extern void* mem_00925404; // glPopMatrix
+extern void* mem_009253D0; // glTranslatef
+// RDATA double constants.
+extern double mem_00956A88; // 0.7070000171661377
+extern double mem_00956D28; // 45.0
+
+// @name Unknown::drawLineWithPartialDisks
+// @class Unknown
+// @summary Draws a GL_LINES segment between two points derived from (a, b), then two translated GLU partial disks using the quadric at self+0x24.
+// @field Unknown +0x24 void* field_0x24
+void fn_00549A30(void* self, float a, float b) {
+    using GlBeginFn = void(__stdcall*)(GLenum);
+    using GlVertex3fFn = void(__stdcall*)(float, float, float);
+    using GlNoArgFn = void(__stdcall*)();
+    using GlTranslatefFn = void(__stdcall*)(float, float, float);
+
+    // Load IAT slots as function pointers.
+    auto glBegin = *reinterpret_cast<GlBeginFn*>(&mem_00925490);
+    auto glVertex3f = *reinterpret_cast<GlVertex3fFn*>(&mem_0092548C);
+    auto glEnd = *reinterpret_cast<GlNoArgFn*>(&mem_00925488);
+    auto glPushMatrix = *reinterpret_cast<GlNoArgFn*>(&mem_00925414);
+    auto glPopMatrix = *reinterpret_cast<GlNoArgFn*>(&mem_00925404);
+    auto glTranslatef = *reinterpret_cast<GlTranslatefFn*>(&mem_009253D0);
+
+    // Intermediate values; x87 arithmetic is done in double and rounded to float on store.
+    const float c = static_cast<float>(static_cast<double>(b) * mem_00956A88);
+    const float d = static_cast<float>(static_cast<double>(a) - static_cast<double>(c));
+    const float e = static_cast<float>(static_cast<double>(d) - static_cast<double>(c));
+
+    void* quad = lift_field<void*>(self, 0x24);
+    const double radius = static_cast<double>(b);
+    const double full_angle = mem_00956D28; // 45.0
+
+    // Line segment between (c, d) and (d, c) in the z=0 plane.
+    glBegin(1); // GL_LINES
+    glVertex3f(c, d, 0.0f);
+    glVertex3f(d, c, 0.0f);
+    glEnd();
+
+    // First disk, offset along Y by e.
+    glPushMatrix();
+    glTranslatef(0.0f, e, 0.0f);
+    ext_0063E018(quad, radius, radius, 8, 1, 0.0, full_angle);
+    glPopMatrix();
+
+    // Second disk, offset along X by e, with start angle 45 degrees.
+    glPushMatrix();
+    glTranslatef(e, 0.0f, 0.0f);
+    ext_0063E018(quad, radius, radius, 8, 1, full_angle, full_angle);
+    glPopMatrix();
+}
+} // namespace lift_00549A30
