@@ -8864,3 +8864,71 @@ void __thiscall fn_00625DE0(void* self) {
     }
 }
 } // namespace lift_00625DE0
+
+// [0x00625F60]
+namespace lift_00625F60 {
+extern void ext_00625DE0(void* self);
+extern void ext_00673C20(void* self);
+
+// MSVCR80!_invalid_parameter_noinfo (IAT slot at 0x00925134; does not return)
+extern void (*mem_00925134)(void);
+
+// @name Unknown::scanAndMarkFlagged_00625F60
+// @class Unknown
+// @summary Walks the circular list at this->+0x38->+0x598 and, for each entry whose owner differs from this+0x28, records the owner in this+0x34 and calls markFlagIfPayloadContained until this+0x30 is set.
+// @field Unknown +0x28 uint8_t* field_0x28
+// @field Unknown +0x30 uint8_t field_0x30
+// @field Unknown +0x34 uint8_t* field_0x34
+// @field Unknown +0x38 uint8_t* field_0x38
+void fn_00625F60(void* self) {
+    struct Iter {
+        uint8_t* cursor;
+        uint8_t* current;
+    };
+
+    // Invalid-parameter path (IAT call; noreturn in the original).
+    auto invalid_param = []() {
+        mem_00925134();
+        std::abort();
+    };
+
+    // head = this->+0x38 + 0x598 : sentinel head of the circular list
+    uint8_t* head = lift_field<uint8_t*>(self, 0x38) + 0x598;
+    // first = head->+4 ; current = first->next(+0)
+    uint8_t* first = lift_field<uint8_t*>(head, 0x4);
+    uint8_t* current = lift_field<uint8_t*>(first, 0x0);
+
+    lift_field<uint8_t>(self, 0x30) = 0;
+
+    Iter it{head, current};
+
+    for (;;) {
+        // Iterator cursor must be the head sentinel.
+        if (it.cursor == nullptr || it.cursor != head) {
+            invalid_param();
+        }
+
+        // Wrapped back around to the first entry: done.
+        if (it.current == first) {
+            return;
+        }
+
+        if (it.current == lift_field<uint8_t*>(it.cursor, 0x4)) {
+            invalid_param();
+        }
+
+        uint8_t* owner = lift_field<uint8_t*>(it.current, 0x28);
+        lift_field<uint8_t*>(self, 0x34) = owner;
+
+        if (lift_field<uint8_t*>(self, 0x28) != owner) {
+            ext_00625DE0(self);
+            if (lift_field<uint8_t>(self, 0x30) != 0) {
+                return;
+            }
+        }
+
+        // Advance the (cursor, current) iterator pair.
+        ext_00673C20(&it);
+    }
+}
+} // namespace lift_00625F60
