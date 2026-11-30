@@ -5211,3 +5211,47 @@ void __thiscall fn_00587210(void* self, float* arg1, void* arg2) {
     ext_00586D00(self);
 }
 } // namespace lift_00587210
+
+// [0x00587920]
+namespace lift_00587920 {
+// @name Node::addChild
+// @class Node
+// @summary Adds a child node, optionally appending to the list at +0x6c, sets its parent, inserts it uniquely into +0x7c, updates depths, and sets its sibling index at +0x9c.
+// @field Node +0x6c uint8_t[] field_0x6c
+// @field Node +0x7c uint8_t[] childrenVector
+// @field Node +0x80 uint32_t childrenBegin
+// @field Node +0x84 uint32_t childrenEnd
+// @field Node +0x98 uint32_t depth
+// @field Node +0x9c int32_t siblingIndex
+
+extern void __thiscall ext_0041A920(void* self, void* valuePtr);
+extern void __thiscall ext_00587450(void* self, void* parent);
+extern void __thiscall ext_005A6300(void* self, const void* target);
+extern void __thiscall ext_00586030(void* self, uint32_t depth);
+
+void __thiscall fn_00587920(void* self, void* child, uint8_t addToList) {
+    if (!child) {
+        return;
+    }
+
+    if (addToList != 0) {
+        ext_0041A920(static_cast<uint8_t*>(self) + 0x6c, &child);
+    }
+
+    ext_00587450(child, self);
+
+    void* childrenVec = static_cast<uint8_t*>(self) + 0x7c;
+    ext_005A6300(childrenVec, &child);
+
+    uint32_t depth = lift_field<uint32_t>(self, 0x98);
+    ext_00586030(child, depth + 1);
+
+    uint32_t begin = lift_field<uint32_t>(childrenVec, 0x4);
+    int32_t count = 0;
+    if (begin != 0) {
+        uint32_t end = lift_field<uint32_t>(childrenVec, 0x8);
+        count = static_cast<int32_t>(end - begin) >> 2;
+    }
+    lift_field<int32_t>(child, 0x9c) = count;
+}
+} // namespace lift_00587920
