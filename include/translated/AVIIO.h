@@ -10,7 +10,7 @@
 // Recovered field layout for AVIIO:
 namespace lifted_layout {
 struct AVIIO_Fields {
-    // +0x0   void*                    vtable  (evidence: 0x00401D00, 0x00477EA0, 0x0065C6D0, 0x0065CB50)
+    // +0x0   void*                    vtable  (evidence: 0x00401D00, 0x00477EA0, 0x0065C6D0, 0x0065CB50, 0x0065CCE0)
     // +0x5C  int32_t                  field_0x5C  (evidence: 0x00402220, 0x00402300)
     // +0x60  int32_t                  field_0x60  (evidence: 0x00402300) // CONFLICT: multiple definitions at +0x60
     // +0x60  int32_t                  frame_count  (evidence: 0x00402220) // CONFLICT: multiple definitions at +0x60

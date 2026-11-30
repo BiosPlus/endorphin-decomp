@@ -317,3 +317,162 @@ extern void __fastcall fn_0065C6D0(void* self, void* edx, const char* filename, 
     (*reinterpret_cast<StringDtorFn*>(&mem_00924FF4))(str_buf, nullptr);
 }
 } // namespace lift_0065C6D0
+
+// [0x0065CCE0]
+namespace lift_0065CCE0 {
+// @name AVIIO::vfunc_2
+// @class AVIIO
+// @summary Parses a buffer into a document, validates its version (must be below 0x12), gathers matching entries and dispatches them through vfunc_1.
+// @field AVIIO +0x0 void* vtable
+
+extern uint32_t mem_00A9F8E8;
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924EAC;
+extern uint32_t mem_00924FF4;
+
+extern void __fastcall ext_00870E10(void* self);
+extern void __fastcall ext_00870E30(void* self);
+extern void* __fastcall ext_008726F0(void* self, uint32_t edx, const char* data, uint32_t len);
+extern uint32_t __fastcall ext_0063EFE0(void* self, uint32_t edx, const char* name);
+extern void __cdecl ext_0053F5F0(int32_t* out_val, uint32_t* entry_ptr);
+extern void* __cdecl ext_00404F00(void* out_str, int32_t value);
+extern void __fastcall ext_0065C770(void* self, uint32_t edx, void* node, int32_t code, void* msg);
+extern void __cdecl ext_006A6DD2(void* exc, void* throw_info);
+extern uint32_t __fastcall ext_0063F530(void* self, uint32_t edx, const char* name, uint32_t a, uint32_t b);
+extern void* __fastcall ext_006A0670(void* self, uint32_t edx);
+extern void __fastcall ext_00698390(void* self, uint32_t edx, const char* text);
+extern uint8_t __fastcall ext_0065CCA0(void* self, uint32_t edx);
+extern uint8_t __fastcall ext_00698240(void* self, uint32_t edx, void* str);
+extern void __fastcall ext_005577A0(void* self, uint32_t edx);
+
+using cstr_fn = const char* (__fastcall*)(void*, uint32_t);
+using size_fn = uint32_t (__fastcall*)(void*, uint32_t);
+using ctor_fn = void (__fastcall*)(void*, uint32_t, const char*);
+using dtor_fn = void (__fastcall*)(void*, uint32_t);
+using vfn_fn = void (__fastcall*)(void*, uint32_t, uint32_t);
+
+static void* as_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+template <typename F>
+static F slot(uint32_t v) {
+    return reinterpret_cast<F>(static_cast<uintptr_t>(v));
+}
+
+static bool is_sentinel(uint32_t val) {
+    return val == 0x00B53A34u || val == 0x00B53B30u ||
+           val == 0x00B53AB0u || val == 0x00B53A70u ||
+           val == 0x00B53AF0u;
+}
+
+// Calls vtable[index](obj, 0, arg) with thiscall-style dispatch.
+static void call_vfunc(void* obj, uint32_t index, uint32_t arg) {
+    uintptr_t* vtbl = *reinterpret_cast<uintptr_t**>(obj);
+    reinterpret_cast<vfn_fn>(vtbl[index])(obj, 0, arg);
+}
+
+// Runs the literal-keyed lookup on a scratch object and returns the bool result.
+static uint8_t string_check(void* scratch, uint32_t literal, void* s1) {
+    ext_006A0670(scratch, 0);
+    ext_00698390(scratch, 0, reinterpret_cast<const char*>(static_cast<uintptr_t>(literal)));
+    uint8_t res = 0;
+    if (ext_0065CCA0(scratch, 0) != 0) {
+        res = ext_00698240(scratch, 0, s1);
+    }
+    ext_005577A0(scratch, 0);
+    return res;
+}
+
+extern bool __fastcall fn_0065CCE0(void* self, uint32_t edx, const char* arg1, const char* arg2, uint32_t arg3) {
+    (void)edx;
+    uint32_t len = arg3;
+    if (len == 0) {
+        len = static_cast<uint32_t>(std::strlen(arg1));
+    }
+
+    uint8_t parser[0x20];
+    ext_00870E10(parser);
+
+    uint8_t scratch[0x20];   // +0x1C slot in the asm frame
+    uint8_t s1[0x20];        // +0x3C slot: std::string
+    uint8_t exc[0x20];       // +0x78 slot: exception object
+
+    void* doc1 = ext_008726F0(parser, 0, arg1, len);
+    uint32_t root = lift_field<uint32_t>(doc1, 0x78);
+    if (root == 0) {
+        root = 0x00B53B30u;
+    }
+
+    const char* key = reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F8E8));
+    uint32_t entry = ext_0063EFE0(as_ptr(root), 0, key);
+
+    bool found = !is_sentinel(entry);
+    if (found) {
+        int32_t version_s = 0;
+        uint32_t entry_slot = entry;
+        ext_0053F5F0(&version_s, &entry_slot);
+        uint32_t version = static_cast<uint32_t>(version_s);
+
+        if (version > 0x12u) {
+            // Build an error message and throw.
+            void* fs = ext_00404F00(scratch, static_cast<int32_t>(version));
+            const char* msg_c = slot<cstr_fn>(mem_00924FF0)(fs, 0);
+            slot<ctor_fn>(mem_00924FE4)(s1, 0, msg_c);
+            ext_0065C770(exc, 0, as_ptr(root), 10, s1);
+            ext_006A6DD2(exc, as_ptr(0x00A14D3Cu));
+            return true;
+        }
+
+        if (version < 0x12u) {
+            slot<ctor_fn>(mem_00924FE4)(s1, 0, arg1);
+
+            uint8_t hit = 0;
+            if (version < 9u) {
+                hit = string_check(scratch, 0x00B58E1Cu, s1);
+            }
+            if (version < 0x0Eu) {
+                hit |= string_check(scratch, 0x00B58E38u, s1);
+            }
+            if (version < 0x11u) {
+                hit |= string_check(scratch, 0x00B58E54u, s1);
+            }
+
+            if (hit != 0) {
+                uint32_t sz = slot<size_fn>(mem_00924EAC)(s1, 0);
+                const char* c = slot<cstr_fn>(mem_00924FF0)(s1, 0);
+                void* doc2 = ext_008726F0(parser, 0, c, sz);
+                uint32_t root2 = lift_field<uint32_t>(doc2, 0x78);
+                if (root2 == 0) {
+                    root2 = 0x00B53B30u;
+                }
+                call_vfunc(static_cast<void*>(self), 1, root2);
+                call_vfunc(doc2, 0, 1);
+                slot<dtor_fn>(mem_00924FF4)(s1, 0);
+                call_vfunc(doc1, 0, 1);
+                ext_00870E30(parser);
+                return true;
+            }
+            slot<dtor_fn>(mem_00924FF4)(s1, 0);
+        }
+    }
+
+    // Tail: optional secondary lookup keyed by arg2, then dispatch.
+    if (arg2 != nullptr) {
+        uint32_t r = ext_0063F530(as_ptr(root), 0, arg2, 0, 1);
+        if (is_sentinel(r)) {
+            r = 0x00B53B30u;
+        }
+        if (!is_sentinel(r)) {
+            call_vfunc(static_cast<void*>(self), 1, r);
+        }
+    } else {
+        call_vfunc(static_cast<void*>(self), 1, root);
+    }
+
+    call_vfunc(doc1, 0, 1);
+    ext_00870E30(parser);
+    return true;
+}
+} // namespace lift_0065CCE0
