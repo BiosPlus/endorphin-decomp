@@ -3624,3 +3624,72 @@ void* __thiscall fn_00789CA0(void* self, const char* key) {
     return entry;
 }
 } // namespace lift_00789CA0
+
+// [0x00784570] sub_00784570 (165 bytes)
+namespace lift_00784570 {
+extern int mem_00B60930;
+extern int mem_00B60934;
+extern int mem_00B60938;
+extern int mem_00B6093C;
+extern int mem_00B60940;
+extern int mem_00B60944;
+extern int mem_00B60948;
+extern int mem_00B6094C;
+extern int mem_00B60950;
+extern int mem_00B60954;
+extern int mem_00B60958;
+extern int mem_00B6095C;
+extern int mem_00B60960;
+extern int mem_00B60964;
+extern int mem_00B60968;
+extern int mem_00B6096C;
+extern int mem_00B60970;
+extern int mem_00B60974;
+extern int mem_00B60978;
+extern int mem_00B6097C;
+extern int mem_00B60980;
+extern int mem_00B60984;
+extern int mem_00B60988;
+extern int mem_00B60990;
+extern int mem_00B60994;
+extern int mem_00B60998;
+extern int mem_00B6099C;
+extern int mem_00B609A0;
+extern int mem_00B609A4;
+
+// @name ResetStaticGlobalBlock_00784570
+// @summary Zeroes the static global block at 0x00B60930..0x00B609A4 (with -1, 1, and 0xFF sentinels at a few slots, and byte-wide stores at 0x00B60998 and 0x00B609A4).
+void fn_00784570(void* self) {
+    (void)self;
+
+    *reinterpret_cast<uint32_t*>(&mem_00B60930) = 0;
+    *reinterpret_cast<uint32_t*>(&mem_00B60934) = 0;
+    *reinterpret_cast<uint32_t*>(&mem_00B60938) = 0;
+    *reinterpret_cast<uint32_t*>(&mem_00B6093C) = 0;
+    *reinterpret_cast<uint32_t*>(&mem_00B60940) = 0;
+    *reinterpret_cast<uint32_t*>(&mem_00B60944) = 0;
+    *reinterpret_cast<uint32_t*>(&mem_00B60948) = 0;
+    *reinterpret_cast<uint32_t*>(&mem_00B6094C) = 0;
+    *reinterpret_cast<uint32_t*>(&mem_00B60950) = 0;
+    *reinterpret_cast<uint32_t*>(&mem_00B60954) = 0;
+    *reinterpret_cast<uint32_t*>(&mem_00B60958) = 0;
+    *reinterpret_cast<uint32_t*>(&mem_00B6095C) = 0;
+    *reinterpret_cast<uint32_t*>(&mem_00B60960) = 0;
+    *reinterpret_cast<uint32_t*>(&mem_00B60964) = 0;
+    *reinterpret_cast<uint32_t*>(&mem_00B60968) = 0;
+    *reinterpret_cast<uint32_t*>(&mem_00B6096C) = 0;
+    *reinterpret_cast<uint32_t*>(&mem_00B60970) = 0;
+    *reinterpret_cast<uint32_t*>(&mem_00B60974) = 0xFFFFFFFFu;
+    *reinterpret_cast<uint32_t*>(&mem_00B60978) = 0;
+    *reinterpret_cast<uint32_t*>(&mem_00B6097C) = 1;
+    *reinterpret_cast<uint32_t*>(&mem_00B60980) = 1;
+    *reinterpret_cast<uint32_t*>(&mem_00B60984) = 0;
+    *reinterpret_cast<uint32_t*>(&mem_00B60988) = 0;
+    *reinterpret_cast<uint32_t*>(&mem_00B60990) = 0;
+    *reinterpret_cast<uint32_t*>(&mem_00B60994) = 0;
+    *reinterpret_cast<uint8_t*>(&mem_00B60998) = 0;
+    *reinterpret_cast<uint32_t*>(&mem_00B6099C) = 0xFF;
+    *reinterpret_cast<uint32_t*>(&mem_00B609A0) = 0;
+    *reinterpret_cast<uint8_t*>(&mem_00B609A4) = 0;
+}
+} // namespace lift_00784570
