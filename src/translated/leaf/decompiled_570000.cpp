@@ -7549,3 +7549,74 @@ void __thiscall sub_00577600(void* self, uint32_t arg1) {
     reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4)(local_str);
 }
 } // namespace lift_00577600
+
+// [0x00573550]
+namespace lift_00573550 {
+// @name Unknown::splitAndDispatchKey_00573550
+// @summary Splits an input string, trims the last segment, splits it into two parts, uppercases the first character of the first part, and dispatches it via collectUniqueKeyAndDispatch_00587A20.
+
+
+extern void* __thiscall ext_00573430(void* this_ptr, const void* src);
+extern uint32_t ext_00665570(uint32_t a1, void* a2, void* self);
+extern void ext_006649D0(void* self);
+extern void ext_00664560(void* src, void* delim, void* dstA, void* dstB);
+extern void* ext_00664F50(void* self);
+extern void __thiscall ext_00587A20(void* self, const void* key);
+extern void __thiscall ext_004026E0(void* this_ptr);
+
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF4;
+extern const char* mem_00925134;
+extern uint32_t mem_00924FE0;
+extern uint32_t mem_00924FE8;
+extern uint32_t mem_00924FDC;
+
+struct VecStringLayout {
+    uint32_t proxy;
+    std::string* begin;
+    std::string* end;
+    std::string* cap;
+};
+
+void __stdcall fn_00573550(void* self, uint32_t a2) {
+    (void)mem_00924FE4;
+    (void)mem_00924FF4;
+    (void)mem_00924FE0;
+    (void)mem_00924FE8;
+    (void)mem_00924FDC;
+
+    VecStringLayout vec{};
+    ext_00573430(&vec, nullptr);
+
+    std::string delim1(reinterpret_cast<const char*>(0x0092B4B0));
+    ext_00665570(a2, &delim1, &vec);
+
+    std::string* esi = vec.begin;
+    std::string* ebp = vec.end;
+    int32_t count = 0;
+    if (esi != nullptr) {
+        count = static_cast<int32_t>(reinterpret_cast<uintptr_t>(ebp) - reinterpret_cast<uintptr_t>(esi)) / 28;
+    }
+    uint32_t idx = static_cast<uint32_t>(count - 1);
+    if (esi == nullptr || idx >= static_cast<uint32_t>(count)) {
+        // _invalid_parameter_noinfo
+        (void)mem_00925134;
+        esi = vec.begin;
+    }
+
+    std::string last_part(*reinterpret_cast<std::string*>(reinterpret_cast<uintptr_t>(esi) + idx * 28));
+    ext_006649D0(&last_part);
+
+    std::string dstA;
+    std::string dstB;
+    std::string delim2(reinterpret_cast<const char*>(0x0092AB70));
+    ext_00664560(&last_part, &delim2, &dstA, &dstB);
+
+    void* uppered = ext_00664F50(&dstA);
+    dstA = *reinterpret_cast<std::string*>(uppered);
+
+    ext_00587A20(self, &dstA);
+
+    ext_004026E0(&vec);
+}
+} // namespace lift_00573550
