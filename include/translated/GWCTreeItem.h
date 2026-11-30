@@ -9,10 +9,10 @@
 namespace lifted_layout {
 struct GWCTreeItem_Fields {
     // +0x4   void*                    field_0x04  (evidence: 0x006AF530, 0x006AF670)
-    // +0x14  void*                    treeCtrl  (evidence: 0x006AF530, 0x006AF670)
+    // +0x14  void*                    treeCtrl  (evidence: 0x006AF530, 0x006AF670, 0x006AF770)
     // +0x1C  void*                    m_parent  (evidence: 0x006A8660)
-    // +0x50  uint8_t[0x14]            childrenArray  (evidence: 0x006AF530, 0x006AF670)
-    // +0x54  void**                   childrenData  (evidence: 0x006AF530, 0x006AF670)
-    // +0x58  int32_t                  childrenCount  (evidence: 0x006AF530, 0x006AF670)
+    // +0x50  uint8_t[0x14]            childrenArray  (evidence: 0x006AF530, 0x006AF670, 0x006AF770)
+    // +0x54  void**                   childrenData  (evidence: 0x006AF530, 0x006AF670, 0x006AF770)
+    // +0x58  int32_t                  childrenCount  (evidence: 0x006AF530, 0x006AF670, 0x006AF770)
 };
 } // namespace lifted_layout
