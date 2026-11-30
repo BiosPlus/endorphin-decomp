@@ -8,15 +8,18 @@
 // Recovered field layout for ChildEntry:
 namespace lifted_layout {
 struct ChildEntry_Fields {
-    // +0x0   int32_t                  field_0x00  (evidence: 0x006D83C0, 0x006D8580, 0x006D8730, 0x006D8830) // CONFLICT: multiple definitions at +0x0
+    // +0x0   int32_t                  field_0x00  (evidence: 0x006D83C0, 0x006D8580, 0x006D8730, 0x006D8830, 0x006FD740) // CONFLICT: multiple definitions at +0x0
     // +0x0   int32_t                  mode  (evidence: 0x006D7990) // CONFLICT: multiple definitions at +0x0
-    // +0x4   int32_t                  field_0x04  (evidence: 0x006D7990, 0x006D83C0, 0x006D8580, 0x006D8730, 0x006D8830)
+    // +0x4   int32_t                  field_0x04  (evidence: 0x006D7990, 0x006D83C0, 0x006D8580, 0x006D8730, 0x006D8830, 0x006FD740)
     // +0x8   uint8_t                  containerA[0x18]  (evidence: 0x006D7990) // CONFLICT: multiple definitions at +0x8
+    // +0x8   int32_t                  field_0x08  (evidence: 0x006FD740) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t                  field_0x08[0x18]  (evidence: 0x006D83C0, 0x006D8580, 0x006D8730, 0x006D8830) // CONFLICT: multiple definitions at +0x8
+    // +0x18  int32_t                  field_0x18  (evidence: 0x006FD740)
+    // +0x1C  int32_t                  field_0x1C  (evidence: 0x006FD740)
     // +0x20  uint8_t                  containerB[0x18]  (evidence: 0x006D7990) // CONFLICT: multiple definitions at +0x20
-    // +0x20  uint8_t                  field_0x20[0x18]  (evidence: 0x006D83C0, 0x006D8580, 0x006D8730, 0x006D8830) // CONFLICT: multiple definitions at +0x20
-    // +0x38  int32_t                  field_0x38  (evidence: 0x006D8730)
-    // +0x40  int32_t                  field_0x40  (evidence: 0x006D8730)
-    // +0x44  uint32_t                 field_0x44  (evidence: 0x006D8730)
+    // +0x20  uint8_t                  field_0x20[0x18]  (evidence: 0x006D83C0, 0x006D8580, 0x006D8730, 0x006D8830, 0x006FD740) // CONFLICT: multiple definitions at +0x20
+    // +0x38  int32_t                  field_0x38  (evidence: 0x006D8730, 0x006FD740)
+    // +0x40  int32_t                  field_0x40  (evidence: 0x006D8730, 0x006FD740)
+    // +0x44  uint32_t                 field_0x44  (evidence: 0x006D8730, 0x006FD740)
 };
 } // namespace lifted_layout

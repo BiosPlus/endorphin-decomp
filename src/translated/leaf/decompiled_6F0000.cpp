@@ -5320,3 +5320,98 @@ int32_t fn_006FDB00(void* self, int32_t key, int32_t n) {
     return ext_006D2170(arr, index, &slot);
 }
 } // namespace lift_006FDB00
+
+// [0x006FD740] sub_006FD740 (304 bytes)
+namespace lift_006FD740 {
+extern void* ext_006A5C62(uint32_t size);
+extern void ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+extern uint32_t ext_0078D720(void* self, int32_t arg1);
+extern int32_t ext_006D91C0(void* self);
+extern void* ext_006FDE80(void* self);
+extern void* ext_006FDF70(void* self, void* key);
+extern int32_t __fastcall ext_00715550(void* self);
+extern void __fastcall ext_006EF800(void* self, int edx_unused, int32_t value);
+extern uint8_t ext_006E90D0(void* self, uint32_t key);
+extern int32_t ext_006D2170(void* self, int32_t index, const void* elem);
+
+static inline void* handle_to_ptr(int32_t h) {
+    return reinterpret_cast<void*>(static_cast<intptr_t>(h));
+}
+
+static inline int32_t ptr_to_handle(const void* p) {
+    return static_cast<int32_t>(reinterpret_cast<intptr_t>(p));
+}
+
+// @name Unknown::findOrCreateChildAndInsert_006FD740
+// @class Unknown
+// @summary Grows the owner's element list until its count exceeds limit, gets or creates the entry's 0x48-byte child, and inserts key into the child's int32 list unless already present (returns found index, InsertAt result, or -1 on failure).
+// @field Unknown +0x0C int32_t field_0x0C
+// @field ChildEntry +0x00 int32_t field_0x00
+// @field ChildEntry +0x04 int32_t field_0x04
+// @field ChildEntry +0x08 int32_t field_0x08
+// @field ChildEntry +0x18 int32_t field_0x18
+// @field ChildEntry +0x1C int32_t field_0x1C
+// @field ChildEntry +0x20 uint8_t field_0x20[0x18]
+// @field ChildEntry +0x38 int32_t field_0x38
+// @field ChildEntry +0x40 int32_t field_0x40
+// @field ChildEntry +0x44 uint32_t field_0x44
+int32_t fn_006FD740(void* self, int32_t arg1, int32_t arg2) {
+    const int32_t key = arg1;
+    const int32_t limit = arg2;
+
+    while (ext_006D91C0(self) <= limit) {
+        ext_006FDE80(self);
+    }
+
+    void* entry = ext_006FDF70(self, handle_to_ptr(limit));
+    if (entry == nullptr) {
+        return -1;
+    }
+
+    void* child = handle_to_ptr(ext_00715550(entry));
+    if (child == nullptr) {
+        void* obj = ext_006A5C62(0x48);
+        if (obj == nullptr) {
+            return -1;
+        }
+
+        lift_field<int32_t>(obj, 0x00) = 0;
+        lift_field<int32_t>(obj, 0x04) = 0;
+
+        uint8_t* a = static_cast<uint8_t*>(obj) + 0x08;
+        ext_006D2130(a, 0x10, 0x04);
+        lift_field<int32_t>(a, 0x14) = ptr_to_handle(a + 0x10);
+
+        uint8_t* b = static_cast<uint8_t*>(obj) + 0x20;
+        ext_0078D720(b, 0x10);
+
+        lift_field<int32_t>(obj, 0x40) = 0;
+        lift_field<int32_t>(obj, 0x38) = 0;
+        lift_field<int32_t>(obj, 0x04) = 2;
+        lift_field<uint32_t>(obj, 0x44) = 0x3ff00000u;
+
+        ext_006EF800(entry, 0, ptr_to_handle(obj));
+        child = obj;
+    }
+
+    uint8_t* arr = static_cast<uint8_t*>(child) + 0x08;
+    const int32_t count = lift_field<int32_t>(arr, 0x00);
+    if (count > 0) {
+        int32_t* elems = static_cast<int32_t*>(handle_to_ptr(lift_field<int32_t>(arr, 0x10)));
+        for (int32_t i = 0; i < count; ++i) {
+            if (elems[i] == key) {
+                return i;
+            }
+        }
+    }
+
+    void* owner_obj = handle_to_ptr(lift_field<int32_t>(self, 0x0C));
+    if (owner_obj != nullptr) {
+        ext_006E90D0(owner_obj, static_cast<uint32_t>(key));
+    }
+
+    int32_t slot = key;
+    const int32_t index = lift_field<int32_t>(arr, 0x00);
+    return ext_006D2170(arr, index, &slot);
+}
+} // namespace lift_006FD740
