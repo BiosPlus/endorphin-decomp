@@ -2889,3 +2889,26 @@ void __thiscall fn_004F7110(void* self, float angle_deg) {
     ext_004F5040(self, a, b, c);
 }
 } // namespace lift_004F7110
+
+// [0x004F7160] sub_004F7160 (80 bytes)
+namespace lift_004F7160 {
+// Known callee 0x004F4EA0: sub_004F4EA0 (41B); __thiscall (ECX = self), returns float via x87.
+extern float ext_004F4EA0(void* self);
+// Known callee 0x004F4ED0: NMData::SkeletalCalibrationVariables::vfunc_13 (acos ratio helper) (Returns acos(field_0x04 / callee(self)) as a float, with intermediate float rounding as in the original x87 code.)
+extern float ext_004F4ED0(void* self);
+// Known callee 0x004F5040: Unknown::setFromSinCosAngles_004F5040 (Under the lock of the object at global+0x258, writes three components from sin/cos of two angles and scales arg1, resets self via setFromIdentity3x3, scales via 004C5010, then dispatches the slot-0x154 call on that field.)
+extern void ext_004F5040(void* self, float a, float b, float c);
+// Constant 0x0094DDB8: double 0.01745329238474369 (pi/180, degrees to radians).
+extern const double mem_0094DDB8;
+
+// @name NMData::SkeletalCalibrationVariables::setFromDegreesAndCallbacks_004F7160
+// @class NMData::SkeletalCalibrationVariables (inferred from callee vfunc_13 on the same self; not confirmed)
+// @summary Takes a float angle in degrees, queries two helpers on self (004F4EA0, 004F4ED0), converts the angle to radians (as float), and forwards all three values to 004F5040 on self.
+void __thiscall fn_004F7160(void* self, float arg) {
+    const float f1 = ext_004F4EA0(self);
+    const float f2 = ext_004F4ED0(self);
+    // fmul qword [mem_0094DDB8] then fstp dword: scale arg to radians and round to float.
+    const float radians = static_cast<float>(static_cast<double>(arg) * mem_0094DDB8);
+    ext_004F5040(self, f1, f2, radians);
+}
+} // namespace lift_004F7160
