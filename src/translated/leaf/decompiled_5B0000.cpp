@@ -3650,3 +3650,121 @@ void __thiscall fn_005B4980(void* self, void* propContainer) {
     }
 }
 } // namespace lift_005B4980
+
+// [0x005B5C80] sub_005B5C80 (355 bytes)
+namespace lift_005B5C80 {
+// Known callee 0x005B5170: Unknown::copyBlockRangeAndStore_005B5170
+extern void __thiscall ext_005B5170(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
+// Known callee 0x00427A60: advanceIteratorUntilMatch
+extern void __thiscall ext_00427A60(void* self);
+// Known callee 0x006A6C99: __ehvec_ctor
+extern void ext_006A6C99(void* ptr, uint32_t size, int count, uint32_t ctor, uint32_t dtor);
+// Known callee 0x005B4980: parseIntListsFromNamedProperties
+extern void __thiscall ext_005B4980(void* self, void* propContainer);
+// Known callee 0x00573E00: VecLike_emplaceBack_00573E00
+extern void __thiscall ext_00573E00(void* self, uint32_t arg1);
+// Known callee 0x006A6D5C: __ehvec_dtor
+extern void ext_006A6D5C(void* ptr, uint32_t size, int count, uint32_t dtor);
+
+// .rdata 0x00925134: MSVCR80!_invalid_parameter_noinfo import slot.
+extern int mem_00925134;
+// .rdata 0x00924FC0: MSVCP80 operator==(std::string const&, char const*) import slot.
+extern int mem_00924FC0;
+
+// @name appendIntListsMatchingNameFromRange_005B5C80
+// @class RangeOwner
+// @summary Re-seats vec's range via ext_005B5170, then walks owner's cursor range and push-backs a 48-byte parsed int-list triple for each record whose name matches name (all records when name is NULL).
+// @field RangeOwner +0x24 uint32_t field_0x24
+// @field RangeOwner +0x28 uint32_t field_0x28
+// @field ElementVector +0x04 uint32_t first
+// @field ElementVector +0x08 uint32_t last
+
+static inline void* as_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+static inline uint32_t as_u32(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+struct CheckedIter {
+    uint32_t head;
+    uint32_t container;
+    uint32_t cursor;
+};
+
+[[noreturn]] static void invalid_parameter() {
+    (void)&mem_00925134;
+    std::abort();
+}
+
+static bool recordNameEquals(void* rec, const char* name) {
+    (void)&mem_00924FC0;
+    uint32_t res = lift_field<uint32_t>(rec, 0x18);
+    const char* s = (res >= 16)
+        ? static_cast<const char*>(as_ptr(lift_field<uint32_t>(rec, 0x04)))
+        : reinterpret_cast<const char*>(static_cast<uint8_t*>(rec) + 0x04);
+    return std::strcmp(s, name) == 0;
+}
+
+void fn_005B5C80(void* owner, void* vec, const char* name) {
+    uint32_t vec_last = lift_field<uint32_t>(vec, 0x08);
+    if (lift_field<uint32_t>(vec, 0x04) > vec_last) {
+        invalid_parameter();
+    }
+    uint32_t vec_first = lift_field<uint32_t>(vec, 0x04);
+    if (vec_first > lift_field<uint32_t>(vec, 0x08)) {
+        invalid_parameter();
+    }
+
+    uint32_t out_pair[2] = {0, 0};
+    ext_005B5170(vec, as_u32(out_pair), vec_first, as_u32(vec), vec_last, as_u32(vec));
+
+    void* container = static_cast<uint8_t*>(owner) + 0x24;
+    uint32_t cur_begin = lift_field<uint32_t>(owner, 0x28);
+    if (cur_begin > lift_field<uint32_t>(container, 0x08)) {
+        invalid_parameter();
+    }
+
+    CheckedIter it = {as_u32(container), as_u32(container), cur_begin};
+    ext_00427A60(&it);
+
+    uint32_t cur_end = lift_field<uint32_t>(container, 0x08);
+    if (lift_field<uint32_t>(container, 0x04) > cur_end) {
+        invalid_parameter();
+    }
+
+    CheckedIter end_it = {as_u32(container), as_u32(container), cur_end};
+    ext_00427A60(&end_it);
+
+    for (;;) {
+        uint32_t cont_addr = it.container;
+        if (cont_addr == 0 || cont_addr != end_it.container) {
+            invalid_parameter();
+        }
+        if (it.cursor >= end_it.cursor) {
+            break;
+        }
+
+        void* cont_ptr = as_ptr(cont_addr);
+        if (it.cursor >= lift_field<uint32_t>(cont_ptr, 0x08)) {
+            invalid_parameter();
+        }
+
+        void* rec = *static_cast<void**>(as_ptr(it.cursor));
+        if (name == nullptr || recordNameEquals(rec, name)) {
+            alignas(8) uint8_t arr_buf[0x30] = {};
+            ext_006A6C99(arr_buf, 0x10, 3, 0x006A0670u, 0x00436F30u);
+            ext_005B4980(arr_buf, rec);
+            ext_00573E00(vec, as_u32(arr_buf));
+            ext_006A6D5C(arr_buf, 0x10, 3, 0x00436F30u);
+        }
+
+        if (it.cursor >= lift_field<uint32_t>(cont_ptr, 0x08)) {
+            invalid_parameter();
+        }
+        it.cursor += 4;
+        ext_00427A60(&it);
+    }
+}
+} // namespace lift_005B5C80
