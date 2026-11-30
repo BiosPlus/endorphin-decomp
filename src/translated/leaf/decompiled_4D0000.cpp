@@ -2683,3 +2683,47 @@ void __thiscall sub_004D0360(uint8_t* self, void* node) {
     }
 }
 } // namespace lift_004D0360
+
+// [0x004D2BE0] sub_004D2BE0 (138 bytes)
+namespace lift_004D2BE0 {
+extern void __thiscall ext_0066A310(void* self);
+extern void* __thiscall ext_005ABD70(void* self);
+
+extern uint32_t mem_0093F004;
+extern uint32_t mem_0093EFBC;
+extern uint32_t mem_0093EF7C;
+extern uint32_t mem_0093EF2C;
+extern uint32_t mem_0093EF18;
+
+// @name AnimatableTransformHolder::AnimatableTransformHolder
+// @class AnimatableTransformHolder
+// @summary Zeroes header fields, initializes a 4-float identity vector at +0x28, constructs an AnimatableTransformSub at +0x38 with overridden vtables, clears +0x1cc and +0x1d0, and returns this.
+// @field AnimatableTransformHolder +0x0c uint32_t field_0x0c
+// @field AnimatableTransformHolder +0x10 uint32_t field_0x10
+// @field AnimatableTransformHolder +0x14 uint32_t field_0x14
+// @field AnimatableTransformHolder +0x28 float[4] identityVec
+// @field AnimatableTransformHolder +0x38 AnimatableTransformSub transformSub
+// @field AnimatableTransformHolder +0x1cc uint32_t field_0x1cc
+// @field AnimatableTransformHolder +0x1d0 uint32_t field_0x1d0
+void* fn_004D2BE0(void* self) {
+    lift_field<uint32_t>(self, 0x0c) = 0;
+    lift_field<uint32_t>(self, 0x10) = 0;
+    lift_field<uint32_t>(self, 0x14) = 0;
+
+    ext_0066A310(static_cast<uint8_t*>(self) + 0x28);
+
+    void* sub = static_cast<uint8_t*>(self) + 0x38;
+    ext_005ABD70(sub);
+
+    lift_field<void*>(sub, 0x00) = &mem_0093F004;
+    lift_field<void*>(sub, 0x04) = &mem_0093EFBC;
+    lift_field<void*>(sub, 0x08) = &mem_0093EF7C;
+    lift_field<void*>(sub, 0x0c) = &mem_0093EF2C;
+    lift_field<void*>(sub, 0x150) = &mem_0093EF18;
+
+    lift_field<uint32_t>(self, 0x1cc) = 0;
+    lift_field<uint32_t>(self, 0x1d0) = 0;
+
+    return self;
+}
+} // namespace lift_004D2BE0
