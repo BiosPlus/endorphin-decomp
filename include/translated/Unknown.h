@@ -1937,6 +1937,7 @@ struct Unknown_Fields {
     // +0x91  uint8_t                  field_0x91  (evidence: 0x005435A0)
     // +0x94  int32_t field_0x94 (read when flag == 0)  (evidence: 0x007C9490, 0x007CAF70) // CONFLICT: multiple definitions at +0x94
     // +0x94  void* indexedString (sub-object passed to assignStringByIndex)  (evidence: 0x006E8E50, 0x006E9030, 0x006E9210) // CONFLICT: multiple definitions at +0x94
+    // +0x94  uint32_t                 elemBegin  (evidence: 0x0043F2E0) // CONFLICT: multiple definitions at +0x94
     // +0x94  Unknown                  errorReporter  (evidence: 0x006E9150, 0x006E9580, 0x006E9840) // CONFLICT: multiple definitions at +0x94
     // +0x94  uint8_t                  errorReporter  (evidence: 0x006E9390) // CONFLICT: multiple definitions at +0x94
     // +0x94  uint8_t field_0x94 (sub-object address passed to ext_006E7440)  (evidence: 0x006E8F70) // CONFLICT: multiple definitions at +0x94
@@ -1950,6 +1951,7 @@ struct Unknown_Fields {
     // +0x94  uint32_t field_0x94[] (array of 4-byte entries, indexed by idx)  (evidence: 0x007C2E50, 0x007C9300) // CONFLICT: multiple definitions at +0x94
     // +0x94  uint32_t                 vecBegin  (evidence: 0x0043D900) // CONFLICT: multiple definitions at +0x94
     // +0x98  int32_t field_0x98 (read when flag != 0)  (evidence: 0x007C9490, 0x007CAF70) // CONFLICT: multiple definitions at +0x98
+    // +0x98  uint32_t                 elemEnd  (evidence: 0x0043F2E0) // CONFLICT: multiple definitions at +0x98
     // +0x98  void*                    embedded_vtable  (evidence: 0x00545540) // CONFLICT: multiple definitions at +0x98
     // +0x98  float                    f98  (evidence: 0x006465F0) // CONFLICT: multiple definitions at +0x98
     // +0x98  DWORD                    field_0x98  (evidence: 0x0070DD00, 0x007C8490, 0x007C93A0, 0x007CAF70) // CONFLICT: multiple definitions at +0x98

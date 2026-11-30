@@ -7964,3 +7964,53 @@ bool fn_0043F3A0(void* self, uint32_t obj, uint8_t storeAsLast) {
     return true;
 }
 } // namespace lift_0043F3A0
+
+// [0x0043F2E0] sub_0043F2E0 (189 bytes)
+namespace lift_0043F2E0 {
+// Known callee 0x0041A920: Unknown::push_back_0041A920 (Vector-style push_back of a 4-byte element: appends in place when capacity allows, otherwise delegates to the range-insert helper.)
+extern void ext_0041A920(void* self, uint32_t valuePtr);
+// IAT slot for USER32!IntersectRect (called through the slot, not by name).
+extern void* mem_00925708;
+// IAT slot for _invalid_parameter_noinfo; only used by the debug iterator checks, which are omitted.
+extern void* mem_00925134;
+
+// @name Unknown::collectOverlapping_0043F2E0
+// @class Unknown
+// @summary Normalizes the query rect (x1,y1)-(x2,y2), then for each object pointer in the member vector at +0x94..+0x98 intersects the query with the object's RECT at +0x60; on overlap, pushes the object pointer into the output container.
+// @field Unknown +0x94 uint32_t elemBegin
+// @field Unknown +0x98 uint32_t elemEnd
+void fn_0043F2E0(void* self, int32_t x1, int32_t y1, int32_t x2, int32_t y2, void* outVec) {
+    // Normalize the query rect so left <= right and top <= bottom.
+    RECT query{};
+    query.left = x1 < x2 ? x1 : x2;
+    query.right = x1 < x2 ? x2 : x1;
+    query.top = y1 < y2 ? y1 : y2;
+    query.bottom = y1 < y2 ? y2 : y1;
+
+    // Debug iterator validity checks (call _invalid_parameter_noinfo) are omitted;
+    // they never fire for a well-formed vector.
+    (void)&mem_00925134;
+
+    using IntersectRectFn = int(__stdcall*)(RECT*, const RECT*, const RECT*);
+    auto intersectRect = *reinterpret_cast<IntersectRectFn*>(&mem_00925708);
+
+    uint32_t cur = lift_field<uint32_t>(self, 0x94);
+    for (; cur != lift_field<uint32_t>(self, 0x98); cur += 4) {
+        uint32_t obj = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(cur));
+        auto* objBytes = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(obj));
+
+        // Copy the object's bounding RECT (+0x60..+0x6c) into a local.
+        RECT rc{};
+        rc.left = *reinterpret_cast<int32_t*>(objBytes + 0x60);
+        rc.top = *reinterpret_cast<int32_t*>(objBytes + 0x64);
+        rc.right = *reinterpret_cast<int32_t*>(objBytes + 0x68);
+        rc.bottom = *reinterpret_cast<int32_t*>(objBytes + 0x6c);
+
+        // rc = rc & query; nonzero result means the rects overlap.
+        if (intersectRect(&rc, &rc, &query)) {
+            uint32_t elem = obj;
+            ext_0041A920(outVec, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&elem)));
+        }
+    }
+}
+} // namespace lift_0043F2E0
