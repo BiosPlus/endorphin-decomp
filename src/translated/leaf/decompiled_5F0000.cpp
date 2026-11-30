@@ -4694,3 +4694,39 @@ void __thiscall fn_005FB990(void* self, const char* name) {
     dtor(tmp);
 }
 } // namespace lift_005FB990
+
+// [0x005FB830] sub_005FB830 (165 bytes)
+namespace lift_005FB830 {
+// Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (used here as the one-time static initializer for the tag at mem_00B4690C, called with ECX = &mem_00B4690C and no stack args)
+extern void ext_0067A670();
+extern int mem_00B46910;
+extern int mem_00B4690C;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::InsertStaticTaggedNameIntoSortedVectorChecked_005FB830
+// @summary Lazily initializes a static tag dword, builds a std::string copy of name, inserts it into the sorted vector referenced by self with throw-on-duplicate enabled, then destroys the temporary.
+// @field Unknown +0x00 void* field_0x00
+void fn_005FB830(void* self, const char* name) {
+    // One-time guarded initialization of the static tag (bit 0 of mem_00B46910).
+    if ((mem_00B46910 & 1) == 0) {
+        mem_00B46910 |= 1;
+        ext_0067A670();
+        mem_00B4690C = 0x96d5e4;
+    }
+
+    // Temporary std::string (MSVC layout, 28 bytes) constructed from name.
+    unsigned char tmp[28];
+    using CtorFn = void(__thiscall*)(void*, const char*);
+    using DtorFn = void(__thiscall*)(void*);
+    (*reinterpret_cast<CtorFn*>(&mem_00924FE4))(tmp, name);
+
+    // The checked-insert receives a pointer to a slot holding the static tag's address.
+    void* tagSlot = &mem_00B4690C;
+    ext_00475960(*reinterpret_cast<void**>(self), tmp, &tagSlot, true);
+
+    (*reinterpret_cast<DtorFn*>(&mem_00924FF4))(tmp);
+}
+} // namespace lift_005FB830
