@@ -7618,3 +7618,70 @@ void fn_0044C190(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2) {
     }
 }
 } // namespace lift_0044C190
+
+// [0x0044F780]
+namespace lift_0044F780 {
+// @name TabDialog::updateTabVisibility
+// @class TabDialog
+// @summary Shows/hides controls based on the active tab (0 or 1) and sets focus
+// @field TabDialog +0xd14 void* m_tabCtrlHwnd
+// @field TabDialog +0xcf4 uint8_t m_ctrl0
+// @field TabDialog +0xac uint8_t m_ctrl1
+// @field TabDialog +0x100 uint8_t m_tab0Ctrl0
+// @field TabDialog +0x598 uint8_t m_tab0FocusCtrl
+// @field TabDialog +0xc80 uint8_t m_tab0ConditionalCtrl
+// @field TabDialog +0x748 uint8_t m_tab1FocusCtrl
+
+
+extern uint32_t mem_00925694;
+int32_t ext_0044F740(void);
+void __thiscall ext_006A5E72(void* self, int32_t nCmdShow);
+void __thiscall ext_006A60D0(void* self);
+
+typedef uint32_t (__stdcall *SendMessageA_t)(uint32_t hWnd, uint32_t Msg, uint32_t wParam, uint32_t lParam);
+
+void __thiscall fn_0044F780(uint8_t* self) {
+    SendMessageA_t sendMessage = reinterpret_cast<SendMessageA_t>(static_cast<uintptr_t>(mem_00925694));
+    uint32_t hwnd = *reinterpret_cast<uint32_t*>(self + 0xd14);
+
+    uint32_t res0 = sendMessage(hwnd, 0x130b, 0, 0);
+    bool isTab0 = (res0 == 0);
+
+    uint32_t hwnd2 = *reinterpret_cast<uint32_t*>(self + 0xd14);
+    uint32_t res1 = sendMessage(hwnd2, 0x130b, 0, 0);
+    bool isTab1 = (res1 == 1);
+
+    int32_t showTab0 = isTab0 ? 5 : 0;
+    int32_t showTab1 = isTab1 ? 5 : 0;
+
+    ext_006A5E72(self + 0xcf4, 5);
+    ext_006A5E72(self + 0xac, 5);
+
+    ext_006A5E72(self + 0x100, showTab0);
+    void* tab0FocusCtrl = self + 0x598;
+    ext_006A5E72(tab0FocusCtrl, showTab0);
+    ext_006A5E72(self + 0x154, showTab0);
+    ext_006A5E72(self + 0x5fc, showTab0);
+    ext_006A5E72(self + 0x660, showTab0);
+    ext_006A5E72(self + 0x6d4, showTab0);
+
+    int32_t showCond = (showTab0 != 0 && static_cast<uint8_t>(ext_0044F740()) != 0) ? 1 : 0;
+    ext_006A5E72(self + 0xc80, showCond);
+
+    static const uint32_t tab1Offsets[] = {
+        0x1a8, 0x1fc, 0x250, 0x2a4, 0x2f8, 0x34c, 0x3a0, 0x3f4,
+        0x448, 0x49c, 0x4f0, 0x544, 0x748, 0x79c, 0x810, 0x884,
+        0x8f8, 0x96c, 0x9c0, 0xa14, 0xa68, 0xabc, 0xb10, 0xb64,
+        0xbb8, 0xc0c
+    };
+    for (uint32_t off : tab1Offsets) {
+        ext_006A5E72(self + off, showTab1);
+    }
+
+    if (showTab0 != 0) {
+        ext_006A60D0(tab0FocusCtrl);
+    } else if (isTab1) {
+        ext_006A60D0(self + 0x748);
+    }
+}
+} // namespace lift_0044F780
