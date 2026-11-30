@@ -1993,3 +1993,76 @@ void __thiscall fn_006A8560(void* self, int32_t arg0, int32_t arg1) {
     ext_006A5EA8(self);
 }
 } // namespace lift_006A8560
+
+// [0x006AD1D0] sub_006AD1D0 (184 bytes)
+namespace lift_006AD1D0 {
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
+extern void* ext_006A5C62();
+extern int mem_00925680;
+extern int mem_009242FC;
+
+// @name Unknown::ctor_006AD1D0
+// @class Unknown
+// @summary Thiscall initializer: sets vtable, runs two MFC80 ord_310 sub-init calls, zeroes state, allocates a helper object via ord_762, and stores GetSysColor(COLOR_BTNFACE-like index 8).
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x04 void* helperObj
+// @field Unknown +0x08 uint8_t field_0x08
+// @field Unknown +0x0c uint8_t field_0x0c
+// @field Unknown +0x10 DWORD field_0x10
+// @field Unknown +0x18 DWORD field_0x18
+// @field Unknown +0x1c DWORD field_0x1c
+// @field Unknown +0x20 DWORD field_0x20
+// @field Unknown +0x24 DWORD field_0x24
+// @field Unknown +0x28 DWORD field_0x28
+// @field Unknown +0x2c DWORD field_0x2c
+// @field Unknown +0x30 DWORD field_0x30
+// @field Unknown +0x34 DWORD field_0x34
+// @field Unknown +0x38 uint8_t field_0x38
+// @field Unknown +0x3c DWORD field_0x3c
+// @field Unknown +0x40 uint8_t field_0x40
+// @field Unknown +0x41 uint8_t field_0x41
+// @field Unknown +0x44 DWORD field_0x44
+// @field Unknown +0x48 DWORD sysColor
+// @field Unknown +0x4c DWORD field_0x4c
+void* fn_006AD1D0(void* self, DWORD arg) {
+    // Calling convention: thiscall (self in ecx), one stack arg, ret 4; returns self.
+    // SEH frame install/teardown (push -1 / fs:[0] chain) omitted as boilerplate.
+    using ThisCallFn = void(__thiscall*)(void*);
+    using GetSysColorFn = DWORD(__stdcall*)(int);
+
+    lift_field<void*>(self, 0x00) = reinterpret_cast<void*>(static_cast<uintptr_t>(0x0099103C));
+
+    // MFC80!ord_310 via IAT slot, thiscall on this+0x8 then this+0xC.
+    (*reinterpret_cast<ThisCallFn*>(&mem_009242FC))(static_cast<uint8_t*>(self) + 0x08);
+    (*reinterpret_cast<ThisCallFn*>(&mem_009242FC))(static_cast<uint8_t*>(self) + 0x0C);
+
+    lift_field<DWORD>(self, 0x10) = arg;
+    lift_field<DWORD>(self, 0x18) = 0;
+    lift_field<DWORD>(self, 0x1C) = 0;
+    lift_field<DWORD>(self, 0x20) = 0;
+    lift_field<DWORD>(self, 0x24) = 0;
+    lift_field<DWORD>(self, 0x28) = 0;
+    lift_field<DWORD>(self, 0x2C) = 0;
+    lift_field<DWORD>(self, 0x30) = 0;
+    lift_field<DWORD>(self, 0x34) = 0;
+    lift_field<uint8_t>(self, 0x38) = 0;
+    lift_field<DWORD>(self, 0x3C) = 0;
+    lift_field<uint8_t>(self, 0x40) = 0;
+    lift_field<uint8_t>(self, 0x41) = 0;
+    lift_field<DWORD>(self, 0x44) = 0;
+    lift_field<DWORD>(self, 0x4C) = 0;
+
+    // Thunk to MFC80!ord_762 returns a helper object pointer in eax.
+    void* obj = ext_006A5C62();
+    lift_field<void*>(self, 0x04) = obj;
+    lift_field<uint8_t>(obj, 0x04) = 1;
+    lift_field<uint8_t>(obj, 0x05) = 0;
+    lift_field<DWORD>(obj, 0x08) = 1;
+    lift_field<DWORD>(obj, 0x00) = 0;
+
+    // USER32!GetSysColor(8) via IAT slot.
+    lift_field<DWORD>(self, 0x48) = (*reinterpret_cast<GetSysColorFn*>(&mem_00925680))(8);
+
+    return self;
+}
+} // namespace lift_006AD1D0
