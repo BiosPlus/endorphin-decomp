@@ -5591,3 +5591,54 @@ void fn_006D77D0(void) {
     mem_00B5D8F0 = -(*huge);
 }
 } // namespace lift_006D77D0
+
+// [0x006DC5F0] sub_006DC5F0 (175 bytes)
+namespace lift_006DC5F0 {
+// Known callee 0x006C9330: sub_006C9330 (Pure jump thunk forwarding to sub_006E7460.)
+extern void* __fastcall ext_006C9330(void* self);
+// Known callee 0x006E7410: Unknown::assignStringByIndexAndForward_006E7410 (Passes the first stack argument as the index to assignStringByIndex (006E7440) on self, then forwards the second stack argument to the subobject call (006E7430) on self and returns its result.)
+extern void* __thiscall ext_006E7410(void* self, uint32_t arg1, uint32_t arg2);
+// Known callee 0x006D2200: DynArray::removeAt (Removes element at index by shifting subsequent elements down and decrementing count.)
+extern void __fastcall ext_006D2200(void* self, void* edx, int32_t index);
+// Known callee 0x006C9250: Unknown::ReleaseChildAndTeardown (Prunes flag-0x08 children from the child at +0x4c, deletes that child via vtable slot 0, then tears down the subobject at +0x50 and the base via sub_006B9D70.)
+extern void __fastcall ext_006C9250(void* self);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void __cdecl ext_006A5C5C(void* p);
+
+// @name Unknown::removeNamedEntry_006DC5F0
+// @class Unknown
+// @summary Finds the entry whose string matches the argument in the item array at +0xC8; index 0 or no match reports via the subobject and returns false; otherwise removes the entry, tears down and deletes it, and returns true.
+// @field Unknown +0xB8 int32_t itemCount
+// @field Unknown +0xC8 void** items
+// @field Unknown +0xEC void* subobject
+bool fn_006DC5F0(void* self, const char* name) {
+    const int32_t count = lift_field<int32_t>(self, 0xB8);
+
+    int32_t index = -1;
+    for (int32_t i = 0; i < count; ++i) {
+        void* entryObj = lift_field<void**>(self, 0xC8)[i];
+        const char* entry = static_cast<const char*>(ext_006C9330(entryObj));
+        if (std::strcmp(entry, name) == 0) {
+            index = i;
+            break;
+        }
+    }
+
+    if (index < 0) {
+        ext_006E7410(lift_field<void*>(self, 0xEC), 0u, 0x00AA93D4u);
+        return false;
+    }
+    if (index == 0) {
+        ext_006E7410(lift_field<void*>(self, 0xEC), 0u, 0x00AA9408u);
+        return false;
+    }
+
+    void* item = lift_field<void**>(self, 0xC8)[index];
+    ext_006D2200(static_cast<uint8_t*>(self) + 0xB8, nullptr, index);
+    if (item != nullptr) {
+        ext_006C9250(item);
+        ext_006A5C5C(item);
+    }
+    return true;
+}
+} // namespace lift_006DC5F0
