@@ -28,7 +28,7 @@ struct Obj_Fields {
     // +0x4   std_string               field_0x04  (evidence: 0x005DC730) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 field_0x04  (evidence: 0x00524540, 0x00524610, 0x0052F7D0, 0x00595B70, 0x00661B50, 0x0077F9E0, 0x007C8490, 0x007CAF70) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t[1]               field_0x04  (evidence: 0x00566F70) // CONFLICT: multiple definitions at +0x4
-    // +0x4   void*                    field_0x04  (evidence: 0x0046C120) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    field_0x04  (evidence: 0x0046C120, 0x004ECB40) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 id  (evidence: 0x00687150) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    subobj_vtable  (evidence: 0x0046C560) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 vtable_0x04  (evidence: 0x0052EC80, 0x00646070, 0x00646240) // CONFLICT: multiple definitions at +0x4

@@ -4699,3 +4699,70 @@ void __thiscall fn_004EFDB0(void* self) {
     }
 }
 } // namespace lift_004EFDB0
+
+// [0x004ECB40]
+namespace lift_004ECB40 {
+extern uint32_t mem_00B599BC;
+
+// @name sub_004ECB40
+// @summary Copies or clones an object handle pair using vtable[0], queries vtable+0x70, writes result to out, and cleans up temporaries via vtable+0x78.
+// @field Obj +0x04 void* field_0x04
+struct Pair_004ECB40 {
+    uint32_t a;
+    void* b;
+};
+
+using VFunc0_004ECB40 = Pair_004ECB40* (__thiscall*)(void* self, Pair_004ECB40* out, const void* src);
+using VFunc70_004ECB40 = uint32_t* (__thiscall*)(void* self, uint32_t* out, const Pair_004ECB40* pair);
+using VFunc78_004ECB40 = void (__thiscall*)(void* self, Pair_004ECB40* pair);
+
+Pair_004ECB40* __thiscall sub_004ECB40(const void* self, Pair_004ECB40* out) {
+    void* field4 = lift_field<void*>(self, 0x04);
+    Pair_004ECB40 tmp1{};
+    Pair_004ECB40 tmp2{};
+    Pair_004ECB40* esi = nullptr;
+    uint32_t flags = 0;
+
+    if (field4 != nullptr) {
+        auto** vtbl = *reinterpret_cast<void***>(field4);
+        auto fn0 = reinterpret_cast<VFunc0_004ECB40>(vtbl[0]);
+        esi = fn0(field4, &tmp1, self);
+        flags = 1;
+    } else {
+        tmp2.a = 0;
+        tmp2.b = reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00B599BC));
+        esi = &tmp2;
+        flags = 2;
+    }
+
+    uint32_t tmp0 = 0;
+    uint32_t* res_ptr = &tmp0;
+    if (esi->b != nullptr) {
+        void* obj = esi->b;
+        auto** vtbl = *reinterpret_cast<void***>(obj);
+        auto fn70 = reinterpret_cast<VFunc70_004ECB40>(vtbl[0x70 / 4]);
+        res_ptr = fn70(obj, &tmp0, esi);
+    }
+
+    out->a = *res_ptr;
+    out->b = esi->b;
+
+    if (flags & 2) {
+        if (tmp2.b != nullptr) {
+            auto** vtbl = *reinterpret_cast<void***>(tmp2.b);
+            auto fn78 = reinterpret_cast<VFunc78_004ECB40>(vtbl[0x78 / 4]);
+            fn78(tmp2.b, &tmp2);
+        }
+    }
+
+    if (flags & 1) {
+        if (tmp1.b != nullptr) {
+            auto** vtbl = *reinterpret_cast<void***>(tmp1.b);
+            auto fn78 = reinterpret_cast<VFunc78_004ECB40>(vtbl[0x78 / 4]);
+            fn78(tmp1.b, &tmp1);
+        }
+    }
+
+    return out;
+}
+} // namespace lift_004ECB40
