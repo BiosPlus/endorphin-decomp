@@ -863,6 +863,7 @@ struct Unknown_Fields {
     // +0xC   uintptr_t                ownerB  (evidence: 0x007D5F50) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    pObj  (evidence: 0x006D8FD0) // CONFLICT: multiple definitions at +0xC
     // +0xC   int32_t field_0x0c (multiplier applied to the lower index of the pair)  (evidence: 0x007DD160) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void*                    pairTable  (evidence: 0x007C8C10) // CONFLICT: multiple definitions at +0xC
     // +0xC   char*                    pathBuffer  (evidence: 0x007833B0) // CONFLICT: multiple definitions at +0xC
     // +0xC   float* field_0x0C (end-of-capacity pointer)  (evidence: 0x00607F20) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t field_0x0C (vector capacity-end pointer)  (evidence: 0x0041A920, 0x005C0230) // CONFLICT: multiple definitions at +0xC
@@ -1407,6 +1408,7 @@ struct Unknown_Fields {
     // +0x20  uint32_t                 pairVec_begin  (evidence: 0x0055B780) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint8_t* field_0x20 (packed 4-bit flag table base pointer)  (evidence: 0x007DD160) // CONFLICT: multiple definitions at +0x20
     // +0x20  const uint8_t*           scriptBytes  (evidence: 0x0078C920) // CONFLICT: multiple definitions at +0x20
+    // +0x20  uint32_t                 slotId  (evidence: 0x007C8C10) // CONFLICT: multiple definitions at +0x20
     // +0x20  std::string              str1  (evidence: 0x006098F0) // CONFLICT: multiple definitions at +0x20
     // +0x20  std::string              strField_20  (evidence: 0x004B7210) // CONFLICT: multiple definitions at +0x20
     // +0x20  std::string              str_20  (evidence: 0x0050E680) // CONFLICT: multiple definitions at +0x20
@@ -1561,6 +1563,7 @@ struct Unknown_Fields {
     // +0x2C  uint8_t                  field_0x2c  (evidence: 0x0041CAB0, 0x00472540) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  void*                    field_0x2c  (evidence: 0x00469F80, 0x0048F980, 0x0058A9A0, 0x0058AA20, 0x006488A0, 0x00648AB0, 0x0074AEF0, 0x0078C2F0, 0x007DCB00) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  void**                   field_0x2c  (evidence: 0x006E98E0) // CONFLICT: multiple definitions at +0x2C
+    // +0x2C  uint32_t                 flushListHead  (evidence: 0x007C8C10) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  void**                   items  (evidence: 0x006D5210, 0x006D5300, 0x006D53F0, 0x006D54F0) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  float                    m23  (evidence: 0x00480010) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  uint32_t                 mode  (evidence: 0x005530F0) // CONFLICT: multiple definitions at +0x2C

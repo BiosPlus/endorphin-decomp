@@ -4189,3 +4189,33 @@ uint32_t fn_007C3790(uint32_t adler, const uint8_t* buf, uint32_t len) {
     return (b << 16) | a;
 }
 } // namespace lift_007C3790
+
+// [0x007C8C10]
+namespace lift_007C8C10 {
+// @name Unknown::updatePairAndFlushList_007C8C10
+// @class Unknown
+// @summary Updates the pair state between two items' slot ids via PairTable, then flushes the hashed entry list owned by the table.
+// @field Unknown +0x0C void* pairTable
+// @field Unknown +0x20 uint32_t slotId
+// @field Unknown +0x2C uint32_t flushListHead
+
+extern uint8_t ext_007DD1D0(void* self, uint32_t a, uint32_t b, uint8_t flag);
+extern void ext_007DCED0(void* self);
+
+extern uint32_t fn_007C8C10(void* selfA, void* selfB) {
+    uint8_t* a = static_cast<uint8_t*>(selfA);
+    uint8_t* b = static_cast<uint8_t*>(selfB);
+
+    uint32_t slotA = *reinterpret_cast<uint32_t*>(a + 0x20);
+    uint32_t slotB = *reinterpret_cast<uint32_t*>(b + 0x20);
+    void* table = *reinterpret_cast<void**>(a + 0x0C);
+
+    uint8_t result = ext_007DD1D0(table, slotA, slotB, 0);
+
+    void* table2 = *reinterpret_cast<void**>(a + 0x0C);
+    uint32_t flushHead = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(table2) + 0x2C);
+    ext_007DCED0(reinterpret_cast<void*>(static_cast<uintptr_t>(flushHead)));
+
+    return static_cast<uint32_t>(result);
+}
+} // namespace lift_007C8C10
