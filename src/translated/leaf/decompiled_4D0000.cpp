@@ -2032,3 +2032,78 @@ void fn_004D02B0(void* self, void* a1, const float* v) {
     }
 }
 } // namespace lift_004D02B0
+
+// [0x004D9AC0]
+namespace lift_004D9AC0 {
+extern int32_t __cdecl ext_00594000(void);
+extern void __thiscall ext_00528BF0(void* self, uint32_t a0, uint32_t a1, uint32_t a2);
+extern uint32_t __thiscall ext_00528BB0(void* self, uint32_t a0, uint32_t a1);
+extern void __thiscall ext_00586AD0(void* self, uint32_t a0, uint32_t a1, uint32_t a2);
+extern void __thiscall ext_00586A50(void* self, uint32_t a0, uint32_t a1);
+extern void(__cdecl* mem_00925134)(void);
+
+// @name applyStyleAndUpdateTree
+// @class Unknown
+// @summary If enabled at +0x1FA, updates each item in the +0x20C vector and the embedded child tree at +0x10 using 0x1000, +0x1FC, and base+0x168.
+// @field Unknown +0x10 uint8_t field_0x10
+// @field Unknown +0x1FA uint8_t field_0x1FA
+// @field Unknown +0x1FC uint8_t field_0x1FC
+// @field Unknown +0x20C void* field_0x20C
+extern void __thiscall fn_004D9AC0(void* self) {
+    if (lift_field<uint8_t>(self, 0x1FA) == 0) {
+        return;
+    }
+
+    int32_t baseVal = ext_00594000();
+    void* vec = lift_field<void*>(self, 0x20C);
+    if (vec != nullptr) {
+        uint32_t* it = lift_field<uint32_t*>(vec, 0x04);
+        uint32_t* vecEnd = lift_field<uint32_t*>(vec, 0x08);
+        if (it > vecEnd) {
+            mem_00925134();
+        }
+
+        for (;;) {
+            void* curVec = lift_field<void*>(self, 0x20C);
+            uint32_t* curBegin = lift_field<uint32_t*>(curVec, 0x04);
+            uint32_t* curEnd = lift_field<uint32_t*>(curVec, 0x08);
+            if (curBegin > curEnd) {
+                mem_00925134();
+            }
+            if (vec != curVec) {
+                mem_00925134();
+            }
+            if (it == curEnd) {
+                break;
+            }
+            if (it >= lift_field<uint32_t*>(vec, 0x08)) {
+                mem_00925134();
+            }
+
+            uint8_t* item = reinterpret_cast<uint8_t*>(*it);
+            uint32_t flag = static_cast<uint32_t>(lift_field<uint8_t>(self, 0x1FC));
+            ext_00528BF0(item + 0x0C, 0x1000, flag, static_cast<uint32_t>(baseVal + 0x168));
+
+            if (it >= lift_field<uint32_t*>(vec, 0x08)) {
+                mem_00925134();
+            }
+
+            item = reinterpret_cast<uint8_t*>(*it);
+            flag = static_cast<uint32_t>(lift_field<uint8_t>(self, 0x1FC));
+            ext_00528BB0(item + 0x0C, 0x1000, flag);
+
+            if (it >= lift_field<uint32_t*>(vec, 0x08)) {
+                mem_00925134();
+            }
+            ++it;
+        }
+    }
+
+    uint8_t* childTree = static_cast<uint8_t*>(self) + 0x10;
+    uint32_t flag = static_cast<uint32_t>(lift_field<uint8_t>(self, 0x1FC));
+    ext_00586AD0(childTree, 0x1000, flag, static_cast<uint32_t>(baseVal + 0x168));
+
+    flag = static_cast<uint32_t>(lift_field<uint8_t>(self, 0x1FC));
+    ext_00586A50(childTree, 0x1000, flag);
+}
+} // namespace lift_004D9AC0
