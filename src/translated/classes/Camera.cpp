@@ -309,3 +309,32 @@ void __thiscall fn_00549370(void* self, void* arg1, const float* arg2, float* ou
     out[3] = res[3];
 }
 } // namespace lift_00549370
+
+// [0x00549310]
+namespace lift_00549310 {
+// @name Camera::vfunc_11
+// @class Camera
+// @summary Transforms a 4D vector by the view matrix, passes it to vfunc_20, and transforms the result by the inverse view matrix.
+// @field Camera +0x00 uint32_t* vtable
+
+
+extern void __thiscall ext_00549280(void* self, float* vec);
+extern void __thiscall ext_005491F0(void* self, float* vec);
+
+void __thiscall fn_00549310(void* self, void* arg1, const float* arg2, float* out) {
+    float vec[4];
+    vec[0] = arg2[0];
+    vec[1] = arg2[1];
+    vec[2] = arg2[2];
+    vec[3] = arg2[3];
+
+    ext_00549280(self, vec);
+
+    uint32_t* vtable = *reinterpret_cast<uint32_t**>(self);
+    using Vfunc20Fn = void(__thiscall*)(void*, void*, float*, float*);
+    Vfunc20Fn vfunc20 = reinterpret_cast<Vfunc20Fn>(vtable[0x50 / 4]);
+    vfunc20(self, arg1, vec, out);
+
+    ext_005491F0(self, out);
+}
+} // namespace lift_00549310
