@@ -6633,3 +6633,88 @@ int32_t fn_00443AE0(void* self, POINT pt) {
     return delta;
 }
 } // namespace lift_00443AE0
+
+// [0x00448A10] sub_00448A10 (345 bytes)
+namespace lift_00448A10 {
+// Known callee 0x006A5E00: thunk_MFC80_ord_2372 (IAT jump thunk forwarding to MFC80!ord_2372.)
+extern void* ext_006A5E00(void* arg);
+// Known callee 0x006B4440: sub_006B4440 (4B; returns an object pointer in eax, takes the object in ecx.)
+extern void* ext_006B4440(void* self);
+// Known callee 0x006AD940: sub_006AD940 (4B; takes the object in ecx, result returned in eax.)
+extern intptr_t ext_006AD940(void* self);
+// Known callee 0x006A5F4A: thunk_MFC80_ord_3761 (IAT jump thunk forwarding to MFC80!ord_3761.)
+extern void ext_006A5F4A(void* self, void* arg);
+// Known callee 0x006A5F50: thunk_MFC80_ord_6067 (IAT jump thunk forwarding to MFC80!ord_6067.)
+extern void ext_006A5F50(void* self, void* arg);
+
+// Global read by value (message id).
+extern uint32_t mem_00B5D200;
+// IAT slots (USER32 / MFC80 imports), read by value and called through a function pointer.
+extern void* mem_00925650; // USER32!GetParent
+extern void* mem_00925694; // USER32!SendMessageA
+extern void* mem_009242FC; // MFC80!ord_310
+extern void* mem_00924300; // MFC80!ord_876
+extern void* mem_0092449C; // MFC80!ord_1482
+extern void* mem_009242F4; // MFC80!ord_578
+
+// @name Unknown::refreshEditSelection_00448A10
+// @class Unknown
+// @summary Gets the parent of the window at this+0x20, sends a message with a value from the object at this+0xC8, and when the object at this+0xCC matches this+0xEC and its string differs, sends EM_SETSEL and EM_SCROLLCARET to the embedded control at this+0x5C.
+// @field Unknown +0x20 void* field_0x20
+// @field Unknown +0x7C void* field_0x7C // embedded control at this+0x5C, its HWND at +0x20
+// @field Unknown +0xC8 void* field_0xC8
+// @field Unknown +0xCC void* field_0xCC
+// @field Unknown +0xEC int32_t field_0xEC
+int32_t fn_00448A10(void* self, int32_t /*arg1: popped by ret 8, never read*/, int32_t /*arg2: popped by ret 8, never read*/) {
+    // Two MFC string-like temporaries (asm esp+0x0C and esp+0x10 slots).
+    alignas(8) unsigned char tmpA[8] = {};
+    alignas(8) unsigned char tmpB[8] = {};
+
+    void* parent = reinterpret_cast<void* (*)(void*)>(mem_00925650)(lift_field<void*>(self, 0x20));
+    void* ctl = ext_006A5E00(parent);
+
+    void* obj0 = ext_006B4440(lift_field<void*>(self, 0xC8));
+    intptr_t wParam = ext_006AD940(obj0);
+    reinterpret_cast<intptr_t (*)(void*, uint32_t, uintptr_t, intptr_t)>(mem_00925694)(
+        lift_field<void*>(ctl, 0x20), mem_00B5D200, static_cast<uintptr_t>(wParam), -1);
+
+    void* cc = lift_field<void*>(self, 0xCC);
+    if (cc == nullptr || lift_field<int32_t>(cc, 0x19C) != lift_field<int32_t>(self, 0xEC)) {
+        return 0;
+    }
+
+    reinterpret_cast<void (*)(void*)>(mem_009242FC)(tmpA);
+    void* subobj = static_cast<unsigned char*>(self) + 0x5C;
+    ext_006A5F4A(subobj, tmpA);
+
+    void* obj = ext_006B4440(lift_field<void*>(self, 0xC8));
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    auto vfn = reinterpret_cast<void* (*)(void*, void*)>(vtbl[2]);
+    void* r = vfn(obj, tmpB);
+
+    void* s = reinterpret_cast<void* (*)(void*)>(mem_00924300)(r);
+    int32_t found = reinterpret_cast<int32_t (*)(void*, void*)>(mem_0092449C)(tmpA, s);
+    bool changed = (found != 0);
+    reinterpret_cast<void (*)(void*)>(mem_009242F4)(tmpB);
+
+    if (changed) {
+        void* obj2 = ext_006B4440(lift_field<void*>(self, 0xC8));
+        void** vtbl2 = *reinterpret_cast<void***>(obj2);
+        auto vfn2 = reinterpret_cast<void* (*)(void*, void*)>(vtbl2[2]);
+        void* r2 = vfn2(obj2, tmpB);
+
+        void* s2 = reinterpret_cast<void* (*)(void*)>(mem_00924300)(r2);
+        ext_006A5F50(subobj, s2);
+        reinterpret_cast<void (*)(void*)>(mem_009242F4)(tmpB);
+
+        void* hwnd = lift_field<void*>(subobj, 0x20);
+        reinterpret_cast<intptr_t (*)(void*, uint32_t, uintptr_t, intptr_t)>(mem_00925694)(
+            hwnd, 0xB1, 0, -1);
+        reinterpret_cast<intptr_t (*)(void*, uint32_t, uintptr_t, intptr_t)>(mem_00925694)(
+            hwnd, 0xB7, 0, 0);
+    }
+
+    reinterpret_cast<void (*)(void*)>(mem_009242F4)(tmpA);
+    return 0;
+}
+} // namespace lift_00448A10
