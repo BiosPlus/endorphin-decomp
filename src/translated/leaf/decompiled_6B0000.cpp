@@ -6128,3 +6128,81 @@ void __thiscall fn_006B8290(void* self, uint32_t nFlags, int16_t zDelta, int32_t
     ext_006A5EA8();
 }
 } // namespace lift_006B8290
+
+// [0x006B2FB0]
+namespace lift_006B2FB0 {
+extern int ext_006B2F70();
+
+extern uint32_t mem_00924208; // KERNEL32!GetModuleHandleA
+extern uint32_t mem_009241D8; // KERNEL32!GetProcAddress
+
+extern uint32_t mem_00B5D22C;
+extern uint32_t mem_00B5D230;
+extern uint32_t mem_00B5D234;
+extern uint32_t mem_00B5D238;
+extern uint32_t mem_00B5D23C;
+extern uint32_t mem_00B5D240;
+extern uint32_t mem_00B5D244;
+extern uint32_t mem_00B5D248;
+extern uint32_t mem_00B5D24C;
+
+// @name Platform::InitDynamicWin32APIs
+// @class Platform
+// @summary Lazily resolves a set of Win32 APIs via GetModuleHandleA and GetProcAddress, caching the result.
+int fn_006B2FB0() {
+    if (mem_00B5D248 != 0) {
+        return mem_00B5D23C != 0 ? 1 : 0;
+    }
+
+    mem_00B5D24C = static_cast<uint32_t>(ext_006B2F70());
+
+    using GetModuleHandleA_t = uint32_t(__stdcall*)(const char*);
+    using GetProcAddress_t = uint32_t(__stdcall*)(uint32_t, const char*);
+
+    auto pGetModuleHandleA = reinterpret_cast<GetModuleHandleA_t>(static_cast<uintptr_t>(mem_00924208));
+    uint32_t hModule = pGetModuleHandleA(reinterpret_cast<const char*>(0x0099192C));
+
+    if (hModule != 0) {
+        auto pGetProcAddress = reinterpret_cast<GetProcAddress_t>(static_cast<uintptr_t>(mem_009241D8));
+
+        struct ProcEntry {
+            uint32_t* target;
+            uintptr_t nameAddr;
+        };
+        const ProcEntry entries[] = {
+            { &mem_00B5D22C, 0x00991918 },
+            { &mem_00B5D230, 0x00991904 },
+            { &mem_00B5D234, 0x009918F4 },
+            { &mem_00B5D238, 0x009918E0 },
+            { &mem_00B5D240, 0x009918CC },
+            { &mem_00B5D23C, 0x009918BC },
+            { &mem_00B5D244, 0x009918A8 },
+        };
+
+        bool ok = true;
+        for (const auto& entry : entries) {
+            uint32_t proc = pGetProcAddress(hModule, reinterpret_cast<const char*>(entry.nameAddr));
+            *entry.target = proc;
+            if (proc == 0) {
+                ok = false;
+                break;
+            }
+        }
+
+        if (ok) {
+            mem_00B5D248 = 1;
+            return 1;
+        }
+    }
+
+    mem_00B5D22C = 0;
+    mem_00B5D230 = 0;
+    mem_00B5D234 = 0;
+    mem_00B5D238 = 0;
+    mem_00B5D23C = 0;
+    mem_00B5D240 = 0;
+    mem_00B5D244 = 0;
+    mem_00B5D248 = 1;
+    return 0;
+}
+} // namespace lift_006B2FB0
