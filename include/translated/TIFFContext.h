@@ -9,5 +9,6 @@
 namespace lifted_layout {
 struct TIFFContext_Fields {
     // +0xC   uint8_t                  flags  (evidence: 0x007B0E55)
+    // +0x150 uint16_t                 byteOrderMark  (evidence: 0x007B08E0)
 };
 } // namespace lifted_layout

@@ -10,7 +10,12 @@ namespace lifted_layout {
 struct TIFFDirEntry_Fields {
     // +0x0   uint16_t                 tdir_tag  (evidence: 0x007BA3E0, 0x007BA4B0)
     // +0x2   uint16_t                 tdir_type  (evidence: 0x007BA3E0, 0x007BA4B0)
-    // +0x4   uint32_t                 tdir_count  (evidence: 0x007BA3E0, 0x007BA470, 0x007BA4B0)
-    // +0x8   uint32_t                 tdir_offset  (evidence: 0x007BA3E0, 0x007BA470, 0x007BA4B0)
+    // +0x4   uint32_t                 tdir_count  (evidence: 0x007BA3E0, 0x007BA470, 0x007BA4B0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 type  (evidence: 0x007B08E0) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint32_t                 tdir_offset  (evidence: 0x007BA3E0, 0x007BA470, 0x007BA4B0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint8_t                  value0  (evidence: 0x007B08E0) // CONFLICT: multiple definitions at +0x8
+    // +0x9   uint8_t                  value1  (evidence: 0x007B08E0)
+    // +0xA   uint8_t                  value2  (evidence: 0x007B08E0)
+    // +0xB   uint8_t                  value3  (evidence: 0x007B08E0)
 };
 } // namespace lifted_layout

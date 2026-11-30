@@ -5282,3 +5282,49 @@ uint32_t fn_007B1030(uint32_t arg1, uint32_t entry, uint32_t arg3) {
     return ratio;
 }
 } // namespace lift_007B1030
+
+// [0x007B08E0] sub_007B08E0 (183 bytes)
+namespace lift_007B08E0 {
+// Known callee 0x007B06F0: TIFFWriteDirectoryEntryValue (Writes a TIFF directory entry's value: copies from the in-memory buffer (flag 0x08 in byte +0x0d) or seeks and writes via the context callbacks, optionally byte-swaps the data per type (flag 0x80 in byte +0x0c), and returns the byte size (0 on failure).)
+extern uint32_t ext_007B06F0(void* ctx, void* entry, void* buf);
+
+// @name TIFFPackEntryValueWords
+// @summary Fast path for TIFF entry types 1..4: packs the 4 value bytes at entry+0x08 into four 16-bit slots in buf (order chosen by file byte order at ctx+0x150); other types fall back to TIFFWriteDirectoryEntryValue.
+// @field TIFFContext +0x150 uint16_t byteOrderMark
+// @field TIFFDirEntry +0x04 uint32_t type
+// @field TIFFDirEntry +0x08 uint8_t value0
+// @field TIFFDirEntry +0x09 uint8_t value1
+// @field TIFFDirEntry +0x0A uint8_t value2
+// @field TIFFDirEntry +0x0B uint8_t value3
+uint32_t fn_007B08E0(void* ctx, void* entry, void* buf) {
+    const uint32_t type = lift_field<uint32_t>(entry, 0x04);
+    if (type > 4u) {
+        return ext_007B06F0(ctx, entry, buf) != 0 ? 1u : 0u;
+    }
+
+    const bool bigEndianFile = lift_field<uint16_t>(ctx, 0x150) == 0x4D4D;
+
+    // Types 1..4 map to indices 0..3; anything else (including 0) is a no-op success.
+    if (type - 1u > 3u) {
+        return 1u;
+    }
+
+    const uint8_t b0 = lift_field<uint8_t>(entry, 0x08);
+    const uint8_t b1 = lift_field<uint8_t>(entry, 0x09);
+    const uint8_t b2 = lift_field<uint8_t>(entry, 0x0A);
+    const uint8_t b3 = lift_field<uint8_t>(entry, 0x0B);
+
+    if (bigEndianFile) {
+        lift_field<uint16_t>(buf, 0) = b3;
+        lift_field<uint16_t>(buf, 2) = b2;
+        lift_field<uint16_t>(buf, 4) = b1;
+        lift_field<uint16_t>(buf, 6) = b0;
+    } else {
+        lift_field<uint16_t>(buf, 0) = b0;
+        lift_field<uint16_t>(buf, 2) = b1;
+        lift_field<uint16_t>(buf, 4) = b2;
+        lift_field<uint16_t>(buf, 6) = b3;
+    }
+    return 1u;
+}
+} // namespace lift_007B08E0
