@@ -2440,3 +2440,35 @@ uint8_t fn_00724190(void* self) {
     return 0;
 }
 } // namespace lift_00724190
+
+// [0x00725C90] sub_00725C90 (208 bytes)
+namespace lift_00725C90 {
+// Known callee 0x00725D60: Unknown::formatFieldsAndAssign_00725D60 (thiscall, one stack arg, returns target)
+extern void* ext_00725D60(void* self, void* target);
+// Known callee 0x006E7460: sub_006E7460 (fastcall getter, returns int32_t at +0x0 of self)
+extern int32_t ext_006E7460(void* self);
+// Known callee 0x00725E10: xorChainDiffBlock16 (thiscall, two stack args: buf, end; ret 8)
+extern void ext_00725E10(void* self, uint8_t* buf, uint32_t end);
+// Known callee 0x006B9D70: sub_006B9D70 (thunk to sub_006B9970; used here as local object cleanup)
+extern void ext_006B9D70(void* self);
+
+// @name Unknown::xorChainCompare16_00725C90
+// @class Unknown
+// @summary Formats a local object, runs four chained XOR passes over two 16-byte buffers, and returns whether they match.
+// (No direct field accesses on self: it is only passed through to callees, so no @field lines.)
+bool fn_00725C90(void* self, uint8_t* buf1, uint8_t* buf2) {
+    alignas(8) uint8_t obj[0x4c];  // local object (frame bytes 0x00..0x4B); destructor-like cleanup below
+
+    ext_00725D60(self, obj);
+    ext_00725E10(self, buf1, static_cast<uint32_t>(ext_006E7460(obj)));
+    ext_00725E10(self, buf1, 0xaacb2cu);
+    ext_00725E10(self, buf1, static_cast<uint32_t>(ext_006E7460(obj)));
+    ext_00725E10(self, buf2, static_cast<uint32_t>(ext_006E7460(obj)));
+
+    // rep cmpsd over 4 dwords == 16-byte equality
+    const bool equal = std::memcmp(buf1, buf2, 16) == 0;
+
+    ext_006B9D70(obj);
+    return equal;
+}
+} // namespace lift_00725C90
