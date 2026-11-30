@@ -3495,3 +3495,36 @@ extern void __fastcall fn_006E7670(void* self) {
     *pimpl = nullptr;
 }
 } // namespace lift_006E7670
+
+// [0x006E82D0] sub_006E82D0 (192 bytes)
+namespace lift_006E82D0 {
+extern void ext_006D2370(uint32_t self);
+extern uint32_t ext_006D23F0(uint32_t self, uint32_t index);
+
+static void set_elem(uint32_t base, uint32_t index, uint32_t lo, uint32_t hi) {
+    uint32_t* p = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(ext_006D23F0(base, index)));
+    p[0] = lo;
+    p[1] = hi;
+}
+
+// @name Unknown::initVectorPair
+// @class Unknown
+// @summary Constructor: sets flag, initializes two 3-element double arrays (zeros, and 0,0,1.0).
+// @field Unknown +0x00 uint8_t flag
+// @field Unknown +0x08 uint8_t arrayA
+// @field Unknown +0x28 uint8_t arrayB
+uint32_t fn_006E82D0(uint32_t self) {
+    uint32_t a = self + 0x8;
+    uint32_t b = self + 0x28;
+    *reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(self)) = 1;
+    ext_006D2370(a);
+    ext_006D2370(b);
+    set_elem(a, 0, 0, 0);
+    set_elem(a, 1, 0, 0);
+    set_elem(a, 2, 0, 0);
+    set_elem(b, 0, 0, 0);
+    set_elem(b, 1, 0, 0);
+    set_elem(b, 2, 0, 0x3ff00000);
+    return self;
+}
+} // namespace lift_006E82D0
