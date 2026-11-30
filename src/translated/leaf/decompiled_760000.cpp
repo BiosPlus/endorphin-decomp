@@ -1089,3 +1089,77 @@ extern BYTE fn_00764360(void* self, const char* filename) {
     return 1;
 }
 } // namespace lift_00764360
+
+// [0x007639F0] sub_007639F0 (128 bytes)
+namespace lift_007639F0 {
+extern int32_t __thiscall ext_006C2860(void* self, uint32_t recursive);
+extern void* __thiscall ext_006C28D0(void* self, int32_t index);
+extern void* __thiscall ext_006C30A0(void* self);
+extern void __thiscall ext_0070DD00(void* self);
+extern int32_t __fastcall ext_006DC550(void* self);
+extern uint32_t __thiscall ext_006DC510(void* self, int32_t index);
+extern void __thiscall ext_0070DC80(void* self, uint32_t arg);
+
+// @name Unknown::rebuildTypedChildEntries_007639F0
+// @class Unknown
+// @summary Recursively traverses child nodes of arg, then if arg has a typed child (4, 5, or 6), clears its entry lists and repopulates them from arg's elements.
+extern void __thiscall fn_007639F0(void* self, void* arg) {
+    int32_t index = 0;
+    int32_t childCount = ext_006C2860(arg, 0);
+    if (childCount > 0) {
+        do {
+            void* child = ext_006C28D0(arg, index);
+            fn_007639F0(self, child);
+            ++index;
+            childCount = ext_006C2860(arg, 0);
+        } while (index < childCount);
+    }
+
+    if (ext_006C30A0(arg) != nullptr) {
+        void* target = ext_006C30A0(arg);
+        ext_0070DD00(target);
+        int32_t elemCount = ext_006DC550(arg);
+        for (int32_t i = 0; i < elemCount; ++i) {
+            uint32_t elem = ext_006DC510(arg, i);
+            ext_0070DC80(target, elem);
+        }
+    }
+}
+} // namespace lift_007639F0
+
+// [0x00763A70] sub_00763A70 (128 bytes)
+namespace lift_00763A70 {
+extern int32_t __thiscall ext_006C2860(void* self, uint32_t recursive);
+extern void* __thiscall ext_006C28D0(void* self, int32_t index);
+extern void* __thiscall ext_006C30A0(void* self);
+extern int32_t __fastcall ext_006DC550(void* self);
+extern uint32_t __thiscall ext_006DC510(void* self, int32_t index);
+extern void __thiscall ext_0070DCC0(void* self, uint32_t arg);
+extern void __thiscall ext_0070DD00(void* self);
+
+// @name Unknown::processNodeAndReleaseLists_00763A70
+// @class Unknown
+// @summary Recursively processes child nodes, forwards each element of a typed child (if present) to ext_0070DCC0, and releases its entry lists.
+extern void __thiscall fn_00763A70(void* self, void* node) {
+    int32_t childCount = ext_006C2860(node, 0);
+    if (childCount > 0) {
+        int32_t index = 0;
+        do {
+            void* child = ext_006C28D0(node, index);
+            fn_00763A70(self, child);
+            ++index;
+            childCount = ext_006C2860(node, 0);
+        } while (index < childCount);
+    }
+
+    if (ext_006C30A0(node) != nullptr) {
+        void* typedChild = ext_006C30A0(node);
+        int32_t elemCount = ext_006DC550(node);
+        for (int32_t i = 0; i < elemCount; ++i) {
+            uint32_t elem = ext_006DC510(node, i);
+            ext_0070DCC0(typedChild, elem);
+        }
+        ext_0070DD00(typedChild);
+    }
+}
+} // namespace lift_00763A70
