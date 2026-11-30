@@ -6653,3 +6653,124 @@ void __thiscall fn_004049F0(void* self) {
     ext_006A5EBA(paint_dc);
 }
 } // namespace lift_004049F0
+
+// [0x00402970]
+namespace lift_00402970 {
+// @name sub_00402970
+// @summary Copy-constructs a 272-byte object including scalar fields, an ArrayBlock at +0x38, and five std::string members.
+// @field Self +0x00 uint32_t field_0x00
+// @field Self +0x04 uint32_t field_0x04
+// @field Self +0x08 float field_0x08
+// @field Self +0x0C uint32_t field_0x0C
+// @field Self +0x10 float field_0x10
+// @field Self +0x14 uint8_t field_0x14
+// @field Self +0x15 uint8_t field_0x15
+// @field Self +0x16 uint8_t field_0x16
+// @field Self +0x17 uint8_t field_0x17
+// @field Self +0x18 uint8_t field_0x18
+// @field Self +0x19 uint8_t field_0x19
+// @field Self +0x1C uint32_t field_0x1C
+// @field Self +0x20 uint32_t field_0x20
+// @field Self +0x24 uint32_t field_0x24
+// @field Self +0x28 uint32_t field_0x28
+// @field Self +0x2C uint32_t field_0x2C
+// @field Self +0x30 uint32_t field_0x30
+// @field Self +0x34 uint8_t field_0x34
+// @field Self +0x38 uint8_t[16] field_0x38
+// @field Self +0x48 uint32_t field_0x48
+// @field Self +0x4C uint8_t field_0x4C
+// @field Self +0x4D uint8_t field_0x4D
+// @field Self +0x4E uint8_t field_0x4E
+// @field Self +0x50 uint8_t[28] field_0x50
+// @field Self +0x6C uint8_t field_0x6C
+// @field Self +0x6D uint8_t field_0x6D
+// @field Self +0x70 uint32_t field_0x70
+// @field Self +0x74 uint8_t field_0x74
+// @field Self +0x75 uint8_t field_0x75
+// @field Self +0x76 uint8_t field_0x76
+// @field Self +0x77 uint8_t field_0x77
+// @field Self +0x78 uint8_t field_0x78
+// @field Self +0x79 uint8_t field_0x79
+// @field Self +0x7C float field_0x7C
+// @field Self +0x80 float field_0x80
+// @field Self +0x84 float field_0x84
+// @field Self +0x88 uint8_t field_0x88
+// @field Self +0x8C uint8_t[28] field_0x8C
+// @field Self +0xA8 uint8_t field_0xA8
+// @field Self +0xAC uint32_t field_0xAC
+// @field Self +0xB0 uint32_t field_0xB0
+// @field Self +0xB4 uint32_t field_0xB4
+// @field Self +0xB8 uint8_t field_0xB8
+// @field Self +0xBC uint8_t[28] field_0xBC
+// @field Self +0xD8 uint8_t[28] field_0xD8
+// @field Self +0xF4 uint8_t[28] field_0xF4
+
+
+extern void* __thiscall ext_00402800(void* self, void* src);
+extern uint32_t mem_00924FE0;
+
+using StdStringCopyCtorFn = uint8_t* (__thiscall*)(uint8_t*, const uint8_t*);
+
+uint8_t* __thiscall fn_00402970(uint8_t* self, const uint8_t* other) {
+    lift_field<uint32_t>(self, 0x00) = lift_field<uint32_t>(other, 0x00);
+    lift_field<uint32_t>(self, 0x04) = lift_field<uint32_t>(other, 0x04);
+    lift_field<float>(self, 0x08) = lift_field<float>(other, 0x08);
+    lift_field<uint32_t>(self, 0x0C) = lift_field<uint32_t>(other, 0x0C);
+    lift_field<float>(self, 0x10) = lift_field<float>(other, 0x10);
+
+    lift_field<uint8_t>(self, 0x14) = lift_field<uint8_t>(other, 0x14);
+    lift_field<uint8_t>(self, 0x15) = lift_field<uint8_t>(other, 0x15);
+    lift_field<uint8_t>(self, 0x16) = lift_field<uint8_t>(other, 0x16);
+    lift_field<uint8_t>(self, 0x17) = lift_field<uint8_t>(other, 0x17);
+    lift_field<uint8_t>(self, 0x18) = lift_field<uint8_t>(other, 0x18);
+    lift_field<uint8_t>(self, 0x19) = lift_field<uint8_t>(other, 0x19);
+
+    lift_field<uint32_t>(self, 0x1C) = lift_field<uint32_t>(other, 0x1C);
+    lift_field<uint32_t>(self, 0x20) = lift_field<uint32_t>(other, 0x20);
+    lift_field<uint32_t>(self, 0x24) = lift_field<uint32_t>(other, 0x24);
+    lift_field<uint32_t>(self, 0x28) = lift_field<uint32_t>(other, 0x28);
+    lift_field<uint32_t>(self, 0x2C) = lift_field<uint32_t>(other, 0x2C);
+    lift_field<uint32_t>(self, 0x30) = lift_field<uint32_t>(other, 0x30);
+
+    lift_field<uint8_t>(self, 0x34) = lift_field<uint8_t>(other, 0x34);
+    ext_00402800(self + 0x38, const_cast<uint8_t*>(other + 0x38));
+
+    lift_field<uint32_t>(self, 0x48) = lift_field<uint32_t>(other, 0x48);
+    lift_field<uint8_t>(self, 0x4C) = lift_field<uint8_t>(other, 0x4C);
+    lift_field<uint8_t>(self, 0x4D) = lift_field<uint8_t>(other, 0x4D);
+    lift_field<uint8_t>(self, 0x4E) = lift_field<uint8_t>(other, 0x4E);
+
+    auto str_copy_ctor = reinterpret_cast<StdStringCopyCtorFn>(mem_00924FE0);
+    str_copy_ctor(self + 0x50, other + 0x50);
+
+    lift_field<uint8_t>(self, 0x6C) = lift_field<uint8_t>(other, 0x6C);
+    lift_field<uint8_t>(self, 0x6D) = lift_field<uint8_t>(other, 0x6D);
+    lift_field<uint32_t>(self, 0x70) = lift_field<uint32_t>(other, 0x70);
+
+    lift_field<uint8_t>(self, 0x74) = lift_field<uint8_t>(other, 0x74);
+    lift_field<uint8_t>(self, 0x75) = lift_field<uint8_t>(other, 0x75);
+    lift_field<uint8_t>(self, 0x76) = lift_field<uint8_t>(other, 0x76);
+    lift_field<uint8_t>(self, 0x77) = lift_field<uint8_t>(other, 0x77);
+    lift_field<uint8_t>(self, 0x78) = lift_field<uint8_t>(other, 0x78);
+    lift_field<uint8_t>(self, 0x79) = lift_field<uint8_t>(other, 0x79);
+
+    lift_field<float>(self, 0x7C) = lift_field<float>(other, 0x7C);
+    lift_field<float>(self, 0x80) = lift_field<float>(other, 0x80);
+    lift_field<float>(self, 0x84) = lift_field<float>(other, 0x84);
+    lift_field<uint8_t>(self, 0x88) = lift_field<uint8_t>(other, 0x88);
+
+    str_copy_ctor(self + 0x8C, other + 0x8C);
+
+    lift_field<uint8_t>(self, 0xA8) = lift_field<uint8_t>(other, 0xA8);
+    lift_field<uint32_t>(self, 0xAC) = lift_field<uint32_t>(other, 0xAC);
+    lift_field<uint32_t>(self, 0xB0) = lift_field<uint32_t>(other, 0xB0);
+    lift_field<uint32_t>(self, 0xB4) = lift_field<uint32_t>(other, 0xB4);
+    lift_field<uint8_t>(self, 0xB8) = lift_field<uint8_t>(other, 0xB8);
+
+    str_copy_ctor(self + 0xBC, other + 0xBC);
+    str_copy_ctor(self + 0xD8, other + 0xD8);
+    str_copy_ctor(self + 0xF4, other + 0xF4);
+
+    return self;
+}
+} // namespace lift_00402970
