@@ -3729,3 +3729,33 @@ void* fn_00722E20(void* self) {
     return self;
 }
 } // namespace lift_00722E20
+
+// [0x00726BE0]
+namespace lift_00726BE0 {
+extern uint32_t __thiscall ext_00789BB0(void* self);
+extern uint32_t __thiscall ext_0078CBE0(void* self);
+extern double __thiscall ext_0078C6F0(void* self, int32_t index, uint8_t flag);
+extern double mem_0092A278;   // x87 zero/default constant (fld qword)
+
+// @name Unknown::readNextDouble_00726BE0
+// @class Unknown
+// @summary Fetches the indexed source object, advances its cursor (+0x1C), and reads a double at the previous index; returns the default constant when any step yields null.
+// @field Unknown +0x16 uint8_t flag
+// @field Unknown +0x250 void* source
+double __thiscall sub_00726BE0(void* self)
+{
+    uint8_t* base = (uint8_t*)self;
+
+    void* src = (void*)(uintptr_t)ext_00789BB0(*(void**)(base + 0x250));
+    if (!src) return mem_0092A278;
+
+    uint8_t* obj = (uint8_t*)(uintptr_t)ext_0078CBE0(src);
+    if (!obj) return mem_0092A278;
+
+    int32_t idx = *(int32_t*)(obj + 0x1C);
+    *(int32_t*)(obj + 0x1C) = idx + 1;
+
+    uint8_t flag = *(base + 0x16);
+    return ext_0078C6F0(obj, idx, flag);
+}
+} // namespace lift_00726BE0
