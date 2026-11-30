@@ -4321,3 +4321,35 @@ done:
     return status;
 }
 } // namespace lift_0080C090
+
+// [0x0080FF10] sub_0080FF10
+namespace lift_0080FF10 {
+// Known callee 0x0085C390: compareStringsCaseInsensitive (Compares two string objects case-insensitively using a character lookup table.)
+extern int32_t __cdecl ext_0085C390(const void* a, const void* b);
+// Metadata-only callees: not called from 0x0080FF10 itself (they belong to the adjacent 0x0080FF40 function in the same span).
+extern void ext_0080EFD0();
+extern void ext_0080FAE0();
+extern void ext_00859730();
+// Metadata-only globals: not accessed by 0x0080FF10 itself.
+extern int mem_00B83EA0;
+extern int mem_00B83EA4;
+extern int mem_00B83EA8;
+
+// @name stringsCaseInsensitiveEqualNonNull_0080FF10
+// @summary Returns 1 if both pointers are non-null and compareStringsCaseInsensitive reports equality (result 0), otherwise 0.
+extern int32_t __cdecl fn_0080FF10(const void* a, const void* b) {
+    // Address-only references: emit no code, perform no call or read.
+    (void)&ext_0080EFD0;
+    (void)&ext_0080FAE0;
+    (void)&ext_00859730;
+    (void)&mem_00B83EA0;
+    (void)&mem_00B83EA4;
+    (void)&mem_00B83EA8;
+
+    if (a == nullptr || b == nullptr) {
+        return 0;
+    }
+    const int32_t cmp = ext_0085C390(a, b);
+    return cmp == 0 ? 1 : 0;
+}
+} // namespace lift_0080FF10
