@@ -8,8 +8,11 @@
 // Recovered field layout for LogFile:
 namespace lifted_layout {
 struct LogFile_Fields {
-    // +0x0   uint8_t                  enabled  (evidence: 0x00679A60)
-    // +0x1   uint8_t                  truncate_next  (evidence: 0x00679A60)
-    // +0x4   uint8_t                  filename_str  (evidence: 0x00679A60)
+    // +0x0   uint8_t                  enabled  (evidence: 0x00679A60) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint8_t                  field_0x00  (evidence: 0x00679B80) // CONFLICT: multiple definitions at +0x0
+    // +0x1   uint8_t                  field_0x01  (evidence: 0x00679B80) // CONFLICT: multiple definitions at +0x1
+    // +0x1   uint8_t                  truncate_next  (evidence: 0x00679A60) // CONFLICT: multiple definitions at +0x1
+    // +0x4   std::string              field_0x04  (evidence: 0x00679B80) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t                  filename_str  (evidence: 0x00679A60) // CONFLICT: multiple definitions at +0x4
 };
 } // namespace lifted_layout
