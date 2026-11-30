@@ -7586,3 +7586,72 @@ extern void* __cdecl fn_006D57D0(void* out, const char* prefix, const char* src)
     return out;
 }
 } // namespace lift_006D57D0
+
+// [0x006D3A60]
+namespace lift_006D3A60 {
+// @name sub_006D3A60
+// @summary Formats a temporary object, looks up or creates an item via vtable+0x44, and inserts into DynamicArray at +0xc4.
+// @field Self +0x00 void** vtable
+// @field Self +0xC4 int32_t dynamicArrayCount
+
+void* __cdecl ext_006D57D0(void* dst, const void* arg1, void* arg2);
+int32_t __thiscall ext_006E7460(void* self);
+void __thiscall ext_006B9D70(void* self);
+int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+extern const uint8_t mem_00AA86C0[];
+
+extern void* __thiscall fn_006D3A60(void* self, void* arg1, void* arg2) {
+    uint8_t local_buf[0x4C];
+    void* tmp = ext_006D57D0(local_buf, mem_00AA86C0, arg1);
+    int32_t val = ext_006E7460(tmp);
+
+    void** vtable = *reinterpret_cast<void***>(self);
+    auto vfunc_0x44 = reinterpret_cast<void* (__thiscall*)(void*, int32_t, void*)>(vtable[17]);
+    void* edi = vfunc_0x44(self, val, arg2);
+
+    ext_006B9D70(local_buf);
+
+    if (edi != nullptr) {
+        int32_t index = lift_field<int32_t>(self, 0xC4);
+        void* elem = edi;
+        ext_006D2170(reinterpret_cast<uint8_t*>(self) + 0xC4, index, &elem);
+    }
+
+    return edi;
+}
+} // namespace lift_006D3A60
+
+// [0x006D3B90]
+namespace lift_006D3B90 {
+// @name sub_006D3B90
+// @summary Formats a temporary deformer path/name, looks up or creates an item via vtable+0x54, and inserts into DynamicArray at +0x13c.
+// @field Self +0x00 void** vtable
+// @field Self +0x13C int32_t dynamicArrayCount
+
+const char* __cdecl ext_006D5940(const char* name);
+void* __cdecl ext_006D57D0(void* out, const char* prefix, const char* src);
+int32_t __thiscall ext_006E7460(void* self);
+void __thiscall ext_006B9D70(void* self);
+int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+
+extern void* __thiscall fn_006D3B90(void* self, const char* arg1, const char* arg2) {
+    uint8_t local_buf[0x4C];
+    const char* prefix = ext_006D5940(arg2);
+    void* tmp = ext_006D57D0(local_buf, prefix, arg1);
+    int32_t val = ext_006E7460(tmp);
+
+    void** vtable = *reinterpret_cast<void***>(self);
+    auto vfunc_0x54 = reinterpret_cast<void* (__thiscall*)(void*, int32_t, const char*)>(vtable[21]);
+    void* result = vfunc_0x54(self, val, arg2);
+
+    ext_006B9D70(local_buf);
+
+    if (result != nullptr) {
+        int32_t index = lift_field<int32_t>(self, 0x13C);
+        void* elem = result;
+        ext_006D2170(reinterpret_cast<uint8_t*>(self) + 0x13C, index, &elem);
+    }
+
+    return result;
+}
+} // namespace lift_006D3B90
