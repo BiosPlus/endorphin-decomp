@@ -1940,3 +1940,67 @@ bool __thiscall fn_0074F180(void* self, void* outObj, const char* str) {
     return true;
 }
 } // namespace lift_0074F180
+
+// [0x0074EFF0]
+namespace lift_0074EFF0 {
+// @name parseAndAddTrackEntries
+// @summary Parses a delimited string of track entry tuples, wraps their indices, and appends them to a TrackList.
+// @field Unknown +0x11e uint8_t field_0x11e
+// @field Unknown +0x174 int32_t field_0x174
+// @field Unknown +0x18c int32_t field_0x18c
+// @field Unknown +0x1a4 int32_t field_0x1a4
+
+
+extern const char mem_00AA9490[];
+
+extern void* __thiscall ext_006B9D80(void* ecx, const char* s);
+extern int32_t __thiscall ext_006BA4D0(void* ecx, const char* delim);
+extern void __thiscall ext_006B9D70(void* ecx);
+extern void __thiscall ext_006D80A0(void* ecx);
+extern void* __thiscall ext_006BA570(void* self, void* sret, int32_t index, const char* delim);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern bool __stdcall ext_0074F340(int32_t* out_parts, const char* str);
+extern int32_t __stdcall ext_0074F650(int32_t a, int32_t n);
+extern void* __thiscall ext_0074AE20(void* self, const void* src);
+extern uint8_t __thiscall ext_0074AF50(void* self, int32_t a, int32_t b, int32_t c, int32_t unused);
+
+extern uint8_t __thiscall fn_0074EFF0(void* self, void* trackList, const char* str) {
+    int32_t parts[4] = {0, 0, 0, 0};
+
+    uint8_t strObj[0x4c];
+    ext_006B9D80(strObj, str);
+
+    int32_t count = ext_006BA4D0(strObj, mem_00AA9490);
+    if (count < 3) {
+        ext_006B9D70(strObj);
+        ext_006D80A0(parts);
+        return 0;
+    }
+
+    for (int32_t i = 0; i < count; ++i) {
+        uint8_t tokenObj[0x4c];
+        void* tokPtr = ext_006BA570(strObj, tokenObj, i, mem_00AA9490);
+        const char* tokStr = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(tokPtr)));
+        bool ok = ext_0074F340(parts, tokStr);
+        ext_006B9D70(tokenObj);
+        if (!ok) {
+            ext_006B9D70(strObj);
+            ext_006D80A0(parts);
+            return 0;
+        }
+
+        parts[0] = ext_0074F650(parts[0], lift_field<int32_t>(self, 0x174));
+        int32_t n1 = (lift_field<uint8_t>(self, 0x11e) != 0) ? lift_field<int32_t>(self, 0x18c) : 0;
+        parts[1] = ext_0074F650(parts[1], n1);
+        parts[2] = ext_0074F650(parts[2], lift_field<int32_t>(self, 0x1a4));
+
+        int32_t argCopy[4];
+        ext_0074AE20(argCopy, parts);
+        ext_0074AF50(trackList, argCopy[0], argCopy[1], argCopy[2], argCopy[3]);
+    }
+
+    ext_006B9D70(strObj);
+    ext_006D80A0(parts);
+    return 1;
+}
+} // namespace lift_0074EFF0
