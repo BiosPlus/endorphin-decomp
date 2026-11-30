@@ -8469,3 +8469,160 @@ bool __thiscall fn_00662210(void* self) {
     return false;
 }
 } // namespace lift_00662210
+
+// [0x00662310]
+namespace lift_00662310 {
+// @name ListIterator::ListIterator
+// @class ListIterator
+// @summary Constructs a list iterator object, initializes subobjects, and optionally seeks to a key from an iterator argument
+// @field ListIterator +0x00 uint8_t field_0x00
+// @field ListIterator +0x04 void* field_0x04
+// @field ListIterator +0x08 void* field_0x08
+// @field ListIterator +0x0c void* field_0x0c
+// @field ListIterator +0x10 void* field_0x10
+// @field ListIterator +0x18 uint32_t field_0x18
+// @field ListIterator +0x1c uint32_t field_0x1c
+// @field ListIterator +0x20 uint32_t field_0x20
+// @field ListIterator +0x28 uint32_t field_0x28
+// @field ListIterator +0x2c uint32_t field_0x2c
+// @field ListIterator +0x30 uint32_t field_0x30
+// @field ListIterator +0x34 uint32_t field_0x34
+// @field ListIterator +0x38 void* field_0x38
+// @field ListIterator +0x40 uint32_t field_0x40
+// @field ListIterator +0x44 uint32_t field_0x44
+// @field ListIterator +0x48 uint32_t field_0x48
+// @field ListIterator +0x50 uint32_t field_0x50
+// @field ListIterator +0x54 uint32_t field_0x54
+// @field ListIterator +0x58 uint32_t field_0x58
+// @field ListIterator +0x5c uint32_t field_0x5c
+
+
+extern void (__cdecl *mem_00925134)(void);
+extern void __thiscall ext_00661F70(void* self, int32_t targetKey);
+
+void* __thiscall fn_00662310(void* self, void* arg1, void* arg2) {
+    lift_field<uint8_t>(self, 0x00) = 1;
+    lift_field<void*>(self, 0x04) = arg1;
+    lift_field<void*>(self, 0x08) = nullptr;
+    lift_field<void*>(self, 0x0c) = nullptr;
+    lift_field<uint32_t>(self, 0x18) = 0;
+    lift_field<uint32_t>(self, 0x1c) = 0;
+    lift_field<uint32_t>(self, 0x20) = 0;
+    lift_field<uintptr_t>(self, 0x10) = 0x94436c;
+    lift_field<uint32_t>(self, 0x28) = 0;
+    lift_field<uint32_t>(self, 0x2c) = 0;
+    lift_field<uint32_t>(self, 0x30) = 0;
+    lift_field<uint32_t>(self, 0x34) = 0;
+    lift_field<uint32_t>(self, 0x40) = 0;
+    lift_field<uint32_t>(self, 0x44) = 0;
+    lift_field<uint32_t>(self, 0x48) = 0;
+    lift_field<uintptr_t>(self, 0x38) = 0x944380;
+    lift_field<uint32_t>(self, 0x50) = 0;
+    lift_field<uint32_t>(self, 0x54) = 0;
+    lift_field<uint32_t>(self, 0x58) = 0;
+    lift_field<uint32_t>(self, 0x5c) = 0;
+
+    void* obj = lift_field<void*>(self, 0x04);
+    if (arg2 == nullptr) {
+        lift_field<void*>(self, 0x08) = lift_field<void*>(obj, 0x74);
+        lift_field<void*>(self, 0x0c) = lift_field<void*>(obj, 0x78);
+    } else {
+        void* headPtr = lift_field<void*>(obj, 0x64);
+        lift_field<void*>(self, 0x08) = static_cast<uint8_t*>(obj) + 0x60;
+        lift_field<void*>(self, 0x0c) = lift_field<void*>(headPtr, 0x00);
+        if (lift_field<uint32_t>(obj, 0x68) != 0) {
+            if (lift_field<void*>(arg2, 0x00) == nullptr) {
+                mem_00925134();
+            }
+            void* cont = lift_field<void*>(arg2, 0x00);
+            void* node = lift_field<void*>(arg2, 0x04);
+            if (node == lift_field<void*>(cont, 0x04)) {
+                mem_00925134();
+            }
+            void* iterNode = lift_field<void*>(arg2, 0x04);
+            int32_t targetKey = lift_field<int32_t>(iterNode, 0x08);
+            if (targetKey != 0) {
+                ext_00661F70(self, targetKey);
+            }
+        }
+    }
+
+    return self;
+}
+} // namespace lift_00662310
+
+// [0x00662140] sub_00662140 (207 bytes)
+namespace lift_00662140 {
+void ext_00466BA0(void* self, uint32_t arg1, uint32_t arg2);
+void ext_00661F70(void* self, int32_t targetKey);
+extern uint32_t mem_00925134;
+
+// @name Unknown::advanceCursorWithinBoundsOrWrap
+// @class Unknown
+// @summary Advances the checked list cursor and dispatches if within the upper bound; otherwise seeks to the wrap target when looping is enabled.
+// @field Unknown +0x00 uint8_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0C
+// @field Unknown +0x38 uint8_t field_0x38
+bool fn_00662140(void* self) {
+    auto invalid_parameter = [] {
+        reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+    };
+    auto ptr = [](uint32_t v) {
+        return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+    };
+
+    if (lift_field<uint32_t>(self, 0x8) == 0) {
+        invalid_parameter();
+    }
+    void* hdr = ptr(lift_field<uint32_t>(self, 0x8));
+    if (lift_field<uint32_t>(self, 0xC) == lift_field<uint32_t>(hdr, 0x4)) {
+        invalid_parameter();
+    }
+
+    uint32_t obj_val = lift_field<uint32_t>(self, 0x4);
+    void* obj = ptr(obj_val);
+    uint32_t ref_val = lift_field<uint32_t>(obj, 0x64);
+    void* ref = ptr(ref_val);
+    uint32_t ref_head = lift_field<uint32_t>(ref, 0x4);
+    if (ref_head == ref_val) {
+        invalid_parameter();
+    }
+    if (ref_head == lift_field<uint32_t>(obj, 0x64)) {
+        invalid_parameter();
+    }
+
+    uint32_t cursor_end = lift_field<uint32_t>(self, 0xC) + 8;
+    uint32_t ref_end = ref_head + 8;
+    if (cursor_end != ref_end) {
+        if (lift_field<uint32_t>(self, 0x8) == 0) {
+            invalid_parameter();
+        }
+        hdr = ptr(lift_field<uint32_t>(self, 0x8));
+        if (lift_field<uint32_t>(self, 0xC) == lift_field<uint32_t>(hdr, 0x4)) {
+            invalid_parameter();
+        }
+
+        uint32_t cursor = lift_field<uint32_t>(self, 0xC);
+        int32_t key = lift_field<int32_t>(ptr(cursor), 0x8);
+        int32_t upper_bound = lift_field<int32_t>(obj, 0x134);
+        if (key < upper_bound) {
+            uint32_t next = lift_field<uint32_t>(ptr(cursor), 0);
+            lift_field<uint32_t>(self, 0xC) = next;
+            lift_field<uint8_t>(self, 0x0) = 1;
+            ext_00466BA0(static_cast<uint8_t*>(self) + 0x38,
+                         static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), 0);
+            return true;
+        }
+    }
+
+    if (lift_field<uint8_t>(obj, 0x12C) != 0) {
+        int32_t target_key = lift_field<int32_t>(obj, 0x130);
+        ext_00661F70(self, target_key);
+        return true;
+    }
+
+    return false;
+}
+} // namespace lift_00662140
