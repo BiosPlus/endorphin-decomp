@@ -8451,3 +8451,56 @@ void* fn_0040D510(void* self) {
     return self;                                       // original returns this in EAX
 }
 } // namespace lift_0040D510
+
+// [0x0040D140] sub_0040D140 (166 bytes)
+namespace lift_0040D140 {
+// Known callee 0x0040C050: Unknown::init_0040C050 (base MFC80 init + vtable + sub-objects; returns self). Stack arg 0x24e.
+extern void* ext_0040C050(void* self, uint32_t arg);
+// Known callee 0x006A5C6E: thunk_MFC80_ord_572 (IAT jump thunk forwarding to MFC80!ord_572.)
+extern void ext_006A5C6E(void* self);
+// Known callee 0x0040FDC0: initRecordDefaults_0040FDC0 (zeroes dwords, sets vtable-like word and 0xE6 fields.)
+extern void ext_0040FDC0(void* self);
+// Known callee 0x0040F0B0: Unknown::initVtableAndInit (MFC80 base init on this, sets vtable, returns this.)
+extern void* ext_0040F0B0(void* self);
+// MSVCP80 basic_string default-ctor-from-PBD IAT slot (called as __thiscall(this, const char*)).
+extern uint32_t mem_00924FE4;
+
+// @name Unknown::init_0040D140
+// @class Unknown
+// @summary Initializes a container object: calls ext_0040C050(self, 0x24e), sets vtable, constructs a std::string from "" at +0x340, zeroes +0x35c, initializes three sub-objects (+0x360, +0x3b4, +0x428) and +0x49c, and returns self.
+// @field Unknown +0x00 void* vtbl
+// @field Unknown +0x340 std::string str340
+// @field Unknown +0x35c uint32_t flag35C
+// @field Unknown +0x360 void* sub360
+// @field Unknown +0x3B4 void* sub3B4
+// @field Unknown +0x428 void* sub428
+// @field Unknown +0x49C void* sub49C
+void* fn_0040D140(void* self) {
+    using str_ctor_fn = void(__thiscall*)(void*, const char*);
+
+    ext_0040C050(self, 0x24E);
+
+    lift_field<uint32_t>(self, 0x00) = 0x0092AF84;
+
+    void* str340 = static_cast<uint8_t*>(self) + 0x340;
+    const char* emptyStr = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00928B5D));
+    ((str_ctor_fn)(uintptr_t)mem_00924FE4)(str340, emptyStr);
+
+    lift_field<uint32_t>(self, 0x35C) = 0;
+
+    void* sub360 = static_cast<uint8_t*>(self) + 0x360;
+    ext_006A5C6E(sub360);
+    lift_field<uint32_t>(sub360, 0) = 0x00929E0C;
+
+    void* sub3B4 = static_cast<uint8_t*>(self) + 0x3B4;
+    ext_0040FDC0(sub3B4);
+
+    void* sub428 = static_cast<uint8_t*>(self) + 0x428;
+    ext_0040FDC0(sub428);
+
+    void* sub49C = static_cast<uint8_t*>(self) + 0x49C;
+    ext_0040F0B0(sub49C);
+
+    return self;
+}
+} // namespace lift_0040D140
