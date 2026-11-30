@@ -3289,3 +3289,66 @@ void fn_005E4990(void* self, const float* scale) {
     finish(self);
 }
 } // namespace lift_005E4990
+
+// [0x005EBC10] sub_005EBC10 (213 bytes)
+namespace lift_005EBC10 {
+// Known callee 0x00410390: sub_00410390 (Checks virtual predicate at +0x28 and compares string at +0x458 against three known values)
+extern uint8_t ext_00410390(uint32_t self);
+// Known callee 0x00587350: Unknown::propagateToChildren38
+extern void ext_00587350(void* self, uint32_t arg);
+// Known callee 0x005872C0: Unknown::propagateToChildren
+extern void ext_005872C0(void* self, uint32_t arg);
+// Known callee 0x00586D00: Unknown::markSubtreeFlag
+extern void ext_00586D00(void* self);
+// Known callee 0x005E1610: Unknown::scaleXyzMinusSelf_005E1610
+extern void ext_005E1610(void* self, const float* scale, float* out);
+// IAT slot for _invalid_parameter_noinfo (CRT guard; omitted, metadata only)
+extern int mem_00925134;
+
+namespace {
+
+using SlotNoArgs = void (*)(void* self);
+using SlotWithOut = void (*)(void* self, float* out);
+
+} // namespace
+
+// @name Unknown::propagateAndApplyChildTransforms
+// @class Unknown
+// @summary Propagates to children (variant chosen by the predicate at +0x18C), marks the subtree flag, calls vslot +0x8C, then for each child computes a scaled transform and dispatches its embedded object's vslot +0x8.
+// @field Unknown +0x00 void* vptr
+// @field Unknown +0x18C void* field_0x18c
+// @field Unknown +0x1D4 uint32_t field_0x1d4
+// @field Unknown +0x1D8 uint32_t field_0x1d8
+void fn_005EBC10(void* self, uint32_t arg) {
+    (void)&mem_00925134;  // CRT guard slot; bounds checks omitted
+
+    const uint32_t gate = lift_field<uint32_t>(self, 0x18C);
+    if (gate != 0 && ext_00410390(gate) != 0) {
+        ext_00587350(self, arg);
+    } else {
+        ext_005872C0(self, arg);
+    }
+
+    ext_00586D00(self);
+
+    void* vptr = lift_field<void*>(self, 0);
+    reinterpret_cast<SlotNoArgs>(lift_field<void*>(vptr, 0x8C))(self);
+
+    uint32_t cur = lift_field<uint32_t>(self, 0x1D4);
+    const uint32_t end = lift_field<uint32_t>(self, 0x1D8);
+    while (cur != end) {
+        void* child = reinterpret_cast<void*>(
+            static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(cur))));
+
+        float out[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+        ext_005E1610(child, reinterpret_cast<const float*>(static_cast<uintptr_t>(arg)), out);
+
+        // Embedded subobject at child+0x0C: dispatch its vtable slot +0x8 with out.
+        void* sub = static_cast<uint8_t*>(child) + 0x0C;
+        void* subVptr = lift_field<void*>(sub, 0);
+        reinterpret_cast<SlotWithOut>(lift_field<void*>(subVptr, 0x8))(sub, out);
+
+        cur += 4;
+    }
+}
+} // namespace lift_005EBC10
