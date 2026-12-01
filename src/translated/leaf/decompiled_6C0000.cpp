@@ -6385,3 +6385,28 @@ void __thiscall fn_006C2080(void* self) {
     ext_006C25E0(data + 0x1f08);
 }
 } // namespace lift_006C2080
+
+// [0x006C2830] sub_006C2830 (48 bytes)
+namespace lift_006C2830 {
+// Known callee 0x006FBC70: Node::disconnectFrom (Thiscall wrapper that forwards (arg, this) to Node::disconnectPair (0x006FB6D0).)
+extern void __thiscall ext_006FBC70(void* self, void* node);
+
+// @name Node::disconnectViaVirtual_006C2830
+// @class Node
+// @summary If other is non-null, resolves both objects' nodes via virtual slot +0x0C, calls Node::disconnectFrom(selfNode, otherNode), and returns other.
+void* fn_006C2830(void* self, void* other) {
+    if (other != nullptr) {
+        using GetNodeFn = void* (__thiscall*)(void* ecx);
+        void* otherVtable = lift_field<void*>(other, 0);
+        auto getOtherNode = reinterpret_cast<GetNodeFn>(lift_field<void*>(otherVtable, 0x0C));
+        void* otherNode = getOtherNode(other);
+
+        void* selfVtable = lift_field<void*>(self, 0);
+        auto getSelfNode = reinterpret_cast<GetNodeFn>(lift_field<void*>(selfVtable, 0x0C));
+        void* selfNode = getSelfNode(self);
+
+        ext_006FBC70(selfNode, otherNode);
+    }
+    return other;
+}
+} // namespace lift_006C2830
