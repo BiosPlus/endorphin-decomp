@@ -7224,3 +7224,127 @@ bool __thiscall fn_0072FEB0(void* self, void* arg1, void* list) {
     }
 }
 } // namespace lift_0072FEB0
+
+// [0x00723E40]
+namespace lift_00723E40 {
+// @name Unknown::loadSectionData_00723E40
+// @class Unknown
+// @summary Opens a chunked/tokenized stream and reads versioned configuration and metadata fields into the target object.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x10 void* field_0x10
+// @field Unknown +0x15 uint8_t field_0x15
+// @field Unknown +0x16 uint8_t field_0x16
+// @field Unknown +0x17 uint8_t field_0x17
+// @field Unknown +0x250 void* field_0x250
+// @field Unknown +0xEF0 uint8_t field_0xEF0
+
+
+void* __thiscall ext_00789A30(void* self, uint32_t arg1, uint32_t arg2, uint8_t arg3, uint8_t arg4, uint32_t arg5);
+bool __thiscall ext_0078A250(void* self, uint32_t arg1, uint32_t arg2);
+void __thiscall ext_00789AD0(void* self);
+bool __thiscall ext_0078A640(void* self);
+void* __thiscall ext_006E7440(void* self, uint32_t index);
+uint32_t __thiscall ext_00726B40(void* self, uint32_t key, uint32_t defaultValue);
+void* __thiscall ext_006E7410(void* self, uint32_t arg1, uint32_t arg2);
+bool __thiscall ext_00726770(void* self, uint32_t key);
+bool __thiscall ext_00726860(void* self);
+uint32_t __thiscall ext_00726AA0(void* self, uint32_t key, uint32_t defaultValue);
+void* __thiscall ext_006B9EC0(void* self, const char* s);
+double __thiscall ext_00726C20(void* self, uint32_t key, double dflt);
+void __thiscall ext_007268D0(void* self);
+void __thiscall ext_00726840(void* self);
+
+bool __thiscall fn_00723E40(void* self, uint32_t arg1, void* arg2) {
+    alignas(8) uint8_t localObj[0x48]{};
+
+    void* ctx = lift_field<void*>(self, 0x10);
+    uint8_t flag15 = lift_field<uint8_t>(self, 0x15);
+    uint8_t flag16 = lift_field<uint8_t>(self, 0x16);
+    uintptr_t* vtable = *reinterpret_cast<uintptr_t**>(ctx);
+    using Vfn9 = uint32_t(__thiscall*)(void*, uint8_t, uint8_t, uint32_t);
+    uint32_t v0 = reinterpret_cast<Vfn9>(vtable[9])(ctx, flag15, flag16, 0);
+
+    ext_00789A30(localObj, reinterpret_cast<uintptr_t>(lift_field<void*>(self, 0x10)), v0, 0, 0, 0);
+
+    if (!ext_0078A250(localObj, 0x00AACDE0u, arg1)) {
+        ext_00789AD0(localObj);
+        return true;
+    }
+
+    if (!ext_0078A640(localObj)) {
+        ext_006E7440(static_cast<uint8_t*>(self) + 0xEF0, 0);
+        ext_00789AD0(localObj);
+        return false;
+    }
+
+    bool result = true;
+    lift_field<void*>(self, 0x250) = localObj;
+
+    int32_t version = static_cast<int32_t>(ext_00726B40(self, 0x00AACDCCu, 0));
+    lift_field<uint32_t>(self, 0x04) = ext_00726B40(self, 0x00AACDC0u, 0);
+
+    if (lift_field<uint8_t>(self, 0x15) != 0) {
+        uint32_t val = ext_00726B40(self, 0x00AACDB0u, 0);
+        if (val == 0) {
+            lift_field<uint8_t>(self, 0x17) = 0;
+        } else if (val == 1) {
+            lift_field<uint8_t>(self, 0x17) = 1;
+        } else {
+            ext_006E7410(static_cast<uint8_t*>(self) + 0xEF0, 1, 0x00AACD8Cu);
+            result = false;
+        }
+    }
+
+    if (version > 0x3E8 && arg2 != nullptr) {
+        if (ext_00726770(self, 0x00AACD74u)) {
+            if (ext_00726860(self)) {
+                uint32_t s1 = ext_00726AA0(self, 0x00AACD68u, 0x00B5D2C0u);
+                ext_006B9EC0(static_cast<uint8_t*>(arg2) + 0x04, reinterpret_cast<const char*>(static_cast<uintptr_t>(s1)));
+                uint32_t s2 = ext_00726AA0(self, 0x00AACD50u, 0x00B5D2C0u);
+                ext_006B9EC0(static_cast<uint8_t*>(arg2) + 0x50, reinterpret_cast<const char*>(static_cast<uintptr_t>(s2)));
+                lift_field<double>(arg2, 0xA0) = ext_00726C20(self, 0x00AACD3Cu, 0.0);
+                lift_field<double>(arg2, 0xA8) = ext_00726C20(self, 0x00AACD28u, 0.0);
+                lift_field<uint8_t>(arg2, 0x00) = 1;
+                ext_007268D0(self);
+            }
+            ext_00726840(self);
+        }
+    }
+
+    if (version >= 0x3EA && arg2 != nullptr) {
+        if (ext_00726770(self, 0x00AACD14u)) {
+            if (ext_00726860(self)) {
+                if (static_cast<int32_t>(ext_00726B40(self, 0x00AACD0Cu, 0)) >= 0x3E8) {
+                    lift_field<uint8_t>(arg2, 0xB0) = 1;
+                    lift_field<uint32_t>(arg2, 0xB4) = ext_00726B40(self, 0x00AACD04u, 0);
+                    lift_field<uint32_t>(arg2, 0xB8) = ext_00726B40(self, 0x00AACCFCu, 0);
+                    lift_field<uint32_t>(arg2, 0xBC) = ext_00726B40(self, 0x00AACCF8u, 0);
+                    lift_field<uint32_t>(arg2, 0xC0) = ext_00726B40(self, 0x00AACCF0u, 0);
+                    lift_field<uint32_t>(arg2, 0xC4) = ext_00726B40(self, 0x00AACCE8u, 0);
+                    lift_field<uint32_t>(arg2, 0xC8) = ext_00726B40(self, 0x00AACCE0u, 0);
+                    lift_field<uint32_t>(arg2, 0xCC) = ext_00726B40(self, 0x00AACCD4u, 0);
+                }
+                ext_007268D0(self);
+            }
+            ext_00726840(self);
+        }
+        uint32_t s3 = ext_00726AA0(self, 0x00AACCCCu, 0x00B5D2C0u);
+        ext_006B9EC0(static_cast<uint8_t*>(arg2) + 0xD0, reinterpret_cast<const char*>(static_cast<uintptr_t>(s3)));
+    }
+
+    if (version >= 0x3EB && arg2 != nullptr) {
+        if (ext_00726770(self, 0x00AACCC0u)) {
+            if (ext_00726860(self)) {
+                uint32_t v = ext_00726B40(self, 0x00AACCB8u, 0);
+                lift_field<uint8_t>(arg2, 0x120) = (v == 1) ? 1 : 0;
+                ext_007268D0(self);
+            }
+            ext_00726840(self);
+        }
+    }
+
+    lift_field<void*>(self, 0x250) = nullptr;
+    ext_00789AD0(localObj);
+    return result;
+}
+} // namespace lift_00723E40
