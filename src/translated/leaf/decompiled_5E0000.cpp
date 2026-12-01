@@ -5154,3 +5154,120 @@ float __thiscall fn_005E1F40(void* self) {
     return vec[2];
 }
 } // namespace lift_005E1F40
+
+// [0x005E1760]
+namespace lift_005E1760 {
+extern void ext_0067E820(float* self, const float* rhs);
+extern void ext_0067E990(void* self, const void* arg);
+extern int32_t mem_00B40640;
+
+// @name TransformOwner::syncTransformWithParent
+// @class TransformOwner
+// @summary Updates parent transform with orthonormalized local matrix and copies slot 9 matrix to slot 11 when slot 7 returns true.
+// @field TransformOwner +0x04 void** TransformInterface_vptr
+// @field TransformOwner +0x17C void* parent
+void fn_005E1760(void* self) {
+    using VFnSlot3 = void* (*)(void* self, int32_t g);
+    using VFnSlot7 = uint8_t (*)(void* self);
+    using VFnSlot9 = void* (*)(void* self);
+    using VFnSlot11 = void* (*)(void* self);
+
+    uint8_t* ti = reinterpret_cast<uint8_t*>(self) + 4;
+    void** vt = lift_field<void**>(self, 4);
+    if (reinterpret_cast<VFnSlot7>(vt[7])(ti) == 0) {
+        return;
+    }
+
+    void* slot9_res = reinterpret_cast<VFnSlot9>(vt[9])(ti);
+    void* parent = lift_field<void*>(self, 0x17C);
+    if (parent != nullptr) {
+        uint8_t* parent_ti = reinterpret_cast<uint8_t*>(parent) + 4;
+        void** parent_vt = lift_field<void**>(parent, 4);
+
+        alignas(4) float temp_mat[16] = {};
+        void* src = reinterpret_cast<VFnSlot3>(parent_vt[3])(parent_ti, mem_00B40640);
+        std::memcpy(temp_mat, src, 64);
+
+        const float* m11 = reinterpret_cast<const float*>(
+            reinterpret_cast<VFnSlot11>(lift_field<void**>(self, 4)[11])(ti));
+        ext_0067E820(temp_mat, m11);
+
+        void* dst = reinterpret_cast<VFnSlot3>(lift_field<void**>(parent, 4)[3])(parent_ti, mem_00B40640);
+        std::memcpy(dst, temp_mat, 64);
+
+        void* p_mat = reinterpret_cast<VFnSlot3>(lift_field<void**>(parent, 4)[3])(parent_ti, mem_00B40640);
+        ext_0067E990(p_mat, slot9_res);
+    }
+
+    void* dst2 = reinterpret_cast<VFnSlot11>(lift_field<void**>(self, 4)[11])(ti);
+    std::memcpy(dst2, slot9_res, 64);
+}
+} // namespace lift_005E1760
+
+// [0x005E1B20]
+namespace lift_005E1B20 {
+extern void* __thiscall ext_006619D0(void* self, const void* src);
+extern void __thiscall ext_0067E410(void* self, int32_t order_bits, const float* angles);
+extern void* __thiscall ext_004875A0(void* self);
+extern void __thiscall ext_0067E820(float* self, const void* rhs);
+extern void __thiscall ext_0067DAD0(void* self, void* arg);
+extern void __thiscall ext_00694B60(const float* mat, int32_t order, float* out);
+extern void __thiscall ext_0058A8A0(void* self, const float* angles);
+extern int32_t __cdecl ext_00594000(void);
+extern void* __thiscall ext_00493EE0(void* ecx);
+
+extern void* mem_00B40640;
+extern void* mem_00B40644;
+
+// @name NMData::HingeData::vfunc_52
+// @class NMData::HingeData
+// @summary Builds an Euler matrix from arg0, multiplies it with the +0x17C child transform, extracts Euler angles, updates via ext_0058A8A0, and dispatches slot +0x154.
+// @field NMData::HingeData +0x04 void* transform_interface_vptr
+// @field NMData::HingeData +0x17C void* field_0x17c
+extern void* __thiscall fn_005E1B20(void* self, float arg0) {
+    using SlotFn11 = void* (__thiscall*)(void* self);
+    using SlotFn3 = void* (__thiscall*)(void* self, void* g, float* out, void* x);
+
+    ext_006619D0(mem_00B40640, mem_00B40644);
+
+    float angles[3] = {arg0, 0.0f, 0.0f};
+    float m1[16] = {
+        1.0f, 0.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f, 0.0f,
+        0.0f, 0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 0.0f, 1.0f,
+    };
+    ext_0067E410(m1, 0, angles);
+
+    uint8_t* self_bytes = static_cast<uint8_t*>(self);
+    void* ti = self_bytes + 0x04;
+    void** ti_vt = *reinterpret_cast<void***>(ti);
+
+    void* child_17c_base = *reinterpret_cast<void**>(self_bytes + 0x17C);
+    uint8_t* child_17c = static_cast<uint8_t*>(child_17c_base) + 0x04;
+    void* r1 = reinterpret_cast<SlotFn11>(ti_vt[11])(ti);
+
+    float m2[16];
+    void** child_17c_vt = *reinterpret_cast<void***>(child_17c);
+    void* m_a = reinterpret_cast<SlotFn3>(child_17c_vt[3])(child_17c, mem_00B40640, m2, r1);
+    void* res = ext_004875A0(m_a);
+    ext_0067E820(m1, res);
+
+    m2[0] = 1.0f;
+    m2[1] = 0.0f;
+    m2[2] = 0.0f;
+    m2[3] = 0.0f;
+    m2[4] = 1.0f;
+    m2[5] = 0.0f;
+    m2[6] = 0.0f;
+    m2[7] = 0.0f;
+    m2[8] = 1.0f;
+    ext_0067DAD0(m1, m2);
+
+    ext_00694B60(m2, 0, angles);
+    ext_0058A8A0(self, angles);
+
+    uint8_t* base = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_00594000())));
+    return ext_00493EE0(base + 0x258);
+}
+} // namespace lift_005E1B20

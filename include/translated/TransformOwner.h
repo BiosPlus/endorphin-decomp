@@ -8,6 +8,7 @@
 // Recovered field layout for TransformOwner:
 namespace lifted_layout {
 struct TransformOwner_Fields {
-    // +0x4   void**                   TransformInterface_vptr  (evidence: 0x00587020)
+    // +0x4   void**                   TransformInterface_vptr  (evidence: 0x00587020, 0x005E1760)
+    // +0x17C void*                    parent  (evidence: 0x005E1760)
 };
 } // namespace lifted_layout
