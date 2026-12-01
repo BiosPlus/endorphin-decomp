@@ -4151,3 +4151,107 @@ int32_t fn_00865470() {
     return static_cast<int32_t>(code);
 }
 } // namespace lift_00865470
+
+// [0x00862DD0]
+namespace lift_00862DD0 {
+// @name sendAndReceivePacketWithRetry
+// @summary Initializes packet buffers, sends a packet, and retries receiving a response until a valid reply arrives or retries are exhausted.
+
+extern uint32_t mem_00ABAA3C;
+extern uint16_t mem_00AB98A8;
+extern uint8_t mem_00BC6389;
+extern uint32_t mem_00AB9864;
+extern uint8_t mem_00ABA9D8[];
+extern uint8_t mem_00BC667D[];
+extern uint8_t mem_00AC059C[];
+extern uint8_t mem_00BC6388[];
+extern uint8_t mem_00AB98B8[];
+
+extern void ext_00860950(uint8_t a1, uint16_t a2, uint16_t a3, uint16_t a4, uint8_t a5);
+extern void ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count);
+extern void ext_008602A0(const uint8_t* mode_ptr, int32_t* out_quotient, int32_t* out_divisor);
+extern int32_t ext_0085F7E0(const uint8_t* dest_info, int32_t flag);
+extern int32_t ext_0085FF80(const uint8_t* mode_ptr, uint8_t* out_info, int32_t retry_on_timeout);
+extern void ext_0085E720(const char* src, int len);
+extern void ext_0085F700(void* self);
+extern uint32_t ext_0085F740(uint32_t self);
+
+int32_t sub_00862DD0(uint32_t arg1, uint16_t arg2, uint16_t arg3, const uint8_t* arg4, uint8_t arg5) {
+    (void)arg1;
+    uint8_t local_info[13] = {};
+
+    if (mem_00ABAA3C == 0) {
+        mem_00AB98A8 = 0x81;
+        return 0x81;
+    }
+
+    ext_00860950(0x60, arg2, arg3, static_cast<uint16_t>(reinterpret_cast<uintptr_t>(arg4)), arg5);
+    ext_0085D530(mem_00BC667D, mem_00ABA9D8, 0x30);
+
+    uint8_t dest_info[13];
+    for (int i = 0; i < 13; ++i) {
+        dest_info[i] = arg4[i];
+    }
+
+    uint8_t mode_buf[4] = {};
+    int32_t retry_count = 0;
+    ext_008602A0(mode_buf, &retry_count, reinterpret_cast<int32_t*>(dest_info + 4));
+
+    if (retry_count < 1) {
+        retry_count = 1;
+    }
+    if (retry_count > 0x1e) {
+        retry_count = 0x1e;
+    }
+
+    int32_t got_reply = 0;
+    retry_count++;
+    if (retry_count != 0) {
+        do {
+            if (got_reply != 0) {
+                break;
+            }
+            int32_t send_res = ext_0085F7E0(dest_info, 1);
+            if (send_res != 0) {
+                return send_res;
+            }
+            if (got_reply == 0) {
+                while (got_reply == 0) {
+                    int32_t recv_len = ext_0085FF80(mode_buf, local_info, 0);
+                    if (recv_len == 0x3e || recv_len == 0x46) {
+                        if (mem_00AB98A8 == 0) {
+                            mem_00AB98A8 = static_cast<uint16_t>(mem_00BC6389);
+                        }
+                        if (mem_00BC6389 == 0) {
+                            got_reply = 1;
+                        }
+                    }
+                }
+            }
+            retry_count--;
+        } while (retry_count != 0);
+    }
+
+    if (got_reply == 0) {
+        mem_00BC6389 = 0x81;
+        return 0x81;
+    }
+
+    if (mem_00AB9864 != 0) {
+        ext_0085E720(reinterpret_cast<const char*>(mem_00BC6388), 0x3e);
+        if (mem_00AB9864 != 0) {
+            ext_0085F700(mem_00BC6388);
+        } else {
+            ext_0085F740(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00BC6388)));
+        }
+    } else {
+        ext_0085F740(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00BC6388)));
+    }
+
+    for (int i = 0; i < 13; ++i) {
+        mem_00AB98B8[i] = local_info[i];
+    }
+
+    return 0;
+}
+} // namespace lift_00862DD0
