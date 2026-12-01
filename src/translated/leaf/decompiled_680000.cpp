@@ -7496,3 +7496,59 @@ void fn_0068B540(void* self) {
     reinterpret_cast<void (*)(void*)>(slot9)(self);
 }
 } // namespace lift_0068B540
+
+// [0x006822D0]
+namespace lift_006822D0 {
+// @name Unknown::serializeStringRangeBase64
+// @class Unknown
+// @summary Writes a 32-bit element count, then appends each 28-byte std::string element in [begin,end) (with NUL terminator) into a temp byte vector, and base64-encodes that vector into *out (plus a 0x7F character).
+// @field Unknown +0x14 uint8_t* m_begin
+// @field Unknown +0x18 uint8_t* m_end
+
+extern void* __thiscall ext_006A0670(void* self);
+extern void __thiscall ext_00698ED0(void* self, uint32_t value);
+extern void __thiscall ext_00698F80(void* self, const void* str);
+extern void __thiscall ext_00698960(void* self, void* out);
+extern void __thiscall ext_00436F30(void* self);
+
+extern void (*mem_00925134)();
+extern void (__thiscall* mem_00924EA8)(void* self);
+
+extern void __thiscall fn_006822D0(void* self, void* out) {
+    alignas(16) uint8_t temp[0x10];
+    ext_006A0670(temp);
+
+    uint8_t* begin = lift_field<uint8_t*>(self, 0x14);
+    uint8_t* end = lift_field<uint8_t*>(self, 0x18);
+    uint32_t count = 0;
+    if (begin != nullptr) {
+        count = static_cast<uint32_t>(static_cast<int32_t>(end - begin) / 28);
+    }
+    ext_00698ED0(temp + 4, count);
+
+    mem_00924EA8(out);
+
+    uint8_t* it = lift_field<uint8_t*>(self, 0x14);
+    if (it > lift_field<uint8_t*>(self, 0x18)) {
+        mem_00925134();
+    }
+    uint8_t* last = lift_field<uint8_t*>(self, 0x18);
+    if (lift_field<uint8_t*>(self, 0x14) > last) {
+        mem_00925134();
+    }
+
+    while (it != last) {
+        if (it >= lift_field<uint8_t*>(self, 0x18)) {
+            mem_00925134();
+        }
+        ext_00698F80(temp + 4, it);
+        if (it >= lift_field<uint8_t*>(self, 0x18)) {
+            mem_00925134();
+        }
+        it += 28;
+    }
+
+    ext_00698960(temp + 4, out);
+    ext_00436F30(temp);
+}
+} // namespace lift_006822D0

@@ -1239,6 +1239,7 @@ struct Unknown_Fields {
     // +0x14  uint8_t                  lock_0x14  (evidence: 0x00671690) // CONFLICT: multiple definitions at +0x14
     // +0x14  float                    m11  (evidence: 0x00480010) // CONFLICT: multiple definitions at +0x14
     // +0x14  float                    m12  (evidence: 0x00552A90) // CONFLICT: multiple definitions at +0x14
+    // +0x14  uint8_t*                 m_begin  (evidence: 0x006822D0) // CONFLICT: multiple definitions at +0x14
     // +0x14  MsvcString               name  (evidence: 0x005BE460) // CONFLICT: multiple definitions at +0x14
     // +0x14  std::string              name  (evidence: 0x00587A20) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint8_t[28]              name  (evidence: 0x005EE9A0) // CONFLICT: multiple definitions at +0x14
@@ -1382,6 +1383,7 @@ struct Unknown_Fields {
     // +0x18  void*                    listA_prev  (evidence: 0x007DCED0) // CONFLICT: multiple definitions at +0x18
     // +0x18  float                    m12  (evidence: 0x00480010) // CONFLICT: multiple definitions at +0x18
     // +0x18  float                    m20  (evidence: 0x00552A90) // CONFLICT: multiple definitions at +0x18
+    // +0x18  uint8_t*                 m_end  (evidence: 0x006822D0) // CONFLICT: multiple definitions at +0x18
     // +0x18  std::string              name  (evidence: 0x005327F0) // CONFLICT: multiple definitions at +0x18
     // +0x18  void* node linked        node  (evidence: 0x007CD050) // CONFLICT: multiple definitions at +0x18
     // +0x18  field_0x18 (sub-object passed as this to sub_00474F00 when flag is non-null)  (evidence: 0x004BE470) // CONFLICT: multiple definitions at +0x18
