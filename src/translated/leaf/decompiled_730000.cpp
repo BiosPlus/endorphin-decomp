@@ -3554,3 +3554,74 @@ bool __thiscall fn_0073D110(void* self, void* target) {
     return result;
 }
 } // namespace lift_0073D110
+
+// [0x00734FA0]
+namespace lift_00734FA0 {
+// @name Unknown::readObjects_00734FA0
+// @class Unknown
+// @summary Reads entries from the +0xAC reader subobject, creates items in the destination container, and records valid ones.
+// @field Unknown +0xAC void* field_0xAC
+
+
+void* __thiscall ext_006B9D10(void* self);
+bool __thiscall ext_00726770(void* self, uint32_t key);
+const char* __thiscall ext_00726A40(void* self);
+void* __thiscall ext_006B9EC0(void* self, const char* s);
+bool __thiscall ext_00726860(void* self);
+uint32_t __thiscall ext_00726AA0(void* self, uint32_t key, uint32_t defaultValue);
+int32_t __thiscall ext_006BA660(const void* self, const char* other);
+int32_t __fastcall ext_006E7460(void* self);
+void* __thiscall ext_006D3A60(void* self, void* arg1, void* arg2);
+bool __thiscall ext_00735140(void* self, void* dstContainer, uint8_t flagOverride);
+bool __thiscall ext_006BC760(void* self, int32_t value);
+void __thiscall ext_007268D0(void* self);
+void __thiscall ext_00726840(void* self);
+void __thiscall ext_006B9D70(void* self);
+
+void __thiscall fn_00734FA0(void* self, void* dst) {
+    uint8_t str1[0x4C]{};
+    uint8_t str2[0x4C]{};
+    ext_006B9D10(str1);
+    ext_006B9D10(str2);
+
+    auto reader = [&]() -> void* {
+        return static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    };
+
+    while (ext_00726770(reader(), 0x00AAD3FC)) {
+        const char* name = ext_00726A40(reader());
+        ext_006B9EC0(str1, name);
+
+        if (ext_00726860(reader())) {
+            uint32_t val = ext_00726AA0(reader(), 0x00AA8E24, 0x00B5D2C0);
+            ext_006B9EC0(str2, reinterpret_cast<const char*>(static_cast<uintptr_t>(val)));
+
+            bool isMatch = (ext_006BA660(str2, reinterpret_cast<const char*>(0x00AAD100)) == 0);
+            if (isMatch || ext_006BA660(str2, reinterpret_cast<const char*>(0x00AAD0F4)) == 0) {
+                uint8_t flag = isMatch ? 1 : 0;
+                int32_t str1Val = ext_006E7460(str1);
+                void* container = *reinterpret_cast<void**>(dst);
+                void* item = ext_006D3A60(
+                    container,
+                    reinterpret_cast<void*>(static_cast<intptr_t>(str1Val)),
+                    reinterpret_cast<void*>(static_cast<uintptr_t>(flag)));
+
+                if (!ext_00735140(self, item, flag)) {
+                    container = *reinterpret_cast<void**>(dst);
+                    using ReleaseFn = void(__thiscall*)(void*, void*);
+                    (*reinterpret_cast<ReleaseFn**>(container))[0x90 / 4](container, item);
+                } else {
+                    ext_006BC760(dst, static_cast<int32_t>(reinterpret_cast<intptr_t>(item)));
+                }
+            }
+
+            ext_007268D0(reader());
+        }
+
+        ext_00726840(reader());
+    }
+
+    ext_006B9D70(str2);
+    ext_006B9D70(str1);
+}
+} // namespace lift_00734FA0
