@@ -5318,3 +5318,228 @@ void __cdecl fn_0086D480(void* ctx, const void* key, uint32_t keyLen, const uint
     ext_0086D620(ctx, key, keyLen);
 }
 } // namespace lift_0086D480
+
+// [0x0086A2B0]
+namespace lift_0086A2B0 {
+// @name big_uint_divmod
+// @summary Multi-precision unsigned integer division with quotient and remainder (Knuth Algorithm D)
+
+
+void __cdecl sub_0086A2B0(uint32_t* q, uint32_t* r, const uint32_t* u, uint32_t u_len, const uint32_t* v, uint32_t v_len) {
+    if (v_len == 0) {
+        return;
+    }
+
+    uint32_t n = v_len;
+    while (n > 0 && v[n - 1] == 0) {
+        n--;
+    }
+    if (n == 0) {
+        return;
+    }
+
+    uint32_t top = v[n - 1];
+    uint32_t bits = 0;
+    while (top != 0 && bits < 32) {
+        bits++;
+        top >>= 1;
+    }
+    uint32_t s = 32 - bits;
+
+    uint32_t u_norm[128];
+    uint32_t v_norm[64];
+
+    for (uint32_t i = 0; i < n; i++) {
+        u_norm[i] = 0;
+    }
+
+    uint32_t carry = 0;
+    if (s < 32 && u_len != 0) {
+        for (uint32_t i = 0; i < u_len; i++) {
+            uint32_t d = u[i];
+            u_norm[i] = (d << s) | carry;
+            carry = (s != 0) ? (d >> (32 - s)) : 0;
+        }
+    }
+    u_norm[u_len] = carry;
+
+    carry = 0;
+    if (s < 32) {
+        for (uint32_t i = 0; i < n; i++) {
+            uint32_t d = v[i];
+            v_norm[i] = (d << s) | carry;
+            carry = (s != 0) ? (d >> (32 - s)) : 0;
+        }
+    }
+
+    uint32_t v_top = v_norm[n - 1];
+    for (uint32_t i = 0; i < u_len; i++) {
+        q[i] = 0;
+    }
+
+    if (u_len >= n) {
+        int32_t j_count = (int32_t)(u_len - n) + 1;
+        for (int32_t j = (int32_t)(u_len - n); j >= 0; j--) {
+            uint32_t q_hat;
+            if (v_top == 0xFFFFFFFFu) {
+                q_hat = u_norm[j + n];
+            } else {
+                uint32_t rem_lo = u_norm[j + n - 1];
+                uint32_t rem_hi = u_norm[j + n];
+                uint32_t v1 = v_top + 1;
+                uint32_t v1_hi = v1 >> 16;
+                uint32_t v1_lo = v1 & 0xFFFFu;
+
+                uint32_t q_hi;
+                if (v1_hi == 0xFFFFu) {
+                    q_hi = rem_hi >> 16;
+                } else {
+                    q_hi = rem_hi / (v1_hi + 1);
+                }
+
+                uint32_t p_lo = (q_hi & 0xFFFFu) * v1_lo;
+                uint32_t p_hi = (q_hi & 0xFFFFu) * v1_hi;
+                uint32_t p_lo_sh = p_lo << 16;
+                if (rem_lo < p_lo_sh) {
+                    rem_hi--;
+                }
+                rem_lo -= p_lo_sh;
+                rem_hi -= (p_lo >> 16) + p_hi;
+
+                while (rem_hi > v1_hi || (rem_hi == v1_hi && rem_lo >= (v1_lo << 16))) {
+                    uint32_t sub_lo = v1_lo << 16;
+                    if (rem_lo < sub_lo) {
+                        rem_hi--;
+                    }
+                    rem_lo -= sub_lo;
+                    rem_hi -= v1_hi;
+                    q_hi++;
+                }
+
+                uint32_t q_lo;
+                if (v1_hi == 0xFFFFu) {
+                    q_lo = rem_hi;
+                } else {
+                    uint32_t num = (rem_hi << 16) + (rem_lo >> 16);
+                    q_lo = num / (v1_hi + 1);
+                }
+
+                uint32_t q_lo_m = q_lo & 0xFFFFu;
+                uint32_t p2_hi = q_lo_m * v1_hi;
+                uint32_t p2_lo = q_lo_m * v1_lo;
+                if (rem_lo < p2_lo) {
+                    rem_hi--;
+                }
+                rem_lo -= p2_lo;
+                uint32_t p2_hi_sh = p2_hi << 16;
+                if (rem_lo < p2_hi_sh) {
+                    rem_hi--;
+                }
+                rem_lo -= p2_hi_sh;
+                rem_hi -= (p2_hi >> 16);
+
+                while (rem_hi > 0 || rem_lo >= v1) {
+                    if (rem_lo < v1) {
+                        rem_hi--;
+                    }
+                    rem_lo -= v1;
+                    q_lo++;
+                }
+
+                q_hat = ((q_hi & 0xFFFFu) << 16) + (q_lo & 0xFFFFu);
+            }
+
+            uint32_t borrow = 0;
+            if (q_hat != 0 && n > 0) {
+                uint32_t q_lo = q_hat & 0xFFFFu;
+                uint32_t q_hi = (q_hat >> 16) & 0xFFFFu;
+                for (uint32_t k = 0; k < n; k++) {
+                    uint32_t vk = v_norm[k];
+                    uint32_t vk_lo = vk & 0xFFFFu;
+                    uint32_t vk_hi = (vk >> 16) & 0xFFFFu;
+
+                    uint32_t lo = q_lo * vk_lo;
+                    uint32_t hi = q_hi * vk_hi;
+                    uint32_t mid1 = q_lo * vk_hi;
+                    uint32_t mid2 = q_hi * vk_lo;
+                    uint32_t mid = mid1 + mid2;
+                    uint32_t mid_carry = (mid < mid1) ? 0x10000u : 0u;
+
+                    uint32_t mid_sh = mid << 16;
+                    lo += mid_sh;
+                    if (lo < mid_sh) {
+                        mid_carry++;
+                    }
+                    hi += (mid >> 16) + mid_carry;
+
+                    uint32_t uk = u_norm[j + k];
+                    uint32_t next_borrow = (uk < borrow) ? 1u : 0u;
+                    uk -= borrow;
+                    if (uk < lo) {
+                        next_borrow++;
+                    }
+                    uk -= lo;
+                    u_norm[j + k] = uk;
+                    borrow = hi + next_borrow;
+                }
+            }
+
+            u_norm[j + n] -= borrow;
+
+            while (true) {
+                bool need_add = false;
+                if (u_norm[j + n] != 0) {
+                    need_add = true;
+                } else {
+                    for (int32_t k = (int32_t)n - 1; k >= 0; k--) {
+                        if (u_norm[j + k] > v_norm[k]) {
+                            need_add = true;
+                            break;
+                        }
+                        if (u_norm[j + k] < v_norm[k]) {
+                            break;
+                        }
+                    }
+                }
+                if (!need_add) {
+                    break;
+                }
+
+                q_hat++;
+                uint32_t sub_borrow = 0;
+                for (uint32_t k = 0; k < n; k++) {
+                    uint32_t uk = u_norm[j + k];
+                    uint32_t vk = v_norm[k];
+                    uint32_t diff = uk - sub_borrow;
+                    if (uk < sub_borrow) {
+                        sub_borrow = 1;
+                    } else {
+                        sub_borrow = 0;
+                    }
+                    if (diff < vk) {
+                        sub_borrow++;
+                    }
+                    u_norm[j + k] = diff - vk;
+                }
+                u_norm[j + n] -= sub_borrow;
+            }
+
+            q[j] = q_hat;
+        }
+        (void)j_count;
+    }
+
+    for (uint32_t i = 0; i < v_len; i++) {
+        r[i] = 0;
+    }
+
+    uint32_t r_carry = 0;
+    if (s < 32) {
+        for (int32_t i = (int32_t)n - 1; i >= 0; i--) {
+            uint32_t d = u_norm[i];
+            r[i] = (d >> s) | r_carry;
+            r_carry = (s != 0) ? (d << (32 - s)) : 0;
+        }
+    }
+}
+} // namespace lift_0086A2B0
