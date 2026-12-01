@@ -3260,3 +3260,86 @@ extern "C++" void __thiscall fn_0077E3F0(void* self, void* arg) {
     ext_007283B0(streamTarget());
 }
 } // namespace lift_0077E3F0
+
+// [0x00778930]
+namespace lift_00778930 {
+// @name Unknown::serializeRecord_00778930
+// @class Unknown
+// @summary Serializes a header string record and an array of item strings from arg0 via the writer at this+0xAC+4.
+// @field Unknown +0xAC void* writer
+
+extern int32_t __thiscall ext_006E7460(void* self);
+extern void __thiscall ext_007275F0(void* self, uint32_t arg);
+extern void __thiscall ext_007279A0(void* self, int32_t arg);
+extern void __thiscall ext_007283B0(void* self);
+extern void __thiscall ext_006B9D70(void* self);
+extern void __cdecl ext_006A5C5C(void* ptr);
+extern void __thiscall ext_006D2250(void* self);
+extern void __thiscall ext_006D2160(void* self);
+
+static void free_item_list(uint8_t* list_obj) {
+    *reinterpret_cast<uint32_t*>(list_obj) = 0x00993CE0u;
+    int32_t count = *reinterpret_cast<int32_t*>(list_obj + 0x04);
+    for (int32_t i = 0; i < count; ++i) {
+        void** items = *reinterpret_cast<void***>(list_obj + 0x14);
+        void* item = items[i];
+        if (item != nullptr) {
+            ext_006B9D70(item);
+            ext_006A5C5C(item);
+        }
+    }
+    ext_006D2250(list_obj + 0x04);
+    ext_006D2160(list_obj + 0x04);
+}
+
+extern uint8_t __thiscall fn_00778930(void* self, void* arg0) {
+    alignas(4) uint8_t local_str[0x40]{};
+    uint32_t* arg_vtable = *reinterpret_cast<uint32_t**>(arg0);
+    using VfnGetObj = void*(__thiscall*)(void*, void*);
+
+    void* header_obj = reinterpret_cast<VfnGetObj>(arg_vtable[6])(arg0, local_str);
+    int32_t header_val = ext_006E7460(header_obj);
+
+    uint8_t* writer = *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(self) + 0xAC) + 4;
+    ext_007275F0(writer, 0x00AA8E24u);
+    ext_007279A0(writer, header_val);
+    ext_007283B0(writer);
+    ext_006B9D70(local_str);
+
+    writer = *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(self) + 0xAC) + 4;
+    ext_007275F0(writer, 0x00AAEB08u);
+
+    int32_t idx = 0;
+    for (;;) {
+        alignas(4) uint8_t list1[0x20]{};
+        arg_vtable = *reinterpret_cast<uint32_t**>(arg0);
+        uint8_t* ret1 = reinterpret_cast<uint8_t*>(
+            reinterpret_cast<VfnGetObj>(arg_vtable[7])(arg0, list1));
+        int32_t count = *reinterpret_cast<int32_t*>(ret1 + 0x04);
+        bool has_more = (idx < count);
+        free_item_list(list1);
+
+        if (!has_more) {
+            break;
+        }
+
+        alignas(4) uint8_t list2[0x20]{};
+        arg_vtable = *reinterpret_cast<uint32_t**>(arg0);
+        uint8_t* ret2 = reinterpret_cast<uint8_t*>(
+            reinterpret_cast<VfnGetObj>(arg_vtable[7])(arg0, list2));
+        void** items2 = *reinterpret_cast<void***>(ret2 + 0x14);
+        int32_t item_val = ext_006E7460(items2[idx]);
+
+        uint8_t* w = *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(self) + 0xAC) + 4;
+        ext_007279A0(w, item_val);
+        free_item_list(list2);
+
+        ++idx;
+    }
+
+    uint8_t* w_end = *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(self) + 0xAC) + 4;
+    ext_007283B0(w_end);
+
+    return 1;
+}
+} // namespace lift_00778930
