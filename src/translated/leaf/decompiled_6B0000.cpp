@@ -8939,3 +8939,215 @@ void __thiscall fn_006B8B50(void* self, uintptr_t arg1, uintptr_t arg2, uintptr_
     }
 }
 } // namespace lift_006B8B50
+
+// [0x006B76D0]
+namespace lift_006B76D0 {
+// @name GWCPropInPlaceEdit::BeginEdit
+// @class GWCPropInPlaceEdit
+// @summary Sizes the list rows for the in-place edit, invalidates the right edge, and installs the WH_MOUSE hook that commits the edit.
+// @field GWCPropInPlaceEdit +0x20 HWND hwnd
+// @field GWCPropInPlaceEdit +0x54 void* view
+// @field GWCPropInPlaceEdit +0x64 int32_t sel_index
+// @field GWCPropInPlaceEdit +0x6c void* list
+
+// Win32 / MFC80 imports, read through their IAT slot values.
+extern uint32_t mem_00925658; // USER32!GetDC
+extern uint32_t mem_00925694; // USER32!SendMessageA
+extern uint32_t mem_0092566C; // USER32!GetClientRect
+extern uint32_t mem_00925688; // USER32!InvalidateRect
+extern uint32_t mem_00925560; // USER32!SetWindowsHookExA
+extern uint32_t mem_00924080; // GDI32!GetTextExtentPoint32A
+extern uint32_t mem_00924244; // KERNEL32!GetCurrentThreadId
+extern uint32_t mem_009242FC; // MFC80!ord_310 (CString ctor)
+extern uint32_t mem_0092431C; // MFC80!ord_2902
+extern uint32_t mem_00924300; // MFC80!ord_876 (LPCSTR conversion)
+extern uint32_t mem_009242F4; // MFC80!ord_578 (CString dtor)
+
+// Globals.
+extern int32_t mem_00B5D25C; // right-edge margin
+extern void* mem_00B5D258;   // active in-place edit host
+extern void* mem_00B5D254;   // installed WH_MOUSE hook
+
+// Lifted callees.
+extern void* ext_006A6004(void* hdc);                 // thunk MFC80!ord_2367
+extern void* ext_006A5C68(void* hfont);               // thunk MFC80!ord_2368
+extern void ext_006A60E8(void* self, int32_t index, void* text); // thunk MFC80!ord_3406
+extern void ext_006A67CC(void* self, void* rect);     // thunk MFC80!ord_1425
+extern void ext_006A5E4E(void* self, int32_t a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5); // thunk MFC80!ord_6065
+extern void ext_006A5E72(void* self, int32_t a0);     // thunk MFC80!ord_6090
+extern void ext_006A60D0(void* self);                 // thunk MFC80!ord_5833
+extern int32_t ext_006B3240(const int32_t* src_rect, int32_t* dst_work_rect); // GetMonitorWorkRect (cdecl)
+extern intptr_t ext_006B7460(int32_t nCode, uintptr_t wParam, void* lParam); // WH_MOUSE hook proc
+
+// Unlifted callees (thiscall).
+extern void __thiscall ext_006AD0C0(void* self, int32_t arg);
+extern void* __thiscall ext_006B4440(void* self);
+extern int32_t __thiscall ext_0049AA40(void* self);
+extern void* __thiscall ext_006AD1C0(void* self);   // SelectionBuffer::vfunc_21
+extern uint32_t __thiscall ext_006A7D30(void* self);
+extern uint32_t __thiscall ext_006A7D50(void* self);
+
+typedef void*    (__stdcall* GetDC_fn)(void* hwnd);
+typedef intptr_t (__stdcall* SendMessageA_fn)(void* hwnd, uint32_t msg, uintptr_t wparam, intptr_t lparam);
+typedef int      (__stdcall* GetClientRect_fn)(void* hwnd, RECT* rect);
+typedef int      (__stdcall* InvalidateRect_fn)(void* hwnd, const RECT* rect, int erase);
+typedef void*    (__stdcall* SetWindowsHookExA_fn)(int idHook, void* proc, void* module, uint32_t tid);
+typedef int      (__stdcall* GetTextExtentPoint32A_fn)(void* hdc, const char* str, int count, SIZE* size);
+typedef uint32_t (__stdcall* GetCurrentThreadId_fn)(void);
+typedef void     (__thiscall* CStrCtor_fn)(void* self);
+typedef int32_t  (__thiscall* CStrGetLength_fn)(void* self, void* out);
+typedef const char* (__thiscall* CStrOperatorLPCSTR_fn)(void* self);
+typedef void     (__thiscall* CStrDtor_fn)(void* self);
+
+template <typename Fn>
+inline Fn import_fn(uint32_t slot_value) {
+    return reinterpret_cast<Fn>(static_cast<uintptr_t>(slot_value));
+}
+
+// Virtual call through the vtable at byte offset `off`.
+template <typename Fn>
+inline Fn vcall(void* obj, ptrdiff_t off) {
+    void* vtbl = lift_field<void*>(obj, 0);
+    return reinterpret_cast<Fn>(static_cast<uintptr_t>(lift_field<uint32_t>(vtbl, off)));
+}
+
+static intptr_t send_message(void* hwnd, uint32_t msg, uintptr_t wparam, intptr_t lparam) {
+    return import_fn<SendMessageA_fn>(mem_00925694)(hwnd, msg, wparam, lparam);
+}
+
+// [0x006B76D0] SEH frame setup/teardown and EH state writes are not modeled.
+extern void ext_008B7CB9(void);
+
+extern void __thiscall fn_006B76D0(void* self) {
+    (void)&ext_008B7CB9; // SEH handler registered by the prologue; referenced, not called
+    constexpr uint32_t LB_GETCOUNT = 0x018B;
+    constexpr uint32_t LB_GETITEMHEIGHT = 0x01A1;
+    constexpr uint32_t LB_SETCURSEL = 0x0186;
+    constexpr uint32_t LB_UNKNOWN_1A2 = 0x01A2;
+    constexpr uint32_t WM_GETFONT = 0x0031;
+
+    ext_006AD0C0(lift_field<void*>(self, 0x54), 1);
+
+    void* list = lift_field<void*>(self, 0x6c);
+    void* list_hwnd = lift_field<void*>(list, 0x20);
+
+    void* hdc = import_fn<GetDC_fn>(mem_00925658)(list_hwnd);
+    void* dc = ext_006A6004(hdc);
+
+    // Select the list's font into the DC, remembering the previous one.
+    intptr_t font = send_message(list_hwnd, WM_GETFONT, 0, 0);
+    void* font_obj = ext_006A5C68(reinterpret_cast<void*>(font));
+    void* prev_font = vcall<void* (__thiscall*)(void*, void*)>(dc, 0x30)(dc, font_obj);
+
+    // Widest row = max text extent over all list items.
+    int32_t max_width = 0;
+    for (int32_t i = 0; i < static_cast<int32_t>(send_message(list_hwnd, LB_GETCOUNT, 0, 0)); ++i) {
+        alignas(4) uint8_t text[16] = {};
+        import_fn<CStrCtor_fn>(mem_009242FC)(text);
+        ext_006A60E8(list, i, text);
+        SIZE size{};
+        int32_t cch = import_fn<CStrGetLength_fn>(mem_0092431C)(text, &size);
+        const char* str = import_fn<CStrOperatorLPCSTR_fn>(mem_00924300)(text);
+        import_fn<GetTextExtentPoint32A_fn>(mem_00924080)(lift_field<void*>(dc, 8), str, cch, &size);
+        if (max_width <= size.cx) {
+            max_width = size.cx;
+        }
+        import_fn<CStrDtor_fn>(mem_009242F4)(text);
+    }
+
+    int32_t margin = mem_00B5D25C;
+    int32_t right_limit = max_width + margin + 4;
+
+    // Restore the previous font.
+    vcall<void (__thiscall*)(void*, void*)>(dc, 0x30)(dc, prev_font);
+
+    RECT rect{};
+    import_fn<GetClientRect_fn>(mem_0092566C)(lift_field<void*>(self, 0x20), &rect);
+
+    // Invalidate the strip on the right edge of the client area.
+    RECT inval{};
+    inval.top = rect.top;
+    inval.right = rect.right;
+    inval.left = rect.right - margin;
+    inval.bottom = rect.bottom;
+    import_fn<InvalidateRect_fn>(mem_00925688)(lift_field<void*>(self, 0x20), &inval, 1);
+
+    void* view = lift_field<void*>(self, 0x54);
+    void* obj = ext_006B4440(view);
+    alignas(4) uint8_t tmp_str[16] = {};
+    void* r = vcall<void* (__thiscall*)(void*, void*)>(obj, 8)(obj, tmp_str);
+    const char* lp = import_fn<CStrOperatorLPCSTR_fn>(mem_00924300)(r);
+    intptr_t sel_idx = send_message(list_hwnd, LB_UNKNOWN_1A2, 0, reinterpret_cast<intptr_t>(lp));
+    send_message(list_hwnd, LB_SETCURSEL, static_cast<uintptr_t>(sel_idx), 0);
+    import_fn<CStrDtor_fn>(mem_009242F4)(tmp_str);
+
+    ext_006A67CC(self, &rect);
+
+    int32_t left = rect.left;
+    int32_t saved_left_minus2 = left - 2;
+    int32_t saved_bottom = rect.bottom;
+    int32_t width = (rect.right - rect.left) + 3;
+    if (width <= right_limit) {
+        width = right_limit;
+    }
+    if (width < 0x14) {
+        width = 0x14;
+    }
+
+    intptr_t item_height = send_message(list_hwnd, LB_GETITEMHEIGHT, 0, 0);
+
+    // Compute the vertical offset of the edit within the list.
+    int32_t sel = lift_field<int32_t>(self, 0x64);
+    int32_t top_index;
+    if (sel != -1) {
+        int32_t r_idx = ext_0049AA40(ext_006B4440(view));
+        top_index = (sel <= r_idx) ? sel : r_idx;
+    } else {
+        top_index = ext_0049AA40(ext_006B4440(view));
+    }
+    int32_t offset = top_index * static_cast<int32_t>(item_height) + 2;
+
+    // Work area of the monitor nearest the rect.
+    int32_t work[4] = {};
+    ext_006B3240(reinterpret_cast<const int32_t*>(&rect), work);
+    const int32_t work_left = work[0];
+    const int32_t work_top = work[1];
+    const int32_t work_right = work[2];
+    const int32_t work_bottom = work[3];
+
+    if (offset + rect.bottom > work_bottom) {
+        int32_t cand = rect.top;
+        int32_t gap_top = rect.top - work_top;
+        int32_t gap_bottom = work_bottom - rect.bottom;
+        if (gap_bottom < gap_top) {
+            if (offset > gap_top) {
+                offset = (gap_top / static_cast<int32_t>(item_height)) * static_cast<int32_t>(item_height) + 2;
+            }
+            cand -= offset;
+            saved_bottom = cand;
+        } else {
+            offset = work_bottom - rect.bottom;
+        }
+    }
+
+    if (saved_left_minus2 + width > work_right) {
+        saved_left_minus2 = work_right - width;
+    }
+
+    void* sb = ext_006AD1C0(view);
+    lift_field<uint32_t>(list, 0x54) = ext_006A7D30(sb);
+    sb = ext_006AD1C0(view);
+    lift_field<uint32_t>(list, 0x58) = ext_006A7D50(sb);
+
+    ext_006A5E4E(list, 0, left, saved_bottom, width, offset, 0x14);
+    ext_006A5E72(list, 5);
+    ext_006A60D0(self);
+
+    uint32_t tid = import_fn<GetCurrentThreadId_fn>(mem_00924244)();
+    void* hook = import_fn<SetWindowsHookExA_fn>(mem_00925560)(
+        7, reinterpret_cast<void*>(&ext_006B7460), nullptr, tid);
+
+    mem_00B5D258 = self;
+    mem_00B5D254 = hook;
+}
+} // namespace lift_006B76D0
