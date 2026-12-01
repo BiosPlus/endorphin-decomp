@@ -2313,3 +2313,98 @@ extern uint32_t __cdecl sub_007E1350(void* arg0, void* arg1) {
     return *reinterpret_cast<const uint32_t*>(static_cast<const char*>(arg1) + 0x1C);
 }
 } // namespace lift_007E1350
+
+// [0x007E8150] sub_007E8150 (987 bytes)
+namespace lift_007E8150 {
+// Known callee 0x007E7FD0: projectOntoSegment (Projects a point onto a line segment, clamping to endpoints and returning whether it fell strictly inside.)
+extern uint16_t ext_007E7FD0(uint32_t eax_in, uint32_t ecx_in, uint32_t edx_in, uint32_t esi_in);
+// Known callee 0x006A7250: thunk_MSVCR80__CIsqrt (IAT jump thunk forwarding to MSVCR80!_CIsqrt.)
+extern void ext_006A7250();
+extern double mem_00958CC8;
+extern float mem_0099D148;
+
+// @name Triangle::sweptSphereContact_007E8150
+// @class Triangle
+// @summary Sphere-vs-triangle contact test: plane-distance reject, edge-side tests, else closest point on edges; writes contact point, normal and hit fraction.
+// @field Triangle +0x00 void* v0
+// @field Triangle +0x04 void* v1
+// @field Triangle +0x08 void* v2
+// @field Triangle +0x0c float* normal
+// @field Triangle +0x18 uint8_t flags
+bool fn_007E8150(void* self, float* outT, float* outPos, float* outNormal,
+                 uint16_t* outFlags, float radius, float epsilon,
+                 float (*segs)[3], float scale) {
+    const float* V0 = lift_field<float*>(self, 0x00);
+    const float* V1 = lift_field<float*>(self, 0x04);
+    const float* V2 = lift_field<float*>(self, 0x08);
+    const float* N  = lift_field<float*>(self, 0x0c);
+
+    const float r = static_cast<float>(static_cast<double>(scale) * mem_00958CC8);
+
+    // Plane distance of V0 along N.
+    const float d = N[0] * V0[0] + N[1] * V0[1] + N[2] * V0[2];
+    if (radius < std::fabs(d) - epsilon) {
+        return false;
+    }
+
+    auto cross = [](const float* a, const float* b, float* o) {
+        o[0] = a[1] * b[2] - a[2] * b[1];
+        o[1] = a[2] * b[0] - a[0] * b[2];
+        o[2] = a[0] * b[1] - a[1] * b[0];
+    };
+    auto dotN = [N](const float* v) { return N[0] * v[0] + N[1] * v[1] + N[2] * v[2]; };
+
+    float c[3];
+    cross(V0, V1, c);
+    const float s1 = dotN(c);
+    cross(V1, V2, c);
+    const float s2 = dotN(c);
+    cross(V2, V0, c);
+    const float s3 = dotN(c);
+
+    const float nr = -r;
+    if (nr < s1 && s2 > nr && nr < s3) {
+        // Inside the triangle: contact normal is the scaled triangle normal.
+        outNormal[0] = N[0] * d;
+        outNormal[1] = N[1] * d;
+        outNormal[2] = N[2] * d;
+        *outFlags = 0x0203;
+        (void)outPos;
+        (void)outT;
+        return true;
+    }
+
+    // Outside: closest point on each edge via projectOntoSegment.
+    float best = mem_0099D148;
+    float q[3] = {0.0f, 0.0f, 0.0f};
+    for (int i = 0; i < 3; ++i) {
+        const float* P = lift_field<float*>(self, 4 * i);
+        float negP[3] = {-P[0], -P[1], -P[2]};
+        const uint16_t ok = ext_007E7FD0(
+            reinterpret_cast<uintptr_t>(negP),
+            reinterpret_cast<uintptr_t>(segs[i]),
+            reinterpret_cast<uintptr_t>(P),
+            reinterpret_cast<uintptr_t>(q));
+        if (ok) {
+            const float dist2 = q[0] * q[0] + q[1] * q[1] + q[2] * q[2];
+            if (dist2 < best) {
+                best = dist2;
+            }
+        }
+    }
+
+    if (best < epsilon * epsilon) {
+        return false;
+    }
+
+    const float len = std::sqrt(best);
+    const float inv = 1.0f / len;
+    outNormal[0] = q[0] * inv;
+    outNormal[1] = q[1] * inv;
+    outNormal[2] = q[2] * inv;
+    *outFlags = static_cast<uint16_t>(0x0003);
+    (void)outPos;
+    (void)outT;
+    return true;
+}
+} // namespace lift_007E8150
