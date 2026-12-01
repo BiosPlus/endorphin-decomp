@@ -11433,3 +11433,125 @@ void __thiscall fn_00555D70(void* self, const AxisVec_00555D70* vec, void* obj, 
     }
 }
 } // namespace lift_00555D70
+
+// [0x00557430]
+namespace lift_00557430 {
+// @name extractTransformChannels
+// @summary Extracts Euler angles and translation from a bone/node transform and scales them into channel values.
+// @field Unknown +0x16c uint8_t unitConverter
+// @field Unknown +0x180 uint8_t field_0x180
+// @field Unknown +0x1dc uint32_t field_0x1dc
+// @field Unknown +0x1e0 uint8_t field_0x1e0
+// @field Unknown +0x420 uint32_t field_0x420
+
+
+extern void ext_0067E650(void* self, float a);
+extern void __thiscall ext_0067E820(float* self, const float* rhs);
+extern void __thiscall ext_0067E990(void* self, const void* arg);
+extern void __thiscall ext_006944D0(void* self, void* src);
+extern void __thiscall ext_0067E510(void* self, const void* p);
+extern uint32_t __thiscall ext_005556D0(void* self, const void* vec);
+extern uint32_t ext_00696700(uint32_t index, uint8_t flag);
+extern void __thiscall ext_0067DAD0(void* self, void* out);
+extern void __thiscall ext_00694B60(const float* mat, int order, float* out);
+extern float* __thiscall ext_00556EB0(void* self, float* out, void* arg1, float x, float y, float z);
+extern uint32_t ext_00552970(uint32_t order, uint32_t index);
+extern float __thiscall ext_00554CE0(void* self, float x);
+extern float __thiscall ext_00554D00(void* self, float value);
+extern void (*mem_00925134)(void);
+
+struct ChannelEntry {
+    int32_t channelIndex;
+    float value;
+};
+
+struct ChannelVector {
+    uint32_t pad;
+    ChannelEntry* begin;
+    ChannelEntry* end;
+};
+
+void __thiscall sub_00557430(void* self, void* arg1, ChannelVector* channels, uint8_t flags) {
+    uint8_t* selfBytes = static_cast<uint8_t*>(self);
+    void* subObj = static_cast<uint8_t*>(arg1) + 4;
+
+    void** subObjVtable = *reinterpret_cast<void***>(subObj);
+    using GetMatFn = const float* (__thiscall*)(void*, uint32_t);
+    const float* srcMat = reinterpret_cast<GetMatFn>(subObjVtable[0x08 / 4])(subObj, *reinterpret_cast<uint32_t*>(selfBytes + 0x420));
+
+    float mat1[16];
+    for (int i = 0; i < 16; ++i) {
+        mat1[i] = srcMat[i];
+    }
+
+    void** arg1Vtable = *reinterpret_cast<void***>(arg1);
+    using CheckFlagFn = uint8_t (__thiscall*)(void*);
+    auto checkFlag = reinterpret_cast<CheckFlagFn>(arg1Vtable[0x70 / 4]);
+
+    float mat2[16];
+    if (checkFlag(arg1) != 0) {
+        using GetRelMatFn = const float* (__thiscall*)(void*, float*, uint32_t, uint32_t);
+        const float* relMat = reinterpret_cast<GetRelMatFn>(subObjVtable[0x10 / 4])(
+            subObj,
+            mat2,
+            *reinterpret_cast<uint32_t*>(selfBytes + 0x1dc),
+            *reinterpret_cast<uint32_t*>(selfBytes + 0x420));
+        for (int i = 0; i < 16; ++i) {
+            mat1[i] = relMat[i];
+        }
+    }
+
+    if (checkFlag(arg1) != 0 && selfBytes[0x180] == 0) {
+        mat2[0] = 1.0f;  mat2[1] = 0.0f;  mat2[2] = 0.0f;  mat2[3] = 0.0f;
+        mat2[4] = 0.0f;  mat2[5] = 1.0f;  mat2[6] = 0.0f;  mat2[7] = 0.0f;
+        mat2[8] = 0.0f;  mat2[9] = 0.0f;  mat2[10] = 1.0f; mat2[11] = 0.0f;
+        mat2[12] = 0.0f; mat2[13] = 0.0f; mat2[14] = 0.0f; mat2[15] = 1.0f;
+        ext_0067E650(mat2, 1.5707964f);
+        ext_0067E820(mat1, mat2);
+    }
+
+    if ((flags & 0x1) != 0) {
+        using GetInvFn = const void* (__thiscall*)(void*);
+        const void* inv = reinterpret_cast<GetInvFn>(subObjVtable[0x30 / 4])(subObj);
+        ext_0067E990(mat1, inv);
+    }
+
+    float quat[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    ext_006944D0(quat, mat1);
+    ext_0067E510(mat1, quat);
+
+    uint8_t pairedFlag = ((flags & 0x2) != 2) ? 1 : 0;
+    uint32_t extIdx = ext_005556D0(self, channels);
+    uint32_t pairedIdx = ext_00696700(extIdx, pairedFlag);
+
+    mat2[0] = 1.0f; mat2[1] = 0.0f; mat2[2] = 0.0f;
+    mat2[3] = 0.0f; mat2[4] = 1.0f; mat2[5] = 0.0f;
+    mat2[6] = 0.0f; mat2[7] = 0.0f; mat2[8] = 1.0f;
+    ext_0067DAD0(mat1, mat2);
+
+    float euler[3] = {0.0f, 0.0f, 0.0f};
+    ext_00694B60(mat2, static_cast<int>(pairedIdx), euler);
+
+    if (selfBytes[0x1e0] != 0) {
+        float tmp[3];
+        float* res = ext_00556EB0(self, tmp, arg1, euler[0], euler[1], euler[2]);
+        euler[0] = res[0];
+        euler[1] = res[1];
+        euler[2] = res[2];
+    }
+
+    if (channels->begin > channels->end) {
+        mem_00925134();
+    }
+    for (ChannelEntry* it = channels->begin; it != channels->end; ++it) {
+        int32_t idx = it->channelIndex;
+        if (idx < 3) {
+            uint32_t order = ext_005556D0(self, channels);
+            uint32_t permIdx = ext_00552970(order, static_cast<uint32_t>(idx));
+            it->value = ext_00554CE0(selfBytes + 0x16c, euler[permIdx]);
+        } else {
+            it->value = ext_00554D00(selfBytes + 0x16c, mat1[9 + idx]);
+        }
+    }
+}
+} // namespace lift_00557430
