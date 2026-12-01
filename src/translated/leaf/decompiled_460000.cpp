@@ -8574,3 +8574,20 @@ int fn_004652F0(void* self, uint32_t arg) {
     return ext_006A69CA(self, arg);
 }
 } // namespace lift_004652F0
+
+// [0x00469000] sub_00469000 (25 bytes)
+namespace lift_00469000 {
+// Known callee 0x004AEC10: Unknown::dispatchSelectionPair_004AEC10 (Builds two (-1, 0, 0) DWORD tuples and forwards them with the args to Unknown::dispatchSelection_004B07E0 on the object at +0x04)
+extern void __thiscall ext_004AEC10(void* self, uint32_t arg1, const void* arg2, uint32_t arg3);
+
+// @name Unknown::forwardSelectionPair_00469000
+// @class Unknown
+// @summary Forwards a pointer and a DWORD to dispatchSelectionPair_004AEC10, passing the child at +0x2c as self and the DWORD at +0x60 as the first argument.
+// @field Unknown +0x2c void* field_0x2c
+// @field Unknown +0x60 uint32_t field_0x60
+void __thiscall fn_00469000(void* self, const void* a, uint32_t b) {
+    void* child = lift_field<void*>(self, 0x2c);
+    uint32_t value = lift_field<uint32_t>(self, 0x60);
+    ext_004AEC10(child, value, a, b);
+}
+} // namespace lift_00469000
