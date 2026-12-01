@@ -8252,3 +8252,40 @@ void __thiscall fn_0065E990(void* self, void* arg) {
     }
 }
 } // namespace lift_0065E990
+
+// [0x00659530] sub_00659530 (124 bytes)
+namespace lift_00659530 {
+// Known callee 0x00645E20: ConstructDefaultStateObject (Initializes vtable pointers, zeroes integer state, and sets float fields to 1.0f/0.0f defaults (thiscall, no args).)
+extern void ext_00645E20(void* self);
+// Known callee 0x0064CF50: Vector24::resize (Resizes a vector of 24-byte elements to n; thiscall, one uint32 arg.)
+extern void ext_0064CF50(void* self, uint32_t n);
+// Known callee 0x00645A00: ZeroDoubleTripleRange (Zeroes the three doubles (+0x00, +0x08, +0x10) of every 24-byte entry in the range [begin, end) held at this+0x10/this+0x14.)
+extern void ext_00645A00(void* self);
+
+// @name Unknown::initDefaults_00659530
+// @class Unknown
+// @summary Constructs default state, stores three vtable pointers at +0x00/+0x04/+0x08, resizes the 24-byte-element vector at +0x0C to 1, zeroes its entries, clears +0x68/+0x6C, and returns this.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x68 uint32_t field_0x68
+// @field Unknown +0x6C uint32_t field_0x6C
+void* fn_00659530(void* self) {
+    ext_00645E20(self);
+
+    lift_field<uint32_t>(self, 0x68) = 0;
+    lift_field<uint32_t>(self, 0x6C) = 0;
+
+    // Three vtable pointers (multiple-inheritance bases).
+    lift_field<uint32_t>(self, 0x00) = 0x0097DACC;
+    lift_field<uint32_t>(self, 0x04) = 0x0097DAB4;
+    lift_field<uint32_t>(self, 0x08) = 0x0097DA80;
+
+    // Sub-object at +0x0C: resize to 1 element.
+    ext_0064CF50(static_cast<uint8_t*>(self) + 0x0C, 1);
+
+    ext_00645A00(self);
+
+    return self;
+}
+} // namespace lift_00659530
