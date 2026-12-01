@@ -6323,3 +6323,119 @@ float fn_007FAC20(int32_t n, float* p, float tol, float ftol, uint32_t func_ptr,
     return fret;
 }
 } // namespace lift_007FAC20
+
+// [0x007F6420]
+namespace lift_007F6420 {
+uint16_t ext_007C6F20(void* self);
+void* ext_007C89F0(void* self, int32_t a, int32_t b);
+uint32_t ext_007C8A10(void* self, uint32_t x, uint32_t y);
+uint16_t ext_007DAD40();
+uint32_t ext_007C8850(uint32_t obj, int32_t index);
+void ext_007D58E0(int32_t level, uint32_t logger, const char* fmt, uint32_t a, uint32_t b);
+void ext_007C8A30(uint8_t* self, int32_t base, int32_t stride, uint32_t value);
+int32_t ext_007F7000(void* outNormal, const void* inPoints, int32_t numPoints, void* outPoints, int32_t maxOutPoints, uint32_t arg5, float tol);
+void __fastcall ext_007DEC00(int32_t ecx_unused, void* self);
+void ext_006A6EC0();
+void ext_006A745E();
+
+extern const char mem_0099EBF4[];
+extern const uint32_t mem_00AA7E40;
+
+// @name DispatchCollisionTest
+// @summary Dispatches a registered collision test between two objects, optionally builds a 2D convex hull of contacts, and flips results if the pair was swapped.
+// @field CollisionPair +0x00 void* objA
+// @field CollisionPair +0x04 void* objB
+// @field CollisionPair +0x0C void* field_0x0C
+// @field CollisionResult +0x00 void* pair
+// @field CollisionResult +0x04 void* contacts
+// @field CollisionResult +0x08 int32_t maxContacts
+// @field CollisionResult +0x0C int32_t numContacts
+// @field CollisionResult +0x10 float normal[3]
+// @field CollisionResult +0x1C int32_t testResult
+int32_t __cdecl fn_007F6420(void* pair, void* result) {
+    (void)mem_00AA7E40;
+    (void)&ext_006A6EC0;
+    (void)&ext_006A745E;
+    uint8_t* pairBytes = static_cast<uint8_t*>(pair);
+    uint8_t* resBytes = static_cast<uint8_t*>(result);
+
+    void* objA = *reinterpret_cast<void**>(pairBytes + 0x00);
+    uint32_t dispatcher = *reinterpret_cast<uint32_t*>(objA);
+    int32_t typeA = static_cast<int16_t>(ext_007C6F20(objA));
+
+    void* objB = *reinterpret_cast<void**>(pairBytes + 0x04);
+    int32_t typeB = static_cast<int16_t>(ext_007C6F20(objB));
+
+    *reinterpret_cast<void**>(resBytes + 0x00) = pair;
+
+    uint8_t* entry = static_cast<uint8_t*>(ext_007C89F0(reinterpret_cast<void*>(dispatcher), typeA, typeB));
+    if (*reinterpret_cast<uint32_t*>(entry + 0x04) == 0) {
+        if (ext_007C8A10(reinterpret_cast<void*>(dispatcher), static_cast<uint32_t>(typeA), static_cast<uint32_t>(typeB)) == 0) {
+            int32_t zeroA = static_cast<int16_t>(ext_007DAD40());
+            if (typeA != zeroA) {
+                int32_t zeroB = static_cast<int16_t>(ext_007DAD40());
+                if (typeB != zeroB) {
+                    uint32_t nameB = ext_007C8850(dispatcher, typeB);
+                    uint32_t nameA = ext_007C8850(dispatcher, typeA);
+                    uint32_t logger = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(dispatcher) + 0xB0);
+                    ext_007D58E0(1, logger, mem_0099EBF4, nameA, nameB);
+                    ext_007C8A30(reinterpret_cast<uint8_t*>(dispatcher), typeA, typeB, 1);
+                }
+            }
+        }
+        *reinterpret_cast<int32_t*>(resBytes + 0x1C) = 0;
+        *reinterpret_cast<int32_t*>(resBytes + 0x0C) = 0;
+        return 0;
+    }
+
+    if (*reinterpret_cast<uint32_t*>(entry + 0x0C) != 0) {
+        void* a = *reinterpret_cast<void**>(pairBytes + 0x00);
+        void* b = *reinterpret_cast<void**>(pairBytes + 0x04);
+        *reinterpret_cast<void**>(pairBytes + 0x00) = b;
+        *reinterpret_cast<void**>(pairBytes + 0x04) = a;
+    }
+
+    int32_t savedCap = 0;
+    void* savedBuf = nullptr;
+    std::vector<uint8_t> tmpBuf;
+    if (*reinterpret_cast<uint32_t*>(entry + 0x10) != 0) {
+        savedCap = *reinterpret_cast<int32_t*>(resBytes + 0x08);
+        int32_t newCap = (savedCap >= 0x80) ? savedCap : 0x80;
+        savedBuf = *reinterpret_cast<void**>(resBytes + 0x04);
+        *reinterpret_cast<int32_t*>(resBytes + 0x08) = newCap;
+        tmpBuf.resize(static_cast<size_t>(newCap) * 40);
+        *reinterpret_cast<void**>(resBytes + 0x04) = tmpBuf.data();
+    }
+
+    using TestFn = int32_t(__cdecl*)(void*, void*);
+    TestFn testFn = reinterpret_cast<TestFn>(*reinterpret_cast<void**>(entry + 0x04));
+    *reinterpret_cast<int32_t*>(resBytes + 0x1C) = testFn(pair, result);
+
+    if (*reinterpret_cast<uint32_t*>(entry + 0x10) != 0) {
+        uint8_t* fieldC = *reinterpret_cast<uint8_t**>(pairBytes + 0x0C);
+        uint32_t arg5 = *reinterpret_cast<uint32_t*>(fieldC + 0x00);
+        float tol = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(dispatcher) + 0xA0);
+        int32_t hullCount = ext_007F7000(
+            resBytes + 0x10,
+            *reinterpret_cast<void**>(resBytes + 0x04),
+            *reinterpret_cast<int32_t*>(resBytes + 0x0C),
+            savedBuf,
+            savedCap,
+            arg5,
+            tol);
+        *reinterpret_cast<int32_t*>(resBytes + 0x0C) = hullCount;
+        *reinterpret_cast<void**>(resBytes + 0x04) = savedBuf;
+        *reinterpret_cast<int32_t*>(resBytes + 0x08) = savedCap;
+    }
+
+    if (*reinterpret_cast<uint32_t*>(entry + 0x0C) != 0) {
+        void* a = *reinterpret_cast<void**>(pairBytes + 0x00);
+        void* b = *reinterpret_cast<void**>(pairBytes + 0x04);
+        *reinterpret_cast<void**>(pairBytes + 0x00) = b;
+        *reinterpret_cast<void**>(pairBytes + 0x04) = a;
+        ext_007DEC00(0, result);
+    }
+
+    return 1;
+}
+} // namespace lift_007F6420
