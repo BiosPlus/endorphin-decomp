@@ -11555,3 +11555,159 @@ void __thiscall sub_00557430(void* self, void* arg1, ChannelVector* channels, ui
     }
 }
 } // namespace lift_00557430
+
+// [0x00551390]
+namespace lift_00551390 {
+// @name ObjLoader::loadFile
+// @class ObjLoader
+// @summary Preprocesses an OBJ file, allocates model vertex/normal/UV/face buffers, parses geometry data, and cleans up the temporary file.
+// @field ObjLoader +0x820 char* error_buf
+
+
+extern void* ext_00551220(void* self, void* ret_str, const char* src_path);
+extern char* ext_0066A8B0(void* self, const char* fmt, ...);
+extern void* ext_00403560(void* self, const void* src);
+extern void ext_00550420(FILE* fp, int* counts, char* buf);
+extern int ext_005504A0(FILE* file, void* ctx, char* line);
+extern void ext_00550520(FILE* file, void* self, char* buf);
+extern void ext_005505B0(FILE* file, void* obj, char* buf);
+extern void ext_00550640(void* self, FILE* file, void* model, char* buf);
+extern void ext_00550840(void* self, FILE* file, void* model, char* buf);
+extern void ext_00550B50(void* self, FILE* file, void* model, char* buf);
+
+extern const uint32_t mem_00924FDC;
+extern const uint32_t mem_00924FE4;
+extern const uint32_t mem_00924FE8;
+extern const uint32_t mem_00924FF0;
+extern const uint32_t mem_00924FF4;
+extern const uint32_t mem_00925208;
+extern const uint32_t mem_00925264;
+extern const uint32_t mem_009252A8;
+extern const uint32_t mem_009252CC;
+
+static void throw_obj_error(void* self, const char* msg) {
+    void* err_buf = reinterpret_cast<char*>(self) + 0x820;
+    ext_0066A8B0(err_buf, "%s", msg);
+    const char* err_str = *reinterpret_cast<const char**>(err_buf);
+    std::string s(err_str ? err_str : msg);
+    char exc_buf[64];
+    ext_00403560(exc_buf, &s);
+    throw std::runtime_error(s);
+}
+
+void __thiscall fn_00551390(void* self, const char* src_path, void* model) {
+    (void)mem_00924FDC;
+    (void)mem_00924FE4;
+    (void)mem_00924FE8;
+    (void)mem_00924FF0;
+    (void)mem_00924FF4;
+    (void)mem_00925208;
+    (void)mem_00925264;
+    (void)mem_009252A8;
+    (void)mem_009252CC;
+    std::string tmp_path;
+    {
+        std::string preprocessed;
+        ext_00551220(self, &preprocessed, src_path);
+        tmp_path = preprocessed;
+    }
+
+    int* counts = reinterpret_cast<int*>(model);
+    for (int i = 0; i < 10; ++i) {
+        counts[i] = 0;
+    }
+
+    FILE* fp = std::fopen(tmp_path.c_str(), "r");
+    if (!fp) {
+        void* err_buf = reinterpret_cast<char*>(self) + 0x820;
+        ext_0066A8B0(err_buf, "Unable to open OBJ file: %s", tmp_path.c_str());
+        const char* err_str = *reinterpret_cast<const char**>(err_buf);
+        throw std::runtime_error(err_str ? err_str : "Unable to open OBJ file");
+    }
+
+    char line_buf[0x800];
+    ext_00550420(fp, counts, line_buf);
+
+    int num_v = counts[0];
+    int num_vn = counts[1];
+    int num_vt = counts[2];
+    int num_f = counts[3];
+
+    void** vertices = static_cast<void**>(std::malloc(static_cast<size_t>(num_v) * 4));
+    lift_field<void**>(model, 0x10) = vertices;
+    if (!vertices) {
+        throw_obj_error(self, "Out of memory allocating vertices");
+    }
+    for (int i = 0; i < num_v; ++i) {
+        vertices[i] = std::malloc(12);
+        if (!vertices[i]) {
+            throw_obj_error(self, "Out of memory allocating vertex");
+        }
+    }
+
+    void* faces = std::malloc(static_cast<size_t>(num_f) * 4);
+    lift_field<void*>(model, 0x14) = faces;
+    if (!faces) {
+        throw_obj_error(self, "Out of memory allocating faces");
+    }
+
+    if (num_vn != 0) {
+        void** normals = static_cast<void**>(std::malloc(static_cast<size_t>(num_vn) * 4));
+        lift_field<void**>(model, 0x18) = normals;
+        if (!normals) {
+            throw_obj_error(self, "Out of memory allocating normals");
+        }
+        for (int i = 0; i < num_vn; ++i) {
+            normals[i] = std::malloc(12);
+            if (!normals[i]) {
+                throw_obj_error(self, "Out of memory allocating normal");
+            }
+        }
+        void* face_normals = std::malloc(static_cast<size_t>(num_f) * 4);
+        lift_field<void*>(model, 0x1c) = face_normals;
+        if (!face_normals) {
+            throw_obj_error(self, "Out of memory allocating face normals");
+        }
+    } else {
+        lift_field<void*>(model, 0x18) = nullptr;
+        lift_field<void*>(model, 0x1c) = nullptr;
+    }
+
+    if (num_vt != 0) {
+        void** texcoords = static_cast<void**>(std::malloc(static_cast<size_t>(num_vt) * 4));
+        lift_field<void**>(model, 0x20) = texcoords;
+        if (!texcoords) {
+            throw_obj_error(self, "Out of memory allocating texture coordinates");
+        }
+        for (int i = 0; i < num_vt; ++i) {
+            texcoords[i] = std::malloc(8);
+            if (!texcoords[i]) {
+                throw_obj_error(self, "Out of memory allocating texture coordinate");
+            }
+        }
+        void* face_texcoords = std::malloc(static_cast<size_t>(num_f) * 4);
+        lift_field<void*>(model, 0x24) = face_texcoords;
+        if (!face_texcoords) {
+            throw_obj_error(self, "Out of memory allocating face texture coordinates");
+        }
+    } else {
+        lift_field<void*>(model, 0x20) = nullptr;
+        lift_field<void*>(model, 0x24) = nullptr;
+    }
+
+    ext_005504A0(fp, model, line_buf);
+    ext_00550520(fp, model, line_buf);
+    ext_005505B0(fp, model, line_buf);
+
+    if (num_vn == 0 && num_vt == 0) {
+        ext_00550640(self, fp, model, line_buf);
+    } else if (num_vt == 0) {
+        ext_00550840(self, fp, model, line_buf);
+    } else {
+        ext_00550B50(self, fp, model, line_buf);
+    }
+
+    std::fclose(fp);
+    std::remove(tmp_path.c_str());
+}
+} // namespace lift_00551390

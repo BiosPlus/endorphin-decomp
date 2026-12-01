@@ -20,5 +20,6 @@ struct ObjLoader_Fields {
     // +0x128 SortedArray              materialMap  (evidence: 0x007516A0, 0x00751CA0, 0x00752240, 0x00752BF0, 0x007531B0, 0x00753CA0, 0x00754200) // CONFLICT: multiple definitions at +0x128
     // +0x13C void*                    materials[256]  (evidence: 0x00753720) // CONFLICT: multiple definitions at +0x13C
     // +0x13C void*                    materials[]  (evidence: 0x007516A0) // CONFLICT: multiple definitions at +0x13C
+    // +0x820 char*                    error_buf  (evidence: 0x00551390)
 };
 } // namespace lifted_layout
