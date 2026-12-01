@@ -7940,3 +7940,142 @@ int __cdecl fn_007D3490(void* arg0) {
     return (count == 0) ? 1 : count;
 }
 } // namespace lift_007D3490
+
+// [0x007DF800]
+namespace lift_007DF800 {
+// @name ContactGroupProcessor::processContacts
+// @class ContactGroupProcessor
+// @summary Processes contact pairs and contact groups, building 2D convex hulls or copying contact points into output buffers.
+// @field ContactGroupProcessor +0x08 void* context
+// @field ContactGroupProcessor +0x2c uint8_t* entries
+// @field ContactGroupProcessor +0x34 int32_t entryCount
+// @field ContactGroupProcessor +0x48 int32_t pairIndex
+// @field ContactGroupProcessor +0x4c int32_t groupIndex
+
+extern void* ext_007C89F0(void* self, int32_t a, int32_t b);
+extern int32_t ext_007F7000(void* unused, const void* inPoints, int32_t numPoints, void* outPoints, int32_t maxOutPoints, int32_t arg5, float arg6);
+extern void ext_006A6EF8(void* dst, const void* src, size_t size);
+extern void __fastcall ext_007DEC00(int32_t ecx_unused, void* self);
+extern void ext_007DF670(void* ebx_self, void* arg0, void* arg1);
+extern void ext_007D58E0(int32_t arg0, void* arg1, void* arg2);
+
+int32_t fn_007DF800(
+    void* arg0,
+    void* arg1,
+    int32_t* arg2,
+    int32_t arg3,
+    void* arg4,
+    int32_t* arg5,
+    int32_t arg6)
+{
+    uint8_t* self = reinterpret_cast<uint8_t*>(arg0);
+
+    while (lift_field<int32_t>(self, 0x48) < lift_field<int32_t>(self, 0x34)) {
+        int32_t idx = lift_field<int32_t>(self, 0x48);
+        uint8_t* entry = lift_field<uint8_t*>(self, 0x2c) + idx * 20;
+
+        if (lift_field<int32_t>(entry, 0x10) == 2) {
+            uint8_t* obj0 = lift_field<uint8_t*>(entry, 0x00);
+            int32_t* limits = lift_field<int32_t*>(obj0, 0x0c);
+            uint8_t* obj1 = lift_field<uint8_t*>(entry, 0x04);
+
+            int32_t outIdx = *arg2;
+            if (outIdx >= arg3 || limits[0] + *arg5 >= arg6) {
+                uint8_t* ctx = lift_field<uint8_t*>(self, 0x08);
+                ext_007D58E0(0, lift_field<void*>(ctx, 0xb0), reinterpret_cast<void*>(0x99ec1c));
+                return 0;
+            }
+
+            *arg2 = outIdx + 1;
+            uint8_t* outRec = reinterpret_cast<uint8_t*>(arg1) + outIdx * 32;
+            lift_field<void*>(outRec, 0x00) = lift_field<void*>(entry, 0x00);
+            lift_field<int32_t>(outRec, 0x1c) = 0;
+            lift_field<int32_t>(outRec, 0x0c) = 0;
+            lift_field<void*>(outRec, 0x04) = reinterpret_cast<uint8_t*>(arg4) + (*arg5) * 40;
+            lift_field<int32_t>(outRec, 0x08) = limits[0];
+
+            if (lift_field<int32_t>(obj1, 0x3c) != 0) {
+                lift_field<int32_t>(outRec, 0x1c) = 1;
+                lift_field<float>(outRec, 0x10) = lift_field<float>(obj1, 0x30);
+                lift_field<float>(outRec, 0x14) = lift_field<float>(obj1, 0x34);
+                lift_field<float>(outRec, 0x18) = lift_field<float>(obj1, 0x38);
+
+                uint16_t a = lift_field<uint16_t>(obj1, 0x14);
+                uint16_t b = lift_field<uint16_t>(obj1, 0x2c);
+                uint8_t* elem = reinterpret_cast<uint8_t*>(
+                    ext_007C89F0(lift_field<void*>(self, 0x08), a, b));
+
+                if (lift_field<int32_t>(elem, 0x10) != 0) {
+                    uint8_t* ctx = lift_field<uint8_t*>(self, 0x08);
+                    float tol = lift_field<float>(ctx, 0xa0);
+                    lift_field<int32_t>(outRec, 0x0c) = ext_007F7000(
+                        outRec + 0x10,
+                        lift_field<const void*>(obj1, 0x44),
+                        lift_field<int32_t>(obj1, 0x40),
+                        lift_field<void*>(outRec, 0x04),
+                        limits[0],
+                        limits[1],
+                        tol);
+                } else {
+                    int32_t count = lift_field<int32_t>(obj1, 0x40);
+                    lift_field<int32_t>(outRec, 0x0c) = count;
+                    ext_006A6EF8(
+                        lift_field<void*>(outRec, 0x04),
+                        lift_field<const void*>(obj1, 0x44),
+                        static_cast<size_t>(count) * 40);
+                }
+
+                if (lift_field<uint8_t>(obj1, 0x54) & 1) {
+                    ext_007DEC00(0, outRec);
+                }
+
+                *arg5 += lift_field<int32_t>(outRec, 0x0c);
+            }
+
+            lift_field<int32_t>(entry, 0x10) = 3;
+        }
+
+        lift_field<int32_t>(self, 0x48) += 1;
+    }
+
+    while (lift_field<int32_t>(self, 0x4c) < lift_field<int32_t>(self, 0x34)) {
+        int32_t idx = lift_field<int32_t>(self, 0x4c);
+        uint8_t* entry = lift_field<uint8_t*>(self, 0x2c) + idx * 20;
+
+        if (lift_field<int32_t>(entry, 0x10) == 0x12) {
+            int32_t outIdx = *arg2;
+            if (outIdx == arg3) {
+                uint8_t* ctx = lift_field<uint8_t*>(self, 0x08);
+                ext_007D58E0(0, lift_field<void*>(ctx, 0xb0), reinterpret_cast<void*>(0x99ec1c));
+                return 0;
+            }
+
+            uint8_t* obj0 = lift_field<uint8_t*>(entry, 0x00);
+            int32_t* limits = lift_field<int32_t*>(obj0, 0x0c);
+            if (limits[0] + *arg5 >= arg6) {
+                uint8_t* ctx = lift_field<uint8_t*>(self, 0x08);
+                ext_007D58E0(0, lift_field<void*>(ctx, 0xb0), reinterpret_cast<void*>(0x99ec1c));
+                return 0;
+            }
+
+            *arg2 = outIdx + 1;
+            uint8_t* outRec = reinterpret_cast<uint8_t*>(arg1) + outIdx * 32;
+            lift_field<void*>(outRec, 0x00) = lift_field<void*>(entry, 0x00);
+            lift_field<int32_t>(outRec, 0x1c) = 0;
+            lift_field<int32_t>(outRec, 0x0c) = 0;
+            lift_field<void*>(outRec, 0x04) = reinterpret_cast<uint8_t*>(arg4) + (*arg5) * 40;
+
+            if (lift_field<int32_t>(entry, 0x08) != 0) {
+                ext_007DF670(outRec, self, entry);
+                *arg5 += lift_field<int32_t>(outRec, 0x0c);
+            }
+
+            lift_field<int32_t>(entry, 0x10) = 0x13;
+        }
+
+        lift_field<int32_t>(self, 0x4c) += 1;
+    }
+
+    return 1;
+}
+} // namespace lift_007DF800
