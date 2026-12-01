@@ -10,5 +10,8 @@ namespace lifted_layout {
 struct ObjLoader_Fields {
     // +0x8   uint32_t                 hasTextureCoords  (evidence: 0x005505B0)
     // +0x20  float**                  textureCoordPtrs  (evidence: 0x005505B0)
+    // +0xAC  void*                    stream  (evidence: 0x00752240)
+    // +0x124 uint8_t                  deduplicateVertices  (evidence: 0x00752240)
+    // +0x128 SortedArray              materialMap  (evidence: 0x00752240)
 };
 } // namespace lifted_layout
