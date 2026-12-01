@@ -6651,3 +6651,185 @@ uint8_t fn_007FD890(
     return 1;
 }
 } // namespace lift_007FD890
+
+// [0x007F0370]
+namespace lift_007F0370 {
+// @name solveIslandConstraints_007F0370
+// @summary Iterates over constraint islands, initializes QP solver workspaces, solves each island, and copies results back.
+// @field Unknown +0x00 int32_t field_0x00
+// @field Unknown +0x04 int32_t field_0x04
+// @field Unknown +0x08 int32_t field_0x08
+// @field Unknown +0x0C void* field_0x0c
+// @field Unknown +0x10 int32_t* field_0x10
+// @field Unknown +0xC4 uint32_t field_0xc4
+// @field Unknown +0xC8 int32_t field_0xc8
+// @field Unknown +0xE8 uint32_t* field_0xe8
+// @field Unknown +0xF4 void* field_0xf4
+// @field Unknown +0x11C void* field_0x11c
+// @field Unknown +0x12C uint32_t field_0x12c
+// @field Unknown +0x130 uint32_t field_0x130
+// @field Unknown +0x134 uint32_t field_0x134
+// @field Unknown +0x138 uint32_t field_0x138
+// @field Unknown +0x13C uint32_t field_0x13c
+// @field Unknown +0x154 uint32_t field_0x154
+// @field Unknown +0x160 uint32_t field_0x160
+// @field Unknown +0x16C uint32_t field_0x16c
+
+
+    void ext_007D95F0(void* arg);
+    void __thiscall ext_00802600(void* self, int32_t n, void* arg1, void* arg2);
+    void __thiscall ext_008023C0(void* self, void* arg0, const float* arg1, void* arg2, void* arg3, int32_t max_iters, void* arg5, float arg6, void* arg7);
+    void ext_007D9610(uint32_t* self);
+
+    extern uint32_t mem_0099ECE4;
+    extern uint32_t mem_0099ED0C;
+
+static inline int32_t alignUp4(int32_t v) {
+    int32_t rem = v % 4;
+    return (rem == 0) ? v : (v - rem + 4);
+}
+
+static inline int32_t alignUp12(int32_t v) {
+    int32_t rem = v % 12;
+    return (rem == 0) ? v : (v - rem + 12);
+}
+
+void sub_007F0370(void* arg0, void* arg1) {
+    uint8_t* esi = static_cast<uint8_t*>(arg0);
+
+    int32_t ebp = lift_field<int32_t>(esi, 0x08);
+    int32_t end0 = lift_field<int32_t>(esi, 0x00);
+    while (ebp < end0) {
+        uint8_t* f4 = lift_field<uint8_t*>(esi, 0xf4);
+        int32_t* arr7c = lift_field<int32_t*>(f4, 0x7c);
+        int32_t ecx = arr7c[ebp];
+        if (ecx != 0) {
+            int32_t ebx = alignUp4(ecx);
+            int32_t c12 = alignUp12(ecx);
+            int32_t c4 = c12 / 4;
+
+            int32_t* arr10 = lift_field<int32_t*>(esi, 0x10);
+            int32_t val10 = arr10[ebp];
+            int32_t t1 = ((val10 / 2) * 2) / 4;
+            lift_field<uint32_t>(esi, 0x134) += static_cast<uint32_t>(t1 * 3 * 64);
+            int32_t t2 = val10 / 4;
+            lift_field<uint32_t>(esi, 0x138) += static_cast<uint32_t>(t2 * 3 * 64);
+
+            uint32_t b4 = static_cast<uint32_t>(ebx / 4) << 4;
+            lift_field<uint32_t>(esi, 0x13c) += b4;
+            lift_field<uint32_t>(esi, 0x154) += b4;
+            lift_field<uint32_t>(esi, 0x160) += b4;
+            lift_field<uint32_t>(esi, 0x16c) += b4;
+            lift_field<uint32_t>(esi, 0x12c) += static_cast<uint32_t>(c4 * 4);
+            lift_field<uint32_t>(esi, 0x130) += static_cast<uint32_t>(c4) << 5;
+            lift_field<uint32_t>(esi, 0xc4) += b4;
+        }
+        ++ebp;
+    }
+
+    int32_t edi = lift_field<int32_t>(esi, 0x00);
+    lift_field<int32_t>(esi, 0xc8) = 0;
+    while (edi < lift_field<int32_t>(esi, 0x04)) {
+        uint32_t* arr_e8 = lift_field<uint32_t*>(esi, 0xe8);
+        arr_e8[edi] = 0;
+
+        uint8_t* f4 = lift_field<uint8_t*>(esi, 0xf4);
+        int32_t* arr7c = lift_field<int32_t*>(f4, 0x7c);
+        if (arr7c[edi] != 0) {
+            ext_007D95F0(lift_field<void*>(esi, 0x0c));
+
+            f4 = lift_field<uint8_t*>(esi, 0xf4);
+            arr7c = lift_field<int32_t*>(f4, 0x7c);
+            int32_t ecx = arr7c[edi];
+
+            int32_t aligned4 = alignUp4(ecx);
+            int32_t aligned12 = alignUp12(ecx);
+            int32_t b4_count = aligned4 / 4;
+            int32_t c4_count = aligned12 / 4;
+
+            uint32_t obj1[13] = {};
+            uint32_t obj2[16] = {};
+            obj1[0] = mem_0099ECE4;
+            obj2[0] = mem_0099ED0C;
+
+            uint8_t* f11c = lift_field<uint8_t*>(esi, 0x11c);
+            void* active_obj = (lift_field<int32_t>(f11c, 0x30) == 2)
+                ? static_cast<void*>(obj2)
+                : static_cast<void*>(obj1);
+
+            uint32_t* vtable = *static_cast<uint32_t**>(active_obj);
+            using Fn0 = void(__thiscall*)(void*, int32_t, void*, void*);
+            reinterpret_cast<Fn0>(vtable[0])(active_obj, ecx, lift_field<void*>(esi, 0x0c), arg1);
+
+            uint8_t solver_ws[0x40] = {};
+            ext_00802600(solver_ws, ecx, lift_field<void*>(esi, 0x0c), arg1);
+
+            f11c = lift_field<uint8_t*>(esi, 0x11c);
+            float inv_f0 = 1.0f / lift_field<float>(f11c, 0x00);
+            float f4_val = lift_field<float>(f11c, 0x04);
+            vtable = *static_cast<uint32_t**>(active_obj);
+            using Fn1 = void(__thiscall*)(void*, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, float, float);
+            reinterpret_cast<Fn1>(vtable[1])(
+                active_obj,
+                lift_field<uint32_t>(esi, 0x134),
+                lift_field<uint32_t>(esi, 0x138),
+                lift_field<uint32_t>(esi, 0x12c),
+                lift_field<uint32_t>(esi, 0x130),
+                lift_field<uint32_t>(esi, 0x16c),
+                f4_val,
+                inv_f0
+            );
+
+            using FnVoid = void(__thiscall*)(void*);
+            vtable = *static_cast<uint32_t**>(active_obj);
+            reinterpret_cast<FnVoid>(vtable[3])(active_obj);
+
+            vtable = *static_cast<uint32_t**>(active_obj);
+            reinterpret_cast<FnVoid>(vtable[7])(active_obj);
+
+            f11c = lift_field<uint8_t*>(esi, 0x11c);
+            ext_008023C0(
+                solver_ws + 0x14,
+                active_obj,
+                lift_field<const float*>(esi, 0x13c),
+                lift_field<void*>(esi, 0x154),
+                lift_field<void*>(esi, 0x160),
+                lift_field<int32_t>(f11c, 0x0c),
+                reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(f11c, 0x30))),
+                lift_field<float>(f11c, 0x24),
+                arg1
+            );
+
+            float* src_arr = *reinterpret_cast<float**>(solver_ws + 0x24);
+            float* dst_arr = lift_field<float*>(esi, 0xc4);
+            for (int32_t c = 0; c < aligned4; ++c) {
+                int32_t q = c / 4;
+                int32_t r = c % 4;
+                dst_arr[r + 4 * q] = src_arr[c];
+            }
+
+            lift_field<int32_t>(esi, 0xc8) += aligned4;
+            int32_t* arr10 = lift_field<int32_t*>(esi, 0x10);
+            int32_t val10 = arr10[edi];
+            int32_t t1 = ((val10 / 2) * 2) / 4;
+            lift_field<uint32_t>(esi, 0x134) += static_cast<uint32_t>(t1 * 3 * 64);
+            int32_t t2 = val10 / 4;
+            lift_field<uint32_t>(esi, 0x138) += static_cast<uint32_t>(t2 * 3 * 64);
+
+            uint32_t b_bytes = static_cast<uint32_t>(b4_count) << 4;
+            lift_field<uint32_t>(esi, 0x154) += b_bytes;
+            lift_field<uint32_t>(esi, 0x160) += b_bytes;
+            lift_field<uint32_t>(esi, 0x16c) += b_bytes;
+            lift_field<uint32_t>(esi, 0xc4) += b_bytes;
+            lift_field<uint32_t>(esi, 0x12c) += static_cast<uint32_t>(c4_count) * 4;
+            lift_field<uint32_t>(esi, 0x13c) += b_bytes;
+            lift_field<uint32_t>(esi, 0x130) += static_cast<uint32_t>(c4_count) << 5;
+
+            ext_007D9610(lift_field<uint32_t*>(esi, 0x0c));
+        }
+        ++edi;
+    }
+
+    lift_field<int32_t>(esi, 0x08) = lift_field<int32_t>(esi, 0x04);
+}
+} // namespace lift_007F0370
