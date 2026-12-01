@@ -7927,3 +7927,104 @@ void __thiscall fn_00648420(void* self, void* a, uint32_t b, uint32_t c) {
                  c);
 }
 } // namespace lift_00648420
+
+// [0x0064CC90]
+namespace lift_0064CC90 {
+// @name Vector24::_Insert_n
+// @class Vector24
+// @summary Inserts count copies of a 24-byte element into a std::vector at the given iterator position.
+// @field Vector24 +0x04 uint32_t* _Myfirst
+// @field Vector24 +0x08 uint32_t* _Mylast
+// @field Vector24 +0x0C uint32_t* _Myend
+
+extern void ext_00405FB0(void* self);
+extern int32_t __thiscall ext_006455B0(void* self);
+extern void* ext_006455D0(uint32_t count, uint32_t unused);
+extern void* ext_0064B840(const void* first, const void* last, void* dst, void* self, void* hint, uint32_t zero);
+extern void* __stdcall ext_0064CB20(void* dst, uint32_t count, const void* src);
+extern void ext_006A5C5C(void* ptr);
+extern void ext_006A6DD2(void);
+extern uint32_t* __thiscall ext_0064CC60(void* self, const uint32_t* first, const uint32_t* last, uint32_t* out);
+extern uint32_t ext_0064CA20(uint32_t begin, uint32_t end, uint32_t value);
+extern void ext_006490B0(void* first, void* last, const void* val);
+
+// Element is 24 bytes (6 dwords); returns element count of [begin, end).
+static uint32_t count_of_elems(const uint32_t* begin, const uint32_t* end) {
+    return begin == nullptr ? 0u : static_cast<uint32_t>(end - begin) / 6u;
+}
+
+static uint32_t addr32(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+void __thiscall fn_0064CC90(void* self, void* /*iter_cont*/, uint32_t* where_ptr, uint32_t count, const uint32_t* val_ptr) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    uint32_t*& first = *reinterpret_cast<uint32_t**>(base + 0x04);
+    uint32_t*& last  = *reinterpret_cast<uint32_t**>(base + 0x08);
+    uint32_t*& end   = *reinterpret_cast<uint32_t**>(base + 0x0C);
+
+    uint32_t val[6];
+    for (int i = 0; i < 6; ++i) {
+        val[i] = val_ptr[i];
+    }
+
+    if (count == 0) {
+        return;
+    }
+
+    uint32_t cap = count_of_elems(first, end);
+    uint32_t size = count_of_elems(first, last);
+    if (0x0AAAAAAAu - size < count) {
+        ext_00405FB0(self);
+    }
+
+    if (cap >= size + count) {
+        // Enough capacity: shift the tail and fill in place.
+        uint32_t elems_after = static_cast<uint32_t>(last - where_ptr) / 6u;
+        if (elems_after >= count) {
+            uint32_t* src_start = last - count * 6u;
+            uint32_t* old_last = last;
+            uint32_t* new_last = ext_0064CC60(self, src_start, old_last, old_last);
+            last = new_last;
+            ext_0064CA20(addr32(where_ptr), addr32(src_start), addr32(old_last));
+            ext_006490B0(where_ptr, where_ptr + count * 6u, val);
+        } else {
+            uint32_t* out = where_ptr + count * 6u;
+            ext_0064CC60(self, where_ptr, last, out);
+            ext_0064CB20(last, count - elems_after, val);
+            last = last + count * 6u;
+            uint32_t* old_last = last - count * 6u;
+            ext_006490B0(where_ptr, old_last, val);
+        }
+        return;
+    }
+
+    // Reallocate: grow capacity by 1.5x, or to exactly size+count if that is larger.
+    uint32_t half = cap >> 1;
+    uint32_t new_cap = (0x0AAAAAAAu - half < cap) ? 0u : cap + half;
+    if (new_cap < size + count) {
+        new_cap = static_cast<uint32_t>(ext_006455B0(self)) + count;
+    }
+
+    uint32_t* new_buf = static_cast<uint32_t*>(ext_006455D0(new_cap, 0u));
+    try {
+        uint32_t* cur_first = first;
+        void* p1 = ext_0064B840(cur_first, where_ptr, new_buf, self, new_buf, 0u);
+        void* p2 = ext_0064CB20(p1, count, val);
+        ext_0064B840(where_ptr, last, p2, self, new_buf, 0u);
+    } catch (...) {
+        ext_006A5C5C(new_buf);
+        ext_006A6DD2();
+    }
+
+    uint32_t* old_first = first;
+    uint32_t old_size = count_of_elems(first, last);
+    uint32_t new_size = count + old_size;
+    if (old_first != nullptr) {
+        ext_006A5C5C(old_first);
+    }
+    first = new_buf;
+    last = new_buf + new_size * 6u;
+    end = new_buf + new_cap * 6u;
+}
+} // namespace lift_0064CC90
