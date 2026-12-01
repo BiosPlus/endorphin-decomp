@@ -7831,3 +7831,65 @@ int __cdecl sub_007C3320(
     return 0;
 }
 } // namespace lift_007C3320
+
+// [0x007C1A30]
+namespace lift_007C1A30 {
+// @name deflateParams
+// @summary Updates the compression level and strategy on an active zlib deflate stream.
+// @field z_stream +0x08 uint32_t total_in
+// @field z_stream +0x1C void* state
+// @field deflate_state +0x74 uint32_t max_chain_length
+// @field deflate_state +0x78 uint32_t nice_match
+// @field deflate_state +0x7C int32_t level
+// @field deflate_state +0x80 int32_t strategy
+// @field deflate_state +0x84 uint32_t good_match
+// @field deflate_state +0x88 uint32_t max_lazy_match
+
+
+extern int32_t __cdecl ext_007C1B00(void* strm_ptr, int32_t flush);
+extern uint8_t mem_0099A538[];
+
+extern int32_t __cdecl sub_007C1A30(void* strm_ptr, int32_t level, int32_t strategy) {
+    if (strm_ptr == nullptr) {
+        return -2;
+    }
+
+    void* state = lift_field<void*>(strm_ptr, 0x1C);
+    if (state == nullptr) {
+        return -2;
+    }
+
+    if (level == -1) {
+        level = 6;
+    } else if (level < 0 || level > 9) {
+        return -2;
+    }
+
+    if (strategy < 0 || strategy > 3) {
+        return -2;
+    }
+
+    int32_t ret = 0;
+    const uint8_t* table = mem_0099A538;
+    int32_t old_level = lift_field<int32_t>(state, 0x7C);
+
+    uint32_t old_func = *reinterpret_cast<const uint32_t*>(table + old_level * 12 + 8);
+    uint32_t new_func = *reinterpret_cast<const uint32_t*>(table + level * 12 + 8);
+
+    if (old_func != new_func && lift_field<uint32_t>(strm_ptr, 0x08) != 0) {
+        ret = ext_007C1B00(strm_ptr, 1);
+    }
+
+    if (lift_field<int32_t>(state, 0x7C) != level) {
+        lift_field<int32_t>(state, 0x7C) = level;
+        const uint8_t* entry = table + level * 12;
+        lift_field<uint32_t>(state, 0x78) = *reinterpret_cast<const uint16_t*>(entry + 2);
+        lift_field<uint32_t>(state, 0x84) = *reinterpret_cast<const uint16_t*>(entry + 0);
+        lift_field<uint32_t>(state, 0x88) = *reinterpret_cast<const uint16_t*>(entry + 4);
+        lift_field<uint32_t>(state, 0x74) = *reinterpret_cast<const uint16_t*>(entry + 6);
+    }
+
+    lift_field<int32_t>(state, 0x80) = strategy;
+    return ret;
+}
+} // namespace lift_007C1A30

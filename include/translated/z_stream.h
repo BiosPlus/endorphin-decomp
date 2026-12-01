@@ -10,14 +10,14 @@ namespace lifted_layout {
 struct z_stream_Fields {
     // +0x0   uint8_t*                 next_in  (evidence: 0x007C15F0, 0x007C1B00)
     // +0x4   uint32_t                 avail_in  (evidence: 0x007C15F0, 0x007C1B00)
-    // +0x8   uint32_t                 total_in  (evidence: 0x007C15F0, 0x007C1B00)
+    // +0x8   uint32_t                 total_in  (evidence: 0x007C15F0, 0x007C1A30, 0x007C1B00)
     // +0xC   uint8_t*                 next_out  (evidence: 0x007C1B00)
     // +0x10  uint32_t                 avail_out  (evidence: 0x007C1B00)
     // +0x14  uint32_t                 adler  (evidence: 0x007C15F0)
     // +0x18  char*                    msg  (evidence: 0x007BFE40) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t                 msg  (evidence: 0x007C1B00) // CONFLICT: multiple definitions at +0x18
     // +0x1C  uint8_t*                 state  (evidence: 0x007C15F0, 0x007C1B00) // CONFLICT: multiple definitions at +0x1C
-    // +0x1C  void*                    state  (evidence: 0x007BFE40) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  void*                    state  (evidence: 0x007BFE40, 0x007C1A30) // CONFLICT: multiple definitions at +0x1C
     // +0x20  void*                    zalloc  (evidence: 0x007BFE40)
     // +0x24  void*                    zfree  (evidence: 0x007BFE40)
     // +0x28  void*                    opaque  (evidence: 0x007BFE40)

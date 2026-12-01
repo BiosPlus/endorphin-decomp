@@ -26,10 +26,12 @@ struct deflate_state_Fields {
     // +0x68  uint32_t                 match_start  (evidence: 0x007C27C0)
     // +0x6C  uint32_t                 lookahead  (evidence: 0x007C1B00, 0x007C27C0)
     // +0x70  uint32_t                 prev_length  (evidence: 0x007C27C0)
-    // +0x74  uint32_t                 max_chain_length  (evidence: 0x007C27C0)
-    // +0x7C  int32_t                  level  (evidence: 0x007C1B00)
-    // +0x80  int32_t                  strategy  (evidence: 0x007C1B00)
-    // +0x84  uint32_t                 good_match  (evidence: 0x007C27C0)
-    // +0x88  uint32_t                 nice_match  (evidence: 0x007C27C0)
+    // +0x74  uint32_t                 max_chain_length  (evidence: 0x007C1A30, 0x007C27C0)
+    // +0x78  uint32_t                 nice_match  (evidence: 0x007C1A30)
+    // +0x7C  int32_t                  level  (evidence: 0x007C1A30, 0x007C1B00)
+    // +0x80  int32_t                  strategy  (evidence: 0x007C1A30, 0x007C1B00)
+    // +0x84  uint32_t                 good_match  (evidence: 0x007C1A30, 0x007C27C0)
+    // +0x88  uint32_t                 max_lazy_match  (evidence: 0x007C1A30) // CONFLICT: multiple definitions at +0x88
+    // +0x88  uint32_t                 nice_match  (evidence: 0x007C27C0) // CONFLICT: multiple definitions at +0x88
 };
 } // namespace lifted_layout
