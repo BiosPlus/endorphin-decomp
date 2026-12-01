@@ -9,13 +9,17 @@
 namespace lifted_layout {
 struct BitWriter_Fields {
     // +0x8   uint8_t*                 field_0x08  (evidence: 0x007C5460) // CONFLICT: multiple definitions at +0x8
-    // +0x8   uint8_t*                 outBuf  (evidence: 0x007C3D50) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint8_t*                 outBuf  (evidence: 0x007C3D50, 0x007C4FB0) // CONFLICT: multiple definitions at +0x8
     // +0x14  int32_t                  field_0x14  (evidence: 0x007C5460) // CONFLICT: multiple definitions at +0x14
-    // +0x14  int32_t                  outPos  (evidence: 0x007C3D50) // CONFLICT: multiple definitions at +0x14
-    // +0x16AC int32_t                  field_0x16ac  (evidence: 0x007C3D50)
-    // +0x16B0 uint16_t                 bitAcc  (evidence: 0x007C3D50) // CONFLICT: multiple definitions at +0x16B0
+    // +0x14  int32_t                  outPos  (evidence: 0x007C3D50, 0x007C4FB0) // CONFLICT: multiple definitions at +0x14
+    // +0x1690 uint8_t*                 field_0x1690  (evidence: 0x007C4FB0)
+    // +0x1698 int32_t                  field_0x1698  (evidence: 0x007C4FB0)
+    // +0x169C uint16_t*                field_0x169c  (evidence: 0x007C4FB0)
+    // +0x16AC int32_t                  field_0x16ac  (evidence: 0x007C3D50) // CONFLICT: multiple definitions at +0x16AC
+    // +0x16AC uint32_t                 field_0x16ac  (evidence: 0x007C4FB0) // CONFLICT: multiple definitions at +0x16AC
+    // +0x16B0 uint16_t                 bitAcc  (evidence: 0x007C3D50, 0x007C4FB0) // CONFLICT: multiple definitions at +0x16B0
     // +0x16B0 uint16_t                 field_0x16b0  (evidence: 0x007C5460) // CONFLICT: multiple definitions at +0x16B0
-    // +0x16B4 int32_t                  bitCount  (evidence: 0x007C3D50) // CONFLICT: multiple definitions at +0x16B4
+    // +0x16B4 int32_t                  bitCount  (evidence: 0x007C3D50, 0x007C4FB0) // CONFLICT: multiple definitions at +0x16B4
     // +0x16B4 int32_t                  field_0x16b4  (evidence: 0x007C5460) // CONFLICT: multiple definitions at +0x16B4
 };
 } // namespace lifted_layout

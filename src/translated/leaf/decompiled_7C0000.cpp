@@ -7154,3 +7154,109 @@ int fn_007CB050(void* self, void* c) {
     return 1;
 }
 } // namespace lift_007CB050
+
+// [0x007C4FB0] sub_007C4FB0 (1040 bytes)
+namespace lift_007C4FB0 {
+extern int mem_0099CF58;
+extern int mem_0099C710;
+extern int mem_0099D058;
+extern int mem_0099CD58;
+extern int mem_0099CE58;
+extern int mem_0099C788;
+extern int mem_0099D0D0;
+
+namespace lift_007C4FB0 {
+
+// One Huffman/deflate-style code table entry: {u16 code; u16 len;}.
+struct BitCode {
+    uint16_t code;
+    uint16_t len;
+};
+
+// Appends the low `len` bits of `value` to the BitWriter's 16-bit accumulator
+// (bitAcc @ +0x16B0, bitCount @ +0x16B4). When the accumulator would overflow,
+// two bytes are flushed to outBuf (@ +0x08) at outPos (@ +0x14) and the
+// overflow bits become the new accumulator.
+inline void putBits(void* self, uint32_t value, int len) {
+    uint8_t*& outBuf = lift_field<uint8_t*>(self, 0x08);
+    int32_t& outPos = lift_field<int32_t>(self, 0x14);
+    uint16_t& bitAcc = lift_field<uint16_t>(self, 0x16B0);
+    int32_t& bitCount = lift_field<int32_t>(self, 0x16B4);
+
+    const uint16_t v = static_cast<uint16_t>(value);
+    const int b = bitCount;
+    bitAcc = static_cast<uint16_t>(bitAcc | (static_cast<uint32_t>(v) << b));
+    if (b + len <= 16) {
+        bitCount = b + len;
+        return;
+    }
+    outBuf[outPos] = static_cast<uint8_t>(bitAcc);
+    outBuf[outPos + 1] = static_cast<uint8_t>(bitAcc >> 8);
+    outPos += 2;
+    bitAcc = static_cast<uint16_t>(static_cast<uint32_t>(v) >> (16 - b));
+    bitCount = b + len - 16;
+}
+
+} // namespace lift_007C4FB0
+
+// @name BitWriter::encodeLzSymbols_007C4FB0
+// @class BitWriter
+// @summary Emits a deflate-style symbol stream (literals and length/distance pairs) into the bit writer, then the end-of-block code, recording the EOB code length.
+// @field BitWriter +0x08 uint8_t* outBuf
+// @field BitWriter +0x14 int32_t outPos
+// @field BitWriter +0x1690 uint8_t* field_0x1690
+// @field BitWriter +0x1698 int32_t field_0x1698
+// @field BitWriter +0x169C uint16_t* field_0x169c
+// @field BitWriter +0x16AC uint32_t field_0x16ac
+// @field BitWriter +0x16B0 uint16_t bitAcc
+// @field BitWriter +0x16B4 int32_t bitCount
+void fn_007C4FB0(void* self, const lift_007C4FB0::BitCode* lenTab, const lift_007C4FB0::BitCode* distTab) {
+    using lift_007C4FB0::BitCode;
+    using lift_007C4FB0::putBits;
+
+    const uint8_t* symbols = lift_field<const uint8_t*>(self, 0x1690);
+    const uint16_t* distances = lift_field<const uint16_t*>(self, 0x169C);
+    const int32_t count = lift_field<int32_t>(self, 0x1698);
+
+    const uint8_t* lenClass = reinterpret_cast<const uint8_t*>(&mem_0099CF58);
+    const uint32_t* lenExtraBits = reinterpret_cast<const uint32_t*>(&mem_0099C710);
+    const uint32_t* lenBase = reinterpret_cast<const uint32_t*>(&mem_0099D058);
+    const uint8_t* distLow = reinterpret_cast<const uint8_t*>(&mem_0099CD58);
+    const uint8_t* distHigh = reinterpret_cast<const uint8_t*>(&mem_0099CE58);
+    const uint32_t* distExtraBits = reinterpret_cast<const uint32_t*>(&mem_0099C788);
+    const uint32_t* distBase = reinterpret_cast<const uint32_t*>(&mem_0099D0D0);
+
+    for (int32_t i = 0; i < count; ++i) {
+        const uint32_t dist = distances[i];
+        const uint32_t sym = symbols[i];
+        if (dist == 0) {
+            // Literal: emit its table code directly.
+            const BitCode& e = lenTab[sym];
+            putBits(self, e.code, e.len);
+            continue;
+        }
+
+        // Match: length code, then its extra bits.
+        const uint32_t lc = lenClass[sym];
+        const BitCode& le = lenTab[256 + lc];
+        putBits(self, le.code, le.len);
+        if (lenExtraBits[lc] != 0) {
+            putBits(self, sym - lenBase[lc], static_cast<int>(lenExtraBits[lc]));
+        }
+
+        // Distance code, then its extra bits.
+        const uint32_t dm1 = dist - 1;
+        const uint32_t dc = (dm1 < 0x100) ? distLow[dm1] : distHigh[dm1 >> 7];
+        const BitCode& de = distTab[dc];
+        putBits(self, de.code, de.len);
+        if (distExtraBits[dc] != 0) {
+            putBits(self, dm1 - distBase[dc], static_cast<int>(distExtraBits[dc]));
+        }
+    }
+
+    // End-of-block (symbol 256) from the literal/length table.
+    const BitCode& eob = lenTab[256];
+    putBits(self, eob.code, eob.len);
+    lift_field<uint32_t>(self, 0x16AC) = eob.len;
+}
+} // namespace lift_007C4FB0
