@@ -4964,3 +4964,63 @@ void* __thiscall fn_005B5BA0(void* self, const void* other) {
     return base;
 }
 } // namespace lift_005B5BA0
+
+// [0x005B5810]
+namespace lift_005B5810 {
+// @name Unknown::ctorFromVector_005B5810
+// @class Unknown
+// @summary Constructs an object like ctor_005B5780 (base ctor, flag +0x04 = 1, vtable 0x0095F88C, selector at +0x08, owned object via ext_005B5380, std::string at +0x28, flag +0x44 = 1, +0x48 = 0), then copies three floats from the vector argument into +0x10..+0x18 and zeroes +0x1C..+0x24. SEH frame setup/teardown omitted.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x04 uint8_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C void* field_0x0c
+// @field Unknown +0x10 float field_0x10
+// @field Unknown +0x14 float field_0x14
+// @field Unknown +0x18 float field_0x18
+// @field Unknown +0x1C float field_0x1c
+// @field Unknown +0x20 float field_0x20
+// @field Unknown +0x24 float field_0x24
+// @field Unknown +0x28 std::string field_0x28
+// @field Unknown +0x44 uint8_t field_0x44
+// @field Unknown +0x48 uint32_t field_0x48
+
+// Base ctor: stores vtable 0x0093BFB4 into [this].
+extern void __fastcall ext_00661980(void* self);
+// Owned-object builder: __thiscall, one stack argument (selector), callee pops it.
+extern void* __thiscall ext_005B5380(void* self, uint32_t selector);
+// IAT slot 0x00924FE8 holding MSVCP80 basic_string default-ctor pointer (__thiscall, no args).
+extern void* mem_00924FE8;
+
+using StringCtorFn = void(__thiscall*)(void*);
+
+void* __thiscall fn_005B5810(void* self, uint32_t selector, const float* vec) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    ext_00661980(self);
+
+    lift_field<uint8_t>(self, 0x04) = 1;
+    lift_field<uint32_t>(self, 0x00) = 0x0095F88Cu;
+    lift_field<void*>(self, 0x0C) = nullptr;
+
+    // Default-construct std::string at +0x28 via the MSVCP80 IAT slot.
+    (*reinterpret_cast<StringCtorFn*>(&mem_00924FE8))(base + 0x28);
+
+    lift_field<uint32_t>(self, 0x08) = selector;
+    ext_005B5380(self, selector);
+
+    // Copy the vector argument into +0x10..+0x18 (fld/fstp from [arg]).
+    lift_field<float>(self, 0x10) = vec[0];
+    lift_field<float>(self, 0x14) = vec[1];
+    lift_field<float>(self, 0x18) = vec[2];
+
+    // Zero +0x1C..+0x24.
+    lift_field<float>(self, 0x1C) = 0.0f;
+    lift_field<float>(self, 0x20) = 0.0f;
+    lift_field<float>(self, 0x24) = 0.0f;
+
+    lift_field<uint8_t>(self, 0x44) = 1;
+    lift_field<uint32_t>(self, 0x48) = 0;
+
+    return self;
+}
+} // namespace lift_005B5810
