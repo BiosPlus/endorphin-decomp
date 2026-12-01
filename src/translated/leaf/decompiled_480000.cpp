@@ -9540,3 +9540,55 @@ void __thiscall fn_0048A9F0(void* self) {
     }
 }
 } // namespace lift_0048A9F0
+
+// [0x004825C0]
+namespace lift_004825C0 {
+// @name Unknown::teardownAndRelease_004825C0
+// @class Unknown
+// @summary Unregisters the subobject at +0x3B4, copies its vector into +0x3BC, tears it down, and decrements/releases the handle at +0x3F4.
+// @field Unknown +0x3B4 void* field_0x3B4
+// @field Unknown +0x3BC uint8_t field_0x3BC
+// @field Unknown +0x3F4 void* field_0x3F4
+
+
+    const void* __thiscall ext_004A5880(void* self);
+    void* __thiscall ext_004AFF30(void* self, const void* src);
+    void* __cdecl ext_00468180(void);
+    void __thiscall ext_00482080(void* self, uint32_t index, uint32_t value);
+    void __thiscall ext_004A8330(void* self);
+    void __thiscall ext_0046F930(void* self);
+    void __cdecl ext_006A5C5C(void* ptr);
+    extern int32_t mem_00AD89B4;
+
+void __thiscall fn_004825C0(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    void* sub = lift_field<void*>(base, 0x3B4);
+    const void* vec = ext_004A5880(sub);
+    ext_004AFF30(base + 0x3BC, vec);
+
+    uint32_t val = lift_field<uint32_t>(base, 0x3B4);
+    void* container = ext_00468180();
+    ext_00482080(container, 5, val);
+
+    ext_004A8330(lift_field<void*>(base, 0x3B4));
+
+    uint8_t* handle = lift_field<uint8_t*>(base, 0x3F4);
+    if (handle != nullptr) {
+        uint8_t* inner = lift_field<uint8_t*>(handle, 0x0);
+        if (inner != nullptr) {
+            mem_00AD89B4 -= 1;
+            if (mem_00AD89B4 == 0) {
+                uint8_t* obj = lift_field<uint8_t*>(handle, 0x0);
+                lift_field<uint8_t>(obj, 0x153) = 0;
+                if (lift_field<uint8_t>(handle, 0x4) != 0) {
+                    ext_0046F930(lift_field<void*>(handle, 0x0));
+                }
+            }
+        }
+        ext_006A5C5C(handle);
+    }
+
+    lift_field<void*>(base, 0x3F4) = nullptr;
+}
+} // namespace lift_004825C0
