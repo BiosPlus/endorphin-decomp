@@ -9464,3 +9464,93 @@ extern void __thiscall fn_006D3170(void* self) {
     release_if_nonnull(base, 0x1C0);
 }
 } // namespace lift_006D3170
+
+// [0x006D2FB0]
+namespace lift_006D2FB0 {
+extern uint8_t mem_00993874[];
+extern int mem_00B5D770;
+extern void __thiscall ext_006D3170(void* self);
+extern void ext_00728DC0(void);
+extern void __fastcall ext_007641C0(void* self);
+extern void __thiscall ext_006D2160(void* self);
+
+// @name Unknown::dtor_006D2FB0
+// @class Unknown
+// @summary Destructor body: installs vtable, releases arrays/interfaces, drops global refcount, then tears down embedded subobjects.
+// @field Unknown +0x00 const uint8_t* vtable
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x1C void* field_0x1C
+// @field Unknown +0x34 void* field_0x34
+// @field Unknown +0x4C void* field_0x4C
+// @field Unknown +0x64 void* field_0x64
+// @field Unknown +0x7C void* field_0x7C
+// @field Unknown +0x94 void* field_0x94
+// @field Unknown +0xAC void* field_0xAC
+// @field Unknown +0xC4 void* field_0xC4
+// @field Unknown +0xDC void* field_0xDC
+// @field Unknown +0xF4 void* field_0xF4
+// @field Unknown +0x10C void* field_0x10C
+// @field Unknown +0x124 void* field_0x124
+// @field Unknown +0x13C void* field_0x13C
+// @field Unknown +0x154 void* field_0x154
+// @field Unknown +0x16C void* field_0x16C
+// @field Unknown +0x184 void* field_0x184
+// @field Unknown +0x19C void* field_0x19C
+// @field Unknown +0x1B4 void* iface_0x1B4
+// @field Unknown +0x1B8 void* iface_0x1B8
+// @field Unknown +0x1BC void* iface_0x1BC
+// @field Unknown +0x1C0 void* iface_0x1C0
+// @field Unknown +0x1C4 void* field_0x1C4
+
+namespace {
+
+using DeletingDtorFn = void(__thiscall*)(void* self, int flags);
+
+// Releases an interface pointer via vtable slot 0 (scalar deleting dtor, flags=1).
+inline void release_iface(void* obj) {
+    if (obj == nullptr) {
+        return;
+    }
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    reinterpret_cast<DeletingDtorFn>(vtbl[0])(obj, 1);
+}
+
+}  // namespace
+
+void __thiscall fn_006D2FB0(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    *reinterpret_cast<const uint8_t**>(base) = mem_00993874;
+
+    ext_006D3170(self);
+
+    release_iface(*reinterpret_cast<void**>(base + 0x1B4));
+    release_iface(*reinterpret_cast<void**>(base + 0x1B8));
+    release_iface(*reinterpret_cast<void**>(base + 0x1BC));
+    release_iface(*reinterpret_cast<void**>(base + 0x1C0));
+
+    if (--mem_00B5D770 == 0) {
+        ext_00728DC0();
+    }
+
+    ext_007641C0(base + 0x1C4);
+    ext_006D2160(base + 0x19C);
+    ext_006D2160(base + 0x184);
+    ext_006D2160(base + 0x16C);
+    ext_006D2160(base + 0x154);
+    ext_006D2160(base + 0x13C);
+    ext_006D2160(base + 0x124);
+    ext_006D2160(base + 0x10C);
+    ext_006D2160(base + 0xF4);
+    ext_006D2160(base + 0xDC);
+    ext_006D2160(base + 0xC4);
+    ext_006D2160(base + 0xAC);
+    ext_006D2160(base + 0x94);
+    ext_006D2160(base + 0x7C);
+    ext_006D2160(base + 0x64);
+    ext_006D2160(base + 0x4C);
+    ext_006D2160(base + 0x34);
+    ext_006D2160(base + 0x1C);
+    ext_006D2160(base + 0x04);
+}
+} // namespace lift_006D2FB0
