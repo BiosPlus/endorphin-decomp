@@ -6870,3 +6870,23 @@ void fn_004ED7D0(void* self, uint32_t count, Vec8Val val) {
     }
 }
 } // namespace lift_004ED7D0
+
+// [0x004EDC60] sub_004EDC60 (42 bytes)
+namespace lift_004EDC60 {
+// Known callee 0x004ED7D0: Vector8::resize (Resizes a vector of 8-byte elements to count: grows by count-size via ext_004E31D0 when count > size, erases [begin+count*8, end) via ext_00490960 when count < size, no-op when count == size or empty; forwards val.words[1] (if nonzero) to a virtual method at vtable slot 30.)
+struct Vec8Val {
+    uint32_t words[2];
+};
+extern void ext_004ED7D0(void* self, uint32_t count, Vec8Val val);
+extern uint32_t mem_00B599BC;
+
+// @name Unknown::resizeEmbeddedVector8
+// @class Unknown
+// @summary Resizes the Vector8 embedded at +0x08 to the given count, passing {0, mem_00B599BC} as the fill value.
+void fn_004EDC60(void* self, uint32_t count) {
+    Vec8Val val{};
+    val.words[0] = 0;
+    val.words[1] = mem_00B599BC;
+    ext_004ED7D0(static_cast<uint8_t*>(self) + 8, count, val);
+}
+} // namespace lift_004EDC60
