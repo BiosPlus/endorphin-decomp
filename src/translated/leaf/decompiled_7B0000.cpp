@@ -10758,3 +10758,37 @@ void __cdecl fn_007B70E8(void* chunk) {
     }
 }
 } // namespace lift_007B70E8
+
+// [0x007B2CD0]
+namespace lift_007B2CD0 {
+namespace lift_007B2CD0 {
+extern uint32_t mem_009251D8;
+extern void __cdecl ext_007B7130(void* chunk);
+
+// @name free3dsChunkTree
+// @summary Recursively frees a 3DS chunk's payload data, sibling/child chunk pointers at +0x14 and +0x10, the chunk itself, and nulls *chunkPtr.
+// @field Chunk3DS +0x0c void* field_0x0c
+// @field Chunk3DS +0x10 void* field_0x10
+// @field Chunk3DS +0x14 void* field_0x14
+void __cdecl fn_007B2CD0(void** chunkPtr) {
+    using FreeFn = void(__cdecl*)(void*);
+    FreeFn crt_free = reinterpret_cast<FreeFn>(static_cast<uintptr_t>(mem_009251D8));
+
+    if (chunkPtr == nullptr) {
+        return;
+    }
+
+    uint8_t* chunk = static_cast<uint8_t*>(*chunkPtr);
+    if (chunk != nullptr) {
+        if (lift_field<void*>(chunk, 0x0C) != nullptr) {
+            ext_007B7130(chunk);
+        }
+        fn_007B2CD0(reinterpret_cast<void**>(static_cast<uint8_t*>(*chunkPtr) + 0x14));
+        fn_007B2CD0(reinterpret_cast<void**>(static_cast<uint8_t*>(*chunkPtr) + 0x10));
+    }
+
+    crt_free(*chunkPtr);
+    *chunkPtr = nullptr;
+}
+} // namespace lift_007B2CD0
+} // namespace lift_007B2CD0
