@@ -8484,3 +8484,141 @@ extern uint8_t __thiscall fn_00724670(void* self, void* cameraInfo) {
     return 1;
 }
 } // namespace lift_00724670
+
+// [0x00723BA0]
+namespace lift_00723BA0 {
+// @name Unknown::openAndValidateStream_00723BA0
+// @class Unknown
+// @summary Opens and validates a versioned/encrypted stream, checking version compatibility and optional CRC-32, and initializes offset tables.
+// @field Unknown +0x04 uint32_t versionCode
+// @field Unknown +0x10 void* stream
+// @field Unknown +0x14 uint8_t isVersion2000OrHigher
+// @field Unknown +0x15 uint8_t hasTaggedHeader
+// @field Unknown +0x17 uint8_t isEncrypted
+// @field Unknown +0xFC uint8_t field_0xFC
+// @field Unknown +0x1AC uint8_t field_0x1AC
+// @field Unknown +0xEF0 uint8_t field_0xEF0
+
+
+    uint8_t __thiscall ext_00724190(void* self);
+    uint8_t __thiscall ext_00724380(void* self);
+    int32_t __fastcall ext_006E7460(void* self);
+    void* __thiscall ext_006E7410(void* self, uint32_t arg1, uint32_t arg2);
+    bool __thiscall ext_00723E40(void* self, uint32_t* arg1, void* arg2);
+    void ext_00725A90(int32_t value, int32_t* out_q, int32_t* out_h, int32_t* out_m);
+    void* __thiscall ext_006B9D10(void* self);
+    void* __thiscall ext_006B9EC0(void* self, const char* s);
+    void* __thiscall ext_006BA260(void* self, int32_t value);
+    void* __thiscall ext_006BA220(void* self, const char* str);
+    void __thiscall ext_006D2250(void* self);
+    int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+    void __thiscall ext_006B9D70(void* self);
+    bool __thiscall ext_00723950(void* self);
+    void __fastcall ext_00724E30(void* self, int edx_unused, uint8_t* out);
+    void* ext_006A5C62(uint32_t size);
+    void* __thiscall ext_0078BA20(void* self, const uint32_t* a1, uint32_t a2, void* a3, uint32_t a4, uint8_t a5);
+    uint8_t __thiscall ext_00724260(void* self);
+    uint8_t __thiscall ext_00724610(void* self);
+    bool __thiscall ext_00724FA0(void* self);
+    extern uint32_t mem_00925218;
+
+uint8_t __thiscall fn_00723BA0(void* self, uint8_t arg1, uint8_t arg2, uint8_t arg3, void* arg4) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    if (arg4 != nullptr) {
+        uint8_t* out_buf = static_cast<uint8_t*>(arg4);
+        out_buf[0xb0] = 0;
+        out_buf[0] = 0;
+    }
+
+    if (ext_00724190(self) != 0) {
+        *reinterpret_cast<uint8_t*>(base + 0x15) = 1;
+    } else {
+        if (ext_00724380(self) == 0) {
+            if (arg1 != 0) {
+                char buf[1024];
+                int32_t val = ext_006E7460(base + 0xfc);
+                auto sprintf_fn = reinterpret_cast<int (*)(char*, const char*, ...)>(static_cast<uintptr_t>(mem_00925218));
+                sprintf_fn(buf, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00AACCA0)), val);
+                ext_006E7410(base + 0xef0, 0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(buf)));
+                return 0;
+            }
+            *reinterpret_cast<uint32_t*>(base + 0x4) = 0x3e8;
+        }
+        *reinterpret_cast<uint8_t*>(base + 0x15) = 0;
+    }
+
+    if (*reinterpret_cast<uint32_t*>(base + 0x4) >= 0x7d0) {
+        *reinterpret_cast<uint8_t*>(base + 0x14) = 1;
+    } else {
+        *reinterpret_cast<uint8_t*>(base + 0x14) = 0;
+    }
+
+    void* stream = *reinterpret_cast<void**>(base + 0x10);
+    auto vtable = *reinterpret_cast<uintptr_t**>(stream);
+    uint32_t v = reinterpret_cast<uint32_t(__thiscall*)(void*)>(vtable[0x24 / sizeof(uintptr_t)])(stream);
+
+    if (!ext_00723E40(self, &v, arg4)) {
+        return 0;
+    }
+
+    stream = *reinterpret_cast<void**>(base + 0x10);
+    vtable = *reinterpret_cast<uintptr_t**>(stream);
+    reinterpret_cast<void(__thiscall*)(void*, uint32_t)>(vtable[0x28 / sizeof(uintptr_t)])(stream, v);
+
+    int32_t q = 0;
+    int32_t h = 0;
+    int32_t m = 0;
+    ext_00725A90(*reinterpret_cast<int32_t*>(base + 0x4), &q, &h, &m);
+
+    if (static_cast<int32_t>(v) > 6) {
+        uint8_t str_obj[0x4c];
+        ext_006B9D10(str_obj);
+        ext_006B9EC0(str_obj, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00AACC8C)));
+        ext_006BA260(str_obj, q);
+        ext_006BA220(str_obj, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00AA93A0)));
+        ext_006BA260(str_obj, h);
+        ext_006BA220(str_obj, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00AA93A0)));
+        ext_006BA260(str_obj, m);
+        ext_006BA220(str_obj, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00AACC68)));
+        int32_t msg = ext_006E7460(str_obj);
+        ext_006E7410(base + 0xef0, 1, static_cast<uint32_t>(msg));
+
+        void* arr = base + 0x1ac;
+        ext_006D2250(arr);
+        int32_t ver = *reinterpret_cast<int32_t*>(base + 0x4);
+        ext_006D2170(arr, *reinterpret_cast<int32_t*>(arr), &ver);
+        ext_006B9D70(str_obj);
+        return 0;
+    }
+
+    if (*reinterpret_cast<uint8_t*>(base + 0x17) != 0) {
+        if (arg2 != 0) {
+            if (!ext_00723950(self)) {
+                return 0;
+            }
+        }
+        uint8_t key[16];
+        ext_00724E30(self, 0, key);
+        stream = *reinterpret_cast<void**>(base + 0x10);
+        vtable = *reinterpret_cast<uintptr_t**>(stream);
+        uint32_t s_val = reinterpret_cast<uint32_t(__thiscall*)(void*)>(vtable[0x24 / sizeof(uintptr_t)])(stream);
+        void* wrapper = ext_006A5C62(0x1198);
+        if (wrapper != nullptr) {
+            wrapper = ext_0078BA20(wrapper, reinterpret_cast<const uint32_t*>(key), s_val, *reinterpret_cast<void**>(base + 0x10), 1, 1);
+        }
+        *reinterpret_cast<void**>(base + 0x10) = wrapper;
+    }
+
+    if (*reinterpret_cast<uint8_t*>(base + 0x15) != 0) {
+        ext_00724260(self);
+    } else {
+        ext_00724610(self);
+    }
+
+    if (arg3 != 0) {
+        return ext_00724FA0(self) ? 1 : 0;
+    }
+    return 1;
+}
+} // namespace lift_00723BA0
