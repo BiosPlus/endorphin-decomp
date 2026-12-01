@@ -1878,25 +1878,16 @@ namespace lift_007663D0 {
 // @summary Constructor taking one stack arg: stores it via initWithArgsAndInitSubobject, initializes 21 embedded clamped list sub-objects (count 16, arg 4) each self-linked at sub+0x14, sets vtable 0x00996C58, zeroes several fields, sets flag bytes at +0xAC..+0xB5 and +0x300 to 1; returns this.
 // @field Unknown +0x00 void* vtable
 // @field Unknown +0x0D4 uint8_t field_0x0D4[0x18]
-// @field Unknown +0x0EC uint8_t field_0x0EC[0x1C]
-// @field Unknown +0x0F8 void* field_0x0F8
-// @field Unknown +0x0EC uint8_t field_0x0EC_list[0x18]
-// @field Unknown +0x0F8 void* field_0x0F8_self
+// @field Unknown +0x0EC uint8_t field_0x0EC[0x18]
 // @field Unknown +0x104 uint32_t field_0x104
 // @field Unknown +0x108 uint8_t field_0x108[0x18]
-// @field Unknown +0x11C void* field_0x11C_self
 // @field Unknown +0x120 uint8_t field_0x120[0x18]
-// @field Unknown +0x134 void* field_0x134_self
 // @field Unknown +0x138 uint32_t field_0x138
 // @field Unknown +0x140 uint8_t field_0x140[0x18]
-// @field Unknown +0x154 void* field_0x154_self
 // @field Unknown +0x158 uint32_t field_0x158
 // @field Unknown +0x15C uint8_t field_0x15C[0x18]
-// @field Unknown +0x170 void* field_0x170_self
 // @field Unknown +0x174 uint8_t field_0x174[0x18]
-// @field Unknown +0x188 void* field_0x188_self
 // @field Unknown +0x18C uint8_t field_0x18C[0x18]
-// @field Unknown +0x1A0 void* field_0x1A0_self
 // @field Unknown +0x1A4 uint32_t field_0x1A4
 // @field Unknown +0x1A8 uint8_t field_0x1A8[0x18]
 // @field Unknown +0x1C0 uint32_t field_0x1C0
