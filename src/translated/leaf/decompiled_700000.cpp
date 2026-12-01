@@ -9377,3 +9377,176 @@ void fn_0070F140(void* self, void* src) {
     ext_006D80A0();
 }
 } // namespace lift_0070F140
+
+// [0x00701480] sub_00701480 (1296 bytes)
+namespace lift_00701480 {
+void* __thiscall ext_007052F0(void* self);
+void* __thiscall ext_007111D0(void* self);
+void* __thiscall ext_006E0920(void* self);
+void* __thiscall ext_007124C0(void* self);
+void __thiscall ext_00701D00(void* self, void* name, void* arg2);
+int32_t __thiscall ext_00708B00(void* self, void* item);
+void __thiscall ext_00711DA0(void* self, uint32_t value);
+void __thiscall ext_00711D40(void* self, void* name, void* owner, void* cb1, void* cb2);
+void* __fastcall ext_0071E680(void* self);
+void __thiscall ext_00711140(void* self, void* arg);
+int32_t __cdecl ext_00712A20(int32_t arg);
+int32_t __cdecl ext_00712A40(int32_t arg);
+void __thiscall ext_00712690(void* self, uint32_t arg);
+uint32_t __cdecl ext_006FC6E0(uint32_t index);
+void __thiscall ext_006FA950(void* self, uint32_t value, uint32_t flagBit);
+
+extern uint32_t mem_00B5E75C;
+
+// @name Unknown::ctorInitProperties_00701480
+// @class Unknown
+// @summary Constructor: initializes base, 11 property sub-objects (+0xE0..+0x660), stores arg1 at +0x6F0, configures lookups, registers all 11 properties with callbacks, sets flags on the last one, and returns self.
+// @field Unknown +0x00 uint32_t vfptr
+// @field Unknown +0xE0 uint8_t field_0xE0
+// @field Unknown +0x168 uint8_t field_0x168
+// @field Unknown +0x1F0 uint8_t field_0x1F0
+// @field Unknown +0x278 uint8_t field_0x278
+// @field Unknown +0x300 uint8_t field_0x300
+// @field Unknown +0x388 uint8_t field_0x388
+// @field Unknown +0x410 uint8_t field_0x410
+// @field Unknown +0x498 uint8_t field_0x498
+// @field Unknown +0x520 uint8_t field_0x520
+// @field Unknown +0x5C0 uint8_t field_0x5C0
+// @field Unknown +0x660 uint8_t field_0x660
+// @field Unknown +0x6F0 uint32_t field_0x6F0
+void* __thiscall fn_00701480(void* self, uint32_t arg1) {
+    ext_007052F0(self);
+    lift_field<uint32_t>(self, 0x00) = 0x00993678;
+
+    void* p0 = &lift_field<uint8_t>(self, 0xE0);
+    ext_007111D0(p0);
+    lift_field<uint32_t>(p0, 0x80) = 0;
+    lift_field<uint32_t>(p0, 0x00) = 0x00994D90;
+
+    void* p1 = &lift_field<uint8_t>(self, 0x168);
+    ext_007111D0(p1);
+    lift_field<uint32_t>(p1, 0x80) = 0;
+    lift_field<uint32_t>(p1, 0x00) = 0x00994D90;
+
+    void* p2 = &lift_field<uint8_t>(self, 0x1F0);
+    ext_007111D0(p2);
+    lift_field<uint8_t>(p2, 0x80) = 0;
+    lift_field<uint32_t>(p2, 0x00) = 0x009935E0;
+
+    void* p3 = &lift_field<uint8_t>(self, 0x278);
+    ext_007111D0(p3);
+    lift_field<uint8_t>(p3, 0x80) = 0;
+    lift_field<uint32_t>(p3, 0x00) = 0x009935E0;
+
+    void* p4 = &lift_field<uint8_t>(self, 0x300);
+    ext_007111D0(p4);
+    lift_field<uint32_t>(p4, 0x80) = 0;
+    lift_field<uint32_t>(p4, 0x00) = 0x00994D90;
+
+    void* p5 = &lift_field<uint8_t>(self, 0x388);
+    ext_007111D0(p5);
+    lift_field<uint8_t>(p5, 0x80) = 0;
+    lift_field<uint32_t>(p5, 0x00) = 0x009935E0;
+
+    void* p6 = &lift_field<uint8_t>(self, 0x410);
+    ext_007111D0(p6);
+    lift_field<uint32_t>(p6, 0x80) = 0;
+    lift_field<uint32_t>(p6, 0x00) = 0x00994D90;
+
+    void* p7 = &lift_field<uint8_t>(self, 0x498);
+    ext_007111D0(p7);
+    lift_field<uint32_t>(p7, 0x80) = 0;
+    lift_field<uint32_t>(p7, 0x00) = 0x00994D90;
+
+    void* p8 = &lift_field<uint8_t>(self, 0x520);
+    ext_007111D0(p8);
+    ext_006E0920(&lift_field<uint8_t>(p8, 0x80));
+    lift_field<uint32_t>(p8, 0x98) = 0;
+    lift_field<uint32_t>(p8, 0x9C) = 0x3FF00000;
+    lift_field<uint32_t>(p8, 0x00) = 0x00993548;
+
+    void* p9 = &lift_field<uint8_t>(self, 0x5C0);
+    ext_007111D0(p9);
+    ext_006E0920(&lift_field<uint8_t>(p9, 0x80));
+    lift_field<uint32_t>(p9, 0x98) = 0;
+    lift_field<uint32_t>(p9, 0x9C) = 0x3FF00000;
+    lift_field<uint32_t>(p9, 0x00) = 0x00993548;
+
+    void* p10 = &lift_field<uint8_t>(self, 0x660);
+    ext_007124C0(p10);
+
+    lift_field<uint32_t>(self, 0x6F0) = arg1;
+    lift_field<uint32_t>(self, 0x00) = 0x0099531C;
+
+    ext_00701D00(self, reinterpret_cast<void*>(0x00AA8D90), reinterpret_cast<void*>(0x00AA9494));
+    ext_00701D00(self, reinterpret_cast<void*>(0x00AA8D9C), reinterpret_cast<void*>(0x00AA9494));
+    ext_00701D00(self, reinterpret_cast<void*>(0x00AA8DA8), reinterpret_cast<void*>(0x00AA9494));
+    ext_00701D00(self, reinterpret_cast<void*>(0x00AABAE4), reinterpret_cast<void*>(0x00AABAF4));
+
+    ext_00708B00(self, p0);
+    ext_00711DA0(p0, 0);
+    ext_00711D40(p0, reinterpret_cast<void*>(0x00AABAD4), self, reinterpret_cast<void*>(0x006C8D30), reinterpret_cast<void*>(0x006C8C70));
+    ext_00711DA0(p0, 6);
+    ext_00711140(ext_0071E680(p0), reinterpret_cast<void*>(0x00701E20));
+
+    ext_00708B00(self, p1);
+    ext_00711DA0(p1, 0);
+    ext_00711D40(p1, reinterpret_cast<void*>(0x00AABABC), self, reinterpret_cast<void*>(0x006C88B0), reinterpret_cast<void*>(0x006C8DF0));
+    ext_00711DA0(p1, 6);
+    ext_00711140(ext_0071E680(p1), reinterpret_cast<void*>(0x00701E80));
+
+    ext_00708B00(self, p2);
+    ext_00711DA0(p2, static_cast<uint32_t>(ext_00712A20(0)));
+    ext_00711D40(p2, reinterpret_cast<void*>(0x00AABAB0), self, reinterpret_cast<void*>(0x006C8A30), reinterpret_cast<void*>(0x006C8970));
+
+    ext_00708B00(self, p3);
+    ext_00711DA0(p3, static_cast<uint32_t>(ext_00712A20(0)));
+    ext_00711D40(p3, reinterpret_cast<void*>(0x00AABAA4), self, reinterpret_cast<void*>(0x006C8BB0), reinterpret_cast<void*>(0x006C8AF0));
+
+    ext_00708B00(self, p4);
+    ext_00711DA0(p4, 0);
+    ext_00711D40(p4, reinterpret_cast<void*>(0x00AABA90), self, reinterpret_cast<void*>(0x006C8D20), reinterpret_cast<void*>(0x006C8C60));
+    ext_00711DA0(p4, 6);
+    ext_00711140(ext_0071E680(p4), reinterpret_cast<void*>(0x00701ED0));
+
+    ext_00708B00(self, p5);
+    ext_00711DA0(p5, static_cast<uint32_t>(ext_00712A20(0)));
+    ext_00711D40(p5, reinterpret_cast<void*>(0x00AABA88), self, reinterpret_cast<void*>(0x006C88A0), reinterpret_cast<void*>(0x006C8DE0));
+
+    ext_00708B00(self, p6);
+    ext_00711DA0(p6, 0);
+    ext_00711D40(p6, reinterpret_cast<void*>(0x00AABA7C), self, reinterpret_cast<void*>(0x006C8A20), reinterpret_cast<void*>(0x006C8960));
+    ext_00711DA0(p6, 6);
+    ext_00711140(ext_0071E680(p6), reinterpret_cast<void*>(0x00701F70));
+
+    ext_00708B00(self, p7);
+    ext_00711DA0(p7, 0);
+    ext_00711D40(p7, reinterpret_cast<void*>(0x00AABA70), self, reinterpret_cast<void*>(0x006C8BA0), reinterpret_cast<void*>(0x006C8AE0));
+    ext_00711DA0(p7, 6);
+    ext_00711140(ext_0071E680(p7), reinterpret_cast<void*>(0x00701FA0));
+
+    ext_00708B00(self, p8);
+    ext_00711DA0(p8, static_cast<uint32_t>(ext_00712A40(0)));
+    ext_00711D40(p8, reinterpret_cast<void*>(0x00AABA58), self, reinterpret_cast<void*>(0x006C8D10), reinterpret_cast<void*>(0x006C8C50));
+
+    ext_00708B00(self, p9);
+    ext_00711DA0(p9, static_cast<uint32_t>(ext_00712A40(0)));
+    ext_00711D40(p9, reinterpret_cast<void*>(0x00AABA44), self, reinterpret_cast<void*>(0x006C8890), reinterpret_cast<void*>(0x006C8DD0));
+
+    ext_00708B00(self, p10);
+    ext_00712690(p10, 0);
+    ext_00711D40(p10, reinterpret_cast<void*>(0x00AABA34), self, reinterpret_cast<void*>(0x00701BC0), reinterpret_cast<void*>(0x00701BA0));
+    ext_006FA950(p10, ext_006FC6E0(mem_00B5E75C), 0);
+    ext_00711DA0(p10, 9);
+
+    using vfn_0xd4_t = void(__thiscall*)(void* self, uint32_t arg1, uint32_t arg2);
+    auto* vtbl = *reinterpret_cast<void***>(p10);
+    reinterpret_cast<vfn_0xd4_t>(vtbl[0xD4 / 4])(p10, 1, mem_00B5E75C);
+
+    uint32_t flags = lift_field<uint32_t>(p10, 0x34);
+    flags = (flags & ~0x6U) | 0x1U;
+    lift_field<uint32_t>(p10, 0x34) = flags;
+
+    return self;
+}
+} // namespace lift_00701480
