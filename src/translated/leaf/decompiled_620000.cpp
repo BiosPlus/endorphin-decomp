@@ -10017,3 +10017,113 @@ void* __thiscall fn_006293D0(void* self) {
     return outAngles;
 }
 } // namespace lift_006293D0
+
+// [0x0062C160] sub_0062C160 (646 bytes)
+namespace lift_0062C160 {
+// Known callee 0x0062B800: sub_0062B800 (copy-constructs a 16-byte pair from src into self)
+extern void* __thiscall ext_0062B800(void* self, const void* src);
+// Known callee 0x00405FB0: throwErrorFromLiteral (throws; never returns)
+extern void __thiscall ext_00405FB0(void* self);
+// Known callee 0x00480310: allocArrayChecked (allocates n*16 bytes, throws on overflow)
+extern void* __cdecl ext_00480310(uint32_t n);
+// Known callee 0x0062BD30: uninitializedCopyLinkedNodeRange (returns end of constructed dest)
+extern uint8_t* __cdecl ext_0062BD30(const uint8_t* first, const uint8_t* last, uint8_t* dest);
+// Known callee 0x0062C0A0: sub_0062C0A0 (fills count copies of *src at dst; returns end)
+extern uint8_t* __stdcall ext_0062C0A0(uint8_t* dst, uint32_t count, const void* src);
+// Known callee 0x0062C010: ArrayOfPairs::DestroyRange (destroys [begin, end))
+extern void __cdecl ext_0062C010(uint8_t* begin, uint8_t* end);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (free)
+extern void __cdecl ext_006A5C5C(void* ptr);
+// Known callee 0x0062C0E0: sub_0062C0E0 (destroy-forward cleanup used by the exception path)
+extern void __thiscall ext_0062C0E0(void* self, uint8_t* a1, uint8_t* a2);
+// Known callee 0x0062C130: sub_0062C130 (range copy, thiscall; returns out end)
+extern uint8_t* __thiscall ext_0062C130(void* self, const uint8_t* first, const uint8_t* last, uint8_t* out);
+// Known callee 0x0062BA60: assignPairRange_0062BA60 (copy-assigns src into [first, last))
+extern void __cdecl ext_0062BA60(uint8_t* first, uint8_t* last, const void* src);
+// Known callee 0x0062BF30: sub_0062BF30 (backward range copy; returns dest begin)
+extern uint8_t* __stdcall ext_0062BF30(uint8_t* first, uint8_t* last, uint8_t* d_last);
+// Known callee 0x0062B6F0: Node::notifyLinkedObjects (destructor of the local pair)
+extern void __thiscall ext_0062B6F0(void* self);
+
+// @name ArrayOfPairs::insertCopies_0062C160
+// @class ArrayOfPairs
+// @summary Inserts count copies of the 16-byte pair at src before where, growing storage (copy-moving existing elements) when capacity is insufficient.
+// @field ArrayOfPairs +0x04 uint8_t* _Myfirst
+// @field ArrayOfPairs +0x08 uint8_t* _Mylast
+// @field ArrayOfPairs +0x0C uint8_t* _Myend
+void __thiscall fn_0062C160(void* self, void* /*unused*/, uint8_t* where, uint32_t count, const void* src) {
+    alignas(4) uint8_t local[16]{};
+    ext_0062B800(local, src);
+
+    // Element count of [b, e) in 16-byte units; null begin means empty.
+    auto elems = [](const uint8_t* b, const uint8_t* e) -> uint32_t {
+        return b ? static_cast<uint32_t>((e - b) >> 4) : 0u;
+    };
+
+    uint8_t* first = lift_field<uint8_t*>(self, 0x04);
+    uint32_t cap = elems(first, lift_field<uint8_t*>(self, 0x0C));
+
+    if (count != 0) {
+        uint8_t* last = lift_field<uint8_t*>(self, 0x08);
+        uint32_t size = elems(first, last);
+        if (0x0FFFFFFFu - size < count) {
+            ext_00405FB0(self);
+        }
+
+        size = elems(first, last);
+        if (cap < size + count) {
+            uint32_t half = cap >> 1;
+            uint32_t new_cap = (0x0FFFFFFFu - half < cap) ? 0u : cap + half;
+            size = elems(first, last);
+            if (new_cap < size + count) {
+                new_cap = size + count;
+            }
+
+            uint8_t* newbuf = static_cast<uint8_t*>(ext_00480310(new_cap));
+            uint8_t* oldfirst = lift_field<uint8_t*>(self, 0x04);
+            uint8_t* oldlast = lift_field<uint8_t*>(self, 0x08);
+            uint8_t* cur = newbuf;  // current end cursor, used by the unwind path
+            try {
+                uint8_t* newpos = ext_0062BD30(oldfirst, where, newbuf);
+                cur = newpos;
+                uint8_t* dest2 = ext_0062C0A0(newpos, count, &local);
+                cur = dest2;
+                ext_0062BD30(where, oldlast, dest2);
+            } catch (...) {
+                ext_0062C0E0(self, cur, newbuf);
+                ext_006A5C5C(newbuf);
+                throw;
+            }
+
+            uint32_t total = count + elems(oldfirst, oldlast);
+            if (oldfirst != nullptr) {
+                ext_0062C010(oldfirst, oldlast);
+                ext_006A5C5C(oldfirst);
+            }
+
+            lift_field<uint8_t*>(self, 0x0C) = newbuf + (static_cast<uintptr_t>(new_cap) << 4);
+            lift_field<uint8_t*>(self, 0x08) = newbuf + (static_cast<uintptr_t>(total) << 4);
+            lift_field<uint8_t*>(self, 0x04) = newbuf;
+        } else {
+            uint8_t* last2 = lift_field<uint8_t*>(self, 0x08);
+            uint32_t after = static_cast<uint32_t>((last2 - where) >> 4);
+            uint32_t bytes = count << 4;
+            if (after >= count) {
+                uint8_t* move_first = last2 - bytes;
+                uint8_t* ret = ext_0062C130(self, move_first, last2, last2);
+                lift_field<uint8_t*>(self, 0x08) = ret;
+                ext_0062BF30(where, move_first, last2);
+                ext_0062BA60(where, where + bytes, &local);
+            } else {
+                ext_0062C130(self, where, last2, where + bytes);
+                uint32_t rem = count - after;
+                ext_0062C0A0(last2, rem, &local);
+                lift_field<uint8_t*>(self, 0x08) = last2 + bytes;
+                ext_0062BA60(where, last2, &local);
+            }
+        }
+    }
+
+    ext_0062B6F0(local);
+}
+} // namespace lift_0062C160
