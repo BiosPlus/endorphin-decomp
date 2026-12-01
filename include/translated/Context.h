@@ -8,9 +8,12 @@
 // Recovered field layout for Context:
 namespace lifted_layout {
 struct Context_Fields {
-    // +0x0   uint32_t                 field_0x00  (evidence: 0x007BBA50, 0x007DFA40)
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x007BBA50, 0x007DFA40) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint8_t                  mode  (evidence: 0x0078B320) // CONFLICT: multiple definitions at +0x0
+    // +0x4   int32_t                  alignedBits  (evidence: 0x0078B320) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 field_0x04  (evidence: 0x007F82D0) // CONFLICT: multiple definitions at +0x4
     // +0x4   int32_t                  useDither  (evidence: 0x007BD030) // CONFLICT: multiple definitions at +0x4
+    // +0x8   char[64]                 keyHexCopy  (evidence: 0x0078B320)
     // +0xC   uint32_t                 flags  (evidence: 0x007994D0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t*                outBuffer  (evidence: 0x007BD030) // CONFLICT: multiple definitions at +0xC
     // +0x10  float[3]                 halfExtents  (evidence: 0x007CA8E0) // CONFLICT: multiple definitions at +0x10
@@ -29,11 +32,15 @@ struct Context_Fields {
     // +0x38  uint32_t                 field_0x38  (evidence: 0x007994D0)
     // +0x40  uint16_t                 field_0x40  (evidence: 0x007994D0)
     // +0x42  uint16_t                 field_0x42  (evidence: 0x007994D0)
-    // +0x48  uint16_t                 field_0x48  (evidence: 0x007994D0)
+    // +0x48  uint16_t                 field_0x48  (evidence: 0x007994D0) // CONFLICT: multiple definitions at +0x48
+    // +0x48  uint8_t                  field_0x48  (evidence: 0x0078B320) // CONFLICT: multiple definitions at +0x48
     // +0x4A  uint16_t                 field_0x4a  (evidence: 0x007994D0)
-    // +0x4C  uint16_t                 field_0x4c  (evidence: 0x007994D0)
+    // +0x4C  uint16_t                 field_0x4c  (evidence: 0x007994D0) // CONFLICT: multiple definitions at +0x4C
+    // +0x4C  uint32_t                 magic  (evidence: 0x0078B320) // CONFLICT: multiple definitions at +0x4C
     // +0x4E  uint16_t                 field_0x4e  (evidence: 0x007994D0)
-    // +0x50  int32_t                  field_0x50  (evidence: 0x007994D0)
+    // +0x50  int32_t                  field_0x50  (evidence: 0x007994D0) // CONFLICT: multiple definitions at +0x50
+    // +0x50  uint32_t                 rounds  (evidence: 0x0078B320) // CONFLICT: multiple definitions at +0x50
+    // +0x54  uint32_t[8]              keyWords  (evidence: 0x0078B320)
     // +0x5C  uint8_t[256]             lookup_table  (evidence: 0x00858A80)
     // +0x70  uint16_t                 field_0x70  (evidence: 0x007994D0)
     // +0xB0  uintptr_t*               field_0xb0  (evidence: 0x007DFA40)

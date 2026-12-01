@@ -8360,3 +8360,126 @@ int32_t __cdecl sub_0078B450(uint8_t* cipher, uint8_t* key, const uint8_t* input
     return inputLen;
 }
 } // namespace lift_0078B450
+
+// [0x0078B320]
+namespace lift_0078B320 {
+// @name twofishInitContext
+// @summary Initializes a Twofish-like cipher context, optionally parses a hex key, and derives round subkeys.
+// @field Context +0x00 uint8_t mode
+// @field Context +0x04 int32_t alignedBits
+// @field Context +0x08 char[64] keyHexCopy
+// @field Context +0x48 uint8_t field_0x48
+// @field Context +0x4c uint32_t magic
+// @field Context +0x50 uint32_t rounds
+// @field Context +0x54 uint32_t[8] keyWords
+
+extern const uint32_t mem_00AAF7FC[];
+
+extern int __cdecl ext_0078ABD0(int bitCount, const char* src, unsigned int* out, char* dst);
+extern int __cdecl ext_0078B210(void* ctx);
+
+int __cdecl sub_0078B320(void* ctx, uint8_t mode, int keyBits, const char* hexKey) {
+    if (!ctx) {
+        return -3;
+    }
+    if (mode != 0 && mode != 1) {
+        return -1;
+    }
+    if (keyBits > 256 || keyBits < 8) {
+        return -2;
+    }
+
+    lift_field<uint8_t>(ctx, 0x00) = mode;
+    lift_field<int32_t>(ctx, 0x04) = (keyBits + 0x3f) & ~0x3f;
+    lift_field<uint32_t>(ctx, 0x4c) = 0x48534946u;
+
+    int idx = (keyBits - 1) >> 6;
+    lift_field<uint32_t>(ctx, 0x50) = mem_00AAF7FC[idx];
+
+    uint32_t* keyWords = &lift_field<uint32_t>(ctx, 0x54);
+    for (int i = 0; i < 8; ++i) {
+        keyWords[i] = 0;
+    }
+    lift_field<uint8_t>(ctx, 0x48) = 0;
+
+    if (!hexKey || hexKey[0] == '\0') {
+        return 1;
+    }
+
+    char* keyHexCopy = &lift_field<char>(ctx, 0x08);
+    if (ext_0078ABD0(keyBits, hexKey, keyWords, keyHexCopy) != 0) {
+        return -2;
+    }
+
+    return ext_0078B210(ctx);
+}
+} // namespace lift_0078B320
+
+// [0x00788E80]
+namespace lift_00788E80 {
+extern void* __thiscall ext_006B9D10(void* ecx);
+extern void* __cdecl ext_006FF230(void* out, const char* src);
+extern void* __thiscall ext_006B9E60(void* self, void* arg);
+extern void __thiscall ext_006B9D70(void* self);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern uint8_t __thiscall ext_00788D20(void* self, const char* path);
+
+extern int (__cdecl *mem_00925144)(const char* dirname);  // MSVCR80!_mkdir
+
+// @name FileFinder::CreateDirAndFindFirst
+// @class FileFinder
+// @summary Normalizes the target path, creates the directory via _mkdir, and starts a FindFirstFileW search.
+uint8_t __thiscall fn_00788E80(void* self, const char* path) {
+    alignas(16) uint8_t normBuf[0x4C];
+    alignas(16) uint8_t tempBuf[0x4C];
+
+    ext_006B9D10(normBuf);
+    void* normalized = ext_006FF230(tempBuf, path);
+    ext_006B9E60(normBuf, normalized);
+    ext_006B9D70(tempBuf);
+
+    int32_t dirPath = ext_006E7460(normBuf);
+    mem_00925144(reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(dirPath))));
+
+    uint8_t result = ext_00788D20(self, path);
+    ext_006B9D70(normBuf);
+
+    return result;
+}
+} // namespace lift_00788E80
+
+// [0x00789120] sub_00789120 (320 bytes)
+namespace lift_00789120 {
+extern void ext_00788D00(void* self);
+extern uint8_t ext_00788D20(void* self, const char* path);
+extern uint8_t ext_00788DF0(void* self);
+extern const char* ext_00788E50(void* self);
+extern void ext_00788E20(void* self);
+extern void ext_00788D10(void* self);
+
+extern const char mem_00AA93A0[];
+extern const char mem_00AAB940[];
+
+// @name isDirectoryEmpty
+// @summary Checks whether the directory at path is empty (contains no entries other than "." and "..").
+bool __stdcall fn_00789120(const char* path) {
+    alignas(8) unsigned char finder[0x658];
+
+    ext_00788D00(finder);
+    if (ext_00788D20(finder, path) != 0) {
+        if (ext_00788DF0(finder) != 0) {
+            do {
+                if (std::strcmp(ext_00788E50(finder), mem_00AA93A0) != 0 &&
+                    std::strcmp(ext_00788E50(finder), mem_00AAB940) != 0) {
+                    ext_00788D10(finder);
+                    return false;
+                }
+            } while (ext_00788DF0(finder) != 0);
+        }
+        ext_00788E20(finder);
+    }
+
+    ext_00788D10(finder);
+    return true;
+}
+} // namespace lift_00789120
