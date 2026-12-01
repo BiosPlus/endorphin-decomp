@@ -9629,3 +9629,153 @@ void* fn_0070F570(void* self, void* other) {
     return ebx;
 }
 } // namespace lift_0070F570
+
+// [0x00706500]
+namespace lift_00706500 {
+// @name Unknown::setName_00706500
+// @class Unknown
+// @summary Updates the object's name strings at +0x58 and +0x5c, stripping a resolved prefix if present, and notifies via virtual slots +0xa4, +0x3c, and +0xa0.
+// @field Unknown +0x18 void* field_0x18
+// @field Unknown +0x58 void* nameStr
+// @field Unknown +0x5c void* prevNameStr
+
+
+extern int32_t __fastcall ext_006E7460(void* self);
+extern uint32_t ext_006FC6E0(uint32_t index);
+extern void* __thiscall ext_006FA5A0(void* self, uint32_t arg);
+extern uint32_t __thiscall ext_00706A70(void* self, uint32_t arg1, uint32_t arg2);
+extern void __thiscall ext_006FB520(void* self, void* src);
+extern void* __thiscall ext_00706B10(void* self, void* out);
+extern void* ext_006A5C62(uint32_t size);
+extern void* __fastcall ext_006B9D10(void* self);
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+extern void* __thiscall ext_006B9E60(void* self, void* arg);
+extern void __fastcall ext_006B9D70(void* self);
+extern void ext_006A5C5C(void* ptr);
+
+extern uint8_t mem_00B5D268;
+extern uint32_t mem_00B5E400;
+extern uint32_t mem_00B5EB78;
+extern int (__cdecl *mem_009252A0)(const char*, const char*, size_t);
+extern uint8_t mem_00B5EB80;
+
+namespace {
+
+template <typename Ret, typename... Args>
+inline Ret vcall(void* obj, size_t offset, Args... args) {
+    auto vtbl = *reinterpret_cast<uintptr_t**>(obj);
+    using Fn = Ret(__thiscall*)(void*, Args...);
+    return reinterpret_cast<Fn>(vtbl[offset / sizeof(uintptr_t)])(obj, args...);
+}
+
+struct SlotPair {
+    uint32_t val;
+    uint32_t* ptr;
+};
+
+void* ensureStringObj(void*& slot) {
+    if (!slot) {
+        void* mem = ext_006A5C62(0x4c);
+        slot = mem ? ext_006B9D10(mem) : nullptr;
+    }
+    return slot;
+}
+
+void freeIfEmpty(void*& slot) {
+    if (slot && *reinterpret_cast<const char*>(ext_006E7460(slot)) == '\0') {
+        ext_006B9D70(slot);
+        ext_006A5C5C(slot);
+        slot = nullptr;
+    }
+}
+
+void applyNameUpdate(void* self, const char* fullName, const char* shortName) {
+    void*& slot58 = lift_field<void*>(self, 0x58);
+    void*& slot5c = lift_field<void*>(self, 0x5c);
+    ensureStringObj(slot58);
+    ensureStringObj(slot5c);
+
+    vcall<void>(self, 0xa4, static_cast<uint32_t>(9), &mem_00B5EB80, fullName, static_cast<int32_t>(-1));
+    const char* cur58 = reinterpret_cast<const char*>(ext_006E7460(slot58));
+    vcall<void>(self, 0x3c, static_cast<uint32_t>(0), static_cast<uint32_t>(0x1d), self, shortName, cur58, static_cast<uint32_t>(0));
+
+    void* res58 = ext_006B9EC0(slot58, shortName);
+    ext_006B9E60(slot5c, res58);
+    vcall<void>(self, 0xa0, static_cast<uint32_t>(1));
+
+    vcall<void>(self, 0xa4, static_cast<uint32_t>(0xd), &mem_00B5EB80, fullName, static_cast<int32_t>(-1));
+    cur58 = reinterpret_cast<const char*>(ext_006E7460(slot58));
+    vcall<void>(self, 0x3c, static_cast<uint32_t>(0), static_cast<uint32_t>(0x1c), self, cur58, static_cast<uint32_t>(0), static_cast<uint32_t>(0));
+
+    freeIfEmpty(slot58);
+    freeIfEmpty(slot5c);
+}
+
+void* resolveTarget(void* self) {
+    int32_t id = vcall<int32_t>(self, 0x84);
+    void* target = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00706A70(self, 0, static_cast<uint32_t>(id))));
+    if (target && !vcall<uint8_t>(target, 0x14, mem_00B5EB78)) {
+        target = nullptr;
+    }
+    return target;
+}
+
+} // namespace
+
+extern void __thiscall fn_00706500(void* self, const char* name) {
+    void* nameObj = lift_field<void*>(self, 0x58);
+    if (!nameObj) {
+        nameObj = &mem_00B5D268;
+    }
+    const char* curName = reinterpret_cast<const char*>(ext_006E7460(nameObj));
+    if (std::strcmp(name, curName) == 0) {
+        return;
+    }
+
+    int32_t id = vcall<int32_t>(self, 0x84);
+    if (id != -1) {
+        int32_t id2 = vcall<int32_t>(self, 0x84);
+        void* obj18 = nullptr;
+        if (id2 != -1 && static_cast<uint32_t>(id2) != mem_00B5E400) {
+            uint32_t entry = ext_006FC6E0(static_cast<uint32_t>(id2));
+            void* found = ext_006FA5A0(self, entry);
+            obj18 = lift_field<void*>(found, 0x18);
+        } else {
+            obj18 = lift_field<void*>(self, 0x18);
+        }
+
+        if (obj18) {
+            SlotPair pair1{};
+            ext_006FB520(&pair1, resolveTarget(self));
+            if (pair1.ptr && *pair1.ptr == pair1.val) {
+                SlotPair pair2{};
+                ext_006FB520(&pair2, resolveTarget(self));
+                void* ctx = (pair2.ptr && *pair2.ptr == pair2.val)
+                    ? reinterpret_cast<void*>(static_cast<uintptr_t>(pair2.ptr[1]))
+                    : nullptr;
+
+                uint8_t strBuf[0x4c]{};
+                ext_00706B10(ctx, strBuf);
+                const char* prefix = reinterpret_cast<const char*>(ext_006E7460(strBuf));
+                size_t prefixLen = std::strlen(prefix);
+
+                const char* shortName = name;
+                if (mem_009252A0(prefix, name, prefixLen) == 0 &&
+                    (std::strlen(name) <= prefixLen || name[prefixLen] == ':')) {
+                    size_t offset = prefixLen;
+                    while (name[offset] == ':') {
+                        ++offset;
+                    }
+                    shortName = name + offset;
+                }
+
+                applyNameUpdate(self, name, shortName);
+                ext_006B9D70(strBuf);
+                return;
+            }
+        }
+    }
+
+    applyNameUpdate(self, name, name);
+}
+} // namespace lift_00706500
