@@ -8,7 +8,8 @@
 // Recovered field layout for ContainerMgr:
 namespace lifted_layout {
 struct ContainerMgr_Fields {
-    // +0x18  void*                    list_head  (evidence: 0x00437750)
-    // +0x1C  void**                   first_node_ptr  (evidence: 0x00437750)
+    // +0x18  void*                    list_head  (evidence: 0x00437460, 0x00437750)
+    // +0x1C  void**                   first_node_ptr  (evidence: 0x00437460, 0x00437750)
+    // +0x24  void*                    fallback_obj  (evidence: 0x00437460)
 };
 } // namespace lifted_layout

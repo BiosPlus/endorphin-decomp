@@ -8,6 +8,6 @@
 // Recovered field layout for MenuWrapper:
 namespace lifted_layout {
 struct MenuWrapper_Fields {
-    // +0x4   void*                    hmenu  (evidence: 0x00437750)
+    // +0x4   void*                    hmenu  (evidence: 0x00437460, 0x00437750)
 };
 } // namespace lifted_layout

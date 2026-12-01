@@ -47,6 +47,7 @@ struct ListNode_Fields {
     // +0x28  uint32_t                 field_0x28  (evidence: 0x00437970) // CONFLICT: multiple definitions at +0x28
     // +0x28  void*                    field_0x28  (evidence: 0x005A4220) // CONFLICT: multiple definitions at +0x28
     // +0x28  int32_t                  item_ptr  (evidence: 0x00437750) // CONFLICT: multiple definitions at +0x28
+    // +0x28  void*                    item_ptr  (evidence: 0x00437460) // CONFLICT: multiple definitions at +0x28
     // +0x28  void*                    ownerObject  (evidence: 0x00541B50, 0x005A1710) // CONFLICT: multiple definitions at +0x28
     // +0x28  void*                    peer  (evidence: 0x005BED50) // CONFLICT: multiple definitions at +0x28
     // +0x28  void*                    target  (evidence: 0x005417E0, 0x00541890, 0x00541940, 0x005419F0) // CONFLICT: multiple definitions at +0x28

@@ -12852,3 +12852,166 @@ void fn_00438E40(void* self) {
     ext_004026E0(&hdr);
 }
 } // namespace lift_00438E40
+
+// [0x00437460]
+namespace lift_00437460 {
+// @name appendSelectionOrFallbackMenuItems_00437460
+// @summary Appends menu items for selectors 0 and 1 of the selection list; if the selection is not in the expected state, inserts a fallback item list instead.
+// @field SelectionHost +0x26C void* selection_mgr
+// @field ContainerMgr +0x18 void* list_head
+// @field ContainerMgr +0x1C void** first_node_ptr
+// @field ContainerMgr +0x24 void* fallback_obj
+// @field ListNode +0x28 void* item_ptr
+// @field MenuWrapper +0x04 void* hmenu
+
+    int32_t __cdecl ext_00594000(void);
+    void* __thiscall ext_006AD940(void* self);
+    int32_t __thiscall ext_00492550(void* self);
+    int32_t __thiscall ext_00492520(void* self, int32_t selector);
+    void __thiscall ext_00673C20(void* self);
+    void* __thiscall ext_00584A10(void* self);
+    void* __cdecl ext_00430E20(void* out, void* str1, const void* psz2);
+
+    extern uintptr_t mem_00925134;
+    extern uintptr_t mem_00924FF0;
+    extern uintptr_t mem_00924300;
+    extern uintptr_t mem_009242F4;
+    extern uintptr_t mem_00925634;
+    extern uintptr_t mem_009256E8;
+
+namespace {
+
+struct ListIter {
+    void* container;
+    void* node;
+};
+
+using InvalidParamFn = void(__cdecl*)();
+using CStrFn = const char*(__thiscall*)(void*);
+using CStrConvFn = const char*(__thiscall*)(void*);
+using CStringDtorFn = void(__thiscall*)(void*);
+using AppendMenuAFn = int32_t(__stdcall*)(void*, uint32_t, uintptr_t, const char*);
+using InsertMenuAFn = int32_t(__stdcall*)(void*, uint32_t, uint32_t, uintptr_t, const char*);
+
+inline void* at(void* p, uintptr_t off) {
+    return reinterpret_cast<char*>(p) + off;
+}
+
+inline void* load(void* p, uintptr_t off) {
+    return *reinterpret_cast<void**>(at(p, off));
+}
+
+void invalidParam() {
+    reinterpret_cast<InvalidParamFn>(mem_00925134)();
+}
+
+void* containerOf(void* mgr) {
+    return at(mgr, 0x18);
+}
+
+void* firstNodeOf(void* mgr) {
+    void* head = load(mgr, 0x1C);
+    return *reinterpret_cast<void**>(head);
+}
+
+void* endNodeOf(void* container) {
+    return load(container, 4);
+}
+
+// Walks the list in mgr for a node whose item equals target.
+// Returns the matched item (and sets *counter to its index), or nullptr.
+void* findItemIndex(void* mgr, void* target, uint32_t* counter) {
+    void* container = containerOf(mgr);
+    ListIter it{ container, firstNodeOf(mgr) };
+    *counter = 0;
+    while (true) {
+        if (it.container == nullptr || it.container != container) {
+            invalidParam();
+        }
+        if (it.node == endNodeOf(container)) {
+            return nullptr;
+        }
+        void* item = load(it.node, 0x28);
+        if (item == target) {
+            return item;
+        }
+        *counter += 1;
+        ext_00673C20(&it);
+    }
+}
+
+void appendItem(void* menu, uint32_t id, void* item) {
+    void* str = ext_00584A10(at(item, 4));
+    const char* text = reinterpret_cast<CStrFn>(mem_00924FF0)(str);
+    unsigned char tmp[16] = {};
+    ext_00430E20(tmp, reinterpret_cast<void*>(static_cast<uintptr_t>(0x00ACE1BC)), text);
+    const char* s = reinterpret_cast<CStrConvFn>(mem_00924300)(tmp);
+    reinterpret_cast<AppendMenuAFn>(mem_00925634)(load(menu, 4), 0, static_cast<uintptr_t>(id), s);
+    reinterpret_cast<CStringDtorFn>(mem_009242F4)(tmp);
+}
+
+} // namespace
+
+void __stdcall appendSelectionOrFallbackMenuItems_00437460(void* arg1, void* arg2) {
+    void* host = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
+    void* mgr = load(host, 0x26C);
+    void* sel = ext_006AD940(mgr);
+
+    if (ext_00492550(sel) == 0) {
+        // Fallback: insert one item per list entry into arg2's menu.
+        void* host2 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
+        void* mgr2 = load(host2, 0x26C);
+        void* obj = load(mgr2, 0x24);
+        void* str = ext_00584A10(at(obj, 4));
+        const char* text = reinterpret_cast<CStrFn>(mem_00924FF0)(str);
+        reinterpret_cast<InsertMenuAFn>(mem_009256E8)(load(arg2, 4), 0, 0x400, 0x81D3, text);
+
+        void* host3 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
+        void* mgr3 = load(host3, 0x26C);
+        void* container = containerOf(mgr3);
+        ListIter it{ container, firstNodeOf(mgr3) };
+        uint32_t id = 0x81D4;
+        while (true) {
+            if (it.container == nullptr || it.container != container) {
+                invalidParam();
+            }
+            if (it.node == endNodeOf(container)) {
+                break;
+            }
+            void* item = load(it.node, 0x28);
+            void* s = ext_00584A10(at(item, 4));
+            const char* t = reinterpret_cast<CStrFn>(mem_00924FF0)(s);
+            reinterpret_cast<InsertMenuAFn>(mem_009256E8)(load(arg2, 4), 0, 0x400, id, t);
+            id += 1;
+            ext_00673C20(&it);
+        }
+        // Trailing separator-style item built from arg2's id.
+        void* lit = reinterpret_cast<void*>(static_cast<uintptr_t>(0x00ACE1C8));
+        const char* tail = reinterpret_cast<CStrConvFn>(mem_00924300)(lit);
+        reinterpret_cast<AppendMenuAFn>(mem_00925634)(load(arg1, 4), 0x10,
+            reinterpret_cast<uintptr_t>(load(arg2, 4)), tail);
+        return;
+    }
+
+    void* host4 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
+    void* mgr4 = load(host4, 0x26C);
+    int32_t selA = ext_00492520(sel, 0);
+    int32_t selB = ext_00492520(sel, 1);
+
+    if (selA != 0) {
+        uint32_t idx = 0;
+        void* item = findItemIndex(mgr4, reinterpret_cast<void*>(static_cast<uintptr_t>(selA)), &idx);
+        if (item != nullptr) {
+            appendItem(arg1, idx + 0x81D3, item);
+        }
+    }
+
+    if (selB != 0) {
+        uint32_t idx = 0;
+        void* item = findItemIndex(mgr4, reinterpret_cast<void*>(static_cast<uintptr_t>(selB)), &idx);
+        if (item != nullptr) {
+            appendItem(arg1, idx + 0x81D3, item);
+        }
+    }
+}
+} // namespace lift_00437460
