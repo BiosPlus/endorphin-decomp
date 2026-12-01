@@ -10899,3 +10899,115 @@ void* __thiscall fn_005551E0(void* self, uint32_t mode) {
     return obj;
 }
 } // namespace lift_005551E0
+
+// [0x00555AB0]
+namespace lift_00555AB0 {
+// @name sub_00555AB0
+// @summary Aligns an object to a target vector, creates mass/collision nodes, and configures inertial and collision geometry.
+// @field Self +0x414 void* field_0x414
+// @field Self +0x420 void* field_0x420
+// @field MassNode +0x04 void* field_0x04
+// @field MassNode +0x158 void* inertialNode
+// @field MassNode +0x160 void** collisionListHead
+// @field SubNode +0x20 float[3] axis
+// @field SubNode +0x30 float[4] position
+// @field InertialNode +0x04 void* field_0x04
+// @field InertialNode +0x24 uint8_t[0x4c] geometry
+// @field InertialNode +0x6c void* selfRef
+
+extern void __thiscall ext_00554F40(void* self, void* obj, void* targetVec, int mode);
+extern void* __thiscall ext_00553780(void* self, void* arg0);
+extern bool __thiscall ext_0067C170(void* self, void* outAxis, float* outAngle, void* other);
+extern void __thiscall ext_0067DF30(void* self, float a1, float a2, float a3, float a4);
+extern float* __thiscall ext_00554510(const void* self);
+extern float* __thiscall ext_00547080(const float* a);
+extern void* __thiscall ext_005B5780(void* self, uint32_t selector);
+extern uint32_t* __thiscall ext_005B11D0(void* self, uint32_t index);
+extern void __thiscall ext_005B18E0(void* self, const std::string& src);
+extern void* __thiscall ext_005B5990(void* self, const void* other);
+extern void __thiscall ext_005BE460(void* self, void* arg0, void* arg1);
+extern void* __thiscall ext_005C3690(void* self, const void* other);
+extern void __thiscall ext_005B1870(void* self);
+
+extern const double mem_00993828;
+extern const float mem_00957570;
+extern const char mem_009349D8[];
+extern const char mem_00934B60[];
+extern const uint32_t mem_00924FE4;
+extern const uint32_t mem_00924FF4;
+extern const uint32_t mem_00925134;
+
+void* __thiscall fn_00555AB0(void* self, void* arg0, float* targetVec, float scale, int mode) {
+    ext_00554F40(self, arg0, targetVec, mode);
+    void* node = ext_00553780(self, arg0);
+
+    void* nodeSub = &lift_field<uint8_t>(node, 0x04);
+    auto** vtable = *reinterpret_cast<void***>(nodeSub);
+    reinterpret_cast<void(__thiscall*)(void*, int)>(vtable[1])(nodeSub, 0);
+
+    void* field420 = lift_field<void*>(self, 0x420);
+    vtable = *reinterpret_cast<void***>(nodeSub);
+    void* sub = reinterpret_cast<void*(__thiscall*)(void*, void*)>(vtable[3])(nodeSub, field420);
+
+    float axis[3] = {0.0f, 0.0f, 0.0f};
+    float angle = 0.0f;
+    ext_0067C170(&lift_field<uint8_t>(sub, 0x20), axis, &angle, targetVec);
+    ext_0067DF30(sub, axis[0], axis[1], axis[2], angle);
+
+    float half_x = static_cast<float>(targetVec[0] * mem_00993828);
+    float half_y = static_cast<float>(targetVec[1] * mem_00993828);
+    float half_z = static_cast<float>(targetVec[2] * mem_00993828);
+
+    float scaledVec[4] = {
+        half_x * scale,
+        half_y * scale,
+        half_z * scale,
+        0.0f
+    };
+    float outVecA[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+
+    void* arg0Sub = &lift_field<uint8_t>(arg0, 0x04);
+    auto** arg0Vtable = *reinterpret_cast<void***>(arg0Sub);
+    void* ret1 = reinterpret_cast<void*(__thiscall*)(void*, void*, float*, float*, float*)>(
+        arg0Vtable[5])(arg0Sub, field420, outVecA, scaledVec, scaledVec);
+
+    float* pos1 = ext_00554510(ret1);
+    float* pos2 = ext_00547080(pos1);
+
+    lift_field<float>(sub, 0x30) = pos2[0];
+    lift_field<float>(sub, 0x34) = pos2[1];
+    lift_field<float>(sub, 0x38) = pos2[2];
+    lift_field<float>(sub, 0x3C) = 1.0f;
+
+    alignas(16) uint8_t geom[0x4C];
+    ext_005B5780(geom, 5);
+    *reinterpret_cast<float*>(ext_005B11D0(geom, 0)) = mem_00957570;
+    *reinterpret_cast<float*>(ext_005B11D0(geom, 1)) = scale;
+
+    std::string inertialStr(mem_009349D8);
+    (void)mem_00924FE4;
+    ext_005B18E0(geom, inertialStr);
+    (void)mem_00924FF4;
+
+    void* inertialNode = lift_field<void*>(node, 0x158);
+    ext_005B5990(&lift_field<uint8_t>(inertialNode, 0x24), geom);
+    lift_field<void*>(inertialNode, 0x6C) = inertialNode ? &lift_field<uint8_t>(inertialNode, 0x04) : nullptr;
+
+    ext_005BE460(node, lift_field<void*>(self, 0x414), geom);
+
+    std::string collisionStr(mem_00934B60);
+    ext_005B18E0(geom, collisionStr);
+
+    uint32_t** listHead = lift_field<uint32_t**>(node, 0x160);
+    uint32_t* first = *listHead;
+    if (first == reinterpret_cast<uint32_t*>(listHead)) {
+        (void)mem_00925134;
+    }
+    void* target = lift_field<void*>(first, 0x28);
+    ext_005C3690(target, geom);
+
+    ext_005B1870(geom);
+
+    return node;
+}
+} // namespace lift_00555AB0
