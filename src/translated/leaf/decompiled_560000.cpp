@@ -5300,3 +5300,152 @@ void __thiscall fn_00569510(void* self, void* /*unused*/, uint8_t* where, uint32
     ext_004026E0(local);
 }
 } // namespace lift_00569510
+
+// [0x0056C730] sub_0056C730 (648 bytes)
+namespace lift_0056C730 {
+// Known callee 0x0049EEE0: Unknown::copyEightByteRange_0049EEE0 (Thiscall copy of an 8-byte-element range [begin,end) from src into a fresh buffer owned by self; zeroes self first, and on exception destroys self and rethrows.)
+extern void* ext_0049EEE0(void* self, void* src);
+// Known callee 0x00557A30: PopulateChannelIds (Clears the 8-byte element vector and refills it with {id, 0.0f} entries (3,4,5 if vfunc_28 returns true, then 0,1,2).)
+extern void ext_00557A30(void* self, void* arg1, void* vec);
+// Known callee 0x00505F00: Unknown::assignRangeFrom8ByteVector (Copy-assigns the 8-byte-element range vector `src` into self (begin/end/cap at +0x04/+0x08/+0x0C), reusing storage when it fits and reallocating otherwise; returns self.)
+extern void* ext_00505F00(void* self, void* src);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* ptr);
+// Known callee 0x00558C10: Unknown::ctor_00558C10 (Constructor that installs vtables, constructs std::string and subobject members, and initializes scalar fields.)
+extern void* ext_00558C10(void* self);
+// Known callee 0x0056B5D0: Unknown::ctor (Constructor: zero/initialise scalar fields, default-construct two std::string members, call resetState, return this.)
+extern void* ext_0056B5D0(void* self);
+// Known callee 0x00406FC0: sub_00406FC0 (Copy-assigns a 272-byte object including scalar fields, a StringVector at +0x38, and five std::string members.)
+extern uint8_t* ext_00406FC0(void* self, const void* other);
+// Known callee 0x005535B0: Unknown::assignFormatLength_005535B0 (Copies arg into the std::string at +0x00, formats that string through appendFormat with the vararg 1.123456789 into a counted scratch buffer, stores the resulting length at +0x1C, then frees the scratch buffer.)
+extern void ext_005535B0(void* self, const void* arg);
+// Known callee 0x00553520: Unknown::assignNameAndFormat (Assigns the source string into this+0x20, then formats it into a scratch record via appendFormat and stores that record's length at this+0x3C.)
+extern void ext_00553520(void* self, const void* arg);
+
+extern int mem_00924EA8;   // IAT: MSVCP80 std::string::clear
+extern int mem_00925134;   // IAT: MSVCR80 _invalid_parameter_noinfo
+extern int mem_00924ED0;   // IAT: MSVCP80 std::string::operator+=(const char*)
+extern int mem_00924FE4;   // IAT: MSVCP80 std::string(const char*) ctor
+extern int mem_00924FF4;   // IAT: MSVCP80 std::string dtor
+extern const char mem_009577DC[];   // primary vtable of the object
+extern const char mem_009577D0[];   // secondary vtable at +0x04
+extern const char mem_009590EC[];   // .rdata literal, first string ctor argument
+extern const char mem_00957700[];   // .rdata literal, second string ctor argument
+extern const char mem_009590D0[];   // .rdata literal, switch id 6
+extern const char mem_009590D4[];   // .rdata literal, switch id 5
+extern const char mem_009590D8[];   // .rdata literal, switch id 4
+extern const char mem_009590DC[];   // .rdata literal, switch id 3
+extern const char mem_009590E0[];   // .rdata literal, switch id 2
+extern const char mem_009590E4[];   // .rdata literal, switch id 1
+extern const char mem_009590E8[];   // .rdata literal, switch id 0
+
+// Layout of the 8-byte-element vector: begin/end/cap at +0x04/+0x08/+0x0C.
+struct Vec8Header {
+    uint32_t field_0x00;
+    uint32_t begin;
+    uint32_t end;
+    uint32_t cap;
+};
+
+// @name Unknown::appendChannelLabels_0056C730
+// @class Unknown
+// @summary Clears out, fills a temp 8-byte-element channel vector (repopulated via PopulateChannelIds and copied back into owner+0x168 when empty), appends one label per element with id 0..6 to out, frees the temp buffer and returns the element count.
+// @field Unknown +0x168 Vec8Header field_0x168
+ptrdiff_t __thiscall fn_0056C730(void* self, void* owner, void* out) {
+    auto asPtr = [](uint32_t v) { return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(v)); };
+    auto slotFn = [](const void* slot) {
+        return reinterpret_cast<void*>(static_cast<uintptr_t>(*static_cast<const uint32_t*>(slot)));
+    };
+
+    auto strClear = reinterpret_cast<void (*)(void*)>(slotFn(&mem_00924EA8));
+    auto strAppend = reinterpret_cast<void* (*)(void*, const char*)>(slotFn(&mem_00924ED0));
+    auto invalidParam = reinterpret_cast<void (*)()>(slotFn(&mem_00925134));
+
+    const char* const kChannelLabels[7] = {
+        mem_009590E8, mem_009590E4, mem_009590E0, mem_009590DC,
+        mem_009590D8, mem_009590D4, mem_009590D0,
+    };
+
+    strClear(out);
+
+    auto* ownerBase = static_cast<uint8_t*>(owner);
+    Vec8Header tmp{};
+
+    try {
+        ext_0049EEE0(&tmp, ownerBase + 0x168);
+
+        // Repopulate and copy back when the temp vector is empty.
+        const int32_t count0 = static_cast<int32_t>(tmp.end - tmp.begin) >> 3;
+        if (tmp.begin == 0 || count0 == 0) {
+            ext_00557A30(self, owner, &tmp);
+            ext_00505F00(ownerBase + 0x168, &tmp);
+        }
+
+        if (tmp.begin > tmp.end) {
+            invalidParam();
+        }
+
+        for (uint32_t it = tmp.begin; it != tmp.end; it += 8) {
+            const uint32_t id = *reinterpret_cast<const uint32_t*>(asPtr(it));
+            if (id <= 6) {
+                strAppend(out, kChannelLabels[id]);
+            }
+        }
+
+        int32_t count = 0;
+        if (tmp.begin != 0) {
+            count = static_cast<int32_t>(tmp.end - tmp.begin) >> 3;
+            ext_006A5C5C(asPtr(tmp.begin));
+        }
+        return count;
+    } catch (...) {
+        if (tmp.begin != 0) {
+            ext_006A5C5C(asPtr(tmp.begin));
+        }
+        throw;
+    }
+}
+
+// [0x0056C8B7] constructor (second function inside the 648B range)
+// @name Unknown::ctor_0056C8B7
+// @class Unknown
+// @summary Constructs the object: base ctor, vtable install, subobject ctor, float/scalar defaults, copy-assign of the +0x5C block, then two string-driven format calls into +0x3D4; returns this.
+void* __thiscall fn_0056C8B7(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+    auto slotFn = [](const void* slot) {
+        return reinterpret_cast<void*>(static_cast<uintptr_t>(*static_cast<const uint32_t*>(slot)));
+    };
+    auto strCtor = reinterpret_cast<void (*)(void*, const char*)>(slotFn(&mem_00924FE4));
+    auto strDtor = reinterpret_cast<void (*)(void*)>(slotFn(&mem_00924FF4));
+
+    ext_00558C10(self);
+    *reinterpret_cast<uint32_t*>(base + 0x00) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_009577DC));
+    *reinterpret_cast<uint32_t*>(base + 0x04) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_009577D0));
+    ext_0056B5D0(base + 0x46C);
+
+    *reinterpret_cast<float*>(base + 0x78) = 1.0f;
+    *reinterpret_cast<float*>(base + 0x7C) = 1.0f;
+    *reinterpret_cast<float*>(base + 0x80) = 1.0f;
+    *reinterpret_cast<float*>(base + 0x6C) = 1.0f;
+    *reinterpret_cast<uint8_t*>(base + 0x70) = 1;
+    *reinterpret_cast<uint32_t*>(base + 0x84) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x88) = 3;
+    *reinterpret_cast<uint32_t*>(base + 0x8C) = 0;
+
+    ext_00406FC0(base + 0x16C, base + 0x5C);
+    *reinterpret_cast<uint8_t*>(base + 0x1E0) = 1;
+
+    alignas(8) uint8_t s1[32];
+    strCtor(s1, reinterpret_cast<const char*>(mem_009590EC));
+    ext_005535B0(base + 0x3D4, s1);
+    strDtor(s1);
+
+    alignas(8) uint8_t s2[32];
+    strCtor(s2, reinterpret_cast<const char*>(mem_00957700));
+    ext_00553520(base + 0x3D4, s2);
+    strDtor(s2);
+
+    *reinterpret_cast<uint32_t*>(base + 0x4F4) = 1;
+    return self;
+}
+} // namespace lift_0056C730

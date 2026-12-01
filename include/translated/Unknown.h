@@ -3964,6 +3964,7 @@ struct Unknown_Fields {
     // +0x164 std::uint32_t            subobj164_vfptr  (evidence: 0x004555A0) // CONFLICT: multiple definitions at +0x164
     // +0x164 uint32_t                 subobject164  (evidence: 0x005C3930) // CONFLICT: multiple definitions at +0x164
     // +0x164 uint8_t                  subobject_0x164  (evidence: 0x00544F30, 0x0061D990) // CONFLICT: multiple definitions at +0x164
+    // +0x168 Vec8Header               field_0x168  (evidence: 0x0056C730) // CONFLICT: multiple definitions at +0x168
     // +0x168 double                   field_0x168  (evidence: 0x00791210, 0x00791610) // CONFLICT: multiple definitions at +0x168
     // +0x168 float                    field_0x168  (evidence: 0x004E5990, 0x004E5C40, 0x006125B0, 0x007C5760, 0x007C9950) // CONFLICT: multiple definitions at +0x168
     // +0x168 std::uint32_t            field_0x168  (evidence: 0x004555A0) // CONFLICT: multiple definitions at +0x168
