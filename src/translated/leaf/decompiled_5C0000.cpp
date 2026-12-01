@@ -6598,3 +6598,40 @@ void* __thiscall fn_005C86A0(void* self, const void* other) {
     return self;
 }
 } // namespace lift_005C86A0
+
+// [0x005CC5C0]
+namespace lift_005CC5C0 {
+void* ext_005CC100(void* self);
+void* ext_005C8900(void* self, const void* other);
+extern uint8_t mem_0096590C[];
+extern uint8_t mem_009658C4[];
+extern uint8_t mem_00965884[];
+extern uint8_t mem_00965834[];
+extern uint8_t mem_00965820[];
+extern uint8_t mem_00965818[];
+extern uint8_t mem_0096580C[];
+
+// @name Unknown::ctorFromOther_005CC5C0
+// @class Unknown
+// @summary Constructor: runs base init, installs vtable and string/callback pointers, then copy-assigns from the other object.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0C
+// @field Unknown +0x150 uint32_t field_0x150
+// @field Unknown +0x154 uint32_t field_0x154
+// @field Unknown +0x158 uint32_t field_0x158
+void* sub_005CC5C0(void* self, const void* other) {
+    uint8_t* p = static_cast<uint8_t*>(self);
+    ext_005CC100(self);
+    *reinterpret_cast<uint32_t*>(p + 0x00) = (uint32_t)(uintptr_t)mem_0096590C;
+    *reinterpret_cast<uint32_t*>(p + 0x04) = (uint32_t)(uintptr_t)mem_009658C4;
+    *reinterpret_cast<uint32_t*>(p + 0x08) = (uint32_t)(uintptr_t)mem_00965884;
+    *reinterpret_cast<uint32_t*>(p + 0x0C) = (uint32_t)(uintptr_t)mem_00965834;
+    *reinterpret_cast<uint32_t*>(p + 0x150) = (uint32_t)(uintptr_t)mem_00965820;
+    *reinterpret_cast<uint32_t*>(p + 0x154) = (uint32_t)(uintptr_t)mem_00965818;
+    *reinterpret_cast<uint32_t*>(p + 0x158) = (uint32_t)(uintptr_t)mem_0096580C;
+    ext_005C8900(self, other);
+    return self;
+}
+} // namespace lift_005CC5C0
