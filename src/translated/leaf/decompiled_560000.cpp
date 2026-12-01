@@ -5566,3 +5566,76 @@ void __thiscall sub_00567340(void* self, void* os) {
     write_optional_float(os, *reinterpret_cast<float*>(obj + 0x28));
 }
 } // namespace lift_00567340
+
+// [0x005647F0]
+namespace lift_005647F0 {
+// @name XSIImporter::importModelTransform_005647F0
+// @class XSIImporter
+// @summary Imports a CSLModel's translation and Euler rotation into a pose matrix slot.
+// @field XSIImporter +0x5c uint8_t[1] field_0x5c
+// @field XSIImporter +0x420 uint32_t field_0x420
+
+extern void* __thiscall ext_007C5664(void* model);
+extern float* __thiscall ext_007C5676(void* transform, float* out);
+extern float* __thiscall ext_00554EB0(void* self, float* out, float x, float y, float z);
+extern void __thiscall ext_00563A40(void* self, void* model, float* out_scale);
+extern uint8_t __thiscall ext_00563260(void* self, void* model);
+extern float* __thiscall ext_007C5670(void* transform, float* out);
+extern float* __thiscall ext_00553340(void* self, float* out, float x, float y, float z);
+extern void __thiscall ext_0067E410(void* self, int32_t order_bits, const float* angles);
+
+extern void __thiscall fn_005647F0(void* self, void* model, void* pose) {
+    void* transform = ext_007C5664(model);
+    if (!transform) {
+        return;
+    }
+
+    uint8_t* pose_obj = static_cast<uint8_t*>(pose) + 4;
+    void** vtbl = *reinterpret_cast<void***>(pose_obj);
+    using SetCountFn = void(__thiscall*)(void*, int32_t);
+    reinterpret_cast<SetCountFn>(vtbl[1])(pose_obj, 2);
+
+    float tmp[3];
+    float trans[3];
+    trans[0] = ext_007C5676(transform, tmp)[0];
+    trans[1] = ext_007C5676(transform, tmp)[1];
+    trans[2] = ext_007C5676(transform, tmp)[2];
+
+    float* scaled_ptr = ext_00554EB0(static_cast<uint8_t*>(self) + 0x5c, tmp, trans[0], trans[1], trans[2]);
+    float scaled_trans[3] = {scaled_ptr[0], scaled_ptr[1], scaled_ptr[2]};
+
+    float scale[3] = {0.0f, 0.0f, 0.0f};
+    ext_00563A40(self, model, scale);
+
+    scaled_trans[0] *= scale[0];
+    scaled_trans[1] *= scale[1];
+    scaled_trans[2] *= scale[2];
+
+    using GetMatrixFn = float*(__thiscall*)(void*, uint32_t);
+    void** vtbl2 = *reinterpret_cast<void***>(pose_obj);
+    uint32_t slot = lift_field<uint32_t>(self, 0x420);
+    float* mat = reinterpret_cast<GetMatrixFn>(vtbl2[3])(pose_obj, slot);
+    mat[12] = scaled_trans[0];
+    mat[13] = scaled_trans[1];
+    mat[14] = scaled_trans[2];
+    mat[15] = 1.0f;
+
+    if (ext_00563260(self, model) != 0) {
+        return;
+    }
+
+    transform = ext_007C5664(model);
+    float euler[3];
+    euler[0] = ext_007C5670(transform, tmp)[0];
+    euler[1] = ext_007C5670(transform, tmp)[1];
+    euler[2] = ext_007C5670(transform, tmp)[2];
+
+    float* rot_ptr = ext_00553340(static_cast<uint8_t*>(self) + 0x5c, tmp, euler[0], euler[1], euler[2]);
+    float rot[3] = {rot_ptr[0], rot_ptr[1], rot_ptr[2]};
+
+    void** vtbl3 = *reinterpret_cast<void***>(pose_obj);
+    uint32_t slot2 = lift_field<uint32_t>(self, 0x420);
+    float* mat2 = reinterpret_cast<GetMatrixFn>(vtbl3[3])(pose_obj, slot2);
+    ext_0067E410(mat2, 0, rot);
+}
+} // namespace lift_005647F0
