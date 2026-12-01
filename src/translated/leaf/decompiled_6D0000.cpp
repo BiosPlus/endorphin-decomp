@@ -8959,3 +8959,163 @@ uint8_t __thiscall fn_006D6D10(void* self, void* arg1, void* arg2) {
     return bl;
 }
 } // namespace lift_006D6D10
+
+// [0x006D6350] sub_006D6350 (802 bytes)
+namespace lift_006D6350 {
+// Known callee 0x006BA7C0: String::equals (Returns 1 if String::compare(self, other) is zero (equal), otherwise 0.)
+extern int32_t ext_006BA7C0(const char* const* self, const char* other);
+// Known callee 0x006E7440: Unknown::assignStringByIndex_006E7440 (Stores the index in this, looks up the C string at that index in the table at +0x54, and assigns it via ext_006B9EC0 on (this + 8); returns that call's result.)
+extern void* ext_006E7440(void* self, uint32_t index);
+// Known callee 0x006D66A0: sub_006D66A0 (Releases the sub-object at [this+0xFC]+0x4 via its virtual deleting destructor and clears the flag at +0x100.)
+extern void ext_006D66A0(void* self);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762; used here as allocator taking the byte size and returning the block.)
+extern void* ext_006A5C62(uint32_t size);
+// Known callee 0x0072D520: Unknown::initComposite_0072D520 (Constructs a composite object: initializes base via 0x0072CF30, stores arg2 at +0xB0, initializes four 0x14-byte sub-objects, two string/object members, a container at +0x1B8, sets vtable 0x00996B38 and flag bytes, and returns this.)
+extern void* ext_0072D520(void* self, uint32_t arg1, void* arg2);
+// Known callee 0x0074F850: Unknown::ctor_0074F850 (Thiscall constructor: runs ext_0072CF30(this, arg1), initializes subobjects at +0xB0/+0x104/+0x128, sets vtable 0x996BBC, zeroes 256 DWORDs at +0x13C, and returns this.)
+extern void* ext_0074F850(void* self, uint32_t arg1);
+// Known callee 0x0074B6F0: Unknown::initSubobjectTables_0074B6F0 (Constructor-style init: runs base init via 0x72CF30, inits sub-objects at +0xB0/+0x100/+0x120/+0x134/+0x148, then inits table-like sub-objects, sets vtable 0x996BA0, returns this.)
+extern void* ext_0074B6F0(void* self, uint32_t arg1);
+// Known callee 0x00743750: Unknown::initWithArgAndSubobjects_00743750 (Constructor taking one stack arg; initializes base subobjects, 22 embedded clamped list sub-objects, sets vtable 0x00996B60, and returns this.)
+extern void* ext_00743750(void* self, uint32_t arg1);
+// Known callee 0x006E7460: sub_006E7460 (Getter returning int32_t field at offset +0x0.)
+extern int32_t ext_006E7460(void* self);
+// Known callee 0x00755000: sub_00755000 (This-adjustor thunk: adjusts `this` by +0x8 and tail-calls sub_006E7460.)
+extern int32_t ext_00755000(void* self);
+// Known callee 0x00755010: sub_00755010 (This-adjustor thunk: adjusts `this` by +0x8 and tail-calls sub_00755000.)
+extern int32_t ext_00755010(void* self);
+// Known callee 0x0072DBB0: Unknown::splitViaSubobject_0072DBB0 (Fetches a subobject pointer at +0xAC, calls 0x00725A60 with (0, a, b, c) and passes its result plus the remaining args to splitTimeValue_00725A90.)
+extern void ext_0072DBB0(void* self, void* a, void* b, void* c);
+// Known callee 0x006E7410: Unknown::assignStringByIndexAndForward_006E7410 (Passes the first stack argument as the index to assignStringByIndex (006E7440) on self, then forwards the second stack argument to the subobject call (006E7430) on self and returns its result.)
+extern void* ext_006E7410(void* self, uint32_t arg1, uint32_t arg2);
+// Known callee 0x0072DB90: sub_0072DB90 (Returns 2 if inner+0x1b is nonzero, else 1 if inner+0x19 is nonzero, else 0.)
+extern uint32_t ext_0072DB90(void* self);
+// Known callee 0x0072DBE0: Unknown::conditionalCopyPairs_0072DBE0 (If the flag byte at +0x108 is set, runs ext_006B9E60 on two sub-objects and copies two 8-byte pairs into the caller's out-buffers; returns the flag.)
+extern uint8_t ext_0072DBE0(void* self, void* arg1, void* arg2, void* arg3, void* arg4);
+
+// String constant referenced by the String::equals call at 0x006D6372 (push 0x00B5D2C0).
+extern const char mem_00B5D2C0[];
+
+// @name Unknown::rebindKindObject_006D6350
+// @class Unknown
+// @summary Compares the String at +0x5C against a constant; on match stores index 6 into +0x04 and returns 0. Otherwise releases the object at [+0xFC]+0x04, rebuilds it from the kind in [+0xFC] (0..3), then dispatches on its virtual slot 1 and either updates the kind and calls helpers (returning 0) or returns 1.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x5C String field_0x5C
+// @field Unknown +0xA8 uint32_t field_0xA8
+// @field Unknown +0xFC void* field_0xFC
+// @field Unknown +0x1C4 int32_t field_0x1C4
+// @field Unknown +0x1C8 int32_t field_0x1C8
+// @field Unknown +0x1CC int32_t field_0x1CC
+// @field Unknown +0x1D0 uint8_t field_0x1D0
+// @field Unknown +0x1D4 uint8_t field_0x1D4
+// @field Unknown +0x220 uint8_t field_0x220
+// @field Unknown +0x270 uint8_t field_0x270
+// @field Unknown +0x278 uint8_t field_0x278
+uint8_t fn_006D6350(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    // String::equals(this+0x5C, <constant>)
+    if (ext_006BA7C0(reinterpret_cast<const char* const*>(base + 0x5C), mem_00B5D2C0) != 0) {
+        ext_006E7440(base + 0x04, 6);
+        return 0;
+    }
+
+    // Release the current object held at [this+0xFC]+0x04.
+    ext_006D66A0(self);
+
+    // fc: pointer to a block whose [0] is the kind and whose [4] is the held object.
+    void* fc = lift_field<void*>(self, 0xFC);
+    const uint32_t a8 = lift_field<uint32_t>(self, 0xA8);
+    const int32_t kind = lift_field<int32_t>(fc, 0);
+
+    // Kinds 0..3 each allocate a different-sized object, construct it, and store it at fc+4.
+    // Kinds outside 0..3 leave fc+4 unchanged.
+    if (static_cast<uint32_t>(kind) <= 3) {
+        void* created = nullptr;
+        switch (kind) {
+        case 0:
+            created = ext_006A5C62(0x1D0);
+            if (created != nullptr) {
+                created = ext_0072D520(created, a8, self);
+            }
+            break;
+        case 1:
+            created = ext_006A5C62(0x93C);
+            if (created != nullptr) {
+                created = ext_0074F850(created, a8);
+            }
+            break;
+        case 2:
+            created = ext_006A5C62(0x1D4);
+            if (created != nullptr) {
+                created = ext_0074B6F0(created, a8);
+            }
+            break;
+        default: // kind 3
+            created = ext_006A5C62(0x320);
+            if (created != nullptr) {
+                created = ext_00743750(created, a8);
+            }
+            break;
+        }
+        lift_field<void*>(fc, 4) = created;
+    }
+
+    // Virtual slot 1 of the held object, called with the getter result of this+0x5C.
+    void* obj = lift_field<void*>(fc, 4);
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    const int32_t value = ext_006E7460(base + 0x5C);
+    auto slot1 = *reinterpret_cast<uint8_t (* const*)(void*, int32_t)>(vtbl + 1);
+
+    if (slot1(obj, value) != 0) {
+        // Slot 1 accepted the value: classify the held object's state and update the kind.
+        const int32_t state = lift_field<int32_t>(fc, 0);
+        if (state != 0 && state != 1 && state != 2) {
+            return 1;
+        }
+
+        void* inner = lift_field<void*>(fc, 4);
+        const uint32_t classify = ext_0072DB90(inner);
+        if (classify == 0) {
+            lift_field<int32_t>(fc, 0) = 1;
+        } else if (classify == 1) {
+            lift_field<int32_t>(fc, 0) = 0;
+        } else if (classify == 2) {
+            lift_field<int32_t>(fc, 0) = 2;
+        }
+
+        void* o = lift_field<void*>(fc, 4);
+        ext_0072DBB0(o, base + 0x1C4, base + 0x1C8, base + 0x1CC);
+        uint8_t flag = ext_0072DBE0(o, base + 0x1D4, base + 0x220, base + 0x270, base + 0x278);
+        lift_field<uint8_t>(self, 0x1D0) = flag;
+        return 1;
+    }
+
+    // Slot 1 rejected the value: sync from the getter at offset +0x8 of the held object and dispatch.
+    void* o = lift_field<void*>(fc, 4);
+    const int32_t r = ext_00755000(o);
+    uint32_t index = 7;
+    switch (r) {
+    case 0:
+        index = 0;
+        break;
+    case 1:
+    case 2:
+        if (static_cast<uint32_t>(lift_field<int32_t>(fc, 0)) <= 2) {
+            ext_0072DBB0(o, base + 0x1C4, base + 0x1C8, base + 0x1CC);
+        }
+        index = static_cast<uint32_t>(r);
+        break;
+    case 3:
+        index = 3;
+        break;
+    default:
+        index = 7;
+        break;
+    }
+    const int32_t rr = ext_00755010(o);
+    ext_006E7410(base + 0x04, index, static_cast<uint32_t>(rr));
+    ext_006D66A0(self);
+    return 0;
+}
+} // namespace lift_006D6350
