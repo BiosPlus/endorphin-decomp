@@ -7228,3 +7228,54 @@ void __thiscall fn_005655C0(void* self, void* model, void* param_2) {
     }
 }
 } // namespace lift_005655C0
+
+// [0x00563FE0]
+namespace lift_00563FE0 {
+// @name applyModelTransform_00563FE0
+// @summary Applies parent transform and optional 90-degree rotation to a target object's matrix.
+// @field Unknown +0x70 uint8_t field_0x70
+// @field Unknown +0xc8 uint8_t field_0xc8
+// @field Unknown +0x420 uint32_t field_0x420
+
+
+void __thiscall ext_004803F0(void* self);
+void __thiscall ext_00563CA0(void* self, void* model, float* out_matrix);
+void __thiscall ext_0067E820(void* self);
+void __thiscall ext_0067E650(void* self, float a);
+void __thiscall ext_0067E990(void* self);
+extern float mem_00957754;
+
+void __thiscall fn_00563FE0(void* self, void* target, void* model) {
+    if (!target) {
+        return;
+    }
+
+    auto** vtable = *reinterpret_cast<void***>(target);
+    auto fn70 = reinterpret_cast<bool(__thiscall*)(void*)>(vtable[0x70 / 4]);
+    if (!fn70(target)) {
+        return;
+    }
+
+    float mat[16];
+    auto* sub_obj = static_cast<uint8_t*>(target) + 4;
+    uint32_t id = lift_field<uint32_t>(self, 0x420);
+
+    if (lift_field<uint8_t>(self, 0xc8) != 0) {
+        ext_004803F0(mat);
+        ext_00563CA0(self, model, mat);
+        auto** sub_vtable = *reinterpret_cast<void***>(sub_obj);
+        auto fn0c = reinterpret_cast<void*(__thiscall*)(void*, uint32_t, float*)>(sub_vtable[0x0c / 4]);
+        void* res = fn0c(sub_obj, id, mat);
+        ext_0067E820(res);
+    }
+
+    if (lift_field<uint8_t>(self, 0x70) == 0) {
+        ext_004803F0(mat);
+        ext_0067E650(mat, mem_00957754);
+        auto** sub_vtable = *reinterpret_cast<void***>(sub_obj);
+        auto fn0c = reinterpret_cast<void*(__thiscall*)(void*, uint32_t, float*)>(sub_vtable[0x0c / 4]);
+        void* res = fn0c(sub_obj, id, mat);
+        ext_0067E990(res);
+    }
+}
+} // namespace lift_00563FE0
