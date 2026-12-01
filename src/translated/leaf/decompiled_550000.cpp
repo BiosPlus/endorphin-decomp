@@ -10717,3 +10717,26 @@ uint8_t fn_0055E750(void* self, void* arg0, void* arg1, void* arg2) {
     return bl;
 }
 } // namespace lift_0055E750
+
+// [0x0055E990]
+namespace lift_0055E990 {
+extern uint32_t mem_00924FF0;
+uint8_t __thiscall ext_0055E750(void* self, void* arg0, void* arg1, void* arg2);
+void __stdcall ext_0055E180(void** objRef);
+
+// @name Unknown::dispatchWithCStr_0055E990
+// @class Unknown
+// @summary Takes a std::string argument, resolves it via the c_str import, dispatches to ext_0055E750 with the result object, field +0x470, and the C string, then forwards the result slot to ext_0055E180.
+// @field Unknown +0x46C void* resultObj
+// @field Unknown +0x470 uint32_t field_0x470
+void __thiscall sub_0055E990(void* self, void* arg0) {
+    auto* base = reinterpret_cast<uint8_t*>(self);
+    auto c_str_fn = reinterpret_cast<const char*(__thiscall*)(void*)>(mem_00924FF0);
+    const char* cstr = c_str_fn(arg0);
+    void** objRef = reinterpret_cast<void**>(base + 0x46C);
+    void* obj = *objRef;
+    void* field470 = *reinterpret_cast<void**>(base + 0x470);
+    ext_0055E750(self, obj, field470, reinterpret_cast<void*>(const_cast<char*>(cstr)));
+    ext_0055E180(objRef);
+}
+} // namespace lift_0055E990
