@@ -570,6 +570,7 @@ struct Unknown_Fields {
     // +0x4   int32_t                  rectLeft  (evidence: 0x00540DD0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 refCount  (evidence: 0x00666170) // CONFLICT: multiple definitions at +0x4
     // +0x4   Container                registry  (evidence: 0x0062FC30) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    releasable  (evidence: 0x00485700) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 remaining  (evidence: 0x007C23C0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t                  requestStopEnabled  (evidence: 0x00468630) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    resolvedB  (evidence: 0x0050F7B0) // CONFLICT: multiple definitions at +0x4
@@ -5570,6 +5571,7 @@ struct Unknown_Fields {
     // +0x3B0 uint8_t                  field_0x3B0  (evidence: 0x004D3E40) // CONFLICT: multiple definitions at +0x3B0
     // +0x3B0 uint8_t                  field_0x3b0  (evidence: 0x007100F0) // CONFLICT: multiple definitions at +0x3B0
     // +0x3B0 void*                    field_0x3b0  (evidence: 0x00483B10) // CONFLICT: multiple definitions at +0x3B0
+    // +0x3B0 void*                    subobject  (evidence: 0x00485700) // CONFLICT: multiple definitions at +0x3B0
     // +0x3B4 std::uint32_t            brush_0x3B4_vfptr  (evidence: 0x0044F9D0) // CONFLICT: multiple definitions at +0x3B4
     // +0x3B4 uint32_t                 field_0x3B4  (evidence: 0x0044FB70) // CONFLICT: multiple definitions at +0x3B4
     // +0x3B4 void*                    field_0x3B4  (evidence: 0x00482EB0) // CONFLICT: multiple definitions at +0x3B4

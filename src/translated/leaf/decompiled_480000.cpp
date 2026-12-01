@@ -9360,3 +9360,48 @@ void fn_0048CF10(void* self, void* unused_arg, void* pos_raw, uint32_t count, co
     ext_00519CE0(tmp.rec);
 }
 } // namespace lift_0048CF10
+
+// [0x00485700]
+namespace lift_00485700 {
+extern void* ext_006A5C62(size_t size);
+extern void* __thiscall ext_005DDAE0(void* self);
+extern void __thiscall ext_005DD090(void* self, void* arg1);
+extern void __thiscall ext_00483B10(void* self, void* arg);
+
+using VoidSlotFn = void(__thiscall*)(void*);
+using PtrSlotFn = void*(__thiscall*)(void*);
+
+// @name Unknown::createAndRegisterCamera_00485700
+// @class Unknown
+// @summary Allocates a 0x2c8-byte object and constructs a NMData::CameraData in it, then initializes the camera slot from the subobject at +0x3b0, runs the count-validation helper, and calls the vtable release slot at +0x4 if present.
+// @field Unknown +0x4 void* releasable
+// @field Unknown +0x3b0 void* subobject
+void __thiscall fn_00485700(void* self) {
+    // Allocate and construct the 0x2c8-byte camera object.
+    void* obj = ext_006A5C62(0x2c8);
+    void* camera = nullptr;
+    if (obj != nullptr) {
+        camera = ext_005DDAE0(obj);
+    }
+
+    // Call vtable slot 0xb4 on the object at subobject+0x30 and use its result.
+    void* subobject = lift_field<void*>(self, 0x3b0);
+    void* inner = lift_field<void*>(subobject, 0x30);
+    void** innerVtbl = lift_field<void**>(inner, 0);
+    auto slotB4 = reinterpret_cast<PtrSlotFn>(innerVtbl[0xb4 / sizeof(void*)]);
+    void* value = slotB4(inner);
+
+    ext_005DD090(camera, value);
+
+    // Run the count-validation helper on self.
+    ext_00483B10(self, camera);
+
+    // If the object at +0x4 is present, call its vtable slot 0x4.
+    void* releasable = lift_field<void*>(self, 0x4);
+    if (releasable != nullptr) {
+        void** vtbl = lift_field<void**>(releasable, 0);
+        auto slot4 = reinterpret_cast<VoidSlotFn>(vtbl[4 / sizeof(void*)]);
+        slot4(releasable);
+    }
+}
+} // namespace lift_00485700
