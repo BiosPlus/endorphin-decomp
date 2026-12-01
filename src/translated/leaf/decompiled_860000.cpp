@@ -7260,3 +7260,125 @@ void fn_0086C680(
     ext_0086B220(pt_tmp1, out_secret);
 }
 } // namespace lift_0086C680
+
+// [0x0086C2D0]
+namespace lift_0086C2D0 {
+// @name ec_gf2_sign
+// @summary Generates an elliptic curve signature (r, s) over GF(2^158) from a message, private key, and curve parameters.
+// @field EcGf2Curve +0x2a uint8_t[40] base_point
+// @field EcGf2Curve +0x52 uint32_t[5] order
+
+extern void ext_0086C210(const uint8_t* src, int count, uint32_t* dst);
+extern void ext_0086F050(const uint32_t* src, uint32_t* dst);
+extern void ext_0086F240(const uint32_t* dividend, const uint32_t* divisor, uint32_t* quotient, uint32_t* remainder);
+extern void ext_0086F8A0(uint32_t* out);
+extern void ext_0086EE60(const void* scalar_ptr, const void* base_pt, void* out_pt, const void* curve);
+extern void ext_0086F120(const uint32_t* a, const uint32_t* b, uint32_t* out);
+extern void ext_0086F0A0(const uint32_t* src, uint32_t* dst);
+extern void ext_0086F1A0(const uint32_t* a, const uint32_t* b, uint32_t* out);
+extern void ext_0086F160(const uint32_t* a, const uint32_t* b, uint32_t* out);
+
+void __cdecl fn_0086C2D0(const uint8_t* msg, int msg_len, const uint8_t* curve, const uint32_t* priv_key, uint32_t* sig) {
+    uint32_t msg_limbs[20];
+    uint32_t order_limbs[20];
+    uint32_t quot[20];
+    uint32_t rem[20];
+    uint32_t k_dwords[5];
+    uint8_t kG_pt[40];
+    uint32_t kG_x_limbs[20];
+    uint32_t r_limbs[20];
+    uint32_t k_limbs[20];
+    uint32_t priv_limbs[20];
+    uint32_t s_limbs[20];
+
+    ext_0086C210(msg, msg_len, msg_limbs);
+    ext_0086F050(reinterpret_cast<const uint32_t*>(curve + 0x52), order_limbs);
+    ext_0086F240(msg_limbs, order_limbs, quot, rem);
+
+    ext_0086F8A0(k_dwords);
+    ext_0086EE60(k_dwords, curve + 0x2a, kG_pt, curve);
+
+    ext_0086F050(reinterpret_cast<const uint32_t*>(kG_pt), kG_x_limbs);
+    ext_0086F120(kG_x_limbs, rem, msg_limbs);
+    ext_0086F240(msg_limbs, order_limbs, quot, r_limbs);
+    ext_0086F0A0(r_limbs, sig);
+
+    ext_0086F050(k_dwords, k_limbs);
+    ext_0086F050(priv_key, priv_limbs);
+    ext_0086F1A0(priv_limbs, r_limbs, msg_limbs);
+    ext_0086F240(msg_limbs, order_limbs, quot, r_limbs);
+    ext_0086F160(k_limbs, r_limbs, r_limbs);
+
+    while ((r_limbs[0] & 0x8000u) != 0) {
+        ext_0086F120(order_limbs, r_limbs, r_limbs);
+    }
+
+    ext_0086F240(r_limbs, order_limbs, quot, s_limbs);
+    ext_0086F0A0(s_limbs, sig + 5);
+}
+} // namespace lift_0086C2D0
+
+// [0x0086FC60]
+namespace lift_0086FC60 {
+// @name modInverseLimbArrays20
+// @summary Computes the modular multiplicative inverse of a 20-limb number modulo another 20-limb number using the extended Euclidean algorithm.
+
+
+extern void ext_0086F020(const DWORD* src, DWORD* dst);
+extern void ext_0086F000(DWORD* dst);
+extern void ext_0086F240(const uint32_t* dividend, const uint32_t* divisor, uint32_t* quotient, uint32_t* remainder);
+extern void ext_0086F1A0(const uint32_t* a, const uint32_t* b, uint32_t* out);
+extern void ext_0086F120(const uint32_t* a, const uint32_t* b, uint32_t* out);
+extern void ext_0086F160(const DWORD* a, const DWORD* b, DWORD* out);
+
+void fn_0086FC60(const uint32_t* a, const uint32_t* modulus, uint32_t* out) {
+    uint32_t arr_08[20];
+    uint32_t arr_58[20];
+    uint32_t arr_a8[20];
+    uint32_t arr_f8[20];
+    uint32_t arr_148[20];
+    uint32_t arr_198[20];
+    uint32_t arr_1e8[20];
+    uint32_t arr_238[20];
+    uint32_t arr_288[20];
+
+    int16_t sign = 1;
+
+    ext_0086F020(modulus, arr_148);
+    ext_0086F020(a, arr_58);
+    ext_0086F000(arr_08);
+
+    ext_0086F240(arr_148, arr_58, arr_a8, arr_f8);
+    ext_0086F020(arr_a8, arr_1e8);
+
+    uint32_t nz = 0;
+    for (int16_t i = 19; i >= 0; --i) {
+        nz |= arr_f8[i];
+    }
+
+    while (nz != 0) {
+        ext_0086F020(arr_58, arr_148);
+        ext_0086F020(arr_f8, arr_58);
+        sign = static_cast<int16_t>(-sign);
+
+        ext_0086F240(arr_148, arr_58, arr_1e8, arr_f8);
+        ext_0086F1A0(arr_1e8, arr_a8, arr_198);
+        ext_0086F120(arr_198, arr_08, arr_198);
+        ext_0086F240(arr_198, modulus, arr_288, arr_238);
+
+        ext_0086F020(arr_a8, arr_08);
+        ext_0086F020(arr_238, arr_a8);
+
+        nz = 0;
+        for (int16_t i = 19; i >= 0; --i) {
+            nz |= arr_f8[i];
+        }
+    }
+
+    if (sign < 0) {
+        ext_0086F160(modulus, arr_08, out);
+    } else {
+        ext_0086F020(arr_08, out);
+    }
+}
+} // namespace lift_0086FC60
