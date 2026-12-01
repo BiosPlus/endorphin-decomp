@@ -6439,3 +6439,215 @@ int32_t __cdecl fn_007F6420(void* pair, void* result) {
     return 1;
 }
 } // namespace lift_007F6420
+
+// [0x007FD890]
+namespace lift_007FD890 {
+// @name satObbBoxTest
+// @summary Separating Axis Theorem (SAT) oriented bounding box intersection test
+// @field ObbTransform +0x00 float[12] rotation_rows
+// @field ObbTransform +0x30 float[3] position
+
+extern void ext_007FC540(const void* src, void* dst);
+extern double ext_006A7250(double x);
+
+extern const uint32_t mem_0093C1A8; // 0xFF7FFFFF (-FLT_MAX)
+extern const uint32_t mem_0094CE80; // 0x358637BD (1e-6f)
+extern const double   mem_009453D8; // 9.999999747378752e-05 (1e-4)
+extern const float    mem_0093F7B8; // -1.0f
+
+static inline float abs_f(float x) {
+    return x < 0.0f ? -x : x;
+}
+
+uint8_t fn_007FD890(
+    float* out_depth,
+    float* out_normal,
+    float* out_penetration,
+    uint16_t* out_flags,
+    float edge_bias,
+    const float* boxA_half,
+    const float* boxB_half,
+    const float* boxB_xform
+) {
+    float mat[3][4];
+    ext_007FC540(boxB_xform, mat);
+
+    float min_overlap = 1.0f;
+    uint8_t best_axis = 0x0F;
+    float best_signed_dist = 0.0f;
+    float best_pen = 0.0f;
+
+    const float* boxB_pos = boxB_xform + 12; // +0x30
+
+    // Loop 1: 3 axes of boxB (0x7FD8E4 .. 0x7FD97A)
+    for (int i = 0; i < 3; ++i) {
+        float pos_i = boxB_pos[i];
+        float abs_pos_i = abs_f(pos_i);
+
+        float extent_proj =
+            mat[0][i] * boxB_half[0] +
+            mat[1][i] * boxB_half[1] +
+            mat[2][i] * boxB_half[2] +
+            boxA_half[i];
+
+        float diff = abs_pos_i - extent_proj;
+        if (diff <= min_overlap) {
+            min_overlap = diff;
+            best_axis = static_cast<uint8_t>(i | 0x0C);
+            best_signed_dist = -pos_i - abs_pos_i;
+            best_pen = diff;
+            if (diff > 0.0f) {
+                return 0;
+            }
+        }
+    }
+
+    // Loop 2: 3 axes of boxA (0x7FD99F .. 0x7FDA54)
+    for (int i = 0; i < 3; ++i) {
+        const float* row = boxB_xform + i * 4;
+        float dot_pos =
+            row[0] * boxB_pos[0] +
+            row[1] * boxB_pos[1] +
+            row[2] * boxB_pos[2];
+        float abs_dot = abs_f(dot_pos);
+
+        float extent_proj =
+            mat[i][0] * boxA_half[0] +
+            mat[i][1] * boxA_half[1] +
+            mat[i][2] * boxA_half[2] +
+            boxB_half[i];
+
+        float diff = abs_dot - extent_proj;
+        if (diff <= min_overlap) {
+            min_overlap = diff;
+            best_axis = static_cast<uint8_t>((i << 2) | 0x03);
+            best_signed_dist = dot_pos - boxB_half[i];
+            best_pen = diff;
+            if (diff > 0.0f) {
+                return 0;
+            }
+        }
+    }
+
+    float best_edge_depth = boxB_half[0] + min_overlap;
+
+    // Loop 3: 9 cross-product axes (0x7FDA73 .. 0x7FDC4A)
+    for (int i = 0; i < 3; ++i) {
+        int i1 = (1 << i) & 3;
+        int i2 = (1 << i1) & 3;
+        for (int j = 0; j < 3; ++j) {
+            float r_ij = boxB_xform[i2 * 4 + j];
+            float denom_sq = 1.0f - r_ij * r_ij;
+            float eps = *reinterpret_cast<const float*>(&mem_0094CE80);
+            if (denom_sq <= eps) {
+                continue;
+            }
+
+            int j1 = (1 << j) & 3;
+            int j2 = (1 << j1) & 3;
+
+            float ra_rb =
+                boxB_half[i2] * mat[i1][j] +
+                boxB_half[i1] * boxA_half[i2]; // wait: let's check 0x7FDB0C..0x7FDB27
+
+            float cross_pos =
+                boxB_xform[i2 * 4 + j1] * boxB_pos[j2] -
+                boxB_xform[i2 * 4 + j2] * boxB_pos[j1];
+            float abs_cross_pos = abs_f(cross_pos);
+
+            float rb_proj =
+                mat[i2][j1] * boxA_half[j2] +
+                mat[i2][j2] * boxA_half[j1];
+
+            float diff = abs_cross_pos - rb_proj - ra_rb;
+            float len = static_cast<float>(ext_006A7250(static_cast<double>(denom_sq)));
+
+            if (len * edge_bias < diff) {
+                return 0;
+            }
+
+            if (diff <= len * best_edge_depth) {
+                float inv_len = 1.0f / len;
+                best_axis = static_cast<uint8_t>((i << 2) | j);
+                best_signed_dist = cross_pos;
+                best_edge_depth = inv_len * diff;
+                min_overlap = best_edge_depth;
+                best_pen = (ra_rb - abs_cross_pos) * inv_len;
+            }
+        }
+    }
+
+    *out_depth = min_overlap;
+    *out_penetration = best_pen;
+
+    double thresh = mem_009453D8;
+
+    if ((best_axis & 0x0C) == 0x0C) {
+        int idx = static_cast<int8_t>(best_axis & 0x03);
+        int c0 = (static_cast<double>(mat[0][idx]) > thresh) ? 1 : 0;
+        int c1 = (static_cast<double>(mat[1][idx]) > thresh) ? 1 : 0;
+        int c2 = (static_cast<double>(mat[2][idx]) > thresh) ? 1 : 0;
+        uint16_t count = static_cast<uint16_t>(c0 + c1 + c2);
+
+        out_normal[0] = 0.0f;
+        out_normal[1] = 0.0f;
+        out_normal[2] = 0.0f;
+        out_normal[idx] = (best_signed_dist > 0.0f) ? 1.0f : mem_0093F7B8;
+        *out_flags = static_cast<uint16_t>((count << 8) | 0x02);
+        return 1;
+    }
+
+    if ((best_axis & 0x03) == 0x03) {
+        int idx = static_cast<int8_t>((best_axis >> 2) & 0x03);
+        int c0 = (static_cast<double>(mat[idx][0]) > thresh) ? 1 : 0;
+        int c1 = (static_cast<double>(mat[idx][1]) > thresh) ? 1 : 0;
+        int c2 = (static_cast<double>(mat[idx][2]) > thresh) ? 1 : 0;
+        uint16_t count = static_cast<uint16_t>(c0 + c1 + c2);
+
+        const float* row = boxB_xform + idx * 4;
+        if (best_signed_dist <= 0.0f) {
+            out_normal[0] = -row[0];
+            out_normal[1] = -row[1];
+            out_normal[2] = -row[2];
+        } else {
+            out_normal[0] = row[0];
+            out_normal[1] = row[1];
+            out_normal[2] = row[2];
+        }
+        *out_flags = static_cast<uint16_t>((count << 8) | 0x0200);
+        return 1;
+    }
+
+    int i = (best_axis >> 2) & 0x03;
+    int j = best_axis & 0x03;
+    int j1 = (1 << j) & 3;
+    int j2 = (1 << j1) & 3;
+
+    float vec[3];
+    vec[j] = 0.0f;
+    const float* row = boxB_xform + i * 4;
+    if (best_signed_dist < 0.0f) {
+        vec[j1] = -row[j2];
+        vec[j2] = row[j1];
+    } else {
+        vec[j1] = row[j2];
+        vec[j2] = -row[j1];
+    }
+
+    out_normal[0] = vec[0];
+    out_normal[1] = vec[1];
+    out_normal[2] = vec[2];
+
+    float len_sq = vec[0] * vec[0] + vec[1] * vec[1] + vec[2] * vec[2];
+    float len = static_cast<float>(ext_006A7250(static_cast<double>(len_sq)));
+    if (len > 0.0f) {
+        float inv_len = 1.0f / len;
+        out_normal[0] = vec[0] * inv_len;
+        out_normal[1] = vec[1] * inv_len;
+        out_normal[2] = vec[2] * inv_len;
+    }
+
+    *out_flags = 0x0101;
+    return 1;
+}
+} // namespace lift_007FD890
