@@ -7819,3 +7819,102 @@ void fn_004ACA60(void* self, int32_t index) {
     }
 }
 } // namespace lift_004ACA60
+
+// [0x004AF060]
+namespace lift_004AF060 {
+extern void ext_00405FB0(void* self);
+extern void* ext_00519D50(uint32_t count);
+extern uint32_t ext_004148F0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
+extern uint32_t ext_0069B640(void* self, uint32_t pos, uint32_t count, const void* val);
+extern void __stdcall ext_004AEF30(uint32_t begin, uint32_t end);
+extern void ext_006A5C5C(void* ptr);
+extern uint32_t ext_00599C10(void* self, uint32_t first, uint32_t last, uint32_t out);
+extern uint32_t ext_005AD1C0(uint32_t first, uint32_t last, const void* val);
+extern uint32_t ext_004788D0(uint32_t begin, uint32_t end, uint32_t dst_end);
+extern void __thiscall ext_00493D90(void* self);
+
+// @name Vector8::_Insert_n_004AF060
+// @class Vector8
+// @summary Inserts count copies of an 8-byte value into a vector of 8-byte elements at where (MSVC _Insert_n shape); grows storage when capacity is short and throws length_error past the size limit.
+// @field Vector8 +0x04 uint32_t _Myfirst
+// @field Vector8 +0x08 uint32_t _Mylast
+// @field Vector8 +0x0C uint32_t _Myend
+
+void __thiscall fn_004AF060(void* self, void* /*unused stack arg*/, uint32_t where, uint32_t count, const uint32_t* val) {
+    // Local 8-byte copy of *val (the [ebp-0x24] temp); its destructor runs on every exit.
+    struct Temp { uint32_t lo; uint32_t hi; };
+    Temp tmp{ val[0], val[1] };
+    struct TempGuard {
+        Temp* t;
+        ~TempGuard() { ext_00493D90(t); }
+    } guard{ &tmp };
+
+    if (count == 0) {
+        return;
+    }
+
+    uint32_t first = lift_field<uint32_t>(self, 0x04);
+    uint32_t last = lift_field<uint32_t>(self, 0x08);
+    uint32_t end = lift_field<uint32_t>(self, 0x0C);
+
+    uint32_t cap = (first != 0) ? ((end - first) >> 3) : 0u;
+    uint32_t size = (first != 0) ? ((last - first) >> 3) : 0u;
+
+    if (0x1FFFFFFFu - size < count) {
+        ext_00405FB0(self);
+    }
+
+    if (cap >= size + count) {
+        // In-place insertion: enough capacity.
+        uint32_t tail = (last - where) >> 3;
+        if (tail >= count) {
+            uint32_t new_last = ext_00599C10(self, last - count * 8, last, last);
+            lift_field<uint32_t>(self, 0x08) = new_last;
+            ext_004788D0(where, last - count * 8, last);
+            ext_005AD1C0(where, where + count * 8, &tmp);
+        } else {
+            // Part of the value range goes past the old end.
+            uint32_t split = where + count * 8;
+            ext_00599C10(self, where, last, split);
+            last = lift_field<uint32_t>(self, 0x08);
+            ext_0069B640(self, last, count - tail, &tmp);
+            lift_field<uint32_t>(self, 0x08) = last + count * 8;
+            uint32_t old_last = lift_field<uint32_t>(self, 0x08) - count * 8;
+            ext_005AD1C0(where, old_last, &tmp);
+        }
+    } else {
+        // Reallocation path: grow with MSVC policy.
+        uint32_t half = cap >> 1;
+        uint32_t newcap = (0x1FFFFFFFu - half >= cap) ? (cap + half) : 0u;
+        uint32_t need = size + count;
+        if (newcap < need) {
+            newcap = need;
+        }
+
+        uint32_t newbuf = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_00519D50(newcap)));
+        uint32_t built = newbuf;
+        try {
+            uint32_t pos = ext_004148F0(first, where, newbuf, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), count, 0);
+            built = pos;
+            uint32_t filled = ext_0069B640(self, pos, count, &tmp);
+            ext_004148F0(where, last, filled, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), count, 0);
+        } catch (...) {
+            ext_004AEF30(newbuf, built);
+            ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(newbuf)));
+            throw;
+        }
+
+        uint32_t old_size = (first != 0) ? ((last - first) >> 3) : 0u;
+        uint32_t new_count = count + old_size;
+
+        if (first != 0) {
+            ext_004AEF30(first, last);
+            ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(first)));
+        }
+
+        lift_field<uint32_t>(self, 0x04) = newbuf;
+        lift_field<uint32_t>(self, 0x08) = newbuf + new_count * 8;
+        lift_field<uint32_t>(self, 0x0C) = newbuf + newcap * 8;
+    }
+}
+} // namespace lift_004AF060
