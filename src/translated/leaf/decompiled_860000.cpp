@@ -7127,3 +7127,136 @@ int32_t __cdecl fn_00863380(void) {
     return 0;
 }
 } // namespace lift_00863380
+
+// [0x0086C4B0]
+namespace lift_0086C4B0 {
+// @name ec_gf2_verify_sig_0086C4B0
+// @summary Verifies an ECDSA-like signature over GF(2^158) by comparing reduced point x-coordinate difference against hashed message.
+// @field EcCurve +0x2A uint8_t[] base_point
+// @field EcCurve +0x52 uint32_t[5] order
+// @field EcSig +0x00 uint32_t[5] r
+// @field EcSig +0x14 uint32_t[5] s
+
+extern void ext_0086EE60(const void* scalar_ptr, const void* base_pt, void* out_pt, const void* curve);
+extern void ext_0086EAF0(const void* arg1, void* arg2, const void* arg3, const void* curve);
+extern void ext_0086F050(const uint32_t* src, uint32_t* dst);
+extern void ext_0086F160(const uint32_t* a, const uint32_t* b, uint32_t* out);
+extern void ext_0086F120(const uint32_t* a, const uint32_t* b, uint32_t* out);
+extern void ext_0086F240(const uint32_t* dividend, const uint32_t* divisor, uint32_t* quotient, uint32_t* remainder);
+extern void ext_0086C210(const uint8_t* src, int count, uint32_t* dst);
+extern void ext_0086F000(uint32_t* dst);
+
+int __cdecl fn_0086C4B0(const uint8_t* msg, int msg_len, const void* curve, const void* pub_key, const void* sig) {
+    uint8_t pt1[40];
+    uint8_t pt2[40];
+    uint8_t pt_sum[40];
+    uint32_t x_limbs[20];
+    uint32_t r_limbs[20];
+    uint32_t order_limbs[20];
+    uint32_t tmp_limbs[20];
+    uint32_t quot[20];
+    uint32_t rem1[20];
+    uint32_t rem2[20];
+
+    const uint8_t* curve_bytes = reinterpret_cast<const uint8_t*>(curve);
+    const uint8_t* sig_bytes = reinterpret_cast<const uint8_t*>(sig);
+
+    ext_0086EE60(sig_bytes + 0x14, curve_bytes + 0x2A, pt1, curve);
+    ext_0086EE60(sig_bytes, pub_key, pt2, curve);
+    ext_0086EAF0(pt1, pt2, pt_sum, curve);
+
+    ext_0086F050(reinterpret_cast<const uint32_t*>(pt_sum), x_limbs);
+    ext_0086F050(reinterpret_cast<const uint32_t*>(sig_bytes), r_limbs);
+    ext_0086F050(reinterpret_cast<const uint32_t*>(curve_bytes + 0x52), order_limbs);
+
+    ext_0086F160(r_limbs, x_limbs, tmp_limbs);
+    while ((tmp_limbs[0] & 0x8000u) != 0) {
+        ext_0086F120(order_limbs, tmp_limbs, tmp_limbs);
+    }
+
+    ext_0086F240(tmp_limbs, order_limbs, quot, rem1);
+
+    ext_0086C210(msg, msg_len, tmp_limbs);
+    ext_0086F240(tmp_limbs, order_limbs, quot, rem2);
+
+    ext_0086F000(tmp_limbs);
+    ext_0086F160(rem2, rem1, tmp_limbs);
+    while ((tmp_limbs[0] & 0x8000u) != 0) {
+        ext_0086F120(order_limbs, tmp_limbs, tmp_limbs);
+    }
+
+    for (int i = 19; i >= 0; --i) {
+        if (tmp_limbs[i] != 0) {
+            return 0;
+        }
+    }
+    return 1;
+}
+} // namespace lift_0086C4B0
+
+// [0x0086C680]
+namespace lift_0086C680 {
+// @name ec_gf2_derive_shared_secret
+// @summary Computes an elliptic curve shared secret / point operation over GF(2^158) using scalar multiplication and modular arithmetic.
+// @field CurveParams +0x52 uint32_t[5] order_or_modulus
+
+
+void ext_0086B220(const void* src, void* dst);
+void ext_0086F050(const uint32_t* src, uint32_t* dst);
+void ext_0086F1A0(const uint32_t* a, const uint32_t* b, uint32_t* out);
+void ext_0086F120(const uint32_t* a, const uint32_t* b, uint32_t* out);
+void ext_0086F240(const uint32_t* dividend, const uint32_t* divisor, uint32_t* quotient, uint32_t* remainder);
+void ext_0086F0A0(const uint32_t* src, uint32_t* dst);
+void ext_0086EE60(const void* scalar_ptr, const void* base_pt, void* out_pt, const void* curve);
+void ext_0086EAF0(const void* pt1, const void* pt2, void* out_pt, const void* curve);
+
+void fn_0086C680(
+    const void* curve,
+    const uint32_t* arg2,
+    const uint32_t* arg3,
+    const void* base_pt,
+    const void* pt_in,
+    void* out_secret)
+{
+    uint32_t scalar_a[5];
+    uint32_t scalar_b[5];
+    uint8_t pt_tmp1[40];
+    uint8_t pt_tmp2[40];
+    uint32_t packed_rem[5];
+
+    uint32_t limbs_a[20];
+    uint32_t limbs_b[20];
+    uint32_t limbs_c[20];
+    uint32_t limbs_mod[20];
+    uint32_t limbs_prod[20];
+    uint32_t limbs_quot[20];
+    uint32_t limbs_rem[20];
+
+    ext_0086B220(reinterpret_cast<const uint8_t*>(arg3) + 0x14, scalar_a);
+    for (int i = 0; i < 3; ++i) {
+        scalar_a[i] = 0;
+    }
+    scalar_a[3] = (scalar_a[3] & 0x7FFFU) | 0x8000U;
+    ext_0086F050(scalar_a, limbs_a);
+
+    ext_0086B220(pt_in, scalar_b);
+    for (int i = 0; i < 3; ++i) {
+        scalar_b[i] = 0;
+    }
+    scalar_b[3] = (scalar_b[3] & 0x7FFFU) | 0x8000U;
+
+    ext_0086F050(arg2, limbs_b);
+    ext_0086F050(arg3, limbs_c);
+    ext_0086F050(reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(curve) + 0x52), limbs_mod);
+
+    ext_0086F1A0(limbs_a, limbs_b, limbs_prod);
+    ext_0086F120(limbs_prod, limbs_c, limbs_prod);
+    ext_0086F240(limbs_prod, limbs_mod, limbs_quot, limbs_rem);
+    ext_0086F0A0(limbs_rem, packed_rem);
+
+    ext_0086EE60(scalar_b, base_pt, pt_tmp1, curve);
+    ext_0086EAF0(pt_in, pt_tmp1, pt_tmp2, curve);
+    ext_0086EE60(packed_rem, pt_tmp2, pt_tmp1, curve);
+    ext_0086B220(pt_tmp1, out_secret);
+}
+} // namespace lift_0086C680
