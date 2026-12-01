@@ -8949,3 +8949,77 @@ void __thiscall fn_0040ED60(void* self, uint32_t mode) {
     str_dtor(name);
 }
 } // namespace lift_0040ED60
+
+// [0x00403BA0]
+namespace lift_00403BA0 {
+extern void* ext_006A6E8C(void* dst, int32_t val, uint32_t size);
+extern int32_t __stdcall ext_006A3478(void* pfile, void* ppavi, void* psi);
+extern void __thiscall ext_00403290(void* self);
+extern void* __thiscall ext_00403560(void* self, const void* src);
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, const void* pThrowInfo);
+extern int32_t __stdcall ext_006A3472(void* hwnd, uint32_t uiFlags, int32_t nStreams, void* ppavi, void* plpOptions);
+extern int32_t __stdcall ext_006A346C(void* ppsCompressed, void* ppsSource, void* lpOptions, void* pclsidHandler);
+extern void* mem_00924FE4;
+
+// @name AviWriter::createVideoStream
+// @class AviWriter
+// @summary Creates an AVI video stream, optionally prompts for compression options, and creates the compressed stream.
+// @field AviWriter +0x46C void* avi_file
+// @field AviWriter +0x470 void* avi_stream
+// @field AviWriter +0x474 uint8_t[0x8C] stream_info
+// @field AviWriter +0x500 void* compressed_stream
+void __thiscall fn_00403BA0(void* self, int32_t width, int32_t height, uint32_t frame_count, void* hwnd, uint32_t fps, uint8_t show_options) {
+    uint8_t* base = reinterpret_cast<uint8_t*>(self);
+    uint8_t* stream_info = base + 0x474;
+    ext_006A6E8C(stream_info, 0, 0x8C);
+
+    *reinterpret_cast<uint32_t*>(base + 0x494) = frame_count;
+    *reinterpret_cast<uint32_t*>(base + 0x48C) = fps;
+    int32_t buf_size = (width * height) * 3;
+    *reinterpret_cast<int32_t*>(base + 0x4A8) = width;
+    *reinterpret_cast<uint32_t*>(stream_info) = 0x73646976; // 'vids'
+    *reinterpret_cast<uint32_t*>(base + 0x478) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x488) = 1;
+    *reinterpret_cast<uint32_t*>(base + 0x4A0) = 0xFFFFFFFF;
+    *reinterpret_cast<int32_t*>(base + 0x49C) = buf_size;
+    *reinterpret_cast<int32_t*>(base + 0x4B4) = height;
+
+    void* avi_file = *reinterpret_cast<void**>(base + 0x46C);
+    void** avi_stream_ptr = reinterpret_cast<void**>(base + 0x470);
+    int32_t hr = ext_006A3478(avi_file, avi_stream_ptr, stream_info);
+
+    using string_ctor_t = void(__thiscall*)(void* str, const char* s);
+    auto throw_error = [&](const char* msg) {
+        ext_00403290(self);
+        uint8_t str_buf[28]{};
+        reinterpret_cast<string_ctor_t>(mem_00924FE4)(str_buf, msg);
+        uint8_t exc_buf[40]{};
+        ext_00403560(exc_buf, str_buf);
+        *reinterpret_cast<uint32_t*>(exc_buf) = 0x00928F28;
+        ext_006A6DD2(exc_buf, reinterpret_cast<const void*>(0x009CE04C));
+    };
+
+    if (hr == static_cast<int32_t>(0x80044072)) {
+        throw_error(reinterpret_cast<const char*>(0x009296E8));
+    }
+
+    uint8_t opts[0x2C]{};
+    void* lpOptions = opts;
+    if (show_options != 0) {
+        int32_t ok = ext_006A3472(hwnd, 3, 1, avi_stream_ptr, &lpOptions);
+        if (ok != 1) {
+            throw_error(reinterpret_cast<const char*>(0x009296B4));
+        }
+    } else {
+        ext_006A6E8C(opts, 0, 0x2C);
+        *reinterpret_cast<uint32_t*>(opts + 0x04) = 0x64697663; // 'cvid'
+    }
+
+    hr = ext_006A346C(base + 0x500, *avi_stream_ptr, opts, nullptr);
+    if (hr == static_cast<int32_t>(0x80044065) || hr == static_cast<int32_t>(0x80044071)) {
+        throw_error(reinterpret_cast<const char*>(0x00929688));
+    } else if (hr == static_cast<int32_t>(0x80044067)) {
+        throw_error(reinterpret_cast<const char*>(0x00929658));
+    }
+}
+} // namespace lift_00403BA0

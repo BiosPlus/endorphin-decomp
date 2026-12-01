@@ -8,7 +8,10 @@
 // Recovered field layout for AviWriter:
 namespace lifted_layout {
 struct AviWriter_Fields {
-    // +0x46C void*                    avi_file  (evidence: 0x00403980)
+    // +0x46C void*                    avi_file  (evidence: 0x00403980, 0x00403BA0)
+    // +0x470 void*                    avi_stream  (evidence: 0x00403BA0)
+    // +0x474 uint8_t[0x8C]            stream_info  (evidence: 0x00403BA0)
+    // +0x500 void*                    compressed_stream  (evidence: 0x00403BA0)
     // +0x504 void*                    filename_cstr  (evidence: 0x00403980)
 };
 } // namespace lifted_layout
