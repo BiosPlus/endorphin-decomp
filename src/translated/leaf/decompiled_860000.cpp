@@ -5044,3 +5044,70 @@ int32_t sub_00868E70(const uint32_t* in, uint32_t* out, const uint32_t* rk, int3
     return 0;
 }
 } // namespace lift_00868E70
+
+// [0x0086DF60]
+namespace lift_0086DF60 {
+// @name Blowfish_Decrypt
+// @summary Decrypts an 8-byte block in-place using Blowfish with optional endianness byte-swapping.
+// @field BlowfishCtx +0x00 uint32_t[18] P
+// @field BlowfishCtx +0x48 uint32_t[4][256] S
+
+extern uint8_t mem_00AC4A88[];
+
+static inline uint32_t bswap32_portable(uint32_t v) {
+    uint32_t t = (v >> 16) | (v << 16);
+    return ((t >> 8) & 0x00FF00FFu) | ((t & 0x00FF00FFu) << 8);
+}
+
+static inline uint32_t blowfish_f(const uint32_t* s, uint32_t x) {
+    uint32_t a = (x >> 24) & 0xFFu;
+    uint32_t b = (x >> 16) & 0xFFu;
+    uint32_t c = (x >> 8) & 0xFFu;
+    uint32_t d = x & 0xFFu;
+    uint32_t s0 = s[a];
+    uint32_t s1 = s[256 + b];
+    uint32_t s2 = s[512 + c];
+    uint32_t s3 = s[768 + d];
+    return ((s0 + s1) ^ s2) + s3;
+}
+
+extern uint32_t sub_0086DF60(void* ctx, uint32_t* block) {
+    const uint32_t* p = reinterpret_cast<const uint32_t*>(ctx);
+    const uint32_t* s = p + 18;
+
+    uint32_t flag = *reinterpret_cast<const uint32_t*>(mem_00AC4A88);
+    if ((flag & 0xFF00u) != 0x2300u) {
+        block[0] = bswap32_portable(block[0]);
+        block[1] = bswap32_portable(block[1]);
+    }
+
+    uint32_t l = block[0] ^ p[17];
+    uint32_t r = block[1];
+
+    for (int i = 16; i >= 2; i -= 2) {
+        r ^= blowfish_f(s, l) ^ p[i];
+        l ^= blowfish_f(s, r) ^ p[i - 1];
+    }
+
+    // Note: loop above handles i=16,15 down to i=2,1.
+    // After i=1, l is updated with p[1], and r is final.
+    // Wait: let's double check!
+    // i=16: r ^= F(l) ^ p[16]; l ^= F(r) ^ p[15];
+    // ...
+    // i=2:  r ^= F(l) ^ p[2];  l ^= F(r) ^ p[1];
+    // Then:
+    uint32_t out0 = p[0] ^ r;
+    uint32_t out1 = l;
+
+    block[0] = out0;
+    block[1] = out1;
+
+    uint32_t flag2 = *reinterpret_cast<const uint32_t*>(mem_00AC4A88);
+    if ((flag2 & 0xFF00u) != 0x2300u) {
+        block[0] = bswap32_portable(block[0]);
+        block[1] = bswap32_portable(block[1]);
+    }
+
+    return out0;
+}
+} // namespace lift_0086DF60
