@@ -10410,3 +10410,22 @@ void fn_00556AE0(void* self, void* arg_a, void* arg_b) {
     dtorKey(&key);
 }
 } // namespace lift_00556AE0
+
+// [0x005576F0] sub_005576F0 (20 bytes)
+namespace lift_005576F0 {
+// Known callee 0x00556AE0: Unknown::refreshKeyedNodesAndNotify_00556AE0 (Flushes the lowest-key sub-list of the keyed container at +0x438/+0x42C (clearing per-node flags), notifies arg_b, resolves a named object from arg_a, then for each index >= 1 clears sub-list flags, recomputes transforms, and conditionally updates subtree transforms.)
+extern void ext_00556AE0(void* self, void* arg_a, void* arg_b);
+
+// @name Unknown::forwardKeyedFieldsTo_005576F0
+// @class Unknown
+// @summary Forwards the dwords at +0x418 and +0x420 of this object to refreshKeyedNodesAndNotify_00556AE0 along with this.
+// @field Unknown +0x418 uint32_t field_0x418
+// @field Unknown +0x420 uint32_t field_0x420
+void fn_005576F0(void* self) {
+    // asm: eax = [self+0x420]; edx = [self+0x418]; push eax; push edx; call 0x556AE0
+    // so callee arg_a = [self+0x418], arg_b = [self+0x420].
+    void* argA = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x418)));
+    void* argB = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x420)));
+    ext_00556AE0(self, argA, argB);
+}
+} // namespace lift_005576F0
