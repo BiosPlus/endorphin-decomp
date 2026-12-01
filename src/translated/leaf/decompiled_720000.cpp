@@ -7870,3 +7870,259 @@ void fn_0072A990(void* self, void* a1, int32_t a2, void* a3, [[maybe_unused]] vo
     ext_0078D2D0(obj144);
 }
 } // namespace lift_0072A990
+
+// [0x00720260]
+namespace lift_00720260 {
+// @name Unknown::dispatchCombineOp
+// @class Unknown
+// @summary Dispatches one of four array/rotation combination operations based on field +0x54.
+// @field Unknown +0x54 uint32_t field_0x54
+
+void ext_0071FCC0(void* self, double* dst, const double* a, const double* b);
+void ext_0071FD10(void* self, double* out, const double* a, const double* b);
+void ext_0071FD60(void* unused, double* out, const double* a, const double* b);
+double* ext_00720170(void* unused, double* dst, const double* a, const double* b);
+
+void fn_00720260(void* self, double* dst, const double* a, const double* b) {
+    uint32_t mode = lift_field<uint32_t>(self, 0x54);
+    switch (mode) {
+    case 0:
+        ext_0071FCC0(self, dst, a, b);
+        break;
+    case 1:
+        ext_0071FD10(self, dst, a, b);
+        break;
+    case 2:
+        ext_0071FD60(self, dst, a, b);
+        break;
+    case 3:
+        ext_00720170(self, dst, a, b);
+        break;
+    default:
+        break;
+    }
+}
+} // namespace lift_00720260
+
+// [0x0072A850]
+namespace lift_0072A850 {
+extern void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+extern int32_t __thiscall ext_006CD320(void* self);
+extern uint32_t __thiscall ext_0070CE90(void* self, int32_t index);
+extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+extern void __thiscall ext_0070CEF0(void* self);
+extern int32_t __thiscall ext_006D7A90(void* self);
+extern void __thiscall ext_0072A990(void* self, void* arr1, int32_t val1, void* arr2, int32_t val2, void* arg3);
+extern void __thiscall ext_0070CED0(void* self, uint32_t value);
+extern void __thiscall ext_006D2160(void* self);
+
+// @name Unknown::rebuildAndNormalizeLinks
+// @class Unknown
+// @summary Copies entries from arg1 into a temporary array, notifies self->field_0x00 of arg2's entries, resets arg2, calls buildLinksAndNormalizeSubtables, and repopulates arg2.
+// @field Unknown +0x00 void* field_0x00
+void __thiscall sub_0072A850(void* self, void* arg1, void* arg2, void* arg3) {
+    uint8_t arr1[0x18];
+    uint8_t arr2[0x18];
+
+    ext_006D2130(arr1, 0x10, 4);
+    *reinterpret_cast<void**>(arr1 + 0x14) = arr1 + 0x10;
+
+    ext_006D2130(arr2, 0x10, 4);
+    *reinterpret_cast<void**>(arr2 + 0x14) = arr2 + 0x10;
+
+    int32_t count1 = ext_006CD320(arg1);
+    for (int32_t i = 0; i < count1; ++i) {
+        uint32_t val = ext_0070CE90(arg1, i);
+        int32_t idx = *reinterpret_cast<int32_t*>(arr1);
+        ext_006D2170(arr1, idx, &val);
+    }
+
+    int32_t count2 = ext_006CD320(arg2);
+    for (int32_t i = 0; i < count2; ++i) {
+        uint32_t entry = ext_0070CE90(arg2, i);
+        void* obj = lift_field<void*>(self, 0x00);
+        void** vtable = *reinterpret_cast<void***>(obj);
+        using VFunc = void(__thiscall*)(void*, uint32_t);
+        reinterpret_cast<VFunc>(vtable[0x7c / 4])(obj, entry);
+    }
+
+    ext_0070CEF0(arg2);
+
+    int32_t val1 = ext_006D7A90(arg1);
+    int32_t val2 = ext_006D7A90(arg2);
+    ext_0072A990(self, arr1, val1, arr2, val2, arg3);
+
+    int32_t count_out = *reinterpret_cast<int32_t*>(arr2);
+    if (count_out > 0) {
+        uint32_t* data = *reinterpret_cast<uint32_t**>(arr2 + 0x10);
+        for (int32_t i = 0; i < count_out; ++i) {
+            ext_0070CED0(arg2, data[i]);
+        }
+    }
+
+    ext_006D2160(arr2);
+    ext_006D2160(arr1);
+}
+} // namespace lift_0072A850
+
+// [0x0072F230]
+namespace lift_0072F230 {
+// @name SceneWriter::writeHeaderAndTakes
+// @class SceneWriter
+// @summary Writes the FBX Summary (version, template, password protection, content counts), SceneInfo, and Takes sections, then finalizes the writer.
+// @field SceneWriter +0xAC void* writerWrapper
+// @field SceneWriter +0xB4 void* sceneConfig
+
+
+struct Temp4C {
+    uint8_t data[0x4C];
+};
+
+    uint8_t ext_007254A0(void* self, uint32_t arg0);
+    void* ext_00728D30(void* self);
+    void* ext_006E7470(void* self);
+    void ext_007275F0(void* self, const char* name);
+    void ext_00728410(void* self);
+    void ext_00727C80(void* self, int32_t val);
+    void ext_007283B0(void* self);
+    void* ext_006B9DA0(void* self, int32_t value);
+    void ext_00724BF0(void* self, const char* name, Temp4C temp);
+    int32_t ext_0072CED0(void* self, int32_t idx);
+    void ext_007284D0(void* self);
+    void ext_0072FB20(void* self, void* info);
+    int32_t ext_006E7460(void* self);
+    void ext_007279A0(void* self, int32_t val);
+    uint8_t ext_006B9950(void* self);
+    void ext_00728200(void* self, int64_t val1, int64_t val2);
+    int32_t ext_006F9DA0(void* self);
+    uint8_t ext_0072F760(void* self, int32_t arg);
+    uint8_t ext_00725940(void* self);
+
+    extern const char mem_00AAD320[];
+    extern const char mem_00AACD0C[];
+    extern const char mem_00AAD314[];
+    extern const char mem_00AAD300[];
+    extern const char mem_00AAD2F0[];
+    extern const char mem_00AAD264[];
+    extern const char mem_00AAD250[];
+    extern const char mem_00AAA374[];
+    extern const char mem_00AAA380[];
+    extern const char mem_00AAD21C[];
+    extern const char mem_00AAD214[];
+    extern const char mem_00AAD2D0[];
+    extern const char mem_00AAD2C8[];
+    extern const char mem_00AAD2C0[];
+    extern const char mem_00AAD2A8[];
+    extern const char mem_00AAD29C[];
+    extern const char mem_00AAD28C[];
+
+static inline void* get_writer(void* self) {
+    return static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+}
+
+static inline void write_int_entry(void* writer, const char* name, int32_t val) {
+    ext_007275F0(writer, name);
+    ext_00727C80(writer, val);
+    ext_007283B0(writer);
+}
+
+uint8_t __thiscall fn_0072F230(void* self, uint32_t arg0) {
+    if (!ext_007254A0(get_writer(self), arg0)) {
+        ext_006E7470(ext_00728D30(get_writer(self)));
+        return 0;
+    }
+
+    ext_007275F0(get_writer(self), mem_00AAD320);
+    ext_00728410(get_writer(self));
+
+    write_int_entry(get_writer(self), mem_00AACD0C, 0x65);
+
+    void* cfg = lift_field<void*>(self, 0xB4);
+    write_int_entry(get_writer(self), mem_00AAD314, lift_field<uint8_t>(cfg, 0x1A8));
+
+    cfg = lift_field<void*>(self, 0xB4);
+    write_int_entry(get_writer(self), mem_00AAD300, lift_field<uint8_t>(cfg, 0x158));
+
+    ext_007275F0(get_writer(self), mem_00AAD2F0);
+    ext_00728410(get_writer(self));
+
+    Temp4C temp{};
+    ext_006B9DA0(&temp, 0x64);
+    ext_00724BF0(get_writer(self), mem_00AACD0C, temp);
+
+    const char* const content_names[6] = {
+        mem_00AAD264,
+        mem_00AAD250,
+        mem_00AAA374,
+        mem_00AAA380,
+        mem_00AAD21C,
+        mem_00AAD214,
+    };
+    for (int32_t i = 0; i < 6; ++i) {
+        int32_t count = ext_0072CED0(lift_field<void*>(self, 0xB4), i);
+        write_int_entry(get_writer(self), content_names[i], count);
+    }
+
+    ext_007284D0(get_writer(self));
+    ext_007283B0(get_writer(self));
+
+    void* scene_info = lift_field<void*>(lift_field<void*>(self, 0xB4), 0x154);
+    if (scene_info) {
+        ext_0072FB20(self, scene_info);
+    }
+
+    ext_007275F0(get_writer(self), mem_00AAD2D0);
+    ext_00728410(get_writer(self));
+
+    write_int_entry(get_writer(self), mem_00AACD0C, 0x65);
+
+    int32_t current_take = ext_006E7460(static_cast<uint8_t*>(lift_field<void*>(self, 0xB4)) + 0x108);
+    void* writer = get_writer(self);
+    ext_007275F0(writer, mem_00AAD2C8);
+    ext_007279A0(writer, current_take);
+    ext_007283B0(writer);
+
+    int32_t take_count = lift_field<int32_t>(lift_field<void*>(self, 0xB4), 0xF0);
+    for (int32_t i = 0; i < take_count; ++i) {
+        void* take = lift_field<void**>(lift_field<void*>(self, 0xB4), 0x100)[i];
+        ext_007275F0(get_writer(self), mem_00AAD2C0);
+        ext_007279A0(get_writer(self), ext_006E7460(take));
+        ext_00728410(get_writer(self));
+
+        uint8_t* comments_obj = static_cast<uint8_t*>(take) + 0x98;
+        if (!ext_006B9950(comments_obj)) {
+            int32_t comments = ext_006E7460(comments_obj);
+            writer = get_writer(self);
+            ext_007275F0(writer, mem_00AAD2A8);
+            ext_007279A0(writer, comments);
+            ext_007283B0(writer);
+        }
+
+        int64_t* local_time = reinterpret_cast<int64_t*>(static_cast<uint8_t*>(take) + 0xE8);
+        writer = get_writer(self);
+        ext_007275F0(writer, mem_00AAD29C);
+        ext_00728200(writer, local_time[0], local_time[1]);
+        ext_007283B0(writer);
+
+        int64_t* ref_time = reinterpret_cast<int64_t*>(static_cast<uint8_t*>(take) + 0xF8);
+        writer = get_writer(self);
+        ext_007275F0(writer, mem_00AAD28C);
+        ext_00728200(writer, ref_time[0], ref_time[1]);
+        ext_007283B0(writer);
+
+        if (ext_006F9DA0(take)) {
+            ext_0072F760(self, ext_006F9DA0(take));
+        }
+
+        ext_007284D0(get_writer(self));
+        ext_007283B0(get_writer(self));
+    }
+
+    ext_007284D0(get_writer(self));
+    ext_007283B0(get_writer(self));
+    ext_007284D0(get_writer(self));
+    ext_007283B0(get_writer(self));
+    ext_00725940(get_writer(self));
+    return 1;
+}
+} // namespace lift_0072F230
