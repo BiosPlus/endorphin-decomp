@@ -6271,3 +6271,115 @@ L_393:
     return 0;
 }
 } // namespace lift_007DEF80
+
+// [0x007D3A50]
+namespace lift_007D3A50 {
+extern void ext_007CE490(int32_t row, void* self, const void* src);
+extern const float mem_0093F7B8;
+extern const double mem_00993830;
+extern const float mem_0093C1A8;
+extern const float mem_0099D148;
+
+// @name Unknown::setupConstraintRows_007D3A50
+// @class Unknown
+// @summary Initializes 3 strided constraint rows, transforms vectors, and sets bounds.
+// @field Unknown +0x00 void* field_0x00
+// @field Unknown +0x04 int32_t field_0x04
+// @field Unknown +0x28 float* field_0x28
+// @field Unknown +0x2c int32_t field_0x2c
+// @field Unknown +0x34 float* field_0x34
+// @field Unknown +0x38 int32_t field_0x38
+// @field Unknown +0x40 float* field_0x40
+// @field Unknown +0x44 int32_t field_0x44
+void fn_007D3A50(
+    void* self,
+    const void* matA,
+    const void* matB,
+    const float* vecA,
+    const float* vecB,
+    int32_t flag,
+    const void* src)
+{
+    ext_007CE490(0, self, src);
+    ext_007CE490(1, self, src);
+    ext_007CE490(2, self, src);
+
+    uint8_t* table = *reinterpret_cast<uint8_t**>(self);
+    int32_t rowIdx = *reinterpret_cast<int32_t*>(static_cast<uint8_t*>(self) + 0x04);
+    uint8_t* rowPtr = table + (rowIdx << 6);
+
+    *reinterpret_cast<float*>(rowPtr + 0x00) = 1.0f;
+    *reinterpret_cast<float*>(rowPtr + 0x44) = 1.0f;
+    *reinterpret_cast<float*>(rowPtr + 0x88) = 1.0f;
+
+    const float* matAf = static_cast<const float*>(matA);
+    float tmpA[4];
+    for (int32_t i = 0; i < 4; ++i) {
+        float acc = matAf[i] * vecA[0] + 0.0f;
+        acc = acc + matAf[4 + i] * vecA[1];
+        acc = acc + matAf[8 + i] * vecA[2];
+        tmpA[i] = acc;
+    }
+
+    *reinterpret_cast<float*>(rowPtr + 0x10) = 0.0f;
+    *reinterpret_cast<float*>(rowPtr + 0x14) = tmpA[2];
+    *reinterpret_cast<float*>(rowPtr + 0x18) = -tmpA[1];
+    *reinterpret_cast<float*>(rowPtr + 0x50) = -tmpA[2];
+    *reinterpret_cast<float*>(rowPtr + 0x54) = 0.0f;
+    *reinterpret_cast<float*>(rowPtr + 0x58) = tmpA[0];
+    *reinterpret_cast<float*>(rowPtr + 0x90) = tmpA[2];
+    *reinterpret_cast<float*>(rowPtr + 0x94) = -tmpA[0];
+    *reinterpret_cast<float*>(rowPtr + 0x98) = 0.0f;
+
+    float* arr28 = *reinterpret_cast<float**>(static_cast<uint8_t*>(self) + 0x28);
+    int32_t idx2c = *reinterpret_cast<int32_t*>(static_cast<uint8_t*>(self) + 0x2c);
+
+    if (flag == 0) {
+        arr28[idx2c + 0] = (tmpA[0] + matAf[12]) - vecB[0];
+        arr28[idx2c + 1] = (tmpA[1] + matAf[13]) - vecB[1];
+        arr28[idx2c + 2] = (tmpA[2] + matAf[14]) - vecB[2];
+    } else {
+        float negOne = mem_0093F7B8;
+        *reinterpret_cast<float*>(rowPtr + 0x20) = negOne;
+        *reinterpret_cast<float*>(rowPtr + 0x64) = negOne;
+        *reinterpret_cast<float*>(rowPtr + 0xa8) = negOne;
+
+        const float* matBf = static_cast<const float*>(matB);
+        float tmpB[4];
+        for (int32_t i = 0; i < 4; ++i) {
+            float acc = matBf[i] * vecB[0] + 0.0f;
+            acc = acc + matBf[4 + i] * vecB[1];
+            acc = acc + matBf[8 + i] * vecB[2];
+            tmpB[i] = acc;
+        }
+
+        double dNegOne = mem_00993830;
+        *reinterpret_cast<float*>(rowPtr + 0x30) = 0.0f;
+        *reinterpret_cast<float*>(rowPtr + 0x34) = static_cast<float>(static_cast<double>(tmpB[2]) * dNegOne);
+        *reinterpret_cast<float*>(rowPtr + 0x38) = static_cast<float>(static_cast<double>(-tmpB[1]) * dNegOne);
+        *reinterpret_cast<float*>(rowPtr + 0x70) = static_cast<float>(static_cast<double>(-tmpB[2]) * dNegOne);
+        *reinterpret_cast<float*>(rowPtr + 0x74) = 0.0f;
+        *reinterpret_cast<float*>(rowPtr + 0x78) = static_cast<float>(static_cast<double>(tmpB[0]) * dNegOne);
+        *reinterpret_cast<float*>(rowPtr + 0xb0) = static_cast<float>(static_cast<double>(tmpB[1]) * dNegOne);
+        *reinterpret_cast<float*>(rowPtr + 0xb4) = static_cast<float>(static_cast<double>(-tmpB[0]) * dNegOne);
+        *reinterpret_cast<float*>(rowPtr + 0xb8) = 0.0f;
+
+        arr28[idx2c + 0] = (matAf[12] + tmpA[0]) - (matBf[12] + tmpB[0]);
+        arr28[idx2c + 1] = (matAf[13] + tmpA[1]) - (matBf[13] + tmpB[1]);
+        arr28[idx2c + 2] = (matAf[14] + tmpA[2]) - (matBf[14] + tmpB[2]);
+    }
+
+    float* arr34 = *reinterpret_cast<float**>(static_cast<uint8_t*>(self) + 0x34);
+    int32_t idx38 = *reinterpret_cast<int32_t*>(static_cast<uint8_t*>(self) + 0x38);
+    float* arr40 = *reinterpret_cast<float**>(static_cast<uint8_t*>(self) + 0x40);
+    int32_t idx44 = *reinterpret_cast<int32_t*>(static_cast<uint8_t*>(self) + 0x44);
+
+    float minBound = mem_0093C1A8;
+    float maxBound = mem_0099D148;
+
+    for (int32_t i = 0; i < 3; ++i) {
+        arr34[idx38 + i] = minBound;
+        arr40[idx44 + i] = maxBound;
+    }
+}
+} // namespace lift_007D3A50
