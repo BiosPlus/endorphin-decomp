@@ -2170,3 +2170,76 @@ extern void __thiscall fn_007597A0(void* self, void* arg0, int32_t arg1, int32_t
     ext_007283B0(get_serializer());
 }
 } // namespace lift_007597A0
+
+// [0x00759EC0]
+namespace lift_00759EC0 {
+extern int32_t ext_00715550(void* self);
+extern void ext_007275F0(void* self, uint32_t arg);
+extern void ext_00728410(void* self);
+extern void ext_00727FE0(void* self, double val);
+extern void ext_007283B0(void* self);
+extern void ext_007279A0(void* self, uint32_t v);
+extern void* ext_006BC440(void* self, int32_t index);
+extern uint32_t ext_006BADB0(void* self);
+extern void ext_00727C80(void* self, int32_t val);
+extern void ext_007284D0(void* self);
+
+// @name Unknown::writeSequence_00759EC0
+// @class Unknown
+// @summary Serializes a sequence of items from arg to the subobject at this+0xAC+4 if count > 0.
+// @field Unknown +0xAC void* field_0xAC
+void fn_00759EC0(void* self, void* arg) {
+    int32_t count = ext_00715550(arg);
+    if (count == 0) {
+        return;
+    }
+
+    ext_007275F0(lift_field<uint8_t*>(self, 0xAC) + 4, 0x00AAD230u);
+    ext_00728410(lift_field<uint8_t*>(self, 0xAC) + 4);
+
+    void* sub = lift_field<uint8_t*>(self, 0xAC) + 4;
+    ext_007275F0(sub, 0x00AACD0Cu);
+    ext_00727FE0(sub, 4.0);
+    ext_007283B0(sub);
+
+    ext_007275F0(lift_field<uint8_t*>(self, 0xAC) + 4, 0x00AAD228u);
+    ext_007279A0(lift_field<uint8_t*>(self, 0xAC) + 4, 0x00AAE984u);
+    ext_00728410(lift_field<uint8_t*>(self, 0xAC) + 4);
+
+    for (int32_t i = 0; i < count; ++i) {
+        ext_007275F0(lift_field<uint8_t*>(self, 0xAC) + 4, 0x00AAD21Cu);
+        void* item = ext_006BC440(arg, i);
+        uint32_t strVal = ext_006BADB0(item);
+        ext_007279A0(lift_field<uint8_t*>(self, 0xAC) + 4, strVal);
+        ext_00728410(lift_field<uint8_t*>(self, 0xAC) + 4);
+
+        sub = lift_field<uint8_t*>(self, 0xAC) + 4;
+        ext_007275F0(sub, 0x00AA8E24u);
+        ext_007279A0(sub, 0x00AAA374u);
+        ext_007283B0(sub);
+
+        sub = lift_field<uint8_t*>(self, 0xAC) + 4;
+        ext_007275F0(sub, 0x00AAD91Cu);
+        ext_00727C80(sub, 1);
+        ext_007283B0(sub);
+
+        sub = lift_field<uint8_t*>(self, 0xAC) + 4;
+        ext_007275F0(sub, 0x00AAE97Cu);
+        ext_007279A0(sub, 0x00AAB3D8u);
+        ext_007283B0(sub);
+
+        sub = lift_field<uint8_t*>(self, 0xAC) + 4;
+        ext_007275F0(sub, 0x00AAE970u);
+        ext_007279A0(sub, 0x00AAA374u);
+        ext_007283B0(sub);
+
+        ext_007284D0(lift_field<uint8_t*>(self, 0xAC) + 4);
+        ext_007283B0(lift_field<uint8_t*>(self, 0xAC) + 4);
+    }
+
+    ext_007284D0(lift_field<uint8_t*>(self, 0xAC) + 4);
+    ext_007283B0(lift_field<uint8_t*>(self, 0xAC) + 4);
+    ext_007284D0(lift_field<uint8_t*>(self, 0xAC) + 4);
+    ext_007283B0(lift_field<uint8_t*>(self, 0xAC) + 4);
+}
+} // namespace lift_00759EC0
