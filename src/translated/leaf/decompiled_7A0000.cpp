@@ -4500,3 +4500,179 @@ extern uint32_t fn_007AF360(void* tif) {
     return 1;
 }
 } // namespace lift_007AF360
+
+// [0x007AD1C0]
+namespace lift_007AD1C0 {
+extern void ext_007AA510(uint32_t idx);
+extern void ext_007ACB50(void* self, uint32_t mask);
+
+extern uint8_t mem_00B61218;
+extern uint8_t mem_00B61219;
+extern uintptr_t mem_00925208;
+extern uint8_t mem_00998881;
+extern uint32_t mem_009989B8;
+extern uint16_t mem_009989BA;
+extern uint32_t mem_009989BC;
+extern uint32_t mem_009989C0;
+extern uint32_t mem_009989C4;
+
+// @name initOrResetStruct_007AD1C0
+// @summary Allocates (if null) and initializes a 0x14c-byte structure and its optional slots based on flags.
+// @field Struct007AD1C0 +0x00 uint8_t field_0x00
+// @field Struct007AD1C0 +0x0b uint8_t field_0x0b
+// @field Struct007AD1C0 +0x0c uint8_t field_0x0c
+// @field Struct007AD1C0 +0x0d uint8_t field_0x0d
+// @field Struct007AD1C0 +0x0e uint8_t field_0x0e
+// @field Struct007AD1C0 +0x0f uint8_t field_0x0f
+// @field Struct007AD1C0 +0x10 uint8_t field_0x10
+// @field Struct007AD1C0 +0x11 uint8_t field_0x11
+// @field Struct007AD1C0 +0x12 uint16_t field_0x12
+// @field Struct007AD1C0 +0x14 uint32_t field_0x14
+// @field Struct007AD1C0 +0x18 uint16_t field_0x18
+// @field Struct007AD1C0 +0x1c uint32_t field_0x1c
+// @field Struct007AD1C0 +0x20 uint16_t field_0x20
+// @field Struct007AD1C0 +0x24 uint32_t field_0x24
+// @field Struct007AD1C0 +0x28 uint8_t field_0x28
+// @field Struct007AD1C0 +0x2c uint16_t field_0x2c
+// @field Struct007AD1C0 +0x30 uint32_t field_0x30
+// @field Struct007AD1C0 +0x34 uint32_t field_0x34
+// @field Struct007AD1C0 +0x38 uint32_t field_0x38
+// @field Struct007AD1C0 +0x3c uint32_t field_0x3c
+// @field Struct007AD1C0 +0x40 uint32_t field_0x40
+// @field Struct007AD1C0 +0x44 uint32_t field_0x44
+// @field Struct007AD1C0 +0x48 uint32_t field_0x48
+// @field Struct007AD1C0 +0x4c uint32_t field_0x4c
+// @field Struct007AD1C0 +0x50 uint32_t field_0x50
+// @field Struct007AD1C0 +0x54 uint32_t field_0x54
+// @field Struct007AD1C0 +0x58 uint32_t field_0x58
+// @field Struct007AD1C0 +0x5c uint32_t field_0x5c
+// @field Struct007AD1C0 +0x60 uint32_t field_0x60
+// @field Struct007AD1C0 +0x64 uint32_t field_0x64
+// @field Struct007AD1C0 +0x68 uint32_t field_0x68
+// @field Struct007AD1C0 +0x6c uint32_t field_0x6c
+// @field Struct007AD1C0 +0x70 uint32_t field_0x70
+// @field Struct007AD1C0 +0x74 uint32_t field_0x74
+// @field Struct007AD1C0 +0x78 uint32_t field_0x78
+// @field Struct007AD1C0 +0x7c uint32_t field_0x7c
+// @field Struct007AD1C0 +0x80 uint32_t field_0x80
+// @field Struct007AD1C0 +0x84 uint32_t[12] field_0x84
+// @field Struct007AD1C0 +0xb4 uint16_t field_0xb4
+// @field Struct007AD1C0 +0xb8 uint32_t field_0xb8
+// @field Struct007AD1C0 +0xbc uint32_t field_0xbc
+// @field Struct007AD1C0 +0xc0 uint8_t field_0xc0
+// @field Struct007AD1C0 +0xc1 uint8_t field_0xc1
+// @field Struct007AD1C0 +0x127 uint8_t field_0x127
+// @field Struct007AD1C0 +0x128 uint16_t field_0x128
+// @field Struct007AD1C0 +0x12c uint32_t field_0x12c
+// @field Struct007AD1C0 +0x134 uint32_t field_0x134
+// @field Struct007AD1C0 +0x138 uint8_t field_0x138
+// @field Struct007AD1C0 +0x148 uint32_t field_0x148
+void fn_007AD1C0(void** out_obj, uint16_t arg1, uint16_t arg2, uint32_t flags) {
+    if (out_obj == nullptr) {
+        ext_007AA510(2);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    uint8_t* obj = static_cast<uint8_t*>(*out_obj);
+    if (obj == nullptr) {
+        using malloc_fn = void* (*)(size_t);
+        obj = static_cast<uint8_t*>(reinterpret_cast<malloc_fn>(mem_00925208)(0x14c));
+        if (obj == nullptr) {
+            ext_007AA510(1);
+            if (mem_00B61219 == 0) {
+                return;
+            }
+        }
+        *out_obj = obj;
+        lift_field<uint32_t>(obj, 0x14) = 0;
+        lift_field<uint32_t>(obj, 0x24) = 0;
+        lift_field<uint32_t>(obj, 0x1c) = 0;
+        lift_field<uint32_t>(obj, 0xb8) = 0;
+        lift_field<uint32_t>(obj, 0x12c) = 0;
+        lift_field<uint32_t>(obj, 0xbc) = 0;
+        lift_field<uint32_t>(obj, 0x148) = 0;
+    }
+
+    lift_field<uint8_t>(obj, 0x00) = 0;
+    lift_field<uint8_t>(obj, 0x0b) = mem_00998881;
+    lift_field<uint8_t>(obj, 0x0c) = mem_00998881;
+    lift_field<uint8_t>(obj, 0x0d) = mem_00998881;
+    lift_field<uint8_t>(obj, 0x0e) = mem_00998881;
+    lift_field<uint8_t>(obj, 0x10) = mem_00998881;
+    lift_field<uint8_t>(obj, 0x0f) = mem_00998881;
+    lift_field<uint16_t>(obj, 0x12) = arg1;
+    lift_field<uint8_t>(obj, 0x11) = mem_00998881;
+    lift_field<uint16_t>(obj, 0x20) = 0;
+    lift_field<uint16_t>(obj, 0x18) = 0;
+    lift_field<uint8_t>(obj, 0x28) = mem_00998881;
+
+    constexpr uint32_t kOneFloatBits = 0x3f800000u;
+    lift_field<uint32_t>(obj, 0x30) = kOneFloatBits;
+    lift_field<uint32_t>(obj, 0x34) = kOneFloatBits;
+    lift_field<uint32_t>(obj, 0x44) = kOneFloatBits;
+    lift_field<uint32_t>(obj, 0x48) = kOneFloatBits;
+    lift_field<uint32_t>(obj, 0x58) = kOneFloatBits;
+    lift_field<uint32_t>(obj, 0x78) = kOneFloatBits;
+    lift_field<uint32_t>(obj, 0x7c) = kOneFloatBits;
+    lift_field<uint32_t>(obj, 0x80) = kOneFloatBits;
+
+    lift_field<uint16_t>(obj, 0x2c) = 0;
+    lift_field<uint32_t>(obj, 0x38) = 0;
+    lift_field<uint32_t>(obj, 0x3c) = 0;
+    lift_field<uint32_t>(obj, 0x40) = 0;
+    lift_field<uint32_t>(obj, 0x4c) = 0;
+    lift_field<uint32_t>(obj, 0x50) = 0;
+    lift_field<uint32_t>(obj, 0x54) = 0;
+    lift_field<uint32_t>(obj, 0x5c) = 0;
+    lift_field<uint32_t>(obj, 0x60) = 0;
+    lift_field<uint32_t>(obj, 0x64) = 0;
+    lift_field<uint32_t>(obj, 0x68) = 0;
+    lift_field<uint32_t>(obj, 0x6c) = 0;
+    lift_field<uint32_t>(obj, 0x70) = 0;
+    lift_field<uint32_t>(obj, 0x74) = 0;
+
+    std::memset(obj + 0x84, 0, 0x30);
+
+    lift_field<uint16_t>(obj, 0x128) = 0;
+    lift_field<uint16_t>(obj, 0xb4) = arg2;
+    lift_field<uint8_t>(obj, 0xc0) = mem_00998881;
+
+    for (size_t i = 0; i < 6; ++i) {
+        lift_field<uint8_t>(obj, 0xc1 + i * 0x11) = 0;
+    }
+
+    lift_field<uint8_t>(obj, 0x127) = 0;
+    lift_field<uint32_t>(obj, 0x134) = 0;
+    lift_field<uint8_t>(obj, 0x138) = 0;
+
+    ext_007ACB50(obj, mem_009989BC | mem_009989B8);
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+        return;
+    }
+
+    uint16_t mask1 = mem_009989BA;
+    if ((mask1 & static_cast<uint16_t>(flags)) == mask1) {
+        lift_field<uint16_t>(obj, 0x20) = lift_field<uint16_t>(obj, 0x12);
+        ext_007ACB50(obj, mask1);
+        if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    uint32_t mask2 = mem_009989C4;
+    if ((static_cast<uint16_t>(mask2) & static_cast<uint16_t>(flags)) == static_cast<uint16_t>(mask2)) {
+        lift_field<uint16_t>(obj, 0x18) = lift_field<uint16_t>(obj, 0x12);
+        ext_007ACB50(obj, static_cast<uint16_t>(mask2));
+        if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    uint32_t mask3 = mem_009989C0;
+    if ((static_cast<uint16_t>(mask3) & static_cast<uint16_t>(flags)) == static_cast<uint16_t>(mask3)) {
+        ext_007ACB50(obj, mask3);
+    }
+}
+} // namespace lift_007AD1C0
