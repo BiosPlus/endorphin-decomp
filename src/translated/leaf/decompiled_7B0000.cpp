@@ -9285,3 +9285,57 @@ uint32_t fn_007B9D00(uint32_t tif, void* dir, const void* fip) {
     }
 }
 } // namespace lift_007B9D00
+
+// [0x007BD960] sub_007BD960 (118 bytes)
+namespace lift_007BD960 {
+static inline uint32_t& guest_u32(uint32_t addr) {
+    return *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(addr));
+}
+
+static inline uint8_t& guest_u8(uint32_t addr) {
+    return *reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(addr));
+}
+
+static inline uint32_t& field_u32(void* base, uintptr_t off) {
+    return *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(base) + off);
+}
+
+extern int32_t ext_007C1A30(void* strm_ptr, int32_t level, int32_t strategy);
+extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
+
+// @name ZIPVSetField
+// @class TIFFZipState
+// @summary Sets the ZIP compression level field (0x10015) on a TIFF ZIP codec state, updating active deflateParams or delegating other fields to the base vsetfield.
+// @field TIFFZipState +0x00 uint32_t field_0x00
+// @field TIFFZipState +0x08 uint32_t field_0x08
+// @field TIFFZipState +0x1CC uint32_t subobject
+// @field ZipSubObject +0x30 uint8_t zstream
+// @field ZipSubObject +0x48 uint32_t zstream_msg
+// @field ZipSubObject +0x68 uint32_t zip_quality
+// @field ZipSubObject +0x6C uint8_t state_flags
+// @field ZipSubObject +0x74 uint32_t base_vsetfield
+uint32_t fn_007BD960(void* self, uint32_t field, void* args) {
+    uint32_t sub = field_u32(self, 0x1CC);
+
+    if (field != 0x10015u) {
+        using BaseVSetFieldFn = uint32_t (*)(void*, uint32_t, void*);
+        auto base_fn = reinterpret_cast<BaseVSetFieldFn>(static_cast<uintptr_t>(guest_u32(sub + 0x74)));
+        return base_fn(self, field, args);
+    }
+
+    int32_t level = *reinterpret_cast<int32_t*>(args);
+    guest_u32(sub + 0x68) = static_cast<uint32_t>(level);
+
+    if (field_u32(self, 0x08) != 0 && (guest_u8(sub + 0x6C) & 0x1u) != 0) {
+        void* strm = reinterpret_cast<void*>(static_cast<uintptr_t>(sub + 0x30));
+        if (ext_007C1A30(strm, level, 0) != 0) {
+            uint32_t msg = guest_u32(sub + 0x48);
+            uint32_t name = field_u32(self, 0x00);
+            ext_0079B140(0x00999BC8u, 0x00AB2254u, name, msg);
+            return 0;
+        }
+    }
+
+    return 1;
+}
+} // namespace lift_007BD960
