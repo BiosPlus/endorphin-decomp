@@ -9258,3 +9258,60 @@ void fn_00472F70(void* self_v) {
     ext_0065C650(lock);
 }
 } // namespace lift_00472F70
+
+// [0x00473870] sub_00473870 (204 bytes)
+namespace lift_00473870 {
+extern uint8_t ext_0046F890(void* self);
+extern void ext_0065C640(void* self);
+extern uint32_t ext_004736F0(void* self);
+extern void ext_00472420(void* self);
+extern void ext_006622C0(void* self);
+extern void ext_00473280(void* self, uint32_t arg1);
+extern void ext_0065C650(void* self);
+extern uint32_t mem_00925134;
+
+// @name Unknown::startPlayback_00473870
+// @class Unknown
+// @summary Checks ext_0046F890, locks critical section at +0x154, marks +0x150 active, computes +0x15C via ext_004736F0, lazily initializes +0x30, refreshes range at +0xF8+0x6C, caches node +0x8 in +0x158, calls ext_00473280(self, 1), and unlocks.
+// @field Unknown +0x30 void* stageOrOwner
+// @field Unknown +0xF8 void* rangeOwner
+// @field Unknown +0x150 uint8_t isActive
+// @field Unknown +0x154 CriticalSectionLock csLock
+// @field Unknown +0x158 uint32_t cachedNodeValue
+// @field Unknown +0x15C uint32_t field_0x15C
+void fn_00473870(void* self) {
+    if (ext_0046F890(self) != 0) {
+        return;
+    }
+
+    uint8_t* csLock = static_cast<uint8_t*>(self) + 0x154;
+    ext_0065C640(csLock);
+
+    lift_field<uint8_t>(self, 0x150) = 1;
+    lift_field<uint32_t>(self, 0x15C) = ext_004736F0(self);
+
+    if (lift_field<void*>(self, 0x30) == nullptr) {
+        ext_00472420(self);
+    }
+
+    uint8_t* range = static_cast<uint8_t*>(lift_field<void*>(self, 0xF8)) + 0x6C;
+    ext_006622C0(range);
+
+    auto callInvalidParameter = []() {
+        reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+    };
+    if (lift_field<void*>(range, 0x8) == nullptr) {
+        callInvalidParameter();
+    }
+    uint8_t* first = lift_field<uint8_t*>(range, 0x8);
+    if (lift_field<uint8_t*>(range, 0xC) == lift_field<uint8_t*>(first, 0x4)) {
+        callInvalidParameter();
+    }
+    uint8_t* second = lift_field<uint8_t*>(range, 0xC);
+
+    lift_field<uint32_t>(self, 0x158) = lift_field<uint32_t>(second, 0x8);
+    ext_00473280(self, 1);
+
+    ext_0065C650(csLock);
+}
+} // namespace lift_00473870
