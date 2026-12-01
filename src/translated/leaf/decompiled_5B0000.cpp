@@ -4923,3 +4923,44 @@ extern void __thiscall fn_005B5B50(
     dtor(args);
 }
 } // namespace lift_005B5B50
+
+// [0x005B5BA0]
+namespace lift_005B5BA0 {
+extern uint8_t mem_0095F88C[];
+extern uint8_t mem_00924FE8[];
+void __fastcall ext_00661980(void* self);
+void* __thiscall ext_005B5990(void* self, const void* other);
+
+// @name Unknown::copyCtor_005B5BA0
+// @class Unknown
+// @summary Copy-constructs from another Unknown: installs vtable, default-constructs the string at +0x28, releases the owned object at +0x0c, then copy-assigns from other.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x04 uint8_t field_0x04
+// @field Unknown +0x0c void* field_0x0c
+// @field Unknown +0x28 uint8_t field_0x28
+
+void* __thiscall fn_005B5BA0(void* self, const void* other) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    ext_00661980(base);
+
+    base[0x04] = 1;
+    *reinterpret_cast<void**>(base + 0x00) = mem_0095F88C;
+    *reinterpret_cast<void**>(base + 0x0c) = nullptr;
+
+    // Default-construct the std::string at +0x28 through the imported ctor slot.
+    auto ctor = reinterpret_cast<void(__thiscall*)(void*)>(
+        *reinterpret_cast<void**>(mem_00924FE8));
+    ctor(base + 0x28);
+
+    void* owned = *reinterpret_cast<void**>(base + 0x0c);
+    if (owned != nullptr) {
+        void** vtbl = *reinterpret_cast<void***>(owned);
+        reinterpret_cast<void(__thiscall*)(void*, int)>(vtbl[0])(owned, 1);
+    }
+    *reinterpret_cast<void**>(base + 0x0c) = nullptr;
+
+    ext_005B5990(base, other);
+    return base;
+}
+} // namespace lift_005B5BA0
