@@ -7162,3 +7162,52 @@ float fn_0058CFB0(void* self)
     return *out;
 }
 } // namespace lift_0058CFB0
+
+// [0x0058B600] sub_0058B600 (160 bytes)
+namespace lift_0058B600 {
+// Known callee 0x0067E110: ExtractMat3x3FromRows (Builds a row-major 3x3 float matrix at out from three 16-byte-strided rows of self and returns out.)
+extern void* __thiscall ext_0067E110(const void* self, void* out);
+// Known callee 0x00694A70: Unknown::buildEulerMatrix_00694A70 (Converts a 3-float angle vector and a signed-int order word into a 3x3 matrix at self, and stores the raw order word at +0x1C.)
+extern void __thiscall ext_00694A70(void* self, int32_t order_bits, const float* angles);
+extern bool __thiscall ext_0058A0D0(void* self, void* out, double eps);
+// Known callee 0x00694B60: EulerAnglesFromHMatrixReordered (Copies 9 dwords of a matrix into a stack scratch frame, permutes one copy into the other, calls Eul_FromHMatrix, and stores the 3 resulting Euler angles to out.)
+extern void __thiscall ext_00694B60(const float* mat, int32_t order, float* out);
+extern int32_t mem_00B40644;
+extern double mem_00A85D58;
+
+// @name Unknown::updateEulersFromChildMatrix_0058B600
+// @class Unknown
+// @summary Asks the embedded object at +0x04 (vtable slot 4) for a child, extracts its 3x3 matrix, then rebuilds it into a local identity-seeded frame and, unless the decomposition check ext_0058A0D0 succeeds, stores the reordered Euler angles at +0x12C.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0xF0 int32_t field_0xF0
+// @field Unknown +0x12C float field_0x12C[3]
+void* __thiscall fn_0058B600(void* self) {
+    // Stack frame of 0x88 bytes; f[k] mirrors frame base + 4*k.
+    float f[34];
+
+    // Virtual call on the embedded object at self+0x04, vtable slot 4.
+    void* const embedded = static_cast<char*>(self) + 0x04;
+    using VCall = void* (__thiscall*)(void* self_, void* a1, int32_t a2, int32_t a3, void* a4);
+    auto vfn = reinterpret_cast<VCall>((*reinterpret_cast<void***>(embedded))[4]);
+    void* const child = vfn(embedded,
+                            &f[18],
+                            *reinterpret_cast<int32_t*>(static_cast<char*>(self) + 0xF0),
+                            mem_00B40644,
+                            &f[9]);
+
+    ext_0067E110(child, self);
+
+    // Identity 3x3 at f[1..9].
+    f[1] = 1.0f; f[2] = 0.0f; f[3] = 0.0f;
+    f[4] = 0.0f; f[5] = 1.0f; f[6] = 0.0f;
+    f[7] = 0.0f; f[8] = 0.0f; f[9] = 1.0f;
+
+    float* const euler = reinterpret_cast<float*>(static_cast<char*>(self) + 0x12C);
+    ext_00694A70(&f[1], 0, euler);
+
+    if (!ext_0058A0D0(&f[1], &f[10], mem_00A85D58)) {
+        ext_00694B60(&f[10], 0, euler);
+    }
+    return self;
+}
+} // namespace lift_0058B600
