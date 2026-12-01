@@ -6944,3 +6944,26 @@ extern void __thiscall fn_0072FDD0(void* self, uint8_t flag) {
     }
 }
 } // namespace lift_0072FDD0
+
+// [0x0072A720]
+namespace lift_0072A720 {
+// @name Unknown::rebuildChildrenFromValue_0072A720
+// @class Unknown
+// @summary Loads the pointer at this+0, appends its value via ext_006D36F0, rebuilds the child array from arg via ext_006FE020, then calls ext_0070E3B0 with arg as flags and returns the appended value.
+// @field Unknown +0x00 void* field_0x00
+
+extern int32_t __thiscall ext_006D36F0(void* self);
+extern void __thiscall ext_006FE020(void* self, void* arg);
+extern void* __fastcall ext_0070E3B0(void* self, int edx_unused, unsigned int flags);
+
+int32_t __thiscall fn_0072A720(void* self, void* arg) {
+    void* obj = *reinterpret_cast<void**>(self);
+    uint32_t esi = static_cast<uint32_t>(ext_006D36F0(obj));
+    void* target = reinterpret_cast<void*>(static_cast<uintptr_t>(esi));
+
+    ext_006FE020(target, arg);
+    ext_0070E3B0(target, 0, static_cast<unsigned int>(reinterpret_cast<uintptr_t>(arg)));
+
+    return static_cast<int32_t>(esi);
+}
+} // namespace lift_0072A720
