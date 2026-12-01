@@ -6282,3 +6282,200 @@ uint32_t __cdecl fn_0085D390(const uint8_t* src, uint32_t srcLen, uint8_t* dst, 
     return 0;
 }
 } // namespace lift_0085D390
+
+// [0x0085EA10]
+namespace lift_0085EA10 {
+// @name ParseConfigKeyValueLine
+// @summary Parses a key=value configuration line, normalizes both parts, and updates global config state.
+
+
+uint32_t ext_0085E1F0(const char* str);
+void ext_0085E3A0(void* self);
+int32_t ext_0085E6A0(const char* a, const char* b);
+int32_t ext_0085F130(const char* str, int32_t defaultValue);
+int32_t ext_0085EF70(const char* str, int32_t defaultVal);
+char* ext_0085E030(char* dst, const char* src);
+char* ext_0085E9E0(char* dst, const char* src);
+void ext_0085DA80(const char* fmt, const char* key);
+
+extern uint32_t mem_00AB990C;
+extern uint32_t mem_00AB9910;
+extern uint32_t mem_00AB98F8;
+extern uint32_t mem_00AB98FC;
+extern uint32_t mem_00AB9900;
+extern uint32_t mem_00AB9908;
+extern uint32_t mem_00AB9914;
+extern uint32_t mem_00AB9904;
+extern uint32_t mem_00AB9B20;
+extern uint32_t mem_00AB9B24;
+extern uint16_t mem_00AB9918;
+extern uint16_t mem_00AB9F28;
+extern uint32_t mem_00AB9F2C;
+extern uint32_t mem_00AB9F30;
+extern uint32_t mem_00AB9F34;
+extern uint32_t mem_00ABB25C;
+extern uint32_t mem_00AB98EC;
+extern uint32_t mem_00AB98F0;
+
+extern char mem_00AB9920[];
+extern char mem_00AB9D28[];
+extern char mem_00AB9B28[];
+
+extern const char mem_00AC02EC[];
+extern const char mem_00AC0304[];
+extern const char mem_00AC031C[];
+extern const char mem_00AC0330[];
+extern const char mem_00AC0344[];
+extern const char mem_00AC035C[];
+extern const char mem_00AC0374[];
+extern const char mem_00AC038C[];
+extern const char mem_00AC03A0[];
+extern const char mem_00AC03B8[];
+extern const char mem_00AC03CC[];
+extern const char mem_00AC03E0[];
+extern const char mem_00AC03F8[];
+extern const char mem_00AC0410[];
+extern const char mem_00AC0414[];
+extern const char mem_00AC042C[];
+extern const char mem_00AC0444[];
+extern const char mem_00AC0460[];
+extern const char mem_00AC047C[];
+extern const char mem_00AC0494[];
+extern const char mem_00AC0498[];
+extern const char mem_00AC04AC[];
+extern const char mem_00AC04C4[];
+extern const char mem_00AC04DC[];
+extern const char mem_00AC04E0[];
+
+int32_t sub_0085EA10(const char* line) {
+    char key[256];
+    char val[256];
+    key[0] = '\0';
+    val[0] = '\0';
+
+    uint16_t key_len = 0;
+    uint16_t val_len = 0;
+    uint16_t found_eq = 0;
+    uint16_t len = static_cast<uint16_t>(ext_0085E1F0(line));
+
+    for (uint16_t i = 0; i < len; ++i) {
+        char c = line[i];
+        if (c == '=') {
+            found_eq = 1;
+        } else if (found_eq != 0) {
+            val[val_len++] = c;
+            val[val_len] = '\0';
+            if (val_len >= 0x100) {
+                return 0;
+            }
+        } else {
+            key[key_len++] = c;
+            key[key_len] = '\0';
+            if (key_len >= 0x100) {
+                return 0;
+            }
+        }
+    }
+
+    ext_0085E3A0(val);
+    if (ext_0085E1F0(val) == 0) {
+        return 0;
+    }
+
+    ext_0085E3A0(key);
+    if (ext_0085E1F0(key) == 0) {
+        return 0;
+    }
+
+    if (ext_0085E6A0(key, mem_00AC02EC) == 0) {
+        mem_00AB990C = static_cast<uint32_t>(ext_0085F130(val, 3));
+        return 1;
+    }
+    if (ext_0085E6A0(key, mem_00AC0304) == 0) {
+        mem_00AB9910 = static_cast<uint32_t>(ext_0085F130(val, 1));
+        return 1;
+    }
+    if (ext_0085E6A0(key, mem_00AC031C) == 0) {
+        mem_00AB98F8 = static_cast<uint32_t>(ext_0085EF70(val, 1));
+        return 1;
+    }
+    if (ext_0085E6A0(key, mem_00AC0330) == 0) {
+        mem_00AB98FC = static_cast<uint32_t>(ext_0085EF70(val, 1));
+        return 1;
+    }
+    if (ext_0085E6A0(key, mem_00AC0344) == 0) {
+        mem_00AB9900 = static_cast<uint32_t>(ext_0085EF70(val, 1));
+        return 1;
+    }
+    if (ext_0085E6A0(key, mem_00AC035C) == 0) {
+        mem_00AB9908 = static_cast<uint32_t>(ext_0085EF70(val, 1));
+        return 1;
+    }
+    if (ext_0085E6A0(key, mem_00AC0374) == 0) {
+        mem_00AB9914 = static_cast<uint32_t>(ext_0085EF70(val, 1));
+        return 1;
+    }
+    if (ext_0085E6A0(key, mem_00AC038C) == 0) {
+        mem_00AB9904 = static_cast<uint32_t>(ext_0085EF70(val, 1));
+        return 1;
+    }
+    if (ext_0085E6A0(key, mem_00AC03A0) == 0) {
+        ext_0085E030(mem_00AB9920, val);
+        return 1;
+    }
+    if (ext_0085E6A0(key, mem_00AC03B8) == 0) {
+        mem_00AB9B20 = static_cast<uint32_t>(ext_0085F130(val, 0));
+        return 1;
+    }
+    if (ext_0085E6A0(key, mem_00AC03CC) == 0) {
+        mem_00AB9B24 = static_cast<uint32_t>(ext_0085F130(val, 0));
+        return 1;
+    }
+    if (ext_0085E6A0(key, mem_00AC03E0) == 0) {
+        mem_00AB9918 = static_cast<uint16_t>(ext_0085F130(val, 0x7483));
+        return 1;
+    }
+    if (ext_0085E6A0(key, mem_00AC03F8) == 0) {
+        ext_0085E9E0(mem_00AB9D28, val);
+        ext_0085E9E0(mem_00AB9D28, mem_00AC0410);
+        return 1;
+    }
+    if (ext_0085E6A0(key, mem_00AC0414) == 0) {
+        return 1;
+    }
+    if (ext_0085E6A0(key, mem_00AC042C) == 0) {
+        mem_00AB9F28 = static_cast<uint16_t>(ext_0085F130(val, 0x1DB));
+        return 1;
+    }
+    if (ext_0085E6A0(key, mem_00AC0444) == 0) {
+        return 1;
+    }
+    if (ext_0085E6A0(key, mem_00AC0460) == 0) {
+        mem_00AB9F2C = static_cast<uint32_t>(ext_0085EF70(val, 1));
+        return 1;
+    }
+    if (ext_0085E6A0(key, mem_00AC047C) == 0) {
+        ext_0085E9E0(mem_00AB9B28, val);
+        ext_0085E9E0(mem_00AB9B28, mem_00AC0494);
+        return 1;
+    }
+    if (ext_0085E6A0(key, mem_00AC0498) == 0) {
+        mem_00AB9F30 = static_cast<uint32_t>(ext_0085F130(val, 0));
+        return 1;
+    }
+    if (ext_0085E6A0(key, mem_00AC04AC) == 0) {
+        mem_00AB9F34 = static_cast<uint32_t>(ext_0085F130(val, 0));
+        return 1;
+    }
+    if (ext_0085E6A0(key, mem_00AC04C4) == 0) {
+        ext_0085E9E0(mem_00AB9D28, val);
+        ext_0085E9E0(mem_00AB9D28, mem_00AC04DC);
+        return 1;
+    }
+
+    ext_0085DA80(mem_00AC04E0, key);
+    mem_00AB98EC = 0x13;
+    mem_00AB98F0 = mem_00ABB25C;
+    return 0;
+}
+} // namespace lift_0085EA10
