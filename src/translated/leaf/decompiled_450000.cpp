@@ -7836,3 +7836,55 @@ void __thiscall fn_00453250(void* self) {
     ext_0065C650(lock_obj);
 }
 } // namespace lift_00453250
+
+// [0x0045E380]
+namespace lift_0045E380 {
+// @name Unknown::onCreate_0045E380
+// @class Unknown
+// @summary Handles creation: calls base handler, allocates and registers a 0x7C-byte item, creates and initializes the Event View Options dialog at +0x2D0.
+// @field Unknown +0x2D0 void* eventViewOptionsDialog
+
+
+extern int32_t __thiscall ext_006A5EA8(void* self);
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_0045A8C0(void* self, int32_t arg0, void* str, void* parent);
+extern uint8_t __thiscall ext_0043EAA0(void* self, void* rec);
+extern void __thiscall ext_004607A0(void* self);
+
+extern uint32_t mem_009242F0;
+extern uint32_t mem_009242F4;
+extern uint32_t mem_00ACDB40;
+
+typedef void(__thiscall* CStringCtorFn)(void* self, const char* s);
+typedef void(__thiscall* CStringDtorFn)(void* self);
+typedef void(__thiscall* CreateDlgFn)(void* self, uint32_t arg0, uint32_t style, uint32_t exStyle);
+
+int32_t __thiscall fn_0045E380(void* self, void* /*arg0*/) {
+    if (ext_006A5EA8(self) == -1) {
+        return -1;
+    }
+
+    void* item = ext_006A5C62(0x7C);
+    if (item != nullptr) {
+        uint8_t str_buf[16]{};
+        auto ctor = reinterpret_cast<CStringCtorFn>(static_cast<uintptr_t>(mem_009242F0));
+        ctor(str_buf, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00928B5D)));
+        item = ext_0045A8C0(item, -1, str_buf, self);
+        auto dtor = reinterpret_cast<CStringDtorFn>(static_cast<uintptr_t>(mem_009242F4));
+        dtor(str_buf);
+    }
+
+    *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(item) + 0x36) = 0;
+    ext_0043EAA0(self, item);
+
+    void* dlg = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x2D0);
+    void** vtable = *reinterpret_cast<void***>(dlg);
+    auto create_fn = reinterpret_cast<CreateDlgFn>(vtable[0x13C / sizeof(void*)]);
+    create_fn(dlg, mem_00ACDB40, 0x80C80000u, 0x80u);
+
+    dlg = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x2D0);
+    ext_004607A0(dlg);
+
+    return 0;
+}
+} // namespace lift_0045E380

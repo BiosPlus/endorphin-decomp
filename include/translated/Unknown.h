@@ -5551,6 +5551,7 @@ struct Unknown_Fields {
     // +0x2CC void*                    field_0x2cc  (evidence: 0x0045FFC0) // CONFLICT: multiple definitions at +0x2CC
     // +0x2CC std::uint8_t             subobj_0x2CC  (evidence: 0x0044F9D0) // CONFLICT: multiple definitions at +0x2CC
     // +0x2CC uint8_t                  subobj_0x2CC  (evidence: 0x004A7690, 0x004A7870) // CONFLICT: multiple definitions at +0x2CC
+    // +0x2D0 void*                    eventViewOptionsDialog  (evidence: 0x0045E380) // CONFLICT: multiple definitions at +0x2D0
     // +0x2D0 DWORD                    field_0x2D0  (evidence: 0x00597630) // CONFLICT: multiple definitions at +0x2D0
     // +0x2D0 float                    field_0x2D0  (evidence: 0x005E02F0) // CONFLICT: multiple definitions at +0x2D0
     // +0x2D0 uint8_t                  field_0x2D0  (evidence: 0x0040C1D0, 0x0070E570) // CONFLICT: multiple definitions at +0x2D0
