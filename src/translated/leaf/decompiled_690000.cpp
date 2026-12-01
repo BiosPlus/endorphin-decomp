@@ -6021,3 +6021,52 @@ void __thiscall fn_00698BC0(
     }
 }
 } // namespace lift_00698BC0
+
+// [0x0069B290]
+namespace lift_0069B290 {
+extern uintptr_t mem_00924ECC;
+extern uintptr_t mem_00924FD0;
+extern uintptr_t mem_00924FE4;
+extern uintptr_t mem_00924FF4;
+extern uintptr_t mem_0092501C;
+extern uintptr_t mem_0092506C;
+
+// @name formatErrorLine
+// @summary Formats a source line with a caret/marker at the current parse position.
+// @field Obj +0xa0 const char* field_0xa0
+// @field Obj +0xa4 const char* field_0xa4
+std::string* __thiscall sub_0069B290(void* self, std::string* out) {
+    (void)mem_00924ECC;
+    (void)mem_00924FD0;
+    (void)mem_00924FE4;
+    (void)mem_00924FF4;
+    (void)mem_0092501C;
+    (void)mem_0092506C;
+    const char* start = lift_field<const char*>(self, 0xa0);
+    if (!start) {
+        new (out) std::string(reinterpret_cast<const char*>(0x92ab78));
+        return out;
+    }
+
+    const char* cur = lift_field<const char*>(self, 0xa4);
+    size_t offset = static_cast<size_t>(cur - start);
+
+    const char* end = cur;
+    while (*end != '\0' && *end != ';' && *end != '}') {
+        ++end;
+    }
+
+    std::string line(start, end);
+    size_t tail_len = static_cast<size_t>(end - cur);
+    std::string after_spaces(tail_len, ' ');
+    std::string marker1(reinterpret_cast<const char*>(0x98fb7c));
+    std::string before_spaces(offset + 1, ' ');
+    std::string marker2(reinterpret_cast<const char*>(0x98fb78));
+    std::string prefix(reinterpret_cast<const char*>(0x98cc04));
+
+    std::string result = prefix + line + marker2 + before_spaces + marker1 + after_spaces +
+                         reinterpret_cast<const char*>(0x940614);
+    new (out) std::string(std::move(result));
+    return out;
+}
+} // namespace lift_0069B290

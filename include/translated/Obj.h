@@ -178,8 +178,10 @@ struct Obj_Fields {
     // +0x98  uint32_t                 field_0x98  (evidence: 0x00646240, 0x0069C220) // CONFLICT: multiple definitions at +0x98
     // +0x98  uint8_t                  field_0x98  (evidence: 0x00646070) // CONFLICT: multiple definitions at +0x98
     // +0x9C  uint32_t                 field_0x9c  (evidence: 0x00646240, 0x0069C220)
-    // +0xA0  uint32_t                 field_0xa0  (evidence: 0x00548280, 0x00646240, 0x0069C220)
+    // +0xA0  const char*              field_0xa0  (evidence: 0x0069B290) // CONFLICT: multiple definitions at +0xA0
+    // +0xA0  uint32_t                 field_0xa0  (evidence: 0x00548280, 0x00646240, 0x0069C220) // CONFLICT: multiple definitions at +0xA0
     // +0xA4  int32_t                  field_0xA4  (evidence: 0x007F0C00) // CONFLICT: multiple definitions at +0xA4
+    // +0xA4  const char*              field_0xa4  (evidence: 0x0069B290) // CONFLICT: multiple definitions at +0xA4
     // +0xA4  uint32_t                 field_0xa4  (evidence: 0x00548280, 0x00646240, 0x0069C220) // CONFLICT: multiple definitions at +0xA4
     // +0xA8  uint32_t                 field_0xa8  (evidence: 0x00548280, 0x00646240)
     // +0xAC  uint32_t                 field_0xac  (evidence: 0x00646240) // CONFLICT: multiple definitions at +0xAC
