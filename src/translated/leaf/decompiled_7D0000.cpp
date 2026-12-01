@@ -7602,3 +7602,28 @@ extern uint32_t sub_007D9C60(int32_t a0, int32_t /*a1*/, int32_t a2, int32_t a3,
     return total;
 }
 } // namespace lift_007D9C60
+
+// [0x007DA220]
+namespace lift_007DA220 {
+// @name calcBatchSolverWorkspaceSize
+// @summary Computes total aligned workspace size in bytes for a batch of solver blocks.
+
+
+extern int32_t ext_007D9C60(int32_t a, int32_t b, int32_t c, int32_t d, int32_t e);
+
+static inline int32_t align_signed(int32_t x, int32_t m) {
+    int32_t rem = x % m;
+    return (rem == 0) ? x : (x - rem + m);
+}
+
+int32_t sub_007DA220(const int32_t* arr, int32_t count, int32_t /*unused*/, int32_t a3, int32_t a4, int32_t multiplier) {
+    int32_t sum1 = 0;
+    int32_t sum2 = 0;
+    for (int32_t i = 0; i < count; ++i) {
+        int32_t val = arr[i];
+        sum1 += align_signed(val, 12) / 4;
+        sum2 += align_signed(val, 4) / 4;
+    }
+    return ext_007D9C60(a3, a4, count, sum1, sum2) * multiplier;
+}
+} // namespace lift_007DA220
