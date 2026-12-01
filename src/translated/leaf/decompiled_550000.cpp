@@ -11112,3 +11112,167 @@ void __thiscall fn_00550B50(void* self, FILE* file, void* model, char* buf) {
     } while (mem_009252C0(buf, 0x800, file) != nullptr);
 }
 } // namespace lift_00550B50
+
+// [0x00552B00] sub_00552B00 (1156 bytes)
+namespace lift_00552B00 {
+extern void* __thiscall ext_006404E0(void* self, uint32_t name);
+extern void* __thiscall ext_00640110(void* self, uint32_t key);
+extern void __cdecl ext_00640A50(void* node, int32_t value);
+extern void __cdecl ext_00640BC0(void* node, float value);
+extern void __cdecl ext_0067EF60(void* self, float value, uint32_t name1, uint32_t name2);
+extern void __cdecl ext_00640A80(void* node, uint8_t flag);
+extern std::string* __cdecl ext_005937B0(std::string* out, uint32_t kind);
+extern void __thiscall ext_00427550(void* self, const char* name);
+
+extern uint32_t mem_00A9EFAC;
+extern uint32_t mem_00A9F9B4;
+extern uint32_t mem_00A9F60C;
+extern uint32_t mem_00A9F688;
+extern uint32_t mem_00A9F764;
+extern uint32_t mem_00A9F4A0;
+extern uint32_t mem_00A9F7B4;
+extern uint32_t mem_00A9F4B0;
+extern uint32_t mem_00A9F73C;
+extern uint32_t mem_00A9F454;
+extern uint32_t mem_00A9F5C8;
+extern uint32_t mem_00A9F684;
+extern uint32_t mem_00A9F5B4;
+extern uint32_t mem_00A9F8D8;
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_00A9F594;
+extern uint32_t mem_00A9F59C;
+extern uint32_t mem_00A9F598;
+extern uint32_t mem_00A9F474;
+extern uint32_t mem_00A9F6B4;
+extern uint32_t mem_00A9F494;
+extern uint32_t mem_00A9FA50;
+extern uint32_t mem_00A9F518;
+extern uint32_t mem_00A9F9F8;
+extern uint32_t mem_00A9F500;
+extern uint32_t mem_00A9F984;
+extern uint32_t mem_00A9F888;
+extern uint32_t mem_00A9FAB8;
+extern uint32_t mem_00A9FAA8;
+extern uint32_t mem_00924FF4;
+
+namespace {
+
+using CStrFn = const char* (__thiscall*)(void* self);
+using DtorFn = void (__thiscall*)(void* self);
+
+static inline const char* call_string_c_str(void* str) {
+    auto fn = reinterpret_cast<CStrFn>(static_cast<uintptr_t>(mem_00924FF0));
+    return fn(str);
+}
+
+static inline void call_string_dtor(void* str) {
+    auto fn = reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+    fn(str);
+}
+
+static inline void write_int_prop(void* node, uint32_t key, int32_t value) {
+    ext_00640A50(ext_00640110(node, key), value);
+}
+
+static inline void write_bool_prop(void* node, uint32_t key, uint8_t value) {
+    ext_00640A80(ext_00640110(node, key), value);
+}
+
+static inline void write_str_prop(void* node, uint32_t key, void* str_ptr) {
+    void* child = ext_00640110(node, key);
+    ext_00427550(&child, call_string_c_str(str_ptr));
+}
+
+}  // namespace
+
+// @name SerializeProperties_00552B00
+// @summary Creates a named child node under parent and serializes int, float, bool, kind, and string properties from self into it.
+// @field SerializeProperties_00552B00 +0x00 int32_t field_0x00
+// @field SerializeProperties_00552B00 +0x04 int32_t field_0x04
+// @field SerializeProperties_00552B00 +0x08 float field_0x08
+// @field SerializeProperties_00552B00 +0x0C int32_t field_0x0c
+// @field SerializeProperties_00552B00 +0x10 float field_0x10
+// @field SerializeProperties_00552B00 +0x14 uint8_t field_0x14
+// @field SerializeProperties_00552B00 +0x15 uint8_t field_0x15
+// @field SerializeProperties_00552B00 +0x16 uint8_t field_0x16
+// @field SerializeProperties_00552B00 +0x17 uint8_t field_0x17
+// @field SerializeProperties_00552B00 +0x18 uint8_t field_0x18
+// @field SerializeProperties_00552B00 +0x19 uint8_t field_0x19
+// @field SerializeProperties_00552B00 +0x1C float field_0x1c
+// @field SerializeProperties_00552B00 +0x20 float field_0x20
+// @field SerializeProperties_00552B00 +0x24 float field_0x24
+// @field SerializeProperties_00552B00 +0x28 int32_t field_0x28
+// @field SerializeProperties_00552B00 +0x2C int32_t field_0x2c
+// @field SerializeProperties_00552B00 +0x30 int32_t field_0x30
+// @field SerializeProperties_00552B00 +0x34 uint8_t field_0x34
+// @field SerializeProperties_00552B00 +0x6C uint8_t field_0x6c
+// @field SerializeProperties_00552B00 +0x6D uint8_t field_0x6d
+// @field SerializeProperties_00552B00 +0x70 uint32_t field_0x70
+// @field SerializeProperties_00552B00 +0x74 uint8_t field_0x74
+// @field SerializeProperties_00552B00 +0x76 uint8_t field_0x76
+// @field SerializeProperties_00552B00 +0x77 uint8_t field_0x77
+// @field SerializeProperties_00552B00 +0x78 uint8_t field_0x78
+// @field SerializeProperties_00552B00 +0x79 uint8_t field_0x79
+// @field SerializeProperties_00552B00 +0x7C float field_0x7c
+// @field SerializeProperties_00552B00 +0x80 float field_0x80
+// @field SerializeProperties_00552B00 +0x84 float field_0x84
+// @field SerializeProperties_00552B00 +0x8C std::string field_0x8c
+// @field SerializeProperties_00552B00 +0xA8 uint8_t field_0xa8
+// @field SerializeProperties_00552B00 +0xB4 int32_t field_0xb4
+// @field SerializeProperties_00552B00 +0xB8 uint8_t field_0xb8
+// @field SerializeProperties_00552B00 +0xBC std::string field_0xbc
+// @field SerializeProperties_00552B00 +0xD8 std::string field_0xd8
+// @field SerializeProperties_00552B00 +0xF4 std::string field_0xf4
+void* __thiscall fn_00552B00(void* self, void* parent) {
+    void* node = ext_006404E0(parent, mem_00A9EFAC);
+
+    write_int_prop(node, mem_00A9F9B4, lift_field<int32_t>(self, 0x00));
+    write_int_prop(node, mem_00A9F60C, lift_field<int32_t>(self, 0x04));
+    ext_00640BC0(ext_00640110(node, mem_00A9F688), lift_field<float>(self, 0x08));
+
+    ext_0067EF60(node, lift_field<float>(self, 0x24), mem_00A9F4A0, mem_00A9F764);
+    ext_0067EF60(node, lift_field<float>(self, 0x1C), mem_00A9F4B0, mem_00A9F7B4);
+    ext_0067EF60(node, lift_field<float>(self, 0x20), 0x009576CCu, 0x009576D8u);
+    ext_0067EF60(node, lift_field<float>(self, 0x10), 0x009576BCu, 0x009576C4u);
+
+    write_bool_prop(node, mem_00A9F73C, lift_field<uint8_t>(self, 0x14));
+    write_int_prop(node, mem_00A9F454, lift_field<int32_t>(self, 0x28));
+    write_int_prop(node, mem_00A9F5C8, lift_field<int32_t>(self, 0x2C));
+    write_int_prop(node, 0x009576B0u, lift_field<int32_t>(self, 0x30));
+    write_int_prop(node, mem_00A9F684, lift_field<int32_t>(self, 0x0C));
+    write_bool_prop(node, mem_00A9F5B4, lift_field<uint8_t>(self, 0x16));
+    write_bool_prop(node, 0x00957698u, lift_field<uint8_t>(self, 0x74));
+    write_bool_prop(node, 0x00957684u, lift_field<uint8_t>(self, 0x19));
+
+    alignas(std::string) uint8_t kind_str_buf[sizeof(std::string)];
+    ext_005937B0(reinterpret_cast<std::string*>(kind_str_buf), lift_field<uint32_t>(self, 0x70));
+    write_str_prop(node, mem_00A9F8D8, kind_str_buf);
+
+    write_bool_prop(node, mem_00A9F594, lift_field<uint8_t>(self, 0x76));
+    write_bool_prop(node, mem_00A9F59C, lift_field<uint8_t>(self, 0x77));
+    write_bool_prop(node, mem_00A9F598, lift_field<uint8_t>(self, 0x78));
+    write_bool_prop(node, mem_00A9F474, lift_field<uint8_t>(self, 0x79));
+
+    ext_0067EF60(node, lift_field<float>(self, 0x7C), mem_00A9F494, mem_00A9F6B4);
+    ext_0067EF60(node, lift_field<float>(self, 0x80), mem_00A9F518, mem_00A9FA50);
+    ext_0067EF60(node, lift_field<float>(self, 0x84), mem_00A9F500, mem_00A9F9F8);
+
+    write_bool_prop(node, mem_00A9F984, lift_field<uint8_t>(self, 0x15));
+    write_bool_prop(node, mem_00A9F888, lift_field<uint8_t>(self, 0x34));
+    write_bool_prop(node, mem_00A9FAB8, lift_field<uint8_t>(self, 0x6C));
+    write_bool_prop(node, mem_00A9FAA8, lift_field<uint8_t>(self, 0x6D));
+    write_bool_prop(node, 0x00957674u, lift_field<uint8_t>(self, 0xB8));
+
+    write_str_prop(node, 0x00957664u, static_cast<uint8_t*>(self) + 0xBC);
+    write_int_prop(node, 0x00957650u, lift_field<int32_t>(self, 0xB4));
+    write_bool_prop(node, 0x0095763Cu, lift_field<uint8_t>(self, 0x17));
+    write_bool_prop(node, 0x00957620u, lift_field<uint8_t>(self, 0x18));
+    write_str_prop(node, 0x00957610u, static_cast<uint8_t*>(self) + 0xD8);
+    write_str_prop(node, 0x00957600u, static_cast<uint8_t*>(self) + 0xF4);
+    write_str_prop(node, 0x009575F0u, static_cast<uint8_t*>(self) + 0x8C);
+    write_bool_prop(node, 0x009575E0u, lift_field<uint8_t>(self, 0xA8));
+
+    call_string_dtor(kind_str_buf);
+    return node;
+}
+} // namespace lift_00552B00
