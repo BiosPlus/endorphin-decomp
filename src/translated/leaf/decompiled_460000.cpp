@@ -8046,3 +8046,102 @@ void __thiscall fn_004611F0(void* self) {
     }
 }
 } // namespace lift_004611F0
+
+// [0x00469800]
+namespace lift_00469800 {
+// Known callees (direct calls from the original asm)
+extern void ext_00663580(const char* path, void* drive, void* dir, void* fname, void* ext);
+extern void* ext_00664ED0(void* self);
+extern void* ext_006690D0();
+extern void* ext_00468660(void* self);
+extern void* ext_00669140(void* self, uint32_t index, const void* key, void* owner);
+extern void* ext_00403560(void* self, const void* src);
+extern void* ext_00435D00(void* os, const char* msg);
+extern void ext_006A6DD2(void* exc, const void* throwInfo);
+
+// MSVCP80 std::string imports (IAT slots)
+extern void (*mem_00924FE8)(void* self);                    // string()
+extern void (*mem_00924FE4)(void* self, const char* cstr);  // string(const char*)
+extern void (*mem_00924FF4)(void* self);                    // ~string()
+extern void* (*mem_00924FDC)(void* self, const void* rhs);  // operator=
+extern bool (*mem_00924FC4)(const void* lhs, const void* rhs); // operator==(string, const char*)
+extern void* (*mem_00924E98)(void* self, void* manip);      // ostream::operator<<(manipulator)
+
+// MSVCP80 data imports (IAT slot values)
+extern void* mem_00924E90;   // std::endl
+extern void* mem_00924FA0;   // std::cout
+extern const char* mem_00A9F23C;
+
+// .data / .rdata objects referenced by the original
+extern const char mem_00B59198[];
+extern const char mem_00B5925C[];
+extern const char mem_00B59294[];
+extern const char mem_0093A520[];
+extern const char mem_0093A4CC[];
+extern const char mem_0092FA8C[];
+extern const uint8_t mem_009D47A4[];
+
+// Destroys the four path-component strings on scope exit (normal-path order: ext, fname, dir, drive).
+struct PathComponentsGuard {
+    uint8_t* b;
+    ~PathComponentsGuard() {
+        mem_00924FF4(b + 0x0c);  // ext
+        mem_00924FF4(b + 0x6c);  // fname
+        mem_00924FF4(b + 0x88);  // dir
+        mem_00924FF4(b + 0xc0);  // drive
+    }
+};
+
+// @name Unknown::splitPathDispatchByExt_00469800
+// @class Unknown
+// @summary Splits the path into drive/dir/fname/ext; if the ext matches the first literal prints a message, if it matches the second or third resolves an indexed entry and assigns the path into it, otherwise throws a StringExceptionWithMember.
+// @field Unknown +0x10 uint8_t field_0x10
+void fn_00469800(void* self, const char* path) {
+    if (*(uint8_t*)((uint8_t*)self + 0x10) == 0) {
+        return;
+    }
+
+    alignas(8) uint8_t frame[0x100];
+    uint8_t* const b = frame;
+
+    mem_00924FE8(b + 0xc0);  // drive
+    mem_00924FE8(b + 0x88);  // dir
+    mem_00924FE8(b + 0x6c);  // fname
+    mem_00924FE8(b + 0x0c);  // ext
+
+    PathComponentsGuard guard{b};
+
+    ext_00663580(path, b + 0xc0, b + 0x88, b + 0x6c, b + 0x0c);
+    mem_00924FDC(b + 0x0c, ext_00664ED0(b));
+
+    if (mem_00924FC4(b + 0x0c, mem_00B59198)) {
+        // First token: write message to std::cout
+        void* os = ext_00435D00(mem_00924FA0, mem_0093A520);
+        mem_00924E98(os, mem_00924E90);
+    } else if (mem_00924FC4(b + 0x0c, mem_00B5925C) || mem_00924FC4(b + 0x0c, mem_00B59294)) {
+        // Second or third token: resolve an indexed entry and assign the path into it
+        mem_00924FE4(b + 0x28, path);                  // T2 = string(path)
+        mem_00924FE4(b + 0x44, mem_0092FA8C);          // owner = string(literal)
+        mem_00924FE4(b + 0xa4, mem_00A9F23C);         // W = string(*g_str)
+
+        void* stat = ext_006690D0();
+        void* obj = ext_00669140(stat, 0, b + 0xa4, b + 0x44);
+        mem_00924FDC((uint8_t*)obj + 0x74, b + 0x28);
+
+        mem_00924FF4(b + 0xa4);
+        mem_00924FF4(b + 0x44);
+        mem_00924FF4(b + 0x28);
+    } else {
+        // No match: build a StringExceptionWithMember and throw it
+        mem_00924FE4(b + 0x28, mem_0093A4CC);
+        ext_00403560(b + 0x44, b + 0x28);
+        ext_006A6DD2(b + 0x44, mem_009D47A4);
+        return;  // not reached: thunk throws
+    }
+
+    // Common tail: call vfunc slot 1 on the subobject returned by ext_00468660
+    void* sub = ext_00468660(self);
+    void** vt = *reinterpret_cast<void***>(sub);
+    reinterpret_cast<void (*)(void*)>(vt[1])(sub);
+}
+} // namespace lift_00469800
