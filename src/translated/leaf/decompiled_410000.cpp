@@ -9140,3 +9140,158 @@ bool __thiscall fn_00415820(void* self, bool forceScroll) {
     return flushed;
 }
 } // namespace lift_00415820
+
+// [0x00414950]
+namespace lift_00414950 {
+// @name drawStyledRect
+// @summary Draws a rectangle or polyline outline with a styled pen, optional solid/alpha fill, or horizontal gradient.
+
+extern void ext_00414530(void* penObj, const void* colorObj, int nWidth, uint32_t penStyle);
+extern void* ext_006A610C(void* penObj);
+extern uint32_t ext_0066A180(void);
+extern void ext_006A61AE(uint32_t colorRef);
+extern void* ext_006A61A8(void* brushObj);
+extern void ext_006A5FF2(void);
+extern void ext_006A61A2(void);
+extern void ext_006A6190(void* hdc);
+extern void ext_006A5FFE(void* hbm);
+extern void* ext_006A6196(void* hdc, void* hobj);
+extern uint8_t ext_0056B670(double a, double b, double eps);
+extern void ext_004145C0(void* pDC, const void* rect, const void* color1, const void* color2);
+extern void ext_006A619C(void);
+
+extern int (__stdcall *mem_009240A0)(void* hdc, int left, int top, int right, int bottom);
+extern int (__stdcall *mem_00925624)(const void* lprc);
+extern void* (__stdcall *mem_009240AC)(void* hdc);
+extern void* (__stdcall *mem_0092408C)(void* hdc, int cx, int cy);
+extern int (__stdcall *mem_00924E3C)(void* hdcDest, int xoriginDest, int yoriginDest, int wDest, int hDest,
+                                         void* hdcSrc, int xoriginSrc, int yoriginSrc, int wSrc, int hSrc, uint32_t ftn);
+extern int (__stdcall *mem_009240A4)(void* hdc, const void* apt, int cpt);
+extern double mem_0092C4A0;
+extern double mem_0092C518;
+
+struct GdiObjStub {
+    void* vtable;
+    void* m_hObject;
+};
+
+struct CdcStub {
+    void* vtable;
+    void* m_hDC;
+    uint8_t pad[16];
+};
+
+struct RectI32 {
+    int32_t left;
+    int32_t top;
+    int32_t right;
+    int32_t bottom;
+};
+
+struct PointI32 {
+    int32_t x;
+    int32_t y;
+};
+
+static inline void call_thiscall_0(void (*fn)(), void* self) {
+    ((void (__thiscall*)(void*))fn)(self);
+}
+
+static inline void* call_thiscall_1_ret(void* (*fn)(void*), void* self, void* arg) {
+    return ((void* (__thiscall*)(void*, void*))fn)(self, arg);
+}
+
+static inline void call_thiscall_1_u32(void (*fn)(uint32_t), void* self, uint32_t arg) {
+    ((void (__thiscall*)(void*, uint32_t))fn)(self, arg);
+}
+
+static inline void call_thiscall_1_ptr(void (*fn)(void*), void* self, void* arg) {
+    ((void (__thiscall*)(void*, void*))fn)(self, arg);
+}
+
+static inline uint32_t call_thiscall_0_u32(uint32_t (*fn)(), void* self) {
+    return ((uint32_t (__thiscall*)(void*))fn)(self);
+}
+
+void fn_00414950(void* pDC, const RectI32* rect, const float* color1, const float* color2, int nWidth, uint32_t penStyle) {
+    GdiObjStub pen{};
+    ext_00414530(&pen, color1, nWidth, penStyle);
+
+    void* oldPen = call_thiscall_1_ret(ext_006A610C, pDC, &pen);
+
+    if (penStyle == 3) {
+        uint32_t colorRef = call_thiscall_0_u32(ext_0066A180, (void*)color1);
+        GdiObjStub brush{};
+        call_thiscall_1_u32(ext_006A61AE, &brush, colorRef);
+        void* oldBrush = call_thiscall_1_ret(ext_006A61A8, pDC, &brush);
+
+        float alpha1 = color1[3];
+        float alpha2 = color2[3];
+
+        if (1.0f <= alpha1 && 1.0f <= alpha2) {
+            void* hdc = lift_field<void*>(pDC, 0x4);
+            mem_009240A0(hdc, rect->left, rect->top, rect->right, rect->bottom);
+        } else {
+            if (mem_00925624(rect)) {
+                call_thiscall_0(ext_006A5FF2, &brush);
+                call_thiscall_0(ext_006A5FF2, &pen);
+                return;
+            }
+
+            CdcStub memDC{};
+            call_thiscall_0(ext_006A61A2, &memDC);
+            void* targetHdc = pDC ? lift_field<void*>(pDC, 0x4) : nullptr;
+            void* compatDc = mem_009240AC(targetHdc);
+            call_thiscall_1_ptr(ext_006A6190, &memDC, compatDc);
+
+            void* memOldBrush = call_thiscall_1_ret(ext_006A61A8, &memDC, &brush);
+            void* memOldPen = call_thiscall_1_ret(ext_006A610C, &memDC, &pen);
+
+            int width = rect->right - rect->left;
+            int height = rect->bottom - rect->top;
+            GdiObjStub bitmap{};
+            void* hbm = mem_0092408C(lift_field<void*>(pDC, 0x4), width, height);
+            call_thiscall_1_ptr(ext_006A5FFE, &bitmap, hbm);
+
+            void* oldBitmap = ext_006A6196(memDC.m_hDC, bitmap.m_hObject);
+
+            if (ext_0056B670((double)alpha1, (double)alpha2, mem_0092C4A0)) {
+                mem_009240A0(memDC.m_hDC, 0, 0, width, height);
+                uint8_t alphaByte = (uint8_t)(int)(alpha1 * mem_0092C518);
+                uint32_t blendFn = ((uint32_t)alphaByte) << 16;
+                mem_00924E3C(lift_field<void*>(pDC, 0x4), rect->left, rect->top, width, height,
+                             memDC.m_hDC, 0, 0, width, height, blendFn);
+            } else {
+                ext_004145C0(&memDC, rect, color1, color2);
+                uint32_t blendFn = 0x01FF0000u;
+                mem_00924E3C(lift_field<void*>(pDC, 0x4), rect->left, rect->top, width, height,
+                             memDC.m_hDC, 0, 0, width, height, blendFn);
+            }
+
+            ext_006A6196(memDC.m_hDC, oldBitmap);
+            call_thiscall_1_ret(ext_006A61A8, &memDC, memOldBrush);
+            call_thiscall_1_ret(ext_006A610C, &memDC, memOldPen);
+            call_thiscall_0(ext_006A5FF2, &bitmap);
+            call_thiscall_0(ext_006A619C, &memDC);
+        }
+
+        call_thiscall_1_ret(ext_006A61A8, pDC, oldBrush);
+        call_thiscall_0(ext_006A5FF2, &brush);
+    } else {
+        PointI32 pts[5];
+        int32_t left = rect->left;
+        int32_t top = rect->top;
+        int32_t right = rect->right - 1;
+        int32_t bottom = rect->bottom - 1;
+        pts[0] = { left, top };
+        pts[1] = { right, top };
+        pts[2] = { right, bottom };
+        pts[3] = { left, bottom };
+        pts[4] = { left, top };
+        mem_009240A4(lift_field<void*>(pDC, 0x4), pts, 5);
+    }
+
+    call_thiscall_1_ret(ext_006A610C, pDC, oldPen);
+    call_thiscall_0(ext_006A5FF2, &pen);
+}
+} // namespace lift_00414950
