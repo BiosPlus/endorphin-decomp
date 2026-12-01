@@ -10208,3 +10208,164 @@ void __thiscall fn_0040E420(void* self, int32_t mode) {
     }
 }
 } // namespace lift_0040E420
+
+// [0x00408BE0] sub_00408BE0 (1143 bytes)
+namespace lift_00408BE0 {
+extern void __thiscall ext_006A60A0(void* self);
+extern void __thiscall ext_006A609A(void* self);
+extern void __thiscall ext_004153E0(void* self);
+extern void __thiscall ext_006A5C6E(void* self);
+extern int32_t __cdecl ext_00465B30(void);
+extern void __thiscall ext_00408B90(void* self, uint32_t index, void* value);
+extern void __thiscall ext_005A6300(void* self, const uint32_t* target);
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_00458C00(void* self, void* arg1);
+extern void __thiscall ext_0041A920(void* self, uint32_t valuePtr);
+extern void __thiscall ext_006A5FFE(void* self, uint32_t arg1);
+
+extern uint32_t mem_00ACDB40;
+extern uint32_t mem_0093A0C4;
+extern uint32_t mem_0092407C;
+
+// @name Unknown::ctor_00408BE0
+// @class Unknown
+// @summary Constructor: initializes base MFC object, sets vtables, constructs embedded subobjects, registers with global manager, allocates 4 sub-objects of size 0x58, populates a 13-element pointer vector, and attaches a solid brush.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0xA4 uint32_t field_0xA4
+// @field Unknown +0xA8 uint32_t field_0xA8
+// @field Unknown +0xAC uint32_t field_0xAC
+// @field Unknown +0xB0 uint32_t field_0xB0
+// @field Unknown +0xB4 uint8_t field_0xB4
+// @field Unknown +0xB8 uint8_t field_0xB8
+// @field Unknown +0x128 uint8_t field_0x128
+// @field Unknown +0x198 uint8_t field_0x198
+// @field Unknown +0x1EC uint8_t field_0x1EC
+// @field Unknown +0x240 uint8_t field_0x240
+// @field Unknown +0x294 uint8_t field_0x294
+// @field Unknown +0x2E8 void* field_0x2E8
+// @field Unknown +0x2EC void* field_0x2EC
+// @field Unknown +0x2F0 void* field_0x2F0
+// @field Unknown +0x2F4 void* field_0x2F4
+// @field Unknown +0x2F8 uint32_t field_0x2F8
+// @field Unknown +0x34C uint32_t field_0x34C
+// @field Unknown +0x3A0 uint32_t field_0x3A0
+// @field Unknown +0x3F4 uint32_t field_0x3F4
+// @field Unknown +0x448 uint32_t field_0x448
+// @field Unknown +0x49C int32_t field_0x49C
+// @field Unknown +0x4A4 uint32_t field_0x4A4
+// @field Unknown +0x4A8 uint32_t field_0x4A8
+// @field Unknown +0x4AC uint32_t field_0x4AC
+// @field Unknown +0x4B0 uint8_t field_0x4B0
+// @field Unknown +0x4C0 uint32_t field_0x4C0
+// @field Unknown +0x4C4 uint32_t field_0x4C4
+// @field Unknown +0x4CC uint32_t field_0x4CC
+// @field Unknown +0x4D0 uint32_t field_0x4D0
+// @field Unknown +0x4D4 uint32_t field_0x4D4
+
+namespace {
+
+inline void* sub_ptr(void* base, size_t offset) {
+    return static_cast<uint8_t*>(base) + offset;
+}
+
+void replace_subobj_0x58(void* self, size_t offset) {
+    void* mem = ext_006A5C62(0x58);
+    void* obj = mem ? ext_00458C00(mem, sub_ptr(self, 0xAC)) : nullptr;
+    void* old = lift_field<void*>(self, offset);
+    if (obj != old && old != nullptr) {
+        using DeleteFn = void(__thiscall*)(void*, int32_t);
+        auto vtbl = *reinterpret_cast<void***>(old);
+        reinterpret_cast<DeleteFn>(vtbl[1])(old, 1);
+    }
+    lift_field<void*>(self, offset) = obj;
+}
+
+void push_ptr(void* vec, void* ptr) {
+    uint32_t val = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ptr));
+    ext_0041A920(vec, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&val)));
+}
+
+} // namespace
+
+void* __thiscall fn_00408BE0(void* self) {
+    ext_006A60A0(self);
+
+    void* sub_a4 = sub_ptr(self, 0xA4);
+    lift_field<uint8_t>(self, 0xB4) = 1;
+
+    lift_field<uint32_t>(self, 0x00) = 0x0092A2C4;
+    lift_field<uint32_t>(self, 0xA4) = 0x0092A2B8;
+    lift_field<uint32_t>(self, 0xA8) = 0x0092A2B0;
+    lift_field<uint32_t>(self, 0xAC) = 0x0092A2A0;
+    lift_field<uint32_t>(self, 0xB0) = 0x0092A298;
+
+    ext_006A609A(sub_ptr(self, 0xB8));
+    ext_006A609A(sub_ptr(self, 0x128));
+
+    static constexpr size_t kSub198Offsets[] = {0x198, 0x1EC, 0x240, 0x294};
+    for (size_t off : kSub198Offsets) {
+        ext_004153E0(sub_ptr(self, off));
+    }
+
+    lift_field<void*>(self, 0x2E8) = nullptr;
+    lift_field<void*>(self, 0x2EC) = nullptr;
+    lift_field<void*>(self, 0x2F0) = nullptr;
+    lift_field<void*>(self, 0x2F4) = nullptr;
+
+    static constexpr size_t kSub2F8Offsets[] = {0x2F8, 0x34C, 0x3A0, 0x3F4, 0x448};
+    for (size_t off : kSub2F8Offsets) {
+        void* item = sub_ptr(self, off);
+        ext_006A5C6E(item);
+        lift_field<uint32_t>(item, 0x00) = 0x00929B6C;
+    }
+
+    lift_field<int32_t>(self, 0x49C) = -1;
+    lift_field<uint32_t>(self, 0x4A4) = 0;
+    lift_field<uint32_t>(self, 0x4A8) = 0;
+    lift_field<uint32_t>(self, 0x4AC) = 0;
+
+    void* vec = sub_ptr(self, 0x4B0);
+    lift_field<uint32_t>(vec, 0x04) = 0;
+    lift_field<uint32_t>(vec, 0x08) = 0;
+    lift_field<uint32_t>(vec, 0x0C) = 0;
+
+    lift_field<uint32_t>(self, 0x4C4) = 0;
+    lift_field<uint32_t>(self, 0x4C0) = 0x0092A254;
+    lift_field<uint32_t>(self, 0x4CC) = 0;
+    lift_field<uint32_t>(self, 0x4D0) = 0;
+    lift_field<uint32_t>(self, 0x4D4) = 0;
+
+    void* mgr = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00465B30()));
+    ext_00408B90(mgr, 5, sub_a4);
+
+    void* global_mgr = reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00ACDB40));
+    uint32_t ptr_a8 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sub_ptr(self, 0xA8)));
+    ext_005A6300(sub_ptr(global_mgr, 0x17C), &ptr_a8);
+
+    replace_subobj_0x58(self, 0x2E8);
+    replace_subobj_0x58(self, 0x2EC);
+    replace_subobj_0x58(self, 0x2F0);
+    replace_subobj_0x58(self, 0x2F4);
+
+    push_ptr(vec, sub_ptr(self, 0x3A0));
+    push_ptr(vec, sub_ptr(self, 0x198));
+    push_ptr(vec, lift_field<void*>(self, 0x2E8));
+    push_ptr(vec, sub_ptr(self, 0x3F4));
+    push_ptr(vec, sub_ptr(self, 0x1EC));
+    push_ptr(vec, lift_field<void*>(self, 0x2EC));
+    push_ptr(vec, sub_ptr(self, 0x448));
+    push_ptr(vec, sub_ptr(self, 0x240));
+    push_ptr(vec, lift_field<void*>(self, 0x2F0));
+    push_ptr(vec, sub_ptr(self, 0x34C));
+    push_ptr(vec, sub_ptr(self, 0x294));
+    push_ptr(vec, lift_field<void*>(self, 0x2F4));
+    push_ptr(vec, sub_ptr(self, 0x2F8));
+
+    using CreateSolidBrushFn = uint32_t(__stdcall*)(uint32_t);
+    auto create_solid_brush = reinterpret_cast<CreateSolidBrushFn>(static_cast<uintptr_t>(mem_0092407C));
+    uint32_t brush = create_solid_brush(mem_0093A0C4);
+    ext_006A5FFE(sub_ptr(self, 0x4C0), brush);
+
+    return self;
+}
+} // namespace lift_00408BE0
