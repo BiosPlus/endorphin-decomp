@@ -5033,3 +5033,96 @@ void fn_00535880(void* self) {
     }
 }
 } // namespace lift_00535880
+
+// [0x00539B50]
+namespace lift_00539B50 {
+// @name VectorVec3::_Insert_n
+// @class VectorVec3
+// @summary Inserts count copies of a 12-byte (3-float) element into a std::vector at the given iterator position.
+// @field VectorVec3 +0x04 Vec3* _Myfirst
+// @field VectorVec3 +0x08 Vec3* _Mylast
+// @field VectorVec3 +0x0C Vec3* _Myend
+
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+extern void ext_00405FB0(void* self);
+extern int32_t __fastcall ext_00476BA0(void* self);
+extern void* ext_00539490(uint32_t count);
+extern Vec3* ext_00539800(const Vec3* src_begin, const Vec3* src_end, Vec3* dst);
+extern Vec3* __thiscall ext_005398C0(void* self, Vec3* dst, uint32_t count, const Vec3* val);
+extern void ext_006A5C5C(void* ptr);
+extern void ext_006A6DD2(void);
+extern Vec3* __thiscall ext_00539B00(void* self, const Vec3* first, const Vec3* last, Vec3* out);
+extern void ext_00539830(Vec3* first, Vec3* last, const Vec3* val);
+extern Vec3* ext_00539890(Vec3* first, Vec3* last, Vec3* d_last);
+
+void __thiscall fn_00539B50(void* self, void* /*iter_cont*/, Vec3* where_ptr, uint32_t count, const Vec3* val_ptr) {
+    Vec3 val = *val_ptr;
+    Vec3* first = lift_field<Vec3*>(self, 0x04);
+    uint32_t cap = (first == nullptr) ? 0u : static_cast<uint32_t>(lift_field<Vec3*>(self, 0x0C) - first);
+
+    if (count == 0) {
+        return;
+    }
+
+    uint32_t size = (first == nullptr) ? 0u : static_cast<uint32_t>(lift_field<Vec3*>(self, 0x08) - first);
+    if (0x15555555u - size < count) {
+        ext_00405FB0(self);
+    }
+
+    size = (first == nullptr) ? 0u : static_cast<uint32_t>(lift_field<Vec3*>(self, 0x08) - first);
+    if (cap < size + count) {
+        uint32_t half_cap = cap >> 1;
+        uint32_t new_cap = (0x15555555u - half_cap < cap) ? 0u : (cap + half_cap);
+        size = (first == nullptr) ? 0u : static_cast<uint32_t>(lift_field<Vec3*>(self, 0x08) - first);
+        if (new_cap < size + count) {
+            new_cap = static_cast<uint32_t>(ext_00476BA0(self)) + count;
+        }
+
+        Vec3* new_buf = static_cast<Vec3*>(ext_00539490(new_cap));
+        try {
+            Vec3* cur_first = lift_field<Vec3*>(self, 0x04);
+            Vec3* ptr = ext_00539800(cur_first, where_ptr, new_buf);
+            ptr = ext_005398C0(self, ptr, count, &val);
+            ext_00539800(where_ptr, lift_field<Vec3*>(self, 0x08), ptr);
+        } catch (...) {
+            ext_006A5C5C(new_buf);
+            ext_006A6DD2();
+        }
+
+        Vec3* old_first = lift_field<Vec3*>(self, 0x04);
+        uint32_t old_size = (old_first == nullptr) ? 0u : static_cast<uint32_t>(lift_field<Vec3*>(self, 0x08) - old_first);
+        uint32_t new_size = count + old_size;
+        if (old_first != nullptr) {
+            ext_006A5C5C(old_first);
+        }
+
+        lift_field<Vec3*>(self, 0x0C) = new_buf + new_cap;
+        lift_field<Vec3*>(self, 0x08) = new_buf + new_size;
+        lift_field<Vec3*>(self, 0x04) = new_buf;
+        return;
+    }
+
+    Vec3* cur_last = lift_field<Vec3*>(self, 0x08);
+    uint32_t tail_count = static_cast<uint32_t>(cur_last - where_ptr);
+    if (tail_count < count) {
+        ext_00539B00(self, where_ptr, cur_last, where_ptr + count);
+        Vec3* cur_last2 = lift_field<Vec3*>(self, 0x08);
+        ext_005398C0(self, cur_last2, count - static_cast<uint32_t>(cur_last2 - where_ptr), &val);
+        lift_field<Vec3*>(self, 0x08) = lift_field<Vec3*>(self, 0x08) + count;
+        ext_00539830(where_ptr, lift_field<Vec3*>(self, 0x08) - count, &val);
+    } else {
+        Vec3* old_last = cur_last;
+        Vec3* src_start = cur_last - count;
+        Vec3* new_last = ext_00539B00(self, src_start, cur_last, cur_last);
+        lift_field<Vec3*>(self, 0x08) = new_last;
+        ext_00539890(where_ptr, src_start, old_last);
+        ext_00539830(where_ptr, where_ptr + count, &val);
+    }
+}
+} // namespace lift_00539B50
