@@ -4847,3 +4847,109 @@ void* __thiscall fn_005EF640(void* self) {
     return self;
 }
 } // namespace lift_005EF640
+
+// [0x005EF8E0] sub_005EF8E0 (520 bytes)
+namespace lift_005EF8E0 {
+void* __thiscall ext_005EF180(void* self, const void* other);
+void __thiscall ext_005EECA0(void* self);
+void* __cdecl ext_006A5C62(uint32_t size);
+void* __thiscall ext_0061E890(void* self);
+void __thiscall ext_005B6610(void* self, const void* src);
+void* __thiscall ext_0061E9D0(void* self);
+void __thiscall ext_00587920(void* self, void* child, uint8_t addToList);
+
+extern uint32_t mem_00924ECC;
+extern uint32_t mem_00924FF4;
+
+// @name Unknown::copyConstructWithHingeSubobjects_005EF8E0
+// @class Unknown
+// @summary Copy-constructs an Unknown-derived object from another, installing vtables, initializing hinge data, allocating or replacing two owned sub-objects (0x1D4 and 0x164 bytes) with deferred deletion of the old ones, setting their names and parent links, and adding the second as a child node.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x04 uint32_t vtable_0x04
+// @field Unknown +0x08 uint32_t vtable_0x08
+// @field Unknown +0x0C uint32_t vtable_0x0C
+// @field Unknown +0x14 uint8_t name_str[28]
+// @field Unknown +0x150 uint32_t vtable_0x150
+// @field Unknown +0x154 uint32_t vtable_0x154
+// @field Unknown +0x17C uint32_t ptr_0x17C
+// @field Unknown +0x180 uint32_t ptr_0x180
+
+void* __thiscall fn_005EF8E0(void* self, const void* other) {
+    auto as_ptr = [](uint32_t v) -> void* {
+        return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+    };
+    auto vslot = [&](uint32_t obj, uint32_t off) -> uint32_t {
+        const uint32_t vt = lift_field<uint32_t>(as_ptr(obj), 0);
+        return lift_field<uint32_t>(as_ptr(vt), off);
+    };
+
+    using DtorFn = void(__thiscall*)(void*, uint32_t);
+    using SetNameFn = void(__thiscall*)(void*, const void*);
+    using SetParentFn = void(__thiscall*)(void*, void*);
+    using NotifyFn = void(__thiscall*)(void*, uint32_t);
+    using StrConcatFn = void*(__cdecl*)(void*, const void*, const void*);
+    using StrDtorFn = void(__thiscall*)(void*);
+
+    ext_005EF180(self, other);
+
+    lift_field<uint32_t>(self, 0x00) = 0x0096B604u;
+    lift_field<uint32_t>(self, 0x04) = 0x0096B5BCu;
+    lift_field<uint32_t>(self, 0x08) = 0x0096B57Cu;
+    lift_field<uint32_t>(self, 0x0C) = 0x0096B52Cu;
+    lift_field<uint32_t>(self, 0x150) = 0x0096B514u;
+    lift_field<uint32_t>(self, 0x154) = 0x0096B50Cu;
+
+    ext_005EECA0(self);
+
+    void* raw1 = ext_006A5C62(0x1D4u);
+    void* obj1 = raw1 ? ext_0061E890(raw1) : nullptr;
+    const uint32_t old1 = lift_field<uint32_t>(self, 0x17C);
+    if (obj1 != as_ptr(old1) && old1 != 0) {
+        reinterpret_cast<DtorFn>(as_ptr(vslot(old1, 0x00)))(as_ptr(old1), 1u);
+    }
+    lift_field<uint32_t>(self, 0x17C) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj1));
+
+    alignas(4) uint8_t tmp_str[32]{};
+    const void* name_ptr = static_cast<const uint8_t*>(self) + 0x14;
+    void* concat1 = reinterpret_cast<StrConcatFn>(as_ptr(mem_00924ECC))(
+        tmp_str, name_ptr, as_ptr(0x0096B500u));
+    const uint32_t obj1_u32 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj1));
+    reinterpret_cast<SetNameFn>(as_ptr(vslot(obj1_u32, 0x5C)))(obj1, concat1);
+    reinterpret_cast<StrDtorFn>(as_ptr(mem_00924FF4))(tmp_str);
+
+    const void* src_17C = as_ptr(lift_field<uint32_t>(other, 0x17C));
+    void* dst_17C = as_ptr(lift_field<uint32_t>(self, 0x17C));
+    ext_005B6610(dst_17C, src_17C);
+    lift_field<float>(dst_17C, 0x154) = lift_field<float>(src_17C, 0x154);
+    lift_field<float>(dst_17C, 0x158) = lift_field<float>(src_17C, 0x158);
+    lift_field<float>(dst_17C, 0x15C) = lift_field<float>(src_17C, 0x15C);
+    const uint32_t dst_17C_u32 = lift_field<uint32_t>(self, 0x17C);
+    reinterpret_cast<SetParentFn>(as_ptr(vslot(dst_17C_u32, 0xF8)))(as_ptr(dst_17C_u32), self);
+
+    void* raw2 = ext_006A5C62(0x164u);
+    void* obj2 = raw2 ? ext_0061E9D0(raw2) : nullptr;
+    const uint32_t old2 = lift_field<uint32_t>(self, 0x180);
+    if (obj2 != as_ptr(old2) && old2 != 0) {
+        reinterpret_cast<DtorFn>(as_ptr(vslot(old2, 0x00)))(as_ptr(old2), 1u);
+    }
+    lift_field<uint32_t>(self, 0x180) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj2));
+
+    void* concat2 = reinterpret_cast<StrConcatFn>(as_ptr(mem_00924ECC))(
+        tmp_str, name_ptr, as_ptr(0x0096B4F4u));
+    const uint32_t obj2_u32 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj2));
+    reinterpret_cast<SetNameFn>(as_ptr(vslot(obj2_u32, 0x5C)))(obj2, concat2);
+    reinterpret_cast<StrDtorFn>(as_ptr(mem_00924FF4))(tmp_str);
+
+    const uint32_t dst_180_u32 = lift_field<uint32_t>(self, 0x180);
+    reinterpret_cast<SetParentFn>(as_ptr(vslot(dst_180_u32, 0xF8)))(as_ptr(dst_180_u32), self);
+    ext_00587920(self, as_ptr(dst_180_u32), 0u);
+
+    const uint32_t sub1_iface = lift_field<uint32_t>(self, 0x17C) + 0x0Cu;
+    reinterpret_cast<NotifyFn>(as_ptr(vslot(sub1_iface, 0x20)))(as_ptr(sub1_iface), 0u);
+
+    const uint32_t sub2_iface = lift_field<uint32_t>(self, 0x180) + 0x0Cu;
+    reinterpret_cast<NotifyFn>(as_ptr(vslot(sub2_iface, 0x20)))(as_ptr(sub2_iface), 0u);
+
+    return self;
+}
+} // namespace lift_005EF8E0
