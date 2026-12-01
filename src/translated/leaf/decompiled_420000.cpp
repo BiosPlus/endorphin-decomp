@@ -7175,3 +7175,62 @@ extern bool __thiscall fn_0042E250(void* self, const void* name) {
     return true;
 }
 } // namespace lift_0042E250
+
+// [0x0042E3D0] sub_0042E3D0 (218 bytes)
+namespace lift_0042E3D0 {
+// Known callee 0x004278C0: VirtualCheckOrThrow_004278C0
+extern void* __thiscall ext_004278C0(void* self, const void* arg);
+// Known callee 0x0042BD00: Unknown::insertMatchingEntries_0042BD00 (record ctor; ecx=record, args owner, entries, name)
+extern void __thiscall ext_0042BD00(void* record, void* owner, const void* entries, const void* name);
+// Known callee 0x0042C700: TreeMap::eraseRequired_0042C700
+extern void __thiscall ext_0042C700(void* self, const void* key);
+// Known callee 0x0042C600: KeyMappingManager::insertUniqueBinding
+extern void* __thiscall ext_0042C600(void* self, const void* name, const void* value);
+// Known callee 0x00429100: sub_00429100_dtor (record destructor)
+extern void __thiscall ext_00429100(void* record);
+
+extern int mem_00924FC4; // MSVCP80 std::string operator==(const string&, const string&) IAT slot
+extern int mem_00ACDAB0; // static std::string sentinel compared against the key
+
+// @name Unknown::replaceBindingForKey_0042E3D0
+// @class Unknown
+// @summary Rejects a sentinel key or a mismatched name via the embedded object at +0x24, then builds a match record, erases the key from the embedded tree, rebinds the name, and destroys the record; returns false on early rejection and true otherwise.
+// @field Unknown +0x24 void* field_0x24
+bool __thiscall fn_0042E3D0(void* self, const void* key, const void* name) {
+    using StringEqualsFn = bool (__cdecl*)(const void* lhs, const void* rhs);
+    using VtableCheckFn = uint32_t (__thiscall*)(void* self, const void* arg);
+
+    unsigned char* const embedded = static_cast<unsigned char*>(self) + 0x24;
+    const auto stringEquals = *reinterpret_cast<StringEqualsFn*>(&mem_00924FC4);
+
+    if (stringEquals(key, &mem_00ACDAB0)) {
+        return false;
+    }
+
+    void** vtable = *reinterpret_cast<void***>(embedded);
+    if (reinterpret_cast<VtableCheckFn>(vtable[0])(embedded, name) != 0) {
+        return false;
+    }
+
+    if (stringEquals(key, name)) {
+        return true;
+    }
+
+    vtable = *reinterpret_cast<void***>(embedded);
+    if (reinterpret_cast<VtableCheckFn>(vtable[0])(embedded, key) == 0) {
+        return true;
+    }
+
+    // Raw storage for the local match record (vector at +0x04, container slots at +0x08..+0x10,
+    // std::string at +0x14..+0x30); constructed and destroyed by the callees.
+    alignas(8) unsigned char record[0x30];
+
+    void* const matched = ext_004278C0(embedded, key);
+    ext_0042BD00(record, self, matched, name);
+
+    ext_0042C700(embedded, key);
+    ext_0042C600(embedded, name, record);
+    ext_00429100(record);
+    return true;
+}
+} // namespace lift_0042E3D0
