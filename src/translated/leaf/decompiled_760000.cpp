@@ -2415,3 +2415,99 @@ extern bool __thiscall fn_00765E20(void* self, const char* srcPath) {
     return true;
 }
 } // namespace lift_00765E20
+
+// [0x00765AE0] sub_00765AE0 (832 bytes)
+namespace lift_00765AE0 {
+extern int (__cdecl* mem_0092525C)(void*, const char*, ...);
+extern double mem_009334D8;
+
+extern const char mem_00AAD034[];
+extern const char mem_00AAEC5C[];
+extern const char mem_00AAEC50[];
+extern const char mem_00AAEC40[];
+extern const char mem_00AAEC30[];
+extern const char mem_00AAEC20[];
+extern const char mem_00AAEC14[];
+extern const char mem_00AAEC0C[];
+extern const char mem_00AAEC04[];
+
+uint32_t __thiscall ext_00702700(void* self);
+const char* __thiscall ext_00702200(void* self);
+bool __thiscall ext_00765E20(void* self, const char* srcPath);
+void* __cdecl ext_006FE4B0(void* out, const char* path, char keepExt);
+const char* __thiscall ext_006E7460(void* self);
+void __thiscall ext_006B9D70(void* self);
+double* __thiscall ext_0070C060(void* self, double* out);
+void __thiscall ext_006D80A0(void* self);
+double* __thiscall ext_0070C130(void* self, double* out);
+double* __thiscall ext_0070C200(void* self, double* out);
+double __thiscall ext_0070C3A0(void* self);
+double __thiscall ext_0070C370(void* self);
+
+// @name MaterialExporter::writeMaterial_00765AE0
+// @class MaterialExporter
+// @summary Writes material properties (name, optional texture map, RGB triples, shininess, and opacity) to the output file stream.
+// @field MaterialExporter +0xB0 void* file
+bool __thiscall fn_00765AE0(void* self, const char* name, void* material, void* texture) {
+    void* file = lift_field<void*>(self, 0xB0);
+    if (!file) {
+        return false;
+    }
+
+    mem_0092525C(file, mem_00AAD034);
+    mem_0092525C(lift_field<void*>(self, 0xB0), mem_00AAEC5C, name);
+
+    if (texture != nullptr && ext_00702700(texture) == 0) {
+        const char* srcPath = ext_00702200(texture);
+        ext_00765E20(self, srcPath);
+
+        uint8_t baseNameBuf[0x40];
+        const char* srcPath2 = ext_00702200(texture);
+        ext_006FE4B0(baseNameBuf, srcPath2, 1);
+
+        const char* baseName = ext_006E7460(baseNameBuf);
+        mem_0092525C(lift_field<void*>(self, 0xB0), mem_00AAEC50, baseName);
+        ext_006B9D70(baseNameBuf);
+    }
+
+    double buf0[4];
+    double buf1[4];
+    double buf2[4];
+    double* p0 = ext_0070C060(material, buf0);
+    double* p1 = ext_0070C060(material, buf1);
+    double* p2 = ext_0070C060(material, buf2);
+    mem_0092525C(lift_field<void*>(self, 0xB0), mem_00AAEC40, p2[0], p1[1], p0[2]);
+    ext_006D80A0(buf2);
+    ext_006D80A0(buf1);
+    ext_006D80A0(buf0);
+
+    double* q2 = ext_0070C130(material, buf2);
+    double* q1 = ext_0070C130(material, buf1);
+    double* q0 = ext_0070C130(material, buf0);
+    mem_0092525C(lift_field<void*>(self, 0xB0), mem_00AAEC30, q0[0], q1[1], q2[2]);
+    ext_006D80A0(buf0);
+    ext_006D80A0(buf1);
+    ext_006D80A0(buf2);
+
+    double buf3[4];
+    double buf4[4];
+    double buf5[4];
+    double* r0 = ext_0070C200(material, buf3);
+    double* r1 = ext_0070C200(material, buf4);
+    double* r2 = ext_0070C200(material, buf5);
+    mem_0092525C(lift_field<void*>(self, 0xB0), mem_00AAEC20, r2[0], r1[1], r0[2]);
+    ext_006D80A0(buf5);
+    ext_006D80A0(buf4);
+    ext_006D80A0(buf3);
+
+    mem_0092525C(lift_field<void*>(self, 0xB0), mem_00AAEC14);
+
+    double val1 = ext_0070C3A0(material) * mem_009334D8;
+    mem_0092525C(lift_field<void*>(self, 0xB0), mem_00AAEC0C, val1);
+
+    double val2 = ext_0070C370(material);
+    mem_0092525C(lift_field<void*>(self, 0xB0), mem_00AAEC04, val2);
+
+    return true;
+}
+} // namespace lift_00765AE0
