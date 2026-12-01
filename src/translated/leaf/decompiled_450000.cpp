@@ -7171,3 +7171,122 @@ void fn_00452D30(void* self) {
     ext_00452830(self);
 }
 } // namespace lift_00452D30
+
+// [0x00450630]
+namespace lift_00450630 {
+// @name sub_00450630
+// @summary Layouts and repositions 8 child controls/panes and invalidates two of them.
+// @field void +0xAC uint8_t field_0xAC
+// @field void +0xCC void* field_0xCC
+// @field void +0x100 uint8_t field_0x100
+// @field void +0x120 void* field_0x120
+// @field void +0x154 uint8_t field_0x154
+// @field void +0x174 void* field_0x174
+// @field void +0x598 uint8_t field_0x598
+// @field void +0x5B8 void* field_0x5B8
+// @field void +0x5FC uint8_t field_0x5FC
+// @field void +0x61C void* field_0x61C
+// @field void +0x660 uint8_t field_0x660
+// @field void +0x680 void* field_0x680
+// @field void +0x6D4 uint8_t field_0x6D4
+// @field void +0x6F4 void* field_0x6F4
+// @field void +0xC80 uint8_t field_0xC80
+// @field void +0xCA0 void* field_0xCA0
+
+struct LiftRect {
+    int32_t left;
+    int32_t top;
+    int32_t right;
+    int32_t bottom;
+};
+
+using GetClientRectFn = int32_t(__stdcall*)(void* hWnd, LiftRect* lpRect);
+using SetRectFn = int32_t(__stdcall*)(LiftRect* lprc, int32_t xLeft, int32_t yTop, int32_t xRight, int32_t yBottom);
+using OffsetRectFn = int32_t(__stdcall*)(LiftRect* lprc, int32_t dx, int32_t dy);
+using InvalidateRectFn = int32_t(__stdcall*)(void* hWnd, const LiftRect* lpRect, int32_t bErase);
+
+extern double mem_009357C0;
+extern double mem_00993828;
+extern GetClientRectFn mem_0092566C;
+extern SetRectFn mem_00925640;
+extern OffsetRectFn mem_0092564C;
+extern InvalidateRectFn mem_00925688;
+
+extern int32_t ext_006A6DE0(double val);
+extern int32_t ext_0044F740(void);
+extern void __thiscall ext_006A5E5A(void* this_ptr, int32_t x, int32_t y, int32_t w, int32_t h, int32_t repaint);
+
+static void move_ctrl(void* ctrl, const LiftRect& r) {
+    ext_006A5E5A(ctrl, r.left, r.top, r.right - r.left, r.bottom - r.top, 1);
+}
+
+void __thiscall sub_00450630(void* this_ptr, int32_t width, int32_t height) {
+    auto get_client_rect = mem_0092566C;
+    LiftRect r1{}, r2{}, r3{}, r4{}, r5{}, r6{}, r7{}, r8{};
+
+    get_client_rect(lift_field<void*>(this_ptr, 0xCC), &r1);
+    get_client_rect(lift_field<void*>(this_ptr, 0x120), &r2);
+    get_client_rect(lift_field<void*>(this_ptr, 0x61C), &r3);
+    get_client_rect(lift_field<void*>(this_ptr, 0x174), &r4);
+    get_client_rect(lift_field<void*>(this_ptr, 0x5B8), &r5);
+    get_client_rect(lift_field<void*>(this_ptr, 0x680), &r6);
+    get_client_rect(lift_field<void*>(this_ptr, 0x6F4), &r7);
+    get_client_rect(lift_field<void*>(this_ptr, 0xCA0), &r8);
+
+    int32_t y_offset = ext_006A6DE0(static_cast<double>(r1.bottom - r1.top) * mem_009357C0);
+
+    int32_t avail_h = r6.top - r6.bottom - r2.bottom - r4.bottom - r1.bottom - y_offset
+                    + height + r1.top + r2.top + r4.top - 0x20;
+    int32_t tmp = avail_h;
+    if (static_cast<uint8_t>(ext_0044F740()) != 0) {
+        tmp = avail_h + (r8.top - r8.bottom) - 4;
+    }
+
+    int32_t half_h = ext_006A6DE0(static_cast<double>(tmp) * mem_00993828);
+    int32_t half_w = ext_006A6DE0(mem_00993828 * static_cast<double>(width - 0xC));
+    int32_t full_w = half_w * 2 + 4;
+
+    auto set_rect = mem_00925640;
+    set_rect(&r1, 0, 0, full_w, r1.bottom - r1.top);
+    set_rect(&r2, 0, 0, r2.right - r2.left, r2.bottom - r2.top);
+    set_rect(&r3, 0, 0, full_w, half_h);
+    set_rect(&r4, 0, 0, r4.right - r4.left, r4.bottom - r4.top);
+    set_rect(&r5, 0, 0, full_w, half_h);
+    set_rect(&r6, 0, 0, half_w, r6.bottom - r6.top);
+    set_rect(&r7, 0, 0, half_w, r6.bottom - r6.top);
+    set_rect(&r8, 0, 0, full_w, r8.bottom - r8.top);
+
+    auto offset_rect = mem_0092564C;
+    offset_rect(&r1, 4, 0);
+    offset_rect(&r2, 4, 0);
+    offset_rect(&r3, 4, 0);
+    offset_rect(&r4, 4, 0);
+    offset_rect(&r5, 4, 0);
+    offset_rect(&r6, 4, 0);
+    offset_rect(&r7, r6.right + 4, 0);
+    offset_rect(&r8, 4, 0);
+
+    offset_rect(&r1, 0, y_offset);
+    offset_rect(&r4, 0, r1.bottom + 8);
+    offset_rect(&r5, 0, r4.bottom + 4);
+    offset_rect(&r2, 0, r5.bottom + 8);
+    offset_rect(&r3, 0, r2.bottom + 4);
+    offset_rect(&r6, 0, r3.bottom + 4);
+    offset_rect(&r7, 0, r3.bottom + 4);
+    offset_rect(&r8, 0, r6.bottom + 4);
+
+    auto base = static_cast<uint8_t*>(this_ptr);
+    move_ctrl(base + 0xAC, r1);
+    move_ctrl(base + 0x100, r2);
+    move_ctrl(base + 0x5FC, r3);
+    move_ctrl(base + 0x154, r4);
+    move_ctrl(base + 0x598, r5);
+    move_ctrl(base + 0x660, r6);
+    move_ctrl(base + 0x6D4, r7);
+    move_ctrl(base + 0xC80, r8);
+
+    auto invalidate_rect = mem_00925688;
+    invalidate_rect(lift_field<void*>(this_ptr, 0x61C), nullptr, 1);
+    invalidate_rect(lift_field<void*>(this_ptr, 0x5B8), nullptr, 1);
+}
+} // namespace lift_00450630
