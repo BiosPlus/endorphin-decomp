@@ -3124,6 +3124,7 @@ struct Unknown_Fields {
     // +0xAC  void*                    subobjHolder  (evidence: 0x00755D70, 0x007752E0) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    subobject  (evidence: 0x0072DBB0, 0x0075B350, 0x0075B430, 0x0075E200, 0x0075F4A0, 0x00760070, 0x00778060, 0x00779200) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    writer  (evidence: 0x00778930) // CONFLICT: multiple definitions at +0xAC
+    // +0xAC  void*                    writerBase  (evidence: 0x0075C4F0) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    writerContainer  (evidence: 0x007796A0, 0x00779A90) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    writerSubobject  (evidence: 0x0072F760) // CONFLICT: multiple definitions at +0xAC
     // +0xAD  BYTE                     field_0xAD  (evidence: 0x004A8D00)

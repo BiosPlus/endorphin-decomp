@@ -2243,3 +2243,83 @@ void fn_00759EC0(void* self, void* arg) {
     ext_007283B0(lift_field<uint8_t*>(self, 0xAC) + 4);
 }
 } // namespace lift_00759EC0
+
+// [0x0075C4F0]
+namespace lift_0075C4F0 {
+// @name Unknown::serializeNamedAndAngleEntries_0075C4F0
+// @class Unknown
+// @summary Serializes named child entries and non-zero 3D angle vectors from arg1 to the writer at self+0xAC.
+// @field Unknown +0xAC void* writerBase
+
+
+void* __thiscall ext_006C2BB0(void* self);
+void* __fastcall ext_006BADB0(void* self);
+void __thiscall ext_007275F0(void* self, const void* name);
+void __thiscall ext_007279A0(void* self, void* str);
+void __thiscall ext_007283B0(void* self);
+void* __thiscall ext_006C2CB0(void* self, void* out);
+void __cdecl ext_006D80A0(void);
+void* __thiscall ext_006C2E30(void* self, void* out);
+int __cdecl ext_0075C720(const double* a, const double* b, double eps);
+void __thiscall ext_00727FE0(void* self, double val);
+void* __thiscall ext_006C2D30(void* self);
+
+static void write_angle_vec(void* writer, const void* tag, const double* vec) {
+    ext_007275F0(writer, tag);
+    for (int i = 0; i < 3; ++i) {
+        ext_00727FE0(writer, vec[i]);
+    }
+    ext_007283B0(writer);
+}
+
+extern uint8_t __thiscall fn_0075C4F0(void* self, void* arg1) {
+    if (ext_006C2BB0(arg1) != nullptr) {
+        void* entry = ext_006C2BB0(arg1);
+        void* str = ext_006BADB0(entry);
+        void* writer = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+        ext_007275F0(writer, reinterpret_cast<const void*>(0x00AADAF0));
+        ext_007279A0(writer, str);
+        ext_007283B0(writer);
+
+        double tmp[3];
+        double vec1[3];
+        double vec2[3];
+
+        const double* p1 = static_cast<const double*>(ext_006C2CB0(arg1, tmp));
+        vec1[0] = p1[0];
+        vec1[1] = p1[1];
+        vec1[2] = p1[2];
+        ext_006D80A0();
+
+        const double* p2 = static_cast<const double*>(ext_006C2E30(arg1, tmp));
+        vec2[0] = p2[0];
+        vec2[1] = p2[1];
+        vec2[2] = p2[2];
+        ext_006D80A0();
+
+        const double zero[3] = {0.0, 0.0, 0.0};
+        constexpr double eps = 1e-6;
+
+        if (ext_0075C720(vec1, zero, eps) != 0) {
+            void* w1 = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+            write_angle_vec(w1, reinterpret_cast<const void*>(0x00AADADC), vec1);
+        }
+
+        if (ext_0075C720(vec2, zero, eps) != 0) {
+            void* w2 = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+            write_angle_vec(w2, reinterpret_cast<const void*>(0x00AADAC8), vec2);
+        }
+    }
+
+    if (ext_006C2D30(arg1) != nullptr) {
+        void* entry = ext_006C2D30(arg1);
+        void* str = ext_006BADB0(entry);
+        void* writer = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+        ext_007275F0(writer, reinterpret_cast<const void*>(0x00AADAB8));
+        ext_007279A0(writer, str);
+        ext_007283B0(writer);
+    }
+
+    return 1;
+}
+} // namespace lift_0075C4F0
