@@ -7687,3 +7687,29 @@ extern void __thiscall sub_006FBC70(void* self, void* node) {
     ext_006FB6D0(node, self);
 }
 } // namespace lift_006FBC70
+
+// [0x006FBD70] sub_006FBD70 (64 bytes)
+namespace lift_006FBD70 {
+// Callee 0x006FBC70 takes the receiver in ecx (thiscall) plus one stack argument.
+extern void ext_006FBC70(void* self, DWORD arg);
+
+// @name Node::disconnectFromSlot
+// @class Node
+// @summary Selects 12-byte entry at field_0x10[index]; if its record pointer is non-null and the record's first DWORD matches the entry's first DWORD, forwards the record's second DWORD to ext_006FBC70, otherwise forwards 0.
+// @field Node +0x10 DWORD field_0x10
+void fn_006FBD70(void* self, DWORD index) {
+    DWORD table = lift_field<DWORD>(self, 0x10);
+    void* entry = reinterpret_cast<void*>(static_cast<uintptr_t>(table) + 12u * static_cast<uintptr_t>(index));
+
+    DWORD entryKey = lift_field<DWORD>(entry, 0);
+    DWORD recAddr = lift_field<DWORD>(entry, 4);
+    if (recAddr != 0) {
+        void* rec = reinterpret_cast<void*>(static_cast<uintptr_t>(recAddr));
+        if (lift_field<DWORD>(rec, 0) == entryKey) {
+            ext_006FBC70(self, lift_field<DWORD>(rec, 4));
+            return;
+        }
+    }
+    ext_006FBC70(self, 0);
+}
+} // namespace lift_006FBD70
