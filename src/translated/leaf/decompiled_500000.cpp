@@ -12182,3 +12182,64 @@ void fn_0050F0B0(void* self) {
     (void)ext_0050F9D0(cmpSelf, a, d);
 }
 } // namespace lift_0050F0B0
+
+// [0x0050F100] sub_0050F100 (127 bytes)
+namespace lift_0050F100 {
+// Known callee 0x00435D00: ostreamInsertCString (Inserts a null-terminated C-string into an ostream with width padding and error state handling.)
+extern uint8_t* ext_00435D00(void* os, const char* str);
+// Known callee 0x0050EEA0: Unknown::rebuildEntries_0050EEA0 (Prints trace lines to cout, rebuilds the entry vector at +0x1C from the inner list, refreshes per-entry values, and calls virtual slot 1 on +0x08.)
+extern void ext_0050EEA0(void* self, uint32_t flag);
+// Known callee 0x00517230: Container::forEachCallVirtual5C (Walks the pointer array at this+0x14..this+0x18 and calls virtual slot 0x5C (index 23) on each element with the single argument.)
+extern void ext_00517230(void* self, void* arg);
+extern int mem_00924E90;  // std::endl manipulator address (value)
+extern int mem_00924FA0;  // std::cout object address (value)
+extern int mem_00924E98;  // IAT slot: basic_ostream::operator<<(manipulator)
+extern int mem_00925134;  // IAT slot: MSVCR80!_invalid_parameter_noinfo
+
+// @name Unknown::dumpEntriesAndNotify_0050F100
+// @class Unknown
+// @summary Prints a trace line to cout, then either rebuilds the entries (flag clear) or forwards the vtable value to each element of the pointer array at +0x20 (flag set).
+// @field Unknown +0x20 uint32_t field_0x20
+// @field Unknown +0x24 uint32_t field_0x24
+// @field Unknown +0x30 uint8_t field_0x30
+void fn_0050F100(void* self) {
+    uint8_t* self_b = (uint8_t*)self;
+
+    // cout << ostreamInsertCString(cout, "...") << std::endl;
+    uint8_t* os = ext_00435D00((void*)(uintptr_t)(uint32_t)mem_00924FA0,
+                               (const char*)(uintptr_t)0x00950A1Cu);
+    auto shl = reinterpret_cast<void*(__thiscall*)(void*, uint32_t)>(
+        static_cast<uintptr_t>((uint32_t)mem_00924E98));
+    shl(os, (uint32_t)mem_00924E90);
+
+    if (self_b[0x30] == 0) {
+        ext_0050EEA0(self, 0);
+        return;
+    }
+
+    auto invalid_param = reinterpret_cast<void(*)()>(
+        static_cast<uintptr_t>((uint32_t)mem_00925134));
+    uint32_t i = 0;
+    for (;;) {
+        uint32_t begin = *(uint32_t*)(self_b + 0x20);
+        if (begin == 0) {
+            break;
+        }
+        uint32_t end = *(uint32_t*)(self_b + 0x24);
+        uint32_t count = (uint32_t)((int32_t)(end - begin) >> 2);
+        if (i >= count) {
+            break;
+        }
+        // Defensive bounds check (mirrors original; cannot fire after the checks above).
+        if (begin == 0 || i >= (uint32_t)((int32_t)(*(uint32_t*)(self_b + 0x24) - begin) >> 2)) {
+            invalid_param();
+        }
+
+        uint32_t vtable = *(uint32_t*)self_b;
+        uint32_t arg = *(uint32_t*)(uintptr_t)(vtable + 8);
+        uint32_t elem = *(uint32_t*)(uintptr_t)(*(uint32_t*)(self_b + 0x20) + 4 * i);
+        ext_00517230((void*)(uintptr_t)elem, (void*)(uintptr_t)arg);
+        i += 1;
+    }
+}
+} // namespace lift_0050F100
