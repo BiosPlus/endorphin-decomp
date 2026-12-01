@@ -3338,3 +3338,73 @@ bool __thiscall fn_00739640(void* self, void* container) {
     return true;
 }
 } // namespace lift_00739640
+
+// [0x00735140]
+namespace lift_00735140 {
+// @name Unknown::readEntries_00735140
+// @class Unknown
+// @summary Reads up to count entries from the +0xAC reader subobject and inserts them into the target container.
+// @field Unknown +0xAC void* field_0xAC
+
+
+void* __thiscall ext_00714570(void* self);
+uint32_t __thiscall ext_00726B40(void* self, uint32_t key, uint32_t defaultValue);
+bool __thiscall ext_00726770(void* self, uint32_t key);
+bool __thiscall ext_00726860(void* self);
+uint32_t __thiscall ext_00726AA0(void* self, uint32_t key, uint32_t defaultValue);
+void* __thiscall ext_006B9D80(void* self, const char* s);
+void __thiscall ext_00726DB0(void* self, uint32_t key, void* dst, const void* src, uint32_t count);
+int32_t __fastcall ext_006E7460(void* self);
+int32_t __thiscall ext_0072BCA0(void* self, const char* arg1, const void* arg2, uint8_t arg3);
+void __thiscall ext_007268D0(void* self);
+void __thiscall ext_006B9D70(void* self);
+void __cdecl ext_006D80A0(void);
+void __thiscall ext_00726840(void* self);
+
+bool __thiscall fn_00735140(void* self, void* dstContainer, uint8_t flagOverride) {
+    uint8_t defaultBuf[0x80];
+    ext_00714570(defaultBuf);
+
+    auto reader = [&]() -> void* {
+        return static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    };
+
+    int32_t count = static_cast<int32_t>(ext_00726B40(reader(), 0x00AAD808, 0));
+    if (count > 0) {
+        int32_t remaining = count;
+        do {
+            if (ext_00726770(reader(), 0x00AAD7FC)) {
+                if (ext_00726860(reader())) {
+                    uint8_t flag = 0;
+                    uint8_t entryBuf[0x80];
+                    ext_00714570(entryBuf);
+
+                    uint32_t namePtr = ext_00726AA0(reader(), 0x00AAD7F4, 0x00B5D2C0);
+                    uint32_t strObj = 0;
+                    ext_006B9D80(&strObj, reinterpret_cast<const char*>(static_cast<uintptr_t>(namePtr)));
+
+                    ext_00726DB0(reader(), 0x00AAC1D4, entryBuf, defaultBuf, 0x10);
+
+                    if (flagOverride == 0) {
+                        uint32_t v = ext_00726B40(reader(), 0x00AAD7EC, 0);
+                        flag = (v != 0) ? 1 : 0;
+                    }
+
+                    if (dstContainer != nullptr) {
+                        int32_t nameVal = ext_006E7460(&strObj);
+                        ext_0072BCA0(dstContainer, reinterpret_cast<const char*>(static_cast<intptr_t>(nameVal)), entryBuf, flag);
+                    }
+
+                    ext_007268D0(reader());
+                    ext_006B9D70(&strObj);
+                    ext_006D80A0();
+                }
+                ext_00726840(reader());
+            }
+        } while (--remaining != 0);
+    }
+
+    ext_006D80A0();
+    return true;
+}
+} // namespace lift_00735140
