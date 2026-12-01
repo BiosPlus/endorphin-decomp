@@ -10120,3 +10120,91 @@ extern void fn_007055D0(void* self, DWORD key, DWORD recAddr) {
     ext_007055F0(self, key, recAddr);
 }
 } // namespace lift_007055D0
+
+// [0x00708C60]
+namespace lift_00708C60 {
+// @name NodeManager::releaseEntryAtIndex
+// @class NodeManager
+// @summary Releases or disconnects the entry at the given index if the virtual check returns zero.
+// @field NodeManager +0xd0 void** field_0xd0
+
+
+extern uint8_t __thiscall ext_00711A20(void* self, uint32_t arg);
+extern void __thiscall ext_006FBC90(void* self);
+extern void __thiscall ext_006FBCE0(void* self);
+
+extern uint32_t __thiscall fn_00708C60(void* self, uint32_t index) {
+    void** entries = lift_field<void**>(self, 0xd0);
+    void* entry = entries[index];
+
+    using VFnCheck = uint32_t(__thiscall*)(void*, uint32_t);
+    auto vtable = *reinterpret_cast<void***>(self);
+    auto check_fn = reinterpret_cast<VFnCheck>(vtable[0xe4 / 4]);
+    if (check_fn(self, index) != 0) {
+        return 1;
+    }
+
+    if (ext_00711A20(entry, 1) != 0) {
+        using VFnRelease = void(__thiscall*)(void*, uint32_t);
+        auto entry_vtable = *reinterpret_cast<void***>(entry);
+        auto release_fn = reinterpret_cast<VFnRelease>(entry_vtable[0x4 / 4]);
+        release_fn(entry, 0);
+        return 0;
+    }
+
+    ext_006FBC90(entry);
+    ext_006FBCE0(entry);
+    return 0;
+}
+} // namespace lift_00708C60
+
+// [0x007073D0]
+namespace lift_007073D0 {
+// @name Node::disconnectMatchingEntries
+// @class Node
+// @summary Iterates backward over 12-byte connection entries and disconnects those whose target passes a vtable check against mem_00B5EB78.
+// @field Node +0x10 void* entries
+// @field Node +0x14 int32_t entryCount
+
+
+extern uint32_t mem_00B5EB78;
+extern void __thiscall ext_007055F0(void* self, uint32_t key, uint32_t recAddr);
+
+void __thiscall fn_007073D0(void* self) {
+    int32_t count = lift_field<int32_t>(self, 0x14);
+    if (count <= 0) {
+        return;
+    }
+
+    uint32_t entriesBase = lift_field<uint32_t>(self, 0x10);
+    int32_t offset = (count - 1) * 12;
+
+    for (int32_t i = count; i != 0; --i) {
+        uint8_t* entry = reinterpret_cast<uint8_t*>(entriesBase + offset);
+        uint32_t key = 0;
+        uint32_t recAddr = 0;
+
+        uint32_t rec = *reinterpret_cast<uint32_t*>(entry + 0x4);
+        if (rec != 0) {
+            uint32_t recKey = *reinterpret_cast<uint32_t*>(rec);
+            uint32_t entryKey = *reinterpret_cast<uint32_t*>(entry);
+            if (recKey == entryKey) {
+                uint32_t target = *reinterpret_cast<uint32_t*>(rec + 0x4);
+                if (target != 0) {
+                    using CheckFn = uint8_t(__thiscall*)(void*, uint32_t);
+                    uint32_t* vtable = *reinterpret_cast<uint32_t**>(target);
+                    CheckFn check = reinterpret_cast<CheckFn>(vtable[0x14 / 4]);
+                    if (check(reinterpret_cast<void*>(target), mem_00B5EB78) != 0) {
+                        uint32_t nextRec = *reinterpret_cast<uint32_t*>(target + 0x4);
+                        recAddr = nextRec;
+                        key = *reinterpret_cast<uint32_t*>(nextRec);
+                    }
+                }
+            }
+        }
+
+        ext_007055F0(self, key, recAddr);
+        offset -= 12;
+    }
+}
+} // namespace lift_007073D0
