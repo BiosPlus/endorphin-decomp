@@ -7256,3 +7256,102 @@ int32_t fn_0085F3B0(int32_t arg0, int32_t arg1, int32_t arg2, uint16_t* out_word
     return static_cast<int32_t>(code);
 }
 } // namespace lift_0085F3B0
+
+// [0x0085B020]
+namespace lift_0085B020 {
+// @name StreamDstLoad_0085B020
+// @summary Reads a 32-byte !DST header from a stream, allocates the target container, and loads its three entry tables.
+// @field Unknown +0x00 uint32_t version
+
+
+extern void* ext_0085A620();
+extern uint32_t ext_0086D0A0(void* dst, uint32_t elemSize, uint32_t count, void* stream);
+extern void ext_0085A650(void* self);
+extern uint32_t ext_0085A6B0(uint32_t byteSwap, void* stream, void* target);
+extern uint32_t ext_0085AE30(uint32_t byteSwap, void* stream, void* target);
+extern uint32_t ext_0085AD60(uint32_t flag, void* stream, void* target);
+
+static inline uint32_t read_u32_endian(const uint8_t* p, uint32_t bigEndian) {
+    uint32_t v;
+    if (bigEndian == 1) {
+        v = ((uint32_t)p[0] << 24) | ((uint32_t)p[1] << 16) | ((uint32_t)p[2] << 8) | (uint32_t)p[3];
+    } else {
+        v = (uint32_t)p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24);
+    }
+    return v;
+}
+
+uint32_t fn_0085B020(void* stream, void** outTarget) {
+    if (*outTarget != nullptr) {
+        return 0xdd;
+    }
+
+    void* obj = ext_0085A620();
+    *outTarget = obj;
+    if (obj == nullptr) {
+        return 0xc;
+    }
+
+    uint8_t header[32];
+    if (ext_0086D0A0(header, 0x20, 1, stream) != 1) {
+        ext_0085A650(*outTarget);
+        *outTarget = nullptr;
+        return 0x20;
+    }
+
+    uint32_t bigEndian = 0;
+    uint32_t version = 0;
+    uint32_t magicBE = read_u32_endian(header, 1);
+    if (magicBE == 0x54534421u) {
+        bigEndian = 1;
+        version = read_u32_endian(header + 4, 1);
+    } else {
+        uint32_t magicLE = read_u32_endian(header, 0);
+        if (magicLE != 0x54534421u) {
+            ext_0085A650(*outTarget);
+            *outTarget = nullptr;
+            return 0xd8;
+        }
+        version = read_u32_endian(header + 4, 0);
+    }
+
+    lift_field<uint32_t>(*outTarget, 0x00) = version;
+    if (lift_field<uint32_t>(*outTarget, 0x00) != 2) {
+        ext_0085A650(*outTarget);
+        *outTarget = nullptr;
+        return 0xdf;
+    }
+
+    uint32_t count1 = read_u32_endian(header + 8, bigEndian);
+    for (uint32_t i = 0; i < count1; ++i) {
+        uint32_t err = ext_0085A6B0(bigEndian, stream, *outTarget);
+        if (err != 0) {
+            ext_0085A650(*outTarget);
+            *outTarget = nullptr;
+            return err;
+        }
+    }
+
+    uint32_t count2 = read_u32_endian(header + 12, bigEndian);
+    for (uint32_t i = 0; i < count2; ++i) {
+        uint32_t err = ext_0085AE30(bigEndian, stream, *outTarget);
+        if (err != 0) {
+            ext_0085A650(*outTarget);
+            *outTarget = nullptr;
+            return err;
+        }
+    }
+
+    uint32_t count3 = read_u32_endian(header + 16, bigEndian);
+    for (uint32_t i = 0; i < count3; ++i) {
+        uint32_t err = ext_0085AD60(bigEndian, stream, *outTarget);
+        if (err != 0) {
+            ext_0085A650(*outTarget);
+            *outTarget = nullptr;
+            return err;
+        }
+    }
+
+    return 0;
+}
+} // namespace lift_0085B020
