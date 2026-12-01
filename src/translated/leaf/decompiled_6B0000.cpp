@@ -9573,3 +9573,45 @@ extern uint8_t __fastcall fn_006BCF30(void* self, void* edx_unused, void* arg0) 
     return found;
 }
 } // namespace lift_006BCF30
+
+// [0x006BCE00]
+namespace lift_006BCE00 {
+// @name Unknown::upsertEntry_006BCE00
+// @class Unknown
+// @summary Updates an existing matching entry or allocates, initializes, copies, and appends a new 0x118-byte entry if a match check passes.
+// @field Unknown +0xC4 int32_t field_0xC4
+
+
+extern uint8_t __thiscall ext_006BCF30(void* self, void* arg0);
+extern void* __thiscall ext_006BCEE0(void* self, void* arg0);
+extern void* __thiscall ext_006F9CD0(void* self, void* src);
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_006F9B30(void* self);
+extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+
+uint8_t __thiscall fn_006BCE00(void* self, void* arg0) {
+    if (ext_006BCF30(self, arg0) == 0) {
+        return 0;
+    }
+
+    void* existing = ext_006BCEE0(self, arg0);
+    if (existing != nullptr) {
+        ext_006F9CD0(existing, arg0);
+        return 1;
+    }
+
+    void* raw = ext_006A5C62(0x118);
+    void* obj = nullptr;
+    if (raw != nullptr) {
+        obj = ext_006F9B30(raw);
+    }
+
+    ext_006F9CD0(obj, arg0);
+
+    int32_t count = lift_field<int32_t>(self, 0xC4);
+    void* arr = static_cast<uint8_t*>(self) + 0xC4;
+    ext_006D2170(arr, count, &obj);
+
+    return 1;
+}
+} // namespace lift_006BCE00

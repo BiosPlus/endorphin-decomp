@@ -3648,7 +3648,7 @@ struct Unknown_Fields {
     // +0xC4  int32_t                  entryCount  (evidence: 0x006D5640) // CONFLICT: multiple definitions at +0xC4
     // +0xC4  uint32_t                 field_0x0c4  (evidence: 0x007EFF60, 0x007F0160) // CONFLICT: multiple definitions at +0xC4
     // +0xC4  float                    field_0xC4  (evidence: 0x005442D0) // CONFLICT: multiple definitions at +0xC4
-    // +0xC4  int32_t                  field_0xC4  (evidence: 0x006BCEE0, 0x006D3170) // CONFLICT: multiple definitions at +0xC4
+    // +0xC4  int32_t                  field_0xC4  (evidence: 0x006BCE00, 0x006BCEE0, 0x006D3170) // CONFLICT: multiple definitions at +0xC4
     // +0xC4  std::string              field_0xC4  (evidence: 0x00582010) // CONFLICT: multiple definitions at +0xC4
     // +0xC4  uint32_t                 field_0xC4  (evidence: 0x0043EFA0, 0x00499960, 0x00499BA0, 0x0049F300, 0x0049FF90, 0x006BBE90) // CONFLICT: multiple definitions at +0xC4
     // +0xC4  uint8_t                  field_0xC4  (evidence: 0x00423260, 0x0049F8D0, 0x0052FB80, 0x0055B990) // CONFLICT: multiple definitions at +0xC4
