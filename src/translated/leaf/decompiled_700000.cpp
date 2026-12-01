@@ -10106,3 +10106,17 @@ void __cdecl fn_00709630(void* arg0, void* arg1, void* arg2) {
     }
 }
 } // namespace lift_00709630
+
+// [0x007055D0]
+namespace lift_007055D0 {
+// @name Node::disconnectIfMatchThunk
+// @class Node
+// @summary Forwards (self, key, recAddr) to Node::disconnectIfMatch (ext_007055F0).
+
+
+extern void ext_007055F0(void* self, DWORD key, DWORD recAddr);
+
+extern void fn_007055D0(void* self, DWORD key, DWORD recAddr) {
+    ext_007055F0(self, key, recAddr);
+}
+} // namespace lift_007055D0
