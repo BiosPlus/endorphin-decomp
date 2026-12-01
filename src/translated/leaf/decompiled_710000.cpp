@@ -7140,3 +7140,108 @@ BOOLEAN __stdcall fn_007130A0(char* dst, int32_t n, const uint32_t* src) {
     return 1;
 }
 } // namespace lift_00713050
+
+// [0x007131E0] sub_007131E0 (383 bytes)
+namespace lift_007131E0 {
+// @name Unknown::initObjectVtable_007131E0
+// @class Unknown
+// @summary Thiscall constructor: runs ext_00712EB0 with the stack argument, then stamps vtable 0x00996154 at +0x00, +0x04 = 0x18 and +0x08 = 3; returns self.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+
+// Known callee 0x00712EB0: Unknown::initObjectRegisterOnce_00712EB0 (thiscall: self in ECX, one stack argument).
+extern void* __thiscall ext_00712EB0(void* self, DWORD arg);
+// Known callee 0x00713120: getCachedNumericFieldDecimal_00713120 (cdecl, no args, returns cached int32).
+extern int32_t __cdecl ext_00713120(void);
+
+// IAT slots and data used by the routines in this region (called through the slot value).
+extern uintptr_t mem_00925218;  // MSVCR80!sprintf
+extern uintptr_t mem_00925224;  // MSVCR80!strtod
+extern uintptr_t mem_009252D0;  // MSVCR80!strncpy
+extern uint8_t   mem_00B5FA6D;  // one-shot init flag for the format string at 0x00B5F50C
+
+// 0x00713210: parses "{a,b,c}" into three doubles at out. TRUE only when the closing brace follows the third value.
+BOOL __stdcall fn_00713210(const char* s, double* out) {
+    if (*s != '{') {
+        return FALSE;
+    }
+    const char* cur = s;
+    DWORD count = 0;
+    double* dst = out;
+    for (;;) {
+        const char* start = cur + 1;
+        char* end = nullptr;
+        double v = reinterpret_cast<double(__cdecl*)(const char*, char**)>(mem_00925224)(start, &end);
+        *dst = v;
+        if (start == end) {
+            return FALSE;
+        }
+        if (*end != ',' && count < 2) {
+            return FALSE;
+        }
+        ++count;
+        ++dst;
+        if (count >= 3) {
+            return (*end == '}') ? TRUE : FALSE;
+        }
+        cur = end;
+    }
+}
+
+// 0x00713270: on first use, builds a format string at 0x00B5F50C from ext_00713120(). Then formats the
+// 0x18-byte record at rec (int32 +0x00, int32 +0x04, double +0x08, double +0x10) and copies it into dest
+// with size-1 chars plus a NUL terminator. Returns TRUE.
+BOOL __stdcall fn_00713270(char* dest, DWORD size, void* rec) {
+    auto sprintfFn = reinterpret_cast<int(__cdecl*)(char*, const char*, ...)>(mem_00925218);
+    auto strncpyFn = reinterpret_cast<char*(__cdecl*)(char*, const char*, size_t)>(mem_009252D0);
+    char* fmtBuf = reinterpret_cast<char*>(0x00B5F50C);
+
+    if (mem_00B5FA6D == 0) {
+        int32_t v = ext_00713120();
+        sprintfFn(fmtBuf, reinterpret_cast<const char*>(0x00AAC17C), v, v, v);
+        mem_00B5FA6D = 1;
+    }
+
+    int32_t a = lift_field<int32_t>(rec, 0x00);
+    int32_t b = lift_field<int32_t>(rec, 0x04);
+    double c = lift_field<double>(rec, 0x08);
+    double d = lift_field<double>(rec, 0x10);
+
+    char local[0x3A0];
+    sprintfFn(local, fmtBuf, a, b, c, d);
+    strncpyFn(dest, local, size - 1);
+    dest[size - 1] = '\0';
+    return TRUE;
+}
+
+// 0x00713310: zeroes a 0x18-byte record (fields at +0x00..+0x14) and returns TRUE.
+BOOL __stdcall fn_00713310(void* rec) {
+    lift_field<uint32_t>(rec, 0x00) = 0;
+    lift_field<uint32_t>(rec, 0x08) = 0;
+    lift_field<uint32_t>(rec, 0x10) = 0;
+    lift_field<uint32_t>(rec, 0x04) = 0;
+    lift_field<uint32_t>(rec, 0x0C) = 0;
+    lift_field<uint32_t>(rec, 0x14) = 0;
+    return TRUE;
+}
+
+// 0x00713330: maps index 0/1/2 to rodata string VAs 0x00AAC194/98/9C; any other index gives 0x00AAC03C.
+DWORD __stdcall fn_00713330(DWORD index) {
+    switch (index) {
+        case 0:  return 0x00AAC194u;
+        case 1:  return 0x00AAC198u;
+        case 2:  return 0x00AAC19Cu;
+        default: return 0x00AAC03Cu;
+    }
+}
+
+// 0x007131E0: thiscall constructor. ECX = self, stack arg = arg.
+void* __thiscall fn_007131E0(void* self, DWORD arg) {
+    ext_00712EB0(self, arg);
+    lift_field<uint32_t>(self, 0x00) = 0x00996154u;
+    lift_field<uint32_t>(self, 0x04) = 0x18u;
+    lift_field<uint32_t>(self, 0x08) = 3u;
+    return self;
+}
+} // namespace lift_007131E0
