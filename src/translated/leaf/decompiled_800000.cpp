@@ -7133,3 +7133,73 @@ uint32_t fn_00807580(uint8_t* ctx, uint32_t expDay, uint32_t expMonth, uint32_t 
     return (expDay >= curDay) ? 1u : 0u;
 }
 } // namespace lift_00807580
+
+// [0x00807150]
+namespace lift_00807150 {
+extern uint32_t ext_00809A50(uint8_t* cache, uint8_t* ctx, uint32_t* outSize, uint32_t* outData, uint32_t* outCount, uint8_t* outHeader);
+extern void ext_0080A800(uint32_t fmt, uint32_t arg1);
+extern uint32_t ext_00806AB0(uint8_t* ctx, uint32_t offset, uint32_t size, uint8_t* dst);
+
+// @name BitStreamCtx::readWpbtData
+// @class BitStreamCtx
+// @summary Validates WPBT magic/type, reads cached WPBT header count, bounds-checks offset+size, and reads bytes at offset+0x30.
+
+extern uint32_t fn_00807150(uint8_t* ctx, uint8_t* cache, uint32_t tag, uint32_t offset, uint32_t size, uint8_t* dst) {
+    if (tag != 0xfff2) {
+        return 0xa;
+    }
+
+    uint32_t count = tag;
+    uint32_t status = ext_00809A50(ctx, cache, nullptr, nullptr, &count, nullptr);
+    if (status != 0 && status != 0x258) {
+        ext_0080A800(0xab4390, status);
+        return status;
+    }
+
+    if (offset + size > (count << 2)) {
+        return 1;
+    }
+
+    return ext_00806AB0(ctx, offset + 0x30, size, dst);
+}
+} // namespace lift_00807150
+
+// [0x008071E0]
+namespace lift_008071E0 {
+extern uint32_t ext_00809A50(uint8_t* cache, uint8_t* ctx, uint32_t* outSize, uint32_t* outData, uint32_t* outCount, uint8_t* outHeader);
+extern void ext_0080A800(uint32_t fmt, uint32_t arg1);
+extern uint32_t ext_00806E30(uint8_t* ctx, uint32_t offset, uint32_t size, const uint8_t* src);
+
+// @name BitStreamCtx::writeWpbtPayload
+// @class BitStreamCtx
+// @summary Validates WPBT header/bounds and writes payload bytes at offset + 0x30.
+extern uint32_t fn_008071E0(
+    uint8_t* cache,
+    uint8_t* ctx,
+    uint32_t magic,
+    uint32_t offset,
+    uint32_t size,
+    const uint8_t* src,
+    uint32_t flag
+) {
+    if (magic != 0xfff2u) {
+        return 0xau;
+    }
+    if (flag == 0u) {
+        return 0x5u;
+    }
+
+    uint32_t count = magic;
+    uint32_t status = ext_00809A50(cache, ctx, nullptr, nullptr, &count, nullptr);
+    if (status != 0u && status != 0x258u) {
+        ext_0080A800(0xab43d4u, status);
+        return status;
+    }
+
+    if ((offset + size) > (count << 2)) {
+        return 0x1u;
+    }
+
+    return ext_00806E30(cache, offset + 0x30u, size, src);
+}
+} // namespace lift_008071E0
