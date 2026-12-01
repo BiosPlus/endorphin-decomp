@@ -3389,3 +3389,181 @@ void fn_007FA260(float* pa, float* pb, float* pc, float* pd, float* pe, float* p
     }
 }
 } // namespace lift_007FA260
+
+// [0x007F4CD0] sub_007F4CD0 (781 bytes)
+namespace lift_007F4CD0 {
+// Known callee 0x007F4C50: copyTransposed2x3x4 (Copies two 3x4 blocks of floats from a strided source buffer into a contiguous destination buffer.)
+extern void ext_007F4C50(uintptr_t dst_addr, uintptr_t src_base, uint32_t index);
+
+// Raw 32-bit pointer slot in a 32-bit struct, reinterpreted as T*.
+template <typename T>
+static inline T* ptr_field(void* self, ptrdiff_t off) {
+    return reinterpret_cast<T*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, off)));
+}
+
+// Raw 32-bit address value (from a stack argument) reinterpreted as T*.
+template <typename T>
+static inline T* ptr_from(uint32_t raw) {
+    return reinterpret_cast<T*>(static_cast<uintptr_t>(raw));
+}
+
+// @name Unknown::buildBlockTable
+// @class Unknown
+// @summary Builds per-block index/count tables over 0x100-byte records and emits transposed 3x4 float blocks via ext_007F4C50.
+// @field Unknown +0x00 uint32_t ptr_dst_base
+// @field Unknown +0x04 uint32_t ptr_counts_a
+// @field Unknown +0x08 int32_t count_n
+// @field Unknown +0x10 uint32_t ptr_prefix_b
+// @field Unknown +0x14 int32_t count_n_copy1
+// @field Unknown +0x1c uint32_t ptr_slot_in_block
+// @field Unknown +0x20 int32_t emit_counter_a
+// @field Unknown +0x28 uint32_t ptr_node_index_of
+// @field Unknown +0x2c int32_t emit_counter_b
+// @field Unknown +0x34 uint32_t ptr_table_e
+// @field Unknown +0x40 uint32_t ptr_prefix_f
+// @field Unknown +0x44 int32_t count_n_copy2
+// @field Unknown +0x4c uint32_t ptr_counts_g
+// @field Unknown +0x50 int32_t count_n_copy3
+// @field Unknown +0x58 uint32_t ptr_per_block_h
+// @field Unknown +0x5c int32_t block_counter
+// @field Unknown +0x64 uint32_t z_ptr_raw
+// @field Unknown +0x68 int32_t z_count
+// @field Unknown +0x6c uint32_t c_raw
+// @field Unknown +0x70 int32_t count_n_copy4
+// @field Unknown +0x74 int32_t total_sum
+// @field Unknown +0x78 int32_t q_count
+void fn_007F4CD0(void* self, uint32_t nodes_raw, int32_t x, int32_t n, [[maybe_unused]] uint32_t arg4,
+                 uint32_t r_raw, int32_t m, [[maybe_unused]] uint32_t arg7, uint32_t z_raw, int32_t z_count,
+                 uint32_t c_raw) {
+    // Store the raw argument values into the struct.
+    lift_field<uint32_t>(self, 0x64) = z_raw;
+    lift_field<int32_t>(self, 0x68) = z_count;
+    lift_field<uint32_t>(self, 0x6c) = c_raw;
+
+    uint32_t dst_base_raw = lift_field<uint32_t>(self, 0x00);
+    int32_t* counts_a = ptr_field<int32_t>(self, 0x04);
+    int32_t* counts_g = ptr_field<int32_t>(self, 0x4c);
+    int32_t* table_e = ptr_field<int32_t>(self, 0x34);
+    int32_t* prefix_b = ptr_field<int32_t>(self, 0x10);
+    int32_t* prefix_f = ptr_field<int32_t>(self, 0x40);
+    int32_t* slot_in_block = ptr_field<int32_t>(self, 0x1c);
+    int32_t* node_index_of = ptr_field<int32_t>(self, 0x28);
+    int32_t* per_block_h = ptr_field<int32_t>(self, 0x58);
+    int32_t* r_arr = ptr_from<int32_t>(r_raw);
+    int32_t* z_arr = ptr_from<int32_t>(z_raw);
+    uint8_t* nodes = ptr_from<uint8_t>(nodes_raw);
+
+    // Phase 1: zero counts for n entries.
+    lift_field<int32_t>(self, 0x08) = n;
+    lift_field<int32_t>(self, 0x50) = n;
+    for (int32_t i = 0; i < n; ++i) {
+        counts_g[i] = 0;
+        counts_a[i] = 0;
+    }
+
+    // Phase 2: for q = x / 4 node records, bump counts at their two indices.
+    int32_t q = x / 4;
+    if (q != 0) {
+        uint8_t* p = nodes + 0x2c;
+        for (int32_t k = 0; k < q; ++k, p += 0x100) {
+            int32_t i1 = *reinterpret_cast<int32_t*>(p - 0x20);
+            if (i1 != -1) {
+                counts_g[i1] += 1;
+                counts_a[i1] += 1;
+            }
+            int32_t i2 = *reinterpret_cast<int32_t*>(p);
+            if (i2 != -1) {
+                counts_g[i2] += 1;
+                counts_a[i2] += 1;
+            }
+        }
+    }
+
+    // Phase 3: prefix sums over the z table.
+    int32_t total = 0;
+    int32_t idx = 0;
+    if (z_count != 0) {
+        for (int32_t j = 0; j < z_count; ++j) {
+            int32_t sub = 0;
+            int32_t zj = z_arr[j];
+            if (zj != 0) {
+                int32_t k = 0;
+                do {
+                    prefix_f[idx] = total;
+                    prefix_b[idx] = sub;
+                    int32_t g = counts_g[idx];
+                    total += g;
+                    sub += g;
+                    ++idx;
+                    ++k;
+                } while (k != zj);
+            }
+        }
+    }
+
+    // Phase 4: finalize counters and reset the count table.
+    lift_field<int32_t>(self, 0x74) = total;
+    lift_field<int32_t>(self, 0x44) = n;
+    lift_field<int32_t>(self, 0x14) = n;
+    lift_field<int32_t>(self, 0x70) = n;
+    lift_field<int32_t>(self, 0x78) = q;
+    if (n != 0) {
+        for (int32_t i = 0; i < n; ++i) {
+            counts_g[i] = 0;
+        }
+        for (int32_t i = 0; i < n; ++i) {
+            if (q != 0) {
+                for (int32_t j = 0; j < q; ++j) {
+                    table_e[q * i + j] = -1;
+                }
+            }
+        }
+    }
+
+    // Phase 5: for each of m blocks, emit its node records.
+    int32_t node_idx = 0;
+    for (int32_t i = 0; i < m; ++i) {
+        per_block_h[i] = 0;
+        int32_t t = r_arr[i] / 4;
+        int32_t l10 = 0;
+        if (t != 0) {
+            do {
+                uint8_t* node = nodes + 0x100u * static_cast<uint32_t>(node_idx);
+                int32_t i1 = lift_field<int32_t>(node, 0x0c);
+                int32_t i2 = lift_field<int32_t>(node, 0x2c);
+
+                if (i1 != -1) {
+                    int32_t dst_idx = prefix_f[i1] + counts_g[i1];
+                    uintptr_t dst = static_cast<uintptr_t>(dst_base_raw) +
+                                    96u * static_cast<uint32_t>(dst_idx);
+                    ext_007F4C50(dst, reinterpret_cast<uintptr_t>(node), 0);
+                    table_e[q * i1 + node_idx] = counts_g[i1];
+                    counts_g[i1] += 1;
+                    node_index_of[dst_idx] = node_idx;
+                    slot_in_block[dst_idx] = l10;
+                    per_block_h[i] += 1;
+                    lift_field<int32_t>(self, 0x2c) += 1;
+                    lift_field<int32_t>(self, 0x20) += 1;
+                }
+                if (i2 != -1) {
+                    int32_t dst_idx = prefix_f[i2] + counts_g[i2];
+                    uintptr_t dst = static_cast<uintptr_t>(dst_base_raw) +
+                                    96u * static_cast<uint32_t>(dst_idx);
+                    ext_007F4C50(dst, reinterpret_cast<uintptr_t>(node), 1);
+                    table_e[q * i2 + node_idx] = counts_g[i2];
+                    counts_g[i2] += 1;
+                    node_index_of[dst_idx] = node_idx;
+                    slot_in_block[dst_idx] = l10;
+                    per_block_h[i] += 1;
+                    lift_field<int32_t>(self, 0x2c) += 1;
+                    lift_field<int32_t>(self, 0x20) += 1;
+                }
+
+                node_idx += 1;
+                l10 += 1;
+            } while (l10 != t);
+        }
+        lift_field<int32_t>(self, 0x5c) += 1;
+    }
+}
+} // namespace lift_007F4CD0
