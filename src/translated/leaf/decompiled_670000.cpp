@@ -10810,3 +10810,39 @@ uint32_t fn_00671490(const void* key) {
     return ext_00671100(0);
 }
 } // namespace lift_00671490
+
+// [0x006722F0] sub_006722F0 (81 bytes)
+namespace lift_006722F0 {
+// Known callee 0x00698A90: sub_00698A90 (22B). ecx = a1, stack = a2, returns index in eax.
+extern uint32_t ext_00698A90(void* a1, uint32_t a2);
+// Known callee 0x00671100: Unknown::initStaticObjectTable_00671100 (One-time guarded initializer: constructs up to 12 static objects (flag-bit gated) and returns table[index].)
+extern void* ext_00671100(uint32_t index);
+
+// Vtable slot signatures (this in ECX, stack args in order).
+using VSlotSelfArg = void (*)(void* self, void* arg);
+using VSlotObjSelfArgs = void (*)(void* self, void* selfArg, void* a1, uint32_t a2);
+
+// Reads the function pointer stored at byteOffset within the vtable of obj.
+static inline void* vtable_entry(void* obj, ptrdiff_t byteOffset) {
+    uint8_t* vt = *reinterpret_cast<uint8_t* const*>(obj);
+    return *reinterpret_cast<void* const*>(vt + byteOffset);
+}
+
+// @name Unknown::selectChildByIndex_006722F0
+// @class Unknown
+// @summary Notifies the current child (vtable slot +0x78), selects a static object via index (clamped to 1 when out of range 0..7), stores it at this->field_0x04, then calls its vtable slot +0x84 with (this, a1, a2).
+// @field Unknown +0x04 void* field_0x04
+void fn_006722F0(void* self, void* a1, uint32_t a2) {
+    void* child = lift_field<void*>(self, 0x04);
+    if (child != nullptr) {
+        reinterpret_cast<VSlotSelfArg>(vtable_entry(child, 0x78))(child, self);
+    }
+
+    uint32_t index = ext_00698A90(a1, a2);
+    uint32_t sel = (index <= 7u) ? index : 1u;
+    void* obj = ext_00671100(sel);
+    lift_field<void*>(self, 0x04) = obj;
+
+    reinterpret_cast<VSlotObjSelfArgs>(vtable_entry(obj, 0x84))(obj, self, a1, a2);
+}
+} // namespace lift_006722F0
