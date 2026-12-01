@@ -5414,3 +5414,115 @@ float __thiscall sub_00525C40(void* self, void* arg0) {
     return 0.0f;
 }
 } // namespace lift_00525C40
+
+// [0x00526E40]
+namespace lift_00526E40 {
+// @name Unknown::syncEntryVectors_00526E40
+// @class Unknown
+// @summary Erases the entry range at +0x04..+0x08, copies each pointer in the argument's +0x40 and +0x54 vectors into the keyed set, trims the +0x14..+0x18 range, and resizes the +0x20 and +0x30 counter vectors; sets the dirty flag at +0x40.
+// @field Unknown +0x04 uint8_t* entries_begin
+// @field Unknown +0x08 uint8_t* entries_end
+// @field Unknown +0x14 uint8_t* sub_begin
+// @field Unknown +0x18 uint8_t* sub_end
+// @field Unknown +0x20 uint8_t field_0x20
+// @field Unknown +0x30 uint8_t field_0x30
+// @field Unknown +0x40 uint8_t dirty_flag
+// @field Source +0x40 void** items_begin
+// @field Source +0x44 void** items_end
+// @field Source +0x54 void** extra_begin
+// @field Source +0x58 void** extra_end
+
+extern void (*mem_00925134)();
+
+uint32_t* __thiscall ext_00685900(void* this_ptr, uint32_t* out, uint32_t arg1, uint32_t arg2);
+void* __thiscall ext_005013F0(void* self, uint32_t* out_iter, void* first_container, void* first_ptr, void* last_container, void* last_ptr);
+bool __thiscall ext_005021B0(void* self, const void* key);
+void* ext_004FFD90(void* dst, void* src_last, void* src_first, void* owner, uint32_t flag_a, uint32_t flag_b);
+void ext_0049ECB0(void* begin, void* end, void* owner, uint32_t flag);
+void __thiscall ext_004909E0(void* self, uint32_t n, void* value);
+
+static inline void invalid_param_check(bool cond) {
+    if (!cond && mem_00925134) {
+        mem_00925134();
+    }
+}
+
+template <typename Ret, typename... Args>
+static inline Ret vcall(void* obj, size_t offset, Args... args) {
+    auto vtable = *reinterpret_cast<uintptr_t**>(obj);
+    auto fn = reinterpret_cast<Ret(__thiscall*)(void*, Args...)>(vtable[offset / sizeof(uintptr_t)]);
+    return fn(obj, args...);
+}
+
+static inline void* as_obj(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+void __thiscall fn_00526E40(void* self, void* arg) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    // Phase 1: erase the entry range [+0x04, +0x08).
+    uint32_t iter_out[6] = {};
+    ext_005013F0(self, iter_out, self, lift_field<void*>(self, 0x04), self, lift_field<void*>(self, 0x08));
+
+    // Phase 2: for each pointer in arg's +0x40 vector, look up its key and insert it.
+    void** it = lift_field<void**>(arg, 0x40);
+    invalid_param_check(it <= lift_field<void**>(arg, 0x44));
+    while (it != lift_field<void**>(arg, 0x44)) {
+        invalid_param_check(it < lift_field<void**>(arg, 0x44));
+        void* item = *it;
+        uint32_t pair_out[2] = {0, 0};
+        uint32_t* src = ext_00685900(item, pair_out, 0, 0);
+        const void* key = vcall<const void*>(item, 0x24, src, 1u);
+        // Insert target is not written anywhere in this function's frame; self is assumed.
+        ext_005021B0(self, key);
+        if (pair_out[1] != 0) {
+            vcall<void>(as_obj(pair_out[1]), 0x78, pair_out);
+        }
+        ++it;
+    }
+
+    // Phase 3: trim the sub-vector at self+0x14..+0x18 and destroy its tail.
+    uint8_t* sub_begin = lift_field<uint8_t*>(self, 0x14);
+    uint8_t* sub_end = lift_field<uint8_t*>(self, 0x18);
+    if (sub_begin != sub_end) {
+        size_t count = static_cast<size_t>(sub_end - sub_begin) / 0x24;
+        uint8_t* new_end = sub_begin + count * 0x24;
+        ext_004FFD90(sub_end, sub_end, sub_begin, arg, 0, 0);
+        ext_0049ECB0(new_end, sub_end, base + 0x10, 0);
+        lift_field<uint8_t*>(self, 0x18) = new_end;
+    }
+
+    // Phase 4: insert each pointer in arg's +0x54 vector into the sub-vector's set.
+    void** it4 = lift_field<void**>(arg, 0x54);
+    while (it4 != lift_field<void**>(arg, 0x58)) {
+        invalid_param_check(it4 < lift_field<void**>(arg, 0x58));
+        void* item = *it4;
+        uint32_t pair_out[2] = {0, 0};
+        uint32_t* src = ext_00685900(item, pair_out, 0, 0);
+        const void* key = vcall<const void*>(item, 0x24, src, 1u);
+        ext_005021B0(base + 0x10, key);
+        if (pair_out[1] != 0) {
+            vcall<void>(as_obj(pair_out[1]), 0x78, pair_out);
+        }
+        ++it4;
+    }
+
+    // Phase 5: resize the two counter vectors to the entry counts, then set the dirty flag.
+    uint8_t* entries_begin = lift_field<uint8_t*>(self, 0x04);
+    uint32_t n1 = 0;
+    if (entries_begin != nullptr) {
+        n1 = static_cast<uint32_t>((lift_field<uint8_t*>(self, 0x08) - entries_begin) / 0x24);
+    }
+    ext_004909E0(base + 0x20, n1, nullptr);
+
+    uint8_t* sub_begin2 = lift_field<uint8_t*>(self, 0x14);
+    uint32_t n2 = 0;
+    if (sub_begin2 != nullptr) {
+        n2 = static_cast<uint32_t>((lift_field<uint8_t*>(self, 0x18) - sub_begin2) / 0x24);
+    }
+    ext_004909E0(base + 0x30, n2, nullptr);
+
+    lift_field<uint8_t>(self, 0x40) = 1;
+}
+} // namespace lift_00526E40

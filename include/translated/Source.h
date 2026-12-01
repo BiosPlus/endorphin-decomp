@@ -12,5 +12,9 @@ struct Source_Fields {
     // +0xC   uint32_t                 field_0x0C  (evidence: 0x00441A90)
     // +0x18  uint32_t                 field_0x18  (evidence: 0x00441A90)
     // +0x1C  uint32_t                 field_0x1C  (evidence: 0x00441A90)
+    // +0x40  void**                   items_begin  (evidence: 0x00526E40)
+    // +0x44  void**                   items_end  (evidence: 0x00526E40)
+    // +0x54  void**                   extra_begin  (evidence: 0x00526E40)
+    // +0x58  void**                   extra_end  (evidence: 0x00526E40)
 };
 } // namespace lifted_layout
