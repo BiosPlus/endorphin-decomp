@@ -7633,3 +7633,71 @@ uint32_t fn_007B12E0(uint32_t entry, uint32_t unusedA2, uint32_t buf) {
     }
 }
 } // namespace lift_007B12E0
+
+// [0x007B1200] sub_007B1200 (224 bytes)
+namespace lift_007B1200 {
+// Known callee 0x007B06A0: CheckKeyOrForwardToCallback (Returns 1 if a3 equals a2->field_0x04; otherwise looks up an entry for (a1, a2->field_0x00), forwards (a1->field_0x00, 0xAB1430, entry->field_0x10) to the callback, and returns 0.)
+extern uint32_t ext_007B06A0(void* a1, void* a2, uint32_t a3);
+// Known callee 0x0079AF40: AllocGlobalMemory (Calls KERNEL32!GlobalAlloc(uFlags=0, dwBytes=size) through the IAT slot and returns the HGLOBAL. Cdecl caller cleans up the argument.)
+extern uint32_t ext_0079AF40(uint32_t size);
+// Known callee 0x007B12E0: TiffDirEntryExpandValuesToDouble (Dispatches on a TIFF directory entry's type, fetches its values into buf via a per-type helper, then expands them in place into count doubles; unknown types go through a cached-entry lookup and the optional hook.)
+extern uint32_t ext_007B12E0(void* a1, void* a2, void* buf);
+// Known callee 0x007AF5E0: LookupEntryByKeyWithFallback (Looks up a cached entry by (a1, a2) with key2 = 0; if not found, dispatches a fallback hook with a2 and returns the (null) result.)
+extern uint32_t ext_007AF5E0(uint32_t a1, uint32_t a2);
+// Known callee 0x0079B140: DispatchThreeArgsToOptionalHook (If the global hook pointer mem_00AAFC2C is non-null, call it with (a1, a2, &a3); otherwise do nothing.)
+extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3);
+// Known callee 0x0079AF50: FreeGlobalMemory (Frees the global memory handle passed as its single stack argument via GlobalFree and returns GlobalFree's result.)
+extern uint32_t ext_0079AF50(uint32_t hMem);
+extern int mem_00AB14E4;
+
+// @name TIFFReadDirectoryEntryUniformDouble
+// @class TIFFReadDirectoryEntryUniformDouble
+// @summary Validates a directory entry's count, expands its values into a buffer of doubles (heap-allocated when more than 10), and if all values are equal stores the first into *out and returns 1; otherwise reports a mismatch and returns the count.
+// @field TiffCtx +0x00 uint32_t field_0x00
+// @field TiffCtx +0x4e uint16_t field_0x4e
+// @field TiffDirEntry +0x00 uint16_t field_0x00
+// @field TiffCacheEntry +0x10 uint32_t field_0x10
+uint32_t fn_007B1200(void* a1, void* a2, double* out) {
+    const uint32_t count = lift_field<uint16_t>(a1, 0x4e);
+
+    if (ext_007B06A0(a1, a2, count) == 0) {
+        return 0;
+    }
+
+    // Stack buffer holds 10 doubles; larger counts go to the heap (count * 8 bytes).
+    double local[10];
+    double* values = local;
+    if (count > 10) {
+        values = reinterpret_cast<double*>(static_cast<uintptr_t>(ext_0079AF40(count * 8u)));
+    }
+
+    uint32_t result = count;
+    if (ext_007B12E0(a1, a2, values) != 0) {
+        bool uniform = true;
+        for (uint32_t i = 1; i < count; ++i) {
+            // x87 fcomp leaves C3 set for both equal and unordered operands.
+            const bool same = (values[i] == values[0]) || std::isunordered(values[i], values[0]);
+            if (!same) {
+                uniform = false;
+                break;
+            }
+        }
+
+        if (uniform) {
+            *out = values[0];
+            result = 1;
+        } else {
+            const uint16_t key = lift_field<uint16_t>(a2, 0x00);
+            void* entry = reinterpret_cast<void*>(static_cast<uintptr_t>(
+                ext_007AF5E0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(a1)), key)));
+            const uint32_t entryValue = lift_field<uint32_t>(entry, 0x10);
+            ext_0079B140(lift_field<uint32_t>(a1, 0x00), 0x00AB14E4u, entryValue);
+        }
+    }
+
+    if (values != local) {
+        ext_0079AF50(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(values)));
+    }
+    return result;
+}
+} // namespace lift_007B1200

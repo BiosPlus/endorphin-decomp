@@ -8,7 +8,7 @@
 // Recovered field layout for TiffCtx:
 namespace lifted_layout {
 struct TiffCtx_Fields {
-    // +0x0   uint32_t                 field_0x00  (evidence: 0x007B1130)
-    // +0x4E  uint16_t                 field_0x4e  (evidence: 0x007B1130)
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x007B1130, 0x007B1200)
+    // +0x4E  uint16_t                 field_0x4e  (evidence: 0x007B1130, 0x007B1200)
 };
 } // namespace lifted_layout
