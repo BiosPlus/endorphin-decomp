@@ -8524,3 +8524,102 @@ void __thiscall fn_00453930(void* self, const void* srcKey, const void* dstKey) 
     ext_004519B0();
 }
 } // namespace lift_00453930
+
+// [0x00452F90]
+namespace lift_00452F90 {
+// @name Unknown::applyEditFieldsToSelection
+// @class Unknown
+// @summary Reads six float edit fields, applies the two 3-float vectors to all selected listbox pairs, and refreshes the dialog fields and control states.
+// @field Unknown +0x768 void* hwndList1
+// @field Unknown +0x98c void* hwndList2
+// @field Unknown +0xa14 uint8_t editCtrl1_x
+// @field Unknown +0xa68 uint8_t editCtrl1_y
+// @field Unknown +0xabc uint8_t editCtrl1_z
+// @field Unknown +0xb10 uint8_t editCtrl2_x
+// @field Unknown +0xb64 uint8_t editCtrl2_y
+// @field Unknown +0xbb8 uint8_t editCtrl2_z
+
+
+    void __stdcall ext_006A6C99(void* ptr, uint32_t size, uint32_t count, void* ctor, void* dtor);
+    void __stdcall ext_006A6D5C(void* ptr, uint32_t size, uint32_t count, void* dtor);
+    void __thiscall ext_006A5F4A(void* ctrl, void* cstring);
+    void* __thiscall ext_00450000(void* self, int32_t listIndex, int32_t itemIndex);
+    void __thiscall ext_005AA850(void* obj, const float* src);
+    void __thiscall ext_005AA890(void* obj, const float* src);
+    void __thiscall ext_00450B00(void* self);
+    void __thiscall ext_00452830(void* self);
+
+    extern uint32_t mem_009242F4;
+    extern uint32_t mem_009242FC;
+    extern uint32_t mem_00924300;
+    extern uint32_t mem_009251F0;
+    extern uint32_t mem_00925694;
+
+static inline const char* cstring_cstr(void* cstr) {
+    using Fn = const char* (__thiscall*)(void*);
+    return reinterpret_cast<Fn>(mem_00924300)(cstr);
+}
+
+static inline double call_atof(const char* s) {
+    using Fn = double (__cdecl*)(const char*);
+    return reinterpret_cast<Fn>(mem_009251F0)(s);
+}
+
+static inline intptr_t call_SendMessageA(void* hwnd, uint32_t msg, uintptr_t wParam, intptr_t lParam) {
+    using Fn = intptr_t (__stdcall*)(void*, uint32_t, uintptr_t, intptr_t);
+    return reinterpret_cast<Fn>(mem_00925694)(hwnd, msg, wParam, lParam);
+}
+
+void __thiscall fn_00452F90(void* self) {
+    constexpr uint32_t kLbGetSel = 0x187;
+    constexpr uint32_t kLbGetCount = 0x18B;
+
+    void* strVec1[3]{};
+    void* strVec2[3]{};
+
+    ext_006A6C99(strVec1, 4, 3, reinterpret_cast<void*>(mem_009242FC), reinterpret_cast<void*>(mem_009242F4));
+    ext_006A6C99(strVec2, 4, 3, reinterpret_cast<void*>(mem_009242FC), reinterpret_cast<void*>(mem_009242F4));
+
+    auto* base = static_cast<uint8_t*>(self);
+    ext_006A5F4A(base + 0xA14, &strVec1[0]);
+    ext_006A5F4A(base + 0xA68, &strVec1[1]);
+    ext_006A5F4A(base + 0xABC, &strVec1[2]);
+    ext_006A5F4A(base + 0xB10, &strVec2[0]);
+    ext_006A5F4A(base + 0xB64, &strVec2[1]);
+    ext_006A5F4A(base + 0xBB8, &strVec2[2]);
+
+    float vec1[3] = {
+        static_cast<float>(call_atof(cstring_cstr(&strVec1[0]))),
+        static_cast<float>(call_atof(cstring_cstr(&strVec1[1]))),
+        static_cast<float>(call_atof(cstring_cstr(&strVec1[2])))
+    };
+    float vec2[3] = {
+        static_cast<float>(call_atof(cstring_cstr(&strVec2[0]))),
+        static_cast<float>(call_atof(cstring_cstr(&strVec2[1]))),
+        static_cast<float>(call_atof(cstring_cstr(&strVec2[2])))
+    };
+
+    void* hwndList1 = lift_field<void*>(self, 0x768);
+    int32_t count1 = static_cast<int32_t>(call_SendMessageA(hwndList1, kLbGetCount, 0, 0));
+    for (int32_t i = 0; i < count1; ++i) {
+        if (call_SendMessageA(lift_field<void*>(self, 0x768), kLbGetSel, static_cast<uintptr_t>(i), 0) != 0) {
+            int32_t count2 = static_cast<int32_t>(call_SendMessageA(lift_field<void*>(self, 0x98C), kLbGetCount, 0, 0));
+            for (int32_t j = 0; j < count2; ++j) {
+                if (call_SendMessageA(lift_field<void*>(self, 0x98C), kLbGetSel, static_cast<uintptr_t>(j), 0) != 0) {
+                    void* obj = ext_00450000(self, i, j);
+                    if (obj != nullptr) {
+                        ext_005AA850(obj, vec1);
+                        ext_005AA890(obj, vec2);
+                    }
+                }
+            }
+        }
+    }
+
+    ext_00450B00(self);
+    ext_00452830(self);
+
+    ext_006A6D5C(strVec2, 4, 3, reinterpret_cast<void*>(mem_009242F4));
+    ext_006A6D5C(strVec1, 4, 3, reinterpret_cast<void*>(mem_009242F4));
+}
+} // namespace lift_00452F90
