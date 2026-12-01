@@ -4969,3 +4969,78 @@ int32_t sub_008689F0(const uint32_t* in, uint32_t* out, const uint32_t* round_ke
     return 0;
 }
 } // namespace lift_008689F0
+
+// [0x00868E70]
+namespace lift_00868E70 {
+// @name aesDecryptBlock
+// @summary Decrypts a single 16-byte AES block using T-tables and inverse S-box.
+
+
+extern uint32_t mem_00AC1780[];
+extern uint32_t mem_00AC1B80[];
+extern uint32_t mem_00AC1F80[];
+extern uint32_t mem_00AC2380[];
+extern uint8_t mem_00AC2780[];
+
+static inline void aesInvRound(uint32_t* out, uint32_t s0, uint32_t s1, uint32_t s2, uint32_t s3) {
+    out[0] = mem_00AC1780[s0 & 0xFF] ^ mem_00AC1B80[(s3 >> 8) & 0xFF] ^ mem_00AC1F80[(s2 >> 16) & 0xFF] ^ mem_00AC2380[(s1 >> 24) & 0xFF];
+    out[1] = mem_00AC1780[s1 & 0xFF] ^ mem_00AC1B80[(s0 >> 8) & 0xFF] ^ mem_00AC1F80[(s3 >> 16) & 0xFF] ^ mem_00AC2380[(s2 >> 24) & 0xFF];
+    out[2] = mem_00AC1780[s2 & 0xFF] ^ mem_00AC1B80[(s1 >> 8) & 0xFF] ^ mem_00AC1F80[(s0 >> 16) & 0xFF] ^ mem_00AC2380[(s3 >> 24) & 0xFF];
+    out[3] = mem_00AC1780[s3 & 0xFF] ^ mem_00AC1B80[(s2 >> 8) & 0xFF] ^ mem_00AC1F80[(s1 >> 16) & 0xFF] ^ mem_00AC2380[(s0 >> 24) & 0xFF];
+}
+
+int32_t sub_00868E70(const uint32_t* in, uint32_t* out, const uint32_t* rk, int32_t rounds) {
+    const uint32_t* key = rk + (rounds * 4);
+    uint32_t s0 = in[0] ^ key[0];
+    uint32_t s1 = in[1] ^ key[1];
+    uint32_t s2 = in[2] ^ key[2];
+    uint32_t s3 = in[3] ^ key[3];
+
+    aesInvRound(out, s0, s1, s2, s3);
+
+    int32_t rem = rounds - 1;
+    if (rem > 1) {
+        const uint32_t* rkPtr = rk + (rem * 4);
+        int32_t count = rem - 1;
+        do {
+            s0 = out[0] ^ rkPtr[0];
+            s1 = out[1] ^ rkPtr[1];
+            s2 = out[2] ^ rkPtr[2];
+            s3 = out[3] ^ rkPtr[3];
+            aesInvRound(out, s0, s1, s2, s3);
+            rkPtr -= 4;
+            --count;
+        } while (count != 0);
+    }
+
+    s0 = out[0] ^ rk[4];
+    s1 = out[1] ^ rk[5];
+    s2 = out[2] ^ rk[6];
+    s3 = out[3] ^ rk[7];
+
+    uint8_t* outBytes = reinterpret_cast<uint8_t*>(out);
+    outBytes[0]  = mem_00AC2780[s0 & 0xFF];
+    outBytes[1]  = mem_00AC2780[(s3 >> 8) & 0xFF];
+    outBytes[2]  = mem_00AC2780[(s2 >> 16) & 0xFF];
+    outBytes[3]  = mem_00AC2780[(s1 >> 24) & 0xFF];
+    outBytes[4]  = mem_00AC2780[s1 & 0xFF];
+    outBytes[5]  = mem_00AC2780[(s0 >> 8) & 0xFF];
+    outBytes[6]  = mem_00AC2780[(s3 >> 16) & 0xFF];
+    outBytes[7]  = mem_00AC2780[(s2 >> 24) & 0xFF];
+    outBytes[8]  = mem_00AC2780[s2 & 0xFF];
+    outBytes[9]  = mem_00AC2780[(s1 >> 8) & 0xFF];
+    outBytes[10] = mem_00AC2780[(s0 >> 16) & 0xFF];
+    outBytes[11] = mem_00AC2780[(s3 >> 24) & 0xFF];
+    outBytes[12] = mem_00AC2780[s3 & 0xFF];
+    outBytes[13] = mem_00AC2780[(s2 >> 8) & 0xFF];
+    outBytes[14] = mem_00AC2780[(s1 >> 16) & 0xFF];
+    outBytes[15] = mem_00AC2780[(s0 >> 24) & 0xFF];
+
+    out[0] ^= rk[0];
+    out[1] ^= rk[1];
+    out[2] ^= rk[2];
+    out[3] ^= rk[3];
+
+    return 0;
+}
+} // namespace lift_00868E70
