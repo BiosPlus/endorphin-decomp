@@ -5335,3 +5335,130 @@ int32_t fn_007DECB0(void* self, uint32_t flags, void* a2, void* a3, void* a4, fl
     return 1;
 }
 } // namespace lift_007DECB0
+
+// [0x007D6DD0]
+namespace lift_007D6DD0 {
+// @name MemoryChunk::initAlignedBuffers
+// @class MemoryChunk
+// @summary Resizes a memory chunk and initializes 64-byte aligned sub-buffer pointers, capacities, and counts.
+// @field MemoryChunk +0x00 uint32_t field_0x00
+// @field MemoryChunk +0x04 int32_t field_0x04
+// @field MemoryChunk +0x0c int32_t field_0x0c
+// @field MemoryChunk +0x10 uint32_t field_0x10
+// @field MemoryChunk +0x14 int32_t field_0x14
+// @field MemoryChunk +0x18 int32_t field_0x18
+// @field MemoryChunk +0x1c uint32_t field_0x1c
+// @field MemoryChunk +0x20 int32_t field_0x20
+// @field MemoryChunk +0x24 int32_t field_0x24
+// @field MemoryChunk +0x28 uint32_t field_0x28
+// @field MemoryChunk +0x2c int32_t field_0x2c
+// @field MemoryChunk +0x30 int32_t field_0x30
+// @field MemoryChunk +0x34 uint32_t field_0x34
+// @field MemoryChunk +0x38 int32_t field_0x38
+// @field MemoryChunk +0x3c int32_t field_0x3c
+// @field MemoryChunk +0x40 uint32_t field_0x40
+// @field MemoryChunk +0x44 int32_t field_0x44
+// @field MemoryChunk +0x48 int32_t field_0x48
+// @field MemoryChunk +0x4c uint32_t field_0x4c
+// @field MemoryChunk +0x50 int32_t field_0x50
+// @field MemoryChunk +0x54 int32_t field_0x54
+// @field MemoryChunk +0x58 uint32_t field_0x58
+// @field MemoryChunk +0x5c int32_t field_0x5c
+// @field MemoryChunk +0x60 int32_t field_0x60
+// @field MemoryChunk +0x64 uint32_t field_0x64
+// @field MemoryChunk +0x68 int32_t field_0x68
+// @field MemoryChunk +0x6c int32_t field_0x6c
+// @field MemoryChunk +0x70 uint32_t field_0x70
+// @field MemoryChunk +0x74 int32_t field_0x74
+// @field MemoryChunk +0x78 int32_t field_0x78
+// @field MemoryChunk +0x7c uint32_t field_0x7c
+// @field MemoryChunk +0x80 int32_t field_0x80
+// @field MemoryChunk +0x84 int32_t field_0x84
+// @field MemoryChunk +0x88 uint32_t field_0x88
+// @field MemoryChunk +0x8c int32_t field_0x8c
+// @field MemoryChunk +0x90 int32_t field_0x90
+// @field MemoryChunk +0x94 uint32_t field_0x94
+// @field MemoryChunk +0x98 int32_t field_0x98
+// @field MemoryChunk +0x9c int32_t field_0x9c
+// @field MemoryChunk +0xa4 int32_t field_0xa4
+// @field MemoryChunk +0xa8 int32_t field_0xa8
+// @field MemoryChunk +0xac int32_t field_0xac
+
+
+extern void* ext_007D62D0(void* self, int32_t new_size);
+
+static inline uint32_t align64_u32(uint32_t val) {
+    return (val + 0x3fu) & ~0x3fu;
+}
+
+extern void* sub_007D6DD0(void* self, int32_t arg1, int32_t arg2, int32_t arg3) {
+    int32_t esi = 3 * arg2 + arg3;
+    int32_t rem = esi % 4;
+    if (rem != 0) {
+        esi = esi - rem + 4;
+    }
+
+    uint32_t aligned_4esi = align64_u32(static_cast<uint32_t>(4 * esi));
+    uint32_t edx_64esi = static_cast<uint32_t>(esi) << 6;
+    uint32_t aligned_8ebp = align64_u32(static_cast<uint32_t>(8 * arg2));
+    uint32_t aligned_4ebp = align64_u32(static_cast<uint32_t>(4 * arg2));
+    uint32_t aligned_4ebx = align64_u32(static_cast<uint32_t>(4 * arg1));
+
+    uint32_t total_size =
+        4u * aligned_4ebx +
+        aligned_4ebp +
+        aligned_8ebp +
+        6u * aligned_4esi +
+        edx_64esi +
+        0x438u;
+
+    uint8_t* base = static_cast<uint8_t*>(ext_007D62D0(self, static_cast<int32_t>(total_size)));
+
+    lift_field<int32_t>(base, 0x60) = arg2;
+    lift_field<int32_t>(base, 0x6c) = arg2;
+
+    uint32_t ptr = (static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base)) + 0xf7u) & ~0x3fu;
+    lift_field<uint32_t>(base, 0x00) = ptr;
+
+    ptr = align64_u32(ptr + edx_64esi);
+    lift_field<uint32_t>(base, 0x10) = ptr;
+
+    static constexpr uint32_t kAligned4EsiOffsets[] = {0x1c, 0x28, 0x34, 0x40, 0x4c, 0x58};
+    for (uint32_t off : kAligned4EsiOffsets) {
+        ptr = align64_u32(ptr + aligned_4esi);
+        lift_field<uint32_t>(base, off) = ptr;
+    }
+
+    ptr = align64_u32(ptr + aligned_8ebp);
+    lift_field<uint32_t>(base, 0x64) = ptr;
+
+    static constexpr uint32_t kEsiOffsets[] = {0x0c, 0x18, 0x24, 0x30, 0x3c, 0x48, 0x54};
+    for (uint32_t off : kEsiOffsets) {
+        lift_field<int32_t>(base, off) = esi;
+    }
+
+    static constexpr uint32_t kArg1Offsets[] = {0x78, 0x84, 0x90, 0x9c};
+    for (uint32_t off : kArg1Offsets) {
+        lift_field<int32_t>(base, off) = arg1;
+    }
+
+    static constexpr uint32_t kZeroOffsets[] = {
+        0x04, 0x14, 0x20, 0x2c, 0x38, 0x44, 0x50, 0x5c,
+        0x68, 0x74, 0x80, 0x8c, 0x98, 0xa4, 0xa8, 0xac
+    };
+    for (uint32_t off : kZeroOffsets) {
+        lift_field<int32_t>(base, off) = 0;
+    }
+
+    ptr = align64_u32(ptr + aligned_4ebp);
+    lift_field<uint32_t>(base, 0x70) = ptr;
+
+    static constexpr uint32_t kAligned4EbxOffsets[] = {0x7c, 0x88, 0x94};
+    for (uint32_t off : kAligned4EbxOffsets) {
+        ptr = align64_u32(ptr + aligned_4ebx);
+        lift_field<uint32_t>(base, off) = ptr;
+    }
+
+    return base;
+}
+} // namespace lift_007D6DD0
