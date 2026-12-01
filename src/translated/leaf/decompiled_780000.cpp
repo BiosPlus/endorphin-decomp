@@ -6962,3 +6962,212 @@ extern const char* __thiscall fn_00784AA0(void* self, const char* section, const
     return outBuf;
 }
 } // namespace lift_00784AA0
+
+// [0x00789D20] sub_00789D20 (880 bytes)
+namespace lift_00789D20 {
+extern void ext_006A7270();
+extern uint32_t mem_0092531C; // MSVCR80!isspace IAT slot
+extern uint32_t mem_00925290; // MSVCR80!realloc IAT slot
+extern uint32_t mem_00925240; // MSVCR80!strstr IAT slot
+extern uint32_t mem_00AA9490; // .data u32 0x20 (low word = ' ', high = NUL)
+extern uint32_t mem_00925218; // MSVCR80!sprintf IAT slot
+extern char mem_00B5D2C0[];   // static prefix string copied into buf when buf is drained
+extern char mem_00AAF5F0[];   // marker string 1 (strstr)
+extern char mem_00AAD068[];   // marker string 2 (strstr, scanned repeatedly)
+extern char mem_00AAD0B4[];   // marker string 3 (strstr)
+extern char mem_00AAF5E8[];   // sprintf format (one int argument)
+
+using IsspaceFn = int32_t(__cdecl*)(int32_t);
+using ReallocFn = void*(__cdecl*)(void*, size_t);
+using StrstrFn = char*(__cdecl*)(const char*, const char*);
+using SprintfFn = int32_t(__cdecl*)(char*, const char*, ...);
+using GetPosFn = int32_t(__thiscall*)(void*);                 // vtbl+0x24
+using ReadLineFn = char*(__thiscall*)(void*, char*, int32_t); // vtbl+0x18
+
+// @name Unknown::appendSourceLine_00789D20
+// @class Unknown
+// @summary Skips whitespace in the pending buffer, pulls lines from the source object (vtbl+0x18 read, vtbl+0x24 position), and appends them to the growable buffer, cutting at ';', NUL and marker strings.
+// @field Unknown +0x18 void* source
+// @field Unknown +0x24 char* buf
+// @field Unknown +0x2c int32_t cap
+// @field Unknown +0x30 int32_t pos
+// @field Unknown +0x34 int32_t end
+// @field Unknown +0x38 uint8_t done
+void fn_00789D20(void* self) {
+    ext_006A7270(); // stack probe for the 0x1210-byte frame; no portable equivalent needed
+
+    uint8_t& done = lift_field<uint8_t>(self, 0x38);
+    void* source = lift_field<void*>(self, 0x18);
+    char*& buf = lift_field<char*>(self, 0x24);
+    int32_t& cap = lift_field<int32_t>(self, 0x2c);
+    int32_t& pos = lift_field<int32_t>(self, 0x30);
+    int32_t& end = lift_field<int32_t>(self, 0x34);
+
+    auto isspaceFn = reinterpret_cast<IsspaceFn>(static_cast<uintptr_t>(mem_0092531C));
+    auto reallocFn = reinterpret_cast<ReallocFn>(static_cast<uintptr_t>(mem_00925290));
+    auto strstrFn = reinterpret_cast<StrstrFn>(static_cast<uintptr_t>(mem_00925240));
+    auto sprintfFn = reinterpret_cast<SprintfFn>(static_cast<uintptr_t>(mem_00925218));
+    auto isSp = [&](char c) {
+        return isspaceFn(static_cast<int32_t>(static_cast<int8_t>(c))) != 0;
+    };
+
+    char line[0x1000];
+    char tmp[0x40] = {}; // tmp[0] == frame+0x20, tmp[0x0c] == frame+0x2c
+    int32_t cnt = 0;     // frame+0x14
+    int32_t ptr18 = 0;   // frame+0x18 (write cursor)
+    int32_t wcur = 0;    // edi in the scan loop
+    int32_t toggle = 0;  // edi in the marker-count loops
+    bool b12 = false;    // frame+0x12
+    bool b13 = false;    // frame+0x13
+    char* p1c = nullptr; // frame+0x1c (first marker hit)
+    char* pbx = nullptr; // ebx (second marker hit)
+    char* rd = nullptr;  // esi (current read pointer)
+    char* q = nullptr;   // scratch strstr result
+
+    if (done != 0) return;
+
+    if (isSp(buf[pos])) {
+        for (;;) {
+            if (end - pos <= 0) break;
+            ++pos;
+            if (!isSp(buf[pos])) break;
+        }
+    }
+    if (pos < end) return;
+
+    std::memcpy(buf, mem_00B5D2C0, std::strlen(mem_00B5D2C0) + 1);
+    pos = 0;
+    end = 0;
+
+L9DBF:
+    {
+        void** vt = *static_cast<void***>(source);
+        auto getPos = reinterpret_cast<GetPosFn>(lift_field<void*>(vt, 0x24));
+        auto readLine = reinterpret_cast<ReadLineFn>(lift_field<void*>(vt, 0x18));
+        wcur = getPos(source);
+        ptr18 = wcur;
+        rd = readLine(source, line, 0x1000);
+    }
+
+    if (end + 0x400 >= cap) {
+        buf = static_cast<char*>(reallocFn(buf, static_cast<size_t>(cap) * 2));
+        cap = cap * 2;
+    }
+    if (rd == nullptr) {
+        done = 0;
+        return;
+    }
+
+    // skip leading whitespace and newlines of the line
+    for (;;) {
+        char c = *rd;
+        if (c == 0 || (!isSp(c) && c != '\n')) break;
+        ++rd;
+        ++wcur;
+    }
+
+L9E33:
+    ptr18 = wcur;
+    {
+        char al = *rd;
+        if (al == ';' || al == 0) {
+            b12 = true;
+            goto L9DBF;
+        }
+    }
+
+L9E55:
+    b13 = true;
+
+L9E5A:
+    p1c = strstrFn(rd, mem_00AAF5F0);
+    if (p1c == nullptr) goto L9EAF;
+
+    toggle = 0;
+    q = strstrFn(rd, mem_00AAD068);
+    if (q == nullptr) goto L9EAF;
+    while (reinterpret_cast<uintptr_t>(q) < reinterpret_cast<uintptr_t>(p1c)) {
+        toggle = (toggle == 0) ? 1 : 0;
+        q = strstrFn(q + 1, mem_00AAD068);
+        if (q == nullptr) break;
+    }
+    if (toggle != 0) p1c = nullptr;
+
+L9EAF:
+    pbx = strstrFn(rd, mem_00AAD0B4);
+    if (pbx == nullptr) goto L9EFC;
+
+    toggle = 0;
+    q = strstrFn(rd, mem_00AAD068);
+    if (q == nullptr) goto L9EFC;
+    while (reinterpret_cast<uintptr_t>(q) < reinterpret_cast<uintptr_t>(pbx)) {
+        toggle = (toggle == 0) ? 1 : 0;
+        q = strstrFn(q + 1, mem_00AAD068);
+        if (q == nullptr) break;
+    }
+    if (toggle != 0) pbx = nullptr;
+
+L9EFC:
+    if (p1c == nullptr) goto L9FCC;
+    if (pbx != nullptr &&
+        reinterpret_cast<uintptr_t>(p1c) >= reinterpret_cast<uintptr_t>(pbx)) {
+        goto L9FCC;
+    }
+
+    *p1c = 0;
+    if (cnt == 0) {
+        int32_t endNew = end + 1;
+        uint16_t w = static_cast<uint16_t>(mem_00AA9490);
+        std::memcpy(buf + end, &w, sizeof(w)); // buf[end] = ' ', buf[end+1] = NUL
+        end = endNew;
+        size_t len = std::strlen(rd);
+        std::memcpy(buf + end, rd, len + 1);
+        end = end + static_cast<int32_t>(len);
+
+        sprintfFn(tmp, mem_00AAF5E8, static_cast<int32_t>(len) + ptr18 + 1);
+
+        size_t len2 = std::strlen(tmp + 0x0c);
+        std::memcpy(buf + end, tmp, len2 + 1);
+        end = end + static_cast<int32_t>(len2);
+
+        rd = p1c + 1;
+    }
+
+L9FC3:
+    ++cnt;
+    goto L9E55;
+
+L9FCC:
+    if (pbx == nullptr) goto LA015;
+
+    *pbx = 0;
+    cnt = cnt - 1;
+    {
+        size_t len = std::strlen(rd);
+        rd = pbx + 1;
+        ptr18 = ptr18 + static_cast<int32_t>(len) + 1;
+    }
+    if (cnt >= 0) goto L9E55;
+
+    b12 = false;
+    done = 1;
+    if (!b13) return;
+    goto L9E5A;
+
+LA015:
+    b13 = false;
+    if (cnt == 0) {
+        int32_t endOld = end;
+        uint16_t w = static_cast<uint16_t>(mem_00AA9490);
+        std::memcpy(buf + endOld, &w, sizeof(w));
+        int32_t endNew = endOld + 1;
+        end = endNew;
+        size_t len = std::strlen(rd);
+        std::memcpy(buf + endNew, rd, len + 1);
+        end = endNew + static_cast<int32_t>(len);
+    }
+
+    if (!b12) return;
+    goto L9DBF;
+}
+} // namespace lift_00789D20
