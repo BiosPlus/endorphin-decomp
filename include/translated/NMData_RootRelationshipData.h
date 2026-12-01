@@ -10,7 +10,14 @@
 // Recovered field layout for NMData::RootRelationshipData:
 namespace lifted_layout {
 struct NMData_RootRelationshipData_Fields {
-    // +0x14  void*                    field_0x14  (evidence: 0x005F2F50)
+    // +0x0   uint32_t                 vtable_0x00  (evidence: 0x005EF640)
+    // +0x4   uint32_t                 vtable_0x04  (evidence: 0x005EF640)
+    // +0x8   uint32_t                 vtable_0x08  (evidence: 0x005EF640)
+    // +0xC   uint32_t                 vtable_0x0c  (evidence: 0x005EF640)
+    // +0x14  std::string              field_0x14  (evidence: 0x005EF640) // CONFLICT: multiple definitions at +0x14
+    // +0x14  void*                    field_0x14  (evidence: 0x005F2F50) // CONFLICT: multiple definitions at +0x14
+    // +0x150 uint32_t                 vtable_0x150  (evidence: 0x005EF640)
+    // +0x154 uint32_t                 vtable_0x154  (evidence: 0x005EF640)
     // +0x16C uint32_t                 field_0x16C  (evidence: 0x005EEBC0)
     // +0x170 uint32_t                 field_0x170  (evidence: 0x005EEBC0)
     // +0x178 uint8_t                  field_0x178  (evidence: 0x005E18B0)

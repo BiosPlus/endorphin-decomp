@@ -4806,3 +4806,44 @@ void* fn_005EFEE0(void* self) {
     return self;
 }
 } // namespace lift_005EFEE0
+
+// [0x005EF640]
+namespace lift_005EF640 {
+extern void* __thiscall ext_005EEEF0(void* self);
+extern void __thiscall ext_005EEBC0(void* self);
+
+typedef void* (__thiscall *StdStringAssignCstr)(void* self, const char* s);
+extern StdStringAssignCstr mem_00924FD4;
+
+extern const char mem_0093E1E4[];
+extern uint32_t mem_0096B3DC;
+extern uint32_t mem_0096B394;
+extern uint32_t mem_0096B354;
+extern uint32_t mem_0096B304;
+extern uint32_t mem_0096B2F0;
+extern uint32_t mem_0096B2E8;
+
+// @name NMData::RootRelationshipData::RootRelationshipData
+// @class NMData::RootRelationshipData
+// @summary Constructs a RootRelationshipData object, installs its vtables, assigns its name string, and initializes its 6-entry relationship vector.
+// @field NMData::RootRelationshipData +0x00 uint32_t vtable_0x00
+// @field NMData::RootRelationshipData +0x04 uint32_t vtable_0x04
+// @field NMData::RootRelationshipData +0x08 uint32_t vtable_0x08
+// @field NMData::RootRelationshipData +0x0c uint32_t vtable_0x0c
+// @field NMData::RootRelationshipData +0x14 std::string field_0x14
+// @field NMData::RootRelationshipData +0x150 uint32_t vtable_0x150
+// @field NMData::RootRelationshipData +0x154 uint32_t vtable_0x154
+void* __thiscall fn_005EF640(void* self) {
+    uint8_t* obj = static_cast<uint8_t*>(self);
+    ext_005EEEF0(self);
+    *reinterpret_cast<uint32_t*>(obj + 0x00) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_0096B3DC));
+    *reinterpret_cast<uint32_t*>(obj + 0x04) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_0096B394));
+    *reinterpret_cast<uint32_t*>(obj + 0x08) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_0096B354));
+    *reinterpret_cast<uint32_t*>(obj + 0x0c) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_0096B304));
+    *reinterpret_cast<uint32_t*>(obj + 0x150) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_0096B2F0));
+    *reinterpret_cast<uint32_t*>(obj + 0x154) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_0096B2E8));
+    mem_00924FD4(obj + 0x14, mem_0093E1E4);
+    ext_005EEBC0(self);
+    return self;
+}
+} // namespace lift_005EF640
