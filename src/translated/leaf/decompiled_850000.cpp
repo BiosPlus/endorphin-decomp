@@ -6875,3 +6875,67 @@ int32_t fn_00857BE0(uint8_t* out_buf, int32_t* out_len, const uint8_t* in_buf, i
     return 0;
 }
 } // namespace lift_00857BE0
+
+// [0x0085DF30]
+namespace lift_0085DF30 {
+// @name LoadAndInitConfig
+// @summary Searches for the config file, initializes global state, parses the config, and resolves secondary config paths/lists.
+
+
+extern uint8_t mem_009242D0[];
+extern uint8_t mem_00AB98EC[];
+extern uint8_t mem_00AB9B20[];
+extern uint8_t mem_00AB9B24[];
+extern uint8_t mem_00AB9F30[];
+extern uint8_t mem_00AB9F34[];
+extern uint8_t mem_00AB9920[];
+extern uint8_t mem_00AB9B28[];
+extern uint8_t mem_00AB9D28[];
+
+extern void ext_0085E050(void);
+extern int32_t ext_0085E770(const char* filename);
+extern void ext_0085DE20(void);
+extern char* ext_0085E030(char* dst, const char* src);
+extern uint32_t ext_0085E0E0(const char* str);
+extern uint32_t ext_0085E220(const char* str);
+extern uint32_t ext_0085E510(const char* str);
+
+using SearchPathA_fn = uint32_t(__stdcall*)(const char* lpPath, const char* lpFileName, const char* lpExtension, uint32_t nBufferLength, char* lpBuffer, char** lpFilePart);
+
+extern int32_t fn_0085DF30(const char* filename) {
+    char* filePart = nullptr;
+    char configPath[512];
+    char extraPath[512];
+
+    SearchPathA_fn searchPathA = *reinterpret_cast<SearchPathA_fn*>(mem_009242D0);
+    if (searchPathA(nullptr, filename, nullptr, 0x200, configPath, &filePart) == 0) {
+        *reinterpret_cast<int32_t*>(mem_00AB98EC) = 0x14;
+        return 1;
+    }
+
+    ext_0085E050();
+
+    *reinterpret_cast<uint32_t*>(mem_00AB9B20) = 0;
+    *reinterpret_cast<uint32_t*>(mem_00AB9B24) = 0;
+    *reinterpret_cast<uint32_t*>(mem_00AB9F30) = 0;
+    *reinterpret_cast<uint32_t*>(mem_00AB9F34) = 0;
+
+    ext_0085E770(configPath);
+    ext_0085DE20();
+
+    if (*reinterpret_cast<int32_t*>(mem_00AB98EC) > 1) {
+        return 1;
+    }
+
+    if (searchPathA(nullptr, reinterpret_cast<const char*>(mem_00AB9920), nullptr, 0x200, extraPath, &filePart) != 0) {
+        ext_0085E030(reinterpret_cast<char*>(mem_00AB9920), extraPath);
+    }
+
+    ext_0085E0E0(reinterpret_cast<const char*>(mem_00AB9920));
+    ext_0085DE20();
+    ext_0085E220(reinterpret_cast<const char*>(mem_00AB9B28));
+    ext_0085E510(reinterpret_cast<const char*>(mem_00AB9D28));
+
+    return 0;
+}
+} // namespace lift_0085DF30
