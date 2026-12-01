@@ -5567,3 +5567,273 @@ extern void __thiscall fn_007586C0(void* self, void* arg1, uint32_t arg2, int32_
     }
 }
 } // namespace lift_007586C0
+
+// [0x0075C840] sub_0075C840 (1952 bytes)
+namespace lift_0075C840 {
+// Callee prototypes (stack-argument discipline recovered from the call sites).
+extern int32_t ext_006BB0B0(void* self);
+extern void* ext_006BB120(void* self, uintptr_t index);
+extern void ext_007275F0(void* self, uintptr_t name);
+extern void ext_007279A0(void* self, uintptr_t value);
+extern void ext_007283B0(void* self);
+extern void ext_00728410(void* self);
+extern void ext_007284D0(void* self);
+extern void ext_00727FE0(void* self, double value);
+extern uint8_t ext_006DCBB0(void* self, uintptr_t a, uintptr_t b, uintptr_t c);
+extern uint8_t ext_006DCB60(void* self, uintptr_t a, uintptr_t b, uintptr_t c);
+extern void* ext_006C31E0(void* self);
+extern void* ext_006C31B0(void* self);
+extern void* ext_006C3180(void* self);
+extern void* ext_006C3070(void* self);
+extern int32_t ext_00715550(void* self);
+extern uint8_t ext_006E6DE0(void* self, uintptr_t which);
+extern void* ext_006E6E60(void* self, void* out);
+extern void* ext_006E6F00(void* self, void* out, uint8_t fallback);
+extern void ext_00763F50(void* str);
+extern uintptr_t ext_006E7460(void* self);
+extern uintptr_t ext_006E7000(void* self);
+extern uintptr_t ext_006E7090(uintptr_t value);
+extern double ext_006E7120(void* self);
+extern double ext_006E7190(void* self);
+extern void ext_006B9D70(void* self);
+
+// Constant data referenced by the original code.
+extern int mem_00AAEAE8;
+extern int mem_00AAEADC;
+extern int mem_00AAEAC4;
+extern int mem_00AAEAB0;
+extern int mem_00AAEA9C;
+extern int mem_00AA88EC;
+extern int mem_00AA88DC;
+extern int mem_00AA88D0;
+extern int mem_00AAC0D4;
+extern int mem_00AAEA88;
+extern int mem_00AA88C4;
+extern int mem_00AA8CA8;
+extern int mem_00AA8CEC;
+extern int mem_00AA8CA4;
+extern int mem_00AA8CA0;
+extern int mem_00AAEA7C;
+extern int mem_00AA8CF4;
+extern int mem_00AAEA70;
+extern int mem_00AA8D00;
+extern int mem_00AAEA64;
+extern int mem_00AA8D0C;
+extern int mem_00AAEA5C;
+extern int mem_00AA8D80;
+extern int mem_00AAEA44;
+extern int mem_00AA8D5C;
+extern int mem_00AAEA34;
+extern int mem_00AA8D10;
+extern int mem_00AAEA20;
+extern int mem_00AA8D1C;
+extern int mem_00AAEA08;
+extern int mem_00AA8D2C;
+extern int mem_00AAE9F0;
+extern int mem_00AA8D3C;
+extern int mem_00AAE9D8;
+extern int mem_00AA8D4C;
+extern int mem_00AAE9C0;
+extern int mem_00AA8D64;
+extern int mem_00AAE9AC;
+extern int mem_00AA8D70;
+extern int mem_00AAE998;
+extern int mem_00AAC12C;
+extern int mem_00AAC2BC;
+extern int mem_00AAC134;
+extern int mem_00AAC2C8;
+extern int mem_00AAC138;
+extern int mem_00AAC2E0;
+extern int mem_00AAE570;
+extern int mem_00AA8E74;
+extern int mem_00AA8E24;
+extern int mem_00AAE55C;
+extern int mem_00925284;
+extern int mem_00AAE548;
+extern int mem_00AAE544;
+
+namespace {
+
+inline uintptr_t A(const void* p) { return reinterpret_cast<uintptr_t>(p); }
+inline uintptr_t V(int v) { return static_cast<uintptr_t>(static_cast<uint32_t>(v)); }
+
+// Subobject writer: self->+0xAC + 4.
+inline void* writerOf(void* self) {
+    return reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 0x4;
+}
+
+inline void writeStr(void* self, uintptr_t s) { ext_007279A0(writerOf(self), s); }
+
+// _HUGE (MSVCR80) read through the global pointer at 0x00925284.
+inline double hugeVal() {
+    return *reinterpret_cast<const double*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00925284)));
+}
+
+// Type-code test used by Color / BackgroundColor: any of codes 0x58, 0x59, 0x5A.
+inline bool anyTypeCode(void* obj, uintptr_t name) {
+    return ext_006DCB60(obj, 0, name, A(&mem_00AA8CA8)) != 0
+        || ext_006DCB60(obj, 0, name, A(&mem_00AA8CA4)) != 0
+        || ext_006DCB60(obj, 0, name, A(&mem_00AA8CA0)) != 0;
+}
+
+}  // namespace
+
+// @name Unknown::writeFbxProperties_0075C840
+// @class Unknown
+// @summary Emits FBX-style property records (animated transform, visibility, light, camera, user and name/type/label/min/max entries) through the writer at self->+0xAC+4, gated by queries on the stack object.
+// @field Unknown +0xAC void* field_0xAC
+uint8_t fn_0075C840(void* self, void* obj) {
+    // Opaque temporary string objects; each occupies a 0x4C-byte stack slot.
+    alignas(8) uint8_t tmpA[0x4C];
+    alignas(8) uint8_t tmpB[0x4C];
+    alignas(8) uint8_t tmpC[0x4C];
+
+    const uintptr_t names[2] = {A(&mem_00AAEAE8), A(&mem_00AAEADC)};
+    const int32_t count = ext_006BB0B0(obj);
+
+    for (int ebp = 0; ebp < 2; ++ebp) {
+        const bool first = (ebp == 0);
+
+        ext_007275F0(writerOf(self), names[ebp]);
+        if (first) {
+            writeStr(self, A(&mem_00AAEAC4));
+            writeStr(self, A(&mem_00AAEAB0));
+            writeStr(self, A(&mem_00AAEA9C));
+        } else {
+            writeStr(self, A(&mem_00AA88EC));
+            writeStr(self, A(&mem_00AA88DC));
+            writeStr(self, A(&mem_00AA88D0));
+        }
+
+        if (ext_006DCBB0(obj, 0, 0, V(mem_00AAC0D4))) {
+            writeStr(self, first ? A(&mem_00AAEA88) : A(&mem_00AA88C4));
+        }
+
+        if (ext_006C31E0(obj) != nullptr) {
+            // Light-type properties.
+            if (anyTypeCode(obj, A(&mem_00AA8CEC))) {
+                writeStr(self, first ? A(&mem_00AAEA7C) : A(&mem_00AA8CEC));
+            }
+            if (ext_006DCB60(obj, 0, 0, A(&mem_00AA8CF4))) {
+                writeStr(self, first ? A(&mem_00AAEA70) : A(&mem_00AA8CF4));
+            }
+            if (ext_006DCB60(obj, 0, 0, A(&mem_00AA8D00))) {
+                writeStr(self, first ? A(&mem_00AAEA64) : A(&mem_00AA8D00));
+            }
+            if (ext_006DCB60(obj, 0, 0, A(&mem_00AA8D0C))) {
+                writeStr(self, first ? A(&mem_00AAEA5C) : A(&mem_00AA8D0C));
+            }
+        } else if (ext_006C31B0(obj) != nullptr) {
+            // Camera-type properties (only the camera index).
+            if (ext_006DCB60(obj, 0, 0, A(&mem_00AA8D80))) {
+                writeStr(self, first ? A(&mem_00AAEA44) : A(&mem_00AA8D80));
+            }
+        } else if (ext_006C3180(obj) != nullptr) {
+            // Camera transform / optics properties.
+            if (ext_006DCB60(obj, 0, 0, A(&mem_00AA8D5C))) {
+                writeStr(self, first ? A(&mem_00AAEA34) : A(&mem_00AA8D5C));
+            }
+            if (ext_006DCB60(obj, 0, 0, A(&mem_00AA8D10))) {
+                writeStr(self, first ? A(&mem_00AAEA20) : A(&mem_00AA8D10));
+            }
+            if (ext_006DCB60(obj, 0, 0, A(&mem_00AA8D1C))) {
+                writeStr(self, first ? A(&mem_00AAEA08) : A(&mem_00AA8D1C));
+            }
+            if (ext_006DCB60(obj, 0, 0, A(&mem_00AA8D2C))) {
+                writeStr(self, first ? A(&mem_00AAE9F0) : A(&mem_00AA8D2C));
+            }
+            if (ext_006DCB60(obj, 0, 0, A(&mem_00AA8D3C))) {
+                writeStr(self, first ? A(&mem_00AAE9D8) : A(&mem_00AA8D3C));
+            }
+            if (ext_006DCB60(obj, 0, 0, A(&mem_00AA8D4C))) {
+                writeStr(self, first ? A(&mem_00AAE9C0) : A(&mem_00AA8D4C));
+            }
+            if (ext_006DCB60(obj, 0, 0, A(&mem_00AA8D64))) {
+                writeStr(self, first ? A(&mem_00AAE9AC) : A(&mem_00AA8D64));
+            }
+            if (anyTypeCode(obj, A(&mem_00AA8D70))) {
+                writeStr(self, first ? A(&mem_00AAE998) : A(&mem_00AA8D70));
+            }
+        } else {
+            // Mode-gated flag / IK properties via the subobject at +0x158.
+            if (ext_006C3070(obj) != nullptr && ext_00715550(ext_006C3070(obj)) == 1) {
+                if (ext_006DCBB0(obj, 0, 0, V(mem_00AAC12C))) {
+                    writeStr(self, A(&mem_00AAC2BC));
+                }
+            } else if (ext_006C3070(obj) != nullptr && ext_00715550(ext_006C3070(obj)) == 2) {
+                if (ext_006DCBB0(obj, 0, 0, V(mem_00AAC134))) {
+                    writeStr(self, A(&mem_00AAC2C8));
+                }
+                if (ext_006DCBB0(obj, 0, 0, V(mem_00AAC138))) {
+                    writeStr(self, A(&mem_00AAC2E0));
+                }
+            }
+        }
+
+        // Per-element pass over [0, count): one record per element whose check passes.
+        for (int32_t edi = 0; edi < count; ++edi) {
+            if (!ext_006E6DE0(ext_006BB120(obj, static_cast<uintptr_t>(edi)), 2)) {
+                continue;
+            }
+            void* elem = ext_006BB120(obj, static_cast<uintptr_t>(edi));
+            ext_006E6E60(elem, tmpB);
+            ext_00763F50(tmpB);
+            writeStr(self, ext_006E7460(tmpB));
+            ext_006B9D70(tmpB);
+        }
+        ext_007283B0(writerOf(self));
+    }
+
+    // Second pass: per-element user-property records.
+    for (int32_t edi = 0; edi < count; ++edi) {
+        if (!ext_006E6DE0(ext_006BB120(obj, static_cast<uintptr_t>(edi)), 2)) {
+            continue;
+        }
+        ext_007275F0(writerOf(self), A(&mem_00AAE570));  // "UserProperty"
+        ext_00728410(writerOf(self));
+
+        void* sub = ext_006BB120(obj, static_cast<uintptr_t>(edi));
+        ext_006E6E60(sub, tmpA);
+        ext_00763F50(tmpA);
+        const uintptr_t nameVal = ext_006E7460(tmpA);
+
+        ext_007275F0(writerOf(self), A(&mem_00AA8E74));  // "Name"
+        writeStr(self, nameVal);
+        ext_007283B0(writerOf(self));
+
+        const uintptr_t typeVal = ext_006E7090(ext_006E7000(sub));
+        ext_007275F0(writerOf(self), A(&mem_00AA8E24));  // "Type"
+        writeStr(self, typeVal);
+        ext_007283B0(writerOf(self));
+
+        ext_006E6F00(sub, tmpC, 1);
+        const uintptr_t labelVal = ext_006E7460(tmpC);
+        ext_007275F0(writerOf(self), A(&mem_00AAE55C));  // "Label"
+        writeStr(self, labelVal);
+        ext_007283B0(writerOf(self));
+        ext_006B9D70(tmpC);
+
+        // Min / Max: written only when the value is not -HUGE / +HUGE.
+        const double lo = ext_006E7120(sub);
+        if (!(-hugeVal() >= lo)) {
+            const double v = ext_006E7120(sub);
+            ext_007275F0(writerOf(self), A(&mem_00AAE548));  // "Min"
+            ext_00727FE0(writerOf(self), v);
+            ext_007283B0(writerOf(self));
+        }
+        const double hi = ext_006E7190(sub);
+        if (!(hi >= hugeVal())) {
+            const double v = ext_006E7190(sub);
+            ext_007275F0(writerOf(self), A(&mem_00AAE544));  // "Max"
+            ext_00727FE0(writerOf(self), v);
+            ext_007283B0(writerOf(self));
+        }
+
+        ext_007284D0(writerOf(self));
+        ext_006B9D70(tmpA);
+        ext_007283B0(writerOf(self));
+    }
+
+    return 1;
+}
+} // namespace lift_0075C840
