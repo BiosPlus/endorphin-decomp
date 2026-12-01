@@ -8804,3 +8804,21 @@ extern void __fastcall fn_004966F0(void* self) {
     ext_00495250(temp_node);
 }
 } // namespace lift_004966F0
+
+// [0x00496CC0] sub_00496CC0 (26 bytes)
+namespace lift_00496CC0 {
+// Known callee 0x004966F0: Unknown::loadAndCloneHierarchy_004966F0 (Ensures a target node exists for field_0x4, loads an XML/resource hierarchy into a temporary AnimatableTransformSub, clones it into the target node, and cleans up.)
+extern void ext_004966F0(void* self);
+// Known callee 0x00496220: Unknown::rebuildFromChildRange_00496220 (Erases [first,last) from the vector at this+0x18, then if the child at index this+0x04 exists, collects its range via ext_00496150 and push_backs each element back into the vector, freeing the temporary buffer.)
+extern void ext_00496220(void* self);
+
+// @name Unknown::setFieldAndReload_00496CC0
+// @class Unknown
+// @summary Stores its stack argument at this+0x04, reloads the hierarchy via ext_004966F0, then rebuilds the child range via ext_00496220.
+// @field Unknown +0x04 int32_t field_0x04
+void fn_00496CC0(uint8_t* self, int32_t value) {
+    *reinterpret_cast<int32_t*>(self + 0x04) = value;
+    ext_004966F0(self);
+    ext_00496220(self);
+}
+} // namespace lift_00496CC0
