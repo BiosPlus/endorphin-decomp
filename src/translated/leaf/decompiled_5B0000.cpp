@@ -4728,3 +4728,53 @@ extern void __fastcall fn_005B5A10(void* self) {
     *reinterpret_cast<std::uint8_t*>(base + 0x04) = 1;
 }
 } // namespace lift_005B5A10
+
+// [0x005B5A70]
+namespace lift_005B5A70 {
+extern void ext_005B3630(void* self, std::int32_t mode);
+extern void* ext_005B5380(void* self, std::int32_t selector);
+
+// Comparator slot (imported MSVCP80 operator==(const char*, const char*)); nonzero on match.
+extern bool (*mem_00924FC0)(const char* lhs, const char* rhs);
+
+// Table of 24 const char* entries (32-bit pointers) at 0x00A88A40.
+extern std::uint32_t mem_00A88A40[24];
+
+// @name Unknown::setKindByName_005B5A70
+// @class Unknown
+// @summary Scans the 24-entry name table for a match with name; on a hit, updates the kind index and owned objects, and calls the vtable slot 0 of the secondary object unless the owned object was null on entry.
+// @field Unknown +0x04 std::uint8_t kindFlag
+// @field Unknown +0x08 std::int32_t kindIndex
+// @field Unknown +0x0C void* ownedObject
+// @field Unknown +0x48 void* secondaryObject
+void fn_005B5A70(void* self, const char* name) {
+    const bool wasNull = lift_field<void*>(self, 0x0C) == nullptr;
+
+    std::int32_t index = 0;
+    bool found = false;
+    for (; index < 0x18; ++index) {
+        const char* entry = reinterpret_cast<const char*>(
+            static_cast<std::uintptr_t>(mem_00A88A40[index]));
+        if (mem_00924FC0(name, entry)) {
+            found = true;
+            break;
+        }
+    }
+    if (!found) {
+        return;
+    }
+
+    ext_005B3630(self, index);
+    lift_field<std::int32_t>(self, 0x08) = index;
+    ext_005B5380(self, index);
+
+    void* secondary = lift_field<void*>(self, 0x48);
+    lift_field<std::uint8_t>(self, 0x04) = 1;
+
+    if (secondary != nullptr && !wasNull) {
+        void** vtable = *reinterpret_cast<void***>(secondary);
+        using SlotFn = void(__thiscall*)(void*);
+        reinterpret_cast<SlotFn>(vtable[0])(secondary);
+    }
+}
+} // namespace lift_005B5A70

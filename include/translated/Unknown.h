@@ -505,6 +505,7 @@ struct Unknown_Fields {
     // +0x4   int32_t                  int_04  (evidence: 0x0050E680) // CONFLICT: multiple definitions at +0x4
     // +0x4   std::string              key  (evidence: 0x0042F860) // CONFLICT: multiple definitions at +0x4
     // +0x4   int32_t                  kind  (evidence: 0x006BD000, 0x006BD240) // CONFLICT: multiple definitions at +0x4
+    // +0x4   std::uint8_t             kindFlag  (evidence: 0x005B5A70) // CONFLICT: multiple definitions at +0x4
     // +0x4   int32_t                  length  (evidence: 0x006BA3D0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 length  (evidence: 0x0066A820, 0x0066A8B0, 0x0066A980, 0x0066A9D0, 0x0066AA10, 0x006B9C10, 0x006BA570) // CONFLICT: multiple definitions at +0x4
     // +0x4   int32_t                  limit_a  (evidence: 0x0078C690) // CONFLICT: multiple definitions at +0x4
@@ -781,6 +782,7 @@ struct Unknown_Fields {
     // +0x8   uint8_t*                 indexEnd  (evidence: 0x0065DD60) // CONFLICT: multiple definitions at +0x8
     // +0x8   int32_t                  inner_count  (evidence: 0x006BD000, 0x006BD240) // CONFLICT: multiple definitions at +0x8
     // +0x8   int32_t                  int_08  (evidence: 0x0050E680) // CONFLICT: multiple definitions at +0x8
+    // +0x8   std::int32_t             kindIndex  (evidence: 0x005B5A70) // CONFLICT: multiple definitions at +0x8
     // +0x8   int32_t                  kindSelector  (evidence: 0x005B5A10) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 last  (evidence: 0x0047C000, 0x0047C8F0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t**               last  (evidence: 0x00670DE0) // CONFLICT: multiple definitions at +0x8
@@ -1008,7 +1010,7 @@ struct Unknown_Fields {
     // +0xC   float                    opacity  (evidence: 0x0066A350) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    out_capacity_end  (evidence: 0x006664B0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint8_t*                 out_cursor  (evidence: 0x007C1F90) // CONFLICT: multiple definitions at +0xC
-    // +0xC   void*                    ownedObject  (evidence: 0x005B5380, 0x005B5A10) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void*                    ownedObject  (evidence: 0x005B5380, 0x005B5A10, 0x005B5A70) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    owner  (evidence: 0x0071C7B0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uintptr_t                ownerB  (evidence: 0x007D5F50) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    pObj  (evidence: 0x006D8FD0) // CONFLICT: multiple definitions at +0xC
@@ -2332,6 +2334,7 @@ struct Unknown_Fields {
     // +0x48  uint8_t[0x18]            node_0x48  (evidence: 0x007C8F80) // CONFLICT: multiple definitions at +0x48
     // +0x48  void*                    quadric  (evidence: 0x0053BA10, 0x0053C060) // CONFLICT: multiple definitions at +0x48
     // +0x48  uint8_t                  record  (evidence: 0x0060C570) // CONFLICT: multiple definitions at +0x48
+    // +0x48  void*                    secondaryObject  (evidence: 0x005B5A70) // CONFLICT: multiple definitions at +0x48
     // +0x48  std::string              str_0x48  (evidence: 0x0049FF90) // CONFLICT: multiple definitions at +0x48
     // +0x48  DWORD                    sysColor  (evidence: 0x006AD1D0) // CONFLICT: multiple definitions at +0x48
     // +0x48  uint8_t[0x0c]            tree_0x48  (evidence: 0x006249D0) // CONFLICT: multiple definitions at +0x48
