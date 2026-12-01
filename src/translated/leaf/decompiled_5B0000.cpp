@@ -4367,3 +4367,33 @@ void fn_005BE9F0(void* self, int32_t stop, void* arg) {
     lift_field<int32_t>(self, 0x184) = 0;
 }
 } // namespace lift_005BE9F0
+
+// [0x005B6CB0]
+namespace lift_005B6CB0 {
+// @name Unknown::updateEulerMatrixTransform
+// @class Unknown
+// @summary If field +0x158 is set, builds an identity 3x3 matrix, passes it with order 0 and the angle pointer a1 to buildEulerMatrix_00694A70, then calls sub_00647FB0 on the object at +0x158 (+0xAC) with the matrix.
+// @field Unknown +0x158 void* field_0x158
+
+extern void __thiscall ext_00694A70(void* self, int order_bits, const float* angles);
+extern void __thiscall ext_00647FB0(void* self, float* m);
+
+extern void __thiscall fn_005B6CB0(void* self, const float* a1) {
+    char* base = static_cast<char*>(self);
+    if (*reinterpret_cast<void**>(base + 0x158) == nullptr) {
+        return;
+    }
+
+    float m[9] = {
+        1.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 1.0f,
+    };
+    ext_00694A70(m, 0, a1);
+
+    // Re-read +0x158 after the call, as the original does.
+    char* obj = static_cast<char*>(*reinterpret_cast<void**>(base + 0x158));
+    void* target = *reinterpret_cast<void**>(obj + 0xAC);
+    ext_00647FB0(target, m);
+}
+} // namespace lift_005B6CB0
