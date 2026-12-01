@@ -8574,3 +8574,54 @@ void fn_00685E40(void* self, void* key) {
     }
 }
 } // namespace lift_00685E40
+
+// [0x006862C0] sub_006862C0 (210B)
+namespace lift_006862C0 {
+extern void __thiscall ext_00661980(void* self);
+extern void __thiscall ext_00685E40(void* self, void* key);
+extern uint32_t mem_00924FE0;
+extern uint32_t mem_00924FE8;
+extern uint32_t mem_00B599BC;
+
+// @name sub_006862C0
+// @summary Initializes vtables, copies two std::string arguments into +0x0C and +0x2C, default-constructs strings at +0x50 and +0x6C, initializes fields, and calls FindCachedEntry_00685E40 with arg2; returns this.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x04 uint32_t vtable2
+// @field Unknown +0x08 uint32_t vtable3
+// @field Unknown +0x0C void* str_0x0c
+// @field Unknown +0x28 uint32_t field_0x28
+// @field Unknown +0x2C void* str_0x2c
+// @field Unknown +0x48 uint32_t field_0x48
+// @field Unknown +0x4C uint32_t field_0x4c
+// @field Unknown +0x50 void* str_0x50
+// @field Unknown +0x6C void* str_0x6c
+// @field Unknown +0x88 uint32_t field_0x88
+// @field Unknown +0x8C uint32_t field_0x8c
+void* __thiscall fn_006862C0(void* self, void* arg1, void* arg2, void* arg3) {
+    ext_00661980(self);
+    lift_field<uint32_t>(self, 0x00) = 0x0093FD44;
+    lift_field<uint32_t>(self, 0x04) = 0x0093FD3C;
+    lift_field<uint32_t>(self, 0x08) = 0x0093FD10;
+
+    reinterpret_cast<void(__thiscall*)(void*, void*)>(mem_00924FE0)(
+        static_cast<uint8_t*>(self) + 0x0C, arg1);
+
+    lift_field<uint32_t>(self, 0x28) = 0;
+    reinterpret_cast<void(__thiscall*)(void*, void*)>(mem_00924FE0)(
+        static_cast<uint8_t*>(self) + 0x2C, arg3);
+
+    lift_field<uint32_t>(self, 0x48) = 0;
+    lift_field<uint32_t>(self, 0x4C) = mem_00B599BC;
+
+    reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FE8)(
+        static_cast<uint8_t*>(self) + 0x50);
+    reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FE8)(
+        static_cast<uint8_t*>(self) + 0x6C);
+
+    lift_field<uint32_t>(self, 0x88) = 0xFFFFFFFF;
+    lift_field<uint32_t>(self, 0x8C) = 0;
+    ext_00685E40(self, arg2);
+
+    return self;
+}
+} // namespace lift_006862C0
