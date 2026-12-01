@@ -10816,3 +10816,44 @@ void fn_007B24C0(const char* name, uint16_t field4, uint16_t field6, const char*
     ext_007B2BD0(node, childName);
 }
 } // namespace lift_007B24C0
+
+// [0x007B2D20]
+namespace lift_007B2D20 {
+extern void __cdecl ext_007B2CD0(void** chunkPtr);
+extern void __cdecl ext_007B7130(void* chunk);
+extern uint32_t mem_009996FC;
+
+// @name clear3dsChunk
+// @summary Recursively frees a 3DS chunk's child/payload data and resets its header fields.
+// @field Chunk3DS +0x00 uint32_t field_0x00
+// @field Chunk3DS +0x04 uint32_t field_0x04
+// @field Chunk3DS +0x08 uint32_t field_0x08
+// @field Chunk3DS +0x0C uint32_t payload
+// @field Chunk3DS +0x14 void* childChunk
+// @field Chunk3DS +0x18 uint8_t field_0x18
+// @field Chunk3DS +0x19 uint8_t field_0x19
+void __cdecl fn_007B2D20(void* chunk) {
+    if (chunk == nullptr) {
+        return;
+    }
+
+    uint8_t* obj = static_cast<uint8_t*>(chunk);
+
+    void** childPtr = reinterpret_cast<void**>(obj + 0x14);
+    if (*childPtr != nullptr) {
+        ext_007B2CD0(childPtr);
+    }
+
+    if (*reinterpret_cast<uint32_t*>(obj + 0x0c) != 0) {
+        ext_007B7130(chunk);
+    }
+
+    *reinterpret_cast<uint32_t*>(obj + 0x00) = 0;
+    *reinterpret_cast<uint32_t*>(obj + 0x04) = 0;
+    *reinterpret_cast<uint32_t*>(obj + 0x08) = 0;
+
+    uint8_t val = static_cast<uint8_t>(mem_009996FC & 0xFF);
+    *reinterpret_cast<uint8_t*>(obj + 0x18) = val;
+    *reinterpret_cast<uint8_t*>(obj + 0x19) = val;
+}
+} // namespace lift_007B2D20

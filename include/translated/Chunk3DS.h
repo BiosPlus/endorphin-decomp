@@ -8,11 +8,18 @@
 // Recovered field layout for Chunk3DS:
 namespace lifted_layout {
 struct Chunk3DS_Fields {
-    // +0x0   uint32_t                 id  (evidence: 0x007B3380)
-    // +0x4   uint32_t                 size  (evidence: 0x007B3380)
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x007B2D20) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 id  (evidence: 0x007B3380) // CONFLICT: multiple definitions at +0x0
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x007B2D20) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 size  (evidence: 0x007B3380) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x007B2D20)
     // +0xC   void*                    data  (evidence: 0x007B3380) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    field_0x0c  (evidence: 0x007B2CD0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint32_t                 payload  (evidence: 0x007B2D20) // CONFLICT: multiple definitions at +0xC
     // +0x10  void*                    field_0x10  (evidence: 0x007B2CD0)
-    // +0x14  void*                    field_0x14  (evidence: 0x007B2CD0)
+    // +0x14  void*                    childChunk  (evidence: 0x007B2D20) // CONFLICT: multiple definitions at +0x14
+    // +0x14  void*                    field_0x14  (evidence: 0x007B2CD0) // CONFLICT: multiple definitions at +0x14
+    // +0x18  uint8_t                  field_0x18  (evidence: 0x007B2D20)
+    // +0x19  uint8_t                  field_0x19  (evidence: 0x007B2D20)
 };
 } // namespace lifted_layout
