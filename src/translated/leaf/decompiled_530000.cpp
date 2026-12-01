@@ -6667,3 +6667,235 @@ void* __thiscall fn_00536F10(void* self) {
     return self;
 }
 } // namespace lift_00536F10
+
+// [0x005348E0]
+namespace lift_005348E0 {
+// @name SceneRenderer::renderScene
+// @class SceneRenderer
+// @summary Renders the 3D scene with camera transform, lighting, transparency, selection/outline passes, and overlay rects under a critical section.
+// @field SceneRenderer +0x38 void* overlayTable
+// @field SceneRenderer +0x40 int32_t frameCounter
+// @field SceneRenderer +0x9C RotatedNode orientationNode
+// @field SceneRenderer +0x194 uint32_t stateA
+// @field SceneRenderer +0x198 uint32_t stateB
+// @field SceneRenderer +0x224 void* sceneGraph
+// @field SceneRenderer +0x328 uint8_t lightingEnabled
+// @field SceneRenderer +0x378 uint8_t orientationEnabled
+// @field SceneRenderer +0x41C uint8_t cursorSource
+// @field SceneRenderer +0x420 uint32_t cursorCount
+// @field SceneRenderer +0x424 uint8_t cursorEnabled
+// @field SceneRenderer +0x42C void* extraRenderNode
+// @field SceneRenderer +0x460 void* postRenderNode
+// @field SceneRenderer +0x498 uint32_t selectModeValue
+// @field SceneRenderer +0x4B4 void* blendColorCallback
+
+extern void ext_00547BA0(void* self);
+extern void __fastcall ext_00540C30(void* self, void* edx);
+extern void ext_00547B70(void* self);
+extern void __thiscall ext_00540510(void* self, uint32_t arg);
+extern void ext_00532B80();
+extern void ext_0065C640(void* self);
+extern void* __thiscall ext_004BF760(void* self, void* src);
+extern bool __thiscall ext_004BF6A0(void* self);
+extern void __thiscall ext_004BF710(void* self);
+extern void __thiscall ext_00530520(void* self, uint32_t mode, uint32_t pass);
+extern void __thiscall ext_0065C650(void* self);
+
+extern uintptr_t mem_00925418; // glEnable
+extern uintptr_t mem_009253D8; // glMatrixMode
+extern uintptr_t mem_009253D4; // glLoadIdentity
+extern uintptr_t mem_00925414; // glPushMatrix
+extern uintptr_t mem_00925404; // glPopMatrix
+extern uintptr_t mem_0092546C; // glPushAttrib
+extern uintptr_t mem_00925520; // glLineWidth
+extern uintptr_t mem_00925438; // glDisable
+extern uintptr_t mem_00925434; // glDepthMask
+extern uintptr_t mem_00925430; // glBlendFunc
+extern uintptr_t mem_0092542C; // glDepthFunc
+extern uintptr_t mem_00925428; // glCullFace
+extern uintptr_t mem_0092551C; // glPolygonMode
+extern uintptr_t mem_00925424; // glIsEnabled
+extern uintptr_t mem_00925420; // glPolygonOffset
+extern uintptr_t mem_0092552C; // glPopAttrib
+extern uint8_t* mem_00AEFEF8;
+extern float mem_0093C188;
+extern float mem_0092C8C8;
+extern uint8_t mem_00AEE8AC;
+
+void __thiscall sub_005348E0(void* self, void* viewCtx, uint32_t mode) {
+    using GlEnableFn = void(__stdcall*)(uint32_t);
+    using GlDisableFn = void(__stdcall*)(uint32_t);
+    using GlMatrixModeFn = void(__stdcall*)(uint32_t);
+    using GlVoidFn = void(__stdcall*)();
+    using GlPushAttribFn = void(__stdcall*)(uint32_t);
+    using GlLineWidthFn = void(__stdcall*)(float);
+    using GlDepthMaskFn = void(__stdcall*)(uint8_t);
+    using GlBlendFuncFn = void(__stdcall*)(uint32_t, uint32_t);
+    using GlDepthFuncFn = void(__stdcall*)(uint32_t);
+    using GlCullFaceFn = void(__stdcall*)(uint32_t);
+    using GlPolygonModeFn = void(__stdcall*)(uint32_t, uint32_t);
+    using GlIsEnabledFn = uint8_t(__stdcall*)(uint32_t);
+    using GlPolygonOffsetFn = void(__stdcall*)(float, float);
+
+    auto pGlEnable = reinterpret_cast<GlEnableFn>(mem_00925418);
+    auto pGlDisable = reinterpret_cast<GlDisableFn>(mem_00925438);
+    auto pGlMatrixMode = reinterpret_cast<GlMatrixModeFn>(mem_009253D8);
+    auto pGlLoadIdentity = reinterpret_cast<GlVoidFn>(mem_009253D4);
+    auto pGlPushMatrix = reinterpret_cast<GlVoidFn>(mem_00925414);
+    auto pGlPopMatrix = reinterpret_cast<GlVoidFn>(mem_00925404);
+    auto pGlPushAttrib = reinterpret_cast<GlPushAttribFn>(mem_0092546C);
+    auto pGlLineWidth = reinterpret_cast<GlLineWidthFn>(mem_00925520);
+    auto pGlDepthMask = reinterpret_cast<GlDepthMaskFn>(mem_00925434);
+    auto pGlBlendFunc = reinterpret_cast<GlBlendFuncFn>(mem_00925430);
+    auto pGlDepthFunc = reinterpret_cast<GlDepthFuncFn>(mem_0092542C);
+    auto pGlCullFace = reinterpret_cast<GlCullFaceFn>(mem_00925428);
+    auto pGlPolygonMode = reinterpret_cast<GlPolygonModeFn>(mem_0092551C);
+    auto pGlIsEnabled = reinterpret_cast<GlIsEnabledFn>(mem_00925424);
+    auto pGlPolygonOffset = reinterpret_cast<GlPolygonOffsetFn>(mem_00925420);
+    auto pGlPopAttrib = reinterpret_cast<GlVoidFn>(mem_0092552C);
+
+    uint8_t* obj = static_cast<uint8_t*>(self);
+    uint8_t* ctx = static_cast<uint8_t*>(viewCtx);
+
+    pGlEnable(0x0B71);
+    pGlMatrixMode(0x1700);
+    pGlLoadIdentity();
+
+    ext_00547BA0(*reinterpret_cast<void**>(ctx));
+
+    if (mode == 0x1C00 && lift_field<uint8_t>(obj, 0x378) != 0) {
+        pGlPushMatrix();
+        ext_00540C30(obj + 0x9C, nullptr);
+        void* extraNode = obj + 0x42C;
+        auto vtable = *reinterpret_cast<uintptr_t**>(extraNode);
+        reinterpret_cast<void(__thiscall*)(void*, uint32_t)>(vtable[0x58 / 4])(extraNode, 1);
+        pGlPopMatrix();
+    }
+
+    ext_00547B70(*reinterpret_cast<void**>(ctx));
+    ext_00540510(ctx, mode);
+
+    pGlPushAttrib(0x4);
+    pGlLineWidth(1.0f);
+    ext_00532B80();
+
+    ext_0065C640(&mem_00AEE8AC);
+
+    uint32_t saved0x38 = lift_field<uint32_t>(ctx, 0x38);
+    if (mode == 0x1C02) {
+        lift_field<uint32_t>(ctx, 0x38) = lift_field<uint32_t>(obj, 0x498);
+    }
+
+    void* sceneGraph = obj + 0x224;
+    {
+        auto vtable = *reinterpret_cast<uintptr_t**>(sceneGraph);
+        reinterpret_cast<void(__thiscall*)(void*, uint32_t, uint32_t)>(vtable[0x5C / 4])(
+            sceneGraph, 0x0093A444u, lift_field<uint32_t>(ctx, 0x38));
+    }
+
+    int32_t prevCounter = lift_field<int32_t>(obj, 0x40);
+    lift_field<int32_t>(obj, 0x40) = prevCounter - 1;
+    if (prevCounter > 0) {
+        auto vtable = *reinterpret_cast<uintptr_t**>(sceneGraph);
+        reinterpret_cast<void(__thiscall*)(void*)>(vtable[0x08 / 4])(sceneGraph);
+    }
+
+    auto callSceneGraph58 = [&](uint32_t arg) {
+        auto vtable = *reinterpret_cast<uintptr_t**>(sceneGraph);
+        reinterpret_cast<void(__thiscall*)(void*, uint32_t)>(vtable[0x58 / 4])(sceneGraph, arg);
+    };
+
+    if (mode == 0x1C00) {
+        if (lift_field<uint8_t>(obj, 0x328) != 0) {
+            callSceneGraph58(0x40000);
+            pGlEnable(0x0B50);
+        }
+        callSceneGraph58(1);
+        pGlEnable(0x0BE2);
+        pGlEnable(0x0BC0);
+        pGlDepthMask(0);
+        callSceneGraph58(0x100000);
+        pGlDepthMask(1);
+
+        if (lift_field<uint8_t>(obj, 0x424) != 0 &&
+            lift_field<uint32_t>(obj, 0x420) > 0 &&
+            lift_field<uint32_t>(obj, 0x194) == lift_field<uint32_t>(obj, 0x198)) {
+            uint8_t cursor[0x80]{};
+            ext_004BF760(cursor, obj + 0x41C);
+
+            auto blendCb = lift_field<void(__cdecl*)(float, float, float, float)>(obj, 0x4B4);
+            if (blendCb != nullptr) {
+                uint8_t* g = mem_00AEFEF8;
+                blendCb(lift_field<float>(g, 0x08),
+                        lift_field<float>(g, 0x0C),
+                        lift_field<float>(g, 0x10),
+                        lift_field<float>(g, 0x14));
+            }
+
+            while (ext_004BF6A0(cursor)) {
+                callSceneGraph58(0x40);
+            }
+
+            if (blendCb != nullptr) {
+                pGlBlendFunc(0x0302, 0x0303);
+            }
+            ext_004BF710(cursor);
+        }
+
+        pGlDisable(0x0BE2);
+        pGlDisable(0x0BC0);
+
+        void* postNode = obj + 0x460;
+        {
+            auto vtable = *reinterpret_cast<uintptr_t**>(postNode);
+            reinterpret_cast<void(__thiscall*)(void*, uint32_t)>(vtable[0x58 / 4])(postNode, 1);
+        }
+
+        pGlPushAttrib(0x8);
+        pGlPushAttrib(0x4);
+        pGlEnable(0x0BE2);
+        pGlEnable(0x0B44);
+        pGlDepthFunc(0x0203);
+        pGlCullFace(0x0405);
+        pGlPolygonMode(0x0404, 0x1B02);
+        pGlPolygonMode(0x0405, 0x1B01);
+        callSceneGraph58(0x8);
+        pGlDisable(0x0BE2);
+        if (pGlIsEnabled(0x0B50)) {
+            pGlDisable(0x0B50);
+        }
+        pGlLineWidth(mem_0093C188);
+        pGlCullFace(0x0404);
+        pGlDepthFunc(0x0203);
+        pGlEnable(0x2A02);
+        pGlPolygonOffset(mem_0092C8C8, 1.0f);
+        callSceneGraph58(0x8);
+        pGlDisable(0x2A02);
+        pGlDepthFunc(0x0201);
+        if (lift_field<uint8_t>(obj, 0x328) != 0) {
+            pGlEnable(0x0B50);
+        }
+        pGlPopAttrib();
+        pGlPopAttrib();
+    } else {
+        callSceneGraph58(0x2);
+    }
+
+    ext_00530520(lift_field<void*>(obj, 0x38), mode, 0);
+    pGlDisable(0x0B50);
+    pGlDisable(0x0B71);
+    pGlDisable(0x0B44);
+
+    if (mode == 0x1C00) {
+        pGlEnable(0x0BC0);
+        pGlEnable(0x0BE2);
+        ext_00530520(lift_field<void*>(obj, 0x38), mode, 1);
+        pGlDisable(0x0BE2);
+        pGlDisable(0x0BC0);
+    }
+
+    pGlPopAttrib();
+    lift_field<uint32_t>(ctx, 0x38) = saved0x38;
+    ext_0065C650(&mem_00AEE8AC);
+}
+} // namespace lift_005348E0
