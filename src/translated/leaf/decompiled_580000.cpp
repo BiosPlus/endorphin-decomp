@@ -7017,3 +7017,34 @@ void* __thiscall fn_0058F2F0(void* self, const void* other) {
     return self;
 }
 } // namespace lift_0058F2F0
+
+// [0x0058B230] sub_0058B230 (108 bytes)
+namespace lift_0058B230 {
+extern void __thiscall ext_0067DAD0(void* self, float* p);
+// Known callee 0x00694B60: EulerAnglesFromHMatrixReordered (Copies 9 dwords of a matrix into a stack scratch frame, permutes one copy into the other, calls Eul_FromHMatrix, and stores the 3 resulting Euler angles to out.)
+extern void __thiscall ext_00694B60(void* self, int zero, float* p);
+extern int mem_00A85D54;
+
+// @name Unknown::eulerAnglesFromIdentityChildMatrix
+// @class Unknown
+// @summary Calls a vtable getter on the embedded object at +0x04 (slot 12 if mem_00A85D54 low byte is nonzero, else slot 10) to get a child object, loads an identity 3x3 matrix into it via ext_0067DAD0, converts that matrix to Euler angles into +0x12C via ext_00694B60, and returns a pointer to the +0x12C output.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x12c float field_0x12c
+float* fn_0058B230(void* self) {
+    // 32-bit vtable: slot index = byte offset / 4 (0x28 -> 10, 0x30 -> 12).
+    void** vtbl = lift_field<void**>(self, 0x4);
+    auto getChild = reinterpret_cast<void* (*)(void*)>(
+        (static_cast<uint8_t>(mem_00A85D54) != 0) ? vtbl[12] : vtbl[10]);
+    void* child = getChild(static_cast<uint8_t*>(self) + 0x4);
+
+    // Identity 3x3, row-major, on the scratch frame.
+    float frame[9] = {1.0f, 0.0f, 0.0f,
+                      0.0f, 1.0f, 0.0f,
+                      0.0f, 0.0f, 1.0f};
+    ext_0067DAD0(child, frame);
+
+    float* out = reinterpret_cast<float*>(static_cast<uint8_t*>(self) + 0x12c);
+    ext_00694B60(frame, 0, out);
+    return out;
+}
+} // namespace lift_0058B230
