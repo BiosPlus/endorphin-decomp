@@ -13695,3 +13695,133 @@ void __thiscall fn_00436130(void* self) {
     ext_004332D0(self);
 }
 } // namespace lift_00436130
+
+// [0x004319D0]
+namespace lift_004319D0 {
+// @name CEndorphinApp::promptOpenFile_004319D0
+// @class CEndorphinApp
+// @summary Shows an Open File dialog with dynamically built file filters, saves the recent directory, and outputs the selected path and uppercase extension.
+
+extern uint8_t __thiscall ext_00430380(void* self);
+extern void* __cdecl ext_00465B40(void);
+extern void __thiscall ext_006A5F68(void* self, int32_t bOpenFileDialog, const char* lpszDefExt, const char* lpszFileName, uint32_t dwFlags, const char* lpszFilter, void* pParentWnd, uint32_t dwSize);
+extern void* __thiscall ext_00430FC0(void* self, void* out_str, void* in_cstr);
+extern int32_t __thiscall ext_006A5F62(void* self);
+extern void* __thiscall ext_006A5F5C(void* self, void* out_cstr);
+extern void __thiscall ext_00467670(void* self, void* keyCStr, const void* pathStdStr);
+extern void* __thiscall ext_006A6232(void* self, void* out_cstr);
+extern void* __cdecl ext_00664ED0(void* self);
+extern void __thiscall ext_006A5F56(void* self);
+
+extern void* (__thiscall *mem_00924FD4)(void* self, const char* s);
+extern void* (__thiscall *mem_00924FE4)(void* self, const char* s);
+extern void* (__cdecl *mem_00924FD0)(void* out_str, const void* lhs, const void* rhs);
+extern void* (__thiscall *mem_00924FDC)(void* self, const void* other);
+extern void (__thiscall *mem_00924FF4)(void* self);
+extern const char* (__thiscall *mem_00924FF0)(const void* self);
+extern uint32_t mem_00A2F3E0;
+extern uint32_t mem_0093A0A0;
+extern void (__thiscall *mem_009242F0)(void* self, uint32_t str);
+extern void (__thiscall *mem_009242F4)(void* self);
+extern const char* (__thiscall *mem_00924300)(const void* self);
+
+static void concatFilters(void* dstStr, const uintptr_t* parts, size_t count) {
+    uint8_t temps[12][0x1c];
+    const void* cur = reinterpret_cast<const void*>(parts[0]);
+    for (size_t i = 1; i < count; ++i) {
+        cur = mem_00924FD0(temps[i - 1], cur, reinterpret_cast<const void*>(parts[i]));
+    }
+    mem_00924FDC(dstStr, cur);
+    for (size_t i = count - 1; i >= 1; --i) {
+        mem_00924FF4(temps[i - 1]);
+    }
+}
+
+uint8_t __thiscall fn_004319D0(void* self, void* outPath, void* outExt) {
+    uint8_t result = 0;
+    const char* emptyStr = reinterpret_cast<const char*>(0x00928B5D);
+    mem_00924FD4(outPath, emptyStr);
+    mem_00924FD4(outExt, emptyStr);
+
+    uint8_t filterStr[0x1c];
+    mem_00924FE4(filterStr, emptyStr);
+
+    if (ext_00430380(self) != 0) {
+        static const uintptr_t kShortParts[] = { 0x00AD7C2C, 0x00AD7A88 };
+        concatFilters(filterStr, kShortParts, 2);
+    } else {
+        static const uintptr_t kDefaultParts[] = {
+            0x00AD7AA4, 0x00AD7AC0, 0x00AD7ADC, 0x00AD7B84,
+            0x00AD7BBC, 0x00AD7C2C, 0x00AD7C64, 0x00AD7C80,
+            0x00AD7C48, 0x00B59358, 0x00AD7A88
+        };
+        concatFilters(filterStr, kDefaultParts, 11);
+
+        void* obj = ext_00465B40();
+        using VFn = uint8_t(__thiscall*)(void*);
+        void** vtable = *reinterpret_cast<void***>(obj);
+        if (reinterpret_cast<VFn>(vtable[0x11c / 4])(obj) != 0) {
+            static const uintptr_t kExtraParts[] = {
+                0x00AD7AA4, 0x00AD7AC0, 0x00AD7ADC, 0x00AD7B84,
+                0x00AD7BBC, 0x00AD7C10, 0x00AD7C2C, 0x00AD7C64,
+                0x00AD7C80, 0x00AD7C48, 0x00B59358, 0x00AD7A88
+            };
+            concatFilters(filterStr, kExtraParts, 12);
+        }
+    }
+
+    uint8_t dlgBuf[0x1d0];
+    ext_006A5F68(dlgBuf, 1, emptyStr, emptyStr, 0x1004, mem_00924FF0(filterStr), self, 0);
+
+    void* m_ofn = *reinterpret_cast<void**>(dlgBuf + 0x74);
+    lift_field<uint32_t>(m_ofn, 0x30) = 0x0092F904;
+    lift_field<uint32_t>(m_ofn, 0x18) = mem_00A2F3E0;
+
+    uint8_t cstr1[4];
+    mem_009242F0(cstr1, mem_0093A0A0);
+    uint8_t initialDirStdStr[0x1c];
+    ext_00430FC0(self, initialDirStdStr, cstr1);
+    mem_009242F4(cstr1);
+
+    m_ofn = *reinterpret_cast<void**>(dlgBuf + 0x74);
+    lift_field<const char*>(m_ofn, 0x2c) = mem_00924FF0(initialDirStdStr);
+
+    if (ext_006A5F62(dlgBuf) == 1) {
+        uint8_t cstr2[4];
+        void* pCstr2 = ext_006A5F5C(dlgBuf, cstr2);
+        uint8_t tempPath[0x1c];
+        mem_00924FE4(tempPath, mem_00924300(pCstr2));
+        mem_009242F4(cstr2);
+
+        uint8_t cstr3[4];
+        mem_009242F0(cstr3, mem_0093A0A0);
+        ext_00467670(self, cstr3, tempPath);
+        mem_009242F4(cstr3);
+
+        m_ofn = *reinterpret_cast<void**>(dlgBuf + 0x74);
+        mem_00A2F3E0 = lift_field<uint32_t>(m_ofn, 0x18);
+
+        uint8_t cstr4[4];
+        void* pCstr4 = ext_006A5F5C(dlgBuf, cstr4);
+        mem_00924FD4(outPath, mem_00924300(pCstr4));
+        mem_009242F4(cstr4);
+
+        uint8_t cstr5[4];
+        void* pCstr5 = ext_006A6232(dlgBuf, cstr5);
+        mem_00924FD4(outExt, mem_00924300(pCstr5));
+        mem_009242F4(cstr5);
+
+        result = 1;
+        mem_00924FF4(tempPath);
+    }
+
+    void* upperExt = ext_00664ED0(outExt);
+    mem_00924FDC(outExt, upperExt);
+
+    mem_00924FF4(initialDirStdStr);
+    ext_006A5F56(dlgBuf);
+    mem_00924FF4(filterStr);
+
+    return result;
+}
+} // namespace lift_004319D0
