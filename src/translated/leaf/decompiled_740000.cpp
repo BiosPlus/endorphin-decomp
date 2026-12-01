@@ -3516,3 +3516,91 @@ uint8_t __thiscall sub_00748290(void* self, void* arg) {
     return 1;
 }
 } // namespace lift_00748290
+
+// [0x00748070]
+namespace lift_00748070 {
+// @name sub_00748070
+// @summary Connects and syncs paired node arrays using name lookups and applies a default 32-byte configuration block.
+// @field Unknown +0xB5 uint8_t field_0xB5
+// @field Unknown +0x148 void* field_0x148
+// @field Unknown +0x220 uint8_t field_0x220
+// @field Unknown +0x230 void** field_0x230
+// @field Unknown +0x248 void** field_0x248
+// @field Unknown +0x250 uint32_t field_0x250
+// @field Unknown +0x264 uint8_t** field_0x264
+
+
+extern void __thiscall ext_006D2370(void* self);
+extern void __thiscall ext_00787430(
+    void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3,
+    uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
+extern void* __fastcall ext_006BC370(void* self);
+extern uint8_t __thiscall ext_006C27E0(void* self, void* other);
+extern uint8_t __fastcall ext_00747FA0(void* self, void* arg1, uint32_t* arg2);
+extern void __thiscall ext_006C2B60(void* self, void* arg);
+extern void* __thiscall ext_006D2390(void* self, void* arg1);
+extern uint32_t __thiscall ext_0078CB70(void* self, uint32_t index);
+extern void __thiscall ext_006C2C60(
+    void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3,
+    uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
+extern void __cdecl ext_006D80A0(void);
+
+extern uint8_t __thiscall fn_00748070(void* self, void* arg0) {
+    uint32_t obj[8];
+    ext_006D2370(obj);
+    ext_00787430(obj, 0, 0, 0, 0, 0, 0x40568000u, 0, 0x3FF00000u);
+
+    void* target = (lift_field<uint8_t>(self, 0xB5) != 0)
+        ? lift_field<void*>(self, 0x148)
+        : ext_006BC370(arg0);
+
+    uint32_t count = lift_field<uint32_t>(self, 0x250);
+    for (uint32_t i = 0; i < count; ++i) {
+        uint8_t* item = lift_field<uint8_t**>(self, 0x264)[i];
+        const char* str1 = reinterpret_cast<const char*>(item + 0x0B);
+        const char* str2 = reinterpret_cast<const char*>(item + 0x78);
+
+        void** arr230 = lift_field<void**>(self, 0x230);
+        void** arr248 = lift_field<void**>(self, 0x248);
+
+        if (str1[0] == '\0') {
+            ext_006C27E0(target, arr230[i]);
+            if (str2[0] == '\0' ||
+                ext_00747FA0(self, arr248[i], reinterpret_cast<uint32_t*>(&str2)) != 1) {
+                ext_006C27E0(target, arr248[i]);
+            }
+        } else {
+            uint8_t found1 = ext_00747FA0(self, arr230[i], reinterpret_cast<uint32_t*>(&str1));
+            ext_00747FA0(self, arr248[i], reinterpret_cast<uint32_t*>(&str1));
+            if (found1 != 1) {
+                ext_006C27E0(target, arr230[i]);
+            }
+
+            if (str2[0] == '\0') {
+                if (found1 != 1 ||
+                    ext_00747FA0(self, arr248[i], reinterpret_cast<uint32_t*>(&str1)) != found1) {
+                    ext_006C27E0(target, arr248[i]);
+                }
+            } else {
+                if (ext_00747FA0(self, arr248[i], reinterpret_cast<uint32_t*>(&str2)) != 1) {
+                    ext_006C27E0(target, arr248[i]);
+                }
+            }
+        }
+
+        ext_006C2B60(arr230[i], arr248[i]);
+
+        uint32_t copy_buf[8];
+        ext_006D2390(copy_buf, obj);
+        void* indexed = reinterpret_cast<void*>(
+            static_cast<uintptr_t>(ext_0078CB70(static_cast<uint8_t*>(self) + 0x220, i)));
+        ext_006C2C60(
+            indexed,
+            copy_buf[0], copy_buf[1], copy_buf[2], copy_buf[3],
+            copy_buf[4], copy_buf[5], copy_buf[6], copy_buf[7]);
+    }
+
+    ext_006D80A0();
+    return 1;
+}
+} // namespace lift_00748070
