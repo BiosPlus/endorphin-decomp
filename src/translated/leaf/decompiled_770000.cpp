@@ -4662,3 +4662,60 @@ cleanup:
     ext_006B9D70(slot + 0x04);
 }
 } // namespace lift_00777580
+
+// [0x007773F0]
+namespace lift_007773F0 {
+extern uint8_t mem_00AAD6AC[];
+
+extern int32_t __cdecl ext_006F7700(uint32_t);
+extern int32_t __cdecl ext_006F7710(uint32_t, int32_t);
+extern void* __thiscall ext_006EA6D0(void*);
+extern uint8_t __thiscall ext_006F7680(void*, int32_t, void*);
+extern int32_t __thiscall ext_007025B0(void*);
+extern uint8_t __thiscall ext_006B9950(void*);
+extern void __thiscall ext_007275F0(void*, const char*);
+extern uint32_t __cdecl ext_006F7730(uint32_t, int32_t);
+extern void __thiscall ext_007279A0(void*, uint32_t);
+extern void __thiscall ext_00728410(void*);
+extern void __thiscall ext_00777580(void*, void*, int32_t, int32_t);
+extern void __thiscall ext_007284D0(void*);
+extern void __thiscall ext_007283B0(void*);
+extern void __thiscall ext_006D80A0(void*);
+extern void __thiscall ext_006B9D70(void*);
+
+// @name Unknown::serializeMatchingTransforms_007773F0
+// @class Unknown
+// @summary Iterates over records in arg2, filters by arg1/arg3, and serializes matching transform entries via the subobject at +0xAC+0x4.
+// @field Unknown +0xAC void* field_0xAC
+extern void __thiscall fn_007773F0(void* self, void* arg1, uint32_t arg2, int32_t arg3) {
+    int32_t count = ext_006F7700(arg2);
+    if (count <= 0) {
+        return;
+    }
+
+    for (int32_t i = 0; i < count; ++i) {
+        int32_t key = ext_006F7710(arg2, i);
+        uint8_t rec[0xB0] = {};
+        ext_006EA6D0(rec);
+
+        if (ext_006F7680(arg1, key, rec) != 0) {
+            void* sub = *reinterpret_cast<void**>(rec);
+            if ((sub != nullptr && ext_007025B0(sub) == arg3) || ext_006B9950(rec + 4) == 0) {
+                void* serializer = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+                ext_007275F0(serializer, reinterpret_cast<const char*>(mem_00AAD6AC));
+                uint32_t val = ext_006F7730(arg2, i);
+                ext_007279A0(serializer, val);
+                ext_00728410(serializer);
+                ext_00777580(self, arg1, key, arg3);
+                ext_007284D0(serializer);
+                ext_007283B0(serializer);
+            }
+        }
+
+        ext_006D80A0(rec + 0x90);
+        ext_006D80A0(rec + 0x70);
+        ext_006D80A0(rec + 0x50);
+        ext_006B9D70(rec + 0x04);
+    }
+}
+} // namespace lift_007773F0
