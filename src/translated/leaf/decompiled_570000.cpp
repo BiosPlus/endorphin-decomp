@@ -9731,3 +9731,165 @@ void __thiscall fn_0057A800(void* self, [[maybe_unused]] std::uint32_t hiddenArg
     }
 }
 } // namespace lift_0057A800
+
+// [0x00576530] sub_00576530 (830 bytes)
+namespace lift_00576530 {
+// Known callee 0x005A0F70: findNamedObject (Looks up a named object in two tree maps or falls back to an embedded subobject if its name matches.)
+extern void* ext_005A0F70(void* self, const void* key);
+// Known callee 0x00554EB0: scaleVec3ByUnitModeInv_00554EB0 (Scales a 3D vector via ext_005533A0 and divides by (field_0x24 * field_0x10).)
+extern float* ext_00554EB0(void* self, float* out, float x, float y, float z);
+// Known callee 0x00553170: AngleScaler::ScaleByUnitMode (Scales a float angle by a unit-mode selector: 0 = degrees to radians, 2 = turns to radians, otherwise identity.)
+extern float ext_00553170(void* self, float value);
+// Known callee 0x0067B7F0: sub_0067B7F0 (Normalizes a 3-float vector in place.)
+extern void ext_0067B7F0(void* self);
+// Known callee 0x0067E510: sub_0067E510 (Auto-lifted identical-shape clone of 0x0067E600 (buildPaddedMatrixFromParam).)
+extern void ext_0067E510(void* self, const void* p);
+// Known callee 0x0067E650: Unknown::initTransformFromFloat (Fills a scratch 3x3 identity-like block, calls helpers on it, then sets the bottom row of the 4x4 matrix at self to (0, 0, 0, 1).)
+extern void ext_0067E650(void* self, float a);
+// Known callee 0x0067E990: sub_0067E990 (Finalizes a transform object (78B).)
+extern void ext_0067E990(void* self);
+
+// MSVC runtime IAT slots (called through the slot value, not declared as externs).
+extern int mem_00924FE0;   // MSVCP80 std::string copy constructor
+extern int mem_00924FDC;   // MSVCP80 std::string operator=
+extern int mem_00924FF4;   // MSVCP80 std::string destructor
+extern int mem_00925134;   // MSVCR80!_invalid_parameter_noinfo
+extern const double mem_00993828; // double 0.5
+extern const float mem_00957754; // float pi/2
+
+static inline void strCopyCtor(void* dst, const void* src) {
+    using Fn = void* (*)(void*, const void*);
+    reinterpret_cast<Fn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FE0)))(dst, src);
+}
+
+static inline void strAssign(void* dst, const void* src) {
+    using Fn = void* (*)(void*, const void*);
+    reinterpret_cast<Fn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FDC)))(dst, src);
+}
+
+static inline void strDtor(void* self) {
+    using Fn = void (*)(void*);
+    reinterpret_cast<Fn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FF4)))(self);
+}
+
+// MSVCR80!_invalid_parameter_noinfo (debug iterator-range assertion path).
+static inline void invalidParamNoInfo() {
+    using Fn = void (*)();
+    reinterpret_cast<Fn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00925134)))();
+}
+
+// Virtual slot 3 (offset 0x0c) with one argument.
+static inline void* callSlot3(void* obj, void* a) {
+    using Fn = void* (*)(void*, void*);
+    void* vt = lift_field<void*>(obj, 0);
+    return reinterpret_cast<Fn>(lift_field<void*>(vt, 0xc))(obj, a);
+}
+
+// Virtual slot 3 (offset 0x0c) with two arguments: (a, b) in push order.
+static inline void* callSlot3Two(void* obj, void* a, void* b) {
+    using Fn = void* (*)(void*, void*, void*);
+    void* vt = lift_field<void*>(obj, 0);
+    return reinterpret_cast<Fn>(lift_field<void*>(vt, 0xc))(obj, a, b);
+}
+
+// Virtual slot 28 (offset 0x70), returns a bool.
+static inline bool callSlot28(void* obj) {
+    using Fn = unsigned char (*)(void*);
+    void* vt = lift_field<void*>(obj, 0);
+    return reinterpret_cast<Fn>(lift_field<void*>(vt, 0x70))(obj) != 0;
+}
+
+// @name Unknown::applyEntryTransforms_00576530
+// @class Unknown
+// @summary Iterates a range of 0xA0-byte entries; for each named entry it looks up a target object, copies its name/value, and applies a computed angle-scaled transform to the target.
+// @field Unknown +0x418 void* namedObjectTable
+// @field Unknown +0x420 void* unitMode
+// @field Unknown +0x5C void* angleScaler
+// @field Unknown +0x70 unsigned char flag70
+// @field Unknown +0xCC int flagCC
+bool fn_00576530(void* self, const void* range) {
+    if (lift_field<void*>(self, 0x418) == nullptr) {
+        return false;
+    }
+
+    uint8_t* const end = lift_field<uint8_t*>(range, 8);
+    if (lift_field<uint8_t*>(range, 4) > end) {
+        invalidParamNoInfo();
+    }
+    for (uint8_t* e = lift_field<uint8_t*>(range, 4); e < end; e += 0xa0) {
+        // Temporary copy of the entry name (copy-constructed and destroyed each iteration).
+        unsigned char tmpName[28];
+        strCopyCtor(tmpName, e + 0x1c);
+
+        void* obj = ext_005A0F70(lift_field<void*>(self, 0x418), e + 0x1c);
+        if (obj != nullptr) {
+            strAssign(static_cast<uint8_t*>(obj) + 0x4c, e + 0x54);
+
+            float tmpOut[3];
+            float* p = ext_00554EB0(static_cast<uint8_t*>(self) + 0x5c, tmpOut,
+                                    lift_field<float>(e, 0x70), lift_field<float>(e, 0x74),
+                                    lift_field<float>(e, 0x78));
+
+            uint8_t* sub = static_cast<uint8_t*>(obj) + 4;
+            void* target = callSlot3(sub, lift_field<void*>(self, 0x420));
+            lift_field<float>(target, 0x30) = p[0];
+            lift_field<float>(target, 0x34) = p[1];
+            lift_field<float>(target, 0x38) = p[2];
+            lift_field<float>(target, 0x3c) = 1.0f;
+
+            // Length of the entry's direction vector (fields 0x7c..0x84), optionally normalized.
+            float v[3] = {lift_field<float>(e, 0x7c), lift_field<float>(e, 0x80), lift_field<float>(e, 0x84)};
+            float len = std::sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
+            if (len != 0.0f && !std::isnan(len)) {
+                ext_0067B7F0(v);
+            }
+
+            float scaled = ext_00553170(static_cast<uint8_t*>(self) + 0x5c, len);
+            float half = static_cast<float>(static_cast<double>(scaled) * mem_00993828);
+
+            float sn = static_cast<float>(std::sin(static_cast<double>(half)));
+            float cs = static_cast<float>(std::cos(static_cast<double>(half)));
+
+            void* target2 = callSlot3(sub, lift_field<void*>(self, 0x420));
+
+            // Scale word reinterpreted from the lookup result slot (as in the original stack layout).
+            float X = std::bit_cast<float>(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj)));
+
+            // Quaternion-like block at stack 0x2c..0x3c. Slot 0x30 holds a stack-address scratch value (not modeled, set to 0).
+            float q[5];
+            q[0] = cs;
+            q[1] = 0.0f;
+            q[2] = X * lift_field<float>(e, 0x80);
+            q[3] = lift_field<float>(e, 0x84) * X;
+            q[4] = X * sn;
+            ext_0067E510(target2, q);
+
+            if (callSlot28(obj)) {
+                if (lift_field<unsigned char>(self, 0x70) == 0) {
+                    float m[16] = {1.0f, 0.0f, 0.0f, 0.0f,
+                                   0.0f, 1.0f, 0.0f, 0.0f,
+                                   0.0f, 0.0f, 1.0f, 0.0f,
+                                   0.0f, 0.0f, 0.0f, 1.0f};
+                    ext_0067E650(m, mem_00957754);
+
+                    void* target3 = callSlot3Two(sub, lift_field<void*>(self, 0x420), &q[4]);
+                    ext_0067E990(target3);
+                }
+
+                if (lift_field<int>(self, 0xcc) == 0) {
+                    void* a = lift_field<void*>(self, 0x418);
+                    void* b = static_cast<uint8_t*>(a) + 8;
+                    void* pval = callSlot3(b, lift_field<void*>(self, 0x420));
+
+                    void* target4 = callSlot3Two(sub, lift_field<void*>(self, 0x420), pval);
+                    ext_0067E990(target4);
+                }
+            }
+        }
+
+        strDtor(tmpName);
+    }
+
+    return false;
+}
+} // namespace lift_00576530
