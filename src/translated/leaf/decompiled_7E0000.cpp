@@ -1576,3 +1576,101 @@ int sub_007EFB70(void* bounds, const void* secondMatrix) {
     return 1;
 }
 } // namespace lift_007EFB70
+
+// [0x007ECDF0] sub_007ECDF0 (826 bytes)
+namespace lift_007ECDF0 {
+// Known callee 0x007FB860: clipRayToSlabAndEmitSegment (Clips a 3D ray (origin ebx, direction edi) against a slab at offset +0x08 with half-extent arg, and emits the two clipped segment endpoints to *outCursor if non-empty.)
+extern void ext_007FB860(void* edi, void* ebx, float** outCursor, float arg);
+// Known callee 0x007ECCD0: clipRayToUnitParamRangeAndEmit (Clips a ray (origin ebx, direction edi) to the parametric range [-1,1] via ext_007FB7E0, then emits each valid clipped endpoint to *outCursor.)
+extern void ext_007ECCD0(void* edi, void* ebx, float** outCursor, float arg);
+extern int mem_0099EC8C;   // float 0x00800000 (FLT_MIN guard for reciprocal)
+extern int mem_0099ECC8;   // double 0.9999999999
+extern int mem_0099ECC0;   // double threshold (qword at 0x0099ECC0)
+
+// @name Unknown::clipCenterRayPairAndEmit_007ECDF0
+// @class Unknown
+// @summary Clips six offset rays (center +0x30 +/- A*t, B*t, D*u) against slabs via ext_007FB860/ext_007ECCD0; if none emitted, emits one center-based endpoint chosen by |D.z|^2 thresholds.
+// @field Unknown +0x30 float field_0x30
+// @field Unknown +0x34 float field_0x34
+// @field Unknown +0x38 float field_0x38
+void fn_007ECDF0(void* eax, void* ecx, void* esi, float** outCursor, float t, float u, void* D) {
+    const float* A = static_cast<const float*>(eax);
+    const float* B = static_cast<const float*>(ecx);
+    const float* Dv = static_cast<const float*>(D);
+
+    const float c[3] = {
+        lift_field<float>(esi, 0x30),
+        lift_field<float>(esi, 0x34),
+        lift_field<float>(esi, 0x38),
+    };
+
+    const double thrHi = *reinterpret_cast<const double*>(&mem_0099ECC8);
+    const double thrLo = *reinterpret_cast<const double*>(&mem_0099ECC0);
+    const float minNormal = *reinterpret_cast<const float*>(&mem_0099EC8C);
+
+    // Guarded reciprocal: |x| > FLT_MIN ? 1/x : 0
+    auto recip = [minNormal](float x) -> float {
+        return std::fabs(x) > minNormal ? 1.0f / x : 0.0f;
+    };
+
+    float dir1[3] = {Dv[0] * u, Dv[1] * u, Dv[2] * u};   // D * u
+    float dir2[3] = {B[0] * t, B[1] * t, B[2] * t};      // B * t
+    float at[3]   = {A[0] * t, A[1] * t, A[2] * t};      // A * t
+
+    const float invDir1z = recip(dir1[2]);
+    const float invDir2z = recip(dir2[2]);
+
+    float origin[3];
+    auto setOrigin = [&](const float* v, float s) {
+        for (int k = 0; k < 3; ++k) {
+            origin[k] = c[k] + s * v[k];
+        }
+    };
+
+    const float* cursor0 = *outCursor;
+
+    // Slab clips along dir1 from origins c +/- A*t and c +/- B*t.
+    setOrigin(at, +1.0f);
+    ext_007FB860(dir1, origin, outCursor, invDir1z);
+    setOrigin(dir2, +1.0f);
+    ext_007FB860(dir1, origin, outCursor, invDir1z);
+    setOrigin(at, -1.0f);
+    ext_007FB860(dir1, origin, outCursor, invDir1z);
+    setOrigin(dir2, -1.0f);
+    ext_007FB860(dir1, origin, outCursor, invDir1z);
+
+    // Unit-range clips along dir2 from origins c +/- dir1.
+    setOrigin(dir1, +1.0f);
+    ext_007ECCD0(dir2, origin, outCursor, invDir2z);
+    setOrigin(dir1, -1.0f);
+    ext_007ECCD0(dir2, origin, outCursor, invDir2z);
+
+    // Something was emitted by the clips: done.
+    if (*outCursor != cursor0) {
+        return;
+    }
+
+    // Nothing emitted: write one endpoint.
+    float* cur = *outCursor;
+    const float w = Dv[2] * Dv[2];
+    *outCursor = cur + 3;
+
+    cur[0] = c[0];
+    cur[1] = c[1];
+    cur[2] = c[2];
+
+    const float sgn = (Dv[2] < 0.0f) ? 1.0f : -1.0f;
+
+    if (static_cast<double>(w) > thrHi) {
+        for (int k = 0; k < 3; ++k) {
+            cur[k] = c[k] + sgn * dir1[k];
+        }
+    } else if (static_cast<double>(w) < thrLo) {
+        cur[2] = c[2] - t;
+    } else {
+        for (int k = 0; k < 3; ++k) {
+            cur[k] = (c[k] - dir2[k]) + sgn * dir1[k];
+        }
+    }
+}
+} // namespace lift_007ECDF0
