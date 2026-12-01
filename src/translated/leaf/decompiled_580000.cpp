@@ -7542,3 +7542,61 @@ void __thiscall fn_00581820(void* self, uint32_t a1_unused, uint8_t* where, uint
     ext_0055B720(tmp + 4);
 }
 } // namespace lift_00581820
+
+// [0x00581B40] sub_00581B40 (182 bytes)
+namespace lift_00581B40 {
+extern void ext_00581820(void* self, void* where, uint8_t* val, uint32_t count, uint32_t unused_arg4);
+extern void* mem_00925134;  // IAT slot for MSVCR80!_invalid_parameter_noinfo
+
+namespace {
+
+// Element stride of the container (imul by 0x88888889 + sar 5 == signed /60).
+constexpr intptr_t kElementSize = 60;
+
+// Original calls _invalid_parameter_noinfo through mem_00925134 on every failed
+// check; the call goes through the slot pointer, then the lift aborts.
+[[noreturn]] void invalid_parameter() {
+    reinterpret_cast<void (*)()>(mem_00925134)();
+    std::abort();
+}
+
+inline uintptr_t addr(const void* p) {
+    return reinterpret_cast<uintptr_t>(p);
+}
+
+}  // namespace
+
+// Computes the element index of pos within the 60-byte-element array at self,
+// inserts one copy via ext_00581820 before a2, then writes {self, begin + index*60}
+// to *out.
+// @name Unknown::insertAtPositionIterator_00581B40
+// @class Unknown
+// @summary Resolve insertion index from a position pointer, insert one record via ext_00581820, and return {container, iterator} through out.
+// @field Unknown +0x04 uint8_t* field_0x04
+// @field Unknown +0x08 uint8_t* field_0x08
+void fn_00581B40(void* self, void** out, void* a2, uint8_t* pos, uint32_t unused_arg4) {
+    uint8_t* begin = lift_field<uint8_t*>(self, 0x4);
+    uint8_t* end = lift_field<uint8_t*>(self, 0x8);
+
+    intptr_t index = 0;
+    if (begin != nullptr &&
+        (static_cast<intptr_t>(addr(end) - addr(begin)) / kElementSize) != 0) {
+        if (addr(begin) > addr(end)) invalid_parameter();
+        if (a2 == nullptr || a2 != self) invalid_parameter();
+        index = static_cast<intptr_t>(addr(pos) - addr(begin)) / kElementSize;
+    }
+
+    ext_00581820(self, a2, pos, 1, unused_arg4);
+
+    begin = lift_field<uint8_t*>(self, 0x4);
+    end = lift_field<uint8_t*>(self, 0x8);
+    if (addr(begin) > addr(end)) invalid_parameter();
+
+    uint8_t* result = begin + index * kElementSize;
+    if (addr(result) > addr(end)) invalid_parameter();
+    if (addr(result) < addr(begin)) invalid_parameter();
+
+    out[0] = self;
+    out[1] = result;
+}
+} // namespace lift_00581B40
