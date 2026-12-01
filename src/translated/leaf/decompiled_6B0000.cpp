@@ -9766,3 +9766,205 @@ extern void __thiscall fn_006BDEA0(void* self) {
     }
 }
 } // namespace lift_006BDEA0
+
+// [0x006BE270]
+namespace lift_006BE270 {
+// @name Unknown::buildDeformerNodes_006BE270
+// @class Unknown
+// @summary Iterates over child items, creates deformer nodes and sub-nodes with unique names, and wires up their virtual properties.
+// @field Unknown +0x00 void* field_0x00
+// @field Unknown +0x14 uint32_t* field_0x14
+
+extern int32_t __fastcall ext_006B99C0(void* self);
+extern int32_t __fastcall ext_006C3030(void* self);
+extern uint32_t __thiscall ext_006C3150(void* self);
+extern void* __thiscall ext_006C3120(void* self);
+extern DWORD __thiscall ext_006C30F0(void* self);
+extern int32_t __fastcall ext_006CD320(void* self);
+extern void* __thiscall ext_006B9D80(void* ecx, const char* s);
+extern const char* __fastcall ext_006BADB0(void* self);
+extern int32_t __thiscall ext_006BA370(void* self, const char* needle, uint32_t offset);
+extern void* __thiscall ext_006BA800(void* self, void* dst, uint32_t offset);
+extern void* __thiscall ext_006B9E60(void* self, void* arg);
+extern void __thiscall ext_006B9D70(void* self);
+extern void* __thiscall ext_006BA1C0(void* self, void* arg);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern void* __thiscall ext_006D3B90(void* self, const char* arg1, const char* arg2);
+extern int32_t __fastcall ext_006BC430(void* self, void* edx, int32_t type);
+extern uint32_t __thiscall ext_006FB650(void* self, uint32_t a1);
+extern DWORD __thiscall ext_0070CE90(void* self, int32_t index);
+extern int32_t __fastcall ext_006BC380(void* self);
+extern void* __thiscall ext_006B9D10(void* ecx);
+extern void* __cdecl ext_006B9F80(void* out, void* a, void* b);
+extern void* __cdecl ext_006BA0C0(void* arg1, void* arg2, const char* arg3);
+extern int32_t __fastcall ext_006BC400(void* self, void* edx, int32_t type);
+extern void* __thiscall ext_00710310(void* self, void* arg);
+extern int32_t __fastcall ext_0070EAF0(void* self);
+extern uint32_t __fastcall ext_00708000(void* self, const char* name);
+
+extern uint32_t mem_00925218;
+
+extern void __thiscall fn_006BE270(void* self) {
+    void* obj0 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006B99C0(self)));
+    int32_t count = ext_006B99C0(obj0);
+    if (count <= 0) {
+        return;
+    }
+
+    for (int32_t i = 0; i < count; ++i) {
+        void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006B99C0(self)));
+        uint32_t* arr = lift_field<uint32_t*>(obj, 0x14);
+        void* item = reinterpret_cast<void*>(static_cast<uintptr_t>(arr[i]));
+
+        void* sub = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006C3030(item)));
+        if (!sub) {
+            continue;
+        }
+
+        int32_t tag = reinterpret_cast<int32_t(__thiscall*)(void*)>(
+            (*reinterpret_cast<void***>(sub))[0])(sub);
+
+        void* obj_for_sub = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006B99C0(self)));
+        void* item_for_sub = reinterpret_cast<void*>(
+            static_cast<uintptr_t>(lift_field<uint32_t*>(obj_for_sub, 0x14)[i]));
+
+        void* sub2 = nullptr;
+        if (tag == 4) {
+            sub2 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006C30F0(item_for_sub)));
+        } else if (tag == 5) {
+            sub2 = ext_006C3120(item_for_sub);
+        } else if (tag == 6) {
+            sub2 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006C3150(item_for_sub)));
+        } else {
+            continue;
+        }
+
+        if (!sub2) {
+            continue;
+        }
+
+        int32_t inner_count = ext_006CD320(sub2);
+        if (inner_count == 0) {
+            continue;
+        }
+
+        uint8_t s1[0x4C];
+        uint8_t s2[0x4C];
+        uint8_t tmp_buf[0x4C];
+
+        ext_006B9D80(s1, reinterpret_cast<const char*>(0x00AA87B8));
+        ext_006B9D80(s2, ext_006BADB0(item));
+
+        if (ext_006BA370(s2, reinterpret_cast<const char*>(0x00AA870C), 0) >= 0) {
+            int32_t pos = ext_006BA370(s2, reinterpret_cast<const char*>(0x00AA870C), 0);
+            void* tmp_sub = ext_006BA800(s2, tmp_buf, static_cast<uint32_t>(pos + 2));
+            ext_006B9E60(s2, tmp_sub);
+            ext_006B9D70(tmp_buf);
+        }
+
+        ext_006BA1C0(s1, s2);
+        const char* name1 = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(s1)));
+        void* node1 = ext_006D3B90(lift_field<void*>(self, 0x0), name1, reinterpret_cast<const char*>(0x00AA87B0));
+        ext_006BC430(self, nullptr, static_cast<int32_t>(reinterpret_cast<uintptr_t>(node1)));
+
+        uint32_t v1 = reinterpret_cast<uint32_t(__thiscall*)(void*, uint32_t)>(
+            (*reinterpret_cast<void***>(node1))[3])(node1, 0);
+        void* v2 = reinterpret_cast<void*(__thiscall*)(void*)>(
+            (*reinterpret_cast<void***>(item))[3])(item);
+        ext_006FB650(v2, v1);
+
+        for (int32_t j = 0; j < inner_count; ++j) {
+            void* child = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0070CE90(sub2, j)));
+            if (!ext_006BC380(child)) {
+                continue;
+            }
+
+            uint8_t s3[0x4C];
+            uint8_t s4[0x4C];
+            uint8_t s5[0x4C];
+            uint8_t tmp_buf2[0x4C];
+            uint8_t tmp_s6[0x4C];
+            uint8_t tmp_s7[0x4C];
+            uint8_t tmp_s8[0x4C];
+            char num_buf[0x20];
+
+            ext_006B9D80(s3, reinterpret_cast<const char*>(0x00AA87A4));
+            void* child_sub = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BC380(child)));
+            ext_006B9D80(s4, ext_006BADB0(child_sub));
+            ext_006B9D10(s5);
+
+            if (ext_006BA370(s4, reinterpret_cast<const char*>(0x00AA870C), 0) >= 0) {
+                int32_t p2 = ext_006BA370(s4, reinterpret_cast<const char*>(0x00AA870C), 0);
+                void* tmp_sub2 = ext_006BA800(s4, tmp_buf2, static_cast<uint32_t>(p2 + 2));
+                ext_006B9E60(s4, tmp_sub2);
+                ext_006B9D70(tmp_buf2);
+            }
+
+            ext_006BA1C0(s3, s4);
+
+            int32_t k = 0;
+            do {
+                if (k == 0) {
+                    ext_006B9D80(tmp_s6, reinterpret_cast<const char*>(0x00AA8794));
+                    void* r1 = ext_006B9F80(tmp_s7, tmp_s6, s3);
+                    ext_006B9E60(s5, r1);
+                    ext_006B9D70(tmp_s7);
+                    ext_006B9D70(tmp_s6);
+                } else {
+                    reinterpret_cast<int(__cdecl*)(char*, const char*, ...)>(
+                        static_cast<uintptr_t>(mem_00925218))(
+                        num_buf, reinterpret_cast<const char*>(0x00AA8790), k);
+                    ext_006B9D80(tmp_s6, reinterpret_cast<const char*>(0x00AA8794));
+                    void* r1 = ext_006B9F80(tmp_s7, tmp_s6, s3);
+                    void* r2 = ext_006BA0C0(tmp_s8, r1, num_buf);
+                    ext_006B9E60(s5, r2);
+                    ext_006B9D70(tmp_s8);
+                    ext_006B9D70(tmp_s7);
+                    ext_006B9D70(tmp_s6);
+                }
+                ++k;
+            } while (ext_006BC400(self, nullptr, ext_006E7460(s5)) != 0);
+
+            const char* name2 = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(s5)));
+            void* node2 = ext_006D3B90(lift_field<void*>(self, 0x0), name2, reinterpret_cast<const char*>(0x00AA8788));
+            ext_006BC430(self, nullptr, static_cast<int32_t>(reinterpret_cast<uintptr_t>(node2)));
+            ext_00710310(node2, child);
+
+            if (ext_006BC380(child) != 0) {
+                void* cs = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BC380(child)));
+                uint32_t cs_v = reinterpret_cast<uint32_t(__thiscall*)(void*, uint32_t)>(
+                    (*reinterpret_cast<void***>(cs))[3])(cs, 0);
+                void* n2_v = reinterpret_cast<void*(__thiscall*)(void*)>(
+                    (*reinterpret_cast<void***>(node2))[3])(node2);
+                ext_006FB650(n2_v, cs_v);
+            }
+
+            if (ext_0070EAF0(child) != 0) {
+                void* n2_v2 = reinterpret_cast<void*(__thiscall*)(void*)>(
+                    (*reinterpret_cast<void***>(node2))[3])(node2);
+                void* found = reinterpret_cast<void*>(
+                    static_cast<uintptr_t>(ext_00708000(n2_v2, reinterpret_cast<const char*>(0x00AA8774))));
+                if (found) {
+                    void* eaf = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0070EAF0(child)));
+                    uint32_t eaf_v = reinterpret_cast<uint32_t(__thiscall*)(void*, uint32_t)>(
+                        (*reinterpret_cast<void***>(eaf))[3])(eaf, 0);
+                    ext_006FB650(found, eaf_v);
+                }
+            }
+
+            uint32_t n2_v3 = reinterpret_cast<uint32_t(__thiscall*)(void*, uint32_t)>(
+                (*reinterpret_cast<void***>(node2))[3])(node2, 0);
+            void* n1_v3 = reinterpret_cast<void*(__thiscall*)(void*)>(
+                (*reinterpret_cast<void***>(node1))[3])(node1);
+            ext_006FB650(n1_v3, n2_v3);
+
+            ext_006B9D70(s5);
+            ext_006B9D70(s4);
+            ext_006B9D70(s3);
+        }
+
+        ext_006B9D70(s2);
+        ext_006B9D70(s1);
+    }
+}
+} // namespace lift_006BE270
