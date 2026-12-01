@@ -9,15 +9,22 @@
 namespace lifted_layout {
 struct ExprParser_Fields {
     // +0x0   std::string <name_string> (embedded basic_string, 0x1C bytes)  (evidence: 0x004B6CC0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    expr  (evidence: 0x00680020) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    field_0x00  (evidence: 0x00475AE0, 0x0067FBC0) // CONFLICT: multiple definitions at +0x0
     // +0x4   void*                    field_0x04  (evidence: 0x004CB2D0) // CONFLICT: multiple definitions at +0x4
-    // +0x4   void*                    opStack  (evidence: 0x0067FBC0, 0x0067FD90) // CONFLICT: multiple definitions at +0x4
-    // +0x8   void*                    valStack  (evidence: 0x0067FBC0, 0x0067FD90)
-    // +0x14  uint32_t                 topOpKind  (evidence: 0x0067FD90)
-    // +0x18  uint32_t                 lookaheadKind  (evidence: 0x0067FD90)
+    // +0x4   void*                    opStack  (evidence: 0x0067FBC0, 0x0067FD90, 0x00680020) // CONFLICT: multiple definitions at +0x4
+    // +0x8   void*                    valStack  (evidence: 0x0067FBC0, 0x0067FD90, 0x00680020)
+    // +0xC   void*                    locals  (evidence: 0x00680020)
+    // +0x10  int32_t                  pc  (evidence: 0x00680020)
+    // +0x14  uint32_t                 field_0x14  (evidence: 0x00680020) // CONFLICT: multiple definitions at +0x14
+    // +0x14  uint32_t                 topOpKind  (evidence: 0x0067FD90) // CONFLICT: multiple definitions at +0x14
+    // +0x18  uint32_t                 currentOpPrecedence  (evidence: 0x00680020) // CONFLICT: multiple definitions at +0x18
+    // +0x18  uint32_t                 lookaheadKind  (evidence: 0x0067FD90) // CONFLICT: multiple definitions at +0x18
+    // +0x1C  uint32_t                 currentTokenType  (evidence: 0x00680020) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  float                    field_0x1C  (evidence: 0x004B6CC0) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  uint32_t                 lookaheadToken  (evidence: 0x0067FD90) // CONFLICT: multiple definitions at +0x1C
     // +0x20  float                    field_0x20  (evidence: 0x004B6CC0) // CONFLICT: multiple definitions at +0x20
+    // +0x20  uint32_t                 field_0x20  (evidence: 0x00680020) // CONFLICT: multiple definitions at +0x20
     // +0x20  void*                    topOp  (evidence: 0x0067FD90) // CONFLICT: multiple definitions at +0x20
     // +0x24  float                    field_0x24  (evidence: 0x004B6CC0)
     // +0x28  float                    field_0x28  (evidence: 0x004B6CC0)

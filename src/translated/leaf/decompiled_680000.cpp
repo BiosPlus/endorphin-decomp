@@ -8890,3 +8890,452 @@ uint32_t __thiscall fn_0068A200(uint8_t* self, uint8_t* node) {
     return retVal;
 }
 } // namespace lift_0068A200
+
+// [0x00680020]
+namespace lift_00680020 {
+// @name ExprParser::execute
+// @class ExprParser
+// @summary Executes a compiled expression bytecode/token stream using operator-precedence evaluation.
+// @field ExprParser +0x00 void* expr
+// @field ExprParser +0x04 void* opStack
+// @field ExprParser +0x08 void* valStack
+// @field ExprParser +0x0C void* locals
+// @field ExprParser +0x10 int32_t pc
+// @field ExprParser +0x14 uint32_t field_0x14
+// @field ExprParser +0x18 uint32_t currentOpPrecedence
+// @field ExprParser +0x1C uint32_t currentTokenType
+// @field ExprParser +0x20 uint32_t field_0x20
+
+
+void __thiscall ext_0041A920(void* self, uint32_t* valuePtr);
+void __thiscall ext_0050ED40(void* self, uint32_t count);
+void __thiscall ext_0067FAB0(void* self, uint32_t count);
+uint32_t* __thiscall ext_00685900(void* self, uint32_t* out, uint32_t arg1, uint32_t arg2);
+void __thiscall ext_004E3D30(void* self, void* value);
+void __thiscall ext_006720C0(void* self, uint32_t arg);
+void ext_0067F5B0(void);
+void* __cdecl ext_00672250(void* out, void* arg);
+uint32_t __thiscall ext_0067F910(uintptr_t self);
+uint32_t __cdecl ext_006A0AC0(uint32_t index);
+uint32_t __cdecl ext_00671100(uint32_t index);
+void __thiscall ext_0067FD90(void* self);
+void __stdcall ext_006A6DD2(void* exceptionObj, void* throwInfo);
+void __cdecl ext_0048A120(uint8_t* begin, uint8_t* end, void* vec);
+void __thiscall ext_0067FBC0(void* self);
+void* __thiscall ext_006A30C0(void* self, void* arg1, void* arg2);
+void* __thiscall ext_006A2F70(void* self, uint32_t arg1, void* arg2);
+
+extern uint8_t mem_00B5A11C[];
+extern uint32_t mem_00B5CA88[];
+extern uint8_t mem_00A183E8[];
+extern uint8_t mem_00A1850C[];
+extern void (*mem_00925134)(void);
+
+namespace {
+
+struct DwordVec {
+    uint32_t pad0;
+    uint32_t* begin;
+    uint32_t* end;
+};
+
+struct PairEntry {
+    uint32_t val;
+    void* obj;
+};
+
+struct PairVec {
+    uint32_t pad0;
+    PairEntry* begin;
+    PairEntry* end;
+};
+
+inline void releasePair(PairEntry* p) {
+    if (p->obj) {
+        auto** vtbl = *reinterpret_cast<void***>(p->obj);
+        using ReleaseFn = void(__thiscall*)(void*, PairEntry*);
+        reinterpret_cast<ReleaseFn>(vtbl[0x78 / 4])(p->obj, p);
+    }
+}
+
+} // namespace
+
+void __thiscall fn_00680020(void* self) {
+    uint8_t* expr = lift_field<uint8_t*>(self, 0x00);
+    uint32_t exprId = lift_field<uint32_t>(expr, 0x1C);
+    ext_0041A920(mem_00B5A11C, &exprId);
+
+    void* tokBegin = lift_field<void*>(expr, 0x28);
+    int32_t tokCount = 0;
+    if (tokBegin != nullptr) {
+        void* tokEnd = lift_field<void*>(expr, 0x2C);
+        tokCount = static_cast<int32_t>(
+            (reinterpret_cast<uintptr_t>(tokEnd) - reinterpret_cast<uintptr_t>(tokBegin)) >> 3);
+    }
+
+    int32_t loopCount = 0;
+    int32_t parenDepth = 0;
+    lift_field<uint32_t>(self, 0x20) = 0;
+    lift_field<uint32_t>(self, 0x14) = 0xF;
+    lift_field<uint32_t>(self, 0x1C) = 0xF;
+    lift_field<uint32_t>(self, 0x18) = 0xF;
+
+    ext_0050ED40(lift_field<void*>(self, 0x04), static_cast<uint32_t>(tokCount));
+    ext_0067FAB0(lift_field<void*>(self, 0x08), static_cast<uint32_t>(tokCount));
+
+    auto* exprLocals = reinterpret_cast<DwordVec*>(expr + 0x44);
+    uint32_t localCount = 0;
+    if (exprLocals->begin != nullptr) {
+        localCount = static_cast<uint32_t>(exprLocals->end - exprLocals->begin);
+    }
+    ext_0067FAB0(lift_field<void*>(self, 0x0C), localCount);
+
+    for (uint32_t* it = exprLocals->begin; it != exprLocals->end; ++it) {
+        PairEntry tmp{};
+        uint32_t* res = ext_00685900(reinterpret_cast<void*>(*it), reinterpret_cast<uint32_t*>(&tmp), 0, 1);
+        ext_004E3D30(lift_field<void*>(self, 0x0C), res);
+        releasePair(&tmp);
+    }
+
+    PairEntry targetInit{};
+    ext_006720C0(&targetInit, 0);
+    auto* targetSlot = reinterpret_cast<PairEntry*>(expr + 0x54);
+    if (targetSlot != &targetInit) {
+        releasePair(targetSlot);
+        targetSlot->obj = targetInit.obj;
+        if (targetInit.obj) {
+            auto** vtbl = *reinterpret_cast<void***>(targetInit.obj);
+            using CloneFn = uint32_t*(__thiscall*)(void*, uint32_t*, PairEntry*);
+            uint32_t outVal = 0;
+            targetSlot->val = *reinterpret_cast<CloneFn>(vtbl[0x70 / 4])(targetInit.obj, &outVal, &targetInit);
+        } else {
+            targetSlot->val = 0;
+        }
+    }
+    releasePair(&targetInit);
+
+    lift_field<int32_t>(self, 0x10) = 0;
+
+    while (lift_field<int32_t>(self, 0x10) < tokCount) {
+        int32_t pc = lift_field<int32_t>(self, 0x10);
+        auto* tokens = reinterpret_cast<PairEntry*>(lift_field<void*>(expr, 0x28));
+        PairEntry* tok = &tokens[pc];
+        uint32_t tokType = tok->val;
+        lift_field<uint32_t>(self, 0x1C) = tokType;
+
+        if (tokType == 0x12) {
+            // Push constant from expr + 0x34
+            auto* constVec = reinterpret_cast<PairVec*>(expr + 0x34);
+            uint32_t idx = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tok->obj));
+            if (!constVec->begin || static_cast<uint32_t>(constVec->end - constVec->begin) <= idx) {
+                ext_0067F5B0();
+            }
+            ext_004E3D30(lift_field<void*>(self, 0x08), &constVec->begin[idx]);
+        } else if (tokType == 0x13) {
+            // Push local variable wrapped via 0x672250
+            auto* localVec = reinterpret_cast<PairVec*>(lift_field<void*>(self, 0x0C));
+            uint32_t idx = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tok->obj));
+            if (!localVec->begin || static_cast<uint32_t>(localVec->end - localVec->begin) <= idx) {
+                mem_00925134();
+            }
+            PairEntry tmp{};
+            void* wrapped = ext_00672250(&tmp, &localVec->begin[idx]);
+            ext_004E3D30(lift_field<void*>(self, 0x08), wrapped);
+            releasePair(&tmp);
+        } else if (tokType == 0x14) {
+            // Push indexed pair from expr+0x34 and locals
+            auto* constVec = reinterpret_cast<PairVec*>(expr + 0x34);
+            uint32_t idx = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tok->obj));
+            PairEntry* cEntry = &constVec->begin[idx];
+            uint32_t localIdx = cEntry->val;
+            auto* localVec = reinterpret_cast<PairVec*>(lift_field<void*>(self, 0x0C));
+            PairEntry tmp{};
+            tmp.val = localVec->begin[localIdx].val;
+            tmp.obj = cEntry->obj;
+            ext_004E3D30(lift_field<void*>(self, 0x08), &tmp);
+            releasePair(&tmp);
+        } else if (tokType == 0x15) {
+            // Unary / implicit multiplication check
+            if (pc > 0) {
+                uint32_t prevType = tokens[pc - 1].val;
+                if (mem_00B5CA88[prevType] == 0x11) {
+                    auto* valVec = reinterpret_cast<PairVec*>(lift_field<void*>(self, 0x08));
+                    if (valVec->begin && valVec->end != valVec->begin) {
+                        uint32_t backPtr = ext_0067F910(reinterpret_cast<uintptr_t>(valVec));
+                        void* backObj = lift_field<void*>(reinterpret_cast<void*>(backPtr), 0x04);
+                        auto** vtbl = *reinterpret_cast<void***>(backObj);
+                        using CheckFn = uint8_t(__thiscall*)(void*);
+                        if (!reinterpret_cast<CheckFn>(vtbl[0x50 / 4])(backObj)) {
+                            uint32_t op = ext_006A0AC0(0x39);
+                            ext_0041A920(lift_field<void*>(self, 0x04), &op);
+                            uint32_t obj = ext_00671100(0x17);
+                            PairEntry tmp{0x39, reinterpret_cast<void*>(obj)};
+                            ext_004E3D30(lift_field<void*>(self, 0x08), &tmp);
+                            releasePair(&tmp);
+                        }
+                    }
+                }
+            }
+            lift_field<uint32_t>(self, 0x18) = mem_00B5CA88[tokType];
+            ext_0067FD90(self);
+        } else if (tokType == 0x16) {
+            // Conditional / branch
+            auto* opVec = reinterpret_cast<DwordVec*>(lift_field<void*>(self, 0x04));
+            if (!opVec->begin || opVec->end == opVec->begin) {
+                int err = 0xE;
+                ext_006A6DD2(&err, mem_00A183E8);
+            }
+            void* topOp = reinterpret_cast<void*>(*(opVec->end - 1));
+            auto** opVtbl = *reinterpret_cast<void***>(topOp);
+            using GetTypeFn = uint32_t(__thiscall*)(void*);
+            if (reinterpret_cast<GetTypeFn>(opVtbl[0])(topOp) != 0xE) {
+                int err = 0xE;
+                ext_006A6DD2(&err, mem_00A183E8);
+            }
+            while (opVec->begin && opVec->end != opVec->begin) {
+                void* curOp = reinterpret_cast<void*>(*(opVec->end - 1));
+                auto** curVtbl = *reinterpret_cast<void***>(curOp);
+                using ExecFn = void(__thiscall*)(void*, void*, void*);
+                reinterpret_cast<ExecFn>(curVtbl[0x08 / 4])(
+                    curOp, lift_field<void*>(self, 0x04), lift_field<void*>(self, 0x08));
+            }
+            auto* valVec = reinterpret_cast<PairVec*>(lift_field<void*>(self, 0x08));
+            if (!valVec->begin || valVec->end == valVec->begin) {
+                int err = 2;
+                ext_006A6DD2(&err, mem_00A183E8);
+            }
+            PairEntry* back = valVec->end - 1;
+            auto** valVtbl = *reinterpret_cast<void***>(back->obj);
+            using CondFn = uint8_t(__thiscall*)(void*, PairEntry*);
+            if (!reinterpret_cast<CondFn>(valVtbl[0x0C / 4])(back->obj, back)) {
+                lift_field<int32_t>(self, 0x10) = static_cast<int32_t>(reinterpret_cast<uintptr_t>(tok->obj)) - 1;
+                ++loopCount;
+                if (loopCount > 0x2710) {
+                    int err = 0xB;
+                    ext_006A6DD2(&err, mem_00A183E8);
+                }
+            }
+            if (valVec->begin && valVec->end != valVec->begin) {
+                uint8_t* endPtr = reinterpret_cast<uint8_t*>(valVec->end);
+                ext_0048A120(endPtr - 8, endPtr, valVec);
+                valVec->end -= 1;
+            }
+        } else if (tokType == 0x56) {
+            ext_0067FBC0(self);
+            lift_field<int32_t>(self, 0x10) = static_cast<int32_t>(reinterpret_cast<uintptr_t>(tok->obj)) - 1;
+            ++loopCount;
+            if (loopCount > 0x2710) {
+                int err = 0xB;
+                ext_006A6DD2(&err, mem_00A183E8);
+            }
+        } else if (tokType == 0x57) {
+            ext_0067FBC0(self);
+            ++parenDepth;
+        } else if (tokType == 0x58) {
+            ext_0067FBC0(self);
+            if (parenDepth <= 0) {
+                int err = 5;
+                ext_006A6DD2(&err, mem_00A183E8);
+            }
+            --parenDepth;
+        } else {
+            lift_field<uint32_t>(self, 0x18) = mem_00B5CA88[tokType];
+            ext_0067FD90(self);
+        }
+
+        lift_field<int32_t>(self, 0x10) += 1;
+    }
+
+    ext_0067FBC0(self);
+
+    auto* stackVec = reinterpret_cast<DwordVec*>(mem_00B5A11C);
+    if (stackVec->begin && stackVec->end != stackVec->begin) {
+        stackVec->end -= 1;
+    }
+
+    (void)&ext_006A30C0;
+    (void)&ext_006A2F70;
+    (void)&mem_00A1850C;
+}
+} // namespace lift_00680020
+
+// [0x0068AE30]
+namespace lift_0068AE30 {
+// @name Unknown::parseNodeProperties_0068AE30
+// @class Unknown
+// @summary Parses node type, attributes, and flags from a lookup container into member fields.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x2C std::string field_0x2c
+// @field Unknown +0x48 uint32_t field_0x48
+// @field Unknown +0x50 uint8_t field_0x50
+// @field Unknown +0x54 uint8_t field_0x54
+// @field Unknown +0x74 uint32_t field_0x74
+// @field Unknown +0xB1 uint8_t field_0xb1
+// @field Unknown +0xB2 uint8_t field_0xb2
+// @field Unknown +0xB3 uint8_t field_0xb3
+// @field Unknown +0xB4 uint8_t field_0xb4
+// @field Unknown +0xB5 uint8_t field_0xb5
+// @field Unknown +0xB6 uint8_t field_0xb6
+// @field Unknown +0xB7 uint8_t field_0xb7
+// @field Unknown +0xB8 uint8_t field_0xb8
+// @field Unknown +0xB9 uint8_t field_0xb9
+// @field Unknown +0xBA uint8_t field_0xba
+// @field Unknown +0xBB uint8_t field_0xbb
+// @field Unknown +0xBC uint8_t field_0xbc
+// @field Unknown +0xD8 uint8_t field_0xd8
+// @field Unknown +0xF8 uint8_t field_0xf8
+
+
+    extern uint32_t mem_00A9FA6C;
+    extern uint32_t mem_00A9F750;
+    extern uint32_t mem_00924FC0;
+    extern uint32_t mem_00924FDC;
+    extern uint32_t mem_00924FE4;
+    extern uint32_t mem_00924FE8;
+    extern uint32_t mem_00924FF4;
+
+    uint32_t ext_0063EFE0(void* self, const char* name);
+    uint32_t ext_0063F530(void* self, const char* name, uint32_t arg2, uint32_t count);
+    void* ext_00403560(void* self, const void* src);
+    [[noreturn]] void ext_006A6DD2(void);
+    void ext_006877B0(void* arg1, void* self, uint32_t arg2, uint32_t arg3, uint8_t arg4);
+    uint32_t ext_0068A200(void* self, uint32_t node);
+    void ext_0068A990(void* vec);
+    void ext_00687540(void* self, void* node);
+    void ext_004275E0(void* dst, void* obj);
+    void ext_0068A630(void* vec, void* key);
+    void ext_0067A230(void* self, void* key, void* vec);
+    void ext_0067A220(void* self, void* arg);
+    void* ext_00687230(void* self);
+    void ext_00687760(void* self, void* dst, uint32_t arg2, uint32_t arg3);
+
+static bool is_sentinel_0068AE30(uint32_t addr) {
+    return addr == 0x00B53A34 || addr == 0x00B53B30 || addr == 0x00B53AB0 ||
+           addr == 0x00B53A70 || addr == 0x00B53AF0;
+}
+
+void fn_0068AE30(void* self, void* arg) {
+    (void)mem_00924FC0;
+    (void)mem_00924FDC;
+    (void)mem_00924FE4;
+    (void)mem_00924FE8;
+    (void)mem_00924FF4;
+    uint8_t* s = static_cast<uint8_t*>(self);
+
+    uint32_t entry = ext_0063EFE0(arg, reinterpret_cast<const char*>(mem_00A9FA6C));
+    using Vfn2 = void (*)(void*, std::string*);
+    Vfn2* vtbl = *reinterpret_cast<Vfn2**>(entry);
+    std::string type_str;
+    vtbl[2](reinterpret_cast<void*>(entry), &type_str);
+
+    *reinterpret_cast<std::string*>(s + 0x2C) = type_str;
+
+    if (type_str.empty()) {
+        uint32_t node = ext_0063F530(arg, reinterpret_cast<const char*>(0x0098C510), 0, 1);
+        if (is_sentinel_0068AE30(node)) {
+            node = 0x00B53B30;
+        }
+        node = ext_0063F530(reinterpret_cast<void*>(node), reinterpret_cast<const char*>(0x0098DC50), 0, 1);
+        if (is_sentinel_0068AE30(node)) {
+            node = 0x00B53B30;
+        }
+        if (is_sentinel_0068AE30(node)) {
+            if (*reinterpret_cast<uint8_t*>(s + 0x50) != 0) {
+                std::string err_msg(reinterpret_cast<const char*>(0x0098DC08));
+                uint8_t exc[64];
+                ext_00403560(exc, &err_msg);
+                ext_006A6DD2();
+            } else {
+                *reinterpret_cast<uint32_t*>(s + 0x48) = 0x15;
+                ext_006877B0(s + 0xB2, s, ext_0063EFE0(arg, reinterpret_cast<const char*>(0x0098DBF4)), 0x80, 0);
+                ext_006877B0(s + 0xB3, s, ext_0063EFE0(arg, reinterpret_cast<const char*>(0x0098DBE4)), 0x100, 0);
+            }
+        } else {
+            *reinterpret_cast<uint32_t*>(s + 0x48) = ext_0068A200(s + 0xF8, node);
+        }
+    } else if (type_str == reinterpret_cast<const char*>(0x0098D9DC)) {
+        *reinterpret_cast<uint32_t*>(s + 0x48) = 0x0B;
+    } else if (type_str == reinterpret_cast<const char*>(0x0098D9AC)) {
+        *reinterpret_cast<uint32_t*>(s + 0x48) = 0x10;
+        ext_0068A990(s + 0xF8);
+    } else if (type_str == reinterpret_cast<const char*>(0x0098DBD8)) {
+        *reinterpret_cast<uint32_t*>(s + 0x48) = 0x01;
+    } else if (type_str == reinterpret_cast<const char*>(0x0098DBCC)) {
+        *reinterpret_cast<uint32_t*>(s + 0x48) = 0x02;
+    } else if (type_str == reinterpret_cast<const char*>(0x0098DBBC)) {
+        *reinterpret_cast<uint32_t*>(s + 0x48) = 0x05;
+    } else if (type_str == reinterpret_cast<const char*>(0x0098DBB0)) {
+        *reinterpret_cast<uint32_t*>(s + 0x48) = 0x04;
+    } else if (type_str == reinterpret_cast<const char*>(0x0098DBA0)) {
+        *reinterpret_cast<uint32_t*>(s + 0x48) = 0x1B;
+    } else if (type_str == reinterpret_cast<const char*>(0x0098DB8C)) {
+        *reinterpret_cast<uint32_t*>(s + 0x48) = 0x19;
+    } else if (type_str == reinterpret_cast<const char*>(0x0098DB7C)) {
+        *reinterpret_cast<uint32_t*>(s + 0x48) = 0x1A;
+    } else if (type_str == reinterpret_cast<const char*>(0x0098DB74)) {
+        *reinterpret_cast<uint32_t*>(s + 0x48) = 0x12;
+    } else if (type_str == reinterpret_cast<const char*>(0x0098DB64)) {
+        *reinterpret_cast<uint32_t*>(s + 0x48) = 0x06;
+    } else if (type_str == reinterpret_cast<const char*>(0x00985A20)) {
+        *reinterpret_cast<uint32_t*>(s + 0x48) = 0x0D;
+    } else if (type_str == reinterpret_cast<const char*>(0x0098DB54)) {
+        *reinterpret_cast<uint32_t*>(s + 0x48) = 0x0E;
+    } else if (type_str == reinterpret_cast<const char*>(0x00952780)) {
+        *reinterpret_cast<uint32_t*>(s + 0x48) = 0x0F;
+    } else if (type_str == reinterpret_cast<const char*>(0x0098D9C4)) {
+        *reinterpret_cast<uint32_t*>(s + 0x48) = 0x08;
+    } else if (type_str == reinterpret_cast<const char*>(0x0098D9B8)) {
+        *reinterpret_cast<uint32_t*>(s + 0x48) = 0x07;
+    } else if (type_str == reinterpret_cast<const char*>(mem_00A9F750)) {
+        *reinterpret_cast<uint32_t*>(s + 0x48) = 0x13;
+        ext_00687540(s, arg);
+    } else if (type_str == reinterpret_cast<const char*>(0x0098DB4C)) {
+        *reinterpret_cast<uint32_t*>(s + 0x48) = 0x14;
+        ext_00687540(s, arg);
+    } else if (type_str == reinterpret_cast<const char*>(0x0098DB38)) {
+        *reinterpret_cast<uint32_t*>(s + 0x48) = 0x11;
+        std::string key_str;
+        ext_004275E0(&key_str, reinterpret_cast<void*>(ext_0063EFE0(arg, reinterpret_cast<const char*>(0x0098DB2C))));
+        if (!key_str.empty()) {
+            ext_0068A630(s + 0xF8, &key_str);
+            ext_0067A230(*reinterpret_cast<void**>(s + 0x04), &key_str, s + 0xF8);
+        }
+    } else if (type_str == reinterpret_cast<const char*>(0x0098DB20)) {
+        *reinterpret_cast<uint32_t*>(s + 0x48) = 0x0A;
+    } else {
+        ext_0067A220(*reinterpret_cast<void**>(s + 0x04), s);
+    }
+
+    using Slot9Fn = void (*)(void*);
+    Slot9Fn slot9 = reinterpret_cast<Slot9Fn>(ext_00687230(s));
+    slot9(s);
+
+    ext_00687760(s, s + 0x54, ext_0063EFE0(arg, reinterpret_cast<const char*>(0x0098DB10)), 1);
+
+    std::string flag_str;
+    ext_00687760(s, &flag_str, ext_0063EFE0(arg, reinterpret_cast<const char*>(0x0098DB00)), 4);
+    *reinterpret_cast<uint32_t*>(s + 0x74) = (flag_str == reinterpret_cast<const char*>(0x0098DAF4)) ? 1 : 0;
+
+    ext_006877B0(s + 0xB1, s, ext_0063EFE0(arg, reinterpret_cast<const char*>(0x0098DAE8)), 0x40, 1);
+    ext_006877B0(s + 0xB4, s, ext_0063EFE0(arg, reinterpret_cast<const char*>(0x0098DAD8)), 0x200, 1);
+    ext_006877B0(s + 0xB5, s, ext_0063EFE0(arg, reinterpret_cast<const char*>(0x0098DAC4)), 0x400, 0);
+    ext_006877B0(s + 0xB6, s, ext_0063EFE0(arg, reinterpret_cast<const char*>(0x0098DAB0)), 0x800, 0);
+    ext_006877B0(s + 0xB7, s, ext_0063EFE0(arg, reinterpret_cast<const char*>(0x0098DA9C)), 0x1000, 0);
+    ext_006877B0(s + 0xB8, s, ext_0063EFE0(arg, reinterpret_cast<const char*>(0x0098DA88)), 0x2000, 0);
+    ext_006877B0(s + 0xB9, s, ext_0063EFE0(arg, reinterpret_cast<const char*>(0x0098DA6C)), 0x4000, 0);
+    ext_006877B0(s + 0xBA, s, ext_0063EFE0(arg, reinterpret_cast<const char*>(0x0098DA50)), 0x8000, 0);
+
+    uint32_t tail_node = ext_0063F530(arg, reinterpret_cast<const char*>(0x0098DA40), 0, 1);
+    if (is_sentinel_0068AE30(tail_node)) {
+        tail_node = 0x00B53B30;
+    }
+    tail_node = ext_0063F530(reinterpret_cast<void*>(tail_node), reinterpret_cast<const char*>(0x0098DA2C), 0, 1);
+    if (is_sentinel_0068AE30(tail_node)) {
+        tail_node = 0x00B53B30;
+    }
+
+    ext_00687760(s, s + 0xBC, tail_node, 0x10000);
+    ext_00687760(s, s + 0xD8, ext_0063EFE0(arg, reinterpret_cast<const char*>(0x0098DA24)), 0x20000);
+    ext_006877B0(s + 0xBB, s, ext_0063EFE0(arg, reinterpret_cast<const char*>(0x0098DA14)), 0x40000, 1);
+}
+} // namespace lift_0068AE30
