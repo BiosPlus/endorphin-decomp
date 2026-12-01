@@ -8265,3 +8265,140 @@ static void __thiscall helper_006BB3B0(void* self) {
     ext_006D2250(list);
 }
 } // namespace lift_006BB1A0
+
+// [0x006B6CF0]
+namespace lift_006B6CF0 {
+extern void* __thiscall ext_006AD1C0(void* self);
+extern void* __thiscall ext_006B4440(void* self);
+extern void __thiscall ext_006A5E72(void* self, uint32_t zero);
+extern void __thiscall ext_006A60E8(void* self, void* strOut, intptr_t value);
+extern void __thiscall ext_006A5F50(void* self, void* strByVal);
+extern void* __stdcall ext_006A5E00(void* hwnd);
+extern uintptr_t __thiscall ext_006AD940(void* self);
+extern void __thiscall ext_006AD0C0(void* self, uint32_t flag);
+
+extern uint32_t mem_00B5D200;
+extern int32_t mem_00B5D254;
+extern int32_t mem_00B5D258;
+extern int32_t mem_00B5D25C;
+extern int mem_009256CC;  // IAT slot: USER32!IsWindowVisible
+extern int mem_00925568;  // IAT slot: USER32!UnhookWindowsHookEx
+extern int mem_0092566C;  // IAT slot: USER32!GetClientRect
+extern int mem_00925688;  // IAT slot: USER32!InvalidateRect
+extern int mem_00925694;  // IAT slot: USER32!SendMessageA
+extern int mem_00925650;  // IAT slot: USER32!GetParent
+extern int mem_009242FC;  // IAT slot: MFC80!ord_310 (CString::CString)
+extern int mem_009242F4;  // IAT slot: MFC80!ord_578 (CString::~CString)
+extern int mem_00924300;  // IAT slot: MFC80!ord_876 (CString::operator LPCTSTR)
+extern int mem_0092449C;  // IAT slot: MFC80!ord_1482 (CString::Compare)
+extern int mem_00924494;  // IAT slot: MFC80!ord_297 (CString::CString(const CString&))
+
+using IsWindowVisibleFn = int(__stdcall*)(void* hwnd);
+using UnhookWindowsHookExFn = int(__stdcall*)(void* hook);
+using GetClientRectFn = int(__stdcall*)(void* hwnd, int32_t* rect);
+using InvalidateRectFn = int(__stdcall*)(void* hwnd, const void* rect, int erase);
+using SendMessageFn = intptr_t(__stdcall*)(void* hwnd, unsigned msg, uintptr_t wParam, intptr_t lParam);
+using GetParentFn = void*(__stdcall*)(void* hwnd);
+using CStringDefaultCtorFn = void(__thiscall*)(void* self);
+using CStringDtorFn = void(__thiscall*)(void* self);
+using CStringGetStrFn = const char*(__thiscall*)(void* self);
+using CStringCompareFn = int(__thiscall*)(void* self, const char* other);
+using CStringCopyCtorFn = void(__thiscall*)(void* self, const void* other);
+using VfuncGetStrFn = void(__thiscall*)(void* self, void* outStr);
+using VfuncSetStrFn = void(__thiscall*)(void* self, void* strByVal);
+
+// @name GWCPropInPlaceEdit::CommitAndRefresh_006B6CF0
+// @class GWCPropInPlaceEdit
+// @summary Shows and refreshes the in-place edit host: unhooks the hook, repaints the client rect, then commits the edit text to the property if it changed.
+// @field GWCPropInPlaceEdit +0x20 void* m_hWnd
+// @field GWCPropInPlaceEdit +0x54 void* field_0x54
+// @field GWCPropInPlaceEdit +0x60 uint8_t field_0x60
+// @field GWCPropInPlaceEdit +0x6c void* m_pParentEdit
+// @field GWCPropInPlaceEdit +0x70 void* field_0x70
+void __thiscall fn_006B6CF0(void* self, void* strArg) {
+    void* host = lift_field<void*>(self, 0x6c);
+    void* hostWnd = lift_field<void*>(host, 0x20);
+    auto isVisible = reinterpret_cast<IsWindowVisibleFn>(static_cast<uintptr_t>(mem_009256CC));
+    if (isVisible(hostWnd) == 0) {
+        return;
+    }
+
+    ext_006A5E72(host, 0);
+
+    auto unhook = reinterpret_cast<UnhookWindowsHookExFn>(static_cast<uintptr_t>(mem_00925568));
+    unhook(reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00B5D254)));
+
+    void* selfWnd = lift_field<void*>(self, 0x20);
+    auto getClientRect = reinterpret_cast<GetClientRectFn>(static_cast<uintptr_t>(mem_0092566C));
+    int32_t rc[4]{};
+    getClientRect(selfWnd, rc);
+    mem_00B5D258 = 0;
+
+    int32_t inv[4]{};
+    inv[0] = rc[2] - mem_00B5D25C;
+    inv[1] = rc[2];
+    inv[3] = rc[0];
+    auto invalidate = reinterpret_cast<InvalidateRectFn>(static_cast<uintptr_t>(mem_00925688));
+    invalidate(selfWnd, inv, 1);
+
+    void* sel = ext_006AD1C0(lift_field<void*>(self, 0x54));
+    uint32_t savedVal = lift_field<uint32_t>(sel, 0x19c);
+    auto sendMessage = reinterpret_cast<SendMessageFn>(static_cast<uintptr_t>(mem_00925694));
+    auto strCtor = reinterpret_cast<CStringDefaultCtorFn>(static_cast<uintptr_t>(mem_009242FC));
+    auto strDtor = reinterpret_cast<CStringDtorFn>(static_cast<uintptr_t>(mem_009242F4));
+    auto strGetCStr = reinterpret_cast<CStringGetStrFn>(static_cast<uintptr_t>(mem_00924300));
+    auto strCompare = reinterpret_cast<CStringCompareFn>(static_cast<uintptr_t>(mem_0092449C));
+    auto strCopy = reinterpret_cast<CStringCopyCtorFn>(static_cast<uintptr_t>(mem_00924494));
+    auto getParent = reinterpret_cast<GetParentFn>(static_cast<uintptr_t>(mem_00925650));
+
+    const uint8_t flag = *reinterpret_cast<uint8_t*>(strArg);
+    if (flag != 0) {
+        intptr_t r = sendMessage(lift_field<void*>(host, 0x20), 0x188u, 0, 0);
+        if (r != -1) {
+            strCtor(strArg);
+            intptr_t r2 = sendMessage(lift_field<void*>(host, 0x20), 0x188u, 0, 0);
+            ext_006A60E8(host, strArg, r2);
+
+            void* prop = ext_006B4440(lift_field<void*>(self, 0x54));
+            void** vtbl = *reinterpret_cast<void***>(prop);
+            alignas(4) uint8_t cur[4]{};
+            reinterpret_cast<VfuncGetStrFn>(vtbl[2])(prop, cur);
+            const char* curStr = strGetCStr(cur);
+            bool changed = strCompare(strArg, curStr) != 0;
+            strDtor(cur);
+
+            if (changed) {
+                void* prop2 = ext_006B4440(lift_field<void*>(self, 0x54));
+                void** vtbl2 = *reinterpret_cast<void***>(prop2);
+                alignas(4) uint8_t cur2[4]{};
+                reinterpret_cast<VfuncGetStrFn>(vtbl2[3])(prop2, cur2);
+                strCopy(cur2, strArg);
+                if (lift_field<uint8_t>(self, 0x60) != 0) {
+                    void* prop3 = ext_006B4440(lift_field<void*>(self, 0x54));
+                    void** vtbl3 = *reinterpret_cast<void***>(prop3);
+                    alignas(4) uint8_t cur3[4]{};
+                    reinterpret_cast<VfuncGetStrFn>(vtbl3[2])(prop3, cur3);
+                    ext_006A5F50(static_cast<char*>(self) + 0x70, cur3);
+                    strDtor(cur3);
+                }
+                strDtor(cur2);
+            }
+            strDtor(strArg);
+        }
+    }
+
+    invalidate(lift_field<void*>(self, 0x20), nullptr, 1);
+    void* parentWnd = getParent(lift_field<void*>(self, 0x20));
+    void* parentInfo = ext_006A5E00(parentWnd);
+    invalidate(lift_field<void*>(parentInfo, 0x20), nullptr, 1);
+
+    intptr_t r3 = sendMessage(lift_field<void*>(host, 0x20), 0x188u, 0, 0);
+    void* parentInfo2 = ext_006A5E00(getParent(lift_field<void*>(self, 0x20)));
+    uintptr_t idx = ext_006AD940(ext_006B4440(lift_field<void*>(self, 0x54)));
+    sendMessage(lift_field<void*>(parentInfo2, 0x20), mem_00B5D200, idx, r3);
+
+    if (sel != nullptr && lift_field<uint32_t>(sel, 0x19c) == savedVal) {
+        ext_006AD0C0(lift_field<void*>(self, 0x54), 0);
+    }
+}
+} // namespace lift_006B6CF0
