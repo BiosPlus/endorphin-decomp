@@ -5655,3 +5655,89 @@ void* fn_0079C050(void* self, int flag) {
     return block;
 }
 } // namespace lift_0079C050
+
+// [0x00799150] sub_00799150 (848 bytes)
+namespace lift_00799150 {
+// Known callee 0x0079AF50: FreeGlobalMemory (Frees the global memory handle passed as its single stack argument via GlobalFree and returns GlobalFree's result.)
+extern uint32_t ext_0079AF50(uint32_t hMem);
+
+// @name Unknown::freeGlobalHandleFields_00799150
+// @class Unknown
+// @summary For each non-null global-memory handle field in the object, calls FreeGlobalMemory and zeroes the field.
+// @field Unknown +0x80 uint32_t hMem80
+// @field Unknown +0x84 uint32_t hMem84
+// @field Unknown +0x88 uint32_t hMem88
+// @field Unknown +0x94 uint32_t hMem94
+// @field Unknown +0xA0 uint32_t hMemA0
+// @field Unknown +0xA4 uint32_t hMemA4
+// @field Unknown +0xA8 uint32_t hMemA8
+// @field Unknown +0xAC uint32_t hMemAC
+// @field Unknown +0xB0 uint32_t hMemB0
+// @field Unknown +0xB4 uint32_t hMemB4
+// @field Unknown +0xB8 uint32_t hMemB8
+// @field Unknown +0xBC uint32_t hMemBC
+// @field Unknown +0xC0 uint32_t hMemC0
+// @field Unknown +0xC4 uint32_t hMemC4
+// @field Unknown +0xD0 uint32_t hMemD0
+// @field Unknown +0xD4 uint32_t hMemD4
+// @field Unknown +0xDC uint32_t hMemDC
+// @field Unknown +0xE0 uint32_t hMemE0
+// @field Unknown +0xEC uint32_t hMemEC
+// @field Unknown +0xF0 uint32_t hMemF0
+// @field Unknown +0xF4 uint32_t hMemF4
+// @field Unknown +0xF8 uint32_t hMemF8
+// @field Unknown +0xFC uint32_t hMemFC
+// @field Unknown +0x100 uint32_t hMem100
+// @field Unknown +0x110 uint32_t hMem110
+// @field Unknown +0x114 uint32_t hMem114
+// @field Unknown +0x11C uint32_t hMem11C
+// @field Unknown +0x124 uint32_t hMem124
+// @field Unknown +0x12C uint32_t hMem12C
+// @field Unknown +0x138 uint32_t hMem138
+// @field Unknown +0x13C uint32_t hMem13C
+// @field Unknown +0x144 uint32_t hMem144
+// @field Unknown +0x148 uint32_t hMem148
+static void freeHandleField(void* self, ptrdiff_t offset) {
+    uint32_t& slot = lift_field<uint32_t>(self, offset);
+    if (slot != 0) {
+        ext_0079AF50(slot);
+        slot = 0;
+    }
+}
+
+void fn_00799150(void* self) {
+    freeHandleField(self, 0x80);
+    freeHandleField(self, 0x84);
+    freeHandleField(self, 0x88);
+    freeHandleField(self, 0xA0);
+    freeHandleField(self, 0xA4);
+    freeHandleField(self, 0xA8);
+    freeHandleField(self, 0xAC);
+    freeHandleField(self, 0xB0);
+    freeHandleField(self, 0xB4);
+    freeHandleField(self, 0xB8);
+    freeHandleField(self, 0xBC);
+    freeHandleField(self, 0xC0);
+    freeHandleField(self, 0xC4);
+    freeHandleField(self, 0x94);
+    freeHandleField(self, 0xDC);
+    freeHandleField(self, 0xE0);
+    freeHandleField(self, 0x110);
+    freeHandleField(self, 0x114);
+    freeHandleField(self, 0xEC);
+    freeHandleField(self, 0xF0);
+    freeHandleField(self, 0xF4);
+    freeHandleField(self, 0xF8);
+    freeHandleField(self, 0xFC);
+    freeHandleField(self, 0x100);
+    freeHandleField(self, 0x11C);
+    freeHandleField(self, 0x124);
+    freeHandleField(self, 0x12C);
+    freeHandleField(self, 0xD0);
+    freeHandleField(self, 0xD4);
+    freeHandleField(self, 0x138);
+    freeHandleField(self, 0x13C);
+    freeHandleField(self, 0x144);
+    freeHandleField(self, 0x148);
+}
+} // namespace lift_00799150
