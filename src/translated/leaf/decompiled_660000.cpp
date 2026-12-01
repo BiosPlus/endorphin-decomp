@@ -11522,3 +11522,27 @@ bool fn_00664200(const char* filename, void* dst_str, int32_t max_bytes) {
     return true;
 }
 } // namespace lift_00664200
+
+// [0x006644E0]
+namespace lift_006644E0 {
+// @name readFileMatchesGlobalString
+// @summary Reads a file into a temporary std::string and reports whether its contents equal the global string at 0x00B590E8.
+
+extern void (__thiscall* mem_00924FE8)(void* self);
+extern uint32_t (__thiscall* mem_00924EAC)(const void* self);
+extern uint8_t (__cdecl* mem_00924FC4)(const void* lhs, const void* rhs);
+extern void (__thiscall* mem_00924FF4)(void* self);
+extern uint8_t mem_00B590E8[0x1C];
+
+bool __cdecl ext_00664200(const char* filename, void* dst_str, int32_t max_bytes);
+
+bool __cdecl fn_006644E0(const char* filename) {
+    uint8_t local_str[0x1C];
+    mem_00924FE8(local_str);
+    uint32_t size = mem_00924EAC(mem_00B590E8);
+    ext_00664200(filename, local_str, (int32_t)size);
+    bool result = mem_00924FC4(local_str, mem_00B590E8) != 0;
+    mem_00924FF4(local_str);
+    return result;
+}
+} // namespace lift_006644E0
