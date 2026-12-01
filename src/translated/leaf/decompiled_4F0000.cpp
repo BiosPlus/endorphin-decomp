@@ -4654,3 +4654,44 @@ bool __thiscall fn_004F2750(void* self, const void* arg1, void* arg2) {
     return true;
 }
 } // namespace lift_004F2750
+
+// [0x004F2B30]
+namespace lift_004F2B30 {
+extern uint32_t mem_00924E90;
+extern uint32_t mem_00924E94;
+extern uint32_t mem_00924E98;
+extern uint32_t mem_00924FA0;
+extern char mem_0094C91C[];
+extern uint8_t mem_004F2B1D[];
+
+extern void __thiscall ext_00472F70(void* self);
+extern void* __cdecl ext_00435D00(void* os, const char* str);
+
+// @name startEvolutionTaskCatchHandler
+// @summary Resets object state, logs startEvolutionTask error message to std::cout, and returns continuation address.
+// @field Exception +0x0C std::string message
+void* __cdecl sub_004F2B30(void* frame_ebp) {
+    using StreamPtr = void*;
+    using EndlFn = StreamPtr (__cdecl*)(StreamPtr);
+    using PrintStrFn = StreamPtr (__cdecl*)(StreamPtr, const void*);
+    using StreamManipFn = StreamPtr (__thiscall*)(StreamPtr, EndlFn);
+
+    auto* frame = static_cast<uint8_t*>(frame_ebp);
+    void* obj = *reinterpret_cast<void**>(frame - 0x14);
+    ext_00472F70(obj);
+
+    EndlFn endl_fn = reinterpret_cast<EndlFn>(static_cast<uintptr_t>(mem_00924E90));
+    PrintStrFn print_str = reinterpret_cast<PrintStrFn>(static_cast<uintptr_t>(mem_00924E94));
+    StreamManipFn stream_manip = reinterpret_cast<StreamManipFn>(static_cast<uintptr_t>(mem_00924E98));
+    StreamPtr cout_ptr = reinterpret_cast<StreamPtr>(static_cast<uintptr_t>(mem_00924FA0));
+
+    uint8_t* exc = *reinterpret_cast<uint8_t**>(frame - 0x18);
+    const void* msg_ptr = exc + 0x0C;
+
+    StreamPtr s = ext_00435D00(cout_ptr, mem_0094C91C);
+    s = print_str(s, msg_ptr);
+    stream_manip(s, endl_fn);
+
+    return mem_004F2B1D;
+}
+} // namespace lift_004F2B30

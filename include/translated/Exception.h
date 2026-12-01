@@ -11,6 +11,7 @@ namespace lifted_layout {
 struct Exception_Fields {
     // +0x0   uint32_t                 vftable  (evidence: 0x00401EF0, 0x006807A0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 vtable  (evidence: 0x0067AB90) // CONFLICT: multiple definitions at +0x0
+    // +0xC   std::string              message  (evidence: 0x004F2B30)
     // +0x28  std::string              field_0x28  (evidence: 0x006807A0)
     // +0x44  uint32_t                 field_0x44  (evidence: 0x006807A0)
 };
