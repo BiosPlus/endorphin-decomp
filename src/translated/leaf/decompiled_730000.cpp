@@ -4476,3 +4476,63 @@ uint8_t __thiscall fn_00736D80(void* self, void* arg0) {
     return 1;
 }
 } // namespace lift_00736D80
+
+// [0x0073A380]
+namespace lift_0073A380 {
+extern bool __thiscall ext_00726770(void* self, uint32_t key);
+extern bool __thiscall ext_00726860(void* self);
+extern void* __thiscall ext_006FDE80(void* self);
+extern bool __thiscall ext_0073A4B0(void* self, void* target, void* entry);
+extern void __thiscall ext_007268D0(void* self);
+extern void __thiscall ext_00726840(void* self);
+extern int32_t __thiscall ext_006FD740(void* self, uint32_t key, int32_t limit);
+
+// @name sub_0073A380
+// @summary Reads entries from the property subobject at +0xAC and populates target, falling back to copying +0x1C8 items if none found.
+// @field Unknown +0xAC void* field_0xAC
+// @field Unknown +0x1B8 int32_t field_0x1B8
+// @field Unknown +0x1C8 uint32_t* field_0x1C8
+extern bool __thiscall fn_0073A380(void* self, void* target) {
+    bool result = true;
+    int32_t count = 0;
+    void* subObj = reinterpret_cast<void*>(lift_field<uintptr_t>(self, 0xAC) + 4);
+
+    if (ext_00726770(subObj, 0x00AADCBC)) {
+        do {
+            ++count;
+            if (ext_00726860(subObj)) {
+                if (ext_00726770(subObj, 0x00AADCA8)) {
+                    if (ext_00726860(subObj)) {
+                        void* entry = ext_006FDE80(target);
+                        if (!ext_0073A4B0(self, target, entry)) {
+                            result = false;
+                        }
+                        ext_007268D0(subObj);
+                    }
+                    ext_00726840(subObj);
+                }
+                ext_007268D0(subObj);
+            }
+            ext_00726840(subObj);
+        } while (ext_00726770(subObj, 0x00AADCBC));
+    }
+
+    if (count == 0) {
+        if (lift_field<int32_t>(self, 0x1B8) != 0) {
+            using VFn = int32_t(__thiscall*)(void*);
+            VFn* vtable = *reinterpret_cast<VFn**>(target);
+            if (vtable[0](target) == 4) {
+                int32_t n = lift_field<int32_t>(self, 0x1B8);
+                if (n > 0) {
+                    uint32_t* items = lift_field<uint32_t*>(self, 0x1C8);
+                    for (int32_t i = 0; i < n; ++i) {
+                        ext_006FD740(target, items[i], 0);
+                    }
+                }
+            }
+        }
+    }
+
+    return result;
+}
+} // namespace lift_0073A380
