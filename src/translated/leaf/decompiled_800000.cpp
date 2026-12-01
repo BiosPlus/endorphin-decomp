@@ -7053,3 +7053,83 @@ extern uint32_t fn_00809A50(uint8_t* cache, uint8_t* ctx, uint32_t* outSize, uin
     return res;
 }
 } // namespace lift_00809A50
+
+// [0x00807580]
+namespace lift_00807580 {
+// @name classicCheckExpDate
+// @summary Checks whether an expiration date (day, month, year) has not yet passed using the HASP RTC or system time.
+
+
+extern uint32_t ext_00807330(uint8_t* ctx, int64_t* out);
+extern void ext_0080A800(uint32_t fmt, uint32_t arg1);
+extern uint32_t ext_0080ADB0(uint64_t* out);
+extern uint32_t ext_0080AF20(uint64_t unixSeconds, uint32_t* outDay, uint32_t* outMonth, uint32_t* outYear, uint32_t* outHour, uint32_t* outMinute, uint32_t* outSecond);
+extern int64_t ext_0080B130(int32_t day, int32_t month, int32_t year);
+extern uint64_t ext_00852700(uint32_t nLo, uint32_t nHi, uint32_t dLo, uint32_t dHi);
+extern void ext_0080A750(uint32_t str);
+
+extern uint32_t mem_00AB4624;
+extern uint32_t mem_00AB4660;
+extern uint32_t mem_00AB46A4;
+extern uint32_t mem_00AB46F0;
+
+uint32_t fn_00807580(uint8_t* ctx, uint32_t expDay, uint32_t expMonth, uint32_t expYear) {
+    uint64_t unixSeconds = 0;
+    uint32_t err = 0;
+
+    if (ctx != nullptr) {
+        err = ext_00807330(ctx, reinterpret_cast<int64_t*>(&unixSeconds));
+        if (err != 0) {
+            ext_0080A800(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AB4624)), err);
+            return 0;
+        }
+    } else {
+        err = ext_0080ADB0(&unixSeconds);
+        if (err != 0) {
+            ext_0080A800(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AB4660)), err);
+            return 0;
+        }
+    }
+
+    uint32_t curDay = 0;
+    uint32_t curMonth = 0;
+    uint32_t curYear = 0;
+    uint32_t curHour = 0;
+    uint32_t curMinute = 0;
+    uint32_t curSecond = 0;
+
+    err = ext_0080AF20(unixSeconds, &curDay, &curMonth, &curYear, &curHour, &curMinute, &curSecond);
+    if (err != 0) {
+        ext_0080A800(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AB46A4)), err);
+        return 0;
+    }
+
+    int32_t daysFromDate = static_cast<int32_t>(ext_0080B130(static_cast<int32_t>(curDay), static_cast<int32_t>(curMonth), static_cast<int32_t>(curYear)));
+    uint32_t nLo = static_cast<uint32_t>(unixSeconds);
+    uint32_t nHi = static_cast<uint32_t>(unixSeconds >> 32);
+    int32_t daysFromUnix = static_cast<int32_t>(static_cast<uint32_t>(ext_00852700(nLo, nHi, 0x15180u, 0u)));
+
+    int32_t diff = daysFromUnix - daysFromDate;
+    if (diff < 0) {
+        diff = -diff;
+    }
+    if (diff > 1) {
+        ext_0080A750(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AB46F0)));
+        return 0;
+    }
+
+    if (expYear > curYear) {
+        return 1;
+    }
+    if (expYear < curYear) {
+        return 0;
+    }
+    if (expMonth > curMonth) {
+        return 1;
+    }
+    if (expMonth < curMonth) {
+        return 0;
+    }
+    return (expDay >= curDay) ? 1u : 0u;
+}
+} // namespace lift_00807580
