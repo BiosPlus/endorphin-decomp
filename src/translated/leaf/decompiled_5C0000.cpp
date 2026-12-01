@@ -5960,3 +5960,91 @@ void __thiscall sub_005C2BE0(void* self, int32_t targetPhase, int32_t arg2) {
     }
 }
 } // namespace lift_005C2BE0
+
+// [0x005C2C30] sub_005C2C30 (178 bytes)
+namespace lift_005C2C30 {
+extern void ext_005C2BE0(void* self, int32_t targetPhase, int32_t arg2);
+extern uint32_t ext_005CE8D0(void* self, uint32_t arg1);
+extern void ext_005CE920(void* self);
+extern void ext_005C3740(void* self);
+extern void ext_005C3760(void* self);
+extern void ext_00673C20(void* self);
+extern uint32_t mem_00925134;
+
+// @name Unknown::applyPhaseAndTraverseNodes
+// @class Unknown
+// @summary Sets phase 0 via setPhasedState, forwards through the object at +0x158 when present, then walks the node list at +0x160 calling 0x005C3740/0x005C3760 on each node's +0x28 object and advancing the iterator.
+// @field Unknown +0x004 uint32_t field_0x4
+// @field Unknown +0x158 uint32_t field_0x158
+// @field Unknown +0x160 uint32_t field_0x160
+namespace {
+
+struct LiftIter {
+    uint32_t cont;
+    uint32_t node;
+};
+
+inline uint8_t* lift_ptr(uint32_t addr) {
+    return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(addr));
+}
+
+inline void lift_invalid_parameter() {
+    reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+}
+
+using SlotFn = uint32_t (*)(void* self, uint32_t arg);
+
+} // namespace
+
+void fn_005C2C30(void* self, uint32_t arg1) {
+    const uint32_t this_addr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+
+    ext_005C2BE0(self, 0, static_cast<int32_t>(arg1));
+
+    if (lift_field<uint32_t>(self, 0x158) != 0) {
+        const uint32_t obj = lift_field<uint32_t>(self, 0x4);
+        const uint32_t slot = lift_field<uint32_t>(lift_ptr(obj), 0x14);
+        const uint32_t r = reinterpret_cast<SlotFn>(static_cast<uintptr_t>(slot))(
+            lift_ptr(this_addr + 4), arg1);
+        ext_005CE8D0(lift_ptr(lift_field<uint32_t>(self, 0x158)), r);
+        ext_005CE920(lift_ptr(lift_field<uint32_t>(self, 0x158)));
+    }
+
+    const uint32_t cont_addr = this_addr + 0x15c;
+    const uint32_t head = lift_field<uint32_t>(self, 0x160);
+    const uint32_t first = lift_field<uint32_t>(lift_ptr(head), 0);
+
+    LiftIter it{cont_addr, first};
+
+    for (;;) {
+        const uint32_t end = lift_field<uint32_t>(self, 0x160);
+
+        if (it.cont == 0 || it.cont != cont_addr) {
+            lift_invalid_parameter();
+        }
+
+        if (it.node == end) {
+            break;
+        }
+
+        if (it.cont == 0) {
+            lift_invalid_parameter();
+        }
+        if (it.node == lift_field<uint32_t>(lift_ptr(it.cont), 4)) {
+            lift_invalid_parameter();
+        }
+
+        const uint32_t obj1 = lift_field<uint32_t>(lift_ptr(it.node), 0x28);
+        ext_005C3740(lift_ptr(obj1));
+
+        if (it.node == lift_field<uint32_t>(lift_ptr(it.cont), 4)) {
+            lift_invalid_parameter();
+        }
+
+        const uint32_t obj2 = lift_field<uint32_t>(lift_ptr(it.node), 0x28);
+        ext_005C3760(lift_ptr(obj2));
+
+        ext_00673C20(&it);
+    }
+}
+} // namespace lift_005C2C30
