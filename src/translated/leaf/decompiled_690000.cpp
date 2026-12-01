@@ -6628,3 +6628,179 @@ float* __cdecl fn_00696440(float* out, const float* mat, int order) {
     return out;
 }
 } // namespace lift_00696440
+
+// [0x0069BE90]
+namespace lift_0069BE90 {
+// @name EmitContinueOrBreakJump_0069BE90
+// @summary Emits a jump opcode (0x17) and patches pending 0x17/0x15 control-flow targets on the bytecode and control-flow stacks.
+// @field Self +0x00 void* field_0x00
+// @field Self +0x04 void* field_0x04
+// @field Self +0x93 uint8_t field_0x93
+// @field Self +0x94 uint32_t field_0x94
+// @field Self +0x98 uint32_t field_0x98
+
+extern void ext_00412690(void* self, uint32_t arg1);
+extern void* ext_006A2B20(void* self, uint32_t arg1, void* arg2);
+extern void ext_006A6DD2(void* exc, uint32_t throw_info);
+extern uint32_t ext_0067F910(void* self);
+extern uint32_t ext_004ECA40(void* self, uint32_t index);
+extern uintptr_t mem_00925134;
+
+void fn_0069BE90(void* self) {
+    uint8_t* s = static_cast<uint8_t*>(self);
+    uint8_t* vec1 = *reinterpret_cast<uint8_t**>(s + 0x04);
+    uint32_t begin1 = *reinterpret_cast<uint32_t*>(vec1 + 4);
+    uint8_t flag = 0;
+
+    if (begin1 != 0 && (static_cast<int32_t>(*reinterpret_cast<uint32_t*>(vec1 + 8) - begin1) >> 3) != 0) {
+        uint32_t end1 = *reinterpret_cast<uint32_t*>(vec1 + 8);
+        if (begin1 > end1) {
+            reinterpret_cast<void (*)()>(mem_00925134)();
+        }
+        uint32_t elem1_addr = end1 - 8;
+        if (elem1_addr > *reinterpret_cast<uint32_t*>(vec1 + 8) ||
+            elem1_addr < *reinterpret_cast<uint32_t*>(vec1 + 4)) {
+            reinterpret_cast<void (*)()>(mem_00925134)();
+        }
+        if (elem1_addr >= *reinterpret_cast<uint32_t*>(vec1 + 8)) {
+            reinterpret_cast<void (*)()>(mem_00925134)();
+        }
+        uint32_t* elem1 = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(elem1_addr));
+        flag = (*elem1 == 0x1C) ? 1 : 0;
+    }
+
+    vec1 = *reinterpret_cast<uint8_t**>(s + 0x04);
+    begin1 = *reinterpret_cast<uint32_t*>(vec1 + 4);
+    uint32_t saved_idx = (begin1 == 0)
+        ? 0
+        : static_cast<uint32_t>(static_cast<int32_t>(*reinterpret_cast<uint32_t*>(vec1 + 8) - begin1) >> 3);
+
+    uint32_t tmp_elem[2] = { 0x17, 0 };
+    ext_00412690(vec1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tmp_elem)));
+
+    while (true) {
+        uint8_t* vec0 = *reinterpret_cast<uint8_t**>(s);
+        uint32_t begin0 = *reinterpret_cast<uint32_t*>(vec0 + 4);
+        if (begin0 == 0 || (static_cast<int32_t>(*reinterpret_cast<uint32_t*>(vec0 + 8) - begin0) >> 3) == 0) {
+            break;
+        }
+        uint32_t end0 = *reinterpret_cast<uint32_t*>(vec0 + 8);
+        if (begin0 > end0) {
+            reinterpret_cast<void (*)()>(mem_00925134)();
+        }
+        uint32_t elem0_addr = end0 - 8;
+        if (elem0_addr > *reinterpret_cast<uint32_t*>(vec0 + 8) ||
+            elem0_addr < *reinterpret_cast<uint32_t*>(vec0 + 4)) {
+            reinterpret_cast<void (*)()>(mem_00925134)();
+        }
+        if (elem0_addr >= *reinterpret_cast<uint32_t*>(vec0 + 8)) {
+            reinterpret_cast<void (*)()>(mem_00925134)();
+        }
+        if (*reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(elem0_addr)) != 0x17) {
+            break;
+        }
+
+        vec0 = *reinterpret_cast<uint8_t**>(s);
+        end0 = *reinterpret_cast<uint32_t*>(vec0 + 8);
+        if (*reinterpret_cast<uint32_t*>(vec0 + 4) > end0) {
+            reinterpret_cast<void (*)()>(mem_00925134)();
+        }
+        elem0_addr = end0 - 8;
+        if (elem0_addr > *reinterpret_cast<uint32_t*>(vec0 + 8) ||
+            elem0_addr < *reinterpret_cast<uint32_t*>(vec0 + 4)) {
+            reinterpret_cast<void (*)()>(mem_00925134)();
+        }
+        if (elem0_addr >= *reinterpret_cast<uint32_t*>(vec0 + 8)) {
+            reinterpret_cast<void (*)()>(mem_00925134)();
+        }
+        uint32_t idx = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(elem0_addr) + 4);
+
+        vec1 = *reinterpret_cast<uint8_t**>(s + 0x04);
+        begin1 = *reinterpret_cast<uint32_t*>(vec1 + 4);
+        if (begin1 == 0 ||
+            idx >= static_cast<uint32_t>(static_cast<int32_t>(*reinterpret_cast<uint32_t*>(vec1 + 8) - begin1) >> 3)) {
+            reinterpret_cast<void (*)()>(mem_00925134)();
+        }
+        uint32_t* target = reinterpret_cast<uint32_t*>(
+            static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(vec1 + 4) + 8 * idx));
+        if (target[0] != 0x17) {
+            uint8_t exc[48];
+            ext_006A2B20(exc, 5, self);
+            ext_006A6DD2(exc, 0x00A1A86C);
+            return;
+        }
+        target[1] = saved_idx;
+
+        vec0 = *reinterpret_cast<uint8_t**>(s);
+        begin0 = *reinterpret_cast<uint32_t*>(vec0 + 4);
+        if (begin0 != 0) {
+            end0 = *reinterpret_cast<uint32_t*>(vec0 + 8);
+            if ((static_cast<int32_t>(end0 - begin0) >> 3) != 0) {
+                *reinterpret_cast<uint32_t*>(vec0 + 8) = end0 - 8;
+            }
+        }
+    }
+
+    if (flag != 0) {
+        uint32_t idx94 = *reinterpret_cast<uint32_t*>(s + 0x94);
+        if (idx94 != *reinterpret_cast<uint32_t*>(s + 0x98)) {
+            uint8_t exc[48];
+            ext_006A2B20(exc, 0x0A, self);
+            ext_006A6DD2(exc, 0x00A1A86C);
+            return;
+        }
+        vec1 = *reinterpret_cast<uint8_t**>(s + 0x04);
+        begin1 = *reinterpret_cast<uint32_t*>(vec1 + 4);
+        if (begin1 == 0 ||
+            idx94 >= static_cast<uint32_t>(static_cast<int32_t>(*reinterpret_cast<uint32_t*>(vec1 + 8) - begin1) >> 3)) {
+            reinterpret_cast<void (*)()>(mem_00925134)();
+        }
+        uint32_t* target = reinterpret_cast<uint32_t*>(
+            static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(vec1 + 4) + 8 * idx94));
+        vec1 = *reinterpret_cast<uint8_t**>(s + 0x04);
+        begin1 = *reinterpret_cast<uint32_t*>(vec1 + 4);
+        target[1] = (begin1 == 0)
+            ? 0
+            : static_cast<uint32_t>(static_cast<int32_t>(*reinterpret_cast<uint32_t*>(vec1 + 8) - begin1) >> 3);
+    } else {
+        uint8_t* vec0 = *reinterpret_cast<uint8_t**>(s);
+        uint32_t begin0 = *reinterpret_cast<uint32_t*>(vec0 + 4);
+        if (begin0 == 0 || (static_cast<int32_t>(*reinterpret_cast<uint32_t*>(vec0 + 8) - begin0) >> 3) == 0) {
+            uint8_t exc[48];
+            ext_006A2B20(exc, 0x0A, self);
+            ext_006A6DD2(exc, 0x00A1A86C);
+            return;
+        }
+        uint32_t* elem = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(ext_0067F910(vec0)));
+        if (elem[0] != 0x15) {
+            uint8_t exc[48];
+            ext_006A2B20(exc, 0x0A, self);
+            ext_006A6DD2(exc, 0x00A1A86C);
+            return;
+        }
+        elem = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(ext_0067F910(*reinterpret_cast<void**>(s))));
+        uint32_t idx = elem[1];
+        uint32_t* target = reinterpret_cast<uint32_t*>(
+            static_cast<uintptr_t>(ext_004ECA40(*reinterpret_cast<void**>(s + 0x04), idx)));
+        vec1 = *reinterpret_cast<uint8_t**>(s + 0x04);
+        begin1 = *reinterpret_cast<uint32_t*>(vec1 + 4);
+        target[1] = (begin1 == 0)
+            ? 0
+            : static_cast<uint32_t>(static_cast<int32_t>(*reinterpret_cast<uint32_t*>(vec1 + 8) - begin1) >> 3);
+
+        vec0 = *reinterpret_cast<uint8_t**>(s);
+        begin0 = *reinterpret_cast<uint32_t*>(vec0 + 4);
+        if (begin0 != 0) {
+            uint32_t end0 = *reinterpret_cast<uint32_t*>(vec0 + 8);
+            if ((static_cast<int32_t>(end0 - begin0) >> 3) != 0) {
+                *reinterpret_cast<uint32_t*>(vec0 + 8) = end0 - 8;
+            }
+        }
+    }
+
+    tmp_elem[0] = 0x17;
+    tmp_elem[1] = saved_idx;
+    ext_00412690(*reinterpret_cast<void**>(s), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tmp_elem)));
+    *(s + 0x93) = 0;
+}
+} // namespace lift_0069BE90
