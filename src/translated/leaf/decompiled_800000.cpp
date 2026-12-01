@@ -5759,3 +5759,71 @@ void fn_0080F070(void* out, uint32_t valLo, uint32_t valHi, uint32_t flags, int3
     }
 }
 } // namespace lift_0080F070
+
+// [0x0080F480] sub_0080F480 (245 bytes)
+namespace lift_0080F480 {
+// Known callee 0x0080F070: FormatInteger64 (Formats a 64-bit (or 32-bit) integer in a given base with width, precision, sign, prefix, and grouping flags to a character-output callback.)
+extern void ext_0080F070(void* out, uint32_t valLo, uint32_t valHi, uint32_t flags, int32_t width, int32_t precision, int32_t base);
+
+// Character-class table indexed by character value (16-bit flags per entry).
+extern const uint16_t mem_00AB8E00[];
+
+// @name OutputSink::putCharEscaped_0080F480
+// @class OutputSink
+// @summary Writes one character to a sink; when the escape flag (0x10) is set, emits C-style escapes or \x-prefixed hex for non-printable characters.
+// @field OutputSink +0x00 void* putFn
+
+namespace {
+
+// The sink's first dword is a function pointer invoked as fn(sink, ch).
+using PutFn = void(__cdecl*)(void* sink, int ch);
+
+inline void sinkPut(void* sink, int ch) {
+    PutFn fn = *reinterpret_cast<PutFn*>(sink);
+    fn(sink, ch);
+}
+
+}  // namespace
+
+void fn_0080F480(void* out, uint32_t value, uint8_t flags) {
+    if ((flags & 0x10) == 0) {
+        sinkPut(out, static_cast<int>(value));
+        return;
+    }
+
+    if ((mem_00AB8E00[value] & 0x157) != 0) {
+        if (value != 0x5c) {
+            sinkPut(out, static_cast<int>(value));
+            return;
+        }
+        // Backslash is printable but must be doubled.
+        sinkPut(out, 0x5c);
+        sinkPut(out, static_cast<int>(value));
+        return;
+    }
+
+    // Non-printable: emit a backslash, then the escape letter or hex form.
+    sinkPut(out, 0x5c);
+
+    char esc = 0;
+    switch (value) {
+        case 0x07: esc = 'a'; break;
+        case 0x08: esc = 'b'; break;
+        case 0x09: esc = 't'; break;
+        case 0x0a: esc = 'n'; break;
+        case 0x0b: esc = 'v'; break;
+        case 0x0c: esc = 'f'; break;
+        case 0x0d: esc = 'r'; break;
+        case 0x5c: esc = '\\'; break;
+        default:
+            sinkPut(out, 'x');
+            {
+                const int32_t sval = static_cast<int32_t>(value);
+                const uint32_t hi = static_cast<uint32_t>(sval >> 31);
+                ext_0080F070(out, value, hi, 0x6000, 2, 2, 16);
+            }
+            return;
+    }
+    sinkPut(out, static_cast<int>(esc));
+}
+} // namespace lift_0080F480
