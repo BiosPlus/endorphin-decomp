@@ -7121,3 +7121,117 @@ bool fn_004EDE30(void* self, void* p1, void* p2) {
     return true;
 }
 } // namespace lift_004EDE30
+
+// [0x004E91E0]
+namespace lift_004E91E0 {
+// @name Unknown::updateSelection_004E91E0
+// @class Unknown
+// @summary Filters an input object vector, optionally sorts it, updates the object's selection vector according to the operation mode (0=add, 1=toggle, 2=remove), and notifies observers.
+// @field Unknown +0x04 uint32_t[3] selectionVec
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x20 uint8_t field_0x20
+
+
+void __thiscall ext_00494100(void* self, const void* src, void* dst, uint8_t flag);
+void ext_004E81D0(uint32_t* first, uint32_t* last, int32_t depth, uint32_t pred);
+bool __thiscall ext_004E88F0(void* self, void* other);
+void __thiscall ext_004E77E0(void* self);
+void __thiscall ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+void* __thiscall ext_004AFF30(void* self, const void* src);
+void __thiscall ext_005A6300(void* self, const uint32_t* target);
+void* __cdecl ext_00436A20(void* out, void* tag, uint32_t* first, void* unused_arg4, uint32_t* last, const uint32_t* val_ptr);
+void __thiscall ext_0041A920(void* self, uint32_t valuePtr);
+void* __thiscall ext_004A6020(void* self, void* out, void* value, void* pos);
+void __thiscall ext_00451670(void* self, const uint32_t* target);
+void __thiscall ext_004E7490(void* self);
+void ext_006A5C5C(void* ptr);
+extern void (*mem_00925134)(void);
+
+struct U32Vec {
+    uint32_t proxy;
+    uint32_t* begin;
+    uint32_t* end;
+    uint32_t* cap;
+};
+
+struct U32IterPair {
+    void* tag;
+    uint32_t* ptr;
+};
+
+void __thiscall fn_004E91E0(
+    void* self,
+    const void* src,
+    uint32_t field14Val,
+    uint32_t mode,
+    void* filterCtx1,
+    void* filterCtx2,
+    uint8_t sortFlag,
+    uint8_t filterFlag)
+{
+    uint8_t* base = static_cast<uint8_t*>(self);
+    *reinterpret_cast<uint32_t*>(base + 0x14) = field14Val;
+    *(base + 0x20) = 0;
+
+    U32Vec vec1 = {0, nullptr, nullptr, nullptr};
+    ext_00494100(filterCtx1, src, &vec1.begin, filterFlag);
+
+    if (sortFlag != 0) {
+        if (vec1.begin > vec1.end) {
+            mem_00925134();
+        }
+        int32_t count = static_cast<int32_t>(vec1.end - vec1.begin);
+        ext_004E81D0(vec1.begin, vec1.end, count, 0);
+    }
+
+    if (mode == 0 || mode == 2) {
+        if (ext_004E88F0(&vec1.begin, base + 0x04)) {
+            if (vec1.begin != nullptr) {
+                ext_006A5C5C(vec1.begin);
+            }
+            return;
+        }
+    }
+
+    ext_004E77E0(self);
+
+    U32Vec vec2 = {0, nullptr, nullptr, nullptr};
+    if (mode == 0) {
+        void* out_pair[2];
+        ext_00596660(&vec2.begin, out_pair, &vec2.begin, reinterpret_cast<int32_t*>(vec2.begin), &vec2.begin, reinterpret_cast<int32_t*>(vec2.end));
+    } else {
+        ext_004AFF30(&vec2.begin, base + 0x04);
+    }
+
+    for (uint32_t* it = vec1.begin; it != vec1.end; ++it) {
+        uint32_t val = *it;
+        if (val == 0) {
+            continue;
+        }
+        if (mode == 0) {
+            ext_005A6300(&vec2.begin, &val);
+        } else if (mode == 1) {
+            U32IterPair pair;
+            ext_00436A20(&pair, &vec2.begin, vec2.begin, &vec2.begin, vec2.end, &val);
+            if (pair.ptr == vec2.end) {
+                ext_0041A920(&vec2.begin, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&val)));
+            } else {
+                void* out_pair[2];
+                ext_004A6020(&vec2.begin, out_pair, &vec2.begin, pair.ptr);
+            }
+        } else if (mode == 2) {
+            ext_00451670(&vec2.begin, &val);
+        }
+    }
+
+    ext_00494100(filterCtx2, &vec2.begin, base + 0x04, filterFlag);
+    ext_004E7490(self);
+
+    if (vec2.begin != nullptr) {
+        ext_006A5C5C(vec2.begin);
+    }
+    if (vec1.begin != nullptr) {
+        ext_006A5C5C(vec1.begin);
+    }
+}
+} // namespace lift_004E91E0
