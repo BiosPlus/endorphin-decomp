@@ -9177,3 +9177,24 @@ void fn_005AEF00(void* self, void* a1, void* a2) {
     }
 }
 } // namespace lift_005AEF00
+
+// [0x005AF8B0] sub_005AF8B0 (40 bytes)
+namespace lift_005AF8B0 {
+// Known callee 0x005AEF00: Unknown::pruneTreesByIdList_005AEF00 (Walks two string-keyed trees (a1, a2); each node's mapped object id (and the id from its +0x94 link, or the swapped-substring id for a2) is checked against an id list from self->+0x214; nodes whose ids are absent are erased from the tree.)
+extern void ext_005AEF00(void* self, void* a1, void* a2);
+
+// @name Unknown::pruneTreesByTag_005AF8B0
+// @class Unknown
+// @summary Reads a 32-bit tag at self+0x00; for tag 2 or 3, prunes the two trees at self+0x04 and self+0x10 (order depends on tag) via pruneTreesByIdList; otherwise does nothing.
+// @field Unknown +0x00 uint32_t tag
+void fn_005AF8B0(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    uint32_t tag = lift_field<uint32_t>(self, 0x00);
+
+    if (tag == 2) {
+        ext_005AEF00(self, base + 0x04, base + 0x10);
+    } else if (tag == 3) {
+        ext_005AEF00(self, base + 0x10, base + 0x04);
+    }
+}
+} // namespace lift_005AF8B0
