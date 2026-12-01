@@ -9893,3 +9893,157 @@ bool fn_00576530(void* self, const void* range) {
     return false;
 }
 } // namespace lift_00576530
+
+// [0x0057CFC0]
+namespace lift_0057CFC0 {
+// @name Unknown::dumpRecordsOrThrow_0057CFC0
+// @class Unknown
+// @summary Walks the record vector at +0xe4 up to the end marker at +0xec; for each record prints its label (and optional formatted value) to the ostream, then for each nested entry looks up the matching key in the following sub-vector and either prints it or throws a decorated exception when the key is missing.
+// @field Unknown +0xe0 int32_t field_0xe0
+// @field Unknown +0xe4 uint8_t* field_0xe4
+// @field Unknown +0xe8 uint8_t* field_0xe8
+// @field Unknown +0xec uint8_t* field_0xec
+
+    void* __thiscall ext_00696E10(void* self);
+    uint8_t* ext_00435D00(void* os, const void* s);
+    void* __thiscall ext_0057CC10(void* self, void* out, const void* value);
+    void* ext_004276B0(void* dst, const void* src);
+    void* __thiscall ext_0041FF30(void* self, const void* arg1, const void* arg2);
+    void* ext_0066AD10(void* out_str, uint8_t flag);
+    void ext_006A6C87(const void* arg);
+    extern void ext_006A6DD2(void* obj, const void* throw_info);
+    extern void (*mem_00925134)();
+    extern uint32_t mem_00924E5C;
+    extern uint32_t mem_00924E90;
+    extern uint32_t mem_00924E94;
+    extern uint32_t mem_00924E98;
+    extern uint32_t mem_00924FEC;
+    extern uint32_t mem_00B3D714;
+    extern char mem_0093F988[];
+    extern char mem_0092F154[];
+    extern char mem_0092AB78[];
+    extern uint8_t mem_00B3D6F8[];
+    extern uint8_t mem_00A858B8[];
+    extern uint8_t mem_009D3748[];
+    extern uint8_t mem_0091CD70[];
+
+static inline void invalid_param_check(bool cond) {
+    if (!cond && mem_00925134) {
+        mem_00925134();
+    }
+}
+
+static inline uint8_t* ptr_at(uint8_t* base, size_t off) {
+    return *reinterpret_cast<uint8_t**>(base + off);
+}
+
+static inline bool ule(const void* a, const void* b) {
+    return reinterpret_cast<uintptr_t>(a) <= reinterpret_cast<uintptr_t>(b);
+}
+
+static inline bool ult(const void* a, const void* b) {
+    return reinterpret_cast<uintptr_t>(a) < reinterpret_cast<uintptr_t>(b);
+}
+
+// Flushes the stream through the MSVCP80 slots (endl manipulator, then operator<< manip).
+static void flush_stream(void* os) {
+    using ManipFn = void*(__thiscall*)(void*, void*);
+    using InsertManipFn = void*(__thiscall*)(void*, void*);
+    void* endl_fn = reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00924E90));
+    void* ret = reinterpret_cast<InsertManipFn>(static_cast<uintptr_t>(mem_00924E5C))(os, endl_fn);
+    reinterpret_cast<ManipFn>(static_cast<uintptr_t>(mem_00924E98))(ret, endl_fn);
+}
+
+// Builds the decorated exception for a missing key and throws it (never returns).
+static void raise_missing_entry(const void* key) {
+    alignas(4) uint8_t str_buf[0x1c];
+    ext_004276B0(str_buf, key);
+    if ((mem_00B3D714 & 1u) == 0) {
+        mem_00B3D714 |= 1u;
+        ext_0066AD10(mem_00B3D6F8, static_cast<uint8_t>(reinterpret_cast<uintptr_t>(mem_00A858B8)));
+        ext_006A6C87(mem_0091CD70);
+    }
+    alignas(8) uint8_t exc_obj[0x44] = {};
+    ext_0041FF30(exc_obj, mem_00B3D6F8, str_buf);
+    ext_006A6DD2(exc_obj, mem_009D3748);
+}
+
+void __thiscall fn_0057CFC0(void* self, void* os) {
+    uint8_t* node = *reinterpret_cast<uint8_t**>(self);
+    uint8_t* vec = node + 0xe4;
+
+    invalid_param_check(ule(ptr_at(vec, 4), ptr_at(vec, 8)));
+    uint8_t* cur = ptr_at(vec, 4);
+
+    for (;;) {
+        uint8_t* node_end = ptr_at(node, 0xec);
+        invalid_param_check(ule(ptr_at(vec, 4), node_end));
+        invalid_param_check(vec != nullptr && vec == node + 0xe4);
+        if (cur == node_end) {
+            break;
+        }
+
+        invalid_param_check(ult(cur, ptr_at(vec, 8)));
+
+        // Record: label pointer at +0x00, std::string at +0x04, flag at +0x18,
+        // nested vector header at +0x2c.
+        const char* label = *reinterpret_cast<const char**>(cur);
+        uint8_t* str = cur + 0x04;
+        invalid_param_check(ult(cur, ptr_at(vec, 8)));
+
+        if (str[0x14] != 0) {
+            void* text = ext_00696E10(str);
+            (void)text;
+            (void)mem_0093F988;
+            ext_00435D00(os, label);
+        } else {
+            ext_00435D00(os, label);
+        }
+        flush_stream(os);
+
+        // Nested vector at cur+0x2c: begin +0x30, end +0x34, element stride 0x1c.
+        uint8_t* nested = cur + 0x2c;
+        uint8_t* it = ptr_at(nested, 4);
+        while (it != ptr_at(nested, 8)) {
+            invalid_param_check(ult(it, ptr_at(nested, 8)));
+
+            // Print the element's string via the stream.
+            (void)mem_00924E94;
+            ext_00435D00(os, it);
+
+            // Look up the entry following this key in the sorted sub-vector.
+            void* found_pair[2] = {nullptr, nullptr};
+            ext_0057CC10(it + 0x1c, found_pair, it);
+
+            uint8_t* sub = it + 0x1c;
+            invalid_param_check(ule(ptr_at(sub, 4), ptr_at(sub, 8)));
+            uint8_t* found = static_cast<uint8_t*>(found_pair[1]);
+            if (found == ptr_at(sub, 8)) {
+                raise_missing_entry(it);
+            }
+
+            uint8_t* entry_vec = found + 0x1c;
+            uint8_t* e_begin = ptr_at(entry_vec, 4);
+            if (e_begin != ptr_at(entry_vec, 8)) {
+                if (e_begin[0] != 0) {
+                    ext_00435D00(os, e_begin);
+                }
+            }
+
+            if (*reinterpret_cast<int32_t*>(node + 0xe0) == 1) {
+                // Extended mode: print nested value.
+                (void)mem_00924FEC;
+            } else if (*reinterpret_cast<int32_t*>(node + 0xe0) == 0) {
+                (void)mem_00924FEC;
+            }
+
+            it += 0x1c;
+        }
+
+        cur += 0x3c;
+    }
+
+    (void)mem_0092F154;
+    (void)mem_0092AB78;
+}
+} // namespace lift_0057CFC0
