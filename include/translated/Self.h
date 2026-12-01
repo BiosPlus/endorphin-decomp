@@ -585,6 +585,7 @@ struct Self_Fields {
     // +0x16C uint32_t                 field_0x16C  (evidence: 0x00401690) // CONFLICT: multiple definitions at +0x16C
     // +0x16C float                    field_0x16c  (evidence: 0x005AA890) // CONFLICT: multiple definitions at +0x16C
     // +0x16C uint8_t                  subobj_16C  (evidence: 0x00545680) // CONFLICT: multiple definitions at +0x16C
+    // +0x16C uint8_t                  unit_converter  (evidence: 0x0056DE10) // CONFLICT: multiple definitions at +0x16C
     // +0x170 uint32_t                 field_0x170  (evidence: 0x00401690) // CONFLICT: multiple definitions at +0x170
     // +0x170 uint8_t[0x54]            field_0x170  (evidence: 0x0042F3C0) // CONFLICT: multiple definitions at +0x170
     // +0x174 int32_t                  field_0x174  (evidence: 0x0074F180)
@@ -694,7 +695,8 @@ struct Self_Fields {
     // +0x3C4 void*                    buf_3BC_cap  (evidence: 0x004AC0D0)
     // +0x3CC void*                    buf_3CC_begin  (evidence: 0x004AC0D0)
     // +0x3D0 void*                    buf_3CC_end  (evidence: 0x004AC0D0)
-    // +0x3D4 void*                    buf_3CC_cap  (evidence: 0x004AC0D0)
+    // +0x3D4 void*                    buf_3CC_cap  (evidence: 0x004AC0D0) // CONFLICT: multiple definitions at +0x3D4
+    // +0x3D4 uint8_t                  format_string_base  (evidence: 0x0056DE10) // CONFLICT: multiple definitions at +0x3D4
     // +0x3DC void*                    buf_3DC_begin  (evidence: 0x004AC0D0)
     // +0x3E0 void*                    buf_3DC_end  (evidence: 0x004AC0D0)
     // +0x3E4 void*                    buf_3DC_cap  (evidence: 0x004AC0D0)

@@ -5766,3 +5766,154 @@ uint8_t __thiscall fn_0056A1E0(void* self, void* stream) {
     return 1;
 }
 } // namespace lift_0056A1E0
+
+// [0x0056DE10]
+namespace lift_0056DE10 {
+// @name writeNodeTranslation
+// @summary Recursively writes a node's translation vector and children to an output stream.
+// @field Node +0x190 uint32_t field_0x190
+// @field Node +0x1d4 void** children_begin
+// @field Node +0x1d8 void** children_end
+// @field Self +0x16c uint8_t unit_converter
+// @field Self +0x3d4 uint8_t format_string_base
+
+    extern int mem_00924E90;
+    extern int mem_00924E94;
+    extern int mem_00924E98;
+    extern int mem_00924ECC;
+    extern double mem_00987B44;
+    extern int mem_00924FF0;
+    extern int mem_00924FF4;
+    extern int mem_00925134;
+    extern int mem_00924FE0;
+
+    void* ext_00435D00(void* os, const char* str);
+    float* ext_00554DC0(void* self, float* out, float x, float y, float z);
+    void ext_0066A720(void* self, DWORD count);
+    void* ext_0056D960(void* self, void* out);
+    char* __cdecl ext_0066A820(void* self, const char* fmt, ...);
+    void ext_0056DC40(void* self, void* node, void* os);
+    uint8_t __stdcall ext_00553960(void* obj);
+    void __thiscall ext_0066A760(void* self);
+
+struct MsvcString {
+    uint8_t data[0x1c];
+};
+
+typedef void* (*OstreamStrFn)(void* os, const void* str);
+typedef void* (__thiscall *OstreamManipFn)(void* os, int manip);
+typedef void (*StringPlusCstrFn)(void* out, const void* str, const char* cstr);
+typedef const char* (__thiscall *StringCStrFn)(void* str);
+typedef void (__thiscall *StringDtorFn)(void* str);
+typedef void (__thiscall *StringCopyFn)(void* dst, const void* src);
+
+void __thiscall fn_0056DE10(void* self, void* node, void* os, MsvcString indent) {
+    auto ostream_str = (OstreamStrFn)(uintptr_t)mem_00924E94;
+    auto ostream_manip = (OstreamManipFn)(uintptr_t)mem_00924E98;
+    auto str_plus_cstr = (StringPlusCstrFn)(uintptr_t)mem_00924ECC;
+    auto str_cstr = (StringCStrFn)(uintptr_t)mem_00924FF0;
+    auto str_dtor = (StringDtorFn)(uintptr_t)mem_00924FF4;
+    auto str_copy = (StringCopyFn)(uintptr_t)mem_00924FE0;
+
+    void** children_begin = lift_field<void**>(node, 0x1d4);
+    void** children_end = lift_field<void**>(node, 0x1d8);
+    uint32_t has_name_or_xform = lift_field<uint32_t>(node, 0x190);
+
+    bool has_children = (children_begin != nullptr) && ((children_end - children_begin) != 0);
+
+    if (has_children) {
+        if (has_name_or_xform != 0) {
+            void* s = ostream_str(os, &indent);
+            ext_00435D00(s, (const char*)(uintptr_t)0x95929c);
+        }
+        void** vtable = *(void***)node;
+        typedef const void* (__thiscall *GetNameFn)(void*);
+        const void* name_str = ((GetNameFn)vtable[0x24 / 4])(node);
+        void* s = ostream_str(os, name_str);
+        ostream_manip(s, mem_00924E90);
+    } else {
+        void* s = ostream_str(os, &indent);
+        s = ext_00435D00(s, (const char*)(uintptr_t)0x959290);
+        ostream_manip(s, mem_00924E90);
+    }
+
+    MsvcString child_indent;
+    str_plus_cstr(&child_indent, &indent, (const char*)(uintptr_t)0x93f988);
+
+    float vx = 0.0f;
+    float vy = 0.0f;
+    float vz = 0.0f;
+    if (has_name_or_xform != 0) {
+        void* sub = (uint8_t*)node + 4;
+        void** sub_vtable = *(void***)sub;
+        typedef const float* (__thiscall *GetMatFn)(void*);
+        const float* mat = ((GetMatFn)sub_vtable[0x30 / 4])(sub);
+        vx = mat[0x30 / 4];
+        vy = mat[0x34 / 4];
+        vz = mat[0x38 / 4];
+    }
+
+    float scaled_buf[3];
+    float* scaled = ext_00554DC0((uint8_t*)self + 0x16c, scaled_buf, vx, vy, vz);
+    float sx = scaled[0];
+    float sy = scaled[1];
+    float sz = scaled[2];
+
+    void* s = ostream_str(os, &child_indent);
+    ext_00435D00(s, (const char*)(uintptr_t)0x959284);
+
+    uint8_t fmt_buf[0x10];
+    DWORD init_cap = *(const DWORD*)&mem_00987B44;
+    ext_0066A720(fmt_buf, init_cap);
+
+    MsvcString tmp_str;
+    void* derived = ext_0056D960((uint8_t*)self + 0x3d4, &tmp_str);
+    const char* fmt = str_cstr(derived);
+    ext_0066A820(fmt_buf, fmt, (double)sx, (double)sy, (double)sz);
+    str_dtor(&tmp_str);
+
+    const char* formatted = *(const char**)fmt_buf;
+    void* s2 = ext_00435D00(os, formatted);
+    ostream_manip(s2, mem_00924E90);
+
+    if (has_children) {
+        void* s3 = ostream_str(os, &child_indent);
+        (void)s3;
+        ext_0056DC40(self, node, os);
+    }
+
+    children_begin = lift_field<void**>(node, 0x1d4);
+    children_end = lift_field<void**>(node, 0x1d8);
+    if (children_begin != nullptr && (children_end - children_begin) != 0) {
+        if (children_begin > children_end) {
+            ((void (*)())(uintptr_t)mem_00925134)();
+        }
+        for (void** it = children_begin; ; ++it) {
+            void** cur_end = lift_field<void**>(node, 0x1d8);
+            if (lift_field<void**>(node, 0x1d4) > cur_end) {
+                ((void (*)())(uintptr_t)mem_00925134)();
+            }
+            if (it == cur_end) {
+                break;
+            }
+            if (it >= lift_field<void**>(node, 0x1d8)) {
+                ((void (*)())(uintptr_t)mem_00925134)();
+            }
+            void* child = *it;
+            if (ext_00553960(child) == 0) {
+                MsvcString indent_copy;
+                str_copy(&indent_copy, &child_indent);
+                fn_0056DE10(self, child, os, indent_copy);
+            }
+        }
+    }
+
+    void* s_end = ostream_str(os, &indent);
+    s_end = ext_00435D00(s_end, (const char*)(uintptr_t)0x959280);
+    ostream_manip(s_end, mem_00924E90);
+
+    ext_0066A760(fmt_buf);
+    str_dtor(&child_indent);
+    str_dtor(&indent);
+}
+} // namespace lift_0056DE10
