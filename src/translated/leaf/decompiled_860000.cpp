@@ -6725,3 +6725,55 @@ static int dispatchGlobalSlot18WithArg(int a1, int a2) {
     return ext_00857440(a1, a2, static_cast<int>(reinterpret_cast<uintptr_t>(buf)));
 }
 } // namespace lift_0086F240
+
+// [0x00860670]
+namespace lift_00860670 {
+// @name initNethaspNetwork
+// @summary Initializes NetHASP configuration and UDP/IPX broadcast sockets, returning 1 if at least one transport is active.
+
+    extern int32_t mem_00AB9878;
+    extern int32_t mem_00AB9880;
+    extern int32_t mem_00AB98A4;
+    extern int32_t mem_00AB98AC;
+    extern int32_t mem_00AB98EC;
+    extern const char mem_00ABAA40[];
+
+    void ext_0085DE10(void);
+    int32_t ext_0085DF30(const char* filename);
+    void ext_0085DE20(void);
+    int32_t ext_00860870(void);
+    uint32_t ext_00860700(void);
+
+extern int32_t fn_00860670(void) {
+    if (mem_00AB9878 == 0) {
+        mem_00AB9880 = 0;
+        mem_00AB98A4 = 0;
+    }
+
+    mem_00AB98EC = 1;
+    ext_0085DE10();
+
+    if (mem_00AB9878 == 0) {
+        return 0;
+    }
+
+    if (mem_00AB98AC == 0) {
+        ext_0085DF30(mem_00ABAA40);
+        if (mem_00AB98EC == 0x13) {
+            return 0;
+        }
+        ext_0085DE20();
+        mem_00AB98AC = 1;
+    }
+
+    ext_00860870();
+    ext_00860700();
+
+    if ((mem_00AB9880 + mem_00AB98A4) == 0) {
+        return 0;
+    }
+
+    mem_00AB98EC = 0;
+    return 1;
+}
+} // namespace lift_00860670
