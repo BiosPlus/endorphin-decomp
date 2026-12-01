@@ -9924,3 +9924,95 @@ void __thiscall fn_0040E8D0(void* self, uint32_t a1_unused, uint8_t* where, uint
     lift_field<uint8_t*>(self, 0x04) = newBuf;
 }
 } // namespace lift_0040E8D0
+
+// [0x00407220]
+namespace lift_00407220 {
+// @name Unknown::updateOrRefreshSelection_00407220
+// @class Unknown
+// @summary Refreshes the object via vfunc+0x8c when flag +0x688 is set; otherwise reads a listbox message result, rebuilds three CString/std::string values from the stored subobjects, and either refreshes the child at +0x570 or clears the flag.
+// @field Unknown +0x74 uint8_t field_0x74 // subobject passed to MFC thunk ord_3761
+// @field Unknown +0x190 void* field_0x190 // HWND used with SendMessageA(WM_USER+0x30B, 0, 0)
+// @field Unknown +0x2c0 uint8_t field_0x2c0 // subobject passed to MFC thunk ord_6067
+// @field Unknown +0x570 uint8_t field_0x570[0x110] // copy-assign target (272-byte object)
+// @field Unknown +0x684 uint32_t field_0x684 // cleared to 0 before fn_00405080
+// @field Unknown +0x688 uint8_t field_0x688 // mode flag: nonzero takes the vfunc path, set to 1 on the refresh path
+
+extern int32_t __cdecl ext_00468180(void);
+uint32_t __thiscall ext_00468660(void* self);
+void __thiscall ext_00405410(void* self);
+void __thiscall ext_00405730(void* self, int32_t value);
+void __thiscall ext_006A5F4A(void* self, void* arg);
+extern int32_t __cdecl ext_00594000(void);
+void* __thiscall ext_0047A6C0(void* self, const void* key);
+void* __thiscall ext_00417990(void* self, void* a1, void* a2, uint32_t a3);
+int32_t __thiscall ext_006A5FA4(void* self);
+void __thiscall ext_006A5F50(void* self, const char* s);
+uint8_t* __thiscall ext_00406FC0(uint8_t* self, const uint8_t* other);
+void __thiscall ext_00405080(void* self);
+void __thiscall ext_00417CD0(void* self);
+
+// Win32/MFC/MSVCP imports called through their IAT slots.
+extern void* (__thiscall *mem_009242FC)(void* self);                  // MFC80 ord_310 CString::CString()
+extern const char* (__thiscall *mem_00924300)(void* self);            // MFC80 ord_876 CString::operator const char*()
+extern void (__thiscall *mem_00924FE4)(void* self, const char* s);    // MSVCP80 std::string::string(const char*)
+extern void* (__thiscall *mem_009242F0)(void* self, const char* s);   // MFC80 ord_304 CString ctor from const char*
+extern void (__thiscall *mem_009242F4)(void* self);                   // MFC80 ord_578 CString::~CString()
+extern void (__thiscall *mem_00924FF4)(void* self);                   // MSVCP80 std::string::~string()
+extern int32_t (__stdcall *mem_00925694)(void* hWnd, uint32_t msg, uintptr_t wp, intptr_t lp); // USER32 SendMessageA
+extern const char mem_00928B5D[];   // empty-string literal
+extern const char mem_0092A0C8[];   // literal passed to ord_6067
+
+void __thiscall fn_00407220(void* self) {
+    uint8_t* self_b = static_cast<uint8_t*>(self);
+
+    int32_t val = ext_00468180();
+    if (*reinterpret_cast<uint8_t*>(self_b + 0x688) != 0) {
+        void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(val)));
+        uint32_t inner = ext_00468660(obj);
+        void* p = reinterpret_cast<void*>(static_cast<uintptr_t>(inner));
+        void** vtbl = *reinterpret_cast<void***>(p);
+        reinterpret_cast<void(__thiscall*)(void*)>(vtbl[0x8c / 4])(p);
+        ext_00405410(self);
+        return;
+    }
+
+    // Frame locals; offsets mirror the original esp-relative layout.
+    alignas(8) uint8_t frame[0x950];
+    uint8_t* cs = frame + 0x0c;
+    uint8_t* key4 = frame + 0x14;
+    uint8_t* str = frame + 0x18;
+    uint8_t* sub10 = frame + 0x10;
+    uint8_t* sub30 = frame + 0x30;
+    uint8_t* dlg = frame + 0x3c;
+
+    int32_t sendRes = mem_00925694(*reinterpret_cast<void**>(self_b + 0x190), 0x130b, 0, 0);
+    ext_00405730(self, sendRes);
+
+    mem_009242FC(cs);
+    ext_006A5F4A(self_b + 0x74, cs);
+    const char* text = mem_00924300(cs);
+    mem_00924FE4(str, text);
+
+    uint8_t* g = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_00594000())));
+    uint8_t* ctl = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(g + 0x26c)));
+    void* node = ext_0047A6C0(ctl, key4);
+    void* ret304 = mem_009242F0(key4, mem_00928B5D);
+    ext_00417990(dlg, node, ret304, 0);
+
+    mem_009242F4(sub10);
+
+    int32_t ok = ext_006A5FA4(sub30);
+    if (ok == 1) {
+        uint8_t* node_b = static_cast<uint8_t*>(node);
+        ext_00406FC0(self_b + 0x570, node_b + 0x16c);
+        *reinterpret_cast<uint8_t*>(self_b + 0x688) = 1;
+        ext_006A5F50(self_b + 0x2c0, mem_0092A0C8);
+        *reinterpret_cast<uint32_t*>(self_b + 0x684) = 0;
+        ext_00405080(self);
+    }
+
+    ext_00417CD0(sub30);
+    mem_00924FF4(key4);
+    mem_009242F4(cs);
+}
+} // namespace lift_00407220
