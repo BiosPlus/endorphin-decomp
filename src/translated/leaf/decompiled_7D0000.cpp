@@ -7149,3 +7149,17 @@ void fn_007D71D0(
     lift_field<int32_t>(out_buffers, 0x9c) = a16_rows;
 }
 } // namespace lift_007D71D0
+
+// [0x007D8E80]
+namespace lift_007D8E80 {
+// @name RigidBody_integrateAndBuildTransformsThunk
+// @summary Forwards rigid body integration and transform matrix building to RigidBody_integrateAndBuildTransforms.
+
+
+extern void ext_007D8970(void** bodies, void* out_matrices, uint32_t count, float dt);
+
+extern void fn_007D8E80(void** bodies, void* out_matrices, uint32_t count, float dt)
+{
+    ext_007D8970(bodies, out_matrices, count, dt);
+}
+} // namespace lift_007D8E80
