@@ -5462,3 +5462,145 @@ extern void* sub_007D6DD0(void* self, int32_t arg1, int32_t arg2, int32_t arg3) 
     return base;
 }
 } // namespace lift_007D6DD0
+
+// [0x007D66B0]
+namespace lift_007D66B0 {
+// @name sub_007D66B0
+// @summary Integrates body transforms, updates joint/constraint body indices, and invokes solver callbacks across a range.
+// @field SolverGroup +0x00 void** field_0x00
+// @field SolverGroup +0x04 int32_t* field_0x04
+// @field SolverGroup +0x08 int32_t* field_0x08
+// @field SolverGroup +0x14 void** field_0x14
+// @field SolverGroup +0x18 int32_t* field_0x18
+// @field SolverGroup +0x1c int32_t* field_0x1c
+
+
+void __cdecl ext_007CDB20(void* ctx);
+void __cdecl ext_007D64B0(void* obj, float dt, void* vec);
+void __cdecl ext_007CA260(const void* src, void* dst);
+void __cdecl ext_007CDBC0(void* ctx);
+void* __cdecl ext_007D8710(void* self);
+void __cdecl ext_007CDB70(void* ctx);
+int32_t* ext_007D6660(int32_t eax, void* esi);
+
+uint32_t __cdecl fn_007D66B0(
+    void* obj,
+    int32_t startIdx,
+    int32_t endIdx,
+    float dt,
+    void* vec,
+    const float* params,
+    uint8_t* outTransforms,
+    void* solverCtx,
+    void* arg8,
+    void* arg9) {
+    (void)arg8;
+    float localPair[2];
+    localPair[0] = params[1];
+    localPair[1] = params[2];
+
+    uint32_t maxResult = 0;
+
+    ext_007CDB20(solverCtx);
+
+    int32_t* field_0x18 = lift_field<int32_t*>(obj, 0x18);
+    void** field_0x14 = lift_field<void**>(obj, 0x14);
+    int32_t baseBodyIdx = field_0x18[startIdx];
+    void* firstBody = field_0x14[baseBodyIdx];
+    uint32_t curVal = lift_field<uint32_t>(firstBody, 0x1bc);
+
+    if (startIdx >= endIdx) {
+        return 0;
+    }
+
+    int32_t idx = startIdx;
+    while (idx < endIdx) {
+        int32_t* field_0x04 = lift_field<int32_t*>(obj, 0x04);
+        void** field_0x00 = lift_field<void**>(obj, 0x00);
+        int32_t* field_0x08 = lift_field<int32_t*>(obj, 0x08);
+        field_0x18 = lift_field<int32_t*>(obj, 0x18);
+        field_0x14 = lift_field<void**>(obj, 0x14);
+        int32_t* field_0x1c = lift_field<int32_t*>(obj, 0x1c);
+
+        int32_t startJoint = field_0x04[idx];
+        void** joints = &field_0x00[startJoint];
+        int32_t jointCount = field_0x08[idx];
+
+        int32_t bodyStart = field_0x18[idx];
+        void** bodies = &field_0x14[bodyStart];
+        int32_t bodyCount = field_0x1c[idx];
+
+        if (bodyCount > 0) {
+            uint8_t* outPtr = outTransforms + ((bodyStart - baseBodyIdx) << 6);
+            for (int32_t i = 0; i < bodyCount; ++i) {
+                void* body = bodies[i];
+                ext_007D64B0(body, dt, vec);
+                body = bodies[i];
+                ext_007CA260(static_cast<const uint8_t*>(body) + 0x110, outPtr);
+
+                body = bodies[i];
+                const float* fbody = static_cast<const float*>(body);
+                float* fout = reinterpret_cast<float*>(outPtr + 0x30);
+                fout[0] = fbody[0x120 / 4] * fbody[0x174 / 4] + fbody[0x110 / 4] * fbody[0x170 / 4] +
+                          fbody[0x130 / 4] * fbody[0x178 / 4] + fbody[0x140 / 4];
+                fout[1] = fbody[0x124 / 4] * fbody[0x174 / 4] + fbody[0x114 / 4] * fbody[0x170 / 4] +
+                          fbody[0x134 / 4] * fbody[0x178 / 4] + fbody[0x144 / 4];
+                fout[2] = fbody[0x128 / 4] * fbody[0x174 / 4] + fbody[0x118 / 4] * fbody[0x170 / 4] +
+                          fbody[0x138 / 4] * fbody[0x178 / 4] + fbody[0x148 / 4];
+
+                outPtr += 0x40;
+            }
+        }
+
+        for (int32_t i = 0; i < jointCount; ++i) {
+            void* joint = joints[i];
+            void* bodyA = lift_field<void*>(joint, 0x94);
+            if (!bodyA) {
+                lift_field<int32_t>(joint, 0xb4) = -1;
+            } else {
+                int32_t idxA = lift_field<int32_t>(bodyA, 0x1bc) - baseBodyIdx;
+                lift_field<int32_t>(joint, 0xb4) = idxA;
+            }
+
+            void* bodyB = lift_field<void*>(joint, 0x98);
+            if (!bodyB) {
+                lift_field<int32_t>(joint, 0xb8) = -1;
+            } else {
+                int32_t idxB = lift_field<int32_t>(bodyB, 0x1bc) - baseBodyIdx;
+                lift_field<int32_t>(joint, 0xb8) = idxB;
+            }
+        }
+
+        if (jointCount > 0) {
+            ext_007CDBC0(solverCtx);
+            for (int32_t i = 0; i < jointCount; ++i) {
+                void* joint = joints[i];
+                void* ret = ext_007D8710(joint);
+                if (ret) {
+                    lift_field<int32_t>(ret, 0x160) = 1;
+                }
+                joint = joints[i];
+                typedef void(__cdecl * JointFn)(void* ctx, void* joint, const float* params, int32_t bodyCount,
+                                                float* localPair, void* arg9);
+                JointFn fn = lift_field<JointFn>(joint, 0xa0);
+                fn(solverCtx, joint, params, bodyCount, localPair, arg9);
+            }
+
+            ext_007CDB70(solverCtx);
+            int32_t count80 = lift_field<int32_t>(solverCtx, 0x80);
+            uint32_t* arr7c = lift_field<uint32_t*>(solverCtx, 0x7c);
+            curVal = arr7c[count80 - 1];
+            if (lift_field<int32_t>(obj, 0x10) != 0) {
+                ext_007D6660(static_cast<int32_t>(curVal), obj);
+            }
+        }
+
+        if (curVal > maxResult) {
+            maxResult = curVal;
+        }
+        ++idx;
+    }
+
+    return maxResult;
+}
+} // namespace lift_007D66B0
