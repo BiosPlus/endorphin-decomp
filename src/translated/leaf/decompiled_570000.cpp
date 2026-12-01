@@ -8850,3 +8850,80 @@ void __thiscall fn_00573A40(void* self, [[maybe_unused]] std::uint32_t hiddenArg
     lift_field<std::uint8_t*>(self, 0x0C) = newBuf + newCap * kElemSize;
 }
 } // namespace lift_00573A40
+
+// [0x00573D40] sub_00573D40 (177 bytes)
+namespace lift_00573D40 {
+// Known callee 0x00573A40: Unknown::insertCopiesOf48ByteElement (Inserts `count` copies of the 0x30-byte element at *value before pos in a begin/end/cap vector, reallocating with geometric growth when capacity is short; throws if the result would exceed max size.)
+extern void ext_00573A40(void* self, std::uint32_t hiddenArg0, std::uint8_t* pos, std::uint32_t count, const void* value);
+extern int mem_00925134; // MSVCR80!_invalid_parameter_noinfo IAT slot
+
+// @name Unknown::insertOneAndGetIterator
+// @class Unknown
+// @summary Inserts one 0x30-byte element at pos (validated against owner) into the begin/end vector and writes {self, iterator} to out.
+// @field Unknown +0x04 uint8_t* begin
+// @field Unknown +0x08 uint8_t* end
+
+namespace {
+
+constexpr std::intptr_t kElemSize = 0x30; // 48-byte elements
+
+inline std::uintptr_t addr(const void* p) {
+    return reinterpret_cast<std::uintptr_t>(p);
+}
+
+// The original calls the CRT invalid-parameter slot on every invariant failure.
+// Call through the IAT slot pointer; abort if it ever returns.
+[[noreturn]] void invalid_param() {
+    using InvalidParamFn = void (*)();
+    auto fn = *reinterpret_cast<InvalidParamFn*>(&mem_00925134);
+    if (fn != nullptr) {
+        fn();
+    }
+    std::abort();
+}
+
+} // namespace
+
+void fn_00573D40(void* self, void* out, void* owner, uint8_t* pos, const void* value) {
+    // Phase 1: compute the insertion index of pos relative to begin.
+    uint8_t* begin = lift_field<uint8_t*>(self, 0x04);
+    std::intptr_t index = 0;
+
+    if (begin != nullptr) {
+        uint8_t* end = lift_field<uint8_t*>(self, 0x08);
+        std::intptr_t count = (static_cast<std::intptr_t>(addr(end)) -
+                               static_cast<std::intptr_t>(addr(begin))) / kElemSize;
+        if (count != 0) {
+            if (addr(begin) > addr(end)) {
+                invalid_param(); // range invariant violated
+            }
+            if (owner == nullptr || owner != self) {
+                invalid_param(); // owner must be the container itself
+            }
+            index = (static_cast<std::intptr_t>(addr(pos)) -
+                     static_cast<std::intptr_t>(addr(begin))) / kElemSize;
+        }
+    }
+
+    // Phase 2: perform the insertion of one element before pos.
+    ext_00573A40(self, static_cast<std::uint32_t>(addr(owner)), pos, 1, value);
+
+    // Phase 3: re-read the range and rebuild the iterator from the index.
+    uint8_t* new_begin = lift_field<uint8_t*>(self, 0x04);
+    uint8_t* new_end = lift_field<uint8_t*>(self, 0x08);
+    if (addr(new_begin) > addr(new_end)) {
+        invalid_param();
+    }
+
+    uint8_t* result = reinterpret_cast<uint8_t*>(
+        addr(new_begin) + static_cast<std::uintptr_t>(index * kElemSize));
+    if (addr(result) > addr(new_end) || addr(result) < addr(new_begin)) {
+        invalid_param();
+    }
+
+    // Write {self, iterator} to out.
+    auto* out_bytes = static_cast<uint8_t*>(out);
+    *reinterpret_cast<void**>(out_bytes + 0x00) = self;
+    *reinterpret_cast<uint8_t**>(out_bytes + 0x04) = result;
+}
+} // namespace lift_00573D40
