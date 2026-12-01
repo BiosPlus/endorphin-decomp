@@ -7985,3 +7985,121 @@ void fn_0065E150(void* self, void* arg) {
     }
 }
 } // namespace lift_0065E150
+
+// [0x0065E530]
+namespace lift_0065E530 {
+// @name Unknown::appendAndUpdateNodes_0065E530
+// @class Unknown
+// @summary Appends arg's source value to the vector at +0x50, then resizes each list node's 8-byte vector at node+0x5c to that size and writes the new element at the appended index.
+// @field Unknown +0x54 void* field_0x54
+// @field Unknown +0x58 void* field_0x58
+// @field Unknown +0x64 void* field_0x64
+// @field Unknown +0x74 void* field_0x74
+// @field Unknown +0x78 uint32_t field_0x78
+
+struct Vec8Val {
+    uint32_t words[2];
+};
+
+struct PairSlot {
+    uint32_t obj;
+    uint32_t value;
+};
+
+extern void ext_0041A920(void* self, uint32_t valuePtr);
+extern void* ext_0041CF00(void* self, void* src);
+extern void ext_004ED7D0(void* self, uint32_t count, Vec8Val val);
+extern void (*mem_00925134)();
+extern uint32_t mem_00B599BC;
+
+typedef uint32_t (__thiscall* VFn0)(void*);
+typedef void (__thiscall* VFn30)(void*, void*);
+typedef uint32_t* (__thiscall* VFn28)(void*, void*, void*);
+
+uint32_t __thiscall fn_0065E530(void* self, uint32_t arg0) {
+    uint8_t* edi = (uint8_t*)self;
+    uint8_t* vecA = edi + 0x50;
+
+    uint32_t index = 0;
+    uint32_t beginA = lift_field<uint32_t>(edi, 0x54);
+    if (beginA != 0) {
+        int32_t spanA = (int32_t)lift_field<uint32_t>(edi, 0x58) - (int32_t)beginA;
+        index = (uint32_t)(spanA >> 2);
+    }
+
+    uint32_t argLocal = arg0;
+    ext_0041A920(vecA, (uint32_t)(uintptr_t)&argLocal);
+
+    uint8_t* sentinel = (uint8_t*)(uintptr_t)lift_field<uint32_t>(edi, 0x64);
+    uint32_t head = *(uint32_t*)sentinel;
+    uint8_t* ebp = edi + 0x60;
+    uint32_t f74 = lift_field<uint32_t>(edi, 0x74);
+    if (f74 == 0 || f74 != (uint32_t)(uintptr_t)ebp) {
+        mem_00925134();
+    }
+
+    if (lift_field<uint32_t>(edi, 0x78) == head) {
+        return index;
+    }
+
+    void* srcObj = (void*)(uintptr_t)arg0;
+    uint32_t* srcVtable = *(uint32_t**)srcObj;
+    VFn0 srcFn = (VFn0)(uintptr_t)srcVtable[0];
+    uint32_t srcVal = srcFn(srcObj);
+
+    PairSlot pair = {0, 0};
+    ext_0041CF00((void*)&pair, (void*)(uintptr_t)srcVal);
+
+    uint32_t count = 0;
+    uint32_t beginA2 = lift_field<uint32_t>(edi, 0x54);
+    if (beginA2 != 0) {
+        int32_t spanA2 = (int32_t)lift_field<uint32_t>(edi, 0x58) - (int32_t)beginA2;
+        count = (uint32_t)(spanA2 >> 2);
+    }
+
+    Vec8Val val = {{0, 0}};
+    void* slotVal = (void*)&val;
+
+    uint8_t* cur = (uint8_t*)(uintptr_t)*(uint32_t*)sentinel;
+    while (cur != sentinel) {
+        uint8_t* vec = cur + 0x5c;
+        val = Vec8Val{{0, mem_00B599BC}};
+        ext_004ED7D0((void*)vec, count, val);
+
+        uint32_t vbegin = lift_field<uint32_t>(vec, 0x04);
+        int32_t vspan = (int32_t)lift_field<uint32_t>(vec, 0x08) - (int32_t)vbegin;
+        if (vbegin == 0 || index >= (uint32_t)(vspan >> 3)) {
+            mem_00925134();
+        }
+
+        uint8_t* elem = (uint8_t*)(uintptr_t)vbegin + (uintptr_t)index * 8;
+
+        uint32_t oldObj = lift_field<uint32_t>(elem, 0x04);
+        if (oldObj != 0) {
+            uint32_t* oldVtable = *(uint32_t**)(uintptr_t)oldObj;
+            VFn30 oldFn = (VFn30)(uintptr_t)oldVtable[30];
+            oldFn((void*)(uintptr_t)oldObj, (void*)elem);
+        }
+        lift_field<uint32_t>(elem, 0x04) = pair.obj;
+
+        if (pair.obj != 0) {
+            uint32_t* pairVtable = *(uint32_t**)(uintptr_t)pair.obj;
+            VFn28 pairFn = (VFn28)(uintptr_t)pairVtable[28];
+            uint32_t* r = pairFn((void*)(uintptr_t)pair.obj, &slotVal, &slotVal);
+            lift_field<uint32_t>(elem, 0x00) = *r;
+        } else {
+            lift_field<uint32_t>(elem, 0x00) = 0;
+        }
+
+        cur = (uint8_t*)(uintptr_t)*(uint32_t*)cur;
+    }
+
+    if (pair.obj != 0) {
+        uint32_t* pairVtable = *(uint32_t**)(uintptr_t)pair.obj;
+        VFn30 pairRelease = (VFn30)(uintptr_t)pairVtable[30];
+        pairRelease((void*)(uintptr_t)pair.obj, &slotVal);
+    }
+
+    return index;
+}
+} // namespace lift_0065E530
