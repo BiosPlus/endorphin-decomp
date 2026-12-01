@@ -7106,3 +7106,158 @@ void __thiscall fn_00596F00(void* self) {
     lift_field<uint32_t>(self, 0xf4) = 4u;
 }
 } // namespace lift_00596F00
+
+// [0x00599C40]
+namespace lift_00599C40 {
+// @name Unknown::advanceToStage_00599C40
+// @class Unknown
+// @summary Advances the object through initialization/build stages 1..6 up to the requested target stage.
+// @field Unknown +0xF4 int32_t field_0xf4
+// @field Unknown +0xFC uint8_t field_0xfc
+// @field Unknown +0x168 uint8_t field_0x168
+// @field Unknown +0x238 uint32_t field_0x238
+// @field Unknown +0x23C uint32_t field_0x23c
+// @field Unknown +0x240 uint32_t field_0x240
+// @field Unknown +0x26C void* field_0x26c
+
+extern void __thiscall ext_00596C50(void* self);
+extern void __thiscall ext_00662120(void* self);
+extern void __thiscall ext_0065D110(void* self);
+extern void __thiscall ext_00598970(void* self);
+extern void __thiscall ext_00598A90(void* self);
+extern void __thiscall ext_006620E0(void* self);
+extern uint32_t* __thiscall ext_00489320(uint32_t* self, uint32_t* out);
+extern void* __thiscall ext_004FB660(void* self, std::string name);
+extern void __thiscall ext_005A17D0(void* self, void* arg1, uint32_t arg2);
+extern void __thiscall ext_00596F00(void* self);
+extern void __fastcall ext_005945D0(void* self);
+extern void ext_00596A30(uint32_t* out, uint32_t unused1, const uint32_t* begin, uint32_t unused2, const uint32_t* end, void* cb, uint32_t base);
+extern void __thiscall ext_00594020(void* self, int32_t value);
+
+extern uint8_t mem_00A85D54;
+extern void (*mem_00925134)();
+extern uint32_t mem_00924FE0;
+extern uint32_t mem_00B40640;
+
+void __thiscall fn_00599C40(void* self, int32_t targetStage) {
+    uint32_t state = lift_field<uint32_t>(self, 0xF4);
+    switch (state) {
+        case 1: {
+            ext_00596C50(self);
+            if (targetStage == 2) {
+                return;
+            }
+            [[fallthrough]];
+        }
+        case 2: {
+            void* sub168 = static_cast<uint8_t*>(self) + 0x168;
+            ext_00662120(sub168);
+
+            void* subFC = static_cast<uint8_t*>(self) + 0xFC;
+            ext_0065D110(subFC);
+
+            ext_00598970(self);
+            ext_00598A90(self);
+
+            mem_00A85D54 = 1;
+            ext_006620E0(sub168);
+            mem_00A85D54 = 0;
+
+            ext_0065D110(subFC);
+
+            uint32_t cursor[2] = {0, 0};
+            uint32_t* vec238 = reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(self) + 0x238);
+            ext_00489320(vec238, cursor);
+
+            uint32_t* owner = reinterpret_cast<uint32_t*>(cursor[0]);
+            uint32_t* it = reinterpret_cast<uint32_t*>(cursor[1]);
+
+            for (;;) {
+                uint32_t* endPtr = reinterpret_cast<uint32_t*>(lift_field<uintptr_t>(self, 0x240));
+                uint32_t* beginPtr = reinterpret_cast<uint32_t*>(lift_field<uintptr_t>(self, 0x23C));
+                if (beginPtr > endPtr) {
+                    mem_00925134();
+                }
+                if (owner == nullptr || owner != vec238) {
+                    mem_00925134();
+                }
+                if (it == endPtr) {
+                    break;
+                }
+                if (owner == nullptr || reinterpret_cast<uintptr_t>(it) >= owner[2]) {
+                    mem_00925134();
+                }
+
+                void* elem = reinterpret_cast<void*>(*it);
+                void* elemSub = static_cast<uint8_t*>(elem) + 0x4;
+                using GetNameFn = const std::string& (__thiscall*)(void*);
+                void** vtable = *reinterpret_cast<void***>(elemSub);
+                GetNameFn getName = reinterpret_cast<GetNameFn>(vtable[0x24 / sizeof(void*)]);
+                const std::string& name = getName(elemSub);
+
+                void* obj26C = lift_field<void*>(self, 0x26C);
+                (void)mem_00924FE0;
+                void* lookup = ext_004FB660(static_cast<uint8_t*>(obj26C) + 0x524, name);
+
+                if (reinterpret_cast<uintptr_t>(it) >= owner[2]) {
+                    mem_00925134();
+                }
+                ext_005A17D0(reinterpret_cast<void*>(*it), lookup, mem_00B40640);
+
+                if (reinterpret_cast<uintptr_t>(it) >= owner[2]) {
+                    mem_00925134();
+                }
+                ++it;
+            }
+
+            if (targetStage == 3) {
+                return;
+            }
+            [[fallthrough]];
+        }
+        case 3: {
+            ext_00596F00(self);
+            if (targetStage == 4) {
+                return;
+            }
+            [[fallthrough]];
+        }
+        case 4: {
+            void* obj26C = lift_field<void*>(self, 0x26C);
+            uint32_t base = lift_field<uint32_t>(obj26C, 0x38);
+            uint32_t* vec30 = reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(obj26C) + 0x30);
+
+            if (vec30[1] > base) {
+                mem_00925134();
+            }
+            uint32_t beginVal = vec30[1];
+            if (beginVal > vec30[2]) {
+                mem_00925134();
+            }
+
+            uint32_t outPair[2] = {0, 0};
+            ext_00596A30(
+                outPair,
+                static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec30)),
+                reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(beginVal)),
+                static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec30)),
+                reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(base)),
+                reinterpret_cast<void*>(&ext_005945D0),
+                0
+            );
+
+            ext_00594020(self, 5);
+            if (targetStage == 5) {
+                return;
+            }
+            [[fallthrough]];
+        }
+        case 5: {
+            ext_00594020(self, 6);
+            break;
+        }
+        default:
+            break;
+    }
+}
+} // namespace lift_00599C40
