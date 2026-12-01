@@ -6967,3 +6967,20 @@ int32_t __thiscall fn_0072A720(void* self, void* arg) {
     return static_cast<int32_t>(esi);
 }
 } // namespace lift_0072A720
+
+// [0x0072B2D0] sub_0072B2D0 (32 bytes)
+namespace lift_0072B2D0 {
+// Known callee 0x006FE010: Unknown::rebuildChildArrayForwarder_006FE010 (Forwards its first stack argument to Unknown::rebuildChildArray (006FE020) with the same this pointer, then returns.)
+extern void ext_006FE010(void* self, void* arg);
+
+// @name Unknown::forwardRebuildChildArrayUsingField8
+// @class Unknown
+// @summary Calls the rebuildChildArray forwarder (006FE010) with this and the stack argument, then returns this.
+// @field Unknown +0x08 uint32_t field_0x08
+void* fn_0072B2D0(void* self, void* arg) {
+    // Original: push esi; mov esi,ecx; push [esi+8]; push arg; mov ecx,esi; call 006FE010; mov eax,esi; pop esi; ret 4.
+    // The callee's second stack word ([esi+8]) is never consumed by its body, so it is not passed here.
+    ext_006FE010(self, arg);
+    return self;
+}
+} // namespace lift_0072B2D0
