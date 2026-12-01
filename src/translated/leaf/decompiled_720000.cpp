@@ -6852,3 +6852,43 @@ void fn_00723B30(void* self) {
     obj[0xf48] = 0;
 }
 } // namespace lift_00723B30
+
+// [0x00722F80]
+namespace lift_00722F80 {
+extern uint8_t mem_00996808[];
+extern uint8_t ext_00723920(void* self);
+extern void __fastcall ext_007641C0(void* self);
+extern void __thiscall ext_00782D20(void* self);
+extern void __thiscall ext_006B9D70(void* self);
+extern void __thiscall ext_006D2160(void* self);
+
+// @name Unknown::ctor_00722F80
+// @class Unknown
+// @summary Constructor that installs the vtable, finalizes the +0x10 child, then initializes ten embedded subobjects in reverse order.
+// @field Unknown +0x00 const uint8_t* vtable
+// @field Unknown +0x18 void* field_0x18
+// @field Unknown +0x64 void* field_0x64
+// @field Unknown +0xB0 void* field_0xB0
+// @field Unknown +0xFC void* field_0xFC
+// @field Unknown +0x148 void* field_0x148
+// @field Unknown +0x194 void* field_0x194
+// @field Unknown +0x1AC void* field_0x1AC
+// @field Unknown +0x1EC void* field_0x1EC
+// @field Unknown +0x238 void* field_0x238
+// @field Unknown +0xEF0 void* field_0xEF0
+void __thiscall sub_00722F80(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+    *reinterpret_cast<const uint8_t**>(base) = mem_00996808;
+    ext_00723920(self);
+    ext_007641C0(base + 0xEF0);
+    ext_00782D20(base + 0x238);
+    ext_006B9D70(base + 0x1EC);
+    ext_006D2160(base + 0x1AC);
+    ext_006D2160(base + 0x194);
+    ext_006B9D70(base + 0x148);
+    ext_006B9D70(base + 0xFC);
+    ext_006B9D70(base + 0xB0);
+    ext_006B9D70(base + 0x64);
+    ext_006B9D70(base + 0x18);
+}
+} // namespace lift_00722F80
