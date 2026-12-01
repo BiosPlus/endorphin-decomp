@@ -4473,3 +4473,30 @@ void fn_007A7320(void* list, uint32_t key, void* valuePtr) {
     lift_field<uint32_t>(data, 0x00) = lift_field<uint32_t>(valuePtr, 0x00);
 }
 } // namespace lift_007A7320
+
+// [0x007AF360]
+namespace lift_007AF360 {
+// @name TIFFFlush
+// @summary Flushes the TIFF stream and writes the current directory if dirty.
+// @field TIFF +0x08 uint32_t field_0x08
+// @field TIFF +0x0C uint8_t field_0x0C
+
+
+extern uint32_t ext_007AF3A0(void* tif);
+extern uint32_t ext_007B9660(void* tif);
+
+extern uint32_t fn_007AF360(void* tif) {
+    if (lift_field<uint32_t>(tif, 0x08) == 0) {
+        return 1;
+    }
+    if (ext_007AF3A0(tif) == 0) {
+        return 0;
+    }
+    if ((lift_field<uint8_t>(tif, 0x0C) & 0x08) != 0) {
+        if (ext_007B9660(tif) == 0) {
+            return 0;
+        }
+    }
+    return 1;
+}
+} // namespace lift_007AF360

@@ -9,7 +9,9 @@
 namespace lifted_layout {
 struct TIFF_Fields {
     // +0x0   uint32_t                 field_0x00  (evidence: 0x00798150, 0x007BAB60)
-    // +0xC   uint32_t                 field_0x0c  (evidence: 0x007BAB60)
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x007AF360)
+    // +0xC   uint8_t                  field_0x0C  (evidence: 0x007AF360) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint32_t                 field_0x0c  (evidence: 0x007BAB60) // CONFLICT: multiple definitions at +0xC
     // +0x10  uint32_t                 field_0x10  (evidence: 0x007BAB60)
     // +0x28  uint32_t                 image_length  (evidence: 0x00798150)
     // +0x40  uint8_t                  tif_samplesperpixel_shift  (evidence: 0x007BA3E0)
