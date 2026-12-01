@@ -7937,3 +7937,246 @@ void __thiscall fn_004E3660(void* self, void* arg1, void* arg2, void* arg3) {
     ext_005B1870(geom1);
 }
 } // namespace lift_004E3660
+
+// [0x004E3F20] sub_004E3F20 (1071 bytes)
+namespace lift_004E3F20 {
+// @name Unknown::resolveAndPopulateSubobjects_004E3F20
+// @class Unknown
+// @summary Clears subobject lists, copies record from a1, and resolves/populates subobjects from a1's list matching a2.
+// @field Unknown +0x10 uint8_t[16] field_0x10
+// @field Unknown +0x20 uint8_t[16] field_0x20
+// @field Unknown +0x30 uint32_t field_0x30
+// @field Unknown +0x34 uint32_t field_0x34
+
+
+extern void ext_004E3AB0(void* self);
+extern void ext_004DE330(void* self, const void* src);
+extern void* ext_00660A50();
+extern void ext_00664560(void* src, void* delim, void* dstA, void* dstB);
+extern void ext_00664680(void* src, void* delim, void* dstA, void* dstB);
+extern void ext_0041A920(void* self, const void* valuePtr);
+extern void ext_004E3D30(void* self, const void* value);
+extern void ext_00519CF0(void* self);
+extern void ext_00673C20(void* iter);
+
+extern uintptr_t mem_00925134;
+extern uintptr_t mem_00B40640;
+extern uintptr_t mem_00924FE8;
+extern uintptr_t mem_00924FE4;
+extern uintptr_t mem_00924FF4;
+extern uintptr_t mem_00B599BC;
+
+namespace {
+
+inline uint32_t w32(const void* base, ptrdiff_t off) {
+    return lift_field<uint32_t>(base, off);
+}
+
+inline void* gp(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+inline uint32_t gu(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+inline void invalidParam() {
+    reinterpret_cast<void (*)()>(mem_00925134)();
+}
+
+struct MsvcString {
+    uint8_t data[28];
+};
+
+inline void strDefaultCtor(MsvcString* s) {
+    reinterpret_cast<void (__thiscall*)(void*)>(mem_00924FE8)(s);
+}
+
+inline void strCstrCtor(MsvcString* s, const char* cstr) {
+    reinterpret_cast<void (__thiscall*)(void*, const char*)>(mem_00924FE4)(s, cstr);
+}
+
+inline void strDtor(MsvcString* s) {
+    reinterpret_cast<void (__thiscall*)(void*)>(mem_00924FF4)(s);
+}
+
+struct Pair8 {
+    uint32_t a;
+    uint32_t b;
+};
+
+struct ListIter {
+    uint32_t container;
+    uint32_t node;
+};
+
+} // namespace
+
+void __thiscall fn_004E3F20(void* self, void* a1, void* a2) {
+    ext_004E3AB0(self);
+
+    uint32_t vecBegin = w32(a2, 0x4);
+    if (vecBegin == 0) {
+        return;
+    }
+    uint32_t vecEnd = w32(a2, 0x8);
+    if (static_cast<int32_t>(vecEnd - vecBegin) >> 2 == 0) {
+        return;
+    }
+
+    if (vecBegin > vecEnd) {
+        invalidParam();
+    }
+    if (vecBegin >= w32(a2, 0x8)) {
+        invalidParam();
+    }
+
+    uint32_t firstElem = w32(gp(vecBegin), 0);
+    *reinterpret_cast<uint32_t*>(static_cast<char*>(self) + 0x30) = w32(gp(firstElem), 0x18c);
+
+    void* subObj = static_cast<char*>(a1) + 0x4;
+    uint32_t subVtbl = w32(subObj, 0);
+    uint32_t globalArg = *reinterpret_cast<uint32_t*>(mem_00B40640);
+    auto subFn = reinterpret_cast<const void* (__thiscall*)(void*, uint32_t)>(w32(gp(subVtbl), 0x14));
+    const void* record = subFn(subObj, globalArg);
+    ext_004DE330(self, record);
+
+    void* resolver = ext_00660A50();
+    void* listHeadContainer = static_cast<char*>(a1) + 0x18c;
+
+    MsvcString s1, s2, s3, s4;
+    strDefaultCtor(&s1);
+    strDefaultCtor(&s2);
+    strDefaultCtor(&s3);
+    strDefaultCtor(&s4);
+
+    uint32_t headNode = w32(listHeadContainer, 0x4);
+    ListIter iter{gu(listHeadContainer), w32(gp(headNode), 0)};
+
+    while (true) {
+        uint32_t curHead = w32(listHeadContainer, 0x4);
+        if (iter.container == 0 || iter.container != gu(listHeadContainer)) {
+            invalidParam();
+        }
+        if (iter.node == curHead) {
+            break;
+        }
+
+        MsvcString tmpDelim1;
+        strCstrCtor(&tmpDelim1, reinterpret_cast<const char*>(0x92ab70));
+        if (iter.container == 0) {
+            invalidParam();
+        }
+        if (iter.node == w32(gp(iter.container), 0x4)) {
+            invalidParam();
+        }
+        ext_00664560(gp(iter.node + 0xc), &tmpDelim1, &s3, &s4);
+        strDtor(&tmpDelim1);
+
+        MsvcString tmpDelim2;
+        strCstrCtor(&tmpDelim2, reinterpret_cast<const char*>(0x92ab70));
+        ext_00664680(&s4, &tmpDelim2, &s1, &s2);
+        strDtor(&tmpDelim2);
+
+        uint32_t ctx = w32(self, 0x30);
+        uint32_t ctxArg = (ctx != 0) ? (ctx + 4) : 0;
+        uint32_t resVtbl = w32(resolver, 0);
+        auto resFn = reinterpret_cast<uint32_t (__thiscall*)(void*, void*, uint32_t, uint32_t, uint32_t)>(
+            w32(gp(resVtbl), 0x18));
+        uint32_t resolved = resFn(resolver, &s1, ctxArg, 0, 0);
+
+        if (resolved != 0) {
+            uint32_t endPtr = w32(a2, 0x8);
+            if (w32(a2, 0x4) > endPtr) {
+                invalidParam();
+            }
+            uint32_t p = w32(a2, 0x4);
+            if (p > w32(a2, 0x8)) {
+                invalidParam();
+            }
+            while (p != endPtr) {
+                if (w32(gp(p), 0) == resolved) {
+                    break;
+                }
+                p += 4;
+            }
+            uint32_t endPtr2 = w32(a2, 0x8);
+            if (w32(a2, 0x4) > endPtr2) {
+                invalidParam();
+            }
+            if (a2 == nullptr) {
+                invalidParam();
+            }
+            if (p != endPtr2) {
+                Pair8 outPair{};
+                uint32_t rVtbl = w32(gp(resolved), 0);
+                auto rFn = reinterpret_cast<void (__thiscall*)(void*, Pair8*, void*)>(w32(gp(rVtbl), 0x8));
+                rFn(gp(resolved), &outPair, &s2);
+
+                uint32_t objB = outPair.b;
+                if (objB != 0 && objB != *reinterpret_cast<uint32_t*>(mem_00B599BC)) {
+                    if (a2 == nullptr) {
+                        invalidParam();
+                    }
+                    if (p >= w32(a2, 0x8)) {
+                        invalidParam();
+                    }
+                    ext_0041A920(self, gp(p));
+                    ext_004E3D30(static_cast<char*>(self) + 0x20, &outPair);
+
+                    MsvcString tmpDelim3;
+                    strCstrCtor(&tmpDelim3, reinterpret_cast<const char*>(0x928b5d));
+                    if (iter.node == w32(gp(iter.container), 0x4)) {
+                        invalidParam();
+                    }
+                    void* nodeObj = gp(w32(gp(iter.node), 0x28));
+                    uint32_t nodeObjVtbl = w32(nodeObj, 0);
+                    auto nodeObjFn = reinterpret_cast<const void* (__thiscall*)(void*, Pair8*, void*)>(
+                        w32(gp(nodeObjVtbl), 0x20));
+                    Pair8 tmpPair2{};
+                    const void* retPair = nodeObjFn(nodeObj, &tmpPair2, &tmpDelim3);
+                    ext_004E3D30(static_cast<char*>(self) + 0x10, retPair);
+
+                    if (tmpPair2.b != 0) {
+                        uint32_t bVtbl = w32(gp(tmpPair2.b), 0);
+                        auto bFn = reinterpret_cast<void (__thiscall*)(void*, void*)>(w32(gp(bVtbl), 0x78));
+                        bFn(gp(tmpPair2.b), &tmpPair2.a);
+                    }
+                    strDtor(&tmpDelim3);
+
+                    if (iter.node == w32(gp(iter.container), 0x4)) {
+                        invalidParam();
+                    }
+                    ext_00519CF0(gp(w32(gp(iter.node), 0x28)));
+
+                    if (p >= w32(a2, 0x8)) {
+                        invalidParam();
+                    }
+                    void* pObj = gp(w32(gp(p), 0));
+                    uint32_t pVtbl = w32(pObj, 0);
+                    auto pFn = reinterpret_cast<uint8_t (__thiscall*)(void*)>(w32(gp(pVtbl), 0x70));
+                    if (pFn(pObj) != 0) {
+                        if (p >= w32(a2, 0x8)) {
+                            invalidParam();
+                        }
+                        *reinterpret_cast<uint32_t*>(static_cast<char*>(self) + 0x34) = w32(gp(p), 0);
+                    }
+                }
+
+                if (outPair.b != 0) {
+                    uint32_t bVtbl = w32(gp(outPair.b), 0);
+                    auto bFn = reinterpret_cast<void (__thiscall*)(void*, void*)>(w32(gp(bVtbl), 0x78));
+                    bFn(gp(outPair.b), &outPair.a);
+                }
+            }
+        }
+
+        ext_00673C20(&iter);
+    }
+
+    strDtor(&s4);
+    strDtor(&s3);
+    strDtor(&s2);
+    strDtor(&s1);
+}
+} // namespace lift_004E3F20
