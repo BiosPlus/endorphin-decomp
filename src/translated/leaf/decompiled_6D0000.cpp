@@ -8768,3 +8768,72 @@ bool fn_006D6FF0(void* self) {
     return state_object(self) != nullptr;
 }
 } // namespace lift_006D6FF0
+
+// [0x006D72B0] sub_006D72B0 (199 bytes)
+namespace lift_006D72B0 {
+// Known callee 0x006BA7C0: String::equals (Returns 1 if String::compare(self, other) is zero (equal), otherwise 0.)
+extern int32_t ext_006BA7C0(const char* const* self, const char* other);
+// Known callee 0x006E7440: Unknown::assignStringByIndex_006E7440 (Stores the index in this, looks up the C string at that index in the table at +0x54, and assigns it via ext_006B9EC0 on (this + 8); returns that call's result.)
+extern void* ext_006E7440(void* self, DWORD index);
+// Known callee 0x006D6FF0: Unknown::recreateFcSubobjectByKind_006D6FF0 (Releases the current subobject in this->field_0xFC, then allocates and constructs a new one chosen by the state kind (0..7) and returns whether a non-null subobject is now held.)
+extern void ext_006D6FF0(void* self);
+// Known callee 0x006E7460: sub_006E7460 (Getter returning int32_t field at offset +0x0.)
+extern int32_t ext_006E7460(void* self);
+// Known callee 0x00755000: sub_00755000 (This-adjustor thunk: adjusts `this` by +0x8 and tail-calls sub_006E7460.)
+extern int32_t ext_00755000(void* self);
+// Known callee 0x00755010: sub_00755010 (This-adjustor thunk: adjusts `this` by +0x8 and tail-calls sub_00755000.)
+extern int32_t ext_00755010(void* self);
+// Known callee 0x006E7410: Unknown::assignStringByIndexAndForward_006E7410 (Passes the first stack argument as the index to assignStringByIndex (006E7440) on self, then forwards the second stack argument to the subobject call (006E7430) on self and returns its result.)
+extern void* ext_006E7410(void* self, uint32_t arg1, uint32_t arg2);
+// Known callee 0x006D7380: Unknown::ReleaseSubobjectFC (Releases the object held at this->field_0xFC->field_0x04 via its vtable slot 0 (deleting dtor, flag 1), then nulls that pointer.)
+extern void ext_006D7380(void* self);
+extern int mem_00B5D2C0;
+
+// @name Unknown::checkAndRouteFcState_006D72B0
+// @class Unknown
+// @summary If this->field_0x5C equals the constant string, assigns index 6 and returns 0; otherwise queries the FC subobject via its vtable slot 1 and returns 1 if it accepts, else classifies the FC state and assigns/forwards it and returns 0.
+// @field Unknown +0x04 <object> field_0x04
+// @field Unknown +0x5C String field_0x5C
+// @field Unknown +0xFC void* field_0xFC
+uint8_t fn_006D72B0(void* self) {
+    // String at +0x5C equals the constant: assign index 6 to subobject at +0x04, return 0.
+    // Note: +0x5C and +0x04 are passed as addresses (lea), not loaded values.
+    if (static_cast<uint8_t>(ext_006BA7C0(
+            reinterpret_cast<const char* const*>(static_cast<char*>(self) + 0x5C),
+            reinterpret_cast<const char*>(&mem_00B5D2C0))) != 0) {
+        ext_006E7440(static_cast<char*>(self) + 0x04, 6);
+        return 0;
+    }
+
+    // Ensure the FC subobject (this->field_0xFC->+0x04) exists.
+    if (lift_field<void*>(lift_field<void*>(self, 0xFC), 0x04) == nullptr) {
+        ext_006D6FF0(self);
+    }
+
+    // Query the FC subobject's vtable slot 1 with the getter result as argument.
+    void* sub = lift_field<void*>(lift_field<void*>(self, 0xFC), 0x04);
+    int32_t key = ext_006E7460(static_cast<char*>(self) + 0x5C);
+    void** vtbl = *reinterpret_cast<void***>(sub);
+    using SlotFn = uint8_t (*)(void* self, int32_t arg);
+    if (reinterpret_cast<SlotFn>(vtbl[1])(sub, key) != 0) {
+        return 1;
+    }
+
+    // Classify the FC subobject state; the thunk result selects the state kind.
+    sub = lift_field<void*>(lift_field<void*>(self, 0xFC), 0x04);
+    int32_t r = ext_00755000(sub);
+    uint32_t kind;
+    if (r == 0) {
+        kind = 0;
+    } else if (r == 2) {
+        kind = 4;
+    } else {
+        kind = 7;
+    }
+    uint32_t value = static_cast<uint32_t>(ext_00755010(sub));
+
+    ext_006E7410(static_cast<char*>(self) + 0x04, kind, value);
+    ext_006D7380(self);
+    return 0;
+}
+} // namespace lift_006D72B0
