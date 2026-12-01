@@ -10772,3 +10772,40 @@ extern void __fastcall fn_0070ADF0(void* self) {
     ext_00705450(self);
 }
 } // namespace lift_0070ADF0
+
+// [0x00704780] sub_00704780 (303 bytes)
+namespace lift_00704780 {
+extern void ext_006B9D70();
+extern void ext_00711220(void* self);
+extern void ext_00705450(void* self);
+
+// @name Node::destroy_00704780
+// @class Node
+// @summary Destructor that tears down two subobjects at +0x820/+0x7D0 via ext_006B9D70, destroys 13 Node subobjects from +0x740 down to +0xE0 (stride 0x88) via ext_00711220, and calls base destructor ext_00705450.
+// @field Node +0xE0 uint8_t field_0xE0
+// @field Node +0x168 uint8_t field_0x168
+// @field Node +0x1F0 uint8_t field_0x1F0
+// @field Node +0x278 uint8_t field_0x278
+// @field Node +0x300 uint8_t field_0x300
+// @field Node +0x388 uint8_t field_0x388
+// @field Node +0x410 uint8_t field_0x410
+// @field Node +0x498 uint8_t field_0x498
+// @field Node +0x520 uint8_t field_0x520
+// @field Node +0x5A8 uint8_t field_0x5A8
+// @field Node +0x630 uint8_t field_0x630
+// @field Node +0x6B8 uint8_t field_0x6B8
+// @field Node +0x740 uint8_t field_0x740
+// @field Node +0x7D0 uint8_t field_0x7D0
+// @field Node +0x820 uint8_t field_0x820
+void fn_00704780(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    ext_006B9D70(); // this+0x820
+    ext_006B9D70(); // this+0x7D0
+
+    for (size_t offset = 0x740; offset >= 0xE0; offset -= 0x88) {
+        ext_00711220(base + offset);
+    }
+
+    ext_00705450(self);
+}
+} // namespace lift_00704780
