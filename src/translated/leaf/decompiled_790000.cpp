@@ -5741,3 +5741,184 @@ void fn_00799150(void* self) {
     freeHandleField(self, 0x148);
 }
 } // namespace lift_00799150
+
+// [0x00798910]
+namespace lift_00798910 {
+// @name TiffGetFieldDefaulted
+// @summary Dispatches TIFF tag queries to read directory fields or compute defaults
+// @field TiffCtx +0x2c uint32_t field_0x2c
+// @field TiffCtx +0x38 uint32_t field_0x38
+// @field TiffCtx +0x3c uint32_t field_0x3c
+// @field TiffCtx +0x40 uint16_t field_0x40
+// @field TiffCtx +0x42 uint16_t field_0x42
+// @field TiffCtx +0x48 uint16_t field_0x48
+// @field TiffCtx +0x4a uint16_t field_0x4a
+// @field TiffCtx +0x4c uint16_t field_0x4c
+// @field TiffCtx +0x4e uint16_t field_0x4e
+// @field TiffCtx +0x50 uint32_t field_0x50
+// @field TiffCtx +0x54 uint16_t field_0x54
+// @field TiffCtx +0x56 uint16_t field_0x56
+// @field TiffCtx +0x70 uint16_t field_0x70
+// @field TiffCtx +0x72 uint16_t field_0x72
+// @field TiffCtx +0x90 uint16_t field_0x90
+// @field TiffCtx +0x94 uint32_t field_0x94
+// @field TiffCtx +0xe0 uint32_t field_0xe0
+// @field TiffCtx +0xe4 uint16_t field_0xe4
+// @field TiffCtx +0xe6 uint16_t field_0xe6
+// @field TiffCtx +0xe8 uint16_t field_0xe8
+// @field TiffCtx +0xf4 uint32_t field_0xf4
+// @field TiffCtx +0xf8 uint32_t field_0xf8
+// @field TiffCtx +0xfc uint32_t field_0xfc
+// @field TiffCtx +0x100 uint32_t field_0x100
+// @field TiffCtx +0x104 uint16_t field_0x104
+// @field TiffCtx +0x106 uint16_t field_0x106
+
+
+extern uint32_t ext_007990F0(void* ctx, uint32_t tag, void* args);
+extern void ext_00798DB0(void* dir);
+extern uint32_t ext_0079AF40(uint32_t size);
+extern void ext_00798EA0(void* dir);
+
+extern uint32_t fn_00798910(void* ctx, uint32_t tag, void* args) {
+    uint8_t* dir = reinterpret_cast<uint8_t*>(ctx) + 0x18;
+    uint8_t* ap = reinterpret_cast<uint8_t*>(args);
+
+    if (ext_007990F0(ctx, tag, args) != 0) {
+        return 1;
+    }
+
+    auto read_u32 = [](uint8_t* p, uint32_t off) -> uint32_t {
+        return *reinterpret_cast<uint32_t*>(p + off);
+    };
+    auto read_u16 = [](uint8_t* p, uint32_t off) -> uint16_t {
+        return *reinterpret_cast<uint16_t*>(p + off);
+    };
+    auto next_u32_ptr = [&ap]() -> uint32_t* {
+        uint32_t* out = *reinterpret_cast<uint32_t**>(ap);
+        ap += 4;
+        return out;
+    };
+    auto next_u16_ptr = [&ap]() -> uint16_t* {
+        uint16_t* out = *reinterpret_cast<uint16_t**>(ap);
+        ap += 4;
+        return out;
+    };
+
+    switch (tag) {
+    case 0xfe:
+        *next_u32_ptr() = read_u32(dir, 0x24);
+        return 1;
+    case 0x102:
+        *next_u16_ptr() = read_u16(dir, 0x28);
+        return 1;
+    case 0x107:
+        *next_u16_ptr() = read_u16(dir, 0x30);
+        return 1;
+    case 0x10a:
+        *next_u16_ptr() = read_u16(dir, 0x32);
+        return 1;
+    case 0x112:
+        *next_u16_ptr() = read_u16(dir, 0x34);
+        return 1;
+    case 0x115:
+        *next_u16_ptr() = read_u16(dir, 0x36);
+        return 1;
+    case 0x116:
+        *next_u32_ptr() = read_u32(dir, 0x38);
+        return 1;
+    case 0x118:
+        *next_u16_ptr() = read_u16(dir, 0x3c);
+        return 1;
+    case 0x119:
+        *next_u16_ptr() = read_u16(dir, 0x3e);
+        return 1;
+    case 0x11c:
+        *next_u16_ptr() = read_u16(dir, 0x5a);
+        return 1;
+    case 0x128:
+        *next_u16_ptr() = read_u16(dir, 0x58);
+        return 1;
+    case 0x12d: {
+        if (read_u32(dir, 0xe0) == 0) {
+            ext_00798DB0(dir);
+        }
+        *next_u32_ptr() = read_u32(dir, 0xe0);
+        int32_t diff = static_cast<int32_t>(read_u16(dir, 0x36)) - static_cast<int32_t>(read_u16(dir, 0x78));
+        if (diff <= 1) {
+            return 1;
+        }
+        *next_u32_ptr() = read_u32(dir, 0xe4);
+        *next_u32_ptr() = read_u32(dir, 0xe8);
+        return 1;
+    }
+    case 0x14c:
+        *next_u16_ptr() = read_u16(dir, 0xec);
+        return 1;
+    case 0x14e:
+        *next_u16_ptr() = read_u16(dir, 0xee);
+        return 1;
+    case 0x150: {
+        *next_u16_ptr() = 0;
+        uint8_t shift = dir[0x28];
+        uint32_t val = (1u << (shift & 31)) - 1u;
+        *next_u16_ptr() = static_cast<uint16_t>(val);
+        return 1;
+    }
+    case 0x152:
+        *next_u16_ptr() = read_u16(dir, 0x78);
+        *next_u32_ptr() = read_u32(dir, 0x7c);
+        return 1;
+    case 0x153:
+        *next_u16_ptr() = read_u16(dir, 0x2a);
+        return 1;
+    case 0x211: {
+        uint32_t coeffs = read_u32(dir, 0xc8);
+        if (coeffs == 0) {
+            coeffs = ext_0079AF40(0xc);
+            *reinterpret_cast<uint32_t*>(dir + 0xc8) = coeffs;
+            uint32_t* p = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(coeffs));
+            p[0] = 0x3e991687u;
+            p[1] = 0x3f1645a2u;
+            p[2] = 0x3de978d5u;
+        }
+        *next_u32_ptr() = read_u32(dir, 0xc8);
+        return 1;
+    }
+    case 0x212:
+        *next_u16_ptr() = read_u16(dir, 0xcc);
+        *next_u16_ptr() = read_u16(dir, 0xce);
+        return 1;
+    case 0x213:
+        *next_u16_ptr() = read_u16(dir, 0xd0);
+        return 1;
+    case 0x214:
+        if (read_u32(dir, 0xdc) == 0) {
+            ext_00798EA0(dir);
+        }
+        *next_u32_ptr() = read_u32(dir, 0xdc);
+        return 1;
+    case 0x80e3: {
+        uint16_t val = 0;
+        if (read_u16(dir, 0x78) == 1) {
+            uint16_t* ptr = *reinterpret_cast<uint16_t**>(dir + 0x7c);
+            if (*ptr == 1) {
+                val = 1;
+            }
+        }
+        *next_u16_ptr() = val;
+        return 1;
+    }
+    case 0x80e4:
+        *next_u16_ptr() = static_cast<uint16_t>(read_u16(dir, 0x2a) - 1);
+        return 1;
+    case 0x80e5:
+        *next_u32_ptr() = read_u32(dir, 0x14);
+        return 1;
+    case 0x80e6:
+        *next_u32_ptr() = read_u32(dir, 0x20);
+        return 1;
+    default:
+        return 0;
+    }
+}
+} // namespace lift_00798910
