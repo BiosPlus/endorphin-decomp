@@ -8569,3 +8569,145 @@ bool __thiscall fn_00411680(void* self, uint32_t arg0) {
     return false;
 }
 } // namespace lift_00411680
+
+// [0x0041D090]
+namespace lift_0041D090 {
+// @name editFileOrFolderProperty
+// @summary Shows a file or folder picker dialog for a property item (modes 13-15) and updates its value
+// @field PropertyInfo +0x48 int32_t mode
+// @field PropertyInfo +0xd8 std::string fileFilter
+
+
+    uint32_t __thiscall ext_006AD180(void* self);
+    void* __thiscall ext_006B4440(void* self);
+    void* __cdecl ext_00665010(void* self);
+    void* __thiscall ext_00419940(void* self, uint32_t arg);
+    uint8_t __thiscall ext_004199B0(void* self, const char* title);
+    void* __cdecl ext_00662B20(void* dst, void* src);
+
+    void __thiscall ext_006A5F68(void* self, int32_t bOpenFileDialog, const char* lpszDefExt,
+                                 const char* lpszFileName, uint32_t dwFlags,
+                                 const char* lpszFilter, void* pParentWnd);
+    int32_t __thiscall ext_006A5F62(void* self);
+    void* __thiscall ext_006A5F5C(void* self, void* outPath);
+    void __thiscall ext_006A5F56(void* self);
+
+    extern uintptr_t mem_00924300;
+    extern uintptr_t mem_00924FE4;
+    extern uintptr_t mem_009242F4;
+    extern uintptr_t mem_00924FD4;
+    extern uintptr_t mem_00924FF4;
+    extern uintptr_t mem_00924FF0;
+    extern uintptr_t mem_009242F0;
+    extern uintptr_t mem_00924494;
+
+uint8_t __stdcall fn_0041D090(void* prop) {
+    using CStringToCStrFn = const char* (__thiscall*)(void*);
+    using CStringDtorFn = void (__thiscall*)(void*);
+    using CStringCtorCStrFn = void (__thiscall*)(void*, const char*);
+    using CStringCopyCtorFn = void (__thiscall*)(void*, void*);
+    using StdStringCtorFn = void (__thiscall*)(void*, const char*);
+    using StdStringAssignFn = void* (__thiscall*)(void*, const char*);
+    using StdStringDtorFn = void (__thiscall*)(void*);
+    using StdStringCStrFn = const char* (__thiscall*)(void*);
+
+    auto cstr_to_cstr = reinterpret_cast<CStringToCStrFn>(mem_00924300);
+    auto cstr_dtor = reinterpret_cast<CStringDtorFn>(mem_009242F4);
+    auto cstr_ctor_cstr = reinterpret_cast<CStringCtorCStrFn>(mem_009242F0);
+    auto cstr_copy_ctor = reinterpret_cast<CStringCopyCtorFn>(mem_00924494);
+    auto stdstr_ctor = reinterpret_cast<StdStringCtorFn>(mem_00924FE4);
+    auto stdstr_assign = reinterpret_cast<StdStringAssignFn>(mem_00924FD4);
+    auto stdstr_dtor = reinterpret_cast<StdStringDtorFn>(mem_00924FF4);
+    auto stdstr_cstr = reinterpret_cast<StdStringCStrFn>(mem_00924FF0);
+
+    uint32_t info_ptr = ext_006AD180(prop);
+    void* info = reinterpret_cast<void*>(*reinterpret_cast<uintptr_t*>(info_ptr));
+    int32_t mode = lift_field<int32_t>(info, 0x48);
+
+    if (mode < 0xD) {
+        return 0;
+    }
+
+    if (mode <= 0xE) {
+        uint32_t flags = (mode == 0xD) ? 0x2006u : 0x1000u;
+
+        void* prop_val = ext_006B4440(prop);
+        uint32_t cstr_28 = 0;
+        using GetValFn = void* (__thiscall*)(void*, void*);
+        void* val_cstr = reinterpret_cast<GetValFn>(
+            (*reinterpret_cast<uintptr_t**>(prop_val))[2])(prop_val, &cstr_28);
+
+        const char* filter = stdstr_cstr(reinterpret_cast<uint8_t*>(info) + 0xD8);
+        const char* init_file = cstr_to_cstr(val_cstr);
+
+        uint8_t file_dlg[0x200];
+        ext_006A5F68(file_dlg, 1, nullptr, init_file, flags, filter, nullptr);
+        cstr_dtor(&cstr_28);
+
+        if (ext_006A5F62(file_dlg) != 1) {
+            ext_006A5F56(file_dlg);
+            return 0;
+        }
+
+        uint32_t cstr_10 = 0;
+        ext_006A5F5C(file_dlg, &cstr_10);
+        void* prop_val2 = ext_006B4440(prop);
+        uint32_t cstr_arg = 0;
+        cstr_copy_ctor(&cstr_arg, &cstr_10);
+        using SetValFn = void (__thiscall*)(void*, uint32_t);
+        reinterpret_cast<SetValFn>(
+            (*reinterpret_cast<uintptr_t**>(prop_val2))[3])(prop_val2, cstr_arg);
+        cstr_dtor(&cstr_10);
+        ext_006A5F56(file_dlg);
+        return 1;
+    }
+
+    if (mode != 0xF) {
+        return 0;
+    }
+
+    void* prop_val = ext_006B4440(prop);
+    uint32_t cstr_24 = 0;
+    using GetValFn = void* (__thiscall*)(void*, void*);
+    void* val_cstr = reinterpret_cast<GetValFn>(
+        (*reinterpret_cast<uintptr_t**>(prop_val))[2])(prop_val, &cstr_24);
+
+    uint8_t std_str[0x1C];
+    stdstr_ctor(std_str, cstr_to_cstr(val_cstr));
+    cstr_dtor(&cstr_24);
+
+    ext_00665010(std_str);
+
+    void* prop_val2 = ext_006B4440(prop);
+    uint32_t cstr_20 = 0;
+    void* val_cstr2 = reinterpret_cast<GetValFn>(
+        (*reinterpret_cast<uintptr_t**>(prop_val2))[2])(prop_val2, &cstr_20);
+
+    uint32_t cstr_14 = 0;
+    ext_00419940(&cstr_14, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(val_cstr2)));
+    cstr_dtor(&cstr_20);
+
+    if (!ext_004199B0(&cstr_14, reinterpret_cast<const char*>(0x929F50))) {
+        cstr_dtor(&cstr_14);
+        stdstr_dtor(std_str);
+        return 0;
+    }
+
+    stdstr_assign(std_str, cstr_to_cstr(&cstr_14));
+    uint8_t tmp_str[0x1C];
+    ext_00662B20(tmp_str, std_str);
+    stdstr_dtor(tmp_str);
+
+    void* prop_val3 = ext_006B4440(prop);
+    const char* final_cstr = stdstr_cstr(std_str);
+    uint32_t cstr_arg = 0;
+    cstr_ctor_cstr(&cstr_arg, final_cstr);
+    using SetValFn = void (__thiscall*)(void*, uint32_t);
+    reinterpret_cast<SetValFn>(
+        (*reinterpret_cast<uintptr_t**>(prop_val3))[3])(prop_val3, cstr_arg);
+
+    cstr_dtor(&cstr_14);
+    stdstr_dtor(std_str);
+    return 1;
+}
+} // namespace lift_0041D090
