@@ -8046,3 +8046,25 @@ void __thiscall fn_004A7240(void* self, void* srcVec, uint32_t flag) {
     ext_004E8050((char*)copyObj1);
 }
 } // namespace lift_004A7240
+
+// [0x004AEC10]
+namespace lift_004AEC10 {
+extern void* ext_00494000(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+extern void ext_004B07E0(void* self, const void* a1, uint32_t a2, uint32_t a3, void* a4, uint32_t a5);
+
+// @name Unknown::dispatchSelectionPair_004AEC10
+// @class Unknown
+// @summary Builds two (-1, 0, 0) DWORD tuples and forwards them with the args to Unknown::dispatchSelection_004B07E0 on the object at +0x04
+// @field Unknown +0x04 void* field_0x04
+
+void fn_004AEC10(void* self, uint32_t arg1, const void* arg2, uint32_t arg3) {
+    uint32_t tuple1[3];
+    uint32_t tuple2[3];
+    ext_00494000(tuple1, 0xFFFFFFFFu, 0u, 0u);
+    ext_00494000(tuple2, 0xFFFFFFFFu, 0u, 0u);
+
+    void* obj = *reinterpret_cast<void**>(static_cast<uint8_t*>(self) + 0x04);
+    ext_004B07E0(obj, arg2, arg1, arg3, tuple2,
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tuple1)));
+}
+} // namespace lift_004AEC10
