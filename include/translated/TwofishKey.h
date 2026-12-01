@@ -8,12 +8,12 @@
 // Recovered field layout for TwofishKey:
 namespace lifted_layout {
 struct TwofishKey_Fields {
-    // +0x4   int32_t                  keySizeFlag  (evidence: 0x0078B450)
-    // +0x4C  uint32_t                 magic  (evidence: 0x0078B450)
-    // +0x50  int32_t                  numRounds  (evidence: 0x0078B450)
-    // +0x74  uint8_t[16]              sboxKeys  (evidence: 0x0078B450)
-    // +0x84  uint32_t[4]              inputWhitening  (evidence: 0x0078B450)
-    // +0x94  uint32_t[4]              outputWhitening  (evidence: 0x0078B450)
-    // +0xA4  uint32_t[32]             roundSubkeys  (evidence: 0x0078B450)
+    // +0x4   int32_t                  keySizeFlag  (evidence: 0x0078B450, 0x0078B750)
+    // +0x4C  uint32_t                 magic  (evidence: 0x0078B450, 0x0078B750)
+    // +0x50  int32_t                  numRounds  (evidence: 0x0078B450, 0x0078B750)
+    // +0x74  uint8_t[16]              sboxKeys  (evidence: 0x0078B450, 0x0078B750)
+    // +0x84  uint32_t[4]              inputWhitening  (evidence: 0x0078B450, 0x0078B750)
+    // +0x94  uint32_t[4]              outputWhitening  (evidence: 0x0078B450, 0x0078B750)
+    // +0xA4  uint32_t[32]             roundSubkeys  (evidence: 0x0078B450, 0x0078B750)
 };
 } // namespace lifted_layout
