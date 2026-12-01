@@ -6969,3 +6969,183 @@ extern void fn_007D8970(void** bodies, void* out_matrices, uint32_t count, float
     }
 }
 } // namespace lift_007D8970
+
+// [0x007D71D0]
+namespace lift_007D71D0 {
+// @name initSolverBuffers
+// @summary Allocates and partitions aligned solver buffer slices inside a MemoryChunk and populates buffer descriptors.
+// @field SolverBuffers +0x00 int32_t field_0x00
+// @field SolverBuffers +0x04 int32_t field_0x04
+// @field SolverBuffers +0x08 int32_t field_0x08
+// @field SolverBuffers +0x0c int32_t field_0x0c
+// @field SolverBuffers +0x10 int32_t field_0x10
+// @field SolverBuffers +0x14 int32_t field_0x14
+// @field SolverBuffers +0x18 int32_t field_0x18
+// @field SolverBuffers +0x1c int32_t field_0x1c
+// @field SolverBuffers +0x20 int32_t field_0x20
+// @field SolverBuffers +0x24 int32_t field_0x24
+// @field SolverBuffers +0x28 int32_t field_0x28
+// @field SolverBuffers +0x2c int32_t field_0x2c
+// @field SolverBuffers +0x30 int32_t field_0x30
+// @field SolverBuffers +0x34 int32_t field_0x34
+// @field SolverBuffers +0x38 int32_t field_0x38
+// @field SolverBuffers +0x3c int32_t field_0x3c
+// @field SolverBuffers +0x40 int32_t field_0x40
+// @field SolverBuffers +0x44 int32_t field_0x44
+// @field SolverBuffers +0x48 int32_t field_0x48
+// @field SolverBuffers +0x4c int32_t field_0x4c
+// @field SolverBuffers +0x50 int32_t field_0x50
+// @field SolverBuffers +0x54 int32_t field_0x54
+// @field SolverBuffers +0x58 int32_t field_0x58
+// @field SolverBuffers +0x5c int32_t field_0x5c
+// @field SolverBuffers +0x60 int32_t field_0x60
+// @field SolverBuffers +0x70 int32_t field_0x70
+// @field SolverBuffers +0x74 int32_t field_0x74
+// @field SolverBuffers +0x78 int32_t field_0x78
+// @field SolverBuffers +0x7c int32_t field_0x7c
+// @field SolverBuffers +0x80 int32_t field_0x80
+// @field SolverBuffers +0x84 int32_t field_0x84
+// @field SolverBuffers +0x88 int32_t field_0x88
+// @field SolverBuffers +0x8c int32_t field_0x8c
+// @field SolverBuffers +0x90 int32_t field_0x90
+// @field SolverBuffers +0x94 int32_t field_0x94
+// @field SolverBuffers +0x98 int32_t field_0x98
+// @field SolverBuffers +0x9c int32_t field_0x9c
+// @field SolverBuffers +0xa0 int32_t field_0xa0
+// @field SolverBuffers +0xa4 int32_t field_0xa4
+// @field SolverBuffers +0xa8 int32_t field_0xa8
+// @field SolverBuffers +0xac int32_t field_0xac
+// @field SolverBuffers +0xb0 int32_t field_0xb0
+// @field SolverBuffers +0xb4 int32_t field_0xb4
+
+
+extern void* ext_007D62D0(void* self, int32_t new_size);
+extern int32_t ext_007D7190(int32_t* counter, void* base, int32_t limit, int32_t delta, const char* name, int32_t reportArg);
+
+extern const char mem_0099DFC4[];
+extern const char mem_0099DFBC[];
+extern const char mem_0099DFB4[];
+extern const char mem_0099DFAC[];
+extern const char mem_0099DFA4[];
+extern const char mem_0099DF9C[];
+extern const char mem_0099DF94[];
+extern const char mem_0099DF8C[];
+extern const char mem_0099DF84[];
+extern const char mem_0099DF80[];
+extern const char mem_0099DF7C[];
+extern const char mem_0099DF74[];
+extern const char mem_0099DF6C[];
+extern const char mem_0099DF60[];
+
+static inline int32_t align64(int32_t val) {
+    int32_t rem = val & 0x3f;
+    return rem == 0 ? val : (val + 64 - rem);
+}
+
+static inline int32_t align64_signed(int32_t val) {
+    int32_t rem = val % 64;
+    return rem == 0 ? val : (val - rem + 64);
+}
+
+static inline int32_t align16_signed(int32_t val) {
+    int32_t rem = val % 16;
+    return rem == 0 ? val : (val - rem + 16);
+}
+
+void fn_007D71D0(
+    void* out_buffers,
+    void** out_base,
+    void* mem_chunk,
+    int32_t n_rows,
+    int32_t n_bodies,
+    int32_t n_extra,
+    int32_t report_arg)
+{
+    int32_t blocks = n_rows / 4;
+    int32_t two_blocks = blocks * 2;
+    int32_t vec_bytes = blocks * 16;
+
+    int32_t sz_jmblock = 192 * blocks;
+    int32_t sz_pjmb2cr = align64(4 * two_blocks);
+    int32_t sz_jmb2cr = align64(4 * two_blocks);
+    int32_t sz_jmcr2b = align64(4 * blocks * n_bodies);
+    int32_t sz_jmb2i = align64(4 * n_bodies);
+    int32_t sz_pjmb2i = align64(4 * n_bodies);
+    int32_t sz_jmbpb = align64(4 * n_bodies);
+    int32_t sz_jmpbpb = align64(4 * n_bodies);
+    int32_t sz_jmbpp = align64(4 * n_extra);
+
+    int32_t aligned_vec_bytes = align64_signed(vec_bytes);
+    int32_t sz_rhs = aligned_vec_bytes;
+    int32_t sz_vel = aligned_vec_bytes;
+    int32_t sz_lomask = aligned_vec_bytes;
+    int32_t sz_himask = aligned_vec_bytes;
+    int32_t sz_invmdiag = aligned_vec_bytes;
+
+    int32_t total_size =
+        sz_invmdiag + sz_himask + sz_lomask + sz_vel + sz_rhs +
+        sz_jmbpp + sz_jmpbpb + sz_jmbpb + sz_pjmb2i + sz_jmb2i +
+        sz_jmcr2b + sz_jmb2cr + sz_pjmb2cr + sz_jmblock;
+
+    void* base = ext_007D62D0(mem_chunk, total_size);
+    *out_base = base;
+
+    int32_t counter = 0;
+
+    lift_field<int32_t>(out_buffers, 0x00) = ext_007D7190(&counter, base, total_size, sz_jmblock, mem_0099DFC4, report_arg);
+    lift_field<int32_t>(out_buffers, 0x1c) = ext_007D7190(&counter, base, total_size, sz_pjmb2cr, mem_0099DFBC, report_arg);
+    lift_field<int32_t>(out_buffers, 0x28) = ext_007D7190(&counter, base, total_size, sz_jmb2cr, mem_0099DFB4, report_arg);
+    lift_field<int32_t>(out_buffers, 0x34) = ext_007D7190(&counter, base, total_size, sz_jmcr2b, mem_0099DFAC, report_arg);
+    lift_field<int32_t>(out_buffers, 0x40) = ext_007D7190(&counter, base, total_size, sz_jmb2i, mem_0099DFA4, report_arg);
+    lift_field<int32_t>(out_buffers, 0x10) = ext_007D7190(&counter, base, total_size, sz_pjmb2i, mem_0099DF9C, report_arg);
+    lift_field<int32_t>(out_buffers, 0x4c) = ext_007D7190(&counter, base, total_size, sz_jmbpb, mem_0099DF94, report_arg);
+    lift_field<int32_t>(out_buffers, 0x04) = ext_007D7190(&counter, base, total_size, sz_jmpbpb, mem_0099DF8C, report_arg);
+    lift_field<int32_t>(out_buffers, 0x58) = ext_007D7190(&counter, base, total_size, sz_jmbpp, mem_0099DF84, report_arg);
+
+    lift_field<int32_t>(out_buffers, 0x70) = n_rows;
+    lift_field<int32_t>(out_buffers, 0x78) = blocks;
+    lift_field<int32_t>(out_buffers, 0x74) = n_bodies;
+    lift_field<int32_t>(out_buffers, 0x7c) = ext_007D7190(&counter, base, total_size, sz_rhs, mem_0099DF80, report_arg);
+    lift_field<int32_t>(out_buffers, 0x80) = n_extra;
+
+    lift_field<int32_t>(out_buffers, 0x20) = 0;
+    lift_field<int32_t>(out_buffers, 0x2c) = 0;
+    lift_field<int32_t>(out_buffers, 0x38) = 0;
+    lift_field<int32_t>(out_buffers, 0x44) = 0;
+    lift_field<int32_t>(out_buffers, 0x14) = 0;
+    lift_field<int32_t>(out_buffers, 0x50) = 0;
+    lift_field<int32_t>(out_buffers, 0x08) = 0;
+    lift_field<int32_t>(out_buffers, 0x5c) = 0;
+
+    int32_t a16_two_blocks = align16_signed(two_blocks);
+    lift_field<int32_t>(out_buffers, 0x24) = a16_two_blocks;
+    lift_field<int32_t>(out_buffers, 0x30) = a16_two_blocks;
+    lift_field<int32_t>(out_buffers, 0x3c) = align16_signed(blocks * n_bodies);
+
+    int32_t a16_bodies = align16_signed(n_bodies);
+    lift_field<int32_t>(out_buffers, 0x48) = a16_bodies;
+    lift_field<int32_t>(out_buffers, 0x18) = a16_bodies;
+    lift_field<int32_t>(out_buffers, 0x54) = a16_bodies;
+    lift_field<int32_t>(out_buffers, 0x0c) = a16_bodies;
+
+    lift_field<int32_t>(out_buffers, 0x60) = align16_signed(n_extra);
+
+    int32_t a16_rows = align16_signed(n_rows);
+    lift_field<int32_t>(out_buffers, 0x84) = a16_rows;
+
+    lift_field<int32_t>(out_buffers, 0x88) = ext_007D7190(&counter, base, total_size, sz_vel, mem_0099DF7C, report_arg);
+    lift_field<int32_t>(out_buffers, 0xa0) = ext_007D7190(&counter, base, total_size, sz_lomask, mem_0099DF74, report_arg);
+    lift_field<int32_t>(out_buffers, 0xac) = ext_007D7190(&counter, base, total_size, sz_himask, mem_0099DF6C, report_arg);
+    lift_field<int32_t>(out_buffers, 0x94) = ext_007D7190(&counter, base, total_size, sz_invmdiag, mem_0099DF60, report_arg);
+
+    lift_field<int32_t>(out_buffers, 0x8c) = n_rows;
+    lift_field<int32_t>(out_buffers, 0xa4) = n_rows;
+    lift_field<int32_t>(out_buffers, 0xb0) = n_rows;
+    lift_field<int32_t>(out_buffers, 0x98) = n_rows;
+
+    lift_field<int32_t>(out_buffers, 0x90) = a16_rows;
+    lift_field<int32_t>(out_buffers, 0xa8) = a16_rows;
+    lift_field<int32_t>(out_buffers, 0xb4) = a16_rows;
+    lift_field<int32_t>(out_buffers, 0x9c) = a16_rows;
+}
+} // namespace lift_007D71D0
