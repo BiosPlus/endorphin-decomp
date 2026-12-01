@@ -7627,3 +7627,104 @@ int32_t sub_007DA220(const int32_t* arr, int32_t count, int32_t /*unused*/, int3
     return ext_007D9C60(a3, a4, count, sum1, sum2) * multiplier;
 }
 } // namespace lift_007DA220
+
+// [0x007DF670]
+namespace lift_007DF670 {
+extern float ext_007E46B0(void* vec);
+extern int32_t ext_007F7000(void* normal, const void* inPoints, int32_t numPoints, void* outPoints, int32_t maxOutPoints, int32_t arg5, float arg6);
+extern double mem_00993830;
+
+// @name buildContactHull
+// @summary Processes contact groups, flips normals/indices if needed, accumulates group normals, and builds a 2D convex hull.
+void fn_007DF670(void* ebx_self, void* arg0, void* arg1) {
+    uint8_t* self = reinterpret_cast<uint8_t*>(ebx_self);
+    uint8_t* a0 = reinterpret_cast<uint8_t*>(arg0);
+    uint8_t* a1 = reinterpret_cast<uint8_t*>(arg1);
+
+    *reinterpret_cast<int32_t*>(self + 0x1c) = 0;
+    *reinterpret_cast<int32_t*>(self + 0x0c) = 0;
+
+    uint8_t* ctx = *reinterpret_cast<uint8_t**>(self + 0x00);
+    uint8_t* p = *reinterpret_cast<uint8_t**>(ctx + 0x0c);
+    *reinterpret_cast<uint32_t*>(self + 0x08) = *reinterpret_cast<uint32_t*>(p + 0x00);
+
+    *reinterpret_cast<float*>(self + 0x10) = 0.0f;
+    *reinterpret_cast<float*>(self + 0x14) = 0.0f;
+    *reinterpret_cast<float*>(self + 0x18) = 0.0f;
+
+    int32_t count = *reinterpret_cast<int32_t*>(a1 + 0x08);
+    uint8_t* items = *reinterpret_cast<uint8_t**>(a1 + 0x04);
+
+    const void* inPoints = nullptr;
+    int32_t numPoints = 0;
+    if (count == 1) {
+        inPoints = *reinterpret_cast<const void**>(items + 0x44);
+        numPoints = *reinterpret_cast<int32_t*>(items + 0x40);
+    } else {
+        int32_t idx = *reinterpret_cast<int32_t*>(items + 0x50);
+        uint8_t* base = *reinterpret_cast<uint8_t**>(a0 + 0x38);
+        uint8_t* entry = base + idx * 12;
+        inPoints = *reinterpret_cast<const void**>(entry + 0x00);
+        numPoints = *reinterpret_cast<int32_t*>(entry + 0x04);
+    }
+
+    uint8_t* item = items;
+    uint8_t* end = items + count * 0x60;
+    if (item < end) {
+        double neg_one = mem_00993830;
+        uint8_t* group = item + 0x38;
+        do {
+            if (*reinterpret_cast<int32_t*>(group + 0x04) != 0) {
+                *reinterpret_cast<int32_t*>(self + 0x1c) = 1;
+                int32_t n = *reinterpret_cast<int32_t*>(group + 0x08);
+                if (n > 0) {
+                    uint8_t* pts = *reinterpret_cast<uint8_t**>(group + 0x0c);
+                    uint8_t flags = *reinterpret_cast<uint8_t*>(group + 0x1c);
+                    for (int32_t i = 0; i < n; ++i) {
+                        uint8_t* pt = pts + i * 0x28;
+                        if (flags & 0x02) {
+                            *reinterpret_cast<uint32_t*>(pt + 0x20) = *reinterpret_cast<uint32_t*>(group + 0x10);
+                        }
+                        if (flags & 0x04) {
+                            *reinterpret_cast<uint32_t*>(pt + 0x24) = *reinterpret_cast<uint32_t*>(group + 0x14);
+                        }
+                        if (flags & 0x01) {
+                            uint32_t tmp0 = *reinterpret_cast<uint32_t*>(pt + 0x20);
+                            uint32_t tmp1 = *reinterpret_cast<uint32_t*>(pt + 0x24);
+                            *reinterpret_cast<uint32_t*>(pt + 0x24) = tmp0;
+                            *reinterpret_cast<uint32_t*>(pt + 0x20) = tmp1;
+
+                            uint16_t v = *reinterpret_cast<uint16_t*>(pt + 0x1c);
+                            *reinterpret_cast<uint16_t*>(pt + 0x1c) = static_cast<uint16_t>((v << 8) | (v >> 8));
+
+                            *reinterpret_cast<float*>(pt + 0x0c) = static_cast<float>(*reinterpret_cast<float*>(pt + 0x0c) * neg_one);
+                            *reinterpret_cast<float*>(pt + 0x10) = static_cast<float>(*reinterpret_cast<float*>(pt + 0x10) * neg_one);
+                            *reinterpret_cast<float*>(pt + 0x14) = static_cast<float>(*reinterpret_cast<float*>(pt + 0x14) * neg_one);
+                        }
+                    }
+                }
+                *reinterpret_cast<float*>(self + 0x10) += *reinterpret_cast<float*>(group - 0x08);
+                *reinterpret_cast<float*>(self + 0x14) += *reinterpret_cast<float*>(group - 0x04);
+                *reinterpret_cast<float*>(self + 0x18) += *reinterpret_cast<float*>(group + 0x00);
+            }
+            item += 0x60;
+            group += 0x60;
+            int32_t cur_count = *reinterpret_cast<int32_t*>(a1 + 0x08);
+            end = *reinterpret_cast<uint8_t**>(a1 + 0x04) + cur_count * 0x60;
+        } while (item < end);
+    }
+
+    if (numPoints > 0) {
+        void* normal = self + 0x10;
+        ext_007E46B0(normal);
+        uint8_t* ctx2 = *reinterpret_cast<uint8_t**>(self + 0x00);
+        uint8_t* p2 = *reinterpret_cast<uint8_t**>(ctx2 + 0x0c);
+        uint8_t* a0_sub = *reinterpret_cast<uint8_t**>(a0 + 0x08);
+        float arg6 = *reinterpret_cast<float*>(a0_sub + 0xa0);
+        int32_t arg5 = *reinterpret_cast<int32_t*>(p2 + 0x04);
+        int32_t maxOut = *reinterpret_cast<int32_t*>(p2 + 0x00);
+        void* outPoints = *reinterpret_cast<void**>(self + 0x04);
+        *reinterpret_cast<int32_t*>(self + 0x0c) = ext_007F7000(normal, inPoints, numPoints, outPoints, maxOut, arg5, arg6);
+    }
+}
+} // namespace lift_007DF670
