@@ -5290,3 +5290,40 @@ void fn_007FB960(const float* halfExtents, const float* matrix, float** outCurso
     ext_007FB860(w, pt, outCursor, invWz);
 }
 } // namespace lift_007FB960
+
+// [0x007FBDB0]
+namespace lift_007FBDB0 {
+// @name testOrientedBoxSlabAndEmit
+// @summary Tests an oriented bounding box against a Z slab and clips/emits its edges if within maxZ.
+// @field Matrix4x4 +0x08 float m02
+// @field Matrix4x4 +0x18 float m12
+// @field Matrix4x4 +0x28 float m22
+// @field Matrix4x4 +0x38 float m32
+
+
+extern double mem_009453D8;
+extern void ext_007FB960(const float* halfExtents, const float* matrix, float** outCursor);
+
+bool fn_007FBDB0(const float* matrix, const float* halfExtents, float* outMinZ, float** outCursor, uint16_t* outFlags, float maxZ) {
+    float ax = std::fabs(matrix[2]);
+    float ay = std::fabs(matrix[6]);
+    float az = std::fabs(matrix[10]);
+
+    float minZ = matrix[14] - (ax * halfExtents[0] + ay * halfExtents[1] + az * halfExtents[2]);
+    if (maxZ < minZ) {
+        return false;
+    }
+
+    *outMinZ = minZ;
+
+    double eps = mem_009453D8;
+    int alignedAxes = 0;
+    if (ax < eps) alignedAxes++;
+    if (ay < eps) alignedAxes++;
+    if (az < eps) alignedAxes++;
+
+    *outFlags = static_cast<uint16_t>(alignedAxes | 0x200);
+    ext_007FB960(halfExtents, matrix, outCursor);
+    return true;
+}
+} // namespace lift_007FBDB0
