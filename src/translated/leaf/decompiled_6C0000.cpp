@@ -6523,3 +6523,124 @@ extern void __thiscall fn_006C7230(void* self) {
     ext_006D80A0();
 }
 } // namespace lift_006C7230
+
+// [0x006C1670] sub_006C1670 (892 bytes)
+namespace lift_006C1670 {
+extern void ext_006A6D5C(void* ptr, uint32_t elem_size, uint32_t count, void* dtor);
+extern void __fastcall ext_00711220(void* self);
+extern void __fastcall ext_00712580(void* self);
+extern void __fastcall ext_00705450(void* self);
+
+// @name Node::~Node_006C1670
+// @class Node
+// @summary Destructor body for a large Node subclass: destroys a 2-element array at +0x1D18, 50 Node/subobject members, and calls base destructor sub_00705450.
+// @field Node +0xE0 uint8_t field_0xE0
+// @field Node +0x168 uint8_t field_0x168
+// @field Node +0x208 uint8_t field_0x208
+// @field Node +0x2A8 uint8_t field_0x2A8
+// @field Node +0x348 uint8_t field_0x348
+// @field Node +0x3E8 uint8_t field_0x3E8
+// @field Node +0x488 uint8_t field_0x488
+// @field Node +0x528 uint8_t field_0x528
+// @field Node +0x5B0 uint8_t field_0x5B0
+// @field Node +0x650 uint8_t field_0x650
+// @field Node +0x6F0 uint8_t field_0x6F0
+// @field Node +0x778 uint8_t field_0x778
+// @field Node +0x800 uint8_t field_0x800
+// @field Node +0x888 uint8_t field_0x888
+// @field Node +0x910 uint8_t field_0x910
+// @field Node +0x998 uint8_t field_0x998
+// @field Node +0xA20 uint8_t field_0xA20
+// @field Node +0xAA8 uint8_t field_0xAA8
+// @field Node +0xB30 uint8_t field_0xB30
+// @field Node +0xBB8 uint8_t field_0xBB8
+// @field Node +0xC58 uint8_t field_0xC58
+// @field Node +0xCF8 uint8_t field_0xCF8
+// @field Node +0xD80 uint8_t field_0xD80
+// @field Node +0xE20 uint8_t field_0xE20
+// @field Node +0xEC0 uint8_t field_0xEC0
+// @field Node +0xF48 uint8_t field_0xF48
+// @field Node +0xFD0 uint8_t field_0xFD0
+// @field Node +0x1058 uint8_t field_0x1058
+// @field Node +0x10E0 uint8_t field_0x10E0
+// @field Node +0x1168 uint8_t field_0x1168
+// @field Node +0x11F0 uint8_t field_0x11F0
+// @field Node +0x1278 uint8_t field_0x1278
+// @field Node +0x1300 uint8_t field_0x1300
+// @field Node +0x1388 uint8_t field_0x1388
+// @field Node +0x1410 uint8_t field_0x1410
+// @field Node +0x1498 uint8_t field_0x1498
+// @field Node +0x1538 uint8_t field_0x1538
+// @field Node +0x15D8 uint8_t field_0x15D8
+// @field Node +0x1660 uint8_t field_0x1660
+// @field Node +0x16E8 uint8_t field_0x16E8
+// @field Node +0x1770 uint8_t field_0x1770
+// @field Node +0x17F8 uint8_t field_0x17F8
+// @field Node +0x1880 uint8_t field_0x1880
+// @field Node +0x1908 uint8_t field_0x1908
+// @field Node +0x19A8 uint8_t field_0x19A8
+// @field Node +0x1A48 uint8_t field_0x1A48
+// @field Node +0x1AE8 uint8_t field_0x1AE8
+// @field Node +0x1B78 uint8_t field_0x1B78
+// @field Node +0x1C08 uint8_t field_0x1C08
+// @field Node +0x1C90 uint8_t field_0x1C90
+// @field Node +0x1D18 uint8_t field_0x1D18
+extern void __fastcall fn_006C1670(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    ext_006A6D5C(base + 0x1D18, 0x1F0u, 2u, reinterpret_cast<void*>(static_cast<uintptr_t>(0x006C1580u)));
+
+    ext_00711220(base + 0x1C90);
+    ext_00711220(base + 0x1C08);
+    ext_00712580(base + 0x1B78);
+    ext_00712580(base + 0x1AE8);
+    ext_00711220(base + 0x1A48);
+    ext_00711220(base + 0x19A8);
+    ext_00711220(base + 0x1908);
+    ext_00711220(base + 0x1880);
+    ext_00711220(base + 0x17F8);
+    ext_00711220(base + 0x1770);
+    ext_00711220(base + 0x16E8);
+    ext_00711220(base + 0x1660);
+    ext_00711220(base + 0x15D8);
+    ext_00711220(base + 0x1538);
+    ext_00711220(base + 0x1498);
+    ext_00711220(base + 0x1410);
+    ext_00711220(base + 0x1388);
+    ext_00711220(base + 0x1300);
+    ext_00711220(base + 0x1278);
+    ext_00711220(base + 0x11F0);
+    ext_00711220(base + 0x1168);
+    ext_00711220(base + 0x10E0);
+    ext_00711220(base + 0x1058);
+    ext_00711220(base + 0x0FD0);
+    ext_00711220(base + 0x0F48);
+    ext_00711220(base + 0x0EC0);
+    ext_00711220(base + 0x0E20);
+    ext_00711220(base + 0x0D80);
+    ext_00711220(base + 0x0CF8);
+    ext_00711220(base + 0x0C58);
+    ext_00711220(base + 0x0BB8);
+    ext_00711220(base + 0x0B30);
+    ext_00711220(base + 0x0AA8);
+    ext_00711220(base + 0x0A20);
+    ext_00711220(base + 0x0998);
+    ext_00711220(base + 0x0910);
+    ext_00711220(base + 0x0888);
+    ext_00711220(base + 0x0800);
+    ext_00711220(base + 0x0778);
+    ext_00711220(base + 0x06F0);
+    ext_00711220(base + 0x0650);
+    ext_00711220(base + 0x05B0);
+    ext_00711220(base + 0x0528);
+    ext_00711220(base + 0x0488);
+    ext_00711220(base + 0x03E8);
+    ext_00711220(base + 0x0348);
+    ext_00711220(base + 0x02A8);
+    ext_00711220(base + 0x0208);
+    ext_00711220(base + 0x0168);
+    ext_00711220(base + 0x00E0);
+
+    ext_00705450(self);
+}
+} // namespace lift_006C1670
