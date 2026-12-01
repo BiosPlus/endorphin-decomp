@@ -4902,3 +4902,24 @@ void* __thiscall fn_005B5780(void* self, uint32_t selector) {
     return self;
 }
 } // namespace lift_005B5780
+
+// [0x005B5B50]
+namespace lift_005B5B50 {
+extern void ext_005B5A70(void* self, const char* name);
+extern uint32_t mem_00924FF4;
+
+// @name Unknown::setKindByNameArgs_005B5B50
+// @class Unknown
+// @summary Packs seven stack args into a name block, calls setKindByName_005B5A70 with it, then runs the string destructor through the IAT slot.
+extern void __thiscall fn_005B5B50(
+    void* this_ptr,
+    uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3,
+    uint32_t a4, uint32_t a5, uint32_t a6)
+{
+    uint32_t args[7] = { a0, a1, a2, a3, a4, a5, a6 };
+    ext_005B5A70(this_ptr, reinterpret_cast<const char*>(args));
+    using DtorFn = void(__thiscall*)(void*);
+    DtorFn dtor = reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+    dtor(args);
+}
+} // namespace lift_005B5B50
