@@ -5038,3 +5038,64 @@ extern bool __thiscall fn_007718D0(void* self, const char* srcPath) {
     return result;
 }
 } // namespace lift_007718D0
+
+// [0x00778800]
+namespace lift_00778800 {
+void __thiscall ext_007275F0(void* self, const char* str);
+void __thiscall ext_00727C80(void* self, int32_t val);
+void __thiscall ext_007283B0(void* self);
+void __thiscall ext_00784620(void* self, uint32_t arg);
+uint8_t __thiscall ext_00779410(void* self, void* arg0, void* arg1);
+uint8_t __thiscall ext_00779A90(void* self, void* arg0, void* arg1);
+uint8_t __thiscall ext_00779C30(void* self, void* arg0, void* arg1);
+uint8_t __thiscall ext_00779F50(void* self, void* arg0, void* arg1);
+uint8_t __thiscall ext_007796A0(void* self, void* arg0, void* arg1);
+uint8_t __thiscall ext_00779860(void* self, void* arg0, void* arg1);
+void __thiscall ext_0077A1F0(void* self, void* arg0, void* arg1);
+int32_t __thiscall ext_0070CF00(void* self);
+int32_t __thiscall ext_0070CF50(void* self, int32_t index);
+void* __thiscall ext_006B9D80(void* self, const char* s);
+uint32_t __thiscall ext_0070CF10(void* self, int32_t index);
+void __thiscall ext_0077BF50(void* self, uint32_t arg0, ...);
+void __thiscall ext_00784640(void* self);
+
+// @name Unknown::serializeScene_00778800
+// @class Unknown
+// @summary Serializes scene/object sections and entry records to the stream at +0xAC+4.
+// @field Unknown +0xAC void* writer
+uint8_t __thiscall fn_00778800(void* self, void* arg0) {
+    void* stream = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    ext_007275F0(stream, reinterpret_cast<const char*>(0x00AAE104));
+    ext_00727C80(stream, 0x7C);
+    ext_007283B0(stream);
+
+    uint8_t tmpObj[0x14];
+    ext_00784620(tmpObj, 0x14);
+
+    typedef int32_t(__thiscall * VSlot0Fn)(void*);
+    int32_t type = reinterpret_cast<VSlot0Fn>((*reinterpret_cast<void***>(arg0))[0])(arg0);
+    if (type == 4) {
+        ext_00779410(self, arg0, tmpObj);
+        ext_00779A90(self, arg0, tmpObj);
+        ext_00779C30(self, arg0, tmpObj);
+        ext_00779F50(self, arg0, tmpObj);
+    }
+
+    ext_007796A0(self, arg0, tmpObj);
+    ext_00779860(self, arg0, tmpObj);
+    ext_0077A1F0(self, arg0, tmpObj);
+
+    int32_t count = ext_0070CF00(arg0);
+    for (int32_t i = 0; i < count; ++i) {
+        int32_t entry = ext_0070CF50(arg0, i);
+        uint8_t strBuf[0x4C];
+        ext_006B9D80(strBuf, reinterpret_cast<const char*>(static_cast<uintptr_t>(entry)));
+        uint32_t idxEntry = ext_0070CF10(arg0, i);
+        ext_0077BF50(self, idxEntry);
+        count = ext_0070CF00(arg0);
+    }
+
+    ext_00784640(tmpObj);
+    return 1;
+}
+} // namespace lift_00778800
