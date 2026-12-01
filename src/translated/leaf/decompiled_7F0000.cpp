@@ -4419,3 +4419,79 @@ bool fn_007FB180(const float* a, const float* b, float* p, float* o, float* x,
     return true;
 }
 } // namespace lift_007FB180
+
+// [0x007FB660]
+namespace lift_007FB660 {
+// @name buildContactFromPair
+// @summary Computes a pair's max distance and relative rigid transform, classifies the pair, and fills contact output when the classifier accepts it.
+// @field Unknown +0x04 void* contact
+// @field Unknown +0x08 int32_t enableContact
+// @field Unknown +0x0c uint32_t hitFlag
+// @field Unknown +0x10 float normal (3 floats, +0x10..+0x1c)
+// @field Unknown +0x1c uint32_t hitFlag2
+
+uint32_t ext_007C6F70(uint32_t arg0);
+float ext_007C6F30(void* self);
+uint32_t ext_007C7000(uint32_t self);
+uint32_t ext_007CA8D0(uint32_t arg0);
+float ext_007CB970(void* self);
+void __thiscall ext_007E48D0(float* self, const float* a, const float* b);
+bool ext_007FB180(const float* a, const float* b, float* p, float* o, float* x, uint16_t* u,
+                  float t0, float t1);
+void __thiscall ext_007E4870(const void* self, const float* in, float* out);
+void __thiscall ext_007CA7C0(void* self, const float* in, float* out);
+
+int32_t fn_007FB660(void** pair, void* out_ctx) {
+    uint32_t matA_addr = ext_007C6F70(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pair[0])));
+    uint32_t matB_addr = ext_007C6F70(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pair[1])));
+
+    double d0 = static_cast<double>(ext_007C6F30(pair[1]));
+    double d1 = static_cast<double>(ext_007C6F30(pair[0]));
+    float max_dist = static_cast<float>(d1 + d0);
+
+    lift_field<uint32_t>(out_ctx, 0x0c) = 0;
+    lift_field<uint32_t>(out_ctx, 0x1c) = 0;
+
+    uint32_t geomA = ext_007C7000(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pair[0])));
+    uint32_t geomB = ext_007C7000(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pair[1])));
+
+    uint32_t vecA_addr = ext_007CA8D0(geomA);
+    float point_radius = ext_007CB970(reinterpret_cast<void*>(static_cast<uintptr_t>(geomB)));
+
+    const float* matA = reinterpret_cast<const float*>(static_cast<uintptr_t>(matA_addr));
+    const float* matB = reinterpret_cast<const float*>(static_cast<uintptr_t>(matB_addr));
+    const float* vecA = reinterpret_cast<const float*>(static_cast<uintptr_t>(vecA_addr));
+
+    float rel_mat[16];
+    ext_007E48D0(rel_mat, matB, matA);
+
+    float p_dir[3] = {0.0f, 0.0f, 0.0f};
+    float o_pt[3] = {0.0f, 0.0f, 0.0f};
+    float x_val = 0.0f;
+    uint16_t flags = 0;
+
+    if (!ext_007FB180(matA, vecA, p_dir, o_pt, &x_val, &flags, max_dist, point_radius)) {
+        return 0;
+    }
+
+    if (lift_field<int32_t>(out_ctx, 0x08) > 0) {
+        float* ctx_normal = reinterpret_cast<float*>(static_cast<char*>(out_ctx) + 0x10);
+        ext_007E4870(matA, p_dir, ctx_normal);
+
+        void* contact = lift_field<void*>(out_ctx, 0x04);
+        lift_field<uint16_t>(contact, 0x1c) = flags;
+        lift_field<float>(contact, 0x18) = x_val;
+        ext_007CA7C0(const_cast<float*>(matA), o_pt, reinterpret_cast<float*>(contact));
+
+        float* contact_pos = reinterpret_cast<float*>(static_cast<char*>(contact) + 0x0c);
+        contact_pos[0] = o_pt[0];
+        contact_pos[1] = o_pt[1];
+        contact_pos[2] = o_pt[2];
+
+        lift_field<uint32_t>(out_ctx, 0x0c) = 1;
+    }
+
+    lift_field<uint32_t>(out_ctx, 0x1c) = 1;
+    return 1;
+}
+} // namespace lift_007FB660
