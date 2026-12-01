@@ -1967,3 +1967,36 @@ extern uint8_t fn_007E8FC0(
     return 1;
 }
 } // namespace lift_007E8FC0
+
+// [0x007E4A30]
+namespace lift_007E4A30 {
+extern uint8_t ext_007E8FC0(const float* origin, const float* dir, float* tMin, float* tMax, float radius, float halfHeight, float scale);
+
+// @name clipCylinderSegmentToPool
+// @summary Clips a ray against a Z-aligned cylinder and, on hit, writes the two clipped endpoints into a bump-allocated vec3 pool.
+// @class none
+extern uint8_t fn_007E4A30(const float* origin, const float* dir, uint8_t** poolCursor, float radius, float halfHeight, float tStart, float scale)
+{
+    float tMin = tStart;
+    float tMax = halfHeight;
+    if (!ext_007E8FC0(origin, dir, &tMin, &tMax, radius, halfHeight, scale)) {
+        return 0;
+    }
+
+    float* p0 = reinterpret_cast<float*>(*poolCursor);
+    *poolCursor = reinterpret_cast<uint8_t*>(p0 + 3);
+
+    p0[0] = origin[0] + dir[0] * tMin;
+    p0[1] = origin[1] + dir[1] * tMin;
+    p0[2] = origin[2] + dir[2] * tMin;
+
+    float* p1 = reinterpret_cast<float*>(*poolCursor);
+    *poolCursor = reinterpret_cast<uint8_t*>(p1 + 3);
+
+    p1[0] = origin[0] + dir[0] * tMax;
+    p1[1] = origin[1] + dir[1] * tMax;
+    p1[2] = origin[2] + dir[2] * tMax;
+
+    return 1;
+}
+} // namespace lift_007E4A30
