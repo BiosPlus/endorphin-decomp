@@ -6159,3 +6159,98 @@ void __thiscall fn_00567B90(void* self, void* os) {
     }
 }
 } // namespace lift_00567B90
+
+// [0x0056BA90] sub_0056BA90 (403 bytes)
+namespace lift_0056BA90 {
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
+extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, const void* srcType, const void* targetType, int32_t isReference);
+// Known callee 0x00567070: findItemByName (Linearly searches a vector of pointers for an item whose std::string at +0x8 matches the given name)
+extern void* __thiscall ext_00567070(void* self, const void* name);
+// Known callee 0x00556840: Unknown::alignToVector_00556840 (Normalizes a float3 direction (falling back to +X when its length is near zero) and forwards it with the length to sub_00555AB0.)
+extern void* __thiscall ext_00556840(void* self, void* unusedArg, float* src, int32_t mode);
+// Data slot 0x925134: MSVCR80!_invalid_parameter_noinfo function pointer (IAT slot; read and called through it).
+extern int mem_00925134;
+
+namespace {
+
+using VFunc0 = void* (*)(void* self);
+
+// Calls the zero-argument virtual method stored at byte offset `slot` of the vtable of `obj`.
+inline void* vcall0(void* obj, ptrdiff_t slot) {
+    void* vtbl = lift_field<void*>(obj, 0);
+    return reinterpret_cast<VFunc0>(lift_field<void*>(vtbl, slot))(obj);
+}
+
+} // namespace
+
+// @name Unknown::alignItemOffsetToVector_0056BA90
+// @class Unknown
+// @summary Unless p is already the RTTI target type, looks up an item by the name from p's vfunc 0x24, builds an offset vector from two positions or from the item's scale vector, and forwards it to alignToVector with a mode from item flags.
+// @field Unknown +0x46c void* field_0x46c (self member; passed as this to findItemByName)
+// @field Unknown +0x04 void* field_0x04 (arg p; subobject whose vtable slot 0x2c is called)
+// @field Unknown +0x1d4 void* field_0x1d4 (arg p; begin pointer of a vector of element pointers)
+// @field Unknown +0x1d8 void* field_0x1d8 (arg p; end pointer of the same vector)
+// @field Unknown +0x30 float field_0x30 (found item positions; x/y/z at +0x30/+0x34/+0x38)
+// @field Unknown +0x34 float field_0x34 (found item positions; y component)
+// @field Unknown +0x38 float field_0x38 (found item positions; z component)
+// @field Unknown +0x54 float field_0x54 (item; x of scale vector)
+// @field Unknown +0x58 float field_0x58 (item; y of scale vector)
+// @field Unknown +0x5c float field_0x5c (item; z of scale vector)
+// @field Unknown +0x60 float field_0x60 (item; uniform scale factor)
+// @field Unknown +0x1e0 int32_t field_0x1e0 (item; mode selector, must equal 1 for modes 2/3)
+// @field Unknown +0x1e4 uint8_t field_0x1e4 (item; flag selecting mode 2)
+// @field Unknown +0x1e6 uint8_t field_0x1e6 (item; flag selecting mode 3)
+void fn_0056BA90(void* self, void* p) {
+    // Early out when p is already of the target RTTI type.
+    if (ext_006A6E9E(p, 0,
+                     reinterpret_cast<const void*>(uintptr_t{0xa2fbbc}),
+                     reinterpret_cast<const void*>(uintptr_t{0xa36694}),
+                     0)) {
+        return;
+    }
+
+    const void* name = vcall0(p, 0x24);
+    void* item = ext_00567070(static_cast<char*>(self) + 0x46c, name);
+
+    float out[3] = {0.0f, 0.0f, 0.0f};
+
+    void* begin = lift_field<void*>(p, 0x1d4);
+    void* end = lift_field<void*>(p, 0x1d8);
+    const bool hasElements =
+        begin != nullptr && ((static_cast<char*>(end) - static_cast<char*>(begin)) >> 2) != 0;
+
+    if (hasElements) {
+        // Debug bounds checks on the vector: begin must be < end, else call the invalid-parameter handler.
+        auto invalidParam = reinterpret_cast<void (*)()>(lift_field<void*>(&mem_00925134, 0));
+        if (reinterpret_cast<uintptr_t>(begin) > reinterpret_cast<uintptr_t>(end)) {
+            invalidParam();
+        }
+        if (!(reinterpret_cast<uintptr_t>(begin) < reinterpret_cast<uintptr_t>(end))) {
+            invalidParam();
+        }
+        // Offset between the first element's position and the position of p's sub-object.
+        void* e = lift_field<void*>(begin, 0);
+        void* r1 = vcall0(static_cast<char*>(p) + 4, 0x2c);
+        void* r2 = vcall0(static_cast<char*>(e) + 4, 0x2c);
+        out[0] = lift_field<float>(r2, 0x30) - lift_field<float>(r1, 0x30);
+        out[1] = lift_field<float>(r2, 0x34) - lift_field<float>(r1, 0x34);
+        out[2] = lift_field<float>(r2, 0x38) - lift_field<float>(r1, 0x38);
+    } else if (item != nullptr) {
+        // Scale vector of the found item.
+        const float scale = lift_field<float>(item, 0x60);
+        out[0] = lift_field<float>(item, 0x54) * scale;
+        out[1] = lift_field<float>(item, 0x58) * scale;
+        out[2] = lift_field<float>(item, 0x5c) * scale;
+    }
+
+    int32_t mode = 1;
+    if (item != nullptr && lift_field<int32_t>(item, 0x1e0) == 1) {
+        if (lift_field<uint8_t>(item, 0x1e4) != 0) {
+            mode = 2;
+        } else if (lift_field<uint8_t>(item, 0x1e6) != 0) {
+            mode = 3;
+        }
+    }
+    ext_00556840(self, p, out, mode);
+}
+} // namespace lift_0056BA90
