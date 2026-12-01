@@ -10575,3 +10575,38 @@ void __thiscall fn_006212A0(void* self, void* arg0) {
     }
 }
 } // namespace lift_006212A0
+
+// [0x006201B0]
+namespace lift_006201B0 {
+extern void* __thiscall ext_0058F200(void* self);
+extern void* __thiscall ext_005B3500(void* self);
+extern void __fastcall ext_005B5A10(void* self);
+extern void __thiscall ext_0058A1A0(void* self);
+
+// @name Unknown::ctor_006201B0
+// @class Unknown
+// @summary Constructs derived AnimatableTransform-based object: runs base ctor, installs vtables, constructs embedded subobject at +0x154, resets its state, then calls AnimatableTransform::vfunc_33.
+// @field Unknown +0x00 uint32_t vtable_0x00
+// @field Unknown +0x04 uint32_t vtable_0x04
+// @field Unknown +0x08 uint32_t vtable_0x08
+// @field Unknown +0x0c uint32_t vtable_0x0c
+// @field Unknown +0x150 uint32_t vtable_0x150
+// @field Unknown +0x154 uint8_t field_0x154
+void* __thiscall fn_006201B0(void* self) {
+    uint8_t* p = reinterpret_cast<uint8_t*>(self);
+    uint8_t* sub = p + 0x154;
+
+    ext_0058F200(self);
+    *reinterpret_cast<uint32_t*>(p + 0x150) = 0x928eac;
+    *reinterpret_cast<uint32_t*>(p + 0x00) = 0x95ac64;
+    *reinterpret_cast<uint32_t*>(p + 0x04) = 0x95ac1c;
+    *reinterpret_cast<uint32_t*>(p + 0x08) = 0x95abdc;
+    *reinterpret_cast<uint32_t*>(p + 0x0c) = 0x95ab8c;
+    *reinterpret_cast<uint32_t*>(p + 0x150) = 0x95ab74;
+
+    ext_005B3500(sub);
+    ext_005B5A10(sub);
+    ext_0058A1A0(self);
+    return self;
+}
+} // namespace lift_006201B0
