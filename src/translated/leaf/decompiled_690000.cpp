@@ -6804,3 +6804,137 @@ void fn_0069BE90(void* self) {
     *(s + 0x93) = 0;
 }
 } // namespace lift_0069BE90
+
+// [0x0069C5F0]
+namespace lift_0069C5F0 {
+// @name CloseControlFlowBlock_0069C5F0
+// @class ControlFlowState
+// @summary Resolves pending control-flow entries, validates the top 0x1B marker, pops it, records a 0x1C block entry and index, and dispatches patch/fixup for matching 0x15/0x17/0x1A tags.
+// @field ControlFlowState +0x00 uint8_t* stack
+// @field ControlFlowState +0x04 uint8_t* outVec
+// @field ControlFlowState +0x93 uint8_t flag
+// @field ControlFlowState +0x94 int32_t savedIndex
+// @field ControlFlowState +0x98 int32_t index
+
+
+extern void ext_0069C4A0(void* self);
+extern uint32_t ext_0067F910(uintptr_t self);
+extern void ext_00412690(void* self, uint32_t arg1);
+extern uint32_t ext_004ECA40(void* self, uint32_t index);
+extern void ext_0069BD80(void* self);
+extern int ext_0048FB60(void* self);
+extern void ext_0069B680(void* self);
+extern void* ext_006A2B20(void* self, uint32_t arg1, void* arg2);
+extern void ext_006A6DD2(void* exc, uint32_t throw_info);
+extern uintptr_t mem_00925134;
+
+void fn_0069C5F0(void* self) {
+    uint8_t* self8 = static_cast<uint8_t*>(self);
+
+    auto addr = [](uint32_t a) {
+        return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(a));
+    };
+    auto invalid_parameter = []() {
+        reinterpret_cast<void (*)()>(mem_00925134)();
+    };
+    auto raise_parse_error = [self](uint32_t code) {
+        uint8_t exc[48];
+        ext_006A2B20(exc, code, self);
+        ext_006A6DD2(exc, 0x00A1A86C);
+    };
+
+    ext_0069C4A0(self);
+
+    uint8_t* stack = *reinterpret_cast<uint8_t**>(self8 + 0x00);
+    *reinterpret_cast<int32_t*>(self8 + 0x98) = 0;
+    *reinterpret_cast<int32_t*>(self8 + 0x94) = -1;
+
+    uint32_t begin0 = *reinterpret_cast<uint32_t*>(stack + 4);
+    if (begin0 == 0) {
+        raise_parse_error(3);
+        return;
+    }
+    uint32_t end0 = *reinterpret_cast<uint32_t*>(stack + 8);
+    if ((static_cast<int32_t>(end0 - begin0) >> 3) == 0) {
+        raise_parse_error(3);
+        return;
+    }
+
+    if (begin0 > end0) {
+        invalid_parameter();
+    }
+    uint32_t top_addr = end0 - 8;
+    if (top_addr > *reinterpret_cast<uint32_t*>(stack + 8) ||
+        top_addr < *reinterpret_cast<uint32_t*>(stack + 4)) {
+        invalid_parameter();
+    }
+    if (top_addr >= *reinterpret_cast<uint32_t*>(stack + 8)) {
+        invalid_parameter();
+    }
+
+    uint32_t* top_elem = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(top_addr));
+    if (top_elem[0] != 0x1B) {
+        raise_parse_error(3);
+        return;
+    }
+
+    // Index of the top marker's back entry, decremented, clamped at zero.
+    uint32_t back_ptr = ext_0067F910(reinterpret_cast<uintptr_t>(stack));
+    int32_t idx = static_cast<int32_t>(*reinterpret_cast<uint32_t*>(addr(back_ptr) + 4)) - 1;
+    *reinterpret_cast<int32_t*>(self8 + 0x98) = idx;
+    if (idx < 0) {
+        *reinterpret_cast<int32_t*>(self8 + 0x98) = 0;
+    }
+
+    // Pop the last element of the stack vector if non-empty.
+    uint8_t* stack2 = *reinterpret_cast<uint8_t**>(self8 + 0x00);
+    uint32_t b0 = *reinterpret_cast<uint32_t*>(stack2 + 4);
+    if (b0 != 0) {
+        uint32_t e0 = *reinterpret_cast<uint32_t*>(stack2 + 8);
+        if ((static_cast<int32_t>(e0 - b0) >> 3) != 0) {
+            *reinterpret_cast<uint32_t*>(stack2 + 8) = e0 - 8;
+        }
+    }
+
+    // Append the {0x1C, index} element to the output vector.
+    uint32_t saved = static_cast<uint32_t>(*reinterpret_cast<int32_t*>(self8 + 0x98));
+    uint32_t elem[2] = {0x1C, saved};
+    uint8_t* outVec = *reinterpret_cast<uint8_t**>(self8 + 0x04);
+    ext_00412690(outVec, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(elem)));
+
+    // Re-examine the stack; bail out if empty.
+    uint8_t* stack3 = *reinterpret_cast<uint8_t**>(self8 + 0x00);
+    *reinterpret_cast<uint8_t*>(self8 + 0x93) = 0;
+    uint32_t b1 = *reinterpret_cast<uint32_t*>(stack3 + 4);
+    if (b1 == 0) {
+        return;
+    }
+    uint32_t e1 = *reinterpret_cast<uint32_t*>(stack3 + 8);
+    if ((static_cast<int32_t>(e1 - b1) >> 3) == 0) {
+        return;
+    }
+
+    uint32_t back2 = ext_0067F910(reinterpret_cast<uintptr_t>(stack3));
+    uint8_t* vec1 = *reinterpret_cast<uint8_t**>(self8 + 0x04);
+    int32_t idx2 = *reinterpret_cast<int32_t*>(self8 + 0x98);
+    uint32_t q = ext_004ECA40(vec1, static_cast<uint32_t>(idx2));
+    uint32_t tag = *reinterpret_cast<uint32_t*>(addr(q));
+
+    if (tag == 0x1A) {
+        ext_0069BD80(self);
+        return;
+    }
+    if (tag != 0x15 && tag != 0x17) {
+        return;
+    }
+
+    if (*reinterpret_cast<uint32_t*>(addr(back2)) != tag) {
+        return;
+    }
+    uint8_t* vec1b = *reinterpret_cast<uint8_t**>(self8 + 0x04);
+    int32_t r = ext_0048FB60(vec1b);
+    *reinterpret_cast<uint32_t*>(addr(q) + 4) = static_cast<uint32_t>(r);
+    ext_0069B680(*reinterpret_cast<void**>(self8 + 0x00));
+    *reinterpret_cast<int32_t*>(self8 + 0x94) = *reinterpret_cast<int32_t*>(self8 + 0x98);
+}
+} // namespace lift_0069C5F0
