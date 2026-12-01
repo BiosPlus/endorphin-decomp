@@ -7030,3 +7030,100 @@ extern bool __thiscall fn_00726860(void* self) {
     return false;
 }
 } // namespace lift_00726860
+
+// [0x0072F8D0] sub_0072F8D0 (400 bytes)
+namespace lift_0072F8D0 {
+// Known callee 0x006BA6C0: String::compareIgnoreCase (Case-insensitively compares this string with a C-string by upper-casing both copies and comparing them.)
+extern int32_t __thiscall ext_006BA6C0(void* self, const char* other);
+// Known callee 0x006D3D30: Unknown::appendVirtualSlot23Result_006D3D30 (Calls vtable slot +0x5c on self; if it returns nonzero, appends that value to the DynamicArray at self+0x10c and returns it.)
+extern int32_t __thiscall ext_006D3D30(void* self);
+// Known callee 0x00726B40: sub_00726B40 (Auto-lifted identical-shape clone of 0x00726AA0 (selectKeyAndFetchOrDefault).)
+extern uint32_t __thiscall ext_00726B40(void* self, uint32_t key, uint32_t defaultValue);
+// Known callee 0x007313F0: Unknown::buildIndexedByteBuffer_007313F0 (Gates on keyed lookups, builds a child object, fills a byte buffer from indexed reads, and returns the child on success (else calls the child's vslot 0xA0 and returns 0).)
+extern int32_t __thiscall ext_007313F0(void* self);
+// Known callee 0x0072B120: sub_0072B120 (Setter storing int32_t argument into field at offset +0x1C8.)
+extern void __fastcall ext_0072B120(void* self, int edx_unused, int32_t value);
+// Known callee 0x00726770: selectAndClearSubobjectField (Looks up a key in the subobject at +0x250, sets its index, and clears offset +0x1C of its indexed entry.)
+extern bool __thiscall ext_00726770(void* self, uint32_t key);
+// Known callee 0x00726860: Unknown::refreshSubobject_00726860 (Looks up the entry for the +0x250 subobject; if valid and in range, replaces the subobject with a new child and dispatches it, otherwise assigns the fallback string at +0xEF0 and returns false.)
+extern bool __thiscall ext_00726860(void* self);
+// Known callee 0x00726AA0: selectKeyAndFetchOrDefault (If key selection succeeds, fetches a value then finalizes and returns it; otherwise returns the default argument.)
+extern uint32_t __thiscall ext_00726AA0(void* self, uint32_t key, uint32_t defaultValue);
+// Known callee 0x006B9EC0: Unknown::assignCString_006B9EC0 (Assigns a C string: a null pointer resets via sub_006B9920, otherwise forwards strlen(s) and s to allocAndCopy; always returns this.)
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+// Known callee 0x007268D0: Unknown::replaceChildSlot_007268D0 (If the +0x250 slot holds an object, query its replacement via ext_006CD320; if one is returned, store it in the slot and release the previous object via ext_0078ABA0.)
+extern void __thiscall ext_007268D0(void* self);
+// Callee 0x00726840: sub_00726840 (32B, no recovered signature; takes this only)
+extern void __thiscall ext_00726840(void* self);
+
+// @name Unknown::populateFromSubobject_0072F8D0
+// @class Unknown
+// @summary Returns 0 unless arg matches a fixed string; otherwise fills a result object's string fields from keyed lookups on the +0xAC subobject and returns that object (or 0 on early failure).
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0xAC void* field_0xac
+// Result object (returned in edi) fields, addressed as embedded members:
+// @field Unknown +0x4C String field_0x4c
+// @field Unknown +0x98 String field_0x98
+// @field Unknown +0xE4 String field_0xe4
+// @field Unknown +0x130 String field_0x130
+// @field Unknown +0x17C String field_0x17c
+int32_t __thiscall fn_0072F8D0(void* self, void* arg) {
+    auto as_cstr = [](uint32_t va) -> const char* {
+        return reinterpret_cast<const char*>(static_cast<uintptr_t>(va));
+    };
+
+    // Literal addresses from the original asm (string/key constants in .rdata).
+    constexpr uint32_t kMatchStr = 0x00AAD39Cu;   // compare target
+    constexpr uint32_t kKeyA     = 0x00AACD0Cu;   // key for the discarded lookups
+    constexpr uint32_t kKeyB     = 0x00AAD390u;   // key for selectAndClearSubobjectField
+    constexpr uint32_t kDefault  = 0x00B5D2C0u;   // default string pointer
+    constexpr uint32_t kKeyC     = 0x00AAD388u;
+    constexpr uint32_t kKeyD     = 0x00AAD380u;
+    constexpr uint32_t kKeyE     = 0x00AAD378u;
+    constexpr uint32_t kKeyF     = 0x00AAD36Cu;
+    constexpr uint32_t kKeyG     = 0x00AAD360u;
+    constexpr uint32_t kKeyH     = 0x00AAD358u;
+
+    int32_t edi = 0;
+    if (ext_006BA6C0(arg, as_cstr(kMatchStr)) != 0) {
+        return edi;
+    }
+
+    edi = ext_006D3D30(lift_field<void*>(self, 0x4));
+
+    // Subobject at +0xAC; its +4 sub-object is the 'self' for all keyed calls below.
+    auto sub = [&]() -> void* {
+        return static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    };
+    auto obj = [&]() -> uint8_t* {
+        return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(edi));
+    };
+
+    ext_00726B40(sub(), kKeyA, 0);
+
+    int32_t child = ext_007313F0(self);
+    ext_0072B120(obj(), 0, child);
+
+    if (!ext_00726770(sub(), kKeyB)) {
+        return edi;
+    }
+
+    if (!ext_00726860(sub())) {
+        ext_00726840(sub());
+        return edi;
+    }
+
+    ext_00726B40(sub(), kKeyA, 0);
+
+    ext_006B9EC0(obj(), as_cstr(ext_00726AA0(sub(), kKeyC, kDefault)));
+    ext_006B9EC0(obj() + 0x4C,  as_cstr(ext_00726AA0(sub(), kKeyD, kDefault)));
+    ext_006B9EC0(obj() + 0x98,  as_cstr(ext_00726AA0(sub(), kKeyE, kDefault)));
+    ext_006B9EC0(obj() + 0xE4,  as_cstr(ext_00726AA0(sub(), kKeyF, kDefault)));
+    ext_006B9EC0(obj() + 0x130, as_cstr(ext_00726AA0(sub(), kKeyG, kDefault)));
+    ext_006B9EC0(obj() + 0x17C, as_cstr(ext_00726AA0(sub(), kKeyH, kDefault)));
+
+    ext_007268D0(sub());
+    ext_00726840(sub());
+    return edi;
+}
+} // namespace lift_0072F8D0
