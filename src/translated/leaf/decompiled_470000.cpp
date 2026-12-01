@@ -9189,3 +9189,72 @@ void __thiscall fn_00472420(void* self) {
     reinterpret_cast<FinalFn>(finalVtable[0x154 / 4])(final30);
 }
 } // namespace lift_00472420
+
+// [0x00472F70]
+namespace lift_00472F70 {
+extern void ext_00472350(void* self);
+extern void ext_00472420(void* self);
+extern void ext_0065C640(void* self);
+extern void ext_0059C770(void* self, int32_t targetStage);
+extern uint8_t* ext_00435D00(void* os);
+extern void ext_0065D120(void* self);
+extern void ext_00472BA0(void* self);
+extern void ext_0065C650(void* self);
+
+extern uint32_t mem_00924E90;
+extern uint32_t mem_00924FA0;
+extern uint32_t mem_00924E94;
+extern uint32_t mem_00924E98;
+
+// @name Object::resetStageAndNotify_00472F70
+// @class Object
+// @summary Stops the timer, ensures sub-object +0x30 is initialized, sets sub-object +0xcc stage to 3 under lock, updates bounds, and notifies +0x30.
+// @field Object +0x30 void* field_0x30
+// @field Object +0xcc void* field_0xcc
+// @field Object +0xf8 void* field_0xf8
+// @field Object +0x293 uint8_t field_0x293
+void fn_00472F70(void* self_v) {
+    uint8_t* self = static_cast<uint8_t*>(self_v);
+
+    // Normal path never enters the catch/unwind funclet at 0x00472FDB;
+    // keep its references visible without executing them.
+    const bool in_unwind_funclet = false;
+    if (in_unwind_funclet) {
+        (void)&mem_00924E90;
+        (void)&mem_00924FA0;
+        (void)&mem_00924E94;
+        (void)&mem_00924E98;
+        (void)&ext_00435D00;
+    }
+
+    ext_00472350(self);
+
+    if (*reinterpret_cast<void**>(self + 0x30) == nullptr) {
+        ext_00472420(self);
+    }
+
+    void* obj30 = *reinterpret_cast<void**>(self + 0x30);
+    void** vtbl30 = *reinterpret_cast<void***>(obj30);
+    using GetLockFn = void* (*)(void*);
+    void* lock = reinterpret_cast<GetLockFn>(vtbl30[0x1d8 / sizeof(void*)])(obj30);
+
+    ext_0065C640(lock);
+
+    void* objCC = *reinterpret_cast<void**>(self + 0xcc);
+    ext_0059C770(objCC, 3);
+
+    void* objF8 = *reinterpret_cast<void**>(self + 0xf8);
+    ext_0065D120(objF8);
+
+    ext_00472BA0(self);
+
+    *reinterpret_cast<uint8_t*>(self + 0x293) = 0;
+
+    void* obj30_2 = *reinterpret_cast<void**>(self + 0x30);
+    void** vtbl30_2 = *reinterpret_cast<void***>(obj30_2);
+    using VoidThisFn = void (*)(void*);
+    reinterpret_cast<VoidThisFn>(vtbl30_2[0x154 / sizeof(void*)])(obj30_2);
+
+    ext_0065C650(lock);
+}
+} // namespace lift_00472F70
