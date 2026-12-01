@@ -5820,3 +5820,112 @@ void __thiscall fn_005C8560(void* self, void* a, uint32_t b, uint32_t c) {
     ext_00648420(target, a, b, c);
 }
 } // namespace lift_005C8560
+
+// [0x005C1D50]
+namespace lift_005C1D50 {
+extern void __thiscall ext_005C3780(void* self);
+extern void __thiscall ext_00673C20(void* self);
+extern void __thiscall ext_00662400(void* self, void* arg);
+extern void __thiscall ext_005CE910(void* self);
+extern void __thiscall ext_005C8560(void* self, void* a, uint32_t b, uint32_t c);
+extern void __thiscall ext_006622D0(void* self, void* arg);
+extern void __thiscall ext_005BEC50(void* self);
+extern void __fastcall ext_005CE930(void* self);
+extern int32_t __stdcall ext_0046F7F0(void* p);
+extern void __thiscall ext_004758C0(void* self);
+extern void __thiscall ext_005CE940(void* self);
+extern void __thiscall ext_00474EE0(void* self);
+extern void __thiscall ext_005C1310(void* self, void* p, float blend);
+
+// MSVC iterator-debug _invalid_parameter_noinfo slot; only referenced by the
+// debug-only container checks, which are omitted here.
+extern int mem_00925134;
+
+static inline void* as_ptr(int32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(v)));
+}
+
+// @name Unknown::advancePhasedChildListForward_5C1D50
+// @class Unknown
+// @summary Advances a forward multi-phase state machine (state at +0x184: 0 -> 2 -> 4 -> 5 -> 6) up to the target phase, walking the child list at +0x160.
+// @field Unknown +0x154 uint8_t field_0x154
+// @field Unknown +0x158 void* field_0x158
+// @field Unknown +0x15c void* field_0x15c
+// @field Unknown +0x160 void* field_0x160
+// @field Unknown +0x184 uint32_t field_0x184
+void __thiscall fn_005C1D50(void* self, int32_t target_phase, void* arg) {
+    (void)&mem_00925134;
+    uint8_t* me = static_cast<uint8_t*>(self);
+    uint32_t state = lift_field<uint32_t>(self, 0x184);
+    if (state > 5) {
+        return;
+    }
+
+    if (state <= 1) {
+        void* head = lift_field<void*>(self, 0x160);
+        void* it[2] = { me + 0x15C, lift_field<void*>(head, 0x00) };
+        void* end = lift_field<void*>(self, 0x160);
+        while (it[1] != end) {
+            ext_005C3780(lift_field<void*>(it[1], 0x28));
+            ext_00673C20(it);
+        }
+
+        lift_field<uint32_t>(self, 0x184) = 2;
+        if (target_phase == 2) {
+            void* head2 = lift_field<void*>(self, 0x160);
+            void* it2[2] = { me + 0x15C, lift_field<void*>(head2, 0x00) };
+            void* end2 = lift_field<void*>(self, 0x160);
+            while (it2[1] != end2) {
+                uint8_t* payload = lift_field<uint8_t*>(it2[1], 0x28);
+                void* p = payload ? (payload + 0x154) : nullptr;
+                ext_00662400(arg, p);
+                ext_00673C20(it2);
+            }
+            return;
+        }
+    }
+
+    if (state <= 3) {
+        void* sub = lift_field<void*>(self, 0x158);
+        if (sub != nullptr) {
+            ext_005CE910(sub);
+            void* head = lift_field<void*>(self, 0x160);
+            void* it[2] = { me + 0x15C, lift_field<void*>(head, 0x00) };
+            void* end = lift_field<void*>(self, 0x160);
+            while (it[1] != end) {
+                void* cur_sub = lift_field<void*>(self, 0x158);
+                ext_005C8560(lift_field<void*>(it[1], 0x28), cur_sub, 0, 0);
+                uint8_t* payload = lift_field<uint8_t*>(it[1], 0x28);
+                void* p = payload ? (payload + 0x154) : nullptr;
+                ext_006622D0(arg, p);
+                ext_00673C20(it);
+            }
+            ext_005BEC50(self);
+            ext_005CE930(lift_field<void*>(self, 0x158));
+        }
+
+        ext_004758C0(as_ptr(ext_0046F7F0(me + 0x154)));
+        lift_field<uint32_t>(self, 0x184) = 4;
+        if (target_phase == 4) {
+            return;
+        }
+    }
+
+    if (state <= 4) {
+        void* sub = lift_field<void*>(self, 0x158);
+        if (sub != nullptr) {
+            ext_005CE940(sub);
+        }
+        ext_00474EE0(as_ptr(ext_0046F7F0(me + 0x154)));
+        lift_field<uint32_t>(self, 0x184) = 5;
+        if (target_phase == 5) {
+            return;
+        }
+    }
+
+    if (lift_field<void*>(self, 0x158) != nullptr) {
+        ext_005C1310(self, arg, 1.0f);
+    }
+    lift_field<uint32_t>(self, 0x184) = 6;
+}
+} // namespace lift_005C1D50
