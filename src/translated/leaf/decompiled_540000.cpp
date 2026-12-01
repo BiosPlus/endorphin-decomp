@@ -5976,3 +5976,142 @@ void fn_00541C20(void* self, const void* src) {
     }
 }
 } // namespace lift_00541C20
+
+// [0x0054C940] sub_0054C940 (795 bytes)
+namespace lift_0054C940 {
+// Known callee 0x006404E0: Unknown::createChild_006404E0 (Allocates and constructs a 0x64-byte child object with the given name, registers it via sub_00640240, and returns it (or 0x00B53B30 for sentinel receivers).)
+extern void* __thiscall ext_006404E0(void* self, uint32_t name);
+// Known callee 0x00640110: Unknown::findOrCreateChild_00640110 (Looks up an element by name via ext_0063F620; if that result (or the receiver) is a sentinel, allocates a 0x3c-byte child built from the name, appends the result to self+0x3c, and returns it (null on allocation failure). Sentinel receivers return 0x00B53A34.)
+extern void* __thiscall ext_00640110(void* self, uint32_t key);
+// Known callee 0x00427550: ResetChildAndAssignName (Clears the owned objects of the object referenced by this+0x00, then assigns the given C string as the child name via assignOrCreateChild.)
+extern void __thiscall ext_00427550(void* self, const char* name);
+// Known callee 0x00640390: Unknown::lookupOrCreateNamedEntry_00640390 (Returns the sentinel-free named lookup result; if the lookup yields a sentinel, allocates a 0x64-byte entry built from the name, registers it via ext_00640240, and retries until the lookup succeeds.)
+extern void* __thiscall ext_00640390(void* self, uint32_t key, uint32_t flag);
+// Known callee 0x00640AA0: ResetChildFromFormattedId (Formats the integer argument with the rdata format string into a 16-byte buffer and passes it to ResetChildAndAssignName on the address of the first argument.)
+extern void __cdecl ext_00640AA0(void* node, uint32_t value);
+// Known callee 0x00640A80: ResetChildNameFromBool (Resets the child object's name to "true" or "false" depending on the boolean argument.)
+extern void __cdecl ext_00640A80(void* node, uint8_t flag);
+// Known callee 0x00640BC0: Unknown::setFloatValue (Formats a float to string, strips trailing fractional zeros, clears owned objects, and assigns or creates a child with the string.)
+extern void __cdecl ext_00640BC0(void* node, float value);
+
+// .data globals read by value (pointer-sized constants / child keys).
+extern uint32_t mem_00A9F1D0;
+extern uint32_t mem_00A9EF58;
+extern uint32_t mem_00A9FA6C;
+extern uint32_t mem_00A9F28C;
+extern uint32_t mem_00A9F2B0;
+extern uint32_t mem_00A9ED88;
+extern uint32_t mem_00A9ED40;
+// IAT slot for MSVCP80 std::string::c_str (thiscall); called through the slot value.
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_00A9EF9C;
+extern uint32_t mem_00A9F278;
+extern uint32_t mem_00A9F268;
+extern uint32_t mem_00A9F988;
+extern uint32_t mem_00A9F990;
+extern uint32_t mem_00A9F340;
+extern uint32_t mem_00A9F76C;
+extern uint32_t mem_00A9F944;
+extern uint32_t mem_00A9F6D0;
+
+// Reinterprets a .rdata address (literal or pointer value) as a C string.
+static inline const char* rdata_str(uint32_t va) {
+    return reinterpret_cast<const char*>(static_cast<uintptr_t>(va));
+}
+
+// Calls std::string::c_str through the IAT slot value (thiscall, this in ecx).
+using CStrFn = const char* (__thiscall*)(void* self);
+static inline const char* call_string_c_str(void* str) {
+    auto fn = reinterpret_cast<CStrFn>(static_cast<uintptr_t>(mem_00924FF0));
+    return fn(str);
+}
+
+// @name SerializeNodeProperties_0054C940
+// @summary Builds a tree of named child nodes under arg1 and under the node created from self's named keys, writing the int, bool, float and string properties stored at self+0x80..0xCC into them.
+// @field SerializeNodeProperties_0054C940 +0x80 uint32_t field_0x80
+// @field SerializeNodeProperties_0054C940 +0x84 uint32_t field_0x84
+// @field SerializeNodeProperties_0054C940 +0x88 uint32_t field_0x88
+// @field SerializeNodeProperties_0054C940 +0x8C uint32_t field_0x8c
+// @field SerializeNodeProperties_0054C940 +0x90 uint32_t field_0x90
+// @field SerializeNodeProperties_0054C940 +0x94 uint32_t field_0x94
+// @field SerializeNodeProperties_0054C940 +0x98 uint8_t field_0x98
+// @field SerializeNodeProperties_0054C940 +0x9C std::string field_0x9c
+// @field SerializeNodeProperties_0054C940 +0xB8 float field_0xb8
+// @field SerializeNodeProperties_0054C940 +0xBC float field_0xbc
+// @field SerializeNodeProperties_0054C940 +0xC0 float field_0xc0
+// @field SerializeNodeProperties_0054C940 +0xC4 float field_0xc4
+// @field SerializeNodeProperties_0054C940 +0xC8 float field_0xc8
+// @field SerializeNodeProperties_0054C940 +0xCC float field_0xcc
+void __thiscall fn_0054C940(void* self, void* arg1) {
+    void* n1 = ext_006404E0(arg1, mem_00A9F1D0);
+    void* n2 = ext_006404E0(n1, mem_00A9EF58);
+    {
+        void* child = ext_00640110(n2, mem_00A9FA6C);
+        ext_00427550(&child, rdata_str(0x00956E78u));
+    }
+    void* r2 = ext_00640390(n2, mem_00A9F28C, 0);
+    ext_00640AA0(r2, lift_field<uint32_t>(self, 0x80));
+    void* r3 = ext_00640390(n2, mem_00A9F2B0, 0);
+    ext_00640AA0(r3, lift_field<uint32_t>(self, 0x84));
+
+    void* n3 = ext_006404E0(n1, mem_00A9EF58);
+    {
+        void* child = ext_00640110(n3, mem_00A9FA6C);
+        ext_00427550(&child, rdata_str(0x00956E6Cu));
+    }
+    void* r5 = ext_00640390(n3, mem_00A9F28C, 0);
+    ext_00640AA0(r5, lift_field<uint32_t>(self, 0x88));
+    void* r6 = ext_00640390(n3, mem_00A9F2B0, 0);
+    ext_00640AA0(r6, lift_field<uint32_t>(self, 0x8C));
+    void* r7 = ext_00640390(n3, mem_00A9ED88, 0);
+    ext_00640A80(r7, lift_field<uint8_t>(self, 0x98));
+    void* r8 = ext_00640390(n3, mem_00A9ED40, 0);
+    {
+        void* slot = r8;
+        const char* s1 = call_string_c_str(static_cast<char*>(self) + 0x9C);
+        ext_00427550(&slot, s1);
+    }
+
+    void* n4 = ext_006404E0(n1, mem_00A9EF58);
+    {
+        void* slot = ext_00640110(n4, mem_00A9FA6C);
+        ext_00427550(&slot, rdata_str(mem_00A9EF9C));
+    }
+    void* r10 = ext_00640390(n4, mem_00A9F278, 0);
+    ext_00640BC0(r10, lift_field<float>(self, 0xB8));
+
+    void* n5 = ext_006404E0(n1, mem_00A9EF58);
+    {
+        void* slot = ext_00640110(n5, mem_00A9FA6C);
+        ext_00427550(&slot, rdata_str(mem_00A9F268));
+    }
+    void* r12 = ext_00640390(n5, mem_00A9F278, 0);
+    ext_00640BC0(r12, lift_field<float>(self, 0xBC));
+
+    void* n6 = ext_006404E0(n1, mem_00A9EF58);
+    {
+        void* child = ext_00640110(n6, mem_00A9FA6C);
+        ext_00427550(&child, rdata_str(0x00956E60u));
+    }
+    void* r14 = ext_00640110(n6, mem_00A9F988);
+    ext_00640BC0(r14, lift_field<float>(self, 0xC0));
+    void* r15 = ext_00640110(n6, mem_00A9F990);
+    ext_00640AA0(r15, lift_field<uint32_t>(self, 0x90));
+
+    void* n7 = ext_006404E0(n1, mem_00A9EF58);
+    {
+        void* child = ext_00640110(n7, mem_00A9FA6C);
+        ext_00427550(&child, rdata_str(0x00956E54u));
+    }
+    void* r17 = ext_00640110(n7, mem_00A9F990);
+    ext_00640AA0(r17, lift_field<uint32_t>(self, 0x94));
+
+    void* n8 = ext_006404E0(arg1, mem_00A9F340);
+    void* r18 = ext_00640110(n8, mem_00A9F76C);
+    ext_00640BC0(r18, lift_field<float>(self, 0xC4));
+    void* r19 = ext_00640110(n8, mem_00A9F944);
+    ext_00640BC0(r19, lift_field<float>(self, 0xC8));
+    void* r20 = ext_00640110(n8, mem_00A9F6D0);
+    ext_00640BC0(r20, lift_field<float>(self, 0xCC));
+}
+} // namespace lift_0054C940
