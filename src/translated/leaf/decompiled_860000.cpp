@@ -4376,3 +4376,146 @@ int32_t sub_00863640(const uint8_t* arg1, uint16_t arg2, uint16_t arg3, uint16_t
     return 0;
 }
 } // namespace lift_00863640
+
+// [0x008638A0]
+namespace lift_008638A0 {
+// @name broadcastAndReceivePacket
+// @summary Broadcasts a packet to all registered destinations and retries receiving a valid reply.
+
+
+extern int32_t mem_00ABA454;
+extern uint32_t mem_00ABAA3C;
+extern uint32_t mem_00ABA9D4;
+extern uint32_t mem_00AB9908;
+extern uint32_t mem_00AB9864;
+extern uint16_t mem_00BC63C4;
+extern uint16_t mem_00AB98E4;
+extern uint16_t mem_00AB98A8;
+extern uint8_t mem_00ABA9D8[];
+extern uint8_t mem_00ABA970[];
+extern uint8_t mem_00BC667D[];
+extern uint8_t mem_00ABA458[];
+extern uint8_t mem_00BC5C28[];
+extern uint8_t mem_00BC6388[];
+extern uint8_t mem_00BC6389[];
+extern uint8_t mem_00AB98B8[];
+
+extern void ext_00860950(uint8_t a1, uint16_t a2, uint16_t a3, uint16_t a4, uint8_t a5);
+extern void ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count);
+extern void ext_008602A0(const uint8_t* mode_ptr, int32_t* out_quotient, int32_t* out_divisor);
+extern void ext_0085FCE0();
+extern int32_t ext_0085F7E0(const uint8_t* dest_info, int32_t flag);
+extern int32_t ext_0085FF80(const uint8_t* mode_ptr, uint8_t* out_info, int32_t retry_on_timeout);
+extern uint16_t ext_00860210(uint8_t key, uint8_t* buf, uint32_t len);
+extern void ext_0085E720(const char* src, int len);
+extern void ext_0085F700(void* self);
+extern uint32_t ext_0085F740(uint32_t self);
+
+int32_t sub_008638A0(uint16_t arg1, uint16_t arg2, uint16_t arg3, uint8_t arg4) {
+    if (mem_00ABA454 == 0) {
+        return 1;
+    }
+
+    if (mem_00ABAA3C != 0) {
+        ext_00860950(0x62, arg1, arg2, arg3, arg4);
+        ext_0085D530(mem_00BC667D, mem_00ABA9D8, 0x30);
+    } else if (mem_00ABA9D4 != 0) {
+        ext_00860950(0x62, arg1, arg2, arg3, arg4);
+        ext_0085D530(mem_00BC667D, mem_00ABA970, 0x30);
+    } else {
+        ext_00860950(0x31, arg1, arg2, arg3, arg4);
+    }
+
+    int32_t retry_count = 0;
+    int32_t local_div = 0;
+    ext_008602A0(mem_00ABA458, &retry_count, &local_div);
+
+    if (retry_count < 1) {
+        retry_count = 1;
+    }
+    if (retry_count > 0x1e) {
+        retry_count = 0x1e;
+    }
+
+    int32_t got_reply = 0;
+    retry_count++;
+    ext_0085FCE0();
+
+    uint8_t dest_info[13] = {};
+    uint8_t local_info[16] = {};
+
+    while (retry_count != 0) {
+        if (got_reply != 0) {
+            break;
+        }
+
+        for (int32_t i = 0; i < mem_00ABA454; ++i) {
+            const uint8_t* src = mem_00ABA458 + i * 13;
+            for (int j = 0; j < 13; ++j) {
+                dest_info[j] = src[j];
+            }
+            int32_t send_res = ext_0085F7E0(dest_info, 0);
+            if (send_res != 0) {
+                return send_res;
+            }
+        }
+
+        int32_t recv_len = 1;
+        bool break_outer = false;
+        while (got_reply == 0 && recv_len != 0) {
+            dest_info[0] = 8;
+            recv_len = ext_0085FF80(dest_info, local_info, 0);
+            if (recv_len == 0x3e) {
+                ext_0085D530(mem_00BC6388, mem_00BC5C28, 0x3e);
+                ext_00860210(mem_00BC6388[0], mem_00BC6389, 0x3d);
+
+                uint16_t status = mem_00BC63C4;
+                mem_00AB98E4 = status;
+                uint32_t flag_9908 = mem_00AB9908;
+                uint16_t err = mem_00AB98A8;
+
+                if (status < 0x206c) {
+                    mem_00BC6389[0] = 0x1b;
+                }
+                if (err == 0) {
+                    mem_00AB98A8 = static_cast<uint16_t>(mem_00BC6389[0]);
+                }
+                if (mem_00BC6389[0] == 0) {
+                    got_reply = 1;
+                }
+                if (flag_9908 != 0) {
+                    break_outer = true;
+                    break;
+                }
+            }
+        }
+
+        if (break_outer) {
+            break;
+        }
+        retry_count--;
+    }
+
+    if (got_reply == 0) {
+        mem_00BC6389[0] = 3;
+        return 3;
+    }
+
+    if (mem_00AB9864 != 0) {
+        ext_0085E720(reinterpret_cast<const char*>(mem_00BC6388), 0x3e);
+        if (mem_00AB9864 != 0) {
+            ext_0085F700(mem_00BC6388);
+        } else {
+            ext_0085F740(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00BC6388)));
+        }
+    } else {
+        ext_0085F740(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00BC6388)));
+    }
+
+    for (int i = 0; i < 13; ++i) {
+        mem_00AB98B8[i] = local_info[i];
+    }
+
+    return 0;
+}
+} // namespace lift_008638A0
