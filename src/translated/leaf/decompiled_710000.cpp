@@ -7082,3 +7082,61 @@ extern int32_t __cdecl fn_00713120(void) {
     return mem_00AAC080;
 }
 } // namespace lift_00713120
+
+// [0x00713050] sub_00713050 (208 bytes)
+namespace lift_00713050 {
+// Known callee 0x00712EB0: Unknown::initObjectRegisterOnce_00712EB0 (Initializes an object (vtable 0x009960C8, zeroed link fields, stores the stack argument at +0x0C, self at +0x10), lazily allocates a shared 0x14-byte record into mem_00B5FA68 on first use, then registers the object in the global string map. Returns self.)
+void* __thiscall ext_00712EB0(void* self, DWORD arg);
+// Known callee 0x00713120: getCachedNumericFieldDecimal_00713120 (Lazily reads NumericField/Decimal from @Application.txt via INI, caches it as atoi() result, and returns the cache.)
+int32_t __cdecl ext_00713120(void);
+
+// Imported CRT entry points, called through their IAT slots.
+extern double (__cdecl* mem_009251F0)(const char*);                 // MSVCR80!atof
+extern int (__cdecl* mem_00925218)(char*, const char*, ...);        // MSVCR80!sprintf
+extern char* (__cdecl* mem_009252D0)(char*, const char*, size_t);   // MSVCR80!strncpy
+extern uint8_t mem_00B5FA6C;                                        // one-time init flag
+
+// @name Unknown::initDerivedObject_00713050
+// @class Unknown
+// @summary Runs the base object initializer on self with the stack argument, then overwrites the vtable with 0x009960DC and sets the fields at +0x04 and +0x08; returns self.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+void* __thiscall fn_00713050(void* self, DWORD arg) {
+    char* base = (char*)self;
+
+    ext_00712EB0(self, arg);
+
+    *(uint32_t*)(base + 0x00) = 0x009960DCu;
+    *(uint32_t*)(base + 0x08) = 1u;
+    *(uint32_t*)(base + 0x04) = 8u;
+    return self;
+}
+
+// Helper in the same 208-byte block: sub_00713080 (stdcall, ret 8).
+// BOOLEAN __stdcall (const char* str, double* out): *out = atof(str); returns TRUE.
+BOOLEAN __stdcall fn_00713080(const char* str, double* out) {
+    *out = mem_009251F0(str);
+    return 1;
+}
+
+// Helper in the same 208-byte block: sub_007130A0 (stdcall, ret 0xC).
+// BOOLEAN __stdcall (char* dst, int32_t n, const uint32_t* src):
+// on first call, formats the cached numeric field into the scratch buffer at 0x00B5F564;
+// then formats src[0], src[1] through that buffer into a 0x138-byte local and copies
+// at most n-1 bytes into dst, NUL-terminating dst[n-1].
+BOOLEAN __stdcall fn_007130A0(char* dst, int32_t n, const uint32_t* src) {
+    char buf[0x138];
+
+    if (mem_00B5FA6C == 0) {
+        int32_t cache = ext_00713120();
+        mem_00925218((char*)(uintptr_t)0x00B5F564u, (const char*)(uintptr_t)0x00AAC144u, cache);
+        mem_00B5FA6C = 1;
+    }
+
+    mem_00925218(buf, (const char*)(uintptr_t)0x00B5F564u, src[0], src[1]);
+    mem_009252D0(dst, buf, (size_t)(n - 1));
+    dst[n - 1] = 0;
+    return 1;
+}
+} // namespace lift_00713050
