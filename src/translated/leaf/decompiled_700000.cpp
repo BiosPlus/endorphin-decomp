@@ -8378,3 +8378,37 @@ void fn_00706380(void* self) {
     ext_006E7460(target);
 }
 } // namespace lift_00706380
+
+// [0x00709BF0]
+namespace lift_00709BF0 {
+extern const char* __thiscall ext_00706380(void* self);
+
+// @name Unknown::findEntryByCachedName_00709BF0
+// @class Unknown
+// @summary Scans the entry table at +0xf0 (count at +0xe0) for an entry whose child object's first word matches the entry key and whose child's cached name equals targetName; returns that entry's address, or the fixed default 0x00B5EB80 when no entry matches.
+// @field Unknown +0xe0 int32_t entryCount
+// @field Unknown +0xf0 uint32_t* entries
+void* __thiscall fn_00709BF0(void* self, const char* targetName) {
+    for (int32_t i = 0; i < lift_field<int32_t>(self, 0xe0); ++i) {
+        uint32_t* entry = lift_field<uint32_t*>(self, 0xf0) + 2 * i;
+        if (entry[1] == 0) {
+            continue;
+        }
+        uint32_t* child = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(entry[1]));
+        if (child[0] != entry[0]) {
+            continue;
+        }
+        void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(child[1]));
+        const unsigned char* a = reinterpret_cast<const unsigned char*>(ext_00706380(obj));
+        const unsigned char* b = reinterpret_cast<const unsigned char*>(targetName);
+        while (*a == *b && *a != 0) {
+            ++a;
+            ++b;
+        }
+        if (*a == *b) {
+            return reinterpret_cast<void*>(entry);
+        }
+    }
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(0x00b5eb80u));
+}
+} // namespace lift_00709BF0
