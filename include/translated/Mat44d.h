@@ -8,17 +8,21 @@
 // Recovered field layout for Mat44d:
 namespace lifted_layout {
 struct Mat44d_Fields {
-    // +0x0   double                   m00  (evidence: 0x006C3FB0)
-    // +0x8   double                   m01  (evidence: 0x006C3FB0)
-    // +0x10  double                   m02  (evidence: 0x006C3FB0)
-    // +0x20  double                   m10  (evidence: 0x006C3FB0)
-    // +0x28  double                   m11  (evidence: 0x006C3FB0)
-    // +0x30  double                   m12  (evidence: 0x006C3FB0)
-    // +0x40  double                   m20  (evidence: 0x006C3FB0)
-    // +0x48  double                   m21  (evidence: 0x006C3FB0)
-    // +0x50  double                   m22  (evidence: 0x006C3FB0)
-    // +0x60  double                   m30  (evidence: 0x006C3FB0)
-    // +0x68  double                   m31  (evidence: 0x006C3FB0)
-    // +0x70  double                   m32  (evidence: 0x006C3FB0)
+    // +0x0   double                   m00  (evidence: 0x006C3FB0, 0x00716810)
+    // +0x8   double                   m01  (evidence: 0x006C3FB0, 0x00716810)
+    // +0x10  double                   m02  (evidence: 0x006C3FB0, 0x00716810)
+    // +0x18  double                   field_0x18  (evidence: 0x00716810)
+    // +0x20  double                   m10  (evidence: 0x006C3FB0, 0x00716810)
+    // +0x28  double                   m11  (evidence: 0x006C3FB0, 0x00716810)
+    // +0x30  double                   m12  (evidence: 0x006C3FB0, 0x00716810)
+    // +0x38  double                   field_0x38  (evidence: 0x00716810)
+    // +0x40  double                   m20  (evidence: 0x006C3FB0, 0x00716810)
+    // +0x48  double                   m21  (evidence: 0x006C3FB0, 0x00716810)
+    // +0x50  double                   m22  (evidence: 0x006C3FB0, 0x00716810)
+    // +0x58  double                   field_0x58  (evidence: 0x00716810)
+    // +0x60  double                   m30  (evidence: 0x006C3FB0, 0x00716810)
+    // +0x68  double                   m31  (evidence: 0x006C3FB0, 0x00716810)
+    // +0x70  double                   m32  (evidence: 0x006C3FB0, 0x00716810)
+    // +0x78  double                   field_0x78  (evidence: 0x00716810)
 };
 } // namespace lifted_layout

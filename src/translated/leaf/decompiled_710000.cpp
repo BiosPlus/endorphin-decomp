@@ -7365,3 +7365,92 @@ void fn_00717220(void* self, const void* scale) {
     ext_006C3F10(self, out);
 }
 } // namespace lift_00717220
+
+// [0x00716810] sub_00716810 (912 bytes)
+namespace lift_00716810 {
+// Known callee 0x006E3690: copyBlock128 (Copies a 128-byte (32 x DWORD) block from src to dst, word by word.)
+extern void ext_006E3690(void* dst, const void* src);
+// Known callee 0x00715C10: Matrix3d::extractScale (Extracts the 3-axis scale vector from a 3x3 double matrix, negating all components if the determinant is negative.)
+extern void ext_00715C10(void* out, const void* mat);
+// Known callee 0x006C7DB0: matrixToEulerAnglesDeg (Extracts Euler angles (degrees) from the 3x3 block of a row-major 4x4 double matrix: rows 0-2 are orthonormalized, and the angles come from atan2/asin with gimbal-lock handling.)
+extern void ext_006C7DB0(void* out_raw, const void* mat_raw);
+// Known callee 0x006C4440: eulerVecDegreesToMatrix34 (Converts a 3-element X, Y, Z Euler angle vector in degrees into a 3x4 double rotation matrix)
+extern void ext_006C4440(void* out, const void* angles);
+// Known callee 0x006C3FB0: Mat44d::mulAffine (Multiplies two double 4x4 matrices (32-byte row stride) as out = b * a for the 3x3 block and row 3 (translation row), handling out==a aliasing; column 3 is not written.)
+extern void ext_006C3FB0(double* out, const double* a, const double* b);
+// Known callee 0x006C81A0: scaleMatrix3x3Rows (Scales the three 3-element rows (stride 0x20) of a double matrix by a 3-element double vector.)
+extern void* ext_006C81A0(void* dst, const void* src, const void* scale);
+
+// @name Mat44d::rebuildFromEulerScale
+// @class Mat44d
+// @summary Rebuilds the 3x3 block from the matrix's own Euler angles and per-axis scale (after row-normalising by -scale), and sets the translation row (row 3, cols 0..2) from a 3-element vector; column 3 is untouched.
+// @field Mat44d +0x00 double m00
+// @field Mat44d +0x08 double m01
+// @field Mat44d +0x10 double m02
+// @field Mat44d +0x18 double field_0x18
+// @field Mat44d +0x20 double m10
+// @field Mat44d +0x28 double m11
+// @field Mat44d +0x30 double m12
+// @field Mat44d +0x38 double field_0x38
+// @field Mat44d +0x40 double m20
+// @field Mat44d +0x48 double m21
+// @field Mat44d +0x50 double m22
+// @field Mat44d +0x58 double field_0x58
+// @field Mat44d +0x60 double m30
+// @field Mat44d +0x68 double m31
+// @field Mat44d +0x70 double m32
+// @field Mat44d +0x78 double field_0x78
+void fn_00716810(void* self, const void* pos) {
+    double* m = static_cast<double*>(self);
+    const double* p = static_cast<const double*>(pos);
+
+    // Working copy of the 4x4 matrix (128 bytes).
+    double M[16];
+    ext_006E3690(M, m);
+
+    // Per-axis scale of the working copy.
+    double s[3];
+    ext_00715C10(s, M);
+
+    // Scale rows 0..2 (cols 0..2) by the negated scale components.
+    const double n[3] = {-s[0], -s[1], -s[2]};
+    for (int r = 0; r < 3; ++r) {
+        for (int c = 0; c < 3; ++c) {
+            M[r * 4 + c] = M[r * 4 + c] * n[r];
+        }
+    }
+
+    // Euler angles (degrees) of the normalised rotation.
+    double ang[3];
+    ext_006C7DB0(ang, M);
+
+    // Rotation from the negated angles, as a 4x4 identity with the 3x4 part overwritten.
+    const double negAng[3] = {-ang[0], -ang[1], -ang[2]};
+    double R[16] = {1.0, 0.0, 0.0, 0.0,
+                    0.0, 1.0, 0.0, 0.0,
+                    0.0, 0.0, 1.0, 0.0,
+                    0.0, 0.0, 0.0, 1.0};
+    ext_006C4440(R, negAng);
+
+    // M = R * M (3x3 block and row 3). Result is overwritten below; kept for call fidelity.
+    ext_006C3FB0(M, M, R);
+
+    // Rebuild the 3x4 rotation from the positive Euler angles into the working copy.
+    ext_006C4440(M, ang);
+
+    // Apply the per-row scale vector to the 3x3 block.
+    ext_006C81A0(M, M, s);
+
+    // Write the 3x3 block back (column 3 untouched).
+    for (int r = 0; r < 3; ++r) {
+        for (int c = 0; c < 3; ++c) {
+            m[r * 4 + c] = M[r * 4 + c];
+        }
+    }
+
+    // Translation row from the input vector.
+    m[12] = p[0];
+    m[13] = p[1];
+    m[14] = p[2];
+}
+} // namespace lift_00716810
