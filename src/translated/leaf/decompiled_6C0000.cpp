@@ -5553,3 +5553,99 @@ extern double __fastcall fn_006CAEF0(void* self, DWORD /*unused*/, int64_t targe
     }
 }
 } // namespace lift_006CAEF0
+
+// [0x006CABD0]
+namespace lift_006CABD0 {
+// @name Unknown::insertEntry_006CABD0
+// @class Unknown
+// @summary Inserts or updates a timestamped 40-byte entry in a chunked array (25 entries per 1024-byte chunk) and notifies the range tracker.
+// @field Unknown +0x18 int32_t changeCount
+// @field Unknown +0x20 void** chunks
+// @field Unknown +0x24 int32_t count
+// @field Unknown +0x2C int32_t chunkCount
+// @field Unknown +0x48 int32_t cachedIndexLo
+// @field Unknown +0x4C int32_t cachedIndexHi
+
+extern void __thiscall ext_006CA570(void* self, int32_t n);
+extern void* __cdecl ext_006CA0C0(int32_t n);
+extern void __thiscall ext_0079E5B0(void* self, int64_t timestamp);
+extern void* __thiscall ext_006CA020(void* self, int32_t n);
+extern void __fastcall ext_006D03E0(void* self, void* /*edx*/, uint32_t mask, int32_t value);
+extern double __fastcall ext_006CAEF0(void* self, uint32_t /*unused*/, int64_t target, int32_t* outIndex);
+extern int32_t __thiscall ext_006CA6D0(void* self, int32_t index, const void* src);
+extern void* (__cdecl* mem_0092528C)(void* dst, const void* src, size_t size);
+extern double (__cdecl* mem_0092520C)(double x);
+
+static inline void copyEntry40(uint8_t* dst, const uint8_t* src) {
+    *reinterpret_cast<uint32_t*>(dst + 0x00) = *reinterpret_cast<const uint32_t*>(src + 0x00);
+    *reinterpret_cast<uint32_t*>(dst + 0x08) = *reinterpret_cast<const uint32_t*>(src + 0x08);
+    *reinterpret_cast<uint32_t*>(dst + 0x0C) = *reinterpret_cast<const uint32_t*>(src + 0x0C);
+    *reinterpret_cast<uint32_t*>(dst + 0x10) = *reinterpret_cast<const uint32_t*>(src + 0x10);
+    for (int i = 0; i < 4; ++i) {
+        *reinterpret_cast<uint32_t*>(dst + 0x14 + i * 4) =
+            *reinterpret_cast<const uint32_t*>(src + 0x14 + i * 4);
+    }
+}
+
+extern int32_t __thiscall fn_006CABD0(void* self, int64_t timestamp, void* src, int32_t* outIndex) {
+    uint8_t* selfBytes = static_cast<uint8_t*>(self);
+    int32_t count = *reinterpret_cast<int32_t*>(selfBytes + 0x24);
+    ext_006CA570(self, count + 1);
+
+    *reinterpret_cast<int32_t*>(selfBytes + 0x48) = -1;
+    *reinterpret_cast<int32_t*>(selfBytes + 0x4C) = 0x7FFFFFFF;
+
+    int32_t insertIdx = 0;
+    if (count != 0) {
+        double found = ext_006CAEF0(self, 0, timestamp, outIndex);
+        double ceiled = mem_0092520C(found);
+        insertIdx = static_cast<int32_t>(ceiled);
+        if (ceiled == found) {
+            ext_0079E5B0(src, timestamp);
+            ext_006CA6D0(self, insertIdx, src);
+            return insertIdx;
+        }
+    }
+
+    int32_t curCount = *reinterpret_cast<int32_t*>(selfBytes + 0x24);
+    if (insertIdx < curCount) {
+        int32_t startChunk = insertIdx / 25;
+        int32_t startOffsetIdx = insertIdx % 25;
+        int32_t endChunk = curCount / 25;
+
+        for (int32_t chunk = endChunk; chunk > startChunk; --chunk) {
+            void** chunks = *reinterpret_cast<void***>(selfBytes + 0x20);
+            if (chunks[chunk] == nullptr) {
+                chunks[chunk] = ext_006CA0C0(0x400);
+                *reinterpret_cast<int32_t*>(selfBytes + 0x2C) += 1;
+                chunks = *reinterpret_cast<void***>(selfBytes + 0x20);
+            }
+            uint8_t* dstChunk = static_cast<uint8_t*>(chunks[chunk]);
+            mem_0092528C(dstChunk + 0x28, dstChunk, 0x3C0);
+
+            const uint8_t* prevChunkLast = static_cast<const uint8_t*>(chunks[chunk - 1]) + 0x3C0;
+            copyEntry40(dstChunk, prevChunkLast);
+        }
+
+        if (startOffsetIdx < 24) {
+            void** chunks = *reinterpret_cast<void***>(selfBytes + 0x20);
+            uint8_t* chunkPtr = static_cast<uint8_t*>(chunks[startChunk]);
+            size_t byteOffset = static_cast<size_t>(startOffsetIdx) * 40;
+            mem_0092528C(chunkPtr + byteOffset + 40, chunkPtr + byteOffset, 0x3C0 - byteOffset);
+        }
+    }
+
+    *reinterpret_cast<int32_t*>(selfBytes + 0x24) += 1;
+    ext_0079E5B0(src, timestamp);
+    uint8_t* dst = static_cast<uint8_t*>(ext_006CA020(self, insertIdx));
+    copyEntry40(dst, static_cast<const uint8_t*>(src));
+
+    if (outIndex != nullptr) {
+        *outIndex = insertIdx;
+    }
+
+    *reinterpret_cast<int32_t*>(selfBytes + 0x18) += 1;
+    ext_006D03E0(self, nullptr, 0x10, insertIdx);
+    return insertIdx;
+}
+} // namespace lift_006CABD0
