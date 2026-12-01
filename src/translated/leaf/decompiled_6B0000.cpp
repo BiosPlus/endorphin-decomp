@@ -8917,3 +8917,25 @@ void fn_006B87F0(void* self, uint8_t notifyRedraw) {
     }
 }
 } // namespace lift_006B87F0
+
+// [0x006B8B50]
+namespace lift_006B8B50 {
+// @name CComboBoxEx::OnNotify
+// @class CComboBoxEx
+// @summary Calls MFC80_ord_1903 and forwards combo selection change to the embedded edit control if present.
+// @field CComboBoxEx +0x5c void* field_0x5c
+
+extern void ext_006A5EA8(void);
+extern void ext_006B87F0(void* self, uint8_t notifyRedraw);
+
+void __thiscall fn_006B8B50(void* self, uintptr_t arg1, uintptr_t arg2, uintptr_t arg3) {
+    (void)arg1;
+    (void)arg2;
+    (void)arg3;
+    ext_006A5EA8();
+    void* edit = lift_field<void*>(self, 0x5c);
+    if (edit != nullptr) {
+        ext_006B87F0(edit, 1);
+    }
+}
+} // namespace lift_006B8B50
