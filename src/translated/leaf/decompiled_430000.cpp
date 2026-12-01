@@ -11994,3 +11994,120 @@ void __thiscall fn_0043ED20(void* self, void* /*iter_cont*/, uint32_t* where, ui
     lift_field<uint32_t*>(self, 0x0C) = new_buf + new_cap;
 }
 } // namespace lift_0043ED20
+
+// [0x0043F520] sub_0043F520 (643 bytes)
+namespace lift_0043F520 {
+// Known callee 0x00468180: sub_00468180 (Returns a global object pointer; the caller reads its +0x38 field.)
+extern void* ext_00468180(void);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (operator new, cdecl, one size argument.)
+extern void* ext_006A5C62(size_t size);
+// Known callee 0x00665DC0: Unknown::Construct (thiscall; (self, const string* arg1, uint32 arg2); returns self.)
+extern void* __thiscall ext_00665DC0(void* self, const void* arg1, uint32_t arg2);
+// Known callee 0x004407B0: GetPointerChainDword10 (thiscall; returns the DWORD at +0x10 of the pointer at self+0x44, or 0.)
+extern uint32_t __thiscall ext_004407B0(void* self);
+// Known callee 0x0059A140: sub_0059A140 (thiscall; vector reallocate/insert helper, 4 stack arguments.)
+extern void __thiscall ext_0059A140(void* self, void* out, uint32_t pos, uint32_t count, uint32_t value);
+// Known callee 0x00666570: sub_00666570 (thiscall; (self, node); inserts node into the list.)
+extern void __thiscall ext_00666570(void* self, void* node);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (operator delete, cdecl, one argument.)
+extern void ext_006A5C5C(void* p);
+// Known callee 0x00666670: Unknown::DispatchOrDrain_00666670 (thiscall; (self, arg); one stack argument.)
+extern void __thiscall ext_00666670(void* self, void* arg);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo; only reached on failed bounds asserts, which are not modeled.
+extern int mem_00925134;
+// IAT slots for MSVCP80 basic_string ctor/dtor; replaced by the std::string temporary below.
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// Local vector header. Layout matches the original stack temporary at [esp+0x38]:
+// the leading dword is the helper's self word, then first / last / end follow.
+struct DisableChildrenBuf {
+    uint32_t hdr;
+    void**   first;
+    void**   last;
+    void**   end;
+};
+
+// Vtable slot 8 (+0x20) of the node type: thiscall (this, vector*, arg2) -> void*.
+typedef void* (__thiscall *NodeVfn8)(void* self, void* vec, uint32_t arg);
+
+// @name Unknown::collectAndDispatchDequeNodes_0043F520
+// @class Unknown
+// @summary Allocates and constructs a new node (if the 0x48-byte allocation succeeds); then for each deque index in [+0xBC, +0xBC+count) it gathers every entry of arg1 whose GetPointerChainDword10 equals that deque entry, calls the entry's vfunc8 on the gathered list, and finally dispatches the new node through owner->+0x38 via DispatchOrDrain.
+// @field Unknown +0xB4 void** field_0xB4
+// @field Unknown +0xB8 uint32_t field_0xB8
+// @field Unknown +0xBC uint32_t field_0xBC
+// @field Unknown +0xC0 uint32_t field_0xC0
+extern void __thiscall fn_0043F520(void* self, void* arg1, uint32_t arg2) {
+    (void)&mem_00925134; // bounds-assert IAT slot; not a real access on the success path
+    (void)&mem_00924FE4; // MSVCP80 string ctor slot; modeled by std::string below
+    (void)&mem_00924FF4; // MSVCP80 string dtor slot; modeled by std::string below
+
+    void* const owner = lift_field<void*>(ext_00468180(), 0x38);
+
+    // Allocate the new node and construct it from an empty std::string.
+    void* node = nullptr;
+    void* const raw = ext_006A5C62(0x48);
+    if (raw != nullptr) {
+        std::string empty("");
+        node = ext_00665DC0(raw, &empty, 0);
+    }
+
+    // Deque at this+0xB4..0xC0: map, mapsize, first index, count.
+    void** const map = lift_field<void**>(self, 0xB4);
+    const uint32_t mapsize = lift_field<uint32_t>(self, 0xB8);
+    const uint32_t first = lift_field<uint32_t>(self, 0xBC);
+    const uint32_t last = first + lift_field<uint32_t>(self, 0xC0);
+
+    for (uint32_t i = first; i != last; ++i) {
+        // Deque lookup: block = (i >> 2) wrapped once by mapsize, element = i & 3.
+        uint32_t block = i >> 2;
+        if (block >= mapsize) {
+            block -= mapsize;
+        }
+        void** const blk = reinterpret_cast<void**>(map[block]);
+        void* const key = blk[i & 3];
+
+        DisableChildrenBuf buf{};
+
+        // Gather entries of arg1 whose GetPointerChainDword10 matches key.
+        for (void** it = lift_field<void**>(arg1, 0x4);
+             it != lift_field<void**>(arg1, 0x8);
+             ++it) {
+            void* obj = *it;
+            if (ext_004407B0(obj) == static_cast<uint32_t>(reinterpret_cast<uintptr_t>(key))) {
+                const size_t used = static_cast<size_t>(buf.last - buf.first);
+                const size_t cap  = static_cast<size_t>(buf.end - buf.first);
+                if (buf.first != nullptr && used < cap) {
+                    *buf.last = obj;
+                    ++buf.last;
+                } else {
+                    uint32_t out_slot = 0;
+                    ext_0059A140(&buf.hdr, &out_slot,
+                                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&buf.hdr)),
+                                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(buf.last)),
+                                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&obj)));
+                }
+            }
+        }
+
+        if (buf.first != nullptr && buf.last != buf.first) {
+            void* const slot = (*reinterpret_cast<void***>(key))[8];
+            NodeVfn8 vfn = reinterpret_cast<NodeVfn8>(reinterpret_cast<uintptr_t>(slot));
+            void* const r = vfn(key, &buf.hdr, arg2);
+            if (r != nullptr) {
+                ext_00666570(node, r);
+            }
+        }
+
+        if (buf.first != nullptr) {
+            ext_006A5C5C(buf.first);
+        }
+        buf.first = nullptr;
+        buf.last = nullptr;
+        buf.end = nullptr;
+    }
+
+    ext_00666670(owner, node);
+}
+} // namespace lift_0043F520
