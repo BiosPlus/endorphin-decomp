@@ -9173,3 +9173,71 @@ void __thiscall fn_006B7A00(void* self, uint32_t code, uint32_t arg2, uint32_t a
     ext_006A5EA8(self);
 }
 } // namespace lift_006B7A00
+
+// [0x006B7AC0]
+namespace lift_006B7AC0 {
+// Win32 IAT slots (called through typed function pointers)
+extern void* mem_0092566C; // USER32!GetClientRect
+extern void* mem_00925628; // USER32!PtInRect
+extern void* mem_009256CC; // USER32!IsWindowVisible
+extern void* mem_00925650; // USER32!GetParent
+extern int32_t mem_00B5D25C; // global client-rect inset (subtracted from right edge)
+
+// MFC80 import thunks
+extern void* __stdcall ext_006A5E00(void* hwnd);      // thunk_MFC80_ord_2372 (returns CWnd*)
+extern void __thiscall ext_006A60D0(void* self);          // thunk_MFC80_ord_5833
+extern void __thiscall ext_006A5EA8(void* self);          // thunk_MFC80_ord_1903 (cleanup)
+
+// Lifted callees
+extern void __thiscall ext_006B6CF0(void* self, void* strArg); // CommitAndRefresh
+extern void __thiscall ext_006B76D0(void* self);               // BeginEdit
+
+// @name GWCPropInPlaceEdit::handleClickOrBegin
+// @class GWCPropInPlaceEdit
+// @summary Hit-tests the point against the right-inset client rect when the flag at +0x60 is set; on a hit (or if unflagged) either commits/refreshes the edit when the host window at +0x6c is visible, or begins the edit otherwise, then runs the cleanup thunk.
+// @field GWCPropInPlaceEdit +0x20 void* field_0x20
+// @field GWCPropInPlaceEdit +0x60 uint8_t field_0x60
+// @field GWCPropInPlaceEdit +0x6c void* field_0x6c
+void __thiscall fn_006B7AC0(void* self, uint32_t unused_arg, LONG x, LONG y) {
+    using GetClientRectFn = BOOL(__stdcall*)(void*, RECT*);
+    using PtInRectFn = BOOL(__stdcall*)(const RECT*, LONG, LONG);
+    using IsWindowVisibleFn = BOOL(__stdcall*)(void*);
+    using GetParentFn = void*(__stdcall*)(void*);
+
+    (void)unused_arg;
+
+    void* hwnd = lift_field<void*>(self, 0x20);
+
+    RECT client{};
+    (*reinterpret_cast<GetClientRectFn*>(&mem_0092566C))(hwnd, &client);
+
+    RECT hit{};
+    hit.left = client.right - mem_00B5D25C;
+    hit.top = client.top;
+    hit.right = client.right;
+    hit.bottom = client.bottom;
+
+    bool cancelled = false;
+    if (lift_field<uint8_t>(self, 0x60) != 0) {
+        if ((*reinterpret_cast<PtInRectFn*>(&mem_00925628))(&hit, x, y) == 0) {
+            cancelled = true;
+        }
+    }
+
+    if (!cancelled) {
+        void* host = lift_field<void*>(self, 0x6c);
+        void* hostHwnd = lift_field<void*>(host, 0x20);
+        BOOL visible = (*reinterpret_cast<IsWindowVisibleFn*>(&mem_009256CC))(hostHwnd);
+        if (visible != 0) {
+            ext_006B6CF0(self, reinterpret_cast<void*>(static_cast<uintptr_t>(1)));
+            void* parent = (*reinterpret_cast<GetParentFn*>(&mem_00925650))(hwnd);
+            void* wnd = ext_006A5E00(parent);
+            ext_006A60D0(wnd);
+        } else {
+            ext_006B76D0(self);
+        }
+    }
+
+    ext_006A5EA8(self);
+}
+} // namespace lift_006B7AC0
