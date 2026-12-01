@@ -10540,3 +10540,149 @@ uint8_t __thiscall fn_0057B5E0(void* self, void* stream) {
     return 0;
 }
 } // namespace lift_0057B5E0
+
+// [0x00579B10]
+namespace lift_00579B10 {
+// @name Unknown::buildPacketBuffer
+// @class Unknown
+// @summary Clears packet buffers for idx, writes header, string, float, recursive object records, counter, and prepends total length.
+// @field Unknown +0x174 float field_0x174
+// @field Unknown +0x49c uint16_t[2] record_counters
+// @field Unknown +0x6c4 VectorU8[2] vec1
+// @field Unknown +0x6e4 VectorU8[2] vec2
+
+
+extern int mem_00924FF0;
+extern int mem_00925134;
+extern int mem_009251EC;
+extern int mem_00B3D538;
+extern int mem_00B3D54C;
+extern int mem_00B3D554;
+extern int mem_00B3D568;
+
+extern void __thiscall ext_005780C0(void* self, void* out, void* cont, uint8_t* where_ptr, const uint8_t* val_ptr);
+extern void __thiscall ext_005792B0(void* self, void* obj, uint32_t idx);
+extern void __thiscall ext_00577E40(void* self, void* iter_cont, uint8_t* where_ptr, uint32_t count, const uint8_t* val_ptr);
+
+namespace {
+
+struct VectorU8 {
+    void* proxy;
+    uint8_t* first;
+    uint8_t* last;
+    uint8_t* end;
+};
+
+struct IterOut {
+    void* cont;
+    uint8_t* ptr;
+};
+
+inline void vec_clear(VectorU8* vec) {
+    uint8_t* last = vec->last;
+    if (vec->first > last) {
+        reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+    }
+    uint8_t* first = vec->first;
+    if (first > vec->last) {
+        reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+    }
+    if (first != last) {
+        int32_t rem = static_cast<int32_t>(vec->last - last);
+        uint8_t* new_last = first + rem;
+        if (rem > 0) {
+            reinterpret_cast<int(__cdecl*)(void*, size_t, const void*, size_t)>(mem_009251EC)(
+                first, static_cast<size_t>(rem), last, static_cast<size_t>(rem));
+        }
+        vec->last = new_last;
+    }
+}
+
+inline void vec_push_byte(VectorU8* vec, uint8_t val) {
+    uint8_t* first = vec->first;
+    uint32_t sz = first ? static_cast<uint32_t>(vec->last - first) : 0;
+    if (first && sz < static_cast<uint32_t>(vec->end - first)) {
+        *vec->last = val;
+        vec->last += 1;
+    } else {
+        uint8_t* last = vec->last;
+        if (first > last) {
+            reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+        }
+        IterOut out{};
+        ext_005780C0(vec, &out, vec, last, &val);
+    }
+}
+
+inline uint32_t vec_size(const VectorU8* vec) {
+    return vec->first ? static_cast<uint32_t>(vec->last - vec->first) : 0;
+}
+
+} // namespace
+
+uint32_t __thiscall fn_00579B10(void* self, void* obj, uint32_t idx) {
+    uint8_t* base = static_cast<uint8_t*>(self) + (idx << 4);
+    VectorU8* vec1 = reinterpret_cast<VectorU8*>(base + 0x6c4);
+    VectorU8* vec2 = reinterpret_cast<VectorU8*>(base + 0x6e4);
+
+    vec_clear(vec1);
+    vec_clear(vec2);
+
+    uint16_t* counter_ptr = reinterpret_cast<uint16_t*>(static_cast<uint8_t*>(self) + 2 * idx + 0x49c);
+    *counter_ptr = 0;
+
+    uint16_t idx_u16 = static_cast<uint16_t>(idx);
+    const char* str_ptr = nullptr;
+    uint8_t str_len = 0;
+    if (idx == 0) {
+        str_ptr = reinterpret_cast<const char*(__thiscall*)(void*)>(mem_00924FF0)(&mem_00B3D554);
+        str_len = *reinterpret_cast<const uint8_t*>(&mem_00B3D568);
+    } else {
+        str_ptr = reinterpret_cast<const char*(__thiscall*)(void*)>(mem_00924FF0)(&mem_00B3D538);
+        str_len = *reinterpret_cast<const uint8_t*>(&mem_00B3D54C);
+    }
+
+    uint8_t len_plus_1 = static_cast<uint8_t>(str_len + 1);
+    float f_val = *reinterpret_cast<const float*>(static_cast<const uint8_t*>(self) + 0x174);
+
+    const uint8_t* idx_bytes = reinterpret_cast<const uint8_t*>(&idx_u16);
+    for (uint32_t i = 0; i < 2; ++i) {
+        vec_push_byte(vec1, idx_bytes[i]);
+    }
+
+    vec_push_byte(vec1, len_plus_1);
+
+    int32_t count = static_cast<int8_t>(len_plus_1);
+    for (int32_t i = 0; i < count; ++i) {
+        vec_push_byte(vec1, static_cast<uint8_t>(str_ptr[i]));
+    }
+
+    vec_push_byte(vec1, 0x06);
+    vec_push_byte(vec1, 0x08);
+
+    const uint8_t* f_bytes = reinterpret_cast<const uint8_t*>(&f_val);
+    for (uint32_t i = 0; i < 4; ++i) {
+        vec_push_byte(vec1, f_bytes[i]);
+    }
+
+    ext_005792B0(self, obj, idx);
+
+    const uint8_t* cnt_bytes = reinterpret_cast<const uint8_t*>(counter_ptr);
+    for (uint32_t i = 0; i < 2; ++i) {
+        vec_push_byte(vec1, cnt_bytes[i]);
+    }
+
+    uint32_t v1_u16 = vec1->first ? static_cast<uint16_t>(reinterpret_cast<uintptr_t>(vec1->last) - reinterpret_cast<uintptr_t>(vec1->first)) : 0;
+    uint32_t total = v1_u16 + vec_size(vec2);
+    const uint8_t* total_bytes = reinterpret_cast<const uint8_t*>(&total);
+    for (int32_t i = 1; i >= 0; --i) {
+        uint8_t* first = vec1->first;
+        if (first > vec1->last) {
+            reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+        }
+        ext_00577E40(vec1, vec1, first, 1, &total_bytes[i]);
+    }
+
+    return vec_size(vec2) + vec_size(vec1);
+}
+} // namespace lift_00579B10
