@@ -4715,3 +4715,31 @@ void __thiscall fn_00753F70(void* self, int32_t* arg1, void* arg2) {
     ext_006A5C5C(buf2);
 }
 } // namespace lift_00753F70
+
+// [0x007577E0] sub_007577E0 (80 bytes)
+namespace lift_007577E0 {
+extern void ext_007275F0(void* self, uint32_t key);
+extern void ext_00728410(void* self);
+extern void ext_00757830(void* self, void* arg1);
+extern void ext_007284D0(void* self);
+extern void ext_007283B0(void* self);
+extern int mem_00AAD51C;
+
+static inline void* subobject_plus4(void* self) {
+    uint32_t p = lift_field<uint32_t>(self, 0xAC) + 4u;
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(p));
+}
+
+// @name Unknown::serializeGoboManager_007577E0
+// @class Unknown
+// @summary Serializes the "GoboManager" section via the subobject at +0xAC, writing node mappings from arg and finalizing the record.
+// @field Unknown +0xAC uint32_t field_0xAC
+void fn_007577E0(void* self, void* arg) {
+    uint32_t key = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AAD51C));
+    ext_007275F0(subobject_plus4(self), key);
+    ext_00728410(subobject_plus4(self));
+    ext_00757830(self, arg);
+    ext_007284D0(subobject_plus4(self));
+    ext_007283B0(subobject_plus4(self));
+}
+} // namespace lift_007577E0
