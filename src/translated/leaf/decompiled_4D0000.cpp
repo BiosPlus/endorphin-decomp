@@ -5666,3 +5666,81 @@ void fn_004D4650(void* self, void* /*unused*/) {
     fn_00495AB0(rigMgr);
 }
 } // namespace lift_004D4650
+
+// [0x004D95C0]
+namespace lift_004D95C0 {
+extern void ext_00586D00(void* self);
+extern void __thiscall ext_0067E820(float* self, const float* rhs);
+extern void (*mem_00925134)();
+
+// @name updateItemTransforms
+// @summary Updates transforms for each item in [+0x04, +0x08) and applies the first item's transform to +0x1A4 when +0x211 is zero.
+// @field Unknown +0x04 uint8_t** itemsBegin
+// @field Unknown +0x08 uint8_t** itemsEnd
+// @field Unknown +0x10 uint8_t subtreeRoot
+// @field Unknown +0x1A4 float[16] rootTransform
+// @field Unknown +0x200 int32_t transformMode
+// @field Unknown +0x204 int32_t arg204
+// @field Unknown +0x208 int32_t arg208
+// @field Unknown +0x211 uint8_t skipRootTransform
+void __thiscall sub_004D95C0(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    ext_00586D00(base + 0x10);
+
+    uint8_t** begin = lift_field<uint8_t**>(base, 0x04);
+    uint8_t** end = lift_field<uint8_t**>(base, 0x08);
+    if (begin > end) {
+        mem_00925134();
+    }
+
+    for (uint8_t** it = begin; it != end; ++it) {
+        float mat[16] = {
+            1.0f, 0.0f, 0.0f, 0.0f,
+            0.0f, 1.0f, 0.0f, 0.0f,
+            0.0f, 0.0f, 1.0f, 0.0f,
+            0.0f, 0.0f, 0.0f, 1.0f
+        };
+
+        uint8_t* item = *it;
+        int32_t arg208 = lift_field<int32_t>(base, 0x208);
+
+        if (lift_field<int32_t>(base, 0x200) == 1) {
+            float temp[16];
+            void* sub4 = item + 0x04;
+            void** vt4 = *reinterpret_cast<void***>(sub4);
+            using FnGetMat1 = const float* (__thiscall*)(void*, float*, int32_t, int32_t);
+            const float* src = reinterpret_cast<FnGetMat1>(vt4[0x10 / 4])(sub4, temp, 1, arg208);
+            for (int i = 0; i < 16; ++i) {
+                mat[i] = src[i];
+            }
+
+            uint8_t* obj18c = lift_field<uint8_t*>(item, 0x18C);
+            void* sub8 = obj18c + 0x08;
+            void** vt8 = *reinterpret_cast<void***>(sub8);
+            using FnGetMat2 = const float* (__thiscall*)(void*, int32_t);
+            int32_t arg204 = lift_field<int32_t>(base, 0x204);
+            const float* rhs = reinterpret_cast<FnGetMat2>(vt8[0x14 / 4])(sub8, arg204);
+            ext_0067E820(mat, rhs);
+        } else {
+            void* sub4 = item + 0x04;
+            void** vt4 = *reinterpret_cast<void***>(sub4);
+            using FnGetMatAlt = const float* (__thiscall*)(void*, int32_t);
+            const float* src = reinterpret_cast<FnGetMatAlt>(vt4[0x14 / 4])(sub4, arg208);
+            for (int i = 0; i < 16; ++i) {
+                mat[i] = src[i];
+            }
+        }
+
+        void* target = lift_field<void*>(item, 0x234);
+        if (target != nullptr) {
+            void** vtTarget = *reinterpret_cast<void***>(target);
+            using FnApply = void (__thiscall*)(void*, float*);
+            reinterpret_cast<FnApply>(vtTarget[0xAC / 4])(target, mat);
+        }
+
+        if (lift_field<uint8_t>(base, 0x211) == 0 && it == lift_field<uint8_t**>(base, 0x04)) {
+            ext_0067E820(reinterpret_cast<float*>(base + 0x1A4), mat);
+        }
+    }
+}
+} // namespace lift_004D95C0
