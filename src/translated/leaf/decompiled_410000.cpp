@@ -9489,3 +9489,33 @@ void __thiscall fn_00410DD0(void* self, void* a1, void* a2, void* a3, void* a4) 
     }
 }
 } // namespace lift_00410DD0
+
+// [0x0041C9F0] sub_0041C9F0 (114 bytes)
+namespace lift_0041C9F0 {
+extern void* ext_006A95E0(void* self);
+extern void ext_006A9510(void* self, uint32_t arg);
+extern void ext_006A9590(void* self, uint32_t arg);
+extern void ext_006AC1D0(void* self, uint32_t arg);
+extern int32_t ext_006AC230(void* self, int32_t desired);
+
+static constexpr uint32_t kVtable_0092DBE4 = 0x0092DBE4u;
+
+// @name Unknown::ctor_0041C9F0
+// @class Unknown
+// @summary Constructs the object by calling base constructor 0x006A95E0, setting vtable 0x0092DBE4, storing arg at +0x1A0, and initializing sub-states with 1 and 0x32.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x1A0 uint32_t field_0x1A0
+void* fn_0041C9F0(void* self, uint32_t arg) {
+    ext_006A95E0(self);
+
+    lift_field<uint32_t>(self, 0x00) = kVtable_0092DBE4;
+    lift_field<uint32_t>(self, 0x1A0) = arg;
+
+    ext_006A9510(self, 1u);
+    ext_006A9590(self, 1u);
+    ext_006AC1D0(self, 1u);
+    ext_006AC230(self, 0x32);
+
+    return self;
+}
+} // namespace lift_0041C9F0
