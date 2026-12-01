@@ -6117,3 +6117,34 @@ void __thiscall fn_00698F80(void* self, const void* str) {
     ext_0041A8B0(self, &zero);
 }
 } // namespace lift_00698F80
+
+// [0x0069B220] sub_0069B220 (100 bytes)
+namespace lift_0069B220 {
+// Known callee 0x006A2B20: ParseErrorException::ParseErrorException_006A2B20 (Constructs an exception object with vtable 0x0098FB84, formatting its message at +0x0C from ErrorFormatter::FormatErrorPrefix_006A2940(arg2->field_0x88), formatErrorLine(arg2), and TableLookup_006A2B10(arg1).)
+extern void* ext_006A2B20(void* self, uint32_t arg1, void* arg2);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* exc, const void* throwInfo);
+extern int mem_00A1A86C;
+
+// @name ParseGuard::checkCodeOrThrow
+// @class Unknown
+// @summary Throws a ParseErrorException (code 8) when the object's flag at +0x90 is clear; otherwise accepts status codes 0x3C/0x50/0x12/0x13, returns arg1, and throws code 9 for any other value.
+// @field Unknown +0x90 uint8_t field_0x90
+uint32_t fn_0069B220(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3) {
+    (void)arg3;
+
+    if (lift_field<uint8_t>(self, 0x90) == 0) {
+        alignas(8) uint8_t exc[0x20];
+        ext_006A2B20(exc, 8, self);
+        ext_006A6DD2(exc, &mem_00A1A86C);
+    }
+
+    if (arg2 != 0x3C && arg2 != 0x50 && arg2 != 0x12 && arg2 != 0x13) {
+        alignas(8) uint8_t exc[0x20];
+        ext_006A2B20(exc, 9, self);
+        ext_006A6DD2(exc, &mem_00A1A86C);
+    }
+
+    return arg1;
+}
+} // namespace lift_0069B220
