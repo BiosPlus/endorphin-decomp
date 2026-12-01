@@ -10208,3 +10208,63 @@ void __thiscall fn_007073D0(void* self) {
     }
 }
 } // namespace lift_007073D0
+
+// [0x00705640]
+namespace lift_00705640 {
+extern void __thiscall ext_006FBC90(void* self);
+extern void __thiscall ext_006FBCE0(void* self);
+extern void __thiscall ext_006FBC50(void* self, void* item);
+
+// @name Node::disconnectAndReleaseSubnodes
+// @class Node
+// @summary Disconnects and releases all child nodes, disconnects self, and releases entries whose payload differs from the node's own reference.
+// @field Node +0x10 uint8_t* entries
+// @field Node +0x14 int32_t baseIndex
+// @field Node +0x18 int32_t entryCount
+// @field Node +0x48 uint32_t selfKey
+// @field Node +0x4C uint8_t* selfTarget
+// @field Node +0xC0 int32_t childCount
+// @field Node +0xD0 void** children
+void __thiscall Node_disconnectAndReleaseSubnodes(void* self) {
+    uint8_t* s = (uint8_t*)self;
+
+    int32_t childIdx = *(int32_t*)(s + 0xC0) - 1;
+    while (childIdx >= 0) {
+        void** children = *(void***)(s + 0xD0);
+        void* child = children[childIdx];
+        ext_006FBC90(child);
+        ext_006FBCE0(child);
+        childIdx--;
+    }
+
+    ext_006FBC90(self);
+
+    int32_t i = *(int32_t*)(s + 0x18) - 1;
+    while (i >= 0) {
+        uint8_t* e = *(uint8_t**)(s + 0x10) + (*(int32_t*)(s + 0x14) + i) * 12;
+        uint8_t* t = *(uint8_t**)(e + 4);
+        void* entryPayload = nullptr;
+        if (t && *(uint32_t*)t == *(uint32_t*)e) {
+            entryPayload = *(void**)(t + 4);
+        }
+
+        uint8_t* selfTarget = *(uint8_t**)(s + 0x4C);
+        uint32_t selfKey = *(uint32_t*)(s + 0x48);
+        void* selfPayload = nullptr;
+        if (selfTarget && *(uint32_t*)selfTarget == selfKey) {
+            selfPayload = *(void**)(selfTarget + 4);
+        }
+
+        if (entryPayload != selfPayload) {
+            ext_006FBC50(self, entryPayload);
+        }
+
+        int32_t cnt = *(int32_t*)(s + 0x18);
+        if (i > cnt) {
+            i = cnt - 1;
+        } else {
+            i--;
+        }
+    }
+}
+} // namespace lift_00705640
