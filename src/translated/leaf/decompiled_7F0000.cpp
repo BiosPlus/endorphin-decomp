@@ -6252,3 +6252,74 @@ int32_t fn_007F7000(int32_t /*unused*/, const void* inPoints, int32_t numPoints,
     return totalOut;
 }
 } // namespace lift_007F7000
+
+// [0x007FAC20]
+namespace lift_007FAC20 {
+// @name ConjugateGradientMinimize
+// @summary Minimizes a multidimensional function using Polak-Ribiere conjugate gradient method (frprmn).
+
+void ext_007F9D50(int32_t count, float* data);
+void ext_007F9CE0(int32_t count, float* dst, const float* src);
+float ext_007FAB40(int32_t count, float* p, const float* dir, float tol, uint32_t func_ptr, uint32_t dfunc_ptr);
+float ext_007FA0F0(int32_t count, const float* data);
+void ext_007F9EB0(int32_t n, float* dst, const float* a, const float* b);
+float ext_007FA050(int32_t n, const float* a, const float* b);
+void ext_007F9DB0(int32_t count, float* dst, const float* src);
+void ext_007F9FB0(int32_t count, float* dst, const float* src1, float scale, const float* src2);
+extern uint32_t mem_0099ECC0;
+
+float fn_007FAC20(int32_t n, float* p, float tol, float ftol, uint32_t func_ptr, uint32_t dfunc_ptr) {
+    using FuncPtr = float(__cdecl*)(float*);
+    using DFuncPtr = void(__cdecl*)(float*, float*);
+
+    FuncPtr func = reinterpret_cast<FuncPtr>(static_cast<uintptr_t>(func_ptr));
+    DFuncPtr dfunc = reinterpret_cast<DFuncPtr>(static_cast<uintptr_t>(dfunc_ptr));
+
+    std::vector<float> xi(n > 0 ? n : 1, 0.0f);
+    std::vector<float> g(n > 0 ? n : 1, 0.0f);
+    std::vector<float> h(n > 0 ? n : 1, 0.0f);
+    std::vector<float> dgg_vec(n > 0 ? n : 1, 0.0f);
+
+    float fp = func(p);
+    dfunc(xi.data(), p);
+
+    ext_007F9D50(n, xi.data());
+    ext_007F9CE0(n, h.data(), xi.data());
+    ext_007F9CE0(n, g.data(), xi.data());
+
+    const double eps = *reinterpret_cast<const double*>(&mem_0099ECC0);
+    float fret = 0.0f;
+
+    for (int32_t iter = 100; iter > 0; --iter) {
+        fret = ext_007FAB40(n, p, xi.data(), tol, func_ptr, dfunc_ptr);
+
+        float diff = std::fabs(fret - fp);
+        float abs_fret = std::fabs(fret);
+        float abs_fp = std::fabs(fp);
+        double lhs = static_cast<double>(diff) * 2.0;
+        double rhs = static_cast<double>(static_cast<float>((static_cast<double>(abs_fret) + static_cast<double>(abs_fp) + eps) * static_cast<double>(ftol)));
+
+        if (rhs >= lhs) {
+            return fret;
+        }
+
+        float gg = ext_007FA0F0(n, g.data());
+        if (gg == 0.0f) {
+            return fret;
+        }
+
+        fp = func(p);
+        dfunc(xi.data(), p);
+
+        ext_007F9EB0(n, dgg_vec.data(), xi.data(), g.data());
+        float dgg = ext_007FA050(n, dgg_vec.data(), xi.data());
+        ext_007F9DB0(n, g.data(), xi.data());
+
+        float gam = dgg / gg;
+        ext_007F9FB0(n, h.data(), h.data(), gam, g.data());
+        ext_007F9CE0(n, xi.data(), h.data());
+    }
+
+    return fret;
+}
+} // namespace lift_007FAC20
