@@ -9752,3 +9752,143 @@ void __thiscall fn_005AE8C0(void* self) {
     }
 }
 } // namespace lift_005AE8C0
+
+// [0x005A4350] sub_005A4350 (585 bytes)
+namespace lift_005A4350 {
+extern void* ext_006A6E9E(void* inptr, uint32_t vfdelta, void* src_type, void* dst_type, uint32_t is_ref);
+extern void* ext_005A35D0(void* self, void* child);
+extern void ext_00587450(void* self, void* arg);
+extern void ext_00587920(void* self, void* child, uint8_t addToList);
+extern void ext_005EE9A0(void* self, void* child);
+extern void* ext_006A5C62(size_t size);
+extern void* ext_005C1060(void* self, void* other);
+extern void ext_005A4220(void* self, void* arg0, void* arg1);
+extern void ext_005A3540(void* self, void* arg);
+extern void ext_005A3500(void* self, void* arg);
+extern void ext_00673C20(void* self);
+
+extern uint32_t mem_00924FDC;
+extern uint32_t mem_00925134;
+extern uint32_t mem_00924FC4;
+
+// @name sub_005A4350
+// @summary Recursively clones/attaches a node hierarchy via dynamic_cast, copies AnimatableTransformSub if present, matches named entries in +0x55c, and recurses over children in +0x1d0.
+// @field Node +0x0c void* field_0x0c
+// @field Node +0x18c void* field_0x18c
+// @field Node +0x190 void* field_0x190
+// @field Node +0x198 uint8_t[0x1c] field_0x198
+// @field Node +0x1b4 uint8_t[0x1c] field_0x1b4
+// @field Node +0x1d0 void* field_0x1d0
+// @field Node +0x1d4 void** field_0x1d4
+// @field Node +0x1d8 void** field_0x1d8
+// @field Node +0x20c void* field_0x20c
+// @field Node +0x228 void* field_0x228
+// @field Node +0x22c void* field_0x22c
+void fn_005A4350(void* self, void* arg0, void* arg1) {
+    using VFn = void* (*)(void*);
+    using StrAssignFn = void* (*)(void*, const void*);
+    using OpEqFn = bool (*)(const void*, const void*);
+
+    auto invalid_parameter_noinfo = []() {
+        (*reinterpret_cast<void (**)()>(&mem_00925134))();
+    };
+    auto str_assign = [](void* dst, const void* src) {
+        (*reinterpret_cast<StrAssignFn*>(&mem_00924FDC))(dst, src);
+    };
+
+    void* sub_obj = static_cast<uint8_t*>(arg0) + 0x0c;
+    void* raw = lift_field<VFn>(*reinterpret_cast<void**>(sub_obj), 0x44)(sub_obj);
+    void* edi = ext_006A6E9E(raw, 0, reinterpret_cast<void*>(0x00A2E2BC), reinterpret_cast<void*>(0x00A2FBBC), 0);
+    if (!edi) {
+        return;
+    }
+
+    ext_005A35D0(self, edi);
+
+    void* esi = arg1;
+    str_assign(static_cast<uint8_t*>(edi) + 0x198, static_cast<uint8_t*>(esi) + 0x1b4);
+    lift_field<void*>(edi, 0x228) = lift_field<void*>(esi, 0x22c);
+    lift_field<void*>(edi, 0x190) = esi;
+    ext_00587450(edi, esi);
+    ext_00587920(esi, edi, 0);
+    ext_005EE9A0(esi, edi);
+
+    void* anim_sub = lift_field<void*>(arg0, 0x22c);
+    if (anim_sub) {
+        void* mem = ext_006A5C62(0x220);
+        void* cloned = mem ? ext_005C1060(mem, anim_sub) : nullptr;
+        ext_005A4220(self, cloned, lift_field<void*>(arg0, 0x18c));
+        ext_005A3540(self, cloned);
+        void* name_str = lift_field<VFn>(*reinterpret_cast<void**>(cloned), 0x24)(cloned);
+        str_assign(static_cast<uint8_t*>(edi) + 0x1b4, name_str);
+        lift_field<void*>(edi, 0x22c) = cloned;
+        ext_00587920(edi, cloned, 0);
+        ext_00587450(cloned, edi);
+        lift_field<void*>(cloned, 0x20c) = edi;
+    }
+
+    void* list_owner = lift_field<void*>(arg0, 0x18c);
+    void* L = static_cast<uint8_t*>(list_owner) + 0x55c;
+    struct Cursor {
+        void* cont;
+        void* node;
+    };
+    Cursor cur{L, lift_field<void*>(lift_field<void*>(L, 4), 0)};
+
+    for (;;) {
+        void* cont = cur.cont;
+        void* node = cur.node;
+        void* head = lift_field<void*>(L, 4);
+
+        if (cont == nullptr || cont != L) {
+            invalid_parameter_noinfo();
+        }
+        if (node == head) {
+            break;
+        }
+        if (cont == nullptr) {
+            invalid_parameter_noinfo();
+        }
+        if (node == lift_field<void*>(cont, 4)) {
+            invalid_parameter_noinfo();
+        }
+
+        void* entry = lift_field<void*>(node, 0x28);
+        void* key = lift_field<VFn>(*reinterpret_cast<void**>(arg0), 0x24)(arg0);
+        bool eq = (*reinterpret_cast<OpEqFn*>(&mem_00924FC4))(static_cast<uint8_t*>(entry) + 0x20, key);
+        if (eq) {
+            if (node == lift_field<void*>(cont, 4)) {
+                invalid_parameter_noinfo();
+            }
+            void* entry2 = lift_field<void*>(node, 0x28);
+            void* val = lift_field<VFn>(*reinterpret_cast<void**>(entry2), 0x30)(entry2);
+            ext_005A3500(self, val);
+        }
+        ext_00673C20(&cur);
+    }
+
+    void* vec = static_cast<uint8_t*>(arg0) + 0x1d0;
+    void** it = lift_field<void**>(arg0, 0x1d4);
+    if (it > lift_field<void**>(arg0, 0x1d8)) {
+        invalid_parameter_noinfo();
+    }
+
+    for (;;) {
+        void** end = lift_field<void**>(vec, 8);
+        if (lift_field<void**>(vec, 4) > end) {
+            invalid_parameter_noinfo();
+        }
+        if (it == end) {
+            break;
+        }
+        if (it >= lift_field<void**>(vec, 8)) {
+            invalid_parameter_noinfo();
+        }
+        fn_005A4350(self, *it, edi);
+        if (it >= lift_field<void**>(vec, 8)) {
+            invalid_parameter_noinfo();
+        }
+        ++it;
+    }
+}
+} // namespace lift_005A4350
