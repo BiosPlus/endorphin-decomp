@@ -7273,3 +7273,64 @@ void __thiscall fn_00681470(void* self, void* /*unused*/, uint8_t* where, uint32
     }
 }
 } // namespace lift_00681470
+
+// [0x00681730] sub_00681730 (228 bytes)
+namespace lift_00681730 {
+extern void ext_00681470(void* self, void* unused, uint8_t* where, uint32_t count, const void* src);
+extern void ext_00681410(void* self, void* out_iter, void* first_cont, uint8_t* first_ptr, void* last_cont, uint8_t* last_ptr);
+extern void ext_006A5C5C(uint32_t arg);
+extern uint32_t mem_00925134;  // IAT slot for MSVCR80!_invalid_parameter_noinfo
+
+struct Vec16Val {
+    uint32_t words[4];
+};
+
+// @name Vector16::resize
+// @class Vector16
+// @summary Resizes a vector of 16-byte elements to n: grows by n-size via ext_00681470 when n > size, erases [begin+n*16, end) via ext_00681410 when n < size, no-op when n == size or empty.
+// @field Vector16 +0x04 uint8_t* begin
+// @field Vector16 +0x08 uint8_t* end
+void fn_00681730(void* self, uint32_t n, Vec16Val val) {
+    // Calls through the IAT slot for _invalid_parameter_noinfo; the original
+    // asm continues execution after each such call, so we do the same.
+    auto invalid_parameter = []() {
+        reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+    };
+
+    uint8_t* const begin = lift_field<uint8_t*>(self, 0x04);
+    uint8_t* const end   = lift_field<uint8_t*>(self, 0x08);
+
+    const uint32_t size = (begin != nullptr)
+        ? static_cast<uint32_t>(static_cast<int32_t>(end - begin) >> 4)
+        : 0u;
+
+    // Grow path: n > size.
+    if (n > size) {
+        if (begin > end) {
+            invalid_parameter();
+        }
+        ext_00681470(self, self, end, n - size, &val);
+    } else if (begin != nullptr && n < size) {
+        // Shrink path: n < size, buffer non-empty.
+        if (begin > end) {
+            invalid_parameter();
+        }
+        if (begin > end) {
+            invalid_parameter();
+        }
+
+        uint8_t* const newpos = begin + static_cast<size_t>(n) * 16u;
+        if (newpos > end || newpos < begin) {
+            invalid_parameter();
+        }
+
+        uint32_t out_iter[2] = {0u, 0u};
+        ext_00681410(self, out_iter, self, newpos, self, end);
+    }
+
+    // Common exit: if val.words[1] is nonzero, forward it to MFC80 ord_764.
+    if (val.words[1] != 0) {
+        ext_006A5C5C(val.words[1]);
+    }
+}
+} // namespace lift_00681730
