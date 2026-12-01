@@ -7230,3 +7230,130 @@ void fn_00694FB0(void* self, void* channel_name_str, const float* angles) {
     ext_00694A70(self, static_cast<int32_t>(order_bits), local_angles);
 }
 } // namespace lift_00694FB0
+
+// [0x0069A2A0] sub_0069A2A0 (747 bytes)
+namespace lift_0069A2A0 {
+// Known callee 0x006998D0: Unknown::copyStringAndRecord (Copy-constructs the leading std::string from src, then copies the 16-byte record at +0x1C via ext_00699870; returns self.)
+extern void* ext_006998D0(void* self, const void* src);
+// Known callee 0x00405FB0: throwErrorFromLiteral (Builds a std::string from the .rdata literal at 0x928F30 and throws it wrapped in a std::exception-derived object.)
+extern void ext_00405FB0(void* self);
+// Known callee 0x00675DB0: sub_00675DB0 (Auto-lifted identical-shape clone of 0x00553F70 (ScaledRangeDivide160).)
+extern int32_t ext_00675DB0(void* self);
+// Known callee 0x00699810: allocArray44_00699810 (Allocates an array of `count` 44-byte (0x2C) elements via the MFC80 allocator; throws if count*0x2C would overflow.)
+extern void* ext_00699810(uint32_t count);
+// Known callee 0x00699C70: uninitCopyRange_00699C70 (Copy-constructs 0x2c-byte elements from [first,last) into dst; returns end of written range.)
+extern uint8_t* ext_00699C70(const uint8_t* first, const uint8_t* last, uint8_t* dst);
+// Known callee 0x0069A0F0: sub_0069A0F0 (Auto-lifted identical-shape clone of 0x0054F2C0 (ComputeRecordAddress).) Stdcall; third arg is a pointer to the element value.
+extern uint8_t* __stdcall ext_0069A0F0(uint8_t* base, uint32_t index, const void* value);
+// Known callee 0x00672C20: DestroyStringElementRange (Iterates [first, last) over 0x2C-byte elements and destroys each one.)
+extern void ext_00672C20(void* first, void* last);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764 — frees the buffer.)
+extern void ext_006A5C5C(void* buffer);
+// Known callee 0x00672E50: sub_00672E50 (Auto-lifted identical-shape clone of 0x005694F0 (DestroyRangeForward_005694F0).)
+extern void ext_00672E50(void* self, void* edx_unused, void* a1, void* a2);
+// Known callee 0x0069A1C0: sub_0069A1C0 (Auto-lifted identical-shape clone of 0x0044C4D0 (DWORD_RangeCopy_thiscall).) Thiscall; returns end of written range.
+extern void* ext_0069A1C0(void* self, const void* first, const void* last, void* out);
+// Known callee 0x00699A50: CopyAssignElementRange (Copy-assigns *src into each 0x2C-byte element in [first, last).)
+extern void ext_00699A50(uint8_t* first, uint8_t* last, const void* src);
+// Known callee 0x0069A130: sub_0069A130 (Auto-lifted identical-shape clone of 0x0054F290 (Unknown::RelocateRangeBackwardWrapper_0054F290).)
+extern uint32_t ext_0069A130(uint8_t* begin, uint8_t* end, uint8_t* value);
+// Known callee 0x00672590: sub_00672590 (Auto-lifted identical-shape clone of 0x005940E0 (Unknown::destructorBody_005940E0).) Destroys one 0x2C-byte element.
+extern void ext_00672590(uint8_t* self);
+
+namespace {
+constexpr uint32_t kElemSize = 0x2C;
+constexpr uint32_t kMaxElements = 0x5D1745D;
+
+// (last - first) / 0x2C with signed truncation; 0 when first is null.
+uint32_t elementsBetween(const uint8_t* first, const uint8_t* last) {
+    if (first == nullptr) {
+        return 0;
+    }
+    return static_cast<uint32_t>(static_cast<int32_t>(last - first) / 44);
+}
+} // namespace
+
+// @name Unknown vector insert-n (InsertCountCopies, 44-byte elements)
+// @class Unknown
+// @summary Inserts count copies of a 0x2C-byte element (copy of *value) at pos in the vector at self (begin +0x04, end +0x08, capacity end +0x0C); reallocates on growth and throws if the size would exceed the maximum.
+// @field Unknown +0x04 uint8_t* field_0x04
+// @field Unknown +0x08 uint8_t* field_0x08
+// @field Unknown +0x0C uint8_t* field_0x0c
+void fn_0069A2A0(void* self, void* sret_unused, void* pos, uint32_t count, const void* value) {
+    (void)sret_unused;
+
+    // Local temporary copy of *value (ebp-0x48); destroyed on every exit path.
+    struct TempElement {
+        uint8_t bytes[kElemSize];
+        ~TempElement() { ext_00672590(bytes); }
+    } tmp;
+    ext_006998D0(tmp.bytes, value);
+
+    if (count == 0) {
+        return;
+    }
+
+    uint8_t*& begin = lift_field<uint8_t*>(self, 0x04);
+    uint8_t*& end = lift_field<uint8_t*>(self, 0x08);
+    uint8_t*& capEnd = lift_field<uint8_t*>(self, 0x0C);
+    uint8_t* const at = static_cast<uint8_t*>(pos);
+
+    const uint32_t size = elementsBetween(begin, end);
+    const uint32_t capacity = elementsBetween(begin, capEnd);
+
+    if (kMaxElements - size < count) {
+        ext_00405FB0(nullptr); // throws "vector too long"
+    }
+
+    if (capacity >= size + count) {
+        // Enough capacity: shift the tail in place.
+        uint8_t* const oldEnd = end;
+        const uint32_t after = elementsBetween(at, oldEnd);
+        const uint32_t bytes = count * kElemSize;
+        if (after >= count) {
+            uint8_t* const tailFirst = oldEnd - bytes;
+            end = static_cast<uint8_t*>(ext_0069A1C0(self, tailFirst, oldEnd, oldEnd));
+            ext_0069A130(at, tailFirst, oldEnd);
+            ext_00699A50(at, at + bytes, tmp.bytes);
+        } else {
+            ext_0069A1C0(self, at, oldEnd, at + bytes);
+            ext_0069A0F0(oldEnd, count - after, tmp.bytes);
+            end = oldEnd + bytes;
+            ext_00699A50(at, oldEnd, tmp.bytes);
+        }
+    } else {
+        // Reallocate: grow by 1.5x, but at least size + count.
+        const uint32_t half = capacity >> 1;
+        uint32_t newCap = (kMaxElements - half >= capacity) ? capacity + half : 0;
+        if (newCap < size + count) {
+            newCap = static_cast<uint32_t>(ext_00675DB0(self)) + count;
+        }
+
+        uint8_t* const oldBegin = begin;
+        uint8_t* const oldEnd = end;
+        uint8_t* const newBuf = static_cast<uint8_t*>(ext_00699810(newCap));
+        uint8_t* constructedEnd = newBuf;
+
+        try {
+            uint8_t* const prefixEnd = ext_00699C70(oldBegin, at, newBuf);
+            constructedEnd = prefixEnd;
+            uint8_t* const fillEnd = ext_0069A0F0(prefixEnd, count, tmp.bytes);
+            constructedEnd = fillEnd;
+            constructedEnd = ext_00699C70(at, oldEnd, fillEnd);
+        } catch (...) {
+            ext_00672E50(self, nullptr, newBuf, constructedEnd);
+            ext_006A5C5C(newBuf);
+            throw;
+        }
+
+        if (oldBegin != nullptr) {
+            ext_00672C20(oldBegin, oldEnd);
+            ext_006A5C5C(oldBegin);
+        }
+
+        begin = newBuf;
+        end = newBuf + (size + count) * kElemSize;
+        capEnd = newBuf + newCap * kElemSize;
+    }
+}
+} // namespace lift_0069A2A0
