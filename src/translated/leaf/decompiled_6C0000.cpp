@@ -6410,3 +6410,35 @@ void* fn_006C2830(void* self, void* other) {
     return other;
 }
 } // namespace lift_006C2830
+
+// [0x006C27E0]
+namespace lift_006C27E0 {
+extern void* __thiscall ext_006C2720(void* self);
+extern void* __thiscall ext_006C2830(void* self, void* other);
+extern uint8_t __thiscall ext_006FB650(void* self, void* arg0, uint32_t arg1);
+
+// @name Node::connectViaVirtual_006C27E0
+// @class Node
+// @summary Disconnects any existing active entry on other, then resolves both objects' nodes via virtual slot +0x0C and connects them via ext_006FB650.
+// @field Node +0x00 void** vtable
+uint8_t __thiscall sub_006C27E0(void* self, void* other)
+{
+    if (!other) {
+        return 0;
+    }
+
+    if (ext_006C2720(other) != nullptr) {
+        void* active = ext_006C2720(other);
+        ext_006C2830(active, other);
+    }
+
+    using VFunc0C = void*(__thiscall*)(void*);
+    void** otherVtable = *reinterpret_cast<void***>(other);
+    void* otherNode = reinterpret_cast<VFunc0C>(otherVtable[0x0C / 4])(other);
+
+    void** selfVtable = *reinterpret_cast<void***>(self);
+    void* selfNode = reinterpret_cast<VFunc0C>(selfVtable[0x0C / 4])(self);
+
+    return ext_006FB650(selfNode, otherNode, 0);
+}
+} // namespace lift_006C27E0
