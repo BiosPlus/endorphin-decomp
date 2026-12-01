@@ -6860,3 +6860,112 @@ void fn_007DBF50(void* bodyList, float* out_transform, float* out_inertia, float
     out_inertia[7] = out_inertia[5];
 }
 } // namespace lift_007DBF50
+
+// [0x007D8970]
+namespace lift_007D8970 {
+// @name RigidBody_integrateAndBuildTransforms
+// @summary Integrates linear/angular velocities and orientations for an array of rigid bodies and writes their 4x4 transform matrices.
+// @field RigidBody +0x0c uint8_t flags
+// @field RigidBody +0xb0 float vel_x
+// @field RigidBody +0xb4 float vel_y
+// @field RigidBody +0xb8 float vel_z
+// @field RigidBody +0xc0 float ang_vel_x
+// @field RigidBody +0xc4 float ang_vel_y
+// @field RigidBody +0xc8 float ang_vel_z
+// @field RigidBody +0xd0 float quat_w
+// @field RigidBody +0xd4 float quat_x
+// @field RigidBody +0xd8 float quat_y
+// @field RigidBody +0xdc float quat_z
+// @field RigidBody +0xe0 float acc_x
+// @field RigidBody +0xe4 float acc_y
+// @field RigidBody +0xe8 float acc_z
+// @field RigidBody +0xf0 float ang_acc_x
+// @field RigidBody +0xf4 float ang_acc_y
+// @field RigidBody +0xf8 float ang_acc_z
+// @field RigidBody +0x100 float axis_x
+// @field RigidBody +0x104 float axis_y
+// @field RigidBody +0x108 float axis_z
+
+
+extern void ext_007D52F0(void* q_ptr, const void* axis_ptr, float angle);
+
+extern void fn_007D8970(void** bodies, void* out_matrices, uint32_t count, float dt) {
+    for (uint32_t i = 0; i < count; ++i) {
+        uint8_t* body = static_cast<uint8_t*>(bodies[i]);
+        lift_field<float>(body, 0xb0) += lift_field<float>(body, 0xe0) * dt;
+        lift_field<float>(body, 0xb4) += lift_field<float>(body, 0xe4) * dt;
+        lift_field<float>(body, 0xb8) += lift_field<float>(body, 0xe8) * dt;
+        lift_field<float>(body, 0xc0) += lift_field<float>(body, 0xf0) * dt;
+        lift_field<float>(body, 0xc4) += lift_field<float>(body, 0xf4) * dt;
+        lift_field<float>(body, 0xc8) += lift_field<float>(body, 0xf8) * dt;
+    }
+
+    uint8_t* mat_bytes = static_cast<uint8_t*>(out_matrices);
+    for (uint32_t i = 0; i < count; ++i) {
+        uint8_t* body = static_cast<uint8_t*>(bodies[i]);
+        float* m = reinterpret_cast<float*>(mat_bytes + i * 0x40);
+
+        m[12] += lift_field<float>(body, 0xb0) * dt;
+        m[13] += lift_field<float>(body, 0xb4) * dt;
+        m[14] += lift_field<float>(body, 0xb8) * dt;
+        m[15] = 1.0f;
+
+        float wx = lift_field<float>(body, 0xc0);
+        float wy = lift_field<float>(body, 0xc4);
+        float wz = lift_field<float>(body, 0xc8);
+
+        if ((lift_field<uint8_t>(body, 0x0c) & 1) != 0) {
+            const float* axis = reinterpret_cast<const float*>(body + 0x100);
+            float dot = wx * axis[0] + wy * axis[1] + wz * axis[2];
+            ext_007D52F0(body + 0xd0, axis, dot * dt);
+            wx -= dot * axis[0];
+            wy -= dot * axis[1];
+            wz -= dot * axis[2];
+        }
+
+        float qw = lift_field<float>(body, 0xd0);
+        float qx = lift_field<float>(body, 0xd4);
+        float qy = lift_field<float>(body, 0xd8);
+        float qz = lift_field<float>(body, 0xdc);
+
+        float dqw = static_cast<float>((-qx * wx - qy * wy - qz * wz) * 0.5);
+        float dqx = static_cast<float>(( qw * wx + qy * wz - qz * wy) * 0.5);
+        float dqy = static_cast<float>(( qw * wy - qx * wz + qz * wx) * 0.5);
+        float dqz = static_cast<float>(( qw * wz + qx * wy - qy * wx) * 0.5);
+
+        qw += dqw * dt;
+        qx += dqx * dt;
+        qy += dqy * dt;
+        qz += dqz * dt;
+
+        float norm = std::sqrt(qw * qw + qx * qx + qy * qy + qz * qz);
+        float inv_norm = 1.0f / norm;
+
+        m[3] = 0.0f;
+        m[7] = 0.0f;
+        m[11] = 0.0f;
+
+        qw *= inv_norm;
+        qx *= inv_norm;
+        qy *= inv_norm;
+        qz *= inv_norm;
+
+        lift_field<float>(body, 0xd0) = qw;
+        lift_field<float>(body, 0xd4) = qx;
+        lift_field<float>(body, 0xd8) = qy;
+        lift_field<float>(body, 0xdc) = qz;
+
+        m[0]  = qw * qw + qx * qx - qy * qy - qz * qz;
+        m[4]  = static_cast<float>(2.0 * qx * qy - 2.0 * qw * qz);
+        m[8]  = static_cast<float>(2.0 * qx * qz + 2.0 * qw * qy);
+
+        m[1]  = static_cast<float>(2.0 * qw * qz + 2.0 * qx * qy);
+        m[5]  = qw * qw - qx * qx + qy * qy - qz * qz;
+        m[9]  = static_cast<float>(2.0 * qy * qz - 2.0 * qw * qx);
+
+        m[2]  = static_cast<float>(2.0 * qx * qz - 2.0 * qw * qy);
+        m[6]  = static_cast<float>(2.0 * qy * qz + 2.0 * qw * qx);
+        m[10] = qw * qw - qx * qx - qy * qy + qz * qz;
+    }
+}
+} // namespace lift_007D8970

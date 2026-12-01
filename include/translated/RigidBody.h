@@ -9,6 +9,26 @@
 namespace lifted_layout {
 struct RigidBody_Fields {
     // +0x0   float[12]                rotation3x3_padded  (evidence: 0x007DBAD0)
+    // +0xC   uint8_t                  flags  (evidence: 0x007D8970)
     // +0x30  float[3]                 position  (evidence: 0x007DBAD0)
+    // +0xB0  float                    vel_x  (evidence: 0x007D8970)
+    // +0xB4  float                    vel_y  (evidence: 0x007D8970)
+    // +0xB8  float                    vel_z  (evidence: 0x007D8970)
+    // +0xC0  float                    ang_vel_x  (evidence: 0x007D8970)
+    // +0xC4  float                    ang_vel_y  (evidence: 0x007D8970)
+    // +0xC8  float                    ang_vel_z  (evidence: 0x007D8970)
+    // +0xD0  float                    quat_w  (evidence: 0x007D8970)
+    // +0xD4  float                    quat_x  (evidence: 0x007D8970)
+    // +0xD8  float                    quat_y  (evidence: 0x007D8970)
+    // +0xDC  float                    quat_z  (evidence: 0x007D8970)
+    // +0xE0  float                    acc_x  (evidence: 0x007D8970)
+    // +0xE4  float                    acc_y  (evidence: 0x007D8970)
+    // +0xE8  float                    acc_z  (evidence: 0x007D8970)
+    // +0xF0  float                    ang_acc_x  (evidence: 0x007D8970)
+    // +0xF4  float                    ang_acc_y  (evidence: 0x007D8970)
+    // +0xF8  float                    ang_acc_z  (evidence: 0x007D8970)
+    // +0x100 float                    axis_x  (evidence: 0x007D8970)
+    // +0x104 float                    axis_y  (evidence: 0x007D8970)
+    // +0x108 float                    axis_z  (evidence: 0x007D8970)
 };
 } // namespace lifted_layout
