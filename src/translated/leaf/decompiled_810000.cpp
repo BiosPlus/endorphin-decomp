@@ -813,3 +813,178 @@ void fn_00810600(void* ctx, uint32_t value) {
     ext_0080F070(out, value, hi, flags, 10, -1, 16);
 }
 } // namespace lift_00810600
+
+// [0x00810C70] sub_00810C70 (1040 bytes)
+namespace lift_00810C70 {
+// Known callee 0x00811110: sub_00811110 (Fill64KFlagTable) (For each of 256 rows, calls ext_00811190 for every byte value 0..255 and records the values that return nonzero into mem_00B73EA0 (compacted per row, terminated by a 0 byte).)
+extern void ext_00811110();
+// Known callee 0x00811080: StringEqualsIgnoreCaseN (Case-insensitive ASCII string equality check up to max_len characters)
+// Returns nonzero when the strings match.
+extern int ext_00811080(const char* s1, uint32_t max_len, const char* s2);
+
+extern int mem_00AB6B08;
+extern uint16_t mem_00AB8E00[];   // 256 x u16 character-class attribute bits
+extern uint8_t mem_00B73EA0[];    // 256 rows x 256 bytes, each row a 0-terminated list of char codes
+extern const char mem_00AB6B24[]; // POSIX class literals used by the [:name:] path
+extern const char mem_00AB6B30[];
+extern const char mem_00AB6B3C[];
+extern const char mem_00AB6B48[];
+extern const char mem_00AB6B54[];
+extern const char mem_00AB6B60[];
+extern const char mem_00AB6B6C[];
+extern const char mem_00AB6B78[];
+extern const char mem_00AB6B84[];
+extern const char mem_00AB6B90[];
+extern const char mem_00AB6B9C[];
+
+// @name Unknown::parseBracketExpressionCounts_00810C70
+// @class Unknown
+// @summary Parses a bracket expression at *offset in base, bumping per-char counters in self (int32[256]) and toggling 0x20 (negation) in *flags; returns 0 at ']'/NUL, -1 on malformed input, or -2/-7 minus (offset<<8) on range errors.
+// @field Unknown +0x000 int32_t counts[256] (counter per signed char code; overlaps the named fields below)
+// @field Unknown +0x0B4 int32_t counts['-'] (dash counter)
+// @field Unknown +0x16C int32_t counts['['] (open-bracket counter)
+// @field Unknown +0x174 int32_t counts[']'] (close-bracket counter)
+
+namespace {
+
+struct ClassSpec {
+    const char* literal;
+    uint32_t len;
+    uint16_t mask;
+};
+
+// Order matters: first match wins, exactly as in the original compare chain.
+const ClassSpec kClassSpecs[] = {
+    {mem_00AB6B24, 9, 0x107},
+    {mem_00AB6B30, 9, 0x103},
+    {mem_00AB6B3C, 9, 0x20},
+    {mem_00AB6B48, 9, 0x04},
+    {mem_00AB6B54, 9, 0x117},
+    {mem_00AB6B60, 9, 0x02},
+    {mem_00AB6B6C, 9, 0x157},
+    {mem_00AB6B78, 9, 0x10},
+    {mem_00AB6B84, 9, 0x08},
+    {mem_00AB6B90, 9, 0x01},
+    {mem_00AB6B9C, 10, 0x80},
+};
+
+} // namespace
+
+int fn_00810C70(const char* base, const int32_t* offset, uint32_t* flags, void* self) {
+    int32_t* counts = static_cast<int32_t*>(self);
+    int32_t off = *offset;
+    uint32_t neg = *flags & ~0x20u;
+    *flags = neg;
+
+    // Leading '^' sets the negation bit (0x20).
+    if (base[off] == '^') {
+        neg |= 0x20u;
+        off++;
+        *flags = neg;
+    }
+
+    // Leading ']' and '-' are literal members.
+    if (base[off] == ']') {
+        counts[']']++;
+        off++;
+    }
+    if (base[off] == '-') {
+        counts['-']++;
+        off++;
+    }
+
+    for (;;) {
+        const char c = base[off];
+        if (c == ']' || c == '\0') {
+            return 0;
+        }
+
+        if (c == '-') {
+            // Range a-b, or a literal '-' when followed by ']' or the start of a range.
+            const int8_t prev = static_cast<int8_t>(base[off - 1]);
+            off++;
+            const int8_t next = static_cast<int8_t>(base[off]);
+            if (next == ']') {
+                counts['-']++;
+            } else if (next == 0) {
+                return static_cast<int>(0xfffffffeu - (static_cast<uint32_t>(off) << 8));
+            } else if (prev > next) {
+                return static_cast<int>(0xfffffff9u - (static_cast<uint32_t>(off) << 8));
+            } else {
+                for (int k = prev; k <= next; ++k) {
+                    counts[k]++;
+                }
+            }
+        } else if (c == '[') {
+            const int8_t kind = static_cast<int8_t>(base[off + 1]);
+            if (kind == '.') {
+                // [.x.] collating element: scan to ".]".
+                int32_t p = off + 2;
+                for (;;) {
+                    const char ch = base[p];
+                    if (ch == '\0') {
+                        return -1;
+                    }
+                    if (ch == '.') {
+                        break;
+                    }
+                    p++;
+                }
+                if (base[p + 1] != ']') {
+                    return -1;
+                }
+                off = p + 1; // now at ']', advanced below
+            } else if (kind == ':') {
+                // [:class:] named class: first matching literal wins.
+                bool matched = false;
+                for (const ClassSpec& spec : kClassSpecs) {
+                    if (ext_00811080(spec.literal, spec.len, base + off) != 0) {
+                        for (int i = 0; i < 256; ++i) {
+                            if ((mem_00AB8E00[i] & spec.mask) != 0) {
+                                counts[i]++;
+                            }
+                        }
+                        off += static_cast<int32_t>(spec.len);
+                        matched = true;
+                        break;
+                    }
+                }
+                if (!matched) {
+                    counts['[']++;
+                }
+            } else if (kind == '=') {
+                // [=x=] equivalence class: flush the cached table once, then walk rows to "=]".
+                if (mem_00AB6B08 != 0) {
+                    ext_00811110();
+                    mem_00AB6B08 = 0;
+                }
+                int32_t p = off + 2;
+                for (;;) {
+                    const int8_t ch = static_cast<int8_t>(base[p]);
+                    if (ch == 0) {
+                        return -1;
+                    }
+                    if (ch == '=') {
+                        if (base[p + 1] != ']') {
+                            return -1;
+                        }
+                        off = p + 1; // now at ']', advanced below
+                        break;
+                    }
+                    const uint8_t* row = mem_00B73EA0 + static_cast<ptrdiff_t>(ch) * 256;
+                    for (const uint8_t* q = row; *q != 0; ++q) {
+                        counts[static_cast<int8_t>(*q)]++;
+                    }
+                    p++;
+                }
+            } else {
+                counts['[']++;
+            }
+        } else {
+            counts[static_cast<int8_t>(c)]++;
+        }
+
+        off++;
+    }
+}
+} // namespace lift_00810C70
