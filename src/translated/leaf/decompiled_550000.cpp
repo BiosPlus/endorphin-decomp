@@ -10485,3 +10485,151 @@ void __thiscall fn_00550840(void* self, FILE* file, void* model, char* buf) {
     } while (mem_009252C0(buf, 0x800, file) != nullptr);
 }
 } // namespace lift_00550840
+
+// [0x0055D2C0] sub_0055D2C0 (828 bytes)
+namespace lift_0055D2C0 {
+// Known callee 0x00402D70: WalkNodeRange_00402D70 (Walks an iterator slot (a1) toward end sentinel a4, invalidating on bad state and calling per-node hooks on a2->next.)
+extern void ext_00402D70(void* a1, void* a2, void* a3, void* a4);
+// Known callee 0x005DF270: Tree_eraseSubtree (Recursively erases and frees all non-nil nodes in a red-black tree subtree)
+extern void ext_005DF270(void* self, uint32_t node);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
+extern void* ext_006A5C62(size_t size);
+// Known callee 0x0059F5C0: sub_0059F5C0 (55B)
+extern void* ext_0059F5C0(void* self);
+// Known callee 0x0055D040: Unknown::insertUniqueOrThrow_0055D040 (Throws if the tree already has a nonzero value for key; otherwise inserts the (key,value) pair via insertUniqueByKeyInt32 and returns value.)
+extern uint32_t ext_0055D040(void* self, uint32_t key, uint32_t value);
+// Known callee 0x0055CD10: Unknown::InitWithDefaults (Allocates a self-linked node via ext_0059F5C0, stores it at +0x04, stores arg at +0x0C, and sets float fields to 0.0/1.0 defaults.)
+extern void* ext_0055CD10(void* self, uint32_t arg);
+// Known callee 0x0055C9B0: sub_0055C9B0 (Auto-lifted identical-shape clone of 0x005DFD20 (StringMapTree::insertKeyUnlessDuplicate).)
+extern void ext_0055C9B0(void* self, const void* str);
+// Known callee 0x0055CF90: TreeBuilder::buildHierarchy (Recursively inserts a node's key into the target parent and processes its children.)
+extern void ext_0055CF90(void* self, uint32_t node, uint32_t parent);
+// Known callee 0x0055C880: traverseNodeListRecursive (Recursively traverses a debug-checked node list from this->field_0x4, calling itself on each node's object at +0x28 and advancing via ext_00673C20.)
+extern void ext_0055C880(uint32_t node);
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
+extern void* ext_006A6E9E(void* obj, int32_t vfDelta, uint32_t srcType, uint32_t dstType, int32_t isRef);
+// Known callee 0x00673C20: sub_00673C20 (Auto-lifted identical-shape clone of 0x00667030 (advanceCursorSkipFlagged).)
+extern void ext_00673C20(void* self);
+extern int mem_00924FE0;
+extern int mem_00925134;
+
+// @name Unknown::buildTreeFromNodeList_0055D2C0
+// @class Unknown
+// @summary Rebuilds the self-linked sentinel tree at this+0x04, inserts one fresh node into the map, then walks the node list at +0x58C..., dispatching to ext_0055CF90 per entry.
+// @field Unknown +0x04 uint32_t sentinel
+// @field Unknown +0x08 uint32_t count
+// @field Unknown +0x160 uint8_t subobject
+// @field Unknown +0x58C uint32_t listSentinel
+// @field Unknown +0x590 uint32_t* listHeadPtr
+void fn_0055D2C0(void* self, uint32_t arg) {
+    (void)arg;
+
+    auto A = [](const void* p) -> uint32_t {
+        return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+    };
+    auto P = [](uint32_t a) -> void* {
+        return reinterpret_cast<void*>(static_cast<uintptr_t>(a));
+    };
+    auto F = [&](void* base, ptrdiff_t off) -> uint32_t& {
+        return lift_field<uint32_t>(base, off);
+    };
+    auto invalidParam = []() {
+        reinterpret_cast<void (*)()>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00925134)))();
+    };
+
+    // Walk iterator slot (self+4) toward its end sentinel.
+    uint32_t head = F(self, 0x4);
+    ext_00402D70(self, self, P(F(P(head), 0)), self);
+
+    // Erase the subtree hanging off the head sentinel, then re-self-link the head.
+    head = F(self, 0x4);
+    ext_005DF270(self, F(P(head), 0x4));
+    head = F(self, 0x4);
+    F(P(head), 0x4) = head;
+    F(self, 0x8) = 0;
+    head = F(self, 0x4);
+    F(P(head), 0x0) = head;
+    head = F(self, 0x4);
+    F(P(head), 0x8) = head;
+
+    // Allocate a 12-byte tree node (MFC operator new) and initialise it when non-null.
+    uint32_t node = A(ext_006A5C62(0xc));
+    uint32_t nodeSlot = node;
+    uint32_t edi = 0;
+    if (node != 0) {
+        uint32_t nil = A(ext_0059F5C0(P(node)));
+        F(P(node), 0x4) = nil;
+        lift_field<uint8_t>(P(nil), 0x2d) = 1;
+        F(P(F(P(node), 0x4)), 0x4) = F(P(node), 0x4);
+        F(P(F(P(node), 0x4)), 0x0) = F(P(node), 0x4);
+        F(P(F(P(node), 0x4)), 0x8) = F(P(node), 0x4);
+        F(P(node), 0x8) = 0;
+        edi = node;
+        nodeSlot = node;
+    } else {
+        nodeSlot = 0;
+    }
+
+    ext_0055D040(self, 0, edi);
+
+    // The following block dereferences the subobject at self+0x160 (its -1 state
+    // store is the MSVC EH state slot, not a data pointer, so the subobject is self+0x160).
+    uint32_t sub = A(self) + 0x160;
+    uint32_t slot10 = 0;
+    void* newObj = ext_006A5C62(0x50);
+    uint32_t n2 = A(newObj);
+    if (n2 != 0) {
+        slot10 = A(ext_0055CD10(P(n2), 0));
+    } else {
+        slot10 = 0;
+    }
+
+    // Virtual call at vtable slot +0x24 on the subobject.
+    uint32_t vt = F(P(sub), 0x0);
+    auto vfn = reinterpret_cast<uint32_t (*)(void*, uint32_t)>(
+        static_cast<uintptr_t>(F(P(vt), 0x24)));
+    uint32_t srcStr = vfn(P(sub), slot10);
+
+    // Copy the returned string into a temporary via the MSVCP80 copy ctor slot.
+    alignas(8) unsigned char tmpStr[0x1c] = {};
+    auto strCopyCtor = reinterpret_cast<void (*)(void*, const void*)>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FE0)));
+    strCopyCtor(tmpStr, P(srcStr));
+    ext_0055C9B0(P(edi), tmpStr);
+
+    // Walk the vector at subobject+0x1D0: for each element, call ext_0055CF90.
+    uint32_t vec = A(self) + 0x160 + 0x1d0;
+    uint32_t it = F(P(vec), 0x4);
+    uint32_t end = F(P(vec), 0x8);
+    while (it != end) {
+        if (it >= end) invalidParam();
+        ext_0055CF90(self, F(P(it), 0), slot10);
+        if (it >= F(P(vec), 0x8)) invalidParam();
+        it += 4;
+        end = F(P(vec), 0x8);
+    }
+    ext_0055C880(slot10);
+
+    // Second pass: iterate the list rooted at self+0x58C, using the head pointer at self+0x590.
+    uint32_t listHead = A(self) + 0x58c;
+    uint32_t cur = F(P(F(self, 0x590)), 0);
+    uint32_t listEnd = F(P(listHead), 0x4);
+    while (cur != listEnd) {
+        void* casted = ext_006A6E9E(P(F(P(cur), 0x28)), 0, 0xa2fbbc, 0xa85488, 0);
+        if (casted == nullptr) {
+            ext_00673C20(P(listHead));
+            cur = F(P(listHead), 0);
+            listEnd = F(P(listHead), 0x4);
+            continue;
+        }
+        uint32_t obj2 = A(ext_006A5C62(0x50));
+        if (obj2 != 0) {
+            ext_0055CD10(P(obj2), 0);
+        }
+        ext_0055C9B0(P(obj2), tmpStr);
+        ext_0055CF90(self, F(P(cur), 0), obj2);
+        cur = F(P(cur), 0x4);
+        listEnd = F(P(listHead), 0x4);
+    }
+}
+} // namespace lift_0055D2C0

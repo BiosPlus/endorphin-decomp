@@ -574,6 +574,7 @@ struct Unknown_Fields {
     // +0x4   DWORD field_0x04 (accessed through the pointer loaded from self+0x04)  (evidence: 0x00810240) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t field_0x04 (on subobject returned by ext_0071E680, i.e. self+0x40)  (evidence: 0x00711D40, 0x007155B0) // CONFLICT: multiple definitions at +0x4
     // +0x4   float                    self_1  (evidence: 0x0049CE90) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 sentinel  (evidence: 0x0055D2C0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    sentinel  (evidence: 0x00667E10) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t flags (on inner object; bit 0x400 set/cleared)  (evidence: 0x00810460) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 sharedBuffer  (evidence: 0x006B2AF0) // CONFLICT: multiple definitions at +0x4
@@ -685,7 +686,7 @@ struct Unknown_Fields {
     // +0x8   int32_t refcount (node and chunk)  (evidence: 0x007842E0) // CONFLICT: multiple definitions at +0x8
     // +0x8   int32_t                  chunkSize  (evidence: 0x007BFC90) // CONFLICT: multiple definitions at +0x8
     // +0x8   int32_t                  count  (evidence: 0x0049EB50, 0x006FD870, 0x006FDC30, 0x00729A00, 0x007B2340) // CONFLICT: multiple definitions at +0x8
-    // +0x8   uint32_t                 count  (evidence: 0x007D48A0, 0x007D8470, 0x007D9610, 0x0085A370) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 count  (evidence: 0x0055D2C0, 0x007D48A0, 0x007D8470, 0x007D9610, 0x0085A370) // CONFLICT: multiple definitions at +0x8
     // +0x8   int32_t                  count_n  (evidence: 0x007F4CD0) // CONFLICT: multiple definitions at +0x8
     // +0x8   int32_t                  cursor  (evidence: 0x0077F4E0) // CONFLICT: multiple definitions at +0x8
     // +0x8   std::string*             dst  (evidence: 0x006408F0) // CONFLICT: multiple definitions at +0x8
@@ -4160,6 +4161,7 @@ struct Unknown_Fields {
     // +0x160 uint32_t field_0x160 (pointer; its +0xC dword is the mask source)  (evidence: 0x007BA200) // CONFLICT: multiple definitions at +0x160
     // +0x160 uint8_t                  subobj_0x160  (evidence: 0x005A9970) // CONFLICT: multiple definitions at +0x160
     // +0x160 uint32_t                 subobj_0x160_vtable  (evidence: 0x004605F0) // CONFLICT: multiple definitions at +0x160
+    // +0x160 uint8_t                  subobject  (evidence: 0x0055D2C0) // CONFLICT: multiple definitions at +0x160
     // +0x160 void*                    subobject  (evidence: 0x005947B0, 0x0059D660) // CONFLICT: multiple definitions at +0x160
     // +0x164 void*                    child_subobject  (evidence: 0x00544E20) // CONFLICT: multiple definitions at +0x164
     // +0x164 uint32_t                 dynArrayData  (evidence: 0x006D5090) // CONFLICT: multiple definitions at +0x164
@@ -5601,7 +5603,9 @@ struct Unknown_Fields {
     // +0x58C TreeMap                  field_0x58c  (evidence: 0x005A0F70) // CONFLICT: multiple definitions at +0x58C
     // +0x58C uint32_t                 field_0x58c  (evidence: 0x005A3C10) // CONFLICT: multiple definitions at +0x58C
     // +0x58C void*                    field_0x58c  (evidence: 0x005A0FF0) // CONFLICT: multiple definitions at +0x58C
+    // +0x58C uint32_t                 listSentinel  (evidence: 0x0055D2C0) // CONFLICT: multiple definitions at +0x58C
     // +0x58C uint8_t                  node_0x58C  (evidence: 0x005A9970) // CONFLICT: multiple definitions at +0x58C
+    // +0x590 uint32_t*                listHeadPtr  (evidence: 0x0055D2C0) // CONFLICT: multiple definitions at +0x590
     // +0x590 uint32_t                 list_head_next  (evidence: 0x005A3C10) // CONFLICT: multiple definitions at +0x590
     // +0x590 void* field_0x590 (list sentinel node pointer; its +0/+4/+8 links are reset)  (evidence: 0x005A4EB0) // CONFLICT: multiple definitions at +0x590
     // +0x594 uint32_t field_0x594 (list size, reset to 0)  (evidence: 0x005A4EB0)
