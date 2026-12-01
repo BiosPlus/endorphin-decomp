@@ -6152,3 +6152,66 @@ void fn_00456E40(void* self) {
     ext_006A6526(winDcObj);
 }
 } // namespace lift_00456E40
+
+// [0x00452750]
+namespace lift_00452750 {
+extern void ext_00450220();
+void* __thiscall fn_00450220(void* self, void* out);
+
+extern void ext_0044DAE0();
+void* __thiscall fn_0044DAE0(void* self, void* out);
+
+extern void ext_004951F0();
+void* __stdcall fn_004951F0(const void* key, const void* unusedArg);
+
+extern void ext_00452580();
+void __thiscall fn_00452580(void* self);
+
+extern void ext_004519B0();
+extern void __cdecl fn_004519B0(void);
+
+extern void (__stdcall *mem_00924FF4)(void* self); // MSVCP80!std::string::~string()
+extern int (__stdcall *mem_00925694)(void* hWnd, uint32_t Msg, uintptr_t wParam, intptr_t lParam); // USER32!SendMessageA
+
+// @name updateSelectedObjectPropertyAndRefreshList
+// @summary Looks up the selected object by combobox/listbox text, updates its property via vtable+0x5C, refreshes the listbox preserving selection, and updates type-7 objects.
+// @field Self +0x78 uint8_t[1] lookupContainer
+// @field Self +0x768 void* listBoxHwnd
+void __thiscall fn_00452750(void* self, void* arg1) {
+    (void)&ext_00450220;
+    (void)&ext_0044DAE0;
+    (void)&ext_004951F0;
+    (void)&ext_00452580;
+    (void)&ext_004519B0;
+
+    alignas(8) uint8_t list_str_buf[0x1C];
+    alignas(8) uint8_t combo_str_buf[0x1C];
+
+    void* list_str = fn_00450220(self, list_str_buf);
+    void* combo_str = fn_0044DAE0(self, combo_str_buf);
+    void* found = fn_004951F0(combo_str, list_str);
+
+    mem_00924FF4(combo_str_buf);
+    mem_00924FF4(list_str_buf);
+
+    if (found != nullptr) {
+        void** vtbl = lift_field<void**>(found, 0x00);
+        using SetPropFn = void (__thiscall *)(void* obj, void* value);
+        auto set_prop = reinterpret_cast<SetPropFn>(vtbl[0x5C / 4]);
+        set_prop(found, arg1);
+
+        void* hwnd = lift_field<void*>(self, 0x768);
+        int cur_sel = mem_00925694(hwnd, 0x188u, 0, 0); // LB_GETCURSEL
+
+        fn_00452580(self);
+
+        hwnd = lift_field<void*>(self, 0x768);
+        mem_00925694(hwnd, 0x185u, 0, -1); // LB_SETSEL (clear all)
+
+        hwnd = lift_field<void*>(self, 0x768);
+        mem_00925694(hwnd, 0x185u, 1, static_cast<intptr_t>(cur_sel)); // LB_SETSEL (restore)
+    }
+
+    fn_004519B0();
+}
+} // namespace lift_00452750

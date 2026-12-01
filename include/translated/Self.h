@@ -351,6 +351,7 @@ struct Self_Fields {
     // +0x78  uint8_t                  field_0x78  (evidence: 0x00402970, 0x00406FC0) // CONFLICT: multiple definitions at +0x78
     // +0x78  float                    invInertiaZ  (evidence: 0x007C5D30) // CONFLICT: multiple definitions at +0x78
     // +0x78  void*                    iterNode  (evidence: 0x0065D5B0) // CONFLICT: multiple definitions at +0x78
+    // +0x78  uint8_t[1]               lookupContainer  (evidence: 0x00452750) // CONFLICT: multiple definitions at +0x78
     // +0x78  void*                    selectedItemOwner  (evidence: 0x00424A10) // CONFLICT: multiple definitions at +0x78
     // +0x78  uint32_t*                vecAEnd  (evidence: 0x005A2DC0) // CONFLICT: multiple definitions at +0x78
     // +0x79  uint8_t                  field_0x79  (evidence: 0x00402970, 0x00406FC0)
@@ -713,6 +714,7 @@ struct Self_Fields {
     // +0x61C uint32_t result (written with the return value of ext_00661A90)  (evidence: 0x005947B0, 0x0059DC60)
     // +0x684 uint32_t                 index  (evidence: 0x004053C0) // CONFLICT: multiple definitions at +0x684
     // +0x684 uint32_t                 selected_index  (evidence: 0x004051A0) // CONFLICT: multiple definitions at +0x684
+    // +0x768 void*                    listBoxHwnd  (evidence: 0x00452750)
     // +0x78C uint32_t                 checkBoxHwnd  (evidence: 0x00424A10)
     // +0x7F8 char[0x13C]              field_0x7F8  (evidence: 0x004E6E90)
     // +0x864 void*                    subobject_0x864  (evidence: 0x004E1980)
