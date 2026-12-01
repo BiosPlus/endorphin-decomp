@@ -3265,3 +3265,127 @@ int32_t fn_007F7FF0(
     return static_cast<int32_t>(hit_flag);
 }
 } // namespace lift_007F7FF0
+
+// [0x007FA260] sub_007FA260 (765 bytes)
+namespace lift_007FA260 {
+extern const double   mem_0099EE70; // 1.6180340051651 (golden-ratio step)
+extern const uint32_t mem_0099EE64; // float bits 0x1E3CE508 (tiny clamp)
+extern const double   mem_009334D8; // 100.0 (extrapolation factor)
+
+// @name brentMinimizeStep
+// @summary Brent-style bracket update over float* state; probes a 1-arg float callback and shifts the triple.
+void fn_007FA260(float* pa, float* pb, float* pc, float* pd, float* pe, float* pf, float (*fn)(float)) {
+    const double golden = mem_0099EE70;
+    const double k100 = mem_009334D8;
+    const float tiny = std::bit_cast<float>(mem_0099EE64);
+
+    float fa = fn(*pa);
+    *pd = fa;
+    float fb = fn(*pb);
+    *pe = fb;
+    if (fa < fb) {
+        float t = *pa;
+        *pa = *pb;
+        *pb = t;
+        float u = *pe;
+        *pe = *pd;
+        *pd = u;
+    }
+    *pc = static_cast<float>((static_cast<double>(*pb) - static_cast<double>(*pa)) * golden + static_cast<double>(*pb));
+    float ft = fn(*pc);
+    *pf = ft;
+    if (!(*pe > ft)) {
+        return;
+    }
+
+    for (;;) {
+        float a = *pa;
+        float b = *pb;
+        float c = *pc;
+        float p4 = *pd;
+        float p5 = *pe;
+        float p6 = *pf;
+
+        float x1 = static_cast<float>((static_cast<double>(p5) - p6) * (static_cast<double>(b) - a));
+        float x2 = static_cast<float>((static_cast<double>(p5) - p4) * (static_cast<double>(b) - c));
+        float y = static_cast<float>(static_cast<double>(x2) - static_cast<double>(x1));
+        float ay = std::fabs(y);
+        float dmag = (ay > tiny) ? ay : tiny;
+        float q = (y < 0.0f) ? -dmag : dmag;
+        double nn = (static_cast<double>(b) - c) * static_cast<double>(x2) -
+                    (static_cast<double>(b) - a) * static_cast<double>(x1);
+        float s = static_cast<float>(static_cast<double>(b) - nn / (2.0 * static_cast<double>(q)));
+        float w = static_cast<float>(k100 * (static_cast<double>(c) - b) + static_cast<double>(b));
+        double mm = (static_cast<double>(b) - s) * (static_cast<double>(s) - c);
+        double tt = 0.0;
+        double uu = 0.0;
+
+        float fs = 0.0f;
+        float x8 = s;     // stack temp, holds the next probe point
+        float x20 = w;    // stack temp, holds the last callback result
+
+        if (mm > 0.0) {
+            fs = fn(s);
+            if (p6 > fs) {
+                goto L532;
+            }
+            if (p5 < fs) {
+                goto L54F;
+            }
+            x8 = static_cast<float>(static_cast<double>(c) + (static_cast<double>(c) - b) * golden);
+            goto L493;
+        } else {
+            tt = (static_cast<double>(c) - s) * (static_cast<double>(s) - w);
+            if (tt > 0.0) {
+                fs = fn(s);
+                x20 = fs;
+                if (!(p6 > fs)) {
+                    goto L4F5;
+                }
+                *pb = c;
+                *pc = s;
+                x8 = static_cast<float>(static_cast<double>(s) + (static_cast<double>(s) - c) * golden);
+                *pe = p6;
+                *pf = fs;
+                goto L493;
+            }
+            uu = (static_cast<double>(s) - w) * (static_cast<double>(w) - c);
+            if (!(uu < 0.0)) {
+                x8 = w;
+                x20 = fn(w);
+                goto L4F5;
+            }
+            x8 = static_cast<float>(static_cast<double>(c) + (static_cast<double>(c) - b) * golden);
+            x20 = fn(x8);
+            goto L4F5;
+        }
+
+    L493:
+        x20 = fn(x8);
+
+    L4F5:
+        *pa = *pb;
+        *pb = *pc;
+        *pc = x8;
+        *pd = *pe;
+        *pe = *pf;
+        *pf = x20;
+        if (!(*pf < *pe)) {
+            return;
+        }
+        continue;
+
+    L532:
+        *pa = b;
+        *pb = x8;
+        *pd = *pe;
+        *pe = fs;
+        return;
+
+    L54F:
+        *pc = x8;
+        *pf = fs;
+        return;
+    }
+}
+} // namespace lift_007FA260
