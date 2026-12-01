@@ -4533,3 +4533,156 @@ void __thiscall fn_005D0B00(void* self) {
     ext_005CFE10(self, 0);
 }
 } // namespace lift_005D0B00
+
+// [0x005DDAE0]
+namespace lift_005DDAE0 {
+// @name NMData::CameraData::CameraData
+// @class NMData::CameraData
+// @summary Constructs an NMData::CameraData object, initializing base AnimatableTransform, subobjects, camera parameters, identity transform matrix, and default names.
+// @field NMData::CameraData +0x00 uint32_t vtable_0
+// @field NMData::CameraData +0x04 uint32_t vtable_4
+// @field NMData::CameraData +0x08 uint32_t vtable_8
+// @field NMData::CameraData +0x0C uint32_t vtable_c
+// @field NMData::CameraData +0x150 uint32_t vtable_150
+// @field NMData::CameraData +0x154 uint32_t field_0x154
+// @field NMData::CameraData +0x158 uint32_t field_0x158
+// @field NMData::CameraData +0x15C uint8_t field_0x15C
+// @field NMData::CameraData +0x1A8 uint8_t field_0x1A8
+// @field NMData::CameraData +0x1F0 uint8_t field_0x1F0
+// @field NMData::CameraData +0x1F1 uint8_t field_0x1F1
+// @field NMData::CameraData +0x1F2 uint8_t field_0x1F2
+// @field NMData::CameraData +0x1F4 float field_0x1F4
+// @field NMData::CameraData +0x1F8 float field_0x1F8
+// @field NMData::CameraData +0x1FC float field_0x1FC
+// @field NMData::CameraData +0x200 float field_0x200
+// @field NMData::CameraData +0x204 float field_0x204
+// @field NMData::CameraData +0x208 uint32_t field_0x208
+// @field NMData::CameraData +0x20C int32_t field_0x20C
+// @field NMData::CameraData +0x210 uint8_t field_0x210
+// @field NMData::CameraData +0x25C uint32_t field_0x25C
+// @field NMData::CameraData +0x260 uint32_t field_0x260
+// @field NMData::CameraData +0x264 uint8_t field_0x264
+// @field NMData::CameraData +0x274 float field_0x274
+// @field NMData::CameraData +0x278 float field_0x278
+// @field NMData::CameraData +0x27C float field_0x27C
+// @field NMData::CameraData +0x280 float field_0x280
+// @field NMData::CameraData +0x284 float field_0x284
+// @field NMData::CameraData +0x288 float field_0x288
+// @field NMData::CameraData +0x28C float field_0x28C
+// @field NMData::CameraData +0x290 float field_0x290
+// @field NMData::CameraData +0x294 float field_0x294
+// @field NMData::CameraData +0x298 float field_0x298
+// @field NMData::CameraData +0x29C float field_0x29C
+// @field NMData::CameraData +0x2A0 float field_0x2A0
+// @field NMData::CameraData +0x2A4 float field_0x2A4
+// @field NMData::CameraData +0x2A8 float field_0x2A8
+// @field NMData::CameraData +0x2AC float field_0x2AC
+// @field NMData::CameraData +0x2B0 float field_0x2B0
+// @field NMData::CameraData +0x2B4 float field_0x2B4
+// @field NMData::CameraData +0x2B8 float field_0x2B8
+// @field NMData::CameraData +0x2BC float field_0x2BC
+// @field NMData::CameraData +0x2C0 float field_0x2C0
+// @field NMData::CameraData +0x2C4 uint32_t field_0x2C4
+
+
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF4;
+void* ext_0058F200(void* self);
+void* ext_005B5810(void* self, uint32_t selector, const float* vec);
+void* ext_005DC650(void* self);
+void* ext_005B58C0(void* self, uint32_t kind, int32_t count, ...);
+void ext_006A6C99(void* ptr, uint32_t size, uint32_t count, void* ctor, void* dtor);
+void ext_005DDA40(void* self, const void* arg1);
+void ext_005B18E0(void* self, const std::string* src);
+void ext_005DCB00(void* obj);
+
+void* fn_005DDAE0(void* self) {
+    (void)mem_00924FE4;
+    (void)mem_00924FF4;
+    uint8_t* base = reinterpret_cast<uint8_t*>(self);
+    ext_0058F200(self);
+
+    *reinterpret_cast<uint32_t*>(base + 0x150) = 0x00928EAC;
+    void* off8 = base + 0x08;
+    float vec[3] = {1.0f, 1.0f, 1.0f};
+    uint8_t* sub15c = base + 0x15C;
+
+    *reinterpret_cast<uint32_t*>(base + 0x00) = 0x00968C1C;
+    *reinterpret_cast<uint32_t*>(base + 0x04) = 0x00968BD4;
+    *reinterpret_cast<uint32_t*>(off8) = 0x00968B94;
+    *reinterpret_cast<uint32_t*>(base + 0x0C) = 0x00968B44;
+    *reinterpret_cast<uint32_t*>(base + 0x150) = 0x00968B2C;
+    *reinterpret_cast<uint32_t*>(base + 0x154) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x158) = 0;
+
+    ext_005B5810(sub15c, 0xD, vec);
+    ext_005DC650(base + 0x1A8);
+
+    *reinterpret_cast<float*>(base + 0x1F4) = 5.0f;
+    *reinterpret_cast<float*>(base + 0x1F8) = 5.0f;
+    *reinterpret_cast<float*>(base + 0x1FC) = 5.6f;
+    *reinterpret_cast<uint8_t*>(base + 0x1F0) = 0;
+    *reinterpret_cast<uint8_t*>(base + 0x1F1) = 0;
+    *reinterpret_cast<uint8_t*>(base + 0x1F2) = 0;
+    *reinterpret_cast<float*>(base + 0x200) = 144.0f;
+    *reinterpret_cast<uint32_t*>(base + 0x208) = 0;
+    *reinterpret_cast<int32_t*>(base + 0x20C) = -1;
+    *reinterpret_cast<float*>(base + 0x204) = 1.0f;
+
+    ext_005B58C0(base + 0x210, 0x14, 6, 35.0, 1.4170000553131104, 0.9449999928474426, 0.009999999776482582, 1000.0, 1.0);
+
+    *reinterpret_cast<uint32_t*>(base + 0x25C) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x260) = 0;
+    ext_006A6C99(base + 0x264, 8, 2, reinterpret_cast<void*>(0x0041CEE0), reinterpret_cast<void*>(0x00401CC0));
+
+    *reinterpret_cast<float*>(base + 0x274) = 0.0f;
+    *reinterpret_cast<float*>(base + 0x278) = 0.0f;
+    *reinterpret_cast<float*>(base + 0x27C) = 0.0f;
+    *reinterpret_cast<float*>(base + 0x280) = 0.0f;
+
+    *reinterpret_cast<float*>(base + 0x284) = 1.0f;
+    *reinterpret_cast<float*>(base + 0x288) = 0.0f;
+    *reinterpret_cast<float*>(base + 0x28C) = 0.0f;
+    *reinterpret_cast<float*>(base + 0x290) = 0.0f;
+    *reinterpret_cast<float*>(base + 0x294) = 0.0f;
+    *reinterpret_cast<float*>(base + 0x298) = 1.0f;
+    *reinterpret_cast<float*>(base + 0x29C) = 0.0f;
+    *reinterpret_cast<float*>(base + 0x2A0) = 0.0f;
+    *reinterpret_cast<float*>(base + 0x2A4) = 0.0f;
+    *reinterpret_cast<float*>(base + 0x2A8) = 0.0f;
+    *reinterpret_cast<float*>(base + 0x2AC) = 1.0f;
+    *reinterpret_cast<float*>(base + 0x2B0) = 0.0f;
+    *reinterpret_cast<float*>(base + 0x2B4) = 0.0f;
+    *reinterpret_cast<float*>(base + 0x2B8) = 0.0f;
+    *reinterpret_cast<float*>(base + 0x2BC) = 0.0f;
+    *reinterpret_cast<float*>(base + 0x2C0) = 1.0f;
+    *reinterpret_cast<uint32_t*>(base + 0x2C4) = 0;
+
+    {
+        std::string tmp(reinterpret_cast<const char*>(0x00965CF8));
+        ext_005DDA40(self, &tmp);
+    }
+
+    {
+        std::string tmp(reinterpret_cast<const char*>(0x00965D14));
+        void* inner = *reinterpret_cast<void**>(sub15c + 0x0C);
+        using VFunc1C = void (*)(void*, const std::string*);
+        VFunc1C* vtbl = *reinterpret_cast<VFunc1C**>(inner);
+        vtbl[0x1C / sizeof(void*)](inner, &tmp);
+        *reinterpret_cast<uint8_t*>(sub15c + 0x04) = 1;
+    }
+
+    {
+        std::string tmp(reinterpret_cast<const char*>(0x00953918));
+        ext_005B18E0(sub15c, &tmp);
+    }
+
+    {
+        std::string tmp(reinterpret_cast<const char*>(0x00953918));
+        ext_005B18E0(base + 0x210, &tmp);
+    }
+
+    ext_005DCB00(off8);
+    return self;
+}
+} // namespace lift_005DDAE0
