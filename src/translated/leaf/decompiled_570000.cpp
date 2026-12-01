@@ -9060,3 +9060,138 @@ void __thiscall fn_0057D340(void* self, uint32_t a1_unused, uint8_t* where, uint
     ext_005541A0(tmp);
 }
 } // namespace lift_0057D340
+
+// [0x0057F010] sub_0057F010 (786 bytes)
+namespace lift_0057F010 {
+// Known callee 0x00402800: ArrayBlock::assignFrom (copy-assigns a block from src, returns self).
+void* __thiscall ext_00402800(void* self, const void* src);
+// Known callee 0x00405FB0: throwErrorFromLiteral (builds a std::string from a literal and throws).
+void __thiscall ext_00405FB0(void* self);
+// Known callee 0x00553E40: sub_00553E40 (identical-shape clone of 0x0051C7A0, NMData::QuatChannel::vfunc_9).
+std::int32_t __thiscall ext_00553E40(void* self);
+// Known callee 0x006226A0: allocateElements20 (allocates count * 20 bytes, throws std::bad_alloc on overflow).
+void* __cdecl ext_006226A0(std::uint32_t count, std::uint32_t zero);
+// Known callee 0x0057E380: uninitializedCopyBlocks_0057E380 (copy-constructs 20-byte elements [first, last) into dst; returns one-past-last dst).
+std::uint8_t* __cdecl ext_0057E380(std::uint8_t* first, std::uint8_t* last, std::uint8_t* dst,
+                                   void* self, std::uint8_t* newBuf, std::uint32_t zero);
+// Known callee 0x0057E8E0: sub_0057E8E0 (identical-shape clone of 0x0051AF30, ComputeStride20Address; fills count copies of value at dst, returns end).
+std::uint8_t* __thiscall ext_0057E8E0(void* self, std::uint8_t* dst, std::uint32_t count, const void* value);
+// Known callee 0x00558F20: Unknown::clearStringVectorRange (destroys element buffers in [first, last)).
+void __cdecl ext_00558F20(std::uint8_t* first, std::uint8_t* last, void* self, std::uint8_t* keep);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT thunk to MFC80!ord_764, operator delete).
+void __cdecl ext_006A5C5C(void* p);
+// Known callee 0x00559620: sub_00559620 (identical-shape clone of 0x0049F2E0; destroys the range [first, last)).
+void __thiscall ext_00559620(void* self, std::uint8_t* first, std::uint8_t* last);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT thunk; (0,0) rethrows the current exception).
+void __stdcall ext_006A6DD2(void* exc, void* throwInfo);
+// Known callee 0x0057EB20: sub_0057EB20 (identical-shape clone of 0x0044C4D0, DWORD range copy; returns one-past-last out).
+std::uint8_t* __thiscall ext_0057EB20(void* self, std::uint8_t* first, std::uint8_t* last, std::uint8_t* out);
+// Known callee 0x00406940: StringVector::assign_00406940 (copy-assigns a 16-byte block from other, returns self).
+void* __thiscall ext_00406940(void* self, const void* other);
+// Known callee 0x0057E560: sub_0057E560 (identical-shape clone of 0x0054F290; relocates [begin, end) backward so it ends at dest).
+std::uint32_t __cdecl ext_0057E560(std::uint8_t* begin, std::uint8_t* end, std::uint8_t* dest);
+// Known callee 0x004026E0: std_vector_string_Tidy (destroys all elements, frees the buffer, resets pointers).
+void __thiscall ext_004026E0(void* self);
+
+// @name Unknown::insertCopiesOf20ByteElement_0057F010
+// @class Unknown
+// @summary Inserts `count` copies of the 0x14-byte element at *value before pos in a begin/end/cap vector of 20-byte elements, reallocating with geometric growth when capacity is short; throws if the result would exceed max size.
+// @field Unknown +0x04 std::uint8_t* begin
+// @field Unknown +0x08 std::uint8_t* end
+// @field Unknown +0x0C std::uint8_t* capEnd
+void __thiscall fn_0057F010(void* self, [[maybe_unused]] std::uint32_t hiddenArg0,
+                            std::uint8_t* pos, std::uint32_t count, const void* value) {
+    constexpr std::uint32_t kMaxElements = 0x0CCCCCCCu;
+    constexpr std::size_t kElemSize = 0x14u;
+
+    auto elemCount = [](const std::uint8_t* from, const std::uint8_t* to) -> std::uint32_t {
+        return static_cast<std::uint32_t>((to - from) / static_cast<std::ptrdiff_t>(kElemSize));
+    };
+
+    // Temp element: float at +0, ArrayBlock at +4.
+    alignas(4) std::uint8_t tmp[kElemSize];
+    std::memcpy(tmp, value, sizeof(float));
+    ext_00402800(tmp + 4, static_cast<const std::uint8_t*>(value) + 4);
+
+    auto assignFromTmp = [&tmp](std::uint8_t* elem) {
+        std::memcpy(elem, tmp, sizeof(float));
+        ext_00406940(elem + 4, tmp + 4);
+    };
+
+    try {
+        if (count != 0) {
+            std::uint8_t* const oldBegin = lift_field<std::uint8_t*>(self, 0x04);
+            std::uint8_t* const oldEnd   = lift_field<std::uint8_t*>(self, 0x08);
+            std::uint8_t* const oldCap   = lift_field<std::uint8_t*>(self, 0x0C);
+
+            const std::uint32_t capCount = oldBegin ? elemCount(oldBegin, oldCap) : 0u;
+            const std::uint32_t size     = oldBegin ? elemCount(oldBegin, oldEnd) : 0u;
+
+            if (kMaxElements - size < count) {
+                ext_00405FB0(self);
+            }
+
+            const std::uint32_t newSize = size + count;
+
+            if (capCount < newSize) {
+                // Reallocate with geometric growth.
+                std::uint32_t newCap = capCount;
+                const std::uint32_t halfCap = newCap >> 1;
+                newCap = (kMaxElements - halfCap >= newCap) ? newCap + halfCap : 0u;
+                if (newCap < newSize) {
+                    newCap = static_cast<std::uint32_t>(ext_00553E40(self)) + count;
+                }
+
+                std::uint8_t* const newBuf = static_cast<std::uint8_t*>(ext_006226A0(newCap, 0u));
+                std::uint8_t* built = newBuf;  // end of the constructed prefix
+
+                try {
+                    built = ext_0057E380(oldBegin, pos, newBuf, self, newBuf, 0u);
+                    built = ext_0057E8E0(self, built, count, tmp);
+                    ext_0057E380(pos, oldEnd, built, self, built, 0u);
+                } catch (...) {
+                    ext_00559620(self, newBuf, built);
+                    ext_006A5C5C(newBuf);
+                    throw;
+                }
+                std::uint8_t* const newEnd = built;
+
+                if (oldBegin) {
+                    ext_00558F20(oldBegin, oldEnd, self, newEnd);
+                    ext_006A5C5C(oldBegin);
+                }
+
+                lift_field<std::uint8_t*>(self, 0x0C) = newBuf + static_cast<std::size_t>(newCap) * kElemSize;
+                lift_field<std::uint8_t*>(self, 0x08) = newBuf + static_cast<std::size_t>(newSize) * kElemSize;
+                lift_field<std::uint8_t*>(self, 0x04) = newBuf;
+            } else {
+                // Enough capacity: shift the tail in place.
+                const std::uint32_t after = elemCount(pos, oldEnd);
+                const std::uint32_t countBytes = static_cast<std::uint32_t>(kElemSize) * count;
+
+                if (after >= count) {
+                    std::uint8_t* const tailSrc = oldEnd - countBytes;
+                    lift_field<std::uint8_t*>(self, 0x08) = ext_0057EB20(self, tailSrc, oldEnd, oldEnd);
+                    ext_0057E560(pos, tailSrc, oldEnd);
+                    std::uint8_t* const fillEnd = pos + countBytes;
+                    for (std::uint8_t* p = pos; p != fillEnd; p += kElemSize) {
+                        assignFromTmp(p);
+                    }
+                } else {
+                    ext_0057EB20(self, pos, oldEnd, pos + countBytes);
+                    ext_0057E8E0(self, oldEnd, count - after, tmp);
+                    lift_field<std::uint8_t*>(self, 0x08) = oldEnd + countBytes;
+                    for (std::uint8_t* p = pos; p != oldEnd; p += kElemSize) {
+                        assignFromTmp(p);
+                    }
+                }
+            }
+        }
+    } catch (...) {
+        ext_004026E0(tmp + 4);
+        ext_006A6DD2(nullptr, nullptr);
+    }
+
+    ext_004026E0(tmp + 4);
+}
+} // namespace lift_0057F010
