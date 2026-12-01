@@ -8428,3 +8428,141 @@ void fn_0047B500(void* arg0, void* arg1, const char* arg2, uint8_t arg3) {
     }
 }
 } // namespace lift_0047B500
+
+// [0x00474C40] sub_00474C40 (631 bytes)
+namespace lift_00474C40 {
+// Known callee 0x00472910: Unknown::teardownAndNotify_00472910 (thiscall, takes this in ecx)
+extern void ext_00472910(void* self);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT thunk; releases the pointer argument)
+extern void ext_006A5C5C(void* p);
+// Known callee 0x0067B2E0: sub_0067B2E0 (stores mem_0098C5E4 at +0x0 of self)
+extern void ext_0067B2E0(void* self);
+// Known callee 0x0046C120: Obj::~Obj (base destructor)
+extern void ext_0046C120(void* self);
+// Known callee 0x0065C620: sub_0065C620 (25B)
+extern void ext_0065C620(void* self);
+// Known callee 0x0067B1F0: Unknown::closeHandlesAndCleanup
+extern void ext_0067B1F0(void* self);
+// Known callee 0x0067B450: TimerHandle::~TimerHandle
+extern void ext_0067B450(void* self);
+// Known callee 0x00642530: teardownOwnedMembers_00642530
+extern void ext_00642530(void* self);
+// Known callee 0x00678DE0: sub_00678DE0 (identical-shape clone of 0x00503CD0)
+extern void ext_00678DE0(void* self);
+// Known callee 0x0065F440: sub_0065F440 (stores mem_0093BF24 at +0x0 of self)
+extern void ext_0065F440(void* self);
+// Known callee 0x0065C660: sub_0065C660 (stores mem_00928E8C at +0x0 of self)
+extern void ext_0065C660(void* self);
+
+// Invokes the scalar-deleting-destructor style virtual slot `slot` (32-bit slot index,
+// i.e. byte offset / 4) of obj's vtable with argument 1, if obj is non-null.
+static inline void call_virtual_slot_delete(void* obj, size_t slot) {
+    if (obj != nullptr) {
+        void** vtable = lift_field<void**>(obj, 0x00);
+        reinterpret_cast<void (*)(void*, int)>(vtable[slot])(obj, 1);
+    }
+}
+
+// Releases the pointer stored at subOff+0x18 (if set), clears the three dwords
+// at subOff+0x18..+0x20, then tears down the embedded sub-object at subOff.
+static inline void release_and_reset_subobject(uint8_t* base, size_t subOff) {
+    void* p = lift_field<void*>(base, subOff + 0x18);
+    if (p != nullptr) {
+        ext_006A5C5C(p);
+    }
+    lift_field<uint32_t>(base, subOff + 0x18) = 0;
+    lift_field<uint32_t>(base, subOff + 0x1C) = 0;
+    lift_field<uint32_t>(base, subOff + 0x20) = 0;
+    ext_00678DE0(base + subOff);
+}
+
+// @name Unknown::destructorBody_00474C40
+// @class Unknown
+// @summary Derived-object destructor body: reinstalls vtables, tears down owned members and embedded sub-objects in order, then runs the base destructor.
+// @field Unknown +0x00 uint32_t vtable_0x00
+// @field Unknown +0x04 uint32_t vtable_0x04
+// @field Unknown +0x08 uint32_t vtable_0x08
+// @field Unknown +0x0c uint32_t vtable_0x0c
+// @field Unknown +0x20 uint8_t field_0x20
+// @field Unknown +0x34 void* field_0x34
+// @field Unknown +0x3c uint8_t field_0x3c
+// @field Unknown +0x54 void* field_0x54
+// @field Unknown +0x58 uint32_t field_0x58
+// @field Unknown +0x5c uint32_t field_0x5c
+// @field Unknown +0x60 uint8_t field_0x60
+// @field Unknown +0x78 void* field_0x78
+// @field Unknown +0x7c uint32_t field_0x7c
+// @field Unknown +0x80 uint32_t field_0x80
+// @field Unknown +0x84 uint8_t field_0x84
+// @field Unknown +0x9c void* field_0x9c
+// @field Unknown +0xa0 uint32_t field_0xa0
+// @field Unknown +0xa4 uint32_t field_0xa4
+// @field Unknown +0xa8 uint8_t field_0xa8
+// @field Unknown +0xc0 void* field_0xc0
+// @field Unknown +0xc4 uint32_t field_0xc4
+// @field Unknown +0xc8 uint32_t field_0xc8
+// @field Unknown +0xcc void* field_0xcc
+// @field Unknown +0xd0 void* field_0xd0
+// @field Unknown +0xd4 uint8_t field_0xd4
+// @field Unknown +0x10c uint8_t field_0x10c
+// @field Unknown +0x128 uint8_t field_0x128
+// @field Unknown +0x154 uint8_t field_0x154
+// @field Unknown +0x160 uint8_t field_0x160
+// @field Unknown +0x170 uint8_t field_0x170
+// @field Unknown +0x180 uint8_t field_0x180
+// @field Unknown +0x1d0 uint8_t field_0x1d0
+// @field Unknown +0x1f8 uint8_t field_0x1f8
+// @field Unknown +0x220 uint8_t field_0x220
+// @field Unknown +0x248 uint8_t field_0x248
+// @field Unknown +0x270 void* field_0x270
+// @field Unknown +0x274 void* field_0x274
+// @field Unknown +0x278 void* field_0x278
+// @field Unknown +0x27c void* field_0x27c
+// @field Unknown +0x280 void* field_0x280
+// @field Unknown +0x284 void* field_0x284
+void fn_00474C40(void* self) {
+    uint8_t* const base = static_cast<uint8_t*>(self);
+
+    lift_field<uint32_t>(base, 0x00) = 0x0093BDFCu;
+    lift_field<uint32_t>(base, 0x04) = 0x0093BDA4u;
+    lift_field<uint32_t>(base, 0x08) = 0x0093BD98u;
+    lift_field<uint32_t>(base, 0x0C) = 0x0093BD90u;
+
+    ext_00472910(base);
+
+    // Six owned pointers, released unconditionally in descending offset order.
+    ext_006A5C5C(lift_field<void*>(base, 0x284));
+    ext_006A5C5C(lift_field<void*>(base, 0x280));
+    ext_006A5C5C(lift_field<void*>(base, 0x27C));
+    ext_006A5C5C(lift_field<void*>(base, 0x278));
+    ext_006A5C5C(lift_field<void*>(base, 0x274));
+    ext_006A5C5C(lift_field<void*>(base, 0x270));
+
+    ext_0067B2E0(base + 0x248);
+    ext_0067B2E0(base + 0x220);
+    ext_0067B2E0(base + 0x1F8);
+    ext_0067B2E0(base + 0x1D0);
+
+    ext_0046C120(base + 0x180);
+    ext_0065C620(base + 0x170);
+    ext_0067B1F0(base + 0x160);
+    ext_0065C620(base + 0x154);
+    ext_0067B1F0(base + 0x128);
+    ext_0067B450(base + 0x10C);
+    ext_00642530(base + 0xD4);
+
+    call_virtual_slot_delete(lift_field<void*>(base, 0xD0), 4);
+    call_virtual_slot_delete(lift_field<void*>(base, 0xCC), 0);
+
+    release_and_reset_subobject(base, 0xA8);
+    release_and_reset_subobject(base, 0x84);
+    release_and_reset_subobject(base, 0x60);
+    release_and_reset_subobject(base, 0x3C);
+
+    call_virtual_slot_delete(lift_field<void*>(base, 0x34), 63);
+
+    ext_0065C620(base + 0x20);
+    ext_0065F440(base + 0x04);
+    ext_0065C660(base);
+}
+} // namespace lift_00474C40
