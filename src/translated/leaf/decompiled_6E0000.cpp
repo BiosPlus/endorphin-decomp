@@ -4989,3 +4989,127 @@ extern uint8_t fn_006E3A50(double* out, const double* a, const double* b, const 
     return swapped;
 }
 } // namespace lift_006E3A50
+
+// [0x006E47B0]
+namespace lift_006E47B0 {
+// @name EulerAngles::closestEquivalentOffset
+// @class EulerAngles
+// @summary Computes the closest equivalent Euler angle offset (multiple of 360/180 degrees) to a target.
+// @field EulerAngles +0x60 int32_t rotationOrder
+
+
+extern double __cdecl ext_006E4CD0(double a, double b);
+
+extern const double mem_00993C78;
+extern const double mem_00993CC8;
+extern double (*const mem_00925294)(double, double*);
+extern const double mem_00993828;
+extern const double mem_0092A270;
+extern const double mem_009324A8;
+extern const double mem_00993CC0;
+extern const double mem_00993C68;
+extern const double mem_00993810;
+extern const double mem_00993CB8;
+extern const double mem_00993CD8;
+extern const double mem_00993CD0;
+extern const int32_t mem_00996D70[];
+
+static double wrap_to_target_006E47B0(double a, double b) {
+    double intpart = 0.0;
+    double frac = mem_00925294((b - a) * mem_00993CC8, &intpart);
+    if (frac > mem_00993828) {
+        intpart += mem_0092A270;
+    } else if (frac < mem_009324A8) {
+        intpart -= mem_0092A270;
+    }
+    return a + intpart * mem_00993CC0;
+}
+
+static double wrap_offset_006E47B0(double diff) {
+    double intpart = 0.0;
+    double frac = mem_00925294(diff * mem_00993CC8, &intpart);
+    if (frac > mem_00993CD8) {
+        intpart += mem_0092A270;
+    } else if (frac < mem_00993CD0) {
+        intpart -= mem_0092A270;
+    }
+    return intpart * mem_00993CC0;
+}
+
+extern uint8_t __thiscall fn_006E47B0(void* self, double* out, const double* a, const double* b) {
+    int32_t order_idx = lift_field<int32_t>(self, 0x60);
+    uint8_t swapped = 0;
+
+    if (order_idx != 12) {
+        const int32_t* order = &mem_00996D70[order_idx * 3];
+        int32_t i0 = order[0];
+        int32_t i1 = order[1];
+        int32_t i2 = order[2];
+
+        double b0 = b[i0];
+        double b1 = b[i1];
+        double b2 = b[i2];
+
+        double a0 = wrap_to_target_006E47B0(a[i0], b0);
+        double a1 = ext_006E4CD0(a[i1], b1);
+        double a2 = ext_006E4CD0(a[i2], b2);
+
+        double alt0 = ext_006E4CD0(a[i0] + mem_00993C78, b0);
+        double alt1 = ext_006E4CD0(mem_00993C78 - a[i1], b1);
+        double alt2 = ext_006E4CD0(a[i2] + mem_00993C78, b2);
+
+        double d0 = b0 - a0;
+        double d1 = b1 - a1;
+        double d2 = b2 - a2;
+        double dist_a = d0 * d0 + d1 * d1 + d2 * d2;
+
+        double e0 = b0 - alt0;
+        double e1 = b1 - alt1;
+        double e2 = b2 - alt2;
+        double dist_alt = e0 * e0 + e1 * e1 + e2 * e2;
+
+        double arr[3];
+        if (dist_alt <= dist_a) {
+            swapped = 1;
+            arr[i0] = alt0;
+            arr[i1] = alt1;
+            arr[i2] = alt2;
+        } else {
+            arr[i0] = a0;
+            arr[i1] = a1;
+            arr[i2] = a2;
+        }
+
+        double mod_a1 = std::fmod(std::fmod(arr[i1], mem_00993CC0) + mem_00993CC0, mem_00993CC0);
+        if (std::fabs(mod_a1 - mem_00993C68) <= mem_00993810) {
+            double avg = ((b[i2] - arr[i2]) + (b[i0] - arr[i0])) * mem_00993828;
+            arr[i0] += avg;
+            arr[i2] += avg;
+        } else if (std::fabs(mod_a1 - mem_00993CB8) <= mem_00993810) {
+            double avg = (-(b[i2] - arr[i2]) + (b[i0] - arr[i0])) * mem_00993828;
+            arr[i0] += avg;
+            arr[i2] -= avg;
+        }
+    }
+
+    double t0 = swapped ? (a[0] + mem_00993C78) : a[0];
+    double t1 = swapped ? (mem_00993C78 - a[1]) : a[1];
+    double t2 = swapped ? (a[2] + mem_00993C78) : a[2];
+
+    double res0 = wrap_offset_006E47B0(b[0] - t0);
+    double res1 = wrap_offset_006E47B0(b[1] - t1);
+    double res2 = wrap_offset_006E47B0(b[2] - t2);
+
+    if (swapped) {
+        out[0] = res0 + mem_00993C78;
+        out[1] = res1 + mem_00993C78;
+        out[2] = res2 + mem_00993C78;
+    } else {
+        out[0] = res0;
+        out[1] = res1;
+        out[2] = res2;
+    }
+
+    return swapped;
+}
+} // namespace lift_006E47B0
