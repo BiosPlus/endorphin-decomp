@@ -6056,3 +6056,158 @@ void fn_00530D80(void* self, uint32_t index) {
     vcall1(ptr_at(self, 0x10), 0x158, 0);
 }
 } // namespace lift_00530D80
+
+// [0x0053D3C0] sub_0053D3C0 (1048 bytes)
+namespace lift_0053D3C0 {
+// Known callee 0x005B11D0: UnknownClass::getElementPtr (Returns a pointer to the 32-bit element at the given index in an inline array at offset 0x10.)
+extern void* ext_005B11D0(uintptr_t self, uint32_t index);
+// Consumes st(0) (the float left on the FPU stack by the caller) and returns the switch selector in eax.
+extern uint32_t ext_006A6DE0();
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.) cdecl allocator, one size argument.
+extern void* ext_006A5C62(uint32_t size);
+extern void* ext_00537E50(void* self);
+extern void* ext_0052F140(void* self);
+// Known callee 0x00538550: Unknown::SetFloatAndFlagBytes (Stores a float at +0x14 and two byte values at +0x18 and +0x19 of self (thiscall, callee pops 12 bytes).)
+extern void ext_00538550(void* self, float value, uint8_t byteA, uint8_t byteB);
+extern void* ext_0052F1C0(void* self);
+extern void* ext_0052F1F0(void* self);
+extern void* ext_00538EE0(void* self);
+// Known callee 0x0053C8F0: Unknown::construct (Runs the base initializer, installs the vtable pointer at +0x00, and returns this.)
+extern void* ext_0053C8F0(void* self);
+extern void* ext_005396E0(void* self);
+// Known callee 0x0053A4B0: Unknown::ctor_0053A4B0 (Base-initialises the object, installs vtable 0x0095526C, zeroes the float/dword fields, creates a GLU quadric (GLU_FILL, GLU_SMOOTH normals) stored at +0x14, then builds a helix with radius 1.0 and height 1.0 (10 x 10 points).)
+extern void* ext_0053A4B0(void* self);
+// Known callee 0x0053A050: Unknown::buildHelixAndAxisAngle_0053A050 (Fills the 3-float point vector at +0x34 with a helix of (arg3*arg4) points (radius = arg2, total height = arg1), then stores 2*|last-prev| at +0x1c and the axis/angle from the Z-up reference to that chord at +0x28/+0x24.)
+extern void ext_0053A050(void* self, float height, float radius, uint32_t n3, uint32_t n4);
+// Known callee 0x00538530: Unknown::InitWithVTableAndDefaults (Base-initializes this object, then sets vtable to 0x95501c, a float at +0x14 to 1.0, and flag bytes at +0x18 and +0x19 to 1; returns this.)
+extern void* ext_00538530(void* self);
+// Known callee 0x0053ACF0: SetMaskBitsToMatchFlag (Tests whether all bits in mask are set in this+0x04; if that result differs from flag, toggles those mask bits in this+0x04.)
+extern void ext_0053ACF0(void* self, uint32_t mask, uint8_t flag);
+extern void* ext_0053B7E0(void* self);
+// Child-slot setter: ecx = this+0x3c (thiscall), one pointer argument.
+extern void ext_005D0790(void* member, void* child);
+extern const double mem_00993828; // double 0.5
+extern const double mem_00996628; // double 20
+extern const double mem_00932468; // double 0.15000000596046448
+extern const double mem_00955080; // double 0.07999999821186066
+extern const double mem_00932470; // double 0.05000000074505806
+
+// @name Unknown::rebuildChildBySelector_0053D3C0
+// @class Unknown
+// @summary Samples elements 0 and 1 of the array behind +0x20, normalises flag bits at +0x1c, then dispatches on ext_006A6DE0's selector to build a new child (selector 0..9) stored at +0x3c, or destroys the existing child and nulls +0x3c (selector 10 or out of range).
+// @field Unknown +0x1c uint32_t field_0x1c
+// @field Unknown +0x20 void* field_0x20
+// @field Unknown +0x3c void* field_0x3c
+void fn_0053D3C0(void* self) {
+    // Element 0 and element 1 of the array behind self->+0x20.
+    uintptr_t obj20 = lift_field<uint32_t>(self, 0x20);
+    float A = *static_cast<float*>(ext_005B11D0(obj20, 0));
+    float B = *static_cast<float*>(ext_005B11D0(obj20, 1));
+    (void)B; // B is left on the FPU stack and consumed by ext_006A6DE0.
+    uint32_t sel = ext_006A6DE0();
+
+    // C = A * 0.5, kept as a local float.
+    float C = static_cast<float>(static_cast<double>(A) * mem_00993828);
+
+    // Flag normalisation on self->+0x1c: clear 0x2 and 0x1, set 0x4 and 0x40000.
+    uint32_t flags = lift_field<uint32_t>(self, 0x1c);
+    flags &= ~0x2u;
+    flags |= 0x4u;
+    flags |= 0x40000u;
+    flags &= ~0x1u;
+    lift_field<uint32_t>(self, 0x1c) = flags;
+
+    void* member = static_cast<uint8_t*>(self) + 0x3c;
+
+    switch (sel) {
+    case 0: {
+        void* q = ext_006A5C62(0x1c);
+        if (q) q = ext_00537E50(q);
+        lift_field<float>(q, 0x18) = static_cast<float>(static_cast<double>(A) * mem_00996628);
+        ext_005D0790(member, q);
+        break;
+    }
+    case 1: {
+        void* q = ext_006A5C62(0x1c);
+        if (q) q = ext_0052F140(q);
+        float v = static_cast<float>(static_cast<double>(C) / mem_00932468);
+        ext_00538550(q, v, 0, 0);
+        ext_005D0790(member, q);
+        break;
+    }
+    case 2: {
+        void* q = ext_006A5C62(0x1c);
+        if (q) q = ext_0052F1C0(q);
+        ext_00538550(q, A, 0, 0);
+        ext_005D0790(member, q);
+        break;
+    }
+    case 3: {
+        void* q = ext_006A5C62(0x1c);
+        if (q) q = ext_0052F1F0(q);
+        float v = static_cast<float>(static_cast<double>(A) / mem_00955080);
+        ext_00538550(q, v, 0, 0);
+        ext_005D0790(member, q);
+        break;
+    }
+    case 4: {
+        void* q = ext_006A5C62(0x18);
+        if (q) q = ext_00538EE0(q);
+        lift_field<float>(q, 0x14) = A;
+        ext_005D0790(member, q);
+        break;
+    }
+    case 5: {
+        void* q = ext_006A5C62(0x18);
+        if (q) q = ext_0053C8F0(q);
+        lift_field<float>(q, 0x14) = A;
+        ext_005D0790(member, q);
+        break;
+    }
+    case 6: {
+        void* q = ext_006A5C62(0x1c);
+        if (q) q = ext_005396E0(q);
+        lift_field<float>(q, 0x14) = A;
+        ext_005D0790(member, q);
+        break;
+    }
+    case 7: {
+        void* q = ext_006A5C62(0x44);
+        if (q) q = ext_0053A4B0(q);
+        float v = static_cast<float>(static_cast<double>(A) * mem_00932470);
+        ext_0053A050(q, v, v, 5, 10);
+        ext_005D0790(member, q);
+        break;
+    }
+    case 8: {
+        void* q = ext_006A5C62(0x1c);
+        if (q) q = ext_00538530(q);
+        ext_00538550(q, A, 0, 0);
+        ext_005D0790(member, q);
+        break;
+    }
+    case 9: {
+        void* bits = static_cast<uint8_t*>(self) + 0x18;
+        ext_0053ACF0(bits, 2, 0);
+        ext_0053ACF0(bits, 4, 0);
+        ext_0053ACF0(bits, 0x40000, 0);
+        ext_0053ACF0(bits, 1, 1);
+        void* q = ext_006A5C62(0x18);
+        if (q) q = ext_0053B7E0(q);
+        lift_field<float>(q, 0x14) = A;
+        ext_005D0790(member, q);
+        break;
+    }
+    default: {
+        // selector 10 and out-of-range: destroy existing child (virtual slot 0, arg 1), then null it.
+        void* child = lift_field<void*>(self, 0x3c);
+        if (child) {
+            void** vtbl = *static_cast<void***>(child);
+            reinterpret_cast<void (*)(void*, int)>(vtbl[0])(child, 1);
+        }
+        lift_field<void*>(self, 0x3c) = nullptr;
+        break;
+    }
+    }
+}
+} // namespace lift_0053D3C0
