@@ -3063,3 +3063,116 @@ extern uint8_t __thiscall fn_0074D5F0(void* self, const char* file_list) {
     return ok;
 }
 } // namespace lift_0074D5F0
+
+// [0x00742ED0]
+namespace lift_00742ED0 {
+// @name Unknown::applyNodeTransforms_00742ED0
+// @class Unknown
+// @summary Iterates indexed items and standard transform channels (0xAA88EC/0xAA88DC/0xAA88D0) to apply 3D vector or scalar values from scene nodes.
+
+
+int32_t __fastcall ext_006DC480(void* self);
+int32_t __fastcall ext_006C9360(void* self);
+int32_t __fastcall ext_006BB0B0(void* self);
+void* __thiscall ext_006BB120(void* self, int32_t index);
+void* __thiscall ext_006E6E60(void* self, void* out);
+int32_t __fastcall ext_006E7460(void* self);
+void* __fastcall ext_006DE7C0(void* self, char* path);
+void ext_006B9D70(void);
+int32_t __fastcall ext_006DEEC0(void* self);
+float __fastcall ext_006C9F70(void* self);
+void __thiscall ext_006E69A0(void* self, double x, double y, double z);
+void __thiscall ext_006E6880(void* self, uint32_t lo, uint32_t hi);
+uint32_t __fastcall ext_00708000(void* self, const char* name);
+void* __thiscall ext_006BB1A0(void* self, const char* name);
+
+namespace {
+
+template <typename Ret, size_t Offset, typename... Args>
+inline Ret vcall(void* obj, Args... args) {
+    auto* vtbl = *reinterpret_cast<uintptr_t**>(obj);
+    using Fn = Ret(__thiscall*)(void*, Args...);
+    return reinterpret_cast<Fn>(vtbl[Offset / sizeof(uintptr_t)])(obj, args...);
+}
+
+void applyVec3Node(void* target, void* node, double defaultVal) {
+    if (!node || vcall<int32_t, 0x14>(node) != 3) {
+        return;
+    }
+    double coords[3] = {defaultVal, defaultVal, defaultVal};
+    for (int32_t i = 0; i < 3; ++i) {
+        void* elem = vcall<void*, 0x18>(node, i);
+        int32_t valObj = ext_006DEEC0(elem);
+        if (valObj) {
+            coords[i] = static_cast<double>(ext_006C9F70(reinterpret_cast<void*>(valObj)));
+        }
+    }
+    ext_006E69A0(target, coords[0], coords[1], coords[2]);
+}
+
+void applyNamedTransform(void* self, void* container, uintptr_t nameAddr, uintptr_t subPathAddr, double defaultVal) {
+    const char* name = reinterpret_cast<const char*>(nameAddr);
+    if (!ext_00708000(container, name)) {
+        return;
+    }
+    void* item = ext_006BB1A0(self, name);
+    if (!item) {
+        return;
+    }
+    void* root = reinterpret_cast<void*>(ext_006C9360(reinterpret_cast<void*>(ext_006DC480(self))));
+    void* baseNode = ext_006DE7C0(root, reinterpret_cast<char*>(0x00AA8CB8));
+    if (!baseNode) {
+        return;
+    }
+    void* subNode = ext_006DE7C0(baseNode, reinterpret_cast<char*>(subPathAddr));
+    applyVec3Node(item, subNode, defaultVal);
+}
+
+}  // namespace
+
+extern void __stdcall fn_00742ED0(void* self) {
+    int32_t entry = ext_006DC480(self);
+    if (!entry) {
+        return;
+    }
+    int32_t root = ext_006C9360(reinterpret_cast<void*>(ext_006DC480(self)));
+    if (!root) {
+        return;
+    }
+
+    int32_t count = ext_006BB0B0(self);
+    for (int32_t i = 0; i < count; ++i) {
+        void* item = ext_006BB120(self, i);
+        alignas(8) uint8_t tmpStr[64]{};
+        void* strPtr = ext_006E6E60(item, tmpStr);
+        char* path = reinterpret_cast<char*>(ext_006E7460(strPtr));
+        void* curRoot = reinterpret_cast<void*>(ext_006C9360(reinterpret_cast<void*>(ext_006DC480(self))));
+        void* node = ext_006DE7C0(curRoot, path);
+        ext_006B9D70();
+
+        if (!node) {
+            continue;
+        }
+        if (vcall<int32_t, 0x14>(node) == 3) {
+            applyVec3Node(item, node, 0.0);
+        } else {
+            int32_t valObj = ext_006DEEC0(node);
+            if (valObj) {
+                double d = static_cast<double>(ext_006C9F70(reinterpret_cast<void*>(valObj)));
+                uint32_t words[2];
+                std::memcpy(words, &d, sizeof(words));
+                ext_006E6880(item, words[0], words[1]);
+            }
+        }
+    }
+
+    void* container = vcall<void*, 0x0C>(self);
+    if (!container) {
+        return;
+    }
+
+    applyNamedTransform(self, container, 0x00AA88EC, 0x00AA8CAC, 0.0);
+    applyNamedTransform(self, container, 0x00AA88DC, 0x00AA8C9C, 0.0);
+    applyNamedTransform(self, container, 0x00AA88D0, 0x00AA8C98, 1.0);
+}
+} // namespace lift_00742ED0
