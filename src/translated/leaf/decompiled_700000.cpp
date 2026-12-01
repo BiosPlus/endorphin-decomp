@@ -8546,3 +8546,65 @@ void* __thiscall fn_00700210(void* self) {
     return self;
 }
 } // namespace lift_00700210
+
+// [0x007006E0] sub_007006E0 (309 bytes)
+namespace lift_007006E0 {
+extern uint32_t __thiscall ext_0077F9E0(void* self, uint32_t arg1);
+extern void* __thiscall ext_006B9D10(void* self);
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_00700210(void* self);
+extern void __thiscall ext_007008C0(void* self, uint8_t value);
+extern void __thiscall ext_00700980(void* self, uint32_t value);
+extern void* __thiscall ext_0077FB70(void* self, double r, double g, double b, double a);
+extern void __thiscall ext_00700A40(void* self, const double* vec);
+extern void __thiscall ext_00700AC0(void* self, double value);
+extern void __thiscall ext_00700B10(void* self, double value);
+extern void __thiscall ext_00700B60(void* self, double value);
+extern void __thiscall ext_00700910(void* self, uint8_t value);
+extern void __thiscall ext_00700930(void* self, uint8_t value);
+extern void __thiscall ext_00700950(void* self, uint8_t value);
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+extern void __thiscall ext_006D80A0(void* self);
+
+extern const char mem_00B5D2C0[];
+
+// @name Unknown::ctor_007006E0
+// @class Unknown
+// @summary Constructor that initializes base, string field at +0x10, allocates and initializes a 0x418-byte property container at +0x0C, sets default color/numeric/flag properties, and returns self.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x0C void* field_0x0C
+// @field Unknown +0x10 uint8_t field_0x10
+void* __thiscall fn_007006E0(void* self, uint32_t arg1) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    ext_0077F9E0(self, arg1);
+    ext_006B9D10(base + 0x10);
+    lift_field<uint32_t>(self, 0x00) = 0x009952F8u;
+
+    void* obj = ext_006A5C62(0x418);
+    if (obj != nullptr) {
+        obj = ext_00700210(obj);
+    }
+    lift_field<void*>(self, 0x0C) = obj;
+
+    ext_007008C0(self, 1);
+    ext_00700980(self, 0);
+
+    double color[4] = {};
+    ext_0077FB70(color, 1.0, 1.0, 1.0, 1.0);
+    ext_00700A40(self, color);
+
+    ext_00700AC0(self, 100.0);
+    ext_00700B10(self, 45.0);
+    ext_00700B60(self, 50.0);
+
+    ext_00700910(self, 1);
+    ext_00700930(self, 1);
+    ext_00700950(self, 0);
+
+    ext_006B9EC0(base + 0x10, mem_00B5D2C0);
+    ext_006D80A0(color);
+
+    return self;
+}
+} // namespace lift_007006E0
