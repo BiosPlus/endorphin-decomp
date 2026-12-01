@@ -6206,3 +6206,26 @@ extern void __fastcall fn_0072FD70(void* self) {
     ext_006B9D70(temp);
 }
 } // namespace lift_0072FD70
+
+// [0x00724BF0]
+namespace lift_00724BF0 {
+extern int32_t __fastcall ext_006E7460(void* self);
+extern void __thiscall ext_007275F0(void* self, uint32_t arg);
+extern void __thiscall ext_007279A0(void* self, int32_t value);
+extern void __thiscall ext_007283B0(void* self);
+extern void __fastcall ext_006B9D70(void* self);
+extern int mem_008C1B08;
+
+// @name Unknown::writeTempStringRecord_00724BF0
+// @class Unknown
+// @summary Reads an int32 from a stack-passed temporary object, emits it with the record writers, then destroys the temporary.
+extern void __thiscall fn_00724BF0(void* self, uint32_t arg, void* temp) {
+    // metadata-only references (not real accesses): SEH frame scope-table constant
+    (void)&mem_008C1B08;
+    int32_t value = ext_006E7460(temp);
+    ext_007275F0(self, arg);
+    ext_007279A0(self, value);
+    ext_007283B0(self);
+    ext_006B9D70(temp);
+}
+} // namespace lift_00724BF0
