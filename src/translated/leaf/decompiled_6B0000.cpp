@@ -8481,3 +8481,133 @@ void fn_006B7A30(void* self, void* arg) {
     ext_006A5EA8(self);
 }
 } // namespace lift_006B7A30
+
+// [0x006B7460] sub_006B7460 (364 bytes)
+namespace lift_006B7460 {
+// Known callee 0x0040BEE0: SendMessageWithField20 (thiscall; sends 0x18B to this+0x20, returns result)
+extern uint32_t __thiscall ext_0040BEE0(void* self);
+// Known callee 0x006A67CC: thunk_MFC80_ord_1425 (thiscall, one stack arg: RECT*)
+extern void __thiscall ext_006A67CC(void* self, void* rc);
+// Known callee 0x00407850: getParentWrapper (thiscall; returns parent wrapper of this+0x20)
+extern void* __thiscall ext_00407850(void* self);
+// Known callee 0x006A60D0: thunk_MFC80_ord_5833 (thiscall, no stack args)
+extern void __thiscall ext_006A60D0(void* self);
+// Known callee 0x006A5E00: thunk_MFC80_ord_2372 (stdcall-style, one arg: parent hwnd)
+extern void* ext_006A5E00(void* parent);
+// Known callee 0x006B6CF0: GWCPropInPlaceEdit::CommitAndRefresh_006B6CF0 (thiscall, one stack flag)
+extern void __thiscall ext_006B6CF0(void* self, int32_t showFlag);
+
+extern int mem_00B5D258;
+extern int mem_00B5D260;
+extern int mem_0092560C;
+extern int mem_0092566C;
+extern int mem_00925628;
+extern int mem_00925650;
+extern int mem_00B5D254;
+extern int mem_00925564;
+
+using WlGetScrollInfoFn = BOOL(__stdcall*)(void* hwnd, int32_t bar, void* si);
+using WlGetClientRectFn = BOOL(__stdcall*)(void* hwnd, void* rc);
+using WlPtInRectFn = BOOL(__stdcall*)(const void* rc, POINT pt);
+using WlGetParentFn = void*(__stdcall*)(void* hwnd);
+using WlCallNextHookExFn = LRESULT(__stdcall*)(void* hook, int32_t code, WPARAM wParam, LPARAM lParam);
+
+// @name GWCPropInPlaceEdit::MouseHookProc_006B7460
+// @class GWCPropInPlaceEdit
+// @summary WH_MOUSE hook procedure for the in-place edit host: handles mouse down/up over the edit host and commits the edit via CommitAndRefresh, then always chains to CallNextHookEx.
+// @field GWCPropInPlaceEdit +0x20 void* m_hWnd
+// @field GWCPropInPlaceEdit +0x6c void* field_0x6c
+LRESULT __stdcall fn_006B7460(int32_t nCode, uintptr_t wParam, void* lParam) {
+    const uintptr_t msg = wParam;
+
+    auto owner = []() -> void* {
+        return reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00B5D258));
+    };
+    auto callNext = [&]() -> LRESULT {
+        auto callNextHookEx = reinterpret_cast<WlCallNextHookExFn>(static_cast<uintptr_t>(mem_00925564));
+        void* hook = reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00B5D254));
+        return callNextHookEx(hook, nCode, wParam, static_cast<LPARAM>(reinterpret_cast<uintptr_t>(lParam)));
+    };
+
+    if (msg == 0x202) {
+        // WM_LBUTTONUP path
+        void* self = owner();
+        void* host = lift_field<void*>(self, 0x6c);
+        void* hostHwnd = host ? lift_field<void*>(host, 0x20) : nullptr;
+        void* mouseHwnd = lift_field<void*>(lParam, 8);
+        if (mouseHwnd != hostHwnd) {
+            return callNext();
+        }
+
+        uint32_t si[7]{};
+        si[0] = 0x1c; // cbSize
+        si[1] = 0x7;  // fMask = SIF_ALL
+        auto getScrollInfo = reinterpret_cast<WlGetScrollInfoFn>(static_cast<uintptr_t>(mem_0092560C));
+        getScrollInfo(mouseHwnd, 1, si);
+
+        self = owner();
+        host = lift_field<void*>(self, 0x6c);
+        uint32_t sendResult = ext_0040BEE0(host);
+
+        if (si[4] != sendResult) {
+            self = owner();
+            host = lift_field<void*>(self, 0x6c);
+            auto getClientRect = reinterpret_cast<WlGetClientRectFn>(static_cast<uintptr_t>(mem_0092566C));
+            int32_t rc[4]{};
+            getClientRect(lift_field<void*>(host, 0x20), rc);
+
+            self = owner();
+            ext_006A67CC(lift_field<void*>(self, 0x6c), rc);
+
+            POINT pt{lift_field<int32_t>(lParam, 0), lift_field<int32_t>(lParam, 4)};
+            auto ptInRect = reinterpret_cast<WlPtInRectFn>(static_cast<uintptr_t>(mem_00925628));
+            if (ptInRect(rc, pt) == 0) {
+                return callNext();
+            }
+            if ((mem_00B5D260 & 0xFF) == 0) {
+                return callNext();
+            }
+            mem_00B5D260 = 0;
+        }
+
+        // Shared tail (asm 0x756E)
+        self = owner();
+        void* parentWrap = ext_00407850(self);
+        ext_006A60D0(parentWrap);
+        ext_006B6CF0(owner(), 1);
+        return callNext();
+    }
+
+    if (msg == 0x201 || msg == 0xA1 || msg == 0x204 || msg == 0xA4) {
+        void* self = owner();
+        if (msg == 0x201) {
+            void* host = lift_field<void*>(self, 0x6c);
+            void* hostHwnd = host ? lift_field<void*>(host, 0x20) : nullptr;
+            if (lift_field<void*>(lParam, 8) == hostHwnd) {
+                mem_00B5D260 = 1;
+            }
+        }
+
+        void* host = lift_field<void*>(self, 0x6c);
+        void* hostHwnd = host ? lift_field<void*>(host, 0x20) : nullptr;
+        void* mouseHwnd = lift_field<void*>(lParam, 8);
+        if (mouseHwnd == hostHwnd) {
+            return callNext();
+        }
+        void* selfHwnd = lift_field<void*>(self, 0x20);
+        if (mouseHwnd == selfHwnd) {
+            return callNext();
+        }
+
+        auto getParent = reinterpret_cast<WlGetParentFn>(static_cast<uintptr_t>(mem_00925650));
+        void* parent = getParent(selfHwnd);
+        void* parentWrap = ext_006A5E00(parent);
+        ext_006A60D0(parentWrap);
+        ext_006B6CF0(owner(), 0);
+        return callNext();
+    }
+
+    // Any other message: pass straight through.
+    return callNext();
+}
+} // namespace lift_006B7460

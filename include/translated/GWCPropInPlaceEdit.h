@@ -11,12 +11,13 @@
 namespace lifted_layout {
 struct GWCPropInPlaceEdit_Fields {
     // +0x20  HWND                     hostWnd  (evidence: 0x006B7A30) // CONFLICT: multiple definitions at +0x20
-    // +0x20  void*                    m_hWnd  (evidence: 0x006B0D30, 0x006B0F60, 0x006B6CF0) // CONFLICT: multiple definitions at +0x20
+    // +0x20  void*                    m_hWnd  (evidence: 0x006B0D30, 0x006B0F60, 0x006B6CF0, 0x006B7460) // CONFLICT: multiple definitions at +0x20
     // +0x54  void*                    field_0x54  (evidence: 0x006B0F60, 0x006B6CF0)
     // +0x58  void*                    field_0x58  (evidence: 0x006B0F60)
     // +0x5C  uint32_t                 field_0x5c  (evidence: 0x006B0F60)
     // +0x60  uint8_t                  field_0x60  (evidence: 0x006B6CF0)
     // +0x6C  void*                    currentTarget  (evidence: 0x006B7A30) // CONFLICT: multiple definitions at +0x6C
+    // +0x6C  void*                    field_0x6c  (evidence: 0x006B7460) // CONFLICT: multiple definitions at +0x6C
     // +0x6C  void*                    m_pParentEdit  (evidence: 0x006B6CF0) // CONFLICT: multiple definitions at +0x6C
     // +0x70  void*                    field_0x70  (evidence: 0x006B6CF0)
 };
