@@ -5,8 +5,10 @@
 #include <string>
 #include <cstring>
 #include <algorithm>
+#include <cstdlib>
+#include <vector>
 
-// [0x006AD0A0] sub_006AD0A0 (17 bytes)
+#include <vector>
 namespace lift_006AD0A0 {
 // Known callee 0x006AD950: fn_006AD950 (Increments the 32-bit counter at offset +0x38 of the object passed in ecx.)
 extern void ext_006AD950(void* self);
@@ -7313,3 +7315,91 @@ extern void __cdecl fn_006A3760(void* arg0, void* out_vec) {
     ext_006A3500(out, iter_cont, out->first, xored, xored + 32, 0);
 }
 } // namespace lift_006A3760
+
+// [0x006A4040]
+namespace lift_006A4040 {
+// @name HaspLicense::readStringEntry
+// @class HaspLicense
+// @summary Reads a 100-byte string table from HASP memory (file 0xFFF0, offset 0x20) and returns the value matching key_id, or empty string on failure.
+// @field HaspLicense +0x00 uint32_t handle
+
+
+extern uint32_t mem_00AA4B74;
+extern uint32_t mem_00924FE8;
+extern uint32_t mem_00925058;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00925134;
+extern uint32_t mem_009251E4;
+extern uint32_t mem_00924FE0;
+
+uint32_t ext_00805A20(uint32_t handle, uint32_t fileid, uint32_t offset, uint32_t length, uint32_t buffer);
+uint32_t ext_00665570(uint32_t a1, uint32_t a2, uint32_t a3, void* self);
+void __thiscall ext_004026E0(void* this_ptr);
+extern void ext_006A5C5C(void);
+
+struct StringVec {
+    std::string* begin;
+    std::string* end;
+    std::string* cap;
+};
+
+std::string* __thiscall fn_006A4040(void* self, std::string* ret_str, int32_t key_id) {
+    (void)mem_00924FE8;
+    (void)mem_00925058;
+    (void)mem_00924FF4;
+    (void)mem_00924FE4;
+    (void)mem_00925134;
+    (void)mem_009251E4;
+    (void)mem_00924FE0;
+    (void)ext_006A5C5C;
+
+    if (key_id == -1) {
+        key_id = static_cast<int32_t>(mem_00AA4B74);
+    }
+
+    std::string buf;
+    buf.resize(0x64);
+
+    uint32_t handle = *reinterpret_cast<uint32_t*>(self);
+    uint32_t status = ext_00805A20(handle, 0xFFF0, 0x20, 0x64, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(buf.data())));
+    if (status != 0) {
+        new (ret_str) std::string();
+        return ret_str;
+    }
+
+    StringVec lines{nullptr, nullptr, nullptr};
+    StringVec parts{nullptr, nullptr, nullptr};
+
+    std::string sep1(reinterpret_cast<const char*>(0x009499C4));
+    ext_00665570(
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&buf)),
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&sep1)),
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&lines)),
+        nullptr
+    );
+
+    for (std::string* it = lines.begin; it != lines.end; ++it) {
+        std::string sep2(reinterpret_cast<const char*>(0x0092B494));
+        uint32_t count = ext_00665570(
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(it)),
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&sep2)),
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&parts)),
+            nullptr
+        );
+        if (count == 2) {
+            if (std::atoi(parts.begin[0].c_str()) == key_id) {
+                new (ret_str) std::string(parts.begin[1]);
+                ext_004026E0(&parts);
+                ext_004026E0(&lines);
+                return ret_str;
+            }
+        }
+    }
+
+    new (ret_str) std::string();
+    ext_004026E0(&parts);
+    ext_004026E0(&lines);
+    return ret_str;
+}
+} // namespace lift_006A4040
