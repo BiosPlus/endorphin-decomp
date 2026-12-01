@@ -255,7 +255,8 @@ struct Node_Fields {
     // +0x170 MsvcStringParam          field_0x170  (evidence: 0x004964F0) // CONFLICT: multiple definitions at +0x170
     // +0x170 uint32_t                 field_0x170  (evidence: 0x008707F0) // CONFLICT: multiple definitions at +0x170
     // +0x174 void*                    field_0x174  (evidence: 0x005C0200)
-    // +0x179 uint8_t                  isDisabled  (evidence: 0x00451A20)
+    // +0x179 uint8_t                  field_0x179  (evidence: 0x00451700) // CONFLICT: multiple definitions at +0x179
+    // +0x179 uint8_t                  isDisabled  (evidence: 0x00451A20) // CONFLICT: multiple definitions at +0x179
     // +0x18C void*                    context  (evidence: 0x005ED750) // CONFLICT: multiple definitions at +0x18C
     // +0x18C void*                    owner  (evidence: 0x005F15D0) // CONFLICT: multiple definitions at +0x18C
     // +0x190 void*                    fallbackNode  (evidence: 0x005ED750)
@@ -263,17 +264,19 @@ struct Node_Fields {
     // +0x198 uint8_t[0x1c]            key_198  (evidence: 0x005F15D0) // CONFLICT: multiple definitions at +0x198
     // +0x198 MsvcString               targetNameA  (evidence: 0x005ED750) // CONFLICT: multiple definitions at +0x198
     // +0x1B4 uint8_t[0x1c]            key_1b4  (evidence: 0x005F15D0) // CONFLICT: multiple definitions at +0x1B4
+    // +0x1B4 std::string              label  (evidence: 0x00451700) // CONFLICT: multiple definitions at +0x1B4
     // +0x1B4 MsvcString               targetNameB  (evidence: 0x005ED750) // CONFLICT: multiple definitions at +0x1B4
     // +0x1D0 void*                    children_vec  (evidence: 0x005EBAC0, 0x005F15D0) // CONFLICT: multiple definitions at +0x1D0
     // +0x1D0 void*                    children_vec_0x1D0  (evidence: 0x0055CF90) // CONFLICT: multiple definitions at +0x1D0
-    // +0x1D4 void**                   childrenBegin  (evidence: 0x00451A20, 0x005ED370) // CONFLICT: multiple definitions at +0x1D4
+    // +0x1D4 void**                   childrenBegin  (evidence: 0x00451700, 0x00451A20, 0x005ED370) // CONFLICT: multiple definitions at +0x1D4
     // +0x1D4 uint32_t*                children_begin  (evidence: 0x0055CF90) // CONFLICT: multiple definitions at +0x1D4
     // +0x1D4 void**                   children_begin  (evidence: 0x004934E0, 0x005EBAC0, 0x005F15D0) // CONFLICT: multiple definitions at +0x1D4
-    // +0x1D8 void**                   childrenEnd  (evidence: 0x00451A20, 0x005ED370) // CONFLICT: multiple definitions at +0x1D8
+    // +0x1D8 void**                   childrenEnd  (evidence: 0x00451700, 0x00451A20, 0x005ED370) // CONFLICT: multiple definitions at +0x1D8
     // +0x1D8 uint32_t*                children_end  (evidence: 0x0055CF90) // CONFLICT: multiple definitions at +0x1D8
     // +0x1D8 void**                   children_end  (evidence: 0x004934E0, 0x005EBAC0, 0x005F15D0) // CONFLICT: multiple definitions at +0x1D8
     // +0x228 void*                    resolvedA  (evidence: 0x005ED750)
-    // +0x22C void*                    resolvedB  (evidence: 0x005ED750)
+    // +0x22C void*                    keyObject  (evidence: 0x00451700) // CONFLICT: multiple definitions at +0x22C
+    // +0x22C void*                    resolvedB  (evidence: 0x005ED750) // CONFLICT: multiple definitions at +0x22C
     // +0x234 void*                    field_0x234  (evidence: 0x005EBAC0)
     // +0x238 uint32_t[]               field_0x238  (evidence: 0x0059B4B0)
     // +0x2CC uint8_t                  field_0x2cc  (evidence: 0x0059B4B0)

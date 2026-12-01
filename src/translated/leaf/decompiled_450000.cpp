@@ -5766,3 +5766,105 @@ void __thiscall fn_0045DD20(void* self) {
     }
 }
 } // namespace lift_0045DD20
+
+// [0x00451700]
+namespace lift_00451700 {
+// @name Unknown::populateListBoxTree
+// @class Unknown
+// @summary Recursively populates or updates list box selection items for a node hierarchy.
+// @field Unknown +0x5fc uint8_t listBox
+// @field Unknown +0x61c void* listBoxHwnd
+// @field Node +0x179 uint8_t field_0x179
+// @field Node +0x1b4 std::string label
+// @field Node +0x1d4 void** childrenBegin
+// @field Node +0x1d8 void** childrenEnd
+// @field Node +0x22c void* keyObject
+
+extern void* __thiscall ext_004512C0(void* self, void* arg);
+extern void __thiscall ext_0042F050(void* self, int32_t index, uint8_t selected);
+
+extern uintptr_t mem_00928B5D;
+extern std::string mem_00AD2654;
+extern const char* mem_00A9F118;
+extern uintptr_t mem_00925694;
+extern uintptr_t mem_00924FC0;
+extern uintptr_t mem_00924FC8;
+extern uintptr_t mem_00924FD0;
+extern uintptr_t mem_00924FDC;
+extern uintptr_t mem_00924FE0;
+extern uintptr_t mem_00924FF0;
+extern uintptr_t mem_00924FF4;
+extern uintptr_t mem_00925134;
+
+extern void __thiscall fn_00451700(void* self, void* node, int32_t depth, uint8_t add_items) {
+    (void)mem_00924FC0;
+    (void)mem_00924FC8;
+    (void)mem_00924FD0;
+    (void)mem_00924FDC;
+    (void)mem_00924FE0;
+    (void)mem_00924FF0;
+    (void)mem_00924FF4;
+    (void)mem_00925134;
+
+    if (!node) {
+        return;
+    }
+
+    void* key_obj = lift_field<void*>(node, 0x22c);
+    if (!key_obj) {
+        return;
+    }
+
+    std::string label = lift_field<std::string>(node, 0x1b4);
+    const char* empty_str = reinterpret_cast<const char*>(&mem_00928B5D);
+    if (label != empty_str) {
+        if (depth >= 0) {
+            for (int32_t i = 0; i <= depth; ++i) {
+                label = mem_00AD2654 + label;
+            }
+        }
+
+        std::string item_str(label);
+        void* found = ext_004512C0(self, key_obj);
+        const char* cstr = item_str.c_str();
+        void* hwnd = lift_field<void*>(self, 0x61c);
+        void* list_box = static_cast<char*>(self) + 0x5fc;
+        uint8_t selected = (found != nullptr) ? 1 : 0;
+
+        using SendMessageAFn = intptr_t (__stdcall*)(void*, uint32_t, uintptr_t, intptr_t);
+        auto send_message = reinterpret_cast<SendMessageAFn>(mem_00925694);
+
+        if (add_items != 0) {
+            send_message(hwnd, 0x180, 0, reinterpret_cast<intptr_t>(cstr));
+            intptr_t count = send_message(hwnd, 0x18b, 0, 0);
+            send_message(hwnd, 0x19a, static_cast<uintptr_t>(count - 1), reinterpret_cast<intptr_t>(key_obj));
+            intptr_t count2 = send_message(hwnd, 0x18b, 0, 0);
+            ext_0042F050(list_box, static_cast<int32_t>(count2 - 1), selected);
+        } else {
+            intptr_t idx = send_message(hwnd, 0x1a2, 0, reinterpret_cast<intptr_t>(cstr));
+            if (idx != -1) {
+                ext_0042F050(list_box, static_cast<int32_t>(idx), selected);
+            }
+        }
+    }
+
+    int32_t next_depth = depth + 1;
+    void** begin = lift_field<void**>(node, 0x1d4);
+    void** end = lift_field<void**>(node, 0x1d8);
+    for (void** it = begin; it != end; ++it) {
+        void* child = *it;
+        if (!child) {
+            continue;
+        }
+        using GetTypeFn = std::string* (__thiscall*)(void*, std::string*);
+        void** vtable = *reinterpret_cast<void***>(child);
+        auto get_type = reinterpret_cast<GetTypeFn>(vtable[0xec / sizeof(void*)]);
+        std::string child_type;
+        get_type(child, &child_type);
+
+        if (!(child_type == mem_00A9F118) && lift_field<uint8_t>(child, 0x179) == 0) {
+            fn_00451700(self, child, next_depth, add_items);
+        }
+    }
+}
+} // namespace lift_00451700
