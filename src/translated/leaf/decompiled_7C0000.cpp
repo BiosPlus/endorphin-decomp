@@ -6877,3 +6877,88 @@ uint32_t fn_007C23C0(void* self, uint8_t* dst, uint32_t want) {
     return n;
 }
 } // namespace lift_007C23C0
+
+// [0x007C22B0]
+namespace lift_007C22B0 {
+// @name DeflateState::fillWindow
+// @class DeflateState
+// @summary Slides the deflate window and hash tables when needed and reads more input into the lookahead buffer.
+// @field DeflateState +0x00 void* strm
+// @field DeflateState +0x24 uint32_t w_size
+// @field DeflateState +0x30 uint8_t* window
+// @field DeflateState +0x34 uint32_t window_size
+// @field DeflateState +0x38 uint16_t* prev
+// @field DeflateState +0x3c uint16_t* head
+// @field DeflateState +0x40 uint32_t ins_h
+// @field DeflateState +0x44 uint32_t hash_size
+// @field DeflateState +0x4c uint32_t hash_mask
+// @field DeflateState +0x50 uint32_t hash_shift
+// @field DeflateState +0x54 uint32_t block_start
+// @field DeflateState +0x64 uint32_t strstart
+// @field DeflateState +0x68 uint32_t match_start
+// @field DeflateState +0x6c uint32_t lookahead
+
+
+extern uint32_t ext_007C23C0(void* self, uint8_t* dst, uint32_t want);
+
+void fn_007C22B0(void* self) {
+    uint32_t wsize = lift_field<uint32_t>(self, 0x24);
+    uint32_t lookahead = 0;
+
+    do {
+        uint32_t more = lift_field<uint32_t>(self, 0x34)
+                      - lift_field<uint32_t>(self, 0x6c)
+                      - lift_field<uint32_t>(self, 0x64);
+        uint32_t strstart = lift_field<uint32_t>(self, 0x64);
+        uint32_t threshold = lift_field<uint32_t>(self, 0x24) + wsize - 0x106u;
+
+        if (strstart >= threshold) {
+            uint8_t* window = lift_field<uint8_t*>(self, 0x30);
+            std::memcpy(window, window + wsize, wsize);
+
+            lift_field<uint32_t>(self, 0x68) -= wsize;
+            lift_field<uint32_t>(self, 0x64) -= wsize;
+            lift_field<uint32_t>(self, 0x54) -= wsize;
+
+            uint32_t n = lift_field<uint32_t>(self, 0x44);
+            uint16_t* p = lift_field<uint16_t*>(self, 0x3c) + n;
+            do {
+                --p;
+                uint32_t m = *p;
+                *p = (m >= wsize) ? static_cast<uint16_t>(m - wsize) : 0;
+            } while (--n != 0);
+
+            n = wsize;
+            p = lift_field<uint16_t*>(self, 0x38) + n;
+            do {
+                --p;
+                uint32_t m = *p;
+                *p = (m >= wsize) ? static_cast<uint16_t>(m - wsize) : 0;
+            } while (--n != 0);
+
+            more += wsize;
+        }
+
+        void* strm = lift_field<void*>(self, 0x00);
+        if (lift_field<uint32_t>(strm, 0x04) == 0) {
+            break;
+        }
+
+        uint8_t* dst = lift_field<uint8_t*>(self, 0x30)
+                     + lift_field<uint32_t>(self, 0x64)
+                     + lift_field<uint32_t>(self, 0x6c);
+        uint32_t n = ext_007C23C0(strm, dst, more);
+
+        lookahead = lift_field<uint32_t>(self, 0x6c) + n;
+        lift_field<uint32_t>(self, 0x6c) = lookahead;
+
+        if (lookahead >= 3) {
+            uint8_t* ptr = lift_field<uint8_t*>(self, 0x30) + lift_field<uint32_t>(self, 0x64);
+            uint32_t ins_h = ptr[0];
+            uint32_t hash_shift = lift_field<uint32_t>(self, 0x50);
+            ins_h = ((ins_h << (hash_shift & 0x1fu)) ^ ptr[1]) & lift_field<uint32_t>(self, 0x4c);
+            lift_field<uint32_t>(self, 0x40) = ins_h;
+        }
+    } while (lookahead < 0x106u && lift_field<uint32_t>(lift_field<void*>(self, 0x00), 0x04) != 0);
+}
+} // namespace lift_007C22B0

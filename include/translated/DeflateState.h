@@ -8,6 +8,20 @@
 // Recovered field layout for DeflateState:
 namespace lifted_layout {
 struct DeflateState_Fields {
+    // +0x0   void*                    strm  (evidence: 0x007C22B0)
+    // +0x24  uint32_t                 w_size  (evidence: 0x007C22B0)
+    // +0x30  uint8_t*                 window  (evidence: 0x007C22B0)
+    // +0x34  uint32_t                 window_size  (evidence: 0x007C22B0)
+    // +0x38  uint16_t*                prev  (evidence: 0x007C22B0)
+    // +0x3C  uint16_t*                head  (evidence: 0x007C22B0)
+    // +0x40  uint32_t                 ins_h  (evidence: 0x007C22B0)
+    // +0x44  uint32_t                 hash_size  (evidence: 0x007C22B0)
+    // +0x4C  uint32_t                 hash_mask  (evidence: 0x007C22B0)
+    // +0x50  uint32_t                 hash_shift  (evidence: 0x007C22B0)
+    // +0x54  uint32_t                 block_start  (evidence: 0x007C22B0)
+    // +0x64  uint32_t                 strstart  (evidence: 0x007C22B0)
+    // +0x68  uint32_t                 match_start  (evidence: 0x007C22B0)
+    // +0x6C  uint32_t                 lookahead  (evidence: 0x007C22B0)
     // +0x8C  uint8_t                  dyn_ltree[]  (evidence: 0x007C46E0)
     // +0x980 uint8_t                  dyn_dtree[]  (evidence: 0x007C46E0)
     // +0xA76 uint16_t                 bl_tree_len[]  (evidence: 0x007C46E0)
