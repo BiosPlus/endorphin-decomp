@@ -8,12 +8,16 @@
 // Recovered field layout for BlowfishCtx:
 namespace lifted_layout {
 struct BlowfishCtx_Fields {
-    // +0x0   uint32_t[18]             P  (evidence: 0x0086DF60) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t[18]             P  (evidence: 0x0086D620, 0x0086DF60) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t[18]             p  (evidence: 0x0086DA90) // CONFLICT: multiple definitions at +0x0
     // +0x48  uint32_t[4][256]         S  (evidence: 0x0086DF60) // CONFLICT: multiple definitions at +0x48
+    // +0x48  uint32_t[256]            S0  (evidence: 0x0086D620) // CONFLICT: multiple definitions at +0x48
     // +0x48  uint32_t[256]            s0  (evidence: 0x0086DA90) // CONFLICT: multiple definitions at +0x48
-    // +0x448 uint32_t[256]            s1  (evidence: 0x0086DA90)
-    // +0x848 uint32_t[256]            s2  (evidence: 0x0086DA90)
-    // +0xC48 uint32_t[256]            s3  (evidence: 0x0086DA90)
+    // +0x448 uint32_t[256]            S1  (evidence: 0x0086D620) // CONFLICT: multiple definitions at +0x448
+    // +0x448 uint32_t[256]            s1  (evidence: 0x0086DA90) // CONFLICT: multiple definitions at +0x448
+    // +0x848 uint32_t[256]            S2  (evidence: 0x0086D620) // CONFLICT: multiple definitions at +0x848
+    // +0x848 uint32_t[256]            s2  (evidence: 0x0086DA90) // CONFLICT: multiple definitions at +0x848
+    // +0xC48 uint32_t[256]            S3  (evidence: 0x0086D620) // CONFLICT: multiple definitions at +0xC48
+    // +0xC48 uint32_t[256]            s3  (evidence: 0x0086DA90) // CONFLICT: multiple definitions at +0xC48
 };
 } // namespace lifted_layout
