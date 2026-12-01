@@ -5735,7 +5735,7 @@ struct Unknown_Fields {
     // +0x410 int32_t                  field_0x410  (evidence: 0x00571E80) // CONFLICT: multiple definitions at +0x410
     // +0x410 uint32_t                 field_0x410  (evidence: 0x00406DC0) // CONFLICT: multiple definitions at +0x410
     // +0x414 void*                    containerOwner  (evidence: 0x005720D0) // CONFLICT: multiple definitions at +0x414
-    // +0x414 uint32_t                 field_0x414  (evidence: 0x00558C10, 0x005661E0, 0x00566580, 0x0056B930) // CONFLICT: multiple definitions at +0x414
+    // +0x414 uint32_t                 field_0x414  (evidence: 0x00558C10, 0x005661E0, 0x00566580, 0x0056B930, 0x0056C1F0) // CONFLICT: multiple definitions at +0x414
     // +0x414 void*                    field_0x414  (evidence: 0x00553640, 0x00553780, 0x005646D0, 0x00571E80) // CONFLICT: multiple definitions at +0x414
     // +0x418 uint32_t                 field_0x418  (evidence: 0x00463970, 0x00463B70, 0x005576F0, 0x00558C10) // CONFLICT: multiple definitions at +0x418
     // +0x418 uint8_t                  field_0x418  (evidence: 0x00417CD0) // CONFLICT: multiple definitions at +0x418
@@ -5745,7 +5745,7 @@ struct Unknown_Fields {
     // +0x41C uint32_t                 field_0x41C  (evidence: 0x00463970, 0x00463B70, 0x00558C10) // CONFLICT: multiple definitions at +0x41C
     // +0x41C void*                    field_0x41c  (evidence: 0x0055DB00) // CONFLICT: multiple definitions at +0x41C
     // +0x420 uint32_t                 evalParam  (evidence: 0x005720D0) // CONFLICT: multiple definitions at +0x420
-    // +0x420 uint32_t                 field_0x420  (evidence: 0x00463970, 0x00463B70, 0x005576F0, 0x00558C10, 0x005661E0, 0x00566580, 0x0056B930) // CONFLICT: multiple definitions at +0x420
+    // +0x420 uint32_t                 field_0x420  (evidence: 0x00463970, 0x00463B70, 0x005576F0, 0x00558C10, 0x005661E0, 0x00566580, 0x0056B930, 0x0056C1F0) // CONFLICT: multiple definitions at +0x420
     // +0x420 void*                    field_0x420  (evidence: 0x00553760, 0x00556250, 0x00564F10, 0x00571E80) // CONFLICT: multiple definitions at +0x420
     // +0x420 uint32_t                 flag_420  (evidence: 0x004D3A40) // CONFLICT: multiple definitions at +0x420
     // +0x420 void*                    unitMode  (evidence: 0x00576530) // CONFLICT: multiple definitions at +0x420

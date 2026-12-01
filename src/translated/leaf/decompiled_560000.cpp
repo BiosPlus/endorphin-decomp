@@ -6254,3 +6254,112 @@ void fn_0056BA90(void* self, void* p) {
     ext_00556840(self, p, out, mode);
 }
 } // namespace lift_0056BA90
+
+// [0x0056C1F0]
+namespace lift_0056C1F0 {
+// @name Unknown::buildTransformChannels_0056C1F0
+// @class Unknown
+// @summary Scales an input vector by a unit factor; either walks cfg's child list or builds a transform channel node and attaches it.
+// @field Unknown +0x414 uint32_t field_0x414
+// @field Unknown +0x420 uint32_t field_0x420
+
+extern float ext_00554D40(void* self, float value);
+extern int ext_0056B900(void* self);
+extern void* __thiscall ext_005551E0(void* self, uint32_t mode);
+extern float* ext_00554E50(void* self, float* out, float x, float y, float z);
+extern void ext_00694FB0(void* self, void* channel_name_str, const float* angles);
+extern void ext_0067DB10(void* self, const void* src);
+extern void ext_0056C010(void* self, void* target, void* order_str);
+extern void ext_005EE9A0(void* self, void* child);
+extern void ext_005A35D0(void* self, void* child);
+extern void* ext_0056B930(uint8_t* self, const float* pos, void* arg1);
+extern void* ext_0056C1F0(void* self, void* cfg, float* vec_in, void* arg3, int arg4);
+
+extern uint32_t mem_00924ECC;
+extern uint32_t mem_00925134;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00924FE0;
+extern uint32_t mem_00924FDC;
+
+extern void* ext_0056C1F0(void* self, void* cfg, float* vec_in, void* arg3, int arg4) {
+    (void)&mem_00924ECC;
+    (void)&mem_00925134;
+    (void)&mem_00924FF4;
+    (void)&mem_00924FE0;
+    (void)&mem_00924FDC;
+
+    uint8_t* s = static_cast<uint8_t*>(self);
+    uint8_t* c = static_cast<uint8_t*>(cfg);
+
+    float s0 = ext_00554D40(s + 0x5c, lift_field<float>(c, 0x60));
+
+    float vec[3];
+    vec[0] = vec_in[0] + lift_field<float>(c, 0x54) * s0;
+    vec[1] = vec_in[1] + lift_field<float>(c, 0x58) * s0;
+    vec[2] = vec_in[2] + lift_field<float>(c, 0x5c) * s0;
+
+    if (lift_field<uint32_t>(c, 0x1dc) == 0) {
+        void** it = lift_field<void**>(c, 0x28);
+        void** end = lift_field<void**>(c, 0x2c);
+        for (; it != end; ++it) {
+            ext_0056C1F0(self, *it, vec, arg3, ext_0056B900(c));
+        }
+        return nullptr;
+    }
+
+    uint32_t sel = lift_field<uint32_t>(c, 0x1e0);
+    uint32_t mode = (sel == 1) ? 3u : (sel == 2) ? 2u : 1u;
+
+    uint8_t* obj = static_cast<uint8_t*>(ext_005551E0(self, mode));
+    lift_field<uint32_t>(obj, 0x18c) = lift_field<uint32_t>(s, 0x414);
+
+    uint8_t* sub = obj + 0x4;
+    using VFnPtr = void* (*)(void*, uint32_t);
+    using VFnVoid = void (*)(void*);
+    using VFnArg = void (*)(void*, uint32_t);
+    void** vt = *reinterpret_cast<void***>(sub);
+    void* ctx = reinterpret_cast<VFnPtr>(vt[3])(sub, lift_field<uint32_t>(s, 0x420));
+    vt = *reinterpret_cast<void***>(sub);
+    reinterpret_cast<VFnVoid>(vt[11])(sub);
+
+    float out[3];
+    ext_00554E50(s + 0x5c, out, lift_field<float>(c, 0x64), lift_field<float>(c, 0x68), lift_field<float>(c, 0x6c));
+
+    float ang[3] = {out[0], out[1], out[2]};
+    float mat[9] = {0};
+    ext_00694FB0(mat, c + 0x70, ang);
+    ext_0067DB10(ctx, mat);
+
+    lift_field<float>(ctx, 0x30) = vec_in[0];
+    lift_field<float>(ctx, 0x34) = vec_in[1];
+    lift_field<float>(ctx, 0x38) = vec_in[2];
+    lift_field<float>(ctx, 0x3c) = 1.0f;
+
+    reinterpret_cast<VFnArg>(vt[1])(sub, 0);
+
+    ext_0056C010(s, obj, c + 0x1e8);
+
+    void** vo = *reinterpret_cast<void***>(obj);
+    reinterpret_cast<void (*)(void*, void*)>(vo[23])(obj, c + 0x8);
+
+    vo = *reinterpret_cast<void***>(obj);
+    reinterpret_cast<VFnVoid>(vo[28])(obj);
+
+    ext_005EE9A0(arg3, obj);
+    ext_005A35D0(lift_field<void*>(s, 0x414), obj);
+
+    void** begin = lift_field<void**>(c, 0x28);
+    if (begin == nullptr || lift_field<void**>(c, 0x2c) == begin) {
+        void* node = ext_0056B930(s, vec, obj);
+        ext_005EE9A0(obj, node);
+        ext_005A35D0(lift_field<void*>(s, 0x414), node);
+    } else {
+        void** it = begin;
+        void** end = lift_field<void**>(c, 0x2c);
+        for (; it != end; ++it) {
+            ext_0056C1F0(self, *it, vec, obj, ext_0056B900(c));
+        }
+    }
+    return obj;
+}
+} // namespace lift_0056C1F0
