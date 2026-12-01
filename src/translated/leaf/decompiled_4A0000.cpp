@@ -7664,3 +7664,158 @@ void* __thiscall fn_004AC5A0(void* self, const void* a1, uint32_t a2, uint32_t a
     return obj;
 }
 } // namespace lift_004AC5A0
+
+// [0x004ACA60] sub_004ACA60 (541 bytes)
+namespace lift_004ACA60 {
+// Known callee 0x00594000: sub_00594000 (returns the global object pointer; used as `this` for 0x00593F20 and 0x0050E360)
+extern void* ext_00594000(void);
+// Known callee 0x00593F20: sub_00593F20 (7B, thiscall on the global object; returns the range record {?, begin, end})
+extern void* ext_00593F20(void* self);
+// Known callee 0x0050E360: Unknown::elementPtrChecked_0050E360 (returns element `index` of the 4-byte-slot array at self)
+extern uint32_t* ext_0050E360(void* self, uint32_t index);
+// Known callee 0x004A9CE0: GetEntryCount (thiscall, returns the entry count)
+extern uint32_t ext_004A9CE0(void* self);
+// Known callee 0x004A9E00: sub_004A9E00 (writes the display name for `index` into `out`; returns pointer to the string)
+extern void* ext_004A9E00(void* self, void* out, uint32_t index);
+// Known callee 0x0041CCC0: Vector28::at (checked element access for a 28-byte element vector)
+extern void* ext_0041CCC0(void* self, uint32_t index);
+// Known callee 0x004AC8B0: Unknown::registerImportedEntry_004AC8B0 (thiscall, one string argument)
+extern void ext_004AC8B0(void* self, const void* name);
+
+// MSVCP80 std::string entry points, reached through their IAT slots.
+extern int mem_00924FDC; // basic_string::operator=(const basic_string&)  (thiscall)
+extern int mem_00924FF4; // basic_string::~basic_string()                  (thiscall)
+extern int mem_00924FB0; // operator==(const basic_string&, const basic_string&) (cdecl)
+extern int mem_00B58DFC; // global init/ready flag byte
+extern int mem_00ADF5C4; // constant std::string object used as the key for field +0x30c
+
+using StrAssignFn = void* (*)(void* dst, const void* src);
+using StrEqualFn = bool (*)(const void* lhs, const void* rhs);
+using StrDtorFn = void (*)(void* self);
+
+static inline void* ptr32(uint32_t value) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(value));
+}
+
+static inline uint32_t addr32(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+static inline void* fieldAddr(void* base, ptrdiff_t offset) {
+    return &lift_field<uint8_t>(base, offset);
+}
+
+static inline void strAssign(void* dst, const void* src) {
+    (*reinterpret_cast<StrAssignFn*>(&mem_00924FDC))(dst, src);
+}
+
+static inline bool strEqual(const void* lhs, const void* rhs) {
+    return (*reinterpret_cast<StrEqualFn*>(&mem_00924FB0))(lhs, rhs);
+}
+
+static inline void strDtor(void* self) {
+    (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(self);
+}
+
+// Element count of a 28-byte-element vector {?, begin, end}: (end - begin) / 28, zero when begin is null.
+static inline int32_t vec28Count(void* vec) {
+    uint32_t begin = lift_field<uint32_t>(vec, 4);
+    if (begin == 0) {
+        return 0;
+    }
+    return static_cast<int32_t>(lift_field<uint32_t>(vec, 8) - begin) / 28;
+}
+
+// @name Unknown::selectImportedEntry_004ACA60
+// @class Unknown
+// @summary Selects the entry at `index` from the global range or the vec28 lists at +0x2f4/+0x2fc, stores the chosen indices at +0x304/+0x308, and sets the matched display name at +0x30.
+// @field Unknown +0x30 std::string displayName
+// @field Unknown +0x180 uint32_t activeEntry
+// @field Unknown +0x2f4 uint32_t entryListA
+// @field Unknown +0x2fc uint32_t entryListB
+// @field Unknown +0x304 int32_t indexA
+// @field Unknown +0x308 int32_t indexB
+// @field Unknown +0x30c std::string importKey
+void fn_004ACA60(void* self, int32_t index) {
+    // The original SEH frame (fs:[0] push/restore) and the register save/restore are not
+    // reproduced; they only guard the std::string temporaries below.
+    if (*reinterpret_cast<uint8_t*>(&mem_00B58DFC) == 0) {
+        if (ext_00594000() != nullptr) {
+            void* mgr = ext_00594000();
+            void* rng = ext_00593F20(mgr);
+            int32_t n = 0;
+            uint32_t rbegin = lift_field<uint32_t>(rng, 4);
+            if (rbegin != 0) {
+                n = static_cast<int32_t>(lift_field<uint32_t>(rng, 8) - rbegin) >> 2;
+            }
+
+            if (index < n) {
+                lift_field<int32_t>(self, 0x304) = index;
+                lift_field<int32_t>(self, 0x308) = -1;
+
+                void* gobj = ext_00594000();
+                int32_t key = lift_field<int32_t>(self, 0x304);
+                uint32_t* slot = ext_0050E360(static_cast<uint8_t*>(gobj) + 0x298, static_cast<uint32_t>(key));
+                lift_field<uint32_t>(self, 0x180) = *slot;
+
+                strAssign(fieldAddr(self, 0x30c), &mem_00ADF5C4);
+
+                uint32_t count = ext_004A9CE0(self);
+                alignas(8) unsigned char tmp[0x20]; // opaque std::string temporary
+                void* r = ext_004A9E00(self, tmp, count);
+                strAssign(fieldAddr(self, 0x30), r);
+                strDtor(tmp);
+                return;
+            }
+            index -= n;
+        }
+    }
+
+    lift_field<uint32_t>(self, 0x180) = addr32(fieldAddr(self, 0x188));
+
+    uint32_t vecAword = lift_field<uint32_t>(self, 0x2f4);
+    if (vecAword == 0) {
+        return;
+    }
+    void* vecA = ptr32(vecAword);
+    int32_t saved304 = lift_field<int32_t>(self, 0x304);
+    int32_t saved308 = lift_field<int32_t>(self, 0x308);
+    int32_t nA = vec28Count(vecA);
+
+    void* vecSel = nullptr;
+    int32_t idx = 0;
+    if (static_cast<uint32_t>(index) < static_cast<uint32_t>(nA)) {
+        lift_field<int32_t>(self, 0x304) = index;
+        lift_field<int32_t>(self, 0x308) = -1;
+        void* el = ext_0041CCC0(vecA, static_cast<uint32_t>(index));
+        ext_004AC8B0(self, el);
+        vecSel = vecA;
+        idx = lift_field<int32_t>(self, 0x304);
+    } else {
+        int32_t rem = index - nA;
+        uint32_t vecBword = lift_field<uint32_t>(self, 0x2fc);
+        if (vecBword == 0) {
+            return;
+        }
+        void* vecB = ptr32(vecBword);
+        if (lift_field<uint32_t>(vecB, 4) == 0) {
+            return;
+        }
+        int32_t nB = vec28Count(vecB);
+        if (static_cast<uint32_t>(rem) >= static_cast<uint32_t>(nB)) {
+            return;
+        }
+        lift_field<int32_t>(self, 0x304) = -1;
+        void* el = ext_0041CCC0(vecB, static_cast<uint32_t>(saved308));
+        ext_004AC8B0(self, el);
+        vecSel = vecB;
+        idx = lift_field<int32_t>(self, 0x308);
+    }
+
+    void* el = ext_0041CCC0(vecSel, static_cast<uint32_t>(idx));
+    if (strEqual(fieldAddr(self, 0x30c), el)) {
+        lift_field<int32_t>(self, 0x308) = saved308;
+        lift_field<int32_t>(self, 0x304) = saved304;
+    }
+}
+} // namespace lift_004ACA60
