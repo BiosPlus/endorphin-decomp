@@ -6291,3 +6291,212 @@ void __stdcall fn_005297C0(
     std::fclose(fp);
 }
 } // namespace lift_005297C0
+
+// [0x00529190]
+namespace lift_00529190 {
+// @name writeDibToBmpFile
+// @summary Writes a DIB (BITMAPINFOHEADER + optional palette + pixel data) to a BMP file with optional endianness and RGB/BGR swapping.
+
+
+
+extern int32_t ext_00528530();
+extern void ext_00663DB0(const char* path);
+extern void* ext_00403560(void* self, const void* src);
+extern void ext_006A6DD2(void* exc, void* throwInfo);
+extern void ext_00528D30(uint16_t* data, int32_t count);
+extern void ext_00528D00(uint32_t* data, int32_t count);
+extern void* ext_00528D60(void* self, const void* msg, uint32_t arg2);
+extern int32_t __cdecl ext_00528D80(const void* header);
+extern void* ext_006A6E8C(void* dst, int32_t val, size_t size);
+
+extern uint32_t mem_00924ECC;
+extern uint32_t mem_00924ED0;
+extern uint32_t mem_00924FE0;
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_009251D8;
+extern uint32_t mem_00925208;
+extern uint32_t mem_00925264;
+extern uint32_t mem_00925268;
+extern uint32_t mem_009252A8;
+
+static void throw_string_exc(const std::string& msg) {
+    uint8_t exc[64];
+    ext_00403560(exc, &msg);
+    *reinterpret_cast<uint32_t*>(exc) = 0x009534CC;
+    ext_006A6DD2(exc, reinterpret_cast<void*>(0x009F2DD4));
+}
+
+static void throw_derived_exc(const std::string& msg) {
+    uint8_t exc[64];
+    ext_00528D60(exc, &msg, 0);
+    ext_006A6DD2(exc, reinterpret_cast<void*>(0x009F2DD4));
+}
+
+void __stdcall fn_00529190(const char* filename, const void* dib, uint8_t keep_rgb) {
+    ext_00663DB0(filename);
+    (void)mem_00924ECC;
+    (void)mem_00924ED0;
+    (void)mem_00924FE0;
+    (void)mem_00924FE4;
+    (void)mem_00924FF4;
+    (void)mem_009251D8;
+    (void)mem_00925208;
+    (void)mem_00925264;
+    (void)mem_00925268;
+    (void)mem_009252A8;
+
+    std::string err_open("Failed to open file: ");
+    err_open += filename;
+
+    int32_t swap_endian = ext_00528530();
+    int32_t width = *reinterpret_cast<const int32_t*>(reinterpret_cast<const uint8_t*>(dib) + 0x4);
+    int32_t height = *reinterpret_cast<const int32_t*>(reinterpret_cast<const uint8_t*>(dib) + 0x8);
+
+    FILE* fp = std::fopen(filename, "wb");
+    if (!fp) {
+        std::string msg = err_open + " for writing";
+        throw_string_exc(msg);
+        return;
+    }
+
+    int32_t padded_row = (width * 3 + 3) & ~3;
+    uint32_t file_size = static_cast<uint32_t>(padded_row * height + 0x36);
+
+    uint16_t bfType = 0x4D42;
+    uint16_t bfReserved1 = 0;
+    uint16_t bfReserved2 = 0;
+    uint32_t bfOffBits = 0x36;
+
+    std::string err_write = err_open + " for writing";
+
+    if (swap_endian == 1) {
+        ext_00528D30(&bfType, 1);
+    }
+    if (std::fwrite(&bfType, 2, 1, fp) == 0) {
+        throw_string_exc(err_write);
+        return;
+    }
+
+    if (swap_endian == 1) {
+        ext_00528D00(&file_size, 1);
+    }
+    if (std::fwrite(&file_size, 4, 1, fp) == 0) {
+        throw_string_exc(err_write);
+        return;
+    }
+
+    if (swap_endian == 1) {
+        ext_00528D30(&bfReserved1, 1);
+    }
+    if (std::fwrite(&bfReserved1, 2, 1, fp) == 0) {
+        throw_string_exc(err_write);
+        return;
+    }
+
+    if (swap_endian == 1) {
+        ext_00528D30(&bfReserved2, 1);
+    }
+    if (std::fwrite(&bfReserved2, 2, 1, fp) == 0) {
+        throw_derived_exc(err_write);
+        return;
+    }
+
+    if (swap_endian == 1) {
+        ext_00528D00(&bfOffBits, 1);
+    }
+    if (std::fwrite(&bfOffBits, 4, 1, fp) == 0) {
+        throw_derived_exc(err_write);
+        return;
+    }
+
+    if (swap_endian == 1) {
+        uint8_t* hdr = static_cast<uint8_t*>(std::malloc(0x28));
+        if (!hdr) {
+            err_open += " (out of memory)";
+            throw_derived_exc(err_open);
+            return;
+        }
+        std::memcpy(hdr, dib, 0x28);
+        ext_00528D00(reinterpret_cast<uint32_t*>(hdr), 3);
+        ext_00528D30(reinterpret_cast<uint16_t*>(hdr + 0x0C), 2);
+        ext_00528D00(reinterpret_cast<uint32_t*>(hdr + 0x10), 6);
+        size_t written = std::fwrite(hdr, 0x28, 1, fp);
+        std::free(hdr);
+        if (written == 0) {
+            throw_derived_exc(err_write);
+            return;
+        }
+    } else {
+        if (std::fwrite(dib, 0x28, 1, fp) == 0) {
+            throw_derived_exc(err_write);
+            return;
+        }
+    }
+
+    int32_t img_height = *reinterpret_cast<const int32_t*>(reinterpret_cast<const uint8_t*>(dib) + 0x8);
+    int32_t img_width = *reinterpret_cast<const int32_t*>(reinterpret_cast<const uint8_t*>(dib) + 0x4);
+    int32_t row_stride = ext_00528D80(dib);
+    int32_t bytes_per_pixel = row_stride / img_width;
+    int32_t pad_bytes = row_stride - bytes_per_pixel * img_width;
+
+    uint16_t bit_count = *reinterpret_cast<const uint16_t*>(reinterpret_cast<const uint8_t*>(dib) + 0xE);
+    uint32_t header_offset = 0x28;
+    if (bit_count <= 8) {
+        uint32_t clr_used = *reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(dib) + 0x20);
+        if (clr_used == 0) {
+            clr_used = 1u << bit_count;
+        }
+        header_offset = 0x28 + clr_used * 4;
+    }
+
+    const uint8_t* pixels = reinterpret_cast<const uint8_t*>(dib) + header_offset;
+
+    uint8_t* pad_buf = nullptr;
+    if (pad_bytes != 0) {
+        pad_buf = static_cast<uint8_t*>(std::malloc(static_cast<size_t>(pad_bytes)));
+        if (!pad_buf) {
+            err_open += " (out of memory)";
+            throw_derived_exc(err_open);
+            return;
+        }
+        ext_006A6E8C(pad_buf, 0, static_cast<size_t>(pad_bytes));
+    }
+
+    for (int32_t y = 0; y < img_height; ++y) {
+        int32_t row_offset = y * row_stride;
+        for (int32_t x = 0; x < img_width; ++x) {
+            const uint8_t* src = pixels + row_offset + x * bytes_per_pixel;
+            uint8_t px[4];
+            if (keep_rgb != 0) {
+                px[0] = src[0];
+                px[1] = src[1];
+                px[2] = src[2];
+            } else {
+                px[2] = src[0];
+                px[1] = src[1];
+                px[0] = src[2];
+            }
+            if (std::fwrite(px, static_cast<size_t>(bytes_per_pixel), 1, fp) == 0) {
+                err_open += " during pixel write";
+                std::free(pad_buf);
+                throw_string_exc(err_open);
+                return;
+            }
+        }
+        if (pad_bytes != 0) {
+            if (std::fwrite(pad_buf, static_cast<size_t>(pad_bytes), 1, fp) == 0) {
+                std::free(pad_buf);
+                err_open += " during pixel write";
+                throw_derived_exc(err_open);
+                return;
+            }
+        }
+    }
+
+    if (pad_buf) {
+        std::free(pad_buf);
+    }
+    std::fclose(fp);
+}
+} // namespace lift_00529190
