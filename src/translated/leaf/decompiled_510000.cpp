@@ -5751,3 +5751,85 @@ uint32_t sub_00510050(uint32_t out_pair, uint32_t first, uint32_t last, uint32_t
     return out_pair;
 }
 } // namespace lift_00510050
+
+// [0x00516980]
+namespace lift_00516980 {
+extern bool __thiscall ext_00515B20(void* self);
+extern uint8_t* ext_00435D00(void* os, const char* str);
+extern void __thiscall ext_00504230(void* self, void* obj, double value, void* os);
+extern void __thiscall ext_0066A720(void* self, uint32_t count);
+extern void* __thiscall ext_0066AA10(void* self, const char* src);
+extern char* __thiscall ext_0066AAB0(void* self, int32_t tabSize);
+extern void __thiscall ext_0066A760(void* self);
+
+extern uint32_t mem_00987B44;
+extern int mem_00924E90; // std::endl
+extern int mem_00924FA0; // std::cout
+extern int mem_00924E5C; // basic_ostream<char>::operator<<(int) (thiscall)
+extern int mem_00924E50; // basic_ostream<char>::operator<<(double) (thiscall)
+extern int mem_00924E98; // basic_ostream<char>::operator<<(ostream& (*)(ostream&)) (thiscall)
+extern int mem_00924E4C; // basic_ostringstream<char>::ctor(int) (thiscall)
+extern int mem_00924E54; // basic_ostringstream<char>::str() (thiscall, sret)
+extern int mem_00924FF0; // basic_string<char>::c_str() (thiscall)
+extern int mem_00924FF4; // basic_string<char>::~basic_string() (thiscall)
+extern int mem_00924E58; // basic_ostringstream<char>::~basic_ostringstream() (thiscall)
+
+// @name Unknown::LogIndexedObjectSummary_00516980
+// @class Unknown
+// @summary Evaluates a value summary of the indexed object at +0x10 into a temporary ostringstream, prints the index, double at obj+0x20 and the summary text to std::cout.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x0c uint32_t field_0x0c
+// @field Unknown +0x10 void* field_0x10
+void __thiscall fn_00516980(void* self) {
+    if (!ext_00515B20(self)) {
+        return;
+    }
+
+    using ShiftIntFn    = void*(__thiscall*)(void* os, int value);
+    using ShiftDoubleFn = void*(__thiscall*)(void* os, double value);
+    using ShiftManipFn  = void*(__thiscall*)(void* os, void* manip);
+    using OssCtorFn     = void(__thiscall*)(void* self, int mode);
+    using OssStrFn      = void*(__thiscall*)(void* self, void* result);
+    using StrCStrFn     = const char*(__thiscall*)(void* self);
+    using DtorFn        = void(__thiscall*)(void* self);
+
+    void* obj = lift_field<void*>(self, 0x10);
+    double val = lift_field<double>(obj, 0x20);
+    int idx = static_cast<int>(lift_field<uint32_t>(self, 0x0C));
+
+    void* cout_ptr = reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00924FA0));
+    void* endl_ptr = reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00924E90));
+
+    void* os = ext_00435D00(cout_ptr, reinterpret_cast<const char*>(0x00951ECC));
+    os = reinterpret_cast<ShiftIntFn>(static_cast<uintptr_t>(mem_00924E5C))(os, idx);
+    os = ext_00435D00(os, reinterpret_cast<const char*>(0x00951EBC));
+    os = reinterpret_cast<ShiftDoubleFn>(static_cast<uintptr_t>(mem_00924E50))(os, val);
+    os = ext_00435D00(os, reinterpret_cast<const char*>(0x00951EC8));
+    reinterpret_cast<ShiftManipFn>(static_cast<uintptr_t>(mem_00924E98))(os, endl_ptr);
+
+    // Temporary ostringstream (out mode) used as the report target.
+    alignas(8) uint8_t ss[0x80];
+    reinterpret_cast<OssCtorFn>(static_cast<uintptr_t>(mem_00924E4C))(ss, 2);
+
+    void* evaluator = lift_field<void*>(
+        lift_field<void*>(lift_field<void*>(self, 0x04), 0xA0), 0x04);
+    ext_00504230(evaluator, obj, 0.0, ss);
+
+    alignas(8) uint8_t buf[0x10];
+    alignas(8) uint8_t text[0x1C];
+    ext_0066A720(buf, mem_00987B44);
+
+    void* sret = reinterpret_cast<OssStrFn>(static_cast<uintptr_t>(mem_00924E54))(ss, text);
+    const char* cstr = reinterpret_cast<StrCStrFn>(static_cast<uintptr_t>(mem_00924FF0))(sret);
+    ext_0066AA10(buf, cstr);
+    reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924FF4))(text);
+
+    ext_0066AAB0(buf, 8);
+    const char* data = *reinterpret_cast<const char* const*>(buf);
+    os = ext_00435D00(cout_ptr, data);
+    reinterpret_cast<ShiftManipFn>(static_cast<uintptr_t>(mem_00924E98))(os, endl_ptr);
+
+    ext_0066A760(buf);
+    reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924E58))(ss);
+}
+} // namespace lift_00516980
