@@ -8882,3 +8882,125 @@ void __thiscall fn_00496D00(void* self) {
     ext_00496220(self);
 }
 } // namespace lift_00496D00
+
+// [0x004969D0]
+namespace lift_004969D0 {
+// @name Unknown::loadAndCopyTransformsLoop_004969D0
+// @class Unknown
+// @summary Iterates over indexed objects, loads an XML/resource hierarchy into a temporary AnimatableTransformSub, copies its transform hierarchy into each target object, and cleans up.
+
+extern int32_t __cdecl ext_00594000(void);
+extern int32_t __thiscall ext_00494830(void* self);
+extern void* __thiscall ext_00495320(void* self, int32_t index);
+extern void* __cdecl ext_006690D0(void);
+extern void* __thiscall ext_005ABD70(void* self);
+extern void* __thiscall ext_00669180(void* self, void* out_str, void* key_str);
+extern void* __thiscall ext_004950B0(void* self, void* out_str, int32_t index);
+extern void __thiscall ext_004964F0(void* self, void* targetParent, void* srcNode);
+extern void __fastcall ext_0065C660(void* self);
+extern void __stdcall ext_006A6D5C(void* ptr, uint32_t size, int32_t count, void* dtor);
+extern void __thiscall ext_0065F2A0(void* self);
+extern void __thiscall ext_005877B0(void* self);
+
+extern uintptr_t mem_00924ECC;
+extern uintptr_t mem_00924FD0;
+extern uintptr_t mem_00A34644;
+extern uintptr_t mem_00924FE4;
+extern uintptr_t mem_00924FF4;
+extern uintptr_t mem_00924FF0;
+extern uint8_t mem_0093F004;
+extern uint8_t mem_0093EFBC;
+extern uint8_t mem_0093EF7C;
+extern uint8_t mem_0093EF2C;
+extern uint8_t mem_0093EF18;
+extern uint8_t mem_0093EB28;
+extern uint8_t mem_0092B4B0;
+extern uint8_t mem_0092AB70;
+extern uint8_t mem_00B59208;
+
+extern void __fastcall fn_004969D0(void* self) {
+    using StringDtor = void(__thiscall*)(void*);
+    using StringCtorCStr = void(__thiscall*)(void*, const char*);
+    using StringPlusCStr = void*(__cdecl*)(void*, void*, const char*);
+    using StringPlusStr = void*(__cdecl*)(void*, void*, void*);
+    using StringCStr = const char*(__thiscall*)(void*);
+    using LoaderLoadFn = void(__thiscall*)(void*, const char*, int32_t);
+
+    auto plus_cstr = reinterpret_cast<StringPlusCStr>(mem_00924ECC);
+    auto plus_str = reinterpret_cast<StringPlusStr>(mem_00924FD0);
+    auto ctor_cstr = reinterpret_cast<StringCtorCStr>(mem_00924FE4);
+    auto dtor = reinterpret_cast<StringDtor>(mem_00924FF4);
+    auto c_str = reinterpret_cast<StringCStr>(mem_00924FF0);
+
+    ext_00594000();
+
+    int32_t count = ext_00494830(self);
+    if (count <= 0) {
+        return;
+    }
+
+    for (int32_t idx = 0; idx < count; idx++) {
+        void* obj = ext_00495320(self, idx);
+        if (obj != nullptr) {
+            void* static_obj = ext_006690D0();
+
+            uint8_t anim[0x194];
+            ext_005ABD70(anim);
+            *reinterpret_cast<uintptr_t*>(anim + 0x00) = reinterpret_cast<uintptr_t>(&mem_0093F004);
+            *reinterpret_cast<uintptr_t*>(anim + 0x04) = reinterpret_cast<uintptr_t>(&mem_0093EFBC);
+            *reinterpret_cast<uintptr_t*>(anim + 0x08) = reinterpret_cast<uintptr_t>(&mem_0093EF7C);
+            *reinterpret_cast<uintptr_t*>(anim + 0x0C) = reinterpret_cast<uintptr_t>(&mem_0093EF2C);
+            *reinterpret_cast<uintptr_t*>(anim + 0x150) = reinterpret_cast<uintptr_t>(&mem_0093EF18);
+
+            uint8_t tmp_key[0x1C];
+            ctor_cstr(tmp_key, *reinterpret_cast<const char**>(&mem_00A34644));
+
+            uint8_t base_dir_str[0x1C];
+            ext_00669180(static_obj, base_dir_str, tmp_key);
+            dtor(tmp_key);
+
+            uintptr_t loader[4];
+            loader[0] = reinterpret_cast<uintptr_t>(&mem_0093EB28);
+            loader[1] = reinterpret_cast<uintptr_t>(anim);
+            loader[2] = 0;
+            loader[3] = 0;
+
+            uint8_t elem_buf[0x1C];
+            void* elem_str = ext_004950B0(self, elem_buf, idx);
+
+            uint8_t s1[0x1C];
+            uint8_t s2[0x1C];
+            uint8_t s3[0x1C];
+            uint8_t s4[0x1C];
+
+            void* p1 = plus_cstr(s1, base_dir_str, reinterpret_cast<const char*>(&mem_0092B4B0));
+            void* p2 = plus_str(s2, p1, elem_str);
+            void* p3 = plus_cstr(s3, p2, reinterpret_cast<const char*>(&mem_0092AB70));
+            void* p4 = plus_str(s4, p3, &mem_00B59208);
+
+            uintptr_t* vtbl = reinterpret_cast<uintptr_t*>(loader[0]);
+            auto load_fn = reinterpret_cast<LoaderLoadFn>(vtbl[8]);
+            load_fn(loader, c_str(p4), 0);
+
+            dtor(s4);
+            dtor(s3);
+            dtor(s2);
+            dtor(s1);
+            dtor(elem_buf);
+
+            ext_004964F0(self, obj, anim);
+
+            loader[0] = reinterpret_cast<uintptr_t>(&mem_0093EB28);
+            ext_0065C660(loader);
+
+            dtor(base_dir_str);
+            dtor(anim + 0x170);
+            ext_006A6D5C(anim + 0xF4, 8, 7, reinterpret_cast<void*>(0x00401CC0));
+            ext_0065F2A0(anim + 0xE4);
+            ext_005877B0(anim);
+        }
+
+        count = ext_00494830(self);
+    }
+}
+} // namespace lift_004969D0
