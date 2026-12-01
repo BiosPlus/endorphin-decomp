@@ -3855,3 +3855,32 @@ void* __thiscall fn_006128F0(void* self, const void* other) {
     return self;
 }
 } // namespace lift_006128F0
+
+// [0x00612270]
+namespace lift_00612270 {
+// Imported/lifted callees (original asm called these directly).
+extern void ext_00661980(void* self);
+extern void* ext_005B5780(void* self, uint32_t selector);
+extern void* ext_005B5BA0(void* self, const void* other);
+extern void ext_00610D70(void* self);
+
+// @name Unknown::ctor_00612270
+// @class Unknown
+// @summary Constructs an Unknown: runs the base ctor, installs vtable 0x00972DDC, constructs the member object at +0x08 with selector 0x10, copy-constructs the sub-object at +0x54 from +0x08, stores the stack argument at +0xBC, sets +0xB8 to 0x7FFFFFFF, runs the defaults initializer, and returns this. SEH frame setup/teardown omitted.
+// @field Unknown +0x00 uint32_t vptr
+// @field Unknown +0x08 uint8_t field_0x08
+// @field Unknown +0x54 uint8_t field_0x54
+// @field Unknown +0xB8 int32_t field_0xB8
+// @field Unknown +0xBC uint32_t field_0xBC
+void* fn_00612270(void* self, uint32_t arg) {
+    ext_00661980(self);
+    lift_field<uint32_t>(self, 0x00) = 0x00972DDCu;
+    void* member = reinterpret_cast<uint8_t*>(self) + 0x08;
+    ext_005B5780(member, 0x10u);
+    ext_005B5BA0(reinterpret_cast<uint8_t*>(self) + 0x54, member);
+    lift_field<int32_t>(self, 0xB8) = 0x7FFFFFFF;
+    lift_field<uint32_t>(self, 0xBC) = arg;
+    ext_00610D70(self);
+    return self;
+}
+} // namespace lift_00612270
