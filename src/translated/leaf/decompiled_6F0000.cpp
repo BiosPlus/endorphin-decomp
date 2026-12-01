@@ -7309,3 +7309,83 @@ uint8_t __cdecl sub_006FB5C0(void* arg0, int32_t arg1, void* arg2, int32_t arg3,
     return ext_006FAF30(arg0, resolved0, arg2, resolved1, arg4);
 }
 } // namespace lift_006FB5C0
+
+// [0x006FBF10]
+namespace lift_006FBF10 {
+// @name Unknown::linkMatchingSlotToTarget_006FBF10
+// @class Unknown
+// @summary Finds a matching 12-byte record for arg0, dispatches notifications via ext_006FBDB0/ext_006FBD30, and links nodes via ext_006FAF30.
+// @field Unknown +0x10 void* field_0x10
+// @field Unknown +0x14 int32_t field_0x14
+// @field Unknown +0x18 int32_t field_0x18
+
+
+extern bool __cdecl ext_006FBDB0(void* chainA, void* chainB, void* ownerA, void* ownerB, int mode, void* payload);
+extern uint8_t __thiscall ext_006FBD30(void* self, uint32_t index);
+extern uint8_t __cdecl ext_006FAF30(void* arg0, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4);
+
+static uint32_t readSlotPayload(void* obj, int32_t slotIdx) {
+    uint8_t* base = lift_field<uint8_t*>(obj, 0x10);
+    uint8_t* entry = base + slotIdx * 12;
+    uint32_t* rec = lift_field<uint32_t*>(entry, 0x4);
+    if (rec != nullptr && rec[0] == lift_field<uint32_t>(entry, 0x0)) {
+        return rec[1];
+    }
+    return 0;
+}
+
+uint8_t __thiscall fn_006FBF10(void* self, void* arg0, void* arg1, int32_t arg2) {
+    int32_t start = lift_field<int32_t>(self, 0x14);
+    int32_t count = lift_field<int32_t>(self, 0x18);
+    int32_t idx = start + count - 1;
+    if (idx < start) {
+        return 0;
+    }
+
+    uint8_t* base = lift_field<uint8_t*>(self, 0x10);
+    uint8_t* entry = base + idx * 12;
+
+    uint32_t targetKey = 0;
+    uint32_t targetRec = 0;
+    if (arg0 != nullptr) {
+        uint32_t* rec = lift_field<uint32_t*>(arg0, 0x4);
+        targetRec = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(rec));
+        targetKey = rec[0];
+    }
+
+    int32_t foundOffset = -1;
+    while (idx >= start) {
+        if (lift_field<uint32_t>(entry, 0x0) == targetKey &&
+            lift_field<uint32_t>(entry, 0x4) == targetRec) {
+            foundOffset = idx - start;
+            break;
+        }
+        idx--;
+        entry -= 12;
+    }
+
+    if (foundOffset == -1) {
+        return 0;
+    }
+
+    ext_006FBDB0(arg0, self, arg0, self, 0x0c, arg1);
+
+    uint8_t result = 0;
+    if (ext_006FBD30(self, static_cast<uint32_t>(foundOffset)) != 0) {
+        uint32_t otherPayload = 0;
+        if (arg2 >= 0 && arg2 < lift_field<int32_t>(arg1, 0x14)) {
+            otherPayload = readSlotPayload(arg1, arg2);
+        }
+
+        uint32_t selfPayload = 0;
+        if (foundOffset < lift_field<int32_t>(self, 0x18)) {
+            selfPayload = readSlotPayload(self, start + foundOffset);
+        }
+
+        result = ext_006FAF30(self, selfPayload, arg1, otherPayload, 0);
+    }
+
+    ext_006FBDB0(arg0, self, arg0, self, 0x0d, arg1);
+    return result;
+}
+} // namespace lift_006FBF10
