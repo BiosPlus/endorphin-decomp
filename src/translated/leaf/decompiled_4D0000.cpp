@@ -3536,3 +3536,57 @@ void fn_004DA090(void* self) {
     ext_0065C650(lock);
 }
 } // namespace lift_004DA090
+
+// [0x004DBD90]
+namespace lift_004DBD90 {
+// @name Unknown::guardedRebuild_004DBD90
+// @class Unknown
+// @summary Flushes pending children if flagged, stores an argument, and rebuilds the named-object list under a critical section with a re-entrancy guard on the global object.
+// @field Unknown +0x168 void* field_0x168
+// @field Unknown +0x18C void* field_0x18c
+// @field Unknown +0x440 void* field_0x440
+
+
+extern uint32_t mem_00AD89B4;
+
+extern void* ext_00468180(void);
+extern void* ext_00594000(void);
+extern void ext_004DA060(void* self);
+extern void ext_00472350(void* self);
+extern void ext_0065C640(void* self);
+extern void ext_004DB070(void* self, void* arg1);
+extern void ext_0065C650(void* self);
+extern void ext_0046F930(void* self);
+
+void fn_004DBD90(void* self, void* arg1) {
+    if (lift_field<void*>(self, 0x18C) != nullptr) {
+        ext_004DA060(self);
+    }
+    lift_field<void*>(self, 0x440) = arg1;
+
+    void* esi = lift_field<void*>(ext_00468180(), 0x14);
+    if (esi != nullptr) {
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(esi, 0x153) = 1;
+            ext_00472350(esi);
+        }
+        mem_00AD89B4 += 1;
+    }
+
+    void* global_obj = ext_00594000();
+    void* obj258 = lift_field<void*>(global_obj, 0x258);
+    void* edi = (*reinterpret_cast<void* (**)(void*)>(lift_field<uint8_t*>(obj258, 0x00) + 0x1D8))(obj258);
+    ext_0065C640(edi);
+
+    ext_004DB070(self, lift_field<void*>(self, 0x168));
+    ext_0065C650(edi);
+
+    if (esi != nullptr) {
+        mem_00AD89B4 -= 1;
+        if (mem_00AD89B4 == 0) {
+            lift_field<uint8_t>(esi, 0x153) = 0;
+            ext_0046F930(esi);
+        }
+    }
+}
+} // namespace lift_004DBD90
