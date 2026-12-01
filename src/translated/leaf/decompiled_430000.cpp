@@ -12796,3 +12796,59 @@ void fn_0043A630(void* self, int32_t arg) {
     }
 }
 } // namespace lift_0043A630
+
+// [0x00438E40] sub_00438E40 (232 bytes)
+namespace lift_00438E40 {
+// Known callee 0x0044BC40: sub_0044BC40 (Member forwarding thunk: loads subobject pointer at +0x68 and tail-calls sub_00530720.)
+extern void ext_0044BC40(void* self, void* out);
+// Known callee 0x0044BC50: sub_0044BC50 (Member forwarding thunk: loads subobject pointer at +0x68 and tail-calls sub_00530690.)
+extern void* ext_0044BC50(void* self);
+// Known callee 0x00430EF0: FindStringInArray (Linear search over an array of 28-byte std::string objects; returns the first element equal to value, or last if none match.)
+extern void* ext_00430EF0(void* first, void* last, const void* value);
+// Known callee 0x00465B30: get_global_field_0x58 (Calls ext_004658C0 and returns the int32_t field at offset +0x58.)
+extern int32_t ext_00465B30(uint32_t junk);
+// Known callee 0x00468FB0: Unknown::resolveAndForwardSelection_00468FB0 (Resolves a symbol via the active SymbolResolver vtable slot +0x18, dynamic-casts the result, and if non-null forwards it with the object's +0x2C/+0x60 fields to sub_004AF4D0.)
+extern void ext_00468FB0(void* self, uint32_t arg0);
+// Known callee 0x004026E0: std_vector_string_Tidy (Destroys all std::string elements in a vector, frees the buffer, and resets pointers to null.)
+extern void ext_004026E0(void* this_ptr);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo
+extern uint32_t mem_00925134;
+
+// @name Unknown::findAndForwardSelection_00438E40
+// @class Unknown
+// @summary Gathers a string-vector from the subobject at +0x100, searches it for the key returned by the thunk, and forwards the resolved selection when the search misses.
+// @field Unknown +0x100 void* subobject
+void fn_00438E40(void* self) {
+    struct StrVec {
+        void* begin;
+        void* end;
+        void* cap;
+    };
+
+    StrVec v{nullptr, nullptr, nullptr};
+    void* sub = lift_field<void*>(self, 0x100);
+    ext_0044BC40(sub, &v);
+
+    void* key = ext_0044BC50(sub);
+    void* begin = v.begin;
+    void* oldEnd = v.end;
+
+    auto invalid_param = []() {
+        reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+    };
+    if (reinterpret_cast<uintptr_t>(begin) > reinterpret_cast<uintptr_t>(oldEnd)) {
+        invalid_param();
+    }
+
+    v.end = begin;
+    void* found = ext_00430EF0(begin, oldEnd, key);
+
+    if (found != oldEnd) {
+        int32_t g = ext_00465B30(0u);
+        ext_00468FB0(reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(g))), 0u);
+    }
+
+    StrVec hdr{key, oldEnd, nullptr};
+    ext_004026E0(&hdr);
+}
+} // namespace lift_00438E40

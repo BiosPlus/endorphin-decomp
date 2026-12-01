@@ -3661,6 +3661,7 @@ struct Unknown_Fields {
     // +0x100 uint8_t field_0x100 (embedded sub-object; address only)  (evidence: 0x00451BE0) // CONFLICT: multiple definitions at +0x100
     // +0x100 std::string              str_0x100  (evidence: 0x0049FF90) // CONFLICT: multiple definitions at +0x100
     // +0x100 uint8_t                  subobj_0x100  (evidence: 0x004A7690) // CONFLICT: multiple definitions at +0x100
+    // +0x100 void*                    subobject  (evidence: 0x00438E40) // CONFLICT: multiple definitions at +0x100
     // +0x104 void**                   childArray  (evidence: 0x006C1BB0, 0x006C59C0) // CONFLICT: multiple definitions at +0x104
     // +0x104 void*                    child_c_slot  (evidence: 0x0058B350) // CONFLICT: multiple definitions at +0x104
     // +0x104 void*                    elements  (evidence: 0x006D4F90) // CONFLICT: multiple definitions at +0x104
