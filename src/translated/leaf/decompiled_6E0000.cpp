@@ -4846,3 +4846,64 @@ extern int64_t* __fastcall fn_006E5230(void* self, DWORD /*unused*/, int64_t* ou
     return out;
 }
 } // namespace lift_006E5230
+
+// [0x006E8A40]
+namespace lift_006E8A40 {
+void ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+void* ext_006E73B0(void* self, void* arg1, uint32_t arg2);
+void* ext_006D3560(void* self, void* arg1);
+void ext_006C5600(void* self, void* arg1, uint32_t arg2);
+
+extern uint8_t mem_00AA9570[];
+extern uint8_t mem_00AA96C0[];
+
+// @name Unknown::ctor_006E8A40
+// @class Unknown
+// @summary Constructs object: initializes six InitClampedMin1 sub-objects at +0x04..+0x7C (each with its +0x14 self-pointer), one initWithArgs sub-object at +0x94, stores vtable from sub_006D3560(arg1, 0xAA96C0), runs applyStateAndRefreshLists(result, this, 1), and returns this.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x04 uint8_t field_0x04
+// @field Unknown +0x18 void* field_0x18
+// @field Unknown +0x1C uint8_t field_0x1C
+// @field Unknown +0x30 void* field_0x30
+// @field Unknown +0x34 uint8_t field_0x34
+// @field Unknown +0x48 void* field_0x48
+// @field Unknown +0x4C uint8_t field_0x4C
+// @field Unknown +0x60 void* field_0x60
+// @field Unknown +0x64 uint8_t field_0x64
+// @field Unknown +0x78 void* field_0x78
+// @field Unknown +0x7C uint8_t field_0x7C
+// @field Unknown +0x90 void* field_0x90
+// @field Unknown +0x94 uint8_t field_0x94
+void* fn_006E8A40(void* self, void* arg1) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    *reinterpret_cast<void**>(base + 0x00) = nullptr;
+
+    ext_006D2130(base + 0x04, 0x10, 4);
+    *reinterpret_cast<void**>(base + 0x18) = base + 0x14;
+
+    ext_006D2130(base + 0x1C, 0x10, 4);
+    *reinterpret_cast<void**>(base + 0x30) = base + 0x2C;
+
+    ext_006D2130(base + 0x34, 0x10, 4);
+    *reinterpret_cast<void**>(base + 0x48) = base + 0x44;
+
+    ext_006D2130(base + 0x4C, 0x10, 4);
+    *reinterpret_cast<void**>(base + 0x60) = base + 0x5C;
+
+    ext_006D2130(base + 0x64, 0x10, 4);
+    *reinterpret_cast<void**>(base + 0x78) = base + 0x74;
+
+    ext_006D2130(base + 0x7C, 0x10, 4);
+    *reinterpret_cast<void**>(base + 0x90) = base + 0x8C;
+
+    ext_006E73B0(base + 0x94, mem_00AA9570, 0x11);
+
+    void* result = ext_006D3560(arg1, mem_00AA96C0);
+    *reinterpret_cast<void**>(base + 0x00) = result;
+
+    ext_006C5600(result, self, 1);
+
+    return self;
+}
+} // namespace lift_006E8A40
