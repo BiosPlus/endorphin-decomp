@@ -1452,3 +1452,46 @@ bool fn_0075B350(void* self, void* arg) {
     return true;
 }
 } // namespace lift_0075B350
+
+// [0x0075D2E0] sub_0075D2E0 (128 bytes)
+namespace lift_0075D2E0 {
+// Known callee 0x006C2860: countChildNodes (Counts the node's child entries (resolved via global state or directly) and optionally recurses into each child.)
+extern int32_t ext_006C2860(void* self, uint32_t recursive);
+// Known callee 0x007275F0: Unknown::serializeStringRecord_007275F0 (Gated on byte +0x15: either quotes the input string into a temporary and emits it through the object at +0x10, or stores the unquoted string length/pointer and writes a 16-byte record at +0x264 indexed by +0x260; then refreshes +0xEE8/+0xEEC from +0xEE4 and optionally assigns index 11 via the subobject at +0xEF0.)
+extern void ext_007275F0(void* self, const char* text);
+// Known callee 0x006C28D0: Unknown::invokeIndexedChildEntry_006C28D0 (Fetches a child object via vfunc +0x0C, validates an indexed 12-byte slot against a global key, and forwards the matched node's payload to ext_006C1B30; returns 0 on any miss.)
+extern void* ext_006C28D0(void* self, uint32_t index);
+// Known callee 0x006BADB0: sub_006BADB0 (This-adjustor thunk: adjusts `this` by +0x4 and tail-calls sub_006E6340.)
+extern void* ext_006BADB0(void* self);
+// Known callee 0x007279A0: Unknown::writeString_007279A0 (Writes a string to the output stream in text or binary mode, updating line column/chunk stats and checking for stream errors.)
+extern void ext_007279A0(void* self, void* text);
+// Known callee 0x007283B0: Unknown::conditionalRefresh_007283B0 (If the getter at this+0xEF0 returns a value <= -1 and the object at +0x10 reports true via vslot 11, clears +0x25C, and if vslot 12 returns nonzero calls assignStringByIndex on this+0xEF0 with index 11.)
+extern void ext_007283B0(void* self);
+extern const char mem_00AAD8F4[];
+
+// @name Unknown::emitChildrenRecords_0075D2E0
+// @class Unknown
+// @summary Emits the "Children" key through the stream at +0xAC, writes one string record per child node, refreshes stream state, and returns true.
+// @field Unknown +0xAC void* field_0xAC
+uint8_t fn_0075D2E0(void* self, void* node) {
+    if (ext_006C2860(node, 0) == 0) {
+        return 1;
+    }
+
+    void* stream = lift_field<void*>(self, 0xAC);
+    ext_007275F0(static_cast<char*>(stream) + 4, mem_00AAD8F4);
+
+    int32_t i = 0;
+    if (ext_006C2860(node, 0) > 0) {
+        do {
+            void* child = ext_006C28D0(node, static_cast<uint32_t>(i));
+            void* text = ext_006BADB0(child);
+            ext_007279A0(static_cast<char*>(lift_field<void*>(self, 0xAC)) + 4, text);
+            ++i;
+        } while (i < ext_006C2860(node, 0));
+    }
+
+    ext_007283B0(static_cast<char*>(lift_field<void*>(self, 0xAC)) + 4);
+    return 1;
+}
+} // namespace lift_0075D2E0
