@@ -4049,6 +4049,7 @@ struct Unknown_Fields {
     // +0x16C float                    field_0x16c  (evidence: 0x004E5990, 0x004E5C40, 0x007C5760, 0x007C9950) // CONFLICT: multiple definitions at +0x16C
     // +0x16C uint32_t                 field_0x16c  (evidence: 0x00564F10, 0x006A8800, 0x00798330, 0x00798570, 0x0079B160) // CONFLICT: multiple definitions at +0x16C
     // +0x16C uint32_t[3]              field_0x16c  (evidence: 0x0048B9E0) // CONFLICT: multiple definitions at +0x16C
+    // +0x16C uint8_t                  field_0x16c  (evidence: 0x0055E2D0) // CONFLICT: multiple definitions at +0x16C
     // +0x16C uint8_t[272]             field_0x16c  (evidence: 0x00566BF0) // CONFLICT: multiple definitions at +0x16C
     // +0x16C void**                   m_items  (evidence: 0x00764930) // CONFLICT: multiple definitions at +0x16C
     // +0x16C void*                    ownedPointer  (evidence: 0x005C83D0) // CONFLICT: multiple definitions at +0x16C

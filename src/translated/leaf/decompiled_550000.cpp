@@ -10152,3 +10152,81 @@ void* __thiscall fn_005519A0(void* self, uint32_t a1, uint32_t a2, uint32_t a3) 
     return self;
 }
 } // namespace lift_005519A0
+
+// [0x0055E2D0] sub_0055E2D0 (443 bytes)
+namespace lift_0055E2D0 {
+// Known callee 0x006D2370: object constructor for a 0x20-byte block (thiscall, no stack args).
+extern void __thiscall ext_006D2370(void* self);
+// Known callee 0x0067DAD0: in-place transform of a 3x3 float matrix (stdcall, one pointer arg).
+extern void __stdcall ext_0067DAD0(float* mat);
+// Known callee 0x00694B60: EulerAnglesFromHMatrixReordered (mat in ecx, order and out on the stack).
+extern void __fastcall ext_00694B60(const float* mat, void* edx_unused, int order, float* out);
+// Known callee 0x00553290: scaleVec3ByUnitMode_00553290 (thiscall; stack: out, x, y, z; returns out).
+extern float* __thiscall ext_00553290(void* self, float* out, float x, float y, float z);
+// Callee 0x00553230 (unlifted): same thiscall shape as 0x00553290; used to scale the Euler angles.
+extern float* __thiscall ext_00553230(void* self, float* out, float x, float y, float z);
+// Known callee 0x006D23F0: Unknown::GetAddressAt8 (thiscall, one stack arg; returns this + 8 * index).
+extern uint32_t __thiscall ext_006D23F0(uint32_t self, uint32_t index);
+// Known callee 0x006C3280: sub_006C3280 (thiscall; ecx = target, one stack arg = 0x20-byte block).
+extern void __thiscall ext_006C3280(void* self, void* block);
+// Known callee 0x006C3210: Unknown::forwardSixFieldsIfKeyed_006C3210 (thiscall; same shape as 0x006C3280).
+extern void __thiscall ext_006C3210(void* self, void* block);
+// Known callee 0x006D80A0: empty destructor stub (thiscall, no stack args).
+extern void __thiscall ext_006D80A0(void* self);
+
+// @name Unknown::writeScaledPoseKeys_0055E2D0
+// @class Unknown
+// @summary Builds a 3x3 identity matrix, transforms it, converts it to Euler angles, scales the position (from arg1+0x30..0x38) and the angles through this+0x16c, stores both as doubles into two local 0x20-byte blocks, then forwards those blocks to arg2 via ext_006C3280 and ext_006C3210.
+// @field Unknown +0x16c uint8_t field_0x16c
+void fn_0055E2D0(void* self, void* arg1, void* arg2) {
+    uint8_t* const self_bytes = reinterpret_cast<uint8_t*>(self);
+    const uint8_t* const src = reinterpret_cast<const uint8_t*>(arg1);
+
+    // Two local 0x20-byte blocks, constructed and later forwarded to arg2.
+    alignas(8) uint8_t block_pos[0x20];
+    alignas(8) uint8_t block_ang[0x20];
+    ext_006D2370(block_pos);
+    ext_006D2370(block_ang);
+
+    // Position vector from arg1+0x30..0x38.
+    float pos[3] = {
+        lift_field<float>(src, 0x30),
+        lift_field<float>(src, 0x34),
+        lift_field<float>(src, 0x38),
+    };
+
+    // Identity 3x3 matrix, transformed in place, then converted to Euler angles.
+    float mat[9] = {
+        1.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 1.0f,
+    };
+    ext_0067DAD0(mat);
+    float euler[3] = {0.0f, 0.0f, 0.0f};
+    ext_00694B60(mat, nullptr, 0, euler);
+
+    // Scale position and angles through the sub-object at this+0x16c.
+    float pos_scratch[3] = {0.0f, 0.0f, 0.0f};
+    float* pos_scaled = ext_00553290(self_bytes + 0x16c, pos_scratch, pos[0], pos[1], pos[2]);
+    const float posR[3] = {pos_scaled[0], pos_scaled[1], pos_scaled[2]};
+
+    float ang_scratch[3] = {0.0f, 0.0f, 0.0f};
+    float* ang_scaled = ext_00553230(self_bytes + 0x16c, ang_scratch, euler[0], euler[1], euler[2]);
+    const float angR[3] = {ang_scaled[0], ang_scaled[1], ang_scaled[2]};
+
+    // Store each component as a double at element k of both blocks.
+    for (uint32_t k = 0; k < 3; ++k) {
+        const uint32_t p_pos = ext_006D23F0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(block_pos)), k);
+        *reinterpret_cast<double*>(static_cast<uintptr_t>(p_pos)) = static_cast<double>(posR[k]);
+
+        const uint32_t p_ang = ext_006D23F0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(block_ang)), k);
+        *reinterpret_cast<double*>(static_cast<uintptr_t>(p_ang)) = static_cast<double>(angR[k]);
+    }
+
+    // Forward both blocks to arg2, then run the (empty) destructors.
+    ext_006C3280(arg2, block_ang);
+    ext_006C3210(arg2, block_pos);
+    ext_006D80A0(block_ang);
+    ext_006D80A0(block_pos);
+}
+} // namespace lift_0055E2D0
