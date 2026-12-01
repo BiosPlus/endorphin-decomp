@@ -10460,3 +10460,101 @@ void __thiscall fn_00401520(void* self) {
     ext_0065C650(lock);
 }
 } // namespace lift_00401520
+
+// [0x004037C0]
+namespace lift_004037C0 {
+extern uint32_t mem_00924FE0; // MSVCP80 std::string::basic_string(const std::string&)
+extern uint32_t mem_00924FDC; // MSVCP80 std::string::operator=(const std::string&)
+extern uint32_t mem_00924FF4; // MSVCP80 std::string::~basic_string()
+extern uint32_t mem_00924FE4; // MSVCP80 std::string::basic_string(const char*)
+extern uint32_t mem_00924FF0; // MSVCP80 std::string::c_str()
+extern char mem_00929650[];   // .rdata string literal
+
+extern void* __cdecl ext_00662B20(void* dst, void* src);
+extern void* __cdecl ext_00662650(void* out_str, const void* arg1, const void* arg2, int32_t arg3, int32_t arg4);
+extern void* __thiscall ext_00403160(void* self, uint32_t index);
+extern void __thiscall ext_00529190(void* self, void* dib, const char* filename, int32_t flag);
+extern void __stdcall ext_006A5E60(const char* text, uint32_t type, uint32_t helpId);
+
+using StrCopyCtorFn = void(__thiscall*)(void* obj, const void* src);
+using StrCCharCtorFn = void(__thiscall*)(void* obj, const char* s);
+using StrAssignFn = void*(__thiscall*)(void* obj, const void* src);
+using StrDtorFn = void(__thiscall*)(void* obj);
+using StrCStrFn = const char*(__thiscall*)(const void* obj);
+
+using ProgressSetPosFn = void(__thiscall*)(void* obj, uint32_t pos);
+using ProgressSetRangeFn = void(__thiscall*)(void* obj, uint32_t minVal, uint32_t maxVal);
+
+static inline void* slotPtr(const uint32_t* addr) {
+    return *reinterpret_cast<void* const*>(addr);
+}
+
+// @name ExportDibsToBmpSequence
+// @summary Exports a sequence of DIB frames as indexed BMP files into a target directory with progress reporting and error handling.
+// @field Unknown +0x4a8 uint32_t field_0x4a8
+// @field Unknown +0x580 void* field_0x580
+void __thiscall fn_004037C0(void* self, const void* dirPath) {
+    alignas(4) char strDir[0x1c];
+    alignas(4) char strFile[0x1c];
+    alignas(4) char tmpStr1[0x1c];
+    alignas(4) char tmpStr2[0x1c];
+    char dibWriter[4];
+
+    auto strCopyCtor = reinterpret_cast<StrCopyCtorFn>(slotPtr(&mem_00924FE0));
+    auto strCCharCtor = reinterpret_cast<StrCCharCtorFn>(slotPtr(&mem_00924FE4));
+    auto strAssign = reinterpret_cast<StrAssignFn>(slotPtr(&mem_00924FDC));
+    auto strDtor = reinterpret_cast<StrDtorFn>(slotPtr(&mem_00924FF4));
+    auto strCStr = reinterpret_cast<StrCStrFn>(slotPtr(&mem_00924FF0));
+
+    strCopyCtor(strDir, dirPath);
+    void* dirWithSlash = ext_00662B20(tmpStr1, strDir);
+    strAssign(strDir, dirWithSlash);
+    strDtor(tmpStr1);
+
+    void* progress = lift_field<void*>(self, 0x580);
+    uint32_t count = lift_field<uint32_t>(self, 0x4a8);
+    if (progress != nullptr) {
+        void** vtable = *reinterpret_cast<void***>(progress);
+        reinterpret_cast<ProgressSetRangeFn>(vtable[2])(progress, 0, count);
+    }
+
+    for (uint32_t i = 0; i < lift_field<uint32_t>(self, 0x4a8); ++i) {
+        strCopyCtor(strFile, dirPath);
+        void* fileWithSlash = ext_00662B20(tmpStr1, strFile);
+        strAssign(strFile, fileWithSlash);
+        strDtor(tmpStr1);
+
+        strCCharCtor(tmpStr1, mem_00929650);
+        void* formatted = ext_00662650(tmpStr2, strFile, tmpStr1, static_cast<int32_t>(i), 4);
+        strAssign(strFile, formatted);
+        strDtor(tmpStr2);
+        strDtor(tmpStr1);
+
+        try {
+            const char* filename = strCStr(strFile);
+            void* dib = ext_00403160(self, i);
+            ext_00529190(dibWriter, dib, filename, 1);
+        } catch (const char* excObj) {
+            const char* msg = strCStr(excObj + 0x0c);
+            ext_006A5E60(msg, 0, 0);
+            strDtor(strFile);
+            strDtor(strDir);
+            return;
+        } catch (...) {
+            strDtor(strFile);
+            strDtor(strDir);
+            return;
+        }
+
+        void* curProgress = lift_field<void*>(self, 0x580);
+        if (curProgress != nullptr) {
+            void** vtable = *reinterpret_cast<void***>(curProgress);
+            reinterpret_cast<ProgressSetPosFn>(vtable[1])(curProgress, i);
+        }
+
+        strDtor(strFile);
+    }
+
+    strDtor(strDir);
+}
+} // namespace lift_004037C0
