@@ -9200,3 +9200,281 @@ DWORD fn_00467780(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5) 
     return esi;
 }
 } // namespace lift_00467780
+
+// [0x004650B0]
+namespace lift_004650B0 {
+// @name handleMouseFocusCapture
+// @summary Handles mouse button up/down messages by updating focus, window capture, and dispatching action 0 or 1.
+// @field Unknown +0x04 uint32_t message
+// @field Unknown +0x20 void* m_hWnd
+// @field Unknown +0x38 uint32_t field_0x38
+// @field Unknown +0x40 void** field_0x40
+// @field Unknown +0x44 void** field_0x44
+// @field Unknown +0x100 void* field_0x100
+
+
+extern void* ext_0052EE00(void);
+extern bool __thiscall ext_004646A0(void* self);
+extern int32_t __thiscall ext_004646B0(void* self);
+extern void __thiscall ext_00530D80(void* self, int32_t action);
+extern void* __stdcall ext_006A5E00(void* hwnd);
+
+extern void (__cdecl *mem_00925134)(void);
+extern int32_t (__stdcall *mem_009256E0)(void);
+extern void* (__stdcall *mem_00925654)(void);
+extern int32_t (__stdcall *mem_00925694)(void* hwnd, uint32_t msg, uintptr_t wparam, intptr_t lparam);
+extern void* (__stdcall *mem_009256D8)(void* hwnd);
+extern void* mem_00ACDB40;
+
+void __thiscall fn_004650B0(void* self, void* msg) {
+    uint32_t message = lift_field<uint32_t>(msg, 0x04);
+    if (message != 0x202 && message != 0x201 &&
+        message != 0x208 && message != 0x207 &&
+        message != 0x205 && message != 0x204) {
+        return;
+    }
+
+    void* mgr = ext_0052EE00();
+    void* (__thiscall *getObj)(void*) = lift_field<void* (__thiscall *)(void*)>(
+        *reinterpret_cast<void**>(mgr), 0xB4);
+    void* esi = getObj(mgr);
+    if (!esi) {
+        return;
+    }
+
+    uint32_t begin = lift_field<uint32_t>(esi, 0x40);
+    if (begin == 0 || ((static_cast<int32_t>(lift_field<uint32_t>(esi, 0x44) - begin)) >> 2) == 0) {
+        mem_00925134();
+    }
+
+    void* ebp = *reinterpret_cast<void**>(lift_field<uintptr_t>(esi, 0x40));
+    if (!ebp) {
+        return;
+    }
+
+    bool key4 = ext_004646A0(self);
+    int32_t altMouse = ext_004646B0(self);
+
+    if (!key4 && static_cast<uint8_t>(altMouse) == 0) {
+        if (lift_field<uint32_t>(esi, 0x38) != 0) {
+            return;
+        }
+        ext_00530D80(esi, 1);
+        void (__thiscall *vfn18)(void*, int32_t) = lift_field<void (__thiscall *)(void*, int32_t)>(
+            *reinterpret_cast<void**>(ebp), 0x18);
+        vfn18(ebp, 0);
+        mem_009256E0();
+        return;
+    }
+
+    void* focusHwnd = mem_00925654();
+    void* focusWnd = ext_006A5E00(focusHwnd);
+    if (focusWnd) {
+        void* hwnd = lift_field<void*>(focusWnd, 0x20);
+        int32_t dlgCode = mem_00925694(hwnd, 0x87, 0, 0);
+        if (static_cast<int8_t>(dlgCode & 0xFF) < 0) {
+            return;
+        }
+        void* hwnd2 = lift_field<void*>(focusWnd, 0x20);
+        int32_t dlgCode2 = mem_00925694(hwnd2, 0x87, 0, 0);
+        if ((dlgCode2 & 0x04) != 0) {
+            return;
+        }
+    }
+
+    void* globalObj = mem_00ACDB40;
+    void* innerObj = lift_field<void*>(globalObj, 0x100);
+    void* captureHwnd = lift_field<void*>(innerObj, 0x20);
+    void* prevCapture = mem_009256D8(captureHwnd);
+    ext_006A5E00(prevCapture);
+    ext_00530D80(esi, 0);
+    void (__thiscall *vfn18)(void*, int32_t) = lift_field<void (__thiscall *)(void*, int32_t)>(
+        *reinterpret_cast<void**>(ebp), 0x18);
+    vfn18(ebp, 1);
+}
+} // namespace lift_004650B0
+
+// [0x00467AC0] sub_00467AC0 (1084 bytes)
+namespace lift_00467AC0 {
+extern void ext_006A5F68(); // thunk_MFC80_ord_385 (CFileDialog::CFileDialog)
+extern void ext_006A6B08(); // thunk_MFC80_ord_3056 (CFileDialog::GetOFN)
+extern void ext_004673E0(); // sub_004673E0
+extern void ext_006A5EDE(); // thunk_MFC80_ord_1084
+extern void ext_006A6532(); // thunk_MFC80_ord_3109
+extern void ext_006A6328(); // thunk_MFC80_ord_6305
+extern void ext_006690D0(); // getStaticObject_00B59548
+extern void ext_00669180(); // Unknown::copyIndexed3EntryString_00669180
+extern void ext_006A60EE(); // thunk_MFC80_ord_1185
+extern void ext_00430FC0(); // formatPathToStdString
+extern void ext_006A5F62(); // thunk_MFC80_ord_2021 (CFileDialog::DoModal)
+extern void ext_006A5F5C(); // thunk_MFC80_ord_3088 (CFileDialog::GetPathName)
+extern void ext_00467670(); // saveRecentDirectory_00467670
+extern void ext_006A5F56(); // thunk_MFC80_ord_630 (CFileDialog::~CFileDialog)
+
+extern int mem_009242FC; // MFC80!ord_310 (CString::CString())
+extern int mem_00924648; // MFC80!ord_4035 (CString::LoadStringA)
+extern int mem_00924B80; // MFC80!ord_907 (CString::operator+=)
+extern int mem_00924B7C; // MFC80!ord_908 (CString::operator+= char)
+extern int mem_00924518; // MFC80!ord_911 (CString::operator+= const char*)
+extern int mem_00924300; // MFC80!ord_876 (CString::operator const char*)
+extern int mem_00924558; // MFC80!ord_2468 (CString::GetBuffer)
+extern int mem_00924554; // MFC80!ord_5403 (CString::ReleaseBuffer)
+extern int mem_009242F0; // MFC80!ord_304 (CString::CString(const char*))
+extern int mem_009242F4; // MFC80!ord_578 (CString::~CString)
+
+extern int mem_00924FE4; // MSVCP80 std::string::basic_string(const char*)
+extern int mem_00924FF0; // MSVCP80 std::string::c_str()
+extern int mem_00924FD4; // MSVCP80 std::string::operator=(const char*)
+extern int mem_00924FDC; // MSVCP80 std::string::operator=(const std::string&)
+extern int mem_00924FF4; // MSVCP80 std::string::~basic_string()
+
+extern int mem_0093A06C;
+extern int mem_0093A068;
+extern int mem_0093A0A8;
+
+extern char mem_0092AB7C;
+extern char mem_00928B5D;
+extern char mem_0092D580;
+
+namespace {
+
+template <typename R, typename... A>
+inline R call_iat(int& slot, A... args) {
+    using Fn = R (*)(A...);
+    return reinterpret_cast<Fn>(*reinterpret_cast<void**>(&slot))(args...);
+}
+
+template <typename R, typename... A>
+inline R call_ext(void (*fn)(), A... args) {
+    using Fn = R (*)(A...);
+    return reinterpret_cast<Fn>(fn)(args...);
+}
+
+struct FilterNode {
+    FilterNode* next;
+    uint32_t field_0x04;
+    void* entry;
+};
+
+} // namespace
+
+// @name Unknown::showFileDialog_00467AC0
+// @class Unknown
+// @summary Displays a file dialog with a constructed filter list and optionally saves the selected directory.
+// @field Unknown +0x08 FilterNode* filterListHead
+int __thiscall fn_00467AC0(void* self, void* outPathCStr, uint32_t /*unused*/, uint32_t ofnFlags, int bOpenFileDialog, const char* singleFilter) {
+    uint8_t fileDlg[0x200];
+    uint8_t cstrFilter[16];
+    uint8_t cstrTitle[16];
+    uint8_t cstrAllFiles[16];
+    uint8_t cstrTemp[16];
+    uint8_t stdStrInitialDir[32];
+    uint8_t stdStrKey[32];
+    uint8_t stdStrResult[32];
+
+    call_ext<void>(ext_006A5F68, fileDlg, bOpenFileDialog, 0, 0, 6, 0, 0, 0);
+    call_iat<void>(mem_009242FC, cstrFilter);
+    call_iat<void>(mem_00924648, cstrFilter, bOpenFileDialog);
+
+    void* ofn = call_ext<void*>(ext_006A6B08, fileDlg);
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(ofn) + 0x34) |= ofnFlags;
+
+    call_iat<void>(mem_009242FC, cstrTitle);
+    call_iat<void>(mem_009242FC, cstrFilter);
+
+    if (singleFilter != nullptr) {
+        void* ofnPtr = call_ext<void*>(ext_006A6B08, fileDlg);
+        call_ext<void>(ext_004673E0, cstrTitle, ofnPtr, singleFilter, cstrFilter);
+    } else {
+        FilterNode* node = lift_field<FilterNode*>(self, 0x08);
+        uint32_t isFirst = 1;
+        while (node != nullptr) {
+            if (node == nullptr) {
+                call_ext<void>(ext_006A60EE);
+            }
+            void* entry = node->entry;
+            node = node->next;
+            void* firstArg = isFirst ? static_cast<void*>(cstrFilter) : nullptr;
+            void* ofnPtr = call_ext<void*>(ext_006A6B08, fileDlg);
+            call_ext<void>(ext_004673E0, cstrTitle, ofnPtr, entry, firstArg);
+            isFirst = 0;
+        }
+    }
+
+    call_iat<void>(mem_009242FC, cstrAllFiles);
+    call_iat<void>(mem_00924648, cstrAllFiles, 0xF002);
+    call_iat<void>(mem_00924B80, cstrTitle, cstrAllFiles);
+    call_iat<void>(mem_00924B7C, cstrTitle, 0);
+    call_iat<void>(mem_00924518, cstrTitle, &mem_0092AB7C);
+    call_iat<void>(mem_00924B7C, cstrTitle, 0);
+
+    void* ofn1 = call_ext<void*>(ext_006A6B08, fileDlg);
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(ofn1) + 0x14) += 1;
+    const char* filterStr = call_iat<const char*>(mem_00924300, cstrFilter);
+    void* ofn2 = call_ext<void*>(ext_006A6B08, fileDlg);
+    *reinterpret_cast<const char**>(reinterpret_cast<uint8_t*>(ofn2) + 0x0C) = filterStr;
+
+    const char* titleStr = call_iat<const char*>(mem_00924300, cstrTitle);
+    void* ofn3 = call_ext<void*>(ext_006A6B08, fileDlg);
+    *reinterpret_cast<const char**>(reinterpret_cast<uint8_t*>(ofn3) + 0x30) = titleStr;
+
+    void* outBuf = call_iat<void*>(mem_00924558, outPathCStr, 0x104);
+    void* ofn4 = call_ext<void*>(ext_006A6B08, fileDlg);
+    *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(ofn4) + 0x1C) = outBuf;
+
+    call_iat<void>(mem_00924FE4, stdStrInitialDir, &mem_00928B5D);
+
+    void* app = call_ext<void*>(ext_006A5EDE);
+    void* appField = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(app) + 0x04);
+    int checkRes = call_ext<int>(ext_006A6532, appField, mem_0093A068, mem_0093A06C, 1);
+    if (checkRes == 1) {
+        void* app2 = call_ext<void*>(ext_006A5EDE);
+        void* appField2 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(app2) + 0x04);
+        call_ext<void>(ext_006A6328, appField2, mem_0093A068, mem_0093A06C, 0);
+
+        call_iat<void>(mem_00924FE4, stdStrKey, &mem_0092D580);
+        void* staticObj = call_ext<void*>(ext_006690D0);
+        void* resStr = call_ext<void*>(ext_00669180, staticObj, stdStrResult, stdStrKey);
+        const char* cStr = call_iat<const char*>(mem_00924FF0, resStr);
+        call_iat<void>(mem_00924FD4, stdStrInitialDir, cStr);
+        call_iat<void>(mem_00924FF4, stdStrResult);
+        call_iat<void>(mem_00924FF4, stdStrKey);
+    } else {
+        call_iat<void>(mem_009242F0, cstrTemp, mem_0093A0A8);
+        void* resStr = call_ext<void*>(ext_00430FC0, self, stdStrResult, cstrTemp);
+        call_iat<void>(mem_00924FDC, stdStrInitialDir, resStr);
+        call_iat<void>(mem_00924FF4, stdStrResult);
+        call_iat<void>(mem_009242F4, cstrTemp);
+    }
+
+    const char* initialDirCStr = call_iat<const char*>(mem_00924FF0, stdStrInitialDir);
+    void* ofn5 = call_ext<void*>(ext_006A6B08, fileDlg);
+    *reinterpret_cast<const char**>(reinterpret_cast<uint8_t*>(ofn5) + 0x2C) = initialDirCStr;
+
+    int modalRes = call_ext<int>(ext_006A5F62, fileDlg);
+    call_iat<void>(mem_00924554, outPathCStr, -1);
+
+    if (modalRes == 1) {
+        call_ext<void>(ext_006A5F5C, fileDlg, cstrTemp);
+        const char* selectedPath = call_iat<const char*>(mem_00924300, cstrTemp);
+        call_iat<void>(mem_00924FE4, stdStrKey, selectedPath);
+        call_iat<void>(mem_009242F4, cstrTemp);
+
+        call_iat<void>(mem_009242F0, cstrTemp, mem_0093A0A8);
+        call_ext<void>(ext_00467670, self, cstrTemp, stdStrKey);
+        call_iat<void>(mem_009242F4, cstrTemp);
+        call_iat<void>(mem_00924FF4, stdStrKey);
+    }
+
+    int retVal = (modalRes == 1) ? 1 : 0;
+
+    call_iat<void>(mem_00924FF4, stdStrInitialDir);
+    call_iat<void>(mem_009242F4, cstrAllFiles);
+    call_iat<void>(mem_009242F4, cstrTitle);
+    call_iat<void>(mem_009242F4, cstrFilter);
+    call_iat<void>(mem_009242F4, cstrTitle); // note: 2nd CString at [esp+0x18]
+    call_ext<void>(ext_006A5F56, fileDlg);
+
+    return retVal;
+}
+} // namespace lift_00467AC0
