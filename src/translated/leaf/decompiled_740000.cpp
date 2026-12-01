@@ -3368,3 +3368,66 @@ bool __thiscall fn_0074EA30(void* self, void* smoothingGroups) {
     return true;
 }
 } // namespace lift_0074EA30
+
+// [0x00742B00]
+namespace lift_00742B00 {
+extern void* ext_006B9D10(void* self);
+extern uint8_t ext_006B9950(void* self);
+extern const char* ext_006E7460(void* self);
+extern const char* ext_00726610(void* self, const char* path);
+extern void* ext_006B9EC0(void* self, const char* s);
+extern uint8_t ext_006FE870(const char* path);
+extern void* ext_006B9D20(void* self, void* obj);
+extern void* ext_006B9D80(void* self, const char* s);
+extern void ext_006B9D70(void* self);
+
+extern const char mem_00B5D2C0[];
+
+struct PathString_00742B00 {
+    alignas(4) uint8_t data[0x4C];
+};
+
+// @name Unknown::resolveExistingPath_00742B00
+// @class Unknown
+// @summary Resolves two candidate paths relative to self+0xac+4, probes if either exists, and initializes out with the first existing or non-empty candidate (or empty string).
+// @field Unknown +0xac void* field_0xac
+void* __thiscall fn_00742B00(void* self, void* out, PathString_00742B00 arg1, PathString_00742B00 arg2) {
+    alignas(4) uint8_t local_str1[0x4C] = {};
+    alignas(4) uint8_t local_str2[0x4C] = {};
+
+    ext_006B9D10(local_str1);
+    ext_006B9D10(local_str2);
+
+    if (!ext_006B9950(&arg1)) {
+        const char* s1 = ext_006E7460(&arg1);
+        uint8_t* base_obj = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(self) + 0xac);
+        const char* resolved1 = ext_00726610(base_obj + 4, s1);
+        ext_006B9EC0(local_str1, resolved1);
+    }
+
+    if (!ext_006B9950(&arg2)) {
+        const char* s2 = ext_006E7460(&arg2);
+        uint8_t* base_obj = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(self) + 0xac);
+        const char* resolved2 = ext_00726610(base_obj + 4, s2);
+        ext_006B9EC0(local_str2, resolved2);
+    }
+
+    if (!ext_006B9950(local_str1) && ext_006FE870(ext_006E7460(local_str1))) {
+        ext_006B9D20(out, local_str1);
+    } else if (!ext_006B9950(local_str2) && ext_006FE870(ext_006E7460(local_str2))) {
+        ext_006B9D20(out, local_str2);
+    } else if (!ext_006B9950(&arg1)) {
+        ext_006B9D20(out, local_str1);
+    } else if (!ext_006B9950(&arg2)) {
+        ext_006B9D20(out, local_str2);
+    } else {
+        ext_006B9D80(out, mem_00B5D2C0);
+    }
+
+    ext_006B9D70(local_str2);
+    ext_006B9D70(local_str1);
+    ext_006B9D70(&arg1);
+    ext_006B9D70(&arg2);
+    return out;
+}
+} // namespace lift_00742B00
