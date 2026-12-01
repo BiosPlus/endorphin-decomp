@@ -7851,3 +7851,149 @@ uint32_t fn_007BCCA0(void* a1, void* a2, int32_t a3) {
     return 0;
 }
 } // namespace lift_007BCCA0
+
+// [0x007BC8B0] sub_007BC8B0 (782 bytes)
+namespace lift_007BC8B0 {
+// Known callee 0x0079B850: flushStreamBuffer (Flushes the stream write buffer, optionally applying byte lookup encoding, and resets buffer state.)
+extern uint32_t ext_0079B850(void* a1);
+
+// @name Unknown::encodeWordBitPlaneRle_007BC8B0
+// @class Unknown
+// @summary Encodes a 16-bit word array into the stream buffer as two byte planes (high byte, then low byte), emitting RLE runs of 4..129 equal masked values (header = runLen+126), short equal pairs/triples as run headers, and literal chunks of up to 127; flushes via 0x0079B850 when the buffer runs low and returns 0xFFFFFFFF if that flush fails.
+// @field Unknown +0x1cc void* encodeParams
+// @field Unknown +0x1dc int32_t bufLimit
+// @field Unknown +0x1e0 uint8_t* outCursor
+// @field Unknown +0x1e4 int32_t bufUsed
+uint32_t fn_007BC8B0(void* a1, void* a2, int32_t a3) {
+    uint8_t* self = static_cast<uint8_t*>(a1);
+    uint8_t* params = lift_field<uint8_t*>(self, 0x1CC);
+
+    // units = count / params->divisor (params+0x08), signed division
+    const int32_t units = a3 / lift_field<int32_t>(params, 0x08);
+
+    uint16_t* data;
+    if (lift_field<int32_t>(params, 0x00) == 1) {
+        data = static_cast<uint16_t*>(a2);
+    } else {
+        // Mode != 1: params->fn(params, src, units) fills a staging buffer at params+0x0C.
+        using FillFn = void (*)(void*, void*, int32_t);
+        void* staging = lift_field<void*>(params, 0x0C);
+        lift_field<FillFn>(params, 0x14)(params, a2, units);
+        data = static_cast<uint16_t*>(staging);
+    }
+
+    uint8_t* out = lift_field<uint8_t*>(self, 0x1E0);
+    int32_t remain = lift_field<int32_t>(self, 0x1DC) - lift_field<int32_t>(self, 0x1E4);
+
+    // Flush the buffer state back to self and call the flush helper.
+    auto flushAt = [&]() -> bool {
+        lift_field<uint8_t*>(self, 0x1E0) = out;
+        lift_field<int32_t>(self, 0x1E4) = lift_field<int32_t>(self, 0x1DC) - remain;
+        if (ext_0079B850(self) == 0) {
+            return false;
+        }
+        out = lift_field<uint8_t*>(self, 0x1E0);
+        remain = lift_field<int32_t>(self, 0x1DC) - lift_field<int32_t>(self, 0x1E4);
+        return true;
+    };
+
+    for (int32_t shift = 8; shift >= 0; shift -= 8) {
+        if (units <= 0) {
+            continue;
+        }
+
+        const uint32_t mask = 0xFFu << shift;
+        // Masked word as the original compares it: sign-extended from 16 bits.
+        const auto keyOf = [mask](uint16_t w) -> uint32_t {
+            return static_cast<uint32_t>(
+                static_cast<int32_t>(static_cast<int16_t>(static_cast<uint16_t>(w & mask))));
+        };
+
+        int32_t litStart = 0;
+        do {
+            // Keep at least 4 bytes of room; otherwise flush the buffer.
+            if (remain < 4) {
+                if (!flushAt()) {
+                    return 0xFFFFFFFFu;
+                }
+            }
+
+            // Scan forward from litStart for a run of equal masked values.
+            int32_t scan = litStart;
+            int32_t runCnt = 1;
+            for (;;) {
+                runCnt = 1;
+                const uint32_t key = keyOf(data[scan]);
+                while (scan + runCnt < units && (data[scan + runCnt] & mask) == key) {
+                    if (++runCnt == 0x81) {
+                        break;
+                    }
+                }
+                if (runCnt >= 4) {
+                    break;
+                }
+                // Short run: absorb into the pending literal and keep scanning.
+                scan += runCnt;
+                if (scan >= units) {
+                    break;
+                }
+            }
+
+            // Literal [litStart, scan) length; 2-3 equal leading values form a short run.
+            const int32_t litLen = scan - litStart;
+            bool pairRun = false;
+            if (litLen == 2 || litLen == 3) {
+                const uint32_t key0 = keyOf(data[litStart]);
+                if ((data[litStart + 1] & mask) == key0) {
+                    int32_t idx = litStart + 2;
+                    while (idx != scan && (data[idx] & mask) == key0) {
+                        ++idx;
+                    }
+                    pairRun = (idx == scan);
+                }
+            }
+
+            if (pairRun) {
+                *out++ = static_cast<uint8_t>(litLen + 0x7E);
+                *out++ = static_cast<uint8_t>((data[litStart] & mask) >> shift);
+                remain -= 2;
+                litStart = scan;
+            } else {
+                // Emit the pending literal in chunks of at most 127 values.
+                while (litStart < scan) {
+                    int32_t cnt = scan - litStart;
+                    if (cnt > 0x7F) {
+                        cnt = 0x7F;
+                    }
+                    if (remain < cnt + 3) {
+                        if (!flushAt()) {
+                            return 0xFFFFFFFFu;
+                        }
+                    }
+                    *out++ = static_cast<uint8_t>(cnt);
+                    --remain;
+                    for (int32_t i = 0; i < cnt; ++i) {
+                        *out++ = static_cast<uint8_t>(data[litStart + i] >> shift);
+                    }
+                    remain -= cnt;
+                    litStart += cnt;
+                }
+            }
+
+            // Emit the run found at scan (length 4..129).
+            if (runCnt >= 4) {
+                *out++ = static_cast<uint8_t>(runCnt + 0x7E);
+                *out++ = static_cast<uint8_t>(data[scan] >> shift);
+                remain -= 2;
+                litStart = scan + runCnt;
+            } else {
+                litStart = scan;
+            }
+        } while (litStart < units);
+    }
+
+    lift_field<uint8_t*>(self, 0x1E0) = out;
+    lift_field<int32_t>(self, 0x1E4) = lift_field<int32_t>(self, 0x1DC) - remain;
+    return 0;
+}
+} // namespace lift_007BC8B0
