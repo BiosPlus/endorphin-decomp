@@ -5436,3 +5436,18 @@ void __thiscall fn_005E1090(void* self, void* out) {
     outF[14] = invW * outF[14] + w * mat[14];
 }
 } // namespace lift_005E1090
+
+// [0x005E2280] sub_005E2280 (57 bytes)
+namespace lift_005E2280 {
+extern void* __thiscall ext_005E1E10(void* self, float* out);
+extern void __thiscall ext_005E1F70(void* self, const float* param);
+
+// @name Unknown::setZTransformFromParam_005E2280
+// @summary Zero a 3-float vector, pass it to 005E1E10, then set its Z component to value and pass it to 005E1F70.
+void __thiscall fn_005E2280(void* self, float value) {
+    float vec[3] = {0.0f, 0.0f, 0.0f};
+    ext_005E1E10(self, vec);
+    vec[2] = value;
+    ext_005E1F70(self, vec);
+}
+} // namespace lift_005E2280
