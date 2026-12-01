@@ -4626,3 +4626,31 @@ void __thiscall fn_004F1670(void* self, const void* arg1, void* arg2) {
     }
 }
 } // namespace lift_004F1670
+
+// [0x004F2750]
+namespace lift_004F2750 {
+void __thiscall ext_004F1670(void* self, const void* arg1, void* arg2);
+void __thiscall ext_004F1FF0(void* self);
+void __thiscall ext_004F2590(void* self);
+
+// @name Unknown::initializeBindings_004F2750
+// @class Unknown
+// @summary Validates that the 8-byte-element vector in arg1 has more than 1 element, then rebuilds bindings, collects keys, and rebuilds items.
+bool __thiscall fn_004F2750(void* self, const void* arg1, void* arg2) {
+    const uint8_t* vec = static_cast<const uint8_t*>(arg1);
+    uint32_t begin = lift_field<uint32_t>(vec, 0x4);
+    if (begin == 0) {
+        return false;
+    }
+    uint32_t end = lift_field<uint32_t>(vec, 0x8);
+    int32_t count = static_cast<int32_t>(end - begin) >> 3;
+    if (static_cast<uint32_t>(count) <= 1) {
+        return false;
+    }
+
+    ext_004F1670(self, arg1, arg2);
+    ext_004F1FF0(self);
+    ext_004F2590(self);
+    return true;
+}
+} // namespace lift_004F2750
