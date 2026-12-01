@@ -10487,3 +10487,56 @@ uint8_t __thiscall fn_0057B1B0(void* self, void* stream, int32_t expected)
     return 0; // xor al,al
 }
 } // namespace lift_0057B1B0
+
+// [0x0057B5E0] sub_0057B5E0 (160 bytes)
+namespace lift_0057B5E0 {
+// Known callee 0x0057A770: sub_0057A770 (Auto-lifted identical-shape clone of 0x0057E9E0 (Unknown::eraseStringVectorRange).)
+void* __thiscall ext_0057A770(void* self, void* out_iter, void* first_container, void* first_ptr, void* last_container, void* last_ptr);
+// Known callee 0x0057B1B0: Unknown::readCountedRecordsFromStream_0057B1B0 (Reads a counted block of records from a std::istream; matches or appends 0xA0-byte entries and pushes one 20-byte record, returning false unless the stream check fails.)
+uint8_t __thiscall ext_0057B1B0(void* self, void* stream, int32_t expected);
+
+// std::istream::seekg(fpos) takes its position argument by value (24-byte block on the stack).
+struct SeekPosBlock {
+    int32_t offset;
+    int32_t unused_04;
+    int32_t zero_08;
+    int32_t zero_0c;
+    int32_t zero_10;
+    int32_t unused_14;
+};
+
+extern void (__thiscall* mem_00925078)(void* self, SeekPosBlock pos);
+extern void (*mem_00925134)();
+
+// @name Unknown::seekAndReadCountedRecords_0057B5E0
+// @class Unknown
+// @summary Seeks the stream to the saved position at +0x488 (returns true if it is -1), clears the record range at +0x6b4 via 0x0057A770, then re-reads counted records until the stream check fails.
+// @field Unknown +0x488 int32_t field_0x488
+// @field Unknown +0x69a int16_t field_0x69a
+// @field Unknown +0x6b8 void* field_0x6b8
+// @field Unknown +0x6bc void* field_0x6bc
+uint8_t __thiscall fn_0057B5E0(void* self, void* stream) {
+    const int32_t saved_pos = lift_field<int32_t>(self, 0x488);
+    if (saved_pos == -1) {
+        return 1;
+    }
+
+    SeekPosBlock pos{};
+    pos.offset = saved_pos;
+    mem_00925078(stream, pos);
+
+    void* const range_begin = lift_field<void*>(self, 0x6b8);
+    void* const range_end = lift_field<void*>(self, 0x6bc);
+    if (reinterpret_cast<uintptr_t>(range_begin) > reinterpret_cast<uintptr_t>(range_end)) {
+        mem_00925134();
+    }
+
+    void* const vec = static_cast<uint8_t*>(self) + 0x6b4;
+    void* out_iter[2] = {nullptr, nullptr};
+    ext_0057A770(vec, out_iter, vec, range_begin, vec, range_end);
+
+    while (!ext_0057B1B0(self, stream, static_cast<int32_t>(lift_field<int16_t>(self, 0x69a)))) {
+    }
+    return 0;
+}
+} // namespace lift_0057B5E0
