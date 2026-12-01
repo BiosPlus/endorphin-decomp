@@ -4495,3 +4495,88 @@ int32_t fn_007FB660(void** pair, void* out_ctx) {
     return 1;
 }
 } // namespace lift_007FB660
+
+// [0x007FD130] sub_007FD130 (920 bytes)
+namespace lift_007FD130 {
+// Known callee 0x007FC700: RaySlab::intersect4 (Tests a 4-way SIMD-like slab intersection against 3 axes, updating tMin/tMax and returning a 4-bit hit mask.)
+extern int ext_007FC700(const float* dir, const float* halfExtents, const float* center,
+                        float* outMin, float* outMax, float eps);
+extern int mem_00AB2CBC;
+extern int mem_00AB2CC0;
+extern int mem_00AB2CC4;
+extern int mem_00AB2CC8;
+extern int mem_00AB2CCC;
+extern int mem_00AB2CD0;
+extern int mem_00AB2CD4;
+extern int mem_00AB2CD8;
+
+// @name RaySlab::intersect4AndEmitPairs_007FD130
+// @class RaySlab
+// @summary Runs the 4-lane slab test on the four vec3 records at this, then for each passing lane appends the entry and exit points (record + tMin*dir, record + tMax*dir) to the output cursor.
+// @field RaySlab +0x00 float field_0x00
+// @field RaySlab +0x04 float field_0x04
+// @field RaySlab +0x08 float field_0x08
+// @field RaySlab +0x0C float field_0x0C
+// @field RaySlab +0x10 float field_0x10
+// @field RaySlab +0x14 float field_0x14
+// @field RaySlab +0x18 float field_0x18
+// @field RaySlab +0x1C float field_0x1C
+// @field RaySlab +0x20 float field_0x20
+// @field RaySlab +0x24 float field_0x24
+// @field RaySlab +0x28 float field_0x28
+// @field RaySlab +0x2C float field_0x2C
+//
+// Asm-level inputs: edi = this (4 vec3 records, 12-byte stride), esi = const float* dir,
+// ebx = float** outCursor, [esp+4] = const float* center (passed to callee in edx),
+// [esp+8] = float eps. Returns eax: the hit mask, or the new output cursor when lane 3 hit.
+int fn_007FD130(const float* self, const float* dir, float** outCursor, const float* center, float eps) {
+    // Initial slab bounds: tMin[0..3] = -1, tMax[0..3] = +1 (asm stores at frame[13..20]).
+    float tMin[4] = {
+        std::bit_cast<float>(mem_00AB2CBC),
+        std::bit_cast<float>(mem_00AB2CC0),
+        std::bit_cast<float>(mem_00AB2CC4),
+        std::bit_cast<float>(mem_00AB2CC8),
+    };
+    float tMax[4] = {
+        std::bit_cast<float>(mem_00AB2CCC),
+        std::bit_cast<float>(mem_00AB2CD0),
+        std::bit_cast<float>(mem_00AB2CD4),
+        std::bit_cast<float>(mem_00AB2CD8),
+    };
+
+    // Transpose the 4 records into SoA lanes: x[0..3], y[4..7], z[8..11].
+    float soa[12] = {};
+    for (int j = 0; j < 4; ++j) {
+        soa[0 + j] = self[3 * j + 0];
+        soa[4 + j] = self[3 * j + 1];
+        soa[8 + j] = self[3 * j + 2];
+    }
+
+    const int mask = ext_007FC700(dir, soa, center, tMin, tMax, eps);
+    if (mask == 0) {
+        return 0;
+    }
+
+    // For each passing lane j, append two vec3 points to the output cursor:
+    // rec[j] + tMin[j]*dir, then rec[j] + tMax[j]*dir (cursor advances 24 bytes).
+    for (int j = 0; j < 4; ++j) {
+        if ((mask & (1 << j)) == 0) {
+            continue;
+        }
+        const float* rec = self + 3 * j;
+        float* out = *outCursor;
+        *outCursor = out + 6;
+        for (int k = 0; k < 3; ++k) {
+            out[k] = rec[k] + tMin[j] * dir[k];
+        }
+        for (int k = 0; k < 3; ++k) {
+            out[3 + k] = rec[k] + tMax[j] * dir[k];
+        }
+    }
+
+    if ((mask & 8) != 0) {
+        return static_cast<int>(reinterpret_cast<std::uintptr_t>(*outCursor));
+    }
+    return mask;
+}
+} // namespace lift_007FD130
