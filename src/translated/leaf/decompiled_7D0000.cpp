@@ -6743,3 +6743,30 @@ void fn_007DBAD0(
     }
 }
 } // namespace lift_007DBAD0
+
+// [0x007DDEE0]
+namespace lift_007DDEE0 {
+// @name SweepTable::UpdateAllObjectBounds
+// @class SweepTable
+// @summary Updates bounds for all objects in the sweep table's intrusive list.
+// @field SweepTable +0xc0 void* m_objectListHead
+// @field SweepTable +0xc8 uint32_t m_objectCount
+
+
+extern void __thiscall ext_007DDA80(void* this_ptr, void* obj, float arg1);
+
+bool __thiscall fn_007DDEE0(void* this_ptr, float arg1) {
+    if (lift_field<uint32_t>(this_ptr, 0xc8) == 0) {
+        return false;
+    }
+
+    void* sentinel = reinterpret_cast<uint8_t*>(this_ptr) + 0xc0;
+    void* node = lift_field<void*>(this_ptr, 0xc0);
+    while (node != sentinel) {
+        ext_007DDA80(this_ptr, node, arg1);
+        node = *reinterpret_cast<void**>(node);
+    }
+
+    return true;
+}
+} // namespace lift_007DDEE0

@@ -20,6 +20,8 @@ struct SweepTable_Fields {
     // +0x2C  void*                    hash_table  (evidence: 0x007DDA80) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  void*                    pair_table  (evidence: 0x007DD300, 0x007DD4E0, 0x007DD6C0, 0x007DD8A0) // CONFLICT: multiple definitions at +0x2C
     // +0xA8  uint32_t                 free_lists[6]  (evidence: 0x007DDA80)
-    // +0xC8  void*                    update_callback  (evidence: 0x007DDA80)
+    // +0xC0  void*                    m_objectListHead  (evidence: 0x007DDEE0)
+    // +0xC8  uint32_t                 m_objectCount  (evidence: 0x007DDEE0) // CONFLICT: multiple definitions at +0xC8
+    // +0xC8  void*                    update_callback  (evidence: 0x007DDA80) // CONFLICT: multiple definitions at +0xC8
 };
 } // namespace lifted_layout
