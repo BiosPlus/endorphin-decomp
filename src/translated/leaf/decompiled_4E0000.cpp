@@ -7776,3 +7776,47 @@ int fn_004ED9D0(void* self) {
     return matched > 0 ? 1 : 0;
 }
 } // namespace lift_004ED9D0
+
+// [0x004EBC80]
+namespace lift_004EBC80 {
+// @name Unknown::lookupNamedStringAndDispatch_004EBC80
+// @summary Builds a local helper object, looks up the global name string in the container at arg1, then either copies the found string into arg2 and base64-decodes it (not found) or serializes the node list into arg2 (sentinel match); loads state from self via arg1 in both cases.
+
+extern void* __thiscall ext_00682860(void* self);
+extern uint32_t __thiscall ext_0063EFE0(void* self, const char* name);
+extern void __cdecl ext_004275E0(void* dst, void* obj);
+extern void __thiscall ext_006826D0(void* self, void* str);
+extern void __thiscall ext_004A1A40(void* self, void* node);
+extern void __thiscall ext_00682590(void* self);
+extern void __thiscall ext_006822D0(void* self, void* out);
+extern void __thiscall ext_006828F0(void* self);
+
+extern int mem_00AA23C8;  // global const char* name (value 0x0098CE04)
+
+void __thiscall fn_004EBC80(void* self, void* arg1, void* arg2) {
+    alignas(8) uint8_t local_obj[0x20] = {};
+
+    ext_00682860(local_obj);
+
+    const char* name = reinterpret_cast<const char*>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00AA23C8)));
+    uint32_t found = ext_0063EFE0(arg1, name);
+
+    bool bl = true;
+    if (found != 0x00B53A34u && found != 0x00B53B30u && found != 0x00B53AB0u &&
+        found != 0x00B53A70u && found != 0x00B53AF0u) {
+        ext_004275E0(arg2, reinterpret_cast<void*>(static_cast<uintptr_t>(found)));
+        ext_006826D0(local_obj + 4, arg2);
+        bl = false;
+    }
+
+    ext_004A1A40(self, arg1);
+
+    if (bl) {
+        ext_00682590(local_obj);
+        ext_006822D0(local_obj + 4, arg2);
+    }
+
+    ext_006828F0(local_obj);
+}
+} // namespace lift_004EBC80
