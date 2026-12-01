@@ -7241,3 +7241,97 @@ void fn_0058A8A0(void* self, const float* angles) {
     ext_0067E410(mat2, 0, angles);
 }
 } // namespace lift_0058A8A0
+
+// [0x0058B2A0]
+namespace lift_0058B2A0 {
+extern void __thiscall ext_00694A70(void* self, int32_t order_bits, const float* angles);
+extern void __thiscall ext_00694330(void* self, const float* src);
+
+// @name Unknown::updateQuaternionFromEuler_0058B2A0
+// @class Unknown
+// @summary Evaluates three virtual angle providers, builds an Euler rotation matrix, and converts it to a quaternion at +0x138.
+// @field Unknown +0xF4 uint8_t field_0xF4
+// @field Unknown +0xF8 void* field_0xF8
+// @field Unknown +0xFC uint8_t field_0xFC
+// @field Unknown +0x100 void* field_0x100
+// @field Unknown +0x104 uint8_t field_0x104
+// @field Unknown +0x108 void* field_0x108
+// @field Unknown +0x138 float[4] field_0x138
+void* __thiscall fn_0058B2A0(void* self) {
+    using EvalFn = float(__thiscall*)(void* provider, void* arg);
+
+    void* p2 = lift_field<void*>(self, 0x108);
+    float a2 = (*reinterpret_cast<EvalFn**>(p2))[1](p2, static_cast<uint8_t*>(self) + 0x104);
+
+    void* p1 = lift_field<void*>(self, 0x100);
+    float a1 = (*reinterpret_cast<EvalFn**>(p1))[1](p1, static_cast<uint8_t*>(self) + 0xFC);
+
+    void* p0 = lift_field<void*>(self, 0xF8);
+    float a0 = (*reinterpret_cast<EvalFn**>(p0))[1](p0, static_cast<uint8_t*>(self) + 0xF4);
+
+    float angles[3] = {a0, a1, a2};
+    float mat[9] = {
+        1.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 1.0f,
+    };
+
+    ext_00694A70(mat, 0, angles);
+
+    void* quat = static_cast<uint8_t*>(self) + 0x138;
+    ext_00694330(quat, mat);
+    return quat;
+}
+} // namespace lift_0058B2A0
+
+// [0x0058AA60] sub_0058AA60 (202 bytes)
+namespace lift_0058AA60 {
+extern int32_t ext_00594000(void);
+extern void ext_0065C640(void* self);
+extern void ext_0067E410(void* self, int32_t order_bits, const float* angles);
+extern uint32_t ext_00493F00(void* self);
+extern void* ext_00493EE0(void* self);
+extern void ext_0065C650(void* self);
+
+extern uintptr_t mem_00B40640;
+
+// @name Unknown::runLockedEulerVtableSequence_0058AA60
+// @class Unknown
+// @summary Under a CriticalSection lock from global object's +0x258 slot, queries embedded subobject at +0x04, builds a Euler matrix via ext_0067E410, applies it via vtable slot 0, dispatches slot helpers, and leaves the lock.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0xF0 uintptr_t field_0xF0
+void fn_0058AA60(void* self) {
+    void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_00594000())));
+
+    void* slot = static_cast<uint8_t*>(obj) + 0x258;
+    void* P = lift_field<void*>(obj, 0x258);
+    void* vtP = lift_field<void*>(P, 0);
+    auto getLock = reinterpret_cast<void* (*)(void*)>(lift_field<void*>(vtP, 0x1d8));
+    void* lock = getLock(P);
+
+    ext_0065C640(lock);
+
+    void* E = static_cast<uint8_t*>(self) + 0x04;
+    void* vtE = lift_field<void*>(E, 0);
+
+    alignas(4) uint8_t out[0x60] = {};
+    alignas(4) uint8_t mat[0x40] = {};
+
+    {
+        auto slot4 = reinterpret_cast<void (*)(void*, void*, uintptr_t, uintptr_t)>(lift_field<void*>(vtE, 0x10));
+        slot4(E, out, lift_field<uintptr_t>(self, 0xF0), mem_00B40640);
+    }
+
+    const float* angles = lift_field<const float*>(out, 0x48);
+    ext_0067E410(mat, 0, angles);
+
+    {
+        auto slot0 = reinterpret_cast<void (*)(void*, uintptr_t, void*, uintptr_t)>(lift_field<void*>(vtE, 0));
+        slot0(E, lift_field<uintptr_t>(self, 0xF0), mat, mem_00B40640);
+    }
+
+    ext_00493F00(slot);
+    ext_00493EE0(slot);
+    ext_0065C650(lock);
+}
+} // namespace lift_0058AA60
