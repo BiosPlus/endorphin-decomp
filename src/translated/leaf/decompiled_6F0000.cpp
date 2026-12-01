@@ -6414,3 +6414,118 @@ void fn_006FE010(void* self, void* arg) {
     ext_006FE020(self, arg);
 }
 } // namespace lift_006FE010
+
+// [0x006FE940]
+namespace lift_006FE940 {
+// @name computeRelativePath_006FE940
+// @summary Computes the relative path from a base path to a target path and stores it in out.
+
+
+    void* __thiscall ext_006B9D10(void* ecx);
+    void __thiscall ext_006B9D70(void* ecx);
+    void* __thiscall ext_006B9D80(void* ecx, const char* s);
+    void* __thiscall ext_006B9E60(void* self, void* arg);
+    void* __cdecl ext_006B9F80(void* out, void* a, void* b);
+    void* __cdecl ext_006BA040(void* out, void* a, uint32_t fillChar);
+    void* __cdecl ext_006BA0C0(void* out, void* a, const char* b);
+    uint8_t __thiscall ext_006BA780(void* self, void* other);
+    void* __cdecl ext_006FE4B0(void* out, const char* path, char keepExt);
+    void* __cdecl ext_006FE6A0(void* out, const char* src);
+    int32_t __cdecl ext_006FECE0(void* pathObj, char** outParts);
+    void* __cdecl ext_006FED50(void* out_str, const char* path);
+
+    extern uint8_t mem_00B5D2C0;
+    extern uint32_t mem_009252F0;
+    extern uint32_t mem_009251D0;
+
+namespace {
+struct PathStrObj {
+    uint8_t data[0x4C];
+};
+} // namespace
+
+void* __cdecl fn_006FE940(void* out, const char* fromPath, const char* toPath) {
+    using fullpath_fn = char* (__cdecl*)(char*, const char*, size_t);
+    using stricmp_fn = int (__cdecl*)(const char*, const char*);
+
+    char buf1[0x104];
+    char buf2[0x104];
+    std::memset(buf1, 0, sizeof(buf1));
+    std::memset(buf2, 0, sizeof(buf2));
+    buf1[0] = static_cast<char>(mem_00B5D2C0);
+    buf2[0] = static_cast<char>(mem_00B5D2C0);
+
+    auto fullpath = reinterpret_cast<fullpath_fn>(static_cast<uintptr_t>(mem_009252F0));
+    fullpath(buf1, fromPath, 0x104);
+    fullpath(buf2, toPath, 0x104);
+
+    PathStrObj obj1;
+    PathStrObj obj2;
+    PathStrObj obj3;
+    ext_006B9D10(&obj1);
+    ext_006B9D10(&obj2);
+    ext_006B9D10(&obj3);
+
+    PathStrObj root1;
+    PathStrObj root2;
+    void* r2 = ext_006FE6A0(&root2, buf2);
+    void* r1 = ext_006FE6A0(&root1, buf1);
+    uint8_t sameRoot = ext_006BA780(r1, r2);
+    ext_006B9D70(&root1);
+    ext_006B9D70(&root2);
+
+    if (sameRoot != 0) {
+        PathStrObj tmp;
+        void* d1 = ext_006FED50(&tmp, buf1);
+        ext_006B9E60(&obj1, d1);
+        ext_006B9D70(&tmp);
+
+        void* d2 = ext_006FED50(&tmp, buf2);
+        ext_006B9E60(&obj2, d2);
+        ext_006B9D70(&tmp);
+
+        char* parts1[128];
+        char* parts2[128];
+        int32_t n1 = ext_006FECE0(&obj1, parts1);
+        int32_t n2 = ext_006FECE0(&obj2, parts2);
+
+        auto stricmp_p = reinterpret_cast<stricmp_fn>(static_cast<uintptr_t>(mem_009251D0));
+        int32_t i = 0;
+        while (i < n1 && i < n2) {
+            if (stricmp_p(parts1[i], parts2[i]) != 0) {
+                break;
+            }
+            ++i;
+        }
+
+        for (int32_t k = i; k < n1; ++k) {
+            PathStrObj t;
+            void* cat = ext_006BA0C0(&t, &obj3, reinterpret_cast<const char*>(0x00AAB930));
+            ext_006B9E60(&obj3, cat);
+            ext_006B9D70(&t);
+        }
+
+        for (int32_t k = i; k < n2; ++k) {
+            PathStrObj t1;
+            PathStrObj t2;
+            void* c1 = ext_006BA0C0(&t1, &obj3, parts2[k]);
+            void* c2 = ext_006BA040(&t2, c1, '/');
+            ext_006B9E60(&obj3, c2);
+            ext_006B9D70(&t2);
+            ext_006B9D70(&t1);
+        }
+
+        PathStrObj base;
+        void* b = ext_006FE4B0(&base, buf2, 1);
+        ext_006B9F80(out, &obj3, b);
+        ext_006B9D70(&base);
+    } else {
+        ext_006B9D80(out, buf2);
+    }
+
+    ext_006B9D70(&obj3);
+    ext_006B9D70(&obj2);
+    ext_006B9D70(&obj1);
+    return out;
+}
+} // namespace lift_006FE940
