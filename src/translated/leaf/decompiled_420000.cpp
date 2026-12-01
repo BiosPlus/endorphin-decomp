@@ -5975,3 +5975,129 @@ void* __thiscall fn_0042F760(void* self, const std::string& arg1, const std::str
     return self;
 }
 } // namespace lift_0042F760
+
+// [0x00420A90] sub_00420A90 (639 bytes)
+namespace lift_00420A90 {
+// Known callee 0x0042E7B0: SearchableMap<KeyMapping, GetNameFromAttribute<KeyMapping>>::vfunc_0 (Looks up a string key in the embedded tree map; returns the node payload (node+0x28), or null if the map is empty or the key is absent.)
+extern void* ext_0042E7B0(void* self, const void* key);
+// Known callee 0x006A63F4: thunk_MFC80_ord_3879 (IAT jump thunk forwarding to MFC80!ord_3879.)
+extern void ext_006A63F4(void* self, int a0, int a1, const void* s, int a3, int a4, int a5, int a6);
+// Known callee 0x00664B20: StdStringContainsCStr (Returns true if the C string of the first std::string argument contains the C string of the second (strstr != NULL).)
+extern bool ext_00664B20(const void* a, const void* b);
+// Known callee 0x00420680: TreeIterator::increment (Advances a red-black tree iterator to the next in-order node.)
+extern void ext_00420680(void* self);
+// Known callee 0x006A6406: thunk_MFC80_ord_5871 (IAT jump thunk forwarding to MFC80!ord_5871.)
+extern void ext_006A6406(void* self, int a0, int a1, int a2);
+extern int mem_00925694;
+extern int mem_00924FC0;
+extern int mem_00924FF0;
+extern int mem_00925134;
+extern int mem_00924FC4;
+extern int mem_00925668;
+
+// Reads the function pointer stored in an IAT slot (mem_ symbols are slot addresses).
+static inline void* slot_value(const int* slot) {
+    return *reinterpret_cast<void* const*>(slot);
+}
+
+// MSVCP80 std::string helpers, called through their IAT slots.
+static inline const char* string_c_str(const void* s) {
+    return reinterpret_cast<const char* (__thiscall*)(const void*)>(slot_value(&mem_00924FF0))(s);
+}
+
+static inline bool string_eq_cstr(const void* s, const char* c) {
+    return reinterpret_cast<bool (__cdecl*)(const void*, const char*)>(slot_value(&mem_00924FC0))(s, c);
+}
+
+static inline bool string_eq_string(const void* a, const void* b) {
+    return reinterpret_cast<bool (__cdecl*)(const void*, const void*)>(slot_value(&mem_00924FC4))(a, b);
+}
+
+// _invalid_parameter_noinfo (MSVCR80), used for iterator sanity checks.
+static inline void invalid_parameter() {
+    reinterpret_cast<void (*)()>(slot_value(&mem_00925134))();
+}
+
+static inline const void* imm_ptr(uintptr_t addr) {
+    return reinterpret_cast<const void*>(addr);
+}
+
+// @name Unknown::selectMatchingEntry_00420A90
+// @class Unknown
+// @summary Looks up two fixed keys in an embedded string map, picks the entry whose text matches the argument, notifies the window and redraws it.
+// @field Unknown +0x74 void* field_0x74
+// @field Unknown +0x94 HWND field_0x94
+// @field Unknown +0xc8 void* field_0xc8
+void fn_00420A90(void* self, const void* arg) {
+    using SendMessageFn = intptr_t (__stdcall*)(void*, unsigned, uintptr_t, intptr_t);
+    using RedrawWindowFn = int (__stdcall*)(void*, const void*, void*, unsigned);
+
+    void* hwnd = lift_field<void*>(self, 0x94);
+    reinterpret_cast<SendMessageFn>(slot_value(&mem_00925694))(hwnd, 0x1009, 0, 0);
+
+    // Embedded map lives at [self+0xc8] + 0x24.
+    void* map = static_cast<uint8_t*>(lift_field<void*>(self, 0xc8)) + 0x24;
+
+    int32_t counter = -1; // local [esp+0x10]
+    int32_t result = 0;   // local [esp+0x14]
+
+    // First key.
+    void* node1 = ext_0042E7B0(map, imm_ptr(0x00ACDAB0));
+    if (node1 != nullptr) {
+        counter = 0;
+        const void* str = static_cast<uint8_t*>(node1) + 0x14;
+        ext_006A63F4(static_cast<uint8_t*>(self) + 0x74, 3, 0, string_c_str(str), 0, 0, 0, 0);
+        if (string_eq_cstr(arg, string_c_str(str))) {
+            result = 0;
+        }
+    }
+
+    // Second key.
+    void* node2 = ext_0042E7B0(map, imm_ptr(0x00ACDACC));
+    if (node2 != nullptr) {
+        counter += 1;
+        const void* str = static_cast<uint8_t*>(node2) + 0x14;
+        ext_006A63F4(static_cast<uint8_t*>(self) + 0x74, 3, counter, string_c_str(str), 0, 0, 0, 0);
+        if (string_eq_cstr(arg, string_c_str(str))) {
+            result = counter;
+        }
+    }
+
+    // Walk the tree: header is the value at map+8, first element is *header.
+    void* header = lift_field<void*>(map, 0x8);
+    void* it = lift_field<void*>(header, 0x0);
+    while (it != header) {
+        if (it == nullptr) {
+            invalid_parameter();
+        }
+        const void* str = static_cast<uint8_t*>(it) + 0x0c;
+
+        int32_t idx = 0;
+        if (ext_00664B20(str, imm_ptr(0x00ACCBE4))) {
+            idx = 1;
+        } else if (ext_00664B20(str, imm_ptr(0x00ACCC00))) {
+            idx = 2;
+        } else if (ext_00664B20(str, imm_ptr(0x00ACCC1C))) {
+            idx = 3;
+        } else if (ext_00664B20(str, imm_ptr(0x00ACCC38))) {
+            idx = 4;
+        } else if (ext_00664B20(str, imm_ptr(0x00ACCC54))) {
+            idx = 5;
+        }
+
+        if (idx != 0) {
+            counter += 1;
+            ext_006A63F4(static_cast<uint8_t*>(self) + 0x74, 3, counter, string_c_str(str), 0, 0, idx, 0);
+            if (string_eq_string(str, arg)) {
+                result = idx;
+            }
+        }
+
+        ext_00420680(&it);
+    }
+
+    ext_006A6406(static_cast<uint8_t*>(self) + 0x74, result, 2, 3);
+    reinterpret_cast<SendMessageFn>(slot_value(&mem_00925694))(hwnd, 0x1013, result, 0);
+    reinterpret_cast<RedrawWindowFn>(slot_value(&mem_00925668))(hwnd, nullptr, nullptr, 0x105);
+}
+} // namespace lift_00420A90
