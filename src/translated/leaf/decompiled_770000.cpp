@@ -2937,3 +2937,58 @@ void fn_00777D10(void* self, void* arg) {
     ext_007283B0(lift_field<uint8_t*>(self, 0xAC) + 4);
 }
 } // namespace lift_00777D10
+
+// [0x007790E0]
+namespace lift_007790E0 {
+extern void ext_007275F0(void* self, uint32_t arg);
+extern void ext_00727C80(void* self, int32_t val);
+extern void ext_007283B0(void* self);
+extern void ext_007279A0(void* self, uint32_t v);
+extern int64_t ext_006E9AE0(void* self);
+extern uint32_t ext_006D59B0(void* self, uint32_t index);
+extern int32_t ext_006E7460(void* self);
+extern void* ext_006B9D80(void* self, const char* s);
+extern void ext_0072FD70(void* self);
+
+// @name Unknown::writeSerializedRecordSequence_007790E0
+// @class Unknown
+// @summary Writes a sequence of tagged fields and indexed string records from arg to the subobject at this+0xAC+4.
+// @field Unknown +0xAC void* field_0xAC
+bool fn_007790E0(void* self, void* arg) {
+    void* sub = lift_field<uint8_t*>(self, 0xAC) + 4;
+    ext_007275F0(sub, 0x00AACD0Cu);
+    ext_00727C80(sub, 0x65);
+    ext_007283B0(sub);
+
+    sub = lift_field<uint8_t*>(self, 0xAC) + 4;
+    ext_007275F0(sub, 0x00AA8E74u);
+    ext_007279A0(sub, 0x00AAEFC8u);
+    ext_007283B0(sub);
+
+    int32_t val = static_cast<int32_t>(ext_006E9AE0(arg));
+    sub = lift_field<uint8_t*>(self, 0xAC) + 4;
+    ext_007275F0(sub, 0x00AAD450u);
+    ext_00727C80(sub, val);
+    ext_007283B0(sub);
+
+    sub = lift_field<uint8_t*>(self, 0xAC) + 4;
+    ext_007275F0(sub, 0x00AACD68u);
+    ext_00727C80(sub, 0x64);
+    ext_007283B0(sub);
+
+    ext_007275F0(lift_field<uint8_t*>(self, 0xAC) + 4, 0x00AAD440u);
+
+    uint8_t* list_ptr = static_cast<uint8_t*>(arg) + 0x0C;
+    for (int32_t i = 0; i < lift_field<int32_t>(arg, 0x0C); ++i) {
+        uint32_t elem_addr = ext_006D59B0(list_ptr, static_cast<uint32_t>(i));
+        void* elem = *reinterpret_cast<void**>(static_cast<uintptr_t>(elem_addr));
+        int32_t str_val = ext_006E7460(elem);
+        uint8_t temp[0x4C];
+        ext_006B9D80(temp, reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(str_val))));
+        ext_0072FD70(lift_field<uint8_t*>(self, 0xAC) + 4);
+    }
+
+    ext_007283B0(lift_field<uint8_t*>(self, 0xAC) + 4);
+    return true;
+}
+} // namespace lift_007790E0
