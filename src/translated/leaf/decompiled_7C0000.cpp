@@ -7071,3 +7071,86 @@ void fn_007CE5E0(void* self,
     colC[n + 2] = fltMax;
 }
 } // namespace lift_007CE5E0
+
+// [0x007CB050] sub_007CB050 (809 bytes)
+namespace lift_007CB050 {
+// Known callee 0x007D5AE0: loadDwordFromPtrArg (Returns the 32-bit value stored at the address passed as the first (cdecl) argument.)
+extern uint32_t ext_007D5AE0(void* p);
+// Known callee 0x007D48A0: ReturnZeroWord (Returns zero in the low 16 bits of the result register (xor ax, ax; ret).)
+extern uint32_t ext_007D48A0();
+// Known callee 0x007CA280: Vec3ComponentMinNanToA (Componentwise select of three floats: out[i] = (a[i] > b[i]) ? b[i] : a[i]; ties and unordered (NaN) pick a.)
+extern void ext_007CA280(void* a, void* b, void* out);
+// Known callee 0x007CB8D0: vec3_ComponentwiseMax (Stores componentwise max of two float[3] vectors (a at edx, b at ecx) into out (esi); NaN in b yields b.)
+extern void ext_007CB8D0(void* a, void* b, void* out);
+
+// @name computeAxisProjectionPair_007CB050
+// @summary Writes two 3-float vector results into self+0x08 and self+0x14 from a pointer chain (ext_007D5AE0/ext_007D48A0) and an optional second vec3 triple c; returns 1.
+// @field Unknown +0x08 float field_0x08
+// @field Unknown +0x0C float field_0x0C
+// @field Unknown +0x10 float field_0x10
+// @field Unknown +0x14 float field_0x14
+// @field Unknown +0x18 float field_0x18
+// @field Unknown +0x1C float field_0x1C
+int fn_007CB050(void* self, void* c) {
+    // 1.0f - t*t clamped: sqrt(t) when t > 0, else 0 (NaN also yields 0, matching the x87 fcom branch).
+    auto sqrtOrZero = [](float t) -> float { return t > 0.0f ? std::sqrt(t) : 0.0f; };
+
+    // edi = 32-bit value from ext_007D5AE0(self); ebx = eax from ext_007D48A0().
+    void* q = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D5AE0(self)));
+    void* b = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D48A0()));
+
+    const float q10 = lift_field<float>(q, 0x10);
+    const float q14 = lift_field<float>(q, 0x14);
+
+    const float bx = lift_field<float>(b, 0x20);
+    const float by = lift_field<float>(b, 0x24);
+    const float bz = lift_field<float>(b, 0x28);
+    const float b30 = lift_field<float>(b, 0x30);
+    const float b34 = lift_field<float>(b, 0x34);
+    const float b38 = lift_field<float>(b, 0x38);
+
+    const float c10 = sqrtOrZero(1.0f - bx * bx);
+    const float c18 = sqrtOrZero(1.0f - by * by);
+    const float c20 = sqrtOrZero(1.0f - bz * bz);
+
+    const float d0 = std::fabs(bx) * q14 + q10 * c10;
+    const float d1 = std::fabs(by) * q14 + q10 * c18;
+    const float d2 = std::fabs(bz) * q14 + q10 * c20;
+
+    lift_field<float>(self, 0x08) = b30 - d0;
+    lift_field<float>(self, 0x0C) = b34 - d1;
+    lift_field<float>(self, 0x10) = b38 - d2;
+    lift_field<float>(self, 0x14) = d0 + b30;
+    lift_field<float>(self, 0x18) = d1 + b34;
+    lift_field<float>(self, 0x1C) = d2 + b38;
+
+    // Second pass only when the optional pointer argument is non-null.
+    if (c != nullptr) {
+        const float cu = lift_field<float>(c, 0x20);
+        const float cv = lift_field<float>(c, 0x24);
+        const float cw = lift_field<float>(c, 0x28);
+
+        const float m0 = sqrtOrZero(1.0f - cu * cu);
+        const float m1 = sqrtOrZero(1.0f - cv * cv);
+        const float m2 = sqrtOrZero(1.0f - cw * cw);
+
+        const float e0 = std::fabs(cu) * q14 + q10 * m0;
+        const float e1 = std::fabs(cv) * q14 + q10 * m1;
+        const float e2 = std::fabs(cw) * q14 + q10 * m2;
+
+        const float c30 = lift_field<float>(c, 0x30);
+        const float c34 = lift_field<float>(c, 0x34);
+        const float c38 = lift_field<float>(c, 0x38);
+
+        float g[3] = {c30 - e0, c34 - e1, c38 - e2};
+        float f[3] = {e0 + c30, e1 + c34, e2 + c38};
+
+        // a = edx = self+0x08, b = ecx = g, out = esi = self+0x08
+        ext_007CA280(static_cast<uint8_t*>(self) + 0x08, g, static_cast<uint8_t*>(self) + 0x08);
+        // a = edx = self+0x14, b = ecx = f, out = esi = self+0x14
+        ext_007CB8D0(static_cast<uint8_t*>(self) + 0x14, f, static_cast<uint8_t*>(self) + 0x14);
+    }
+
+    return 1;
+}
+} // namespace lift_007CB050
