@@ -3778,3 +3778,43 @@ void fn_00610D70(void* self) {
     lift_field<float>(obj, 0xAC) = v2;
 }
 } // namespace lift_00610D70
+
+// [0x00612030] sub_00612030 (148 bytes)
+namespace lift_00612030 {
+// Known callee 0x00661980: setVtable_0093BFB4 (Stores the vtable address 0x0093BFB4 into the first dword of the object pointed to by this.)
+extern void ext_00661980(void* self);
+// Known callee 0x005B5780: Unknown::ctor_005B5780 (Constructs the owned object at +0x20 from a selector; returns this.)
+extern void* ext_005B5780(void* self, uint32_t selector);
+// Known callee 0x00610C10: Unknown::ResetAndSetDefaults_00610C10 (Thiscall initializer for flag, inline array and float defaults.)
+extern void ext_00610C10(void* self);
+// Known callee 0x005B18E0: AssignStringAndSetFlag (Copy-assigns the std::string argument into this+0x28 and sets the byte flag at this+0x04 to 1.)
+extern void ext_005B18E0(void* self, const std::string& src);
+// IAT slots for MSVCP80 std::string ctor/dtor (replaced by std::string below).
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+// .rdata C string literal pushed as the argument to the original std::string ctor.
+extern int mem_00934AE0;
+
+// @name Unknown::ctor_00612030
+// @class Unknown
+// @summary Derived ctor: runs base ctor, installs vtable 0x00972D84, builds child at +0x20 with selector 0x12, zeroes +0x6C, resets defaults, assigns a string literal into +0x20 with flag 2, returns this.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x20 uint8_t field_0x20
+// @field Unknown +0x6C uint32_t field_0x6C
+void* fn_00612030(void* self) {
+    ext_00661980(self);
+    lift_field<uint32_t>(self, 0x00) = 0x00972D84u;
+
+    uint8_t* sub = reinterpret_cast<uint8_t*>(self) + 0x20;
+    ext_005B5780(sub, 0x12);
+
+    lift_field<uint32_t>(self, 0x6C) = 0;
+    ext_00610C10(self);
+
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+    std::string tmp(reinterpret_cast<const char*>(&mem_00934AE0));
+    ext_005B18E0(sub, tmp);
+    return self;
+}
+} // namespace lift_00612030
