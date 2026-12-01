@@ -4446,3 +4446,33 @@ extern bool __thiscall fn_0073A4B0(void* self, void* arg0, uint32_t arg1) {
     return result != 0;
 }
 } // namespace lift_0073A4B0
+
+// [0x00736D80] sub_00736D80 (160 bytes)
+namespace lift_00736D80 {
+extern uint32_t __thiscall ext_00726B40(void* self, uint32_t key, uint32_t defaultValue);
+extern void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+extern uint8_t __thiscall ext_0079CD60(void* self, void* list, void* factory);
+extern void __thiscall ext_00742E60(void* self, void* arg0);
+extern void __thiscall ext_006D2160(void* self);
+
+// @name Unknown::loadPropertiesAndInherit_00736D80
+// @class Unknown
+// @summary Fetches a key on the +0xAC subobject, loads properties into a temporary list using arg0's +0xF4 factory, inherits items into arg0, and cleans up the list.
+// @field Unknown +0xAC void* field_0xAC
+// @field Unknown +0xF4 void* field_0xF4
+uint8_t __thiscall fn_00736D80(void* self, void* arg0) {
+    uint8_t* subobj = lift_field<uint8_t*>(self, 0xAC);
+    ext_00726B40(subobj + 4, 0xAACD0Cu, 0x64u);
+
+    alignas(8) uint8_t listBuf[0x18];
+    void* list = listBuf;
+    ext_006D2130(list, 0x10, 4);
+    *reinterpret_cast<void**>(listBuf + 0x14) = listBuf + 0x10;
+
+    void* factory = lift_field<void*>(arg0, 0xF4);
+    ext_0079CD60(subobj, list, factory);
+    ext_00742E60(self, arg0);
+    ext_006D2160(list);
+    return 1;
+}
+} // namespace lift_00736D80
