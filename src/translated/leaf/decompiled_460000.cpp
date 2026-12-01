@@ -9741,3 +9741,104 @@ extern void __thiscall fn_00462030(void* self) {
     ext_0040BF20(cleanupDummy);
 }
 } // namespace lift_00462030
+
+// [0x00469200] sub_00469200 (453 bytes)
+namespace lift_00469200 {
+// @name sub_00469200
+// @summary Locks critical section, acquires animation/node context, runs paired-object walker, rebuilds node matcher, and unlocks.
+// @field unknown +0x10 uint8_t field_0x10
+// @field unknown +0x14 void* field_0x14
+// @field unknown +0x34 uint32_t field_0x34
+// @field unknown +0x38 void* field_0x38
+
+
+extern void __thiscall ext_0065C640(void* self);
+extern void __thiscall ext_0065C650(void* self);
+extern void* __thiscall ext_00468660(void* self);
+extern int32_t __cdecl ext_00594000(void);
+extern void* __thiscall ext_006AD940(void* self);
+extern void* __thiscall ext_0052F600(void* self);
+extern void* __thiscall ext_00666320(void* self, void* arg1, const void* arg2);
+extern void __thiscall ext_005AFB30(void* self, void* arg0, uint32_t arg1, void* arg2, void* arg3);
+extern void __thiscall ext_005B0310(void* self, void* arg0);
+extern void __thiscall ext_005AE4C0(void* self);
+extern void __thiscall ext_005AF820(void* self);
+extern void __thiscall ext_005AFD70(void* self);
+extern void __fastcall ext_006667D0(void* self);
+extern void __thiscall ext_00493D30(void* self);
+extern void __thiscall ext_0059C7A0(void* self);
+extern void* __fastcall ext_00493EE0(void* ecx);
+
+extern uint8_t mem_0093A4C0[];
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+uint8_t __thiscall fn_00469200(void* self, void* arg0) {
+    using GetLockFn = void* (__thiscall*)(void* self);
+    using VFuncD4Fn = void (__thiscall*)(void* self);
+    using VFunc0Fn = void (__thiscall*)(void* self);
+    using StringCtorCStrFn = void (__thiscall*)(void* self, const char* str);
+    using StringDtorFn = void (__thiscall*)(void* self);
+
+    void* f14 = lift_field<void*>(self, 0x14);
+    void* lock_owner = lift_field<void*>(f14, 0x30);
+    void** lock_vtable = *reinterpret_cast<void***>(lock_owner);
+    void* lock = reinterpret_cast<GetLockFn>(lock_vtable[0x1d8 / 4])(lock_owner);
+    ext_0065C640(lock);
+
+    if (lift_field<uint8_t>(self, 0x10) == 0) {
+        ext_0065C650(lock);
+        return 0;
+    }
+
+    void* obj = ext_00468660(self);
+    void** obj_vtable = *reinterpret_cast<void***>(obj);
+    reinterpret_cast<VFuncD4Fn>(obj_vtable[0xd4 / 4])(obj);
+
+    uint8_t* global_obj = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_00594000()));
+    void* anim_mgr = ext_006AD940(lift_field<void*>(global_obj, 0x26c));
+    void* anim_data = ext_0052F600(anim_mgr);
+    if (!anim_data) {
+        ext_0065C650(lock);
+        return 0;
+    }
+
+    uint8_t local_str[28] = {};
+    (*reinterpret_cast<StringCtorCStrFn*>(&mem_00924FE4))(local_str, reinterpret_cast<const char*>(mem_0093A4C0));
+
+    uint8_t local_obj[16] = {};
+    ext_00666320(local_obj, lift_field<void*>(self, 0x38), local_str);
+
+    (*reinterpret_cast<StringDtorFn*>(&mem_00924FF4))(local_str);
+
+    uint8_t* f14_bytes = lift_field<uint8_t*>(self, 0x14);
+    uint8_t* f34_ptr = lift_field<uint8_t*>(f14_bytes, 0x34) + 0x10;
+    uint8_t local_ctx[0x220] = {};
+    ext_005AFB30(local_ctx, arg0, lift_field<uint32_t>(self, 0x34), lift_field<void*>(self, 0x38), f34_ptr);
+    ext_005B0310(local_ctx, anim_data);
+    ext_005AE4C0(local_ctx);
+    ext_005AF820(local_ctx);
+    ext_005AFD70(local_ctx);
+
+    ext_006667D0(local_obj);
+
+    void** self_vtable = *reinterpret_cast<void***>(self);
+    reinterpret_cast<VFunc0Fn>(self_vtable[0])(self);
+
+    global_obj = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_00594000()));
+    void* matcher = ext_006AD940(lift_field<void*>(global_obj, 0x26c));
+    ext_00493D30(matcher);
+
+    self_vtable = *reinterpret_cast<void***>(self);
+    reinterpret_cast<VFunc0Fn>(self_vtable[0])(self);
+
+    global_obj = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_00594000()));
+    ext_0059C7A0(global_obj);
+
+    global_obj = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_00594000()));
+    ext_00493EE0(global_obj + 0x258);
+
+    ext_0065C650(lock);
+    return 1;
+}
+} // namespace lift_00469200
