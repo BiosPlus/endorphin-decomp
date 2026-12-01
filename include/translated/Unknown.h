@@ -2343,6 +2343,7 @@ struct Unknown_Fields {
     // +0x48  uint8_t* field_0x48 (pointer to sub-object; +0x1B4 is passed to pen lookup)  (evidence: 0x004426E0) // CONFLICT: multiple definitions at +0x48
     // +0x48  uint8_t* field_0x48 (pointer to sub-object; +0x1B4 is passed to the pen lookup)  (evidence: 0x004425C0) // CONFLICT: multiple definitions at +0x48
     // +0x48  uint8_t[0x18]            node_0x48  (evidence: 0x007C8F80) // CONFLICT: multiple definitions at +0x48
+    // +0x48  void*                    ownerRef  (evidence: 0x005C8900) // CONFLICT: multiple definitions at +0x48
     // +0x48  void*                    quadric  (evidence: 0x0053BA10, 0x0053C060) // CONFLICT: multiple definitions at +0x48
     // +0x48  uint8_t                  record  (evidence: 0x0060C570) // CONFLICT: multiple definitions at +0x48
     // +0x48  void*                    secondaryObject  (evidence: 0x005B5A70) // CONFLICT: multiple definitions at +0x48
