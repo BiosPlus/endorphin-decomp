@@ -8,9 +8,10 @@
 // Recovered field layout for HullNode:
 namespace lifted_layout {
 struct HullNode_Fields {
-    // +0x0   float*                   point  (evidence: 0x007F6880)
-    // +0x4   float                    weight  (evidence: 0x007F6880)
-    // +0x8   HullNode*                next  (evidence: 0x007F6880)
-    // +0xC   HullNode*                prev  (evidence: 0x007F6880)
+    // +0x0   float*                   point  (evidence: 0x007F6880) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint8_t*                 point  (evidence: 0x007F6AB0) // CONFLICT: multiple definitions at +0x0
+    // +0x4   float                    weight  (evidence: 0x007F6880, 0x007F6AB0)
+    // +0x8   HullNode*                next  (evidence: 0x007F6880, 0x007F6AB0)
+    // +0xC   HullNode*                prev  (evidence: 0x007F6880, 0x007F6AB0)
 };
 } // namespace lifted_layout

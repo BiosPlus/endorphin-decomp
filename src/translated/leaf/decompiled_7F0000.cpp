@@ -5702,3 +5702,229 @@ int fn_007F8550(void* pair, float dt, void* outResult) {
     return (bestT < dt) ? 1 : 0;
 }
 } // namespace lift_007F8550
+
+// [0x007F6AB0]
+namespace lift_007F6AB0 {
+// @name buildConvexHull2D
+// @summary Builds a 2D convex hull (projected along normal) up to maxHullPoints, optionally prioritizing flagged points.
+// @field FreeList +0x00 void* base
+// @field FreeList +0x04 HullNode* head
+// @field FreeList +0x0C int32_t count
+// @field HullNode +0x00 uint8_t* point
+// @field HullNode +0x04 float weight
+// @field HullNode +0x08 HullNode* next
+// @field HullNode +0x0C HullNode* prev
+// @field HullPoint +0x18 float score
+// @field HullPoint +0x1C uint16_t flags
+
+
+void ext_006A6EC0();
+void ext_006A745E();
+void ext_007F67C0(void* self, int count);
+void* ext_007F6810(void* self, uint32_t value);
+uint8_t ext_007F66D0(const float* a, const float* b, float threshold);
+void* ext_007F6830(void* node, void* newNode);
+float ext_007F6750(const float* a, const float* b, const float* c, const float* d);
+void ext_007F6880(void* freeList, const uint8_t* point, const float* normal);
+void ext_007F6850(void* freeList, void* node);
+
+static const uint32_t mem_00AA7E40 = 0xBB40E64Eu;
+static const double mem_009453D8 = 9.999999747378752e-05;
+static const float mem_0099D148 = 3.4028234663852886e+38f; // 0x7F7FFFFF
+
+struct HullNode {
+    uint8_t* point;
+    float weight;
+    HullNode* next;
+    HullNode* prev;
+};
+
+struct HullFreeList {
+    void* base;
+    HullNode* head;
+    uint32_t field_0x08;
+    int32_t count;
+};
+
+static inline float distSq3(const float* a, const float* b) {
+    float dx = a[0] - b[0];
+    float dy = a[1] - b[1];
+    float dz = a[2] - b[2];
+    return dx * dx + dy * dy + dz * dz;
+}
+
+int __cdecl fn_007F6AB0(
+    const float* normal,
+    uint8_t* points,
+    int numPoints,
+    uint8_t* outPoints,
+    int maxHullPoints,
+    int prioritizeFlag,
+    float threshold)
+{
+    (void)ext_006A6EC0;
+    (void)ext_006A745E;
+    (void)mem_00AA7E40;
+
+    float eps = (float)((double)threshold * mem_009453D8);
+
+    std::vector<uint8_t> pool((size_t)(maxHullPoints + 1) * 16);
+    HullFreeList freeList{};
+    freeList.base = pool.data();
+    ext_007F67C0(&freeList, maxHullPoints + 1);
+
+    HullNode* head = (HullNode*)ext_007F6810(&freeList, (uint32_t)(uintptr_t)points);
+    freeList.head = head;
+    head->prev = head;
+    head->next = head;
+
+    int i = 1;
+    if (maxHullPoints != 1) {
+        while (i < numPoints) {
+            if (!ext_007F66D0((const float*)(points + i * 0x28), (const float*)head->point, threshold)) {
+                break;
+            }
+            i++;
+        }
+
+        if (i != numPoints) {
+            HullNode* second = (HullNode*)ext_007F6810(&freeList, (uint32_t)(uintptr_t)(points + i * 0x28));
+            i++;
+            ext_007F6830(head, second);
+
+            if (i != numPoints && maxHullPoints != 2) {
+                while (i < numPoints) {
+                    uint8_t* pt = points + i * 0x28;
+                    float vol = ext_007F6750(
+                        (const float*)head->point,
+                        (const float*)second->point,
+                        (const float*)pt,
+                        normal);
+
+                    if (vol > eps) {
+                        HullNode* third = (HullNode*)ext_007F6810(&freeList, (uint32_t)(uintptr_t)pt);
+                        i++;
+                        ext_007F6830(second, third);
+                        third->weight = vol;
+                        second->weight = vol;
+                        head->weight = vol;
+                        break;
+                    } else if (vol < -eps) {
+                        HullNode* third = (HullNode*)ext_007F6810(&freeList, (uint32_t)(uintptr_t)pt);
+                        i++;
+                        ext_007F6830(head, third);
+                        float negVol = -vol;
+                        third->weight = negVol;
+                        second->weight = negVol;
+                        head->weight = negVol;
+                        break;
+                    } else {
+                        float d12 = distSq3((const float*)head->point, (const float*)second->point);
+                        float d1p = distSq3((const float*)head->point, (const float*)pt);
+                        if (d1p > d12) {
+                            second->point = pt;
+                        } else {
+                            float d2p = distSq3((const float*)second->point, (const float*)pt);
+                            if (d2p > d12) {
+                                head->point = pt;
+                            }
+                        }
+                        i++;
+                    }
+                }
+
+                for (; i < numPoints; i++) {
+                    ext_007F6880(&freeList, points + i * 0x28, normal);
+                    if (freeList.count > maxHullPoints) {
+                        HullNode* start = freeList.head;
+                        HullNode* minNode = start;
+                        float minWeight = start->weight;
+                        for (HullNode* cur = start->next; cur != start; cur = cur->next) {
+                            if (cur->weight < minWeight) {
+                                minWeight = cur->weight;
+                                minNode = cur;
+                            }
+                        }
+                        HullNode* nextNode = minNode->next;
+                        HullNode* prevNode = minNode->prev;
+                        prevNode->weight = ext_007F6750(
+                            (const float*)prevNode->prev->point,
+                            (const float*)prevNode->point,
+                            (const float*)nextNode->point,
+                            normal);
+                        nextNode->weight = ext_007F6750(
+                            (const float*)prevNode->point,
+                            (const float*)nextNode->point,
+                            (const float*)nextNode->next->point,
+                            normal);
+                        ext_007F6850(&freeList, minNode);
+                    }
+                }
+
+                float minScore = mem_0099D148;
+                uint8_t* minPt = nullptr;
+                for (int j = 0; j < numPoints; j++) {
+                    uint8_t* pt = points + j * 0x28;
+                    float score = *(const float*)(pt + 0x18);
+                    if (score <= minScore) {
+                        minScore = score;
+                        minPt = pt;
+                    }
+                }
+
+                HullNode* start = freeList.head;
+                bool found = false;
+                HullNode* minNode = start;
+                float minWeight = start->weight;
+                HullNode* cur = start;
+                do {
+                    if (cur->point == minPt) {
+                        found = true;
+                        break;
+                    }
+                    if (cur->weight < minWeight) {
+                        minWeight = cur->weight;
+                        minNode = cur;
+                    }
+                    cur = cur->next;
+                } while (cur != start);
+
+                if (!found) {
+                    minNode->point = minPt;
+                }
+            }
+        }
+    }
+
+    int outCount = 0;
+    if (prioritizeFlag != 0 && freeList.count > 0) {
+        HullNode* cur = freeList.head;
+        int remaining = freeList.count;
+        while (remaining > 0) {
+            uint8_t* pt = cur->point;
+            uint16_t flags = *(const uint16_t*)(pt + 0x1C);
+            HullNode* next = cur->next;
+            if ((flags & 0xFF) == 2 || (flags & 0xFF00) == 0x200) {
+                std::memcpy(outPoints + outCount * 0x28, pt, 0x28);
+                outCount++;
+                ext_007F6850(&freeList, cur);
+            }
+            cur = next;
+            remaining--;
+        }
+    }
+
+    if (freeList.count > 0) {
+        HullNode* cur = freeList.head;
+        int remaining = freeList.count;
+        while (remaining > 0) {
+            std::memcpy(outPoints + outCount * 0x28, cur->point, 0x28);
+            outCount++;
+            cur = cur->next;
+            remaining--;
+        }
+    }
+
+    return outCount;
+}
+} // namespace lift_007F6AB0
