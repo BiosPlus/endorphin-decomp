@@ -9,17 +9,17 @@
 namespace lifted_layout {
 struct RBNode_Fields {
     // +0x0   RBNode*                  left  (evidence: 0x00489E10, 0x005A2900, 0x005ADE30, 0x005AE1B0, 0x00641490, 0x00668470) // CONFLICT: multiple definitions at +0x0
-    // +0x0   void*                    left  (evidence: 0x004ADD20, 0x004F0700, 0x005966C0, 0x005EC610, 0x00679270, 0x007D4970, 0x007D4B90) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    left  (evidence: 0x0042C1D0, 0x004ADD20, 0x004F0700, 0x005966C0, 0x005EC610, 0x00679270, 0x007D4970, 0x007D4B90) // CONFLICT: multiple definitions at +0x0
     // +0x4   RBNode*                  parent  (evidence: 0x00489E10, 0x005A2900, 0x005ADE30, 0x005AE1B0, 0x00641490, 0x00668470) // CONFLICT: multiple definitions at +0x4
-    // +0x4   void*                    parent  (evidence: 0x004ADD20, 0x004F0700, 0x005966C0, 0x005EC610, 0x00679270) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    parent  (evidence: 0x0042C1D0, 0x004ADD20, 0x004F0700, 0x005966C0, 0x005EC610, 0x00679270) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    right  (evidence: 0x007D4970, 0x007D4B90) // CONFLICT: multiple definitions at +0x4
     // +0x8   void*                    parent  (evidence: 0x007D4970, 0x007D4B90) // CONFLICT: multiple definitions at +0x8
     // +0x8   RBNode*                  right  (evidence: 0x00489E10, 0x005A2900, 0x005ADE30, 0x005AE1B0, 0x00641490, 0x00668470) // CONFLICT: multiple definitions at +0x8
-    // +0x8   void*                    right  (evidence: 0x004ADD20, 0x004F0700, 0x005966C0, 0x005EC610, 0x00679270) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    right  (evidence: 0x0042C1D0, 0x004ADD20, 0x004F0700, 0x005966C0, 0x005EC610, 0x00679270) // CONFLICT: multiple definitions at +0x8
     // +0xC   std::string key (0x1C bytes, buffer pointer at +0x00, capacity at +0x14)  (evidence: 0x005966C0) // CONFLICT: multiple definitions at +0xC
     // +0xC   std::string key (0x1C    bytes)  (evidence: 0x004F0700) // CONFLICT: multiple definitions at +0xC
     // +0xC   int32_t                  color  (evidence: 0x007D4970, 0x007D4B90) // CONFLICT: multiple definitions at +0xC
-    // +0xC   std::string value (0x1C bytes, destroyed on erase)  (evidence: 0x004ADD20, 0x00679270) // CONFLICT: multiple definitions at +0xC
+    // +0xC   std::string value (0x1C bytes, destroyed on erase)  (evidence: 0x0042C1D0, 0x004ADD20, 0x00679270) // CONFLICT: multiple definitions at +0xC
     // +0xC   char                     key_str  (evidence: 0x00489E10, 0x005A2900, 0x005ADE30, 0x005AE1B0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint8_t                  value  (evidence: 0x00668470) // CONFLICT: multiple definitions at +0xC
     // +0x10  void*                    key  (evidence: 0x007D4970) // CONFLICT: multiple definitions at +0x10
@@ -29,19 +29,25 @@ struct RBNode_Fields {
     // +0x2C  void*                    valueItemsBegin  (evidence: 0x004F0700) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  void*                    valueObj  (evidence: 0x005966C0) // CONFLICT: multiple definitions at +0x2C
     // +0x2D  uint8_t                  is_nil  (evidence: 0x00641490)
+    // +0x30  uint8_t* itemsBegin (elements of 0x24 bytes, string at +0x08)  (evidence: 0x0042C1D0) // CONFLICT: multiple definitions at +0x30
     // +0x30  uint8_t color (0 = red, 1 = black)  (evidence: 0x005966C0) // CONFLICT: multiple definitions at +0x30
     // +0x30  uint8_t*                 valueItemsEnd  (evidence: 0x004ADD20, 0x00679270) // CONFLICT: multiple definitions at +0x30
     // +0x30  void*                    valueItemsEnd  (evidence: 0x004F0700) // CONFLICT: multiple definitions at +0x30
     // +0x31  uint8_t isNil (nonzero for sentinel/head)  (evidence: 0x005966C0)
+    // +0x34  uint8_t*                 itemsEnd  (evidence: 0x0042C1D0) // CONFLICT: multiple definitions at +0x34
     // +0x34  uint8_t*                 valueItemsCap  (evidence: 0x004ADD20, 0x00679270) // CONFLICT: multiple definitions at +0x34
     // +0x34  void*                    valueItemsCap  (evidence: 0x004F0700) // CONFLICT: multiple definitions at +0x34
     // +0x38  uint8_t color (0 = red, 1 = black)  (evidence: 0x004ADD20, 0x004F0700, 0x00679270) // CONFLICT: multiple definitions at +0x38
     // +0x38  uint8_t                  color  (evidence: 0x00668470) // CONFLICT: multiple definitions at +0x38
+    // +0x38  uint8_t*                 itemsCap  (evidence: 0x0042C1D0) // CONFLICT: multiple definitions at +0x38
     // +0x39  uint8_t                  is_nil  (evidence: 0x00668470) // CONFLICT: multiple definitions at +0x39
     // +0x39  uint8_t isNil (nonzero for sentinel/head)  (evidence: 0x004F0700) // CONFLICT: multiple definitions at +0x39
     // +0x39  uint8_t isNil (nonzero for the sentinel/head)  (evidence: 0x004ADD20, 0x00679270) // CONFLICT: multiple definitions at +0x39
+    // +0x3C  std::string auxString (0x1C bytes, destroyed on erase)  (evidence: 0x0042C1D0)
     // +0x50  uint8_t color (0 = red, 1 = black)  (evidence: 0x005EC610)
     // +0x51  uint8_t                  isnil  (evidence: 0x005EC610)
+    // +0x58  uint8_t color (0 = red, 1 = black)  (evidence: 0x0042C1D0)
+    // +0x59  uint8_t isNil (nonzero for the sentinel/head)  (evidence: 0x0042C1D0)
     // +0x68  uint8_t                  color  (evidence: 0x00489E10, 0x005A2900, 0x005ADE30, 0x005AE1B0)
     // +0x69  uint8_t                  is_nil  (evidence: 0x00489E10, 0x005A2900, 0x005ADE30, 0x005AE1B0)
 };

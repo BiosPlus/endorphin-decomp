@@ -65,6 +65,7 @@ extern void* fn_0042FB40() {
 }
 } // namespace lift_0042FB40
 #include <cstring>
+#include <stdexcept>
 
 // [0x0042FB60] sub_0042FB60 (17 bytes)
 namespace lift_0042FB60 {
@@ -6858,3 +6859,225 @@ bool fn_00428130(void* self, const void* name) {
     return true;
 }
 } // namespace lift_00428130
+
+// [0x0042C1D0] sub_0042C1D0 (827 bytes)
+namespace lift_0042C1D0 {
+// Known callee 0x00420680: TreeIterator::increment. Advances the {container, node} pair at `self` in place.
+extern void ext_00420680(void* self);
+// Known callee 0x00420590: sub_00420590 (auto-lifted clone of 0x00401AF0, FindPredecessorOfFlagged).
+extern void* ext_00420590(void* arg);
+// Known callee 0x00427370: sub_00427370 (auto-lifted clone of 0x00476B80).
+extern void* ext_00427370(void* a);
+// Tree rotations on one node pointer (callee-cleans). 0x00427760 = rotate-left, 0x00427390 = rotate-right.
+extern void ext_00427760(void* node);
+extern void ext_00427390(void* node);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (operator delete).
+extern void ext_006A5C5C(void* ptr);
+// .rdata/IAT slots used only by the MSVC std::string / exception boilerplate, which is
+// replaced by portable code below. Address-only references, no runtime effect.
+extern int mem_00924FE0;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+extern int mem_009251C4;
+
+// MSVC 32-bit _Tree node accessors. Nil sentinel is flagged by byte +0x59.
+static inline void*& rbLeft(void* n)    { return lift_field<void*>(n, 0x00); }
+static inline void*& rbParent(void* n)  { return lift_field<void*>(n, 0x04); }
+static inline void*& rbRight(void* n)   { return lift_field<void*>(n, 0x08); }
+static inline uint8_t& rbColor(void* n) { return lift_field<uint8_t>(n, 0x58); }
+static inline uint8_t& rbIsNil(void* n) { return lift_field<uint8_t>(n, 0x59); }
+
+static constexpr uint8_t kRbRed = 0;
+static constexpr uint8_t kRbBlack = 1;
+
+// Destroys one MSVC std::string: heap pointer at +0x00, capacity at +0x14
+// (16-byte inline buffer when capacity < 16).
+static void destroyStringElement(void* s) {
+    if (lift_field<uint32_t>(s, 0x14) >= 16) {
+        ext_006A5C5C(lift_field<void*>(s, 0x00));
+    }
+}
+
+// @name RBTree::eraseIterator
+// @class RBTree
+// @summary Erases the node held by iterator {container, node} from an MSVC-style red-black tree (CLRS delete with head sentinel), destroys the node's string and item vector, frees the node, decrements size, and writes {container, successor} to *out.
+// @field RBTree +0x04 void* head
+// @field RBTree +0x08 uint32_t size
+// @field RBNode +0x00 void* left
+// @field RBNode +0x04 void* parent
+// @field RBNode +0x08 void* right
+// @field RBNode +0x0C std::string value (0x1C bytes, destroyed on erase)
+// @field RBNode +0x30 uint8_t* itemsBegin (elements of 0x24 bytes, string at +0x08)
+// @field RBNode +0x34 uint8_t* itemsEnd
+// @field RBNode +0x38 uint8_t* itemsCap
+// @field RBNode +0x3C std::string auxString (0x1C bytes, destroyed on erase)
+// @field RBNode +0x58 uint8_t color (0 = red, 1 = black)
+// @field RBNode +0x59 uint8_t isNil (nonzero for the sentinel/head)
+void fn_0042C1D0(void* self, void** out, void* a2, void* z) {
+    (void)&mem_00924FE0;
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+    (void)&mem_009251C4;
+
+    if (rbIsNil(z) != 0) {
+        throw std::runtime_error("map/set iterator not dereferencable");
+    }
+
+    struct {
+        void* container;
+        void* node;
+    } it = {a2, z};
+    void* p = z;  // node being erased
+
+    ext_00420680(&it);  // it.node <- successor of p
+    void* s = it.node;
+
+    void* head = lift_field<void*>(self, 0x04);
+    void* L = rbLeft(p);
+    void* R = rbRight(p);
+
+    void* x = nullptr;  // node that replaces p
+    void* P = nullptr;  // parent of x
+    bool sPath = false;
+
+    if (rbIsNil(L) != 0) {
+        x = R;
+    } else if (rbIsNil(R) != 0) {
+        x = L;
+    } else if (s != p) {
+        sPath = true;
+        x = rbRight(s);
+    } else {
+        x = R;
+    }
+
+    if (!sPath) {
+        P = rbParent(p);
+        if (rbIsNil(x) == 0) {
+            rbParent(x) = P;
+        }
+        if (rbParent(head) == p) {
+            rbParent(head) = x;
+        } else if (rbLeft(P) == p) {
+            rbLeft(P) = x;
+        } else {
+            rbRight(P) = x;
+        }
+        if (rbLeft(head) == p) {
+            rbLeft(head) = (rbIsNil(x) == 0) ? ext_00420590(x) : P;
+        }
+        if (rbRight(head) == p) {
+            rbRight(head) = (rbIsNil(x) == 0) ? ext_00427370(x) : P;
+        }
+    } else {
+        rbParent(L) = s;
+        rbLeft(s) = L;
+        if (s == rbRight(p)) {
+            P = s;
+        } else {
+            P = rbParent(s);
+            if (rbIsNil(x) == 0) {
+                rbParent(x) = P;
+            }
+            rbLeft(P) = x;
+            rbRight(s) = rbRight(p);
+            rbParent(rbRight(p)) = s;
+        }
+        if (rbParent(head) == p) {
+            rbParent(head) = s;
+        } else if (rbLeft(rbParent(p)) == p) {
+            rbLeft(rbParent(p)) = s;
+        } else {
+            rbRight(rbParent(p)) = s;
+        }
+        rbParent(s) = rbParent(p);
+        uint8_t c = rbColor(p);
+        rbColor(p) = rbColor(s);
+        rbColor(s) = c;
+    }
+
+    // Fixup when the removed node was black.
+    if (rbColor(p) == kRbBlack) {
+        while (x != rbParent(head) && rbColor(x) == kRbBlack) {
+            if (x == rbLeft(P)) {
+                void* W = rbRight(P);
+                if (rbColor(W) == kRbRed) {
+                    rbColor(W) = kRbBlack;
+                    rbColor(P) = kRbRed;
+                    ext_00427760(P);
+                    W = rbRight(P);
+                }
+                if (rbIsNil(W) == 0) {
+                    if (rbColor(rbLeft(W)) == kRbBlack && rbColor(rbRight(W)) == kRbBlack) {
+                        rbColor(W) = kRbRed;
+                    } else {
+                        if (rbColor(rbRight(W)) == kRbBlack) {
+                            rbColor(rbLeft(W)) = kRbBlack;
+                            rbColor(W) = kRbRed;
+                            ext_00427390(W);
+                            W = rbRight(P);
+                        }
+                        rbColor(W) = rbColor(P);
+                        rbColor(P) = kRbBlack;
+                        rbColor(rbRight(W)) = kRbBlack;
+                        ext_00427760(P);
+                        break;
+                    }
+                }
+            } else {
+                void* W = rbLeft(P);
+                if (rbColor(W) == kRbRed) {
+                    rbColor(W) = kRbBlack;
+                    rbColor(P) = kRbRed;
+                    ext_00427390(P);
+                    W = rbLeft(P);
+                }
+                if (rbIsNil(W) == 0) {
+                    if (rbColor(rbRight(W)) == kRbBlack && rbColor(rbLeft(W)) == kRbBlack) {
+                        rbColor(W) = kRbRed;
+                    } else {
+                        if (rbColor(rbLeft(W)) == kRbBlack) {
+                            rbColor(rbRight(W)) = kRbBlack;
+                            rbColor(W) = kRbRed;
+                            ext_00427760(W);
+                            W = rbLeft(P);
+                        }
+                        rbColor(W) = rbColor(P);
+                        rbColor(P) = kRbBlack;
+                        rbColor(rbLeft(W)) = kRbBlack;
+                        ext_00427390(P);
+                        break;
+                    }
+                }
+            }
+            x = P;
+            P = rbParent(x);
+        }
+        rbColor(x) = kRbBlack;
+    }
+
+    // Destroy the node payload: aux string, item vector, value string; then free the node.
+    destroyStringElement(static_cast<uint8_t*>(p) + 0x3C);
+    void* itemsBegin = lift_field<void*>(p, 0x30);
+    if (itemsBegin != nullptr) {
+        uint8_t* end = static_cast<uint8_t*>(lift_field<void*>(p, 0x34));
+        for (uint8_t* e = static_cast<uint8_t*>(itemsBegin); e != end; e += 0x24) {
+            destroyStringElement(e + 0x08);
+        }
+        ext_006A5C5C(itemsBegin);
+    }
+    lift_field<void*>(p, 0x30) = nullptr;
+    lift_field<void*>(p, 0x34) = nullptr;
+    lift_field<void*>(p, 0x38) = nullptr;
+    destroyStringElement(static_cast<uint8_t*>(p) + 0x0C);
+    ext_006A5C5C(p);
+
+    uint32_t& size = lift_field<uint32_t>(self, 0x08);
+    if (size != 0) {
+        size -= 1;
+    }
+
+    out[0] = it.container;
+    out[1] = it.node;
+}
+} // namespace lift_0042C1D0
