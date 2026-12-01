@@ -1710,3 +1710,73 @@ void __thiscall sub_007596B0(void* self, void* container, int32_t index, int32_t
     ext_006B9D70(probe);
 }
 } // namespace lift_007596B0
+
+// [0x00759960] sub_00759960 (208 bytes)
+namespace lift_00759960 {
+// Known callee 0x006F9080: getTableEntryIfNonZero (14-column table lookup at +0x3DCC by (row, col); writes the entry to outValue when non-zero.)
+extern bool __thiscall ext_006F9080(void* self, int32_t row, uint32_t* outValue, int32_t col);
+// Known callee 0x007025B0: sub_007025B0 (Getter returning int32_t field at offset +0x10C.)
+extern int32_t __fastcall ext_007025B0(void* self);
+// Known callee 0x007275F0: Unknown::serializeStringRecord_007275F0 (quotes/stores a name string and emits a record.)
+extern void __thiscall ext_007275F0(void* self, const char* name);
+// Known callee 0x00728410: Unknown::advanceFieldEntry (conditionally advances entry counters and writes separators.)
+extern void __thiscall ext_00728410(void* self);
+// Known callee 0x006F90D0: Unknown::LookupTableEntry (u32 at index idx of the 0x2C-entry table at 0x00AAB3EC, or 0 if out of range.)
+extern uint32_t __stdcall ext_006F90D0(int32_t idx);
+// Known callee 0x006B9D80: Unknown::initAssignCString_006B9D80 (zero-inits the temp, assigns the C string, returns this.)
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+// Known callee 0x00724BF0: Unknown::writeTempStringRecord_00724BF0 (emits an int32 from a stack temporary, then destroys it.)
+extern void __thiscall ext_00724BF0(void* self, uint32_t arg, void* temp);
+// Known callee 0x006BADB0: sub_006BADB0 (this-adjustor thunk: this += 4, tail-calls sub_006E6340; returns const char*.)
+extern const char* __fastcall ext_006BADB0(void* self);
+// Known callee 0x007284D0: Unknown::conditionalAdvance_007284D0
+extern void __thiscall ext_007284D0(void* self);
+// Known callee 0x007283B0: Unknown::conditionalRefresh_007283B0
+extern void __thiscall ext_007283B0(void* self);
+
+// Data references pushed as immediate arguments by the original code.
+extern uint8_t mem_00AAD6AC[];
+extern uint8_t mem_00AAD720[];
+extern uint8_t mem_00AAD728[];
+
+// @name Unknown::lookupAndEmitTwoStrings_00759960
+// @class Unknown
+// @summary If table lookup (row, col=1) via a1 yields a non-zero entry whose +0x10C getter equals expected, emits two table-derived strings through the subobject at self->+0xAC+4 and then runs the conditional advance/refresh helpers.
+// @field Unknown +0xAC void* field_0xAC
+void __thiscall fn_00759960(void* self, void* a1, int32_t row, int32_t expected) {
+    // Subobject at self->+0xAC, offset +4 (re-read each use, as the original does).
+    auto subobj = [&]() -> void* {
+        return static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 0x04;
+    };
+    auto addrOf = [](void* p) -> uint32_t {
+        return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+    };
+
+    uint32_t entry = 0;
+    if (!ext_006F9080(a1, row, &entry, 1)) {
+        return;
+    }
+    if (ext_007025B0(reinterpret_cast<void*>(static_cast<uintptr_t>(entry))) != expected) {
+        return;
+    }
+
+    ext_007275F0(subobj(), reinterpret_cast<const char*>(mem_00AAD6AC));
+    ext_00728410(subobj());
+
+    // First temporary string built from table entry for row.
+    const char* s1 = reinterpret_cast<const char*>(
+        static_cast<uintptr_t>(ext_006F90D0(row)));
+    uint8_t temp1[0x48];
+    ext_006B9D80(temp1, s1);
+    ext_00724BF0(subobj(), addrOf(mem_00AAD720), temp1);
+    const char* s2 = ext_006BADB0(temp1);
+
+    // Second temporary string built from the thunk's return value.
+    uint8_t temp2[0x48];
+    ext_006B9D80(temp2, s2);
+    ext_00724BF0(subobj(), addrOf(mem_00AAD728), temp2);
+
+    ext_007284D0(subobj());
+    ext_007283B0(subobj());
+}
+} // namespace lift_00759960
