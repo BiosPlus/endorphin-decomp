@@ -7074,3 +7074,84 @@ void __thiscall fn_0069AAA0(void* self, const void* src) {
     }
 }
 } // namespace lift_0069AAA0
+
+// [0x00695F90]
+namespace lift_00695F90 {
+extern void fn_006A6EAA(void); // thunk_MSVCR80__CIcos
+extern void fn_006A6EB0(void); // thunk_MSVCR80__CIsin
+
+extern uint32_t mem_0098F5F8;
+extern uint32_t mem_0098F5F0;
+extern uint32_t mem_0098F5F1;
+
+// @name eulerToMatrix3x3
+// @summary Converts Euler angles and a packed Euler order into a 3x3 rotation matrix.
+extern void __cdecl fn_00695F90(float a0, float a1, float a2, float order, float* out_matrix) {
+    (void)&fn_006A6EAA;
+    (void)&fn_006A6EB0;
+
+    int32_t ord = static_cast<int32_t>(order);
+    uint32_t uord = static_cast<uint32_t>(ord);
+    uint32_t odd = uord & 1u;
+    uint32_t rep = (uord >> 1) & 1u;
+    uint32_t frame = (uord >> 2) & 1u;
+    uint32_t idx = (uord >> 3) & 3u;
+
+    const int8_t* tbl_f8 = reinterpret_cast<const int8_t*>(&mem_0098F5F8);
+    const int8_t* tbl_f0 = reinterpret_cast<const int8_t*>(&mem_0098F5F0);
+    const int8_t* tbl_f1 = reinterpret_cast<const int8_t*>(&mem_0098F5F1);
+
+    int32_t i = tbl_f8[idx];
+    int32_t j = tbl_f0[i + static_cast<int32_t>(frame)];
+    int32_t k = tbl_f1[i - static_cast<int32_t>(frame)];
+
+    if (odd == 1u) {
+        float tmp = a0;
+        a0 = a2;
+        a2 = tmp;
+    }
+    if (frame == 1u) {
+        a0 = -a0;
+        a1 = -a1;
+        a2 = -a2;
+    }
+
+    double c0 = std::cos(static_cast<double>(a0));
+    double c1 = std::cos(static_cast<double>(a1));
+    double c2 = std::cos(static_cast<double>(a2));
+    double s0 = std::sin(static_cast<double>(a0));
+    double s1 = std::sin(static_cast<double>(a1));
+    double s2 = std::sin(static_cast<double>(a2));
+
+    double cc = c0 * c2;
+    double cs = c0 * s2;
+    double sc = s0 * c2;
+    double ss = s0 * s2;
+
+    if (rep == 1u) {
+        out_matrix[i * 3 + i] = static_cast<float>(c1);
+        out_matrix[i * 3 + j] = static_cast<float>(s0 * s1);
+        out_matrix[i * 3 + k] = static_cast<float>(c0 * s1);
+
+        out_matrix[j * 3 + i] = static_cast<float>(s1 * s2);
+        out_matrix[j * 3 + j] = static_cast<float>(cc - ss * c1);
+        out_matrix[j * 3 + k] = static_cast<float>(-(c1 * cs) - sc);
+
+        out_matrix[k * 3 + i] = static_cast<float>(-(c2 * s1));
+        out_matrix[k * 3 + j] = static_cast<float>(sc * c1 + cs);
+        out_matrix[k * 3 + k] = static_cast<float>(cc * c1 - ss);
+    } else {
+        out_matrix[i * 3 + i] = static_cast<float>(c2 * c1);
+        out_matrix[i * 3 + j] = static_cast<float>(sc * s1 - cs);
+        out_matrix[i * 3 + k] = static_cast<float>(cc * s1 + ss);
+
+        out_matrix[j * 3 + i] = static_cast<float>(s2 * c1);
+        out_matrix[j * 3 + j] = static_cast<float>(ss * s1 + cc);
+        out_matrix[j * 3 + k] = static_cast<float>(cs * s1 - sc);
+
+        out_matrix[k * 3 + i] = static_cast<float>(-s1);
+        out_matrix[k * 3 + j] = static_cast<float>(s0 * c1);
+        out_matrix[k * 3 + k] = static_cast<float>(c0 * c1);
+    }
+}
+} // namespace lift_00695F90
