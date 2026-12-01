@@ -8383,3 +8383,155 @@ void sub_007D8F60(StackArgs_007D8F60 args) {
     );
 }
 } // namespace lift_007D8F60
+
+// [0x007DE210]
+namespace lift_007DE210 {
+// @name Broadphase::allocItem_007DE210
+// @class Broadphase
+// @summary Allocates an item slot from the free list, inserts its 6 axis-list nodes, and copies/initializes pair states if a reference item is given.
+// @field Broadphase +0x04 uint8_t defaultPairState
+// @field Broadphase +0x0C int32_t capacity
+// @field Broadphase +0x10 uint8_t* items
+// @field Broadphase +0x14 int32_t* freeList
+// @field Broadphase +0x18 int32_t freeCount
+// @field Broadphase +0x20 uint8_t* pairMatrix
+// @field Broadphase +0x2C void* pairTable
+// @field Broadphase +0xA8 void* axisList0
+// @field Broadphase +0xB0 void* axisList1
+// @field Broadphase +0xB8 void* axisList2
+
+
+extern uint32_t mem_0099D148;
+
+extern uint32_t ext_007DCC90(void* arg0, void* arg1, void* arg2);
+extern void ext_007DCED0(void* self);
+extern uint8_t __thiscall ext_007DD0A0(void* self, int32_t index, uint8_t enable);
+
+static inline void linkNodeBefore(uint8_t* node, void* nextNode) {
+    lift_field<void*>(node, 0x00) = nextNode;
+    void* prevNode = lift_field<void*>(nextNode, 0x04);
+    lift_field<void*>(node, 0x04) = prevNode;
+    lift_field<void*>(prevNode, 0x00) = node;
+    void* next = lift_field<void*>(node, 0x00);
+    lift_field<void*>(next, 0x04) = node;
+}
+
+static inline int32_t pairMatrixIndex(int32_t capacity, int32_t a, int32_t b) {
+    return capacity * a - (((a + 1) * (a + 2)) >> 1) + b;
+}
+
+static inline uint8_t copyPairState(uint8_t* matrix, int32_t capacity, int32_t srcA, int32_t srcB, int32_t dstA, int32_t dstB) {
+    int32_t srcIdx = pairMatrixIndex(capacity, srcA, srcB);
+    int32_t dstIdx = pairMatrixIndex(capacity, dstA, dstB);
+    uint32_t srcShift = (static_cast<uint32_t>(srcIdx) & 1u) * 4u;
+    uint32_t dstShift = (static_cast<uint32_t>(dstIdx) & 1u) * 4u;
+    uint8_t val = (matrix[srcIdx >> 1] >> srcShift) & 0x3u;
+    uint8_t& dstByte = matrix[dstIdx >> 1];
+    dstByte = static_cast<uint8_t>((dstByte & (0xF0u >> dstShift)) | (val << dstShift));
+    return val;
+}
+
+static inline void setPairState(uint8_t* matrix, int32_t capacity, int32_t a, int32_t b, uint8_t val) {
+    int32_t idx = pairMatrixIndex(capacity, a, b);
+    uint32_t shift = (static_cast<uint32_t>(idx) & 1u) * 4u;
+    uint8_t& dstByte = matrix[idx >> 1];
+    dstByte = static_cast<uint8_t>((dstByte & (0xF0u >> shift)) | (val << shift));
+}
+
+int32_t __thiscall fn_007DE210(void* self, void* arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3, void* arg4) {
+    int32_t freeCount = lift_field<int32_t>(self, 0x18);
+    if (freeCount == 0) {
+        return -1;
+    }
+
+    freeCount -= 1;
+    lift_field<int32_t>(self, 0x18) = freeCount;
+
+    int32_t* freeList = lift_field<int32_t*>(self, 0x14);
+    int32_t idx = freeList[freeCount];
+    uint8_t* items = lift_field<uint8_t*>(self, 0x10);
+    uint8_t* item = items + idx * 0x9C;
+
+    lift_field<uint32_t>(item, 0x1C) = arg3;
+    lift_field<uint32_t>(item, 0x20) = arg2;
+    lift_field<void*>(item, 0x0C) = arg0;
+    lift_field<int32_t>(item, 0x08) = idx;
+    lift_field<uint32_t>(item, 0x18) = arg1;
+    lift_field<uint32_t>(item, 0x10) = 0;
+
+    lift_field<int32_t>(arg0, 0x20) = idx;
+    lift_field<void*>(arg0, 0x0C) = self;
+
+    uint8_t* nodeBase = item + 0x24;
+
+    if (arg4 == nullptr) {
+        float maxVal = *reinterpret_cast<const float*>(&mem_0099D148);
+        static const uint32_t listOffsets[3] = {0xA8, 0xB0, 0xB8};
+        for (int i = 0; i < 6; ++i) {
+            uint8_t* node = nodeBase + i * 0x14;
+            lift_field<float>(node, 0x08) = maxVal;
+            lift_field<void*>(node, 0x0C) = item;
+            lift_field<uint8_t>(node, 0x10) = static_cast<uint8_t>(i & 1);
+            uint8_t* sentinel = static_cast<uint8_t*>(self) + listOffsets[i >> 1];
+            void* nextPtr = lift_field<void*>(sentinel, 0x04);
+            void* target = (nextPtr != sentinel) ? nextPtr : nullptr;
+            linkNodeBefore(node, target);
+        }
+    } else {
+        int32_t refIdx = lift_field<int32_t>(arg4, 0x20);
+        uint8_t* refNodeBase = items + refIdx * 0x9C + 0x24;
+        for (int i = 0; i < 6; ++i) {
+            uint8_t* node = nodeBase + i * 0x14;
+            uint8_t* refNode = refNodeBase + i * 0x14;
+            lift_field<float>(node, 0x08) = lift_field<float>(refNode, 0x08);
+            lift_field<void*>(node, 0x0C) = item;
+            lift_field<uint8_t>(node, 0x10) = static_cast<uint8_t>(i & 1);
+            linkNodeBefore(node, refNode);
+        }
+
+        int32_t capacity = lift_field<int32_t>(self, 0x0C);
+        uint8_t* matrix = lift_field<uint8_t*>(self, 0x20);
+        uint8_t defaultState = lift_field<uint8_t>(self, 0x04);
+        void* pairTable = lift_field<void*>(self, 0x2C);
+        void* itemUser = lift_field<void*>(item, 0x0C);
+
+        if (idx < refIdx) {
+            for (int32_t j = idx + 1; j < refIdx; ++j) {
+                if (copyPairState(matrix, capacity, j, refIdx, idx, j) == defaultState) {
+                    ext_007DCC90(pairTable, lift_field<void*>(items + j * 0x9C, 0x0C), itemUser);
+                }
+            }
+            setPairState(matrix, capacity, idx, refIdx, defaultState);
+            ext_007DCC90(pairTable, lift_field<void*>(items + refIdx * 0x9C, 0x0C), itemUser);
+            for (int32_t j = refIdx + 1; j < capacity; ++j) {
+                if (copyPairState(matrix, capacity, refIdx, j, idx, j) == defaultState) {
+                    ext_007DCC90(pairTable, lift_field<void*>(items + j * 0x9C, 0x0C), itemUser);
+                }
+            }
+        } else {
+            for (int32_t j = refIdx + 1; j < idx; ++j) {
+                if (copyPairState(matrix, capacity, refIdx, j, j, idx) == defaultState) {
+                    ext_007DCC90(pairTable, itemUser, lift_field<void*>(items + j * 0x9C, 0x0C));
+                }
+            }
+            setPairState(matrix, capacity, refIdx, idx, defaultState);
+            ext_007DCC90(pairTable, itemUser, lift_field<void*>(items + refIdx * 0x9C, 0x0C));
+            for (int32_t j = 0; j < refIdx; ++j) {
+                if (copyPairState(matrix, capacity, j, refIdx, j, idx) == defaultState) {
+                    ext_007DCC90(pairTable, itemUser, lift_field<void*>(items + j * 0x9C, 0x0C));
+                }
+            }
+            for (int32_t j = idx + 1; j < capacity; ++j) {
+                if (copyPairState(matrix, capacity, refIdx, j, idx, j) == defaultState) {
+                    ext_007DCC90(pairTable, lift_field<void*>(items + j * 0x9C, 0x0C), itemUser);
+                }
+            }
+        }
+
+        ext_007DCED0(pairTable);
+    }
+
+    ext_007DD0A0(self, idx, 1);
+    return idx;
+}
+} // namespace lift_007DE210
