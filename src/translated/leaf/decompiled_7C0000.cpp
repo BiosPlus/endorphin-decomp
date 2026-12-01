@@ -7602,3 +7602,232 @@ int32_t __cdecl sub_007C1B00(void* strm_ptr, int32_t flush) {
     return (*reinterpret_cast<uint32_t*>(state + 0x14) == 0) ? 1 : 0;
 }
 } // namespace lift_007C1B00
+
+// [0x007C3320]
+namespace lift_007C3320 {
+// @name inflate_table
+// @summary Build Huffman decoding table for zlib inflate (CODES, LENS, or DISTS)
+
+
+namespace {
+
+struct Code {
+    uint8_t op;
+    uint8_t bits;
+    uint16_t val;
+};
+
+static const uint16_t lbase[31] = {
+    3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31,
+    35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258, 0, 0
+};
+
+static const uint16_t lext[31] = {
+    16, 16, 16, 16, 16, 16, 16, 16, 17, 17, 17, 17, 18, 18, 18, 18,
+    19, 19, 19, 19, 20, 20, 20, 20, 21, 21, 21, 21, 16, 72, 78
+};
+
+static const uint16_t dbase[32] = {
+    1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193,
+    257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145,
+    8193, 12289, 16385, 24577, 0, 0
+};
+
+static const uint16_t dext[32] = {
+    16, 16, 16, 16, 17, 17, 18, 18, 19, 19, 20, 20, 21, 21, 22, 22,
+    23, 23, 24, 24, 25, 25, 26, 26, 27, 27, 28, 28, 29, 29, 64, 64
+};
+
+} // namespace
+
+int __cdecl sub_007C3320(
+    int type,
+    const uint16_t* lens,
+    uint32_t codes,
+    uint32_t** table,
+    uint32_t* bits,
+    uint16_t* work)
+{
+    constexpr uint32_t MAXBITS = 15;
+    uint16_t count[MAXBITS + 1] = {};
+    uint16_t offs[MAXBITS + 1] = {};
+
+    for (uint32_t sym = 0; sym < codes; ++sym) {
+        count[lens[sym]]++;
+    }
+
+    uint32_t root = *bits;
+    uint32_t max = MAXBITS;
+    for (; max >= 1; --max) {
+        if (count[max] != 0) {
+            break;
+        }
+    }
+    if (root > max) {
+        root = max;
+    }
+    if (max == 0) {
+        return -1;
+    }
+
+    uint32_t min = 1;
+    for (; min <= MAXBITS; ++min) {
+        if (count[min] != 0) {
+            break;
+        }
+    }
+    if (root < min) {
+        root = min;
+    }
+
+    int32_t left = 1;
+    for (uint32_t len = 1; len <= MAXBITS; ++len) {
+        left <<= 1;
+        left -= count[len];
+        if (left < 0) {
+            return -1;
+        }
+    }
+    if (left > 0 && (type == 0 || codes - count[0] != 1)) {
+        return -1;
+    }
+
+    offs[1] = 0;
+    for (uint32_t len = 1; len < MAXBITS; ++len) {
+        offs[len + 1] = offs[len] + count[len];
+    }
+
+    for (uint32_t sym = 0; sym < codes; ++sym) {
+        if (lens[sym] != 0) {
+            work[offs[lens[sym]]++] = static_cast<uint16_t>(sym);
+        }
+    }
+
+    const uint16_t* base = nullptr;
+    const uint16_t* extra = nullptr;
+    int32_t end = -1;
+    if (type == 0) {
+        base = work;
+        extra = work;
+        end = 19;
+    } else if (type == 1) {
+        base = lbase - 257;
+        extra = lext - 257;
+        end = 256;
+    } else {
+        base = dbase;
+        extra = dext;
+        end = -1;
+    }
+
+    uint32_t huff = 0;
+    uint32_t sym = 0;
+    uint32_t len = min;
+    Code* next = reinterpret_cast<Code*>(*table);
+    uint32_t curr = root;
+    uint32_t drop = 0;
+    uint32_t low = static_cast<uint32_t>(-1);
+    uint32_t used = 1U << root;
+    uint32_t mask = used - 1;
+
+    if (type == 1 && used >= 0x506) {
+        return 1;
+    }
+
+    for (;;) {
+        Code here{};
+        here.bits = static_cast<uint8_t>(len - drop);
+        if (static_cast<int32_t>(work[sym]) < end) {
+            here.op = 0;
+            here.val = work[sym];
+        } else if (static_cast<int32_t>(work[sym]) > end) {
+            here.op = static_cast<uint8_t>(extra[work[sym]]);
+            here.val = base[work[sym]];
+        } else {
+            here.op = 32 + 64;
+            here.val = 0;
+        }
+
+        uint32_t incr = 1U << (len - drop);
+        uint32_t fill = 1U << curr;
+        min = fill;
+        do {
+            fill -= incr;
+            next[(huff >> drop) + fill] = here;
+        } while (fill != 0);
+
+        incr = 1U << (len - 1);
+        while (huff & incr) {
+            incr >>= 1;
+        }
+        if (incr != 0) {
+            huff &= incr - 1;
+            huff += incr;
+        } else {
+            huff = 0;
+        }
+
+        sym++;
+        if (--count[len] == 0) {
+            if (len == max) {
+                break;
+            }
+            len = lens[work[sym]];
+        }
+
+        if (len > root && (huff & mask) != low) {
+            if (drop == 0) {
+                drop = root;
+            }
+            next += min;
+            curr = len - drop;
+            left = static_cast<int32_t>(1U << curr);
+            while (curr + drop < max) {
+                left -= count[curr + drop];
+                if (left <= 0) {
+                    break;
+                }
+                curr++;
+                left <<= 1;
+            }
+            used += 1U << curr;
+            if (type == 1 && used >= 0x506) {
+                return 1;
+            }
+            low = huff & mask;
+            Code* root_table = reinterpret_cast<Code*>(*table);
+            root_table[low].op = static_cast<uint8_t>(curr);
+            root_table[low].bits = static_cast<uint8_t>(root);
+            root_table[low].val = static_cast<uint16_t>(next - root_table);
+        }
+    }
+
+    Code here{};
+    here.op = 64;
+    here.bits = static_cast<uint8_t>(len - drop);
+    here.val = 0;
+    while (huff != 0) {
+        if (drop != 0 && (huff & mask) != low) {
+            drop = 0;
+            curr = root;
+            next = reinterpret_cast<Code*>(*table);
+            here.bits = static_cast<uint8_t>(root);
+        }
+        next[huff >> drop] = here;
+        uint32_t incr = 1U << (len - 1);
+        while (huff & incr) {
+            incr >>= 1;
+        }
+        if (incr != 0) {
+            huff &= incr - 1;
+            huff += incr;
+        } else {
+            huff = 0;
+        }
+    }
+
+    *table += used;
+    *bits = root;
+    return 0;
+}
+} // namespace lift_007C3320
