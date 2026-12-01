@@ -6061,3 +6061,63 @@ void fn_006C7DB0(void* out_raw, const void* mat_raw) {
     }
 }
 } // namespace lift_006C7DB0
+
+// [0x006C19F0]
+namespace lift_006C19F0 {
+// @name Unknown::handleConnectionEvent_006C19F0
+// @class Unknown
+// @summary Validates and updates connection state on arg5 when arg3 == this, then dispatches to ext_00707A90.
+
+
+extern uint32_t mem_00B5D448;
+
+void* __thiscall ext_006C1B30(void* self);
+int32_t __fastcall ext_007025B0(void* self);
+uint8_t __thiscall ext_006C5600(void* self, uint32_t a1, uint32_t a2);
+uint8_t __thiscall ext_00707A90(void* self, uint32_t a1, uint32_t a2, void* a3, uint32_t a4, void* a5, uint32_t a6, uint32_t a7);
+void* __thiscall ext_006E7440(void* self, uint32_t index);
+
+using VFunc14 = uint8_t(__thiscall*)(void* self, uint32_t arg);
+
+static uint8_t call_vfunc_14(void* obj, uint32_t arg) {
+    auto** vtable = *reinterpret_cast<void***>(obj);
+    auto fn = reinterpret_cast<VFunc14>(vtable[5]);
+    return fn(obj, arg);
+}
+
+uint8_t __thiscall fn_006C19F0(
+    void* self,
+    uint32_t a1,
+    uint32_t a2,
+    void* a3,
+    uint32_t a4,
+    void* a5,
+    uint32_t a6,
+    uint32_t a7) {
+    if (a3 == self) {
+        void* owner_obj = ext_006C1B30(self);
+        int32_t target_id = 0;
+        if (call_vfunc_14(a5, mem_00B5D448) != 0) {
+            target_id = ext_007025B0(ext_006C1B30(a5));
+        }
+        int32_t owner_id = owner_obj ? ext_007025B0(owner_obj) : 0;
+
+        if (a2 == 0) {
+            if (target_id != 0 && owner_id != 0 && target_id == owner_id) {
+                ext_006E7440(static_cast<uint8_t*>(owner_obj) + 0x4E8, 6);
+                return 0;
+            }
+        } else if (a2 == 4) {
+            if (call_vfunc_14(a5, mem_00B5D448) != 0) {
+                ext_006C5600(ext_006C1B30(a5), static_cast<uint32_t>(owner_id), 0);
+            }
+        } else if (a2 == 8) {
+            if (call_vfunc_14(a5, mem_00B5D448) != 0) {
+                ext_006C5600(ext_006C1B30(a5), 0, 0);
+            }
+        }
+    }
+
+    return ext_00707A90(self, a1, a2, a3, a4, a5, a6, a7);
+}
+} // namespace lift_006C19F0
