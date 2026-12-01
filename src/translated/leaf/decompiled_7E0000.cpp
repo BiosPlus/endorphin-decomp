@@ -22,6 +22,7 @@ float fn_007EC6E0(float x) {
 }
 } // namespace lift_007EC6E0
 #include <cstring>
+#include <vector>
 
 // [0x007E51F0] sub_007E51F0 (57 bytes)
 namespace lift_007E51F0 {
@@ -2575,3 +2576,154 @@ uint32_t fn_007E1A10(void* self, void* out) {
     return rdU32(outBytes, 0x1C);
 }
 } // namespace lift_007E1A10
+
+// [0x007E8530]
+namespace lift_007E8530 {
+// @name collideSphereMesh
+// @summary Performs sphere-vs-triangle-mesh contact detection, transforming candidate triangles into sphere-local space and recording up to 200 contacts.
+// @field CollisionPair +0x00 void* bodyA
+// @field CollisionPair +0x04 void* bodyB
+// @field MeshShape +0x28 int32_t triCount
+// @field MeshShape +0x30 void* queryFn
+// @field MeshShape +0x38 void* triBuffer
+// @field ContactResult +0x04 void* contacts
+// @field ContactResult +0x0c int32_t contactCount
+// @field ContactResult +0x10 float[3] accumNormal
+// @field ContactResult +0x1c int32_t hasContacts
+
+
+    uint32_t ext_007C7000(uint32_t self);
+    float ext_007CB970(void* self);
+    uint32_t ext_007C6F70(uint32_t self);
+    void __thiscall ext_007E80E0(void* dst, uint32_t src);
+    float __cdecl ext_007C6F30(void* self);
+    void __thiscall ext_007E47E0(const void* self, const float* src, float* dst);
+    bool ext_007E8150(void* self, float* outT, float* outNormal, float* outPos, uint16_t* outFlags,
+                      float epsilon, float radius, float (*segs)[3], float scale);
+    float ext_007E46B0(void* vec);
+    void ext_006A6EC0();
+    void ext_006A745E();
+    extern uint32_t mem_00AA7E40;
+
+static void transformPoint34(const float* m, const float* p, float* out) {
+    out[0] = m[0] * p[0] + m[1] * p[1] + m[2] * p[2] + m[9];
+    out[1] = m[3] * p[0] + m[4] * p[1] + m[5] * p[2] + m[10];
+    out[2] = m[6] * p[0] + m[7] * p[1] + m[8] * p[2] + m[11];
+}
+
+static void transformVec33(const float* m, const float* v, float* out) {
+    out[0] = m[0] * v[0] + m[1] * v[1] + m[2] * v[2];
+    out[1] = m[3] * v[0] + m[4] * v[1] + m[5] * v[2];
+    out[2] = m[6] * v[0] + m[7] * v[1] + m[8] * v[2];
+}
+
+int __cdecl fn_007E8530(void* pairPtr, void* resultPtr) {
+    (void)mem_00AA7E40;
+    (void)&ext_006A6EC0;
+    (void)&ext_006A745E;
+    auto* pair = reinterpret_cast<uint32_t*>(pairPtr);
+    void* bodyA = reinterpret_cast<void*>(pair[0]);
+    void* bodyB = reinterpret_cast<void*>(pair[1]);
+
+    uint32_t shapeA = ext_007C7000(pair[0]);
+    uint32_t shapeB = ext_007C7000(pair[1]);
+    uint32_t objA = *reinterpret_cast<uint32_t*>(bodyA);
+
+    float radius = ext_007CB970(reinterpret_cast<void*>(shapeA));
+    uint32_t tfA = ext_007C6F70(pair[0]);
+    const float* posA = reinterpret_cast<const float*>(tfA + 0x30);
+    uint32_t tfB = ext_007C6F70(pair[1]);
+
+    float mat[12];
+    ext_007E80E0(mat, tfB);
+    mat[9] -= posA[0];
+    mat[10] -= posA[1];
+    mat[11] -= posA[2];
+
+    double epsB = static_cast<double>(ext_007C6F30(bodyB));
+    double epsA = static_cast<double>(ext_007C6F30(bodyA));
+    float epsilon = static_cast<float>(epsB + epsA);
+
+    int32_t triCount = lift_field<int32_t>(reinterpret_cast<void*>(shapeB), 0x28);
+    std::vector<uint8_t> triStorage(static_cast<size_t>(triCount) * 0x1C);
+    void* triBuffer = triStorage.data();
+    lift_field<void*>(reinterpret_cast<void*>(shapeB), 0x38) = triBuffer;
+
+    float localPosA[3];
+    ext_007E47E0(reinterpret_cast<const void*>(tfB), posA, localPosA);
+
+    using QueryFn = int(__cdecl*)(void*, void*, float*, float, int32_t);
+    auto queryFn = lift_field<QueryFn>(reinterpret_cast<void*>(shapeB), 0x30);
+    int hitCount = queryFn(pairPtr, triBuffer, localPosA, epsilon + radius, triCount);
+
+    lift_field<int32_t>(resultPtr, 0x0C) = 0;
+    lift_field<int32_t>(resultPtr, 0x1C) = 0;
+    float* accumNormal = reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(resultPtr) + 0x10);
+    accumNormal[0] = 0.0f;
+    accumNormal[1] = 0.0f;
+    accumNormal[2] = 0.0f;
+
+    if (hitCount == 0) {
+        return 0;
+    }
+
+    uint8_t* contacts = lift_field<uint8_t*>(resultPtr, 0x04);
+    float scale = lift_field<float>(reinterpret_cast<void*>(objA), 0xA0);
+
+    for (int i = 0; i < hitCount; ++i) {
+        int32_t count = lift_field<int32_t>(resultPtr, 0x0C);
+        if (count >= 0xC8) {
+            break;
+        }
+
+        uint8_t* triEntry = reinterpret_cast<uint8_t*>(triBuffer) + i * 0x1C;
+        const float* v0 = *reinterpret_cast<const float**>(triEntry + 0x00);
+        const float* v1 = *reinterpret_cast<const float**>(triEntry + 0x04);
+        const float* v2 = *reinterpret_cast<const float**>(triEntry + 0x08);
+        const float* n  = *reinterpret_cast<const float**>(triEntry + 0x0C);
+        uint32_t triId  = *reinterpret_cast<const uint32_t*>(triEntry + 0x14);
+
+        float triVerts[4][3]; // [0]=v0, [1]=v1, [2]=v2, [3]=normal
+        transformPoint34(mat, v0, triVerts[0]);
+        transformPoint34(mat, v1, triVerts[1]);
+        transformPoint34(mat, v2, triVerts[2]);
+        transformVec33(mat, n, triVerts[3]);
+
+        float segs[3][3];
+        for (int k = 0; k < 3; ++k) {
+            segs[0][k] = triVerts[1][k] - triVerts[0][k];
+            segs[1][k] = triVerts[2][k] - triVerts[1][k];
+            segs[2][k] = triVerts[0][k] - triVerts[2][k];
+        }
+
+        float outT = 0.0f;
+        float outNormal[3] = {};
+        float outPos[3] = {};
+        uint16_t outFlags = 0;
+
+        if (ext_007E8150(triVerts, &outT, outNormal, outPos, &outFlags, epsilon, radius, segs, scale)) {
+            uint8_t* dst = contacts + count * 0x28;
+            auto* dstF = reinterpret_cast<float*>(dst);
+            dstF[0] = posA[0] + outPos[0];
+            dstF[1] = posA[1] + outPos[1];
+            dstF[2] = posA[2] + outPos[2];
+            dstF[3] = outNormal[0];
+            dstF[4] = outNormal[1];
+            dstF[5] = outNormal[2];
+            dstF[6] = outT;
+            *reinterpret_cast<uint16_t*>(dst + 0x1C) = outFlags;
+            *reinterpret_cast<uint32_t*>(dst + 0x24) = triId;
+
+            accumNormal[0] += outNormal[0];
+            accumNormal[1] += outNormal[1];
+            accumNormal[2] += outNormal[2];
+            lift_field<int32_t>(resultPtr, 0x0C) = count + 1;
+        }
+    }
+
+    ext_007E46B0(accumNormal);
+    int hasContacts = (lift_field<int32_t>(resultPtr, 0x0C) > 0) ? 1 : 0;
+    lift_field<int32_t>(resultPtr, 0x1C) = hasContacts;
+    return hasContacts;
+}
+} // namespace lift_007E8530

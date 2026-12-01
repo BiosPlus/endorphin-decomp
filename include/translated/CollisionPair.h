@@ -8,7 +8,9 @@
 // Recovered field layout for CollisionPair:
 namespace lifted_layout {
 struct CollisionPair_Fields {
-    // +0x0   void*                    body0  (evidence: 0x007FAF80)
-    // +0x4   void*                    body1  (evidence: 0x007FAF80)
+    // +0x0   void*                    body0  (evidence: 0x007FAF80) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    bodyA  (evidence: 0x007E8530) // CONFLICT: multiple definitions at +0x0
+    // +0x4   void*                    body1  (evidence: 0x007FAF80) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    bodyB  (evidence: 0x007E8530) // CONFLICT: multiple definitions at +0x4
 };
 } // namespace lifted_layout
