@@ -4907,3 +4907,85 @@ void* fn_006E8A40(void* self, void* arg1) {
     return self;
 }
 } // namespace lift_006E8A40
+
+// [0x006E3A50]
+namespace lift_006E3A50 {
+// @name EulerAngles::closestEquivalent
+// @summary Finds the closest equivalent Euler angles (including 180-degree flip and gimbal-lock adjustment) to a target.
+
+
+static const double mem_00993C78 = 180.0;
+static const double mem_00993CC8 = 0.002777777777777778;
+static double (*const mem_00925294)(double, double*) = &std::modf;
+static const double mem_00993828 = 0.5;
+static const double mem_0092A270 = 1.0;
+static const double mem_009324A8 = -0.5;
+static const double mem_00993CC0 = 360.0;
+static const double mem_00993C68 = 90.0;
+static const double mem_00993810 = 1e-06;
+static const double mem_00993CB8 = 270.0;
+
+static double wrap_to_target(double a, double b) {
+    double intpart = 0.0;
+    double frac = mem_00925294((b - a) * mem_00993CC8, &intpart);
+    if (frac > mem_00993828) {
+        intpart += mem_0092A270;
+    } else if (frac < mem_009324A8) {
+        intpart -= mem_0092A270;
+    }
+    return a + intpart * mem_00993CC0;
+}
+
+extern uint8_t fn_006E3A50(double* out, const double* a, const double* b, const int32_t* order) {
+    uint8_t swapped = 0;
+    int32_t i0 = order[0];
+    int32_t i1 = order[1];
+    int32_t i2 = order[2];
+
+    double b0 = b[i0];
+    double b1 = b[i1];
+    double b2 = b[i2];
+
+    double a0 = wrap_to_target(a[i0], b0);
+    double a1 = wrap_to_target(a[i1], b1);
+    double a2 = wrap_to_target(a[i2], b2);
+
+    double alt0 = wrap_to_target(a[i0] + mem_00993C78, b0);
+    double alt1 = wrap_to_target(mem_00993C78 - a[i1], b1);
+    double alt2 = wrap_to_target(a[i2] + mem_00993C78, b2);
+
+    double d0 = b0 - a0;
+    double d1 = b1 - a1;
+    double d2 = b2 - a2;
+    double dist_a = d0 * d0 + d1 * d1 + d2 * d2;
+
+    double e0 = b0 - alt0;
+    double e1 = b1 - alt1;
+    double e2 = b2 - alt2;
+    double dist_alt = e0 * e0 + e1 * e1 + e2 * e2;
+
+    if (dist_alt <= dist_a) {
+        swapped = 1;
+        out[i0] = alt0;
+        out[i1] = alt1;
+        out[i2] = alt2;
+    } else {
+        out[i0] = a0;
+        out[i1] = a1;
+        out[i2] = a2;
+    }
+
+    double angle1 = std::fmod(std::fmod(out[i1], mem_00993CC0) + mem_00993CC0, mem_00993CC0);
+    if (std::fabs(angle1 - mem_00993C68) <= mem_00993810) {
+        double adj = ((b[i2] - out[i2]) + (b[i0] - out[i0])) * mem_00993828;
+        out[i0] += adj;
+        out[i2] += adj;
+    } else if (std::fabs(angle1 - mem_00993CB8) <= mem_00993810) {
+        double adj = (-(b[i2] - out[i2]) + (b[i0] - out[i0])) * mem_00993828;
+        out[i0] += adj;
+        out[i2] -= adj;
+    }
+
+    return swapped;
+}
+} // namespace lift_006E3A50
