@@ -3814,3 +3814,34 @@ extern uint8_t __thiscall fn_00779410(void* self, void* arg0, void* arg1) {
     return 1;
 }
 } // namespace lift_00779410
+
+// [0x0077CA70] sub_0077CA70 (87 bytes)
+namespace lift_0077CA70 {
+// @name Unknown::dispatchByTag_0077CA70
+// @class Unknown
+// @summary Classifies arg via ext_006D91C0; tags 0-2 call ext_0077CAE0, tag 3 calls ext_0077CB00, others do nothing; always returns 1.
+
+extern uint32_t ext_006D91C0(void* arg);
+// Known callee 0x0077CAE0: Unknown::serializeListIfPresent_0077CAE0 (Reads the pointer at arg0+0x04; if non-null, forwards it to ext_00778930 and returns its result, otherwise returns 0.)
+extern uint32_t ext_0077CAE0(void* arg0);
+// Known callee 0x0077CB00: sub_0077CB00 (Auto-lifted identical-shape clone of 0x007B2210 (Unknown::initAndReturnArg).)
+extern void* ext_0077CB00(void* arg);
+
+uint8_t fn_0077CA70(void* self, void* arg) {
+    (void)self;
+    uint32_t tag = ext_006D91C0(arg);
+    switch (tag) {
+    case 0:
+    case 1:
+    case 2:
+        ext_0077CAE0(arg);
+        break;
+    case 3:
+        ext_0077CB00(arg);
+        break;
+    default:
+        break;
+    }
+    return 1;
+}
+} // namespace lift_0077CA70
