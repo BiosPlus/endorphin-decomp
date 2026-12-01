@@ -5186,3 +5186,48 @@ extern VectorVec3Iter* __thiscall sub_00539F00(
     return ret_iter;
 }
 } // namespace lift_00539F00
+
+// [0x00539FB0]
+namespace lift_00539FB0 {
+extern void ext_00539860();
+extern void ext_00539F00();
+extern int mem_00925134;
+
+// @name VectorVec3::push_back
+// @class VectorVec3
+// @summary Appends one 12-byte Vec3 at `value`; copies in place when there is spare capacity, otherwise calls the insert routine (ext_00539F00) at end for reallocation.
+// @field VectorVec3 +0x04 uint8_t* begin
+// @field VectorVec3 +0x08 uint8_t* end
+// @field VectorVec3 +0x0C uint8_t* cap
+void fn_00539FB0(void* self, const void* value) {
+    // Helper signatures (stack args are right-to-left pushed; cdecl/thiscall as in the asm).
+    using CopyRangeFn = void(__cdecl*)(void* dst, uint32_t count, const void* src,
+                                       void* selfArg, const void* src2, uint32_t flag);
+    using InsertFn = void(__thiscall*)(void* selfArg, uint32_t* retIter, void* container,
+                                       uint8_t* iterPtr, const void* val);
+    constexpr std::ptrdiff_t kElemSize = 12;
+
+    uint8_t*& begin = lift_field<uint8_t*>(self, 0x04);
+    uint8_t*& end = lift_field<uint8_t*>(self, 0x08);
+    uint8_t* const cap = lift_field<uint8_t*>(self, 0x0C);
+
+    // Fast path: begin is non-null and size < capacity (whole elements).
+    if (begin != nullptr) {
+        const std::ptrdiff_t size = (end - begin) / kElemSize;
+        const std::ptrdiff_t capacity = (cap - begin) / kElemSize;
+        if (size < capacity) {
+            reinterpret_cast<CopyRangeFn>(ext_00539860)(end, 1u, value, self, value, 0u);
+            end += kElemSize;
+            return;
+        }
+    }
+
+    // Slow path: asm requires begin <= end (unsigned) before growing.
+    if (reinterpret_cast<uintptr_t>(begin) > reinterpret_cast<uintptr_t>(end)) {
+        (*reinterpret_cast<void (**)()>(&mem_00925134))();  // _invalid_parameter_noinfo
+    }
+
+    uint32_t slot = 0;  // stack temp passed by address as the return-iterator slot
+    reinterpret_cast<InsertFn>(ext_00539F00)(self, &slot, self, end, value);
+}
+} // namespace lift_00539FB0

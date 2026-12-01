@@ -9,9 +9,12 @@
 namespace lifted_layout {
 struct VectorVec3_Fields {
     // +0x4   Vec3*                    _Myfirst  (evidence: 0x00539B50) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t*                 begin  (evidence: 0x00539FB0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    begin  (evidence: 0x00539F00) // CONFLICT: multiple definitions at +0x4
     // +0x8   Vec3*                    _Mylast  (evidence: 0x00539B50) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint8_t*                 end  (evidence: 0x00539FB0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    end  (evidence: 0x00539F00) // CONFLICT: multiple definitions at +0x8
-    // +0xC   Vec3*                    _Myend  (evidence: 0x00539B50)
+    // +0xC   Vec3*                    _Myend  (evidence: 0x00539B50) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint8_t*                 cap  (evidence: 0x00539FB0) // CONFLICT: multiple definitions at +0xC
 };
 } // namespace lifted_layout
