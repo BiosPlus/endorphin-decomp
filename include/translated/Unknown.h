@@ -498,6 +498,7 @@ struct Unknown_Fields {
     // +0x4   void*                    listB_prev  (evidence: 0x007DCED0) // CONFLICT: multiple definitions at +0x4
     // +0x4   int32_t                  list_count  (evidence: 0x006BB1A0, 0x007ABD40) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 list_head  (evidence: 0x0049EB50) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t*                 list_obj  (evidence: 0x0077CAE0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    list_sentinel  (evidence: 0x0049D1C0) // CONFLICT: multiple definitions at +0x4
     // +0x4   float                    m01  (evidence: 0x00480010, 0x00552A90) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    m_begin  (evidence: 0x00503BC0, 0x00505DC0, 0x0050C4D0, 0x00518030, 0x0051E560) // CONFLICT: multiple definitions at +0x4

@@ -3626,3 +3626,23 @@ extern bool __thiscall fn_0077F020(void* self, void* arg1, void* arg2) {
     return true;
 }
 } // namespace lift_0077F020
+
+// [0x0077CAE0] sub_0077CAE0 (32 bytes)
+namespace lift_0077CAE0 {
+// Known callee 0x00778930: Unknown::serializeRecord_00778930 (Serializes a header string record and an array of item strings from arg0 via the writer at this+0xAC+4.)
+// Stdcall: one stack argument, callee cleans up (ret 4); result is returned in eax.
+extern uint32_t __stdcall ext_00778930(void* list_obj);
+
+// @name Unknown::serializeListIfPresent_0077CAE0
+// @class Unknown
+// @summary Reads the pointer at arg0+0x04; if non-null, forwards it to ext_00778930 and returns its result, otherwise returns 0.
+// @field Unknown +0x04 uint8_t* list_obj
+uint32_t __stdcall fn_0077CAE0(void* arg0)
+{
+    uint8_t* list_obj = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(arg0) + 0x04);
+    if (list_obj == nullptr) {
+        return 0;
+    }
+    return ext_00778930(list_obj);
+}
+} // namespace lift_0077CAE0
