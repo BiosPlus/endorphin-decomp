@@ -9,9 +9,11 @@
 namespace lifted_layout {
 struct TIFF_Fields {
     // +0x0   uint32_t                 field_0x00  (evidence: 0x00798150, 0x007BAB60)
-    // +0x8   uint32_t                 field_0x08  (evidence: 0x007AF360)
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x007AF360) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 tif_mode  (evidence: 0x00798870) // CONFLICT: multiple definitions at +0x8
     // +0xC   uint8_t                  field_0x0C  (evidence: 0x007AF360) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 field_0x0c  (evidence: 0x007BAB60) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint32_t                 tif_flags  (evidence: 0x00798870) // CONFLICT: multiple definitions at +0xC
     // +0x10  uint32_t                 field_0x10  (evidence: 0x007BAB60)
     // +0x28  uint32_t                 image_length  (evidence: 0x00798150)
     // +0x40  uint8_t                  tif_samplesperpixel_shift  (evidence: 0x007BA3E0)
@@ -27,10 +29,18 @@ struct TIFF_Fields {
     // +0x178 uint16_t                 field_0x178  (evidence: 0x007BAB60)
     // +0x17C uint32_t                 field_0x17c  (evidence: 0x007BAB60)
     // +0x1A8 void*                    decode_strip_fn  (evidence: 0x00798150)
-    // +0x1F8 void*                    field_0x1f8  (evidence: 0x007BAB60)
+    // +0x1C0 void(*)(void*)           tif_cleanup  (evidence: 0x00798870)
+    // +0x1D8 uint32_t                 tif_rawdata  (evidence: 0x00798870)
+    // +0x1E8 uint32_t                 tif_rawdatasize  (evidence: 0x00798870)
+    // +0x1EC uint32_t                 tif_rawcc  (evidence: 0x00798870)
+    // +0x1F4 void(*)(uint32_t, uint32_t, uint32_t) tif_unmapproc  (evidence: 0x00798870)
+    // +0x1F8 void*                    field_0x1f8  (evidence: 0x007BAB60) // CONFLICT: multiple definitions at +0x1F8
+    // +0x1F8 uint32_t                 tif_clientdata  (evidence: 0x00798870) // CONFLICT: multiple definitions at +0x1F8
     // +0x1FC void*                    field_0x1fc  (evidence: 0x007BAB60)
     // +0x200 void*                    field_0x200  (evidence: 0x007BAB60)
     // +0x204 void*                    field_0x204  (evidence: 0x007BAB60)
+    // +0x208 void(*)(uint32_t)        tif_closeproc  (evidence: 0x00798870)
     // +0x210 void*                    post_decode_fn  (evidence: 0x00798150)
+    // +0x214 uint32_t                 tif_base  (evidence: 0x00798870)
 };
 } // namespace lifted_layout

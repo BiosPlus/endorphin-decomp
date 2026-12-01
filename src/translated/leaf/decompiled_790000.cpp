@@ -6518,3 +6518,59 @@ uint8_t __stdcall fn_0079D680(void* arg1, void* arg2, const char* dirPath, uint8
     return ok;
 }
 } // namespace lift_0079D680
+
+// [0x00798870]
+namespace lift_00798870 {
+// @name TIFFClose
+// @class TIFF
+// @summary Flushes, cleans up, unmaps/closes, and frees a TIFF handle and its associated buffers.
+// @field TIFF +0x08 uint32_t tif_mode
+// @field TIFF +0x0C uint32_t tif_flags
+// @field TIFF +0x1C0 void(*)(void*) tif_cleanup
+// @field TIFF +0x1D8 uint32_t tif_rawdata
+// @field TIFF +0x1E8 uint32_t tif_rawdatasize
+// @field TIFF +0x1EC uint32_t tif_rawcc
+// @field TIFF +0x1F4 void(*)(uint32_t, uint32_t, uint32_t) tif_unmapproc
+// @field TIFF +0x1F8 uint32_t tif_clientdata
+// @field TIFF +0x208 void(*)(uint32_t) tif_closeproc
+// @field TIFF +0x214 uint32_t tif_base
+
+
+extern uint32_t ext_007AF360(void* tif);
+extern void ext_00799150(void* self);
+extern uint32_t ext_0079AF50(uint32_t hMem);
+
+extern void fn_00798870(void* tif) {
+    if (lift_field<uint32_t>(tif, 0x08) != 0) {
+        ext_007AF360(tif);
+    }
+
+    auto cleanup = lift_field<void (*)(void*)>(tif, 0x1C0);
+    cleanup(tif);
+
+    ext_00799150(tif);
+
+    uint32_t rawdata = lift_field<uint32_t>(tif, 0x1D8);
+    if (rawdata != 0 && (lift_field<uint32_t>(tif, 0x0C) & 0x200) != 0) {
+        ext_0079AF50(rawdata);
+    }
+
+    if ((lift_field<uint32_t>(tif, 0x0C) & 0x800) != 0) {
+        uint32_t clientdata = lift_field<uint32_t>(tif, 0x1F8);
+        uint32_t rawdatasize = lift_field<uint32_t>(tif, 0x1E8);
+        uint32_t rawcc = lift_field<uint32_t>(tif, 0x1EC);
+        auto unmapproc = lift_field<void (*)(uint32_t, uint32_t, uint32_t)>(tif, 0x1F4);
+        unmapproc(clientdata, rawdatasize, rawcc);
+    }
+
+    auto closeproc = lift_field<void (*)(uint32_t)>(tif, 0x208);
+    closeproc(lift_field<uint32_t>(tif, 0x1F8));
+
+    uint32_t base = lift_field<uint32_t>(tif, 0x214);
+    if (base != 0) {
+        ext_0079AF50(base);
+    }
+
+    ext_0079AF50(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tif)));
+}
+} // namespace lift_00798870
