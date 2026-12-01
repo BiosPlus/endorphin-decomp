@@ -9983,3 +9983,37 @@ void __cdecl fn_0067F370(void* obj, void* vec, const char* name) {
     reinterpret_cast<DtorFn>(mem_00924FF4)(str);
 }
 } // namespace lift_0067F370
+
+// [0x0067BC40]
+namespace lift_0067BC40 {
+// @name Vector3::buildEulerFromPair
+// @class Vector3
+// @summary Builds a 3x3 basis from self, other and their cross product, passes it to EulerAnglesFromHMatrixReordered, and writes the Euler angles to self.
+// @field Vector3 +0x00 float x
+// @field Vector3 +0x04 float y
+// @field Vector3 +0x08 float z
+
+extern void ext_00694B60(const float* mat, int order, float* out);
+
+void __thiscall sub_0067BC40(void* self, const void* other) {
+    float cx = lift_field<float>(self, 0x00);
+    float cy = lift_field<float>(self, 0x04);
+    float cz = lift_field<float>(self, 0x08);
+
+    float ax = lift_field<float>(other, 0x00);
+    float ay = lift_field<float>(other, 0x04);
+    float az = lift_field<float>(other, 0x08);
+
+    float cross_x = cy * az - cz * ay;
+    float cross_y = cz * ax - cx * az;
+    float cross_z = cx * ay - cy * ax;
+
+    float mat[9] = {
+        cx, cy, cz,
+        ax, ay, az,
+        cross_x, cross_y, cross_z
+    };
+
+    ext_00694B60(mat, 0, static_cast<float*>(self));
+}
+} // namespace lift_0067BC40
