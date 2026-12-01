@@ -6031,3 +6031,158 @@ void fn_007227B0(double* out, double* x_ptr, const double* b_ptr, const double* 
     *out = (x * mem_0099D180 - *b_ptr * mem_009334D8 - *c_ptr * mem_009334D8) / (*c_ptr - *b_ptr);
 }
 } // namespace lift_007227B0
+
+// [0x007279A0]
+namespace lift_007279A0 {
+// @name Unknown::writeString_007279A0
+// @class Unknown
+// @summary Writes a string to the output stream in text or binary mode, updating line column/chunk stats and checking for stream errors.
+// @field Unknown +0x10 void* stream
+// @field Unknown +0x15 uint8_t isBinary
+// @field Unknown +0x16 uint8_t swapEndian
+// @field Unknown +0x25c int32_t fieldCount
+// @field Unknown +0x260 int32_t chunkDepth
+// @field Unknown +0x26c int32_t chunkItemCount
+// @field Unknown +0x270 int32_t chunkByteSize
+// @field Unknown +0xee8 int32_t indentLevel
+// @field Unknown +0xeec int32_t lineColumn
+// @field Unknown +0xef0 uint8_t errorState
+
+
+extern void __stdcall ext_006A7270(uint32_t size);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern void* __thiscall ext_006E7410(void* self, uint32_t arg1, uint32_t arg2);
+extern void* __thiscall ext_006E7440(void* self, uint32_t index);
+
+using fn_strstr_t = char* (__cdecl*)(const char*, const char*);
+using fn_strncpy_t = char* (__cdecl*)(char*, const char*, size_t);
+extern fn_strstr_t mem_00925240;
+extern fn_strncpy_t mem_009252D0;
+
+static inline uint32_t bswap32(uint32_t v) {
+    return ((v & 0x000000FFu) << 24) |
+           ((v & 0x0000FF00u) << 8)  |
+           ((v & 0x00FF0000u) >> 8)  |
+           ((v & 0xFF000000u) >> 24);
+}
+
+extern void __thiscall fn_007279A0(void* self, const char* str) {
+    ext_006A7270(0x1014);
+    void* errObj = static_cast<uint8_t*>(self) + 0xef0;
+    if (ext_006E7460(errObj) > -1) {
+        return;
+    }
+
+    void* stream = lift_field<void*>(self, 0x10);
+    auto vtable = *reinterpret_cast<void***>(stream);
+    using fn_is_open_t = uint8_t (__thiscall*)(void*);
+    if (!reinterpret_cast<fn_is_open_t>(vtable[0x2c / 4])(stream)) {
+        return;
+    }
+
+    if (lift_field<int32_t>(self, 0x25c) == 0) {
+        ext_006E7410(errObj, 0xa, 0x00aad040u);
+    }
+
+    if (str == nullptr) {
+        ext_006E7410(errObj, 0xa, 0x00aad070u);
+        return;
+    }
+
+    if (lift_field<uint8_t>(self, 0x15) == 0) {
+        using fn_print_t = void (__cdecl*)(void*, uintptr_t);
+        void* s = lift_field<void*>(self, 0x10);
+        auto vt = *reinterpret_cast<void***>(s);
+        if (lift_field<int32_t>(self, 0x25c) > 1) {
+            reinterpret_cast<fn_print_t>(vt[0x3c / 4])(s, 0x00aad06cu);
+            lift_field<int32_t>(self, 0xeec) += 3;
+        } else {
+            reinterpret_cast<fn_print_t>(vt[0x3c / 4])(s, 0x00aad068u);
+            lift_field<int32_t>(self, 0xeec) += 1;
+        }
+
+        s = lift_field<void*>(self, 0x10);
+        vt = *reinterpret_cast<void***>(s);
+        reinterpret_cast<fn_print_t>(vt[0x3c / 4])(s, reinterpret_cast<uintptr_t>(str));
+
+        s = lift_field<void*>(self, 0x10);
+        vt = *reinterpret_cast<void***>(s);
+        reinterpret_cast<fn_print_t>(vt[0x3c / 4])(s, 0x00aad068u);
+
+        int32_t len_plus_1 = static_cast<int32_t>(std::strlen(str) + 1);
+        int32_t col = lift_field<int32_t>(self, 0xeec) + len_plus_1;
+        lift_field<int32_t>(self, 0xeec) = col;
+
+        if (col > 0x78) {
+            s = lift_field<void*>(self, 0x10);
+            vt = *reinterpret_cast<void***>(s);
+            reinterpret_cast<fn_print_t>(vt[0x3c / 4])(s, 0x00aad034u);
+
+            int32_t indent = lift_field<int32_t>(self, 0xee8);
+            for (int32_t i = 0; i < indent; ++i) {
+                s = lift_field<void*>(self, 0x10);
+                vt = *reinterpret_cast<void***>(s);
+                reinterpret_cast<fn_print_t>(vt[0x3c / 4])(s, 0x00aa9490u);
+            }
+            lift_field<int32_t>(self, 0xeec) = lift_field<int32_t>(self, 0xee8);
+        }
+    } else {
+        using fn_write_t = void (__thiscall*)(void*, const void*, uint32_t);
+        char tag = 'S';
+        uint32_t len = 0;
+        reinterpret_cast<fn_write_t>(vtable[0x1c / 4])(stream, &tag, 1);
+
+        char* found = mem_00925240(str, reinterpret_cast<const char*>(0x00aa870cu));
+        if (found != nullptr) {
+            int32_t prefixLen = static_cast<int32_t>(found - str);
+            const char* after = found + 2;
+            uint32_t afterLen = static_cast<uint32_t>(std::strlen(after));
+            char buf[4096];
+            std::memcpy(buf, after, afterLen + 1);
+            mem_009252D0(buf + afterLen + 2, str, static_cast<size_t>(prefixLen));
+            buf[afterLen + 1] = 1;
+            buf[afterLen + 2 + prefixLen] = 0;
+            len = afterLen + static_cast<uint32_t>(prefixLen) + 2;
+
+            void* s = lift_field<void*>(self, 0x10);
+            auto vt = *reinterpret_cast<void***>(s);
+            if (lift_field<uint8_t>(self, 0x16) != 0) {
+                uint32_t swapped = bswap32(len);
+                reinterpret_cast<fn_write_t>(vt[0x1c / 4])(s, &swapped, 4);
+            } else {
+                reinterpret_cast<fn_write_t>(vt[0x1c / 4])(s, &len, 4);
+            }
+
+            s = lift_field<void*>(self, 0x10);
+            vt = *reinterpret_cast<void***>(s);
+            reinterpret_cast<fn_write_t>(vt[0x1c / 4])(s, buf, len);
+        } else {
+            len = static_cast<uint32_t>(std::strlen(str));
+            void* s = lift_field<void*>(self, 0x10);
+            auto vt = *reinterpret_cast<void***>(s);
+            if (lift_field<uint8_t>(self, 0x16) != 0) {
+                uint32_t swapped = bswap32(len);
+                reinterpret_cast<fn_write_t>(vt[0x1c / 4])(s, &swapped, 4);
+            } else {
+                reinterpret_cast<fn_write_t>(vt[0x1c / 4])(s, &len, 4);
+            }
+
+            s = lift_field<void*>(self, 0x10);
+            vt = *reinterpret_cast<void***>(s);
+            reinterpret_cast<fn_write_t>(vt[0x1c / 4])(s, str, len);
+        }
+
+        int32_t depth = lift_field<int32_t>(self, 0x260);
+        lift_field<int32_t>(self, depth * 16 + 0x26c) += 1;
+        lift_field<int32_t>(self, (depth + 0x27) * 16) += static_cast<int32_t>(len + 5);
+    }
+
+    lift_field<int32_t>(self, 0x25c) += 1;
+    void* stream2 = lift_field<void*>(self, 0x10);
+    auto vt2 = *reinterpret_cast<void***>(stream2);
+    using fn_err_t = int32_t (__thiscall*)(void*);
+    if (reinterpret_cast<fn_err_t>(vt2[0x30 / 4])(stream2) != 0) {
+        ext_006E7440(errObj, 0xb);
+    }
+}
+} // namespace lift_007279A0
