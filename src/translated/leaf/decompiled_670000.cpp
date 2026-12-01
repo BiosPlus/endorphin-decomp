@@ -9678,3 +9678,89 @@ void fn_0067E310(float* outDelta, float* outRot, void* objB, void* objA, float s
     outDelta[2] = d[2] * inv;
 }
 } // namespace lift_0067E310
+
+// [0x00671C70]
+namespace lift_00671C70 {
+extern void* ext_006798D0();
+extern uint32_t* ext_00671BE0(void* self, uint32_t* out, uint32_t key);
+extern void ext_004BE400(void* self, const char* name, int unused);
+
+extern void* ext_00670B30();
+extern void* ext_00670B90();
+extern void* ext_00670BF0();
+extern void* ext_0066E0C0();
+extern void* ext_0066E120();
+extern void* ext_0066E180();
+extern void* ext_0066E1E0();
+extern void* ext_0066E240();
+extern void* ext_0066E2A0();
+extern void* ext_0066E300();
+extern void* ext_0066E360();
+extern void* ext_0066E3C0();
+extern void* ext_0066E420();
+extern void* ext_0066E480();
+extern void* ext_0066E4E0();
+extern void* ext_0066E540();
+extern void* ext_0066E5A0();
+extern void* ext_0066E600();
+extern void* ext_0066E660();
+extern void* ext_0066E6C0();
+extern void* ext_0066E720();
+extern void* ext_0066E780();
+extern void* ext_0066E7E0();
+extern void* ext_0066E840();
+extern void* ext_0066E8A0();
+extern void* ext_0066E900();
+extern void* ext_0066E960();
+extern void* ext_0066E9C0();
+extern void* ext_0066EA20();
+extern void* ext_0066EA80();
+extern void* ext_0066EAE0();
+extern void* ext_0066EB40();
+
+extern const char* mem_00A9FAE8;
+extern const char* mem_00A9FAEC;
+extern const char* mem_00A9FAF4;
+
+// @name registerNamedStringsOnContainer_00671C70
+// @summary Fetches the global container, looks up key 0 into a stack slot, and inserts 32 named entries into the StringSet at that slot.
+void fn_00671C70()
+{
+    uint32_t local = 0;
+    void* self = &local;
+    ext_00671BE0(ext_006798D0(), &local, 0);
+
+    ext_004BE400(self, mem_00A9FAE8, (int)(uintptr_t)ext_00670B30());
+    ext_004BE400(self, mem_00A9FAEC, (int)(uintptr_t)ext_00670B90());
+    ext_004BE400(self, mem_00A9FAF4, (int)(uintptr_t)ext_00670BF0());
+    ext_004BE400(self, (const char*)(uintptr_t)0x0098BDE8, (int)(uintptr_t)ext_0066E0C0());
+    ext_004BE400(self, (const char*)(uintptr_t)0x0098BDD4, (int)(uintptr_t)ext_0066E120());
+    ext_004BE400(self, (const char*)(uintptr_t)0x0098BDC0, (int)(uintptr_t)ext_0066E180());
+    ext_004BE400(self, (const char*)(uintptr_t)0x0098BDB0, (int)(uintptr_t)ext_0066E1E0());
+    ext_004BE400(self, (const char*)(uintptr_t)0x0098BD94, (int)(uintptr_t)ext_0066E240());
+    ext_004BE400(self, (const char*)(uintptr_t)0x0098BD74, (int)(uintptr_t)ext_0066E2A0());
+    ext_004BE400(self, (const char*)(uintptr_t)0x0098BD54, (int)(uintptr_t)ext_0066E300());
+    ext_004BE400(self, (const char*)(uintptr_t)0x0098BD3C, (int)(uintptr_t)ext_0066E360());
+    ext_004BE400(self, (const char*)(uintptr_t)0x0098BD30, (int)(uintptr_t)ext_0066E3C0());
+    ext_004BE400(self, (const char*)(uintptr_t)0x0098BD24, (int)(uintptr_t)ext_0066E420());
+    ext_004BE400(self, (const char*)(uintptr_t)0x0098BD18, (int)(uintptr_t)ext_0066E480());
+    ext_004BE400(self, (const char*)(uintptr_t)0x0098BCF8, (int)(uintptr_t)ext_0066E4E0());
+    ext_004BE400(self, (const char*)(uintptr_t)0x0098BCD4, (int)(uintptr_t)ext_0066E540());
+    ext_004BE400(self, (const char*)(uintptr_t)0x0098BCB4, (int)(uintptr_t)ext_0066E5A0());
+    ext_004BE400(self, (const char*)(uintptr_t)0x0098BC94, (int)(uintptr_t)ext_0066E600());
+    ext_004BE400(self, (const char*)(uintptr_t)0x0098BC84, (int)(uintptr_t)ext_0066E660());
+    ext_004BE400(self, (const char*)(uintptr_t)0x0098BC74, (int)(uintptr_t)ext_0066E6C0());
+    ext_004BE400(self, (const char*)(uintptr_t)0x0098BC64, (int)(uintptr_t)ext_0066E720());
+    ext_004BE400(self, (const char*)(uintptr_t)0x0098BC54, (int)(uintptr_t)ext_0066E780());
+    ext_004BE400(self, (const char*)(uintptr_t)0x0098BC44, (int)(uintptr_t)ext_0066E7E0());
+    ext_004BE400(self, (const char*)(uintptr_t)0x0098BC34, (int)(uintptr_t)ext_0066E840());
+    ext_004BE400(self, (const char*)(uintptr_t)0x0098BC28, (int)(uintptr_t)ext_0066E8A0());
+    ext_004BE400(self, (const char*)(uintptr_t)0x0098BC1C, (int)(uintptr_t)ext_0066E900());
+    ext_004BE400(self, (const char*)(uintptr_t)0x0098BC0C, (int)(uintptr_t)ext_0066E960());
+    ext_004BE400(self, (const char*)(uintptr_t)0x0098BBF4, (int)(uintptr_t)ext_0066E9C0());
+    ext_004BE400(self, (const char*)(uintptr_t)0x0098BBE0, (int)(uintptr_t)ext_0066EA20());
+    ext_004BE400(self, (const char*)(uintptr_t)0x0098BBCC, (int)(uintptr_t)ext_0066EA80());
+    ext_004BE400(self, (const char*)(uintptr_t)0x0098BBB4, (int)(uintptr_t)ext_0066EAE0());
+    ext_004BE400(self, (const char*)(uintptr_t)0x0098BBA4, (int)(uintptr_t)ext_0066EB40());
+}
+} // namespace lift_00671C70
