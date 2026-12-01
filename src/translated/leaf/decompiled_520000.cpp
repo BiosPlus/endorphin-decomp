@@ -5981,3 +5981,70 @@ void __thiscall fn_00525E80(void* self, void* node_arg) {
     }
 }
 } // namespace lift_00525E80
+
+// [0x005241E0]
+namespace lift_005241E0 {
+// Callees (direct calls, names from CALLEES).
+extern void ext_00506FE0(void* self, uint32_t hiddenArg0, uint8_t* pos, uint32_t count, const void* value);
+extern void ext_005067A0(void* self, void* out, const void* begin, const void* first, const void* begin_check, const void* last);
+extern void __fastcall ext_005149F0(void* self);
+
+// IAT slot (see RDATA_CONSTANTS / disassembly).
+extern uint32_t mem_00925134;  // IAT slot for MSVCR80!_invalid_parameter_noinfo
+
+// 104-byte (0x68) element passed by value on the stack.
+struct Elem104 {
+    uint8_t bytes[104];
+};
+
+// @name Unknown::resize104ByteElement
+// @class Unknown
+// @summary Resizes a vector of 0x68-byte elements to n: grows by inserting n-size copies of val before end via ext_00506FE0 when n > size, shrinks via ext_005067A0 when n < size, no-op when equal; then destroys val via ext_005149F0.
+// @field Unknown +0x04 uint8_t* begin
+// @field Unknown +0x08 uint8_t* end
+void fn_005241E0(void* self, uint32_t n, Elem104 val) {
+    // Calls through the IAT slot; the original asm continues after each such call.
+    auto invalid_parameter = []() {
+        reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+    };
+
+    uint8_t* const begin = lift_field<uint8_t*>(self, 0x04);
+    uint8_t* const end   = lift_field<uint8_t*>(self, 0x08);
+
+    const uint32_t size = (begin != nullptr)
+        ? static_cast<uint32_t>(static_cast<int32_t>(end - begin) / 104)
+        : 0u;
+
+    if (n > size) {
+        // Grow path: insert (n - size) copies of val before end.
+        if (begin > end) {
+            invalid_parameter();
+        }
+        ext_00506FE0(self,
+                     static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)),
+                     end,
+                     n - size,
+                     &val);
+    } else if (begin != nullptr && n < size) {
+        // Shrink path: n < size, buffer non-empty.
+        if (begin > end) {
+            invalid_parameter();
+        }
+
+        // newpos = begin + n * 0x68 (32-bit wrap as in the original imul).
+        const uintptr_t beginAddr = reinterpret_cast<uintptr_t>(begin);
+        const uintptr_t endAddr   = reinterpret_cast<uintptr_t>(end);
+        const uintptr_t newAddr   = beginAddr + static_cast<uint32_t>(n * 104u);
+        if (newAddr > endAddr || newAddr < beginAddr) {
+            invalid_parameter();
+        }
+        uint8_t* const newpos = reinterpret_cast<uint8_t*>(newAddr);
+
+        uint32_t out_pair[2] = {0u, 0u};
+        ext_005067A0(self, out_pair, self, newpos, self, end);
+    }
+
+    // Common exit: destroy the by-value element.
+    ext_005149F0(&val);
+}
+} // namespace lift_005241E0
