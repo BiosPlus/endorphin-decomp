@@ -7146,3 +7146,19 @@ void fn_0058B350(void* self, const float* q) {
     }
 }
 } // namespace lift_0058B350
+
+// [0x0058CFB0]
+namespace lift_0058CFB0 {
+// @name Unknown::getEulerAngleX
+// @class Unknown
+// @summary Calls the eulerAnglesFromIdentityChildMatrix helper and returns the first float (X component) of its output.
+// @field Unknown +0x12C float eulerAnglesOut
+
+float* ext_0058B230(void* self);
+
+float fn_0058CFB0(void* self)
+{
+    float* out = ext_0058B230(self);
+    return *out;
+}
+} // namespace lift_0058CFB0

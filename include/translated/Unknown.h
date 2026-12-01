@@ -3749,6 +3749,7 @@ struct Unknown_Fields {
     // +0x128 std::uint32_t            subobj_0x128_vfptr  (evidence: 0x0044F9D0) // CONFLICT: multiple definitions at +0x128
     // +0x12C uint8_t field_0x12C (address taken when flag != 0)  (evidence: 0x007C9490, 0x007CAF70) // CONFLICT: multiple definitions at +0x12C
     // +0x12C uint8_t[16]              controlList  (evidence: 0x00409640) // CONFLICT: multiple definitions at +0x12C
+    // +0x12C float                    eulerAnglesOut  (evidence: 0x0058CFB0) // CONFLICT: multiple definitions at +0x12C
     // +0x12C std::uint32_t            faceName_vfptr  (evidence: 0x004545D0) // CONFLICT: multiple definitions at +0x12C
     // +0x12C BYTE                     field_0x12C  (evidence: 0x007C8490, 0x007C93A0, 0x007CAF70) // CONFLICT: multiple definitions at +0x12C
     // +0x12C HWND                     field_0x12C  (evidence: 0x004607A0) // CONFLICT: multiple definitions at +0x12C
