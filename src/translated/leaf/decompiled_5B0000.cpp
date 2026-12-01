@@ -5085,3 +5085,23 @@ void* fn_005B58C0(void* self, std::uint32_t kind, std::int32_t count, ...) {
     return self;
 }
 } // namespace lift_005B58C0
+
+// [0x005B02E0] sub_005B02E0 (37 bytes)
+namespace lift_005B02E0 {
+extern void __fastcall ext_005AE5B0(void* self);
+extern void __fastcall ext_005AE720(void* self);
+extern void __fastcall ext_005B0080(void* self);
+extern void __fastcall ext_005AE8C0(void* self);
+extern void __fastcall ext_005AF8B0(void* self);
+
+// @name Unknown::reconcileAndPruneSets
+// @class Unknown
+// @summary Partitions, filters, resolves mapped pairs, rebuilds string sets, and prunes trees by tag.
+void __fastcall fn_005B02E0(void* self) {
+    ext_005AE5B0(self);
+    ext_005AE720(self);
+    ext_005B0080(self);
+    ext_005AE8C0(self);
+    ext_005AF8B0(self);
+}
+} // namespace lift_005B02E0
