@@ -8736,3 +8736,209 @@ uint8_t __thiscall fn_00723640(void* self, const char* filePath, uint8_t flag1, 
     return result;
 }
 } // namespace lift_00723640
+
+// [0x00726E90]
+namespace lift_00726E90 {
+// @name Unknown::resolveAndCacheFile_00726E90
+// @class Unknown
+// @summary Resolves a file path across target, temp, or cwd directories, caches it if found, or extracts/writes it from an indexed entry.
+// @field Unknown +0x64 uint8_t[0x4C] field_0x64
+// @field Unknown +0x238 uint8_t[] field_0x238
+// @field Unknown +0xF48 uint8_t field_0xf48
+
+
+void* __thiscall ext_006B9D10(void* self);
+void* __thiscall ext_007831E0(void* self);
+void __thiscall ext_00788D00(void* self);
+void* __thiscall ext_006B9EC0(void* self, const char* s);
+int32_t __thiscall ext_006E7460(void* self);
+int32_t __thiscall ext_006B99C0(void* self);
+void* __thiscall ext_006BA220(void* self, const char* s);
+uint8_t __thiscall ext_00788D20(void* self, const char* path);
+uint8_t __thiscall ext_00788E80(void* self, const char* path);
+void __thiscall ext_00788E20(void* self);
+uint8_t __thiscall ext_006BA7E0(void* self, const void* arg);
+void* __thiscall ext_00726520(void* self, void* out, uint32_t flag);
+void* __thiscall ext_006B9E60(void* self, void* arg);
+void __thiscall ext_006B9D70(void* self);
+void* __cdecl ext_006FE4B0(void* out, const char* path, char keepExt);
+void* __thiscall ext_006BA1C0(void* self, void* arg);
+uint32_t __thiscall ext_00782E70(void* self, uint32_t key, int32_t* outIndex);
+void __thiscall ext_00727400(void* self, void* basePrefix, void* suffix, void* outName, uint8_t createDir);
+uint8_t __thiscall ext_007832E0(void* self, uint32_t arg1, uint32_t kind, uint32_t flagArg);
+void* __thiscall ext_00728D30(void* self);
+void* __thiscall ext_006E7470(void* self);
+uint8_t __cdecl ext_006FE870(const char* path);
+void* __thiscall ext_006B9D80(void* self, const char* s);
+void* __cdecl ext_006FEFF0(void* self);
+char* __cdecl ext_006FE2A0(char* out, const char* baseDir, const char* path);
+const char* __thiscall ext_00726550(void* self, const char* path);
+void __thiscall ext_00788D10(void* self);
+void __thiscall ext_00783270(void* self);
+void __thiscall ext_00782D90(void* self, uint32_t key, uint32_t value);
+uint8_t* __thiscall ext_00726E20(void* self, uint32_t* out);
+uint32_t __thiscall ext_00783540(void* self, const void* buf, uint32_t count);
+void __thiscall ext_007833F0(void* self);
+int32_t __cdecl ext_00783700(void* arg0);
+
+extern uint32_t (__stdcall *mem_0092424C)(uint32_t nBufferLength, char* lpBuffer);
+extern const char mem_00AA9444[];
+extern uint8_t mem_00B5D2C0[];
+
+uint8_t __thiscall fn_00726E90(void* self, void* arg0, void* arg1, const char* dirPath, uint8_t* outFlag) {
+    uint8_t strA[0x4C];
+    uint8_t strB[0x4C];
+    uint8_t strC[0x4C];
+    uint8_t streamOwner[0x58];
+    uint8_t fileFinder[0x658];
+    uint8_t tempStr[0x4C];
+    uint8_t cwdStr[0x4C];
+    char tempPath[0x400];
+
+    ext_006B9D10(strA);
+    ext_006B9D10(strC);
+    ext_006B9D10(strB);
+    ext_007831E0(streamOwner);
+    ext_00788D00(fileFinder);
+
+    uint8_t result = 0;
+    uint8_t flag = 0;
+    lift_field<uint8_t>(self, 0xF48) = 1;
+
+    if (dirPath[0] != '\0') {
+        ext_006B9EC0(strA, dirPath);
+        const char* s = reinterpret_cast<const char*>(ext_006E7460(strA));
+        int32_t len = ext_006B99C0(strA);
+        if (s[len - 1] != '\\') {
+            s = reinterpret_cast<const char*>(ext_006E7460(strA));
+            len = ext_006B99C0(strA);
+            if (s[len - 1] != '/') {
+                ext_006BA220(strA, mem_00AA9444);
+            }
+        }
+        if (!ext_00788D20(fileFinder, reinterpret_cast<const char*>(ext_006E7460(strA)))) {
+            ext_00788E80(fileFinder, reinterpret_cast<const char*>(ext_006E7460(strA)));
+        }
+        ext_00788E20(fileFinder);
+    } else if (ext_006BA7E0(&lift_field<uint8_t>(self, 0x64), mem_00B5D2C0)) {
+        ext_006B9E60(strA, ext_00726520(self, tempStr, 1));
+        ext_006B9D70(tempStr);
+    } else {
+        mem_0092424C(0x400, tempPath);
+        ext_006B9EC0(strA, tempPath);
+    }
+
+    ext_006B9E60(strC, strA);
+    ext_006B9E60(strB, ext_006FE4B0(tempStr, reinterpret_cast<const char*>(ext_006E7460(arg0)), 1));
+    ext_006B9D70(tempStr);
+    ext_006BA1C0(strA, strB);
+
+    void* sortedArr = &lift_field<uint8_t>(self, 0x238);
+    if (ext_00782E70(sortedArr, static_cast<uint32_t>(ext_006E7460(arg0)), nullptr) != 0) {
+        result = 1;
+        flag = 0;
+        ext_006B9E60(arg0, strA);
+        ext_006B9EC0(arg1, ext_00726550(self, reinterpret_cast<const char*>(ext_006E7460(strA))));
+    } else {
+        if (ext_00782E70(sortedArr, static_cast<uint32_t>(ext_006E7460(strA)), nullptr) != 0) {
+            ext_00727400(self, strC, strB, strA, 1);
+        }
+
+        if (ext_007832E0(streamOwner, static_cast<uint32_t>(ext_006E7460(strA)), 1, 0) == 1) {
+            result = 1;
+            flag = 1;
+            ext_00782D90(sortedArr, static_cast<uint32_t>(ext_006E7460(arg0)), 1);
+            ext_00782D90(sortedArr, static_cast<uint32_t>(ext_006E7460(strA)), 1);
+            uint32_t count = 0;
+            uint8_t* data = ext_00726E20(self, &count);
+            ext_00783540(streamOwner, data, count);
+            ext_007833F0(streamOwner);
+            if (count != 0) {
+                flag = 0;
+                ext_006B9E60(arg0, strA);
+                ext_006B9EC0(arg1, ext_00726550(self, reinterpret_cast<const char*>(ext_006E7460(strA))));
+            } else {
+                uint8_t removeArg[0x4C];
+                ext_006B9D80(removeArg, reinterpret_cast<const char*>(ext_006E7460(strA)));
+                ext_00783700(removeArg);
+                flag = 0;
+                result = 0;
+            }
+        } else {
+            ext_006E7470(ext_00728D30(self));
+            if (ext_006FE870(reinterpret_cast<const char*>(ext_006E7460(strA)))) {
+                result = 1;
+                flag = 0;
+                ext_006B9E60(arg0, strA);
+                ext_006B9EC0(arg1, ext_00726550(self, reinterpret_cast<const char*>(ext_006E7460(strA))));
+            } else {
+                mem_0092424C(0x400, tempPath);
+                ext_006B9EC0(strA, tempPath);
+                ext_006BA1C0(strA, strB);
+                if (ext_00782E70(sortedArr, static_cast<uint32_t>(ext_006E7460(strA)), nullptr) != 0) {
+                    ext_006B9D80(tempStr, tempPath);
+                    ext_00727400(self, tempStr, strB, strA, 1);
+                    ext_006B9D70(tempStr);
+                }
+                if (ext_007832E0(streamOwner, static_cast<uint32_t>(ext_006E7460(strA)), 1, 0) == 1) {
+                    result = 1;
+                    flag = 1;
+                    ext_00782D90(sortedArr, static_cast<uint32_t>(ext_006E7460(arg0)), 1);
+                    ext_00782D90(sortedArr, static_cast<uint32_t>(ext_006E7460(strA)), 1);
+                    uint32_t count = 0;
+                    uint8_t* data = ext_00726E20(self, &count);
+                    ext_00783540(streamOwner, data, count);
+                    ext_007833F0(streamOwner);
+                    if (count != 0) {
+                        flag = 0;
+                        ext_006B9E60(arg0, strA);
+                        ext_006B9EC0(arg1, ext_00726550(self, reinterpret_cast<const char*>(ext_006E7460(strA))));
+                    } else {
+                        uint8_t removeArg[0x4C];
+                        ext_006B9D80(removeArg, reinterpret_cast<const char*>(ext_006E7460(strA)));
+                        ext_00783700(removeArg);
+                        flag = 0;
+                        result = 0;
+                    }
+                } else {
+                    bool found = false;
+                    if (ext_006FE870(reinterpret_cast<const char*>(ext_006E7460(strA)))) {
+                        found = true;
+                    } else {
+                        ext_006B9E60(strA, arg0);
+                        if (ext_006FE870(reinterpret_cast<const char*>(ext_006E7460(strA)))) {
+                            found = true;
+                        } else {
+                            void* cwd = ext_006FEFF0(cwdStr);
+                            ext_006B9E60(strA, ext_006FE2A0(reinterpret_cast<char*>(tempStr), reinterpret_cast<const char*>(ext_006E7460(cwd)), reinterpret_cast<const char*>(ext_006E7460(arg1))));
+                            ext_006B9D70(tempStr);
+                            ext_006B9D70(cwdStr);
+                            if (ext_006FE870(reinterpret_cast<const char*>(ext_006E7460(strA)))) {
+                                found = true;
+                            }
+                        }
+                    }
+                    if (found) {
+                        result = 1;
+                        flag = 0;
+                        ext_006B9E60(arg0, strA);
+                        ext_006B9EC0(arg1, ext_00726550(self, reinterpret_cast<const char*>(ext_006E7460(strA))));
+                    }
+                }
+            }
+        }
+    }
+
+    if (outFlag != nullptr) {
+        *outFlag = flag;
+    }
+
+    ext_00788D10(fileFinder);
+    ext_00783270(streamOwner);
+    ext_006B9D70(strB);
+    ext_006B9D70(strC);
+    ext_006B9D70(strA);
+
+    return result;
+}
+} // namespace lift_00726E90
