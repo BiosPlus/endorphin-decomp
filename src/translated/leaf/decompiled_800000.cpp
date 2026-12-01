@@ -4606,3 +4606,67 @@ uint32_t fn_00806E30(uint8_t* ctx, uint32_t offset, uint32_t size, const uint8_t
     return 0;
 }
 } // namespace lift_00806E30
+
+// [0x0080B740] sub_0080B740 (753 bytes)
+namespace lift_0080B740 {
+// Known callee 0x00859CF0: sub_00859CF0 (64B, root node constructor taking (arg1, arg2); returns the root node.)
+extern void* ext_00859CF0(uint32_t arg1, uint32_t arg2);
+// Known callee 0x00853680: sha1Init (Zeroes a 0x5C-byte SHA-1 context and sets the standard initial hash state and bit counts.)
+extern void ext_00853680(uint8_t* ctx);
+// Known callee 0x00859BB0: StreamTree::readNodeIntoSlot_wrapper_00859BB0 (Forwards (ctx, slot) to readNodeIntoSlot with limit 0 and returns its stream-offset delta.)
+extern uint32_t ext_00859BB0(void* ctx, void** slot);
+// Known callee 0x00859B30: MatchNodeTreeWalk (Walks a sibling/child node tree matching a -1-terminated int32 key sequence; on each full match invokes cb (if set) and counts matches. Returns the total match count (0 if the key is empty or a prefix node has no child).)
+extern uint32_t ext_00859B30(void* node, const uint32_t* keys, uint32_t flag, uint32_t cb, uint32_t* out);
+// Known callee 0x00859AF0: destroyTreeNode (Recursively destroys a node's right/child (+0x20 if flag 0x20000000 set) and left/next (+0x1c) pointers, then frees the node.)
+extern void ext_00859AF0(void* node);
+// Known callee 0x00859A90: releaseRefCountedBuffer (Decrements a reference-counted buffer's refcount and frees it (and optionally its linked buffer) when zero.)
+extern void ext_00859A90(void* node);
+
+// @name validateKeyPathsAndRelease_0080B740
+// @summary Builds a root node from (arg1, arg2), SHA-1-inits two 0x5C contexts, reads the root into a node, runs the key-path walks (each must match exactly once; the arg3 flag picks the branch), frees node and root, and returns 0 on success or 2 on failure.
+uint32_t fn_0080B740(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4) {
+    uint8_t sha1A[0x5C];
+    uint8_t sha1B[0x5C];
+    void* node = nullptr;
+    uint32_t matchOut = arg4;
+    uint32_t status = 0;
+
+    static constexpr uint32_t kRoot[]  = {0x60000000u, 0xA0000000u, 0x80000000u, 0xFFFFFFFFu};
+    static constexpr uint32_t kCall2[] = {0x60000000u, 0xA0000000u, 0x80000001u, 0xFFFFFFFFu};
+    static constexpr uint32_t kCall3[] = {0x60000000u, 0xA0000000u, 0x80000002u, 0xFFFFFFFFu};
+    static constexpr uint32_t kA1[]    = {0x60000000u, 0xA0000000u, 0x80000003u, 0xFFFFFFFFu};
+    static constexpr uint32_t kA2[]    = {0x60000000u, 0xA0000000u, 0xA0000006u, 0x80000001u, 0xFFFFFFFFu};
+    static constexpr uint32_t kB1[]    = {0x60000000u, 0xA0000000u, 0xA0000004u, 0x80000001u, 0xFFFFFFFFu};
+    static constexpr uint32_t kB2[]    = {0x60000000u, 0xA0000000u, 0x80000005u, 0xFFFFFFFFu};
+    static constexpr uint32_t kC1[]    = {0x60000000u, 0xA0000000u, 0xA0000007u, 0xFFFFFFFFu};
+    static constexpr uint32_t kC2[]    = {0x60000000u, 0xA0000001u, 0x80000003u, 0xFFFFFFFFu};
+
+    void* root = ext_00859CF0(arg1, arg2);
+    ext_00853680(sha1A);
+    ext_00853680(sha1B);
+    ext_00859BB0(root, &node);
+
+    auto walk = [&](const uint32_t* keys, uint32_t cb) {
+        return ext_00859B30(node, keys, 0, cb, &matchOut) == 1;
+    };
+
+    bool ok = walk(kRoot, 0x0080BA40u) && walk(kCall2, 0x0080BB10u) && walk(kCall3, 0x0080BB80u);
+    if (ok) {
+        if (arg3 == 0) {
+            ok = walk(kA1, 0x0080BBF0u) && walk(kA2, 0x0080BD90u);
+        } else {
+            ok = walk(kB1, 0x0080BD90u) && walk(kB2, 0x0080BCC0u);
+        }
+    }
+    if (ok) {
+        ok = walk(kC1, 0x0080BDC0u) && walk(kC2, 0x0080BEE0u);
+    }
+    if (!ok) {
+        status = 2;
+    }
+
+    ext_00859AF0(node);
+    ext_00859A90(root);
+    return status;
+}
+} // namespace lift_0080B740
