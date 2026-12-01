@@ -4249,3 +4249,21 @@ void sub_004F4E50(int order, float* out)
     ext_00694B60(m, order, out);
 }
 } // namespace lift_004F4E50
+
+// [0x004F4F20]
+namespace lift_004F4F20 {
+extern void ext_0067DAD0(float* m);
+extern void ext_00694B60(void* self, int a, float* m);
+
+// @name eulerAngleXFromIdentityHMatrix
+// @summary Builds a 3x4 identity-style matrix (1.0 at indices 3,7,11), converts it to Euler angles via helpers, returns the first Euler angle.
+float sub_004F4F20()
+{
+    float m[12] = {0.0f, 0.0f, 0.0f, 1.0f,
+                   0.0f, 0.0f, 0.0f, 1.0f,
+                   0.0f, 0.0f, 0.0f, 1.0f};
+    ext_0067DAD0(&m[3]);
+    ext_00694B60(&m[3], 0, &m[0]);
+    return m[0];
+}
+} // namespace lift_004F4F20
