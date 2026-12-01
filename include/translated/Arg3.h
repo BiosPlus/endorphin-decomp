@@ -8,7 +8,11 @@
 // Recovered field layout for Arg3:
 namespace lifted_layout {
 struct Arg3_Fields {
-    // +0x10  uint8_t                  field_0x10  (evidence: 0x00675C10)
+    // +0xC   void*                    field_0x0c  (evidence: 0x007CD110)
+    // +0x10  uint8_t                  field_0x10  (evidence: 0x00675C10) // CONFLICT: multiple definitions at +0x10
+    // +0x10  void*                    field_0x10  (evidence: 0x007CD110) // CONFLICT: multiple definitions at +0x10
+    // +0x14  uint32_t                 field_0x14  (evidence: 0x007CD110)
+    // +0x1C  void*                    field_0x1c  (evidence: 0x007CD110)
     // +0x4C  uint32_t                 field_0x4c  (evidence: 0x00675C10)
     // +0x6C  void*                    vtable_get_string  (evidence: 0x004673E0)
 };

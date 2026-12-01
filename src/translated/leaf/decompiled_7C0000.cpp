@@ -8477,3 +8477,188 @@ void fn_007CF820(void* constraint, void* joint, const uint8_t* transforms, void*
     ext_007CDC00(constraint, added ? 6u : 5u);
 }
 } // namespace lift_007CF820
+
+// [0x007CD110]
+namespace lift_007CD110 {
+// @name MstHandleCollisions
+// @summary Processes collision cells, updates contact pairs and contact data, and manages pair tree registration.
+// @field Arg0 +0x04 void* field_0x04
+// @field Arg0 +0x08 uint32_t field_0x08
+// @field Arg2 +0x5f0 void* field_0x5f0
+// @field Arg3 +0x0c void* field_0x0c
+// @field Arg3 +0x10 void* field_0x10
+// @field Arg3 +0x14 uint32_t field_0x14
+// @field Arg3 +0x1c void* field_0x1c
+
+    uint32_t* ext_007DFB50(uint32_t* ptr);
+    int32_t ext_007DFC20(void* self, void* arg1, void* arg2, int32_t* arg3, int32_t arg4, void* arg5, int32_t* arg6, int32_t arg7);
+    void ext_007D58E0(int32_t arg0, void* arg1, const char* msg);
+    uint32_t ext_007C70D0(uint32_t arg0);
+    uint32_t ext_007CCFE0(void* self, uint32_t x, uint32_t y);
+    void* ext_007CD050(void* esi, void* ctx);
+    uint32_t ext_007D8730(void* self);
+    uint32_t ext_007CCEC0(const uint32_t* self, uint32_t a, uint32_t b);
+    uint32_t ext_007CCF80(const void* table, uint32_t a, uint32_t b);
+    uint32_t ext_007D8840(void* self);
+    void ext_007D85B0(void* self, float x, float y, float z);
+    void ext_007D8590(void* self, float x, float y, float z);
+    void ext_007D85D0(void* self, float value);
+    void ext_007D85E0(void* dst, const void* src);
+    void ext_007D8600(void* self, float a, float b, float c);
+    uint32_t ext_007D8750(void* obj, uint32_t val);
+    uint32_t ext_007D8850(void* obj, uint32_t val);
+    uint32_t ext_007CCF20(void* self, int32_t a, int32_t b);
+    uint32_t ext_007D8700(void* arg0);
+    uint32_t ext_007C9260(uint32_t self);
+    void ext_007C97F0(uint32_t self);
+    void ext_007C9860(uint32_t self);
+
+    extern uint32_t mem_0099DD70;
+    extern const char mem_0099DDD0[];
+    extern const char mem_0099DD9C[];
+    extern uint32_t mem_0099E0B0;
+
+void fn_007CD110(void* arg0, void* /*arg1*/, void* arg2, void* arg3) {
+    uint8_t* a0 = static_cast<uint8_t*>(arg0);
+    uint8_t* a2 = static_cast<uint8_t*>(arg2);
+    uint8_t* a3 = static_cast<uint8_t*>(arg3);
+
+    lift_field<uint32_t>(a3, 0x14) = 0;
+    if (lift_field<uint32_t>(a0, 0x08) == 0) {
+        return;
+    }
+
+    ext_007DFB50(lift_field<uint32_t*>(a3, 0x1c));
+
+    int32_t contact_count = 0;
+    int32_t pair_count = 0;
+    int32_t done = 0;
+
+    do {
+        done = ext_007DFC20(
+            lift_field<void*>(a3, 0x1c),
+            a0,
+            lift_field<void*>(a3, 0x10),
+            &pair_count,
+            static_cast<int32_t>(lift_field<uint32_t>(a0, 0x04)),
+            lift_field<void*>(a3, 0x0c),
+            &contact_count,
+            static_cast<int32_t>(mem_0099DD70)
+        );
+        lift_field<int32_t>(a3, 0x14) = pair_count;
+
+        if (done == 0) {
+            ext_007D58E0(0, lift_field<void*>(a2, 0x5f0), mem_0099DDD0);
+        }
+        if (static_cast<int32_t>(mem_0099DD70) < contact_count) {
+            ext_007D58E0(0, lift_field<void*>(a2, 0x5f0), mem_0099DD9C);
+        }
+
+        for (int32_t idx = 0; idx < pair_count; ++idx) {
+            uint8_t* pair_entry = lift_field<uint8_t*>(a3, 0x10) + idx * 0x20;
+            uint8_t* pair_info = lift_field<uint8_t*>(pair_entry, 0x00);
+            uint32_t obj1 = lift_field<uint32_t>(pair_info, 0x00);
+            uint32_t obj2 = lift_field<uint32_t>(pair_info, 0x04);
+
+            uint32_t id1 = ext_007C70D0(obj1);
+            uint32_t id2 = ext_007C70D0(obj2);
+
+            if (lift_field<uint32_t>(pair_entry, 0x1c) != 0) {
+                uint32_t cb_val = ext_007CCFE0(a3, id1, id2);
+                auto fn1 = reinterpret_cast<void (*)(uint32_t, uint8_t*)>(
+                    lift_field<uintptr_t>(reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(obj1)), 0x3c)
+                );
+                if (fn1) {
+                    fn1(obj1, pair_entry);
+                }
+                auto fn2 = reinterpret_cast<void (*)(uint32_t, uint8_t*)>(
+                    lift_field<uintptr_t>(reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(obj2)), 0x3c)
+                );
+                if (fn2) {
+                    fn2(obj2, pair_entry);
+                }
+                auto fn3 = reinterpret_cast<void (*)(uint8_t*)>(static_cast<uintptr_t>(cb_val));
+                if (fn3) {
+                    fn3(pair_entry);
+                }
+            }
+
+            uint8_t* link_node = lift_field<uint8_t*>(pair_info, 0x18);
+            uint8_t* contact_arr = lift_field<uint8_t*>(pair_entry, 0x04);
+            if (!link_node) {
+                link_node = static_cast<uint8_t*>(ext_007CD050(pair_info, a2));
+                if (!link_node) {
+                    continue;
+                }
+            }
+
+            uint32_t cur_contact = ext_007D8730(link_node);
+            uint32_t tri_elem = ext_007CCEC0(reinterpret_cast<const uint32_t*>(a3), id1, id2);
+            uint32_t tri_cb = ext_007CCF80(a3, id1, id2);
+
+            int32_t num_contacts = lift_field<int32_t>(pair_entry, 0x0c);
+            for (int32_t i = 0; i < num_contacts; ++i) {
+                uint8_t* c_ptr = contact_arr + i * 0x28;
+                if (cur_contact == mem_0099E0B0) {
+                    cur_contact = ext_007D8840(link_node);
+                    if (cur_contact == mem_0099E0B0) {
+                        continue;
+                    }
+                }
+
+                void* c_obj = reinterpret_cast<void*>(static_cast<uintptr_t>(cur_contact));
+                ext_007D85B0(
+                    c_obj,
+                    lift_field<float>(c_ptr, 0x0c),
+                    lift_field<float>(c_ptr, 0x10),
+                    lift_field<float>(c_ptr, 0x14)
+                );
+                ext_007D8590(
+                    c_obj,
+                    lift_field<float>(c_ptr, 0x00),
+                    lift_field<float>(c_ptr, 0x04),
+                    lift_field<float>(c_ptr, 0x08)
+                );
+                ext_007D85D0(c_obj, -lift_field<float>(c_ptr, 0x18));
+                ext_007D85E0(c_obj, reinterpret_cast<const void*>(static_cast<uintptr_t>(tri_elem)));
+                ext_007D8600(c_obj, 0.0f, 0.0f, 0.0f);
+
+                auto contact_cb = reinterpret_cast<int32_t (*)(uint8_t*, uint8_t*, void*)>(static_cast<uintptr_t>(tri_cb));
+                if (contact_cb && contact_cb(pair_entry, c_ptr, c_obj) == 0) {
+                    continue;
+                }
+                cur_contact = ext_007D8750(link_node, cur_contact);
+            }
+
+            while (cur_contact != mem_0099E0B0) {
+                uint32_t next_contact = ext_007D8750(link_node, cur_contact);
+                ext_007D8850(link_node, cur_contact);
+                cur_contact = next_contact;
+            }
+
+            uint32_t sym_cb = ext_007CCF20(a3, static_cast<int32_t>(id1), static_cast<int32_t>(id2));
+            if (sym_cb != 0) {
+                auto sym_fn = reinterpret_cast<int32_t (*)(uint8_t*, uint8_t*)>(static_cast<uintptr_t>(sym_cb));
+                if (sym_fn(pair_entry, link_node) == 0) {
+                    uint32_t c = ext_007D8730(link_node);
+                    while (c != mem_0099E0B0) {
+                        uint32_t next_c = ext_007D8750(link_node, c);
+                        ext_007D8850(link_node, c);
+                        c = next_c;
+                    }
+                }
+            }
+
+            if (lift_field<int32_t>(link_node, 0x164) > 0) {
+                if (ext_007C9260(ext_007D8700(link_node)) == 0) {
+                    ext_007C97F0(ext_007D8700(link_node));
+                }
+            } else {
+                if (ext_007C9260(ext_007D8700(link_node)) != 0) {
+                    ext_007C9860(ext_007D8700(link_node));
+                }
+            }
+        }
+    } while (done == 0);
+}
+} // namespace lift_007CD110

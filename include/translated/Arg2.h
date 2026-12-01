@@ -15,5 +15,6 @@ struct Arg2_Fields {
     // +0x3C  int32_t                  field_0x3C  (evidence: 0x004673E0)
     // +0x7C  int32_t*                 samples  (evidence: 0x007D5E50)
     // +0xA8  int32_t                  sample_count  (evidence: 0x007D5E50)
+    // +0x5F0 void*                    field_0x5f0  (evidence: 0x007CD110)
 };
 } // namespace lifted_layout
