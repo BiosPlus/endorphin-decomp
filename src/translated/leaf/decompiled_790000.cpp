@@ -5922,3 +5922,59 @@ extern uint32_t fn_00798910(void* ctx, uint32_t tag, void* args) {
     }
 }
 } // namespace lift_00798910
+
+// [0x0079F390]
+namespace lift_0079F390 {
+// @name Unknown::initIndexedSlots_0079F390
+// @class Unknown
+// @summary Initializes callbacks, configures indexed slots 1 and 7-17 with flag values and string descriptors, then zeroes three dwords at +0x7d4.
+// @field Unknown +0x7d4 uint32_t field_0x7d4
+// @field Unknown +0x7d8 uint32_t field_0x7d8
+// @field Unknown +0x7dc uint32_t field_0x7dc
+
+struct Arg76 {
+    uint8_t data[76];
+};
+
+void __thiscall ext_0079BAA0(void* self);
+void __thiscall ext_007AA8F0(void* self, int32_t index, int32_t value);
+void __thiscall ext_007AA930(void* self, int32_t index, uint8_t value);
+void __thiscall ext_007AA950(void* self, int32_t index, uint32_t value);
+void __thiscall ext_007AA970(void* self, int32_t index, uint32_t value);
+void* __thiscall ext_006B9D80(void* self, const char* s);
+void __thiscall ext_007AA990(void* self, int32_t idx, Arg76 arg);
+void __thiscall ext_007AAA00(void* self, int32_t index, uint32_t value);
+
+static void init_slot(void* self, int32_t idx, int32_t f0, uint8_t b138, uint32_t f14c,
+                      uint32_t f194, uint32_t str_va, uint32_t f734) {
+    ext_007AA8F0(self, idx, f0);
+    ext_007AA930(self, idx, b138);
+    ext_007AA950(self, idx, f14c);
+    ext_007AA970(self, idx, f194);
+    Arg76 arg{};
+    ext_006B9D80(&arg, reinterpret_cast<const char*>(static_cast<uintptr_t>(str_va)));
+    ext_007AA990(self, idx, arg);
+    ext_007AAA00(self, idx, f734);
+}
+
+void __thiscall fn_0079F390(void* self) {
+    ext_0079BAA0(self);
+
+    init_slot(self, 1, 0, 1, 2, 1, 0x00AB0004u, 0);
+    init_slot(self, 7, 1, 1, 2, 1, 0x00AADC04u, 0);
+    init_slot(self, 8, 1, 1, 2, 1, 0x00AAFFF4u, 7);
+    init_slot(self, 9, 1, 1, 2, 1, 0x00AAFFECu, 0);
+    init_slot(self, 10, 1, 1, 2, 1, 0x00AAFFE0u, 0);
+    init_slot(self, 11, 1, 1, 2, 1, 0x00AAFFD8u, 0);
+    init_slot(self, 12, 1, 1, 2, 1, 0x00AACAB8u, 0);
+    init_slot(self, 13, 1, 1, 2, 1, 0x00AAFFC8u, 0);
+    init_slot(self, 14, 1, 1, 2, 1, 0x00AAFFC0u, 0);
+    init_slot(self, 15, 0, 1, 0, 1, 0x00AAFFB4u, 0);
+    init_slot(self, 16, 1, 1, 2, 1, 0x00AAFFA4u, 0);
+    init_slot(self, 17, 1, 1, 1, 1, 0x00AAFF94u, 0);
+
+    lift_field<uint32_t>(self, 0x7d4) = 0;
+    lift_field<uint32_t>(self, 0x7d8) = 0;
+    lift_field<uint32_t>(self, 0x7dc) = 0;
+}
+} // namespace lift_0079F390

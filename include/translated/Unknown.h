@@ -6150,7 +6150,9 @@ struct Unknown_Fields {
     // +0x7CD uint8_t field_0x7cd (pointee of +0xf0)  (evidence: 0x007051B0) // CONFLICT: multiple definitions at +0x7CD
     // +0x7CD uint8_t                  field_0x7cd  (evidence: 0x00705160) // CONFLICT: multiple definitions at +0x7CD
     // +0x7D0 void* field_0x7d0 (pointee of +0xf0; subobject passed as this)  (evidence: 0x007051B0)
-    // +0x7D4 uint32_t                 field_0x7d4  (evidence: 0x007AC300, 0x007AC510)
+    // +0x7D4 uint32_t                 field_0x7d4  (evidence: 0x0079F390, 0x007AC300, 0x007AC510)
+    // +0x7D8 uint32_t                 field_0x7d8  (evidence: 0x0079F390)
+    // +0x7DC uint32_t                 field_0x7dc  (evidence: 0x0079F390)
     // +0x804 std::string              field_0x804  (evidence: 0x0054FBB0, 0x0054FCB0)
     // +0x808 uint8_t                  field_0x808  (evidence: 0x00417CD0) // CONFLICT: multiple definitions at +0x808
     // +0x808 std::uint32_t            subobj_0x808_vfptr  (evidence: 0x00417990) // CONFLICT: multiple definitions at +0x808
