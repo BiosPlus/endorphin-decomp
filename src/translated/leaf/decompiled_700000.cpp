@@ -9550,3 +9550,82 @@ void* __thiscall fn_00701480(void* self, uint32_t arg1) {
     return self;
 }
 } // namespace lift_00701480
+
+// [0x0070F570]
+namespace lift_0070F570 {
+// @name Unknown::copyFrom_0070F570
+// @class Unknown
+// @summary Resets this object's fields and, if the source object's type/tag is 2, copies properties, 2 dynamic arrays, and 4 subobject blocks from it.
+// @field Unknown +0x268 uint8_t field_0x268
+// @field Unknown +0x2d0 DynamicArray field_0x2d0
+// @field Unknown +0x2d8 int32_t field_0x2d8
+// @field Unknown +0x2e8 DynamicArray field_0x2e8
+// @field Unknown +0x2f0 int32_t field_0x2f0
+
+
+struct ArgBlock98 {
+    uint8_t part1[0x4c];
+    uint8_t part2[0x4c];
+};
+
+extern void ext_0070E870(void* self);
+extern int32_t ext_00710300(void* self);
+extern void ext_0070EC20(void* self, int32_t value);
+extern void* ext_006B9D20(void* self, void* obj);
+extern void ext_0070EB40(void* self, ArgBlock98 args);
+extern void ext_006D2250(void* self);
+extern int32_t ext_006D2170(void* self, int32_t index, const void* elem);
+extern void ext_0070EED0(void* self, void* src);
+extern void ext_0070EFA0(void* self, void* src);
+extern void ext_0070F070(void* self, void* src);
+extern void ext_0070F140(void* self, void* src);
+
+void* fn_0070F570(void* self, void* other) {
+    auto* const ebx = static_cast<uint8_t*>(self);
+    auto* const esi = static_cast<uint8_t*>(other);
+
+    ext_0070E870(ebx);
+    if (ext_00710300(esi) != 2) {
+        return ebx;
+    }
+
+    ext_0070EC20(ebx, *reinterpret_cast<int32_t*>(esi + 0x160));
+
+    ArgBlock98 args{};
+    ext_006B9D20(args.part2, esi + 0x1b0);
+    ext_006B9D20(args.part1, esi + 0x164);
+    ext_0070EB40(ebx, args);
+
+    uint8_t* const arr1 = ebx + 0x2d0;
+    ext_006D2250(arr1);
+    *reinterpret_cast<int32_t*>(arr1 + 0x8) = *reinterpret_cast<int32_t*>(esi + 0x204);
+    const int32_t count1 = *reinterpret_cast<int32_t*>(esi + 0x1fc);
+    if (count1 > 0) {
+        auto* const src1 = *reinterpret_cast<int32_t**>(esi + 0x20c);
+        for (int32_t i = 0; i < count1; ++i) {
+            int32_t elem = src1[i];
+            ext_006D2170(arr1, *reinterpret_cast<int32_t*>(arr1), &elem);
+        }
+    }
+
+    uint8_t* const arr2 = ebx + 0x2e8;
+    ext_006D2250(arr2);
+    *reinterpret_cast<int32_t*>(arr2 + 0x8) = *reinterpret_cast<int32_t*>(esi + 0x21c);
+    const int32_t count2 = *reinterpret_cast<int32_t*>(esi + 0x214);
+    if (count2 > 0) {
+        auto* const src2 = *reinterpret_cast<double**>(esi + 0x224);
+        for (int32_t i = 0; i < count2; ++i) {
+            double elem = src2[i];
+            ext_006D2170(arr2, *reinterpret_cast<int32_t*>(arr2), &elem);
+        }
+    }
+
+    ext_0070EED0(ebx, esi + 0x230);
+    ext_0070EFA0(ebx, esi + 0x2b0);
+    ext_0070F070(ebx, esi + 0x330);
+    ext_0070F140(ebx, esi + 0x3b0);
+
+    *(ebx + 0x268) = *(esi + 0x430);
+    return ebx;
+}
+} // namespace lift_0070F570
