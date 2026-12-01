@@ -8600,3 +8600,64 @@ int32_t __cdecl sub_0078B750(uint8_t* cipher, uint8_t* key, const uint8_t* input
     return inputLen;
 }
 } // namespace lift_0078B750
+
+// [0x0078BA20]
+namespace lift_0078BA20 {
+// @name StreamWrapper::StreamWrapper
+// @class StreamWrapper
+// @summary Constructs an encrypted StreamWrapper, initializes base record, hash/cipher contexts, and copies 128-bit key material.
+// @field StreamWrapper +0x00 uint32_t vtable
+// @field StreamWrapper +0x0c uint32_t field_0x0c
+// @field StreamWrapper +0x18 uint32_t field_0x18
+// @field StreamWrapper +0x1c uint32_t field_0x1c
+// @field StreamWrapper +0x20 int32_t field_0x20
+// @field StreamWrapper +0x24 int32_t field_0x24
+// @field StreamWrapper +0x28 int32_t field_0x28
+// @field StreamWrapper +0x4c uint8_t hashCtx
+// @field StreamWrapper +0x74 uint8_t cipherCtx
+// @field StreamWrapper +0xc8 uint32_t keyMaterial[4]
+
+extern void* __thiscall ext_00789260(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint8_t a4);
+extern void __thiscall ext_0078C1D0(void* self);
+extern int __cdecl ext_0078B3D0(unsigned char* ctx, unsigned char mode, const char* hex);
+extern int __cdecl ext_0078B320(void* ctx, uint8_t mode, int keyBits, const char* hexKey);
+extern void __cdecl ext_0078B210(void* ctx);
+
+void* __thiscall fn_0078BA20(void* self, const uint32_t* a1, uint32_t a2, void* a3, uint32_t a4, uint8_t a5) {
+    ext_00789260(self, a2, (uint32_t)(uintptr_t)a3, a4, a5);
+
+    lift_field<int32_t>(self, 0x20) = -1;
+    lift_field<int32_t>(self, 0x24) = -1;
+    lift_field<int32_t>(self, 0x28) = -1;
+
+    uint32_t field_0c = lift_field<uint32_t>(self, 0x0c);
+    lift_field<uint32_t>(self, 0x18) = 0;
+    lift_field<uint32_t>(self, 0x1c) = a2;
+    lift_field<uint32_t>(self, 0x00) = 0x00997028;
+
+    if (field_0c != 0 && a3 != nullptr) {
+        void** vtbl = *reinterpret_cast<void***>(a3);
+        using fn_2c_t = uint8_t (__thiscall*)(void*);
+        using fn_24_t = uint32_t (__thiscall*)(void*);
+        if (reinterpret_cast<fn_2c_t>(vtbl[0x2c / 4])(a3) != 0) {
+            lift_field<uint32_t>(self, 0x1c) = reinterpret_cast<fn_24_t>(vtbl[0x24 / 4])(a3);
+            ext_0078C1D0(self);
+        }
+    }
+
+    uint8_t* hashCtx = reinterpret_cast<uint8_t*>(self) + 0x4c;
+    ext_0078B3D0(hashCtx, 1, nullptr);
+
+    uint8_t* cipherCtx = reinterpret_cast<uint8_t*>(self) + 0x74;
+    ext_0078B320(cipherCtx, 1, 0x80, nullptr);
+
+    uint32_t* dst = reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0xc8);
+    dst[0] = a1[0];
+    dst[1] = a1[1];
+    dst[2] = a1[2];
+    dst[3] = a1[3];
+
+    ext_0078B210(cipherCtx);
+    return self;
+}
+} // namespace lift_0078BA20
