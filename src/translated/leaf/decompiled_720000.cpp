@@ -8622,3 +8622,117 @@ uint8_t __thiscall fn_00723BA0(void* self, uint8_t arg1, uint8_t arg2, uint8_t a
     return 1;
 }
 } // namespace lift_00723BA0
+
+// [0x00723640]
+namespace lift_00723640 {
+// @name FbxWriter::openExport_00723640
+// @class FbxWriter
+// @summary Initializes export state, normalizes the output FBX path, cleans up prior output/temp directory, opens the output stream, and begins writing.
+// @field FbxWriter +0x04 uint32_t field_0x04
+// @field FbxWriter +0x08 uint32_t field_0x08
+// @field FbxWriter +0x10 void* streamObj
+// @field FbxWriter +0x15 uint8_t flag_0x15
+// @field FbxWriter +0x17 uint8_t flag_0x17
+// @field FbxWriter +0x18 uint8_t dirPathStr[0x4c]
+// @field FbxWriter +0x64 uint8_t fullPathStr[0x4c]
+// @field FbxWriter +0xb0 uint8_t baseNameStr[0x4c]
+// @field FbxWriter +0xfc uint8_t outputPathStr[0x4c]
+// @field FbxWriter +0x1cc uint8_t localTimeFields[0x1c]
+
+extern void __thiscall ext_00723B30(void* self);
+extern void __cdecl ext_00788C90(void* outTime);
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+extern void __cdecl ext_00728D60(void* cameraInfo);
+extern const char* __thiscall ext_006E7460(void* self);
+extern void* __cdecl ext_006FE570(void* out_str, const char* path);
+extern int32_t __thiscall ext_006BA6C0(void* self, const char* other);
+extern void __thiscall ext_006B9D70(void* self);
+extern void* __thiscall ext_006BA220(void* self, const char* str);
+extern void* __thiscall ext_006B9E60(void* self, void* arg);
+extern void* __cdecl ext_006FE610(void* out_str, const char* path);
+extern void* __cdecl ext_006FE4B0(void* out, const char* path, char keepExt);
+extern void __thiscall ext_00788D00(void* self);
+extern void* __thiscall ext_006B9D10(void* self);
+extern uint8_t __thiscall ext_006BA3D0(void* self, const char* needle, const char* replacement, uint32_t offset);
+extern void __thiscall ext_00788F40(void* self, const char* dirPath);
+extern uint8_t __thiscall ext_00724670(void* self, void* cameraInfo);
+extern void __thiscall ext_00788D10(void* self);
+
+extern int (__cdecl *mem_009252CC)(const char* filename);
+
+uint8_t __thiscall fn_00723640(void* self, const char* filePath, uint8_t flag1, uint8_t flag2, void* cameraInfo) {
+    ext_00723B30(self);
+    ext_00788C90(reinterpret_cast<uint8_t*>(self) + 0x1cc);
+
+    uint8_t strPath[0x4c];
+    ext_006B9D80(strPath, filePath);
+
+    lift_field<uint8_t>(self, 0x15) = flag1;
+    lift_field<uint8_t>(self, 0x17) = (flag1 != 0 && flag2 != 0) ? 1 : 0;
+
+    if (cameraInfo != nullptr) {
+        ext_00728D60(cameraInfo);
+        lift_field<uint32_t>(self, 0x4) = lift_field<uint32_t>(cameraInfo, 0x11c);
+    }
+
+    uint8_t extStr1[0x4c];
+    void* extOut1 = ext_006FE570(extStr1, ext_006E7460(strPath));
+    bool appendExt = false;
+    if (ext_006BA6C0(extOut1, reinterpret_cast<const char*>(0x00AA9014)) != 0) {
+        uint8_t extStr2[0x4c];
+        void* extOut2 = ext_006FE570(extStr2, ext_006E7460(strPath));
+        int32_t cmp2 = ext_006BA6C0(extOut2, reinterpret_cast<const char*>(0x00AACC64));
+        ext_006B9D70(extStr2);
+        appendExt = (cmp2 != 0);
+    }
+    ext_006B9D70(extStr1);
+
+    if (appendExt) {
+        ext_006BA220(strPath, reinterpret_cast<const char*>(0x00AACC4C));
+    }
+
+    void* field64 = reinterpret_cast<uint8_t*>(self) + 0x64;
+    ext_006B9E60(field64, strPath);
+
+    uint8_t dirStr[0x4c];
+    void* dirOut = ext_006FE610(dirStr, ext_006E7460(strPath));
+    ext_006B9E60(reinterpret_cast<uint8_t*>(self) + 0x18, dirOut);
+    ext_006B9D70(dirStr);
+
+    uint8_t baseStr[0x4c];
+    void* baseOut = ext_006FE4B0(baseStr, filePath, 1);
+    ext_006B9E60(reinterpret_cast<uint8_t*>(self) + 0xb0, baseOut);
+    ext_006B9D70(baseStr);
+
+    void* fieldFC = reinterpret_cast<uint8_t*>(self) + 0xfc;
+    ext_006B9E60(fieldFC, strPath);
+
+    mem_009252CC(ext_006E7460(field64));
+
+    uint8_t findCursor[0x658];
+    ext_00788D00(findCursor);
+
+    uint8_t dirToDelete[0x4c];
+    ext_006B9D10(dirToDelete);
+    ext_006B9E60(dirToDelete, strPath);
+    ext_006BA3D0(dirToDelete, reinterpret_cast<const char*>(0x00AACC4C), reinterpret_cast<const char*>(0x00AACC5C), 0);
+    ext_00788F40(findCursor, ext_006E7460(dirToDelete));
+
+    void* streamObj = lift_field<void*>(self, 0x10);
+    void** streamVtbl = *reinterpret_cast<void***>(streamObj);
+    const char* modeStr = (lift_field<uint8_t>(self, 0x15) != 0)
+        ? reinterpret_cast<const char*>(0x00AACC58)
+        : reinterpret_cast<const char*>(0x00AACC54);
+    using OpenFn = void(__thiscall*)(void*, const char*, const char*);
+    reinterpret_cast<OpenFn>(streamVtbl[0x8 / 4])(streamObj, ext_006E7460(fieldFC), modeStr);
+
+    lift_field<uint32_t>(self, 0x8) = 1;
+    uint8_t result = ext_00724670(self, cameraInfo);
+
+    ext_006B9D70(dirToDelete);
+    ext_00788D10(findCursor);
+    ext_006B9D70(strPath);
+
+    return result;
+}
+} // namespace lift_00723640
