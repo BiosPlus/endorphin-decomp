@@ -8422,3 +8422,62 @@ void __thiscall fn_006B7360(void* self, void* arg0, void* arg1) {
     reinterpret_cast<ThunkFn>(ext_006A5EA8)(self);
 }
 } // namespace lift_006B7360
+
+// [0x006B7A30] sub_006B7A30 (133 bytes)
+namespace lift_006B7A30 {
+// Known callee 0x006A5E00: thunk_MFC80_ord_2372 (IAT jump thunk forwarding to MFC80!ord_2372.)
+extern void* ext_006A5E00(void* hwnd);
+// Known callee 0x006B6CF0: GWCPropInPlaceEdit::CommitAndRefresh_006B6CF0 (Shows and refreshes the in-place edit host: unhooks the hook, repaints the client rect, then commits the edit text to the property if it changed.)
+extern void ext_006B6CF0(void* self, void* strArg);
+// Known callee 0x006A5EA8: thunk_MFC80_ord_1903 (IAT jump thunk forwarding to MFC80!ord_1903.)
+extern void ext_006A5EA8(void* self);
+extern int mem_00925650;
+extern int mem_00B5D208;
+extern int mem_00925694;
+
+typedef void* (*GetParentFn)(void* hwnd);
+typedef intptr_t (*SendMessageFn)(void* hwnd, UINT msg, uintptr_t wParam, intptr_t lParam);
+
+// @name GWCPropInPlaceEdit::handleFocusTarget_006B7A30
+// @class GWCPropInPlaceEdit
+// @summary Given a focus-target window arg, commits the in-place edit and notifies the parent window unless arg is this edit's host chain or current host; always ends with ext_006A5EA8(self).
+// @field GWCPropInPlaceEdit +0x20 HWND hostWnd
+// @field GWCPropInPlaceEdit +0x6C void* currentTarget
+// @field Unknown +0x20 HWND hwnd
+// @field Unknown +0x38 HWND altHwnd
+void fn_006B7A30(void* self, void* arg) {
+    // USER32!GetParent IAT slot, read as a function pointer.
+    GetParentFn getParent = *reinterpret_cast<GetParentFn*>(&mem_00925650);
+
+    bool notify = true;
+    if (arg != nullptr) {
+        void* p = lift_field<void*>(arg, 0x38);
+        if (p == nullptr) {
+            p = getParent(lift_field<void*>(arg, 0x20));
+        }
+        void* a = ext_006A5E00(p);
+        void* b = ext_006A5E00(getParent(lift_field<void*>(self, 0x20)));
+        if (a == b) {
+            notify = false;
+        } else {
+            void* c = ext_006A5E00(getParent(lift_field<void*>(self, 0x20)));
+            if (arg == c || arg == lift_field<void*>(self, 0x6C)) {
+                notify = false;
+            }
+        }
+    }
+
+    if (notify) {
+        ext_006B6CF0(self, nullptr);
+        void* parentWnd = getParent(lift_field<void*>(self, 0x20));
+        void* parentObj = ext_006A5E00(parentWnd);
+        void* targetHwnd = lift_field<void*>(parentObj, 0x20);
+        // USER32!SendMessageA IAT slot; msg comes from global mem_00B5D208.
+        SendMessageFn sendMessage = *reinterpret_cast<SendMessageFn*>(&mem_00925694);
+        sendMessage(targetHwnd, static_cast<UINT>(mem_00B5D208),
+                    reinterpret_cast<uintptr_t>(arg), 0);
+    }
+
+    ext_006A5EA8(self);
+}
+} // namespace lift_006B7A30
