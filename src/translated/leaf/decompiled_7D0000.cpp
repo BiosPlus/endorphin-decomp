@@ -8079,3 +8079,121 @@ int32_t fn_007DF800(
     return 1;
 }
 } // namespace lift_007DF800
+
+// [0x007DC220]
+namespace lift_007DC220 {
+// @name CompositeCollisionTest
+// @summary Iterates sub-shapes of a composite object, tests AABB overlap and dispatches collision tests, accumulating contacts and average normal.
+// @field CompositeGroup +0x10 float* matrices
+// @field CompositeGroup +0x14 void** items
+// @field CompositeGroup +0x1c int32_t count
+// @field CollisionObjData +0x04 float* transform
+// @field CollisionObjData +0x34 void* subShapeList
+// @field CollisionResult +0x04 void* contacts
+// @field CollisionResult +0x0c int32_t contactCount
+// @field CollisionResult +0x10 float normalX
+// @field CollisionResult +0x14 float normalY
+// @field CollisionResult +0x18 float normalZ
+// @field CollisionResult +0x1c int32_t hasCollision
+
+
+    void ext_006A7270(void);
+    void ext_006A6EC0(void);
+    void ext_006A745E(void);
+    extern uint32_t mem_00AA7E40;
+    uint32_t ext_007C6F60(uint32_t arg0);
+    uint32_t ext_007D5AE0(void* p);
+    int32_t ext_007D5BD0(const void* a, const void* b);
+    void ext_007DEB50(float* out, const float* a, const float* b);
+    int32_t ext_007F6420(void* pair, void* result);
+    uint8_t ext_007C6F20(void* self);
+    float ext_007E46B0(void* vec);
+    void* ext_006A6EF8(void* dst, const void* src, size_t size);
+
+int32_t sub_007DC220(void* arg0, void* arg1) {
+    (void)&ext_006A7270;
+    (void)&ext_006A6EC0;
+    (void)&ext_006A745E;
+    (void)&mem_00AA7E40;
+    uint32_t* pairIn = static_cast<uint32_t*>(arg0);
+    uint8_t* res = static_cast<uint8_t*>(arg1);
+
+    alignas(16) float tempMatrix[16];
+    uint8_t contactsBuf[400 * 0x28];
+
+    uint8_t* objAData = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_007C6F60(pairIn[0])));
+    uint8_t* groupA = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_007D5AE0(objAData)));
+
+    lift_field<int32_t>(res, 0x1c) = 0;
+    lift_field<int32_t>(res, 0x0c) = 0;
+
+    int32_t totalContacts = 0;
+    uint8_t localObjA[0x80];
+    std::memcpy(localObjA, reinterpret_cast<const void*>(static_cast<uintptr_t>(pairIn[0])), 0x80);
+
+    uint32_t localPair[4] = {0};
+    localPair[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(localObjA));
+    localPair[1] = pairIn[1];
+    localPair[3] = pairIn[3];
+
+    uint32_t localDispatchArg[8] = {0};
+    localDispatchArg[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(localPair));
+
+    void* aabbB = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007C6F60(pairIn[1])));
+    uint8_t* subShapePtr = lift_field<uint8_t*>(objAData, 0x34);
+
+    float avgNormal[3] = {0.0f, 0.0f, 0.0f};
+    int32_t count = lift_field<int32_t>(groupA, 0x1c);
+
+    for (int32_t i = 0; i < count; ++i) {
+        void** items = lift_field<void**>(groupA, 0x14);
+        if (items[i] != nullptr && ext_007D5BD0(aabbB, subShapePtr) != 0) {
+            std::memcpy(localObjA + 0x44, subShapePtr, 0x38);
+            if (lift_field<uint32_t>(localObjA, 0x48) == 0) {
+                lift_field<uint32_t>(localObjA, 0x48) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tempMatrix));
+                const float* matA = reinterpret_cast<const float*>(lift_field<uint8_t*>(groupA, 0x10) + i * 0x40);
+                const float* matB = lift_field<const float*>(objAData, 0x04);
+                ext_007DEB50(tempMatrix, matA, matB);
+            }
+
+            uint8_t* contactsOutPtr = contactsBuf + totalContacts * 0x28;
+            localDispatchArg[1] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(contactsOutPtr));
+            localDispatchArg[2] = static_cast<uint32_t>(0x190 - totalContacts);
+            localDispatchArg[7] = 0;
+
+            ext_007F6420(localPair, localDispatchArg);
+
+            if (localDispatchArg[7] != 0) {
+                lift_field<int32_t>(res, 0x1c) = 1;
+                uint16_t type = ext_007C6F20(localObjA);
+                int32_t hitCount = static_cast<int32_t>(localDispatchArg[3]);
+                if (type != 6 && type != 8) {
+                    for (int32_t j = 0; j < hitCount; ++j) {
+                        lift_field<uint8_t*>(contactsOutPtr + j * 0x28, 0x20) = subShapePtr;
+                    }
+                }
+                totalContacts += hitCount;
+                float fcount = static_cast<float>(hitCount);
+                avgNormal[0] += fcount * *reinterpret_cast<float*>(&localDispatchArg[4]);
+                avgNormal[1] += fcount * *reinterpret_cast<float*>(&localDispatchArg[5]);
+                avgNormal[2] += fcount * *reinterpret_cast<float*>(&localDispatchArg[6]);
+            }
+        }
+        subShapePtr = lift_field<uint8_t*>(subShapePtr, 0x2c);
+    }
+
+    ext_007E46B0(avgNormal);
+    lift_field<float>(res, 0x10) = avgNormal[0];
+    lift_field<float>(res, 0x14) = avgNormal[1];
+    lift_field<float>(res, 0x18) = avgNormal[2];
+
+    if (totalContacts > lift_field<int32_t>(res, 0x0c)) {
+        lift_field<int32_t>(res, 0x0c) = totalContacts;
+    }
+
+    void* dstContacts = lift_field<void*>(res, 0x04);
+    ext_006A6EF8(dstContacts, contactsBuf, static_cast<size_t>(totalContacts) * 0x28);
+
+    return lift_field<int32_t>(res, 0x1c);
+}
+} // namespace lift_007DC220

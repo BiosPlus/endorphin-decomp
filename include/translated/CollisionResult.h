@@ -10,14 +10,15 @@ namespace lifted_layout {
 struct CollisionResult_Fields {
     // +0x0   void*                    pair  (evidence: 0x007F6420)
     // +0x4   void*                    contact  (evidence: 0x007FAF80) // CONFLICT: multiple definitions at +0x4
-    // +0x4   void*                    contacts  (evidence: 0x007F6420) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    contacts  (evidence: 0x007DC220, 0x007F6420) // CONFLICT: multiple definitions at +0x4
     // +0x8   int32_t                  maxContacts  (evidence: 0x007F6420, 0x007FAF80)
-    // +0xC   int32_t                  contactCount  (evidence: 0x007FAF80) // CONFLICT: multiple definitions at +0xC
+    // +0xC   int32_t                  contactCount  (evidence: 0x007DC220, 0x007FAF80) // CONFLICT: multiple definitions at +0xC
     // +0xC   int32_t                  numContacts  (evidence: 0x007F6420) // CONFLICT: multiple definitions at +0xC
-    // +0x10  float                    normalX  (evidence: 0x007FAF80) // CONFLICT: multiple definitions at +0x10
+    // +0x10  float                    normalX  (evidence: 0x007DC220, 0x007FAF80) // CONFLICT: multiple definitions at +0x10
     // +0x10  float                    normal[3]  (evidence: 0x007F6420) // CONFLICT: multiple definitions at +0x10
-    // +0x14  float                    normalY  (evidence: 0x007FAF80)
-    // +0x18  float                    normalZ  (evidence: 0x007FAF80)
+    // +0x14  float                    normalY  (evidence: 0x007DC220, 0x007FAF80)
+    // +0x18  float                    normalZ  (evidence: 0x007DC220, 0x007FAF80)
+    // +0x1C  int32_t                  hasCollision  (evidence: 0x007DC220) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  int32_t                  hasHit  (evidence: 0x007FAF80) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  int32_t                  testResult  (evidence: 0x007F6420) // CONFLICT: multiple definitions at +0x1C
 };
