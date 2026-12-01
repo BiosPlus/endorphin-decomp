@@ -7829,3 +7829,81 @@ uint32_t __cdecl fn_0080A540(const void* sig_info, const void* expected_digest, 
     return 0x1e;
 }
 } // namespace lift_0080A540
+
+// [0x008037E0]
+namespace lift_008037E0 {
+extern void __thiscall ext_008034D0(void* self, const int32_t* arg1, int32_t arg2, const int32_t* arg3, int32_t arg4, const float* arg5, int32_t arg6);
+extern void __thiscall ext_008033C0(void* self, const int32_t* arg1, int32_t arg2, const int32_t* arg3, int32_t arg4, void* arg5);
+
+// @name sub_008037E0
+// @summary Dispatches linear system solve: handles full-active direct copy/residual, zero-active fallback, or delegates to constrained/unconstrained solver.
+// @field self +0x04 int32_t field_0x04
+// @field self +0x24 int32_t* field_0x24
+// @field self +0x28 void* field_0x28
+// @field self +0x30 float* field_0x30
+// @field self +0x34 float* field_0x34
+// @field self +0x40 float* field_0x40
+// @field self +0x44 float* field_0x44
+void __thiscall sub_008037E0(
+    void* self,
+    const float* arg1,
+    const int32_t* arg2,
+    int32_t arg3,
+    const int32_t* arg4,
+    int32_t arg5,
+    void* arg6) {
+    int32_t n = lift_field<int32_t>(self, 0x4);
+    if (arg5 == n) {
+        void* obj = lift_field<void*>(self, 0x28);
+        void** vtable = lift_field<void**>(obj, 0x0);
+        using VFn = void(__thiscall*)(void*, float*, float*);
+        auto vfn = reinterpret_cast<VFn>(vtable[5]);
+        vfn(obj, lift_field<float*>(self, 0x34), lift_field<float*>(self, 0x44));
+
+        float* dst = lift_field<float*>(self, 0x30);
+        float* src = lift_field<float*>(self, 0x44);
+        for (int32_t i = 0; i < arg5; ++i) {
+            int32_t idx = arg4[i];
+            dst[idx] = src[idx];
+        }
+
+        float* res = lift_field<float*>(self, 0x34);
+        int32_t count = lift_field<int32_t>(self, 0x4);
+        for (int32_t i = 0; i < count; ++i) {
+            res[i] -= arg1[i];
+        }
+        return;
+    }
+
+    if (arg5 == 0) {
+        if (n > 0) {
+            float* dst = lift_field<float*>(self, 0x30);
+            float* src = lift_field<float*>(self, 0x40);
+            for (int32_t i = 0; i < lift_field<int32_t>(self, 0x4); ++i) {
+                dst[i] = src[i];
+            }
+        }
+        float* res = lift_field<float*>(self, 0x34);
+        for (int32_t i = 0; i < lift_field<int32_t>(self, 0x4); ++i) {
+            res[i] = 0.0f;
+        }
+        return;
+    }
+
+    int32_t zero_count = 0;
+    if (arg5 > 0) {
+        const int32_t* flags = lift_field<const int32_t*>(self, 0x24);
+        for (int32_t i = 0; i < arg5; ++i) {
+            if (flags[arg4[i]] == 0) {
+                ++zero_count;
+            }
+        }
+    }
+
+    if (zero_count + arg5 > arg3) {
+        ext_008034D0(self, arg2, arg3, arg4, arg5, arg1, static_cast<int32_t>(reinterpret_cast<intptr_t>(arg6)));
+    } else {
+        ext_008033C0(self, arg2, arg3, arg4, arg5, arg6);
+    }
+}
+} // namespace lift_008037E0
