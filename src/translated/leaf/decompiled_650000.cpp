@@ -8503,3 +8503,94 @@ void* fn_00659D20(void* self) {
     return self;
 }
 } // namespace lift_00659D20
+
+// [0x0065EEB0]
+namespace lift_0065EEB0 {
+// @name Unknown::advanceOrAppendAndSync_0065EEB0
+// @class Unknown
+// @summary Advances a list iterator and increments its node's +0x8 field, or appends a new node with 0 if at end, then syncs subsystems.
+// @field Unknown +0x60 void* field_0x60
+// @field Unknown +0x64 void* field_0x64
+
+
+extern void* __thiscall ext_0065DCB0(void* self);
+extern void* __thiscall ext_0065EBD0(void* self, void* a, void* b, void* c);
+extern void __thiscall ext_0065D460(void* self, uint32_t count);
+extern void __thiscall ext_004E3480(void* self);
+extern void __thiscall ext_0065EC70(void* self, void* iter);
+
+extern void (*mem_00925134)(void);
+
+void __thiscall fn_0065EEB0(void* self, void* iter) {
+    char* base = static_cast<char*>(self);
+    char* list_container = base + 0x60;
+    char* it = static_cast<char*>(iter);
+
+    void* head = *reinterpret_cast<void**>(base + 0x64);
+    void* it_container = *reinterpret_cast<void**>(it + 0x8);
+    if (it_container == nullptr || it_container != list_container) {
+        mem_00925134();
+    }
+
+    uint32_t new_val = 0;
+    if (*reinterpret_cast<void**>(it + 0xC) != head) {
+        if (*reinterpret_cast<void**>(it + 0x8) == nullptr) {
+            mem_00925134();
+        }
+        void* cont1 = *reinterpret_cast<void**>(it + 0x8);
+        void* node1 = *reinterpret_cast<void**>(it + 0xC);
+        if (node1 == *reinterpret_cast<void**>(static_cast<char*>(cont1) + 0x4)) {
+            mem_00925134();
+        }
+        new_val = *reinterpret_cast<uint32_t*>(static_cast<char*>(node1) + 0x8) + 1;
+
+        if (*reinterpret_cast<void**>(it + 0x8) == nullptr) {
+            mem_00925134();
+        }
+        void* cont2 = *reinterpret_cast<void**>(it + 0x8);
+        void* node2 = *reinterpret_cast<void**>(it + 0xC);
+        if (node2 == *reinterpret_cast<void**>(static_cast<char*>(cont2) + 0x4)) {
+            mem_00925134();
+        }
+        *reinterpret_cast<void**>(it + 0xC) = *reinterpret_cast<void**>(node2);
+    }
+
+    it_container = *reinterpret_cast<void**>(it + 0x8);
+    head = *reinterpret_cast<void**>(list_container + 0x4);
+    if (it_container == nullptr || it_container != list_container) {
+        mem_00925134();
+    }
+
+    if (*reinterpret_cast<void**>(it + 0xC) == head) {
+        alignas(8) unsigned char local_buf[0x64];
+        void* tmp = ext_0065DCB0(local_buf);
+        void* cur_head = *reinterpret_cast<void**>(list_container + 0x4);
+        void* prev = *reinterpret_cast<void**>(static_cast<char*>(cur_head) + 0x4);
+        void* new_node = ext_0065EBD0(list_container, cur_head, prev, tmp);
+        ext_0065D460(list_container, 1);
+        *reinterpret_cast<void**>(static_cast<char*>(cur_head) + 0x4) = new_node;
+        void* new_prev = *reinterpret_cast<void**>(static_cast<char*>(new_node) + 0x4);
+        *reinterpret_cast<void**>(new_prev) = new_node;
+        ext_004E3480(local_buf);
+
+        void* updated_head = *reinterpret_cast<void**>(list_container + 0x4);
+        void* last_node = *reinterpret_cast<void**>(static_cast<char*>(updated_head) + 0x4);
+        if (last_node == updated_head) {
+            mem_00925134();
+        }
+        *reinterpret_cast<void**>(it + 0x8) = list_container;
+        *reinterpret_cast<void**>(it + 0xC) = last_node;
+    }
+
+    if (*reinterpret_cast<void**>(it + 0x8) == nullptr) {
+        mem_00925134();
+    }
+    void* final_cont = *reinterpret_cast<void**>(it + 0x8);
+    void* final_node = *reinterpret_cast<void**>(it + 0xC);
+    if (final_node == *reinterpret_cast<void**>(static_cast<char*>(final_cont) + 0x4)) {
+        mem_00925134();
+    }
+    *reinterpret_cast<uint32_t*>(static_cast<char*>(final_node) + 0x8) = new_val;
+    ext_0065EC70(self, iter);
+}
+} // namespace lift_0065EEB0
