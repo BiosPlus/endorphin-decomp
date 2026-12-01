@@ -5717,3 +5717,73 @@ void __thiscall fn_005C0360(void* self) {
     }
 }
 } // namespace lift_005C0360
+
+// [0x005C1310] sub_005C1310 (242 bytes)
+namespace lift_005C1310 {
+// Known callee 0x00466F00: Unknown::copyConstructWithSubobjects_00466F00 (Copies the leading BYTE and three DWORD fields from src, then copy-constructs the subobjects at +0x10 and +0x38 via 0x00466B30 and 0x00466C30; returns this.)
+extern void* ext_00466F00(void* self, void* src);
+// Known callee 0x00661F10: Unknown::AdvanceNodeAndDispatch (Validates the links at self+0x08 and self+0x0C, advances self+0x0C to its successor, sets self+0x00 to 1, dispatches via ext_00466BA0 on the subobject at self+0x38, and returns true; returns false when the current node's count is <= 1.)
+extern bool ext_00661F10(void* self);
+// Known callee 0x00647F00: sub_00647F00 (Auto-lifted identical-shape clone of 0x00648480 (GetIndirectField_0x5c_0x00).)
+extern uint32_t ext_00647F00(void* self);
+// Known callee 0x00661A40: ReciprocalOfSubobjectField138 (Returns 1.0f / (float)*(self->field_0x04 + 0x138), as an x87 float result (st0).)
+extern float ext_00661A40(void* self);
+// Known callee 0x00648020: Unknown::applyBlendedRelativeMotion_00648020 (Computes relative motion between two frames, scales it by blend when blend < 0.99, then writes rotation via ext_007C62E0 and delta via set_vec3 into the object held at this+0xa4.)
+extern void ext_00648020(void* self, uint32_t objB, uint32_t objA, float scale, float blend);
+// Known callee 0x00466910: Unknown::copyAndReset (Copy-assigns the embedded object at +0x04 into the object pointed to by +0x00, sets that object's flag byte to 1, then destroys the embedded object at +0x04.)
+extern void ext_00466910(void* self);
+// MSVCR80!_invalid_parameter_noinfo, reached through its IAT slot.
+extern int mem_00925134;
+
+// @name Unknown::advanceNodeAndApplyMotion_005C1310
+// @class Unknown
+// @summary Validates the node link pair in p, advances the node, and applies a blended relative motion between the frame pair held at self+0x158.
+// @field Unknown +0x00 uint8_t p_flag (p is the first stack argument; offsets below are relative to p)
+// @field Unknown +0x04 void* self_sub_obj (self's embedded object; its vtable slot +0x14 is called)
+// @field Unknown +0x08 void* p_link_a
+// @field Unknown +0x0c void* p_link_b
+// @field Unknown +0x158 void* self_motion_ctx
+void fn_005C1310(void* self, void* p, float blend) {
+    void (*invalid_param)() = *reinterpret_cast<void (**)()>(&mem_00925134);
+
+    if (lift_field<void*>(p, 0x08) == nullptr) {
+        invalid_param();
+    }
+    void* link_a = lift_field<void*>(p, 0x08);
+    if (lift_field<uint32_t>(p, 0x0C) == lift_field<uint32_t>(link_a, 0x04)) {
+        invalid_param();
+    }
+
+    void* link_b = lift_field<void*>(p, 0x0C);
+    if (lift_field<uint32_t>(link_b, 0x08) > 1 && lift_field<void*>(self, 0x158) != nullptr) {
+        // Original stores the byte-zero test before the copy; the byte is rewritten below.
+        bool was_zero = lift_field<uint8_t>(p, 0x00) == 0;
+
+        // Guard object at frame slot esp+0x10 (0x68 bytes, up to the EH state slot).
+        alignas(8) uint8_t guard[0x68] = {};
+        ext_00466F00(guard, p);
+
+        ext_00661F10(p);
+        if (!was_zero) {
+            lift_field<uint8_t>(p, 0x00) = 0;
+        }
+
+        // Virtual call on self->+0x04 at vtable slot +0x14; ecx = &self->+0x04.
+        void* sub_obj = lift_field<void*>(self, 0x04);
+        void* vtable = *reinterpret_cast<void**>(sub_obj);
+        using VFn = uint32_t(__thiscall*)(void* self_this, uint32_t unused_ebp, void* arg);
+        auto vfn = reinterpret_cast<VFn>(*reinterpret_cast<void**>(static_cast<char*>(vtable) + 0x14));
+        // The first pushed argument is the caller's ebp, which this function never writes; passed as 0 here.
+        uint32_t obj_b = vfn(static_cast<char*>(self) + 0x04, 0u, p);
+
+        void* ctx = lift_field<void*>(self, 0x158);
+        uint32_t obj_a = ext_00647F00(lift_field<void*>(ctx, 0xac));
+
+        float scale = ext_00661A40(p);
+        void* target = lift_field<void*>(lift_field<void*>(self, 0x158), 0xac);
+        ext_00648020(target, obj_b, obj_a, scale, blend);
+
+        ext_00466910(guard);
+    }
+}
+} // namespace lift_005C1310

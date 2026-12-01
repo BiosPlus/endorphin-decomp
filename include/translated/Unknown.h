@@ -180,6 +180,7 @@ struct Unknown_Fields {
     // +0x0   void*                    owner  (evidence: 0x0050F7B0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t field_0x00 (pointer to grid owner)  (evidence: 0x007F63D0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    ownerRef  (evidence: 0x0050EDF0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint8_t p_flag (p is the first stack argument; offsets below are relative to p)  (evidence: 0x005C1310) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    pVector  (evidence: 0x006088E0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    pendingArrayBase  (evidence: 0x00782F00) // CONFLICT: multiple definitions at +0x0
     // +0x0   DWORD subtable_count (signed; read from the container pointed to by a group-table pointer)  (evidence: 0x0078D510) // CONFLICT: multiple definitions at +0x0
@@ -347,6 +348,7 @@ struct Unknown_Fields {
     // +0x4   void* field_0x04 (object whose vtable slot 43 receives the forwarded call)  (evidence: 0x0066F010, 0x0066F0C0, 0x0066F170, 0x00670880) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t (*)(void*)      callback  (evidence: 0x0080C7E0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    callback  (evidence: 0x00810C30) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void* self_sub_obj (self's embedded object; its vtable slot +0x14 is called)  (evidence: 0x005C1310) // CONFLICT: multiple definitions at +0x4
     // +0x4   int                      capacity  (evidence: 0x00564530) // CONFLICT: multiple definitions at +0x4
     // +0x4   void* next (next node in chain)  (evidence: 0x006FACA0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 child  (evidence: 0x0071CA70) // CONFLICT: multiple definitions at +0x4
@@ -762,6 +764,7 @@ struct Unknown_Fields {
     // +0x8   void*                    ownedObjectA  (evidence: 0x007892B0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    owner  (evidence: 0x007DE040, 0x007DFB60) // CONFLICT: multiple definitions at +0x8
     // +0x8   uintptr_t                ownerA  (evidence: 0x007D5F50) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    p_link_a  (evidence: 0x005C1310) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    parent  (evidence: 0x005942D0, 0x006FA870) // CONFLICT: multiple definitions at +0x8
     // +0x8   void* field_0x08 (child object pointer passed as this in the flagged path)  (evidence: 0x00711BE0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    peer  (evidence: 0x00532B40, 0x0053A810) // CONFLICT: multiple definitions at +0x8
@@ -958,6 +961,7 @@ struct Unknown_Fields {
     // +0xC   void*                    owner  (evidence: 0x0071C7B0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uintptr_t                ownerB  (evidence: 0x007D5F50) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    pObj  (evidence: 0x006D8FD0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void*                    p_link_b  (evidence: 0x005C1310) // CONFLICT: multiple definitions at +0xC
     // +0xC   int32_t field_0x0c (multiplier applied to the lower index of the pair)  (evidence: 0x007DD160) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    pairTable  (evidence: 0x007C8C10) // CONFLICT: multiple definitions at +0xC
     // +0xC   char*                    pathBuffer  (evidence: 0x007833B0) // CONFLICT: multiple definitions at +0xC
@@ -3865,6 +3869,7 @@ struct Unknown_Fields {
     // +0x158 uint8_t                  flag  (evidence: 0x00455B50) // CONFLICT: multiple definitions at +0x158
     // +0x158 std::uint8_t             flag158  (evidence: 0x004555A0) // CONFLICT: multiple definitions at +0x158
     // +0x158 uint32_t field_0x158 (child pointer; non-null selects the forward path)  (evidence: 0x005B7040) // CONFLICT: multiple definitions at +0x158
+    // +0x158 void*                    self_motion_ctx  (evidence: 0x005C1310) // CONFLICT: multiple definitions at +0x158
     // +0x158 void*                    source  (evidence: 0x006C7A10) // CONFLICT: multiple definitions at +0x158
     // +0x158 void*                    subObject  (evidence: 0x005B68F0) // CONFLICT: multiple definitions at +0x158
     // +0x158 uint32_t                 vftable_0x158  (evidence: 0x004D3290) // CONFLICT: multiple definitions at +0x158
