@@ -8322,3 +8322,134 @@ void fn_004A7C20(void* self) {
     }
 }
 } // namespace lift_004A7C20
+
+// [0x004AE5C0]
+namespace lift_004AE5C0 {
+// @name Unknown::loadMappingTable_004AE5C0
+// @class Unknown
+// @summary Clears the mapping trees at +0x04 and +0x14, reads and splits a delimited file, and populates both maps with key/value pairs for matching tokens.
+// @field Unknown +0x04 TreeMap field_0x04
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0x14 TreeMap field_0x14
+
+
+struct Vector12 {
+    uint8_t* begin;
+    uint8_t* end;
+    uint8_t* capacity;
+};
+
+void __thiscall ext_004AE040(void* self, void* node);
+void ext_00663570(const char* path, std::string* out);
+int32_t ext_00665570(const std::string* src, const std::string* delim, Vector12* out);
+void __thiscall ext_004026E0(void* this_ptr);
+int32_t ext_006655F0(const std::string* src, const std::string* delim, Vector12* out);
+void* ext_006690D0();
+bool __thiscall ext_00669B50(void* self, const void* primaryKey, const std::string* fallbackKey, void* owner, std::string* outPath);
+void* __thiscall ext_0041CCC0(void* self, uint32_t index);
+void* __thiscall ext_004AE4F0(void* self, const void* key);
+void __thiscall ext_0040ECB0(void* self, const void* value);
+
+extern uint32_t mem_00924FE8;
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00925134;
+extern const char* mem_00A9F420;
+extern uint32_t mem_00924FC0;
+
+void __thiscall fn_004AE5C0(void* self, const std::string* pathStr, uint8_t checkFlag) {
+    (void)mem_00924FE8;
+    (void)mem_00924FF0;
+    (void)mem_00924FE4;
+    (void)mem_00924FF4;
+    (void)mem_00925134;
+    (void)mem_00924FC0;
+
+    void* tree = static_cast<uint8_t*>(self) + 0x04;
+    void* head = *reinterpret_cast<void**>(static_cast<uint8_t*>(self) + 0x08);
+    ext_004AE040(tree, *reinterpret_cast<void**>(static_cast<uint8_t*>(head) + 0x04));
+
+    head = *reinterpret_cast<void**>(static_cast<uint8_t*>(tree) + 0x04);
+    *reinterpret_cast<void**>(static_cast<uint8_t*>(head) + 0x04) = head;
+    *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(tree) + 0x08) = 0;
+    *reinterpret_cast<void**>(head) = head;
+    *reinterpret_cast<void**>(static_cast<uint8_t*>(head) + 0x08) = head;
+
+    std::string fileContents;
+    ext_00663570(pathStr->c_str(), &fileContents);
+
+    Vector12 lines{nullptr, nullptr, nullptr};
+    Vector12 headers{nullptr, nullptr, nullptr};
+    Vector12 tokens{nullptr, nullptr, nullptr};
+
+    int32_t lineCount = 0;
+    {
+        std::string delim("\n");
+        lineCount = ext_00665570(&fileContents, &delim, &lines);
+    }
+
+    if (lineCount == 0) {
+        ext_004026E0(&tokens);
+        ext_004026E0(&headers);
+        ext_004026E0(&lines);
+        return;
+    }
+
+    int32_t headerCount = 0;
+    {
+        std::string delim("\t");
+        const std::string* firstLine = reinterpret_cast<const std::string*>(lines.begin);
+        headerCount = ext_006655F0(firstLine, &delim, &headers);
+    }
+
+    if (headerCount < 1) {
+        ext_004026E0(&tokens);
+        ext_004026E0(&headers);
+        ext_004026E0(&lines);
+        return;
+    }
+
+    void* staticObj = ext_006690D0();
+    std::string outPath;
+
+    for (int32_t i = 1; i < lineCount; ++i) {
+        const std::string* line = reinterpret_cast<const std::string*>(lines.begin + i * 28);
+        int32_t tokenCount = 0;
+        {
+            std::string delim("\t");
+            tokenCount = ext_006655F0(line, &delim, &tokens);
+        }
+
+        if (tokenCount <= 2) {
+            continue;
+        }
+
+        std::string* key0 = reinterpret_cast<std::string*>(tokens.begin);
+        std::string* key1 = reinterpret_cast<std::string*>(tokens.begin + 28);
+
+        if (checkFlag != 0) {
+            std::string primary;
+            std::string fallback;
+            if (!ext_00669B50(staticObj, &primary, &fallback, key0, &outPath)) {
+                continue;
+            }
+        }
+
+        for (int32_t j = 2; j < tokenCount && j < headerCount; ++j) {
+            const std::string* tok = reinterpret_cast<const std::string*>(tokens.begin + j * 28);
+            if (*tok == mem_00A9F420) {
+                void* hdr = ext_0041CCC0(&headers, static_cast<uint32_t>(j));
+                void* vec1 = ext_004AE4F0(static_cast<uint8_t*>(self) + 0x04, hdr);
+                ext_0040ECB0(vec1, key0);
+                void* vec2 = ext_004AE4F0(static_cast<uint8_t*>(self) + 0x14, hdr);
+                ext_0040ECB0(vec2, key1);
+            }
+        }
+    }
+
+    ext_004026E0(&tokens);
+    ext_004026E0(&headers);
+    ext_004026E0(&lines);
+}
+} // namespace lift_004AE5C0
