@@ -5902,3 +5902,221 @@ void fn_0080F600(void* sink, const char* str, uint32_t flags, int32_t width, int
     }
 }
 } // namespace lift_0080F600
+
+// [0x0080ECA0] sub_0080ECA0 (755 bytes)
+namespace lift_0080ECA0 {
+// Known callee 0x0080F480: OutputSink::putCharEscaped_0080F480 (Writes one character to a sink; when the escape flag (0x10) is set, emits C-style escapes or \x-prefixed hex for non-printable characters.)
+extern void ext_0080F480(void* sink, int32_t ch, uint32_t flags);
+// Known callee 0x0080F070: FormatInteger64 (Formats a 64-bit (or 32-bit) integer in a given base with width, precision, sign, prefix, and grouping flags to a character-output callback.)
+extern void ext_0080F070(void* sink, uint32_t valLo, uint32_t valHi, uint32_t flags, int32_t width, int32_t precision, int32_t base);
+// Known callee 0x0080F600: OutputSink::putStringPadded_0080F600 (Writes a NUL-terminated string to a sink with optional precision, width padding (right-justified unless flag 0x08), optional surrounding quotes (flag 0x01000000), and per-character escaping via putCharEscaped; NULL prints "(null)".)
+extern void ext_0080F600(void* sink, const void* str, uint32_t flags, int32_t width, int32_t precision);
+// Known callee 0x00810600: FormatIntegerOrNil (Formats a 32-bit value via ext_0080F070 (base 16, precision -1, width 10, flags from spec); when value is zero, emits the "(nil)" string char-by-char through the output object's vtable[0] callback.)
+extern void ext_00810600(void* ctx, uint32_t value);
+// Known callee 0x0080EFC0: sub_0080EFC0 (Returns address of global mem_00AB6B0C.)
+extern void* ext_0080EFC0();
+// Known callee 0x0080EFD0: findMatchingNode_0080EFD0 (Calls optional hook 0, walks the global list at mem_00B83EA8 comparing each node's key with arg1 via areStringsOrObjectsEqual, optionally stores the matching node into *arg2, calls optional hook 1, and returns the matching node (or null).)
+extern void* ext_0080EFD0(void* arg1, void* arg2);
+
+// @name FormatWithArgTable
+// @summary Printf-style driver: copies literal text to the sink, expands "%%", and for each "%" spec reads a 0x168-byte argument descriptor from the table (type, flags, width, precision, base, next format index, value) and dispatches on type (integer, char, string, nil-or-int, %n store, pointer, custom callback); returns the sink's +0x10 counter.
+// @field OutputSink +0x00 void* putFn
+// @field OutputSink +0x10 int32_t field_0x10
+// @field OutputSink +0x14 int32_t field_0x14
+// @field FormatArgSpec +0x00 int32_t type
+// @field FormatArgSpec +0x04 uint32_t flags
+// @field FormatArgSpec +0x08 int32_t width
+// @field FormatArgSpec +0x0c int32_t precision
+// @field FormatArgSpec +0x10 int32_t base
+// @field FormatArgSpec +0x18 int32_t nextFmtIndex
+// @field FormatArgSpec +0x20 uint32_t valueLo
+// @field FormatArgSpec +0x24 uint32_t valueHi
+// @field FormatArgSpec +0x28 uint8_t field_0x28
+
+namespace {
+constexpr ptrdiff_t kEcaSpecSize = 0x168;
+
+inline void* ecaSpecAt(void* table, int32_t idx) {
+    return static_cast<uint8_t*>(table) + static_cast<ptrdiff_t>(idx) * kEcaSpecSize;
+}
+
+inline void* ecaAsPtr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+// Calls the sink's first slot (putFn) as putFn(sink, ch).
+inline void ecaSinkPut(void* sink, int32_t ch) {
+    using PutFn = void (*)(void*, int32_t);
+    PutFn put = reinterpret_cast<PutFn>(static_cast<uintptr_t>(lift_field<uint32_t>(sink, 0)));
+    put(sink, ch);
+}
+
+inline void ecaPad(void* sink, int32_t n) {
+    for (; n > 0; --n) {
+        ecaSinkPut(sink, ' ');
+    }
+}
+} // namespace
+
+int32_t fn_0080ECA0(void* sink, const char* fmt, void* table) {
+    int32_t counter = 0; // argument index; lives in the [esp+0x10] slot in the original
+    int32_t i = 0;       // format string index
+
+    while (fmt[i] != '\0') {
+        if (fmt[i] != '%') {
+            ecaSinkPut(sink, static_cast<int8_t>(fmt[i]));
+            ++i;
+            continue;
+        }
+        if (fmt[i + 1] == '%') {
+            ecaSinkPut(sink, '%');
+            i += 2;
+            continue;
+        }
+
+        // Resolve the argument slot; skip unset (type 7) entries.
+        int32_t idx = counter;
+        void* spec = ecaSpecAt(table, idx);
+        if (lift_field<int32_t>(spec, 0x00) == 7) {
+            do {
+                ++idx;
+            } while (lift_field<int32_t>(ecaSpecAt(table, idx), 0x00) == 7);
+            counter = idx;
+            spec = ecaSpecAt(table, idx);
+        }
+
+        uint32_t flags = lift_field<uint32_t>(spec, 0x04);
+
+        // Width: raw, or taken from another slot's value when 0x20000 is set.
+        int32_t width = lift_field<int32_t>(spec, 0x08);
+        if (flags & 0x20000u) {
+            int32_t w = lift_field<int32_t>(ecaSpecAt(table, width), 0x20);
+            if (w < 0) {
+                flags &= ~0x2000u;
+                flags |= 0x8u; // left-justify
+                w = -w;
+            }
+            width = w;
+        }
+
+        // Precision: -1 unless 0x40000 is set; indexed when 0x80000 is set.
+        int32_t precision = -1;
+        if (flags & 0x40000u) {
+            precision = lift_field<int32_t>(spec, 0x0c);
+            if (flags & 0x80000u) {
+                precision = lift_field<int32_t>(ecaSpecAt(table, precision), 0x20);
+                if (precision < 0) {
+                    precision = -1;
+                }
+            }
+        }
+
+        // Base: raw, or taken from another slot's value when 0x200000 is set.
+        int32_t base = lift_field<int32_t>(spec, 0x10);
+        if (flags & 0x200000u) {
+            base = lift_field<int32_t>(ecaSpecAt(table, base), 0x20);
+        }
+
+        const uint32_t kind = static_cast<uint32_t>(lift_field<int32_t>(spec, 0x00)) - 1u;
+        const uint32_t value = lift_field<uint32_t>(spec, 0x20);
+
+        // Jump table at 0x0080EF94 (indexed by type-1): 0 int, 2 char, 3 string,
+        // 4 nil-or-int, 5 %n, 8 pointer, 9 custom callback; everything else is a no-op.
+        if (kind <= 9u) {
+            switch (kind) {
+            case 0: { // integer (64-bit pair)
+                ext_0080F070(sink, value, lift_field<uint32_t>(spec, 0x24), flags, width, precision, base);
+                break;
+            }
+            case 2: { // character, optionally quoted
+                const bool quote = (flags & 0x1000000u) != 0;
+                const bool left = (flags & 0x8u) != 0;
+                if (quote) {
+                    ecaSinkPut(sink, '"');
+                }
+                if (!left) {
+                    ecaPad(sink, width - 1);
+                }
+                ext_0080F480(sink, static_cast<int32_t>(value), flags);
+                if (left) {
+                    ecaPad(sink, width - 1);
+                }
+                if (quote) {
+                    ecaSinkPut(sink, '"');
+                }
+                break;
+            }
+            case 3: { // string
+                ext_0080F600(sink, ecaAsPtr(value), flags, width, precision);
+                break;
+            }
+            case 4: { // (nil) formatter; context is {sink, spec}
+                uint32_t ctx[2] = {
+                    static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sink)),
+                    static_cast<uint32_t>(reinterpret_cast<uintptr_t>(spec)),
+                };
+                ext_00810600(ctx, value);
+                break;
+            }
+            case 5: { // %n: store the sink's running count through the pointer
+                if (value != 0) {
+                    void* dst = ecaAsPtr(value);
+                    const int32_t count = lift_field<int32_t>(sink, 0x14);
+                    if (flags & (0x400u | 0x800u)) {
+                        lift_field<int32_t>(dst, 0) = count;
+                    } else if (flags & (0x1000u | 0x100u)) {
+                        lift_field<int64_t>(dst, 0) = static_cast<int64_t>(count);
+                    } else if (flags & 0x80u) {
+                        lift_field<int32_t>(dst, 0) = count;
+                    } else if (flags & 0x20u) {
+                        lift_field<uint16_t>(dst, 0) = static_cast<uint16_t>(count);
+                    } else {
+                        lift_field<int32_t>(dst, 0) = count;
+                    }
+                }
+                break;
+            }
+            case 8: { // pointer: named global when available, else "#" + hex integer
+                const void* name = ext_0080EFC0();
+                if (name != nullptr) {
+                    ext_0080F600(sink, name, flags, width, precision);
+                } else {
+                    ecaSinkPut(sink, '#');
+                    const uint32_t hi = static_cast<uint32_t>(static_cast<int32_t>(value) >> 31);
+                    ext_0080F070(sink, value, hi, flags, width, precision, 10);
+                }
+                break;
+            }
+            case 9: { // custom callback: node->fn({sink, spec})
+                const uint8_t nameFlag = lift_field<uint8_t>(spec, 0x28);
+                void* node = nullptr;
+                if (nameFlag != 0) {
+                    node = ext_0080EFD0(static_cast<uint8_t*>(spec) + 0x28, nullptr);
+                } else if (counter > 0 || lift_field<int32_t>(spec, -kEcaSpecSize) == 7) {
+                    node = ecaAsPtr(lift_field<uint32_t>(spec, -kEcaSpecSize + 0x20));
+                }
+                if (node != nullptr) {
+                    uint32_t ctx[2] = {
+                        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sink)),
+                        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(spec)),
+                    };
+                    using Callback = void (*)(void*);
+                    Callback cb = reinterpret_cast<Callback>(
+                        static_cast<uintptr_t>(lift_field<uint32_t>(node, 0x4)));
+                    cb(ctx);
+                }
+                break;
+            }
+            default:
+                break;
+            }
+        }
+
+        // Continue after this spec; the next argument index is counter + 1.
+        i = lift_field<int32_t>(spec, 0x18);
+        ++counter;
+    }
+
+    return lift_field<int32_t>(sink, 0x10);
+}
+} // namespace lift_0080ECA0
