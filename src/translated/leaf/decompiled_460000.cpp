@@ -9035,3 +9035,168 @@ bool fn_00461960(void* self, void* a1, void* a2, void* a3, void* a4, void* a5) {
     return true;
 }
 } // namespace lift_00461960
+
+// [0x00467780] sub_00467780 (820 bytes)
+namespace lift_00467780 {
+// Known callee 0x00467F60: Unknown::ctor_00467F60 (7-arg base-style init, returns this)
+extern void ext_00467F60();
+// Known callee 0x006A6B08: thunk_MFC80_ord_3056 (IAT jump thunk forwarding to MFC80!ord_3056.)
+extern void ext_006A6B08();
+// Known callee 0x004673E0: sub_004673E0 (Builds a semicolon-delimited filter string from two sub-strings and updates item count/length fields)
+extern void ext_004673E0();
+// Known callee 0x00430FC0: formatPathToStdString (Formats a path/string using an MFC helper and constructs a std::string)
+extern void ext_00430FC0();
+// Known callee 0x006A5F62: thunk_MFC80_ord_2021 (IAT jump thunk forwarding to MFC80!ord_2021.)
+extern void ext_006A5F62();
+// Known callee 0x006A5F5C: thunk_MFC80_ord_3088 (IAT jump thunk forwarding to MFC80!ord_3088.)
+extern void ext_006A5F5C();
+// Known callee 0x00467670: saveRecentDirectory_00467670 (Saves the directory of a non-empty file path to the application profile under the given key.)
+extern void ext_00467670();
+// Known callee 0x00467F40: sub_00467F40 (Destructor tail-call: restores vtable mem_00939DDC and tail-calls base destructor thunk_MFC80_ord_630.)
+extern void ext_00467F40();
+// Known callee 0x006A60EE: thunk_MFC80_ord_1185 (IAT jump thunk forwarding to MFC80!ord_1185.)
+extern void ext_006A60EE();
+
+// IAT slots (MFC80 / MSVCP80 imports); called through the slot contents.
+extern int mem_009242FC;
+extern int mem_00924648;
+extern int mem_00924B80;
+extern int mem_00924B7C;
+extern int mem_00924518;
+extern int mem_00924300;
+extern int mem_00924558;
+extern int mem_0093A0A8;
+extern int mem_009242F0;
+extern int mem_009242F4;
+extern int mem_00924FF0;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+extern int mem_00924554;
+// .rdata string literal whose address is pushed as an argument.
+extern char mem_0092AB7C;
+
+namespace {
+
+template <typename R, typename... A>
+inline R call_iat(int& slot, A... args) {
+    using Fn = R (*)(A...);
+    return reinterpret_cast<Fn>(*reinterpret_cast<void**>(&slot))(args...);
+}
+
+template <typename R, typename... A>
+inline R call_ext(void (*fn)(), A... args) {
+    using Fn = R (*)(A...);
+    return reinterpret_cast<Fn>(fn)(args...);
+}
+
+inline void* as_ptr(DWORD v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+}  // namespace
+
+// @name Unknown::buildFilterList_00467780
+// @class Unknown
+// @summary Builds filter strings from a linked list stored on the object, or from a path argument, and stores the result via MFC string helpers.
+// @field Unknown +0x08 void* field_0x08
+DWORD fn_00467780(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5) {
+    // Stack frame of the original function (locals addressed as [esp+X]).
+    // Object offsets below are the frame indices (asm [esp+X] at the matching push depth).
+    alignas(8) unsigned char fr[0x228] = {};
+
+    // Base-style init: this = fr+0x54, forwards a4 then 0,0,6,0,0,0.
+    call_ext<void*>(ext_00467F60, fr + 0x54, a4, 0u, 0u, 6u, 0u, 0u, 0u);
+    call_iat<void>(mem_009242FC, fr + 0x0c);
+    call_iat<void>(mem_00924648, fr + 0x0c, a2);
+
+    void* p1 = call_ext<void*>(ext_006A6B08, fr + 0x54);
+    lift_field<DWORD>(p1, 0x34) |= a3;
+
+    call_iat<void>(mem_009242FC, fr + 0x00);
+    call_iat<void>(mem_009242FC, fr + 0x08);
+
+    DWORD esi = 0;
+    if (a5 != 0) {
+        // Non-zero a5: build one filter string from a5 and a fixed sub-string.
+        void* p2 = call_ext<void*>(ext_006A6B08, fr + 0x54);
+        call_ext<void>(ext_004673E0, fr + 0x00, p2, as_ptr(a5), fr + 0x08);
+    } else {
+        // Zero a5: walk the object's linked list at self+0x08.
+        // Original 0x467AAF (call thunk_MFC80_ord_1185) is only reached when the list
+        // head is null at loop re-entry, which the control flow never produces; kept as a reference.
+        (void)&ext_006A60EE;
+        DWORD node = lift_field<DWORD>(self, 0x08);
+        bool first = true;
+        while (node != 0) {
+            DWORD value = lift_field<DWORD>(as_ptr(node), 0x08);
+            DWORD next = lift_field<DWORD>(as_ptr(node), 0x00);
+            void* ptrArg = first ? static_cast<void*>(fr + 0x08) : nullptr;
+            first = false;
+            void* p = call_ext<void*>(ext_006A6B08, fr + 0x54);
+            (void)p;
+            call_ext<void>(ext_004673E0, fr + 0x00, p, as_ptr(value), ptrArg);
+            node = next;
+        }
+    }
+
+    // Common tail (original 0x467849...).
+    call_iat<void>(mem_009242FC, fr + 0x04);
+    call_iat<void>(mem_00924648, fr + 0x04, 0xf002u);
+    call_iat<void>(mem_00924B80, fr + 0x00, fr + 0x04);
+    call_iat<void>(mem_00924B7C, fr + 0x00, 0u);
+    call_iat<void>(mem_00924518, fr + 0x00, &mem_0092AB7C);
+    call_iat<void>(mem_00924B7C, fr + 0x00, 0u);
+
+    void* p3 = call_ext<void*>(ext_006A6B08, fr + 0x54);
+    lift_field<DWORD>(p3, 0x14) += 1;
+
+    DWORD r1 = call_iat<DWORD>(mem_00924300, fr + 0x00);
+    esi = r1;
+    void* p4 = call_ext<void*>(ext_006A6B08, fr + 0x54);
+    lift_field<DWORD>(p4, 0x0c) = esi;
+    DWORD r2 = call_iat<DWORD>(mem_00924300, fr + 0x0c);
+    esi = r2;
+
+    void* p5 = call_ext<void*>(ext_006A6B08, fr + 0x54);
+    DWORD edi = a1;
+    lift_field<DWORD>(p5, 0x30) = esi;
+    DWORD r3 = call_iat<DWORD>(mem_00924558, as_ptr(edi), 0x104u);
+    esi = r3;
+
+    void* p6 = call_ext<void*>(ext_006A6B08, fr + 0x54);
+    lift_field<DWORD>(p6, 0x1c) = esi;
+
+    call_iat<void>(mem_009242F0, fr + 0x10, static_cast<DWORD>(mem_0093A0A8));
+    call_ext<void>(ext_00430FC0, fr + 0x38, fr + 0x10);
+    call_iat<void>(mem_009242F4, fr + 0x10);
+    const char* cstr = call_iat<const char*>(mem_00924FF0, fr + 0x38);
+
+    void* edx = *reinterpret_cast<void**>(fr + 0xc8);
+    lift_field<DWORD>(edx, 0x2c) = static_cast<DWORD>(reinterpret_cast<uintptr_t>(cstr));
+    DWORD r4 = call_ext<DWORD>(ext_006A5F62, fr + 0x54);
+    esi = r4;
+
+    if (esi == 1) {
+        void* p7 = call_ext<void*>(ext_006A5F5C, fr + 0x54, fr + 0x18);
+        DWORD r5 = call_iat<DWORD>(mem_00924300, p7);
+        call_iat<void>(mem_00924FE4, fr + 0x1c, as_ptr(r5));
+        call_iat<void>(mem_009242F4, fr + 0x18);
+        call_iat<void>(mem_009242F0, fr + 0x14, static_cast<DWORD>(mem_0093A0A8));
+        call_ext<void>(ext_00467670, fr + 0x14, fr + 0x1c);
+        call_iat<void>(mem_009242F4, fr + 0x14);
+        call_iat<void>(mem_00924FF4, fr + 0x1c);
+    }
+
+    // Epilogue (original 0x4679E8...).
+    call_iat<void>(mem_00924554, as_ptr(a1), static_cast<DWORD>(-1));
+    esi = (esi == 1) ? 1u : 0u;
+    call_iat<void>(mem_00924FF4, fr + 0x38);
+    call_iat<void>(mem_009242F4, fr + 0x04);
+    call_iat<void>(mem_009242F4, fr + 0x08);
+    call_iat<void>(mem_009242F4, fr + 0x00);
+    call_iat<void>(mem_009242F4, fr + 0x0c);
+    call_ext<void>(ext_00467F40, fr + 0x54);
+
+    return esi;
+}
+} // namespace lift_00467780
