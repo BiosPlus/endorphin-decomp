@@ -5889,3 +5889,108 @@ int32_t sub_00852EA0(const uint8_t* mode_iv, const uint8_t* ctx, const uint8_t* 
     return padded_len;
 }
 } // namespace lift_00852EA0
+
+// [0x00852B30]
+namespace lift_00852B30 {
+extern void ext_008689F0(const void* in, void* out, const void* roundKeys, int rounds);
+
+// @name rijndaelBlockEncrypt
+// @summary Encrypts data in ECB, CBC, or CFB1 mode using AES/Rijndael.
+// @field CipherInstance +0x00 uint8_t mode
+// @field CipherInstance +0x01 uint8_t[16] iv
+// @field KeyInstance +0x00 uint8_t direction
+// @field KeyInstance +0x4c int32_t Nr
+// @field KeyInstance +0x54 uint32_t[] rk
+int32_t __cdecl fn_00852B30(void* cipher, void* key, const uint8_t* input, int32_t inputLen, uint8_t* outBuffer) {
+    if (!cipher || !key || lift_field<uint8_t>(key, 0x00) == 1) {
+        return -5;
+    }
+    if (!input || inputLen <= 0) {
+        return 0;
+    }
+
+    int32_t numBlocks = inputLen / 128;
+    uint8_t mode = lift_field<uint8_t>(cipher, 0x00);
+
+    if (mode == 1) {
+        if (numBlocks > 0) {
+            const uint8_t* inPtr = input;
+            uint8_t* outPtr = outBuffer;
+            int32_t rounds = lift_field<int32_t>(key, 0x4C);
+            const void* rk = static_cast<const uint8_t*>(key) + 0x54;
+            for (int32_t i = 0; i < numBlocks; ++i) {
+                ext_008689F0(inPtr, outPtr, rk, rounds);
+                inPtr += 16;
+                outPtr += 16;
+            }
+        }
+        return numBlocks << 7;
+    }
+
+    if (mode == 2) {
+        uint32_t block[4];
+        const uint32_t* iv = reinterpret_cast<const uint32_t*>(static_cast<const uint8_t*>(cipher) + 0x01);
+        const uint32_t* in32 = reinterpret_cast<const uint32_t*>(input);
+        block[0] = iv[0] ^ in32[0];
+        block[1] = iv[1] ^ in32[1];
+        block[2] = iv[2] ^ in32[2];
+        block[3] = iv[3] ^ in32[3];
+
+        int32_t rounds = lift_field<int32_t>(key, 0x4C);
+        const void* rk = static_cast<const uint8_t*>(key) + 0x54;
+        uint8_t* outPtr = outBuffer;
+        ext_008689F0(block, outPtr, rk, rounds);
+
+        const uint8_t* inPtr = input + 16;
+        int32_t rem = numBlocks - 1;
+        while (rem > 0) {
+            const uint32_t* curIn = reinterpret_cast<const uint32_t*>(inPtr);
+            const uint32_t* prevOut = reinterpret_cast<const uint32_t*>(outPtr);
+            block[0] = curIn[0] ^ prevOut[0];
+            block[1] = curIn[1] ^ prevOut[1];
+            block[2] = curIn[2] ^ prevOut[2];
+            block[3] = curIn[3] ^ prevOut[3];
+            outPtr += 16;
+            ext_008689F0(block, outPtr, rk, lift_field<int32_t>(key, 0x4C));
+            inPtr += 16;
+            --rem;
+        }
+        return numBlocks << 7;
+    }
+
+    if (mode == 3) {
+        uint8_t iv[16];
+        const uint8_t* cipherIv = static_cast<const uint8_t*>(cipher) + 0x01;
+        for (int i = 0; i < 16; ++i) {
+            iv[i] = cipherIv[i];
+        }
+
+        if (numBlocks > 0) {
+            const void* rk = static_cast<const uint8_t*>(key) + 0x54;
+            for (int32_t b = 0; b < numBlocks; ++b) {
+                for (int32_t i = 0; i < 128; ++i) {
+                    uint8_t block[16];
+                    for (int k = 0; k < 16; ++k) {
+                        block[k] = iv[k];
+                    }
+                    ext_008689F0(block, block, rk, lift_field<int32_t>(key, 0x4C));
+
+                    int32_t byteIdx = i / 8;
+                    int32_t bitIdx = i & 7;
+                    uint8_t* outByte = outBuffer + byteIdx;
+                    uint8_t c = (*outByte) ^ ((block[0] & 0x80) >> bitIdx);
+                    *outByte = c;
+
+                    for (int k = 0; k < 15; ++k) {
+                        iv[k] = static_cast<uint8_t>((iv[k] << 1) | (iv[k + 1] >> 7));
+                    }
+                    iv[15] = static_cast<uint8_t>((iv[15] << 1) | ((c >> (7 - bitIdx)) & 1));
+                }
+            }
+        }
+        return numBlocks << 7;
+    }
+
+    return -5;
+}
+} // namespace lift_00852B30
