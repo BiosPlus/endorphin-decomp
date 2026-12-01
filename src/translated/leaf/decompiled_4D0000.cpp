@@ -5393,3 +5393,215 @@ extern void* __thiscall fn_004DC710(void* self, void* other) {
     return self;
 }
 } // namespace lift_004DC710
+
+// [0x004D3370]
+namespace lift_004D3370 {
+// @name sub_004D3370
+// @summary Initializes state from arg0, configures node visibility/flags and transforms, and creates/updates up to two child indicator nodes based on mode.
+// @field Self +0x00 void* field_0x00
+// @field Self +0x04 uint32_t field_0x04
+// @field Self +0x08 uint8_t field_0x08
+// @field Self +0x18 float field_0x18
+// @field Self +0x1C float field_0x1C
+// @field Self +0x20 uint32_t field_0x20
+// @field Self +0x24 float field_0x24
+// @field Self +0x28 uint8_t field_0x28
+// @field Self +0x38 uint8_t field_0x38
+// @field Self +0x1CC void* field_0x1CC
+// @field Self +0x1D0 void* field_0x1D0
+
+
+void* ext_00660A50();
+void __thiscall ext_0048BC80(void* self, void* src, void* out, void* arg);
+int32_t __cdecl ext_00594000();
+void __thiscall ext_00586AD0(void* self, uint32_t a0, uint32_t a1, uint32_t a2);
+void __thiscall ext_00586A50(void* self, uint32_t arg0, uint32_t arg1);
+uint32_t __thiscall ext_00493DE0(void* ecxSlot, void* a1, void* a2);
+void __thiscall ext_00586B60(void* self, void* a0, void* a1);
+void* __cdecl ext_004CDF40(void* key, void* value, uint8_t flag);
+void __thiscall ext_00587920(void* self, void* child, uint8_t addToList);
+void __thiscall ext_005E0F50(void* self, void* arg1);
+void __thiscall ext_005EB9E0(void* self, uint32_t a0, void* a1);
+void __thiscall ext_005EBAC0(void* self, void* arg);
+
+extern uint32_t mem_00AE5B9C;
+extern uint32_t mem_00AE5BB8;
+extern uint32_t mem_00AE55D8;
+extern float mem_00947AD4;
+extern float mem_00AE55CC;
+extern float mem_00AE55D0;
+extern float mem_00AE55D4;
+extern char mem_009482D0;
+extern void* mem_00B40640;
+extern uint32_t mem_00AE5598;
+extern float mem_00AE558C;
+extern float mem_00AE5590;
+extern float mem_00AE5594;
+extern const char* mem_00A9F1E8;
+extern void* mem_00924FE4;
+extern void* mem_00924FF4;
+
+static inline void init_max_vec3() {
+    if ((mem_00AE55D8 & 1) == 0) {
+        mem_00AE55D8 |= 1;
+        float v = mem_00947AD4;
+        mem_00AE55CC = v;
+        mem_00AE55D0 = v;
+        mem_00AE55D4 = v;
+    }
+}
+
+static inline void init_zero_vec3() {
+    if ((mem_00AE5598 & 1) == 0) {
+        mem_00AE5598 |= 1;
+        mem_00AE558C = 0.0f;
+        mem_00AE5590 = 0.0f;
+        mem_00AE5594 = 0.0f;
+    }
+}
+
+static void setup_indicator_node(void* self, void** slot, const char* key_str) {
+    alignas(4) uint8_t key_buf[0x1C];
+    using StrCtor = void(__thiscall*)(void*, const char*);
+    using StrDtor = void(__thiscall*)(void*);
+    reinterpret_cast<StrCtor>(mem_00924FE4)(key_buf, key_str);
+    void* obj = ext_004CDF40(key_buf, nullptr, 1);
+    void* prev = *slot;
+    if (obj != prev && prev != nullptr) {
+        using DtorFn = void(__thiscall*)(void*, uint32_t);
+        auto vtbl = *reinterpret_cast<void***>(prev);
+        reinterpret_cast<DtorFn>(vtbl[0])(prev, 1);
+    }
+    *slot = obj;
+    reinterpret_cast<StrDtor>(mem_00924FF4)(key_buf);
+
+    void* node_list = reinterpret_cast<uint8_t*>(self) + 0x38;
+    ext_00587920(node_list, obj, 0);
+    ext_005E0F50(obj, node_list);
+
+    void* root = lift_field<void*>(self, 0x00);
+    lift_field<void*>(obj, 0x18C) = root;
+    lift_field<void*>(obj, 0x22C) = lift_field<void*>(root, 0x38C);
+    lift_field<uint8_t>(obj, 0x178) = 0;
+
+    ext_005EB9E0(obj, 0, mem_00B40640);
+    ext_005EBAC0(obj, mem_00B40640);
+}
+
+void __thiscall fn_004D3370(void* self, void* arg0) {
+    lift_field<void*>(self, 0x00) = lift_field<void*>(arg0, 0x168);
+    lift_field<uint32_t>(self, 0x20) = lift_field<uint32_t>(arg0, 0x190);
+    lift_field<float>(self, 0x24) = lift_field<float>(arg0, 0x194);
+    lift_field<uint32_t>(self, 0x04) = lift_field<uint32_t>(arg0, 0x188);
+
+    void* resolver = ext_00660A50();
+    ext_0048BC80(
+        resolver,
+        reinterpret_cast<uint8_t*>(arg0) + 0x16C,
+        reinterpret_cast<uint8_t*>(self) + 0x08,
+        nullptr
+    );
+
+    int32_t diff = lift_field<int32_t>(arg0, 0x160) - lift_field<int32_t>(arg0, 0x15C);
+    lift_field<float>(self, 0x1C) = 1.0f / static_cast<float>(diff);
+    lift_field<float>(self, 0x18) = 0.0f;
+
+    int32_t g0 = ext_00594000();
+    void* root = lift_field<void*>(self, 0x00);
+    void* root_child = reinterpret_cast<uint8_t*>(root) + 0x04;
+    ext_00586AD0(root_child, 0x200000, 0, static_cast<uint32_t>(g0 + 0x168));
+    ext_00586A50(root_child, 0x200000, 0);
+
+    int32_t g1 = ext_00594000();
+    root = lift_field<void*>(self, 0x00);
+    root_child = reinterpret_cast<uint8_t*>(root) + 0x04;
+    ext_00586AD0(root_child, 0x1000000, 0, static_cast<uint32_t>(g1 + 0x168));
+    ext_00586A50(root_child, 0x1000000, 0);
+
+    int32_t g2 = ext_00594000();
+    void* slot_ecx = reinterpret_cast<uint8_t*>(g2) + 0x258;
+    void* self_28 = reinterpret_cast<uint8_t*>(self) + 0x28;
+    if (lift_field<uint32_t>(self, 0x20) == 0) {
+        ext_00493DE0(slot_ecx, &mem_00AE5B9C, self_28);
+    } else {
+        ext_00493DE0(slot_ecx, &mem_00AE5BB8, self_28);
+    }
+
+    root = lift_field<void*>(self, 0x00);
+    void* arg_a1 = root ? (reinterpret_cast<uint8_t*>(root) + 0x15C) : nullptr;
+    void* arg_a0 = reinterpret_cast<uint8_t*>(root) + 0x608;
+    ext_00586B60(reinterpret_cast<uint8_t*>(root) + 0x04, arg_a0, arg_a1);
+
+    uint32_t mode = lift_field<uint32_t>(arg0, 0x2EC);
+    init_max_vec3();
+
+    if (mode == 0) {
+        return;
+    }
+
+    if (mode == 1 || mode == 3 || mode == 4 || mode == 5) {
+        setup_indicator_node(
+            self,
+            reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x1CC),
+            &mem_009482D0
+        );
+
+        void* obj = lift_field<void*>(self, 0x1CC);
+        void* sub = lift_field<void*>(obj, 0x234);
+        void* vec_arg = reinterpret_cast<uint8_t*>(arg0) + 0x2F0;
+        init_zero_vec3();
+        if (mode == 5 || mode == 4) {
+            vec_arg = &mem_00AE55CC;
+        }
+
+        auto vtbl = *reinterpret_cast<void***>(sub);
+        using SetVecFn = void(__thiscall*)(void*, void*);
+        using UpdateFn = void(__thiscall*)(void*);
+        reinterpret_cast<SetVecFn>(vtbl[0xA8 / 4])(sub, &mem_00AE558C);
+        reinterpret_cast<SetVecFn>(vtbl[0xA4 / 4])(sub, vec_arg);
+        reinterpret_cast<UpdateFn>(vtbl[0])(sub);
+    }
+
+    if (mode == 2 || mode == 3 || mode == 4 || mode == 6) {
+        setup_indicator_node(
+            self,
+            reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x1D0),
+            mem_00A9F1E8
+        );
+
+        void* obj = lift_field<void*>(self, 0x1D0);
+        void* root_ptr = lift_field<void*>(self, 0x00);
+        void* root_sub = lift_field<void*>(root_ptr, 0x38C);
+
+        void* root_sub_4 = reinterpret_cast<uint8_t*>(root_sub) + 0x04;
+        auto root_sub_vtbl = *reinterpret_cast<void***>(root_sub_4);
+        using GetMatFn = void*(__thiscall*)(void*, void*);
+        void* src_mat = reinterpret_cast<GetMatFn>(root_sub_vtbl[0x14 / 4])(root_sub_4, mem_00B40640);
+
+        void* obj_4 = reinterpret_cast<uint8_t*>(obj) + 0x04;
+        auto obj_vtbl = *reinterpret_cast<void***>(obj_4);
+        void* dst_mat = reinterpret_cast<GetMatFn>(obj_vtbl[0x0C / 4])(obj_4, mem_00B40640);
+        std::memcpy(dst_mat, src_mat, 0x40);
+
+        lift_field<void*>(obj, 0x22C) = root_sub;
+        lift_field<uint8_t>(obj, 0x178) = 0;
+
+        ext_005EB9E0(obj, 0, mem_00B40640);
+        ext_005EBAC0(obj, mem_00B40640);
+
+        void* sub = lift_field<void*>(obj, 0x234);
+        void* vec_arg = reinterpret_cast<uint8_t*>(arg0) + 0x2FC;
+        init_zero_vec3();
+        if (mode == 6 || mode == 4) {
+            vec_arg = &mem_00AE55CC;
+        }
+
+        auto vtbl = *reinterpret_cast<void***>(sub);
+        using SetVecFn = void(__thiscall*)(void*, void*);
+        using UpdateFn = void(__thiscall*)(void*);
+        reinterpret_cast<SetVecFn>(vtbl[0xA8 / 4])(sub, vec_arg);
+        reinterpret_cast<SetVecFn>(vtbl[0xA4 / 4])(sub, &mem_00AE558C);
+        reinterpret_cast<UpdateFn>(vtbl[0])(sub);
+    }
+}
+} // namespace lift_004D3370
