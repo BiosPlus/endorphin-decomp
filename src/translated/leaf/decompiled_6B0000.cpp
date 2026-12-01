@@ -9968,3 +9968,87 @@ extern void __thiscall fn_006BE270(void* self) {
     }
 }
 } // namespace lift_006BE270
+
+// [0x006BD460] sub_006BD460 (496 bytes)
+namespace lift_006BD460 {
+extern void* __thiscall ext_006B9D10(void* self);
+extern void* __thiscall ext_006B99C0(void* self);
+extern int32_t __thiscall ext_006C9FD0(void* self);
+extern void* __thiscall ext_006E9000(void* self, int32_t index);
+extern void* __thiscall ext_00703B50(void* self);
+extern void* __thiscall ext_006B9E60(void* self, void* arg);
+extern void* __thiscall ext_006BADC0(void* self, void* out);
+extern const char* __thiscall ext_006E7460(void* self);
+extern const char* __thiscall ext_00702210(void* self);
+extern const char* __thiscall ext_00702200(void* self);
+extern void ext_006BD650(void* obj, const char* path, const char* relDir, const char* name, const char* stripped, void* owner);
+extern void __thiscall ext_006B9D70(void* self);
+extern int32_t __thiscall ext_006D55F0(void* self);
+extern void* __thiscall ext_006D5600(void* self, int32_t index);
+extern void* __thiscall ext_006C31E0(void* self);
+extern const char* __thiscall ext_007008F0(void* self);
+extern bool ext_006FEFB0(const char* s);
+extern void* ext_006FEE60(void* out_str, const char* path, char* relPathBuf);
+extern void* ext_006FE4B0(void* out, const char* path, char keepExt);
+
+extern const char mem_00B5D2C0[];
+
+// @name Unknown::registerReferencedAssets_006BD460
+// @class Unknown
+// @summary Iterates over two lists of scene/asset objects, resolves their names and relative paths, and registers each with ext_006BD650.
+// @field Unknown +0x00 void* owner
+void __thiscall fn_006BD460(void* self) {
+    alignas(8) uint8_t strObj[0x4c];
+    alignas(8) uint8_t tmp1[0x4c];
+    alignas(8) uint8_t tmp2[0x4c];
+    char relPathBuf[0x400];
+
+    ext_006B9D10(strObj);
+
+    int32_t count1 = ext_006C9FD0(ext_006B99C0(self));
+    for (int32_t i = 0; i < count1; ++i) {
+        void* item = ext_006E9000(ext_006B99C0(self), i);
+        ext_006B9E60(strObj, ext_00703B50(item));
+        void* stripped = ext_006BADC0(item, tmp1);
+
+        void* owner = lift_field<void*>(self, 0x0);
+        const char* strippedStr = ext_006E7460(stripped);
+        const char* nameStr = ext_006E7460(strObj);
+        const char* str2 = ext_00702210(item);
+        const char* str1 = ext_00702200(item);
+        ext_006BD650(item, str1, str2, nameStr, strippedStr, owner);
+
+        ext_006B9D70(tmp1);
+    }
+
+    int32_t count2 = ext_006D55F0(lift_field<void*>(self, 0x0));
+    for (int32_t i = 0; i < count2; ++i) {
+        void* entry = ext_006D5600(lift_field<void*>(self, 0x0), i);
+        void* sub = ext_006C31E0(entry);
+        if (sub == nullptr) {
+            continue;
+        }
+        if (ext_007008F0(sub) == nullptr) {
+            continue;
+        }
+
+        const char* relDir = nullptr;
+        if (!ext_006FEFB0(ext_007008F0(sub))) {
+            ext_006FEE60(tmp1, ext_007008F0(sub), relPathBuf);
+            ext_006B9D70(tmp1);
+            relDir = relPathBuf;
+        }
+
+        void* baseName = ext_006FE4B0(tmp2, ext_007008F0(sub), 1);
+        ext_006B9E60(strObj, baseName);
+        ext_006B9D70(tmp2);
+
+        void* owner = lift_field<void*>(self, 0x0);
+        const char* baseNameStr = ext_006E7460(strObj);
+        const char* fullPath = ext_007008F0(sub);
+        ext_006BD650(entry, fullPath, relDir, mem_00B5D2C0, baseNameStr, owner);
+    }
+
+    ext_006B9D70(strObj);
+}
+} // namespace lift_006BD460
