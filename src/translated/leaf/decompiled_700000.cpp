@@ -10750,3 +10750,25 @@ extern void __fastcall fn_00701C10(void* self) {
     ext_00705450(self);
 }
 } // namespace lift_00701C10
+
+// [0x0070ADF0]
+namespace lift_0070ADF0 {
+extern void ext_008BC3AC();
+extern void __fastcall ext_00711220(void* self);
+extern void __fastcall ext_00705450(void* self);
+
+// @name sub_0070ADF0
+// @summary Destructor body: destroys member subobjects at +0x470, +0x3e8, +0x360, +0x2c0, +0x220, +0x180, +0xe0 in reverse order, then calls base destructor.
+extern void __fastcall fn_0070ADF0(void* self) {
+    (void)ext_008BC3AC;
+    uint8_t* p = static_cast<uint8_t*>(self);
+    ext_00711220(p + 0x470);
+    ext_00711220(p + 0x3e8);
+    ext_00711220(p + 0x360);
+    ext_00711220(p + 0x2c0);
+    ext_00711220(p + 0x220);
+    ext_00711220(p + 0x180);
+    ext_00711220(p + 0xe0);
+    ext_00705450(self);
+}
+} // namespace lift_0070ADF0
