@@ -6882,3 +6882,92 @@ void fn_004B05A0(void* self, const void* a1, uint32_t a2, void* a3, void* a4, ui
     ext_00666670(v, initObj);
 }
 } // namespace lift_004B05A0
+
+// [0x004B0630] sub_004B0630 (417 bytes)
+namespace lift_004B0630 {
+extern void* ext_004B0300(void* self, const void* src);
+extern void ext_004E91E0(void* self, const void* src, uint32_t field14Val, uint32_t mode, void* filterCtx1, void* filterCtx2, uint8_t sortFlag, uint8_t filterFlag);
+extern void ext_004B0470(void* self, const void* src, uint32_t mode, void* filterCtx1, void* filterCtx2, uint32_t field14Val, uint8_t sortFlag, uint8_t filterFlag);
+extern void* ext_006A5C62(uint32_t size);
+extern void* ext_004B0060(void* self, uint32_t arg);
+extern void* ext_004AFD40(void* self, uint32_t arg);
+extern void* ext_00665870(void);
+extern void ext_00666670(void* self, void* arg);
+
+// @name Unknown::updateSelectionAndDispatch_004B0630
+// @class Unknown
+// @summary Copies state from +0x104 to +0x264, updates selection with clamped bounds, falls back if empty, allocates a holder object, and dispatches it.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x104 uint8_t field_0x104
+// @field Unknown +0x264 uint8_t field_0x264
+void __thiscall fn_004B0630(
+    void* self,
+    const void* src,
+    uint32_t mode,
+    const uint32_t* filterCtx1,
+    const uint32_t* filterCtx2,
+    uint32_t field14Val)
+{
+    uint8_t* selfBytes = static_cast<uint8_t*>(self);
+    void* stateDst = selfBytes + 0x264;
+    ext_004B0300(stateDst, selfBytes + 0x104);
+
+    uint32_t localVec1[3];
+    localVec1[0] = filterCtx1[0];
+    localVec1[1] = filterCtx1[1];
+    localVec1[2] = filterCtx1[2];
+
+    uint32_t localVec2[3];
+    localVec2[0] = filterCtx2[0];
+    localVec2[1] = filterCtx2[1];
+    localVec2[2] = filterCtx2[2];
+
+    uint32_t local10 = 2;
+    uint32_t local14 = 2;
+
+    void* obj04 = *reinterpret_cast<void**>(selfBytes + 0x04);
+    void** vtable04 = *reinterpret_cast<void***>(obj04);
+    using Vfn0 = void(__thiscall*)(void*, uint32_t*, uint32_t*, uint32_t*, uint32_t*);
+    reinterpret_cast<Vfn0>(vtable04[0])(obj04, localVec1, localVec2, &local10, &local14);
+
+    uint32_t ctx1_4 = filterCtx1[1];
+    if ((ctx1_4 != 0 && localVec1[1] > ctx1_4) || localVec1[1] == 0) {
+        localVec1[1] = ctx1_4;
+    }
+
+    uint32_t ctx2_4 = filterCtx2[1];
+    if ((ctx2_4 != 0 && localVec2[1] > ctx2_4) || localVec2[1] == 0) {
+        localVec2[1] = ctx2_4;
+    }
+
+    void** stateVtable = *reinterpret_cast<void***>(stateDst);
+    using SetU32Fn = void(__thiscall*)(void*, uint32_t);
+    reinterpret_cast<SetU32Fn>(stateVtable[0])(stateDst, local10);
+    reinterpret_cast<SetU32Fn>(stateVtable[1])(stateDst, local14);
+
+    ext_004E91E0(stateDst, src, 0, mode, localVec1, localVec2, 1, 0);
+
+    using GetVecFn = void*(__thiscall*)(void*);
+    void* selVec = reinterpret_cast<GetVecFn>(stateVtable[2])(stateDst);
+    uint32_t vecBegin = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(selVec) + 0x04);
+    uint32_t vecEnd = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(selVec) + 0x08);
+    int32_t count = static_cast<int32_t>(vecEnd - vecBegin) >> 2;
+
+    void* holder = nullptr;
+    if (vecBegin == 0 || count == 0) {
+        ext_004B0470(self, src, mode, localVec1, localVec2, field14Val, 1, 0);
+        void* mem = ext_006A5C62(0x54);
+        if (mem != nullptr) {
+            holder = ext_004B0060(mem, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)));
+        }
+    } else {
+        void* mem = ext_006A5C62(0x78);
+        if (mem != nullptr) {
+            holder = ext_004AFD40(mem, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)));
+        }
+    }
+
+    void* dispatcher = ext_00665870();
+    ext_00666670(dispatcher, holder);
+}
+} // namespace lift_004B0630
