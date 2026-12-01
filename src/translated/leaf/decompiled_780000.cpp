@@ -6810,3 +6810,54 @@ extern int32_t __fastcall fn_00785550(void* self, DWORD edx_unused, void* obj) {
     return static_cast<int32_t>(d) + 1;
 }
 } // namespace lift_00785550
+
+// [0x007854A0] sub_007854A0 (176 bytes)
+namespace lift_007854A0 {
+// Known callee 0x006CA6A0: sub_006CA6A0 (Getter returning int32_t field at offset +0x24.)
+extern int32_t ext_006CA6A0(void* self);
+// Known callee 0x006CA060: sub_006CA060 (Identical-shape clone of 0x00707980; takes an index argument on the stack and returns an object pointer.)
+extern BYTE* ext_006CA060(void* self, int32_t index);
+// Known callee 0x006C9F00: Unknown::GetField0x08Pair (Copies the two DWORDs at this+0x08 and this+0x0C into the caller-supplied out buffer and returns it.)
+extern DWORD* ext_006C9F00(BYTE* self, DWORD* out);
+// Known callee 0x006CAEF0: Unknown::FindTimestampIndex (Binary-like linear search from a cached index to find the fractional index of a 64-bit timestamp)
+extern double ext_006CAEF0(void* self, DWORD edx_unused, int64_t target, int32_t* outIndex);
+
+// @name Unknown::FindClampedTimestampIndexFromPair
+// @class Unknown
+// @summary Reads a DWORD pair from the object, picks the larger of it and the first element's pair, and returns max((int)(FindTimestampIndex(target) - 1), 0), or -1 when the getter returns 0.
+// @field Unknown +0x10 DWORD field_0x10
+// @field Unknown +0x14 int32_t field_0x14
+extern int32_t __fastcall fn_007854A0(void* self, DWORD edx_unused, void* obj) {
+    (void)edx_unused;
+
+    if (ext_006CA6A0(obj) == 0) {
+        return -1;
+    }
+
+    DWORD b[2];
+    BYTE* p = ext_006CA060(obj, 0);
+    ext_006C9F00(p, b);
+
+    DWORD a[2];
+    a[0] = lift_field<DWORD>(self, 0x10);
+    a[1] = static_cast<DWORD>(lift_field<int32_t>(self, 0x14));
+
+    int32_t selfHi = lift_field<int32_t>(self, 0x14);
+    int32_t bHi = static_cast<int32_t>(b[1]);
+    DWORD* sel;
+    if (selfHi < bHi) {
+        sel = b;
+    } else if (selfHi > bHi) {
+        sel = a;
+    } else {
+        sel = (a[0] <= b[0]) ? b : a;
+    }
+
+    int64_t target = static_cast<int64_t>((static_cast<uint64_t>(sel[1]) << 32) | sel[0]);
+    double d = ext_006CAEF0(obj, 0, target, nullptr) - 1.0;
+    if (d < 0.0) {
+        d = 0.0;
+    }
+    return static_cast<int32_t>(d);
+}
+} // namespace lift_007854A0
