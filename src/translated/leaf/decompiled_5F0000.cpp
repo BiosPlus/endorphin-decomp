@@ -5573,3 +5573,26 @@ void __thiscall fn_005F15D0(void* self, void* parent_node, StringMapTree map_arg
     ext_006A5C5C(map_arg.head);
 }
 } // namespace lift_005F15D0
+
+// [0x005F5700] sub_005F5700 (34 bytes)
+namespace lift_005F5700 {
+// Known callee 0x0067E410: Unknown::buildIdentityEulerMatrix_0067E410 (Builds a packed 3x3 identity, fills it with a Euler matrix from (order_bits, angles) via ext_00694A70, then copies it into the padded matrix at self via ext_0067DB10.)
+extern void ext_0067E410();
+extern int mem_00B40640;
+
+// @name Unknown::forwardOrderToEulerBuild_005F5700
+// @class Unknown
+// @summary Calls the interface at self+0x4 (vtable slot 3) with the global mem_00B40640 and 0, then passes the returned object and order_bits to buildIdentityEulerMatrix.
+// @field Unknown +0x04 void* iface
+void fn_005F5700(void* self, int32_t order_bits) {
+    typedef void*(__attribute__((thiscall)) * VSlot3)(void* thisPtr, int32_t a, int32_t b, int32_t c);
+    typedef void(__attribute__((thiscall)) * EulerBuild)(void* thisPtr, int32_t order);
+
+    void* iface = lift_field<void*>(self, 0x04);
+    void** vtbl = *reinterpret_cast<void***>(iface);
+    void* sub = reinterpret_cast<uint8_t*>(self) + 0x04;
+
+    void* result = reinterpret_cast<VSlot3>(vtbl[3])(sub, mem_00B40640, 0, order_bits);
+    reinterpret_cast<EulerBuild>(&ext_0067E410)(result, order_bits);
+}
+} // namespace lift_005F5700

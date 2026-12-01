@@ -481,6 +481,7 @@ struct Unknown_Fields {
     // +0x4   uint32_t field_0x04 (vector begin, via holder)  (evidence: 0x0067A670, 0x0067AEB0, 0x0067AEF0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    holder_0x04  (evidence: 0x004A6F10) // CONFLICT: multiple definitions at +0x4
     // +0x4   void* field_0x04 (sub-component object returned by vfunc_0; its class is not identified)  (evidence: 0x0066BDB0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    iface  (evidence: 0x005F5700) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t*                 indexBegin  (evidence: 0x0065DD60) // CONFLICT: multiple definitions at +0x4
     // +0x4   void* field_0x04 (base sub-object passed to initAndAssignCString)  (evidence: 0x006BAB80) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    inner  (evidence: 0x00783650, 0x00788E50) // CONFLICT: multiple definitions at +0x4
