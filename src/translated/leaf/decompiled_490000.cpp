@@ -9244,3 +9244,146 @@ void fn_0049FE40(void* self, void* out, const char* name, bool clear) {
     }
 }
 } // namespace lift_0049FE40
+
+// [0x004943B0]
+namespace lift_004943B0 {
+// @name Unknown::resolvePathExtensionMatch_004943B0
+// @class Unknown
+// @summary Splits the path string at this+0x28 -> +0x490, derives its upper-cased extension and returns whether the file exists and the derived strings match.
+// @field Unknown +0x28 uint32_t field_0x28
+
+// Known callee 0x00663690: splitFullPath (Resolves a path with _fullpath and splits it into directory and optional filename std::strings.)
+extern void __cdecl ext_00663690(const char* path, void* outDir, void* outFname);
+// Known callee 0x00664ED0: upperCopyStringRange (Gathers the bounds of a std::string and forwards them to upperCopyRangeToPair; returns the string pointer.)
+extern void* __cdecl ext_00664ED0(void* str);
+// Known callee 0x00663C00: getFileExtension (Splits path and returns its extension (without leading dot) in dest.)
+extern void* __cdecl ext_00663C00(void* dest, const char* path);
+// Known callee 0x006629B0: fileExistsFromString (Returns 1 if the path string names an existing file, else 0.)
+extern int __cdecl ext_006629B0(void* str);
+// Known callee 0x006690D0: getStaticObject_00B59548 (One-time guarded init of the static object at 0xB59548; returns its address.)
+extern void* __cdecl ext_006690D0(void* a, void* b);
+// Known callee 0x00669180: Unknown::copyIndexed3EntryString_00669180 (Looks up index 3 and returns a copy-constructed std::string pointer.)
+extern void* __thiscall ext_00669180(void* self);
+
+extern int mem_00924FE0; // std::string::basic_string(const std::string&)
+extern int mem_00924FE8; // std::string::basic_string()
+extern int mem_00924FF0; // std::string::c_str()
+extern int mem_00924FDC; // std::string::operator=(const std::string&)
+extern int mem_00924FCC; // operator+(const char*, const std::string&)
+extern int mem_00924FF4; // std::string::~basic_string()
+extern int mem_00924FEC; // std::string::empty()
+extern int mem_00924FC4; // operator==(const std::string&, const std::string&)
+extern int mem_00924FE4; // std::string::basic_string(const char*)
+extern int mem_00924ECC; // operator+(const std::string&, const char*)
+extern int mem_00924FB0; // operator!=(const std::string&, const std::string&)
+
+namespace {
+
+// MSVC 2005 std::string<char> is 0x1C bytes; treated as opaque storage.
+struct MsvcString {
+    alignas(8) uint8_t bytes[0x1c];
+};
+
+using StrCopyCtorFn = void(__thiscall*)(void* self, const void* other);
+using StrDefaultCtorFn = void(__thiscall*)(void* self);
+using StrCStrCtorFn = void(__thiscall*)(void* self, const char* text);
+using StrDtorFn = void(__thiscall*)(void* self);
+using StrAssignFn = void*(__thiscall*)(void* self, const void* other);
+using StrCStrFn = const char*(__thiscall*)(const void* self);
+using StrEmptyFn = bool(__thiscall*)(const void* self);
+using StrConcatFn = void*(__cdecl*)(void* ret, const char* lhs, const void* rhs);
+using StrCompareFn = bool(__cdecl*)(const void* a, const void* b);
+using StrConcatRightFn = void*(__cdecl*)(void* ret, const void* lhs, const char* rhs);
+
+template <typename Fn>
+Fn slot(int value) {
+    return reinterpret_cast<Fn>(static_cast<uintptr_t>(value));
+}
+
+const char* literal(uintptr_t va) {
+    return reinterpret_cast<const char*>(va);
+}
+
+const void* staticString(uintptr_t va) {
+    return reinterpret_cast<const void*>(va);
+}
+
+} // namespace
+
+bool __thiscall fn_004943B0(void* self) {
+    // mov eax, [ecx+0x28] ; test eax, eax ; jz -> return false
+    uint32_t owner_ref = lift_field<uint32_t>(self, 0x28);
+    if (owner_ref == 0) {
+        return false;
+    }
+
+    MsvcString path;       // copy of *(owner + 0x490)
+    MsvcString scratch_b;  // default-constructed (flag 0)
+    MsvcString name;       // outFname of splitFullPath
+    MsvcString dir;        // outDir of splitFullPath
+    MsvcString ext_buf;
+    MsvcString upper_ext;
+    MsvcString concat_tmp;
+    MsvcString cmp_a;
+    MsvcString cmp_b;
+    MsvcString cmp_c;
+    MsvcString cmp_d;
+
+    slot<StrCopyCtorFn>(mem_00924FE0)(&path, reinterpret_cast<const void*>(owner_ref + 0x490));
+    slot<StrDefaultCtorFn>(mem_00924FE8)(&scratch_b);
+    slot<StrDefaultCtorFn>(mem_00924FE8)(&name);
+
+    // splitFullPath(path.c_str(), &dir, &name)
+    const char* path_cstr = slot<StrCStrFn>(mem_00924FF0)(&path);
+    ext_00663690(path_cstr, &dir, &name);
+
+    // dir = *upperCopyStringRange(&name)
+    slot<StrAssignFn>(mem_00924FDC)(&dir, ext_00664ED0(&name));
+
+    // ext = getFileExtension(path.c_str()); upper_ext = upper(ext)
+    const char* path_cstr2 = slot<StrCStrFn>(mem_00924FF0)(&path);
+    void* ext_ret = ext_00663C00(&ext_buf, path_cstr2);
+    void* upper_ret = ext_00664ED0(ext_ret);
+    slot<StrAssignFn>(mem_00924FDC)(&upper_ext, upper_ret);
+
+    // concat_tmp = "<literal>" + upper_ext
+    slot<StrConcatFn>(mem_00924FCC)(&concat_tmp, literal(0x0092AB70), &upper_ext);
+
+    bool exists = false;
+    if (!slot<StrEmptyFn>(mem_00924FEC)(&path)) {
+        exists = ext_006629B0(&path) != 0;
+    }
+    uint8_t flag_b = exists ? 1 : 0;
+
+    // Build two temporaries from the static object at 0xB59548 via index-3 lookup.
+    void* static_obj = ext_006690D0(nullptr, nullptr);
+    void* entry = ext_00669180(static_obj);
+    slot<StrConcatRightFn>(mem_00924ECC)(&cmp_a, entry, literal(0x0092B4B0));
+    slot<StrDefaultCtorFn>(mem_00924FE4)(&cmp_b);
+    slot<StrCStrCtorFn>(mem_00924FE4)(&cmp_b, literal(0x0093EB10));
+    slot<StrCStrCtorFn>(mem_00924FE4)(&cmp_c, literal(0x0093EAD4));
+    slot<StrCStrCtorFn>(mem_00924FE4)(&cmp_d, literal(0x0092B738));
+
+    // Compare concat_tmp against a static string and the dir string.
+    slot<StrConcatRightFn>(mem_00924ECC)(&cmp_a, staticString(0x00B59208), literal(0x0092AB70));
+    bool same_dir = slot<StrCompareFn>(mem_00924FC4)(&dir, &cmp_a);
+    bool differs = slot<StrCompareFn>(mem_00924FB0)(&dir, &cmp_b);
+
+    bool result = same_dir && differs && flag_b != 0;
+
+    // Destroy temporaries in reverse construction order.
+    slot<StrDtorFn>(mem_00924FF4)(&cmp_d);
+    slot<StrDtorFn>(mem_00924FF4)(&cmp_c);
+    slot<StrDtorFn>(mem_00924FF4)(&cmp_b);
+    slot<StrDtorFn>(mem_00924FF4)(&cmp_a);
+    slot<StrDtorFn>(mem_00924FF4)(&concat_tmp);
+    slot<StrDtorFn>(mem_00924FF4)(&upper_ext);
+    slot<StrDtorFn>(mem_00924FF4)(&ext_buf);
+    slot<StrDtorFn>(mem_00924FF4)(&name);
+    slot<StrDtorFn>(mem_00924FF4)(&dir);
+    slot<StrDtorFn>(mem_00924FF4)(&scratch_b);
+    slot<StrDtorFn>(mem_00924FF4)(&path);
+
+    return result;
+}
+} // namespace lift_004943B0
