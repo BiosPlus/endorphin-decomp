@@ -8028,3 +8028,71 @@ void __thiscall fn_0064CC90(void* self, void* /*iter_cont*/, uint32_t* where_ptr
     end = new_buf + new_cap * 6u;
 }
 } // namespace lift_0064CC90
+
+// [0x0064CF50] sub_0064CF50 (220 bytes)
+namespace lift_0064CF50 {
+// Known callee 0x0064CC90: Vector24::_Insert_n (Inserts count copies of a 24-byte element into a std::vector at the given iterator position.)
+extern void ext_0064CC90(void* self, void* iter_cont, uint8_t* where_ptr, uint32_t count, const void* val_ptr);
+// Callee 0x0064CC10: unlifted (sub_0064CC10, 69B); erase-style range helper taking (out_iter, first, last).
+extern void ext_0064CC10(void* self, void* out_iter, void* first_cont, uint8_t* first_ptr, void* last_cont, uint8_t* last_ptr);
+extern int mem_00925134;  // IAT slot for MSVCR80!_invalid_parameter_noinfo
+
+struct Val24 {
+    uint8_t bytes[24];
+};
+
+using InvalidParamFn = void (*)();
+
+// Real indirect call through the IAT slot (asm: call dword ptr [0x925134]).
+static void call_invalid_parameter_noinfo() {
+    (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+}
+
+// @name Vector24::resize
+// @class Vector24
+// @summary Resizes a vector of 24-byte elements to n: grows via ext_0064CC90 (insert n-size copies of val at end) when n > size, erases [begin+n*24, end) via ext_0064CC10 when n < size, no-op when n == size or empty.
+// @field Vector24 +0x04 uint8_t* begin
+// @field Vector24 +0x08 uint8_t* end
+void fn_0064CF50(void* self, uint32_t n, Val24 val) {
+    uint8_t* const begin = lift_field<uint8_t*>(self, 0x04);
+    uint8_t* const end   = lift_field<uint8_t*>(self, 0x08);
+
+    const uint32_t size = (begin != nullptr)
+        ? static_cast<uint32_t>(static_cast<int32_t>(end - begin) / 24)
+        : 0u;
+
+    // Grow path: n > size.
+    if (n > size) {
+        if (begin > end) {
+            call_invalid_parameter_noinfo();
+        }
+        ext_0064CC90(self, self, end, n - size, &val);
+        return;
+    }
+
+    // Shrink path: n < size. Empty buffer or n >= size -> nothing to do.
+    if (begin == nullptr || n >= size) {
+        return;
+    }
+
+    if (begin > end) {
+        call_invalid_parameter_noinfo();
+    }
+    if (begin > end) {  // second identical check in the asm
+        call_invalid_parameter_noinfo();
+    }
+
+    uint8_t* const newpos = begin + static_cast<size_t>(n) * 24u;
+    if (newpos > end) {
+        call_invalid_parameter_noinfo();
+    }
+    if (newpos < begin) {
+        call_invalid_parameter_noinfo();
+    }
+
+    // Checked-iterator out buffer; asm stores the begin pointer in the second dword.
+    uint8_t out_iter[8] = {};
+    std::memcpy(out_iter + 4, &begin, sizeof(begin));
+    ext_0064CC10(self, out_iter, self, newpos, self, end);
+}
+} // namespace lift_0064CF50

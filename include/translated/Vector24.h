@@ -8,8 +8,10 @@
 // Recovered field layout for Vector24:
 namespace lifted_layout {
 struct Vector24_Fields {
-    // +0x4   uint32_t*                _Myfirst  (evidence: 0x0064CC90)
-    // +0x8   uint32_t*                _Mylast  (evidence: 0x0064CC90)
+    // +0x4   uint32_t*                _Myfirst  (evidence: 0x0064CC90) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t*                 begin  (evidence: 0x0064CF50) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint32_t*                _Mylast  (evidence: 0x0064CC90) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint8_t*                 end  (evidence: 0x0064CF50) // CONFLICT: multiple definitions at +0x8
     // +0xC   uint32_t*                _Myend  (evidence: 0x0064CC90)
 };
 } // namespace lifted_layout
