@@ -106,6 +106,7 @@ struct Node_Fields {
     // +0x20  void*                    field_0x20  (evidence: 0x00859AF0) // CONFLICT: multiple definitions at +0x20
     // +0x20  void*                    right_child  (evidence: 0x00859BD0) // CONFLICT: multiple definitions at +0x20
     // +0x24  uint32_t*                children_begin  (evidence: 0x00576EE0, 0x00577060, 0x0059AB50) // CONFLICT: multiple definitions at +0x24
+    // +0x24  uint8_t                  children_vec  (evidence: 0x0068A200) // CONFLICT: multiple definitions at +0x24
     // +0x24  uintptr_t                children_vec  (evidence: 0x00567210) // CONFLICT: multiple definitions at +0x24
     // +0x24  uint16_t                 field_0x24  (evidence: 0x007C6DE0) // CONFLICT: multiple definitions at +0x24
     // +0x24  uint32_t                 field_0x24  (evidence: 0x0080D820) // CONFLICT: multiple definitions at +0x24

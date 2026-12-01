@@ -8686,3 +8686,207 @@ extern uint32_t __cdecl fn_00686E60(void* arg0) {
     return ext_006866A0(arg0);
 }
 } // namespace lift_00686E60
+
+// [0x0068A200]
+namespace lift_0068A200 {
+extern uint32_t __thiscall ext_0063EFE0(uint8_t* self, const char* name);
+extern void __cdecl ext_004275E0(void* dst, void* obj);
+extern void __cdecl ext_00517FC0(double* outVal, void* obj);
+extern void __thiscall ext_00427A60(void* self);
+extern void __thiscall ext_00689FF0(void* self, void* val);
+extern void __cdecl ext_0053F5F0(int* out, void* obj);
+
+extern void* mem_00924FC0;
+extern void* mem_00924FE8;
+extern void* mem_00924FF4;
+extern void* mem_00925134;
+extern const char* mem_00A9FAC0;
+extern void* mem_00924FE4;
+extern void* mem_00924FE0;
+
+// @name sub_0068A200
+// @summary Parses node attributes and child elements into target fields and a string-pair vector, returning a type code.
+// @field Target +0x00 uint8_t has_field_0x08
+// @field Target +0x01 uint8_t has_field_0x0c
+// @field Target +0x02 uint8_t has_field_0x10
+// @field Target +0x03 uint8_t has_field_0x18
+// @field Target +0x04 uint32_t mode
+// @field Target +0x08 int32_t int_0x08
+// @field Target +0x0C int32_t int_0x0c
+// @field Target +0x10 double double_0x10
+// @field Target +0x18 double double_0x18
+// @field Target +0x20 uint8_t vector_0x20
+// @field Target +0x30 double double_0x30
+// @field Node +0x24 uint8_t children_vec
+
+namespace {
+
+struct StdStringStorage {
+    uint8_t data[28];
+};
+
+struct StringPair {
+    StdStringStorage first;
+    StdStringStorage second;
+};
+
+struct CheckedIter {
+    uint32_t head;
+    uint32_t container;
+    uint32_t cursor;
+};
+
+using StrCtorDefaultFn = void(__thiscall*)(void*);
+using StrCtorCStrFn = void(__thiscall*)(void*, const char*);
+using StrCtorCopyFn = void(__thiscall*)(void*, const void*);
+using StrDtorFn = void(__thiscall*)(void*);
+using StrEqCStrFn = uint8_t(__cdecl*)(const void*, const char*);
+using InvalidParamFn = void(__cdecl*)();
+using GetStringVFunc = void*(__thiscall*)(void*, void*);
+
+bool is_sentinel(uint32_t addr) {
+    return addr == 0x00B53A34u || addr == 0x00B53B30u || addr == 0x00B53AB0u ||
+           addr == 0x00B53A70u || addr == 0x00B53AF0u;
+}
+
+bool str_eq(const void* s, const char* lit) {
+    return reinterpret_cast<StrEqCStrFn>(mem_00924FC0)(s, lit) != 0;
+}
+
+void invalid_param() {
+    reinterpret_cast<InvalidParamFn>(mem_00925134)();
+}
+
+} // namespace
+
+uint32_t __thiscall fn_0068A200(uint8_t* self, uint8_t* node) {
+    auto str_ctor_default = reinterpret_cast<StrCtorDefaultFn>(mem_00924FE8);
+    auto str_ctor_cstr = reinterpret_cast<StrCtorCStrFn>(mem_00924FE4);
+    auto str_ctor_copy = reinterpret_cast<StrCtorCopyFn>(mem_00924FE0);
+    auto str_dtor = reinterpret_cast<StrDtorFn>(mem_00924FF4);
+
+    StdStringStorage typeStr{};
+    uint32_t attr0 = ext_0063EFE0(node, reinterpret_cast<const char*>(0x0098D9FCu));
+    void* attr0Ptr = reinterpret_cast<void*>(static_cast<uintptr_t>(attr0));
+    void** vtbl0 = *reinterpret_cast<void***>(attr0Ptr);
+    reinterpret_cast<GetStringVFunc>(vtbl0[2])(attr0Ptr, &typeStr);
+
+    uint32_t retVal = 0;
+    if (str_eq(&typeStr, reinterpret_cast<const char*>(0x0098D9F4u))) {
+        retVal = 0x11u;
+    } else if (str_eq(&typeStr, reinterpret_cast<const char*>(0x0098D9E8u))) {
+        retVal = 0x0Cu;
+    } else if (str_eq(&typeStr, reinterpret_cast<const char*>(0x0098D9DCu))) {
+        retVal = 0x0Bu;
+    } else if (str_eq(&typeStr, reinterpret_cast<const char*>(0x0098D9C4u)) ||
+               str_eq(&typeStr, reinterpret_cast<const char*>(0x0098D9B8u))) {
+        retVal = 0x07u;
+    } else if (str_eq(&typeStr, reinterpret_cast<const char*>(0x0098D9ACu))) {
+        retVal = 0x10u;
+    } else {
+        retVal = 0x09u;
+    }
+
+    uint32_t attr1 = ext_0063EFE0(node, reinterpret_cast<const char*>(0x0098D99Cu));
+    if (!is_sentinel(attr1)) {
+        StdStringStorage modeStr{};
+        str_ctor_default(&modeStr);
+        uint32_t attr2 = ext_0063EFE0(node, reinterpret_cast<const char*>(0x0098D988u));
+        ext_004275E0(&modeStr, reinterpret_cast<void*>(static_cast<uintptr_t>(attr2)));
+
+        if (str_eq(&modeStr, reinterpret_cast<const char*>(0x0098D97Cu))) {
+            lift_field<uint32_t>(self, 0x04) = 2u;
+        } else if (str_eq(&modeStr, reinterpret_cast<const char*>(0x0098D970u))) {
+            lift_field<uint32_t>(self, 0x04) = 3u;
+        } else {
+            lift_field<uint32_t>(self, 0x04) = 1u;
+        }
+
+        void* attr1Holder = reinterpret_cast<void*>(static_cast<uintptr_t>(attr1));
+        ext_00517FC0(&lift_field<double>(self, 0x30), &attr1Holder);
+        str_dtor(&modeStr);
+    }
+
+    uint8_t* vec = node + 0x24;
+    uint32_t vecAddr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec));
+    uint32_t first = lift_field<uint32_t>(vec, 0x04);
+    uint32_t last = lift_field<uint32_t>(vec, 0x08);
+    if (first > last) {
+        invalid_param();
+    }
+
+    CheckedIter it{vecAddr, vecAddr, first};
+    ext_00427A60(&it);
+
+    for (;;) {
+        uint32_t endLast = lift_field<uint32_t>(vec, 0x08);
+        if (lift_field<uint32_t>(vec, 0x04) > endLast) {
+            invalid_param();
+        }
+        CheckedIter endIt{vecAddr, vecAddr, endLast};
+        ext_00427A60(&endIt);
+
+        if (it.container == 0 || it.container != endIt.container) {
+            invalid_param();
+        }
+        if (it.cursor >= endIt.cursor) {
+            break;
+        }
+
+        uint8_t* containerPtr = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(it.container));
+        if (it.cursor >= lift_field<uint32_t>(containerPtr, 0x08)) {
+            invalid_param();
+        }
+
+        uint8_t* child = *reinterpret_cast<uint8_t**>(static_cast<uintptr_t>(it.cursor));
+        uint8_t* childName = child + 0x04;
+        uint32_t childVal = ext_0063EFE0(child, mem_00A9FAC0);
+
+        if (str_eq(childName, reinterpret_cast<const char*>(0x0098D960u))) {
+            StdStringStorage emptyStr{};
+            str_ctor_cstr(&emptyStr, reinterpret_cast<const char*>(0x00928B5Du));
+
+            void* childValPtr = reinterpret_cast<void*>(static_cast<uintptr_t>(childVal));
+            void** childVtbl = *reinterpret_cast<void***>(childValPtr);
+            StdStringStorage tmpStr{};
+            void* keyStr = reinterpret_cast<GetStringVFunc>(childVtbl[2])(childValPtr, &tmpStr);
+
+            StringPair pair{};
+            str_ctor_copy(&pair.first, keyStr);
+            str_ctor_copy(&pair.second, &emptyStr);
+            ext_00689FF0(self + 0x20, &pair);
+
+            str_dtor(&pair.second);
+            str_dtor(&pair.first);
+            str_dtor(&tmpStr);
+            str_dtor(&emptyStr);
+        } else if (str_eq(childName, reinterpret_cast<const char*>(0x0098D950u))) {
+            void* holder = reinterpret_cast<void*>(static_cast<uintptr_t>(childVal));
+            ext_0053F5F0(&lift_field<int32_t>(self, 0x08), &holder);
+            lift_field<uint8_t>(self, 0x00) = 1;
+        } else if (str_eq(childName, reinterpret_cast<const char*>(0x0098D93Cu))) {
+            void* holder = reinterpret_cast<void*>(static_cast<uintptr_t>(childVal));
+            ext_0053F5F0(&lift_field<int32_t>(self, 0x0C), &holder);
+            lift_field<uint8_t>(self, 0x01) = 1;
+        } else if (str_eq(childName, reinterpret_cast<const char*>(0x0098D92Cu))) {
+            void* holder = reinterpret_cast<void*>(static_cast<uintptr_t>(childVal));
+            ext_00517FC0(&lift_field<double>(self, 0x10), &holder);
+            lift_field<uint8_t>(self, 0x02) = 1;
+        } else if (str_eq(childName, reinterpret_cast<const char*>(0x0098D91Cu))) {
+            void* holder = reinterpret_cast<void*>(static_cast<uintptr_t>(childVal));
+            ext_00517FC0(&lift_field<double>(self, 0x18), &holder);
+            lift_field<uint8_t>(self, 0x03) = 1;
+        }
+
+        uint8_t* curContainer = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(it.container));
+        if (it.cursor >= lift_field<uint32_t>(curContainer, 0x08)) {
+            invalid_param();
+        }
+        it.cursor += 4;
+        ext_00427A60(&it);
+    }
+
+    str_dtor(&typeStr);
+    return retVal;
+}
+} // namespace lift_0068A200
