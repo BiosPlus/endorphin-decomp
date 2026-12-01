@@ -9,12 +9,19 @@
 namespace lifted_layout {
 struct RigidBody_Fields {
     // +0x0   float[12]                rotation3x3_padded  (evidence: 0x007DBAD0)
-    // +0xC   uint8_t                  flags  (evidence: 0x007D8970)
+    // +0x8   float                    invMass  (evidence: 0x007DA2D0)
+    // +0xC   uint8_t                  flags  (evidence: 0x007D8970, 0x007DA2D0)
+    // +0x10  float[3]                 linearForce  (evidence: 0x007DA2D0)
+    // +0x20  float[3]                 angularTorque  (evidence: 0x007DA2D0)
     // +0x30  float[3]                 position  (evidence: 0x007DBAD0)
-    // +0xB0  float                    vel_x  (evidence: 0x007D8970)
+    // +0x50  float[12]                invInertiaLocal  (evidence: 0x007DA2D0)
+    // +0x80  float[12]                inertiaLocal  (evidence: 0x007DA2D0)
+    // +0xB0  float[3]                 linearVel  (evidence: 0x007DA2D0) // CONFLICT: multiple definitions at +0xB0
+    // +0xB0  float                    vel_x  (evidence: 0x007D8970) // CONFLICT: multiple definitions at +0xB0
     // +0xB4  float                    vel_y  (evidence: 0x007D8970)
     // +0xB8  float                    vel_z  (evidence: 0x007D8970)
-    // +0xC0  float                    ang_vel_x  (evidence: 0x007D8970)
+    // +0xC0  float                    ang_vel_x  (evidence: 0x007D8970) // CONFLICT: multiple definitions at +0xC0
+    // +0xC0  float[3]                 angularVel  (evidence: 0x007DA2D0) // CONFLICT: multiple definitions at +0xC0
     // +0xC4  float                    ang_vel_y  (evidence: 0x007D8970)
     // +0xC8  float                    ang_vel_z  (evidence: 0x007D8970)
     // +0xD0  float                    quat_w  (evidence: 0x007D8970)

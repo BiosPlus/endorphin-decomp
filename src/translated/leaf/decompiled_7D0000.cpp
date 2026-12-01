@@ -7340,3 +7340,190 @@ void fn_007D96C0(
     lift_field<uint32_t>(outLayout, 0x70) = 0;
 }
 } // namespace lift_007D96C0
+
+// [0x007DA2D0]
+namespace lift_007DA2D0 {
+// @name computeRigidBodyInvInertiaAndVel
+// @summary Computes world-space inverse inertia tensors, gyroscopic torque, and target velocities for an array of rigid bodies.
+// @field RigidBody +0x08 float invMass
+// @field RigidBody +0x0c uint8_t flags
+// @field RigidBody +0x10 float[3] linearForce
+// @field RigidBody +0x20 float[3] angularTorque
+// @field RigidBody +0x50 float[12] invInertiaLocal
+// @field RigidBody +0x80 float[12] inertiaLocal
+// @field RigidBody +0xb0 float[3] linearVel
+// @field RigidBody +0xc0 float[3] angularVel
+
+
+void __cdecl sub_007DA2D0(void* arg0, void* arg1, void* arg2, void* arg3, int32_t count, float dt) {
+    uint8_t* inv_inertia_base = *reinterpret_cast<uint8_t**>(arg0);
+    if (count != 0) {
+        uint8_t* inv_inertia = inv_inertia_base;
+        uint8_t* rot_ptr = reinterpret_cast<uint8_t*>(arg3) + 0x20;
+        uint8_t** obj_ptr = reinterpret_cast<uint8_t**>(arg2);
+        int32_t rem = count;
+
+        do {
+            uint8_t* obj = *obj_ptr;
+            if ((obj[0xc] & 0x4) != 0) {
+                float m00 = *reinterpret_cast<float*>(obj + 0x50);
+                float m01 = *reinterpret_cast<float*>(obj + 0x54);
+                float m02 = *reinterpret_cast<float*>(obj + 0x58);
+                float m10 = *reinterpret_cast<float*>(obj + 0x60);
+                float m11 = *reinterpret_cast<float*>(obj + 0x64);
+                float m12 = *reinterpret_cast<float*>(obj + 0x68);
+                float m20 = *reinterpret_cast<float*>(obj + 0x70);
+                float m21 = *reinterpret_cast<float*>(obj + 0x74);
+                float m22 = *reinterpret_cast<float*>(obj + 0x78);
+
+                float t[3][3];
+                for (int i = 0; i < 3; ++i) {
+                    float r0 = *reinterpret_cast<float*>(rot_ptr - 0x20 + i * 4);
+                    float r1 = *reinterpret_cast<float*>(rot_ptr - 0x10 + i * 4);
+                    float r2 = *reinterpret_cast<float*>(rot_ptr + i * 4);
+                    t[i][0] = r0 * m00 + r1 * m10 + r2 * m20;
+                    t[i][1] = r0 * m01 + r1 * m11 + r2 * m21;
+                    t[i][2] = r0 * m02 + r1 * m12 + r2 * m22;
+                }
+
+                float r00 = *reinterpret_cast<float*>(rot_ptr - 0x20);
+                float r01 = *reinterpret_cast<float*>(rot_ptr - 0x1c);
+                float r02 = *reinterpret_cast<float*>(rot_ptr - 0x18);
+                float r10 = *reinterpret_cast<float*>(rot_ptr - 0x10);
+                float r11 = *reinterpret_cast<float*>(rot_ptr - 0x0c);
+                float r12 = *reinterpret_cast<float*>(rot_ptr - 0x08);
+                float r20 = *reinterpret_cast<float*>(rot_ptr + 0x00);
+                float r21 = *reinterpret_cast<float*>(rot_ptr + 0x04);
+                float r22 = *reinterpret_cast<float*>(rot_ptr + 0x08);
+
+                float s[3][3];
+                for (int i = 0; i < 3; ++i) {
+                    s[i][0] = t[i][0] * r00 + t[i][1] * r10 + t[i][2] * r20;
+                    s[i][1] = t[i][0] * r01 + t[i][1] * r11 + t[i][2] * r21;
+                    s[i][2] = t[i][0] * r02 + t[i][1] * r12 + t[i][2] * r22;
+                }
+
+                for (int i = 0; i < 3; ++i) {
+                    *reinterpret_cast<float*>(inv_inertia + 0x00 + i * 4) = s[0][i];
+                    *reinterpret_cast<float*>(inv_inertia + 0x10 + i * 4) = s[1][i];
+                    *reinterpret_cast<float*>(inv_inertia + 0x20 + i * 4) = s[2][i];
+                }
+            } else {
+                float max_i = *reinterpret_cast<float*>(obj + 0x80);
+                float i11 = *reinterpret_cast<float*>(obj + 0x94);
+                if (max_i < i11) max_i = i11;
+                float i22 = *reinterpret_cast<float*>(obj + 0xa8);
+                if (max_i < i22) max_i = i22;
+                float inv_i = 1.0f / max_i;
+
+                *reinterpret_cast<float*>(inv_inertia + 0x00) = inv_i;
+                *reinterpret_cast<float*>(inv_inertia + 0x04) = inv_i;
+                *reinterpret_cast<float*>(inv_inertia + 0x08) = inv_i;
+                *reinterpret_cast<float*>(inv_inertia + 0x10) = inv_i;
+                *reinterpret_cast<float*>(inv_inertia + 0x14) = inv_i;
+                *reinterpret_cast<float*>(inv_inertia + 0x18) = inv_i;
+                *reinterpret_cast<float*>(inv_inertia + 0x20) = inv_i;
+                *reinterpret_cast<float*>(inv_inertia + 0x24) = inv_i;
+                *reinterpret_cast<float*>(inv_inertia + 0x28) = inv_i;
+            }
+
+            *reinterpret_cast<float*>(inv_inertia + 0x0c) = *reinterpret_cast<float*>(obj + 0x8);
+            *reinterpret_cast<float*>(inv_inertia + 0x1c) = 0.0f;
+            *reinterpret_cast<float*>(inv_inertia + 0x2c) = 0.0f;
+
+            if ((obj[0xc] & 0x8) != 0) {
+                float wx = *reinterpret_cast<float*>(obj + 0xc0);
+                float wy = *reinterpret_cast<float*>(obj + 0xc4);
+                float wz = *reinterpret_cast<float*>(obj + 0xc8);
+
+                float r00 = *reinterpret_cast<float*>(rot_ptr - 0x20);
+                float r01 = *reinterpret_cast<float*>(rot_ptr - 0x1c);
+                float r02 = *reinterpret_cast<float*>(rot_ptr - 0x18);
+                float r10 = *reinterpret_cast<float*>(rot_ptr - 0x10);
+                float r11 = *reinterpret_cast<float*>(rot_ptr - 0x0c);
+                float r12 = *reinterpret_cast<float*>(rot_ptr - 0x08);
+                float r20 = *reinterpret_cast<float*>(rot_ptr + 0x00);
+                float r21 = *reinterpret_cast<float*>(rot_ptr + 0x04);
+                float r22 = *reinterpret_cast<float*>(rot_ptr + 0x08);
+
+                float v1x = wx * r00 + wy * r01 + wz * r02;
+                float v1y = wx * r10 + wy * r11 + wz * r12;
+                float v1z = wx * r20 + wy * r21 + wz * r22;
+
+                float v2x = v1x * *reinterpret_cast<float*>(obj + 0x80) +
+                            v1y * *reinterpret_cast<float*>(obj + 0x90) +
+                            v1z * *reinterpret_cast<float*>(obj + 0xa0);
+                float v2y = v1x * *reinterpret_cast<float*>(obj + 0x84) +
+                            v1y * *reinterpret_cast<float*>(obj + 0x94) +
+                            v1z * *reinterpret_cast<float*>(obj + 0xa4);
+                float v2z = v1x * *reinterpret_cast<float*>(obj + 0x88) +
+                            v1y * *reinterpret_cast<float*>(obj + 0x98) +
+                            v1z * *reinterpret_cast<float*>(obj + 0xa8);
+
+                float v3x = v2x * r00 + v2y * r10 + v2z * r20;
+                float v3y = v2x * r01 + v2y * r11 + v2z * r21;
+                float v3z = v2x * r02 + v2y * r12 + v2z * r22;
+
+                float cx = wy * v3z - wz * v3y;
+                float cy = wz * v3x - wx * v3z;
+                float cz = wx * v3y - wy * v3x;
+
+                *reinterpret_cast<float*>(obj + 0x20) += cx;
+                *reinterpret_cast<float*>(obj + 0x24) += cy;
+                *reinterpret_cast<float*>(obj + 0x28) += cz;
+            }
+
+            obj_ptr += 1;
+            rot_ptr += 0x40;
+            inv_inertia += 0x30;
+            rem -= 1;
+        } while (rem != 0);
+    }
+
+    float inv_dt = 1.0f / dt;
+    uint8_t* vel_out = *reinterpret_cast<uint8_t**>(arg1);
+    uint8_t* inv_inertia = *reinterpret_cast<uint8_t**>(arg0);
+    uint8_t** obj_arr = reinterpret_cast<uint8_t**>(arg2);
+
+    for (int32_t i = 0; i < count; ++i) {
+        uint8_t* obj = obj_arr[i];
+        float inv_mass = *reinterpret_cast<float*>(inv_inertia + 0x0c);
+
+        for (int c = 0; c < 3; ++c) {
+            *reinterpret_cast<float*>(vel_out + c * 4) =
+                *reinterpret_cast<float*>(obj + 0x10 + c * 4) * inv_mass +
+                *reinterpret_cast<float*>(obj + 0xb0 + c * 4) * inv_dt;
+        }
+        *reinterpret_cast<float*>(vel_out + 0x0c) = inv_dt;
+
+        for (int c = 0; c < 3; ++c) {
+            *reinterpret_cast<float*>(vel_out + 0x10 + c * 4) =
+                *reinterpret_cast<float*>(obj + 0xc0 + c * 4) * inv_dt;
+        }
+
+        float tx = *reinterpret_cast<float*>(obj + 0x20);
+        float ty = *reinterpret_cast<float*>(obj + 0x24);
+        float tz = *reinterpret_cast<float*>(obj + 0x28);
+
+        for (int c = 0; c < 3; ++c) {
+            *reinterpret_cast<float*>(vel_out + 0x10 + c * 4) +=
+                *reinterpret_cast<float*>(inv_inertia + 0x00 + c * 4) * tx;
+        }
+        for (int c = 0; c < 3; ++c) {
+            *reinterpret_cast<float*>(vel_out + 0x10 + c * 4) +=
+                *reinterpret_cast<float*>(inv_inertia + 0x10 + c * 4) * ty;
+        }
+        for (int c = 0; c < 3; ++c) {
+            *reinterpret_cast<float*>(vel_out + 0x10 + c * 4) +=
+                *reinterpret_cast<float*>(inv_inertia + 0x20 + c * 4) * tz;
+        }
+        *reinterpret_cast<float*>(vel_out + 0x1c) = inv_dt;
+
+        vel_out += 0x20;
+        inv_inertia += 0x30;
+    }
+
+    *reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(arg1) + 0x4) = count;
+    *reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(arg0) + 0x4) = count;
+}
+} // namespace lift_007DA2D0
