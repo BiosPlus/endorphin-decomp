@@ -9152,3 +9152,95 @@ int32_t fn_0049F260(void* self, int32_t a1, int32_t a2, int32_t a3) {
                                              static_cast<uint32_t>(a2), static_cast<uint32_t>(a3)));
 }
 } // namespace lift_0049F260
+
+// [0x0049FE40] sub_0049FE40 (333 bytes)
+namespace lift_0049FE40 {
+// Known callee 0x0050BE20: Vector_eraseTailChecked (validates begin/end/bound, deletes owned elements via ext_00536230, erases tail via ext_00596660)
+extern void __thiscall ext_0050BE20(void* self);
+// Known callee 0x00427A60: advanceIteratorUntilMatch (advances a checked vector iterator until end or an element's vfunc(+0xC)(1) returns true)
+extern void __thiscall ext_00427A60(void* self);
+// Known callee 0x0041A920: Unknown::push_back_0041A920 (vector-style push_back of a 4-byte element)
+extern void __thiscall ext_0041A920(void* self, void* arg);
+// Known callee 0x00683620: Unknown::ctor_00683620 (constructor; returns this)
+extern void* __thiscall ext_00683620(void* self);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762 = operator new)
+extern void* __cdecl ext_006A5C62(size_t size);
+// Import slot for MSVCR80!_invalid_parameter_noinfo; holds the target address.
+extern int mem_00925134;
+// Import slot for MSVCP80 operator==(const basic_string&, const char*); holds the target address.
+extern int mem_00924FC0;
+
+// Checked vector iterator layout: {owner, container, element slot}.
+struct CheckedVecIter {
+    void* owner;
+    void* container;
+    void* ptr;
+};
+
+// @name Unknown::cloneNamedEntriesInto_0049FE40
+// @class Unknown
+// @summary Optionally clears `out` first, then walks the checked vector at self+0x24; for each entry whose string at +0x04 equals `name`, allocates a 0x90-byte object, constructs it, dispatches vfunc slot 1 of its +0x08 subobject with the entry, and appends the object to `out`.
+// @field Unknown +0x24 uint8_t[8] field_0x24 (embedded checked vector header; only its address is taken)
+// @field Unknown +0x28 void* field_0x28 (vector begin slot)
+// @field Unknown +0x2C void* field_0x2c (vector end slot)
+void fn_0049FE40(void* self, void* out, const char* name, bool clear) {
+    if (clear) {
+        ext_0050BE20(out);
+    }
+
+    void* vec = static_cast<uint8_t*>(self) + 0x24;
+
+    auto invalid_param = [] {
+        // call _invalid_parameter_noinfo through its import slot
+        reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+    };
+    auto check_range = [&] {
+        void* b = lift_field<void*>(vec, 4);
+        void* e = lift_field<void*>(vec, 8);
+        if (reinterpret_cast<uintptr_t>(b) > reinterpret_cast<uintptr_t>(e)) {
+            invalid_param();
+        }
+    };
+
+    check_range();
+    CheckedVecIter it{vec, vec, lift_field<void*>(vec, 4)};
+    ext_00427A60(&it);
+
+    check_range();
+    CheckedVecIter last{vec, vec, lift_field<void*>(vec, 8)};
+    ext_00427A60(&last);
+
+    if (it.container == nullptr || it.container != last.container) {
+        invalid_param();
+    }
+
+    using StrEqFn = bool (*)(const void* str, const char* rhs);
+    auto str_eq = reinterpret_cast<StrEqFn>(static_cast<uintptr_t>(mem_00924FC0));
+
+    auto check_ptr = [&] {
+        void* e = lift_field<void*>(vec, 8);
+        if (reinterpret_cast<uintptr_t>(it.ptr) >= reinterpret_cast<uintptr_t>(e)) {
+            invalid_param();
+        }
+    };
+
+    while (reinterpret_cast<uintptr_t>(it.ptr) < reinterpret_cast<uintptr_t>(last.ptr)) {
+        check_ptr();
+        void* entry = *reinterpret_cast<void**>(it.ptr);
+        if (str_eq(static_cast<uint8_t*>(entry) + 4, name)) {
+            void* obj = ext_006A5C62(0x90);
+            void* made = obj ? ext_00683620(obj) : nullptr;
+
+            void* sub = static_cast<uint8_t*>(made) + 8;
+            void** vtbl = *reinterpret_cast<void***>(sub);
+            auto vfn = reinterpret_cast<void(__thiscall*)(void*, void*)>(vtbl[1]);
+            vfn(sub, entry);
+
+            ext_0041A920(out, &made);
+        }
+        check_ptr();
+        it.ptr = static_cast<uint8_t*>(it.ptr) + 4;
+        ext_00427A60(&it);
+    }
+}
+} // namespace lift_0049FE40
