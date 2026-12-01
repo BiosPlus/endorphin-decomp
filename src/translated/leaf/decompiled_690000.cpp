@@ -8525,3 +8525,119 @@ void fn_00694520(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4,
     (void)ecx;
 }
 } // namespace lift_00694520
+
+// [0x0069C760]
+namespace lift_0069C760 {
+// @name Unknown::serializeBase64_0069C760
+// @class Unknown
+// @summary Serializes multiple internal vectors and state into a byte buffer, base64-encodes it into out, and appends 0x7F.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0x10 void* field_0x10
+// @field Unknown +0x20 uint8_t[16] field_0x20
+// @field Unknown +0x30 uint8_t[16] field_0x30
+// @field Unknown +0x50 uint8_t[16] field_0x50
+// @field Unknown +0x70 uint8_t[16] field_0x70
+
+
+extern void* __thiscall ext_006A0670(void* self);
+extern void __thiscall ext_00698ED0(void* self, uint32_t value);
+extern void __thiscall ext_00698F80(void* self, const void* str);
+extern void __thiscall ext_00698EC0(void* self, char val);
+extern void __thiscall ext_0069B790(void* self, uint32_t n, const uint32_t* val);
+extern void __thiscall ext_00672350(void* self, void* buf);
+extern void __thiscall ext_00698960(void* self, void* out);
+extern void ext_006A5C5C(void* ptr);
+extern void __thiscall ext_00436F30(void* self);
+extern void (*mem_00925134)();
+
+namespace {
+struct RawVec {
+    uint32_t proxy;
+    uint8_t* begin;
+    uint8_t* end;
+    uint8_t* cap;
+};
+} // namespace
+
+void __thiscall fn_0069C760(void* self, void* out) {
+    (void)mem_00925134;
+    uint8_t buf[16];
+    std::memset(buf, 0, sizeof(buf));
+    ext_006A0670(buf);
+
+    RawVec* vec20 = reinterpret_cast<RawVec*>(reinterpret_cast<uint8_t*>(self) + 0x20);
+    uint32_t n1 = vec20->begin ? static_cast<uint32_t>((vec20->end - vec20->begin) / 0x20) : 0;
+    ext_00698ED0(buf, n1);
+    for (uint8_t* it = vec20->begin; it != vec20->end; it += 0x20) {
+        ext_00698F80(buf, it);
+        ext_00698ED0(buf, *reinterpret_cast<uint32_t*>(it + 0x1c));
+    }
+
+    RawVec* vec30 = reinterpret_cast<RawVec*>(reinterpret_cast<uint8_t*>(self) + 0x30);
+    uint32_t n2 = vec30->begin ? static_cast<uint32_t>((vec30->end - vec30->begin) / 0x20) : 0;
+    ext_00698ED0(buf, n2);
+    for (uint8_t* it = vec30->begin; it != vec30->end; it += 0x20) {
+        ext_00698ED0(buf, *reinterpret_cast<uint32_t*>(it + 0x1c));
+        ext_00698F80(buf, it);
+    }
+
+    RawVec* vec10 = lift_field<RawVec*>(self, 0x10);
+    uint32_t n3 = vec10->begin ? static_cast<uint32_t>((vec10->end - vec10->begin) / 4) : 0;
+    ext_00698ED0(buf, n3);
+    for (uint8_t* it = vec10->begin; it != vec10->end; it += 4) {
+        void* item = *reinterpret_cast<void**>(it);
+        void* target = lift_field<void*>(item, 0x28);
+        using FnGetByte = char (__thiscall*)(void*);
+        void** vtable = *reinterpret_cast<void***>(target);
+        FnGetByte fn = reinterpret_cast<FnGetByte>(vtable[0x30 / sizeof(void*)]);
+        char b = fn(target);
+        ext_00698EC0(buf, b);
+    }
+
+    RawVec* vec08 = lift_field<RawVec*>(self, 0x08);
+    uint32_t n4 = vec08->begin ? static_cast<uint32_t>((vec08->end - vec08->begin) / 8) : 0;
+    RawVec flags{};
+    uint32_t zero = 0;
+    ext_0069B790(&flags, n4, &zero);
+    ext_00698ED0(buf, n4);
+
+    RawVec* vec50 = reinterpret_cast<RawVec*>(reinterpret_cast<uint8_t*>(self) + 0x50);
+    uint32_t n5 = vec50->begin ? static_cast<uint32_t>((vec50->end - vec50->begin) / 8) : 0;
+    ext_00698ED0(buf, n5);
+    for (uint8_t* it = vec50->begin; it != vec50->end; it += 8) {
+        uint32_t val0 = *reinterpret_cast<uint32_t*>(it);
+        uint32_t idx = *reinterpret_cast<uint32_t*>(it + 4);
+        reinterpret_cast<uint32_t*>(flags.begin)[idx] = 1;
+        ext_00698ED0(buf, val0);
+        ext_00698ED0(buf, idx);
+    }
+
+    for (uint32_t i = 0; i < n4; ++i) {
+        ext_00672350(vec08->begin + i * 8, buf);
+    }
+
+    RawVec* vec70 = reinterpret_cast<RawVec*>(reinterpret_cast<uint8_t*>(self) + 0x70);
+    uint32_t n6 = vec70->begin ? static_cast<uint32_t>((vec70->end - vec70->begin) / 8) : 0;
+    ext_00698ED0(buf, n6);
+    for (uint8_t* it = vec70->begin; it != vec70->end; it += 8) {
+        ext_00698ED0(buf, *reinterpret_cast<uint32_t*>(it));
+        ext_00698ED0(buf, *reinterpret_cast<uint32_t*>(it + 4));
+    }
+
+    RawVec* vec04 = lift_field<RawVec*>(self, 0x04);
+    uint32_t n7 = vec04->begin ? static_cast<uint32_t>((vec04->end - vec04->begin) / 8) : 0;
+    ext_00698ED0(buf, n7);
+    for (uint8_t* it = vec04->begin; it != vec04->end; it += 8) {
+        ext_00698ED0(buf, *reinterpret_cast<uint32_t*>(it));
+        ext_00698ED0(buf, *reinterpret_cast<uint32_t*>(it + 4));
+    }
+
+    ext_00698960(buf, out);
+
+    if (flags.begin != nullptr) {
+        ext_006A5C5C(flags.begin);
+    }
+    ext_00436F30(buf);
+}
+} // namespace lift_0069C760
