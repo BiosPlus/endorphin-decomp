@@ -7139,3 +7139,32 @@ uint8_t __cdecl fn_006FAFF0(void* arg0, void* arg1, void* arg2, uint32_t arg3, u
     return 1;
 }
 } // namespace lift_006FAFF0
+
+// [0x006FE2A0]
+namespace lift_006FE2A0 {
+void* __cdecl ext_006FF230(void* out, const char* src);
+extern char* (__cdecl *mem_00925278)(const char* str, int c);
+extern int (__cdecl *mem_009252A0)(const char* s1, const char* s2, size_t n);
+
+// @name ResolveAndNormalizePath
+// @summary Resolves a relative path against a base directory if needed, then normalizes it.
+char* __cdecl fn_006FE2A0(char* out, const char* baseDir, const char* path) {
+    char buf[1024];
+    buf[0] = '\0';
+
+    if (mem_00925278(path, ':') == nullptr &&
+        mem_009252A0(path, reinterpret_cast<const char*>(0x00AAB928), 2) != 0) {
+        std::strcpy(buf, baseDir);
+        size_t len = std::strlen(buf);
+        if (len > 0 && buf[len - 1] != '/' && buf[len - 1] != '\\') {
+            std::strcat(buf, reinterpret_cast<const char*>(0x00AA9444));
+        }
+        std::strcat(buf, path);
+    } else {
+        std::strcpy(buf, path);
+    }
+
+    ext_006FF230(out, buf);
+    return out;
+}
+} // namespace lift_006FE2A0
