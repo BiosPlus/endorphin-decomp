@@ -6477,3 +6477,251 @@ int __cdecl fn_0086E430(DHParams* out, uint32_t p_bits, uint32_t q_bits, uint32_
     return 0;
 }
 } // namespace lift_0086E430
+
+// [0x0086F240]
+namespace lift_0086F240 {
+extern void ext_0086F000(uint32_t* dst);
+extern void ext_0086F020(const uint32_t* src, uint32_t* dst);
+extern void ext_0086F120(const uint32_t* a, const uint32_t* b, uint32_t* out);
+extern void ext_0086F160(const uint32_t* a, const uint32_t* b, uint32_t* out);
+extern void ext_0086F1A0(const uint32_t* a, const uint32_t* b, uint32_t* out);
+extern void ext_00857490(uint32_t arg);
+extern int ext_00857440(int a1, int a2, int a3);
+
+extern uint16_t mem_00AC4A90;
+extern uint16_t mem_00BC8100;
+extern uint16_t mem_00BC8102;
+extern uint16_t mem_00BC8104;
+extern uint16_t mem_00BC8106;
+extern uint16_t mem_00BC8108;
+extern uint16_t mem_00BC810A;
+extern uint16_t mem_00BC810C;
+extern uint16_t mem_00BC810E;
+extern uint16_t mem_00BC8110;
+extern uint16_t mem_00BC8112;
+extern uint16_t mem_00BC8118;
+extern uint16_t mem_00BC811A;
+extern uint16_t mem_00BC811C;
+extern uint16_t mem_00BC811E;
+extern uint16_t mem_00BC8120;
+extern uint16_t mem_00BC8122;
+extern uint16_t mem_00BC8124;
+extern uint16_t mem_00BC8126;
+extern uint16_t mem_00BC8128;
+extern uint16_t mem_00BC812A;
+
+// @name divModLimbArrays20
+// @summary Divides two 20-limb 16-bit-limb numbers, producing quotient and remainder 20-limb arrays.
+void fn_0086F240(const uint32_t* dividend, const uint32_t* divisor, uint32_t* quotient, uint32_t* remainder) {
+    uint32_t rem[20];
+    uint32_t div[20];
+
+    ext_0086F020(dividend, rem);
+    ext_0086F020(divisor, div);
+
+    int16_t rem_bits = 320;
+    int16_t idx = 0;
+    while (idx <= 19 && rem[idx] == 0) {
+        rem_bits -= 16;
+        idx++;
+    }
+    if (idx <= 19) {
+        uint32_t mask = 0x8000;
+        for (int16_t b = 0; b < 16; b++) {
+            if ((rem[idx] & mask) != 0) {
+                break;
+            }
+            mask >>= 1;
+            rem_bits--;
+        }
+    }
+
+    int16_t div_bits = 320;
+    int16_t didx = 0;
+    while (didx <= 19 && div[didx] == 0) {
+        div_bits -= 16;
+        didx++;
+    }
+    if (didx <= 19) {
+        uint32_t mask = 0x8000;
+        for (int16_t b = 0; b < 16; b++) {
+            if ((div[didx] & mask) != 0) {
+                break;
+            }
+            mask >>= 1;
+            div_bits--;
+        }
+    }
+
+    if (div_bits == 0) {
+        ext_0086F020(dividend, quotient);
+        ext_0086F000(remainder);
+        return;
+    }
+
+    if (div_bits > rem_bits || rem_bits < 1) {
+        ext_0086F000(quotient);
+        ext_0086F020(dividend, remainder);
+        return;
+    }
+
+    int16_t shift = rem_bits - div_bits;
+    int16_t rem_shift = shift;
+    while (static_cast<uint32_t>(static_cast<int32_t>(rem_shift)) > 16u) {
+        for (int16_t i = 0; i < 19; i++) {
+            div[i] = div[i + 1];
+        }
+        div[19] = 0;
+        rem_shift -= 16;
+    }
+
+    if (rem_shift > 0) {
+        while (rem_shift != 0) {
+            uint32_t carry = 0;
+            for (int16_t i = 19; i >= 0; i--) {
+                uint32_t val = (div[i] << 1) | carry;
+                carry = (val & 0x10000u) >> 16;
+                div[i] = val & 0xffffu;
+            }
+            rem_shift--;
+        }
+    }
+
+    ext_0086F000(quotient);
+
+    while (shift >= 0) {
+        int16_t cmp_idx = 19 - static_cast<int16_t>(static_cast<uint32_t>(static_cast<int32_t>(rem_bits)) >> 4);
+        int16_t q_idx = 19 - static_cast<int16_t>(static_cast<uint32_t>(static_cast<int32_t>(shift)) >> 4);
+
+        while (cmp_idx < 19 && div[cmp_idx] == rem[cmp_idx]) {
+            cmp_idx++;
+        }
+
+        if (div[cmp_idx] <= rem[cmp_idx]) {
+            ext_0086F160(rem, div, rem);
+            quotient[q_idx] |= (1u << (shift & 0xf));
+        }
+
+        for (int16_t i = 19; i >= 0; i--) {
+            uint32_t borrow = (i != 0) ? ((div[i - 1] & 1u) << 16) : 0u;
+            div[i] = (div[i] | borrow) >> 1;
+        }
+
+        shift--;
+        rem_bits--;
+    }
+
+    ext_0086F020(rem, remainder);
+}
+
+static void parseDecimalToLimbArray20(const char* str, uint32_t* out) {
+    uint32_t ten[20];
+    uint32_t digit[20];
+    ext_0086F000(ten);
+    ten[19] = 10;
+    ext_0086F000(digit);
+    ext_0086F000(out);
+
+    while (*str != '\0') {
+        uint32_t ch = static_cast<uint32_t>(static_cast<int32_t>(*str)) & 0xfu;
+        str++;
+        digit[19] = ch;
+        ext_0086F1A0(out, digit, ten);
+        if (digit[18] <= 9u) {
+            ext_0086F120(ten, digit, out);
+        }
+    }
+}
+
+static void formatLimbArray20ToDecimal(const uint32_t* val, char* buf) {
+    uint32_t cur[20];
+    uint32_t ten[20];
+    uint32_t quot[20];
+    uint32_t rem[20];
+
+    ext_0086F020(val, cur);
+    ext_0086F000(ten);
+    ten[19] = 10;
+
+    for (int i = 0; i < 0x35; i++) {
+        buf[i] = ' ';
+    }
+    buf[0x34] = '\0';
+
+    char* p = buf + 0x32;
+    uint32_t nonzero;
+    do {
+        p--;
+        fn_0086F240(cur, ten, quot, rem);
+        p[1] = static_cast<char>(rem[19] | 0x30u);
+        nonzero = 0;
+        for (int i = 19; i >= 0; i--) {
+            nonzero |= quot[i];
+        }
+        ext_0086F020(quot, cur);
+    } while (nonzero != 0);
+}
+
+static uint32_t nextPrng32(uint32_t* seed) {
+    if (mem_00AC4A90 != 0) {
+        uint16_t* dst = &mem_00BC8118;
+        uint32_t s = *seed & 0x7fffffffu;
+        uint16_t low = static_cast<uint16_t>(*seed);
+        for (int16_t i = 0x11; i != 0; i--) {
+            uint32_t hi = s >> 16;
+            uint32_t next = hi + static_cast<uint32_t>(low) * 0x41a7u;
+            *dst = static_cast<uint16_t>(next);
+            dst++;
+            low = static_cast<uint16_t>(next);
+            if (i == 9) {
+                dst = &mem_00BC8100;
+            }
+            s = static_cast<uint32_t>(low);
+        }
+        mem_00AC4A90 = 0;
+        mem_00BC8118 &= 0x7fffu;
+        mem_00BC8100 &= 0x7fffu;
+    }
+
+    uint16_t* arr1 = &mem_00BC8118;
+    uint16_t* arr0 = &mem_00BC8100;
+    for (int16_t i = 8; i > 0; i--) {
+        arr1[i + 1] = arr1[i];
+        arr0[i + 1] = arr0[i];
+    }
+
+    int32_t d = static_cast<int32_t>(static_cast<int16_t>(mem_00BC8124)) * 372
+              + static_cast<int32_t>(static_cast<int16_t>(mem_00BC8128)) * 1066
+              + static_cast<int32_t>(static_cast<int16_t>(mem_00BC812A)) * 16569
+              + static_cast<int32_t>(static_cast<int16_t>(mem_00BC811C)) * 1728
+              + static_cast<int32_t>(static_cast<int16_t>(mem_00BC811E)) * 1860
+              + static_cast<int32_t>(static_cast<int16_t>(mem_00BC8122)) * 1776
+              + static_cast<int32_t>(static_cast<int16_t>(mem_00BC8120)) * 5544
+              + static_cast<int32_t>(static_cast<int16_t>(mem_00BC8126)) * 11682
+              + static_cast<int32_t>(static_cast<int16_t>(mem_00BC8118));
+
+    int32_t s = (static_cast<int32_t>(static_cast<int16_t>(mem_00BC8108)) + static_cast<int32_t>(static_cast<int16_t>(mem_00BC810E)) * 2) * 3
+              + (static_cast<int32_t>(static_cast<int16_t>(mem_00BC8106)) + static_cast<int32_t>(static_cast<int16_t>(mem_00BC810A)) * 2) * 2
+              + static_cast<int32_t>(static_cast<int16_t>(mem_00BC810C)) * 5
+              + static_cast<int32_t>(static_cast<int16_t>(mem_00BC8110)) * 7
+              + static_cast<int32_t>(static_cast<int16_t>(mem_00BC8104));
+    s = s * 1111 + static_cast<int32_t>(static_cast<int16_t>(mem_00BC8112)) * 9656
+      + static_cast<int32_t>(static_cast<int16_t>(mem_00BC8100));
+
+    mem_00BC8118 = static_cast<uint16_t>(static_cast<uint32_t>(d) >> 16);
+    mem_00BC8100 = static_cast<uint16_t>(static_cast<uint32_t>(s) >> 16);
+    mem_00BC811A = static_cast<uint16_t>(d);
+    mem_00BC8102 = static_cast<uint16_t>(s);
+
+    uint32_t res = (static_cast<uint32_t>(static_cast<int32_t>(static_cast<int16_t>(d))) << 16)
+                 + static_cast<uint32_t>(static_cast<int32_t>(static_cast<int16_t>(s)));
+    *seed = res;
+    return res;
+}
+
+static int dispatchGlobalSlot18WithArg(int a1, int a2) {
+    uint8_t buf[0x28];
+    ext_00857490(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(buf)));
+    return ext_00857440(a1, a2, static_cast<int>(reinterpret_cast<uintptr_t>(buf)));
+}
+} // namespace lift_0086F240
