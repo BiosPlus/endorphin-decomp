@@ -8217,3 +8217,119 @@ void __thiscall fn_00453A30(void* self) {
     fn_004519B0();
 }
 } // namespace lift_00453A30
+
+// [0x004536C0]
+namespace lift_004536C0 {
+extern void* __thiscall ext_0044DAE0(void* self, void* out);
+extern void* __thiscall ext_0059DCD0(void* self, const void* name);
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_00450AB0(void* self, void* arg);
+extern void __cdecl ext_00495F90(void* out_vec, const void* target_name, void* container);
+extern void* __thiscall ext_00586140(void* self, const void* name);
+extern void __thiscall ext_00587470(void* self, void* node);
+extern void __thiscall ext_00587920(void* self, void* child, uint8_t addToList);
+extern void __thiscall ext_00452580(void* self);
+extern void __thiscall ext_00450B00(void* self);
+extern void __thiscall ext_00452830(void* self);
+extern void __cdecl ext_004519B0(void);
+extern void __cdecl ext_006A5C5C(void* ptr);
+
+extern void* mem_00924FF4; // MSVCP80!std::string::~string()
+extern void* mem_00924FE0; // MSVCP80!std::string::string(const std::string&)
+extern void* mem_00924FC8; // MSVCP80!operator!=(const std::string&, const char*)
+extern void* mem_00925134; // MSVCR80!_invalid_parameter_noinfo
+extern void* mem_00925694; // USER32!SendMessageA
+extern const char* mem_00A34650; // default/sentinel string
+
+namespace lift_004536C0 {
+
+struct MsvcString {
+    uint8_t data[0x1C];
+};
+static_assert(sizeof(MsvcString) == 0x1C, "MsvcString must be 0x1C bytes");
+
+struct StringVec {
+    void* container_proxy;
+    MsvcString* begin;
+    MsvcString* end;
+    MsvcString* cap;
+};
+
+using StrCopyCtorFn = void(__thiscall*)(void*, const void*);
+using StrDtorFn = void(__thiscall*)(void*);
+using StrNeqCStrFn = uint8_t(__cdecl*)(const void*, const char*);
+using InvalidParamFn = void(__cdecl*)();
+using SendMessageAFn = int32_t(__stdcall*)(void*, uint32_t, uintptr_t, intptr_t);
+using VFunc5CFn = void(__thiscall*)(void*, void*);
+
+} // namespace lift_004536C0
+
+// @name Unknown::addChildNodeAndUpdateList_004536C0
+// @class Unknown
+// @summary Finds a target node by combobox text, creates a new child object, detaches matching non-sentinel sub-nodes, attaches the new child, refreshes the listbox and selection, and updates control states.
+// @field Unknown +0x74 void* container
+// @field Unknown +0x768 void* listBoxHwnd
+void __thiscall fn_004536C0(void* self, void* arg0) {
+    using namespace lift_004536C0;
+
+    MsvcString tmp_str1;
+    ext_0044DAE0(self, &tmp_str1);
+
+    void* container = lift_field<void*>(self, 0x74);
+    void* parent_node = ext_0059DCD0(container, &tmp_str1);
+    reinterpret_cast<StrDtorFn>(mem_00924FF4)(&tmp_str1);
+
+    if (!parent_node) {
+        return;
+    }
+
+    void* raw_mem = ext_006A5C62(0x154);
+    void* child_node = raw_mem ? ext_00450AB0(raw_mem, parent_node) : nullptr;
+
+    void* vtable = lift_field<void*>(child_node, 0x00);
+    auto vfn_5c = lift_field<VFunc5CFn>(vtable, 0x5C);
+    vfn_5c(child_node, arg0);
+
+    StringVec vec{};
+    MsvcString tmp_str2;
+    ext_0044DAE0(self, &tmp_str2);
+    ext_00495F90(&vec, &tmp_str2, lift_field<void*>(self, 0x74));
+    reinterpret_cast<StrDtorFn>(mem_00924FF4)(&tmp_str2);
+
+    if (vec.begin > vec.end) {
+        reinterpret_cast<InvalidParamFn>(mem_00925134)();
+    }
+
+    for (MsvcString* it = vec.begin; it != vec.end; ++it) {
+        MsvcString item_copy;
+        reinterpret_cast<StrCopyCtorFn>(mem_00924FE0)(&item_copy, it);
+        if (reinterpret_cast<StrNeqCStrFn>(mem_00924FC8)(&item_copy, mem_00A34650)) {
+            void* found = ext_00586140(child_node, &item_copy);
+            if (found) {
+                ext_00587470(child_node, found);
+            }
+        }
+        reinterpret_cast<StrDtorFn>(mem_00924FF4)(&item_copy);
+    }
+
+    ext_00587920(parent_node, child_node, 1);
+    ext_00452580(self);
+
+    void* hwnd = lift_field<void*>(self, 0x768);
+    auto send_msg = reinterpret_cast<SendMessageAFn>(mem_00925694);
+    int32_t count = send_msg(hwnd, 0x18B, 0, 0);
+    send_msg(hwnd, 0x185, 0, -1);
+    send_msg(hwnd, 0x185, 1, static_cast<intptr_t>(count - 1));
+
+    ext_00450B00(self);
+    ext_00452830(self);
+    ext_004519B0();
+
+    if (vec.begin) {
+        for (MsvcString* it = vec.begin; it != vec.end; ++it) {
+            reinterpret_cast<StrDtorFn>(mem_00924FF4)(it);
+        }
+        ext_006A5C5C(vec.begin);
+    }
+}
+} // namespace lift_004536C0

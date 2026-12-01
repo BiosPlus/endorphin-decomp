@@ -2928,7 +2928,7 @@ struct Unknown_Fields {
     // +0x74  int32_t ownerField (on object pointed to by +0x00)  (evidence: 0x0050EDF0) // CONFLICT: multiple definitions at +0x74
     // +0x74  void*                    child  (evidence: 0x006BA780) // CONFLICT: multiple definitions at +0x74
     // +0x74  void*                    childPtr  (evidence: 0x006B1790) // CONFLICT: multiple definitions at +0x74
-    // +0x74  void*                    container  (evidence: 0x00452580) // CONFLICT: multiple definitions at +0x74
+    // +0x74  void*                    container  (evidence: 0x00452580, 0x004536C0) // CONFLICT: multiple definitions at +0x74
     // +0x74  uint32_t                 count  (evidence: 0x0063CE60) // CONFLICT: multiple definitions at +0x74
     // +0x74  float                    f74  (evidence: 0x006465F0) // CONFLICT: multiple definitions at +0x74
     // +0x74  CString                  field_0x74  (evidence: 0x006B7C30) // CONFLICT: multiple definitions at +0x74
@@ -6350,6 +6350,7 @@ struct Unknown_Fields {
     // +0x768 HWND                     field_0x768  (evidence: 0x00441C10, 0x0044E100) // CONFLICT: multiple definitions at +0x768
     // +0x768 uint32_t                 field_0x768  (evidence: 0x00452830) // CONFLICT: multiple definitions at +0x768
     // +0x768 void*                    field_0x768  (evidence: 0x004502E0, 0x00450B00) // CONFLICT: multiple definitions at +0x768
+    // +0x768 void*                    listBoxHwnd  (evidence: 0x004536C0) // CONFLICT: multiple definitions at +0x768
     // +0x768 void*                    listbox_hwnd  (evidence: 0x00452580) // CONFLICT: multiple definitions at +0x768
     // +0x768 void*                    primaryListHwnd  (evidence: 0x00452EA0) // CONFLICT: multiple definitions at +0x768
     // +0x76C uint8_t                  field_0x76C  (evidence: 0x00423260)
