@@ -8356,3 +8356,61 @@ void* fn_00641490(void* self, void* out_iter, void* it_proxy, void* it_node) {
     return out_iter;
 }
 } // namespace lift_00641490
+
+// [0x00645100]
+namespace lift_00645100 {
+// @name sub_00645100
+// @summary Constructs a temporary FixedPathJointData-derived object, resolves and attaches a target object to self+0x4, invokes its vfunc_0xC0, and cleans up.
+// @field Unknown +0x04 void* field_0x04
+
+
+extern void* __thiscall ext_005F0960(void* self);
+extern uint32_t __thiscall ext_00647F00(void* self, uint32_t arg);
+extern void* __thiscall ext_00586D50(void* self, uint32_t arg0, uint32_t arg1);
+extern void* __cdecl ext_00647A70(void* obj);
+extern int32_t __cdecl ext_00594000(void);
+extern void __thiscall ext_005F09E0(void* self);
+
+extern uint32_t mem_00B40640;
+
+extern void __thiscall fn_00645100(void* self, void* arg0) {
+    uint8_t* self_bytes = static_cast<uint8_t*>(self);
+    uint8_t* arg_bytes = static_cast<uint8_t*>(arg0);
+
+    alignas(16) uint8_t local_obj[0x300];
+    ext_005F0960(local_obj);
+
+    *reinterpret_cast<uint32_t*>(local_obj + 0x000) = 0x0095A31C;
+    *reinterpret_cast<uint32_t*>(local_obj + 0x004) = 0x0095A2D4;
+    *reinterpret_cast<uint32_t*>(local_obj + 0x008) = 0x0095A294;
+    *reinterpret_cast<uint32_t*>(local_obj + 0x00C) = 0x0095A244;
+    *reinterpret_cast<uint32_t*>(local_obj + 0x150) = 0x0095A22C;
+    *reinterpret_cast<uint32_t*>(local_obj + 0x154) = 0x0095A224;
+    *reinterpret_cast<uint32_t*>(local_obj + 0x0EC) = 2;
+
+    uint8_t* obj_158 = *reinterpret_cast<uint8_t**>(arg_bytes + 0x158);
+    void* obj_ac = *reinterpret_cast<void**>(obj_158 + 0xAC);
+    uint32_t val_f00 = ext_00647F00(obj_ac, mem_00B40640);
+    ext_00586D50(local_obj + 0x08, 0, val_f00);
+
+    *reinterpret_cast<void**>(local_obj + 0x22C) = arg0;
+    void* result = ext_00647A70(local_obj);
+
+    void* old_obj = *reinterpret_cast<void**>(self_bytes + 0x04);
+    if (result != old_obj && old_obj != nullptr) {
+        void* sub_obj = static_cast<uint8_t*>(old_obj) + 0x08;
+        void** vtable = *reinterpret_cast<void***>(sub_obj);
+        using DtorFn = void(__thiscall*)(void*, uint32_t);
+        reinterpret_cast<DtorFn>(vtable[0])(sub_obj, 1);
+    }
+
+    *reinterpret_cast<void**>(self_bytes + 0x04) = result;
+
+    int32_t val_4000 = ext_00594000() + 0x168;
+    void** res_vtable = *reinterpret_cast<void***>(result);
+    using VFuncC0 = void(__thiscall*)(void*, void*, int32_t);
+    reinterpret_cast<VFuncC0>(res_vtable[0xC0 / 4])(result, local_obj, val_4000);
+
+    ext_005F09E0(local_obj);
+}
+} // namespace lift_00645100
