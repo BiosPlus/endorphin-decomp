@@ -8135,3 +8135,31 @@ extern void fn_004AF4D0(void* self, uint32_t arg1, uint32_t arg2) {
     }
 }
 } // namespace lift_004AF4D0
+
+// [0x004A5A80] sub_004A5A80 (111 bytes)
+namespace lift_004A5A80 {
+// Known callee 0x006453B0: initWithArgAndCallHelper (Stores arg0 at +0x00, zeroes +0x04 and +0x08, calls ext_00645100(this, arg0), returns this.)
+extern void* ext_006453B0(void* self, void* arg0);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
+// Allocator: cdecl, one byte-count argument; returns NULL on failure.
+extern void* __cdecl ext_006A5C62(size_t size);
+
+// @name Unknown::allocInitIfFlagSet
+// @class Unknown
+// @summary Returns NULL unless arg0 is non-null and its +0x158 field is nonzero; otherwise allocates a 0xC-byte object and passes it with arg0 to ext_006453B0, returning that result (NULL if allocation fails).
+// @field Unknown +0x158 uint32_t field_0x158
+void* fn_004A5A80(void* arg0) {
+    // Original MSVC SEH frame (fs:[0] push/pop and the unwind-state slot) is compiler scaffolding and is omitted.
+    if (arg0 == nullptr) {
+        return nullptr;
+    }
+    if (*reinterpret_cast<uint32_t*>(static_cast<unsigned char*>(arg0) + 0x158) == 0) {
+        return nullptr;
+    }
+    void* obj = ext_006A5C62(0x0C);
+    if (obj == nullptr) {
+        return nullptr;
+    }
+    return ext_006453B0(obj, arg0);
+}
+} // namespace lift_004A5A80
