@@ -7141,3 +7141,172 @@ void fn_004CE950(void* self) {
     }
 }
 } // namespace lift_004CE950
+
+// [0x004CE040] sub_004CE040 (846 bytes)
+namespace lift_004CE040 {
+// Known callee 0x0050BE20: Vector_eraseTailChecked (thiscall, self in ecx)
+extern void ext_0050BE20(void* self);
+// Known callee 0x00660A50: getSymbolResolver (stdcall-style: 3 stack args, returns resolver; fills the out-vector at arg1)
+extern void* ext_00660A50(void* src, void* outVec, uint32_t zero);
+// Known callee 0x004C6B10: Unknown::submitRangeToChildren_004C6B10 (thiscall on the resolver)
+extern void ext_004C6B10(void* self);
+// Known callee 0x00528BB0: descriptiveName_00528BB0 (forwardVirtual0x2CIfNonNull), thiscall + 2 stack args
+extern uint32_t ext_00528BB0(void* self, uint32_t arg0, uint32_t arg1);
+// Known callee 0x004CDF40: dispatchKeyedOrThrow_004CDF40 (cdecl: key, value, flag; returns a pointer)
+extern void* ext_004CDF40(void* key, void* value, bool flag);
+// Known callee 0x00587450: sub_00587450 (18B), thiscall + 1 stack arg
+extern void ext_00587450(void* self, uint32_t arg);
+// Known callee 0x005EB9E0: Unknown::rebindAttachedObject_005EB9E0 (thiscall + 2 stack args)
+extern void ext_005EB9E0(void* self, uint32_t arg0, uint32_t arg1);
+// Known callee 0x0041A920: Unknown::push_back_0041A920 (thiscall; stack arg is a pointer to the 4-byte value)
+extern void ext_0041A920(void* self, void* valuePtr);
+// Known callee 0x004CA3B0: sub_004CA3B0 (7B), thiscall, returns pointer to 3 floats
+extern void* ext_004CA3B0(void* self);
+// Known callee 0x004CA3C0: sub_004CA3C0 (7B), thiscall, returns pointer to 3 floats
+extern void* ext_004CA3C0(void* self);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk; cdecl, one stack arg, frees the vector buffer)
+extern void ext_006A5C5C(void* p);
+// IAT / global slots
+extern int mem_00925134;   // MSVCR80 _invalid_parameter_noinfo slot
+extern int mem_00A9F1E8;   // holds a const char* (message text)
+extern int mem_00924FE4;   // MSVCP80 basic_string(const char*) ctor slot
+extern int mem_00924FF4;   // MSVCP80 basic_string dtor slot
+extern int mem_00B40640;   // global pointer passed to rebind/dispatch helpers
+
+using StrCtorFn = void(__thiscall*)(void* self, const char* s);
+using StrDtorFn = void(__thiscall*)(void* self);
+using ThisCall2 = uint32_t(__thiscall*)(void* self, uint32_t a0, uint32_t a1);
+
+// Helpers: 32-bit guest addresses are stored in uint32_t and dereferenced via casts.
+static inline void* P(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+static inline uint32_t V32(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+static inline uint32_t& M32(uint32_t addr, ptrdiff_t off = 0) {
+    return lift_field<uint32_t>(P(addr), off);
+}
+// CRT invalid-parameter trap, reached only when a range/iterator precondition fails.
+static inline void invalid_parameter() {
+    reinterpret_cast<void (*)()>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00925134)))();
+}
+
+// @name Unknown::rebuildChildEntries_004CE040
+// @class Unknown
+// @summary Copies source state into self, collects child entries from a resolver-provided list, walks it backwards selecting/dispatching entries, pushes results into self's entry container, then copies two float triples and a flag byte from the source.
+// @field Unknown +0x10 int32_t field_0x10
+// @field Unknown +0x14 uint8_t field_0x14
+// @field Unknown +0x16 uint8_t field_0x16
+// @field Unknown +0x18 float field_0x18
+// @field Unknown +0x1C float field_0x1c
+// @field Unknown +0x20 float field_0x20
+// @field Unknown +0x24 float field_0x24
+// @field Unknown +0x28 float field_0x28
+// @field Unknown +0x2C float field_0x2c
+void fn_004CE040(void* self, void* src) {
+    // MSVC SEH frame and _invalid_parameter debug checks are omitted.
+    lift_field<uint32_t>(self, 0x10) = lift_field<uint32_t>(src, 0x184);
+    ext_0050BE20(self);
+
+    // Local vector: vec[0] = proxy slot (unused), vec[1]=first, vec[2]=last, vec[3]=end.
+    uint32_t vec[4] = {0, 0, 0, 0};
+    void* resolver = ext_00660A50(static_cast<uint8_t*>(src) + 0x16C, &vec[1], 0);
+    ext_004C6B10(resolver);
+    if (vec[1] > vec[2]) {
+        invalid_parameter();
+    }
+
+    uint32_t prev = 0;        // previously selected entry (the 0x10 local)
+    uint32_t cur = vec[2];    // cursor, walks backwards from last to first
+
+    for (;;) {
+        const uint32_t first = vec[1];
+        if (cur == first) {
+            break;
+        }
+        const uint32_t last = vec[2];
+        const uint32_t count = static_cast<uint32_t>(static_cast<int32_t>(last - first) >> 2);
+
+        if (lift_field<uint32_t>(self, 0x10) == 3 && prev == 0 && first != 0 && count > 1) {
+            prev = M32(cur, -4);
+            cur -= 4;
+        }
+
+        uint32_t entry = M32(cur, -4);
+        if (M32(entry, 0x158) == 0) {
+            cur -= 4;
+            continue;
+        }
+
+        if (lift_field<uint32_t>(self, 0x10) == 4 && prev == 0 && first != 0 && count > 1) {
+            prev = M32(cur, -4);
+            cur -= 4;
+        }
+
+        if (cur == first) {
+            break;
+        }
+        entry = M32(cur, -4);
+        if (M32(entry, 0x158) == 0) {
+            break;
+        }
+
+        ext_00528BB0(P(entry + 0x0C), 0x20, 0);
+
+        // std::string key(msg); dispatch; dtor (MSVC std::string via IAT slots)
+        alignas(8) uint8_t keyStr[0x20] = {};
+        const char* msg = reinterpret_cast<const char*>(
+            static_cast<uintptr_t>(static_cast<uint32_t>(mem_00A9F1E8)));
+        reinterpret_cast<StrCtorFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FE4)))(
+            keyStr, msg);
+        const uint32_t res = V32(ext_004CDF40(keyStr, nullptr, true));
+        reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FF4)))(
+            keyStr);
+
+        if (lift_field<uint32_t>(self, 0x10) == 3 && prev != 0) {
+            ext_00587450(P(res), M32(prev, 0x20C));
+
+            const uint32_t g = static_cast<uint32_t>(mem_00B40640);
+            const uint32_t vptr1 = M32(prev, 4);
+            const uint32_t fn1 = M32(vptr1, 0x14);
+            const uint32_t x = reinterpret_cast<ThisCall2>(static_cast<uintptr_t>(fn1))(
+                P(prev + 4), g, g);
+
+            const uint32_t vptr2 = M32(res, 4);
+            const uint32_t fn2 = M32(vptr2, 0);
+            reinterpret_cast<ThisCall2>(static_cast<uintptr_t>(fn2))(P(res + 4), 0, x);
+        } else {
+            M32(res, 0x228) = prev;
+        }
+
+        M32(res, 0x22C) = entry;
+        lift_field<uint8_t>(P(res), 0x178) = 0;
+
+        ext_005EB9E0(P(res), 0, static_cast<uint32_t>(mem_00B40640));
+
+        uint32_t resVal = res;
+        ext_0041A920(self, &resVal);
+
+        cur -= 4;
+    }
+
+    // Common tail: copy geometry from source, clear flag, free the local vector buffer.
+    const float* a = static_cast<const float*>(ext_004CA3B0(src));
+    lift_field<float>(self, 0x18) = a[0];
+    lift_field<float>(self, 0x1C) = a[1];
+    lift_field<float>(self, 0x20) = a[2];
+
+    const float* b = static_cast<const float*>(ext_004CA3C0(src));
+    lift_field<float>(self, 0x24) = b[0];
+    lift_field<float>(self, 0x28) = b[1];
+    lift_field<float>(self, 0x2C) = b[2];
+
+    lift_field<uint8_t>(self, 0x16) = lift_field<uint8_t>(src, 0x1A0);
+    lift_field<uint8_t>(self, 0x14) = 0;
+
+    if (vec[1] != 0) {
+        ext_006A5C5C(P(vec[1]));
+    }
+}
+} // namespace lift_004CE040
