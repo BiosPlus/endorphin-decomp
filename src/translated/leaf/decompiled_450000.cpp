@@ -7708,3 +7708,60 @@ void* __thiscall fn_0045A8C0(void* self, std::uint32_t arg0, void* arg1, std::ui
     return self;
 }
 } // namespace lift_0045A8C0
+
+// [0x00453BC0]
+namespace lift_00453BC0 {
+extern void* __thiscall ext_0044DA40(void* self);
+extern void* __thiscall ext_0044DA90(void* self);
+extern void __thiscall ext_005AA8D0(void* self, const void* src);
+extern void __thiscall ext_00452E20(void* self);
+
+// @name assignSelectedItemAndRefreshListBoxes
+// @summary Fetches selected items from two list boxes, assigns the second's vfunc+0x24 result to the first via ext_005AA8D0, and refreshes the list boxes.
+void fn_00453BC0(void* self) {
+    void* first = ext_0044DA40(self);
+    void* second = ext_0044DA90(self);
+    if (!first || !second) {
+        return;
+    }
+
+    void** vtable = lift_field<void**>(second, 0x00);
+    auto get_src = reinterpret_cast<const void*(__thiscall*)(void*)>(vtable[0x24 / sizeof(void*)]);
+    const void* src = get_src(second);
+
+    ext_005AA8D0(first, src);
+    ext_00452E20(self);
+}
+} // namespace lift_00453BC0
+
+// [0x00453C00]
+namespace lift_00453C00 {
+extern void* ext_0044DA40(void* self);
+extern void __thiscall ext_005AA8D0(void* self, const void* src);
+extern void __thiscall ext_00452E20(void* self);
+
+extern int mem_00924FE4; // MSVCP80 std::basic_string<char>::basic_string(const char*)
+extern int mem_00924FF4; // MSVCP80 std::basic_string<char>::~basic_string()
+
+using StringCtorCStrFn = void(__thiscall*)(void* self, const char* str);
+using StringDtorFn     = void(__thiscall*)(void* self);
+
+// @name resetSelectedItemAndRefreshListBoxes
+// @summary Gets the selected item via ext_0044DA40; if non-null, assigns a default string via ext_005AA8D0 and refreshes the list boxes via ext_00452E20.
+void __thiscall fn_00453C00(void* self) {
+    void* item = ext_0044DA40(self);
+    if (!item) {
+        return;
+    }
+
+    alignas(4) uint8_t temp[0x1C];
+    auto ctor = *reinterpret_cast<StringCtorCStrFn*>(&mem_00924FE4);
+    auto dtor = *reinterpret_cast<StringDtorFn*>(&mem_00924FF4);
+
+    ctor(temp, reinterpret_cast<const char*>(0x00928B5D));
+    ext_005AA8D0(item, temp);
+    dtor(temp);
+
+    ext_00452E20(self);
+}
+} // namespace lift_00453C00
