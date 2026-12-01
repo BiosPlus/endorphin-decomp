@@ -5909,3 +5909,57 @@ void fn_0086EC60(const uint32_t* arg0, uint32_t* arg1, uint32_t arg2, const void
     }
 }
 } // namespace lift_0086EC60
+
+// [0x0086EAF0]
+namespace lift_0086EAF0 {
+void ext_0086B200(void* self);
+void ext_0086B850(const void* src, void* dst);
+void ext_0086B510(void* a, void* b, void* c);
+void ext_0086B220(void* src, void* dst);
+void ext_0086B180(void* self);
+
+// @name ec_gf2_point_add_0086EAF0
+// @summary Adds two GF(2^158) elliptic curve points in affine coordinates (x, y) using a curve parameter.
+
+void fn_0086EAF0(const void* arg1, void* arg2, const void* arg3) {
+    alignas(4) uint8_t buf[0x64];
+    auto* dw = reinterpret_cast<uint32_t*>(buf);
+    const auto* p1 = reinterpret_cast<const uint32_t*>(arg1);
+    auto* p2 = reinterpret_cast<uint32_t*>(arg2);
+    const auto* curve = reinterpret_cast<const uint8_t*>(arg3);
+
+    ext_0086B200(buf + 0x28);
+    ext_0086B200(buf + 0x40);
+
+    for (int i = 0; i < 5; ++i) {
+        dw[10 + i] = p2[i] ^ p1[i];
+        dw[15 + i] = p2[5 + i] ^ p1[5 + i];
+    }
+
+    ext_0086B850(buf + 0x28, buf + 0x50);
+    ext_0086B510(buf + 0x58, buf + 0x44, buf + 0x1c);
+    ext_0086B220(buf + 0x20, buf + 0x0c);
+    ext_0086B180(buf + 0x08);
+
+    if (*reinterpret_cast<const uint16_t*>(curve) != 0) {
+        for (int i = 0; i < 5; ++i) {
+            uint32_t c = *reinterpret_cast<const uint32_t*>(curve + 2 + 4 * i);
+            p2[i] = c ^ p2[i] ^ p1[i] ^ dw[0 + i] ^ dw[5 + i];
+        }
+    } else {
+        for (int i = 0; i < 5; ++i) {
+            p2[i] = p2[i] ^ p1[i] ^ dw[0 + i] ^ dw[5 + i];
+        }
+    }
+
+    for (int i = 0; i < 5; ++i) {
+        dw[10 + i] = p2[i] ^ p1[i];
+    }
+
+    ext_0086B510(buf + 0x28, buf + 0x14, buf + 0x00);
+
+    for (int i = 0; i < 5; ++i) {
+        p2[5 + i] = p1[5 + i] ^ dw[0 + i] ^ p2[i];
+    }
+}
+} // namespace lift_0086EAF0
