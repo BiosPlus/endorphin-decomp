@@ -2323,3 +2323,93 @@ extern uint8_t __thiscall fn_0075C4F0(void* self, void* arg1) {
     return 1;
 }
 } // namespace lift_0075C4F0
+
+// [0x0075FE30]
+namespace lift_0075FE30 {
+// @name serializeChannelData_0075FE30
+// @summary Serializes channel header, mode, 2D double pairs, and optional int32 array to the output stream.
+// @field Unknown +0xAC void* field_0xAC
+
+
+void __thiscall ext_007275F0(void* self, uint32_t str_va);
+void __thiscall ext_00728410(void* self);
+void __thiscall ext_00727C80(void* self, int32_t val);
+void __thiscall ext_007283B0(void* self);
+uint32_t __thiscall ext_006D8520(void* self);
+void* __thiscall ext_006FDF90(void* self, uint32_t ordinal, uint32_t index);
+void* __thiscall ext_006FC930(void* self);
+void __thiscall ext_007279A0(void* self, uint32_t str_va);
+int32_t __thiscall ext_006D8550(void* self);
+void* __thiscall ext_006D23F0(void* self, uint32_t index);
+void __thiscall ext_00727FE0(void* self, double val);
+void __thiscall ext_007284D0(void* self);
+
+static inline void* get_stream(void* self) {
+    return reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+}
+
+extern uint8_t __thiscall fn_0075FE30(void* self, void* arg0) {
+    ext_007275F0(get_stream(self), 0x00AAE0F4u);
+    ext_00728410(get_stream(self));
+    ext_007275F0(get_stream(self), 0x00AACD0Cu);
+    ext_00727C80(get_stream(self), 0xF0);
+    ext_007283B0(get_stream(self));
+
+    uint32_t vec_ptr = ext_006D8520(arg0);
+    uint32_t mode = 0;
+    if (ext_006FDF90(arg0, 0, 5) != nullptr) {
+        void* entry = ext_006FDF90(arg0, 0, 5);
+        void* data = ext_006FC930(entry);
+        mode = *reinterpret_cast<uint32_t*>(data);
+    }
+
+    if (vec_ptr == 0 || (mode != 1 && mode != 2)) {
+        ext_007275F0(get_stream(self), 0x00AADC2Cu);
+        ext_007279A0(get_stream(self), 0x00AAEB2Cu);
+        ext_007283B0(get_stream(self));
+    } else if (mode == 1) {
+        ext_007275F0(get_stream(self), 0x00AADC2Cu);
+        ext_007279A0(get_stream(self), 0x00AADFE0u);
+        ext_007283B0(get_stream(self));
+    } else {
+        ext_007275F0(get_stream(self), 0x00AADC2Cu);
+        ext_007279A0(get_stream(self), 0x00AADFD4u);
+        ext_007283B0(get_stream(self));
+
+        int32_t count = ext_006D8550(arg0);
+        ext_007275F0(get_stream(self), 0x00AAE03Cu);
+
+        if (count > 0) {
+            uint8_t* ptr = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(vec_ptr));
+            for (int32_t i = count; i > 0; --i) {
+                double* d0 = reinterpret_cast<double*>(ext_006D23F0(ptr, 0));
+                ext_00727FE0(get_stream(self), *d0);
+                double* d1 = reinterpret_cast<double*>(ext_006D23F0(ptr, 1));
+                ext_00727FE0(get_stream(self), *d1);
+                ptr += 0x10;
+            }
+        }
+        ext_007283B0(get_stream(self));
+
+        if (mode == 2) {
+            void* entry = ext_006FDF90(arg0, 0, 5);
+            void* data = ext_006FC930(entry);
+            int32_t n = lift_field<int32_t>(data, 0x20);
+            if (n != 0) {
+                ext_007275F0(get_stream(self), 0x00AAE048u);
+                for (int32_t i = 0; i < n; ++i) {
+                    void* e = ext_006FDF90(arg0, 0, 5);
+                    void* d = ext_006FC930(e);
+                    int32_t* arr = lift_field<int32_t*>(d, 0x30);
+                    ext_00727C80(get_stream(self), arr[i]);
+                }
+                ext_007283B0(get_stream(self));
+            }
+        }
+    }
+
+    ext_007284D0(get_stream(self));
+    ext_007283B0(get_stream(self));
+    return 1;
+}
+} // namespace lift_0075FE30
