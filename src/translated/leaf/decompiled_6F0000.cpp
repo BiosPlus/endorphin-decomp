@@ -6399,3 +6399,18 @@ void fn_006FE020(void* self, void* arg) {
     }
 }
 } // namespace lift_006FE020
+
+// [0x006FE010] sub_006FE010 (16 bytes)
+namespace lift_006FE010 {
+// Known callee 0x006FE020: Unknown::rebuildChildArray (Destroys the existing children, then for each of N source entries allocates a 0x1C-byte child, deep-copies its slots and appends it to the child array at +0x10.)
+extern void ext_006FE020(void* self, void* arg);
+
+// @name Unknown::rebuildChildArrayForwarder_006FE010
+// @class Unknown
+// @summary Forwards its first stack argument to Unknown::rebuildChildArray (006FE020) with the same this pointer, then returns.
+void fn_006FE010(void* self, void* arg) {
+    // Original: mov eax,[esp+4]; push eax; call 006FE020; ret 8.
+    // The second stack word popped by "ret 8" is never read, so it is not modelled.
+    ext_006FE020(self, arg);
+}
+} // namespace lift_006FE010
