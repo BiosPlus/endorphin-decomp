@@ -8,7 +8,7 @@
 // Recovered field layout for FormatSpec:
 namespace lifted_layout {
 struct FormatSpec_Fields {
-    // +0x4   uint32_t                 flags  (evidence: 0x008104C0)
+    // +0x4   uint32_t                 flags  (evidence: 0x008104C0, 0x00810600)
     // +0x8   int32_t                  width  (evidence: 0x008104C0)
     // +0xC   int32_t                  precision  (evidence: 0x008104C0)
     // +0x10  int32_t                  base  (evidence: 0x008104C0)

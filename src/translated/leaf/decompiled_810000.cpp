@@ -782,3 +782,34 @@ extern void fn_008104C0(void* p, uint32_t valLo) {
     ext_0080F070(out, valLo, 0u, flags, width, precision, base);
 }
 } // namespace lift_008104C0
+
+// [0x00810600] sub_00810600 (89 bytes)
+namespace lift_00810600 {
+// Known callee 0x0080F070: FormatInteger64 (Formats a 64-bit (or 32-bit) integer in a given base with width, precision, sign, prefix, and grouping flags to a character-output callback.)
+extern void ext_0080F070(void* out, uint32_t valLo, uint32_t valHi, uint32_t flags, int32_t width, int32_t precision, int32_t base);
+extern const char mem_0099F050[];
+
+// @name FormatIntegerOrNil
+// @class FormatCtx
+// @summary Formats a 32-bit value via ext_0080F070 (base 16, precision -1, width 10, flags from spec); when value is zero, emits the "(nil)" string char-by-char through the output object's vtable[0] callback.
+// @field FormatCtx +0x00 void* out
+// @field FormatCtx +0x04 void* spec
+// @field FormatSpec +0x04 uint32_t flags
+void fn_00810600(void* ctx, uint32_t value) {
+    if (value == 0) {
+        using PutFn = void (*)(void*, int);
+        void* out = lift_field<void*>(ctx, 0);
+        PutFn put = *reinterpret_cast<PutFn*>(out);
+        for (const char* s = mem_0099F050; *s != '\0'; ++s) {
+            put(out, static_cast<int>(*s));
+        }
+        return;
+    }
+
+    void* out = lift_field<void*>(ctx, 0);
+    void* spec = lift_field<void*>(ctx, 4);
+    uint32_t flags = lift_field<uint32_t>(spec, 4) | 0x6010u;
+    uint32_t hi = (static_cast<int32_t>(value) < 0) ? 0xFFFFFFFFu : 0u;
+    ext_0080F070(out, value, hi, flags, 10, -1, 16);
+}
+} // namespace lift_00810600
