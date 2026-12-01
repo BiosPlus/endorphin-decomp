@@ -4,6 +4,7 @@
 #include <cstdarg>
 #include <string>
 #include <cstring>
+#include <algorithm>
 
 // [0x006AD0A0] sub_006AD0A0 (17 bytes)
 namespace lift_006AD0A0 {
@@ -7224,3 +7225,91 @@ uint32_t __thiscall fn_006A4380(void* self, void* out_vec) {
     return status == 0 ? 1u : 0u;
 }
 } // namespace lift_006A4380
+
+// [0x006A3760]
+namespace lift_006A3760 {
+// @name computeLicenseKeyXor
+// @summary Computes a 32-byte key by XORing a string at +0x1C with either HASP dongle memory or a string at +0x38, and writes it to out_vec.
+// @field LicenseInfo +0x1C char[28] field_0x1C
+// @field LicenseInfo +0x38 char[28] field_0x38
+// @field LicenseInfo +0x54 uint8_t use_hasp_dongle
+
+extern void* __cdecl ext_006A4010(void* out_vec);
+extern uint32_t __thiscall ext_006A4380(void* self, void* out_vec);
+extern void __cdecl ext_006A5C5C(void* ptr);
+extern void __thiscall ext_006A3500(void* self, void* iter_cont, uint8_t* where_ptr,
+                                         const uint8_t* first, const uint8_t* last, uint32_t iter_tag);
+
+extern uint32_t mem_00924FE0;
+extern uint32_t mem_00924FF4;
+extern const char* mem_00925134;
+extern const char* mem_009251EC;
+
+namespace {
+struct MsvcString {
+    uint32_t allocator_proxy;
+    union {
+        char buf[16];
+        const char* ptr;
+    } bx;
+    uint32_t size;
+    uint32_t res;
+
+    const char* c_str() const {
+        return (res >= 16) ? bx.ptr : bx.buf;
+    }
+};
+
+struct MsvcVectorU8 {
+    uint32_t allocator_proxy;
+    uint8_t* first;
+    uint8_t* last;
+    uint8_t* end;
+};
+} // namespace
+
+extern void __cdecl fn_006A3760(void* arg0, void* out_vec) {
+    (void)mem_00924FE0;
+    (void)mem_00924FF4;
+    (void)mem_00925134;
+    (void)mem_009251EC;
+
+    const auto* str1 = reinterpret_cast<const MsvcString*>(reinterpret_cast<const uint8_t*>(arg0) + 0x1C);
+    uint8_t buf1[32] = {};
+    uint32_t len1 = std::min<uint32_t>(str1->size, 32);
+    if (len1 > 0) {
+        std::memcpy(buf1, str1->c_str(), len1);
+    }
+
+    uint8_t buf2[32] = {};
+    uint8_t use_dongle = lift_field<uint8_t>(arg0, 0x54);
+    if (use_dongle != 0) {
+        MsvcVectorU8 vec = {};
+        void* dongle = ext_006A4010(&vec);
+        uint32_t ok = ext_006A4380(dongle, &vec);
+        if (static_cast<uint8_t>(ok) != 0 && vec.first != nullptr && (vec.last - vec.first) == 32) {
+            std::memcpy(buf2, vec.first, 32);
+        }
+        if (vec.first != nullptr) {
+            ext_006A5C5C(vec.first);
+        }
+    } else {
+        const auto* str2 = reinterpret_cast<const MsvcString*>(reinterpret_cast<const uint8_t*>(arg0) + 0x38);
+        uint32_t len2 = std::min<uint32_t>(str2->size, 32);
+        if (len2 > 0) {
+            std::memcpy(buf2, str2->c_str(), len2);
+        }
+    }
+
+    uint8_t xored[32];
+    for (int i = 0; i < 32; ++i) {
+        xored[i] = buf1[i] ^ buf2[i];
+    }
+
+    auto* out = reinterpret_cast<MsvcVectorU8*>(out_vec);
+    out->last = out->first;
+
+    uint32_t iter_cont[2] = {};
+    ext_006A3500(out, iter_cont, out->first, xored, xored + 32, 0);
+}
+} // namespace lift_006A3760
