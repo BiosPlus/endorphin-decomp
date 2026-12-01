@@ -5130,3 +5130,104 @@ void fn_007D5490(float* dst, float min_val, float dt, const float* linear_vel, c
     }
 }
 } // namespace lift_007D5490
+
+// [0x007D7700]
+namespace lift_007D7700 {
+// @name allocatePhysicsBuffers
+// @summary Allocates and partitions a 64-byte-aligned memory chunk into two buffer descriptor structs.
+// @field BufferDesc1 +0x00 int32_t field_0x00
+// @field BufferDesc1 +0x04 int32_t field_0x04
+// @field BufferDesc1 +0x08 int32_t field_0x08
+// @field BufferDesc1 +0x0c int32_t field_0x0c
+// @field BufferDesc1 +0x10 int32_t field_0x10
+// @field BufferDesc1 +0x14 int32_t field_0x14
+// @field BufferDesc1 +0x18 int32_t field_0x18
+// @field BufferDesc1 +0x1c int32_t field_0x1c
+// @field BufferDesc1 +0x20 int32_t field_0x20
+// @field BufferDesc1 +0x24 int32_t field_0x24
+// @field BufferDesc1 +0x28 int32_t field_0x28
+// @field BufferDesc1 +0x2c int32_t field_0x2c
+// @field BufferDesc2 +0x04 int32_t field_0x04
+// @field BufferDesc2 +0x08 int32_t field_0x08
+// @field BufferDesc2 +0x0c int32_t field_0x0c
+// @field BufferDesc2 +0x10 int32_t field_0x10
+// @field BufferDesc2 +0x14 int32_t field_0x14
+// @field BufferDesc2 +0x18 int32_t field_0x18
+// @field BufferDesc2 +0x1c int32_t field_0x1c
+// @field BufferDesc2 +0x20 int32_t field_0x20
+// @field BufferDesc2 +0x24 int32_t field_0x24
+// @field BufferDesc2 +0x2c int32_t field_0x2c
+// @field BufferDesc2 +0x30 int32_t field_0x30
+// @field BufferDesc2 +0x34 int32_t field_0x34
+
+
+extern void* ext_007D62D0(void* self, int32_t new_size);
+extern int32_t ext_007D7190(int32_t* counter, int32_t bias, int32_t limit, int32_t delta, int32_t reportArg);
+
+static inline int32_t align64(int32_t val) {
+    int32_t rem = val & 0x3f;
+    return (rem == 0) ? val : (val + 0x40 - rem);
+}
+
+static inline int32_t align16_signed(int32_t val) {
+    int32_t rem = val % 16;
+    return (rem == 0) ? val : (val - rem + 16);
+}
+
+extern int32_t sub_007D7700(
+    void* out1,
+    void* out2,
+    int32_t* outBase,
+    void* chunk,
+    int32_t n5,
+    int32_t n6,
+    int32_t n7,
+    int32_t n8,
+    int32_t reportArg)
+{
+    int32_t s1 = align64(4 * n5);
+    int32_t s2 = align64(4 * n7);
+    int32_t s3 = align64((n6 / 4) << 4);
+    int32_t s4 = align64(4 * n8);
+    int32_t s5 = s2;
+    int32_t s6 = align64(48 * n7);
+    int32_t s7 = align64(32 * n7);
+    int32_t s8 = s4;
+
+    int32_t totalSize = s1 + s2 + s3 + s4 + s5 + s6 + s7 + s8;
+    int32_t base = static_cast<int32_t>(reinterpret_cast<uintptr_t>(ext_007D62D0(chunk, totalSize)));
+    *outBase = base;
+
+    int32_t cursor = 0;
+
+    lift_field<int32_t>(out1, 0x18) = ext_007D7190(&cursor, base, totalSize, s1, reportArg);
+    lift_field<int32_t>(out1, 0x0c) = ext_007D7190(&cursor, base, totalSize, s2, reportArg);
+    lift_field<int32_t>(out1, 0x00) = ext_007D7190(&cursor, base, totalSize, s3, reportArg);
+    lift_field<int32_t>(out1, 0x24) = ext_007D7190(&cursor, base, totalSize, s4, reportArg);
+
+    lift_field<int32_t>(out1, 0x14) = n7;
+    lift_field<int32_t>(out1, 0x20) = n5;
+    lift_field<int32_t>(out1, 0x08) = align16_signed(n6);
+    lift_field<int32_t>(out1, 0x1c) = 0;
+    lift_field<int32_t>(out1, 0x10) = 0;
+    lift_field<int32_t>(out1, 0x04) = 0;
+    lift_field<int32_t>(out1, 0x2c) = n8;
+    lift_field<int32_t>(out1, 0x28) = n8;
+
+    lift_field<int32_t>(out2, 0x04) = ext_007D7190(&cursor, base, totalSize, s5, reportArg);
+    lift_field<int32_t>(out2, 0x1c) = ext_007D7190(&cursor, base, totalSize, s6, reportArg);
+    lift_field<int32_t>(out2, 0x10) = ext_007D7190(&cursor, base, totalSize, s7, reportArg);
+    lift_field<int32_t>(out2, 0x2c) = ext_007D7190(&cursor, base, totalSize, s8, reportArg);
+
+    lift_field<int32_t>(out2, 0x0c) = n7;
+    lift_field<int32_t>(out2, 0x24) = n7;
+    lift_field<int32_t>(out2, 0x18) = n7;
+    lift_field<int32_t>(out2, 0x34) = n8;
+    lift_field<int32_t>(out2, 0x08) = 0;
+    lift_field<int32_t>(out2, 0x20) = 0;
+    lift_field<int32_t>(out2, 0x14) = 0;
+    lift_field<int32_t>(out2, 0x30) = 0;
+
+    return 0;
+}
+} // namespace lift_007D7700
