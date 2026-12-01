@@ -4281,3 +4281,182 @@ void fn_004DA510(void* self) {
     }
 }
 } // namespace lift_004DA510
+
+// [0x004DB940]
+namespace lift_004DB940 {
+// @name Unknown::rebuildCharacterImportRecords_004DB940
+// @class Unknown
+// @summary Fetches the static object, forwards the "CharacterImport" key plus arg through ext_00669AD0 into a local string, sends the subobject's pair of vtable values into ext_00586300, runs the two sync helpers, and if the 28-byte string vector at +0x170 is non-empty rebuilds it through ext_004DB070; always tears down the helper and the local string.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x170 void* field_0x170
+// @field Unknown +0x174 void* field_0x174
+// @field Unknown +0x19C void* field_0x19C
+
+// Known callee 0x006690D0: getStaticObject_00B59548
+extern void* __cdecl ext_006690D0(void);
+// Known callee 0x00669AD0: Unknown::forwardTo_00669140 (returns arg1)
+extern void* __thiscall ext_00669AD0(void* self, void* arg1, void* arg2, uint32_t arg3);
+// Known callee 0x00669180: Unknown::copyIndexed3EntryString_00669180
+extern void __thiscall ext_00669180(void* self, void* out, void* tmp);
+// Known callee 0x00586300: Node::sub_00586300
+extern void __thiscall ext_00586300(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2);
+// Known callee 0x004C0340: SetGlobalObjectFlag4IfPresent
+extern void __thiscall ext_004C0340(void* self);
+// Known callee 0x004D3E40: Unknown::syncTwoRecordStrings_004D3E40
+extern void __thiscall ext_004D3E40(void* self);
+// Known callee 0x00594000: sub_00594000 (cdecl, one stack arg ignored, returns int32)
+extern int32_t __cdecl ext_00594000(void* arg);
+// Known callee 0x00594640: sub_00594640 (member forwarding thunk)
+extern void* __thiscall ext_00594640(void* self);
+// Known callee 0x004DB070: Unknown::rebuildFromNamedObject_004DB070
+extern void __thiscall ext_004DB070(void* self, void* arg1);
+// Known callee 0x0065C660: sub_0065C660 (stores mem_00928E8C into +0x0)
+extern void __thiscall ext_0065C660(void* self);
+
+// MSVCP80 std::basic_string<char> IAT slots (thiscall), via slot values.
+extern int mem_00924FE8;   // string()
+extern int mem_00924FE4;   // string(const char*)
+extern int mem_00924FDC;   // string::operator=(const string&)
+extern int mem_00924FF4;   // ~string()
+extern int mem_00924FF0;   // string::c_str()
+extern int mem_00924FEC;   // string::empty()
+extern int mem_00924ECC;   // operator+(const string&, const char*)
+extern int mem_00924FD0;   // operator+(const string&, const string&)
+extern int mem_00925134;   // MSVCR80 _invalid_parameter_noinfo
+extern int mem_0093EB48;   // helper object method slot
+
+// Data
+extern int mem_00A34644;   // global const char* (pointer value)
+extern int mem_00B40640;   // global object pointer value
+extern const char mem_0092FABC[];  // "CharacterImport"
+extern const char mem_0092B4B0[];  // "\\"
+extern const char mem_0092AB70[];  // "."
+extern uint8_t mem_00B59208[];     // global std::string constant
+
+namespace lift_004DB940 {
+
+constexpr bool kAltFunclet = false; // 4DB9DC..4DBAAE is only entered via an EH funclet; the normal path jumps over it (4DB9D7)
+
+inline void* as_ptr(uint32_t v) { return reinterpret_cast<void*>(static_cast<uintptr_t>(v)); }
+inline uint32_t slot_value(int v) { return static_cast<uint32_t>(v); }
+
+inline void str_default(void* s) {
+    reinterpret_cast<void (*)(void*)>(as_ptr(slot_value(mem_00924FE8)))(s);
+}
+inline void str_from_cstr(void* s, const char* c) {
+    reinterpret_cast<void (*)(void*, const char*)>(as_ptr(slot_value(mem_00924FE4)))(s, c);
+}
+inline void str_assign(void* dst, void* src) {
+    reinterpret_cast<void* (*)(void*, void*)>(as_ptr(slot_value(mem_00924FDC)))(dst, src);
+}
+inline void str_dtor(void* s) {
+    reinterpret_cast<void (*)(void*)>(as_ptr(slot_value(mem_00924FF4)))(s);
+}
+inline const char* str_c_str(void* s) {
+    return reinterpret_cast<const char* (*)(void*)>(as_ptr(slot_value(mem_00924FF0)))(s);
+}
+inline bool str_empty(void* s) {
+    return reinterpret_cast<bool (*)(void*)>(as_ptr(slot_value(mem_00924FEC)))(s);
+}
+// hidden return pointer convention: out is first, result is out
+inline void* str_concat_cstr(void* out, void* lhs, const char* rhs) {
+    reinterpret_cast<void (*)(void*, void*, const char*)>(as_ptr(slot_value(mem_00924ECC)))(out, lhs, rhs);
+    return out;
+}
+inline void* str_concat_str(void* out, void* lhs, void* rhs) {
+    reinterpret_cast<void (*)(void*, void*, void*)>(as_ptr(slot_value(mem_00924FD0)))(out, lhs, rhs);
+    return out;
+}
+inline void invalid_parameter_noinfo() {
+    reinterpret_cast<void (*)(void)>(as_ptr(slot_value(mem_00925134)))();
+}
+
+} // namespace lift_004DB940
+
+void __thiscall fn_004DB940(void* self, void* arg) {
+    using namespace lift_004DB940;
+
+    alignas(8) uint8_t str1[0x1C];     // [ebp+0x1C]
+    alignas(8) uint8_t str_tmp[0x1C];  // [ebp+0x38]
+    alignas(8) uint8_t str_out[0x1C];  // [ebp+0x00]
+    void* helper[4];                   // [ebp+0x5C]: vtable, subobject, 0, 0
+
+    void* static_obj = ext_006690D0();
+
+    str_default(str1);
+    str_from_cstr(str_tmp, mem_0092FABC);
+    void* fwd = ext_00669AD0(static_obj, str_out, str_tmp, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg)));
+    str_assign(str1, fwd);
+    str_dtor(str_out);
+    str_dtor(str_tmp);
+
+    if (kAltFunclet) {
+        alignas(8) uint8_t t38[0x1C];
+        alignas(8) uint8_t t80[0x1C];
+        alignas(8) uint8_t t48[0x1C];
+        alignas(8) uint8_t t64[0x1C];
+        alignas(8) uint8_t t2c[0x1C];
+        str_from_cstr(t38, reinterpret_cast<const char*>(as_ptr(slot_value(mem_00A34644))));
+        ext_00669180(static_obj, str_out, t38);
+        str_dtor(t38);
+        void* a = str_concat_cstr(t80, str_out, mem_0092B4B0);
+        void* b = str_concat_str(t48, a, arg);
+        void* c = str_concat_cstr(t64, b, mem_0092AB70);
+        void* d = str_concat_str(t2c, c, static_cast<void*>(mem_00B59208));
+        str_assign(str1, d);
+        str_dtor(t2c);
+        str_dtor(t64);
+        str_dtor(t48);
+        str_dtor(t80);
+        str_dtor(str_out);
+    }
+
+    // 4DBAB3: normal path
+    uint8_t* sub19c = static_cast<uint8_t*>(self) + 0x19C;
+    helper[0] = as_ptr(0x0093EB28u);
+    helper[1] = sub19c;
+    helper[2] = nullptr;
+    helper[3] = nullptr;
+
+    const char* cs = str_c_str(str1);
+    reinterpret_cast<void (*)(void*, const char*, uint32_t)>(as_ptr(slot_value(mem_0093EB48)))(
+        helper, cs, 0u);
+
+    // Subobject at self+4: virtual slot 3 called twice with the global object
+    uint8_t* sub4 = static_cast<uint8_t*>(self) + 0x04;
+    uint32_t gl = slot_value(mem_00B40640);
+    uint32_t vt0 = lift_field<uint32_t>(sub4, 0);
+    uint32_t r1 = reinterpret_cast<uint32_t (*)(void*, uint32_t)>(
+        as_ptr(lift_field<uint32_t>(as_ptr(vt0), 0xC)))(sub4, gl);
+    uint32_t vt1 = lift_field<uint32_t>(sub4, 0);
+    uint32_t r2 = reinterpret_cast<uint32_t (*)(void*, uint32_t)>(
+        as_ptr(lift_field<uint32_t>(as_ptr(vt1), 0xC)))(sub4, gl);
+    ext_00586300(sub19c, 2u, r2, r1);
+
+    ext_004C0340(self);
+    ext_004D3E40(self);
+
+    // Vector<std::string> at +0x170 (begin) / +0x174 (end), 0x1C-byte elements
+    {
+        uint32_t begin = lift_field<uint32_t>(self, 0x170);
+        uint32_t end = lift_field<uint32_t>(self, 0x174);
+        if (begin == 0 || (static_cast<int32_t>(end - begin) / 0x1C) == 0)
+            invalid_parameter_noinfo();
+    }
+
+    if (!str_empty(as_ptr(lift_field<uint32_t>(self, 0x170)))) {
+        uint32_t begin = lift_field<uint32_t>(self, 0x170);
+        uint32_t end = lift_field<uint32_t>(self, 0x174);
+        if (begin == 0 || (static_cast<int32_t>(end - begin) / 0x1C) == 0)
+            invalid_parameter_noinfo();
+
+        int32_t v = ext_00594000(as_ptr(begin));
+        void* thunk = ext_00594640(as_ptr(static_cast<uint32_t>(v)));
+        ext_004DB070(self, thunk);
+    }
+
+    helper[0] = as_ptr(0x0093EB28u);
+    ext_0065C660(helper);
+    str_dtor(str1);
+}
+} // namespace lift_004DB940
