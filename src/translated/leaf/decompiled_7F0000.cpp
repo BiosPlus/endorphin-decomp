@@ -6131,3 +6131,46 @@ float __cdecl sub_007FA560(
     return func(*out_x);
 }
 } // namespace lift_007FA560
+
+// [0x007FAB40]
+namespace lift_007FAB40 {
+// @name LineMinimize
+// @summary Performs 1D line minimization along a direction vector using bracketing and root-finding, updating the point in place and returning the minimum value.
+
+    extern float mem_00B61F7C[];
+    extern float mem_00B61F8C[];
+    extern int32_t mem_00B61F9C;
+    extern uint32_t mem_00B61FA0;
+    extern uint32_t mem_00B61FA4;
+
+    void ext_007F9CE0(int32_t count, float* dst, const float* src);
+    float ext_007FA1B0(float x);
+    float ext_007FA200(float x);
+    void ext_007FA260(float* pa, float* pb, float* pc, float* pd, float* pe, float* pf, float (*fn)(float));
+    float ext_007FA560(float* out_x, float x1, float x2, float x3, float (*func)(float), float (*dfunc)(float), float xacc);
+    void ext_007F9FB0(int32_t count, float* dst, const float* src1, float scale, const float* src2);
+
+float fn_007FAB40(int32_t count, float* p, const float* dir, float tol, uint32_t func_ptr, uint32_t dfunc_ptr) {
+    mem_00B61FA0 = func_ptr;
+    mem_00B61FA4 = dfunc_ptr;
+    mem_00B61F9C = count;
+
+    ext_007F9CE0(count, mem_00B61F7C, p);
+    ext_007F9CE0(count, mem_00B61F8C, dir);
+
+    float ax = 0.0f;
+    float bx = 1.0f;
+    float cx = 0.0f;
+    float fa = 0.0f;
+    float fb = 0.0f;
+    float fc = 0.0f;
+
+    ext_007FA260(&ax, &bx, &cx, &fa, &fb, &fc, ext_007FA1B0);
+
+    float root = bx;
+    float fmin = ext_007FA560(&root, ax, bx, cx, ext_007FA1B0, ext_007FA200, tol);
+
+    ext_007F9FB0(count, p, dir, root, p);
+    return fmin;
+}
+} // namespace lift_007FAB40
