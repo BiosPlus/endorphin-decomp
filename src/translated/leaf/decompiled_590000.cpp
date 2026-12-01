@@ -7306,3 +7306,190 @@ void __thiscall fn_0059C7A0(void* self) {
     ext_0065D110(static_cast<uint8_t*>(self) + 0xfc);
 }
 } // namespace lift_0059C7A0
+
+// [0x0059CC80]
+namespace lift_0059CC80 {
+// @name Unknown::destroy_0059CC80
+// @class Unknown
+// @summary Destructor that resets vtables, clears global state, tears down owned objects, vectors, and trees, and calls base destructors.
+// @field Unknown +0x00 uint32_t vtable_0x00
+// @field Unknown +0x04 uint32_t vtable_0x04
+// @field Unknown +0x08 uint32_t vtable_0x08
+// @field Unknown +0x0c uint32_t vtable_0x0c
+// @field Unknown +0xe8 uint32_t vtable_0xe8
+// @field Unknown +0xfc uint8_t[0x13c] field_0xfc
+// @field Unknown +0x238 uint32_t field_0x238
+// @field Unknown +0x23c uint32_t field_0x23c
+// @field Unknown +0x240 uint32_t field_0x240
+// @field Unknown +0x244 uint32_t field_0x244
+// @field Unknown +0x248 uint32_t field_0x248
+// @field Unknown +0x24c uint8_t[0x0c] field_0x24c
+// @field Unknown +0x258 uint8_t[0x10] field_0x258
+// @field Unknown +0x268 uint32_t field_0x268
+// @field Unknown +0x26c uint32_t field_0x26c
+// @field Unknown +0x270 uint32_t field_0x270
+// @field Unknown +0x274 uint32_t field_0x274
+// @field Unknown +0x278 uint32_t field_0x278
+// @field Unknown +0x27c uint8_t[0x0c] field_0x27c
+// @field Unknown +0x288 uint32_t field_0x288
+// @field Unknown +0x28c uint8_t[0x0c] field_0x28c
+// @field Unknown +0x298 uint8_t[0x14] field_0x298
+// @field Unknown +0x2ac uint32_t field_0x2ac
+// @field Unknown +0x2b0 uint32_t field_0x2b0
+// @field Unknown +0x2b4 uint32_t field_0x2b4
+// @field Unknown +0x2bc uint8_t[0x14] field_0x2bc
+// @field Unknown +0x2d0 uint32_t field_0x2d0
+// @field Unknown +0x2d4 uint32_t field_0x2d4
+// @field Unknown +0x2d8 uint32_t field_0x2d8
+// @field Unknown +0x2dc uint32_t field_0x2dc
+// @field Unknown +0x2f8 uint32_t field_0x2f8
+// @field Unknown +0x300 uint32_t field_0x300
+// @field Unknown +0x304 uint32_t field_0x304
+// @field Unknown +0x308 uint32_t field_0x308
+
+
+extern uint32_t mem_0095dba4;
+extern uint32_t mem_0095db5c;
+extern uint32_t mem_0095db1c;
+extern uint32_t mem_0095dacc;
+extern uint32_t mem_0095daa0;
+extern uint32_t mem_0095da28;
+extern uint32_t mem_0095da20;
+extern uint32_t mem_0095da18;
+extern uint32_t mem_00AEE8A8;
+extern uint32_t mem_00925134;
+extern uint32_t mem_00B40640;
+extern uint32_t mem_00B40644;
+extern uint32_t mem_00B40D08;
+
+void ext_006829D0(uint32_t val);
+void __thiscall ext_0059DBA0(void* self, int32_t arg1);
+void __thiscall ext_0059C770(void* self, int32_t targetStage);
+void ext_006A5C5C(uint32_t ptr);
+void __thiscall ext_006246B0(void* self);
+void* __thiscall ext_005994F0(void* self, void* out, void* firstCont, void* firstNode, void* lastCont, void* lastNode);
+void __thiscall ext_00599210(void* self, void* out, void* firstCont, void* firstNode, void* lastCont, void* lastNode);
+void __thiscall ext_00675650(void* self);
+void __thiscall ext_00493D90(void* self);
+void* __thiscall ext_005AEC70(void* self, void* ret, void* firstCont, void* firstNode, void* lastCont, void* lastNode);
+void __thiscall ext_004E51E0(void* self);
+void __fastcall ext_0065C660(void* self);
+void __thiscall ext_005877B0(void* self);
+
+static void delete_virtual_if_nonnull(uint8_t* base, uint32_t offset) {
+    uint32_t ptr = lift_field<uint32_t>(base, offset);
+    if (ptr != 0) {
+        void* obj = reinterpret_cast<void*>(ptr);
+        uint32_t* vtable = *reinterpret_cast<uint32_t**>(obj);
+        auto dtor = reinterpret_cast<void(__thiscall*)(void*, int32_t)>(vtable[0]);
+        dtor(obj, 1);
+    }
+}
+
+static void free_range_and_zero(uint8_t* base, uint32_t offset) {
+    uint32_t ptr = lift_field<uint32_t>(base, offset);
+    if (ptr != 0) {
+        ext_006A5C5C(ptr);
+    }
+    lift_field<uint32_t>(base, offset) = 0;
+    lift_field<uint32_t>(base, offset + 4) = 0;
+    lift_field<uint32_t>(base, offset + 8) = 0;
+}
+
+void __thiscall fn_0059CC80(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    lift_field<uint32_t>(base, 0x00) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_0095dba4));
+    lift_field<uint32_t>(base, 0x04) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_0095db5c));
+    lift_field<uint32_t>(base, 0x08) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_0095db1c));
+    lift_field<uint32_t>(base, 0x0c) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_0095dacc));
+    lift_field<uint32_t>(base, 0xe8) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_0095daa0));
+
+    mem_00AEE8A8 = 0;
+    ext_006829D0(0);
+
+    uint32_t it = lift_field<uint32_t>(base, 0x23c);
+    uint32_t end = lift_field<uint32_t>(base, 0x240);
+    if (it > end) {
+        reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+    }
+    while (it != lift_field<uint32_t>(base, 0x240)) {
+        uint32_t elem = *reinterpret_cast<uint32_t*>(it);
+        ext_0059DBA0(reinterpret_cast<void*>(elem), 0);
+        it += 4;
+    }
+
+    ext_0059C770(self, 0);
+
+    mem_00B40640 = 0;
+    mem_00B40644 = 0;
+    mem_00B40D08 = 0;
+
+    free_range_and_zero(base, 0x300);
+
+    delete_virtual_if_nonnull(base, 0x2f8);
+    delete_virtual_if_nonnull(base, 0x2dc);
+
+    free_range_and_zero(base, 0x2d0);
+    ext_006246B0(base + 0x2bc);
+
+    uint32_t arr_begin = lift_field<uint32_t>(base, 0x2ac);
+    if (arr_begin != 0) {
+        uint32_t arr_end = lift_field<uint32_t>(base, 0x2b0);
+        for (uint32_t p = arr_begin; p != arr_end; p += 0x168) {
+            void* elem = reinterpret_cast<void*>(p);
+            uint32_t* vtable = *reinterpret_cast<uint32_t**>(elem);
+            auto dtor = reinterpret_cast<void(__thiscall*)(void*, int32_t)>(vtable[0]);
+            dtor(elem, 0);
+        }
+        ext_006A5C5C(arr_begin);
+    }
+    lift_field<uint32_t>(base, 0x2ac) = 0;
+    lift_field<uint32_t>(base, 0x2b0) = 0;
+    lift_field<uint32_t>(base, 0x2b4) = 0;
+    ext_006246B0(base + 0x298);
+
+    uint8_t tree_tmp[8];
+    lift_field<uint32_t>(base, 0x288) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_0095da28));
+    void* tree1 = base + 0x28c;
+    void* head1 = *reinterpret_cast<void**>(base + 0x290);
+    ext_005994F0(tree1, tree_tmp, tree1, *reinterpret_cast<void**>(head1), tree1, head1);
+    ext_006A5C5C(lift_field<uint32_t>(base, 0x290));
+    lift_field<uint32_t>(base, 0x290) = 0;
+    lift_field<uint32_t>(base, 0x294) = 0;
+
+    lift_field<uint32_t>(base, 0x278) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_0095da20));
+    void* tree2 = base + 0x27c;
+    void* head2 = *reinterpret_cast<void**>(base + 0x280);
+    ext_00599210(tree2, tree_tmp, tree2, *reinterpret_cast<void**>(head2), tree2, head2);
+    ext_006A5C5C(lift_field<uint32_t>(base, 0x280));
+    lift_field<uint32_t>(base, 0x280) = 0;
+    lift_field<uint32_t>(base, 0x284) = 0;
+
+    uint32_t obj_274 = lift_field<uint32_t>(base, 0x274);
+    if (obj_274 != 0) {
+        ext_00675650(reinterpret_cast<void*>(obj_274));
+        ext_006A5C5C(obj_274);
+    }
+
+    delete_virtual_if_nonnull(base, 0x270);
+    delete_virtual_if_nonnull(base, 0x26c);
+    delete_virtual_if_nonnull(base, 0x268);
+
+    ext_00493D90(base + 0x258);
+
+    lift_field<uint32_t>(base, 0x248) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_0095da18));
+    void* tree3 = base + 0x24c;
+    void* head3 = *reinterpret_cast<void**>(base + 0x250);
+    ext_005AEC70(tree3, tree_tmp, tree3, *reinterpret_cast<void**>(head3), tree3, head3);
+    ext_006A5C5C(lift_field<uint32_t>(base, 0x250));
+    lift_field<uint32_t>(base, 0x250) = 0;
+    lift_field<uint32_t>(base, 0x254) = 0;
+
+    free_range_and_zero(base, 0x23c);
+
+    ext_004E51E0(base + 0xfc);
+    ext_0065C660(base + 0xe8);
+    ext_005877B0(self);
+}
+} // namespace lift_0059CC80
