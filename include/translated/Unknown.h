@@ -5909,7 +5909,7 @@ struct Unknown_Fields {
     // +0x410 uint8_t                  field_0x410  (evidence: 0x00701480, 0x00703FE0) // CONFLICT: multiple definitions at +0x410
     // +0x414 void*                    containerOwner  (evidence: 0x005720D0) // CONFLICT: multiple definitions at +0x414
     // +0x414 uint32_t                 field_0x414  (evidence: 0x00558C10, 0x005661E0, 0x00566580, 0x0056B930, 0x0056C1F0) // CONFLICT: multiple definitions at +0x414
-    // +0x414 void*                    field_0x414  (evidence: 0x00553640, 0x00553780, 0x005646D0, 0x00571E80) // CONFLICT: multiple definitions at +0x414
+    // +0x414 void*                    field_0x414  (evidence: 0x00553640, 0x00553780, 0x005646D0, 0x00571E80, 0x00583DD0) // CONFLICT: multiple definitions at +0x414
     // +0x414 void*                    hierarchyRoot  (evidence: 0x005788D0) // CONFLICT: multiple definitions at +0x414
     // +0x418 uint32_t                 field_0x418  (evidence: 0x00463970, 0x00463B70, 0x005576F0, 0x00558C10) // CONFLICT: multiple definitions at +0x418
     // +0x418 uint8_t                  field_0x418  (evidence: 0x00417CD0) // CONFLICT: multiple definitions at +0x418
@@ -5974,6 +5974,7 @@ struct Unknown_Fields {
     // +0x464 uint8_t flag_0x464 (set to 1)  (evidence: 0x00532DD0) // CONFLICT: multiple definitions at +0x464
     // +0x464 uint32_t                 field_0x464  (evidence: 0x00406DC0, 0x00558C10) // CONFLICT: multiple definitions at +0x464
     // +0x468 uint32_t                 field_0x468  (evidence: 0x00558C10)
+    // +0x46C float                    field_0x46C  (evidence: 0x00583DD0) // CONFLICT: multiple definitions at +0x46C
     // +0x46C std::string              field_0x46C  (evidence: 0x005702F0) // CONFLICT: multiple definitions at +0x46C
     // +0x46C uint32_t                 field_0x46C  (evidence: 0x004030F0, 0x005609D0) // CONFLICT: multiple definitions at +0x46C
     // +0x46C uint8_t                  field_0x46C  (evidence: 0x00417CD0, 0x0055E750, 0x005654A0, 0x005661E0, 0x00566580, 0x00571880, 0x005796E0, 0x0057AB30, 0x005839A0, 0x00584860) // CONFLICT: multiple definitions at +0x46C
@@ -6192,7 +6193,7 @@ struct Unknown_Fields {
     // +0x5A8 void*                    field_0x5a8  (evidence: 0x005A3DF0) // CONFLICT: multiple definitions at +0x5A8
     // +0x5B0 uint8_t                  subobj_0x5B0  (evidence: 0x005A9970)
     // +0x5B8 HWND                     field_0x5B8  (evidence: 0x00441C10, 0x0044DA40) // CONFLICT: multiple definitions at +0x5B8
-    // +0x5B8 void*                    field_0x5B8  (evidence: 0x00452120, 0x00452D30) // CONFLICT: multiple definitions at +0x5B8
+    // +0x5B8 void*                    field_0x5B8  (evidence: 0x00452120, 0x00452C40, 0x00452D30) // CONFLICT: multiple definitions at +0x5B8
     // +0x5B8 uint32_t                 field_0x5b8  (evidence: 0x00452E20) // CONFLICT: multiple definitions at +0x5B8
     // +0x5BC uint8_t                  field_0x5BC  (evidence: 0x00417CD0) // CONFLICT: multiple definitions at +0x5BC
     // +0x5BC std::uint32_t            subobj_0x5BC_vfptr  (evidence: 0x00417990) // CONFLICT: multiple definitions at +0x5BC
@@ -6228,7 +6229,7 @@ struct Unknown_Fields {
     // +0x610 void                     field_0x610  (evidence: 0x004174F0) // CONFLICT: multiple definitions at +0x610
     // +0x610 std::uint32_t            subobj_0x610_vfptr  (evidence: 0x00417990) // CONFLICT: multiple definitions at +0x610
     // +0x61C uint8_t                  field_0x61C  (evidence: 0x00423260) // CONFLICT: multiple definitions at +0x61C
-    // +0x61C void*                    field_0x61C  (evidence: 0x00452D30) // CONFLICT: multiple definitions at +0x61C
+    // +0x61C void*                    field_0x61C  (evidence: 0x00452C40, 0x00452D30) // CONFLICT: multiple definitions at +0x61C
     // +0x61C uint32_t                 field_0x61c  (evidence: 0x00452E20) // CONFLICT: multiple definitions at +0x61C
     // +0x61C void* hwnd (list box window handle)  (evidence: 0x00451BE0) // CONFLICT: multiple definitions at +0x61C
     // +0x61C HWND                     hwnd  (evidence: 0x00441C10, 0x0044DA90) // CONFLICT: multiple definitions at +0x61C

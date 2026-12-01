@@ -8042,3 +8042,72 @@ void __thiscall fn_00452EA0(void* self) {
     ext_00452830(self);
 }
 } // namespace lift_00452EA0
+
+// [0x00452C40] sub_00452C40 (234 bytes)
+namespace lift_00452C40 {
+extern void __thiscall ext_00450B00(void* self);
+extern void __thiscall ext_00452830(void* self);
+extern intptr_t __thiscall ext_00452100(void* self, intptr_t arg);
+// USER32!SendMessageA IAT slot
+extern int mem_00925694;
+
+typedef intptr_t(__stdcall* SendMessageAFn)(void* hwnd, UINT msg, uintptr_t wparam, intptr_t lparam);
+
+static inline intptr_t send_message(void* hwnd, UINT msg, uintptr_t wparam, intptr_t lparam) {
+    return (*reinterpret_cast<SendMessageAFn*>(&mem_00925694))(hwnd, msg, wparam, lparam);
+}
+
+static inline void* field_ptr_hwnd_0x5B8(void* self) {
+    return *reinterpret_cast<void**>(static_cast<unsigned char*>(self) + 0x5B8);
+}
+
+static inline void* field_ptr_hwnd_0x61C(void* self) {
+    return *reinterpret_cast<void**>(static_cast<unsigned char*>(self) + 0x61C);
+}
+
+// @name Unknown::updateMultiSelectionAndRefreshControls_00452C40
+// @class Unknown
+// @summary Updates multi-selection fields via sub_00450B00 and tail-calls refreshControlEnableStates; includes adjacent 0x00452C50 routine.
+// @field Unknown +0x5B8 void* field_0x5B8
+// @field Unknown +0x61C void* field_0x61C
+[[maybe_unused]] static void __thiscall sub_00452C50(void* self) {
+    int32_t sel = static_cast<int32_t>(send_message(field_ptr_hwnd_0x5B8(self), 0x188, 0, 0));
+    if (sel < 0) {
+        return;
+    }
+    int32_t max_idx = static_cast<int32_t>(send_message(field_ptr_hwnd_0x5B8(self), 0x18B, 0, 0)) - 1;
+    if (sel > max_idx) {
+        return;
+    }
+
+    intptr_t item_data = send_message(field_ptr_hwnd_0x5B8(self), 0x199, static_cast<uintptr_t>(sel), 0);
+    if (item_data != 0) {
+        intptr_t target = ext_00452100(self, item_data);
+        if (target != 0) {
+            int32_t count = static_cast<int32_t>(send_message(field_ptr_hwnd_0x61C(self), 0x18B, 0, 0)) - 1;
+            if (count >= 0) {
+                int32_t i = 0;
+                for (;;) {
+                    intptr_t r = send_message(field_ptr_hwnd_0x61C(self), 0x199, static_cast<uintptr_t>(i), 0);
+                    if (r == target) {
+                        send_message(field_ptr_hwnd_0x61C(self), 0x186, static_cast<uintptr_t>(i), 0);
+                        break;
+                    }
+                    ++i;
+                    count = static_cast<int32_t>(send_message(field_ptr_hwnd_0x61C(self), 0x18B, 0, 0)) - 1;
+                    if (i > count) {
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
+    ext_00452830(self);
+}
+
+void __thiscall fn_00452C40(void* self) {
+    ext_00450B00(self);
+    ext_00452830(self);
+}
+} // namespace lift_00452C40
