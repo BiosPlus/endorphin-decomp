@@ -6750,3 +6750,68 @@ void fn_007C7130(void* self) {
     fn(reinterpret_cast<void*>(arg1), self);
 }
 } // namespace lift_007C7130
+
+// [0x007C38E0] sub_007C38E0 (737 bytes)
+namespace lift_007C38E0 {
+// Slicing-by-4 table lookups (256 x uint32 each), indexed by byte lane.
+extern const uint32_t mem_0099A710[256];
+extern const uint32_t mem_0099AB10[256];
+extern const uint32_t mem_0099AF10[256];
+extern const uint32_t mem_0099B310[256];
+
+// @name crc32Update
+// @summary Table-driven CRC-32 update over a byte buffer (byte head, 32-byte and 4-byte slicing blocks, byte tail); returns the finalized CRC.
+uint32_t fn_007C38E0(uint32_t crc, const uint8_t* buf, uint32_t len) {
+    auto ld = [](const uint8_t* q) -> uint32_t {
+        return uint32_t(q[0]) | (uint32_t(q[1]) << 8) |
+               (uint32_t(q[2]) << 16) | (uint32_t(q[3]) << 24);
+    };
+    // One 32-bit slicing step: combines the four byte lanes of x.
+    auto step = [](uint32_t x) -> uint32_t {
+        return mem_0099B310[x & 0xFF] ^ mem_0099AF10[(x >> 8) & 0xFF] ^
+               mem_0099AB10[(x >> 16) & 0xFF] ^ mem_0099A710[x >> 24];
+    };
+
+    uint32_t c = ~crc;
+    const uint8_t* p = buf;
+    uint32_t n = len;
+
+    // Byte-at-a-time head until p is 4-byte aligned.
+    while (n != 0 && (reinterpret_cast<uintptr_t>(p) & 3) != 0) {
+        c = (c >> 8) ^ mem_0099A710[(c ^ *p) & 0xFF];
+        ++p;
+        --n;
+    }
+
+    // 32-byte blocks (8 words per block, chained through the step function).
+    while (n >= 32) {
+        uint32_t x = c ^ ld(p);
+        x = step(x) ^ ld(p + 4);
+        x = step(x) ^ ld(p + 8);
+        x = step(x) ^ ld(p + 12);
+        x = step(x) ^ ld(p + 16);
+        x = step(x) ^ ld(p + 20);
+        x = step(x) ^ ld(p + 24);
+        x = step(x) ^ ld(p + 28);
+        c = step(x);
+        p += 32;
+        n -= 32;
+    }
+
+    // Remaining 4-byte words.
+    while (n >= 4) {
+        c = step(c ^ ld(p));
+        p += 4;
+        n -= 4;
+    }
+
+    // Byte-at-a-time tail.
+    while (n != 0) {
+        c = (c >> 8) ^ mem_0099A710[(c ^ *p) & 0xFF];
+        ++p;
+        --n;
+    }
+
+    return ~c;
+}
+} // namespace lift_007C38E0
