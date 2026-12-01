@@ -7444,3 +7444,23 @@ uint8_t fn_0078A450(void* self, const char* keyword) {
     return matched;
 }
 } // namespace lift_0078A450
+
+// [0x0078A640] sub_0078A640 (17 bytes)
+namespace lift_0078A640 {
+// Known callee 0x0078A660: Unknown::readChunkedRecords (Reads a linked list of named record chunks from a stream, optionally buffering them, and parses each chunk's opcode table.)
+extern void ext_0078A660();
+// Known callee 0x0078A8B0: Unknown::parseSourceTokens_0078A8B0 (Skips whitespace in the source buffer, scans tokens and dispatches on the stop character; always returns true.)
+extern void ext_0078A8B0();
+
+// @name Unknown::dispatchOnFlag_0078A640
+// @class Unknown
+// @summary Tail-dispatches on the byte flag at self+0x20: nonzero calls ext_0078A660 (readChunkedRecords), zero calls ext_0078A8B0 (parseSourceTokens).
+// @field Unknown +0x20 uint8_t field_0x20
+void fn_0078A640(void* self) {
+    if (lift_field<uint8_t>(self, 0x20) != 0) {
+        ext_0078A660();
+        return;
+    }
+    ext_0078A8B0();
+}
+} // namespace lift_0078A640
