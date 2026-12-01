@@ -8,25 +8,35 @@
 // Recovered field layout for FbxWriter:
 namespace lifted_layout {
 struct FbxWriter_Fields {
-    // +0x4   uint32_t                 field_0x04  (evidence: 0x007254A0)
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x007254A0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 version  (evidence: 0x00724670) // CONFLICT: multiple definitions at +0x4
     // +0x8   int32_t                  field_0x08  (evidence: 0x00725940) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 mode  (evidence: 0x007254A0) // CONFLICT: multiple definitions at +0x8
-    // +0x10  void*                    stream  (evidence: 0x007254A0, 0x00725940)
+    // +0x10  void*                    stream  (evidence: 0x00724670, 0x007254A0, 0x00725940)
     // +0x15  uint8_t                  field_0x15  (evidence: 0x00725940) // CONFLICT: multiple definitions at +0x15
     // +0x15  uint8_t                  isActive  (evidence: 0x00725650) // CONFLICT: multiple definitions at +0x15
+    // +0x15  uint8_t                  isBinary  (evidence: 0x00724670) // CONFLICT: multiple definitions at +0x15
     // +0x15  uint8_t                  isWritingEnabled  (evidence: 0x007254A0) // CONFLICT: multiple definitions at +0x15
-    // +0x17  uint8_t                  field_0x17  (evidence: 0x007254A0)
-    // +0x194 DynArray<uint32_t>       sectionOffsets  (evidence: 0x007254A0)
-    // +0x1AC DynArray<uint32_t>       sectionIds  (evidence: 0x007254A0)
+    // +0x17  uint8_t                  field_0x17  (evidence: 0x007254A0) // CONFLICT: multiple definitions at +0x17
+    // +0x17  uint8_t                  isEncrypted  (evidence: 0x00724670) // CONFLICT: multiple definitions at +0x17
+    // +0xFC  char[]                   filenameObj  (evidence: 0x00724670)
+    // +0x194 DynArray<uint32_t>       sectionOffsets  (evidence: 0x007254A0) // CONFLICT: multiple definitions at +0x194
+    // +0x194 DynamicArray             streamOffsets  (evidence: 0x00724670) // CONFLICT: multiple definitions at +0x194
+    // +0x1AC DynArray<uint32_t>       sectionIds  (evidence: 0x007254A0) // CONFLICT: multiple definitions at +0x1AC
+    // +0x1AC DynamicArray             versions  (evidence: 0x00724670) // CONFLICT: multiple definitions at +0x1AC
     // +0x1BC uint32_t*                sectionIdsData  (evidence: 0x007254A0)
     // +0x1C4 int32_t                  currentSectionIndex  (evidence: 0x007254A0) // CONFLICT: multiple definitions at +0x1C4
     // +0x1C4 int32_t                  field_0x1C4  (evidence: 0x00725940) // CONFLICT: multiple definitions at +0x1C4
+    // +0x1C4 int32_t                  lastInsertResult  (evidence: 0x00724670) // CONFLICT: multiple definitions at +0x1C4
+    // +0x1C8 uint32_t                 headerWrittenFlag  (evidence: 0x00724670) // CONFLICT: multiple definitions at +0x1C8
     // +0x1C8 uint32_t                 isSectionActive  (evidence: 0x007254A0) // CONFLICT: multiple definitions at +0x1C8
     // +0x1C8 int32_t                  state  (evidence: 0x00725940) // CONFLICT: multiple definitions at +0x1C8
     // +0x24C void*                    field_0x24C  (evidence: 0x00725940)
     // +0x25C uint32_t                 field_0x25C  (evidence: 0x00725940)
     // +0x260 uint32_t                 field_0x260  (evidence: 0x00725940)
-    // +0x264 uint32_t                 field_0x264  (evidence: 0x00725940)
-    // +0xEF0 uint8_t[4]               statusSubobject  (evidence: 0x00725650)
+    // +0x264 uint32_t                 currentRecordWord0  (evidence: 0x00724670) // CONFLICT: multiple definitions at +0x264
+    // +0x264 uint32_t                 field_0x264  (evidence: 0x00725940) // CONFLICT: multiple definitions at +0x264
+    // +0xEF0 void*                    errorObj  (evidence: 0x00724670) // CONFLICT: multiple definitions at +0xEF0
+    // +0xEF0 uint8_t[4]               statusSubobject  (evidence: 0x00725650) // CONFLICT: multiple definitions at +0xEF0
 };
 } // namespace lifted_layout

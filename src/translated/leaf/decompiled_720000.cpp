@@ -8355,3 +8355,132 @@ const char* fn_00726550(void* self, const char* path) {
     return ext_006E7460(target_field);
 }
 } // namespace lift_00726550
+
+// [0x00724670]
+namespace lift_00724670 {
+// @name FbxWriter::beginWrite_00724670
+// @class FbxWriter
+// @summary Opens/validates the output stream, writes FBX banner/header and optional encryption wrapper, records stream offset/version, and writes header fields.
+// @field FbxWriter +0x04 uint32_t version
+// @field FbxWriter +0x10 void* stream
+// @field FbxWriter +0x15 uint8_t isBinary
+// @field FbxWriter +0x17 uint8_t isEncrypted
+// @field FbxWriter +0xfc char[] filenameObj
+// @field FbxWriter +0x194 DynamicArray streamOffsets
+// @field FbxWriter +0x1ac DynamicArray versions
+// @field FbxWriter +0x1c4 int32_t lastInsertResult
+// @field FbxWriter +0x1c8 uint32_t headerWrittenFlag
+// @field FbxWriter +0x264 uint32_t currentRecordWord0
+// @field FbxWriter +0xef0 void* errorObj
+
+
+extern void* mem_00AACE50; // "Unable to create file %s"
+extern void* mem_00925218; // MSVCR80!sprintf (IAT slot)
+
+void fn_00724C60(void* self);
+void fn_00724D00(void* self);
+bool __thiscall fn_00724850(void* self, void* cameraInfo);
+void fn_007289E0(void* self);
+void* fn_006A5C62(uint32_t size);
+void* fn_00789810(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint8_t a4);
+void fn_00724E80(void* self, uint32_t* out);
+void* __thiscall fn_0078BA20(void* self, const uint32_t* a1, uint32_t a2, void* a3, uint32_t a4, uint8_t a5);
+void* fn_006E7440(void* self, uint32_t index);
+int32_t __thiscall fn_006D2170(void* self, int32_t index, const void* elem);
+uint8_t fn_00725650(void* self);
+int32_t __fastcall fn_006E7460(void* self);
+void* __thiscall fn_006E7410(void* self, uint32_t arg1, uint32_t arg2);
+
+#define ext_00724C60 fn_00724C60
+#define ext_00724D00 fn_00724D00
+#define ext_00724850 fn_00724850
+#define ext_007289E0 fn_007289E0
+#define ext_006A5C62 fn_006A5C62
+#define ext_00789810 fn_00789810
+#define ext_00724E80 fn_00724E80
+#define ext_0078BA20 fn_0078BA20
+#define ext_006E7440 fn_006E7440
+#define ext_006D2170 fn_006D2170
+#define ext_00725650 fn_00725650
+#define ext_006E7460 fn_006E7460
+#define ext_006E7410 fn_006E7410
+
+extern uint8_t __thiscall fn_00724670(void* self, void* cameraInfo) {
+    void* stream = lift_field<void*>(self, 0x10);
+    auto vtbl = *reinterpret_cast<void***>(stream);
+    auto openCheck = reinterpret_cast<uint8_t(__thiscall*)(void*)>(vtbl[0x2c / sizeof(void*)]);
+    if (!openCheck(stream)) {
+        int32_t filename = ext_006E7460(reinterpret_cast<char*>(self) + 0xfc);
+        char buf[1024];
+        auto sprintf_fn = reinterpret_cast<int(__cdecl*)(char*, const char*, ...)>(mem_00925218);
+        sprintf_fn(buf, reinterpret_cast<const char*>(mem_00AACE50), filename);
+        ext_006E7410(reinterpret_cast<char*>(self) + 0xef0, 4, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(buf)));
+        return 0;
+    }
+
+    if (lift_field<uint8_t>(self, 0x15) != 0) {
+        ext_00724C60(self);
+    } else {
+        ext_00724D00(self);
+    }
+
+    lift_field<uint32_t>(self, 0x1c8) = 1;
+    ext_00724850(self, cameraInfo);
+
+    if (lift_field<uint8_t>(self, 0x15) != 0 && lift_field<uint8_t>(self, 0x17) != 0) {
+        ext_007289E0(self);
+        lift_field<uint32_t>(self, 0x264) = 0;
+
+        void* crcStream = ext_006A5C62(0x418);
+        if (crcStream != nullptr) {
+            crcStream = ext_00789810(
+                crcStream,
+                0,
+                static_cast<uint32_t>(reinterpret_cast<uintptr_t>(lift_field<void*>(self, 0x10))),
+                2,
+                1);
+        }
+        lift_field<void*>(self, 0x10) = crcStream;
+
+        uint32_t key[4];
+        ext_00724E80(self, key);
+
+        stream = lift_field<void*>(self, 0x10);
+        vtbl = *reinterpret_cast<void***>(stream);
+        auto getPos = reinterpret_cast<uint32_t(__thiscall*)(void*)>(vtbl[0x24 / sizeof(void*)]);
+        uint32_t pos = getPos(stream);
+
+        void* encStream = ext_006A5C62(0x1198);
+        if (encStream != nullptr) {
+            encStream = ext_0078BA20(
+                encStream,
+                key,
+                pos,
+                lift_field<void*>(self, 0x10),
+                2,
+                1);
+        }
+        lift_field<void*>(self, 0x10) = encStream;
+    }
+
+    stream = lift_field<void*>(self, 0x10);
+    vtbl = *reinterpret_cast<void***>(stream);
+    auto getStatus = reinterpret_cast<int32_t(__thiscall*)(void*)>(vtbl[0x30 / sizeof(void*)]);
+    if (getStatus(stream) != 0) {
+        ext_006E7440(reinterpret_cast<char*>(self) + 0xef0, 11);
+        return 0;
+    }
+
+    auto getPos2 = reinterpret_cast<uint32_t(__thiscall*)(void*)>(vtbl[0x24 / sizeof(void*)]);
+    uint32_t pos2 = getPos2(stream);
+    void* arr1 = reinterpret_cast<char*>(self) + 0x194;
+    lift_field<int32_t>(self, 0x1c4) = ext_006D2170(arr1, *reinterpret_cast<int32_t*>(arr1), &pos2);
+
+    uint32_t ver = lift_field<uint32_t>(self, 0x4);
+    void* arr2 = reinterpret_cast<char*>(self) + 0x1ac;
+    lift_field<int32_t>(self, 0x1c4) = ext_006D2170(arr2, *reinterpret_cast<int32_t*>(arr2), &ver);
+
+    ext_00725650(self);
+    return 1;
+}
+} // namespace lift_00724670
