@@ -8814,3 +8814,22 @@ bool __thiscall fn_0040CF60(void* self) {
     return result;
 }
 } // namespace lift_0040CF60
+
+// [0x0040CEF0]
+namespace lift_0040CEF0 {
+// @name hasSelectedListItemName
+// @summary Checks whether the selected list box item has a non-empty valid name.
+
+void* __thiscall ext_0040C7F0(void* self, void* out_str, uint32_t mode);
+extern uint8_t (__cdecl* mem_00924FC8)(const void* str, const char* rhs);
+extern void (__thiscall* mem_00924FF4)(void* str);
+extern const char mem_00928B5D[];
+
+uint8_t __thiscall fn_0040CEF0(void* self) {
+    uint8_t str_buf[0x1C];
+    ext_0040C7F0(self, str_buf, 0u);
+    uint8_t result = mem_00924FC8(str_buf, mem_00928B5D);
+    mem_00924FF4(str_buf);
+    return result;
+}
+} // namespace lift_0040CEF0
