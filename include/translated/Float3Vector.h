@@ -8,7 +8,9 @@
 // Recovered field layout for Float3Vector:
 namespace lifted_layout {
 struct Float3Vector_Fields {
-    // +0x4   float*                   begin  (evidence: 0x005B4BA0, 0x005B4CD0)
-    // +0x8   float*                   end  (evidence: 0x00539AA0, 0x005B4BA0, 0x005B4CD0)
+    // +0x4   float*                   begin  (evidence: 0x005B4BA0, 0x005B4CD0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t*                 begin  (evidence: 0x0067F370) // CONFLICT: multiple definitions at +0x4
+    // +0x8   float*                   end  (evidence: 0x00539AA0, 0x005B4BA0, 0x005B4CD0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint8_t*                 end  (evidence: 0x0067F370) // CONFLICT: multiple definitions at +0x8
 };
 } // namespace lifted_layout

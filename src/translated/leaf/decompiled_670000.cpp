@@ -9872,3 +9872,114 @@ void fn_0067F270(void* owner, void* vec, const char* name) {
     }
 }
 } // namespace lift_0067F270
+
+// [0x0067F370]
+namespace lift_0067F370 {
+extern void* ext_00539AA0(void* self, void* out_iter, void* first_container, void* first_ptr, void* last_container, void* last_ptr);
+extern uint32_t ext_0063EFE0(void* self, const char* name);
+extern void ext_004275E0(void* dst, void* obj);
+extern uint32_t ext_00665570(uint32_t a1, uint32_t a2, uint32_t a3, void* self);
+extern void ext_0067ED10(void* self, const void* str);
+extern void ext_00539FB0(void* self, const void* value);
+extern void ext_006A5C5C(void* ptr);
+
+extern void* mem_00925134;
+extern void* mem_00924FE8;
+extern void* mem_00924FE4;
+extern void* mem_00924FF4;
+
+// @name parseHexFloat3Vector
+// @summary Looks up a named property on an object, splits its string value, parses hex-encoded floats into Vec3s, and appends them to a Float3Vector.
+// @field Float3Vector +0x04 uint8_t* begin
+// @field Float3Vector +0x08 uint8_t* end
+void __cdecl fn_0067F370(void* obj, void* vec, const char* name) {
+    struct MsvcVec {
+        uint32_t pad;
+        uint8_t* begin;
+        uint8_t* end;
+        uint8_t* end_cap;
+    };
+
+    using InvalidParamFn = void(__cdecl*)();
+    using CtorFn = void(__thiscall*)(void*);
+    using CtorCStrFn = void(__thiscall*)(void*, const char*);
+    using DtorFn = void(__thiscall*)(void*);
+
+    auto invalid_param = reinterpret_cast<InvalidParamFn>(mem_00925134);
+
+    uint8_t* vec_begin = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(vec) + 0x04);
+    uint8_t* vec_end = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(vec) + 0x08);
+    if (vec_begin > vec_end) {
+        invalid_param();
+    }
+    vec_begin = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(vec) + 0x04);
+    if (vec_begin > *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(vec) + 0x08)) {
+        invalid_param();
+    }
+
+    uint8_t out_iter[16]{};
+    ext_00539AA0(vec, out_iter, vec, vec_begin, vec, vec_end);
+
+    uint32_t item = ext_0063EFE0(obj, name);
+    if (item == 0x00B53A34 || item == 0x00B53B30 || item == 0x00B53AB0 ||
+        item == 0x00B53A70 || item == 0x00B53AF0) {
+        return;
+    }
+
+    uint8_t str[0x1C]{};
+    reinterpret_cast<CtorFn>(mem_00924FE8)(str);
+    ext_004275E0(str, reinterpret_cast<void*>(static_cast<uintptr_t>(item)));
+
+    MsvcVec split_vec{};
+    uint8_t delim[0x1C]{};
+    reinterpret_cast<CtorCStrFn>(mem_00924FE4)(delim, reinterpret_cast<const char*>(0x009525BC));
+    ext_00665570(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(str)),
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(delim)),
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&split_vec)),
+                 nullptr);
+    reinterpret_cast<DtorFn>(mem_00924FF4)(delim);
+
+    float vec3[3] = {0.0f, 0.0f, 0.0f};
+    uint32_t idx = 0;
+    uint8_t* cur = split_vec.begin;
+    if (cur > split_vec.end) {
+        invalid_param();
+    }
+
+    for (;;) {
+        uint8_t* end = split_vec.end;
+        if (split_vec.begin > end) {
+            reinterpret_cast<InvalidParamFn>(mem_00925134)();
+        }
+        if (cur == end) {
+            break;
+        }
+        if (cur >= split_vec.end) {
+            invalid_param();
+        }
+
+        uint32_t dword_val = 0;
+        ext_0067ED10(&dword_val, cur);
+        vec3[idx] = *reinterpret_cast<float*>(&dword_val);
+        idx++;
+        if (idx == 3) {
+            ext_00539FB0(vec, vec3);
+            idx = 0;
+        }
+
+        if (cur >= split_vec.end) {
+            invalid_param();
+        }
+        cur += 0x1C;
+    }
+
+    if (split_vec.begin != nullptr) {
+        for (uint8_t* p = split_vec.begin; p != split_vec.end; p += 0x1C) {
+            reinterpret_cast<DtorFn>(mem_00924FF4)(p);
+        }
+        ext_006A5C5C(split_vec.begin);
+    }
+
+    reinterpret_cast<DtorFn>(mem_00924FF4)(str);
+}
+} // namespace lift_0067F370
