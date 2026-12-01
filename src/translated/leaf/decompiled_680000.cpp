@@ -8354,3 +8354,49 @@ void __thiscall fn_0068A630(void* self, const void* key) {
     }
 }
 } // namespace lift_0068A630
+
+// [0x00685AE0]
+namespace lift_00685AE0 {
+uint32_t __cdecl ext_00671100(uint32_t index);
+uint32_t* __thiscall ext_00685900(void* self, uint32_t* out, uint32_t arg1, uint32_t arg2);
+void* __thiscall ext_0041CF50(void* self, void* other);
+extern uint32_t mem_00924FB0;
+extern uint32_t mem_00924FDC;
+
+// @name Unknown::setStringAndRefreshRef_00685AE0
+// @class Unknown
+// @summary Assigns a string to +0x2C; if the guard value at +0x28 matches and the string changed, refreshes the ref-counted pair at +0x48 and releases the temporary.
+// @field Unknown +0x28 uint32_t field_0x28
+// @field Unknown +0x2C std::string str_0x2c
+// @field Unknown +0x48 uint8_t field_0x48
+void __thiscall fn_00685AE0(void* this_ptr, const void* arg) {
+    uint8_t* self = static_cast<uint8_t*>(this_ptr);
+
+    using StrNeFn = bool(__cdecl*)(const void*, const void*);
+    using StrAssignFn = void*(__thiscall*)(void*, const void*);
+    using ReleaseFn = void(__thiscall*)(void*, void*);
+
+    auto str_ne = reinterpret_cast<StrNeFn>(static_cast<uintptr_t>(mem_00924FB0));
+    auto str_assign = reinterpret_cast<StrAssignFn>(static_cast<uintptr_t>(mem_00924FDC));
+
+    const uint32_t guard = ext_00671100(5);
+    const bool refresh = (*reinterpret_cast<uint32_t*>(self + 0x28) == guard) &&
+                         str_ne(self + 0x2c, arg);
+
+    str_assign(self + 0x2c, arg);
+    if (!refresh) {
+        return;
+    }
+
+    uint32_t out_val = 0;
+    uint32_t* ref = ext_00685900(self, &out_val, 0, 0);
+    ext_0041CF50(self + 0x48, static_cast<void*>(ref));
+
+    void* pair = reinterpret_cast<void*>(static_cast<uintptr_t>(out_val));
+    if (pair) {
+        void** vtbl = *reinterpret_cast<void***>(pair);
+        uint32_t tmp = 0;
+        reinterpret_cast<ReleaseFn>(vtbl[0x78 / 4])(pair, &tmp);
+    }
+}
+} // namespace lift_00685AE0
