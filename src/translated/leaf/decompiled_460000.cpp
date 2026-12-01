@@ -8655,3 +8655,63 @@ void __thiscall fn_00468FB0(void* self, uint32_t arg0) {
     }
 }
 } // namespace lift_00468FB0
+
+// [0x0046BF80] sub_0046BF80 (186 bytes)
+namespace lift_0046BF80 {
+// Known callee 0x0046BF30: Int32Vector::clear (Clears the vector by erasing the whole [begin,end) range of 4-byte elements and then calling a post-erase helper.)
+extern void ext_0046BF30(void* self, void* arg1, uint32_t arg2);
+// Known callee 0x004AF4D0: Unknown::forwardSelectionWithTemps_004AF4D0 (Builds a temp vector-like object and two triples, calls sub_004B07E0 on the member at +4 with them, then frees the temp buffer.)
+extern void ext_004AF4D0(void* self, uint32_t arg1, void* arg2);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* ptr);
+// IAT slot 0x00925134: MSVCR80!_invalid_parameter_noinfo (called only on iterator-range assertion failure)
+extern int mem_00925134;
+
+// @name Unknown::processFirstElementAndFree_0046BF80
+// @class Unknown
+// @summary Calls a virtual getter on this->+0x14->+0x34, fills a temp int vector through fn_0046BF30, forwards the first element's block to fn_004AF4D0 when non-empty, then frees the temp buffer.
+// @field Unknown +0x10 uint8_t field_0x10
+// @field Unknown +0x14 void* field_0x14
+// @field Unknown +0x2c void* field_0x2c
+void fn_0046BF80(void* self) {
+    if (lift_field<uint8_t>(self, 0x10) == 0) {
+        return;
+    }
+
+    // temp vector: [0]=begin, [1]=end, [2]=capacity
+    void* temp[3] = {nullptr, nullptr, nullptr};
+
+    // v = ((obj+0x14)->+0x34) virtual slot 2 called with this = that object + 0x10
+    void* a = lift_field<void*>(self, 0x14);
+    void* b = lift_field<void*>(a, 0x34);
+    void* vobj = static_cast<uint8_t*>(b) + 0x10;
+    void* vtbl = *reinterpret_cast<void**>(vobj);
+    using VirtualGetter = uint32_t (*)(void*);
+    VirtualGetter getter = reinterpret_cast<VirtualGetter>(
+        *reinterpret_cast<void**>(static_cast<uint8_t*>(vtbl) + 8));
+    uint32_t v = getter(vobj);
+
+    ext_0046BF30(temp, temp, v);
+
+    if (temp[0] == nullptr) {
+        return;
+    }
+
+    ptrdiff_t bytes = static_cast<uint8_t*>(temp[1]) - static_cast<uint8_t*>(temp[0]);
+    if ((bytes >> 2) != 0) {
+        using InvalidParamFn = void (*)(void);
+        InvalidParamFn invalid_param = *reinterpret_cast<InvalidParamFn*>(&mem_00925134);
+        if (!(reinterpret_cast<uintptr_t>(temp[0]) <= reinterpret_cast<uintptr_t>(temp[1]))) {
+            invalid_param();
+        }
+        if (!(reinterpret_cast<uintptr_t>(temp[0]) < reinterpret_cast<uintptr_t>(temp[1]))) {
+            invalid_param();
+        }
+        void* first = *reinterpret_cast<void**>(temp[0]);
+        ext_004AF4D0(lift_field<void*>(self, 0x2c), 0u,
+                     static_cast<uint8_t*>(first) + 0x5b0);
+    }
+
+    ext_006A5C5C(temp[0]);
+}
+} // namespace lift_0046BF80
