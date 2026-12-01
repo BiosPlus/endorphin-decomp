@@ -6108,3 +6108,180 @@ void __thiscall fn_00519820(void* self) {
     }
 }
 } // namespace lift_00519820
+
+// [0x005193A0] sub_005193A0 (789 bytes)
+namespace lift_005193A0 {
+// Known callee 0x006955D0: sub_006955D0 (thiscall: self in ecx, no stack args, no return used).
+extern void ext_006955D0(void* self);
+// Known callee 0x0050FA20: SelectConstantByField8 (thiscall, returns st0 double).
+extern double ext_0050FA20(void* self);
+// Known callee 0x0050FA00: ReturnConstantByField8 (thiscall, returns st0 double).
+extern double ext_0050FA00(void* self);
+// Known callee 0x005184F0: FillUniqueRandomIndices (cdecl: out, n, m).
+extern void ext_005184F0(int32_t* out, int32_t n, int32_t m);
+// Known callee 0x00504230: Unknown::emitValueSummary_00504230 (thiscall: owner in ecx; stack: node, double value).
+extern void ext_00504230(void* self, void* node, double value);
+// Known callee 0x0050F9D0: sub_0050F9D0 (thiscall: self in ecx; stack: double a, double b; returns bool).
+extern BOOLEAN ext_0050F9D0(void* self, double a, double b);
+// Known callee 0x0050E350: sub_0050F990 (thiscall: self in ecx; stack: node; stores &mem_00950A74 into self+0x0).
+extern void ext_0050E350(void* self, void* node);
+// Known callee 0x00518650: Grid::GetWrappedNeighborIndex (thiscall: self in ecx; stack: index, dir; returns int32).
+extern int32_t ext_00518650(void* self, int32_t index, int32_t dir);
+// Known callee 0x00510920: IntrosortRange (cdecl: first, last, depth, pred).
+extern void ext_00510920(uint32_t* first, uint32_t* last, int32_t depth, uint32_t pred);
+// Known callee 0x00510A10: sub_00510A10 (identical-shape clone of 0x005192B0; cdecl: first, last, depth, pred).
+extern void ext_00510A10(uint32_t* first, uint32_t* last, int32_t depth, uint32_t pred);
+// Known callee 0x00507FA0: Unknown::combineAndPerturbChildren (thiscall: self in ecx; stack: arg0, arg1).
+extern void ext_00507FA0(void* self, void* arg0, void* arg1);
+// Known callee 0x00435D00: ostreamInsertCString (cdecl: os, str; returns os).
+extern void* ext_00435D00(void* os, const char* str);
+
+// IAT / data slots referenced by the original asm (values are the imported addresses).
+extern void* mem_00925134; // MSVCR80!_invalid_parameter_noinfo
+extern void* mem_00924E90; // MSVCP80!std::endl
+extern void* mem_00924FA0; // MSVCP80!std::cout
+extern void* mem_00924E5C; // MSVCP80!ostream::operator<<(int)
+extern void* mem_00924E50; // MSVCP80!ostream::operator<<(double)
+extern void* mem_00924E98; // MSVCP80!ostream::operator<<(manip)
+extern const char mem_00951B34[];
+extern const char mem_009520E0[];
+
+namespace {
+using InvalidParamFn = void (*)();
+using ShlIntFn = void* (*)(void* os, int32_t value);
+using ShlDoubleFn = void* (*)(void* os, double value);
+using ShlManipFn = void* (*)(void* os, void* manip);
+
+inline uint32_t addr_of(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+inline void* as_ptr(uint32_t a) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(a));
+}
+} // namespace
+
+// @name Unknown::selectBestChildAndReport
+// @class Unknown
+// @summary Picks a best node from a 3-slot random sample of child indices, updates self+0x10 when it beats the stored value, combines the chosen child, and prints its summary to std::cout.
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0c void* field_0x0c
+// @field Unknown +0x10 double field_0x10
+// @field Unknown +0x34 void* field_0x34
+// @field Unknown +0x38 void* field_0x38
+// @field Unknown +0x48 int32_t field_0x48
+double fn_005193A0(void* self, int32_t index) {
+    ext_006955D0(self);
+
+    void* ctx = lift_field<void*>(self, 0x0c);
+    void* owner = lift_field<void*>(ctx, 0x04);
+
+    auto invalid_parameter = [] {
+        (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+    };
+
+    // self+0x34 is a vector of 8-byte entries; slot points at the entry for `index`.
+    uint8_t* slots = reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0x34));
+    uint8_t* slotsEnd = reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0x38));
+    ptrdiff_t slotCount = (slotsEnd - slots) >> 3;
+    if (slots == nullptr || static_cast<uint32_t>(index) >= static_cast<uint32_t>(slotCount)) {
+        invalid_parameter();
+    }
+    uint32_t* slot = reinterpret_cast<uint32_t*>(slots + 8 * static_cast<ptrdiff_t>(index));
+
+    // ctx+0x20 / ctx+0x24: vector of node pointers.
+    auto node_at = [&](uint32_t idx) -> void* {
+        uint8_t* vb = reinterpret_cast<uint8_t*>(lift_field<void*>(ctx, 0x20));
+        uint8_t* ve = reinterpret_cast<uint8_t*>(lift_field<void*>(ctx, 0x24));
+        if (vb == nullptr || idx >= static_cast<uint32_t>((ve - vb) >> 2)) {
+            invalid_parameter();
+        }
+        return reinterpret_cast<void**>(vb)[idx];
+    };
+
+    // Emits a value summary for a node whose byte at +0x28 is clear.
+    auto emit_if_unflagged = [&](void* node) {
+        if (lift_field<uint8_t>(node, 0x28) == 0) {
+            double r = ext_0050FA20(self);
+            ext_00504230(owner, node, r);
+        }
+    };
+
+    ext_0050FA20(self);
+    double bestSeed = ext_0050FA20(self);
+    (void)bestSeed;
+
+    // window[0] == 0; window[1..3] receive three unique random indices.
+    uint32_t window[4] = {0, 0, 0, 0};
+    ext_005184F0(reinterpret_cast<int32_t*>(&window[1]), 3, lift_field<int32_t>(self, 0x48));
+
+    void* chosenNode = nullptr;
+    int32_t chosen = 0;
+    for (int i = 0; i < 3; ++i) {
+        uint32_t idx = slot[0] + window[i];
+        void* node = node_at(idx);
+        emit_if_unflagged(node);
+
+        double nodeVal = lift_field<double>(node, 0x20);
+        if (ext_0050F9D0(self, nodeVal, bestSeed)) {
+            bestSeed = nodeVal;
+            chosen = static_cast<int32_t>(window[i]);
+            chosenNode = node;
+            if (ext_0050F9D0(self, lift_field<double>(node, 0x20), lift_field<double>(self, 0x10))) {
+                lift_field<double>(self, 0x10) = lift_field<double>(node, 0x20);
+                ext_0050E350(ctx, node);
+            }
+        }
+    }
+
+    if (chosenNode == nullptr) {
+        chosen = static_cast<int32_t>(window[0]);
+        chosenNode = node_at(slot[0] + window[0]);
+    }
+
+    ext_0050FA20(self);
+    ext_0050FA00(self);
+    ext_0050FA20(self);
+
+    // Second sample: window2[0] == 0; window2[1..3] receive three more unique indices.
+    uint32_t window2[4] = {0, 0, 0, 0};
+    ext_005184F0(reinterpret_cast<int32_t*>(&window2[1]), 3, 8);
+
+    // Resolve the three sampled cells into node pointers, stored back over window[0..2].
+    for (int j = 0; j < 3; ++j) {
+        int32_t dir = static_cast<int32_t>(window2[j]);
+        uint32_t cell = static_cast<uint32_t>(ext_00518650(slot, chosen, dir));
+        void* node = node_at(cell);
+        window[j] = addr_of(node);
+        emit_if_unflagged(node);
+    }
+
+    if (lift_field<uint32_t>(self, 0x08) == 1) {
+        ext_00510920(&window[0], &window[3], 3, 0);
+    } else {
+        ext_00510A10(&window[0], &window[3], 3, 0);
+    }
+
+    void* first = as_ptr(window[0]);
+    void* final = as_ptr(window[2]);
+    ext_00507FA0(final, chosenNode, first);
+
+    double r = ext_0050FA20(self);
+    ext_00504230(owner, final, r);
+
+    // Report: std::cout << "<label>" << node->+0x2c << "<label>" << node->+0x20 << std::endl;
+    void* cout = mem_00924FA0;
+    double dval = lift_field<double>(final, 0x20);
+    void* os = ext_00435D00(cout, mem_00951B34);
+    os = (*reinterpret_cast<ShlIntFn*>(&mem_00924E5C))(os, lift_field<int32_t>(final, 0x2c));
+    os = ext_00435D00(os, mem_009520E0);
+    os = (*reinterpret_cast<ShlDoubleFn*>(&mem_00924E50))(os, dval);
+    os = (*reinterpret_cast<ShlManipFn*>(&mem_00924E98))(os, mem_00924E90);
+
+    if (ext_0050F9D0(self, lift_field<double>(final, 0x20), lift_field<double>(self, 0x10))) {
+        lift_field<double>(self, 0x10) = lift_field<double>(final, 0x20);
+        ext_0050E350(ctx, final);
+    }
+
+    return dval;
+}
+} // namespace lift_005193A0
