@@ -8128,3 +8128,102 @@ extern void __cdecl fn_007C8B90(void* self) {
     ext_007DCED0(entries);
 }
 } // namespace lift_007C8B90
+
+// [0x007C4A90]
+namespace lift_007C4A90 {
+// @name Deflate::send_tree
+// @class Deflate
+// @summary Encodes and writes a Huffman tree's code lengths using run-length encoding into the bit buffer
+// @field Deflate +0x08 uint8_t* pending_buf
+// @field Deflate +0x14 uint32_t pending
+// @field Deflate +0xa74 uint16_t[573][2] bl_tree
+// @field Deflate +0x16b0 uint16_t bi_buf
+// @field Deflate +0x16b4 int32_t bi_valid
+
+
+static inline void send_bits(uint8_t* s, uint16_t value, int32_t length) {
+    int32_t bi_valid = lift_field<int32_t>(s, 0x16b4);
+    if (bi_valid > 16 - length) {
+        uint16_t bi_buf = lift_field<uint16_t>(s, 0x16b0) | static_cast<uint16_t>(value << bi_valid);
+        lift_field<uint16_t>(s, 0x16b0) = bi_buf;
+        uint8_t* pending_buf = lift_field<uint8_t*>(s, 0x8);
+        uint32_t pending = lift_field<uint32_t>(s, 0x14);
+        pending_buf[pending++] = static_cast<uint8_t>(bi_buf & 0xff);
+        pending_buf[pending++] = static_cast<uint8_t>(bi_buf >> 8);
+        lift_field<uint32_t>(s, 0x14) = pending;
+        lift_field<uint16_t>(s, 0x16b0) = static_cast<uint16_t>(value >> (16 - bi_valid));
+        lift_field<int32_t>(s, 0x16b4) = bi_valid + length - 16;
+    } else {
+        lift_field<uint16_t>(s, 0x16b0) |= static_cast<uint16_t>(value << bi_valid);
+        lift_field<int32_t>(s, 0x16b4) = bi_valid + length;
+    }
+}
+
+static inline void send_code(uint8_t* s, int32_t c) {
+    uint16_t code = lift_field<uint16_t>(s, 0xa74 + 4 * c);
+    uint16_t len = lift_field<uint16_t>(s, 0xa76 + 4 * c);
+    send_bits(s, code, static_cast<int32_t>(len));
+}
+
+void __cdecl sub_007C4A90(uint8_t* s, uint8_t* tree, int32_t max_code) {
+    int32_t prevlen = -1;
+    int32_t curlen = lift_field<uint16_t>(tree, 0x2);
+    int32_t count = 0;
+    int32_t max_count = 7;
+    int32_t min_count = 4;
+
+    if (curlen == 0) {
+        max_count = 138;
+        min_count = 3;
+    }
+
+    if (max_code < 0) {
+        return;
+    }
+
+    uint8_t* next_len_ptr = tree + 0x6;
+    for (int32_t n = 0; n <= max_code; ++n) {
+        int32_t nextlen = lift_field<uint16_t>(next_len_ptr, 0);
+        next_len_ptr += 4;
+        ++count;
+
+        if (count < max_count && curlen == nextlen) {
+            continue;
+        }
+
+        if (count < min_count) {
+            do {
+                send_code(s, curlen);
+                --count;
+            } while (count != 0);
+        } else if (curlen != 0) {
+            if (curlen != prevlen) {
+                send_code(s, curlen);
+                --count;
+            }
+            send_code(s, 16);
+            send_bits(s, static_cast<uint16_t>(count - 3), 2);
+        } else if (count <= 10) {
+            send_code(s, 17);
+            send_bits(s, static_cast<uint16_t>(count - 3), 3);
+        } else {
+            send_code(s, 18);
+            send_bits(s, static_cast<uint16_t>(count - 11), 7);
+        }
+
+        count = 0;
+        prevlen = curlen;
+        if (nextlen == 0) {
+            max_count = 138;
+            min_count = 3;
+        } else if (curlen == nextlen) {
+            max_count = 6;
+            min_count = 3;
+        } else {
+            max_count = 7;
+            min_count = 4;
+        }
+        curlen = nextlen;
+    }
+}
+} // namespace lift_007C4A90
