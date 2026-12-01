@@ -8625,3 +8625,64 @@ void* __thiscall fn_006862C0(void* self, void* arg1, void* arg2, void* arg3) {
     return self;
 }
 } // namespace lift_006862C0
+
+// [0x00686E60]
+namespace lift_00686E60 {
+// @name getTableEntryOrInit_00686E60
+// @summary Lazily initializes a 24-entry global lookup table if empty, then looks up the entry for arg0.
+
+extern void (__cdecl *ext_006A6C87)(void* func);
+extern void* (__cdecl *ext_0066B080)(uint32_t index);
+extern void* (__thiscall *ext_006862C0)(void* self, void* arg1, void* arg2, void* arg3);
+extern bool (__thiscall *ext_00686CD0)(void* self, int32_t* key_ptr, void* val, uint8_t throw_if_exists);
+extern void (__thiscall *ext_00682FD0)(void* self);
+extern uint32_t (__stdcall *ext_006866A0)(void* arg);
+
+extern uint8_t mem_00B5AD9C[];
+extern uint32_t mem_00B5ADA0;
+extern uint32_t mem_00B5ADA4;
+extern uint32_t mem_00B5ADA8;
+extern uint32_t mem_00B5ADAC;
+extern void (__thiscall *mem_00924FE4)(void* self, const char* str);
+extern void (__thiscall *mem_00924FF4)(void* self);
+
+extern uint32_t __cdecl fn_00686E60(void* arg0) {
+    if ((mem_00B5ADAC & 1u) == 0) {
+        mem_00B5ADAC |= 1u;
+        mem_00B5ADA0 = 0;
+        mem_00B5ADA4 = 0;
+        mem_00B5ADA8 = 0;
+        ext_006A6C87(reinterpret_cast<void*>(0x00921E20));
+    }
+
+    uint32_t begin = mem_00B5ADA0;
+    bool empty = (begin == 0);
+    if (!empty) {
+        int32_t diff = static_cast<int32_t>(mem_00B5ADA4 - begin);
+        if (diff / 148 == 0) {
+            empty = true;
+        }
+    }
+
+    if (empty) {
+        for (int32_t i = 0; i < 0x18; ++i) {
+            uint8_t s1[28];
+            uint8_t s2[28];
+            uint8_t obj[148];
+            int32_t key = i;
+
+            mem_00924FE4(s1, reinterpret_cast<const char*>(0x00928B5D));
+            mem_00924FE4(s2, reinterpret_cast<const char*>(0x0098D818));
+
+            void* entry = ext_0066B080(static_cast<uint32_t>(i));
+            void* constructed = ext_006862C0(obj, s2, entry, s1);
+            ext_00686CD0(mem_00B5AD9C, &key, constructed, 1);
+            ext_00682FD0(obj);
+            mem_00924FF4(s2);
+            mem_00924FF4(s1);
+        }
+    }
+
+    return ext_006866A0(arg0);
+}
+} // namespace lift_00686E60
