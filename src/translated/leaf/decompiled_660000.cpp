@@ -11833,3 +11833,173 @@ uint8_t __thiscall fn_00660DE0(uint8_t* self, uint32_t node, void* out_vec) {
     return result_flag;
 }
 } // namespace lift_00660DE0
+
+// [0x00661330]
+namespace lift_00661330 {
+// @name Node::collectCompletions
+// @class Node
+// @summary Clears out_vec, collects matching completion entries from child/ancestor nodes, sorts, and deduplicates them.
+// @field Node +0x1c uint8_t[12] field_0x1c
+// @field Node +0x30 void* field_0x30
+// @field Node +0x34 void* field_0x34
+// @field Node +0x38 void* field_0x38
+
+
+void* __thiscall ext_00660870(void* self, void* out_iter, void* first_container, uint8_t* first_ptr, void* last_container, uint8_t* last_ptr);
+void* __thiscall ext_0065F7F0(void* self, int32_t offset);
+void __thiscall ext_0040ECB0(void* self, const void* value);
+uint8_t __thiscall ext_00660DE0(void* self, void* node, void* out_vec);
+void __thiscall ext_0041E0D0(void* self, const uint8_t* item);
+void __cdecl ext_006608E0(void* first_, void* last_, int32_t depth);
+uint8_t* __cdecl ext_0065FAF0(uint8_t* first, uint8_t* last);
+
+extern uint32_t mem_00925134;
+extern uint32_t mem_00924FC0;
+extern uint32_t mem_009250AC;
+extern uint32_t mem_00924E44;
+extern uint32_t mem_00924FE8;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00A9FB0C;
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FE0;
+
+void __thiscall fn_00661330(void* self, const void* prefix_str, void* out_vec, uint8_t flag) {
+    uint8_t* s = static_cast<uint8_t*>(self);
+    uint8_t* out = static_cast<uint8_t*>(out_vec);
+
+    auto invalid_param = reinterpret_cast<void(__cdecl*)()>(mem_00925134);
+
+    uint8_t* begin = *reinterpret_cast<uint8_t**>(out + 4);
+    uint8_t* end = *reinterpret_cast<uint8_t**>(out + 8);
+    if (begin > end) {
+        invalid_param();
+    }
+    begin = *reinterpret_cast<uint8_t**>(out + 4);
+    if (begin > *reinterpret_cast<uint8_t**>(out + 8)) {
+        invalid_param();
+    }
+
+    uint8_t tmp_iter[8];
+    ext_00660870(out, tmp_iter, out, begin, out, end);
+
+    uint8_t* vec_1c = s + 0x1c;
+    uint8_t* vec_begin = *reinterpret_cast<uint8_t**>(vec_1c + 4);
+    bool vec_empty = true;
+    if (vec_begin != nullptr) {
+        uint8_t* vec_end = *reinterpret_cast<uint8_t**>(vec_1c + 8);
+        int32_t count = static_cast<int32_t>(vec_end - vec_begin) / 28;
+        if (count != 0) {
+            vec_empty = false;
+        }
+    }
+
+    if (vec_empty) {
+        auto str_eq_cstr = reinterpret_cast<uint8_t(__cdecl*)(const void*, const char*)>(mem_00924FC0);
+        if (str_eq_cstr(prefix_str, reinterpret_cast<const char*>(0x0092AB70)) != 0) {
+            return;
+        }
+    }
+
+    uint32_t prefix_len = *reinterpret_cast<const uint32_t*>(static_cast<const uint8_t*>(prefix_str) + 0x14);
+    if (prefix_len != 0) {
+        auto str_end = reinterpret_cast<void*(__thiscall*)(const void*, void*)>(mem_009250AC);
+        uint32_t it_buf[2];
+        void* it_ret = str_end(prefix_str, it_buf);
+        uint32_t it_copy[2];
+        it_copy[0] = *reinterpret_cast<uint32_t*>(it_ret);
+        it_copy[1] = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(it_ret) + 4);
+
+        uint32_t* dec_it = static_cast<uint32_t*>(ext_0065F7F0(it_copy, -1));
+        uint32_t container = dec_it[0];
+        uint8_t* char_ptr = reinterpret_cast<uint8_t*>(dec_it[1]);
+
+        if (container != static_cast<uint32_t>(-2)) {
+            if (container == 0) {
+                invalid_param();
+            }
+            auto str_myptr = reinterpret_cast<uint8_t*(__thiscall*)(void*)>(mem_00924E44);
+            uint8_t* myptr = str_myptr(reinterpret_cast<void*>(container));
+            uint32_t cont_len = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(container) + 0x14);
+            if (char_ptr >= myptr + cont_len) {
+                invalid_param();
+            }
+        }
+
+        if (*char_ptr == 0x2e) {
+            uint8_t empty_str[28];
+            auto str_ctor = reinterpret_cast<void*(__thiscall*)(void*)>(mem_00924FE8);
+            auto str_dtor = reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4);
+            str_ctor(empty_str);
+            ext_0040ECB0(vec_1c, empty_str);
+            str_dtor(empty_str);
+        }
+    }
+
+    void* n30 = *reinterpret_cast<void**>(s + 0x30);
+    bool handled = false;
+    if (n30 != nullptr) {
+        if (ext_00660DE0(s, n30, out) != 0) {
+            handled = true;
+        }
+    }
+    if (!handled) {
+        void* n34 = *reinterpret_cast<void**>(s + 0x34);
+        if (n34 != nullptr) {
+            if (ext_00660DE0(s, n34, out) != 0) {
+                handled = true;
+            }
+        }
+    }
+    if (!handled) {
+        void* n38 = *reinterpret_cast<void**>(s + 0x38);
+        if (n38 != nullptr && flag == 0) {
+            ext_00660DE0(s, n38, out);
+        }
+    }
+
+    void* n34 = *reinterpret_cast<void**>(s + 0x34);
+    if (n34 != nullptr && *reinterpret_cast<const uint32_t*>(static_cast<const uint8_t*>(prefix_str) + 0x14) == 0) {
+        void** vtable = *reinterpret_cast<void***>(n34);
+        auto vfn = reinterpret_cast<uint32_t(__thiscall*)(void*, uint32_t)>(vtable[4]);
+        if (vfn(n34, 1) != 0) {
+            uint8_t tmp_str[28];
+            uint8_t item[32];
+            auto str_ctor_cstr = reinterpret_cast<void(__thiscall*)(void*, const char*)>(mem_00924FE4);
+            auto str_ctor_copy = reinterpret_cast<void(__thiscall*)(void*, const void*)>(mem_00924FE0);
+            auto str_dtor = reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4);
+
+            str_ctor_cstr(tmp_str, reinterpret_cast<const char*>(mem_00A9FB0C));
+            str_ctor_copy(item, tmp_str);
+            *reinterpret_cast<uint32_t*>(item + 0x1c) = 0;
+            ext_0041E0D0(out, item);
+            str_dtor(item);
+            str_dtor(tmp_str);
+        }
+    }
+
+    end = *reinterpret_cast<uint8_t**>(out + 8);
+    if (*reinterpret_cast<uint8_t**>(out + 4) > end) {
+        invalid_param();
+    }
+    begin = *reinterpret_cast<uint8_t**>(out + 4);
+    if (begin > *reinterpret_cast<uint8_t**>(out + 8)) {
+        invalid_param();
+    }
+    ext_006608E0(begin, end, static_cast<int32_t>(end - begin) >> 5);
+
+    end = *reinterpret_cast<uint8_t**>(out + 8);
+    if (*reinterpret_cast<uint8_t**>(out + 4) > end) {
+        invalid_param();
+    }
+    uint8_t* last = *reinterpret_cast<uint8_t**>(out + 8);
+    if (*reinterpret_cast<uint8_t**>(out + 4) > last) {
+        invalid_param();
+    }
+    begin = *reinterpret_cast<uint8_t**>(out + 4);
+    if (begin > *reinterpret_cast<uint8_t**>(out + 8)) {
+        invalid_param();
+    }
+    uint8_t* new_end = ext_0065FAF0(begin, last);
+    ext_00660870(out, tmp_iter, out, new_end, out, end);
+}
+} // namespace lift_00661330
