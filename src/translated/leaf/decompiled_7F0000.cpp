@@ -5112,3 +5112,104 @@ void fn_007FDF50(float** outCursor, const float* dir, void* a3, const float* a4,
     }
 }
 } // namespace lift_007FDF50
+
+// [0x007F7240]
+namespace lift_007F7240 {
+// @name closestPointsOnSegmentsClamped
+// @summary Computes clamped closest-point parameters for two 3D line segments; returns 1 when the solution is valid, 0 for the parallel fallback.
+
+extern __cdecl INT fn_007F7190(FLOAT* out, FLOAT a, FLOAT b, FLOAT c, FLOAT d);
+
+static const double mem_0099EC60 = 0.0002500000118743628;
+
+extern __cdecl INT fn_007F7240(
+    const FLOAT* p0,
+    const FLOAT* dir0,
+    FLOAT min0,
+    FLOAT max0,
+    const FLOAT* p1,
+    const FLOAT* dir1,
+    FLOAT min1,
+    FLOAT max1,
+    FLOAT* outT0,
+    FLOAT* outT1,
+    FLOAT* outDistSq)
+{
+    const FLOAT diffX = p1[0] - p0[0];
+    const FLOAT diffY = p1[1] - p0[1];
+    const FLOAT diffZ = p1[2] - p0[2];
+
+    const FLOAT dot = dir0[0] * dir1[0] + dir0[1] * dir1[1] + dir0[2] * dir1[2];
+    const FLOAT denom = 1.0f - dot * dot;
+
+    const FLOAT d0 = dir0[0] * diffX + dir0[1] * diffY + dir0[2] * diffZ;
+    const FLOAT d1 = dir1[0] * diffX + dir1[1] * diffY + dir1[2] * diffZ;
+
+    auto clampT = [](FLOAT v, FLOAT lo, FLOAT hi) -> FLOAT {
+        if (v < lo) return lo;
+        if (v > hi) return hi;
+        return v;
+    };
+
+    if (denom > static_cast<FLOAT>(mem_0099EC60)) {
+        // Non-parallel case: try the t0 boundary first.
+        const FLOAT num0 = d0 - dot * d1;
+        if (fn_007F7190(outT0, num0, denom, min0, max0) != 0) {
+            // t0 is clamped to an endpoint; solve t1 from it.
+            const FLOAT num1 = (*outT0) * dot - d1;
+            if (fn_007F7190(outT1, num1, denom, min1, max1) != 0) {
+                *outT0 = clampT((*outT1) * dot + d0, min0, max0);
+            } else {
+                *outT1 = num1 / denom;
+            }
+            *outDistSq = 0.0f;
+            return 1;
+        }
+
+        // t0 is interior; try t1 boundary.
+        const FLOAT num1 = d0 * dot - d1;
+        if (fn_007F7190(outT1, num1, denom, min1, max1) != 0) {
+            *outT0 = clampT((*outT1) * dot + d0, min0, max0);
+            *outDistSq = 0.0f;
+            return 1;
+        }
+
+        // Both interior.
+        *outT0 = num0 / denom;
+        *outT1 = num1 / denom;
+        *outDistSq = 0.0f;
+        return 1;
+    }
+
+    // Parallel (or near-parallel) fallback: evaluate both t0 endpoints,
+    // choose the best t1 for each, and keep the smaller squared distance.
+    FLOAT bestT0 = min0;
+    FLOAT bestT1 = clampT(min0 * dot - d1, min1, max1);
+    FLOAT bestDist = 0.0f;
+    {
+        const FLOAT dx = (p0[0] + dir0[0] * bestT0) - (p1[0] + dir1[0] * bestT1);
+        const FLOAT dy = (p0[1] + dir0[1] * bestT0) - (p1[1] + dir1[1] * bestT1);
+        const FLOAT dz = (p0[2] + dir0[2] * bestT0) - (p1[2] + dir1[2] * bestT1);
+        bestDist = dx * dx + dy * dy + dz * dz;
+    }
+
+    {
+        const FLOAT t0 = max0;
+        const FLOAT t1 = clampT(t0 * dot - d1, min1, max1);
+        const FLOAT dx = (p0[0] + dir0[0] * t0) - (p1[0] + dir1[0] * t1);
+        const FLOAT dy = (p0[1] + dir0[1] * t0) - (p1[1] + dir1[1] * t1);
+        const FLOAT dz = (p0[2] + dir0[2] * t0) - (p1[2] + dir1[2] * t1);
+        const FLOAT dist = dx * dx + dy * dy + dz * dz;
+        if (dist < bestDist) {
+            bestDist = dist;
+            bestT0 = t0;
+            bestT1 = t1;
+        }
+    }
+
+    *outT0 = bestT0;
+    *outT1 = bestT1;
+    *outDistSq = bestDist;
+    return 0;
+}
+} // namespace lift_007F7240
