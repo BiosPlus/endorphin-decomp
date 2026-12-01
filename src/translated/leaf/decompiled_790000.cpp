@@ -6252,3 +6252,246 @@ void fn_0079F790(void** pObjPtr, uint32_t count1, uint32_t count2, uint32_t coun
     }
 }
 } // namespace lift_0079F790
+
+// [0x0079CD60]
+namespace lift_0079CD60 {
+// @name Unknown::loadOrDispatchProperties_0079CD60
+// @class Unknown
+// @summary Loads or dispatches object properties from a +0x4 serialization subobject depending on flag +0xF88.
+// @field Unknown +0x04 uint8_t[1] field_0x04
+
+    uint8_t __thiscall ext_0079D6D0(const void* self);
+    bool __thiscall ext_00726770(void* self, uint32_t key);
+    bool __thiscall ext_00726860(void* self);
+    int32_t __thiscall ext_00726B40(void* self, uint32_t key, uint32_t defaultValue);
+    bool __thiscall ext_00711D20(void* self, uint32_t mask);
+    void __thiscall ext_0079D3B0(void* self, void* arg);
+    void __thiscall ext_007268D0(void* self);
+    int32_t __thiscall ext_007266C0(void* self, uint32_t key);
+    void* __thiscall ext_006B9D10(void* self);
+    int32_t __thiscall ext_007266A0(void* self);
+    uint8_t __thiscall ext_007267D0(void* self, uint32_t key, int32_t index);
+    const char* __thiscall ext_00726A40(void* self);
+    void* __thiscall ext_006B9EC0(void* self, const char* s);
+    const char* __thiscall ext_007266F0(void* self, int32_t index);
+    uint8_t __thiscall ext_00726710(void* self, uint32_t key, int32_t index);
+    const char* __thiscall ext_006E7460(void* self);
+    void* __cdecl ext_00712FC0(const char* name);
+    int32_t __cdecl ext_00712A80(void* ptr);
+    int32_t __cdecl ext_00712250(const char* str);
+    const char* __thiscall ext_00712000(void* self);
+    uint8_t __thiscall ext_006BA7C0(void* self, const char* other);
+    uint32_t* __thiscall ext_0071E680(void* self);
+    void __thiscall ext_00710F80(uint32_t* target, uint32_t mask, uint8_t flag);
+    void __thiscall ext_00711CF0(void* self, uint32_t mask, uint8_t flag);
+    bool __thiscall ext_00711960(void* self, const char* arg);
+    uint8_t __thiscall ext_00711A50(void* self);
+    double __thiscall ext_00726BE0(void* self);
+    int32_t __thiscall ext_00726AE0(void* self);
+    uint64_t* __thiscall ext_00726CB0(void* self, uint64_t* out);
+    uint32_t __thiscall ext_00712010(void* self);
+    void* __thiscall ext_00711C60(void* self, uint8_t create_if_null);
+    uint8_t __thiscall ext_00711AA0(void* self, double val1, double val2);
+    void __thiscall ext_00726840(void* self);
+    void __thiscall ext_006B9D70(void* self);
+
+    extern uint32_t mem_00AAC0DC;
+    extern char* (__cdecl* mem_009252DC)(const char*, int);
+
+struct LiftStringBuf {
+    uint8_t data[0x4C];
+};
+
+struct LiftList {
+    int32_t count;
+    uint32_t pad[3];
+    void** items;
+};
+
+uint8_t __thiscall fn_0079CD60(void* self, LiftList* list, void* factory) {
+    void* sub = static_cast<uint8_t*>(self) + 0x4;
+
+    if (ext_0079D6D0(self) != 0) {
+        if (!ext_00726770(sub, 0x00AADB18)) {
+            return 1;
+        }
+        if (!ext_00726860(sub)) {
+            ext_00726840(sub);
+            return 1;
+        }
+        if (ext_00726B40(sub, 0x00AACD0C, 0) >= 0x64) {
+            for (int32_t i = 0; i < list->count; ++i) {
+                void* item = list->items[i];
+                if (!ext_00711D20(item, 0x10)) {
+                    ext_0079D3B0(self, item);
+                }
+            }
+        }
+        ext_007268D0(sub);
+        ext_00726840(sub);
+        return 1;
+    }
+
+    if (!ext_00726770(sub, 0x00AAFE68)) {
+        return 1;
+    }
+    if (!ext_00726860(sub)) {
+        ext_00726840(sub);
+        return 1;
+    }
+
+    int32_t count = ext_007266C0(sub, 0x00AAFE5C);
+    LiftStringBuf strName;
+    LiftStringBuf strType;
+    LiftStringBuf strFlags;
+    ext_006B9D10(&strName);
+    ext_006B9D10(&strType);
+    ext_006B9D10(&strFlags);
+
+    bool hasKey = true;
+    if (count == 0) {
+        hasKey = false;
+        count = ext_007266A0(sub);
+    }
+
+    for (int32_t i = 0; i < count; ++i) {
+        uint8_t needRelease = 0;
+        if (hasKey) {
+            needRelease = ext_007267D0(sub, 0x00AAFE5C, i);
+            ext_006B9EC0(&strName, ext_00726A40(sub));
+        } else {
+            ext_006B9EC0(&strName, ext_007266F0(sub, i));
+            needRelease = ext_00726710(sub, 0, i);
+        }
+
+        ext_006B9EC0(&strType, ext_00726A40(sub));
+        ext_006B9EC0(&strFlags, ext_00726A40(sub));
+
+        void* ptrVal = nullptr;
+        const char* flagsStr = ext_006E7460(&strFlags);
+        bool hasA = mem_009252DC(flagsStr, 'A') != nullptr;
+        bool hasU = mem_009252DC(flagsStr, 'U') != nullptr;
+        bool hasPlus = mem_009252DC(flagsStr, '+') != nullptr;
+
+        int32_t typeId = 0;
+        if (hasA) {
+            ptrVal = ext_00712FC0(ext_006E7460(&strType));
+            typeId = ext_00712A80(ptrVal);
+        } else {
+            typeId = ext_00712250(ext_006E7460(&strType));
+        }
+
+        void* target = nullptr;
+        for (int32_t j = 0; j < list->count; ++j) {
+            void* candidate = list->items[j];
+            if (ext_006BA7C0(&strName, ext_00712000(candidate)) != 0) {
+                target = candidate;
+                break;
+            }
+        }
+
+        if (target == nullptr && factory != nullptr) {
+            using CreateFn = void*(__thiscall*)(void*, const char*, int32_t, void*, uint32_t, uint32_t, uint32_t);
+            auto vtable = *reinterpret_cast<void***>(factory);
+            auto createFn = reinterpret_cast<CreateFn>(vtable[0xDC / 4]);
+            target = createFn(factory, ext_006E7460(&strName), typeId, ptrVal, hasA ? 1u : 0u, hasU ? 1u : 0u, 0);
+            if (target == nullptr && hasA) {
+                target = createFn(factory, ext_006E7460(&strName), typeId, ptrVal, 0, hasU ? 1u : 0u, 0);
+            }
+            if (target != nullptr && !hasU) {
+                ext_00710F80(ext_0071E680(target), 0x80, 1);
+            }
+        }
+
+        if (target != nullptr) {
+            if (hasPlus) {
+                ext_00711CF0(target, 0x8, 1);
+            }
+
+            double vals[4] = {0.0, 0.0, 0.0, 0.0};
+            uint64_t int64Val = 0;
+            bool handledString = false;
+
+            switch (typeId) {
+                case 1:
+                    ext_00711960(target, ext_00726A40(sub));
+                    handledString = true;
+                    break;
+                case 3:
+                    vals[0] = ext_00726BE0(sub);
+                    break;
+                case 4:
+                    vals[0] = static_cast<double>(ext_00726AE0(sub));
+                    break;
+                case 5:
+                    vals[0] = (ext_00726AE0(sub) != 0) ? 1.0 : 0.0;
+                    break;
+                case 6: {
+                    uint64_t tmp = 0;
+                    uint64_t* res = ext_00726CB0(sub, &tmp);
+                    int64Val = *res;
+                    std::memcpy(&vals[0], &int64Val, sizeof(uint64_t));
+                    break;
+                }
+                case 7:
+                case 8:
+                    for (int k = 0; k < 3; ++k) {
+                        vals[k] = ext_00726BE0(sub);
+                    }
+                    break;
+                case 9:
+                    for (int k = 0; k < 4; ++k) {
+                        vals[k] = ext_00726BE0(sub);
+                    }
+                    break;
+                default:
+                    break;
+            }
+
+            if (!handledString) {
+                if (ext_00711A50(target) != 0) {
+                    if (typeId != 0) {
+                        using SetValFn = void(__thiscall*)(void*, void*, uint32_t, uint32_t, uint32_t);
+                        auto vtable = *reinterpret_cast<void***>(target);
+                        reinterpret_cast<SetValFn>(vtable[0x8C / 4])(target, vals, 0, 0, 0);
+                    }
+                } else if (typeId != 0) {
+                    if (typeId == 3 || typeId == 4 || typeId == 5) {
+                        using SetDoubleFn = void(__thiscall*)(void*, double);
+                        auto vtable = *reinterpret_cast<void***>(target);
+                        reinterpret_cast<SetDoubleFn>(vtable[0x80 / 4])(target, vals[0]);
+                    } else if (typeId >= 6 && typeId <= 9) {
+                        using SetValFn = void(__thiscall*)(void*, void*, uint32_t, uint32_t, uint32_t);
+                        auto vtable = *reinterpret_cast<void***>(target);
+                        reinterpret_cast<SetValFn>(vtable[0x8C / 4])(target, vals, 0, 0, 0);
+                    }
+                }
+            }
+
+            if (mem_009252DC(ext_006E7460(&strFlags), 'U') != nullptr) {
+                if (ext_00712010(target) == mem_00AAC0DC) {
+                    void* child = ext_00711C60(target, 1);
+                    using SetStrFn = void(__thiscall*)(void*, const char*);
+                    auto vtable = *reinterpret_cast<void***>(child);
+                    reinterpret_cast<SetStrFn>(vtable[0x18 / 4])(child, ext_00726A40(sub));
+                } else {
+                    double v1 = ext_00726BE0(sub);
+                    double v2 = ext_00726BE0(sub);
+                    ext_00711AA0(target, v1, v2);
+                }
+            }
+        }
+
+        if (needRelease != 0) {
+            ext_00726840(sub);
+        }
+    }
+
+    ext_007268D0(sub);
+    ext_006B9D70(&strFlags);
+    ext_006B9D70(&strType);
+    ext_006B9D70(&strName);
+    ext_00726840(sub);
+    return 1;
+}
+} // namespace lift_0079CD60
