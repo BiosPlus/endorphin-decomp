@@ -8275,3 +8275,213 @@ L_end:
 
 } // namespace lift_007BEA30
 } // namespace lift_007BEA30
+
+// [0x007BEE40] sub_007BEE40 (902 bytes)
+namespace lift_007BEE40 {
+// Known callee 0x0079B850: flushStreamBuffer (Flushes the stream write buffer, optionally applying byte lookup encoding, and resets buffer state.)
+extern uint32_t ext_0079B850(void* a1);
+// Known callee 0x007BF2B0: Unknown::FillMinusOneTable (Fills 1125 blocks of 8 dwords (stride 8, walking backward 0x40 per block) plus one trailing dword in a table at self->+0x5c+0x11940 with -1.)
+extern void ext_007BF2B0(void* self);
+
+// 32-bit guest addresses are carried as uint32_t and converted only at the access.
+static inline uint8_t* lift_addr(uint32_t a) {
+    return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(a));
+}
+
+// Equivalent of: *cursor = v; cursor++  (the asm writes through the old cursor, then advances).
+static inline void lift_put8(uint32_t& cursor, uint8_t v) {
+    *lift_addr(cursor) = v;
+    cursor += 1;
+}
+
+// @name Unknown::lzwEncodeChunk_007BEE40
+// @class Unknown
+// @summary LZW-style encoder: packs variable-width dictionary codes from src into the stream output buffer via a 9001-entry hash table, resets the dictionary at code 0xffe, and flushes the stream when the output cursor passes the limit.
+// @field Unknown +0x1cc uint32_t field_0x1cc
+// @field Unknown +0x1d8 uint32_t field_0x1d8
+// @field Unknown +0x1e0 uint32_t field_0x1e0
+// @field Unknown +0x1e4 uint32_t field_0x1e4
+// @field Unknown +0x30 uint16_t field_0x30
+// @field Unknown +0x32 uint16_t field_0x32
+// @field Unknown +0x34 uint16_t field_0x34
+// @field Unknown +0x38 uint32_t field_0x38
+// @field Unknown +0x3c uint32_t field_0x3c
+// @field Unknown +0x44 uint32_t field_0x44
+// @field Unknown +0x48 uint32_t field_0x48
+// @field Unknown +0x4c uint32_t field_0x4c
+// @field Unknown +0x50 uint32_t field_0x50
+// @field Unknown +0x54 uint32_t field_0x54
+// @field Unknown +0x58 uint32_t field_0x58
+// @field Unknown +0x5c uint32_t field_0x5c
+uint32_t fn_007BEE40(void* self, const uint8_t* src, int32_t count) {
+    uint8_t* obj = static_cast<uint8_t*>(self);
+    uint32_t stAddr = lift_field<uint32_t>(obj, 0x1cc);
+    if (stAddr == 0) {
+        return 0;
+    }
+    uint8_t* st = lift_addr(stAddr);
+
+    uint32_t bitw    = lift_field<uint16_t>(st, 0x30);  // code width in bits
+    uint32_t maxCode = lift_field<uint16_t>(st, 0x32);  // largest code at current width
+    uint32_t ctr     = lift_field<uint16_t>(st, 0x34);  // next free dictionary code
+    uint32_t bitacc  = lift_field<uint32_t>(st, 0x38);  // pending output bits
+    int32_t  bitcnt  = static_cast<int32_t>(lift_field<uint32_t>(st, 0x3c));
+    uint32_t sym     = lift_field<uint16_t>(st, 0x44);  // current (prefix) code
+    uint32_t thr     = lift_field<uint32_t>(st, 0x48);
+    uint32_t pos     = lift_field<uint32_t>(st, 0x50);
+    uint32_t bits    = lift_field<uint32_t>(st, 0x54);
+    uint32_t limit   = lift_field<uint32_t>(st, 0x58);
+    uint32_t tableA  = lift_field<uint32_t>(st, 0x5c);  // 9001 entries of {int32 key; uint16 code; pad}
+    uint32_t wp      = lift_field<uint32_t>(obj, 0x1e0); // output write cursor
+    int32_t  n       = count;
+
+    if (sym == 0xffff && n > 0) {
+        // First byte of the chunk: emit the leading clear-code bits, then take the byte as the prefix.
+        bitacc = (bitacc << (bitw & 31)) | 0x100;
+        bitcnt = bitcnt + static_cast<int32_t>(bitw) - 8;
+        uint8_t out = static_cast<uint8_t>(static_cast<int32_t>(bitacc) >> (bitcnt & 31));
+        lift_put8(wp, out);
+        if (bitcnt >= 8) {
+            bitcnt -= 8;
+            out = static_cast<uint8_t>(static_cast<int32_t>(bitacc) >> (bitcnt & 31));
+            lift_put8(wp, out);
+        }
+        bits += bitw;
+        sym = src[0];
+        src += 1;
+        pos += 1;
+        n -= 1;
+    }
+
+    for (int32_t rem = n; rem > 0; --rem) {
+        sym &= 0xffff;
+        const uint32_t prefix = sym;
+        const uint8_t b = *src++;
+        pos += 1;
+
+        const uint32_t key1 = (static_cast<uint32_t>(b) << 12) + prefix;
+        uint32_t idx = (static_cast<uint32_t>(b) << 5) ^ prefix;
+        uint32_t cur = tableA + idx * 8;
+        uint32_t key = lift_field<uint32_t>(lift_addr(cur), 0);
+
+        if (key == key1) {
+            sym = lift_field<uint16_t>(lift_addr(cur), 4);
+            continue;
+        }
+
+        bool hit = false;
+        if (static_cast<int32_t>(key) >= 0) {
+            // Collision: secondary probe with step (9001 - idx), wrapping the table.
+            int32_t step = 0x2329 - static_cast<int32_t>(idx);
+            if (idx == 0) {
+                step = 1;
+            }
+            for (;;) {
+                idx = static_cast<uint32_t>(static_cast<int32_t>(idx) - step);
+                cur = cur - static_cast<uint32_t>(step) * 8;
+                if (static_cast<int32_t>(idx) < 0) {
+                    idx += 0x2329;
+                    cur += 0x11948;
+                }
+                key = lift_field<uint32_t>(lift_addr(cur), 0);
+                if (key == key1) {
+                    sym = lift_field<uint16_t>(lift_addr(cur), 4);
+                    hit = true;
+                    break;
+                }
+                if (static_cast<int32_t>(key) < 0) {
+                    break;
+                }
+            }
+        }
+        if (hit) {
+            continue;
+        }
+
+        // Miss: cur is the empty slot. Flush output if the cursor passed the limit.
+        if (wp > limit) {
+            lift_field<uint32_t>(obj, 0x1e4) = wp - lift_field<uint32_t>(obj, 0x1d8);
+            ext_0079B850(obj);
+            wp = lift_field<uint32_t>(obj, 0x1d8);
+        }
+
+        // Emit the prefix code.
+        bitacc = (bitacc << (bitw & 31)) | prefix;
+        bitcnt = bitcnt + static_cast<int32_t>(bitw) - 8;
+        uint8_t out = static_cast<uint8_t>(static_cast<int32_t>(bitacc) >> (bitcnt & 31));
+        lift_put8(wp, out);
+        if (bitcnt >= 8) {
+            bitcnt -= 8;
+            out = static_cast<uint8_t>(static_cast<int32_t>(bitacc) >> (bitcnt & 31));
+            lift_put8(wp, out);
+        }
+
+        bits += bitw;
+        // Add the new dictionary entry.
+        lift_field<uint16_t>(lift_addr(cur), 4) = static_cast<uint16_t>(ctr);
+        ctr += 1;
+        lift_field<uint32_t>(lift_addr(cur), 0) = key1;
+        sym = b;
+
+        bool reset = (ctr == 0xffe);
+        if (!reset) {
+            if (static_cast<int32_t>(ctr) > static_cast<int32_t>(maxCode)) {
+                bitw += 1;
+                maxCode = (1u << (bitw & 31)) - 1;
+                continue;
+            }
+            if (static_cast<int32_t>(pos) < static_cast<int32_t>(thr)) {
+                continue;
+            }
+            thr = pos + 0x2710;
+            uint32_t q;
+            if (static_cast<int32_t>(pos) <= 0x7fffff) {
+                q = static_cast<uint32_t>(static_cast<int32_t>(pos << 8) / static_cast<int32_t>(bits));
+            } else {
+                int32_t d = static_cast<int32_t>(bits) >> 8;
+                if (d != 0) {
+                    q = static_cast<uint32_t>(static_cast<int32_t>(pos) / d);
+                } else {
+                    q = 0x7fffffff;
+                }
+            }
+            if (static_cast<int32_t>(q) > static_cast<int32_t>(lift_field<uint32_t>(st, 0x4c))) {
+                lift_field<uint32_t>(st, 0x4c) = q;
+                continue;
+            }
+            reset = true;
+        }
+
+        // Dictionary reset: rebuild the hash table, then emit the clear code.
+        ext_007BF2B0(st);
+        lift_field<uint32_t>(st, 0x4c) = 0;
+        bitacc = (bitacc << (bitw & 31)) | 0x100;
+        bitcnt = bitcnt + static_cast<int32_t>(bitw) - 8;
+        bits = 0;
+        ctr = 0x102;
+        wp = pos + 1;
+        *lift_addr(pos) = static_cast<uint8_t>(static_cast<int32_t>(bitacc) >> (bitcnt & 31));
+        if (bitcnt >= 8) {
+            bitcnt -= 8;
+            wp = pos + 2;
+            *lift_addr(pos + 1) = static_cast<uint8_t>(static_cast<int32_t>(bitacc) >> (bitcnt & 31));
+        }
+        bits = bitw;
+        bitw = 9;
+        maxCode = 0x1ff;
+    }
+
+    // Write back the encoder state.
+    lift_field<uint32_t>(st, 0x50) = pos;
+    lift_field<uint32_t>(st, 0x44) = sym & 0xffff;
+    lift_field<uint32_t>(st, 0x54) = bits;
+    lift_field<uint16_t>(st, 0x34) = static_cast<uint16_t>(ctr);
+    lift_field<uint32_t>(st, 0x48) = thr;
+    lift_field<uint16_t>(st, 0x32) = static_cast<uint16_t>(maxCode);
+    lift_field<uint32_t>(st, 0x3c) = static_cast<uint32_t>(bitcnt);
+    lift_field<uint32_t>(st, 0x38) = bitacc;
+    lift_field<uint16_t>(st, 0x30) = static_cast<uint16_t>(bitw);
+    lift_field<uint32_t>(obj, 0x1e0) = wp;
+    return 1;
+}
+} // namespace lift_007BEE40
