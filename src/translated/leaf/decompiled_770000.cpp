@@ -4484,3 +4484,75 @@ extern uint8_t __thiscall fn_00778D60(void* self, void* arg) {
     return 1;
 }
 } // namespace lift_00778D60
+
+// [0x007745C0]
+namespace lift_007745C0 {
+// Known callee 0x006D2370: sub_006D2370 (32B)
+extern void ext_006D2370(void* self);
+// Known callee 0x00714570: Unknown* fn_00714570(Unknown* ecx) (Auto-lifted identical-shape clone of 0x006B9D10)
+extern void* ext_00714570(void* self);
+// Known callee 0x006C3250: Unknown::initPairIfReady_006C3250 (forwards self to ext_006E6C30 when object is ready; returns self)
+extern void* ext_006C3250(void* self, void* pair);
+// Known callee 0x006C32C0: sub_006C32C0 (Auto-lifted identical-shape clone of 0x006C3250)
+extern void* ext_006C32C0(void* self, void* pair);
+// Known callee 0x006C3330: sub_006C3330 (Auto-lifted identical-shape clone of 0x006C3250)
+extern void* ext_006C3330(void* self, void* pair);
+// Known callee 0x00716810: Mat44d::rebuildFromEulerScale (rebuilds 3x3 block from Euler angles; sets translation row)
+extern void ext_00716810(void* self, const void* pos);
+// Known callee 0x00716BA0: Mat44d::recomposeEulerScaled (rebuilds 4x4 transform from scale and Euler-angle vectors)
+extern void ext_00716BA0(void* self, const void* vec);
+// Known callee 0x00717220: Matrix4d::rebuildScaledOrientation (splits matrix into scale and Euler parts)
+extern void ext_00717220(void* self, const void* mat);
+// Known callee 0x00715E10: sub_00715E10 (160B)
+extern void ext_00715E10(void* self, const void* obj);
+// Known callee 0x006D80A0: sub_006D80A0 (Empty function (returns immediately).)
+extern void ext_006D80A0();
+// Globals referenced by the 400-byte region (tail thunks at 0x00774700/0x00774730, unreachable after ret 8).
+extern int mem_00925284;
+extern int mem_00B605A0;
+extern int mem_00B605A8;
+extern int mem_00B605AC;
+
+// @name Unknown::initLocalsAndRebuildTransform_007745C0
+// @class Unknown
+// @summary Constructs four local helper objects, runs the init/pair and matrix rebuild calls on them, destroys the locals, and returns the first stack argument.
+
+extern void* __stdcall fn_007745C0(void* a1, void* a2) {
+    (void)&mem_00925284;  // metadata-only: referenced by the tail thunks in this range
+    (void)&mem_00B605A0;
+    (void)&mem_00B605A8;
+    (void)&mem_00B605AC;
+
+    // Local helper objects (frame offsets 0x08, 0x28, 0x48, 0x68 in the original).
+    alignas(8) uint8_t objB[0x20];
+    alignas(8) uint8_t objA[0x20];
+    alignas(8) uint8_t objC[0x20];
+    alignas(8) uint8_t objD[0x40];
+    int32_t unwindFlag = 0;
+
+    ext_006D2370(objA);
+    ext_006D2370(objB);
+    ext_006D2370(objC);
+    ext_00714570(objD);
+
+    void* self2 = a2;
+    ext_006C3250(self2, objA);
+    ext_006C32C0(self2, objB);
+    ext_006C3330(self2, objC);
+
+    ext_00716810(objD, objA);
+    ext_00716BA0(static_cast<uint8_t*>(objD) + 4, objB);
+    ext_00717220(objD, objC);
+
+    ext_00715E10(a1, objD);
+
+    unwindFlag = 1;
+    ext_006D80A0();  // dtor objD (no-op)
+    ext_006D80A0();  // dtor objC (no-op)
+    ext_006D80A0();  // dtor objB (no-op)
+    ext_006D80A0();  // dtor objA (no-op)
+    (void)unwindFlag;
+
+    return a1;
+}
+} // namespace lift_007745C0
