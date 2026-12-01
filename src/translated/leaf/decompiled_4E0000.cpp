@@ -7643,3 +7643,136 @@ void fn_004EE590(void* self, const void* value) {
     ext_004EDC90(base);
 }
 } // namespace lift_004EE590
+
+// [0x004ED9D0] sub_004ED9D0 (561 bytes)
+namespace lift_004ED9D0 {
+// Callees (signatures from liftwork metadata / asm call sites).
+extern void* __cdecl ext_00660A50(void);
+extern uint32_t __thiscall ext_0041CEB0(void* self, uint32_t arg1);
+extern uint32_t __cdecl ext_0048FC00(uint32_t first, uint32_t last, uint32_t dest, uint32_t owner, uint32_t arg5, uint32_t arg6);
+extern void __thiscall ext_004DA180(void* self, uint32_t n);
+
+// IAT slots (MSVCR80 invalid-parameter handler; MSVCP80 basic_string<char> ctor / operator= / dtor).
+extern uint32_t mem_00925134;
+extern uint32_t mem_00924FE8;
+extern uint32_t mem_00924FDC;
+extern uint32_t mem_00924FF4;
+
+namespace {
+
+// 28-byte MSVC std::string<char> image (32-bit layout).
+struct Str28 {
+    alignas(4) uint8_t bytes[28];
+};
+
+inline void* addr_to_ptr(uint32_t a) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(a));
+}
+
+inline uint32_t ptr_to_addr(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+// Virtual slot lookup: obj->vtbl[index].
+inline void* vtbl_slot(void* obj, size_t index) {
+    return (*reinterpret_cast<void***>(obj))[index];
+}
+
+// Bounds/validity guards: the original calls the CRT invalid-parameter handler
+// through its IAT slot when a range invariant fails.
+inline void invalid_parameter() {
+    reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+}
+
+using StrCtorFn   = void (*)(void* self);
+using StrDtorFn   = void (*)(void* self);
+using StrAssignFn = void* (*)(void* self, const void* rhs);
+using MatchFn     = uint32_t (*)(void* self, uint32_t a, uint32_t b, uint32_t c, uint32_t d);
+using ReleaseFn   = void (*)(void* self, uint32_t arg);
+
+} // namespace
+
+// @name Unknown::eraseMatchingRefsAndRebuildStrings_004ED9D0
+// @class Unknown
+// @summary Erases leading ref-pair entries accepted by the symbol resolver, then rebuilds the 28-byte string vector at +0x3C from the remaining entries; returns 1 if any entry was erased.
+// @field Unknown +0x0C uint32_t field_0x0C
+// @field Unknown +0x10 uint32_t field_0x10
+// @field Unknown +0x40 uint32_t field_0x40
+// @field Unknown +0x44 uint32_t field_0x44
+int fn_004ED9D0(void* self) {
+    uint32_t matched = 0;
+
+    // Phase 1: walk entries from begin; keep counting while the resolver accepts
+    // the entry, and erase the first one it rejects.
+    uint32_t i = lift_field<uint32_t>(self, 0x0C);
+    if (i > lift_field<uint32_t>(self, 0x10)) {
+        invalid_parameter();
+    }
+    for (;;) {
+        uint32_t end = lift_field<uint32_t>(self, 0x10);
+        if (i == end) {
+            break;
+        }
+        if (i >= end) {
+            invalid_parameter();
+        }
+
+        void* resolver = ext_00660A50();
+        Str28 key;
+        uint32_t keyPtr = ext_0041CEB0(addr_to_ptr(i), ptr_to_addr(&key));
+        void* resolverObj = resolver;
+        uint32_t accepted = reinterpret_cast<MatchFn>(vtbl_slot(resolverObj, 6))(
+            resolverObj, keyPtr, 0, 0, 0);
+        reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4))(&key);
+
+        if (accepted != 0) {
+            ++matched;
+            i += 8;
+            continue;
+        }
+
+        // Erase entry i: shift [i+8, end) down over it, then release the old tail.
+        ext_0048FC00(i + 8, end, i, ptr_to_addr(self), 0, 0);
+        uint32_t tail = end - 8;
+        uint32_t tailObj = lift_field<uint32_t>(addr_to_ptr(tail), 4);
+        if (tailObj != 0) {
+            void* obj = addr_to_ptr(tailObj);
+            reinterpret_cast<ReleaseFn>(vtbl_slot(obj, 30))(obj, tail);
+        }
+        lift_field<uint32_t>(self, 0x10) = tail;
+    }
+
+    // Phase 2: rebuild the string vector at this+0x3C with one entry per ref pair.
+    uint32_t begin = lift_field<uint32_t>(self, 0x0C);
+    uint32_t total = (begin != 0) ? ((lift_field<uint32_t>(self, 0x10) - begin) >> 3) : 0;
+
+    Str28 val;
+    reinterpret_cast<StrCtorFn>(static_cast<uintptr_t>(mem_00924FE8))(&val);
+    ext_004DA180(static_cast<uint8_t*>(self) + 0x3C, total);
+
+    uint32_t k = 0;
+    for (;;) {
+        begin = lift_field<uint32_t>(self, 0x0C);
+        if (begin == 0) {
+            break;
+        }
+        uint32_t count = (lift_field<uint32_t>(self, 0x10) - begin) >> 3;
+        if (k >= count) {
+            break;
+        }
+
+        Str28 src;
+        uint32_t srcPtr = ext_0041CEB0(addr_to_ptr(begin + k * 8), ptr_to_addr(&src));
+
+        uint32_t strBegin = lift_field<uint32_t>(self, 0x40);
+        void* dst = addr_to_ptr(strBegin + k * 28);
+        reinterpret_cast<StrAssignFn>(static_cast<uintptr_t>(mem_00924FDC))(
+            dst, addr_to_ptr(srcPtr));
+        reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4))(&src);
+
+        ++k;
+    }
+
+    return matched > 0 ? 1 : 0;
+}
+} // namespace lift_004ED9D0
