@@ -5515,3 +5515,78 @@ uint32_t __stdcall fn_0085C6E0(uint32_t index, uint32_t member_index, char* out_
     return 0;
 }
 } // namespace lift_0085C6E0
+
+// [0x0085B3F0]
+namespace lift_0085B3F0 {
+// @name MemStream::writeSignedVarIntBE
+// @class MemStream
+// @summary Encodes a signed 64-bit integer in minimal 1..8-byte big-endian two's complement form and writes it to the stream.
+
+
+extern uint64_t ext_0086D160(uint32_t lo, uint32_t hi, uint32_t count);
+extern unsigned ext_0085B330(const void* src, unsigned size, unsigned count, unsigned char* stream);
+
+extern unsigned sub_0085B3F0(unsigned char* stream, int64_t value) {
+    uint32_t lo = static_cast<uint32_t>(static_cast<uint64_t>(value));
+    int32_t hi = static_cast<int32_t>(static_cast<uint64_t>(value) >> 32);
+
+    unsigned char buf[8];
+    unsigned count = 0;
+
+    if (value >= -0x80LL && value <= 0x7fLL) {
+        buf[0] = static_cast<unsigned char>(lo);
+        count = 1;
+    } else if (value >= -0x8000LL && value <= 0x7fffLL) {
+        buf[0] = static_cast<unsigned char>(ext_0086D160(lo, static_cast<uint32_t>(hi), 8));
+        buf[1] = static_cast<unsigned char>(lo);
+        count = 2;
+    } else if (value >= -0x800000LL && value <= 0x7fffffLL) {
+        buf[0] = static_cast<unsigned char>(ext_0086D160(lo, static_cast<uint32_t>(hi), 16));
+        buf[1] = static_cast<unsigned char>(ext_0086D160(lo, static_cast<uint32_t>(hi), 8));
+        buf[2] = static_cast<unsigned char>(lo);
+        count = 3;
+    } else if (value >= -0x80000000LL && value <= 0x7fffffffLL) {
+        buf[0] = static_cast<unsigned char>(ext_0086D160(lo, static_cast<uint32_t>(hi), 24));
+        buf[1] = static_cast<unsigned char>(ext_0086D160(lo, static_cast<uint32_t>(hi), 16));
+        buf[2] = static_cast<unsigned char>(ext_0086D160(lo, static_cast<uint32_t>(hi), 8));
+        buf[3] = static_cast<unsigned char>(lo);
+        count = 4;
+    } else if (value >= -0x8000000000LL && value <= 0x7fffffffffLL) {
+        buf[0] = static_cast<unsigned char>(ext_0086D160(lo, static_cast<uint32_t>(hi), 32));
+        buf[1] = static_cast<unsigned char>(ext_0086D160(lo, static_cast<uint32_t>(hi), 24));
+        buf[2] = static_cast<unsigned char>(ext_0086D160(lo, static_cast<uint32_t>(hi), 16));
+        buf[3] = static_cast<unsigned char>(ext_0086D160(lo, static_cast<uint32_t>(hi), 8));
+        buf[4] = static_cast<unsigned char>(lo);
+        count = 5;
+    } else if (value >= -0x800000000000LL && value <= 0x7fffffffffffLL) {
+        buf[0] = static_cast<unsigned char>(ext_0086D160(lo, static_cast<uint32_t>(hi), 40));
+        buf[1] = static_cast<unsigned char>(ext_0086D160(lo, static_cast<uint32_t>(hi), 32));
+        buf[2] = static_cast<unsigned char>(ext_0086D160(lo, static_cast<uint32_t>(hi), 24));
+        buf[3] = static_cast<unsigned char>(ext_0086D160(lo, static_cast<uint32_t>(hi), 16));
+        buf[4] = static_cast<unsigned char>(ext_0086D160(lo, static_cast<uint32_t>(hi), 8));
+        buf[5] = static_cast<unsigned char>(lo);
+        count = 6;
+    } else if (value >= -0x80000000000000LL && value <= 0x7fffffffffffffLL) {
+        buf[0] = static_cast<unsigned char>(ext_0086D160(lo, static_cast<uint32_t>(hi), 48));
+        buf[1] = static_cast<unsigned char>(ext_0086D160(lo, static_cast<uint32_t>(hi), 40));
+        buf[2] = static_cast<unsigned char>(ext_0086D160(lo, static_cast<uint32_t>(hi), 32));
+        buf[3] = static_cast<unsigned char>(ext_0086D160(lo, static_cast<uint32_t>(hi), 24));
+        buf[4] = static_cast<unsigned char>(ext_0086D160(lo, static_cast<uint32_t>(hi), 16));
+        buf[5] = static_cast<unsigned char>(ext_0086D160(lo, static_cast<uint32_t>(hi), 8));
+        buf[6] = static_cast<unsigned char>(lo);
+        count = 7;
+    } else {
+        buf[0] = static_cast<unsigned char>(ext_0086D160(lo, static_cast<uint32_t>(hi), 56));
+        buf[1] = static_cast<unsigned char>(ext_0086D160(lo, static_cast<uint32_t>(hi), 48));
+        buf[2] = static_cast<unsigned char>(ext_0086D160(lo, static_cast<uint32_t>(hi), 40));
+        buf[3] = static_cast<unsigned char>(ext_0086D160(lo, static_cast<uint32_t>(hi), 32));
+        buf[4] = static_cast<unsigned char>(ext_0086D160(lo, static_cast<uint32_t>(hi), 24));
+        buf[5] = static_cast<unsigned char>(ext_0086D160(lo, static_cast<uint32_t>(hi), 16));
+        buf[6] = static_cast<unsigned char>(ext_0086D160(lo, static_cast<uint32_t>(hi), 8));
+        buf[7] = static_cast<unsigned char>(lo);
+        count = 8;
+    }
+
+    return ext_0085B330(buf, 1, count, stream);
+}
+} // namespace lift_0085B3F0
