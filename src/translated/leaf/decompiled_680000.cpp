@@ -7409,3 +7409,90 @@ void fn_00681970(void* self, void* other) {
     ext_0065C650(static_cast<char*>(self) + 0x30);
 }
 } // namespace lift_00681970
+
+// [0x0068B540]
+namespace lift_0068B540 {
+// @name syncFromResolvedTarget_0068B540
+// @summary Resolves a target object, copies fields and strings conditionally based on flags, and dispatches virtual slot 9.
+// @field Self +0x04 void* field_0x04
+// @field Self +0x0C void* target
+// @field Self +0x2C uint8_t field_0x2C
+// @field Self +0x40 uint32_t field_0x40
+// @field Self +0x48 uint32_t field_0x48
+// @field Self +0x54 std::string field_0x54
+// @field Self +0x70 uint32_t field_0x70
+// @field Self +0x74 uint32_t field_0x74
+// @field Self +0x78 std::string field_0x78
+// @field Self +0x94 std::string field_0x94
+// @field Self +0xB1 uint8_t field_0xB1
+// @field Self +0xB2 uint8_t field_0xB2
+// @field Self +0xB3 uint8_t field_0xB3
+// @field Self +0xB4 uint8_t field_0xB4
+// @field Self +0xB5 uint8_t field_0xB5
+// @field Self +0xB6 uint8_t field_0xB6
+// @field Self +0xB7 uint8_t field_0xB7
+// @field Self +0xB8 uint8_t field_0xB8
+// @field Self +0xB9 uint8_t field_0xB9
+// @field Self +0xBA uint8_t field_0xBA
+// @field Self +0xBB uint8_t field_0xBB
+// @field Self +0xBC std::string field_0xBC
+// @field Self +0xD8 std::string field_0xD8
+// @field Self +0xF8 uint8_t field_0xF8
+// @field Self +0x130 uint8_t field_0x130
+// @field Self +0x140 uint8_t field_0x140
+
+
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FDC;
+void* ext_00403560(void* self, const void* src);
+void ext_006A6DD2(void);
+void* ext_0067A100(void* self, void* arg);
+void ext_00687260(void* self, const std::string* src, std::string* dst, uint32_t mask);
+void ext_00687280(void* self, uint32_t val, uint32_t* out, uint32_t mask);
+void ext_006872A0(void* self, uint8_t val, uint8_t* out, uint32_t mask);
+void ext_00689A10(void* dst, const void* src);
+void ext_006898A0(void* dst, const void* src);
+void* ext_00689F90(void* dst, const void* src);
+void* ext_00687230(void* self);
+
+void fn_0068B540(void* self) {
+    if (lift_field<uint32_t>(self, 0x40) == 0) {
+        std::string msg;
+        reinterpret_cast<void (*)(void*, const char*)>(mem_00924FE4)(&msg, reinterpret_cast<const char*>(0x98DC60));
+        uint8_t exc[32]{};
+        ext_00403560(exc, &msg);
+        ext_006A6DD2();
+    }
+
+    void* target = ext_0067A100(lift_field<void*>(self, 0x04), &lift_field<uint8_t>(self, 0x2C));
+    lift_field<void*>(self, 0x0C) = target;
+
+    lift_field<uint32_t>(self, 0x48) = lift_field<uint32_t>(target, 0x48);
+    ext_00687260(self, &lift_field<std::string>(target, 0x54), &lift_field<std::string>(self, 0x54), 0x1);
+    ext_00687280(self, lift_field<uint32_t>(target, 0x74), &lift_field<uint32_t>(self, 0x74), 0x4);
+    ext_006872A0(self, lift_field<uint8_t>(target, 0xB1), &lift_field<uint8_t>(self, 0xB1), 0x40);
+    ext_006872A0(self, lift_field<uint8_t>(target, 0xB4), &lift_field<uint8_t>(self, 0xB4), 0x200);
+    ext_006872A0(self, lift_field<uint8_t>(target, 0xB5), &lift_field<uint8_t>(self, 0xB5), 0x400);
+    ext_006872A0(self, lift_field<uint8_t>(target, 0xB6), &lift_field<uint8_t>(self, 0xB6), 0x800);
+    ext_006872A0(self, lift_field<uint8_t>(target, 0xB7), &lift_field<uint8_t>(self, 0xB7), 0x1000);
+    ext_006872A0(self, lift_field<uint8_t>(target, 0xB8), &lift_field<uint8_t>(self, 0xB8), 0x2000);
+    ext_006872A0(self, lift_field<uint8_t>(target, 0xB9), &lift_field<uint8_t>(self, 0xB9), 0x4000);
+    ext_006872A0(self, lift_field<uint8_t>(target, 0xBA), &lift_field<uint8_t>(self, 0xBA), 0x8000);
+    ext_00687260(self, &lift_field<std::string>(target, 0xBC), &lift_field<std::string>(self, 0xBC), 0x10000);
+    ext_00687260(self, &lift_field<std::string>(target, 0xD8), &lift_field<std::string>(self, 0xD8), 0x20000);
+    ext_006872A0(self, lift_field<uint8_t>(target, 0xBB), &lift_field<uint8_t>(self, 0xBB), 0x40000);
+    ext_006872A0(self, lift_field<uint8_t>(target, 0xB2), &lift_field<uint8_t>(self, 0xB2), 0x80);
+    ext_006872A0(self, lift_field<uint8_t>(target, 0xB3), &lift_field<uint8_t>(self, 0xB3), 0x100);
+
+    ext_00689A10(&lift_field<uint8_t>(self, 0x140), &lift_field<uint8_t>(target, 0x140));
+    ext_006898A0(&lift_field<uint8_t>(self, 0x130), &lift_field<uint8_t>(target, 0x130));
+    ext_00689F90(&lift_field<uint8_t>(self, 0xF8), &lift_field<uint8_t>(target, 0xF8));
+
+    reinterpret_cast<void (*)(void*, const void*)>(mem_00924FDC)(&lift_field<uint8_t>(self, 0x78), &lift_field<uint8_t>(target, 0x78));
+    reinterpret_cast<void (*)(void*, const void*)>(mem_00924FDC)(&lift_field<uint8_t>(self, 0x94), &lift_field<uint8_t>(target, 0x94));
+    lift_field<uint32_t>(self, 0x70) = lift_field<uint32_t>(target, 0x70);
+
+    void* slot9 = ext_00687230(self);
+    reinterpret_cast<void (*)(void*)>(slot9)(self);
+}
+} // namespace lift_0068B540
