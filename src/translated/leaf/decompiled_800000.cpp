@@ -8215,3 +8215,77 @@ void __thiscall sub_008023C0(
     }
 }
 } // namespace lift_008023C0
+
+// [0x00805DB0]
+namespace lift_00805DB0 {
+// @name haspLogin_00805DB0
+// @summary Validates flags and payload, searches local/remote HASP sessions, and registers the session slot.
+
+extern uint32_t ext_0080B6C0(const uint8_t* src, uint32_t is_base64, uint32_t* out_flag);
+extern uint32_t ext_00805FA0(uint32_t mode, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint8_t** out_ctx);
+extern void ext_0080A800(uint32_t fmt, uint32_t arg1);
+extern uint32_t ext_00806770(uint32_t arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, void** arg5);
+extern int ext_0080A900(uint32_t key, uint32_t a2, const uint32_t* src, uint32_t* out);
+extern void* ext_0080B560(void* hMem);
+
+uint32_t fn_00805DB0(uint32_t arg0, uint32_t arg1, uint32_t arg2, const uint8_t* src, uint32_t* out) {
+    (void)arg1;
+    uint32_t status = 7;
+    uint32_t mode_low = arg2 & 0xffu;
+    uint32_t flags_hi = arg2 & 0xff00u;
+    if ((flags_hi & 0xffff07ffu) != 0) {
+        return 2;
+    }
+
+    uint32_t is_ascii = 1;
+    for (int i = 0; i < 0x100; ++i) {
+        uint8_t ch = src[i];
+        if (!((ch >= 0x20 && ch <= 0x7f) || ch == 0x0d || ch == 0x0a || ch == 0x09 || ch == 0x0b)) {
+            is_ascii = 0;
+            break;
+        }
+    }
+
+    uint32_t record[0x210 / 4] = {};
+    if (ext_0080B6C0(src, is_ascii, record) != 0) {
+        return 0x16;
+    }
+
+    uint32_t val_lo = *reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(record) + 8);
+    uint32_t val_hi = *reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(record) + 10);
+    uint8_t* ctx = nullptr;
+
+    if ((flags_hi & 0x8000u) == 0) {
+        uint32_t local_res = ext_00805FA0(arg0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(out)), mode_low, 0, val_lo, val_hi, flags_hi, &ctx);
+        if (local_res == 0) {
+            int reg_res = ext_0080A900(arg2, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx)), record, out);
+            if (reg_res != 0) {
+                ext_0080B560(ctx);
+            }
+            return static_cast<uint32_t>(reg_res);
+        }
+        mode_low = local_res;
+        ext_0080A800(0xab3aa4u, local_res);
+    }
+
+    if (arg0 == 0 && (flags_hi & 0x4000u) == 0) {
+        void* remote_ctx = ctx;
+        uint32_t remote_res = ext_00806770(mode_low, arg0, val_lo, val_hi, flags_hi, &remote_ctx);
+        ctx = static_cast<uint8_t*>(remote_ctx);
+        if (remote_res != 0) {
+            ext_0080A800(0xab3ad8u, remote_res);
+            if (mode_low == 0x1fu) {
+                status = remote_res;
+            }
+            return status;
+        }
+        int reg_res = ext_0080A900(arg2, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx)), record, out);
+        if (reg_res != 0) {
+            ext_0080B560(ctx);
+        }
+        return static_cast<uint32_t>(reg_res);
+    }
+
+    return status;
+}
+} // namespace lift_00805DB0
