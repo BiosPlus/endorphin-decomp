@@ -32,6 +32,7 @@
 #include <algorithm>
 #include <cstdarg>
 #include <fstream>
+#include <vector>
 
 // [0x005631F0]
 namespace lift_005631F0 {
@@ -7882,3 +7883,201 @@ extern void __thiscall fn_00565350(void* self) {
     ext_00661A10(lift_field<void*>(self, 0x420), frameRate);
 }
 } // namespace lift_00565350
+
+// [0x0056A550]
+namespace lift_0056A550 {
+// @name ASFLoader::parseBoneData
+// @class ASFLoader
+// @summary Parses the :bonedata section of an ASF file from an input stream into bone objects.
+// @field ASFLoader +0x00 void* field_0x00
+// @field ASFLoader +0x04 std::string token
+
+void* ext_006A5C62(uint32_t size);
+void ext_00569F20(void* self);
+void ext_0041A920(void* self, void* valuePtr);
+uint8_t ext_00696BD0(void* stream, void* str);
+void* ext_00435D00(void* os, const char* s);
+uint32_t ext_00665570(void* a1, void* a2, void* a3);
+void ext_005699B0(void* self, void* value);
+void ext_004026E0(void* this_ptr);
+bool ext_006968D0(void* stream);
+
+extern void* mem_009250EC; // MSVCP80 operator>>(istream&, string&)
+extern void* mem_009250DC; // MSVCP80 ios_base::operator void*()
+extern void* mem_00924FC8; // MSVCP80 operator!=(string&, const char*)
+extern void* mem_00924FC0; // MSVCP80 operator==(string&, const char*)
+extern void* mem_009250D0; // MSVCP80 string::begin()
+extern void* mem_0092511C; // MSVCP80 string::end()
+extern void* mem_00925134; // MSVCR80 _invalid_parameter_noinfo
+extern void* mem_00924E44; // MSVCP80 string::_Myptr()
+extern void* mem_009250D4; // MSVCP80 istream::operator>>(int&)
+extern void* mem_009250F0; // MSVCP80 istream::operator>>(float&)
+extern void* mem_009250E4; // MSVCP80 istream::get()
+extern void* mem_00924FF0; // MSVCP80 string::c_str()
+extern void* mem_00925224; // MSVCR80 strtod
+extern void* mem_00924E90; // MSVCP80 endl
+extern void* mem_00924FA0; // MSVCP80 cout
+extern void* mem_00924E98; // MSVCP80 ostream::operator<<(endl)
+extern void* mem_00924FE4; // MSVCP80 string::string(const char*)
+extern void* mem_00924FF4; // MSVCP80 string::~string()
+
+extern const char mem_00958D50[]; // ":hierarchy"
+extern const char mem_00958F54[]; // "begin"
+extern const char mem_00958F50[]; // "end"
+extern const char mem_0095904C[]; // "dof"
+extern const char mem_00958FD0[]; // "id"
+extern const char mem_00958FC8[]; // "name"
+extern const char mem_00958F38[]; // "length"
+extern const char mem_00959040[]; // "direction"
+extern const char mem_00958FB8[]; // "axis"
+extern const char mem_00959038[]; // "limits"
+extern const char mem_00959030[]; // "-inf"
+extern const char mem_00958DCC[]; // "inf)"
+extern const char mem_00959024[]; // "bodymass"
+extern const char mem_0095901C[]; // "cofmass"
+extern const char mem_00958FD8[]; // "ASFLoader.cpp: Warning: imported \"cofmass\" data may need scaling!"
+extern const char mem_00958F94[]; // "extraattr"
+extern const char mem_009525BC[]; // " \t"
+extern const char mem_00958F88[]; // "extraconst"
+extern const char mem_0092F148[]; // "#"
+
+static bool stream_ok(void* stream) {
+    using OpVoidPtr = void* (*)(void*);
+    if (!stream) return false;
+    return reinterpret_cast<OpVoidPtr>(mem_009250DC)(stream) != nullptr;
+}
+
+static void* read_str(void* stream, void* str) {
+    using OpShiftStr = void* (*)(void*, void*);
+    return reinterpret_cast<OpShiftStr>(mem_009250EC)(stream, str);
+}
+
+static void* read_int(void* stream, int32_t* val) {
+    using OpShiftInt = void* (*)(void*, int32_t*);
+    return reinterpret_cast<OpShiftInt>(mem_009250D4)(stream, val);
+}
+
+static void* read_float(void* stream, float* val) {
+    using OpShiftFloat = void* (*)(void*, float*);
+    return reinterpret_cast<OpShiftFloat>(mem_009250F0)(stream, val);
+}
+
+bool __thiscall fn_0056A550(void* self, void* stream) {
+    (void)mem_00924E44;
+    (void)mem_00924FC0;
+    (void)mem_00924FC8;
+    (void)mem_00924FE4;
+    (void)mem_00924FF0;
+    (void)mem_00924FF4;
+    (void)mem_009250D0;
+    (void)mem_0092511C;
+    (void)mem_00925134;
+    (void)mem_00925224;
+    auto* token = reinterpret_cast<std::string*>(reinterpret_cast<uint8_t*>(self) + 0x4);
+
+    while (stream_ok(read_str(stream, token))) {
+        if (*token == mem_00958D50) { // ":hierarchy"
+            break;
+        }
+        if (*token == mem_00958F54) { // "begin"
+            void* raw = ext_006A5C62(0x20c);
+            void* bone = nullptr;
+            if (raw) {
+                ext_00569F20(raw);
+                bone = raw;
+            }
+            void* vec = reinterpret_cast<uint8_t*>(*reinterpret_cast<void**>(self)) + 0x4;
+            ext_0041A920(vec, &bone);
+
+            while (stream_ok(read_str(stream, token)) && *token != mem_00958F50) { // "end"
+                if (*token == mem_0095904C) { // "dof"
+                    auto* dofStr = reinterpret_cast<std::string*>(reinterpret_cast<uint8_t*>(bone) + 0x1e8);
+                    ext_00696BD0(stream, dofStr);
+                    for (size_t idx = 0; idx < dofStr->size(); ++idx) {
+                        char c = (*dofStr)[idx];
+                        if (c == 't' || c == 'T') {
+                            *reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(bone) + 0x1dc) += 1;
+                        } else if (c == 'r' || c == 'R') {
+                            *reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(bone) + 0x1dc) += 1;
+                            *reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(bone) + 0x1e0) += 1;
+                            ++idx;
+                            if (idx < dofStr->size()) {
+                                char axis = (*dofStr)[idx];
+                                if (axis == 'x' || axis == 'X') {
+                                    *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(bone) + 0x1e4) = 1;
+                                } else if (axis == 'y' || axis == 'Y') {
+                                    *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(bone) + 0x1e5) = 1;
+                                } else if (axis == 'z' || axis == 'Z') {
+                                    *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(bone) + 0x1e6) = 1;
+                                }
+                            }
+                        } else if (c == 'l' || c == 'L') {
+                            *reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(bone) + 0x1dc) += 1;
+                            *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(bone) + 0x1e7) = 1;
+                        }
+                    }
+                } else if (*token == mem_00958FD0) { // "id"
+                    read_int(stream, reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(bone) + 0x4));
+                } else if (*token == mem_00958FC8) { // "name"
+                    read_str(stream, reinterpret_cast<uint8_t*>(bone) + 0x8);
+                } else if (*token == mem_00958F38) { // "length"
+                    read_float(stream, reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(bone) + 0x60));
+                } else if (*token == mem_00959040) { // "direction"
+                    void* s = read_float(stream, reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(bone) + 0x54));
+                    s = read_float(s, reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(bone) + 0x58));
+                    read_float(s, reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(bone) + 0x5c));
+                } else if (*token == mem_00958FB8) { // "axis"
+                    void* s = read_float(stream, reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(bone) + 0x64));
+                    s = read_float(s, reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(bone) + 0x68));
+                    s = read_float(s, reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(bone) + 0x6c));
+                    read_str(s, reinterpret_cast<uint8_t*>(bone) + 0x70);
+                } else if (*token == mem_00959038) { // "limits"
+                    int32_t dofCount = *reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(bone) + 0x1dc);
+                    using GetCharFn = int (*)(void*);
+                    auto get_char = reinterpret_cast<GetCharFn>(mem_009250E4);
+                    for (int32_t i = 0; i < dofCount; ++i) {
+                        while (static_cast<char>(get_char(stream)) != '(') {}
+                        for (int32_t j = 1; j >= 0; --j) {
+                            read_str(stream, token);
+                            if (*token != mem_00959030 && *token != mem_00958DCC) { // "-inf", "inf)"
+                                char* endptr = nullptr;
+                                float val = static_cast<float>(std::strtod(token->c_str(), &endptr));
+                                size_t offset = static_cast<size_t>(j + 2 * i) * 24;
+                                *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(bone) + 0x94 + offset) = val;
+                                *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(bone) + 0x90 + offset) = 1;
+                            }
+                        }
+                    }
+                } else if (*token == mem_00959024) { // "bodymass"
+                    read_float(stream, reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(bone) + 0x204));
+                } else if (*token == mem_0095901C) { // "cofmass"
+                    float* cofmass = reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(bone) + 0x208);
+                    read_float(stream, cofmass);
+                    if (*cofmass > 0.0f) {
+                        void* os = ext_00435D00(mem_00924FA0, mem_00958FD8);
+                        using EndlFn = void* (*)(void*, void*);
+                        reinterpret_cast<EndlFn>(mem_00924E98)(os, mem_00924E90);
+                    }
+                } else if (*token == mem_00958F94) { // "extraattr"
+                    ext_00696BD0(stream, token);
+                    uint32_t tempVec[3] = {0, 0, 0};
+                    std::string sep(mem_009525BC);
+                    ext_00665570(token, &sep, tempVec);
+                    ext_005699B0(reinterpret_cast<uint8_t*>(bone) + 0x34, tempVec);
+                    ext_004026E0(tempVec);
+                } else if (*token == mem_00958F88) { // "extraconst"
+                    ext_00696BD0(stream, token);
+                    uint32_t tempVec[3] = {0, 0, 0};
+                    std::string sep(mem_009525BC);
+                    ext_00665570(token, &sep, tempVec);
+                    ext_005699B0(reinterpret_cast<uint8_t*>(bone) + 0x44, tempVec);
+                    ext_004026E0(tempVec);
+                } else if (*token == mem_0092F148) { // "#"
+                    ext_006968D0(stream);
+                }
+            }
+        }
+    }
+    return true;
+}
+} // namespace lift_0056A550
