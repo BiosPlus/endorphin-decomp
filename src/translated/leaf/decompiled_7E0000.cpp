@@ -2030,3 +2030,36 @@ void fn_007E9460(void* esi, void* edi, float** outCursor, float radius, float ha
     p1[2] = orig[2] + dir[2] * tMax;
 }
 } // namespace lift_007E9460
+
+// [0x007E9320]
+namespace lift_007E9320 {
+extern uint8_t ext_007E8FC0(const float* origin, const float* dir, float* tMin, float* tMax, float radius, float halfHeight, float scale);
+
+// @name clipCylinderSegmentPairToPool
+// @class none
+// @summary Clips a ray against a Z-aligned cylinder and writes up to two hit points (origin + dir*t) into a bump-allocated vec3 pool.
+extern void fn_007E9320(const float* origin, const float* dir, uint8_t** poolCursor, float radius, float halfHeight, float tEnd, float tStart, float scale)
+{
+    float tMin = tStart;
+    float tMax = tEnd;
+    if (!ext_007E8FC0(origin, dir, &tMin, &tMax, radius, halfHeight, scale)) {
+        return;
+    }
+
+    if (tEnd < tMax) {
+        float* p0 = reinterpret_cast<float*>(*poolCursor);
+        *poolCursor = reinterpret_cast<uint8_t*>(p0 + 3);
+        for (int i = 0; i < 3; ++i) {
+            p0[i] = dir[i] + origin[i] * tMax;
+        }
+    }
+
+    if (tStart > tMin) {
+        float* p1 = reinterpret_cast<float*>(*poolCursor);
+        *poolCursor = reinterpret_cast<uint8_t*>(p1 + 3);
+        for (int i = 0; i < 3; ++i) {
+            p1[i] = dir[i] + origin[i] * tMin;
+        }
+    }
+}
+} // namespace lift_007E9320
