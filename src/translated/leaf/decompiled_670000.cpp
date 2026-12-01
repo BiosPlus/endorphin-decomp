@@ -10309,3 +10309,55 @@ void fn_0067E470(void* self, const void* name, const float* angles) {
     mem_00924FF4(nameCopy);
 }
 } // namespace lift_0067E470
+
+// [0x00679E10] sub_00679E10 (149 bytes)
+namespace lift_00679E10 {
+// Known callee 0x0068A630: Unknown::collectSortedUniqueNames_0068A630 (Clears the 56-byte string-pair vector at +0x20, populates it from two static Vector4 SearchableMaps for the given key, sorts, and deduplicates it.)
+extern void ext_0068A630(void* mapObj, void* vec);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo (called through the slot pointer)
+extern char mem_00925134[];
+
+// @name Unknown::appendAllMapNames_00679E10
+// @class Unknown
+// @summary Walks the pointer vector at +0x68 and, for each index i, calls collectSortedUniqueNames_0068A630 with that pointer and the 28-byte entry i of the vector at +0x58.
+// @field Unknown +0x58 uint8_t* entryBegin
+// @field Unknown +0x5C uint8_t* entryEnd
+// @field Unknown +0x68 void** mapBegin
+// @field Unknown +0x6C void** mapEnd
+static void invalid_parameter_noinfo() {
+    (*reinterpret_cast<void (**)()>(mem_00925134))();
+}
+
+void fn_00679E10(void* self) {
+    intptr_t count = 0;
+    if (lift_field<void**>(self, 0x68) != nullptr) {
+        count = (reinterpret_cast<intptr_t>(lift_field<void**>(self, 0x6C)) -
+                 reinterpret_cast<intptr_t>(lift_field<void**>(self, 0x68))) >> 2;
+    }
+
+    for (intptr_t i = 0; i < count; ++i) {
+        uint8_t* begin = lift_field<uint8_t*>(self, 0x58);
+        if (begin == nullptr) {
+            invalid_parameter_noinfo();
+        }
+        intptr_t entryCount = (reinterpret_cast<intptr_t>(lift_field<uint8_t*>(self, 0x5C)) -
+                               reinterpret_cast<intptr_t>(begin)) / 28;
+        if (i < 0 || i >= entryCount) {
+            invalid_parameter_noinfo();
+        }
+        uint8_t* entry = lift_field<uint8_t*>(self, 0x58) + i * 28;
+
+        void** mapBegin = lift_field<void**>(self, 0x68);
+        if (mapBegin == nullptr) {
+            invalid_parameter_noinfo();
+        }
+        intptr_t mapCount = (reinterpret_cast<intptr_t>(lift_field<void**>(self, 0x6C)) -
+                             reinterpret_cast<intptr_t>(mapBegin)) >> 2;
+        if (i < 0 || i >= mapCount) {
+            invalid_parameter_noinfo();
+        }
+        void* mapObj = lift_field<void**>(self, 0x68)[i];
+        ext_0068A630(mapObj, entry);
+    }
+}
+} // namespace lift_00679E10
