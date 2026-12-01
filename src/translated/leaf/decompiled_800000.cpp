@@ -4764,3 +4764,188 @@ done:
     return status;
 }
 } // namespace lift_0080C350
+
+// [0x0080CA20] sub_0080CA20 (597 bytes)
+namespace lift_0080CA20 {
+// @name encodeSchemaEntry
+// @summary Encodes one schema-described value (selected by ctx->entryIndex) into a MemStream: sizes it by its chain/measure/ref rules, then writes it via the BE integer/byte/raw writers, storing the result to *out (or returning 0x20 when a writer reports 0).
+// @field EncodeCtx +0x04 SchemaTable* schema
+// @field EncodeCtx +0x08 uint32_t entryIndex
+// @field EncodeCtx +0x10 uint32_t dataBase
+// @field SchemaTable +0x10 uint8_t* entries
+// @field SchemaEntry +0x00 uint8_t kind
+// @field SchemaEntry +0x04 uint32_t flags
+// @field SchemaEntry +0x28 uint8_t chainHops
+// @field SchemaEntry +0x2c uint32_t elemSize
+// @field SchemaEntry +0x30 uint32_t dataOffset
+// @field SchemaEntry +0x34 uint32_t aux
+// @field SchemaEntry +0x38 uint32_t byteCount
+// @field SchemaEntry +0x4c uint32_t refIndex
+
+// Known callees (32-bit ABI; pointers are passed as their 32-bit values).
+extern void* ext_0080C6A0(void* start, uint32_t count);
+extern uint32_t ext_0085BB40(uint32_t value, uint8_t* stream);
+extern uint32_t ext_0085BA70(uint8_t* stream, uint32_t value);
+extern uint32_t ext_0085B9D0(uint8_t* stream, int32_t value);
+extern uint32_t ext_0085B6D0(uint8_t* stream, uint32_t lo, uint32_t hi);
+extern uint32_t ext_0085B3F0(uint8_t* stream, int64_t value);
+extern uint32_t ext_0085B330(const void* src, uint32_t size, uint32_t count, uint8_t* stream);
+
+// Little-endian 32-bit load from a 32-bit-ABI address space.
+static inline uint32_t ld32(const uint8_t* base, uint32_t off) {
+    uint32_t v;
+    std::memcpy(&v, base + off, sizeof v);
+    return v;
+}
+
+static inline uint16_t ld16(const uint8_t* p) {
+    uint16_t v;
+    std::memcpy(&v, p, sizeof v);
+    return v;
+}
+
+// Converts a 32-bit guest address to a host pointer (value-preserving cast).
+static inline uint8_t* ptr32(uint32_t v) {
+    return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(v));
+}
+
+uint32_t fn_0080CA20(uint8_t* ctx, uint8_t* stream, uint32_t* out) {
+    uint32_t ebp = 0;
+    const uint32_t base = ld32(ctx, 0x10);
+    const uint8_t* schema = ptr32(ld32(ctx, 0x04));
+    const uint32_t index = ld32(ctx, 0x08);
+    const uint32_t tableBase = ld32(schema, 0x10);
+    const uint8_t* E = ptr32(tableBase + 100u * index);   // 100-byte schema records
+    const uint32_t flags = ld32(E, 0x04);
+    const uint8_t kind = E[0x00];
+    const uint32_t elemSize = ld32(E, 0x2c);
+
+    uint8_t* node = ptr32(ld32(E, 0x30) + base);
+    uint32_t eax;
+    uint32_t edx;
+
+    if (E[0x28] == 0) {
+        eax = ld32(E, 0x34) / elemSize;
+        edx = ld32(E, 0x34);
+    } else {
+        node = static_cast<uint8_t*>(ext_0080C6A0(node, static_cast<uint32_t>(E[0x28]) + 1u));
+        if (node == nullptr) {
+            if (out) *out = 0;
+            return 0;
+        }
+        eax = ld32(E, 0x38) / elemSize;
+
+        if (!(flags & 0x4000u)) {
+            edx = ld32(E, 0x38);
+        } else if (!(flags & 0x1000u)) {
+            // Measure the value at node by element size (eax) - 1.
+            edx = 0;
+            const uint32_t k = eax - 1u;
+            if (k <= 7u) {
+                switch (k) {
+                case 0: { // byte string: strlen
+                    uint32_t n = 0;
+                    while (node[n] != 0) ++n;
+                    edx = n;
+                    break;
+                }
+                case 1: { // 16-bit string: 2 * wcslen
+                    uint32_t n = 0;
+                    while (ld16(node + 2u * n) != 0) ++n;
+                    edx = 2u * n;
+                    break;
+                }
+                case 3: { // zero-terminated dword array
+                    uint32_t n = 0;
+                    while (ld32(node, 4u * n) != 0) ++n;
+                    edx = 4u * n;
+                    break;
+                }
+                case 7: { // zero-terminated qword array
+                    uint32_t n = 0;
+                    while ((ld32(node, 8u * n) | ld32(node, 8u * n + 4u)) != 0) ++n;
+                    edx = 8u * n;
+                    break;
+                }
+                default:
+                    edx = 0;
+                    break;
+                }
+            }
+        } else {
+            // Reference entry: read a value of the referenced record's size.
+            const uint8_t* E2 = ptr32(tableBase + 100u * ld32(E, 0x4c));
+            const uint8_t* src = ptr32(ld32(E2, 0x30) + base);
+            const uint32_t k = ld32(E2, 0x34) - 1u;
+            switch (k) {
+            case 0: edx = src[0]; break;
+            case 1: edx = ld16(src); break;
+            case 3: edx = ld32(src, 0); break;
+            default:
+                // Unmapped size: falls through to the stream pointer value.
+                edx = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(stream));
+                break;
+            }
+        }
+    }
+
+    const bool isSkipKind = (kind >= 6 && kind <= 8);
+
+    if (elemSize > 1u || ((flags & 0x4000u) && edx > eax)) {
+        // Raw block write: only for single-count entries of writable kinds.
+        if (!isSkipKind && eax == 1u) {
+            ebp = ext_0085B330(node, 1u, edx, stream);
+        }
+    } else if (!isSkipKind && (eax - 1u) <= 7u) {
+        switch (eax - 1u) {
+        case 0: // byte
+            ext_0085BB40(static_cast<uint32_t>(node[0]), stream);
+            ebp = 1;
+            break;
+        case 1: { // 16-bit
+            const uint16_t w = ld16(node);
+            uint32_t ret;
+            if (flags & 0x2u) {
+                ret = ext_0085BA70(stream, static_cast<uint32_t>(w));
+            } else {
+                ret = ext_0085B9D0(stream, static_cast<int32_t>(static_cast<int16_t>(w)));
+            }
+            if (ret == 0) return 0x20;
+            ebp = ret;
+            break;
+        }
+        case 3: { // 32-bit
+            const uint32_t v = ld32(node, 0);
+            uint32_t ret;
+            if (flags & 0x2u) {
+                ret = ext_0085BA70(stream, v);
+            } else {
+                ret = ext_0085B9D0(stream, static_cast<int32_t>(v));
+            }
+            if (ret == 0) return 0x20;
+            ebp = ret;
+            break;
+        }
+        case 7: { // 64-bit
+            const uint32_t lo = ld32(node, 0);
+            const uint32_t hi = ld32(node, 4);
+            uint32_t ret;
+            if (flags & 0x2u) {
+                ret = ext_0085B6D0(stream, lo, hi);
+            } else {
+                const int64_t v = static_cast<int64_t>((static_cast<uint64_t>(hi) << 32) | lo);
+                ret = ext_0085B3F0(stream, v);
+            }
+            if (ret == 0) return 0x20;
+            ebp = ret;
+            break;
+        }
+        default:
+            break;
+        }
+    }
+
+    if (out) *out = ebp;
+    return 0;
+}
+} // namespace lift_0080CA20
