@@ -9649,3 +9649,249 @@ void fn_007B82E0(const void* chunk) {
     ext_0079EED0(pos + skip);
 }
 } // namespace lift_007B82E0
+
+// [0x007B3380]
+namespace lift_007B3380 {
+// @name alloc3dsChunkData
+// @summary Allocates data buffer for a 3DS chunk based on its chunk ID and size
+// @field Chunk3DS +0x00 uint32_t id
+// @field Chunk3DS +0x04 uint32_t size
+// @field Chunk3DS +0x0c void* data
+
+
+extern uint32_t mem_00925208;
+
+static void* call_malloc(uint32_t size) {
+    return reinterpret_cast<void* (__cdecl*)(uint32_t)>(mem_00925208)(size);
+}
+
+void* __cdecl sub_007B3380(void* chunk) {
+    uint32_t id = lift_field<uint32_t>(chunk, 0x00);
+    uint32_t alloc_size = 0;
+    bool set_null = false;
+
+    switch (id) {
+        case 0x4165:
+            alloc_size = 1;
+            break;
+
+        case 0x0030:
+        case 0x1420:
+        case 0x1430:
+        case 0xA100:
+        case 0xA252:
+        case 0xA351:
+        case 0xB030:
+            alloc_size = 2;
+            break;
+
+        case 0x0011:
+        case 0x0012:
+        case 0xA360:
+        case 0xA362:
+        case 0xA364:
+        case 0xA366:
+        case 0xA368:
+            alloc_size = 3;
+            break;
+
+        case 0x0002:
+        case 0x0031:
+        case 0x0100:
+        case 0x1100:
+        case 0x1300:
+        case 0x1400:
+        case 0x1410:
+        case 0x1440:
+        case 0x1450:
+        case 0x1460:
+        case 0x3080:
+        case 0x3D3E:
+        case 0x4000:
+        case 0x4181:
+        case 0x4653:
+        case 0x4654:
+        case 0x4656:
+        case 0x4657:
+        case 0x4658:
+        case 0x4659:
+        case 0x465A:
+        case 0x465B:
+        case 0x8002:
+        case 0x8003:
+        case 0x80F0:
+        case 0xA000:
+        case 0xA087:
+        case 0xA300:
+        case 0xA353:
+        case 0xA354:
+        case 0xA356:
+        case 0xA358:
+        case 0xA35A:
+        case 0xA35C:
+        case 0xB009:
+        case 0xB011:
+        case 0xB015:
+            alloc_size = 4;
+            break;
+
+        case 0x4110:
+        case 0x4111:
+        case 0x4120:
+        case 0x4140:
+        case 0x4150:
+        case 0x4182:
+        case 0x4720:
+        case 0x7020:
+        case 0x8001:
+        case 0xA320:
+        case 0xA321:
+        case 0xA322:
+        case 0xA324:
+        case 0xA325:
+        case 0xA326:
+        case 0xA328:
+        case 0xA32A:
+        case 0xA32C:
+        case 0xA32E:
+        case 0xA330:
+        case 0xA332:
+        case 0xA334:
+        case 0xA336:
+        case 0xA338:
+        case 0xB008:
+            alloc_size = 8;
+            break;
+
+        case 0x0010:
+        case 0x0013:
+        case 0x1500:
+        case 0x4130:
+        case 0x4600:
+        case 0x4641:
+        case 0xA310:
+        case 0xB00A:
+        case 0xB010:
+        case 0xB013:
+            alloc_size = 12;
+            break;
+
+        case 0x7001:
+            alloc_size = 14;
+            break;
+
+        case 0x2200:
+        case 0x2300:
+        case 0x2302:
+        case 0x3010:
+        case 0x3020:
+        case 0x3030:
+        case 0x3040:
+        case 0x3050:
+        case 0x3060:
+            alloc_size = 16;
+            break;
+
+        case 0x4610:
+        case 0xB029:
+            alloc_size = 20;
+            break;
+
+        case 0x4190:
+        case 0xB014:
+        case 0xB020:
+        case 0xB021:
+        case 0xB022:
+        case 0xB023:
+        case 0xB024:
+        case 0xB025:
+        case 0xB026:
+        case 0xB027:
+        case 0xB028:
+            alloc_size = 24;
+            break;
+
+        case 0x3070:
+            alloc_size = 28;
+            break;
+
+        case 0x4700:
+            alloc_size = 32;
+            break;
+
+        case 0x7011:
+        case 0x7012:
+            alloc_size = 44;
+            break;
+
+        case 0x4160:
+            alloc_size = 48;
+            break;
+
+        case 0x4170:
+            alloc_size = 88;
+            break;
+
+        case 0x1200:
+        case 0x2100:
+        case 0x3000:
+        case 0x3D3D:
+        case 0x3DAA:
+        case 0x4100:
+        case 0x4D4D:
+        case 0x8000:
+        case 0x8009:
+        case 0xA010:
+        case 0xA020:
+        case 0xA030:
+        case 0xA040:
+        case 0xA041:
+        case 0xA042:
+        case 0xA050:
+        case 0xA052:
+        case 0xA053:
+        case 0xA084:
+        case 0xA200:
+        case 0xA204:
+        case 0xA210:
+        case 0xA220:
+        case 0xA230:
+        case 0xA33A:
+        case 0xA33C:
+        case 0xA33D:
+        case 0xA33E:
+        case 0xA340:
+        case 0xA342:
+        case 0xA344:
+        case 0xA346:
+        case 0xA348:
+        case 0xA34A:
+        case 0xA34C:
+        case 0xAFFF:
+        case 0xB000:
+        case 0xB001:
+        case 0xB002:
+        case 0xB003:
+        case 0xB004:
+        case 0xB005:
+        case 0xB006:
+        case 0xB007:
+        case 0xC23D:
+            set_null = true;
+            break;
+
+        default: {
+            uint32_t size = lift_field<uint32_t>(chunk, 0x04);
+            if (size <= 6) {
+                return lift_field<void*>(chunk, 0x0c);
+            }
+            alloc_size = size - 6;
+            break;
+        }
+    }
+
+    void* result = set_null ? nullptr : call_malloc(alloc_size);
+    lift_field<void*>(chunk, 0x0c) = result;
+    return result;
+}
+} // namespace lift_007B3380
