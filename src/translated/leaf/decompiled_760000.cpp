@@ -2185,3 +2185,130 @@ void* __thiscall fn_00766280(void* self, void* out, void* target) {
     return out;
 }
 } // namespace lift_00766280
+
+// [0x00762070]
+namespace lift_00762070 {
+// @name serializeNodeAttributes
+// @summary Serializes node properties, transforms, and attribute flags to the output stream.
+// @field Unknown +0xAC void* field_0xAC
+// @field Unknown +0xD8 SortedArray field_0xD8
+
+
+void* __thiscall ext_0077FB40(void* self);
+void __thiscall ext_007275F0(void* self, const char* name);
+int32_t __thiscall ext_006BADB0(void* self);
+void __thiscall ext_007279A0(void* self, int32_t strPtr);
+void __thiscall ext_00728410(void* self);
+void __thiscall ext_00727C80(void* self, int32_t val);
+void __thiscall ext_007283B0(void* self);
+void* __thiscall ext_006BAA50(void* self, void* out);
+int32_t __thiscall ext_006E7460(void* self);
+void __thiscall ext_006B9D70(void* self);
+double* __thiscall ext_0070BBD0(void* self, double* out);
+void __thiscall ext_00727FE0(void* self, double val);
+double* __thiscall ext_0070BC70(void* self, double* out);
+double* __thiscall ext_0070BD10(void* self, double* out);
+double* __thiscall ext_0070BDB0(void* self, double* out);
+double __thiscall ext_0070BF00(void* self);
+float __thiscall ext_0070BE80(void* self);
+float __thiscall ext_0070BFD0(void* self);
+uint32_t __thiscall ext_007846D0(void* self, uint32_t key, int32_t* outIndex);
+void __thiscall ext_007284D0(void* self);
+void __cdecl ext_006D80A0(void);
+
+extern double mem_009334D8;
+
+static void writeTripleField(void* stream, const char* name, double* (__thiscall* getter)(void*, double*), void* obj, double* quad) {
+    ext_007275F0(stream, name);
+    getter(obj, quad);
+    ext_00727FE0(stream, quad[0]);
+    ext_00727FE0(stream, quad[1]);
+    ext_00727FE0(stream, quad[2]);
+    ext_007283B0(stream);
+}
+
+static void writeDoubleField(void* stream, const char* name, double val) {
+    ext_007275F0(stream, name);
+    ext_00727FE0(stream, val);
+    ext_007283B0(stream);
+}
+
+bool __thiscall fn_00762070(void* self, void* node) {
+    double quad[4];
+    ext_0077FB40(quad);
+
+    auto getStream = [self]() -> void* {
+        return static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    };
+
+    ext_007275F0(getStream(), reinterpret_cast<const char*>(0x00AAD40C));
+    int32_t nodeName = ext_006BADB0(node);
+    ext_007279A0(getStream(), nodeName);
+    ext_00728410(getStream());
+
+    void* stream = getStream();
+    ext_007275F0(stream, reinterpret_cast<const char*>(0x00AACD0C));
+    ext_00727C80(stream, 0x64);
+    ext_007283B0(stream);
+
+    uint8_t tmpStr[0x4C];
+    void* strObj = ext_006BAA50(static_cast<uint8_t*>(node) + 0xF4, tmpStr);
+    int32_t upperName = ext_006E7460(strObj);
+    stream = getStream();
+    ext_007275F0(stream, reinterpret_cast<const char*>(0x00AAE4D0));
+    ext_007279A0(stream, upperName);
+    ext_007283B0(stream);
+    ext_006B9D70(tmpStr);
+
+    writeTripleField(getStream(), reinterpret_cast<const char*>(0x00AA8DC4), ext_0070BBD0, node, quad);
+    writeTripleField(getStream(), reinterpret_cast<const char*>(0x00AA8DCC), ext_0070BC70, node, quad);
+    writeTripleField(getStream(), reinterpret_cast<const char*>(0x00AA8DD4), ext_0070BD10, node, quad);
+    writeTripleField(getStream(), reinterpret_cast<const char*>(0x00AA8DB8), ext_0070BDB0, node, quad);
+
+    double val1 = ext_0070BF00(node) * mem_009334D8;
+    writeDoubleField(getStream(), reinterpret_cast<const char*>(0x00AA8DF8), val1);
+
+    double val2 = static_cast<double>(ext_0070BE80(node));
+    writeDoubleField(getStream(), reinterpret_cast<const char*>(0x00AA8DB0), val2);
+
+    double val3 = static_cast<double>(ext_0070BFD0(node));
+    writeDoubleField(getStream(), reinterpret_cast<const char*>(0x00AA8DE8), val3);
+
+    uint8_t* flags = reinterpret_cast<uint8_t*>(
+        static_cast<uintptr_t>(ext_007846D0(static_cast<uint8_t*>(self) + 0xD8, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(node)), nullptr)));
+
+    if (flags != nullptr && (flags[3] || flags[0] || flags[1] || flags[2] || flags[4] || flags[6] || flags[5])) {
+        const char* keys[2] = {
+            reinterpret_cast<const char*>(0x00AAEAE8),
+            reinterpret_cast<const char*>(0x00AAEADC),
+        };
+        struct FlagEntry {
+            uint8_t index;
+            int32_t strAddr;
+        };
+        const FlagEntry entries[7] = {
+            {3, 0x00AA8DB8},
+            {0, 0x00AA8DC4},
+            {1, 0x00AA8DCC},
+            {2, 0x00AA8DD4},
+            {4, 0x00AA8DE0},
+            {6, 0x00AA8DE8},
+            {5, 0x00AA8DF8},
+        };
+        for (int i = 0; i < 2; ++i) {
+            ext_007275F0(getStream(), keys[i]);
+            for (const auto& entry : entries) {
+                if (flags[entry.index] != 0) {
+                    ext_007279A0(getStream(), entry.strAddr);
+                }
+            }
+            ext_007283B0(getStream());
+        }
+    }
+
+    ext_007284D0(getStream());
+    ext_007283B0(getStream());
+    ext_006D80A0();
+    return true;
+}
+} // namespace lift_00762070
