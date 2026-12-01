@@ -5011,3 +5011,118 @@ extern void* __thiscall fn_005E1D50(void* self) {
     return out;
 }
 } // namespace lift_005E1D50
+
+// [0x005E1A50]
+namespace lift_005E1A50 {
+extern void* __thiscall ext_004875A0(void* self);
+extern void __thiscall ext_0067DAD0(void* self, void* arg);
+extern void __thiscall ext_0067E990(void* self, void* arg);
+extern void __thiscall ext_00694B60(void* self, int32_t order, void* out);
+extern int32_t mem_00B40644;
+
+// @name NMData::HingeData::vfunc_62
+// @class NMData::HingeData
+// @summary Builds a 4x4 matrix copy and an identity 3x3 matrix via virtual calls, transforms them with helper calls, converts to Euler angles, and returns the first angle.
+// @field NMData::HingeData +0x04 void* transform_interface_vptr
+// @field NMData::HingeData +0x17C void* field_0x17c
+extern float __thiscall fn_005E1A50(void* self) {
+    using SlotFn2 = void* (__thiscall*)(void* self, int32_t g);
+    using SlotFn12 = void* (__thiscall*)(void* self);
+    using SlotFn3 = void* (__thiscall*)(void* self, int32_t g, float* out, void* x);
+
+    uint8_t* self_bytes = static_cast<uint8_t*>(self);
+    void* ti = self_bytes + 0x04;
+    void** ti_vt = *reinterpret_cast<void***>(ti);
+
+    float a[3] = {0.0f, 0.0f, 0.0f};
+    float b[9] = {};
+    float m[16];
+
+    void* src = reinterpret_cast<SlotFn2>(ti_vt[2])(ti, mem_00B40644);
+    std::memcpy(m, src, sizeof(m));
+
+    void* child_base = *reinterpret_cast<void**>(self_bytes + 0x17C);
+    uint8_t* child = static_cast<uint8_t*>(child_base) + 0x04;
+
+    void* x = reinterpret_cast<SlotFn12>(ti_vt[12])(ti);
+
+    void** child_vt = *reinterpret_cast<void***>(child);
+    void* z = reinterpret_cast<SlotFn3>(child_vt[3])(child, mem_00B40644, b, x);
+
+    void* mat_res = ext_004875A0(z);
+    ext_0067E990(m, mat_res);
+
+    b[0] = 1.0f;
+    b[1] = 0.0f;
+    b[2] = 0.0f;
+    b[3] = 0.0f;
+    b[4] = 1.0f;
+    b[5] = 0.0f;
+    b[6] = 0.0f;
+    b[7] = 0.0f;
+    b[8] = 1.0f;
+
+    ext_0067DAD0(m, b);
+    ext_00694B60(b, 0, a);
+
+    return a[0];
+}
+} // namespace lift_005E1A50
+
+// [0x005E1E10]
+namespace lift_005E1E10 {
+extern void* __thiscall ext_004875A0(void* self);
+extern void __thiscall ext_0067DAD0(void* self, void* arg);
+extern void __thiscall ext_0067E990(void* self, void* arg);
+extern void* __thiscall ext_00694880(void* self, void* arg);
+extern int32_t mem_00B40640;
+extern int32_t mem_00B40644;
+
+// @name NMData::HingeData::vfunc_56
+// @class NMData::HingeData
+// @summary Computes two transformed matrices from child transform interfaces, combines them, and writes a 3x3 matrix result via sub_00694880.
+// @field NMData::HingeData +0x04 void* transform_interface_vptr
+// @field NMData::HingeData +0x17C void* field_0x17c
+// @field NMData::HingeData +0x180 void* field_0x180
+extern void* __thiscall fn_005E1E10(void* self, void* arg0) {
+    using SlotFn2 = void* (__thiscall*)(void* self, int32_t g);
+    using SlotFn3 = void* (__thiscall*)(void* self, int32_t g, float* out, void* x);
+    using SlotFn12 = void* (__thiscall*)(void* self);
+
+    uint8_t* self_bytes = static_cast<uint8_t*>(self);
+    void* ti = self_bytes + 0x04;
+    void** ti_vt = *reinterpret_cast<void***>(ti);
+
+    float m1[16];
+    float m2[16];
+
+    void* child_180_base = *reinterpret_cast<void**>(self_bytes + 0x180);
+    uint8_t* child_180 = static_cast<uint8_t*>(child_180_base) + 0x04;
+    void* r1 = reinterpret_cast<SlotFn2>(ti_vt[2])(ti, mem_00B40640);
+    void** child_180_vt = *reinterpret_cast<void***>(child_180);
+    void* m_a = reinterpret_cast<SlotFn3>(child_180_vt[3])(child_180, mem_00B40644, m2, r1);
+    ext_004875A0(m_a);
+
+    void* child_17c_base = *reinterpret_cast<void**>(self_bytes + 0x17C);
+    uint8_t* child_17c = static_cast<uint8_t*>(child_17c_base) + 0x04;
+    void* r2 = reinterpret_cast<SlotFn12>(ti_vt[12])(ti);
+    void** child_17c_vt = *reinterpret_cast<void***>(child_17c);
+    void* m_b = reinterpret_cast<SlotFn3>(child_17c_vt[3])(child_17c, mem_00B40644, m1, r2);
+    void* res2 = ext_004875A0(m_b);
+
+    ext_0067E990(m2, res2);
+
+    m1[0] = 1.0f;
+    m1[1] = 0.0f;
+    m1[2] = 0.0f;
+    m1[3] = 0.0f;
+    m1[4] = 1.0f;
+    m1[5] = 0.0f;
+    m1[6] = 0.0f;
+    m1[7] = 0.0f;
+    m1[8] = 1.0f;
+
+    ext_0067DAD0(m2, m1);
+    return ext_00694880(m1, arg0);
+}
+} // namespace lift_005E1E10
