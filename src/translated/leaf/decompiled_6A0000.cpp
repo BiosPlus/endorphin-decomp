@@ -7195,3 +7195,32 @@ void __thiscall fn_006AB800(void* self, uint32_t nFlags, PG_POINT pt) {
     ext_006A5EA8(self);
 }
 } // namespace lift_006AB800
+
+// [0x006A4380]
+namespace lift_006A4380 {
+// @name HaspDongle::readMemory
+// @class HaspDongle
+// @summary Resizes a byte vector to 32 bytes and reads 32 bytes from HASP file 0xFFF0.
+// @field HaspDongle +0x00 uint32_t handle
+// @field VectorU8 +0x04 uint32_t begin
+// @field VectorU8 +0x08 uint32_t end
+
+
+extern void ext_00536600(void* self, uint32_t n, uint8_t value);
+extern uint32_t ext_00805A20(uint32_t handle, uint32_t fileid, uint32_t offset, uint32_t length, uint32_t buffer);
+extern void (*mem_00925134)();
+
+uint32_t __thiscall fn_006A4380(void* self, void* out_vec) {
+    ext_00536600(out_vec, 0x20, 0);
+
+    uint32_t begin = lift_field<uint32_t>(out_vec, 0x04);
+    if (begin == 0 || (lift_field<uint32_t>(out_vec, 0x08) - begin) == 0) {
+        mem_00925134();
+    }
+
+    uint32_t buffer = lift_field<uint32_t>(out_vec, 0x04);
+    uint32_t handle = lift_field<uint32_t>(self, 0x00);
+    uint32_t status = ext_00805A20(handle, 0xFFF0, 0, 0x20, buffer);
+    return status == 0 ? 1u : 0u;
+}
+} // namespace lift_006A4380
