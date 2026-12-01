@@ -7673,3 +7673,17 @@ bool fn_006FB6D0(void* arg0, void* arg1) {
     return true;
 }
 } // namespace lift_006FB6D0
+
+// [0x006FBC70]
+namespace lift_006FBC70 {
+// @name Node::disconnectFrom
+// @class Node
+// @summary Thiscall wrapper that forwards (arg, this) to Node::disconnectPair (0x006FB6D0).
+
+
+extern void ext_006FB6D0(void* node, void* out_pair);
+
+extern void __thiscall sub_006FBC70(void* self, void* node) {
+    ext_006FB6D0(node, self);
+}
+} // namespace lift_006FBC70
