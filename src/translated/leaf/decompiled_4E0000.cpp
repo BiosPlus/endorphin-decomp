@@ -7319,3 +7319,249 @@ uint32_t fn_004E9870(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t
     return ext_00666670(ctx, result);
 }
 } // namespace lift_004E9870
+
+// [0x004EBE70]
+namespace lift_004EBE70 {
+extern void* mem_00924FE4;
+extern void* mem_009251C4;
+extern void* mem_00924FE0;
+extern void* mem_00924FF4;
+extern void* mem_00929218;
+extern void* mem_00928ECC;
+extern void* mem_00928EE4;
+extern void* mem_009CE164;
+extern void ext_006A6DD2(void* exc, const void* throwInfo);
+extern void ext_006A5C5C(void* node);
+extern void ext_00470120(void* self);
+extern void* ext_0046FBA0(void* arg);
+extern void* ext_0046FB80(void* a);
+extern void ext_0046FFE0(void* self, void* node);
+extern void ext_00470030(void* self, void* node);
+
+// Tree node layout: +0x00 left, +0x04 parent, +0x08 right, +0x44 color, +0x45 isnil.
+// Tree header (this): +0x04 head node pointer, +0x08 element count.
+namespace {
+inline void*& ptrAt(void* p, std::size_t off) { return lift_field<void*>(p, off); }
+inline uint8_t& byteAt(void* p, std::size_t off) { return lift_field<uint8_t>(p, off); }
+}
+
+// @name Unknown::eraseIterator
+// @class Unknown
+// @summary Red-black tree erase-by-iterator: throws on the header sentinel, otherwise rebalances and unlinks the node, advances the iterator argument to its successor, frees the node, decrements the count, and returns {iterator, node} via the hidden buffer.
+// @field Unknown +0x04 void* head
+// @field Unknown +0x08 uint32_t size
+void fn_004EBE70(void* self, void** ret, void* it, void* where) {
+    void* n = where;
+    void* L10;
+    void* eax;
+    void* ecx;
+    void* edx;
+    void* edi;
+    void* esi;
+    void* hd;
+
+    // Invalid iterator (header sentinel): MSVC throws "invalid map<K, T> iterator".
+    if (byteAt(where, 0x45) != 0) {
+        (void)&mem_00924FE4;
+        (void)&mem_009251C4;
+        (void)&mem_00924FE0;
+        (void)&mem_00929218;
+        (void)&mem_00928ECC;
+        (void)&mem_00928EE4;
+        ext_006A6DD2(nullptr, &mem_009CE164);
+        return;
+    }
+
+    L10 = n;
+    ext_00470120(&it);  // ++it (advance caller's iterator to successor)
+
+    eax = ptrAt(n, 0x00);
+    if (byteAt(eax, 0x45) != 0) {
+        edi = ptrAt(n, 0x08);
+    } else {
+        edx = ptrAt(n, 0x08);
+        if (byteAt(edx, 0x45) != 0) {
+            edi = eax;
+        } else {
+            ecx = where;
+            edi = ptrAt(ecx, 0x08);
+            if (ecx != n) goto L_EBF90;
+        }
+    }
+
+    // L_EBF25
+    esi = ptrAt(n, 0x04);
+    if (byteAt(edi, 0x45) == 0) ptrAt(edi, 0x04) = esi;
+
+    eax = ptrAt(self, 0x04);
+    if (ptrAt(eax, 0x04) == n) {
+        ptrAt(eax, 0x04) = edi;
+    } else if (ptrAt(esi, 0x00) == n) {
+        ptrAt(esi, 0x00) = edi;
+    } else {
+        ptrAt(esi, 0x08) = edi;
+    }
+
+    hd = ptrAt(self, 0x04);
+    eax = ptrAt(hd, 0x00);
+    if (eax == L10) {
+        if (byteAt(edi, 0x45) != 0) {
+            eax = esi;
+        } else {
+            eax = ext_0046FBA0(edi);
+        }
+        ptrAt(hd, 0x00) = eax;
+    }
+
+    hd = ptrAt(self, 0x04);
+    ecx = L10;
+    if (ptrAt(hd, 0x08) == ecx) {
+        if (byteAt(edi, 0x45) != 0) {
+            ptrAt(hd, 0x08) = esi;
+        } else {
+            ptrAt(hd, 0x08) = ext_0046FB80(edi);
+        }
+    }
+    goto L_EBFE7;
+
+L_EBF90:
+    ptrAt(eax, 0x04) = ecx;
+    edx = ptrAt(n, 0x00);
+    ptrAt(ecx, 0x00) = edx;
+    if (ecx == ptrAt(n, 0x08)) {
+        esi = ecx;
+    } else {
+        esi = ptrAt(ecx, 0x04);
+        if (byteAt(edi, 0x45) == 0) ptrAt(edi, 0x04) = esi;
+        ptrAt(esi, 0x00) = edi;
+        eax = ptrAt(n, 0x08);
+        ptrAt(ecx, 0x08) = eax;
+        edx = ptrAt(n, 0x08);
+        ptrAt(edx, 0x04) = ecx;
+    }
+
+    // L_EBFBA
+    eax = ptrAt(self, 0x04);
+    if (ptrAt(eax, 0x04) == n) {
+        ptrAt(eax, 0x04) = ecx;
+    } else {
+        eax = ptrAt(n, 0x04);
+        if (ptrAt(eax, 0x00) == n) {
+            ptrAt(eax, 0x00) = ecx;
+        } else {
+            ptrAt(eax, 0x08) = ecx;
+        }
+    }
+    eax = ptrAt(n, 0x04);
+    ptrAt(ecx, 0x04) = eax;
+    {
+        uint8_t dl = byteAt(n, 0x44);
+        uint8_t al = byteAt(ecx, 0x44);
+        byteAt(ecx, 0x44) = dl;
+        byteAt(n, 0x44) = al;
+    }
+
+L_EBFE7:
+    eax = L10;
+    if (byteAt(eax, 0x44) != 1) goto L_EC0E8;
+    ecx = ptrAt(self, 0x04);
+    if (edi == ptrAt(ecx, 0x04)) goto L_EC0E5;
+    if (byteAt(edi, 0x44) != 1) goto L_EC0E5;
+
+L_EC002:
+    if (byteAt(edi, 0x44) != 1) goto L_EC0E5;
+    eax = ptrAt(esi, 0x00);
+    if (edi != eax) goto L_EC074;
+
+    eax = ptrAt(esi, 0x08);
+    if (byteAt(eax, 0x44) == 0) {
+        byteAt(eax, 0x44) = 1;
+        byteAt(esi, 0x44) = 0;
+        ext_0046FFE0(self, esi);
+        eax = ptrAt(esi, 0x08);
+    }
+    if (byteAt(eax, 0x45) != 0) goto L_EC0A4;
+    edx = ptrAt(eax, 0x00);
+    if (byteAt(edx, 0x44) == 1) {
+        if (byteAt(ptrAt(eax, 0x08), 0x44) == 1) goto L_EC0A0;
+    }
+
+    // L_EC041
+    ecx = ptrAt(eax, 0x08);
+    if (byteAt(ecx, 0x44) == 1) {
+        byteAt(edx, 0x44) = 1;
+        byteAt(eax, 0x44) = 0;
+        ext_00470030(self, eax);
+        eax = ptrAt(esi, 0x08);
+    }
+
+    // L_EC05B
+    byteAt(eax, 0x44) = byteAt(esi, 0x44);
+    byteAt(esi, 0x44) = 1;
+    edx = ptrAt(eax, 0x08);
+    byteAt(edx, 0x44) = 1;
+    ext_0046FFE0(self, esi);
+    goto L_EC0E5;
+
+L_EC074:
+    if (byteAt(eax, 0x44) == 0) {
+        byteAt(eax, 0x44) = 1;
+        byteAt(esi, 0x44) = 0;
+        ext_00470030(self, esi);
+        eax = ptrAt(esi, 0x00);
+    }
+    // L_EC08B
+    if (byteAt(eax, 0x45) != 0) goto L_EC0A4;
+    edx = ptrAt(eax, 0x08);
+    if (byteAt(edx, 0x44) != 1) goto L_EC0B7;
+    ecx = ptrAt(eax, 0x00);
+    if (byteAt(ecx, 0x44) != 1) goto L_EC0B7;
+
+L_EC0A0:
+    byteAt(eax, 0x44) = 0;
+
+L_EC0A4:
+    {
+        edx = ptrAt(self, 0x04);
+        edi = esi;
+        esi = ptrAt(esi, 0x04);
+        if (edi != ptrAt(edx, 0x04)) goto L_EC002;
+    }
+    goto L_EC0E5;
+
+L_EC0B7:
+    ecx = ptrAt(eax, 0x00);
+    if (byteAt(ecx, 0x44) == 1) {
+        byteAt(edx, 0x44) = 1;
+        byteAt(eax, 0x44) = 0;
+        ext_0046FFE0(self, eax);
+        eax = ptrAt(esi, 0x00);
+    }
+
+    // L_EC0CF
+    byteAt(eax, 0x44) = byteAt(esi, 0x44);
+    byteAt(esi, 0x44) = 1;
+    edx = ptrAt(eax, 0x00);
+    byteAt(edx, 0x44) = 1;
+    ext_00470030(self, esi);
+
+L_EC0E5:
+    byteAt(edi, 0x44) = 1;
+
+L_EC0E8:
+    esi = static_cast<uint8_t*>(L10) + 0x0C;
+    {
+        void* keyStr = static_cast<uint8_t*>(esi) + 0x1C;
+        reinterpret_cast<void (*)(void*)>(mem_00924FF4)(keyStr);
+        reinterpret_cast<void (*)(void*)>(mem_00924FF4)(esi);
+    }
+    ext_006A5C5C(L10);
+    {
+        uint32_t& size = lift_field<uint32_t>(self, 0x08);
+        if (size != 0) size = size - 1;
+    }
+
+    ret[0] = it;
+    ret[1] = where;
+}
+} // namespace lift_004EBE70
