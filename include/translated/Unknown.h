@@ -1806,7 +1806,7 @@ struct Unknown_Fields {
     // +0x24  char*                    buffer  (evidence: 0x0078A450, 0x0078A8B0) // CONFLICT: multiple definitions at +0x24
     // +0x24  uint8_t*                 buffer  (evidence: 0x0078A660) // CONFLICT: multiple definitions at +0x24
     // +0x24  void* field_0x24 (virtual-check object; its vtable slot 0 is called)  (evidence: 0x0042E2C0) // CONFLICT: multiple definitions at +0x24
-    // +0x24  int32_t                  count  (evidence: 0x006CABD0, 0x006CAE80, 0x006CAEF0) // CONFLICT: multiple definitions at +0x24
+    // +0x24  int32_t                  count  (evidence: 0x006CABD0, 0x006CAE80, 0x006CAEF0, 0x006CCE40) // CONFLICT: multiple definitions at +0x24
     // +0x24  uint32_t field_0x24 (per-call limit passed to decoder)  (evidence: 0x007BDC20) // CONFLICT: multiple definitions at +0x24
     // +0x24  uint32_t                 defaultArg  (evidence: 0x00466BA0) // CONFLICT: multiple definitions at +0x24
     // +0x24  float field_0x24 (multiplied into the divisor)  (evidence: 0x00554D40) // CONFLICT: multiple definitions at +0x24
@@ -1999,7 +1999,7 @@ struct Unknown_Fields {
     // +0x2C  uint32_t                 field_0x2c  (evidence: 0x00468A40, 0x00468F50, 0x00468F70, 0x00468F90, 0x0046A020, 0x00473790, 0x0048EFF0, 0x004919B0, 0x004E7F30, 0x0050F7B0, 0x00531BB0, 0x0056B900, 0x00597860, 0x005B51E0, 0x0060B240, 0x0063D990, 0x0063DAD0, 0x0063F350, 0x00697840, 0x00790D60, 0x00790F40, 0x007911E0, 0x007966D0, 0x0079ADA0, 0x0079DCE0, 0x007AF180) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  uint8_t                  field_0x2c  (evidence: 0x0041CAB0, 0x00472540, 0x00683620) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  uint8_t**                field_0x2c  (evidence: 0x0050DBE0) // CONFLICT: multiple definitions at +0x2C
-    // +0x2C  void*                    field_0x2c  (evidence: 0x00469000, 0x00469F80, 0x0046BF80, 0x0048F980, 0x00537430, 0x0053A930, 0x0058A9A0, 0x0058AA20, 0x006243B0, 0x006488A0, 0x00648AB0, 0x0074AEF0, 0x0078C2F0, 0x007DCB00) // CONFLICT: multiple definitions at +0x2C
+    // +0x2C  void*                    field_0x2c  (evidence: 0x00469000, 0x00469F80, 0x0046BF80, 0x0048F980, 0x00537430, 0x0053A930, 0x0058A9A0, 0x0058AA20, 0x006243B0, 0x006488A0, 0x00648AB0, 0x0074AEF0, 0x0078C2F0, 0x007C8B90, 0x007DCB00) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  void**                   field_0x2c  (evidence: 0x006E98E0) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  uint32_t                 flushListHead  (evidence: 0x007C8C10) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  uint32_t                 groupIdx  (evidence: 0x007DA920) // CONFLICT: multiple definitions at +0x2C
@@ -2163,6 +2163,7 @@ struct Unknown_Fields {
     // +0x34  float                    m31  (evidence: 0x00480010) // CONFLICT: multiple definitions at +0x34
     // +0x34  void* field_0x34 (optional owner; +0x298 cleared when non-null)  (evidence: 0x004E1F50) // CONFLICT: multiple definitions at +0x34
     // +0x34  uint8_t                  ownsBuffer  (evidence: 0x0078C2F0) // CONFLICT: multiple definitions at +0x34
+    // +0x34  uint32_t                 preWrapCycles  (evidence: 0x006CCE40) // CONFLICT: multiple definitions at +0x34
     // +0x34  uint32_t                 ptr_table_e  (evidence: 0x007F4CD0) // CONFLICT: multiple definitions at +0x34
     // +0x34  uint32_t                 range_end  (evidence: 0x005F4570, 0x005F4660, 0x005F4750) // CONFLICT: multiple definitions at +0x34
     // +0x34  float*                   ref34  (evidence: 0x00802FD0) // CONFLICT: multiple definitions at +0x34
@@ -2297,6 +2298,7 @@ struct Unknown_Fields {
     // +0x3C  void*                    ownedObject  (evidence: 0x0052F710) // CONFLICT: multiple definitions at +0x3C
     // +0x3C  PfnInvoke6               pfnInvoke6  (evidence: 0x006A8020) // CONFLICT: multiple definitions at +0x3C
     // +0x3C  float*                   pointsEnd  (evidence: 0x0053A050) // CONFLICT: multiple definitions at +0x3C
+    // +0x3C  uint32_t                 postWrapCycles  (evidence: 0x006CCE40) // CONFLICT: multiple definitions at +0x3C
     // +0x3C  QuadricRenderer          quadric  (evidence: 0x0052F3C0) // CONFLICT: multiple definitions at +0x3C
     // +0x3C  OwnedPointerRange        range  (evidence: 0x00528040) // CONFLICT: multiple definitions at +0x3C
     // +0x3C  float*                   ref3c  (evidence: 0x00802FD0) // CONFLICT: multiple definitions at +0x3C

@@ -8111,3 +8111,20 @@ done:
     lift_field<uint32_t>(state, 0x34) = bits;
 }
 } // namespace lift_007C2E80
+
+// [0x007C8B90]
+namespace lift_007C8B90 {
+// @name updateSweepBoundsAndFlush_007C8B90
+// @summary Updates sweep table object bounds with 0.0f and flushes hashed entries at +0x2C.
+// @field Unknown +0x2C void* field_0x2c
+
+
+extern bool __thiscall ext_007DDEE0(void* this_ptr, float arg1);
+extern void __cdecl ext_007DCED0(void* self);
+
+extern void __cdecl fn_007C8B90(void* self) {
+    ext_007DDEE0(self, 0.0f);
+    void* entries = lift_field<void*>(self, 0x2c);
+    ext_007DCED0(entries);
+}
+} // namespace lift_007C8B90
