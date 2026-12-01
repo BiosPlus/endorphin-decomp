@@ -3646,3 +3646,87 @@ uint32_t __stdcall fn_0077CAE0(void* arg0)
     return ext_00778930(list_obj);
 }
 } // namespace lift_0077CAE0
+
+// [0x007785B0]
+namespace lift_007785B0 {
+extern void __thiscall ext_007275F0(void* self, const char* s);
+extern void __thiscall ext_007279A0(void* self, const char* s);
+extern void __thiscall ext_00728410(void* self);
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+extern void __thiscall ext_00724BF0(void* self, uint32_t arg, void* temp);
+extern void __thiscall ext_00727C80(void* self, int32_t val);
+extern void __thiscall ext_007283B0(void* self);
+extern int32_t __fastcall ext_00718010(void* self);
+extern uint8_t __thiscall ext_0072F760(void* self, void* arg);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern void __thiscall ext_007284D0(void* self);
+
+// @name Unknown::writeHeaderAndMetadata_007785B0
+// @class Unknown
+// @summary Serializes header strings, version/thumbnail record, and six string metadata fields from the input object to the writer at +0xAC+4.
+// @field Unknown +0xAC uint8_t* writerContainer
+void __thiscall fn_007785B0(void* self, void* arg) {
+    if (!arg) {
+        return;
+    }
+
+    auto getWriter = [&]() -> uint8_t* {
+        return lift_field<uint8_t*>(self, 0xAC) + 4;
+    };
+
+    auto writeVersionBlock = [&]() {
+        uint8_t* writer = getWriter();
+        ext_007275F0(writer, reinterpret_cast<const char*>(0xAACD0Cu));
+        ext_00727C80(writer, 0x64);
+        ext_007283B0(writer);
+    };
+
+    auto writeTempField = [&](uint32_t keyAddr, const char* strVal) {
+        uint8_t temp[0x4C];
+        ext_006B9D80(temp, strVal);
+        ext_00724BF0(getWriter(), keyAddr, temp);
+    };
+
+    uint8_t* writer = getWriter();
+    ext_007275F0(writer, reinterpret_cast<const char*>(0xAAD3A8u));
+    ext_007279A0(getWriter(), reinterpret_cast<const char*>(0xAAD3B4u));
+    ext_007279A0(getWriter(), reinterpret_cast<const char*>(0xAAD39Cu));
+    ext_00728410(getWriter());
+
+    writeTempField(0xAA8E24u, reinterpret_cast<const char*>(0xAAD39Cu));
+    writeVersionBlock();
+
+    if (ext_00718010(arg) != 0) {
+        int32_t thumb = ext_00718010(arg);
+        ext_0072F760(self, reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(thumb))));
+    }
+
+    ext_007275F0(getWriter(), reinterpret_cast<const char*>(0xAAD390u));
+    ext_00728410(getWriter());
+    writeVersionBlock();
+
+    struct FieldSpec {
+        uint32_t offset;
+        uint32_t keyAddr;
+    };
+    static constexpr FieldSpec kFields[] = {
+        {0x000u, 0xAAD388u},
+        {0x04Cu, 0xAAD380u},
+        {0x098u, 0xAAD378u},
+        {0x0E4u, 0xAAD36Cu},
+        {0x130u, 0xAAD360u},
+        {0x17Cu, 0xAAD358u},
+    };
+
+    uint8_t* argBytes = static_cast<uint8_t*>(arg);
+    for (const auto& field : kFields) {
+        int32_t val = ext_006E7460(argBytes + field.offset);
+        writeTempField(field.keyAddr, reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(val))));
+    }
+
+    ext_007284D0(getWriter());
+    ext_007283B0(getWriter());
+    ext_007284D0(getWriter());
+    ext_007283B0(getWriter());
+}
+} // namespace lift_007785B0
