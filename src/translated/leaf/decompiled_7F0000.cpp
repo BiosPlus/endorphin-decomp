@@ -3843,3 +3843,56 @@ extern int sub_007F7BF0(float* roots, float xMin, float xMax, int degree, float*
     return numRoots;
 }
 } // namespace lift_007F7BF0
+
+// [0x007FC700]
+namespace lift_007FC700 {
+extern double mem_00958CC8;
+void ext_007FC670(const float* a, const float* b, float* dst);
+void ext_007FC5E0(const float* a, const float* b, float* out);
+
+// @name RaySlab::intersect4
+// @class RaySlab
+// @summary Tests a 4-way SIMD-like slab intersection against 3 axes, updating tMin/tMax and returning a 4-bit hit mask.
+int fn_007FC700(const float* dir, const float* halfExtents, const float* center,
+                float* outMin, float* outMax, float eps) {
+    double thresh = static_cast<double>(static_cast<float>(static_cast<double>(eps) * mem_00958CC8));
+    int mask = 0xf;
+
+    for (int i = 0; i < 3; ++i) {
+        float d = halfExtents[i];
+        float a = dir[i];
+        const float* c = center + i * 4;
+
+        if (!(static_cast<double>(std::fabs(a)) > thresh) && !std::isnan(a) && !std::isnan(thresh)) {
+            int axisMask = 0;
+            for (int k = 0; k < 4; ++k) {
+                float v = std::fabs(c[k]);
+                if (v <= d) {
+                    axisMask |= (1 << k);
+                }
+            }
+            mask &= axisMask;
+        } else {
+            float invA = 1.0f / a;
+            float tAbs = std::fabs(invA) * d;
+            float minCand[4];
+            float maxCand[4];
+            for (int k = 0; k < 4; ++k) {
+                float tc = c[k] * invA;
+                minCand[k] = -tc - tAbs;
+                maxCand[k] = -tc + tAbs;
+            }
+            ext_007FC670(minCand, outMin, outMin);
+            ext_007FC5E0(maxCand, outMax, outMax);
+        }
+    }
+
+    int hitMask = 0;
+    for (int k = 0; k < 4; ++k) {
+        if (outMax[k] >= outMin[k]) {
+            hitMask |= (1 << k);
+        }
+    }
+    return hitMask & mask;
+}
+} // namespace lift_007FC700
