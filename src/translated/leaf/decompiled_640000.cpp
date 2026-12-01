@@ -7902,3 +7902,28 @@ void registerStringPairs_00645400()
     ext_0064DAF0();
 }
 } // namespace lift_00645400
+
+// [0x00648420] sub_00648420 (39 bytes)
+namespace lift_00648420 {
+// Known callee 0x0065AF50: relinkTargetAndSetValues (If obj is non-null, relink self's target from obj->+0xA4 and refresh obj; otherwise release/rebuild self's item pair and node, then store new values; both paths finish with SetValueAndUpdateFlag and sub_0065AEF0.)
+// sub_0065AF50: thiscall (ecx = self), four stack args, callee cleans stack.
+extern void __thiscall ext_0065AF50(void* self, uint32_t arg1, void* obj, uint32_t arg3, uint32_t arg4);
+
+// @name Unknown::relayRelinkWithPayload_648420
+// @class Unknown
+// @summary Reads obj->+0xAC (null gives 0) and forwards it with the two stack args to ext_0065AF50, using self->+0x5C as the callee's this.
+// @field Unknown +0x5C void* field_0x5c
+// @field Unknown +0xAC uint32_t field_0xac
+void __thiscall fn_00648420(void* self, void* a, uint32_t b, uint32_t c) {
+    uint32_t eax = 0;
+    if (a != nullptr) {
+        eax = lift_field<uint32_t>(a, 0xAC);
+    }
+    void* inner = lift_field<void*>(self, 0x5C);
+    ext_0065AF50(inner,
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)),
+                 reinterpret_cast<void*>(static_cast<uintptr_t>(eax)),
+                 b,
+                 c);
+}
+} // namespace lift_00648420
