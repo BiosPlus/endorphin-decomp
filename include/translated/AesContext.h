@@ -8,9 +8,13 @@
 // Recovered field layout for AesContext:
 namespace lifted_layout {
 struct AesContext_Fields {
-    // +0x0   uint8_t                  mode  (evidence: 0x008529D0)
-    // +0x4   int32_t                  keyBits  (evidence: 0x008529D0)
-    // +0x8   uint8_t[32]              key  (evidence: 0x008529D0)
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x006A5860) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint8_t                  mode  (evidence: 0x008529D0) // CONFLICT: multiple definitions at +0x0
+    // +0x4   int32_t                  keyBits  (evidence: 0x008529D0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 mode  (evidence: 0x006A5860) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x006A5860) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint8_t[32]              key  (evidence: 0x008529D0) // CONFLICT: multiple definitions at +0x8
+    // +0xC   uint8_t                  iv[16]  (evidence: 0x006A5860)
     // +0x1C  uint32_t                 numRounds  (evidence: 0x006A4FB0, 0x006A5390)
     // +0x20  uint32_t[60]             roundKeys  (evidence: 0x006A4FB0, 0x006A5390)
     // +0x4C  int32_t                  rounds  (evidence: 0x008529D0)

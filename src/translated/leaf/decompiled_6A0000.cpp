@@ -6380,3 +6380,67 @@ void __thiscall sub_006A4FB0(void* self, const uint32_t* in, uint32_t* out) {
     out[3] ^= rkLast[3];
 }
 } // namespace lift_006A4FB0
+
+// [0x006A5860] sub_006A5860 (452 bytes)
+namespace lift_006A5860 {
+// Known callee 0x006A4FB0: AesContext::encryptBlock (__thiscall, self in ECX, stack: in, out)
+extern void __thiscall ext_006A4FB0(void* self, const void* in, void* out);
+// Known callee 0x006A6EF8: thunk_MSVCR80_memcpy (cdecl: dst, src, n)
+extern void* ext_006A6EF8(void* dst, const void* src, size_t n);
+// Known callee 0x006A6E8C: thunk_MSVCR80_memset (cdecl: dst, val, n)
+extern void* ext_006A6E8C(void* dst, int val, size_t n);
+
+// @name AesContext::encryptPkcs7
+// @class AesContext
+// @summary Encrypts len bytes (ECB mode 0 or CBC mode 1) with PKCS#7 padding; writes processed+16 bytes, returns that count, 0 on bad args, -1 bad mode, -5 if state not idle.
+// @field AesContext +0x00 uint32_t field_0x00
+// @field AesContext +0x04 uint32_t mode
+// @field AesContext +0x08 uint32_t field_0x08
+// @field AesContext +0x0C uint8_t iv[16]
+int32_t __thiscall fn_006A5860(void* self, const uint8_t* in, int32_t len, uint8_t* out) {
+    if (lift_field<uint32_t>(self, 0x00) != 0) return -5;
+    if (lift_field<uint32_t>(self, 0x08) != 0) return -5;
+    if (in == nullptr || len <= 0) return 0;
+
+    const uint32_t mode = lift_field<uint32_t>(self, 0x04);
+    if (mode > 1) return -1;
+
+    const int32_t nblocks = len / 16;
+    const int32_t processed = nblocks * 16;
+    const int32_t rem = len - processed;
+
+    const uint8_t* p = in;
+    uint8_t* o = out;
+    alignas(4) uint8_t tmp[16];
+
+    if (mode == 0) {
+        // ECB
+        for (int32_t i = 0; i < nblocks; ++i) {
+            ext_006A4FB0(self, p, o);
+            p += 16;
+            o += 16;
+        }
+        ext_006A6EF8(tmp, p, static_cast<size_t>(rem));
+        ext_006A6E8C(tmp + rem, 16 - rem, static_cast<size_t>(16 - rem));
+        ext_006A4FB0(self, tmp, o);
+        return processed + 16;
+    }
+
+    // CBC: chain from IV at self+0x0C, then from previous ciphertext block
+    const uint8_t* prev = static_cast<const uint8_t*>(self) + 0x0C;
+    for (int32_t i = 0; i < nblocks; ++i) {
+        alignas(4) uint8_t x[16];
+        for (int32_t k = 0; k < 16; ++k) x[k] = static_cast<uint8_t>(p[k] ^ prev[k]);
+        ext_006A4FB0(self, x, o);
+        prev = o;
+        p += 16;
+        o += 16;
+    }
+
+    for (int32_t k = 0; k < rem; ++k) tmp[k] = static_cast<uint8_t>(p[k] ^ prev[k]);
+    const uint8_t pad = static_cast<uint8_t>(16 - rem);
+    for (int32_t k = rem; k < 16; ++k) tmp[k] = static_cast<uint8_t>(pad ^ prev[k]);
+    ext_006A4FB0(self, tmp, o);
+    return processed + 16;
+}
+} // namespace lift_006A5860
