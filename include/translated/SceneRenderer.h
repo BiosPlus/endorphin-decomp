@@ -11,8 +11,11 @@ struct SceneRenderer_Fields {
     // +0x38  void*                    overlayTable  (evidence: 0x005348E0)
     // +0x40  int32_t                  frameCounter  (evidence: 0x005348E0)
     // +0x9C  RotatedNode              orientationNode  (evidence: 0x005348E0)
-    // +0x194 uint32_t                 stateA  (evidence: 0x005348E0)
-    // +0x198 uint32_t                 stateB  (evidence: 0x005348E0)
+    // +0xA4  uint8_t[]                viewEntries  (evidence: 0x005362C0)
+    // +0x194 int32_t                  activeViewIndex  (evidence: 0x005362C0) // CONFLICT: multiple definitions at +0x194
+    // +0x194 uint32_t                 stateA  (evidence: 0x005348E0) // CONFLICT: multiple definitions at +0x194
+    // +0x198 int32_t                  renderedViewIndex  (evidence: 0x005362C0) // CONFLICT: multiple definitions at +0x198
+    // +0x198 uint32_t                 stateB  (evidence: 0x005348E0) // CONFLICT: multiple definitions at +0x198
     // +0x224 void*                    sceneGraph  (evidence: 0x005348E0)
     // +0x328 uint8_t                  lightingEnabled  (evidence: 0x005348E0)
     // +0x378 uint8_t                  orientationEnabled  (evidence: 0x005348E0)

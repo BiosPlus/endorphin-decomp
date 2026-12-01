@@ -6899,3 +6899,120 @@ void __thiscall sub_005348E0(void* self, void* viewCtx, uint32_t mode) {
     ext_0065C650(&mem_00AEE8AC);
 }
 } // namespace lift_005348E0
+
+// [0x005362C0]
+namespace lift_005362C0 {
+// @name SceneRenderer::pickScene
+// @class SceneRenderer
+// @summary Performs an OpenGL selection-mode pick pass over a 2D screen rectangle and returns the hit count.
+// @field SceneRenderer +0xA4 uint8_t[] viewEntries
+// @field SceneRenderer +0x194 int32_t activeViewIndex
+// @field SceneRenderer +0x198 int32_t renderedViewIndex
+
+
+extern uintptr_t mem_00925134; // MSVCR80!_invalid_parameter_noinfo
+extern uintptr_t mem_009253CC; // OPENGL32!glPushName
+extern uintptr_t mem_009253D4; // OPENGL32!glLoadIdentity
+extern uintptr_t mem_009253D8; // OPENGL32!glMatrixMode
+extern uintptr_t mem_009253FC; // OPENGL32!glScissor
+extern uintptr_t mem_00925400; // OPENGL32!glViewport
+extern uintptr_t mem_00925404; // OPENGL32!glPopMatrix
+extern uintptr_t mem_00925414; // OPENGL32!glPushMatrix
+extern uintptr_t mem_00925418; // OPENGL32!glEnable
+extern uintptr_t mem_00925438; // OPENGL32!glDisable
+extern uintptr_t mem_00925440; // OPENGL32!glClear
+extern uintptr_t mem_00925474; // OPENGL32!glGetIntegerv
+extern uintptr_t mem_00925478; // OPENGL32!glFlush
+extern uintptr_t mem_0092547C; // OPENGL32!glInitNames
+extern uintptr_t mem_00925480; // OPENGL32!glRenderMode
+extern uintptr_t mem_00925484; // OPENGL32!glSelectBuffer
+extern uintptr_t mem_00925524; // OPENGL32!glPopName
+
+void __thiscall ext_00536140(void* firstBox, int32_t* outBox, const int32_t* secondBox);
+void __stdcall ext_0063DFFA(double x, double y, double width, double height, const int32_t* viewport);
+void __thiscall ext_005348E0(void* self, void* viewCtx, uint32_t mode);
+
+int32_t __thiscall sub_005362C0(void* self, void* selectBufferVec, void* pickRect) {
+    auto glClearFn = reinterpret_cast<void(__stdcall*)(uint32_t)>(mem_00925440);
+    glClearFn(0x4100);
+
+    uint32_t first = lift_field<uint32_t>(selectBufferVec, 0x04);
+    uint32_t last = lift_field<uint32_t>(selectBufferVec, 0x08);
+    auto invalidParamFn = reinterpret_cast<void(__cdecl*)()>(mem_00925134);
+    if (first > last) {
+        invalidParamFn();
+    }
+    if (first >= lift_field<uint32_t>(selectBufferVec, 0x08)) {
+        invalidParamFn();
+    }
+
+    uint32_t bufPtr = lift_field<uint32_t>(selectBufferVec, 0x04);
+    int32_t bufCount = 0;
+    if (bufPtr != 0) {
+        bufCount = static_cast<int32_t>(lift_field<uint32_t>(selectBufferVec, 0x08) - bufPtr) >> 2;
+    }
+
+    reinterpret_cast<void(__stdcall*)(int32_t, uint32_t)>(mem_00925484)(bufCount, first);
+    auto glRenderModeFn = reinterpret_cast<int32_t(__stdcall*)(uint32_t)>(mem_00925480);
+    glRenderModeFn(0x1C02);
+    reinterpret_cast<void(__stdcall*)()>(mem_0092547C)();
+    reinterpret_cast<void(__stdcall*)(uint32_t)>(mem_009253CC)(0);
+
+    auto glMatrixModeFn = reinterpret_cast<void(__stdcall*)(uint32_t)>(mem_009253D8);
+    glMatrixModeFn(0x1701);
+    reinterpret_cast<void(__stdcall*)()>(mem_00925414)();
+    reinterpret_cast<void(__stdcall*)()>(mem_009253D4)();
+
+    int32_t viewIdx = lift_field<int32_t>(self, 0x194);
+    uint8_t* viewEntry = static_cast<uint8_t*>(self) + 0xA4 + viewIdx * 60;
+    int32_t overlap[4] = {};
+    ext_00536140(pickRect, overlap, reinterpret_cast<const int32_t*>(viewEntry + 0x04));
+
+    int32_t centerX = (overlap[2] + overlap[0]) / 2;
+    int32_t centerY = (overlap[3] + overlap[1]) / 2;
+
+    reinterpret_cast<void(__stdcall*)(uint32_t)>(mem_00925418)(0x0C11);
+
+    viewIdx = lift_field<int32_t>(self, 0x194);
+    viewEntry = static_cast<uint8_t*>(self) + 0xA4 + viewIdx * 60;
+    int32_t vx = lift_field<int32_t>(viewEntry, 0x04);
+    int32_t vy = lift_field<int32_t>(viewEntry, 0x08);
+    int32_t vw = lift_field<int32_t>(viewEntry, 0x0C) - vx;
+    int32_t vh = lift_field<int32_t>(viewEntry, 0x10) - vy;
+
+    reinterpret_cast<void(__stdcall*)(int32_t, int32_t, int32_t, int32_t)>(mem_00925400)(vx, vy, vw, vh);
+    reinterpret_cast<void(__stdcall*)(int32_t, int32_t, int32_t, int32_t)>(mem_009253FC)(vx, vy, vw, vh);
+
+    int32_t viewport[4] = {};
+    reinterpret_cast<void(__stdcall*)(uint32_t, int32_t*)>(mem_00925474)(0x0BA2, viewport);
+
+    int32_t pickW = overlap[2] - overlap[0];
+    int32_t pickH = overlap[3] - overlap[1];
+    ext_0063DFFA(
+        static_cast<double>(centerX),
+        static_cast<double>(centerY),
+        static_cast<double>(pickW),
+        static_cast<double>(pickH),
+        viewport);
+
+    viewIdx = lift_field<int32_t>(self, 0x194);
+    void* viewObj = lift_field<void*>(static_cast<uint8_t*>(self) + 0xA4 + viewIdx * 60, 0x00);
+    auto vtable = *reinterpret_cast<void***>(viewObj);
+    reinterpret_cast<void(__thiscall*)(void*)>(vtable[4])(viewObj);
+
+    viewIdx = lift_field<int32_t>(self, 0x194);
+    lift_field<int32_t>(self, 0x198) = viewIdx;
+    ext_005348E0(self, static_cast<uint8_t*>(self) + 0xA4 + viewIdx * 60, 0x1C02);
+
+    reinterpret_cast<void(__stdcall*)(uint32_t)>(mem_00925438)(0x0C11);
+    reinterpret_cast<void(__stdcall*)()>(mem_00925478)();
+    int32_t hits = glRenderModeFn(0x1C00);
+
+    glMatrixModeFn(0x1701);
+    reinterpret_cast<void(__stdcall*)()>(mem_00925404)();
+    glMatrixModeFn(0x1700);
+    reinterpret_cast<void(__stdcall*)()>(mem_00925524)();
+
+    return hits;
+}
+} // namespace lift_005362C0
