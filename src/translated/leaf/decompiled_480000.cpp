@@ -9521,3 +9521,22 @@ void __thiscall fn_0048A1D0(void* self, void* arg0, uint32_t arg1) {
     }
 }
 } // namespace lift_0048A1D0
+
+// [0x0048A9F0]
+namespace lift_0048A9F0 {
+// @name updateTransformChannelIfPresent
+// @summary Calls sub_0048A1D0 on the object at +0x234 with self and global uint32 at 0x00B40640 if non-null.
+// @field Self +0x234 void* field_0x234
+
+
+extern uint8_t mem_00B40640[];
+extern void __thiscall ext_0048A1D0(void* self, void* arg0, uint32_t arg1);
+
+void __thiscall fn_0048A9F0(void* self) {
+    void* target = lift_field<void*>(self, 0x234);
+    if (target != nullptr) {
+        uint32_t val = *reinterpret_cast<uint32_t*>(mem_00B40640);
+        ext_0048A1D0(target, self, val);
+    }
+}
+} // namespace lift_0048A9F0

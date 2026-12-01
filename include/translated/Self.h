@@ -667,6 +667,7 @@ struct Self_Fields {
     // +0x220 Quaternion               field_0x220  (evidence: 0x005F5160)
     // +0x228 uint32_t*                vecBegin  (evidence: 0x004A6D20)
     // +0x22C uint32_t*                vecEnd  (evidence: 0x004A6D20)
+    // +0x234 void*                    field_0x234  (evidence: 0x0048A9F0)
     // +0x238 uint8_t[]                field_0x238  (evidence: 0x005963F0)
     // +0x240 char[0x54]               subobj_240  (evidence: 0x00408470)
     // +0x24C uint8_t                  field_0x24C  (evidence: 0x00544FD0)
