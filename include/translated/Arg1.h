@@ -18,8 +18,11 @@ struct Arg1_Fields {
     // +0x14  void**                   items  (evidence: 0x006E7340)
     // +0x18  int32_t                  field_0x18  (evidence: 0x007F0E30)
     // +0x20  float                    field_0x20  (evidence: 0x007F0E30)
-    // +0x24  struct                   vec_0x24  (evidence: 0x0050CE30)
-    // +0x28  float                    field_0x28  (evidence: 0x007F0E30)
+    // +0x24  uint32_t                 field_0x24  (evidence: 0x00428560) // CONFLICT: multiple definitions at +0x24
+    // +0x24  struct                   vec_0x24  (evidence: 0x0050CE30) // CONFLICT: multiple definitions at +0x24
+    // +0x28  float                    field_0x28  (evidence: 0x007F0E30) // CONFLICT: multiple definitions at +0x28
+    // +0x28  uint32_t                 field_0x28  (evidence: 0x00428560) // CONFLICT: multiple definitions at +0x28
+    // +0x2C  uint32_t                 field_0x2C  (evidence: 0x00428560)
     // +0x4C  uint32_t                 field_0x4c  (evidence: 0x00661740)
     // +0x5C  uint32_t                 field_0x5C  (evidence: 0x007D48A0, 0x007D8470, 0x007D8750)
     // +0x1CC uint32_t                 field_0x1cc  (evidence: 0x007BD640)

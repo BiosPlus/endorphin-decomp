@@ -7771,3 +7771,190 @@ void __thiscall fn_004216F0(void* self) {
     mfc_dtor_cstr(cstr_main);
 }
 } // namespace lift_004216F0
+
+// [0x00428560]
+namespace lift_00428560 {
+// @name sub_00428560
+// @summary Validates and populates configuration entries from an input container and checks consistency across all entries.
+// @field Self +0x04 uint32_t field_0x04
+// @field Self +0x08 uint32_t field_0x08
+// @field Self +0x0C uint32_t field_0x0C
+// @field Arg1 +0x24 uint32_t field_0x24
+// @field Arg1 +0x28 uint32_t field_0x28
+// @field Arg1 +0x2C uint32_t field_0x2C
+
+
+void __thiscall ext_00427A60(void* self);
+void* __thiscall ext_0063EFE0(void* self, uint32_t name);
+uint32_t __stdcall ext_00427210(void* str_ptr);
+void __thiscall ext_004206F0(void* self, void* out_pair, void* key);
+void* __thiscall ext_004275C0(void* self, void* out_str);
+uint8_t __thiscall ext_00427270(void* self, void* entry);
+void* __thiscall ext_00403560(void* self, const void* src);
+void ext_006A6DD2(void* obj, const void* throw_info);
+bool __thiscall ext_00427DE0(void* self, const uint8_t* other);
+
+extern void* (__thiscall *mem_00924FE8)(void* self);
+extern void* (__thiscall *mem_00924FE4)(void* self, const char* s);
+extern void* (__thiscall *mem_00924FDC)(void* self, const void* other);
+extern void* (__thiscall *mem_00924FE0)(void* self, const void* other);
+extern void (__thiscall *mem_00924FF4)(void* self);
+extern const char* (__thiscall *mem_00924FF0)(void* self);
+extern void* (__thiscall *mem_00924ED0)(void* self, const char* s);
+extern bool (__cdecl *mem_00924FC0)(const void* s, const char* rhs);
+extern void* (__thiscall *mem_00925130)(void* self, const char* const* msg);
+extern void (*mem_00925134)();
+
+extern uint32_t mem_00A9F838;
+extern uint32_t mem_00A9F44C;
+extern uint32_t mem_00A9F974;
+extern uint32_t mem_00A9F5A0;
+extern uint32_t mem_00A9F750;
+extern const char mem_0092F10C[];
+extern const char mem_0092F12C[];
+extern const char mem_0092F114[];
+extern uint8_t mem_009D47A4[];
+extern uint8_t mem_00928EF0[];
+
+namespace {
+
+struct CheckedIter {
+    void* container;
+    void* container_ref;
+    uint32_t ptr;
+};
+
+static inline void invalid_param_check(bool cond) {
+    if (!cond) {
+        mem_00925134();
+    }
+}
+
+} // namespace
+
+void __thiscall fn_00428560(void* self, uint8_t* arg1, void* arg2) {
+    (void)arg2;
+    uint8_t* vec = arg1 + 0x24;
+    uint32_t begin_ptr = lift_field<uint32_t>(vec, 0x04);
+    invalid_param_check(begin_ptr <= lift_field<uint32_t>(vec, 0x08));
+
+    CheckedIter iter1 = { vec, vec, begin_ptr };
+    ext_00427A60(&iter1);
+
+    uint32_t end_ptr = lift_field<uint32_t>(vec, 0x08);
+    invalid_param_check(lift_field<uint32_t>(vec, 0x04) <= end_ptr);
+
+    CheckedIter iter2 = { vec, vec, end_ptr };
+    ext_00427A60(&iter2);
+
+    while (true) {
+        void* cont = iter1.container_ref;
+        invalid_param_check(cont != nullptr && cont == iter2.container_ref);
+
+        uint32_t cur = iter1.ptr;
+        if (cur == iter2.ptr) {
+            break;
+        }
+
+        uint8_t str_80[0x1C];
+        mem_00924FE8(str_80);
+
+        invalid_param_check(cont != nullptr);
+        invalid_param_check(cur < lift_field<uint32_t>(cont, 0x08));
+
+        void* item = ext_0063EFE0(*reinterpret_cast<void**>(cur), mem_00A9F838);
+        uint8_t tmp_str[0x1C];
+        typedef void* (__thiscall *GetStrFn)(void*, void*);
+        GetStrFn get_str = reinterpret_cast<GetStrFn>(lift_field<void**>(item, 0x00)[2]);
+        void* res_str = get_str(item, tmp_str);
+        mem_00924FDC(str_80, res_str);
+        mem_00924FF4(tmp_str);
+
+        uint32_t match = ext_00427210(str_80);
+        uint8_t* range = static_cast<uint8_t*>(self) + 4;
+        uint32_t out_pair[2] = { 0, 0 };
+        ext_004206F0(range, out_pair, &match);
+
+        uint32_t range_end = lift_field<uint32_t>(range, 0x08);
+        invalid_param_check(lift_field<uint32_t>(range, 0x04) <= range_end);
+        void* pair_cont = reinterpret_cast<void*>(out_pair[0]);
+        invalid_param_check(pair_cont != nullptr && pair_cont == range);
+
+        uint32_t pos = out_pair[1];
+        uint8_t* entry = nullptr;
+        if (pos != range_end) {
+            invalid_param_check(pair_cont != nullptr);
+            invalid_param_check(pos < lift_field<uint32_t>(pair_cont, 0x08));
+            entry = reinterpret_cast<uint8_t*>(pos) + 4;
+        }
+
+        invalid_param_check(cur < lift_field<uint32_t>(cont, 0x08));
+        void* f1 = ext_0063EFE0(*reinterpret_cast<void**>(cur), mem_00A9F44C);
+        void* s1 = ext_004275C0(&f1, tmp_str);
+        entry[2] = mem_00924FC0(s1, mem_0092F10C) ? 1 : 0;
+        mem_00924FF4(tmp_str);
+
+        invalid_param_check(cur < lift_field<uint32_t>(cont, 0x08));
+        void* f2 = ext_0063EFE0(*reinterpret_cast<void**>(cur), mem_00A9F974);
+        void* s2 = ext_004275C0(&f2, tmp_str);
+        entry[1] = mem_00924FC0(s2, mem_0092F10C) ? 1 : 0;
+        mem_00924FF4(tmp_str);
+
+        invalid_param_check(cur < lift_field<uint32_t>(cont, 0x08));
+        void* f3 = ext_0063EFE0(*reinterpret_cast<void**>(cur), mem_00A9F5A0);
+        void* s3 = ext_004275C0(&f3, tmp_str);
+        entry[0] = mem_00924FC0(s3, mem_0092F10C) ? 1 : 0;
+        mem_00924FF4(tmp_str);
+
+        invalid_param_check(cur < lift_field<uint32_t>(cont, 0x08));
+        void* f4 = ext_0063EFE0(*reinterpret_cast<void**>(cur), mem_00A9F750);
+        GetStrFn get_str4 = reinterpret_cast<GetStrFn>(lift_field<void**>(f4, 0x00)[2]);
+        void* s4 = get_str4(f4, tmp_str);
+        mem_00924FDC(entry + 4, s4);
+        mem_00924FF4(tmp_str);
+
+        if (!ext_00427270(self, entry)) {
+            mem_00924FE4(tmp_str, mem_0092F12C);
+            mem_00924ED0(tmp_str, reinterpret_cast<const char*>(match));
+            const char* cstr = mem_00924FF0(tmp_str);
+            uint8_t msg_str[0x1C];
+            mem_00924FE4(msg_str, cstr);
+            uint8_t exc[0x28];
+            ext_00403560(exc, msg_str);
+            ext_006A6DD2(exc, mem_009D47A4);
+        }
+
+        mem_00924FF4(str_80);
+        invalid_param_check(cur < lift_field<uint32_t>(cont, 0x08));
+        iter1.ptr = cur + 4;
+        ext_00427A60(&iter1);
+    }
+
+    uint8_t* range = static_cast<uint8_t*>(self) + 4;
+    uint32_t cur_entry = lift_field<uint32_t>(range, 0x04);
+    invalid_param_check(cur_entry <= lift_field<uint32_t>(range, 0x08));
+
+    while (true) {
+        uint32_t end_entry = lift_field<uint32_t>(range, 0x08);
+        invalid_param_check(lift_field<uint32_t>(range, 0x04) <= end_entry);
+        if (cur_entry == end_entry) {
+            break;
+        }
+        invalid_param_check(cur_entry < lift_field<uint32_t>(range, 0x08));
+        if (!ext_00427DE0(self, reinterpret_cast<const uint8_t*>(cur_entry) + 4)) {
+            uint8_t tmp_str[0x1C];
+            mem_00924FE4(tmp_str, mem_0092F114);
+            invalid_param_check(cur_entry < lift_field<uint32_t>(range, 0x08));
+            mem_00924ED0(tmp_str, *reinterpret_cast<const char**>(cur_entry));
+            const char* cstr = mem_00924FF0(tmp_str);
+            uint8_t exc[0x28];
+            mem_00925130(exc, &cstr);
+            *reinterpret_cast<void**>(exc) = mem_00928EF0;
+            mem_00924FE0(exc + 0x0C, tmp_str);
+            ext_006A6DD2(exc, mem_009D47A4);
+        }
+        invalid_param_check(cur_entry < lift_field<uint32_t>(range, 0x08));
+        cur_entry += 0x24;
+    }
+}
+} // namespace lift_00428560
