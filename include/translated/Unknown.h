@@ -1239,6 +1239,7 @@ struct Unknown_Fields {
     // +0x14  uint8_t                  lock_0x14  (evidence: 0x00671690) // CONFLICT: multiple definitions at +0x14
     // +0x14  float                    m11  (evidence: 0x00480010) // CONFLICT: multiple definitions at +0x14
     // +0x14  float                    m12  (evidence: 0x00552A90) // CONFLICT: multiple definitions at +0x14
+    // +0x14  MsvcString               name  (evidence: 0x005BE460) // CONFLICT: multiple definitions at +0x14
     // +0x14  std::string              name  (evidence: 0x00587A20) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint8_t[28]              name  (evidence: 0x005EE9A0) // CONFLICT: multiple definitions at +0x14
     // +0x14  void*                    next  (evidence: 0x007B8BB0) // CONFLICT: multiple definitions at +0x14

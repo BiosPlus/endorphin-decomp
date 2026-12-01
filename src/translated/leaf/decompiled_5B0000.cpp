@@ -4068,3 +4068,151 @@ float* __thiscall fn_005B67E0(void* self, float* outAngles) {
     return outAngles;
 }
 } // namespace lift_005B67E0
+
+// [0x005BE460] sub_005BE460 (675 bytes)
+namespace lift_005BE460 {
+// MSVC80 std::string (basic_string<char>), 0x1C bytes on this target.
+struct MsvcString {
+    uint8_t raw[0x1C];
+};
+
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk; operator new(size)).
+extern void* ext_006A5C62(size_t size);
+// Known callee 0x00587EE0: NMData::Marker::Marker (default ctor; returns this).
+extern void* ext_00587EE0(void* self);
+// Known callee 0x005B1B90: Unknown::ForwardQuadToSubobjectOrZero (returns float; 0.0f for index >= 3).
+extern float ext_005B1B90(void* self, int32_t index);
+// Known callee 0x005B0E60: getTypeName (builds std::string from name table indexed by field_0x08).
+extern void* ext_005B0E60(void* self, MsvcString* out);
+// Known callee 0x00404F00: formatIntToString (builds std::string from integer).
+extern void* ext_00404F00(MsvcString* out, int32_t value);
+// Known callee 0x00587920: Node::addChild (child, addToList flag).
+extern void ext_00587920(void* self, void* child, uint8_t addToList);
+// Known callee 0x005A2F30: Endorphin::registerNamed (copies name, forwards to +0x5e0 sub-object).
+extern void* ext_005A2F30(void* self, const MsvcString* name, void* out);
+
+// MSVCP80 IAT slots (called through the slot value, not by address).
+extern int mem_00924FDC; // basic_string::operator=(const string&)
+extern int mem_00924ECC; // operator+(const string&, const char*)
+extern int mem_00924FD0; // operator+(const string&, const string&)
+extern int mem_00924FE0; // basic_string copy ctor
+extern int mem_00924FF4; // basic_string dtor
+// Global read as the argument to the embedded-object virtual call.
+extern int mem_00B40640;
+// String literals referenced by address in the original (contents not readable here).
+extern const char lit_0092F1B4[];
+extern const char lit_0092F150[];
+
+namespace {
+
+template <typename Fn>
+inline Fn msvcp_slot(int32_t value) {
+    return reinterpret_cast<Fn>(static_cast<uintptr_t>(static_cast<uint32_t>(value)));
+}
+
+inline void str_assign(MsvcString* dst, const MsvcString* src) {
+    msvcp_slot<void (*)(MsvcString*, const MsvcString*)>(mem_00924FDC)(dst, src);
+}
+
+// operator+(const string& lhs, const char* rhs) -> string (hidden return buffer first).
+inline void str_concat_cstr(MsvcString* ret, const MsvcString* lhs, const char* rhs) {
+    msvcp_slot<void (*)(MsvcString*, const MsvcString*, const char*)>(mem_00924ECC)(ret, lhs, rhs);
+}
+
+// operator+(const string& lhs, const string& rhs) -> string (hidden return buffer first).
+inline void str_concat(MsvcString* ret, const MsvcString* lhs, const MsvcString* rhs) {
+    msvcp_slot<void (*)(MsvcString*, const MsvcString*, const MsvcString*)>(mem_00924FD0)(ret, lhs, rhs);
+}
+
+inline void str_copy(MsvcString* dst, const MsvcString* src) {
+    msvcp_slot<void (*)(MsvcString*, const MsvcString*)>(mem_00924FE0)(dst, src);
+}
+
+inline void str_destroy(MsvcString* s) {
+    msvcp_slot<void (*)(MsvcString*)>(mem_00924FF4)(s);
+}
+
+// Virtual call through the object's vtable slot (slot index = byte offset / 4).
+template <typename R, typename... Args>
+inline R vcall(void* obj, int slot, Args... args) {
+    void** vt = *reinterpret_cast<void***>(obj);
+    return reinterpret_cast<R (*)(void*, Args...)>(vt[slot])(obj, args...);
+}
+
+}  // namespace
+
+// @name BuildNamedMarkerChildren
+// @class Unknown
+// @summary Creates four Marker children (0x178 bytes each) with identity-plus-translation matrices, labels them from this node's name and index, attaches them via addChild, and registers each by name.
+// @field Unknown +0x14 MsvcString name
+void fn_005BE460(void* self, void* a1, void* a2) {
+    auto* selfBytes = static_cast<uint8_t*>(self);
+
+    // Name table lookup for this node's type (out-param string; used below).
+    MsvcString typeName;
+    ext_005B0E60(a2, &typeName);
+
+    for (int32_t i = 0; i < 4; ++i) {
+        // operator new(0x178); construct Marker in place.
+        void* raw = ext_006A5C62(0x178);
+        void* obj = raw ? ext_00587EE0(raw) : nullptr;
+        if (obj == nullptr) {
+            continue;
+        }
+        auto* objBytes = static_cast<uint8_t*>(obj);
+
+        // obj->name (+0x154) = self->name (+0x14).
+        str_assign(reinterpret_cast<MsvcString*>(objBytes + 0x154),
+                   reinterpret_cast<const MsvcString*>(selfBytes + 0x14));
+        *reinterpret_cast<int32_t*>(objBytes + 0x170) = 0;
+
+        // Translation column comes from ForwardQuadToSubobjectOrZero(a2, i); other slots zero.
+        float f[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+        f[i & 3] = ext_005B1B90(a2, i);
+
+        // Embedded sub-object at +4: matrix = vtable[3](global); then vtable[1]().
+        void* sub = objBytes + 4;
+        auto* m = static_cast<float*>(
+            vcall<void*>(sub, 3, reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00B40640)))));
+        m[0] = 1.0f;  m[1] = 0.0f;  m[2] = 0.0f;  m[3] = 0.0f;
+        m[4] = 0.0f;  m[5] = 1.0f;  m[6] = 0.0f;  m[7] = 0.0f;
+        m[8] = 0.0f;  m[9] = 0.0f;  m[10] = 1.0f; m[11] = 0.0f;
+        m[12] = f[0]; m[13] = f[1]; m[14] = f[2]; m[15] = 1.0f;
+        vcall<void>(sub, 1);
+
+        // label = ((self->name + "lit_A") + index) + "lit_B" + typeName
+        MsvcString idx;
+        ext_00404F00(&idx, i);
+
+        MsvcString tA;
+        str_concat_cstr(&tA, reinterpret_cast<const MsvcString*>(selfBytes + 0x14), lit_0092F1B4);
+        MsvcString tB;
+        str_concat(&tB, &tA, &idx);
+        MsvcString tC;
+        str_concat_cstr(&tC, &tB, lit_0092F150);
+        MsvcString label;
+        str_concat(&label, &tC, &typeName);
+
+        // obj->vtable[0x5c](label): virtual name setter on the Marker.
+        vcall<void>(obj, 0x5c / 4, &label);
+
+        str_destroy(&tC);
+        str_destroy(&tB);
+        str_destroy(&tA);
+        str_destroy(&idx);
+        str_destroy(&label);
+
+        // Attach child to self (no list append).
+        ext_00587920(self, obj, 0);
+
+        // Copy the Marker's name (obj->vtable[0x24]()) and register it under a1.
+        const MsvcString* srcName = vcall<const MsvcString*>(obj, 0x24 / 4);
+        MsvcString nameCopy;
+        str_copy(&nameCopy, srcName);
+        ext_005A2F30(a1, &nameCopy, obj);
+        str_destroy(&nameCopy);
+    }
+
+    str_destroy(&typeName);
+}
+} // namespace lift_005BE460
