@@ -6270,3 +6270,45 @@ extern int __cdecl fn_0086E670(uint8_t* out_buf, const uint8_t* in_buf, int32_t 
     return 0;
 }
 } // namespace lift_0086E670
+
+// [0x0086E760]
+namespace lift_0086E760 {
+extern void __cdecl ext_00869E50(uint32_t* out, uint32_t count, const uint8_t* src, int32_t len);
+extern uint32_t __cdecl ext_0086AF50(const uint32_t* data, uint32_t count);
+extern int32_t __cdecl ext_0086AEB0(const uint32_t* a, const uint32_t* b, uint32_t count);
+extern void __cdecl ext_0086A8A0(uint32_t* out, const uint32_t* a, const uint32_t* e, uint32_t e_len, const uint32_t* m, uint32_t n);
+extern void __cdecl ext_00869EC0(uint8_t* dst, int32_t dst_len, const uint32_t* src, uint32_t src_count);
+extern void __cdecl ext_008692F0(uint8_t* dst, uint32_t value, uint32_t count);
+
+// @name rsaModExpBytes
+// @summary Performs big-integer modular exponentiation (a^e mod m) on big-endian byte arrays, returning 0x401 if a >= m or 0 on success.
+// @field Modulus +0x00 const uint8_t* data
+// @field Modulus +0x04 int32_t len
+int32_t __cdecl fn_0086E760(uint8_t* out, const uint8_t* a_bytes, const uint8_t* e_bytes, int32_t e_len, const void* modulus) {
+    uint32_t e_buf[0x41];
+    uint32_t m_buf[0x41];
+    uint32_t a_buf[0x41];
+    uint32_t out_buf[0x41];
+
+    const uint8_t* m_bytes = lift_field<const uint8_t*>(modulus, 0x0);
+    int32_t m_len = lift_field<int32_t>(modulus, 0x4);
+
+    ext_00869E50(m_buf, 0x41, m_bytes, m_len);
+    uint32_t m_words = ext_0086AF50(m_buf, 0x41);
+
+    ext_00869E50(e_buf, m_words, e_bytes, e_len);
+    ext_00869E50(a_buf, m_words, a_bytes, m_len);
+    uint32_t e_words = ext_0086AF50(e_buf, m_words);
+
+    if (ext_0086AEB0(a_buf, m_buf, m_words) >= 0) {
+        return 0x401;
+    }
+
+    ext_0086A8A0(out_buf, a_buf, e_buf, e_words, m_buf, m_words);
+    ext_00869EC0(out, m_len, out_buf, m_words);
+    ext_008692F0(reinterpret_cast<uint8_t*>(e_buf), 0, 0x104);
+    ext_008692F0(reinterpret_cast<uint8_t*>(out_buf), 0, 0x104);
+
+    return 0;
+}
+} // namespace lift_0086E760
