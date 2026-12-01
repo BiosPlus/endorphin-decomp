@@ -4380,3 +4380,107 @@ extern uint8_t __thiscall fn_00779C30(void* self, void* arg0, void* arg1) {
     return 1;
 }
 } // namespace lift_00779C30
+
+// [0x00778D60]
+namespace lift_00778D60 {
+extern void __thiscall ext_00778930(void* self, void* rec);
+extern void __thiscall ext_007275F0(void* self, const char* name);
+extern void __thiscall ext_00727C80(void* self, int32_t val);
+extern void __thiscall ext_007283B0(void* self);
+extern void* __thiscall ext_0071AF90(void* self, void* out);
+extern uint32_t __thiscall ext_006D23F0(void* self, uint32_t index);
+extern void __thiscall ext_00727FE0(void* self, double val);
+extern void* __thiscall ext_0071B020(void* self, void* arg);
+extern void* __thiscall ext_0071B050(void* self, void* arg);
+extern void __thiscall ext_007873F0(void* self, void* arg);
+extern void __thiscall ext_006D80A0(void* self);
+extern uint8_t __thiscall ext_0071C580(void* self);
+extern uint8_t __thiscall ext_0071C620(void* self);
+extern uint32_t* __thiscall ext_0071C700(void* self, uint32_t* dst);
+
+extern const char mem_00AAE104[];
+extern const char mem_00AADF80[];
+extern const char mem_00AADF7C[];
+extern const char mem_00AADF74[];
+extern const char mem_00AADDC0[];
+extern const char mem_00AADDB4[];
+extern const char mem_00AADD98[];
+
+// @name Unknown::serializeFullRecord_00778D60
+// @class Unknown
+// @summary Serializes a record's header string and item strings/numeric fields to the stream at +0xAC+0x4; returns 0 if arg->+4 is null, else 1.
+// @field Unknown +0xAC void* field_0xAC
+
+extern uint8_t __thiscall fn_00778D60(void* self, void* arg) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    uint8_t* rec = static_cast<uint8_t*>(arg);
+
+    if (lift_field<void*>(rec, 4) == nullptr) {
+        return 0;
+    }
+
+    auto stream = [base]() -> void* {
+        return lift_field<uint8_t*>(base, 0xAC) + 4;
+    };
+
+    ext_00778930(self, lift_field<void*>(rec, 4));
+
+    ext_007275F0(stream(), mem_00AAE104);
+    ext_00727C80(stream(), 0x7C);
+    ext_007283B0(stream());
+
+    ext_007275F0(stream(), mem_00AADF80);
+    uint8_t tmp1[0x20] = {};
+    ext_0071AF90(arg, tmp1);
+    auto elem = [&tmp1](uint32_t i) -> double {
+        uintptr_t addr = static_cast<uintptr_t>(ext_006D23F0(tmp1, i));
+        return *reinterpret_cast<const double*>(addr);
+    };
+    ext_00727FE0(stream(), elem(0));
+    ext_00727FE0(stream(), elem(1));
+    ext_00727FE0(stream(), elem(2));
+    ext_007283B0(stream());
+
+    ext_007275F0(stream(), mem_00AADF7C);
+    uint8_t tmp2[0x28] = {};
+    ext_007873F0(tmp1, ext_0071B020(arg, tmp2));
+    ext_006D80A0(tmp2);
+    ext_00727FE0(stream(), elem(0));
+    ext_00727FE0(stream(), elem(1));
+    ext_00727FE0(stream(), elem(2));
+    ext_007283B0(stream());
+
+    ext_007275F0(stream(), mem_00AADF74);
+    ext_007873F0(tmp1, ext_0071B050(arg, tmp2));
+    ext_006D80A0(tmp2);
+    ext_00727FE0(stream(), elem(0));
+    ext_00727FE0(stream(), elem(1));
+    ext_00727FE0(stream(), elem(2));
+    ext_007283B0(stream());
+
+    uint8_t flag1 = ext_0071C580(arg);
+    ext_007275F0(stream(), mem_00AADDC0);
+    ext_00727C80(stream(), static_cast<int32_t>(flag1));
+    ext_007283B0(stream());
+
+    uint8_t flag2 = ext_0071C620(arg);
+    ext_007275F0(stream(), mem_00AADDB4);
+    ext_00727C80(stream(), static_cast<int32_t>(flag2));
+    ext_007283B0(stream());
+
+    ext_007275F0(stream(), mem_00AADD98);
+    uint32_t buf[8] = {};
+    ext_0071C700(arg, buf);
+    auto dbl = [&buf](uint32_t i) -> double {
+        return std::bit_cast<double>((static_cast<uint64_t>(buf[i + 1]) << 32) | buf[i]);
+    };
+    ext_00727FE0(stream(), dbl(0));
+    ext_00727FE0(stream(), dbl(2));
+    ext_00727FE0(stream(), dbl(4));
+    ext_007283B0(stream());
+
+    ext_006D80A0(buf);
+    ext_006D80A0(tmp1);
+    return 1;
+}
+} // namespace lift_00778D60
