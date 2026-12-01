@@ -6377,3 +6377,107 @@ extern uint8_t fn_00725650(void* self) {
     return result;
 }
 } // namespace lift_00725650
+
+// [0x0072FB20]
+namespace lift_0072FB20 {
+struct TempStr0072FB20 {
+    uint8_t data[0x4C];
+};
+
+extern void __thiscall ext_007275F0(void* self, const void* str);
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+extern void __thiscall ext_0072FD70(void* self, TempStr0072FB20 temp);
+extern void __thiscall ext_00728410(void* self);
+extern void __thiscall ext_00724BF0(void* self, const void* arg, TempStr0072FB20 temp);
+extern void __thiscall ext_00727C80(void* self, int32_t val);
+extern void __thiscall ext_007283B0(void* self);
+extern int32_t __thiscall ext_00718010(void* self);
+extern uint8_t __thiscall ext_0072F760(void* self, int32_t arg);
+extern int32_t __thiscall ext_006E7460(void* self);
+extern void __thiscall ext_007284D0(void* self);
+
+extern const char mem_00AAD3A8[];
+extern const char mem_00AAD3B4[];
+extern const char mem_00AAD39C[];
+extern const char mem_00AA8E24[];
+extern const char mem_00AACD0C[];
+extern const char mem_00AAD390[];
+extern const char mem_00AAD388[];
+extern const char mem_00AAD380[];
+extern const char mem_00AAD378[];
+extern const char mem_00AAD36C[];
+extern const char mem_00AAD360[];
+extern const char mem_00AAD358[];
+
+// @name SceneWriter::writeSceneInfo
+// @class SceneWriter
+// @summary Serializes SceneInfo (GlobalInfo, UserData, thumbnail image, and MetaData fields) to the writer stream at +0xAC+4.
+// @field SceneWriter +0xAC void* writerObj
+extern void __thiscall fn_0072FB20(void* self, void* info) {
+    if (!info) {
+        return;
+    }
+
+    auto getStream = [self]() -> void* {
+        return lift_field<uint8_t*>(self, 0xAC) + 4;
+    };
+
+    auto writeTempField = [&](const char* key, const char* val) {
+        TempStr0072FB20 temp;
+        ext_006B9D80(&temp, val);
+        ext_00724BF0(getStream(), key, temp);
+    };
+
+    ext_007275F0(getStream(), mem_00AAD3A8);
+
+    {
+        TempStr0072FB20 temp;
+        ext_006B9D80(&temp, mem_00AAD3B4);
+        ext_0072FD70(getStream(), temp);
+    }
+
+    ext_00728410(getStream());
+    writeTempField(mem_00AA8E24, mem_00AAD39C);
+
+    void* stream = getStream();
+    ext_007275F0(stream, mem_00AACD0C);
+    ext_00727C80(stream, 0x64);
+    ext_007283B0(stream);
+
+    if (ext_00718010(info) != 0) {
+        ext_0072F760(self, ext_00718010(info));
+    }
+
+    ext_007275F0(getStream(), mem_00AAD390);
+    ext_00728410(getStream());
+
+    stream = getStream();
+    ext_007275F0(stream, mem_00AACD0C);
+    ext_00727C80(stream, 0x64);
+    ext_007283B0(stream);
+
+    struct MetaField {
+        size_t offset;
+        const char* key;
+    };
+    const MetaField metaFields[] = {
+        { 0x000, mem_00AAD388 },
+        { 0x04C, mem_00AAD380 },
+        { 0x098, mem_00AAD378 },
+        { 0x0E4, mem_00AAD36C },
+        { 0x130, mem_00AAD360 },
+        { 0x17C, mem_00AAD358 },
+    };
+
+    uint8_t* infoBytes = static_cast<uint8_t*>(info);
+    for (const auto& mf : metaFields) {
+        const char* strVal = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(infoBytes + mf.offset)));
+        writeTempField(mf.key, strVal);
+    }
+
+    ext_007284D0(getStream());
+    ext_007283B0(getStream());
+    ext_007284D0(getStream());
+    ext_007283B0(getStream());
+}
+} // namespace lift_0072FB20
