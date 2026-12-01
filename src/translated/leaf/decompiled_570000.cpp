@@ -10112,3 +10112,170 @@ void* fn_00570930(void* self, uint32_t kind, void* entries) {
     }
 }
 } // namespace lift_00570930
+
+// [0x00575400] sub_00575400 (1000 bytes)
+namespace lift_00575400 {
+// Named-item lookup in the container passed as the second stack argument (sub_0063EFE0).
+extern uint32_t ext_0063EFE0(void* self, const char* name);
+// Builds an array of std::string-sized elements (sub_006A6C99, cdecl).
+extern void ext_006A6C99(void* arr, size_t elem_size, int count, void* ctor, void* dtor);
+// Splits a delimited string into three substrings (sub_00574B10, thiscall + stdcall args).
+extern void ext_00574B10(void* self, const void* src, void* out1, void* out2, void* out3);
+// Reads a float from the object at this+0x48C via vtable lookup (sub_00574C20).
+extern float ext_00574C20(void* self, const void* str);
+// Tears down a string array (sub_006A6D5C, cdecl).
+extern void ext_006A6D5C(void* arr, size_t elem_size, int count, void* dtor);
+// Scales a 3D vector by ext_005533A0 and divides by field_0x24 * field_0x10 (sub_00554EB0).
+extern float* ext_00554EB0(void* self, const float* in3);
+// Angle scaler by unit mode (sub_00553170).
+extern float ext_00553170(void* self, float value);
+// In-place vector normalise helper (sub_0067B7F0).
+extern void ext_0067B7F0(void* self);
+// Auto-lifted clone of buildPaddedMatrixFromParam (sub_0067E510).
+extern void ext_0067E510(void* self, const void* p);
+
+// MSVCP80 IAT slots (real accesses: calls go through the slot value).
+extern int mem_00924FF0;  // basic_string::c_str
+extern int mem_00924FF4;  // basic_string::~basic_string
+extern int mem_00924FE8;  // basic_string::basic_string()
+extern int mem_00924FE0;  // basic_string::basic_string(const basic_string&)
+// Global std::string objects used as lookup names.
+extern uint8_t mem_00B3D4C8[0x1C];
+extern uint8_t mem_00B3D4E4[0x1C];
+// .rdata double 0.5
+extern const double mem_00993828;
+
+// @name Unknown::applyNamedRotationParams_00575400
+// @class Unknown
+// @summary Looks up two named items, gathers three floats from each via the virtual lookup, and writes the normalised rotation/scale result into the matrix object at arg1.
+// @field Unknown +0x420 void* pTargetObject
+// @field Unknown +0x5C float_vec3 scaleSubobject
+
+namespace {
+
+constexpr uintptr_t kMissA = 0x00B53A34;
+constexpr uintptr_t kMissB = 0x00B53B30;
+constexpr uintptr_t kMissC = 0x00B53AB0;
+constexpr uintptr_t kMissD = 0x00B53A70;
+constexpr uintptr_t kMissE = 0x00B53AF0;
+
+template <typename Fn>
+inline Fn iat_slot(const int& slot) {
+    return reinterpret_cast<Fn>(static_cast<uintptr_t>(static_cast<uint32_t>(slot)));
+}
+
+inline bool is_miss(uintptr_t p) {
+    return p == kMissA || p == kMissB || p == kMissC || p == kMissD || p == kMissE;
+}
+
+inline const char* string_c_str(void* s) {
+    return iat_slot<const char* (*)(void*)>(mem_00924FF0)(s);
+}
+
+inline void string_copy(void* dst, const void* src) {
+    iat_slot<void (*)(void*, const void*)>(mem_00924FE0)(dst, src);
+}
+
+inline void string_dtor(void* s) {
+    iat_slot<void (*)(void*)>(mem_00924FF4)(s);
+}
+
+// Virtual slot 2 on the found item fills an output std::string.
+inline void item_fill_string(uintptr_t item, void* out) {
+    void** vt = *reinterpret_cast<void***>(item);
+    reinterpret_cast<void (*)(void*, void*)>(vt[2])(reinterpret_cast<void*>(item), out);
+}
+
+// Reads the _Myres word of an MSVC std::string (offset 0x14): nonzero means it was filled.
+inline uint32_t string_res(const void* s) {
+    return *reinterpret_cast<const uint32_t*>(static_cast<const uint8_t*>(s) + 0x14);
+}
+
+} // namespace
+
+void fn_00575400(void* self, void* arg1, void* arg2) {
+    auto* esi = static_cast<uint8_t*>(self);
+    auto* container = static_cast<uint8_t*>(arg2);
+
+    float a[3] = {0.0f, 0.0f, 0.0f};  // first gather, stack slot esp+0x18
+    float b[3] = {0.0f, 0.0f, 0.0f};  // second gather, stack slot esp+0x28
+    alignas(4) uint8_t tmp[0x1C];
+    alignas(4) uint8_t strs[3][0x1C];
+
+    // ---- Gather A: name from mem_00B3D4C8 ----
+    {
+        uintptr_t item = ext_0063EFE0(container, string_c_str(mem_00B3D4C8));
+        if (!is_miss(item)) {
+            ext_006A6C99(strs, 0x1C, 3, iat_slot<void*>(mem_00924FE8), iat_slot<void*>(mem_00924FF4));
+            item_fill_string(item, tmp);
+            if (string_res(tmp) != 0) {
+                ext_00574B10(esi, tmp, strs[0], strs[1], strs[2]);
+                for (int i = 0; i < 3; ++i) {
+                    alignas(4) uint8_t copy[0x1C];
+                    string_copy(copy, strs[i]);
+                    a[i] = ext_00574C20(esi, copy);
+                    string_dtor(copy);
+                }
+                ext_006A6D5C(strs, 0x1C, 3, iat_slot<void*>(mem_00924FF4));
+            }
+            string_dtor(tmp);
+        }
+    }
+
+    // ---- Gather B: name from mem_00B3D4E4 ----
+    {
+        uintptr_t item = ext_0063EFE0(container, string_c_str(mem_00B3D4E4));
+        if (!is_miss(item)) {
+            ext_006A6C99(strs, 0x1C, 3, iat_slot<void*>(mem_00924FE8), iat_slot<void*>(mem_00924FF4));
+            item_fill_string(item, tmp);
+            if (string_res(tmp) != 0) {
+                ext_00574B10(esi, tmp, strs[0], strs[1], strs[2]);
+                for (int i = 0; i < 3; ++i) {
+                    alignas(4) uint8_t copy[0x1C];
+                    string_copy(copy, strs[i]);
+                    b[i] = ext_00574C20(esi, copy);
+                    string_dtor(copy);
+                }
+                ext_006A6D5C(strs, 0x1C, 3, iat_slot<void*>(mem_00924FF4));
+            }
+            string_dtor(tmp);
+        }
+    }
+
+    // ---- Apply to the target object (arg1) ----
+    if (arg1 == nullptr) {
+        return;
+    }
+    auto* edi = static_cast<uint8_t*>(arg1);
+
+    // Build the combined vector (a[0], b[0], b[1]) and pass it through the scale subobject.
+    float vec[3] = {a[0], b[0], b[1]};
+    float* scaled = ext_00554EB0(esi + 0x5C, vec);
+
+    // Virtual call on the sub-object at arg1+4, writing a 4x4 row block at +0x30.
+    void* sub = *reinterpret_cast<void**>(edi + 4);
+    void** sub_vt = *reinterpret_cast<void***>(sub);
+    auto* row = static_cast<float*>(
+        reinterpret_cast<void* (*)(void*, void*)>(sub_vt[3])(sub, *reinterpret_cast<void**>(esi + 0x420)));
+    row[0x30 / 4] = scaled[0];
+    row[0x34 / 4] = scaled[1];
+    row[0x38 / 4] = scaled[2];
+    row[0x3C / 4] = 1.0f;
+
+    // Length of the (a[0], b[0..1]) combined direction, normalised when nonzero.
+    float v34[3] = {a[0], b[0], b[1]};
+    float len = static_cast<float>(std::sqrt(static_cast<double>(v34[0] * v34[0] + v34[1] * v34[1] + v34[2] * v34[2])));
+    if (len != 0.0f) {
+        ext_0067B7F0(v34);
+    }
+
+    // Scaled angle, halved (.rdata double 0.5), then sin/cos of it.
+    float angle = ext_00553170(esi + 0x5C, len);
+    double half = static_cast<double>(angle) * mem_00993828;
+    float s = static_cast<float>(std::sin(half));
+    float c = static_cast<float>(std::cos(half));
+    float rowv[3] = {c * v34[0], s * v34[1], c * v34[2]};
+
+    ext_0067E510(esi, rowv);
+}
+} // namespace lift_00575400

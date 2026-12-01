@@ -2634,6 +2634,7 @@ struct Unknown_Fields {
     // +0x5C  void*                    owned_obj  (evidence: 0x0053C9A0) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  void*                    ptr_0x5C  (evidence: 0x0043E800) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  float                    rangeMin  (evidence: 0x00514E00) // CONFLICT: multiple definitions at +0x5C
+    // +0x5C  float_vec3               scaleSubobject  (evidence: 0x00575400) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  StringMapTree            stringMap  (evidence: 0x005AEF00) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  uint8_t                  string_map_tree  (evidence: 0x005AF230, 0x005AF4D0) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  void*                    sub5C  (evidence: 0x0052F890) // CONFLICT: multiple definitions at +0x5C
@@ -5748,6 +5749,7 @@ struct Unknown_Fields {
     // +0x420 uint32_t                 field_0x420  (evidence: 0x00463970, 0x00463B70, 0x005576F0, 0x00558C10, 0x005661E0, 0x00566580, 0x0056B930, 0x0056C1F0) // CONFLICT: multiple definitions at +0x420
     // +0x420 void*                    field_0x420  (evidence: 0x00553760, 0x00556250, 0x00564F10, 0x00571E80) // CONFLICT: multiple definitions at +0x420
     // +0x420 uint32_t                 flag_420  (evidence: 0x004D3A40) // CONFLICT: multiple definitions at +0x420
+    // +0x420 void*                    pTargetObject  (evidence: 0x00575400) // CONFLICT: multiple definitions at +0x420
     // +0x420 void*                    unitMode  (evidence: 0x00576530) // CONFLICT: multiple definitions at +0x420
     // +0x424 uint32_t                 field_0x424  (evidence: 0x00463970, 0x00558C10, 0x005661E0, 0x00566580) // CONFLICT: multiple definitions at +0x424
     // +0x424 uint8_t                  field_0x424  (evidence: 0x00423260, 0x00463B70) // CONFLICT: multiple definitions at +0x424
