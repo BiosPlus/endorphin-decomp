@@ -5456,3 +5456,73 @@ void fn_006AC710(void* self, void* item, uint32_t unusedArg) {
     }
 }
 } // namespace lift_006AC710
+
+// [0x006A2B20]
+namespace lift_006A2B20 {
+extern void ext_0069B290();
+void* fn_0069B290(void* self, void* out);
+
+extern void ext_006A2940();
+void* fn_006A2940(void* ret_buf, void* obj);
+
+extern void ext_006A2B10();
+uint32_t fn_006A2B10(uint32_t index);
+
+// Imported MSVCR80 / MSVCP80 entry points (original asm called through IAT slots).
+extern void* ext_exception_ctor(void* self);                                       // mem_009251C4
+extern void* ext_basic_string_default_ctor(void* self);                            // mem_00924FE8
+extern void* ext_basic_string_concat(void* ret, const void* lhs, const void* rhs); // mem_00924FD0
+extern void* ext_basic_string_assign(void* self, const void* src);                 // mem_00924FDC
+extern void ext_basic_string_dtor(void* self);                                     // mem_00924FF4
+extern void* ext_basic_string_append_cstr(void* self, const char* rhs);            // mem_00924ED0
+
+extern int mem_009251C4;
+extern int mem_00924FE8;
+extern int mem_00924FD0;
+extern int mem_00924FDC;
+extern int mem_00924FF4;
+extern int mem_00924ED0;
+
+// @name ParseErrorException::ParseErrorException_006A2B20
+// @class ParseErrorException
+// @summary Constructs an exception object with vtable 0x0098FB84, formatting its message at +0x0C from ErrorFormatter::FormatErrorPrefix_006A2940(arg2->field_0x88), formatErrorLine(arg2), and TableLookup_006A2B10(arg1).
+// @field ParseErrorException +0x00 uint32_t vptr
+// @field ParseErrorException +0x0C std::string message
+void* fn_006A2B20(void* self, uint32_t arg1, void* arg2) {
+    // IAT slots and callees referenced by the original calls (metadata only).
+    (void)&ext_0069B290;
+    (void)&ext_006A2940;
+    (void)&ext_006A2B10;
+    (void)&mem_009251C4;
+    (void)&mem_00924FE8;
+    (void)&mem_00924FD0;
+    (void)&mem_00924FDC;
+    (void)&mem_00924FF4;
+    (void)&mem_00924ED0;
+
+    ext_exception_ctor(self);
+    lift_field<uint32_t>(self, 0x00) = 0x00928EF0u;
+    void* msg_field = static_cast<uint8_t*>(self) + 0x0C;
+    ext_basic_string_default_ctor(msg_field);
+    lift_field<uint32_t>(self, 0x00) = 0x0098FB84u;
+
+    alignas(8) uint8_t line_str[0x1C];
+    alignas(8) uint8_t prefix[0x1C];
+    alignas(8) uint8_t tmp[0x1C];
+
+    void* line_ptr = fn_0069B290(arg2, line_str);
+    void* loc_obj = lift_field<void*>(arg2, 0x88);
+    void* prefix_ptr = fn_006A2940(prefix, loc_obj);
+    void* combined_ptr = ext_basic_string_concat(tmp, prefix_ptr, line_ptr);
+    ext_basic_string_assign(msg_field, combined_ptr);
+
+    ext_basic_string_dtor(tmp);
+    ext_basic_string_dtor(prefix);
+    ext_basic_string_dtor(line_str);
+
+    const char* err_cstr = reinterpret_cast<const char*>(static_cast<uintptr_t>(fn_006A2B10(arg1)));
+    ext_basic_string_append_cstr(msg_field, err_cstr);
+
+    return self;
+}
+} // namespace lift_006A2B20
