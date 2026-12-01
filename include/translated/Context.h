@@ -16,12 +16,15 @@ struct Context_Fields {
     // +0x8   char[64]                 keyHexCopy  (evidence: 0x0078B320)
     // +0xC   uint32_t                 flags  (evidence: 0x007994D0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t*                outBuffer  (evidence: 0x007BD030) // CONFLICT: multiple definitions at +0xC
+    // +0x10  void*                    entries  (evidence: 0x006BDEA0) // CONFLICT: multiple definitions at +0x10
     // +0x10  float[3]                 halfExtents  (evidence: 0x007CA8E0) // CONFLICT: multiple definitions at +0x10
     // +0x10  float                    localCenterX  (evidence: 0x007EFB70) // CONFLICT: multiple definitions at +0x10
     // +0x10  float                    offset  (evidence: 0x007CB9E0) // CONFLICT: multiple definitions at +0x10
+    // +0x14  int32_t                  count  (evidence: 0x006BDEA0) // CONFLICT: multiple definitions at +0x14
     // +0x14  float                    localCenterY  (evidence: 0x007EFB70) // CONFLICT: multiple definitions at +0x14
     // +0x14  float                    scale  (evidence: 0x007CB9E0) // CONFLICT: multiple definitions at +0x14
     // +0x18  float                    localCenterZ  (evidence: 0x007EFB70) // CONFLICT: multiple definitions at +0x18
+    // +0x18  int32_t                  mid_count  (evidence: 0x006BDEA0) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint8_t[0x138]           state_block  (evidence: 0x007994D0) // CONFLICT: multiple definitions at +0x18
     // +0x1C  float                    halfExtentX  (evidence: 0x007EFB70)
     // +0x20  float                    halfExtentY  (evidence: 0x007EFB70)

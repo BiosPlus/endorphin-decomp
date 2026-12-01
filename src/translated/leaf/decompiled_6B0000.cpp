@@ -9615,3 +9615,154 @@ uint8_t __thiscall fn_006BCE00(void* self, void* arg0) {
     return 1;
 }
 } // namespace lift_006BCE00
+
+// [0x006BDEA0]
+namespace lift_006BDEA0 {
+// @name sub_006BDEA0
+// @summary Iterates over child items and sub-items, cloning matching type-2 objects into target_obj's array.
+// @field Unknown +0xc void* vfunc_get_context
+// @field Context +0x10 void* entries
+// @field Context +0x14 int32_t count
+// @field Context +0x18 int32_t mid_count
+
+
+    int32_t __thiscall ext_006B99C0(void* self);
+    int32_t __thiscall ext_006E9610(void* self, int32_t type);
+    void* __thiscall ext_006E9730(void* self, int32_t index, int32_t type);
+    void* __thiscall ext_006C3030(void* self);
+    void* __thiscall ext_006C30F0(void* self);
+    void* __thiscall ext_006C3120(void* self);
+    void* __thiscall ext_006C3150(void* self);
+    uint32_t __cdecl ext_00710520(void);
+    uint32_t __cdecl ext_006FC6E0(uint32_t index);
+    void* __thiscall ext_006FA5A0(void* self, uint32_t arg);
+    int32_t __thiscall ext_00710300(void* self);
+    void* __thiscall ext_006D37B0(void* self);
+    void* __thiscall ext_0070F570(void* self, void* other);
+    uint32_t __cdecl ext_006C0510(void);
+    void* __thiscall ext_0070EA70(void* self, void* arg);
+    void* __thiscall ext_00708000(void* self, const char* name);
+    void* __thiscall ext_0070EAB0(void* self, void* s);
+    void __thiscall ext_0070CED0(void* self, void* value);
+
+    extern uint32_t mem_00B5F060;
+    extern uint32_t mem_00B5E400;
+    extern uint8_t mem_00AA8774[];
+
+static inline void* resolve_context(void* obj, uint32_t idx) {
+    if (idx != 0xFFFFFFFFu && idx != mem_00B5E400) {
+        return ext_006FA5A0(obj, ext_006FC6E0(idx));
+    }
+    return obj;
+}
+
+template <typename Ret, typename... Args>
+static inline Ret vcall(void* obj, size_t byte_offset, Args... args) {
+    auto vtbl = *reinterpret_cast<uintptr_t**>(obj);
+    using Fn = Ret(__thiscall*)(void*, Args...);
+    auto fn = reinterpret_cast<Fn>(vtbl[byte_offset / sizeof(uintptr_t)]);
+    return fn(obj, args...);
+}
+
+extern void __thiscall fn_006BDEA0(void* self) {
+    void* arr_obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006B99C0(self)));
+    int32_t outer_count = ext_006E9610(arr_obj, 1);
+
+    for (int32_t outer_i = 0; outer_i < outer_count; ++outer_i) {
+        void* arr_obj_i = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006B99C0(self)));
+        void* item = ext_006E9730(arr_obj_i, outer_i, 1);
+        void* item_ctx = vcall<void*>(item, 0xc);
+        int32_t mid_count = lift_field<int32_t>(item_ctx, 0x18);
+
+        for (int32_t mid_i = 0; mid_i < mid_count; ++mid_i) {
+            void* ctx = vcall<void*>(item, 0xc);
+            int32_t idx = lift_field<int32_t>(ctx, 0x14) + mid_i;
+            uint8_t* base = lift_field<uint8_t*>(ctx, 0x10);
+            uint8_t* entry = base + (idx * 3) * 4;
+            uint8_t* entry_ptr = lift_field<uint8_t*>(entry, 0x4);
+            if (!entry_ptr) continue;
+            if (lift_field<uint32_t>(entry_ptr, 0x0) != lift_field<uint32_t>(entry, 0x0)) continue;
+
+            void* candidate = lift_field<void*>(entry_ptr, 0x4);
+            if (!candidate) continue;
+            if (!vcall<uint8_t>(candidate, 0x14, mem_00B5F060)) continue;
+
+            void* sub = vcall<void*>(candidate, 0x12c);
+            if (!sub) continue;
+            void* sub158 = ext_006C3030(sub);
+            if (!sub158) continue;
+
+            int32_t kind = vcall<int32_t>(sub158, 0x0);
+            void* target_obj = nullptr;
+            if (kind == 4) {
+                target_obj = ext_006C30F0(sub);
+            } else if (kind == 5) {
+                target_obj = ext_006C3120(sub);
+            } else if (kind == 6) {
+                target_obj = ext_006C3150(sub);
+            } else {
+                continue;
+            }
+            if (!target_obj) continue;
+
+            uint32_t huge_idx = ext_00710520();
+            void* ctx_root = vcall<void*>(item, 0xc);
+            void* resolved = resolve_context(ctx_root, huge_idx);
+            int32_t inner_count = lift_field<int32_t>(resolved, 0x14);
+            if (inner_count <= 0) continue;
+
+            for (int32_t inner_i = 0; inner_i < inner_count; ++inner_i) {
+                void* inner_root = vcall<void*>(item, 0xc);
+                void* inner_ctx = resolve_context(inner_root, huge_idx);
+                uint8_t* inner_entry = lift_field<uint8_t*>(inner_ctx, 0x10) + inner_i * 0xc;
+                uint8_t* inner_ptr = lift_field<uint8_t*>(inner_entry, 0x4);
+                if (!inner_ptr) continue;
+                if (lift_field<uint32_t>(inner_ptr, 0x0) != lift_field<uint32_t>(inner_entry, 0x0)) continue;
+
+                void* inner_cand = lift_field<void*>(inner_ptr, 0x4);
+                if (!inner_cand) continue;
+                if (!vcall<uint8_t>(inner_cand, 0x14, mem_00B5F060)) continue;
+
+                void* inner_sub = vcall<void*>(inner_cand, 0x12c);
+                if (ext_00710300(inner_sub) != 2) continue;
+
+                void* cloned = ext_006D37B0(self);
+                ext_0070F570(cloned, inner_sub);
+
+                void* c1 = resolve_context(inner_cand, ext_006C0510());
+                if (lift_field<int32_t>(c1, 0x14) != 0) {
+                    void* c2 = resolve_context(inner_cand, ext_006C0510());
+                    uint8_t* arr2 = lift_field<uint8_t*>(c2, 0x10);
+                    uint8_t* ptr2 = lift_field<uint8_t*>(arr2, 0x4);
+                    void* sub2 = nullptr;
+                    if (ptr2 && lift_field<uint32_t>(ptr2, 0x0) == lift_field<uint32_t>(arr2, 0x0)) {
+                        sub2 = lift_field<void*>(ptr2, 0x4);
+                    }
+                    void* val2 = vcall<void*>(sub2, 0x12c);
+                    ext_0070EA70(cloned, val2);
+                }
+
+                void* inner_sub_ctx = vcall<void*>(inner_sub, 0xc);
+                void* found = ext_00708000(inner_sub_ctx, reinterpret_cast<const char*>(mem_00AA8774));
+                if (found) {
+                    void* c3 = resolve_context(found, ext_006C0510());
+                    if (lift_field<int32_t>(c3, 0x14) != 0) {
+                        void* c4 = resolve_context(found, ext_006C0510());
+                        uint8_t* arr4 = lift_field<uint8_t*>(c4, 0x10);
+                        uint8_t* ptr4 = lift_field<uint8_t*>(arr4, 0x4);
+                        if (ptr4 && lift_field<uint32_t>(ptr4, 0x0) == lift_field<uint32_t>(arr4, 0x0)) {
+                            void* sub4 = lift_field<void*>(ptr4, 0x4);
+                            if (sub4) {
+                                void* val4 = vcall<void*>(sub4, 0x12c);
+                                ext_0070EAB0(cloned, val4);
+                            }
+                        }
+                    }
+                }
+
+                ext_0070CED0(target_obj, cloned);
+            }
+        }
+    }
+}
+} // namespace lift_006BDEA0
