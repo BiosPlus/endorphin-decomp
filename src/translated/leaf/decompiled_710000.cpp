@@ -7928,3 +7928,120 @@ void* fn_00716110(void* self, void* out_raw) {
     return out_raw;
 }
 } // namespace lift_00716110
+
+// [0x0071D630] sub_0071D630 (1313 bytes)
+namespace lift_0071D630 {
+void __thiscall ext_007873F0(void* self, void* other);
+void* __thiscall ext_0071AF90(void* self, void* out);
+void __thiscall ext_0071AF70(void* self, void* arg);
+extern void __cdecl ext_006D80A0(void);
+double __thiscall ext_0071B090(void* self);
+void __thiscall ext_0071B070(void* self, double val);
+double __thiscall ext_0071B0D0(void* self);
+void __thiscall ext_0071B0B0(void* self, double val);
+void* __thiscall ext_006B9E60(void* self, void* arg);
+void* __thiscall ext_0071C640(void* self, void* out);
+void __thiscall ext_0071CE40(void* self, const void* vec3);
+void* __thiscall ext_0077FD70(void* self, const void* src);
+
+// @name Unknown::copyFrom_0071D630
+// @class Unknown
+// @summary Copies properties and child object state from another instance into self and returns self.
+// @field Unknown +0x0C void* field_0x0C
+// @field Unknown +0x10 uint8_t field_0x10
+// @field Unknown +0x30 uint8_t field_0x30
+// @field Unknown +0x50 uint8_t field_0x50
+// @field Unknown +0x9C uint8_t field_0x9C
+// @field Unknown +0xE8 uint8_t field_0xE8
+// @field Unknown +0xE9 uint8_t field_0xE9
+// @field Unknown +0xEA uint8_t field_0xEA
+// @field Unknown +0xF0 uint8_t field_0xF0
+// @field Unknown +0x110 uint32_t field_0x110
+// @field Unknown +0x114 uint32_t field_0x114
+void* __thiscall fn_0071D630(void* self, void* other) {
+    ext_007873F0(&lift_field<uint8_t>(self, 0x10), &lift_field<uint8_t>(other, 0x10));
+    ext_007873F0(&lift_field<uint8_t>(self, 0x30), &lift_field<uint8_t>(other, 0x30));
+
+    uint8_t tmp1[32];
+    void* r1 = ext_0071AF90(other, tmp1);
+    ext_0071AF70(self, r1);
+    ext_006D80A0();
+
+    double d1 = ext_0071B090(other);
+    ext_0071B070(self, d1);
+
+    double d2 = ext_0071B0D0(other);
+    ext_0071B0B0(self, d2);
+
+    void* src = lift_field<void*>(other, 0x0C);
+    void* dst = lift_field<void*>(self, 0x0C);
+
+    lift_field<uint32_t>(dst, 0x1850) = lift_field<uint32_t>(src, 0x1850);
+    lift_field<uint32_t>(dst, 0x490) = lift_field<uint32_t>(src, 0x490);
+    lift_field<uint32_t>(dst, 0x380) = lift_field<uint32_t>(src, 0x380);
+    lift_field<uint64_t>(dst, 0x518) = lift_field<uint64_t>(src, 0x518);
+    lift_field<uint64_t>(dst, 0x5A0) = lift_field<uint64_t>(src, 0x5A0);
+    lift_field<uint64_t>(dst, 0x628) = lift_field<uint64_t>(src, 0x628);
+    lift_field<uint64_t>(dst, 0xA80) = lift_field<uint64_t>(src, 0xA80);
+    lift_field<uint64_t>(dst, 0xB08) = lift_field<uint64_t>(src, 0xB08);
+    lift_field<uint8_t>(dst, 0x1168) = lift_field<uint8_t>(src, 0x1168);
+    lift_field<uint32_t>(dst, 0xDB0) = lift_field<uint32_t>(src, 0xDB0);
+    lift_field<uint32_t>(dst, 0x408) = lift_field<uint32_t>(src, 0x408);
+    lift_field<uint64_t>(dst, 0xB90) = lift_field<uint64_t>(src, 0xB90);
+    lift_field<uint64_t>(dst, 0xC18) = lift_field<uint64_t>(src, 0xC18);
+    lift_field<uint64_t>(dst, 0xD28) = lift_field<uint64_t>(src, 0xD28);
+    lift_field<uint64_t>(dst, 0x2F8) = lift_field<uint64_t>(src, 0x2F8);
+
+    ext_006B9E60(&lift_field<uint8_t>(self, 0x50), &lift_field<uint8_t>(other, 0x50));
+    ext_006B9E60(&lift_field<uint8_t>(self, 0x9C), &lift_field<uint8_t>(other, 0x9C));
+
+    lift_field<uint32_t>(dst, 0xF48) = lift_field<uint32_t>(src, 0xF48);
+    lift_field<uint32_t>(dst, 0x1498) = lift_field<uint32_t>(src, 0x1498);
+    lift_field<uint8_t>(dst, 0x15A8) = lift_field<uint8_t>(src, 0x15A8);
+    lift_field<uint64_t>(dst, 0x1520) = lift_field<uint64_t>(src, 0x1520);
+    lift_field<uint8_t>(dst, 0x1278) = lift_field<uint8_t>(src, 0x1278);
+    lift_field<uint8_t>(dst, 0x1388) = lift_field<uint8_t>(src, 0x1388);
+    lift_field<uint8_t>(dst, 0x1410) = lift_field<uint8_t>(src, 0x1410);
+    lift_field<uint8_t>(dst, 0x1300) = lift_field<uint8_t>(src, 0x1300);
+    lift_field<uint64_t>(dst, 0xFD0) = lift_field<uint64_t>(src, 0xFD0);
+    lift_field<uint32_t>(dst, 0x1058) = lift_field<uint32_t>(src, 0x1058);
+    lift_field<uint8_t>(dst, 0xE38) = lift_field<uint8_t>(src, 0xE38);
+    lift_field<uint8_t>(dst, 0xEC0) = lift_field<uint8_t>(src, 0xEC0);
+    lift_field<uint8_t>(dst, 0x860) = lift_field<uint8_t>(src, 0x860);
+    lift_field<uint8_t>(dst, 0x970) = lift_field<uint8_t>(src, 0x970);
+    lift_field<uint8_t>(dst, 0x7D8) = lift_field<uint8_t>(src, 0x7D8);
+
+    lift_field<uint8_t>(self, 0xE8) = lift_field<uint8_t>(other, 0xE8);
+    lift_field<uint8_t>(dst, 0x9F8) = lift_field<uint8_t>(src, 0x9F8);
+    lift_field<uint8_t>(dst, 0x1630) = lift_field<uint8_t>(src, 0x1630);
+    lift_field<uint32_t>(dst, 0x16B8) = lift_field<uint32_t>(src, 0x16B8);
+
+    lift_field<uint8_t>(self, 0xE9) = lift_field<uint8_t>(other, 0xE9);
+    lift_field<uint8_t>(self, 0xEA) = lift_field<uint8_t>(other, 0xEA);
+
+    uint8_t tmp2[32];
+    void* r2 = ext_0071C640(other, tmp2);
+    ext_0071CE40(self, r2);
+    ext_006D80A0();
+
+    ext_0077FD70(&lift_field<uint8_t>(self, 0xF0), &lift_field<uint8_t>(other, 0xF0));
+
+    lift_field<uint8_t>(dst, 0x6B0) = lift_field<uint8_t>(src, 0x6B0);
+    std::memcpy(&lift_field<uint8_t>(dst, 0x738), &lift_field<uint8_t>(src, 0x738), 24);
+    lift_field<uint8_t>(dst, 0x18D8) = lift_field<uint8_t>(src, 0x18D8);
+    lift_field<uint8_t>(dst, 0x1B80) = lift_field<uint8_t>(src, 0x1B80);
+    lift_field<uint64_t>(dst, 0x1C08) = lift_field<uint64_t>(src, 0x1C08);
+
+    lift_field<uint32_t>(self, 0x110) = lift_field<uint32_t>(other, 0x110);
+    lift_field<uint32_t>(dst, 0x1D18) = lift_field<uint32_t>(src, 0x1D18);
+    lift_field<uint32_t>(self, 0x114) = lift_field<uint32_t>(other, 0x114);
+
+    lift_field<uint8_t>(dst, 0x1C90) = lift_field<uint8_t>(src, 0x1C90);
+    lift_field<uint8_t>(dst, 0x1960) = lift_field<uint8_t>(src, 0x1960);
+    lift_field<uint32_t>(dst, 0x19E8) = lift_field<uint32_t>(src, 0x19E8);
+    lift_field<uint64_t>(dst, 0x1AF8) = lift_field<uint64_t>(src, 0x1AF8);
+    lift_field<uint64_t>(dst, 0x1A70) = lift_field<uint64_t>(src, 0x1A70);
+
+    return self;
+}
+} // namespace lift_0071D630
