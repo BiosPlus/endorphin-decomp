@@ -7383,3 +7383,32 @@ void sub_0058B140(void* self, float value)
     ext_0058A8A0(self, base + 0x12C);
 }
 } // namespace lift_0058B140
+
+// [0x0058B1E0]
+namespace lift_0058B1E0 {
+// @name Unknown::updateOrientationFromValue_0058B1E0
+// @class Unknown
+// @summary Queries a getter on sub-object +0x4 for a matrix, converts it to Euler angles, stores a scalar arg at +0x134 and re-applies the Euler matrices from +0x12C.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x12c float field_0x12c
+// @field Unknown +0x134 float field_0x134
+
+extern void* mem_00B40640;
+extern void* ext_0067E110(const void* self, void* out);
+extern void ext_00694B60(void* self);
+extern void ext_0058A8A0(void* self, void* arg);
+
+void sub_0058B1E0(void* self, float value)
+{
+    uint8_t* base = reinterpret_cast<uint8_t*>(self);
+    void* sub = *reinterpret_cast<void**>(base + 0x4);
+    void* fn = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(sub) + 0xC);
+    float buf[9];
+    using Fn = void* (*)(void* thisp, void* a, void* b, int c, void* d);
+    void* r = reinterpret_cast<Fn>(fn)(base + 0x4, mem_00B40640, buf, 0, base + 0x12C);
+    void* m = ext_0067E110(r, buf);
+    ext_00694B60(m);
+    *reinterpret_cast<float*>(base + 0x134) = value;
+    ext_0058A8A0(self, base + 0x12C);
+}
+} // namespace lift_0058B1E0
