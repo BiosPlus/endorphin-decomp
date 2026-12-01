@@ -8605,3 +8605,130 @@ void __thiscall fn_005792B0(void* self, void* obj, int idx) {
     str_destruct(strA);
 }
 } // namespace lift_005792B0
+
+// [0x00578150] sub_00578150 (765 bytes)
+namespace lift_00578150 {
+// Known callee 0x00554040: Unknown::copyFromOther
+void* __thiscall ext_00554040(void* self, const void* other);
+// Known callee 0x00405FB0: throwErrorFromLiteral
+void __thiscall ext_00405FB0(void* self);
+// Known callee 0x00553F70: ScaledRangeDivide160
+std::int32_t __thiscall ext_00553F70(void* self);
+// Known callee 0x00553F90: allocArray160_00553F90 (count, zero)
+void* __cdecl ext_00553F90(std::uint32_t count, std::uint32_t zero);
+// Known callee 0x00555A10: copyElementsWithRollback_00555A10
+std::uint8_t* __cdecl ext_00555A10(const void* srcBegin, const void* srcEnd, void* dstBegin,
+                                   void* self, void* newBuf, std::uint32_t zero);
+// Known callee 0x00577A60: Unknown::forEachElementStride0xA0InitOrUnwindEnd
+std::uint8_t* __thiscall ext_00577A60(void* self, std::uint8_t* begin, std::uint32_t count,
+                                      const void* arg);
+// Known callee 0x00556740: destroyStructArray_00556740
+void __cdecl ext_00556740(void* begin, void* end, void* self, void* mid);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (free)
+void __cdecl ext_006A5C5C(void* p);
+// Known callee 0x00578020: sub_00578020 (DWORD_RangeCopy_thiscall)
+void* __thiscall ext_00578020(void* self, const void* first, const void* last, void* out);
+// Known callee 0x00576260: ParamSet::assignRange
+void __cdecl ext_00576260(void* first, void* last, const void* src);
+// Known callee 0x00576D50: sub_00576D50 (RelocateRangeBackwardWrapper)
+std::uint32_t __cdecl ext_00576D50(void* begin, void* end, void* value);
+// Known callee 0x00553FF0: Unknown::destroyStringAt54AndMembers
+void __thiscall ext_00553FF0(void* self);
+// Known callee 0x005572D0: sub_005572D0 (destroy range on unwind)
+void __thiscall ext_005572D0(void* self, std::uint32_t edxUnused, void* a1, void* a2);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (rethrow)
+void __stdcall ext_006A6DD2(void* exc, void* throwInfo);
+
+// @name Unknown::insertCopiesOf160ByteElement
+// @class Unknown
+// @summary Inserts `count` copies of the 0xA0-byte element at *value before pos in a begin/end/cap vector, reallocating with geometric growth when capacity is short; throws if the result would exceed max size.
+// @field Unknown +0x04 std::uint8_t* begin
+// @field Unknown +0x08 std::uint8_t* end
+// @field Unknown +0x0C std::uint8_t* capEnd
+void __thiscall fn_00578150(void* self, [[maybe_unused]] std::uint32_t hiddenArg0,
+                            std::uint8_t* pos, std::uint32_t count, const void* value) {
+    constexpr std::uint32_t kMaxElements = 0x01999999u;
+    constexpr std::size_t kElemSize = 0xA0u;
+    auto elemCount = [](const std::uint8_t* from, const std::uint8_t* to) -> std::uint32_t {
+        return static_cast<std::uint32_t>((to - from) / static_cast<std::ptrdiff_t>(kElemSize));
+    };
+
+    alignas(4) std::uint8_t tmp[kElemSize];
+    ext_00554040(tmp, value);
+
+    if (count != 0) {
+        std::uint8_t* const oldBegin = lift_field<std::uint8_t*>(self, 0x04);
+        std::uint8_t* const oldEnd   = lift_field<std::uint8_t*>(self, 0x08);
+        std::uint8_t* const oldCap   = lift_field<std::uint8_t*>(self, 0x0C);
+
+        const std::uint32_t capCount = oldBegin ? elemCount(oldBegin, oldCap) : 0u;
+        const std::uint32_t size     = oldBegin ? elemCount(oldBegin, oldEnd) : 0u;
+
+        if (kMaxElements - size < count) {
+            ext_00405FB0(oldBegin);
+        }
+
+        const std::uint32_t newSize = size + count;
+        if (capCount < newSize) {
+            // Reallocate with geometric growth.
+            const std::uint32_t halfCap = capCount >> 1;
+            std::uint32_t newCap = (kMaxElements - halfCap < capCount) ? 0u : (capCount + halfCap);
+            if (newCap < newSize) {
+                newCap = static_cast<std::uint32_t>(ext_00553F70(self)) + count;
+            }
+
+            std::uint8_t* const newBuf =
+                static_cast<std::uint8_t*>(ext_00553F90(newCap, 0u));
+            std::uint8_t* built = newBuf;
+            std::uint8_t* after = newBuf;
+            try {
+                std::uint8_t* const mid =
+                    ext_00555A10(oldBegin, pos, newBuf, self, newBuf, 0u);
+                built = mid;
+                after = ext_00577A60(self, mid, count, tmp);
+                built = after;
+                ext_00555A10(pos, oldEnd, after, self, after, 0u);
+            } catch (...) {
+                // Unwind handler 0x578317: roll back the partial copy, free the new buffer, rethrow.
+                ext_005572D0(self, 0u, newBuf, built);
+                ext_006A5C5C(newBuf);
+                ext_006A6DD2(nullptr, nullptr);
+            }
+
+            if (oldBegin) {
+                ext_00556740(oldBegin, oldEnd, self, after);
+                ext_006A5C5C(oldBegin);
+            }
+
+            lift_field<std::uint8_t*>(self, 0x04) = newBuf;
+            lift_field<std::uint8_t*>(self, 0x08) = newBuf + static_cast<std::size_t>(newSize) * kElemSize;
+            lift_field<std::uint8_t*>(self, 0x0C) = newBuf + static_cast<std::size_t>(newCap) * kElemSize;
+        } else {
+            // Enough capacity: shift the tail and fill in place.
+            const std::uint32_t elemsAfter = elemCount(pos, oldEnd);
+            if (elemsAfter < count) {
+                const std::size_t cbytes = static_cast<std::size_t>(count) * kElemSize;
+                try {
+                    ext_00578020(self, pos, oldEnd, pos + cbytes);
+                    ext_00577A60(self, oldEnd, count - elemsAfter, tmp);
+                } catch (...) {
+                    // Unwind handler 0x5783C7: destroy the shifted tail, then rethrow.
+                    ext_005572D0(self, 0u, pos + cbytes, oldEnd + cbytes);
+                    ext_006A6DD2(nullptr, nullptr);
+                }
+                lift_field<std::uint8_t*>(self, 0x08) = oldEnd + cbytes;
+                ext_00576260(pos, oldEnd, tmp);
+            } else {
+                const std::size_t cbytes = static_cast<std::size_t>(count) * kElemSize;
+                std::uint8_t* const src = oldEnd - cbytes;
+                lift_field<std::uint8_t*>(self, 0x08) =
+                    static_cast<std::uint8_t*>(ext_00578020(self, src, oldEnd, oldEnd));
+                ext_00576D50(pos, src, oldEnd);
+                ext_00576260(pos, pos + cbytes, tmp);
+            }
+        }
+    }
+
+    ext_00553FF0(tmp);
+}
+} // namespace lift_00578150
