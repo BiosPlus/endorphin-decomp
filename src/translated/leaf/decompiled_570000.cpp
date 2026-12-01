@@ -11224,3 +11224,36 @@ void fn_005764F0(void* self, void* child, void* registry) {
     ext_00575FB0(self, child, registry);
 }
 } // namespace lift_005764F0
+
+// [0x005777D0] sub_005777D0 (196 bytes)
+namespace lift_005777D0 {
+extern int32_t ext_005771F0(void* registry);
+extern void* ext_005551E0(void* self, uint32_t mode);
+extern void* ext_006A5C62(uint32_t size);
+extern void* ext_0055DDE0(void* self);
+extern void ext_00574A30(void* self, void* obj, void* registry);
+extern void ext_005EE9A0(void* self, void* child);
+extern void ext_005764F0(void* self, void* child, void* registry);
+
+// @name Container::createAndAttachChild
+// @class Container
+// @summary Creates a transform-limits or 0x2f8-byte child object based on registry count, initializes its fields, attaches it to parentNode, and configures it.
+// @field Container +0x414 uint32_t field_0x414
+void* fn_005777D0(void* self, void* parentNode, void* registry) {
+    void* obj = nullptr;
+    if (ext_005771F0(registry) > 0) {
+        obj = ext_005551E0(self, 1);
+    } else {
+        void* mem = ext_006A5C62(0x2f8);
+        obj = (mem != nullptr) ? ext_0055DDE0(mem) : nullptr;
+        lift_field<uint8_t>(obj, 0x148) = 0;
+    }
+
+    lift_field<uint32_t>(obj, 0x18c) = lift_field<uint32_t>(self, 0x414);
+    ext_00574A30(self, obj, registry);
+    ext_005EE9A0(parentNode, obj);
+    ext_005764F0(self, obj, registry);
+
+    return obj;
+}
+} // namespace lift_005777D0

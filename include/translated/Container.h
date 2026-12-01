@@ -113,7 +113,8 @@ struct Container_Fields {
     // +0xD0  void**                   children  (evidence: 0x00784110, 0x00784160)
     // +0x214 uint32_t*                field_0x214  (evidence: 0x007AF580)
     // +0x218 int32_t                  field_0x218  (evidence: 0x007AF580)
-    // +0x414 void*                    childOwner  (evidence: 0x00574AE0)
+    // +0x414 void*                    childOwner  (evidence: 0x00574AE0) // CONFLICT: multiple definitions at +0x414
+    // +0x414 uint32_t                 field_0x414  (evidence: 0x005777D0) // CONFLICT: multiple definitions at +0x414
     // +0x980 uint32_t                 vecProxy  (evidence: 0x004E1DC0)
     // +0x984 uint32_t**               vecFirst  (evidence: 0x004E1DC0)
     // +0x988 uint32_t**               vecLast  (evidence: 0x004E1DC0)
