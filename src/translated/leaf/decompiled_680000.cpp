@@ -8076,3 +8076,102 @@ void fn_00686830(void* self, void* sret_unused, void* pos, uint32_t count, const
     cap = advanceElems(newBuf, static_cast<ptrdiff_t>(newCap));
 }
 } // namespace lift_00686830
+
+// [0x006826D0] sub_006826D0 (334 bytes)
+namespace lift_006826D0 {
+// Known callee 0x006A0670: Unknown::zeroFields4_8_C (Zeroes the dwords at this+0x4, this+0x8 and this+0xC, and returns this.)
+extern void* ext_006A0670(void* self);
+// Known callee 0x00698E60: VectorU8::decodeFromBase64String (Resizes a uint8_t vector to str.size()-1 and decodes custom base64 from str into it)
+extern void ext_00698E60(void* self, const void* str);
+// Callee 0x00698A90 (22B, unnamed): thiscall, one stack pointer argument, returns a count in eax.
+extern uint32_t ext_00698A90(void* self, uint32_t* out);
+// Known callee 0x004DA180: Unknown::resizeStringVector (Resizes a vector of 28-byte std::string elements to n: grows by inserting n-size copies of val before end via ext_0040E8D0 when n > size, shrinks via ext_00406510 when n < size, no-op otherwise; then destroys the string val via the IAT dtor slot.)
+extern void ext_004DA180(void* self, uint32_t n);
+// Known callee 0x00698AD0: ByteVector::readString (Reads a null-terminated string at *offset_ptr into sret and advances *offset_ptr past it.)
+extern void* ext_00698AD0(void* self, void* sret, uint32_t* offset_ptr);
+// Known callee 0x00674150: StringMapTree::findOrInsertValue (Looks up key via lowerBound; if absent or key < found node, inserts it with the node as hint and returns a pointer to the mapped value (node+0x28).)
+extern void* ext_00674150(void* self, const void* key);
+// Callee 0x00436F30 (42B, unnamed): thiscall, no stack arguments; cleanup of the object at frame+0x18.
+extern void ext_00436F30(void* self);
+extern int mem_00924FE8;  // MSVCP80 std::string::basic_string() (thiscall)
+extern int mem_00925134;  // MSVCR80 _invalid_parameter_noinfo
+extern int mem_00924FDC;  // MSVCP80 std::string::operator=(const string&) (thiscall)
+extern int mem_00924FF4;  // MSVCP80 std::string::~basic_string() (thiscall)
+
+// @name Unknown::decodeStringTable_006826D0
+// @class Unknown
+// @summary Base64-decodes str into a byte buffer, reads a count and that many strings from it into self's string vector (self+0x10), and maps each stored string to its index in the StringMapTree at self+0x04.
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x18 uint32_t field_0x18
+
+namespace {
+
+using CtorFn = void (*)(void*);
+using AssignFn = void* (*)(void*, const void*);
+using NoArgFn = void (*)();
+
+// Calls the MSVCR80 _invalid_parameter_noinfo through its IAT slot.
+inline void invalid_parameter_noinfo() {
+    (*reinterpret_cast<NoArgFn*>(&mem_00925134))();
+}
+
+// Element address for vec[i] on a 28-byte-element vector whose proxy-based
+// begin/end pointers live at self+0x14 / self+0x18. Mirrors the bounds check
+// the asm performs before each access; a failing check calls the invalid-parameter
+// handler and then continues with the computed address, as the asm does.
+inline uint8_t* elem_at(void* self, int32_t i) {
+    const uint32_t begin = lift_field<uint32_t>(self, 0x14);
+    const uint32_t end = lift_field<uint32_t>(self, 0x18);
+    const int32_t size = static_cast<int32_t>(end - begin) / 28;
+    if (begin == 0 || !(static_cast<uint32_t>(i) < static_cast<uint32_t>(size))) {
+        invalid_parameter_noinfo();
+    }
+    return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(begin + static_cast<uint32_t>(i) * 28u));
+}
+
+} // namespace
+
+void fn_006826D0(void* self, const void* str) {
+    // Stack frame of the original function. fr+0x00 is the temporary string
+    // constructed before the loop, fr+0x10 the readString offset, fr+0x18 the
+    // reader object, fr+0x28 the per-string temporary, fr+0x30 the count, and
+    // fr+0x3C the decoded byte vector.
+    alignas(8) uint8_t fr[0x80] = {};
+    uint8_t* const P = fr;
+    uint8_t* const decoded = fr + 0x3C;
+
+    ext_006A0670(decoded);
+    ext_00698E60(decoded, str);
+
+    lift_field<uint32_t>(fr, 0x30) = 0;
+    const uint32_t count = ext_00698A90(fr + 0x38, reinterpret_cast<uint32_t*>(fr + 0x30));
+    lift_field<uint32_t>(fr, 0x30) = count;
+
+    (*reinterpret_cast<CtorFn*>(&mem_00924FE8))(P);
+
+    ext_004DA180(static_cast<uint8_t*>(self) + 0x10, count);
+
+    if (static_cast<int32_t>(count) > 0) {
+        void* const map = static_cast<uint8_t*>(self) + 0x04;
+        int32_t i = 0;
+        do {
+            void* const tmp = ext_00698AD0(fr + 0x18, fr + 0x28, reinterpret_cast<uint32_t*>(fr + 0x10));
+
+            // vec[i] = *tmp
+            uint8_t* const dst = elem_at(static_cast<uint8_t*>(self) + 0x10, i);
+            (*reinterpret_cast<AssignFn*>(&mem_00924FDC))(dst, tmp);
+
+            // destroy the per-string temporary
+            (*reinterpret_cast<CtorFn*>(&mem_00924FF4))(fr + 0x28);
+
+            // map[vec[i]] = i
+            uint8_t* const key = elem_at(static_cast<uint8_t*>(self) + 0x10, i);
+            *static_cast<uint32_t*>(ext_00674150(map, key)) = static_cast<uint32_t>(i);
+
+            ++i;
+        } while (i < lift_field<int32_t>(fr, 0x14));
+    }
+
+    ext_00436F30(fr + 0x18);
+}
+} // namespace lift_006826D0
