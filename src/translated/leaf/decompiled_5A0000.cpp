@@ -9031,3 +9031,149 @@ void fn_005A1530(void* self, void* arg0) {
     }
 }
 } // namespace lift_005A1530
+
+// [0x005AEF00] sub_005AEF00 (804 bytes)
+namespace lift_005AEF00 {
+// Known callee 0x00674150: StringMapTree::findOrInsertValue (returns pointer to mapped value slot)
+extern void* ext_00674150(void* self, const void* key);
+// Known callee 0x005AC8C0: TreeConstIterator::operator++ (advances *iter in place)
+extern void ext_005AC8C0(void* iter);
+// Known callee 0x005ADE30: std::_Tree_std_string::erase (self = tree, out = iterator result slot)
+extern void* ext_005ADE30(void* self, void* out_iter, void* it_node, void* it_cur);
+// Known callee 0x005AC3D0: swapPairedSubstring (ecx = self, copies src string into dst and swaps paired substring)
+extern void* ext_005AC3D0(void* self, void* dst_str, const void* src_str);
+// IAT slots (MSVCP80): std::string copy-ctor and dtor
+extern uintptr_t mem_00924FE0;
+extern uintptr_t mem_00924FF4;
+// IAT slot (MSVCR80): _invalid_parameter_noinfo (iterator debug checks; no-op in release)
+extern uintptr_t mem_00925134;
+
+namespace {
+
+// Guest 32-bit word at base+off.
+inline uint32_t w32(const void* base, ptrdiff_t off) {
+    return lift_field<uint32_t>(base, off);
+}
+
+// Guest 32-bit address -> host pointer, and back.
+inline void* gp(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+inline uint32_t gu(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+// Tree iterator layout: {node, cur}, advanced by ext_005AC8C0.
+struct TreeIter {
+    uint32_t node;
+    uint32_t cur;
+};
+
+// Iterator sanity check from the original: fires when node is null or not the tree itself.
+inline void checkIterNode(uint32_t node, uint32_t tree) {
+    if (node == 0 || node != tree) {
+        reinterpret_cast<void (*)()>(mem_00925134)();
+    }
+}
+
+// True if value appears in the vector of 4-byte elements at `vec` (begin @+4, end @+8).
+bool vecContains(const void* vec, uint32_t value) {
+    uint32_t first = w32(vec, 0x4);
+    uint32_t last = w32(vec, 0x8);
+    for (uint32_t p = first; p != last; p += 4) {
+        if (w32(gp(p), 0) == value) {
+            return true;
+        }
+    }
+    return false;
+}
+
+} // namespace
+
+// @name Unknown::pruneTreesByIdList_005AEF00
+// @class Unknown
+// @summary Walks two string-keyed trees (a1, a2); each node's mapped object id (and the id from its +0x94 link, or the swapped-substring id for a2) is checked against an id list from self->+0x214; nodes whose ids are absent are erased from the tree.
+// @field Unknown +0x5c StringMapTree stringMap
+// @field Unknown +0x214 void* idListProvider
+void fn_005AEF00(void* self, void* a1, void* a2) {
+    void* stringMap = static_cast<uint8_t*>(self) + 0x5c;
+
+    // list = self->idListProvider->vtbl[3]()
+    void* provider = gp(w32(self, 0x214));
+    void** pvt = *reinterpret_cast<void***>(provider);
+    auto getList = reinterpret_cast<void* (*)(void*)>(pvt[3]);
+    void* list = getList(provider);
+
+    // Pass 1: a1 tree. Keep node if its id (or its +0x94 link) is in list; else erase it.
+    {
+        const uint32_t head = w32(a1, 0x4);
+        TreeIter it{ gu(a1), w32(gp(head), 0) };
+        while (it.cur != head) {
+            uint32_t node = it.cur;
+            checkIterNode(it.node, gu(a1));
+            void* ret = ext_00674150(stringMap, gp(node + 0xc));
+            uint32_t O = w32(ret, 0);
+            bool keep = vecContains(list, O);
+            if (!keep) {
+                uint32_t K = w32(gp(O), 0x94);
+                keep = vecContains(list, K);
+            }
+            if (keep) {
+                ext_005AC8C0(&it);
+                continue;
+            }
+            TreeIter pre = it;
+            ext_005AC8C0(&it);
+            uint32_t out_iter[4] = {0, 0, 0, 0};
+            ext_005ADE30(a1, out_iter, gp(pre.node), gp(pre.cur));
+        }
+    }
+
+    // Pass 2: a2 tree. Copy each node key, resolve its id via the string map after a
+    // swapped-substring transform; erase the node if that id is present in list, else keep it.
+    {
+        using CopyFn = void (*)(void* self_str, const void* src);
+        using DtorFn = void (*)(void* self_str);
+        auto copyStr = reinterpret_cast<CopyFn>(mem_00924FE0);
+        auto dtorStr = reinterpret_cast<DtorFn>(mem_00924FF4);
+
+        const uint32_t head = w32(a2, 0x4);
+        TreeIter it{ gu(a2), w32(gp(head), 0) };
+        while (it.cur != head) {
+            uint32_t node = it.cur;
+            checkIterNode(it.node, gu(a2));
+
+            alignas(8) uint8_t T1[0x18];   // copy of node key
+            alignas(8) uint8_t T3[0x18];   // object's virtual string output
+            alignas(8) uint8_t T30[0x18];  // swapped string
+
+            copyStr(T1, gp(node + 0xc));
+            void* ret = ext_00674150(stringMap, T1);
+            uint32_t O = w32(ret, 0);
+
+            void* K = gp(w32(gp(O), 0x94));
+            void** kvt = *reinterpret_cast<void***>(K);
+            auto getStr = reinterpret_cast<void (*)(void*, void*)>(kvt[3]);
+            getStr(K, T3);
+
+            ext_005AC3D0(self, T30, T3);
+            void* ret2 = ext_00674150(stringMap, T30);
+            uint32_t O2 = w32(ret2, 0);
+
+            bool found = vecContains(list, O2);
+            if (found) {
+                TreeIter pre = it;
+                ext_005AC8C0(&it);
+                uint32_t out_iter[4] = {0, 0, 0, 0};
+                ext_005ADE30(a2, out_iter, gp(pre.node), gp(pre.cur));
+            } else {
+                ext_005AC8C0(&it);
+            }
+
+            dtorStr(T30);
+            dtorStr(T3);
+            dtorStr(T1);
+        }
+    }
+}
+} // namespace lift_005AEF00

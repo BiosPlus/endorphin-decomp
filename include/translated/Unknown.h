@@ -2504,6 +2504,7 @@ struct Unknown_Fields {
     // +0x5C  void*                    owned_obj  (evidence: 0x0053C9A0) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  void*                    ptr_0x5C  (evidence: 0x0043E800) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  float                    rangeMin  (evidence: 0x00514E00) // CONFLICT: multiple definitions at +0x5C
+    // +0x5C  StringMapTree            stringMap  (evidence: 0x005AEF00) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  uint8_t                  string_map_tree  (evidence: 0x005AF230) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  void*                    sub5C  (evidence: 0x0052F890) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  uint8_t                  subobj_0x5C  (evidence: 0x00448460) // CONFLICT: multiple definitions at +0x5C
@@ -4732,6 +4733,7 @@ struct Unknown_Fields {
     // +0x214 uint32_t                 field_0x214  (evidence: 0x004D9880, 0x004D9D70, 0x004D9DF0, 0x004D9F50, 0x005AFB30) // CONFLICT: multiple definitions at +0x214
     // +0x214 uint8_t                  field_0x214  (evidence: 0x00564F10, 0x005D1020, 0x005D1200, 0x007100F0) // CONFLICT: multiple definitions at +0x214
     // +0x214 void*                    field_0x214  (evidence: 0x004DA310) // CONFLICT: multiple definitions at +0x214
+    // +0x214 void*                    idListProvider  (evidence: 0x005AEF00) // CONFLICT: multiple definitions at +0x214
     // +0x214 uint8_t                  range_0x214  (evidence: 0x004A7870) // CONFLICT: multiple definitions at +0x214
     // +0x218 void* subobject218 (initialized via ext_0040F0B0)  (evidence: 0x00464BE0) // CONFLICT: multiple definitions at +0x218
     // +0x218 double                   field_0x218  (evidence: 0x00791400) // CONFLICT: multiple definitions at +0x218
