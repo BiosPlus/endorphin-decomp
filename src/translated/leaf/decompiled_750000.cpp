@@ -4514,3 +4514,204 @@ void __thiscall fn_00757830(void* self, void* arg1) {
     ext_006D2160(arr1);
 }
 } // namespace lift_00757830
+
+// [0x00753CA0]
+namespace lift_00753CA0 {
+// @name ObjLoader::parseGroupBlock_00753CA0
+// @class ObjLoader
+// @summary Parses a group/face/element block from the stream, looking up or registering vertex and index arrays in the maps, parsing elements, and appending face indices.
+// @field ObjLoader +0x128 SortedArray materialMap
+
+
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void __cdecl ext_006A5C5C(void* ptr);
+extern uint8_t __thiscall ext_007515F0(void* self, int32_t* outType, char* outBuf);
+extern uint32_t __thiscall ext_00782E70(void* self, uint32_t key, int32_t* outIndex);
+extern bool __stdcall ext_00754760(const char* key, void* map1, void* map2);
+extern uint8_t __thiscall ext_00754200(void* self, void* vertexArray, void* indexArray, int32_t startVertexIdx, int32_t matId);
+extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+
+extern void* mem_0092521C;
+
+typedef int32_t (__cdecl *sscanf_fn)(const char*, const char*, ...);
+
+void __thiscall fn_00753CA0(void* self, void* map1, void* map2) {
+    char* buf1 = (char*)ext_006A5C62(0x4d8);
+    char* buf2 = (char*)ext_006A5C62(0x4d8);
+
+    int32_t tokenType = 0;
+    int32_t matId = 0;
+    int32_t elemType = 0;
+    int32_t unused24 = 0;
+    int32_t unused28 = 0;
+    int32_t unused2c = 0;
+
+    if (!ext_007515F0(self, &tokenType, buf1)) {
+        ext_006A5C5C(buf1);
+        ext_006A5C5C(buf2);
+        return;
+    }
+
+    sscanf_fn sscanf_ptr = (sscanf_fn)mem_0092521C;
+    while (tokenType != 0) {
+        switch (tokenType) {
+            case 8: {
+                char* dst = buf2;
+                const char* src = buf1;
+                while ((*dst++ = *src++) != '\0') {}
+                break;
+            }
+            case 0x35:
+                sscanf_ptr(buf1, (const char*)0x00aae640, &unused2c);
+                break;
+            case 0x36:
+                sscanf_ptr(buf1, (const char*)0x00aa86a4, &matId);
+                break;
+            case 0x37:
+                sscanf_ptr(buf1, (const char*)0x00aa86a4, &elemType);
+                break;
+            case 0x38:
+                sscanf_ptr(buf1, (const char*)0x00aa86a4, &unused24);
+                break;
+            case 0x39:
+                sscanf_ptr(buf1, (const char*)0x00aa86a4, &unused28);
+                break;
+            default:
+                break;
+        }
+        if (!ext_007515F0(self, &tokenType, buf1)) {
+            ext_006A5C5C(buf1);
+            ext_006A5C5C(buf2);
+            return;
+        }
+    }
+
+    if (matId == 0) {
+        int32_t val = (int32_t)ext_00782E70((uint8_t*)self + 0x128, (uint32_t)(uintptr_t)buf2, nullptr);
+        matId = (val < 0) ? -val : val;
+    }
+
+    uint32_t* vertexArray = (uint32_t*)(uintptr_t)ext_00782E70(map1, (uint32_t)(uintptr_t)buf2, nullptr);
+    if (!vertexArray) {
+        ext_00754760(buf2, map1, map2);
+        vertexArray = (uint32_t*)(uintptr_t)ext_00782E70(map1, (uint32_t)(uintptr_t)buf2, nullptr);
+    }
+
+    uint32_t* indexArray = (uint32_t*)(uintptr_t)ext_00782E70(map2, (uint32_t)(uintptr_t)buf2, nullptr);
+    int32_t startVertexIdx = (int32_t)vertexArray[0];
+
+    const char* s1 = buf1;
+    const char* s2 = (const char*)0x00aae870;
+    while (*s1 && *s1 == *s2) {
+        ++s1;
+        ++s2;
+    }
+    if ((uint8_t)*s1 == (uint8_t)*s2) {
+        while (ext_00754200(self, vertexArray, indexArray, startVertexIdx, matId)) {
+        }
+    }
+
+    if (elemType == 9) {
+        int32_t count = (int32_t)vertexArray[0];
+        int32_t val = 3;
+        ext_006D2170(indexArray, (int32_t)indexArray[0], &val);
+        ext_006D2170(indexArray, (int32_t)indexArray[0], &matId);
+        ext_006D2170(indexArray, (int32_t)indexArray[0], &startVertexIdx);
+        val = count - 1;
+        ext_006D2170(indexArray, (int32_t)indexArray[0], &val);
+        ext_006D2170(indexArray, (int32_t)indexArray[0], &startVertexIdx);
+    }
+
+    ext_006A5C5C(buf1);
+    ext_006A5C5C(buf2);
+}
+} // namespace lift_00753CA0
+
+// [0x00753F70]
+namespace lift_00753F70 {
+// @name ObjLoader::parseObjectBlock_00753F70
+// @class ObjLoader
+// @summary Parses a tagged block from the stream, reads vertex/index counts, and delegates element parsing.
+
+
+extern void* ext_006A5C62(uint32_t size);
+extern void ext_006A5C5C(void* ptr);
+extern uint8_t __thiscall ext_007515F0(void* self, uint32_t* outTag, char* outBuf);
+extern int32_t __thiscall ext_00782E70(void* self, const char* key, int32_t* outIndex);
+extern uint8_t __thiscall ext_00754200(void* self, void* arg1, void* arg2, int32_t arg3, int32_t arg4);
+extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+
+typedef int (__cdecl *sscanf_fn_t)(const char*, const char*, ...);
+extern sscanf_fn_t mem_0092521C;
+
+void __thiscall fn_00753F70(void* self, int32_t* arg1, void* arg2) {
+    char* buf1 = (char*)ext_006A5C62(0x4d8);
+    char* buf2 = (char*)ext_006A5C62(0x4d8);
+
+    int32_t var_10 = 0;
+    uint32_t tag = 0;
+    int32_t var_20 = 0;
+    int32_t var_24 = 0;
+    int32_t var_28 = 0;
+    int32_t var_2c = 0;
+
+    if (ext_007515F0(self, &tag, buf1)) {
+        sscanf_fn_t sscanf_fn = mem_0092521C;
+        do {
+            switch (tag) {
+                case 0x08:
+                    std::strcpy(buf2, buf1);
+                    break;
+                case 0x09:
+                    sscanf_fn(buf1, (const char*)0xaae640, &var_2c);
+                    break;
+                case 0x0a:
+                    sscanf_fn(buf1, (const char*)0xaa86a4, &var_10);
+                    break;
+                case 0x0b:
+                    sscanf_fn(buf1, (const char*)0xaa86a4, &var_20);
+                    break;
+                case 0x0c:
+                    sscanf_fn(buf1, (const char*)0xaa86a4, &var_24);
+                    break;
+                case 0x0d:
+                    sscanf_fn(buf1, (const char*)0xaa86a4, &var_28);
+                    break;
+                default:
+                    break;
+            }
+            if (tag == 0) {
+                if (var_10 == 0) {
+                    int32_t idx = ext_00782E70((uint8_t*)self + 0x128, buf2, nullptr);
+                    var_10 = idx < 0 ? -idx : idx;
+                }
+                int32_t elem0 = *arg1;
+                if (std::strcmp(buf1, (const char*)0xaae870) == 0) {
+                    while (ext_00754200(self, arg1, arg2, elem0, var_10)) {
+                    }
+                }
+                if (var_20 == 9) {
+                    int32_t val = 3;
+                    int32_t count = *(int32_t*)arg2;
+                    int32_t orig_elem0 = *arg1;
+                    ext_006D2170(arg2, count, &val);
+                    val = var_10;
+                    ext_006D2170(arg2, *(int32_t*)arg2, &val);
+                    val = 0;
+                    ext_006D2170(arg2, *(int32_t*)arg2, &val);
+                    val = orig_elem0 - 1;
+                    ext_006D2170(arg2, *(int32_t*)arg2, &val);
+                    val = 0;
+                    ext_006D2170(arg2, *(int32_t*)arg2, &val);
+                }
+                ext_006A5C5C(buf1);
+                ext_006A5C5C(buf2);
+                return;
+            }
+        } while (ext_007515F0(self, &tag, buf1));
+    }
+
+    ext_006A5C5C(buf1);
+    ext_006A5C5C(buf2);
+}
+} // namespace lift_00753F70
