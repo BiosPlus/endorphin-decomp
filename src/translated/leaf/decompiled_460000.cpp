@@ -8549,3 +8549,28 @@ void __thiscall fn_0046A020(void* self) {
     release_if(lift_field<uint32_t>(esi, 0x14), 0x00);
 }
 } // namespace lift_0046A020
+
+// [0x004652F0] sub_004652F0 (55 bytes)
+namespace lift_004652F0 {
+// Known callee 0x004651F0: confirmCloseOrSave_004651F0 (Prompts the user to save unsaved changes before closing when enabled, returning true if closing may proceed.)
+extern int ext_004651F0(void* self);
+// Known callee 0x00439FD0: MenuManager::refreshAcceleratorTable (Rebuilds the accelerator table when the bound key set changed; updates menu shortcuts on success, otherwise throws.)
+extern void ext_00439FD0(void* self);
+// Known callee 0x006A69CA: thunk_MFC80_ord_4744 (IAT jump thunk forwarding to MFC80!ord_4744.)
+extern int ext_006A69CA(void* self, uint32_t arg);
+extern int mem_00ACDB40;
+
+// @name Unknown::beginCloseWithStatus_004652F0
+// @class Unknown
+// @summary Prompts to save unsaved changes before closing; if closing may proceed, refreshes the accelerator table, sets field +0xB4 to 2, and forwards the argument to the MFC80 thunk.
+// @field Unknown +0xB4 DWORD field_0xB4
+int fn_004652F0(void* self, uint32_t arg) {
+    if (!ext_004651F0(self)) {
+        return 0;
+    }
+    void* mgr = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00ACDB40)));
+    ext_00439FD0(mgr);
+    lift_field<DWORD>(self, 0xB4) = 2;
+    return ext_006A69CA(self, arg);
+}
+} // namespace lift_004652F0

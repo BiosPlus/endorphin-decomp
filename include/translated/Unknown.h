@@ -3160,6 +3160,7 @@ struct Unknown_Fields {
     // +0xB4  void*                    configPtr  (evidence: 0x00755D70, 0x007752E0) // CONFLICT: multiple definitions at +0xB4
     // +0xB4  void* field_0xB4 (sub-object passed as self to ext_006D3530)  (evidence: 0x006F9A10) // CONFLICT: multiple definitions at +0xB4
     // +0xB4  uint32_t                 field_0x0b4  (evidence: 0x007EFF60, 0x007F0160) // CONFLICT: multiple definitions at +0xB4
+    // +0xB4  DWORD                    field_0xB4  (evidence: 0x004652F0) // CONFLICT: multiple definitions at +0xB4
     // +0xB4  float                    field_0xB4  (evidence: 0x0063D970, 0x0063DDF0) // CONFLICT: multiple definitions at +0xB4
     // +0xB4  int32_t                  field_0xB4  (evidence: 0x00465290, 0x004652C0, 0x007D6CF0) // CONFLICT: multiple definitions at +0xB4
     // +0xB4  uint32_t                 field_0xB4  (evidence: 0x004605F0, 0x0072D520, 0x007554F0) // CONFLICT: multiple definitions at +0xB4
