@@ -10792,3 +10792,27 @@ void __cdecl fn_007B2CD0(void** chunkPtr) {
 }
 } // namespace lift_007B2CD0
 } // namespace lift_007B2CD0
+
+// [0x007B24C0]
+namespace lift_007B24C0 {
+extern void ext_007B2C20(void** slot);
+extern void* ext_007B3380(void* node);
+extern char* ext_007B2480(const char* src);
+extern void ext_007B2E50(void* list, void* node);
+extern void ext_007B2BD0(void* list, const char* name);
+
+// @name insert3dsNodeB010
+// @summary Allocates a 0xB010 3DS chunk node, initializes its data fields, inserts it into a sorted list, and adds a 0x80F0 child chunk.
+void fn_007B24C0(const char* name, uint16_t field4, uint16_t field6, const char* childName, void* list) {
+    void* node = nullptr;
+    ext_007B2C20(&node);
+    *reinterpret_cast<uint32_t*>(node) = 0xB010;
+    void* data = ext_007B3380(node);
+    *reinterpret_cast<char**>(data) = ext_007B2480(name);
+    *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(data) + 4) = field4;
+    *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(data) + 6) = field6;
+    *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(data) + 8) = 0xFFFF;
+    ext_007B2E50(list, node);
+    ext_007B2BD0(node, childName);
+}
+} // namespace lift_007B24C0
