@@ -3874,3 +3874,73 @@ void __thiscall fn_004D9880(void* self, uint8_t flag) {
     }
 }
 } // namespace lift_004D9880
+
+// [0x004DA180]
+namespace lift_004DA180 {
+// Callees (direct calls, names from CALLEES).
+extern void ext_0040E8D0(void* self, uint32_t hiddenArg0, uint8_t* pos, uint32_t count, const void* value);
+extern uint32_t ext_00406510(void* self, void* out, const void* a2, const void* a3, const void* a4, const void* a5);
+
+// IAT slots (see RDATA_CONSTANTS / disassembly).
+extern uint32_t mem_00925134;  // IAT slot for MSVCR80!_invalid_parameter_noinfo
+extern uint32_t mem_00924FF4;  // IAT slot for MSVCP80 std::basic_string<char> dtor (thiscall)
+
+// 28-byte (0x1C) std::string passed by value on the stack (MSVC 8 layout).
+struct Str28 {
+    uint8_t bytes[28];
+};
+
+// @name Unknown::resizeStringVector
+// @class Unknown
+// @summary Resizes a vector of 28-byte std::string elements to n: grows by inserting n-size copies of val before end via ext_0040E8D0 when n > size, shrinks via ext_00406510 when n < size, no-op otherwise; then destroys the string val via the IAT dtor slot.
+// @field Unknown +0x04 uint8_t* begin
+// @field Unknown +0x08 uint8_t* end
+void fn_004DA180(void* self, uint32_t n, Str28 val) {
+    auto invalid_parameter = []() {
+        reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+    };
+
+    uint8_t* const begin = lift_field<uint8_t*>(self, 0x04);
+    uint8_t* const end   = lift_field<uint8_t*>(self, 0x08);
+
+    const uint32_t size = (begin != nullptr)
+        ? static_cast<uint32_t>(static_cast<int32_t>(end - begin) / 28)
+        : 0u;
+
+    if (n > size) {
+        // Grow path: insert (n - size) copies of val before end.
+        if (begin > end) {
+            invalid_parameter();
+        }
+        ext_0040E8D0(self,
+                     static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)),
+                     end,
+                     n - size,
+                     &val);
+    } else if (begin != nullptr && n < size) {
+        // Shrink path: erase the tail beyond n elements.
+        if (begin > end) {
+            invalid_parameter();
+        }
+
+        uint8_t* const newpos = begin + static_cast<size_t>(n) * 28u;
+        if (newpos > end || newpos < begin) {
+            invalid_parameter();
+        }
+
+        uint32_t out_pair[2] = {0u, 0u};
+        ext_00406510(self,
+                     out_pair,
+                     self,
+                     newpos,
+                     self,
+                     end);
+    }
+
+    // Destroy the local string copy (MSVCP80 basic_string dtor via IAT slot).
+    auto string_dtor = []() {
+        reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00924FF4))();
+    };
+    string_dtor();
+}
+} // namespace lift_004DA180
