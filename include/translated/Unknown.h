@@ -2950,7 +2950,7 @@ struct Unknown_Fields {
     // +0xA4  std::string              field_0xa4  (evidence: 0x00507380, 0x00526BE0) // CONFLICT: multiple definitions at +0xA4
     // +0xA4  uint32_t                 field_0xa4  (evidence: 0x004E7F30, 0x00648370, 0x00648A20, 0x007C5760, 0x007C8F80, 0x007C9950) // CONFLICT: multiple definitions at +0xA4
     // +0xA4  uint8_t                  field_0xa4  (evidence: 0x0043DCF0, 0x0043EAA0, 0x006744B0, 0x006B0770, 0x007DDF30) // CONFLICT: multiple definitions at +0xA4
-    // +0xA4  void*                    field_0xa4  (evidence: 0x00486520, 0x00647CE0, 0x00647D60) // CONFLICT: multiple definitions at +0xA4
+    // +0xA4  void*                    field_0xa4  (evidence: 0x00486520, 0x00647CE0, 0x00647D60, 0x00648020) // CONFLICT: multiple definitions at +0xA4
     // +0xA4  uint8_t                  field_0xa4[4]  (evidence: 0x006B06A0) // CONFLICT: multiple definitions at +0xA4
     // +0xA4  HWND                     hwnd  (evidence: 0x004030F0, 0x0040BE90, 0x0040C330) // CONFLICT: multiple definitions at +0xA4
     // +0xA4  uint32_t                 hwnd  (evidence: 0x004030F0, 0x0040BE90, 0x0040C300) // CONFLICT: multiple definitions at +0xA4

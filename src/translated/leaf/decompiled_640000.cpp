@@ -7829,3 +7829,42 @@ void __thiscall fn_006457F0(void* self, const void* src) {
     ext_00645670(self, angles);
 }
 } // namespace lift_006457F0
+
+// [0x00648020] sub_00648020 (243 bytes)
+namespace lift_00648020 {
+// Known callee 0x0067E310: computeRelativeMotion_0067E310 (Writes rotation vector between two Matrix4 frames into outRot and the row-3 translation delta, scaled by 1/scale, into outDelta.)
+extern void ext_0067E310(float* outDelta, float* outRot, void* objB, void* objA, float scale);
+// Callee 0x007C62E0 (35B, unlifted): receives the object pointer and the rotation vector.
+extern void ext_007C62E0(uintptr_t obj, float x, float y, float z);
+// Known callee 0x007C62B0: set_vec3_0xb0 (Store three float values into object fields at offsets 0xb0, 0xb4, and 0xb8)
+extern void ext_007C62B0(uintptr_t obj, float a1, float a2, float a3);
+extern double mem_0092A280;  // 0.01
+
+// @name Unknown::applyBlendedRelativeMotion_00648020
+// @class Unknown
+// @summary Computes relative motion between two frames, scales it by blend when blend < 0.99, then writes rotation via ext_007C62E0 and delta via set_vec3 into the object held at this+0xa4.
+// @field Unknown +0xa4 void* field_0xa4
+void fn_00648020(void* self, void* objB, void* objA, float scale, float blend) {
+    float rot[3] = {0.0f, 0.0f, 0.0f};    // outRot
+    float delta[3] = {0.0f, 0.0f, 0.0f};  // outDelta
+    ext_0067E310(delta, rot, objB, objA, scale);
+
+    // if (1 - blend > 0.01) scale rotation and delta by blend
+    if (1.0 - static_cast<double>(blend) > mem_0092A280) {
+        delta[0] *= blend;
+        delta[1] *= blend;
+        delta[2] *= blend;
+        rot[0] *= blend;
+        rot[1] *= blend;
+        rot[2] *= blend;
+    }
+
+    // obj = *(uint32_t*)(*(void**)(self + 0xa4))
+    uintptr_t obj = lift_field<uint32_t>(lift_field<void*>(self, 0xa4), 0);
+    ext_007C62E0(obj, rot[0], rot[1], rot[2]);
+
+    // Re-read after the call, as the original does.
+    obj = lift_field<uint32_t>(lift_field<void*>(self, 0xa4), 0);
+    ext_007C62B0(obj, delta[0], delta[1], delta[2]);
+}
+} // namespace lift_00648020
