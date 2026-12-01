@@ -5649,3 +5649,40 @@ void fn_007DAED0(void* a1, float* m, float* a3, float* a4) {
     }
 }
 } // namespace lift_007DAED0
+
+// [0x007DAFF0] sub_007DAFF0 (106 bytes)
+namespace lift_007DAFF0 {
+// Known callee 0x007D5AE0: loadDwordFromPtrArg (Returns the 32-bit value stored at the address passed as the first (cdecl) argument.)
+extern uint32_t ext_007D5AE0(void* p);
+// Known callee 0x007D48A0: ReturnZeroWord (Returns zero in the low 16 bits of the result register (xor ax, ax; ret).)
+extern uint16_t ext_007D48A0();
+// Known callee 0x007DAED0: Unknown::projectNearestVertexPair_007DAED0 (For the 3 columns of the 4x4 float matrix m, queries the nearest vertex for (column) and (negated column) via the Unknown at a1+0x10, stores the two results into a4[i] and a3[i], then folds the row-3 terms and a1+0x38 into a3 and a4.)
+extern void ext_007DAED0(void* a1, float* m, float* a3, float* a4);
+// Known callee 0x007CA280: Vec3ComponentMinNanToA (Componentwise select of three floats: out[i] = (a[i] > b[i]) ? b[i] : a[i]; ties and unordered (NaN) pick a.)
+extern void ext_007CA280(float* a, const float* b);
+// Known callee 0x007CB8D0: vec3_ComponentwiseMax (Stores componentwise max of two float[3] vectors (a at edx, b at ecx) into out (esi); NaN in b yields b.)
+extern void ext_007CB8D0(const float* a, const float* b, float* out);
+
+// @name ProjectVertexPairAndSelect_007DAFF0
+// @summary Loads the Unknown pointer from a1, projects nearest-vertex pairs into a1+0x08 and a1+0x14, and, when a2 is non-null, refines a1+0x14 with a second projection. Always returns 1.
+uint32_t fn_007DAFF0(void* a1, float* a2) {
+    const uint32_t unknownBits = ext_007D5AE0(a1);
+    void* unknown = reinterpret_cast<void*>(static_cast<uintptr_t>(unknownBits));
+
+    // ReturnZeroWord's result (low 16 bits zero) is passed as the matrix pointer m.
+    float* m0 = reinterpret_cast<float*>(static_cast<uintptr_t>(ext_007D48A0()));
+
+    float* a3 = &lift_field<float>(a1, 0x08);
+    float* a4 = &lift_field<float>(a1, 0x14);
+    ext_007DAED0(unknown, m0, a3, a4);
+
+    if (a2 != nullptr) {
+        float t1[3];
+        float t2[3];
+        ext_007DAED0(unknown, a2, t1, t2);
+        ext_007CA280(static_cast<float*>(a1), t1);
+        ext_007CB8D0(a4, t2, a4);
+    }
+    return 1;
+}
+} // namespace lift_007DAFF0
