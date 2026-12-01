@@ -6892,3 +6892,55 @@ void __thiscall sub_00722F80(void* self) {
     ext_006B9D70(base + 0x18);
 }
 } // namespace lift_00722F80
+
+// [0x0072FDD0]
+namespace lift_0072FDD0 {
+extern void __thiscall ext_0072DBB0(void* self, int32_t* a, int32_t* b, int32_t* c);
+extern bool __thiscall ext_00724FA0(void* self);
+extern int32_t __thiscall ext_007266C0(void* self, uint32_t key);
+extern void __fastcall ext_0079C210(void* self, int edx_unused, uint8_t value);
+extern uint8_t __thiscall ext_00725940(void* self);
+
+// @name Unknown::dispatchSplitTimeValue_0072FDD0
+// @class Unknown
+// @summary Splits a time value via subobject; if it yields (5, 8, 0) runs the keyed lookup/finalize path, otherwise sets the flag at +0xAC to 0 or 1.
+// @field Unknown +0xAC void* field_0xAC
+extern void __thiscall fn_0072FDD0(void* self, uint8_t flag) {
+    auto subField = [&]() -> void* {
+        return *reinterpret_cast<void**>(static_cast<uint8_t*>(self) + 0xAC);
+    };
+
+    int32_t a = 0;
+    int32_t b = 0;
+    int32_t c = 0;
+    ext_0072DBB0(self, &a, &b, &c);
+
+    if (a != 5 || b != 8) {
+        // Signed compare of the first mismatching value decides the flag.
+        int32_t lhs = (a != 5) ? a : b;
+        int32_t rhs = (a != 5) ? 5 : 8;
+        uint8_t v = (lhs < rhs) ? 1 : 0;
+        ext_0079C210(subField(), 0, v);
+        return;
+    }
+
+    if (c != 0) {
+        ext_0079C210(subField(), 0, 0);
+        return;
+    }
+
+    uint8_t bl = (flag == 0) ? 1 : 0;
+    if (flag != 0) {
+        bl = ext_00724FA0(static_cast<uint8_t*>(subField()) + 4) ? 1 : 0;
+    }
+
+    if (bl != 0) {
+        int32_t r = ext_007266C0(static_cast<uint8_t*>(subField()) + 4, 0xaad3cc);
+        ext_0079C210(subField(), 0, (r == 0) ? 1 : 0);
+    }
+
+    if (flag != 0 && bl != 0) {
+        (void)ext_00725940(static_cast<uint8_t*>(subField()) + 4);
+    }
+}
+} // namespace lift_0072FDD0
