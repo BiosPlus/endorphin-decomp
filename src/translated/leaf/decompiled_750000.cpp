@@ -2413,3 +2413,98 @@ extern uint8_t __thiscall fn_0075FE30(void* self, void* arg0) {
     return 1;
 }
 } // namespace lift_0075FE30
+
+// [0x0075F580]
+namespace lift_0075F580 {
+// @name Unknown::emitRecordBlock_0075F580
+// @class Unknown
+// @summary Emits a fixed sequence of string, int32, and double records to the stream at +0xAC+0x4 using constants and getters from the argument object.
+// @field Unknown +0xAC void* field_0xAC
+
+
+extern void __thiscall ext_007275F0(void* self, const char* name);
+extern void __thiscall ext_007279A0(void* self, const char* str);
+extern void __thiscall ext_007283B0(void* self);
+extern void __thiscall ext_00727C80(void* self, int32_t val);
+extern uint32_t __thiscall ext_00700970(void* self);
+extern uint8_t __thiscall ext_007008B0(void* self);
+extern void* __thiscall ext_0077FB40(void* self);
+extern double* __thiscall ext_00700990(void* self, double* out);
+extern void __thiscall ext_00727FE0(void* self, double val);
+extern float __thiscall ext_007009E0(void* self);
+extern float __thiscall ext_00700A00(void* self);
+extern float __thiscall ext_00700A20(void* self);
+extern void __thiscall ext_006D80A0(void* self);
+
+extern const char mem_00AA8E24[];
+extern const char mem_00AABA0C[];
+extern const char mem_00AAEB08[];
+extern const char mem_00AAE104[];
+extern const char mem_00AADFA4[];
+extern const char mem_00AAB9D8[];
+extern const char mem_00AADF8C[];
+extern const char mem_00AA8CEC[];
+extern const char mem_00AA8CF4[];
+extern const char mem_00AADF98[];
+extern const char mem_00AA8D0C[];
+
+extern uint8_t __thiscall fn_0075F580(void* self, void* arg) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    auto target = [base]() -> void* {
+        return lift_field<uint8_t*>(base, 0xAC) + 4;
+    };
+
+    ext_007275F0(target(), mem_00AA8E24);
+    ext_007279A0(target(), mem_00AABA0C);
+    ext_007283B0(target());
+
+    ext_007275F0(target(), mem_00AAEB08);
+    ext_007279A0(target(), mem_00AABA0C);
+    ext_007283B0(target());
+
+    ext_007275F0(target(), mem_00AAE104);
+    ext_00727C80(target(), 0x7B);
+    ext_007283B0(target());
+
+    ext_007275F0(target(), mem_00AADFA4);
+    ext_00727C80(target(), 0xCA);
+    ext_007283B0(target());
+
+    uint32_t v0 = ext_00700970(arg);
+    ext_007275F0(target(), mem_00AAB9D8);
+    ext_00727C80(target(), static_cast<int32_t>(v0));
+    ext_007283B0(target());
+
+    uint8_t v1 = ext_007008B0(arg);
+    ext_007275F0(target(), mem_00AADF8C);
+    ext_00727C80(target(), static_cast<int32_t>(v1));
+    ext_007283B0(target());
+
+    ext_007275F0(target(), mem_00AA8CEC);
+    double vec[4] = {};
+    ext_0077FB40(vec);
+    ext_00700990(arg, vec);
+    ext_00727FE0(target(), vec[0]);
+    ext_00727FE0(target(), vec[1]);
+    ext_00727FE0(target(), vec[2]);
+    ext_007283B0(target());
+
+    float f0 = ext_007009E0(arg);
+    ext_007275F0(target(), mem_00AA8CF4);
+    ext_00727FE0(target(), static_cast<double>(f0));
+    ext_007283B0(target());
+
+    float f1 = ext_00700A00(arg);
+    ext_007275F0(target(), mem_00AADF98);
+    ext_00727FE0(target(), static_cast<double>(f1));
+    ext_007283B0(target());
+
+    float f2 = ext_00700A20(arg);
+    ext_007275F0(target(), mem_00AA8D0C);
+    ext_00727FE0(target(), static_cast<double>(f2));
+    ext_007283B0(target());
+
+    ext_006D80A0(vec);
+    return 1;
+}
+} // namespace lift_0075F580
