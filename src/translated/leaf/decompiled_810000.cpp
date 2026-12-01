@@ -723,3 +723,30 @@ int32_t fn_00811530(void* self, char* buf, uint32_t flags, int32_t max_len) {
     return 1;
 }
 } // namespace lift_00811530
+
+// [0x00810490] sub_00810490 (42 bytes)
+namespace lift_00810490 {
+// Known callee 0x0080F070: FormatInteger64 (Formats a 64-bit (or 32-bit) integer in a given base with width, precision, sign, prefix, and grouping flags to a character-output callback.)
+extern void ext_0080F070(void* out, uint32_t valLo, uint32_t valHi, uint32_t flags, int32_t width, int32_t precision, int32_t base);
+
+// @name FormatInteger64_Wrapper_00810490
+// @summary Unpacks a format request and forwards its output sink, sign-extended 64-bit value, and format options to FormatInteger64.
+// @field Unknown +0x00 void* field_0x00
+// @field Unknown +0x04 void* field_0x04
+// @field UnknownOpts +0x04 uint32_t field_0x04
+// @field UnknownOpts +0x08 int32_t field_0x08
+// @field UnknownOpts +0x0c int32_t field_0x0c
+// @field UnknownOpts +0x10 int32_t field_0x10
+void fn_00810490(void* self, uint32_t value) {
+    char* p = static_cast<char*>(self);
+    void* out = *reinterpret_cast<void* const*>(p + 0x00);
+    char* opts = *reinterpret_cast<char* const*>(p + 0x04);
+    uint32_t flags = *reinterpret_cast<uint32_t const*>(opts + 0x04);
+    int32_t width = *reinterpret_cast<int32_t const*>(opts + 0x08);
+    int32_t precision = *reinterpret_cast<int32_t const*>(opts + 0x0c);
+    int32_t base = *reinterpret_cast<int32_t const*>(opts + 0x10);
+    // cdq: high dword is the sign extension of the low dword.
+    uint32_t valHi = static_cast<uint32_t>(static_cast<int32_t>(value) >> 31);
+    ext_0080F070(out, value, valHi, flags, width, precision, base);
+}
+} // namespace lift_00810490
