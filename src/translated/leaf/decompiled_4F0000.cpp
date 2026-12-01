@@ -4285,3 +4285,26 @@ float sub_004F4FE0()
     return m[2];
 }
 } // namespace lift_004F4FE0
+
+// [0x004F5270] sub_004F5270 (113 bytes)
+namespace lift_004F5270 {
+extern void __thiscall ext_0067DAD0(void* self, float* p);
+extern void __thiscall ext_0067E410(void* self, int zero, float* p);
+extern void __thiscall ext_00694B60(void* self, int zero, float* p);
+
+// @name Unknown::setEulerZ_004F5270
+// @class Unknown
+// @summary Extracts Euler angles from self's rotation matrix, overwrites the third angle (Z) with the argument, and rebuilds the matrix.
+void fn_004F5270(void* self, float z) {
+    float frame[13] = {};
+    frame[4] = 1.0f;
+    frame[8] = 1.0f;
+    frame[12] = 1.0f;
+
+    ext_0067DAD0(self, &frame[4]);
+    ext_00694B60(&frame[4], 0, &frame[1]);
+
+    frame[3] = z;
+    ext_0067E410(self, 0, &frame[1]);
+}
+} // namespace lift_004F5270
