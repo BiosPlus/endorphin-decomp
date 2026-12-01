@@ -8,13 +8,16 @@
 // Recovered field layout for TreeListView:
 namespace lifted_layout {
 struct TreeListView_Fields {
-    // +0x20  HWND                     hwnd  (evidence: 0x006AA2E0, 0x006ABE30)
+    // +0x20  HWND                     hwnd  (evidence: 0x006AA2E0, 0x006ABE30) // CONFLICT: multiple definitions at +0x20
+    // +0x20  HWND                     hwndScroll  (evidence: 0x006AC990) // CONFLICT: multiple definitions at +0x20
     // +0x54  void*                    field_0x54  (evidence: 0x006AA2E0) // CONFLICT: multiple definitions at +0x54
     // +0x54  void*                    firstVisibleItem  (evidence: 0x006ABE30) // CONFLICT: multiple definitions at +0x54
+    // +0x54  void*                    selectedItem  (evidence: 0x006AC990) // CONFLICT: multiple definitions at +0x54
     // +0x58  uint32_t                 firstItem  (evidence: 0x006AA2E0)
     // +0x5C  void*                    rootItem  (evidence: 0x006ABE30)
     // +0x68  uint32_t                 selectedItem  (evidence: 0x006AA2E0)
-    // +0xE8  int32_t                  rowHeight  (evidence: 0x006AA2E0)
+    // +0xE8  int32_t                  itemHeight  (evidence: 0x006AC990) // CONFLICT: multiple definitions at +0xE8
+    // +0xE8  int32_t                  rowHeight  (evidence: 0x006AA2E0) // CONFLICT: multiple definitions at +0xE8
     // +0x100 uint32_t                 field_0x100  (evidence: 0x006AA2E0)
     // +0x108 uint8_t[1]               scrollTarget  (evidence: 0x006AA2E0)
     // +0x128 HWND                     scrollHwnd  (evidence: 0x006AA2E0)

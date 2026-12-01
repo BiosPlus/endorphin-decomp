@@ -5761,3 +5761,157 @@ uint32_t __cdecl sub_006A0AC0(uint32_t index) {
     return mem_00B5CC48[index];
 }
 } // namespace lift_006A0AC0
+
+// [0x006AC990]
+namespace lift_006AC990 {
+// @name TreeListView::onKeyDown
+// @class TreeListView
+// @summary Handles keyboard navigation (Return, Left, Right, PageUp, PageDown) for the tree-list view.
+// @field TreeListView +0x20 HWND hwndScroll
+// @field TreeListView +0x54 void* selectedItem
+// @field TreeListView +0xe8 int32_t itemHeight
+
+
+void* __cdecl ext_006AEC60(void);
+int32_t __thiscall ext_006A63BE(void* self, void* runtimeClass);
+uint8_t __thiscall ext_006AF840(void* self);
+uint8_t __thiscall ext_006AEC90(void* self);
+void __thiscall ext_006AEC70(void* self, uint8_t expanded);
+void __thiscall ext_006A5EA8(void* self);
+void* __thiscall ext_006AD120(void* self);
+void* __thiscall ext_006AD110(void* self);
+void __thiscall ext_006A9210(void* self, RECT* rc);
+void __thiscall ext_006AAAD0(void* self, RECT* out, void* target);
+RECT* __thiscall ext_006ACE20(void* self, RECT* out);
+
+using SendMessageA_t = int32_t(__stdcall*)(void* hWnd, uint32_t Msg, uintptr_t wParam, intptr_t lParam);
+extern uintptr_t mem_00925694;
+
+void __thiscall fn_006AC990(void* self, uint32_t nChar, uint32_t nRepCnt, uint32_t nFlags) {
+    (void)nRepCnt;
+    (void)nFlags;
+
+    void* selected = lift_field<void*>(self, 0x54);
+    if (!selected) {
+        return;
+    }
+
+    auto sendScroll = [&](uintptr_t sbCode) {
+        auto sendMsg = reinterpret_cast<SendMessageA_t>(mem_00925694);
+        sendMsg(lift_field<void*>(self, 0x20), 0x115, sbCode, 0);
+    };
+
+    switch (nChar) {
+    case 0x0D: // VK_RETURN
+        if (ext_006A63BE(selected, ext_006AEC60()) && ext_006AF840(selected)) {
+            uint8_t expanded = ext_006AEC90(selected);
+            ext_006AEC70(selected, expanded == 0 ? 1 : 0);
+            ext_006A5EA8(self);
+        }
+        break;
+
+    case 0x27: // VK_RIGHT
+    case 0x28: { // VK_DOWN
+        if (nChar == 0x27 && ext_006A63BE(selected, ext_006AEC60())) {
+            if (!ext_006AEC90(selected) && ext_006AF840(selected)) {
+                ext_006AEC70(selected, 1);
+                ext_006A5EA8(self);
+                return;
+            }
+        }
+        void* next = ext_006AD120(selected);
+        if (!next) {
+            return;
+        }
+        RECT clientRc{};
+        RECT itemRc{};
+        ext_006A9210(self, &clientRc);
+        ext_006AAAD0(self, &itemRc, next);
+        if (itemRc.top < clientRc.top) {
+            while (itemRc.top < 0) {
+                sendScroll(0);
+                ext_006AAAD0(self, &itemRc, next);
+            }
+        } else if (itemRc.bottom > clientRc.bottom) {
+            sendScroll(1);
+        }
+        break;
+    }
+
+    case 0x25: // VK_LEFT
+    case 0x26: { // VK_UP
+        if (nChar == 0x25 && ext_006A63BE(selected, ext_006AEC60())) {
+            if (ext_006AEC90(selected) && ext_006AF840(selected)) {
+                ext_006AEC70(selected, 0);
+                ext_006A5EA8(self);
+                return;
+            }
+        }
+        void* prev = ext_006AD110(selected);
+        if (!prev) {
+            return;
+        }
+        RECT clientRc{};
+        RECT itemRc{};
+        ext_006A9210(self, &clientRc);
+        ext_006AAAD0(self, &itemRc, prev);
+        if (itemRc.top < clientRc.top) {
+            sendScroll(0);
+        } else if (itemRc.bottom > clientRc.bottom) {
+            do {
+                sendScroll(1);
+                ext_006AAAD0(self, &itemRc, prev);
+            } while (itemRc.bottom >= clientRc.bottom);
+        }
+        break;
+    }
+
+    case 0x22: { // VK_NEXT (Page Down)
+        RECT clientRc{};
+        ext_006A9210(self, &clientRc);
+        int32_t itemHeight = lift_field<int32_t>(self, 0xE8);
+        int32_t count = (clientRc.bottom - clientRc.top) / itemHeight - 1;
+        void* cur = selected;
+        if (ext_006AD120(cur)) {
+            while (count-- != 0) {
+                cur = ext_006AD120(cur);
+                RECT itemRc{};
+                RECT* pRc = ext_006ACE20(cur, &itemRc);
+                if (pRc->bottom > clientRc.bottom) {
+                    sendScroll(1);
+                }
+                if (!ext_006AD120(cur)) {
+                    break;
+                }
+            }
+        }
+        break;
+    }
+
+    case 0x21: { // VK_PRIOR (Page Up)
+        RECT clientRc{};
+        ext_006A9210(self, &clientRc);
+        int32_t itemHeight = lift_field<int32_t>(self, 0xE8);
+        int32_t count = (clientRc.bottom - clientRc.top) / itemHeight - 1;
+        void* cur = selected;
+        if (ext_006AD110(cur)) {
+            while (count-- != 0) {
+                cur = ext_006AD110(cur);
+                RECT itemRc{};
+                RECT* pRc = ext_006ACE20(cur, &itemRc);
+                if (pRc->top < clientRc.top) {
+                    sendScroll(0);
+                }
+                if (!ext_006AD110(cur)) {
+                    break;
+                }
+            }
+        }
+        break;
+    }
+
+    default:
+        break;
+    }
+}
+} // namespace lift_006AC990
