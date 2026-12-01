@@ -5247,3 +5247,93 @@ bool fn_0077AE10(void* self, void* other) {
     return true;
 }
 } // namespace lift_0077AE10
+
+// [0x00774B30]
+namespace lift_00774B30 {
+// @name FbxExporter::~FbxExporter
+// @class FbxExporter
+// @summary Destructor that sets vtable 0x996d20, releases pending subobject at +0xAC if present, destroys members at +0xD8 and +0xC4, and calls base destructor.
+// @field FbxExporter +0x00 uint32_t vtable
+// @field FbxExporter +0x08 uint8_t stringHelper
+// @field FbxExporter +0xAC void* pendingSubobject
+// @field FbxExporter +0xB8 uint32_t exportMode
+// @field FbxExporter +0xC4 uint8_t member_0xC4
+// @field FbxExporter +0xD8 uint8_t member_0xD8
+
+
+extern bool __thiscall ext_00774E10(void* self);
+extern void __thiscall ext_00784640(void* self);
+extern void __thiscall ext_00754FA0(void* self);
+extern void* __cdecl ext_0079BE90(void);
+extern void* __thiscall ext_006B9D10(void* self);
+extern void __thiscall ext_00788C70(void* self);
+extern void* __cdecl ext_006FEFF0(void* out);
+extern int32_t __thiscall ext_006E7460(void* self);
+extern char* __cdecl ext_006FE2A0(char* out, const char* baseDir, const char* path);
+extern uint8_t __thiscall ext_00723640(void* self, const char* filePath, uint8_t flag1, uint8_t flag2, void* cameraInfo);
+extern int32_t __thiscall ext_00728D40(void* self);
+extern uint32_t __thiscall ext_00728D50(void* self);
+extern void* __thiscall ext_006E7410(void* self, uint32_t arg1, uint32_t arg2);
+extern void __thiscall ext_006B9D70(void* self);
+
+extern void __thiscall fn_00774B30(void* self) {
+    lift_field<uint32_t>(self, 0x00) = 0x00996D20u;
+    if (lift_field<uint32_t>(self, 0xAC) != 0) {
+        ext_00774E10(self);
+    }
+    ext_00784640(static_cast<uint8_t*>(self) + 0xD8);
+    ext_00784640(static_cast<uint8_t*>(self) + 0xC4);
+    ext_00754FA0(self);
+}
+
+extern bool __thiscall fn_00774BB0(void* self, const char* filePath) {
+    if (lift_field<void*>(self, 0xAC) == nullptr) {
+        lift_field<void*>(self, 0xAC) = ext_0079BE90();
+    }
+
+    uint8_t buf_04[0x4C]{};
+    uint8_t buf_50[0x4C]{};
+    uint8_t buf_9c[0x04]{};
+    uint8_t buf_a0[0x4C]{};
+    uint8_t buf_ec[0x64]{};
+    uint8_t buf_150[0x1C]{};
+    uint8_t buf_16c[0x54]{};
+
+    ext_006B9D10(buf_a0);
+    ext_006B9D10(buf_ec);
+    ext_00788C70(buf_150);
+    ext_006B9D10(buf_16c);
+
+    buf_a0[0] = 0;
+    buf_150[0] = 0;
+    lift_field<uint32_t>(buf_16c, 0x50) = 0x1770u;
+
+    ext_006FEFF0(buf_04);
+    const char* baseDir = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(buf_04)));
+    ext_006FE2A0(reinterpret_cast<char*>(buf_50 + 4), baseDir, filePath);
+
+    uint32_t mode = lift_field<uint32_t>(self, 0xB8);
+    uint8_t flag1 = (mode == 1 || mode == 2) ? 1 : 0;
+    uint8_t flag2 = (mode == 2) ? 1 : 0;
+    const char* resolvedPath = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(buf_50)));
+    void* writer = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+
+    uint8_t ok = ext_00723640(writer, resolvedPath, flag1, flag2, buf_9c);
+    if (ok == 0) {
+        int32_t err = ext_00728D40(writer);
+        uint32_t msgIdx = 0;
+        if (err != 0) {
+            msgIdx = (err == 4) ? 2u : 5u;
+        }
+        uint32_t subArg = ext_00728D50(writer);
+        ext_006E7410(static_cast<uint8_t*>(self) + 0x08, msgIdx, subArg);
+    }
+
+    ext_006B9D70(buf_50);
+    ext_006B9D70(buf_04);
+    ext_006B9D70(buf_16c);
+    ext_006B9D70(buf_ec);
+    ext_006B9D70(buf_a0);
+    return ok != 0;
+}
+} // namespace lift_00774B30
