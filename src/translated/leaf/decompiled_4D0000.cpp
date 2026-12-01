@@ -3590,3 +3590,23 @@ void fn_004DBD90(void* self, void* arg1) {
     }
 }
 } // namespace lift_004DBD90
+
+// [0x004DA2B0] sub_004DA2B0 (86 bytes)
+namespace lift_004DA2B0 {
+// Known callee 0x004DA090: Unknown::flushAndResetFloats_004DA090 (Flushes pending children and the vector tail, then under a lock obtained via virtual calls resets a block of float fields at +0x1a4..+0x1e0.)
+extern void __fastcall ext_004DA090(void* self);
+// Known callee 0x00495250: Unknown::destructStringAndBase_00495250 (Destructor body: destroys the std::string at +0x170 via its MSVCP80 IAT slot, then runs the base Object destructor.)
+extern void __fastcall ext_00495250(void* self);
+// Known callee 0x006246B0: OwnedPointerRange::clearAndFreeChecked (Validates the range bounds, deletes every element via deleteRangeChecked, frees the begin block, and resets the range to empty.)
+extern void __fastcall ext_006246B0(void* self);
+
+// @name Unknown::destructorBody_004DA2B0
+// @class Unknown
+// @summary Destructor body: flushes pending children, destroys the subobject at +0x10, then clears and frees the owned pointer range at self.
+// @field Unknown +0x10 uint8_t field_0x10
+extern void __fastcall fn_004DA2B0(void* self) {
+    ext_004DA090(self);
+    ext_00495250(&lift_field<uint8_t>(self, 0x10));
+    ext_006246B0(self);
+}
+} // namespace lift_004DA2B0
