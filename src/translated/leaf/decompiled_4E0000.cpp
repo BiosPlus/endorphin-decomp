@@ -121,6 +121,7 @@ void* fn_004EBE30() {
 }
 } // namespace lift_0043D780
 } // namespace lift_004EBE30
+#include <bit>
 
 // [0x004E9D70] sub_004E9D70 (17 bytes)
 namespace lift_004E9D70 {
@@ -7820,3 +7821,119 @@ void __thiscall fn_004EBC80(void* self, void* arg1, void* arg2) {
     ext_006828F0(local_obj);
 }
 } // namespace lift_004EBC80
+
+// [0x004E3660]
+namespace lift_004E3660 {
+// @name buildSceneGeometryTree
+// @summary Recursively builds scene geometry nodes for active elements and attaches them to the parent node.
+// @field Unknown +0x0C uint8_t field_0x0C
+// @field Unknown +0x864 uint8_t field_0x864
+// @field Unknown +0x8C4 uint8_t field_0x8C4
+// @field Unknown +0x980 uint8_t field_0x980
+
+
+extern uint32_t mem_00B40640;
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00925134;
+
+void* __thiscall ext_005B5780(void* self, uint32_t selector);
+void* __thiscall ext_00493E60(void* self, void* geom, void* field8c4, uint32_t val, void* selfPlusC, uint32_t zero);
+void* __thiscall ext_00493E40(void* self, void* geom, uint32_t val);
+void* __thiscall ext_00493E70(void* self, void* node);
+uint32_t* __thiscall ext_005B11D0(void* self, uint32_t index);
+void __thiscall ext_005B18E0(void* self, const std::string* src);
+uint32_t __cdecl ext_00480920(void* selfPlusC, uint32_t zero);
+void __thiscall ext_0041A920(void* self, void* valuePtr);
+void __thiscall ext_005B1870(void* self);
+
+void __thiscall fn_004E3660(void* self, void* arg1, void* arg2, void* arg3) {
+    (void)mem_00924FE4;
+    (void)mem_00924FF4;
+    (void)mem_00925134;
+    uint8_t geom1[0x4c];
+    uint8_t geom2[0x4c];
+    ext_005B5780(geom1, 0);
+    ext_005B5780(geom2, 0x15);
+
+    uint8_t* arg2_sub = reinterpret_cast<uint8_t*>(arg2) + 4;
+    auto fn_1c = reinterpret_cast<uint8_t(__thiscall*)(void*)>(
+        (*reinterpret_cast<uintptr_t**>(arg2_sub))[0x1c / 4]);
+    void* self_plus_c = self ? (reinterpret_cast<uint8_t*>(self) + 0xc) : nullptr;
+
+    void* node = nullptr;
+    if (fn_1c(arg2_sub) != 0) {
+        node = ext_00493E60(
+            arg1,
+            geom1,
+            reinterpret_cast<uint8_t*>(self) + 0x8c4,
+            lift_field<uint32_t>(arg2, 0xe8),
+            self_plus_c,
+            0);
+    } else {
+        auto fn_0c = reinterpret_cast<uint32_t(__thiscall*)(void*, uint32_t, void*, uint32_t)>(
+            (*reinterpret_cast<uintptr_t**>(arg2_sub))[0x0c / 4]);
+        uint32_t v_res = fn_0c(arg2_sub, mem_00B40640, self_plus_c, 0);
+        node = ext_00493E40(arg3, geom1 + 8, v_res);
+    }
+
+    uint32_t* vec_begin = lift_field<uint32_t*>(arg2, 0x1d4);
+    uint32_t* vec_end = lift_field<uint32_t*>(arg2, 0x1d8);
+    if (vec_begin != nullptr && (vec_end - vec_begin) != 0) {
+        node = ext_00493E70(arg1, node);
+    }
+
+    for (uint32_t* it = lift_field<uint32_t*>(arg2, 0x1d4);
+         it != lift_field<uint32_t*>(arg2, 0x1d8);
+         ++it) {
+        void* elem = reinterpret_cast<void*>(*it);
+        if (lift_field<uint8_t>(elem, 0x179) == 0) {
+            void* elem_sub = reinterpret_cast<uint8_t*>(elem) + 4;
+            auto elem_0c = reinterpret_cast<void*(__thiscall*)(void*, void*)>(
+                (*reinterpret_cast<uintptr_t**>(elem_sub))[0x0c / 4]);
+            void* obj = elem_0c(elem_sub, reinterpret_cast<uint8_t*>(self) + 0x864);
+
+            float x = lift_field<float>(obj, 0x30);
+            float y = lift_field<float>(obj, 0x34);
+            float z = lift_field<float>(obj, 0x38);
+            *ext_005B11D0(geom2, 0) = std::bit_cast<uint32_t>(x);
+            *ext_005B11D0(geom2, 1) = std::bit_cast<uint32_t>(y);
+            *ext_005B11D0(geom2, 2) = std::bit_cast<uint32_t>(z);
+
+            float len = std::sqrt(x * x + y * y + z * z) * 0.095f;
+            float clamped = (len <= 0.0475f) ? 0.0475f : len;
+            *ext_005B11D0(geom2, 3) = std::bit_cast<uint32_t>(clamped);
+
+            std::string s;
+            ext_005B18E0(geom2, &s);
+
+            uint32_t r = ext_00480920(self_plus_c, 0);
+            void* child = ext_00493E40(arg3, geom2 + 8, r);
+
+            auto child_2c = reinterpret_cast<void(__thiscall*)(void*, uint32_t, uint32_t)>(
+                (*reinterpret_cast<uintptr_t**>(child))[0x2c / 4]);
+            child_2c(child, 0x80000, 1);
+
+            ext_0041A920(reinterpret_cast<uint8_t*>(self) + 0x980, &child);
+
+            auto node_0c = reinterpret_cast<void(__thiscall*)(void*, void*)>(
+                (*reinterpret_cast<uintptr_t**>(node))[0x0c / 4]);
+            node_0c(node, child);
+        }
+    }
+
+    for (uint32_t* it = lift_field<uint32_t*>(arg2, 0x1d4);
+         it != lift_field<uint32_t*>(arg2, 0x1d8);
+         ++it) {
+        void* elem = reinterpret_cast<void*>(*it);
+        fn_004E3660(self, arg1, elem, node);
+    }
+
+    auto arg3_0c = reinterpret_cast<void(__thiscall*)(void*, void*)>(
+        (*reinterpret_cast<uintptr_t**>(arg3))[0x0c / 4]);
+    arg3_0c(arg3, node);
+
+    ext_005B1870(geom2);
+    ext_005B1870(geom1);
+}
+} // namespace lift_004E3660
