@@ -4522,3 +4522,107 @@ void** fn_004F0700(void* self, void** out, void* iterContainer, void* z) {
     return out;
 }
 } // namespace lift_004F0700
+
+// [0x004F1670]
+namespace lift_004F1670 {
+extern void* __thiscall ext_004F0E70(void* self, const void* src);
+extern void __thiscall ext_00451670(void* self, const uint32_t* target);
+extern void __thiscall ext_005A6300(void* self, const uint32_t* target);
+extern void __thiscall ext_004F0BA0(void* self, uint32_t target_count);
+extern void __thiscall ext_00677C70(void* self);
+extern uint8_t** __thiscall ext_004F0340(void* self, uint8_t** out, uint8_t* sentinelA, uint8_t* first, uint8_t* sentinelB, uint8_t* last);
+extern void __thiscall ext_004AF570(void* self, uint32_t value);
+extern void __thiscall ext_00677FB0(void* self, const void* arg1, uint32_t arg2, uint8_t arg3);
+extern void __thiscall ext_00674320(void* self);
+extern void __thiscall ext_00493D90(void* self);
+extern void __cdecl ext_006A5C5C(void* ptr);
+extern uintptr_t mem_00925134; // MSVCR80!_invalid_parameter_noinfo
+
+// @name Unknown::rebuildBindings_004F1670
+// @summary Assigns an 8-byte-element vector, updates the bound target, ensures PropertyManager/StringPairContainer capacity, and rebuilds each item's bindings and deduplicated chain names.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x14 void** field_0x14
+// @field Unknown +0x18 void** field_0x18
+// @field Unknown +0x24 void** field_0x24
+// @field Unknown +0x28 void** field_0x28
+// @field Unknown +0x30 int32_t field_0x30
+// @field Unknown +0x38 uint8_t field_0x38
+// @field Unknown +0x48 void* field_0x48
+void __thiscall fn_004F1670(void* self, const void* arg1, void* arg2) {
+    ext_004F0E70(static_cast<uint8_t*>(self) + 0x38, arg1);
+
+    const uint8_t* src_begin = lift_field<const uint8_t*>(arg1, 0x04);
+    int32_t count = 0;
+    if (src_begin != nullptr) {
+        const uint8_t* src_end = lift_field<const uint8_t*>(arg1, 0x08);
+        count = static_cast<int32_t>(src_end - src_begin) >> 3;
+    }
+
+    void* old_target = lift_field<void*>(self, 0x48);
+    lift_field<int32_t>(self, 0x30) = count;
+
+    if (arg2 != old_target) {
+        if (old_target != nullptr) {
+            uint32_t self_key = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(static_cast<uint8_t*>(self) + 0x04));
+            ext_00451670(static_cast<uint8_t*>(old_target) + 0x04, &self_key);
+        }
+        lift_field<void*>(self, 0x48) = arg2;
+        if (arg2 != nullptr) {
+            uint32_t self_key = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(static_cast<uint8_t*>(self) + 0x04));
+            ext_005A6300(static_cast<uint8_t*>(arg2) + 0x04, &self_key);
+        }
+    }
+
+    ext_004F0BA0(self, static_cast<uint32_t>(count));
+
+    struct LocalVec8 {
+        void* alloc;
+        uint8_t* begin;
+        uint8_t* end;
+        uint8_t* cap;
+    } local_vec = { nullptr, nullptr, nullptr, nullptr };
+
+    auto invalid_param = reinterpret_cast<void(__cdecl*)()>(mem_00925134);
+
+    for (int32_t i = 0; i < count; ++i) {
+        uint8_t* mgr_begin = lift_field<uint8_t*>(self, 0x14);
+        if (mgr_begin == nullptr || static_cast<uint32_t>(i) >= static_cast<uint32_t>(static_cast<int32_t>(lift_field<uint8_t*>(self, 0x18) - mgr_begin) >> 2)) {
+            invalid_param();
+        }
+        void* prop_mgr = lift_field<void**>(self, 0x14)[i];
+        ext_00677C70(prop_mgr);
+
+        if (local_vec.begin > local_vec.end) {
+            invalid_param();
+        }
+        if (local_vec.begin > local_vec.end) {
+            invalid_param();
+        }
+        uint8_t* erase_out[2];
+        ext_004F0340(&local_vec, erase_out, reinterpret_cast<uint8_t*>(&local_vec), local_vec.begin, reinterpret_cast<uint8_t*>(&local_vec), local_vec.end);
+
+        const uint8_t* arg1_begin = lift_field<const uint8_t*>(arg1, 0x04);
+        if (arg1_begin == nullptr || static_cast<uint32_t>(i) >= static_cast<uint32_t>(static_cast<int32_t>(lift_field<const uint8_t*>(arg1, 0x08) - arg1_begin) >> 3)) {
+            invalid_param();
+        }
+        const uint8_t* elem_ptr = lift_field<const uint8_t*>(arg1, 0x04) + 8 * i;
+        ext_004AF570(&local_vec, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(elem_ptr)));
+
+        ext_00677FB0(prop_mgr, lift_field<void*>(self, 0x48), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&local_vec)), 0);
+
+        uint8_t* sp_begin = lift_field<uint8_t*>(self, 0x24);
+        if (sp_begin == nullptr || static_cast<uint32_t>(i) >= static_cast<uint32_t>(static_cast<int32_t>(lift_field<uint8_t*>(self, 0x28) - sp_begin) >> 2)) {
+            invalid_param();
+        }
+        void* sp_container = lift_field<void**>(self, 0x24)[i];
+        ext_00674320(sp_container);
+    }
+
+    if (local_vec.begin != nullptr) {
+        for (uint8_t* p = local_vec.begin; p != local_vec.end; p += 8) {
+            ext_00493D90(p);
+        }
+        ext_006A5C5C(local_vec.begin);
+    }
+}
+} // namespace lift_004F1670
