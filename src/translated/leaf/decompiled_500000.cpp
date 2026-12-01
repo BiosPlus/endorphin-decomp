@@ -11787,3 +11787,193 @@ void* fn_00502D60(void* self) {
     return result;
 }
 } // namespace lift_00502D60
+
+// [0x00504230] sub_00504230 (1034 bytes)
+namespace lift_00504230 {
+// Known callee 0x00507F50: SetDoubleValueAndEnableFlag (Stores a double argument at self+0x20 and sets the byte flag at self+0x28 to 1.)
+extern void ext_00507F50(void* self, double value);
+// Known callee 0x00435D00: ostreamInsertCString (Inserts a null-terminated C-string into an ostream with width padding and error state handling.)
+extern void* ext_00435D00(void* os, ...);
+// Known callee 0x00503FC0: Unknown::resizeFill8 (Vector-like resize of 8-byte elements; new elements are filled with the double argument.)
+extern void ext_00503FC0(void* vec, uint32_t n, double fill);
+extern int mem_00924E90;
+extern int mem_00924E98;
+extern int mem_00925134;
+extern int mem_00924E94;
+extern int mem_00A9F64C;
+extern int mem_00925010;
+extern int mem_00924E50;
+extern int mem_0093BD38;
+
+namespace {
+
+// IAT slots: the stored value is the imported function pointer.
+inline void* iat_ptr(const int& slot) {
+    return *reinterpret_cast<void* const*>(&slot);
+}
+
+[[noreturn]] inline void invalid_parameter() {
+    reinterpret_cast<void (*)()>(iat_ptr(mem_00925134))();
+    std::abort();
+}
+
+// MSVCP80 ostream operator<< overloads, reached through their IAT slots.
+inline void* op_manip(void* os, void* manip) {
+    using Fn = void* (*)(void*, void*);
+    return reinterpret_cast<Fn>(iat_ptr(mem_00924E98))(os, manip);
+}
+
+inline void* op_double(void* os, double v) {
+    using Fn = void* (*)(void*, double);
+    return reinterpret_cast<Fn>(iat_ptr(mem_00924E50))(os, v);
+}
+
+inline void* op_float(void* os, float v) {
+    using Fn = void* (*)(void*, float);
+    return reinterpret_cast<Fn>(iat_ptr(mem_00925010))(os, v);
+}
+
+inline void* op_string(void* os, const void* str, const char* sep) {
+    using Fn = void* (*)(void*, const void*, const char*);
+    return reinterpret_cast<Fn>(iat_ptr(mem_00924E94))(os, str, sep);
+}
+
+inline const char* rdata_text(uintptr_t va) {
+    return reinterpret_cast<const char*>(va);
+}
+
+} // namespace
+
+// @name Unknown::emitValueSummary_00504230
+// @class Unknown
+// @summary Fills self's value vector from group index list via a virtual evaluator, optionally prints a report to os, and sets the result through ext_00507F50.
+// @field Unknown +0x0c GroupNode* group
+// @field Unknown +0x14 double* values_begin
+// @field Unknown +0x18 double* values_end
+// @field GroupNode +0x08 void* records_begin
+// @field GroupNode +0x0c uint32_t records_end_or_mode
+// @field GroupNode +0x18 void** names_begin
+// @field GroupNode +0x1c void** names_end
+// @field GroupNode +0x28 uint32_t* indices_begin
+// @field GroupNode +0x2c uint32_t* indices_end
+// @field GroupNode +0x34 uint32_t current_index
+void fn_00504230(void* self, void* arg1, double value, void* os) {
+    void* group = lift_field<void*>(self, 0x0c);
+    if (group == nullptr) {
+        ext_00507F50(arg1, value);
+        return;
+    }
+
+    const char* sepText = rdata_text(0x0092F158u);
+    const char* headerText = rdata_text(0x0094F0A0u);
+    const char* tailText = rdata_text(0x0094F090u);
+    void* endl = iat_ptr(mem_00924E90);
+
+    uint32_t count = 0;
+    {
+        uint32_t* idxBegin = lift_field<uint32_t*>(group, 0x28);
+        if (idxBegin != nullptr) {
+            count = static_cast<uint32_t>(lift_field<uint32_t*>(group, 0x2c) - idxBegin);
+        }
+    }
+
+    double result = value;
+
+    if (count == 0) {
+        void** vtbl = lift_field<void**>(self, 0);
+        reinterpret_cast<void (*)(void*, void*, double)>(vtbl[2])(self, arg1, value);
+        // Original leaves the x87 stack empty here; the tail reuses the input value.
+    } else {
+        if (os != nullptr) {
+            void* s = ext_00435D00(os, headerText, endl);
+            op_manip(s, endl);
+
+            void** namesBegin = lift_field<void**>(group, 0x18);
+            void** namesEnd = lift_field<void**>(group, 0x1c);
+            for (void** it = namesBegin; it != namesEnd; ++it) {
+                void* ss = op_string(os, static_cast<uint8_t*>(*it) + 4, sepText);
+                ext_00435D00(ss);
+            }
+
+            void* global = iat_ptr(mem_00A9F64C);
+            void* s2 = ext_00435D00(os, global, endl);
+            op_manip(s2, endl);
+        }
+
+        void* valuesVec = static_cast<uint8_t*>(self) + 0x10;
+        ext_00503FC0(valuesVec, count, 0.0);
+
+        using Vfunc = double (*)(void*, void*, double);
+        void** vtbl = lift_field<void**>(self, 0);
+
+        for (uint32_t i = 0; i < count; ++i) {
+            uint32_t* idxBegin = lift_field<uint32_t*>(group, 0x28);
+            if (idxBegin == nullptr || i >= static_cast<uint32_t>(lift_field<uint32_t*>(group, 0x2c) - idxBegin)) {
+                invalid_parameter();
+            }
+            lift_field<uint32_t>(group, 0x34) = idxBegin[i];
+
+            double* valBegin = lift_field<double*>(self, 0x14);
+            double* valEnd = lift_field<double*>(self, 0x18);
+            if (valBegin == nullptr || i >= static_cast<uint32_t>(valEnd - valBegin)) {
+                invalid_parameter();
+            }
+            valBegin[i] = reinterpret_cast<Vfunc>(vtbl[2])(self, arg1, value);
+
+            if (os != nullptr) {
+                uint8_t* recBegin = lift_field<uint8_t*>(group, 0x08);
+                uint8_t* recEnd = lift_field<uint8_t*>(group, 0x0c);
+                for (uint8_t* rec = recBegin; rec != recEnd; rec += 0x24) {
+                    void* s = op_float(os, lift_field<float>(rec, 0x20));
+                    ext_00435D00(s, sepText);
+                }
+
+                if (valBegin == nullptr || i >= static_cast<uint32_t>(valEnd - valBegin)) {
+                    invalid_parameter();
+                }
+                void* s3 = op_double(os, valBegin[i]);
+                op_manip(s3, endl);
+            }
+        }
+
+        lift_field<uint32_t>(group, 0x34) = 0;
+
+        uint32_t mode = lift_field<uint32_t>(group, 0x0c);
+        double* vb = lift_field<double*>(self, 0x14);
+        double* ve = lift_field<double*>(self, 0x18);
+
+        if (mode == 0) {
+            double sum = 0.0;
+            for (double* p = vb; p != ve; ++p) {
+                sum += *p;
+            }
+            double denom = static_cast<double>(count);
+            if (static_cast<int32_t>(count) < 0) {
+                denom += *reinterpret_cast<const double*>(&mem_0093BD38);
+            }
+            result = sum / denom;
+        } else if (mode == 1 || mode == 2) {
+            if (vb == ve) {
+                invalid_parameter();
+            }
+            double* best = vb;
+            for (double* p = vb + 1; p != ve; ++p) {
+                if (mode == 1 ? (*p > *best) : (*best > *p)) {
+                    best = p;
+                }
+            }
+            result = *best;
+        } else {
+            result = value;
+        }
+    }
+
+    if (os == nullptr) {
+        ext_00507F50(arg1, result);
+    } else {
+        void* s = ext_00435D00(os, tailText, endl);
+        void* s2 = op_double(s, result);
+        op_manip(s2, endl);
+    }
+}
+} // namespace lift_00504230

@@ -1005,6 +1005,7 @@ struct Unknown_Fields {
     // +0xC   uint32_t                 flags  (evidence: 0x00798330, 0x0079B160, 0x0079B5B0, 0x007AF240) // CONFLICT: multiple definitions at +0xC
     // +0xC   float                    float_0C  (evidence: 0x0050E680) // CONFLICT: multiple definitions at +0xC
     // +0xC   std::string field_0x0c (read only by the unwind funclet fn_00432880_unwind)  (evidence: 0x00432880) // CONFLICT: multiple definitions at +0xC
+    // +0xC   GroupNode*               group  (evidence: 0x00504230) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    handles  (evidence: 0x0067B1F0) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    head  (evidence: 0x00673B90) // CONFLICT: multiple definitions at +0xC
     // +0xC   void* field_0x0c (source end pointer; data read backwards from here)  (evidence: 0x007C1480) // CONFLICT: multiple definitions at +0xC
@@ -1381,6 +1382,7 @@ struct Unknown_Fields {
     // +0x14  uint32_t                 transformRef  (evidence: 0x006AF3E0) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint8_t                  treeMap1  (evidence: 0x0048F980) // CONFLICT: multiple definitions at +0x14
     // +0x14  int32_t                  type  (evidence: 0x00871450) // CONFLICT: multiple definitions at +0x14
+    // +0x14  double*                  values_begin  (evidence: 0x00504230) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t                 vec1_begin  (evidence: 0x004F0BA0, 0x0065F100) // CONFLICT: multiple definitions at +0x14
     // +0x14  void*                    vec24_end  (evidence: 0x0065A820) // CONFLICT: multiple definitions at +0x14
     // +0x14  void*                    vec_end  (evidence: 0x0064BDE0) // CONFLICT: multiple definitions at +0x14
@@ -1528,6 +1530,7 @@ struct Unknown_Fields {
     // +0x18  unsigned char field_0x18 (sub-object passed by address to ext_00474F00 / operator=; type unknown)  (evidence: 0x005F4FF0) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t                 value  (evidence: 0x00790DC0) // CONFLICT: multiple definitions at +0x18
     // +0x18  double                   value_0x18  (evidence: 0x00620350) // CONFLICT: multiple definitions at +0x18
+    // +0x18  double*                  values_end  (evidence: 0x00504230) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t                 vec1_end  (evidence: 0x004F0BA0, 0x0065F100) // CONFLICT: multiple definitions at +0x18
     // +0x18  float[3]                 vec_0x18  (evidence: 0x004CC720) // CONFLICT: multiple definitions at +0x18
     // +0x18  float                    vec_x  (evidence: 0x004CC610) // CONFLICT: multiple definitions at +0x18
