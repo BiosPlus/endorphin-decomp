@@ -8163,3 +8163,162 @@ void* fn_004A5A80(void* arg0) {
     return ext_006453B0(obj, arg0);
 }
 } // namespace lift_004A5A80
+
+// [0x004A7C20] sub_004A7C20 (1026 bytes)
+namespace lift_004A7C20 {
+// Known callee 0x006452D0: sub_006452D0 (Auto-lifted identical-shape clone of 0x00401730 (sub_00401730).)
+extern uintptr_t ext_006452D0(void* self);
+// Known callee 0x004A5F70: OwnedPointerRange::destroyPointerRange (thiscall, 4 stack args: range, first, range, last)
+extern void ext_004A5F70(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3);
+// Known callee 0x0046B190: PtrVector::forEachProcess (cdecl: fills/iterates vector at arg1 for container arg2)
+extern void ext_0046B190(void* vec, void* container);
+// Known callee 0x00586D00: Unknown::markSubtreeFlag
+extern void ext_00586D00(void* self);
+// Known callee 0x005A13C0: TraverseTreeAndDispatchRanges_005A13C0
+extern void ext_005A13C0(void* self, uint32_t arg0);
+// Known callee 0x00594000: sub_00594000 (returns global int32 value from mem_00B40D08)
+extern int32_t ext_00594000(void);
+// Known callee 0x005A1150: sub_005A1150 (fastcall: ecx=self, edx=arg, stack arg1, arg2)
+extern void ext_005A1150(void* self, void* edx, int32_t arg1, uint32_t arg2);
+// Known callee 0x00645220: Unknown::updateState00645220
+extern void ext_00645220(void* self);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk, forwards one stack arg)
+extern void ext_006A5C5C(uint32_t arg);
+// Globals / IAT slots referenced by the function body.
+extern uint32_t mem_00B40640;
+extern uint32_t mem_00925134; // MSVCR80!_invalid_parameter_noinfo
+extern uint32_t mem_009251EC; // MSVCR80!memmove_s
+
+// @name Unknown::teardownPointerRanges_004A7C20
+// @class Unknown
+// @summary Destroys and clears the owned pointer ranges at +0x214/+0x224/+0x234/+0x248 and dispatches per-element calls over them.
+// @field Unknown +0x218 uint32_t field_0x218
+// @field Unknown +0x21c uint32_t field_0x21c
+// @field Unknown +0x228 uint32_t field_0x228
+// @field Unknown +0x22c uint32_t field_0x22c
+// @field Unknown +0x238 uint32_t field_0x238
+// @field Unknown +0x23c uint32_t field_0x23c
+// @field Unknown +0x248 uint32_t field_0x248
+// @field Unknown +0x24c uint32_t field_0x24c
+
+using ThisCall1 = void (*)(void* self, uint32_t a0);
+using ThisCall2 = void (*)(void* self, uint32_t a0, uint32_t a1);
+using MemmoveS = int (*)(void* dst, size_t dstSize, const void* src, size_t count);
+
+// Guest addresses are 32-bit values stored in dword slots; these convert them through real pointer casts.
+static inline void* ptrFromAddr(uint32_t a) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(a));
+}
+
+static inline uint32_t addrFromPtr(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+static inline uint32_t dwordAt(uint32_t a) {
+    return *reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(a));
+}
+
+static inline ThisCall1 callSlot1(uint32_t fn) {
+    return reinterpret_cast<ThisCall1>(static_cast<uintptr_t>(fn));
+}
+
+static inline ThisCall2 callSlot2(uint32_t fn) {
+    return reinterpret_cast<ThisCall2>(static_cast<uintptr_t>(fn));
+}
+
+// Mirrors the asm bounds asserts: calls _invalid_parameter_noinfo (through its IAT slot) when bad.
+static inline void invalidParamIf(bool bad) {
+    if (bad) {
+        reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+    }
+}
+
+// Mirrors the 0x4A7CD2 / 0x4A7EC6 / 0x4A7F2A pattern: sets range end to range begin.
+// The asm copies (end - re-read end) dwords with memmove_s; that count is zero on every path,
+// so the memmove branch is kept only for fidelity.
+static void truncateRange(uint8_t* obj, uint32_t off) {
+    const uint32_t begin = lift_field<uint32_t>(obj, off + 4);
+    const uint32_t end = lift_field<uint32_t>(obj, off + 8);
+    if (begin == end) {
+        return;
+    }
+    const int32_t count = static_cast<int32_t>(lift_field<uint32_t>(obj, off + 8) - end) >> 2;
+    if (count > 0) {
+        reinterpret_cast<MemmoveS>(static_cast<uintptr_t>(mem_009251EC))(
+            ptrFromAddr(begin), static_cast<size_t>(count) * 4, ptrFromAddr(end), static_cast<size_t>(count) * 4);
+    }
+    lift_field<uint32_t>(obj, off + 8) = begin + static_cast<uint32_t>(count) * 4;
+}
+
+void fn_004A7C20(void* self) {
+    uint8_t* const obj = static_cast<uint8_t*>(self);
+    const uint32_t objAddr = addrFromPtr(obj);
+
+    // Phase 1: range at +0x224 (begin +0x228, end +0x22c): ext_006452D0(elem).
+    for (uint32_t p = lift_field<uint32_t>(obj, 0x228); p != lift_field<uint32_t>(obj, 0x22c); p += 4) {
+        invalidParamIf(!(p < lift_field<uint32_t>(obj, 0x22c)));
+        ext_006452D0(ptrFromAddr(dwordAt(p)));
+    }
+
+    // Phase 2: range B at +0x214 (begin +0x218, end +0x21c): destroy elements, then truncate.
+    {
+        const uint32_t rangeB = objAddr + 0x214;
+        ext_004A5F70(ptrFromAddr(rangeB), lift_field<uint32_t>(obj, 0x218), rangeB,
+                     lift_field<uint32_t>(obj, 0x218), lift_field<uint32_t>(obj, 0x21c));
+        truncateRange(obj, 0x214);
+    }
+
+    // Phase 3: local vector (filled via ext_0046B190), mark subtrees, dispatch; buffer freed at the end.
+    uint32_t vec[4] = {0, 0, 0, 0};
+    ext_0046B190(vec, ptrFromAddr(objAddr + 0x234));
+    for (uint32_t p = vec[1]; p != vec[2]; p += 4) {
+        invalidParamIf(!(p < vec[2]));
+        ext_00586D00(ptrFromAddr(dwordAt(p) + 4));
+        ext_005A13C0(ptrFromAddr(dwordAt(p)), mem_00B40640);
+    }
+
+    // Phase 4: object from ext_00594000; its range at +0x238 (begin +0x23c, end +0x240) -> ext_005A1150.
+    uint8_t* const obj2 = static_cast<uint8_t*>(ptrFromAddr(static_cast<uint32_t>(ext_00594000())));
+    for (uint32_t p = lift_field<uint32_t>(obj2, 0x23c); p != lift_field<uint32_t>(obj2, 0x240); p += 4) {
+        invalidParamIf(!(p < lift_field<uint32_t>(obj2, 0x240)));
+        ext_005A1150(ptrFromAddr(dwordAt(p)), ptrFromAddr(mem_00B40640), 7, mem_00B40640);
+    }
+
+    // Phase 5: range at +0x224 -> ext_00645220(elem).
+    for (uint32_t p = lift_field<uint32_t>(obj, 0x228); p != lift_field<uint32_t>(obj, 0x22c); p += 4) {
+        invalidParamIf(!(p < lift_field<uint32_t>(obj, 0x22c)));
+        ext_00645220(ptrFromAddr(dwordAt(p)));
+    }
+
+    // Phase 6: range at +0x234 (begin +0x238, end +0x23c): two vtable slots on subobject elem+0xc.
+    for (uint32_t p = lift_field<uint32_t>(obj, 0x238); p != lift_field<uint32_t>(obj, 0x23c); p += 4) {
+        invalidParamIf(!(p < lift_field<uint32_t>(obj, 0x23c)));
+        const uint32_t sub = dwordAt(p) + 0xc;
+        callSlot1(dwordAt(dwordAt(sub) + 0x24))(ptrFromAddr(sub), 0);
+        callSlot2(dwordAt(dwordAt(sub) + 0x28))(ptrFromAddr(sub), 0, 1);
+    }
+
+    // Phase 7: truncate range at +0x234.
+    truncateRange(obj, 0x234);
+
+    // Phase 8: truncate range at +0x248.
+    truncateRange(obj, 0x244);
+
+    // Phase 9: range at +0x224 -> virtual calls on the object graph rooted at elem.
+    for (uint32_t p = lift_field<uint32_t>(obj, 0x228); p != lift_field<uint32_t>(obj, 0x22c); p += 4) {
+        invalidParamIf(!(p < lift_field<uint32_t>(obj, 0x22c)));
+        const uint32_t vtblObj = dwordAt(dwordAt(p));
+        const uint32_t subB = dwordAt(vtblObj + 0x20c) + 0xc;
+        callSlot1(dwordAt(dwordAt(subB) + 0x24))(ptrFromAddr(subB), 5);
+
+        const uint32_t subV = dwordAt(dwordAt(p)) + 0xc;
+        callSlot1(dwordAt(dwordAt(subV) + 0x24))(ptrFromAddr(subV), 5);
+        callSlot2(dwordAt(dwordAt(subV) + 0x28))(ptrFromAddr(subV), 5, 1);
+    }
+
+    // Epilogue: free the local vector buffer if it was allocated.
+    if (vec[1] != 0) {
+        ext_006A5C5C(vec[1]);
+    }
+}
+} // namespace lift_004A7C20
