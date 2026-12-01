@@ -1616,3 +1616,52 @@ void fn_00759C60(void* self, void* arg) {
     }
 }
 } // namespace lift_00759C60
+
+// [0x00757DC0]
+namespace lift_00757DC0 {
+extern void ext_007275F0(void* self, uint32_t arg);
+extern void ext_00727C80(void* self, int32_t val);
+extern void ext_007283B0(void* self);
+extern int32_t ext_006E7460(void* self);
+extern void ext_007279A0(void* self, uint32_t v);
+
+// @name Unknown::writeRecordSequence_00757DC0
+// @class Unknown
+// @summary Reads an int32 from arg via ext_006E7460, then writes a fixed sequence of string/int fields and refresh calls to the subobject at this+0xAC+4, plus byte fields from arg at +0x98..+0x9A.
+// @field Unknown +0xAC void* field_0xAC
+// @field Unknown +0x98 uint8_t field_0x98
+// @field Unknown +0x99 uint8_t field_0x99
+// @field Unknown +0x9A uint8_t field_0x9A
+void fn_00757DC0(void* self, void* arg) {
+    void* sub = lift_field<uint8_t*>(self, 0xAC) + 4;
+    ext_007275F0(sub, 0x00AACD0Cu);
+    ext_00727C80(sub, 0xFA);
+    ext_007283B0(sub);
+
+    int32_t r1 = ext_006E7460(arg);
+
+    sub = lift_field<uint8_t*>(self, 0xAC) + 4;
+    ext_007275F0(sub, 0x00AAD558u);
+    ext_007279A0(sub, static_cast<uint32_t>(r1));
+    ext_007283B0(sub);
+
+    int32_t r2 = ext_006E7460(static_cast<uint8_t*>(arg) + 0x4C);
+
+    sub = lift_field<uint8_t*>(self, 0xAC) + 4;
+    ext_007275F0(sub, 0x00AAD54Cu);
+    ext_007279A0(sub, static_cast<uint32_t>(r2));
+    ext_007283B0(sub);
+
+    sub = lift_field<uint8_t*>(self, 0xAC) + 4;
+    ext_007275F0(sub, 0x00AAD53Cu);
+    ext_00727C80(sub, static_cast<int32_t>(lift_field<uint8_t>(arg, 0x98)));
+
+    sub = lift_field<uint8_t*>(self, 0xAC) + 4;
+    ext_00727C80(sub, static_cast<int32_t>(lift_field<uint8_t>(arg, 0x99)));
+
+    sub = lift_field<uint8_t*>(self, 0xAC) + 4;
+    ext_00727C80(sub, static_cast<int32_t>(lift_field<uint8_t>(arg, 0x9A)));
+
+    ext_007283B0(lift_field<uint8_t*>(self, 0xAC) + 4);
+}
+} // namespace lift_00757DC0
