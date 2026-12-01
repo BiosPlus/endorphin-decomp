@@ -9253,3 +9253,91 @@ void* __thiscall fn_0070A620(void* self, uint32_t arg0) {
     return self;
 }
 } // namespace lift_0070A620
+
+// [0x0070C3B0]
+namespace lift_0070C3B0 {
+// @name Unknown::equals_0070C3B0
+// @class Unknown
+// @summary Compares this object with another by checking two strings, four 3-double vectors, and three scalar getters.
+// @field Unknown +0xF4 void* field_0xF4
+
+
+    const char* __fastcall ext_006BADB0(void* self);
+    void* __fastcall ext_006B9D80(void* ecx, const char* s);
+    void* __fastcall ext_0077FB40(void* self);
+    void* __thiscall ext_0070BBD0(void* self, double* out);
+    double* __thiscall ext_0070BC70(void* self, double* out);
+    void* __thiscall ext_0070BD10(void* self, double* out);
+    void* __thiscall ext_0070BDB0(void* self, double* out);
+    const char* __fastcall ext_006E7460(void* self);
+    int32_t __thiscall ext_006BA660(void* self, const char* other);
+    double __fastcall ext_0070BE80(void* self);
+    double __fastcall ext_0070BF00(void* self);
+    double __fastcall ext_0070BFD0(void* self);
+    int32_t __thiscall ext_006BA6C0(void* self, const char* other);
+    void __fastcall ext_006D80A0(void* self);
+    void __fastcall ext_006B9D70(void* self);
+
+static bool triples_equal(const double* a, const double* b) {
+    return a[0] == b[0] && a[1] == b[1] && a[2] == b[2];
+}
+
+extern uint8_t __thiscall fn_0070C3B0(void* self, void* other) {
+    uint8_t str1[64]{};
+    uint8_t str2[64]{};
+
+    ext_006B9D80(str1 + 4, ext_006BADB0(self));
+    ext_006B9D80(str2 + 4, ext_006BADB0(other));
+
+    double a1[4], a2[4], a3[4], a4[4];
+    double b1[4], b2[4], b3[4], b4[4];
+
+    ext_0077FB40(a1);
+    ext_0070BBD0(self, a1);
+    ext_0077FB40(a2);
+    ext_0070BC70(self, a2);
+    ext_0077FB40(a3);
+    ext_0070BD10(self, a3);
+    ext_0077FB40(a4);
+    ext_0070BDB0(self, a4);
+
+    ext_0077FB40(b1);
+    ext_0070BBD0(other, b1);
+    ext_0077FB40(b2);
+    ext_0070BC70(other, b2);
+    ext_0077FB40(b3);
+    ext_0070BD10(other, b3);
+    ext_0077FB40(b4);
+    ext_0070BDB0(other, b4);
+
+    bool eq = true;
+    if (ext_006BA660(str1 + 4, ext_006E7460(str2)) != 0) {
+        eq = false;
+    } else if (!triples_equal(a1, b1) || !triples_equal(a2, b2) ||
+               !triples_equal(a3, b3) || !triples_equal(a4, b4)) {
+        eq = false;
+    } else if (ext_0070BE80(self) != ext_0070BE80(other) ||
+               ext_0070BF00(self) != ext_0070BF00(other) ||
+               ext_0070BFD0(self) != ext_0070BFD0(other)) {
+        eq = false;
+    } else {
+        const char* s_other = ext_006E7460(static_cast<uint8_t*>(other) + 0xF4);
+        if (ext_006BA6C0(static_cast<uint8_t*>(self) + 0xF4, s_other) != 0) {
+            eq = false;
+        }
+    }
+
+    ext_006D80A0(b4);
+    ext_006D80A0(b3);
+    ext_006D80A0(b2);
+    ext_006D80A0(b1);
+    ext_006D80A0(a4);
+    ext_006D80A0(a3);
+    ext_006D80A0(a2);
+    ext_006D80A0(a1);
+    ext_006B9D70(str2);
+    ext_006B9D70(str1);
+
+    return eq ? 1 : 0;
+}
+} // namespace lift_0070C3B0
