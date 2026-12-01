@@ -6890,3 +6890,114 @@ void fn_004EDC60(void* self, uint32_t count) {
     ext_004ED7D0(static_cast<uint8_t*>(self) + 8, count, val);
 }
 } // namespace lift_004EDC60
+
+// [0x004EDC90] sub_004EDC90 (385 bytes)
+namespace lift_004EDC90 {
+// Known callee 0x004ED7D0: Vector8::resize (Resizes a vector of 8-byte elements to count: grows by count-size via ext_004E31D0 when count > size, erases [begin+count*8, end) via ext_00490960 when count < size, no-op when count == size or empty; forwards val.words[1] (if nonzero) to a virtual method at vtable slot 30.)
+struct Vec8Val {
+    uint32_t words[2];
+};
+extern void ext_004ED7D0(void* self, uint32_t count, Vec8Val val);
+
+// Callee 0x006720E0 (43B, not yet lifted): thiscall, ecx = out slot, one stack arg = pointer to a 28-byte record.
+extern void ext_006720E0(void* thisp, void* record);
+
+extern uint32_t mem_00B599BC;
+extern uint32_t mem_00925134;  // IAT slot for MSVCR80!_invalid_parameter_noinfo
+
+// Temporary pair filled by ext_006720E0: {first value, object pointer}.
+struct Vec8Temp {
+    uint32_t first;
+    uint32_t ptr;
+};
+
+static void* to_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+static void* vtbl_slot(void* obj, size_t index) {
+    return reinterpret_cast<void**>(*reinterpret_cast<void***>(obj))[index];
+}
+
+// Vtable slot 28 (0x70): returns a pointer to a uint32 value; takes a hidden return buffer and one arg.
+using VFn28 = void* (__thiscall*)(void* self, void* ret, void* arg);
+// Vtable slot 30 (0x78): takes one arg.
+using VFn30 = void (__thiscall*)(void* self, void* arg);
+
+// Number of 28-byte records in the vector at +0x40/+0x44 (signed (end - begin) / 28).
+static uint32_t record_count(void* self) {
+    uint32_t begin = lift_field<uint32_t>(self, 0x40);
+    if (begin == 0) {
+        return 0;
+    }
+    int32_t diff = static_cast<int32_t>(lift_field<uint32_t>(self, 0x44) - begin);
+    return static_cast<uint32_t>(diff / 28);
+}
+
+// @name Unknown::rebindVector8FromRecords
+// @class Unknown
+// @summary Resizes the Vector8 embedded at +0x08 to the count of 28-byte records at +0x40, then for each record builds a temp pair via ext_006720E0 and stores it into the matching 8-byte slot (releasing the old object and the temp's object reference).
+// @field Unknown +0x0C uint8_t* vec8Begin
+// @field Unknown +0x10 uint8_t* vec8End
+// @field Unknown +0x40 uint8_t* recordsBegin
+// @field Unknown +0x44 uint8_t* recordsEnd
+void fn_004EDC90(void* self) {
+    // The original SEH frame is omitted: no exception is expected here. The
+    // _invalid_parameter_noinfo calls are kept through the IAT slot; like the
+    // original, they return and execution continues.
+    auto invalid_parameter = []() {
+        reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+    };
+
+    const uint32_t count = record_count(self);
+
+    Vec8Val fill{};
+    fill.words[0] = 0;
+    fill.words[1] = mem_00B599BC;
+    ext_004ED7D0(static_cast<uint8_t*>(self) + 0x08, count, fill);
+
+    for (uint32_t i = 0; i < record_count(self); ++i) {
+        const uint32_t recordsBegin = lift_field<uint32_t>(self, 0x40);
+        if (recordsBegin == 0 || i >= record_count(self)) {
+            invalid_parameter();
+        }
+        const uint32_t record = recordsBegin + i * 28;
+
+        Vec8Temp tmp{};
+        ext_006720E0(&tmp, to_ptr(record));
+
+        const uint32_t vec8Begin = lift_field<uint32_t>(self, 0x0C);
+        const uint32_t vec8End = lift_field<uint32_t>(self, 0x10);
+        if (vec8Begin == 0 ||
+            i >= static_cast<uint32_t>(static_cast<int32_t>(vec8End - vec8Begin) / 8)) {
+            invalid_parameter();
+        }
+        const uint32_t slotAddr = vec8Begin + i * 8;
+        if (slotAddr != static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&tmp))) {
+            void* slot = to_ptr(slotAddr);
+
+            // Release the object previously held by the slot.
+            const uint32_t oldObj = lift_field<uint32_t>(slot, 4);
+            if (oldObj != 0) {
+                reinterpret_cast<VFn30>(vtbl_slot(to_ptr(oldObj), 30))(to_ptr(oldObj), slot);
+            }
+
+            lift_field<uint32_t>(slot, 4) = tmp.ptr;
+
+            uint32_t first = 0;
+            if (tmp.ptr != 0) {
+                void* obj = to_ptr(tmp.ptr);
+                void* ret = reinterpret_cast<VFn28>(vtbl_slot(obj, 28))(obj, &tmp, &tmp);
+                first = *static_cast<uint32_t*>(ret);
+            }
+            lift_field<uint32_t>(slot, 0) = first;
+        }
+
+        // Release the temp's object reference.
+        if (tmp.ptr != 0) {
+            void* obj = to_ptr(tmp.ptr);
+            reinterpret_cast<VFn30>(vtbl_slot(obj, 30))(obj, &tmp);
+        }
+    }
+}
+} // namespace lift_004EDC90

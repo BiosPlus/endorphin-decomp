@@ -1009,6 +1009,7 @@ struct Unknown_Fields {
     // +0xC   std::string field_0x0C (copied into a local string in the catch path; type inferred from ctor/c_str usage)  (evidence: 0x00432490) // CONFLICT: multiple definitions at +0xC
     // +0xC   std::string field_0x0C (copied into a local string in the catch path; type inferred from ctor/c_str/dtor IAT usage)  (evidence: 0x00432910) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 vec0_cap  (evidence: 0x0065F100) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint8_t*                 vec8Begin  (evidence: 0x004EDC90) // CONFLICT: multiple definitions at +0xC
     // +0xC   void**                   vecEnd  (evidence: 0x00413480) // CONFLICT: multiple definitions at +0xC
     // +0xC   pointer                  vecHolder  (evidence: 0x0067A670, 0x0067AEB0, 0x0067AEF0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint8_t                  vec_0x0C  (evidence: 0x00645CA0) // CONFLICT: multiple definitions at +0xC
@@ -1145,6 +1146,7 @@ struct Unknown_Fields {
     // +0x10  uint32_t                 value_a1  (evidence: 0x004B75A0) // CONFLICT: multiple definitions at +0x10
     // +0x10  Vector8                  vec  (evidence: 0x00504070) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t                 vec1_begin_or_header  (evidence: 0x004F0BA0) // CONFLICT: multiple definitions at +0x10
+    // +0x10  uint8_t*                 vec8End  (evidence: 0x004EDC90) // CONFLICT: multiple definitions at +0x10
     // +0x10  void*                    vecCapEnd  (evidence: 0x00413480) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t                 vecPtr  (evidence: 0x0050B9B0) // CONFLICT: multiple definitions at +0x10
     // +0x10  void*                    vecPtr  (evidence: 0x004BB6C0, 0x00517600, 0x0060ACD0) // CONFLICT: multiple definitions at +0x10
@@ -2115,6 +2117,7 @@ struct Unknown_Fields {
     // +0x40  void*                    nextNode  (evidence: 0x006E62A0, 0x006EFEA0) // CONFLICT: multiple definitions at +0x40
     // +0x40  int32_t                  outCount  (evidence: 0x007DCED0) // CONFLICT: multiple definitions at +0x40
     // +0x40  uintptr_t                rangeBegin  (evidence: 0x0063F620) // CONFLICT: multiple definitions at +0x40
+    // +0x40  uint8_t*                 recordsBegin  (evidence: 0x004EDC90) // CONFLICT: multiple definitions at +0x40
     // +0x40  double                   result  (evidence: 0x0062E2D0) // CONFLICT: multiple definitions at +0x40
     // +0x40  void*                    selfNode1  (evidence: 0x0074AE40) // CONFLICT: multiple definitions at +0x40
     // +0x40  float                    stdDev  (evidence: 0x00514D30) // CONFLICT: multiple definitions at +0x40
@@ -2159,6 +2162,7 @@ struct Unknown_Fields {
     // +0x44  uint8_t p1_f44 (address taken, p1+0x44)  (evidence: 0x00803C40) // CONFLICT: multiple definitions at +0x44
     // +0x44  int32_t* field_0x44 (per-key result table; entry for key is zeroed on every path)  (evidence: 0x007842E0) // CONFLICT: multiple definitions at +0x44
     // +0x44  uintptr_t                rangeEnd  (evidence: 0x0063F620) // CONFLICT: multiple definitions at +0x44
+    // +0x44  uint8_t*                 recordsEnd  (evidence: 0x004EDC90) // CONFLICT: multiple definitions at +0x44
     // +0x44  uint8_t                  subobj_0x44  (evidence: 0x00501DC0) // CONFLICT: multiple definitions at +0x44
     // +0x44  void*                    subobject  (evidence: 0x0063DE30) // CONFLICT: multiple definitions at +0x44
     // +0x44  uint8_t                  tree_0x44  (evidence: 0x0047DBC0) // CONFLICT: multiple definitions at +0x44
