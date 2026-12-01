@@ -3776,3 +3776,101 @@ void fn_004D27D0(void* self) {
     }
 }
 } // namespace lift_004D27D0
+
+// [0x004D9880]
+namespace lift_004D9880 {
+// Known callee 0x005A1150: sub_005A1150 (Updates state if enabled and changed, notifies subobject at +0x160 and list at +0x58c, and propagates to list at +0x598 when state > 1 and increasing.)
+extern void __fastcall ext_005A1150(void* self, void* /*edx*/, int32_t arg1, uint32_t arg2);
+// Known callee 0x00586D00: Unknown::markSubtreeFlag (Sets byte flag at +0xE0 to 1, then recursively calls itself on each child pointer in [+0x80, +0x84).)
+extern void __fastcall ext_00586D00(void* self);
+// Known callee 0x005A13C0: TraverseTreeAndDispatchRanges_005A13C0 (If field_0x5ec is non-null, calls ext_005A12B0(self, arg0) and then ext_00624630(field_0x5ec).)
+extern void __fastcall ext_005A13C0(void* self, uint32_t arg0);
+// Known callee 0x005A1600: Unknown::forEachNodeInRange_005A1600 (If the flag at +0x5EC is set, runs forEachNodeCallWithOffset over the node range at +0x598 with callback 0x5B67A0 and zero offset.)
+extern void __fastcall ext_005A1600(void* self);
+// Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
+extern int32_t __cdecl ext_00594000(void);
+// Known callee 0x00642690: sub_00642690 (Member forwarding thunk: loads subobject pointer at +0xC and tail-calls sub_00648980.)
+extern void __fastcall ext_00642690(void* self);
+// Known callee 0x006426B0: sub_006426B0 (Member forwarding thunk: loads subobject pointer at +0xC and tail-calls sub_006489D0.)
+extern void __fastcall ext_006426B0(void* self);
+// Known callee 0x005E12D0: forwardToChild (If the object at self+0x234 is non-null, tail-dispatch to its vtable slot 6 with that object as `this`; otherwise return.)
+extern void __fastcall ext_005E12D0(void* self);
+// Global read at 0x00B40640 (passed as an argument to the subobject vtable calls).
+extern int mem_00B40640;
+// _invalid_parameter_noinfo import slot; only used by debug-assert guards in the original, not reproduced.
+extern int mem_00925134;
+
+namespace {
+
+// 32-bit guest address -> host pointer helper.
+inline void* G(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+} // namespace
+
+// @name Unknown::updateStateAndDispatchChildren_004D9880
+// @class Unknown
+// @summary Caches the state word from the object at self+0x214 into self+0x1F4, optionally runs the state-update sequence (flag != 0), forwards to the global subobject thunks unless their flags are set, then dispatches each non-null child in the [self+0x04, self+0x08) array to 0x005E12D0.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x1F4 uint32_t field_0x1F4
+// @field Unknown +0x1F8 uint8_t field_0x1F8
+// @field Unknown +0x1F9 uint8_t field_0x1F9
+// @field Unknown +0x204 uint32_t field_0x204
+// @field Unknown +0x214 uint32_t field_0x214
+void __thiscall fn_004D9880(void* self, uint8_t flag) {
+    // Debug-assert guards from the original (_invalid_parameter_noinfo) are not reproduced.
+    (void)&mem_00925134;
+
+    // X = object pointed to by self+0x214. Its field +0x5F4 is cached into self+0x1F4.
+    uint8_t* x = static_cast<uint8_t*>(G(lift_field<uint32_t>(self, 0x214)));
+    lift_field<uint32_t>(self, 0x1F4) = lift_field<uint32_t>(x, 0x5F4);
+
+    if (flag != 0) {
+        // Subobject lives at X+0x164 (its vtable pointer is the first dword). Virtual calls use it as `this`.
+        uint8_t saved[0x40];
+        void* sub = x + 0x164;
+        void** vt = *reinterpret_cast<void***>(sub);
+
+        using Slot3 = uint32_t (__thiscall*)(void*, uint32_t);
+        using Slot0 = void (__thiscall*)(void*, uint32_t, uint32_t, uint32_t);
+
+        ext_005A1150(x, nullptr, 0, static_cast<uint32_t>(mem_00B40640));
+
+        uint32_t block = reinterpret_cast<Slot3>(vt[3])(sub, static_cast<uint32_t>(mem_00B40640));
+        std::memcpy(saved, G(block), sizeof(saved));
+
+        reinterpret_cast<Slot0>(vt[0])(sub, 0,
+                                       static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)) + 0x1A4,
+                                       lift_field<uint32_t>(self, 0x204));
+
+        ext_00586D00(x + 4);
+        ext_005A13C0(x, lift_field<uint32_t>(self, 0x204));
+        ext_005A1150(x, nullptr, lift_field<uint32_t>(self, 0x1F4), lift_field<uint32_t>(self, 0x204));
+        ext_005A1600(x);
+
+        uint32_t dst = reinterpret_cast<Slot3>(vt[3])(sub, static_cast<uint32_t>(mem_00B40640));
+        std::memcpy(G(dst), saved, sizeof(saved));
+    }
+
+    // Global object (from ext_00594000) -> subobject at +0xF8; forward via thunks unless flagged.
+    uint32_t sub = lift_field<uint32_t>(G(static_cast<uint32_t>(ext_00594000())), 0xF8);
+    if (lift_field<uint8_t>(self, 0x1F8) == 0) {
+        ext_00642690(G(sub));
+    }
+    if (lift_field<uint8_t>(self, 0x1F9) == 0) {
+        ext_006426B0(G(sub));
+    }
+
+    // Dispatch each non-null child pointer in [self+0x04, self+0x08).
+    uint32_t cur = lift_field<uint32_t>(self, 0x04);
+    while (cur != lift_field<uint32_t>(self, 0x08)) {
+        uint32_t child = lift_field<uint32_t>(G(cur), 0);
+        if (child != 0) {
+            ext_005E12D0(G(child));
+        }
+        cur += 4;
+    }
+}
+} // namespace lift_004D9880
