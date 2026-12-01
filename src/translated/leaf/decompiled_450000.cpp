@@ -7765,3 +7765,74 @@ void __thiscall fn_00453C00(void* self) {
     ext_00452E20(self);
 }
 } // namespace lift_00453C00
+
+// [0x00453250]
+namespace lift_00453250 {
+// @name refreshNodeHierarchyIfReady
+// @summary Refreshes node hierarchy and list boxes under lock if the global state flag is active and the selected string matches.
+// @field Self +0x20 void* hwnd
+// @field Self +0x78 void* stringList
+// @field Self +0xA4 int32_t selectedIndex
+// @field Self +0xAA uint8_t dirtyFlag
+
+
+extern int32_t __cdecl ext_00594000(void);
+extern void __thiscall ext_0065C640(void* self);
+extern void __thiscall ext_0065C650(void* self);
+extern uint8_t ext_00430380(void);
+extern void* __thiscall ext_006AD940(void* self);
+extern int32_t __thiscall ext_00492520(void* self, int32_t selector);
+extern void* __thiscall ext_00494860(void* self, void* out_str, int32_t index);
+extern void __thiscall ext_00451A20(void* self, void* node, void* arg2);
+extern void __thiscall ext_00452E20(void* self);
+
+extern uint32_t mem_00ACDB40;
+extern const char* mem_00A3464C;
+extern uint8_t (__cdecl *mem_00924FC8)(const void* str, const char* cstr);
+extern void (__thiscall *mem_00924FF4)(void* str);
+extern int32_t (__stdcall *mem_0092568C)(void* hwnd);
+
+void __thiscall fn_00453250(void* self) {
+    uint8_t* self_bytes = reinterpret_cast<uint8_t*>(self);
+    uint8_t* g = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_00594000()));
+    void* lock_provider = *reinterpret_cast<void**>(g + 0x258);
+    using GetLockFn = void* (__thiscall*)(void*);
+    void** vtable = *reinterpret_cast<void***>(lock_provider);
+    GetLockFn get_lock = reinterpret_cast<GetLockFn>(vtable[0x1D8 / sizeof(void*)]);
+    void* lock_obj = get_lock(lock_provider);
+
+    ext_0065C640(lock_obj);
+
+    (void)mem_00ACDB40;
+    if (ext_00430380() == 0) {
+        ext_0065C650(lock_obj);
+        return;
+    }
+
+    uint8_t* g2 = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_00594000()));
+    void* ctx = *reinterpret_cast<void**>(g2 + 0x26C);
+    void* obj = ext_006AD940(ctx);
+
+    void* arg0 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00492520(obj, 0)));
+    void* arg1 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00492520(obj, 1)));
+
+    if (arg0 != nullptr && arg1 != nullptr) {
+        int32_t index = *reinterpret_cast<int32_t*>(self_bytes + 0xA4);
+        uint8_t temp_str[32]{};
+        void* str_ptr = ext_00494860(self_bytes + 0x78, temp_str, index);
+        uint8_t not_equal = mem_00924FC8(str_ptr, mem_00A3464C);
+        mem_00924FF4(temp_str);
+
+        if (not_equal == 0) {
+            *reinterpret_cast<uint8_t*>(self_bytes + 0xAA) = 0;
+            ext_00451A20(self, reinterpret_cast<uint8_t*>(arg1) + 0x160, arg0);
+            if (*reinterpret_cast<uint8_t*>(self_bytes + 0xAA) != 0) {
+                ext_00452E20(self);
+                mem_0092568C(*reinterpret_cast<void**>(self_bytes + 0x20));
+            }
+        }
+    }
+
+    ext_0065C650(lock_obj);
+}
+} // namespace lift_00453250

@@ -202,7 +202,7 @@ struct Self_Fields {
     // +0x20  uint8_t[0x1c]            field_0x20  (evidence: 0x00581C00) // CONFLICT: multiple definitions at +0x20
     // +0x20  void*                    field_0x20  (evidence: 0x0048F590, 0x006767D0) // CONFLICT: multiple definitions at +0x20
     // +0x20  HWND                     hwnd  (evidence: 0x006AC230) // CONFLICT: multiple definitions at +0x20
-    // +0x20  void*                    hwnd  (evidence: 0x006B4AA0) // CONFLICT: multiple definitions at +0x20
+    // +0x20  void*                    hwnd  (evidence: 0x00453250, 0x006B4AA0) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint8_t*                 items  (evidence: 0x007C8820) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint8_t*                 items_end  (evidence: 0x0048FC70) // CONFLICT: multiple definitions at +0x20
     // +0x20  HWND                     m_hWnd  (evidence: 0x0044ABD0) // CONFLICT: multiple definitions at +0x20
@@ -363,6 +363,7 @@ struct Self_Fields {
     // +0x78  void*                    iterNode  (evidence: 0x0065D5B0) // CONFLICT: multiple definitions at +0x78
     // +0x78  uint8_t[1]               lookupContainer  (evidence: 0x00452750) // CONFLICT: multiple definitions at +0x78
     // +0x78  void*                    selectedItemOwner  (evidence: 0x00424A10) // CONFLICT: multiple definitions at +0x78
+    // +0x78  void*                    stringList  (evidence: 0x00453250) // CONFLICT: multiple definitions at +0x78
     // +0x78  uint32_t*                vecAEnd  (evidence: 0x005A2DC0) // CONFLICT: multiple definitions at +0x78
     // +0x79  uint8_t                  field_0x79  (evidence: 0x00402970, 0x00406FC0)
     // +0x7C  float                    field_0x7C  (evidence: 0x00402970, 0x00406FC0) // CONFLICT: multiple definitions at +0x7C
@@ -422,6 +423,7 @@ struct Self_Fields {
     // +0xA4  uint8_t[0x10]            field_0xa4  (evidence: 0x00581C00) // CONFLICT: multiple definitions at +0xA4
     // +0xA4  void*                    field_0xa4  (evidence: 0x00581D90, 0x006B0520) // CONFLICT: multiple definitions at +0xA4
     // +0xA4  uint32_t                 hwndListBox  (evidence: 0x0040D6E0) // CONFLICT: multiple definitions at +0xA4
+    // +0xA4  int32_t                  selectedIndex  (evidence: 0x00453250) // CONFLICT: multiple definitions at +0xA4
     // +0xA4  uint8_t                  subobj_A4  (evidence: 0x00545680) // CONFLICT: multiple definitions at +0xA4
     // +0xA4  Tree                     tree_0xa4  (evidence: 0x0043F8B0) // CONFLICT: multiple definitions at +0xA4
     // +0xA4  void*                    vtable_A4  (evidence: 0x00408470) // CONFLICT: multiple definitions at +0xA4
@@ -431,6 +433,7 @@ struct Self_Fields {
     // +0xA8  uint32_t                 field_0xa8  (evidence: 0x00581C00, 0x006B0520) // CONFLICT: multiple definitions at +0xA8
     // +0xA8  float                    inertiaZ  (evidence: 0x007C5D30) // CONFLICT: multiple definitions at +0xA8
     // +0xA8  void*                    vtable_A8  (evidence: 0x00408470) // CONFLICT: multiple definitions at +0xA8
+    // +0xAA  uint8_t                  dirtyFlag  (evidence: 0x00453250)
     // +0xAC  uint32_t                 field_0xAC  (evidence: 0x00402970, 0x00406FC0, 0x00455D80) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  uintptr_t                field_0xAC  (evidence: 0x0072DB90) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    field_0xAC  (evidence: 0x00401690, 0x00762ED0, 0x0077BF50) // CONFLICT: multiple definitions at +0xAC
