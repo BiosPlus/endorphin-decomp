@@ -8,6 +8,7 @@
 // Recovered field layout for KeyMappingDialog:
 namespace lifted_layout {
 struct KeyMappingDialog_Fields {
+    // +0x74  uint8_t                  field_0x74  (evidence: 0x00421650)
     // +0xC8  void*                    field_0xc8  (evidence: 0x00420D10)
     // +0xCC  uint32_t                 field_0xcc  (evidence: 0x00420D10)
     // +0xEC  uint32_t                 hwndList  (evidence: 0x00420D10)

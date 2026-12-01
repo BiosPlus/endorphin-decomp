@@ -7399,3 +7399,34 @@ void __thiscall fn_00420D10(void* self, const void* arg0) {
     mem_009242F4(&str_ctrl);
 }
 } // namespace lift_00420D10
+
+// [0x00421650] KeyMappingDialog::populateFromControl_00421650 (149 bytes)
+namespace lift_00421650 {
+// @name KeyMappingDialog::populateFromControl_00421650
+// @class KeyMappingDialog
+// @summary Reads a CString from the control at +0x74, converts it to std::string, passes it to populateKeyList_00420D10, and clears the out DWORD.
+// @field KeyMappingDialog +0x74 uint8_t field_0x74
+
+extern void ext_006A63FA(void* ctrl, void* out_cstring, void* arg, int zero);
+extern void ext_00420D10(void* self, const void* str_ptr);
+
+extern const char* (*mem_00924300)(void* cstring);
+extern void (*mem_00924FE4)(void* str_ptr, const char* cstr);
+extern void (*mem_00924FF4)(void* str_ptr);
+extern void (*mem_009242F4)(void* cstring);
+
+extern void fn_00421650(void* self, void* arg0, uint32_t* out) {
+    (void)mem_00924FE4;
+    (void)mem_00924FF4;
+    void* cstring_buf = nullptr;
+    ext_006A63FA(reinterpret_cast<uint8_t*>(self) + 0x74,
+                 &cstring_buf,
+                 *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(arg0) + 0x0c),
+                 0);
+    const char* text = mem_00924300(&cstring_buf);
+    std::string hotkey_str(text ? text : "");
+    ext_00420D10(self, &hotkey_str);
+    *out = 0;
+    mem_009242F4(&cstring_buf);
+}
+} // namespace lift_00421650
