@@ -3989,3 +3989,212 @@ void __thiscall fn_005E4A00(void* self, const float* offset) {
     reinterpret_cast<TargetVfn35>(vtableTarget[0x8C / 4])(target);
 }
 } // namespace lift_005E4A00
+
+// [0x005EC610] sub_005EC610 (696 bytes)
+namespace lift_005EC610 {
+// @name RBTree::eraseNode_005EC610
+// @class RBTree
+// @summary Erases node z from a red-black tree with a nil sentinel, advancing iterator it to its successor first; writes {it_tree, it_node} to *out and decrements the tree size.
+// @field RBTree +0x04 void* head (sentinel node; head->parent is root, head->left is leftmost, head->right is rightmost)
+// @field RBTree +0x08 uint32_t size
+// @field RBNode +0x00 void* left
+// @field RBNode +0x04 void* parent
+// @field RBNode +0x08 void* right
+// @field RBNode +0x50 uint8_t color (0 = red, 1 = black)
+// @field RBNode +0x51 uint8_t isnil
+
+
+extern void ext_006A6DD2(void);
+extern void ext_005E0B20(void* self);
+extern void* ext_005E0B00(void* arg);
+extern void* ext_005E0AE0(void* a);
+extern void ext_005E2B30(void* self, void* node);
+extern void ext_005E2B80(void* self, void* node);
+extern void ext_006A5C5C(void* p);
+
+extern int mem_0088F4C2;
+extern int mem_00929218;
+extern int mem_00924FE4;
+extern int mem_009251C4;
+extern int mem_00928ECC;
+extern int mem_00924FE0;
+extern int mem_009CE164;
+extern int mem_00928EE4;
+
+namespace {
+
+constexpr uint8_t kRed = 0;
+constexpr uint8_t kBlack = 1;
+
+inline void*& left_of(void* n)    { return lift_field<void*>(n, 0x00); }
+inline void*& parent_of(void* n)  { return lift_field<void*>(n, 0x04); }
+inline void*& right_of(void* n)   { return lift_field<void*>(n, 0x08); }
+inline uint8_t& color_of(void* n) { return lift_field<uint8_t>(n, 0x50); }
+inline bool is_nil(void* n)       { return lift_field<uint8_t>(n, 0x51) != 0; }
+
+inline void*& head_of(void* self) { return lift_field<void*>(self, 0x04); }
+inline void*& root_of(void* self) { return parent_of(head_of(self)); }
+
+struct TreeIter {
+    void* tree;
+    void* node;
+};
+
+} // namespace
+
+void* fn_005EC610(void* self, void* out, void* it_tree, void* it_node) {
+    (void)&ext_006A6DD2;
+    (void)&mem_0088F4C2;
+    (void)&mem_00929218;
+    (void)&mem_00924FE4;
+    (void)&mem_009251C4;
+    (void)&mem_00928ECC;
+    (void)&mem_00924FE0;
+    (void)&mem_009CE164;
+    (void)&mem_00928EE4;
+
+    if (is_nil(it_node)) {
+        throw std::out_of_range("invalid map/set<T> iterator");
+    }
+
+    TreeIter it{it_tree, it_node};
+    void* z = it_node;
+    ext_005E0B20(&it);
+
+    void* y = it.node;
+    void* x = nullptr;
+    void* x_parent = nullptr;
+
+    if (is_nil(left_of(z))) {
+        x = right_of(z);
+    } else if (is_nil(right_of(z))) {
+        x = left_of(z);
+    } else {
+        x = right_of(y);
+    }
+
+    if (is_nil(left_of(z)) || is_nil(right_of(z))) {
+        x_parent = parent_of(z);
+        if (!is_nil(x)) {
+            parent_of(x) = x_parent;
+        }
+        if (root_of(self) == z) {
+            root_of(self) = x;
+        } else if (left_of(x_parent) == z) {
+            left_of(x_parent) = x;
+        } else {
+            right_of(x_parent) = x;
+        }
+
+        void* head = head_of(self);
+        if (left_of(head) == z) {
+            left_of(head) = is_nil(x) ? x_parent : ext_005E0B00(x);
+        }
+        head = head_of(self);
+        if (right_of(head) == z) {
+            right_of(head) = is_nil(x) ? x_parent : ext_005E0AE0(x);
+        }
+    } else {
+        parent_of(left_of(z)) = y;
+        left_of(y) = left_of(z);
+        if (y == right_of(z)) {
+            x_parent = y;
+        } else {
+            x_parent = parent_of(y);
+            if (!is_nil(x)) {
+                parent_of(x) = x_parent;
+            }
+            left_of(x_parent) = x;
+            right_of(y) = right_of(z);
+            parent_of(right_of(z)) = y;
+        }
+
+        void* head = head_of(self);
+        if (root_of(self) == z) {
+            root_of(self) = y;
+        } else if (left_of(parent_of(z)) == z) {
+            left_of(parent_of(z)) = y;
+        } else {
+            right_of(parent_of(z)) = y;
+        }
+        parent_of(y) = parent_of(z);
+        uint8_t tmp_color = color_of(y);
+        color_of(y) = color_of(z);
+        color_of(z) = tmp_color;
+        // Note: swap(color_of(y), color_of(z))
+    }
+
+    if (color_of(z) == kBlack) {
+        while (x != root_of(self) && color_of(x) == kBlack) {
+            if (x == left_of(x_parent)) {
+                void* w = right_of(x_parent);
+                if (color_of(w) == kRed) {
+                    color_of(w) = kBlack;
+                    color_of(x_parent) = kRed;
+                    ext_005E2B30(self, x_parent);
+                    w = right_of(x_parent);
+                }
+                if (is_nil(w)) {
+                    x = x_parent;
+                    x_parent = parent_of(x_parent);
+                } else if (color_of(left_of(w)) == kBlack && color_of(right_of(w)) == kBlack) {
+                    color_of(w) = kRed;
+                    x = x_parent;
+                    x_parent = parent_of(x_parent);
+                } else {
+                    if (color_of(right_of(w)) == kBlack) {
+                        color_of(left_of(w)) = kBlack;
+                        color_of(w) = kRed;
+                        ext_005E2B80(self, w);
+                        w = right_of(x_parent);
+                    }
+                    color_of(w) = color_of(x_parent);
+                    color_of(x_parent) = kBlack;
+                    color_of(right_of(w)) = kBlack;
+                    ext_005E2B30(self, x_parent);
+                    break;
+                }
+            } else {
+                void* w = left_of(x_parent);
+                if (color_of(w) == kRed) {
+                    color_of(w) = kBlack;
+                    color_of(x_parent) = kRed;
+                    ext_005E2B80(self, x_parent);
+                    w = left_of(x_parent);
+                }
+                if (is_nil(w)) {
+                    x = x_parent;
+                    x_parent = parent_of(x_parent);
+                } else if (color_of(right_of(w)) == kBlack && color_of(left_of(w)) == kBlack) {
+                    color_of(w) = kRed;
+                    x = x_parent;
+                    x_parent = parent_of(x_parent);
+                } else {
+                    if (color_of(left_of(w)) == kBlack) {
+                        color_of(right_of(w)) = kBlack;
+                        color_of(w) = kRed;
+                        ext_005E2B30(self, w);
+                        w = left_of(x_parent);
+                    }
+                    color_of(w) = color_of(x_parent);
+                    color_of(x_parent) = kBlack;
+                    color_of(left_of(w)) = kBlack;
+                    ext_005E2B80(self, x_parent);
+                    break;
+                }
+            }
+        }
+        color_of(x) = kBlack;
+    }
+
+    ext_006A5C5C(z);
+    uint32_t& sz = lift_field<uint32_t>(self, 0x08);
+    if (sz > 0) {
+        --sz;
+    }
+
+    lift_field<void*>(out, 0x00) = it.tree;
+    lift_field<void*>(out, 0x04) = it.node;
+    return out;
+}
+} // namespace lift_005EC610
