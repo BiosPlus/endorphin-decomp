@@ -1676,3 +1676,39 @@ extern uint8_t __thiscall fn_00761360(void* self, void* arg) {
     return 1;
 }
 } // namespace lift_00761360
+
+// [0x007611C0] sub_007611C0 (94 bytes)
+namespace lift_007611C0 {
+extern int ext_006D91C0(void* arg);
+// Known callee 0x00761230: Unknown::emitDoubleRecord_00761230 (Emits a fixed sequence of string/int records and a double value fetched via ext_006D9060 to the stream at +0xAC+0x4.)
+extern bool ext_00761230(void* self, void* arg);
+// Known callee 0x00761360: Unknown::emitRecordBlock_00761360 (Emits a sequence of string, double, and integer records to the stream at +0xAC+0x4, including a 3-double vector from the argument object.)
+extern uint8_t ext_00761360(void* self, void* arg);
+// Known callee 0x00761550: Unknown::emitRecordBlock_00761550 (Emits a sequence of string, integer, and double records to the stream at +0xAC+0x4, including a 3-double vector from the argument object.)
+extern uint8_t ext_00761550(void* self, void* arg);
+// Known callee 0x00761710: sub_00761710 (Auto-lifted identical-shape clone of 0x007B2210 (Unknown::initAndReturnArg).)
+extern void* ext_00761710(void* self, void* arg);
+
+// @name Unknown::dispatchRecordBlock_007611C0
+// @class Unknown
+// @summary Classifies the argument via ext_006D91C0 and dispatches to one of four record emitters (cases 0-3); returns false for any other class.
+bool fn_007611C0(void* self, void* arg) {
+    const int kind = ext_006D91C0(arg);
+    switch (kind) {
+        case 0:
+            ext_00761230(self, arg);
+            return true;
+        case 1:
+            ext_00761360(self, arg);
+            return true;
+        case 2:
+            ext_00761550(self, arg);
+            return true;
+        case 3:
+            ext_00761710(self, arg);
+            return true;
+        default:
+            return false;
+    }
+}
+} // namespace lift_007611C0
