@@ -2040,3 +2040,65 @@ bool fn_0075FBC0(void* self, void* arg) {
     return true;
 }
 } // namespace lift_0075FBC0
+
+// [0x00759540]
+namespace lift_00759540 {
+extern uint8_t mem_00AAD6AC[];
+
+extern int32_t __cdecl ext_006F7700(uint32_t);
+extern int32_t __cdecl ext_006F7710(uint32_t, int32_t);
+extern void* __thiscall ext_006F8A70(void*);
+extern uint8_t __thiscall ext_006F8EE0(void*, int32_t, void*);
+extern int32_t __thiscall ext_007025B0(void*);
+extern uint8_t __thiscall ext_006B9950(void*);
+extern int32_t __cdecl ext_006F7750(uint32_t, int32_t);
+extern void __thiscall ext_007275F0(void*, const char*);
+extern uint32_t __cdecl ext_006F7730(uint32_t, int32_t);
+extern void __thiscall ext_007279A0(void*, uint32_t);
+extern void __thiscall ext_00728410(void*);
+extern void __thiscall ext_007596B0(void*, void*, int32_t, int32_t);
+extern void __thiscall ext_007284D0(void*);
+extern void __thiscall ext_007283B0(void*);
+extern void __thiscall ext_006B9D70(void*);
+
+// @name Unknown::serializeMatchingRecords_00759540
+// @class Unknown
+// @summary Iterates over records in arg2, filters by arg1/arg3 or arg4 threshold, and serializes matching entries via the subobject at +0xAC+0x4.
+// @field Unknown +0xAC void* field_0xAC
+extern void __thiscall fn_00759540(void* self, void* arg1, uint32_t arg2, int32_t arg3, uint8_t arg4) {
+    int32_t count = ext_006F7700(arg2);
+    if (count <= 0) {
+        return;
+    }
+
+    for (int32_t i = 0; i < count; ++i) {
+        int32_t key = ext_006F7710(arg2, i);
+        uint8_t rec[0x50] = {};
+        ext_006F8A70(rec);
+
+        uint8_t matched = ext_006F8EE0(arg1, key, rec);
+        if (matched != 0) {
+            void* sub = *reinterpret_cast<void**>(rec);
+            if (sub != nullptr && ext_007025B0(sub) == arg3) {
+                matched = 1;
+            } else {
+                matched = (ext_006B9950(rec + 4) == 0) ? 1 : 0;
+            }
+        }
+
+        uint8_t fallback = (arg4 != 0 && ext_006F7750(arg2, i) <= 0xFA0) ? 1 : 0;
+        if (matched != 0 || fallback != 0) {
+            void* serializer = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+            ext_007275F0(serializer, reinterpret_cast<const char*>(mem_00AAD6AC));
+            uint32_t val = ext_006F7730(arg2, i);
+            ext_007279A0(serializer, val);
+            ext_00728410(serializer);
+            ext_007596B0(self, arg1, key, arg3);
+            ext_007284D0(serializer);
+            ext_007283B0(serializer);
+        }
+
+        ext_006B9D70(rec + 4);
+    }
+}
+} // namespace lift_00759540
