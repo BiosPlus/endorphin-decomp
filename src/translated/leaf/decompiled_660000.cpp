@@ -11546,3 +11546,149 @@ bool __cdecl fn_006644E0(const char* filename) {
     return result;
 }
 } // namespace lift_006644E0
+
+// [0x006695C0]
+namespace lift_006695C0 {
+extern void __thiscall ext_00427A60(void* iter);
+extern void* __thiscall ext_0063EFE0(void* self, uint32_t name);
+extern void* __thiscall ext_004275C0(void* self, void* out_str);
+extern void* __thiscall ext_00669210(void* self, void* ret, const void* s);
+extern void* __cdecl ext_00662D00(void* out, const void* a, const void* b);
+extern void* __cdecl ext_00662E70(void* out, const void* in);
+extern void* __thiscall ext_006667E0(void* self, const void* a, const void* b, const void* c, const void* d, uint8_t e, const void* f);
+extern void* __thiscall ext_00668B60(void* self, const void* key);
+extern void* __thiscall ext_00667AB0(void* self, const void* arg1, const void* arg2);
+extern void __thiscall ext_006668B0(void* self);
+
+extern uint32_t mem_00925134;
+extern uint32_t mem_00924FE8;
+extern uint32_t mem_00924FDC;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00924FC0;
+extern uint32_t mem_00A9F838;
+extern uint32_t mem_00A9F5C4;
+extern uint32_t mem_00A9FA6C;
+extern uint32_t mem_00A9F88C;
+extern uint32_t mem_00A9FA10;
+extern uint32_t mem_00A9F970;
+extern const char mem_0092F10C[];
+
+struct MsvcString_006695C0 {
+    uint8_t raw[0x1C];
+};
+
+struct CheckedVecIter_006695C0 {
+    void* container0;
+    void* container1;
+    uint32_t* elem;
+};
+
+static inline void msvc_str_ctor(void* s) {
+    reinterpret_cast<void(__thiscall*)(void*)>(static_cast<uintptr_t>(mem_00924FE8))(s);
+}
+
+static inline void msvc_str_assign(void* dst, const void* src) {
+    reinterpret_cast<void*(__thiscall*)(void*, const void*)>(static_cast<uintptr_t>(mem_00924FDC))(dst, src);
+}
+
+static inline void msvc_str_dtor(void* s) {
+    reinterpret_cast<void(__thiscall*)(void*)>(static_cast<uintptr_t>(mem_00924FF4))(s);
+}
+
+static inline bool msvc_str_eq_cstr(const void* s, const char* cstr) {
+    return reinterpret_cast<bool(__cdecl*)(const void*, const char*)>(static_cast<uintptr_t>(mem_00924FC0))(s, cstr);
+}
+
+static inline void read_attr_str(void* item, uint32_t attr_name, void* dst_str) {
+    void* attr = ext_0063EFE0(item, attr_name);
+    void** vtbl = *reinterpret_cast<void***>(attr);
+    MsvcString_006695C0 tmp;
+    void* res = reinterpret_cast<void*(__thiscall*)(void*, void*)>(vtbl[2])(attr, &tmp);
+    msvc_str_assign(dst_str, res);
+    msvc_str_dtor(&tmp);
+}
+
+// @name ResourceRegistry::loadEntries
+// @class ResourceRegistry
+// @summary Iterates over child items in a node's vector, reads 6 attributes, expands percent tokens and canonicalizes paths, and inserts each entry into the specified tree.
+// @field ResourceRegistry +0x0C uint8_t[16] trees
+// @field ResourceRegistry +0x48 uint8_t[28] base_path
+// @field ResourceRegistry +0x80 uint8_t resolve_paths
+void __thiscall fn_006695C0(void* self, void* node, uint32_t tree_index) {
+    (void)&mem_00925134;
+
+    uint8_t* vec = static_cast<uint8_t*>(node) + 0x24;
+    uint32_t* begin_ptr = *reinterpret_cast<uint32_t**>(vec + 0x04);
+    uint32_t* end_ptr = *reinterpret_cast<uint32_t**>(vec + 0x08);
+
+    CheckedVecIter_006695C0 it{vec, vec, begin_ptr};
+    ext_00427A60(&it);
+
+    CheckedVecIter_006695C0 end_it{vec, vec, end_ptr};
+    ext_00427A60(&end_it);
+
+    while (it.elem < end_it.elem) {
+        void* item = reinterpret_cast<void*>(static_cast<uintptr_t>(*it.elem));
+
+        MsvcString_006695C0 s_a, s_b, s_c, s_d, s_f;
+        msvc_str_ctor(&s_a);
+        msvc_str_ctor(&s_b);
+        msvc_str_ctor(&s_c);
+        msvc_str_ctor(&s_d);
+        msvc_str_ctor(&s_f);
+
+        read_attr_str(item, mem_00A9F838, &s_a);
+        read_attr_str(item, mem_00A9F5C4, &s_b);
+        read_attr_str(item, mem_00A9FA6C, &s_c);
+        read_attr_str(item, mem_00A9F88C, &s_d);
+        read_attr_str(item, mem_00A9FA10, &s_f);
+
+        void* flag_attr = ext_0063EFE0(item, mem_00A9F970);
+        MsvcString_006695C0 flag_tmp;
+        void* flag_str = ext_004275C0(&flag_attr, &flag_tmp);
+        uint8_t flag_eq = msvc_str_eq_cstr(flag_str, mem_0092F10C) ? 1 : 0;
+        msvc_str_dtor(&flag_tmp);
+
+        if (lift_field<uint8_t>(self, 0x80) != 0) {
+            MsvcString_006695C0 expanded, joined, canon;
+            void* exp_res = ext_00669210(self, &expanded, &s_d);
+            msvc_str_assign(&s_d, exp_res);
+            msvc_str_dtor(&expanded);
+
+            void* join_res = ext_00662D00(&joined, static_cast<uint8_t*>(self) + 0x48, &s_d);
+            void* canon_res = ext_00662E70(&canon, join_res);
+            msvc_str_assign(&s_d, canon_res);
+            msvc_str_dtor(&canon);
+            msvc_str_dtor(&joined);
+        } else {
+            MsvcString_006695C0 expanded;
+            void* exp_res = ext_00669210(self, &expanded, &s_d);
+            msvc_str_assign(&s_d, exp_res);
+            msvc_str_dtor(&expanded);
+
+            if (lift_field<uint32_t>(&s_f, 0x14) != 0) {
+                MsvcString_006695C0 expanded_f;
+                void* exp_f_res = ext_00669210(self, &expanded_f, &s_f);
+                msvc_str_assign(&s_f, exp_f_res);
+                msvc_str_dtor(&expanded_f);
+            }
+        }
+
+        uint8_t record[0x98];
+        void* rec_ptr = ext_006667E0(record, &s_c, &s_a, &s_d, &s_f, flag_eq, &s_b);
+        void* tree = static_cast<uint8_t*>(self) + 0x0C + (tree_index << 4);
+        void* bucket = ext_00668B60(tree, &s_c);
+        ext_00667AB0(bucket, &s_a, rec_ptr);
+
+        ext_006668B0(record);
+        msvc_str_dtor(&s_f);
+        msvc_str_dtor(&s_d);
+        msvc_str_dtor(&s_c);
+        msvc_str_dtor(&s_b);
+        msvc_str_dtor(&s_a);
+
+        it.elem += 1;
+        ext_00427A60(&it);
+    }
+}
+} // namespace lift_006695C0
