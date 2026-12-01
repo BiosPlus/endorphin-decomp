@@ -10410,3 +10410,62 @@ void __thiscall fn_006217D0(void* self, [[maybe_unused]] std::uint32_t hiddenArg
     }
 }
 } // namespace lift_006217D0
+
+// [0x00621BF0]
+namespace lift_00621BF0 {
+// @name Vector72::insertSingle
+// @class Vector72
+// @summary Inserts one 72-byte element before an iterator position in a begin/end/capEnd vector and returns an iterator to the new element
+// @field Vector72 +0x04 void* begin
+// @field Vector72 +0x08 void* end
+
+extern void (__stdcall *mem_00925134)();
+extern void __thiscall ext_006217D0(void* self, void* iter_container, uint8_t* pos, uint32_t count, const void* value);
+
+struct Vector72Iter {
+    void* container;
+    void* ptr;
+};
+
+extern Vector72Iter* __thiscall sub_00621BF0(
+    void* self,
+    Vector72Iter* ret_iter,
+    void* iter_container,
+    void* iter_ptr,
+    const void* val_ptr)
+{
+    uint8_t* begin = lift_field<uint8_t*>(self, 0x04);
+    int32_t index = 0;
+
+    if (begin != nullptr) {
+        uint8_t* end = lift_field<uint8_t*>(self, 0x08);
+        int32_t diff = static_cast<int32_t>(end - begin);
+        if (diff / 72 != 0) {
+            if (begin > end) {
+                mem_00925134();
+            }
+            if (iter_container == nullptr || iter_container != self) {
+                mem_00925134();
+            }
+            index = static_cast<int32_t>(static_cast<uint8_t*>(iter_ptr) - begin) / 72;
+        }
+    }
+
+    ext_006217D0(self, iter_container, static_cast<uint8_t*>(iter_ptr), 1, val_ptr);
+
+    uint8_t* new_begin = lift_field<uint8_t*>(self, 0x04);
+    uint8_t* new_end = lift_field<uint8_t*>(self, 0x08);
+    if (new_begin > new_end) {
+        mem_00925134();
+    }
+
+    uint8_t* result_ptr = new_begin + static_cast<intptr_t>(index) * 72;
+    if (result_ptr > new_end || result_ptr < new_begin) {
+        mem_00925134();
+    }
+
+    ret_iter->container = self;
+    ret_iter->ptr = result_ptr;
+    return ret_iter;
+}
+} // namespace lift_00621BF0
