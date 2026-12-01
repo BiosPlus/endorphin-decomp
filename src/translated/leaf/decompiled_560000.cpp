@@ -5449,3 +5449,120 @@ void* __thiscall fn_0056C8B7(void* self) {
     return self;
 }
 } // namespace lift_0056C730
+
+// [0x00567340]
+namespace lift_00567340 {
+// @name dumpJointInfo
+// @summary Dumps joint or constraint parameters to a std::ostream based on version.
+// @field Unknown +0x00 float* field_0x00
+// @field UnknownData +0x00 float version
+// @field UnknownData +0x24 float field_0x24
+// @field UnknownData +0x28 float field_0x28
+// @field UnknownData +0x2c float field_0x2c
+// @field UnknownData +0x30 uint32_t field_0x30
+// @field UnknownData +0x34 uint32_t field_0x34
+// @field UnknownData +0x38 uint32_t field_0x38
+
+
+extern void* __cdecl ext_00435D00(void* os, const char* str);
+
+extern void* mem_00924E90;
+extern void* mem_00924E98;
+extern void* mem_00925010;
+extern float mem_00955998;
+extern double mem_0092A270;
+extern double mem_00958CC8;
+
+static void* call_ostream_endl(void* os) {
+    using Fn = void* (__thiscall*)(void*, void*);
+    return reinterpret_cast<Fn>(mem_00924E98)(os, mem_00924E90);
+}
+
+static void* call_ostream_float(void* os, float val) {
+    using Fn = void* (__thiscall*)(void*, float);
+    return reinterpret_cast<Fn>(mem_00925010)(os, val);
+}
+
+static void write_optional_float(void* os, float val) {
+    double diff = static_cast<double>(std::fabs(val)) - mem_0092A270;
+    if (diff > mem_00958CC8) {
+        void* os2 = ext_00435D00(os, reinterpret_cast<const char*>(0x0092AB74));
+        os2 = call_ostream_float(os2, val);
+        call_ostream_endl(os2);
+    } else {
+        call_ostream_endl(os);
+    }
+}
+
+void __thiscall sub_00567340(void* self, void* os) {
+    void* os_cur = ext_00435D00(os, reinterpret_cast<const char*>(0x00958D04));
+    call_ostream_endl(os_cur);
+
+    uint8_t* obj = *reinterpret_cast<uint8_t**>(self);
+    float version = *reinterpret_cast<float*>(obj);
+
+    if (mem_00955998 > version) {
+        os_cur = ext_00435D00(os, reinterpret_cast<const char*>(0x00958CF8));
+        os_cur = call_ostream_float(os_cur, *reinterpret_cast<float*>(obj + 0x24));
+        call_ostream_endl(os_cur);
+
+        obj = *reinterpret_cast<uint8_t**>(self);
+        os_cur = ext_00435D00(os, reinterpret_cast<const char*>(0x00958CEC));
+        os_cur = call_ostream_float(os_cur, *reinterpret_cast<float*>(obj + 0x2C));
+        call_ostream_endl(os_cur);
+
+        ext_00435D00(os, reinterpret_cast<const char*>(0x00958CE0));
+        obj = *reinterpret_cast<uint8_t**>(self);
+        if (*reinterpret_cast<uint32_t*>(obj + 0x30) == 0) {
+            os_cur = ext_00435D00(os, reinterpret_cast<const char*>(0x00958CDC));
+        } else {
+            os_cur = ext_00435D00(os, reinterpret_cast<const char*>(0x00958CD8));
+        }
+        call_ostream_endl(os_cur);
+        return;
+    }
+
+    ext_00435D00(os, reinterpret_cast<const char*>(0x00958CF8));
+    obj = *reinterpret_cast<uint8_t**>(self);
+    uint32_t f38 = *reinterpret_cast<uint32_t*>(obj + 0x38);
+    if (f38 == 0) {
+        ext_00435D00(os, reinterpret_cast<const char*>(0x00958CD4));
+    } else if (f38 == 1) {
+        ext_00435D00(os, reinterpret_cast<const char*>(0x00958CD0));
+    }
+    obj = *reinterpret_cast<uint8_t**>(self);
+    write_optional_float(os, *reinterpret_cast<float*>(obj + 0x24));
+
+    ext_00435D00(os, reinterpret_cast<const char*>(0x00958CEC));
+    obj = *reinterpret_cast<uint8_t**>(self);
+    uint32_t f34 = *reinterpret_cast<uint32_t*>(obj + 0x34);
+    if (f34 == 2) {
+        ext_00435D00(os, reinterpret_cast<const char*>(0x00958CC0));
+    } else if (f34 == 1) {
+        ext_00435D00(os, reinterpret_cast<const char*>(0x00958CBC));
+    } else if (f34 == 0) {
+        ext_00435D00(os, reinterpret_cast<const char*>(0x0093F8FC));
+    } else if (f34 == 3) {
+        ext_00435D00(os, reinterpret_cast<const char*>(0x00958CB8));
+    } else if (f34 == 4) {
+        ext_00435D00(os, reinterpret_cast<const char*>(0x00958CB4));
+    } else if (f34 == 5) {
+        ext_00435D00(os, reinterpret_cast<const char*>(0x00958CB0));
+    }
+    obj = *reinterpret_cast<uint8_t**>(self);
+    write_optional_float(os, *reinterpret_cast<float*>(obj + 0x2C));
+
+    ext_00435D00(os, reinterpret_cast<const char*>(0x00958CE0));
+    obj = *reinterpret_cast<uint8_t**>(self);
+    uint32_t f30 = *reinterpret_cast<uint32_t*>(obj + 0x30);
+    if (f30 == 0) {
+        ext_00435D00(os, reinterpret_cast<const char*>(0x00958CDC));
+    } else if (f30 == 1) {
+        ext_00435D00(os, reinterpret_cast<const char*>(0x00958CD8));
+    } else if (f30 == 2) {
+        ext_00435D00(os, reinterpret_cast<const char*>(0x00958CAC));
+    }
+    obj = *reinterpret_cast<uint8_t**>(self);
+    write_optional_float(os, *reinterpret_cast<float*>(obj + 0x28));
+}
+} // namespace lift_00567340
