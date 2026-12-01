@@ -6312,3 +6312,86 @@ int32_t __cdecl fn_0086E760(uint8_t* out, const uint8_t* a_bytes, const uint8_t*
     return 0;
 }
 } // namespace lift_0086E760
+
+// [0x0086EE60]
+namespace lift_0086EE60 {
+// @name ec_gf2_scalar_mul_naf
+// @summary Performs elliptic curve scalar multiplication over GF(2^158) using Non-Adjacent Form (NAF) representation.
+
+
+void ext_0086B220(const void* src, void* dst);
+void ext_0086B200(void* dst);
+void ext_0086B1C0(uint32_t* p);
+void ext_0086EE30(const void* src, void* dst);
+void ext_0086EC60(const void* pt, void* out, const void* curve);
+void ext_0086EDC0(const void* pt1, const void* pt2, void* out, const void* curve);
+void ext_0086EAF0(const void* pt1, const void* pt2, void* out, const void* curve);
+
+void fn_0086EE60(const void* scalar_ptr, const void* base_pt, void* out_pt, const void* curve) {
+    uint32_t scalar[5];
+    uint32_t temp_pt[10];
+    int8_t naf[160];
+
+    ext_0086B220(scalar_ptr, scalar);
+
+    uint32_t nz = 0;
+    for (int16_t i = 0; i < 5; ++i) {
+        nz |= scalar[i];
+    }
+
+    if (nz == 0) {
+        ext_0086B200(out_pt);
+        ext_0086B200(static_cast<uint8_t*>(out_pt) + 0x14);
+        return;
+    }
+
+    int16_t len = 0;
+    while (nz != 0) {
+        if ((scalar[4] & 1u) != 0) {
+            int8_t digit = static_cast<int8_t>(2 - static_cast<int8_t>(scalar[4] & 3u));
+            naf[len] = digit;
+            if (digit < 0) {
+                for (int16_t k = 4; k >= 0; --k) {
+                    uint32_t v = scalar[k] + 1u;
+                    scalar[k] = v;
+                    if (v != 0) {
+                        break;
+                    }
+                }
+            }
+        } else {
+            naf[len] = 0;
+        }
+
+        ++len;
+        scalar[4] &= 0xfffffffeu;
+        ext_0086B1C0(scalar);
+
+        nz = 0;
+        for (int16_t i = 0; i < 5; ++i) {
+            nz |= scalar[i];
+        }
+    }
+
+    --len;
+    ext_0086EE30(base_pt, out_pt);
+
+    if (len <= 0) {
+        return;
+    }
+
+    while (len != 0) {
+        --len;
+        ext_0086EC60(out_pt, temp_pt, curve);
+
+        int8_t digit = naf[len];
+        if (digit == -1) {
+            ext_0086EDC0(temp_pt, base_pt, out_pt, curve);
+        } else if (digit == 0) {
+            ext_0086EE30(temp_pt, out_pt);
+        } else if (digit == 1) {
+            ext_0086EAF0(base_pt, temp_pt, out_pt, curve);
+        }
+    }
+}
+} // namespace lift_0086EE60
