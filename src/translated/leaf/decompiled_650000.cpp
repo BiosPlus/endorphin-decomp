@@ -7829,3 +7829,86 @@ void fn_0065AF50(void* self, uint32_t arg1, void* obj, uint32_t arg3, uint32_t a
     ext_0065AEF0(self);
 }
 } // namespace lift_0065AF50
+
+// [0x0065DEE0]
+namespace lift_0065DEE0 {
+// @name Unknown::addItem_0065DEE0
+// @class Unknown
+// @summary Appends an item pointer to the vector at +0x10, queries its vtable[0] for a Vec3, and resizes/updates each list node's Vec3 vector at +0x1c.
+// @field Unknown +0x10 void* field_0x10
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x18 uint32_t field_0x18
+// @field Unknown +0x60 uint32_t field_0x60
+// @field Unknown +0x64 uint32_t field_0x64
+// @field Unknown +0x74 uint32_t field_0x74
+// @field Unknown +0x78 uint32_t field_0x78
+
+
+struct Vec3Val {
+    float x, y, z;
+};
+
+extern void ext_0041A920(void* self, uint32_t valuePtr);
+extern void ext_0053E570(void* self, uint32_t n, Vec3Val val);
+extern void (*mem_00925134)(void);
+
+uint32_t fn_0065DEE0(void* self, uint32_t item) {
+    uint8_t* obj = (uint8_t*)self;
+    uint8_t* vec = obj + 0x10;
+    uint32_t first = *(uint32_t*)(obj + 0x14);
+    uint32_t idx = 0;
+    if (first != 0) {
+        idx = (uint32_t)((int32_t)(*(uint32_t*)(vec + 0x8) - first) >> 2);
+    }
+
+    ext_0041A920(vec, (uint32_t)(uintptr_t)&item);
+
+    uint32_t head = *(uint32_t*)(obj + 0x64);
+    uint32_t check = *(uint32_t*)(obj + 0x74);
+    uint8_t* list = obj + 0x60;
+    uint32_t first_node = *(uint32_t*)(uintptr_t)head;
+    if (check == 0 || check != (uint32_t)(uintptr_t)list) {
+        mem_00925134();
+    }
+
+    if (*(uint32_t*)(obj + 0x78) == first_node) {
+        return idx;
+    }
+
+    float v[3] = {0.0f, 0.0f, 0.0f};
+    void* item_ptr = (void*)(uintptr_t)item;
+    void** vtable = *(void***)item_ptr;
+    typedef void (*VFn0)(void*, float*);
+    ((VFn0)vtable[0])(item_ptr, v);
+
+    uint32_t new_first = *(uint32_t*)(vec + 0x4);
+    uint32_t new_size = 0;
+    if (new_first != 0) {
+        new_size = (uint32_t)((int32_t)(*(uint32_t*)(vec + 0x8) - new_first) >> 2);
+    }
+
+    uint32_t node = *(uint32_t*)(uintptr_t)(*(uint32_t*)(list + 0x4));
+    while (node != *(uint32_t*)(list + 0x4)) {
+        uint8_t* vec3_vec = (uint8_t*)(uintptr_t)node + 0x1c;
+        Vec3Val zero = {0.0f, 0.0f, 0.0f};
+        ext_0053E570(vec3_vec, new_size, zero);
+
+        uint32_t v_first = *(uint32_t*)(vec3_vec + 0x4);
+        if (v_first == 0 || idx >= (*(uint32_t*)(vec3_vec + 0x8) - v_first) / 12u) {
+            mem_00925134();
+        }
+
+        float* elem = (float*)(uintptr_t)(v_first + idx * 12u);
+        elem[0] = v[0];
+        elem[1] = v[1];
+        elem[2] = v[2];
+
+        if (node == *(uint32_t*)(list + 0x4)) {
+            mem_00925134();
+        }
+        node = *(uint32_t*)(uintptr_t)node;
+    }
+
+    return idx;
+}
+} // namespace lift_0065DEE0
