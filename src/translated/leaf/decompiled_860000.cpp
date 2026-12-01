@@ -5791,3 +5791,18 @@ void fn_0086A800(uint32_t* r, const uint32_t* u, uint32_t u_len, const uint32_t*
     ext_0086A2B0(q, r, u, u_len, v, v_len);
 }
 } // namespace lift_0086A800
+
+// [0x0086A840]
+namespace lift_0086A840 {
+extern void __cdecl ext_00869FE0(uint32_t* out, const uint32_t* a, const uint32_t* b, uint32_t n);
+extern void __cdecl ext_0086A2B0(uint32_t* q, uint32_t* r, const uint32_t* u, uint32_t u_len, const uint32_t* v, uint32_t v_len);
+
+// @name bigint_mulmod
+// @summary Computes (a * b) mod m for n-limb unsigned 32-bit big integers.
+void __cdecl sub_0086A840(uint32_t* out, const uint32_t* a, const uint32_t* b, const uint32_t* m, uint32_t n) {
+    uint32_t prod[130];
+    uint32_t q[130];
+    ext_00869FE0(prod, a, b, n);
+    ext_0086A2B0(q, out, prod, 2 * n, m, n);
+}
+} // namespace lift_0086A840
