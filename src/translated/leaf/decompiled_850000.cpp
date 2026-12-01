@@ -6627,3 +6627,161 @@ int32_t fn_00857AA0(uint8_t* dst, int32_t* dst_len_out, const uint8_t* src, int3
     return 0;
 }
 } // namespace lift_00857AA0
+
+// [0x008576F0]
+namespace lift_008576F0 {
+// @name rsaPublicDecryptPkcs1
+// @summary Performs RSA public-key decryption with PKCS#1 v1.5 type-1 (signature) unpadding.
+// @field RSAPublicKey +0x00 uint16_t bits
+// @field RSAPublicKey +0x02 uint8_t[0x100] modulus
+// @field RSAPublicKey +0x102 uint8_t[0x100] exponent
+
+
+extern void __cdecl ext_00869E50(uint32_t* out, uint32_t count, const uint8_t* src, int32_t len);
+extern uint32_t __cdecl ext_0086AF50(const uint32_t* data, uint32_t count);
+extern int32_t __cdecl ext_0086AEB0(const uint32_t* a, const uint32_t* b, uint32_t count);
+extern void __cdecl ext_0086A8A0(uint32_t* out, const uint32_t* a, const uint32_t* e, uint32_t e_len, const uint32_t* m, uint32_t n);
+extern void __cdecl ext_00869EC0(uint8_t* dst, int32_t dst_len, const uint32_t* src, uint32_t src_count);
+extern void __cdecl ext_008692F0(uint8_t* dst, uint32_t value, uint32_t count);
+extern void __cdecl ext_00869310(uint8_t* dst, const uint8_t* src, uint32_t count);
+
+extern uint32_t __cdecl fn_008576F0(uint8_t* out, uint32_t* out_len, const uint8_t* in, uint32_t in_len, const uint8_t* pub_key) {
+    uint32_t mod_bytes = (static_cast<uint32_t>(*reinterpret_cast<const uint16_t*>(pub_key)) + 7u) >> 3;
+    if (in_len > mod_bytes) {
+        return 0x406u;
+    }
+
+    uint32_t msg_limbs[0x41];
+    uint32_t mod_limbs[0x41];
+    uint32_t exp_limbs[0x41];
+    uint32_t out_limbs[0x41];
+    uint8_t dec_buf[0x100];
+
+    ext_00869E50(msg_limbs, 0x41, in, static_cast<int32_t>(in_len));
+    ext_00869E50(mod_limbs, 0x41, pub_key + 0x02, 0x100);
+    ext_00869E50(exp_limbs, 0x41, pub_key + 0x102, 0x100);
+
+    uint32_t n = ext_0086AF50(mod_limbs, 0x41);
+    uint32_t e_len = ext_0086AF50(exp_limbs, 0x41);
+
+    if (ext_0086AEB0(msg_limbs, mod_limbs, n) >= 0) {
+        return 0x401u;
+    }
+
+    uint32_t mod_bytes2 = (static_cast<uint32_t>(*reinterpret_cast<const uint16_t*>(pub_key)) + 7u) >> 3;
+    ext_0086A8A0(out_limbs, msg_limbs, exp_limbs, e_len, mod_limbs, n);
+    ext_00869EC0(dec_buf, static_cast<int32_t>(mod_bytes2), out_limbs, n);
+    ext_008692F0(reinterpret_cast<uint8_t*>(out_limbs), 0u, 0x104u);
+    ext_008692F0(reinterpret_cast<uint8_t*>(msg_limbs), 0u, 0x104u);
+
+    if (mod_bytes2 != mod_bytes) {
+        return 0x406u;
+    }
+
+    if (dec_buf[0] != 0x00 || dec_buf[1] != 0x01) {
+        return 0x401u;
+    }
+
+    uint32_t i = 2;
+    uint32_t limit = mod_bytes - 1;
+    while (i < limit && dec_buf[i] == 0xFF) {
+        ++i;
+    }
+
+    uint8_t sep = dec_buf[i];
+    ++i;
+    if (sep != 0x00) {
+        return 0x401u;
+    }
+
+    uint32_t data_len = mod_bytes - i;
+    *out_len = data_len;
+    if (data_len + 0x0Bu > mod_bytes) {
+        return 0x401u;
+    }
+
+    ext_00869310(out, dec_buf + i, data_len);
+    ext_008692F0(dec_buf, 0u, 0x100u);
+    return 0u;
+}
+} // namespace lift_008576F0
+
+// [0x008574D0]
+namespace lift_008574D0 {
+// @name rsaPublicEncrypt
+// @summary Performs RSA PKCS#1 v1.5 type-2 padding and modular exponentiation using a 2048-bit-max public key.
+
+extern int32_t __cdecl ext_00857420(int32_t* out_status, void* rng_ctx);
+extern int32_t __cdecl ext_00857440(uint8_t* out_buf, uint32_t len, void* rng_ctx);
+extern void __cdecl ext_00869310(uint8_t* dst, const uint8_t* src, uint32_t count);
+extern void __cdecl ext_00869E50(uint32_t* out, uint32_t count, const uint8_t* src, int32_t len);
+extern uint32_t __cdecl ext_0086AF50(const uint32_t* data, uint32_t count);
+extern int32_t __cdecl ext_0086AEB0(const uint32_t* a, const uint32_t* b, uint32_t count);
+extern void __cdecl ext_0086A8A0(uint32_t* out, const uint32_t* a, const uint32_t* e, uint32_t e_len, const uint32_t* m, uint32_t n);
+extern void __cdecl ext_00869EC0(uint8_t* dst, int32_t dst_len, const uint32_t* src, uint32_t src_count);
+extern void __cdecl ext_008692F0(uint8_t* dst, uint32_t value, uint32_t count);
+
+int32_t __cdecl fn_008574D0(
+    uint8_t* out_buf,
+    uint32_t* out_len,
+    const uint8_t* in_buf,
+    uint32_t in_len,
+    const uint8_t* key,
+    void* rng_ctx)
+{
+    uint32_t mod_bytes = (static_cast<int32_t>(*reinterpret_cast<const uint16_t*>(key)) + 7) >> 3;
+    if (in_len + 11 > mod_bytes) {
+        return 0x406;
+    }
+
+    int32_t rng_status = 0;
+    ext_00857420(&rng_status, rng_ctx);
+    if (rng_status != 0) {
+        return 0x408;
+    }
+
+    uint8_t em[0x100];
+    em[0] = 0x00;
+    em[1] = 0x02;
+
+    uint32_t ps_end = mod_bytes - in_len - 1;
+    uint32_t idx = 2;
+    while (idx < ps_end) {
+        uint8_t rnd = 0;
+        do {
+            ext_00857440(&rnd, 1, rng_ctx);
+        } while (rnd == 0);
+        em[idx++] = rnd;
+    }
+    em[idx++] = 0x00;
+    ext_00869310(&em[idx], in_buf, in_len);
+
+    uint32_t m_limbs[0x41];
+    uint32_t n_limbs[0x41];
+    uint32_t e_limbs[0x41];
+    uint32_t out_limbs[0x41];
+
+    ext_00869E50(m_limbs, 0x41, em, static_cast<int32_t>(mod_bytes));
+    ext_00869E50(n_limbs, 0x41, key + 2, 0x100);
+    ext_00869E50(e_limbs, 0x41, key + 0x102, 0x100);
+
+    uint32_t n_len = ext_0086AF50(n_limbs, 0x41);
+    uint32_t e_len = ext_0086AF50(e_limbs, 0x41);
+
+    int32_t result = 0;
+    if (ext_0086AEB0(m_limbs, n_limbs, n_len) >= 0) {
+        result = 0x401;
+    } else {
+        uint32_t key_bytes = (static_cast<int32_t>(*reinterpret_cast<const uint16_t*>(key)) + 7) >> 3;
+        *out_len = key_bytes;
+        ext_0086A8A0(out_limbs, m_limbs, e_limbs, e_len, n_limbs, n_len);
+        ext_00869EC0(out_buf, static_cast<int32_t>(key_bytes), out_limbs, n_len);
+        ext_008692F0(reinterpret_cast<uint8_t*>(out_limbs), 0, 0x104);
+        ext_008692F0(reinterpret_cast<uint8_t*>(m_limbs), 0, 0x104);
+        result = 0;
+    }
+
+    ext_008692F0(em, 0, 0x100);
+    return result;
+}
+} // namespace lift_008574D0
