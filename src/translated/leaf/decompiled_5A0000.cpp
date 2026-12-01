@@ -10706,3 +10706,243 @@ extern void __thiscall fn_005A3660(void* self, uint32_t arg0) {
     ext_005A1710(self);
 }
 } // namespace lift_005A3660
+
+// [0x005A7570]
+namespace lift_005A7570 {
+// @name sub_005A7570
+// @summary Copies node hierarchy, animatable transform, collision data, and named map entries from another instance.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x18 MsvcpString field_0x18
+// @field Unknown +0x160 void* field_0x160
+// @field Unknown +0x2C8 void* field_0x2c8
+// @field Unknown +0x2EC void* field_0x2ec
+// @field Unknown +0x314 MsvcpString field_0x314
+// @field Unknown +0x38C void* field_0x38c
+// @field Unknown +0x55C void* field_0x55c
+// @field Unknown +0x568 void* field_0x568
+
+
+struct MsvcpString {
+    uint8_t data[0x1c];
+};
+
+struct TreeIter {
+    void* container;
+    void* node;
+};
+
+extern void* __thiscall ext_005881D0(void* self, void* src);
+extern void __fastcall ext_0065F280(void* self, void* unused, void* src);
+extern void __thiscall ext_00587920(void* self, void* child, uint8_t addToList);
+extern void* ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_005C0E70(void* self);
+extern void* __thiscall ext_005CF150(void* self);
+extern void* __thiscall ext_005B5810(void* self, uint32_t selector, const float* vec);
+extern void* __thiscall ext_005B5990(void* self, const void* other);
+extern void __thiscall ext_005B1870(void* self);
+extern void __thiscall ext_005B6750(void* self, void* arg);
+extern void* __thiscall ext_005CC2F0(void* self);
+extern void __thiscall ext_005BF400(void* self, void* obj);
+extern void* __thiscall ext_005C1060(void* self, void* other);
+extern void __thiscall ext_00587450(void* self, void* arg);
+extern void __thiscall ext_005A3540(void* self, void* arg);
+extern void __thiscall ext_005A4220(void* self, void* arg0, void* arg1);
+extern void* __thiscall ext_00505F00(void* self, const void* src);
+extern void __thiscall ext_005A4350(void* self, void* arg0, void* arg1);
+extern void* __thiscall ext_005DF5C0(void* self, MsvcpString key);
+extern void* __thiscall ext_005A71E0(void* self);
+extern void __thiscall ext_005A7320(void* self, const void* name, void* item);
+extern void* __thiscall ext_005A1F90(void* self, MsvcpString key);
+extern void __thiscall ext_00623970(void* self, const void* arg1, void* arg2);
+extern void __thiscall ext_00673C20(void* self);
+
+extern uint32_t mem_00924FDC;
+extern uint32_t mem_00924ECC;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_0093F8EC;
+extern uint32_t mem_00940694;
+extern uint32_t mem_00940690;
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00925134;
+extern uint32_t mem_00924FE0;
+
+static inline void msvcp_str_assign(void* dst, const void* src) {
+    using Fn = void*(__thiscall*)(void*, const void*);
+    reinterpret_cast<Fn>(mem_00924FDC)(dst, src);
+}
+
+static inline void msvcp_str_ctor_cstr(MsvcpString* dst, const char* cstr) {
+    using Fn = void(__thiscall*)(MsvcpString*, const char*);
+    reinterpret_cast<Fn>(mem_00924FE4)(dst, cstr);
+}
+
+static inline void msvcp_str_ctor_copy(MsvcpString* dst, const void* src) {
+    using Fn = void(__thiscall*)(MsvcpString*, const void*);
+    reinterpret_cast<Fn>(mem_00924FE0)(dst, src);
+}
+
+static inline void msvcp_str_dtor(MsvcpString* s) {
+    using Fn = void(__thiscall*)(MsvcpString*);
+    reinterpret_cast<Fn>(mem_00924FF4)(s);
+}
+
+static inline MsvcpString* msvcp_str_concat_cstr(MsvcpString* out, const void* lhs, const char* rhs) {
+    using Fn = MsvcpString*(__cdecl*)(MsvcpString*, const void*, const char*);
+    return reinterpret_cast<Fn>(mem_00924ECC)(out, lhs, rhs);
+}
+
+static inline void* vcall_0x24(void* obj) {
+    void** vt = *reinterpret_cast<void***>(obj);
+    using Fn = void*(__thiscall*)(void*);
+    return reinterpret_cast<Fn>(vt[0x24 / 4])(obj);
+}
+
+static inline void vcall_0x5c(void* obj, const void* arg) {
+    void** vt = *reinterpret_cast<void***>(obj);
+    using Fn = void(__thiscall*)(void*, const void*);
+    reinterpret_cast<Fn>(vt[0x5c / 4])(obj, arg);
+}
+
+static inline void* vcall_0x6c(void* obj) {
+    void** vt = *reinterpret_cast<void***>(obj);
+    using Fn = void*(__thiscall*)(void*);
+    return reinterpret_cast<Fn>(vt[0x6c / 4])(obj);
+}
+
+static inline void vcall_0x84(void* obj) {
+    void** vt = *reinterpret_cast<void***>(obj);
+    using Fn = void(__thiscall*)(void*);
+    reinterpret_cast<Fn>(vt[0x84 / 4])(obj);
+}
+
+uint8_t __thiscall fn_005A7570(void* self, void* src, uint8_t copyChildren) {
+    uint8_t* self_b = reinterpret_cast<uint8_t*>(self);
+    uint8_t* src_b = reinterpret_cast<uint8_t*>(src);
+
+    void* sub_node = self_b + 0x4;
+    vcall_0x84(sub_node);
+
+    void* node_160 = self_b + 0x160;
+    vcall_0x5c(node_160, vcall_0x24(src));
+    ext_005881D0(node_160, src);
+
+    ext_0065F280(reinterpret_cast<uint8_t*>(node_160) + 0xe4, nullptr, src_b + 0xe4);
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(node_160) + 0xe8) = *reinterpret_cast<uint32_t*>(src_b + 0xe8);
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(node_160) + 0xec) = *reinterpret_cast<uint32_t*>(src_b + 0xec);
+
+    ext_00587920(sub_node, node_160, 0);
+    *reinterpret_cast<void**>(self_b + 0x2ec) = self;
+
+    void* src_owner = *reinterpret_cast<void**>(src_b + 0x18c);
+    msvcp_str_assign(self_b + 0x18, vcall_0x24(reinterpret_cast<uint8_t*>(src_owner) + 0x4));
+
+    void* anim_sub = nullptr;
+    void* src_anim = *reinterpret_cast<void**>(src_b + 0x22c);
+    if (src_anim == nullptr) {
+        void* mem_anim = ext_006A5C62(0x220);
+        anim_sub = mem_anim ? ext_005C0E70(mem_anim) : nullptr;
+
+        void* mem_geom = ext_006A5C62(0xb4);
+        uint8_t* geom_node = reinterpret_cast<uint8_t*>(mem_geom ? ext_005CF150(mem_geom) : nullptr);
+
+        MsvcpString tmp_str;
+        msvcp_str_concat_cstr(&tmp_str, vcall_0x24(src), reinterpret_cast<const char*>(0x0095e8a4));
+        msvcp_str_assign(geom_node + 0x08, &tmp_str);
+        msvcp_str_dtor(&tmp_str);
+
+        float vec[3];
+        vec[0] = *reinterpret_cast<const float*>(&mem_0093F8EC);
+        vec[1] = *reinterpret_cast<const float*>(&mem_00940694);
+        vec[2] = *reinterpret_cast<const float*>(&mem_00940690);
+
+        uint8_t tmp_geom[0x4c];
+        void* p_tmp_geom = ext_005B5810(tmp_geom, 2, vec);
+        ext_005B5990(geom_node + 0x24, p_tmp_geom);
+        *reinterpret_cast<void**>(geom_node + 0x6c) = geom_node ? (geom_node + 0x04) : nullptr;
+        ext_005B1870(tmp_geom);
+
+        ext_005B6750(anim_sub, geom_node);
+
+        void* mem_col = ext_006A5C62(0x1a0);
+        void* col_data = mem_col ? ext_005CC2F0(mem_col) : nullptr;
+
+        MsvcpString col_name;
+        msvcp_str_ctor_cstr(&col_name, reinterpret_cast<const char*>(0x0095e8a0));
+        vcall_0x5c(col_data, &col_name);
+        msvcp_str_dtor(&col_name);
+
+        ext_005BF400(anim_sub, col_data);
+
+        MsvcpString anim_name;
+        msvcp_str_concat_cstr(&anim_name, vcall_0x24(src), reinterpret_cast<const char*>(0x0095771c));
+        vcall_0x5c(anim_sub, &anim_name);
+        msvcp_str_dtor(&anim_name);
+    } else {
+        void* mem_anim = ext_006A5C62(0x220);
+        anim_sub = mem_anim ? ext_005C1060(mem_anim, src_anim) : nullptr;
+    }
+
+    *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(anim_sub) + 0x20c) = node_160;
+    ext_00587450(anim_sub, node_160);
+    ext_005A3540(self, anim_sub);
+    *reinterpret_cast<void**>(self_b + 0x38c) = anim_sub;
+
+    msvcp_str_assign(self_b + 0x314, vcall_0x24(anim_sub));
+    ext_00587920(node_160, anim_sub, 0);
+    ext_005A4220(self, anim_sub, *reinterpret_cast<void**>(src_b + 0x18c));
+    ext_00505F00(self_b + 0x2c8, src_b + 0x168);
+
+    if (copyChildren == 0) {
+        return 1;
+    }
+
+    void** vec_begin = *reinterpret_cast<void***>(src_b + 0x1d4);
+    void** vec_end = *reinterpret_cast<void***>(src_b + 0x1d8);
+    if (vec_begin > vec_end) {
+        reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+    }
+    for (void** it = vec_begin; it != vec_end; ++it) {
+        ext_005A4350(self, node_160, *it);
+    }
+
+    uint8_t* owner = *reinterpret_cast<uint8_t**>(src_b + 0x18c);
+    void* outer_map = owner + 0x568;
+    void* outer_head = *reinterpret_cast<void**>(owner + 0x56c);
+    TreeIter outer_it{ outer_map, *reinterpret_cast<void**>(outer_head) };
+
+    while (outer_it.node != outer_head) {
+        uint8_t* group = *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(outer_it.node) + 0x28);
+        void* inner_map = group + 0x20;
+        void* inner_head = *reinterpret_cast<void**>(group + 0x24);
+        TreeIter inner_it{ inner_map, *reinterpret_cast<void**>(inner_head) };
+
+        while (inner_it.node != inner_head) {
+            void* key_ptr = reinterpret_cast<uint8_t*>(inner_it.node) + 0x0c;
+            MsvcpString key_copy;
+            msvcp_str_ctor_copy(&key_copy, key_ptr);
+            if (ext_005DF5C0(self_b + 0x55c, key_copy) != nullptr) {
+                void* group_name = vcall_0x24(group);
+                MsvcpString gname_copy;
+                msvcp_str_ctor_copy(&gname_copy, group_name);
+                if (ext_005DF5C0(self_b + 0x568, gname_copy) == nullptr) {
+                    void* mem_entry = ext_006A5C62(0x2c);
+                    void* new_entry = mem_entry ? ext_005A71E0(mem_entry) : nullptr;
+                    ext_005A7320(self, vcall_0x24(group), new_entry);
+                }
+
+                void* item_obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(inner_it.node) + 0x28);
+                void* val = vcall_0x6c(item_obj);
+
+                MsvcpString gname_copy2;
+                msvcp_str_ctor_copy(&gname_copy2, vcall_0x24(group));
+                void* target = ext_005A1F90(self_b + 0x568, gname_copy2);
+                ext_00623970(target, key_ptr, val);
+            }
+            ext_00673C20(&inner_it);
+        }
+        ext_00673C20(&outer_it);
+    }
+
+    return 1;
+}
+} // namespace lift_005A7570
