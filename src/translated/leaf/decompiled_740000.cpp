@@ -2646,3 +2646,166 @@ extern bool __thiscall fn_00741F20(void* self) {
     return true;
 }
 } // namespace lift_00741F20
+
+// [0x007415F0]
+namespace lift_007415F0 {
+// Known callees (thiscall: `this` is the first parameter; stack args follow).
+extern void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+extern bool __thiscall ext_00726860(void* self);
+extern bool __thiscall ext_00726770(void* self, uint32_t key);
+extern uint32_t __thiscall ext_00726900(void* self);
+extern int32_t __thiscall ext_00726AE0(void* self);
+extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+extern void __thiscall ext_00726840(void* self);
+extern void __thiscall ext_006D2250(void* self);
+extern uint32_t __thiscall ext_006D2A90(const void* self, uint32_t arg);
+extern void* __thiscall ext_006D2390(void* self, uint32_t arg1);
+extern int32_t __thiscall ext_006D2BD0(void* self, uint32_t* args);
+extern int32_t __thiscall ext_006DEEC0(void* self);
+extern uint32_t __thiscall ext_006D23F0(uint32_t self, uint32_t index);
+extern double __thiscall ext_00726BE0(void* self);
+extern uint32_t __thiscall ext_006FDF70(void* self, uint32_t arg);
+extern uint32_t __thiscall ext_006FDE80(void* self);
+extern int32_t __thiscall ext_006B99C0(void* self);
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_0078D720(void* self, int32_t arg1);
+extern void __thiscall ext_006FC9A0(void* self, uint32_t arg);
+extern void __thiscall ext_007268D0(void* self);
+extern void __thiscall ext_006D2160(void* self);
+
+// 32-bit address <-> pointer helpers (the original code is 32-bit; addresses are carried as uint32_t).
+static inline uint8_t* as_ptr(uint32_t v) {
+    return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(v));
+}
+
+static inline uint32_t as_u32(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+// @name Unknown::accumulateIndexedVec3Samples_007415F0
+// @class Unknown
+// @summary Rebuilds an index list from the subobject at +0xAC and accumulates three streamed doubles into 32-byte elements selected by those indices.
+// @field Unknown +0xAC uint32 subobjectPtr
+bool fn_007415F0(void* self, void* a, void* b) {
+    // Local DynArr: +0x00 count, +0x10 buffer (uint32 int indices), +0x14 self-reference to +0x10.
+    alignas(8) uint8_t A[0x20] = {};
+    ext_006D2130(A, 0x10, 4);
+    lift_field<uint32_t>(A, 0x14) = as_u32(A + 0x10);
+
+    uint8_t* sub = as_ptr(lift_field<uint32_t>(self, 0xAC)) + 4;
+
+    alignas(8) uint32_t T[8];
+
+    do {
+        if (!ext_00726860(sub)) {
+            break;
+        }
+
+        if (ext_00726770(sub, 0x00AAE518u)) {
+            int32_t n = static_cast<int32_t>(ext_00726900(sub));
+            for (int32_t i = 0; i < n; ++i) {
+                int32_t v = ext_00726AE0(sub);
+                ext_006D2170(A, lift_field<int32_t>(A, 0), &v);
+            }
+            ext_00726840(sub);
+        }
+
+        if (ext_00726770(sub, 0x00AADFB8u)) {
+            uint8_t* ad = static_cast<uint8_t*>(a) + 0x28;
+            uint8_t* bd = static_cast<uint8_t*>(b) + 0x28;
+
+            ext_006D2250(ad);
+            lift_field<uint32_t>(ad, 0x08) = lift_field<uint32_t>(bd, 0x08);
+
+            int32_t cnt = lift_field<int32_t>(bd, 0x00);
+            for (int32_t i = 0; i < cnt; ++i) {
+                uint32_t e = ext_006D2A90(bd, static_cast<uint32_t>(i));
+                ext_006D2390(T, e);
+                ext_006D2BD0(ad, T);
+            }
+
+            int32_t n2 = static_cast<int32_t>(ext_00726900(sub));
+            int32_t m = n2 / 3;
+            if (m > 0) {
+                for (int32_t k = 0; k < m; ++k) {
+                    uint8_t* idxArr = as_ptr(lift_field<uint32_t>(A, 0x10));
+                    int32_t idx = lift_field<int32_t>(idxArr, 4 * k);
+                    uint8_t* p0 = as_ptr(static_cast<uint32_t>(ext_006DEEC0(a)))
+                                + (static_cast<uint32_t>(idx) << 5);
+                    for (uint32_t j = 0; j < 3; ++j) {
+                        double* p = reinterpret_cast<double*>(as_ptr(ext_006D23F0(as_u32(p0), j)));
+                        double d = ext_00726BE0(sub);
+                        *p = *p + d;
+                    }
+                }
+            }
+            ext_00726840(sub);
+        }
+
+        // Virtual call slot 0 on b; compare result with 4.
+        uint32_t vptr = lift_field<uint32_t>(b, 0);
+        uint32_t slot0 = lift_field<uint32_t>(as_ptr(vptr), 0);
+        int32_t r = reinterpret_cast<int32_t (*)(void*)>(static_cast<uintptr_t>(slot0))(b);
+
+        if (r == 4) {
+            uint32_t owner = ext_006FDF70(a, 0);
+            if (owner == 0) {
+                uint32_t fresh = ext_006FDE80(a);
+                owner = ext_006FDF70(a, fresh);
+            }
+
+            uint8_t* obj = as_ptr(static_cast<uint32_t>(ext_006B99C0(as_ptr(owner))));
+            if (obj == nullptr) {
+                obj = as_ptr(as_u32(ext_006A5C62(0x38)));
+                lift_field<uint32_t>(obj, 0) = 0;
+                lift_field<uint32_t>(obj, 4) = 0;
+                ext_006D2130(obj + 8, 0x10, 0x20);
+                lift_field<uint32_t>(obj + 8, 0x14) = as_u32(obj + 8 + 0x10);
+                ext_0078D720(obj + 0x20, 0x10);
+                ext_006FC9A0(as_ptr(owner), as_u32(obj));
+            }
+
+            lift_field<int32_t>(obj, 0) = 1;
+            lift_field<uint32_t>(obj, 4) = 0;
+            uint8_t* dst = obj + 8;
+
+            uint32_t g = ext_006FDF70(b, 0);
+            uint8_t* src = as_ptr(static_cast<uint32_t>(ext_006B99C0(as_ptr(g)))) + 8;
+
+            ext_006D2250(dst);
+            lift_field<uint32_t>(dst, 0x08) = lift_field<uint32_t>(src, 0x08);
+
+            int32_t cnt2 = lift_field<int32_t>(src, 0x00);
+            for (int32_t i = 0; i < cnt2; ++i) {
+                uint32_t e = ext_006D2A90(src, static_cast<uint32_t>(i));
+                ext_006D2390(T, e);
+                ext_006D2BD0(dst, T);
+            }
+
+            if (lift_field<int32_t>(dst, 0x00) != 0) {
+                if (ext_00726770(sub, 0x00AADC44u)) {
+                    int32_t n3 = static_cast<int32_t>(ext_00726900(sub));
+                    int32_t m2 = n3 / 3;
+                    for (int32_t k = 0; k < m2; ++k) {
+                        uint8_t* idxArr = as_ptr(lift_field<uint32_t>(A, 0x10));
+                        int32_t idx = lift_field<int32_t>(idxArr, 4 * k);
+                        uint8_t* e0 = as_ptr(lift_field<uint32_t>(obj, 0x10))
+                                    + (static_cast<uint32_t>(idx) << 5);
+                        for (uint32_t j = 0; j < 3; ++j) {
+                            double* p = reinterpret_cast<double*>(as_ptr(ext_006D23F0(as_u32(e0), j)));
+                            double d = ext_00726BE0(sub);
+                            *p = *p + d;
+                        }
+                    }
+                    ext_00726840(sub);
+                }
+            }
+        }
+
+        ext_007268D0(sub);
+    } while (false);
+
+    ext_006D2160(A);
+    return true;
+}
+} // namespace lift_007415F0
