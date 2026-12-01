@@ -9456,3 +9456,112 @@ void __thiscall fn_0072E9D0(void* self) {
     }
 }
 } // namespace lift_0072E9D0
+
+// [0x0072EFC0]
+namespace lift_0072EFC0 {
+// @name FbxReader::readSummary
+// @class FbxReader
+// @summary Searches FBX frames backwards for "Summary", reads version/flags/content counts/scene info/config entries, and closes the frame.
+// @field FbxReader +0x04 void* field_0x04
+// @field FbxReader +0xAC uint8_t* field_0xAC
+// @field FbxReader +0xB4 uint8_t* field_0xB4
+
+int32_t __thiscall ext_00724FB0(void* self);
+bool __thiscall ext_00724FD0(void* self, int32_t index);
+bool __thiscall ext_00726770(void* self, uint32_t key);
+uint8_t __thiscall ext_00725940(void* self);
+bool __thiscall ext_00726860(void* self);
+uint32_t __thiscall ext_00726B40(void* self, uint32_t key, uint32_t defaultValue);
+void __thiscall ext_0072CEB0(void* self, int32_t index, int32_t value);
+void __thiscall ext_007268D0(void* self);
+void __thiscall ext_00726840(void* self);
+int32_t __thiscall ext_0072FA60(void* self);
+void __thiscall ext_0072E9D0(void* self);
+
+extern uint32_t mem_00AAD320;
+extern uint32_t mem_00AACD0C;
+extern uint32_t mem_00AAD314;
+extern uint32_t mem_00AAD300;
+extern uint32_t mem_00AAD2F0;
+extern uint32_t mem_00AAD264;
+extern uint32_t mem_00AAD250;
+extern uint32_t mem_00AAA374;
+extern uint32_t mem_00AAA380;
+extern uint32_t mem_00AAD21C;
+extern uint32_t mem_00AAD214;
+
+bool __thiscall fn_0072EFC0(void* self, int32_t* outIndex) {
+    uint8_t* selfBytes = static_cast<uint8_t*>(self);
+    auto getSub = [selfBytes]() -> void* {
+        return lift_field<uint8_t*>(selfBytes, 0xAC) + 4;
+    };
+
+    int32_t idx = ext_00724FB0(getSub()) - 1;
+    bool found = false;
+    while (idx >= 0) {
+        if (ext_00724FD0(getSub(), idx)) {
+            if (ext_00726770(getSub(), mem_00AAD320)) {
+                found = true;
+                break;
+            }
+            ext_00725940(getSub());
+        }
+        --idx;
+    }
+
+    if (!found) {
+        return false;
+    }
+
+    *outIndex = idx;
+
+    if (ext_00726860(getSub())) {
+        int32_t version = static_cast<int32_t>(ext_00726B40(getSub(), mem_00AACD0C, 0x64));
+        uint32_t tmpl = ext_00726B40(getSub(), mem_00AAD314, 0);
+        uint8_t* b4 = lift_field<uint8_t*>(selfBytes, 0xB4);
+        lift_field<uint8_t>(b4, 0x1A8) = (tmpl != 0) ? 1 : 0;
+
+        uint32_t pwd = ext_00726B40(getSub(), mem_00AAD300, 0);
+        lift_field<uint8_t>(b4, 0x158) = (pwd != 0) ? 1 : 0;
+
+        if (ext_00726770(getSub(), mem_00AAD2F0)) {
+            if (ext_00726860(getSub())) {
+                const uint32_t contentKeys[6] = {
+                    mem_00AAD264,
+                    mem_00AAD250,
+                    mem_00AAA374,
+                    mem_00AAA380,
+                    mem_00AAD21C,
+                    mem_00AAD214,
+                };
+                for (int32_t i = 0; i < 6; ++i) {
+                    int32_t val = static_cast<int32_t>(ext_00726B40(getSub(), contentKeys[i], 0));
+                    ext_0072CEB0(lift_field<uint8_t*>(selfBytes, 0xB4), i, val);
+                }
+                ext_007268D0(getSub());
+            }
+            ext_00726840(getSub());
+        }
+
+        if (version >= 0x65) {
+            uint8_t* b4Cur = lift_field<uint8_t*>(selfBytes, 0xB4);
+            uint32_t prev = lift_field<uint32_t>(b4Cur, 0x154);
+            if (prev != 0) {
+                void* obj4 = lift_field<void*>(selfBytes, 0x04);
+                using ReleaseFn = void(__thiscall*)(void*, uint32_t);
+                ReleaseFn releaseFn = (*reinterpret_cast<ReleaseFn**>(obj4))[0xA4 / 4];
+                releaseFn(obj4, prev);
+            }
+            int32_t sceneInfo = ext_0072FA60(self);
+            lift_field<int32_t>(lift_field<uint8_t*>(selfBytes, 0xB4), 0x154) = sceneInfo;
+        }
+
+        ext_0072E9D0(self);
+        ext_007268D0(getSub());
+    }
+
+    ext_00726840(getSub());
+    ext_00725940(getSub());
+    return true;
+}
+} // namespace lift_0072EFC0
