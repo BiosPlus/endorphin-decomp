@@ -6664,3 +6664,191 @@ void __thiscall fn_0045F150(void* self) {
     reinterpret_cast<InvalidateRectFn>(mem_00925688)(lift_field<void*>(self, 0x20), nullptr, 1);
 }
 } // namespace lift_0045F150
+
+// [0x00457BB0] sub_00457BB0 (922 bytes)
+namespace lift_00457BB0 {
+// Known callee 0x00456680: Unknown::findNearestFreeSlots_00456680
+extern void ext_00456680(void* self, int32_t* a, int32_t* b, int32_t* out);
+// Known callee 0x00455C20: CSizingControlBar::vfunc_0 (returns &mem_00936D1C)
+extern void* ext_00455C20(void);
+// Known callee 0x006A63BE: thunk_MFC80_ord_3952 (thiscall, one stack arg)
+extern int32_t ext_006A63BE(void* self, void* arg);
+// Known callee 0x006A6778: thunk_MFC80_ord_530 (ctor of local span object)
+extern void ext_006A6778(void* self);
+// External callee 0x00457B90 (thiscall, one stack arg: span out-object)
+extern void ext_00457B90(void* self, void* arg);
+// Known callee 0x006A67E4: thunk_MFC80_ord_3863 (thiscall, three stack args)
+extern void ext_006A67E4(void* self, int32_t idx, int32_t zero, int32_t one);
+// Known callee 0x006A60EE: thunk_MFC80_ord_1185 (index-range failure, does not return)
+extern void ext_006A60EE(void);
+// Known callee 0x006A6784: thunk_MFC80_ord_722 (dtor of local span object)
+extern void ext_006A6784(void* self);
+// IAT slot for USER32!GetWindowRect (call through slot value)
+extern uint32_t mem_00925690;
+
+// @name Unknown::layoutPaneExtents_00457BB0
+// @class Unknown
+// @summary Walks the pane table between two free-slot bounds, accumulates pane extents along one axis (flag!=0: width, else height) against a limit, and commits per-pane results; returns 1 on normal completion, 0 on an early split.
+// @field Unknown +0x8c void* field_0x8c
+// @field Unknown +0x9c int32_t field_0x9c
+// @field Unknown +0xa8 int32_t field_0xa8
+// @field Unknown +0xb4 int32_t field_0xb4
+// @field Unknown +0xc0 int32_t field_0xc0
+// @field Unknown +0xe0 int32_t field_0xe0
+// @field SplitPane +0x20 uint32_t field_0x20
+// @field SplitPane +0x9c int32_t field_0x9c
+// @field SplitPane +0xa0 int32_t field_0xa0
+// @field SplitPane +0xa4 int32_t field_0xa4
+// @field SplitPane +0xa8 int32_t field_0xa8
+// @field SplitPane +0xb4 int32_t field_0xb4
+// @field SplitPane +0xc0 int32_t field_0xc0
+// @field SplitPane +0xe0 int32_t field_0xe0
+int32_t fn_00457BB0(void* self, int32_t limit, int32_t flag) {
+    struct PaneSpan {
+        void* head;
+        void** items;
+        int32_t count;
+        uint8_t pad[4];
+    };
+    PaneSpan cs{};
+    int32_t lo = 0, hi = 0, out = 0;
+    int32_t rect[4] = {0, 0, 0, 0};   // left, top, right, bottom
+    int32_t rem = limit;
+    int32_t acc = 0;
+    int32_t best = 0;
+    int32_t pos = 2;
+    int32_t i = 0, j = 0, k = 0;
+    int32_t bp = 0, d = 0, x = 0, cv = 0;
+    int32_t nrest = 0, prev = 0, n = 0, stp = 0;
+    int32_t cmpA = 0, cmpB = 0;
+    void* tbl = nullptr;
+    void* p = nullptr;
+    void* s = nullptr;
+    void** vt = nullptr;
+
+    ext_00456680(self, &lo, &hi, &out);
+    if (lo > hi) goto L_D27;
+
+    for (i = lo; i <= hi; ++i) {
+        tbl = static_cast<uint8_t*>(lift_field<void*>(self, 0x8c)) + 0x98;
+        if (i < 0 || i >= lift_field<int32_t>(tbl, 8)) {
+            ext_006A60EE();
+            goto L_E0E;
+        }
+        p = lift_field<void**>(tbl, 4)[i];
+        if ((reinterpret_cast<uintptr_t>(p) >> 16) == 0) goto L_NEXT;
+
+        vt = lift_field<void**>(p, 0);
+        if (reinterpret_cast<int32_t (*)(void*)>(lift_field<void*>(vt, 0x15c))(p) == 0) goto L_NEXT;
+
+        s = ext_00455C20();
+        bp = ext_006A63BE(p, s);
+        if (bp == 0) goto L_C7E;
+        d = (flag == 0) ? lift_field<int32_t>(p, 0xc0) : lift_field<int32_t>(p, 0xb4);
+        goto L_CA6;
+
+    L_C7E:
+        reinterpret_cast<int32_t (*)(uint32_t, int32_t*)>(static_cast<uintptr_t>(mem_00925690))(
+            lift_field<uint32_t>(p, 0x20), rect);
+        if (flag == 0) d = rect[3] - rect[1];
+        else d = rect[2] - rect[0];
+
+    L_CA6:
+        d -= 2;
+        pos += d;
+        if (pos > limit) goto L_D8B;
+        if (bp == 0) {
+            rem -= d;
+            goto L_NEXT;
+        }
+        x = (flag == 0) ? lift_field<int32_t>(p, 0xa8) : lift_field<int32_t>(p, 0x9c);
+        acc += x - 2;
+        cv = (flag == 0) ? lift_field<int32_t>(p, 0xa4) : lift_field<int32_t>(p, 0xa0);
+        if (best <= cv) best = cv;
+
+    L_NEXT:;
+    }
+
+L_D23:
+    // rem holds the running remainder after the loop
+L_D27:
+    ext_006A6778(&cs);
+    cs.head = reinterpret_cast<void*>(static_cast<uintptr_t>(0x00936D44u));
+    ext_00457B90(self, &cs);
+    nrest = rem - acc;
+    n = cs.count;
+    if (n != 1) goto L_E0E;
+    if (nrest == 0) goto L_1F;
+    lift_field<int32_t>(self, 0xe0) = 0;
+    if (flag != 0) lift_field<int32_t>(self, 0x9c) += nrest;
+    else lift_field<int32_t>(self, 0xa8) += nrest;
+    goto L_1F;
+
+L_E0E:
+    if (n <= 0) goto L_E5B;
+    if (flag == 0) {
+        for (k = 0; k < n; ++k) lift_field<int32_t>(cs.items[k], 0xa4) = best;
+    } else {
+        for (k = 0; k < n; ++k) lift_field<int32_t>(cs.items[k], 0xa0) = best;
+    }
+
+L_E5B:
+    if (nrest == 0) goto L_1F;
+
+L_E63:
+    j = 0;
+    prev = nrest;
+    if (n <= 0) goto L_EE9;
+
+L_E71:
+    if (j < 0 || j >= n) {
+        ext_006A60EE();
+        goto L_E0E;
+    }
+    p = cs.items[j];
+    if (flag == 0) {
+        cmpB = lift_field<int32_t>(p, 0xc0);
+        cmpA = lift_field<int32_t>(p, 0xa8);
+    } else {
+        cmpB = lift_field<int32_t>(p, 0xb4);
+        cmpA = lift_field<int32_t>(p, 0x9c);
+    }
+    if (cmpA == cmpB && nrest < 0) goto L_ED4;
+    if (lift_field<int32_t>(p, 0xe0) != 0) goto L_ED4;
+    stp = 0;
+    if (nrest != 0) stp = (nrest >= 0) ? 1 : -1;
+    if (flag != 0) lift_field<int32_t>(p, 0x9c) += stp;
+    else lift_field<int32_t>(p, 0xa8) += stp;
+    nrest -= stp;
+    if (nrest == 0) goto L_EDB;
+
+L_ED4:
+    ++j;
+    if (j < n) goto L_E71;
+
+L_EDB:
+    if (prev == nrest) goto L_EE9;
+    if (nrest != 0) goto L_E63;
+
+L_EE9:
+    for (k = 0; k < n; ++k) lift_field<int32_t>(cs.items[k], 0xe0) = 0;
+    if (nrest != 0) goto L_E63;
+
+L_1F:
+    ext_006A6784(&cs);
+    return 1;
+
+L_D8B:
+    if (i < out) {
+        ext_006A67E4(static_cast<uint8_t*>(lift_field<void*>(self, 0x8c)) + 0x98, i + 1, 0, 1);
+        return 0;
+    }
+    if (i != out) {
+        ext_006A67E4(static_cast<uint8_t*>(lift_field<void*>(self, 0x8c)) + 0x98, i, 0, 1);
+        goto L_D23;
+    }
+    if (flag != 0) lift_field<int32_t>(self, 0x9c) = lift_field<int32_t>(self, 0xb4);
+    else lift_field<int32_t>(self, 0xa8) = lift_field<int32_t>(self, 0xc0);
+    return 1;
+}
+} // namespace lift_00457BB0
