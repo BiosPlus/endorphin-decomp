@@ -6635,3 +6635,59 @@ void* sub_005CC5C0(void* self, const void* other) {
     return self;
 }
 } // namespace lift_005CC5C0
+
+// [0x005CCA70] sub_005CCA70 (228 bytes)
+namespace lift_005CCA70 {
+extern void* ext_0058F2F0(void* self, const void* other);
+extern void* ext_005CC200(void* self, const void* other);
+extern uintptr_t mem_00924FE8;
+
+// @name NMData::CollisionModelDataBase::CopyConstructor_005CCA70
+// @class NMData::CollisionModelDataBase
+// @summary Copy-constructs a CollisionModelDataBase: base AnimatableTransform copy-ctor, installs vtables, zeroes fields, constructs std::string at +0x17C, then copy-assigns the owned-flags/owned-object portion from other.
+// @field NMData::CollisionModelDataBase +0x00 uint32_t vtable_0
+// @field NMData::CollisionModelDataBase +0x04 uint32_t vtable_1
+// @field NMData::CollisionModelDataBase +0x08 uint32_t vtable_2
+// @field NMData::CollisionModelDataBase +0x0C uint32_t vtable_3
+// @field NMData::CollisionModelDataBase +0x150 uint32_t vtable_150
+// @field NMData::CollisionModelDataBase +0x154 uint32_t vtable_154
+// @field NMData::CollisionModelDataBase +0x158 uint32_t vtable_158
+// @field NMData::CollisionModelDataBase +0x15C uint32_t field_0x15C
+// @field NMData::CollisionModelDataBase +0x164 uint32_t field_0x164
+// @field NMData::CollisionModelDataBase +0x168 uint8_t field_0x168
+// @field NMData::CollisionModelDataBase +0x16C uint32_t field_0x16C
+// @field NMData::CollisionModelDataBase +0x170 float field_0x170
+// @field NMData::CollisionModelDataBase +0x174 float field_0x174
+// @field NMData::CollisionModelDataBase +0x178 float field_0x178
+// @field NMData::CollisionModelDataBase +0x17C void* field_0x17C
+void* __thiscall fn_005CCA70(void* self, const void* other) {
+    ext_0058F2F0(self, other);
+
+    lift_field<uint32_t>(self, 0x150) = 0x00928EACu;
+    lift_field<uint32_t>(self, 0x154) = 0x00949D5Cu;
+    lift_field<uint32_t>(self, 0x158) = 0x00963234u;
+
+    lift_field<uint32_t>(self, 0x00) = 0x0096542Cu;
+    lift_field<uint32_t>(self, 0x04) = 0x009653E4u;
+    lift_field<uint32_t>(self, 0x08) = 0x009653A4u;
+    lift_field<uint32_t>(self, 0x0C) = 0x00965354u;
+    lift_field<uint32_t>(self, 0x150) = 0x0096533Cu;
+    lift_field<uint32_t>(self, 0x154) = 0x00965334u;
+    lift_field<uint32_t>(self, 0x158) = 0x00965328u;
+
+    lift_field<uint32_t>(self, 0x15C) = 0;
+    lift_field<uint32_t>(self, 0x164) = 0;
+    lift_field<uint8_t>(self, 0x168) = 0;
+    lift_field<uint32_t>(self, 0x16C) = 0;
+
+    lift_field<float>(self, 0x178) = 0.0f;
+    lift_field<float>(self, 0x174) = 0.0f;
+    lift_field<float>(self, 0x170) = 0.0f;
+
+    using std_string_ctor_t = void*(__thiscall*)(void*);
+    reinterpret_cast<std_string_ctor_t>(mem_00924FE8)(&lift_field<uint8_t>(self, 0x17C));
+
+    ext_005CC200(self, other);
+    return self;
+}
+} // namespace lift_005CCA70
