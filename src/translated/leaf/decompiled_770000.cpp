@@ -2645,3 +2645,45 @@ void fn_00777E30(void* self, void* arg) {
     ext_007283B0(lift_field<uint8_t*>(self, 0xAC) + 4);
 }
 } // namespace lift_00777E30
+
+// [0x00777F10]
+namespace lift_00777F10 {
+// @name Unknown::writeEntryFromArg_00777F10
+// @class Unknown
+// @summary Writes a constant tag string and a value derived from the argument object to the sub-object at +0xAC+0x4, then advances the entry state.
+// @field Unknown +0xAC void* field_0xAC
+
+extern const char mem_00AAD264[];
+
+extern void* __fastcall ext_006BADB0(void* self);
+extern void __thiscall ext_007279A0(void* self, int32_t value);
+extern void __thiscall ext_00728410(void* self);
+extern void __thiscall ext_007275F0(void* self, const char* name);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern void __thiscall ext_006B9D70(void* self);
+
+extern void __thiscall fn_00777F10(void* self, void* arg) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    auto getTarget = [base]() -> void* {
+        uint8_t* ptr = lift_field<uint8_t*>(base, 0xAC);
+        return ptr + 0x4;
+    };
+
+    ext_007275F0(getTarget(), mem_00AAD264);
+
+    void* val1 = ext_006BADB0(arg);
+    ext_007279A0(getTarget(), static_cast<int32_t>(reinterpret_cast<uintptr_t>(val1)));
+
+    uint8_t local_obj[0x48];
+    void** vtable = *reinterpret_cast<void***>(arg);
+    using VSlot6Fn = void* (__thiscall*)(void*, void*);
+    void* res = reinterpret_cast<VSlot6Fn>(vtable[6])(arg, local_obj);
+
+    int32_t val2 = ext_006E7460(res);
+    ext_007279A0(getTarget(), val2);
+
+    ext_006B9D70(local_obj);
+
+    ext_00728410(getTarget());
+}
+} // namespace lift_00777F10
