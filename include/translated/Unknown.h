@@ -5298,6 +5298,7 @@ struct Unknown_Fields {
     // +0x234 uint8_t                  tree_0x234  (evidence: 0x004F2590) // CONFLICT: multiple definitions at +0x234
     // +0x234 void* field_0x234 (subobject pointer; class unrecovered)  (evidence: 0x005E1310, 0x005E2C70) // CONFLICT: multiple definitions at +0x234
     // +0x238 void*                    buf_0x238  (evidence: 0x004A7870) // CONFLICT: multiple definitions at +0x238
+    // +0x238 SortedArray              field_0x238  (evidence: 0x00727400) // CONFLICT: multiple definitions at +0x238
     // +0x238 StringMap                field_0x238  (evidence: 0x007285D0) // CONFLICT: multiple definitions at +0x238
     // +0x238 uint32_t                 field_0x238  (evidence: 0x004A7690, 0x004A7C20, 0x004B01F0, 0x004B07E0, 0x005EEEF0, 0x005EF180, 0x0078D7A0) // CONFLICT: multiple definitions at +0x238
     // +0x238 uint8_t                  field_0x238  (evidence: 0x0047CAD0, 0x0047D9F0, 0x0047DBC0, 0x00722E20, 0x00723A40, 0x00743AD0) // CONFLICT: multiple definitions at +0x238

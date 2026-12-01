@@ -8151,3 +8151,175 @@ int32_t __thiscall fn_00726610(void* self, const char* path) {
     return ext_006E7460(target);
 }
 } // namespace lift_00726610
+
+// [0x007262E0]
+namespace lift_007262E0 {
+extern void ext_00788D00(void* self);
+extern void* ext_006B9D10(void* self);
+extern const char* ext_006E7460(void* self);
+extern void* ext_006FE3E0(void* obj, const char* src, const char* suffix);
+extern void* ext_006B9E60(void* self, void* arg);
+extern void ext_006B9D70(void* self);
+extern int32_t ext_006B99C0(void* self);
+extern void* ext_006BA0C0(void* arg1, void* arg2, const char* arg3);
+extern uint8_t ext_00788D20(void* self, const char* path);
+extern uint8_t ext_00788E80(void* self, const char* path);
+extern void* ext_006E7410(void* self, uint32_t arg1, const char* arg2);
+extern void* ext_006B9D80(void* self, const char* s);
+extern void ext_00788E20(void* self);
+extern void* ext_006B9D20(void* self, void* obj);
+extern void ext_00788D10(void* self);
+
+extern const char mem_00AA9444[];
+extern const char mem_00AACFDC[];
+extern const char mem_00B5D2C0[];
+extern int (__cdecl *mem_00925218)(char* buffer, const char* format, ...);
+
+// @name Unknown::resolveOrCreateSubdir_007262E0
+// @class Unknown
+// @summary Builds a subdirectory path from self+0x64 and suffix, checks/creates it, and initializes out with the path or empty string.
+// @field Unknown +0x64 uint8_t[0x4C] field_0x64
+// @field Unknown +0xef0 uint8_t[0x10] field_0xef0
+void* __thiscall fn_007262E0(void* self, void* out, uint8_t create_if_missing, const char* suffix) {
+    alignas(8) uint8_t file_finder[0x658] = {};
+    alignas(8) uint8_t local_str[0x4C] = {};
+    alignas(8) uint8_t temp_str[0x4C] = {};
+    char msg_buf[0x400];
+
+    ext_00788D00(file_finder);
+    ext_006B9D10(local_str);
+
+    const char* base_path = ext_006E7460(static_cast<uint8_t*>(self) + 0x64);
+    void* tmp = ext_006FE3E0(temp_str, base_path, suffix);
+    ext_006B9E60(local_str, tmp);
+    ext_006B9D70(temp_str);
+
+    int32_t len = ext_006B99C0(local_str);
+    if (len != 0) {
+        const char* s1 = ext_006E7460(local_str);
+        int32_t l1 = ext_006B99C0(local_str);
+        if (s1[l1 - 1] != '\\') {
+            const char* s2 = ext_006E7460(local_str);
+            int32_t l2 = ext_006B99C0(local_str);
+            if (s2[l2 - 1] != '/') {
+                void* tmp2 = ext_006BA0C0(temp_str, local_str, mem_00AA9444);
+                ext_006B9E60(local_str, tmp2);
+                ext_006B9D70(temp_str);
+            }
+        }
+    }
+
+    if (ext_00788D20(file_finder, ext_006E7460(local_str))) {
+        ext_00788E20(file_finder);
+        ext_006B9D20(out, local_str);
+    } else if (create_if_missing != 0) {
+        if (ext_00788E80(file_finder, ext_006E7460(local_str))) {
+            ext_00788E20(file_finder);
+        } else {
+            mem_00925218(msg_buf, mem_00AACFDC, ext_006E7460(local_str));
+            ext_006E7410(static_cast<uint8_t*>(self) + 0xef0, 5, msg_buf);
+        }
+        ext_006B9D20(out, local_str);
+    } else {
+        ext_006B9D80(out, mem_00B5D2C0);
+    }
+
+    ext_006B9D70(local_str);
+    ext_00788D10(file_finder);
+    return out;
+}
+} // namespace lift_007262E0
+
+// [0x00727400]
+namespace lift_00727400 {
+extern void ext_006B9F80();
+extern void ext_006B9E60();
+extern void ext_006B9D70();
+extern void ext_006E7460();
+extern void ext_00782E70();
+extern void ext_006BA0C0();
+extern void ext_00788D00();
+extern void ext_00788D20();
+extern void ext_00788E80();
+extern void ext_00788E20();
+extern void ext_00788D10();
+
+extern void* fn_006B9F80(void* out, void* a, void* b);
+extern void* __thiscall fn_006B9E60(void* self, void* arg);
+extern void __thiscall fn_006B9D70(void* self);
+extern int32_t __fastcall fn_006E7460(void* self);
+extern uint32_t __thiscall fn_00782E70(void* self, uint32_t key, int32_t* outIndex);
+extern void* fn_006BA0C0(void* arg1, void* arg2, const char* arg3);
+extern void __thiscall fn_00788D00(void* self);
+extern uint8_t __thiscall fn_00788D20(void* self, const char* path);
+extern uint8_t __thiscall fn_00788E80(void* self, const char* path);
+extern void __thiscall fn_00788E20(void* self);
+extern void __thiscall fn_00788D10(void* self);
+
+extern int (__cdecl *mem_00925218)(char* buffer, const char* format, ...);
+extern const char mem_00AAD004[];
+
+// @name generateUniqueNameAndDir
+// @class Unknown
+// @summary Generates a unique name by appending an incrementing suffix until not found in the sorted array at +0x238, and optionally creates the directory if it does not exist.
+// @field Unknown +0x238 SortedArray field_0x238
+void __thiscall fn_00727400(void* self, void* basePrefix, void* suffix, void* outName, uint8_t createDir) {
+    (void)&ext_006B9F80;
+    (void)&ext_006B9E60;
+    (void)&ext_006B9D70;
+    (void)&ext_006E7460;
+    (void)&ext_00782E70;
+    (void)&ext_006BA0C0;
+    (void)&ext_00788D00;
+    (void)&ext_00788D20;
+    (void)&ext_00788E80;
+    (void)&ext_00788E20;
+    (void)&ext_00788D10;
+
+    uint8_t* base = static_cast<uint8_t*>(self);
+    void* sortedArray = base + 0x238;
+
+    alignas(8) uint8_t tmp1[0x4C];
+    fn_006B9F80(tmp1, basePrefix, suffix);
+    fn_006B9E60(outName, tmp1);
+    fn_006B9D70(tmp1);
+
+    int32_t nameVal = fn_006E7460(outName);
+    if (fn_00782E70(sortedArray, static_cast<uint32_t>(nameVal), nullptr) == 0) {
+        return;
+    }
+
+    char buf[0x10];
+    int32_t counter = 1;
+    do {
+        mem_00925218(buf, mem_00AAD004, counter);
+        alignas(8) uint8_t tmp2[0x4C];
+        alignas(8) uint8_t tmp3[0x4C];
+        fn_006BA0C0(tmp2, basePrefix, buf);
+        fn_006B9F80(tmp3, tmp2, suffix);
+        fn_006B9E60(outName, tmp3);
+        fn_006B9D70(tmp3);
+        fn_006B9D70(tmp2);
+
+        counter++;
+        nameVal = fn_006E7460(outName);
+    } while (fn_00782E70(sortedArray, static_cast<uint32_t>(nameVal), nullptr) != 0);
+
+    if (createDir != 0) {
+        alignas(8) uint8_t dirPath[0x4C];
+        alignas(8) uint8_t finder[0x658];
+        fn_006BA0C0(dirPath, basePrefix, buf);
+        fn_00788D00(finder);
+
+        const char* dirStr = reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(fn_006E7460(dirPath))));
+        if (fn_00788D20(finder, dirStr) == 0) {
+            dirStr = reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(fn_006E7460(dirPath))));
+            if (fn_00788E80(finder, dirStr) != 0) {
+                fn_00788E20(finder);
+            }
+        }
+        fn_00788D10(finder);
+        fn_006B9D70(dirPath);
+    }
+}
+} // namespace lift_00727400
