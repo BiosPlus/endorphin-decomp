@@ -9106,3 +9106,125 @@ void fn_0060A770(void*** out, void** first, void** last, void* ctx) {
     out[1] = Q;
 }
 } // namespace lift_0060A770
+
+// [0x00602810]
+namespace lift_00602810 {
+// @name registerAllNamedKeys_00602810
+// @summary Registers the container entry from mem_00A9F268, initializes singleton 0x00B47078, and registers 40 named keys.
+
+
+
+extern void* ext_006798D0();
+extern void __stdcall ext_006790C0(void* self, const void* a, const void* b);
+extern void* __cdecl ext_005FFFB0();
+
+extern void ext_00600010(void* arg);
+extern void ext_00600110(void* arg);
+extern void ext_00600210(void* arg);
+extern void ext_00600310(void* arg);
+extern void ext_00600410(void* arg);
+extern void ext_00600510(void* arg);
+extern void ext_00600610(void* arg);
+extern void ext_00600710(void* arg);
+extern void ext_00600810(void* arg);
+extern void ext_00600910(void* arg);
+extern void ext_00600A10(void* arg);
+extern void ext_00600B10(void* arg);
+extern void ext_00600C10(void* arg);
+extern void ext_00600D10(void* arg);
+extern void ext_00600E10(void* arg);
+extern void ext_00600F10(void* arg);
+extern void ext_00601010(void* arg);
+extern void ext_00601110(void* arg);
+extern void ext_00601210(void* arg);
+extern void ext_00601310(void* arg);
+extern void ext_00601410(void* arg);
+extern void ext_00601510(void* arg);
+extern void ext_00601610(void* arg);
+extern void ext_00601710(void* arg);
+extern void ext_00601810(void* arg);
+extern void ext_00601910(void* arg);
+extern void ext_00601A10(void* arg);
+extern void ext_00601B10(void* arg);
+extern void ext_00601C10(void* arg);
+extern void ext_00601D10(void* arg);
+extern void ext_00601E10(void* arg);
+extern void ext_00601F10(void* arg);
+extern void ext_00602010(void* arg);
+extern void ext_00602110(void* arg);
+extern void ext_00602210(void* arg);
+extern void ext_00602310(void* arg);
+extern void ext_00602410(void* arg);
+extern void ext_00602510(void* arg);
+extern void ext_00602610(void* arg);
+extern void ext_00602710(void* arg);
+
+extern uint32_t mem_00924FE4; // MSVCP80 basic_string(const char*)
+extern uint32_t mem_00924FF4; // MSVCP80 ~basic_string()
+extern uint32_t mem_00A9F268; // const char*
+
+void fn_00602810() {
+    (void)mem_00924FE4;
+    (void)mem_00924FF4;
+
+    std::string key(reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0096F7C4)));
+    std::string val(reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F268)));
+    void* container = ext_006798D0();
+    ext_006790C0(container, &val, &key);
+
+    ext_005FFFB0();
+
+    struct KeyEntry {
+        uint32_t str_va;
+        void (*fn)(void*);
+    };
+
+    static constexpr KeyEntry kEntries[] = {
+        {0x0096F7B0, ext_00600010},
+        {0x0096F7A0, ext_00600110},
+        {0x0096F78C, ext_00600210},
+        {0x0096F778, ext_00600310},
+        {0x0096F764, ext_00600410},
+        {0x0096F748, ext_00600510},
+        {0x0096F72C, ext_00600610},
+        {0x0096F710, ext_00600710},
+        {0x0096F6F0, ext_00600810},
+        {0x0096F6DC, ext_00600910},
+        {0x0096F6C8, ext_00600A10},
+        {0x0096F6B4, ext_00600B10},
+        {0x0096F6A8, ext_00600C10},
+        {0x0096F694, ext_00600D10},
+        {0x0096F680, ext_00600E10},
+        {0x0096F668, ext_00600F10},
+        {0x0096F650, ext_00601010},
+        {0x0096F638, ext_00601110},
+        {0x0096F620, ext_00601210},
+        {0x0096F608, ext_00601310},
+        {0x0096F5F4, ext_00601410},
+        {0x0096F5E8, ext_00601510},
+        {0x0096F5D8, ext_00601610},
+        {0x0096F5BC, ext_00601710},
+        {0x0096F5A4, ext_00601810},
+        {0x0096F590, ext_00601910},
+        {0x0096F57C, ext_00601A10},
+        {0x0096F568, ext_00601B10},
+        {0x0096F554, ext_00601C10},
+        {0x0096F540, ext_00601D10},
+        {0x0096F524, ext_00601E10},
+        {0x0096F508, ext_00601F10},
+        {0x0096F4EC, ext_00602010},
+        {0x0096F4D0, ext_00602110},
+        {0x0096F4B4, ext_00602210},
+        {0x0096F4A4, ext_00602310},
+        {0x0096F494, ext_00602410},
+        {0x0096F488, ext_00602510},
+        {0x0096F478, ext_00602610},
+        {0x0096F468, ext_00602710},
+    };
+
+    for (const auto& entry : kEntries) {
+        std::string name(reinterpret_cast<const char*>(static_cast<uintptr_t>(entry.str_va)));
+        entry.fn(&name);
+    }
+}
+} // namespace lift_00602810
