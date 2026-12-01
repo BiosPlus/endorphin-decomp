@@ -8391,3 +8391,75 @@ void fn_0065EC70(void* self, void* iter) {
     ext_0065E990(self, iter);
 }
 } // namespace lift_0065EC70
+
+// [0x00656F10] sub_00656F10 (212 bytes)
+namespace lift_00656F10 {
+// Zero-filled 24-byte element passed by value to Vector24::resize (three doubles).
+struct Elem24 {
+    double v[3];
+};
+
+// Known callee 0x00645E20: ConstructDefaultStateObject (Initializes vtable pointers, zeroes integer state, and sets float fields to 1.0f/0.0f defaults (thiscall, no args).)
+extern void ext_00645E20(void* self);
+// Known callee 0x0064CF50: Vector24::resize (Resizes a vector of 24-byte elements to n: grows via ext_0064CC90 (insert n-size copies of val at end) when n > size, erases [begin+n*24, end) via ext_0064CC10 when n < size, no-op when n == size or empty.)
+extern void ext_0064CF50(void* self, uint32_t n, Elem24 val);
+// Known callee 0x00645A00: ZeroDoubleTripleRange (Zeroes the three doubles (+0x00, +0x08, +0x10) of every 24-byte entry in the range [begin, end) held at this+0x10/this+0x14.)
+extern void ext_00645A00(void* self);
+
+// @name Unknown::initStateAndVectors_00656F10
+// @class Unknown
+// @summary Runs the default-state constructor, writes vtable pointers and zeroes state fields, resizes the 24-byte vector at this+0x0c to 3 zeroed entries, and clears the float block at +0x98..+0xac before zeroing the range.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x68 int32_t field_0x68
+// @field Unknown +0x6c int32_t field_0x6c
+// @field Unknown +0x70 float field_0x70
+// @field Unknown +0x74 float field_0x74
+// @field Unknown +0x78 float field_0x78
+// @field Unknown +0x7c float field_0x7c
+// @field Unknown +0x80 float field_0x80
+// @field Unknown +0x84 float field_0x84
+// @field Unknown +0x88 int32_t field_0x88
+// @field Unknown +0x8c float field_0x8c
+// @field Unknown +0x90 float field_0x90
+// @field Unknown +0x94 float field_0x94
+// @field Unknown +0x98 float field_0x98
+// @field Unknown +0x9c float field_0x9c
+// @field Unknown +0xa0 float field_0xa0
+// @field Unknown +0xa4 float field_0xa4
+// @field Unknown +0xa8 float field_0xa8
+// @field Unknown +0xac float field_0xac
+void fn_00656F10(void* self) {
+    ext_00645E20(self);
+
+    lift_field<uint32_t>(self, 0x00) = 0x0097E0BC;
+    lift_field<uint32_t>(self, 0x04) = 0x0097E0A4;
+    lift_field<uint32_t>(self, 0x08) = 0x0097E070;
+
+    lift_field<int32_t>(self, 0x68) = 0;
+    lift_field<int32_t>(self, 0x6C) = 0;
+    lift_field<float>(self, 0x70) = 0.0f;
+    lift_field<float>(self, 0x74) = 0.0f;
+    lift_field<float>(self, 0x78) = 0.0f;
+    lift_field<float>(self, 0x7C) = 0.0f;
+    lift_field<float>(self, 0x80) = 0.0f;
+    lift_field<float>(self, 0x84) = 0.0f;
+    lift_field<int32_t>(self, 0x88) = 0;
+    lift_field<float>(self, 0x8C) = 0.0f;
+    lift_field<float>(self, 0x90) = 0.0f;
+    lift_field<float>(self, 0x94) = 0.0f;
+
+    Elem24 zero{{0.0, 0.0, 0.0}};
+    ext_0064CF50(&lift_field<uint8_t>(self, 0x0C), 3, zero);
+
+    lift_field<float>(self, 0x98) = 0.0f;
+    lift_field<float>(self, 0x9C) = 0.0f;
+    lift_field<float>(self, 0xA0) = 0.0f;
+    lift_field<float>(self, 0xA4) = 0.0f;
+    lift_field<float>(self, 0xA8) = 0.0f;
+    lift_field<float>(self, 0xAC) = 0.0f;
+
+    ext_00645A00(self);
+}
+} // namespace lift_00656F10
