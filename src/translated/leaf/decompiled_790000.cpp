@@ -5550,3 +5550,88 @@ uint8_t fn_0079D3B0(void* self, void* p) {
     return bl;
 }
 } // namespace lift_0079D3B0
+
+// [0x0079C080] sub_0079C080 (290 bytes)
+namespace lift_0079C080 {
+// Known callee 0x00782EC0: Unknown::getPendingStringArrayEntry_00782EC0 (Validates index against the element count, runs the pending-sort step, copies the first dword of the indexed 8-byte element to *out (if out is non-null), and returns its second dword; returns 0 on out-of-range index.)
+extern uint32_t __thiscall ext_00782EC0(void* self, int32_t index, uint32_t* out);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void __cdecl ext_006A5C5C(uint32_t arg);
+// Known callee 0x00782D20: sub_00782D20 (Pure jump thunk forwarding to sub_00782D30.)
+extern void __thiscall ext_00782D20(void* self);
+// Known callee 0x00784640: sub_00784640 (Pure jump thunk forwarding to sub_00784720.)
+extern void __thiscall ext_00784640(void* self);
+// Known callee 0x006D2160: sub_006D2160 (Pure jump thunk forwarding to sub_006D2250.)
+extern void __thiscall ext_006D2160(void* self);
+// Known callee 0x007AE020: sub_007AE020 (Releases up to 7 owned objects flagged in a parallel byte array and frees both arrays.)
+extern void __fastcall ext_007AE020(void* self);
+// Known callee 0x00722F80: Unknown::ctor_00722F80 (Constructor that installs the vtable, finalizes the +0x10 child, then initializes ten embedded subobjects in reverse order.)
+extern void __thiscall ext_00722F80(void* self);
+
+// @name Unknown::dtorBody_0079C080
+// @class Unknown
+// @summary Installs vtables, releases the pending-entry lists at +0xF64/+0xF60/+0xF70/+0xF80 (calling each entry through thunks), clears them, releases the owned-object array at +0xF50, then runs the base-object ctor/dtor helper on the outer base.
+// @field Unknown -0x04 uint32_t field_0xFC
+// @field Unknown +0x00 uint32_t vptr
+// @field Unknown +0xF4C uint32_t vptr_0xF4C
+// @field Unknown +0xF50 void* ownedObjects
+// @field Unknown +0xF60 void* list_0xF60
+// @field Unknown +0xF64 void* pendingList
+// @field Unknown +0xF70 void* list_0xF70
+// @field Unknown +0xF80 void* list_0xF80
+void fn_0079C080(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    // Install vtables for this object and its base subobject.
+    lift_field<uint32_t>(base, -0x4) = 0x997670;
+    lift_field<uint32_t>(base, 0x0) = 0x997668;
+    lift_field<uint32_t>(base, 0xF4C) = 0x99765C;
+
+    // Drain the pending list at +0xF64: for each entry, fetch its value and forward it to the free thunk.
+    {
+        void* list = lift_field<void*>(base, 0xF64);
+        if (lift_field<int32_t>(list, 0x4) > 0) {
+            for (int32_t i = 0; i < lift_field<int32_t>(lift_field<void*>(base, 0xF64), 0x4); ++i) {
+                void* cur = lift_field<void*>(base, 0xF64);
+                uint32_t value = ext_00782EC0(cur, i, nullptr);
+                ext_006A5C5C(value);
+            }
+        }
+    }
+
+    // Release and clear the object at +0xF64.
+    if (void* obj = lift_field<void*>(base, 0xF64); obj != nullptr) {
+        ext_00782D20(obj);
+        ext_006A5C5C(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj)));
+    }
+    lift_field<void*>(base, 0xF64) = nullptr;
+
+    // Release and clear the object at +0xF60.
+    if (void* obj = lift_field<void*>(base, 0xF60); obj != nullptr) {
+        ext_00782D20(obj);
+        ext_006A5C5C(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj)));
+    }
+    lift_field<void*>(base, 0xF60) = nullptr;
+
+    // Release and clear the object at +0xF70.
+    if (void* obj = lift_field<void*>(base, 0xF70); obj != nullptr) {
+        ext_00784640(obj);
+        ext_006A5C5C(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj)));
+    }
+    lift_field<void*>(base, 0xF70) = nullptr;
+
+    // Release and clear the object at +0xF80.
+    if (void* obj = lift_field<void*>(base, 0xF80); obj != nullptr) {
+        ext_006D2160(obj);
+        ext_006A5C5C(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj)));
+    }
+    lift_field<void*>(base, 0xF80) = nullptr;
+
+    // Release the owned-object array at +0xF50.
+    ext_007AE020(base + 0xF50);
+
+    // Base helper receives the outer base pointer only when it is non-null.
+    void* baseArg = (base - 0x4 != nullptr) ? self : nullptr;
+    ext_00722F80(baseArg);
+}
+} // namespace lift_0079C080
