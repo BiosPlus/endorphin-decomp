@@ -7691,3 +7691,76 @@ double fn_00787010(const double* a, const double* b) {
     return rdouble(mem_009334D8);
 }
 } // namespace lift_00787010
+
+// [0x00784860]
+namespace lift_00784860 {
+extern uint32_t mem_00925218;
+
+extern void* ext_006B9D10(void* self);
+extern uint8_t ext_007AE140(char* buf, uint32_t size);
+extern int32_t ext_007AE130(...);
+extern void* ext_006B9EC0(void* self, const char* s);
+extern void* ext_006A5C62(uint32_t size);
+extern void ext_00782D00(void* self, uint32_t arg);
+extern void ext_00784E00(void* self, void* map);
+
+static inline const char* rdata_str(uintptr_t va) {
+    return reinterpret_cast<const char*>(va);
+}
+
+template <typename T>
+static inline T& field_at(void* base, uintptr_t off) {
+    return *reinterpret_cast<T*>(static_cast<uint8_t*>(base) + off);
+}
+
+static inline int sprintf_via_iat(char* dst, const char* fmt, int32_t value) {
+    using SprintfFn = int (*)(char*, const char*, ...);
+    SprintfFn fn = reinterpret_cast<SprintfFn>(static_cast<uintptr_t>(mem_00925218));
+    return fn(dst, fmt, value);
+}
+
+// @name Unknown::loadConfigSection_00784860
+// @class Unknown
+// @summary Builds a formatted config string (optionally using the computer name) into two StringMap-assigned slots, and when flagged allocates a 0x14-byte object and parses an INI into it.
+// @field Unknown +0x4C uint8_t subobj_0x4C
+// @field Unknown +0x1098 uint32_t field_0x1098
+// @field Unknown +0x109C uint8_t field_0x109C
+void* fn_00784860(void* self, const char* name, bool flag) {
+    ext_006B9D10(self);
+    ext_006B9D10(static_cast<uint8_t*>(self) + 0x4C);
+    field_at<uint32_t>(self, 0x1098) = 0;
+    field_at<uint8_t>(self, 0x109C) = 0;
+
+    if (*name == '@') {
+        ++name;
+        char buf[0x100];
+        char out[0x100];
+        ext_007AE140(buf, 0xff);
+        sprintf_via_iat(out, rdata_str(0x00AAF3EC), ext_007AE130(buf, name));
+        ext_006B9EC0(self, out);
+        int32_t v = ext_007AE130(buf, rdata_str(0x00AAF3DC));
+        sprintf_via_iat(out, rdata_str(0x00AAF3EC), v);
+        ext_006B9EC0(static_cast<uint8_t*>(self) + 0x4C, out);
+    } else {
+        char out[0x100];
+        sprintf_via_iat(out, rdata_str(0x00AAF3D4), ext_007AE130(name));
+        ext_006B9EC0(self, out);
+        int32_t v = ext_007AE130(rdata_str(0x00AAF3DC));
+        sprintf_via_iat(out, rdata_str(0x00AAF3D4), v);
+        ext_006B9EC0(static_cast<uint8_t*>(self) + 0x4C, out);
+    }
+
+    if (flag) {
+        void* obj = ext_006A5C62(0x14);
+        void* result = nullptr;
+        if (obj != nullptr) {
+            ext_00782D00(obj, 0x14);
+            result = obj;
+        }
+        field_at<uint32_t>(self, 0x1098) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(result));
+        ext_00784E00(self, result);
+    }
+
+    return self;
+}
+} // namespace lift_00784860

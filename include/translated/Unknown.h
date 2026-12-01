@@ -2429,6 +2429,7 @@ struct Unknown_Fields {
     // +0x4C  OwnedPointerRange        range_0x4c  (evidence: 0x00526BE0) // CONFLICT: multiple definitions at +0x4C
     // +0x4C  std::string              str_0x4C  (evidence: 0x00499960) // CONFLICT: multiple definitions at +0x4C
     // +0x4C  void*                    subObject_0x4c  (evidence: 0x006F9BE0) // CONFLICT: multiple definitions at +0x4C
+    // +0x4C  uint8_t                  subobj_0x4C  (evidence: 0x00784860) // CONFLICT: multiple definitions at +0x4C
     // +0x4C  uint8_t                  subobj_0x4c  (evidence: 0x00587650) // CONFLICT: multiple definitions at +0x4C
     // +0x4C  <object>                 subobject_0x4c  (evidence: 0x006F9CD0) // CONFLICT: multiple definitions at +0x4C
     // +0x4C  float*                   tab4c  (evidence: 0x007CE490) // CONFLICT: multiple definitions at +0x4C
@@ -6235,6 +6236,8 @@ struct Unknown_Fields {
     // +0x104C uint32_t                 field_0x104c  (evidence: 0x0086D600)
     // +0x1050 uint32_t                 field_0x1050  (evidence: 0x0086D600)
     // +0x1054 uint32_t                 field_0x1054  (evidence: 0x0086D600)
+    // +0x1098 uint32_t                 field_0x1098  (evidence: 0x00784860)
+    // +0x109C uint8_t                  field_0x109C  (evidence: 0x00784860)
     // +0x1278 uint8_t flag0 (sub-object-relative: *(self+0x0C) + 0x1278)  (evidence: 0x007155B0, 0x0071C3E0) // CONFLICT: multiple definitions at +0x1278
     // +0x1278 uint8_t                  field_0x1278  (evidence: 0x007155B0, 0x0071C430) // CONFLICT: multiple definitions at +0x1278
     // +0x1300 uint8_t flag3 (sub-object-relative: *(self+0x0C) + 0x1300)  (evidence: 0x007155B0, 0x0071C3E0) // CONFLICT: multiple definitions at +0x1300
