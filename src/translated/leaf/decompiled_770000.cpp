@@ -2823,3 +2823,24 @@ extern void __thiscall fn_0077E620(void* self, void* arg) {
     }
 }
 } // namespace lift_0077E620
+
+// [0x0077E5D0]
+namespace lift_0077E5D0 {
+extern void* __fastcall ext_006BC370(void* self, void* edx, int32_t value);
+extern int32_t __thiscall ext_006C2860(void* self);
+extern void* __thiscall ext_006C28D0(void* self);
+extern void __thiscall ext_0077E620(void* self, void* arg);
+
+// @name Unknown::emitChildRecords_0077E5D0
+// @class Unknown
+// @summary Counts the children of arg and, for each child, emits its record tree via ext_0077E620 on this.
+extern void __thiscall fn_0077E5D0(void* self, void* arg)
+{
+    int32_t count = ext_006C2860(ext_006BC370(arg, nullptr, 0));
+    for (int32_t i = 0; i < count; ++i) {
+        void* item = ext_006BC370(arg, nullptr, i);
+        void* child = ext_006C28D0(item);
+        ext_0077E620(self, child);
+    }
+}
+} // namespace lift_0077E5D0
