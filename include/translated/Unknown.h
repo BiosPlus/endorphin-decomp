@@ -2617,6 +2617,7 @@ struct Unknown_Fields {
     // +0x74  void*                    field_0x74  (evidence: 0x004174F0, 0x00417750, 0x004188C0, 0x004197A0, 0x00420A90, 0x00424600, 0x00441C10, 0x00447E30, 0x0044E190, 0x00451180, 0x00453390, 0x00462730, 0x00486520, 0x0065E260, 0x0065E350, 0x0065E440, 0x0065ECB0, 0x006BBE90) // CONFLICT: multiple definitions at +0x74
     // +0x74  uint32_t                 field_74  (evidence: 0x004AFD40) // CONFLICT: multiple definitions at +0x74
     // +0x74  uint32_t                 hwnd  (evidence: 0x006B63B0) // CONFLICT: multiple definitions at +0x74
+    // +0x74  uint32_t                 initArg  (evidence: 0x004542B0) // CONFLICT: multiple definitions at +0x74
     // +0x74  uint32_t                 itemData  (evidence: 0x006D4BA0) // CONFLICT: multiple definitions at +0x74
     // +0x74  void*                    iterOwner  (evidence: 0x0065DD60) // CONFLICT: multiple definitions at +0x74
     // +0x74  uint32_t field_0x74 (node base pointer; +0x160 is the child list)  (evidence: 0x00451BE0) // CONFLICT: multiple definitions at +0x74
@@ -5437,6 +5438,7 @@ struct Unknown_Fields {
     // +0x85C uint8_t                  field_0x85C  (evidence: 0x00417CD0)
     // +0x86C uint8_t                  initArg  (evidence: 0x0053BCA0)
     // +0x8B0 uint8_t                  field_0x8B0  (evidence: 0x00417CD0)
+    // +0x918 void*                    windowHwnd  (evidence: 0x004542B0)
     // +0x964 uint8_t                  field_0x964  (evidence: 0x00584490, 0x00584860)
     // +0x98C HWND                     hwnd  (evidence: 0x0044DCF0)
     // +0x9C0 uint8_t                  field_0x9C0  (evidence: 0x00441C10, 0x0044CE90) // CONFLICT: multiple definitions at +0x9C0

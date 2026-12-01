@@ -6215,3 +6215,92 @@ void __thiscall fn_00452750(void* self, void* arg1) {
     fn_004519B0();
 }
 } // namespace lift_00452750
+
+// [0x004542B0]
+namespace lift_004542B0 {
+extern void ext_0044F9D0();
+extern void ext_0044CFC0();
+extern void ext_0044DAE0();
+extern void ext_0044CFD0();
+extern void ext_00450220();
+extern void ext_00453E20();
+extern void ext_0044D010();
+extern void ext_006A5FA4();
+extern void ext_0044CFE0();
+extern void ext_00452750();
+extern void ext_0044FB70();
+
+extern void (__stdcall *mem_00924FF4)(void* self); // MSVCP80!std::string::~string()
+extern int (__stdcall *mem_00925690)(void* hWnd, void* rect); // USER32!GetWindowRect
+
+void* __thiscall fn_0044F9D0(void* self, void* a0, uint32_t a1);
+void __thiscall fn_0044CFC0(void* self, const char* s);
+void* __thiscall fn_0044DAE0(void* self, void* out);
+void __thiscall fn_0044CFD0(void* self);
+void* __thiscall fn_00450220(void* self, void* out);
+void __thiscall fn_00453E20(void* self, void* name, uint8_t make_unique);
+void __thiscall fn_0044D010(void* self, uint32_t a0, uint32_t a1);
+int __cdecl fn_006A5FA4(void);
+void* __thiscall fn_0044CFE0(void* self, void* arg1);
+void __thiscall fn_00452750(void* self, void* arg1);
+void __thiscall fn_0044FB70(void* self);
+
+// @name Unknown::initAndRefreshSelectedObject_004542B0
+// @class Unknown
+// @summary Builds two selected-text strings, applies the selection to the matching object, refreshes the listbox if the dialog result is 1, then tears down the local dialog sub-object.
+// @field Unknown +0x74 uint32_t initArg
+// @field Unknown +0x918 void* windowHwnd
+void __thiscall fn_004542B0(void* self, void* unused) {
+    (void)&ext_0044F9D0;
+    (void)&ext_0044CFC0;
+    (void)&ext_0044DAE0;
+    (void)&ext_0044CFD0;
+    (void)&ext_00450220;
+    (void)&ext_00453E20;
+    (void)&ext_0044D010;
+    (void)&ext_006A5FA4;
+    (void)&ext_0044CFE0;
+    (void)&ext_00452750;
+    (void)&ext_0044FB70;
+
+    alignas(8) uint8_t dlg[0x3C];
+    alignas(8) uint8_t str_a[0x1C];
+    alignas(8) uint8_t str_b[0x1C];
+    alignas(8) uint8_t rect[0x10];
+    alignas(8) uint8_t ctl[0x3C];
+    uint32_t eh_state;
+    uint8_t flag;
+
+    uint32_t init_arg = lift_field<uint32_t>(self, 0x74);
+    fn_0044F9D0(dlg, reinterpret_cast<void*>(init_arg), 0);
+    eh_state = 0;
+    fn_0044CFC0(ctl, "");
+    fn_0044DAE0(self, str_a);
+    flag = 1;
+    fn_0044CFD0(ctl);
+    (void)flag;
+
+    void* sel = fn_00450220(self, str_b);
+    eh_state = 0;
+    fn_00453E20(ctl, sel, 0);
+    mem_00924FF4(str_b);
+
+    void* hwnd = lift_field<void*>(self, 0x918);
+    mem_00925690(hwnd, rect);
+
+    int32_t left = lift_field<int32_t>(rect, 0x0);
+    int32_t bottom = lift_field<int32_t>(rect, 0x8);
+    fn_0044D010(ctl, static_cast<uint32_t>(left), static_cast<uint32_t>(bottom));
+
+    fn_006A5FA4();
+    if (fn_006A5FA4() == 1) {
+        void* cur = fn_0044CFE0(ctl, str_a);
+        eh_state = 3;
+        fn_00452750(self, cur);
+        mem_00924FF4(str_a);
+    }
+
+    eh_state = 0xFFFFFFFFu;
+    fn_0044FB70(dlg);
+}
+} // namespace lift_004542B0
