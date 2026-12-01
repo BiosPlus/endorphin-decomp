@@ -7888,3 +7888,115 @@ int32_t __thiscall fn_0045E380(void* self, void* /*arg0*/) {
     return 0;
 }
 } // namespace lift_0045E380
+
+// [0x00450B00]
+namespace lift_00450B00 {
+extern int mem_00925694;
+extern double mem_00A300B0;
+extern int mem_00924FF0;
+extern int mem_00924FF4;
+
+extern void __thiscall ext_006A5F50(void* self, const char* text);
+extern void* __thiscall ext_00450000(void* self, int listIndex, int itemIndex);
+extern uint8_t __cdecl ext_0056B670(double a, double b, double eps);
+extern uint8_t __thiscall ext_0044CF40(void* self, int arg);
+extern std::string* __cdecl ext_00664840(std::string* out, float value);
+extern uint8_t __thiscall ext_0044CF60(void* self, int arg);
+
+// @name Unknown::updateMultiSelectionFields_00450B00
+// @class Unknown
+// @summary Populates a combobox and six float edit fields from the intersection of selected listbox entries.
+// @field Unknown +0x768 void* field_0x768
+// @field Unknown +0x98C void* field_0x98C
+// @field Unknown +0x9E0 void* field_0x9E0
+// @field Unknown +0xA14 char field_0xA14
+// @field Unknown +0xA68 char field_0xA68
+// @field Unknown +0xABC char field_0xABC
+// @field Unknown +0xB10 char field_0xB10
+// @field Unknown +0xB64 char field_0xB64
+// @field Unknown +0xBB8 char field_0xBB8
+void __thiscall fn_00450B00(void* self) {
+    using SendMessageAFn = int(__stdcall*)(void*, unsigned int, unsigned int, int);
+    auto sendMsg = reinterpret_cast<SendMessageAFn>(mem_00925694);
+
+    constexpr unsigned int kCbSetCurSel = 0x14E;
+    constexpr unsigned int kLbGetSel = 0x187;
+    constexpr unsigned int kLbGetCount = 0x18B;
+    constexpr unsigned int kLbGetSelCount = 0x190;
+
+    static constexpr int kFieldOffsets[6] = {
+        0xA14, 0xA68, 0xABC, 0xB10, 0xB64, 0xBB8
+    };
+
+    sendMsg(lift_field<void*>(self, 0x9E0), kCbSetCurSel, static_cast<unsigned int>(-1), 0);
+    for (int k = 0; k < 6; ++k) {
+        ext_006A5F50(static_cast<char*>(self) + kFieldOffsets[k], "");
+    }
+
+    int selCount = sendMsg(lift_field<void*>(self, 0x98C), kLbGetSelCount, 0, 0);
+    bool multiSel = (selCount > 1);
+
+    bool hasFirst = false;
+    bool diffType = false;
+    bool diffVal[6] = {false, false, false, false, false, false};
+    int firstType = 7;
+    float vals[6] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+
+    int count1 = sendMsg(lift_field<void*>(self, 0x768), kLbGetCount, 0, 0);
+    for (int i = 0; i < count1; ++i) {
+        if (sendMsg(lift_field<void*>(self, 0x768), kLbGetSel, static_cast<unsigned int>(i), 0) == 0) {
+            continue;
+        }
+        int count2 = sendMsg(lift_field<void*>(self, 0x98C), kLbGetCount, 0, 0);
+        for (int j = 0; j < count2; ++j) {
+            if (sendMsg(lift_field<void*>(self, 0x98C), kLbGetSel, static_cast<unsigned int>(j), 0) == 0) {
+                continue;
+            }
+            void* entry = ext_00450000(self, i, j);
+            if (!entry) {
+                continue;
+            }
+            if (!hasFirst) {
+                firstType = lift_field<int>(entry, 0x154);
+                for (int k = 0; k < 6; ++k) {
+                    vals[k] = lift_field<float>(entry, 0x158 + k * 4);
+                }
+                hasFirst = true;
+            } else {
+                if (lift_field<int>(entry, 0x154) != firstType) {
+                    diffType = true;
+                }
+                for (int k = 0; k < 6; ++k) {
+                    float v = lift_field<float>(entry, 0x158 + k * 4);
+                    if (ext_0056B670(static_cast<double>(v), static_cast<double>(vals[k]), mem_00A300B0) == 0) {
+                        diffVal[k] = true;
+                    }
+                }
+            }
+        }
+    }
+
+    if (!hasFirst) {
+        return;
+    }
+
+    if (!diffType) {
+        sendMsg(lift_field<void*>(self, 0x9E0), kCbSetCurSel, static_cast<unsigned int>(firstType), 0);
+    }
+
+    for (int k = 0; k < 6; ++k) {
+        if (diffVal[k]) {
+            continue;
+        }
+        uint8_t ok = (k < 3) ? ext_0044CF40(self, firstType) : ext_0044CF60(self, firstType);
+        if (ok != 0 || multiSel) {
+            alignas(std::string) unsigned char strBuf[sizeof(std::string)];
+            std::string* s = ext_00664840(reinterpret_cast<std::string*>(strBuf), vals[k]);
+            (void)mem_00924FF0;
+            ext_006A5F50(static_cast<char*>(self) + kFieldOffsets[k], s->c_str());
+            (void)mem_00924FF4;
+            s->~basic_string();
+        }
+    }
+}
+} // namespace lift_00450B00
