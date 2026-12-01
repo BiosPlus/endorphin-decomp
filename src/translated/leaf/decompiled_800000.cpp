@@ -6955,3 +6955,101 @@ extern uint32_t fn_0080D270(uint32_t mode, void* ctx) {
     return 0;
 }
 } // namespace lift_0080D270
+
+// [0x00809A50]
+namespace lift_00809A50 {
+// @name BitStreamCtx::readWpbtHeaderCached
+// @class BitStreamCtx
+// @summary Reads and caches the WPBT header/footer for up to 120 seconds, falling back to readWpbtHeader on cache miss or expiration.
+// @field WpbtCache +0x04 uint8_t* cachedHeader
+// @field WpbtCache +0x08 uint64_t timestamp
+// @field WpbtCache +0x10 uint32_t cachedSize
+// @field WpbtCache +0x14 uint32_t isValid
+
+
+extern uint32_t ext_00809C50(uint8_t* ctx, uint32_t* outSize, uint32_t* outData, uint32_t* outCount, uint8_t* outHeader);
+extern uint32_t ext_0080ADB0(uint64_t* out);
+extern void* ext_0080B590(void* dst, const void* src, size_t n);
+extern uint32_t ext_0080B530(uint32_t size);
+extern void* ext_0080B560(void* hMem);
+
+extern uint32_t fn_00809A50(uint8_t* cache, uint8_t* ctx, uint32_t* outSize, uint32_t* outData, uint32_t* outCount, uint8_t* outHeader) {
+    if (!cache) {
+        return ext_00809C50(ctx, outSize, outData, outCount, outHeader);
+    }
+
+    uint64_t now = 0;
+    if (ext_0080ADB0(&now) != 0) {
+        now = 0;
+    }
+
+    uint8_t* cachedHeader = lift_field<uint8_t*>(cache, 0x04);
+    if (cachedHeader != nullptr && now != 0) {
+        uint64_t cachedTime = lift_field<uint64_t>(cache, 0x08);
+        if (now - cachedTime <= 0x78) {
+            if (outHeader != nullptr) {
+                ext_0080B590(outHeader, cachedHeader, 0x10);
+            }
+            if (outSize != nullptr) {
+                *outSize = lift_field<uint32_t>(cache, 0x10);
+            }
+            if (lift_field<uint32_t>(cache, 0x14) != 0) {
+                if (outCount != nullptr) {
+                    uint8_t* hdr = lift_field<uint8_t*>(cache, 0x04);
+                    *outCount = lift_field<uint16_t>(hdr, 0x08);
+                }
+                if (outData != nullptr) {
+                    uint8_t* hdr = lift_field<uint8_t*>(cache, 0x04);
+                    *outData = lift_field<uint32_t>(hdr, 0x04);
+                }
+                return 0;
+            } else {
+                uint32_t sz = lift_field<uint32_t>(cache, 0x10);
+                if (sz != 0) {
+                    if (outCount != nullptr) {
+                        uint32_t cnt = (sz - 0x30) >> 2;
+                        *outCount = cnt;
+                        if (cnt > 0x70) {
+                            *outCount = 0x70;
+                        }
+                    }
+                } else {
+                    if (outCount != nullptr) {
+                        *outCount = 0;
+                    }
+                }
+                return 0x258;
+            }
+        }
+    }
+
+    if (cachedHeader == nullptr) {
+        cachedHeader = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_0080B530(0x10)));
+        lift_field<uint8_t*>(cache, 0x04) = cachedHeader;
+        if (cachedHeader == nullptr) {
+            return ext_00809C50(ctx, outSize, outData, outCount, outHeader);
+        }
+    }
+
+    uint32_t* cachedSizePtr = &lift_field<uint32_t>(cache, 0x10);
+    uint32_t res = ext_00809C50(ctx, cachedSizePtr, outData, outCount, cachedHeader);
+    if (outHeader != nullptr) {
+        ext_0080B590(outHeader, lift_field<uint8_t*>(cache, 0x04), 0x10);
+    }
+    if (outSize != nullptr) {
+        *outSize = *cachedSizePtr;
+    }
+
+    if (res == 0x258) {
+        lift_field<uint32_t>(cache, 0x14) = 0;
+    } else if (res == 0) {
+        lift_field<uint32_t>(cache, 0x14) = 1;
+    } else {
+        ext_0080B560(lift_field<void*>(cache, 0x04));
+        lift_field<uint8_t*>(cache, 0x04) = nullptr;
+    }
+
+    lift_field<uint64_t>(cache, 0x08) = now;
+    return res;
+}
+} // namespace lift_00809A50
