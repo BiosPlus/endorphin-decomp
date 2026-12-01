@@ -11276,3 +11276,160 @@ void* __thiscall fn_00552B00(void* self, void* parent) {
     return node;
 }
 } // namespace lift_00552B00
+
+// [0x00555D70]
+namespace lift_00555D70 {
+// @name Unknown::applyTransformFromVector_00555D70
+// @class Unknown
+// @summary Builds a 4x4 transform matrix from a vector of axis/translation entries, applies optional parent/base transforms and adjustments, and stores it into a property.
+// @field Unknown +0x5c uint8_t[0x14] unitScaleContext
+// @field Unknown +0x70 uint8_t flag_0x70
+// @field Unknown +0xcc uint32_t flag_0xcc
+// @field Unknown +0x418 void* field_0x418
+// @field Unknown +0x420 uint32_t field_0x420
+// @field Unknown +0x42c uint8_t[0xc] defaultPropCtx
+// @field Unknown +0x438 void* propCtxPtr
+
+extern uint32_t __stdcall ext_005556D0(void* self, const void* vec);
+extern uint32_t ext_00552970(uint32_t order, uint32_t index);
+extern float ext_00554D20(void* self, float value);
+extern float ext_00554D40(void* self, float value);
+extern uint32_t ext_00696700(uint32_t index, uint8_t flag);
+extern void ext_0067E410(void* self, int32_t order_bits, const float* angles);
+extern void ext_0067E820(float* self, const float* rhs);
+extern void ext_0067E650(void* self, float a);
+extern void ext_0067E990(void* self, const void* rhs);
+extern void* __stdcall ext_0055CB30(void* self, void* key, uint32_t ctx);
+
+extern uint32_t mem_00925134;
+extern float mem_00957754;
+
+struct AxisEntry_00555D70 {
+    uint32_t axis;
+    float value;
+};
+
+struct AxisVec_00555D70 {
+    uint32_t pad0;
+    AxisEntry_00555D70* begin;
+    AxisEntry_00555D70* end;
+};
+
+void __thiscall fn_00555D70(void* self, const AxisVec_00555D70* vec, void* obj, uint32_t flags, uint32_t param4, void* param5) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    float angles[3] = {0.0f, 0.0f, 0.0f};
+    uint32_t flag0 = flags & 1u;
+
+    float mat[16] = {
+        1.0f, 0.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f, 0.0f,
+        0.0f, 0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 0.0f, 1.0f
+    };
+
+    if (flag0 == 0) {
+        void* sub = static_cast<uint8_t*>(obj) + 4;
+        void** vtbl = *reinterpret_cast<void***>(sub);
+        typedef const float* (__thiscall *GetMatFn)(void*);
+        GetMatFn getMat = reinterpret_cast<GetMatFn>(vtbl[0x2c / 4]);
+        const float* src = getMat(sub);
+        for (int i = 0; i < 16; ++i) {
+            mat[i] = src[i];
+        }
+    }
+
+    if (vec->begin > vec->end) {
+        reinterpret_cast<void(*)()>(mem_00925134)();
+    }
+
+    AxisEntry_00555D70* it = vec->begin;
+    while (true) {
+        AxisEntry_00555D70* endPtr = vec->end;
+        if (vec->begin > endPtr) {
+            reinterpret_cast<void(*)()>(mem_00925134)();
+        }
+        if (it == endPtr) {
+            break;
+        }
+        if (it >= vec->end) {
+            reinterpret_cast<void(*)()>(mem_00925134)();
+        }
+        int32_t axis = static_cast<int32_t>(it->axis);
+        if (axis < 3) {
+            if (it >= vec->end) {
+                reinterpret_cast<void(*)()>(mem_00925134)();
+            }
+            uint32_t order = ext_005556D0(self, vec);
+            uint32_t idx = ext_00552970(order, static_cast<uint32_t>(axis));
+            angles[idx] = ext_00554D20(base + 0x5c, it->value);
+        } else {
+            if (it >= vec->end) {
+                reinterpret_cast<void(*)()>(mem_00925134)();
+            }
+            mat[9 + axis] = ext_00554D40(base + 0x5c, it->value);
+        }
+        if (it >= vec->end) {
+            reinterpret_cast<void(*)()>(mem_00925134)();
+        }
+        ++it;
+    }
+
+    uint8_t flag1 = ((flags & 2u) != 2u) ? 1 : 0;
+    uint32_t extIdx = ext_005556D0(self, vec);
+    uint32_t pairedIdx = ext_00696700(extIdx, flag1);
+    ext_0067E410(mat, static_cast<int32_t>(pairedIdx), angles);
+
+    if (flag0 == 1) {
+        if (param5 != nullptr) {
+            void* sub = static_cast<uint8_t*>(param5) + 4;
+            void** vtbl = *reinterpret_cast<void***>(sub);
+            typedef const float* (__thiscall *GetMatFn)(void*);
+            GetMatFn getMat = reinterpret_cast<GetMatFn>(vtbl[0x2c / 4]);
+            ext_0067E820(mat, getMat(sub));
+        } else {
+            void* sub = static_cast<uint8_t*>(obj) + 4;
+            void** vtbl = *reinterpret_cast<void***>(sub);
+            typedef const float* (__thiscall *GetMatFn)(void*);
+            GetMatFn getMat = reinterpret_cast<GetMatFn>(vtbl[0x2c / 4]);
+            ext_0067E820(mat, getMat(sub));
+        }
+    }
+
+    void** objVtbl = *reinterpret_cast<void***>(obj);
+    typedef uint8_t (__thiscall *CheckFn)(void*);
+    CheckFn checkFn = reinterpret_cast<CheckFn>(objVtbl[0x70 / 4]);
+    if (checkFn(obj) != 0) {
+        if (lift_field<uint8_t>(self, 0x70) == 0) {
+            float scratch[16] = {
+                1.0f, 0.0f, 0.0f, 0.0f,
+                0.0f, 1.0f, 0.0f, 0.0f,
+                0.0f, 0.0f, 1.0f, 0.0f,
+                0.0f, 0.0f, 0.0f, 1.0f
+            };
+            ext_0067E650(scratch, mem_00957754);
+            ext_0067E990(mat, scratch);
+        }
+        if (lift_field<uint32_t>(self, 0xcc) == 0) {
+            void* f418 = lift_field<void*>(self, 0x418);
+            void* sub = static_cast<uint8_t*>(f418) + 8;
+            void** vtbl = *reinterpret_cast<void***>(sub);
+            typedef const void* (__thiscall *GetByKeyFn)(void*, uint32_t);
+            GetByKeyFn getByKey = reinterpret_cast<GetByKeyFn>(vtbl[0x0c / 4]);
+            const void* rhs = getByKey(sub, lift_field<uint32_t>(self, 0x420));
+            ext_0067E990(mat, rhs);
+        }
+    }
+
+    void* propCtx = lift_field<void*>(self, 0x438);
+    if (propCtx == nullptr) {
+        propCtx = base + 0x42c;
+    }
+    typedef void* (__thiscall *GetKeyFn)(void*);
+    GetKeyFn getKey = reinterpret_cast<GetKeyFn>(objVtbl[0x24 / 4]);
+    void* key = getKey(obj);
+    float* dst = static_cast<float*>(ext_0055CB30(propCtx, key, param4));
+    for (int i = 0; i < 16; ++i) {
+        dst[i] = mat[i];
+    }
+}
+} // namespace lift_00555D70
