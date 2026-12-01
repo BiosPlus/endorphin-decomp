@@ -9543,3 +9543,45 @@ void fn_0057FAE0(void* self, void* out, void* val, void* where, uint32_t arg4) {
     lift_field<uint32_t>(out, 0x0) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
 }
 } // namespace lift_0057FAE0
+
+// [0x0057FE10] sub_0057FE10 (166 bytes)
+namespace lift_0057FE10 {
+extern void ext_0057E690(void* dst, uint32_t count, const void* src);
+extern void ext_0057FAE0(void* self_ecx, void* out, void* self_arg, void* where, const void* value);
+extern int mem_00925134;  // IAT slot: MSVCR80!_invalid_parameter_noinfo
+
+// @name Unknown::pushBackElement_0057FE10
+// @class Unknown
+// @summary push_back of one 28-byte element onto a vector-like {begin,end,capacity} container; fast path constructs in place, slow path defers to ext_0057FAE0.
+// @field Unknown +0x04 uint8_t* begin
+// @field Unknown +0x08 uint8_t* end
+// @field Unknown +0x0C uint8_t* capacity_end
+void fn_0057FE10(void* self, const void* value) {
+    constexpr ptrdiff_t kElemSize = 28;
+
+    uint8_t* begin = lift_field<uint8_t*>(self, 0x04);
+    uint8_t* last = lift_field<uint8_t*>(self, 0x08);
+    uint8_t* cap = lift_field<uint8_t*>(self, 0x0C);
+
+    // Fast path: storage allocated and room left -> construct one element at `last`.
+    if (begin != nullptr) {
+        ptrdiff_t count = (last - begin) / kElemSize;
+        ptrdiff_t capacity = (cap - begin) / kElemSize;
+        if (count < capacity) {
+            ext_0057E690(last, 1, value);
+            lift_field<uint8_t*>(self, 0x08) = last + kElemSize;
+            return;
+        }
+    }
+
+    // Slow path: original calls _invalid_parameter_noinfo (IAT slot) when begin > end, then grows via ext_0057FAE0.
+    if (reinterpret_cast<uintptr_t>(begin) > reinterpret_cast<uintptr_t>(last)) {
+        using InvalidParamFn = void (*)();
+        InvalidParamFn invalid_param = *reinterpret_cast<InvalidParamFn*>(&mem_00925134);
+        invalid_param();
+    }
+    // The callee writes an 8-byte iterator into its `out` slot; use a local buffer rather than the 4-byte parameter.
+    uint32_t out_iter[2] = {0, 0};
+    ext_0057FAE0(self, out_iter, self, last, value);
+}
+} // namespace lift_0057FE10
