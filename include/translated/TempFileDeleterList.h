@@ -8,8 +8,10 @@
 // Recovered field layout for TempFileDeleterList:
 namespace lifted_layout {
 struct TempFileDeleterList_Fields {
+    // +0x0   uint32_t                 vtable  (evidence: 0x007B22B0)
     // +0x4   uint8_t                  field_0x04  (evidence: 0x007B23E0)
-    // +0x8   int32_t                  count  (evidence: 0x007B23E0)
+    // +0x8   int32_t                  count  (evidence: 0x007B23E0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    field_0x08  (evidence: 0x007B22B0) // CONFLICT: multiple definitions at +0x8
     // +0x18  void**                   items  (evidence: 0x007B23E0)
 };
 } // namespace lifted_layout

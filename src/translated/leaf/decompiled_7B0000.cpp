@@ -9423,3 +9423,23 @@ void fn_007B23E0(void* self) {
     ext_006D2250(base + 0x08);
 }
 } // namespace lift_007B23E0
+
+// [0x007B22B0]
+namespace lift_007B22B0 {
+extern uint32_t __cdecl ext_0079E900(uint32_t arg1, uint32_t arg2);
+extern void __thiscall ext_007B23E0(void* self);
+extern void __thiscall ext_006D2160(void* self);
+
+// @name TempFileDeleterList::~TempFileDeleterList
+// @class TempFileDeleterList
+// @summary Destructor that resets vtable, unregisters via singleton, clears entries, and destroys member at +0x08.
+// @field TempFileDeleterList +0x00 uint32_t vtable
+// @field TempFileDeleterList +0x08 void* field_0x08
+void __thiscall sub_007B22B0(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+    lift_field<uint32_t>(self, 0x00) = 0x009994E4u;
+    ext_0079E900(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), 0x007B2320u);
+    ext_007B23E0(self);
+    ext_006D2160(base + 0x08);
+}
+} // namespace lift_007B22B0
