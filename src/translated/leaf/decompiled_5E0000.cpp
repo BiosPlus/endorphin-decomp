@@ -3939,3 +3939,53 @@ void __thiscall fn_005E1370(void* self, const float* offset, void* outResult) {
     }
 }
 } // namespace lift_005E1370
+
+// [0x005E4A00]
+namespace lift_005E4A00 {
+// @name Unknown::applyOffsetTransformToTarget_005E4A00
+// @class Unknown
+// @summary Computes an offset transform relative to the target at +0x190, applies it via +0x0C vtable[2], propagates/blends state between target and self, and updates target.
+// @field Unknown +0x0C void* subobj_0x0C
+// @field Unknown +0x190 void* target_0x190
+
+
+void __thiscall ext_005E1370(void* self, const float* offset, void* outResult);
+void __thiscall ext_00587350(void* self, uint32_t arg);
+void __thiscall ext_00585120(void* self, uintptr_t arg1, float arg2);
+void __thiscall ext_00586D00(void* self);
+
+void __thiscall fn_005E4A00(void* self, const float* offset) {
+    void* target = lift_field<void*>(self, 0x190);
+    if (!target) {
+        return;
+    }
+
+    float outResult[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    ext_005E1370(self, offset, outResult);
+
+    void* subobj = static_cast<uint8_t*>(self) + 0x0C;
+    auto** vtableSub = *reinterpret_cast<void***>(subobj);
+    using SubVfn2 = void(__thiscall*)(void*, float*);
+    reinterpret_cast<SubVfn2>(vtableSub[2])(subobj, outResult);
+
+    struct LocalState {
+        uint32_t field_0x0;
+        float weight;
+        float vec[4];
+    };
+    LocalState state{};
+    state.vec[0] = 0.0f;
+    state.vec[1] = 0.0f;
+    state.vec[2] = 0.0f;
+    state.vec[3] = 0.0f;
+
+    ext_00587350(target, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&state)));
+    ext_00585120(target, reinterpret_cast<uintptr_t>(state.vec), state.weight);
+    ext_00585120(self, reinterpret_cast<uintptr_t>(state.vec), -state.weight);
+    ext_00586D00(target);
+
+    auto** vtableTarget = *reinterpret_cast<void***>(target);
+    using TargetVfn35 = void(__thiscall*)(void*);
+    reinterpret_cast<TargetVfn35>(vtableTarget[0x8C / 4])(target);
+}
+} // namespace lift_005E4A00
