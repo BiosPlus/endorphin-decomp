@@ -7001,3 +7001,123 @@ void fn_004EDC90(void* self) {
     }
 }
 } // namespace lift_004EDC90
+
+// [0x004EDE30] sub_004EDE30 (478 bytes)
+namespace lift_004EDE30 {
+// Known callee 0x004ECB40: sub_004ECB40 (Copies or clones an object handle pair using vtable[0], queries vtable+0x70, writes result to out, and cleans up temporaries via vtable+0x78.)
+extern void* ext_004ECB40(const void* self, void* out);
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
+extern void* ext_006A6E9E(void* inptr, int vfDelta, const void* srcType, const void* targetType, int isReference);
+// Known callee 0x00660A50: getSymbolResolver (Returns the active SymbolResolver from the global stack or initializes and returns a fallback Null SymbolResolver.)
+extern void* ext_00660A50();
+// Known callee 0x004ED7D0: Vector8::resize (Resizes a vector of 8-byte elements to count; forwards val.words[1] to a virtual method at vtable slot 30.)
+struct Vec8Val {
+    uint32_t words[2];
+};
+extern void ext_004ED7D0(void* self, uint32_t count, Vec8Val val);
+// Known callee 0x0041CEB0: UnknownClass::forwardToSubobjectSlot4 (Calls vtable slot 4 of the subobject at +0x04 with (arg1, self, 0, 0), then returns arg1.)
+extern void* ext_0041CEB0(void* self, void* arg1);
+// Known callee 0x004ECA90: Unknown::assignAtChecked_004ECA90 (Bounds-checked indexed assign into the 8-byte-stride array at +0x0C.)
+extern void* ext_004ECA90(void* self, int32_t index, void* value);
+// Known callee 0x00671F30: sub_00671F30 (Zeroes the first dword of the output buffer and stores the global mem_00B599BC into the second dword.)
+extern void ext_00671F30(uint32_t* out);
+extern int mem_00B599BC;
+extern int mem_00925134;
+extern int mem_00924FF4;
+
+// Read the vtable slot at byte offset `off` of the object `obj`.
+static inline void* vslot(void* obj, ptrdiff_t off) {
+    void* vt = lift_field<void*>(obj, 0);
+    return lift_field<void*>(vt, off);
+}
+
+// @name Unknown::fillTypedSlotsFromPair_004EDE30
+// @class Unknown
+// @summary Dynamic-casts a pair's object to a target type, resizes the target's 8-byte vector to this object's element count, then for each element forwards it through the symbol resolver and stores the result via ext_004ECA90; returns false only when the cast yields null.
+// @field Unknown +0x0C void* field_0x0C
+// @field Unknown +0x10 void* field_0x10
+bool fn_004EDE30(void* self, void* p1, void* p2) {
+    // Temporary pair filled by ext_004ECB40: first at +0x00, second at +0x04.
+    void* tmp[2] = {nullptr, nullptr};
+    void* pr = ext_004ECB40(p2, tmp);
+    void* obj = lift_field<void*>(pr, 4);
+    void* h = reinterpret_cast<void* (*)(void*)>(vslot(obj, 0x60))(obj);
+
+    // RTTI type descriptors (addresses from the original image).
+    const void* srcType = reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00A2E2F8u));
+    const void* dstType = reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00A398D0u));
+    void* t = ext_006A6E9E(h, 0, srcType, dstType, 0);
+
+    // Release tmp.first through its vtable slot 0x78.
+    void* first = tmp[0];
+    if (first != nullptr) {
+        void* releaseSlot = nullptr;
+        reinterpret_cast<void (*)(void*, void*)>(vslot(first, 0x78))(first, &releaseSlot);
+    }
+
+    if (t == nullptr) {
+        return false;
+    }
+
+    void* resolver = ext_00660A50();
+
+    // Element count of self's 8-byte vector: (end - begin) / 8, or 0 when begin is null.
+    auto elemCount = [self]() -> uint32_t {
+        void* b = lift_field<void*>(self, 0x0C);
+        void* e = lift_field<void*>(self, 0x10);
+        if (b == nullptr) {
+            return 0;
+        }
+        return static_cast<uint32_t>(static_cast<int32_t>(
+                   static_cast<intptr_t>(reinterpret_cast<uintptr_t>(e) - reinterpret_cast<uintptr_t>(b))) >> 3);
+    };
+
+    uint32_t count = elemCount();
+
+    Vec8Val val{};
+    val.words[0] = 0;
+    val.words[1] = static_cast<uint32_t>(mem_00B599BC);
+    ext_004ED7D0(reinterpret_cast<uint8_t*>(t) + 8, count, val);
+
+    for (uint32_t i = 0; i < count; ++i) {
+        void* begin = lift_field<void*>(self, 0x0C);
+        if (begin == nullptr || i >= elemCount()) {
+            // _invalid_parameter_noinfo via IAT slot (noreturn)
+            reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+        }
+
+        void* elem = reinterpret_cast<uint8_t*>(begin) + 8u * i;
+        unsigned char str[0x1C] = {};
+        void* sub = ext_0041CEB0(elem, str);  // returns its arg1 (&str)
+
+        void* r = reinterpret_cast<void* (*)(void*, void*, void*, void*, void*)>(vslot(resolver, 0x18))(
+            resolver, sub, nullptr, nullptr, nullptr);
+
+        // Destroy str via IAT slot of std::string dtor (thiscall: ecx = &str).
+        reinterpret_cast<void (*)(void*)>(static_cast<uintptr_t>(mem_00924FF4))(str);
+
+        void* value = nullptr;
+        if (r != nullptr) {
+            void* out20 = nullptr;
+            value = reinterpret_cast<void* (*)(void*, void*, void*)>(vslot(r, 0x08))(r, &out20, p1);
+            ext_004ECA90(t, 0, value);
+
+            if (out20 != nullptr) {
+                void* rel = nullptr;
+                reinterpret_cast<void (*)(void*, void*)>(vslot(out20, 0x78))(out20, &rel);
+            }
+        } else {
+            uint32_t word[2] = {0, 0};
+            ext_00671F30(word);
+            ext_004ECA90(t, 0, value);
+
+            void* rel = reinterpret_cast<void*>(static_cast<uintptr_t>(word[1]));
+            if (rel != nullptr) {
+                reinterpret_cast<void (*)(void*, void*)>(vslot(rel, 0x78))(rel, &word[0]);
+            }
+        }
+    }
+
+    return true;
+}
+} // namespace lift_004EDE30
