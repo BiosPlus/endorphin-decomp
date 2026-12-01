@@ -2196,3 +2196,120 @@ extern uint8_t fn_007ED290(void* self, void* dst)
     return 1;
 }
 } // namespace lift_007ED290
+
+// [0x007E1350]
+namespace lift_007E1350 {
+// @name sub_007E1350
+// @summary Computes oriented segment contacts between two objects and appends them to the output buffer.
+
+extern uint32_t ext_007C6F70(uint32_t arg0);
+extern float __cdecl ext_007C6F30(void* self);
+extern uint32_t ext_007C7000(uint32_t self);
+extern void __cdecl ext_007DFF50(
+    const float* pos, const float* dir, float radius, uint32_t flagsLow,
+    uint8_t flagsHigh, const float* extrudeDir, float extrudeLen,
+    const float* matrix, void* buffer);
+
+extern const float mem_00954354 = -0.001f;
+extern const float mem_00968ED8 = 0.001f;
+extern const float mem_0099EC5C = 0.00025f;
+
+extern uint32_t __cdecl sub_007E1350(void* arg0, void* arg1) {
+    uint32_t a0 = *reinterpret_cast<const uint32_t*>(static_cast<const char*>(arg0) + 0x00);
+    uint32_t a1 = *reinterpret_cast<const uint32_t*>(static_cast<const char*>(arg0) + 0x04);
+
+    const char* matA = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_007C6F70(a0)));
+    const char* matB = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_007C6F70(a1)));
+
+    float rB = ext_007C6F30(reinterpret_cast<void*>(static_cast<uintptr_t>(a1)));
+    float rA = ext_007C6F30(reinterpret_cast<void*>(static_cast<uintptr_t>(a0)));
+    float sumR = rA + rB;
+
+    const char* ptrA = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_007C7000(a0)));
+    ext_007C7000(a1);
+
+    *reinterpret_cast<uint32_t*>(static_cast<char*>(arg1) + 0x0C) = 0;
+    *reinterpret_cast<uint32_t*>(static_cast<char*>(arg1) + 0x1C) = 0;
+
+    const float* axisA = reinterpret_cast<const float*>(matA + 0x20);
+    const float* posA = reinterpret_cast<const float*>(matA + 0x30);
+    const float* axisB = reinterpret_cast<const float*>(matB + 0x20);
+    const float* posB = reinterpret_cast<const float*>(matB + 0x30);
+
+    float dot = axisA[1] * axisB[1] + axisA[0] * axisB[0] + axisA[2] * axisB[2];
+    float extrudeLen = 0.0f;
+    float f10 = *reinterpret_cast<const float*>(ptrA + 0x10);
+    float f14 = *reinterpret_cast<const float*>(ptrA + 0x14);
+
+    float p[3];
+    if (!(dot < mem_00954354)) {
+        p[0] = axisA[0] * f14 + posA[0];
+        p[1] = axisA[1] * f14 + posA[1];
+        p[2] = axisA[2] * f14 + posA[2];
+    } else {
+        float negF14 = -f14;
+        p[0] = axisA[0] * negF14 + posA[0];
+        p[1] = axisA[1] * negF14 + posA[1];
+        p[2] = axisA[2] * negF14 + posA[2];
+        if (dot < mem_00968ED8) {
+            extrudeLen = f14 + f14;
+        }
+    }
+
+    float diff[3] = {p[0] - posB[0], p[1] - posB[1], p[2] - posB[2]};
+    float proj = axisB[1] * diff[1] + axisB[0] * diff[0] + axisB[2] * diff[2];
+    float dist = proj - f10;
+
+    if (sumR <= dist) {
+        return 0;
+    }
+
+    float t1 = -f10 - dist;
+    float pos1[3] = {
+        p[0] + axisB[0] * t1,
+        p[1] + axisB[1] * t1,
+        p[2] + axisB[2] * t1,
+    };
+
+    *reinterpret_cast<float*>(static_cast<char*>(arg1) + 0x10) = dist;
+    *reinterpret_cast<float*>(static_cast<char*>(arg1) + 0x14) = dist;
+    *reinterpret_cast<float*>(static_cast<char*>(arg1) + 0x18) = dist;
+
+    ext_007DFF50(pos1, axisB, dist, 3, 2, axisA, extrudeLen, nullptr, arg1);
+
+    if (0.0f < extrudeLen) {
+        float dA = axisB[1] * posA[1] + axisB[0] * posA[0] + axisB[2] * posA[2];
+        float dB = axisB[1] * posB[1] + axisB[0] * posB[0] + axisB[2] * posB[2];
+        float delta = (f10 - dB) - dA;
+
+        float sVal = (dot <= 0.0f) ? f14 : -f14;
+        float denom = 1.0f - dot * dot;
+        if (mem_0099EC5C < denom) {
+            float t2 = sVal;
+            if (delta * dot <= f14 * denom) {
+                if (-dot * f14 <= delta) {
+                    t2 = (delta - f14 * dot) / denom;
+                } else {
+                    t2 = f14;
+                }
+            } else {
+                t2 = f14;
+            }
+            if (t2 < sumR) {
+                float negF10 = -f10;
+                float pos2[3] = {
+                    posA[0] + axisB[0] * negF10 + axisA[0] * t2,
+                    posA[1] + axisB[1] * negF10 + axisA[1] * t2,
+                    posA[2] + axisB[2] * negF10 + axisA[2] * t2,
+                };
+                *reinterpret_cast<float*>(static_cast<char*>(arg1) + 0x10) = t2;
+                *reinterpret_cast<float*>(static_cast<char*>(arg1) + 0x14) = t2;
+                *reinterpret_cast<float*>(static_cast<char*>(arg1) + 0x18) = t2;
+                ext_007DFF50(pos2, axisB, t2, 3, 2, nullptr, 0.0f, nullptr, arg1);
+            }
+        }
+    }
+
+    return *reinterpret_cast<const uint32_t*>(static_cast<const char*>(arg1) + 0x1C);
+}
+} // namespace lift_007E1350
