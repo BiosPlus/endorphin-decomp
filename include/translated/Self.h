@@ -316,6 +316,7 @@ struct Self_Fields {
     // +0x5C  int32_t                  field_0x5c  (evidence: 0x007CDC00) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  uint32_t                 field_0x5c  (evidence: 0x004AFE50, 0x00581D90) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  uint32_t[2]              field_0x5c  (evidence: 0x00493A20) // CONFLICT: multiple definitions at +0x5C
+    // +0x5C  uint8_t[1]               field_0x5c  (evidence: 0x00563CA0) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  void*                    unitConverter  (evidence: 0x00570460) // CONFLICT: multiple definitions at +0x5C
     // +0x60  uint8_t                  containerBase  (evidence: 0x0065D5B0) // CONFLICT: multiple definitions at +0x60
     // +0x60  std::string              field_0x60  (evidence: 0x0054C890) // CONFLICT: multiple definitions at +0x60
@@ -713,8 +714,10 @@ struct Self_Fields {
     // +0x3E4 void*                    buf_3DC_cap  (evidence: 0x004AC0D0)
     // +0x3F0 uint32_t                 field_0x3f0  (evidence: 0x00424320)
     // +0x3F4 char[0x54]               subobj_3F4  (evidence: 0x00408470)
-    // +0x414 void*                    field_0x414  (evidence: 0x00555AB0, 0x005638D0)
-    // +0x420 void*                    field_0x420  (evidence: 0x00555AB0)
+    // +0x414 void*                    field_0x414  (evidence: 0x00555AB0, 0x005638D0) // CONFLICT: multiple definitions at +0x414
+    // +0x414 void*                    namedObjectMap  (evidence: 0x00563E80) // CONFLICT: multiple definitions at +0x414
+    // +0x420 uint32_t                 evalTimeOrContext  (evidence: 0x00563E80) // CONFLICT: multiple definitions at +0x420
+    // +0x420 void*                    field_0x420  (evidence: 0x00555AB0) // CONFLICT: multiple definitions at +0x420
     // +0x444 uint32_t                 field_0x444  (evidence: 0x00424320)
     // +0x448 char[0x5C]               subobj_448  (evidence: 0x00408470)
     // +0x458 std::string              field_0x458  (evidence: 0x005947B0, 0x0059DDA0)

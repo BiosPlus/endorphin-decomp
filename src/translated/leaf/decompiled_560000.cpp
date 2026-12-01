@@ -6686,3 +6686,165 @@ void __thiscall fn_00567F40(void* self, void* os) {
     }
 }
 } // namespace lift_00567F40
+
+// [0x00563E80] sub_00563E80 (345 bytes)
+namespace lift_00563E80 {
+extern bool ext_00563260(void* model);
+extern void* __thiscall ext_007C5622(void* self); // CSLModel::Primitive()
+extern void* __thiscall ext_007C5652(void* self); // CSLIK::GetRoot()
+extern void __thiscall ext_00563520(void* self, void* out, void* src); // ExtractAfterLastDelimiter
+extern void* __thiscall ext_005A0F70(void* self, const void* key); // findNamedObject
+extern void __thiscall ext_0067E820(float* self, const float* rhs); // Matrix4x4::multiplyOrthonormalized
+extern void __thiscall ext_0067E990(float* self, const float* rhs);
+extern void __thiscall ext_0067E410(void* self, int32_t order_bits, const float* angles); // buildIdentityEulerMatrix_0067E410
+
+extern int mem_00924FF4; // std::string::~basic_string()
+
+// @name applyIKRootTransform
+// @summary Resolves the IK root model's named object and applies its transform and parent transform to arg1's transformable subobject, then resets its Euler rotation to zero.
+// @field Self +0x414 void* namedObjectMap
+// @field Self +0x420 uint32_t evalTimeOrContext
+// @field Arg1 +0x04 void* transformSubobject
+// @field Arg1 +0x190 void* parentObject
+void __thiscall fn_00563E80(void* self, void* arg1, void* arg2) {
+    if (!arg1) {
+        return;
+    }
+
+    if (!ext_00563260(arg2)) {
+        return;
+    }
+
+    using GetTransformFn = void (__thiscall*)(void* obj, float* outMat, int32_t flag, uint32_t ctx);
+    using GetMatrixFn    = float* (__thiscall*)(void* obj, uint32_t ctx, float* tmpMat);
+    using DtorFn         = void (__thiscall*)(void* str);
+
+    void* prim = ext_007C5622(arg2);
+    void* rootModel = ext_007C5652(prim);
+
+    alignas(8) unsigned char rootName[0x1C];
+    ext_00563520(self, rootName, rootModel);
+
+    void* namedMap = lift_field<void*>(self, 0x414);
+    void* foundObj = ext_005A0F70(namedMap, rootName);
+
+    void* parentObj = lift_field<void*>(arg1, 0x190);
+    if (parentObj != nullptr && foundObj != nullptr) {
+        uint32_t ctx = lift_field<uint32_t>(self, 0x420);
+
+        alignas(16) float matA[16];
+        void* foundSub = static_cast<char*>(foundObj) + 0x4;
+        void* foundVtbl = *reinterpret_cast<void**>(foundSub);
+        reinterpret_cast<GetTransformFn>(*reinterpret_cast<void**>(static_cast<char*>(foundVtbl) + 0x10))(
+            foundSub, matA, 0, ctx);
+
+        alignas(16) float matB[16];
+        void* parentSub = static_cast<char*>(parentObj) + 0x4;
+        void* parentVtbl = *reinterpret_cast<void**>(parentSub);
+        reinterpret_cast<GetTransformFn>(*reinterpret_cast<void**>(static_cast<char*>(parentVtbl) + 0x10))(
+            parentSub, matB, 0, lift_field<uint32_t>(self, 0x420));
+
+        void* arg1Sub = static_cast<char*>(arg1) + 0x4;
+        void* arg1Vtbl = *reinterpret_cast<void**>(arg1Sub);
+        auto getMatrix = reinterpret_cast<GetMatrixFn>(
+            *reinterpret_cast<void**>(static_cast<char*>(arg1Vtbl) + 0x0C));
+
+        float* m1 = getMatrix(arg1Sub, lift_field<uint32_t>(self, 0x420), matA);
+        ext_0067E820(m1, matA);
+
+        arg1Vtbl = *reinterpret_cast<void**>(arg1Sub);
+        getMatrix = reinterpret_cast<GetMatrixFn>(
+            *reinterpret_cast<void**>(static_cast<char*>(arg1Vtbl) + 0x0C));
+        float* m2 = getMatrix(arg1Sub, lift_field<uint32_t>(self, 0x420), matB);
+        ext_0067E990(m2, matB);
+
+        float zeroAngles[3] = {0.0f, 0.0f, 0.0f};
+        arg1Vtbl = *reinterpret_cast<void**>(arg1Sub);
+        using GetMatrixWithFlagFn = void* (__thiscall*)(void* obj, uint32_t ctx, int32_t flag, float* angles);
+        auto getMatrixWithFlag = reinterpret_cast<GetMatrixWithFlagFn>(
+            *reinterpret_cast<void**>(static_cast<char*>(arg1Vtbl) + 0x0C));
+        void* m3 = getMatrixWithFlag(arg1Sub, lift_field<uint32_t>(self, 0x420), 0, zeroAngles);
+        ext_0067E410(m3, 0, zeroAngles);
+    }
+
+    reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924FF4))(rootName);
+}
+} // namespace lift_00563E80
+
+// [0x00563CA0]
+namespace lift_00563CA0 {
+// @name accumulateParentTransform_00563CA0
+// @summary Recursively accumulates parent CSLModel transforms into a 4x4 matrix.
+// @field Self +0x5C uint8_t[1] field_0x5c
+
+
+void* __thiscall ext_007C566A(void* self);
+void* __thiscall ext_007C5664(void* self);
+float* __thiscall ext_007C5676(void* self, float* out);
+float* __thiscall ext_00554EB0(void* self, float* out, float x, float y, float z);
+float* __thiscall ext_007C5670(void* self, float* out);
+float* __thiscall ext_00553340(void* self, float* out, float x, float y, float z);
+void __thiscall ext_004803F0(void* self);
+void __thiscall ext_0067E410(void* self, int32_t order_bits, const float* angles);
+void __thiscall ext_0067E820(float* self, const float* rhs);
+
+void __thiscall fn_00563CA0(void* self, void* model, float* out_matrix) {
+    if (!model) {
+        return;
+    }
+
+    void* parent = ext_007C566A(model);
+    if (!parent) {
+        return;
+    }
+
+    void* transform = ext_007C5664(parent);
+    if (!transform) {
+        return;
+    }
+
+    float tmp[3];
+    float* t_ptr = ext_007C5676(transform, tmp);
+    float tx = t_ptr[0];
+    float ty = t_ptr[1];
+    float tz = t_ptr[2];
+
+    void* unit_ctx = static_cast<uint8_t*>(self) + 0x5C;
+    float scaled_t[3];
+    float* st_ptr = ext_00554EB0(unit_ctx, scaled_t, tx, ty, tz);
+    float trans[3] = { st_ptr[0], st_ptr[1], st_ptr[2] };
+
+    float* r_ptr = ext_007C5670(transform, tmp);
+    float rx = r_ptr[0];
+    float ry = r_ptr[1];
+    float rz = r_ptr[2];
+
+    float scaled_r[3];
+    float* sr_ptr = ext_00553340(unit_ctx, scaled_r, rx, ry, rz);
+    float rot[3] = { sr_ptr[0], sr_ptr[1], sr_ptr[2] };
+
+    float mat[16];
+    ext_004803F0(mat);
+    mat[0] = 1.0f;
+    mat[1] = 0.0f;
+    mat[2] = 0.0f;
+    mat[3] = 0.0f;
+    mat[4] = 0.0f;
+    mat[5] = 1.0f;
+    mat[6] = 0.0f;
+    mat[7] = 0.0f;
+    mat[8] = 0.0f;
+    mat[9] = 0.0f;
+    mat[10] = 1.0f;
+    mat[11] = 0.0f;
+    mat[12] = trans[0];
+    mat[13] = trans[1];
+    mat[14] = trans[2];
+    mat[15] = 1.0f;
+
+    ext_0067E410(mat, 0, rot);
+    ext_0067E820(out_matrix, mat);
+
+    fn_00563CA0(self, parent, out_matrix);
+}
+} // namespace lift_00563CA0

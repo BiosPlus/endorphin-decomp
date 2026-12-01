@@ -12,6 +12,7 @@ struct Arg1_Fields {
     // +0x4   uint32_t                 field_0x04  (evidence: 0x004B2070, 0x004CB250, 0x0080CCE0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 field_0x4  (evidence: 0x004A3140, 0x004CB250) // CONFLICT: multiple definitions at +0x4
     // +0x4   std::string              key  (evidence: 0x0051DD20) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    transformSubobject  (evidence: 0x00563E80) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 typeDescriptor  (evidence: 0x0046E840, 0x004A2AD0, 0x004CB250) // CONFLICT: multiple definitions at +0x4
     // +0x8   uint32_t                 field_0x08  (evidence: 0x0080CCE0) // CONFLICT: multiple definitions at +0x8
     // +0x8   int32_t                  min_count  (evidence: 0x007D5E50) // CONFLICT: multiple definitions at +0x8
@@ -27,6 +28,7 @@ struct Arg1_Fields {
     // +0x2C  uint32_t                 field_0x2C  (evidence: 0x00428560)
     // +0x4C  uint32_t                 field_0x4c  (evidence: 0x00661740)
     // +0x5C  uint32_t                 field_0x5C  (evidence: 0x007D48A0, 0x007D8470, 0x007D8750)
+    // +0x190 void*                    parentObject  (evidence: 0x00563E80)
     // +0x1CC uint32_t                 field_0x1cc  (evidence: 0x007BD640)
     // +0x1D0 int32_t[65]              partition_offsets  (evidence: 0x007D5E50)
     // +0x2D0 int32_t                  divisor  (evidence: 0x007D5E50)
