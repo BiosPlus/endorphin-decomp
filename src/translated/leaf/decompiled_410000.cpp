@@ -9295,3 +9295,197 @@ void fn_00414950(void* pDC, const RectI32* rect, const float* color1, const floa
     call_thiscall_0(ext_006A5FF2, &pen);
 }
 } // namespace lift_00414950
+
+// [0x00410DD0] sub_00410DD0 (997 bytes)
+namespace lift_00410DD0 {
+// Known callee 0x006A6E92: thunk_MSVCR80_floor (IAT jump thunk forwarding to MSVCR80!floor.)
+extern void ext_006A6E92();
+// Known callee 0x006A6DE0: sub_006A6DE0 (171B), takes a double and returns an int32.
+extern int32_t ext_006A6DE0(double v);
+// Known callee 0x00419EF0: sub_00419EF0 (36B), thiscall with 5 stack args.
+extern void __thiscall ext_00419EF0(void* self, void* a1, int32_t* rect, int32_t a2, int32_t a3, int32_t a4);
+// Known callee 0x00596660: eraseInt32Range (Validates (self-pointer) args, erases [first,last) from a 4-byte-element buffer by shifting the tail down, sets end, and writes a 2-pointer result to out.)
+extern void __thiscall ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+// Known callee 0x0059D740: Unknown::conditionalLabelDispatch_0059D740 (If this+0x5f8 is nonzero and equals ext_00594000(), builds a label string from the table at this+0x160 (idx 3), forwards it with arg to ext_005946D0, then destroys the string.)
+extern void __thiscall ext_0059D740(void* self, int32_t arg);
+extern const double mem_00993828;   // 0.5
+extern const double mem_00993CA0;   // 0.25
+extern double mem_0092BD70;         // rounding bias added before fistp
+extern uint32_t mem_00925134;       // IAT slot: MSVCR80!_invalid_parameter_noinfo
+
+namespace {
+
+// x87 fistp dword semantics: round-to-nearest, INT32_MIN on overflow / NaN.
+inline int32_t fistp_i32(double x) {
+    if (!(x >= -2147483648.0 && x < 2147483648.0)) {
+        return INT32_MIN;
+    }
+    return static_cast<int32_t>(std::nearbyint(x));
+}
+
+inline void invalid_parameter_noinfo() {
+    using Fn = void (__cdecl*)();
+    Fn fn = *reinterpret_cast<Fn*>(&mem_00925134);
+    fn();
+}
+
+inline void* as_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+inline int32_t as_i32(const void* p) {
+    return static_cast<int32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+} // namespace
+
+// @name Unknown::computeClampedRangeAndEmit_00410DD0
+// @class Unknown
+// @summary Derives a clamped int32 range from this+0x30/+0x3c..+0x48 and a float scale in a2, calls the emitter sub_00419EF0 for the first branch, or walks a 4-byte float buffer at this+0x30->+0x238 and emits one range per in-bounds element (branch on this+0x50->+0x188 == 0 / 1).
+// @field Unknown +0x30 void* field_0x30
+// @field Unknown +0x3c int32_t field_0x3c
+// @field Unknown +0x40 int32_t field_0x40
+// @field Unknown +0x44 int32_t field_0x44
+// @field Unknown +0x48 int32_t field_0x48
+// @field Unknown +0x50 void* field_0x50
+void __thiscall fn_00410DD0(void* self, void* a1, void* a2, void* a3, void* a4) {
+    void* p30 = lift_field<void*>(self, 0x30);
+    void* p50 = lift_field<void*>(self, 0x50);
+    const uint32_t mode = lift_field<uint32_t>(p50, 0x188);
+
+    if (mode == 0) {
+        // Branch A: scale a2->+0x234 by the value returned from a3's vtable slot 0xE0,
+        // floor it, convert to int, and emit one clamped rectangle if it is above the
+        // threshold at p30->+0xE8.
+        const float scale = lift_field<float>(a2, 0x234);
+        void* obj = static_cast<char*>(a3) + 4;
+        void* vt = lift_field<void*>(a3, 4);
+        using VFn = float(__thiscall*)(void*);
+        VFn vfn = reinterpret_cast<VFn>(lift_field<void*>(vt, 0xe0));
+        const float r = vfn(obj);
+
+        const double prod = static_cast<double>(r) * static_cast<double>(scale);
+        const float t = static_cast<float>(prod + mem_00993828);
+        using FloorFn = double (*)(double);
+        FloorFn floorFn = reinterpret_cast<FloorFn>(&ext_006A6E92);
+        const float fl = static_cast<float>(floorFn(static_cast<double>(t)));
+        const int32_t n = ext_006A6DE0(static_cast<double>(fl));
+        const double nd = static_cast<double>(n);
+        if (!(nd > lift_field<double>(p30, 0xe8))) {
+            return;
+        }
+
+        const double d110 = lift_field<double>(p30, 0x110);
+        const double d118 = lift_field<double>(p30, 0x118);
+        const double d120 = lift_field<double>(p30, 0x120);
+
+        int32_t rect[4];
+        rect[0] = lift_field<int32_t>(self, 0x3c);
+        rect[1] = lift_field<int32_t>(self, 0x40);
+        rect[2] = lift_field<int32_t>(self, 0x44);
+        rect[3] = lift_field<int32_t>(self, 0x48);
+
+        const double v1 = ((0.0 - d110) * d120 + d118) + mem_0092BD70;
+        const int32_t r1 = fistp_i32(v1);
+        rect[0] = std::max(r1, lift_field<int32_t>(p30, 0xfc));
+
+        const double v2 = ((nd - d110) * d120 + d118) + mem_0092BD70;
+        const int32_t r2 = fistp_i32(v2);
+        rect[2] = std::min(r2, lift_field<int32_t>(a4, 8));
+
+        void* thisB = static_cast<char*>(p30) + 0x1b4;
+        ext_00419EF0(thisB, a1, rect, lift_field<int32_t>(p50, 0x28c), 1, 3);
+        return;
+    }
+
+    if (mode != 1) {
+        return;
+    }
+
+    // Branch B: walk the float buffer described by the vector at p30+0x238.
+    void* vec = static_cast<char*>(p30) + 0x238;
+    const uint32_t cnt = lift_field<uint32_t>(p30, 0x240);
+    if (lift_field<uint32_t>(vec, 4) > cnt) {
+        invalid_parameter_noinfo();
+    }
+    const uint32_t first = lift_field<uint32_t>(vec, 4);
+    if (first > lift_field<uint32_t>(vec, 8)) {
+        invalid_parameter_noinfo();
+    }
+    void* out2[2] = {nullptr, nullptr};
+    ext_00596660(vec, out2, vec,
+                 reinterpret_cast<int32_t*>(static_cast<uintptr_t>(first)), vec,
+                 reinterpret_cast<int32_t*>(static_cast<uintptr_t>(cnt)));
+    ext_0059D740(a3, as_i32(vec));
+
+    if (lift_field<uint32_t>(vec, 4) == 0) {
+        return;
+    }
+    const int32_t span = static_cast<int32_t>(lift_field<uint32_t>(vec, 8) - lift_field<uint32_t>(vec, 4));
+    if ((span >> 2) == 0) {
+        return;
+    }
+
+    const float scaleB = lift_field<float>(a2, 0x234);
+    int32_t prev = -1;
+    const double d110 = lift_field<double>(p30, 0x110);
+    const double d118 = lift_field<double>(p30, 0x118);
+    const double d120 = lift_field<double>(p30, 0x120);
+    const double dE8 = lift_field<double>(p30, 0xe8);
+    const double dF0 = lift_field<double>(p30, 0xf0);
+
+    const int32_t r1 = fistp_i32(((dE8 - d110) * d120 + d118) + mem_0092BD70);
+    const int32_t r2 = fistp_i32(((dF0 - d110) * d120 + d118) + mem_0092BD70);
+    const int32_t diff = static_cast<int32_t>(static_cast<uint32_t>(r2) - static_cast<uint32_t>(r1));
+
+    double X = 1.0;
+    if (static_cast<double>(diff) != 0.0) {
+        X = static_cast<double>(diff) / (dF0 - dE8);
+    }
+
+    const int32_t n1 = ext_006A6DE0(X * mem_00993828);
+    const int32_t m = (n1 > 2) ? n1 : 2;
+    const int32_t n2 = ext_006A6DE0(X * mem_00993CA0);
+
+    uint32_t cur = lift_field<uint32_t>(vec, 4);
+    for (;;) {
+        const uint32_t endNow = lift_field<uint32_t>(vec, 8);
+        if (lift_field<uint32_t>(vec, 4) > endNow) {
+            invalid_parameter_noinfo();
+        }
+        if (cur == endNow) {
+            break;
+        }
+        if (!(cur < endNow)) {
+            invalid_parameter_noinfo();
+        }
+
+        const float elem = *reinterpret_cast<float*>(as_ptr(cur));
+        const float v = elem * scaleB;
+        const double dv = static_cast<double>(v);
+
+        if (dv < dE8) {
+            // below threshold: skip element
+        } else if (dv > dF0) {
+            return;
+        } else {
+            const double tt = ((dv - d110) * d120 + d118) + mem_0092BD70;
+            const int32_t f40 = fistp_i32(tt);
+            const int32_t aVal = static_cast<int32_t>(static_cast<uint32_t>(f40) - static_cast<uint32_t>(n2));
+            const int32_t bVal = static_cast<int32_t>(static_cast<uint32_t>(m) + static_cast<uint32_t>(f40) - static_cast<uint32_t>(n2));
+            int32_t rect2[4] = {
+                aVal,
+                lift_field<int32_t>(self, 0x40),
+                bVal,
+                lift_field<int32_t>(self, 0x48),
+            };
+            if (prev != aVal) {
+                void* thisB = static_cast<char*>(p30) + 0x1b4;
+                ext_00419EF0(thisB, a1, rect2, lift_field<int32_t>(p50, 0x28c), 1, 3);
+                prev = aVal;
+            }
+        }
+        cur += 4;
+    }
+}
+} // namespace lift_00410DD0
