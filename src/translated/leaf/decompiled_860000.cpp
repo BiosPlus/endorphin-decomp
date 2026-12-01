@@ -4563,3 +4563,132 @@ void fn_008658B0(const uint8_t* src, const uint8_t* alt) {
     }
 }
 } // namespace lift_008658B0
+
+// [0x00867390]
+namespace lift_00867390 {
+// @name sendAndReceiveEncryptedPacket
+// @summary Allocates a 0x604-byte packet buffer, encrypts payload, sends via socket/transport with retries, and decrypts response.
+// @field PacketArg +0x12 uint32_t payloadPtr
+// @field PacketArg +0x16 uint16_t payloadCount
+// @field PacketArg +0x18 uint16_t commandType
+// @field PacketArg +0x1a uint16_t status
+// @field PacketArg +0xce uint16_t sequenceId
+// @field PacketArg +0xee uint8_t targetAddr
+
+void* __cdecl ext_0085D560(uint32_t size);
+void __cdecl ext_0085D510(uint8_t* dst, uint8_t val, uint32_t count);
+void __cdecl ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count);
+void __cdecl ext_0085DC90(uint16_t* buf, uint16_t key);
+void __cdecl ext_00867640();
+int32_t __cdecl ext_008676F0(void* obj, uint16_t w, int32_t n);
+
+extern uint16_t mem_00AB961C;
+extern uint32_t mem_00AB9640;
+extern uint32_t mem_00BC6404;
+extern uint32_t mem_00AB9630;
+extern uintptr_t mem_00924248;
+extern uint32_t mem_00BC63C8;
+extern uintptr_t mem_00BC70D8;
+extern uint32_t mem_00AB9638;
+extern uintptr_t mem_00BC6658;
+extern uintptr_t mem_00BC70F8;
+extern uint16_t mem_00BC6402;
+extern uintptr_t mem_00924210;
+extern uint8_t mem_00BC6400[];
+extern uint16_t mem_00BC673A[];
+extern uint8_t mem_00BC68D8[];
+
+uint32_t __cdecl fn_00867390(uint8_t* arg1) {
+    int32_t found = 0;
+    uint8_t* buf = (uint8_t*)ext_0085D560(0x604);
+    if (!buf) {
+        lift_field<uint16_t>(arg1, 0x1a) = 0xc;
+        return 0xc;
+    }
+
+    ext_0085D510(buf, 0, 0x604);
+    mem_00AB961C++;
+    mem_00AB9640++;
+
+    uint8_t* addrPtr = arg1 + 0xee;
+    uint32_t hasAddr = (*addrPtr >= 1) ? 1u : 0u;
+    if (hasAddr != 0) {
+        ext_0085D530((uint8_t*)&mem_00BC6404, addrPtr, 4);
+    }
+
+    lift_field<uint16_t>(buf, 0x0) = 0x20e;
+    lift_field<uint16_t>(arg1, 0xce) = mem_00AB961C;
+    if (lift_field<uint16_t>(arg1, 0x16) > 0x16) {
+        lift_field<uint16_t>(arg1, 0x16) = 0x16;
+    }
+
+    ext_0085D530(buf + 0xc, arg1, 0x100);
+
+    uint16_t savedCount = lift_field<uint16_t>(arg1, 0x16);
+    uint32_t savedPtr = lift_field<uint32_t>(arg1, 0x12);
+    if (savedCount != 0) {
+        ext_0085D530(buf + 0x10c, (const uint8_t*)(uintptr_t)savedPtr, (uint32_t)savedCount << 3);
+        ext_0085DC90((uint16_t*)(buf + 0x10c), lift_field<uint16_t>(buf, 0xda));
+    }
+
+    int32_t queryMode = 1;
+    if (lift_field<uint16_t>(arg1, 0x18) == 0x110) {
+        queryMode = 3;
+    }
+
+    uint32_t retries = mem_00AB9630;
+    while (retries != 0) {
+        ext_00867640();
+        ((void(__stdcall*)(uint32_t))mem_00924248)(0);
+
+        if (hasAddr != 0) {
+            retries--;
+            int32_t sendRes = ((int32_t(__stdcall*)(uint32_t, uint8_t*, uint32_t, uint32_t, uint8_t*, uint32_t))mem_00BC70D8)(
+                mem_00BC63C8, buf, 0x1c4, 0, mem_00BC6400, 0x10);
+            if (sendRes == -1) {
+                lift_field<uint16_t>(arg1, 0x1a) = 8;
+                return 8;
+            }
+        } else {
+            found = 1;
+            retries--;
+            if ((int32_t)mem_00AB9638 >= found) {
+                uint16_t* portPtr = mem_00BC673A;
+                uint8_t* hostPtr = mem_00BC68D8;
+                do {
+                    mem_00BC6404 = ((uint32_t(__stdcall*)(uint8_t*))mem_00BC6658)(hostPtr);
+                    mem_00BC6402 = ((uint16_t(__stdcall*)(uint32_t))mem_00BC70F8)((uint32_t)(*portPtr));
+                    int32_t sendRes = ((int32_t(__stdcall*)(uint32_t, uint8_t*, uint32_t, uint32_t, uint8_t*, uint32_t))mem_00BC70D8)(
+                        mem_00BC63C8, buf, 0x1c4, 0, mem_00BC6400, 0x10);
+                    if (sendRes == -1) {
+                        lift_field<uint16_t>(arg1, 0x1a) = 8;
+                        return 8;
+                    }
+                    portPtr += 1;
+                    hostPtr += 0x20;
+                    found++;
+                } while (found <= (int32_t)mem_00AB9638);
+            }
+        }
+
+        found = ext_008676F0(buf, mem_00AB961C, queryMode);
+        if (found != 0) {
+            retries = 0;
+        }
+    }
+
+    lift_field<uint16_t>(arg1, 0x1a) = 7;
+    if (found != 0) {
+        ext_0085D530(arg1, buf + 0xc, 0x100);
+        lift_field<uint16_t>(arg1, 0x16) = savedCount;
+        lift_field<uint32_t>(arg1, 0x12) = savedPtr;
+        if (savedCount != 0) {
+            ext_0085DC90((uint16_t*)(buf + 0x10c), lift_field<uint16_t>(buf, 0xda));
+            ext_0085D530((uint8_t*)(uintptr_t)(lift_field<uint32_t>(arg1, 0x12)), buf + 0x10c, (uint32_t)(lift_field<uint16_t>(arg1, 0x16)) << 3);
+        }
+    }
+
+    ((void(__stdcall*)(void*))mem_00924210)(buf);
+    return lift_field<uint16_t>(arg1, 0x1a);
+}
+} // namespace lift_00867390
