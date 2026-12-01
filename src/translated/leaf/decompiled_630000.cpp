@@ -4936,3 +4936,166 @@ void fn_0063DE30(void* self) {
     ext_0067C8F0(vec, matrix);
 }
 } // namespace lift_0063DE30
+
+// [0x0063CFD0]
+namespace lift_0063CFD0 {
+// @name EnvelopeBuffer::fillShape
+// @class EnvelopeBuffer
+// @summary Fills the ring buffer at +0x60 with a waveform shape selected by the std::string at +0x8C.
+// @field EnvelopeBuffer +0x60 uint8_t[20] ring_buffer
+// @field EnvelopeBuffer +0x74 uint32_t sample_count
+// @field EnvelopeBuffer +0x8C uint8_t[28] shape_name
+// @field EnvelopeBuffer +0xB0 float amplitude
+
+    uint8_t __cdecl mem_00924FC0(uint32_t str_ptr, uint32_t cstr_ptr);
+    uint32_t __thiscall mem_00924FD4(uint32_t str_ptr, uint32_t cstr_ptr);
+    void __cdecl mem_00925134(void);
+    extern float mem_0092F678;
+    extern double mem_0092A270;
+    extern double mem_00993828;
+
+    void fn_0067F5B0(void);
+    uint32_t __thiscall fn_0041C7C0(uint32_t self, uint32_t index);
+    void __thiscall fn_0063CE20(uint32_t self, uint32_t val_ptr);
+
+#define ext_0067F5B0 fn_0067F5B0
+#define ext_0041C7C0 fn_0041C7C0
+#define ext_0063CE20 fn_0063CE20
+
+static uint32_t ring_advance_index(void* ring_ptr) {
+    uint32_t begin = lift_field<uint32_t>(ring_ptr, 0x04);
+    uint32_t cap = 0;
+    if (begin != 0) {
+        uint32_t cap_end = lift_field<uint32_t>(ring_ptr, 0x0C);
+        cap = (uint32_t)((int32_t)(cap_end - begin) >> 2);
+    }
+    uint32_t write_idx = lift_field<uint32_t>(ring_ptr, 0x10);
+    uint32_t idx = write_idx % cap;
+    if (idx == 0 && write_idx != 0) {
+        lift_field<uint32_t>(ring_ptr, 0x10) = cap;
+    }
+    lift_field<uint32_t>(ring_ptr, 0x10) = lift_field<uint32_t>(ring_ptr, 0x10) + 1;
+    return idx;
+}
+
+static void ring_write_checked(void* ring_ptr, uint32_t idx, float val) {
+    uint32_t begin = lift_field<uint32_t>(ring_ptr, 0x04);
+    if (begin == 0) {
+        ext_0067F5B0();
+        return;
+    }
+    uint32_t end = lift_field<uint32_t>(ring_ptr, 0x08);
+    uint32_t size = (uint32_t)((int32_t)(end - begin) >> 2);
+    if (size <= idx) {
+        ext_0067F5B0();
+        return;
+    }
+    if (begin > end) {
+        mem_00925134();
+    }
+    uint32_t elem_ptr = begin + 4 * idx;
+    if (elem_ptr > lift_field<uint32_t>(ring_ptr, 0x08) ||
+        elem_ptr < lift_field<uint32_t>(ring_ptr, 0x04)) {
+        mem_00925134();
+    }
+    if (elem_ptr >= lift_field<uint32_t>(ring_ptr, 0x08)) {
+        mem_00925134();
+    }
+    *(float*)(uintptr_t)elem_ptr = val;
+}
+
+static float u32_to_f32(uint32_t v) {
+    float f = (float)(int32_t)v;
+    if ((int32_t)v < 0) {
+        f += mem_0092F678;
+    }
+    return f;
+}
+
+void __thiscall fn_0063CFD0(void* self) {
+    uint32_t shape_str = (uint32_t)(uintptr_t)((uint8_t*)self + 0x8C);
+    void* ring_ptr = (uint8_t*)self + 0x60;
+    uint32_t ring_u32 = (uint32_t)(uintptr_t)ring_ptr;
+
+    int mode = 0;
+    while (true) {
+        if (mem_00924FC0(shape_str, 0x009719C4)) {
+            mode = 0;
+            break;
+        }
+        if (mem_00924FC0(shape_str, 0x0097CA48)) {
+            mode = 1;
+            break;
+        }
+        if (mem_00924FC0(shape_str, 0x0097CA3C)) {
+            mode = 2;
+            break;
+        }
+        if (mem_00924FC0(shape_str, 0x0097CA30)) {
+            mode = 3;
+            break;
+        }
+        if (mem_00924FC0(shape_str, 0x0097CA28)) {
+            mode = 4;
+            break;
+        }
+        mem_00924FD4(shape_str, 0x009719C4);
+        if (mem_00924FC0(shape_str, 0x009719C4)) {
+            mode = 0;
+            break;
+        }
+    }
+
+    uint32_t count = lift_field<uint32_t>(self, 0x74);
+    if (mode == 0) {
+        for (uint32_t i = 0; i < count; ++i) {
+            float val = lift_field<float>(self, 0xB0);
+            uint32_t idx = ring_advance_index(ring_ptr);
+            ring_write_checked(ring_ptr, idx, val);
+        }
+    } else if (mode == 1) {
+        for (uint32_t i = 0; i < count; ++i) {
+            float val = (u32_to_f32(i) / u32_to_f32(count - 1)) * lift_field<float>(self, 0xB0);
+            uint32_t idx = ring_advance_index(ring_ptr);
+            uint32_t elem_ptr = ext_0041C7C0(ring_u32, idx);
+            *(float*)(uintptr_t)elem_ptr = val;
+            count = lift_field<uint32_t>(self, 0x74);
+        }
+    } else if (mode == 2) {
+        for (uint32_t i = 0; i < count; ++i) {
+            count = lift_field<uint32_t>(self, 0x74);
+            double num = ((double)u32_to_f32(count) - mem_0092A270) - (double)u32_to_f32(i);
+            float val = (float)((num / (double)u32_to_f32(count - 1)) * lift_field<float>(self, 0xB0));
+            uint32_t idx = ring_advance_index(ring_ptr);
+            uint32_t elem_ptr = ext_0041C7C0(ring_u32, idx);
+            *(float*)(uintptr_t)elem_ptr = val;
+        }
+    } else if (mode == 3) {
+        uint32_t half = count >> 1;
+        uint32_t mid = (uint32_t)(int64_t)((double)u32_to_f32(half) + mem_00993828);
+        if (mid > 0) {
+            float denom = u32_to_f32(mid - 1);
+            for (uint32_t i = 0; i < mid; ++i) {
+                float val = (u32_to_f32(i) / denom) * lift_field<float>(self, 0xB0);
+                uint32_t idx = ring_advance_index(ring_ptr);
+                uint32_t elem_ptr = ext_0041C7C0(ring_u32, idx);
+                *(float*)(uintptr_t)elem_ptr = val;
+            }
+        }
+        if (mid < lift_field<uint32_t>(self, 0x74)) {
+            float mid_f = u32_to_f32(mid);
+            float denom = u32_to_f32(mid - 1);
+            for (uint32_t i = mid; i < lift_field<uint32_t>(self, 0x74); ++i) {
+                float val = (float)((((double)(mid_f - u32_to_f32(i)) / denom) + mem_0092A270) * lift_field<float>(self, 0xB0));
+                uint32_t idx = ring_advance_index(ring_ptr);
+                ring_write_checked(ring_ptr, idx, val);
+            }
+        }
+    } else if (mode == 4) {
+        float zero = 0.0f;
+        for (uint32_t i = 0; i < count; ++i) {
+            ext_0063CE20(ring_u32, (uint32_t)(uintptr_t)&zero);
+        }
+    }
+}
+} // namespace lift_0063CFD0
