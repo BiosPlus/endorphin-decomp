@@ -7081,3 +7081,54 @@ void fn_0042C1D0(void* self, void** out, void* a2, void* z) {
     out[1] = it.node;
 }
 } // namespace lift_0042C1D0
+
+// [0x0042C700] sub_0042C700 (111 bytes)
+namespace lift_0042C700 {
+// Known callee 0x004280C0: TreeMap::findInsertPoint (lower-bound lookup; writes {map, node} to out).
+extern void ext_004280C0(void* self, void* out_iter, const void* key);
+// Known callee 0x00420600: StaticInitOnce_00420600 (one-time guarded initializer; returns &mem_00ACCBC4).
+extern void* ext_00420600(const void* arg);
+// Known callee 0x0041FF30: Unknown::ConstructDecoratedExceptionMessage_0041FF30 (exception object constructor).
+extern void ext_0041FF30(void* self, void* arg);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk).
+extern void ext_006A6DD2(void* exc_object, const void* throw_info);
+// Known callee 0x0042C1D0: RBTree::eraseIterator (CLRS erase; writes {container, successor} to out).
+extern void ext_0042C1D0(void* self, void* out_iter, void* it_proxy, void* it_node);
+extern int mem_00925134;   // IAT slot for MSVCR80!_invalid_parameter_noinfo
+extern int mem_009D3748;   // ThrowInfo descriptor for the thrown exception type
+
+// @name TreeMap::eraseRequired_0042C700
+// @class TreeMap
+// @summary Finds key in the tree; throws if it is absent (node == end sentinel), otherwise erases the found node.
+// @field TreeMap +0x08 void* field_0x08
+void fn_0042C700(void* self, const void* key) {
+    // Tree head sub-object (this+4) is the "self" passed to the tree helpers.
+    void* head = static_cast<uint8_t*>(self) + 0x4;
+
+    // find(key) writes an 8-byte iterator {proxy, node} into iter.
+    void* iter[2] = {nullptr, nullptr};
+    ext_004280C0(head, iter, key);
+
+    void* proxy = iter[0];
+    void* end_node = *reinterpret_cast<void**>(static_cast<uint8_t*>(self) + 0x8);  // [this+8]
+    if (proxy != head) {
+        // Original calls _invalid_parameter_noinfo through the IAT slot and continues.
+        (*reinterpret_cast<void (**)()>(&mem_00925134))();
+    }
+
+    void* node = iter[1];
+    if (node == end_node) {
+        // Not found: build exception object and throw it (noreturn).
+        // Size is a guess (>= 0x38 needed for the string at +0x28); exact size unknown.
+        alignas(8) uint8_t exc[0x40] = {};
+        void* singleton = ext_00420600(key);
+        ext_0041FF30(exc, singleton);
+        ext_006A6DD2(exc, &mem_009D3748);
+        return;
+    }
+
+    // Found: erase the node.
+    void* erase_out[2] = {nullptr, nullptr};
+    ext_0042C1D0(head, erase_out, proxy, node);
+}
+} // namespace lift_0042C700
