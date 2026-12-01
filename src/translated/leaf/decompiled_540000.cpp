@@ -6531,3 +6531,78 @@ void __thiscall fn_0054BB30(void* self, int32_t mode, int32_t arg2) {
     glPopAttrib();
 }
 } // namespace lift_0054BB30
+
+// [0x005401A0]
+namespace lift_005401A0 {
+int32_t __thiscall ext_005362C0(void* self, void* selectBufferVec, void* pickRect);
+    uint8_t __stdcall ext_0053FF80(int32_t index);
+    void __thiscall ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+    bool __thiscall ext_0053FC70(void* self, uint32_t count, const int32_t* records, void* a3);
+    int32_t __thiscall ext_0053F960(void* self);
+
+    extern uint32_t mem_00AF141C;
+    extern int32_t* mem_00AF1420;
+    extern int32_t* mem_00AF1424;
+    extern void* mem_00925134;
+
+// @name SelectionManager::pickAndUpdate
+// @class SelectionManager
+// @summary Performs OpenGL selection picking, updates the selection buffer from hit records, notifies the listener if present, and returns whether any items are selected.
+// @field SelectionManager +0x88 void* listener
+// @field SelectionManager +0xB4 void* sceneRenderer
+// @field SelectionManager +0xB8 void* selectionVector
+// @field SelectionManager +0xE5 uint8_t field_0xE5
+int32_t __thiscall fn_005401A0(void* self, void* pickRect, uint32_t arg2, uint8_t forceRebuild) {
+    (void)arg2;
+    int32_t hitCount;
+    do {
+        hitCount = ext_005362C0(lift_field<void*>(self, 0xB4), &mem_00AF141C, pickRect);
+    } while (ext_0053FF80(hitCount) == 0);
+
+    void* vec = lift_field<void*>(self, 0xB8);
+    int32_t* endPtr = lift_field<int32_t*>(vec, 0x8);
+    if (lift_field<int32_t*>(vec, 0x4) > endPtr) {
+        ((void(*)())mem_00925134)();
+    }
+
+    int32_t* beginPtr = lift_field<int32_t*>(vec, 0x4);
+    uint32_t localFlag = (uint32_t)(uintptr_t)beginPtr;
+    if (beginPtr > lift_field<int32_t*>(vec, 0x8)) {
+        ((void(*)())mem_00925134)();
+    }
+
+    void* outPair[2];
+    ext_00596660(vec, outPair, vec, beginPtr, vec, endPtr);
+
+    if (hitCount > 0 || forceRebuild != 0) {
+        int32_t* records = mem_00AF1420;
+        if (records > mem_00AF1424) {
+            ((void(*)())mem_00925134)();
+        }
+        if (records >= mem_00AF1424) {
+            ((void(*)())mem_00925134)();
+        }
+
+        ext_0053FC70(self, (uint32_t)hitCount, records, (void*)(uintptr_t)1);
+
+        void* listener = lift_field<void*>(self, 0x88);
+        if (listener != nullptr) {
+            if (lift_field<uint8_t>(self, 0xE5) != 0 || (uint8_t)ext_0053F960(self) != 0) {
+                localFlag += 1;
+            }
+            typedef void (__thiscall *VFn48)(void*, void*, uint32_t);
+            void** vtable = *(void***)listener;
+            ((VFn48)vtable[0x48 / 4])(listener, lift_field<void*>(self, 0xB8), localFlag);
+        }
+    }
+
+    void* finalVec = lift_field<void*>(self, 0xB8);
+    int32_t* first = lift_field<int32_t*>(finalVec, 0x4);
+    if (first == nullptr) {
+        return 0;
+    }
+    int32_t* last = lift_field<int32_t*>(finalVec, 0x8);
+    int32_t count = (int32_t)((uintptr_t)last - (uintptr_t)first) >> 2;
+    return (count > 0) ? 1 : 0;
+}
+} // namespace lift_005401A0
