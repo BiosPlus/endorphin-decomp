@@ -7203,3 +7203,36 @@ extern uint32_t fn_008071E0(
     return ext_00806E30(cache, offset + 0x30u, size, src);
 }
 } // namespace lift_008071E0
+
+// [0x00807280]
+namespace lift_00807280 {
+// @name BitStreamCtx::getWpbtSizeOrOffset
+// @class BitStreamCtx
+// @summary Computes WPBT entry size or data offset from cached header/footer info.
+
+
+extern uint32_t ext_00809A50(uint8_t* cache, uint8_t* ctx, uint32_t* outSize, uint32_t* outData, uint32_t* outCount, uint8_t* outHeader);
+extern void ext_0080A800(uint32_t fmt, uint32_t arg1);
+
+extern uint32_t fn_00807280(uint8_t* cache, uint32_t ctxOrSize, uint32_t modeOrCount, uint32_t* outValue) {
+    if (modeOrCount != 0xFFF0 && modeOrCount != 0xFFF2) {
+        return 10;
+    }
+
+    uint32_t origMode = modeOrCount;
+    uint32_t status = ext_00809A50(cache, reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ctxOrSize)), &ctxOrSize, nullptr, &modeOrCount, nullptr);
+    if (status != 0 && status != 0x258) {
+        ext_0080A800(0x00AB441C, status);
+        return status;
+    }
+
+    if (origMode == 0xFFF2) {
+        *outValue = modeOrCount * 4;
+        return 0;
+    }
+
+    uint32_t footerSize = (status == 0) ? 16u : 0u;
+    *outValue = ctxOrSize - (modeOrCount * 4) - footerSize;
+    return 0;
+}
+} // namespace lift_00807280
