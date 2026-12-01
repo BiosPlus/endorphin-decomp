@@ -6209,3 +6209,163 @@ void __thiscall sub_00549B60(void* self, float hx, float hy, float hz) {
     mem_00925404();
 }
 } // namespace lift_00549B60
+
+// [0x0054B780]
+namespace lift_0054B780 {
+namespace lift_0054B780 {
+extern uint32_t mem_00AF6108;
+extern uint32_t mem_0092546C;   // glPushAttrib
+extern uint32_t mem_00925520;   // glLineWidth
+extern uint32_t mem_009253CC;   // glPushName
+extern uint32_t mem_009254D0;   // glColor4f
+extern uint32_t mem_00925414;   // glPushMatrix
+extern uint32_t mem_009253D0;   // glTranslatef
+extern uint32_t mem_00925404;   // glPopMatrix
+extern uint32_t mem_0092551C;   // glPolygonMode
+extern uint32_t mem_00925490;   // glBegin
+extern uint32_t mem_0092548C;   // glVertex3f
+extern uint32_t mem_00925488;   // glEnd
+extern uint32_t mem_00925524;   // glPopName
+extern uint32_t mem_0092552C;   // glPopAttrib
+
+void __thiscall ext_0054A070(void* self, float radius);
+void __thiscall ext_00549F40(void* self, float a, float b);
+void __thiscall ext_00549B60(void* self, float hx, float hy, float hz);
+void __stdcall ext_0054B030(float a);
+
+// @name Unknown::drawMarkerCross_0054B780
+// @class Unknown
+// @summary Draws a colored marker at the object's scaled position (sphere/cylinder/box variants chosen by a flag) plus three axis line segments and a quad, with optional GL_LINE/GL_FILL polygon mode and name push.
+// @field Unknown +0x04 float field_0x04
+// @field Unknown +0x08 float field_0x08
+// @field Unknown +0x0c float field_0x0c
+// @field Unknown +0x10 int32_t field_0x10
+// @field Unknown +0x14 int32_t field_0x14
+
+void __thiscall fn_0054B780(void* self, int32_t mode, int32_t arg2, uint8_t flag) {
+    (void)arg2;
+
+    void* g = reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00AF6108));
+    float gc8 = lift_field<float>(g, 0xC8);
+    float gc4 = lift_field<float>(g, 0xC4);
+
+    float f04 = lift_field<float>(self, 0x04);
+    float f08 = lift_field<float>(self, 0x08);
+    float fc = lift_field<float>(self, 0x0C);
+    int32_t i10 = lift_field<int32_t>(self, 0x10);
+    int32_t i14 = lift_field<int32_t>(self, 0x14);
+
+    float t = gc8 * f08 * f04;
+    float a = static_cast<float>(0.15000000596046448 * static_cast<double>(t));
+    float b = static_cast<float>(0.10000000149011612 * static_cast<double>(t));
+    float c = t + b;
+
+    auto glPushAttrib = reinterpret_cast<void(__stdcall*)(uint32_t)>(mem_0092546C);
+    auto glLineWidth = reinterpret_cast<void(__stdcall*)(float)>(mem_00925520);
+    auto glPushName = reinterpret_cast<void(__stdcall*)(uint32_t)>(mem_009253CC);
+    auto glColor4f = reinterpret_cast<void(__stdcall*)(float, float, float, float)>(mem_009254D0);
+    auto glPushMatrix = reinterpret_cast<void(__stdcall*)()>(mem_00925414);
+    auto glTranslatef = reinterpret_cast<void(__stdcall*)(float, float, float)>(mem_009253D0);
+    auto glPopMatrix = reinterpret_cast<void(__stdcall*)()>(mem_00925404);
+    auto glPolygonMode = reinterpret_cast<void(__stdcall*)(uint32_t, uint32_t)>(mem_0092551C);
+    auto glBegin = reinterpret_cast<void(__stdcall*)(uint32_t)>(mem_00925490);
+    auto glVertex3f = reinterpret_cast<void(__stdcall*)(float, float, float)>(mem_0092548C);
+    auto glEnd = reinterpret_cast<void(__stdcall*)()>(mem_00925488);
+    auto glPopName = reinterpret_cast<void(__stdcall*)()>(mem_00925524);
+    auto glPopAttrib = reinterpret_cast<void(__stdcall*)()>(mem_0092552C);
+
+    glPushAttrib(0x4);
+    glLineWidth(gc4);
+    if (mode == 0x1C02) {
+        glPushName(6);
+    }
+
+    // Block 1: color, then sphere at (c,0,0)-translated.
+    if (i14 == 0) {
+        glColor4f(0.5f, 0.5f, 0.5f, 0.4f);
+    } else if (i10 == 6) {
+        glColor4f(1.0f, 1.0f, 0.0f, 0.4f);
+    } else {
+        glColor4f(fc, 0.0f, 0.0f, 0.4f);
+    }
+    glPushMatrix();
+    glTranslatef(c, 0.0f, 0.0f);
+    ext_0054A070(self, b);
+    glPopMatrix();
+
+    // Block 2: color, then sphere/cylinder/box at (0,c,0)-translated.
+    if (i14 == 0) {
+        glColor4f(0.5f, 0.5f, 0.5f, 0.4f);
+    } else if (i10 == 6) {
+        glColor4f(1.0f, 1.0f, 0.0f, 0.4f);
+    } else {
+        glColor4f(0.0f, fc, 0.0f, 0.4f);
+    }
+    glPushMatrix();
+    glTranslatef(0.0f, c, 0.0f);
+    if (flag != 0) {
+        ext_00549F40(self, b, b);
+    } else {
+        ext_0054A070(self, b);
+    }
+    glPopMatrix();
+
+    // Block 3: color, then sphere/box at (0,0,c)-translated.
+    if (i14 == 0) {
+        glColor4f(0.5f, 0.5f, 0.5f, 0.4f);
+    } else if (i10 == 6) {
+        glColor4f(1.0f, 1.0f, 0.0f, 0.4f);
+    } else {
+        glColor4f(0.0f, 0.0f, fc, 0.4f);
+    }
+    glPushMatrix();
+    glTranslatef(0.0f, 0.0f, c);
+    if (flag != 0) {
+        ext_00549B60(self, b, b, b);
+    } else {
+        ext_0054A070(self, b);
+    }
+    glPopMatrix();
+
+    glLineWidth(0.5f);
+
+    uint32_t polyMode;
+    if (mode == 0x1C02) {
+        polyMode = 0x1B02;
+    } else {
+        if (i14 == 0) {
+            glColor4f(0.5f, 0.5f, 0.5f, 0.4f);
+        } else if (i10 == 6) {
+            glColor4f(1.0f, 1.0f, 0.0f, 0.4f);
+        } else {
+            glColor4f(fc, 0.0f, fc, 0.4f);
+        }
+        polyMode = 0x1B01;
+    }
+    glPolygonMode(0x404, polyMode);
+
+    // Three axis line segments.
+    glBegin(1);
+    glVertex3f(a, 0.0f, 0.0f);
+    glVertex3f(t, 0.0f, 0.0f);
+    glEnd();
+
+    glBegin(1);
+    glVertex3f(0.0f, a, 0.0f);
+    glVertex3f(0.0f, t, 0.0f);
+    glEnd();
+
+    glBegin(1);
+    glVertex3f(0.0f, 0.0f, a);
+    glVertex3f(0.0f, 0.0f, t);
+    glEnd();
+
+    ext_0054B030(a + a);
+
+    if (mode == 0x1C02) {
+        glPopName();
+    }
+    glPopAttrib();
+}
+} // namespace lift_0054B780
+} // namespace lift_0054B780
