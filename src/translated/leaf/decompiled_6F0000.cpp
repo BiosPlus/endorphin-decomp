@@ -6356,3 +6356,46 @@ extern void* __thiscall fn_006FC9F0(void* self, const void* src) {
     return self;
 }
 } // namespace lift_006FC9F0
+
+// [0x006FE020] sub_006FE020 (176 bytes)
+namespace lift_006FE020 {
+extern int32_t ext_006D91C0(void* self);
+extern void ext_006FDEF0(void* self);
+extern void* ext_006FDF70(void* self, int32_t index);
+extern void* ext_006A5C62(uint32_t size);
+extern void* ext_006FC7E0(void* self);
+extern void ext_006FC9F0(void* self, void* src);
+extern int32_t ext_006D2170(void* self, int32_t index, const void* elem);
+
+// @name Unknown::rebuildChildArray
+// @class Unknown
+// @summary Destroys the existing children, then for each of N source entries allocates a 0x1C-byte child, deep-copies its slots and appends it to the child array at +0x10.
+// @field Unknown +0x10 int32_t field_0x10
+void fn_006FE020(void* self, void* arg) {
+    // The MSVC SEH frame (push -1 / handler / fs:[0] link) is compiler bookkeeping and is not modelled.
+
+    // Count of source entries (getter taking arg in ecx).
+    int32_t count = ext_006D91C0(arg);
+
+    ext_006FDEF0(self);
+
+    for (int32_t i = 0; i < count; ++i) {
+        void* src = ext_006FDF70(arg, i);
+
+        // Allocate a 0x1C-byte child; obj stays null if allocation failed.
+        void* alloc = ext_006A5C62(0x1Cu);
+        void* obj = nullptr;
+        if (alloc != nullptr) {
+            obj = ext_006FC7E0(alloc);
+        }
+
+        ext_006FC9F0(obj, src);
+
+        // Append the child to the array at this+0x10.
+        void* value = obj;
+        ext_006D2170(static_cast<uint8_t*>(self) + 0x10,
+                     lift_field<int32_t>(self, 0x10),
+                     &value);
+    }
+}
+} // namespace lift_006FE020
