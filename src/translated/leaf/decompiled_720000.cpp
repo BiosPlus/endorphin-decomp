@@ -7689,3 +7689,184 @@ void fn_0072EF40(void* self) {
     ext_00726840(subobject_plus4(self));
 }
 } // namespace lift_0072EF40
+
+// [0x0072A990] sub_0072A990 (1040 bytes)
+namespace lift_0072A990 {
+// Known callee 0x0070CF00: sub_0070CF00 (getter, int32 at +0x58)
+extern int32_t ext_0070CF00(void* self);
+// Known callee 0x0078D5C0: Unknown::normalizeSubtables
+extern void ext_0078D5C0(void* self, int32_t group, bool take_abs);
+// Known callee 0x0078D260: TwoPointerBuffers::TwoPointerBuffers
+extern void* ext_0078D260(void* self, int32_t count1, int32_t count2);
+// Known callee 0x0072ADA0: ProcessItemLinks
+extern void ext_0072ADA0(void* self, void* items, void* ctx);
+// Known callee 0x0072AE30: evaluateAllType1Entries_0072AE30
+extern void ext_0072AE30(void* self, void* target);
+// Known callee 0x006D37B0: Unknown::insertVirtualResultIntoArray_006D37B0
+extern void* ext_006D37B0(void* self);
+// Known callee 0x006BC380: sub_006BC380 (getter, int32 at +0x8)
+extern int32_t ext_006BC380(void* self);
+// Known callee 0x0070EA70: sub_0070EA70 (32B, takes one stack int)
+extern void ext_0070EA70(void* self, int32_t x);
+// Known callee 0x0070EAF0: sub_0070EAF0 (getter, int32 at +0x5C)
+extern int32_t ext_0070EAF0(void* self);
+// Known callee 0x0070EAB0: Unknown::assignCStringWrapper_0070EAB0
+extern void ext_0070EAB0(void* self, const char* s);
+// Known callee 0x0070EBF0: sub_0070EBF0 (identical-shape clone of 0x006C2CB0)
+extern void* ext_0070EBF0(void* self, void* arg1);
+// Known callee 0x0070EBC0: sub_0070EBC0 (identical-shape clone of 0x006C2CB0)
+extern void* ext_0070EBC0(void* self, void* arg1);
+// Known callee 0x0070EB40: Unknown::copyArgAndReset_0070EB40 (consumes 0x98-byte by-value block)
+extern void ext_0070EB40(void* self, void* args);
+// Known callee 0x0070EC20: sub_0070EC20 (setter, int32 at +0x58)
+extern void ext_0070EC20(void* self, int32_t value);
+// Known callee 0x006D2370: sub_006D2370 (32B object constructor)
+extern void ext_006D2370(void* self);
+// Known callee 0x0070ED70 / 0x0070ED50 / 0x0070ED90 / 0x0070EDD0 / 0x0070EDB0 / 0x0070EDF0 / 0x0070EE30 / 0x0070EE10 / 0x0070EE50
+extern void ext_0070ED70(void* self, void* other);
+extern void ext_0070ED50(void* self, void* other);
+extern void ext_0070ED90(void* self, void* other);
+extern void ext_0070EDD0(void* self, void* other);
+extern void ext_0070EDB0(void* self, void* other);
+extern void ext_0070EDF0(void* self, void* other);
+extern void ext_0070EE30(void* self, void* other);
+extern void ext_0070EE10(void* self, void* other);
+extern void ext_0070EE50(void* self, void* other);
+// Known callee 0x0070EC50: Unknown::ForwardSubObjectAt0x148
+extern void ext_0070EC50(void* self, void* arg);
+// Known callee 0x0070EC30: Unknown::ForwardSubObjectAt0x168
+extern void ext_0070EC30(void* self, void* arg);
+// Known callee 0x0070EC70: sub_0070A1D0 (scalar deleting destructor)
+extern void ext_0070EC70(void* self, void* flags);
+// Known callee 0x0070ECB0: Unknown::ForwardArgToSubObjectAt0x1A8
+extern void ext_0070ECB0(void* self, void* arg);
+// Known callee 0x0070EC90: Unknown::ForwardArgToSubObjectAt0x1C8
+extern void ext_0070EC90(void* self, void* arg);
+// Known callee 0x0070ECD0: Unknown::ForwardArgToSubObjectAt0x1E8
+extern void ext_0070ECD0(void* self, void* arg);
+// Known callee 0x0070ED10: Unknown::ForwardSubObjectAt0x208
+extern void ext_0070ED10(void* self, void* arg);
+// Known callee 0x0070ECF0: Unknown::ForwardArgToSubObjectAt0x228
+extern void ext_0070ECF0(void* self, void* arg);
+// Known callee 0x0070ED30: sub_0070ED30 (clone of Unknown::ForwardSubObjectAt0x168)
+extern void ext_0070ED30(void* self, void* arg);
+// Known callee 0x0072AE70: accumulateScaledEntryWeights_0072AE70
+extern void ext_0072AE70(int32_t a, void* b, void* c, void* d);
+// Known callee 0x006D2170: DynamicArray::InsertAt
+extern int32_t ext_006D2170(void* self, int32_t index, const void* elem);
+// Known callee 0x006D80A0: sub_006D80A0 (empty function)
+extern void ext_006D80A0(void* self);
+// Known callee 0x0078D2D0: destroyTwoPointerBuffersArray
+extern void ext_0078D2D0(void* self);
+
+namespace {
+
+// Guest (32-bit) address helpers: fields holding addresses are read as uint32_t.
+inline void* gptr(uint32_t v) { return reinterpret_cast<void*>(static_cast<uintptr_t>(v)); }
+
+} // namespace
+
+// @name Unknown::buildLinksAndNormalizeSubtables
+// @class Unknown
+// @summary Walks the item table of arg1, builds per-item link and sub-object state, accumulates scaled weights into arg3, then tears down the temporaries.
+// @field Unknown +0x00 void* field_0x00
+void fn_0072A990(void* self, void* a1, int32_t a2, void* a3, [[maybe_unused]] void* a4, void* a5) {
+    const int32_t n = lift_field<int32_t>(a1, 0);
+    if (n <= 0) {
+        return;
+    }
+
+    // Stack temporaries (addresses are passed to callees, so they must be distinct objects).
+    alignas(8) uint8_t obj144[0x40] = {};      // 0x144 object; 0x148 is obj144+4; 0x14C subobject is obj144+8
+    uint8_t* const obj14c = obj144 + 8;
+    alignas(8) uint8_t blk[0x98] = {};         // by-value block: [0..0x4C) = t2, [0x4C..0x98) = t1
+    uint8_t* const t2 = blk;
+    uint8_t* const t1 = blk + 0x4C;
+    alignas(8) uint8_t o104[0x20] = {};
+    alignas(8) uint8_t oc4[0x20] = {};
+    alignas(8) uint8_t o84[0x20] = {};
+    alignas(8) uint8_t o44[0x20] = {};
+    alignas(8) uint8_t o124[0x20] = {};
+    alignas(8) uint8_t oa4[0x20] = {};
+    alignas(8) uint8_t o24[0x20] = {};
+    alignas(8) uint8_t o64[0x20] = {};
+    alignas(8) uint8_t oe4[0x20] = {};
+
+    // First table entry feeds the getter that decides the pre-loop branch.
+    void* const tbl0 = gptr(lift_field<uint32_t>(a1, 0x10));
+    void* const item0 = gptr(lift_field<uint32_t>(tbl0, 0));
+    const int32_t g = ext_0070CF00(item0);
+
+    ext_0078D5C0(a5, 1, true);
+    ext_0078D260(obj14c, n, a2);
+    ext_0072ADA0(self, a1, obj144);
+    if (g == 0) {
+        ext_0078D5C0(obj14c, 1, true);
+    } else if (g == 2) {
+        ext_0072AE30(self, obj144);
+    }
+
+    for (int32_t i = 0; i < n; ++i) {
+        void* const tbl = gptr(lift_field<uint32_t>(a1, 0x10));
+        void* const item = gptr(lift_field<uint32_t>(tbl, static_cast<ptrdiff_t>(i) * 4));
+
+        void* const r = ext_006D37B0(gptr(lift_field<uint32_t>(self, 0)));
+
+        const int32_t x = ext_006BC380(item);
+        ext_0070EA70(r, x);
+        const int32_t y = ext_0070EAF0(item);
+        ext_0070EAB0(r, static_cast<const char*>(gptr(static_cast<uint32_t>(y))));
+
+        ext_0070EBF0(item, t1);
+        ext_0070EBC0(item, t2);
+        ext_0070EB40(r, blk);
+        ext_0070EC20(r, g != 0 ? g : 2);
+
+        ext_006D2370(o104);
+        ext_006D2370(oc4);
+        ext_006D2370(o84);
+        ext_006D2370(o44);
+        ext_006D2370(o124);
+        ext_006D2370(oa4);
+        ext_006D2370(o24);
+        ext_006D2370(o64);
+        ext_006D2370(oe4);
+
+        ext_0070ED70(item, o104);
+        ext_0070ED50(item, oc4);
+        ext_0070ED90(item, o84);
+        ext_0070EC50(r, o104);
+        ext_0070EC30(r, oc4);
+        ext_0070EC70(r, o84);
+        ext_0070EDD0(item, o44);
+        ext_0070EDB0(item, o124);
+        ext_0070EDF0(item, oa4);
+        ext_0070ECB0(r, o44);
+        ext_0070EC90(r, o124);
+        ext_0070ECD0(r, oa4);
+        ext_0070EE30(item, o24);
+        ext_0070EE10(item, o64);
+        ext_0070EE50(item, oe4);
+        ext_0070ED10(r, o24);
+        ext_0070ECF0(r, o64);
+        ext_0070ED30(r, oe4);
+
+        ext_0072AE70(i, obj144 + 4, a5, r);
+
+        uint32_t slot = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(r));
+        ext_006D2170(a3, lift_field<int32_t>(a3, 0), &slot);
+
+        ext_006D80A0(oe4);
+        ext_006D80A0(o64);
+        ext_006D80A0(o24);
+        ext_006D80A0(oa4);
+        ext_006D80A0(o124);
+        ext_006D80A0(o44);
+        ext_006D80A0(o84);
+        ext_006D80A0(oc4);
+        ext_006D80A0(o104);
+    }
+
+    ext_0078D2D0(obj144);
+}
+} // namespace lift_0072A990
