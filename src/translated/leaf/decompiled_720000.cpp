@@ -9565,3 +9565,138 @@ bool __thiscall fn_0072EFC0(void* self, int32_t* outIndex) {
     return true;
 }
 } // namespace lift_0072EFC0
+
+// [0x0072E570]
+namespace lift_0072E570 {
+// @name FbxImporter::retrieveContentInfo
+// @class FbxImporter
+// @summary Retrieves FBX content counts and metadata from the reader subobject, loads config entries and scene info.
+// @field FbxImporter +0xAC uint8_t* reader
+// @field FbxImporter +0xB0 void* progressUI
+// @field FbxImporter +0xB4 uint8_t* contentInfo
+
+extern const char mem_00B5D2C0[];
+extern const char mem_00AAD26C[];
+extern const char mem_00AAD264[];
+extern const char mem_00AAD258[];
+extern const char mem_00AAD250[];
+extern const char mem_00AAD244[];
+extern const char mem_00AAD23C[];
+extern const char mem_00AAD230[];
+extern const char mem_00AAD228[];
+extern const char mem_00AAD21C[];
+extern const char mem_00AAD214[];
+extern const char mem_00AAD20C[];
+extern const char mem_00AA8E24[];
+extern const char mem_00AABD1C[];
+
+void __thiscall ext_00726690(void* self);
+int32_t __thiscall ext_007266C0(void* self, const char* key);
+void __thiscall ext_0072CEB0(uint8_t* self, int32_t index, int32_t value);
+bool __thiscall ext_00726770(void* self, const char* key);
+const char* __thiscall ext_00726A40(void* self);
+void* __thiscall ext_006B9D80(void* ecx, const char* s);
+void __thiscall ext_00726840(void* self);
+int __thiscall ext_006BA2F0(void* self, int8_t c);
+void* __thiscall ext_006BA800(void* self, void* dst, uint32_t offset);
+int32_t __thiscall ext_006BA660(void* self, const char* other);
+void ext_006B9D70(void);
+bool __thiscall ext_00726860(void* self);
+void __thiscall ext_007268D0(void* self);
+const char* __thiscall ext_00726AA0(void* self, const char* key, const char* defaultValue);
+void __thiscall ext_0072E9D0(void* self);
+void __thiscall ext_0072EF40(void* self);
+
+void __thiscall fn_0072E570(void* self) {
+    uint8_t* ac = lift_field<uint8_t*>(self, 0xAC);
+    void* subobj = ac + 4;
+    ext_00726690(subobj);
+
+    ac = lift_field<uint8_t*>(self, 0xAC);
+    uint8_t* b4 = lift_field<uint8_t*>(self, 0xB4);
+    lift_field<uint8_t>(b4, 0x158) = (lift_field<uint8_t>(ac, 0x1EC) != 0) ? 1 : 0;
+
+    void* b0 = lift_field<void*>(self, 0xB0);
+    auto vtable = lift_field<void**>(b0, 0);
+    auto fn_progress = reinterpret_cast<void(__thiscall*)(void*, int32_t, const char*, const char*, int32_t)>(vtable[2]);
+    fn_progress(b0, 0, mem_00AAD26C, mem_00B5D2C0, 0);
+
+    subobj = lift_field<uint8_t*>(self, 0xAC) + 4;
+    int32_t model_count = ext_007266C0(subobj, mem_00AAD264);
+    ext_0072CEB0(lift_field<uint8_t*>(self, 0xB4), 0, model_count);
+
+    while (ext_00726770(lift_field<uint8_t*>(self, 0xAC) + 4, mem_00AAD264)) {
+        uint8_t tmp1[0x4C];
+        uint8_t tmp2[0x4C];
+        const char* s = ext_00726A40(lift_field<uint8_t*>(self, 0xAC) + 4);
+        ext_006B9D80(tmp1, s);
+        ext_00726840(lift_field<uint8_t*>(self, 0xAC) + 4);
+        int idx = ext_006BA2F0(tmp1, 0x3A);
+        ext_006BA800(tmp1, tmp2, static_cast<uint32_t>(idx + 1));
+        int32_t cmp = ext_006BA660(tmp2, mem_00AAD258);
+        ext_006B9D70();
+        ext_006B9D70();
+        if (cmp == 0) {
+            lift_field<uint8_t>(lift_field<uint8_t*>(self, 0xB4), 0x1A8) = 1;
+            break;
+        }
+    }
+
+    int32_t device_count = ext_007266C0(lift_field<uint8_t*>(self, 0xAC) + 4, mem_00AAD250);
+    ext_0072CEB0(lift_field<uint8_t*>(self, 0xB4), 1, device_count);
+
+    int32_t char_count = ext_007266C0(lift_field<uint8_t*>(self, 0xAC) + 4, mem_00AAD244);
+    ext_0072CEB0(lift_field<uint8_t*>(self, 0xB4), 2, char_count);
+
+    int32_t actor_count = ext_007266C0(lift_field<uint8_t*>(self, 0xAC) + 4, mem_00AAD23C);
+    ext_0072CEB0(lift_field<uint8_t*>(self, 0xB4), 3, actor_count);
+
+    int32_t constraint_count = 0;
+    if (ext_00726770(lift_field<uint8_t*>(self, 0xAC) + 4, mem_00AAD230)) {
+        if (ext_00726860(lift_field<uint8_t*>(self, 0xAC) + 4)) {
+            while (ext_00726770(lift_field<uint8_t*>(self, 0xAC) + 4, mem_00AAD228)) {
+                if (ext_00726860(lift_field<uint8_t*>(self, 0xAC) + 4)) {
+                    constraint_count += ext_007266C0(lift_field<uint8_t*>(self, 0xAC) + 4, mem_00AAD21C);
+                    ext_007268D0(lift_field<uint8_t*>(self, 0xAC) + 4);
+                }
+                ext_00726840(lift_field<uint8_t*>(self, 0xAC) + 4);
+            }
+            ext_007268D0(lift_field<uint8_t*>(self, 0xAC) + 4);
+        }
+        ext_00726840(lift_field<uint8_t*>(self, 0xAC) + 4);
+    }
+    ext_0072CEB0(lift_field<uint8_t*>(self, 0xB4), 4, constraint_count);
+
+    int32_t clip_count = 0;
+    if (ext_00726770(lift_field<uint8_t*>(self, 0xAC) + 4, mem_00AAD214)) {
+        if (ext_00726860(lift_field<uint8_t*>(self, 0xAC) + 4)) {
+            if (ext_00726770(lift_field<uint8_t*>(self, 0xAC) + 4, mem_00AAD20C)) {
+                if (ext_00726860(lift_field<uint8_t*>(self, 0xAC) + 4)) {
+                    while (ext_00726770(lift_field<uint8_t*>(self, 0xAC) + 4, mem_00AAD20C)) {
+                        if (ext_00726860(lift_field<uint8_t*>(self, 0xAC) + 4)) {
+                            uint8_t tmp3[0x4C];
+                            const char* type_str = ext_00726AA0(lift_field<uint8_t*>(self, 0xAC) + 4, mem_00AA8E24, mem_00B5D2C0);
+                            ext_006B9D80(tmp3, type_str);
+                            if (ext_006BA660(tmp3, mem_00AABD1C) == 0) {
+                                clip_count++;
+                            }
+                            ext_007268D0(lift_field<uint8_t*>(self, 0xAC) + 4);
+                            ext_006B9D70();
+                        }
+                        ext_00726840(lift_field<uint8_t*>(self, 0xAC) + 4);
+                    }
+                    ext_007268D0(lift_field<uint8_t*>(self, 0xAC) + 4);
+                }
+                ext_00726840(lift_field<uint8_t*>(self, 0xAC) + 4);
+            }
+            ext_007268D0(lift_field<uint8_t*>(self, 0xAC) + 4);
+        }
+        ext_00726840(lift_field<uint8_t*>(self, 0xAC) + 4);
+    }
+    ext_0072CEB0(lift_field<uint8_t*>(self, 0xB4), 5, clip_count);
+
+    ext_0072E9D0(self);
+    ext_0072EF40(self);
+    ext_00726690(lift_field<uint8_t*>(self, 0xAC) + 4);
+}
+} // namespace lift_0072E570

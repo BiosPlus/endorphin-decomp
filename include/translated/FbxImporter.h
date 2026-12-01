@@ -10,7 +10,10 @@ namespace lifted_layout {
 struct FbxImporter_Fields {
     // +0x0   uint32_t                 vtable  (evidence: 0x0072D640)
     // +0x8   uint8_t                  stringHelper  (evidence: 0x0072D640)
-    // +0xAC  void*                    pendingSubobject  (evidence: 0x0072D640)
+    // +0xAC  void*                    pendingSubobject  (evidence: 0x0072D640) // CONFLICT: multiple definitions at +0xAC
+    // +0xAC  uint8_t*                 reader  (evidence: 0x0072E570) // CONFLICT: multiple definitions at +0xAC
+    // +0xB0  void*                    progressUI  (evidence: 0x0072E570)
+    // +0xB4  uint8_t*                 contentInfo  (evidence: 0x0072E570)
     // +0xB8  uint8_t                  member_0xB8  (evidence: 0x0072D640)
     // +0xCC  uint8_t                  member_0xCC  (evidence: 0x0072D640)
     // +0xE0  uint8_t                  member_0xE0  (evidence: 0x0072D640)
