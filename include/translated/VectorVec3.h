@@ -8,8 +8,10 @@
 // Recovered field layout for VectorVec3:
 namespace lifted_layout {
 struct VectorVec3_Fields {
-    // +0x4   Vec3*                    _Myfirst  (evidence: 0x00539B50)
-    // +0x8   Vec3*                    _Mylast  (evidence: 0x00539B50)
+    // +0x4   Vec3*                    _Myfirst  (evidence: 0x00539B50) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    begin  (evidence: 0x00539F00) // CONFLICT: multiple definitions at +0x4
+    // +0x8   Vec3*                    _Mylast  (evidence: 0x00539B50) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    end  (evidence: 0x00539F00) // CONFLICT: multiple definitions at +0x8
     // +0xC   Vec3*                    _Myend  (evidence: 0x00539B50)
 };
 } // namespace lifted_layout

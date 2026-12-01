@@ -5126,3 +5126,63 @@ void __thiscall fn_00539B50(void* self, void* /*iter_cont*/, Vec3* where_ptr, ui
     }
 }
 } // namespace lift_00539B50
+
+// [0x00539F00]
+namespace lift_00539F00 {
+// @name VectorVec3::insert
+// @class VectorVec3
+// @summary Inserts a single 12-byte (Vec3) element into a vector at the given iterator position and returns an iterator to the inserted element
+// @field VectorVec3 +0x04 void* begin
+// @field VectorVec3 +0x08 void* end
+
+
+extern void (__stdcall *mem_00925134)();
+extern void __thiscall ext_00539B50(void* self, void* iter_cont, void* where_ptr, uint32_t count, void* val_ptr);
+
+struct VectorVec3Iter {
+    void* container;
+    void* ptr;
+};
+
+extern VectorVec3Iter* __thiscall sub_00539F00(
+    void* self,
+    VectorVec3Iter* ret_iter,
+    void* iter_container,
+    void* iter_ptr,
+    void* val_ptr)
+{
+    uint8_t* begin = lift_field<uint8_t*>(self, 0x04);
+    int32_t index = 0;
+
+    if (begin != nullptr) {
+        uint8_t* end = lift_field<uint8_t*>(self, 0x08);
+        int32_t diff = static_cast<int32_t>(end - begin);
+        if (diff / 12 != 0) {
+            if (begin > end) {
+                mem_00925134();
+            }
+            if (iter_container == nullptr || iter_container != self) {
+                mem_00925134();
+            }
+            index = static_cast<int32_t>(static_cast<uint8_t*>(iter_ptr) - begin) / 12;
+        }
+    }
+
+    ext_00539B50(self, iter_container, iter_ptr, 1, val_ptr);
+
+    uint8_t* new_begin = lift_field<uint8_t*>(self, 0x04);
+    uint8_t* new_end = lift_field<uint8_t*>(self, 0x08);
+    if (new_begin > new_end) {
+        mem_00925134();
+    }
+
+    uint8_t* result_ptr = new_begin + static_cast<intptr_t>(index) * 12;
+    if (result_ptr > new_end || result_ptr < new_begin) {
+        mem_00925134();
+    }
+
+    ret_iter->container = self;
+    ret_iter->ptr = result_ptr;
+    return ret_iter;
+}
+} // namespace lift_00539F00
