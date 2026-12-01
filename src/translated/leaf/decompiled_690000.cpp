@@ -6558,3 +6558,73 @@ void fn_0069C4A0(void* self) {
     }
 }
 } // namespace lift_0069C4A0
+
+// [0x00696440]
+namespace lift_00696440 {
+// @name Eul_FromHMatrix
+// @summary Convert a 4x4 homogeneous matrix to Euler angles according to the packed axis/frame/parity/repetition order.
+
+
+extern const int8_t mem_0098F5F8[];
+extern const int8_t mem_0098F5F1[];
+extern const int8_t mem_0098F5F0[];
+extern const double mem_0098F648;
+
+float* __cdecl fn_00696440(float* out, const float* mat, int order) {
+    uint32_t o = static_cast<uint32_t>(order);
+    int s = static_cast<int>(o & 1u);
+    o >>= 1;
+    int n = static_cast<int>(o & 1u);
+    o >>= 1;
+    int f = static_cast<int>(o & 1u);
+    o >>= 1;
+    int i_idx = static_cast<int>(o & 3u);
+
+    int i = static_cast<int>(mem_0098F5F8[i_idx]);
+    int j = static_cast<int>(mem_0098F5F1[i - f]);
+    int k = static_cast<int>(mem_0098F5F0[i + f]);
+
+    if (n == 1) {
+        float m_ij = mat[3 * i + j];
+        float m_ik = mat[3 * i + k];
+        float cy = std::sqrt(m_ik * m_ik + m_ij * m_ij);
+        if (static_cast<double>(cy) > mem_0098F648) {
+            out[0] = std::atan2(m_ik, m_ij);
+            out[1] = std::atan2(cy, mat[4 * i]);
+            out[2] = std::atan2(mat[i + 3 * k], -mat[i + 3 * j]);
+        } else {
+            out[0] = std::atan2(-mat[j + 3 * k], mat[4 * k]);
+            out[1] = std::atan2(cy, mat[4 * i]);
+            out[2] = 0.0f;
+        }
+    } else {
+        float m_ki = mat[3 * k + i];
+        float m_ii = mat[4 * i];
+        float cy = std::sqrt(m_ii * m_ii + m_ki * m_ki);
+        if (static_cast<double>(cy) > mem_0098F648) {
+            out[0] = std::atan2(mat[3 * j + k], mat[4 * j]);
+            out[1] = std::atan2(-mat[3 * j + i], cy);
+            out[2] = std::atan2(m_ki, m_ii);
+        } else {
+            out[0] = std::atan2(-mat[3 * k + j], mat[4 * k]);
+            out[1] = std::atan2(-mat[3 * i + j], cy);
+            out[2] = 0.0f;
+        }
+    }
+
+    if (f == 1) {
+        out[0] = -out[0];
+        out[1] = -out[1];
+        out[2] = -out[2];
+    }
+
+    if (s == 1) {
+        float tmp = out[0];
+        out[0] = out[2];
+        out[2] = tmp;
+    }
+
+    out[3] = static_cast<float>(order);
+    return out;
+}
+} // namespace lift_00696440
