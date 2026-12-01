@@ -8604,3 +8604,133 @@ void* fn_0040B3C0(void* self, void* out, const void* b) {
     return out;
 }
 } // namespace lift_0040B3C0
+
+// [0x0040C7F0]
+namespace lift_0040C7F0 {
+extern void ext_0040C380();
+extern uint8_t fn_0040C380(void* self);
+
+extern void ext_006A60E8();
+extern void fn_006A60E8(void* self, int index, void* out_cstr);
+
+extern void ext_00664C60();
+extern void* fn_00664C60(void* out, const void* src);
+
+extern void ext_0040B300();
+extern void* __stdcall fn_0040B300(void* self, void* out, uint32_t mode);
+
+extern void ext_006629B0();
+extern int fn_006629B0(void* self);
+
+extern void ext_0040B2B0();
+extern void* __stdcall fn_0040B2B0(void* self, void* out, uint32_t mode);
+
+extern void* ext_basic_string_ctor_cstr(void* self, const char* s); // mem_00924FE4
+extern void* ext_basic_string_assign(void* self, const void* other); // mem_00924FDC
+extern void ext_basic_string_dtor(void* self); // mem_00924FF4
+extern bool ext_basic_string_eq(const void* lhs, const void* rhs); // mem_00924FC4
+extern void* ext_basic_string_concat(void* ret, const void* lhs, const void* rhs); // mem_00924FD0
+extern void ext_cstring_ctor(void* self); // mem_009242FC
+extern const char* ext_cstring_get_str(const void* self); // mem_00924300
+extern void ext_cstring_dtor(void* self); // mem_009242F4
+extern intptr_t ext_send_message_a(void* hwnd, uint32_t msg, uintptr_t wp, intptr_t lp); // mem_00925694
+
+extern int mem_008749B0;
+extern int mem_00924FE4;
+extern int mem_009242FC;
+extern int mem_00925694;
+extern int mem_00924300;
+extern int mem_00924FDC;
+extern int mem_00924FF4;
+extern int mem_00924FC4;
+extern int mem_00924FD0;
+extern int mem_009242F4;
+
+extern const char mem_00928B5D[];
+extern const uint8_t mem_00AC853C[];
+extern const uint8_t mem_00AC85AC[];
+extern const uint8_t mem_00AC88A0[];
+
+// @name getSelectedListItemName
+// @class ListDialog
+// @summary Gets the trimmed selected list box item name if its companion file exists on disk or it matches a special mode entry.
+// @field ListDialog +0x84 CListBox field_0x84
+// @field ListDialog +0xA4 void* field_0xA4
+// @field ListDialog +0x298 std::string field_0x298
+void* __thiscall fn_0040C7F0(void* self, void* out_str, uint32_t mode) {
+    (void)&ext_0040C380;
+    (void)&ext_006A60E8;
+    (void)&ext_00664C60;
+    (void)&ext_0040B300;
+    (void)&ext_006629B0;
+    (void)&ext_0040B2B0;
+    (void)&mem_008749B0;
+    (void)&mem_00924FE4;
+    (void)&mem_009242FC;
+    (void)&mem_00925694;
+    (void)&mem_00924300;
+    (void)&mem_00924FDC;
+    (void)&mem_00924FF4;
+    (void)&mem_00924FC4;
+    (void)&mem_00924FD0;
+    (void)&mem_009242F4;
+
+    uint8_t* base = static_cast<uint8_t*>(self);
+    ext_basic_string_ctor_cstr(out_str, mem_00928B5D);
+
+    if (fn_0040C380(self) == 0) {
+        return out_str;
+    }
+
+    alignas(8) uint8_t cstr[0x08];
+    ext_cstring_ctor(cstr);
+
+    void* hwnd = lift_field<void*>(base, 0xA4);
+    intptr_t sel = ext_send_message_a(hwnd, 0x188, 0, 0);
+    fn_006A60E8(base + 0x84, static_cast<int>(sel), cstr);
+
+    alignas(8) uint8_t item_str[0x1C];
+    ext_basic_string_ctor_cstr(item_str, ext_cstring_get_str(cstr));
+
+    alignas(8) uint8_t trimmed_tmp[0x1C];
+    void* trimmed_ptr = fn_00664C60(trimmed_tmp, item_str);
+    ext_basic_string_assign(item_str, trimmed_ptr);
+    ext_basic_string_dtor(trimmed_tmp);
+
+    bool is_special_0 = ext_basic_string_eq(item_str, mem_00AC853C) && (mode == 0);
+    bool is_special_1 = ext_basic_string_eq(item_str, mem_00AC85AC) && (mode == 1);
+
+    alignas(8) uint8_t prefix_str[0x1C];
+    void* prefix_ptr = fn_0040B300(self, prefix_str, mode);
+
+    alignas(8) uint8_t tmp1[0x1C];
+    alignas(8) uint8_t tmp2[0x1C];
+    alignas(8) uint8_t full_path[0x1C];
+
+    void* p1 = ext_basic_string_concat(tmp1, base + 0x298, mem_00AC88A0);
+    void* p2 = ext_basic_string_concat(tmp2, p1, item_str);
+    ext_basic_string_concat(full_path, p2, prefix_ptr);
+
+    ext_basic_string_dtor(tmp2);
+    ext_basic_string_dtor(tmp1);
+    ext_basic_string_dtor(prefix_str);
+
+    if (fn_006629B0(full_path) != 0 || is_special_0 || is_special_1) {
+        alignas(8) uint8_t type_str[0x1C];
+        void* type_ptr = fn_0040B2B0(self, type_str, mode);
+
+        alignas(8) uint8_t result_tmp[0x1C];
+        void* res_ptr = ext_basic_string_concat(result_tmp, item_str, type_ptr);
+        ext_basic_string_assign(out_str, res_ptr);
+
+        ext_basic_string_dtor(result_tmp);
+        ext_basic_string_dtor(type_str);
+    }
+
+    ext_basic_string_dtor(full_path);
+    ext_basic_string_dtor(item_str);
+    ext_cstring_dtor(cstr);
+
+    return out_str;
+}
+} // namespace lift_0040C7F0
