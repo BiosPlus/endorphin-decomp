@@ -10721,3 +10721,257 @@ void __thiscall fn_00570850(void* self, float* out_matrix, float x, float y, flo
     }
 }
 } // namespace lift_00570850
+
+// [0x005788D0]
+namespace lift_005788D0 {
+void __thiscall ext_005EED30(void* self, void* outVec);
+    void __thiscall ext_0041A920(void* self, uint32_t* valuePtr);
+    void* __thiscall ext_004A6970(void* self, const void* other);
+    float* __thiscall ext_00554EB0(void* self, float* out, float x, float y, float z);
+    void __thiscall ext_0067E820(float* self, const float* rhs);
+    void* __thiscall ext_00556840(void* self, void* node, float* src, int mode);
+    void ext_006A5C5C(void* ptr);
+
+    extern void (__cdecl* mem_00925134)(void);
+    extern void (__thiscall* mem_00924FE0)(void* dst, const void* src);
+    extern void* (__thiscall* mem_00924FDC)(void* dst, const void* src);
+    extern void (__thiscall* mem_00924FF4)(void* str);
+
+struct PtrVec {
+    uint32_t proxy;
+    uint32_t* first;
+    uint32_t* last;
+    uint32_t* end;
+};
+
+// @name Unknown::alignHierarchyToClosestChild_005788D0
+// @class Unknown
+// @summary Collects hierarchy nodes in post-order, aligns each node toward its closest child, and propagates names/IDs from parent links.
+// @field Unknown +0x5C char[?] unitScaleContext
+// @field Unknown +0x414 void* hierarchyRoot
+// @field Unknown +0x420 uint32_t timeOrFrameContext
+void __thiscall fn_005788D0(void* self) {
+    PtrVec vec = { 0, nullptr, nullptr, nullptr };
+    uint8_t* root = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(self) + 0x414);
+    void* rootNode = root + 0x160;
+    ext_005EED30(rootNode, &vec);
+    uint32_t rootPtrVal = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(rootNode));
+    ext_0041A920(&vec, &rootPtrVal);
+
+    uint32_t timeCtx = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(self) + 0x420);
+
+    if (vec.first > vec.last) {
+        mem_00925134();
+    }
+    for (uint32_t* it = vec.first; it != vec.last; ++it) {
+        uint8_t* node = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(*it));
+        if (!node) {
+            continue;
+        }
+
+        float minLenSq = 0.0f;
+        uint8_t* bestChild = nullptr;
+        PtrVec childVec = { 0, nullptr, nullptr, nullptr };
+        ext_004A6970(&childVec, node + 0x1d0);
+
+        for (uint32_t* cit = childVec.first; cit != childVec.last; ++cit) {
+            uint8_t* child = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(*cit));
+            if (!child) {
+                continue;
+            }
+            void* sub = child + 4;
+            void** vtable = *reinterpret_cast<void***>(sub);
+            typedef void (__thiscall* FnUpdate)(void*, int);
+            typedef float* (__thiscall* FnGetMat)(void*, uint32_t);
+            reinterpret_cast<FnUpdate>(vtable[1])(sub, 2);
+            float* mat = reinterpret_cast<FnGetMat>(vtable[3])(sub, timeCtx);
+
+            float outVec[3];
+            float* scaled = ext_00554EB0(static_cast<uint8_t*>(self) + 0x5c, outVec, mat[12], mat[13], mat[14]);
+            float lenSq = scaled[0] * scaled[0] + scaled[1] * scaled[1] + scaled[2] * scaled[2];
+            if (lenSq < minLenSq || bestChild == nullptr) {
+                minLenSq = lenSq;
+                bestChild = child;
+            }
+        }
+
+        if (bestChild != nullptr) {
+            float matA[16];
+            float matB[16];
+            void* bestSub = bestChild + 4;
+            void** bestVtable = *reinterpret_cast<void***>(bestSub);
+            typedef void (__thiscall* FnGetTransform)(void*, float*, int, uint32_t);
+            reinterpret_cast<FnGetTransform>(bestVtable[4])(bestSub, matA, 2, timeCtx);
+
+            void* nodeSub = node + 4;
+            void** nodeVtable = *reinterpret_cast<void***>(nodeSub);
+            reinterpret_cast<FnGetTransform>(nodeVtable[4])(nodeSub, matB, 0, timeCtx);
+
+            ext_0067E820(matA, matB);
+
+            float diff[3] = {
+                matA[12] - matB[12],
+                matA[13] - matB[13],
+                matA[14] - matB[14]
+            };
+            ext_00556840(self, node, diff, 1);
+        }
+
+        if (childVec.first != nullptr) {
+            ext_006A5C5C(childVec.first);
+        }
+    }
+
+    if (vec.first > vec.last) {
+        mem_00925134();
+    }
+    for (uint32_t* it = vec.first; it != vec.last; ++it) {
+        uint8_t* node = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(*it));
+        if (!node) {
+            continue;
+        }
+        void** vtable = *reinterpret_cast<void***>(node);
+        typedef void (__thiscall* FnVirtual100)(void*);
+        reinterpret_cast<FnVirtual100>(vtable[0x100 / 4])(node);
+
+        if (*reinterpret_cast<uint32_t*>(node + 0x228) == 0) {
+            uint8_t* link = *reinterpret_cast<uint8_t**>(node + 0x190);
+            if (link != nullptr) {
+                uint32_t val = *reinterpret_cast<uint32_t*>(link + 0x22c);
+                uint8_t tempStr[28];
+                mem_00924FE0(tempStr, link + 0x1b4);
+                *reinterpret_cast<uint32_t*>(node + 0x228) = val;
+                mem_00924FDC(node + 0x198, tempStr);
+                mem_00924FF4(tempStr);
+            }
+        }
+    }
+
+    if (vec.first != nullptr) {
+        ext_006A5C5C(vec.first);
+    }
+}
+} // namespace lift_005788D0
+
+// [0x00576870]
+namespace lift_00576870 {
+// @name Unknown::exportNodeTransformRecursive
+// @class Unknown
+// @summary Recursively computes node transforms, writes axis-angle and scaled translation to an output stream, and traverses child nodes.
+// @field Unknown +0x16c uint8_t[] unitConverter
+// @field Unknown +0x180 uint8_t skipRootRotationFlag
+// @field Unknown +0x1dc uint32_t field_0x1dc
+// @field Unknown +0x420 uint32_t field_0x420
+// @field Unknown +0x69c int16_t targetFrameIndex
+
+
+struct Mat4_00576870 {
+    float m[16];
+};
+
+    void* __cdecl ext_00594000(void);
+    void __thiscall ext_00586D00(void* self);
+    void __thiscall ext_004803F0(void* self);
+    void __thiscall ext_0067E650(void* self, float a);
+    void __thiscall ext_0067E820(float* self, const float* rhs);
+    void __thiscall ext_0067DAD0(float* self, float* rhs);
+    void __thiscall ext_006948C0(float* self, float* outVec, float* outAngle);
+    float* __thiscall ext_0067B7F0(float* vec);
+    float* __thiscall ext_00554DC0(void* self, float* out, float x, float y, float z);
+
+extern float mem_00957754;
+extern float mem_00993838;
+extern void* (__thiscall *mem_00925094)(void* ostream, const char* data, int32_t len);
+extern void (__cdecl *mem_00925134)(void);
+
+void __thiscall fn_00576870(void* self, void* outStream, int32_t frameIndex, void* node, Mat4_00576870 parentMat) {
+    if (!node) {
+        return;
+    }
+
+    float vec[3] = {0.0f, 0.0f, 0.0f};
+    float angle = 0.0f;
+
+    void* subObj = static_cast<uint8_t*>(node) + 4;
+    void** subObjVtable = *reinterpret_cast<void***>(subObj);
+    using GetMatFn = const float* (__thiscall*)(void*, uint32_t);
+    const float* srcMat = reinterpret_cast<GetMatFn>(subObjVtable[3])(subObj, lift_field<uint32_t>(self, 0x420));
+
+    Mat4_00576870 matA;
+    std::memcpy(matA.m, srcMat, sizeof(matA.m));
+
+    void** nodeVtable = *reinterpret_cast<void***>(node);
+    using CheckFlagFn = bool (__thiscall*)(void*);
+    if (reinterpret_cast<CheckFlagFn>(nodeVtable[28])(node)) {
+        void* obj = ext_00594000();
+        ext_00586D00(obj);
+
+        float scratchMat[16];
+        using GetAltMatFn = const float* (__thiscall*)(void*, float*, uint32_t, uint32_t);
+        const float* altMat = reinterpret_cast<GetAltMatFn>(subObjVtable[4])(
+            subObj,
+            scratchMat,
+            lift_field<uint32_t>(self, 0x1dc),
+            lift_field<uint32_t>(self, 0x420)
+        );
+        std::memcpy(matA.m, altMat, sizeof(matA.m));
+
+        if (lift_field<uint8_t>(self, 0x180) == 0) {
+            float rotMat[16];
+            ext_004803F0(rotMat);
+            ext_0067E650(rotMat, mem_00957754);
+            ext_0067E820(matA.m, rotMat);
+        }
+    }
+
+    if (frameIndex == static_cast<int32_t>(lift_field<int16_t>(self, 0x69c))) {
+        ext_0067E820(matA.m, parentMat.m);
+    }
+
+    float matB[16] = {};
+    matB[0] = 1.0f;
+    matB[5] = 1.0f;
+    matB[10] = 1.0f;
+
+    ext_0067DAD0(matA.m, matB);
+    ext_006948C0(matB, vec, &angle);
+
+    float len = std::sqrt(vec[0] * vec[0] + vec[1] * vec[1] + vec[2] * vec[2]);
+    if (!(len > mem_00993838)) {
+        float* fallback = ext_0067B7F0(vec);
+        vec[0] = fallback[0];
+        vec[1] = fallback[1];
+        vec[2] = fallback[2];
+    }
+
+    for (int i = 0; i < 3; ++i) {
+        vec[i] *= angle;
+        double d = static_cast<double>(vec[i]);
+        mem_00925094(outStream, reinterpret_cast<const char*>(&d), 8);
+    }
+
+    float outVec3[3];
+    float* scaled = ext_00554DC0(
+        static_cast<uint8_t*>(self) + 0x16c,
+        outVec3,
+        matA.m[12],
+        matA.m[13],
+        matA.m[14]
+    );
+
+    float scaledPos[3] = {scaled[0], scaled[1], scaled[2]};
+    for (int i = 0; i < 3; ++i) {
+        double d = static_cast<double>(scaledPos[i]);
+        mem_00925094(outStream, reinterpret_cast<const char*>(&d), 8);
+    }
+
+    void** childrenBegin = lift_field<void**>(node, 0x1d4);
+    void** childrenEnd = lift_field<void**>(node, 0x1d8);
+    if (childrenBegin > childrenEnd) {
+        mem_00925134();
+    }
+    for (void** it = childrenBegin; it < childrenEnd; ++it) {
+        fn_00576870(self, outStream, frameIndex, *it, matA);
+    }
+}
+} // namespace lift_00576870
