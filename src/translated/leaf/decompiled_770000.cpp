@@ -5122,3 +5122,128 @@ bool __thiscall fn_0077A840(void* self, void* arg)
     return true;
 }
 } // namespace lift_0077A840
+
+// [0x0077AE10] sub_0077AE10 (1056 bytes)
+namespace lift_0077AE10 {
+extern void* ext_00714570(void* self);
+extern void ext_0070E390(void* self, void* arg);
+extern int32_t ext_006D7A90(void* self);
+extern void ext_007275F0(void* self, const char* name);
+extern void ext_007279A0(void* self, const char* str);
+extern void ext_007283B0(void* self);
+extern void ext_00727C80(void* self, int32_t val);
+extern uint8_t ext_00761120(void* self, void* other, uint32_t index);
+extern uintptr_t ext_006DEEC0(void* self);
+extern void ext_00727FE0(void* self, double val);
+extern uint8_t ext_00778800(void* self, void* arg0);
+extern void ext_006D80A0(void* self);
+
+extern const char mem_00AA8E24[];
+extern const char mem_00AA9158[];
+extern const char mem_00AAE350[];
+extern const char mem_00AAE2C0[];
+extern const char mem_00AAE344[];
+extern const char mem_00AAE2AC[];
+extern const char mem_00AAE2B8[];
+extern const char mem_00AAE300[];
+extern const char mem_00AAE33C[];
+extern const char mem_00AAE334[];
+extern const char mem_00AAE2A4[];
+
+// @name serializeMeshAndTransform_0077AE10
+// @class Unknown
+// @summary Serializes mesh metadata, material/display properties, and transformed vertices of `other` to the stream at this+0xAC+4, then delegates to sub_00778800.
+// @field Unknown +0xAC void* field_0xac
+bool fn_0077AE10(void* self, void* other) {
+    alignas(8) unsigned char mat[0x80] = {};
+
+    auto ld = [&mat](std::size_t off) {
+        double d;
+        std::memcpy(&d, mat + off, sizeof d);
+        return d;
+    };
+
+    ext_00714570(mat);
+    ext_0070E390(other, mat);
+
+    if (ext_006D7A90(other) != 0) {
+        auto stream = [&]() -> void* {
+            return static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+        };
+
+        void* s = stream();
+        ext_007275F0(s, mem_00AA8E24);
+        ext_007279A0(s, mem_00AA9158);
+        ext_007283B0(s);
+
+        s = stream();
+        ext_007275F0(s, mem_00AAE350);
+        ext_00727C80(s, 0x64);
+        ext_007283B0(s);
+
+        ext_007275F0(stream(), mem_00AAE2C0);
+        ext_00727C80(stream(), lift_field<int32_t>(other, 0x1C8));
+        ext_00727C80(stream(), lift_field<int32_t>(other, 0x1B8));
+        ext_00727C80(stream(), lift_field<int32_t>(other, 0x1BC));
+        ext_007283B0(stream());
+
+        ext_007275F0(stream(), mem_00AAE344);
+        ext_00761120(self, other, lift_field<uint32_t>(other, 0x1A8));
+        ext_00761120(self, other, lift_field<uint32_t>(other, 0x1AC));
+        ext_007283B0(stream());
+
+        ext_007275F0(stream(), mem_00AAE2AC);
+        ext_00727C80(stream(), lift_field<int32_t>(other, 0x1B0));
+        ext_00727C80(stream(), lift_field<int32_t>(other, 0x1B4));
+        ext_007283B0(stream());
+
+        ext_007275F0(stream(), mem_00AAE2B8);
+        ext_00727C80(stream(), lift_field<int32_t>(other, 0x1B8));
+        ext_00727C80(stream(), lift_field<int32_t>(other, 0x1BC));
+        ext_007283B0(stream());
+
+        ext_007275F0(stream(), mem_00AAE300);
+        ext_00727C80(stream(), static_cast<int32_t>(lift_field<uint8_t>(other, 0x1C0)));
+        ext_00727C80(stream(), static_cast<int32_t>(lift_field<uint8_t>(other, 0x1C1)));
+        ext_007283B0(stream());
+
+        ext_007275F0(stream(), mem_00AAE33C);
+        ext_00727C80(stream(), static_cast<int32_t>(lift_field<uint8_t>(other, 0x1C2)));
+        ext_00727C80(stream(), static_cast<int32_t>(lift_field<uint8_t>(other, 0x1C3)));
+        ext_007283B0(stream());
+
+        ext_007275F0(stream(), mem_00AAE334);
+        ext_00727C80(stream(), static_cast<int32_t>(lift_field<uint8_t>(other, 0x1C4)));
+        ext_00727C80(stream(), static_cast<int32_t>(lift_field<uint8_t>(other, 0x1C5)));
+        ext_007283B0(stream());
+
+        ext_007275F0(stream(), mem_00AAE2A4);
+
+        int32_t count = ext_006D7A90(other);
+        std::size_t byte_off = 0;
+        for (int32_t i = 0; i < count; ++i) {
+            const auto* v = reinterpret_cast<const double*>(ext_006DEEC0(other) + byte_off);
+            double x = v[0];
+            double y = v[1];
+            double z = v[2];
+
+            double rx = ld(0x00) * x + ld(0x20) * y + ld(0x40) * z + ld(0x60);
+            double ry = ld(0x08) * x + ld(0x28) * y + ld(0x48) * z + ld(0x68);
+            double rz = ld(0x10) * x + ld(0x30) * y + ld(0x50) * z + ld(0x70);
+
+            ext_00727FE0(stream(), rx);
+            ext_00727FE0(stream(), ry);
+            ext_00727FE0(stream(), rz);
+
+            byte_off += 0x20;
+            count = ext_006D7A90(other);
+        }
+
+        ext_007283B0(stream());
+        ext_00778800(self, other);
+    }
+
+    ext_006D80A0(mat);
+    return true;
+}
+} // namespace lift_0077AE10
