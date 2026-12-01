@@ -7552,3 +7552,105 @@ int32_t fn_00860A00(uint16_t a1, uint16_t a2, uint16_t a3, uint8_t a4) {
     return static_cast<int32_t>(code);
 }
 } // namespace lift_00860A00
+
+// [0x00861440]
+namespace lift_00861440 {
+extern uint8_t mem_00AB98B8[];
+extern uint32_t mem_00AB9864;
+extern uint32_t mem_00AB98EC;
+extern uint8_t mem_00BC6388[];
+extern uint8_t mem_00BC6389;
+extern uint8_t mem_00AC0590[];
+extern uint16_t mem_00BC667F;
+extern uint16_t mem_00BC6681;
+extern uint16_t mem_00BC6398;
+extern uint16_t mem_00BC639C;
+
+extern int32_t ext_00860670(void);
+extern void ext_00860950(uint8_t, uint16_t, uint16_t, uint16_t, uint8_t);
+extern int32_t ext_0085F7E0(void*, int32_t);
+extern int32_t ext_0085FF80(void*, void*, int32_t);
+extern int32_t ext_0085F750(void*, void*);
+extern void ext_0085E720(void*, int32_t, void*);
+extern void ext_0085F700(void*);
+extern uint32_t ext_0085F740(void*);
+
+// @name sendNetworkRequestAndDecodeStatus
+// @summary Initializes transport, sends a request built from the arguments, waits for a matching 62- or 70-byte reply, copies reply words to the out-pointers, and maps the reply status byte to mem_00AB98EC (0x81-0x9C); returns the status byte or a negative error.
+int32_t fn_00861440(uint32_t arg04, uint32_t arg08, uint32_t arg0c, uint32_t arg10,
+                    uint16_t arg14, uint16_t* arg18, uint16_t* arg1c,
+                    uint32_t arg20, uint16_t arg24) {
+    (void)arg10;
+    (void)arg20;
+
+    mem_00AB98EC = 0;
+    *arg18 = 0;
+    *arg1c = 0;
+
+    if (ext_00860670() == 0) {
+        return -270; // 0xFFFFFEF2
+    }
+
+    ext_00860950(0xec, static_cast<uint16_t>(arg04), static_cast<uint16_t>(arg08), 0,
+                 static_cast<uint8_t>(arg0c));
+    mem_00BC667F = arg24;
+    mem_00BC6681 = arg14;
+
+    int32_t err = ext_0085F7E0(mem_00AB98B8, 1);
+    if (err != 0) {
+        return err;
+    }
+
+    int32_t matched = 0;
+    uint8_t out_info[16]{};
+    while (matched == 0) {
+        int32_t len = ext_0085FF80(mem_00AB98B8, out_info, 1);
+        if (len == 0) {
+            return -1;
+        }
+        if (len == 0x3e || len == 0x46) {
+            if (ext_0085F750(out_info, mem_00AB98B8) != 0) {
+                matched = 1;
+            }
+        }
+    }
+
+    if (mem_00AB9864 != 0) {
+        ext_0085E720(mem_00BC6388, 0x3e, mem_00AC0590);
+    }
+    if (mem_00AB9864 != 0) {
+        ext_0085F700(mem_00BC6388);
+    }
+
+    *arg18 = mem_00BC6398;
+    *arg1c = mem_00BC639C;
+    ext_0085F740(mem_00BC6388);
+
+    uint8_t code = mem_00BC6389;
+    mem_00AB98EC = 0;
+    switch (code) {
+        case 0x01: mem_00AB98EC = 0x81; break;
+        case 0x02: mem_00AB98EC = 0x82; break;
+        case 0x03: mem_00AB98EC = 0x83; break;
+        case 0x04: mem_00AB98EC = 0x84; break;
+        case 0x05: mem_00AB98EC = 0x85; break;
+        case 0x06: mem_00AB98EC = 0x86; break;
+        case 0x07: mem_00AB98EC = 0x87; break;
+        case 0x08: mem_00AB98EC = 0x88; break;
+        case 0x09: mem_00AB98EC = 0x89; break;
+        case 0x0a: mem_00AB98EC = 0x8a; break;
+        case 0x0b: mem_00AB98EC = 0x0a; break;
+        case 0x0c: mem_00AB98EC = 0x8c; break;
+        case 0x0d: mem_00AB98EC = 0x8d; break;
+        case 0x0e: mem_00AB98EC = 0x8e; break;
+        case 0x0f: mem_00AB98EC = 0x94; break;
+        case 0x10: mem_00AB98EC = 0x98; break;
+        case 0x11: mem_00AB98EC = 0x99; break;
+        case 0x12: mem_00AB98EC = 0x9b; break;
+        case 0x13: mem_00AB98EC = 0x9c; break;
+        default: break;
+    }
+
+    return static_cast<int32_t>(code);
+}
+} // namespace lift_00861440
