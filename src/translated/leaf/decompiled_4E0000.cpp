@@ -8331,3 +8331,129 @@ void fn_004E4E40(void* self) {
     ext_004E4690(obj);
 }
 } // namespace lift_004E4E40
+
+// [0x004E4350]
+namespace lift_004E4350 {
+extern uint32_t mem_00925134;
+    extern uint32_t mem_00B40640;
+
+    uint32_t __thiscall ext_004E3140(uint32_t this_ptr, uint32_t out_iter, uint32_t first_cont, uint32_t first_ptr, uint32_t last_cont, uint32_t last_ptr);
+    void* __thiscall ext_005A0FF0(void* self, const void* arg0);
+    void __thiscall ext_0067E820(float* self, const float* rhs);
+    float* __thiscall ext_004875A0(const float* self, float* out, const float* rhs);
+    void __thiscall ext_0067E990(float* self, const float* rhs);
+    void __fastcall ext_00484F20(void* self, int edx_unused, const void* value);
+    void ext_005E12D0(void* self);
+
+// @name sub_004E4350
+// @summary Clears the cached vec4 list, updates transforms for each item in the 0x68-byte array, and forwards to child objects.
+// @field Self +0x04 uint32_t vec1_begin
+// @field Self +0x08 uint32_t vec1_end
+// @field Self +0x10 uint8_t[12] vec2
+// @field Self +0x2C float field_0x2c
+// @field Self +0x160 uint8_t field_0x160
+// @field Self +0x164 float[16] field_0x164
+// @field Self +0x1A4 void* child_0x1a4
+// @field Self +0x1A8 void* child_0x1a8
+extern void __thiscall fn_004E4350(void* self, void* arg0, uint32_t arg1) {
+    auto* base = static_cast<uint8_t*>(self);
+    auto invalid_param = reinterpret_cast<void(__cdecl*)()>(mem_00925134);
+
+    uint32_t vec2_addr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x10));
+    uint32_t vec2_end = lift_field<uint32_t>(base, 0x18);
+    if (lift_field<uint32_t>(base, 0x14) > vec2_end) {
+        invalid_param();
+    }
+    uint32_t vec2_begin = lift_field<uint32_t>(base, 0x14);
+    if (vec2_begin > lift_field<uint32_t>(base, 0x18)) {
+        invalid_param();
+    }
+    uint32_t out_iter[2] = {0, 0};
+    ext_004E3140(vec2_addr, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(out_iter)), vec2_addr, vec2_begin, vec2_addr, vec2_end);
+
+    lift_field<float>(base, 0x2c) = 0.0f;
+
+    uint32_t it = lift_field<uint32_t>(base, 0x04);
+    if (it > lift_field<uint32_t>(base, 0x08)) {
+        invalid_param();
+    }
+
+    while (true) {
+        uint32_t end = lift_field<uint32_t>(base, 0x08);
+        if (lift_field<uint32_t>(base, 0x04) > end) {
+            invalid_param();
+        }
+        if (it == end) {
+            break;
+        }
+        if (it >= lift_field<uint32_t>(base, 0x08)) {
+            invalid_param();
+        }
+
+        uint8_t* item = *reinterpret_cast<uint8_t**>(it);
+        void* ctx = lift_field<void*>(arg0, 0x168);
+        uint8_t* found = static_cast<uint8_t*>(ext_005A0FF0(ctx, item + 0x20));
+
+        if (found != nullptr) {
+            uint8_t* obj_if = found + 0x04;
+            using GetMatFn = const float*(__thiscall*)(void*, uint32_t);
+            auto vtable_0xc = [](void* p) {
+                return (*reinterpret_cast<GetMatFn**>(p))[3];
+            };
+
+            float mat_buf[16];
+            std::memcpy(mat_buf, vtable_0xc(obj_if)(obj_if, arg1), sizeof(mat_buf));
+
+            uint8_t* sub_obj = lift_field<uint8_t*>(found, 0x180);
+            if (sub_obj != nullptr) {
+                uint8_t* sub_if = sub_obj + 0x04;
+                std::memcpy(mat_buf, vtable_0xc(sub_if)(sub_if, arg1), sizeof(mat_buf));
+                const float* rhs = vtable_0xc(obj_if)(obj_if, arg1);
+                ext_0067E820(mat_buf, rhs);
+            }
+
+            using GetMat0Fn = const float*(__thiscall*)(void*);
+            const float* mat_2c = (*reinterpret_cast<GetMat0Fn**>(obj_if))[0x2c / 4](obj_if);
+            uint8_t* other_if = lift_field<uint8_t*>(found, 0x17c) + 0x04;
+            const float* other_mat = vtable_0xc(other_if)(other_if, arg1);
+
+            float tmp_mat[16];
+            const float* mul_res = ext_004875A0(other_mat, tmp_mat, mat_2c);
+            ext_0067E990(mat_buf, mul_res);
+
+            float vec4[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+            if (it >= lift_field<uint32_t>(base, 0x08)) {
+                invalid_param();
+            }
+            void* target = lift_field<void*>(*reinterpret_cast<uint8_t**>(it), 0x40);
+            using ApplyFn = void(__thiscall*)(void*, float*, const float*);
+            (*reinterpret_cast<ApplyFn**>(target))[0x7c / 4](target, vec4, mat_buf);
+
+            ext_00484F20(base + 0x10, 0, vec4);
+        }
+
+        if (it >= lift_field<uint32_t>(base, 0x08)) {
+            invalid_param();
+        }
+        it += 0x68;
+    }
+
+    if (lift_field<uint8_t>(base, 0x160) != 0) {
+        uint8_t* ctx = lift_field<uint8_t*>(arg0, 0x168);
+        uint8_t* helper = lift_field<uint8_t*>(ctx, 0x38c);
+        uint8_t* helper_if = helper + 0x04;
+        using GetMatGlobalFn = const float*(__thiscall*)(void*, uint32_t);
+        const float* gmat = (*reinterpret_cast<GetMatGlobalFn**>(helper_if))[0x14 / 4](helper_if, mem_00B40640);
+        std::memcpy(base + 0x164, gmat, 64);
+    }
+
+    void* child1 = lift_field<void*>(base, 0x1a4);
+    if (child1 != nullptr) {
+        ext_005E12D0(child1);
+    }
+    void* child2 = lift_field<void*>(base, 0x1a8);
+    if (child2 != nullptr) {
+        ext_005E12D0(child2);
+    }
+}
+} // namespace lift_004E4350
