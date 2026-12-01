@@ -7113,3 +7113,61 @@ void fn_00452DF0(void* self) {
     ext_00452830(self);
 }
 } // namespace lift_00452DF0
+
+// [0x00452D30] sub_00452D30 (182 bytes)
+namespace lift_00452D30 {
+// Known callee 0x004512C0: Unknown::findEntryByKeyString
+extern void* __thiscall ext_004512C0(void* self, void* arg);
+// Known callee 0x00452830: Unknown::refreshControlEnableStates (tail-called, this in ECX)
+extern void __fastcall ext_00452830(void* self);
+// USER32!SendMessageA IAT slot
+extern int mem_00925694;
+
+typedef intptr_t(__stdcall* SendMessageAFn)(void* hwnd, UINT msg, uintptr_t wparam, intptr_t lparam);
+
+static inline intptr_t send_message(void* hwnd, UINT msg, uintptr_t wparam, intptr_t lparam) {
+    return (*reinterpret_cast<SendMessageAFn*>(&mem_00925694))(hwnd, msg, wparam, lparam);
+}
+
+static inline void* field_ptr_hwnd_0x61C(void* self) {
+    return *reinterpret_cast<void**>(static_cast<unsigned char*>(self) + 0x61C);
+}
+
+static inline void* field_ptr_hwnd_0x5B8(void* self) {
+    return *reinterpret_cast<void**>(static_cast<unsigned char*>(self) + 0x5B8);
+}
+
+// @name Unknown::updateChildStatesFromMessages_00452D30
+// @class Unknown
+// @summary Sends window messages to a dialog control pair to fetch an enable state, locates the matching entry via findEntryByKeyString, then walks the child control list updating focus/enable flags before tail-calling refreshControlEnableStates.
+// @field Unknown +0x5B8 void* field_0x5B8
+// @field Unknown +0x61C void* field_0x61C
+void fn_00452D30(void* self) {
+    intptr_t r1 = send_message(field_ptr_hwnd_0x61C(self), 0x188, 0, 0);
+    intptr_t r2 = send_message(field_ptr_hwnd_0x61C(self), 0x199, static_cast<uintptr_t>(r1), 0);
+
+    if (r2 != 0) {
+        void* found = ext_004512C0(self, reinterpret_cast<void*>(r2));
+        if (found != nullptr) {
+            int32_t count = static_cast<int32_t>(send_message(field_ptr_hwnd_0x5B8(self), 0x18B, 0, 0)) - 1;
+            if (count >= 0) {
+                int32_t i = 0;
+                for (;;) {
+                    intptr_t r = send_message(field_ptr_hwnd_0x5B8(self), 0x199, static_cast<uintptr_t>(i), 0);
+                    if (reinterpret_cast<void*>(r) == found) {
+                        send_message(field_ptr_hwnd_0x5B8(self), 0x186, static_cast<uintptr_t>(i), 0);
+                        break;
+                    }
+                    ++i;
+                    count = static_cast<int32_t>(send_message(field_ptr_hwnd_0x5B8(self), 0x18B, 0, 0)) - 1;
+                    if (i > count) {
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
+    ext_00452830(self);
+}
+} // namespace lift_00452D30
