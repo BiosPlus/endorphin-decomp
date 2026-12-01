@@ -11,7 +11,10 @@ struct TiffContext_Fields {
     // +0x0   uint32_t                 field_0x00  (evidence: 0x007B06F0, 0x007BAA40)
     // +0xC   uint8_t                  flags  (evidence: 0x007B06F0, 0x007BAA40)
     // +0xD   uint8_t                  flagsHi  (evidence: 0x007B06F0)
-    // +0x150 uint16_t                 field_0x150  (evidence: 0x007B09C0)
+    // +0x150 uint16_t                 byte_order  (evidence: 0x007B0A40) // CONFLICT: multiple definitions at +0x150
+    // +0x150 uint16_t                 field_0x150  (evidence: 0x007B09C0) // CONFLICT: multiple definitions at +0x150
+    // +0x15C uint32_t*                shift_table  (evidence: 0x007B0A40)
+    // +0x160 uint32_t*                mask_table  (evidence: 0x007B0A40)
     // +0x174 uint32_t                 dataOffset  (evidence: 0x007BAA40)
     // +0x1E8 uint32_t                 field_0x1e8  (evidence: 0x007B06F0)
     // +0x1EC uint32_t                 field_0x1ec  (evidence: 0x007B06F0)

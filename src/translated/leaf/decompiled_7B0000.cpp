@@ -8714,3 +8714,198 @@ int fn_007BE660(void* self, uint8_t* dst, int32_t count) {
 
 } // namespace lift_007BE660
 } // namespace lift_007BE660
+
+// [0x007B0A40]
+namespace lift_007B0A40 {
+// @name TIFFFetchNormalTag
+// @summary Fetches a normal TIFF directory tag entry and sets the corresponding field on the TIFF context.
+// @field TiffContext +0x150 uint16_t byte_order
+// @field TiffContext +0x15c uint32_t* shift_table
+// @field TiffContext +0x160 uint32_t* mask_table
+// @field TiffDirEntry +0x00 uint16_t tag
+// @field TiffDirEntry +0x02 uint16_t type
+// @field TiffDirEntry +0x04 uint32_t count
+// @field TiffDirEntry +0x08 uint32_t value_offset
+// @field TiffFieldInfo +0x08 uint32_t field_type
+// @field TiffFieldInfo +0x0f uint8_t pass_count
+
+
+void* ext_007AF5E0(void* a1, uint32_t a2);
+void* ext_007B04C0(void* a1, uint32_t size, uint32_t arg3);
+uint32_t ext_007B08E0(void* ctx, void* entry, void* buf);
+uint32_t ext_007B09C0(void* ctx, void* entry, void* out);
+uint32_t ext_007B10D0(void* ctx, void* entry, void* out);
+uint32_t ext_007B1030(void* ctx, void* entry, void* out);
+uint32_t ext_007B1110(void* ctx, void* entry, void* out);
+uint32_t ext_007B0E70(void* ctx, void* entry, void* out);
+uint32_t ext_00798FF0(void* ctx, ...);
+uint32_t ext_0079AF50(void* hMem);
+uint32_t ext_007B06A0(void* a1, void* a2, uint32_t a3);
+float ext_007B0FC0(void* a, void* b);
+float ext_007B0ED0(void* a1, void* a2);
+
+uint32_t fn_007B0A40(void* ctx, void* entry) {
+    uint16_t tag = lift_field<uint16_t>(entry, 0x00);
+    void* field_info = ext_007AF5E0(ctx, tag);
+    uint32_t count = lift_field<uint32_t>(entry, 0x04);
+    uint32_t result = 0;
+
+    if (count > 1) {
+        uint16_t type = lift_field<uint16_t>(entry, 0x02);
+        void* buf = nullptr;
+        uint32_t ok = 0;
+
+        switch (type) {
+            case 1:  // BYTE
+            case 6:  // SBYTE
+                buf = ext_007B04C0(ctx, count * 2, 0x009993FC);
+                if (buf != nullptr) {
+                    ok = ext_007B08E0(ctx, entry, buf);
+                }
+                break;
+            case 2:  // ASCII
+                buf = ext_007B04C0(ctx, count + 1, 0x009993FC);
+                if (buf != nullptr) {
+                    ok = ext_007B0E70(ctx, entry, buf);
+                    if (ok != 0) {
+                        static_cast<uint8_t*>(buf)[count] = 0;
+                    }
+                }
+                break;
+            case 3:  // SHORT
+            case 8:  // SSHORT
+                buf = ext_007B04C0(ctx, count * 2, 0x009993FC);
+                if (buf != nullptr) {
+                    ok = ext_007B09C0(ctx, entry, buf);
+                }
+                break;
+            case 4:  // LONG
+            case 9:  // SLONG
+                buf = ext_007B04C0(ctx, count << 2, 0x009993FC);
+                if (buf != nullptr) {
+                    ok = ext_007B10D0(ctx, entry, buf);
+                }
+                break;
+            case 5:   // RATIONAL
+            case 10:  // SRATIONAL
+                buf = ext_007B04C0(ctx, count * 4, 0x009993FC);
+                if (buf != nullptr) {
+                    ok = ext_007B1030(ctx, entry, buf);
+                }
+                break;
+            case 11:  // FLOAT
+                buf = ext_007B04C0(ctx, count * 4, 0x009993FC);
+                if (buf != nullptr) {
+                    ok = ext_007B10D0(ctx, entry, buf);
+                }
+                break;
+            case 12:  // DOUBLE
+                buf = ext_007B04C0(ctx, count << 3, 0x009993FC);
+                if (buf != nullptr) {
+                    ok = ext_007B1110(ctx, entry, buf);
+                }
+                break;
+            default:
+                return 0;
+        }
+
+        if (ok != 0) {
+            uint8_t pass_count = lift_field<uint8_t>(field_info, 0x0F);
+            if (pass_count != 0) {
+                result = ext_00798FF0(ctx, tag, lift_field<uint32_t>(entry, 0x04), buf);
+            } else {
+                result = ext_00798FF0(ctx, tag, buf);
+            }
+        }
+
+        if (buf != nullptr) {
+            ext_0079AF50(buf);
+        }
+        return result;
+    }
+
+    if (ext_007B06A0(ctx, entry, 1) == 0) {
+        return 0;
+    }
+
+    uint16_t type = lift_field<uint16_t>(entry, 0x02);
+    switch (type) {
+        case 1:  // BYTE
+        case 3:  // SHORT
+        case 4:  // LONG
+        case 6:  // SBYTE
+        case 8:  // SSHORT
+        case 9:  // SLONG
+        {
+            uint32_t field_type = lift_field<uint32_t>(field_info, 0x08);
+            uint32_t val = 0;
+            uint16_t byte_order = lift_field<uint16_t>(ctx, 0x150);
+            uint32_t* mask_table = lift_field<uint32_t*>(ctx, 0x160);
+            if (field_type == 4 || field_type == 9) {
+                if (byte_order == 0x4D4D) {
+                    uint32_t* shift_table = lift_field<uint32_t*>(ctx, 0x15C);
+                    uint32_t shift = shift_table[type];
+                    val = (lift_field<uint32_t>(entry, 0x08) >> shift) & mask_table[type];
+                } else {
+                    val = mask_table[type] & lift_field<uint32_t>(entry, 0x08);
+                }
+                if (lift_field<uint8_t>(field_info, 0x0F) != 0) {
+                    return ext_00798FF0(ctx, tag, 1, &val);
+                }
+                return ext_00798FF0(ctx, tag, val);
+            } else {
+                if (byte_order == 0x4D4D) {
+                    uint32_t* shift_table = lift_field<uint32_t*>(ctx, 0x15C);
+                    uint32_t shift = shift_table[type];
+                    uint16_t masked = static_cast<uint16_t>(
+                        (lift_field<uint32_t>(entry, 0x08) >> shift) & mask_table[type]);
+                    val = masked;
+                } else {
+                    uint16_t masked = static_cast<uint16_t>(
+                        mask_table[type] & lift_field<uint16_t>(entry, 0x08));
+                    val = masked;
+                }
+                if (lift_field<uint8_t>(field_info, 0x0F) != 0) {
+                    return ext_00798FF0(ctx, tag, 1, &val);
+                }
+                return ext_00798FF0(ctx, tag, val & 0xFFFF);
+            }
+        }
+        case 2:  // ASCII
+        {
+            uint32_t buf_val = 0;
+            if (ext_007B0E70(ctx, entry, &buf_val) != 0) {
+                reinterpret_cast<uint8_t*>(&buf_val)[1] = 0;
+                return ext_00798FF0(ctx, tag, &buf_val);
+            }
+            return 0;
+        }
+        case 5:   // RATIONAL
+        case 10:  // SRATIONAL
+        case 11:  // FLOAT
+        {
+            float fval = (type == 11) ? ext_007B0FC0(ctx, entry) : ext_007B0ED0(ctx, entry);
+            if (lift_field<uint8_t>(field_info, 0x0F) != 0) {
+                return ext_00798FF0(ctx, tag, 1, &fval);
+            }
+            return ext_00798FF0(ctx, tag, static_cast<double>(fval));
+        }
+        case 12:  // DOUBLE
+        {
+            uint32_t dwords[2] = {0, 0};
+            if (ext_007B1110(ctx, entry, dwords) != 0) {
+                uint32_t set_ok;
+                if (lift_field<uint8_t>(field_info, 0x0F) != 0) {
+                    set_ok = ext_00798FF0(ctx, tag, 1, dwords);
+                } else {
+                    set_ok = ext_00798FF0(ctx, tag, dwords[0], dwords[1]);
+                }
+                return set_ok != 0 ? 1 : 0;
+            }
+            return 0;
+        }
+        default:
+            return 0;
+    }
+}
+} // namespace lift_007B0A40
