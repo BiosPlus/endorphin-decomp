@@ -8535,3 +8535,267 @@ int32_t __thiscall fn_007DE210(void* self, void* arg0, uint32_t arg1, uint32_t a
     return idx;
 }
 } // namespace lift_007DE210
+
+// [0x007D3EA0] sub_007D3EA0 (1963 bytes)
+namespace lift_007D3EA0 {
+// Known callee 0x007CE490: Unknown::fillStridedTables_007CE490 (row, self, src)
+extern void ext_007CE490(int32_t row, void* self, const void* src);
+// Known callee 0x007D3A50: Unknown::setupConstraintRows_007D3A50
+extern void ext_007D3A50(void* self, const void* matA, const void* matB, const float* vecA, const float* vecB, int32_t flag, const void* src);
+// Known callee 0x007CD880: quaternionMultiply (a, b, out) - out = a * b
+extern void ext_007CD880(const float* a, const float* b, float* out);
+// Known callee 0x007CD900: BuildSignedPermutedMatrix3x4_007CD900 (src, dst)
+extern void ext_007CD900(const float* src, float* dst);
+// Known callee 0x007CD960: QuaternionToMatrix3x4 (src, dst) - returns dst
+extern void* ext_007CD960(const float* src, float* dst);
+// Known callee 0x007CD9D0: MatrixRowDotProducts_007CD9D0 (m, n, r, a, b, out)
+extern void ext_007CD9D0(int32_t m, int32_t n, int32_t r, const float* a, const float* b, float* out);
+// Known callee 0x007CDC00: sub_007CDC00 (self, count)
+extern void ext_007CDC00(void* self, uint32_t count);
+extern double mem_00993828;
+
+static inline void* ptrOf(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+// @name Unknown::buildConstraintRows_007D3EA0
+// @class Unknown
+// @summary Fills six strided rows of self's table from src, builds constraint quaternions/matrices from objs[src->b4] and objs[src->b8] (gated by src flags), runs matrix dot-products and scale-and-store passes into self's 64-byte row records, then calls ext_007CDC00(self, 6).
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 int32_t field_0x04
+// @field Unknown +0x1c uint32_t field_0x1c
+// @field Unknown +0x20 int32_t field_0x20
+// @field Unknown +0x28 uint32_t field_0x28
+// @field Unknown +0x2c int32_t field_0x2c
+// @field Unknown +0x34 uint32_t field_0x34
+// @field Unknown +0x38 int32_t field_0x38
+// @field Unknown +0x40 uint32_t field_0x40
+// @field Unknown +0x44 int32_t field_0x44
+// @field Unknown +0x58 uint32_t field_0x58
+// @field Unknown +0x5c int32_t field_0x5c
+// @field ConstraintSource +0xb4 int32_t field_0xb4
+// @field ConstraintSource +0xb8 int32_t field_0xb8
+// @field ConstraintSource +0xec float vecA0
+// @field ConstraintSource +0x12c float vecB0
+// @field ConstraintSource +0x160 float quatA_x
+// @field ConstraintSource +0x170 int32_t field_0x170
+// @field ConstraintSource +0x174 float quatB_x
+// @field ConstraintSource +0x178 float quatB_y
+// @field ConstraintSource +0x17c float quatB_z
+// @field ConstraintSource +0x180 float quatB_w
+// @field ConstraintSource +0x184 int32_t field_0x184
+// @field ConstraintSource +0x1a4 float quatC_x
+// @field ConstraintSource +0x1b4 float vecC0
+// @field ConstraintSource +0x1c0 float vecD0
+// @field ConstraintSource +0x1cc float vecE0
+// @field ConstraintObject +0xd0 float quat_x
+// @field ConstraintObject +0xd4 float quat_y
+// @field ConstraintObject +0xd8 float quat_z
+// @field ConstraintObject +0xdc float quat_w
+// @field ConstraintRow +0x00 float field_0x00
+// @field ConstraintRow +0x04 float field_0x04
+// @field ConstraintRow +0x08 float field_0x08
+// @field ConstraintRow +0x10 float field_0x10
+// @field ConstraintRow +0x14 float field_0x14
+// @field ConstraintRow +0x18 float field_0x18
+// @field ConstraintRow +0x20 float field_0x20
+// @field ConstraintRow +0x24 float field_0x24
+// @field ConstraintRow +0x28 float field_0x28
+// @field ConstraintRow +0x30 float field_0x30
+// @field ConstraintRow +0x34 float field_0x34
+// @field ConstraintRow +0x38 float field_0x38
+// @field ConstraintRow +0xd0 float field_0xd0
+// @field ConstraintRow +0xd4 float field_0xd4
+// @field ConstraintRow +0xd8 float field_0xd8
+// @field ConstraintRow +0xf0 float field_0xf0
+// @field ConstraintRow +0xf4 float field_0xf4
+// @field ConstraintRow +0xf8 float field_0xf8
+void fn_007D3EA0(void* self, const void* src, void* rows, void* objs) {
+    // Stack frame of the original (0xd4 bytes of float/vector scratch).
+    alignas(16) uint8_t frame[0xd4];
+    const float half = static_cast<float>(mem_00993828);
+
+    auto fl = [&](uint32_t off) -> float* { return reinterpret_cast<float*>(frame + off); };
+    auto srcB = [&](uint32_t off) -> const uint8_t* { return static_cast<const uint8_t*>(src) + off; };
+    auto srcF = [&](uint32_t off) -> const float* { return reinterpret_cast<const float*>(srcB(off)); };
+    auto srcI = [&](uint32_t off) -> int32_t { return lift_field<int32_t>(src, off); };
+    auto selfU = [&](ptrdiff_t off) -> uint32_t { return lift_field<uint32_t>(self, off); };
+    auto selfI = [&](ptrdiff_t off) -> int32_t { return lift_field<int32_t>(self, off); };
+    auto objAt = [&](int32_t idx) -> uint8_t* {
+        return static_cast<uint8_t*>(ptrOf(lift_field<uint32_t>(objs, 4 * static_cast<ptrdiff_t>(idx))));
+    };
+    auto rowAt = [&](int32_t idx) -> uint8_t* {
+        return static_cast<uint8_t*>(rows) + static_cast<ptrdiff_t>(idx) * 64;
+    };
+    // self->[0] base + (self->[4] + j) * 64
+    auto recAt = [&](int32_t j) -> uint8_t* {
+        return static_cast<uint8_t*>(ptrOf(selfU(0))) + static_cast<ptrdiff_t>(selfI(4) + j) * 64;
+    };
+
+    // Six strided row fills.
+    for (int32_t row = 0; row < 6; ++row) {
+        ext_007CE490(row, self, src);
+    }
+
+    // Record (src->b4, src->b8) into self's int pair table at self->0x58, index self->0x5c.
+    {
+        const int32_t idx = selfI(0x5c);
+        auto* tbl = reinterpret_cast<int32_t*>(ptrOf(selfU(0x58)));
+        tbl[2 * idx] = srcI(0xb4);
+        tbl[2 * idx + 1] = srcI(0xb8);
+    }
+
+    const int32_t b4 = srcI(0xb4);
+    const int32_t b8 = srcI(0xb8);
+
+    ext_007D3A50(self,
+                 rowAt(b4),
+                 rowAt(b8),
+                 reinterpret_cast<const float*>(srcB(0xec)),
+                 reinterpret_cast<const float*>(srcB(0x12c)),
+                 (b8 != -1) ? 1 : 0,
+                 src);
+
+    // Quaternion of objs[b4] (at +0xd0) into frame[0x00..0x0c].
+    float* qB4 = reinterpret_cast<float*>(objAt(b4) + 0xd0);
+    if (srcI(0x170) != 0) {
+        ext_007CD880(srcF(0x160), qB4, fl(0x00));
+    } else {
+        for (int k = 0; k < 4; ++k) {
+            *fl(static_cast<uint32_t>(4 * k)) = qB4[k];
+        }
+    }
+    ext_007CD900(fl(0x00), fl(0xa4));
+
+    const float* in960 = nullptr;
+    if (b8 == -1) {
+        // Path B
+        if (srcI(0x170) != 0) {
+            ext_007CD880(srcF(0x160), qB4, fl(0x00));
+        } else {
+            for (int k = 0; k < 4; ++k) {
+                *fl(static_cast<uint32_t>(4 * k)) = qB4[k];
+            }
+        }
+        in960 = srcF(0x1a4);
+    } else if (srcI(0x184) == 0) {
+        // Path C
+        uint8_t* ob8 = objAt(b8);
+        *fl(0x10) = lift_field<float>(ob8, 0xd0);
+        *fl(0x14) = -lift_field<float>(ob8, 0xd4);
+        *fl(0x18) = -lift_field<float>(ob8, 0xd8);
+        *fl(0x1c) = -lift_field<float>(ob8, 0xdc);
+        ext_007CD880(qB4, fl(0x10), fl(0x00));
+        ext_007CD880(srcF(0x1a4), reinterpret_cast<float*>(ob8 + 0xd0), fl(0x30));
+        in960 = fl(0x30);
+    } else {
+        // Path D
+        uint8_t* ob8 = objAt(b8);
+        *fl(0x00) = lift_field<float>(ob8, 0xd0);
+        *fl(0x04) = -lift_field<float>(ob8, 0xd4);
+        *fl(0x08) = -lift_field<float>(ob8, 0xd8);
+        *fl(0x0c) = -lift_field<float>(ob8, 0xdc);
+        *fl(0x10) = lift_field<float>(src, 0x174);
+        *fl(0x14) = -lift_field<float>(src, 0x178);
+        *fl(0x18) = -lift_field<float>(src, 0x17c);
+        *fl(0x1c) = -lift_field<float>(src, 0x180);
+        ext_007CD880(srcF(0x1a4), srcF(0x174), fl(0x20));
+        ext_007CD880(fl(0x20), reinterpret_cast<float*>(ob8 + 0xd0), fl(0x30));
+        ext_007CD880(srcF(0x160), qB4, fl(0x20));
+        ext_007CD880(fl(0x20), fl(0x00), fl(0x94));
+        ext_007CD880(fl(0x94), fl(0x10), fl(0x00));
+        in960 = fl(0x30);
+    }
+
+    ext_007CD960(in960, fl(0x64));
+    ext_007CD9D0(3, 3, 4, fl(0x64), fl(0xa4), fl(0x40));
+    for (int n = 0; n < 9; ++n) {
+        *fl(static_cast<uint32_t>(0x40 + 4 * n)) *= half;
+    }
+
+    // Positive store: rec(j)+0xd0/0xd4/0xd8 for j = self[4] + i.
+    for (int i = 0; i < 3; ++i) {
+        uint8_t* rec = recAt(i);
+        lift_field<float>(rec, 0xd0) = *fl(static_cast<uint32_t>(0x40 + 12 * i));
+        lift_field<float>(rec, 0xd4) = *fl(static_cast<uint32_t>(0x44 + 12 * i));
+        lift_field<float>(rec, 0xd8) = *fl(static_cast<uint32_t>(0x48 + 12 * i));
+    }
+
+    if (b8 != -1) {
+        // Negated store: rec(j)+0xf0/0xf4/0xf8.
+        for (int i = 0; i < 3; ++i) {
+            uint8_t* rec = recAt(i);
+            lift_field<float>(rec, 0xf0) = -*fl(static_cast<uint32_t>(0x40 + 12 * i));
+            lift_field<float>(rec, 0xf4) = -*fl(static_cast<uint32_t>(0x44 + 12 * i));
+            lift_field<float>(rec, 0xf8) = -*fl(static_cast<uint32_t>(0x48 + 12 * i));
+        }
+    }
+
+    ext_007CD960(srcF(0x1a4), fl(0x64));
+    ext_007CD9D0(1, 3, 4, fl(0x64), fl(0x00), fl(0x10));
+
+    // self->0x28[v+3..v+5] = frame[0x10..0x18]
+    {
+        const int32_t v = selfI(0x2c);
+        auto* arr28 = reinterpret_cast<float*>(ptrOf(selfU(0x28)));
+        arr28[v + 3] = *fl(0x10);
+        arr28[v + 4] = *fl(0x14);
+        arr28[v + 5] = *fl(0x18);
+    }
+
+    ext_007CD900(fl(0x00), fl(0xa4));
+    ext_007CD9D0(3, 3, 4, fl(0x64), fl(0xa4), fl(0x40));
+
+    const int32_t v2 = selfI(0x20);
+    const int32_t x = v2 + 3;
+    auto* arr1c = reinterpret_cast<float*>(ptrOf(selfU(0x1c)));
+    ext_007CD9D0(1, 3, 3, fl(0x40), srcF(0x1b4), &arr1c[x]);
+    arr1c[x] *= half;
+    arr1c[x + 1] *= half;
+    arr1c[x + 2] *= half;
+
+    // Two 3-iteration loops over src float vectors b1cc[] and b1c0[].
+    const int32_t v = selfI(0x2c);
+    const int32_t self38 = selfI(0x38);
+    const int32_t self44 = selfI(0x44);
+    auto* arr34 = reinterpret_cast<float*>(ptrOf(selfU(0x34)));
+    auto* arr40 = reinterpret_cast<float*>(ptrOf(selfU(0x40)));
+    auto* arr28 = reinterpret_cast<float*>(ptrOf(selfU(0x28)));
+    const float* b1cc = srcF(0x1cc);
+    const float* b1c0 = srcF(0x1c0);
+
+    for (int j = 0; j < 3; ++j) {
+        const float b = b1cc[j];
+        arr34[self38 + j] = -b;
+        arr40[self44 + j] = b;
+        if (arr40[self44 + j] == 0.0f) {
+            arr28[v + j] = 0.0f;
+            uint8_t* rec = recAt(j);
+            lift_field<float>(rec, 0x00) = 0.0f;
+            if (b8 != -1) lift_field<float>(rec, 0x20) = 0.0f;
+            lift_field<float>(rec, 0x04) = 0.0f;
+            if (b8 != -1) lift_field<float>(rec, 0x24) = 0.0f;
+            lift_field<float>(rec, 0x08) = 0.0f;
+            if (b8 != -1) lift_field<float>(rec, 0x28) = 0.0f;
+        }
+    }
+
+    for (int j = 3; j < 6; ++j) {
+        const float b = b1c0[j - 3];
+        arr34[self38 + j] = -b;
+        arr40[self44 + j] = b;
+        if (arr40[self44 + j] == 0.0f) {
+            arr28[v + j] = 0.0f;
+            uint8_t* rec = recAt(j);
+            lift_field<float>(rec, 0x10) = 0.0f;
+            if (b8 != -1) lift_field<float>(rec, 0x30) = 0.0f;
+            lift_field<float>(rec, 0x14) = 0.0f;
+            if (b8 != -1) lift_field<float>(rec, 0x34) = 0.0f;
+            lift_field<float>(rec, 0x18) = 0.0f;
+            if (b8 != -1) lift_field<float>(rec, 0x38) = 0.0f;
+        }
+    }
+
+    ext_007CDC00(self, 6);
+}
+} // namespace lift_007D3EA0
