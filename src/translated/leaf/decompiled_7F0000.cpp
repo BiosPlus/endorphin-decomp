@@ -2808,3 +2808,43 @@ void sub_007F3F00(
     }
 }
 } // namespace lift_007F3F00
+
+// [0x007F3440] sub_007F3440 (635 bytes)
+namespace lift_007F3440 {
+// @name ComponentSelect_007F3440
+// @summary Scans count groups of 4 floats and reports the index of the group and the component with the largest |p| that beats the running best, using q/r/a tie tests on the sign of p.
+// @class none
+void fn_007F3440(int* out0, int* out1, const float* p, int count, int unused_14,
+                 const float* q, int unused_1c, int unused_20,
+                 const float* r, int unused_28, int unused_2c,
+                 const float* a, int unused_34, int unused_38, float best) {
+    (void)unused_14; (void)unused_1c; (void)unused_20; (void)unused_28;
+    (void)unused_2c; (void)unused_34; (void)unused_38;
+
+    int idx = -1;
+    int comp = -1;
+    const int n = count / 4;
+    for (int i = 0; i < n; ++i) {
+        for (int k = 0; k < 4; ++k) {
+            const int j = 4 * i + k;
+            const float v = p[j];
+            const float av = std::fabs(v);
+            if (best < av) {
+                bool upd = false;
+                if (0.0f < v) {
+                    upd = r[j] < q[j];
+                } else if (v < 0.0f) {
+                    upd = a[j] > q[j];
+                }
+                if (upd) {
+                    best = av;
+                    comp = k;
+                    idx = i;
+                }
+            }
+        }
+    }
+    *out0 = idx;
+    *out1 = comp;
+}
+} // namespace lift_007F3440
