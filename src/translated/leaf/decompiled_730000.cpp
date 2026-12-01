@@ -3864,3 +3864,149 @@ extern bool __thiscall fn_007385E0(void* self, void* target) {
     return true;
 }
 } // namespace lift_007385E0
+
+// [0x00738CB0]
+namespace lift_00738CB0 {
+// @name Unknown::loadAttributes_00738CB0
+// @class Unknown
+// @summary Loads six attribute option arrays from the +0xAC subobject, iterates over entries and sub-entries, and populates matching records in the target container.
+// @field Unknown +0xAC void* m_subobject
+
+
+void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+void __thiscall ext_006D2160(void* self);
+bool __thiscall ext_007391F0(void* self, void* container);
+bool __thiscall ext_007393E0(void* self, void* container);
+bool __thiscall ext_00739640(void* self, void* container);
+bool __thiscall ext_00739E90(void* self, void* container);
+bool __thiscall ext_00739970(void* self, void* outArray);
+bool __thiscall ext_00739C00(void* self, void* container);
+bool __thiscall ext_00726770(void* self, uint32_t key);
+int32_t __thiscall ext_00726AE0(void* self);
+bool __thiscall ext_00726860(void* self);
+void* __thiscall ext_006FDF70(void* self, int32_t key);
+void* __thiscall ext_006FDE80(void* self);
+uint32_t __thiscall ext_00726AA0(void* self, uint32_t key, uint32_t defaultValue);
+uint32_t __thiscall ext_00726B40(void* self, uint32_t key, uint32_t defaultValue);
+void __fastcall ext_006FC9B0(void* self, int edx_unused, int32_t value);
+void __fastcall ext_006FC9A0(void* self, int edx_unused, int32_t value);
+void __fastcall ext_006FC9E0(void* self, int edx_unused, int32_t value);
+void __fastcall ext_006EF800(void* self, int edx_unused, int32_t value);
+void __fastcall ext_006FC9D0(void* self, int edx_unused, int32_t value);
+void __fastcall ext_006FC9C0(void* self, int edx_unused, int32_t value);
+void __thiscall ext_007268D0(void* self);
+void __thiscall ext_00726840(void* self);
+
+struct LocalArray {
+    int32_t count;
+    int32_t f04;
+    int32_t f08;
+    int32_t f0c;
+    void* data;
+    void* f14;
+};
+
+static inline void* getSubobject4(void* self) {
+    return reinterpret_cast<uint8_t*>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0xAC)) + 4;
+}
+
+bool __thiscall fn_00738CB0(void* self, void* container) {
+    LocalArray arr0;
+    ext_006D2130(&arr0, 0x10, 4);
+    arr0.f14 = &arr0.data;
+    ext_007391F0(self, &arr0);
+
+    LocalArray arr1;
+    ext_006D2130(&arr1, 0x10, 4);
+    arr1.f14 = &arr1.data;
+    ext_007393E0(self, &arr1);
+
+    LocalArray arr2;
+    ext_006D2130(&arr2, 0x10, 4);
+    arr2.f14 = &arr2.data;
+    ext_00739640(self, &arr2);
+
+    LocalArray arr3;
+    ext_006D2130(&arr3, 0x10, 4);
+    arr3.f14 = &arr3.data;
+    ext_00739E90(self, &arr3);
+
+    LocalArray arr4;
+    ext_006D2130(&arr4, 0x10, 4);
+    arr4.f14 = &arr4.data;
+    ext_00739970(self, &arr4);
+
+    LocalArray arr5;
+    ext_006D2130(&arr5, 0x10, 4);
+    arr5.f14 = &arr5.data;
+    ext_00739C00(self, &arr5);
+
+    if (ext_00726770(getSubobject4(self), 0x00AADBFCu)) {
+        do {
+            int32_t entryId = ext_00726AE0(getSubobject4(self));
+            ext_00726860(getSubobject4(self));
+            ext_00726AE0(getSubobject4(self));
+
+            if (ext_00726770(getSubobject4(self), 0x00AADBECu)) {
+                do {
+                    ext_00726860(getSubobject4(self));
+                    if (!ext_006FDF70(container, entryId)) {
+                        ext_006FDE80(container);
+                    }
+                    void* record = ext_006FDF70(container, entryId);
+                    const char* typeStr = reinterpret_cast<const char*>(
+                        ext_00726AA0(getSubobject4(self), 0x00AA8E24u, 0x00B5D2C0u));
+                    int32_t idx = static_cast<int32_t>(
+                        ext_00726B40(getSubobject4(self), 0x00AADBE0u, 0));
+
+                    if (std::strcmp(typeStr, reinterpret_cast<const char*>(0x00AADBC8u)) == 0) {
+                        if (arr0.count > 0 && idx < arr0.count) {
+                            int32_t val = reinterpret_cast<int32_t*>(arr0.data)[idx];
+                            ext_006FC9B0(record, 0, val);
+                        }
+                    } else if (std::strcmp(typeStr, reinterpret_cast<const char*>(0x00AADBB4u)) == 0) {
+                        if (arr1.count > 0 && idx < arr1.count) {
+                            int32_t val = reinterpret_cast<int32_t*>(arr1.data)[idx];
+                            ext_006FC9A0(record, 0, val);
+                        }
+                    } else if (std::strcmp(typeStr, reinterpret_cast<const char*>(0x00AADBA0u)) == 0) {
+                        if (arr2.count > 0 && idx < arr2.count) {
+                            int32_t val = reinterpret_cast<int32_t*>(arr2.data)[idx];
+                            ext_006FC9E0(record, 0, val);
+                        }
+                    } else if (std::strcmp(typeStr, reinterpret_cast<const char*>(0x00AADB8Cu)) == 0) {
+                        if (arr4.count > 0 && idx < arr4.count) {
+                            int32_t val = reinterpret_cast<int32_t*>(arr4.data)[idx];
+                            ext_006EF800(record, 0, val);
+                        }
+                    } else if (std::strcmp(typeStr, reinterpret_cast<const char*>(0x00AADB7Cu)) == 0) {
+                        if (arr5.count > 0 && idx < arr5.count) {
+                            int32_t val = reinterpret_cast<int32_t*>(arr5.data)[idx];
+                            ext_006FC9D0(record, 0, val);
+                        }
+                    } else if (std::strcmp(typeStr, reinterpret_cast<const char*>(0x00AADB60u)) == 0) {
+                        if (arr3.count > 0 && idx < arr3.count) {
+                            int32_t val = reinterpret_cast<int32_t*>(arr3.data)[idx];
+                            ext_006FC9C0(record, 0, val);
+                        }
+                    }
+
+                    ext_007268D0(getSubobject4(self));
+                    ext_00726840(getSubobject4(self));
+                } while (ext_00726770(getSubobject4(self), 0x00AADBECu));
+            }
+
+            ext_007268D0(getSubobject4(self));
+            ext_00726840(getSubobject4(self));
+        } while (ext_00726770(getSubobject4(self), 0x00AADBFCu));
+    }
+
+    ext_006D2160(&arr5);
+    ext_006D2160(&arr4);
+    ext_006D2160(&arr3);
+    ext_006D2160(&arr2);
+    ext_006D2160(&arr1);
+    ext_006D2160(&arr0);
+    return true;
+}
+} // namespace lift_00738CB0
