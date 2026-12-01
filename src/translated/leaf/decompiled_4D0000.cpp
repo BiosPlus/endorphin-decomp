@@ -4568,3 +4568,70 @@ void __thiscall fn_004DBD10(void* self, uint32_t index) {
     ext_004D42A0(self, container);
 }
 } // namespace lift_004DBD10
+
+// [0x004DBBE0]
+namespace lift_004DBBE0 {
+extern void* mem_00924FE4;   // string(const char*)
+extern void* mem_00924FF4;   // ~string()
+extern void* mem_00925134;   // MSVCR80 _invalid_parameter_noinfo
+extern void* mem_00A3464C;   // global const char* (pointer value)
+extern void* mem_00A34654;   // global const char* (pointer value)
+
+extern void __thiscall ext_004DA510(void* self);
+extern uint32_t __thiscall ext_004D4160(void* self);
+extern uint32_t __thiscall ext_004D8C30(void* self, const void* str);
+extern void __thiscall ext_004DB940(void* self, const void* elem);
+
+// @name Unknown::selectCharacterImportEntry_004DBBE0
+// @class Unknown
+// @summary Resolves the first two records, finds the index of the argument string (falling back to two default names), stores it at +0x43c, rebuilds the matching 28-byte element when valid, and clears the flag at +0x188.
+// @field Unknown +0x188 uint8_t field_0x188
+// @field Unknown +0x43c uint32_t field_0x43c
+// @field Unknown +0x448 uint8_t* field_0x448
+// @field Unknown +0x44c uint8_t* field_0x44c
+void __thiscall sub_004DBBE0(void* self, const void* str) {
+    using StrCtorFn = void(__thiscall*)(void*, const char*);
+    using StrDtorFn = void(__thiscall*)(void*);
+    using InvalidFn = void(__cdecl*)();
+
+    auto str_ctor = reinterpret_cast<StrCtorFn>(mem_00924FE4);
+    auto str_dtor = reinterpret_cast<StrDtorFn>(mem_00924FF4);
+    auto invalid_param = reinterpret_cast<InvalidFn>(mem_00925134);
+
+    ext_004DA510(self);
+    uint32_t count = ext_004D4160(self);
+
+    uint32_t idx = ext_004D8C30(self, str);
+    lift_field<uint32_t>(self, 0x43c) = idx;
+
+    if (idx != count) {
+        uint8_t* begin = lift_field<uint8_t*>(self, 0x448);
+        uint8_t* end = lift_field<uint8_t*>(self, 0x44c);
+        if (begin == nullptr) {
+            invalid_param();
+        }
+        uint32_t n = static_cast<uint32_t>((end - begin) / 28);
+        if (!(idx < n)) {
+            invalid_param();
+        }
+        uint8_t* elem = begin + static_cast<size_t>(idx) * 28;
+        ext_004DB940(self, elem);
+    } else {
+        uint8_t tmp1[0x1c];
+        str_ctor(tmp1, reinterpret_cast<const char*>(mem_00A3464C));
+        idx = ext_004D8C30(self, tmp1);
+        lift_field<uint32_t>(self, 0x43c) = idx;
+        str_dtor(tmp1);
+
+        if (lift_field<uint32_t>(self, 0x43c) == count) {
+            uint8_t tmp2[0x1c];
+            str_ctor(tmp2, reinterpret_cast<const char*>(mem_00A34654));
+            idx = ext_004D8C30(self, tmp2);
+            lift_field<uint32_t>(self, 0x43c) = idx;
+            str_dtor(tmp2);
+        }
+    }
+
+    lift_field<uint8_t>(self, 0x188) = 0;
+}
+} // namespace lift_004DBBE0
