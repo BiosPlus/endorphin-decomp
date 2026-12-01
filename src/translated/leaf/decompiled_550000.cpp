@@ -10429,3 +10429,59 @@ void fn_005576F0(void* self) {
     ext_00556AE0(self, argA, argB);
 }
 } // namespace lift_005576F0
+
+// [0x00550840]
+namespace lift_00550840 {
+// @name ObjLoader::parseFacesDualIndex
+// @class ObjLoader
+// @summary Rewinds an OBJ file and, for each 'f' line with 3+ tokens, stores the vertex index array (+0x14) and a second index array (+0x1c) per face.
+// @field ObjModel +0x14 int32_t** faces
+// @field ObjModel +0x1c int32_t** field_0x1c
+
+
+uintptr_t __thiscall ext_005503A0(void* self, const char* src);
+
+extern const char mem_009570D4[];
+extern int(__cdecl* mem_009252C4)(FILE*, long, int);
+extern char*(__cdecl* mem_009252C0)(char*, int, FILE*);
+extern char*(__cdecl* mem_009252BC)(char*, const char*);
+extern int(__cdecl* mem_009251E4)(const char*);
+extern void*(__cdecl* mem_00925208)(size_t);
+
+void __thiscall fn_00550840(void* self, FILE* file, void* model, char* buf) {
+    mem_009252C4(file, 0, SEEK_SET);
+    if (!mem_009252C0(buf, 0x800, file)) {
+        return;
+    }
+
+    const char* delim = mem_009570D4;
+    size_t faceIndex = 0;
+
+    do {
+        if (buf[0] == 'f') {
+            int32_t count = static_cast<int32_t>(ext_005503A0(self, buf));
+            mem_009252BC(buf, delim);
+
+            // Asm handles count == 3, count == 4 and count > 4 with identical
+            // allocation sizes and store order; counts below 3 are skipped.
+            if (count > 2) {
+                int32_t** secondArr = lift_field<int32_t**>(model, 0x1c);
+                int32_t** faces = lift_field<int32_t**>(model, 0x14);
+
+                int32_t* second = static_cast<int32_t*>(mem_00925208(static_cast<size_t>(count) * 4));
+                secondArr[faceIndex] = second;
+
+                int32_t* face = static_cast<int32_t*>(mem_00925208(static_cast<size_t>(count) * 4 + 4));
+                faces[faceIndex] = face;
+                face[0] = count;
+
+                for (int32_t i = 0; i < count; ++i) {
+                    face[i + 1] = mem_009251E4(mem_009252BC(nullptr, delim)) - 1;
+                    second[i] = mem_009251E4(mem_009252BC(nullptr, delim)) - 1;
+                }
+            }
+            ++faceIndex;
+        }
+    } while (mem_009252C0(buf, 0x800, file) != nullptr);
+}
+} // namespace lift_00550840
