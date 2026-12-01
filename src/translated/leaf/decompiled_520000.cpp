@@ -5827,3 +5827,157 @@ void fn_00523630(void* self, uint32_t n, Elem40 val) {
     ext_0065F440(&val);
 }
 } // namespace lift_00523630
+
+// [0x00525E80]
+namespace lift_00525E80 {
+// @name Unknown::forwardPairsToEntries_00525E80
+// @class Unknown
+// @summary Pairs node's first item vector with lookup entries (copying ref-counted pairs), then for each node second-vector item finds the sorted-vector entry after its key and copies the pair forward; throws a decorated exception if the key is missing.
+// @field Unknown +0x14 uint8_t* field_0x14
+// @field Unknown +0x18 uint8_t* field_0x18
+// @field Node +0x40 void** field_0x40
+// @field Node +0x44 void** field_0x44
+// @field Node +0x54 void** field_0x54
+// @field Node +0x58 void** field_0x58
+
+
+    uint32_t* __thiscall ext_00685900(void* this_ptr, uint32_t* out, uint32_t arg1, uint32_t arg2);
+    void* __thiscall ext_005011B0(void* self, const void* key);
+    uint32_t* __thiscall ext_00500DA0(void* self, uint32_t* out_iter, uint32_t key);
+    void* ext_004276B0(void* dst, const void* src);
+    void* __thiscall ext_0041FF30(void* self, const void* arg1, const void* arg2);
+    void* ext_0066AD10(void* out_str, uint8_t flag);
+    void ext_006A6C87(const void* arg);
+    extern void ext_006A6DD2(void* obj, const void* throw_info);
+    extern void (*mem_00925134)();
+    extern uint32_t mem_00AEB248;
+    extern uint8_t mem_00AEB22C[];
+    extern uint8_t mem_00919C80[];
+    extern uint8_t mem_009D3748[];
+    extern uint8_t mem_00A40484[];
+
+static inline void invalid_param_check(bool cond) {
+    if (!cond && mem_00925134) {
+        mem_00925134();
+    }
+}
+
+template <typename Ret, typename... Args>
+static inline Ret vcall(void* obj, size_t offset, Args... args) {
+    auto vtable = *reinterpret_cast<uintptr_t**>(obj);
+    auto fn = reinterpret_cast<Ret(__thiscall*)(void*, Args...)>(vtable[offset / sizeof(uintptr_t)]);
+    return fn(obj, args...);
+}
+
+// Builds the decorated exception for a missing key and throws it (never returns).
+static void raise_missing_key(const void* key) {
+    alignas(4) uint8_t str_buf[0x1c];
+    ext_004276B0(str_buf, key);
+    if ((mem_00AEB248 & 1u) == 0) {
+        mem_00AEB248 |= 1u;
+        ext_0066AD10(mem_00AEB22C, static_cast<uint8_t>(reinterpret_cast<uintptr_t>(mem_00A40484)));
+        ext_006A6C87(mem_00919C80);
+    }
+    alignas(8) uint8_t exc_obj[0x44] = {};
+    ext_0041FF30(exc_obj, mem_00AEB22C, str_buf);
+    ext_006A6DD2(exc_obj, mem_009D3748);
+}
+
+void __thiscall fn_00525E80(void* self, void* node_arg) {
+    auto* node = reinterpret_cast<uint8_t*>(node_arg);
+
+    // Phase 1: walk the vector at node+0x40..+0x44.
+    void** it = *reinterpret_cast<void***>(node + 0x40);
+    invalid_param_check(it <= *reinterpret_cast<void***>(node + 0x44));
+    for (;;) {
+        void** end = *reinterpret_cast<void***>(node + 0x44);
+        invalid_param_check(*reinterpret_cast<void***>(node + 0x40) <= end);
+        if (it == end) {
+            break;
+        }
+        invalid_param_check(it < *reinterpret_cast<void***>(node + 0x44));
+
+        void* item = *it;
+        uint32_t src_buf[2] = {0, 0};
+        uint32_t* src = ext_00685900(item, src_buf, 0, 1);
+
+        const void* key = vcall<const void*>(item, 0x24);
+        auto* dst = reinterpret_cast<uint32_t*>(ext_005011B0(self, key));
+
+        if (dst != src) {
+            if (dst[1] != 0) {
+                vcall<void>(reinterpret_cast<void*>(dst[1]), 0x78, dst);
+            }
+            dst[1] = src[1];
+            uint32_t temp = 0;
+            if (src[1] != 0) {
+                vcall<void>(reinterpret_cast<void*>(src[1]), 0x70, &temp, src);
+            }
+            dst[0] = temp;
+        }
+
+        if (src[1] != 0) {
+            vcall<void>(reinterpret_cast<void*>(src[1]), 0x78, src);
+        }
+
+        invalid_param_check(it < *reinterpret_cast<void***>(node + 0x44));
+        ++it;
+    }
+
+    // Phase 2: walk the vector at node+0x54..+0x58.
+    void** it2 = *reinterpret_cast<void***>(node + 0x54);
+    invalid_param_check(it2 <= *reinterpret_cast<void***>(node + 0x58));
+    for (;;) {
+        void** end2 = *reinterpret_cast<void***>(node + 0x58);
+        invalid_param_check(*reinterpret_cast<void***>(node + 0x54) <= end2);
+        if (it2 == end2) {
+            break;
+        }
+        invalid_param_check(it2 < *reinterpret_cast<void***>(node + 0x58));
+
+        void* item2 = *it2;
+        uint32_t src2_buf[2] = {0, 0};
+        uint32_t* src2 = ext_00685900(item2, src2_buf, 0, 1);
+        const void* key2 = vcall<const void*>(item2, 0x24);
+
+        uint32_t found_out[2] = {0, 0};
+        uint8_t* sv = static_cast<uint8_t*>(self) + 0x10;
+        ext_00500DA0(sv, found_out, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(key2)));
+
+        uint8_t* sv_end = *reinterpret_cast<uint8_t**>(sv + 8);
+        invalid_param_check(*reinterpret_cast<uint8_t**>(sv + 4) <= sv_end);
+        invalid_param_check(found_out[0] == reinterpret_cast<uintptr_t>(sv));
+
+        uint8_t* it_found = reinterpret_cast<uint8_t*>(found_out[1]);
+        if (it_found == sv_end) {
+            raise_missing_key(key2);
+        }
+        invalid_param_check(it_found < *reinterpret_cast<uint8_t**>(sv + 8));
+
+        uintptr_t next_addr = reinterpret_cast<uintptr_t>(it_found) + 0x1c;
+        if (next_addr == 0) {
+            raise_missing_key(key2);
+        }
+        auto* next = reinterpret_cast<uint32_t*>(next_addr);
+
+        if (next_addr != reinterpret_cast<uintptr_t>(src2)) {
+            if (next[1] != 0) {
+                vcall<void>(reinterpret_cast<void*>(next[1]), 0x78, next);
+            }
+            next[1] = src2[1];
+            uint32_t temp2 = 0;
+            if (src2[1] != 0) {
+                vcall<void>(reinterpret_cast<void*>(src2[1]), 0x70, &temp2, src2);
+            }
+            next[0] = temp2;
+        }
+
+        if (src2[1] != 0) {
+            vcall<void>(reinterpret_cast<void*>(src2[1]), 0x78, src2);
+        }
+
+        invalid_param_check(it2 < *reinterpret_cast<void***>(node + 0x58));
+        ++it2;
+    }
+}
+} // namespace lift_00525E80
