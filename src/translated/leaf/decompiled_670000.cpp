@@ -11510,3 +11510,75 @@ void fn_00677E40(void* self, void* newOwner, const void* src, uint8_t registerWi
     ext_00677460(self);
 }
 } // namespace lift_00677E40
+
+// [0x00677FB0]
+namespace lift_00677FB0 {
+// @name Unknown::updateBindings_00677FB0
+// @class Unknown
+// @summary Updates an object's bound target, replaces its 8-byte pair list, rebuilds its resolved 4-byte list, dispatches it, and refreshes the dialog tree.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x20 uint8_t[16] field_0x20
+// @field Unknown +0x30 uint8_t[16] field_0x30
+// @field Unknown +0x40 uint32_t field_0x40
+// @field Unknown +0x44 uint8_t field_0x44
+
+
+extern void (*mem_00925134)();
+int ext_00676860(const void* a, const void* b);
+void __thiscall ext_00451670(void* self, const uint32_t* target);
+void __thiscall ext_005A6300(void* self, const uint32_t* target);
+void* __thiscall ext_004F0E70(void* self, const void* src);
+void __thiscall ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+uint32_t __thiscall ext_006616C0(void* self);
+void __thiscall ext_0041A920(void* self, uint32_t valuePtr);
+void __thiscall ext_00466BA0(void* self, uint32_t arg1, uint32_t arg2);
+void __thiscall ext_00677460(void* self);
+
+void __thiscall fn_00677FB0(void* self, const void* arg1, uint32_t arg2, uint8_t arg3) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    uint8_t* vec8 = base + 0x20;
+    uint32_t prev = lift_field<uint32_t>(base, 0x40);
+
+    if (arg2 == prev) {
+        if (static_cast<uint8_t>(ext_00676860(arg1, vec8)) != 0) {
+            return;
+        }
+    }
+
+    prev = lift_field<uint32_t>(base, 0x40);
+    if (arg2 != prev) {
+        if (prev != 0) {
+            uint32_t target = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x04));
+            ext_00451670(reinterpret_cast<void*>(static_cast<uintptr_t>(prev) + 0x04), &target);
+        }
+        lift_field<uint32_t>(base, 0x40) = arg2;
+        if (arg2 != 0 && arg3 != 0) {
+            uint32_t target = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x04));
+            ext_005A6300(reinterpret_cast<void*>(static_cast<uintptr_t>(arg2) + 0x04), &target);
+        }
+    }
+
+    ext_004F0E70(vec8, arg1);
+
+    uint8_t* vec4 = base + 0x30;
+    int32_t* first = lift_field<int32_t*>(vec4, 0x04);
+    int32_t* last = lift_field<int32_t*>(vec4, 0x08);
+    if (first > last) {
+        mem_00925134();
+    }
+    void* out[2];
+    ext_00596660(vec4, out, vec4, first, vec4, last);
+
+    uint8_t* it = lift_field<uint8_t*>(vec8, 0x04);
+    while (it != lift_field<uint8_t*>(vec8, 0x08)) {
+        uint32_t val = ext_006616C0(it);
+        if (val != 0) {
+            ext_0041A920(vec4, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&val)));
+        }
+        it += 8;
+    }
+
+    ext_00466BA0(base + 0x44, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec4)), 0);
+    ext_00677460(self);
+}
+} // namespace lift_00677FB0
