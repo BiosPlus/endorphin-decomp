@@ -6498,3 +6498,169 @@ void* __thiscall fn_0045FFC0(void* self) {
     return self;
 }
 } // namespace lift_0045FFC0
+
+// [0x0045F150]
+namespace lift_0045F150 {
+// @name Unknown::rebuildEntriesAndInvalidate_0045F150
+// @class Unknown
+// @summary Walks a block-mapped ring of entries, rebuilds each entry's label/display strings and re-links matching entries into the tree at +0x25c, then invalidates the owning window.
+// @field Unknown +0x20 HWND hwnd
+// @field Unknown +0xb4 uint32_t* blockMap
+// @field Unknown +0xb8 uint32_t blockOffset
+// @field Unknown +0xbc uint32_t ringBegin
+// @field Unknown +0xc0 uint32_t ringSize
+// @field Unknown +0x25c uint32_t* treeHead
+
+extern void* ext_00594000(uint32_t key);
+extern uint8_t* ext_00597630(void* self);
+extern void ext_004135A0(void* self, void* cstr);
+extern uint8_t* ext_00584A10(void* self);
+extern void ext_00412C10(void* self, void* cstr);
+extern void* ext_005A5760(void* self, void* out);
+extern void ext_00413700(void* self, void* arg);
+extern void ext_004026E0(void* vec);
+extern void ext_004409B0(void* self, uint32_t value);
+extern void ext_004408E0(void* self, double a0, double a1);
+extern void ext_00440900(void* self, double a0);
+extern void* ext_0045D960(void* self, void* out, void* obj);
+extern int32_t ext_004407A0(void* self);
+extern uint32_t ext_004407B0(void* self);
+extern void* ext_006A6E9E(void* inPtr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
+extern void* ext_004111C0(void* self, int32_t index);
+extern uint32_t ext_0043BCA0(void* self, void* value);
+extern void ext_0043C070(void* self, void* value);
+extern void ext_00419F50(void* iter);
+
+extern void* mem_00925134; // MSVCR80!_invalid_parameter_noinfo (ring bounds assert)
+extern void* mem_00924FF0; // MSVCP80!std::string::c_str
+extern void* mem_009242F0; // MFC80!CString::CString(LPCSTR) (ord_304)
+extern void* mem_009242F4; // MFC80!CString::~CString (ord_578)
+extern void* mem_00924FDC; // MSVCP80!std::string::operator=(const std::string&)
+extern void* mem_00924FF4; // MSVCP80!std::string::~string
+extern void* mem_00925688; // USER32!InvalidateRect
+
+namespace {
+
+template <typename T>
+inline T* as_ptr(uint32_t v) {
+    return reinterpret_cast<T*>(static_cast<uintptr_t>(v));
+}
+
+using CStrFn = const char* (__thiscall*)(void*);
+using CStrCtorFn = void (__thiscall*)(void*, const char*);
+using DtorFn = void (__thiscall*)(void*);
+using AssignFn = void* (__thiscall*)(void*, const void*);
+using VfnRetInt = int32_t (__thiscall*)(void*);
+using VfnDbl = int32_t (__thiscall*)(void*, double);
+using VfnRetPtr = void* (__thiscall*)(void*);
+using InvalidateRectFn = int32_t (__stdcall*)(void*, void*, int32_t);
+using InvalidParamFn = void (__cdecl*)();
+
+} // namespace
+
+void __thiscall fn_0045F150(void* self) {
+    // Phase 1: ring of block-mapped entries at self+0xb0 (begin +0xbc, size +0xc0).
+    for (uint32_t i = lift_field<uint32_t>(self, 0xbc);
+         i != lift_field<uint32_t>(self, 0xbc) + lift_field<uint32_t>(self, 0xc0);
+         ++i) {
+        const uint32_t ringEnd = lift_field<uint32_t>(self, 0xbc) + lift_field<uint32_t>(self, 0xc0);
+        if (i >= ringEnd) {
+            reinterpret_cast<InvalidParamFn>(mem_00925134)();
+        }
+        uint32_t blockIdx = i >> 2;
+        const uint32_t blockOffset = lift_field<uint32_t>(self, 0xb8);
+        if (blockOffset <= blockIdx) {
+            blockIdx -= blockOffset;
+        }
+        uint32_t* blockMap = lift_field<uint32_t*>(self, 0xb4);
+        uint32_t* block = as_ptr<uint32_t>(blockMap[blockIdx]);
+        uint8_t* item = as_ptr<uint8_t>(block[i & 3]);
+        if (!item) {
+            continue;
+        }
+
+        uint32_t key = lift_field<uint32_t>(item, 0x14);
+        uint8_t* objA = static_cast<uint8_t*>(ext_00594000(key));
+        uint8_t* obj = ext_00597630(objA);
+        if (!obj) {
+            continue;
+        }
+
+        uint8_t* sub = obj + 4;
+        void** vtSub = *reinterpret_cast<void***>(sub);
+        void* str1 = reinterpret_cast<VfnRetPtr>(vtSub[9])(sub);
+        const char* s1 = reinterpret_cast<CStrFn>(mem_00924FF0)(str1);
+        uint32_t cstrA = 0;
+        reinterpret_cast<CStrCtorFn>(mem_009242F0)(&cstrA, s1);
+        ext_004135A0(item, &cstrA);
+        reinterpret_cast<DtorFn>(mem_009242F4)(&cstrA);
+
+        uint8_t* strB = ext_00584A10(sub);
+        const char* s2 = reinterpret_cast<CStrFn>(mem_00924FF0)(strB);
+        uint32_t cstrC = 0;
+        reinterpret_cast<CStrCtorFn>(mem_009242F0)(&cstrC, s2);
+        ext_00412C10(item, &cstrC);
+        reinterpret_cast<DtorFn>(mem_009242F4)(&cstrC);
+
+        uint32_t vec[3] = {0, 0, 0};
+        void* r = ext_005A5760(obj, vec);
+        ext_00413700(item, r);
+        ext_004026E0(vec);
+    }
+
+    // Phase 2: walk the tree whose head sentinel is stored at self+0x25c.
+    uint8_t* tree = static_cast<uint8_t*>(self) + 0x258;
+    struct TreeIter {
+        uint8_t* tree;
+        uint32_t* node;
+    } it;
+    it.tree = tree;
+    it.node = as_ptr<uint32_t>(lift_field<uint32_t*>(tree, 0x04)[0]);
+
+    while (it.node != lift_field<uint32_t*>(tree, 0x04)) {
+        uint8_t* node = reinterpret_cast<uint8_t*>(it.node);
+        uint8_t* item = as_ptr<uint8_t>(lift_field<uint32_t>(node, 0x0c));
+        uint8_t* entry = as_ptr<uint8_t>(lift_field<uint32_t>(node, 0x10));
+
+        uint32_t flagByte = lift_field<uint8_t>(item, 0x17c);
+        ext_004409B0(entry, flagByte);
+        ext_004408E0(entry,
+                     double(lift_field<int32_t>(item, 0x15c)),
+                     double(lift_field<int32_t>(item, 0x160)));
+
+        void** vtItem = *reinterpret_cast<void***>(item);
+        int32_t v10c = reinterpret_cast<VfnRetInt>(vtItem[0x10c / 4])(item);
+        int32_t v108 = reinterpret_cast<VfnDbl>(vtItem[0x108 / 4])(item, double(v10c));
+        ext_00440900(entry, double(v108));
+
+        uint8_t* strC = ext_00584A10(item);
+        reinterpret_cast<AssignFn>(mem_00924FDC)(entry + 0x28, strC);
+
+        uint8_t strT[28] = {};
+        void* t = ext_0045D960(self, strT, item);
+        reinterpret_cast<AssignFn>(mem_00924FDC)(entry + 0x0c, t);
+        reinterpret_cast<DtorFn>(mem_00924FF4)(strT);
+
+        const int32_t expected = lift_field<int32_t>(item, 0x164);
+        if (ext_004407A0(entry) != expected) {
+            uint32_t dw = ext_004407B0(entry);
+            void* casted = ext_006A6E9E(as_ptr<void>(dw), 0,
+                                        as_ptr<void>(0x00a2e99c),
+                                        as_ptr<void>(0x00a2e968), 0);
+            if (casted) {
+                const int32_t n = lift_field<int32_t>(item, 0x164);
+                uint8_t* owner = as_ptr<uint8_t>(lift_field<uint32_t>(entry, 0x44));
+                uint8_t* elem = static_cast<uint8_t*>(ext_004111C0(casted, n));
+                if (owner && elem) {
+                    ext_0043BCA0(owner, entry);
+                    ext_0043C070(elem, entry);
+                }
+            }
+        }
+
+        ext_00419F50(&it);
+    }
+
+    reinterpret_cast<InvalidateRectFn>(mem_00925688)(lift_field<void*>(self, 0x20), nullptr, 1);
+}
+} // namespace lift_0045F150
