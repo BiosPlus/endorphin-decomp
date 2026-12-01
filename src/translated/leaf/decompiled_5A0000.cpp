@@ -9198,3 +9198,167 @@ void fn_005AF8B0(void* self) {
     }
 }
 } // namespace lift_005AF8B0
+
+// [0x005AF4D0]
+namespace lift_005AF4D0 {
+// @name Unknown::dispatchPairedObjects_005AF4D0
+// @class Unknown
+// @summary Iterates over a string-keyed map/tree range, looks up paired objects by swapped name, and dispatches newly constructed wrapper objects.
+// @field Unknown +0x5C uint8_t string_map_tree
+// @field Unknown +0x200 uint8_t field_0x200
+// @field Unknown +0x210 void* dispatcher
+
+
+
+    void* __thiscall ext_00674150(void* self, const void* key);
+    void* __stdcall ext_005AC3D0(void* dst_str, const void* src_str);
+    void* __thiscall ext_005ACB00(void* self, uint32_t a1, uint32_t a2, const void* a3);
+    void* __thiscall ext_005ACD30(void* self, uint32_t arg1, uint32_t arg2, const float* values);
+    void __thiscall ext_00666670(void* self, void* obj);
+    void* __cdecl ext_00435D00(void* os, const char* str);
+    void* __cdecl ext_006A6E9E(void* ptr, int32_t vf_delta, const void* src_type, const void* dst_type, int32_t is_ref);
+    void* __cdecl ext_006A5C62(uint32_t size);
+    void __thiscall ext_005AC8C0(void* iter);
+
+    extern uintptr_t mem_00925134;
+    extern uintptr_t mem_00924E90;
+    extern uintptr_t mem_00924FA0;
+    extern uintptr_t mem_00924E94;
+    extern uintptr_t mem_00924E98;
+    extern uintptr_t mem_00924FF4;
+
+struct MsvcTreeIter {
+    void* container;
+    void* node;
+};
+
+// std::string as laid out by MSVC (28 bytes)
+struct MsvcString {
+    alignas(4) uint8_t raw[0x1c];
+};
+
+extern void __thiscall fn_005AF4D0(void* self, void* arg0, void* /*arg1*/) {
+    using InvalidParamFn = void(__cdecl*)();
+    using StringDtorFn = void(__thiscall*)(void*);
+    using OstreamStrFn = void* (__cdecl*)(void*, void*);
+    using OstreamManipFn = void* (__thiscall*)(void*, void*);
+    using Vfunc3Fn = void* (__thiscall*)(void*, void*);
+
+    auto invalid_param = reinterpret_cast<InvalidParamFn>(mem_00925134);
+    auto string_dtor = reinterpret_cast<StringDtorFn>(mem_00924FF4);
+    auto ostream_str = reinterpret_cast<OstreamStrFn>(mem_00924E94);
+    auto ostream_manip = reinterpret_cast<OstreamManipFn>(mem_00924E98);
+
+    // Virtual slot 3 (offset 0x0C) returning a std::string by hidden out-pointer.
+    auto vcall3 = [](void* obj, void* out) -> void* {
+        void** vt = *reinterpret_cast<void***>(obj);
+        return reinterpret_cast<Vfunc3Fn>(vt[3])(obj, out);
+    };
+
+    // Dynamic cast with the RTTI type descriptors used by this function.
+    auto dyn = [](void* p, uintptr_t dst_type) -> void* {
+        return ext_006A6E9E(p, 0,
+                            reinterpret_cast<const void*>(uintptr_t{0x00A2E2BC}),
+                            reinterpret_cast<const void*>(dst_type), 0);
+    };
+
+    auto u32 = [](void* p) -> uint32_t {
+        return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+    };
+
+    // Output: cout << lit0 << s2 << lit1 << s1 << endl
+    auto emit = [&](void* s1, void* s2) {
+        void* os = reinterpret_cast<void*>(mem_00924FA0);
+        os = ext_00435D00(os, reinterpret_cast<const char*>(uintptr_t{0x0095F6A0}));
+        os = ostream_str(os, s2);
+        os = ext_00435D00(os, reinterpret_cast<const char*>(uintptr_t{0x0095F6AC}));
+        os = ostream_str(os, s1);
+        ostream_manip(os, reinterpret_cast<void*>(mem_00924E90));
+    };
+
+    void* const map_self = static_cast<char*>(self) + 0x5C;
+    void* const end_node = *reinterpret_cast<void**>(static_cast<char*>(arg0) + 0x4);
+
+    MsvcTreeIter iter;
+    iter.container = arg0;
+    iter.node = *reinterpret_cast<void**>(end_node);
+
+    while (true) {
+        if (iter.container == nullptr || iter.container != arg0) {
+            invalid_param();
+        }
+        if (iter.node == end_node) {
+            break;
+        }
+        if (iter.container == nullptr) {
+            invalid_param();
+        }
+        if (iter.node == *reinterpret_cast<void**>(static_cast<char*>(iter.container) + 0x4)) {
+            invalid_param();
+        }
+
+        void* const node = iter.node;
+
+        // Look up the pair object for this node's key.
+        void* const o1 = *reinterpret_cast<void**>(
+            ext_00674150(map_self, static_cast<char*>(node) + 0xC));
+
+        // Obtain the swapped key string from the sub-object at +0x94.
+        MsvcString key24;
+        void* const member94 = *reinterpret_cast<void**>(static_cast<char*>(o1) + 0x94);
+        vcall3(member94, key24.raw);
+        ext_00674150(map_self, key24.raw);
+
+        MsvcString swapped40;
+        ext_005AC3D0(swapped40.raw, key24.raw);
+        void* const o2 = *reinterpret_cast<void**>(ext_00674150(map_self, swapped40.raw));
+
+        void* const A = dyn(o2, 0x00A2FB78);
+        void* const B = dyn(o1, 0x00A2FC0C);
+        void* const C = dyn(o1, 0x00A2FBE4);
+
+        if (A != nullptr) {
+            if (B != nullptr) {
+                void* new_obj = ext_006A5C62(0x30);
+                void* wrap = nullptr;
+                if (new_obj != nullptr) {
+                    wrap = ext_005ACB00(new_obj, u32(A), u32(B),
+                                        static_cast<char*>(self) + 0x200);
+                }
+                ext_00666670(*reinterpret_cast<void**>(static_cast<char*>(self) + 0x210), wrap);
+
+                MsvcString key5c;
+                void* const r1 = vcall3(A, key5c.raw);
+                MsvcString key94;
+                void* const r2 = vcall3(o1, key94.raw);
+                emit(r1, r2);
+
+                string_dtor(key94.raw);
+                string_dtor(key5c.raw);
+            } else if (C != nullptr) {
+                void* new_obj = ext_006A5C62(0x30);
+                void* wrap = nullptr;
+                if (new_obj != nullptr) {
+                    wrap = ext_005ACD30(new_obj, u32(A), u32(C),
+                                        reinterpret_cast<const float*>(static_cast<char*>(self) + 0x200));
+                }
+                ext_00666670(*reinterpret_cast<void**>(static_cast<char*>(self) + 0x210), wrap);
+
+                MsvcString keyb0;
+                void* const r1 = vcall3(A, keyb0.raw);
+                MsvcString key78;
+                void* const r2 = vcall3(o1, key78.raw);
+                emit(r1, r2);
+
+                string_dtor(key78.raw);
+                string_dtor(keyb0.raw);
+            }
+        }
+
+        string_dtor(swapped40.raw);
+        string_dtor(key24.raw);
+
+        ext_005AC8C0(&iter);
+    }
+}
+} // namespace lift_005AF4D0
