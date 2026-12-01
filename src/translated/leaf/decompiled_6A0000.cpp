@@ -5291,3 +5291,168 @@ void fn_006AEB40(void* self) {
     lift_field<uint32_t>(self, 0x14) = 0u;
 }
 } // namespace lift_006AEB40
+
+// [0x006AC710] sub_006AC710 (638 bytes)
+namespace lift_006AC710 {
+// Callee prototypes. Calling conventions are flattened; argument order and count follow the asm.
+extern uint8_t ext_006AD090(void* self);                              // predicate on item
+extern uint32_t ext_006A7C30(void* self, void* item);
+extern void* ext_006AEC60(void);                                      // GWCCategoryItem::vfunc_0 -> &mem_00991104
+extern int32_t ext_006A63BE(void* self, void* arg);                   // thunk_MFC80_ord_3952
+extern uint32_t ext_006A7D80(void* self, void* item, uint32_t flag);  // FindAcceptedArrayElementOrSelf
+extern uint32_t ext_006AD120(void* self);                             // get_field_0x20 (0 if null)
+extern uint8_t ext_006AD130(void* self, void* target);                // walkChainFindTarget
+extern uint32_t ext_006A7C20(void* self, void* item);
+extern void ext_006AD080(void* self, uint32_t value);                 // setField24IfNonNull
+extern void ext_006AD070(void* self, uint32_t value);                 // store +0x20 if non-null
+extern void ext_006ABF70(void* self, void* arg);                      // RectOwner::setOwnerAndRefresh
+extern uint32_t ext_006AD1A0(void* self);                             // next element / link
+extern uint32_t ext_006ACFD0(void* self);                             // getField0x1COrZero
+extern void ext_006A7E00(void* self, void* a1, uint32_t a2);          // linkChildrenRecursive
+extern uint8_t ext_006AEC90(void* self);                              // NullRelationship::vfunc_49
+extern void ext_006AB410(void* self, int32_t width, int32_t height);
+
+// USER32 import IAT slots (values are the imported function pointers).
+extern int mem_009256CC;  // USER32!IsWindowVisible
+extern int mem_0092566C;  // USER32!GetClientRect
+extern int mem_00925668;  // USER32!RedrawWindow
+
+// @name Unknown::relinkOwnerAndRefresh_006AC710
+// @class Unknown
+// @summary Re-links an item into this object's owner/child slots (+0x54/+0x58/+0x5c/+0x68), updates the item's link fields, and refreshes the client-rect layout and window redraw unless the flag at +0x198 is set.
+// @field Unknown +0x20 HWND hwnd
+// @field Unknown +0x54 uint32_t owner
+// @field Unknown +0x58 uint32_t field_0x58
+// @field Unknown +0x5c uint32_t field_0x5c
+// @field Unknown +0x68 uint32_t field_0x68
+// @field Unknown +0x128 HWND field_0x128
+// @field Unknown +0x198 uint8_t field_0x198
+void fn_006AC710(void* self, void* item, uint32_t unusedArg) {
+    (void)unusedArg; // stdcall 'ret 8': the second stack dword is never read.
+
+    auto toPtr = [](uint32_t v) -> void* { return reinterpret_cast<void*>(static_cast<uintptr_t>(v)); };
+    const uint32_t it = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(item));
+
+    uint32_t& owner = lift_field<uint32_t>(self, 0x54);
+    uint32_t& field58 = lift_field<uint32_t>(self, 0x58);
+    uint32_t& field5c = lift_field<uint32_t>(self, 0x5c);
+    uint32_t& field68 = lift_field<uint32_t>(self, 0x68);
+
+    uint32_t b = 0;
+    if (!ext_006AD090(item)) {
+        // Path A: item not accepted by the predicate.
+        const uint32_t a = ext_006A7C30(self, item);
+        void* gwc = ext_006AEC60();
+        if (ext_006A63BE(item, gwc) != 0) {
+            b = ext_006A7D80(self, item, 0);
+            if (b != 0) {
+                b = ext_006AD120(toPtr(b));
+            }
+            if (ext_006AD130(toPtr(field5c), item) != 0) {
+                field5c = a;
+            }
+        } else {
+            b = ext_006A7C20(self, item);
+        }
+        ext_006AD080(toPtr(b), a);
+        ext_006AD070(toPtr(a), b);
+        ext_006AD080(item, 0);
+        ext_006AD070(item, 0);
+        if (field5c == it) field5c = a;
+        if (field58 == it) field58 = b;
+        if (field68 == it) field68 = b;
+        if (owner == it) {
+            if (b != 0) {
+                ext_006ABF70(self, toPtr(b));
+            } else if (a != 0) {
+                ext_006ABF70(self, toPtr(a));
+            } else {
+                ext_006ABF70(self, nullptr);
+            }
+        }
+    } else {
+        // Path B: item accepted by the predicate. Search the element chain for an acceptable element.
+        bool found = false;
+        if (ext_006AD1A0(item) != 0) {
+            b = ext_006AD1A0(item);
+            while (b != 0) {
+                if (ext_006AD090(toPtr(b)) != 0) {
+                    found = true;
+                    break;
+                }
+                b = ext_006AD1A0(toPtr(b));
+            }
+        }
+        if (found) {
+            void* gwc = ext_006AEC60();
+            if (ext_006A63BE(toPtr(b), gwc) != 0) {
+                b = ext_006A7D80(self, toPtr(b), 0);
+            }
+        }
+        if (b == 0) {
+            b = ext_006ACFD0(item);
+        }
+
+        void* gwcItem = ext_006AEC60();
+        if (ext_006A63BE(item, gwcItem) != 0) {
+            const uint32_t ctx = (b != 0) ? ext_006AD120(toPtr(b)) : field58;
+            ext_006A7E00(self, item, ctx);
+            if (b == 0) field58 = it;
+            if (field68 != field58) {
+                auto isWindowVisible = reinterpret_cast<int (*)(void*)>(static_cast<uintptr_t>(mem_009256CC));
+                if (isWindowVisible(toPtr(lift_field<uint32_t>(self, 0x128))) == 0) {
+                    field68 = field58;
+                }
+            }
+        } else {
+            const uint32_t v1 = ext_006AD120(toPtr(b));
+            ext_006AD070(item, v1);
+            const uint32_t v2 = ext_006AD120(toPtr(b));
+            ext_006AD080(toPtr(v2), it);
+        }
+
+        ext_006AD080(item, b);
+
+        if (b != 0) {
+            bool skipSet = false;
+            void* gwcB = ext_006AEC60();
+            if (ext_006A63BE(toPtr(b), gwcB) != 0) {
+                const uint32_t v = ext_006ACFD0(item);
+                if (v != 0 && ext_006AEC90(toPtr(v)) == 0) {
+                    skipSet = true;
+                }
+            }
+            if (!skipSet) {
+                ext_006AD070(toPtr(b), it);
+            }
+        }
+
+        if (field58 == 0) field58 = it;
+        if (field68 == 0) field68 = it;
+        if (field5c == b) {
+            void* gwcItem2 = ext_006AEC60();
+            if (ext_006A63BE(item, gwcItem2) != 0) {
+                field5c = ext_006A7D80(self, item, 0);
+            } else {
+                field5c = it;
+            }
+        }
+    }
+
+    // Common tail: refresh client-rect layout and redraw the window at +0x20 unless suppressed.
+    if (lift_field<uint8_t>(self, 0x198) == 0) {
+        auto getClientRect = reinterpret_cast<int (*)(void*, RECT*)>(static_cast<uintptr_t>(mem_0092566C));
+        auto redrawWindow = reinterpret_cast<int (*)(void*, const RECT*, void*, uint32_t)>(
+            static_cast<uintptr_t>(mem_00925668));
+
+        RECT rc{};
+        getClientRect(toPtr(lift_field<uint32_t>(self, 0x20)), &rc);
+        ext_006AB410(self, rc.right - rc.left, rc.bottom - rc.top);
+
+        const uint32_t hwnd = lift_field<uint32_t>(self, 0x20);
+        if (hwnd != 0) {
+            redrawWindow(toPtr(hwnd), nullptr, nullptr, 0x105u);
+        }
+    }
+}
+} // namespace lift_006AC710
