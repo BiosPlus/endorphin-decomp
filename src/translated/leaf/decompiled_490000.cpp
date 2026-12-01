@@ -9713,3 +9713,42 @@ void __thiscall fn_004936E0(uint8_t* self, uint32_t mode) {
     ext_00492830();
 }
 } // namespace lift_004936E0
+
+// [0x00493720]
+namespace lift_00493720 {
+// @name Unknown::handleSourceMatch
+// @class Unknown
+// @summary Matches an argument against field_0x08 and dispatches to selectSourceAndReset or resetStateAndUpdateDisplay based on field_0x00.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0C
+// @field Unknown +0x10 uint32_t field_0x10
+
+
+extern void __thiscall ext_004936E0(uint8_t* self, uint32_t mode);
+extern void __thiscall ext_004936C0(uint8_t* self);
+
+void __thiscall fn_00493720(uint8_t* self, uint32_t target) {
+    uint32_t current = lift_field<uint32_t>(self, 0x08);
+    if (target != current) {
+        return;
+    }
+
+    uint32_t state = lift_field<uint32_t>(self, 0x00);
+    if (state == 1) {
+        if (target == lift_field<uint32_t>(self, 0x0C)) {
+            ext_004936E0(self, 0);
+            return;
+        }
+        if (target == lift_field<uint32_t>(self, 0x10)) {
+            ext_004936E0(self, 1);
+            return;
+        }
+        return;
+    }
+
+    if (state == 2) {
+        ext_004936C0(self);
+    }
+}
+} // namespace lift_00493720
