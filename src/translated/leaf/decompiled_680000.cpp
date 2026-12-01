@@ -7334,3 +7334,78 @@ void fn_00681730(void* self, uint32_t n, Vec16Val val) {
     }
 }
 } // namespace lift_00681730
+
+// [0x00681970] sub_00681970 (298 bytes)
+namespace lift_00681970 {
+extern int mem_00925134;
+// Known callee 0x0065C640: CriticalSectionLock::enter (Enters the CRITICAL_SECTION whose pointer is stored at offset 0 of self.)
+extern void ext_0065C640(void* self);
+// Known callee 0x00406940: StringVector::assign_00406940 (Copy-assigns a 28-byte std::string vector from other (self != other); returns self.)
+extern void ext_00406940(void* self, void* other);
+// Known callee 0x00596660: eraseInt32Range (Erases [first,last) from a 4-byte-element buffer; writes a 2-pointer result to out.)
+extern void ext_00596660(void* self, void* out, void* a2, void* first, void* a4, void* last);
+// Known callee 0x004909E0: vectorResize_004909E0 (Resizes a 4-byte-element vector (begin at +0x04, end at +0x08) to n elements; the value slot is a float bit pattern.)
+extern void ext_004909E0(void* self, uint32_t n, void* value);
+// Known callee 0x00681410: sub_00681410 (Auto-lifted clone of eraseStringVectorRange: erases [first,last) of a 16-byte-element vector.)
+extern void ext_00681410(void* self, void* out, void* first_container, void* first_ptr, void* last_container, void* last_ptr);
+// Known callee 0x00681730: Vector16::resize (Resizes a vector of 16-byte elements to n, filling with val.)
+struct Vec16Arg {
+    uint32_t words[4];
+};
+extern void ext_00681730(void* self, uint32_t n, Vec16Arg val);
+// Known callee 0x00679A30: QueryPerformanceCounterFromSelf (Reads the DWORD at [self] and passes it to QueryPerformanceCounter.)
+extern void ext_00679A30(void* self);
+// Known callee 0x0065C650: CriticalSectionLock::leave (Releases the critical section pointed to by the first field.)
+extern void ext_0065C650(void* self);
+
+// @name Unknown::assignFromStringVector_00681970
+// @class Unknown
+// @summary Copy-assigns the 28-byte string vector at self+0x00 from other under the lock at +0x30, resets the 4-byte vector at +0x20 and the 16-byte vector at +0x10 to match other's element count, then stamps the perf-counter DWORD at +0x34, sets the flag at +0x38 and zeroes the float at +0x40.
+// @field Unknown +0x14 uint8_t* field_0x14
+// @field Unknown +0x18 uint8_t* field_0x18
+// @field Unknown +0x24 uint8_t* field_0x24
+// @field Unknown +0x28 uint8_t* field_0x28
+// @field Unknown +0x30 CriticalSectionLock field_0x30
+// @field Unknown +0x34 DWORD field_0x34
+// @field Unknown +0x38 uint8_t field_0x38
+// @field Unknown +0x40 float field_0x40
+void fn_00681970(void* self, void* other) {
+    // MSVC _SCL_SECURE begin<=end asserts (call through IAT slot to _invalid_parameter_noinfo)
+    // are unreachable for valid vectors and are omitted; slot referenced for metadata only.
+    (void)&mem_00925134;
+
+    ext_0065C640(static_cast<char*>(self) + 0x30);
+
+    // Element count of other (28-byte std::string elements); 0 when its begin is null.
+    uint32_t n = 0;
+    uint8_t* other_begin = lift_field<uint8_t*>(other, 0x04);
+    if (other_begin != nullptr) {
+        uint8_t* other_end = lift_field<uint8_t*>(other, 0x08);
+        n = static_cast<uint32_t>((other_end - other_begin) / 28);
+    }
+
+    ext_00406940(self, other);
+
+    // Vector of 4-byte elements at +0x20 (begin +0x24, end +0x28): clear, then resize to n with 0.0f.
+    void* vec4 = static_cast<char*>(self) + 0x20;
+    uint8_t* a_begin = lift_field<uint8_t*>(self, 0x24);
+    uint8_t* a_end = lift_field<uint8_t*>(self, 0x28);
+    uint32_t erase4_out[2] = {};
+    ext_00596660(vec4, erase4_out, vec4, a_begin, vec4, a_end);
+    ext_004909E0(vec4, n, nullptr);
+
+    // Vector of 16-byte elements at +0x10 (begin +0x14, end +0x18): clear, then resize to n with zeros.
+    void* vec16 = static_cast<char*>(self) + 0x10;
+    uint8_t* b_begin = lift_field<uint8_t*>(self, 0x14);
+    uint8_t* b_end = lift_field<uint8_t*>(self, 0x18);
+    uint32_t erase16_out[4] = {};
+    ext_00681410(vec16, erase16_out, vec16, b_begin, vec16, b_end);
+    Vec16Arg zero_val{};
+    ext_00681730(vec16, n, zero_val);
+
+    lift_field<uint8_t>(self, 0x38) = 1;
+    ext_00679A30(static_cast<char*>(self) + 0x34);
+    lift_field<float>(self, 0x40) = 0.0f;
+    ext_0065C650(static_cast<char*>(self) + 0x30);
+}
+} // namespace lift_00681970
