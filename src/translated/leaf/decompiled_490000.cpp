@@ -9131,3 +9131,24 @@ void fn_00491CA0(void* self, void* sret_unused, void* pos, uint32_t count, const
     capEnd = newBuf + newCap * kRecordSize;
 }
 } // namespace lift_00491CA0
+
+// [0x0049F260] sub_0049F260 (114 bytes)
+namespace lift_0049F260 {
+extern void* ext_006A5C62(uint32_t size);
+extern void* ext_00683620(void* self);
+extern uint32_t ext_0049EE60(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
+
+// @name Unknown::allocCtorRegister_0049F260
+// @class Unknown
+// @summary Allocates a 0x90-byte object, runs its constructor when the allocation succeeds, then forwards it with the stack args to ConstructAndRegister_0049EE60 and returns that result.
+int32_t fn_0049F260(void* self, int32_t a1, int32_t a2, int32_t a3) {
+    void* obj = ext_006A5C62(0x90);
+    void* initialized = nullptr;
+    if (obj != nullptr) {
+        initialized = ext_00683620(obj);
+    }
+    return static_cast<int32_t>(ext_0049EE60(self, static_cast<uint32_t>(a1),
+                                             static_cast<uint32_t>(reinterpret_cast<uintptr_t>(initialized)),
+                                             static_cast<uint32_t>(a2), static_cast<uint32_t>(a3)));
+}
+} // namespace lift_0049F260
