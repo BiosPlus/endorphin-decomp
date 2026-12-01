@@ -6481,3 +6481,101 @@ extern void __thiscall fn_0072FB20(void* self, void* info) {
     ext_007283B0(getStream());
 }
 } // namespace lift_0072FB20
+
+// [0x007202F0] sub_007202F0 (744 bytes)
+namespace lift_007202F0 {
+// Known callee 0x006DEEC0: sub_006DEEC0 (Getter returning int32_t field at offset +0x38.)
+extern int32_t __fastcall ext_006DEEC0(void* self);
+// Known callee 0x006C4340: eulerDegreesToMatrix34 (Converts X, Y, Z Euler angles in degrees into a 3x4 double rotation matrix)
+extern void __cdecl ext_006C4340(void* out, double angleX, double angleY, double angleZ);
+// Known callee 0x006A73BA: thunk_MSVCR80__CIasin (IAT jump thunk forwarding to MSVCR80!_CIasin.)
+// The original passes/returns the value on the x87 stack (ST0); modeled here as double in/out.
+extern double ext_006A73BA(double x);
+extern const double mem_0092A270;
+extern const double mem_00993800;
+extern const double mem_009937F8;
+extern const double mem_00993C70;
+extern const double mem_009937F0;
+extern const double mem_00993C68;
+extern const double mem_009937E8;
+
+// @name applyModalTransform
+// @class Unknown
+// @summary Dispatches on self->mode (+0x54): negates or reciprocates an n-element double array, negates a 3-vector record, or converts a 3-angle (degrees) input into a 3-vector of Euler angles extracted from a 4x4 matrix.
+// @field Unknown +0x00 void* vtable (dereferenced; slot +0x14 is queried for the count n)
+// @field Unknown +0x54 int32_t mode (switch selector, 0..4)
+void fn_007202F0(void* self, void* out, void* in) {
+    // Element count: vtable slot +0x14 (thiscall), bumped to 1 if the getter returns nonzero and count is 0.
+    void** vtbl = *reinterpret_cast<void***>(self);
+    int32_t n = reinterpret_cast<int32_t (*)(void*)>(vtbl[5])(self);
+    if (ext_006DEEC0(self) != 0 && n == 0) {
+        n = 1;
+    }
+
+    const int32_t mode = lift_field<int32_t>(self, 0x54);
+    const double* in_d = static_cast<const double*>(in);
+    double* out_d = static_cast<double*>(out);
+
+    switch (mode) {
+    case 0:
+        // out[i] = -in[i], n elements
+        for (int32_t i = 0; i < n; ++i) {
+            out_d[i] = -in_d[i];
+        }
+        break;
+
+    case 1:
+        // out[i] = 1.0 / in[i], n elements
+        for (int32_t i = 0; i < n; ++i) {
+            out_d[i] = mem_0092A270 / in_d[i];
+        }
+        break;
+
+    case 2: {
+        // Euler angles (degrees) from a 4x4 rotation matrix built from the input angles.
+        double m[16] = {1, 0, 0, 0,
+                        0, 1, 0, 0,
+                        0, 0, 1, 0,
+                        0, 0, 0, 1};
+        ext_006C4340(m, in_d[0], in_d[1], in_d[2]);
+
+        const double rad2deg = mem_009937F8;
+        double r0;
+        double r1;
+        double r2;
+        if (!(m[8] < mem_00993800)) {
+            // m[8] >= 0.999999: gimbal case
+            r0 = std::atan2(-m[6], -m[2]) * rad2deg;
+            r1 = mem_00993C70;
+            r2 = 0.0;
+        } else if (m[8] <= mem_009937F0) {
+            // m[8] <= -0.999999: opposite gimbal case
+            r0 = std::atan2(m[1], m[5]) * rad2deg;
+            r1 = mem_00993C68;
+            r2 = 0.0;
+        } else {
+            r0 = std::atan2(m[9], m[10]) * rad2deg;
+            r1 = ext_006A73BA(m[8]) * mem_009937E8;
+            r2 = std::atan2(m[4], m[0]) * rad2deg;
+        }
+        out_d[0] = r0;
+        out_d[1] = r1;
+        out_d[2] = r2;
+        break;
+    }
+
+    case 3:
+        // Negate 3-vector of doubles; copy two trailing int32 fields.
+        out_d[0] = -in_d[0];
+        out_d[1] = -in_d[1];
+        out_d[2] = -in_d[2];
+        lift_field<int32_t>(out, 0x18) = lift_field<int32_t>(in, 0x18);
+        lift_field<int32_t>(out, 0x1C) = lift_field<int32_t>(in, 0x1C);
+        break;
+
+    default:
+        // mode 4 (and out-of-range values): no-op
+        break;
+    }
+}
+} // namespace lift_007202F0

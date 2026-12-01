@@ -166,6 +166,7 @@ struct Unknown_Fields {
     // +0x0   void* vptr (set to       mem_00939794)  (evidence: 0x00464BE0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t field_0x00 (vtable pointer, set to mem_0095651C)  (evidence: 0x00544920) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 mode  (evidence: 0x004938E0, 0x005B0080) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void* vtable (dereferenced; slot +0x14 is queried for the count n)  (evidence: 0x007202F0) // CONFLICT: multiple definitions at +0x0
     // +0x0   std::string              name  (evidence: 0x004D0360) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    next  (evidence: 0x0048A8F0, 0x005A2BD0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 next_or_head  (evidence: 0x00783800, 0x00783820, 0x00788E50) // CONFLICT: multiple definitions at +0x0
@@ -2322,6 +2323,7 @@ struct Unknown_Fields {
     // +0x50  uint32_t field_0x50 (arg2 table word)  (evidence: 0x00865C00) // CONFLICT: multiple definitions at +0x50
     // +0x51  uint8_t                  field_0x51  (evidence: 0x005E4D90)
     // +0x54  float field_0x54         (bulk-copied)  (evidence: 0x00506310) // CONFLICT: multiple definitions at +0x54
+    // +0x54  int32_t mode (switch selector, 0..4)  (evidence: 0x007202F0) // CONFLICT: multiple definitions at +0x54
     // +0x54  uint32_t field_0x54 (vtable pointer, written 0x00933384)  (evidence: 0x00448540) // CONFLICT: multiple definitions at +0x54
     // +0x54  int32_t                  arrayCount  (evidence: 0x006BC760) // CONFLICT: multiple definitions at +0x54
     // +0x54  void*                    childObj  (evidence: 0x006B7280) // CONFLICT: multiple definitions at +0x54
