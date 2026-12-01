@@ -4443,3 +4443,33 @@ void fn_007ACB50(void* self, uint32_t mask) {
     }
 }
 } // namespace lift_007ACB50
+
+// [0x007A7320] sub_007A7320 (112 bytes)
+namespace lift_007A7320 {
+extern void ext_007B2C20(void** slot);
+extern void ext_007B2E50(void* list, void* node);
+extern void* ext_007B3380(void* node);
+
+extern uint8_t mem_00B61218;
+extern uint8_t mem_00B61219;
+
+// @name insertNodeAndCopyValue_007A7320
+// @summary Allocates a 0x1C-byte node, sets its key, inserts it into a sorted list, allocates its data buffer, and copies a 32-bit value into it unless gated by mem_00B61218/mem_00B61219.
+void fn_007A7320(void* list, uint32_t key, void* valuePtr) {
+    void* node = nullptr;
+    ext_007B2C20(&node);
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+        return;
+    }
+
+    lift_field<uint32_t>(node, 0x00) = key;
+    ext_007B2E50(list, node);
+    void* data = ext_007B3380(node);
+
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+        return;
+    }
+
+    lift_field<uint32_t>(data, 0x00) = lift_field<uint32_t>(valuePtr, 0x00);
+}
+} // namespace lift_007A7320
