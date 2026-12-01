@@ -2341,3 +2341,47 @@ uint8_t __stdcall fn_00731550(void* owner, void* self) {
     return 1;
 }
 } // namespace lift_00731550
+
+// [0x00731EA0] sub_00731EA0 (112 bytes)
+namespace lift_00731EA0 {
+// Known callee 0x00726770: selectAndClearSubobjectField (Looks up a key in the subobject at +0x250, sets its index, and clears offset +0x1C of its indexed entry.)
+extern bool ext_00726770(void* self, uint32_t key);
+// Known callee 0x00726860: Unknown::refreshSubobject_00726860 (Looks up the entry for the +0x250 subobject; if valid and in range, replaces the subobject with a new child and dispatches it, otherwise assigns the fallback string at +0xEF0 and returns false.)
+extern bool ext_00726860(void* self);
+// Known callee 0x006BC380: sub_006BC380 (Getter returning int32_t field at offset +0x8.)
+extern int32_t ext_006BC380(void* self);
+// Known callee 0x006C3030: sub_006C3030 (Getter returning int32_t field at offset +0x158.)
+extern int32_t ext_006C3030(void* self);
+// Known callee 0x00731DE0: loadSelectionAndItems (Loads a numeric value and a list of string items from the subobject at +0xAC into the target object, replacing its existing items.)
+extern bool ext_00731DE0(void* self, void* target);
+// Known callee 0x007268D0: Unknown::replaceChildSlot_007268D0 (If the +0x250 slot holds an object, query its replacement via ext_006CD320; if one is returned, store it in the slot and release the previous object via ext_0078ABA0.)
+extern void ext_007268D0(void* self);
+// Known callee 0x00726840: sub_00726840 (32B)
+extern void ext_00726840(void* self);
+// Rdata string "Switcher" at 0x00AAD45C
+extern int mem_00AAD45C;
+
+// Returns this->field_0xAC + 4 (32-bit guest pointer arithmetic, ecx = [esi+0xAC] + 4).
+static inline void* subobject_plus4(void* self) {
+    uint32_t p = lift_field<uint32_t>(self, 0xAC) + 4u;
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(p));
+}
+
+// @name Unknown::processSwitcherSelection_00731EA0
+// @class Unknown
+// @summary Looks up the "Switcher" key in the subobject at +0xAC; if found and refreshed, loads selection items from arg and then runs the slot-replace and cleanup calls.
+// @field Unknown +0xAC uint32_t field_0xAC
+void fn_00731EA0(void* self, void* arg) {
+    uint32_t key = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AAD45C));
+    if (!ext_00726770(subobject_plus4(self), key)) {
+        return;
+    }
+    if (ext_00726860(subobject_plus4(self))) {
+        int32_t a = ext_006BC380(arg);
+        int32_t b = ext_006C3030(reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(a))));
+        ext_00731DE0(self, reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(b))));
+        ext_007268D0(subobject_plus4(self));
+    }
+    ext_00726840(subobject_plus4(self));
+}
+} // namespace lift_00731EA0
