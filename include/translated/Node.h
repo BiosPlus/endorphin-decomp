@@ -156,8 +156,10 @@ struct Node_Fields {
     // +0x50  float                    field_0x50  (evidence: 0x007F0990)
     // +0x51  uint8_t                  isNil  (evidence: 0x005ED330)
     // +0x54  float                    field_0x54  (evidence: 0x007F0990) // CONFLICT: multiple definitions at +0x54
+    // +0x54  uint8_t*                 field_0x54  (evidence: 0x0065B6A0) // CONFLICT: multiple definitions at +0x54
     // +0x54  void**                   field_0x54  (evidence: 0x00525E80) // CONFLICT: multiple definitions at +0x54
     // +0x58  float                    field_0x58  (evidence: 0x007F0990) // CONFLICT: multiple definitions at +0x58
+    // +0x58  uint8_t*                 field_0x58  (evidence: 0x0065B6A0) // CONFLICT: multiple definitions at +0x58
     // +0x58  void**                   field_0x58  (evidence: 0x00525E80) // CONFLICT: multiple definitions at +0x58
     // +0x58  int32_t                  key  (evidence: 0x007205F0) // CONFLICT: multiple definitions at +0x58
     // +0x59  uint8_t                  field_0x59  (evidence: 0x004275C0)
@@ -169,8 +171,10 @@ struct Node_Fields {
     // +0x6C  uint32_t[4]              childrenVec  (evidence: 0x00587FD0) // CONFLICT: multiple definitions at +0x6C
     // +0x6C  uint8_t[]                field_0x6c  (evidence: 0x00587920) // CONFLICT: multiple definitions at +0x6C
     // +0x70  void**                   field_0x70  (evidence: 0x005881D0)
-    // +0x74  void**                   field_0x74  (evidence: 0x005881D0)
-    // +0x78  Node*                    childList  (evidence: 0x007DC600)
+    // +0x74  uint8_t*                 field_0x74  (evidence: 0x0065B6A0) // CONFLICT: multiple definitions at +0x74
+    // +0x74  void**                   field_0x74  (evidence: 0x005881D0) // CONFLICT: multiple definitions at +0x74
+    // +0x78  Node*                    childList  (evidence: 0x007DC600) // CONFLICT: multiple definitions at +0x78
+    // +0x78  uint8_t*                 field_0x78  (evidence: 0x0065B6A0) // CONFLICT: multiple definitions at +0x78
     // +0x7C  void* children_begin (via +0x80)  (evidence: 0x00446430) // CONFLICT: multiple definitions at +0x7C
     // +0x7C  uint8_t[]                childrenVector  (evidence: 0x00587920) // CONFLICT: multiple definitions at +0x7C
     // +0x7C  uint32_t                 children_begin  (evidence: 0x004461B0) // CONFLICT: multiple definitions at +0x7C

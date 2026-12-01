@@ -8594,3 +8594,180 @@ void __thiscall fn_0065EEB0(void* self, void* iter) {
     ext_0065EC70(self, iter);
 }
 } // namespace lift_0065EEB0
+
+// [0x0065B6A0]
+namespace lift_0065B6A0 {
+// @name Unknown::rebuildEntryIndex_0065B6A0
+// @class Unknown
+// @summary Clears the owner's sorted string vector, inserts a (literal, 0) key, then re-inserts one counter-valued key per node entry in [node+0x54,node+0x58) and cross-links each entry in [node+0x74,node+0x78) via two sorted lookups; throws a decorated exception on a missing key.
+// @field Unknown +0x0C uint8_t* field_0x0C
+// @field Unknown +0x10 uint8_t* field_0x10
+// @field Unknown +0x34 uint32_t* field_0x34
+// @field Node +0x54 uint8_t* field_0x54
+// @field Node +0x58 uint8_t* field_0x58
+// @field Node +0x74 uint8_t* field_0x74
+// @field Node +0x78 uint8_t* field_0x78
+
+    void* __thiscall ext_00660870(void* self, void* out_iter, void* first_container, uint8_t* first_ptr, void* last_container, uint8_t* last_ptr);
+    bool __thiscall ext_00429350(void* self, const void* key, const uint32_t* value, uint8_t throw_on_dup);
+    uint32_t ext_007CCEC0(const uint32_t* self, uint32_t a, uint32_t b);
+    void* __thiscall ext_004BBF60(void* self, const void* key);
+    void ext_0065B070(void* dst, const void* src);
+    int32_t ext_007CD040(void* self);
+    void* __thiscall ext_00505C00(void* self, void* out, const void* value);
+    void* ext_004276B0(void* dst, const void* src);
+    void* ext_0066AD10(void* out_str, uint8_t flag);
+    void ext_006A6C87(const void* arg);
+    void* __thiscall ext_0041FF30(void* self, const void* arg1, const void* arg2);
+    extern void ext_006A6DD2(void* obj, const void* throw_info);
+
+    extern void (*mem_00925134)();
+    extern void (*mem_00924FE4)();
+    extern void (*mem_00924FF4)();
+    extern uint32_t mem_009433B0;
+    extern uint8_t mem_00ACDB04;
+    extern uint8_t mem_00ACDAE8[];
+    extern uint8_t mem_00A2F2F0[];
+    extern uint8_t mem_00914FC0[];
+    extern uint8_t mem_009D3748[];
+
+static inline void invalid_param_check(bool cond) {
+    if (!cond && mem_00925134) {
+        mem_00925134();
+    }
+}
+
+static inline uintptr_t addr(const void* p) {
+    return reinterpret_cast<uintptr_t>(p);
+}
+
+// std::string(const char*) through the MSVCP80 import slot.
+static void string_ctor(void* dst) {
+    auto fn = reinterpret_cast<void(__thiscall*)(void*, const char*)>(mem_00924FE4);
+    fn(dst, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_009433B0)));
+}
+
+// std::string::~string through the MSVCP80 import slot.
+static void string_dtor(void* dst) {
+    auto fn = reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4);
+    fn(dst);
+}
+
+// Builds the decorated exception for a missing key and throws it (never returns).
+static void raise_missing_key(const void* key) {
+    alignas(4) uint8_t str_buf[0x1c];
+    void* msg = ext_004276B0(str_buf, key);
+    if ((mem_00ACDB04 & 1u) == 0) {
+        mem_00ACDB04 |= 1u;
+        ext_0066AD10(mem_00ACDAE8, static_cast<uint8_t>(reinterpret_cast<uintptr_t>(mem_00A2F2F0)));
+        ext_006A6C87(mem_00914FC0);
+    }
+    alignas(8) uint8_t exc_obj[0x44] = {};
+    ext_0041FF30(exc_obj, mem_00ACDAE8, msg);
+    ext_006A6DD2(exc_obj, mem_009D3748);
+}
+
+static void raise_key(uint32_t key) {
+    raise_missing_key(reinterpret_cast<const void*>(static_cast<uintptr_t>(key)));
+}
+
+void __thiscall fn_0065B6A0(void* self, void* node_arg) {
+    auto* node = reinterpret_cast<uint8_t*>(node_arg);
+    uint8_t* const vec = reinterpret_cast<uint8_t*>(self) + 0x08;
+
+    // Phase 0: erase the owner's vector range [begin, end).
+    uint8_t* v_begin = lift_field<uint8_t*>(self, 0x0C);
+    uint8_t* v_end = lift_field<uint8_t*>(self, 0x10);
+    invalid_param_check(addr(v_begin) <= addr(v_end));
+    alignas(4) uint8_t erase_out[8] = {};
+    ext_00660870(vec, erase_out, vec, v_begin, vec, v_end);
+
+    // Phase 1: insert (literal, 0).
+    alignas(4) uint8_t key[0x1c];
+    string_ctor(key);
+    uint32_t zero = 0;
+    ext_00429350(vec, key, &zero, 1);
+    string_dtor(key);
+
+    // Phase 2: slot = cdecl(owner+0x34, 0, 0); target = slot; first = node-lookup(key); owner-slot init.
+    uint32_t slot = ext_007CCEC0(lift_field<const uint32_t*>(self, 0x34), 0, 0);
+    string_ctor(key);
+    uint8_t* target = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(slot));
+    void* first = ext_004BBF60(node, key);
+    ext_0065B070(target, first);
+    string_dtor(key);
+
+    // Phase 3: for each node entry in [node+0x54, node+0x58): insert(cur, &counter).
+    uint32_t l10 = 0;
+    uint8_t* cur = lift_field<uint8_t*>(node, 0x54);
+    for (;;) {
+        invalid_param_check(addr(lift_field<uint8_t*>(node, 0x54)) <= addr(lift_field<uint8_t*>(node, 0x58)));
+        uint8_t* ne = lift_field<uint8_t*>(node, 0x58);
+        l10 = static_cast<uint32_t>(addr(ne));
+        if (cur == ne) {
+            break;
+        }
+        l10 = static_cast<uint32_t>(ext_007CD040(lift_field<void*>(self, 0x34)));
+        invalid_param_check(addr(cur) < addr(ne));
+        ext_00429350(vec, cur, &l10, 1);
+        invalid_param_check(addr(cur) < addr(ne));
+        cur += 0x1c;
+    }
+
+    // Phase 4: for each entry in [node+0x74, node+0x78): cross-link via two lookups.
+    invalid_param_check(addr(lift_field<uint8_t*>(node, 0x74)) <= addr(lift_field<uint8_t*>(node, 0x78)));
+    uint8_t* iter = lift_field<uint8_t*>(node, 0x74);
+    for (;;) {
+        uint8_t* ne = lift_field<uint8_t*>(node, 0x78);
+        invalid_param_check(addr(lift_field<uint8_t*>(node, 0x74)) <= addr(ne));
+        if (iter == ne) {
+            break;
+        }
+        invalid_param_check(addr(iter) < addr(ne));
+        uint8_t* elem = *reinterpret_cast<uint8_t**>(iter);
+
+        // First lookup: key at elem+0x20.
+        l10 = static_cast<uint32_t>(addr(elem + 0x20));
+        uint32_t it1[2] = {};
+        ext_00505C00(vec, it1, elem + 0x20);
+        uint8_t* vb = lift_field<uint8_t*>(self, 0x0C);
+        uint8_t* ve = lift_field<uint8_t*>(self, 0x10);
+        invalid_param_check(addr(vb) <= addr(ve));
+        invalid_param_check(it1[0] == addr(vec));
+        if (it1[1] == addr(ve)) {
+            raise_key(l10);
+        }
+        invalid_param_check(it1[1] < addr(ve));
+        uint32_t p1 = it1[1] + 0x1c;
+        if (p1 == 0) {
+            raise_key(l10);
+        }
+        uint32_t a = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(p1));
+
+        // Second lookup: key at elem+0x3c.
+        l10 = static_cast<uint32_t>(addr(elem + 0x3c));
+        uint32_t it2[2] = {};
+        ext_00505C00(vec, it2, elem + 0x3c);
+        vb = lift_field<uint8_t*>(self, 0x0C);
+        ve = lift_field<uint8_t*>(self, 0x10);
+        invalid_param_check(addr(vb) <= addr(ve));
+        invalid_param_check(it2[0] == addr(vec));
+        if (it2[1] == addr(ve)) {
+            raise_key(l10);
+        }
+        invalid_param_check(it2[1] < addr(ve));
+        uint32_t p2 = it2[1] + 0x1c;
+        if (p2 == 0) {
+            raise_key(l10);
+        }
+        uint32_t c = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(p2));
+
+        uint32_t r = ext_007CCEC0(lift_field<const uint32_t*>(self, 0x34), a, c);
+        void* it3 = ext_004BBF60(node, elem + 0x58);
+        ext_0065B070(reinterpret_cast<void*>(static_cast<uintptr_t>(r)), it3);
+
+        invalid_param_check(addr(iter) < addr(lift_field<uint8_t*>(node, 0x78)));
+        iter += 4;
+    }
+}
+} // namespace lift_0065B6A0
