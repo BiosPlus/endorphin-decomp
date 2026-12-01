@@ -10386,3 +10386,53 @@ extern void __thiscall fn_005A8C70(void* self, void* arg0) {
         ext_0063F530(arg0, reinterpret_cast<const void*>(0x0095E720), 0, 1)));
 }
 } // namespace lift_005A8C70
+
+// [0x005A1B20]
+namespace lift_005A1B20 {
+// @name syncTransformsInContainer
+// @summary Iterates over the container at +0x5A4 and calls TransformOwner::syncTransformWithParent on each element's +0x28 field if IsResolvedChildStateOneWithNonZeroField8 returns true.
+// @field void* +0x5A4 void* field_0x5a4
+// @field void* +0x5A8 void* field_0x5a8
+
+extern int __thiscall ext_0059E060(void* self);
+extern void __thiscall ext_005E1760(void* self);
+extern void __thiscall ext_00673C20(void* self);
+extern void (__cdecl* mem_00925134)(void);
+
+struct IterPair {
+    void* container;
+    void* node;
+};
+
+void __thiscall fn_005A1B20(void* self) {
+    if (static_cast<uint8_t>(ext_0059E060(self)) == 0) {
+        return;
+    }
+
+    char* edi = static_cast<char*>(self) + 0x5A4;
+    void* head = *reinterpret_cast<void**>(static_cast<char*>(self) + 0x5A8);
+    IterPair iter;
+    iter.container = edi;
+    iter.node = *reinterpret_cast<void**>(head);
+
+    while (true) {
+        void* end_node = *reinterpret_cast<void**>(edi + 4);
+        if (iter.container == nullptr || iter.container != edi) {
+            mem_00925134();
+        }
+        if (iter.node == end_node) {
+            break;
+        }
+        if (iter.container == nullptr) {
+            mem_00925134();
+        }
+        if (iter.node == *reinterpret_cast<void**>(static_cast<char*>(iter.container) + 4)) {
+            mem_00925134();
+        }
+
+        void* elem = *reinterpret_cast<void**>(static_cast<char*>(iter.node) + 0x28);
+        ext_005E1760(elem);
+        ext_00673C20(&iter);
+    }
+}
+} // namespace lift_005A1B20
