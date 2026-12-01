@@ -6850,3 +6850,35 @@ void __thiscall fn_004B0470(
     }
 }
 } // namespace lift_004B0470
+
+// [0x004B05A0] sub_004B05A0 (143 bytes)
+namespace lift_004B05A0 {
+// Known callee 0x004B0470: Unknown::updateSelectionWithFallback_004B0470 (Copies state from +0x08 to +0x264, updates selection from src, and falls back to +0x200 if selection remains empty.)
+extern void ext_004B0470(void* self, const void* src, uint32_t mode, void* filterCtx1, void* filterCtx2, uint32_t field14Val, uint8_t sortFlag, uint8_t filterFlag);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
+extern void* ext_006A5C62(uint32_t size);
+// Known callee 0x004B0060: InitVtblAndHolders_004B0060 (Thiscall init: base init, stores arg at +0x10, copy-constructs two PtrVectorHolder sub-objects (at +0x14 and +0x34), and sets +0x08 = arg + 0x210.)
+extern void* ext_004B0060(void* self, uint32_t arg);
+// Known callee 0x00665870: sub_00665870 (Returns global int32 value from mem_00B59420.)
+extern int32_t ext_00665870(void);
+// Known callee 0x00666670: Unknown::DispatchOrDrain_00666670 (Dispatches through the delegate at +0x00 when set; otherwise drains/destroys the argument object based on its state.)
+extern void* ext_00666670(int32_t ctx, void* arg);
+
+// @name Unknown::selectAllocInitDispatch_004B05A0
+// @class Unknown
+// @summary Calls updateSelection (0x004B0470) with the byte at +0x360 as filterFlag, allocates a 0x54-byte object and initializes it via 0x004B0060 when non-null, then passes the int32 from 0x00665870 and the init result to the dispatch/drain helper 0x00666670.
+// @field Unknown +0x360 uint8_t field_0x360
+void fn_004B05A0(void* self, const void* a1, uint32_t a2, void* a3, void* a4, uint32_t a5) {
+    uint8_t filterFlag = lift_field<uint8_t>(self, 0x360);
+    ext_004B0470(self, a1, a2, a3, a4, a5, 1, filterFlag);
+
+    void* obj = ext_006A5C62(0x54);
+    void* initObj = nullptr;
+    if (obj != nullptr) {
+        initObj = ext_004B0060(obj, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)));
+    }
+
+    int32_t v = ext_00665870();
+    ext_00666670(v, initObj);
+}
+} // namespace lift_004B05A0
