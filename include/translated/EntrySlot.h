@@ -8,7 +8,13 @@
 // Recovered field layout for EntrySlot:
 namespace lifted_layout {
 struct EntrySlot_Fields {
-    // +0x0   uint32_t                 key  (evidence: 0x007097C0)
-    // +0x4   void*                    item  (evidence: 0x007097C0)
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x0075D740) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 key  (evidence: 0x007097C0) // CONFLICT: multiple definitions at +0x0
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x0075D740) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    item  (evidence: 0x007097C0) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x0075D740)
+    // +0x18  uint32_t                 field_0x18  (evidence: 0x0075D740)
+    // +0x20  int32_t                  field_0x20  (evidence: 0x0075D740)
+    // +0x30  int32_t*                 field_0x30  (evidence: 0x0075D740)
 };
 } // namespace lifted_layout

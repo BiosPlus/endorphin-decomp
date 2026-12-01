@@ -129,7 +129,7 @@ struct Object_Fields {
     // +0x28  void*                    buf_end  (evidence: 0x006818B0) // CONFLICT: multiple definitions at +0x28
     // +0x28  uint8_t**                children_end  (evidence: 0x00676230) // CONFLICT: multiple definitions at +0x28
     // +0x28  float                    field_0x28  (evidence: 0x00602EC0, 0x00645E20) // CONFLICT: multiple definitions at +0x28
-    // +0x28  uint32_t                 field_0x28  (evidence: 0x00557380, 0x00622B40, 0x00790D40, 0x00790D60, 0x0079ADA0, 0x0079DCE0, 0x007C2E50) // CONFLICT: multiple definitions at +0x28
+    // +0x28  uint32_t                 field_0x28  (evidence: 0x00557380, 0x00622B40, 0x0075D740, 0x00790D40, 0x00790D60, 0x0079ADA0, 0x0079DCE0, 0x007C2E50) // CONFLICT: multiple definitions at +0x28
     // +0x28  void*                    field_0x28  (evidence: 0x004E8050) // CONFLICT: multiple definitions at +0x28
     // +0x2A  uint16_t                 field_0x2A  (evidence: 0x008676F0, 0x008683F0)
     // +0x2C  void*                    buf_cap  (evidence: 0x006818B0) // CONFLICT: multiple definitions at +0x2C
@@ -334,7 +334,8 @@ struct Object_Fields {
     // +0x1D4 void*                    buf_0x1D4  (evidence: 0x005EF450) // CONFLICT: multiple definitions at +0x1D4
     // +0x1D4 void*                    field_0x1d4  (evidence: 0x00717DE0) // CONFLICT: multiple definitions at +0x1D4
     // +0x1D8 int                      field_0x1d8  (evidence: 0x00717DE0)
-    // +0x1DC uint8_t                  field_0x1dc  (evidence: 0x00717DE0)
+    // +0x1DC uint32_t                 field_0x1dc  (evidence: 0x0075D740) // CONFLICT: multiple definitions at +0x1DC
+    // +0x1DC uint8_t                  field_0x1dc  (evidence: 0x00717DE0) // CONFLICT: multiple definitions at +0x1DC
     // +0x1DD uint8_t                  field_0x1dd  (evidence: 0x00717DE0)
     // +0x1E4 uint32_t                 field_0x1e4  (evidence: 0x007C5C30) // CONFLICT: multiple definitions at +0x1E4
     // +0x1E4 uint8_t                  str_0x1E4  (evidence: 0x005EF450) // CONFLICT: multiple definitions at +0x1E4

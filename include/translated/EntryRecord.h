@@ -8,6 +8,12 @@
 // Recovered field layout for EntryRecord:
 namespace lifted_layout {
 struct EntryRecord_Fields {
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x0075D740)
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x0075D740)
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x0075D740)
+    // +0x20  int32_t                  field_0x20  (evidence: 0x0075D740)
+    // +0x30  int32_t*                 field_0x30  (evidence: 0x0075D740)
+    // +0x38  uint32_t                 field_0x38  (evidence: 0x0075D740)
     // +0x14C uint8_t                  field_0x14C  (evidence: 0x00759C60)
 };
 } // namespace lifted_layout

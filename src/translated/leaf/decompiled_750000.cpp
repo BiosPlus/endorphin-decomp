@@ -2660,3 +2660,241 @@ bool fn_0075F9A0(void* self, void* other) {
     return true;
 }
 } // namespace lift_0075F9A0
+
+// [0x0075D740]
+namespace lift_0075D740 {
+// @name Unknown::validateAndEmitEntry_0075D740
+// @class Unknown
+// @summary Looks up an entry record for (obj, ordinal), validates its state against obj, then emits the record's fields and the slot array to the stream at this+0xAC+4; returns false on any validation mismatch.
+// @field Unknown +0xAC void* field_0xAC
+// @field Object +0x28 uint32_t field_0x28
+// @field Object +0x1DC uint32_t field_0x1dc
+// @field EntryRecord +0x00 uint32_t field_0x00
+// @field EntryRecord +0x04 uint32_t field_0x04
+// @field EntryRecord +0x08 uint32_t field_0x08
+// @field EntryRecord +0x20 int32_t field_0x20
+// @field EntryRecord +0x30 int32_t* field_0x30
+// @field EntryRecord +0x38 uint32_t field_0x38
+// @field EntrySlot +0x00 uint32_t field_0x00
+// @field EntrySlot +0x04 uint32_t field_0x04
+// @field EntrySlot +0x08 uint32_t field_0x08
+// @field EntrySlot +0x18 uint32_t field_0x18
+// @field EntrySlot +0x20 int32_t field_0x20
+// @field EntrySlot +0x30 int32_t* field_0x30
+
+
+// Callees (thiscall-style; receiver passed as first argument).
+extern uint32_t ext_006FDF90(void* self, uint32_t ordinal, uint32_t index);
+extern int32_t ext_00715550(void* self);
+extern int32_t ext_006D81F0(void* self);
+extern void ext_007275F0(void* self, const char* str);
+extern void ext_00728410(void* self);
+extern void ext_00727C80(void* self, int32_t val);
+extern void ext_007283B0(void* self);
+extern int32_t ext_006FDFC0(void* self, uint32_t ordinal, uint32_t index);
+extern uint32_t ext_006FDF70(void* self, uint32_t index);
+extern int32_t ext_006FC930(void* self);
+extern uint32_t ext_006D23F0(uint32_t self, uint32_t index);
+extern void ext_00727FE0(void* self, double val);
+extern void ext_007284D0(void* self);
+
+// Read-only string/data constants passed by address.
+extern const char mem_00AADCA8[];
+extern const char mem_00AADD00[];
+extern const char mem_00AADD14[];
+extern const char mem_00AADCF0[];
+extern const char mem_00AADC60[];
+extern const char mem_00AADCE8[];
+extern const char mem_00AADCE0[];
+extern const char mem_00AABBC0[];
+extern const char mem_00AADCD4[];
+extern const char mem_00AADCCC[];
+
+// Polymorphic view of the object passed as the first argument; slot 0 is at [vtbl+0].
+struct VSlotObject {
+    virtual int32_t vslot0() = 0;
+};
+
+inline int32_t call_vslot0(void* obj) {
+    return reinterpret_cast<VSlotObject*>(obj)->vslot0();
+}
+
+template <typename T>
+inline T* as_ptr(uint32_t addr) {
+    return reinterpret_cast<T*>(static_cast<uintptr_t>(addr));
+}
+
+bool fn_0075D740(void* self, void* obj, uint32_t ordinal) {
+    // stream = *(self + 0xAC) + 4
+    auto stream = [&]() -> void* {
+        return static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    };
+
+    // Epilogue shared by every "success" exit.
+    auto finish = [&]() -> bool {
+        ext_007284D0(stream());
+        ext_007283B0(stream());
+        return true;
+    };
+
+    void* rec = as_ptr<void>(static_cast<uint32_t>(
+        ext_00715550(as_ptr<void>(ext_006FDF90(obj, ordinal, 3)))));
+
+    uint32_t t = lift_field<uint32_t>(rec, 0x00);
+    if (t != 0 && t != 4) {
+        if (call_vslot0(obj) != 4) return false;
+        if (lift_field<uint32_t>(rec, 0x00) != 3) return false;
+    }
+    t = lift_field<uint32_t>(rec, 0x00);
+
+    if (lift_field<uint32_t>(rec, 0x04) != 2) return false;
+    if (t == 4) {
+        if (lift_field<int32_t>(rec, 0x20) > 1) return false;
+    } else if (t == 3) {
+        if (lift_field<int32_t>(rec, 0x20) != ext_006D81F0(obj)) return false;
+    }
+
+    // ---- header emission ----
+    ext_007275F0(stream(), mem_00AADCA8);
+    ext_00728410(stream());
+
+    {
+        void* st = stream();
+        uint32_t r38 = lift_field<uint32_t>(rec, 0x38);
+        ext_007275F0(st, mem_00AADD00);
+        ext_00727C80(st, static_cast<int32_t>(r38));
+        ext_007283B0(st);
+    }
+
+    ext_007275F0(stream(), mem_00AADD14);
+
+    if (t == 0) {
+        ext_00727C80(stream(), 0);
+    } else if (t == 3) {
+        ext_00727C80(stream(), 6);
+    } else if (t == 4) {
+        ext_00727C80(stream(), 2);
+    }
+    ext_007283B0(stream());
+
+    int32_t p8 = lift_field<int32_t>(rec, 0x08);
+    int32_t count = lift_field<int32_t>(rec, 0x20);
+
+    ext_007275F0(stream(), mem_00AADCF0);
+    ext_00727C80(stream(), count);
+    ext_007283B0(stream());
+
+    ext_007275F0(stream(), mem_00AADC60);
+    {
+        int32_t* arr = lift_field<int32_t*>(rec, 0x30);
+        for (int32_t i = 0; i < count; ++i) {
+            int32_t val = (arr[i] < p8) ? arr[i] : 0;
+            ext_00727C80(stream(), val);
+        }
+    }
+    ext_007283B0(stream());
+
+    // ---- lookup of slot record ----
+    int32_t idx = ext_006FDFC0(obj, ordinal, 3);
+    if (call_vslot0(obj) != 5) {
+        call_vslot0(obj);
+    }
+
+    if (ext_006FC930(as_ptr<void>(ext_006FDF70(obj, static_cast<uint32_t>(idx)))) == 0) {
+        return finish();
+    }
+    void* q = as_ptr<void>(static_cast<uint32_t>(
+        ext_006FC930(as_ptr<void>(ext_006FDF70(obj, static_cast<uint32_t>(idx))))));
+
+    auto& q0 = lift_field<uint32_t>(q, 0x00);
+    if (q0 != 0 && q0 != 1 && q0 != 2) q0 = 0;
+
+    if (lift_field<uint32_t>(q, 0x04) != 0 && lift_field<uint32_t>(q, 0x04) != 2) {
+        q0 = 0;
+    }
+
+    // Validate against obj.
+    if (q0 == 1) {
+        bool ok = (lift_field<uint32_t>(q, 0x04) == 0)
+                      ? (lift_field<uint32_t>(q, 0x08) == lift_field<uint32_t>(obj, 0x28))
+                      : (lift_field<uint32_t>(q, 0x20) == lift_field<uint32_t>(obj, 0x28));
+        if (!ok) q0 = 0;
+    } else if (q0 == 2) {
+        if (call_vslot0(obj) != 4) {
+            q0 = 0;
+        } else if (lift_field<uint32_t>(q, 0x04) != 0) {
+            if (lift_field<uint32_t>(q, 0x20) != lift_field<uint32_t>(obj, 0x1DC)) q0 = 0;
+        } else {
+            if (lift_field<uint32_t>(q, 0x08) != lift_field<uint32_t>(obj, 0x1DC)) q0 = 0;
+        }
+    }
+
+    if (q == nullptr) {
+        return finish();
+    }
+
+    // ---- slot header emission ----
+    ext_007275F0(stream(), mem_00AADCE8);
+    if (q0 == 0) {
+        ext_00727C80(stream(), 0);
+    } else if (q0 == 1) {
+        ext_00727C80(stream(), lift_field<uint32_t>(q, 0x04) == 0 ? 3 : 4);
+    } else if (q0 == 2) {
+        ext_00727C80(stream(), lift_field<uint32_t>(q, 0x04) == 0 ? 7 : 8);
+    }
+    ext_007283B0(stream());
+
+    if (q0 == 0) {
+        return finish();
+    }
+
+    // ---- 16-byte double records ----
+    {
+        void* st = stream();
+        int32_t n = lift_field<int32_t>(q, 0x08);
+        ext_007275F0(st, mem_00AADCE0);
+        ext_00727C80(st, n);
+        ext_007283B0(st);
+    }
+    ext_007275F0(stream(), mem_00AABBC0);
+    {
+        int32_t n = lift_field<int32_t>(q, 0x08);
+        uint32_t base = lift_field<uint32_t>(q, 0x18);
+        for (int32_t i = 0; i < n; ++i) {
+            uint32_t off = base + static_cast<uint32_t>(i) * 0x10u;
+            uint32_t e0 = ext_006D23F0(off, 0);
+            double d0 = lift_field<double>(as_ptr<void>(e0), 0);
+            ext_00727FE0(stream(), d0);
+            uint32_t e1 = ext_006D23F0(off, 1);
+            double d1 = lift_field<double>(as_ptr<void>(e1), 0);
+            ext_00727FE0(stream(), d1);
+        }
+    }
+    ext_007283B0(stream());
+
+    if (lift_field<uint32_t>(q, 0x04) != 2) {
+        return finish();
+    }
+
+    // ---- indexed int array ----
+    {
+        void* st = stream();
+        int32_t q20 = lift_field<int32_t>(q, 0x20);
+        ext_007275F0(st, mem_00AADCD4);
+        ext_00727C80(st, q20);
+        ext_007283B0(st);
+    }
+    ext_007275F0(stream(), mem_00AADCCC);
+    {
+        int32_t q20 = lift_field<int32_t>(q, 0x20);
+        int32_t* arr = lift_field<int32_t*>(q, 0x30);
+        for (int32_t i = 0; i < q20; ++i) {
+            int32_t val = (arr[i] < q20) ? arr[i] : 0;
+            ext_00727C80(stream(), val);
+        }
+    }
+    ext_007283B0(stream());
+
+    return finish();
+}
+} // namespace lift_0075D740
