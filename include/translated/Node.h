@@ -276,6 +276,7 @@ struct Node_Fields {
     // +0x164 uint32_t                 field_0x164  (evidence: 0x007DA8E0) // CONFLICT: multiple definitions at +0x164
     // +0x168 uint8_t                  field_0x168  (evidence: 0x005CC200) // CONFLICT: multiple definitions at +0x168
     // +0x168 void*                    field_0x168  (evidence: 0x005C0720) // CONFLICT: multiple definitions at +0x168
+    // +0x16C uint8_t[0]               unit_converter  (evidence: 0x00564090)
     // +0x170 MsvcStringParam          field_0x170  (evidence: 0x004964F0) // CONFLICT: multiple definitions at +0x170
     // +0x170 uint32_t                 field_0x170  (evidence: 0x008707F0) // CONFLICT: multiple definitions at +0x170
     // +0x174 void*                    field_0x174  (evidence: 0x005C0200, 0x005C0720)
@@ -325,5 +326,6 @@ struct Node_Fields {
     // +0x2D0 void*                    field_0x2d0  (evidence: 0x0059B4B0)
     // +0x2D4 void*                    field_0x2d4  (evidence: 0x0059B4B0)
     // +0x2DC void*                    field_0x2dc  (evidence: 0x0059B4B0)
+    // +0x420 uint32_t                 frame_or_channel_index  (evidence: 0x00564090)
 };
 } // namespace lifted_layout

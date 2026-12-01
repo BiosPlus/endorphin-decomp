@@ -6848,3 +6848,136 @@ void __thiscall fn_00563CA0(void* self, void* model, float* out_matrix) {
     fn_00563CA0(self, parent, out_matrix);
 }
 } // namespace lift_00563CA0
+
+// [0x00564090]
+namespace lift_00564090 {
+void __thiscall ext_0067E820(float* self, const float* rhs);
+void __thiscall ext_0067DAD0(const float* self, float* out_rot);
+void __thiscall ext_00694B60(const float* mat, int order, float* out);
+bool __thiscall ext_00563260(void* self, void* model);
+void __thiscall ext_0067E990(float* self, const float* rhs);
+void __thiscall ext_004F4E50(const float* mat, int order, float* out);
+float* __thiscall ext_00554DC0(void* self, float* out, float x, float y, float z);
+float* __thiscall ext_00553230(void* self, float* out, float x, float y, float z);
+void* __thiscall ext_007C5664(void* model);
+void __thiscall ext_007C568E(void* transform, float* scale);
+void __thiscall ext_007C5688(void* transform, float* translation);
+void __thiscall ext_007C5682(void* transform, float* euler_rot);
+void* __thiscall ext_007C567C(void* model);
+
+extern void* mem_00924FE0;
+extern void* mem_00924FC4;
+extern void* mem_00924FF4;
+
+// @name exportNodeTransformToXSI_00564090
+// @summary Exports a node's transform and base pose to a CSLModel, optionally computing relative transform against a matching parent node.
+// @field Node +0x420 uint32_t frame_or_channel_index
+// @field Node +0x16c uint8_t[0] unit_converter
+// @field Arg1 +0x004 void* transform_iface
+// @field Arg1 +0x18c void* parent_owner
+// @field Arg1 +0x190 void* parent_node
+// @field Arg1 +0x1e0 int32_t node_type
+// @field Arg1 +0x1e4 uint8_t[28] node_name_std_string
+
+void __thiscall sub_00564090(void* self, void* arg1, void* model) {
+    void* iface = static_cast<uint8_t*>(arg1) + 4;
+    void** iface_vtbl = *reinterpret_cast<void***>(iface);
+    reinterpret_cast<void(__thiscall*)(void*, int)>(iface_vtbl[1])(iface, 2);
+
+    uint32_t chan = lift_field<uint32_t>(self, 0x420);
+    const float* src_mat = reinterpret_cast<const float*(__thiscall*)(void*, uint32_t)>(iface_vtbl[3])(iface, chan);
+
+    float mat[16];
+    for (int i = 0; i < 16; ++i) {
+        mat[i] = src_mat[i];
+    }
+
+    if (!model) {
+        return;
+    }
+
+    if (lift_field<void*>(arg1, 0x190) == nullptr) {
+        void* owner = lift_field<void*>(arg1, 0x18c);
+        void* owner_iface = static_cast<uint8_t*>(owner) + 0x154;
+        void** owner_vtbl = *reinterpret_cast<void***>(owner_iface);
+        const float* parent_mat = reinterpret_cast<const float*(__thiscall*)(void*)>(owner_vtbl[1])(owner_iface);
+        ext_0067E820(mat, parent_mat);
+    }
+
+    float trans_a[3] = {mat[12], mat[13], mat[14]};
+    float rot_mat[9] = {1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f};
+    ext_0067DAD0(mat, rot_mat);
+
+    float euler_a[3] = {0.0f, 0.0f, 0.0f};
+    ext_00694B60(rot_mat, 0, euler_a);
+
+    float vec_b[3] = {0.0f, 0.0f, 0.0f};
+    float vec_c[3] = {0.0f, 0.0f, 0.0f};
+    bool use_rel = false;
+
+    if (ext_00563260(self, model) && lift_field<int32_t>(arg1, 0x1e0) == 3) {
+        uint8_t name_buf[32];
+        auto ctor = reinterpret_cast<void(__thiscall*)(void*, const void*)>(mem_00924FE0);
+        auto eq_op = reinterpret_cast<bool(__cdecl*)(const void*, const void*)>(mem_00924FC4);
+        auto dtor = reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4);
+
+        ctor(name_buf, static_cast<const uint8_t*>(arg1) + 0x1e4);
+        use_rel = true;
+
+        void* found = nullptr;
+        void* cur = lift_field<void*>(arg1, 0x190);
+        while (cur && !found) {
+            if (lift_field<int32_t>(cur, 0x1e0) == 1) {
+                void** cur_vtbl = *reinterpret_cast<void***>(cur);
+                const void* cur_name = reinterpret_cast<const void*(__thiscall*)(void*)>(cur_vtbl[9])(cur);
+                if (eq_op(cur_name, name_buf)) {
+                    found = cur;
+                    break;
+                }
+            }
+            cur = lift_field<void*>(cur, 0x190);
+        }
+
+        if (found) {
+            float out_mat1[16];
+            float out_mat2[16];
+            void* found_iface = static_cast<uint8_t*>(found) + 4;
+            void** found_vtbl = *reinterpret_cast<void***>(found_iface);
+            reinterpret_cast<void(__thiscall*)(void*, float*, int, uint32_t)>(found_vtbl[4])(
+                found_iface, out_mat1, 0, lift_field<uint32_t>(self, 0x420));
+            reinterpret_cast<void(__thiscall*)(void*, float*, int, uint32_t)>(iface_vtbl[4])(
+                iface, out_mat2, 0, lift_field<uint32_t>(self, 0x420));
+            ext_0067E990(out_mat2, out_mat1);
+            vec_b[0] = out_mat2[12];
+            vec_b[1] = out_mat2[13];
+            vec_b[2] = out_mat2[14];
+            ext_004F4E50(out_mat2, 0, vec_c);
+        }
+
+        dtor(name_buf);
+    }
+
+    void* unit_conv = static_cast<uint8_t*>(self) + 0x16c;
+    float tmp1[3], tmp2[3], tmp3[3], tmp4[3];
+    float* trans_a_scaled = ext_00554DC0(unit_conv, tmp1, trans_a[0], trans_a[1], trans_a[2]);
+    float* euler_a_scaled = ext_00553230(unit_conv, tmp2, euler_a[0], euler_a[1], euler_a[2]);
+    float* vec_b_scaled = ext_00554DC0(unit_conv, tmp3, vec_b[0], vec_b[1], vec_b[2]);
+    float* vec_c_scaled = ext_00553230(unit_conv, tmp4, vec_c[0], vec_c[1], vec_c[2]);
+
+    float scale[3] = {1.0f, 1.0f, 1.0f};
+
+    void* transform = ext_007C5664(model);
+    if (transform) {
+        ext_007C568E(transform, scale);
+        ext_007C5688(transform, use_rel ? vec_b_scaled : trans_a_scaled);
+        ext_007C5682(transform, euler_a_scaled);
+    }
+
+    void* base_pose = ext_007C567C(model);
+    if (base_pose) {
+        ext_007C568E(base_pose, scale);
+        ext_007C5688(base_pose, use_rel ? vec_b_scaled : trans_a_scaled);
+        ext_007C5682(base_pose, use_rel ? vec_c_scaled : euler_a_scaled);
+    }
+}
+} // namespace lift_00564090
