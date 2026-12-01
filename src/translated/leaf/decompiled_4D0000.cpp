@@ -3610,3 +3610,68 @@ extern void __fastcall fn_004DA2B0(void* self) {
     ext_006246B0(self);
 }
 } // namespace lift_004DA2B0
+
+// [0x004DADE0]
+namespace lift_004DADE0 {
+extern void ext_004026E0(void* this_ptr);
+extern void ext_004ED6B0(void* this_ptr);
+extern void ext_005B1870(void* self);
+extern void ext_006A5C5C(void* ptr);
+extern void ext_00495250(void* self);
+extern void ext_004DA2B0(void* self);
+extern void ext_004C2330(void* this_ptr);
+
+// @name Unknown::destructorBody_004DADE0
+// @class Unknown
+// @summary Destructor body: resets vtables, tidies the vectors at +0x454/+0x444, destroys subobjects at +0x3E8/+0x398/+0x348, frees the owned pointer at +0x334, destroys the string at +0x19C, flushes/frees the child at +0x18C, then runs the base teardown ext_004C2330.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0C
+// @field Unknown +0x150 uint32_t field_0x150
+// @field Unknown +0x154 uint32_t field_0x154
+// @field Unknown +0x158 uint32_t field_0x158
+// @field Unknown +0x180 uint32_t field_0x180
+// @field Unknown +0x184 uint32_t field_0x184
+// @field Unknown +0x18C uint32_t field_0x18C
+// @field Unknown +0x334 uint32_t field_0x334
+// @field Unknown +0x338 uint32_t field_0x338
+// @field Unknown +0x33C uint32_t field_0x33C
+void fn_004DADE0(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    lift_field<uint32_t>(self, 0x00) = 0x00949B0Cu;
+    lift_field<uint32_t>(self, 0x04) = 0x00949AC4u;
+    lift_field<uint32_t>(self, 0x08) = 0x00949A84u;
+    lift_field<uint32_t>(self, 0x0C) = 0x00949A34u;
+    lift_field<uint32_t>(self, 0x150) = 0x00949A20u;
+    lift_field<uint32_t>(self, 0x154) = 0x00949A10u;
+    lift_field<uint32_t>(self, 0x158) = 0x009499E4u;
+    lift_field<uint32_t>(self, 0x180) = 0x009499DCu;
+    lift_field<uint32_t>(self, 0x184) = 0x009499D0u;
+
+    ext_004026E0(base + 0x454);
+    ext_004026E0(base + 0x444);
+    ext_004ED6B0(base + 0x3E8);
+    ext_004ED6B0(base + 0x398);
+    ext_005B1870(base + 0x348);
+
+    void* owned = lift_field<void*>(self, 0x334);
+    if (owned != nullptr) {
+        ext_006A5C5C(owned);
+    }
+    lift_field<uint32_t>(self, 0x334) = 0;
+    lift_field<uint32_t>(self, 0x338) = 0;
+    lift_field<uint32_t>(self, 0x33C) = 0;
+
+    ext_00495250(base + 0x19C);
+
+    void* child = lift_field<void*>(self, 0x18C);
+    if (child != nullptr) {
+        ext_004DA2B0(child);
+        ext_006A5C5C(child);
+    }
+
+    ext_004C2330(self);
+}
+} // namespace lift_004DADE0
