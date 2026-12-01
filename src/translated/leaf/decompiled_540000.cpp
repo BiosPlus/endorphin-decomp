@@ -5752,3 +5752,117 @@ void fn_005484E0(void* self, void* arg) {
     }
 }
 } // namespace lift_005484E0
+
+// [0x0054F420] sub_0054F420 (717 bytes)
+namespace lift_0054F420 {
+void* __thiscall ext_00534590(void* self, const void* src);
+void __thiscall ext_00405FB0(void* self);
+std::int32_t __thiscall ext_00504990(void* self);
+void* __cdecl ext_00486EA0(std::uint32_t count, std::uint32_t zero);
+std::uint8_t* __cdecl ext_0054F170(std::uint8_t* srcBegin, std::uint8_t* srcEnd,
+                                   std::uint8_t* dst, void* self,
+                                   std::uint8_t* newBuf, std::uint32_t zero);
+std::uint8_t* __thiscall ext_0054F2C0(void* self, std::uint8_t* dst,
+                                      std::uint32_t count, const void* value);
+void __thiscall ext_00536290(void* self, std::uint8_t* first, std::uint8_t* last);
+void __cdecl ext_006A5C5C(void* p);
+void __stdcall ext_006A6DD2(void* exc, void* throwInfo);
+std::uint8_t* __thiscall ext_0054F370(void* self, std::uint8_t* first,
+                                      std::uint8_t* last, std::uint8_t* out);
+void __cdecl ext_0054F1B0(std::uint8_t* begin, std::uint8_t* end, const void* value);
+std::uint32_t __cdecl ext_0054F290(std::uint8_t* begin, std::uint8_t* end, std::uint8_t* dst);
+void __fastcall ext_0054E360(void* self);
+
+// @name Unknown::insertCopiesOfRecord104
+// @class Unknown
+// @summary Inserts `count` copies of the 0x68-byte record at *value before pos in a begin/end/cap vector, reallocating with geometric growth when capacity is short; throws if the result would exceed max size.
+// @field Unknown +0x04 std::uint8_t* begin
+// @field Unknown +0x08 std::uint8_t* end
+// @field Unknown +0x0C std::uint8_t* capEnd
+void __thiscall fn_0054F420(void* self, [[maybe_unused]] std::uint32_t hiddenArg0,
+                            std::uint8_t* pos, std::uint32_t count, const void* value) {
+    constexpr std::uint32_t kMaxRecords = 0x02762762u;
+    constexpr std::size_t kRecordSize = 0x68u;
+    auto recordCount = [](const std::uint8_t* from, const std::uint8_t* to) -> std::uint32_t {
+        return static_cast<std::uint32_t>((to - from) / static_cast<std::ptrdiff_t>(kRecordSize));
+    };
+
+    alignas(4) std::uint8_t tmp[0x68];
+    ext_00534590(tmp, value);
+    struct TempGuard {
+        std::uint8_t* p;
+        ~TempGuard() { ext_0054E360(p); }
+    } guard{tmp};
+
+    std::uint8_t* const oldBegin = lift_field<std::uint8_t*>(self, 0x04);
+    std::uint8_t* const oldEnd   = lift_field<std::uint8_t*>(self, 0x08);
+    std::uint8_t* const oldCap   = lift_field<std::uint8_t*>(self, 0x0C);
+
+    std::uint32_t capCount = oldBegin ? recordCount(oldBegin, oldCap) : 0u;
+    const std::uint32_t size = oldBegin ? recordCount(oldBegin, oldEnd) : 0u;
+
+    if (count == 0) {
+        return;
+    }
+    if (kMaxRecords - size < count) {
+        ext_00405FB0(nullptr);
+    }
+
+    const std::uint32_t newSize = size + count;
+    if (capCount < newSize) {
+        const std::uint32_t halfCap = capCount >> 1;
+        if (kMaxRecords - halfCap < capCount) {
+            capCount = 0u;
+        } else {
+            capCount += halfCap;
+        }
+        if (capCount < newSize) {
+            capCount = static_cast<std::uint32_t>(ext_00504990(self)) + count;
+        }
+
+        std::uint8_t* const newBuf = static_cast<std::uint8_t*>(ext_00486EA0(capCount, 0u));
+        std::uint8_t* midEnd = newBuf;
+        try {
+            midEnd = ext_0054F170(oldBegin, pos, newBuf, self, newBuf, 0u);
+            midEnd = ext_0054F2C0(self, midEnd, count, tmp);
+            ext_0054F170(pos, oldEnd, midEnd, self, midEnd, 0u);
+        } catch (...) {
+            ext_00536290(self, newBuf, midEnd);
+            ext_006A5C5C(newBuf);
+            ext_006A6DD2(nullptr, nullptr);
+        }
+
+        if (oldBegin != nullptr) {
+            ext_00536290(self, oldBegin, oldEnd);
+            ext_006A5C5C(oldBegin);
+        }
+
+        lift_field<std::uint8_t*>(self, 0x0C) = newBuf + capCount * kRecordSize;
+        lift_field<std::uint8_t*>(self, 0x08) = newBuf + newSize * kRecordSize;
+        lift_field<std::uint8_t*>(self, 0x04) = newBuf;
+        return;
+    }
+
+    const std::uint32_t tailCount = recordCount(pos, oldEnd);
+    if (tailCount < count) {
+        const std::size_t shiftBytes = count * kRecordSize;
+        ext_0054F370(self, pos, oldEnd, pos + shiftBytes);
+        try {
+            ext_0054F2C0(self, oldEnd, count - tailCount, tmp);
+        } catch (...) {
+            ext_00536290(self, pos + shiftBytes, oldEnd + shiftBytes);
+            ext_006A6DD2(nullptr, nullptr);
+        }
+        lift_field<std::uint8_t*>(self, 0x08) = oldEnd + shiftBytes;
+        ext_0054F1B0(pos, lift_field<std::uint8_t*>(self, 0x08) - shiftBytes, tmp);
+        return;
+    }
+
+    const std::size_t shiftBytes = count * kRecordSize;
+    std::uint8_t* const splitPoint = oldEnd - shiftBytes;
+    std::uint8_t* const newEnd = ext_0054F370(self, splitPoint, oldEnd, oldEnd);
+    lift_field<std::uint8_t*>(self, 0x08) = newEnd;
+    ext_0054F290(pos, splitPoint, oldEnd);
+    ext_0054F1B0(pos, pos + shiftBytes, tmp);
+}
+} // namespace lift_0054F420
