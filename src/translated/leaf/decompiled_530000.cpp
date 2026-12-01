@@ -5287,3 +5287,113 @@ void fn_0053E570(void* self, uint32_t n, Vec3Val val) {
     ext_00539AA0(self, out_iter, self, newpos, self, end);
 }
 } // namespace lift_0053E570
+
+// [0x0053A930]
+namespace lift_0053A930 {
+// @name Unknown::GetColorForFlags_0053A930
+// @class Unknown
+// @summary Returns a pointer to a 4-float color/vector based on bitmask flags, or blends two vectors from fields +0x24 and +0x28 using weight from +0x2c.
+// @field Unknown +0x24 void* field_0x24
+// @field Unknown +0x28 void* field_0x28
+// @field Unknown +0x2c void* field_0x2c
+
+
+extern void* mem_00AEFF00;
+extern void* mem_00AEFEEC;
+extern void* mem_00AEFEF0;
+extern void* mem_00AEFEF4;
+extern void* mem_00AEFF04;
+extern void* mem_00AEFF08;
+extern uint32_t mem_00AF056C;
+extern float mem_00AF055C;
+extern float mem_00AF0560;
+extern float mem_00AF0564;
+extern float mem_00AF0568;
+extern float mem_00AF054C;
+extern float mem_00AF0550;
+extern float mem_00AF0554;
+extern float mem_00AF0558;
+extern float mem_00AF053C[4];
+
+extern void __thiscall ext_0066A310(void* self);
+extern void __cdecl ext_006A6C87(void* arg);
+extern void __thiscall ext_0066A2A0(void* self, float x);
+extern void* __thiscall ext_0066A500(void* self, void* out, const void* rhs);
+extern void __thiscall ext_00493D90(void* self);
+extern void __thiscall ext_00669E40(void* self, float a0, float a1, float a2, float a3);
+
+void* __thiscall fn_0053A930(void* self, float arg0, uint32_t flags) {
+    (void)arg0;
+    if (flags & 0x800) {
+        return static_cast<uint8_t*>(mem_00AEFF00) + 0x8;
+    }
+    if (flags & 0x20) {
+        return static_cast<uint8_t*>(mem_00AEFEEC) + 0x8;
+    }
+    if (flags & 0x400) {
+        return static_cast<uint8_t*>(mem_00AEFEF0) + 0x8;
+    }
+    if (flags & 0x2000) {
+        return static_cast<uint8_t*>(mem_00AEFEF4) + 0x8;
+    }
+    if (flags & 0x200000) {
+        return static_cast<uint8_t*>(mem_00AEFF04) + 0x8;
+    }
+    if (flags & 0x1000000) {
+        return static_cast<uint8_t*>(mem_00AEFF08) + 0x8;
+    }
+
+    void* f24 = lift_field<void*>(self, 0x24);
+    void* f28 = lift_field<void*>(self, 0x28);
+    void* f2c = lift_field<void*>(self, 0x2c);
+
+    if ((flags & 0x4000000) && f24 != nullptr && f28 != nullptr && f2c != nullptr) {
+        if ((mem_00AF056C & 0x1) == 0) {
+            mem_00AF056C |= 0x1;
+            ext_0066A310(&mem_00AF055C);
+            ext_006A6C87(reinterpret_cast<void*>(0x0091A930));
+        }
+        if ((mem_00AF056C & 0x2) == 0) {
+            mem_00AF056C |= 0x2;
+            ext_0066A310(&mem_00AF054C);
+            ext_006A6C87(reinterpret_cast<void*>(0x0091A920));
+        }
+
+        using Vfunc0Fn = float(__thiscall*)(void*);
+        void** vtable = *reinterpret_cast<void***>(f2c);
+        float weight = reinterpret_cast<Vfunc0Fn>(vtable[0])(f2c);
+
+        float* src1 = reinterpret_cast<float*>(static_cast<uint8_t*>(f24) + 0x8);
+        mem_00AF055C = src1[0];
+        mem_00AF0560 = src1[1];
+        mem_00AF0564 = src1[2];
+        mem_00AF0568 = src1[3];
+
+        float* src2 = reinterpret_cast<float*>(f28);
+        mem_00AF054C = src2[0];
+        mem_00AF0550 = src2[1];
+        mem_00AF0554 = src2[2];
+        mem_00AF0558 = src2[3];
+
+        ext_0066A2A0(&mem_00AF055C, 1.0f - weight);
+        ext_0066A2A0(&mem_00AF054C, weight);
+
+        float temp[4];
+        float* res = static_cast<float*>(ext_0066A500(&mem_00AF055C, temp, &mem_00AF054C));
+        mem_00AF055C = res[0];
+        mem_00AF0560 = res[1];
+        mem_00AF0564 = res[2];
+        mem_00AF0568 = res[3];
+
+        ext_00493D90(temp);
+        return &mem_00AF055C;
+    }
+
+    if (f24 != nullptr) {
+        return static_cast<uint8_t*>(f24) + 0x8;
+    }
+
+    ext_00669E40(mem_00AF053C, 0.0f, 0.0f, 0.0f, 0.0f);
+    return mem_00AF053C;
+}
+} // namespace lift_0053A930
