@@ -8942,3 +8942,93 @@ uint8_t __thiscall fn_00726E90(void* self, void* arg0, void* arg1, const char* d
     return result;
 }
 } // namespace lift_00726E90
+
+// [0x00723490]
+namespace lift_00723490 {
+extern void __thiscall ext_00723B30(void* self);
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+extern void* __cdecl ext_006FE610(void* out_str, const char* path);
+extern void* __thiscall ext_006B9E60(void* self, void* arg);
+extern void __thiscall ext_006B9D70(void* self);
+extern void* __cdecl ext_006FE4B0(void* out, const char* path, char keepExt);
+extern int32_t __thiscall ext_006E7460(void* self);
+extern char* __cdecl ext_006FE2A0(void* out, const char* baseDir, const char* path);
+extern void* __thiscall ext_006E7410(void* self, uint32_t arg1, uint32_t arg2);
+extern uint8_t __thiscall ext_00723BA0(void* self, uint8_t arg1, uint8_t arg2, uint8_t arg3, void* arg4);
+
+extern int (__cdecl *mem_00925218)(char* dst, const char* fmt, ...);
+extern const char mem_00AACC48[];
+extern const char mem_00AAB92C[];
+extern const char mem_00AACC18[];
+
+struct alignas(8) StringStorage00723490 {
+    uint8_t bytes[64];
+};
+
+using VSlot0Fn = uint8_t (__thiscall*)(void* self);
+using VSlot2Fn = void (__thiscall*)(void* self, int32_t arg1, const char* arg2);
+
+static inline uint8_t call_vslot_0x2c(void* obj) {
+    void** vt = *reinterpret_cast<void***>(obj);
+    return reinterpret_cast<VSlot0Fn>(vt[0x2C / sizeof(void*)])(obj);
+}
+
+static inline void call_vslot_0x08(void* obj, int32_t arg1, const char* arg2) {
+    void** vt = *reinterpret_cast<void***>(obj);
+    reinterpret_cast<VSlot2Fn>(vt[0x08 / sizeof(void*)])(obj, arg1, arg2);
+}
+
+// @name Unknown::openFile_00723490
+// @class Unknown
+// @summary Initializes child record, resolves directory/basename/full path strings, opens the file via child stream, and validates/initializes the stream.
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x10 void* field_0x10
+// @field Unknown +0x18 uint8_t field_0x18
+// @field Unknown +0x64 uint8_t field_0x64
+// @field Unknown +0xB0 uint8_t field_0xB0
+// @field Unknown +0xFC uint8_t field_0xFC
+// @field Unknown +0xEF0 uint8_t field_0xEF0
+uint8_t __thiscall fn_00723490(void* self, const char* path, uint8_t arg2, uint8_t arg3, void* arg4) {
+    uint8_t* const self_bytes = static_cast<uint8_t*>(self);
+
+    ext_00723B30(self);
+    ext_006B9EC0(self_bytes + 0x64, path);
+
+    StringStorage00723490 tmp_str{};
+    void* dir_str = ext_006FE610(&tmp_str, path);
+    ext_006B9E60(self_bytes + 0x18, dir_str);
+    ext_006B9D70(&tmp_str);
+
+    void* base_str = ext_006FE4B0(&tmp_str, path, 1);
+    ext_006B9E60(self_bytes + 0xB0, base_str);
+    ext_006B9D70(&tmp_str);
+
+    int32_t base_cstr = ext_006E7460(self_bytes + 0xB0);
+    int32_t dir_cstr = ext_006E7460(self_bytes + 0x18);
+    char* resolved = ext_006FE2A0(&tmp_str, reinterpret_cast<const char*>(dir_cstr), reinterpret_cast<const char*>(base_cstr));
+    ext_006B9E60(self_bytes + 0xFC, resolved);
+    ext_006B9D70(&tmp_str);
+
+    void* child = lift_field<void*>(self, 0x10);
+    int32_t resolved_cstr = ext_006E7460(self_bytes + 0xFC);
+    call_vslot_0x08(child, resolved_cstr, mem_00AACC48);
+
+    if (!call_vslot_0x2c(lift_field<void*>(self, 0x10))) {
+        int32_t resolved_cstr2 = ext_006E7460(self_bytes + 0xFC);
+        call_vslot_0x08(lift_field<void*>(self, 0x10), resolved_cstr2, mem_00AAB92C);
+        lift_field<uint32_t>(self, 0x08) = 0;
+    } else {
+        lift_field<uint32_t>(self, 0x08) = 2;
+    }
+
+    if (!call_vslot_0x2c(lift_field<void*>(self, 0x10))) {
+        int32_t resolved_cstr3 = ext_006E7460(self_bytes + 0xFC);
+        char err_buf[0x400];
+        mem_00925218(err_buf, mem_00AACC18, resolved_cstr3);
+        ext_006E7410(self_bytes + 0xEF0, 3, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(err_buf)));
+        return 0;
+    }
+
+    return ext_00723BA0(self, 0, arg2, arg3, arg4);
+}
+} // namespace lift_00723490
