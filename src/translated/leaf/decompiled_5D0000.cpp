@@ -4418,3 +4418,118 @@ void* __thiscall fn_005DCDA0(void* self, const void* other) {
     return self;
 }
 } // namespace lift_005DCDA0
+
+// [0x005D0B00]
+namespace lift_005D0B00 {
+// @name ResetAndConfigureDefaults
+// @summary Releases any existing handle at +0x154, initializes geometry/material/parameter defaults, and updates transform state.
+// @field Self +0x154 uint32_t field_0x154
+// @field Self +0x15C uint8_t[0x4C] field_0x15C
+// @field Self +0x160 uint8_t field_0x160
+// @field Self +0x168 void* field_0x168
+// @field Self +0x1A8 uint8_t field_0x1A8
+// @field Self +0x1F0 uint8_t field_0x1F0
+// @field Self +0x1F1 uint8_t field_0x1F1
+// @field Self +0x1F2 uint8_t field_0x1F2
+// @field Self +0x1F4 float field_0x1F4
+// @field Self +0x1F8 float field_0x1F8
+// @field Self +0x1FC float field_0x1FC
+// @field Self +0x200 float field_0x200
+// @field Self +0x204 float field_0x204
+// @field Self +0x208 uint32_t field_0x208
+// @field Self +0x210 uint8_t field_0x210
+// @field Self +0x214 uint8_t field_0x214
+// @field Self +0x25C uint32_t field_0x25C
+// @field Self +0x260 uint32_t field_0x260
+
+void __thiscall ext_005CFC80(void* self);
+void* __thiscall ext_005B5810(void* self, uint32_t selector, const float* vec);
+void* __thiscall ext_005B5990(void* self, const void* other);
+void __thiscall ext_005B1870(void* self);
+void __thiscall ext_005B18E0(void* self, const void* src);
+float* __thiscall ext_005B11D0(void* self, uint32_t index);
+void __thiscall ext_005D0830(void* self);
+void __thiscall ext_0058A1A0(void* self);
+void __thiscall ext_005CFE10(void* self, uint32_t arg1);
+
+extern const char mem_00965D14[];
+extern const char mem_00953918[];
+extern const char mem_00965CF8[];
+extern const float mem_00965D10;
+extern const float mem_00965D0C;
+extern const float mem_00965D08;
+extern const float mem_00965D04;
+extern const float mem_00965D00;
+extern const float mem_00965CFC;
+extern const float mem_0093F8F0;
+extern const float mem_0093E990;
+extern void(__thiscall* const mem_00924FE4)(void* self, const char* s);
+extern void(__thiscall* const mem_00924FF4)(void* self);
+
+void __thiscall fn_005D0B00(void* self) {
+    if (lift_field<uint32_t>(self, 0x154) != 0) {
+        ext_005CFC80(self);
+    }
+
+    float vec[3] = {1.0f, 1.0f, 1.0f};
+    uint8_t tmp_geo[0x4C];
+    ext_005B5810(tmp_geo, 0xD, vec);
+
+    void* geo = &lift_field<uint8_t>(self, 0x15C);
+    ext_005B5990(geo, tmp_geo);
+    ext_005B1870(tmp_geo);
+
+    {
+        uint8_t s1[28];
+        mem_00924FE4(s1, mem_00965D14);
+        void* sub = lift_field<void*>(geo, 0x0C);
+        using Vfunc1C = void(__thiscall*)(void*, const void*);
+        Vfunc1C fn1c = (*reinterpret_cast<Vfunc1C**>(sub))[0x1C / 4];
+        fn1c(sub, s1);
+        lift_field<uint8_t>(geo, 0x04) = 1;
+        mem_00924FF4(s1);
+    }
+
+    {
+        uint8_t s2[28];
+        mem_00924FE4(s2, mem_00953918);
+        ext_005B18E0(geo, s2);
+        mem_00924FF4(s2);
+    }
+
+    void* arr = &lift_field<uint8_t>(self, 0x210);
+    *ext_005B11D0(arr, 1) = mem_00965D10;
+    *ext_005B11D0(arr, 2) = mem_00965D0C;
+    lift_field<float>(self, 0x1F4) = mem_00965D08;
+    lift_field<uint32_t>(self, 0x208) = 2;
+    *ext_005B11D0(arr, 0) = mem_00965D04;
+
+    *ext_005B11D0(arr, 5) = 1.0f;
+    lift_field<float>(self, 0x204) = 1.0f;
+    lift_field<uint32_t>(self, 0x260) = 0;
+    lift_field<float>(self, 0x1F8) = mem_00965D00;
+    lift_field<uint32_t>(self, 0x25C) = 0;
+    lift_field<float>(self, 0x1FC) = mem_00965D08;
+    lift_field<float>(self, 0x200) = mem_00965CFC;
+    *ext_005B11D0(arr, 3) = mem_0093F8F0;
+    *ext_005B11D0(arr, 4) = mem_0093E990;
+
+    lift_field<uint8_t>(self, 0x1F0) = 0;
+    ext_005D0830(&lift_field<uint8_t>(self, 0x1A8));
+    ext_0058A1A0(self);
+
+    {
+        uint8_t s3[28];
+        mem_00924FE4(s3, mem_00965CF8);
+        using Vfunc5C = void(__thiscall*)(void*, const void*);
+        Vfunc5C fn5c = (*reinterpret_cast<Vfunc5C**>(self))[0x5C / 4];
+        fn5c(self, s3);
+        mem_00924FF4(s3);
+    }
+
+    lift_field<uint8_t>(self, 0x214) = 1;
+    lift_field<uint8_t>(self, 0x1F1) = 0;
+    lift_field<uint8_t>(self, 0x1F2) = 0;
+    ext_005CFE10(self, 0);
+}
+} // namespace lift_005D0B00
