@@ -11977,3 +11977,161 @@ void fn_00504230(void* self, void* arg1, double value, void* os) {
     }
 }
 } // namespace lift_00504230
+
+// [0x0050EEA0] sub_0050EEA0 (516 bytes)
+namespace lift_0050EEA0 {
+// Callees. Signatures are taken from their call sites in the disassembly.
+extern void* ext_00435D00(void* os, const char* text);
+extern void ext_0050E350(void* self, uint32_t arg);
+extern uint32_t ext_0050F9A0(void* self, void* arg0);
+extern void ext_0050BE20(void* self);
+extern void ext_0050ED40(void* self, uint32_t count);
+extern void* ext_006A5C62(uint32_t size);
+extern void* ext_005082B0(void* self, uint32_t arg1);
+extern void ext_0041A920(void* self, void* valuePtr);
+extern void ext_00517230(void* self, void* arg);
+extern double ext_0050FA20(void* self);
+extern void ext_00507F60(void* self, double value);
+extern void ext_00504230(void* self, uint32_t slot, double value);
+
+// Data and IAT slots.
+extern int mem_00924E90; // std::endl manipulator address (value)
+extern int mem_00924FA0; // std::cout object address (value)
+extern int mem_00924E98; // IAT slot: basic_ostream::operator<<(manipulator)
+extern int mem_00925134; // IAT slot: MSVCR80!_invalid_parameter_noinfo
+
+namespace eea0 {
+
+using MemberFn  = void* (*)(void* self, void* pf);
+using VoidFn    = void (*)();
+using VirtualFn = void (*)(void* self);
+
+inline const char* text(uintptr_t va) {
+    return reinterpret_cast<const char*>(va);
+}
+
+inline void* cout_obj() {
+    return *reinterpret_cast<void**>(&mem_00924FA0);
+}
+
+inline void* endl_pf() {
+    return *reinterpret_cast<void**>(&mem_00924E90);
+}
+
+// Calls the MSVCR80 slot. The original falls through after the call, so the caller does too.
+inline void invalid_parameter() {
+    (*reinterpret_cast<VoidFn*>(&mem_00925134))();
+}
+
+// cout << "<text>" << endl
+inline void put_line(uintptr_t va) {
+    void* os = ext_00435D00(cout_obj(), text(va));
+    (*reinterpret_cast<MemberFn*>(&mem_00924E98))(os, endl_pf());
+}
+
+inline int32_t inner_count(void* self) {
+    return lift_field<int32_t>(lift_field<void*>(self, 0x0), 0x4);
+}
+
+// (end - begin) / 4 for the vector at +0x1C (begin +0x20, end +0x24).
+inline int32_t vec_count(void* self) {
+    const intptr_t b = reinterpret_cast<intptr_t>(lift_field<void*>(self, 0x20));
+    const intptr_t e = reinterpret_cast<intptr_t>(lift_field<void*>(self, 0x24));
+    return static_cast<int32_t>((e - b) >> 2);
+}
+
+// Path taken when this+0x30 is zero or the flag argument is zero.
+inline void rebuild_entries(void* self) {
+    put_line(0x009509ECu);
+    void* vec = static_cast<uint8_t*>(self) + 0x1C;
+    lift_field<uint32_t>(self, 0x2C) = 0;
+    ext_0050BE20(vec);
+    void* inner = lift_field<void*>(self, 0x0);
+    ext_0050ED40(vec, lift_field<uint32_t>(inner, 0x4));
+
+    for (int32_t i = 0; i < inner_count(self); ++i) {
+        void* newObj = ext_006A5C62(0x30);
+        void* obj = nullptr;
+        void* slot = newObj;
+        if (newObj != nullptr) {
+            obj = ext_005082B0(newObj, lift_field<uint32_t>(self, 0x18));
+        }
+        ext_0041A920(vec, &slot);
+        ext_00517230(obj, lift_field<void*>(lift_field<void*>(self, 0x0), 0x8));
+        const double v = ext_0050FA20(lift_field<void*>(self, 0x8));
+        ext_00507F60(obj, v);
+        lift_field<int32_t>(obj, 0x2C) = i;
+    }
+    lift_field<uint32_t>(self, 0x14) = 0;
+}
+
+// Path taken when this+0x30 and the flag argument are both nonzero.
+inline void refresh_array_entries(void* self) {
+    for (int32_t i = 0; i < inner_count(self); ++i) {
+        const int32_t cnt = vec_count(self);
+        void* begin = lift_field<void*>(self, 0x20);
+        if (begin == nullptr || static_cast<uint32_t>(i) >= static_cast<uint32_t>(cnt)) {
+            invalid_parameter();
+        }
+        const uint32_t* words = reinterpret_cast<const uint32_t*>(begin);
+        void* elem = reinterpret_cast<void*>(static_cast<uintptr_t>(words[i]));
+        const double v = ext_0050FA20(lift_field<void*>(self, 0x8));
+        ext_00507F60(elem, v);
+        lift_field<int32_t>(elem, 0x2C) = i;
+    }
+}
+
+// Common tail: rebuild the vector summary, then call the virtual slot 1 on +0x08 and set +0x30.
+inline void finish(void* self) {
+    if (lift_field<void*>(self, 0x20) != nullptr && vec_count(self) != 0) {
+        void* f8 = lift_field<void*>(self, 0x8);
+        void* b4 = lift_field<void*>(self, 0x4);
+        void* begin = lift_field<void*>(self, 0x20);
+        // The asm also pushes a literal 0 here that the callee's metadata does not declare; it is not passed.
+        const double v = ext_0050FA20(f8);
+        const uint32_t firstWord = reinterpret_cast<const uint32_t*>(begin)[0];
+        ext_00504230(b4, firstWord, v);
+
+        begin = lift_field<void*>(self, 0x20);
+        if (begin == nullptr || vec_count(self) == 0) {
+            invalid_parameter();
+        }
+        const uint32_t elem0 = reinterpret_cast<const uint32_t*>(lift_field<void*>(self, 0x20))[0];
+        ext_0050E350(self, elem0);
+    }
+
+    void* f8 = lift_field<void*>(self, 0x8);
+    void** vtbl = *reinterpret_cast<void***>(f8);
+    reinterpret_cast<VirtualFn>(reinterpret_cast<uintptr_t>(vtbl[1]))(f8);
+    lift_field<uint8_t>(self, 0x30) = 1;
+}
+
+} // namespace eea0
+
+// @name Unknown::rebuildEntries_0050EEA0
+// @class Unknown
+// @summary Prints trace lines to cout, rebuilds the entry vector at +0x1C from the inner list, refreshes per-entry values, and calls virtual slot 1 on +0x08.
+// @field Unknown +0x00 void* field_0x00
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x18 uint32_t field_0x18
+// @field Unknown +0x20 void* field_0x20
+// @field Unknown +0x24 void* field_0x24
+// @field Unknown +0x2C uint32_t field_0x2C
+// @field Unknown +0x30 uint8_t field_0x30
+extern void __thiscall fn_0050EEA0(void* self, uint32_t arg0) {
+    eea0::put_line(0x00950A04u);
+
+    ext_0050E350(self, 0u);
+    ext_0050F9A0(lift_field<void*>(self, 0x8), self);
+
+    const bool flagSet = static_cast<uint8_t>(arg0) != 0;
+    if (lift_field<uint8_t>(self, 0x30) != 0 && flagSet) {
+        eea0::refresh_array_entries(self);
+    } else {
+        eea0::rebuild_entries(self);
+    }
+    eea0::finish(self);
+}
+} // namespace lift_0050EEA0
