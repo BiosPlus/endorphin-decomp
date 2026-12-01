@@ -6166,3 +6166,187 @@ void __thiscall fn_00421320(void* self) {
     reinterpret_cast<StrDtorFn>(slotPtr(&mem_00924FF4))(key);
 }
 } // namespace lift_00421320
+
+// [0x0042FFE0] sub_0042FFE0 (640 bytes)
+namespace lift_0042FFE0 {
+// Known callee 0x006A6004: thunk_MFC80_ord_2367 (IAT jump thunk forwarding to MFC80!ord_2367.)
+extern void* ext_006A6004(void* hdc);
+
+// IAT slots (each slot holds the imported function address).
+extern void* mem_00924100; // GDI32!GetStockObject
+extern void* mem_00924094; // GDI32!GetObjectA
+extern void* mem_00925658; // USER32!GetDC
+extern void* mem_009240B8; // GDI32!SelectPalette
+extern void* mem_00924098; // GDI32!RealizePalette
+extern void* mem_009241F0; // KERNEL32!GlobalAlloc
+extern void* mem_00925620; // USER32!ReleaseDC
+extern void* mem_00924104; // GDI32!GetDIBits
+extern void* mem_009241F4; // KERNEL32!GlobalReAlloc
+extern void* mem_009241E8; // KERNEL32!GlobalFree
+
+namespace {
+
+// 32-bit Win32 BITMAP (24 bytes).
+struct WinBitmap {
+    int32_t  bmType;
+    int32_t  bmWidth;
+    int32_t  bmHeight;
+    int32_t  bmWidthBytes;
+    uint16_t bmPlanes;
+    uint16_t bmBitsPixel;
+    uint32_t bmBits;
+};
+static_assert(sizeof(WinBitmap) == 0x18);
+
+// 32-bit Win32 BITMAPINFOHEADER (40 bytes).
+struct WinBitmapInfoHeader {
+    uint32_t biSize;
+    int32_t  biWidth;
+    int32_t  biHeight;
+    uint16_t biPlanes;
+    uint16_t biBitCount;
+    uint32_t biCompression;
+    uint32_t biSizeImage;
+    int32_t  biXPelsPerMeter;
+    int32_t  biYPelsPerMeter;
+    uint32_t biClrUsed;
+    uint32_t biClrImportant;
+};
+static_assert(sizeof(WinBitmapInfoHeader) == 0x28);
+
+template <typename Fn>
+inline Fn iat_fn(void** slot) {
+    return reinterpret_cast<Fn>(*slot);
+}
+
+inline void* imp_GetStockObject(int32_t n) {
+    return iat_fn<void* (*)(int32_t)>(&mem_00924100)(n);
+}
+inline int32_t imp_GetObjectA(void* h, int32_t cb, void* out) {
+    return iat_fn<int32_t (*)(void*, int32_t, void*)>(&mem_00924094)(h, cb, out);
+}
+inline void* imp_GetDC(void* hwnd) {
+    return iat_fn<void* (*)(void*)>(&mem_00925658)(hwnd);
+}
+inline void* imp_SelectPalette(void* hdc, void* hpal, int32_t forceBkgd) {
+    return iat_fn<void* (*)(void*, void*, int32_t)>(&mem_009240B8)(hdc, hpal, forceBkgd);
+}
+inline uint32_t imp_RealizePalette(void* hdc) {
+    return iat_fn<uint32_t (*)(void*)>(&mem_00924098)(hdc);
+}
+inline void* imp_GlobalAlloc(uint32_t flags, uint32_t bytes) {
+    return iat_fn<void* (*)(uint32_t, uint32_t)>(&mem_009241F0)(flags, bytes);
+}
+inline int32_t imp_ReleaseDC(void* hwnd, void* hdc) {
+    return iat_fn<int32_t (*)(void*, void*)>(&mem_00925620)(hwnd, hdc);
+}
+inline int32_t imp_GetDIBits(void* hdc, void* hbm, uint32_t start, uint32_t lines,
+                             void* bits, void* bmi, uint32_t usage) {
+    return iat_fn<int32_t (*)(void*, void*, uint32_t, uint32_t, void*, void*, uint32_t)>(
+        &mem_00924104)(hdc, hbm, start, lines, bits, bmi, usage);
+}
+inline void* imp_GlobalReAlloc(void* h, uint32_t bytes, uint32_t flags) {
+    return iat_fn<void* (*)(void*, uint32_t, uint32_t)>(&mem_009241F4)(h, bytes, flags);
+}
+inline void* imp_GlobalFree(void* h) {
+    return iat_fn<void* (*)(void*)>(&mem_009241E8)(h);
+}
+
+} // namespace
+
+// @name Unknown::captureDibFromBitmap_0042FFE0
+// @class Unknown
+// @summary Builds a packed DIB (BITMAPINFOHEADER + palette + pixel bits) from a bitmap object's handle at +4, realizing the given palette on a DC derived from this+0x20; returns the GlobalReAlloc'd buffer, or NULL on failure. mode 3 returns NULL immediately.
+// @field Unknown +0x20 HWND hwnd
+void* fn_0042FFE0(void* self, void* bitmapObj, int32_t mode, void* paletteObj) {
+    if (mode == 3) {
+        return nullptr;
+    }
+
+    // Palette handle from the palette object at +4, or the stock DEFAULT_PALETTE (15).
+    void* hpal = paletteObj ? lift_field<void*>(paletteObj, 4) : nullptr;
+    if (hpal == nullptr) {
+        hpal = imp_GetStockObject(15);
+    }
+
+    // Describe the bitmap and build the BITMAPINFOHEADER from it.
+    WinBitmap bmp{};
+    imp_GetObjectA(lift_field<void*>(bitmapObj, 4), sizeof(bmp), &bmp);
+
+    WinBitmapInfoHeader bi{};
+    bi.biSize = 0x28;
+    bi.biWidth = bmp.bmWidth;
+    bi.biHeight = bmp.bmHeight;
+    bi.biPlanes = 1;
+    const uint16_t bitCount = static_cast<uint16_t>(bmp.bmPlanes * bmp.bmBitsPixel);
+    bi.biBitCount = bitCount;
+    bi.biCompression = static_cast<uint32_t>(mode);
+    bi.biSizeImage = 0;
+    bi.biXPelsPerMeter = 0;
+    bi.biYPelsPerMeter = 0;
+    bi.biClrUsed = 0;
+    bi.biClrImportant = 0;
+
+    // Palette entry count = 1 << bitCount, clamped to 0 when above 256.
+    int32_t nColors = static_cast<int32_t>(1u << (bitCount & 31));
+    if (nColors > 0x100) {
+        nColors = 0;
+    }
+
+    // Two DCs: cdc1 is released at the end; cdc2->m_hDC is the working DC.
+    void* hwnd = lift_field<void*>(self, 0x20);
+    void* cdc1 = ext_006A6004(imp_GetDC(hwnd));
+    void* cdc2 = ext_006A6004(imp_GetDC(lift_field<void*>(self, 0x20)));
+    void* hdc = lift_field<void*>(cdc2, 4);
+
+    void* oldPal = imp_SelectPalette(hdc, hpal, 0);
+    imp_RealizePalette(hdc);
+
+    void* buf = imp_GlobalAlloc(0, 0x28 + 4u * static_cast<uint32_t>(nColors));
+    if (buf == nullptr) {
+        imp_SelectPalette(hdc, oldPal, 0);
+        imp_ReleaseDC(hwnd, lift_field<void*>(cdc1, 4));
+        return nullptr;
+    }
+
+    // Query the header (and size image) into buf, then copy it back into bi.
+    std::memcpy(buf, &bi, sizeof(bi));
+    imp_GetDIBits(hdc, lift_field<void*>(bitmapObj, 4), 0, bi.biHeight, nullptr, buf, 0);
+    std::memcpy(&bi, buf, sizeof(bi));
+
+    uint32_t size = bi.biSizeImage;
+    if (size == 0) {
+        // Row stride padded to 32 bits, then times height.
+        int32_t t = (static_cast<int32_t>(bi.biBitCount) * bi.biWidth + 0x1f) & -0x20;
+        int32_t rowBytes = t / 8;
+        size = static_cast<uint32_t>(rowBytes * bi.biHeight);
+        if (mode != 0) {
+            size = (3u * size) >> 1;
+        }
+    }
+
+    const uint32_t total = 4u * static_cast<uint32_t>(nColors) + 0x28u + size;
+    void* newBuf = imp_GlobalReAlloc(buf, total, 2);
+    if (newBuf == nullptr) {
+        imp_GlobalFree(buf);
+        imp_SelectPalette(hdc, oldPal, 0);
+        imp_ReleaseDC(hwnd, lift_field<void*>(cdc1, 4));
+        return nullptr;
+    }
+
+    // Pixel bits start after the header and palette entries.
+    uint8_t* bits = static_cast<uint8_t*>(newBuf) + 4u * static_cast<uint32_t>(nColors) + bi.biSize;
+    const int32_t lines = imp_GetDIBits(hdc, lift_field<void*>(bitmapObj, 4), 0, bi.biHeight,
+                                        bits, newBuf, 0);
+    if (lines == 0) {
+        imp_GlobalFree(newBuf);
+        imp_SelectPalette(hdc, oldPal, 0);
+        imp_ReleaseDC(hwnd, lift_field<void*>(cdc1, 4));
+        return nullptr;
+    }
+
+    imp_SelectPalette(hdc, oldPal, 0);
+    imp_ReleaseDC(hwnd, lift_field<void*>(cdc1, 4));
+    return newBuf;
+}
+} // namespace lift_0042FFE0
