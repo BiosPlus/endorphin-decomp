@@ -7527,3 +7527,78 @@ void __cdecl sub_007DA2D0(void* arg0, void* arg1, void* arg2, void* arg3, int32_
     *reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(arg0) + 0x4) = count;
 }
 } // namespace lift_007DA2D0
+
+// [0x007D9C60]
+namespace lift_007D9C60 {
+namespace {
+
+inline int32_t align_signed(int32_t x, int32_t m) {
+    int32_t r = x % m;
+    return r == 0 ? x : (x - r + m);
+}
+
+inline uint32_t align_u(uint32_t x, uint32_t m) {
+    uint32_t r = x & (m - 1);
+    return (r == 0 ? x : (x - r + m)) + m;
+}
+
+} // namespace
+
+// @name calcSolverWorkspaceSize
+// @summary Computes aligned total workspace buffer size in bytes from solver dimensions.
+
+extern uint32_t sub_007D9C60(int32_t a0, int32_t /*a1*/, int32_t a2, int32_t a3, int32_t a4) {
+    int32_t v_c = align_signed(a0, 4);
+    int32_t v_4 = align_signed(align_signed(a0, 12), 16);
+
+    int32_t s_a3_16 = align_signed(a3, 16);
+    int32_t s_a4_16 = align_signed(a4, 16);
+    int32_t s_a4_x4 = align_signed(a4 * 4, 16);
+    int32_t s_a3_2 = align_signed(a3, 2);
+    int32_t s_a4_2 = align_signed(a4, 2);
+    int32_t s_a2_16 = align_signed(a2, 16);
+
+    int32_t a4_x5 = static_cast<int32_t>(static_cast<uint32_t>(a4) * 10u) / 2;
+    uint32_t slot_84 = (static_cast<uint32_t>(a4_x5 * 3) << 6) + 0x40u;
+
+    uint32_t slot_7c = align_u(static_cast<uint32_t>(s_a4_x4) * 4u, 64u);
+    uint32_t slot_74 = align_u(static_cast<uint32_t>(s_a3_16) * 4u, 64u);
+    uint32_t slot_6c = align_u(static_cast<uint32_t>(s_a4_16) * 4u, 64u);
+    uint32_t slot_64 = align_u(static_cast<uint32_t>(s_a4_2) << 5, 64u);
+    uint32_t slot_5c = align_u(static_cast<uint32_t>(s_a3_2) << 5, 64u);
+    uint32_t slot_4c = align_u(static_cast<uint32_t>(s_a2_16) * 4u, 64u);
+    uint32_t val_x16 = align_u(static_cast<uint32_t>(s_a4_x4) << 4, 64u);
+
+    uint32_t val_vc_16 = align_u(static_cast<uint32_t>(v_c) * 4u, 16u);
+    uint32_t vc_x4_p10 = static_cast<uint32_t>(v_c) * 4u + 0x10u;
+
+    int32_t sq_vc = static_cast<int32_t>(static_cast<uint32_t>(v_c) * static_cast<uint32_t>(v_c));
+    uint32_t sq_vc_x4_p10 = static_cast<uint32_t>(sq_vc) * 4u + 0x10u;
+
+    uint32_t t_ebp_x4 = static_cast<uint32_t>(align_signed(sq_vc / 16, 16)) * 4u;
+    uint32_t t_qvc_x4 = static_cast<uint32_t>(align_signed(v_c / 4, 16)) * 4u;
+
+    uint32_t val_v4 = align_u(static_cast<uint32_t>(v_4) * 4u, 64u);
+    uint32_t sq_v4 = static_cast<uint32_t>(v_4) * static_cast<uint32_t>(v_4);
+    uint32_t slot_04 = align_u(sq_v4 * 4u, 64u);
+
+    uint32_t total = 0;
+    total += 4u * t_qvc_x4;
+    total += 4u * t_ebp_x4;
+    total += 4u * sq_vc_x4_p10;
+    total += 2u * val_vc_16;
+    total += 8u * val_v4;
+    total += slot_04;
+    total += vc_x4_p10;
+    total += 6u * val_x16;
+    total += slot_4c;
+    total += 2u * slot_64;
+    total += slot_5c;
+    total += slot_6c;
+    total += slot_74;
+    total += slot_7c;
+    total += 2u * slot_84;
+
+    return total;
+}
+} // namespace lift_007D9C60
