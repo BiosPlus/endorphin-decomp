@@ -4296,3 +4296,125 @@ void __thiscall fn_005D0460(void* self, float arg0) {
     ext_005CFFE0(self, vec4);
 }
 } // namespace lift_005D0460
+
+// [0x005DCDA0] sub_005DCDA0 (525 bytes)
+namespace lift_005DCDA0 {
+extern void* ext_0058F2F0(void* self, const void* other);
+extern void* ext_005B5BA0(void* self, const void* other);
+extern void* ext_005DC730(void* self, const void* other);
+extern void __stdcall ext_006A6C99(void* ptr, uint32_t size, int32_t count, uint32_t ctor, uint32_t dtor);
+extern void ext_005DCB00(void* self);
+
+// @name CameraData::CameraData
+// @class CameraData
+// @summary Copy-constructs a CameraData object: runs AnimatableTransform copy-ctor, installs vtables, copies sub-objects and scalar fields, initializes 4x4 identity matrix, and refreshes cached slots.
+// @field CameraData +0x00 DWORD field_0x00
+// @field CameraData +0x04 DWORD field_0x04
+// @field CameraData +0x08 DWORD field_0x08
+// @field CameraData +0x0c DWORD field_0x0c
+// @field CameraData +0x150 DWORD field_0x150
+// @field CameraData +0x154 DWORD field_0x154
+// @field CameraData +0x158 DWORD field_0x158
+// @field CameraData +0x15c uint8_t field_0x15c
+// @field CameraData +0x1a8 uint8_t field_0x1a8
+// @field CameraData +0x1f0 uint8_t field_0x1f0
+// @field CameraData +0x1f1 uint8_t field_0x1f1
+// @field CameraData +0x1f2 uint8_t field_0x1f2
+// @field CameraData +0x1f4 float field_0x1f4
+// @field CameraData +0x1f8 float field_0x1f8
+// @field CameraData +0x1fc float field_0x1fc
+// @field CameraData +0x200 float field_0x200
+// @field CameraData +0x204 float field_0x204
+// @field CameraData +0x208 DWORD field_0x208
+// @field CameraData +0x20c int32_t field_0x20c
+// @field CameraData +0x210 uint8_t field_0x210
+// @field CameraData +0x25c DWORD field_0x25c
+// @field CameraData +0x260 DWORD field_0x260
+// @field CameraData +0x264 uint8_t field_0x264
+// @field CameraData +0x274 float field_0x274
+// @field CameraData +0x278 float field_0x278
+// @field CameraData +0x27c float field_0x27c
+// @field CameraData +0x280 float field_0x280
+// @field CameraData +0x284 float field_0x284
+// @field CameraData +0x288 float field_0x288
+// @field CameraData +0x28c float field_0x28c
+// @field CameraData +0x290 float field_0x290
+// @field CameraData +0x294 float field_0x294
+// @field CameraData +0x298 float field_0x298
+// @field CameraData +0x29c float field_0x29c
+// @field CameraData +0x2a0 float field_0x2a0
+// @field CameraData +0x2a4 float field_0x2a4
+// @field CameraData +0x2a8 float field_0x2a8
+// @field CameraData +0x2ac float field_0x2ac
+// @field CameraData +0x2b0 float field_0x2b0
+// @field CameraData +0x2b4 float field_0x2b4
+// @field CameraData +0x2b8 float field_0x2b8
+// @field CameraData +0x2bc float field_0x2bc
+// @field CameraData +0x2c0 float field_0x2c0
+// @field CameraData +0x2c4 DWORD field_0x2c4
+void* __thiscall fn_005DCDA0(void* self, const void* other) {
+    ext_0058F2F0(self, other);
+
+    lift_field<DWORD>(self, 0x150) = 0x00928EAC;
+    void* sub_8 = &lift_field<uint8_t>(self, 0x8);
+
+    lift_field<DWORD>(self, 0x00) = 0x00968C1C;
+    lift_field<DWORD>(self, 0x04) = 0x00968BD4;
+    lift_field<DWORD>(self, 0x08) = 0x00968B94;
+    lift_field<DWORD>(self, 0x0c) = 0x00968B44;
+    lift_field<DWORD>(self, 0x150) = 0x00968B2C;
+    lift_field<DWORD>(self, 0x154) = 0x0;
+    lift_field<DWORD>(self, 0x158) = lift_field<DWORD>(other, 0x158);
+
+    ext_005B5BA0(&lift_field<uint8_t>(self, 0x15c), &lift_field<const uint8_t>(other, 0x15c));
+    ext_005DC730(&lift_field<uint8_t>(self, 0x1a8), &lift_field<const uint8_t>(other, 0x1a8));
+
+    lift_field<uint8_t>(self, 0x1f0) = lift_field<uint8_t>(other, 0x1f0);
+    lift_field<uint8_t>(self, 0x1f1) = lift_field<uint8_t>(other, 0x1f1);
+    lift_field<uint8_t>(self, 0x1f2) = lift_field<uint8_t>(other, 0x1f2);
+
+    lift_field<float>(self, 0x1f4) = lift_field<float>(other, 0x1f4);
+    lift_field<float>(self, 0x1f8) = lift_field<float>(other, 0x1f8);
+    lift_field<float>(self, 0x1fc) = lift_field<float>(other, 0x1fc);
+    lift_field<float>(self, 0x200) = lift_field<float>(other, 0x200);
+    lift_field<float>(self, 0x204) = lift_field<float>(other, 0x204);
+    lift_field<DWORD>(self, 0x208) = lift_field<DWORD>(other, 0x208);
+    lift_field<int32_t>(self, 0x20c) = -1;
+
+    ext_005B5BA0(&lift_field<uint8_t>(self, 0x210), &lift_field<const uint8_t>(other, 0x210));
+
+    lift_field<DWORD>(self, 0x25c) = lift_field<DWORD>(other, 0x25c);
+    lift_field<DWORD>(self, 0x260) = lift_field<DWORD>(other, 0x260);
+
+    ext_006A6C99(&lift_field<uint8_t>(self, 0x264), 8, 2, 0x0041CEE0, 0x00401CC0);
+
+    lift_field<float>(self, 0x280) = 0.0f;
+    lift_field<float>(self, 0x27c) = 0.0f;
+    lift_field<float>(self, 0x278) = 0.0f;
+    lift_field<float>(self, 0x274) = 0.0f;
+
+    lift_field<float>(self, 0x284) = 1.0f;
+    lift_field<float>(self, 0x298) = 1.0f;
+    lift_field<float>(self, 0x2ac) = 1.0f;
+    lift_field<float>(self, 0x2c0) = 1.0f;
+
+    lift_field<float>(self, 0x288) = 0.0f;
+    lift_field<float>(self, 0x28c) = 0.0f;
+    lift_field<float>(self, 0x290) = 0.0f;
+    lift_field<float>(self, 0x294) = 0.0f;
+    lift_field<float>(self, 0x29c) = 0.0f;
+    lift_field<float>(self, 0x2a0) = 0.0f;
+    lift_field<float>(self, 0x2a4) = 0.0f;
+    lift_field<float>(self, 0x2a8) = 0.0f;
+    lift_field<float>(self, 0x2b0) = 0.0f;
+    lift_field<float>(self, 0x2b4) = 0.0f;
+    lift_field<float>(self, 0x2b8) = 0.0f;
+    lift_field<float>(self, 0x2bc) = 0.0f;
+
+    lift_field<DWORD>(self, 0x2c4) = 0;
+
+    ext_005DCB00(sub_8);
+
+    return self;
+}
+} // namespace lift_005DCDA0
