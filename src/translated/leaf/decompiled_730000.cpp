@@ -3625,3 +3625,126 @@ void __thiscall fn_00734FA0(void* self, void* dst) {
     ext_006B9D70(str1);
 }
 } // namespace lift_00734FA0
+
+// [0x00732840]
+namespace lift_00732840 {
+void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+bool __thiscall ext_00726770(void* self, uint32_t key);
+bool __thiscall ext_00726860(void* self);
+void* __cdecl ext_006A5C62(uint32_t size);
+void* __thiscall ext_006B9D80(void* self, const char* s);
+void* __thiscall ext_006B9D10(void* self);
+void __thiscall ext_00732BF0(void* self, void* out);
+int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+void __thiscall ext_00726840(void* self);
+const char* __thiscall ext_00726A40(void* self);
+int32_t __thiscall ext_006E7460(void* self);
+void* __thiscall ext_006BC370(void* self);
+void* __thiscall ext_006C2990(void* self, const char* name, uint32_t recursive, uint32_t useAltName);
+uint32_t __thiscall ext_006C31E0(void* self);
+bool __thiscall ext_007008D0(void* self, const char* s);
+void __thiscall ext_00700910(void* self, uint8_t value);
+void __thiscall ext_00700930(void* self, uint8_t value);
+void __thiscall ext_00700950(void* self, uint8_t value);
+void __thiscall ext_006B9D70(void* self);
+void __cdecl ext_006A5C5C(void* ptr);
+void __thiscall ext_006D2160(void* self);
+
+// @name Unknown::applyConfigMappings
+// @class Unknown
+// @summary Loads config entries from +0xAC, matches them against named child objects in arg1, applies properties, and cleans up unmatched entries.
+// @field Unknown +0xAC void* config_subobject
+void __thiscall fn_00732840(void* self, void* arg1) {
+    uint8_t arr1[0x18];
+    ext_006D2130(arr1, 0x10, 4);
+    lift_field<void*>(arr1, 0x14) = arr1 + 0x10;
+
+    uint8_t arr2[0x18];
+    ext_006D2130(arr2, 0x10, 1);
+    lift_field<void*>(arr2, 0x14) = arr2 + 0x10;
+
+    void* config_subobj = reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+
+    while (ext_00726770(config_subobj, 0x00AAD534)) {
+        if (ext_00726860(config_subobj)) {
+            void* obj = ext_006A5C62(0x9C);
+            if (obj != nullptr) {
+                ext_006B9D80(obj, reinterpret_cast<const char*>(0x00B5D2C0));
+                ext_006B9D10(reinterpret_cast<uint8_t*>(obj) + 0x4C);
+            }
+            ext_00732BF0(self, obj);
+            ext_006D2170(arr1, lift_field<int32_t>(arr1, 0x00), &obj);
+            uint8_t zero = 0;
+            ext_006D2170(arr2, lift_field<int32_t>(arr2, 0x00), &zero);
+        }
+        ext_00726840(config_subobj);
+    }
+
+    uint8_t str1[0x4C];
+    uint8_t str2[0x4C];
+
+    while (ext_00726770(config_subobj, 0x00AAD528)) {
+        const char* s1 = ext_00726A40(config_subobj);
+        ext_006B9D80(str1, s1);
+
+        const char* s2 = ext_00726A40(config_subobj);
+        ext_006B9D80(str2, s2);
+
+        const char* name = reinterpret_cast<const char*>(ext_006E7460(str1));
+        void* child_container = ext_006BC370(arg1);
+        void* found_child = ext_006C2990(child_container, name, 1, 0);
+
+        void* target = nullptr;
+        if (found_child != nullptr && ext_006C31E0(found_child) != 0) {
+            target = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006C31E0(found_child)));
+        }
+
+        int32_t count = lift_field<int32_t>(arr1, 0x00);
+        void** entries = lift_field<void**>(arr1, 0x10);
+        void* matched = nullptr;
+        int32_t matched_idx = 0;
+
+        for (int32_t i = 0; i < count; ++i) {
+            const char* target_str = reinterpret_cast<const char*>(ext_006E7460(str2));
+            const char* entry_str = reinterpret_cast<const char*>(ext_006E7460(entries[i]));
+            if (std::strcmp(entry_str, target_str) == 0) {
+                matched = entries[i];
+                matched_idx = i;
+                break;
+            }
+        }
+
+        if (target != nullptr && matched != nullptr) {
+            const char* val = reinterpret_cast<const char*>(ext_006E7460(reinterpret_cast<uint8_t*>(matched) + 0x4C));
+            ext_007008D0(target, val);
+            ext_00700910(target, lift_field<uint8_t>(matched, 0x98));
+            ext_00700930(target, lift_field<uint8_t>(matched, 0x99));
+            ext_00700950(target, lift_field<uint8_t>(matched, 0x9A));
+            uint8_t* flags = lift_field<uint8_t*>(arr2, 0x10);
+            flags[matched_idx] = 1;
+        }
+
+        ext_00726840(config_subobj);
+        ext_006B9D70(str2);
+        ext_006B9D70(str1);
+    }
+
+    int32_t count = lift_field<int32_t>(arr1, 0x00);
+    void** entries = lift_field<void**>(arr1, 0x10);
+    uint8_t* flags = lift_field<uint8_t*>(arr2, 0x10);
+    for (int32_t i = 0; i < count; ++i) {
+        if (flags[i] != 1) {
+            void* entry = entries[i];
+            if (entry != nullptr) {
+                ext_006B9D70(reinterpret_cast<uint8_t*>(entry) + 0x4C);
+                ext_006B9D70(entry);
+                ext_006A5C5C(entry);
+            }
+            entries[i] = nullptr;
+        }
+    }
+
+    ext_006D2160(arr2);
+    ext_006D2160(arr1);
+}
+} // namespace lift_00732840
