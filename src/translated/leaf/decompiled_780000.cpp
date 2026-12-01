@@ -7464,3 +7464,23 @@ void fn_0078A640(void* self) {
     ext_0078A8B0();
 }
 } // namespace lift_0078A640
+
+// [0x0078A20C] sub_0078A20C (106 bytes)
+namespace lift_0078A20C {
+// Known callee 0x0078A280: sub_0078A280 (Reads a chunk header from a binary stream, matches its name, advances the stream position, and outputs the offset.)
+extern uint8_t ext_0078A280(void* self, const char* target_name, uint32_t* out_pos);
+// Known callee 0x0078A450: Unknown::scanNextDirective_0078A450 (Reads buffered source lines and tokens until a directive is found; atol-parses the value of a matching '@keyword' into +0x1c and returns whether it matched.)
+extern uint8_t ext_0078A450(void* self, const char* keyword);
+
+// @name Unknown::dispatchByFlag_0078A20C
+// @class Unknown
+// @summary If the byte at +0x20 is nonzero, forwards (name, out_pos) to ext_0078A280 (chunk-header reader); otherwise forwards name to ext_0078A450 (directive scanner).
+// @field Unknown +0x20 uint8_t field_0x20
+uint8_t __thiscall fn_0078A20C(void* self, const char* name, uint32_t* out_pos) {
+    const uint8_t flag = *reinterpret_cast<const uint8_t*>(reinterpret_cast<const uint8_t*>(self) + 0x20);
+    if (flag != 0) {
+        return ext_0078A280(self, name, out_pos);
+    }
+    return ext_0078A450(self, name);
+}
+} // namespace lift_0078A20C
