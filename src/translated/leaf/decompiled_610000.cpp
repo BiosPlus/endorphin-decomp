@@ -4183,3 +4183,114 @@ void* fn_0061D7C0(void* self, const void* other) {
     return base;
 }
 } // namespace lift_0061D7C0
+
+// [0x0061EB20]
+namespace lift_0061EB20 {
+// Known callee 0x0061EA70: sub_0061EA70 (thiscall, no stack args, return unused).
+void __thiscall ext_0061EA70(void* self);
+// Known callee 0x00612270: Unknown::ctor_00612270 (thiscall: self=ecx, one stack arg uint32_t; returns this).
+void* __thiscall ext_00612270(void* self, uint32_t arg);
+// Known callee 0x005B18E0: Unknown::AssignStringAndSetFlag (thiscall: self=ecx, one stack arg const std::string&).
+void __thiscall ext_005B18E0(void* self, const void* src);
+// MSVCP80 IAT slot: std::basic_string<char>::basic_string(const char*), __thiscall.
+extern uint32_t mem_00924FE4;
+// MSVCP80 IAT slot: std::basic_string<char>::~basic_string(), __thiscall.
+extern uint32_t mem_00924FF4;
+
+// @name Unknown::constructSubobjects_0061EB20
+// @class Unknown
+// @summary Installs Unknown vtables, constructs sub-objects at +0x164/+0x224, sets float defaults at +0x2E4..+0x320, assigns two literal strings into +0x16C/+0x22C via temporaries, clears flags, and returns this.
+// @field Unknown +0x00 uint32_t vtbl_00
+// @field Unknown +0x04 uint32_t vtbl_04
+// @field Unknown +0x08 uint32_t vtbl_08
+// @field Unknown +0x0C uint32_t vtbl_0C
+// @field Unknown +0x150 uint32_t vtbl_150
+// @field Unknown +0x2E4 float field_0x2e4
+// @field Unknown +0x2E8 float field_0x2e8
+// @field Unknown +0x2EC float field_0x2ec
+// @field Unknown +0x2F0 float field_0x2f0
+// @field Unknown +0x2F4 float field_0x2f4
+// @field Unknown +0x2F8 float field_0x2f8
+// @field Unknown +0x2FC float field_0x2fc
+// @field Unknown +0x300 float field_0x300
+// @field Unknown +0x304 float field_0x304
+// @field Unknown +0x308 float field_0x308
+// @field Unknown +0x30C float field_0x30c
+// @field Unknown +0x310 float field_0x310
+// @field Unknown +0x314 float field_0x314
+// @field Unknown +0x318 float field_0x318
+// @field Unknown +0x31C float field_0x31c
+// @field Unknown +0x320 float field_0x320
+// @field Unknown +0x324 uint32_t field_0x324
+// @field Unknown +0x328 uint8_t flag_0x328
+// @field Unknown +0x329 uint8_t flag_0x329
+// @field Unknown +0x32A uint8_t flag_0x32a
+// @field Unknown +0x32C uint32_t field_0x32c
+// @field Unknown +0x330 uint32_t field_0x330
+// @field Unknown +0x334 uint32_t field_0x334
+// @field Unknown +0x338 uint32_t field_0x338
+void* fn_0061EB20(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    // MSVC std::string (VS2005 layout) is 0x1C bytes; opaque temporary for the MSVCP80 calls.
+    alignas(8) uint8_t tmp[0x1C];
+
+    using StrCtorFn = void(__thiscall*)(void* self, const char* s);
+    using StrDtorFn = void(__thiscall*)(void* self);
+
+    auto strCtor = reinterpret_cast<StrCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    auto strDtor = reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+
+    // The original SEH frame and state-byte writes guard the temporaries only and carry no data; not reproduced.
+
+    ext_0061EA70(self);
+
+    lift_field<uint32_t>(self, 0x00) = 0x00976864u;
+    lift_field<uint32_t>(self, 0x04) = 0x0097681Cu;
+    lift_field<uint32_t>(self, 0x08) = 0x009767DCu;
+    lift_field<uint32_t>(self, 0x0C) = 0x0097678Cu;
+    lift_field<uint32_t>(self, 0x150) = 0x00976774u;
+    ext_00612270(base + 0x164, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x324)));
+
+    ext_00612270(base + 0x224, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x324)));
+
+    lift_field<float>(self, 0x2E4) = 1.0f;
+    lift_field<float>(self, 0x2E8) = 0.0f;
+    lift_field<float>(self, 0x2EC) = 0.0f;
+    lift_field<float>(self, 0x2F0) = 0.0f;
+    lift_field<float>(self, 0x2F4) = 0.0f;
+    lift_field<float>(self, 0x2F8) = 1.0f;
+    lift_field<float>(self, 0x2FC) = 0.0f;
+    lift_field<float>(self, 0x300) = 0.0f;
+    lift_field<float>(self, 0x304) = 0.0f;
+    lift_field<float>(self, 0x308) = 0.0f;
+    lift_field<float>(self, 0x30C) = 1.0f;
+    lift_field<float>(self, 0x310) = 0.0f;
+    lift_field<float>(self, 0x314) = 0.0f;
+    lift_field<float>(self, 0x318) = 0.0f;
+    lift_field<float>(self, 0x31C) = 0.0f;
+    lift_field<float>(self, 0x320) = 1.0f;
+
+    lift_field<uint32_t>(self, 0x324) = 0;
+    lift_field<uint32_t>(self, 0x32C) = 0;
+    lift_field<uint32_t>(self, 0x330) = 0;
+    lift_field<uint32_t>(self, 0x334) = 0;
+    lift_field<uint32_t>(self, 0x338) = 0;
+
+    // First literal: temp = std::string("..."); AssignStringAndSetFlag(this+0x16C, temp); ~temp.
+    strCtor(tmp, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00934AB4u)));
+    ext_005B18E0(base + 0x16C, tmp);
+    strDtor(tmp);
+
+    // Second literal: temp = std::string("..."); AssignStringAndSetFlag(this+0x22C, temp); ~temp.
+    strCtor(tmp, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00934AE0u)));
+    ext_005B18E0(base + 0x22C, tmp);
+    strDtor(tmp);
+
+    lift_field<uint8_t>(self, 0x328) = 1;
+    lift_field<uint8_t>(self, 0x329) = 1;
+    lift_field<uint8_t>(self, 0x32A) = 1;
+
+    return self;
+}
+} // namespace lift_0061EB20
