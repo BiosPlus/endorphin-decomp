@@ -6521,3 +6521,189 @@ int32_t fn_006A5A30(void* self, const uint8_t* in, int32_t len, uint8_t* out) {
     return -1;
 }
 } // namespace lift_006A5A30
+
+// [0x006A8D90]
+namespace lift_006A8D90 {
+// @name Unknown::drawBevelRows_006A8D90
+// @class Unknown
+// @summary Draws three GetSysColor-coloured pen lines pairs into the DC argument, selects a bold font built from the object's GDI handle, and advances y by the measured text width.
+// @field Unknown +0x54 void* field_0x54
+// @field Unknown +0x179 uint8_t field_0x179
+// @field Unknown +0xDC void* field_0xdc
+// @field Unknown +0xE0 void* field_0xe0
+
+// Win32 / MFC / MSVCP imports are called through their IAT slots.
+extern uint32_t mem_00925680; // USER32!GetSysColor
+extern uint32_t mem_009242F0; // MFC80!ord_304 (CString ctor from LPCSTR)
+extern uint32_t mem_009244D4; // MFC80!ord_781 (CString assign)
+extern uint32_t mem_009242F4; // MFC80!ord_578 (CString::~CString)
+extern uint32_t mem_00924094; // GDI32!GetObjectA
+extern uint32_t mem_009240D4; // GDI32!CreateFontIndirectA
+extern uint32_t mem_0092431C; // MFC80!ord_2902 (CString method)
+extern uint32_t mem_00924300; // MFC80!ord_876 (CString::operator LPCTSTR)
+extern uint32_t mem_00924080; // GDI32!GetTextExtentPoint32A
+
+extern void ext_006A5FF2(void* self);                                                  // thunk_MFC80_ord_1934 (CGdiObject dtor)
+extern void ext_006A5FFE(void* self, uint32_t hobj);                                   // thunk_MFC80_ord_1280 (CFont::Attach)
+extern uint32_t ext_006A610C(void* self, void* obj);                                   // thunk_MFC80_ord_5641 (CDC::SelectObject)
+extern void ext_006A6148(void* self, uint32_t style, uint32_t width, uint32_t color);  // thunk_MFC80_ord_502 (CPen ctor)
+extern void ext_006A6100(void* self, uint32_t arg1, uint32_t arg2);                    // thunk_MFC80_ord_4001
+extern void ext_006A6106(void* self, void* p, uint32_t x, uint32_t y);                 // thunk_MFC80_ord_4123
+extern void ext_006A6172(void* self, void* p, uint32_t v);                             // thunk_MFC80_ord_2264
+extern uint32_t ext_006A7D30(void* self);                                              // sub_006A7D30
+extern uint32_t ext_006A7D50(void* self);                                              // sub_006A7D50
+extern void* ext_006AD010(void* self, void* arg1);                                     // sub_006AD010
+extern void* ext_006AD050(void* self);                                                 // NMData::ValuePtrData::vfunc_9
+
+using GetSysColor_t = uint32_t(__stdcall*)(int32_t index);
+using GetObjectA_t = int32_t(__stdcall*)(void* h, int32_t count, void* buf);
+using CreateFontIndirectA_t = void*(__stdcall*)(void* lf);
+using GetTextExtent_t = int32_t(__stdcall*)(void* hdc, const char* s, int32_t count, void* size);
+using CStrCtor_t = void(__thiscall*)(void* self, const char* s);
+using CStrAssign_t = void(__thiscall*)(void* self, const void* s);
+using CStrDtor_t = void(__thiscall*)(void* self);
+using CStrGet_t = const char*(__thiscall*)(void* self);
+using CStrCall2_t = uint32_t(__thiscall*)(void* self, const void* p, uint32_t n);
+using CStrCall1_t = uint32_t(__thiscall*)(void* self, const void* p);
+using VtVoidU_t = void(__thiscall*)(void* self, uint32_t a);
+using VtRetU_t = uint32_t(__thiscall*)(void* self, uint32_t a);
+using VtVoidP_t = void(__thiscall*)(void* self, void* p);
+using VtRetP_t = uint32_t(__thiscall*)(void* self, void* p);
+
+static inline void* gp(uint32_t a) { return reinterpret_cast<void*>(static_cast<uintptr_t>(a)); }
+static inline const char* gcs(uint32_t a) { return reinterpret_cast<const char*>(static_cast<uintptr_t>(a)); }
+static inline uint32_t u32(const void* p) { return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p)); }
+static inline uintptr_t fp(uint32_t a) { return static_cast<uintptr_t>(a); }
+static inline uint32_t vslot(void* obj, uint32_t off) {
+    const uint32_t vt = lift_field<uint32_t>(obj, 0);
+    return lift_field<uint32_t>(gp(vt), off);
+}
+static inline void put32(uint8_t* p, uint32_t v) { *reinterpret_cast<uint32_t*>(p) = v; }
+static inline uint32_t get32(const uint8_t* p) { return *reinterpret_cast<const uint32_t*>(p); }
+
+void fn_006A8D90(void* self, void* dc, int32_t a, int32_t b, int32_t c, int32_t extra) {
+    (void)extra;
+
+    // Stack-frame scratch area. Offsets follow the original frame:
+    //   +12 CString, +16 CString, +20 CString / scratch, +28 CPen, +36 CFont,
+    //   +44 CPen, +52 CPen, +64 SIZE, +76 LOGFONTA (60 bytes).
+    alignas(8) uint8_t L[0x98] = {};
+    uint8_t* const cs_main = L + 12;
+    uint8_t* const cs_b = L + 16;
+    uint8_t* const cs_z = L + 20;
+    uint8_t* const pen3 = L + 28;
+    uint8_t* const cfont = L + 36;
+    uint8_t* const pen2 = L + 44;
+    uint8_t* const pen1 = L + 52;
+    uint8_t* const sz = L + 64;
+    uint8_t* const lf = L + 76;
+
+    const uint32_t r0 = ext_006A7D30(self);
+    ext_006A6172(dc, &a, r0);
+
+    if (lift_field<uint8_t>(self, 0x179) == 0) {
+        reinterpret_cast<VtVoidU_t>(fp(vslot(dc, 0x2c)))(dc, 6);
+
+        ext_006A6106(dc, L + 20, static_cast<uint32_t>(a), static_cast<uint32_t>(b));
+        ext_006A6100(dc, static_cast<uint32_t>(c), static_cast<uint32_t>(b));
+
+        ext_006A6106(dc, L + 20, static_cast<uint32_t>(a), static_cast<uint32_t>(b + 2));
+        ext_006A6100(dc, static_cast<uint32_t>(c), static_cast<uint32_t>(b + 2));
+
+        auto get_sys_color = reinterpret_cast<GetSysColor_t>(fp(mem_00925680));
+        ext_006A6148(pen1, 0, 1, get_sys_color(0x16));
+        const uint32_t old_pen = ext_006A610C(dc, pen1);
+
+        ext_006A6106(dc, L + 68, static_cast<uint32_t>(a), static_cast<uint32_t>(b + 1));
+        ext_006A6100(dc, static_cast<uint32_t>(c), static_cast<uint32_t>(b + 1));
+
+        ext_006A6106(dc, L + 68, static_cast<uint32_t>(a), static_cast<uint32_t>(b + 3));
+        ext_006A6100(dc, static_cast<uint32_t>(c), static_cast<uint32_t>(b + 3));
+
+        ext_006A6148(pen2, 0, 1, get_sys_color(0x10));
+        (void)ext_006A610C(dc, pen2);
+
+        ext_006A6106(dc, L + 68, static_cast<uint32_t>(a), static_cast<uint32_t>(b + 4));
+        ext_006A6100(dc, static_cast<uint32_t>(c), static_cast<uint32_t>(b + 4));
+
+        ext_006A6148(pen3, 0, 1, get_sys_color(0x15));
+        (void)ext_006A610C(dc, pen3);
+
+        ext_006A6106(dc, L + 68, static_cast<uint32_t>(a), static_cast<uint32_t>(b + 5));
+        ext_006A6100(dc, static_cast<uint32_t>(c), static_cast<uint32_t>(b + 5));
+
+        (void)ext_006A610C(dc, gp(old_pen));
+
+        // Destroy the three pens (vtable slot is reset to the base CGdiObject vtable first).
+        put32(pen3, 0x92a23c);
+        ext_006A5FF2(pen3);
+        put32(pen2, 0x92a23c);
+        ext_006A5FF2(pen2);
+        put32(pen1, 0x92a23c);
+        ext_006A5FF2(pen1);
+    }
+
+    // Tail: runs on both paths.
+    reinterpret_cast<CStrCtor_t>(fp(mem_009242F0))(cs_main, gcs(0x990b34));
+    reinterpret_cast<CStrCtor_t>(fp(mem_009242F0))(cs_b, gcs(0x990ad8));
+
+    const uint32_t field54 = lift_field<uint32_t>(self, 0x54);
+    if (field54 != 0) {
+        void* r1 = ext_006AD010(gp(field54), cs_z);
+        reinterpret_cast<CStrAssign_t>(fp(mem_009244D4))(cs_main, r1);
+        reinterpret_cast<CStrDtor_t>(fp(mem_009242F4))(cs_z);
+        void* r2 = ext_006AD050(gp(field54));
+        reinterpret_cast<CStrAssign_t>(fp(mem_009244D4))(cs_b, r2);
+    }
+
+    // Bold font from the object's GDI handle, measured via GetObjectA.
+    auto get_object = reinterpret_cast<GetObjectA_t>(fp(mem_00924094));
+    (void)get_object(gp(lift_field<uint32_t>(self, 0xE0)), 0x3c, lf);
+    put32(lf + 16, 0x2bc); // lfWeight = FW_BOLD (700)
+    put32(cfont + 4, 0);
+    put32(cfont, 0x92a5d4);
+    auto create_font = reinterpret_cast<CreateFontIndirectA_t>(fp(mem_009240D4));
+    void* hfont = create_font(lf);
+    ext_006A5FFE(cfont, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(hfont)));
+
+    const uint32_t r3 = ext_006A7D50(self);
+    const uint32_t vc38 = reinterpret_cast<VtRetU_t>(fp(vslot(dc, 0x38)))(dc, r3);
+
+    b += 4;
+    a += 4;
+    const uint32_t r4 = reinterpret_cast<VtRetP_t>(fp(vslot(dc, 0x30)))(dc, cfont);
+
+    // Measure text via the object returned by the 0x30 slot.
+    const uint32_t vt_dc = lift_field<uint32_t>(dc, 0);
+    const uint32_t r5 = reinterpret_cast<CStrCall2_t>(fp(mem_0092431C))(cs_main, &a, 0x20);
+    put32(cs_z, vt_dc);
+    const uint32_t r6 = u32(reinterpret_cast<CStrGet_t>(fp(mem_00924300))(cs_z));
+    reinterpret_cast<VtVoidU_t>(fp(lift_field<uint32_t>(gp(r4), 0x70)))(dc, r6);
+
+    const uint32_t r7 = reinterpret_cast<CStrCall1_t>(fp(mem_0092431C))(cs_main, L + 60);
+    const char* const text8 = reinterpret_cast<CStrGet_t>(fp(mem_00924300))(cs_b);
+    auto get_extent = reinterpret_cast<GetTextExtent_t>(fp(mem_00924080));
+    (void)get_extent(gp(lift_field<uint32_t>(dc, 8)), text8, static_cast<int32_t>(r7), gp(r5));
+
+    const uint32_t cx = get32(sz);
+    b = static_cast<int32_t>(static_cast<uint32_t>(b) + cx + 1);
+
+    reinterpret_cast<VtVoidP_t>(fp(vslot(dc, 0x30)))(dc, static_cast<uint8_t*>(self) + 0xDC);
+
+    const uint32_t vt = lift_field<uint32_t>(dc, 0);
+    const uint32_t r9 = reinterpret_cast<CStrCall2_t>(fp(mem_0092431C))(cs_b, &a, 0x10);
+    (void)r9;
+    const uint32_t r10 = u32(reinterpret_cast<CStrGet_t>(fp(mem_00924300))(L + 24));
+    reinterpret_cast<VtVoidU_t>(fp(lift_field<uint32_t>(gp(vt), 0x70)))(dc, r10);
+
+    const uint32_t l24 = get32(L + 24);
+    reinterpret_cast<VtVoidU_t>(fp(vslot(dc, 0x30)))(dc, l24);
+    reinterpret_cast<VtVoidU_t>(fp(vslot(dc, 0x38)))(dc, vc38);
+
+    put32(cfont, 0x92a23c);
+    ext_006A5FF2(cfont);
+
+    reinterpret_cast<CStrDtor_t>(fp(mem_009242F4))(cs_b);
+    reinterpret_cast<CStrDtor_t>(fp(mem_009242F4))(cs_main);
+}
+} // namespace lift_006A8D90
