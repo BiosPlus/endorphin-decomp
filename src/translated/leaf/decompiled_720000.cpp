@@ -9032,3 +9032,148 @@ uint8_t __thiscall fn_00723490(void* self, const char* path, uint8_t arg2, uint8
     return ext_00723BA0(self, 0, arg2, arg3, arg4);
 }
 } // namespace lift_00723490
+
+// [0x00723060]
+namespace lift_00723060 {
+// @name FbxWriter::openImport_00723060
+// @class FbxWriter
+// @summary Initializes import state, normalizes the input FBX path or resolves default paths, opens the input stream, and validates it.
+// @field FbxWriter +0x08 uint32_t openMode
+// @field FbxWriter +0x10 void* streamObj
+// @field FbxWriter +0x18 uint8_t dirPathStr[0x4c]
+// @field FbxWriter +0x64 uint8_t fullPathStr[0x4c]
+// @field FbxWriter +0xb0 uint8_t baseNameStr[0x4c]
+// @field FbxWriter +0xfc uint8_t outputPathStr[0x4c]
+// @field FbxWriter +0xef0 uint8_t errorState[4]
+
+extern void __thiscall ext_00723B30(void* self);
+extern void* __thiscall ext_006B9D10(void* self);
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+extern const char* __thiscall ext_006E7460(void* self);
+extern void* __cdecl ext_006FE570(void* out_str, const char* path);
+extern int32_t __thiscall ext_006BA6C0(void* self, const char* other);
+extern void __thiscall ext_006B9D70(void* self);
+extern void* __thiscall ext_006BA220(void* self, const char* str);
+extern void* __thiscall ext_006B9E60(void* self, void* arg);
+extern void* __stdcall ext_007264F0(void* a1, void* a2);
+extern uint8_t __thiscall ext_006BA7C0(void* self, const char* other);
+extern void* __cdecl ext_006FE610(void* out_str, const char* path);
+extern void* __cdecl ext_006FE4B0(void* out, const char* path, char keepExt);
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+extern void* __cdecl ext_006FE2A0(void* out, const char* baseDir, const char* path);
+extern void* __cdecl ext_006BA0C0(void* arg1, void* arg2, const char* arg3);
+extern void* __thiscall ext_006E7410(void* self, uint32_t arg1, uint32_t arg2);
+extern uint8_t __thiscall ext_00723BA0(void* self, uint8_t arg1, uint8_t arg2, uint8_t arg3, void* arg4);
+
+extern int (__cdecl *mem_00925218)(char* buffer, const char* format, ...);
+
+static void openStreamWithFallback(void* self, const char* path) {
+    using OpenFn = void(__thiscall*)(void*, const char*, const char*);
+    using IsOpenFn = uint8_t(__thiscall*)(void*);
+
+    void* streamObj = lift_field<void*>(self, 0x10);
+    void** vtable = *reinterpret_cast<void***>(streamObj);
+    reinterpret_cast<OpenFn>(vtable[0x8 / 4])(streamObj, path, reinterpret_cast<const char*>(0x00AACC48));
+
+    streamObj = lift_field<void*>(self, 0x10);
+    vtable = *reinterpret_cast<void***>(streamObj);
+    if (reinterpret_cast<IsOpenFn>(vtable[0x2c / 4])(streamObj) == 0) {
+        streamObj = lift_field<void*>(self, 0x10);
+        vtable = *reinterpret_cast<void***>(streamObj);
+        reinterpret_cast<OpenFn>(vtable[0x8 / 4])(streamObj, path, reinterpret_cast<const char*>(0x00AAB92C));
+        lift_field<uint32_t>(self, 0x8) = 0;
+    } else {
+        lift_field<uint32_t>(self, 0x8) = 2;
+    }
+}
+
+uint8_t __thiscall fn_00723060(void* self, const char* filePath, uint8_t arg2, uint8_t arg3, void* arg4) {
+    ext_00723B30(self);
+
+    uint8_t tempStr1[0x4c];
+    ext_006B9D10(tempStr1);
+
+    uint8_t strPath[0x4c];
+    ext_006B9D80(strPath, filePath);
+
+    uint8_t extStr[0x4c];
+    void* extOut = ext_006FE570(extStr, ext_006E7460(strPath));
+    int32_t cmp = ext_006BA6C0(extOut, reinterpret_cast<const char*>(0x00AA9014));
+    ext_006B9D70(extStr);
+    if (cmp != 0) {
+        ext_006BA220(strPath, reinterpret_cast<const char*>(0x00AACC4C));
+    }
+
+    void* fullPath = reinterpret_cast<uint8_t*>(self) + 0x64;
+    ext_006B9E60(fullPath, strPath);
+
+    uint8_t tagStr[0x4c];
+    void* tagOut = ext_007264F0(tagStr, nullptr);
+    void* dirPath = reinterpret_cast<uint8_t*>(self) + 0x18;
+    ext_006B9E60(dirPath, tagOut);
+    ext_006B9D70(tagStr);
+
+    void* outputPath = reinterpret_cast<uint8_t*>(self) + 0xfc;
+    if (ext_006BA7C0(dirPath, reinterpret_cast<const char*>(0x00B5D2C0)) != 0) {
+        openStreamWithFallback(self, ext_006E7460(fullPath));
+
+        ext_006B9E60(outputPath, fullPath);
+
+        uint8_t dirOut[0x4c];
+        void* dirRes = ext_006FE610(dirOut, ext_006E7460(outputPath));
+        ext_006B9E60(dirPath, dirRes);
+        ext_006B9D70(dirOut);
+
+        uint8_t baseOut[0x4c];
+        void* baseRes = ext_006FE4B0(baseOut, ext_006E7460(outputPath), 1);
+        ext_006B9E60(reinterpret_cast<uint8_t*>(self) + 0xb0, baseRes);
+        ext_006B9D70(baseOut);
+    } else {
+        void* baseName = reinterpret_cast<uint8_t*>(self) + 0xb0;
+        ext_006B9EC0(baseName, reinterpret_cast<const char*>(0x00AACC40));
+
+        uint8_t normOut[0x4c];
+        void* normRes = ext_006FE2A0(normOut, ext_006E7460(dirPath), ext_006E7460(baseName));
+        ext_006B9E60(outputPath, normRes);
+        ext_006B9D70(normOut);
+
+        uint8_t tmp1[0x4c];
+        void* tmp1Res = ext_006BA0C0(tmp1, outputPath, reinterpret_cast<const char*>(0x00AACC38));
+        ext_006B9E60(tempStr1, tmp1Res);
+        ext_006B9D70(tmp1);
+
+        openStreamWithFallback(self, ext_006E7460(tempStr1));
+
+        using IsOpenFn = uint8_t(__thiscall*)(void*);
+        void* streamObj = lift_field<void*>(self, 0x10);
+        void** vtable = *reinterpret_cast<void***>(streamObj);
+        if (reinterpret_cast<IsOpenFn>(vtable[0x2c / 4])(streamObj) == 0) {
+            uint8_t tmp2[0x4c];
+            void* tmp2Res = ext_006BA0C0(tmp2, outputPath, reinterpret_cast<const char*>(0x00AACC30));
+            ext_006B9E60(tempStr1, tmp2Res);
+            ext_006B9D70(tmp2);
+
+            openStreamWithFallback(self, ext_006E7460(tempStr1));
+        }
+
+        ext_006B9E60(outputPath, tempStr1);
+    }
+
+    using IsOpenFn = uint8_t(__thiscall*)(void*);
+    void* streamObj = lift_field<void*>(self, 0x10);
+    void** vtable = *reinterpret_cast<void***>(streamObj);
+    uint8_t result;
+    if (reinterpret_cast<IsOpenFn>(vtable[0x2c / 4])(streamObj) == 0) {
+        char errBuf[0x400];
+        mem_00925218(errBuf, reinterpret_cast<const char*>(0x00AACC18), ext_006E7460(outputPath));
+        ext_006E7410(reinterpret_cast<uint8_t*>(self) + 0xef0, 3, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(errBuf)));
+        result = 0;
+    } else {
+        result = ext_00723BA0(self, 1, arg2, arg3, arg4);
+    }
+
+    ext_006B9D70(strPath);
+    ext_006B9D70(tempStr1);
+    return result;
+}
+} // namespace lift_00723060
