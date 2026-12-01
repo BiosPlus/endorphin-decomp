@@ -8,8 +8,25 @@
 // Recovered field layout for PairItem:
 namespace lifted_layout {
 struct PairItem_Fields {
-    // +0x4   std::string              first_str  (evidence: 0x0060A240)
+    // +0x0   uint32_t                 listNext  (evidence: 0x007DE8C0)
+    // +0x4   std::string              first_str  (evidence: 0x0060A240) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 listPrev  (evidence: 0x007DE8C0) // CONFLICT: multiple definitions at +0x4
+    // +0x8   int32_t                  id  (evidence: 0x007DE8C0)
+    // +0xC   uint32_t                 key  (evidence: 0x007DE8C0)
+    // +0x10  uint8_t                  flags  (evidence: 0x007DE8C0)
     // +0x20  uint32_t                 id  (evidence: 0x007DCC90, 0x007DCDD0) // CONFLICT: multiple definitions at +0x20
     // +0x20  std::string              second_str  (evidence: 0x0060A240) // CONFLICT: multiple definitions at +0x20
+    // +0x24  uint32_t                 block0Next  (evidence: 0x007DE8C0)
+    // +0x28  uint32_t                 block0Prev  (evidence: 0x007DE8C0)
+    // +0x38  uint32_t                 block1Next  (evidence: 0x007DE8C0)
+    // +0x3C  uint32_t                 block1Prev  (evidence: 0x007DE8C0)
+    // +0x4C  uint32_t                 block2Next  (evidence: 0x007DE8C0)
+    // +0x50  uint32_t                 block2Prev  (evidence: 0x007DE8C0)
+    // +0x60  uint32_t                 block3Next  (evidence: 0x007DE8C0)
+    // +0x64  uint32_t                 block3Prev  (evidence: 0x007DE8C0)
+    // +0x74  uint32_t                 block4Next  (evidence: 0x007DE8C0)
+    // +0x78  uint32_t                 block4Prev  (evidence: 0x007DE8C0)
+    // +0x88  uint32_t                 block5Next  (evidence: 0x007DE8C0)
+    // +0x8C  uint32_t                 block5Prev  (evidence: 0x007DE8C0)
 };
 } // namespace lifted_layout

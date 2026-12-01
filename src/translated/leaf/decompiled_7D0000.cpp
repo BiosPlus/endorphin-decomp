@@ -4909,3 +4909,135 @@ uint32_t fn_007DF610(void* self_ptr) {
     return 1;
 }
 } // namespace lift_007DF610
+
+// [0x007DE8C0] sub_007DE8C0 (644 bytes)
+namespace lift_007DE8C0 {
+// Known callee 0x007DD0A0: setItemFlagAndLink (Validates an item index and sets or clears bit 0 of its flags, linking or unlinking it from the list at +0xC0.)
+extern uint8_t ext_007DD0A0(void* self, int32_t index, uint8_t enable);
+// Known callee 0x007DCDD0: PairTable_RemoveOrMarkEntry (Looks up a pair key in arg0's hash table; if state==1 unlinks and frees it, if state==2 moves it to the pending list and sets state=3.)
+extern uint32_t ext_007DCDD0(void* arg0, void* arg1, void* arg2);
+
+// Item layout (stride 0x9C): intrusive list node at +0x00/+0x04, id at +0x08,
+// key at +0x0C, flags at +0x10 (bit0 = linked), and six 0x14-byte list blocks at +0x24..+0x8F.
+static uint8_t* lift_ptr_of(uint32_t addr) {
+    return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(addr));
+}
+
+static uint32_t lift_addr_of(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+// Unlinks the node {next,prev} at `node` from its neighbours and re-initialises it to self-loop.
+static void lift_unlink_and_reset_node(uint8_t* node) {
+    const uint32_t next = lift_field<uint32_t>(node, 0x0);
+    const uint32_t prev = lift_field<uint32_t>(node, 0x4);
+    lift_field<uint32_t>(lift_ptr_of(next), 0x4) = prev;
+    lift_field<uint32_t>(lift_ptr_of(prev), 0x0) = next;
+    const uint32_t self = lift_addr_of(node);
+    lift_field<uint32_t>(node, 0x4) = self;
+    lift_field<uint32_t>(node, 0x0) = self;
+}
+
+// @name ItemPairSet::releaseItemPairs
+// @class ItemPairSet
+// @summary Validates index, resets the item's six list blocks, clears its pair-state nibbles against every other item (calling PairTable_RemoveOrMarkEntry on matches), unlinks it if flagged, then pushes its id onto the free-id array and marks the slot free.
+// @field ItemPairSet +0x04 uint8_t wantedState
+// @field ItemPairSet +0x0C int32_t count
+// @field ItemPairSet +0x10 uint32_t items
+// @field ItemPairSet +0x14 uint32_t freeIdArray
+// @field ItemPairSet +0x18 int32_t freeIdCount
+// @field ItemPairSet +0x20 uint32_t pairStateBits
+// @field ItemPairSet +0x2C uint32_t pairTable
+// @field PairItem +0x00 uint32_t listNext
+// @field PairItem +0x04 uint32_t listPrev
+// @field PairItem +0x08 int32_t id
+// @field PairItem +0x0C uint32_t key
+// @field PairItem +0x10 uint8_t flags
+// @field PairItem +0x24 uint32_t block0Next
+// @field PairItem +0x28 uint32_t block0Prev
+// @field PairItem +0x38 uint32_t block1Next
+// @field PairItem +0x3C uint32_t block1Prev
+// @field PairItem +0x4C uint32_t block2Next
+// @field PairItem +0x50 uint32_t block2Prev
+// @field PairItem +0x60 uint32_t block3Next
+// @field PairItem +0x64 uint32_t block3Prev
+// @field PairItem +0x74 uint32_t block4Next
+// @field PairItem +0x78 uint32_t block4Prev
+// @field PairItem +0x88 uint32_t block5Next
+// @field PairItem +0x8C uint32_t block5Prev
+uint8_t fn_007DE8C0(void* self, int32_t index) {
+    uint8_t* s = static_cast<uint8_t*>(self);
+
+    if (index < 0 || index >= lift_field<int32_t>(s, 0x0C)) {
+        return 1;
+    }
+    {
+        uint8_t* items = lift_ptr_of(lift_field<uint32_t>(s, 0x10));
+        uint8_t* item = items + static_cast<ptrdiff_t>(index) * 0x9C;
+        if (lift_field<int32_t>(item, 0x08) != index) {
+            return 1;
+        }
+    }
+
+    ext_007DD0A0(self, index, 0);
+
+    // Item pointer is re-derived after the call, as the original does.
+    uint8_t* item = lift_ptr_of(lift_field<uint32_t>(s, 0x10)) + static_cast<ptrdiff_t>(index) * 0x9C;
+
+    lift_unlink_and_reset_node(item + 0x24);
+    lift_unlink_and_reset_node(item + 0x38);
+    lift_unlink_and_reset_node(item + 0x4C);
+    lift_unlink_and_reset_node(item + 0x60);
+    lift_unlink_and_reset_node(item + 0x74);
+    lift_unlink_and_reset_node(item + 0x88);
+
+    // Clears the 4-bit pair state for (lo, hi) in the packed upper-triangular bitmap.
+    // On a match with wantedState, the pair table is updated first, then the nibble is cleared.
+    auto process_pair = [&](int32_t k, int32_t lo, int32_t hi) {
+        const uint8_t shift = static_cast<uint8_t>((k & 1) * 4);
+        {
+            uint8_t* bits = lift_ptr_of(lift_field<uint32_t>(s, 0x20));
+            const uint8_t state = static_cast<uint8_t>((bits[k >> 1] >> shift) & 0x0F);
+            if (state == lift_field<uint8_t>(s, 0x04)) {
+                uint8_t* items = lift_ptr_of(lift_field<uint32_t>(s, 0x10));
+                uint8_t* itemLo = items + static_cast<ptrdiff_t>(lo) * 0x9C;
+                uint8_t* itemHi = items + static_cast<ptrdiff_t>(hi) * 0x9C;
+                ext_007DCDD0(lift_ptr_of(lift_field<uint32_t>(s, 0x2C)),
+                             lift_ptr_of(lift_field<uint32_t>(itemLo, 0x0C)),
+                             lift_ptr_of(lift_field<uint32_t>(itemHi, 0x0C)));
+            }
+        }
+        uint8_t* bits = lift_ptr_of(lift_field<uint32_t>(s, 0x20));
+        bits[k >> 1] &= static_cast<uint8_t>(0xF0 >> shift);
+    };
+
+    // Pairs (i, index) for i < index.
+    for (int32_t i = 0; i < index; ++i) {
+        const int32_t k = lift_field<int32_t>(s, 0x0C) * i - (i + 1) * (i + 2) / 2 + index;
+        process_pair(k, i, index);
+    }
+
+    // Pairs (index, j) for j > index.
+    for (int32_t j = index + 1; j < lift_field<int32_t>(s, 0x0C); ++j) {
+        const int32_t k = lift_field<int32_t>(s, 0x0C) * index - (index + 1) * (index + 2) / 2 + j;
+        process_pair(k, index, j);
+    }
+
+    item = lift_ptr_of(lift_field<uint32_t>(s, 0x10)) + static_cast<ptrdiff_t>(index) * 0x9C;
+
+    if ((lift_field<uint8_t>(item, 0x10) & 0x01) != 0) {
+        lift_unlink_and_reset_node(item);
+    }
+
+    // Push id onto the free-id array and mark the slot free.
+    uint8_t* idArray = lift_ptr_of(lift_field<uint32_t>(s, 0x14));
+    const int32_t n = lift_field<int32_t>(s, 0x18);
+    lift_field<uint32_t>(idArray, static_cast<ptrdiff_t>(n) * 4) =
+        static_cast<uint32_t>(lift_field<int32_t>(item, 0x08));
+    lift_field<int32_t>(s, 0x18) = n + 1;
+    lift_field<int32_t>(item, 0x08) = -1;
+    lift_field<uint32_t>(item, 0x0C) = 0;
+
+    return 1;
+}
+} // namespace lift_007DE8C0
