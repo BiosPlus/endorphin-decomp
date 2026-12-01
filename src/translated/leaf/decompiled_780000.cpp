@@ -7764,3 +7764,136 @@ void* fn_00784860(void* self, const char* name, bool flag) {
     return self;
 }
 } // namespace lift_00784860
+
+// [0x007858A0] sub_007858A0 (1022 bytes)
+namespace lift_007858A0 {
+// Known callee 0x006B9D10: Unknown::InitAndReturnSelf (zero-inits the object and sets its vtable; returns it)
+extern void* __thiscall ext_006B9D10(void* self);
+// Known callee 0x006DE3B0: SubobjectDispatch_006DE3B0 (resolves a string-bearing subobject pointer)
+extern uint32_t __fastcall ext_006DE3B0(void* self);
+// Known callee 0x006B9EC0: Unknown::assignCString_006B9EC0 (assigns a C string into the object; returns self)
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+// Known callee 0x006BA7C0: String::equals (1 if the object's string equals other, else 0)
+extern int32_t __thiscall ext_006BA7C0(void* self, const char* other);
+// Known callee 0x007856F0: Visitor::visitChildren (iterates children of src, optionally recursing; returns accumulated flag)
+extern uint8_t __fastcall ext_007856F0(void* self, void* /*edx*/, void* src, uint8_t recurse);
+// Known callee 0x006B9D70: destructor thunk for the temporary (forwards to sub_006B9970)
+extern void __thiscall ext_006B9D70(void* self);
+
+// Literal strings referenced by the original code (data in endorphin.exe, not readable here).
+extern const char mem_00AA8C9C[];
+extern const char mem_00AA88DC[];
+extern const char mem_00AA8C98[];
+extern const char mem_00AA88D0[];
+extern const char mem_00AA8CAC[];
+extern const char mem_00AA88EC[];
+
+namespace {
+
+// Two 64-bit values stored as (lo, hi) dword pairs.
+constexpr uint32_t kKeyLo  = 0x8D4FDF3Bu;
+constexpr uint32_t kKeyHi  = 0x3F826E97u;
+constexpr uint32_t kKey2Lo = 0xD2F1A9FCu;
+constexpr uint32_t kKey2Hi = 0x3F70624Du;
+
+inline const char* subString(void* node) {
+    return reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006DE3B0(node)));
+}
+
+// Copies the (lo, hi) dword pair at srcOff over the pair at dstOff.
+inline void copyPair(void* self, ptrdiff_t dstOff, ptrdiff_t srcOff) {
+    lift_field<uint32_t>(self, dstOff)     = lift_field<uint32_t>(self, srcOff);
+    lift_field<uint32_t>(self, dstOff + 4) = lift_field<uint32_t>(self, srcOff + 4);
+}
+
+// If the pair at pairOff equals (keyLo, keyHi), replace it with the pair at srcOff.
+inline void replacePairIfKey(void* self, ptrdiff_t pairOff, uint32_t keyLo, uint32_t keyHi, ptrdiff_t srcOff) {
+    if (lift_field<uint32_t>(self, pairOff) == keyLo && lift_field<uint32_t>(self, pairOff + 4) == keyHi) {
+        copyPair(self, pairOff, srcOff);
+    }
+}
+
+} // namespace
+
+// @name Unknown::visitWithTemporaryPairSwap_007858A0
+// @class Unknown
+// @summary Classifies a node's name against known literals, swaps the 0x78/0x80 value pairs for a candidate pair during a child visit, restores them, and returns the visit result.
+// @field Unknown +0x78 uint32_t pairA_lo
+// @field Unknown +0x7C uint32_t pairA_hi
+// @field Unknown +0x80 uint32_t pairB_lo
+// @field Unknown +0x84 uint32_t pairB_hi
+// @field Unknown +0x88 uint32_t candidate88_lo
+// @field Unknown +0x8C uint32_t candidate88_hi
+// @field Unknown +0x90 uint32_t candidate90_lo
+// @field Unknown +0x94 uint32_t candidate90_hi
+// @field Unknown +0x98 uint32_t candidate98_lo
+// @field Unknown +0x9C uint32_t candidate98_hi
+// @field Unknown +0xA0 uint32_t candidateA0_lo
+// @field Unknown +0xA4 uint32_t candidateA4_hi
+extern uint8_t __fastcall fn_007858A0(void* self, void* /*edx*/, void* node, uint8_t recurse) {
+    // Save both value pairs; restored after the child visit.
+    const uint32_t saved78 = lift_field<uint32_t>(self, 0x78);
+    const uint32_t saved7C = lift_field<uint32_t>(self, 0x7C);
+    const uint32_t saved80 = lift_field<uint32_t>(self, 0x80);
+    const uint32_t saved84 = lift_field<uint32_t>(self, 0x84);
+
+    // Virtual call: node->vfunc[0x30](node) -> subobject pointer.
+    void* vtbl = *reinterpret_cast<void**>(node);
+    using VFn = void* (__thiscall*)(void*);
+    void* subobject = reinterpret_cast<VFn>(lift_field<void*>(vtbl, 0x30))(node);
+
+    // Local temporary string object (esp+0x1c in the original frame).
+    alignas(8) uint8_t temp[0x54] = {};
+    ext_006B9D10(temp);
+
+    if (subobject != nullptr) {
+        ext_006B9EC0(temp, subString(subobject));
+    }
+
+    // Classify node / temp against the literal table. Order and short-circuiting match the original.
+    int branch = 0; // 0: key A / 0xA0 source, 1: key A / 0x88, 2: key B / 0x98, 3: key A / 0x90
+    if (std::strcmp(subString(node), mem_00AA8C9C) == 0 ||
+        std::strcmp(subString(node), mem_00AA88DC) == 0 ||
+        ext_006BA7C0(temp, mem_00AA8C9C) != 0 ||
+        ext_006BA7C0(temp, mem_00AA88DC) != 0) {
+        branch = 3;
+    } else if (std::strcmp(subString(node), mem_00AA8C98) == 0 ||
+               std::strcmp(subString(node), mem_00AA88D0) == 0 ||
+               ext_006BA7C0(temp, mem_00AA8C98) != 0 ||
+               ext_006BA7C0(temp, mem_00AA88D0) != 0) {
+        branch = 2;
+    } else if (std::strcmp(subString(node), mem_00AA8CAC) == 0 ||
+               std::strcmp(subString(node), mem_00AA88EC) == 0 ||
+               ext_006BA7C0(temp, mem_00AA8CAC) != 0 ||
+               ext_006BA7C0(temp, mem_00AA88EC) != 0) {
+        branch = 1;
+    }
+
+    // Swap matching pairs for the candidate pair selected by the branch.
+    uint32_t keyLo = kKeyLo;
+    uint32_t keyHi = kKeyHi;
+    ptrdiff_t srcOff = 0xA0;
+    if (branch == 1) {
+        srcOff = 0x88;
+    } else if (branch == 2) {
+        keyLo = kKey2Lo;
+        keyHi = kKey2Hi;
+        srcOff = 0x98;
+    } else if (branch == 3) {
+        srcOff = 0x90;
+    }
+    replacePairIfKey(self, 0x78, keyLo, keyHi, srcOff);
+    replacePairIfKey(self, 0x80, keyLo, keyHi, srcOff);
+
+    const uint8_t result = ext_007856F0(self, nullptr, node, recurse);
+
+    // Restore the saved pairs.
+    lift_field<uint32_t>(self, 0x78) = saved78;
+    lift_field<uint32_t>(self, 0x7C) = saved7C;
+    lift_field<uint32_t>(self, 0x80) = saved80;
+    lift_field<uint32_t>(self, 0x84) = saved84;
+
+    ext_006B9D70(temp);
+    return result;
+}
+} // namespace lift_007858A0
