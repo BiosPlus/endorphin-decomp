@@ -3762,3 +3762,84 @@ void fn_007F5950(void* arg1, void* arg2, void* arg3)
     }
 }
 } // namespace lift_007F5950
+
+// [0x007F7BF0]
+namespace lift_007F7BF0 {
+// @name findPolynomialRoots
+// @summary Finds all real roots of a polynomial in [xMin, xMax] using recursive derivative root bracketing and hybrid Newton-Raphson/secant refinement.
+
+
+extern float ext_007F7A30(float x1, float x2, float f1, float f2, int degree, const float* poly, const float* deriv);
+extern uint32_t mem_0092F678;
+extern uint32_t mem_0092A278;
+
+static float evalPoly(const float* poly, int degree, float x) {
+    float val = poly[degree];
+    for (int i = degree; i > 0; --i) {
+        val = val * x + poly[i - 1];
+    }
+    return val;
+}
+
+extern int sub_007F7BF0(float* roots, float xMin, float xMax, int degree, float* coeffs) {
+    if (degree == 0) {
+        return 0;
+    }
+
+    while (coeffs[degree] == 0.0f) {
+        --degree;
+        if (degree == 0) {
+            return 0;
+        }
+    }
+
+    int stride = degree + 1;
+    float* curPoly = coeffs;
+    for (int k = 1; k <= degree - 1; ++k) {
+        float* nextPoly = curPoly + stride;
+        int len = degree - k;
+        for (int i = 0; i <= len; ++i) {
+            nextPoly[i] = static_cast<float>(i + 1) * curPoly[i + 1];
+        }
+        curPoly = nextPoly;
+    }
+
+    float* linearPoly = curPoly;
+    float root = -linearPoly[0] / linearPoly[1];
+    int numRoots = 0;
+    if (xMin <= root && root <= xMax) {
+        roots[0] = root;
+        numRoots = 1;
+    }
+
+    for (int d = 2; d <= degree; ++d) {
+        float* deriv = curPoly;
+        curPoly -= stride;
+
+        float prevX = xMin;
+        float prevVal = evalPoly(curPoly, d, xMin);
+        int newCount = 0;
+
+        for (int i = 0; i < numRoots; ++i) {
+            float x = roots[i];
+            float val = evalPoly(curPoly, d, x);
+            if (val == 0.0f) {
+                roots[newCount++] = x;
+            } else if (static_cast<double>(val * prevVal) < 0.0) {
+                roots[newCount++] = ext_007F7A30(prevX, x, prevVal, val, d, curPoly, deriv);
+            }
+            prevX = x;
+            prevVal = val;
+        }
+
+        float endVal = evalPoly(curPoly, d, xMax);
+        if (static_cast<double>(endVal * prevVal) < 0.0) {
+            roots[newCount++] = ext_007F7A30(prevX, xMax, prevVal, endVal, d, curPoly, deriv);
+        }
+
+        numRoots = newCount;
+    }
+
+    return numRoots;
+}
+} // namespace lift_007F7BF0
