@@ -10369,3 +10369,94 @@ void* __thiscall fn_00408BE0(void* self) {
     return self;
 }
 } // namespace lift_00408BE0
+
+// [0x00401520] sub_00401520 (336 bytes)
+namespace lift_00401520 {
+extern void __thiscall ext_0065C640(void* self);
+extern void __thiscall ext_0045D270(void* self);
+extern void __thiscall ext_00444660(void* self);
+extern void __thiscall ext_0044A630(void* self);
+extern void* __thiscall ext_006A5E66(void* self);
+extern void ext_006A5E60(const char* lpszText, uint32_t nType, uint32_t nIDHelp);
+extern int32_t ext_00468180(void);
+extern void __thiscall ext_0065C650(void* self);
+
+extern void* mem_00924FE8;
+extern void* mem_00925688;
+extern void* mem_0092568C;
+extern void* mem_00924FEC;
+extern void* mem_00924FF0;
+extern void* mem_00924FF4;
+
+// @name Dialog::onApplyThemeAndRefresh_00401520
+// @class Dialog
+// @summary Locks the target object, applies theme/material updates to child controls, invalidates/updates windows, optionally shows a message box, notifies a global object, and unlocks.
+// @field Dialog +0xac void* field_0xac
+// @field Dialog +0x164 void* field_0x164
+// @field Dialog +0x168 void* field_0x168
+// @field Dialog +0x16c void* field_0x16c
+void __thiscall fn_00401520(void* self) {
+    alignas(4) uint8_t str_buf[0x1c];
+
+    typedef void* (__thiscall* vfn_get_lock_t)(void*);
+    typedef void (__thiscall* str_ctor_t)(void*);
+    typedef void (__thiscall* vfn_140_t)(void*, void*);
+    typedef void (__thiscall* vfn_void_t)(void*);
+    typedef void (__stdcall* invalidate_rect_t)(void*, const void*, int32_t);
+    typedef void (__stdcall* update_window_t)(void*);
+    typedef uint8_t (__thiscall* str_empty_t)(const void*);
+    typedef const char* (__thiscall* str_c_str_t)(const void*);
+    typedef void (__thiscall* str_dtor_t)(void*);
+
+    void* obj_164 = lift_field<void*>(self, 0x164);
+    void** vtbl_164 = *reinterpret_cast<void***>(obj_164);
+    void* lock = reinterpret_cast<vfn_get_lock_t>(vtbl_164[0x1d8 / sizeof(void*)])(obj_164);
+    ext_0065C640(lock);
+
+    reinterpret_cast<str_ctor_t>(mem_00924FE8)(str_buf);
+
+    obj_164 = lift_field<void*>(self, 0x164);
+    vtbl_164 = *reinterpret_cast<void***>(obj_164);
+    reinterpret_cast<vfn_140_t>(vtbl_164[0x140 / sizeof(void*)])(obj_164, str_buf);
+
+    obj_164 = lift_field<void*>(self, 0x164);
+    vtbl_164 = *reinterpret_cast<void***>(obj_164);
+    reinterpret_cast<vfn_void_t>(vtbl_164[0x1b4 / sizeof(void*)])(obj_164);
+
+    void* obj_168 = lift_field<void*>(self, 0x168);
+    ext_0045D270(obj_168);
+
+    auto invalidate_rect = reinterpret_cast<invalidate_rect_t>(mem_00925688);
+    auto update_window = reinterpret_cast<update_window_t>(mem_0092568C);
+
+    void* hwnd_168 = lift_field<void*>(lift_field<void*>(self, 0x168), 0x20);
+    invalidate_rect(hwnd_168, nullptr, 1);
+    update_window(lift_field<void*>(lift_field<void*>(self, 0x168), 0x20));
+
+    void* obj_16c = lift_field<void*>(self, 0x16c);
+    ext_00444660(obj_16c);
+
+    void* hwnd_16c = lift_field<void*>(lift_field<void*>(self, 0x16c), 0x20);
+    invalidate_rect(hwnd_16c, nullptr, 1);
+    update_window(lift_field<void*>(lift_field<void*>(self, 0x16c), 0x20));
+
+    void* obj_ac = lift_field<void*>(self, 0xac);
+    ext_0044A630(obj_ac);
+
+    void* parent_wnd = ext_006A5E66(self);
+    void** vtbl_parent = *reinterpret_cast<void***>(parent_wnd);
+    reinterpret_cast<vfn_void_t>(vtbl_parent[0x16c / sizeof(void*)])(parent_wnd);
+
+    if (!reinterpret_cast<str_empty_t>(mem_00924FEC)(str_buf)) {
+        const char* msg = reinterpret_cast<str_c_str_t>(mem_00924FF0)(str_buf);
+        ext_006A5E60(msg, 0, 0);
+    }
+
+    void* global_obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468180()));
+    void** vtbl_global = *reinterpret_cast<void***>(global_obj);
+    reinterpret_cast<vfn_void_t>(vtbl_global[0x4 / sizeof(void*)])(global_obj);
+
+    reinterpret_cast<str_dtor_t>(mem_00924FF4)(str_buf);
+    ext_0065C650(lock);
+}
+} // namespace lift_00401520
