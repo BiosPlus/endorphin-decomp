@@ -9982,3 +9982,135 @@ void __thiscall fn_0055F850(void* self, void* /*iter_cont*/, uint8_t* where_ptr,
     }
 }
 } // namespace lift_0055F850
+
+// [0x00556250] sub_00556250 (681 bytes)
+namespace lift_00556250 {
+// Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
+extern int32_t ext_00594000();
+// Known callee 0x00586D00: Unknown::markSubtreeFlag (Sets byte flag at +0xE0 to 1, then recursively calls itself on each child pointer in [+0x80, +0x84).)
+extern void ext_00586D00(void* self);
+// Known callee 0x0067E110: ExtractMat3x3FromRows (Builds a row-major 3x3 float matrix at out from three 16-byte-strided rows of self and returns out.)
+extern void* ext_0067E110(const void* self, void* out);
+// Known callee 0x00554490: Matrix3x3::multiplyAssignTransposed (self = self * transpose(src) for row-major 3x3 float matrices, computed via Matrix3x3::Multiply into a temporary and copied back.)
+extern void ext_00554490(void* self, const float* src);
+// Known callee 0x00554420: Unknown::rotateMatrixAxisAngle_00554420 (Builds a 3x3 identity, rotates it about axis by angle via ext_00552A90, multiplies self by it via ext_005542B0 and copies the 9-dword product into self.)
+extern void ext_00554420(void* self, const float* axis, float angle);
+// Known callee 0x0067DB10: copyPacked3x3ToPaddedMatrix (Copies a packed 3x3 float matrix (36 bytes) from src into a 4-float-stride matrix at self (rows at +0x00, +0x10, +0x20), leaving the padding slots untouched.)
+extern void ext_0067DB10(void* self, const void* src);
+extern int mem_00A9F118;
+extern int mem_00924FC0;
+extern int mem_00924FF4;
+extern int mem_00957768;
+extern int mem_00925134;
+
+// Thiscall shapes used by the virtual dispatch below (MSVC: this in ecx, args on the stack).
+typedef void* (*Vfn2Fn)(void* self, void* first, void* second);
+typedef void (*VfnVoidFn)(void* self, uintptr_t first, void* second);
+typedef void* (*StrGetFn)(void* self, void* sret);
+typedef bool (*StrEqFn)(const void* str, const char* lit);
+typedef void (*StrDtorFn)(void* self);
+
+// @name Unknown::updateSubtreeTransforms
+// @class Unknown
+// @summary Early-outs when vtable slot 59 yields a string equal to the global literal; otherwise rebuilds the 3x3 matrices from the child objects at +0x17C/+0x180 and recurses over the child pointer vector at +0x1D0.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x17C void* field_0x17c
+// @field Unknown +0x180 void* field_0x180
+// @field Unknown +0x1D4 void* field_0x1d4
+// @field Unknown +0x1D8 void* field_0x1d8
+// @field Unknown +0x22C void* field_0x22c
+// @field Unknown +0x420 void* field_0x420
+void fn_00556250(void* self, void* obj) {
+    unsigned char strbuf[0x1C];
+    float m18[9];
+    float tmp60[9];
+    float tmp3c[9];
+    float tmp84[9];
+
+    // Early-out: vtable slot 59 returns a string; if it equals the global literal, return.
+    void** vt = *reinterpret_cast<void***>(obj);
+    void* str = reinterpret_cast<StrGetFn>(vt[59])(obj, strbuf);
+    const char* lit = reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F118));
+    const bool equal = reinterpret_cast<StrEqFn>(static_cast<uintptr_t>(mem_00924FC0))(str, lit);
+    reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4))(strbuf);
+    if (equal) {
+        return;
+    }
+
+    // Refresh root via the global accessor and mark its subtree.
+    ext_00586D00(reinterpret_cast<void*>(static_cast<intptr_t>(ext_00594000())));
+
+    void* ctx = lift_field<void*>(self, 0x420);
+
+    // Base matrix: (obj+0x22C + 4)->vslot5(ctx, tmp60), then extract into tmp60 and copy to m18.
+    void* child = lift_field<void*>(obj, 0x22c);
+    void* baseObj = static_cast<char*>(child) + 4;
+    void** vtBase = *reinterpret_cast<void***>(baseObj);
+    void* basePtr = reinterpret_cast<Vfn2Fn>(vtBase[5])(baseObj, ctx, tmp60);
+    ext_0067E110(basePtr, tmp60);
+    std::memcpy(m18, tmp60, sizeof m18);
+
+    void* A = lift_field<void*>(obj, 0x17c);
+    if (A != nullptr) {
+        void* B = lift_field<void*>(A, 0x94);
+        void* C = static_cast<char*>(B) + 4;
+        void** vtC = *reinterpret_cast<void***>(C);
+        void* p2 = reinterpret_cast<Vfn2Fn>(vtC[5])(C, ctx, tmp3c);
+        ext_0067E110(p2, tmp3c);
+        ext_00554490(m18, tmp3c);
+        ext_00554420(m18, &m18[3], std::bit_cast<float>(static_cast<uint32_t>(mem_00957768)));
+
+        void* D = static_cast<char*>(obj) + 4;
+        void** vtD = *reinterpret_cast<void***>(D);
+        void* r = reinterpret_cast<Vfn2Fn>(vtD[5])(D, ctx, ctx);
+        void* embA = static_cast<char*>(A) + 4;
+        void** vtEmbA = *reinterpret_cast<void***>(embA);
+        reinterpret_cast<VfnVoidFn>(vtEmbA[0])(embA, 0, r);
+        void* p3 = reinterpret_cast<Vfn2Fn>(vtEmbA[3])(embA, ctx, m18);
+        ext_0067DB10(p3, m18);
+    }
+
+    void* Bv = lift_field<void*>(obj, 0x180);
+    if (Bv != nullptr) {
+        ext_00586D00(A);
+
+        void* embA = static_cast<char*>(A) + 4;
+        void** vtEmbA = *reinterpret_cast<void***>(embA);
+        void* p5 = reinterpret_cast<Vfn2Fn>(vtEmbA[5])(embA, ctx, tmp3c);
+        void* o = ext_0067E110(p5, tmp3c);
+        std::memcpy(m18, o, sizeof m18);
+
+        void* B2 = lift_field<void*>(Bv, 0x94);
+        void* C2 = static_cast<char*>(B2) + 4;
+        void** vtC2 = *reinterpret_cast<void***>(C2);
+        void* p6 = reinterpret_cast<Vfn2Fn>(vtC2[5])(C2, ctx, tmp84);
+        void* o2 = ext_0067E110(p6, tmp84);
+        ext_00554490(m18, static_cast<const float*>(o2));
+
+        void* D = static_cast<char*>(obj) + 4;
+        void** vtD = *reinterpret_cast<void***>(D);
+        void* r2 = reinterpret_cast<Vfn2Fn>(vtD[5])(D, ctx, ctx);
+        void* embB = static_cast<char*>(Bv) + 4;
+        void** vtEmbB = *reinterpret_cast<void***>(embB);
+        reinterpret_cast<VfnVoidFn>(vtEmbB[0])(embB, 0, r2);
+        void* p7 = reinterpret_cast<Vfn2Fn>(vtEmbB[3])(embB, ctx, m18);
+        ext_0067DB10(p7, m18);
+    }
+
+    // Recurse over the child pointer vector at obj+0x1D0 (begin at +0x1D4, end at +0x1D8).
+    char* vb = static_cast<char*>(obj) + 0x1d0;
+    uintptr_t cur = lift_field<uintptr_t>(vb, 4);
+    for (;;) {
+        const uintptr_t end = lift_field<uintptr_t>(vb, 8);
+        if (cur == end) {
+            break;
+        }
+        // Debug iterator bounds check: cur must be strictly below end before dereferencing.
+        if (!(cur < end)) {
+            reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+        }
+        fn_00556250(self, *reinterpret_cast<void**>(cur));
+        cur += 4;
+    }
+}
+} // namespace lift_00556250
