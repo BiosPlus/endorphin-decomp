@@ -10047,3 +10047,68 @@ void __thiscall fn_0057CFC0(void* self, void* os) {
     (void)mem_0092AB78;
 }
 } // namespace lift_0057CFC0
+
+// [0x00570930] sub_00570930 (324 bytes)
+namespace lift_00570930 {
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
+// Used as cdecl allocator: called with one stack arg (size) and returns the new block.
+extern void* ext_006A5C62(uint32_t size);
+// Known callee 0x0055DDE0: sub_0055DDE0 (59B) (base-class constructor, thiscall on new object.)
+extern void* ext_0055DDE0(void* self);
+// Known callee 0x005EF6D0: Unknown::ctor_005EF6D0 (Constructor: runs base ctor, installs vtables, attaches two lazily allocated child objects (replacing old ones), registers them with the node tree, and finalizes both children.)
+extern void* ext_005EF6D0(void* self);
+// Known callee 0x005551E0: createTransformLimits (Allocates and configures an AnimatableTransform-derived object with joint limit/damping parameters based on mode.)
+extern void* ext_005551E0(void* self, uint32_t mode);
+// Known callee 0x005F0960: FixedPathJointData::ctor_005F0960 (Constructs an NMData::FixedPathJointData object, calling base constructor, setting vtables, zeroing +0x2f8, and calling vfunc_67.)
+extern void* ext_005F0960(void* self);
+
+// @name Unknown::createByKind_00570930
+// @class Unknown
+// @summary Dispatch factory: by kind allocates and constructs one of several node types (0/1/2/3), returning the new object or null; kind 1 also invokes vfunc +0xEC on each flagged entry's child node.
+// @field Unknown +0x17c void* childNode
+void* fn_00570930(void* self, uint32_t kind, void* entries) {
+    switch (kind) {
+    case 0: {
+        // Allocate 0x2F8 bytes and run base ctor; return its result (null on alloc failure).
+        void* obj = ext_006A5C62(0x2f8);
+        if (!obj) {
+            return nullptr;
+        }
+        return ext_0055DDE0(obj);
+    }
+    case 1: {
+        // Allocate 0x2F8 bytes and construct Unknown node; node stays null if alloc failed.
+        void* node = nullptr;
+        void* obj = ext_006A5C62(0x2f8);
+        if (obj) {
+            node = ext_005EF6D0(obj);
+        }
+        // Two-entry loop (stride 0x18): for each entry whose flag byte (+4) is set,
+        // call vfunc at vtable+0xEC on node->childNode with (entry, 0, index).
+        for (uint32_t i = 0; i < 2; ++i) {
+            uint8_t* e = static_cast<uint8_t*>(entries) + i * 0x18;
+            if (lift_field<uint8_t>(e, 4) != 0) {
+                void* child = lift_field<void*>(node, 0x17c);
+                void** vtbl = *reinterpret_cast<void***>(child);
+                auto vfn = reinterpret_cast<void (*)(void*, void*, uint32_t, uint32_t)>(vtbl[0xec / sizeof(void*)]);
+                vfn(child, e, 0, i);
+            }
+        }
+        return node;
+    }
+    case 2: {
+        // Allocate 0x2FC bytes and run FixedPathJointData ctor; return its result (null on alloc failure).
+        void* obj = ext_006A5C62(0x2fc);
+        if (!obj) {
+            return nullptr;
+        }
+        return ext_005F0960(obj);
+    }
+    case 3:
+        // Create transform limits object with mode 1 (kind 3 mapping is inferred; see report).
+        return ext_005551E0(self, 1);
+    default:
+        return nullptr;
+    }
+}
+} // namespace lift_00570930

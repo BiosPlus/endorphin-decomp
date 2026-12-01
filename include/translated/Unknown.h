@@ -4461,6 +4461,7 @@ struct Unknown_Fields {
     // +0x17A uint8_t                  flag_0x17A  (evidence: 0x005EB9E0) // CONFLICT: multiple definitions at +0x17A
     // +0x17C uint32_t[3]              array_0x17C  (evidence: 0x005EEEF0, 0x005EF180) // CONFLICT: multiple definitions at +0x17C
     // +0x17C void* field_0x17c (optional subobject; when non-null it is queried and vtable slot 8 is called)  (evidence: 0x004B0DD0) // CONFLICT: multiple definitions at +0x17C
+    // +0x17C void*                    childNode  (evidence: 0x00570930) // CONFLICT: multiple definitions at +0x17C
     // +0x17C Unknown                  field_0x17C  (evidence: 0x0072B130) // CONFLICT: multiple definitions at +0x17C
     // +0x17C std::string              field_0x17C  (evidence: 0x005CCBD0) // CONFLICT: multiple definitions at +0x17C
     // +0x17C uint8_t                  field_0x17C  (evidence: 0x0047D300, 0x004CEAC0, 0x004CF910) // CONFLICT: multiple definitions at +0x17C
