@@ -7588,3 +7588,58 @@ extern void fn_004E99E0(void* self, uint32_t arg1) {
     }
 }
 } // namespace lift_004E99E0
+
+// [0x004EE590] sub_004EE590 (98 bytes)
+namespace lift_004EE590 {
+// 28-byte (0x1C) std::string passed by value on the stack (MSVC 8 layout).
+struct Str28 {
+    uint8_t bytes[28];
+};
+
+// Known callee 0x004DA180: Unknown::resizeStringVector (Resizes a vector of 28-byte std::string elements to n: grows by inserting n-size copies of val before end via ext_0040E8D0 when n > size, shrinks via ext_00406510 when n < size, no-op otherwise; then destroys the string val via the IAT dtor slot.)
+extern void ext_004DA180(void* self, uint32_t n, Str28 val);
+// Known callee 0x004EDC90: Unknown::rebindVector8FromRecords (Resizes the Vector8 embedded at +0x08 to the count of 28-byte records at +0x40, then for each record builds a temp pair via ext_006720E0 and stores it into the matching 8-byte slot (releasing the old object and the temp's object reference).)
+extern void ext_004EDC90(void* self);
+
+// IAT slots (see disassembly). Called through their stored addresses.
+extern uint32_t mem_00924FE8;  // MSVCP80 std::basic_string<char> default ctor (thiscall)
+extern uint32_t mem_00925134;  // MSVCR80!_invalid_parameter_noinfo
+extern uint32_t mem_00924FDC;  // MSVCP80 std::basic_string<char> operator= (thiscall)
+
+// @name Unknown::assignFirstRecordAndRebind
+// @class Unknown
+// @summary Builds a temp std::string, resizes the 28-byte record vector at +0x3C to one element, assigns the stack string argument into the first record, then rebinds the Vector8 via ext_004EDC90.
+// @field Unknown +0x40 uint8_t* recordsBegin
+// @field Unknown +0x44 uint8_t* recordsEnd
+void fn_004EE590(void* self, const void* value) {
+    uint8_t* const base = static_cast<uint8_t*>(self);
+    auto invalid_parameter = []() {
+        reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+    };
+
+    // Temp std::string (28 bytes). Default-constructed through the IAT ctor slot.
+    Str28 tmp{};
+    reinterpret_cast<void (__thiscall*)(void*)>(static_cast<uintptr_t>(mem_00924FE8))(&tmp);
+
+    // Record vector lives at self+0x3C: begin at +0x40, end at +0x44.
+    ext_004DA180(base + 0x3C, 1u, tmp);
+
+    const uint32_t begin = lift_field<uint32_t>(self, 0x40);
+    const uint32_t end   = lift_field<uint32_t>(self, 0x44);
+    const int32_t count  = (begin != 0)
+        ? static_cast<int32_t>(end - begin) / 28
+        : 0;
+
+    // Original: if begin == 0 or count == 0, call _invalid_parameter_noinfo and fall through.
+    if (begin == 0 || count == 0) {
+        invalid_parameter();
+    }
+
+    // Assign the argument string into the first record via the IAT operator= slot.
+    uint8_t* const first_record = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(begin));
+    reinterpret_cast<void (__thiscall*)(void*, const void*)>(static_cast<uintptr_t>(mem_00924FDC))(
+        first_record, value);
+
+    ext_004EDC90(base);
+}
+} // namespace lift_004EE590
