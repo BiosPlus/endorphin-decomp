@@ -10686,3 +10686,38 @@ uint32_t __thiscall fn_00579B10(void* self, void* obj, uint32_t idx) {
     return vec_size(vec2) + vec_size(vec1);
 }
 } // namespace lift_00579B10
+
+// [0x00570850]
+namespace lift_00570850 {
+extern float* __thiscall ext_00553340(void* self, float* out, float x, float y, float z);
+extern void __thiscall ext_0067E410(void* self, int32_t order_bits, const float* angles);
+extern float* __thiscall ext_004875A0(const float* self, float* out, const float* rhs);
+
+// @name sub_00570850
+// @summary Computes a Euler rotation matrix from transformed angles and post-multiplies it into out_matrix.
+// @field Unknown +0x5C uint8_t[1] field_0x5C
+void __thiscall fn_00570850(void* self, float* out_matrix, float x, float y, float z) {
+    float transformed[3];
+    ext_00553340(static_cast<char*>(self) + 0x5C, transformed, x, y, z);
+
+    float angles[3] = {
+        transformed[0],
+        transformed[1],
+        transformed[2],
+    };
+
+    float rot_mat[16] = {
+        1.0f, 0.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f, 0.0f,
+        0.0f, 0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 0.0f, 1.0f,
+    };
+    ext_0067E410(rot_mat, 0, angles);
+
+    float temp_mat[16];
+    float* res = ext_004875A0(out_matrix, temp_mat, rot_mat);
+    for (int i = 0; i < 16; ++i) {
+        out_matrix[i] = res[i];
+    }
+}
+} // namespace lift_00570850
