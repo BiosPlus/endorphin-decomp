@@ -5744,3 +5744,50 @@ void __thiscall sub_004D95C0(void* self) {
     }
 }
 } // namespace lift_004D95C0
+
+// [0x004DA740]
+namespace lift_004DA740 {
+// @name Unknown::updateSimulation_004DA740
+// @class Unknown
+// @summary Updates transforms, hierarchy, state, desired pose, and child trees when the target object at +0x214 is present.
+// @field Unknown +0x211 uint8_t field_0x211
+// @field Unknown +0x214 uint32_t field_0x214
+
+
+extern uint8_t mem_00AE5D54;
+
+extern void __thiscall ext_004D95C0(void* self);
+extern void __thiscall ext_004D9D70(void* self, int arg3);
+extern void __thiscall ext_004D9880(void* self, uint32_t arg1);
+extern void __thiscall ext_004DA310(void* self, uint8_t flag);
+extern void __thiscall ext_004D9A00(void* self);
+extern void __thiscall ext_004D9AC0(void* self);
+extern void __thiscall ext_004D3DE0(void* self, uint8_t flag);
+
+void __thiscall fn_004DA740(void* self, uint32_t arg1, uint32_t arg2, int arg3) {
+    if (lift_field<uint32_t>(self, 0x214) == 0) {
+        return;
+    }
+
+    ext_004D95C0(self);
+    ext_004D9D70(self, arg3);
+
+    if (lift_field<uint8_t>(self, 0x211) == 0) {
+        ext_004D9880(self, arg1);
+        ext_004DA310(self, static_cast<uint8_t>(arg1));
+        mem_00AE5D54 = (static_cast<uint8_t>(arg1) != 0 && arg3 == 0) ? 1 : 0;
+        ext_004D9A00(self);
+        ext_004D9AC0(self);
+        lift_field<uint8_t>(self, 0x211) = 1;
+        return;
+    }
+
+    if (mem_00AE5D54 != 0) {
+        ext_004DA310(self, static_cast<uint8_t>(arg1));
+        mem_00AE5D54 = 0;
+        return;
+    }
+
+    ext_004D3DE0(self, static_cast<uint8_t>(arg2));
+}
+} // namespace lift_004DA740
