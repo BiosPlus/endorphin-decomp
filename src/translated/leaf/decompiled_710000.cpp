@@ -8149,3 +8149,39 @@ uint8_t fn_007127D0(void* self, int32_t index, uint32_t arg1) {
     return static_cast<uint8_t>(result & 0xFF);
 }
 } // namespace lift_007127D0
+
+// [0x00711220]
+namespace lift_00711220 {
+// @name Node::~Node_00711220
+// @class Node
+// @summary Destructor that optionally deletes the subobject at +0x40->+0x2c, releases buffers at +0x40, and calls Node::destroy_006FA230.
+// @field Node +0x00 uint32_t vtable
+// @field Node +0x40 uint8_t subobject_0x40
+
+
+extern uint8_t __fastcall ext_00711A80(void* self);
+extern void* __fastcall ext_0071E680(void* self);
+extern void __fastcall ext_00710F50(void* self);
+extern void __fastcall ext_006FA230(void* self);
+extern uint32_t __fastcall ext_00711DB0(void* self);
+
+extern void __fastcall fn_00711220(void* self) {
+    if (false) {
+        (void)ext_00711DB0(self);
+    }
+    lift_field<uint32_t>(self, 0x00) = 0x00995F50u;
+
+    if (ext_00711A80(self) != 0) {
+        void* subobj = ext_0071E680(self);
+        void* child = lift_field<void*>(subobj, 0x2C);
+        if (child != nullptr) {
+            using DeletingDtor = void(__thiscall*)(void*, uint32_t);
+            auto vtable = lift_field<DeletingDtor*>(child, 0x00);
+            vtable[0](child, 1);
+        }
+    }
+
+    ext_00710F50(static_cast<uint8_t*>(self) + 0x40);
+    ext_006FA230(self);
+}
+} // namespace lift_00711220
