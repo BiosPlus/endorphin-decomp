@@ -5929,3 +5929,34 @@ void __thiscall fn_005C1D50(void* self, int32_t target_phase, void* arg) {
     lift_field<uint32_t>(self, 0x184) = 6;
 }
 } // namespace lift_005C1D50
+
+// [0x005C2BE0]
+namespace lift_005C2BE0 {
+extern void __thiscall ext_005C1D50(void* self, int32_t targetPhase, int32_t arg2);
+extern void __thiscall ext_005BE9F0(void* self, int32_t targetPhase, int32_t arg2);
+
+// @name Unknown::setPhasedState_5C2BE0
+// @class Unknown
+// @summary Normalizes the target phase (mapping 1->0, 3->2, and 4->2 when field_0x158 is 0) and advances or rewinds the phased state machine at +0x184.
+// @field Unknown +0x158 int32_t field_0x158
+// @field Unknown +0x184 int32_t field_0x184
+void __thiscall sub_005C2BE0(void* self, int32_t targetPhase, int32_t arg2) {
+    if (targetPhase == 3) {
+        targetPhase = 2;
+    } else if (targetPhase == 1) {
+        targetPhase = 0;
+    } else if (targetPhase == 4 && lift_field<int32_t>(self, 0x158) == 0) {
+        targetPhase = 2;
+    }
+
+    int32_t currentPhase = lift_field<int32_t>(self, 0x184);
+    if (currentPhase == targetPhase) {
+        return;
+    }
+    if (currentPhase < targetPhase) {
+        ext_005C1D50(self, targetPhase, arg2);
+    } else {
+        ext_005BE9F0(self, targetPhase, arg2);
+    }
+}
+} // namespace lift_005C2BE0
