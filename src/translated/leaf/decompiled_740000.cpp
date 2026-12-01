@@ -2294,3 +2294,102 @@ void* fn_00743750(void* self, uint32_t arg1) {
     return self;
 }
 } // namespace lift_00743750
+
+// [0x007421F0] sub_007421F0 (848 bytes)
+namespace lift_007421F0 {
+// Known callee 0x006B9D80: Unknown::initAssignCString_006B9D80 (thiscall: ecx=this, s=C string)
+extern void* ext_006B9D80(void* ecx, const char* s);
+// Known callee 0x006BA0C0: callWithTempCString (cdecl: arg1=out object, arg2=aux object, arg3=C string; returns arg1)
+extern void* ext_006BA0C0(void* arg1, void* arg2, const char* arg3);
+// Known callee 0x006BA780: key comparison helper (thiscall: ecx=key object, one stack arg; returns al as bool)
+extern uint8_t ext_006BA780(void* ecx, void* other);
+// Known callee 0x006B9D20: Unknown::initOrCopy_006B9D20 (thiscall: ecx=self, obj)
+extern void* ext_006B9D20(void* self, void* obj);
+// Known callee 0x006B9D70: destructor-style thunk (thiscall: ecx=object)
+extern void ext_006B9D70(void* ecx);
+
+// C string literals pushed by the original code
+extern const char mem_00AA8704[];
+extern const char mem_00AA9554[];
+extern const char mem_00AA9544[];
+extern const char mem_00AA9524[];
+extern const char mem_00AA9514[];
+extern const char mem_00AA9504[];
+extern const char mem_00AA94F4[];
+extern const char mem_00AA873C[];
+
+namespace {
+inline void put8(uint8_t* f, std::size_t off, uint8_t v) { f[off] = v; }
+inline void put32(uint8_t* f, std::size_t off, uint32_t v) { std::memcpy(f + off, &v, sizeof v); }
+}
+
+// @name Unknown::classifyAndInit_007421F0
+// @class Unknown
+// @summary Builds seven keyed temporaries from C strings, matches a key object against them, and initializes self with the matching tag string (or copies the key when none match).
+void* fn_007421F0(void* self) {
+    // Stack-frame model: offsets below are literal frame offsets from the original code.
+    // The original stdcall-style callee pops 0x50 bytes of stack args; only self is read.
+    alignas(8) uint8_t f[0x2C0] = {};
+
+    put32(f, 0x08, 0);
+
+    put32(f, 0x274, 1);
+    ext_006B9D80(f + 0x0C, mem_00AA8704);
+
+    put8(f, 0x274, 2);
+    ext_006BA0C0(f + 0x220, f + 0x0C, mem_00AA9554);
+
+    put8(f, 0x280, 3);
+    ext_006BA0C0(f + 0x194, f + 0x18, mem_00AA9544);
+
+    put8(f, 0x28C, 4);
+    ext_006BA0C0(f + 0x108, f + 0x24, mem_00AA9524);
+
+    put8(f, 0x298, 5);
+    ext_006BA0C0(f + 0x0C8, f + 0x30, mem_00AA9514);
+
+    put8(f, 0x2A4, 6);
+    ext_006BA0C0(f + 0x088, f + 0x3C, mem_00AA9504);
+
+    put8(f, 0x2B0, 7);
+    ext_006BA0C0(f + 0x210, f + 0x48, mem_00AA94F4);
+
+    put8(f, 0x274, 8);
+    ext_006BA0C0(f + 0x13C, f + 0x0C, mem_00AA873C);
+
+    // Key match chain: key = frame+0x280 against each candidate in order.
+    put8(f, 0x274, 9);
+    if (ext_006BA780(f + 0x280, f + 0x220)) {
+        ext_006B9D80(self, mem_00AA9554);
+    } else if (ext_006BA780(f + 0x280, f + 0x188)) {
+        ext_006B9D80(self, mem_00AA9544);
+    } else if (ext_006BA780(f + 0x280, f + 0x0F0)) {
+        ext_006B9D80(self, mem_00AA9524);
+    } else if (ext_006BA780(f + 0x280, f + 0x0A4)) {
+        ext_006B9D80(self, mem_00AA9514);
+    } else if (ext_006BA780(f + 0x280, f + 0x058)) {
+        ext_006B9D80(self, mem_00AA9504);
+    } else if (ext_006BA780(f + 0x280, f + 0x1D4)) {
+        ext_006B9D80(self, mem_00AA94F4);
+    } else if (ext_006BA780(f + 0x280, f + 0x13C)) {
+        ext_006B9D80(self, mem_00AA873C);
+    } else {
+        ext_006B9D20(self, f + 0x280);
+    }
+
+    put32(f, 0x08, 1);
+
+    // Teardown in reverse order of construction.
+    put8(f, 0x274, 8); ext_006B9D70(f + 0x13C);
+    put8(f, 0x274, 7); ext_006B9D70(f + 0x1D4);
+    put8(f, 0x274, 6); ext_006B9D70(f + 0x058);
+    put8(f, 0x274, 5); ext_006B9D70(f + 0x0A4);
+    put8(f, 0x274, 4); ext_006B9D70(f + 0x0F0);
+    put8(f, 0x274, 3); ext_006B9D70(f + 0x188);
+    put8(f, 0x274, 2); ext_006B9D70(f + 0x220);
+    put8(f, 0x274, 1); ext_006B9D70(f + 0x0C);
+    put8(f, 0x274, 0); ext_006B9D70(f + 0x280);
+
+    return self;
+}
+} // namespace lift_007421F0
