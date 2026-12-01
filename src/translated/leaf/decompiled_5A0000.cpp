@@ -10436,3 +10436,273 @@ void __thiscall fn_005A1B20(void* self) {
     }
 }
 } // namespace lift_005A1B20
+
+// [0x005A3660]
+namespace lift_005A3660 {
+// @name Unknown::rebuildRuntimeData_005A3660
+// @class Unknown
+// @summary Reallocates the runtime data object at +0x5EC, notifies and rebinds child trees, populates indexed entries and remapped maps, and recomputes the float sum.
+// @field Unknown +0x160 uint8_t field_0x160
+// @field Unknown +0x550 void* field_0x550
+// @field Unknown +0x554 void* field_0x554
+// @field Unknown +0x55C void* field_0x55C
+// @field Unknown +0x560 void* field_0x560
+// @field Unknown +0x568 void* field_0x568
+// @field Unknown +0x56C void* field_0x56C
+// @field Unknown +0x574 void* field_0x574
+// @field Unknown +0x578 void* field_0x578
+// @field Unknown +0x58C void* field_0x58C
+// @field Unknown +0x590 void* field_0x590
+// @field Unknown +0x598 void* field_0x598
+// @field Unknown +0x59C void* field_0x59C
+// @field Unknown +0x5EC void* field_0x5EC
+
+
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_006249D0(void* self);
+extern void __thiscall ext_005BE8B0(void* self, uint32_t arg1);
+extern void __thiscall ext_00673C20(void* iter);
+extern void __thiscall ext_005EB9E0(void* self, void* arg1, uint32_t arg2);
+extern void __thiscall ext_00624950(void* self, uint32_t key, void* arg2);
+extern void __thiscall ext_00624990(void* self, void* out, const void* key);
+extern void* __thiscall ext_00624130(void* self, void* arg0);
+extern void __thiscall ext_006244C0(void* self, void* arg0, void* arg1);
+extern void* __thiscall ext_006243B0(void* self, void* lookup_ctx);
+extern void __thiscall ext_006244D0(void* self, void* arg0, void* arg1);
+extern void __thiscall ext_005A1710(void* self);
+
+extern uint32_t mem_00925134;
+
+namespace {
+
+struct MsvcTreeIter {
+    void* container;
+    void* node;
+};
+
+static inline void call_invalid_parameter() {
+    using InvalidParamFn = void(__cdecl*)();
+    reinterpret_cast<InvalidParamFn>(static_cast<uintptr_t>(mem_00925134))();
+}
+
+static inline void check_iter_container(const MsvcTreeIter& it, void* expected) {
+    if (it.container == nullptr || it.container != expected) {
+        call_invalid_parameter();
+    }
+}
+
+static inline void check_iter_deref(const MsvcTreeIter& it) {
+    if (it.container == nullptr) {
+        call_invalid_parameter();
+    }
+    if (it.node == lift_field<void*>(it.container, 0x04)) {
+        call_invalid_parameter();
+    }
+}
+
+static inline void* vslot(void* obj, size_t byte_off) {
+    void** vtbl = lift_field<void**>(obj, 0x00);
+    return vtbl[byte_off / sizeof(void*)];
+}
+
+} // namespace
+
+extern void __thiscall fn_005A3660(void* self, uint32_t arg0) {
+    void* raw = ext_006A5C62(0x6C);
+    void* new_obj = (raw != nullptr) ? ext_006249D0(raw) : nullptr;
+
+    void* old_obj = lift_field<void*>(self, 0x5EC);
+    if (new_obj != old_obj && old_obj != nullptr) {
+        using ScalarDtorFn = void(__thiscall*)(void*, uint32_t);
+        reinterpret_cast<ScalarDtorFn>(vslot(old_obj, 0x00))(old_obj, 1);
+    }
+    lift_field<void*>(self, 0x5EC) = new_obj;
+
+    // Loop 1: notify listeners in tree at +0x598
+    {
+        void* tree = static_cast<char*>(self) + 0x598;
+        void* head = lift_field<void*>(self, 0x59C);
+        MsvcTreeIter it{tree, lift_field<void*>(head, 0x00)};
+        while (true) {
+            void* end = lift_field<void*>(tree, 0x04);
+            check_iter_container(it, tree);
+            if (it.node == end) {
+                break;
+            }
+            check_iter_deref(it);
+            void* elem = lift_field<void*>(it.node, 0x28);
+            ext_005BE8B0(elem, arg0);
+            ext_00673C20(&it);
+        }
+    }
+
+    // Rebind subobject at +0x160
+    ext_005EB9E0(static_cast<char*>(self) + 0x160, lift_field<void*>(self, 0x5EC), arg0);
+
+    // Loop 2: rebind attached objects in tree at +0x58C
+    {
+        void* tree = static_cast<char*>(self) + 0x58C;
+        void* head = lift_field<void*>(self, 0x590);
+        MsvcTreeIter it{tree, lift_field<void*>(head, 0x00)};
+        while (true) {
+            void* end = lift_field<void*>(tree, 0x04);
+            check_iter_container(it, tree);
+            if (it.node == end) {
+                break;
+            }
+            void* runtime_obj = lift_field<void*>(self, 0x5EC);
+            check_iter_deref(it);
+            void* elem = lift_field<void*>(it.node, 0x28);
+            ext_005EB9E0(elem, runtime_obj, arg0);
+            ext_00673C20(&it);
+        }
+    }
+
+    // Loop 3 & 4: populate entries from tree at +0x550 (flag == 0 first, then flag != 0)
+    uint32_t index = 0;
+    {
+        void* tree = static_cast<char*>(self) + 0x550;
+        void* head = lift_field<void*>(self, 0x554);
+        MsvcTreeIter it{tree, lift_field<void*>(head, 0x00)};
+        while (true) {
+            void* end = lift_field<void*>(self, 0x554);
+            check_iter_container(it, tree);
+            if (it.node == end) {
+                break;
+            }
+            check_iter_deref(it);
+            void* elem = lift_field<void*>(it.node, 0x28);
+            using PredFn = uint8_t(__thiscall*)(void*);
+            if (reinterpret_cast<PredFn>(vslot(elem, 0xF0))(elem) == 0) {
+                index += 1;
+                using GetNameFn = void*(__thiscall*)(void*);
+                using BuildIdFn = uint32_t(__thiscall*)(void*, void*, uint32_t);
+                void* name = reinterpret_cast<GetNameFn>(vslot(elem, 0x24))(elem);
+                uint32_t id = reinterpret_cast<BuildIdFn>(vslot(elem, 0xEC))(elem, self, index);
+                ext_00624950(lift_field<void*>(self, 0x5EC), id, name);
+            }
+            ext_00673C20(&it);
+        }
+    }
+    {
+        void* tree = static_cast<char*>(self) + 0x550;
+        void* head = lift_field<void*>(self, 0x554);
+        MsvcTreeIter it{tree, lift_field<void*>(head, 0x00)};
+        while (true) {
+            void* end = lift_field<void*>(self, 0x554);
+            check_iter_container(it, tree);
+            if (it.node == end) {
+                break;
+            }
+            check_iter_deref(it);
+            void* elem = lift_field<void*>(it.node, 0x28);
+            using PredFn = uint8_t(__thiscall*)(void*);
+            if (reinterpret_cast<PredFn>(vslot(elem, 0xF0))(elem) != 0) {
+                index += 1;
+                using GetNameFn = void*(__thiscall*)(void*);
+                using BuildIdFn = uint32_t(__thiscall*)(void*, void*, uint32_t);
+                void* name = reinterpret_cast<GetNameFn>(vslot(elem, 0x24))(elem);
+                uint32_t id = reinterpret_cast<BuildIdFn>(vslot(elem, 0xEC))(elem, self, index);
+                ext_00624950(lift_field<void*>(self, 0x5EC), id, name);
+            }
+            ext_00673C20(&it);
+        }
+    }
+
+    // Loop 5 & 6: register key refs from tree at +0x55C (kind == 0 first, then kind == 1)
+    index = 0;
+    {
+        void* tree = static_cast<char*>(self) + 0x55C;
+        void* head = lift_field<void*>(self, 0x560);
+        MsvcTreeIter it{tree, lift_field<void*>(head, 0x00)};
+        while (true) {
+            void* end = lift_field<void*>(self, 0x560);
+            check_iter_container(it, tree);
+            if (it.node == end) {
+                break;
+            }
+            check_iter_deref(it);
+            void* elem = lift_field<void*>(it.node, 0x28);
+            using GetKindFn = uint32_t(__thiscall*)(void*);
+            if (reinterpret_cast<GetKindFn>(vslot(elem, 0x40))(elem) == 0) {
+                index += 1;
+                using GetNameFn = void*(__thiscall*)(void*);
+                using BuildOutFn = void*(__thiscall*)(void*, void*, uint32_t, uint32_t);
+                void* name = reinterpret_cast<GetNameFn>(vslot(elem, 0x24))(elem);
+                void* out = reinterpret_cast<BuildOutFn>(vslot(elem, 0x3C))(elem, self, index, 0);
+                ext_00624990(lift_field<void*>(self, 0x5EC), out, name);
+            }
+            ext_00673C20(&it);
+        }
+    }
+    {
+        void* tree = static_cast<char*>(self) + 0x55C;
+        void* head = lift_field<void*>(self, 0x560);
+        MsvcTreeIter it{tree, lift_field<void*>(head, 0x00)};
+        while (true) {
+            void* end = lift_field<void*>(self, 0x560);
+            check_iter_container(it, tree);
+            if (it.node == end) {
+                break;
+            }
+            check_iter_deref(it);
+            void* elem = lift_field<void*>(it.node, 0x28);
+            using GetKindFn = uint32_t(__thiscall*)(void*);
+            if (reinterpret_cast<GetKindFn>(vslot(elem, 0x40))(elem) == 1) {
+                index += 1;
+                using GetNameFn = void*(__thiscall*)(void*);
+                using BuildOutFn = void*(__thiscall*)(void*, void*, uint32_t, uint32_t);
+                void* name = reinterpret_cast<GetNameFn>(vslot(elem, 0x24))(elem);
+                void* out = reinterpret_cast<BuildOutFn>(vslot(elem, 0x3C))(elem, self, index, 0);
+                ext_00624990(lift_field<void*>(self, 0x5EC), out, name);
+            }
+            ext_00673C20(&it);
+        }
+    }
+
+    // Loop 7: build remapped maps from tree at +0x568
+    {
+        void* tree = static_cast<char*>(self) + 0x568;
+        void* head = lift_field<void*>(self, 0x56C);
+        MsvcTreeIter it{tree, lift_field<void*>(head, 0x00)};
+        while (true) {
+            void* end = lift_field<void*>(self, 0x56C);
+            check_iter_container(it, tree);
+            if (it.node == end) {
+                break;
+            }
+            check_iter_deref(it);
+            void* elem = lift_field<void*>(it.node, 0x28);
+            using GetNameFn = void*(__thiscall*)(void*);
+            void* name = reinterpret_cast<GetNameFn>(vslot(elem, 0x24))(elem);
+            void* mapped = ext_00624130(elem, self);
+            ext_006244C0(lift_field<void*>(self, 0x5EC), mapped, name);
+            ext_00673C20(&it);
+        }
+    }
+
+    // Loop 8: build id-to-vec4 maps from tree at +0x574
+    {
+        void* tree = static_cast<char*>(self) + 0x574;
+        void* head = lift_field<void*>(self, 0x578);
+        MsvcTreeIter it{tree, lift_field<void*>(head, 0x00)};
+        while (true) {
+            void* end = lift_field<void*>(self, 0x578);
+            check_iter_container(it, tree);
+            if (it.node == end) {
+                break;
+            }
+            check_iter_deref(it);
+            void* elem = lift_field<void*>(it.node, 0x28);
+            void* elem_off4 = static_cast<char*>(elem) + 0x04;
+            using GetNameFn = void*(__thiscall*)(void*);
+            void* name = reinterpret_cast<GetNameFn>(vslot(elem_off4, 0x24))(elem_off4);
+            void* mapped = ext_006243B0(elem, self);
+            ext_006244D0(lift_field<void*>(self, 0x5EC), mapped, name);
+            ext_00673C20(&it);
+        }
+    }
+
+    ext_005A1710(self);
+}
+} // namespace lift_005A3660
