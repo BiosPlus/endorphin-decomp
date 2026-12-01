@@ -8700,3 +8700,78 @@ void __thiscall fn_004A8430(void* self) {
     }
 }
 } // namespace lift_004A8430
+
+// [0x004A89E0]
+namespace lift_004A89E0 {
+extern void __thiscall ext_004A6D20(void* self);
+extern void __thiscall ext_004A7C20(void* self);
+extern void __thiscall ext_00596660(void* self, void** out, void* a2, uint32_t* first, void* a4, uint32_t* last);
+extern void ext_004A7630(void* dst, void* src);
+extern void* __thiscall ext_004A5A80(void* self, void* arg0);
+extern void __thiscall ext_00644F50(void* self, uint32_t mode);
+extern void* __thiscall ext_004A70D0(void* self, void* out, uint32_t unused_arg2);
+extern void __thiscall ext_00644F30(void* self);
+extern void ext_006A5C5C(void* ptr);
+extern void __thiscall ext_004A8430(void* self);
+
+extern uint32_t mem_00925134;
+
+// @name Unknown::rebuildDynamicCastObjects_004A89E0
+// @class Unknown
+// @summary Clears owned objects and pointer ranges, collects dynamic-cast targets from the +0x100 subobject, configures and inserts new constraint objects into +0x224, and rebuilds selection state.
+// @field Unknown +0x100 void* field_0x100
+// @field Unknown +0x224 void* field_0x224
+void __thiscall fn_004A89E0(void* self) {
+    struct TempVector {
+        uint32_t reserved;
+        uint32_t* begin;
+        uint32_t* end;
+        uint32_t* cap;
+    };
+
+    auto* base = static_cast<uint8_t*>(self);
+    (void)&mem_00925134;
+
+    ext_004A6D20(self);
+    ext_004A7C20(self);
+
+    TempVector tmp{};
+    void* sub100 = base + 0x100;
+    auto** vtbl100 = *reinterpret_cast<void***>(sub100);
+    auto getSrc = reinterpret_cast<void* (__thiscall*)(void*)>(vtbl100[3]);
+    void* src = getSrc(sub100);
+
+    void* eraseOut[2]{};
+    ext_00596660(&tmp, eraseOut, &tmp, tmp.begin, &tmp, tmp.end);
+    ext_004A7630(&tmp, src);
+
+    for (uint32_t* cur = tmp.begin; cur != tmp.end; ++cur) {
+        auto* elem = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(*cur));
+        void* iface = elem + 0x0C;
+        auto** ifaceVtbl = *reinterpret_cast<void***>(iface);
+
+        auto fn24 = reinterpret_cast<void(__thiscall*)(void*, uint32_t)>(ifaceVtbl[9]);
+        fn24(iface, 5);
+
+        auto fn28 = reinterpret_cast<void(__thiscall*)(void*, uint32_t, uint32_t)>(ifaceVtbl[10]);
+        fn28(iface, 5, 1);
+
+        void* obj = ext_004A5A80(self, elem);
+        if (obj != nullptr) {
+            ext_00644F50(obj, 4);
+            ext_004A70D0(base + 0x224, obj, 0);
+            obj = nullptr;
+        }
+        if (obj != nullptr) {
+            ext_00644F30(obj);
+            ext_006A5C5C(obj);
+        }
+    }
+
+    ext_004A8430(self);
+
+    if (tmp.begin != nullptr) {
+        ext_006A5C5C(tmp.begin);
+    }
+}
+} // namespace lift_004A89E0
