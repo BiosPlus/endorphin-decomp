@@ -6184,3 +6184,40 @@ void* __thiscall fn_005F0AE0(void* self) {
     return self;
 }
 } // namespace lift_005F0AE0
+
+// [0x005F0960]
+namespace lift_005F0960 {
+// @name FixedPathJointData::ctor_005F0960
+// @class NMData::FixedPathJointData
+// @summary Constructs an NMData::FixedPathJointData object, calling base constructor, setting vtables, zeroing +0x2f8, and calling vfunc_67.
+// @field FixedPathJointData +0x00 void* vftable_0x00
+// @field FixedPathJointData +0x04 void* vftable_0x04
+// @field FixedPathJointData +0x08 void* vftable_0x08
+// @field FixedPathJointData +0x0c void* vftable_0x0c
+// @field FixedPathJointData +0x150 void* vftable_0x150
+// @field FixedPathJointData +0x154 void* vftable_0x154
+// @field FixedPathJointData +0x2f8 uint8_t field_0x2f8
+
+extern void* ext_005EEEF0(void* self);
+extern void ext_005EEDB0(void* self);
+
+extern void* mem_0095A52C;
+extern void* mem_0095A4E4;
+extern void* mem_0095A4A4;
+extern void* mem_0095A454;
+extern void* mem_0095A440;
+extern void* mem_0095A438;
+
+void* sub_005F0960(void* self) {
+    ext_005EEEF0(self);
+    lift_field<void*>(self, 0x00) = &mem_0095A52C;
+    lift_field<void*>(self, 0x04) = &mem_0095A4E4;
+    lift_field<void*>(self, 0x08) = &mem_0095A4A4;
+    lift_field<void*>(self, 0x0c) = &mem_0095A454;
+    lift_field<void*>(self, 0x150) = &mem_0095A440;
+    lift_field<void*>(self, 0x154) = &mem_0095A438;
+    lift_field<uint8_t>(self, 0x2f8) = 0;
+    ext_005EEDB0(self);
+    return self;
+}
+} // namespace lift_005F0960
