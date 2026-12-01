@@ -4774,3 +4774,57 @@ extern uint8_t __fastcall fn_00731870(void* self, int edx_unused, void* arg)
     return 1;
 }
 } // namespace lift_00731870
+
+// [0x0073A080]
+namespace lift_0073A080 {
+// @name Unknown::loadAndRegisterNodes_0073A080
+// @class Unknown
+// @summary Loads and deserializes nodes from the +0xAC subobject when enabled by +0xB4 flag 1, registering valid nodes into the target or releasing them via vtable +0x80.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0xAC void* field_0xAC
+// @field Unknown +0xB4 void* field_0xB4
+
+extern uint8_t __fastcall ext_0072CF10(void* self, int edx_unused, int index);
+extern uint8_t __fastcall ext_00726770(void* self, int edx_unused, uint32_t key);
+extern void* __fastcall ext_006D37E0(void* self, int edx_unused, uint32_t arg);
+extern uint8_t __fastcall ext_0073EF50(void* self, int edx_unused, void* target);
+extern int32_t __fastcall ext_006FDB00(void* self, int edx_unused, void* key, int32_t n);
+extern void __fastcall ext_00726840(void* self, int edx_unused);
+
+extern uint8_t __fastcall fn_0073A080(void* self, int edx_unused, void* arg)
+{
+    (void)edx_unused;
+    void* obj_b4 = lift_field<void*>(self, 0xB4);
+    if (!ext_0072CF10(obj_b4, 0, 1)) {
+        return 1;
+    }
+
+    uint8_t* obj_ac_sub = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    if (!ext_00726770(obj_ac_sub, 0, 0xAAD40Cu)) {
+        return 1;
+    }
+
+    do {
+        void* obj_4 = lift_field<void*>(self, 0x4);
+        void* node = ext_006D37E0(obj_4, 0, 0xB5D2C0u);
+        if (ext_0073EF50(self, 0, node)) {
+            ext_006FDB00(arg, 0, node, 0);
+        } else {
+            void* obj_4_cur = lift_field<void*>(self, 0x4);
+            void** vtable = lift_field<void**>(obj_4_cur, 0);
+            auto fn_80 = reinterpret_cast<void(__fastcall*)(void*, int, void*)>(vtable[0x80 / sizeof(void*)]);
+            fn_80(obj_4_cur, 0, node);
+        }
+
+        uint8_t* obj_ac_sub_cur = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+        ext_00726840(obj_ac_sub_cur, 0);
+
+        obj_ac_sub_cur = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+        if (!ext_00726770(obj_ac_sub_cur, 0, 0xAAD40Cu)) {
+            break;
+        }
+    } while (true);
+
+    return 1;
+}
+} // namespace lift_0073A080
