@@ -4232,3 +4232,20 @@ void __thiscall fn_004F2590(void* self) {
     *reinterpret_cast<uint8_t*>(esi + 0x5c) = 0;
 }
 } // namespace lift_004F2590
+
+// [0x004F4E50]
+namespace lift_004F4E50 {
+extern void ext_0067DAD0(float* m);
+extern void ext_00694B60(const float* mat, int order, float* out);
+
+// @name eulerAnglesFromIdentityHMatrix
+// @summary Fills a 3x3 identity matrix in a local buffer, passes it through ext_0067DAD0, then converts it to Euler angles via ext_00694B60.
+void sub_004F4E50(int order, float* out)
+{
+    float m[9] = {1.0f, 0.0f, 0.0f,
+                  0.0f, 1.0f, 0.0f,
+                  0.0f, 0.0f, 1.0f};
+    ext_0067DAD0(m);
+    ext_00694B60(m, order, out);
+}
+} // namespace lift_004F4E50
