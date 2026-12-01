@@ -7368,3 +7368,86 @@ void __thiscall fn_0056E1C0(void* self, void* obj, void* stream, uint32_t param)
     }
 }
 } // namespace lift_0056E1C0
+
+// [0x0056E8F0]
+namespace lift_0056E8F0 {
+void __stdcall ext_00557A30(void* self, void* vec);
+void __thiscall ext_00557430(void* self, void* arg1, void* channels, uint8_t flags);
+void __thiscall ext_0066A720(void* self, uint32_t count);
+char* __cdecl ext_0066A820(void* self, const char* fmt, ...);
+void __cdecl ext_00435D00(void* os, const char* str);
+void __thiscall ext_0066A760(void* self);
+uint8_t __thiscall ext_00553960(void* self, void* obj);
+void __cdecl ext_006A5C5C(void* ptr);
+
+extern uintptr_t mem_00925134;
+extern double mem_00987B44;
+extern uintptr_t mem_00924FF0;
+
+namespace {
+struct ChannelEntry {
+    int32_t id;
+    float value;
+};
+
+struct ChannelVector {
+    void* proxy;
+    ChannelEntry* first;
+    ChannelEntry* last;
+    ChannelEntry* end;
+};
+
+struct CountedBuffer {
+    char* data;
+    uint32_t length;
+    uint32_t capacity;
+};
+} // namespace
+
+// @name Unknown::exportTransformChannels
+// @class Unknown
+// @summary Extracts transform channels for a node, formats and writes them to an ostream, and recurses on children.
+// @field Unknown +0x3D4 std::string formatString
+// @field Node +0x1D4 void** childrenBegin
+// @field Node +0x1D8 void** childrenEnd
+void __thiscall fn_0056E8F0(void* self, void* node, void* os) {
+    ChannelVector channels{};
+    ext_00557A30(node, &channels);
+
+    void** childrenBegin = lift_field<void**>(node, 0x1D4);
+    void** childrenEnd = lift_field<void**>(node, 0x1D8);
+    if (childrenBegin != nullptr && (childrenEnd - childrenBegin) != 0) {
+        ext_00557430(self, node, &channels, 2);
+
+        if (channels.first > channels.last) {
+            reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+        }
+
+        for (ChannelEntry* it = channels.first; it != channels.last; ++it) {
+            CountedBuffer buf{};
+            uint32_t initCount = *reinterpret_cast<const uint32_t*>(&mem_00987B44);
+            ext_0066A720(&buf, initCount);
+
+            using CStrFn = const char*(__thiscall*)(void*);
+            const char* fmt = reinterpret_cast<CStrFn>(mem_00924FF0)(
+                static_cast<uint8_t*>(self) + 0x3D4);
+            ext_0066A820(&buf, fmt, static_cast<double>(it->value));
+            ext_00435D00(os, buf.data);
+            ext_0066A760(&buf);
+        }
+
+        for (void** it = lift_field<void**>(node, 0x1D4);
+             it != lift_field<void**>(node, 0x1D8);
+             ++it) {
+            void* child = *it;
+            if (!ext_00553960(self, child)) {
+                fn_0056E8F0(self, child, os);
+            }
+        }
+    }
+
+    if (channels.first != nullptr) {
+        ext_006A5C5C(channels.first);
+    }
+}
+} // namespace lift_0056E8F0
