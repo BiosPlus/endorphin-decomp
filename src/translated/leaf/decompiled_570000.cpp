@@ -11257,3 +11257,107 @@ void* fn_005777D0(void* self, void* parentNode, void* registry) {
     return obj;
 }
 } // namespace lift_005777D0
+
+// [0x005778A0]
+namespace lift_005778A0 {
+extern void __thiscall ext_00427A60(void* iter);
+extern void* __thiscall ext_005777D0(void* self, void* parentNode, void* registry);
+
+extern uint32_t mem_00925134; // IAT slot: _invalid_parameter_noinfo
+extern uint32_t mem_00924FC4; // IAT slot: std::operator==(const std::string&, const std::string&)
+extern uint32_t mem_00B3D4AC; // Global std::string
+
+static inline void* addr_to_ptr(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+static inline uint32_t ptr_to_addr(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+struct CheckedIter {
+    uint32_t container;
+    uint32_t container_copy;
+    uint32_t cur;
+};
+
+using InvalidParamFn = void(__cdecl*)();
+using StringEqFn = bool(__cdecl*)(const void* lhs, const void* rhs);
+
+template <typename Fn>
+static Fn iat_slot(uint32_t slot_va) {
+    return reinterpret_cast<Fn>(*reinterpret_cast<uintptr_t*>(addr_to_ptr(slot_va)));
+}
+
+static void invalid_param() {
+    iat_slot<InvalidParamFn>(0x00925134u)();
+}
+
+// @name Container::buildHierarchyRecursive
+// @class Container
+// @summary Recursively traverses a checked vector of child registries; for each element whose string at +0x04 matches the global string at 0x00B3D4AC, creates and attaches a child node via ext_005777D0, then recurses into the element.
+// @field Container +0x24 uint8_t field_0x24
+// @field Container +0x28 uint32_t field_0x28
+// @field Container +0x04 uint32_t field_0x04
+void __thiscall fn_005778A0(void* self, void* parentNode, void* registry) {
+    (void)&mem_00925134;
+    (void)&mem_00924FC4;
+    (void)&mem_00B3D4AC;
+
+    uint8_t* range = static_cast<uint8_t*>(registry) + 0x24;
+    const uint32_t range_addr = ptr_to_addr(range);
+
+    uint32_t begin = lift_field<uint32_t>(range, 4);
+    if (!(begin <= lift_field<uint32_t>(range, 8))) {
+        invalid_param();
+    }
+
+    CheckedIter it = { range_addr, range_addr, begin };
+    ext_00427A60(&it);
+
+    for (;;) {
+        uint32_t end = lift_field<uint32_t>(range, 8);
+        if (!(lift_field<uint32_t>(range, 4) <= end)) {
+            invalid_param();
+        }
+
+        CheckedIter end_it = { range_addr, range_addr, end };
+        ext_00427A60(&end_it);
+
+        uint32_t cont = it.container_copy;
+        if (cont == 0 || cont != end_it.container_copy) {
+            invalid_param();
+        }
+
+        uint32_t cur = it.cur;
+        if (cur >= end_it.cur) {
+            break;
+        }
+
+        void* next_parent = parentNode;
+        if (cont == 0) {
+            invalid_param();
+        }
+
+        uint8_t* cont_ptr = static_cast<uint8_t*>(addr_to_ptr(cont));
+        if (!(cur < lift_field<uint32_t>(cont_ptr, 8))) {
+            invalid_param();
+        }
+
+        void* elem = *reinterpret_cast<void**>(addr_to_ptr(cur));
+        const void* elem_str = static_cast<const uint8_t*>(elem) + 4;
+        if (iat_slot<StringEqFn>(0x00924FC4u)(elem_str, &mem_00B3D4AC)) {
+            next_parent = ext_005777D0(self, next_parent, elem);
+        }
+
+        fn_005778A0(self, next_parent, elem);
+
+        if (!(cur < lift_field<uint32_t>(cont_ptr, 8))) {
+            invalid_param();
+        }
+
+        it.cur = cur + 4;
+        ext_00427A60(&it);
+    }
+}
+} // namespace lift_005778A0
