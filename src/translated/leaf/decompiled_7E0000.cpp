@@ -1482,3 +1482,97 @@ int32_t __cdecl fn_007ECB20(void** pair, void* out_ctx) {
     return 1;
 }
 } // namespace lift_007ECB20
+
+// [0x007EFB70]
+namespace lift_007EFB70 {
+void* ext_007D5AE0(void* p);
+void* ext_007D48A0(void* p);
+void ext_007CA280(const float* a, const float* b, float* out);
+void ext_007CB8D0(const float* a, const float* b, float* out);
+
+// @name computeAabbFromMatrices
+// @summary Computes an axis-aligned bounding box from one or two transform matrices and the context's local center and half-extents.
+// @field Bounds +0x08 float minX
+// @field Bounds +0x0c float minY
+// @field Bounds +0x10 float minZ
+// @field Bounds +0x14 float maxX
+// @field Bounds +0x18 float maxY
+// @field Bounds +0x1c float maxZ
+// @field Context +0x10 float localCenterX
+// @field Context +0x14 float localCenterY
+// @field Context +0x18 float localCenterZ
+// @field Context +0x1c float halfExtentX
+// @field Context +0x20 float halfExtentY
+// @field Context +0x24 float halfExtentZ
+// @field Matrix +0x00 float basisXx
+// @field Matrix +0x04 float basisXy
+// @field Matrix +0x08 float basisXz
+// @field Matrix +0x10 float basisYx
+// @field Matrix +0x14 float basisYy
+// @field Matrix +0x18 float basisYz
+// @field Matrix +0x20 float basisZx
+// @field Matrix +0x24 float basisZy
+// @field Matrix +0x28 float basisZz
+// @field Matrix +0x30 float centerX
+// @field Matrix +0x34 float centerY
+// @field Matrix +0x38 float centerZ
+
+// World-space center and radius of the box for one matrix.
+// center_i = sum_j localCenter[j] * basis_j[i] + translation[i]
+// radius_i = sum_j |basis_j[i]| * halfExtent[j]
+static inline void computeCenterAndRadius(const uint8_t* ctx, const uint8_t* m,
+                                          float* center, float* radius) {
+    const float p0 = lift_field<float>(ctx, 0x10);
+    const float p1 = lift_field<float>(ctx, 0x14);
+    const float p2 = lift_field<float>(ctx, 0x18);
+    const float h0 = lift_field<float>(ctx, 0x1c);
+    const float h1 = lift_field<float>(ctx, 0x20);
+    const float h2 = lift_field<float>(ctx, 0x24);
+
+    for (int i = 0; i < 3; ++i) {
+        const int off = i * 4;
+        const float b0 = lift_field<float>(m, 0x00 + off);
+        const float b1 = lift_field<float>(m, 0x10 + off);
+        const float b2 = lift_field<float>(m, 0x20 + off);
+        const float t = lift_field<float>(m, 0x30 + off);
+
+        center[i] = ((p0 * b0 + p1 * b1) + b2 * p2) + t;
+        radius[i] = ((std::fabs(b0) * h0 + std::fabs(b1) * h1) + std::fabs(b2) * h2);
+    }
+}
+
+int sub_007EFB70(void* bounds, const void* secondMatrix) {
+    const uint8_t* ctx = static_cast<const uint8_t*>(ext_007D5AE0(bounds));
+    const uint8_t* mat1 = static_cast<const uint8_t*>(ext_007D48A0(bounds));
+
+    uint8_t* boundsBytes = static_cast<uint8_t*>(bounds);
+    float* minOut = reinterpret_cast<float*>(boundsBytes + 0x08);
+    float* maxOut = reinterpret_cast<float*>(boundsBytes + 0x14);
+
+    float c1[3];
+    float r1[3];
+    computeCenterAndRadius(ctx, mat1, c1, r1);
+    for (int i = 0; i < 3; ++i) {
+        minOut[i] = c1[i] - r1[i];
+        maxOut[i] = c1[i] + r1[i];
+    }
+
+    if (secondMatrix != nullptr) {
+        float c2[3];
+        float r2[3];
+        computeCenterAndRadius(ctx, static_cast<const uint8_t*>(secondMatrix), c2, r2);
+
+        float min2[3];
+        float max2[3];
+        for (int i = 0; i < 3; ++i) {
+            min2[i] = c2[i] - r2[i];
+            max2[i] = c2[i] + r2[i];
+        }
+
+        ext_007CA280(minOut, min2, minOut);
+        ext_007CB8D0(maxOut, max2, maxOut);
+    }
+
+    return 1;
+}
+} // namespace lift_007EFB70

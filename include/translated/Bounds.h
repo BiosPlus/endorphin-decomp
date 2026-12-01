@@ -8,7 +8,13 @@
 // Recovered field layout for Bounds:
 namespace lifted_layout {
 struct Bounds_Fields {
-    // +0x8   float[3]                 min  (evidence: 0x007CA8E0, 0x007CB9E0)
-    // +0x14  float[3]                 max  (evidence: 0x007CA8E0, 0x007CB9E0)
+    // +0x8   float[3]                 min  (evidence: 0x007CA8E0, 0x007CB9E0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   float                    minX  (evidence: 0x007EFB70) // CONFLICT: multiple definitions at +0x8
+    // +0xC   float                    minY  (evidence: 0x007EFB70)
+    // +0x10  float                    minZ  (evidence: 0x007EFB70)
+    // +0x14  float[3]                 max  (evidence: 0x007CA8E0, 0x007CB9E0) // CONFLICT: multiple definitions at +0x14
+    // +0x14  float                    maxX  (evidence: 0x007EFB70) // CONFLICT: multiple definitions at +0x14
+    // +0x18  float                    maxY  (evidence: 0x007EFB70)
+    // +0x1C  float                    maxZ  (evidence: 0x007EFB70)
 };
 } // namespace lifted_layout
