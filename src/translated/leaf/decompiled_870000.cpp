@@ -1746,3 +1746,102 @@ uint32_t* __thiscall sub_00870350(void* this_ptr, uint32_t* out, uint32_t target
     return out;
 }
 } // namespace lift_00870350
+
+// [0x00870040]
+namespace lift_00870040 {
+// @name generateRandomPrimeInRange
+// @summary Generates a random prime in [min_val, max_val] congruent to 1 mod mod_val using small-prime trial division and base-2 Fermat primality test.
+
+extern uint32_t mem_00AC4AF0[];
+
+extern int __cdecl ext_00857440(void* a1, uint32_t a2, uint32_t a3);
+extern void __cdecl ext_00869E50(uint32_t* out, uint32_t count, const uint8_t* src, int32_t len);
+extern uint32_t __cdecl ext_00869F90(uint32_t* dst, const uint32_t* src1, const uint32_t* src2, uint32_t count);
+extern void __cdecl ext_00869F30(uint32_t* dst, uint32_t count);
+extern uint32_t __cdecl ext_0086AF80(uint32_t* dst, const uint32_t* a, const uint32_t* b, uint32_t count);
+extern void __cdecl ext_0086A800(uint32_t* r, const uint32_t* u, uint32_t u_len, const uint32_t* v, uint32_t v_len);
+extern int32_t __cdecl ext_0086AEB0(const uint32_t* a, const uint32_t* b, uint32_t count);
+extern void __cdecl ext_0086AF30(uint32_t* dst, const uint32_t* src, uint32_t count);
+extern uint32_t __cdecl ext_0086AF00(const uint32_t* data, uint32_t count);
+extern void __cdecl ext_008692F0(uint8_t* dst, uint32_t value, uint32_t count);
+extern void __cdecl ext_0086A8A0(uint32_t* out, const uint32_t* a, const uint32_t* e, uint32_t e_len, const uint32_t* m, uint32_t n);
+
+int __cdecl fn_00870040(
+    uint32_t* out,
+    const uint32_t* min_val,
+    const uint32_t* max_val,
+    const uint32_t* mod_val,
+    uint32_t n,
+    uint32_t rng_arg)
+{
+    uint32_t buf_000[65];
+    uint32_t buf_104[65];
+    uint32_t buf_208[65];
+    uint32_t buf_30c[65];
+    uint8_t buf_410[260];
+
+    uint32_t byte_len = 4 * n;
+    int rc = ext_00857440(buf_410, byte_len, rng_arg);
+    if (rc != 0) {
+        return rc;
+    }
+
+    ext_00869E50(out, n, buf_410, static_cast<int32_t>(byte_len));
+    ext_00869F90(buf_104, max_val, min_val, n);
+    ext_00869F30(buf_208, n);
+    buf_208[0] = 1;
+    ext_0086AF80(buf_104, buf_104, buf_208, n);
+    ext_0086A800(out, out, n, buf_104, n);
+    ext_0086AF80(out, out, min_val, n);
+
+    ext_0086A800(buf_104, out, n, mod_val, n);
+    ext_00869F90(out, out, buf_104, n);
+    ext_0086AF80(out, out, buf_208, n);
+
+    if (ext_0086AEB0(out, min_val, n) < 0) {
+        ext_0086AF80(out, out, mod_val, n);
+    }
+    if (ext_0086AEB0(out, max_val, n) > 0) {
+        ext_00869F90(out, out, mod_val, n);
+    }
+
+    ext_0086AF30(buf_104, max_val, n);
+    ext_00869F90(buf_104, buf_104, mod_val, n);
+
+    for (;;) {
+        ext_00869F30(buf_000, n);
+        int is_prime = 1;
+        uint32_t* p = mem_00AC4AF0;
+        while (*p != 0) {
+            buf_000[0] = *p;
+            if (n == 1 && ext_0086AEB0(out, buf_000, n) == 0) {
+                break;
+            }
+            ext_0086A800(buf_000, out, n, buf_000, 1);
+            if (ext_0086AF00(buf_000, 1) != 0) {
+                is_prime = 0;
+                break;
+            }
+            ++p;
+        }
+
+        ext_008692F0(reinterpret_cast<uint8_t*>(buf_000), 0, 0x104);
+
+        if (is_prime) {
+            ext_00869F30(buf_000, n);
+            buf_000[0] = 2;
+            ext_0086A8A0(buf_30c, buf_000, out, n, out, n);
+            int32_t cmp = ext_0086AEB0(buf_000, buf_30c, n);
+            ext_008692F0(reinterpret_cast<uint8_t*>(buf_30c), 0, 0x104);
+            if (cmp == 0) {
+                return 0;
+            }
+        }
+
+        if (ext_0086AEB0(out, buf_104, n) > 0) {
+            return 0x401;
+        }
+        ext_0086AF80(out, out, mod_val, n);
+    }
+}
+} // namespace lift_00870040
