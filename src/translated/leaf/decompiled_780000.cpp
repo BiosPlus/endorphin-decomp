@@ -7969,3 +7969,94 @@ extern void __thiscall fn_0078D940(void* self, void* arg1) {
     }
 }
 } // namespace lift_0078D940
+
+// [0x0078AC90]
+namespace lift_0078AC90 {
+// @name aes_inv_mix_round
+// @summary Performs 1 to 3 rounds of S-box substitution, key XOR, and linear column mixing.
+
+extern uint8_t mem_00AAF6F4[256];
+extern uint8_t mem_00AAF5F4[256];
+extern uint32_t mem_00B60DB0;
+extern uint8_t mem_00B60CB0[256];
+
+uint32_t __cdecl sub_0078AC90(uint32_t a1, const uint8_t* a2, int32_t a3) {
+    uint8_t u0 = static_cast<uint8_t>(a1 & 0xFF);
+    uint8_t u1 = static_cast<uint8_t>((a1 >> 8) & 0xFF);
+    uint8_t u2 = static_cast<uint8_t>((a1 >> 16) & 0xFF);
+    uint8_t u3 = static_cast<uint8_t>((a1 >> 24) & 0xFF);
+
+    int32_t t = a3 + 0x3f;
+    int32_t rounds = ((t + (t < 0 ? 0x3f : 0)) >> 6) & 3;
+
+    uint8_t al = 0;
+    if (rounds == 0) {
+        u0 = mem_00AAF6F4[u0] ^ a2[0xc];
+        u1 = mem_00AAF5F4[u1] ^ a2[0xd];
+        u2 = mem_00AAF5F4[u2] ^ a2[0xe];
+        u3 = mem_00AAF6F4[u3] ^ a2[0xf];
+    }
+    if (rounds == 0 || rounds == 3) {
+        u0 = mem_00AAF6F4[u0] ^ a2[0x8];
+        u1 = mem_00AAF6F4[u1] ^ a2[0x9];
+        u2 = mem_00AAF5F4[u2] ^ a2[0xa];
+        u3 = mem_00AAF5F4[u3] ^ a2[0xb];
+    }
+    if (rounds == 0 || rounds == 3 || rounds == 2) {
+        u0 = mem_00AAF6F4[mem_00AAF5F4[mem_00AAF5F4[u0] ^ a2[0x4]] ^ a2[0x0]];
+        u1 = mem_00AAF5F4[mem_00AAF5F4[mem_00AAF6F4[u1] ^ a2[0x5]] ^ a2[0x1]];
+        u2 = mem_00AAF6F4[mem_00AAF6F4[mem_00AAF5F4[u2] ^ a2[0x6]] ^ a2[0x2]];
+        u3 = mem_00AAF5F4[mem_00AAF6F4[mem_00AAF6F4[u3] ^ a2[0x7]] ^ a2[0x3]];
+        al = u3;
+    } else {
+        al = u2;
+    }
+
+    if (mem_00B60DB0 != 0) {
+        mem_00B60CB0[static_cast<uint8_t>(a1 & 0xFF)] |= 0x02;
+        mem_00B60CB0[static_cast<uint8_t>((a1 >> 8) & 0xFF)] |= 0x01;
+        mem_00B60CB0[static_cast<uint8_t>((a1 >> 16) & 0xFF)] |= 0x02;
+        mem_00B60CB0[static_cast<uint8_t>((a1 >> 24) & 0xFF)] |= 0x01;
+        mem_00B60CB0[u0] |= 0x04;
+        mem_00B60CB0[u1] |= 0x08;
+        mem_00B60CB0[u2] |= 0x10;
+        mem_00B60CB0[u3] |= 0x20;
+    }
+
+    uint32_t c0 = u0;
+    uint32_t c1 = u1;
+    uint32_t c2 = u2;
+    uint32_t c3 = u3;
+
+    uint32_t d = c3 ^ c2;
+
+    uint32_t v24 = (u3 & 2) ? 0xb4 : 0;
+    uint32_t v20 = (al & 2) ? 0xb4 : 0;
+    uint32_t v2c = (al & 1) ? 0xb4 : 0;
+    uint32_t v3c = (u0 & 2) ? 0xb4 : 0;
+    uint8_t v44_b = u0 & 1;
+    uint32_t v28 = v44_b ? 0xb4 : 0;
+    uint8_t v40_b = u3 & 1;
+    uint32_t v1c = v40_b ? 0x5a : 0;
+    uint32_t v18 = (al & 1) ? 0x5a : 0;
+    uint32_t v44 = v44_b ? 0x5a : 0;
+    uint32_t v14 = (u1 & 2) ? 0xb4 : 0;
+    uint32_t v10 = (u1 & 1) ? 0x5a : 0;
+    uint32_t v30 = (u1 & 1) ? 0xb4 : 0;
+
+    uint32_t eax = v44 ^ v18 ^ v1c ^ v28 ^ v3c ^ v2c ^ v20 ^ v24 ^ c3 ^ c2 ^ c1 ^ c0;
+    eax = (eax << 1) ^ ((c2 ^ c0) & ~1u);
+    eax = (eax << 1) ^ ((d ^ c0) & ~3u);
+    eax = (eax << 6) ^ (v40_b ? 0xb4 : 0) ^ v10 ^ v14 ^ v44 ^ v1c ^ v28 ^ v3c ^ v24 ^ c3 ^ c2 ^ c1 ^ c0;
+    eax = (eax << 1) ^ ((c3 ^ c0) & ~1u);
+    eax = (eax << 1) ^ ((c3 ^ c1 ^ c0) & ~3u);
+    eax = (eax << 6) ^ v30 ^ v10 ^ v14 ^ v44 ^ v18 ^ v3c ^ v2c ^ v20 ^ c3 ^ c2 ^ c1 ^ c0;
+    eax = (eax << 1) ^ ((c2 ^ c1) & ~1u);
+    eax = (eax << 1) ^ ((c2 ^ c1 ^ c0) & ~3u);
+
+    uint32_t edx_sh = (((d ^ c1) >> 1) ^ c1) >> 1;
+    eax = (eax << 6) ^ edx_sh ^ v30 ^ v10 ^ v14 ^ v18 ^ v1c ^ v20 ^ v24 ^ c3 ^ c2 ^ c1 ^ c0;
+
+    return eax;
+}
+} // namespace lift_0078AC90
