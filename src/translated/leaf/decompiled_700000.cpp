@@ -9122,3 +9122,134 @@ uint8_t __thiscall fn_007048B0(
     return ext_00707A90(self, a1, a2, a3, a4, a5, a6, a7);
 }
 } // namespace lift_007048B0
+
+// [0x0070A620] sub_0070A620 (1199 bytes)
+namespace lift_0070A620 {
+void* __thiscall ext_007052F0(void* self);
+void* __thiscall ext_007111D0(void* self);
+void* __thiscall ext_006E0900(void* self);
+int32_t __thiscall ext_00708B00(void* self, void* item);
+int32_t __cdecl ext_00712A60(int32_t arg);
+void __thiscall ext_00711DA0(void* self, uint32_t value);
+void __thiscall ext_00711D40(void* self, const char* name, void* owner, void* cb1, void* cb2);
+int32_t __cdecl ext_006D7E50(int32_t arg);
+
+extern const char mem_00AA8DB8[];
+extern const char mem_00AA8DC4[];
+extern const char mem_00AA8DCC[];
+extern const char mem_00AA8DD4[];
+extern const char mem_00AA8DE0[];
+extern const char mem_00AA8DE8[];
+extern const char mem_00AA8DF8[];
+
+// @name Unknown::ctorInitSevenProperties_0070A620
+// @class Unknown
+// @summary Initializes base object and seven property sub-objects, registers them, sets default values, and returns self.
+// @field Unknown +0x00 uint32_t vfptr
+// @field Unknown +0xE0 uint8_t field_0xE0
+// @field Unknown +0x180 uint8_t field_0x180
+// @field Unknown +0x220 uint8_t field_0x220
+// @field Unknown +0x2C0 uint8_t field_0x2C0
+// @field Unknown +0x360 uint8_t field_0x360
+// @field Unknown +0x3E8 uint8_t field_0x3E8
+// @field Unknown +0x470 uint8_t field_0x470
+// @field Unknown +0x4F8 uint32_t field_0x4F8
+void* __thiscall fn_0070A620(void* self, uint32_t arg0) {
+    ext_007052F0(self);
+    lift_field<uint32_t>(self, 0x00) = 0x00993678;
+
+    void* prop1 = &lift_field<uint8_t>(self, 0xE0);
+    ext_007111D0(prop1);
+    ext_006E0900(&lift_field<uint8_t>(prop1, 0x80));
+    lift_field<uint32_t>(prop1, 0x00) = 0x00993B20;
+
+    void* prop2 = &lift_field<uint8_t>(self, 0x180);
+    ext_007111D0(prop2);
+    ext_006E0900(&lift_field<uint8_t>(prop2, 0x80));
+    lift_field<uint32_t>(prop2, 0x00) = 0x00993B20;
+
+    void* prop3 = &lift_field<uint8_t>(self, 0x220);
+    ext_007111D0(prop3);
+    ext_006E0900(&lift_field<uint8_t>(prop3, 0x80));
+    lift_field<uint32_t>(prop3, 0x00) = 0x00993B20;
+
+    void* prop4 = &lift_field<uint8_t>(self, 0x2C0);
+    ext_007111D0(prop4);
+    ext_006E0900(&lift_field<uint8_t>(prop4, 0x80));
+    lift_field<uint32_t>(prop4, 0x00) = 0x00993B20;
+
+    void* prop5 = &lift_field<uint8_t>(self, 0x360);
+    ext_007111D0(prop5);
+    lift_field<uint32_t>(prop5, 0x80) = 0;
+    lift_field<uint32_t>(prop5, 0x84) = 0;
+    lift_field<uint32_t>(prop5, 0x00) = 0x009934B0;
+
+    void* prop6 = &lift_field<uint8_t>(self, 0x3E8);
+    ext_007111D0(prop6);
+    lift_field<uint32_t>(prop6, 0x00) = 0x009934B0;
+    lift_field<uint32_t>(prop6, 0x80) = 0;
+    lift_field<uint32_t>(prop6, 0x84) = 0;
+
+    void* prop7 = &lift_field<uint8_t>(self, 0x470);
+    ext_007111D0(prop7);
+    lift_field<uint32_t>(prop7, 0x00) = 0x009934B0;
+    lift_field<uint32_t>(prop7, 0xF0) = 0;
+    lift_field<uint32_t>(prop7, 0xF4) = 0;
+
+    lift_field<uint32_t>(self, 0x4F8) = arg0;
+    lift_field<uint32_t>(self, 0x00) = 0x0099599C;
+
+    auto register_vec_prop = [&](void* prop, const char* name, uint32_t cb1, uint32_t cb2) {
+        ext_00708B00(self, prop);
+        ext_00711DA0(prop, static_cast<uint32_t>(ext_00712A60(0)));
+        ext_00711D40(prop, name, self, reinterpret_cast<void*>(cb1), reinterpret_cast<void*>(cb2));
+    };
+
+    auto register_scalar_prop = [&](void* prop, const char* name, uint32_t cb1, uint32_t cb2) {
+        ext_00708B00(self, prop);
+        ext_00711DA0(prop, static_cast<uint32_t>(ext_006D7E50(0)));
+        ext_00711D40(prop, name, self, reinterpret_cast<void*>(cb1), reinterpret_cast<void*>(cb2));
+    };
+
+    register_vec_prop(prop1, mem_00AA8DB8, 0x006C8D30, 0x006C8C70);
+    register_vec_prop(prop2, mem_00AA8DC4, 0x006C88B0, 0x006C8DF0);
+    register_vec_prop(prop3, mem_00AA8DCC, 0x006C8A30, 0x006C8970);
+    register_vec_prop(prop4, mem_00AA8DD4, 0x006C8BB0, 0x006C8AF0);
+
+    register_scalar_prop(prop5, mem_00AA8DE0, 0x006C8D20, 0x006C8C60);
+    register_scalar_prop(prop6, mem_00AA8DE8, 0x006C88A0, 0x006C8DE0);
+    register_scalar_prop(prop7, mem_00AA8DF8, 0x006C8A20, 0x006C8960);
+
+    using SetDefaultFn = void (__thiscall*)(void*, void*, uint32_t, uint32_t, uint32_t);
+    auto set_default = [](void* prop, void* val) {
+        uint32_t vtbl = lift_field<uint32_t>(prop, 0x00);
+        auto fn = reinterpret_cast<SetDefaultFn>(*reinterpret_cast<uint32_t*>(vtbl + 0x8C));
+        fn(prop, val, 0, 0, 0);
+    };
+
+    double vec_val[4] = {0.0, 0.0, 0.0, 1.0};
+    set_default(prop1, vec_val);
+
+    vec_val[0] = 0.2;
+    vec_val[1] = 0.2;
+    vec_val[2] = 0.2;
+    set_default(prop2, vec_val);
+    set_default(prop4, vec_val);
+
+    vec_val[0] = 0.8;
+    vec_val[1] = 0.8;
+    vec_val[2] = 0.8;
+    set_default(prop3, vec_val);
+
+    double scalar_val = 1.0;
+    set_default(prop5, &scalar_val);
+
+    scalar_val = 0.3;
+    set_default(prop6, &scalar_val);
+
+    scalar_val = 6.4;
+    set_default(prop7, &scalar_val);
+
+    return self;
+}
+} // namespace lift_0070A620
