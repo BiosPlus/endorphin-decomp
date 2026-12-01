@@ -6061,3 +6061,126 @@ void* __thiscall fn_005F0300(void* self, const void* other) {
     return self;
 }
 } // namespace lift_005F0300
+
+// [0x005F0AE0]
+namespace lift_005F0AE0 {
+void* __cdecl ext_006A5C62(uint32_t size);
+void* __thiscall ext_005EEEF0(void* self);
+void __thiscall ext_005EEDB0(void* self);
+void* __thiscall ext_0061E840(void* self);
+void __thiscall ext_00587920(void* self, void* child, uint8_t addToList);
+
+// MSVCP80 IAT slots (called indirectly in the original).
+extern void* mem_00924ECC; // operator+(const std::string&, const char*)
+extern void* mem_00924FE4; // std::string::basic_string(const char*)
+extern void* mem_00924FF4; // std::string::~basic_string()
+
+// Rdata string literals used as std::string sources.
+extern const char mem_0096B500[];
+extern const char mem_0096B4F4[];
+extern const char mem_0096B938[];
+
+// MSVC 2005 std::string is 0x1C bytes (ptr, size, capacity, 16-byte buffer).
+struct StdString {
+    uint8_t raw[0x1C];
+};
+
+using DeletingDtor = void(__thiscall*)(void*, uint32_t);
+using StrVirtFn = void(__thiscall*)(void*, void*);
+using StrConcatFn = void* (*)(void* ret, void* lhs, const char* rhs);
+using StrCtorFn = void (*)(void* self, const char* s);
+using StrDtorFn = void (*)(void* self);
+
+// @name Unknown::ctor_005F0AE0
+// @class Unknown
+// @summary Constructs an AnimatableTransform-derived object: runs base ctor, installs vtables, zeroes float fields, builds three sub-objects at +0x17C/+0x180/+0x184 with std::string names, and attaches them as child nodes.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0C
+// @field Unknown +0x14 StdString field_0x14
+// @field Unknown +0x150 uint32_t field_0x150
+// @field Unknown +0x154 uint32_t field_0x154
+// @field Unknown +0x17C void* field_0x17C
+// @field Unknown +0x180 void* field_0x180
+// @field Unknown +0x184 void* field_0x184
+// @field Unknown +0x2F8 uint32_t field_0x2F8
+// @field Unknown +0x2FC uint32_t field_0x2FC
+// @field Unknown +0x300 float field_0x300
+// @field Unknown +0x304 float field_0x304
+// @field Unknown +0x308 float field_0x308
+// @field Unknown +0x30C float field_0x30C
+// @field Unknown +0x310 float field_0x310
+// @field Unknown +0x314 float field_0x314
+void* __thiscall fn_005F0AE0(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    // Reads the vtable pointer out of obj and returns the function stored at slot offset `off`.
+    auto vslot = [](void* obj, size_t off) -> uintptr_t {
+        auto* vt = *reinterpret_cast<uint8_t**>(obj);
+        return lift_field<uint32_t>(vt, static_cast<ptrdiff_t>(off));
+    };
+
+    ext_005EEEF0(self);
+
+    lift_field<uint32_t>(base, 0x00) = 0x0096BC4Cu;
+    lift_field<uint32_t>(base, 0x04) = 0x0096BC04u;
+    lift_field<uint32_t>(base, 0x08) = 0x0096BBC4u;
+    lift_field<uint32_t>(base, 0x0C) = 0x0096BB74u;
+    lift_field<uint32_t>(base, 0x150) = 0x0096BB60u;
+    lift_field<uint32_t>(base, 0x154) = 0x0096BB58u;
+    lift_field<uint32_t>(base, 0x2F8) = 0x00968EB4u;
+    lift_field<uint32_t>(base, 0x2FC) = 0u;
+    lift_field<float>(base, 0x308) = 0.0f;
+    lift_field<float>(base, 0x304) = 0.0f;
+    lift_field<float>(base, 0x300) = 0.0f;
+    lift_field<float>(base, 0x314) = 0.0f;
+    lift_field<float>(base, 0x310) = 0.0f;
+    lift_field<float>(base, 0x30C) = 0.0f;
+
+    ext_005EEDB0(self);
+
+    // Allocates a 0x160-byte sub-object, constructs it, and replaces the slot at `offset`
+    // (deleting the previous occupant through its vtable).
+    auto make_sub = [&](size_t offset) -> void* {
+        void* alloc = ext_006A5C62(0x160u);
+        void* obj = alloc ? ext_0061E840(alloc) : nullptr;
+        void* old = lift_field<void*>(base, static_cast<ptrdiff_t>(offset));
+        if (obj != old && old != nullptr) {
+            reinterpret_cast<DeletingDtor>(vslot(old, 0))(old, 1);
+        }
+        lift_field<void*>(base, static_cast<ptrdiff_t>(offset)) = obj;
+        return obj;
+    };
+
+    // Builds "<member at +0x14> + lit" as a temporary std::string and passes it to obj's vfunc slot 0x5C.
+    auto string_call = [&](void* obj, const char* lit) {
+        StdString tmp{};
+        auto concat = *reinterpret_cast<StrConcatFn*>(&mem_00924ECC);
+        concat(&tmp, base + 0x14, lit);
+        reinterpret_cast<StrVirtFn>(vslot(obj, 0x5C))(obj, &tmp);
+        auto dtor = *reinterpret_cast<StrDtorFn*>(&mem_00924FF4);
+        dtor(&tmp);
+    };
+
+    void* obj_17c = make_sub(0x17C);
+    string_call(obj_17c, mem_0096B500);
+
+    void* obj_180 = make_sub(0x180);
+    string_call(obj_180, mem_0096B4F4);
+    ext_00587920(self, obj_180, 0);
+
+    void* obj_184 = make_sub(0x184);
+    {
+        StdString tmp{};
+        auto ctor = *reinterpret_cast<StrCtorFn*>(&mem_00924FE4);
+        ctor(&tmp, mem_0096B938);
+        reinterpret_cast<StrVirtFn>(vslot(obj_184, 0x5C))(obj_184, &tmp);
+        auto dtor = *reinterpret_cast<StrDtorFn*>(&mem_00924FF4);
+        dtor(&tmp);
+    }
+    ext_00587920(lift_field<void*>(base, 0x17C), obj_184, 0);
+
+    return self;
+}
+} // namespace lift_005F0AE0
