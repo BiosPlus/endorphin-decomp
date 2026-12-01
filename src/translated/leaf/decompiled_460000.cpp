@@ -8165,3 +8165,81 @@ void fn_00461470(void* self) {
     ext_006A5EBA(scratch);
 }
 } // namespace lift_00461470
+
+// [0x00460310]
+namespace lift_00460310 {
+extern void __fastcall ext_00451AE0(void* self, int edx_unused, void* arg);
+extern int32_t __cdecl ext_00468180(void);
+extern void __fastcall ext_00468F40(void* self);
+extern int32_t __cdecl ext_00594000(void);
+extern void __fastcall ext_00493D90(void* self);
+extern void* __fastcall ext_005AEC70(void* self, int edx_unused, void* ret, void* firstCont, void* firstNode, void* lastCont, void* lastNode);
+extern void __cdecl ext_006A5C5C(void* arg);
+extern void __fastcall ext_0045F550(void* self);
+extern void __fastcall ext_0065C660(void* self);
+extern void __fastcall ext_0043E800(void* self);
+
+// @name Unknown::destructorBody_00460310
+// @class Unknown
+// @summary Destructor body: resets vtables of embedded sub-objects, tears down two tree members and a dialog-owned pointer, then runs the base cleanup routine.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x248 void* sub_vtable_248
+// @field Unknown +0x24C void* sub_vtable_24C
+// @field Unknown +0x250 void* sub_vtable_250
+// @field Unknown +0x254 void* sub_vtable_254
+// @field Unknown +0x258 uint8_t dual_tree_258[12]
+// @field Unknown +0x278 void* sub_vtable_278
+// @field Unknown +0x27C void* tree_first_node
+// @field Unknown +0x280 void* tree_last_node
+// @field Unknown +0x2D0 void* owned_ptr_2D0
+// @field Unknown +0x2D4 uint8_t dialog_sub_2D4[1]
+extern void __fastcall fn_00460310(void* self) {
+    char* base = reinterpret_cast<char*>(self);
+
+    *reinterpret_cast<uintptr_t*>(base + 0x000) = 0x93808c;
+    *reinterpret_cast<uintptr_t*>(base + 0x248) = 0x938078;
+    *reinterpret_cast<uintptr_t*>(base + 0x24C) = 0x938064;
+    *reinterpret_cast<uintptr_t*>(base + 0x250) = 0x93805c;
+    *reinterpret_cast<uintptr_t*>(base + 0x254) = 0x938030;
+
+    char* g = reinterpret_cast<char*>(static_cast<uintptr_t>(ext_00594000()));
+    void* obj = *reinterpret_cast<void**>(g + 0x2DC);
+    ext_00451AE0(obj, 0, base + 0x248);
+
+    g = reinterpret_cast<char*>(static_cast<uintptr_t>(ext_00594000()));
+    char* o2 = *reinterpret_cast<char**>(g + 0x26C);
+    obj = *reinterpret_cast<void**>(o2 + 0x58);
+    ext_00451AE0(obj, 0, base + 0x24C);
+
+    void* h = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468180()));
+    ext_00468F40(h);
+
+    ext_00493D90(base + 0x2D4);
+
+    void* owned = *reinterpret_cast<void**>(base + 0x2D0);
+    if (owned != nullptr) {
+        void** vt = *reinterpret_cast<void***>(owned);
+        using VirtFn = void(__fastcall*)(void* self, int edx_unused, int flags);
+        reinterpret_cast<VirtFn>(vt[1])(owned, 0, 1);
+    }
+
+    *reinterpret_cast<uintptr_t*>(base + 0x278) = 0x938028;
+
+    char* tree = base + 0x27C;
+    void* ret_iter[4] = {};
+    ext_005AEC70(tree, 0, ret_iter,
+                 tree,
+                 *reinterpret_cast<void**>(tree),
+                 tree,
+                 *reinterpret_cast<void**>(tree + 0x4));
+
+    ext_006A5C5C(*reinterpret_cast<void**>(tree + 0x4));
+
+    *reinterpret_cast<uintptr_t*>(tree + 0x4) = 0;
+    *reinterpret_cast<uintptr_t*>(tree + 0x8) = 0;
+
+    ext_0045F550(base + 0x258);
+    ext_0065C660(base + 0x254);
+    ext_0043E800(self);
+}
+} // namespace lift_00460310
