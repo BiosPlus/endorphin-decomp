@@ -5871,3 +5871,85 @@ uint8_t __thiscall sub_00724380(void* self) {
     return 1;
 }
 } // namespace lift_00724380
+
+// [0x007222D0]
+namespace lift_007222D0 {
+extern void ext_00722570(double* out, const double* a_ptr, const double* b_ptr, const double* c_ptr);
+extern void ext_00722A50(double* out, const double* a, const double* b, const double* c);
+
+extern double mem_0098F3E0;
+extern double mem_0092A278;
+extern double mem_009967E0;
+extern double mem_009967D8;
+extern double mem_009967D0;
+extern double mem_00993828;
+extern double mem_0093F7B0;
+extern double mem_009967C8;
+extern double mem_0099D180;
+extern double mem_009334D8;
+
+// @name InverseBlendOverRange500
+// @summary Inverts the 500-range blend function to solve for the weight given a target value and two endpoints.
+void fn_007222D0(double* out, double* x_ptr, const double* b_ptr, const double* c_ptr) {
+    bool b_gt_c = (*b_ptr > *c_ptr);
+    double five_hundred = 500.0;
+    double v1 = 0.0;
+    double v2 = 0.0;
+
+    ext_00722570(&v1, &five_hundred, b_ptr, c_ptr);
+    ext_00722A50(&v2, &five_hundred, b_ptr, c_ptr);
+
+    if (std::fabs(v1) < mem_0098F3E0) {
+        v1 = mem_0092A278;
+    }
+    if (std::fabs(v2) < mem_0098F3E0) {
+        v2 = 0.0;
+    }
+    if (std::fabs(*x_ptr) < mem_0098F3E0) {
+        *x_ptr = 0.0;
+    }
+
+    double x = *x_ptr;
+    bool use_upper = false;
+    bool use_lower = false;
+
+    if (b_gt_c) {
+        if (v1 < x) {
+            use_upper = true;
+        } else if (x < v2) {
+            use_lower = true;
+        }
+    } else {
+        if (v1 > x) {
+            use_upper = true;
+        } else if (x > v2) {
+            use_lower = true;
+        }
+    }
+
+    if (use_upper || use_lower) {
+        double d = use_upper ? (b_gt_c ? 1000.0 : -1000.0) : (b_gt_c ? -1000.0 : 1000.0);
+        double k = use_upper ? mem_009967D0 : mem_009967C8;
+        double a = d * mem_009967E0;
+        double b = (*b_ptr - *c_ptr) * mem_009967D8 + d * k;
+        double c = (*b_ptr + *c_ptr) * mem_00993828 + d - x;
+        double disc = std::sqrt(b * b - mem_0093F7B0 * a * c);
+        double two_a = a + a;
+        double r1 = (-b - disc) / two_a;
+        double r2 = (-b + disc) / two_a;
+        if (use_upper) {
+            *out = (r2 > r1) ? r2 : r1;
+        } else {
+            *out = (r2 < r1) ? r2 : r1;
+        }
+        return;
+    }
+
+    if (*b_ptr == *c_ptr) {
+        *out = 0.0;
+        return;
+    }
+
+    *out = (x * mem_0099D180 - (*b_ptr * mem_009334D8) - (*c_ptr * mem_009334D8)) / (*b_ptr - *c_ptr);
+}
+} // namespace lift_007222D0
