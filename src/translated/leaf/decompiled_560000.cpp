@@ -7796,3 +7796,89 @@ void* __thiscall fn_00565BF0(void* self, void* parent, void* model) {
     return node;
 }
 } // namespace lift_00565BF0
+
+// [0x00565350]
+namespace lift_00565350 {
+// @name XSIImporter::importSceneFrames
+// @class XSIImporter
+// @summary Imports animation frames for a scene's model hierarchy from Start to End at FrameRate.
+// @field XSIImporter +0x420 void* field_0x420
+// @field XSIImporter +0x424 void* field_0x424
+// @field XSIImporter +0x474 float currentFrame
+// @field XSIImporter +0x494 void* scene
+
+extern void __thiscall ext_00662120(void* self);
+extern void* __thiscall ext_007C5706(void* self);
+extern void* __thiscall ext_007C5694(void* self, const char* str);
+extern float __thiscall ext_007C5724(void* self);
+extern float __thiscall ext_007C571E(void* self);
+extern float __thiscall ext_007C5718(void* self);
+extern void* __thiscall ext_00564E60(void* self);
+extern void __thiscall ext_00661F70(void* self, int32_t targetKey);
+extern int32_t ext_006A6DE0(double val);
+extern void __thiscall ext_006620E0(void* self);
+extern void __thiscall ext_00564A00(void* self, void* model);
+extern void __thiscall ext_00661A10(void* self, float frameRate);
+
+extern double mem_009453D8;
+extern double mem_0092A278;
+extern double mem_0092A270;
+
+extern void __thiscall fn_00565350(void* self) {
+    ext_00662120(lift_field<void*>(self, 0x420));
+
+    void* scene = lift_field<void*>(self, 0x494);
+    void* sceneInfo = ext_007C5706(scene);
+    if (!sceneInfo) {
+        return;
+    }
+
+    void* obj4c = lift_field<void*>(sceneInfo, 0x4C);
+    lift_field<uint32_t>(sceneInfo, 0x50) = 1;
+    using GetNameFn = const char*(__thiscall*)(void*);
+    const char* name = (reinterpret_cast<GetNameFn*>(*reinterpret_cast<void***>(obj4c)))[1](obj4c);
+    ext_007C5694(static_cast<char*>(sceneInfo) + 0x54, name);
+
+    float start = ext_007C5724(sceneInfo);
+    float end = ext_007C571E(sceneInfo);
+    float frameRate = ext_007C5718(sceneInfo);
+    float duration = end - start;
+
+    if (duration > 0.0f) {
+        void* model = ext_00564E60(self);
+        if (model) {
+            ext_00661F70(lift_field<void*>(self, 0x420), 1);
+            lift_field<float>(self, 0x474) = static_cast<float>(static_cast<double>(start) + mem_009453D8);
+
+            void* progress = lift_field<void*>(self, 0x424);
+            if (progress) {
+                int32_t totalFrames = ext_006A6DE0(static_cast<double>(duration));
+                using SetRangeFn = void(__thiscall*)(void*, int32_t, int32_t);
+                (reinterpret_cast<SetRangeFn*>(*reinterpret_cast<void***>(progress)))[2](progress, 0, totalFrames);
+            }
+
+            double durationD = static_cast<double>(duration);
+            if (durationD > mem_0092A278) {
+                int32_t i = 0;
+                do {
+                    if (i != 0) {
+                        ext_006620E0(lift_field<void*>(self, 0x420));
+                    }
+                    ext_00564A00(self, model);
+                    lift_field<float>(self, 0x474) =
+                        static_cast<float>(static_cast<double>(lift_field<float>(self, 0x474)) + mem_0092A270);
+
+                    void* progressLoop = lift_field<void*>(self, 0x424);
+                    if (progressLoop) {
+                        using StepFn = void(__thiscall*)(void*, int32_t);
+                        (reinterpret_cast<StepFn*>(*reinterpret_cast<void***>(progressLoop)))[1](progressLoop, i);
+                    }
+                    ++i;
+                } while (static_cast<double>(i) < durationD);
+            }
+        }
+    }
+
+    ext_00661A10(lift_field<void*>(self, 0x420), frameRate);
+}
+} // namespace lift_00565350

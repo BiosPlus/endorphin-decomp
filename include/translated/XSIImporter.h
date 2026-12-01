@@ -15,6 +15,10 @@ struct XSIImporter_Fields {
     // +0x418 void*                    object_registry  (evidence: 0x00564A00)
     // +0x420 int32_t                  current_frame_index  (evidence: 0x00564A00) // CONFLICT: multiple definitions at +0x420
     // +0x420 uint32_t                 field_0x420  (evidence: 0x005647F0) // CONFLICT: multiple definitions at +0x420
-    // +0x474 float                    current_frame_time  (evidence: 0x00564A00)
+    // +0x420 void*                    field_0x420  (evidence: 0x00565350) // CONFLICT: multiple definitions at +0x420
+    // +0x424 void*                    field_0x424  (evidence: 0x00565350)
+    // +0x474 float                    currentFrame  (evidence: 0x00565350) // CONFLICT: multiple definitions at +0x474
+    // +0x474 float                    current_frame_time  (evidence: 0x00564A00) // CONFLICT: multiple definitions at +0x474
+    // +0x494 void*                    scene  (evidence: 0x00565350)
 };
 } // namespace lifted_layout
