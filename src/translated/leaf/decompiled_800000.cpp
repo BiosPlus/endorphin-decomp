@@ -6746,3 +6746,212 @@ uint32_t fn_00807330(uint8_t* ctx, int64_t* out) {
     return conv_status;
 }
 } // namespace lift_00807330
+
+// [0x0080D270]
+namespace lift_0080D270 {
+// @name Unknown::ProcessFieldNode
+// @class Unknown
+// @summary Dispatches field-node processing by mode (0: read/allocate field and advance, 1: rewind/finalize chain, 2: seek and read field value).
+// @field Unknown +0x00 void* field_0x00
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x10 uint8_t* field_0x10
+// @field Unknown +0x14 void* field_0x14
+
+extern void* ext_0080D220(void* self, void* node, uint32_t key);
+extern void* ext_0085BF70(void* src);
+extern uint32_t ext_00859E00(void* ctx, uint32_t offset, uint32_t mode);
+extern uint32_t ext_0085BEC0(void* table, void* key);
+extern uint32_t ext_0080CCE0(void* arg1, void* arg2, uint32_t arg3);
+extern void ext_00859A90(void* node);
+extern void* ext_008596E0(uint32_t size);
+extern uint32_t ext_00859730(void* hMem);
+extern uint32_t ext_0085BF40(const void* table, const void* key);
+extern void* ext_0080C6A0(void* start, uint32_t count);
+extern void* ext_008596F0(void* hMem, uint32_t uBytes);
+extern uint32_t ext_0080C6D0(void* arg1, uint32_t n);
+
+struct LocalCallbackCtx {
+    uint32_t flags;
+    uint32_t count;
+    uint32_t* items;
+    void* stream;
+    uint32_t f08;
+    uint32_t f0C;
+    uint32_t f10;
+    uint32_t f14;
+};
+
+extern uint32_t fn_0080D270(uint32_t mode, void* ctx) {
+    uint32_t idx = lift_field<uint32_t>(ctx, 0x08);
+    void* meta = lift_field<void*>(ctx, 0x04);
+    void* state = lift_field<void*>(ctx, 0x14);
+    uint8_t* desc_base = lift_field<uint8_t*>(meta, 0x10);
+    uint8_t* desc = desc_base + idx * 0x64;
+
+    if (mode == 2) {
+        uint32_t flags = lift_field<uint32_t>(state, 0x10);
+        lift_field<uint32_t>(state, 0x10) = flags & ~1u;
+        uint32_t key = lift_field<uint32_t>(desc, 0x08);
+        if (key != 0xFFFFFFFFu) {
+            void* node = ext_0080D220(ctx, lift_field<void*>(state, 0x00), key);
+            if (node != nullptr) {
+                void* cloned = ext_0085BF70(lift_field<void*>(node, 0x04));
+                uint32_t res = ext_00859E00(cloned, lift_field<uint32_t>(node, 0x08), 2);
+                if (res != 0) return res;
+                res = ext_0085BEC0(lift_field<void*>(state, 0x04), node);
+                if (res != 0) return res;
+                res = ext_0080CCE0(ctx, cloned, lift_field<uint32_t>(node, 0x0C));
+                if (res != 0) return res;
+                ext_00859A90(cloned);
+            }
+        }
+        return 0;
+    }
+
+    if (mode == 1) {
+        uint32_t flags = lift_field<uint32_t>(state, 0x10);
+        if ((flags & 1u) == 0) {
+            void* cur = lift_field<void*>(state, 0x00);
+            void* alt = lift_field<void*>(cur, 0x28);
+            if (alt != nullptr) {
+                lift_field<void*>(state, 0x00) = alt;
+                cur = alt;
+            }
+            while (lift_field<void*>(cur, 0x24) != nullptr) {
+                cur = lift_field<void*>(cur, 0x24);
+                lift_field<void*>(state, 0x00) = cur;
+            }
+        }
+        lift_field<uint32_t>(state, 0x10) = flags & ~1u;
+        return 0;
+    }
+
+    if (mode != 0) {
+        return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx));
+    }
+
+    lift_field<uint32_t>(state, 0x10) = lift_field<uint32_t>(state, 0x10) | 1u;
+    void* found_node = ext_0080D220(ctx, lift_field<void*>(state, 0x00), lift_field<uint32_t>(desc, 0x08));
+
+    if (found_node != nullptr && lift_field<void*>(desc, 0x60) != nullptr) {
+        LocalCallbackCtx cb_ctx;
+        cb_ctx.flags = 0x10020;
+        void* head = lift_field<void*>(state, 0x00);
+        cb_ctx.stream = ext_0085BF70(lift_field<void*>(head, 0x04));
+        if (cb_ctx.stream == nullptr) {
+            return 0x0C;
+        }
+        cb_ctx.f08 = lift_field<uint32_t>(head, 0x08);
+        cb_ctx.f0C = lift_field<uint32_t>(head, 0x0C);
+        cb_ctx.f10 = lift_field<uint32_t>(head, 0x10);
+        cb_ctx.f14 = lift_field<uint32_t>(head, 0x14);
+
+        uint32_t cb_count = lift_field<uint32_t>(desc, 0x5C);
+        uint32_t* cb_indices = lift_field<uint32_t*>(desc, 0x60);
+        for (uint32_t i = 0; i < cb_count; ++i) {
+            uint8_t* meta_cur = lift_field<uint8_t*>(ctx, 0x04);
+            uint8_t* entry = lift_field<uint8_t*>(meta_cur, 0x14) + (cb_indices[i] << 4);
+            void* cb_obj = lift_field<void*>(entry, 0x0C);
+            uint32_t arg_count = lift_field<uint32_t>(entry, 0x04);
+            cb_ctx.count = arg_count;
+            if (arg_count > 0) {
+                cb_ctx.items = static_cast<uint32_t*>(ext_008596E0(arg_count * 4));
+                uint32_t* raw_items = lift_field<uint32_t*>(entry, 0x08);
+                for (uint32_t j = 0; j < arg_count; ++j) {
+                    uint32_t kind = raw_items[2 * j];
+                    uint32_t val = raw_items[2 * j + 1];
+                    if (kind == 1) {
+                        uint8_t* base18 = lift_field<uint8_t*>(lift_field<void*>(ctx, 0x04), 0x18);
+                        cb_ctx.items[j] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base18 + val * 8));
+                    } else if (kind == 2) {
+                        uint8_t* base10 = lift_field<uint8_t*>(lift_field<void*>(ctx, 0x04), 0x10);
+                        uint32_t off = lift_field<uint32_t>(base10 + val * 0x64, 0x30);
+                        cb_ctx.items[j] = off + lift_field<uint32_t>(ctx, 0x10);
+                    }
+                }
+            } else {
+                cb_ctx.items = nullptr;
+            }
+            using cb_fn_t = uint32_t (*)(LocalCallbackCtx*);
+            cb_fn_t fn = lift_field<cb_fn_t>(cb_obj, 0x04);
+            uint32_t res = fn(&cb_ctx);
+            if (res != 0) return res;
+            if (cb_ctx.items != nullptr) {
+                ext_00859730(cb_ctx.items);
+            }
+        }
+        ext_00859A90(cb_ctx.stream);
+    }
+
+    uint8_t depth = lift_field<uint8_t>(desc, 0x28);
+    if (depth > 0) {
+        void* chain_end = nullptr;
+        uint8_t* key_ptr = lift_field<uint8_t*>(ctx, 0x10) + lift_field<uint32_t>(desc, 0x30);
+        uint32_t count = ext_0085BF40(lift_field<void*>(state, 0x04), key_ptr);
+        if (count > 0) {
+            void* head_ptr = lift_field<void*>(lift_field<uint8_t*>(ctx, 0x10), lift_field<uint32_t>(desc, 0x30));
+            chain_end = ext_0080C6A0(head_ptr, depth);
+        }
+        if (found_node == nullptr) {
+            lift_field<uint32_t>(lift_field<uint8_t*>(ctx, 0x10), lift_field<uint32_t>(desc, 0x30)) = 0;
+            return 0x7D1;
+        }
+        uint32_t elem_size = lift_field<uint32_t>(desc, 0x38);
+        uint32_t new_count = count + 1;
+        void* mem = ext_008596F0(chain_end, elem_size * new_count);
+        if (mem == nullptr) {
+            return 0x0C;
+        }
+        if (count > 0) {
+            void** link = static_cast<void**>(ext_0080C6A0(lift_field<uint8_t*>(ctx, 0x10) + lift_field<uint32_t>(desc, 0x30), static_cast<uint32_t>(depth) - 1));
+            *link = mem;
+        } else {
+            lift_field<void*>(lift_field<uint8_t*>(ctx, 0x10), lift_field<uint32_t>(desc, 0x30)) = mem;
+            uint32_t res = ext_0080C6D0(mem, depth);
+            if (res != 0) return res;
+        }
+        uint32_t res = ext_0085BEC0(lift_field<void*>(state, 0x04), lift_field<uint8_t*>(ctx, 0x10) + lift_field<uint32_t>(desc, 0x30));
+        if (res != 0) return res;
+
+        lift_field<uint8_t*>(ctx, 0x10) = static_cast<uint8_t*>(mem) + elem_size * count;
+
+        if ((lift_field<uint32_t>(desc, 0x04) & 0x2000u) != 0) {
+            uint32_t target_idx = lift_field<uint32_t>(desc, 0x48);
+            uint8_t* base10 = lift_field<uint8_t*>(lift_field<void*>(ctx, 0x04), 0x10);
+            uint8_t* target_desc = base10 + target_idx * 0x64;
+            uint8_t* target = lift_field<uint8_t*>(lift_field<void*>(ctx, 0x00), 0x10) + lift_field<uint32_t>(target_desc, 0x30);
+            uint32_t target_size = lift_field<uint32_t>(target_desc, 0x34);
+            switch (target_size) {
+                case 1: *reinterpret_cast<uint8_t*>(target) = static_cast<uint8_t>(new_count); break;
+                case 2: *reinterpret_cast<uint16_t*>(target) = static_cast<uint16_t>(new_count); break;
+                case 4: *reinterpret_cast<uint32_t*>(target) = new_count; break;
+                case 8: *reinterpret_cast<uint64_t*>(target) = static_cast<uint64_t>(new_count); break;
+                default: break;
+            }
+        }
+    } else {
+        uint8_t* p = lift_field<uint8_t*>(ctx, 0x10);
+        if (p == nullptr) {
+            p = static_cast<uint8_t*>(ext_008596E0(lift_field<uint32_t>(desc, 0x34)));
+            lift_field<uint8_t*>(ctx, 0x10) = p;
+            if (p == nullptr) {
+                return 0x0C;
+            }
+        } else {
+            lift_field<uint8_t*>(ctx, 0x10) = p + lift_field<uint32_t>(desc, 0x30);
+        }
+    }
+
+    if (found_node == nullptr) {
+        return 0x7D1;
+    }
+    uint32_t res = ext_0085BEC0(lift_field<void*>(state, 0x04), found_node);
+    if (res != 0) return res;
+    lift_field<void*>(state, 0x00) = lift_field<void*>(found_node, 0x20);
+    if ((lift_field<uint32_t>(desc, 0x04) & 0x800u) != 0 && lift_field<uint32_t>(found_node, 0x1C) != 0) {
+        return 0x7D0;
+    }
+    return 0;
+}
+} // namespace lift_0080D270
