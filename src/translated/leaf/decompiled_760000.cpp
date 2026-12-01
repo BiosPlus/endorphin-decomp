@@ -1423,3 +1423,47 @@ bool fn_00760070(void* self, void* obj) {
     return true;
 }
 } // namespace lift_00760070
+
+// [0x007668D0] sub_007668D0 (38 bytes)
+namespace lift_007668D0 {
+extern uint32_t ext_0079EC50(uint32_t arg0, uint32_t arg1);
+
+// @name Unknown::openPackedFileAndTestArg_007668D0
+// @class Unknown
+// @summary Calls PackedFile::openOrReuse(arg, 0x00AAB934), stores the result at this+0xB8, and returns whether arg is non-zero.
+// @field Unknown +0xB8 uint32_t field_0xB8
+bool fn_007668D0(void* self, uint32_t arg) {
+    lift_field<uint32_t>(self, 0xB8) = ext_0079EC50(arg, 0x00AAB934u);
+    return arg != 0;
+}
+} // namespace lift_007668D0
+
+// [0x00761120] sub_00761120 (136 bytes)
+namespace lift_00761120 {
+// Known callee 0x007279A0: Unknown::writeString_007279A0 (Writes a string to the output stream in text or binary mode, updating line column/chunk stats and checking for stream errors.)
+extern uint32_t ext_007279A0(void* self, const char* text);
+extern const char mem_00AAE384[];
+extern const char mem_00AAE374[];
+extern const char mem_00AAE368[];
+extern const char mem_00AAE360[];
+extern const char mem_00AAEB44[];
+
+// @name Unknown::writeSelectedString_00761120
+// @class Unknown
+// @summary Selects one of five string constants by index (0..4, others return 1 without output) and writes it through the stream object at +0xAC (+4 subobject).
+// @field Unknown +0xAC void* field_0xAC
+uint8_t fn_00761120(void* self, uint32_t index) {
+    const char* text = nullptr;
+    switch (index) {
+        case 0: text = mem_00AAE384; break;
+        case 1: text = mem_00AAE374; break;
+        case 2: text = mem_00AAE368; break;
+        case 3: text = mem_00AAE360; break;
+        case 4: text = mem_00AAEB44; break;
+        default: return 1;
+    }
+    void* stream = lift_field<void*>(self, 0xAC);
+    ext_007279A0(static_cast<char*>(stream) + 4, text);
+    return 1;
+}
+} // namespace lift_00761120
