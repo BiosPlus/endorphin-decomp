@@ -9405,3 +9405,34 @@ void __thiscall fn_00485700(void* self) {
     }
 }
 } // namespace lift_00485700
+
+// [0x004875A0]
+namespace lift_004875A0 {
+// @name Matrix4x4::multiply
+// @class Matrix4x4
+// @summary Multiplies this 4x4 matrix by another 4x4 matrix and writes the result to out.
+// @field Matrix4x4 +0x00 float[16] m
+
+float* __thiscall sub_004875A0(const float* self, float* out, const float* rhs) {
+    float b[16];
+    for (int i = 0; i < 16; ++i) {
+        b[i] = rhs[i];
+    }
+
+    for (int row = 0; row < 4; ++row) {
+        const float a0 = self[row * 4 + 0];
+        const float a1 = self[row * 4 + 1];
+        const float a2 = self[row * 4 + 2];
+        const float a3 = self[row * 4 + 3];
+        for (int col = 0; col < 4; ++col) {
+            out[row * 4 + col] =
+                a0 * b[0 + col] +
+                a1 * b[4 + col] +
+                a2 * b[8 + col] +
+                a3 * b[12 + col];
+        }
+    }
+
+    return out;
+}
+} // namespace lift_004875A0
