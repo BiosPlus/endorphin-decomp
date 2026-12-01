@@ -6746,6 +6746,8 @@ extern int mem_00925698;
 extern int mem_009255DC;
 // Default key-name std::string object.
 extern int mem_00ACDAB0;
+// _ThrowInfo for the exception type constructed on the error path.
+extern int mem_009D3748;
 
 // @name Unknown::buildAcceleratorTable_00428130
 // @class Unknown
@@ -6801,7 +6803,7 @@ bool fn_00428130(void* self, const void* name) {
     if (rec == nullptr) {
         void* guard = ext_00420600(scratch);
         void* exc = ext_0041FF30(key, guard);
-        ext_006A6DD2(exc, &mem_00925134);
+        ext_006A6DD2(exc, &mem_009D3748);
         return true;
     }
 
