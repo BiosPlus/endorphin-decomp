@@ -5024,3 +5024,64 @@ void* __thiscall fn_005B5810(void* self, uint32_t selector, const float* vec) {
     return self;
 }
 } // namespace lift_005B5810
+
+// [0x005B58C0]
+namespace lift_005B58C0 {
+// Callee: setVtable_0093BFB4 (ext_00661980) stores vtable 0x0093BFB4 at self+0x00; the value is then overwritten below.
+extern void __thiscall ext_00661980(void* self);
+// Callee: Unknown::replaceKindObject_005B5380 (ext_005B5380), thiscall with one stack argument (selector).
+extern void* __thiscall ext_005B5380(void* self, std::uint32_t selector);
+// Import slot holding the address of MSVCP80 std::basic_string<char>::basic_string().
+extern uint32_t mem_00924FE8;
+
+// @name Unknown::ctorWithFloats_005B58C0
+// @class Unknown
+// @summary Constructs the object: sets vtable 0x0095F88C and flag +0x04, stores kind at +0x08, zeroes +0x0C, default-constructs std::string at +0x28, replaces the owned object at +0x0C via ext_005B5380(kind), sets flag +0x44, copies up to 6 float values from the trailing doubles into +0x10.. zero-padding the remaining slots, clears +0x48, and returns self.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x04 uint8_t flag
+// @field Unknown +0x08 uint32_t kind
+// @field Unknown +0x0C void* owned_obj
+// @field Unknown +0x10 float field_0x10
+// @field Unknown +0x14 float field_0x14
+// @field Unknown +0x18 float field_0x18
+// @field Unknown +0x1C float field_0x1c
+// @field Unknown +0x20 float field_0x20
+// @field Unknown +0x24 float field_0x24
+// @field Unknown +0x28 uint8_t field_0x28
+// @field Unknown +0x44 uint8_t field_0x44
+// @field Unknown +0x48 uint32_t field_0x48
+void* fn_005B58C0(void* self, std::uint32_t kind, std::int32_t count, ...) {
+    // Virtual-style init call, then the object's vtable is set to 0x0095F88C.
+    ext_00661980(self);
+    lift_field<uint8_t>(self, 0x04) = 1;
+    lift_field<uint32_t>(self, 0x00) = 0x0095F88C;
+    lift_field<void*>(self, 0x0C) = nullptr;
+
+    // std::string default ctor on self+0x28, invoked through the import slot.
+    using StrCtorFn = void(__thiscall*)(void* thisObj);
+    void* strObj = static_cast<std::uint8_t*>(self) + 0x28;
+    auto strCtor = reinterpret_cast<StrCtorFn>(static_cast<uintptr_t>(mem_00924FE8));
+    strCtor(strObj);
+
+    lift_field<std::uint32_t>(self, 0x08) = kind;
+    ext_005B5380(self, kind);
+    lift_field<uint8_t>(self, 0x44) = 1;
+
+    // Copy `count` trailing double arguments as floats into self+0x10.
+    va_list ap;
+    va_start(ap, count);
+    for (std::int32_t i = 0; i < count; ++i) {
+        lift_field<float>(self, 0x10 + 4 * static_cast<ptrdiff_t>(i)) =
+            static_cast<float>(va_arg(ap, double));
+    }
+    va_end(ap);
+
+    // Zero-fill the remaining float slots up to index 6.
+    for (std::int32_t i = count; i < 6; ++i) {
+        lift_field<float>(self, 0x10 + 4 * static_cast<ptrdiff_t>(i)) = 0.0f;
+    }
+
+    lift_field<std::uint32_t>(self, 0x48) = 0;
+    return self;
+}
+} // namespace lift_005B58C0
