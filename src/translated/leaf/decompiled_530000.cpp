@@ -5735,3 +5735,67 @@ void __thiscall fn_0053A050(void* self, float arg1, float arg2, int32_t arg3, in
     (void)ext_0067C170(ref, static_cast<uint8_t*>(self) + 0x28, &lift_field<float>(self, 0x24), d);
 }
 } // namespace lift_0053A050
+
+// [0x0053A4B0]
+namespace lift_0053A4B0 {
+extern void ext_00532B60();
+extern void ext_0063E000();
+extern void ext_0063E012();
+extern void ext_0063E00C();
+extern void ext_0053A050();
+extern char mem_0095526C[];
+
+// @name Unknown::ctor_0053A4B0
+// @class Unknown
+// @summary Base-initialises the object, installs vtable 0x0095526C, zeroes the float/dword fields, creates a GLU quadric (GLU_FILL, GLU_SMOOTH normals) stored at +0x14, then builds a helix with radius 1.0 and height 1.0 (10 x 10 points).
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x14 void* quadric
+// @field Unknown +0x28 float field_0x28
+// @field Unknown +0x2c float field_0x2c
+// @field Unknown +0x30 float field_0x30
+// @field Unknown +0x38 uint32_t field_0x38
+// @field Unknown +0x3c uint32_t field_0x3c
+// @field Unknown +0x40 uint32_t field_0x40
+
+using BaseInitFn = void(__cdecl*)(void* self);
+using GluNewQuadricFn = void*(__stdcall*)();
+using GluQuadricDrawStyleFn = void(__stdcall*)(void* quadric, unsigned int style);
+using GluQuadricNormalsFn = void(__stdcall*)(void* quadric, unsigned int normals);
+using HelixBuildFn = void(__thiscall*)(void* self, float height, float radius, uint32_t a, uint32_t b);
+
+static constexpr unsigned int GLU_FILL = 100012;    // 0x000186AC
+static constexpr unsigned int GLU_SMOOTH = 100000;  // 0x000186A0
+static constexpr uint32_t kVtableUnknown = 0x0095526C;
+
+void* __fastcall fn_0053A4B0(void* self) {
+    // Base initialisation (ext_00532B60 takes self as a stack argument).
+    reinterpret_cast<BaseInitFn>(reinterpret_cast<void*>(&ext_00532B60))(self);
+
+    // Zero the float fields and dword fields.
+    lift_field<float>(self, 0x30) = 0.0f;
+    lift_field<float>(self, 0x2c) = 0.0f;
+    lift_field<float>(self, 0x28) = 0.0f;
+    lift_field<uint32_t>(self, 0x38) = 0u;
+    lift_field<uint32_t>(self, 0x3c) = 0u;
+    lift_field<uint32_t>(self, 0x40) = 0u;
+
+    // Install the vtable (mem_0095526C).
+    lift_field<uint32_t>(self, 0x00) = kVtableUnknown;
+
+    // quadric = gluNewQuadric(); self->quadric (+0x14)
+    void* quadric = reinterpret_cast<GluNewQuadricFn>(reinterpret_cast<void*>(&ext_0063E000))();
+    lift_field<void*>(self, 0x14) = quadric;
+
+    // gluQuadricDrawStyle(quadric, GLU_FILL);
+    reinterpret_cast<GluQuadricDrawStyleFn>(reinterpret_cast<void*>(&ext_0063E012))(quadric, GLU_FILL);
+
+    // gluQuadricNormals(quadric, GLU_SMOOTH);
+    quadric = lift_field<void*>(self, 0x14);
+    reinterpret_cast<GluQuadricNormalsFn>(reinterpret_cast<void*>(&ext_0063E00C))(quadric, GLU_SMOOTH);
+
+    // Build the helix: height = 1.0, radius = 1.0, 10 x 10 points (thiscall, ecx = self).
+    reinterpret_cast<HelixBuildFn>(reinterpret_cast<void*>(&ext_0053A050))(self, 1.0f, 1.0f, 10u, 10u);
+
+    return self;
+}
+} // namespace lift_0053A4B0
