@@ -731,6 +731,7 @@ struct Self_Fields {
     // +0x458 std::string              field_0x458  (evidence: 0x005947B0, 0x0059DDA0, 0x005A8C70)
     // +0x46C void*                    scratchString  (evidence: 0x00570460)
     // +0x470 void*                    field_0x470  (evidence: 0x0055DF80, 0x0055E050)
+    // +0x47C void*                    lookupTable  (evidence: 0x0056E1C0)
     // +0x490 void*                    field_0x490  (evidence: 0x005A5AD0)
     // +0x498 uint32_t                 field_0x498  (evidence: 0x00424320)
     // +0x4A4 void*                    vec_4A4_begin  (evidence: 0x00408470)

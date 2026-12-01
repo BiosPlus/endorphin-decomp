@@ -7279,3 +7279,92 @@ void __thiscall fn_00563FE0(void* self, void* target, void* model) {
     }
 }
 } // namespace lift_00563FE0
+
+// [0x0056E1C0]
+namespace lift_0056E1C0 {
+extern void* __cdecl ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
+extern void __thiscall ext_00555D70(void* self, const void* vec, void* obj, uint32_t flags, uint32_t param4, void* param5);
+extern int* __cdecl ext_0056DBE0(void);
+extern void* __thiscall ext_0041FF30(void* self, const void* arg1, const void* arg2);
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
+extern void(__cdecl* mem_00925134)(void);
+extern void*(__thiscall* mem_009250F0)(void* stream, float* value);
+
+// @name readTransformHierarchyFromStream
+// @summary Reads float values from a stream into a named transform entry, applies it to an object, and recurses over child objects.
+// @field Self +0x47C void* lookupTable
+// @field Entry +0x04 void* vecFirst
+// @field Entry +0x08 void* vecLast
+// @field Obj +0x1D4 void* childrenFirst
+// @field Obj +0x1D8 void* childrenLast
+void __thiscall fn_0056E1C0(void* self, void* obj, void* stream, uint32_t param) {
+    if (ext_006A6E9E(obj, 0, reinterpret_cast<void*>(0x00A2FBBC), reinterpret_cast<void*>(0x00A36694), 0) != nullptr) {
+        return;
+    }
+
+    typedef void*(__thiscall * GetNameFn)(void*);
+    GetNameFn getName = reinterpret_cast<GetNameFn>((*reinterpret_cast<void***>(obj))[0x24 / sizeof(void*)]);
+    void* name = getName(obj);
+
+    uint8_t* lookup = reinterpret_cast<uint8_t*>(self) + 0x47C;
+    typedef void*(__thiscall * LookupFn)(void*, void*);
+    LookupFn lookupFn = reinterpret_cast<LookupFn>((*reinterpret_cast<void***>(lookup))[0]);
+    uint8_t* entry = reinterpret_cast<uint8_t*>(lookupFn(lookup, name));
+
+    if (entry == nullptr) {
+        int* lit = ext_0056DBE0();
+        uint8_t exc[0x40];
+        ext_0041FF30(exc, lit, name);
+        ext_006A6DD2(exc, reinterpret_cast<void*>(0x009D3748));
+        return;
+    }
+
+    uint8_t* it = *reinterpret_cast<uint8_t**>(entry + 0x04);
+    if (it > *reinterpret_cast<uint8_t**>(entry + 0x08)) {
+        mem_00925134();
+    }
+    for (;;) {
+        uint8_t* end = *reinterpret_cast<uint8_t**>(entry + 0x08);
+        if (*reinterpret_cast<uint8_t**>(entry + 0x04) > end) {
+            mem_00925134();
+        }
+        if (it == end) {
+            break;
+        }
+        if (it >= *reinterpret_cast<uint8_t**>(entry + 0x08)) {
+            mem_00925134();
+        }
+        mem_009250F0(stream, reinterpret_cast<float*>(it + 0x04));
+        if (it >= *reinterpret_cast<uint8_t**>(entry + 0x08)) {
+            mem_00925134();
+        }
+        it += 0x08;
+    }
+
+    ext_00555D70(self, entry, obj, 2, param, nullptr);
+
+    uint8_t* objBytes = reinterpret_cast<uint8_t*>(obj);
+    uint8_t* childIt = *reinterpret_cast<uint8_t**>(objBytes + 0x1D4);
+    if (childIt > *reinterpret_cast<uint8_t**>(objBytes + 0x1D8)) {
+        mem_00925134();
+    }
+    for (;;) {
+        uint8_t* childEnd = *reinterpret_cast<uint8_t**>(objBytes + 0x1D8);
+        if (*reinterpret_cast<uint8_t**>(objBytes + 0x1D4) > childEnd) {
+            mem_00925134();
+        }
+        if (childIt == childEnd) {
+            break;
+        }
+        if (childIt >= *reinterpret_cast<uint8_t**>(objBytes + 0x1D8)) {
+            mem_00925134();
+        }
+        void* child = *reinterpret_cast<void**>(childIt);
+        fn_0056E1C0(self, child, stream, param);
+        if (childIt >= *reinterpret_cast<uint8_t**>(objBytes + 0x1D8)) {
+            mem_00925134();
+        }
+        childIt += 0x04;
+    }
+}
+} // namespace lift_0056E1C0
