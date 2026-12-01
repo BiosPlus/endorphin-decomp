@@ -7958,3 +7958,147 @@ void __thiscall fn_00428560(void* self, uint8_t* arg1, void* arg2) {
     }
 }
 } // namespace lift_00428560
+
+// [0x00422E20]
+namespace lift_00422E20 {
+extern void __thiscall ext_006A5FC2(void* self, std::uint32_t id, std::uint32_t arg3);
+extern void __thiscall ext_006A5C6E(void* self);
+extern void __thiscall ext_0045BBF0(void* self);
+extern void __thiscall ext_00422CE0(void* self, std::uint32_t value);
+
+extern void* mem_00924FE8;          // MSVCP80 basic_string default ctor (IAT slot)
+extern void* mem_00924494;          // MFC80 ord_297 (IAT slot)
+extern void* mem_009242F0;          // MFC80 ord_304 (IAT slot)
+extern void* mem_009242FC;          // MFC80 ord_310 (IAT slot)
+extern const char mem_00928B5D[];   // empty-string literal passed to ord_304
+
+namespace {
+
+using StringDefaultCtorFn = void(__thiscall*)(void* thisPtr);
+using MfcOrd297Fn = void(__thiscall*)(void* thisPtr, std::uint32_t arg);
+using MfcOrd304Fn = void(__thiscall*)(void* thisPtr, const char* s);
+using MfcOrd310Fn = void(__thiscall*)(void* thisPtr);
+
+inline void call_string_default_ctor(void* thisPtr) {
+    (*reinterpret_cast<StringDefaultCtorFn*>(&mem_00924FE8))(thisPtr);
+}
+
+inline void call_mfc_ord297(void* thisPtr, std::uint32_t arg) {
+    (*reinterpret_cast<MfcOrd297Fn*>(&mem_00924494))(thisPtr, arg);
+}
+
+inline void call_mfc_ord304(void* thisPtr, const char* s) {
+    (*reinterpret_cast<MfcOrd304Fn*>(&mem_009242F0))(thisPtr, s);
+}
+
+inline void call_mfc_ord310(void* thisPtr) {
+    (*reinterpret_cast<MfcOrd310Fn*>(&mem_009242FC))(thisPtr);
+}
+
+inline void* sub_at(void* base, std::uintptr_t off) {
+    return &lift_field<std::uint8_t>(base, static_cast<ptrdiff_t>(off));
+}
+
+inline void construct_subobject(void* self, std::uintptr_t off, std::uint32_t vfptr) {
+    ext_006A5C6E(sub_at(self, off));
+    lift_field<std::uint32_t>(self, static_cast<ptrdiff_t>(off)) = vfptr;
+}
+
+struct SubobjectSlot {
+    std::uintptr_t offset;
+    std::uint32_t vfptr;
+};
+
+constexpr SubobjectSlot kSubobjectSlots[] = {
+    {0x0DC, 0x00929B6Cu},
+    {0x130, 0x00929CB4u},
+    {0x184, 0x00929CB4u},
+    {0x1D8, 0x00929E0Cu},
+    {0x22C, 0x00929CB4u},
+    {0x280, 0x00929CB4u},
+    {0x2D4, 0x00929E0Cu},
+    {0x328, 0x00929E0Cu},
+    {0x37C, 0x00929E0Cu},
+    {0x3D0, 0x009287E4u},
+    {0x424, 0x009287E4u},
+    {0x478, 0x009287E4u},
+    {0x4CC, 0x009287E4u},
+    {0x520, 0x009287E4u},
+    {0x574, 0x00929E0Cu},
+    {0x5C8, 0x00929E0Cu},
+    {0x61C, 0x009287E4u},
+    {0x670, 0x009287E4u},
+    {0x6C4, 0x009287E4u},
+    {0x718, 0x009287E4u},
+    {0x76C, 0x009287E4u},
+    {0x7C0, 0x00929E0Cu},
+    {0x814, 0x00929E0Cu},
+    {0x868, 0x00929E0Cu},
+    {0x8BC, 0x00929E0Cu},
+    {0x910, 0x009287E4u},
+    {0x964, 0x00929CB4u},
+    {0x9B8, 0x00929CB4u},
+    {0xA0C, 0x00929CB4u},
+    {0xA60, 0x009287E4u},
+    {0xAB4, 0x009287E4u},
+    {0xB08, 0x00929CB4u},
+    {0xB5C, 0x00929E0Cu},
+};
+
+}  // namespace
+
+// @name Unknown::construct_00422E20
+// @class Unknown
+// @summary Constructor: stamps vfptr 0x92EB14, initializes two std::strings, MFC80 subobjects at +0xBC..+0xD0, 33 embedded MFC80 subobjects (+0xDC..+0xB5C), subobject at +0xBB0, and subobject at +0xC0C; forwards arg1 to 0x00422CE0; returns this.
+// @field Unknown +0x00 std::uint32_t vfptr
+// @field Unknown +0x7C std::uint8_t field_0x7C
+// @field Unknown +0x7D std::uint8_t field_0x7D
+// @field Unknown +0x80 std::uint32_t field_0x80
+// @field Unknown +0x84 std::string str_0x84
+// @field Unknown +0xA0 std::string str_0xA0
+// @field Unknown +0xBC std::uint8_t subobj_0xBC
+// @field Unknown +0xC0 std::uint8_t subobj_0xC0
+// @field Unknown +0xC4 std::uint8_t subobj_0xC4
+// @field Unknown +0xC8 std::uint8_t subobj_0xC8
+// @field Unknown +0xCC std::uint8_t subobj_0xCC
+// @field Unknown +0xD0 std::uint8_t subobj_0xD0
+// @field Unknown +0xD4 std::uint32_t field_0xD4
+// @field Unknown +0xD8 std::uint32_t field_0xD8
+// @field Unknown +0xBB0 std::uint8_t subobj_0xBB0
+// @field Unknown +0xC0C std::uint32_t subobj_0xC0C_vfptr
+extern void* __thiscall fn_00422E20(
+    void* self,
+    std::uint32_t arg1,
+    std::uint32_t arg2,
+    std::uint32_t arg3) {
+    ext_006A5FC2(self, 0x207u, arg3);
+
+    lift_field<std::uint32_t>(self, 0x00) = 0x0092EB14u;
+    lift_field<std::uint8_t>(self, 0x7C) = 0;
+    lift_field<std::uint8_t>(self, 0x7D) = 0;
+    lift_field<std::uint32_t>(self, 0x80) = 0;
+
+    call_string_default_ctor(sub_at(self, 0x84));
+    call_string_default_ctor(sub_at(self, 0xA0));
+
+    call_mfc_ord297(sub_at(self, 0xBC), arg2);
+    call_mfc_ord304(sub_at(self, 0xC0), mem_00928B5D);
+    call_mfc_ord310(sub_at(self, 0xC4));
+    call_mfc_ord310(sub_at(self, 0xC8));
+    call_mfc_ord310(sub_at(self, 0xCC));
+    call_mfc_ord310(sub_at(self, 0xD0));
+
+    lift_field<std::uint32_t>(self, 0xD8) = 0;
+    lift_field<std::uint32_t>(self, 0xD4) = 0x0092A5D4u;
+
+    for (const auto& slot : kSubobjectSlots) {
+        construct_subobject(self, slot.offset, slot.vfptr);
+    }
+
+    ext_0045BBF0(sub_at(self, 0xBB0));
+    construct_subobject(self, 0xC0C, 0x009287E4u);
+
+    ext_00422CE0(self, arg1);
+    return self;
+}
+} // namespace lift_00422E20
