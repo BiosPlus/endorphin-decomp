@@ -4878,3 +4878,94 @@ void fn_008659D0(uint8_t* buf, uint32_t len) {
     std::memcpy(buf, blk, 8);
 }
 } // namespace lift_008659D0
+
+// [0x008689F0]
+namespace lift_008689F0 {
+// @name aesEncryptBlock
+// @summary Encrypts a 16-byte block using AES T-tables and round keys.
+
+
+extern const uint32_t mem_00ac0780[];
+extern const uint32_t mem_00ac0b80[];
+extern const uint32_t mem_00ac0f80[];
+extern const uint32_t mem_00ac1380[];
+
+static inline void aes_t_round(uint32_t s0, uint32_t s1, uint32_t s2, uint32_t s3, uint32_t* out) {
+    out[0] = mem_00ac0780[s0 & 0xff] ^
+             mem_00ac0b80[(s1 >> 8) & 0xff] ^
+             mem_00ac0f80[(s2 >> 16) & 0xff] ^
+             mem_00ac1380[(s3 >> 24) & 0xff];
+    out[1] = mem_00ac0780[s1 & 0xff] ^
+             mem_00ac0b80[(s2 >> 8) & 0xff] ^
+             mem_00ac0f80[(s3 >> 16) & 0xff] ^
+             mem_00ac1380[(s0 >> 24) & 0xff];
+    out[2] = mem_00ac0780[s2 & 0xff] ^
+             mem_00ac0b80[(s3 >> 8) & 0xff] ^
+             mem_00ac0f80[(s0 >> 16) & 0xff] ^
+             mem_00ac1380[(s1 >> 24) & 0xff];
+    out[3] = mem_00ac0780[s3 & 0xff] ^
+             mem_00ac0b80[(s0 >> 8) & 0xff] ^
+             mem_00ac0f80[(s1 >> 16) & 0xff] ^
+             mem_00ac1380[(s2 >> 24) & 0xff];
+}
+
+int32_t sub_008689F0(const uint32_t* in, uint32_t* out, const uint32_t* round_keys, int32_t rounds) {
+    uint32_t s0 = in[0] ^ round_keys[0];
+    uint32_t s1 = in[1] ^ round_keys[1];
+    uint32_t s2 = in[2] ^ round_keys[2];
+    uint32_t s3 = in[3] ^ round_keys[3];
+
+    aes_t_round(s0, s1, s2, s3, out);
+
+    int32_t rem = rounds - 1;
+    if (rem > 1) {
+        const uint32_t* rk = round_keys + 4;
+        int32_t count = rem - 1;
+        do {
+            s0 = out[0] ^ rk[0];
+            s1 = out[1] ^ rk[1];
+            s2 = out[2] ^ rk[2];
+            s3 = out[3] ^ rk[3];
+            aes_t_round(s0, s1, s2, s3, out);
+            rk += 4;
+            count--;
+        } while (count != 0);
+    }
+
+    const uint32_t* final_rk = round_keys + rounds * 4;
+    s0 = out[0] ^ final_rk[-4];
+    s1 = out[1] ^ final_rk[-3];
+    s2 = out[2] ^ final_rk[-2];
+    s3 = out[3] ^ final_rk[-1];
+
+    const uint8_t* sbox_base = reinterpret_cast<const uint8_t*>(mem_00ac0780);
+    auto sbox = [sbox_base](uint32_t idx) -> uint8_t {
+        return sbox_base[4 * (idx & 0xff) + 1];
+    };
+
+    uint8_t* out_b = reinterpret_cast<uint8_t*>(out);
+    out_b[0]  = sbox(s0);
+    out_b[1]  = sbox(s1 >> 8);
+    out_b[2]  = sbox(s2 >> 16);
+    out_b[3]  = sbox(s3 >> 24);
+    out_b[4]  = sbox(s1);
+    out_b[5]  = sbox(s2 >> 8);
+    out_b[6]  = sbox(s3 >> 16);
+    out_b[7]  = sbox(s0 >> 24);
+    out_b[8]  = sbox(s2);
+    out_b[9]  = sbox(s3 >> 8);
+    out_b[10] = sbox(s0 >> 16);
+    out_b[11] = sbox(s1 >> 24);
+    out_b[12] = sbox(s3);
+    out_b[13] = sbox(s0 >> 8);
+    out_b[14] = sbox(s1 >> 16);
+    out_b[15] = sbox(s2 >> 24);
+
+    out[0] ^= final_rk[0];
+    out[1] ^= final_rk[1];
+    out[2] ^= final_rk[2];
+    out[3] ^= final_rk[3];
+
+    return 0;
+}
+} // namespace lift_008689F0
