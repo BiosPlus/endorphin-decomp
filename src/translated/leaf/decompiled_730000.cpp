@@ -4536,3 +4536,56 @@ extern bool __thiscall fn_0073A380(void* self, void* target) {
     return result;
 }
 } // namespace lift_0073A380
+
+// [0x007318F0]
+namespace lift_007318F0 {
+// @name Unknown::connectPendingNodes_007318F0
+// @class Unknown
+// @summary Flushes the embedded pending string array at +0xB8, connects each entry's children to matching entries by name, and connects any remaining unconnected entries to arg1.
+// @field Unknown +0xB8 uint8_t[4] field_0xB8
+// @field Unknown +0xBC int32_t field_0xBC
+
+
+extern void __thiscall ext_00782F70(void* self);
+extern void* __thiscall ext_00782F00(void* self, uint32_t idx);
+extern int32_t __thiscall ext_006C59E0(void* self);
+extern int32_t __thiscall ext_006C59C0(void* self, uint32_t index);
+extern void* __cdecl ext_006D57D0(void* out, const char* prefix, const char* src);
+extern int32_t __thiscall ext_006E7460(void* self);
+extern uint32_t __thiscall ext_00736C90(void* self, uint32_t key);
+extern uint8_t __thiscall ext_006C27E0(void* self, void* other);
+extern void ext_006B9D70(void);
+extern uint32_t __thiscall ext_006C2720(void* self);
+
+uint8_t __thiscall fn_007318F0(void* self, void* arg1) {
+    void* arr = static_cast<uint8_t*>(self) + 0xB8;
+    ext_00782F70(arr);
+
+    int32_t count = lift_field<int32_t>(self, 0xBC);
+    for (int32_t i = 0; i < count; ++i) {
+        void* entry = *static_cast<void**>(ext_00782F00(arr, static_cast<uint32_t>(i)));
+        int32_t childCount = ext_006C59E0(entry);
+        for (int32_t j = 0; j < childCount; ++j) {
+            int32_t childName = ext_006C59C0(entry, static_cast<uint32_t>(j));
+            uint8_t buf[0x4C];
+            ext_006D57D0(buf, reinterpret_cast<const char*>(0x00AA8704),
+                         reinterpret_cast<const char*>(static_cast<uintptr_t>(childName)));
+            int32_t key = ext_006E7460(buf);
+            uint32_t found = ext_00736C90(self, static_cast<uint32_t>(key));
+            if (found != 0) {
+                ext_006C27E0(entry, reinterpret_cast<void*>(static_cast<uintptr_t>(found)));
+            }
+            ext_006B9D70();
+        }
+    }
+
+    for (int32_t i = 0; i < count; ++i) {
+        void* entry = *static_cast<void**>(ext_00782F00(arr, static_cast<uint32_t>(i)));
+        if (ext_006C2720(entry) == 0) {
+            ext_006C27E0(arg1, entry);
+        }
+    }
+
+    return 1;
+}
+} // namespace lift_007318F0
