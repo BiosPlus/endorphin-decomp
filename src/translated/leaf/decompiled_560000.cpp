@@ -7451,3 +7451,29 @@ void __thiscall fn_0056E8F0(void* self, void* node, void* os) {
     }
 }
 } // namespace lift_0056E8F0
+
+// [0x00565300]
+namespace lift_00565300 {
+// @name XSIImporter::importModelNode
+// @class XSIImporter
+// @summary Imports an XSI model node by formatting its name, classifying IK, and applying transforms.
+
+
+extern void __thiscall ext_00563810(void* self, void* target, void* model);
+extern void __thiscall ext_005638D0(void* self, void* target, void* model);
+extern void __thiscall ext_005647F0(void* self, void* target, void* model);
+extern void __thiscall ext_00563E80(void* self, void* target, void* model);
+extern void __thiscall ext_00563FE0(void* self, void* target, void* model);
+
+void __thiscall fn_00565300(void* self, void* target, void* model) {
+    if (model == nullptr || target == nullptr) {
+        return;
+    }
+
+    ext_00563810(self, target, model);
+    ext_005638D0(self, target, model);
+    ext_005647F0(self, target, model);
+    ext_00563E80(self, target, model);
+    ext_00563FE0(self, target, model);
+}
+} // namespace lift_00565300
