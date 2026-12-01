@@ -6047,3 +6047,79 @@ int fn_0086E880(const uint32_t* arg0, const uint32_t* arg1, uint32_t* arg2) {
     return 0;
 }
 } // namespace lift_0086E880
+
+// [0x0086AB00]
+namespace lift_0086AB00 {
+// @name bigint_modinv
+// @summary Computes the modular multiplicative inverse a^-1 mod b for n-limb unsigned big integers using the extended Euclidean algorithm.
+
+
+extern void ext_0086A2B0(uint32_t* q, uint32_t* r, const uint32_t* u, uint32_t u_len, const uint32_t* v, uint32_t v_len);
+extern void ext_00869FE0(uint32_t* out, const uint32_t* a, const uint32_t* b, uint32_t n);
+
+void sub_0086AB00(uint32_t* out, const uint32_t* a, const uint32_t* b, uint32_t n) {
+    uint32_t t1[130];
+    uint32_t t2[130];
+    uint32_t u[130];
+    uint32_t v[130];
+    uint32_t t3[130];
+    uint32_t r[130];
+    uint32_t q[130];
+    uint32_t prod[260];
+
+    for (uint32_t i = 0; i < n; ++i) {
+        t1[i] = 0;
+        t2[i] = 0;
+        u[i] = a[i];
+        v[i] = b[i];
+    }
+    t1[0] = 1;
+
+    int32_t sign = 1;
+
+    while (true) {
+        bool v_nonzero = false;
+        for (uint32_t i = 0; i < n; ++i) {
+            if (v[i] != 0) {
+                v_nonzero = true;
+                break;
+            }
+        }
+        if (!v_nonzero) {
+            break;
+        }
+
+        ext_0086A2B0(q, r, u, n, v, n);
+        ext_00869FE0(prod, q, t2, n);
+
+        uint32_t carry = 0;
+        for (uint32_t i = 0; i < n; ++i) {
+            uint64_t sum = static_cast<uint64_t>(t1[i]) + prod[i] + carry;
+            t3[i] = static_cast<uint32_t>(sum);
+            carry = static_cast<uint32_t>(sum >> 32);
+        }
+
+        for (uint32_t i = 0; i < n; ++i) {
+            t1[i] = t2[i];
+            t2[i] = t3[i];
+            u[i] = v[i];
+            v[i] = r[i];
+        }
+
+        sign = -sign;
+    }
+
+    if (sign < 0) {
+        uint32_t borrow = 0;
+        for (uint32_t i = 0; i < n; ++i) {
+            uint64_t diff = static_cast<uint64_t>(b[i]) - t1[i] - borrow;
+            out[i] = static_cast<uint32_t>(diff);
+            borrow = (diff >> 63) & 1;
+        }
+    } else {
+        for (uint32_t i = 0; i < n; ++i) {
+            out[i] = t1[i];
+        }
+    }
+}
+} // namespace lift_0086AB00
