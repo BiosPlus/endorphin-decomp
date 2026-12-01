@@ -6686,3 +6686,236 @@ void __thiscall fn_00597060(void* self) {
     }
 }
 } // namespace lift_00597060
+
+// [0x005966C0] sub_005966C0 (754 bytes)
+namespace lift_005966C0 {
+extern void ext_006A6DD2(void);                 // thunk_MSVCR80__CxxThrowException
+extern void ext_005943D0(void* self);           // advance iterator {container, node} to successor (thiscall, ecx=iter)
+extern void* ext_00594310(void* arg);           // FindPredecessorOfFlagged
+extern void* ext_005942F0(void* self);          // findLastBeforeFlaggedLink
+extern void ext_00594830(void* node);           // rotate-left about node (callee cleans stack)
+extern void ext_00594880(void* node);           // rotate-right about node (callee cleans stack)
+extern void ext_006A5C5C(void* ptr);            // operator delete (MFC80 ord_764)
+
+// .rdata/IAT slots used only by the MSVC std::string / exception boilerplate.
+extern int mem_00924FE0;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+extern int mem_009251C4;
+
+static constexpr uint8_t kRbRed = 0;
+static constexpr uint8_t kRbBlack = 1;
+
+static inline void* sub(void* base, uintptr_t off) {
+    return static_cast<char*>(base) + off;
+}
+
+static inline void*& nLeft(void* n)    { return lift_field<void*>(n, 0x00); }
+static inline void*& nParent(void* n)  { return lift_field<void*>(n, 0x04); }
+static inline void*& nRight(void* n)   { return lift_field<void*>(n, 0x08); }
+static inline uint8_t& nColor(void* n) { return lift_field<uint8_t>(n, 0x30); }
+static inline uint8_t& nIsNil(void* n) { return lift_field<uint8_t>(n, 0x31); }
+
+static inline void*& treeHead(void* t)     { return lift_field<void*>(t, 0x04); }
+static inline uint32_t& treeSize(void* t) { return lift_field<uint32_t>(t, 0x08); }
+
+struct RbIter {
+    void* container;
+    void* node;
+};
+
+static void destroyStringElement(void* s) {
+    if (lift_field<uint32_t>(s, 0x14) >= 16) {
+        ext_006A5C5C(lift_field<void*>(s, 0x00));
+    }
+}
+
+// Calls the virtual slot at vtable+0x78 of obj with (obj, arg) (thiscall shape).
+static void callVirtualSlot78(void* obj, void* arg) {
+    void* vtbl = lift_field<void*>(obj, 0x00);
+    void* fn = lift_field<void*>(vtbl, 0x78);
+    reinterpret_cast<void (*)(void*, void*)>(fn)(obj, arg);
+}
+
+// @name RBTree::eraseIteratorNode
+// @class RBTree
+// @summary Erases the node z (held by iterator {iterContainer, z}) from an MSVC-style red-black tree: splices or transplants it out, rebalances colors, frees its key string and value object and the node, decrements tree size, and writes the advanced iterator {container, successor} to *out.
+// @field RBTree +0x04 void* head
+// @field RBTree +0x08 uint32_t size
+// @field RBNode +0x00 void* left
+// @field RBNode +0x04 void* parent
+// @field RBNode +0x08 void* right
+// @field RBNode +0x0C std::string key (0x1C bytes, buffer pointer at +0x00, capacity at +0x14)
+// @field RBNode +0x2C void* valueObj
+// @field RBNode +0x30 uint8_t color (0 = red, 1 = black)
+// @field RBNode +0x31 uint8_t isNil (nonzero for sentinel/head)
+void** fn_005966C0(void* self, void** out, void* iterContainer, void* z) {
+    (void)&mem_00924FE0;
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+    (void)&mem_009251C4;
+
+    if (nIsNil(z) != 0) {
+        ext_006A6DD2();
+    }
+
+    RbIter iter{iterContainer, z};
+    ext_005943D0(&iter);
+    void* s = iter.node;   // successor of z
+
+    void* L = nLeft(z);
+    void* R = nRight(z);
+    void* x = nullptr;     // child that replaces z
+    void* P = nullptr;     // parent of x after the unlink
+    bool splice = false;
+
+    if (nIsNil(L) != 0) {
+        x = R;
+    } else if (nIsNil(R) != 0) {
+        x = L;
+    } else {
+        x = nRight(s);
+        if (s != z) {
+            splice = true;
+        }
+    }
+
+    void* head = treeHead(self);
+
+    if (!splice) {
+        // Transplant z with x.
+        P = nParent(z);
+        if (nIsNil(x) == 0) {
+            nParent(x) = P;
+        }
+        if (nParent(head) == z) {
+            nParent(head) = x;
+        } else if (nLeft(P) == z) {
+            nLeft(P) = x;
+        } else {
+            nRight(P) = x;
+        }
+        if (nLeft(head) == z) {
+            nLeft(head) = (nIsNil(x) == 0) ? ext_00594310(x) : P;
+        }
+        if (nRight(head) == z) {
+            nRight(head) = (nIsNil(x) == 0) ? ext_005942F0(x) : P;
+        }
+    } else {
+        // Successor s replaces z.
+        nParent(L) = s;
+        nLeft(s) = L;
+        if (s == R) {
+            P = s;
+        } else {
+            P = nParent(s);
+            if (nIsNil(x) == 0) {
+                nParent(x) = P;
+            }
+            nLeft(P) = x;
+            nRight(s) = R;
+            nParent(R) = s;
+        }
+        if (nParent(head) == z) {
+            nParent(head) = s;
+        } else {
+            void* zp = nParent(z);
+            if (nLeft(zp) == z) {
+                nLeft(zp) = s;
+            } else {
+                nRight(zp) = s;
+            }
+        }
+        nParent(s) = nParent(z);
+        uint8_t zc = nColor(z);
+        nColor(z) = nColor(s);
+        nColor(s) = zc;
+    }
+
+    // Rebalance when the removed node was black.
+    if (nColor(z) == kRbBlack) {
+        if (x != nParent(head) && nColor(x) == kRbBlack) {
+            for (;;) {
+                if (x == nLeft(P)) {
+                    void* w = nRight(P);
+                    if (nColor(w) == kRbRed) {
+                        nColor(w) = kRbBlack;
+                        nColor(P) = kRbRed;
+                        ext_00594830(P);
+                        w = nRight(P);
+                    }
+                    if (nIsNil(w) == 0) {
+                        if (nColor(nLeft(w)) == kRbBlack && nColor(nRight(w)) == kRbBlack) {
+                            nColor(w) = kRbRed;
+                        } else {
+                            if (nColor(nRight(w)) == kRbBlack) {
+                                nColor(nLeft(w)) = kRbBlack;
+                                nColor(w) = kRbRed;
+                                ext_00594880(w);
+                                w = nRight(P);
+                            }
+                            nColor(w) = nColor(P);
+                            nColor(P) = kRbBlack;
+                            nColor(nRight(w)) = kRbBlack;
+                            ext_00594830(P);
+                            break;
+                        }
+                    }
+                } else {
+                    void* w = nLeft(P);
+                    if (nColor(w) == kRbRed) {
+                        nColor(w) = kRbBlack;
+                        nColor(P) = kRbRed;
+                        ext_00594880(P);
+                        w = nLeft(P);
+                    }
+                    if (nIsNil(w) == 0) {
+                        if (nColor(nRight(w)) == kRbBlack && nColor(nLeft(w)) == kRbBlack) {
+                            nColor(w) = kRbRed;
+                        } else {
+                            if (nColor(nLeft(w)) == kRbBlack) {
+                                nColor(nRight(w)) = kRbBlack;
+                                nColor(w) = kRbRed;
+                                ext_00594830(w);
+                                w = nLeft(P);
+                            }
+                            nColor(w) = nColor(P);
+                            nColor(P) = kRbBlack;
+                            nColor(nLeft(w)) = kRbBlack;
+                            ext_00594880(P);
+                            break;
+                        }
+                    }
+                }
+                // Move up one level.
+                x = P;
+                P = nParent(P);
+                if (x == nParent(head)) {
+                    break;
+                }
+                if (nColor(x) != kRbBlack) {
+                    break;
+                }
+            }
+        }
+        nColor(x) = kRbBlack;
+    }
+
+    // Release the value object (if any), the key string, and the node.
+    void* vobj = lift_field<void*>(z, 0x2C);
+    if (vobj != nullptr) {
+        callVirtualSlot78(vobj, sub(z, 0x28));
+    }
+    destroyStringElement(sub(z, 0x0C));
+    ext_006A5C5C(z);
+
+    uint32_t& count = treeSize(self);
+    if (count != 0) {
+        count -= 1;
+    }
+
+    out[0] = iter.container;
+    out[1] = iter.node;
+    return out;
+}
+} // namespace lift_005966C0
