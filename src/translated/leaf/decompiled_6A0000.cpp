@@ -6444,3 +6444,80 @@ int32_t __thiscall fn_006A5860(void* self, const uint8_t* in, int32_t len, uint8
     return processed + 16;
 }
 } // namespace lift_006A5860
+
+// [0x006A5A30] sub_006A5A30 (556 bytes)
+namespace lift_006A5A30 {
+// Known callee 0x006A5390: AesContext::decryptBlock (Decrypts a 16-byte AES block using T-tables and inverse S-box.)
+extern void ext_006A5390(void* self, const uint8_t* in, uint8_t* out);
+// Callee 0x006A6EF8 is an IAT jump thunk to MSVCR80!memcpy (boilerplate); lifted as std::memcpy.
+
+// @name AesContext::decryptPadded
+// @class AesContext
+// @summary Validates the context (state==0, field_0x08==1), then decrypts len bytes (multiple of 16) from in into out in ECB (mode 0) or CBC (mode 1) and strips PKCS#7-style padding; returns plaintext length, 0 for null/empty input, -1 for bad mode, -5/-6/-7 for state/length errors.
+// @field AesContext +0x00 uint32_t field_0x00
+// @field AesContext +0x04 uint32_t mode
+// @field AesContext +0x08 uint32_t field_0x08
+// @field AesContext +0x0C uint32_t iv0
+// @field AesContext +0x10 uint32_t iv1
+// @field AesContext +0x14 uint32_t iv2
+// @field AesContext +0x18 uint32_t iv3
+int32_t fn_006A5A30(void* self, const uint8_t* in, int32_t len, uint8_t* out) {
+    if (lift_field<uint32_t>(self, 0x00) != 0) return -5;
+    if (lift_field<uint32_t>(self, 0x08) != 1) return -6;
+    if (in == nullptr || len <= 0) return 0;
+    if ((len & 0x0F) != 0) return -7;
+
+    const int32_t nblocks = len >> 4;
+    const uint32_t mode = lift_field<uint32_t>(self, 0x04);
+
+    if (mode == 0) {
+        // ECB: decrypt every block; the last one goes through a temp to check padding.
+        for (int32_t i = 0; i < nblocks - 1; ++i) {
+            ext_006A5390(self, in + 16 * i, out + 16 * i);
+        }
+        uint8_t tmp[16];
+        ext_006A5390(self, in + 16 * (nblocks - 1), tmp);
+        const uint8_t pad = tmp[15];
+        if (pad >= 16) return -7;
+        for (int32_t j = 16 - pad; j < 16; ++j) {
+            if (tmp[j] != pad) return -7;
+        }
+        std::memcpy(out + 16 * (nblocks - 1), tmp, 16 - pad);
+        return 16 * nblocks - pad;
+    }
+
+    if (mode == 1) {
+        // CBC: P_i = D(C_i) ^ C_(i-1), with C_(-1) = IV stored at +0x0C..+0x1B.
+        uint8_t iv[16];
+        std::memcpy(iv, static_cast<uint8_t*>(self) + 0x0C, 16);
+
+        for (int32_t i = 0; i < nblocks - 1; ++i) {
+            uint8_t cin[16];
+            uint8_t t[16];
+            std::memcpy(cin, in + 16 * i, 16);
+            ext_006A5390(self, cin, t);
+            for (int32_t j = 0; j < 16; ++j) {
+                out[16 * i + j] = static_cast<uint8_t>(t[j] ^ iv[j]);
+            }
+            std::memcpy(iv, cin, 16);
+        }
+
+        uint8_t t[16];
+        ext_006A5390(self, in + 16 * (nblocks - 1), t);
+        uint8_t p[16];
+        for (int32_t j = 0; j < 16; ++j) {
+            p[j] = static_cast<uint8_t>(t[j] ^ iv[j]);
+        }
+
+        const uint8_t pad = p[15];
+        if (pad == 0 || pad > 16) return -7;
+        for (int32_t j = 16 - pad; j < 16; ++j) {
+            if (p[j] != pad) return -7;
+        }
+        std::memcpy(out + 16 * (nblocks - 1), p, 16 - pad);
+        return 16 * nblocks - pad;
+    }
+
+    return -1;
+}
+} // namespace lift_006A5A30
