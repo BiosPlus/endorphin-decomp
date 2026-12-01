@@ -2877,3 +2877,63 @@ void fn_0077D910(void* self) {
     ext_00725F40(writer, reinterpret_cast<const char*>(static_cast<intptr_t>(value)));
 }
 } // namespace lift_0077D910
+
+// [0x00777D10]
+namespace lift_00777D10 {
+extern int32_t ext_006BC7F0(void* self);
+extern int32_t ext_006BB760(void* self);
+extern int32_t ext_006D98A0(int32_t key);
+extern int32_t ext_006BB790(void* self);
+extern void* ext_006BB7C0(void* self);
+extern uintptr_t ext_006BB820(void* self);
+extern void ext_007275F0(void* self, uint32_t arg);
+extern void ext_00728410(void* self);
+extern void ext_007279A0(void* self, uint32_t v);
+extern void ext_007283B0(void* self);
+extern void ext_00727C80(void* self, int32_t val);
+extern void ext_007284D0(void* self);
+
+// @name Unknown::writeSettingsSequence_00777D10
+// @class Unknown
+// @summary Serializes Settings (FrameRate, TimeFormat, SnapOnFrames, ReferenceTimeIndex) from arg via ext_006BC7F0 to the subobject at this+0xAC+4.
+// @field Unknown +0xAC void* field_0xAC
+void fn_00777D10(void* self, void* arg) {
+    int32_t v = ext_006BC7F0(arg);
+    void* vp = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(v)));
+
+    ext_007275F0(lift_field<uint8_t*>(self, 0xAC) + 4, 0x00AAD860u);
+    ext_00728410(lift_field<uint8_t*>(self, 0xAC) + 4);
+
+    int32_t key = ext_006BB760(vp);
+    int32_t frameRateStr = ext_006D98A0(key);
+
+    void* sub = lift_field<uint8_t*>(self, 0xAC) + 4;
+    ext_007275F0(sub, 0x00AABC84u);
+    ext_007279A0(sub, static_cast<uint32_t>(frameRateStr));
+    ext_007283B0(sub);
+
+    int32_t timeFormat = ext_006BB790(vp);
+
+    sub = lift_field<uint8_t*>(self, 0xAC) + 4;
+    ext_007275F0(sub, 0x00AAD844u);
+    ext_00727C80(sub, timeFormat);
+    ext_007283B0(sub);
+
+    void* snapOnFrames = ext_006BB7C0(vp);
+
+    sub = lift_field<uint8_t*>(self, 0xAC) + 4;
+    ext_007275F0(sub, 0x00AAD834u);
+    ext_00727C80(sub, static_cast<int32_t>(reinterpret_cast<uintptr_t>(snapOnFrames)));
+    ext_007283B0(sub);
+
+    uintptr_t refTimeIdx = ext_006BB820(vp);
+
+    sub = lift_field<uint8_t*>(self, 0xAC) + 4;
+    ext_007275F0(sub, 0x00AAD814u);
+    ext_00727C80(sub, static_cast<int32_t>(refTimeIdx));
+    ext_007283B0(sub);
+
+    ext_007284D0(lift_field<uint8_t*>(self, 0xAC) + 4);
+    ext_007283B0(lift_field<uint8_t*>(self, 0xAC) + 4);
+}
+} // namespace lift_00777D10
