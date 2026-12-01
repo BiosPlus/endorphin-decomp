@@ -4844,3 +4844,61 @@ void* __thiscall fn_005B5990(void* self, const void* other) {
     return self;
 }
 } // namespace lift_005B5990
+
+// [0x005B5780]
+namespace lift_005B5780 {
+// @name Unknown::ctor_005B5780
+// @class Unknown
+// @summary Constructs an object: runs the base ctor (ext_00661980), sets flag +0x04 to 1, installs vtable 0x0095F88C, stores the selector argument at +0x08, zeroes +0x0C, default-constructs a std::string at +0x28, calls ext_005B5380 with the selector to build the owned object at +0x0C, zeroes the float block +0x10..+0x24, sets +0x44 to 1 and +0x48 to 0, and returns this. SEH frame setup/teardown omitted.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x04 uint8_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C void* field_0x0c
+// @field Unknown +0x10 float field_0x10
+// @field Unknown +0x14 float field_0x14
+// @field Unknown +0x18 float field_0x18
+// @field Unknown +0x1C float field_0x1c
+// @field Unknown +0x20 float field_0x20
+// @field Unknown +0x24 float field_0x24
+// @field Unknown +0x28 std::string field_0x28
+// @field Unknown +0x44 uint8_t field_0x44
+// @field Unknown +0x48 uint32_t field_0x48
+
+// Base ctor: stores vtable 0x0093BFB4 into [this].
+extern void __fastcall ext_00661980(void* self);
+// Owned-object builder: __thiscall, one stack argument (selector), callee pops it.
+extern void* __thiscall ext_005B5380(void* self, uint32_t selector);
+// IAT slot 0x00924FE8 holding MSVCP80 basic_string default-ctor pointer.
+extern void* mem_00924FE8;
+
+using StringCtorFn = void (*)(void*);
+
+void* __thiscall fn_005B5780(void* self, uint32_t selector) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    ext_00661980(self);
+
+    lift_field<uint8_t>(self, 0x04) = 1;
+    lift_field<uint32_t>(self, 0x00) = 0x0095F88Cu;
+    lift_field<uint32_t>(self, 0x08) = selector;
+    lift_field<void*>(self, 0x0C) = nullptr;
+
+    // Default-construct std::string at +0x28 via the MSVCP80 IAT slot.
+    (*reinterpret_cast<StringCtorFn*>(&mem_00924FE8))(base + 0x28);
+
+    ext_005B5380(self, selector);
+
+    // Zero the float block +0x10..+0x24 (fldz + fst/fstp).
+    lift_field<float>(self, 0x10) = 0.0f;
+    lift_field<float>(self, 0x14) = 0.0f;
+    lift_field<float>(self, 0x18) = 0.0f;
+    lift_field<float>(self, 0x1C) = 0.0f;
+    lift_field<float>(self, 0x20) = 0.0f;
+    lift_field<float>(self, 0x24) = 0.0f;
+
+    lift_field<uint8_t>(self, 0x44) = 1;
+    lift_field<uint32_t>(self, 0x48) = 0;
+
+    return self;
+}
+} // namespace lift_005B5780
