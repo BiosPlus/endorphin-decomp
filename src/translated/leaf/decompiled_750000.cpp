@@ -3117,3 +3117,136 @@ void __thiscall fn_00752240(void* self, void* mesh, void* faceArray) {
     ext_006D80A0();
 }
 } // namespace lift_00752240
+
+// [0x00754AF0]
+namespace lift_00754AF0 {
+// @name indexToRgbColor
+// @summary Converts an integer color index (1..255) into an RGB double[3] triplet.
+
+
+extern double mem_00993CA0; // 0.25
+extern double mem_00996BE8; // 0.125
+extern double mem_00996BE0; // 0.134
+extern double mem_00996BD8; // 0.33
+
+static inline double bits_to_double(uint64_t bits) {
+    double d;
+    std::memcpy(&d, &bits, sizeof(d));
+    return d;
+}
+
+void __stdcall sub_00754AF0(int32_t index, double* out_rgb) {
+    switch (index) {
+        case 1:
+            out_rgb[0] = 1.0;
+            out_rgb[1] = 0.0;
+            out_rgb[2] = 0.0;
+            return;
+        case 2:
+            out_rgb[0] = 1.0;
+            out_rgb[1] = 1.0;
+            out_rgb[2] = 0.0;
+            return;
+        case 3:
+            out_rgb[0] = 0.0;
+            out_rgb[1] = 1.0;
+            out_rgb[2] = 0.0;
+            return;
+        case 4:
+            out_rgb[0] = 0.0;
+            out_rgb[1] = 1.0;
+            out_rgb[2] = 1.0;
+            return;
+        case 5:
+            out_rgb[0] = 0.0;
+            out_rgb[1] = 0.0;
+            out_rgb[2] = 1.0;
+            return;
+        case 6:
+            out_rgb[0] = 1.0;
+            out_rgb[1] = 0.0;
+            out_rgb[2] = 1.0;
+            return;
+        case 7:
+            out_rgb[0] = 1.0;
+            out_rgb[1] = 1.0;
+            out_rgb[2] = 1.0;
+            return;
+        case 8: {
+            double v = bits_to_double(0x3FE010624DD2F1AAULL);
+            out_rgb[0] = v;
+            out_rgb[1] = v;
+            out_rgb[2] = v;
+            return;
+        }
+        case 9: {
+            double v = bits_to_double(0x3FE8189374BC6A7FULL);
+            out_rgb[0] = v;
+            out_rgb[1] = v;
+            out_rgb[2] = v;
+            return;
+        }
+        default:
+            break;
+    }
+
+    if (index >= 10 && index < 250) {
+        static const int32_t arr0[8] = {4, 4, 4, 4, 4, 3, 2, 1};
+        static const int32_t arr1[8] = {0, 0, 0, 0, 0, 0, 0, 0};
+        static const int32_t arr2[8] = {0, 1, 2, 3, 4, 4, 4, 4};
+        static const uint64_t scale_bits[5] = {
+            0x3FF0000000000000ULL, // 1.0
+            0x3FE4CCCCCCCCCCCDULL, // 0.65
+            0x3FE0000000000000ULL, // 0.5
+            0x3FD3333333333333ULL, // 0.3
+            0x3FC3333333333333ULL, // 0.15
+        };
+
+        int32_t r_int = 0;
+        int32_t g_int = 0;
+        int32_t b_int = 0;
+
+        if (index < 90) {
+            int32_t idx = (index - 10) / 10;
+            r_int = arr0[idx];
+            g_int = arr2[idx];
+            b_int = arr1[idx];
+        } else if (index < 170) {
+            int32_t idx = (index - 90) / 10;
+            r_int = arr1[idx];
+            g_int = arr0[idx];
+            b_int = arr2[idx];
+        } else {
+            int32_t idx = (index - 170) / 10;
+            r_int = arr2[idx];
+            g_int = arr1[idx];
+            b_int = arr0[idx];
+        }
+
+        double r = static_cast<double>(r_int) * mem_00993CA0;
+        double g = static_cast<double>(g_int) * mem_00993CA0;
+        double b = static_cast<double>(b_int) * mem_00993CA0;
+
+        if ((index & 1) != 0) {
+            r += static_cast<double>(4 - r_int) * mem_00996BE8;
+            g += static_cast<double>(4 - g_int) * mem_00996BE8;
+            b += static_cast<double>(4 - b_int) * mem_00996BE8;
+        }
+
+        int32_t scale_idx = (index % 10) / 2;
+        double scale = bits_to_double(scale_bits[scale_idx]);
+        out_rgb[0] = r * scale;
+        out_rgb[1] = g * scale;
+        out_rgb[2] = b * scale;
+        return;
+    }
+
+    if (index >= 250 && index < 256) {
+        int32_t rem = index % 10;
+        double v = static_cast<double>(rem) * mem_00996BE0 + mem_00996BD8;
+        out_rgb[0] = v;
+        out_rgb[1] = v;
+        out_rgb[2] = v;
+    }
+}
+} // namespace lift_00754AF0
