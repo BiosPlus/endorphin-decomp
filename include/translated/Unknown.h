@@ -245,6 +245,7 @@ struct Unknown_Fields {
     // +0x0   void* field_0x00 (embedded object; address only, passed as this)  (evidence: 0x0072B0A0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void* obj (node's object pointer; vtable dispatched as this)  (evidence: 0x006FACA0) // CONFLICT: multiple definitions at +0x0
     // +0x0   int32_t                  total  (evidence: 0x007F0DA0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint8_t                  typeTag  (evidence: 0x007CBD10) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint8_t                  type_tag  (evidence: 0x007DB390) // CONFLICT: multiple definitions at +0x0
     // +0x0   double                   value  (evidence: 0x006E0050) // CONFLICT: multiple definitions at +0x0
     // +0x0   long long                value  (evidence: 0x006DAE00) // CONFLICT: multiple definitions at +0x0
@@ -1065,6 +1066,7 @@ struct Unknown_Fields {
     // +0xC   int32_t                  rectRight  (evidence: 0x00540DD0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint8_t                  result  (evidence: 0x0053A5E0) // CONFLICT: multiple definitions at +0xC
     // +0xC   float                    self_3  (evidence: 0x0049CE90) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void*                    sinkHost  (evidence: 0x007CBD10) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 size  (evidence: 0x005E0060) // CONFLICT: multiple definitions at +0xC
     // +0xC   std::string              sourceString  (evidence: 0x004327F0) // CONFLICT: multiple definitions at +0xC
     // +0xC   float field_0x0c (O[3]: hit z, or B.z when inside sphere)  (evidence: 0x007EF3A0) // CONFLICT: multiple definitions at +0xC

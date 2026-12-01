@@ -7260,3 +7260,129 @@ void fn_007C4FB0(void* self, const lift_007C4FB0::BitCode* lenTab, const lift_00
     lift_field<uint32_t>(self, 0x16AC) = eob.len;
 }
 } // namespace lift_007C4FB0
+
+// [0x007CBD10] sub_007CBD10 (1062 bytes)
+namespace lift_007CBD10 {
+// Known callee 0x007CB970: readFloatAt10 (Returns the float stored at offset 0x10 of the object passed as the first argument.)
+extern float ext_007CB970(void* self);
+// Known callee 0x007CB9C0: descriptiveName_007CB9C0 (doubleFloatField14) (Returns twice the float at offset +0x14 of the object passed in (self + 0x14) * 2.)
+extern float ext_007CB9C0(void* self);
+// .rdata double 0.5
+extern const double mem_00993828;
+// Record table in .data: 6-float records at 0x18 stride, read in three batches (0x0099D8C8 is the lowest byte touched).
+extern const float mem_0099D8C8[];
+
+namespace {
+
+constexpr ptrdiff_t kRecordTableBase = 0x0099D8C8;
+
+struct Point3 {
+    float x;
+    float y;
+    float z;
+};
+
+// Row-vector transform (x, y, z, 1) * M for the 4x4 row-major matrix at m.
+// Rows are 0x10 apart (input axis), columns are 4 bytes apart (output axis); row 3 holds the translation.
+Point3 transformPoint(const void* m, float x, float y, float z) {
+    const auto M = [m](ptrdiff_t off) -> double { return lift_field<float>(m, off); };
+    const double dx = x;
+    const double dy = y;
+    const double dz = z;
+    Point3 r{};
+    r.x = static_cast<float>(((dx * M(0x00) + dy * M(0x10)) + dz * M(0x20)) + M(0x30));
+    r.y = static_cast<float>(((dx * M(0x04) + dy * M(0x14)) + dz * M(0x24)) + M(0x34));
+    r.z = static_cast<float>(((dx * M(0x08) + dy * M(0x18)) + dz * M(0x28)) + M(0x38));
+    return r;
+}
+
+// Forwards a pair of points to the emitter held by self->+0x0C->+0xB0 (slot +0x20, context +0x24).
+void emitPointPair(void* self, const Point3& a, const Point3& b) {
+    using EmitFn = void (*)(int, float*, float*, void*);
+    void* host = lift_field<void*>(self, 0x0C);
+    void* iface = lift_field<void*>(host, 0xB0);
+    EmitFn fn = reinterpret_cast<EmitFn>(lift_field<void*>(iface, 0x20));
+    fn(4, const_cast<float*>(&a.x), const_cast<float*>(&b.x), lift_field<void*>(iface, 0x24));
+}
+
+}  // namespace
+
+// @name Unknown::emitTransformedPointPairs_007CBD10
+// @class Unknown
+// @summary For a tagged object (type byte 5), scales three batches of table records by readFloatAt10 and 0.5*doubleFloatField14, transforms each pair of 3-point groups by the 4x4 matrix in the second argument, and emits every pair to the sink at self->+0x0C->+0xB0.
+// @field Unknown +0x00 uint8_t typeTag
+// @field Unknown +0x0C void* sinkHost
+// @field SinkHost +0xB0 void* sinkIface
+// @field SinkIface +0x20 void* emitFn
+// @field SinkIface +0x24 void* emitContext
+// @field Transform4x4 +0x00 float m00
+// @field Transform4x4 +0x04 float m01
+// @field Transform4x4 +0x08 float m02
+// @field Transform4x4 +0x10 float m10
+// @field Transform4x4 +0x14 float m11
+// @field Transform4x4 +0x18 float m12
+// @field Transform4x4 +0x20 float m20
+// @field Transform4x4 +0x24 float m21
+// @field Transform4x4 +0x28 float m22
+// @field Transform4x4 +0x30 float tx
+// @field Transform4x4 +0x34 float ty
+// @field Transform4x4 +0x38 float tz
+void fn_007CBD10(void* self, void* other) {
+    if (lift_field<uint8_t>(self, 0x00) != 5) {
+        return;
+    }
+
+    const float f1 = ext_007CB970(self);
+    const float s = static_cast<float>(static_cast<double>(ext_007CB9C0(self)) * mem_00993828);
+
+    const uint8_t* tbl = reinterpret_cast<const uint8_t*>(mem_0099D8C8);
+    const auto R = [tbl](uint32_t edi, ptrdiff_t off) -> float {
+        return lift_field<float>(tbl, static_cast<ptrdiff_t>(edi) - kRecordTableBase + off);
+    };
+
+    // Batch 1: records 0x0099DB10 .. 0x0099DC8F, z offset is -s.
+    for (uint32_t edi = 0x0099DB10; edi < 0x0099DC90; edi += 0x18) {
+        const float t0 = R(edi, -8) * f1;
+        const float t1 = R(edi, -4) * f1;
+        const float t2 = R(edi, 0) * f1;
+        const Point3 a = transformPoint(other, t0, t1, t2 - s);
+
+        const float b0 = R(edi, 4) * f1;
+        const float b1 = R(edi, 8) * f1;
+        const float b2 = R(edi, 0xc) * f1;
+        const Point3 b = transformPoint(other, b0, b1, b2 - s);
+
+        emitPointPair(self, a, b);
+    }
+
+    // Batch 2: records 0x0099D990 .. 0x0099DB0F, z offset is +s.
+    for (uint32_t edi = 0x0099D990; edi < 0x0099DB10; edi += 0x18) {
+        const float t0 = R(edi, -8) * f1;
+        const float t1 = R(edi, -4) * f1;
+        const float t2 = R(edi, 0) * f1;
+        const Point3 a = transformPoint(other, t0, t1, t2 + s);
+
+        const float b0 = R(edi, 4) * f1;
+        const float b1 = R(edi, 8) * f1;
+        const float b2 = R(edi, 0xc) * f1;
+        const Point3 b = transformPoint(other, b0, b1, s + b2);
+
+        emitPointPair(self, a, b);
+    }
+
+    // Batch 3: records 0x0099D8CC .. 0x0099D98B, group A scales z by s, group B scales z by s with a +0x10 sample.
+    for (uint32_t edi = 0x0099D8CC; edi < 0x0099D98C; edi += 0x18) {
+        const float t0 = R(edi, -4) * f1;
+        const float t1 = R(edi, 0) * f1;
+        const float u = R(edi, 4) * s;
+        const Point3 a = transformPoint(other, t0, t1, u);
+
+        const float b0 = R(edi, 8) * f1;
+        const float b1 = R(edi, 0xc) * f1;
+        const float bu = s * R(edi, 0x10);
+        const Point3 b = transformPoint(other, b0, b1, bu);
+
+        emitPointPair(self, a, b);
+    }
+}
+} // namespace lift_007CBD10
