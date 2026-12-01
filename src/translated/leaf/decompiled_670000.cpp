@@ -10551,3 +10551,82 @@ void* __thiscall fn_006768F0(void* self, void* a0, uint32_t a1, void* a2, void* 
     return esi;
 }
 } // namespace lift_006768F0
+
+// [0x00676D70] sub_00676D70 (324 bytes)
+namespace lift_00676D70 {
+// Known callee 0x006720E0: sub_006720E0 (43B, unnamed)
+extern void ext_006720E0(void* self, void* out);
+// Known callee 0x006768F0: Unknown::buildDialogNode_006768F0 (Builds a 0x70-byte list node from the a3/a4 descriptors and the a2 owner, links it into the list held at this+0x14, optionally invokes the virtual hooks gated by flag bytes at a0+0xB1/0xB6/0xB7, and returns the node payload pointer.)
+extern void* ext_006768F0(void* owner, void* descA, uint32_t a2, uint32_t a3, void* a4, uint32_t a5);
+// Known callee 0x00688490: Unknown::FindChildElementRecord (Scans the 0x2c-byte record array bounded by field_0x134/field_0x138 for a record whose std::string at +0x10 equals the argument; returns that record's pointer, or throws an exception built from "ChildElement" if none match)
+extern void* ext_00688490(void* self, void* name);
+extern int mem_00924FE4;
+extern int mem_00924FE8;
+extern int mem_00924FF4;
+extern int mem_00925134;
+
+// @name Unknown::Unknown_00676D70
+// @class Unknown
+// @summary Constructs a 0x1C-byte record in place, builds its node via buildDialogNode and resolves a child element record pointer.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 void* childRecord
+// @field Unknown +0x0C void* node
+// @field Unknown +0x10 uint32_t descriptorA
+// @field Unknown +0x14 uint32_t descriptorB
+void* fn_00676D70(void* self, uint32_t a1, uint32_t a2, uint32_t a3, void* a4, uint32_t a5) {
+    auto* esi = static_cast<uint8_t*>(self);
+    lift_field<uint32_t>(esi, 0x00) = 0x0098C1B8u;
+    lift_field<uint32_t>(esi, 0x04) = a1;
+    lift_field<uint32_t>(esi, 0x10) = lift_field<uint32_t>(a4, 0x00);
+    lift_field<uint32_t>(esi, 0x14) = lift_field<uint32_t>(a4, 0x04);
+
+    // Temporary std::string-sized buffers (MSVC std::string layout, 0x1C bytes each).
+    alignas(8) uint8_t strA[0x1C] = {};
+    alignas(8) uint8_t strB[0x1C] = {};
+    alignas(8) uint8_t strC[0x1C] = {};
+
+    using StrCtorFromCStr = void (*)(void* self, const char* s);
+    using StrCtor = void (*)(void* self);
+    using StrDtor = void (*)(void* self);
+    (*reinterpret_cast<StrCtorFromCStr*>(&mem_00924FE4))(strA, "P{b");
+    (*reinterpret_cast<StrCtor*>(&mem_00924FE8))(strB);
+
+    ext_006720E0(strC, strB);
+
+    void* node = ext_006768F0(lift_field<void*>(esi, 0x04), strA, a2, a3, a4, a5);
+    lift_field<void*>(esi, 0x0C) = node;
+
+    // Virtual hook at vtable slot 0x78 on the object returned by sub_006720E0.
+    void* hookObj = lift_field<void*>(strC, 0x00);
+    if (hookObj != nullptr) {
+        using HookFn = void (*)(void* self, void* arg);
+        auto* vtbl = *reinterpret_cast<uint8_t**>(hookObj);
+        HookFn hook = *reinterpret_cast<HookFn*>(vtbl + 0x78);
+        hook(hookObj, strA);
+    }
+
+    (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(strB);
+    (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(strA);
+
+    // Locate child element record bounded by [a4+0x134, a4+0x138).
+    auto* owner = static_cast<uint8_t*>(a4);
+    uint32_t begin = lift_field<uint32_t>(owner, 0x134);
+    uint32_t end = lift_field<uint32_t>(owner, 0x138);
+    if (begin != 0 && end != begin) {
+        uint32_t count = (end - begin) / 0x2C;
+        if (count != 0) {
+            using InvalidParam = void (*)();
+            InvalidParam invalid = *reinterpret_cast<InvalidParam*>(&mem_00925134);
+            if (begin > end) invalid();
+            if (begin >= end) invalid();
+            lift_field<uint32_t>(esi, 0x08) = begin;
+            return esi;
+        }
+    }
+
+    void* childRecord = ext_00688490(lift_field<void*>(owner, 0x08), owner + 0x10);
+    lift_field<void*>(esi, 0x08) = childRecord;
+    return esi;
+}
+} // namespace lift_00676D70
