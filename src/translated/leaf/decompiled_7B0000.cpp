@@ -10163,3 +10163,337 @@ int32_t __cdecl fn_007BE420(void* self) {
     return 1;
 }
 } // namespace lift_007BE050
+
+// [0x007B9660]
+namespace lift_007B9660 {
+// @name TIFFWriteDirectory
+// @summary Writes the current TIFF directory (IFD) tags and offsets to the output stream and resets directory state
+// @field TiffContext +0x00 uint32_t name
+// @field TiffContext +0x08 uint32_t mode
+// @field TiffContext +0x0C uint32_t flags
+// @field TiffContext +0x10 uint32_t diroff
+// @field TiffContext +0x14 uint32_t nextdiroff
+// @field TiffContext +0x18 uint32_t[3] field_set
+// @field TiffContext +0x168 uint16_t curdir
+// @field TiffContext +0x174 uint32_t dataoff
+// @field TiffContext +0x178 uint16_t inknameslen
+// @field TiffContext +0x17C uint32_t inknamesoff
+// @field TiffContext +0x19C fn_ptr postencode
+// @field TiffContext +0x1B8 fn_ptr prewrite
+// @field TiffContext +0x1C0 fn_ptr postwrite
+// @field TiffContext +0x1D8 uint32_t rawdata
+// @field TiffContext +0x1DC uint32_t rawdatasize
+// @field TiffContext +0x1E4 int32_t rawcc
+// @field TiffContext +0x1F8 uint32_t clientdata
+// @field TiffContext +0x200 fn_ptr writeproc
+// @field TiffContext +0x204 fn_ptr seekproc
+// @field TiffContext +0x214 uint32_t* fieldinfo
+// @field TiffContext +0x218 int32_t nfields
+
+extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3);
+extern uint32_t ext_0079B850(void* a1);
+extern uint32_t ext_0079AF50(uint32_t hMem);
+extern uint32_t ext_0079AF40(uint32_t size);
+extern uint32_t ext_007BAB60(void* self);
+extern void ext_0079B010(void* dst, const void* src, uint32_t count);
+extern uint32_t ext_007BA690(void* tif, uint32_t type, uint32_t tag, void* dir, uint32_t n, uint32_t val);
+extern void ext_007BA200(void* self, uint16_t tag, void* out, uint32_t val);
+extern uint32_t ext_007BA3E0(void* tif, uint32_t tag, void* dir, uint32_t type, void* val);
+extern uint32_t ext_007BA550(void* a1, uint32_t a2, uint32_t a3, void* out, uint32_t n, const void* src);
+extern uint32_t ext_007BA270(void* tif, uint32_t tag, void* dir);
+extern int32_t ext_007AF500(void* self);
+extern uint32_t ext_007BA300(void* tif, int32_t size_class, uint32_t tag, void* dir);
+extern uint32_t ext_007BA3A0(void* tif, uint32_t tag, void* dir);
+extern uint32_t ext_007BAA10(void* tif, void* dir);
+extern uint32_t ext_007BA980(void* tif, void* dir);
+extern uint32_t ext_007B9D00(void* tif, void* dir, const void* fip);
+extern void ext_007AF010(uint8_t* buffer, uint32_t count);
+extern void ext_007AF040(uint8_t* data, uint32_t count);
+extern void ext_007AEFD0(uint8_t* p);
+extern void ext_007AEFF0(void* ptr);
+extern void ext_00799150(void* self);
+extern uint32_t ext_007994A0(void* self);
+
+uint32_t fn_007B9660(void* tif_ptr) {
+    uint8_t* tif = static_cast<uint8_t*>(tif_ptr);
+    if (lift_field<uint32_t>(tif, 0x08) == 0) {
+        return 1;
+    }
+
+    uint32_t flags = lift_field<uint32_t>(tif, 0x0C);
+    if (flags & 0x1000) {
+        flags &= ~0x1000u;
+        lift_field<uint32_t>(tif, 0x0C) = flags;
+        using PostEncodeFn = uint32_t(__cdecl*)(void*);
+        PostEncodeFn postencode = lift_field<PostEncodeFn>(tif, 0x19C);
+        if (!postencode(tif)) {
+            ext_0079B140(lift_field<uint32_t>(tif, 0x00), 0x00AB1770, 0);
+            return 0;
+        }
+    }
+
+    using PreWriteFn = void(__cdecl*)(void*);
+    PreWriteFn prewrite = lift_field<PreWriteFn>(tif, 0x1B8);
+    prewrite(tif);
+
+    if (lift_field<int32_t>(tif, 0x1E4) > 0) {
+        if (!ext_0079B850(tif)) {
+            ext_0079B140(lift_field<uint32_t>(tif, 0x00), 0x00AB1744, 0);
+            return 0;
+        }
+    }
+
+    if (lift_field<uint32_t>(tif, 0x0C) & 0x200) {
+        uint32_t rawdata = lift_field<uint32_t>(tif, 0x1D8);
+        if (rawdata != 0) {
+            ext_0079AF50(rawdata);
+            lift_field<uint32_t>(tif, 0x1D8) = 0;
+            lift_field<uint32_t>(tif, 0x1E4) = 0;
+            lift_field<uint32_t>(tif, 0x1DC) = 0;
+        }
+    }
+
+    uint8_t* td = tif + 0x18;
+    lift_field<uint32_t>(tif, 0x0C) &= ~0x50u;
+
+    uint32_t nfields = 0;
+    for (uint32_t i = 0; i <= 0x5F; ++i) {
+        uint32_t mask = 1u << (i & 0x1F);
+        if (lift_field<uint32_t>(td, (i >> 5) * 4) & mask) {
+            nfields += (i < 5) ? 2 : 1;
+        }
+    }
+
+    uint32_t dirsize = nfields * 12;
+    uint32_t data_hmem = ext_0079AF40(dirsize);
+    if (data_hmem == 0) {
+        ext_0079B140(lift_field<uint32_t>(tif, 0x00), 0x00AB171C, 0);
+        return 0;
+    }
+
+    uint8_t* data = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(data_hmem));
+
+    if (lift_field<uint32_t>(tif, 0x10) == 0) {
+        if (!ext_007BAB60(tif)) {
+            ext_0079AF50(data_hmem);
+            return 0;
+        }
+    }
+
+    uint32_t dataoff = lift_field<uint32_t>(tif, 0x10) + dirsize + 6;
+    if (dataoff & 1) {
+        ++dataoff;
+    }
+    lift_field<uint32_t>(tif, 0x174) = dataoff;
+
+    using SeekProc = uint32_t(__cdecl*)(uint32_t, uint32_t, uint32_t);
+    SeekProc seekproc = lift_field<SeekProc>(tif, 0x204);
+    seekproc(lift_field<uint32_t>(tif, 0x1F8), dataoff, 0);
+
+    lift_field<uint16_t>(tif, 0x168) += 1;
+
+    uint32_t fields[3] = {0, 0, 0};
+    ext_0079B010(fields, td, 0xC);
+
+    if ((fields[2] & 0x80000000u) && lift_field<uint16_t>(td, 0x78) == 0) {
+        fields[0] &= 0x7FFFFFFFu;
+        --nfields;
+        dirsize -= 12;
+    }
+
+    uint8_t* dir = data;
+    uint8_t* dir_next = data + 12;
+
+    int32_t total_fields = lift_field<int32_t>(tif, 0x218);
+    uint32_t* fieldinfo = lift_field<uint32_t*>(tif, 0x214);
+
+    for (int32_t idx = 0; idx < total_fields; ++idx) {
+        uint8_t* fip = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(fieldinfo[idx]));
+        uint16_t field_bit = lift_field<uint16_t>(fip, 0x0C);
+        uint32_t fmask = 1u << (field_bit & 0x1F);
+        if (!(fields[field_bit >> 5] & fmask)) {
+            continue;
+        }
+
+        switch (field_bit) {
+            case 25: {
+                uint32_t tag = (lift_field<uint32_t>(tif, 0x0C) & 0x400) ? 0x144u : 0x111u;
+                if (tag == lift_field<uint32_t>(fip, 0x00)) {
+                    if (!ext_007BA690(tif, 4, tag, dir, lift_field<uint32_t>(td, 0xB4), lift_field<uint32_t>(td, 0xB8))) {
+                        ext_0079AF50(data_hmem);
+                        return 0;
+                    }
+                } else {
+                    continue;
+                }
+                break;
+            }
+            case 26: {
+                uint32_t tag = (lift_field<uint32_t>(tif, 0x0C) & 0x400) ? 0x145u : 0x117u;
+                if (tag == lift_field<uint32_t>(fip, 0x00)) {
+                    if (!ext_007BA690(tif, 4, tag, dir, lift_field<uint32_t>(td, 0xB4), lift_field<uint32_t>(td, 0xBC))) {
+                        ext_0079AF50(data_hmem);
+                        return 0;
+                    }
+                } else {
+                    continue;
+                }
+                break;
+            }
+            case 17:
+                ext_007BA200(tif, 0x116, dir, lift_field<uint32_t>(td, 0x38));
+                break;
+            case 49:
+                if (!ext_007BA3E0(tif, 0x140, dir, 3, td + 0x68)) {
+                    ext_0079AF50(data_hmem);
+                    return 0;
+                }
+                break;
+            case 1:
+                ext_007BA200(tif, 0x100, dir, lift_field<uint32_t>(td, 0x0C));
+                dir += 12;
+                dir_next += 12;
+                ext_007BA200(tif, 0x101, dir, lift_field<uint32_t>(td, 0x10));
+                break;
+            case 2:
+                ext_007BA200(tif, 0x142, dir, lift_field<uint32_t>(td, 0x18));
+                dir += 12;
+                dir_next += 12;
+                ext_007BA200(tif, 0x143, dir, lift_field<uint32_t>(td, 0x1C));
+                break;
+            case 3:
+                if (!ext_007BA550(tif, 5, 0x11E, dir, 1, td + 0x5C)) {
+                    ext_0079AF50(data_hmem);
+                    return 0;
+                }
+                if (!ext_007BA550(tif, 5, 0x11F, dir_next, 1, td + 0x60)) {
+                    ext_0079AF50(data_hmem);
+                    return 0;
+                }
+                dir += 12;
+                dir_next += 12;
+                break;
+            case 4:
+                if (!ext_007BA550(tif, 5, 0x11A, dir, 1, td + 0x50)) {
+                    ext_0079AF50(data_hmem);
+                    return 0;
+                }
+                if (!ext_007BA550(tif, 5, 0x11B, dir_next, 1, td + 0x54)) {
+                    ext_0079AF50(data_hmem);
+                    return 0;
+                }
+                dir += 12;
+                dir_next += 12;
+                break;
+            case 32:
+                if (!ext_007BA270(tif, lift_field<uint32_t>(fip, 0x00), dir)) {
+                    ext_0079AF50(data_hmem);
+                    return 0;
+                }
+                break;
+            case 33:
+                if (!ext_007BA300(tif, ext_007AF500(tif), lift_field<uint32_t>(fip, 0x00), dir)) {
+                    ext_0079AF50(data_hmem);
+                    return 0;
+                }
+                break;
+            case 37:
+                if (!ext_007BA3A0(tif, lift_field<uint32_t>(fip, 0x00), dir)) {
+                    ext_0079AF50(data_hmem);
+                    return 0;
+                }
+                break;
+            case 44:
+                if (!ext_007BAA10(tif, dir)) {
+                    ext_0079AF50(data_hmem);
+                    return 0;
+                }
+                break;
+            case 27:
+                if (!ext_007BA980(tif, dir)) {
+                    ext_0079AF50(data_hmem);
+                    return 0;
+                }
+                break;
+            case 46: {
+                if (!ext_007B9D00(tif, dir, fip)) {
+                    ext_0079AF50(data_hmem);
+                    return 0;
+                }
+                uint32_t count = lift_field<uint32_t>(dir, 0x04);
+                if (count > 0) {
+                    lift_field<uint32_t>(tif, 0x0C) |= 0x2000u;
+                    lift_field<uint16_t>(tif, 0x178) = static_cast<uint16_t>(count);
+                    if (count > 1) {
+                        lift_field<uint32_t>(tif, 0x17C) = lift_field<uint32_t>(dir, 0x08);
+                    } else {
+                        lift_field<uint32_t>(tif, 0x17C) =
+                            lift_field<uint32_t>(tif, 0x10) - data_hmem + static_cast<uint32_t>(dir - data) + 10;
+                    }
+                }
+                break;
+            }
+            default:
+                if (!ext_007B9D00(tif, dir, fip)) {
+                    ext_0079AF50(data_hmem);
+                    return 0;
+                }
+                break;
+        }
+
+        dir += 12;
+        dir_next += 12;
+        fields[field_bit >> 5] &= ~fmask;
+    }
+
+    uint32_t nextdiroff = lift_field<uint32_t>(tif, 0x14);
+    uint16_t dircount = static_cast<uint16_t>(nfields);
+
+    if (lift_field<uint8_t>(tif, 0x0C) & 0x80) {
+        uint8_t* p = data;
+        uint16_t rem = dircount;
+        while (rem != 0) {
+            ext_007AF010(p, 2);
+            ext_007AF040(p + 4, 2);
+            p += 12;
+            --rem;
+        }
+        ext_007AEFD0(reinterpret_cast<uint8_t*>(&dircount));
+        ext_007AEFF0(&nextdiroff);
+    }
+
+    seekproc(lift_field<uint32_t>(tif, 0x1F8), lift_field<uint32_t>(tif, 0x10), 0);
+
+    using WriteProc = uint32_t(__cdecl*)(uint32_t, void*, uint32_t);
+    WriteProc writeproc = lift_field<WriteProc>(tif, 0x200);
+
+    if (writeproc(lift_field<uint32_t>(tif, 0x1F8), &dircount, 2) != 2) {
+        ext_0079B140(lift_field<uint32_t>(tif, 0x00), 0x00AB16FC, 0);
+        ext_0079AF50(data_hmem);
+        return 0;
+    }
+
+    if (writeproc(lift_field<uint32_t>(tif, 0x1F8), data, dirsize) != dirsize) {
+        ext_0079B140(lift_field<uint32_t>(tif, 0x00), 0x00AB16D8, 0);
+        ext_0079AF50(data_hmem);
+        return 0;
+    }
+
+    if (writeproc(lift_field<uint32_t>(tif, 0x1F8), &nextdiroff, 4) != 4) {
+        ext_0079B140(lift_field<uint32_t>(tif, 0x00), 0x00AAFC08, 0);
+        ext_0079AF50(data_hmem);
+        return 0;
+    }
+
+    ext_00799150(tif);
+    ext_0079AF50(data_hmem);
+
+    lift_field<uint32_t>(tif, 0x0C) &= ~0x8u;
+    using PostWriteFn = void(__cdecl*)(void*);
+    PostWriteFn postwrite = lift_field<PostWriteFn>(tif, 0x1C0);
+    postwrite(tif);
+
+    ext_007994A0(tif);
+    return 1;
+}
+} // namespace lift_007B9660
