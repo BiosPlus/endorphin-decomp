@@ -3702,3 +3702,63 @@ float fn_007F5850(void* arg1, const float* a, float* out) {
     return score;
 }
 } // namespace lift_007F5850
+
+// [0x007F5950]
+namespace lift_007F5950 {
+// @name Unknown::dispatchByKind_007F5950
+// @class Unknown
+// @summary Reads the kind byte of the object behind arg1 and either copies a vec3 from arg1->+4, accumulates a scaled basis term, transforms a point, or scores the nearest vertex, falling back to the generic dispatcher for other kinds.
+// @field Unknown +0x00 void* obj
+// @field Unknown +0x04 void* q
+// @field Unknown +0x30 float field_0x30
+// @field Unknown +0x34 float field_0x34
+// @field Unknown +0x38 float field_0x38
+
+uint32_t ext_007D5B30(void* arg1, void* arg2, void* arg3);
+float ext_007F56E0(void* p);
+void ext_007F5710(uint32_t arg1, const float* arg2, float* out);
+float ext_007F5850(void* arg1, const float* a, float* out);
+
+void fn_007F5950(void* arg1, void* arg2, void* arg3)
+{
+    uint8_t* handle = (uint8_t*)arg1;
+    uint8_t* obj = *(uint8_t**)handle;
+    uint32_t idx = (*(uint32_t*)obj & 0xFFu) - 1u;
+
+    if (idx > 6u) {
+        ext_007D5B30(arg1, arg2, arg3);
+        return;
+    }
+
+    switch (idx) {
+    case 0: {
+        uint8_t* q = *(uint8_t**)(handle + 4);
+        float* src = (float*)(q + 0x30);
+        float* out = (float*)arg3;
+        out[0] = src[0];
+        out[1] = src[1];
+        out[2] = src[2];
+        return;
+    }
+    case 1: {
+        ext_007D5B30(arg1, arg2, arg3);
+        float t = -ext_007F56E0(obj);
+        const float* r = (const float*)arg2;
+        float* out = (float*)arg3;
+        out[0] = out[0] + r[0] * t;
+        out[1] = out[1] + r[1] * t;
+        out[2] = out[2] + r[2] * t;
+        return;
+    }
+    case 2:
+        ext_007F5710((uint32_t)(uintptr_t)arg1, (const float*)arg2, (float*)arg3);
+        return;
+    case 3:
+        (void)ext_007F5850(arg1, (const float*)arg2, (float*)arg3);
+        return;
+    default:
+        ext_007D5B30(arg1, arg2, arg3);
+        return;
+    }
+}
+} // namespace lift_007F5950
