@@ -7048,3 +7048,101 @@ float* fn_0058B230(void* self) {
     return out;
 }
 } // namespace lift_0058B230
+
+// [0x0058B350] sub_0058B350 (400 bytes)
+namespace lift_0058B350 {
+// Known callee 0x00695070: Mat3::fromQuaternion (Converts a 4-float quaternion (w, x, y, z) into a row-major 3x3 matrix and orthonormalizes if needed.)
+extern void __thiscall ext_00695070(void* self);
+// Known callee 0x00694B60: EulerAnglesFromHMatrixReordered (Copies 9 dwords of a matrix into a stack scratch frame, permutes one copy into the other, calls Eul_FromHMatrix, and stores the 3 resulting Euler angles to out.)
+extern void __thiscall ext_00694B60(void* self, int32_t zero, void* out);
+extern void __thiscall ext_00672080(void* self, float value);
+
+// @name Unknown::setQuaternionAndEulerAngles
+// @class Unknown
+// @summary Stores a quaternion at +0x138, derives a 3x3 matrix and Euler angles from it, and feeds three per-axis angle values into the child objects at +0xF4, +0xFC and +0x104 via their vtable slots.
+// @field Unknown +0xF4 void* child_a_slot
+// @field Unknown +0xF8 void* child_a_owner
+// @field Unknown +0xFC void* child_b_slot
+// @field Unknown +0x100 void* child_b_owner
+// @field Unknown +0x104 void* child_c_slot
+// @field Unknown +0x108 void* child_c_owner
+// @field Unknown +0x138 float quat_w
+// @field Unknown +0x13C float quat_x
+// @field Unknown +0x140 float quat_y
+// @field Unknown +0x144 float quat_z
+void fn_0058B350(void* self, const float* q) {
+    // Scratch frame: F mirrors the esp-relative slots of the original body (F-4 .. F+0x4C).
+    alignas(8) uint8_t stk[0x80] = {};
+    uint8_t* F = stk + 0x20;
+
+    // Initialise scratch constants (0.0f / 1.0f) as the original stores do.
+    lift_field<float>(F, 0x18) = 0.0f;
+    lift_field<float>(F, 0x14) = 0.0f;
+    lift_field<float>(F, 0x10) = 0.0f;
+    lift_field<float>(F, 0x24) = 0.0f;
+    lift_field<float>(F, 0x20) = 0.0f;
+    lift_field<float>(F, 0x30) = 0.0f;
+    lift_field<float>(F, 0x28) = 0.0f;
+    lift_field<float>(F, 0x38) = 0.0f;
+    lift_field<float>(F, 0x34) = 0.0f;
+    lift_field<float>(F, 0x1C) = 1.0f;
+    lift_field<float>(F, 0x2C) = 1.0f;
+    lift_field<float>(F, 0x3C) = 1.0f;
+
+    // Copy quaternion into this+0x138..0x144.
+    lift_field<float>(self, 0x138) = q[0];
+    lift_field<float>(self, 0x13C) = q[1];
+    lift_field<float>(self, 0x140) = q[2];
+    lift_field<float>(self, 0x144) = q[3];
+
+    ext_00695070(self);
+
+    // Euler angles from the matrix at F+0x18 into F+0x0C.
+    ext_00694B60(F + 0x18, 0, F + 0x0C);
+
+    // Stage 1: temp object at F-4 wraps euler[0]; child A vfunc slot 0xA4.
+    ext_00672080(F - 4, lift_field<float>(F, 0x0C));
+    {
+        void* obj = lift_field<void*>(self, 0xF8);
+        void* vt = lift_field<void*>(obj, 0);
+        auto fn = reinterpret_cast<void (*)(void*, void*, void*)>(lift_field<void*>(vt, 0xA4));
+        fn(obj, static_cast<uint8_t*>(self) + 0xF4, F - 4);
+        void* rel = lift_field<void*>(F, 0x00);
+        if (rel != nullptr) {
+            void* rvt = lift_field<void*>(rel, 0);
+            auto rfn = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(rvt, 0x78));
+            rfn(rel, F - 4);
+        }
+    }
+
+    // Stage 2: temp at F-4 wraps the constant 1.0f; child B vfunc slot 0xA4.
+    ext_00672080(F - 4, lift_field<float>(F, 0x1C));
+    {
+        void* obj = lift_field<void*>(self, 0x100);
+        void* vt = lift_field<void*>(obj, 0);
+        auto fn = reinterpret_cast<void (*)(void*, void*, void*)>(lift_field<void*>(vt, 0xA4));
+        fn(obj, static_cast<uint8_t*>(self) + 0xFC, F + 0x00);
+        void* rel = lift_field<void*>(F, 0x04);
+        if (rel != nullptr) {
+            void* rvt = lift_field<void*>(rel, 0);
+            auto rfn = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(rvt, 0x78));
+            rfn(rel, F - 4);
+        }
+    }
+
+    // Stage 3: temp at F+4 wraps the constant 0.0f; child C vfunc slot 0xA4.
+    ext_00672080(F + 4, lift_field<float>(F, 0x20));
+    {
+        void* obj = lift_field<void*>(self, 0x108);
+        void* vt = lift_field<void*>(obj, 0);
+        auto fn = reinterpret_cast<void (*)(void*, void*, void*)>(lift_field<void*>(vt, 0xA4));
+        fn(obj, static_cast<uint8_t*>(self) + 0x104, F + 0x04);
+        void* rel = lift_field<void*>(F, 0x08);
+        if (rel != nullptr) {
+            void* rvt = lift_field<void*>(rel, 0);
+            auto rfn = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(rvt, 0x78));
+            rfn(rel, F - 4);
+        }
+    }
+}
+} // namespace lift_0058B350
