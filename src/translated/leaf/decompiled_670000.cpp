@@ -10217,3 +10217,62 @@ void __thiscall fn_0067CEE0(void* self, uint32_t arg1, uint32_t arg2) {
                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&frame[0])));
 }
 } // namespace lift_0067CEE0
+
+// [0x0067CC10] sub_0067CC10 (243 bytes)
+namespace lift_0067CC10 {
+extern void ext_00694A70(void* self, int32_t order_bits, const void* angles);
+extern float* ext_005542B0(void* self, float* out, const float* m);
+extern void ext_00554490(void* self, const float* src);
+extern void ext_00694B60(const float* mat, int32_t order, void* out);
+
+// @name EulerAnglesComposeAndExtract_0067CC10
+// @summary Builds three Euler rotation matrices from self and two input angle vectors, multiplies them (m1 * m2 * transpose(m3)), and extracts Euler angles back into self.
+void fn_0067CC10(void* self, const void* angles1, const void* angles2) {
+    alignas(4) float frame[0x28] = {};
+    auto at = [&](uint32_t off) -> float& { return frame[off / 4]; };
+    auto ptr = [&](uint32_t off) -> float* { return frame + (off / 4); };
+
+    // Seed three 3x3 identity matrices at 0x0c, 0x30, 0x54.
+    for (uint32_t off : {0x0cu, 0x1cu, 0x2cu, 0x30u, 0x40u, 0x50u, 0x54u, 0x64u, 0x74u}) {
+        at(off) = 1.0f;
+    }
+
+    ext_00694A70(ptr(0x0c), 0, self);
+    ext_00694A70(ptr(0x30), 0, angles1);
+    ext_00694A70(ptr(0x54), 0, angles2);
+
+    float* res = ext_005542B0(ptr(0x0c), ptr(0x78), ptr(0x30));
+    std::memcpy(ptr(0x0c), res, 9 * sizeof(float));
+
+    ext_00554490(ptr(0x0c), ptr(0x54));
+    ext_00694B60(ptr(0x0c), 0, self);
+}
+} // namespace lift_0067CC10
+
+// [0x0067C6B0] sub_0067C6B0 (174 bytes)
+namespace lift_0067C6B0 {
+// @name Unknown::composeAxisRotationIntoEuler_0067C6B0
+// @class Unknown
+// @summary Builds a matrix from self's Euler angles, multiplies it by an axis-angle rotation matrix, and writes the recombined Euler angles back into self.
+// @field Unknown +0x00 float field_0x00
+// @field Unknown +0x04 float field_0x04
+// @field Unknown +0x08 float field_0x08
+
+namespace lift_0067C6B0 {
+extern void ext_00694A70(void* self, int32_t order_bits, const float* angles);
+extern void ext_00552A90(void* self, const float* axis, float angle);
+extern float* ext_005542B0(void* self, float* out, const float* m);
+extern void ext_00694B60(const float* mat, int32_t order, float* out);
+
+void fn_0067C6B0(void* self, const float* axis, float angle) {
+    float a[9] = {1, 0, 0, 0, 1, 0, 0, 0, 1};
+    float b[9] = {1, 0, 0, 0, 1, 0, 0, 0, 1};
+    float out[9];
+    ext_00694A70(a, 0, static_cast<const float*>(self));
+    ext_00552A90(b, axis, angle);
+    float* r = ext_005542B0(a, out, b);
+    for (int i = 0; i < 9; i++) a[i] = r[i];
+    ext_00694B60(a, 0, static_cast<float*>(self));
+}
+} // namespace lift_0067C6B0
+} // namespace lift_0067C6B0
