@@ -3722,3 +3722,59 @@ void fn_0061F510(void* self, void* arg1) {
     }
 }
 } // namespace lift_0061F510
+
+// [0x00610D70] sub_00610D70 (131 bytes)
+namespace lift_00610D70 {
+// Known callee 0x005B11D0: UnknownClass::getElementPtr (Returns a pointer to the 32-bit element at the given index in an inline array at offset 0x10.)
+// Known callee 0x005B5990: Unknown::copyAssign_005B5990 (Copy-assigns from another Unknown.)
+extern uint32_t* ext_005B11D0(uintptr_t self, uint32_t index);
+extern void* ext_005B5990(void* self, const void* other);
+
+// Float constants in .rdata
+extern float mem_0092C8CC; // 1.5f
+extern float mem_0093E990; // 1000.0f
+
+// @name Unknown::InitArrayCopyAndDefaults_00610D70
+// @class Unknown
+// @summary Thiscall initializer: zeroes the four 32-bit elements of the inline array at +0x08 (indices 3..0), clears flag bytes +0x04..+0x06, copy-assigns the sub-object at +0x08 into the sub-object at +0x54, then stores the float defaults 1.5 and 1000.0 into the +0xA0..+0xB4 triplets.
+// @field Unknown +0x04 uint8_t field_0x04
+// @field Unknown +0x05 uint8_t field_0x05
+// @field Unknown +0x06 uint8_t field_0x06
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0xA0 float field_0xA0
+// @field Unknown +0xA4 float field_0xA4
+// @field Unknown +0xA8 float field_0xA8
+// @field Unknown +0xAC float field_0xAC
+// @field Unknown +0xB0 float field_0xB0
+// @field Unknown +0xB4 float field_0xB4
+void fn_00610D70(void* self) {
+    uint8_t* obj = reinterpret_cast<uint8_t*>(self);
+
+    // mov byte ptr [esi + 0x4/5/6], 0x0
+    lift_field<uint8_t>(obj, 0x04) = 0;
+    lift_field<uint8_t>(obj, 0x05) = 0;
+    lift_field<uint8_t>(obj, 0x06) = 0;
+
+    // Zero elements 3, 2, 1, 0 of the array at +0x08 (fldz/fstp -> +0.0f bit pattern is 0).
+    uintptr_t arr = reinterpret_cast<uintptr_t>(obj + 0x08);
+    ext_005B11D0(arr, 3)[0] = 0u;
+    ext_005B11D0(arr, 2)[0] = 0u;
+    ext_005B11D0(arr, 1)[0] = 0u;
+    ext_005B11D0(arr, 0)[0] = 0u;
+
+    // lea ecx, [esi + 0x54]; push edi (= esi + 0x08); call copyAssign
+    ext_005B5990(obj + 0x54, obj + 0x08);
+
+    // fld [0x92c8cc] -> fst [esi+0xa8] -> fst [esi+0xa4] -> fstp [esi+0xa0]
+    float v1 = mem_0092C8CC;
+    lift_field<float>(obj, 0xA8) = v1;
+    lift_field<float>(obj, 0xA4) = v1;
+    lift_field<float>(obj, 0xA0) = v1;
+
+    // fld [0x93e990] -> fst [esi+0xb4] -> fst [esi+0xb0] -> fstp [esi+0xac]
+    float v2 = mem_0093E990;
+    lift_field<float>(obj, 0xB4) = v2;
+    lift_field<float>(obj, 0xB0) = v2;
+    lift_field<float>(obj, 0xAC) = v2;
+}
+} // namespace lift_00610D70
