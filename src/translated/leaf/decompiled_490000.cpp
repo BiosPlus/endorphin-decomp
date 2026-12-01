@@ -9004,3 +9004,130 @@ extern void __fastcall fn_004969D0(void* self) {
     }
 }
 } // namespace lift_004969D0
+
+// [0x00491CA0] sub_00491CA0 (789 bytes)
+namespace lift_00491CA0 {
+// Known callee 0x004910E0: Unknown::copyConstruct_004910E0 (Copy-constructs an object from src: copies a byte and a dword, copy-constructs sub-objects at +0x08 and +0x18, then copies two floats at +0x74 and +0x78; returns this.)
+extern void* ext_004910E0(void* self, const void* src);
+// Known callee 0x00405FB0: throwErrorFromLiteral (Builds a std::string from the .rdata literal at 0x928F30 and throws it wrapped in a std::exception-derived object.)
+extern void ext_00405FB0(void* self);
+// Known callee 0x0048FB30: sub_0048FB30 (33B)
+extern uint32_t ext_0048FB30(void* self);
+// Known callee 0x0048FB80: allocArray124_0048FB80 (Allocates count*0x7C bytes via MFC80 ord_762; throws std::exception on multiplication overflow.)
+extern void* ext_0048FB80(uint32_t count);
+// Known callee 0x00491620: uninitializedCopyElems7C (Copy-constructs 0x7C-byte elements from [first,last) into dest; on exception destroys the constructed ones and rethrows. Returns the dest end.)
+extern void* ext_00491620(void* first, void* last, void* dest);
+// Known callee 0x00491890: computeIndexedElementPtr (Calls sub_004917B0 with the three args (plus ecx and a zeroed flag byte), then returns base + index * 0x7c.)
+extern void* ext_00491890(void* self, void* base, uint32_t index, const void* arg3);
+// Known callee 0x00491870: sub_00491870 (Auto-lifted identical-shape clone of 0x005694F0 (DestroyRangeForward_005694F0).)
+extern void ext_00491870(void* self, int edx_unused, void* a1, void* a2);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2();
+// Known callee 0x00491730: destroyRange7C (Destroys each 0x7C-byte element in [first, last): releases buffers at +0x18, frees pointer at +0xC, and clears +0xC/+0x10/+0x14.)
+extern void ext_00491730(void* first, void* last);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* buffer);
+// Known callee 0x00491980: sub_00491980 (Auto-lifted identical-shape clone of 0x0044C4D0 (DWORD_RangeCopy_thiscall).)
+extern void* ext_00491980(void* first, void* last, void* out);
+// Known callee 0x004914D0: copyRecordRange (Fills each 0x7C-byte record in [first, last) from the template record src (do-while over the range; no-op when first == last).)
+extern void ext_004914D0(void* first, void* last, const void* src);
+// Known callee 0x00491840: sub_00491840 (Auto-lifted identical-shape clone of 0x0054F290 (Unknown::RelocateRangeBackwardWrapper_0054F290).)
+extern void ext_00491840(void* begin, void* end, void* value);
+// Known callee 0x00490FD0: ArrayOwner::clear (Releases base buffers at +0x18, frees the heap block at +0x0C and zeroes the pointer/size fields.)
+extern void ext_00490FD0(void* self);
+
+namespace {
+constexpr uint32_t kRecordSize = 0x7C;
+constexpr uint32_t kMaxElements = 0x2108421;
+
+// Signed element count of [first, last) in 0x7C-byte records (truncating).
+inline int32_t elemsBetween(const uint8_t* first, const uint8_t* last) {
+    return static_cast<int32_t>((last - first) / static_cast<ptrdiff_t>(kRecordSize));
+}
+} // namespace
+
+// @name Unknown::insertCountCopies_00491CA0
+// @class Unknown
+// @summary Inserts count copies of a 0x7C-byte record at pos in the vector at self (begin +0x04, end +0x08, capacity end +0x0C); grows the buffer when needed and throws on overflow.
+// @field Unknown +0x04 uint8_t* field_0x04
+// @field Unknown +0x08 uint8_t* field_0x08
+// @field Unknown +0x0C uint8_t* field_0x0c
+void fn_00491CA0(void* self, void* sret_unused, void* pos, uint32_t count, const void* value) {
+    (void)sret_unused;
+
+    // Local copy of *value (ebp-0x98); cleared on every exit path.
+    struct TempRecord {
+        uint8_t bytes[kRecordSize];
+        ~TempRecord() { ext_00490FD0(bytes); }
+    } tmp;
+    ext_004910E0(tmp.bytes, value);
+
+    if (count == 0) {
+        return;
+    }
+
+    uint8_t*& begin = lift_field<uint8_t*>(self, 0x04);
+    uint8_t*& end = lift_field<uint8_t*>(self, 0x08);
+    uint8_t*& capEnd = lift_field<uint8_t*>(self, 0x0C);
+    uint8_t* const at = static_cast<uint8_t*>(pos);
+
+    const uint32_t capCount = begin ? static_cast<uint32_t>(elemsBetween(begin, capEnd)) : 0u;
+    const uint32_t size = begin ? static_cast<uint32_t>(elemsBetween(begin, end)) : 0u;
+
+    if (kMaxElements - size < count) {
+        ext_00405FB0(nullptr);
+    }
+
+    const uint32_t newSize = size + count;
+    const uint32_t n = count * kRecordSize;
+
+    if (capCount >= newSize) {
+        // Enough capacity: insert in place.
+        uint8_t* const oldEnd = end;
+        const uint32_t elemsAfter = static_cast<uint32_t>(elemsBetween(at, oldEnd));
+        if (elemsAfter >= count) {
+            uint8_t* const src = oldEnd - n;
+            end = static_cast<uint8_t*>(ext_00491980(src, oldEnd, oldEnd));
+            ext_00491840(at, src, oldEnd);
+            ext_004914D0(at, at + n, tmp.bytes);
+        } else {
+            ext_00491980(at, oldEnd, at + n);
+            ext_00491890(self, oldEnd, count - elemsAfter, tmp.bytes);
+            end = oldEnd + n;
+            ext_004914D0(at, oldEnd, tmp.bytes);
+        }
+        return;
+    }
+
+    // Grow: new capacity = 1.5 * old, or the required size if that is too small.
+    uint32_t newCap = (kMaxElements - capCount / 2 >= capCount) ? capCount + capCount / 2 : 0u;
+    if (newCap < newSize) {
+        newCap = ext_0048FB30(self) + count;
+    }
+
+    uint8_t* const oldBegin = begin;
+    uint8_t* const newBuf = static_cast<uint8_t*>(ext_0048FB80(newCap));
+    uint8_t* constructedEnd = newBuf;
+    try {
+        uint8_t* const p1 = static_cast<uint8_t*>(ext_00491620(oldBegin, at, newBuf));
+        uint8_t* const p2 = static_cast<uint8_t*>(ext_00491890(self, p1, count, tmp.bytes));
+        constructedEnd = p2;
+        ext_00491620(at, end, p2);
+    } catch (...) {
+        // Unwind: destroy what was built in the new buffer, free it, rethrow.
+        ext_00491870(self, 0, newBuf, constructedEnd);
+        ext_006A5C5C(newBuf);
+        ext_006A6DD2();
+        throw;
+    }
+
+    if (oldBegin != nullptr) {
+        ext_00491730(oldBegin, end);
+        ext_006A5C5C(oldBegin);
+    }
+
+    begin = newBuf;
+    end = newBuf + (count + size) * kRecordSize;
+    capEnd = newBuf + newCap * kRecordSize;
+}
+} // namespace lift_00491CA0
