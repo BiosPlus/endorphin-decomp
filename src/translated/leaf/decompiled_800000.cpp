@@ -6662,3 +6662,87 @@ uint32_t fn_00809C50(
     return 0x258;
 }
 } // namespace lift_00809C50
+
+// [0x00807330]
+namespace lift_00807330 {
+extern void ext_0080A750(uint32_t str);
+extern uint32_t ext_00809580(uint8_t* ctx, uint32_t* out1, uint32_t* out2, uint32_t* out4, uint32_t* out5, uint32_t* out3_b, uint32_t* out3_a, uint32_t* out6, uint32_t* out7, uint32_t* out8);
+extern void ext_0080A800(uint32_t fmt, uint32_t arg1);
+extern uint16_t ext_0080ACF0(uint32_t op, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+extern uint32_t ext_0080B060(uint32_t arg);
+extern uint32_t ext_008074E0(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, int64_t* out);
+
+extern uint32_t mem_00AB4460;
+extern uint32_t mem_00AB4498;
+extern uint32_t mem_00AB44D0;
+extern uint32_t mem_00AB44F4;
+extern uint32_t mem_00AB4528;
+extern uint32_t mem_00AB4530;
+extern uint32_t mem_00AB456C;
+
+// @name classicGetRtc
+// @summary Reads the real-time clock from a classic HASP key and converts it to hasptime.
+// @field HaspCtx +0x10 uint16_t field_0x10
+// @field HaspCtx +0x18 uint16_t field_0x18
+// @field HaspCtx +0x1A uint16_t field_0x1A
+// @field HaspCtx +0x1C uint16_t field_0x1C
+// @field HaspCtx +0x82 uint16_t field_0x82
+// @field HaspCtx +0x84 uint16_t field_0x84
+uint32_t fn_00807330(uint8_t* ctx, int64_t* out) {
+    if (lift_field<uint16_t>(ctx, 0x1C) == 2) {
+        ext_0080A750((uint32_t)(uintptr_t)&mem_00AB4460);
+        return 0xC;
+    }
+
+    uint32_t has_timekey = 0;
+    uint32_t time_id = 0;
+    uint32_t hasp_id = 0;
+    uint32_t status = ext_00809580(ctx, nullptr, &time_id, &hasp_id, nullptr, &has_timekey, nullptr, nullptr, nullptr, nullptr);
+    if (status != 0) {
+        ext_0080A800((uint32_t)(uintptr_t)&mem_00AB4498, status);
+        return status;
+    }
+
+    if (has_timekey == 0) {
+        ext_0080A750((uint32_t)(uintptr_t)&mem_00AB44D0);
+        return 0xC;
+    }
+
+    if (time_id != hasp_id) {
+        ext_0080A800((uint32_t)(uintptr_t)&mem_00AB44F4, time_id);
+        ext_0080A800((uint32_t)(uintptr_t)&mem_00AB4528, hasp_id);
+        status = 0x19;
+    }
+
+    lift_field<uint16_t>(ctx, 0x18) = 0x131;
+    ext_0080ACF0(1, (uint32_t)(uintptr_t)ctx, 0, 0);
+    uint16_t low_status = lift_field<uint16_t>(ctx, 0x1A);
+    if (low_status != 0) {
+        ext_0080A800((uint32_t)(uintptr_t)&mem_00AB4530, (uint32_t)low_status);
+        return ext_0080B060((uint32_t)low_status);
+    }
+
+    uint32_t sec = lift_field<uint16_t>(ctx, 0x10);
+    uint32_t min = lift_field<uint16_t>(ctx, 0x82);
+    uint32_t hour = lift_field<uint16_t>(ctx, 0x84);
+
+    lift_field<uint16_t>(ctx, 0x18) = 0x133;
+    ext_0080ACF0(1, (uint32_t)(uintptr_t)ctx, 0, 0);
+    low_status = lift_field<uint16_t>(ctx, 0x1A);
+    if (low_status != 0) {
+        ext_0080A800((uint32_t)(uintptr_t)&mem_00AB456C, (uint32_t)low_status);
+        return ext_0080B060((uint32_t)low_status);
+    }
+
+    uint32_t year_raw = lift_field<uint16_t>(ctx, 0x84);
+    uint32_t day = lift_field<uint16_t>(ctx, 0x10);
+    uint32_t month = lift_field<uint16_t>(ctx, 0x82);
+    uint32_t year = (year_raw <= 0x5B) ? (year_raw + 0x7D0) : (year_raw + 0x76C);
+
+    uint32_t conv_status = ext_008074E0(day, month, year, hour, min, sec, out);
+    if (status != 0) {
+        return status;
+    }
+    return conv_status;
+}
+} // namespace lift_00807330
