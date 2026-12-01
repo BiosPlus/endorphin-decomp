@@ -8833,3 +8833,119 @@ uint8_t __thiscall fn_0040CEF0(void* self) {
     return result;
 }
 } // namespace lift_0040CEF0
+
+// [0x0040ED60]
+namespace lift_0040ED60 {
+// Imported MSVCP80/MSVCR80 slots used by this function (call through the slot pointer).
+extern int mem_00924FC8;   // operator==(const string&, const char*)
+extern int mem_00924FB0;   // operator==(const string&, const string&)
+extern int mem_00924FDC;   // basic_string::operator=(const basic_string&)
+extern int mem_00924FF4;   // basic_string::~basic_string()
+extern int mem_00925134;   // _invalid_parameter_noinfo
+extern int mem_00928B5D;   // literal (const char*)
+extern int mem_00AC853C;   // literal string object
+extern int mem_00B59208;   // key string object
+
+// Known callees.
+extern void* __thiscall ext_0040C7F0(void* self, void* out_str, uint32_t mode);
+extern void* __thiscall ext_0040B3C0(void* self, void* out, const void* b);
+extern void __thiscall ext_0040ECB0(void* self, const void* value);
+extern int32_t __cdecl ext_00594000(void);
+extern void* __thiscall ext_0047A6C0(void* self, const void* key);
+extern int32_t __cdecl ext_00468180(void);
+extern uint32_t __thiscall ext_00468660(void* self);
+extern void __thiscall ext_0065C640(void* self);
+extern void __thiscall ext_0065C650(void* self);
+extern void __thiscall ext_004026E0(void* this_ptr);
+extern void __thiscall ext_0040E2F0(void* self);
+
+using MsvcStrEqCstrFn = bool(__cdecl*)(const void*, const void*);
+using MsvcStrEqStrFn  = bool(__cdecl*)(const void*, const void*);
+using MsvcStrAssignFn = void*(__thiscall*)(void*, const void*);
+using MsvcStrDtorFn   = void(__thiscall*)(void*);
+using VCall0Fn        = void*(__thiscall*)(void*);
+using VCall1Fn        = void(__thiscall*)(void*, void*);
+using VCall4Fn        = void(__thiscall*)(void*, void*, void*, uint32_t, uint32_t);
+
+static inline void* as_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+// Load the vtable pointer of obj and return the function pointer stored at byte offset `off`.
+static inline void* vslot(void* obj, ptrdiff_t off) {
+    void* vt = lift_field<void*>(obj, 0x00);
+    return lift_field<void*>(vt, off);
+}
+
+static inline bool str_eq_cstr(const void* s) {
+    return (*reinterpret_cast<MsvcStrEqCstrFn*>(&mem_00924FC8))(s, &mem_00928B5D);
+}
+
+static inline bool str_eq_str(const void* s, const void* lit) {
+    return (*reinterpret_cast<MsvcStrEqStrFn*>(&mem_00924FB0))(s, lit);
+}
+
+static inline void str_assign(void* dst, const void* src) {
+    (*reinterpret_cast<MsvcStrAssignFn*>(&mem_00924FDC))(dst, src);
+}
+
+static inline void str_dtor(void* s) {
+    (*reinterpret_cast<MsvcStrDtorFn*>(&mem_00924FF4))(s);
+}
+
+// @name CharacterDialog::applySelectedListItemName
+// @class CharacterDialog
+// @summary Reads the selected list item name; if it equals the literal, builds a prefixed path, stores it into the selected entry of an indexed table (under a lock), and runs the dialog's update thunk.
+// @field Unknown +0x23c uint32_t field_0x23c
+// @field Unknown +0x240 uint32_t field_0x240
+// @field Unknown +0x258 void* field_0x258
+// @field Unknown +0x26c void* field_0x26c
+// @field Unknown +0x490 uint8_t field_0x490
+void __thiscall fn_0040ED60(void* self, uint32_t mode) {
+    uint8_t name[28] = {};
+    ext_0040C7F0(self, name, mode);
+
+    if (str_eq_cstr(name)) {
+        uint8_t prefix[28] = {};
+        uint8_t list[12] = {};
+
+        ext_0040B3C0(self, prefix, name);
+        ext_0040ECB0(list, prefix);
+
+        void* obj = as_ptr(static_cast<uint32_t>(ext_00594000()));
+        void* table = lift_field<void*>(obj, 0x26c);
+        void* key = ext_0047A6C0(table, &mem_00B59208);
+
+        void* obj2 = as_ptr(ext_00468660(as_ptr(static_cast<uint32_t>(ext_00468180()))));
+        reinterpret_cast<VCall4Fn>(vslot(obj2, 0x24))(obj2, list, key, 0u, 0u);
+
+        void* obj3 = lift_field<void*>(obj, 0x258);
+        void* lock = reinterpret_cast<VCall0Fn>(vslot(obj3, 0x1d8))(obj3);
+        ext_0065C640(lock);
+
+        const uint32_t begin = lift_field<uint32_t>(obj, 0x23c);
+        const uint32_t end = lift_field<uint32_t>(obj, 0x240);
+        const int32_t size = static_cast<int32_t>(end - begin) >> 2;
+        const uint32_t idx = (begin != 0) ? static_cast<uint32_t>(size - 1) : 0xFFFFFFFFu;
+        if (begin == 0 || idx >= (static_cast<uint32_t>(end - begin) >> 2)) {
+            (*reinterpret_cast<void (__cdecl**)()>(&mem_00925134))();
+            std::abort();
+        }
+
+        void* entry = as_ptr(lift_field<uint32_t>(as_ptr(begin), static_cast<ptrdiff_t>(idx) * 4));
+        str_assign(static_cast<uint8_t*>(entry) + 0x490, prefix);
+
+        if (str_eq_str(name, &mem_00AC853C)) {
+            void* inner = static_cast<uint8_t*>(entry) + 0x04;
+            reinterpret_cast<VCall1Fn>(vslot(inner, 0x60))(inner, name);
+        }
+
+        ext_0065C650(lock);
+        ext_004026E0(list);
+        str_dtor(prefix);
+    }
+
+    ext_0040E2F0(self);
+    str_dtor(name);
+}
+} // namespace lift_0040ED60
