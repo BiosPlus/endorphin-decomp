@@ -12,5 +12,13 @@ namespace lifted_layout {
 struct Grid_Fields {
     // +0x0   int32_t                  baseOffset  (evidence: 0x00518650)
     // +0x4   int32_t                  width  (evidence: 0x00518650)
+    // +0x48  int32_t                  width  (evidence: 0x00791FF0)
+    // +0x4C  int32_t                  height  (evidence: 0x00791FF0)
+    // +0x50  double*                  data  (evidence: 0x00791FF0)
+    // +0x60  int32_t                  field_0x60  (evidence: 0x00791FF0)
+    // +0x64  uint8_t                  leftDegenerate  (evidence: 0x00791FF0)
+    // +0x65  uint8_t                  rightDegenerate  (evidence: 0x00791FF0)
+    // +0x66  uint8_t                  topDegenerate  (evidence: 0x00791FF0)
+    // +0x67  uint8_t                  bottomDegenerate  (evidence: 0x00791FF0)
 };
 } // namespace lifted_layout

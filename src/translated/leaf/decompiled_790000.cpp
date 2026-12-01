@@ -5978,3 +5978,76 @@ void __thiscall fn_0079F390(void* self) {
     lift_field<uint32_t>(self, 0x7dc) = 0;
 }
 } // namespace lift_0079F390
+
+// [0x00791FF0]
+namespace lift_00791FF0 {
+extern double mem_0092A278;
+extern double mem_00997100;
+
+static uint8_t check_edge_pair(const double* a, const double* b, int32_t count, int32_t stride_doubles) {
+    double s0_0 = mem_0092A278;
+    double s0_1 = mem_0092A278;
+    double s0_2 = mem_0092A278;
+    double s1_0 = mem_0092A278;
+    double s1_1 = mem_0092A278;
+    double s1_2 = mem_0092A278;
+
+    const double* a_next = a + stride_doubles;
+    const double* b_next = b + stride_doubles;
+
+    for (int32_t i = count; i != 0; --i) {
+        s0_0 += std::fabs(a[0] - a_next[0]);
+        s1_0 += std::fabs(b[0] - b_next[0]);
+        s0_1 += std::fabs(a[1] - a_next[1]);
+        s1_1 += std::fabs(b[1] - b_next[1]);
+        s0_2 += std::fabs(a[2] - a_next[2]);
+        s1_2 += std::fabs(b[2] - b_next[2]);
+
+        a += stride_doubles;
+        a_next += stride_doubles;
+        b += stride_doubles;
+        b_next += stride_doubles;
+    }
+
+    const double eps = mem_00997100;
+    if ((s0_0 < eps && s0_1 < eps && s0_2 < eps) ||
+        (s1_0 < eps && s1_1 < eps && s1_2 < eps)) {
+        return 1;
+    }
+    return 0;
+}
+
+// @name Grid::checkBoundaryDegeneracy
+// @class Grid
+// @summary Checks whether any of the four 2-row/2-column boundary strips of a 3D double grid are degenerate (constant within epsilon).
+// @field Grid +0x48 int32_t width
+// @field Grid +0x4c int32_t height
+// @field Grid +0x50 double* data
+// @field Grid +0x60 int32_t field_0x60
+// @field Grid +0x64 uint8_t leftDegenerate
+// @field Grid +0x65 uint8_t rightDegenerate
+// @field Grid +0x66 uint8_t topDegenerate
+// @field Grid +0x67 uint8_t bottomDegenerate
+void __thiscall sub_00791FF0(void* self) {
+    int32_t width = lift_field<int32_t>(self, 0x48);
+    int32_t height = lift_field<int32_t>(self, 0x4c);
+    const double* data = lift_field<const double*>(self, 0x50);
+
+    int32_t row_stride = width * 4;
+
+    lift_field<uint8_t>(self, 0x66) = check_edge_pair(data, data + row_stride, width - 1, 4);
+    lift_field<uint8_t>(self, 0x67) = check_edge_pair(
+        data + (height - 2) * row_stride,
+        data + (height - 1) * row_stride,
+        width - 1,
+        4);
+    lift_field<uint8_t>(self, 0x64) = check_edge_pair(data, data + 4, height - 1, row_stride);
+    lift_field<uint8_t>(self, 0x65) = check_edge_pair(
+        data + (width - 2) * 4,
+        data + (width - 1) * 4,
+        height - 1,
+        row_stride);
+
+    lift_field<int32_t>(self, 0x60) = 0;
+}
+} // namespace lift_00791FF0
