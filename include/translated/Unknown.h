@@ -2971,6 +2971,7 @@ struct Unknown_Fields {
     // +0xA0  float                    fa0  (evidence: 0x006465F0) // CONFLICT: multiple definitions at +0xA0
     // +0xA0  Buffer                   field_0xA0  (evidence: 0x0071E5F0) // CONFLICT: multiple definitions at +0xA0
     // +0xA0  DWORD                    field_0xA0  (evidence: 0x0070DD00) // CONFLICT: multiple definitions at +0xA0
+    // +0xA0  DynamicArray<double>     field_0xA0  (evidence: 0x0074B440) // CONFLICT: multiple definitions at +0xA0
     // +0xA0  float                    field_0xA0  (evidence: 0x00499960, 0x005442D0, 0x00648220) // CONFLICT: multiple definitions at +0xA0
     // +0xA0  int32_t                  field_0xA0  (evidence: 0x0071EB40) // CONFLICT: multiple definitions at +0xA0
     // +0xA0  std::string              field_0xA0  (evidence: 0x00465960, 0x004660F0) // CONFLICT: multiple definitions at +0xA0
@@ -3152,6 +3153,7 @@ struct Unknown_Fields {
     // +0xB8  uint32_t                 field_0x0b8  (evidence: 0x007EFF60, 0x007F0160) // CONFLICT: multiple definitions at +0xB8
     // +0xB8  Buffer                   field_0xB8  (evidence: 0x0071E5F0) // CONFLICT: multiple definitions at +0xB8
     // +0xB8  DWORD                    field_0xB8  (evidence: 0x00540F60, 0x0070DD00) // CONFLICT: multiple definitions at +0xB8
+    // +0xB8  DynamicArray<double>     field_0xB8  (evidence: 0x0074B440) // CONFLICT: multiple definitions at +0xB8
     // +0xB8  SortedArray              field_0xB8  (evidence: 0x00736C90, 0x00789C40) // CONFLICT: multiple definitions at +0xB8
     // +0xB8  float                    field_0xB8  (evidence: 0x0063D970, 0x0063DDF0) // CONFLICT: multiple definitions at +0xB8
     // +0xB8  int32_t                  field_0xB8  (evidence: 0x006DC460) // CONFLICT: multiple definitions at +0xB8

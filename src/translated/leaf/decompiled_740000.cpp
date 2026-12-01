@@ -2130,3 +2130,71 @@ extern void __thiscall fn_00743AD0(void* self) {
     ext_0072CFB0(obj);
 }
 } // namespace lift_00743AD0
+
+// [0x0074B440]
+namespace lift_0074B440 {
+// @name Unknown::parseDoubleArrayLine_0074B440
+// @class Unknown
+// @summary Parses a delimited line and appends parsed double values into one of two DynamicArray fields (+0xA0 or +0xB8) based on the leading tag.
+// @field Unknown +0xA0 DynamicArray<double> field_0xA0
+// @field Unknown +0xB8 DynamicArray<double> field_0xB8
+
+
+    void* __thiscall ext_006B9D80(void* ecx, const char* s);
+    void* __thiscall ext_006B9D10(void* ecx);
+    int32_t __thiscall ext_006BA4D0(void* ecx, const char* s);
+    void __thiscall ext_006B9D70(void* ecx);
+    void* __thiscall ext_006BA570(void* self, void* sret, int32_t index, const char* delim);
+    void* __thiscall ext_006B9E60(void* self, void* arg);
+    int32_t __fastcall ext_006E7460(void* self);
+    int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+
+    extern uint32_t mem_0092521C; // MSVCR80!sscanf
+
+using sscanf_fn_t = int(__cdecl*)(const char*, const char*, ...);
+
+static void appendParsedDoubles(void* arrayField, void* strObj1, void* strObj2, int32_t count) {
+    uint8_t tempStr[0x50] = {};
+    for (int32_t i = 1; i < count; ++i) {
+        void* tok = ext_006BA570(strObj1, tempStr, i, reinterpret_cast<const char*>(0x00AA9490));
+        ext_006B9E60(strObj2, tok);
+        ext_006B9D70(tempStr);
+
+        double val = 0.0;
+        const char* tokStr = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(strObj2)));
+        reinterpret_cast<sscanf_fn_t>(static_cast<uintptr_t>(mem_0092521C))(
+            tokStr, reinterpret_cast<const char*>(0x00AAE640), &val);
+
+        int32_t currentCount = *reinterpret_cast<int32_t*>(arrayField);
+        ext_006D2170(arrayField, currentCount, &val);
+    }
+}
+
+extern uint8_t __thiscall fn_0074B440(void* self, const char* line) {
+    char tagBuf[0x64] = {};
+    reinterpret_cast<sscanf_fn_t>(static_cast<uintptr_t>(mem_0092521C))(
+        line, reinterpret_cast<const char*>(0x00AAE648), tagBuf);
+
+    uint8_t strObj1[0x50] = {};
+    uint8_t strObj2[0x50] = {};
+    ext_006B9D80(strObj1, line);
+    ext_006B9D10(strObj2);
+
+    int32_t count = ext_006BA4D0(strObj1, reinterpret_cast<const char*>(0x00AA9490));
+    if (count < 2) {
+        ext_006B9D70(strObj2);
+        ext_006B9D70(strObj1);
+        return 0;
+    }
+
+    if (std::strcmp(tagBuf, reinterpret_cast<const char*>(0x00AAE644)) == 0) {
+        appendParsedDoubles(static_cast<uint8_t*>(self) + 0xA0, strObj1, strObj2, count);
+    } else if (std::strcmp(tagBuf, reinterpret_cast<const char*>(0x00AAE63C)) == 0) {
+        appendParsedDoubles(static_cast<uint8_t*>(self) + 0xB8, strObj1, strObj2, count);
+    }
+
+    ext_006B9D70(strObj2);
+    ext_006B9D70(strObj1);
+    return 1;
+}
+} // namespace lift_0074B440
