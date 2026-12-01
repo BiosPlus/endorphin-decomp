@@ -6784,3 +6784,32 @@ uint8_t __thiscall fn_007254A0(void* self, uint32_t arg0) {
     return 0;
 }
 } // namespace lift_007254A0
+
+// [0x00723920] sub_00723920 (48 bytes)
+namespace lift_00723920 {
+extern uint8_t __thiscall ext_00725940(void* self);
+extern void __thiscall ext_00723A40(void* self);
+
+// @name Unknown::finalizeIfReady_00723920
+// @class Unknown
+// @summary If the child at +0x10 reports ready (vtable +0x2c returns nonzero), finalizes the writer and calls the child's vtable +0x10 release; then resets state and returns 1.
+// @field Unknown +0x10 void* field_0x10
+extern uint8_t __thiscall fn_00723920(void* self) {
+    using BoolFn = uint8_t(__thiscall*)(void*);
+    using VoidFn = void(__thiscall*)(void*);
+
+    void* child = lift_field<void*>(self, 0x10);
+    if (child != nullptr) {
+        void** vtbl = *reinterpret_cast<void***>(child);
+        uint8_t ready = reinterpret_cast<BoolFn>(vtbl[0x2c / sizeof(void*)])(child); // vtable +0x2c
+        if (ready != 0) {
+            ext_00725940(self);
+            child = lift_field<void*>(self, 0x10);
+            void** vtbl2 = *reinterpret_cast<void***>(child);
+            reinterpret_cast<VoidFn>(vtbl2[0x10 / sizeof(void*)])(child); // vtable +0x10
+        }
+    }
+    ext_00723A40(self);
+    return 1;
+}
+} // namespace lift_00723920
