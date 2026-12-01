@@ -8384,3 +8384,99 @@ void fn_0041B300() {
     ext_004653B0(&mem_00AD6BC8, &path);
 }
 } // namespace lift_0041B300
+
+// [0x004118A0] sub_004118A0 (473 bytes)
+namespace lift_004118A0 {
+// Known callee 0x00413350: Unknown::eraseElementAt_00413350
+extern bool ext_00413350(void* self, int32_t idx);
+// Known callee 0x0059A140: sub_0059A140 (identical-shape clone of vectorRangeInsertHelper_0044CAF0)
+extern void ext_0059A140(void* self, void* out, void* vec, uint32_t* pos, const uint32_t* valuePtr);
+// Known callee 0x0043F520: Unknown::collectAndDispatchDequeNodes_0043F520
+extern void ext_0043F520(void* self, void* arg1, uint32_t arg2);
+// Known callee 0x00410D40: Container::invokeOnFirstElement
+extern void ext_00410D40(void* self);
+// Known callee 0x0043DC90: sub_0043DC90
+extern void ext_0043DC90(void* self, int32_t arg1);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764
+extern void ext_006A5C5C(void* ptr);
+
+// Import slots (IAT) and CRT/SEH globals. Win32 imports are called through
+// their slot; the CRT guard and SEH scope table are failure/prologue-only.
+extern uint32_t mem_0087BA98;   // SEH scope table (prologue boilerplate)
+extern uint32_t mem_00925134;   // _invalid_parameter_noinfo guard slot (failure path omitted)
+extern uint32_t mem_00925688;   // USER32!InvalidateRect IAT slot
+extern uint32_t mem_0092568C;   // USER32!UpdateWindow IAT slot
+
+// @name Unknown::eraseElementAndRefresh_004118A0
+// @class Unknown
+// @summary Erases element idx from the pointer vector at this+0x08, gathers the sub-vector values of the remaining elements into a temporary vector, dispatches them via the owner at this+0x30, invalidates and updates the owner window, then frees the temporary buffer.
+// @field Unknown +0x08 uint32_t* field_0x08_begin
+// @field Unknown +0x0C uint32_t* field_0x0C_end
+// @field Unknown +0x30 void* field_0x30
+void __thiscall fn_004118A0(void* self, int32_t idx) {
+    struct VecHeader {
+        uint32_t reserved;
+        uint32_t* begin;
+        uint32_t* end;
+        uint32_t* cap;
+    };
+    struct TempVector {
+        uint32_t* begin;
+        uint32_t* end;
+        uint32_t* cap;
+    };
+
+    auto* base = static_cast<uint8_t*>(self);
+    auto asPtr = [](uint32_t v) { return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(v)); };
+
+    (void)&mem_0087BA98;
+    (void)&mem_00925134;
+
+    ext_00413350(self, idx);
+
+    TempVector tmp{};
+    auto* vec = reinterpret_cast<VecHeader*>(base + 0x04);
+
+    uint32_t* cur = vec->begin + idx;
+    uint32_t* last = vec->end;
+    for (; cur != last; ++cur) {
+        uint8_t* elem = asPtr(*cur);
+        uint32_t innerBegin = *reinterpret_cast<uint32_t*>(elem + 0x18);
+        uint32_t innerEnd = *reinterpret_cast<uint32_t*>(elem + 0x1C);
+
+        for (uint32_t a = innerBegin; a != innerEnd; a += 4) {
+            uint32_t value = *reinterpret_cast<uint32_t*>(asPtr(a));
+
+            if (tmp.begin != nullptr) {
+                ptrdiff_t size = tmp.end - tmp.begin;
+                ptrdiff_t cap = tmp.cap - tmp.begin;
+                if (size < cap) {
+                    *tmp.end = value;
+                    ++tmp.end;
+                    continue;
+                }
+            }
+
+            void* insertOut[2] = {nullptr, nullptr};
+            ext_0059A140(&tmp, insertOut, &tmp, tmp.end, &value);
+        }
+    }
+
+    uint8_t* owner = asPtr(*reinterpret_cast<uint32_t*>(base + 0x30));
+    ext_0043F520(owner, &tmp, 0);
+    ext_00410D40(self);
+
+    uint32_t hwnd = *reinterpret_cast<uint32_t*>(owner + 0x20);
+    auto invalidateRect = *reinterpret_cast<int (__stdcall**)(uint32_t, const void*, int)>(&mem_00925688);
+    invalidateRect(hwnd, nullptr, 1);
+
+    auto updateWindow = *reinterpret_cast<int (__stdcall**)(uint32_t)>(&mem_0092568C);
+    updateWindow(*reinterpret_cast<uint32_t*>(owner + 0x20));
+
+    ext_0043DC90(owner, -1);
+
+    if (tmp.begin != nullptr) {
+        ext_006A5C5C(tmp.begin);
+    }
+}
+} // namespace lift_004118A0
