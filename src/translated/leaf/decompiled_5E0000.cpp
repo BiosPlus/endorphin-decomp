@@ -5354,3 +5354,85 @@ void __thiscall fn_005E1F70(void* self, const void* param) {
     ext_00493EE0(reinterpret_cast<void*>(static_cast<uintptr_t>(obj) + 0x258));
 }
 } // namespace lift_005E1F70
+
+// [0x005E1090]
+namespace lift_005E1090 {
+extern float mem_00968ED8;
+extern double mem_00968ED0;
+
+void __thiscall ext_0058AF80(void* self, void* out);
+void __thiscall ext_0067E820(void* self, const void* rhs);
+void __thiscall ext_006944D0(void* self, void* src);
+void __thiscall ext_00694520(void* self, void* q1, void* q2, float t, void* hist1, void* hist2);
+void __thiscall ext_00693DB0(void* out, const void* q1, const void* q2, float t);
+void __thiscall ext_0067E510(void* self, const void* p);
+
+// @name BlendTransformNode::evaluate
+// @class BlendTransformNode
+// @summary Evaluates and blends two transforms using slerp or unwrapped axis-angle interpolation based on weight
+// @field BlendTransformNode +0x234 void* baseNode
+// @field BlendTransformNode +0x294 float* weightPtr
+// @field BlendTransformNode +0x298 void* postTransform
+// @field BlendTransformNode +0x29c float[10] axisAngleHist1
+// @field BlendTransformNode +0x2c4 float[10] axisAngleHist2
+void __thiscall fn_005E1090(void* self, void* out) {
+    float w = *lift_field<float*>(self, 0x294);
+    if (!(w >= mem_00968ED8)) {
+        void* base = lift_field<void*>(self, 0x234);
+        void* baseIf = static_cast<uint8_t*>(base) + 4;
+        using BaseFn = void(__thiscall*)(void*, void*);
+        (*reinterpret_cast<BaseFn**>(baseIf))[0](baseIf, out);
+        return;
+    }
+
+    if (static_cast<double>(w) > mem_00968ED0) {
+        ext_0058AF80(self, out);
+        void* post = lift_field<void*>(self, 0x298);
+        if (post != nullptr) {
+            ext_0067E820(out, post);
+        }
+        return;
+    }
+
+    void* base = lift_field<void*>(self, 0x234);
+    void* baseIf = static_cast<uint8_t*>(base) + 4;
+    using BaseFn = void(__thiscall*)(void*, void*);
+    (*reinterpret_cast<BaseFn**>(baseIf))[0](baseIf, out);
+
+    float mat[16] = {
+        1.0f, 0.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f, 0.0f,
+        0.0f, 0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 0.0f, 1.0f
+    };
+    ext_0058AF80(self, mat);
+    void* post = lift_field<void*>(self, 0x298);
+    if (post != nullptr) {
+        ext_0067E820(mat, post);
+    }
+
+    float qOut[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    float q1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    float q2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    ext_006944D0(q2, mat);
+    ext_006944D0(q1, out);
+
+    using UseAxisAngleFn = uint8_t(__thiscall*)(void*);
+    uint8_t useAxisAngle = reinterpret_cast<UseAxisAngleFn*>(*reinterpret_cast<uintptr_t*>(self))[0x70 / 4](self);
+    if (useAxisAngle != 0) {
+        ext_00694520(qOut, q1, q2, w,
+                     static_cast<uint8_t*>(self) + 0x29c,
+                     static_cast<uint8_t*>(self) + 0x2c4);
+    } else {
+        ext_00693DB0(qOut, q1, q2, w);
+    }
+
+    ext_0067E510(out, qOut);
+
+    float* outF = static_cast<float*>(out);
+    float invW = 1.0f - w;
+    outF[12] = invW * outF[12] + w * mat[12];
+    outF[13] = invW * outF[13] + w * mat[13];
+    outF[14] = invW * outF[14] + w * mat[14];
+}
+} // namespace lift_005E1090
