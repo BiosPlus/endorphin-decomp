@@ -5590,3 +5590,41 @@ extern unsigned sub_0085B3F0(unsigned char* stream, int64_t value) {
     return ext_0085B330(buf, 1, count, stream);
 }
 } // namespace lift_0085B3F0
+
+// [0x0085B6D0] sub_0085B6D0 (768 bytes)
+namespace lift_0085B6D0 {
+// Known callee 0x00868690: unsigned 64-bit logical shift right (_aullshr); returns (hi:lo) >> n.
+extern uint64_t ext_00868690(uint32_t lo, uint32_t hi, uint32_t n);
+// Known callee 0x0085B330: MemStream::write (fwrite-style write of count items into a memory stream; returns items written).
+extern unsigned ext_0085B330(const void* src, unsigned size, unsigned count, unsigned char* stream);
+
+// @name writeVarUInt64_0085B6D0
+// @summary Writes unsigned 64-bit value (hi:lo) to stream using a 1..9 byte big-endian encoding chosen by magnitude (9 bytes when hi >= 0xFFFFFF80); returns bytes written.
+unsigned fn_0085B6D0(unsigned char* stream, uint32_t lo, uint32_t hi) {
+    uint32_t n;
+    if (hi == 0) {
+        if (lo < 0x80u)            n = 1;
+        else if (lo < 0x8000u)     n = 2;
+        else if (lo < 0x800000u)   n = 3;
+        else if (lo < 0x80000000u) n = 4;
+        else                       n = 5;
+    } else if (hi < 0xFFFFFF80u) {
+        n = 5;
+    } else {
+        n = 9;
+    }
+
+    uint8_t buf[9];
+    for (uint32_t i = 0; i + 1 < n; ++i) {
+        if (n == 9 && i == 0) {
+            buf[i] = 0;
+        } else {
+            uint32_t shift = 8u * (n - 1u - i);
+            buf[i] = static_cast<uint8_t>(ext_00868690(lo, hi, shift));
+        }
+    }
+    buf[n - 1] = static_cast<uint8_t>(lo);
+
+    return ext_0085B330(buf, 1, n, stream);
+}
+} // namespace lift_0085B6D0
