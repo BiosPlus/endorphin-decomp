@@ -6703,3 +6703,203 @@ void __cdecl fn_006FF870(uint16_t* out, const uint16_t* src) {
     ext_006D2160(arr1);
 }
 } // namespace lift_006FF870
+
+// [0x006FF230]
+namespace lift_006FF230 {
+// @name NormalizePath
+// @summary Normalizes an ASCII file path by resolving "." and ".." segments and preserving drive/UNC prefixes.
+
+
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+extern void* __thiscall ext_006B9D10(void* self);
+extern void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+extern int32_t __thiscall ext_006BA4D0(void* self, const char* delim);
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_006BA570(void* self, void* sret, int32_t index, const char* delim);
+extern void* __thiscall ext_006B9E60(void* self, void* arg);
+extern void __thiscall ext_006B9D70(void* self);
+extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+extern const char* __thiscall ext_006E7460(void* self);
+extern void __thiscall ext_006D2200(void* self, int32_t index);
+extern void __cdecl ext_006A5C5C(void* ptr);
+extern void* __thiscall ext_006B9EA0(void* self, uint8_t value);
+extern int32_t __thiscall ext_006BA660(void* self, const char* other);
+extern void __thiscall ext_006D2250(void* self);
+extern void* __thiscall ext_006BA200(void* self, uint32_t ch);
+extern void* __thiscall ext_006B9D20(void* self, void* obj);
+extern void* __thiscall ext_006BA1C0(void* self, void* arg);
+extern int32_t __thiscall ext_006B99C0(void* self);
+extern void* __thiscall ext_006BA890(void* self, void* out, int32_t count);
+extern void __thiscall ext_006D2160(void* self);
+
+extern const char mem_00AAB944[];
+extern const char mem_00AAB928[];
+extern const char mem_00AA93A0[];
+extern const char mem_00AAB940[];
+extern const char mem_00B5D2C0[];
+
+extern char* (__cdecl* mem_00925278)(const char* str, int ch);
+extern int32_t (__cdecl* mem_009252A0)(const char* s1, const char* s2, size_t n);
+
+void* __cdecl fn_006FF230(void* out, const char* src) {
+    uint8_t str_src[0x4c];
+    uint8_t str_res[0x4c];
+    uint8_t str_prefix[0x4c];
+    uint8_t arr1[0x18];
+    uint8_t arr2[0x18];
+    uint8_t arr3[0x18];
+
+    ext_006B9D80(str_src, src);
+    ext_006B9D10(str_res);
+
+    ext_006D2130(arr1, 0x10, 4);
+    lift_field<void*>(arr1, 0x14) = &lift_field<void*>(arr1, 0x10);
+
+    ext_006D2130(arr2, 0x10, 4);
+    lift_field<void*>(arr2, 0x14) = &lift_field<void*>(arr2, 0x10);
+
+    ext_006D2130(arr3, 0x10, 4);
+    lift_field<void*>(arr3, 0x14) = &lift_field<void*>(arr3, 0x10);
+
+    ext_006B9D10(str_prefix);
+
+    bool has_prefix = false;
+    int32_t count = ext_006BA4D0(str_src, mem_00AAB944);
+    for (int32_t i = 0; i < count; ++i) {
+        void* raw = ext_006A5C62(0x4c);
+        void* seg = raw ? ext_006B9D10(raw) : nullptr;
+        uint8_t str_tmp[0x4c];
+        void* tok = ext_006BA570(str_src, str_tmp, i, mem_00AAB944);
+        ext_006B9E60(seg, tok);
+        ext_006B9D70(str_tmp);
+        void* elem = seg;
+        ext_006D2170(arr1, lift_field<int32_t>(arr1, 0x00), &elem);
+    }
+
+    if (mem_00925278(ext_006E7460(str_src), ':') != nullptr) {
+        has_prefix = true;
+        void** data1 = lift_field<void**>(arr1, 0x10);
+        ext_006B9E60(str_prefix, data1[0]);
+        void* elem = data1[0];
+        ext_006D2200(arr1, 0);
+        if (elem) {
+            ext_006B9D70(elem);
+            ext_006A5C5C(elem);
+        }
+    } else if (mem_009252A0(ext_006E7460(str_src), mem_00AAB928, 2) == 0) {
+        has_prefix = true;
+        ext_006B9EA0(str_prefix, '\\');
+    }
+
+    for (int32_t i = lift_field<int32_t>(arr1, 0x00) - 1; i >= 0; --i) {
+        void** data1 = lift_field<void**>(arr1, 0x10);
+        void* seg = data1[i];
+        if (ext_006BA660(seg, mem_00AA93A0) == 0) {
+            ext_006D2200(arr1, i);
+            if (seg) {
+                ext_006B9D70(seg);
+                ext_006A5C5C(seg);
+            }
+        }
+    }
+
+    while (lift_field<int32_t>(arr1, 0x00) != 0) {
+        void** data1 = lift_field<void**>(arr1, 0x10);
+        void* seg = data1[0];
+        ext_006D2200(arr1, 0);
+        if (ext_006BA660(seg, mem_00AAB940) == 0) {
+            int32_t c3 = lift_field<int32_t>(arr3, 0x00);
+            if (c3 != 0) {
+                void** data3 = lift_field<void**>(arr3, 0x10);
+                void* popped = data3[c3 - 1];
+                ext_006D2200(arr3, c3 - 1);
+                if (popped) {
+                    ext_006B9D70(popped);
+                    ext_006A5C5C(popped);
+                }
+                if (seg) {
+                    ext_006B9D70(seg);
+                    ext_006A5C5C(seg);
+                }
+            } else {
+                void* elem = seg;
+                ext_006D2170(arr2, lift_field<int32_t>(arr2, 0x00), &elem);
+            }
+        } else {
+            void* elem = seg;
+            ext_006D2170(arr3, lift_field<int32_t>(arr3, 0x00), &elem);
+        }
+    }
+
+    bool done = false;
+    if (has_prefix) {
+        if (lift_field<int32_t>(arr2, 0x00) != 0) {
+            for (int32_t i = lift_field<int32_t>(arr2, 0x00); i != 0; --i) {
+                void** data2 = lift_field<void**>(arr2, 0x10);
+                void* elem = data2[i - 1];
+                if (elem) {
+                    ext_006B9D70(elem);
+                    ext_006A5C5C(elem);
+                }
+            }
+            ext_006D2250(arr2);
+
+            for (int32_t i = lift_field<int32_t>(arr3, 0x00); i != 0; --i) {
+                void** data3 = lift_field<void**>(arr3, 0x10);
+                void* elem = data3[i - 1];
+                if (elem) {
+                    ext_006B9D70(elem);
+                    ext_006A5C5C(elem);
+                }
+            }
+            ext_006D2250(arr3);
+
+            ext_006B9D80(out, mem_00B5D2C0);
+            done = true;
+        } else {
+            ext_006B9E60(str_res, str_prefix);
+            ext_006BA200(str_res, '\\');
+            if (lift_field<int32_t>(arr3, 0x00) == 0) {
+                ext_006B9D20(out, str_res);
+                done = true;
+            }
+        }
+    }
+
+    if (!done) {
+        while (lift_field<int32_t>(arr2, 0x00) != 0) {
+            void** data2 = lift_field<void**>(arr2, 0x10);
+            void* elem = data2[0];
+            ext_006D2200(arr2, 0);
+            ext_006BA1C0(str_res, elem);
+            ext_006BA200(str_res, '\\');
+            if (elem) {
+                ext_006B9D70(elem);
+                ext_006A5C5C(elem);
+            }
+        }
+        while (lift_field<int32_t>(arr3, 0x00) != 0) {
+            void** data3 = lift_field<void**>(arr3, 0x10);
+            void* elem = data3[0];
+            ext_006D2200(arr3, 0);
+            ext_006BA1C0(str_res, elem);
+            ext_006BA200(str_res, '\\');
+            if (elem) {
+                ext_006B9D70(elem);
+                ext_006A5C5C(elem);
+            }
+        }
+        int32_t len = ext_006B99C0(str_res);
+        ext_006BA890(str_res, out, len - 1);
+    }
+
+    ext_006B9D70(str_prefix);
+    ext_006D2160(arr3);
+    ext_006D2160(arr2);
+    ext_006D2160(arr1);
+    ext_006B9D70(str_res);
+    ext_006B9D70(str_src);
+
+    return out;
+}
+} // namespace lift_006FF230
