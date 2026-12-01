@@ -3932,3 +3932,34 @@ void* fn_0061E890(void* self) {
     return self;
 }
 } // namespace lift_0061E890
+
+// [0x0061D2A0]
+namespace lift_0061D2A0 {
+// @name Unknown::copyCtor_0061D2A0
+// @class Unknown
+// @summary Copy-constructs an Unknown from another: runs the base-initializer at sub_0061D1E0, installs the vtable chain at +0x00..+0x0C and +0x150, copies the byte at +0x160, and copy-constructs the subobject at +0x164 via ext_006128F0.
+// @field Unknown +0x00 uint32_t vftable_0x00
+// @field Unknown +0x04 uint32_t vftable_0x04
+// @field Unknown +0x08 uint32_t vftable_0x08
+// @field Unknown +0x0C uint32_t vftable_0x0C
+// @field Unknown +0x150 uint32_t vftable_0x150
+// @field Unknown +0x160 uint8_t field_0x160
+// @field Unknown +0x164 uint8_t field_0x164
+
+extern void __thiscall ext_0061D1E0(void* self, const void* other);
+extern void* __thiscall ext_006128F0(void* self, const void* other);
+
+void* __thiscall sub_0061D2A0(void* self, const void* other) {
+    ext_0061D1E0(self, other);
+    lift_field<uint32_t>(self, 0x00) = 0x009763F4;
+    lift_field<uint32_t>(self, 0x04) = 0x009763AC;
+    lift_field<uint32_t>(self, 0x08) = 0x0097636C;
+    lift_field<uint32_t>(self, 0x0C) = 0x0097631C;
+    lift_field<uint32_t>(self, 0x150) = 0x00976304;
+    lift_field<uint8_t>(self, 0x160) = lift_field<const uint8_t>(other, 0x160);
+    ext_006128F0(
+        static_cast<uint8_t*>(self) + 0x164,
+        static_cast<const uint8_t*>(other) + 0x164);
+    return self;
+}
+} // namespace lift_0061D2A0
