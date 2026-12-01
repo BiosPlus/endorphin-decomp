@@ -8433,3 +8433,199 @@ void __thiscall fn_005A4AE0(void* self, void* arg0) {
     }
 }
 } // namespace lift_005A4AE0
+
+// [0x005A7D20]
+namespace lift_005A7D20 {
+// Known callee 0x004AE040: eraseTreeSubtree_004AE040
+extern void __thiscall ext_004AE040(void* self, void* node);
+// Known callee 0x00427A60: advanceIteratorUntilMatch
+extern void __thiscall ext_00427A60(void* self);
+// Known callee 0x0063EFE0: sub_0063EFE0
+extern uint32_t __thiscall ext_0063EFE0(uint8_t* self, const char* name);
+// Known callee 0x004AE4F0: TreeMap::findOrInsertValue
+extern void* __thiscall ext_004AE4F0(void* self, const void* key);
+// Known callee 0x00406510: Unknown::copyStringRangeTruncate
+extern uint32_t __thiscall ext_00406510(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
+// Known callee 0x0040ECB0: Unknown::PushBackString_0040ECB0
+extern void __thiscall ext_0040ECB0(void* self, const void* value);
+
+// .rdata 0x00925134: MSVCR80!_invalid_parameter_noinfo import slot.
+extern void* mem_00925134;
+// .rdata 0x00924FC0: MSVCP80 operator==(std::string const&, char const*) import slot.
+extern void* mem_00924FC0;
+// .rdata 0x00924FF4: MSVCP80 std::string::~basic_string() import slot.
+extern void* mem_00924FF4;
+// .data 0x00A9F838: name pointer passed to sub_0063EFE0.
+extern const char* mem_00A9F838;
+// .rdata 0x0095E6DC: string literal compared against each record's name.
+extern const char mem_0095E6DC[];
+
+// @name RecordStore::rebuildNamedValueIndex_005A7D20
+// @class RecordStore
+// @summary Clears the tree at +0x650, then for each owner record whose name equals a fixed literal, walks its sub-range of items and inserts their string keys into the tree and appends them to the mapped vector.
+// @field RecordStore +0x654 uint32_t map_header
+// @field RecordStore +0x658 uint32_t map_size
+// @field RangeOwner +0x24 ElementVector range
+// @field ElementVector +0x04 uint32_t first
+// @field ElementVector +0x08 uint32_t last
+// @field Record +0x04 std::string name
+// @field Record +0x28 uint32_t children_first
+// @field Record +0x2C uint32_t children_last
+// @field ArrayBlock +0x04 uint32_t first
+// @field ArrayBlock +0x08 uint32_t last
+
+static inline void* as_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+static inline uint32_t as_u32(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+static inline uint32_t& field_u32(uint32_t base, ptrdiff_t offset) {
+    return lift_field<uint32_t>(as_ptr(base), offset);
+}
+
+struct CheckedIter {
+    uint32_t head;
+    uint32_t container;
+    uint32_t cursor;
+};
+
+[[noreturn]] static void invalid_parameter() {
+    (void)&mem_00925134;
+    std::abort();
+}
+
+// operator==(std::string const&, char const*) through the import slot.
+static bool string_equals_literal(const void* str, const char* lit) {
+    using EqFn = bool (*)(const void*, const char*);
+    return (*reinterpret_cast<EqFn*>(&mem_00924FC0))(str, lit);
+}
+
+// ~basic_string() through the import slot.
+static void destroy_string(void* str) {
+    using DtorFn = void (*)(void*);
+    (*reinterpret_cast<DtorFn*>(&mem_00924FF4))(str);
+}
+
+// Virtual call at vtable+0x8 on the object at obj: returns the string pointer.
+static void* call_vfunc_plus8(uint32_t obj, void* out) {
+    using Fn = void* (*)(void* self, void* out);
+    const uint32_t vtable = field_u32(obj, 0);
+    const uint32_t fn = field_u32(vtable, 8);
+    return reinterpret_cast<Fn>(static_cast<uintptr_t>(fn))(as_ptr(obj), out);
+}
+
+void __thiscall fn_005A7D20(void* self, void* owner) {
+    const uint32_t mapAddr = as_u32(self) + 0x650;
+    const uint32_t rangeAddr = as_u32(owner) + 0x24;
+
+    // Clear the tree at +0x650 and reset its header to empty.
+    const uint32_t root = field_u32(field_u32(mapAddr, 4), 4);
+    ext_004AE040(as_ptr(mapAddr), as_ptr(root));
+    const uint32_t header = field_u32(mapAddr, 4);
+    field_u32(header, 4) = header;
+    field_u32(mapAddr, 8) = 0;
+    field_u32(header, 0) = header;
+    field_u32(header, 8) = header;
+
+    // Outer range iterators over owner's range at +0x24.
+    if (field_u32(rangeAddr, 4) > field_u32(rangeAddr, 8)) {
+        invalid_parameter();
+    }
+    CheckedIter outerBegin{rangeAddr, rangeAddr, field_u32(rangeAddr, 4)};
+    ext_00427A60(&outerBegin);
+
+    if (field_u32(rangeAddr, 4) > field_u32(rangeAddr, 8)) {
+        invalid_parameter();
+    }
+    CheckedIter outerEnd{rangeAddr, rangeAddr, field_u32(rangeAddr, 8)};
+    ext_00427A60(&outerEnd);
+
+    for (;;) {
+        if (outerBegin.container == 0 || outerBegin.container != outerEnd.container) {
+            invalid_parameter();
+        }
+        if (outerBegin.cursor >= outerEnd.cursor) {
+            break;
+        }
+        if (outerBegin.container == 0) {
+            invalid_parameter();
+        }
+        if (!(outerBegin.cursor < field_u32(outerBegin.container, 8))) {
+            invalid_parameter();
+        }
+
+        const uint32_t record = field_u32(outerBegin.cursor, 0);
+
+        if (string_equals_literal(as_ptr(record + 4), mem_0095E6DC)) {
+            const uint32_t item = ext_0063EFE0(static_cast<uint8_t*>(as_ptr(record)), mem_00A9F838);
+            alignas(8) uint8_t keyTmp[32] = {};
+            void* keyStr = call_vfunc_plus8(item, keyTmp);
+            void* mapped = ext_004AE4F0(as_ptr(mapAddr), keyStr);
+            destroy_string(keyTmp);
+
+            const uint32_t valueAddr = as_u32(mapped);
+            if (field_u32(valueAddr, 4) > field_u32(valueAddr, 8)) {
+                invalid_parameter();
+            }
+            if (field_u32(valueAddr, 4) > field_u32(valueAddr, 8)) {
+                invalid_parameter();
+            }
+            uint32_t pairOut[2] = {};
+            ext_00406510(as_ptr(valueAddr), as_u32(pairOut), valueAddr,
+                         field_u32(valueAddr, 4), valueAddr, field_u32(valueAddr, 8));
+
+            // Record's sub-range at +0x24 (begin at +0x28, end at +0x2C).
+            const uint32_t subAddr = record + 0x24;
+            if (field_u32(record, 0x28) > field_u32(subAddr, 8)) {
+                invalid_parameter();
+            }
+            CheckedIter subBegin{subAddr, subAddr, field_u32(record, 0x28)};
+            ext_00427A60(&subBegin);
+
+            if (field_u32(subAddr, 4) > field_u32(subAddr, 8)) {
+                invalid_parameter();
+            }
+            CheckedIter subEnd{subAddr, subAddr, field_u32(subAddr, 8)};
+            ext_00427A60(&subEnd);
+
+            for (;;) {
+                if (subBegin.container == 0 || subBegin.container != subEnd.container) {
+                    invalid_parameter();
+                }
+                if (subBegin.cursor >= subEnd.cursor) {
+                    break;
+                }
+                if (subBegin.container == 0) {
+                    invalid_parameter();
+                }
+                if (!(subBegin.cursor < field_u32(subBegin.container, 8))) {
+                    invalid_parameter();
+                }
+
+                const uint32_t subItem = field_u32(subBegin.cursor, 0);
+                const uint32_t subObj = ext_0063EFE0(static_cast<uint8_t*>(as_ptr(subItem)), mem_00A9F838);
+                alignas(8) uint8_t strTmp[32] = {};
+                void* str = call_vfunc_plus8(subObj, strTmp);
+                ext_0040ECB0(as_ptr(valueAddr), str);
+                destroy_string(strTmp);
+
+                if (!(subBegin.cursor < field_u32(subBegin.container, 8))) {
+                    invalid_parameter();
+                }
+                subBegin.cursor += 4;
+                ext_00427A60(&subBegin);
+            }
+        }
+
+        // Shared tail for match and non-match: bounds-check and step the outer cursor.
+        if (!(outerBegin.cursor < field_u32(outerBegin.container, 8))) {
+            invalid_parameter();
+        }
+        outerBegin.cursor += 4;
+        ext_00427A60(&outerBegin);
+    }
+}
+} // namespace lift_005A7D20

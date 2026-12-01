@@ -11,8 +11,10 @@ struct ArrayBlock_Fields {
     // +0x0   float                    field_0x00  (evidence: 0x0056B200)
     // +0x4   void*                    begin  (evidence: 0x00402800, 0x00559980) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 field_0x04  (evidence: 0x0056B200) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 first  (evidence: 0x005A7D20) // CONFLICT: multiple definitions at +0x4
     // +0x8   void*                    end  (evidence: 0x00402800, 0x00559980) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 field_0x08  (evidence: 0x0056B200) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 last  (evidence: 0x005A7D20) // CONFLICT: multiple definitions at +0x8
     // +0xC   uint32_t                 field_0x0c  (evidence: 0x0056B200)
     // +0x14  uint32_t                 field_0x14  (evidence: 0x0056B200)
     // +0x18  uint32_t                 field_0x18  (evidence: 0x0056B200)
