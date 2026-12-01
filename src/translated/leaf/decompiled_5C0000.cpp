@@ -6691,3 +6691,128 @@ void* __thiscall fn_005CCA70(void* self, const void* other) {
     return self;
 }
 } // namespace lift_005CCA70
+
+// [0x005C0720]
+namespace lift_005C0720 {
+// @name Node::assignFromExtended_005C0720
+// @class Node
+// @summary Copy-assigns base Node state and deep-clones the subobject at +0x158, child vector at +0x174, and two maps at +0x15C/+0x168.
+// @field Node +0x158 void* field_0x158
+// @field Node +0x15C void* field_0x15C
+// @field Node +0x168 void* field_0x168
+// @field Node +0x174 void* field_0x174
+// @field Node +0x210 uint8_t field_0x210
+
+
+void* ext_005B6610(void* self, const void* other);
+void ext_0050BE20(void* self);
+void ext_005A0910(void* self, void* c1, void* first, void* c2, void* last);
+void ext_005AE480(void* self, void* node);
+void* ext_006A5C62(uint32_t size);
+void* ext_005CF210(void* self, const void* other);
+void ext_005B6750(void* self, void* obj);
+void ext_0050ED40(void* self, uint32_t count);
+void* ext_00587C80(void* self, const void* other);
+void ext_005C0200(void* self, void* child);
+void* ext_005CC390(void* self, uint32_t arg);
+void ext_005BF400(void* self, void* obj);
+void ext_00673C20(void* iter);
+void* ext_005CC5C0(void* self, const void* other);
+void ext_005BF510(void* self, void* obj);
+extern void (*mem_00925134)(void);
+
+static void clearTreeMap(void* map) {
+    void* head = lift_field<void*>(map, 0x04);
+    void* first = lift_field<void*>(head, 0x00);
+    ext_005A0910(map, map, first, map, head);
+    void* head_after = lift_field<void*>(map, 0x04);
+    void* root = lift_field<void*>(head_after, 0x04);
+    ext_005AE480(map, root);
+    head_after = lift_field<void*>(map, 0x04);
+    lift_field<void*>(head_after, 0x04) = head_after;
+    head_after = lift_field<void*>(map, 0x04);
+    lift_field<uint32_t>(map, 0x08) = 0;
+    lift_field<void*>(head_after, 0x00) = head_after;
+    head_after = lift_field<void*>(map, 0x04);
+    lift_field<void*>(head_after, 0x08) = head_after;
+}
+
+void* fn_005C0720(void* self, const void* other) {
+    if (self == other) {
+        return self;
+    }
+
+    ext_005B6610(self, other);
+
+    void* obj158 = lift_field<void*>(self, 0x158);
+    if (obj158) {
+        using DtorFn = void(*)(void*, int);
+        void* vtbl = lift_field<void*>(obj158, 0);
+        reinterpret_cast<DtorFn>(lift_field<void*>(vtbl, 0))(obj158, 1);
+    }
+    lift_field<void*>(self, 0x158) = nullptr;
+
+    uint8_t* self_bytes = reinterpret_cast<uint8_t*>(self);
+    const uint8_t* other_bytes = reinterpret_cast<const uint8_t*>(other);
+
+    void* self_vec = self_bytes + 0x174;
+    ext_0050BE20(self_vec);
+
+    clearTreeMap(self_bytes + 0x15C);
+    clearTreeMap(self_bytes + 0x168);
+
+    lift_field<uint8_t>(self, 0x210) = lift_field<uint8_t>(other, 0x210);
+
+    void* other158 = lift_field<void*>(other, 0x158);
+    if (other158) {
+        void* mem = ext_006A5C62(0xB4);
+        void* cloned = mem ? ext_005CF210(mem, other158) : nullptr;
+        ext_005B6750(self, cloned);
+    }
+
+    const uint8_t* other_vec = other_bytes + 0x174;
+    uint32_t begin = lift_field<uint32_t>(other_vec, 0x04);
+    uint32_t end = lift_field<uint32_t>(other_vec, 0x08);
+    uint32_t count = begin ? ((end - begin) >> 2) : 0;
+    ext_0050ED40(self_vec, count);
+
+    uint32_t* it = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(lift_field<uint32_t>(other_vec, 0x04)));
+    uint32_t* it_end = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(lift_field<uint32_t>(other_vec, 0x08)));
+    if (it > it_end) {
+        mem_00925134();
+    }
+    for (; it != it_end; ++it) {
+        void* src_item = reinterpret_cast<void*>(static_cast<uintptr_t>(*it));
+        void* mem = ext_006A5C62(0x1A0);
+        void* cloned = mem ? ext_00587C80(mem, src_item) : nullptr;
+        ext_005C0200(self, cloned);
+    }
+
+    struct TreeIter {
+        const void* container;
+        void* node;
+    };
+
+    const void* other_map1 = other_bytes + 0x15C;
+    TreeIter iter1{other_map1, lift_field<void*>(lift_field<void*>(other_map1, 0x04), 0x00)};
+    while (iter1.node != lift_field<void*>(other_map1, 0x04)) {
+        uint32_t val = lift_field<uint32_t>(iter1.node, 0x28);
+        void* mem = ext_006A5C62(0x1A0);
+        void* cloned = mem ? ext_005CC390(mem, val) : nullptr;
+        ext_005BF400(self, cloned);
+        ext_00673C20(&iter1);
+    }
+
+    const void* other_map2 = other_bytes + 0x168;
+    TreeIter iter2{other_map2, lift_field<void*>(lift_field<void*>(other_map2, 0x04), 0x00)};
+    while (iter2.node != lift_field<void*>(other_map2, 0x04)) {
+        void* val = lift_field<void*>(iter2.node, 0x28);
+        void* mem = ext_006A5C62(0x19C);
+        void* cloned = mem ? ext_005CC5C0(mem, val) : nullptr;
+        ext_005BF510(self, cloned);
+        ext_00673C20(&iter2);
+    }
+
+    return self;
+}
+} // namespace lift_005C0720
