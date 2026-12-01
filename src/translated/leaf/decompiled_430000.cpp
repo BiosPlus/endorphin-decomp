@@ -11731,3 +11731,159 @@ void fn_00436D40(void* self) {
     reinterpret_cast<VoidIntCall>(vslot(f, 0x98))(f, 5);
 }
 } // namespace lift_00436D40
+
+// [0x0043E800] sub_0043E800 (627 bytes)
+namespace lift_0043E800 {
+// IAT slot for MSVCR80!_invalid_parameter_noinfo (CRT guard calls, omitted; metadata only).
+extern int mem_00925134;
+
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* p);
+// Known callee 0x006A5FF2: thunk_MFC80_ord_1934 (IAT jump thunk forwarding to MFC80!ord_1934.)
+extern void ext_006A5FF2(void* self);
+// Known callee 0x0041B140: Container::clearAll
+extern void ext_0041B140(void* self);
+// Known callee 0x00678DE0: sub_00678DE0 (auto-lifted clone of 0x00503CD0)
+extern void ext_00678DE0(void* self);
+// Known callee 0x0043D710: Unknown::ReleasePointerArrayAndReset
+extern void ext_0043D710(void* self);
+// Known callee 0x005DF840: Tree::eraseRange(first, last); hidden return iterator at ret.
+struct TreeIter {
+    void* cont;
+    void* node;
+};
+extern void ext_005DF840(void* self, TreeIter* ret, void* firstCont, void* firstNode,
+                             void* lastCont, void* lastNode);
+// Known callee 0x0041C8E0: GuiControllerMFC::DestroyItemList
+extern void ext_0041C8E0(void* self);
+// Known callee 0x006A6310: thunk_MFC80_ord_760 (IAT jump thunk forwarding to MFC80!ord_760.)
+extern void ext_006A6310(void* self);
+
+static inline void call_virtual_dtor(void* obj) {
+    if (obj != nullptr) {
+        void** vtable = lift_field<void**>(obj, 0x00);
+        reinterpret_cast<void (*)(void*, int)>(vtable[0])(obj, 1);
+    }
+}
+
+// Frees the pointer stored at base+offset (if non-null) and clears the slot.
+static inline void release_slot(uint8_t* base, ptrdiff_t offset) {
+    void* p = lift_field<void*>(base, offset);
+    if (p != nullptr) {
+        ext_006A5C5C(p);
+    }
+    lift_field<void*>(base, offset) = nullptr;
+}
+
+// @name Unknown::destroyAndReleaseState_0043E800
+// @class Unknown
+// @summary Resets vtable, drains a pointer deque (virtual-deleting each element), destroys owned sub-objects and buffers, then tears down the header object.
+// @field Unknown +0x00 uint32_t vtable_0x00
+// @field Unknown +0x58 void* ptr_0x58
+// @field Unknown +0x5C void* ptr_0x5C
+// @field Unknown +0x60 void* ptr_0x60
+// @field Unknown +0x64 uint8_t list_0x64
+// @field Unknown +0x84 void* ptr_0x84
+// @field Unknown +0x88 void* ptr_0x88
+// @field Unknown +0x8C void* ptr_0x8C
+// @field Unknown +0x94 void* ptr_0x94
+// @field Unknown +0x98 void* ptr_0x98
+// @field Unknown +0x9C void* ptr_0x9C
+// @field Unknown +0xA4 uint8_t tree_0xA4
+// @field Unknown +0xA8 void* node_0xA8
+// @field Unknown +0xAC uint32_t size_0xAC
+// @field Unknown +0xB0 uint8_t deque_0xB0
+// @field Unknown +0xBC uint32_t begin_0xBC
+// @field Unknown +0xC0 uint32_t count_0xC0
+// @field Unknown +0x13C uint8_t sub_0x13C
+// @field Unknown +0x154 void* ptr_0x154
+// @field Unknown +0x158 uint32_t word_0x158
+// @field Unknown +0x15C uint32_t word_0x15C
+// @field Unknown +0x194 uint32_t obj_0x194
+// @field Unknown +0x1B4 uint8_t container_0x1B4
+// @field Unknown +0x218 uint32_t obj_0x218
+// @field Unknown +0x220 uint32_t obj_0x220
+// @field Unknown +0x228 uint32_t obj_0x228
+// @field Unknown +0x230 uint32_t obj_0x230
+// @field Unknown +0x23C void* ptr_0x23C
+// @field Unknown +0x240 uint32_t word_0x240
+// @field Unknown +0x244 uint32_t word_0x244
+void fn_0043E800(void* self) {
+    (void)&mem_00925134;
+    uint8_t* const base = static_cast<uint8_t*>(self);
+
+    lift_field<uint32_t>(base, 0x00) = 0x009320FCu;
+
+    // Drain deque at +0xB0 over index range [begin, begin + size).
+    // Layout: +0x04 map, +0x08 block offset, +0x0C begin, +0x10 size; 4 elements per block.
+    uint32_t i = lift_field<uint32_t>(base, 0xBC);
+    const uint32_t end = lift_field<uint32_t>(base, 0xB0 + 0x0C) +
+                         lift_field<uint32_t>(base, 0xB0 + 0x10);
+    while (i != end) {
+        uint32_t blk = i >> 2;
+        const uint32_t off = i & 3u;
+        const uint32_t myoff = lift_field<uint32_t>(base, 0xB0 + 0x08);
+        if (myoff <= blk) {
+            blk -= myoff;
+        }
+        void* const map = lift_field<void*>(base, 0xB0 + 0x04);
+        void* const block = lift_field<void*>(map, static_cast<ptrdiff_t>(blk) * 4);
+        void* const obj = lift_field<void*>(block, static_cast<ptrdiff_t>(off) * 4);
+        call_virtual_dtor(obj);
+        ++i;
+    }
+
+    release_slot(base, 0x23C);
+    lift_field<uint32_t>(base, 0x240) = 0;
+    lift_field<uint32_t>(base, 0x244) = 0;
+
+    lift_field<uint32_t>(base, 0x230) = 0x0092A23Cu;
+    ext_006A5FF2(base + 0x230);
+
+    lift_field<uint32_t>(base, 0x228) = 0x0092A23Cu;
+    ext_006A5FF2(base + 0x228);
+
+    lift_field<uint32_t>(base, 0x220) = 0x0092A23Cu;
+    ext_006A5FF2(base + 0x220);
+
+    lift_field<uint32_t>(base, 0x218) = 0x0092A23Cu;
+    ext_006A5FF2(base + 0x218);
+
+    ext_0041B140(base + 0x1B4);
+
+    lift_field<uint32_t>(base, 0x194) = 0x0092A23Cu;
+    ext_006A5FF2(base + 0x194);
+
+    release_slot(base, 0x154);
+    lift_field<uint32_t>(base, 0x158) = 0;
+    lift_field<uint32_t>(base, 0x15C) = 0;
+    ext_00678DE0(base + 0x13C);
+
+    ext_0043D710(base + 0xB0);
+
+    // Range-erase the tree at +0xA4 over [first, last) where last = *(+0xA8), first = *last.
+    void* const lastNode = lift_field<void*>(base, 0xA8);
+    void* const firstNode = lift_field<void*>(lastNode, 0x00);
+    TreeIter ret{};
+    ext_005DF840(base + 0xA4, &ret, base + 0xA4, firstNode, base + 0xA4, lastNode);
+
+    ext_006A5C5C(lift_field<void*>(base, 0xA8));
+    lift_field<void*>(base, 0xA8) = nullptr;
+    lift_field<uint32_t>(base, 0xAC) = 0;
+
+    release_slot(base, 0x94);
+    lift_field<void*>(base, 0x98) = nullptr;
+    lift_field<void*>(base, 0x9C) = nullptr;
+
+    release_slot(base, 0x84);
+    lift_field<void*>(base, 0x88) = nullptr;
+    lift_field<void*>(base, 0x8C) = nullptr;
+    ext_0041C8E0(base + 0x64);
+
+    release_slot(base, 0x58);
+    lift_field<void*>(base, 0x5C) = nullptr;
+    lift_field<void*>(base, 0x60) = nullptr;
+
+    ext_006A6310(base);
+}
+} // namespace lift_0043E800
