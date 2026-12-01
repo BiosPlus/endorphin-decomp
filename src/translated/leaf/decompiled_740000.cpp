@@ -2809,3 +2809,177 @@ bool fn_007415F0(void* self, void* a, void* b) {
     return true;
 }
 } // namespace lift_007415F0
+
+// [0x00741A10]
+namespace lift_00741A10 {
+// @name Unknown::loadProperties_00741A10
+// @class Unknown
+// @summary Reads property entries from the +0xAC reader subobject, creates and configures property objects on +0x04, and registers them in arg0.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0xAC void* field_0xAC
+
+
+extern uint8_t __thiscall ext_0079D6D0(const void* self);
+extern bool __thiscall ext_00726770(void* self, uint32_t key);
+extern bool __thiscall ext_00726860(void* self);
+extern uint32_t __thiscall ext_00726AA0(void* self, uint32_t key, uint32_t defaultValue);
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+extern int32_t __thiscall ext_006BA6C0(void* self, const char* other);
+extern void* __cdecl ext_006B9F80(void* out, void* a, void* b);
+extern void* __thiscall ext_006BA1C0(void* self, void* arg);
+extern void __thiscall ext_006B9D70(void* self);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern int32_t __thiscall ext_006D3B00(void* self, int32_t arg1, int32_t arg2, int32_t arg3);
+extern void __thiscall ext_006E6D70(void* self, uint32_t mask, uint8_t flag);
+extern void __thiscall ext_006BB0C0(void* self, uint32_t value);
+extern uint32_t __fastcall ext_006E7000(void* self);
+extern uint32_t __thiscall ext_00726B40(void* self, uint32_t key, uint32_t defaultValue);
+extern void __thiscall ext_006E6850(void* self, uint32_t flags);
+extern double __thiscall ext_00726C20(void* self, uint32_t key, double dflt);
+extern void __thiscall ext_006E6880(void* self, void* a, void* b);
+extern double __thiscall ext_00726BE0(void* self);
+extern void __thiscall ext_00726840(void* self);
+extern void* __thiscall ext_0077FB70(void* self, double r, double g, double b, double a);
+extern void __fastcall ext_006E68B0(void* self, void* edx, const double* v);
+extern void __cdecl ext_006D80A0(void);
+extern void __thiscall ext_006E6970(void* self, void* arg);
+extern void __thiscall ext_006E69A0(void* self, double x, double y, double z);
+extern void __thiscall ext_006E70E0(void* self, uint32_t lo, uint32_t hi);
+extern void __thiscall ext_006E7150(void* self, double value);
+extern void __thiscall ext_007268D0(void* self);
+
+extern uint32_t mem_00925284;
+
+bool __thiscall fn_00741A10(void* self, void* arg0) {
+    void* reader = lift_field<void*>(self, 0xAC);
+    if (!ext_0079D6D0(reader)) {
+        return true;
+    }
+
+    void* sub = static_cast<uint8_t*>(reader) + 4;
+    if (!ext_00726770(sub, 0x00AAE570u)) {
+        return true;
+    }
+
+    do {
+        if (ext_00726860(sub)) {
+            uint8_t s1[0x4C];
+            uint8_t s2[0x4C];
+            uint8_t s3[0x4C];
+
+            uint32_t k1 = ext_00726AA0(sub, 0x00AA8E74u, 0x00AAE564u);
+            ext_006B9D80(s1, reinterpret_cast<const char*>(static_cast<uintptr_t>(k1)));
+
+            uint32_t k2 = ext_00726AA0(sub, 0x00AA8E24u, 0x00B5D2C0u);
+            ext_006B9D80(s2, reinterpret_cast<const char*>(static_cast<uintptr_t>(k2)));
+
+            uint32_t k3 = ext_00726AA0(sub, 0x00AAE55Cu, 0x00B5D2C0u);
+            ext_006B9D80(s3, reinterpret_cast<const char*>(static_cast<uintptr_t>(k3)));
+
+            if (ext_006BA6C0(s2, reinterpret_cast<const char*>(0x00AA9494u)) != 0) {
+                uint8_t tmp1[0x4C];
+                uint8_t tmp2[0x4C];
+                uint8_t tmp3[0x4C];
+                uint8_t tmp4[0x4C];
+
+                void* p1 = ext_006B9D80(tmp1, reinterpret_cast<const char*>(0x00AAE558u));
+                void* p2 = ext_006B9D80(tmp2, reinterpret_cast<const char*>(0x00AAE554u));
+                void* c1 = ext_006B9F80(tmp3, p2, s2);
+                void* c2 = ext_006B9F80(tmp4, c1, p1);
+                ext_006BA1C0(s1, c2);
+
+                ext_006B9D70(tmp4);
+                ext_006B9D70(tmp3);
+                ext_006B9D70(tmp2);
+                ext_006B9D70(tmp1);
+            }
+
+            int32_t v3 = ext_006E7460(s3);
+            int32_t v2 = ext_006E7460(s2);
+            int32_t v1 = ext_006E7460(s1);
+            void* owner = lift_field<void*>(self, 0x04);
+            void* prop = reinterpret_cast<void*>(static_cast<uintptr_t>(
+                static_cast<uint32_t>(ext_006D3B00(owner, v1, v2, v3))));
+
+            if (prop != nullptr) {
+                ext_006E6D70(prop, 2, 1);
+                ext_006E6D70(prop, 1, 1);
+                ext_006BB0C0(arg0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(prop)));
+
+                uint32_t type = ext_006E7000(prop);
+                switch (type) {
+                    case 1: {
+                        uint32_t val = ext_00726B40(sub, 0x00AAE54Cu, 0);
+                        ext_006E6850(prop, val != 0 ? 1u : 0u);
+                        break;
+                    }
+                    case 2: {
+                        double d = ext_00726C20(sub, 0x00AAE54Cu, 0.0);
+                        uint32_t lo = 0;
+                        uint32_t hi = 0;
+                        std::memcpy(&lo, &d, 4);
+                        std::memcpy(&hi, reinterpret_cast<const uint8_t*>(&d) + 4, 4);
+                        ext_006E6880(prop, reinterpret_cast<void*>(static_cast<uintptr_t>(lo)),
+                                     reinterpret_cast<void*>(static_cast<uintptr_t>(hi)));
+                        break;
+                    }
+                    case 3: {
+                        if (ext_00726770(sub, 0x00AAE54Cu)) {
+                            double vec[3];
+                            for (int i = 0; i < 3; ++i) {
+                                vec[i] = ext_00726BE0(sub);
+                            }
+                            ext_00726840(sub);
+                            uint8_t color[32];
+                            ext_0077FB70(color, vec[0], vec[1], vec[2], 1.0);
+                            ext_006E68B0(prop, nullptr, reinterpret_cast<const double*>(color));
+                            ext_006D80A0();
+                        }
+                        break;
+                    }
+                    case 4: {
+                        uint32_t val = ext_00726B40(sub, 0x00AAE54Cu, 0);
+                        ext_006E6970(prop, reinterpret_cast<void*>(static_cast<uintptr_t>(val)));
+                        break;
+                    }
+                    case 5: {
+                        if (ext_00726770(sub, 0x00AAE54Cu)) {
+                            double vec[3];
+                            for (int i = 0; i < 3; ++i) {
+                                vec[i] = ext_00726BE0(sub);
+                            }
+                            ext_00726840(sub);
+                            ext_006E69A0(prop, vec[0], vec[1], vec[2]);
+                        }
+                        break;
+                    }
+                    default:
+                        break;
+                }
+
+                const double* hugePtr = reinterpret_cast<const double*>(static_cast<uintptr_t>(mem_00925284));
+                double d1 = ext_00726C20(sub, 0x00AAE548u, -(*hugePtr));
+                const double* hugePtr2 = reinterpret_cast<const double*>(static_cast<uintptr_t>(mem_00925284));
+                double d2 = ext_00726C20(sub, 0x00AAE544u, *hugePtr2);
+
+                uint32_t lo1 = 0;
+                uint32_t hi1 = 0;
+                std::memcpy(&lo1, &d1, 4);
+                std::memcpy(&hi1, reinterpret_cast<const uint8_t*>(&d1) + 4, 4);
+                ext_006E70E0(prop, lo1, hi1);
+                ext_006E7150(prop, d2);
+            }
+
+            ext_007268D0(sub);
+            ext_006B9D70(s3);
+            ext_006B9D70(s2);
+            ext_006B9D70(s1);
+        }
+
+        ext_00726840(sub);
+        sub = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    } while (ext_00726770(sub, 0x00AAE570u));
+
+    return true;
+}
+} // namespace lift_00741A10
