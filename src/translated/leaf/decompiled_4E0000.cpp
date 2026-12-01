@@ -6667,3 +6667,135 @@ void __cdecl sub_004EF030(void) {
     }
 }
 } // namespace lift_004EF030
+
+// [0x004E31D0]
+namespace lift_004E31D0 {
+extern void __thiscall ext_00405FB0(void* self);
+extern void* ext_00519D50(uint32_t count);
+extern void* ext_00490760(void* begin, void* end, void* dst, void* extra);
+extern void ext_0048A120(uint8_t* begin, uint8_t* end);
+extern void ext_006A5C5C(void* ptr);
+extern void ext_0048A9A0(void* begin, void* end);
+extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
+extern void ext_004DE370(void* begin, void* end, void* src);
+extern void* ext_004E1B50(void* first, void* last, void* dest);
+
+// @name Vector8::_Insert_n_004E31D0
+// @class Vector8
+// @summary Inserts count copies of an 8-byte element at where, growing storage or shifting existing elements as needed.
+// @field Vector8 +0x04 uint32_t _Myfirst
+// @field Vector8 +0x08 uint32_t _Mylast
+// @field Vector8 +0x0C uint32_t _Myend
+
+void __thiscall fn_004E31D0(void* self, void* /*unused*/, uint32_t where, uint32_t count, const uint32_t* val) {
+    struct Temp {
+        uint32_t lo;
+        uint32_t hi;
+    };
+
+    Temp tmp{};
+    if (val[1] != 0) {
+        uint32_t out_lo = 0;
+        using Fn = uint32_t* (__thiscall*)(uint32_t, uint32_t*, const uint32_t*);
+        uint32_t* vtable = *reinterpret_cast<uint32_t**>(val[1]);
+        auto fn = reinterpret_cast<Fn>(vtable[0x70 / 4]);
+        uint32_t* res = fn(val[1], &out_lo, val);
+        tmp.lo = *res;
+    } else {
+        tmp.lo = 0;
+    }
+    tmp.hi = val[1];
+
+    struct TempGuard {
+        Temp* t;
+        ~TempGuard() {
+            if (t->hi != 0) {
+                using DtorFn = void (__thiscall*)(uint32_t, Temp*);
+                uint32_t* vtable = *reinterpret_cast<uint32_t**>(t->hi);
+                auto fn = reinterpret_cast<DtorFn>(vtable[0x78 / 4]);
+                fn(t->hi, t);
+            }
+        }
+    } guard{&tmp};
+
+    if (count == 0) {
+        return;
+    }
+
+    uint32_t first = lift_field<uint32_t>(self, 0x04);
+    uint32_t last = lift_field<uint32_t>(self, 0x08);
+    uint32_t end = lift_field<uint32_t>(self, 0x0C);
+
+    uint32_t cap = (first != 0) ? ((end - first) >> 3) : 0u;
+    uint32_t size = (first != 0) ? ((last - first) >> 3) : 0u;
+
+    if (0x1FFFFFFFu - size < count) {
+        ext_00405FB0(self);
+    }
+
+    if (cap < size + count) {
+        uint32_t half_cap = cap >> 1;
+        uint32_t new_cap = (0x1FFFFFFFu - half_cap < cap) ? 0u : (cap + half_cap);
+        if (new_cap < size + count) {
+            new_cap = size + count;
+        }
+
+        void* new_buf = ext_00519D50(new_cap);
+        void* p = new_buf;
+        try {
+            p = ext_00490760(reinterpret_cast<void*>(first), reinterpret_cast<void*>(where), new_buf, self);
+            auto* dst_u32 = reinterpret_cast<uint32_t*>(p);
+            for (uint32_t i = 0; i < count; ++i) {
+                dst_u32[0] = tmp.lo;
+                dst_u32[1] = tmp.hi;
+                dst_u32 += 2;
+            }
+            p = dst_u32;
+            ext_00490760(reinterpret_cast<void*>(where), reinterpret_cast<void*>(last), p, self);
+        } catch (...) {
+            ext_0048A9A0(new_buf, p);
+            ext_006A5C5C(new_buf);
+            ext_006A6DD2(nullptr, nullptr);
+        }
+
+        uint32_t old_size = (first != 0) ? ((last - first) >> 3) : 0u;
+        uint32_t new_size = old_size + count;
+
+        if (first != 0) {
+            ext_0048A120(reinterpret_cast<uint8_t*>(first), reinterpret_cast<uint8_t*>(last));
+            ext_006A5C5C(reinterpret_cast<void*>(first));
+        }
+
+        uint32_t buf_addr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(new_buf));
+        lift_field<uint32_t>(self, 0x0C) = buf_addr + new_cap * 8;
+        lift_field<uint32_t>(self, 0x08) = buf_addr + new_size * 8;
+        lift_field<uint32_t>(self, 0x04) = buf_addr;
+        return;
+    }
+
+    uint32_t tail = (last - where) >> 3;
+    if (tail < count) {
+        uint32_t bytes = count * 8;
+        ext_00490760(reinterpret_cast<void*>(where), reinterpret_cast<void*>(last), reinterpret_cast<void*>(where + bytes), self);
+        try {
+            auto* dst_u32 = reinterpret_cast<uint32_t*>(last);
+            for (uint32_t i = 0; i < count - tail; ++i) {
+                dst_u32[0] = tmp.lo;
+                dst_u32[1] = tmp.hi;
+                dst_u32 += 2;
+            }
+        } catch (...) {
+            ext_0048A9A0(reinterpret_cast<void*>(where + bytes), reinterpret_cast<void*>(last + bytes));
+            ext_006A6DD2(nullptr, nullptr);
+        }
+        lift_field<uint32_t>(self, 0x08) = last + bytes;
+        ext_004DE370(reinterpret_cast<void*>(where), reinterpret_cast<void*>(last), &tmp);
+    } else {
+        uint32_t bytes = count * 8;
+        void* new_last = ext_00490760(reinterpret_cast<void*>(last - bytes), reinterpret_cast<void*>(last), reinterpret_cast<void*>(last), self);
+        lift_field<uint32_t>(self, 0x08) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(new_last));
+        ext_004E1B50(reinterpret_cast<void*>(where), reinterpret_cast<void*>(last - bytes), reinterpret_cast<void*>(last));
+        ext_004DE370(reinterpret_cast<void*>(where), reinterpret_cast<void*>(where + bytes), &tmp);
+    }
+}
+} // namespace lift_004E31D0
