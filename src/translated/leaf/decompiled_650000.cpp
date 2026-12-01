@@ -8328,3 +8328,44 @@ void* fn_00659E40(void* self) {
     return self;
 }
 } // namespace lift_00659E40
+
+// [0x0065A820] sub_0065A820 (130 bytes)
+namespace lift_0065A820 {
+// Known callee 0x00645E20: ConstructDefaultStateObject (Initializes vtable pointers, zeroes integer state, and sets float fields to 1.0f/0.0f defaults (thiscall, no args).)
+extern void ext_00645E20(void* self);
+// Known callee 0x0064CF50: Vector24::resize (Resizes a vector of 24-byte elements to n: grows via ext_0064CC90 (insert n-size copies of val at end) when n > size, erases [begin+n*24, end) via ext_0064CC10 when n < size, no-op when n == size or empty.)
+extern void ext_0064CF50(void* self, uint32_t n);
+// Known callee 0x00645A00: ZeroDoubleTripleRange (Zeroes the three doubles (+0x00, +0x08, +0x10) of every 24-byte entry in the range [begin, end) held at this+0x10/this+0x14.)
+extern void ext_00645A00(void* self);
+
+// @name ConstructAndResetState_0065A820
+// @class Unknown
+// @summary Runs the default-state constructor, writes the three vtable pointers and zeroes four state words, resizes the 24-byte vector at +0x0C to 6 zeroed entries, then zeroes the doubles of every vector entry.
+// @field Unknown +0x00 uint32_t vtable0
+// @field Unknown +0x04 uint32_t vtable1
+// @field Unknown +0x08 uint32_t vtable2
+// @field Unknown +0x0C void* vec24_0x0C
+// @field Unknown +0x10 void* vec24_begin
+// @field Unknown +0x14 void* vec24_end
+// @field Unknown +0x64 uint32_t field_0x64
+// @field Unknown +0x68 uint32_t field_0x68
+// @field Unknown +0x74 uint32_t field_0x74
+// @field Unknown +0x78 uint32_t field_0x78
+void fn_0065A820(void* self) {
+    ext_00645E20(self);
+
+    lift_field<uint32_t>(self, 0x64) = 0;
+    lift_field<uint32_t>(self, 0x68) = 0;
+    lift_field<uint32_t>(self, 0x74) = 0;
+    lift_field<uint32_t>(self, 0x78) = 0;
+
+    // Vtable pointers stored as raw 32-bit image addresses (0x0097E1xx data).
+    lift_field<uint32_t>(self, 0x00) = 0x0097E1ECu;
+    lift_field<uint32_t>(self, 0x04) = 0x0097E1D4u;
+    lift_field<uint32_t>(self, 0x08) = 0x0097E1A0u;
+
+    ext_0064CF50(static_cast<uint8_t*>(self) + 0x0C, 6);
+
+    ext_00645A00(self);
+}
+} // namespace lift_0065A820
