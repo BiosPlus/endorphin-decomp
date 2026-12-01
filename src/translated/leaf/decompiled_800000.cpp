@@ -4700,3 +4700,67 @@ uint32_t fn_0080B6C0(const uint8_t* src, uint32_t is_base64, uint32_t* out_flag)
     return status;
 }
 } // namespace lift_0080B6C0
+
+// [0x0080C350] sub_0080C350 (415 bytes)
+namespace lift_0080C350 {
+extern uint32_t ext_0080C090(const uint8_t* src, uint32_t is_base64, uint8_t** out_buf, uint8_t** out_payload, uint32_t* out_len);
+extern uint32_t ext_0080B740(uint8_t* payload, uint32_t len, uint32_t flag, uint32_t* out);
+extern uint32_t ext_00859730(void* hMem);
+extern void* ext_00859CF0(void* payload, uint32_t len);
+extern uint32_t ext_00859BB0(void* ctx, void** slot);
+extern uint32_t ext_00859B30(void* node, const uint32_t* keys, uint32_t flag, uint32_t (*cb)(uint32_t*, uint32_t*), uint32_t* out);
+extern uint32_t ext_00859E00(void* ctx, uint32_t offset, uint32_t mode);
+extern uint32_t ext_00859DD0(void* self);
+
+// @name decodeAndValidatePayload
+// @summary Decodes a payload, validates its key paths, clears *out on failure, frees the buffer and returns status.
+uint32_t fn_0080C350(const uint8_t* src, uint32_t is_base64, uint32_t* out) {
+    uint8_t* payload = nullptr;
+    uint8_t* buf = nullptr;
+    uint32_t len = is_base64;
+    uint32_t status = ext_0080C090(src, is_base64, &buf, &payload, &len);
+    if (status == 0) {
+        status = ext_0080B740(payload, len, 1, out);
+    }
+    if (status != 0) {
+        *out = 0;
+    }
+    if (buf != nullptr) {
+        ext_00859730(buf);
+    }
+    return status;
+}
+
+static uint32_t cb_0080C4A0(uint32_t* ctx, uint32_t* out) {
+    ext_00859E00((void*)(uintptr_t)ctx[1], ctx[2], 2);
+    *out = 0;
+    for (uint32_t i = 0; i < ctx[3]; i++) {
+        uint32_t b = ext_00859DD0((void*)(uintptr_t)ctx[1]);
+        *out = b | (*out << 8);
+    }
+    return 0;
+}
+
+uint32_t fn_0080C3D0(const uint8_t* src, uint32_t is_base64, uint32_t* out) {
+    uint8_t* payload = nullptr;
+    uint8_t* buf = nullptr;
+    void* node = nullptr;
+    uint32_t len = is_base64;
+    uint32_t keys[4] = {0x60000000u, 0xA0000000u, 0x80000002u, 0xFFFFFFFFu};
+    uint32_t status = ext_0080C090(src, is_base64, &buf, &payload, &len);
+    if (status == 0) {
+        void* root = ext_00859CF0(payload, len);
+        ext_00859BB0(root, &node);
+        if (ext_00859B30(node, keys, 0, (uint32_t (*)(uint32_t*, uint32_t*))cb_0080C4A0, out) == 1) {
+            goto done;
+        }
+        status = 2;
+    }
+    *out = 0;
+done:
+    if (buf != nullptr) {
+        ext_00859730(buf);
+    }
+    return status;
+}
+} // namespace lift_0080C350
