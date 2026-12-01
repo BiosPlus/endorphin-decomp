@@ -3129,3 +3129,139 @@ void fn_007F83B0(float* dst_transforms, void* node, int count, float dt) {
     }
 }
 } // namespace lift_007F83B0
+
+// [0x007F7FF0]
+namespace lift_007F7FF0 {
+// @name checkTriangleSweptCollision
+// @summary Tests swept points against a triangle geometry using iterative collision queries and updates the earliest hit time.
+// @field ObjSub +0x14 void* geom_base
+// @field Body +0x00 void* body_props
+// @field Body +0x48 void* active_item
+// @field BodyProps +0xa0 float threshold_scale
+
+
+void ext_007DB190(void* geom, const float* v0, const float* v1, const float* v2);
+uint32_t ext_007C6F70(uint32_t arg0);
+float ext_007C8810(const void* obj);
+void ext_00803C40(void* out, void* in);
+int32_t ext_00804BC0(void* ctx);
+
+int32_t fn_007F7FF0(
+    const float* const* verts,
+    float* out_t,
+    void* obj,
+    void* /*unused*/,
+    uint8_t* items,
+    int32_t count,
+    float step_t,
+    const float* dir,
+    void* body) {
+    uint8_t stack_buf[0x110]{};
+    // local_38 at offset 0x38, local_58 at offset 0x58, local_94 at offset 0x94
+    uint8_t* local_38 = stack_buf + 0x38;
+    uint8_t* local_58 = stack_buf + 0x58;
+    uint8_t* local_94 = stack_buf + 0x94;
+
+    void* subobj = lift_field<void*>(obj, 0x0);
+    void* geom_base = lift_field<void*>(subobj, 0x14);
+    uint32_t hit_flag = 0;
+
+    ext_007DB190(static_cast<uint8_t*>(geom_base) + 0x10, verts[0], verts[1], verts[2]);
+    lift_field<void*>(local_94, 0x44) = geom_base;
+
+    uint32_t f48 = ext_007C6F70(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj)));
+    lift_field<uint32_t>(local_94, 0x48) = f48;
+
+    void* subobj2 = lift_field<void*>(obj, 0x0);
+    float f1c = ext_007C8810(subobj2);
+    lift_field<float>(local_94, 0x1c) = f1c;
+
+    lift_field<void*>(local_38, 0x04) = local_94;
+    lift_field<void*>(local_38, 0x08) = body;
+    lift_field<void*>(local_38, 0x18) = local_58;
+
+    ext_00803C40(local_58, local_38);
+
+    void* body_props = lift_field<void*>(body, 0x0);
+    float threshold = static_cast<float>(
+        static_cast<double>(lift_field<float>(body_props, 0xa0)) * 0.0010000000474974513);
+    void* saved_body_48 = lift_field<void*>(body, 0x48);
+    float base_t = 0.0f;
+
+    if (count <= 0) {
+        lift_field<void*>(body, 0x48) = saved_body_48;
+        return 0;
+    }
+
+    uint8_t* cur_item = items + 0x38;
+    for (int32_t i = 0; i < count; ++i) {
+        if (*out_t <= base_t) {
+            lift_field<void*>(body, 0x48) = saved_body_48;
+            return static_cast<int32_t>(hit_flag);
+        }
+
+        float saved_x = lift_field<float>(cur_item, -0x8);
+        float saved_y = lift_field<float>(cur_item, -0x4);
+        float saved_z = lift_field<float>(cur_item, 0x0);
+        lift_field<void*>(body, 0x48) = cur_item - 0x38;
+
+        float cur_t = base_t;
+        int32_t iter = 0;
+
+        while (true) {
+            int32_t res = ext_00804BC0(local_38);
+            if (res == 1) {
+                break;
+            }
+
+            float dist = lift_field<float>(local_58, 0x30); // esp+0x88 -> local_58+0x30
+            if (threshold <= dist) {
+                break;
+            }
+
+            float ndotd = dir[1] * lift_field<float>(local_38, 0x24) +
+                          dir[0] * lift_field<float>(local_38, 0x20) +
+                          dir[2] * lift_field<float>(local_38, 0x28);
+            float denom = -ndotd;
+
+            if (!(denom > std::bit_cast<float>(uint32_t{0x358637BD}))) {
+                cur_t = static_cast<float>(static_cast<double>(*out_t) + 1.0);
+                break;
+            }
+
+            float step_dist = dist / denom;
+            float body_as_float = std::bit_cast<float>(
+                static_cast<uint32_t>(reinterpret_cast<uintptr_t>(body)));
+            cur_t += step_dist / body_as_float;
+
+            if (!(cur_t < base_t + step_t) || !(cur_t < *out_t)) {
+                break;
+            }
+
+            lift_field<float>(cur_item, -0x8) += dir[0] * step_dist;
+            lift_field<float>(cur_item, -0x4) += dir[1] * step_dist;
+            lift_field<float>(cur_item, 0x0) += dir[2] * step_dist;
+
+            ++iter;
+            if (iter >= 5) {
+                break;
+            }
+        }
+
+        if (cur_t < *out_t && cur_t >= 0.0f) {
+            *out_t = cur_t;
+            hit_flag = 1;
+        }
+
+        lift_field<float>(cur_item, -0x8) = saved_x;
+        lift_field<float>(cur_item, -0x4) = saved_y;
+        lift_field<float>(cur_item, 0x0) = saved_z;
+
+        cur_item += 0x40;
+        base_t += step_t;
+    }
+
+    lift_field<void*>(body, 0x48) = saved_body_48;
+    return static_cast<int32_t>(hit_flag);
+}
+} // namespace lift_007F7FF0

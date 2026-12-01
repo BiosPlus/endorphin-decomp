@@ -8,7 +8,8 @@
 // Recovered field layout for Body:
 namespace lifted_layout {
 struct Body_Fields {
-    // +0x0   void*                    field_0x00  (evidence: 0x0065A910)
+    // +0x0   void*                    body_props  (evidence: 0x007F7FF0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    field_0x00  (evidence: 0x0065A910) // CONFLICT: multiple definitions at +0x0
     // +0xC   uint32_t                 flags  (evidence: 0x007D64B0)
     // +0x10  float                    field_0x10  (evidence: 0x007CE060) // CONFLICT: multiple definitions at +0x10
     // +0x10  float[4]                 linearVelocity  (evidence: 0x007D64B0) // CONFLICT: multiple definitions at +0x10
@@ -18,6 +19,7 @@ struct Body_Fields {
     // +0x20  float                    field_0x20  (evidence: 0x007CE060) // CONFLICT: multiple definitions at +0x20
     // +0x24  float                    field_0x24  (evidence: 0x007CE060)
     // +0x28  float                    field_0x28  (evidence: 0x007CE060)
+    // +0x48  void*                    active_item  (evidence: 0x007F7FF0)
     // +0x80  float                    field_0x80  (evidence: 0x007D64B0)
     // +0x94  float                    field_0x94  (evidence: 0x007D64B0)
     // +0xA8  float                    field_0xa8  (evidence: 0x007D64B0)
