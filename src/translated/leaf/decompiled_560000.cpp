@@ -6363,3 +6363,106 @@ extern void* ext_0056C1F0(void* self, void* cfg, float* vec_in, void* arg3, int 
     return obj;
 }
 } // namespace lift_0056C1F0
+
+// [0x0056C5B0] sub_0056C5B0 (369 bytes)
+namespace lift_0056C5B0 {
+// Known callee 0x00554E50: Unknown::scaleByReciprocal_00554E50 (Calls ext_00553340 to produce a vec3 from (x, y, z), then divides it by self->field_0x20 and writes the result to out.)
+extern float* ext_00554E50(void* self, float* out, float x, float y, float z);
+// Known callee 0x0067E470: Unknown::buildPaddedEulerFromChannelName_0067E470 (Copies the by-value channel name string, builds an identity 3x3 via ext_00694FB0 using the angles pointer, then copies the packed result into the padded matrix at this via ext_0067DB10.)
+extern void ext_0067E470(void* self, const void* name, const float* angles);
+// Known callee 0x00554EB0: scaleVec3ByUnitModeInv_00554EB0 (Scales a 3D vector via ext_005533A0 and divides by (field_0x24 * field_0x10).)
+extern float* ext_00554EB0(void* self, float* out, float x, float y, float z);
+// Known callee 0x0056C010: parseTransformOrder (Parses a transform order string (TX/TY/TZ/RX/RY/RZ) and registers axis channels on the target object.)
+extern void ext_0056C010(void* self, void* arg1, const void* src_str);
+// Known callee 0x0056B900: sub_0056B900_hasMoreThanOneElement (Returns 1 if the range [+0x28, +0x2c) is non-null and spans more than one 4-byte element, else 0.)
+extern int ext_0056B900(void* self);
+// Known callee 0x0056C1F0: Unknown::buildTransformChannels_0056C1F0 (Scales an input vector by a unit factor; either walks cfg's child list or builds a transform channel node and attaches it.)
+extern void* ext_0056C1F0(void* self, void* cfg, float* vec_in, void* arg3, int arg4);
+
+// Import IAT slots (MSVCP80 std::string copy ctor / assign, MSVCR80 _invalid_parameter_noinfo).
+extern void* mem_00924FE0;
+extern void* mem_00924FDC;
+extern void* mem_00925134;
+
+// @name Unknown::applyScaledTransformChannels_0056C5B0
+// @class Unknown
+// @summary Builds two scaled vectors from arg2 floats, writes them and a unit w into the object returned by a->sub(+0x4) vtable slot 3, then walks arg2's pointer range calling ext_0056C1F0 for each element.
+// @field Unknown +0x420 void* field_0x420
+// @field ArgA +0x00 void* vtable
+// @field ArgA +0x04 void* field_0x04
+// @field ArgA +0x4c char field_0x4c[28]
+// @field ArgB +0x08 char field_0x08[28]
+// @field ArgB +0x24 uint8_t field_0x24
+// @field ArgB +0x28 uint8_t* field_0x28
+// @field ArgB +0x2c uint8_t* field_0x2c
+// @field ArgB +0x54 char field_0x54[28]
+// @field ArgB +0x70 char field_0x70[28]
+// @field ArgB +0x8c float field_0x8c
+// @field ArgB +0x90 float field_0x90
+// @field ArgB +0x94 float field_0x94
+// @field ArgB +0x98 float field_0x98
+// @field ArgB +0x9c float field_0x9c
+// @field ArgB +0xa0 float field_0xa0
+// @field RetObj +0x30 float field_0x30
+// @field RetObj +0x34 float field_0x34
+// @field RetObj +0x38 float field_0x38
+// @field RetObj +0x3c float field_0x3c
+void fn_0056C5B0(void* self, void* a, void* b) {
+    uint8_t* const pa = static_cast<uint8_t*>(a);
+    uint8_t* const pb = static_cast<uint8_t*>(b);
+
+    // Embedded polymorphic subobject at a+0x4: slot 3 (byte offset 0xc) returns the target object.
+    uint8_t* const sub = pa + 0x4;
+    void** const sub_vtbl = *reinterpret_cast<void***>(sub);
+    void* const target = reinterpret_cast<void* (*)(void*, void*)>(sub_vtbl[3])(sub, lift_field<void*>(self, 0x420));
+
+    // First vector: from b+0x98..0xa0, scaled through self+0x5c.
+    float vec1[3] = {};
+    ext_00554E50(static_cast<uint8_t*>(self) + 0x5c, vec1,
+                 lift_field<float>(pb, 0x98), lift_field<float>(pb, 0x9c), lift_field<float>(pb, 0xa0));
+
+    // By-value name string at b+0x70: copy-construct via the MSVCP80 slot, then pass it on.
+    alignas(8) uint8_t name_copy[0x1c];
+    reinterpret_cast<void* (*)(void*, const void*)>(mem_00924FE0)(name_copy, pb + 0x70);
+
+    // Name string and angles vec1 feed the padded-matrix builder on the target.
+    ext_0067E470(target, name_copy, vec1);
+
+    // Second vector: from b+0x8c..0x94, scaled through self+0x5c.
+    float vec2[3] = {};
+    ext_00554EB0(static_cast<uint8_t*>(self) + 0x5c, vec2,
+                 lift_field<float>(pb, 0x8c), lift_field<float>(pb, 0x90), lift_field<float>(pb, 0x94));
+
+    // Write vec2 and unit w into the target.
+    lift_field<float>(target, 0x30) = vec2[0];
+    lift_field<float>(target, 0x34) = vec2[1];
+    lift_field<float>(target, 0x38) = vec2[2];
+    lift_field<float>(target, 0x3c) = 1.0f;
+
+    // sub->vtbl[1](sub, 0)
+    reinterpret_cast<void (*)(void*, int)>(sub_vtbl[1])(sub, 0);
+
+    // a->vtbl[0x5c](a, b+0x8)  (slot index 0x5c / 4 = 23)
+    void** const a_vtbl = *reinterpret_cast<void***>(pa);
+    reinterpret_cast<void (*)(void*, void*)>(a_vtbl[23])(pa, pb + 0x8);
+
+    // a+0x4c = b+0x8 (std::string assign via the MSVCP80 slot).
+    reinterpret_cast<void* (*)(void*, const void*)>(mem_00924FDC)(pa + 0x4c, pb + 0x8);
+
+    // Parse the transform-order string at b+0x54 into self's channel set.
+    ext_0056C010(self, pa, pb + 0x54);
+
+    // Walk [b+0x28, b+0x2c) and hand each element to the channel builder.
+    // Bounds checks fall through to _invalid_parameter_noinfo when violated.
+    for (uint8_t* cur = *reinterpret_cast<uint8_t**>(pb + 0x28);
+         cur != *reinterpret_cast<uint8_t**>(pb + 0x2c);
+         cur += 4) {
+        if (!(cur < *reinterpret_cast<uint8_t**>(pb + 0x2c))) {
+            reinterpret_cast<void (*)()>(mem_00925134)();
+        }
+        const int flag = ext_0056B900(pb);
+        void* const elem = *reinterpret_cast<void**>(cur);
+        ext_0056C1F0(self, elem, vec2, pa, flag);
+    }
+}
+} // namespace lift_0056C5B0
