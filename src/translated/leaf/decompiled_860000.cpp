@@ -5543,3 +5543,239 @@ void __cdecl sub_0086A2B0(uint32_t* q, uint32_t* r, const uint32_t* u, uint32_t 
     }
 }
 } // namespace lift_0086A2B0
+
+// [0x0086B850]
+namespace lift_0086B850 {
+void ext_0086B700(const uint32_t* src, uint32_t mode, uint32_t* dst);
+void ext_0086EFD0(uint32_t* dst);
+
+extern int16_t mem_00BC7D80[];
+extern uint32_t mem_00BC7888[];
+extern int16_t mem_00BC7EBC[];
+extern uint32_t mem_00BC7B00[];
+extern uint8_t mem_00BC8000[];
+
+// @name gf2Inv317_0086B850
+// @summary Computes modular inverse in GF(2^317) using binary extended GCD and packs result into 5 dwords.
+void fn_0086B850(const uint32_t* src, uint32_t* dst) {
+    uint32_t u[10];
+    uint32_t m[10];
+    uint32_t a[10];
+    uint32_t b[10];
+
+    m[0] = 0x1fffffffu;
+    for (int i = 1; i <= 9; ++i) {
+        m[i] = 0xffffffffu;
+    }
+    for (int i = 0; i <= 9; ++i) {
+        u[i] = 0;
+    }
+
+    int16_t dx = 0;
+    for (int16_t si = 4; si >= 0; --si) {
+        int16_t di = (si > 0) ? 0x20 : 0x1e;
+        uint32_t ebx = src[si];
+        while (di > 0) {
+            if (ebx & 1u) {
+                int32_t idx = dx;
+                u[mem_00BC7D80[idx]] |= mem_00BC7888[idx];
+                u[mem_00BC7EBC[idx]] |= mem_00BC7B00[idx];
+            }
+            ebx >>= 1;
+            ++dx;
+            --di;
+        }
+    }
+
+    for (int i = 0; i <= 9; ++i) {
+        b[i] = 0;
+        a[i] = 0;
+    }
+    a[9] = 1;
+
+    int16_t v_idx = 9;
+    int16_t shift_acc = 0;
+    int16_t u_idx = 0;
+
+    uint8_t dl;
+    do {
+        dl = mem_00BC8000[u[9] & 0xffu];
+        shift_acc += dl;
+        uint8_t shl_amt = (uint8_t)(0x20 - dl);
+        uint16_t cx = 0;
+        for (int16_t di = 0; di <= 9; ++di) {
+            uint32_t eax = u[di];
+            uint32_t esi = ((uint32_t)(int32_t)(int16_t)cx << (shl_amt & 31u)) | (eax >> (dl & 31u));
+            cx = (uint16_t)eax;
+            u[di] = esi;
+        }
+    } while (dl == 8 && (u[9] & 1u) == 0);
+
+    {
+        int16_t cx = 0;
+        while (cx < 9 && u[cx] == 0) {
+            ++cx;
+        }
+        if (cx >= 9 && u[9] == 1u) {
+            goto done_gcd;
+        }
+    }
+
+loop_u_ge_m:
+    while (u[u_idx] == 0 && m[u_idx] == 0) {
+        ++u_idx;
+    }
+    if (u[u_idx] < m[u_idx]) {
+        goto L_bbbf;
+    }
+
+L_ba01:
+    {
+        int16_t tmp18 = u_idx;
+        int32_t tmp1c = u_idx;
+        for (int16_t i = u_idx; i <= 9; ++i) {
+            u[i] ^= m[i];
+        }
+        for (int16_t i = v_idx; i <= 9; ++i) {
+            a[i] ^= b[i];
+        }
+        do {
+            int16_t si = 9;
+            uint16_t carry = 0;
+            dl = mem_00BC8000[u[9] & 0xffu];
+            shift_acc += dl;
+            if (v_idx <= si) {
+                uint8_t bl = (uint8_t)(0x20 - dl);
+                while (v_idx <= si) {
+                    uint32_t eax = b[si];
+                    uint32_t ebp = (eax << (dl & 31u)) | (uint32_t)(int32_t)(int16_t)carry;
+                    carry = (uint16_t)(eax >> (bl & 31u));
+                    b[si] = ebp;
+                    --si;
+                }
+            }
+            if (carry != 0) {
+                v_idx = si;
+                b[si] = (uint32_t)(int32_t)(int16_t)carry;
+            }
+            if (tmp1c <= 9) {
+                uint16_t cx = 0;
+                uint8_t bl = (uint8_t)(0x20 - dl);
+                for (int16_t si2 = u_idx; si2 <= 9; ++si2) {
+                    uint32_t ebp = u[si2];
+                    uint32_t eax = ((uint32_t)(int32_t)(int16_t)cx << (bl & 31u)) | (ebp >> (dl & 31u));
+                    cx = (uint16_t)ebp;
+                    u[si2] = eax;
+                }
+            }
+        } while (dl == 8 && (u[9] & 1u) == 0);
+
+        tmp18 = u_idx;
+        if (tmp1c < 9) {
+            while (tmp18 < 9 && u[tmp18] == 0) {
+                ++tmp18;
+            }
+        }
+        if (tmp18 < 9 || u[9] != 1u) {
+            goto loop_u_ge_m;
+        }
+        if (tmp18 > 0) {
+            goto done_gcd;
+        }
+    }
+
+L_bb80:
+    while (m[u_idx] == 0 && u[u_idx] == 0) {
+        ++u_idx;
+    }
+    if (u[u_idx] > m[u_idx]) {
+        goto L_ba01;
+    }
+
+L_bbbf:
+    {
+        int16_t tmp18 = u_idx;
+        int32_t tmp1c = u_idx;
+        for (int16_t i = u_idx; i <= 9; ++i) {
+            m[i] ^= u[i];
+        }
+        for (int16_t i = v_idx; i <= 9; ++i) {
+            b[i] ^= a[i];
+        }
+        do {
+            int16_t si = 9;
+            uint16_t carry = 0;
+            dl = mem_00BC8000[m[9] & 0xffu];
+            shift_acc += dl;
+            if (v_idx <= si) {
+                uint8_t bl = (uint8_t)(0x20 - dl);
+                while (v_idx <= si) {
+                    uint32_t eax = a[si];
+                    uint32_t ebp = (eax << (dl & 31u)) | (uint32_t)(int32_t)(int16_t)carry;
+                    carry = (uint16_t)(eax >> (bl & 31u));
+                    a[si] = ebp;
+                    --si;
+                }
+            }
+            if (carry != 0) {
+                v_idx = si;
+                a[si] = (uint32_t)(int32_t)(int16_t)carry;
+            }
+            if (tmp1c <= 9) {
+                uint16_t cx = 0;
+                uint8_t bl = (uint8_t)(0x20 - dl);
+                for (int16_t si2 = u_idx; si2 <= 9; ++si2) {
+                    uint32_t ebp = m[si2];
+                    uint32_t eax = ((uint32_t)(int32_t)(int16_t)cx << (bl & 31u)) | (ebp >> (dl & 31u));
+                    cx = (uint16_t)ebp;
+                    m[si2] = eax;
+                }
+            }
+        } while (dl == 8 && (m[9] & 1u) == 0);
+
+        tmp18 = u_idx;
+        if (tmp1c < 9) {
+            while (tmp18 < 9 && m[tmp18] == 0) {
+                ++tmp18;
+            }
+        }
+        if (tmp18 < 9 || m[9] != 1u) {
+            goto L_bb80;
+        }
+        for (int i = 0; i <= 9; ++i) {
+            a[i] = b[i];
+        }
+    }
+
+done_gcd:
+    {
+        int32_t mode = 0x13d - (int32_t)(int16_t)(shift_acc % 0x13d);
+        ext_0086B700(a, (uint32_t)mode, a);
+    }
+
+    if (a[9] & 1u) {
+        ext_0086EFD0(dst);
+    } else {
+        for (int i = 0; i < 5; ++i) {
+            dst[i] = 0;
+        }
+    }
+
+    int16_t di = 0;
+    for (int16_t bx = 4; bx >= 0; --bx) {
+        uint32_t esi = 0;
+        uint32_t eax = 1;
+        uint32_t ecx = (bx > 0) ? 0xffffffffu : 0x3fffffffu;
+        do {
+            int16_t bp_idx = mem_00BC7D80[di];
+            uint32_t bp_val = a[bp_idx];
+            if (mem_00BC7888[di] & bp_val) {
+                esi ^= eax;
+            }
+            ++di;
+            eax += eax;
+        } while ((eax & ecx) != 0);
+        dst[bx] ^= esi;
+    }
+}
+} // namespace lift_0086B850
