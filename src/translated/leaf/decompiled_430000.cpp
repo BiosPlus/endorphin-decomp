@@ -11887,3 +11887,110 @@ void fn_0043E800(void* self) {
     ext_006A6310(base);
 }
 } // namespace lift_0043E800
+
+// [0x0043ED20]
+namespace lift_0043ED20 {
+extern void ext_00405FB0(void* self);
+extern void* ext_004A59A0(uint32_t count);
+extern uint32_t* ext_0043D580(uint32_t* first, uint32_t* last, uint32_t* dst);
+extern uint32_t* __stdcall ext_0043E360(uint32_t* base, uint32_t count, const uint32_t* arg);
+extern void __stdcall ext_0043E3A0(uint32_t* begin, uint32_t* end);
+extern void ext_006A5C5C(void* ptr);
+extern void ext_006A6DD2(void);
+extern uint32_t* __thiscall ext_0043E7D0(void* self, const uint32_t* first, const uint32_t* last, uint32_t* out);
+extern void ext_0043D3B0(uint32_t* begin, uint32_t* end, const uint32_t* val);
+extern uint32_t* ext_0043D7C0(uint32_t* first, uint32_t* last, uint32_t* dest_last);
+extern int mem_00924494;
+extern int mem_009242F4;
+
+// @name VectorU32::_Insert_n_0043ED20
+// @class VectorU32
+// @summary Inserts count copies of a 32-bit value into a std::vector<uint32_t> at where (MSVC _Insert_n shape); grows storage with the MSVC growth policy and throws length_error when the size limit would be exceeded.
+// @field VectorU32 +0x04 uint32_t* _Myfirst
+// @field VectorU32 +0x08 uint32_t* _Mylast
+// @field VectorU32 +0x0C uint32_t* _Myend
+
+// Element count of [b, e) for a null-or-valid 4-byte-element range.
+static inline uint32_t span_count(const uint32_t* b, const uint32_t* e) {
+    return (b == nullptr) ? 0u : static_cast<uint32_t>(e - b);
+}
+
+void __thiscall fn_0043ED20(void* self, void* /*iter_cont*/, uint32_t* where, uint32_t count, const uint32_t* val_ptr) {
+    // Scope guard mirroring the MSVC-style local at [ebp+0x14]: MFC80 ord_297 on entry,
+    // ord_578 on every exit. Both IAT slots are read through their mem_ addresses.
+    const uint32_t* guard_slot = val_ptr;
+    using guard_ctor_t = void (*)(const uint32_t** self_slot, const uint32_t* arg);
+    using guard_dtor_t = void (*)(const uint32_t** self_slot);
+    reinterpret_cast<guard_ctor_t>(*reinterpret_cast<void**>(&mem_00924494))(&guard_slot, val_ptr);
+    struct ExitGuard {
+        const uint32_t** slot;
+        ~ExitGuard() {
+            reinterpret_cast<guard_dtor_t>(*reinterpret_cast<void**>(&mem_009242F4))(slot);
+        }
+    } exit_guard{&guard_slot};
+
+    if (count == 0) {
+        return;
+    }
+
+    uint32_t* first = lift_field<uint32_t*>(self, 0x04);
+    uint32_t* last = lift_field<uint32_t*>(self, 0x08);
+    uint32_t* end = lift_field<uint32_t*>(self, 0x0C);
+
+    uint32_t cap = span_count(first, end);
+    uint32_t size = span_count(first, last);
+    if (0x3FFFFFFFu - size < count) {
+        ext_00405FB0(self);
+    }
+
+    if (cap >= size + count) {
+        // In-place insertion: enough capacity.
+        uint32_t tail = static_cast<uint32_t>(last - where);
+        if (tail < count) {
+            // Part of the value range goes past the old end.
+            ext_0043E7D0(self, where, last, where + count);
+            ext_0043E360(last, count - tail, val_ptr);
+            last = last + count;
+            lift_field<uint32_t*>(self, 0x08) = last;
+            ext_0043D3B0(where, last - count, val_ptr);
+        } else {
+            // Shift tail up, then fill the gap.
+            uint32_t* start = last - count;
+            lift_field<uint32_t*>(self, 0x08) = ext_0043E7D0(self, start, last, last);
+            ext_0043D7C0(where, start, last);
+            ext_0043D3B0(where, where + count, val_ptr);
+        }
+        return;
+    }
+
+    // Reallocate: grow by 1.5x (clamped), but at least size + count.
+    uint32_t half_cap = cap >> 1;
+    uint32_t new_cap = (0x3FFFFFFFu - half_cap < cap) ? 0u : (cap + half_cap);
+    if (new_cap < size + count) {
+        new_cap = size + count;
+    }
+
+    uint32_t* new_buf = static_cast<uint32_t*>(ext_004A59A0(new_cap));
+    uint32_t* ptr = new_buf;
+    try {
+        uint32_t* mid = ext_0043D580(first, where, new_buf);
+        ptr = ext_0043E360(mid, count, val_ptr);
+        ptr = ext_0043D580(where, last, ptr);
+    } catch (...) {
+        ext_0043E3A0(new_buf, ptr);
+        ext_006A5C5C(new_buf);
+        ext_006A6DD2();
+    }
+
+    uint32_t old_size = span_count(first, last);
+    uint32_t new_size = count + old_size;
+    if (first != nullptr) {
+        ext_0043E3A0(first, last);
+        ext_006A5C5C(first);
+    }
+
+    lift_field<uint32_t*>(self, 0x04) = new_buf;
+    lift_field<uint32_t*>(self, 0x08) = new_buf + new_size;
+    lift_field<uint32_t*>(self, 0x0C) = new_buf + new_cap;
+}
+} // namespace lift_0043ED20

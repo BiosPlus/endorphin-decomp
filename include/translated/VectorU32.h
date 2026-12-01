@@ -8,10 +8,10 @@
 // Recovered field layout for VectorU32:
 namespace lifted_layout {
 struct VectorU32_Fields {
-    // +0x4   uint32_t*                _Myfirst  (evidence: 0x0044C540, 0x004B67E0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t*                _Myfirst  (evidence: 0x0043ED20, 0x0044C540, 0x004B67E0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 begin  (evidence: 0x004B69A0) // CONFLICT: multiple definitions at +0x4
-    // +0x8   uint32_t*                _Mylast  (evidence: 0x0044C540, 0x004B67E0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t*                _Mylast  (evidence: 0x0043ED20, 0x0044C540, 0x004B67E0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 end  (evidence: 0x004B69A0) // CONFLICT: multiple definitions at +0x8
-    // +0xC   uint32_t*                _Myend  (evidence: 0x0044C540, 0x004B67E0)
+    // +0xC   uint32_t*                _Myend  (evidence: 0x0043ED20, 0x0044C540, 0x004B67E0)
 };
 } // namespace lifted_layout
