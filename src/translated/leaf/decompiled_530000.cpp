@@ -5231,3 +5231,59 @@ void fn_00539FB0(void* self, const void* value) {
     reinterpret_cast<InsertFn>(ext_00539F00)(self, &slot, self, end, value);
 }
 } // namespace lift_00539FB0
+
+// [0x0053E570] sub_0053E570 (217 bytes)
+namespace lift_0053E570 {
+// Known callee 0x00539B50: VectorVec3::_Insert_n (Inserts count copies of a 12-byte (3-float) element into a std::vector at the given iterator position.)
+extern void ext_00539B50(void* self, void* iter_cont, uint8_t* where_ptr, uint32_t count, const void* val_ptr);
+// Known callee 0x00539AA0: Float3Vector::erase (Erases a range [first, last) of 12-byte float3 elements from the vector and returns the updated checked iterator.)
+extern void ext_00539AA0(void* self, void* out_iter, void* first_cont, uint8_t* first_ptr, void* last_cont, uint8_t* last_ptr);
+extern int mem_00925134;  // IAT slot for MSVCR80!_invalid_parameter_noinfo
+
+struct Vec3Val {
+    float x, y, z;
+};
+
+// @name VectorVec3::resize
+// @class VectorVec3
+// @summary Resizes a vector of 12-byte float3 elements to n: grows via ext_00539B50 (insert n-size copies of val at end) when n > size, erases [begin+n*12, end) via ext_00539AA0 when n < size, no-op when n == size or empty.
+// @field VectorVec3 +0x04 uint8_t* begin
+// @field VectorVec3 +0x08 uint8_t* end
+void fn_0053E570(void* self, uint32_t n, Vec3Val val) {
+    uint8_t* const begin = lift_field<uint8_t*>(self, 0x04);
+    uint8_t* const end   = lift_field<uint8_t*>(self, 0x08);
+
+    const uint32_t size = (begin != nullptr)
+        ? static_cast<uint32_t>(static_cast<int32_t>(end - begin) / 12)
+        : 0u;
+
+    // Grow path: n > size.
+    if (n > size) {
+        if (begin > end) {
+            (void)&mem_00925134;
+            std::abort();
+        }
+        ext_00539B50(self, self, end, n - size, &val);
+        return;
+    }
+
+    // Shrink path: n < size (n == size or empty buffer -> nothing to do).
+    if (begin == nullptr || n >= size) {
+        return;
+    }
+
+    if (begin > end) {
+        (void)&mem_00925134;
+        std::abort();
+    }
+
+    uint8_t* const newpos = begin + static_cast<size_t>(n) * 12u;
+    if (newpos > end || newpos < begin) {
+        (void)&mem_00925134;
+        std::abort();
+    }
+
+    uint8_t out_iter[8] = {};
+    ext_00539AA0(self, out_iter, self, newpos, self, end);
+}
+} // namespace lift_0053E570
