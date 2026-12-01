@@ -5099,3 +5099,26 @@ uint8_t __thiscall fn_00778800(void* self, void* arg0) {
     return 1;
 }
 } // namespace lift_00778800
+
+// [0x0077A840] sub_0077A840 (64 bytes)
+namespace lift_0077A840 {
+extern int32_t __thiscall ext_006D7A90(void* self);
+extern bool __thiscall ext_00779280(void* self, void* other);
+extern bool __thiscall ext_00760070(void* self, void* obj);
+extern uint8_t __thiscall ext_00778800(void* self, void* arg0);
+
+// @name Unknown::serializeMeshAndScene_0077A840
+// @class Unknown
+// @summary Checks if arg has a non-zero count via ext_006D7A90 and, if so, emits transformed vertices, indexed table, and scene records, then returns true.
+// @field Unknown +0x00 void* self (implicit this; no fields accessed directly)
+bool __thiscall fn_0077A840(void* self, void* arg)
+{
+    if (ext_006D7A90(arg) != 0)
+    {
+        ext_00779280(self, arg);
+        ext_00760070(self, arg);
+        ext_00778800(self, arg);
+    }
+    return true;
+}
+} // namespace lift_0077A840
