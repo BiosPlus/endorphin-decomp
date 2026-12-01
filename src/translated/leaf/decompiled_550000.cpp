@@ -10130,3 +10130,25 @@ void* fn_00552170(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3) {
     return self;
 }
 } // namespace lift_00552170
+
+// [0x005519A0] sub_005519A0 (109 bytes)
+namespace lift_005519A0 {
+extern void* ext_00548280(void* self, uint32_t a1, uint32_t a2);
+extern void ext_005484E0(void* self, uint32_t a1);
+extern void* (__thiscall* mem_00924FE8)(void* self);
+extern int mem_009573DC;
+
+// @name Unknown::InitWithStringF8AndLoadBlocks
+// @class Unknown
+// @summary Constructor-style init: calls base init with two args, sets vtable at +0x00, default-constructs std::string at +0xF8, calls sub_005484E0 with first arg, and returns this.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0xF8 uint8_t field_0xf8
+void* __thiscall fn_005519A0(void* self, uint32_t a1, uint32_t a2, uint32_t a3) {
+    ext_00548280(self, a2, a3);
+    *reinterpret_cast<void**>(self) = static_cast<void*>(&mem_009573DC);
+    void* str_f8 = static_cast<uint8_t*>(self) + 0xF8;
+    mem_00924FE8(str_f8);
+    ext_005484E0(self, a1);
+    return self;
+}
+} // namespace lift_005519A0
