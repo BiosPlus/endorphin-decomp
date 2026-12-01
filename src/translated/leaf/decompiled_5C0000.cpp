@@ -6450,3 +6450,71 @@ void* __thiscall fn_005C8900(void* self, const void* other) {
     return self;
 }
 } // namespace lift_005C8900
+
+// [0x005CC200] sub_005CC200 (228 bytes)
+namespace lift_005CC200 {
+// Callees (direct __thiscall calls in the original).
+extern void* ext_005B6610(void* self, const void* other);
+extern void* ext_006A5C62(std::size_t size);
+extern void* ext_005B5BA0(void* self, const void* other);
+
+// Scalar deleting destructor slot (vtable + 0) invoked on an owned object.
+typedef void(__thiscall* ObjectDeleteFn)(void* self, uint32_t flags);
+
+// @name Node::assignFullWithOwnedFlags_005CC200
+// @class Node
+// @summary Self-assign guarded copy: copy-assigns src into this node, releases this node's owned object at +0x15C, then if src owns one allocates a 0x4C-byte object, copy-constructs it from src's owned object, stores it at +0x15C and points its +0x48 back-reference at this node's +0x158; finally copies the bytes at +0x160 and +0x168. Returns this.
+// @field Node +0x158 uint8_t field_0x158
+// @field Node +0x15C void* ownedObject
+// @field Node +0x160 uint8_t field_0x160
+// @field Node +0x168 uint8_t field_0x168
+// @field Unknown +0x48 void* ownerRef
+void* __thiscall fn_005CC200(void* self, const void* other) {
+    auto* dst = static_cast<uint8_t*>(self);
+    auto* src = static_cast<const uint8_t*>(other);
+
+    if (self == other) {
+        return self;
+    }
+
+    ext_005B6610(self, other);
+
+    // Release the currently owned object (if any) and clear the slot.
+    void** ownedSlot = reinterpret_cast<void**>(dst + 0x15C);
+    if (void* old = *ownedSlot; old != nullptr) {
+        void** vtable = *reinterpret_cast<void***>(old);
+        reinterpret_cast<ObjectDeleteFn>(vtable[0])(old, 1);
+    }
+    *ownedSlot = nullptr;
+
+    // Source owns an object: clone it into a freshly allocated 0x4C-byte block.
+    void* srcOwned = *reinterpret_cast<void* const*>(src + 0x15C);
+    if (srcOwned != nullptr) {
+        void* allocated = ext_006A5C62(0x4C);
+        void* copied = nullptr;
+        if (allocated != nullptr) {
+            copied = ext_005B5BA0(allocated, srcOwned);
+        }
+
+        // Replace the slot with the copy, releasing whatever is there now.
+        void* current = *ownedSlot;
+        if (copied != current && current != nullptr) {
+            void** vtable = *reinterpret_cast<void***>(current);
+            reinterpret_cast<ObjectDeleteFn>(vtable[0])(current, 1);
+        }
+        *ownedSlot = copied;
+
+        if (copied != nullptr) {
+            // Back-reference to this node's +0x158 sub-object.
+            void** backRef = reinterpret_cast<void**>(static_cast<uint8_t*>(copied) + 0x48);
+            *backRef = dst + 0x158;
+        }
+    }
+
+    // Trailing state bytes copied from source (reached on every non-self path).
+    dst[0x160] = src[0x160];
+    dst[0x168] = src[0x168];
+
+    return self;
+}
+} // namespace lift_005CC200
