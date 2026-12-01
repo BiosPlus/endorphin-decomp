@@ -10471,3 +10471,88 @@ void __thiscall fn_007056E0(void* self) {
     ext_006FA300(self);
 }
 } // namespace lift_007056E0
+
+// [0x00705450]
+namespace lift_00705450 {
+// @name Node::destroy_00705450
+// @class Node
+// @summary Destructor for Node subclass at 0x00705450; tears down subobjects, disconnects entries, frees owned arrays/buffers, and calls base destructor.
+// @field Node +0x00 uint32_t vftable
+// @field Node +0x14 int32_t field_0x14
+// @field Node +0x48 uint32_t field_0x48
+// @field Node +0x4c void* field_0x4c
+// @field Node +0x50 void* field_0x50
+// @field Node +0x54 void* field_0x54
+// @field Node +0x58 void* field_0x58
+// @field Node +0x5c void* field_0x5c
+// @field Node +0x60 void* field_0x60
+// @field Node +0x68 void* field_0x68
+// @field Node +0x7c void* field_0x7c
+// @field Node +0x8c uint8_t field_0x8c
+// @field Node +0xa4 uint8_t field_0xa4
+// @field Node +0xc0 uint8_t field_0xc0
+
+
+extern uint32_t mem_00995744;
+
+extern void __thiscall ext_00783880(void* self);
+extern void ext_006A5C5C(void* ptr);
+extern void __thiscall ext_007073D0(void* self);
+extern void __thiscall ext_006FB520(void* self, void* src);
+extern uint32_t __thiscall ext_00709C90(void* self);
+extern void __thiscall ext_007055D0(void* self, uint32_t key, uint32_t recAddr);
+extern void __thiscall ext_006B9D70(void* self);
+extern void __thiscall ext_00707FB0(void* self);
+extern void __thiscall ext_006D2160(void* self);
+extern void __thiscall ext_006FA230(void* self);
+
+static void destroy_and_free(void* ptr) {
+    if (ptr != nullptr) {
+        ext_006B9D70(ptr);
+        ext_006A5C5C(ptr);
+    }
+}
+
+void __thiscall fn_00705450(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+    *reinterpret_cast<uint32_t*>(base) = mem_00995744;
+
+    void* obj68 = *reinterpret_cast<void**>(base + 0x68);
+    if (obj68 != nullptr) {
+        ext_00783880(obj68);
+        ext_006A5C5C(obj68);
+        *reinterpret_cast<void**>(base + 0x68) = nullptr;
+    }
+
+    if (*reinterpret_cast<int32_t*>(base + 0x14) > 0) {
+        ext_007073D0(self);
+    }
+
+    void* ptr4c = *reinterpret_cast<void**>(base + 0x4c);
+    void* field48 = base + 0x48;
+    if (ptr4c != nullptr && *reinterpret_cast<uint32_t*>(ptr4c) == *reinterpret_cast<uint32_t*>(field48)) {
+        uint32_t pair[2] = {0, 0};
+        ext_006FB520(pair, self);
+        uint32_t target = ext_00709C90(field48);
+        ext_007055D0(reinterpret_cast<void*>(static_cast<uintptr_t>(target)), pair[0], pair[1]);
+    }
+
+    void* obj7c = *reinterpret_cast<void**>(base + 0x7c);
+    if (obj7c != nullptr) {
+        ext_006B9D70(obj7c);
+        ext_006A5C5C(obj7c);
+        *reinterpret_cast<void**>(base + 0x7c) = nullptr;
+    }
+
+    static constexpr size_t kOffsets[] = {0x50, 0x54, 0x58, 0x5c, 0x60};
+    for (size_t off : kOffsets) {
+        destroy_and_free(*reinterpret_cast<void**>(base + off));
+    }
+
+    ext_00707FB0(self);
+    ext_006D2160(base + 0xc0);
+    ext_006D2160(base + 0xa4);
+    ext_006D2160(base + 0x8c);
+    ext_006FA230(self);
+}
+} // namespace lift_00705450
