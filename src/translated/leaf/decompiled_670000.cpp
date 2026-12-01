@@ -10630,3 +10630,161 @@ void* fn_00676D70(void* self, uint32_t a1, uint32_t a2, uint32_t a3, void* a4, u
     return esi;
 }
 } // namespace lift_00676D70
+
+// [0x00671100] sub_00671100 (911 bytes)
+namespace lift_00671100 {
+// Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self; stores the stack arg into self[0]; returns it.)
+extern DWORD ext_0067A670(void* self, DWORD value);
+// Known callee 0x00670EC0: Unknown::InitSubobjectAndZeroFields (thiscall: ECX = self; returns self.)
+extern void* ext_00670EC0(void* self);
+// Callee 0x006A6C87 (18B), cdecl, one pointer argument.
+extern void ext_006A6C87(void* arg);
+// Known callee 0x00670FD0: Unknown::ctor_00670FD0 (thiscall: ECX = self; returns self.)
+extern void* ext_00670FD0(void* self);
+
+extern int mem_00B59960;
+extern int mem_00B5995C;
+extern int mem_00B59958;
+extern int mem_00B59954;
+extern int mem_00B59950;
+extern int mem_00B59934;
+extern int mem_00B59938;
+extern int mem_00B59914;
+extern int mem_00B598F8;
+extern int mem_00B598FC;
+extern int mem_00B598F4;
+extern int mem_00B598F0;
+extern int mem_00B598EC;
+extern int mem_00B598E4;
+extern int mem_00B598E8;
+extern int mem_00B598DC;
+extern int mem_00B598E0;
+extern int mem_00B598D8;
+extern int mem_00B59878;
+extern int mem_00B5987C;
+extern int mem_00B59880;
+extern int mem_00B59884;
+extern int mem_00B59888;
+extern int mem_00B59898;
+extern int mem_00B5989C;
+extern int mem_00B598A0;
+extern int mem_00B59894;
+extern int mem_00B59890;
+extern int mem_00B5988C;
+extern int mem_00B598D4;
+
+// Byte view of the "initialized" guard flag.
+inline uint8_t& guard_byte() {
+    return lift_field<uint8_t>(static_cast<void*>(&mem_00B59960), 0);
+}
+
+// Flags word: one bit per constructed static object.
+inline DWORD& init_flags() {
+    return lift_field<DWORD>(static_cast<void*>(&mem_00B5995C), 0);
+}
+
+// Pointer table indexed by the (stack) argument: table[index] at 0xB59878 + 4*index.
+inline DWORD& table_slot(DWORD index) {
+    return lift_field<DWORD>(static_cast<void*>(&mem_00B59878), static_cast<ptrdiff_t>(index) * 4);
+}
+
+inline DWORD addr32(const void* p) {
+    return static_cast<DWORD>(reinterpret_cast<uintptr_t>(p));
+}
+
+inline void* rdata_ptr(uintptr_t a) {
+    return reinterpret_cast<void*>(a);
+}
+
+// Per-object constructor step: thiscall ext_0067A670 on the object, then store its vtable word.
+// The asm passes the caller's saved ESI as the stack argument; it is overwritten by the
+// vtable store below, so 0 is passed here.
+inline void construct_and_set_vtable(int* obj, DWORD vtable) {
+    ext_0067A670(static_cast<void*>(obj), 0);
+    *obj = static_cast<int>(vtable);
+}
+
+// @name Unknown::initStaticObjectTable_00671100
+// @summary One-time guarded initializer: constructs up to 12 static objects (flag-bit gated) and returns table[index].
+void* fn_00671100(DWORD index) {
+    if (guard_byte() == 0) {
+        DWORD& flags = init_flags();
+
+        if (!(flags & 0x001)) {
+            flags |= 0x001;
+            construct_and_set_vtable(&mem_00B59958, 0x00987b84);
+        }
+        if (!(flags & 0x002)) {
+            flags |= 0x002;
+            construct_and_set_vtable(&mem_00B59954, 0x00987c5c);
+        }
+        if (!(flags & 0x004)) {
+            flags |= 0x004;
+            construct_and_set_vtable(&mem_00B59950, 0x00987d34);
+        }
+        if (!(flags & 0x008)) {
+            flags |= 0x008;
+            construct_and_set_vtable(&mem_00B59934, 0x0098b8f4);
+            ext_00670EC0(static_cast<void*>(&mem_00B59938));
+            ext_006A6C87(rdata_ptr(0x00921810u));
+        }
+        if (!(flags & 0x010)) {
+            flags |= 0x010;
+            ext_00670FD0(static_cast<void*>(&mem_00B59914));
+            ext_006A6C87(rdata_ptr(0x00921800u));
+        }
+        if (!(flags & 0x020)) {
+            flags |= 0x020;
+            construct_and_set_vtable(&mem_00B598F8, 0x0098bad4);
+            ext_00670EC0(static_cast<void*>(&mem_00B598FC));
+            ext_006A6C87(rdata_ptr(0x009217f0u));
+        }
+        if (!(flags & 0x040)) {
+            flags |= 0x040;
+            construct_and_set_vtable(&mem_00B598F4, 0x00987e0c);
+        }
+        if (!(flags & 0x080)) {
+            flags |= 0x080;
+            construct_and_set_vtable(&mem_00B598F0, 0x00987ee4);
+        }
+        if (!(flags & 0x100)) {
+            flags |= 0x100;
+            construct_and_set_vtable(&mem_00B598EC, 0x0093cd64);
+        }
+        if (!(flags & 0x200)) {
+            flags |= 0x200;
+            construct_and_set_vtable(&mem_00B598E4, 0x0098b81c);
+            mem_00B598E8 = 0x0098b7e8;
+            ext_006A6C87(rdata_ptr(0x009217e0u));
+        }
+        if (!(flags & 0x400)) {
+            flags |= 0x400;
+            construct_and_set_vtable(&mem_00B598DC, 0x0098b6e4);
+            mem_00B598E0 = 0x0098b6b0;
+            ext_006A6C87(rdata_ptr(0x009217d0u));
+        }
+        if (!(flags & 0x800)) {
+            flags |= 0x800;
+            construct_and_set_vtable(&mem_00B598D8, 0x00987fbc);
+        }
+
+        // Table slots 0..10 and 23 (byte offsets 0x00..0x28 and 0x5C from 0xB59878).
+        mem_00B59878 = static_cast<int>(addr32(&mem_00B59958));
+        mem_00B5987C = static_cast<int>(addr32(&mem_00B59954));
+        mem_00B59880 = static_cast<int>(addr32(&mem_00B59950));
+        mem_00B59884 = static_cast<int>(addr32(&mem_00B59934));
+        mem_00B59888 = static_cast<int>(addr32(&mem_00B59914));
+        mem_00B5988C = static_cast<int>(addr32(&mem_00B598DC));
+        mem_00B59890 = static_cast<int>(addr32(&mem_00B598E4));
+        mem_00B59894 = static_cast<int>(addr32(&mem_00B598EC));
+        mem_00B59898 = static_cast<int>(addr32(&mem_00B598F8));
+        mem_00B5989C = static_cast<int>(addr32(&mem_00B598F4));
+        mem_00B598A0 = static_cast<int>(addr32(&mem_00B598F0));
+        mem_00B598D4 = static_cast<int>(addr32(&mem_00B598D8));
+
+        guard_byte() = 1;
+    }
+
+    return rdata_ptr(static_cast<uintptr_t>(table_slot(index)));
+}
+} // namespace lift_00671100
