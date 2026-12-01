@@ -6101,3 +6101,68 @@ void fn_00420A90(void* self, const void* arg) {
     reinterpret_cast<RedrawWindowFn>(slot_value(&mem_00925668))(hwnd, nullptr, nullptr, 0x105);
 }
 } // namespace lift_00420A90
+
+// [0x00421320]
+namespace lift_00421320 {
+extern int mem_00924FE4; // std::string::basic_string(const char*)
+extern int mem_00924FF4; // std::string::~basic_string()
+extern int mem_00924FF0; // std::string::c_str()
+extern int mem_00924FCC; // operator+(const char*, const std::string&)
+extern int mem_00924ECC; // operator+(const std::string&, const char*)
+extern int mem_0092E414; // .rdata string literal
+extern int mem_0092E3F8; // .rdata string literal
+extern int mem_0092E3E4; // .rdata string literal
+extern int mem_00ACDAB0; // .data binding key
+
+extern void __cdecl ext_004208C0(void* arg1, void* arg2);
+extern bool __thiscall ext_0042E2C0(void* self, void* arg1, void* arg2);
+extern void __stdcall ext_006A5E60(const char* text, int a, int b);
+extern void __thiscall ext_00420A90(void* self, void* arg);
+
+using StrCtorFn = void(__thiscall*)(void* obj, const char* s);
+using StrDtorFn = void(__thiscall*)(void* obj);
+using StrCStrFn = const char*(__thiscall*)(void* obj);
+using StrConcatFn = void*(__cdecl*)(void* ret, const void* lhs, const void* rhs);
+
+static inline void* slotPtr(const int* addr) {
+    return *reinterpret_cast<void* const*>(addr);
+}
+
+// @name Unknown::bindNameOrReport_00421320
+// @class Unknown
+// @summary Builds a unique key via ext_004208C0, tries a binding via ext_0042E2C0; on a miss builds a message and reports it through ext_006A5E60, then refreshes the entry via ext_00420A90.
+// @field Unknown +0xc8 void* field_0xc8
+void __thiscall fn_00421320(void* self) {
+    alignas(4) char key[0x1c];
+    alignas(4) char t1[0x1c];
+    alignas(4) char t2[0x1c];
+
+    char* base = static_cast<char*>(self);
+
+    reinterpret_cast<StrCtorFn>(slotPtr(&mem_00924FE4))(
+        key, reinterpret_cast<const char*>(&mem_0092E414));
+
+    void* sub = *reinterpret_cast<void**>(base + 0xc8);
+    ext_004208C0(static_cast<char*>(sub) + 0x24, key);
+
+    sub = *reinterpret_cast<void**>(base + 0xc8);
+    bool hit = ext_0042E2C0(sub, key, &mem_00ACDAB0);
+
+    if (!hit) {
+        reinterpret_cast<StrConcatFn>(slotPtr(&mem_00924FCC))(
+            t1, &mem_0092E3F8, key);
+        reinterpret_cast<StrConcatFn>(slotPtr(&mem_00924ECC))(
+            t2, t1, &mem_0092E3E4);
+        reinterpret_cast<StrDtorFn>(slotPtr(&mem_00924FF4))(t1);
+
+        const char* text = reinterpret_cast<StrCStrFn>(slotPtr(&mem_00924FF0))(t2);
+        ext_006A5E60(text, 0, 0);
+
+        reinterpret_cast<StrDtorFn>(slotPtr(&mem_00924FF4))(t2);
+    }
+
+    ext_00420A90(self, key);
+
+    reinterpret_cast<StrDtorFn>(slotPtr(&mem_00924FF4))(key);
+}
+} // namespace lift_00421320
