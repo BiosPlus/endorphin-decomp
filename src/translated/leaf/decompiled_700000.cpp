@@ -8238,3 +8238,55 @@ void* fn_00706B10(void* self, void* out) {
     return out;
 }
 } // namespace lift_00706B10
+
+// [0x00706F10] sub_00706F10 (206 bytes)
+namespace lift_00706F10 {
+// Known callee 0x00706B10: Unknown::resolveChainAndJoinName_00706B10 (thiscall: self in ecx, out on stack; returns out)
+extern void* __thiscall ext_00706B10(void* self, void* out);
+// Known callee 0x006E7460: sub_006E7460 (fastcall getter returning int32 at +0x0)
+extern int32_t __fastcall ext_006E7460(void* self);
+// Known callee 0x00705B60: buildDelimitedString_00705B60 (cdecl, joins up to three C strings into out_str)
+extern void* __cdecl ext_00705B60(void* out_str, void* unused, const char* s1, const char* s2, const char* s3);
+// Known callee 0x006B9D70: sub_006B9D70 (fastcall thunk to sub_006B9970; destroys the temp at ecx)
+extern void __fastcall ext_006B9D70(void* self);
+// Known callee 0x00706AF0: sub_00706AF0 (fastcall, self in ecx, returns int32)
+extern int32_t __fastcall ext_00706AF0(void* self);
+// Constant address (0x00B5D2C0) passed twice as the unused/first-part string argument.
+extern uint8_t mem_00B5D2C0[];
+
+// Calls the virtual method at vtable slot +0x8c of self (thiscall, no stack args).
+static inline uint32_t callVirtualSlot8C(void* self) {
+    const uint32_t vtbl = *reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(self)));
+    const uint32_t slot = *reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(vtbl) + 0x8c);
+    using ThisCall0 = uint32_t(__thiscall*)(void* self);
+    return reinterpret_cast<ThisCall0>(static_cast<uintptr_t>(slot))(self);
+}
+
+// @name Unknown::joinChainedStringOrFallback_00706F10
+// @class Unknown
+// @summary If flag is set, resolves a chained entry via ext_00706B10 and joins its string (via virtual +0x8c and ext_006E7460) into out with ext_00705B60, then destroys the temp; otherwise joins ext_00706AF0's result the same way. Always returns out.
+void* __thiscall fn_00706F10(void* self, void* out, uint8_t flag) {
+    // SEH frame setup/teardown and the zeroed scalar local at frame+0 from the original asm
+    // are compiler boilerplate and are intentionally omitted.
+    const char* const empty = reinterpret_cast<const char*>(mem_00B5D2C0);
+
+    if (flag != 0) {
+        alignas(4) uint8_t tmp[0x4c];
+        void* resolved = ext_00706B10(self, tmp);
+        const uint32_t s3 = callVirtualSlot8C(self);
+        const uint32_t s2 = static_cast<uint32_t>(ext_006E7460(resolved));
+        ext_00705B60(out, static_cast<void*>(mem_00B5D2C0), empty,
+                     reinterpret_cast<const char*>(static_cast<uintptr_t>(s2)),
+                     reinterpret_cast<const char*>(static_cast<uintptr_t>(s3)));
+        ext_006B9D70(tmp);
+    } else {
+        const uint32_t s3 = callVirtualSlot8C(self);
+        const uint32_t s2 = static_cast<uint32_t>(ext_00706AF0(self));
+        ext_00705B60(out, static_cast<void*>(mem_00B5D2C0), empty,
+                     reinterpret_cast<const char*>(static_cast<uintptr_t>(s2)),
+                     reinterpret_cast<const char*>(static_cast<uintptr_t>(s3)));
+    }
+
+    return out;
+}
+} // namespace lift_00706F10
