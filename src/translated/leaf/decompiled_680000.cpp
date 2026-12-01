@@ -8400,3 +8400,61 @@ void __thiscall fn_00685AE0(void* this_ptr, const void* arg) {
     }
 }
 } // namespace lift_00685AE0
+
+// [0x00683620]
+namespace lift_00683620 {
+// @name Unknown::ctor_00683620
+// @class Unknown
+// @summary Constructor: sets vtables, builds std::string members at +0x0c/+0x2c/+0x50/+0x6c, calls guarded static table init, and sets +0x88/+0x8c to defaults.
+// @field Unknown +0x00 uint32_t vtable_0
+// @field Unknown +0x04 uint32_t vtable_4
+// @field Unknown +0x08 uint32_t vtable_8
+// @field Unknown +0x0c uint8_t field_0x0c
+// @field Unknown +0x28 uint32_t field_0x28
+// @field Unknown +0x2c uint8_t field_0x2c
+// @field Unknown +0x48 uint32_t field_0x48
+// @field Unknown +0x4c uint32_t field_0x4c
+// @field Unknown +0x50 uint8_t field_0x50
+// @field Unknown +0x6c uint8_t field_0x6c
+// @field Unknown +0x88 uint32_t field_0x88
+// @field Unknown +0x8c uint32_t field_0x8c
+
+void __thiscall ext_00661980(void* self);
+uint32_t ext_00671100(uint32_t index);
+extern void (__thiscall* mem_00924FE8)(void* self);
+extern void (__thiscall* mem_00924FE4)(void* self, const char* s);
+extern uint32_t mem_00B599BC;
+
+void* __thiscall fn_00683620(void* self) {
+    uint8_t* obj = static_cast<uint8_t*>(self);
+
+    ext_00661980(obj);
+    lift_field<uint32_t>(obj, 0x04) = 0x0093FA30u;
+    lift_field<uint32_t>(obj, 0x08) = 0x00928EFCu;
+
+    // first std::string at +0x0c (default ctor)
+    mem_00924FE8(obj + 0x0c);
+
+    lift_field<uint32_t>(obj, 0x00) = 0x0093FD44u;
+    lift_field<uint32_t>(obj, 0x04) = 0x0093FD3Cu;
+    lift_field<uint32_t>(obj, 0x08) = 0x0093FD10u;
+
+    // guarded static table init, argument 0; result stored at +0x28
+    lift_field<uint32_t>(obj, 0x28) = ext_00671100(0u);
+
+    // second std::string at +0x2c, constructed from C string literal "0"
+    mem_00924FE4(obj + 0x2c, reinterpret_cast<const char*>(uintptr_t(0x0092A0D0u)));
+
+    lift_field<uint32_t>(obj, 0x48) = 0u;
+    lift_field<uint32_t>(obj, 0x4c) = mem_00B599BC;
+
+    // third and fourth std::string at +0x50 and +0x6c (default ctor)
+    mem_00924FE8(obj + 0x50);
+    mem_00924FE8(obj + 0x6c);
+
+    lift_field<uint32_t>(obj, 0x88) = 0xFFFFFFFFu;
+    lift_field<uint32_t>(obj, 0x8c) = 0u;
+
+    return obj;
+}
+} // namespace lift_00683620
