@@ -270,6 +270,7 @@ struct Object_Fields {
     // +0xF8  int32_t                  total  (evidence: 0x0043DAD0) // CONFLICT: multiple definitions at +0xF8
     // +0xFA  uint8_t                  field_0xFA  (evidence: 0x008676F0)
     // +0xFC  int32_t                  max_width  (evidence: 0x0043DB90)
+    // +0x100 void*                    field_0x100  (evidence: 0x004388B0)
     // +0x10C uint8_t                  field_0x10c  (evidence: 0x00472350) // CONFLICT: multiple definitions at +0x10C
     // +0x10C void*                    timerObject  (evidence: 0x00472650) // CONFLICT: multiple definitions at +0x10C
     // +0x110 float[16]                worldMatrix  (evidence: 0x007CA080)

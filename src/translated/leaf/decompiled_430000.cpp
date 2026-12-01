@@ -13234,3 +13234,116 @@ void* __thiscall fn_0043EFA0(void* self) {
     return self;
 }
 } // namespace lift_0043EFA0
+
+// [0x004388B0]
+namespace lift_004388B0 {
+// @name PopulateContextMenu_004388B0
+// @summary Populates a Win32 context menu with static items, up to 10 dynamic items from subobject+0x100, and attaches it to the parent menu.
+// @field Object +0x100 void* field_0x100
+// @field MenuWrapper +0x04 uint32_t hMenu
+
+
+void __thiscall ext_0044BC40(void* self, void* out);
+void* __thiscall ext_0044BC50(void* self);
+void* ext_00430EF0(void* first, void* last, const void* value);
+void* __thiscall ext_00434AB0(void* self, void* out, uint32_t popped_arg);
+void* __thiscall ext_00492A50(void* self);
+uint32_t* __thiscall ext_00410D10(void* self, uint32_t* out);
+uint8_t __thiscall ext_0049AD40(void* self, const void* other);
+void __thiscall ext_004026E0(void* this_ptr);
+
+extern void (*mem_00925134)();
+extern uint32_t (__stdcall *mem_00925634)(uint32_t hMenu, uint32_t uFlags, uint32_t uIDNewItem, const void* lpNewItem);
+extern const char* (__thiscall *mem_00924FF0)(void* str);
+
+extern const void* mem_0092FD88;
+extern const void* mem_0092FD7C;
+extern const void* mem_00A2F3C4;
+extern const void* mem_00A2F3C8;
+extern const void* mem_00A2F3CC;
+extern const void* mem_00A2F3D0;
+extern const void* mem_00A2F3D4;
+extern const void* mem_00A2F3D8;
+extern const void* mem_00A2F3DC;
+
+namespace {
+
+struct StringVector {
+    uint32_t allocator_or_proxy;
+    uint8_t* first;
+    uint8_t* last;
+    uint8_t* end;
+};
+
+struct Cursor {
+    StringVector* owner;
+    uint8_t* ptr;
+};
+
+} // namespace
+
+extern void __thiscall fn_004388B0(void* self, void* arg0, void* arg1) {
+    StringVector vec1 = {0, nullptr, nullptr, nullptr};
+    void* subobj = lift_field<void*>(self, 0x100);
+    if (subobj != nullptr) {
+        ext_0044BC40(subobj, &vec1);
+    }
+
+    void* target_str = ext_0044BC50(lift_field<void*>(self, 0x100));
+    if (vec1.first > vec1.last) {
+        mem_00925134();
+    }
+    void* found = ext_00430EF0(vec1.first, vec1.last, target_str);
+
+    uint32_t sub_menu = lift_field<uint32_t>(arg1, 0x04);
+    if (found != vec1.last) {
+        mem_00925634(sub_menu, 0, 0x814E, &mem_0092FD88);
+    }
+
+    mem_00925634(lift_field<uint32_t>(arg1, 0x04), 0x208, 0x8139, mem_00A2F3C4);
+    mem_00925634(lift_field<uint32_t>(arg1, 0x04), 0x200, 0x813A, mem_00A2F3C8);
+    mem_00925634(lift_field<uint32_t>(arg1, 0x04), 0x200, 0x813B, mem_00A2F3CC);
+    mem_00925634(lift_field<uint32_t>(arg1, 0x04), 0x200, 0x813D, mem_00A2F3D0);
+    mem_00925634(lift_field<uint32_t>(arg1, 0x04), 0x200, 0x813E, mem_00A2F3D4);
+    mem_00925634(lift_field<uint32_t>(arg1, 0x04), 0x200, 0x813F, mem_00A2F3D8);
+    mem_00925634(lift_field<uint32_t>(arg1, 0x04), 0x200, 0x8140, mem_00A2F3DC);
+
+    StringVector vec2 = {0, nullptr, nullptr, nullptr};
+    ext_0044BC40(lift_field<void*>(self, 0x100), &vec2);
+
+    if (vec2.first != nullptr && (vec2.last - vec2.first) / 0x1C != 0) {
+        mem_00925634(lift_field<uint32_t>(arg1, 0x04), 0x800, 0, nullptr);
+
+        Cursor cursor = {&vec2, vec2.first};
+        if (vec2.first > vec2.last) {
+            mem_00925134();
+        }
+
+        uint32_t cmd_id = 0x8142;
+        for (int i = 0; i < 10; ++i, ++cmd_id) {
+            if (i > 0) {
+                uint32_t tmp[2];
+                ext_00410D10(&vec2, tmp);
+                if (!ext_0049AD40(&cursor, tmp)) {
+                    break;
+                }
+            }
+            Cursor tmp_cursor;
+            ext_00434AB0(&cursor, &tmp_cursor, 0);
+            void* elem = ext_00492A50(&tmp_cursor);
+            const char* text = mem_00924FF0(elem);
+            mem_00925634(lift_field<uint32_t>(arg1, 0x04), 0x200, cmd_id, text);
+        }
+    }
+
+    mem_00925634(
+        lift_field<uint32_t>(arg0, 0x04),
+        0x10,
+        lift_field<uint32_t>(arg1, 0x04),
+        &mem_0092FD7C
+    );
+
+    ext_004026E0(&vec2);
+    ext_004026E0(&vec1);
+}
+} // namespace lift_004388B0
