@@ -1339,7 +1339,7 @@ struct Unknown_Fields {
     // +0x18  uint32_t                 field_0x018  (evidence: 0x007EFF60, 0x007F0160) // CONFLICT: multiple definitions at +0x18
     // +0x18  BYTE                     field_0x18  (evidence: 0x00412CE0, 0x00589FF0) // CONFLICT: multiple definitions at +0x18
     // +0x18  BYTE*                    field_0x18  (evidence: 0x00550520) // CONFLICT: multiple definitions at +0x18
-    // +0x18  DWORD                    field_0x18  (evidence: 0x0041C630, 0x004F0B10, 0x005172A0, 0x00530B00, 0x00554420, 0x005555D0, 0x005B34C0, 0x005B5260, 0x0067DC60, 0x0067DCD0, 0x0067DD40, 0x006AD1D0, 0x006FC200, 0x006FC950, 0x007853D0, 0x007AE190) // CONFLICT: multiple definitions at +0x18
+    // +0x18  DWORD                    field_0x18  (evidence: 0x0041C630, 0x004F0B10, 0x005172A0, 0x00530B00, 0x00554420, 0x005555D0, 0x005B34C0, 0x005B5260, 0x0067DC60, 0x0067DCD0, 0x0067DD40, 0x006AD1D0, 0x006FC200, 0x006FC950, 0x007853D0, 0x00785550, 0x007AE190) // CONFLICT: multiple definitions at +0x18
     // +0x18  MapTree                  field_0x18  (evidence: 0x00580060) // CONFLICT: multiple definitions at +0x18
     // +0x18  Node*                    field_0x18  (evidence: 0x007838E0) // CONFLICT: multiple definitions at +0x18
     // +0x18  TreeMap                  field_0x18  (evidence: 0x0047A7F0, 0x00679140) // CONFLICT: multiple definitions at +0x18
@@ -1475,7 +1475,7 @@ struct Unknown_Fields {
     // +0x1C  StringArray              field_0x1c  (evidence: 0x004291A0, 0x004757F0, 0x004A5890, 0x004AD970, 0x00594140, 0x00666930) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  float                    field_0x1c  (evidence: 0x0046C2F0, 0x004B5820, 0x004B6D20, 0x004B6DD0, 0x004D1F00, 0x004D2AA0, 0x0050E550, 0x00538CF0, 0x00549A10, 0x005B1B60, 0x005B1CA0, 0x0067DBF0) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  float[3]                 field_0x1c  (evidence: 0x004D0360) // CONFLICT: multiple definitions at +0x1C
-    // +0x1C  int32_t                  field_0x1c  (evidence: 0x00472BA0, 0x004E77E0, 0x00699C70, 0x006E0090, 0x0078CA30, 0x007C9E50, 0x007D48A0, 0x007D8470, 0x007DB760) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  int32_t                  field_0x1c  (evidence: 0x00472BA0, 0x004E77E0, 0x00699C70, 0x006E0090, 0x00785550, 0x0078CA30, 0x007C9E50, 0x007D48A0, 0x007D8470, 0x007DB760) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  std::string              field_0x1c  (evidence: 0x0046FAD0, 0x004767E0, 0x004B70B0, 0x004D02B0, 0x00506570, 0x00620F80, 0x006211F0, 0x00622B40, 0x00663060, 0x006669B0, 0x006744B0, 0x00674590, 0x00687470) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  std::string_vector       field_0x1c  (evidence: 0x00660C10) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  uint16_t                 field_0x1c  (evidence: 0x00402630) // CONFLICT: multiple definitions at +0x1C
