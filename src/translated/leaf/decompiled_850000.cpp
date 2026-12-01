@@ -7078,3 +7078,78 @@ int32_t fn_0085DD70(const uint8_t* path, uint32_t len) {
     return 0;
 }
 } // namespace lift_0085DD70
+
+// [0x0085A6B0]
+namespace lift_0085A6B0 {
+// @name BlockArray::readEntryFromStream
+// @class BlockArray
+// @summary Reads a 96-byte entry header and optional trailing uint32_t array from a memory stream into a newly appended BlockArray slot, with optional endianness byte-swapping.
+// @field BlockArray +0x10 uint8_t* entries
+
+
+extern uint32_t ext_0086D0A0(void* dst, uint32_t elemSize, uint32_t count, void* stream);
+extern int32_t ext_0085A580(void* self);
+extern uint32_t ext_008596E0(uint32_t size);
+extern void ext_0085A430(void* self, int32_t index);
+
+static inline uint32_t bswap32_if(uint32_t v, uint32_t byteSwap) {
+    if (byteSwap == 1) {
+        return ((v & 0x000000FFu) << 24) |
+               ((v & 0x0000FF00u) << 8)  |
+               ((v & 0x00FF0000u) >> 8)  |
+               ((v & 0xFF000000u) >> 24);
+    }
+    return v;
+}
+
+extern uint32_t fn_0085A6B0(uint32_t byteSwap, void* stream, void* self) {
+    uint8_t buf[0x60];
+    if (ext_0086D0A0(buf, 0x60, 1, stream) != 1) {
+        return 0x20;
+    }
+
+    int32_t index = ext_0085A580(self);
+    if (index == -1) {
+        return 0x0C;
+    }
+
+    uint8_t* entries = lift_field<uint8_t*>(self, 0x10);
+    uint8_t* entry = entries + static_cast<size_t>(index) * 100;
+
+    entry[0x00] = buf[0x00];
+    for (uint32_t off = 0x04; off <= 0x24; off += 4) {
+        uint32_t v = *reinterpret_cast<uint32_t*>(buf + off);
+        *reinterpret_cast<uint32_t*>(entry + off) = bswap32_if(v, byteSwap);
+    }
+
+    entry[0x28] = buf[0x28];
+    for (uint32_t off = 0x2C; off <= 0x5C; off += 4) {
+        uint32_t v = *reinterpret_cast<uint32_t*>(buf + off);
+        *reinterpret_cast<uint32_t*>(entry + off) = bswap32_if(v, byteSwap);
+    }
+
+    uint32_t count = *reinterpret_cast<uint32_t*>(entry + 0x5C);
+    if (count == 0) {
+        return 0;
+    }
+
+    uint32_t* subArray = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(ext_008596E0(count * 4)));
+    *reinterpret_cast<uint32_t**>(entry + 0x60) = subArray;
+    if (subArray == nullptr) {
+        ext_0085A430(self, index);
+        return 0;
+    }
+
+    for (uint32_t i = 0; i < *reinterpret_cast<uint32_t*>(entry + 0x5C); ++i) {
+        uint32_t val = 0;
+        if (ext_0086D0A0(&val, 4, 1, stream) != 1) {
+            ext_0085A430(self, index);
+            return 0x20;
+        }
+        uint32_t* dstArr = *reinterpret_cast<uint32_t**>(entry + 0x60);
+        dstArr[i] = bswap32_if(val, byteSwap);
+    }
+
+    return 0;
+}
+} // namespace lift_0085A6B0

@@ -9,6 +9,7 @@
 namespace lifted_layout {
 struct BlockArray_Fields {
     // +0x4   int32_t                  field_0x04  (evidence: 0x0085A580)
-    // +0x10  uint32_t                 field_0x10  (evidence: 0x0085A580)
+    // +0x10  uint8_t*                 entries  (evidence: 0x0085A6B0) // CONFLICT: multiple definitions at +0x10
+    // +0x10  uint32_t                 field_0x10  (evidence: 0x0085A580) // CONFLICT: multiple definitions at +0x10
 };
 } // namespace lifted_layout
