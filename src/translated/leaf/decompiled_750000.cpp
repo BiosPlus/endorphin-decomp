@@ -2539,3 +2539,124 @@ void fn_007555B0(void* self) {
     reinterpret_cast<void (*)(void*)>(&ext_00754FA0)(self);
 }
 } // namespace lift_007555B0
+
+// [0x0075F9A0] sub_0075F9A0 (544 bytes)
+namespace lift_0075F9A0 {
+// Known callee 0x00714570: sub_00714570 (Auto-lifted identical-shape clone of 0x006B9D10 (Unknown::InitAndReturnSelf).)
+extern void* ext_00714570(void* self);
+// Known callee 0x0070E390: sub_0070A1D0 (MSVC scalar deleting destructor.)
+extern void ext_0070E390(void* self, void* arg);
+// Known callee 0x006C7DB0: matrixToEulerAnglesDeg
+extern void ext_006C7DB0(void* out_raw, const void* mat_raw);
+// Known callee 0x006C4440: sub_006C4440 (Converts a 3-element Euler angle vector in degrees into a 3x4 double rotation matrix.)
+extern void ext_006C4440(void* out, const void* angles);
+// Known callee 0x006D7AA0: Control::GetNestedFieldAt18
+extern int32_t ext_006D7AA0(void* self);
+// Known callee 0x006FDF90: Unknown::FindNthMatchingEntry
+extern std::uint32_t ext_006FDF90(void* self, std::uint32_t ordinal, std::uint32_t index);
+// Known callee 0x006B99C0: sub_006B99C0 (Getter returning int32_t field at offset +0x4.)
+extern int32_t ext_006B99C0(void* self);
+// Known callee 0x007275F0: Unknown::serializeStringRecord_007275F0
+extern void ext_007275F0(void* self, const char* name);
+// Known callee 0x00727FE0: Unknown::writeDouble_00727FE0
+extern void ext_00727FE0(void* self, double value);
+// Known callee 0x007283B0: Unknown::conditionalRefresh_007283B0
+extern void ext_007283B0(void* self);
+// Known callee 0x006D80A0: sub_006D80A0 (Empty function (returns immediately).)
+extern void ext_006D80A0(void* self);
+extern const char mem_00AADC44[];
+
+// @name emitRotatedVerticesByEuler_0075F9A0
+// @class Unknown
+// @summary Builds a rotation matrix from Euler angles and transforms each vertex of `other` by it, appending the three transformed coordinates to the sub-object at this+0xAC+4 under the named channel mem_00AADC44.
+// @field Unknown +0xAC void* field_0xac
+bool fn_0075F9A0(void* self, void* other) {
+    // SEH frame from the prologue (handler 0x008BCCEB); exception unwinding is not modelled.
+
+    // Stack frame. Offsets are relative to the esp value after the prologue pushes.
+    // Stores that happen after the two call-argument pushes use the shifted esp (-8).
+    alignas(8) unsigned char f[0x160] = {};
+
+    auto ld = [&f](std::size_t off) {
+        double d;
+        std::memcpy(&d, f + off, sizeof d);
+        return d;
+    };
+    auto st32 = [&f](std::size_t off, std::uint32_t v) {
+        std::memcpy(f + off, &v, sizeof v);
+    };
+    auto ptr = [](std::uint32_t v) {
+        return reinterpret_cast<void*>(static_cast<std::uintptr_t>(v));
+    };
+
+    ext_00714570(f + 0xC8);
+    ext_0070E390(other, f + 0xC8);
+    ext_006C7DB0(f + 0xB0, f + 0xC8);
+
+    st32(0xA8, 0);
+    st32(0xAC, 0);
+    st32(0xA0, 0);
+    st32(0xA4, 0);
+    st32(0x98, 0);
+    st32(0x9C, 0);
+    st32(0x90, 0);
+    st32(0x94, 0);
+    st32(0x70, 0);
+    st32(0x74, 0);
+    st32(0x50, 0);
+    st32(0x54, 0);
+    st32(0xB0, 0);
+    st32(0xB4, 0x3FF00000u); // double 1.0 at f+0xB0
+
+    ext_006C4440(f + 0x38, f + 0xB8);
+
+    if (ext_006D7AA0(other) != 0) {
+        void* e = ptr(ext_006FDF90(other, 0u, 1u));
+        void* entry = ptr(static_cast<std::uint32_t>(ext_006B99C0(e)));
+
+        void* sub = static_cast<char*>(lift_field<void*>(self, 0xAC)) + 4;
+        ext_007275F0(sub, mem_00AADC44);
+
+        // Matrix elements read from the frame (3x4 block at f+0x38 plus neighbours).
+        const double m30 = ld(0x30);
+        const double m38 = ld(0x38);
+        const double m40 = ld(0x40);
+        const double m50 = ld(0x50);
+        const double m58 = ld(0x58);
+        const double m60 = ld(0x60);
+        const double m70 = ld(0x70);
+        const double m78 = ld(0x78);
+        const double m80 = ld(0x80);
+
+        const int32_t count = lift_field<int32_t>(entry, 0x8);
+        if (count > 0) {
+            int32_t i = 0;
+            std::uint32_t off = 0;
+            do {
+                const std::uint32_t base = lift_field<std::uint32_t>(entry, 0x18);
+                void* v = ptr(base + off);
+                const double a = lift_field<double>(v, 0);
+                const double b = lift_field<double>(v, 8);
+                const double c = lift_field<double>(v, 0x10);
+
+                // Same operation order as the original x87 sequence.
+                const double r0 = ((m70 * c + m50 * b) + m30 * a);
+                const double r1 = ((m78 * c + m38 * a) + m58 * b);
+                const double r2 = ((m80 * c + m40 * a) + m60 * b);
+
+                ext_00727FE0(sub, r0);
+                ext_00727FE0(sub, r1);
+                ext_00727FE0(sub, r2);
+
+                ++i;
+                off += 0x20;
+            } while (i < count);
+        }
+
+        ext_007283B0(sub);
+    }
+
+    ext_006D80A0(f + 0xC8);
+    return true;
+}
+} // namespace lift_0075F9A0
