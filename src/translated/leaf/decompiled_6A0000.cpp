@@ -7822,3 +7822,56 @@ void* __thiscall fn_006A95E0(void* self) {
     return self;
 }
 } // namespace lift_006A95E0
+
+// [0x006A3E10]
+namespace lift_006A3E10 {
+// @name readAndDecryptLicenseFile
+// @summary Read a license file into a string, strip an optional prefix, and decrypt it, throwing a formatted exception on failure.
+
+extern void ext_006A34D0(const char* filename, std::string* out);
+extern void ext_006A3BB0(std::string* encrypted, std::string* out, const std::string* key);
+extern void* ext_006A34B0(void* self, const std::string* msg);
+extern void ext_006A6DD2(void* exc, uint32_t throw_info);
+
+extern uint32_t mem_00924FE8;
+extern uint32_t mem_00925120;
+extern uint32_t mem_009250F4;
+extern uint32_t mem_00925100;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FCC;
+extern uint32_t mem_00924ECC;
+
+void fn_006A3E10(const char* filename, std::string* out, const std::string* prefix_or_key) {
+    (void)mem_00924FE8;
+    (void)mem_00925120;
+    (void)mem_009250F4;
+    (void)mem_00925100;
+    (void)mem_00924FF4;
+    (void)mem_00924FE4;
+    (void)mem_00924FCC;
+    (void)mem_00924ECC;
+
+    try {
+        std::string content;
+        ext_006A34D0(filename, &content);
+
+        size_t prefix_len = prefix_or_key->size();
+        std::string head = content.substr(0, prefix_len);
+        if (head.compare(*prefix_or_key) == 0) {
+            content.erase(0, prefix_len);
+        }
+
+        ext_006A3BB0(&content, out, prefix_or_key);
+    } catch (...) {
+        std::string msg = std::string(reinterpret_cast<const char*>(0x990588)) +
+                          std::string(filename) +
+                          reinterpret_cast<const char*>(0x92AB70) +
+                          reinterpret_cast<const char*>(0x941F08) +
+                          reinterpret_cast<const char*>(0x990540);
+        uint8_t exc[0x28]{};
+        ext_006A34B0(exc, &msg);
+        ext_006A6DD2(exc, 0xA1B424);
+    }
+}
+} // namespace lift_006A3E10
