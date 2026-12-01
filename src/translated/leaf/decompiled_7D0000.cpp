@@ -6648,3 +6648,98 @@ extern float __cdecl fn_007D4D40(float* out, const float* P, const float* A, con
     return std::sqrt(distSq);
 }
 } // namespace lift_007D4D40
+
+// [0x007DBAD0]
+namespace lift_007DBAD0 {
+extern void ext_007DBA20(const float* self, const float* a, float* out);
+extern void ext_007DB9E0(void* eax, const void* ecx);
+extern void ext_007DB560(const float* a, const float* b, float* out);
+
+// @name combineRigidBodyInertia
+// @summary Combines two rigid bodies' masses, centers of mass, and inertia tensors using the parallel axis theorem.
+// @field RigidBody +0x00 float[12] rotation3x3_padded
+// @field RigidBody +0x30 float[3] position
+void fn_007DBAD0(
+    float* out_mass,
+    const float* body1,
+    const float* inertia1,
+    float mass1,
+    const float* body2,
+    const float* inertia2,
+    float mass2,
+    float* out_transform,
+    float* out_inertia)
+{
+    out_transform[0] = 1.0f;
+    out_transform[1] = 0.0f;
+    out_transform[2] = 0.0f;
+    out_transform[3] = 0.0f;
+    out_transform[4] = 0.0f;
+    out_transform[5] = 1.0f;
+    out_transform[6] = 0.0f;
+    out_transform[7] = 0.0f;
+    out_transform[8] = 0.0f;
+    out_transform[9] = 0.0f;
+    out_transform[10] = 1.0f;
+    out_transform[11] = 0.0f;
+    out_transform[12] = 0.0f;
+    out_transform[13] = 0.0f;
+    out_transform[14] = 0.0f;
+    out_transform[15] = 0.0f;
+
+    float total_mass = mass1 + mass2;
+    *out_mass = total_mass;
+
+    out_transform[12] = (body2[12] * mass2 + mass1 * body1[12]) / total_mass;
+    out_transform[13] = (body1[13] * mass1 + body2[13] * mass2) / total_mass;
+    out_transform[14] = (body1[14] * mass1 + body2[14] * mass2) / total_mass;
+
+    float rot1[9] = {
+        body1[0], body1[1], body1[2],
+        body1[4], body1[5], body1[6],
+        body1[8], body1[9], body1[10]
+    };
+    float inertia1_world[9];
+    ext_007DBA20(rot1, inertia1, inertia1_world);
+
+    float rot2[9] = {
+        body2[0], body2[1], body2[2],
+        body2[4], body2[5], body2[6],
+        body2[8], body2[9], body2[10]
+    };
+    float inertia2_world[9];
+    ext_007DBA20(rot2, inertia2, inertia2_world);
+
+    float d1[3] = {
+        out_transform[12] - body1[12],
+        out_transform[13] - body1[13],
+        out_transform[14] - body1[14]
+    };
+    float skew1[9];
+    ext_007DB9E0(skew1, d1);
+
+    float skew1_sq[9];
+    ext_007DB560(skew1, skew1, skew1_sq);
+    for (int i = 0; i < 9; ++i) {
+        skew1_sq[i] *= mass1;
+    }
+
+    float d2[3] = {
+        out_transform[12] - body2[12],
+        out_transform[13] - body2[13],
+        out_transform[14] - body2[14]
+    };
+    float skew2[9];
+    ext_007DB9E0(skew2, d2);
+
+    float skew2_sq[9];
+    ext_007DB560(skew2, skew2, skew2_sq);
+    for (int i = 0; i < 9; ++i) {
+        skew2_sq[i] *= mass2;
+    }
+
+    for (int i = 0; i < 9; ++i) {
+        out_inertia[i] = (inertia1_world[i] + inertia2_world[i]) - skew1_sq[i] - skew2_sq[i];
+    }
+}
+} // namespace lift_007DBAD0
