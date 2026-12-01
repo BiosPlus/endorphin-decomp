@@ -3983,3 +3983,110 @@ extern void fn_007F4FE0(float* v, int32_t n, float* center, float* radius) {
     *radius = r;
 }
 } // namespace lift_007F4FE0
+
+// [0x007F7660]
+namespace lift_007F7660 {
+// @name closestPointsOnSegments
+// @summary Computes closest-point parameters for two 3D line segments and returns 1 if non-parallel, 0 if parallel.
+
+
+extern __cdecl INT fn_007F7190(FLOAT* out, FLOAT a, FLOAT b, FLOAT c, FLOAT d);
+extern __cdecl INT fn_007F71F0(FLOAT* out, FLOAT a, FLOAT b, FLOAT c);
+
+static const FLOAT mem_0099EC5C = 0.00025f;
+
+extern __cdecl INT fn_007F7660(
+    const FLOAT* p0,
+    const FLOAT* dir0,
+    FLOAT min0,
+    FLOAT max0,
+    const FLOAT* p1,
+    const FLOAT* dir1,
+    FLOAT min1,
+    FLOAT max1,
+    FLOAT* outT0,
+    FLOAT* outT1,
+    FLOAT* outDistSq)
+{
+    FLOAT diffX = p1[0] - p0[0];
+    FLOAT diffY = p1[1] - p0[1];
+    FLOAT diffZ = p1[2] - p0[2];
+
+    FLOAT dotDir = dir1[0] * dir0[0] + dir0[1] * dir1[1] + dir0[2] * dir1[2];
+    FLOAT denom = 1.0f - dotDir * dotDir;
+
+    FLOAT d0 = dir0[0] * diffX + dir0[1] * diffY + dir0[2] * diffZ;
+    FLOAT d1 = dir1[0] * diffX + dir1[1] * diffY + dir1[2] * diffZ;
+
+    if (denom > mem_0099EC5C) {
+        FLOAT num0 = d0 - dotDir * d1;
+        if (fn_007F7190(outT0, num0, denom, min0, max0) != 0) {
+            FLOAT num1 = (*outT0) * dotDir - d1;
+            if (fn_007F71F0(outT1, num1, min1, max1) != 0) {
+                FLOAT t0 = (*outT1) * dotDir + d0;
+                if (t0 < min0) {
+                    t0 = min0;
+                } else if (t0 > max0) {
+                    t0 = max0;
+                }
+                *outT0 = t0;
+            }
+            *outDistSq = 0.0f;
+            return 1;
+        }
+
+        FLOAT num1 = d0 * dotDir - d1;
+        if (fn_007F7190(outT1, num1, denom, min1, max1) != 0) {
+            FLOAT t0 = (*outT1) * dotDir + d0;
+            if (t0 < min0) {
+                t0 = min0;
+            } else if (t0 > max0) {
+                t0 = max0;
+            }
+            *outT0 = t0;
+            *outDistSq = 0.0f;
+            return 1;
+        }
+
+        FLOAT invDenom = 1.0f / denom;
+        *outT0 = invDenom * num0;
+        *outT1 = invDenom * num1;
+        *outDistSq = 0.0f;
+        return 1;
+    }
+
+    // Parallel case
+    FLOAT sMin, sMax;
+    if (dotDir >= 0.0f) {
+        sMin = min1;
+        sMax = max1;
+    } else {
+        sMin = max1;
+        sMax = min1;
+    }
+
+    FLOAT projMin = sMin * dotDir + d0;
+    FLOAT projMax = sMax * dotDir + d0;
+
+    if (projMax < min0) {
+        *outT0 = min0;
+        *outT1 = sMax;
+        *outDistSq = min0 - projMax;
+        return 0;
+    }
+
+    if (projMin > max0) {
+        *outT0 = max0;
+        *outT1 = sMin;
+        *outDistSq = 0.0f;
+        return 0;
+    }
+
+    FLOAT clampedLo = (projMin > min0) ? projMin : min0;
+    FLOAT clampedHi = (projMax < max0) ? projMax : max0;
+    *outT0 = clampedLo;
+    *outDistSq = clampedHi - clampedLo;
+    *outT1 = clampedLo * dotDir - d1;
+    return 0;
+}
+} // namespace lift_007F7660
