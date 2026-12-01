@@ -9752,3 +9752,218 @@ void __thiscall fn_00493720(uint8_t* self, uint32_t target) {
     }
 }
 } // namespace lift_00493720
+
+// [0x0049A0D0]
+namespace lift_0049A0D0 {
+// @name Connection::draw
+// @class Connection
+// @summary Renders a connection polyline, endpoint markers, and optional label onto the 2D canvas.
+// @field Connection +0x4C std::string field_0x4C
+// @field Connection +0x68 std::string field_0x68
+// @field Connection +0x84 Vec2Vector field_0x84
+// @field Connection +0x88 void* field_0x88
+// @field Connection +0x8C void* field_0x8C
+// @field Connection +0x94 Vec2 field_0x94
+// @field Connection +0x9C Vec2 field_0x9C
+// @field Connection +0xB4 uint8_t field_0xB4
+// @field Connection +0xB8 void* field_0xB8
+// @field Connection +0xBC void* field_0xBC
+// @field Connection +0xC0 uint8_t field_0xC0
+
+extern void* __thiscall ext_0066A330(void* self, float a0, float a1, float a2, float a3);
+extern void __thiscall ext_00493D90(void* self);
+extern void __thiscall ext_004996E0(void* self);
+extern void __thiscall ext_00412690(void* self, void* arg1);
+extern void __thiscall ext_00414EF0(void* self, void* where_cont, uint64_t* where_ptr, void* first_cont, uint64_t* first_ptr, void* last_cont, uint64_t* last_ptr);
+extern uint32_t __thiscall ext_004991E0(void* self, void* out_ptr);
+extern void* __thiscall ext_00414D30(void* self, float x0, float y0, float x1, float y1);
+extern void* __thiscall ext_004970D0(void* self, void* out_str, int32_t value);
+extern void __cdecl ext_006A5C5C(void* ptr);
+
+    extern float mem_009324A4;
+    extern float mem_0092C8C8;
+    extern double mem_00993828;
+    extern float mem_0094B858;
+    extern void* mem_00ADCB28;
+    extern double mem_0092C508;
+    extern double mem_0092BD70;
+    extern const char mem_0093F8FC[];
+    extern uint8_t (__thiscall *mem_00924FEC)(const void*);
+    extern void* (__thiscall *mem_00924FE4)(void*, const char*);
+    extern void (__thiscall *mem_00924FF4)(void*);
+    extern void (__cdecl *mem_00925134)(void);
+
+struct Vec2 {
+    float x;
+    float y;
+};
+
+struct Vec2Vector {
+    uint32_t pad;
+    Vec2* first;
+    Vec2* last;
+    Vec2* end;
+};
+
+struct Color4 {
+    float r, g, b, a;
+};
+
+struct Rect2D {
+    float x0, y0, x1, y1;
+};
+
+template <typename Fn>
+static inline Fn vtable_slot(void* obj, size_t byte_offset) {
+    auto vtbl = *reinterpret_cast<uintptr_t**>(obj);
+    return reinterpret_cast<Fn>(vtbl[byte_offset / sizeof(uintptr_t)]);
+}
+
+extern void __thiscall fn_0049A0D0(void* self, void* canvas, int32_t labelIndex) {
+    Color4 color;
+    float half = mem_009324A4;
+    ext_0066A330(&color, half, half, half, 1.0f);
+
+    uint32_t lineWidth = 1;
+    using VFunc10 = uint8_t(__thiscall*)(void*);
+    if (vtable_slot<VFunc10>(self, 0x10)(self)) {
+        Color4 tmp;
+        void* p = ext_0066A330(&tmp, 0.0f, 0.0f, 1.0f, 1.0f);
+        color = *reinterpret_cast<Color4*>(p);
+        ext_00493D90(&color);
+    }
+
+    if (lift_field<uint8_t>(self, 0xC0) != 0) {
+        lineWidth = 2;
+        Color4 tmp;
+        float c = mem_0092C8C8;
+        void* p = ext_0066A330(&tmp, 0.0f, c, c, 1.0f);
+        color = *reinterpret_cast<Color4*>(p);
+        ext_00493D90(&color);
+    }
+
+    ext_004996E0(self);
+
+    Vec2Vector pts{0, nullptr, nullptr, nullptr};
+    double dHalf = mem_00993828;
+
+    if (lift_field<uint8_t>(self, 0xB4) == 0 && lift_field<void*>(self, 0xB8) != nullptr) {
+        void* srcNode = lift_field<void*>(self, 0xB8);
+        Vec2 pt;
+        pt.x = static_cast<float>((lift_field<float>(srcNode, 0xF0) + lift_field<float>(srcNode, 0xE8)) * dHalf);
+        pt.y = static_cast<float>((lift_field<float>(srcNode, 0xF4) + lift_field<float>(srcNode, 0xEC)) * dHalf);
+        ext_00412690(&pts, &pt);
+        ext_00412690(&pts, reinterpret_cast<char*>(self) + 0x94);
+    } else {
+        Vec2* first = lift_field<Vec2*>(self, 0x88);
+        Vec2 pt;
+        float dx = first[1].x - first[0].x;
+        float dy = first[1].y - first[0].y;
+        pt.x = first[0].x + dx;
+        pt.y = first[0].y + dy;
+        ext_00412690(&pts, &pt);
+    }
+
+    void* vec84 = reinterpret_cast<char*>(self) + 0x84;
+    ext_00414EF0(
+        &pts,
+        &pts,
+        reinterpret_cast<uint64_t*>(pts.last),
+        vec84,
+        reinterpret_cast<uint64_t*>(lift_field<Vec2*>(self, 0x88)),
+        vec84,
+        reinterpret_cast<uint64_t*>(lift_field<Vec2*>(self, 0x8C))
+    );
+
+    ext_00412690(&pts, reinterpret_cast<char*>(self) + 0x9C);
+
+    if (lift_field<void*>(self, 0xBC) != nullptr) {
+        void* dstNode = lift_field<void*>(self, 0xBC);
+        Vec2 pt;
+        pt.x = static_cast<float>((lift_field<float>(dstNode, 0xF0) + lift_field<float>(dstNode, 0xE8)) * dHalf);
+        pt.y = static_cast<float>((lift_field<float>(dstNode, 0xF4) + lift_field<float>(dstNode, 0xEC)) * dHalf);
+        ext_00412690(&pts, &pt);
+    } else {
+        Vec2* first = pts.first;
+        Vec2 pt;
+        float dx = first[0].x - first[1].x;
+        float dy = first[0].y - first[1].y;
+        pt.x = first[1].x + dx;
+        pt.y = first[1].y + dy;
+        ext_00412690(&pts, &pt);
+    }
+
+    using DrawPolyFn = void(__thiscall*)(void*, void*, void*, uint32_t, uint32_t);
+    vtable_slot<DrawPolyFn>(canvas, 0x18)(canvas, &pts, &color, lineWidth, 0);
+
+    int32_t count = (pts.first != nullptr) ? static_cast<int32_t>(pts.last - pts.first) : 0;
+    float eps = mem_0094B858;
+    using DrawRectFn = void(__thiscall*)(void*, void*, void*, uint32_t, uint32_t);
+    for (int32_t i = 0; i < count; ++i) {
+        Vec2 p = pts.first[i];
+        Rect2D marker{p.x - eps, p.y - eps, p.x + eps, p.y + eps};
+        vtable_slot<DrawRectFn>(canvas, 0x04)(canvas, &marker, &color, lineWidth, 0);
+    }
+
+    void* gObj = mem_00ADCB28;
+    if (gObj != nullptr && lift_field<uint8_t>(gObj, 0x2E) != 0) {
+        if (!mem_00924FEC(reinterpret_cast<const char*>(self) + 0x4C) ||
+            !mem_00924FEC(reinterpret_cast<const char*>(self) + 0x68)) {
+            Vec2 pos;
+            ext_004991E0(self, &pos);
+
+            using DrawLineFn = void(__thiscall*)(void*, void*, void*, void*, uint32_t, uint32_t);
+            double offset = mem_0092C508;
+            Vec2 p1{pos.x, static_cast<float>(pos.y + offset)};
+            Vec2 p2{pos.x, pos.y};
+            vtable_slot<DrawLineFn>(canvas, 0x08)(canvas, &p1, &p2, &color, 1, 2);
+
+            Vec2 p3{static_cast<float>(pos.x + offset), pos.y};
+            Vec2 p4{pos.x, pos.y};
+            vtable_slot<DrawLineFn>(canvas, 0x08)(canvas, &p3, &p4, &color, 1, 2);
+
+            int32_t baseVal = (mem_00ADCB28 != nullptr)
+                ? (lift_field<int32_t>(mem_00ADCB28, 0x24) * 10)
+                : 100;
+            int32_t canvasVal = lift_field<int32_t>(canvas, 0x38) * 15;
+            double d = static_cast<double>(baseVal) - (static_cast<double>(canvasVal) + mem_009324A4) + mem_0092BD70;
+            int32_t fontSize = static_cast<int32_t>(d);
+            if (fontSize < 1) {
+                fontSize = 1;
+            }
+
+            Rect2D textRect;
+            ext_00414D30(&textRect, pos.x, pos.y, 1.0f, 1.0f);
+
+            uint8_t emptyStr[28];
+            mem_00924FE4(emptyStr, mem_0093F8FC);
+            using MeasureFn = void(__thiscall*)(void*, void*, void*, uint32_t, int32_t);
+            vtable_slot<MeasureFn>(canvas, 0x24)(canvas, &textRect, emptyStr, 2, fontSize);
+            mem_00924FF4(emptyStr);
+
+            textRect.x0 += (textRect.x1 - textRect.x0);
+            textRect.y0 += static_cast<float>((textRect.y1 - textRect.y0) * dHalf);
+
+            Color4 textColor;
+            void* pTextColor = ext_0066A330(&textColor, 0.0f, 0.0f, 0.0f, 1.0f);
+
+            uint8_t labelStr[28];
+            void* pLabel = ext_004970D0(self, labelStr, labelIndex);
+            using DrawTextFn = void(__thiscall*)(void*, void*, void*, void*, uint32_t, int32_t);
+            vtable_slot<DrawTextFn>(canvas, 0x10)(canvas, pLabel, &textRect, pTextColor, 2, fontSize);
+            mem_00924FF4(labelStr);
+        }
+    }
+
+    if (pts.first == nullptr && mem_00925134 == nullptr) {
+        return;
+    }
+
+    if (pts.first != nullptr) {
+        ext_006A5C5C(pts.first);
+    }
+
+    Color4 dummy;
+    ext_00493D90(&dummy);
+}
+} // namespace lift_0049A0D0
