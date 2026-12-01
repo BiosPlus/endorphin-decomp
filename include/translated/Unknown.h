@@ -2965,7 +2965,7 @@ struct Unknown_Fields {
     // +0x74  float                    field_0x74[14]  (evidence: 0x005CF210) // CONFLICT: multiple definitions at +0x74
     // +0x74  uint32_t                 field_74  (evidence: 0x004AFD40) // CONFLICT: multiple definitions at +0x74
     // +0x74  uint32_t                 hwnd  (evidence: 0x006B63B0) // CONFLICT: multiple definitions at +0x74
-    // +0x74  uint32_t                 initArg  (evidence: 0x00454000, 0x004542B0) // CONFLICT: multiple definitions at +0x74
+    // +0x74  uint32_t                 initArg  (evidence: 0x00454000, 0x00454120, 0x004542B0) // CONFLICT: multiple definitions at +0x74
     // +0x74  uint32_t                 itemData  (evidence: 0x006D4BA0) // CONFLICT: multiple definitions at +0x74
     // +0x74  void*                    item_74  (evidence: 0x0045A8C0) // CONFLICT: multiple definitions at +0x74
     // +0x74  void*                    iterOwner  (evidence: 0x0065DD60) // CONFLICT: multiple definitions at +0x74
@@ -6421,7 +6421,7 @@ struct Unknown_Fields {
     // +0x7B4 uint8_t                  field_0x7B4  (evidence: 0x00417CD0) // CONFLICT: multiple definitions at +0x7B4
     // +0x7B4 void                     field_0x7b4  (evidence: 0x004174F0) // CONFLICT: multiple definitions at +0x7B4
     // +0x7B4 std::uint32_t            subobj_0x7B4_vfptr  (evidence: 0x00417990) // CONFLICT: multiple definitions at +0x7B4
-    // +0x7BC void*                    windowHwnd  (evidence: 0x00454000)
+    // +0x7BC void*                    windowHwnd  (evidence: 0x00454000, 0x00454120)
     // +0x7C0 uint8_t                  field_0x7C0  (evidence: 0x00423260)
     // +0x7C8 uint32_t                 field_0x7C8  (evidence: 0x00703FE0)
     // +0x7CC uint8_t field_0x7cc (pointee of +0xf0)  (evidence: 0x007051B0) // CONFLICT: multiple definitions at +0x7CC

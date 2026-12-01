@@ -8758,3 +8758,89 @@ void __thiscall fn_0045D270(void* self) {
     ext_00669E40(target, a0, a1, a2, a3);
 }
 } // namespace lift_0045D270
+
+// [0x00454120]
+namespace lift_00454120 {
+extern void ext_0044F9D0();
+extern void ext_0044CFC0();
+extern void ext_0044DAE0();
+extern void ext_0044CFD0();
+extern void ext_00450220();
+extern void ext_00453E20();
+extern void ext_0044D010();
+extern void ext_006A5FA4();
+extern void ext_0044CFE0();
+extern void ext_00453930();
+extern void ext_0044FB70();
+
+extern void (__thiscall *mem_00924FF4)(void* self);
+extern void* (__cdecl *mem_00924FD0)(void* out, const void* lhs, const void* rhs);
+extern int (__stdcall *mem_00925690)(void* hWnd, void* rect);
+
+void* __thiscall fn_0044F9D0(void* self, void* a0, uint32_t a1);
+void __thiscall fn_0044CFC0(void* self, const char* s);
+void* __thiscall fn_0044DAE0(void* self, void* out);
+void __thiscall fn_0044CFD0(void* self, const void* s);
+void* __thiscall fn_00450220(void* self, void* out);
+void __thiscall fn_00453E20(void* self, const void* name, uint8_t make_unique);
+void __thiscall fn_0044D010(void* self, uint32_t a0, uint32_t a1);
+int __cdecl fn_006A5FA4(void);
+void* __thiscall fn_0044CFE0(void* self, void* out);
+void __thiscall fn_00453930(void* self, const void* srcKey, const void* dstKey);
+void __thiscall fn_0044FB70(void* self);
+
+// @name Unknown::duplicateSelectedNodeDialog_00454120
+// @class Unknown
+// @summary Opens a rename/duplicate dialog for the selected listbox node, positions it relative to field_0x7BC, and duplicates node properties if confirmed.
+// @field Unknown +0x74 uint32_t initArg
+// @field Unknown +0x7BC void* windowHwnd
+void __thiscall fn_00454120(void* self) {
+    (void)&ext_0044F9D0;
+    (void)&ext_0044CFC0;
+    (void)&ext_0044DAE0;
+    (void)&ext_0044CFD0;
+    (void)&ext_00450220;
+    (void)&ext_00453E20;
+    (void)&ext_0044D010;
+    (void)&ext_006A5FA4;
+    (void)&ext_0044CFE0;
+    (void)&ext_00453930;
+    (void)&ext_0044FB70;
+
+    uint32_t init_arg = lift_field<uint32_t>(self, 0x74);
+    if (init_arg == 0) {
+        return;
+    }
+
+    alignas(8) uint8_t dlg[0x3C8];
+    alignas(8) uint8_t str_a[0x1C];
+    alignas(8) uint8_t str_b[0x1C];
+    alignas(8) uint32_t rect[4];
+
+    fn_0044F9D0(dlg, reinterpret_cast<void*>(init_arg), 0);
+    fn_0044CFC0(dlg, reinterpret_cast<const char*>(0x00AD2910));
+
+    void* s0 = fn_0044DAE0(self, str_a);
+    fn_0044CFD0(dlg, s0);
+    mem_00924FF4(str_a);
+
+    void* s1 = fn_00450220(self, str_b);
+    void* s2 = mem_00924FD0(str_a, reinterpret_cast<const void*>(0x00AD292C), s1);
+    fn_00453E20(dlg, s2, 1);
+    mem_00924FF4(str_a);
+    mem_00924FF4(str_b);
+
+    mem_00925690(lift_field<void*>(self, 0x7BC), rect);
+    fn_0044D010(dlg, rect[0], rect[3]);
+
+    if (fn_006A5FA4() == 1) {
+        void* dst_key = fn_0044CFE0(dlg, str_a);
+        void* src_key = fn_00450220(self, str_b);
+        fn_00453930(self, src_key, dst_key);
+        mem_00924FF4(str_b);
+        mem_00924FF4(str_a);
+    }
+
+    fn_0044FB70(dlg);
+}
+} // namespace lift_00454120
