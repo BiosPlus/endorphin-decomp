@@ -5799,3 +5799,260 @@ void* __fastcall fn_0053A4B0(void* self) {
     return self;
 }
 } // namespace lift_0053A4B0
+
+// [0x00530D80] sub_00530D80 (1040 bytes)
+namespace lift_00530D80 {
+// MSVC std::string (MSVCP80, 32-bit layout), 0x1C bytes, passed by value.
+struct MsvcString0x1C {
+    uint8_t raw[0x1c];
+};
+
+// Known callee 0x00543220: Container::setCurrentIndex (Bounds-checked index selection into a pointer vector; swaps the current element and notifies old/new via vtable.)
+extern void ext_00543220(void* self, uint32_t a, uint32_t b);
+// Callee 0x00530270 (32B, unnamed): guard constructor; binds a stack guard object to the owner pointer.
+extern void ext_00530270(void* guard, void* owner);
+// Known callee 0x005434F0: CUnknown::LatchFlagsAndDispatch (Latches 0x93..0x95 to 1 when the matching 0x90..0x92 flag bytes are set, then tail-calls virtual slot 15 on this.)
+extern void ext_005434F0(void* self, uint32_t tag, void* a, void* b);
+// Known callee 0x00543640: Unknown::forwardIfNotAccepted_00543640 (If self->field_88 (S) is non-null, takes X = S->vfunc+0x18(self->vfunc+0x78(self), arg); if ext_00480010(X) is false, forwards float4 {X+0x30, X+0x34, X+0x38, 1.0f} and &arg to ext_00541730 on self->field_84.)
+extern void ext_00543640(void* self, int32_t arg);
+// Known callee 0x005438F0: sub_005438F0 (Member forwarding thunk: loads subobject pointer at +0x84 and tail-calls sub_00541AB0.)
+extern void ext_005438F0(void* self);
+// Known callee 0x00543900: sub_00543900 (Toggles a byte flag (at sub-object +0x04) to its logical NOT; sub-object pointer lives at self+0x84.)
+extern void ext_00543900(void* self);
+// Known callee 0x005427E0: Unknown::selectModeOrEntryByName (Matches a by-value std::string key against four sub-object names (at +0x44, +0x08, +0xBC, +0x80) to set mode at +0xF8 (1, 0, 3, 2), or falls back to selectEntryByName, then destroys the key.)
+extern void ext_005427E0(void* self, MsvcString0x1C key);
+// Known callee 0x00540D00: returns a std::string reference for the given literal (sub_005478B0 clone; used only as a pointer here).
+extern void* ext_00540D00(void* self, const char* lit);
+// Known callee 0x00530250: Unknown::forwardNotZeroFlag (Passes (flag at +0x13D == 0) as a byte argument to fn_00541B50 on the same object.)
+extern void ext_00530250(void* self);
+// Known callee 0x00541220: ViewportManager::setSplitViewAndRelayout (Sets the split-view flag at +0x108, updates viewport pane rects via ext_00541000 using dimensions at +0x134/+0x138, and copies +0xf8 to +0xfc.)
+extern void ext_00541220(void* self, uint32_t arg1);
+// Known callee 0x0065C650: CriticalSectionLock::leave (Releases the critical section pointed to by the first field)
+extern void ext_0065C650(void* cs);
+
+extern int mem_00A444C8;
+extern int mem_00924FE4;
+extern int mem_00A444D4;
+extern int mem_00924FC0;
+extern int mem_00A444E0;
+extern int mem_00A444D0;
+extern int mem_00A444DC;
+extern int mem_00A444CC;
+extern int mem_00A444D8;
+
+namespace {
+
+// Guard object on the stack; its first dword is the critical-section pointer.
+struct Guard {
+    uint32_t cs;
+    uint8_t rest[0x14];
+};
+
+inline void* sub(void* base, ptrdiff_t off) {
+    return static_cast<uint8_t*>(base) + off;
+}
+
+// Pointer stored at base+off (32-bit layout).
+inline void* ptr_at(const void* base, ptrdiff_t off) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(base, off)));
+}
+
+inline uint32_t u32_at(const void* base, ptrdiff_t off) {
+    return lift_field<uint32_t>(base, off);
+}
+
+// The mem_ globals hold absolute addresses of literals and import thunks.
+inline const char* lit_at(uint32_t addr) {
+    return reinterpret_cast<const char*>(static_cast<uintptr_t>(addr));
+}
+
+inline uint32_t mem_val(int v) {
+    return static_cast<uint32_t>(v);
+}
+
+// Import thunk call: the mem_ value is the target address of MSVCP80!basic_string(const char*).
+inline void msvc_string_ctor(MsvcString0x1C* s, const char* text) {
+    auto fn = reinterpret_cast<void (*)(void*, const char*)>(
+        static_cast<uintptr_t>(mem_val(mem_00924FE4)));
+    fn(s, text);
+}
+
+// Import thunk call: MSVCP80 operator==(const basic_string&, const char*).
+inline bool msvc_string_eq(void* lhs, const char* rhs) {
+    auto fn = reinterpret_cast<bool (*)(const void*, const char*)>(
+        static_cast<uintptr_t>(mem_val(mem_00924FC0)));
+    return fn(lhs, rhs);
+}
+
+// Virtual dispatch through a 32-bit vtable slot (byte offset into the vtable).
+inline void vcall0(void* obj, ptrdiff_t slot) {
+    void* vt = ptr_at(obj, 0);
+    auto fn = reinterpret_cast<void (*)(void*)>(
+        static_cast<uintptr_t>(u32_at(vt, slot)));
+    fn(obj);
+}
+
+inline void vcall1(void* obj, ptrdiff_t slot, uint32_t arg) {
+    void* vt = ptr_at(obj, 0);
+    auto fn = reinterpret_cast<void (*)(void*, uint32_t)>(
+        static_cast<uintptr_t>(u32_at(vt, slot)));
+    fn(obj, arg);
+}
+
+// Constructs the guard against the owner, runs the case body, then releases the guard.
+template <typename Body>
+void guarded(void* self, Body body) {
+    Guard g{};
+    void* owner = ptr_at(self, 0x10);
+    ext_00530270(&g, owner);
+    body(self, owner);
+    ext_0065C650(reinterpret_cast<void*>(static_cast<uintptr_t>(g.cs)));
+}
+
+// Case helper: choose one of two literals by comparing the looked-up string
+// against the first literal, then pass a fresh std::string key to ext_005427E0.
+inline void select_mode_by_literal(void* owner, uint32_t lit_addr,
+                                   uint32_t if_equal_addr, uint32_t if_not_addr) {
+    void* sref = ext_00540D00(sub(owner, 0x9c), lit_at(mem_val(static_cast<int>(lit_addr))));
+    bool eq = msvc_string_eq(sref, lit_at(lit_addr));
+    uint32_t pick = eq ? if_equal_addr : if_not_addr;
+    MsvcString0x1C key{};
+    msvc_string_ctor(&key, lit_at(pick));
+    ext_005427E0(sub(owner, 0x9c), key);
+}
+
+}  // namespace
+
+// @name Unknown::dispatchIndexedAction_00530D80
+// @class Unknown
+// @summary Switch on an action index 0..0x13; most cases run a guarded sub-action against the owner at +0x10, then the common tail forwards to owner vtable slot 0x158 with 0.
+// @field Unknown +0x34 uint8_t field_0x34
+// @field Unknown +0x38 uint32_t field_0x38
+// @field Unknown +0x4C void* field_0x4c
+// @field Unknown +0x64 void* field_0x64
+// @field Unknown +0x70 uint32_t field_0x70
+void fn_00530D80(void* self, uint32_t index) {
+    if (index <= 0x13) {
+        switch (index) {
+        case 0:  // 0x530DB2
+            if (u32_at(self, 0x38) == 0) {
+                return;
+            }
+            ext_00543220(sub(self, 0x38), 0, 1);
+            lift_field<uint8_t>(self, 0x34) = 1;
+            break;
+        case 1:  // 0x530DCF
+            ext_00543220(sub(self, 0x38), u32_at(self, 0x70), 0);
+            lift_field<uint8_t>(self, 0x34) = 1;
+            break;
+        case 2:  // 0x530E65
+            guarded(self, [](void* s, void*) {
+                void* obj = ptr_at(ptr_at(s, 0x4c), 0x88);
+                vcall0(obj, 0x10);
+            });
+            break;
+        case 3:  // 0x530E8F
+            guarded(self, [](void* s, void*) {
+                ext_00543640(ptr_at(s, 0x4c), 0);
+            });
+            break;
+        case 4:  // 0x530EB2
+            guarded(self, [](void*, void* o) {
+                vcall0(o, 0x160);
+            });
+            break;
+        case 5:  // 0x530ED9
+            guarded(self, [](void* s, void*) {
+                ext_005438F0(ptr_at(s, 0x64));
+            });
+            break;
+        case 6:  // 0x530EFB
+            guarded(self, [](void* s, void*) {
+                ext_00543900(ptr_at(s, 0x64));
+            });
+            break;
+        case 7:  // 0x530F1D
+            guarded(self, [](void*, void* o) {
+                MsvcString0x1C key{};
+                msvc_string_ctor(&key, lit_at(mem_val(mem_00A444C8)));
+                ext_005427E0(sub(o, 0x9c), key);
+            });
+            break;
+        case 8:  // 0x530F5A
+            guarded(self, [](void*, void* o) {
+                select_mode_by_literal(o, mem_val(mem_00A444D4), mem_val(mem_00A444E0),
+                                       mem_val(mem_00A444D4));
+            });
+            break;
+        case 9:  // 0x530FC3
+            guarded(self, [](void*, void* o) {
+                select_mode_by_literal(o, mem_val(mem_00A444D0), mem_val(mem_00A444DC),
+                                       mem_val(mem_00A444D0));
+            });
+            break;
+        case 10:  // 0x531014
+            guarded(self, [](void*, void* o) {
+                select_mode_by_literal(o, mem_val(mem_00A444CC), mem_val(mem_00A444D8),
+                                       mem_val(mem_00A444CC));
+            });
+            break;
+        case 11:  // 0x531109
+            guarded(self, [](void*, void* o) {
+                ext_00530250(sub(o, 0x9c));
+            });
+            break;
+        case 12:  // 0x53112E
+            guarded(self, [](void*, void* o) {
+                uint32_t arg = (u32_at(o, 0x1a4) != 0) ? 0u : 1u;
+                ext_00541220(sub(o, 0x9c), arg);
+            });
+            break;
+        case 13:  // 0x530DE5
+            guarded(self, [](void* s, void* o) {
+                uint32_t a = 0;
+                uint32_t b = 0;
+                ext_005434F0(ptr_at(s, 0x64), 0x0e, &a, &b);
+            });
+            break;
+        case 14:  // 0x530E23
+            guarded(self, [](void* s, void*) {
+                int32_t p = 0;
+                int32_t q = -50;
+                ext_005434F0(ptr_at(s, 0x64), 0x0e, &p, &q);
+            });
+            break;
+        case 15:  // 0x53106B
+            guarded(self, [](void*, void* o) {
+                lift_field<uint32_t>(o, 0x194) = 1;
+            });
+            break;
+        case 16:  // 0x53108A
+            guarded(self, [](void*, void* o) {
+                lift_field<uint32_t>(o, 0x194) = 0;
+            });
+            break;
+        case 17:  // 0x5310A5
+            guarded(self, [](void*, void* o) {
+                lift_field<uint32_t>(o, 0x194) = 3;
+            });
+            break;
+        case 18:  // 0x5310C4
+            guarded(self, [](void*, void* o) {
+                lift_field<uint32_t>(o, 0x194) = 2;
+            });
+            break;
+        case 19:  // 0x5310E3
+            guarded(self, [](void*, void* o) {
+                uint8_t& flag = lift_field<uint8_t>(o, 0x9c + 0x13e);
+                flag = (flag == 0) ? 1 : 0;
+            });
+            break;
+        default:
+            break;
+        }
+        // Cases that reached the common tail (all but the early-return in case 0).
+    }
+    // Common tail: forward to owner vtable slot 0x158 with argument 0.
+    vcall1(ptr_at(self, 0x10), 0x158, 0);
+}
+} // namespace lift_00530D80
