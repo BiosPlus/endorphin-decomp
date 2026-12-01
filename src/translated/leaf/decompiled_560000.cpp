@@ -7754,3 +7754,45 @@ void __thiscall fn_00566CE0(void* self) {
     }
 }
 } // namespace lift_00566CE0
+
+// [0x00565BF0]
+namespace lift_00565BF0 {
+extern void ext_0089B893(void);
+extern int __thiscall ext_00563330(void* self, void* model);
+extern bool __thiscall ext_00563220(void* self, void* model);
+extern bool __thiscall ext_00563240(void* self, void* model);
+extern void* ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_0055DDE0(void* self);
+extern void* __thiscall ext_005551E0(void* self, uint32_t mode);
+extern void __thiscall ext_00563810(void* self, void* arg1, void* arg2);
+extern void __thiscall ext_005EE9A0(void* self, void* child);
+extern void __thiscall ext_00565300(void* self, void* target, void* model);
+
+// @name XSIImporter::importNode
+// @class XSIImporter
+// @summary Creates a transform/limit or 0x2f8-byte node for an XSI model, attaches it to parent, and imports its properties.
+// @field XSIImporter +0x414 uint32_t field_0x414
+void* __thiscall fn_00565BF0(void* self, void* parent, void* model) {
+    (void)ext_0089B893;
+    bool has_children = ext_00563330(self, model) > 0;
+    bool is_special = ext_00563220(self, model) || ext_00563240(self, model);
+
+    void* node = nullptr;
+    if (!has_children && !is_special) {
+        void* mem = ext_006A5C62(0x2f8);
+        if (mem != nullptr) {
+            node = ext_0055DDE0(mem);
+            lift_field<uint8_t>(node, 0x148) = 0;
+        }
+    } else {
+        node = ext_005551E0(self, 1);
+    }
+
+    lift_field<uint32_t>(node, 0x18c) = lift_field<uint32_t>(self, 0x414);
+    ext_00563810(self, node, model);
+    ext_005EE9A0(parent, node);
+    ext_00565300(self, node, model);
+
+    return node;
+}
+} // namespace lift_00565BF0
