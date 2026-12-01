@@ -7493,3 +7493,102 @@ void __thiscall fn_0059CC80(void* self) {
     ext_005877B0(self);
 }
 } // namespace lift_0059CC80
+
+// [0x00592E60]
+namespace lift_00592E60 {
+// @name registerStaticNamesAndKeyPairs_00592E60
+// @summary Registers static name tables into a sorted vector holder and inserts 15 (value, key) string pairs into self.
+
+extern std::uint32_t* __thiscall ext_00592DD0(void* self, std::uint32_t* out, const char* src);
+extern void __thiscall ext_00592900(void* self, const char* name);
+extern void __thiscall ext_005929B0(void* self, const char* name);
+extern void __thiscall ext_00592A60(void* self, const char* name);
+extern void __thiscall ext_00592B10(void* self, const char* name);
+extern void __thiscall ext_00592BC0(void* self, const char* name);
+extern void __thiscall ext_00592C70(void* self, const char* name);
+extern void __thiscall ext_00592D20(void* self, const char* name);
+extern void __cdecl ext_005AC220(void* self);
+extern void __cdecl ext_005DF0E0(void* self);
+extern void __cdecl ext_005A9E30(void* self);
+extern void __thiscall ext_006790C0(void* self, const void* a, const void* b);
+
+extern const char* mem_00A9F8D8;
+extern const char* mem_00A9F934;
+extern const char* mem_00A9F938;
+extern const char* mem_00A9F93C;
+extern const char* mem_00A9FA64;
+extern const char* mem_00A9FA68;
+extern const char* mem_00A9FA78;
+extern const char* mem_00A9EFA0;
+extern void* mem_00924FE4;
+extern void* mem_00924FF4;
+
+namespace {
+
+using StringCtorFn = void(__thiscall*)(void* thisPtr, const char* s);
+using StringDtorFn = void(__thiscall*)(void* thisPtr);
+
+inline void call_string_ctor(void* thisPtr, const char* s) {
+    (*reinterpret_cast<StringCtorFn*>(&mem_00924FE4))(thisPtr, s);
+}
+
+inline void call_string_dtor(void* thisPtr) {
+    (*reinterpret_cast<StringDtorFn*>(&mem_00924FF4))(thisPtr);
+}
+
+inline void insert_key_pair(void* self, const char* a, const char* b) {
+    alignas(4) std::uint8_t strA[0x1C];
+    alignas(4) std::uint8_t strB[0x1C];
+    call_string_ctor(strA, a);
+    call_string_ctor(strB, b);
+    ext_006790C0(self, strA, strB);
+    call_string_dtor(strB);
+    call_string_dtor(strA);
+}
+
+} // namespace
+
+void __cdecl fn_00592E60(void* self) {
+    std::uint32_t out = 0;
+    ext_00592DD0(self, &out, reinterpret_cast<const char*>(0x0095A188));
+
+    ext_00592900(&out, mem_00A9F8D8);
+    ext_005929B0(&out, mem_00A9F934);
+    ext_00592A60(&out, mem_00A9F938);
+    ext_00592B10(&out, mem_00A9F93C);
+    ext_00592BC0(&out, mem_00A9FA64);
+    ext_00592C70(&out, mem_00A9FA68);
+    ext_00592D20(&out, mem_00A9FA78);
+
+    ext_005AC220(self);
+    ext_005DF0E0(self);
+    ext_005A9E30(self);
+
+    struct KeyPair {
+        const char* a;
+        const char* b;
+    };
+
+    const KeyPair pairs[] = {
+        {reinterpret_cast<const char*>(0x00945310), reinterpret_cast<const char*>(0x0095CDDC)},
+        {reinterpret_cast<const char*>(0x00945310), reinterpret_cast<const char*>(0x0095CDC8)},
+        {reinterpret_cast<const char*>(0x00945310), reinterpret_cast<const char*>(0x0095CDB0)},
+        {reinterpret_cast<const char*>(0x00945310), reinterpret_cast<const char*>(0x0095CDA0)},
+        {reinterpret_cast<const char*>(0x00945310), reinterpret_cast<const char*>(0x0095CD88)},
+        {reinterpret_cast<const char*>(0x00945310), reinterpret_cast<const char*>(0x00929AFC)},
+        {reinterpret_cast<const char*>(0x0095CD5C), reinterpret_cast<const char*>(0x0095CD74)},
+        {reinterpret_cast<const char*>(0x0095CD5C), reinterpret_cast<const char*>(0x0095CD4C)},
+        {reinterpret_cast<const char*>(0x00945310), reinterpret_cast<const char*>(0x0095CD40)},
+        {reinterpret_cast<const char*>(0x00945310), reinterpret_cast<const char*>(0x0095CD34)},
+        {reinterpret_cast<const char*>(0x00945310), mem_00A9EFA0},
+        {reinterpret_cast<const char*>(0x00945310), reinterpret_cast<const char*>(0x0095CD10)},
+        {reinterpret_cast<const char*>(0x00945310), reinterpret_cast<const char*>(0x0095CCF0)},
+        {reinterpret_cast<const char*>(0x00945310), reinterpret_cast<const char*>(0x0095CCE0)},
+        {reinterpret_cast<const char*>(0x00945310), reinterpret_cast<const char*>(0x0095CCD4)},
+    };
+
+    for (const auto& pair : pairs) {
+        insert_key_pair(self, pair.a, pair.b);
+    }
+}
+} // namespace lift_00592E60
