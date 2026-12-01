@@ -9427,3 +9427,100 @@ void fn_006BDB10(void* self) {
     }
 }
 } // namespace lift_006BDB10
+
+// [0x006BC970]
+namespace lift_006BC970 {
+void __thiscall ext_006B9D70(void* self);
+void __cdecl ext_006A5C5C(void* ptr);
+void __thiscall ext_006D2250(void* self);
+int32_t __thiscall ext_006DC550(void* self);
+const char* __thiscall ext_006DC4C0(void* self, int32_t index);
+int32_t __thiscall ext_006BA660(const void* self, const char* other);
+void* __cdecl ext_006A5C62(uint32_t size);
+void* __thiscall ext_006B9D80(void* self, const char* s);
+int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+
+static void addUniqueFromSource(void* outArray, void* sourceObj) {
+    int32_t srcCount = ext_006DC550(sourceObj);
+    for (int32_t i = 0; i < srcCount; ++i) {
+        int32_t outCount = lift_field<int32_t>(outArray, 0x00);
+        void** outData = lift_field<void**>(outArray, 0x10);
+        bool found = false;
+        for (int32_t j = 0; j < outCount; ++j) {
+            const char* str = ext_006DC4C0(sourceObj, i);
+            if (ext_006BA660(outData[j], str) == 0) {
+                found = true;
+                break;
+            }
+        }
+        if (!found) {
+            void* newObj = ext_006A5C62(0x4c);
+            if (newObj != nullptr) {
+                const char* str = ext_006DC4C0(sourceObj, i);
+                newObj = ext_006B9D80(newObj, str);
+            }
+            int32_t insertIdx = lift_field<int32_t>(outArray, 0x00);
+            ext_006D2170(outArray, insertIdx, &newObj);
+        }
+    }
+}
+
+// @name Unknown::collectUniqueEntries_006BC970
+// @class Unknown
+// @summary Clears the output array and populates it with unique 0x4c-byte string-initialized objects collected from +0x08 and four sub-arrays in +0x04.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x08 void* field_0x08
+extern void __thiscall fn_006BC970(void* self, void* outArray) {
+    int32_t count = lift_field<int32_t>(outArray, 0x00);
+    if (count != 0) {
+        void** data = lift_field<void**>(outArray, 0x10);
+        for (int32_t i = count - 1; i >= 0; --i) {
+            void* elem = data[i];
+            if (elem != nullptr) {
+                ext_006B9D70(elem);
+                ext_006A5C5C(elem);
+            }
+        }
+    }
+    ext_006D2250(outArray);
+
+    void* directSrc = lift_field<void*>(self, 0x08);
+    addUniqueFromSource(outArray, directSrc);
+
+    void* container = lift_field<void*>(self, 0x04);
+    int32_t count1 = lift_field<int32_t>(container, 0x04);
+    if (count1 > 0) {
+        void** items1 = lift_field<void**>(container, 0x14);
+        for (int32_t i = 0; i < count1; ++i) {
+            addUniqueFromSource(outArray, items1[i]);
+        }
+    }
+
+    container = lift_field<void*>(self, 0x04);
+    int32_t count2 = lift_field<int32_t>(container, 0x34);
+    if (count2 > 0) {
+        void*** items2 = lift_field<void***>(container, 0x44);
+        for (int32_t i = 0; i < count2; ++i) {
+            addUniqueFromSource(outArray, *items2[i]);
+        }
+    }
+
+    container = lift_field<void*>(self, 0x04);
+    int32_t count3 = lift_field<int32_t>(container, 0x1c);
+    if (count3 > 0) {
+        void*** items3 = lift_field<void***>(container, 0x2c);
+        for (int32_t i = 0; i < count3; ++i) {
+            addUniqueFromSource(outArray, *items3[i]);
+        }
+    }
+
+    container = lift_field<void*>(self, 0x04);
+    int32_t count4 = lift_field<int32_t>(container, 0x64);
+    if (count4 > 0) {
+        void*** items4 = lift_field<void***>(container, 0x74);
+        for (int32_t i = 0; i < count4; ++i) {
+            addUniqueFromSource(outArray, *items4[i]);
+        }
+    }
+}
+} // namespace lift_006BC970
