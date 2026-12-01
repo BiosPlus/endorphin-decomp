@@ -8,9 +8,12 @@
 // Recovered field layout for RsaKey:
 namespace lifted_layout {
 struct RsaKey_Fields {
-    // +0x0   const uint8_t*           modulus_bytes  (evidence: 0x0086E670)
+    // +0x0   uint16_t                 bits  (evidence: 0x00857AA0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   const uint8_t*           modulus_bytes  (evidence: 0x0086E670) // CONFLICT: multiple definitions at +0x0
+    // +0x2   uint8_t[0x100]           modulus  (evidence: 0x00857AA0)
     // +0x4   int32_t                  modulus_len  (evidence: 0x0086E670)
     // +0x8   const uint8_t*           exponent_bytes  (evidence: 0x0086E670)
     // +0xC   int32_t                  exponent_len  (evidence: 0x0086E670)
+    // +0x102 uint8_t[0x100]           exponent  (evidence: 0x00857AA0)
 };
 } // namespace lifted_layout

@@ -6581,3 +6581,49 @@ int32_t sub_0085E770(const char* filename) {
     return (mem_00AB98EC < 1) ? 1 : 0;
 }
 } // namespace lift_0085E770
+
+// [0x00857AA0]
+namespace lift_00857AA0 {
+// @name rsaModExpBytes
+// @summary Performs RSA modular exponentiation on a big-endian byte buffer using a 2048-bit key structure and writes the big-endian result.
+// @field RsaKey +0x00 uint16_t bits
+// @field RsaKey +0x02 uint8_t[0x100] modulus
+// @field RsaKey +0x102 uint8_t[0x100] exponent
+
+extern void ext_00869E50(uint32_t* out, uint32_t count, const uint8_t* src, int32_t len);
+extern uint32_t ext_0086AF50(const uint32_t* data, uint32_t count);
+extern int32_t ext_0086AEB0(const uint32_t* a, const uint32_t* b, uint32_t count);
+extern void ext_0086A8A0(uint32_t* out, const uint32_t* a, const uint32_t* e, uint32_t e_len, const uint32_t* m, uint32_t n);
+extern void ext_00869EC0(uint8_t* dst, int32_t dst_len, const uint32_t* src, uint32_t src_count);
+extern void ext_008692F0(uint8_t* dst, uint32_t value, uint32_t count);
+
+int32_t fn_00857AA0(uint8_t* dst, int32_t* dst_len_out, const uint8_t* src, int32_t src_len, const uint8_t* key) {
+    uint32_t msg[0x41];
+    uint32_t mod[0x41];
+    uint32_t exp[0x41];
+    uint32_t res[0x41];
+
+    ext_00869E50(msg, 0x41, src, src_len);
+    ext_00869E50(mod, 0x41, key + 0x2, 0x100);
+    ext_00869E50(exp, 0x41, key + 0x102, 0x100);
+
+    uint32_t mod_len = ext_0086AF50(mod, 0x41);
+    uint32_t exp_len = ext_0086AF50(exp, 0x41);
+
+    if (ext_0086AEB0(msg, mod, mod_len) >= 0) {
+        return 0x401;
+    }
+
+    int32_t bits = static_cast<int32_t>(*reinterpret_cast<const uint16_t*>(key));
+    int32_t out_bytes = (bits + 7) >> 3;
+    *dst_len_out = out_bytes;
+
+    ext_0086A8A0(res, msg, exp, exp_len, mod, mod_len);
+    ext_00869EC0(dst, *dst_len_out, res, mod_len);
+
+    ext_008692F0(reinterpret_cast<uint8_t*>(res), 0, 0x104);
+    ext_008692F0(reinterpret_cast<uint8_t*>(msg), 0, 0x104);
+
+    return 0;
+}
+} // namespace lift_00857AA0
