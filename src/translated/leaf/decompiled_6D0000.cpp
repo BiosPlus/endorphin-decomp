@@ -8652,3 +8652,119 @@ void* fn_006D9470() {
     return base;
 }
 } // namespace lift_006D9470
+
+// [0x006D6FF0] sub_006D6FF0 (660 bytes)
+namespace lift_006D6FF0 {
+// Known callee 0x006D7380: Unknown::ReleaseSubobjectFC (Releases the object held at this->field_0xFC->field_0x04 via its vtable slot 0 (deleting dtor, flag 1), then nulls that pointer.)
+extern void ext_006D7380(void* self);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762 = operator new; cdecl, one stack arg = size)
+extern void* ext_006A5C62(DWORD size);
+// Known callee 0x00774A70: Unknown::initWithArgsAndInitSubobjects_00774A70 (Calls the base initializer with arg1, stores arg2 at +0xB0, resets the fields at +0xAC..+0xC0 (+0xB8 = 1), initializes the sub-objects at +0xC4 and +0xD8 with arg 0x14, sets the vtable to 0x00996D20, and returns this.)
+extern void* ext_00774A70(void* self, DWORD arg1, DWORD arg2);
+// Callee 0x007558A0 (13 bytes, unlifted): thiscall-style, ecx = object, one stack arg, callee-cleaned.
+extern void ext_007558A0(void* self, DWORD arg);
+// Known callee 0x007554F0: Unknown::initWithTwoArgs_007554F0 (Initializes base object with arg1, sets fields at +0xAC..+0xC0, initializes sub-objects at +0xC4 and +0xD8 with 0x14, sets vtable to 0x00996C10, and returns this.)
+extern void* ext_007554F0(void* self, DWORD arg1, DWORD arg2);
+// Known callee 0x00772050: Unknown::initWithArgAndInitSubobjects_00772050 (Calls the base initializer with arg1, zero-initializes the field at +0xAC, assigns the C string at 0x00B5D2C0 to the sub-object at +0xB0, sets three flag bytes at +0xFC..+0xFE to 1, sets the vtable to 0x00996C98, and returns this.)
+extern void* ext_00772050(void* self, DWORD arg1);
+// Known callee 0x007663D0: Unknown::initWithArgAndSubobjects_007663D0 (Constructor taking one stack arg: stores it via initWithArgsAndInitSubobject, initializes 21 embedded clamped list sub-objects (count 16, arg 4) each self-linked at sub+0x14, sets vtable 0x00996C58, zeroes several fields, sets flag bytes at +0xAC..+0xB5 and +0x300 to 1; returns this.)
+extern void* ext_007663D0(void* self, DWORD arg1);
+// Known callee 0x007641D0: Unknown::initComposite_007641D0 (Constructs a composite object: initializes base via 0x754F20, assigns two C-string members, inits a container at +0x15C, a sub-object at +0x174, sets the vtable and flag bytes; returns this.)
+extern void* ext_007641D0(void* self, DWORD arg1);
+
+// Portable-layout helpers. this->field_0xFC points to a small state block:
+//   +0x00 DWORD kind (selects the subobject variant, 0..7)
+//   +0x04 void*  object (the live subobject pointer)
+static inline void* state_of(void* self) {
+    return lift_field<void*>(self, 0xFC);
+}
+static inline void* state_object(void* self) {
+    return lift_field<void*>(state_of(self), 4);
+}
+static inline void set_state_object(void* self, void* value) {
+    lift_field<void*>(state_of(self), 4) = value;
+}
+static inline DWORD as_dword(const void* p) {
+    return static_cast<DWORD>(reinterpret_cast<uintptr_t>(p));
+}
+
+// @name Unknown::recreateFcSubobjectByKind_006D6FF0
+// @class Unknown
+// @summary Releases the current subobject in this->field_0xFC, then allocates and constructs a new one chosen by the state kind (0..7) and returns whether a non-null subobject is now held.
+// @field Unknown +0xA8 DWORD field_0xA8
+// @field Unknown +0xFC void* field_0xFC
+bool fn_006D6FF0(void* self) {
+    ext_006D7380(self);
+
+    DWORD kind = lift_field<DWORD>(state_of(self), 0);
+    if (kind <= 7) {
+        switch (kind) {
+        case 0: {
+            void* obj = ext_006A5C62(0xEC);
+            void* r = nullptr;
+            if (obj) r = ext_00774A70(obj, lift_field<DWORD>(self, 0xA8), as_dword(self));
+            set_state_object(self, r);
+            ext_007558A0(state_object(self), 1);
+            break;
+        }
+        case 1: {
+            void* obj = ext_006A5C62(0xEC);
+            void* r = nullptr;
+            if (obj) r = ext_00774A70(obj, lift_field<DWORD>(self, 0xA8), as_dword(self));
+            set_state_object(self, r);
+            ext_007558A0(state_object(self), 0);
+            break;
+        }
+        case 2: {
+            void* obj = ext_006A5C62(0xEC);
+            void* r = nullptr;
+            if (obj) r = ext_00774A70(obj, lift_field<DWORD>(self, 0xA8), as_dword(self));
+            set_state_object(self, r);
+            ext_007558A0(state_object(self), 2);
+            break;
+        }
+        case 3: {
+            void* obj = ext_006A5C62(0xEC);
+            void* r = nullptr;
+            if (obj) r = ext_007554F0(obj, lift_field<DWORD>(self, 0xA8), as_dword(self));
+            set_state_object(self, r);
+            ext_007558A0(state_object(self), 1);
+            break;
+        }
+        case 4: {
+            void* obj = ext_006A5C62(0xEC);
+            void* r = nullptr;
+            if (obj) r = ext_007554F0(obj, lift_field<DWORD>(self, 0xA8), as_dword(self));
+            set_state_object(self, r);
+            ext_007558A0(state_object(self), 0);
+            break;
+        }
+        case 5: {
+            void* obj = ext_006A5C62(0x100);
+            void* r = nullptr;
+            if (obj) r = ext_00772050(obj, lift_field<DWORD>(self, 0xA8));
+            set_state_object(self, r);
+            break;
+        }
+        case 6: {
+            void* obj = ext_006A5C62(0x308);
+            void* r = nullptr;
+            if (obj) r = ext_007663D0(obj, lift_field<DWORD>(self, 0xA8));
+            set_state_object(self, r);
+            break;
+        }
+        case 7: {
+            void* obj = ext_006A5C62(0x190);
+            void* r = nullptr;
+            if (obj) r = ext_007641D0(obj, lift_field<DWORD>(self, 0xA8));
+            set_state_object(self, r);
+            break;
+        }
+        default:
+            break;
+        }
+    }
+
+    return state_object(self) != nullptr;
+}
+} // namespace lift_006D6FF0

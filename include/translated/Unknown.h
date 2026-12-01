@@ -3151,7 +3151,7 @@ struct Unknown_Fields {
     // +0xA8  uint8_t                  cachedValid  (evidence: 0x00530820) // CONFLICT: multiple definitions at +0xA8
     // +0xA8  float                    fa8  (evidence: 0x006465F0) // CONFLICT: multiple definitions at +0xA8
     // +0xA8  uint32_t                 field_0x0a8  (evidence: 0x007EFF60, 0x007F0160) // CONFLICT: multiple definitions at +0xA8
-    // +0xA8  DWORD                    field_0xA8  (evidence: 0x006D59C0) // CONFLICT: multiple definitions at +0xA8
+    // +0xA8  DWORD                    field_0xA8  (evidence: 0x006D59C0, 0x006D6FF0) // CONFLICT: multiple definitions at +0xA8
     // +0xA8  double                   field_0xA8  (evidence: 0x006E7190) // CONFLICT: multiple definitions at +0xA8
     // +0xA8  float                    field_0xA8  (evidence: 0x00499960, 0x005CE560, 0x00608010) // CONFLICT: multiple definitions at +0xA8
     // +0xA8  int32                    field_0xA8  (evidence: 0x00687230) // CONFLICT: multiple definitions at +0xA8
@@ -3720,7 +3720,7 @@ struct Unknown_Fields {
     // +0xFC  uint32_t                 field_0xFC  (evidence: 0x0043EFA0, 0x0049FF90, 0x007155B0, 0x0071C700) // CONFLICT: multiple definitions at +0xFC
     // +0xFC  uint32_t*                field_0xFC  (evidence: 0x006D74B0, 0x006D7500) // CONFLICT: multiple definitions at +0xFC
     // +0xFC  uint8_t                  field_0xFC  (evidence: 0x004A8030, 0x0058B2A0, 0x00722E20, 0x00723A40) // CONFLICT: multiple definitions at +0xFC
-    // +0xFC  void*                    field_0xFC  (evidence: 0x006D5C50, 0x006D6B70, 0x0071E380, 0x00722F80) // CONFLICT: multiple definitions at +0xFC
+    // +0xFC  void*                    field_0xFC  (evidence: 0x006D5C50, 0x006D6B70, 0x006D6FF0, 0x0071E380, 0x00722F80) // CONFLICT: multiple definitions at +0xFC
     // +0xFC  BYTE                     field_0xfc  (evidence: 0x00772050) // CONFLICT: multiple definitions at +0xFC
     // +0xFC  int32_t                  field_0xfc  (evidence: 0x0043CA30) // CONFLICT: multiple definitions at +0xFC
     // +0xFC  std::uint8_t             field_0xfc  (evidence: 0x006A9190) // CONFLICT: multiple definitions at +0xFC
