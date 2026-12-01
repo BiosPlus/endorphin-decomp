@@ -7646,3 +7646,114 @@ uint32_t fn_0065DD60(void* self, uint32_t arg) {
     return oldCount;
 }
 } // namespace lift_0065DD60
+
+// [0x00658600]
+namespace lift_00658600 {
+extern void* ext_006798D0();
+extern uint32_t* ext_00658570(void* self, uint32_t* out, uint32_t key);
+extern void ext_00656FF0(void* self, const char* msg);
+extern void ext_00657070(void* self, const char* msg);
+extern void ext_006570F0(void* self, const char* msg);
+extern void ext_00657170(void* self, const char* msg);
+extern void ext_006571F0(void* self, const char* msg);
+extern void ext_00657270(void* self, const char* msg);
+extern void ext_006572F0(void* self, const char* msg);
+extern void ext_00657370(void* self, const char* msg);
+extern void ext_006573F0(void* self, const char* msg);
+extern void ext_00657470(void* self, const char* msg);
+extern void ext_006574F0(void* self, const char* msg);
+extern void ext_00657570(void* self, const char* msg);
+extern void ext_006575F0(void* self, const char* msg);
+extern void ext_00657670(void* self, const char* msg);
+extern void ext_006576F0(void* self, const char* msg);
+extern void ext_00657770(void* self, const char* msg);
+extern void ext_006577F0(void* self, const char* msg);
+extern void ext_00657870(void* self, const char* msg);
+extern void ext_006578F0(void* self, const char* msg);
+extern void ext_00657970(void* self, const char* msg);
+extern void ext_006579F0(void* self, const char* msg);
+extern void ext_00657A70(void* self, const char* msg);
+extern void ext_00657AF0(void* self, const char* msg);
+extern void ext_00657B70(void* self, const char* msg);
+extern void ext_00657BF0(void* self, const char* msg);
+extern void ext_00657C70(void* self, const char* msg);
+extern void ext_00657CF0(void* self, const char* msg);
+extern void ext_00657D70(void* self, const char* msg);
+extern void ext_00657DF0(void* self, const char* msg);
+extern void ext_00657E70(void* self, const char* msg);
+extern void ext_00657EF0(void* self, const char* msg);
+extern void ext_00657F70(void* self, const char* msg);
+extern void ext_00657FF0(void* self, const char* msg);
+extern void ext_00658070(void* self, const char* msg);
+extern void ext_006580F0(void* self, const char* msg);
+extern void ext_00658170(void* self, const char* msg);
+extern void ext_006581F0(void* self, const char* msg);
+extern void ext_00658270(void* self, const char* msg);
+extern void ext_006582F0(void* self, const char* msg);
+extern void ext_00658370(void* self, const char* msg);
+extern void ext_006583F0(void* self, const char* msg);
+extern void ext_00658470(void* self, const char* msg);
+extern void ext_006584F0(void* self, const char* msg);
+
+extern uint32_t mem_00A9F1F8;
+
+// Resolve a string constant stored in .rdata at the given virtual address.
+static inline const char* rdataString(uintptr_t va)
+{
+    return reinterpret_cast<const char*>(va);
+}
+
+// @name registerNamedStrings_00658600
+// @summary Fetches the global container, resolves a keyed value into a local slot, then inserts 43 named string constants into the sorted vector held in that slot.
+void fn_00658600()
+{
+    uint32_t local = 0;
+    void* container = ext_006798D0();
+    ext_00658570(container, &local, mem_00A9F1F8);
+
+    void* self = static_cast<void*>(&local);
+    ext_00656FF0(self, rdataString(0x00984744));
+    ext_00657070(self, rdataString(0x00984734));
+    ext_006570F0(self, rdataString(0x00984720));
+    ext_00657170(self, rdataString(0x0098470C));
+    ext_006571F0(self, rdataString(0x009846F4));
+    ext_00657270(self, rdataString(0x009846E0));
+    ext_006572F0(self, rdataString(0x009846CC));
+    ext_00657370(self, rdataString(0x009846B8));
+    ext_006573F0(self, rdataString(0x009846A0));
+    ext_00657470(self, rdataString(0x00984688));
+    ext_006574F0(self, rdataString(0x00984670));
+    ext_00657570(self, rdataString(0x0098465C));
+    ext_006575F0(self, rdataString(0x00984644));
+    ext_00657670(self, rdataString(0x0098462C));
+    ext_006576F0(self, rdataString(0x00984614));
+    ext_00657770(self, rdataString(0x009845F8));
+    ext_006577F0(self, rdataString(0x009845DC));
+    ext_00657870(self, rdataString(0x009845C0));
+    ext_006578F0(self, rdataString(0x009845A4));
+    ext_00657970(self, rdataString(0x00984588));
+    ext_006579F0(self, rdataString(0x0098456C));
+    ext_00657A70(self, rdataString(0x00984554));
+    ext_00657AF0(self, rdataString(0x0098453C));
+    ext_00657B70(self, rdataString(0x00984524));
+    ext_00657BF0(self, rdataString(0x0098450C));
+    ext_00657C70(self, rdataString(0x009844F4));
+    ext_00657CF0(self, rdataString(0x009844DC));
+    ext_00657D70(self, rdataString(0x009844C0));
+    ext_00657DF0(self, rdataString(0x009844A8));
+    ext_00657E70(self, rdataString(0x00984490));
+    ext_00657EF0(self, rdataString(0x0098447C));
+    ext_00657F70(self, rdataString(0x00984468));
+    ext_00657FF0(self, rdataString(0x00984454));
+    ext_00658070(self, rdataString(0x0098443C));
+    ext_006580F0(self, rdataString(0x00984424));
+    ext_00658170(self, rdataString(0x0098440C));
+    ext_006581F0(self, rdataString(0x009843F4));
+    ext_00658270(self, rdataString(0x009843DC));
+    ext_006582F0(self, rdataString(0x009843C4));
+    ext_00658370(self, rdataString(0x009843A0));
+    ext_006583F0(self, rdataString(0x00984378));
+    ext_00658470(self, rdataString(0x0098435C));
+    ext_006584F0(self, rdataString(0x0098433C));
+}
+} // namespace lift_00658600
