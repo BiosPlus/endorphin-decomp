@@ -10633,3 +10633,87 @@ void fn_0055D2C0(void* self, uint32_t arg) {
     }
 }
 } // namespace lift_0055D2C0
+
+// [0x0055E750]
+namespace lift_0055E750 {
+void* ext_006D3DB0(void* self);
+void ext_0055E180(void* self, void* objRef);
+void* ext_006D5C40(void* self);
+void* ext_00403560(void* self, const void* src);
+void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
+void ext_006D74E0(void* self, uint32_t index, uint8_t value);
+void ext_006D74B0(void* self, uint8_t flag);
+void ext_006D7500(void* self, uint32_t val);
+uint32_t ext_006D7490(void* self, const void* arg);
+uint8_t ext_006D6D10(void* self, void* arg1, void* arg2);
+uint8_t ext_006D5110(void* self, void* value);
+
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_00924FD4;
+
+// @name Unknown::processVirtualResultOrThrow_0055E750
+// @class Unknown
+// @summary Resolve a virtual result object; if its slot-0 check fails, throw a StringExceptionWithMember, otherwise reconfigure state from field 0x478 and 0x1D9, refresh the string at +0x40, and return the dispatch result.
+// @field Unknown +0x40 std::string field_0x40
+// @field Unknown +0x1D9 uint8_t field_0x1D9
+// @field Unknown +0x46C uint8_t field_0x46C
+// @field Unknown +0x478 uint32_t field_0x478
+uint8_t fn_0055E750(void* self, void* arg0, void* arg1, void* arg2) {
+    using str_ctor_t = void(__thiscall*)(void*, const char*);
+    using str_assign_t = void*(__thiscall*)(void*, const char*);
+    using c_str_t = const char*(__thiscall*)(void*);
+    using virt0_t = uint8_t(__thiscall*)(void*, void*);
+
+    uint8_t* obj = static_cast<uint8_t*>(self);
+
+    void* esi = ext_006D3DB0(arg0);
+
+    void** vtbl = *reinterpret_cast<void***>(esi);
+    uint8_t ok = reinterpret_cast<virt0_t>(vtbl[0])(esi, arg2);
+
+    if (!ok) {
+        ext_0055E180(self, obj + 0x46C);
+        const char* adj = static_cast<const char*>(ext_006D5C40(esi));
+
+        uint8_t msg[0x1C];
+        reinterpret_cast<str_ctor_t>(mem_00924FE4)(msg, adj);
+
+        uint8_t exc[0x28];
+        ext_00403560(exc, msg);
+        *reinterpret_cast<uint32_t*>(exc) = 0x0095879Cu;
+        ext_006A6DD2(exc, reinterpret_cast<void*>(0x009FA84Cu));
+        return 0;
+    }
+
+    ext_006D74E0(esi, 1, 0);
+    ext_006D74E0(esi, 2, 0);
+    ext_006D74E0(esi, 3, 0);
+    ext_006D74E0(esi, 4, 1);
+    ext_006D74E0(esi, 5, 0);
+    ext_006D74E0(esi, 6, 0);
+    ext_006D74E0(esi, 7, 1);
+    ext_006D74E0(esi, 9, 1);
+
+    uint32_t mode = *reinterpret_cast<uint32_t*>(obj + 0x478);
+    if (mode == 1) {
+        if (obj[0x1D9] != 0) {
+            ext_006D74B0(esi, 0);
+        }
+    } else if (mode == 2) {
+        ext_006D7500(esi, obj[0x1D9] != 0 ? 4u : 3u);
+    }
+
+    uint8_t* str = obj + 0x40;
+    const char* s = reinterpret_cast<c_str_t>(mem_00924FF0)(str);
+    ext_006D7490(esi, s);
+
+    uint8_t bl = ext_006D6D10(esi, arg1, nullptr);
+
+    ext_006D5110(arg0, esi);
+
+    reinterpret_cast<str_assign_t>(mem_00924FD4)(str, reinterpret_cast<const char*>(0x00928B5Du));
+
+    return bl;
+}
+} // namespace lift_0055E750
