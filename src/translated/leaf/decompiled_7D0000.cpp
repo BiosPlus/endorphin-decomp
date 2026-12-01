@@ -5604,3 +5604,48 @@ uint32_t __cdecl fn_007D66B0(
     return maxResult;
 }
 } // namespace lift_007D66B0
+
+// [0x007DAED0] sub_007DAED0 (282 bytes)
+namespace lift_007DAED0 {
+// Known callee 0x007F53C0: Unknown::nearestVertexWalk_007F53C0 (Walks cell-adjacent vertices, tracking the max dot(vertex, p) above threshold t, and writes the best vertex index to *out.)
+extern float ext_007F53C0(void* self, const float* p, int32_t cur0, float t, int32_t* out);
+extern const float mem_0099D148;   // rdata 0x7F7FFFFF (FLT_MAX): search threshold t
+extern const double mem_00993830;  // rdata -1.0 (double): sign flip
+
+// @name Unknown::projectNearestVertexPair_007DAED0
+// @class Unknown
+// @summary For the 3 columns of the 4x4 float matrix m, queries the nearest vertex for (column) and (negated column) via the Unknown at a1+0x10, stores the two results into a4[i] and a3[i], then folds the row-3 terms and a1+0x38 into a3 and a4.
+// @field Unknown +0x28 float field_0x28
+// Notes: a1 is the parent struct; the Unknown receiver is a1+0x10 (its +0x28 is a1+0x38).
+// m is a row-major 4x4 matrix (rows at 0x00/0x10/0x20/0x30). a3 and a4 are float[3].
+void fn_007DAED0(void* a1, float* m, float* a3, float* a4) {
+    void* const self = static_cast<uint8_t*>(a1) + 0x10;
+    const float threshold = mem_0099D148;
+
+    for (int i = 0; i < 3; ++i) {
+        // p = column i of rows 0..2 of m.
+        float p[3] = { m[i], m[4 + i], m[8 + i] };
+        int32_t bestVertex = 0;
+        a4[i] = ext_007F53C0(self, p, 0, threshold, &bestVertex);
+
+        // Negate p (multiply by -1.0 as in the asm) and query again.
+        for (float& v : p) {
+            v = static_cast<float>(static_cast<double>(v) * mem_00993830);
+        }
+        bestVertex = 0;
+        a3[i] = ext_007F53C0(self, p, 0, threshold, &bestVertex);
+    }
+
+    // a3[j] = (m[12+j] - a3[j]) - a1[0x38]
+    for (int j = 0; j < 3; ++j) {
+        const double d = static_cast<double>(m[12 + j]) - static_cast<double>(a3[j]);
+        a3[j] = static_cast<float>(d - static_cast<double>(lift_field<float>(a1, 0x38)));
+    }
+
+    // a4[j] = (a1[0x38] + m[12+j]) + a4[j]
+    for (int j = 0; j < 3; ++j) {
+        const double s = static_cast<double>(lift_field<float>(a1, 0x38)) + static_cast<double>(m[12 + j]);
+        a4[j] = static_cast<float>(s + static_cast<double>(a4[j]));
+    }
+}
+} // namespace lift_007DAED0
