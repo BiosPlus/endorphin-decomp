@@ -9318,3 +9318,149 @@ uint8_t __thiscall fn_006D5FD0(void* self, void* arg1, void* arg2) {
     return bl;
 }
 } // namespace lift_006D5FD0
+
+// [0x006D3170]
+namespace lift_006D3170 {
+// @name Unknown::destroyArraysAndInterfaces
+// @class Unknown
+// @summary Releases and frees sixteen pointer-array members and four interface pointers on the object.
+// @field Unknown +0x04 int32_t field_0x04
+// @field Unknown +0x14 void** field_0x14
+// @field Unknown +0x1C int32_t field_0x1C
+// @field Unknown +0x2C void** field_0x2C
+// @field Unknown +0x34 int32_t field_0x34
+// @field Unknown +0x44 void** field_0x44
+// @field Unknown +0x4C int32_t field_0x4C
+// @field Unknown +0x5C void** field_0x5C
+// @field Unknown +0x64 int32_t field_0x64
+// @field Unknown +0x74 void** field_0x74
+// @field Unknown +0x7C int32_t field_0x7C
+// @field Unknown +0x8C void** field_0x8C
+// @field Unknown +0x94 int32_t field_0x94
+// @field Unknown +0xA4 void** field_0xA4
+// @field Unknown +0xAC int32_t field_0xAC
+// @field Unknown +0xBC void** field_0xBC
+// @field Unknown +0xC4 int32_t field_0xC4
+// @field Unknown +0xD4 void** field_0xD4
+// @field Unknown +0xDC int32_t field_0xDC
+// @field Unknown +0xEC void** field_0xEC
+// @field Unknown +0xF4 int32_t field_0xF4
+// @field Unknown +0x104 void** field_0x104
+// @field Unknown +0x10C int32_t field_0x10C
+// @field Unknown +0x11C void** field_0x11C
+// @field Unknown +0x124 int32_t field_0x124
+// @field Unknown +0x134 void** field_0x134
+// @field Unknown +0x154 int32_t field_0x154
+// @field Unknown +0x164 void** field_0x164
+// @field Unknown +0x184 int32_t field_0x184
+// @field Unknown +0x194 void** field_0x194
+// @field Unknown +0x19C int32_t field_0x19C
+// @field Unknown +0x1AC void** field_0x1AC
+// @field Unknown +0x1B4 void* field_0x1B4
+// @field Unknown +0x1B8 void* field_0x1B8
+// @field Unknown +0x1BC void* field_0x1BC
+// @field Unknown +0x1C0 void* field_0x1C0
+
+
+void __thiscall ext_006BBE90(void* self);
+void __cdecl ext_006A5C5C(void* ptr);
+void __thiscall ext_006D2250(void* self);
+void __thiscall ext_006E67E0(void* self);
+void __thiscall ext_0072B250(void* self);
+void __thiscall ext_0072B010(void* self);
+void __thiscall ext_006D80A0(void* self);
+
+namespace {
+
+using VCall0 = void (__thiscall*)(void*);
+using VCall1 = void (__thiscall*)(void*, int32_t);
+
+inline void vcall_void(void* obj, std::size_t slot) {
+    auto** vtbl = *reinterpret_cast<void***>(obj);
+    reinterpret_cast<VCall0>(vtbl[slot])(obj);
+}
+
+inline void vcall_flag(void* obj, std::size_t slot, int32_t flag) {
+    auto** vtbl = *reinterpret_cast<void***>(obj);
+    reinterpret_cast<VCall1>(vtbl[slot])(obj, flag);
+}
+
+template <void (__thiscall* DestroyFn)(void*)>
+void destroy_and_free_array(uint8_t* base, std::size_t count_off) {
+    int32_t count = lift_field<int32_t>(base, count_off);
+    for (int32_t i = 0; i < count; ++i) {
+        void** arr = lift_field<void**>(base, count_off + 0x10);
+        void* elem = arr[i];
+        if (elem != nullptr) {
+            DestroyFn(elem);
+            ext_006A5C5C(elem);
+        }
+        count = lift_field<int32_t>(base, count_off);
+    }
+    ext_006D2250(base + count_off);
+}
+
+void release_vcall_array(uint8_t* base, std::size_t count_off, std::size_t slot) {
+    int32_t count = lift_field<int32_t>(base, count_off);
+    for (int32_t i = 0; i < count; ++i) {
+        void** arr = lift_field<void**>(base, count_off + 0x10);
+        void* elem = arr[i];
+        if (elem != nullptr) {
+            vcall_flag(elem, slot, 1);
+        }
+        count = lift_field<int32_t>(base, count_off);
+    }
+    ext_006D2250(base + count_off);
+}
+
+void release_two_step_array(uint8_t* base, std::size_t count_off) {
+    int32_t count = lift_field<int32_t>(base, count_off);
+    for (int32_t i = 0; i < count; ++i) {
+        void** arr = lift_field<void**>(base, count_off + 0x10);
+        void* elem = arr[i];
+        vcall_void(elem, 1);
+        arr = lift_field<void**>(base, count_off + 0x10);
+        elem = arr[i];
+        if (elem != nullptr) {
+            vcall_flag(elem, 5, 1);
+        }
+        count = lift_field<int32_t>(base, count_off);
+    }
+    ext_006D2250(base + count_off);
+}
+
+inline void release_if_nonnull(uint8_t* base, std::size_t off) {
+    void* ptr = lift_field<void*>(base, off);
+    if (ptr != nullptr) {
+        vcall_void(ptr, 1);
+    }
+}
+
+} // namespace
+
+extern void __thiscall fn_006D3170(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    destroy_and_free_array<ext_006BBE90>(base, 0x04);
+    release_vcall_array(base, 0x34, 1);
+    release_two_step_array(base, 0x1C);
+    release_vcall_array(base, 0x4C, 0);
+    release_two_step_array(base, 0x64);
+    release_vcall_array(base, 0x7C, 1);
+    release_two_step_array(base, 0x94);
+    release_two_step_array(base, 0xAC);
+    release_vcall_array(base, 0xC4, 5);
+    destroy_and_free_array<ext_006E67E0>(base, 0xDC);
+    release_vcall_array(base, 0x124, 5);
+    destroy_and_free_array<ext_0072B250>(base, 0xF4);
+    destroy_and_free_array<ext_0072B010>(base, 0x10C);
+    destroy_and_free_array<ext_006D80A0>(base, 0x154);
+    release_vcall_array(base, 0x184, 3);
+    release_vcall_array(base, 0x19C, 3);
+
+    release_if_nonnull(base, 0x1B4);
+    release_if_nonnull(base, 0x1B8);
+    release_if_nonnull(base, 0x1BC);
+    release_if_nonnull(base, 0x1C0);
+}
+} // namespace lift_006D3170
