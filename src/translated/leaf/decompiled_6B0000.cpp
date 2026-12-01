@@ -8611,3 +8611,158 @@ LRESULT __stdcall fn_006B7460(int32_t nCode, uintptr_t wParam, void* lParam) {
     return callNext();
 }
 } // namespace lift_006B7460
+
+// [0x006B5AE0] sub_006B5AE0 (636 bytes)
+namespace lift_006B5AE0 {
+// Known callee 0x006B0DE0: SomeClass::sub_006B0DE0 (Caches selection-derived values into this, then fetches the window DC and invokes a virtual draw on the DC object.)
+extern void __thiscall ext_006B0DE0(void* self);
+// sub_006B4440 (4B): returns object pointer in eax, thiscall with ecx = object.
+extern void* __thiscall ext_006B4440(void* self);
+// Known callee 0x006A5F50: thunk_MFC80_ord_6067 (IAT jump thunk forwarding to MFC80!ord_6067.)
+extern void __thiscall ext_006A5F50(void* self, const char* str);
+// Known callee 0x006A6004: thunk_MFC80_ord_2367 (IAT jump thunk forwarding to MFC80!ord_2367.)
+extern void* __stdcall ext_006A6004(void* hdc);
+// Known callee 0x006B5410: ClientRectTextAdjust (Fills a RECT with the client rect; if flag +0xDE is set, left = right - 16, else left = right - measured text width - 4.)
+extern RECT* __thiscall ext_006B5410(void* self, RECT* out, void* dc);
+// Known callee 0x006A5E5A: thunk_MFC80_ord_4125 (IAT jump thunk forwarding to MFC80!ord_4125.)
+extern void __thiscall ext_006A5E5A(void* self, uint32_t a1, int a2, int a3, int a4, int a5);
+
+extern int mem_00924300; // MFC80!ord_876  (CString::GetString)
+extern int mem_0092431C; // MFC80!ord_2902 (CString::GetLength)
+extern int mem_00924CA0; // MFC80!ord_865  (CString::GetAt)
+extern int mem_009244EC; // MFC80!ord_3997 (CString::Left)
+extern int mem_00924518; // MFC80!ord_911  (CString::operator+=)
+extern int mem_009242F4; // MFC80!ord_578  (CString::~CString)
+extern int mem_0092566C; // USER32!GetClientRect
+extern int mem_00925658; // USER32!GetDC
+extern int mem_00925620; // USER32!ReleaseDC
+extern int mem_009242F0; // MFC80!ord_304  (CString::CString(LPCSTR))
+extern int mem_00924080; // GDI32!GetTextExtentPoint32A
+
+namespace {
+inline void* to_ptr(uint32_t v) { return reinterpret_cast<void*>(static_cast<uintptr_t>(v)); }
+inline void* slot_ptr(int slot) { return to_ptr(static_cast<uint32_t>(slot)); }
+}
+
+// @name SomeClass::PaintSelectionTextLine
+// @class SomeClass
+// @summary Caches arg0 at +0x58, and if +0xDC is set draws the first line of the text at +0x68 (or the whole text when +0xDD is set) right-aligned into the client rect, using the measured text width.
+// @field SomeClass +0x20 HWND hwnd
+// @field SomeClass +0x58 u32 cachedArg
+// @field SomeClass +0x5C u8 field_0x5c
+// @field SomeClass +0x68 u8 field_0x68
+// @field SomeClass +0x88 HWND hwndAlt
+// @field SomeClass +0xDC u8 enabled
+// @field SomeClass +0xDD u8 wholeText
+void __thiscall fn_006B5AE0(void* self, uint32_t arg0) {
+    lift_field<uint32_t>(self, 0x58) = arg0;
+    if (lift_field<uint8_t>(self, 0xDC) == 0) {
+        return;
+    }
+
+    void* const sub = static_cast<uint8_t*>(self) + 0x68;
+    ext_006B0DE0(sub);
+
+    // CString text (MFC80 object at the frame's 0x74 slot).
+    alignas(8) uint8_t text[8] = {};
+    auto get_str = reinterpret_cast<const char* (__thiscall*)(void*)>(slot_ptr(mem_00924300));
+    auto get_len = reinterpret_cast<int (__thiscall*)(void*)>(slot_ptr(mem_0092431C));
+    auto get_at = reinterpret_cast<char (__thiscall*)(void*, int)>(slot_ptr(mem_00924CA0));
+    auto dtor = reinterpret_cast<void (__thiscall*)(void*)>(slot_ptr(mem_009242F4));
+
+    void* const obj = ext_006B4440(to_ptr(arg0));
+    const uint32_t vtbl = lift_field<uint32_t>(obj, 0x0);
+    using VFillStr = void* (__thiscall*)(void* self_, void* out);
+    auto fill = reinterpret_cast<VFillStr>(to_ptr(lift_field<uint32_t>(to_ptr(vtbl), 0x8)));
+
+    if (lift_field<uint8_t>(self, 0xDD) == 0) {
+        void* const r = fill(obj, text);
+        const char* const s = get_str(r);
+        ext_006A5F50(sub, s);
+    } else {
+        fill(obj, text);
+        int len = get_len(text);
+        int idx = 0;
+        if (len > 0) {
+            for (;;) {
+                if (get_at(text, idx) == '\r') break;
+                if (get_at(text, idx) == '\n') break;
+                ++idx;
+                len = get_len(text);
+                if (idx >= len) break;
+            }
+        }
+
+        // Left(idx); if truncated, append the ellipsis literal at 0x0092F680.
+        alignas(8) uint8_t line[8] = {};
+        auto left = reinterpret_cast<void* (__thiscall*)(void*, void*, int)>(slot_ptr(mem_009244EC));
+        left(text, line, idx);
+        auto append = reinterpret_cast<void (__thiscall*)(void*, const char*)>(slot_ptr(mem_00924518));
+        if (get_len(line) != get_len(text)) {
+            append(line, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F680u)));
+        }
+        ext_006A5F50(sub, get_str(line));
+        dtor(line);
+    }
+    dtor(text);
+
+    // Measure and place the text line inside the client rect.
+    const HWND hwnd = lift_field<HWND>(self, 0x20);
+    RECT rc{};
+    using GetClientRectFn = int(__stdcall*)(HWND, RECT*);
+    reinterpret_cast<GetClientRectFn>(slot_ptr(mem_0092566C))(hwnd, &rc);
+
+    using GetDCFn = HDC(__stdcall*)(HWND);
+    using ReleaseDCFn = int(__stdcall*)(HWND, HDC);
+    auto get_dc = reinterpret_cast<GetDCFn>(slot_ptr(mem_00925658));
+    auto release_dc = reinterpret_cast<ReleaseDCFn>(slot_ptr(mem_00925620));
+
+    void* const cdc = ext_006A6004(get_dc(hwnd));
+
+    void* const obj2 = ext_006B4440(to_ptr(lift_field<uint32_t>(self, 0x58)));
+    const uint32_t vtbl2 = lift_field<uint32_t>(obj2, 0x0);
+    using VLayout = void (__thiscall*)(void* self_, void* tmp, void* dc, void* p5c, RECT* r);
+    alignas(8) uint8_t tmp[16] = {};
+    auto layout = reinterpret_cast<VLayout>(to_ptr(lift_field<uint32_t>(to_ptr(vtbl2), 0x10)));
+    layout(obj2, tmp, cdc, static_cast<uint8_t*>(self) + 0x5C, &rc);
+
+    RECT out{};
+    ext_006B5410(self, &out, cdc);
+    release_dc(hwnd, lift_field<HDC>(cdc, 0x4));
+
+    const HWND hwnd2 = lift_field<HWND>(self, 0x88);
+    const int height = rc.bottom - rc.top;
+    int32_t bias = out.left - 1;
+
+    HDC cdc2_hdc = get_dc(hwnd2);
+    void* const cdc2 = ext_006A6004(cdc2_hdc);
+    const uint32_t vtbl3 = lift_field<uint32_t>(cdc2, 0x0);
+    using VFillLit = void* (__thiscall*)(void* self_, void* a);
+    auto vf3 = reinterpret_cast<VFillLit>(to_ptr(lift_field<uint32_t>(to_ptr(vtbl3), 0x30)));
+    void* const r3 = vf3(cdc2, static_cast<uint8_t*>(self) + 0x5C);
+
+    alignas(8) uint8_t lit[8] = {};
+    auto ctor = reinterpret_cast<void (__thiscall*)(void*, const char*)>(slot_ptr(mem_009242F0));
+    ctor(lit, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x009334D0u)));
+    const int lit_len = get_len(lit);
+
+    alignas(8) uint8_t x[8] = {};
+    auto get_str2 = reinterpret_cast<const char* (__thiscall*)(void*)>(slot_ptr(mem_00924300));
+    using GTEFn = int(__stdcall*)(HDC, const char*, int, void*);
+    auto gtep = reinterpret_cast<GTEFn>(slot_ptr(mem_00924080));
+    gtep(lift_field<HDC>(cdc2, 0x8), get_str2(x), lit_len, x);
+    dtor(lit);
+
+    release_dc(hwnd2, lift_field<HDC>(cdc2, 0x4));
+
+    using VDraw = void (__thiscall*)(void* self_, void* r);
+    auto vd = reinterpret_cast<VDraw>(to_ptr(lift_field<uint32_t>(to_ptr(lift_field<uint32_t>(cdc2, 0x0)), 0x30)));
+    vd(cdc2, r3);
+
+    // eax = (t - sign(t)) >> 1 + 1 with t = height - out.bottom - 1 (cdq/sar rounding).
+    const int32_t t = (height - static_cast<int32_t>(out.bottom)) - 1;
+    const int32_t half = ((t - (t >> 31)) >> 1) + 1;
+    const int32_t v = height - half;
+    ext_006A5E5A(self, static_cast<uint32_t>(tmp[0]), half, bias, v, 0);
+}
+} // namespace lift_006B5AE0
