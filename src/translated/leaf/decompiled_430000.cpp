@@ -12564,3 +12564,66 @@ void __thiscall fn_004385D0(void* self, void* menu, uint32_t arg1, void* arg2) {
     }
 }
 } // namespace lift_004385D0
+
+// [0x00439FD0] sub_00439FD0 (128 bytes)
+namespace lift_00439FD0 {
+// Known callee 0x0042E7B0: SearchableMap<KeyMapping, GetNameFromAttribute<KeyMapping>>::vfunc_0
+extern void* ext_0042E7B0(void* self, const void* key);
+// Known callee 0x006A64DE: thunk_MFC80_ord_2371 (CMenu::FromHandle)
+extern void* ext_006A64DE(void* hMenu);
+// Known callee 0x004385D0: MenuManager::updateMenuShortcuts
+extern void ext_004385D0(void* self, void* hMenu, void* keyMap, void* node);
+// Known callee 0x00420600: StaticInitOnce_00420600 (one-time guarded initializer; returns &mem_00ACCBC4)
+extern void* ext_00420600(void);
+// Known callee 0x0041FF30: Unknown::ConstructDecoratedExceptionMessage_0041FF30
+extern void* ext_0041FF30(void* self, const void* arg1, const void* arg2);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException
+extern void ext_006A6DD2(void* exceptionObject, const void* throwInfo);
+// USER32 IAT slots
+extern int mem_00925698;   // USER32!DestroyAcceleratorTable
+extern int mem_009256F0;   // USER32!GetMenu
+
+// @name MenuManager::refreshAcceleratorTable
+// @class MenuManager
+// @summary Rebuilds the accelerator table when the bound key set changed; updates menu shortcuts on success, otherwise throws.
+// @field MenuManager +0x20 void* hWnd
+// @field MenuManager +0x60 uint32_t hAccel
+// @field MenuManager +0xE4 void* keyBindings
+// @field KeyBindings +0x24 SearchableMap keyMap
+// @field KeyBindings +0x34 const char* keyName
+// @field KeyBindings +0x50 uint32_t hAccelCurrent
+void fn_00439FD0(void* self) {
+    using DestroyAccelFn = int(__stdcall*)(void*);
+    using GetMenuFn = void*(__stdcall*)(void*);
+
+    uint32_t& hAccel = lift_field<uint32_t>(self, 0x60);
+    void* keyBindings = lift_field<void*>(self, 0xE4);
+
+    if (hAccel == lift_field<uint32_t>(keyBindings, 0x50)) {
+        return;
+    }
+
+    auto destroyAccel = *reinterpret_cast<DestroyAccelFn*>(&mem_00925698);
+    destroyAccel(reinterpret_cast<void*>(static_cast<uintptr_t>(hAccel)));
+
+    void* kb = lift_field<void*>(self, 0xE4);
+    void* keyMap = static_cast<uint8_t*>(kb) + 0x24;
+    void* keyName = static_cast<uint8_t*>(kb) + 0x34;
+    hAccel = lift_field<uint32_t>(kb, 0x50);
+
+    void* node = ext_0042E7B0(keyMap, keyName);
+    if (node != nullptr) {
+        auto getMenu = *reinterpret_cast<GetMenuFn*>(&mem_009256F0);
+        void* hWnd = lift_field<void*>(self, 0x20);
+        void* hMenu = getMenu(hWnd);
+        void* menuObj = ext_006A64DE(hMenu);
+        ext_004385D0(self, menuObj, static_cast<uint8_t*>(kb) + 0x4, node);
+        return;
+    }
+
+    void* guard = ext_00420600();
+    uint8_t excObj[0x40];
+    ext_0041FF30(excObj, guard, keyName);
+    ext_006A6DD2(excObj, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D3748)));
+}
+} // namespace lift_00439FD0
