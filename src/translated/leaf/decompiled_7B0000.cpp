@@ -9443,3 +9443,209 @@ void __thiscall sub_007B22B0(void* self) {
     ext_006D2160(base + 0x08);
 }
 } // namespace lift_007B22B0
+
+// [0x007B82E0]
+namespace lift_007B82E0 {
+void ext_007B7A90(uint8_t* buf, uint32_t n);
+uint16_t ext_007B77D0(void);
+int32_t ext_007B7830(void);
+int32_t ext_0079EEC0(void);
+void ext_0079EED0(int32_t offset);
+
+extern uint32_t mem_0099982C;
+extern uint32_t mem_00999830;
+extern uint32_t mem_00999834;
+extern uint32_t mem_00999838;
+extern uint32_t mem_00999840;
+
+// @name skip3dsChunkData
+// @summary Advances the file stream past the payload of a 3DS chunk based on its tag and size.
+// @field Chunk +0x00 uint32_t tag
+// @field Chunk +0x04 int32_t size
+void fn_007B82E0(const void* chunk) {
+    int32_t tag = *reinterpret_cast<const int32_t*>(chunk);
+    int32_t skip = 0;
+    uint8_t buf[0x202];
+
+    if (tag >= 0x8000 && tag <= 0x8001) {
+        skip = 0;
+    } else if (tag >= 0xAFFF && tag <= 0xB007) {
+        skip = 0;
+    } else {
+        switch (tag) {
+        case 0x0002:
+        case 0x3D3E:
+        case 0xB009:
+        case 0xD000:
+            skip = static_cast<int32_t>(mem_00999834);
+            break;
+
+        case 0x0010:
+            skip = static_cast<int32_t>(mem_00999838 * 3);
+            break;
+
+        case 0x0011:
+            skip = static_cast<int32_t>(mem_0099982C * 3);
+            break;
+
+        case 0x0030:
+        case 0x1420:
+        case 0x1430:
+        case 0xB030:
+            skip = static_cast<int32_t>(mem_00999830);
+            break;
+
+        case 0x0031:
+        case 0x0100:
+        case 0x1300:
+        case 0x1400:
+        case 0x1410:
+        case 0xB015:
+            skip = static_cast<int32_t>(mem_00999838);
+            break;
+
+        case 0x1100:
+        case 0x4181:
+        case 0xA300:
+            ext_007B7A90(buf, 0xD);
+            break;
+
+        case 0x1200:
+        case 0x2100:
+        case 0x2D2D:
+        case 0x2D3D:
+        case 0x3000:
+        case 0x3D3D:
+        case 0x3DAA:
+        case 0x3DFF:
+        case 0x4100:
+        case 0x4D4D:
+        case 0xA010:
+        case 0xA020:
+        case 0xA030:
+        case 0xA040:
+        case 0xA041:
+        case 0xA042:
+        case 0xA050:
+        case 0xA052:
+        case 0xA053:
+        case 0xA084:
+        case 0xA200:
+        case 0xA204:
+        case 0xA210:
+        case 0xA220:
+        case 0xA230:
+        case 0xA33A:
+        case 0xA33C:
+        case 0xA33D:
+        case 0xA33E:
+        case 0xA340:
+        case 0xA342:
+        case 0xA344:
+        case 0xA346:
+        case 0xA348:
+        case 0xA34A:
+        case 0xA34C:
+        case 0xC23D:
+            skip = 0;
+            break;
+
+        case 0x1500:
+        case 0x4600:
+        case 0xB013:
+            skip = static_cast<int32_t>(mem_00999840);
+            break;
+
+        case 0x2200:
+        case 0x2300:
+            skip = static_cast<int32_t>(mem_00999838 * 4);
+            break;
+
+        case 0x2302:
+            skip = static_cast<int32_t>(mem_00999838 * 3 + mem_00999834);
+            break;
+
+        case 0x3010:
+        case 0x3020:
+        case 0x3030:
+        case 0x3040:
+        case 0x3050:
+        case 0x3060:
+            skip = static_cast<int32_t>(mem_00999840 + mem_00999838);
+            break;
+
+        case 0x3070:
+            skip = static_cast<int32_t>(mem_00999840 + mem_00999838 * 4);
+            break;
+
+        case 0x3080:
+        case 0x4000:
+        case 0xB011:
+            ext_007B7A90(buf, 0xB);
+            break;
+
+        case 0x4120: {
+            uint32_t count = ext_007B77D0();
+            skip = static_cast<int32_t>((count * mem_00999830) << 2);
+            break;
+        }
+
+        case 0x4160:
+            skip = static_cast<int32_t>((mem_00999838 * 3) << 2);
+            break;
+
+        case 0x4610:
+            skip = static_cast<int32_t>(mem_00999840 + mem_00999838 * 2);
+            break;
+
+        case 0x4641:
+            skip = static_cast<int32_t>(mem_00999830 + mem_00999838 * 2);
+            break;
+
+        case 0x4700:
+            skip = static_cast<int32_t>((mem_00999840 + mem_00999838) << 1);
+            break;
+
+        case 0x7001:
+            skip = static_cast<int32_t>(mem_00999830 * 8 - mem_00999830);
+            break;
+
+        case 0xA000:
+            ext_007B7A90(buf, 0x11);
+            break;
+
+        case 0xA310:
+            skip = static_cast<int32_t>(mem_00999830 + (mem_0099982C + mem_00999834) * 2);
+            break;
+
+        case 0xB008:
+            skip = static_cast<int32_t>(mem_00999834 * 2);
+            break;
+
+        case 0xB00A:
+            ext_007B77D0();
+            ext_007B7A90(buf, 0x201);
+            ext_007B7830();
+            break;
+
+        case 0xB010:
+            ext_007B7A90(buf, 0xB);
+            skip = static_cast<int32_t>(mem_00999830 * 3);
+            break;
+
+        case 0xB014:
+            skip = static_cast<int32_t>(mem_00999840 * 2);
+            break;
+
+        default:
+            skip = *reinterpret_cast<const int32_t*>(
+                       static_cast<const uint8_t*>(chunk) + 0x4) -
+                   6;
+            break;
+        }
+    }
+
+    int32_t pos = ext_0079EEC0();
+    ext_0079EED0(pos + skip);
+}
+} // namespace lift_007B82E0
