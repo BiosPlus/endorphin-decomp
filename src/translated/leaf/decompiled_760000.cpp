@@ -1467,3 +1467,65 @@ uint8_t fn_00761120(void* self, uint32_t index) {
     return 1;
 }
 } // namespace lift_00761120
+
+// [0x00761230]
+namespace lift_00761230 {
+// @name Unknown::emitDoubleRecord_00761230
+// @class Unknown
+// @summary Emits a fixed sequence of string/int records and a double value fetched via ext_006D9060 to the stream at +0xAC+0x4.
+// @field Unknown +0xAC void* field_0xAC
+
+
+extern void __thiscall ext_007275F0(void* self, const char* name);
+extern void __thiscall ext_007279A0(void* self, const char* str);
+extern void __thiscall ext_007283B0(void* self);
+extern void __thiscall ext_00728410(void* self);
+extern void __thiscall ext_00727C80(void* self, int32_t val);
+extern double __fastcall ext_006D9060(void* self);
+extern void __thiscall ext_00727FE0(void* self, double val);
+extern void __thiscall ext_007284D0(void* self);
+
+extern const char mem_00AA8E24[];
+extern const char mem_00AA91AC[];
+extern const char mem_00AAEB08[];
+extern const char mem_00AA8CC4[];
+extern const char mem_00AA91B4[];
+extern const char mem_00AADB18[];
+extern const char mem_00AACD0C[];
+extern const char mem_00AA9190[];
+
+extern bool __thiscall fn_00761230(void* self, void* arg) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    auto getTarget = [base]() -> void* {
+        uint8_t* ptr = lift_field<uint8_t*>(base, 0xAC);
+        return ptr + 0x4;
+    };
+
+    ext_007275F0(getTarget(), mem_00AA8E24);
+    ext_007279A0(getTarget(), mem_00AA91AC);
+    ext_007283B0(getTarget());
+
+    ext_007275F0(getTarget(), mem_00AAEB08);
+    ext_007279A0(getTarget(), mem_00AA8CC4);
+    ext_007279A0(getTarget(), mem_00AA91B4);
+    ext_007279A0(getTarget(), mem_00AA91AC);
+    ext_007283B0(getTarget());
+
+    ext_007275F0(getTarget(), mem_00AADB18);
+    ext_00728410(getTarget());
+
+    ext_007275F0(getTarget(), mem_00AACD0C);
+    ext_00727C80(getTarget(), 0x64);
+    ext_007283B0(getTarget());
+
+    double val = ext_006D9060(arg);
+    ext_007275F0(getTarget(), mem_00AA9190);
+    ext_00727FE0(getTarget(), val);
+    ext_007283B0(getTarget());
+
+    ext_007284D0(getTarget());
+    ext_007283B0(getTarget());
+
+    return true;
+}
+} // namespace lift_00761230
