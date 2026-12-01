@@ -7153,3 +7153,106 @@ extern uint32_t fn_0085A6B0(uint32_t byteSwap, void* stream, void* self) {
     return 0;
 }
 } // namespace lift_0085A6B0
+
+// [0x0085F3B0]
+namespace lift_0085F3B0 {
+extern uint8_t mem_00AB98B8[];
+extern uint32_t mem_00AB9864;
+extern uint32_t mem_00AB98EC;
+extern uint8_t mem_00BC6388[];
+extern uint8_t mem_00BC6389;
+extern uint8_t mem_00BC638A;
+extern uint8_t mem_00BC638B;
+extern uint8_t mem_00BC638C;
+extern uint8_t mem_00BC638D;
+extern uint8_t mem_00BC638E;
+extern uint8_t mem_00BC638F;
+extern uint8_t mem_00BC6390;
+extern uint8_t mem_00BC6391;
+extern uint8_t mem_00AC0568[];
+
+extern int32_t ext_00860670();
+extern void ext_00860950(int32_t, int32_t, int32_t, int32_t, int32_t);
+extern int32_t ext_0085F7E0(void*, int32_t);
+extern int32_t ext_0085FF80(void*, void*, int32_t);
+extern int32_t ext_0085F750(void*, void*);
+extern void ext_0085E720(void*, int32_t, void*);
+extern void ext_0085F700(void*);
+extern uint32_t ext_0085F740(void*);
+
+// @name queryNethaspLoginInfo
+// @summary Initializes NetHASP network, sends a login/info request, waits for a matching response, extracts 4 16-bit words, and maps the status code to mem_00AB98EC.
+int32_t fn_0085F3B0(int32_t arg0, int32_t arg1, int32_t arg2, uint16_t* out_words) {
+    out_words[1] = 0;
+    out_words[2] = 0;
+    out_words[3] = 0;
+    out_words[0] = 0;
+    mem_00AB98EC = 0;
+
+    if (ext_00860670() == 0) {
+        return static_cast<int32_t>(0xFFFFFEF2);
+    }
+
+    ext_00860950(0x68, arg0, arg1, 0, arg2);
+
+    int32_t err = ext_0085F7E0(mem_00AB98B8, 1);
+    if (err != 0) {
+        return err;
+    }
+
+    int32_t matched = 0;
+    uint8_t out_info[16]{};
+    while (matched == 0) {
+        int32_t len = ext_0085FF80(mem_00AB98B8, out_info, 1);
+        if (len == 0) {
+            return -1;
+        }
+        if (len == 0x3e || len == 0x46) {
+            if (ext_0085F750(out_info, mem_00AB98B8) != 0) {
+                matched = 1;
+            }
+        }
+    }
+
+    if (mem_00AB9864 != 0) {
+        ext_0085E720(mem_00BC6388, 0x3e, mem_00AC0568);
+    }
+    if (mem_00AB9864 != 0) {
+        ext_0085F700(mem_00BC6388);
+    }
+
+    out_words[0] = static_cast<uint16_t>((static_cast<uint16_t>(mem_00BC638B) << 8) + mem_00BC638A);
+    out_words[1] = static_cast<uint16_t>((static_cast<uint16_t>(mem_00BC638D) << 8) + mem_00BC638C);
+    out_words[2] = static_cast<uint16_t>((static_cast<uint16_t>(mem_00BC638F) << 8) + mem_00BC638E);
+    out_words[3] = static_cast<uint16_t>((static_cast<uint16_t>(mem_00BC6391) << 8) + mem_00BC6390);
+
+    ext_0085F740(mem_00BC6388);
+
+    uint8_t code = mem_00BC6389;
+    mem_00AB98EC = 0;
+    switch (code) {
+        case 0x01: mem_00AB98EC = 0x81; break;
+        case 0x02: mem_00AB98EC = 0x82; break;
+        case 0x03: mem_00AB98EC = 0x83; break;
+        case 0x04: mem_00AB98EC = 0x84; break;
+        case 0x05: mem_00AB98EC = 0x85; break;
+        case 0x06: mem_00AB98EC = 0x86; break;
+        case 0x07: mem_00AB98EC = 0x87; break;
+        case 0x08: mem_00AB98EC = 0x88; break;
+        case 0x09: mem_00AB98EC = 0x89; break;
+        case 0x0a: mem_00AB98EC = 0x8a; break;
+        case 0x0b: mem_00AB98EC = 0x0a; break;
+        case 0x0c: mem_00AB98EC = 0x8c; break;
+        case 0x0d: mem_00AB98EC = 0x8d; break;
+        case 0x0e: mem_00AB98EC = 0x8e; break;
+        case 0x14: mem_00AB98EC = 0x94; break;
+        case 0x18: mem_00AB98EC = 0x98; break;
+        case 0x19: mem_00AB98EC = 0x99; break;
+        case 0x1b: mem_00AB98EC = 0x9b; break;
+        case 0x1c: mem_00AB98EC = 0x9c; break;
+        default: break;
+    }
+
+    return static_cast<int32_t>(code);
+}
+} // namespace lift_0085F3B0
