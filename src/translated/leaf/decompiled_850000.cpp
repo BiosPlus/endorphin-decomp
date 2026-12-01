@@ -5326,3 +5326,70 @@ uint32_t __stdcall fn_0085C490(uint32_t index, uint32_t* outCount) {
     return 0;
 }
 } // namespace lift_0085C490
+
+// [0x0085FF80]
+namespace lift_0085FF80 {
+// @name receiveAndDecryptPacket
+// @summary Receives an IPX (mode 1) or UDP (mode 8) packet with optional retry/resend, decrypts 62-byte or 70-byte payloads, and returns the received length.
+
+void ext_008602A0(const uint8_t* mode_ptr, int32_t* out_quotient, int32_t* out_divisor);
+int32_t ext_00860380(uint8_t* src, uint32_t id, uint8_t* out, int32_t mode);
+void ext_0085F7E0(const uint8_t* mode_ptr, int32_t flag);
+void ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count);
+uint16_t ext_00860210(uint8_t key, uint8_t* buf, uint32_t len);
+void ext_0085D820(uint8_t* buf, int32_t count);
+int32_t ext_008604E0(uint8_t* buf, uint32_t max_len, uint8_t* out_info, int32_t timeout_sec);
+
+extern int32_t mem_00AB98EC[];
+extern uint8_t mem_00BC5C28[];
+extern uint8_t mem_00BC6388[];
+extern uint8_t mem_00BC6498[];
+
+int32_t fn_0085FF80(const uint8_t* mode_ptr, uint8_t* out_info, int32_t retry_on_timeout) {
+    int32_t max_retries = 0;
+    int32_t timeout_sec = 0;
+    ext_008602A0(mode_ptr, &max_retries, &timeout_sec);
+
+    if (max_retries < 1) {
+        max_retries = 1;
+    }
+    if (max_retries > 0x1E) {
+        max_retries = 0x1E;
+    }
+
+    uint8_t mode = mode_ptr[0];
+    if (mode != 1 && mode != 8) {
+        mem_00AB98EC[0] = 0xF;
+        return 0;
+    }
+
+    auto recv_fn = (mode == 1) ? ext_00860380 : ext_008604E0;
+    int32_t result = recv_fn(mem_00BC5C28, 0x3E8, out_info, timeout_sec);
+
+    if (retry_on_timeout != 0) {
+        for (int32_t i = 0; i < max_retries; ++i) {
+            if (result == 0) {
+                ext_0085F7E0(mode_ptr, 0);
+                result = recv_fn(mem_00BC5C28, 0x3E8, out_info, timeout_sec);
+            }
+        }
+    }
+
+    if (result == 0) {
+        mem_00AB98EC[0] = 0xF;
+        return 0;
+    }
+
+    if (result == 0x3E) {
+        ext_0085D530(mem_00BC6388, mem_00BC5C28, 0x3E);
+        ext_00860210(mem_00BC6388[0], mem_00BC6388 + 1, 0x3D);
+    } else if (result == 0x46) {
+        ext_0085D530(mem_00BC6498, mem_00BC5C28, 0x46);
+        ext_0085D820(mem_00BC6498, 0x46);
+        ext_0085D530(mem_00BC6388, mem_00BC6498 + 8, 0x3E);
+        ext_00860210(mem_00BC6388[0], mem_00BC6388 + 1, 0x3D);
+    }
+
+    return result;
+}
+} // namespace lift_0085FF80
