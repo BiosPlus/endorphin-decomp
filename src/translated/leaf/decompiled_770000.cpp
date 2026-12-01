@@ -4949,3 +4949,92 @@ extern uint8_t __thiscall fn_0077A1F0(void* self, void* arg1, void* arg2) {
     return 1;
 }
 } // namespace lift_0077A1F0
+
+// [0x007718D0] sub_007718D0 (544 bytes)
+namespace lift_007718D0 {
+extern void* ext_006FE610(void* out_str, const char* path);
+extern void* ext_006FE4B0(void* out, const char* path, char keepExt);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern char* ext_006FE2A0(void* out, const char* baseDir, const char* path);
+extern bool ext_006FE870(const char* path);
+extern void* __thiscall ext_006BA220(void* self, const char* str);
+extern void __thiscall ext_006B9D70(void* self);
+
+extern void* (*mem_009252A8)(const char* filename, const char* mode);
+extern void* (*mem_00925208)(uint32_t size);
+extern int32_t (*mem_009252AC)(void* ptr, uint32_t size, uint32_t count, void* stream);
+extern uint32_t (*mem_00925268)(const void* ptr, uint32_t size, uint32_t count, void* stream);
+extern void (*mem_009251D8)(void* ptr);
+extern int32_t (*mem_00925264)(void* stream);
+
+extern const char mem_00AAB92C[];
+extern const char mem_00AAB934[];
+extern const char mem_00AAEC8C[];
+extern const char mem_00AAEC6C[];
+extern const char mem_00AAEC68[];
+
+// @name copyFileToTargetDir_007718D0
+// @summary Resolves a destination path in the object's target directory and copies srcPath there if it does not already exist.
+// @field Unknown +0xb8 void* field_0xb8
+// @field Unknown +0x60 uint8_t[] field_0x60
+extern bool __thiscall fn_007718D0(void* self, const char* srcPath) {
+    alignas(8) uint8_t dirStr[0x4C];
+    alignas(8) uint8_t baseStr[0x4C];
+    alignas(8) uint8_t destPathStr[0x4C];
+
+    void* objB8 = lift_field<void*>(self, 0xb8);
+    const char* refPath = lift_field<const char*>(objB8, 0x04);
+    ext_006FE610(dirStr, refPath);
+    ext_006FE4B0(baseStr, srcPath, 1);
+
+    const char* baseCstr = reinterpret_cast<const char*>(ext_006E7460(baseStr));
+    const char* dirCstr = reinterpret_cast<const char*>(ext_006E7460(dirStr));
+    ext_006FE2A0(destPathStr, dirCstr, baseCstr);
+
+    bool result = true;
+    const char* destCstr = reinterpret_cast<const char*>(ext_006E7460(destPathStr));
+    if (!ext_006FE870(destCstr)) {
+        void* inFile = mem_009252A8(srcPath, mem_00AAB92C);
+        if (!inFile) {
+            void* errStr = static_cast<uint8_t*>(self) + 0x60;
+            ext_006BA220(errStr, mem_00AAEC8C);
+            ext_006BA220(errStr, srcPath);
+            ext_006BA220(errStr, mem_00AAEC68);
+            result = false;
+        } else {
+            void* outFile = mem_009252A8(reinterpret_cast<const char*>(ext_006E7460(destPathStr)), mem_00AAB934);
+            if (!outFile) {
+                void* errStr = static_cast<uint8_t*>(self) + 0x60;
+                ext_006BA220(errStr, mem_00AAEC6C);
+                ext_006BA220(errStr, reinterpret_cast<const char*>(ext_006E7460(destPathStr)));
+                ext_006BA220(errStr, mem_00AAEC68);
+                result = false;
+            } else {
+                void* buf = mem_00925208(0x400);
+                int32_t n = mem_009252AC(buf, 1, 0x400, inFile);
+                while (n > 0) {
+                    mem_00925268(buf, 1, static_cast<uint32_t>(n), outFile);
+                    n = mem_009252AC(buf, 1, 0x400, inFile);
+                }
+
+                if ((lift_field<uint8_t>(inFile, 0x0c) & 0x10) == 0) {
+                    void* errStr = static_cast<uint8_t*>(self) + 0x60;
+                    ext_006BA220(errStr, mem_00AAEC6C);
+                    ext_006BA220(errStr, reinterpret_cast<const char*>(ext_006E7460(destPathStr)));
+                    ext_006BA220(errStr, mem_00AAEC68);
+                    result = false;
+                } else {
+                    mem_009251D8(buf);
+                    mem_00925264(inFile);
+                    mem_00925264(outFile);
+                }
+            }
+        }
+    }
+
+    ext_006B9D70(destPathStr);
+    ext_006B9D70(baseStr);
+    ext_006B9D70(dirStr);
+    return result;
+}
+} // namespace lift_007718D0

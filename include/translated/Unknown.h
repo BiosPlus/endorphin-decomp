@@ -2730,6 +2730,7 @@ struct Unknown_Fields {
     // +0x60  uint8_t                  field_0x60  (evidence: 0x00474C40, 0x004BAC60, 0x004F1D90, 0x004F2390, 0x00519820, 0x0052A370, 0x00624B70, 0x006B6F70, 0x006B7380, 0x006B75F0, 0x006C1350, 0x006C1580, 0x006C25E0, 0x0070E570, 0x0072CFB0) // CONFLICT: multiple definitions at +0x60
     // +0x60  uint8_t[0x30]            field_0x60  (evidence: 0x007C9860) // CONFLICT: multiple definitions at +0x60
     // +0x60  uint8_t[12]              field_0x60  (evidence: 0x0065ECB0) // CONFLICT: multiple definitions at +0x60
+    // +0x60  uint8_t[]                field_0x60  (evidence: 0x007718D0) // CONFLICT: multiple definitions at +0x60
     // +0x60  void                     field_0x60  (evidence: 0x0070E710) // CONFLICT: multiple definitions at +0x60
     // +0x60  void*                    field_0x60  (evidence: 0x004F21C0, 0x00507380, 0x0065E260, 0x0065E350, 0x0065E440, 0x0065EEB0, 0x006E8A40, 0x0070E870, 0x00790E60, 0x00790E80) // CONFLICT: multiple definitions at +0x60
     // +0x60  uint8_t                  field_0x60[0x4]  (evidence: 0x00510B00) // CONFLICT: multiple definitions at +0x60
@@ -3586,7 +3587,7 @@ struct Unknown_Fields {
     // +0xB8  int32_t                  field_0xb8  (evidence: 0x00409120, 0x0071ED70, 0x007C8F80, 0x007D6BB0) // CONFLICT: multiple definitions at +0xB8
     // +0xB8  uint32_t                 field_0xb8  (evidence: 0x0043CCB0, 0x004E7F30, 0x00612CA0, 0x007DDF30) // CONFLICT: multiple definitions at +0xB8
     // +0xB8  uint64_t                 field_0xb8  (evidence: 0x00791210) // CONFLICT: multiple definitions at +0xB8
-    // +0xB8  void*                    field_0xb8  (evidence: 0x004012F0, 0x004086E0, 0x007149E0) // CONFLICT: multiple definitions at +0xB8
+    // +0xB8  void*                    field_0xb8  (evidence: 0x004012F0, 0x004086E0, 0x007149E0, 0x007718D0) // CONFLICT: multiple definitions at +0xB8
     // +0xB8  uint32_t                 hMemB8  (evidence: 0x00799150) // CONFLICT: multiple definitions at +0xB8
     // +0xB8  int32_t                  itemCount  (evidence: 0x006DC3C0, 0x006DC5F0) // CONFLICT: multiple definitions at +0xB8
     // +0xB8  void*                    list  (evidence: 0x00497030) // CONFLICT: multiple definitions at +0xB8
