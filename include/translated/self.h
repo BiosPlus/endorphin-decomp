@@ -119,16 +119,19 @@ struct self_Fields {
     // +0x160 float                    field_0x160  (evidence: 0x007C8490, 0x007C9A60, 0x007CAF70)
     // +0x164 float                    field_0x164  (evidence: 0x007C8490, 0x007C9A60, 0x007CAF70)
     // +0x168 float                    field_0x168  (evidence: 0x007C8490, 0x007C9A60, 0x007CAF70)
-    // +0x16C float                    field_0x16C  (evidence: 0x007C8490, 0x007C9A60, 0x007CAF70)
+    // +0x16C float                    field_0x16C  (evidence: 0x007C8490, 0x007C9A60, 0x007CAF70) // CONFLICT: multiple definitions at +0x16C
+    // +0x16C int32_t                  field_0x16c  (evidence: 0x005655C0) // CONFLICT: multiple definitions at +0x16C
     // +0x174 float                    field_0x174  (evidence: 0x007C8490, 0x007C9A60, 0x007CAF70) // CONFLICT: multiple definitions at +0x174
     // +0x174 float                    frame_rate  (evidence: 0x0055DE80) // CONFLICT: multiple definitions at +0x174
     // +0x178 float                    field_0x178  (evidence: 0x007C8490, 0x007C9A60, 0x007CAF70)
     // +0x17C float                    field_0x17C  (evidence: 0x007C8490, 0x007C9A60, 0x007CAF70)
-    // +0x180 float                    field_0x180  (evidence: 0x007C8490, 0x007C9A60, 0x007CAF70)
+    // +0x180 float                    field_0x180  (evidence: 0x007C8490, 0x007C9A60, 0x007CAF70) // CONFLICT: multiple definitions at +0x180
+    // +0x180 uint8_t                  field_0x180  (evidence: 0x005655C0) // CONFLICT: multiple definitions at +0x180
     // +0x188 uint32_t                 field_0x188  (evidence: 0x004D0E00)
     // +0x1A0 DWORD slotA (pointer to  mem_007BDA50)  (evidence: 0x007BD640, 0x007BDA20)
     // +0x1A8 DWORD slotB (pointer to  mem_007BDA50)  (evidence: 0x007BD640, 0x007BDA20)
     // +0x1B0 DWORD slotC (pointer to  mem_007BDA50)  (evidence: 0x007BD640, 0x007BDA20)
+    // +0x1E0 uint8_t                  field_0x1e0  (evidence: 0x005655C0)
     // +0x1E8 uint8_t                  field_0x1e8  (evidence: 0x00725440)
     // +0x1EC void*                    field_0x1ec  (evidence: 0x00725440)
     // +0x234 void*                    field_0x234  (evidence: 0x005E12D0, 0x005E2C70)
@@ -144,6 +147,7 @@ struct self_Fields {
     // +0x334 uint32_t                 field_0x334  (evidence: 0x006C06A0, 0x006C07C0, 0x006C0850, 0x006C0900, 0x006C0990, 0x006C0B50, 0x006C0BE0, 0x006C0C90, 0x006C0D20, 0x006C0F40, 0x006C0FD0, 0x006C1120, 0x006C11B0, 0x006C1240, 0x006EFC00, 0x006EFC50, 0x00701AC0, 0x00701B50)
     // +0x338 uint32_t                 field_0x338  (evidence: 0x006C06A0, 0x006C07C0, 0x006C0850, 0x006C0900, 0x006C0990, 0x006C0B50, 0x006C0BE0, 0x006C0C90, 0x006C0D20, 0x006C0F40, 0x006C0FD0, 0x006C1120, 0x006C11B0, 0x006C1240, 0x006EFC00, 0x006EFC50, 0x00701AC0, 0x00701B50)
     // +0x33C uint32_t                 field_0x33C  (evidence: 0x006C06A0, 0x006C07C0, 0x006C0850, 0x006C0900, 0x006C0990, 0x006C0B50, 0x006C0BE0, 0x006C0C90, 0x006C0D20, 0x006C0F40, 0x006C0FD0, 0x006C1120, 0x006C11B0, 0x006C1240, 0x006EFC00, 0x006EFC50, 0x00701AC0, 0x00701B50)
+    // +0x420 void*                    field_0x420  (evidence: 0x005655C0)
     // +0x470 void*                    target_obj  (evidence: 0x0055DE80)
     // +0x9A0 int32_t                  field_0x9a0  (evidence: 0x004DE160)
     // +0x9D0 int32_t                  field_0x9d0  (evidence: 0x004DE440)

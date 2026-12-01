@@ -7056,3 +7056,175 @@ void fn_00568460(void* self, const std::string* filename) {
     ofs.close();
 }
 } // namespace lift_00568460
+
+// [0x005655C0]
+namespace lift_005655C0 {
+// @name sub_005655C0
+// @summary Extracts position and Euler rotation from a transform matrix, applies unit/scale/coordinate conversions, and writes linear keyframes to a CSLModel's FCurves.
+// @field self +0x16c int32_t field_0x16c
+// @field self +0x180 uint8_t field_0x180
+// @field self +0x1e0 uint8_t field_0x1e0
+// @field self +0x420 void* field_0x420
+
+
+void __thiscall ext_0067E820(float* self, const float* rhs);
+void __thiscall ext_004803F0(void* self);
+void __thiscall ext_0067E650(void* self, float a);
+void __thiscall ext_0067DAD0(void* self, void* out_mat);
+void __thiscall ext_00694B60(const float* mat, int order, float* out);
+int __cdecl ext_006629B0(void* self);
+void __thiscall ext_00563A40(void* self, void* model, float* out_scale);
+uint8_t __cdecl ext_0056B670(double a, double b, double eps);
+float* __thiscall ext_00554DC0(void* self, float* out, float x, float y, float z);
+float* __thiscall ext_00556EB0(void* self, float* out, void* param_2, float x, float y, float z);
+float* __thiscall ext_00553230(void* self, float* out, float x, float y, float z);
+void* __thiscall ext_007C5664(void* model);
+int __thiscall ext_007C56C4(void* transform);
+void** __thiscall ext_007C56BE(void* transform);
+void* __thiscall ext_007C572A(void* fcurve);
+int __thiscall ext_007C56B8(void* fcurve);
+uint8_t __thiscall ext_00563260(void* self, void* model);
+
+extern uintptr_t mem_00925134;
+extern float mem_00957754;
+extern double mem_00958A48;
+extern double mem_0092A270;
+
+static void check_iter(uint8_t* iter) {
+    if (*(uint32_t*)iter == 0) {
+        (*(void(__cdecl**)(void))mem_00925134)();
+    }
+    uint32_t* container = *(uint32_t**)iter;
+    uint32_t node = *(uint32_t*)(iter + 4);
+    if (node == container[1]) {
+        (*(void(__cdecl**)(void))mem_00925134)();
+    }
+}
+
+void __thiscall fn_005655C0(void* self, void* model, void* param_2) {
+    if (!param_2) {
+        return;
+    }
+
+    uint8_t* iter = lift_field<uint8_t*>(self, 0x420) + 8;
+    check_iter(iter);
+    int32_t key_idx = *(int32_t*)(*(uint8_t**)(iter + 4) + 8) - lift_field<int32_t>(self, 0x16c) - 1;
+
+    float rot[3] = {0.0f, 0.0f, 0.0f};
+    uint8_t* unit_ctx = (uint8_t*)self + 0x16c;
+
+    uint8_t* vobj = (uint8_t*)param_2 + 4;
+    typedef void(__thiscall* fn_v1_t)(void*, int);
+    typedef float*(__thiscall* fn_v3_t)(void*, void*);
+    void** vtbl = *(void***)vobj;
+    ((fn_v1_t)vtbl[1])(vobj, 2);
+    float* src_mat = ((fn_v3_t)vtbl[3])(vobj, lift_field<void*>(self, 0x420));
+
+    float mat1[16];
+    std::memcpy(mat1, src_mat, sizeof(mat1));
+
+    float mat2[16];
+    if (lift_field<int32_t>(param_2, 0x190) == 0) {
+        uint8_t* sub_obj = lift_field<uint8_t*>(param_2, 0x18c) + 0x154;
+        typedef float*(__thiscall* fn_sub_v1_t)(void*);
+        void** sub_vtbl = *(void***)sub_obj;
+        float* mat_ptr = ((fn_sub_v1_t)sub_vtbl[1])(sub_obj);
+        ext_0067E820(mat1, mat_ptr);
+
+        if (lift_field<uint8_t>(self, 0x180) == 0) {
+            ext_004803F0(mat2);
+            ext_0067E650(mat2, mem_00957754);
+            ext_0067E820(mat1, mat2);
+        }
+    }
+
+    float pos[3] = {mat1[12], mat1[13], mat1[14]};
+    mat2[0] = 1.0f; mat2[1] = 0.0f; mat2[2] = 0.0f; mat2[3] = 0.0f;
+    mat2[4] = 0.0f; mat2[5] = 1.0f; mat2[6] = 0.0f; mat2[7] = 0.0f;
+    mat2[8] = 0.0f;
+    ext_0067DAD0(mat1, mat2);
+    ext_00694B60(mat2, 0, rot);
+
+    if (lift_field<uint8_t>(unit_ctx, 0xa8) != 0 && ext_006629B0(unit_ctx + 0x8c) != 0) {
+        float scale[3] = {0.0f, 0.0f, 0.0f};
+        ext_00563A40(self, model, scale);
+        for (int i = 0; i < 3; ++i) {
+            double s = (double)scale[i];
+            if (ext_0056B670(s, 0.0, mem_00958A48) == 0) {
+                pos[i] = (float)((1.0 / s) * (double)pos[i]);
+            }
+        }
+    }
+
+    float tmp[3];
+    float* res = ext_00554DC0(unit_ctx, tmp, pos[0], pos[1], pos[2]);
+    pos[0] = res[0];
+    pos[1] = res[1];
+    pos[2] = res[2];
+
+    if (lift_field<uint8_t>(self, 0x1e0) != 0) {
+        float* r2 = ext_00556EB0(self, tmp, param_2, rot[0], rot[1], rot[2]);
+        rot[0] = r2[0];
+        rot[1] = r2[1];
+        rot[2] = r2[2];
+    }
+
+    float* r3 = ext_00553230(unit_ctx, tmp, rot[0], rot[1], rot[2]);
+    rot[0] = r3[0];
+    rot[1] = r3[1];
+    rot[2] = r3[2];
+
+    iter = lift_field<uint8_t*>(self, 0x420) + 8;
+    check_iter(iter);
+    float key_time = (float)((double)(*(int32_t*)(*(uint8_t**)(iter + 4) + 8)) - mem_0092A270);
+
+    void* transform = ext_007C5664(model);
+    int count = ext_007C56C4(transform);
+    void** fcurves = ext_007C56BE(transform);
+
+    for (int i = 0; i < count; ++i) {
+        void* fcurve = fcurves[i];
+        if (!fcurve) continue;
+        if (!ext_007C572A(fcurve)) continue;
+
+        int type = ext_007C56B8(fcurve);
+        bool is_tx = (type == 0x27);
+        bool is_ty = (type == 0x28);
+        bool is_tz = (type == 0x29);
+        bool is_rx = (type == 0x24);
+        bool is_ry = (type == 0x25);
+        bool is_rz = (type == 0x26);
+        bool is_rot = is_rx || is_ry || is_rz;
+
+        uint8_t flag = ext_00563260(self, model);
+        if (flag != 0) {
+            if (!is_rot) continue;
+        } else {
+            if (!is_rot && !is_tx && !is_ty && !is_tz) continue;
+        }
+
+        void* kl = ext_007C572A(fcurve);
+        float* keys = *(float**)(*(uint8_t**)((uint8_t*)kl + 8) + 0x10);
+        keys[2 * key_idx] = key_time;
+        keys[2 * key_idx + 1] = 0.0f;
+
+        if (ext_00563260(self, model) == 0) {
+            if (is_tx) {
+                keys[2 * key_idx + 1] = pos[0];
+            } else if (is_ty) {
+                keys[2 * key_idx + 1] = pos[1];
+            } else if (is_tz) {
+                keys[2 * key_idx + 1] = pos[2];
+            }
+        }
+
+        if (is_rx) {
+            keys[2 * key_idx + 1] = rot[0];
+        } else if (is_ry) {
+            keys[2 * key_idx + 1] = rot[1];
+        } else if (is_rz) {
+            keys[2 * key_idx + 1] = rot[2];
+        }
+    }
+}
+} // namespace lift_005655C0
