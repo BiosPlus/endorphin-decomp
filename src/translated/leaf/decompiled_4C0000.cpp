@@ -6871,3 +6871,62 @@ void* fn_004C00F0(void* arg) {
     return ext_004D2F60(obj, dyn);
 }
 } // namespace lift_004C00F0
+
+// [0x004C4100]
+namespace lift_004C4100 {
+extern void* mem_00924FE4;
+extern void* mem_00924FF4;
+extern void* mem_00A9F604;
+
+extern uint32_t* __thiscall ext_004C4070(uint8_t* self, uint32_t* out, uint32_t arg2);
+extern void __thiscall ext_004C3590(void* self, uint32_t arg0);
+extern void __cdecl ext_004AD8B0(void* self);
+extern void __cdecl ext_004DDBD0(void* self);
+extern void __cdecl ext_0048CDE0(void* self);
+extern void __cdecl ext_004E58E0(void* self);
+extern void __cdecl ext_004CE540(void* self);
+extern void __cdecl ext_004CA2B0(void* self);
+extern void __cdecl ext_004EEDC0(void* self);
+extern void __thiscall ext_006790C0(void* self, const void* a, const void* b);
+
+// @name registerNamesAndKeys_004C4100
+// @summary Builds a scratch-string slot from a literal, inserts a global name, adds five literal key/value string pairs, then runs the static name/set registrars on the target object.
+void __cdecl sub_004C4100(void* self) {
+    using StrCtorFn = void(__thiscall*)(void*, const char*);
+    using StrDtorFn = void(__thiscall*)(void*);
+
+    auto str_ctor = reinterpret_cast<StrCtorFn>(mem_00924FE4);
+    auto str_dtor = reinterpret_cast<StrDtorFn>(mem_00924FF4);
+
+    uint32_t slot = 0;
+    ext_004C4070(static_cast<uint8_t*>(self), &slot, 0x00945310u);
+    ext_004C3590(&slot, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9F604)));
+
+    ext_004AD8B0(self);
+    ext_004DDBD0(self);
+    ext_0048CDE0(self);
+    ext_004E58E0(self);
+    ext_004CE540(self);
+    ext_004CA2B0(self);
+    ext_004EEDC0(self);
+
+    const char* key_cstr = reinterpret_cast<const char*>(0x0093E1B8);
+    const char* values[] = {
+        reinterpret_cast<const char*>(0x00945300),
+        reinterpret_cast<const char*>(0x009452E8),
+        reinterpret_cast<const char*>(0x009452D4),
+        reinterpret_cast<const char*>(0x009452BC),
+        reinterpret_cast<const char*>(0x009452A4),
+    };
+
+    for (const char* val_cstr : values) {
+        uint8_t val_str[0x1c];
+        uint8_t key_str[0x1c];
+        str_ctor(val_str, val_cstr);
+        str_ctor(key_str, key_cstr);
+        ext_006790C0(self, key_str, val_str);
+        str_dtor(key_str);
+        str_dtor(val_str);
+    }
+}
+} // namespace lift_004C4100
