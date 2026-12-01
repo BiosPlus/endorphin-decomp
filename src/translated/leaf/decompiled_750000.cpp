@@ -3830,3 +3830,194 @@ void __thiscall fn_00751CA0(void* self, void* map1, void* map2) {
     ext_006D80A0();
 }
 } // namespace lift_00751CA0
+
+// [0x007516A0]
+namespace lift_007516A0 {
+// @name ObjLoader::parseFace_007516A0
+// @class ObjLoader
+// @summary Parses a 3D face/polygon block from the stream, creates a mesh face with material and vertex/normal data, and returns the created face object.
+// @field ObjLoader +0x4 void* scene
+// @field ObjLoader +0xac void* stream
+// @field ObjLoader +0xfc int32_t materialCounter
+// @field ObjLoader +0x128 SortedArray materialMap
+// @field ObjLoader +0x13c void* materials[]
+
+
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void __cdecl ext_006A5C5C(void* ptr);
+extern uint8_t __thiscall ext_007515F0(void* self, int32_t* outType, char* outBuf);
+extern uint32_t* __thiscall ext_006D23B0(uint32_t* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
+extern void* __thiscall ext_006D36F0(void* self);
+extern void __thiscall ext_006D80A0(void* self);
+extern void __thiscall ext_006D7970(void* self, uint32_t n);
+extern int32_t __thiscall ext_006DEEC0(void* self);
+extern void __thiscall ext_007873F0(void* self, void* arg);
+extern uint32_t __thiscall ext_00782E70(void* self, uint32_t key, int32_t* outIndex);
+extern void* __thiscall ext_0077FB40(void* self);
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+extern void* __thiscall ext_006BA260(void* self, int32_t value);
+extern int32_t __thiscall ext_006E7460(void* self);
+extern void* __thiscall ext_006D37E0(void* self, uint32_t arg);
+extern void __thiscall ext_00754AF0(void* self, int32_t colorIndex, double* outRgb);
+extern void __thiscall ext_0070C0E0(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
+extern void __thiscall ext_006B9D70(void* self);
+extern void __thiscall ext_006D8580(void* self, int32_t mode);
+extern int32_t __thiscall ext_006FDB00(void* self, int32_t key, int32_t n);
+extern void __thiscall ext_006D7ED0(void* self, int32_t arg0, int32_t arg1, int32_t arg2);
+extern void __thiscall ext_006D80B0(void* self, int32_t arg1, int32_t arg2);
+
+extern void* mem_00925184;
+extern void* mem_0092521C;
+extern void* mem_009252C4;
+
+typedef int32_t (__cdecl *ftell_fn)(void*);
+typedef int32_t (__cdecl *fseek_fn)(void*, int32_t, int32_t);
+typedef int32_t (__cdecl *sscanf_fn)(const char*, const char*, ...);
+
+static inline uint32_t dbl_lo(double v) {
+    uint64_t u;
+    std::memcpy(&u, &v, sizeof(u));
+    return (uint32_t)(u & 0xffffffffu);
+}
+
+static inline uint32_t dbl_hi(double v) {
+    uint64_t u;
+    std::memcpy(&u, &v, sizeof(u));
+    return (uint32_t)(u >> 32);
+}
+
+void* __thiscall fn_007516A0(void* self) {
+    char* buf1 = (char*)ext_006A5C62(0x4d8);
+    void* stream = lift_field<void*>(self, 0xac);
+    int32_t savedPos = ((ftell_fn)mem_00925184)(stream);
+    char* buf2 = (char*)ext_006A5C62(0x4d8);
+
+    int32_t tokenType = 0;
+    int32_t matId = 0;
+    double d24 = 0.0, d2c = 0.0, d34 = 0.0, d3c = 0.0;
+    double d44 = 0.0, d4c = 0.0, d54 = 0.0, d5c = 0.0;
+    double d64 = 0.0;
+    double d6c = 1.0;
+    (void)d6c;
+
+    if (!ext_007515F0(self, &tokenType, buf1)) {
+        ext_006A5C5C(buf1);
+        ext_006A5C5C(buf2);
+        return nullptr;
+    }
+
+    sscanf_fn my_sscanf = (sscanf_fn)mem_0092521C;
+    while (tokenType != 0) {
+        savedPos = ((ftell_fn)mem_00925184)(lift_field<void*>(self, 0xac));
+        switch (tokenType) {
+            case 8:
+                std::strcpy(buf2, buf1);
+                break;
+            case 10:
+                my_sscanf(buf1, "%lf", &d34);
+                break;
+            case 11:
+                my_sscanf(buf1, "%lf", &d44);
+                break;
+            case 20:
+                my_sscanf(buf1, "%lf", &d2c);
+                break;
+            case 21:
+                my_sscanf(buf1, "%lf", &d24);
+                break;
+            case 30:
+                my_sscanf(buf1, "%lf", &d4c);
+                break;
+            case 31:
+                my_sscanf(buf1, "%lf", &d3c);
+                break;
+            case 62:
+                my_sscanf(buf1, "%d", &matId);
+                break;
+            case 210:
+                my_sscanf(buf1, "%lf", &d54);
+                break;
+            case 220:
+                my_sscanf(buf1, "%lf", &d5c);
+                break;
+            case 230:
+                my_sscanf(buf1, "%lf", &d64);
+                break;
+            default:
+                break;
+        }
+        if (!ext_007515F0(self, &tokenType, buf1)) {
+            ext_006A5C5C(buf1);
+            ext_006A5C5C(buf2);
+            return nullptr;
+        }
+    }
+
+    ((fseek_fn)mem_009252C4)(lift_field<void*>(self, 0xac), savedPos, 0);
+
+    uint32_t vec1[8];
+    ext_006D23B0(vec1, dbl_lo(d34), dbl_hi(d34), dbl_lo(d2c), dbl_hi(d2c), dbl_lo(-d54), dbl_hi(-d54), 0, 0x3ff00000u);
+
+    uint32_t vec2[8];
+    ext_006D23B0(vec2, dbl_lo(d44), dbl_hi(d44), dbl_lo(d24), dbl_hi(d24), dbl_lo(-d5c), dbl_hi(-d5c), 0, 0x3ff00000u);
+
+    void* scene = lift_field<void*>(self, 0x4);
+    void* obj = ext_006D36F0(scene);
+    if (!obj) {
+        ext_006A5C5C(buf1);
+        ext_006A5C5C(buf2);
+        ext_006D80A0(vec2);
+        ext_006D80A0(vec1);
+        return nullptr;
+    }
+
+    ext_006D7970(obj, 2);
+    int32_t geom = ext_006DEEC0(obj);
+    ext_007873F0((void*)(uintptr_t)geom, vec1);
+    ext_007873F0((void*)(uintptr_t)(geom + 0x20), vec2);
+
+    int32_t idx = 0;
+    if (matId == 0) {
+        int32_t found = (int32_t)ext_00782E70((uint8_t*)self + 0x128, (uint32_t)(uintptr_t)buf2, nullptr);
+        matId = found < 0 ? -found : found;
+    }
+
+    if (matId > 0) {
+        void** materials = (void**)((uint8_t*)self + 0x13c);
+        if (!materials[matId]) {
+            double colorQuad[4];
+            ext_0077FB40(colorQuad);
+            uint8_t strBuf[64];
+            ext_006B9D80(strBuf, "mat");
+            int32_t cnt = lift_field<int32_t>(self, 0xfc);
+            lift_field<int32_t>(self, 0xfc) = cnt + 1;
+            ext_006BA260(strBuf, cnt);
+            int32_t key = ext_006E7460(strBuf);
+            materials[matId] = ext_006D37E0(lift_field<void*>(self, 0x4), (uint32_t)key);
+            ext_00754AF0(self, matId, colorQuad);
+            uint32_t colorArgs[8];
+            std::memcpy(colorArgs, colorQuad, sizeof(colorArgs));
+            ext_0070C0E0(materials[matId], colorArgs[0], colorArgs[1], colorArgs[2], colorArgs[3], colorArgs[4], colorArgs[5], colorArgs[6], colorArgs[7]);
+            ext_006B9D70(strBuf);
+            ext_006D80A0(colorQuad);
+        }
+        ext_006D8580(obj, 3);
+        int32_t res = ext_006FDB00(obj, (int32_t)(uintptr_t)materials[matId], 0);
+        if (res >= 0) {
+            idx = res;
+        }
+    }
+
+    ext_006D7ED0(obj, idx, -1, -1);
+    ext_006D80B0(obj, 0, -1);
+    ext_006D80B0(obj, 1, -1);
+    ext_006D80B0(obj, 0, -1);
+    ext_006D80A0(obj);
+
+    ext_006A5C5C(buf1);
+    ext_006A5C5C(buf2);
+    ext_006D80A0(vec2);
+    ext_006D80A0(vec1);
+    return obj;
+}
+} // namespace lift_007516A0
