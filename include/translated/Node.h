@@ -154,7 +154,7 @@ struct Node_Fields {
     // +0x34  void*                    field_0x34  (evidence: 0x00661330, 0x00679590) // CONFLICT: multiple definitions at +0x34
     // +0x34  void*                    firstChild  (evidence: 0x007DC440) // CONFLICT: multiple definitions at +0x34
     // +0x34  uint32_t                 flags  (evidence: 0x006FA320, 0x006FAF30, 0x006FB6D0) // CONFLICT: multiple definitions at +0x34
-    // +0x34  uint8_t                  flags  (evidence: 0x006FAC10, 0x006FAD00, 0x00712910) // CONFLICT: multiple definitions at +0x34
+    // +0x34  uint8_t                  flags  (evidence: 0x006FAC10, 0x006FAD00, 0x007098D0, 0x00712910) // CONFLICT: multiple definitions at +0x34
     // +0x38  uint8_t                  color  (evidence: 0x00475E50, 0x004ADB20, 0x0056EE50, 0x005A0000, 0x005AD1F0) // CONFLICT: multiple definitions at +0x38
     // +0x38  uint32_t                 field_0x38  (evidence: 0x007C6DE0) // CONFLICT: multiple definitions at +0x38
     // +0x38  uint8_t                  field_0x38  (evidence: 0x00475A40, 0x00558820) // CONFLICT: multiple definitions at +0x38
@@ -246,10 +246,10 @@ struct Node_Fields {
     // +0xA0  float[16]                transformMatrix  (evidence: 0x00587FD0)
     // +0xAC  std::string              field_0xAC  (evidence: 0x00577760)
     // +0xAD  uint8_t                  flag  (evidence: 0x004A58E0)
-    // +0xC0  int32_t                  childCount  (evidence: 0x00705640)
+    // +0xC0  int32_t                  childCount  (evidence: 0x00705640, 0x007098D0)
     // +0xC4  uint32_t                 field_0xc4  (evidence: 0x0049FBF0)
     // +0xC8  void*                    field_0xc8  (evidence: 0x0049FBF0)
-    // +0xD0  void**                   children  (evidence: 0x00705640) // CONFLICT: multiple definitions at +0xD0
+    // +0xD0  void**                   children  (evidence: 0x00705640, 0x007098D0) // CONFLICT: multiple definitions at +0xD0
     // +0xD0  uint32_t                 field_0xd0  (evidence: 0x0049FBF0) // CONFLICT: multiple definitions at +0xD0
     // +0xD4  void*                    field_0xd4  (evidence: 0x0049FBF0)
     // +0xDC  void*                    field_0xdc  (evidence: 0x004A0270)

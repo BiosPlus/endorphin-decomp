@@ -10375,3 +10375,57 @@ void __cdecl fn_007094E0(void* arg0, void* arg1, void* arg2) {
     }
 }
 } // namespace lift_007094E0
+
+// [0x007098D0]
+namespace lift_007098D0 {
+// @name processAcceptingChildren
+// @summary Processes accepting entries on self and recursively on matching non-flagged child nodes based on mode (1 or 2).
+// @field Node +0x34 uint8_t flags
+// @field Node +0xC0 int32_t childCount
+// @field Node +0xD0 void** children
+
+
+extern void __cdecl ext_007094E0(void* arg0, void* arg1, void* arg2);
+extern uint32_t __fastcall ext_00712000(void* self);
+extern void __cdecl ext_00709630(void* arg0, void* arg1, void* arg2);
+
+extern uint8_t __fastcall fn_007098D0(
+    void* self, void* /*edx*/, uint32_t mode, void* /*unused*/, void* other, void* context) {
+    if (mode != 1 && mode != 2) {
+        return 1;
+    }
+
+    auto processFn = (mode == 1) ? ext_00709630 : ext_007094E0;
+    processFn(self, other, context);
+
+    int32_t count = lift_field<int32_t>(self, 0xC0);
+    for (int32_t i = 0; i < count; ++i) {
+        void** children = lift_field<void**>(self, 0xD0);
+        void* child = children[i];
+        if ((lift_field<uint8_t>(child, 0x34) & 0x8) != 0) {
+            continue;
+        }
+
+        int32_t otherCount = lift_field<int32_t>(other, 0xC0);
+        for (int32_t j = 0; j < otherCount; ++j) {
+            void** otherChildren = lift_field<void**>(other, 0xD0);
+            void* otherChild = otherChildren[j];
+            const char* s1 = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_00712000(otherChild)));
+            const char* s2 = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_00712000(child)));
+            if (std::strcmp(s2, s1) == 0) {
+                if (mode == 1) {
+                    void* selfChild = lift_field<void**>(self, 0xD0)[i];
+                    void* targetChild = lift_field<void**>(other, 0xD0)[i];
+                    ext_00709630(selfChild, targetChild, context);
+                } else {
+                    ext_007094E0(child, otherChild, context);
+                }
+                break;
+            }
+        }
+        count = lift_field<int32_t>(self, 0xC0);
+    }
+
+    return 1;
+}
+} // namespace lift_007098D0
