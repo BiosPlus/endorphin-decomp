@@ -12135,3 +12135,50 @@ extern void __thiscall fn_0050EEA0(void* self, uint32_t arg0) {
     eea0::finish(self);
 }
 } // namespace lift_0050EEA0
+
+// [0x0050F0B0] sub_0050F0B0 (70 bytes)
+namespace lift_0050F0B0 {
+// Known callee 0x0050EEA0: Unknown::rebuildEntries_0050EEA0 (Prints trace lines to cout, rebuilds the entry vector at +0x1C from the inner list, refreshes per-entry values, and calls virtual slot 1 on +0x08.)
+extern void ext_0050EEA0(void* self, uint32_t arg0);
+// Known callee 0x0050E9F0: sub_0050E9F0 (Loads a double from a sub-object pointed to by this+0x08 at offset +0x10 and returns it on the x87 stack.)
+extern double ext_0050E9F0(void* self);
+// Known callee 0x0050F9D0: sub_0050F9D0 (Compares two doubles (stack args a, b); returns b > a when this->field_0x08 == 0, else b < a (ordered compare, unordered -> false).)
+extern BOOLEAN ext_0050F9D0(void* self, double a, double b);
+
+// @name Unknown::compareAfterVirtualStep_0050F0B0
+// @class Unknown
+// @summary If the flag at +0x30 is clear, runs rebuildEntries(0); then calls vslot 2 on +0x08 with 1.0, increments the uint32 at +0x14, and compares the float at *(+0x00)+0x0C against sub_0050E9F0(this) via sub_0050F9D0.
+// @field Unknown +0x00 void* field_0x00
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x30 uint8_t field_0x30
+void fn_0050F0B0(void* self) {
+    // 0050F0B3: cmp byte ptr [esi+0x30], 0 / 0050F0B7: jne skip
+    if (lift_field<uint8_t>(self, 0x30) == 0) {
+        // 0050F0B9..BB: push 0; call sub_0050EEA0 (thiscall, self in ecx)
+        ext_0050EEA0(self, 0u);
+    }
+
+    // 0050F0C0..0050F0D0: ecx=[esi+8]; push 1.0; vtbl[2](ecx, 1.0)
+    {
+        void* sub = lift_field<void*>(self, 0x08);
+        void** vtbl = *reinterpret_cast<void***>(sub);
+        using VSlotDouble = void (*)(void* thisPtr, double arg);
+        reinterpret_cast<VSlotDouble>(reinterpret_cast<uintptr_t>(vtbl[2]))(sub, 1.0);
+    }
+
+    // 0050F0D2: add dword ptr [esi+0x14], 1
+    lift_field<uint32_t>(self, 0x14) += 1u;
+
+    // 0050F0D8: call sub_0050E9F0 (ecx=esi); result left in st0
+    const double d = ext_0050E9F0(self);
+
+    // 0050F0DD..0050F0E9: eax=[esi]; ecx=[esi+8]; push float [eax+0xc] (stored as double)
+    void* obj = lift_field<void*>(self, 0x00);
+    const double a = static_cast<double>(lift_field<float>(obj, 0x0C));
+    void* cmpSelf = lift_field<void*>(self, 0x08);
+
+    // 0050F0EF: call sub_0050F9D0(ecx=cmpSelf, a, b=d)
+    (void)ext_0050F9D0(cmpSelf, a, d);
+}
+} // namespace lift_0050F0B0
