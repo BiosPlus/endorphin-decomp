@@ -12111,3 +12111,32 @@ extern void __thiscall fn_0043F520(void* self, void* arg1, uint32_t arg2) {
     ext_00666670(owner, node);
 }
 } // namespace lift_0043F520
+
+// [0x004302B0] sub_004302B0 (91 bytes)
+namespace lift_004302B0 {
+// Known callee 0x004923A0: Unknown::loadStringTableAndAssign_004923A0 (cdecl: one pointer arg, the std::string to load)
+extern void ext_004923A0(const void* value);
+// Import slot for MSVCP80 std::basic_string<char>::basic_string(const char*) (thiscall, one stack arg).
+extern uint32_t mem_00924FE4;
+// Import slot for MSVCP80 std::basic_string<char>::~basic_string() (thiscall).
+extern uint32_t mem_00924FF4;
+// C-string literal passed to the string constructor (rdata at 0x0092F8A8).
+extern const char mem_0092F8A8[];
+
+// @name Unknown::loadLiteralStringTableEntry_004302B0
+// @summary Constructs a local std::string from a literal, passes it to the string-table loader at 0x004923A0, then destroys the string.
+void fn_004302B0(void) {
+    // Local MSVC std::string (28 bytes) living in the 0x1C-byte frame reserved by the original prologue.
+    alignas(16) unsigned char str[0x1c];
+
+    using StrCtorFn = void (*)(void* self, const char* s);
+    using StrDtorFn = void (*)(void* self);
+
+    auto ctor = reinterpret_cast<StrCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    auto dtor = reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+
+    ctor(str, mem_0092F8A8);   // std::string(const char*)
+    ext_004923A0(str);         // load string table and assign from this string
+    dtor(str);                 // ~std::string()
+}
+} // namespace lift_004302B0
