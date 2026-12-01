@@ -5126,3 +5126,17 @@ extern void* __thiscall fn_005E1E10(void* self, void* arg0) {
     return ext_00694880(m1, arg0);
 }
 } // namespace lift_005E1E10
+
+// [0x005E1EE0] sub_005E1EE0 (33 bytes)
+namespace lift_005E1EE0 {
+extern void* __thiscall ext_005E1E10(void* self, void* out);
+
+// @name NMData::HingeData::getFirstAxisComponent_005E1EE0
+// @class NMData::HingeData
+// @summary Zero-initialize a 3-float buffer, pass it to ext_005E1E10, and return the first float.
+float __thiscall fn_005E1EE0(void* self) {
+    float local[3] = {0.0f, 0.0f, 0.0f};
+    ext_005E1E10(self, local);
+    return local[0];
+}
+} // namespace lift_005E1EE0
