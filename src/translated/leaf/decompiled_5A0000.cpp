@@ -10946,3 +10946,364 @@ uint8_t __thiscall fn_005A7570(void* self, void* src, uint8_t copyChildren) {
     return 1;
 }
 } // namespace lift_005A7570
+
+// [0x005A9110] sub_005A9110 (1890 bytes)
+namespace lift_005A9110 {
+// 40-byte MSVCP80 std::string storage (passed by value to ext_005A2540).
+struct TempStdString {
+    alignas(8) uint8_t bytes[0x18];
+};
+
+// Known callees (direct calls; thiscall/cdecl conventions as in the original asm).
+// AnimatableTransform::AnimatableTransform
+extern void* __thiscall ext_0058F200(void* self);
+// NMData::RootRelationshipData::RootRelationshipData
+extern void* __thiscall ext_005EF640(void* self);
+// Unknown::ctorFromVector_005B5810 (selector, vec[3])
+extern void* __thiscall ext_005B5810(void* self, uint32_t selector, const float* vec);
+// sub_0059F5C0 (list-head/node constructor, returns node)
+extern void* __thiscall ext_0059F5C0(void* self);
+// Unknown::initVtablesAndClearFields
+extern void* __thiscall ext_0060B240(void* self);
+// thunk_MFC80_ord_762 (operator new style allocation, cdecl)
+extern void* ext_006A5C62(uint32_t size);
+// Unknown::zeroFields4_8_C
+extern void* __thiscall ext_006A0670(void* self);
+// identityVec4Init
+extern void __thiscall ext_0066A310(void* self);
+// RigManager::RigManager
+extern void* __thiscall ext_00495A60(void* self);
+// sub_00555470
+extern void* __thiscall ext_00555470(void* self);
+// TreeIterator_EraseRange_005A0910 (this + 4 stack args)
+extern void __thiscall ext_005A0910(void* self, void* a1, void* a2, void* a3, void* a4);
+// ReleaseChainNodes
+extern void __thiscall ext_005AE480(void* self, void* arg);
+// sub_005A2540 (out pointer, string by value)
+extern void* __thiscall ext_005A2540(void* self, void* out, TempStdString arg_str);
+// Vector::insertUnique
+extern void __thiscall ext_005A6300(void* self, const uint32_t* target);
+// AssignStringAndSetFlag
+extern void __thiscall ext_005B18E0(void* self, const void* src);
+// sub_00494300
+extern void __thiscall ext_00494300(void* self, void* arg);
+// NMData::BackGroundData::vfunc_33_off_4 (reset hook)
+extern void __thiscall ext_005A4810(void* self);
+
+// Read-only data / globals referenced by the original instruction stream.
+extern int mem_00928EFC;
+extern int mem_00928EAC;
+extern int mem_0092912C;
+extern int mem_009290E4;
+extern int mem_009290A4;
+extern int mem_00929054;
+extern int mem_00929040;
+extern int mem_0095DD24;
+extern int mem_0095DD2C;
+extern int mem_0095EA9C;
+extern int mem_0095E9AC;
+extern int mem_0095E964;
+extern int mem_0095E924;
+extern int mem_0095E8D4;
+extern int mem_0095E8BC;
+extern int mem_0095E8B4;
+extern int mem_0095E8AC;
+extern int mem_00928B5D;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+extern int mem_009499C8;
+extern int mem_009849A4;
+extern int mem_00941F10;
+extern int mem_0095DD38;
+extern int mem_00B4171C;
+extern int mem_0095DD6C;
+extern int mem_00B41AFC;
+extern int mem_0095DDA0;
+extern int mem_00B41B00;
+extern int mem_0095DDD4;
+extern int mem_00B41B04;
+extern int mem_0095E168;
+extern int mem_00B41B08;
+extern int mem_0095E19C;
+extern int mem_00B41B0C;
+extern int mem_0095E6F0;
+extern int mem_00B41854;
+extern int mem_0095390C;
+
+// MSVCP80 std::string(const char*) constructor, reached through its IAT slot.
+using StrCtorFn = void(__thiscall*)(void* str, const char* s);
+using StrDtorFn = void(__thiscall*)(void* str);
+
+static inline void msvcp_string_ctor(void* str, const char* s) {
+    auto ctor = reinterpret_cast<StrCtorFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FE4)));
+    ctor(str, s);
+}
+
+static inline void msvcp_string_dtor(void* str) {
+    auto dtor = reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FF4)));
+    dtor(str);
+}
+
+// Node whose three link slots all point back at itself (empty sentinel).
+static inline void self_link_node(void* n) {
+    lift_field<void*>(n, 0x0) = n;
+    lift_field<void*>(n, 0x4) = n;
+    lift_field<void*>(n, 0x8) = n;
+}
+
+// Container at c: +0x4 = sentinel head node (flag +0x2D set), +0x8 = count 0.
+static inline void* init_sentinel_container(void* c) {
+    void* node = ext_0059F5C0(c);
+    lift_field<void*>(c, 0x4) = node;
+    lift_field<uint8_t>(node, 0x2D) = 1;
+    self_link_node(node);
+    lift_field<uint32_t>(c, 0x8) = 0;
+    return node;
+}
+
+// Allocates an 8-byte {vtable, link} entry and appends a std::string built
+// from the named global via ext_005A2540. Returns the entry (or null on failure).
+static inline void* make_named_entry(void* container, void* vtable, void* link, int name_global) {
+    void* p = ext_006A5C62(8);
+    if (p) {
+        lift_field<void*>(p, 0x0) = vtable;
+        lift_field<void*>(p, 0x4) = link;
+    } else {
+        p = nullptr;
+    }
+    TempStdString tmp{};
+    msvcp_string_ctor(tmp.bytes, reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(name_global))));
+    ext_005A2540(container, p, tmp);
+    return p;
+}
+
+// @name Unknown::ctor_005A9110
+// @class Unknown
+// @summary Constructor: installs vtables on self and its +0x4 sub-object, builds the AnimatableTransform/RootRelationship sub-objects, string members, sentinel list containers and named entries, then runs the reset hooks and returns self.
+// @field Unknown +0x000 void* field_0x000
+// @field Unknown +0x004 void* field_0x004
+// @field Unknown +0x008 void* field_0x008
+// @field Unknown +0x00C void* field_0x00C
+// @field Unknown +0x010 void* field_0x010
+// @field Unknown +0x154 void* field_0x154
+// @field Unknown +0x158 void* field_0x158
+// @field Unknown +0x15C void* field_0x15C
+// @field Unknown +0x160 uint8_t field_0x160
+// @field Unknown +0x458 MsvcString field_0x458
+// @field Unknown +0x474 MsvcString field_0x474
+// @field Unknown +0x490 MsvcString field_0x490
+// @field Unknown +0x4AC MsvcString field_0x4AC
+// @field Unknown +0x4C8 float field_0x4C8
+// @field Unknown +0x4CC float field_0x4CC
+// @field Unknown +0x4D0 float field_0x4D0
+// @field Unknown +0x4D4 uint32_t field_0x4D4
+// @field Unknown +0x4D8 uint32_t field_0x4D8
+// @field Unknown +0x4DC uint32_t field_0x4DC
+// @field Unknown +0x4E1 uint8_t field_0x4E1
+// @field Unknown +0x4E2 uint8_t field_0x4E2
+// @field Unknown +0x4E4 uint8_t field_0x4E4
+// @field Unknown +0x4E6 uint8_t field_0x4E6
+// @field Unknown +0x4E8 uint32_t field_0x4E8
+// @field Unknown +0x4EC float field_0x4EC
+// @field Unknown +0x4F0 float field_0x4F0
+// @field Unknown +0x4F8 uint8_t field_0x4F8
+// @field Unknown +0x544 uint8_t field_0x544
+// @field Unknown +0x548 void* field_0x548
+// @field Unknown +0x54C uint32_t field_0x54C
+// @field Unknown +0x550 uint8_t field_0x550
+// @field Unknown +0x554 void* field_0x554
+// @field Unknown +0x558 uint32_t field_0x558
+// @field Unknown +0x55C uint8_t field_0x55C
+// @field Unknown +0x560 void* field_0x560
+// @field Unknown +0x564 uint32_t field_0x564
+// @field Unknown +0x568 uint8_t field_0x568
+// @field Unknown +0x56C void* field_0x56C
+// @field Unknown +0x570 uint32_t field_0x570
+// @field Unknown +0x574 uint8_t field_0x574
+// @field Unknown +0x578 void* field_0x578
+// @field Unknown +0x57C uint32_t field_0x57C
+// @field Unknown +0x580 uint8_t field_0x580
+// @field Unknown +0x584 void* field_0x584
+// @field Unknown +0x588 uint32_t field_0x588
+// @field Unknown +0x58C uint32_t field_0x58C
+// @field Unknown +0x590 void* field_0x590
+// @field Unknown +0x594 uint32_t field_0x594
+// @field Unknown +0x598 uint8_t field_0x598
+// @field Unknown +0x59C void* field_0x59C
+// @field Unknown +0x5A0 uint32_t field_0x5A0
+// @field Unknown +0x5A4 uint32_t field_0x5A4
+// @field Unknown +0x5A8 void* field_0x5A8
+// @field Unknown +0x5AC uint32_t field_0x5AC
+// @field Unknown +0x5B0 uint8_t field_0x5B0
+// @field Unknown +0x5BC void* field_0x5BC
+// @field Unknown +0x5E0 uint8_t field_0x5E0
+// @field Unknown +0x5E4 void* field_0x5E4
+// @field Unknown +0x5E8 uint32_t field_0x5E8
+// @field Unknown +0x5EC uint32_t field_0x5EC
+// @field Unknown +0x5F8 uint32_t field_0x5F8
+// @field Unknown +0x5FC void* field_0x5FC
+// @field Unknown +0x600 uint32_t field_0x600
+// @field Unknown +0x604 float field_0x604
+// @field Unknown +0x608 uint8_t field_0x608
+// @field Unknown +0x618 float field_0x618
+// @field Unknown +0x61C uint32_t field_0x61C
+// @field Unknown +0x620 uint8_t field_0x620
+// @field Unknown +0x64C void* field_0x64C
+// @field Unknown +0x650 uint8_t field_0x650
+// @field Unknown +0x654 void* field_0x654
+// @field Unknown +0x658 uint32_t field_0x658
+void* __thiscall fn_005A9110(void* self) {
+    uint8_t* const esi = static_cast<uint8_t*>(self);
+
+    // Base sub-object at +0x4 and primary vtable.
+    lift_field<void*>(esi, 0x000) = &mem_00928EFC;
+    ext_0058F200(esi + 0x004);
+    lift_field<void*>(esi, 0x154) = &mem_00928EAC;
+    lift_field<void*>(esi, 0x004) = &mem_0092912C;
+    lift_field<void*>(esi, 0x008) = &mem_009290E4;
+    lift_field<void*>(esi, 0x00C) = &mem_009290A4;
+    lift_field<void*>(esi, 0x010) = &mem_00929054;
+    lift_field<void*>(esi, 0x154) = &mem_00929040;
+    lift_field<void*>(esi, 0x158) = &mem_0095DD24;
+    lift_field<void*>(esi, 0x15C) = &mem_0095DD2C;
+    ext_005EF640(esi + 0x160);
+
+    lift_field<void*>(esi, 0x000) = &mem_0095EA9C;
+    lift_field<void*>(esi, 0x004) = &mem_0095E9AC;
+    lift_field<void*>(esi, 0x008) = &mem_0095E964;
+    lift_field<void*>(esi, 0x00C) = &mem_0095E924;
+    lift_field<void*>(esi, 0x010) = &mem_0095E8D4;
+    lift_field<void*>(esi, 0x154) = &mem_0095E8BC;
+    lift_field<void*>(esi, 0x158) = &mem_0095E8B4;
+    lift_field<void*>(esi, 0x15C) = &mem_0095E8AC;
+
+    // Four std::string members initialised from the empty literal.
+    msvcp_string_ctor(esi + 0x458, reinterpret_cast<const char*>(&mem_00928B5D));
+    msvcp_string_ctor(esi + 0x474, reinterpret_cast<const char*>(&mem_00928B5D));
+    msvcp_string_ctor(esi + 0x490, reinterpret_cast<const char*>(&mem_00928B5D));
+    msvcp_string_ctor(esi + 0x4AC, reinterpret_cast<const char*>(&mem_00928B5D));
+
+    // Scalar defaults (1.0f / 0).
+    lift_field<float>(esi, 0x4C8) = 1.0f;
+    lift_field<float>(esi, 0x4CC) = 1.0f;
+    lift_field<uint32_t>(esi, 0x4D4) = 0;
+    lift_field<float>(esi, 0x4D0) = 1.0f;
+    lift_field<uint32_t>(esi, 0x4D8) = 0;
+    lift_field<uint32_t>(esi, 0x4DC) = 0;
+    lift_field<float>(esi, 0x4EC) = 1.0f;
+    lift_field<float>(esi, 0x4F0) = 1.0f;
+
+    // Local 3-float vector {0.05f, 0.05f, 0.05f} passed to ext_005B5810.
+    const float k = std::bit_cast<float>(static_cast<uint32_t>(mem_009499C8));
+    float vec[3] = {k, k, k};
+
+    lift_field<uint8_t>(esi, 0x4E1) = 0;
+    lift_field<uint8_t>(esi, 0x4E2) = 0;
+    lift_field<uint8_t>(esi, 0x4E4) = 0;
+    lift_field<uint8_t>(esi, 0x4E6) = 1;
+    lift_field<uint32_t>(esi, 0x4E8) = 3;
+    ext_005B5810(esi + 0x4F8, 2, vec);
+
+    // Sentinel list containers (node per container).
+    uint8_t* const edi = esi + 0x544;
+    init_sentinel_container(edi);
+    init_sentinel_container(esi + 0x550);
+    init_sentinel_container(esi + 0x55C);
+    init_sentinel_container(esi + 0x568);
+    init_sentinel_container(esi + 0x574);
+    init_sentinel_container(esi + 0x580);
+    init_sentinel_container(esi + 0x58C);
+    init_sentinel_container(esi + 0x598);
+    init_sentinel_container(esi + 0x5A4);
+
+    ext_0060B240(esi + 0x5B0);
+    init_sentinel_container(esi + 0x5E0);
+    lift_field<uint32_t>(esi, 0x5EC) = 0;
+    lift_field<uint32_t>(esi, 0x5F8) = 0;
+
+    // Optional 0x10-byte allocation, zero-initialised when present.
+    void* m = ext_006A5C62(0x10);
+    if (m) {
+        m = ext_006A0670(m);
+    } else {
+        m = nullptr;
+    }
+    lift_field<void*>(esi, 0x5FC) = m;
+
+    lift_field<uint32_t>(esi, 0x600) = static_cast<uint32_t>(mem_009849A4);
+    lift_field<float>(esi, 0x604) = 1.0f;
+    ext_0066A310(esi + 0x608);
+
+    lift_field<float>(esi, 0x618) = 0.0f;
+    lift_field<uint32_t>(esi, 0x61C) = 0x7FFFFFFFu;
+    ext_00495A60(esi + 0x620);
+
+    lift_field<void*>(esi, 0x64C) = &mem_00941F10;
+    void* n654 = ext_00555470(esi + 0x650);
+    lift_field<void*>(esi, 0x654) = n654;
+    lift_field<uint8_t>(n654, 0x39) = 1;
+    self_link_node(n654);
+    lift_field<uint32_t>(esi, 0x658) = 0;
+
+    lift_field<float>(esi, 0x4CC) = 1.0f;
+    lift_field<uint32_t>(esi, 0x4D4) = 0;
+    lift_field<float>(esi, 0x4D0) = 1.0f;
+    lift_field<uint32_t>(esi, 0x4D8) = 0;
+    lift_field<float>(esi, 0x4C8) = 1.0f;
+    lift_field<uint32_t>(esi, 0x4DC) = 0;
+
+    // Drain and re-link the first container's list.
+    void* head = lift_field<void*>(edi, 0x4);
+    void* first = lift_field<void*>(head, 0x0);
+    ext_005A0910(edi, edi, first, edi, head);
+    void* head_after = lift_field<void*>(edi, 0x4);
+    void* last = lift_field<void*>(head_after, 0x4);
+    ext_005AE480(edi, last);
+    void* head_final = lift_field<void*>(edi, 0x4);
+    lift_field<void*>(head_final, 0x4) = head_final;
+    lift_field<uint32_t>(edi, 0x8) = 0;
+    lift_field<void*>(head_final, 0x0) = head_final;
+    lift_field<void*>(head_final, 0x8) = head_final;
+
+    // Six named entries, each appended to the 0x544 container.
+    make_named_entry(edi, &mem_0095DD38, esi + 0x598, mem_00B4171C);
+    make_named_entry(edi, &mem_0095DD6C, esi + 0x5E0, mem_00B41AFC);
+    make_named_entry(edi, &mem_0095DDA0, esi + 0x55C, mem_00B41B00);
+    make_named_entry(edi, &mem_0095DDD4, esi + 0x550, mem_00B41B04);
+    make_named_entry(edi, &mem_0095E168, esi + 0x568, mem_00B41B08);
+    make_named_entry(edi, &mem_0095E19C, esi + 0x574, mem_00B41B0C);
+
+    // 0x14-byte object whose +0x4 sub-vector receives two unique entries.
+    void* v14 = ext_006A5C62(0x14);
+    if (v14) {
+        lift_field<void*>(v14, 0x0) = &mem_0095E6F0;
+        lift_field<uint32_t>(v14, 0x8) = 0;
+        lift_field<uint32_t>(v14, 0xC) = 0;
+        lift_field<uint32_t>(v14, 0x10) = 0;
+    } else {
+        v14 = nullptr;
+    }
+    void* vec_obj = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(v14) + 4);
+    uint32_t t1 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(esi + 0x58C));
+    ext_005A6300(vec_obj, &t1);
+    uint32_t t2 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(esi + 0x5A4));
+    ext_005A6300(vec_obj, &t2);
+
+    // Final named entry; its result is the 0x14 object itself.
+    TempStdString tmpG{};
+    msvcp_string_ctor(tmpG.bytes, reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00B41854))));
+    ext_005A2540(edi, v14, tmpG);
+
+    // Assign "characters" into the string at +0x4F8, then destroy the temporary.
+    TempStdString s2{};
+    msvcp_string_ctor(s2.bytes, reinterpret_cast<const char*>(&mem_0095390C));
+    ext_005B18E0(esi + 0x4F8, s2.bytes);
+    msvcp_string_dtor(s2.bytes);
+
+    ext_00494300(esi + 0x620, esi);
+    ext_005A4810(esi + 0x004);
+
+    lift_field<void*>(esi, 0x5BC) = esi;
+    return esi;
+}
+} // namespace lift_005A9110
