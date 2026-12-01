@@ -7494,3 +7494,82 @@ void fn_00421550(void* self, void* keyRec, uint32_t* outPtr) {
     reinterpret_cast<CStringDtor_t>(static_cast<uintptr_t>(mem_009242F4))(cstr);
 }
 } // namespace lift_00421550
+
+// [0x00421410] sub_00421410 (307 bytes)
+namespace lift_00421410 {
+// Known callee 0x006A63FA: thunk_MFC80_ord_2882 (IAT jump thunk forwarding to MFC80!ord_2882.)
+extern void __thiscall ext_006A63FA(void* self, void* out, int a, int b);
+// Known callee 0x0042E250: Unknown::rebuildAcceleratorsByName (Rejects the sentinel name 0xACDAB0; otherwise checks the embedded lookup object at +0x24, erases the matching tree entry, and rebuilds the accelerator table when the name matches the string at +0x34.)
+extern bool __thiscall ext_0042E250(void* self, const void* name);
+// Known callee 0x006A5E60: thunk_MFC80_ord_1123 (IAT jump thunk forwarding to MFC80!ord_1123.)
+extern void __stdcall ext_006A5E60(const char* text, int a, int b);
+// Known callee 0x00420A90: Unknown::selectMatchingEntry_00420A90 (Looks up two fixed keys in an embedded string map, picks the entry whose text matches the argument, notifies the window and redraws it.)
+extern void __thiscall ext_00420A90(void* self, void* arg);
+
+extern int mem_00925694; // USER32!SendMessageA IAT slot
+extern int mem_00924300; // MFC80!ord_876 IAT slot
+extern int mem_00924FE4; // MSVCP80 std::string::basic_string(const char*)
+extern int mem_00924FCC; // MSVCP80 operator+(const char*, const std::string&)
+extern int mem_00924ECC; // MSVCP80 operator+(const std::string&, const char*)
+extern int mem_00924FF4; // MSVCP80 std::string::~basic_string()
+extern int mem_00924FF0; // MSVCP80 std::string::c_str()
+extern int mem_009242F4; // MFC80!ord_578 IAT slot
+extern int mem_0092E42C; // .rdata string literal
+extern int mem_0092E420; // .rdata string literal
+
+using SendMessageFn = LRESULT(__stdcall*)(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam);
+using StrCtorFn = void(__thiscall*)(void* obj, const char* s);
+using StrDtorFn = void(__thiscall*)(void* obj);
+using StrCStrFn = const char*(__thiscall*)(void* obj);
+using StrConcatFn = void*(__cdecl*)(void* ret, const void* lhs, const void* rhs);
+
+static inline void* slotPtr(const int* addr) {
+    return *reinterpret_cast<void* const*>(addr);
+}
+
+// @name Unknown::refreshNameFromWindow_00421410
+// @class Unknown
+// @summary Reads the window item count via SendMessageA, fetches the current name into a CString, then either reports a rejected name through ext_006A5E60 or selects the matching entry via ext_00420A90.
+// @field Unknown +0x74 void* field_0x74
+// @field Unknown +0x94 HWND field_0x94
+// @field Unknown +0xc8 void* field_0xc8
+void __thiscall fn_00421410(void* self) {
+    alignas(4) char cstr[4];
+    alignas(4) char key[0x1c];
+    alignas(4) char t1[0x1c];
+    alignas(4) char t2[0x1c];
+
+    SendMessageFn sendMessage = reinterpret_cast<SendMessageFn>(slotPtr(&mem_00925694));
+    HWND hwnd = lift_field<HWND>(self, 0x94);
+
+    LRESULT r1 = sendMessage(hwnd, 0x100c, static_cast<WPARAM>(-1), 2);
+    int count = static_cast<int>(r1);
+    sendMessage(hwnd, 0x100c, static_cast<WPARAM>(count), 2);
+
+    ext_006A63FA(static_cast<char*>(self) + 0x74, cstr, count, 0);
+
+    const char* ptr = reinterpret_cast<StrCStrFn>(slotPtr(&mem_00924300))(cstr);
+    reinterpret_cast<StrCtorFn>(slotPtr(&mem_00924FE4))(key, ptr);
+
+    void* sub = lift_field<void*>(self, 0xc8);
+    bool ok = ext_0042E250(sub, key);
+
+    if (!ok) {
+        reinterpret_cast<StrConcatFn>(slotPtr(&mem_00924FCC))(
+            t1, reinterpret_cast<const char*>(&mem_0092E42C), key);
+        reinterpret_cast<StrConcatFn>(slotPtr(&mem_00924ECC))(
+            t2, t1, reinterpret_cast<const char*>(&mem_0092E420));
+        reinterpret_cast<StrDtorFn>(slotPtr(&mem_00924FF4))(t1);
+
+        const char* text = reinterpret_cast<StrCStrFn>(slotPtr(&mem_00924FF0))(t2);
+        ext_006A5E60(text, 0, 0);
+
+        reinterpret_cast<StrDtorFn>(slotPtr(&mem_00924FF4))(t2);
+    } else {
+        ext_00420A90(self, static_cast<char*>(sub) + 0x34);
+    }
+
+    reinterpret_cast<StrDtorFn>(slotPtr(&mem_00924FF4))(key);
+    reinterpret_cast<StrDtorFn>(slotPtr(&mem_009242F4))(cstr);
+}
+} // namespace lift_00421410
