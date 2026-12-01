@@ -10025,3 +10025,216 @@ void fn_005A5240(void* self, void* arg0) {
     }
 }
 } // namespace lift_005A5240
+
+// [0x005A5AD0]
+namespace lift_005A5AD0 {
+// @name sub_005A5AD0
+// @summary Loads properties and child transform objects from a data source into the object and its hierarchy.
+// @field Self +0x004 void* field_0x004
+// @field Self +0x018 void* field_0x018
+// @field Self +0x160 void* field_0x160
+// @field Self +0x490 void* field_0x490
+// @field Self +0x4AC void* field_0x4AC
+// @field Self +0x4E0 uint8_t field_0x4E0
+// @field Self +0x4E6 uint8_t field_0x4E6
+// @field Self +0x4E8 int32_t field_0x4E8
+// @field Self +0x4EC float field_0x4EC
+// @field Self +0x4F0 float field_0x4F0
+// @field Self +0x598 void* field_0x598
+// @field Self +0x59C void* field_0x59C
+// @field Self +0x5F8 void* field_0x5F8
+
+    uint32_t __thiscall ext_0063EFE0(void* self, const char* name);
+    void __cdecl ext_004275E0(void* dst, uint32_t obj);
+    void __thiscall ext_00599E40(void* self, void* key);
+    void __thiscall ext_0058F630(void* self, void* arg0);
+    void __thiscall ext_0059A8D0(void* self, void* a1, void* a2);
+    void __cdecl ext_00427640(void* out, void* obj_ptr);
+    void __cdecl ext_0053F5F0(void* out, void* obj_ptr);
+    void __cdecl ext_0046C0A0(void* out, void* obj_ptr);
+    uint32_t __thiscall ext_0063F530(void* self, const void* name, uint32_t a1, uint32_t a2);
+    void __thiscall ext_005A4EB0(void* self, uint32_t arg);
+    uint32_t __thiscall ext_0059D660(void* self, uint32_t id);
+    void* __cdecl ext_006A5C62(uint32_t size);
+    void* __thiscall ext_005EEEF0(void* self);
+    void __thiscall ext_00587920(void* self, void* child, uint8_t addToList);
+    void __thiscall ext_005A3580(void* self, void* obj);
+    void __thiscall ext_00673C20(void* iter);
+
+    extern uint32_t mem_00A9F590;
+    extern uint32_t mem_00A9F72C;
+    extern uint32_t mem_00A9F0C0;
+    extern uint32_t mem_00A9F200;
+    extern uint32_t mem_00A9F288;
+    extern uint32_t mem_00925134;
+    extern uint32_t mem_00924FDC;
+    extern uint32_t mem_00B40640;
+    extern uint32_t mem_00A9F224;
+    extern uint32_t mem_00924ECC;
+    extern uint32_t mem_00924FF4;
+
+struct MsvcListIter_005A5AD0 {
+    void* container;
+    void* node;
+};
+
+static bool is_sentinel_005A5AD0(uint32_t v) {
+    return v == 0x00B53A34 || v == 0x00B53B30 || v == 0x00B53AB0 ||
+           v == 0x00B53A70 || v == 0x00B53AF0;
+}
+
+extern void __thiscall fn_005A5AD0(void* self, void* arg0) {
+    char* ebx = static_cast<char*>(self);
+    void* esi = arg0;
+
+    uint32_t r0 = ext_0063EFE0(esi, reinterpret_cast<const char*>(0x0095E770));
+    ext_004275E0(ebx + 0x490, r0);
+
+    uint32_t r1 = ext_0063EFE0(esi, reinterpret_cast<const char*>(0x0095E768));
+    ext_004275E0(ebx + 0x4AC, r1);
+
+    void* sub_5f8 = *reinterpret_cast<void**>(ebx + 0x5F8);
+    if (sub_5f8 != nullptr) {
+        ext_00599E40(sub_5f8, ebx + 0x18);
+    }
+
+    void* edi = ebx + 0x4;
+    ext_0058F630(edi, esi);
+
+    sub_5f8 = *reinterpret_cast<void**>(ebx + 0x5F8);
+    if (sub_5f8 != nullptr) {
+        ext_0059A8D0(sub_5f8, ebx + 0x18, edi);
+    }
+
+    uint32_t v = ext_0063EFE0(esi, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F590)));
+    if (!is_sentinel_005A5AD0(v)) {
+        uint32_t tmp = ext_0063EFE0(esi, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F590)));
+        ext_00427640(ebx + 0x4E0, &tmp);
+    }
+
+    v = ext_0063EFE0(esi, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F72C)));
+    if (!is_sentinel_005A5AD0(v)) {
+        uint32_t tmp = ext_0063EFE0(esi, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F72C)));
+        ext_00427640(ebx + 0x4E6, &tmp);
+    }
+
+    v = ext_0063EFE0(esi, reinterpret_cast<const char*>(0x0095E754));
+    if (!is_sentinel_005A5AD0(v)) {
+        uint32_t tmp = ext_0063EFE0(esi, reinterpret_cast<const char*>(0x0095E754));
+        ext_0053F5F0(ebx + 0x4E8, &tmp);
+    }
+
+    v = ext_0063EFE0(esi, reinterpret_cast<const char*>(0x0095E748));
+    if (!is_sentinel_005A5AD0(v)) {
+        uint32_t tmp = ext_0063EFE0(esi, reinterpret_cast<const char*>(0x0095E748));
+        ext_0046C0A0(ebx + 0x4EC, &tmp);
+    }
+
+    v = ext_0063EFE0(esi, reinterpret_cast<const char*>(0x0095E738));
+    if (!is_sentinel_005A5AD0(v)) {
+        uint32_t tmp = ext_0063EFE0(esi, reinterpret_cast<const char*>(0x0095E738));
+        ext_0046C0A0(ebx + 0x4F0, &tmp);
+    }
+
+    v = ext_0063F530(esi, reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00A9F0C0)), 0, 1);
+    if (is_sentinel_005A5AD0(v)) {
+        v = 0x00B53B30;
+    }
+    using Vfunc50Fn = void (__thiscall*)(void*, uint32_t);
+    uint32_t vtbl_self = *reinterpret_cast<uint32_t*>(ebx);
+    reinterpret_cast<Vfunc50Fn>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(vtbl_self + 0x50)))(ebx, v);
+
+    v = ext_0063F530(esi, reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00A9F200)), 0, 1);
+    if (is_sentinel_005A5AD0(v)) {
+        v = 0x00B53B30;
+    }
+    ext_005A4EB0(ebx, v);
+
+    v = ext_0063F530(esi, reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00A9F288)), 0, 1);
+    if (is_sentinel_005A5AD0(v)) {
+        v = 0x00B53B30;
+    }
+    ext_0059D660(ebx, v);
+
+    MsvcListIter_005A5AD0 it;
+    it.container = ebx + 0x598;
+    void* head = *reinterpret_cast<void**>(ebx + 0x59C);
+    it.node = *reinterpret_cast<void**>(head);
+
+    while (true) {
+        void* list_head = *reinterpret_cast<void**>(ebx + 0x59C);
+        if (it.container != ebx + 0x598) {
+            reinterpret_cast<void(__cdecl*)()>(static_cast<uintptr_t>(mem_00925134))();
+        }
+        if (it.node == list_head) {
+            break;
+        }
+        if (it.node == *reinterpret_cast<void**>(static_cast<char*>(it.container) + 0x4)) {
+            reinterpret_cast<void(__cdecl*)()>(static_cast<uintptr_t>(mem_00925134))();
+        }
+
+        char* item = *reinterpret_cast<char**>(static_cast<char*>(it.node) + 0x28);
+        if (*reinterpret_cast<uint32_t*>(item + 0x20C) == 0) {
+            char* obj = static_cast<char*>(ext_006A5C62(0x2F8));
+            if (obj != nullptr) {
+                ext_005EEEF0(obj);
+                *reinterpret_cast<uint32_t*>(obj + 0x0) = 0x00958674;
+                *reinterpret_cast<uint32_t*>(obj + 0x4) = 0x0095862C;
+                *reinterpret_cast<uint32_t*>(obj + 0x8) = 0x009585EC;
+                *reinterpret_cast<uint32_t*>(obj + 0xC) = 0x0095859C;
+                *reinterpret_cast<uint32_t*>(obj + 0x150) = 0x00958584;
+                *reinterpret_cast<uint32_t*>(obj + 0x154) = 0x0095857C;
+            }
+
+            item = *reinterpret_cast<char**>(static_cast<char*>(it.node) + 0x28);
+            *reinterpret_cast<void**>(item + 0x20C) = obj;
+            *reinterpret_cast<void**>(obj + 0x22C) = item;
+
+            using GetNameFn = void* (__thiscall*)(void*);
+            uint32_t item_vtbl = *reinterpret_cast<uint32_t*>(item);
+            void* name_str = reinterpret_cast<GetNameFn>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(item_vtbl + 0x24)))(item);
+
+            using StringAssignFn = void* (__thiscall*)(void*, void*);
+            reinterpret_cast<StringAssignFn>(static_cast<uintptr_t>(mem_00924FDC))(obj + 0x1B4, name_str);
+
+            ext_00587920(obj, item, 0);
+
+            using GetMatFn = void* (__thiscall*)(void*, uint32_t);
+            uint32_t item4_vtbl = *reinterpret_cast<uint32_t*>(item + 0x4);
+            void* src_mat = reinterpret_cast<GetMatFn>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(item4_vtbl + 0xC)))(item + 0x4, mem_00B40640);
+
+            uint32_t obj4_vtbl = *reinterpret_cast<uint32_t*>(obj + 0x4);
+            void* dst_mat = reinterpret_cast<GetMatFn>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(obj4_vtbl + 0xC)))(obj + 0x4, mem_00B40640);
+
+            std::memcpy(dst_mat, src_mat, 0x40);
+
+            using GetValPtrFn = uint32_t* (__thiscall*)(void*);
+            uint32_t* val_ptr = reinterpret_cast<GetValPtrFn>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(item4_vtbl + 0x18)))(item + 0x4);
+
+            using SetValFn = void (__thiscall*)(void*, uint32_t);
+            uint32_t obj4_sub_vtbl = *reinterpret_cast<uint32_t*>(*reinterpret_cast<uint32_t*>(obj + 0x4) + 0x4);
+            reinterpret_cast<SetValFn>(static_cast<uintptr_t>(obj4_sub_vtbl))(obj + 0x4, *val_ptr);
+
+            uint8_t temp_str[32];
+            uint32_t item_vtbl2 = *reinterpret_cast<uint32_t*>(item);
+            void* s = reinterpret_cast<GetNameFn>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(item_vtbl2 + 0x24)))(item);
+
+            using StringConcatFn = void* (__cdecl*)(void*, void*, uint32_t);
+            void* concat_res = reinterpret_cast<StringConcatFn>(static_cast<uintptr_t>(mem_00924ECC))(temp_str, s, mem_00A9F224);
+
+            using SetNameFn = void (__thiscall*)(void*, void*);
+            uint32_t obj_vtbl = *reinterpret_cast<uint32_t*>(obj);
+            reinterpret_cast<SetNameFn>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(obj_vtbl + 0x5C)))(obj, concat_res);
+
+            using StringDtorFn = void (__thiscall*)(void*);
+            reinterpret_cast<StringDtorFn>(static_cast<uintptr_t>(mem_00924FF4))(temp_str);
+
+            ext_005A3580(self, obj);
+        }
+
+        ext_00673C20(&it);
+    }
+
+    ext_00587920(self, ebx + 0x160, 0);
+}
+} // namespace lift_005A5AD0
