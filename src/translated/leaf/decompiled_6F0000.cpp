@@ -6903,3 +6903,239 @@ void* __cdecl fn_006FF230(void* out, const char* src) {
     return out;
 }
 } // namespace lift_006FF230
+
+// [0x006FAFF0]
+namespace lift_006FAFF0 {
+// @name Unknown::linkNodes_006FAFF0
+// @class Unknown
+// @summary Links two nodes and their matching child nodes, inserting 12-byte entry records and dispatching vtable[0x40] notifications.
+// @field Unknown +0x00 void** vtable
+// @field Unknown +0x04 uint32_t* field_0x04
+// @field Unknown +0x10 void* entries
+// @field Unknown +0x14 int32_t count_a
+// @field Unknown +0x18 int32_t count_b
+// @field Unknown +0x1c int32_t child_count
+// @field Unknown +0x2c void** children
+
+
+extern void __fastcall ext_006FB520(void* self, void* edx, uint32_t src);
+extern uint8_t __fastcall ext_006BD210(void* self, void* edx, const void* other);
+extern int32_t __fastcall ext_006FB550(void* self, void* edx, uint32_t key);
+extern uint8_t __fastcall ext_006FA9F0(void* self, void* edx, uint32_t arg0, uint32_t arg1);
+extern int32_t __fastcall ext_006FAA90(void* self, void* edx, void* other, int32_t arg2);
+extern uint8_t __fastcall ext_006FAA40(void* self, void* edx, uint32_t arg0, uint32_t arg1);
+extern int32_t __fastcall ext_006FAB40(void* self, void* edx, void* other, int32_t limit);
+
+extern void* (__cdecl* mem_00925290)(void*, size_t);
+extern void* (__cdecl* mem_0092528C)(void*, const void*, size_t);
+
+namespace {
+using VFunc40 = void (__thiscall*)(void*, uint32_t, uint32_t, void*, int32_t, void*, uint32_t, uint32_t);
+
+void insert_entry(uint8_t* list_base, int32_t pos, int32_t count_a, int32_t count_b, uint32_t* count_to_inc, uint32_t val_src, uint32_t val8, bool use_direct_pair) {
+    uint32_t total = static_cast<uint32_t>(count_a + count_b + 1);
+    uint8_t* entries = static_cast<uint8_t*>(mem_00925290(*reinterpret_cast<void**>(list_base), total * 12));
+    *reinterpret_cast<void**>(list_base) = entries;
+
+    int32_t move_count = count_a - pos + count_b;
+    if (move_count >= 0) {
+        mem_0092528C(entries + (pos + 1) * 12, entries + pos * 12, static_cast<size_t>(move_count * 12));
+    }
+
+    uint8_t* slot = entries + pos * 12;
+    if (use_direct_pair) {
+        if (val_src != 0) {
+            uint32_t* p = *reinterpret_cast<uint32_t**>(static_cast<uintptr_t>(val_src) + 4);
+            *reinterpret_cast<uint32_t**>(slot + 4) = p;
+            *reinterpret_cast<uint32_t*>(slot) = *p;
+        } else {
+            *reinterpret_cast<uint32_t*>(slot) = 0;
+            *reinterpret_cast<uint32_t*>(slot + 4) = 0;
+        }
+    } else {
+        ext_006FB520(slot, nullptr, val_src);
+    }
+    *reinterpret_cast<uint32_t*>(slot + 8) = val8;
+    (*count_to_inc)++;
+}
+} // namespace
+
+uint8_t __cdecl fn_006FAFF0(void* arg0, void* arg1, void* arg2, uint32_t arg3, uint32_t arg4) {
+    uint8_t* obj0 = static_cast<uint8_t*>(arg0);
+    uint8_t* obj2 = static_cast<uint8_t*>(arg2);
+
+    auto call_v40 = [](void* target, uint32_t mode, int32_t idx, void* other, uint32_t extra) {
+        void** vtbl = *reinterpret_cast<void***>(target);
+        auto fn = reinterpret_cast<VFunc40>(vtbl[0x40 / 4]);
+        fn(target, 0, mode, target, idx, other, extra, 0);
+    };
+
+    call_v40(obj2, 2, -1, obj0, arg3);
+
+    uint32_t flag2 = arg3 & 2;
+    if (flag2 == 0) {
+        call_v40(obj0, 3, -1, obj2, arg3);
+    }
+
+    int32_t idx_a = 0;
+    if (arg3 != 0) {
+        int32_t i = *reinterpret_cast<int32_t*>(obj2 + 0x14) - 1;
+        for (; i >= 0; --i) {
+            uint32_t pair[2];
+            ext_006FB520(pair, nullptr, arg3);
+            uint8_t* entries = *reinterpret_cast<uint8_t**>(obj2 + 0x10);
+            if (ext_006BD210(entries + i * 12, nullptr, pair) != 0) {
+                break;
+            }
+        }
+        if (i != -1) {
+            idx_a = i;
+        } else {
+            idx_a = *reinterpret_cast<int32_t*>(obj2 + 0x14);
+        }
+    } else {
+        idx_a = *reinterpret_cast<int32_t*>(obj2 + 0x14);
+    }
+
+    int32_t idx_b = 0;
+    if (flag2 == 0) {
+        if (arg1 != nullptr) {
+            int32_t found = ext_006FB550(obj0 + 0x10, nullptr, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg1)));
+            if (found != -1) {
+                idx_b = found;
+            } else {
+                idx_b = *reinterpret_cast<int32_t*>(obj0 + 0x18);
+            }
+        } else {
+            idx_b = *reinterpret_cast<int32_t*>(obj0 + 0x18);
+        }
+    }
+
+    int32_t arr_a[256];
+    int32_t arr_b[256];
+
+    int32_t count2 = *reinterpret_cast<int32_t*>(obj2 + 0x1c);
+    for (int32_t i = 0; i < count2; ++i) {
+        void** children = *reinterpret_cast<void***>(obj2 + 0x2c);
+        void* child = children[i];
+        if (ext_006FA9F0(child, nullptr, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj0)), 0) != 0) {
+            arr_a[i] = ext_006FAA90(child, nullptr, obj2, idx_a);
+        } else {
+            arr_a[i] = -1;
+        }
+    }
+
+    if (flag2 == 0) {
+        int32_t count0 = *reinterpret_cast<int32_t*>(obj0 + 0x1c);
+        for (int32_t i = 0; i < count0; ++i) {
+            void** children = *reinterpret_cast<void***>(obj0 + 0x2c);
+            void* child = children[i];
+            if (ext_006FAA40(child, nullptr, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj2)), 0) != 0) {
+                arr_b[i] = ext_006FAB40(child, nullptr, obj0, idx_b);
+            } else {
+                arr_b[i] = -1;
+            }
+        }
+    }
+
+    for (int32_t i = 0; i < *reinterpret_cast<int32_t*>(obj2 + 0x1c); ++i) {
+        if (arr_a[i] != -1) {
+            void** children = *reinterpret_cast<void***>(obj2 + 0x2c);
+            call_v40(children[i], 2, -1, obj0, arg4);
+        }
+    }
+
+    if (flag2 == 0) {
+        for (int32_t i = 0; i < *reinterpret_cast<int32_t*>(obj0 + 0x1c); ++i) {
+            if (arr_b[i] != -1) {
+                void** children = *reinterpret_cast<void***>(obj0 + 0x2c);
+                call_v40(children[i], 3, -1, obj2, arg4);
+            }
+        }
+    }
+
+    insert_entry(
+        obj2 + 0x10,
+        idx_a,
+        *reinterpret_cast<int32_t*>(obj2 + 0x14),
+        *reinterpret_cast<int32_t*>(obj2 + 0x18),
+        reinterpret_cast<uint32_t*>(obj2 + 0x14),
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj0)),
+        arg4,
+        false
+    );
+
+    if (flag2 == 0) {
+        int32_t pos = *reinterpret_cast<int32_t*>(obj0 + 0x14) + idx_b;
+        insert_entry(
+            obj0 + 0x10,
+            pos,
+            *reinterpret_cast<int32_t*>(obj0 + 0x14),
+            *reinterpret_cast<int32_t*>(obj0 + 0x18),
+            reinterpret_cast<uint32_t*>(obj0 + 0x18),
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj2)),
+            arg4,
+            false
+        );
+    }
+
+    for (int32_t i = 0; i < *reinterpret_cast<int32_t*>(obj2 + 0x1c); ++i) {
+        if (arr_a[i] != -1) {
+            uint8_t* child = *reinterpret_cast<uint8_t**>(*reinterpret_cast<uint8_t**>(obj2 + 0x2c) + i * 4);
+            insert_entry(
+                child + 0x10,
+                arr_a[i],
+                *reinterpret_cast<int32_t*>(child + 0x14),
+                *reinterpret_cast<int32_t*>(child + 0x18),
+                reinterpret_cast<uint32_t*>(child + 0x14),
+                static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj0)),
+                arg4,
+                false
+            );
+        }
+    }
+
+    if (flag2 == 0) {
+        for (int32_t i = 0; i < *reinterpret_cast<int32_t*>(obj0 + 0x1c); ++i) {
+            if (arr_b[i] != -1) {
+                uint8_t* child = *reinterpret_cast<uint8_t**>(*reinterpret_cast<uint8_t**>(obj0 + 0x2c) + i * 4);
+                int32_t pos = arr_b[i] + *reinterpret_cast<int32_t*>(child + 0x14);
+                insert_entry(
+                    child + 0x10,
+                    pos,
+                    *reinterpret_cast<int32_t*>(child + 0x14),
+                    *reinterpret_cast<int32_t*>(child + 0x18),
+                    reinterpret_cast<uint32_t*>(child + 0x18),
+                    static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj2)),
+                    arg4,
+                    true
+                );
+            }
+        }
+    }
+
+    call_v40(obj2, 4, idx_a, obj0, arg4);
+
+    if (flag2 == 0) {
+        call_v40(obj0, 5, idx_b, obj2, arg4);
+    }
+
+    for (int32_t i = 0; i < *reinterpret_cast<int32_t*>(obj2 + 0x1c); ++i) {
+        if (arr_a[i] != -1) {
+            void** children = *reinterpret_cast<void***>(obj2 + 0x2c);
+            call_v40(children[i], 4, arr_a[i], obj0, arg4);
+        }
+    }
+
+    if (flag2 == 0) {
+        for (int32_t i = 0; i < *reinterpret_cast<int32_t*>(obj0 + 0x1c); ++i) {
+            if (arr_b[i] != -1) {
+                void** children = *reinterpret_cast<void***>(obj0 + 0x2c);
+                call_v40(children[i], 5, arr_b[i], obj2, arg4);
+            }
+        }
+    }
+
+    return 1;
+}
+} // namespace lift_006FAFF0
