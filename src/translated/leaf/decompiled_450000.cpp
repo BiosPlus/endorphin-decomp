@@ -7091,3 +7091,25 @@ void fn_00452830(void* self) {
     }
 }
 } // namespace lift_00452830
+
+// [0x00452DF0]
+namespace lift_00452DF0 {
+// Known callee 0x00452830: Unknown::refreshControlEnableStates (tail-called with self in ECX)
+extern void ext_00452830(void* self);
+
+// @name Unknown::updateEnableFlagFromChild_00452DF0
+// @class Unknown
+// @summary Queries embedded object at +0xc80 via vtable slot 0x148, stores (result != 0) at +0xa9, then tail-calls refreshControlEnableStates.
+// @field Unknown +0xa9 uint8_t field_0xa9
+// @field Unknown +0xc80 void* field_0xc80
+void fn_00452DF0(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    void* subobj = base + 0xc80;
+    void* vtable = *reinterpret_cast<void**>(subobj);
+    using VMethod = uint32_t(__thiscall*)(void*);
+    VMethod fn = *reinterpret_cast<VMethod*>(static_cast<uint8_t*>(vtable) + 0x148);
+    uint32_t res = fn(subobj);
+    *(base + 0xa9) = (res != 0) ? 1 : 0;
+    ext_00452830(self);
+}
+} // namespace lift_00452DF0
