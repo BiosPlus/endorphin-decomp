@@ -5994,3 +5994,168 @@ extern void* __thiscall fn_0056B930(uint8_t* self, const float* pos, void* arg1)
     return esi;
 }
 } // namespace lift_0056B930
+
+// [0x00567B90]
+namespace lift_00567B90 {
+// @name Unknown::dumpRecords_00567B90
+// @class Unknown
+// @summary Iterates over records in the vector at (*self)+0x14 and serializes each record's fields, strings, and nested string-vector lists to the output stream.
+// @field Unknown +0x00 uint8_t* field_0x00
+
+
+uint8_t* ext_00435D00(void* os, const void* s);
+void __thiscall ext_00567B30(void* self, void* os, const void* vec, uint32_t flag);
+
+extern void (*mem_00925134)();
+extern uint32_t mem_00924E5C;
+extern uint32_t mem_00924E90;
+extern uint32_t mem_00924E94;
+extern uint32_t mem_00924E98;
+extern uint32_t mem_00924FEC;
+extern float mem_00955998;
+extern char mem_0092AB78[];
+extern char mem_00958BFC[];
+extern char mem_00958D5C[];
+extern char mem_00958D6C[];
+extern char mem_00958D7C[];
+extern char mem_00958D8C[];
+extern char mem_00958D98[];
+extern char mem_00958DA4[];
+extern char mem_00958DAC[];
+extern char mem_00958DB4[];
+
+static inline void invalid_param_check(bool cond) {
+    if (!cond && mem_00925134) {
+        mem_00925134();
+    }
+}
+
+static inline uint8_t* ptr_at(uint8_t* base, size_t off) {
+    return *reinterpret_cast<uint8_t**>(base + off);
+}
+
+static inline bool ule(const void* a, const void* b) {
+    return reinterpret_cast<uintptr_t>(a) <= reinterpret_cast<uintptr_t>(b);
+}
+
+static inline bool ult(const void* a, const void* b) {
+    return reinterpret_cast<uintptr_t>(a) < reinterpret_cast<uintptr_t>(b);
+}
+
+static void stream_endl(void* os) {
+    using ManipFn = void*(__thiscall*)(void*, void*);
+    void* endl_fn = reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00924E90));
+    reinterpret_cast<ManipFn>(static_cast<uintptr_t>(mem_00924E98))(os, endl_fn);
+}
+
+static void stream_int_endl(void* os, int32_t val) {
+    using InsertIntFn = void*(__thiscall*)(void*, int32_t);
+    void* ret = reinterpret_cast<InsertIntFn>(static_cast<uintptr_t>(mem_00924E5C))(os, val);
+    stream_endl(ret);
+}
+
+static void stream_str(void* os, const void* str) {
+    using InsertStrFn = void*(__cdecl*)(void*, const void*);
+    reinterpret_cast<InsertStrFn>(static_cast<uintptr_t>(mem_00924E94))(os, str);
+}
+
+static void stream_str_endl(void* os, const void* str) {
+    using InsertStrFn = void*(__cdecl*)(void*, const void*);
+    void* ret = reinterpret_cast<InsertStrFn>(static_cast<uintptr_t>(mem_00924E94))(os, str);
+    stream_endl(ret);
+}
+
+static bool string_empty(const void* str) {
+    using EmptyFn = bool(__thiscall*)(const void*);
+    return reinterpret_cast<EmptyFn>(static_cast<uintptr_t>(mem_00924FEC))(str);
+}
+
+static void dump_nested_string_lists(uint8_t* vec_hdr, void* os, const char* prefix) {
+    uint8_t* it = ptr_at(vec_hdr, 0x04);
+    invalid_param_check(ule(it, ptr_at(vec_hdr, 0x08)));
+
+    for (;;) {
+        uint8_t* end = ptr_at(vec_hdr, 0x08);
+        invalid_param_check(ule(ptr_at(vec_hdr, 0x04), end));
+        if (it == end) {
+            break;
+        }
+        ext_00435D00(os, prefix);
+        invalid_param_check(ult(it, ptr_at(vec_hdr, 0x08)));
+
+        uint8_t* sub_it = ptr_at(it, 0x04);
+        invalid_param_check(ule(sub_it, ptr_at(it, 0x08)));
+
+        for (;;) {
+            invalid_param_check(ult(it, ptr_at(vec_hdr, 0x08)));
+            uint8_t* sub_end = ptr_at(it, 0x08);
+            invalid_param_check(ule(ptr_at(it, 0x04), sub_end));
+            if (sub_it == sub_end) {
+                break;
+            }
+            invalid_param_check(ult(sub_it, ptr_at(it, 0x08)));
+            using InsertStrFn = void*(__cdecl*)(void*, const void*);
+            void* ret = reinterpret_cast<InsertStrFn>(static_cast<uintptr_t>(mem_00924E94))(os, sub_it);
+            ext_00435D00(ret, mem_0092AB78);
+            invalid_param_check(ult(sub_it, ptr_at(it, 0x08)));
+            sub_it += 0x1c;
+        }
+
+        stream_endl(os);
+        invalid_param_check(ult(it, ptr_at(vec_hdr, 0x08)));
+        it += 0x10;
+    }
+}
+
+void __thiscall fn_00567B90(void* self, void* os) {
+    auto* base = reinterpret_cast<uint8_t*>(self);
+    uint8_t* obj = ptr_at(base, 0x00);
+    uint8_t* vec_hdr = obj + 0x14;
+
+    uint8_t* it = ptr_at(vec_hdr, 0x04);
+    invalid_param_check(ule(it, ptr_at(vec_hdr, 0x08)));
+
+    for (;;) {
+        uint8_t* cur_obj = ptr_at(base, 0x00);
+        uint8_t* cur_hdr = cur_obj + 0x14;
+        uint8_t* end = ptr_at(cur_obj, 0x1c);
+        invalid_param_check(ule(ptr_at(cur_hdr, 0x04), end));
+        invalid_param_check(vec_hdr == cur_hdr);
+
+        if (it == end) {
+            break;
+        }
+        invalid_param_check(ult(it, ptr_at(vec_hdr, 0x08)));
+
+        uint8_t* rec = *reinterpret_cast<uint8_t**>(it);
+        stream_endl(ext_00435D00(os, mem_00958BFC));
+
+        float threshold = mem_00955998;
+        float cur_val = *reinterpret_cast<float*>(ptr_at(base, 0x00));
+        if (!(threshold > cur_val)) {
+            int32_t id = *reinterpret_cast<int32_t*>(rec + 0x04);
+            if (id >= 0) {
+                stream_int_endl(ext_00435D00(os, mem_00958DB4), id);
+            }
+            if (!string_empty(rec + 0x08)) {
+                stream_str_endl(ext_00435D00(os, mem_00958DAC), rec + 0x08);
+            }
+        }
+
+        stream_str_endl(ext_00435D00(os, mem_00958DA4), rec + 0x70);
+        stream_str_endl(ext_00435D00(os, mem_00958D98), rec + 0x54);
+
+        ext_00435D00(os, mem_00958D8C);
+        ext_00567B30(self, os, rec + 0x8c, 1);
+
+        ext_00435D00(os, mem_00958D7C);
+        ext_00567B30(self, os, rec + 0x98, 1);
+
+        dump_nested_string_lists(rec + 0x44, os, mem_00958D6C);
+        dump_nested_string_lists(rec + 0x34, os, mem_00958D5C);
+
+        invalid_param_check(ult(it, ptr_at(vec_hdr, 0x08)));
+        it += 0x04;
+    }
+}
+} // namespace lift_00567B90
