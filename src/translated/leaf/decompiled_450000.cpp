@@ -8000,3 +8000,45 @@ void __thiscall fn_00450B00(void* self) {
     }
 }
 } // namespace lift_00450B00
+
+// [0x00452EA0]
+namespace lift_00452EA0 {
+extern int mem_00925694;
+extern void* __thiscall ext_00450000(void* self, int32_t listIndex, int32_t itemIndex);
+extern void __thiscall ext_005AA830(void* self, int32_t value);
+extern void __thiscall ext_00450B00(void* self);
+extern void __thiscall ext_00452830(void* self);
+
+// @name Unknown::applyComboSelectionToSelectedItems
+// @class Unknown
+// @summary Applies the selected combobox index to all selected items across two listboxes, then updates multi-selection fields and control enable states.
+// @field Unknown +0x768 void* primaryListHwnd
+// @field Unknown +0x98c void* secondaryListHwnd
+// @field Unknown +0x9e0 void* comboHwnd
+void __thiscall fn_00452EA0(void* self) {
+    using SendMessageAFn = int32_t (__stdcall*)(void*, uint32_t, uintptr_t, intptr_t);
+    auto send_msg = reinterpret_cast<SendMessageAFn>(static_cast<uintptr_t>(mem_00925694));
+
+    int32_t combo_sel = send_msg(lift_field<void*>(self, 0x9e0), 0x147, 0, 0);
+    int32_t list1_count = send_msg(lift_field<void*>(self, 0x768), 0x18b, 0, 0);
+
+    for (int32_t i = 0; i < list1_count; ++i) {
+        if (send_msg(lift_field<void*>(self, 0x768), 0x187, static_cast<uintptr_t>(i), 0) != 0) {
+            int32_t list2_count = send_msg(lift_field<void*>(self, 0x98c), 0x18b, 0, 0);
+            for (int32_t j = 0; j < list2_count; ++j) {
+                if (send_msg(lift_field<void*>(self, 0x98c), 0x187, static_cast<uintptr_t>(j), 0) != 0) {
+                    void* entry = ext_00450000(self, i, j);
+                    if (entry != nullptr) {
+                        ext_005AA830(entry, combo_sel);
+                    }
+                }
+                list2_count = send_msg(lift_field<void*>(self, 0x98c), 0x18b, 0, 0);
+            }
+        }
+        list1_count = send_msg(lift_field<void*>(self, 0x768), 0x18b, 0, 0);
+    }
+
+    ext_00450B00(self);
+    ext_00452830(self);
+}
+} // namespace lift_00452EA0

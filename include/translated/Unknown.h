@@ -6341,6 +6341,7 @@ struct Unknown_Fields {
     // +0x768 uint32_t                 field_0x768  (evidence: 0x00452830) // CONFLICT: multiple definitions at +0x768
     // +0x768 void*                    field_0x768  (evidence: 0x004502E0, 0x00450B00) // CONFLICT: multiple definitions at +0x768
     // +0x768 void*                    listbox_hwnd  (evidence: 0x00452580) // CONFLICT: multiple definitions at +0x768
+    // +0x768 void*                    primaryListHwnd  (evidence: 0x00452EA0) // CONFLICT: multiple definitions at +0x768
     // +0x76C uint8_t                  field_0x76C  (evidence: 0x00423260)
     // +0x77C uint32_t                 field_0x77C  (evidence: 0x007AA710)
     // +0x780 uint8_t                  field_0x780  (evidence: 0x007AA710)
@@ -6399,6 +6400,7 @@ struct Unknown_Fields {
     // +0x980 uint8_t                  field_0x980  (evidence: 0x004E3660)
     // +0x98C void*                    field_0x98C  (evidence: 0x00450B00, 0x00452120) // CONFLICT: multiple definitions at +0x98C
     // +0x98C HWND                     hwnd  (evidence: 0x0044DCF0) // CONFLICT: multiple definitions at +0x98C
+    // +0x98C void*                    secondaryListHwnd  (evidence: 0x00452EA0) // CONFLICT: multiple definitions at +0x98C
     // +0x9A8 uint8_t                  field_0x9a8  (evidence: 0x004E4E40)
     // +0x9B8 uint8_t                  field_0x9B8  (evidence: 0x00423260)
     // +0x9C0 uint8_t                  field_0x9C0  (evidence: 0x00441C10, 0x0044CE90, 0x0044D560) // CONFLICT: multiple definitions at +0x9C0
@@ -6410,6 +6412,7 @@ struct Unknown_Fields {
     // +0x9D0 int32_t                  field_0x9d0  (evidence: 0x004E4690) // CONFLICT: multiple definitions at +0x9D0
     // +0x9D0 int32_t                  resultInt  (evidence: 0x004DE180) // CONFLICT: multiple definitions at +0x9D0
     // +0x9D4 uint8_t                  flag  (evidence: 0x00695390)
+    // +0x9E0 void*                    comboHwnd  (evidence: 0x00452EA0) // CONFLICT: multiple definitions at +0x9E0
     // +0x9E0 void*                    field_0x9E0  (evidence: 0x00450B00) // CONFLICT: multiple definitions at +0x9E0
     // +0x9E0 void*                    hwnd  (evidence: 0x0044D840) // CONFLICT: multiple definitions at +0x9E0
     // +0xA0C uint8_t                  field_0xA0C  (evidence: 0x00423260)
