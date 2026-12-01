@@ -5525,3 +5525,116 @@ void __thiscall fn_0051FEF0(void* self, [[maybe_unused]] std::uint32_t hiddenArg
     ext_0051EC40(tmp);
 }
 } // namespace lift_0051FEF0
+
+// [0x00510440]
+namespace lift_00510440 {
+// @name partitionByKey0x20
+// @summary Three-way partitions a pointer range [first, last) around a median pivot by double key at +0x20
+// @field Element +0x20 double field_0x20
+
+
+extern void ext_0050FF60(uint32_t first, uint32_t mid, uint32_t last_minus_4, uint32_t pred);
+
+static inline double get_key(uint32_t ptr_addr) {
+    uint32_t obj = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(ptr_addr));
+    return *reinterpret_cast<double*>(static_cast<uintptr_t>(obj + 0x20));
+}
+
+static inline void swap_ptrs(uint32_t a, uint32_t b) {
+    uint32_t* pa = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(a));
+    uint32_t* pb = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(b));
+    uint32_t tmp = *pa;
+    *pa = *pb;
+    *pb = tmp;
+}
+
+uint32_t sub_00510440(uint32_t out_pair, uint32_t first, uint32_t last, uint32_t pred) {
+    int32_t diff = static_cast<int32_t>(last - first) >> 2;
+    uint32_t edi = first + static_cast<uint32_t>((diff / 2) * 4);
+
+    ext_0050FF60(first, edi, last - 4, pred);
+
+    uint32_t esi = edi + 4;
+    while (first < edi) {
+        double k_edi = get_key(edi);
+        double k_prev = get_key(edi - 4);
+        if (k_edi > k_prev || k_prev > k_edi) {
+            break;
+        }
+        edi -= 4;
+    }
+
+    while (esi < last) {
+        double k_edi = get_key(edi);
+        double k_esi = get_key(esi);
+        if (k_edi > k_esi || k_esi > k_edi) {
+            break;
+        }
+        esi += 4;
+    }
+
+    uint32_t ebp = edi;
+    uint32_t ecx = esi;
+
+    for (;;) {
+        while (ecx < last) {
+            double k_ecx = get_key(ecx);
+            double k_edi = get_key(edi);
+            if (k_ecx > k_edi) {
+                ecx += 4;
+            } else if (k_edi > k_ecx) {
+                break;
+            } else {
+                swap_ptrs(esi, ecx);
+                esi += 4;
+                ecx += 4;
+            }
+        }
+
+        while (first < ebp) {
+            double k_edi = get_key(edi);
+            double k_prev = get_key(ebp - 4);
+            if (k_edi > k_prev) {
+                ebp -= 4;
+            } else if (k_prev > k_edi) {
+                break;
+            } else {
+                edi -= 4;
+                swap_ptrs(edi, ebp - 4);
+                ebp -= 4;
+            }
+        }
+
+        if (ebp == first) {
+            if (ecx == last) {
+                break;
+            }
+            if (esi != ecx) {
+                swap_ptrs(edi, esi);
+            }
+            swap_ptrs(ecx, edi);
+            esi += 4;
+            edi += 4;
+            ecx += 4;
+        } else {
+            ebp -= 4;
+            if (ecx == last) {
+                edi -= 4;
+                if (ebp != edi) {
+                    swap_ptrs(edi, ebp);
+                }
+                esi -= 4;
+                swap_ptrs(edi, esi);
+            } else {
+                swap_ptrs(ecx, ebp);
+                ecx += 4;
+            }
+        }
+    }
+
+    uint32_t* out = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(out_pair));
+    out[0] = edi;
+    out[1] = esi;
+    return out_pair;
+}
+} // namespace lift_00510440

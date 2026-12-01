@@ -51,6 +51,7 @@ struct Element_Fields {
     // +0x1C  std::string              str1  (evidence: 0x00556740) // CONFLICT: multiple definitions at +0x1C
     // +0x1D  uint8_t                  field_0x1d  (evidence: 0x00555550)
     // +0x1E  uint8_t                  field_0x1e  (evidence: 0x00555550)
+    // +0x20  double                   field_0x20  (evidence: 0x00510440) // CONFLICT: multiple definitions at +0x20
     // +0x20  float                    field_0x20  (evidence: 0x00503BC0, 0x00508BC0, 0x00509C50, 0x0050C4D0) // CONFLICT: multiple definitions at +0x20
     // +0x20  std::string              field_0x20  (evidence: 0x00404EA0, 0x005567D0) // CONFLICT: multiple definitions at +0x20
     // +0x20  std::string field_0x20 (secondary sort key)  (evidence: 0x00609790) // CONFLICT: multiple definitions at +0x20
