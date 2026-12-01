@@ -10809,3 +10809,33 @@ void fn_00704780(void* self) {
     ext_00705450(self);
 }
 } // namespace lift_00704780
+
+// [0x0070A1F0] sub_0070A1F0 (160 bytes)
+namespace lift_0070A1F0 {
+extern void __thiscall ext_006B9D70(void* self);
+extern void __thiscall ext_00711220(void* self);
+
+extern const double* mem_00925284;
+extern uint32_t mem_00B5EBC0;
+extern uint32_t mem_00B5EBC4;
+extern double mem_00B5EBB8;
+
+// @name Node::destroyWithSubobject_0070A1F0
+// @class Node
+// @summary Destroys the subobject at +0x80 via ext_006B9D70 and then calls Node::~Node_00711220 on self.
+// @field Node +0x80 uint8_t field_0x80
+void __fastcall fn_0070A1F0(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    ext_006B9D70(base + 0x80);
+    ext_00711220(self);
+
+    // Unreachable CRT _HUGE initializers grouped in the same 160B range.
+    if (false) {
+        const auto* huge_words = reinterpret_cast<const uint32_t*>(mem_00925284);
+        mem_00B5EBC0 = huge_words[0];
+        mem_00B5EBC4 = huge_words[1];
+        mem_00B5EBB8 = -(*mem_00925284);
+    }
+}
+} // namespace lift_0070A1F0
