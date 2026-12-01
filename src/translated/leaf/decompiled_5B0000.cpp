@@ -4216,3 +4216,38 @@ void fn_005BE460(void* self, void* a1, void* a2) {
     str_destroy(&typeName);
 }
 } // namespace lift_005BE460
+
+// [0x005B69A0] sub_005B69A0 (101 bytes)
+namespace lift_005B69A0 {
+// Known callee 0x00647F20: sub_00647F20 (Member forwarding thunk: loads subobject pointer at +0xA4 and tail-calls sub_0065A980.)
+extern void __fastcall ext_00647F20(void* self, void* edx_unused, void* arg);
+// Known callee 0x00694B60: sub_00694B60 (EulerAnglesFromHMatrixReordered), __fastcall(mat=ecx, edx unused, order, out on stack).
+extern void __fastcall ext_00694B60(const float* mat, void* edx_unused, int order, float* out);
+
+// @name Unknown::updateChildEulerAngles
+// @class Unknown
+// @summary If the pointer at +0x158 is set, passes its subobject (+0xAC) and a 3x3 identity float matrix to ext_00647F20, then converts the same matrix to Euler angles via ext_00694B60 (order 0) into this+0x188; returns this+0x188.
+// @field Unknown +0x158 void* field_0x158
+// @field Unknown +0x188 float field_0x188
+void* fn_005B69A0(void* self) {
+    uint8_t* esi = static_cast<uint8_t*>(self);
+
+    void* child = lift_field<void*>(esi, 0x158);
+    if (child != nullptr) {
+        // Local 3x3 identity matrix (9 floats, row-major): 1,0,0, 0,1,0, 0,0,1.
+        // The same buffer is shared by both calls, as in the original frame.
+        float m[9] = {1.0f, 0.0f, 0.0f,
+                      0.0f, 1.0f, 0.0f,
+                      0.0f, 0.0f, 1.0f};
+
+        // Subobject at child+0xAC (class not yet recovered).
+        void* subobject = lift_field<void*>(child, 0xAC);
+        ext_00647F20(subobject, nullptr, m);
+
+        // Euler angles (order 0) written to this+0x188.
+        ext_00694B60(m, nullptr, 0, reinterpret_cast<float*>(esi + 0x188));
+    }
+
+    return esi + 0x188;
+}
+} // namespace lift_005B69A0
