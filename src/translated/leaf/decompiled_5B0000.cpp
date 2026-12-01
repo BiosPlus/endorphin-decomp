@@ -4251,3 +4251,119 @@ void* fn_005B69A0(void* self) {
     return esi + 0x188;
 }
 } // namespace lift_005B69A0
+
+// [0x005BE9F0] sub_005BE9F0 (578 bytes)
+namespace lift_005BE9F0 {
+// Known callee 0x0046F7F0: sub_0046F7F0 (Returns global int32 value from mem_00AD89B8.)
+extern int32_t __stdcall ext_0046F7F0(void* p);
+// Known callee 0x004758C0: sub_004758C0 (Auto-lifted identical-shape clone of 0x004758A0 (SubObject_004758A0).)
+extern void __thiscall ext_004758C0(void* self);
+// Known callee 0x005CE930: sub_005CE930 (Member forwarding thunk: loads subobject pointer at +0xAC and tail-calls sub_00647F70.)
+extern void __fastcall ext_005CE930(void* self);
+// Known callee 0x00474EE0: sub_00474EE0 (Auto-lifted identical-shape clone of 0x004758A0 (SubObject_004758A0).)
+extern void __thiscall ext_00474EE0(void* self);
+// Known callee 0x005CE940: ForwardFieldAC_ToSubobjectVirtualSlot1 (Forwards the dword at this+0xAC to virtual slot 1 of the subobject at this+0x30.)
+extern void __thiscall ext_005CE940(void* self);
+// Known callee 0x005C8560: Unknown::relayRelinkWithDefaults_5C8560 (Relays a relink call through self->+0x16C, resolving default payload/id arguments when omitted.)
+extern void __thiscall ext_005C8560(void* self, int32_t a, int32_t b);
+// Known callee 0x00673C20: sub_00673C20 (Auto-lifted identical-shape clone of 0x00667030 (advanceCursorSkipFlagged).)
+extern void __thiscall ext_00673C20(void* self);
+// Known callee 0x005CE920: sub_005CE920 (Auto-lifted identical-shape clone of 0x005B72E0 (Unknown::ForwardToSubobject158).)
+extern void __thiscall ext_005CE920(void* self);
+// Known callee 0x00662400: sub_00662400 (Auto-lifted identical-shape clone of 0x006622F0 (SubObject4C::forwardValue).)
+extern void __thiscall ext_00662400(void* self, void* arg);
+extern void __thiscall ext_005C3760(void* self);
+extern void __thiscall ext_006622D0(void* self, void* arg);
+// MSVC iterator-debug _invalid_parameter_noinfo slot; only referenced by the
+// debug-only container checks, which are omitted here.
+extern int mem_00925134;
+
+static inline void* as_ptr(int32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(v)));
+}
+
+// @name Unknown::advancePhasedChildList_5BE9F0
+// @class Unknown
+// @summary Resumes a 3-phase state machine (state at +0x184: 5 -> 4 -> 2 -> 0) up to the phase given by the first stack arg, running per-child list walks over the list whose head pointer is at +0x160.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x154 int32_t field_0x154
+// @field Unknown +0x158 void* field_0x158
+// @field Unknown +0x15c void* field_0x15c
+// @field Unknown +0x160 void* field_0x160
+// @field Unknown +0x184 int32_t field_0x184
+void fn_005BE9F0(void* self, int32_t stop, void* arg) {
+    (void)&mem_00925134;
+    uint8_t* me = static_cast<uint8_t*>(self);
+    int32_t state = lift_field<int32_t>(self, 0x184);
+
+    // Resume phase from the saved state. Only 2, 4 and 5 are written in this
+    // function; 3 and 6 mapping is an inference (see summary).
+    int phase;
+    switch (state) {
+        case 2: case 3: phase = 2; break;
+        case 4:         phase = 4; break;
+        case 5: case 6: phase = 5; break;
+        default:        return;
+    }
+
+    if (phase >= 5) {
+        lift_field<int32_t>(self, 0x184) = 5;
+        if (stop == 5) return;
+        ext_004758C0(as_ptr(ext_0046F7F0(me + 0x154)));
+        void* child = lift_field<void*>(self, 0x158);
+        if (child) ext_005CE930(child);
+        phase = 4;
+    }
+
+    if (phase >= 4) {
+        lift_field<int32_t>(self, 0x184) = 4;
+        if (stop == 4) return;
+        ext_00474EE0(as_ptr(ext_0046F7F0(me + 0x154)));
+        void* child = lift_field<void*>(self, 0x158);
+        if (child) {
+            ext_005CE940(child);
+
+            // Walk the list at +0x160; for each node call vtable slot 5 of the
+            // embedded object at +0x04, then relink through node->+0x28.
+            void* head = lift_field<void*>(self, 0x160);
+            void* iter[2] = { me + 0x15c, *static_cast<void**>(head) };
+            void** vtbl = lift_field<void**>(self, 0x4);
+            auto vcall = reinterpret_cast<int32_t (*)(void*, void*, int32_t)>(vtbl[5]);
+            while (iter[1] != head) {
+                void* node = iter[1];
+                int32_t r = vcall(me + 0x4, arg, 0);
+                ext_005C8560(lift_field<void*>(node, 0x28), 0, r);
+                ext_00673C20(iter);
+            }
+            ext_005CE920(lift_field<void*>(self, 0x158));
+        }
+        phase = 2;
+    }
+
+    // Phase 2 (always reached from the phases above or from a resumed state 2/3).
+    lift_field<int32_t>(self, 0x184) = 2;
+    {
+        void* head = lift_field<void*>(self, 0x160);
+        void* iter[2] = { me + 0x15c, *static_cast<void**>(head) };
+        if (stop == 2) {
+            while (iter[1] != head) {
+                void* node = iter[1];
+                void* payload = lift_field<void*>(node, 0x28);
+                void* p = payload ? static_cast<uint8_t*>(payload) + 0x154 : nullptr;
+                ext_00662400(arg, p);
+                ext_00673C20(iter);
+            }
+            return;
+        }
+        while (iter[1] != head) {
+            void* node = iter[1];
+            ext_005C3760(lift_field<void*>(node, 0x28));
+            void* payload = lift_field<void*>(node, 0x28);
+            void* p = payload ? static_cast<uint8_t*>(payload) + 0x154 : nullptr;
+            ext_006622D0(arg, p);
+            ext_00673C20(iter);
+        }
+    }
+    lift_field<int32_t>(self, 0x184) = 0;
+}
+} // namespace lift_005BE9F0
