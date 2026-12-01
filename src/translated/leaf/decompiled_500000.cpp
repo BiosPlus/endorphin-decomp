@@ -11333,3 +11333,128 @@ void __thiscall fn_00501680(void* self, [[maybe_unused]] std::uint32_t hiddenArg
     }
 }
 } // namespace lift_00501680
+
+// [0x00506FE0]
+namespace lift_00506FE0 {
+// @name Unknown::insertCopiesOfElement68
+// @class Unknown
+// @summary Inserts `count` copies of the 0x68-byte element at *value before pos in a begin/end/cap vector, reallocating with geometric growth when capacity is short; throws if the result would exceed max size.
+// @field Unknown +0x04 std::uint8_t* begin
+// @field Unknown +0x08 std::uint8_t* end
+// @field Unknown +0x0C std::uint8_t* capEnd
+
+// Callee declarations (ABI as observed at each call site in the original asm).
+void* ext_005060F0(void* self, const void* src);                                  // element copy-ctor (sets vtable)
+void __thiscall ext_00405FB0(void* self);                                         // throwErrorFromLiteral (throws)
+std::int32_t __thiscall ext_00504990(void* self);                                 // current size
+void* ext_00486EA0(std::uint32_t count, std::uint32_t zero);                      // allocate count*0x68 bytes
+std::uint8_t* ext_005063B0(std::uint8_t* first, std::uint8_t* last, std::uint8_t* dest,
+                          void* self, std::uint32_t argA, std::uint32_t argB);   // copy-construct range, returns end
+std::uint8_t* __stdcall ext_00506810(std::uint8_t* base, std::uint32_t index,
+                                    const void* arg2);                           // fill `index` copies, returns end
+void __thiscall ext_00536290(void* self, std::uint8_t* first, std::uint8_t* last); // destroy range
+void ext_006A5C5C(void* p);                                                       // operator delete
+std::uint8_t* __thiscall ext_00506D10(void* self, std::uint8_t* first,
+                                     std::uint8_t* last, std::uint8_t* out);     // range copy-construct
+void ext_00506570(std::uint8_t* first, std::uint8_t* last, const void* src);      // copy-assign range
+std::uint32_t ext_00506900(std::uint32_t begin, std::uint32_t end, std::uint32_t value); // relocate range
+void __fastcall ext_005149F0(void* self);                                        // element destructor
+
+namespace {
+void insertCopiesImpl(void* self, std::uint8_t* pos, std::uint32_t count, std::uint8_t* tmp) {
+    constexpr std::uint32_t kMaxElements = 0x02762762u;
+    constexpr std::uint32_t kElemSize = 0x68u;
+
+    auto elemCount = [](const std::uint8_t* from, const std::uint8_t* to) -> std::uint32_t {
+        return static_cast<std::uint32_t>((to - from) / static_cast<std::ptrdiff_t>(kElemSize));
+    };
+
+    std::uint8_t* const vecBegin = lift_field<std::uint8_t*>(self, 0x04);
+    std::uint8_t* const vecEnd   = lift_field<std::uint8_t*>(self, 0x08);
+    std::uint8_t* const vecCap   = lift_field<std::uint8_t*>(self, 0x0C);
+
+    if (count == 0) {
+        return;
+    }
+
+    const std::uint32_t capCount = vecBegin ? elemCount(vecBegin, vecCap) : 0u;
+    const std::uint32_t oldSize  = vecBegin ? elemCount(vecBegin, vecEnd) : 0u;
+    if (kMaxElements - oldSize < count) {
+        ext_00405FB0(nullptr);   // throws length error
+    }
+    const std::uint32_t newSize = oldSize + count;
+
+    if (capCount < newSize) {
+        // Geometric growth: cap + cap/2, saturating to 0 on overflow.
+        const std::uint32_t half = capCount >> 1;
+        std::uint32_t newCap = (kMaxElements - half < capCount) ? 0u : capCount + half;
+        if (newCap < newSize) {
+            newCap = static_cast<std::uint32_t>(ext_00504990(self)) + count;
+        }
+
+        std::uint8_t* const newBase = static_cast<std::uint8_t*>(ext_00486EA0(newCap, 0));
+        std::uint8_t* lastEnd = newBase;
+        try {
+            // Prefix [begin, pos) -> new storage.
+            std::uint8_t* const prefixEnd = ext_005063B0(vecBegin, pos, newBase, self, count, 0);
+            lastEnd = prefixEnd;
+            // Fill `count` copies of the temporary.
+            std::uint8_t* const afterFill = ext_00506810(prefixEnd, count, tmp);
+            lastEnd = afterFill;
+            // Suffix [pos, end) -> after the inserted run.
+            ext_005063B0(pos, vecEnd, afterFill, self, count, 0);
+        } catch (...) {
+            ext_00536290(self, newBase, lastEnd);
+            ext_006A5C5C(newBase);
+            throw;
+        }
+
+        if (vecBegin) {
+            ext_00536290(self, vecBegin, vecEnd);
+            ext_006A5C5C(vecBegin);
+        }
+
+        lift_field<std::uint8_t*>(self, 0x04) = newBase;
+        lift_field<std::uint8_t*>(self, 0x08) = newBase + static_cast<std::ptrdiff_t>(newSize) * kElemSize;
+        lift_field<std::uint8_t*>(self, 0x0C) = newBase + static_cast<std::ptrdiff_t>(newCap) * kElemSize;
+        return;
+    }
+
+    // Enough capacity: insert in place.
+    std::uint8_t* const curEnd = vecEnd;
+    const std::uint32_t tailCount = elemCount(pos, curEnd);
+    const std::uint32_t delta = count * kElemSize;
+
+    if (tailCount >= count) {
+        // Shift the tail up by `count` elements, then assign the run.
+        std::uint8_t* const newEnd = ext_00506D10(self, curEnd - delta, curEnd, curEnd);
+        lift_field<std::uint8_t*>(self, 0x08) = newEnd;
+        ext_00506900(static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(pos)),
+                    static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(curEnd - delta)),
+                    static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(curEnd)));
+        ext_00506570(pos, pos + delta, tmp);
+    } else {
+        // Tail shorter than the run: construct the moved tail and the new copies past the end.
+        ext_00506D10(self, pos, curEnd, pos + delta);
+        const std::uint32_t remaining = count - tailCount;
+        ext_00506810(curEnd, remaining, tmp);
+        lift_field<std::uint8_t*>(self, 0x08) = curEnd + delta;
+        ext_00506570(pos, curEnd, tmp);
+    }
+}
+}  // namespace
+
+void __thiscall fn_00506FE0(void* self, [[maybe_unused]] std::uint32_t hiddenArg0,
+                            std::uint8_t* pos, std::uint32_t count, const void* value) {
+    // Temporary copy of *value (0x68 bytes), destroyed on every exit path.
+    alignas(4) std::uint8_t tmp[0x68];
+    ext_005060F0(tmp, value);
+    try {
+        insertCopiesImpl(self, pos, count, tmp);
+    } catch (...) {
+        ext_005149F0(tmp);
+        throw;
+    }
+    ext_005149F0(tmp);
+}
+} // namespace lift_00506FE0
