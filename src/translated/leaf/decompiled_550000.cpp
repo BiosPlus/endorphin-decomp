@@ -11011,3 +11011,42 @@ void* __thiscall fn_00555AB0(void* self, void* arg0, float* targetVec, float sca
     return node;
 }
 } // namespace lift_00555AB0
+
+// [0x00556840] sub_00556840 (146 bytes)
+namespace lift_00556840 {
+// Known callee 0x006A7250: thunk_MSVCR80__CIsqrt (IAT jump thunk forwarding to MSVCR80!_CIsqrt.)
+extern void ext_006A7250(void);
+// Callee 0x0067B7F0: sub_0067B7F0 (100 bytes, unlifted; thiscall, ecx = float[3] to normalize in place)
+extern void ext_0067B7F0(void* self);
+// Known callee 0x00555AB0: sub_00555AB0 (Aligns an object to a target vector, creates mass/collision nodes, and configures inertial and collision geometry.)
+extern void* ext_00555AB0(void* self, void* arg0, float* targetVec, float scale, int mode);
+extern int mem_0094CE80;
+
+// @name Unknown::alignToVector_00556840
+// @class Unknown
+// @summary Normalizes a float3 direction (falling back to +X when its length is near zero) and forwards it with the length to sub_00555AB0.
+void* __thiscall fn_00556840(void* self, void* unusedArg, float* src, int mode) {
+    (void)unusedArg;
+
+    const float x = src[0];
+    const float y = src[1];
+    const float z = src[2];
+
+    // sqrt(x*x + y*y + z*z); original calls the CRT sqrt thunk (fn_006A7250) on the x87 stack.
+    const float len = std::sqrt(x * x + y * y + z * z);
+
+    float epsilon;
+    std::memcpy(&epsilon, &mem_0094CE80, sizeof epsilon);
+
+    float dir[3] = {x, y, z};
+    if (epsilon <= len) {
+        ext_0067B7F0(dir);
+    } else {
+        dir[0] = 1.0f;
+        dir[1] = 0.0f;
+        dir[2] = 0.0f;
+    }
+
+    return ext_00555AB0(self, src, dir, len, mode);
+}
+} // namespace lift_00556840
