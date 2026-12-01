@@ -8022,3 +8022,161 @@ bool __thiscall fn_0069DA50(void* self, char** cursor, uint32_t lineNumber) {
     return true;
 }
 } // namespace lift_0069DA50
+
+// [0x00693820] sub_00693820 (1040 bytes)
+namespace lift_00693820 {
+// Known callee 0x0067B7F0: thiscall (self in ecx) on a float[3]; returns pointer to a float[3] result.
+extern float* ext_0067B7F0(void* self);
+// Known callee 0x006A6DE0: _ftol2_sse (double -> int32 truncation; value comes from the FPU stack in asm).
+extern int32_t ext_006A6DE0(double v);
+
+// Constants read from .rdata (real data reads, so kept as mem_ references).
+extern int mem_0098F398;  // .rdata double 1e-06
+extern int mem_00993838;  // .rdata float 0.0 (u32 0x00000000)
+extern int mem_0092C510;  // .rdata double 2
+extern int mem_00955090;  // .rdata double 6.2831854820251465
+extern int mem_0093F7B8;  // .rdata float -1 (u32 0xBF800000)
+extern int mem_0098F380;  // .rdata double 6.283185307179586
+
+// Length of a float[3] computed in double precision (x87 intermediate), result stored as float.
+static inline float len3f(float x, float y, float z) {
+    const double x64 = x, y64 = y, z64 = z;
+    return static_cast<float>(std::sqrt(x64 * x64 + y64 * y64 + z64 * z64));
+}
+
+// @name unwrapRotationVector_00693820
+// @class RotVecUnwrapState (state struct passed as arg3)
+// @summary Converts input vector a into a rotation vector out = (|a| + 2*pi*turns) * axis, where the axis is a/|a| (or a fallback axis from 0x67B7F0 when |a| < 1e-6), and turns is re-selected from the stored history; updates the state's axis/input history and turn count.
+// @field RotVecUnwrapState +0x00 float axisPrev2_x
+// @field RotVecUnwrapState +0x04 float axisPrev2_y
+// @field RotVecUnwrapState +0x08 float axisPrev2_z
+// @field RotVecUnwrapState +0x0C float axisPrev1_x
+// @field RotVecUnwrapState +0x10 float axisPrev1_y
+// @field RotVecUnwrapState +0x14 float axisPrev1_z
+// @field RotVecUnwrapState +0x18 float inputPrev_x
+// @field RotVecUnwrapState +0x1C float inputPrev_y
+// @field RotVecUnwrapState +0x20 float inputPrev_z
+// @field RotVecUnwrapState +0x24 int32_t turnCount
+void fn_00693820(const float* a, float* out, void* s) {
+    const double kEps    = *reinterpret_cast<const double*>(&mem_0098F398);
+    const float  kZero   = *reinterpret_cast<const float*>(&mem_00993838);
+    const double kTwo    = *reinterpret_cast<const double*>(&mem_0092C510);
+    const double kTwoPiA = *reinterpret_cast<const double*>(&mem_00955090);
+    const float  kNegOne = *reinterpret_cast<const float*>(&mem_0093F7B8);
+    const double kTwoPiB = *reinterpret_cast<const double*>(&mem_0098F380);
+
+    // 0x0C: lenA = |a|
+    const float lenA = len3f(a[0], a[1], a[2]);
+
+    // 0x18..0x20: axis R
+    float R[3];
+    if (static_cast<double>(lenA) < kEps) {
+        // 0x693863: degenerate input; build a vector from state history
+        // dot = V . W, V = axisPrev2, W = axisPrev1
+        const double dd =
+            static_cast<double>(lift_field<float>(s, 0x10)) * lift_field<float>(s, 0x04) +
+            static_cast<double>(lift_field<float>(s, 0x0C)) * lift_field<float>(s, 0x00);
+        const float dot = static_cast<float>(dd + static_cast<double>(lift_field<float>(s, 0x14)) * lift_field<float>(s, 0x08));
+
+        // 0x30/0x34/0x38: 2*W
+        const float t30 = static_cast<float>(kTwo * lift_field<float>(s, 0x0C));
+        const float t34 = static_cast<float>(kTwo * lift_field<float>(s, 0x10));
+        const float t38 = static_cast<float>(kTwo * lift_field<float>(s, 0x14));
+
+        float P[3];  // 0x24..0x2c
+        if (dot < kZero) {
+            // 0x6938B4: P = V + 2W
+            P[0] = static_cast<float>(static_cast<double>(lift_field<float>(s, 0x00)) + t30);
+            P[1] = static_cast<float>(static_cast<double>(lift_field<float>(s, 0x04)) + t34);
+            P[2] = static_cast<float>(static_cast<double>(lift_field<float>(s, 0x08)) + t38);
+        } else {
+            // 0x6938EB: P = 2W - V
+            P[0] = static_cast<float>(static_cast<double>(t30) - lift_field<float>(s, 0x00));
+            P[1] = static_cast<float>(static_cast<double>(t34) - lift_field<float>(s, 0x04));
+            P[2] = static_cast<float>(static_cast<double>(t38) - lift_field<float>(s, 0x08));
+        }
+        const float* r = ext_0067B7F0(P);
+        R[0] = r[0];
+        R[1] = r[1];
+        R[2] = r[2];
+    } else {
+        // 0x693909: normal path, R = a / |a|
+        const float inv = static_cast<float>(1.0 / static_cast<double>(lenA));  // 0x40
+        R[0] = static_cast<float>(static_cast<double>(a[0]) * inv);
+        R[1] = static_cast<float>(static_cast<double>(a[1]) * inv);
+        R[2] = static_cast<float>(static_cast<double>(inv) * a[2]);
+    }
+
+    // 0x24..0x2c: D = U - a, where U = inputPrev (state 0x18..0x20)
+    float U[3];
+    float D[3];
+    for (int i = 0; i < 3; ++i) {
+        U[i] = lift_field<float>(s, 0x18 + 4 * i);
+        D[i] = static_cast<float>(static_cast<double>(U[i]) - a[i]);
+    }
+    const float lenD = len3f(D[0], D[1], D[2]);  // 0x10
+
+    // 0x30/0x34/0x38: T = 2*pi(A) * R
+    float T[3];
+    for (int i = 0; i < 3; ++i) {
+        T[i] = static_cast<float>(static_cast<double>(R[i]) * kTwoPiA);
+    }
+
+    // 0x24..0x2c: Q = a + T ; 0x30..0x38: E = U - Q
+    float Q[3];
+    float E[3];
+    for (int i = 0; i < 3; ++i) {
+        Q[i] = static_cast<float>(static_cast<double>(a[i]) + T[i]);
+        E[i] = static_cast<float>(static_cast<double>(U[i]) - Q[i]);
+    }
+    const float lenE = len3f(E[0], E[1], E[2]);  // 0x14
+
+    // 0x24..0x2c: Q2 = a - T ; E2 = U - Q2
+    float Q2[3];
+    float E2[3];
+    for (int i = 0; i < 3; ++i) {
+        Q2[i] = static_cast<float>(static_cast<double>(a[i]) - T[i]);
+        E2[i] = static_cast<float>(static_cast<double>(U[i]) - Q2[i]);
+    }
+    const float lenE2 = len3f(E2[0], E2[1], E2[2]);  // 0x40
+
+    // Select turn adjustment sel in {-1, 0, +1} (0x40)
+    const double e = lenE;
+    const double d = lenD;
+    const double f = lenE2;
+    float sel;
+    if (e > d && f > d) {
+        sel = 0.0f;  // 0x693B59 -> fldz
+    } else if (!(d > e)) {
+        sel = kNegOne;  // 0x693B7B
+    } else {
+        sel = (e < f) ? 1.0f : kNegOne;  // 0x693B7F / fld1
+    }
+
+    // Turn count n = trunc(turns +/- sel) (sub_006A6DE0 is _ftol2_sse, i.e. truncation)
+    const int32_t nIn = lift_field<int32_t>(s, 0x24);
+    const double biased = (nIn >= 0) ? static_cast<double>(nIn) + sel
+                                     : static_cast<double>(nIn) - sel;
+    const int32_t n = ext_006A6DE0(biased);
+
+    // State update (asm order)
+    lift_field<int32_t>(s, 0x24) = n;
+    lift_field<float>(s, 0x00) = lift_field<float>(s, 0x0C);
+    lift_field<float>(s, 0x04) = lift_field<float>(s, 0x10);
+    lift_field<float>(s, 0x08) = lift_field<float>(s, 0x14);
+    lift_field<float>(s, 0x0C) = R[0];
+    lift_field<float>(s, 0x10) = R[1];
+    lift_field<float>(s, 0x14) = R[2];
+    lift_field<float>(s, 0x18) = a[0];
+    lift_field<float>(s, 0x1C) = a[1];
+    lift_field<float>(s, 0x20) = a[2];
+
+    // 0x40: G = n*2*pi + |a|
+    const float G = static_cast<float>(static_cast<double>(n) * kTwoPiB + static_cast<double>(lenA));
+
+    // out = G * R
+    out[0] = static_cast<float>(static_cast<double>(G) * R[0]);
+    out[1] = static_cast<float>(static_cast<double>(G) * R[1]);
+    out[2] = static_cast<float>(static_cast<double>(G) * R[2]);
+}
+} // namespace lift_00693820
