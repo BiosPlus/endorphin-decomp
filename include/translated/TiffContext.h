@@ -8,7 +8,8 @@
 // Recovered field layout for TiffContext:
 namespace lifted_layout {
 struct TiffContext_Fields {
-    // +0x0   uint32_t                 field_0x00  (evidence: 0x007B06F0, 0x007BAA40)
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x007B06F0, 0x007BAA40) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 tif_name  (evidence: 0x007BD7D0) // CONFLICT: multiple definitions at +0x0
     // +0xC   uint8_t                  flags  (evidence: 0x007B06F0, 0x007BAA40)
     // +0xD   uint8_t                  flagsHi  (evidence: 0x007B06F0)
     // +0x150 uint16_t                 byte_order  (evidence: 0x007B0A40) // CONFLICT: multiple definitions at +0x150
@@ -16,6 +17,10 @@ struct TiffContext_Fields {
     // +0x15C uint32_t*                shift_table  (evidence: 0x007B0A40)
     // +0x160 uint32_t*                mask_table  (evidence: 0x007B0A40)
     // +0x174 uint32_t                 dataOffset  (evidence: 0x007BAA40)
+    // +0x1CC uint8_t*                 tif_data  (evidence: 0x007BD7D0)
+    // +0x1D8 uint32_t                 tif_rawdata  (evidence: 0x007BD7D0)
+    // +0x1DC uint32_t                 tif_rawdatasize  (evidence: 0x007BD7D0)
+    // +0x1E4 uint32_t                 tif_rawcc  (evidence: 0x007BD7D0)
     // +0x1E8 uint32_t                 field_0x1e8  (evidence: 0x007B06F0)
     // +0x1EC uint32_t                 field_0x1ec  (evidence: 0x007B06F0)
     // +0x1F8 uint32_t                 clientData  (evidence: 0x007B06F0, 0x007BAA40)

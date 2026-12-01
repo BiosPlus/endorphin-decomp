@@ -8963,3 +8963,62 @@ uint32_t fn_007B16E0(void* ctx, void* entry) {
     return result;
 }
 } // namespace lift_007B16E0
+
+// [0x007BD7D0]
+namespace lift_007BD7D0 {
+extern int32_t ext_007C1B00(void* strm_ptr, int32_t flush);
+extern uint32_t ext_0079B850(void* a1);
+extern void ext_0079B140(uint32_t a1, uint32_t a2, ...);
+
+extern uint32_t mem_00AB22C4;
+extern uint32_t mem_00999BAC;
+
+// @name ZIPEncode
+// @summary Compresses input data into a zlib stream, flushing the output buffer as needed and reporting encoder errors.
+// @field TiffContext +0x00 uint32_t tif_name
+// @field TiffContext +0x1cc uint8_t* tif_data
+// @field TiffContext +0x1d8 uint32_t tif_rawdata
+// @field TiffContext +0x1dc uint32_t tif_rawdatasize
+// @field TiffContext +0x1e4 uint32_t tif_rawcc
+// @field ZipState +0x30 uint32_t next_in
+// @field ZipState +0x34 uint32_t avail_in
+// @field ZipState +0x3c uint32_t next_out
+// @field ZipState +0x40 uint32_t avail_out
+// @field ZipState +0x48 uint32_t msg
+extern uint32_t fn_007BD7D0(void* a1, uint32_t a2, uint32_t a3) {
+    uint8_t* tif = static_cast<uint8_t*>(a1);
+    uint8_t* sp = *reinterpret_cast<uint8_t**>(tif + 0x1cc);
+    void* strm = sp + 0x30;
+
+    *reinterpret_cast<uint32_t*>(sp + 0x30) = a2;
+    *reinterpret_cast<uint32_t*>(sp + 0x34) = a3;
+
+    if (ext_007C1B00(strm, 0) != 0) {
+        uint32_t msg = *reinterpret_cast<uint32_t*>(sp + 0x48);
+        uint32_t name = *reinterpret_cast<uint32_t*>(tif);
+        ext_0079B140(mem_00999BAC, mem_00AB22C4, name, msg);
+        return 0;
+    }
+
+    while (true) {
+        if (*reinterpret_cast<uint32_t*>(sp + 0x40) == 0) {
+            uint32_t rawdatasize = *reinterpret_cast<uint32_t*>(tif + 0x1dc);
+            *reinterpret_cast<uint32_t*>(tif + 0x1e4) = rawdatasize;
+            ext_0079B850(tif);
+            *reinterpret_cast<uint32_t*>(sp + 0x3c) = *reinterpret_cast<uint32_t*>(tif + 0x1d8);
+            *reinterpret_cast<uint32_t*>(sp + 0x40) = *reinterpret_cast<uint32_t*>(tif + 0x1dc);
+        }
+
+        if (*reinterpret_cast<uint32_t*>(sp + 0x34) == 0) {
+            return 1;
+        }
+
+        if (ext_007C1B00(strm, 0) != 0) {
+            uint32_t msg = *reinterpret_cast<uint32_t*>(sp + 0x48);
+            uint32_t name = *reinterpret_cast<uint32_t*>(tif);
+            ext_0079B140(mem_00999BAC, mem_00AB22C4, name, msg);
+            return 0;
+        }
+    }
+}
+} // namespace lift_007BD7D0
