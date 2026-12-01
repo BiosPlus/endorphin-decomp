@@ -10075,3 +10075,72 @@ void __thiscall fn_00463D70(void* self, void* arg1) {
     ext_00558920(exporter);
 }
 } // namespace lift_00463D70
+
+// [0x0046B010]
+namespace lift_0046B010 {
+// @name sub_0046B010
+// @summary Checks global state, updates selection/reset, pushes animation field to a temporary vector, and forwards to target object vtable.
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x34 uint32_t field_0x34
+// @field Unknown +0x26C uint32_t field_0x26c
+// @field Unknown +0x3B4 uint32_t field_0x3b4
+
+
+extern int32_t __cdecl ext_00594000(void);
+extern uint32_t __thiscall ext_006AD940(void* self);
+extern int __thiscall ext_00492590(void* self);
+extern uint32_t __thiscall ext_00468660(void* self);
+extern void __thiscall ext_004936E0(void* self, uint32_t mode);
+extern uint32_t __thiscall ext_0052F600(void* self);
+extern void __thiscall ext_0041A920(void* self, uint32_t valuePtr);
+extern void __thiscall ext_004A5850(void* self);
+extern void __thiscall ext_004806E0(void* self, uint32_t value);
+extern void __cdecl ext_006A5C5C(uint32_t ptr);
+
+void __thiscall fn_0046B010(void* self, uint32_t mode, uint8_t flag) {
+    int32_t g = ext_00594000();
+    void* obj = (void*)(uintptr_t)lift_field<uint32_t>((void*)(uintptr_t)g, 0x26c);
+    uint32_t sub = ext_006AD940(obj);
+    if (!static_cast<uint8_t>(ext_00492590((void*)(uintptr_t)sub))) {
+        return;
+    }
+
+    uint32_t target = ext_00468660(self);
+    uint32_t* vtable1 = *(uint32_t**)(uintptr_t)target;
+    ((void(__thiscall*)(void*))vtable1[0xd4 / 4])((void*)(uintptr_t)target);
+
+    g = ext_00594000();
+    obj = (void*)(uintptr_t)lift_field<uint32_t>((void*)(uintptr_t)g, 0x26c);
+    sub = ext_006AD940(obj);
+    ext_004936E0((void*)(uintptr_t)sub, mode);
+
+    g = ext_00594000();
+    obj = (void*)(uintptr_t)lift_field<uint32_t>((void*)(uintptr_t)g, 0x26c);
+    sub = ext_006AD940(obj);
+    uint32_t anim = ext_0052F600((void*)(uintptr_t)sub);
+
+    uint32_t p1 = lift_field<uint32_t>(self, 0x14);
+    uint32_t esi = lift_field<uint32_t>((void*)(uintptr_t)p1, 0x34);
+    if (anim == 0 || esi == 0) {
+        return;
+    }
+
+    uint32_t vec[4] = {0, 0, 0, 0};
+    if (flag != 0) {
+        uint32_t val = lift_field<uint32_t>((void*)(uintptr_t)anim, 0x14);
+        ext_0041A920(vec, (uint32_t)(uintptr_t)&val);
+    }
+
+    uint32_t child = lift_field<uint32_t>((void*)(uintptr_t)esi, 0x3b4);
+    ext_004A5850((void*)(uintptr_t)child);
+
+    ext_004806E0((void*)(uintptr_t)esi, anim + 4);
+
+    uint32_t* vtable2 = *(uint32_t**)(uintptr_t)esi;
+    ((void(__thiscall*)(void*, void*, uint32_t))vtable2[0x48 / 4])((void*)(uintptr_t)esi, vec, 0);
+
+    if (vec[1] != 0) {
+        ext_006A5C5C(vec[1]);
+    }
+}
+} // namespace lift_0046B010
