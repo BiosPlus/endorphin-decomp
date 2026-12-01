@@ -5231,3 +5231,107 @@ extern int32_t sub_007D7700(
     return 0;
 }
 } // namespace lift_007D7700
+
+// [0x007DECB0]
+namespace lift_007DECB0 {
+// @name sub_007DECB0
+// @summary Recursively tests bounding boxes and inserts collision/overlap pairs into spatial hash
+// @field struct_a +0x04 void* field_0x04
+// @field struct_a +0x08 void* field_0x08
+// @field struct_a +0x0c int32_t field_0x0c
+// @field struct_a +0x10 void* field_0x10
+// @field struct_a +0x14 void** field_0x14
+// @field struct_a +0x1c int32_t field_0x1c
+// @field struct_a +0x20 uint8_t* field_0x20
+// @field struct_a +0x24 int32_t field_0x24
+// @field struct_a +0x28 int32_t field_0x28
+
+
+    uint32_t ext_007D5AE0(void* p);
+    uint8_t ext_007D5C50(void* pp);
+    void* ext_007C89F0(void* self, int32_t a, int32_t b);
+
+int32_t fn_007DECB0(void* self, uint32_t flags, void* a2, void* a3, void* a4, float a5) {
+    uint8_t* esi = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_007D5AE0(a2)));
+    void* ebx = lift_field<void*>(a2, 0x34);
+
+    float box1_min[3] = {};
+    float box1_max[3] = {};
+    int32_t edx_val = static_cast<int32_t>(static_cast<int16_t>(ext_007D5C50(a4)));
+
+    int32_t count = lift_field<int32_t>(esi, 0x1c);
+    int32_t ebp = 0;
+    uint32_t offset_14 = 0;
+
+    while (ebp < count) {
+        void** arr_14 = lift_field<void**>(esi, 0x14);
+        if (arr_14[ebp] != nullptr) {
+            float box2_min[3] = {};
+            float box2_max[3] = {};
+            if (true) {
+                if (!(box1_min[0] < box2_min[0]) &&
+                    !(box1_min[1] < box2_min[1]) &&
+                    !(box1_min[2] < box2_min[2]) &&
+                    !(box1_max[0] < box2_max[0]) &&
+                    !(box1_max[1] < box2_max[1]) &&
+                    !(box1_max[2] < box2_max[2])) {
+                    void** p_ebx_04 = reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(ebx) + 0x4);
+                    if (*p_ebx_04 == nullptr) {
+                        int32_t idx = lift_field<int32_t>(self, 0x1c);
+                        uint8_t* base_10 = lift_field<uint8_t*>(self, 0x10);
+                        *p_ebx_04 = base_10 + (idx << 6);
+                        void** self_14 = lift_field<void**>(self, 0x14);
+                        self_14[idx] = p_ebx_04;
+                        lift_field<int32_t>(self, 0x1c) = idx + 1;
+                    }
+
+                    uint32_t node_type = (*reinterpret_cast<uint32_t*>(arr_14[ebp])) & 0xff;
+                    if (node_type == 8) {
+                        if (fn_007DECB0(self, flags | 2, ebx, a3, a4, a5) == 0) {
+                            return 0;
+                        }
+                    } else if (edx_val == 8) {
+                        uint32_t new_flags = ((~flags) & 1) | 4;
+                        if (fn_007DECB0(self, new_flags, a3, ebx, a4, a5) == 0) {
+                            return 0;
+                        }
+                    } else {
+                        int32_t idx28 = lift_field<int32_t>(self, 0x28);
+                        if (idx28 >= lift_field<int32_t>(self, 0x24)) {
+                            return 0;
+                        }
+                        uint8_t* entry = lift_field<uint8_t*>(self, 0x20) + (idx28 * 96);
+                        void* self_08 = lift_field<void*>(self, 0x8);
+                        void* elem = ext_007C89F0(self_08, static_cast<int32_t>(node_type), edx_val);
+
+                        uint32_t entry_flags = 0;
+                        if (lift_field<int32_t>(elem, 0xc) == 0) {
+                            lift_field<void*>(entry, 0x48) = ebx;
+                            lift_field<void*>(entry, 0x4c) = a4;
+                            entry_flags = flags | 2;
+                        } else {
+                            lift_field<void*>(entry, 0x48) = a4;
+                            lift_field<void*>(entry, 0x4c) = ebx;
+                            entry_flags = (((flags & 4) | 8) >> 1) | ((~flags) & 1);
+                        }
+
+                        uint16_t h1 = lift_field<uint16_t>(entry, 0x14);
+                        uint16_t h2 = lift_field<uint16_t>(entry, 0x2c);
+                        lift_field<uint32_t>(entry, 0x54) = entry_flags;
+                        int32_t hash_idx = static_cast<int32_t>(h1) * lift_field<int32_t>(self, 0x0c) + static_cast<int32_t>(h2);
+                        void** hash_table = lift_field<void**>(self, 0x04);
+                        lift_field<void*>(entry, 0x58) = hash_table[hash_idx];
+                        hash_table[hash_idx] = entry;
+                        lift_field<int32_t>(self, 0x28) = idx28 + 1;
+                    }
+                }
+            }
+        }
+        offset_14 += 0x40;
+        ebx = lift_field<void*>(ebx, 0x2c);
+        ebp += 1;
+    }
+
+    return 1;
+}
+} // namespace lift_007DECB0
