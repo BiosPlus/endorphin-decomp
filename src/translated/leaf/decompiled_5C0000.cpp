@@ -6048,3 +6048,131 @@ void fn_005C2C30(void* self, uint32_t arg1) {
     }
 }
 } // namespace lift_005C2C30
+
+// [0x005CE560] sub_005CE560 (506 bytes)
+namespace lift_005CE560 {
+// Known callee 0x006404E0: Unknown::createChild_006404E0 (Allocates and constructs a 0x64-byte child object with the given name, registers it via sub_00640240, and returns it.)
+extern void* ext_006404E0(void* self, uint32_t name);
+// Known callee 0x00640110: Unknown::findOrCreateChild_00640110 (Looks up an element by name; if missing, allocates a 0x3c-byte child, appends it to self+0x3c, and returns it.)
+extern void* ext_00640110(void* self, uint32_t name);
+// Known callee 0x00427550: ResetChildAndAssignName (Clears owned objects of this+0x00, then assigns the C string as the child name.)
+extern void ext_00427550(void* self, const char* name);
+// Known callee 0x005B44B0: Unknown::buildChildNameTree_005B44B0 (Resets the named child tree under self and emits per-index float rows.)
+extern void ext_005B44B0(void* self, void* child);
+// Known callee 0x00640390: Unknown::lookupOrCreateNamedEntry_00640390 (Sentinel-free named lookup; allocates and registers an entry when missing.)
+extern void* ext_00640390(void* self, uint32_t name, uint32_t flag);
+// Known callee 0x00640BC0: Unknown::setFloatValue (Formats a float to string and assigns it to a child.)
+extern void ext_00640BC0(void* self, float value);
+// Known callee 0x0067C620: Unknown::createNamedChildAndFeed_0067C620 (Creates a named child and feeds it to the receiver; returns the argument.)
+extern uint32_t ext_0067C620(void* self, void* arg);
+
+extern int mem_00A9EFC8;
+extern int mem_00924FEC;
+extern int mem_00A9F838;
+extern int mem_00924FF0;
+extern int mem_00A9EFC4;
+extern int mem_00A9F5B8;
+extern int mem_00A9F038;
+extern int mem_00A9ED20;
+extern int mem_00A9F03C;
+extern int mem_00A9ED24;
+extern int mem_00A9EF20;
+extern int mem_00A9F348;
+
+// MSVCP80 std::string methods, called through their IAT slots (real indirect calls, as in the asm).
+typedef bool (__thiscall *msvc_string_empty_fn)(void* self);
+typedef const char* (__thiscall *msvc_string_c_str_fn)(void* self);
+
+static inline bool msvc_string_empty(void* s) {
+    auto fn = reinterpret_cast<msvc_string_empty_fn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FEC)));
+    return fn(s);
+}
+
+static inline const char* msvc_string_c_str(void* s) {
+    auto fn = reinterpret_cast<msvc_string_c_str_fn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FF0)));
+    return fn(s);
+}
+
+// True when the three floats at base+off, +4, +8 all compare equal to 0.0f.
+static inline bool float3_all_zero(const void* base, ptrdiff_t off) {
+    return lift_field<float>(base, off) == 0.0f &&
+           lift_field<float>(base, off + 4) == 0.0f &&
+           lift_field<float>(base, off + 8) == 0.0f;
+}
+
+// @name Unknown::buildNamedChildAndFloatRows_005CE560
+// @class Unknown
+// @summary Creates a named child under parent, sets its string name and float rows from this object's fields, and feeds vector fields to named child entries.
+// @field Unknown +0x08 MsvcString name
+// @field Unknown +0x24 uint8_t field_0x24
+// @field Unknown +0x70 float field_0x70
+// @field Unknown +0x74 float field_0x74
+// @field Unknown +0x78 float field_0x78
+// @field Unknown +0x7C float field_0x7C
+// @field Unknown +0x80 float field_0x80
+// @field Unknown +0x84 float field_0x84
+// @field Unknown +0x88 float field_0x88
+// @field Unknown +0x8C float field_0x8C
+// @field Unknown +0x90 float field_0x90
+// @field Unknown +0x94 float field_0x94
+// @field Unknown +0x98 float field_0x98
+// @field Unknown +0x9C float field_0x9C
+// @field Unknown +0xA0 float field_0xA0
+// @field Unknown +0xA4 float field_0xA4
+// @field Unknown +0xA8 float field_0xA8
+void* fn_005CE560(void* self, void* parent) {
+    uint8_t* const edi = static_cast<uint8_t*>(self);
+
+    void* const child = ext_006404E0(parent, static_cast<uint32_t>(mem_00A9EFC8));
+
+    // If the name string is non-empty, (re)assign the child name.
+    if (!msvc_string_empty(edi + 0x08)) {
+        void* tmp = ext_00640110(child, static_cast<uint32_t>(mem_00A9F838));
+        ext_00427550(&tmp, msvc_string_c_str(edi + 0x08));
+    }
+
+    ext_005B44B0(edi + 0x24, child);
+
+    void* const entry = ext_00640390(child, static_cast<uint32_t>(mem_00A9EFC4), 0);
+    void* const row = ext_00640110(entry, static_cast<uint32_t>(mem_00A9F5B8));
+    ext_00640BC0(row, lift_field<float>(edi, 0x70));
+
+    // Vector at +0x74: feed a named entry unless all components are zero.
+    if (!float3_all_zero(edi, 0x74)) {
+        void* const v = ext_00640390(child, static_cast<uint32_t>(mem_00A9F038), 0);
+        ext_0067C620(edi + 0x74, v);
+    }
+
+    // Vector at +0x80.
+    if (!float3_all_zero(edi, 0x80)) {
+        void* const v = ext_00640390(child, static_cast<uint32_t>(mem_00A9ED20), 0);
+        ext_0067C620(edi + 0x80, v);
+    }
+
+    // Scalar at +0x8C.
+    if (!(lift_field<float>(edi, 0x8C) == 0.0f)) {
+        void* const e = ext_00640390(child, static_cast<uint32_t>(mem_00A9F03C), 0);
+        ext_00640BC0(e, lift_field<float>(edi, 0x8C));
+    }
+
+    // Scalar at +0x90.
+    if (!(lift_field<float>(edi, 0x90) == 0.0f)) {
+        void* const e = ext_00640390(child, static_cast<uint32_t>(mem_00A9ED24), 0);
+        ext_00640BC0(e, lift_field<float>(edi, 0x90));
+    }
+
+    // Vector at +0x94.
+    if (!float3_all_zero(edi, 0x94)) {
+        void* const v = ext_00640390(child, static_cast<uint32_t>(mem_00A9EF20), 0);
+        ext_0067C620(edi + 0x94, v);
+    }
+
+    // Vector at +0xA0 (the receiver is the vector itself).
+    if (!float3_all_zero(edi, 0xA0)) {
+        void* const v = ext_00640390(child, static_cast<uint32_t>(mem_00A9F348), 0);
+        ext_0067C620(edi + 0xA0, v);
+    }
+
+    return child;
+}
+} // namespace lift_005CE560
