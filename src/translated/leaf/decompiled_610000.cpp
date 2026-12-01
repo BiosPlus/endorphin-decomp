@@ -3963,3 +3963,46 @@ void* __thiscall sub_0061D2A0(void* self, const void* other) {
     return self;
 }
 } // namespace lift_0061D2A0
+
+// [0x00612CA0] sub_00612CA0 (208 bytes)
+namespace lift_00612CA0 {
+// Known callee 0x005B5BA0: Unknown::copyCtor_005B5BA0 (Copy-constructs from another Unknown: installs vtable, default-constructs the string at +0x28, releases the owned object at +0x0c, then copy-assigns from other.)
+extern void* __thiscall ext_005B5BA0(void* self, const void* other);
+
+// @name Unknown::copyCtor_00612CA0
+// @class Unknown
+// @summary Copy-constructs this object from other: installs vtable 0x00972DDC, copies the word at +0x04 and byte at +0x06, copy-constructs the sub-objects at +0x08 and +0x54 from other, copies the dwords at +0xA0..+0xBC, and returns this.
+// @field Unknown +0x00 uint32_t vtablePtr
+// @field Unknown +0x04 uint16_t field_0x04
+// @field Unknown +0x06 uint8_t field_0x06
+// @field Unknown +0x08 uint8_t field_0x08
+// @field Unknown +0x54 uint8_t field_0x54
+// @field Unknown +0xA0 uint32_t field_0xa0
+// @field Unknown +0xA4 uint32_t field_0xa4
+// @field Unknown +0xA8 uint32_t field_0xa8
+// @field Unknown +0xAC uint32_t field_0xac
+// @field Unknown +0xB0 uint32_t field_0xb0
+// @field Unknown +0xB4 uint32_t field_0xb4
+// @field Unknown +0xB8 uint32_t field_0xb8
+// @field Unknown +0xBC uint32_t field_0xbc
+void* __thiscall fn_00612CA0(void* self, const void* other) {
+    lift_field<uint32_t>(self, 0x00) = 0x00972DDCu;
+
+    lift_field<uint16_t>(self, 0x04) = lift_field<const uint16_t>(other, 0x04);
+    lift_field<uint8_t>(self, 0x06) = lift_field<const uint8_t>(other, 0x06);
+
+    ext_005B5BA0(static_cast<uint8_t*>(self) + 0x08, static_cast<const uint8_t*>(other) + 0x08);
+    ext_005B5BA0(static_cast<uint8_t*>(self) + 0x54, static_cast<const uint8_t*>(other) + 0x54);
+
+    lift_field<uint32_t>(self, 0xA0) = lift_field<const uint32_t>(other, 0xA0);
+    lift_field<uint32_t>(self, 0xA4) = lift_field<const uint32_t>(other, 0xA4);
+    lift_field<uint32_t>(self, 0xA8) = lift_field<const uint32_t>(other, 0xA8);
+    lift_field<uint32_t>(self, 0xAC) = lift_field<const uint32_t>(other, 0xAC);
+    lift_field<uint32_t>(self, 0xB0) = lift_field<const uint32_t>(other, 0xB0);
+    lift_field<uint32_t>(self, 0xB4) = lift_field<const uint32_t>(other, 0xB4);
+    lift_field<uint32_t>(self, 0xB8) = lift_field<const uint32_t>(other, 0xB8);
+    lift_field<uint32_t>(self, 0xBC) = lift_field<const uint32_t>(other, 0xBC);
+
+    return self;
+}
+} // namespace lift_00612CA0
