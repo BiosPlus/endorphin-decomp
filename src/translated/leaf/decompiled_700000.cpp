@@ -9028,3 +9028,97 @@ after_dispatch:
         a7));
 }
 } // namespace lift_00707A90
+
+// [0x007048B0]
+namespace lift_007048B0 {
+struct StrBuf4C {
+    uint8_t data[0x4c];
+};
+
+void* __thiscall ext_00704B20(void* self);
+uint32_t __thiscall ext_00704EB0(void* self);
+bool __thiscall ext_00702360(void* self, const char* s);
+int32_t __thiscall ext_00704FD0(void* self);
+bool __thiscall ext_007023A0(void* self, const char* s);
+void* __thiscall ext_006BADB0(void* self);
+uint32_t __thiscall ext_00703B60(void* self, uint32_t arg);
+void* __thiscall ext_006C31E0(void* self);
+bool __thiscall ext_007008D0(void* self, const char* s);
+int32_t __thiscall ext_007025B0(void* self);
+void* __thiscall ext_006B9D80(void* self, const char* s);
+void* __thiscall ext_006E9210(void* self, StrBuf4C name);
+uint8_t __thiscall ext_006E92B0(void* self, uint32_t arg0);
+uint8_t __thiscall ext_00707A90(
+    void* self, uint32_t a1, uint32_t a2, void* a3, uint32_t a4, void* a5, uint32_t a6, uint32_t a7);
+
+// @name Unknown::onConnectOrSync_007048B0
+// @class Unknown
+// @summary Syncs subobject metadata and registers with a target container on event 5 when arg3 == self, then forwards to ext_00707A90.
+// @field Unknown +0x10 void* items
+// @field Unknown +0x14 int32_t baseIndex
+// @field Unknown +0x18 int32_t count
+uint8_t __thiscall fn_007048B0(
+    void* self, uint32_t a1, uint32_t a2, void* a3, uint32_t a4, void* a5, uint32_t a6, uint32_t a7) {
+    if (a3 == self && a2 == 5) {
+        using GetSubFn = void*(__thiscall*)(void*);
+        using GetKindFn = int32_t(__thiscall*)(void*);
+
+        void** vtbl5 = *reinterpret_cast<void***>(a5);
+        void* esi = reinterpret_cast<GetSubFn>(vtbl5[0x12c / 4])(a5);
+        void** vtblEsi = *reinterpret_cast<void***>(esi);
+        int32_t kind = reinterpret_cast<GetKindFn>(vtblEsi[0x8 / 4])(esi);
+
+        if (kind == 2) {
+            void* sub = ext_00704B20(self);
+            uint32_t v0 = ext_00704EB0(sub);
+            ext_00702360(esi, reinterpret_cast<const char*>(static_cast<uintptr_t>(v0)));
+
+            sub = ext_00704B20(self);
+            int32_t v1 = ext_00704FD0(sub);
+            ext_007023A0(esi, reinterpret_cast<const char*>(static_cast<uintptr_t>(v1)));
+
+            sub = ext_00704B20(self);
+            void* v2 = ext_006BADB0(sub);
+            ext_00703B60(esi, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(v2)));
+        } else if (kind == 1) {
+            esi = ext_006C31E0(esi);
+            if (esi != nullptr) {
+                void* sub = ext_00704B20(self);
+                uint32_t v0 = ext_00704EB0(sub);
+                ext_007008D0(esi, reinterpret_cast<const char*>(static_cast<uintptr_t>(v0)));
+            }
+        }
+
+        bool found = false;
+        int32_t count = lift_field<int32_t>(a5, 0x18);
+        for (int32_t i = 0; i < count && !found; ++i) {
+            int32_t base = lift_field<int32_t>(a5, 0x14);
+            uint8_t* items = lift_field<uint8_t*>(a5, 0x10);
+            uint8_t* entry = items + (base + i) * 12;
+            void* handle = *reinterpret_cast<void**>(entry + 4);
+            void* obj = nullptr;
+            if (handle != nullptr && *reinterpret_cast<uint32_t*>(handle) == *reinterpret_cast<uint32_t*>(entry)) {
+                obj = *reinterpret_cast<void**>(static_cast<uint8_t*>(handle) + 4);
+            }
+
+            void** objVtbl = *reinterpret_cast<void***>(obj);
+            void* target = reinterpret_cast<GetSubFn>(objVtbl[0x12c / 4])(obj);
+            if (target != nullptr) {
+                void* container = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007025B0(target)));
+                void* sub = ext_00704B20(self);
+                void* namePtr = ext_006BADB0(sub);
+
+                StrBuf4C tmp{};
+                ext_006B9D80(&tmp, static_cast<const char*>(namePtr));
+                if (ext_006E9210(container, tmp) == nullptr) {
+                    void* sub2 = ext_00704B20(self);
+                    ext_006E92B0(container, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sub2)));
+                }
+                found = true;
+            }
+        }
+    }
+
+    return ext_00707A90(self, a1, a2, a3, a4, a5, a6, a7);
+}
+} // namespace lift_007048B0

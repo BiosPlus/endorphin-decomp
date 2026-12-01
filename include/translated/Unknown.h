@@ -1198,6 +1198,7 @@ struct Unknown_Fields {
     // +0x10  void*                    forwardTarget  (evidence: 0x004586E0) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t                 grow_extra  (evidence: 0x0085BB40) // CONFLICT: multiple definitions at +0x10
     // +0x10  void*                    helperObj  (evidence: 0x00530820) // CONFLICT: multiple definitions at +0x10
+    // +0x10  void*                    items  (evidence: 0x007048B0) // CONFLICT: multiple definitions at +0x10
     // +0x10  void**                   items  (evidence: 0x006F9F10, 0x0072ADA0, 0x007839F0) // CONFLICT: multiple definitions at +0x10
     // +0x10  DWORD subtable_records (pointer to 16-byte records; first DWORD of each record is the key)  (evidence: 0x0078D510) // CONFLICT: multiple definitions at +0x10
     // +0x10  void*                    list_head_container  (evidence: 0x00666210) // CONFLICT: multiple definitions at +0x10
@@ -1276,6 +1277,7 @@ struct Unknown_Fields {
     // +0x14  float                    a_col1_row1  (evidence: 0x007DEB50) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t                 arg14  (evidence: 0x007DFB60) // CONFLICT: multiple definitions at +0x14
     // +0x14  void**                   arrayData  (evidence: 0x006D4930) // CONFLICT: multiple definitions at +0x14
+    // +0x14  int32_t                  baseIndex  (evidence: 0x007048B0) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t                 castResult  (evidence: 0x004B76A0) // CONFLICT: multiple definitions at +0x14
     // +0x14  void*                    castResult  (evidence: 0x004B4EE0, 0x004BB6C0, 0x00517600, 0x0060ACD0) // CONFLICT: multiple definitions at +0x14
     // +0x14  int32_t*                 cellIndices  (evidence: 0x007F53C0) // CONFLICT: multiple definitions at +0x14
@@ -1449,7 +1451,7 @@ struct Unknown_Fields {
     // +0x18  void*                    chain  (evidence: 0x007839B0) // CONFLICT: multiple definitions at +0x18
     // +0x18  int32_t                  changeCount  (evidence: 0x006CABD0) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t                 children_end  (evidence: 0x00507FA0, 0x00508570) // CONFLICT: multiple definitions at +0x18
-    // +0x18  int32_t                  count  (evidence: 0x00665CA0, 0x006FAB40) // CONFLICT: multiple definitions at +0x18
+    // +0x18  int32_t                  count  (evidence: 0x00665CA0, 0x006FAB40, 0x007048B0) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t                 count  (evidence: 0x00666210) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t                 count_18  (evidence: 0x0078D6B0) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t                 defaultValue  (evidence: 0x0045E690) // CONFLICT: multiple definitions at +0x18
