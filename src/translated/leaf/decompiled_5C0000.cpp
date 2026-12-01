@@ -6216,3 +6216,81 @@ void fn_005CE520(void* self) {
     *reinterpret_cast<void**>(base + 0x6C) = base + 0x04;
 }
 } // namespace lift_005CE520
+
+// [0x005CF150] sub_005CF150 (185 bytes)
+namespace lift_005CF150 {
+// Known callee 0x00661980: setVtable_0093BFB4 (stores vtable 0x0093BFB4 into the first dword of this).
+extern void ext_00661980(void* self);
+// Known callee 0x005B3500: Unknown::ctor_005B3500 (thiscall, returns this).
+extern void* ext_005B3500(void* self);
+// Known callee 0x005CE4F0: sub_005CE4F0 (44B, thiscall, `this` in ecx).
+extern void ext_005CE4F0(void* self);
+// Known callee 0x005CE520: Unknown::initSubobjects_005CE520 (thiscall, `this` in ecx).
+extern void ext_005CE520(void* self);
+// IAT slot holding the MSVCP80 std::basic_string<char> default constructor (thiscall).
+extern int mem_00924FE8;
+
+// @name Unknown::ctor_005CF150
+// @class Unknown
+// @summary Constructor: installs vtables on this and the embedded subobject at +0x04, default-constructs a std::string at +0x08, constructs the subobject at +0x24, zeroes the float block at +0x74..+0xA8, runs sub-initializers, and returns this.
+// @field Unknown +0x00 DWORD field_0x00
+// @field Unknown +0x04 DWORD field_0x04
+// @field Unknown +0x08 void field_0x08
+// @field Unknown +0x24 void field_0x24
+// @field Unknown +0x6c void* field_0x6c
+// @field Unknown +0x74 float field_0x74
+// @field Unknown +0x78 float field_0x78
+// @field Unknown +0x7c float field_0x7c
+// @field Unknown +0x80 float field_0x80
+// @field Unknown +0x84 float field_0x84
+// @field Unknown +0x88 float field_0x88
+// @field Unknown +0x94 float field_0x94
+// @field Unknown +0x98 float field_0x98
+// @field Unknown +0x9c float field_0x9c
+// @field Unknown +0xa0 float field_0xa0
+// @field Unknown +0xa4 float field_0xa4
+// @field Unknown +0xa8 float field_0xa8
+// @field Unknown +0xac DWORD field_0xac
+// @field Unknown +0xb0 DWORD field_0xb0
+void* fn_005CF150(void* self) {
+    // SEH frame push/pop and the unwind-state stores are dropped: they only track
+    // construction progress for exception unwinding.
+    auto* base = static_cast<uint8_t*>(self);
+
+    ext_00661980(self);
+    lift_field<DWORD>(self, 0x04) = 0x963234;
+    lift_field<DWORD>(self, 0x00) = 0x965c7c;
+    lift_field<DWORD>(self, 0x04) = 0x965c70;
+
+    // std::string default ctor via IAT slot, this = self+0x08.
+    auto strCtor = reinterpret_cast<void (*)(void*)>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FE8)));
+    strCtor(base + 0x08);
+
+    ext_005B3500(base + 0x24);
+
+    // Zero the float block (original: fldz + fst/fstp to each slot).
+    lift_field<float>(self, 0x74) = 0.0f;
+    lift_field<float>(self, 0x78) = 0.0f;
+    lift_field<float>(self, 0x7c) = 0.0f;
+    lift_field<float>(self, 0x80) = 0.0f;
+    lift_field<float>(self, 0x84) = 0.0f;
+    lift_field<float>(self, 0x88) = 0.0f;
+    lift_field<float>(self, 0x94) = 0.0f;
+    lift_field<float>(self, 0x98) = 0.0f;
+    lift_field<float>(self, 0x9c) = 0.0f;
+    lift_field<float>(self, 0xa0) = 0.0f;
+    lift_field<float>(self, 0xa4) = 0.0f;
+    lift_field<float>(self, 0xa8) = 0.0f;
+
+    ext_005CE4F0(base + 0x74);
+
+    lift_field<DWORD>(self, 0xac) = 0;
+    ext_005CE520(self);
+
+    lift_field<void*>(self, 0x6c) = base + 0x04;
+    lift_field<DWORD>(self, 0xb0) = 0;
+
+    return self;
+}
+} // namespace lift_005CF150
