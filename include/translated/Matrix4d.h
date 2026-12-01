@@ -8,6 +8,22 @@
 // Recovered field layout for Matrix4d:
 namespace lifted_layout {
 struct Matrix4d_Fields {
-    // +0x0   double[4][4]             m  (evidence: 0x00717AD0)
+    // +0x0   double                   field_0x00  (evidence: 0x00717220) // CONFLICT: multiple definitions at +0x0
+    // +0x0   double[4][4]             m  (evidence: 0x00717AD0) // CONFLICT: multiple definitions at +0x0
+    // +0x8   double                   field_0x08  (evidence: 0x00717220)
+    // +0x10  double                   field_0x10  (evidence: 0x00717220)
+    // +0x18  double                   field_0x18  (evidence: 0x00717220)
+    // +0x20  double                   field_0x20  (evidence: 0x00717220)
+    // +0x28  double                   field_0x28  (evidence: 0x00717220)
+    // +0x30  double                   field_0x30  (evidence: 0x00717220)
+    // +0x38  double                   field_0x38  (evidence: 0x00717220)
+    // +0x40  double                   field_0x40  (evidence: 0x00717220)
+    // +0x48  double                   field_0x48  (evidence: 0x00717220)
+    // +0x50  double                   field_0x50  (evidence: 0x00717220)
+    // +0x58  double                   field_0x58  (evidence: 0x00717220)
+    // +0x60  double                   field_0x60  (evidence: 0x00717220)
+    // +0x68  double                   field_0x68  (evidence: 0x00717220)
+    // +0x70  double                   field_0x70  (evidence: 0x00717220)
+    // +0x78  double                   field_0x78  (evidence: 0x00717220)
 };
 } // namespace lifted_layout

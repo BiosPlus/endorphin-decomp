@@ -7271,3 +7271,97 @@ void* fn_00713F70(void* self, uint32_t arg) {
     return self;
 }
 } // namespace lift_00713F70
+
+// [0x00717220] sub_00717220 (848 bytes)
+namespace lift_00717220 {
+// Known callee 0x006E3690: copyBlock128 (Copies a 128-byte (32 x DWORD) block from src to dst, word by word.)
+extern void ext_006E3690(void* dst, const void* src);
+// Known callee 0x00715C10: Matrix3d::extractScale (Extracts the 3-axis scale vector from a 3x3 double matrix, negating all components if the determinant is negative.)
+extern double* ext_00715C10(double* out, const void* mat);
+// Known callee 0x006C7DB0: matrixToEulerAnglesDeg (Extracts Euler angles (degrees) from the 3x3 block of a row-major 4x4 double matrix: rows 0-2 are orthonormalized, and the angles come from atan2/asin with gimbal-lock handling.)
+extern void ext_006C7DB0(void* out_raw, const void* mat_raw);
+// Known callee 0x006C4440: eulerVecDegreesToMatrix34 (Converts a 3-element X, Y, Z Euler angle vector in degrees into a 3x4 double rotation matrix)
+extern void ext_006C4440(void* out, const void* angles);
+// Known callee 0x006C3FB0: Mat44d::mulAffine (Multiplies two double 4x4 matrices (32-byte row stride) as out = b * a for the 3x3 block and row 3 (translation row), handling out==a aliasing; column 3 is not written.)
+extern void ext_006C3FB0(double* out, const double* a, const double* b);
+// Known callee 0x006C81A0: scaleMatrix3x3Rows (Scales the three 3-element rows (stride 0x20) of a double matrix by a 3-element double vector.)
+extern void* ext_006C81A0(void* dst, const void* src, const void* scale);
+// Known callee 0x006C3F10: copyPartialDwords_006C3F10 (Copies 0x78 bytes worth of selected 32-bit fields from src to dst, skipping gaps (cdecl, void return).)
+extern void ext_006C3F10(void* dst, const void* src);
+
+namespace {
+
+// 4x4 double matrix, row-major, row stride 4 doubles (0x20 bytes).
+inline void mat4_identity(double* m) {
+    for (int i = 0; i < 16; ++i) m[i] = 0.0;
+    m[0] = m[5] = m[10] = m[15] = 1.0;
+}
+
+} // namespace
+
+// @name Matrix4d::rebuildScaledOrientation
+// @class Matrix4d
+// @summary Splits a 4x4 double matrix into scale and Euler rotation parts, rebuilds the rotation with the scale applied, and writes the selected dwords back into self.
+// @field Matrix4d +0x00 double field_0x00
+// @field Matrix4d +0x08 double field_0x08
+// @field Matrix4d +0x10 double field_0x10
+// @field Matrix4d +0x18 double field_0x18
+// @field Matrix4d +0x20 double field_0x20
+// @field Matrix4d +0x28 double field_0x28
+// @field Matrix4d +0x30 double field_0x30
+// @field Matrix4d +0x38 double field_0x38
+// @field Matrix4d +0x40 double field_0x40
+// @field Matrix4d +0x48 double field_0x48
+// @field Matrix4d +0x50 double field_0x50
+// @field Matrix4d +0x58 double field_0x58
+// @field Matrix4d +0x60 double field_0x60
+// @field Matrix4d +0x68 double field_0x68
+// @field Matrix4d +0x70 double field_0x70
+// @field Matrix4d +0x78 double field_0x78
+void fn_00717220(void* self, const void* scale) {
+    double A[16];     // private copy of the matrix
+    double S[3];      // scale vector from extractScale
+    double N[3];      // negated scale
+    double G[16];     // copy of A with the 3x3 rows multiplied by N
+    double e1[3];     // Euler angles (deg) of G
+    double ne1[3];    // negated e1
+    double R1[16];    // rotation built from ne1
+    double P[16];     // R1 applied to G
+    double e2[3];     // Euler angles taken from P
+    double R2[16];    // rotation built from e2
+    double C[16];     // R2 with rows scaled by *scale
+    double out[16];   // composed result written back to self
+
+    // 1. Copy the matrix (128 bytes) and extract its scale.
+    ext_006E3690(A, self);
+    ext_00715C10(S, A);
+    for (int i = 0; i < 3; ++i) N[i] = -S[i];
+
+    // 2. Multiply each 3x3 row of the copy by its negated scale component.
+    for (int i = 0; i < 16; ++i) G[i] = A[i];
+    for (int r = 0; r < 3; ++r)
+        for (int c = 0; c < 3; ++c)
+            G[r * 4 + c] *= N[r];
+
+    // 3. Euler angles of the normalized block, then the inverse rotation.
+    ext_006C7DB0(e1, G);
+    for (int i = 0; i < 3; ++i) ne1[i] = -e1[i];
+    mat4_identity(R1);
+    ext_006C4440(R1, ne1);
+
+    // 4. Compose: P = R1 * G (mulAffine, out = b * a).
+    ext_006C3FB0(P, G, R1);
+
+    // 5. Second Euler extraction from P, rebuilt rotation R2, scaled rows C.
+    e2[0] = P[3];
+    e2[1] = P[7];
+    e2[2] = P[11];
+    mat4_identity(R2);
+    ext_006C4440(R2, e2);
+    ext_006C81A0(C, R2, scale);
+
+    // 6. Write the selected dwords of the result back into self.
+    for (int i = 0; i < 16; ++i) out[i] = C[i];
+    ext_006C3F10(self, out);
+}
+} // namespace lift_00717220
