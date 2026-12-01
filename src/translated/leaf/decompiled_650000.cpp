@@ -8289,3 +8289,42 @@ void* fn_00659530(void* self) {
     return self;
 }
 } // namespace lift_00659530
+
+// [0x00659E40] sub_00659E40 (120 bytes)
+namespace lift_00659E40 {
+// 24-byte element passed by value to Vector24::resize (three doubles, all 0.0).
+struct Val24 {
+    uint8_t bytes[24];
+};
+
+// Known callee 0x00645E20: ConstructDefaultStateObject (Initializes vtable pointers, zeroes integer state, and sets float fields to 1.0f/0.0f defaults (thiscall, no args).)
+extern void ext_00645E20(void* self);
+// Known callee 0x0064CF50: Vector24::resize (Resizes a vector of 24-byte elements to n: grows via ext_0064CC90 (insert n-size copies of val at end) when n > size, erases [begin+n*24, end) via ext_0064CC10 when n < size, no-op when n == size or empty.)
+extern void ext_0064CF50(void* vec, uint32_t n, Val24 val);
+// Known callee 0x00645A00: ZeroDoubleTripleRange (Zeroes the three doubles (+0x00, +0x08, +0x10) of every 24-byte entry in the range [begin, end) held at this+0x10/this+0x14.)
+extern void ext_00645A00(void* self);
+
+// @name Unknown::initStateAndZeroRange_00659E40
+// @class Unknown
+// @summary Runs the default-state constructor, stores three vtable pointers, resizes the 24-byte vector at +0x0C to 0 with a zeroed element, zeroes the double-triple range at this+0x10/0x14, and returns this.
+// @field Unknown +0x00 DWORD field_0x00
+// @field Unknown +0x04 DWORD field_0x04
+// @field Unknown +0x08 DWORD field_0x08
+// @field Unknown +0x0C Vector24 field_0x0C
+void* fn_00659E40(void* self) {
+    ext_00645E20(self);
+
+    // Vtable pointer stores (immediate addresses from .rdata).
+    lift_field<uint32_t>(self, 0x00) = 0x0097DE5C;
+    lift_field<uint32_t>(self, 0x04) = 0x0097DE44;
+    lift_field<uint32_t>(self, 0x08) = 0x0097DE10;
+
+    // Vector24 member at this+0x0C: resize(0, zeroed element).
+    Val24 zero{};
+    void* vec = static_cast<uint8_t*>(self) + 0x0C;
+    ext_0064CF50(vec, 0u, zero);
+
+    ext_00645A00(self);
+    return self;
+}
+} // namespace lift_00659E40
