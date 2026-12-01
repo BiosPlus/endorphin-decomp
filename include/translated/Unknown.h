@@ -1826,6 +1826,7 @@ struct Unknown_Fields {
     // +0x28  int32_t*                 end  (evidence: 0x00677900) // CONFLICT: multiple definitions at +0x28
     // +0x28  uintptr_t                entriesBegin  (evidence: 0x0063F530) // CONFLICT: multiple definitions at +0x28
     // +0x28  uint32_t                 entries_begin  (evidence: 0x0063EC90) // CONFLICT: multiple definitions at +0x28
+    // +0x28  void*                    entries_begin  (evidence: 0x00501F20) // CONFLICT: multiple definitions at +0x28
     // +0x28  uint32_t cursor (0 = needs recompute; written on exit)  (evidence: 0x00796660) // CONFLICT: multiple definitions at +0x28
     // +0x28  void* field_0x28 (std::vector<std::string>; passed to ext_004026E0)  (evidence: 0x0055B720) // CONFLICT: multiple definitions at +0x28
     // +0x28  Unknown field_0x28 (subobject passed to ext_00532770)  (evidence: 0x0052AC70) // CONFLICT: multiple definitions at +0x28
@@ -1914,6 +1915,7 @@ struct Unknown_Fields {
     // +0x2C  DWORD                    entriesBegin  (evidence: 0x00558FE0) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  uintptr_t                entriesEnd  (evidence: 0x0063F530) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  uint32_t                 entries_end  (evidence: 0x0063EC90) // CONFLICT: multiple definitions at +0x2C
+    // +0x2C  void*                    entries_end  (evidence: 0x00501F20) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  uint32_t                 field_0x02c  (evidence: 0x007EFF60, 0x007F0160) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  BYTE                     field_0x2C  (evidence: 0x00556A00) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  DWORD                    field_0x2C  (evidence: 0x004BC800, 0x0063EC10, 0x00660B40) // CONFLICT: multiple definitions at +0x2C
