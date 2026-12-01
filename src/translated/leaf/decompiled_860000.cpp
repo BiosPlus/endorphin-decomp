@@ -4519,3 +4519,47 @@ int32_t sub_008638A0(uint16_t arg1, uint16_t arg2, uint16_t arg3, uint8_t arg4) 
     return 0;
 }
 } // namespace lift_008638A0
+
+// [0x008658B0] sub_008658B0 (176 bytes)
+namespace lift_008658B0 {
+// Known callee 0x0085D530: copyBytesForward (Forward byte-by-byte copy of `count` bytes from src to dst (cdecl, no return value).)
+extern void ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count);
+// Known callee 0x00865470: sendAndReceiveNetworkResponse (Sends a network packet, waits for a matching 62- or 70-byte response, and maps the response status code to mem_00AB98EC.)
+extern int32_t ext_00865470(void);
+extern uint16_t mem_00BC667B;
+extern uint16_t mem_00BC6679;
+extern uint8_t mem_00BC667D[8];
+extern uint8_t mem_00BC6685[8];
+extern uint8_t mem_00BC6396[8];
+extern uint8_t mem_00BC639E[8];
+extern uint32_t mem_00AB98EC;
+
+// @name prepareAndSendNetworkRequest
+// @summary Stages 8-byte payload blocks, sends a request via ext_00865470, and if mem_00AB98EC is zero stages a second pair of blocks.
+void fn_008658B0(const uint8_t* src, const uint8_t* alt) {
+    if (alt != nullptr) {
+        ext_0085D530(mem_00BC667D, src, 8);
+        ext_0085D530(mem_00BC6685, alt, 8);
+        mem_00BC667B = 0x10;
+    } else {
+        ext_0085D530(mem_00BC667D, src, 8);
+        mem_00BC667B = 0x8;
+    }
+    mem_00BC6679 = 0;
+
+    // The asm maps the status (0x18 -> 0x98, 0x19 -> 0x99) into eax, but then
+    // overwrites eax with mem_00AB98EC, so the mapping is dead and omitted.
+    (void)ext_00865470();
+
+    uint32_t status = mem_00AB98EC;
+    mem_00AB98EC = status;
+    if (status != 0) {
+        return;
+    }
+
+    ext_0085D530(mem_00BC6396, src, 8);
+    if (alt != nullptr) {
+        ext_0085D530(mem_00BC639E, alt, 8);
+    }
+}
+} // namespace lift_008658B0
