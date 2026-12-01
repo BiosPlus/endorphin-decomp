@@ -8909,3 +8909,36 @@ void fn_005A13C0(void* self, uint32_t arg0) {
     ext_00624630(lift_field<void*>(self, 0x5ec));
 }
 } // namespace lift_005A13C0
+
+// [0x005A6380]
+namespace lift_005A6380 {
+// @name Unknown::checkModeAction
+// @class Unknown
+// @summary Dispatches on mode (0..9) to return 1, call virtual/predicate checks, or check filtered file names; returns 0 otherwise.
+
+
+uint8_t __fastcall ext_00410420(void* self);
+uint32_t ext_004103F0(void* self);
+uint8_t __thiscall ext_005A6130(void* self);
+
+uint8_t __thiscall fn_005A6380(void* self, uint32_t mode) {
+    switch (mode) {
+        case 0:
+        case 3:
+        case 4:
+        case 8:
+        case 9:
+            return 1;
+        case 1:
+        case 2:
+            return ext_00410420(self);
+        case 5:
+        case 6:
+            return static_cast<uint8_t>(ext_004103F0(self));
+        case 7:
+            return ext_005A6130(self);
+        default:
+            return 0;
+    }
+}
+} // namespace lift_005A6380
