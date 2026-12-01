@@ -1674,3 +1674,67 @@ void fn_007ECDF0(void* eax, void* ecx, void* esi, float** outCursor, float t, fl
     }
 }
 } // namespace lift_007ECDF0
+
+// [0x007ED130] sub_007ED130 (342 bytes)
+namespace lift_007ED130 {
+// Known callee 0x007E4770: NM::Vector3::normalize (Scales the 3-float vector at self to unit length in place; a zero-length vector is left unchanged.)
+extern void ext_007E4770(void* self);
+// Known callee 0x007ECDF0: Unknown::clipCenterRayPairAndEmit_007ECDF0 (Clips six offset rays (center +0x30 +/- A*t, B*t, D*u) against slabs via ext_007FB860/ext_007ECCD0; if none emitted, emits one center-based endpoint chosen by |D.z|^2 thresholds.)
+extern void ext_007ECDF0(void* eax, void* ecx, void* esi, float** outCursor, float t, float u, void* D);
+extern int mem_0099ECA0;   // qword double threshold (read as double at 0x0099ECA0)
+
+// @name Unknown::buildPerpBasisAndClip_007ED130
+// @class Unknown
+// @summary Builds a 2D perpendicular basis from this XY (fallback (0,1,0)/(1,0,0) when |XY|^2 <= threshold), writes G = field_0x38 - |Z|*a5 - |W.z|*a4 to *outP, and if a3 > G clips via ext_007ECDF0 and returns true.
+// @field Unknown +0x20 float field_0x20
+// @field Unknown +0x24 float field_0x24
+// @field Unknown +0x28 float field_0x28
+// @field Unknown +0x38 float field_0x38
+
+bool fn_007ED130(void* eax, float* outP, void* D, float a3, float a4, float a5) {
+    const float X = lift_field<float>(eax, 0x20);
+    const float Y = lift_field<float>(eax, 0x24);
+    const float Z = lift_field<float>(eax, 0x28);
+    const float F = lift_field<float>(eax, 0x38);
+
+    const float s = Y * Y + X * X;
+    const double thr = *reinterpret_cast<const double*>(&mem_0099ECA0);
+
+    float B[3];
+    float W[3];
+    if (static_cast<double>(s) > thr) {
+        // Normalize the XY-perpendicular (Y, -X, 0), then cross with (X, Y, Z).
+        B[0] = Y;
+        B[1] = -X;
+        B[2] = 0.0f;
+        ext_007E4770(B);
+        const float a = B[0];
+        const float b = B[1];
+        const float c = B[2];
+        W[0] = b * Z - c * Y;
+        W[1] = c * X - a * Z;
+        W[2] = a * Y - b * X;
+    } else {
+        B[0] = 0.0f;
+        B[1] = 1.0f;
+        B[2] = 0.0f;
+        W[0] = 1.0f;
+        W[1] = 0.0f;
+        W[2] = 0.0f;
+    }
+
+    const float absZ = std::fabs(Z);
+    const float absW2 = std::fabs(W[2]);
+    const float t1 = absW2 * a4 + absZ * a5;
+    const float G = F - t1;
+    *outP = G;
+
+    if (a3 > G) {
+        ext_007ECDF0(W, B, eax,
+                     reinterpret_cast<float**>(static_cast<char*>(eax) + 0x20),
+                     a5, a4, D);
+        return true;
+    }
+    return false;
+}
+} // namespace lift_007ED130
