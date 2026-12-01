@@ -6,8 +6,10 @@
 #include <cmath>
 #include <cstring>
 #include <bit>
+#include <cstdio>
+#include <cstdlib>
 
-// [0x00751368] sub_00751368 (72 bytes)
+#include <cstdlib>
 namespace lift_00751368 {
 // @name DataBlob::Lookup00751368
 // @summary Static 72-byte lookup table (mostly 0x04 entries, 0x90 padding); not executable code.
@@ -4743,3 +4745,237 @@ void fn_007577E0(void* self, void* arg) {
     ext_007283B0(subobject_plus4(self));
 }
 } // namespace lift_007577E0
+
+// [0x00753720] sub_00753720 (1308 bytes)
+namespace lift_00753720 {
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern uint8_t __thiscall ext_007515F0(void* self, int32_t* outCode, char* outBuf);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void __cdecl ext_006A5C5C(void* ptr);
+// Known callee 0x00782E70: sub_00782E70 (Auto-lifted identical-shape clone of 0x007846D0 (SortedArray::findValue).)
+extern int32_t __thiscall ext_00782E70(void* self, const char* key, int32_t* outIndex);
+// Known callee 0x006D2130: Unknown::InitClampedMin1 (Zeroes fields +0x00, +0x04, +0x10; stores arg2 at +0x0C and max(arg1, 1) (signed) at +0x08.)
+extern void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+// Known callee 0x006D2170: DynamicArray::InsertAt (Inserts an element at the given index (clamped to count), growing the buffer via realloc if needed.)
+extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+// Known callee 0x00754200: ObjLoader::parseElementBlock_00754200 (Parses a 3D element block (vertex, face, or point) from the stream, inserts vertices into the mesh, and appends face indices.)
+extern uint8_t __thiscall ext_00754200(void* self, void* vertices, void* indices, int32_t unk, int32_t color);
+// Known callee 0x006D36F0: Unknown::appendCountedValue_006D36F0 (Calls vtable slot 8 on self to obtain a value; if nonzero, appends it to the DynamicArray embedded at +0x34 (index = current count) and returns the value.)
+extern void* __thiscall ext_006D36F0(void* self);
+// Known callee 0x006D7970: Unknown::ResetSubobjectAndSetCount (Resets the sub-object at this+0x28 (ResetAndFreeBuffer156) and then sets its element count to the stack argument.)
+extern void __thiscall ext_006D7970(void* self, int32_t count);
+// Known callee 0x006D8580: Unknown::getOrCreateEntryAndConfigure_006D8580 (Finds (or creates) the owner's entry, ensures its 0x38-byte child exists, resets its second container, and configures it by mode.)
+extern void __thiscall ext_006D8580(void* self, int32_t mode);
+// Known callee 0x006DEEC0: sub_006DEEC0 (Getter returning int32_t field at offset +0x38.)
+extern int32_t __thiscall ext_006DEEC0(void* self);
+extern void __thiscall ext_007873F0(void* dst, const void* src);
+// Known callee 0x0077FB40: Unknown::setDoubleQuadToOnes (Writes four IEEE-754 doubles of 1.0 (0x3FF0000000000000) at +0x00, +0x08, +0x10, +0x18 and returns self.)
+extern void* __thiscall ext_0077FB40(void* self);
+// Known callee 0x006B9D80: Unknown::initAssignCString_006B9D80 (Zero-initializes the object, assigns the C string argument to it, and returns this.)
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+// Known callee 0x006BA260: Unknown::initFromIntTemp_006BA260 (Builds a local temporary from the int argument, appends it onto this, destroys the temporary, and returns this.)
+extern void* __thiscall ext_006BA260(void* self, int32_t value);
+// Known callee 0x006E7460: sub_006E7460 (Getter returning int32_t field at offset +0x0.)
+extern int32_t __thiscall ext_006E7460(void* self);
+// Known callee 0x006D37E0: Unknown::lookupAndInsertIfFound (Builds a key from arg via sub_006D57D0/sub_006E7460, looks it up through vtable slot +0x34 on this, releases the object at +0x1b8 (vtable slot +8) if non-null, and inserts the found pointer into the DynamicArray at +0x64; returns the found pointer.)
+extern void* __thiscall ext_006D37E0(void* self, int32_t arg);
+// Known callee 0x00754AF0: indexToRgbColor (Converts an integer color index (1..255) into an RGB double[3] triplet.)
+extern void __thiscall ext_00754AF0(void* self, int32_t colorIndex, double* outRgb);
+// Known callee 0x0070C0E0: sub_0070C0E0 (Auto-lifted identical-shape clone of 0x0070C010 (fn_0070C010).)
+extern void __thiscall ext_0070C0E0(void* self, double r, double g, double b, double a);
+// Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk forwarding to sub_006B9970.)
+extern void __thiscall ext_006B9D70(void* self);
+// Known callee 0x006D80A0: sub_006D80A0 (Empty function (returns immediately).)
+extern void __thiscall ext_006D80A0(void* self);
+// Known callee 0x006FDB00: Unknown::addUniqueKey_006FDB00 (Grows self's array to more than n entries, finds or creates the group record for n, rejects duplicate keys, and appends key to the group's array.)
+extern int32_t __thiscall ext_006FDB00(void* self, void* key, int32_t n);
+// Known callee 0x006D7ED0: Unknown::insertAndUpdateChildren_006D7ED0 (Inserts an entry into the DynamicArray at +0x1C4, then ensures both child objects on the owner's entry exist and appends arg1/arg2 to their +0x20/+0x30 arrays.)
+extern void __thiscall ext_006D7ED0(void* self, int32_t arg1, int32_t arg2, int32_t arg3);
+// Known callee 0x006D80B0: Unknown::appendArgAndBumpTail_006D80B0 (Appends arg1 to the owner's DynamicArray at +0x1dc; if arg2 != -1, ensures the owner's child entry exists and records arg2 in it; then increments the 12-byte tail record of the array at +0x1d4.)
+extern void __thiscall ext_006D80B0(void* self, int32_t arg1, int32_t arg2);
+// Known callee 0x006D2160: sub_006D2160 (Pure jump thunk forwarding to sub_006D2250.)
+extern void __thiscall ext_006D2160(void* self);
+
+extern int mem_008BF9AC;
+extern char mem_00AAE640[];
+extern int mem_0092521C;
+extern char mem_00AAE870[];
+extern char mem_00AAD40C[];
+
+// @name ObjLoader::parseDxfPolyline_00753720
+// @class ObjLoader
+// @summary Parses a DXF POLYLINE entity (vertices, faces, layer, color, materials) from the stream and builds a mesh object.
+// @field ObjLoader +0x04 void* targetScene
+// @field ObjLoader +0xfc int32_t nextMaterialId
+// @field ObjLoader +0x128 uint8_t layerColorMap
+// @field ObjLoader +0x13c void* materials[256]
+void* fn_00753720(void* self) {
+    (void)mem_0092521C; // IAT slot for MSVCR80.dll!sscanf
+    char* buf1 = static_cast<char*>(ext_006A5C62(0x4d8));
+    char* layerName = static_cast<char*>(ext_006A5C62(0x4d8));
+
+    int32_t materialHandles[256] = {};
+    int32_t groupCode = 0;
+    int32_t color = 0;
+    int32_t polyFlags = 0;
+    int32_t vertexCount = 0;
+    int32_t faceCount = 0;
+    double elevation = 0.0;
+    void* meshObj = nullptr;
+
+    if (!ext_007515F0(self, &groupCode, buf1)) {
+        ext_006A5C5C(buf1);
+        ext_006A5C5C(layerName);
+        return nullptr;
+    }
+
+    while (true) {
+        switch (groupCode) {
+            case 8:
+                std::strcpy(layerName, buf1);
+                break;
+            case 38:
+                std::sscanf(buf1, mem_00AAE640, &elevation);
+                break;
+            case 62:
+                std::sscanf(buf1, "%d", &color);
+                break;
+            case 70:
+                std::sscanf(buf1, "%d", &polyFlags);
+                break;
+            case 71:
+                std::sscanf(buf1, "%d", &vertexCount);
+                break;
+            case 72:
+                std::sscanf(buf1, "%d", &faceCount);
+                break;
+            default:
+                break;
+        }
+
+        if (groupCode == 0) {
+            break;
+        }
+        if (!ext_007515F0(self, &groupCode, buf1)) {
+            ext_006A5C5C(buf1);
+            ext_006A5C5C(layerName);
+            return nullptr;
+        }
+    }
+
+    if (color == 0) {
+        int32_t found = ext_00782E70(static_cast<uint8_t*>(self) + 0x128, layerName, nullptr);
+        color = found < 0 ? -found : found;
+    }
+
+    struct DynamicArray {
+        int32_t count;
+        int32_t capacity;
+        int32_t elemSize;
+        int32_t growBy;
+        int32_t* data;
+        int32_t inlineBuf[4];
+    };
+
+    DynamicArray vertices{};
+    ext_006D2130(&vertices, vertexCount, 0x20);
+
+    DynamicArray indices{};
+    ext_006D2130(&indices, 0x10, 4);
+
+    int32_t zero = 0;
+    ext_006D2170(&indices, indices.count, &zero);
+    ext_006D2170(&indices, indices.count, &zero);
+
+    if (std::strcmp(buf1, mem_00AAE870) == 0) {
+        while (ext_00754200(self, &vertices, &indices, 0, color) != 0) {
+        }
+
+        if (polyFlags == 9) {
+            int32_t v = 3;
+            ext_006D2170(&indices, indices.count, &v);
+            v = color;
+            ext_006D2170(&indices, indices.count, &v);
+            v = 0;
+            ext_006D2170(&indices, indices.count, &v);
+            v = vertices.count - 1;
+            ext_006D2170(&indices, indices.count, &v);
+            v = 0;
+            ext_006D2170(&indices, indices.count, &v);
+        }
+
+        void* targetScene = lift_field<void*>(self, 0x04);
+        meshObj = ext_006D36F0(targetScene);
+        if (meshObj != nullptr) {
+            ext_006D7970(meshObj, vertices.count);
+            if (indices.data[0] != 0) {
+                ext_006D8580(meshObj, 3);
+            }
+
+            uint8_t* vertBytes = reinterpret_cast<uint8_t*>(vertices.data);
+            for (int32_t i = 0; i < vertices.count; ++i) {
+                int32_t dstBase = ext_006DEEC0(meshObj);
+                ext_007873F0(reinterpret_cast<void*>(static_cast<uintptr_t>(dstBase) + i * 0x20),
+                             vertBytes + i * 0x20);
+            }
+
+            int32_t idxPos = 2;
+            int32_t totalIndices = indices.count;
+            while (idxPos < totalIndices) {
+                int32_t faceVertCount = indices.data[idxPos++];
+                int32_t faceColor = indices.data[idxPos++];
+
+                if (faceColor > 0) {
+                    void** matTable = reinterpret_cast<void**>(static_cast<uint8_t*>(self) + 0x13c);
+                    void** matSlot = &matTable[faceColor];
+                    if (*matSlot == nullptr) {
+                        double colorRgb[4];
+                        ext_0077FB40(colorRgb);
+
+                        uint8_t matName[64];
+                        ext_006B9D80(matName, mem_00AAD40C);
+
+                        int32_t matId = lift_field<int32_t>(self, 0xfc);
+                        lift_field<int32_t>(self, 0xfc) = matId + 1;
+                        ext_006BA260(matName, matId);
+
+                        int32_t key = ext_006E7460(matName);
+                        *matSlot = ext_006D37E0(targetScene, key);
+
+                        ext_00754AF0(self, faceColor, colorRgb);
+                        ext_0070C0E0(*matSlot, colorRgb[0], colorRgb[1], colorRgb[2], colorRgb[3]);
+
+                        ext_006B9D70(matName);
+                        ext_006D80A0(colorRgb);
+                    }
+
+                    void* matPtr = matTable[faceColor];
+                    int32_t matIdx = ext_006FDB00(meshObj, matPtr, 0);
+                    if (matIdx >= 0) {
+                        materialHandles[faceColor] = matIdx;
+                    }
+                }
+
+                ext_006D7ED0(meshObj, materialHandles[faceColor], -1, -1);
+
+                for (int32_t k = 0; k < faceVertCount; ++k) {
+                    ext_006D80B0(meshObj, indices.data[idxPos++], -1);
+                }
+                if (faceVertCount == 2) {
+                    ext_006D80B0(meshObj, indices.data[idxPos - 2], -1);
+                }
+
+                ext_006D80A0(meshObj);
+            }
+        }
+    }
+
+    ext_006A5C5C(buf1);
+    ext_006A5C5C(layerName);
+    ext_006D2160(&indices);
+    ext_006D2160(&vertices);
+
+    return meshObj;
+}
+} // namespace lift_00753720
