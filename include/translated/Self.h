@@ -604,8 +604,12 @@ struct Self_Fields {
     // +0x1B8 uint32_t                 field_0x1B8  (evidence: 0x007C5D30)
     // +0x1BC uint32_t                 field_0x1BC  (evidence: 0x007C5D30)
     // +0x1C0 uint32_t                 field_0x1C0  (evidence: 0x007C5D30)
-    // +0x1C4 uint32_t                 field_0x1C4  (evidence: 0x007C5D30)
-    // +0x1C8 float                    mass  (evidence: 0x007C5D30)
+    // +0x1C4 uint32_t                 field_0x1C4  (evidence: 0x007C5D30) // CONFLICT: multiple definitions at +0x1C4
+    // +0x1C4 uint8_t                  hasFlag1  (evidence: 0x00422270) // CONFLICT: multiple definitions at +0x1C4
+    // +0x1C5 uint8_t                  hasFlag3  (evidence: 0x00422270)
+    // +0x1C6 uint8_t                  hasFlag2  (evidence: 0x00422270)
+    // +0x1C8 float                    mass  (evidence: 0x007C5D30) // CONFLICT: multiple definitions at +0x1C8
+    // +0x1C8 uint8_t[0x1c]            selectedToken  (evidence: 0x00422270) // CONFLICT: multiple definitions at +0x1C8
     // +0x1CC float                    field_0x1CC  (evidence: 0x007C5D30)
     // +0x1D0 float                    field_0x1D0  (evidence: 0x007C5D30)
     // +0x1DC void*                    field_0x1dc  (evidence: 0x0041BE00)

@@ -6350,3 +6350,115 @@ void* fn_0042FFE0(void* self, void* bitmapObj, int32_t mode, void* paletteObj) {
     return newBuf;
 }
 } // namespace lift_0042FFE0
+
+// [0x00422270]
+namespace lift_00422270 {
+// @name parseStringFlagsAndToken
+// @class Self
+// @summary Parses flag substrings from an input std::string, splits tokens, and stores the first non-flag token.
+// @field Self +0x1c4 uint8_t hasFlag1
+// @field Self +0x1c5 uint8_t hasFlag3
+// @field Self +0x1c6 uint8_t hasFlag2
+// @field Self +0x1c8 uint8_t[0x1c] selectedToken
+
+    bool __cdecl ext_00664B20(const void* a, const void* b);
+    uint32_t __cdecl ext_00665570(const void* a1, const void* a2, void* a3);
+    void __cdecl ext_006649D0(void* self);
+    void __cdecl ext_006A5C5C(void* ptr);
+
+    extern uint32_t mem_00924FD4; // MSVCP80!basic_string::operator=(const char*)
+    extern uint32_t mem_00924FE4; // MSVCP80!basic_string::basic_string(const char*)
+    extern uint32_t mem_00924FF4; // MSVCP80!basic_string::~basic_string()
+    extern uint32_t mem_00925134; // MSVCR80!_invalid_parameter_noinfo
+    extern uint32_t mem_00924FB0; // MSVCP80!operator!=(const basic_string&, const basic_string&)
+    extern uint32_t mem_00924FC8; // MSVCP80!operator!=(const basic_string&, const char*)
+    extern uint32_t mem_00924FDC; // MSVCP80!basic_string::operator=(const basic_string&)
+
+void __thiscall fn_00422270(void* self, const void* input_str) {
+    using StrAssignCStr_t = void*(__thiscall*)(void*, const char*);
+    using StrCtorCStr_t = void(__thiscall*)(void*, const char*);
+    using StrDtor_t = void(__thiscall*)(void*);
+    using StrAssign_t = void*(__thiscall*)(void*, const void*);
+    using StrNeqStr_t = bool(__cdecl*)(const void*, const void*);
+    using StrNeqCStr_t = bool(__cdecl*)(const void*, const char*);
+    using InvalidParam_t = void(__cdecl*)();
+
+    auto str_assign_cstr = reinterpret_cast<StrAssignCStr_t>(mem_00924FD4);
+    auto str_ctor_cstr = reinterpret_cast<StrCtorCStr_t>(mem_00924FE4);
+    auto str_dtor = reinterpret_cast<StrDtor_t>(mem_00924FF4);
+    auto str_assign = reinterpret_cast<StrAssign_t>(mem_00924FDC);
+    auto str_neq_str = reinterpret_cast<StrNeqStr_t>(mem_00924FB0);
+    auto str_neq_cstr = reinterpret_cast<StrNeqCStr_t>(mem_00924FC8);
+    auto invalid_param = reinterpret_cast<InvalidParam_t>(mem_00925134);
+
+    lift_field<uint8_t>(self, 0x1c6) = 0;
+    lift_field<uint8_t>(self, 0x1c4) = 0;
+    lift_field<uint8_t>(self, 0x1c5) = 0;
+
+    void* selected_token = static_cast<uint8_t*>(self) + 0x1c8;
+    str_assign_cstr(selected_token, reinterpret_cast<const char*>(0x928b5d));
+
+    uint8_t s1[0x1c];
+    uint8_t s2[0x1c];
+    uint8_t s3[0x1c];
+    uint8_t s4[0x1c];
+    str_ctor_cstr(s1, reinterpret_cast<const char*>(0x92e8e0));
+    str_ctor_cstr(s2, reinterpret_cast<const char*>(0x92e8dc));
+    str_ctor_cstr(s3, reinterpret_cast<const char*>(0x92e8d4));
+    str_ctor_cstr(s4, reinterpret_cast<const char*>(0x92e8cc));
+
+    if (ext_00664B20(input_str, s1)) {
+        lift_field<uint8_t>(self, 0x1c4) = 1;
+    }
+    if (ext_00664B20(input_str, s2)) {
+        lift_field<uint8_t>(self, 0x1c6) = 1;
+    }
+    if (ext_00664B20(input_str, s3)) {
+        lift_field<uint8_t>(self, 0x1c5) = 1;
+    }
+
+    struct {
+        uint32_t alloc;
+        uint32_t begin;
+        uint32_t end;
+        uint32_t cap;
+    } vec = {0, 0, 0, 0};
+
+    uint8_t s_delim[0x1c];
+    str_ctor_cstr(s_delim, reinterpret_cast<const char*>(0x92e8c8));
+    ext_00665570(input_str, s_delim, &vec);
+    str_dtor(s_delim);
+
+    if (vec.begin > vec.end) {
+        invalid_param();
+    }
+
+    for (uint32_t cur = vec.begin; cur != vec.end; cur += 0x1c) {
+        if (cur >= vec.end) {
+            invalid_param();
+        }
+        void* item = reinterpret_cast<void*>(cur);
+        ext_006649D0(item);
+
+        if (str_neq_str(item, s1) &&
+            str_neq_str(item, s2) &&
+            str_neq_str(item, s3) &&
+            str_neq_cstr(item, reinterpret_cast<const char*>(0x92e8c8))) {
+            str_assign(selected_token, item);
+            break;
+        }
+    }
+
+    if (vec.begin != 0) {
+        for (uint32_t cur = vec.begin; cur != vec.end; cur += 0x1c) {
+            str_dtor(reinterpret_cast<void*>(cur));
+        }
+        ext_006A5C5C(reinterpret_cast<void*>(vec.begin));
+    }
+
+    str_dtor(s4);
+    str_dtor(s3);
+    str_dtor(s2);
+    str_dtor(s1);
+}
+} // namespace lift_00422270
