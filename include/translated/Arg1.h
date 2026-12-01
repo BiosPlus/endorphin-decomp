@@ -9,12 +9,14 @@
 namespace lifted_layout {
 struct Arg1_Fields {
     // +0x4   int32_t                  count  (evidence: 0x006E7340) // CONFLICT: multiple definitions at +0x4
-    // +0x4   uint32_t                 field_0x04  (evidence: 0x004B2070, 0x004CB250) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x004B2070, 0x004CB250, 0x0080CCE0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 field_0x4  (evidence: 0x004A3140, 0x004CB250) // CONFLICT: multiple definitions at +0x4
     // +0x4   std::string              key  (evidence: 0x0051DD20) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 typeDescriptor  (evidence: 0x0046E840, 0x004A2AD0, 0x004CB250) // CONFLICT: multiple definitions at +0x4
-    // +0x8   int32_t                  min_count  (evidence: 0x007D5E50)
-    // +0x10  uint8_t                  field_0x10  (evidence: 0x00661740)
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x0080CCE0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   int32_t                  min_count  (evidence: 0x007D5E50) // CONFLICT: multiple definitions at +0x8
+    // +0x10  uint32_t                 field_0x10  (evidence: 0x0080CCE0) // CONFLICT: multiple definitions at +0x10
+    // +0x10  uint8_t                  field_0x10  (evidence: 0x00661740) // CONFLICT: multiple definitions at +0x10
     // +0x14  void**                   items  (evidence: 0x006E7340)
     // +0x18  int32_t                  field_0x18  (evidence: 0x007F0E30)
     // +0x20  float                    field_0x20  (evidence: 0x007F0E30)

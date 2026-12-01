@@ -6314,3 +6314,233 @@ uint32_t fn_00809580(
     return 0;
 }
 } // namespace lift_00809580
+
+// [0x0080CCE0]
+namespace lift_0080CCE0 {
+// @name ReadFieldValue
+// @summary Reads a scalar or array field value from a big-endian stream into a struct field, optionally allocating pointer chains and storing the byte length.
+// @field Arg1 +0x04 uint32_t field_0x04
+// @field Arg1 +0x08 uint32_t field_0x08
+// @field Arg1 +0x10 uint32_t field_0x10
+// @field FieldDesc +0x00 uint8_t field_0x00
+// @field FieldDesc +0x04 uint32_t flags
+// @field FieldDesc +0x28 uint8_t ptrDepth
+// @field FieldDesc +0x2c uint32_t elementCount
+// @field FieldDesc +0x30 uint32_t offset
+// @field FieldDesc +0x34 uint32_t byteSize
+// @field FieldDesc +0x38 uint32_t pointeeByteSize
+// @field FieldDesc +0x4c uint32_t lengthFieldIndex
+
+
+extern uint32_t ext_008596E0(uint32_t size);
+extern uint32_t ext_0080C6D0(uint32_t* arg1, uint32_t n);
+extern uint32_t ext_00859DD0(void* self);
+extern uint32_t ext_0085BE20(void* self, uint32_t count, uint32_t* out_val);
+extern uint32_t ext_0085BDA0(void* self, uint32_t count, int32_t* out);
+extern uint32_t ext_0085BD10(void* stream, uint32_t count, uint64_t* out_val);
+extern uint32_t ext_0085BC30(void* self, uint32_t count, int64_t* out_val);
+extern uint32_t ext_00859E50(void* self);
+extern uint32_t ext_0085BC20(void* self);
+extern void* ext_00859780(void* dst, const void* src, uint32_t n);
+extern void* ext_00859740(void* dst, uint8_t value, uint32_t count);
+extern uint64_t ext_0085BBC0(uint64_t val, uint32_t shift);
+
+uint32_t fn_0080CCE0(void* arg1, void* arg2, uint32_t arg3) {
+    uint8_t* ctx = static_cast<uint8_t*>(arg1);
+    uint32_t fieldIndex = lift_field<uint32_t>(ctx, 0x08);
+    uint8_t* descBase = reinterpret_cast<uint8_t*>(
+        static_cast<uintptr_t>(lift_field<uint32_t>(
+            reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(lift_field<uint32_t>(ctx, 0x04))),
+            0x10)));
+    uint8_t* desc = descBase + fieldIndex * 100;
+    uint32_t basePtr = lift_field<uint32_t>(ctx, 0x10);
+    uint8_t* dst = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(lift_field<uint32_t>(desc, 0x30) + basePtr));
+
+    uint8_t ptrDepth = lift_field<uint8_t>(desc, 0x28);
+    uint32_t allocSize = 0;
+    uint32_t elemSize = 0;
+    uint32_t elemCount = lift_field<uint32_t>(desc, 0x2c);
+
+    if (ptrDepth > 0) {
+        uint32_t pointeeSize = lift_field<uint32_t>(desc, 0x38);
+        allocSize = arg3;
+        elemSize = pointeeSize / elemCount;
+        if ((lift_field<uint32_t>(desc, 0x04) & 0x4000u) == 0) {
+            allocSize = pointeeSize;
+        }
+        uint32_t mem = ext_008596E0(allocSize);
+        if (mem == 0) {
+            return 0x0c;
+        }
+        uint32_t slot = mem;
+        uint32_t rc = ext_0080C6D0(&slot, static_cast<uint32_t>(ptrDepth));
+        if (rc != 0) {
+            return rc;
+        }
+        *reinterpret_cast<uint32_t*>(dst) = slot;
+        dst = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(mem));
+    } else {
+        allocSize = lift_field<uint32_t>(desc, 0x34);
+        elemSize = allocSize / elemCount;
+    }
+
+    uint32_t flags = lift_field<uint32_t>(desc, 0x04);
+    uint8_t kind = lift_field<uint8_t>(desc, 0x00);
+    bool isArray = (elemCount > 1) || ((flags & 0x4000u) != 0 && allocSize > elemSize);
+
+    if (kind < 6 || kind > 8) {
+        if (!isArray) {
+            switch (elemSize) {
+                case 1: {
+                    *dst = static_cast<uint8_t>(ext_00859DD0(arg2));
+                    break;
+                }
+                case 2: {
+                    if ((flags & 0x02u) != 0) {
+                        uint32_t val = 0;
+                        if (ext_0085BE20(arg2, arg3, &val) == 0) {
+                            return 0x20;
+                        }
+                        *reinterpret_cast<uint16_t*>(dst) = static_cast<uint16_t>(val);
+                    } else {
+                        int32_t val = 0;
+                        if (ext_0085BDA0(arg2, arg3, &val) == 0) {
+                            return 0x20;
+                        }
+                        *reinterpret_cast<uint16_t*>(dst) = static_cast<uint16_t>(val);
+                    }
+                    break;
+                }
+                case 4: {
+                    if ((flags & 0x02u) != 0) {
+                        uint32_t val = 0;
+                        if (ext_0085BE20(arg2, arg3, &val) == 0) {
+                            return 0x20;
+                        }
+                        *reinterpret_cast<uint32_t*>(dst) = val;
+                    } else {
+                        int32_t val = 0;
+                        if (ext_0085BDA0(arg2, arg3, &val) == 0) {
+                            return 0x20;
+                        }
+                        *reinterpret_cast<uint32_t*>(dst) = static_cast<uint32_t>(val);
+                    }
+                    break;
+                }
+                case 8: {
+                    if ((flags & 0x02u) != 0) {
+                        uint64_t val = 0;
+                        if (ext_0085BD10(arg2, arg3, &val) == 0) {
+                            return 0x20;
+                        }
+                        *reinterpret_cast<uint64_t*>(dst) = val;
+                    } else {
+                        int64_t val = 0;
+                        if (ext_0085BC30(arg2, arg3, &val) == 0) {
+                            return 0x20;
+                        }
+                        *reinterpret_cast<uint64_t*>(dst) = static_cast<uint64_t>(val);
+                    }
+                    break;
+                }
+                default:
+                    break;
+            }
+        } else {
+            switch (elemSize) {
+                case 1: {
+                    uint8_t* src = reinterpret_cast<uint8_t*>(
+                        static_cast<uintptr_t>(ext_00859E50(arg2) + ext_0085BC20(arg2)));
+                    ext_00859780(dst, src, arg3);
+                    ext_00859740(dst + arg3, 0, allocSize - arg3);
+                    break;
+                }
+                case 2: {
+                    uint8_t* src = reinterpret_cast<uint8_t*>(
+                        static_cast<uintptr_t>(ext_00859E50(arg2) + ext_0085BC20(arg2)));
+                    uint32_t count = arg3 >> 1;
+                    uint16_t* d16 = reinterpret_cast<uint16_t*>(dst);
+                    for (uint32_t i = 0; i < count; ++i) {
+                        uint16_t v = static_cast<uint16_t>((static_cast<uint16_t>(src[0]) << 8) | src[1]);
+                        d16[i] = v;
+                        src += 2;
+                    }
+                    uint32_t done = arg3 & ~1u;
+                    ext_00859740(dst + done, 0, allocSize - done);
+                    break;
+                }
+                case 4: {
+                    uint8_t* src = reinterpret_cast<uint8_t*>(
+                        static_cast<uintptr_t>(ext_00859E50(arg2) + ext_0085BC20(arg2)));
+                    uint32_t count = arg3 >> 1;
+                    uint32_t* d32 = reinterpret_cast<uint32_t*>(dst);
+                    for (uint32_t i = 0; i < count; ++i) {
+                        uint32_t v = (static_cast<uint32_t>(src[0]) << 24) |
+                                     (static_cast<uint32_t>(src[1]) << 16) |
+                                     (static_cast<uint32_t>(src[2]) << 8) |
+                                     static_cast<uint32_t>(src[3]);
+                        d32[i] = v;
+                        src += 4;
+                    }
+                    uint32_t done = arg3 & ~3u;
+                    ext_00859740(dst + done, 0, allocSize - done);
+                    break;
+                }
+                case 8: {
+                    uint8_t* src = reinterpret_cast<uint8_t*>(
+                        static_cast<uintptr_t>(ext_00859E50(arg2) + ext_0085BC20(arg2)));
+                    uint32_t count = arg3 >> 1;
+                    uint64_t* d64 = reinterpret_cast<uint64_t*>(dst);
+                    for (uint32_t i = 0; i < count; ++i) {
+                        uint64_t v = ext_0085BBC0(static_cast<uint64_t>(src[0]), 0x38) |
+                                     ext_0085BBC0(static_cast<uint64_t>(src[1]), 0x30) |
+                                     ext_0085BBC0(static_cast<uint64_t>(src[2]), 0x28) |
+                                     ext_0085BBC0(static_cast<uint64_t>(src[3]), 0x20) |
+                                     ext_0085BBC0(static_cast<uint64_t>(src[4]), 0x18) |
+                                     ext_0085BBC0(static_cast<uint64_t>(src[5]), 0x10) |
+                                     ext_0085BBC0(static_cast<uint64_t>(src[6]), 0x08) |
+                                     static_cast<uint64_t>(src[7]);
+                        d64[i] = v;
+                        src += 8;
+                    }
+                    uint32_t done = arg3 & ~7u;
+                    ext_00859740(dst + done, 0, allocSize - done);
+                    break;
+                }
+                default:
+                    break;
+            }
+        }
+    }
+
+    if ((lift_field<uint32_t>(desc, 0x04) & 0x1000u) != 0) {
+        uint32_t lenIdx = lift_field<uint32_t>(desc, 0x4c);
+        uint8_t* descBase2 = reinterpret_cast<uint8_t*>(
+            static_cast<uintptr_t>(lift_field<uint32_t>(
+                reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(lift_field<uint32_t>(ctx, 0x04))),
+                0x10)));
+        uint8_t* lenDesc = descBase2 + lenIdx * 100;
+        uint8_t* lenDst = reinterpret_cast<uint8_t*>(
+            static_cast<uintptr_t>(lift_field<uint32_t>(lenDesc, 0x30) + lift_field<uint32_t>(ctx, 0x10)));
+        uint32_t lenSize = lift_field<uint32_t>(lenDesc, 0x34);
+        switch (lenSize) {
+            case 1:
+                *lenDst = static_cast<uint8_t>(allocSize);
+                break;
+            case 2:
+                *reinterpret_cast<uint16_t*>(lenDst) = static_cast<uint16_t>(allocSize);
+                break;
+            case 4:
+                *reinterpret_cast<uint32_t*>(lenDst) = allocSize;
+                break;
+            case 8:
+                *reinterpret_cast<uint64_t*>(lenDst) = static_cast<uint64_t>(allocSize);
+                break;
+            default:
+                break;
+        }
+    }
+
+    return 0;
+}
+} // namespace lift_0080CCE0
