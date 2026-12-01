@@ -7319,3 +7319,128 @@ bool __thiscall fn_0078A8B0(void* self) {
     return true;
 }
 } // namespace lift_0078A8B0
+
+// [0x0078A450] sub_0078A450 (496 bytes)
+namespace lift_0078A450 {
+// Known callee 0x006B9D10: Unknown::InitAndReturnSelf (Calls sub_006B9910 on the object (zero-inits fields, sets vtable) and returns the same object pointer.)
+extern void* ext_006B9D10(void* self);
+// Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk forwarding to sub_006B9970.)
+extern void ext_006B9D70(void* self);
+// Known callee 0x00789D20: Unknown::appendSourceLine_00789D20 (Skips whitespace in the pending buffer, pulls lines from the source object (vtbl+0x18 read, vtbl+0x24 position), and appends them to the growable buffer, cutting at ';', NUL and marker strings.)
+extern void ext_00789D20(void* self);
+// Known callee 0x0078A090: scanDelimitedToken_0078A090 (Scans a token from src: skips leading whitespace, copies a quoted run (setting *flag when it is empty), stops at '@', ':' or ',' (echoed to outChar), at a newline/CR, or at whitespace after a token (resolved via ScanForClassAfterIndex). Stores the start/end indices in outStart/outEnd and returns the stop index.)
+extern int32_t ext_0078A090(void* self, const char* src, int32_t* outStart, int32_t* outEnd, char* outChar, uint8_t* flag);
+// Known callee 0x006E7460: sub_006E7460 (Getter returning the pointer stored at offset +0x0; the disasm uses the result as a char*.)
+extern const char* ext_006E7460(void* self);
+// Known callee 0x006B9950: sub_006B0050 (Stores address of mem_00991168 into field at offset +0x0; returns true on success.)
+extern uint8_t ext_006B9950(void* self);
+// Known callee 0x006B9EC0: Unknown::assignCString_006B9EC0 (Assigns a C string: a null pointer resets via sub_006B9920, otherwise forwards strlen(s) and s to allocAndCopy; always returns this.)
+extern void* ext_006B9EC0(void* self, const char* s);
+// MSVCR80 import slots (called through the IAT slot pointer).
+extern uint32_t mem_0092531C; // isspace
+extern uint32_t mem_00925234; // atol
+
+// @name Unknown::scanNextDirective_0078A450
+// @class Unknown
+// @summary Reads buffered source lines and tokens until a directive is found; atol-parses the value of a matching '@keyword' into +0x1c and returns whether it matched.
+// @field Unknown +0x18 void* source
+// @field Unknown +0x1c int32_t parsedValue
+// @field Unknown +0x24 char* buffer
+// @field Unknown +0x30 int32_t bufferPos
+// @field Unknown +0x34 int32_t bufferEnd
+// @field Unknown +0x38 uint8_t pendingFlag
+uint8_t fn_0078A450(void* self, const char* keyword) {
+    using IsspaceFn = int (*)(int);
+    using AtolFn = long (*)(const char*);
+    const IsspaceFn isspace_fn = *reinterpret_cast<IsspaceFn*>(&mem_0092531C);
+    const AtolFn atol_fn = *reinterpret_cast<AtolFn*>(&mem_00925234);
+
+    alignas(8) uint8_t tmp[0x10] = {}; // Unknown object (size not recovered)
+    uint32_t nameSlot = 0;             // object at frame+0x10 (getter / store target)
+    uint8_t found = 0;
+    uint8_t matched = 0;
+
+    ext_006B9D10(tmp);
+
+    void* source = lift_field<void*>(self, 0x18);
+    void* vtbl = *static_cast<void**>(source);
+    const bool hasMore =
+        reinterpret_cast<uint8_t (*)(void*)>(lift_field<void*>(vtbl, 0x2c))(source) != 0;
+    if (!hasMore) {
+        ext_006B9D70(tmp);
+        return 0;
+    }
+
+    vtbl = *static_cast<void**>(source);
+    reinterpret_cast<void (*)(void*)>(lift_field<void*>(vtbl, 0x28))(source);
+    lift_field<uint8_t>(self, 0x38) = 0;
+
+    for (;;) {
+        ext_00789D20(self);
+
+        // Skip whitespace and newlines in the pending buffer, bounded by bufferEnd.
+        for (;;) {
+            char* b = lift_field<char*>(self, 0x24);
+            const int32_t p = lift_field<int32_t>(self, 0x30);
+            const int c = static_cast<int8_t>(b[p]);
+            const bool skip = isspace_fn(c) != 0 || b[p] == 0x0a;
+            if (!skip) {
+                break;
+            }
+            if (lift_field<int32_t>(self, 0x34) - p <= 0) {
+                break;
+            }
+            lift_field<int32_t>(self, 0x30) = p + 1;
+        }
+
+        const int32_t pos = lift_field<int32_t>(self, 0x30);
+        if (pos >= lift_field<int32_t>(self, 0x34)) {
+            break;
+        }
+
+        int32_t outStart = 0;
+        int32_t outEnd = 0;
+        uint8_t quotedEmpty = 0;
+        char outChar = 0;
+        const int32_t ret = ext_0078A090(self, lift_field<char*>(self, 0x24) + pos,
+                                         &outStart, &outEnd, &outChar, &quotedEmpty);
+
+        // Reload buffer state after the scan; the scanner may have moved it.
+        char* base = lift_field<char*>(self, 0x24) + lift_field<int32_t>(self, 0x30);
+        char* tok = base + outStart;
+        base[outEnd] = 0;
+
+        if (ret == 0) {
+            lift_field<int32_t>(self, 0x30) = lift_field<int32_t>(self, 0x30) + 1;
+            continue;
+        }
+
+        if (outChar == ':') {
+            if (ext_006B9950(&nameSlot) == 0) {
+                found = 1;
+            } else {
+                ext_006B9EC0(tmp, tok);
+            }
+        } else if (outChar == '@') {
+            const char* s = ext_006E7460(&nameSlot);
+            if (std::strcmp(s, keyword) == 0) {
+                lift_field<int32_t>(self, 0x1c) = static_cast<int32_t>(atol_fn(tok));
+                matched = 1;
+            }
+            found = 1;
+        }
+
+        lift_field<int32_t>(self, 0x30) = lift_field<int32_t>(self, 0x30) + ret + 1;
+        if (found != 0) {
+            break;
+        }
+    }
+
+    // Exit: reset the buffer to empty.
+    lift_field<int32_t>(self, 0x30) = 0;
+    lift_field<int32_t>(self, 0x34) = 0;
+    lift_field<char*>(self, 0x24)[0] = 0;
+    ext_006B9D70(&nameSlot);
+    return matched;
+}
+} // namespace lift_0078A450
