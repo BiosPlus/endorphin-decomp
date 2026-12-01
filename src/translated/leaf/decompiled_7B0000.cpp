@@ -10697,3 +10697,46 @@ void fn_007B2BD0(void* list, void* chunk) {
     ext_007B2E50(list, chunk);
 }
 } // namespace lift_007B2BD0
+
+// [0x007B2910] sub_007B2910 (176 bytes)
+namespace lift_007B2910 {
+extern void ext_007B2C20(void** slot);
+extern void* ext_007B3380(void* slot);
+extern void ext_007B2E50(void* list, void* node);
+extern int mem_00925208;
+
+// @name AllocRecordTable_007B2910
+// @summary Allocates a 0xB024 object via 0x007B3380, clones two source arrays (28*count and 4*count bytes) into heap buffers, and inserts the node into a sorted list via 0x007B2E50.
+// @field Object +0x00 uint16_t flag16
+// @field Object +0x04 uint32_t field_0x04
+// @field Object +0x08 uint32_t field_0x08
+// @field Object +0x0C uint32_t count
+// @field Object +0x10 void* recordsA
+// @field Object +0x14 void* recordsB
+void fn_007B2910(uint32_t count, uint32_t flag32, const void* recordsA, const void* recordsB, void* list) {
+    (void)&mem_00925208;
+
+    void* slot = nullptr;
+    ext_007B2C20(&slot);
+
+    lift_field<uint32_t>(slot, 0) = 0xB024u;
+    auto* obj = static_cast<unsigned char*>(ext_007B3380(slot));
+
+    lift_field<uint16_t>(obj, 0x00) = static_cast<uint16_t>(flag32);
+    lift_field<uint32_t>(obj, 0x0C) = count;
+    lift_field<uint32_t>(obj, 0x08) = 0;
+    lift_field<uint32_t>(obj, 0x04) = 0;
+
+    const size_t bytesA = static_cast<size_t>(count) * 28u;
+    void* bufA = std::malloc(bytesA);
+    lift_field<void*>(obj, 0x10) = bufA;
+    std::memcpy(bufA, recordsA, bytesA);
+
+    const size_t bytesB = static_cast<size_t>(count) * 4u;
+    void* bufB = std::malloc(bytesB);
+    lift_field<void*>(obj, 0x14) = bufB;
+    std::memcpy(bufB, recordsB, bytesB);
+
+    ext_007B2E50(list, slot);
+}
+} // namespace lift_007B2910
