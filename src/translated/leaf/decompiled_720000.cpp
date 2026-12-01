@@ -6229,3 +6229,64 @@ extern void __thiscall fn_00724BF0(void* self, uint32_t arg, void* temp) {
     ext_006B9D70(temp);
 }
 } // namespace lift_00724BF0
+
+// [0x00725F40] sub_00725F40 (240 bytes)
+namespace lift_00725F40 {
+// Known callee 0x007275F0: Unknown::serializeStringRecord_007275F0 (thiscall, one stack arg)
+extern void ext_007275F0(void* self, const char* s);
+// Known callee 0x006B9D10: Unknown::InitAndReturnSelf (zero-inits object, returns it)
+extern void* ext_006B9D10(void* self);
+// Known callee 0x006B9D80: Unknown::initAssignCString_006B9D80 (zero-inits, assigns C string, returns this)
+extern void* ext_006B9D80(void* self, const char* s);
+// Known callee 0x00726030: Unknown::buildXorMixedString_00726030 (thiscall, no stack args)
+extern void ext_00726030(void* self);
+// Known callee 0x006E7460: sub_006E7460 (getter returning int32_t at +0x0)
+extern int32_t ext_006E7460(void* self);
+// Known callee 0x007279A0: Unknown::writeString_007279A0 (thiscall, one int32 stack arg)
+extern void ext_007279A0(void* self, int32_t v);
+// Known callee 0x007283B0: Unknown::conditionalRefresh_007283B0 (thiscall, no stack args)
+extern void ext_007283B0(void* self);
+// Known callee 0x006B9D70: sub_006B9D70 (jump thunk to sub_006B9970; destroys temp)
+extern void ext_006B9D70(void* self);
+
+// String literal in .rdata passed as first argument to ext_007275F0.
+extern const char mem_00AACF70[];
+
+// @name Unknown::stageAndEmitString_00725F40
+// @class Unknown
+// @summary Gated on flags, stages a string temporary and emits it through the writer, then sets the done flag at +0x1E8.
+// @field Unknown +0x15 uint8_t field_0x15
+// @field Unknown +0x1E8 uint8_t field_0x1E8
+// @field Unknown +0x24C int32_t field_0x24C
+// @field Unknown +0x250 int32_t field_0x250
+bool fn_00725F40(void* self, const char* arg) {
+    if (lift_field<uint8_t>(self, 0x1E8) != 0) {
+        return false;
+    }
+    if (lift_field<uint8_t>(self, 0x15) == 0) {
+        return false;
+    }
+    if (arg == nullptr) {
+        return false;
+    }
+    if (lift_field<int32_t>(self, 0x250) != lift_field<int32_t>(self, 0x24C)) {
+        return false;
+    }
+
+    ext_007275F0(self, mem_00AACF70);
+
+    uint8_t tmpA[0x50] = {};
+    ext_006B9D10(tmpA);
+
+    uint8_t tmpB[0x50] = {};
+    ext_006B9D80(tmpB, arg);
+
+    ext_00726030(self);
+    ext_007279A0(self, ext_006E7460(tmpA));
+    ext_007283B0(self);
+
+    lift_field<uint8_t>(self, 0x1E8) = 1;
+    ext_006B9D70(tmpA);
+    return true;
+}
+} // namespace lift_00725F40
