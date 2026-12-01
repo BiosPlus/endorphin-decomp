@@ -8458,3 +8458,119 @@ void* __thiscall fn_00683620(void* self) {
     return obj;
 }
 } // namespace lift_00683620
+
+// [0x00685E40] sub_00685E40 (308 bytes)
+namespace lift_00685E40 {
+// Known callee 0x006829E0: VTableDispatch::GetTableEntry28ViaSlot30 (Loads the object at this+0x28, calls its vtable slot at +0x30 to obtain an index, and returns GetTableEntry28Address(index).)
+extern void ext_006829E0();
+// Known callee 0x00671490: FindStaticTableEntry_00671490 (Linear-scans a 24-entry, 28-byte-stride table at 0x00B599C0 using the MSVCP80 string equality operator; returns ext_00671100(matching index), or ext_00671100(0) if none match.)
+extern void ext_00671490();
+// Known callee 0x0041CF00: Unknown::CopyFromSource_0041CF00 (Copies a (value, object) pair into self; value comes from virtual slot 0x70 of the source object, or 0 if there is no object.)
+extern void ext_0041CF00();
+// Known callee 0x0041CEB0: UnknownClass::forwardToSubobjectSlot4 (Calls vtable slot 4 of the subobject at +0x04 with (arg1, self, 0, 0), then returns arg1.)
+extern void ext_0041CEB0();
+// Known callee 0x00685900: sub_00685900 (Dispatches to a delegate at +0x28 or falls back to sub_00671F30, copying and releasing the resulting ref-counted pair.)
+extern void ext_00685900();
+// Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (Self-assignment guarded copy: if other differs, releases the current field_0x04 via vtable slot 0x78, copies other's field_0x04, then sets field_0x00 to the value written by other's field_0x04 vtable slot 0x70 (0 when that pointer is null). Returns self.)
+extern void ext_0041CF50();
+// MSVCP80 imports (IAT slots): string==string, string==const char*, string::clear, string::operator=, ~string
+extern int mem_00924FC4;
+extern int mem_00924FC0;
+extern int mem_00B599BC;
+extern int mem_00924EA8;
+extern int mem_00924FDC;
+extern int mem_00924FF4;
+// .rdata literal passed to string==(const char*)
+extern const char mem_0092A0D0[];
+
+// @name FindCachedEntry_00685E40
+// @class Unknown
+// @summary Looks up the key string in a static table (refreshing the cached index at +0x28 when stale); when the cached string matches the literal, copies the resolved pair into the cached string and releases temporaries; always forwards to the subobject at +0x48 via assignFromOther using the sub_00685900 result.
+// @field Unknown +0x28 void* field_0x28
+// @field Unknown +0x2c std::string field_0x2c
+// @field Unknown +0x48 void* field_0x48
+// @field Unknown +0x4c uint32_t field_0x4c
+void fn_00685E40(void* self, void* key) {
+    // (value, object) pair layout used by the copy/release helpers.
+    struct ValuePair {
+        void* value;
+        void* object;
+    };
+
+    using get28_fn = void* (*)(void*);
+    using find_fn = std::uint32_t (*)(void*);
+    using str_eq_fn = bool (*)(void*, const void*);
+    using str_eq_lit_fn = bool (*)(void*, const char*);
+    using str_clear_fn = void (*)(void*);
+    using str_assign_fn = void* (*)(void*, void*);
+    using str_dtor_fn = void (*)(void*);
+    using vslot_obj_fn = void* (*)(void*, std::uint32_t);
+    using pair_copy_fn = void* (*)(void*, void*);
+    using pair_forward_fn = void* (*)(void*, void*);
+    using delegate_fn = void* (*)(void*, void*, std::uint32_t, std::uint32_t);
+    using assign_other_fn = void* (*)(void*, void*);
+    using release_fn = void (*)(void*, void*);
+
+    auto slot_fn = [](void* obj, std::ptrdiff_t off) -> std::uintptr_t {
+        void* vt = lift_field<void*>(obj, 0x00);
+        return reinterpret_cast<std::uintptr_t>(lift_field<void*>(vt, off));
+    };
+    auto imp = [](const int& slot) -> std::uintptr_t {
+        return reinterpret_cast<std::uintptr_t>(lift_field<void*>(const_cast<int*>(&slot), 0x00));
+    };
+
+    alignas(4) ValuePair pair{};   // temp pair built by ext_0041CF00
+    alignas(4) unsigned char local_str[0x1c]; // std::string temporary (MSVC layout, opaque)
+    alignas(4) ValuePair out{};    // out pair filled by ext_00685900
+
+    void* str2c = static_cast<unsigned char*>(self) + 0x2c;
+
+    // Fast path: cached entry at +0x28 already matches the key, and +0x4c equals +0x28.
+    if (lift_field<void*>(self, 0x28) != nullptr) {
+        void* t = reinterpret_cast<get28_fn>(reinterpret_cast<std::uintptr_t>(ext_006829E0))(self);
+        bool same = reinterpret_cast<str_eq_fn>(imp(mem_00924FC4))(key, t);
+        if (same && lift_field<void*>(self, 0x4c) == lift_field<void*>(self, 0x28)) {
+            return;
+        }
+    }
+
+    // Refresh the cached index at +0x28.
+    lift_field<void*>(self, 0x28) = reinterpret_cast<void*>(
+        static_cast<std::uintptr_t>(reinterpret_cast<find_fn>(reinterpret_cast<std::uintptr_t>(ext_00671490))(key)));
+
+    if (reinterpret_cast<str_eq_lit_fn>(imp(mem_00924FC0))(str2c, mem_0092A0D0)) {
+        void* obj = lift_field<void*>(self, 0x28);
+        auto get_value = reinterpret_cast<vslot_obj_fn>(slot_fn(obj, 0x48));
+        void* src = get_value(obj, 0);
+
+        reinterpret_cast<pair_copy_fn>(reinterpret_cast<std::uintptr_t>(ext_0041CF00))(&pair, src);
+
+        const std::uintptr_t sentinel = static_cast<std::uint32_t>(mem_00B599BC);
+        if (pair.value == nullptr || reinterpret_cast<std::uintptr_t>(pair.value) == sentinel) {
+            reinterpret_cast<str_clear_fn>(imp(mem_00924EA8))(str2c);
+        } else {
+            void* loc = local_str;
+            reinterpret_cast<pair_forward_fn>(reinterpret_cast<std::uintptr_t>(ext_0041CEB0))(&pair, loc);
+            reinterpret_cast<str_assign_fn>(imp(mem_00924FDC))(str2c, loc);
+            reinterpret_cast<str_dtor_fn>(imp(mem_00924FF4))(local_str);
+        }
+
+        // Release the temp pair's value via its vtable slot 0x78.
+        if (pair.value != nullptr) {
+            auto release = reinterpret_cast<release_fn>(slot_fn(pair.value, 0x78));
+            release(pair.value, &pair.object);
+        }
+    }
+
+    // Fall-through: resolve via delegate, assign into subobject at +0x48, release out pair.
+    void* ret = reinterpret_cast<delegate_fn>(reinterpret_cast<std::uintptr_t>(ext_00685900))(
+        self, &out, 0, 0);
+    reinterpret_cast<assign_other_fn>(reinterpret_cast<std::uintptr_t>(ext_0041CF50))(
+        static_cast<unsigned char*>(self) + 0x48, ret);
+
+    if (out.value != nullptr) {
+        auto release = reinterpret_cast<release_fn>(slot_fn(out.value, 0x78));
+        release(out.value, &out.object);
+    }
+}
+} // namespace lift_00685E40
