@@ -4830,3 +4830,122 @@ extern void __thiscall fn_00776ED0(void* self, void* arg1, void* arg2) {
     }
 }
 } // namespace lift_00776ED0
+
+// [0x0077A1F0]
+namespace lift_0077A1F0 {
+// @name Unknown::serializeEntries_0077A1F0
+// @class Unknown
+// @summary Iterates over entries in arg1, serializing non-empty entries and mapping their 6 channel/slot IDs via arg2.
+// @field Unknown +0xAC void* writerContainer
+
+
+extern int32_t __fastcall ext_006D91C0(void* self);
+extern void* __thiscall ext_006FDF70(void* self, int32_t index);
+extern int32_t __fastcall ext_006B99C0(void* self);
+extern int32_t __fastcall ext_006BC380(void* self);
+extern int32_t __fastcall ext_00715550(void* self);
+extern int32_t __fastcall ext_006FC930(void* self);
+extern int32_t __fastcall ext_006FC940(void* self);
+
+extern void __thiscall ext_007275F0(void* self, const char* str);
+extern void __thiscall ext_00727C80(void* self, int32_t val);
+extern void __thiscall ext_00728410(void* self);
+extern void __thiscall ext_007283B0(void* self);
+extern void __thiscall ext_007279A0(void* self, const char* str);
+extern uint32_t __thiscall ext_007846D0(void* self, uint32_t key, int32_t* outIndex);
+extern void __thiscall ext_007284D0(void* self);
+
+extern const char mem_00AA8E24[];
+extern const char mem_00AACD0C[];
+extern const char mem_00AADB60[];
+extern const char mem_00AADB7C[];
+extern const char mem_00AADB8C[];
+extern const char mem_00AADBA0[];
+extern const char mem_00AADBB4[];
+extern const char mem_00AADBC8[];
+extern const char mem_00AADBE0[];
+extern const char mem_00AADBEC[];
+extern const char mem_00AADBFC[];
+
+static void* getWriter(void* self) {
+    uint8_t* container = lift_field<uint8_t*>(self, 0xAC);
+    return container + 4;
+}
+
+extern uint8_t __thiscall fn_0077A1F0(void* self, void* arg1, void* arg2) {
+    int32_t count = ext_006D91C0(arg1);
+    if (count <= 0) {
+        return 1;
+    }
+
+    using GetterFn = int32_t(__fastcall*)(void*);
+    struct ChannelSpec {
+        GetterFn getter;
+        const char* label;
+    };
+    const ChannelSpec channels[] = {
+        {ext_006B99C0, mem_00AADBB4},
+        {ext_006BC380, mem_00AADBC8},
+        {ext_00715550, mem_00AADB8C},
+        {ext_006D91C0, mem_00AADB60},
+        {ext_006FC930, mem_00AADB7C},
+        {ext_006FC940, mem_00AADBA0},
+    };
+
+    int32_t outIndex = 0;
+    for (int32_t i = 0; i < count; ++i) {
+        void* item = ext_006FDF70(arg1, i);
+        bool anyNonZero = false;
+        for (const auto& ch : channels) {
+            if (ch.getter(item) != 0) {
+                anyNonZero = true;
+                break;
+            }
+        }
+        if (!anyNonZero) {
+            continue;
+        }
+
+        void* writer = getWriter(self);
+        ext_007275F0(writer, mem_00AADBFC);
+        ext_00727C80(writer, outIndex);
+        ext_00728410(writer);
+
+        writer = getWriter(self);
+        ext_007275F0(writer, mem_00AACD0C);
+        ext_00727C80(writer, 0x64);
+        ext_007283B0(writer);
+
+        for (const auto& ch : channels) {
+            if (ch.getter(item) == 0) {
+                continue;
+            }
+            writer = getWriter(self);
+            ext_007275F0(writer, mem_00AADBEC);
+            ext_00728410(getWriter(self));
+
+            writer = getWriter(self);
+            ext_007275F0(writer, mem_00AA8E24);
+            ext_007279A0(writer, ch.label);
+            ext_007283B0(writer);
+
+            uint32_t key = static_cast<uint32_t>(ch.getter(item));
+            uint32_t mapped = ext_007846D0(arg2, key, nullptr);
+
+            writer = getWriter(self);
+            ext_007275F0(writer, mem_00AADBE0);
+            ext_00727C80(writer, static_cast<int32_t>(mapped));
+            ext_007283B0(writer);
+
+            ext_007284D0(getWriter(self));
+            ext_007283B0(getWriter(self));
+        }
+
+        ext_007284D0(getWriter(self));
+        ext_007283B0(getWriter(self));
+        ++outIndex;
+    }
+
+    return 1;
+}
+} // namespace lift_0077A1F0
