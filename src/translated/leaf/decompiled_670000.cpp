@@ -9764,3 +9764,111 @@ void fn_00671C70()
     ext_004BE400(self, (const char*)(uintptr_t)0x0098BBA4, (int)(uintptr_t)ext_0066EB40());
 }
 } // namespace lift_00671C70
+
+// [0x0067F270]
+namespace lift_0067F270 {
+extern void ext_00539AA0(void* self, void* out_iter, void* first_container, void* first_ptr, void* last_container, void* last_ptr);
+extern void ext_00427A60(void* self);
+extern void* ext_0067EFD0(void* out, const void* rec);
+extern void ext_00539FB0(void* self, const void* value);
+// .rdata 0x00925134: MSVCR80!_invalid_parameter_noinfo import slot.
+extern int mem_00925134;
+// .rdata 0x00924FC0: MSVCP80 operator==(std::string const&, char const*) import slot.
+extern int mem_00924FC0;
+
+// @name copyMatchingRecordsIntoVec_0067F270
+// @class RangeOwner
+// @summary Clears vec, then walks owner's embedded cursor range (ElementVector at +0x24) and push-backs a converted 12-byte copy of each record whose name equals name.
+// @field RangeOwner +0x28 uint32_t field_0x28
+// @field RangeOwner +0x2c uint32_t field_0x2c
+// @field ElementVector +0x04 uint32_t first
+// @field ElementVector +0x08 uint32_t last
+
+static inline void* as_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+static inline uint32_t as_u32(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+// Checked-iterator state as laid out on the stack: [0] = range struct address, [1] = container address, [2] = cursor.
+struct CheckedIter {
+    uint32_t head;
+    uint32_t container;
+    uint32_t cursor;
+};
+
+// CRT _invalid_parameter_noinfo path: the original calls it on a failed range check and it does not return.
+[[noreturn]] static void invalid_parameter() {
+    (void)&mem_00925134;
+    std::abort();
+}
+
+// Element record (0x24 bytes): MSVC std::string name at +0x04 (SSO buffer when _Myres < 16, else heap pointer at +0x04).
+// Portable equivalent of the operator==(std::string const&, char const*) call through mem_00924FC0.
+static bool recordNameEquals(void* rec, const char* name) {
+    (void)&mem_00924FC0;
+    uint32_t res = lift_field<uint32_t>(rec, 0x18);
+    const char* s = (res >= 16)
+        ? static_cast<const char*>(as_ptr(lift_field<uint32_t>(rec, 0x04)))
+        : reinterpret_cast<const char*>(static_cast<uint8_t*>(rec) + 0x04);
+    return std::strcmp(s, name) == 0;
+}
+
+void fn_0067F270(void* owner, void* vec, const char* name) {
+    // vec range sanity: first <= last
+    if (lift_field<uint32_t>(vec, 0x04) > lift_field<uint32_t>(vec, 0x08)) {
+        invalid_parameter();
+    }
+
+    // Erase [vec.first, vec.last) (clears vec).
+    CheckedIter erased{};
+    ext_00539AA0(vec, &erased, vec, as_ptr(lift_field<uint32_t>(vec, 0x04)),
+                 vec, as_ptr(lift_field<uint32_t>(vec, 0x08)));
+
+    // owner cursor range sanity: owner.first <= owner.last
+    if (lift_field<uint32_t>(owner, 0x28) > lift_field<uint32_t>(owner, 0x2c)) {
+        invalid_parameter();
+    }
+
+    // Begin/end checked iterators over the embedded ElementVector at owner+0x24.
+    uint32_t range = as_u32(owner) + 0x24;
+    CheckedIter begin{range, range, lift_field<uint32_t>(owner, 0x28)};
+    ext_00427A60(&begin);
+
+    if (lift_field<uint32_t>(owner, 0x28) > lift_field<uint32_t>(owner, 0x2c)) {
+        invalid_parameter();
+    }
+    CheckedIter end{range, range, lift_field<uint32_t>(owner, 0x2c)};
+    ext_00427A60(&end);
+
+    for (;;) {
+        uint32_t container = begin.container;
+        if (container == 0 || container != end.container) {
+            invalid_parameter();
+        }
+        if (begin.cursor >= end.cursor) {
+            break;
+        }
+
+        uint32_t cursor = begin.cursor;
+        if (cursor >= lift_field<uint32_t>(as_ptr(container), 0x08)) {
+            invalid_parameter();
+        }
+
+        uint32_t rec = lift_field<uint32_t>(as_ptr(cursor), 0x00);
+        if (recordNameEquals(as_ptr(rec), name)) {
+            uint32_t tmp[3] = {0, 0, 0};   // converted 12-byte Vec3 scratch
+            void* value = ext_0067EFD0(tmp, as_ptr(rec));
+            ext_00539FB0(vec, value);
+        }
+
+        if (cursor >= lift_field<uint32_t>(as_ptr(container), 0x08)) {
+            invalid_parameter();
+        }
+        begin.cursor = cursor + 4;
+        ext_00427A60(&begin);
+    }
+}
+} // namespace lift_0067F270

@@ -17,7 +17,7 @@ struct RangeOwner_Fields {
     // +0x10  OwnedPointerRange        ownedRange  (evidence: 0x005179E0)
     // +0x24  uint32_t                 field_0x24  (evidence: 0x00499D20, 0x0049F540, 0x004EBAB0, 0x00577B80, 0x005B5C80) // CONFLICT: multiple definitions at +0x24
     // +0x24  ElementVector            range  (evidence: 0x005A7D20) // CONFLICT: multiple definitions at +0x24
-    // +0x28  uint32_t                 field_0x28  (evidence: 0x00499D20, 0x0049F540, 0x004EBAB0, 0x00507B50, 0x0050D360, 0x00577B80, 0x005B5C80, 0x00695E40)
-    // +0x2C  uint32_t                 field_0x2c  (evidence: 0x0049F540, 0x00507B50, 0x0050D360, 0x00695E40)
+    // +0x28  uint32_t                 field_0x28  (evidence: 0x00499D20, 0x0049F540, 0x004EBAB0, 0x00507B50, 0x0050D360, 0x00577B80, 0x005B5C80, 0x0067F270, 0x00695E40)
+    // +0x2C  uint32_t                 field_0x2c  (evidence: 0x0049F540, 0x00507B50, 0x0050D360, 0x0067F270, 0x00695E40)
 };
 } // namespace lifted_layout
