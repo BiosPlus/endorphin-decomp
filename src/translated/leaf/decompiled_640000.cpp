@@ -8414,3 +8414,25 @@ extern void __thiscall fn_00645100(void* self, void* arg0) {
     ext_005F09E0(local_obj);
 }
 } // namespace lift_00645100
+
+// [0x006453B0]
+namespace lift_006453B0 {
+extern void ext_00645100(void* self, void* arg0);
+
+// @name initWithArgAndCallHelper
+// @class <unknown>
+// @summary Stores arg0 at +0x00, zeroes +0x04 and +0x08, calls ext_00645100(this, arg0), returns this.
+// @field <unknown> +0x00 DWORD field_0x00
+// @field <unknown> +0x04 DWORD field_0x04
+// @field <unknown> +0x08 DWORD field_0x08
+void* fn_006453B0(void* self, void* arg0) {
+    // SEH frame push/restore (fs:[0]) and stack-local spills are compiler-generated
+    // EH bookkeeping, not object state, so they are not lifted.
+    lift_field<uint32_t>(self, 0x00) = (uint32_t)(uintptr_t)arg0;
+    lift_field<uint32_t>(self, 0x04) = 0;
+    lift_field<uint32_t>(self, 0x08) = 0;
+
+    ext_00645100(self, arg0);
+    return self;
+}
+} // namespace lift_006453B0
