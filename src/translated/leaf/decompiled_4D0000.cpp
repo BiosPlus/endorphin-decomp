@@ -4523,3 +4523,48 @@ void __thiscall fn_004DC370(void* self) {
     str_dtor(selectedName);
 }
 } // namespace lift_004DC370
+
+// [0x004DBD10]
+namespace lift_004DBD10 {
+// @name Unknown::setIndexAndRebuildElement_004DBD10
+// @class Unknown
+// @summary Stores an index at +0x43c (no-op if unchanged), resets +0x440, computes the element pointer from the +0x448/+0x44c vector, and calls the rebuild and populate helpers with the +0x168 value.
+// @field Unknown +0x168 uint32_t field_0x168
+// @field Unknown +0x43c uint32_t field_0x43c
+// @field Unknown +0x440 uint32_t field_0x440
+// @field Unknown +0x448 uint32_t field_0x448
+// @field Unknown +0x44c uint32_t field_0x44c
+
+extern void (__cdecl* ext_00925134)();
+extern void (__thiscall* ext_004DB940)(void* self, void* elem);
+extern void (__thiscall* ext_004D42A0)(void* self, void* container);
+
+void __thiscall fn_004DBD10(void* self, uint32_t index) {
+    if (lift_field<uint32_t>(self, 0x43c) == index) {
+        return;
+    }
+
+    lift_field<uint32_t>(self, 0x43c) = index;
+    lift_field<uint32_t>(self, 0x440) = 0;
+
+    uint32_t begin = lift_field<uint32_t>(self, 0x448);
+    bool in_range = false;
+    if (begin != 0) {
+        uint32_t end = lift_field<uint32_t>(self, 0x44c);
+        int32_t count = static_cast<int32_t>(end - begin) / 28;
+        in_range = index < static_cast<uint32_t>(count);
+    }
+    if (!in_range) {
+        ext_00925134();
+    }
+
+    begin = lift_field<uint32_t>(self, 0x448);
+    void* elem = reinterpret_cast<void*>(
+        static_cast<uintptr_t>(begin) + static_cast<uintptr_t>(index) * 28u);
+    ext_004DB940(self, elem);
+
+    void* container = reinterpret_cast<void*>(
+        static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x168)));
+    ext_004D42A0(self, container);
+}
+} // namespace lift_004DBD10
