@@ -6224,3 +6224,49 @@ void fn_0086EDC0(const void* arg0, const void* arg1, const void* arg2, const voi
     ext_0086EAF0(arg0, &local[0], arg2, arg3);
 }
 } // namespace lift_0086EDC0
+
+// [0x0086E670]
+namespace lift_0086E670 {
+extern void __cdecl ext_00869E50(uint32_t* out, uint32_t count, const uint8_t* src, int32_t len);
+extern uint32_t __cdecl ext_0086AF50(const uint32_t* data, uint32_t count);
+extern int __cdecl ext_00857440(int a1, int a2, int a3);
+extern void __cdecl ext_0086A8A0(uint32_t* out, const uint32_t* a, const uint32_t* e, uint32_t e_len, const uint32_t* m, uint32_t n);
+extern void __cdecl ext_00869EC0(uint8_t* dst, int32_t dst_len, const uint32_t* src, uint32_t src_count);
+extern void __cdecl ext_008692F0(uint8_t* dst, uint32_t value, uint32_t count);
+
+// @name rsaModExpWithKey
+// @summary Validates input via global slot +0x18 and computes big-integer modular exponentiation using key modulus and exponent.
+// @field RsaKey +0x00 const uint8_t* modulus_bytes
+// @field RsaKey +0x04 int32_t modulus_len
+// @field RsaKey +0x08 const uint8_t* exponent_bytes
+// @field RsaKey +0x0c int32_t exponent_len
+
+extern int __cdecl fn_0086E670(uint8_t* out_buf, const uint8_t* in_buf, int32_t in_len, const void* key, int a3) {
+    uint32_t modulus[0x41];
+    uint32_t exponent[0x41];
+    uint32_t input_limbs[0x41];
+    uint32_t out_limbs[0x41];
+
+    const uint8_t* modulus_bytes = lift_field<const uint8_t*>(key, 0x00);
+    int32_t modulus_len = lift_field<int32_t>(key, 0x04);
+    ext_00869E50(modulus, 0x41, modulus_bytes, modulus_len);
+    uint32_t n = ext_0086AF50(modulus, 0x41);
+
+    const uint8_t* exponent_bytes = lift_field<const uint8_t*>(key, 0x08);
+    int32_t exponent_len = lift_field<int32_t>(key, 0x0c);
+    ext_00869E50(exponent, n, exponent_bytes, exponent_len);
+
+    int check = ext_00857440(static_cast<int>(reinterpret_cast<uintptr_t>(in_buf)), in_len, a3);
+    if (check != 0) {
+        return check;
+    }
+
+    ext_00869E50(input_limbs, n, in_buf, in_len);
+    uint32_t e_len = ext_0086AF50(input_limbs, n);
+    ext_0086A8A0(out_limbs, exponent, input_limbs, e_len, modulus, n);
+
+    ext_00869EC0(out_buf, lift_field<int32_t>(key, 0x04), out_limbs, n);
+    ext_008692F0(reinterpret_cast<uint8_t*>(input_limbs), 0, 0x104);
+    return 0;
+}
+} // namespace lift_0086E670
