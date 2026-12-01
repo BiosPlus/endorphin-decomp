@@ -1300,3 +1300,90 @@ extern void __thiscall fn_007573E0(void* self, void* arg) {
     ext_006D80A0(buf);
 }
 } // namespace lift_007573E0
+
+// [0x00757180]
+namespace lift_00757180 {
+// @name Unknown::emitRecordBlock_00757180
+// @class Unknown
+// @summary Emits a fixed sequence of string/int/double records to the stream at +0xAC+0x4, sourcing values from the argument object via getters and copying a 32-byte block for four doubles (last one is constant 1.0).
+// @field Unknown +0xAC void* field_0xAC
+
+
+extern void __thiscall ext_007275F0(void* self, const char* name);
+extern void __thiscall ext_00728410(void* self);
+extern void __thiscall ext_00727C80(void* self, int32_t val);
+extern void __thiscall ext_007283B0(void* self);
+extern void* __thiscall ext_006BC7D0(void* self);
+extern uint8_t __thiscall ext_006E8610(void* self);
+extern uint32_t __thiscall ext_006E86B0(void* self);
+extern double __thiscall ext_006E86E0(void* self);
+extern double __thiscall ext_006E8740(void* self);
+extern double __thiscall ext_006E8780(void* self);
+extern void* __thiscall ext_006E8670(void* self, void* dest);
+extern void __thiscall ext_00727FE0(void* self, double val);
+extern void __thiscall ext_007284D0(void* self);
+extern void __thiscall ext_006D80A0(void* self);
+
+extern const char mem_00AAD510[];
+extern const char mem_00AAD504[];
+extern const char mem_00AAD4FC[];
+extern const char mem_00AAD4F0[];
+extern const char mem_00AAD4E4[];
+extern const char mem_00AAD4DC[];
+extern const char mem_00AAD4D0[];
+
+extern void __thiscall fn_00757180(void* self, void* arg) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    auto target = [base]() -> void* {
+        return lift_field<uint8_t*>(base, 0xAC) + 4;
+    };
+
+    uint32_t buf[8] = {};
+    auto dbl = [&buf](int i) -> double {
+        uint64_t bits = (static_cast<uint64_t>(buf[i + 1]) << 32) | buf[i];
+        return std::bit_cast<double>(bits);
+    };
+
+    ext_007275F0(target(), mem_00AAD510);
+    ext_00728410(target());
+
+    uint8_t flag = ext_006E8610(ext_006BC7D0(arg));
+    ext_007275F0(target(), mem_00AAD504);
+    ext_00727C80(target(), flag);
+    ext_007283B0(target());
+
+    uint32_t count = ext_006E86B0(ext_006BC7D0(arg));
+    ext_007275F0(target(), mem_00AAD4FC);
+    ext_00727C80(target(), static_cast<int32_t>(count));
+    ext_007283B0(target());
+
+    double d0 = ext_006E86E0(ext_006BC7D0(arg));
+    ext_007275F0(target(), mem_00AAD4F0);
+    ext_00727FE0(target(), d0);
+    ext_007283B0(target());
+
+    double d1 = ext_006E8740(ext_006BC7D0(arg));
+    ext_007275F0(target(), mem_00AAD4E4);
+    ext_00727FE0(target(), d1);
+    ext_007283B0(target());
+
+    double d2 = ext_006E8780(ext_006BC7D0(arg));
+    ext_007275F0(target(), mem_00AAD4DC);
+    ext_00727FE0(target(), d2);
+    ext_007283B0(target());
+
+    ext_007275F0(target(), mem_00AAD4D0);
+    void* blk = ext_006BC7D0(arg);
+    ext_006E8670(blk, buf);
+
+    ext_00727FE0(target(), dbl(0));
+    ext_00727FE0(target(), dbl(2));
+    ext_00727FE0(target(), dbl(4));
+    ext_00727FE0(target(), 1.0);
+    ext_007283B0(target());
+    ext_007284D0(target());
+    ext_007283B0(target());
+
+    ext_006D80A0(buf);
+}
+} // namespace lift_00757180
