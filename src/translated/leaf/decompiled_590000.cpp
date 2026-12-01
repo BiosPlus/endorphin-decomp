@@ -6919,3 +6919,133 @@ void** fn_005966C0(void* self, void** out, void* iterContainer, void* z) {
     return out;
 }
 } // namespace lift_005966C0
+
+// [0x0059AE40]
+namespace lift_0059AE40 {
+// Known callee 0x005978F0: Auto-lifted identical-shape clone of 0x00667810 (Unknown::destroyNodeList).
+extern void ext_005978F0(void* self, void* node);
+// Known callee 0x00427A60: advanceIteratorUntilMatch (Advances a checked vector iterator until end or an element's vfunc(+0xC)(1) returns true).
+extern void ext_00427A60(void* self);
+// Known callee 0x00683620: Unknown::ctor_00683620 (constructor for the temporary record object).
+extern void* ext_00683620(void* self);
+// Known callee 0x006863A0: NMData::ValuePtrData::vfunc_1_off_8 (loads ValuePtrData fields from an XML node).
+extern void ext_006863A0(void* self, void* xmlNode);
+// Known callee 0x0059A8F0: Unknown::insertUniqueBinding_0059A8F0 (inserts a binding; the asm passes only the value on the stack).
+extern void* ext_0059A8F0(void* self, const void* value);
+// Known callee 0x00682FD0: DestroyObject (destructor for the temporary record object).
+extern void ext_00682FD0(void* self);
+// .rdata 0x00925134: MSVCR80!_invalid_parameter_noinfo import slot.
+extern int mem_00925134;
+// .rdata 0x00924FC8: MSVCP80 operator==(std::string const&, char const*) import slot.
+extern int mem_00924FC8;
+
+// @name Unknown::resetAndCollectNamedRecords_0059AE40
+// @class Unknown
+// @summary Resets the list at this+4, then walks owner's checked record range and inserts a converted copy of each record whose name equals name (every record when name is NULL).
+// @field Unknown +0x08 uint32_t list_sentinel
+// @field Unknown +0x0c uint32_t list_size
+// @field RangeOwner +0x28 uint32_t first
+// @field RangeOwner +0x2c uint32_t last
+
+static inline void* as_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+static inline uint32_t as_u32(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+// Checked-iterator state as laid out on the stack: [0] = range struct address, [1] = container address, [2] = cursor.
+struct CheckedIter {
+    uint32_t head;
+    uint32_t container;
+    uint32_t cursor;
+};
+
+// CRT _invalid_parameter_noinfo path: the original calls it on a failed range check and it does not return.
+[[noreturn]] static void invalid_parameter() {
+    (void)&mem_00925134;
+    std::abort();
+}
+
+// Element record (0x24 bytes): MSVC std::string name at +0x04 (SSO buffer when _Myres < 16, else heap pointer at +0x04).
+// Portable equivalent of the operator==(std::string const&, char const*) call through mem_00924FC8.
+static bool recordNameEquals(void* rec, const char* name) {
+    (void)&mem_00924FC8;
+    uint32_t res = lift_field<uint32_t>(rec, 0x18);
+    const char* s = (res >= 16)
+        ? static_cast<const char*>(as_ptr(lift_field<uint32_t>(rec, 0x04)))
+        : reinterpret_cast<const char*>(static_cast<uint8_t*>(rec) + 0x04);
+    return std::strcmp(s, name) == 0;
+}
+
+void fn_0059AE40(void* self, void* owner, const char* name) {
+    // Reset the list whose header lives at self+4 (sentinel pointer at +4, size at +8).
+    void* list = static_cast<uint8_t*>(self) + 0x04;
+    uint32_t p = lift_field<uint32_t>(self, 0x08);
+    uint32_t node = lift_field<uint32_t>(as_ptr(p), 0x04);
+    ext_005978F0(list, as_ptr(node));
+
+    uint32_t a = lift_field<uint32_t>(list, 0x04);
+    lift_field<uint32_t>(as_ptr(a), 0x04) = a;
+    a = lift_field<uint32_t>(list, 0x04);
+    lift_field<uint32_t>(list, 0x08) = 0;
+    lift_field<uint32_t>(as_ptr(a), 0x00) = a;
+    uint32_t sentinel = lift_field<uint32_t>(list, 0x04);
+    lift_field<uint32_t>(as_ptr(sentinel), 0x08) = sentinel;
+
+    // Owner's range: begin cursor at owner+0x28, end at owner+0x2c (range struct at owner+0x24).
+    void* range = static_cast<uint8_t*>(owner) + 0x24;
+    uint32_t cursor0 = lift_field<uint32_t>(owner, 0x28);
+    if (cursor0 > lift_field<uint32_t>(range, 0x08)) {
+        invalid_parameter();
+    }
+
+    CheckedIter it1{ as_u32(range), as_u32(range), cursor0 };
+    ext_00427A60(&it1);
+
+    if (lift_field<uint32_t>(range, 0x04) > lift_field<uint32_t>(range, 0x08)) {
+        invalid_parameter();
+    }
+    uint32_t bound = lift_field<uint32_t>(range, 0x08);
+    CheckedIter it2{ as_u32(range), as_u32(range), bound };
+    ext_00427A60(&it2);
+
+    for (;;) {
+        uint32_t cont = it1.container;
+        if (cont == 0 || cont != it2.container) {
+            invalid_parameter();
+        }
+        uint32_t cur = it1.cursor;
+        if (cur >= it2.cursor) {
+            break;
+        }
+        if (cur >= lift_field<uint32_t>(as_ptr(cont), 0x08)) {
+            invalid_parameter();
+        }
+
+        uint32_t rec = lift_field<uint32_t>(as_ptr(cur), 0x00);
+        bool matched = name != nullptr && recordNameEquals(as_ptr(rec), name);
+        if (!matched) {
+            // Build a temporary converted record, insert it, then destroy the temporary.
+            alignas(8) uint8_t tmp[0x94];
+            ext_00683620(tmp);
+            ext_006863A0(tmp + 0x0c, as_ptr(rec));
+
+            uint32_t vt = lift_field<uint32_t>(tmp, 0x00);
+            uint32_t vfn = lift_field<uint32_t>(as_ptr(vt), 0x24);
+            auto vf = reinterpret_cast<uint32_t (*)(void*, void*)>(as_ptr(vfn));
+            uint32_t value = vf(tmp, tmp);
+
+            ext_0059A8F0(self, as_ptr(value));
+            ext_00682FD0(tmp);
+        }
+
+        if (cur >= lift_field<uint32_t>(as_ptr(cont), 0x08)) {
+            invalid_parameter();
+        }
+        it1.cursor = cur + 4;
+        ext_00427A60(&it1);
+    }
+}
+} // namespace lift_0059AE40

@@ -795,6 +795,7 @@ struct Unknown_Fields {
     // +0x8   uint32_t**               last  (evidence: 0x00670DE0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    last  (evidence: 0x004E9040, 0x004E9110, 0x0051F730, 0x00557820) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    list_head  (evidence: 0x0079E620) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 list_sentinel  (evidence: 0x0059AE40) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    lock  (evidence: 0x0067AFB0) // CONFLICT: multiple definitions at +0x8
     // +0x8   float                    m02  (evidence: 0x00480010, 0x00552A90) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t*                 m_end  (evidence: 0x004F06C0) // CONFLICT: multiple definitions at +0x8
@@ -1002,6 +1003,7 @@ struct Unknown_Fields {
     // +0xC   uint32_t                 inner_first_flags  (evidence: 0x00783650) // CONFLICT: multiple definitions at +0xC
     // +0xC   ArrayBlock               items  (evidence: 0x0057E690) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint8_t*                 limit  (evidence: 0x00509DE0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint32_t                 list_size  (evidence: 0x0059AE40) // CONFLICT: multiple definitions at +0xC
     // +0xC   void* field_0x0c (table pointer passed as self to the pair-flag lookup)  (evidence: 0x007C8C50) // CONFLICT: multiple definitions at +0xC
     // +0xC   float                    m03  (evidence: 0x00480010) // CONFLICT: multiple definitions at +0xC
     // +0xC   float                    m10  (evidence: 0x00552A90) // CONFLICT: multiple definitions at +0xC
