@@ -3896,3 +3896,90 @@ int fn_007FC700(const float* dir, const float* halfExtents, const float* center,
     return hitMask & mask;
 }
 } // namespace lift_007FC700
+
+// [0x007F4FE0]
+namespace lift_007F4FE0 {
+// @name computeRitterBoundingSphere_007F4FE0
+// @summary Ritter-style bounding sphere of n 3-float points: extreme pair along the widest axis, then grow to enclose all points.
+
+extern const double mem_00993828;   // .rdata double 0.5
+extern const uint32_t mem_0092A278; // .rdata u32 0 (low word of an epsilon addend)
+
+// v: array of n points (3 floats each), center: out[3], radius: out float.
+extern void fn_007F4FE0(float* v, int32_t n, float* center, float* radius) {
+    if (n == 0) {
+        return;
+    }
+
+    const float half = static_cast<float>(mem_00993828);
+    const float eps = static_cast<float>(mem_0092A278);
+
+    // Per-axis min/max over all points.
+    float mn[3];
+    float mx[3];
+    int32_t mni[3] = {0, 0, 0};
+    int32_t mxi[3] = {0, 0, 0};
+    for (int32_t c = 0; c < 3; ++c) {
+        mn[c] = v[c];
+        mx[c] = v[c];
+    }
+    for (int32_t k = 1; k < n; ++k) {
+        for (int32_t c = 0; c < 3; ++c) {
+            const float x = v[3 * k + c];
+            if (x < mn[c]) {
+                mn[c] = x;
+                mni[c] = k;
+            } else if (x > mx[c]) {
+                mx[c] = x;
+                mxi[c] = k;
+            }
+        }
+    }
+
+    // Pick the axis whose extreme pair has the largest squared span.
+    float best = 0.0f;
+    for (int32_t a = 0; a < 3; ++a) {
+        const float* p = &v[3 * mni[a]];
+        const float* q = &v[3 * mxi[a]];
+        const float dx = q[0] - p[0];
+        const float dy = q[1] - p[1];
+        const float dz = q[2] - p[2];
+        const float l2 = dx * dx + dy * dy + dz * dz;
+        if (best < l2) {
+            best = l2;
+            center[0] = p[0] + half * dx;
+            center[1] = p[1] + half * dy;
+            center[2] = p[2] + half * dz;
+        }
+    }
+
+    float r = std::sqrt(best) * half;
+    float r2 = r * r;
+
+    // Grow the sphere to enclose every point.
+    if (n > 0) {
+        for (int32_t k = 0; k < n; ++k) {
+            const float* p = &v[3 * k];
+            const float cx = center[0];
+            const float cy = center[1];
+            const float cz = center[2];
+            const float dx = p[0] - cx;
+            const float dy = p[1] - cy;
+            const float dz = p[2] - cz;
+            const float d2 = dx * dx + dy * dy + dz * dz + eps;
+            if (r2 < d2) {
+                const float d = std::sqrt(d2);
+                const float rn = (r + d) * half;
+                const float ratio = (d - rn) / d;
+                center[0] = cx + ratio * dx;
+                center[1] = cy + ratio * dy;
+                center[2] = cz + ratio * dz;
+                r = rn;
+                r2 = rn * rn;
+            }
+        }
+    }
+
+    *radius = r;
+}
+} // namespace lift_007F4FE0
