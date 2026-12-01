@@ -4676,3 +4676,162 @@ void fn_007AD1C0(void** out_obj, uint16_t arg1, uint16_t arg2, uint32_t flags) {
     }
 }
 } // namespace lift_007AD1C0
+
+// [0x007A3A00]
+namespace lift_007A3A00 {
+// @name build3dsTextureChunk
+// @summary Serializes texture map parameters and tint/color chunks into a 3DS sorted chunk list.
+// @field TextureMap +0x00 char name[16]
+// @field TextureMap +0x10 float strength
+// @field TextureMap +0x14 uint32_t tilingMode
+// @field TextureMap +0x18 uint8_t mirrorFlag
+// @field TextureMap +0x1C uint32_t filterMode
+// @field TextureMap +0x20 float blurOffset
+// @field TextureMap +0x24 uint8_t negativeFlag
+// @field TextureMap +0x25 uint8_t alphaSourceFlag
+// @field TextureMap +0x28 float uScale
+// @field TextureMap +0x2C float vScale
+// @field TextureMap +0x30 float uOffset
+// @field TextureMap +0x34 float vOffset
+// @field TextureMap +0x38 float rotationAngle
+// @field TextureMap +0x3C uint32_t tintMode
+// @field TextureMap +0x40 float tintColor1[3]
+// @field TextureMap +0x4C float tintColor2[3]
+// @field TextureMap +0x58 float rgbTintR[3]
+// @field TextureMap +0x64 float rgbTintG[3]
+// @field TextureMap +0x70 float rgbTintB[3]
+
+
+extern void ext_007AA510(uint32_t idx);
+extern void* ext_007B3CB0(void** slot, uint32_t value);
+extern void ext_007B2E50(void* list, void* node);
+extern char* ext_007B2480(const char* src);
+
+extern uint8_t mem_00B61219;
+extern float mem_00943350;
+extern double mem_00993828;
+extern uint32_t mem_00997CE0;
+extern uint32_t mem_00997CE2;
+extern uint32_t mem_00997CE6;
+extern uint32_t mem_00997CE8;
+extern uint32_t mem_00997CEA;
+extern uint32_t mem_00997CEC;
+extern uint32_t mem_00997CEE;
+extern uint32_t mem_00997CF0;
+extern uint32_t mem_00997CF2;
+extern float mem_00993838;
+extern float mem_00997CFC;
+
+static void writeRgbChunk(void* list, uint32_t chunkId, const uint8_t* src, int32_t offset) {
+    void* node = nullptr;
+    uint8_t* dst = static_cast<uint8_t*>(ext_007B3CB0(&node, chunkId));
+    dst[0] = static_cast<uint8_t>(static_cast<int32_t>(lift_field<float>(src, offset) * mem_00997CFC));
+    dst[1] = static_cast<uint8_t>(static_cast<int32_t>(lift_field<float>(src, offset + 4) * mem_00997CFC));
+    dst[2] = static_cast<uint8_t>(static_cast<int32_t>(lift_field<float>(src, offset + 8) * mem_00997CFC));
+    ext_007B2E50(list, node);
+}
+
+static void writeFloatChunk(void* list, uint32_t chunkId, const uint8_t* src, int32_t offset) {
+    void* node = nullptr;
+    uint32_t* dst = static_cast<uint32_t*>(ext_007B3CB0(&node, chunkId));
+    *dst = lift_field<uint32_t>(src, offset);
+    ext_007B2E50(list, node);
+}
+
+void fn_007A3A00(void* list, const void* mapPtr) {
+    const uint8_t* map = static_cast<const uint8_t*>(mapPtr);
+    if (!list || !map) {
+        ext_007AA510(2);
+        if (!mem_00B61219) {
+            return;
+        }
+    }
+
+    if (map[0] == '\0') {
+        return;
+    }
+
+    void* node = nullptr;
+    uint16_t* pct = static_cast<uint16_t*>(ext_007B3CB0(&node, 0x30));
+    *pct = static_cast<uint16_t>(static_cast<int32_t>(lift_field<float>(map, 0x10) * mem_00943350 + mem_00993828));
+    ext_007B2E50(list, node);
+
+    node = nullptr;
+    char** nameSlot = static_cast<char**>(ext_007B3CB0(&node, 0xA300));
+    *nameSlot = ext_007B2480(reinterpret_cast<const char*>(map));
+    ext_007B2E50(list, node);
+
+    node = nullptr;
+    uint16_t* flags = static_cast<uint16_t*>(ext_007B3CB0(&node, 0xA351));
+    *flags = 0;
+
+    uint32_t tilingMode = lift_field<uint32_t>(map, 0x14);
+    if (tilingMode == 2) {
+        *flags = static_cast<uint16_t>(mem_00997CE8 | mem_00997CE0);
+    } else if (tilingMode == 3) {
+        *flags = static_cast<uint16_t>(mem_00997CE0);
+    }
+
+    if (lift_field<uint8_t>(map, 0x18) != 0) {
+        *flags |= static_cast<uint16_t>(mem_00997CF0);
+    }
+    if (lift_field<uint32_t>(map, 0x1C) == 1) {
+        *flags |= static_cast<uint16_t>(mem_00997CEA);
+    }
+    if (lift_field<uint8_t>(map, 0x24) != 0) {
+        *flags |= static_cast<uint16_t>(mem_00997CE2);
+    }
+    if (lift_field<uint8_t>(map, 0x25) != 0) {
+        *flags |= static_cast<uint16_t>(mem_00997CE6);
+    }
+
+    uint32_t tintMode = lift_field<uint32_t>(map, 0x3C);
+    switch (tintMode) {
+        case 1:
+            *flags |= static_cast<uint16_t>(mem_00997CEE | mem_00997CEC);
+            break;
+        case 2:
+            *flags |= static_cast<uint16_t>(mem_00997CEE);
+            break;
+        case 3:
+            *flags |= static_cast<uint16_t>(mem_00997CF2);
+            break;
+        case 4:
+            *flags |= static_cast<uint16_t>(mem_00997CEC);
+            break;
+        default:
+            break;
+    }
+    ext_007B2E50(list, node);
+
+    if (lift_field<uint32_t>(map, 0x28) != 0x3F800000u ||
+        lift_field<uint32_t>(map, 0x2C) != 0x3F800000u) {
+        writeFloatChunk(list, 0xA354, map, 0x28);
+        writeFloatChunk(list, 0xA356, map, 0x2C);
+    }
+
+    if (lift_field<float>(map, 0x30) != mem_00993838 ||
+        lift_field<float>(map, 0x34) != mem_00993838) {
+        writeFloatChunk(list, 0xA358, map, 0x30);
+        writeFloatChunk(list, 0xA35A, map, 0x34);
+    }
+
+    if (lift_field<float>(map, 0x38) != mem_00993838) {
+        writeFloatChunk(list, 0xA35C, map, 0x38);
+    }
+
+    if (lift_field<float>(map, 0x20) != mem_00993838) {
+        writeFloatChunk(list, 0xA353, map, 0x20);
+    }
+
+    int32_t signedTintMode = static_cast<int32_t>(tintMode);
+    if (signedTintMode >= 2 && signedTintMode <= 3) {
+        writeRgbChunk(list, 0xA360, map, 0x40);
+        writeRgbChunk(list, 0xA362, map, 0x4C);
+    } else if (signedTintMode == 4) {
+        writeRgbChunk(list, 0xA364, map, 0x58);
+        writeRgbChunk(list, 0xA366, map, 0x64);
+        writeRgbChunk(list, 0xA368, map, 0x70);
+    }
+}
+} // namespace lift_007A3A00
