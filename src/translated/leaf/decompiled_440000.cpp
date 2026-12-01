@@ -8271,3 +8271,132 @@ void __thiscall fn_00447130(void* self, uint32_t arg1, uint32_t arg2)
     reinterpret_cast<StrDtorFn>(mem_00924FF4)(sbuf);
 }
 } // namespace lift_00447130
+
+// [0x0044D190]
+namespace lift_0044D190 {
+extern void __thiscall ext_006A6742(void* self);
+extern void* __thiscall ext_00495A60(void* self);
+extern void __thiscall ext_006A5C6E(void* self);
+extern void* __thiscall ext_0042EE90(void* self);
+extern void* __thiscall ext_0040F0B0(void* self);
+extern void __thiscall ext_0040FDC0(void* self);
+extern void* __thiscall ext_00415ED0(void* self);
+extern void __thiscall ext_006A5FFE(void* self, std::uint32_t handle);
+
+extern void* mem_0092407C;          // GDI32!CreateSolidBrush (IAT slot)
+extern std::uint32_t mem_0093A0C4;  // COLORREF for brush at +0xD5C
+extern std::uint32_t mem_0093A0C8;  // COLORREF for brush at +0xD64
+
+namespace {
+
+using CreateSolidBrushFn = std::uint32_t(__stdcall*)(std::uint32_t color);
+
+inline std::uint32_t call_create_solid_brush(std::uint32_t color) {
+    return (*reinterpret_cast<CreateSolidBrushFn*>(&mem_0092407C))(color);
+}
+
+inline void* sub_at(void* base, std::uintptr_t off) {
+    return &lift_field<std::uint8_t>(base, static_cast<ptrdiff_t>(off));
+}
+
+inline void construct_subobject(void* self, std::uintptr_t off, std::uint32_t vfptr) {
+    ext_006A5C6E(sub_at(self, off));
+    lift_field<std::uint32_t>(self, static_cast<ptrdiff_t>(off)) = vfptr;
+}
+
+inline void construct_subobject_array(void* self,
+                                      std::uintptr_t start_off,
+                                      std::size_t count,
+                                      std::uintptr_t stride,
+                                      std::uint32_t vfptr) {
+    for (std::size_t i = 0; i < count; ++i) {
+        construct_subobject(self, start_off + i * stride, vfptr);
+    }
+}
+
+}  // namespace
+
+// @name Unknown::construct_0044D190
+// @class Unknown
+// @summary Constructor: initializes MFC base, RigManager at +0x78, embedded MFC80/helper subobjects, and two GDI solid brushes at +0xD5C/+0xD64; returns this.
+// @field Unknown +0x00 std::uint32_t vfptr
+// @field Unknown +0x74 std::uint32_t field_0x74
+// @field Unknown +0x78 std::uint8_t rigManager_0x78
+// @field Unknown +0xA4 std::uint32_t field_0xA4
+// @field Unknown +0xA8 std::uint8_t field_0xA8
+// @field Unknown +0xA9 std::uint8_t field_0xA9
+// @field Unknown +0xAC std::uint32_t subobj_0xAC_vfptr
+// @field Unknown +0x100 std::uint32_t subobj_0x100_vfptr
+// @field Unknown +0x598 std::uint8_t subobj_0x598
+// @field Unknown +0x5FC std::uint8_t subobj_0x5FC
+// @field Unknown +0x660 std::uint8_t subobj_0x660
+// @field Unknown +0x6D4 std::uint8_t subobj_0x6D4
+// @field Unknown +0x748 std::uint32_t subobj_0x748_vfptr
+// @field Unknown +0x79C std::uint8_t subobj_0x79C
+// @field Unknown +0x810 std::uint8_t subobj_0x810
+// @field Unknown +0x884 std::uint8_t subobj_0x884
+// @field Unknown +0x8F8 std::uint8_t subobj_0x8F8
+// @field Unknown +0x96C std::uint32_t subobj_0x96C_vfptr
+// @field Unknown +0x9C0 std::uint32_t subobj_0x9C0_vfptr
+// @field Unknown +0xA14 std::uint32_t subobj_0xA14_vfptr
+// @field Unknown +0xC0C std::uint8_t subobj_0xC0C
+// @field Unknown +0xC80 std::uint8_t subobj_0xC80
+// @field Unknown +0xCF4 std::uint8_t subobj_0xCF4
+// @field Unknown +0xD5C std::uint32_t brush_0xD5C_vfptr
+// @field Unknown +0xD60 std::uint32_t brush_0xD5C_handle
+// @field Unknown +0xD64 std::uint32_t brush_0xD64_vfptr
+// @field Unknown +0xD68 std::uint32_t brush_0xD64_handle
+// @field Unknown +0xD6C std::uint32_t field_0xD6C
+// @field Unknown +0xD70 std::uint32_t field_0xD70
+// @field Unknown +0xD74 std::uint32_t field_0xD74
+// @field Unknown +0xD78 std::uint32_t field_0xD78
+void* __thiscall fn_0044D190(void* self, std::uint32_t /*unused*/) {
+    ext_006A6742(self);
+    lift_field<std::uint32_t>(self, 0x00) = 0x00935644;
+    lift_field<std::uint32_t>(self, 0x74) = 0;
+
+    ext_00495A60(sub_at(self, 0x78));
+
+    lift_field<std::uint32_t>(self, 0xA4) = 0xFFFFFFFFu;
+    lift_field<std::uint8_t>(self, 0xA8) = 0;
+    lift_field<std::uint8_t>(self, 0xA9) = 1;
+
+    construct_subobject(self, 0xAC, 0x00929CB4);
+    construct_subobject_array(self, 0x100, 14, 0x54, 0x00929B6C);
+
+    ext_0042EE90(sub_at(self, 0x598));
+    ext_0042EE90(sub_at(self, 0x5FC));
+    ext_0040F0B0(sub_at(self, 0x660));
+    ext_0040F0B0(sub_at(self, 0x6D4));
+
+    construct_subobject(self, 0x748, 0x0092F3BC);
+
+    ext_0040F0B0(sub_at(self, 0x79C));
+    ext_0040F0B0(sub_at(self, 0x810));
+    ext_0040F0B0(sub_at(self, 0x884));
+    ext_0040F0B0(sub_at(self, 0x8F8));
+
+    construct_subobject(self, 0x96C, 0x0092F3BC);
+    construct_subobject(self, 0x9C0, 0x00929CB4);
+    construct_subobject_array(self, 0xA14, 6, 0x54, 0x00929E0C);
+
+    ext_0040F0B0(sub_at(self, 0xC0C));
+    ext_0040FDC0(sub_at(self, 0xC80));
+    ext_00415ED0(sub_at(self, 0xCF4));
+
+    lift_field<std::uint32_t>(self, 0xD60) = 0;
+    lift_field<std::uint32_t>(self, 0xD5C) = 0x0092A254;
+    lift_field<std::uint32_t>(self, 0xD68) = 0;
+    lift_field<std::uint32_t>(self, 0xD64) = 0x0092A254;
+
+    lift_field<std::uint32_t>(self, 0xD70) = 0;
+    lift_field<std::uint32_t>(self, 0xD6C) = 0x0092A5D4;
+    lift_field<std::uint32_t>(self, 0xD78) = 0;
+    lift_field<std::uint32_t>(self, 0xD74) = 0x0092A5D4;
+
+    ext_006A5FFE(sub_at(self, 0xD5C), call_create_solid_brush(mem_0093A0C4));
+    ext_006A5FFE(sub_at(self, 0xD64), call_create_solid_brush(mem_0093A0C8));
+
+    return self;
+}
+} // namespace lift_0044D190
