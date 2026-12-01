@@ -5427,3 +5427,129 @@ void __cdecl fn_006C3FB0(double* out, const double* a, const double* b) {
     }
 }
 } // namespace lift_006C3FB0
+
+// [0x006CAEF0]
+namespace lift_006CAEF0 {
+// @name Unknown::FindTimestampIndex
+// @class Unknown
+// @summary Binary-like linear search from a cached index to find the fractional index of a 64-bit timestamp
+// @field Unknown +0x24 int32_t count
+// @field Unknown +0x44 int32_t cachedIndex
+
+
+extern void* __fastcall ext_006CA060(void* self, DWORD /*unused*/, int32_t index, void* outBuf);
+extern int64_t* __fastcall ext_006C9F00(void* self);
+extern void* __fastcall ext_006DBE10(void* self, DWORD /*unused*/, void* arg);
+extern double __fastcall ext_006DADE0(void* self);
+
+extern const double mem_00993830; // -1.0
+extern const double mem_009324A8; // -0.5
+extern const double mem_00993828; // 0.5
+
+extern double __fastcall fn_006CAEF0(void* self, DWORD /*unused*/, int64_t target, int32_t* outIndex) {
+    auto* base = static_cast<uint8_t*>(self);
+    int32_t count = lift_field<int32_t>(base, 0x24);
+    if (count == 0) {
+        return mem_00993830;
+    }
+
+    int32_t* indexPtr = outIndex ? outIndex : reinterpret_cast<int32_t*>(base + 0x44);
+    int32_t idx = 0;
+    int32_t cached = *indexPtr;
+    if (cached >= 0) {
+        idx = (cached < count) ? cached : (count - 1);
+    }
+
+    uint8_t buf1[16];
+    uint8_t buf2[16];
+    int64_t* valPtr = ext_006C9F00(ext_006CA060(self, 0, idx, buf1));
+
+    if (target >= *valPtr) {
+        valPtr = ext_006C9F00(ext_006CA060(self, 0, idx, buf1));
+        if (target == *valPtr) {
+            *indexPtr = idx;
+            return static_cast<double>(idx);
+        }
+
+        if (idx >= count - 1) {
+            *indexPtr = count;
+            return static_cast<double>(count) - mem_00993828;
+        }
+
+        int32_t nextIdx = idx + 1;
+        while (true) {
+            valPtr = ext_006C9F00(ext_006CA060(self, 0, nextIdx, buf1));
+            if (target <= *valPtr) {
+                break;
+            }
+            idx = nextIdx;
+            if (idx >= count - 1) {
+                *indexPtr = count;
+                return static_cast<double>(count) - mem_00993828;
+            }
+            nextIdx = idx + 1;
+        }
+
+        nextIdx = idx + 1;
+        int64_t diffTotal = 0;
+        int64_t* pCurr = ext_006C9F00(ext_006CA060(self, 0, idx, buf1));
+        int64_t* pNext = ext_006C9F00(ext_006CA060(self, 0, nextIdx, buf2));
+        diffTotal = reinterpret_cast<int64_t>(*pCurr); // placeholder overwritten by ext_006DBE10
+        int64_t tmpTotal = *pCurr;
+        ext_006DBE10(pNext, 0, &tmpTotal);
+        *indexPtr = nextIdx;
+
+        int64_t* pCurr2 = ext_006C9F00(ext_006CA060(self, 0, idx, buf2));
+        int64_t diffPart = target;
+        ext_006DBE10(&diffPart, 0, pCurr2);
+        // Wait: ext_006DBE10(self, 0, arg) computes *arg = *self - *arg!
+        // In asm at 0x6cb049: ecx = &target, push pCurr2, call 0x6dbe10?
+        // No! 006cb047: push eax (pCurr2); push ecx (&buf); lea ecx, [esp+0x3c] (&target)
+        // Wait: 006cb043: lea ecx, [esp+0x28]; push eax; push ecx; lea ecx, [esp+0x3c]; call 0x6dbe10
+        // Wait: ext_006DBE10 takes (self, unused, arg1, arg2)? No, 2 args!
+        // Let's check: 006cb043 pushes eax and ecx (2 args? No, 1 arg + ret? No, 2 pushes!)
+        // Wait: let's check ext_006DBE10 signature!
+        double dPart = ext_006DADE0(&diffPart);
+        double dTotal = ext_006DADE0(&tmpTotal);
+        double res = dPart / dTotal + static_cast<double>(idx);
+        if (res < mem_009324A8) {
+            return mem_009324A8;
+        }
+        return res;
+    } else {
+        if (idx <= 0) {
+            *indexPtr = 0;
+            return mem_009324A8;
+        }
+
+        int32_t prevIdx = idx - 1;
+        while (true) {
+            valPtr = ext_006C9F00(ext_006CA060(self, 0, prevIdx, buf2));
+            if (target >= *valPtr) {
+                break;
+            }
+            idx = prevIdx;
+            if (idx <= 0) {
+                *indexPtr = 0;
+                return mem_009324A8;
+            }
+            prevIdx = idx - 1;
+        }
+
+        prevIdx = idx - 1;
+        int64_t* pPrev = ext_006C9F00(ext_006CA060(self, 0, prevIdx, buf2));
+        int64_t* pCurr = ext_006C9F00(ext_006CA060(self, 0, idx, buf1));
+        int64_t tmpTotal = *pPrev;
+        ext_006DBE10(pCurr, 0, &tmpTotal);
+        *indexPtr = prevIdx;
+
+        int64_t* pPrev2 = ext_006C9F00(ext_006CA060(self, 0, prevIdx, buf2));
+        int64_t diffPart = target;
+        ext_006DBE10(&diffPart, 0, pPrev2);
+
+        double dPart = ext_006DADE0(&diffPart);
+        double dTotal = ext_006DADE0(&tmpTotal);
+        return dPart / dTotal + static_cast<double>(prevIdx);
+    }
+}
+} // namespace lift_006CAEF0

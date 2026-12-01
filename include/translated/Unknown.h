@@ -1643,7 +1643,7 @@ struct Unknown_Fields {
     // +0x24  int32_t*                 begin  (evidence: 0x00677900) // CONFLICT: multiple definitions at +0x24
     // +0x24  uint8_t*                 buffer  (evidence: 0x0078A660) // CONFLICT: multiple definitions at +0x24
     // +0x24  void* field_0x24 (virtual-check object; its vtable slot 0 is called)  (evidence: 0x0042E2C0) // CONFLICT: multiple definitions at +0x24
-    // +0x24  int32_t                  count  (evidence: 0x006CAE80) // CONFLICT: multiple definitions at +0x24
+    // +0x24  int32_t                  count  (evidence: 0x006CAE80, 0x006CAEF0) // CONFLICT: multiple definitions at +0x24
     // +0x24  uint32_t field_0x24 (per-call limit passed to decoder)  (evidence: 0x007BDC20) // CONFLICT: multiple definitions at +0x24
     // +0x24  uint32_t                 defaultArg  (evidence: 0x00466BA0) // CONFLICT: multiple definitions at +0x24
     // +0x24  float field_0x24 (multiplied into the divisor)  (evidence: 0x00554D40) // CONFLICT: multiple definitions at +0x24
@@ -2117,6 +2117,7 @@ struct Unknown_Fields {
     // +0x42  uint16_t                 field_0x42  (evidence: 0x007AF500)
     // +0x44  float field_0x44         (bulk-copied)  (evidence: 0x00506310) // CONFLICT: multiple definitions at +0x44
     // +0x44  int32_t                  bitId  (evidence: 0x00783FD0) // CONFLICT: multiple definitions at +0x44
+    // +0x44  int32_t                  cachedIndex  (evidence: 0x006CAEF0) // CONFLICT: multiple definitions at +0x44
     // +0x44  uint32_t                 cached_begin  (evidence: 0x0062B2E0) // CONFLICT: multiple definitions at +0x44
     // +0x44  MemoryChunk              chunk  (evidence: 0x007DCED0) // CONFLICT: multiple definitions at +0x44
     // +0x44  void**                   elemData  (evidence: 0x006E90D0) // CONFLICT: multiple definitions at +0x44
