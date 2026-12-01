@@ -5945,3 +5945,87 @@ void fn_00451BE0(void* self, uint8_t flag) {
     reinterpret_cast<InvalidateRectFn>(static_cast<uintptr_t>(mem_00925688))(hwnd3, nullptr, TRUE);
 }
 } // namespace lift_00451BE0
+
+// [0x00452580]
+namespace lift_00452580 {
+extern void* __thiscall ext_00494860(void* self, void* out_str, int32_t index);
+extern void ext_00495F90(void* out_vec, const void* target_name, void* container);
+extern void __thiscall ext_0044DD70(void* self, void* listbox_ctrl, int32_t arg2);
+extern void ext_006A5C5C(void* ptr);
+
+extern void* mem_00925694;
+extern void* mem_00925134;
+extern void* mem_00924FE0;
+extern void* mem_00924FF0;
+extern void* mem_00924FF4;
+
+// @name populateListBoxFromContainer
+// @summary Resets a listbox, populates it with matching element strings from a container, selects the first item if non-empty, and updates horizontal extent.
+// @field Unknown +0x74 void* container
+// @field Unknown +0x78 uint8_t string_array
+// @field Unknown +0xA4 int32_t selected_index
+// @field Unknown +0x748 uint8_t listbox_ctrl
+// @field Unknown +0x768 void* listbox_hwnd
+void __thiscall fn_00452580(void* self) {
+    struct MsvcVec {
+        uint32_t pad;
+        uint8_t* begin;
+        uint8_t* end;
+        uint8_t* end_cap;
+    };
+
+    using SendMessageAFn = int32_t(__stdcall*)(void*, uint32_t, uint32_t, int32_t);
+    using InvalidParamFn = void(__cdecl*)();
+    using CopyCtorFn = void(__thiscall*)(void*, const void*);
+    using CStrFn = const char*(__thiscall*)(const void*);
+    using DtorFn = void(__thiscall*)(void*);
+
+    auto send_msg = reinterpret_cast<SendMessageAFn>(mem_00925694);
+    void* listbox_hwnd = lift_field<void*>(self, 0x768);
+    send_msg(listbox_hwnd, 0x184, 0, 0);
+
+    void* container = lift_field<void*>(self, 0x74);
+    if (container == nullptr) {
+        return;
+    }
+
+    MsvcVec vec{};
+    uint8_t target_name[0x1C]{};
+    int32_t index = lift_field<int32_t>(self, 0xA4);
+    ext_00494860(reinterpret_cast<uint8_t*>(self) + 0x78, target_name, index);
+    ext_00495F90(&vec, target_name, container);
+
+    uint8_t* it = vec.begin;
+    if (it > vec.end) {
+        reinterpret_cast<InvalidParamFn>(mem_00925134)();
+    }
+
+    while (it != vec.end) {
+        if (it >= vec.end) {
+            reinterpret_cast<InvalidParamFn>(mem_00925134)();
+        }
+        uint8_t temp_str[0x1C]{};
+        reinterpret_cast<CopyCtorFn>(mem_00924FE0)(temp_str, it);
+        const char* str_ptr = reinterpret_cast<CStrFn>(mem_00924FF0)(temp_str);
+        send_msg(lift_field<void*>(self, 0x768), 0x180, 0, static_cast<int32_t>(reinterpret_cast<uintptr_t>(str_ptr)));
+        reinterpret_cast<DtorFn>(mem_00924FF4)(temp_str);
+        it += 0x1C;
+    }
+
+    send_msg(lift_field<void*>(self, 0x768), 0x185, 0, -1);
+    int32_t count = send_msg(lift_field<void*>(self, 0x768), 0x18B, 0, 0);
+    if (count > 0) {
+        send_msg(lift_field<void*>(self, 0x768), 0x185, 1, 0);
+    }
+
+    ext_0044DD70(self, reinterpret_cast<uint8_t*>(self) + 0x748, 0);
+    reinterpret_cast<DtorFn>(mem_00924FF4)(target_name);
+
+    if (vec.begin != nullptr) {
+        for (uint8_t* p = vec.begin; p != vec.end; p += 0x1C) {
+            reinterpret_cast<DtorFn>(mem_00924FF4)(p);
+        }
+        ext_006A5C5C(vec.begin);
+    }
+}
+} // namespace lift_00452580
