@@ -11418,3 +11418,95 @@ void __thiscall fn_00677460(void* self) {
     lift_field<uint32_t>(self, 0x78) = reinterpret_cast<uint32_t(__thiscall*)(void*)>(vtable[9])(view);
 }
 } // namespace lift_00677460
+
+// [0x00677E40]
+namespace lift_00677E40 {
+extern void ext_00451670(void* self, const uint32_t* target);
+extern void ext_005A6300(void* self, const uint32_t* target);
+extern uint8_t** ext_004F0340(void* self, uint8_t** out, uint8_t* sentinelA,
+                              uint8_t* first, uint8_t* sentinelB, uint8_t* last);
+extern void* ext_004AFF30(void* self, const void* src);
+extern uint32_t ext_00661650(void* self, uint32_t value);
+extern void ext_004AF570(void* self, uint32_t value);
+extern void ext_00493D90(void* self);
+extern void ext_00466BA0(void* self, uint32_t arg1, uint32_t arg2);
+extern void ext_00677460(void* self);
+extern void* mem_00925134;
+
+static void invalid_parameter_noinfo() {
+    using FP = void (*)();
+    (*reinterpret_cast<FP*>(&mem_00925134))();
+}
+
+// @name Unknown::setOwnerAndRebuild_00677E40
+// @class Unknown
+// @summary Updates the owner pointer at +0x40 (unregistering from old owner and optionally registering with new owner), rebuilds the +0x20 vector from src via +0x30, dispatches +0x30 to +0x44, and rebuilds the dialog tree.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x20 uint8_t* field_0x20
+// @field Unknown +0x24 uint8_t* field_0x24
+// @field Unknown +0x28 uint8_t* field_0x28
+// @field Unknown +0x30 uint8_t* field_0x30
+// @field Unknown +0x34 uint8_t* field_0x34
+// @field Unknown +0x38 uint8_t* field_0x38
+// @field Unknown +0x40 void* field_0x40
+// @field Unknown +0x44 uint8_t* field_0x44
+void fn_00677E40(void* self, void* newOwner, const void* src, uint8_t registerWithOwner) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    void* oldOwner = lift_field<void*>(self, 0x40);
+    if (newOwner != oldOwner) {
+        if (oldOwner != nullptr) {
+            uint32_t selfEntry = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x04));
+            ext_00451670(static_cast<uint8_t*>(oldOwner) + 0x04, &selfEntry);
+        }
+        lift_field<void*>(self, 0x40) = newOwner;
+        if (newOwner != nullptr && registerWithOwner != 0) {
+            uint32_t selfEntry = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x04));
+            ext_005A6300(static_cast<uint8_t*>(newOwner) + 0x04, &selfEntry);
+        }
+    }
+
+    uint8_t* vecA = base + 0x20;
+    uint8_t* endA = lift_field<uint8_t*>(self, 0x28);
+    if (!(lift_field<uint8_t*>(self, 0x24) <= endA)) {
+        invalid_parameter_noinfo();
+    }
+    uint8_t* firstA = lift_field<uint8_t*>(self, 0x24);
+    if (!(firstA <= lift_field<uint8_t*>(self, 0x28))) {
+        invalid_parameter_noinfo();
+    }
+    uint8_t* outPair[2] = {nullptr, nullptr};
+    ext_004F0340(vecA, outPair, vecA, firstA, vecA, endA);
+
+    uint8_t* vecB = base + 0x30;
+    ext_004AFF30(vecB, src);
+
+    uint8_t* cur = lift_field<uint8_t*>(self, 0x34);
+    if (!(cur <= lift_field<uint8_t*>(self, 0x38))) {
+        invalid_parameter_noinfo();
+    }
+    while (true) {
+        uint8_t* endB = lift_field<uint8_t*>(self, 0x38);
+        if (!(lift_field<uint8_t*>(self, 0x34) <= endB)) {
+            invalid_parameter_noinfo();
+        }
+        if (cur == endB) {
+            break;
+        }
+        if (!(cur < lift_field<uint8_t*>(self, 0x38))) {
+            invalid_parameter_noinfo();
+        }
+        uint32_t value = *reinterpret_cast<uint32_t*>(cur);
+        uint8_t tmp[16] = {};
+        uint32_t converted = ext_00661650(tmp, value);
+        ext_004AF570(vecA, converted);
+        ext_00493D90(tmp);
+        if (!(cur < lift_field<uint8_t*>(self, 0x38))) {
+            invalid_parameter_noinfo();
+        }
+        cur += 4;
+    }
+
+    ext_00466BA0(base + 0x44, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vecB)), 0);
+    ext_00677460(self);
+}
+} // namespace lift_00677E40
