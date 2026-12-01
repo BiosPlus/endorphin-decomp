@@ -7647,3 +7647,69 @@ void* __thiscall fn_00587C80(void* self, const void* other) {
     return self;
 }
 } // namespace lift_00587C80
+
+// [0x00583C90]
+namespace lift_00583C90 {
+// @name sub_00583C90
+// @summary Recursively traverses a node's children, extracts transform channels for matching nodes, and updates named float-value entries.
+// @field Node +0x168 void* field_0x168
+// @field Node +0x1d4 void** children_begin
+// @field Node +0x1d8 void** children_end
+
+extern void* ext_006A6E9E(void* inptr, int32_t vfdelta, void* srctype, void* targettype, int32_t isreference);
+extern uint8_t __stdcall ext_00553960(void* obj);
+extern void* __thiscall ext_0049EEE0(void* self, void* src);
+extern void __thiscall ext_00557430(void* self, void* arg1, void* channels, uint8_t flags);
+extern void __thiscall ext_00583AE0(void* self, void* arg0, void* arg1);
+extern void ext_006A5C5C(void* ptr);
+extern void (*mem_00925134)(void);
+
+struct LocalChannelVector {
+    uint32_t field_0x00;
+    void* begin;
+    void* end;
+    void* cap;
+};
+
+void __thiscall fn_00583C90(void* self, void* arg0, void* node) {
+    void** begin = *reinterpret_cast<void***>(reinterpret_cast<uint8_t*>(node) + 0x1D4);
+    void** end = *reinterpret_cast<void***>(reinterpret_cast<uint8_t*>(node) + 0x1D8);
+    if (begin > end) {
+        mem_00925134();
+    }
+
+    for (void** it = begin; it != end; ++it) {
+        void* child = *it;
+        void* cast_result = ext_006A6E9E(
+            child,
+            0,
+            reinterpret_cast<void*>(0x00A2FBBC),
+            reinterpret_cast<void*>(0x00A36694),
+            0
+        );
+
+        if (child != nullptr) {
+            if (ext_00553960(child) == 0 && cast_result == nullptr) {
+                LocalChannelVector channels{};
+                ext_0049EEE0(&channels, reinterpret_cast<uint8_t*>(child) + 0x168);
+                ext_00557430(self, child, &channels, 1);
+
+                using GetKeyFn = void* (__thiscall*)(void*, void*);
+                void** vtable = *reinterpret_cast<void***>(child);
+                GetKeyFn get_key = reinterpret_cast<GetKeyFn>(vtable[0x24 / 4]);
+                void* key = get_key(child, &channels);
+
+                ext_00583AE0(self, arg0, key);
+
+                if (channels.begin != nullptr) {
+                    ext_006A5C5C(channels.begin);
+                }
+                channels.begin = nullptr;
+                channels.end = nullptr;
+                channels.cap = nullptr;
+            }
+            fn_00583C90(self, arg0, child);
+        }
+    }
+}
+} // namespace lift_00583C90
