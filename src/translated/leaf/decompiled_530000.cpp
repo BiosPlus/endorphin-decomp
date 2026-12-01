@@ -5397,3 +5397,139 @@ void* __thiscall fn_0053A930(void* self, float arg0, uint32_t flags) {
     return mem_00AF053C;
 }
 } // namespace lift_0053A930
+
+// [0x00534060] sub_00534060 (737 bytes)
+namespace lift_00534060 {
+// Known callee 0x005405B0: sub_005405B0 (Member forwarding thunk: loads subobject pointer at +0x0 and tail-calls sub_00548AB0.)
+extern void ext_005405B0(void* self);
+// Known callee 0x00540E40: renderViewportGizmo (Pushes OpenGL matrix and attribute state, applies camera view matrix with offset, sets line width to 2.0, invokes subobject vtable+0x58(1), and restores state.)
+extern void ext_00540E40(void* self);
+// Known callee 0x00540720: drawNoiseQuad (Draws a 2D textured quad using the procedural noise texture at an x-offset derived from self[0]+0xC0.)
+extern void ext_00540720(void* self);
+// Known callee 0x0054C800: glPrintFormatted (Formats a string with vsprintf and renders it using OpenGL display lists.)
+extern void ext_0054C800(const char* fmt, ...);
+// Known callee 0x0054C7F0: DeleteGlobalDisplayListRange (Deletes the 0x60-entry block of GL display lists starting at the global base list id.)
+extern void ext_0054C7F0(void* self);
+// Known callee 0x0054C770: Unknown::BuildFontDisplayLists (Creates a 96-glyph bitmap display-list font (ASCII 32..127) from the name string at +0x08 and the height at +0x04, selected into the given DC.)
+extern void ext_0054C770(void* self, HDC hdc);
+// Known callee 0x00547CE0: sub_00547CE0 (Returns 1 if this->field_0xA4 is non-null and its byte at +0x30 is nonzero, else 0.)
+extern int ext_00547CE0(void* self);
+// Known callee 0x00547D00: sub_00547D00 (Member forwarding thunk: loads subobject pointer at +0xA4 and tail-calls sub_005DC420.)
+extern int ext_00547D00(void* self);
+
+// OpenGL32 / MSVCP80 imports, called through their IAT slots.
+extern void (__stdcall* const mem_009253D8)(GLenum mode);                        // glMatrixMode
+extern void (__stdcall* const mem_00925414)();                                   // glPushMatrix
+extern void (__stdcall* const mem_009253D4)();                                   // glLoadIdentity
+extern void (__stdcall* const mem_00925410)(GLdouble l, GLdouble r, GLdouble b, GLdouble t, GLdouble n, GLdouble f); // glOrtho
+extern void (__stdcall* const mem_0092540C)(const GLfloat* v);                   // glColor3fv
+extern void (__stdcall* const mem_00925408)(GLdouble x, GLdouble y);            // glRasterPos2d
+extern void (__stdcall* const mem_00925404)();                                   // glPopMatrix
+extern const char* (__thiscall* const mem_00924FF0)(void* str);                 // std::string::c_str
+extern bool (__cdecl* const mem_00924FC8)(const void* str, const char* s);      // operator==(std::string, const char*)
+
+// .rdata constants
+extern const double mem_0092C510; // 2.0
+extern const double mem_009548F0; // -2.0
+extern const double mem_009939D8; // 0.01
+extern const double mem_00993828; // 0.5
+extern const double mem_00993840; // 3.0
+extern const double mem_009548E0; // 12.0
+
+// .rdata string literals
+extern const char mem_009548E8[]; // printf-style format (first overlay line)
+extern const char mem_009548C8[]; // printf-style format (time readout)
+extern const char mem_00928B5D[]; // comparison string
+
+// @name Unknown::drawTimecodeOverlay
+// @class Unknown
+// @summary Sets up an ortho projection over the viewport, draws the gizmo and label overlays, and prints a H:MM:SS.mmm time readout.
+// @field Unknown +0x24 HDC hdc
+// @field Unknown +0x64 std::string field_0x64
+// @field Unknown +0x80 std::string field_0x80
+// @field Unknown +0x1DC uint8_t field_0x1DC
+// @field Unknown +0x1E0 int32_t field_0x1E0
+// @field Unknown +0x200 uint8_t field_0x200
+// @field Unknown +0x490 uint8_t field_0x490
+// @field Unknown +0x4B0 const GLfloat* field_0x4B0
+void fn_00534060(void* self, void* viewport, int32_t mode) {
+    if (mode == 0x1C02) {
+        return;
+    }
+
+    void* vp = viewport;
+    void* a = lift_field<void*>(vp, 0);
+    const double d = lift_field<double>(a, 0xC0);
+
+    // Projection setup: push projection, ortho(0, d, 0, 1, -2, 2).
+    mem_009253D8(0x1701); // GL_PROJECTION
+    mem_00925414();
+    mem_009253D4();
+    mem_00925410(0.0, d, 0.0, 1.0, mem_009548F0, mem_0092C510);
+
+    // Modelview setup and sub-draws.
+    mem_009253D8(0x1700); // GL_MODELVIEW
+    mem_009253D4();
+    ext_005405B0(vp);
+    ext_00540E40(vp);
+    if (lift_field<uint8_t>(self, 0x490) != 0) {
+        ext_00540720(vp);
+    }
+
+    mem_0092540C(lift_field<const GLfloat*>(self, 0x4B0));
+
+    const double x0 = d * mem_009939D8;
+    const double I = static_cast<double>(lift_field<int32_t>(self, 0x1E0));
+    const int32_t Wi = lift_field<int32_t>(vp, 0x10) - lift_field<int32_t>(vp, 0x8);
+    const double Wd = static_cast<double>(Wi);
+    mem_00925408(x0, 1.0 - (x0 + mem_00993828 * I) / Wd);
+
+    // First overlay line: name from the vtable getter at slot 7 of object 'a'.
+    void* const vtbl = lift_field<void*>(a, 0);
+    using NameGetter = void* (*)(void* self_);
+    void* const nameObj = reinterpret_cast<NameGetter>(reinterpret_cast<void**>(vtbl)[7])(a);
+    ext_0054C800(mem_009548E8, mem_00924FF0(nameObj));
+
+    // Label check: show the label if either string matches the sentinel.
+    const bool eq64 = mem_00924FC8(static_cast<uint8_t*>(self) + 0x64, mem_00928B5D);
+    if (eq64 || mem_00924FC8(static_cast<uint8_t*>(self) + 0x80, mem_00928B5D)) {
+        const double Id = static_cast<double>(lift_field<int32_t>(self, 0x1E0));
+        const double Wd2 = static_cast<double>(lift_field<int32_t>(vp, 0x10) - lift_field<int32_t>(vp, 0x8));
+        mem_00925408(x0, 1.0 - (Id + mem_00993840 * Id) / Wd2);
+
+        ext_0054C7F0(static_cast<uint8_t*>(self) + 0x1DC);
+        ext_0054C770(static_cast<uint8_t*>(self) + 0x200, lift_field<HDC>(self, 0x24));
+
+        const bool eq80 = mem_00924FC8(static_cast<uint8_t*>(self) + 0x80, mem_00928B5D);
+        void* const label = eq80 ? static_cast<uint8_t*>(self) + 0x80
+                                 : static_cast<uint8_t*>(self) + 0x64;
+        ext_0054C800(mem_009548E8, mem_00924FF0(label));
+
+        ext_0054C7F0(static_cast<uint8_t*>(self) + 0x200);
+        ext_0054C770(static_cast<uint8_t*>(self) + 0x1DC, lift_field<HDC>(self, 0x24));
+    }
+
+    // Time readout, only if ext_00547CE0(a) reports a valid subobject.
+    if (ext_00547CE0(a) != 0) {
+        const int32_t t = ext_00547D00(a);
+        const int32_t ms = t % 1000;
+        const int32_t totalSec = t / 1000;
+        const int32_t secs = totalSec % 60;
+        const int32_t totalMin = totalSec / 60;
+        const int32_t minutes = totalMin % 60;
+        const int32_t hours = totalMin / 60;
+
+        const double Ia = static_cast<double>(lift_field<int32_t>(self, 0x1E0));
+        const double Wd3 = static_cast<double>(lift_field<int32_t>(vp, 0x10) - lift_field<int32_t>(vp, 0x8));
+        const double Hd = static_cast<double>(lift_field<int32_t>(vp, 0xC) - lift_field<int32_t>(vp, 0x4));
+        mem_00925408(d * (1.0 - (Ia / Hd) * mem_009548E0), Ia / Wd3);
+
+        ext_0054C800(mem_009548C8, hours, minutes, secs, ms);
+    }
+
+    // Restore matrix state.
+    mem_009253D8(0x1701);
+    mem_00925404();
+    mem_009253D8(0x1700);
+}
+} // namespace lift_00534060
