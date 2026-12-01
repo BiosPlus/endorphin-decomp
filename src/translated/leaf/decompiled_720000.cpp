@@ -9303,3 +9303,156 @@ extern void __thiscall fn_0072DA20(void* self) {
     ext_006B9D70(static_cast<uint8_t*>(self) + 0x04);
 }
 } // namespace lift_0072D640
+
+// [0x0072E9D0]
+namespace lift_0072E9D0 {
+void __cdecl ext_006A7270(void);
+void __thiscall ext_006B9D70(void* self);
+void __cdecl ext_006A5C5C(void* ptr);
+void __thiscall ext_006D2250(void* self);
+void* __thiscall ext_006B9960(void* self);
+bool __thiscall ext_00726770(void* self, uint32_t key);
+bool __thiscall ext_00726860(void* self);
+uint32_t __thiscall ext_00726AA0(void* self, uint32_t key, uint32_t defaultValue);
+void* __thiscall ext_006B9EC0(void* self, const char* s);
+void* __cdecl ext_006A5C62(uint32_t size);
+void* __thiscall ext_006F9B30(void* self);
+const char* __thiscall ext_00726A40(void* self);
+void* __thiscall ext_00722E20(void* self);
+void* __thiscall ext_006B9D10(void* self);
+void __thiscall ext_00726840(void* self);
+int32_t __thiscall ext_006E7460(void* self);
+int32_t __thiscall ext_00726610(void* self, const char* path);
+uint8_t __thiscall ext_00723490(void* self, int32_t path, int32_t arg2, int32_t arg3, int32_t arg4);
+void* __thiscall ext_00726D40(void* self, uint64_t* out, uint32_t key);
+uint8_t __thiscall ext_00723920(void* self);
+int32_t __thiscall ext_007313F0(void* self);
+void __thiscall ext_006F9DB0(void* self, int32_t value);
+void __thiscall ext_00722F80(void* self);
+void __thiscall ext_007268D0(void* self);
+void* __thiscall ext_006B9E60(void* self, void* arg);
+int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+bool __thiscall ext_006BA780(void* self, void* arg);
+
+// @name Unknown::loadConfigEntries
+// @class Unknown
+// @summary Clears existing entries in +0xB4/+0xF0, loads new entries from +0xAC config, and selects the default or first entry.
+// @field Unknown +0xAC void* config_subobject
+// @field Unknown +0xB4 void* target_subobject
+static void copy16(void* dst, const void* src) {
+    lift_field<uint32_t>(dst, 0x00) = lift_field<uint32_t>(src, 0x00);
+    lift_field<uint32_t>(dst, 0x04) = lift_field<uint32_t>(src, 0x04);
+    lift_field<uint32_t>(dst, 0x08) = lift_field<uint32_t>(src, 0x08);
+    lift_field<uint32_t>(dst, 0x0C) = lift_field<uint32_t>(src, 0x0C);
+}
+
+static void populateEntry(void* config_src, void* entry, void* self_for_buffer) {
+    uint32_t val = ext_00726AA0(config_src, 0x00AAD2A8, 0x00B5D2C0);
+    ext_006B9EC0(reinterpret_cast<uint8_t*>(entry) + 0x98, reinterpret_cast<const char*>(val));
+
+    uint8_t buf1[0x10];
+    ext_00726D40(config_src, reinterpret_cast<uint64_t*>(buf1), 0x00AAD29C);
+    copy16(reinterpret_cast<uint8_t*>(entry) + 0xE8, buf1);
+
+    uint8_t buf2[0x10];
+    ext_00726D40(config_src, reinterpret_cast<uint64_t*>(buf2), 0x00AAD28C);
+    copy16(reinterpret_cast<uint8_t*>(entry) + 0xF8, buf2);
+
+    if (self_for_buffer != nullptr) {
+        int32_t buf_val = ext_007313F0(self_for_buffer);
+        ext_006F9DB0(entry, buf_val);
+    }
+}
+
+void __thiscall fn_0072E9D0(void* self) {
+    ext_006A7270();
+    uint8_t* target = lift_field<uint8_t*>(self, 0xB4);
+    uint8_t* arr = target + 0xF0;
+    int32_t count = lift_field<int32_t>(arr, 0x00);
+    while (count != 0) {
+        count--;
+        void* item = lift_field<void**>(arr, 0x10)[count];
+        if (item != nullptr) {
+            ext_006B9D70(reinterpret_cast<uint8_t*>(item) + 0x98);
+            ext_006B9D70(reinterpret_cast<uint8_t*>(item) + 0x4C);
+            ext_006B9D70(item);
+            ext_006A5C5C(item);
+        }
+    }
+    ext_006D2250(arr);
+    ext_006B9960(target + 0x108);
+
+    uint8_t* config = lift_field<uint8_t*>(self, 0xAC) + 4;
+    if (!ext_00726770(config, 0x00AAD2D0)) {
+        return;
+    }
+
+    bool found = false;
+    if (ext_00726860(config)) {
+        uint32_t header_str = ext_00726AA0(config, 0x00AAD2C8, 0x00B5D2C0);
+        ext_006B9EC0(lift_field<uint8_t*>(self, 0xB4) + 0x108, reinterpret_cast<const char*>(header_str));
+
+        while (ext_00726770(config, 0x00AAD2C0)) {
+            void* mem = ext_006A5C62(0x118);
+            void* entry = (mem != nullptr) ? ext_006F9B30(mem) : nullptr;
+            const char* name = ext_00726A40(config);
+            ext_006B9EC0(entry, name);
+
+            if (ext_00726860(config)) {
+                if (ext_00726770(config, 0x00AAD2B4)) {
+                    uint8_t obj1[0x1000];
+                    ext_00722E20(obj1);
+                    uint8_t str1[0x4C];
+                    ext_006B9D10(str1);
+                    uint8_t str2[0x4C];
+                    ext_006B9D10(str2);
+
+                    const char* raw_path = ext_00726A40(config);
+                    ext_006B9EC0(str1, raw_path);
+                    ext_00726840(config);
+
+                    int32_t path_val = ext_006E7460(str1);
+                    int32_t resolved = ext_00726610(config, reinterpret_cast<const char*>(path_val));
+                    ext_006B9EC0(str2, reinterpret_cast<const char*>(resolved));
+
+                    int32_t full_path = ext_006E7460(str2);
+                    if (ext_00723490(obj1 + 0x10, full_path, 0, 1, 0) != 0) {
+                        populateEntry(obj1, entry, nullptr);
+                        ext_00723920(obj1);
+                    } else if (lift_field<uint8_t>(lift_field<void*>(self, 0xAC), 0x18) != 0) {
+                        populateEntry(config, entry, self);
+                    }
+
+                    ext_006B9D70(str2);
+                    ext_006B9D70(str1);
+                    ext_00722F80(obj1);
+                } else {
+                    populateEntry(config, entry, self);
+                }
+                ext_007268D0(config);
+            }
+
+            ext_006B9E60(reinterpret_cast<uint8_t*>(entry) + 0x4C, entry);
+            uint8_t* cur_arr = lift_field<uint8_t*>(self, 0xB4) + 0xF0;
+            ext_006D2170(cur_arr, lift_field<int32_t>(cur_arr, 0x00), &entry);
+            ext_00726840(config);
+
+            if (ext_006BA780(lift_field<uint8_t*>(self, 0xB4) + 0x108, entry)) {
+                found = true;
+            }
+        }
+        ext_007268D0(config);
+    }
+
+    ext_00726840(config);
+    if (!found) {
+        uint8_t* sub = lift_field<uint8_t*>(self, 0xB4);
+        if (lift_field<int32_t>(sub, 0xF0) > 0) {
+            void* first = lift_field<void**>(sub, 0x100)[0];
+            ext_006B9E60(sub + 0x108, first);
+        } else {
+            ext_006B9EC0(sub + 0x108, reinterpret_cast<const char*>(0x00B5D2C0));
+        }
+    }
+}
+} // namespace lift_0072E9D0
