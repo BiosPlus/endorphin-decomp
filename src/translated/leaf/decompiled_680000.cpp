@@ -8175,3 +8175,36 @@ void fn_006826D0(void* self, const void* str) {
     ext_00436F30(fr + 0x18);
 }
 } // namespace lift_006826D0
+
+// [0x00686B60] sub_00686B60 (180 bytes)
+namespace lift_00686B60 {
+extern void ext_00686830(void* self, void* arg2, char* pos, uint32_t count, uint32_t arg4);
+extern int mem_00925134;
+
+// @name Vector148::insertOne
+// @class Vector148
+// @summary Single-element insert into a 148-byte (0x94) record vector; writes {self, pointer to the inserted slot} to out.
+// @field Vector148 +0x04 char* begin
+// @field Vector148 +0x08 char* end
+void fn_00686B60(void* self, void** out, void* arg2, char* pos, uint32_t arg4) {
+    (void)&mem_00925134;  // metadata-only: IAT slot for _invalid_parameter_noinfo (debug range checks omitted)
+
+    // Element index of the insert position, relative to the current begin.
+    // Only computed when the vector is non-empty; otherwise the index is 0.
+    ptrdiff_t index = 0;
+    char* begin = lift_field<char*>(self, 4);
+    char* end = lift_field<char*>(self, 8);
+    if (begin != nullptr && (end - begin) / 148 != 0) {
+        index = (pos - begin) / 148;
+    }
+
+    ext_00686830(self, arg2, pos, 1, arg4);
+
+    // Re-read begin, since the callee may have reallocated the storage.
+    char* newBegin = lift_field<char*>(self, 4);
+    char* result = newBegin + index * 148;
+
+    out[0] = self;
+    out[1] = result;
+}
+} // namespace lift_00686B60
