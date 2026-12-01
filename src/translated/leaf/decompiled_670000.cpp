@@ -11015,3 +11015,47 @@ void __thiscall sub_0067E820(float* self, const float* rhs) {
     std::memcpy(self, res, sizeof(out));
 }
 } // namespace lift_0067E820
+
+// [0x0067E6C0]
+namespace lift_0067E6C0 {
+// @name Matrix4x4::reflect
+// @class Matrix4x4
+// @summary Multiplies this 4x4 matrix by a plane reflection matrix.
+// @field Matrix4x4 +0x00 float[16] m
+
+extern float* __thiscall ext_004875A0(const float* self, float* out, const float* rhs);
+
+void __thiscall sub_0067E6C0(float* self, const float* plane) {
+    const float x = plane[0];
+    const float y = plane[1];
+    const float z = plane[2];
+    const float w = plane[3];
+
+    float m[16];
+    m[0] = 1.0f - 2.0f * x * x;
+    m[1] = -2.0f * x * y;
+    m[2] = -2.0f * x * z;
+    m[3] = 0.0f;
+
+    m[4] = -2.0f * x * y;
+    m[5] = 1.0f - 2.0f * y * y;
+    m[6] = -2.0f * y * z;
+    m[7] = 0.0f;
+
+    m[8] = -2.0f * x * z;
+    m[9] = -2.0f * y * z;
+    m[10] = 1.0f - 2.0f * z * z;
+    m[11] = 0.0f;
+
+    m[12] = -2.0f * x * w;
+    m[13] = -2.0f * y * w;
+    m[14] = -2.0f * z * w;
+    m[15] = 1.0f;
+
+    float tmp[16];
+    float* res = ext_004875A0(self, tmp, m);
+    for (int i = 0; i < 16; ++i) {
+        self[i] = res[i];
+    }
+}
+} // namespace lift_0067E6C0
