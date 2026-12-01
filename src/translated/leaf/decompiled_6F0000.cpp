@@ -7747,3 +7747,29 @@ DWORD fn_006FC100(void* self, int32_t index, DWORD arg1) {
     return ext_006FBF10(self, payload, arg1, -1);
 }
 } // namespace lift_006FC100
+
+// [0x006FBC90]
+namespace lift_006FBC90 {
+extern void __thiscall ext_006FBC70(void* self, void* node);
+
+// @name Node::disconnectMatchingEntries
+// @class Node
+// @summary Walks entries from last to first; for each entry whose target's key matches, calls Node::disconnectFrom on target's payload.
+// @field Node +0x10 uint8_t* entries
+// @field Node +0x14 int32_t count
+void __thiscall Node_disconnectMatchingEntries(void* self) {
+    uint8_t* s = (uint8_t*)self;
+    int32_t i = *(int32_t*)(s + 0x14) - 1;
+    while (i >= 0) {
+        uint8_t* e = *(uint8_t**)(s + 0x10) + i * 12;
+        uint8_t* t = *(uint8_t**)(e + 4);
+        if (t && *(uint32_t*)t == *(uint32_t*)e) {
+            void* p = *(void**)(t + 4);
+            if (p) ext_006FBC70(self, p);
+        }
+        int32_t cnt = *(int32_t*)(s + 0x14);
+        if (i > cnt) i = cnt - 1;
+        else i--;
+    }
+}
+} // namespace lift_006FBC90

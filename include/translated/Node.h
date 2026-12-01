@@ -77,7 +77,7 @@ struct Node_Fields {
     // +0xC   uint32_t                 vtable3  (evidence: 0x00587FD0) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    vtable_or_subobj  (evidence: 0x00446240) // CONFLICT: multiple definitions at +0xC
     // +0x10  float                    boundsMin_z  (evidence: 0x007DB780) // CONFLICT: multiple definitions at +0x10
-    // +0x10  uint8_t*                 entries  (evidence: 0x006FB6D0) // CONFLICT: multiple definitions at +0x10
+    // +0x10  uint8_t*                 entries  (evidence: 0x006FB6D0, 0x006FBC90) // CONFLICT: multiple definitions at +0x10
     // +0x10  DWORD                    field_0x10  (evidence: 0x006FBD70) // CONFLICT: multiple definitions at +0x10
     // +0x10  intptr_t                 field_0x10  (evidence: 0x00673B90) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t                 field_0x10  (evidence: 0x00587FD0, 0x007C6DE0) // CONFLICT: multiple definitions at +0x10
@@ -87,6 +87,7 @@ struct Node_Fields {
     // +0x14  const float*             angular_vel  (evidence: 0x007F83B0) // CONFLICT: multiple definitions at +0x14
     // +0x14  float                    boundsMax_x  (evidence: 0x007DB780) // CONFLICT: multiple definitions at +0x14
     // +0x14  int32_t                  childCount  (evidence: 0x006C2860) // CONFLICT: multiple definitions at +0x14
+    // +0x14  int32_t                  count  (evidence: 0x006FBC90) // CONFLICT: multiple definitions at +0x14
     // +0x14  int32_t                  field_0x14  (evidence: 0x006FB5C0) // CONFLICT: multiple definitions at +0x14
     // +0x14  intptr_t                 field_0x14  (evidence: 0x00673B90) // CONFLICT: multiple definitions at +0x14
     // +0x14  std::string              field_0x14  (evidence: 0x005881D0, 0x008707F0) // CONFLICT: multiple definitions at +0x14
