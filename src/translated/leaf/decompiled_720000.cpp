@@ -7435,3 +7435,54 @@ extern bool __thiscall fn_00724FE0(void* self, int32_t frameIndex) {
     return true;
 }
 } // namespace lift_00724FE0
+
+// [0x0072FA60]
+namespace lift_0072FA60 {
+// @name Unknown::loadSceneInfo_0072FA60
+// @class Unknown
+// @summary Queries "SceneInfo" and "Type" on the +0xAC+0x4 subobject, populates a result via sub_0072F8D0, and cleans up.
+// @field Unknown +0xAC void* field_0xAC
+
+
+extern bool __thiscall ext_00726770(void* self, const char* key);
+extern bool __thiscall ext_00726860(void* self);
+extern uint32_t __thiscall ext_00726AA0(void* self, const char* key, uint32_t defaultValue);
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+extern int32_t __thiscall ext_0072F8D0(void* self, void* arg);
+extern void __thiscall ext_007268D0(void* self);
+extern void __thiscall ext_006B9D70(void* self);
+extern void __thiscall ext_00726840(void* self);
+
+extern const char mem_00AAD3A8[];
+extern const char mem_00AA8E24[];
+extern uint32_t mem_00B5D2C0;
+
+extern int32_t __thiscall fn_0072FA60(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    auto getTarget = [base]() -> void* {
+        uint8_t* ptr = lift_field<uint8_t*>(base, 0xAC);
+        return ptr + 0x4;
+    };
+
+    int32_t result = 0;
+    if (!ext_00726770(getTarget(), mem_00AAD3A8)) {
+        return result;
+    }
+
+    if (ext_00726860(getTarget())) {
+        uint32_t typeVal = ext_00726AA0(
+            getTarget(),
+            mem_00AA8E24,
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00B5D2C0))
+        );
+        uint8_t local_str[0x48];
+        ext_006B9D80(local_str, reinterpret_cast<const char*>(static_cast<uintptr_t>(typeVal)));
+        result = ext_0072F8D0(self, local_str);
+        ext_007268D0(getTarget());
+        ext_006B9D70(local_str);
+    }
+
+    ext_00726840(getTarget());
+    return result;
+}
+} // namespace lift_0072FA60
