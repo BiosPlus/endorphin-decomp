@@ -4435,3 +4435,77 @@ uint32_t fn_0080FDE0(uint32_t value, const char* name) {
     return node;
 }
 } // namespace lift_0080FDE0
+
+// [0x00802600]
+namespace lift_00802600 {
+// @name initQPSolverWorkspace
+// @summary Allocates and 64-byte-aligns workspace buffers for a QP solver of size n.
+// @field QPSolver +0x00 int32_t paddedDim
+// @field QPSolver +0x04 int32_t dim
+// @field QPSolver +0x08 int32_t blockCount
+// @field QPSolver +0x0c int32_t alignedDim4
+// @field QPSolver +0x14 int32_t paddedDimCopy
+// @field QPSolver +0x1c void* allocator
+// @field QPSolver +0x24 uint32_t cached
+// @field QPSolver +0x30 uint32_t x
+// @field QPSolver +0x34 uint32_t w
+// @field QPSolver +0x38 uint32_t upper
+// @field QPSolver +0x3c uint32_t lower
+// @field QPSolver +0x40 uint32_t initialSolve
+// @field QPSolver +0x44 uint32_t clampedValues
+// @field QPSolver +0x48 uint32_t Ainv
+// @field QPSolver +0x4c uint32_t Qrhs
+
+
+extern uint32_t ext_007D9680(void* cursor, uint32_t n, uint32_t arg3, uint32_t arg4);
+
+    extern uint32_t mem_0099EEF0;
+    extern uint32_t mem_00984B6C;
+    extern uint32_t mem_00984B8C;
+    extern uint32_t mem_00984C88;
+    extern uint32_t mem_00985608;
+    extern uint32_t mem_0099EEE0;
+    extern uint32_t mem_0099EED0;
+    extern uint32_t mem_0099EEC8;
+    extern uint32_t mem_0099EEC0;
+
+static inline uint32_t align64(uint32_t v) {
+    return (v + 0x3Fu) & ~0x3Fu;
+}
+
+void __thiscall fn_00802600(void* self, int32_t n, void* allocator, uint32_t tag) {
+    int32_t blocks = (n + 3) >> 2;
+    lift_field<int32_t>(self, 0x08) = blocks;
+    lift_field<int32_t>(self, 0x0C) = blocks * 4;
+    lift_field<int32_t>(self, 0x04) = n;
+
+    int32_t rem12 = n % 12;
+    int32_t padded12 = (rem12 != 0) ? (n - rem12 + 12) : n;
+    int32_t mod16 = padded12 % 16;
+    int32_t padded = (mod16 != 0) ? (padded12 - mod16 + 16) : padded12;
+
+    lift_field<int32_t>(self, 0x14) = padded;
+    lift_field<int32_t>(self, 0x00) = padded;
+    lift_field<void*>(self, 0x1C) = allocator;
+
+    uint32_t vecBytes = static_cast<uint32_t>(padded * 4);
+    uint32_t alignedVecBytes = align64(vecBytes) + 0x40u;
+
+    uint32_t matBytes = static_cast<uint32_t>((padded * padded) * 4);
+    uint32_t alignedMatBytes = align64(matBytes) + 0x40u;
+
+    auto alloc = [&](uint32_t size, const void* name) -> uint32_t {
+        return align64(ext_007D9680(allocator, size, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(name)), tag));
+    };
+
+    lift_field<uint32_t>(self, 0x24) = alloc(alignedVecBytes, &mem_0099EEF0);
+    lift_field<uint32_t>(self, 0x30) = alloc(alignedVecBytes, &mem_00984B6C);
+    lift_field<uint32_t>(self, 0x34) = alloc(alignedVecBytes, &mem_00984B8C);
+    lift_field<uint32_t>(self, 0x38) = alloc(alignedVecBytes, &mem_00984C88);
+    lift_field<uint32_t>(self, 0x3C) = alloc(alignedVecBytes, &mem_00985608);
+    lift_field<uint32_t>(self, 0x40) = alloc(alignedVecBytes, &mem_0099EEE0);
+    lift_field<uint32_t>(self, 0x44) = alloc(alignedVecBytes, &mem_0099EED0);
+    lift_field<uint32_t>(self, 0x48) = alloc(alignedMatBytes, &mem_0099EEC8);
+    lift_field<uint32_t>(self, 0x4C) = alloc(alignedVecBytes, &mem_0099EEC0);
+}
+} // namespace lift_00802600
