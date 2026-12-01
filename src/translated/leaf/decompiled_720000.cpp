@@ -9177,3 +9177,129 @@ uint8_t __thiscall fn_00723060(void* self, const char* filePath, uint8_t arg2, u
     return result;
 }
 } // namespace lift_00723060
+
+// [0x0072D640]
+namespace lift_0072D640 {
+// @name FbxImporter::~FbxImporter
+// @class FbxImporter
+// @summary Destructor that sets vtable 0x996b38, releases pending subobject at +0xAC if present, destroys members, and calls base destructor.
+// @field FbxImporter +0x00 uint32_t vtable
+// @field FbxImporter +0x08 uint8_t stringHelper
+// @field FbxImporter +0xAC void* pendingSubobject
+// @field FbxImporter +0xB8 uint8_t member_0xB8
+// @field FbxImporter +0xCC uint8_t member_0xCC
+// @field FbxImporter +0xE0 uint8_t member_0xE0
+// @field FbxImporter +0xF4 uint8_t member_0xF4
+// @field FbxImporter +0x108 uint8_t hasData
+// @field FbxImporter +0x10C uint8_t member_0x10C
+// @field FbxImporter +0x158 uint8_t member_0x158
+// @field FbxImporter +0x1A8 double field_0x1A8
+// @field FbxImporter +0x1B0 double field_0x1B0
+// @field FbxImporter +0x1B8 uint8_t member_0x1B8
+
+
+extern const double mem_0092A278;
+
+extern bool __thiscall ext_0072DAD0(void* self);
+extern void __thiscall ext_006D2160(void* self);
+extern void __thiscall ext_006B9D70(void* self);
+extern void __thiscall ext_00782D20(void* self);
+extern void __thiscall ext_0072CFB0(void* self);
+extern void* __cdecl ext_0079BE90(void);
+extern void* __cdecl ext_006FEFF0(void* out);
+extern int32_t __thiscall ext_006E7460(void* self);
+extern char* __cdecl ext_006FE2A0(char* out, int32_t baseDir, const char* path);
+extern void* __thiscall ext_006B9D10(void* self);
+extern void __thiscall ext_00788C70(void* self);
+extern uint8_t __thiscall ext_00723060(void* self, int32_t path, uint32_t arg2, uint32_t arg3, void* out);
+extern uint32_t __thiscall ext_00728D40(void* self);
+extern uint32_t __thiscall ext_00728D50(void* self);
+extern void* __thiscall ext_006E7410(void* self, uint32_t index, uint32_t str);
+extern int32_t __thiscall ext_006B99C0(void* self);
+extern void* __thiscall ext_006B9E60(void* self, void* arg);
+
+extern void __thiscall fn_0072D640(void* self) {
+    lift_field<uint32_t>(self, 0x00) = 0x00996B38u;
+    if (lift_field<uint32_t>(self, 0xAC) != 0) {
+        ext_0072DAD0(self);
+    }
+    ext_006D2160(static_cast<uint8_t*>(self) + 0x1B8);
+    ext_006B9D70(static_cast<uint8_t*>(self) + 0x158);
+    ext_006B9D70(static_cast<uint8_t*>(self) + 0x10C);
+    ext_00782D20(static_cast<uint8_t*>(self) + 0xF4);
+    ext_00782D20(static_cast<uint8_t*>(self) + 0xE0);
+    ext_00782D20(static_cast<uint8_t*>(self) + 0xCC);
+    ext_00782D20(static_cast<uint8_t*>(self) + 0xB8);
+    ext_0072CFB0(self);
+}
+
+extern bool __thiscall fn_0072D710(void* self, const char* filePath) {
+    lift_field<uint8_t>(self, 0x108) = 0;
+    if (lift_field<void*>(self, 0xAC) == nullptr) {
+        lift_field<void*>(self, 0xAC) = ext_0079BE90();
+    }
+
+    uint8_t buf_08[0x04]{};
+    uint8_t buf_0c[0x4C]{};
+    uint8_t buf_58[0x64]{};
+    uint8_t buf_bc[0x1C]{};
+    uint8_t buf_d8[0x58]{};
+    uint8_t buf_130[0x4C]{};
+    uint8_t buf_17c[0x4C]{};
+
+    ext_006FEFF0(buf_130);
+    ext_006FE2A0(reinterpret_cast<char*>(buf_17c), ext_006E7460(buf_130), filePath);
+
+    ext_006B9D10(buf_0c);
+    ext_006B9D10(buf_58);
+    ext_00788C70(buf_bc);
+    ext_006B9D10(buf_d8);
+
+    void* sub = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    uint8_t ok = ext_00723060(sub, ext_006E7460(buf_17c), 0, 0, buf_08);
+    if (!ok) {
+        uint32_t status = ext_00728D40(sub);
+        uint32_t index = 7;
+        switch (status) {
+            case 0: index = 0; break;
+            case 1: index = 1; break;
+            case 2: index = 2; break;
+            case 3: index = 3; break;
+            case 4: index = 4; break;
+            default: index = 7; break;
+        }
+        uint32_t errStr = ext_00728D50(sub);
+        ext_006E7410(static_cast<uint8_t*>(self) + 8, index, errStr);
+
+        ext_006B9D70(buf_d8);
+        ext_006B9D70(buf_58);
+        ext_006B9D70(buf_0c);
+        ext_006B9D70(buf_17c);
+        ext_006B9D70(buf_130);
+        return false;
+    }
+
+    double d1 = lift_field<double>(buf_58, 0x50);
+    double d2 = lift_field<double>(buf_58, 0x58);
+    if (d1 != mem_0092A278 && d2 != mem_0092A278 && ext_006B99C0(buf_58) != 0) {
+        lift_field<uint8_t>(self, 0x108) = 1;
+        ext_006B9E60(static_cast<uint8_t*>(self) + 0x10C, buf_0c);
+        ext_006B9E60(static_cast<uint8_t*>(self) + 0x158, buf_58);
+        lift_field<double>(self, 0x1A8) = d1;
+        lift_field<double>(self, 0x1B0) = d2;
+    }
+
+    ext_006B9D70(buf_d8);
+    ext_006B9D70(buf_58);
+    ext_006B9D70(buf_0c);
+    ext_006B9D70(buf_17c);
+    ext_006B9D70(buf_130);
+    return true;
+}
+
+extern void __thiscall fn_0072DA20(void* self) {
+    ext_006B9D70(static_cast<uint8_t*>(self) + 0xD0);
+    ext_006B9D70(static_cast<uint8_t*>(self) + 0x50);
+    ext_006B9D70(static_cast<uint8_t*>(self) + 0x04);
+}
+} // namespace lift_0072D640
