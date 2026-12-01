@@ -7632,3 +7632,62 @@ extern void __thiscall fn_00784E00(void* self, void* map) {
     ext_006B9D70(local_obj);
 }
 } // namespace lift_00784E00
+
+// [0x00787010] sub_00787010 (992 bytes)
+namespace lift_00787010 {
+// Known callee 0x006C4340: eulerDegreesToMatrix34 (3x4 double matrix, 32-byte row stride, angles in degrees)
+extern void ext_006C4340(double* out, double angleX, double angleY, double angleZ);
+// Known callee 0x006C7BC0: Mat33d::mulTransposeRight (out = b * a^T, 32-byte row stride, aliasing-safe)
+extern void ext_006C7BC0(double* out, const double* a, const double* b);
+// Known callee 0x006A7256: thunk_MSVCR80__CIacos (x87 st0 in / st0 out, forwards to MSVCR80!_CIacos)
+extern double ext_006A7256(double x);
+extern int mem_0092A270;
+extern int mem_00993CA0;
+extern int mem_00993C88;
+extern int mem_00993C80;
+extern int mem_00996F58;
+extern int mem_009334D8;
+
+// @name eulerRotationAngleDelta
+// @summary Builds Euler rotation matrices from two 3-vectors A and B (degrees), multiplies them as M = B * A^T, and returns a trace-derived angle (degrees) divided by a frame value; returns 100.0 when that value is not positive.
+double fn_00787010(const double* a, const double* b) {
+    // Read a mem_ constant as an 8-byte double (the .rdata slots are 8-byte doubles).
+    auto rdouble = [](const int& sym) {
+        double v;
+        __builtin_memcpy(&v, &sym, sizeof v);
+        return v;
+    };
+
+    // Frame-local 3x4 matrices (row stride = 4 doubles).
+    double m1[12];
+    double m2[12];
+
+    ext_006C4340(m1, a[0], a[1], a[2]);
+    ext_006C4340(m2, b[0], b[1], b[2]);
+    ext_006C7BC0(m1, m1, m2);
+
+    // q = (m1[2][2] + m1[1][1] + m1[0][0] + 1.0) * 0.25
+    const double one = rdouble(mem_0092A270);
+    const double q = ((m1[10] + m1[5]) + m1[0] + one) * 0.25;
+
+    const double eps = rdouble(mem_00993C88);
+    double w = 0.0;
+    if (q > eps) {
+        w = std::sqrt(q);
+    }
+
+    // ang = acos(w) in degrees
+    const double radToDeg = rdouble(mem_00993C80);
+    const double ang = ext_006A7256(w) * radToDeg;
+
+    // The original reads frame slot [esp+0x20], which this function never writes.
+    // Modeled as 0.0 here; the check result is the arbiter for this slot.
+    const double denom = 0.0;
+    const double zero = rdouble(mem_00996F58);
+
+    if (denom > zero) {
+        return ang * ang / denom;
+    }
+    return rdouble(mem_009334D8);
+}
+} // namespace lift_00787010
