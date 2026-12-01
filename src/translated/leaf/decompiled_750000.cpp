@@ -1665,3 +1665,48 @@ void fn_00757DC0(void* self, void* arg) {
     ext_007283B0(lift_field<uint8_t*>(self, 0xAC) + 4);
 }
 } // namespace lift_00757DC0
+
+// [0x007596B0]
+namespace lift_007596B0 {
+extern void* __thiscall ext_006F8A70(void* self);
+extern uint8_t __thiscall ext_006F8EE0(void* self, int32_t index, void* arg);
+extern int32_t __thiscall ext_007025B0(void* self);
+extern uint32_t __thiscall ext_006BADB0(void* self);
+extern void __thiscall ext_007275F0(void* self, const char* text);
+extern void __thiscall ext_007279A0(void* self, uint32_t value);
+extern void __thiscall ext_007283B0(void* self);
+extern uint8_t __thiscall ext_006B9950(void* self);
+extern int32_t __thiscall ext_006E7460(void* self);
+extern void __thiscall ext_006B9D70(void* self);
+
+// @name Unknown::dispatchRecordString_007596B0
+// @class Unknown
+// @summary Looks up a record at index in a container and, when it matches expected, emits one of two string records through the subobject at this+0xAC+0x4.
+// @field Unknown +0xAC void* field_0xAC
+
+static void emitStringRecord(void* self, uint32_t value, const char* text) {
+    void* sub = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    ext_007275F0(sub, text);
+    ext_007279A0(sub, value);
+    ext_007283B0(sub);
+}
+
+void __thiscall sub_007596B0(void* self, void* container, int32_t index, int32_t expected) {
+    void* rec = nullptr;
+    ext_006F8A70(&rec);
+    uint8_t probe[0x54] = {};
+
+    if (ext_006F8EE0(container, index, &rec)) {
+        if (rec != nullptr && ext_007025B0(rec) == expected) {
+            uint32_t value = ext_006BADB0(rec);
+            emitStringRecord(self, value, reinterpret_cast<const char*>(0x00AAD728));
+        }
+        if (!ext_006B9950(probe)) {
+            uint32_t value = static_cast<uint32_t>(ext_006E7460(probe));
+            emitStringRecord(self, value, reinterpret_cast<const char*>(0x00AAD720));
+        }
+    }
+
+    ext_006B9D70(probe);
+}
+} // namespace lift_007596B0
