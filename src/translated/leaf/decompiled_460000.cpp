@@ -9478,3 +9478,104 @@ int __thiscall fn_00467AC0(void* self, void* outPathCStr, uint32_t /*unused*/, u
     return retVal;
 }
 } // namespace lift_00467AC0
+
+// [0x00467150]
+namespace lift_00467150 {
+// @name UnknownClass::saveProgressForTargets
+// @class UnknownClass
+// @summary Initializes the save progress dialog, iterates over target elements in the global container to configure, sync, and dispatch them, then cleans up.
+// @field UnknownClass +0x58 void* field_0x58
+// @field UnknownClass +0x5C void* field_0x5C
+// @field UnknownClass +0xA0 uint8_t field_0xA0[0x1C]
+// @field UnknownClass +0xBC uint8_t field_0xBC[0x1C]
+
+
+void __thiscall ext_004665D0(void* self);
+int32_t __cdecl ext_00594000(void);
+void* __thiscall ext_0047A6C0(void* self, const void* key);
+void* __thiscall ext_006AD940(void* self);
+int32_t __thiscall ext_00492520(void* self, int32_t selector);
+int32_t __thiscall ext_0041CD60(void* self);
+void* __thiscall ext_00466F00(void* self, const void* src);
+void __thiscall ext_00662120(void* self);
+void __thiscall ext_005A1B20(void* self);
+void __fastcall ext_0059DCB0(void* self);
+void __thiscall ext_00462EC0(void* self, void* arg);
+uint32_t __thiscall ext_00468660(void* self);
+void __thiscall ext_00462F00(void* self, void* arg);
+void* __thiscall ext_006619D0(void* self, const void* src);
+void __thiscall ext_00466870(void* self);
+void __thiscall ext_00466360(void* self);
+
+extern uint8_t mem_00B59208[];
+extern uint8_t mem_00925134[];
+
+void __thiscall fn_00467150(void* self) {
+    ext_004665D0(self);
+
+    uint8_t* global_ctx = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_00594000())));
+    void* key_obj = ext_0047A6C0(lift_field<void*>(global_ctx, 0x26C), mem_00B59208);
+
+    uint8_t* f58 = lift_field<uint8_t*>(self, 0x58);
+    uint8_t* f58_14 = lift_field<uint8_t*>(f58, 0x14);
+    void* f58_14_34 = lift_field<void*>(f58_14, 0x34);
+    using VFunc0 = void(__thiscall*)(void*);
+    (*reinterpret_cast<VFunc0**>(f58_14_34))[0](f58_14_34);
+
+    uint8_t* container = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_00594000()))) + 0x238;
+
+    uint8_t* ctx0 = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_00594000())));
+    void* sel_obj0 = ext_006AD940(lift_field<void*>(ctx0, 0x26C));
+    void* target0 = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_00492520(sel_obj0, 0))));
+
+    uint8_t* ctx1 = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_00594000())));
+    void* sel_obj1 = ext_006AD940(lift_field<void*>(ctx1, 0x26C));
+    void* target1 = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_00492520(sel_obj1, 1))));
+
+    for (uint32_t i = 0;; ++i) {
+        uint32_t count = static_cast<uint32_t>(ext_0041CD60(container));
+        if (i > count - 1u) {
+            break;
+        }
+
+        uint8_t* vec_begin = lift_field<uint8_t*>(container, 0x04);
+        uint8_t* vec_end = lift_field<uint8_t*>(container, 0x08);
+        if (!vec_begin || i >= static_cast<uint32_t>(reinterpret_cast<intptr_t>(vec_end - vec_begin) >> 2)) {
+            using InvalidParamFn = void(__cdecl*)();
+            (*reinterpret_cast<InvalidParamFn*>(mem_00925134))();
+        }
+
+        void* elem = reinterpret_cast<void**>(vec_begin)[i];
+        if (elem == target0 || elem == target1) {
+            uint8_t* src_obj = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_00594000()))) + 0x168;
+            uint8_t saved_obj[0x60];
+
+            ext_00466F00(saved_obj, src_obj);
+            ext_00662120(src_obj);
+            ext_005A1B20(elem);
+            ext_0059DCB0(elem);
+
+            void* sub_arg = nullptr;
+            if (elem == target0) {
+                sub_arg = static_cast<uint8_t*>(self) + 0xA0;
+            } else if (elem == target1) {
+                sub_arg = static_cast<uint8_t*>(self) + 0xBC;
+            }
+
+            if (sub_arg) {
+                ext_00462EC0(lift_field<void*>(self, 0x5C), sub_arg);
+                void* res = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(lift_field<void*>(self, 0x58))));
+                using VFunc2C = void(__thiscall*)(void*, void*, void*, uint32_t);
+                (*reinterpret_cast<VFunc2C**>(res))[0x2C / 4](res, sub_arg, key_obj, i);
+                ext_00462F00(lift_field<void*>(self, 0x5C), sub_arg);
+            }
+
+            ext_006619D0(src_obj, saved_obj);
+            *src_obj = 1;
+            ext_00466870(saved_obj);
+        }
+    }
+
+    ext_00466360(self);
+}
+} // namespace lift_00467150
