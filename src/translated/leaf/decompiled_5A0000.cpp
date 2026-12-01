@@ -8974,3 +8974,60 @@ void fn_005A1A30(void* self, uint32_t arg1) {
     ext_00586A50(sub, 0u, 0x01000000u);
 }
 } // namespace lift_005A1A30
+
+// [0x005A1530]
+namespace lift_005A1530 {
+extern void* ext_006404E0(void* self, const char* name);
+extern void* ext_006212A0(void* self, void* arg0);
+extern void* ext_00640110(void* self, const char* name);
+extern void ext_00427550(void* self, const char* name);
+extern void ext_00673C20(void* self);
+extern const char* __thiscall ext_00924FF0(const void* str);
+extern const uint32_t mem_00A9EDF8;
+extern const uint32_t mem_00A9F584;
+extern const uint32_t mem_00925134;
+
+// @name Unknown::buildChildrenFromEntries_005A1530
+// @class Unknown
+// @summary If the flag at +0x588 is nonzero, creates a child on arg0 named by mem_00A9EDF8, then for each node in the list at +0x580 passes the node's +0x28 object and the child to fn_006212A0, looks up or creates a child from that result, and assigns the node's +0x0C string as its name.
+// @field Unknown +0x580 void* field_0x580
+// @field Unknown +0x584 void* field_0x584
+// @field Unknown +0x588 uint32_t field_0x588
+void fn_005A1530(void* self, void* arg0) {
+    (void)&mem_00925134;
+
+    auto* base = static_cast<unsigned char*>(self);
+    if (*reinterpret_cast<const uint32_t*>(base + 0x588) == 0) {
+        return;
+    }
+
+    const char* name = reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9EDF8));
+    void* child = ext_006404E0(arg0, name);
+
+    struct ListIter {
+        void* container;
+        void* node;
+    };
+
+    void* const head = *reinterpret_cast<void* const*>(base + 0x584);
+    ListIter it{base + 0x580, *reinterpret_cast<void* const*>(head)};
+
+    for (;;) {
+        if (it.node == head) {
+            return;
+        }
+
+        unsigned char* node = static_cast<unsigned char*>(it.node);
+        void* obj = *reinterpret_cast<void* const*>(node + 0x28);
+        void* const entry = ext_006212A0(obj, child);
+
+        const char* tag = reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F584));
+        void* tmp = ext_00640110(entry, tag);
+
+        const char* text = ext_00924FF0(node + 0x0C);
+        ext_00427550(&tmp, text);
+
+        ext_00673C20(&it);
+    }
+}
+} // namespace lift_005A1530
