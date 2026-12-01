@@ -5381,3 +5381,80 @@ int fn_007F82D0(void* ctx, float radius, const float* start, const float* end) {
     return count;
 }
 } // namespace lift_007F82D0
+
+// [0x007F2F80]
+namespace lift_007F2F80 {
+// @name accumulate_bone_matrices_007F2F80
+// @summary Accumulates two weighted 6x4 matrix blocks from a 64-byte entry into 4-float output vectors.
+
+void sub_007F2F80(
+    void* out_vecs,
+    uint32_t u1, uint32_t u2,
+    const void* src_mats,
+    uint32_t u4, uint32_t u5, uint32_t u6,
+    const int32_t* base_indices,
+    uint32_t u8, uint32_t u9,
+    const int32_t* out_indices,
+    uint32_t u11, uint32_t u12, uint32_t u13, uint32_t u14,
+    uint32_t u15, uint32_t u16, uint32_t u17, uint32_t u18,
+    uint32_t u19, uint32_t u20, uint32_t u21,
+    const int32_t* counts,
+    uint32_t u23, uint32_t u24, uint32_t u25, uint32_t u26,
+    uint32_t u27, uint32_t u28, uint32_t u29, uint32_t u30,
+    uint32_t u31, uint32_t u32, uint32_t u33,
+    const void* entries,
+    uint32_t u35, uint32_t u36, uint32_t u37,
+    float scale,
+    int32_t entry_idx)
+{
+    (void)u1; (void)u2; (void)u4; (void)u5; (void)u6; (void)u8; (void)u9;
+    (void)u11; (void)u12; (void)u13; (void)u14; (void)u15; (void)u16; (void)u17;
+    (void)u18; (void)u19; (void)u20; (void)u21; (void)u23; (void)u24; (void)u25;
+    (void)u26; (void)u27; (void)u28; (void)u29; (void)u30; (void)u31; (void)u32;
+    (void)u33; (void)u35; (void)u36; (void)u37;
+
+    const uint8_t* entry = static_cast<const uint8_t*>(entries) + (static_cast<intptr_t>(entry_idx) << 6);
+    int32_t idx0 = *reinterpret_cast<const int32_t*>(entry + 0x0c);
+    int32_t idx1 = *reinterpret_cast<const int32_t*>(entry + 0x2c);
+
+    float m00 = *reinterpret_cast<const float*>(entry + 0x00) * scale;
+    float m01 = *reinterpret_cast<const float*>(entry + 0x04) * scale;
+    float m02 = *reinterpret_cast<const float*>(entry + 0x08) * scale;
+    float m03 = *reinterpret_cast<const float*>(entry + 0x10) * scale;
+    float m04 = *reinterpret_cast<const float*>(entry + 0x14) * scale;
+    float m05 = *reinterpret_cast<const float*>(entry + 0x18) * scale;
+
+    float n00 = *reinterpret_cast<const float*>(entry + 0x20) * scale;
+    float n01 = *reinterpret_cast<const float*>(entry + 0x24) * scale;
+    float n02 = *reinterpret_cast<const float*>(entry + 0x28) * scale;
+    float n03 = *reinterpret_cast<const float*>(entry + 0x30) * scale;
+    float n04 = *reinterpret_cast<const float*>(entry + 0x34) * scale;
+    float n05 = *reinterpret_cast<const float*>(entry + 0x38) * scale;
+
+    auto accumulate = [&](int32_t idx, float w0, float w1, float w2, float w3, float w4, float w5) {
+        if (idx == -1) return;
+        int32_t count = counts[idx];
+        if (count == 0) return;
+        int32_t base = base_indices[idx];
+        for (int32_t i = 0; i < count; ++i) {
+            int32_t elem = base + i;
+            const float* src = reinterpret_cast<const float*>(
+                static_cast<const uint8_t*>(src_mats) + static_cast<intptr_t>(elem) * 96);
+            float* dst = reinterpret_cast<float*>(
+                static_cast<uint8_t*>(out_vecs) + static_cast<intptr_t>(out_indices[elem]) * 16);
+            for (int c = 0; c < 4; ++c) {
+                float acc = src[0 + c] * w0 + dst[c];
+                acc = acc + src[4 + c] * w1;
+                acc = acc + src[8 + c] * w2;
+                acc = acc + src[12 + c] * w3;
+                acc = acc + src[16 + c] * w4;
+                acc = acc + src[20 + c] * w5;
+                dst[c] = acc;
+            }
+        }
+    };
+
+    accumulate(idx0, m00, m01, m02, m03, m04, m05);
+    accumulate(idx1, n00, n01, n02, n03, n04, n05);
+}
+} // namespace lift_007F2F80
