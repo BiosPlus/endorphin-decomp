@@ -7938,3 +7938,105 @@ int32_t fn_00861AF0(uint32_t arg04, uint32_t arg08, uint32_t arg0c,
     return static_cast<int32_t>(status);
 }
 } // namespace lift_00861AF0
+
+// [0x00864C10]
+namespace lift_00864C10 {
+extern uint8_t mem_00AB98B8[];
+extern uint32_t mem_00AB9864;
+extern uint32_t mem_00AB98EC;
+extern uint8_t mem_00BC6388[];
+extern uint8_t mem_00BC6389;
+extern uint16_t mem_00BC638A;
+extern uint16_t mem_00BC638C;
+extern uint16_t mem_00BC638E;
+extern uint16_t mem_00BC6390;
+extern uint8_t mem_00AC05BC[];
+
+extern int32_t ext_00860670(void);
+extern void ext_00860950(uint8_t, uint16_t, uint16_t, uint16_t, uint8_t);
+extern int32_t ext_0085F7E0(void*, int32_t);
+extern int32_t ext_0085FF80(void*, void*, int32_t);
+extern int32_t ext_0085F750(void*, void*);
+extern void ext_0085E720(void*, int32_t, void*);
+extern void ext_0085F700(void*);
+extern uint32_t ext_0085F740(void*);
+
+// @name sendNethaspRequest4Words
+// @summary Initializes transport, sends a 0x29 request, waits for a matching 62- or 70-byte reply, copies 4 reply words to the out-pointer, and maps the reply status byte to mem_00AB98EC.
+int32_t fn_00864C10(uint32_t arg04, uint32_t arg08, uint32_t arg0c, uint32_t arg10, uint16_t* arg14) {
+    arg14[1] = 0;
+    arg14[2] = 0;
+    arg14[3] = 0;
+    arg14[0] = 0;
+    mem_00AB98EC = 0;
+
+    if (ext_00860670() == 0) {
+        return -270;
+    }
+
+    ext_00860950(0x29, static_cast<uint16_t>(arg04), static_cast<uint16_t>(arg08),
+                 static_cast<uint16_t>(arg0c), static_cast<uint8_t>(arg10));
+
+    int32_t err = ext_0085F7E0(mem_00AB98B8, 1);
+    if (err != 0) {
+        return err;
+    }
+
+    int32_t matched = 0;
+    uint8_t out_info[16]{};
+    while (matched == 0) {
+        int32_t len = ext_0085FF80(mem_00AB98B8, out_info, 1);
+        if (len == 0) {
+            return -1;
+        }
+        if (len == 0x3e || len == 0x46) {
+            if (ext_0085F750(out_info, mem_00AB98B8) != 0) {
+                matched = 1;
+            }
+        }
+    }
+
+    if (mem_00AB9864 != 0) {
+        ext_0085E720(mem_00BC6388, 0x3e, mem_00AC05BC);
+    }
+    if (mem_00AB9864 != 0) {
+        ext_0085F700(mem_00BC6388);
+    }
+
+    if (mem_00BC6389 == 0) {
+        arg14[0] = mem_00BC638A;
+        arg14[1] = mem_00BC638C;
+        arg14[2] = mem_00BC638E;
+        arg14[3] = mem_00BC6390;
+    }
+
+    ext_0085F740(mem_00BC6388);
+    uint32_t status = mem_00BC6389;
+    mem_00AB98EC = 0;
+
+    switch (status) {
+        case 0x01: mem_00AB98EC = 0x81; break;
+        case 0x02: mem_00AB98EC = 0x82; break;
+        case 0x03: mem_00AB98EC = 0x83; break;
+        case 0x04: mem_00AB98EC = 0x84; break;
+        case 0x05: mem_00AB98EC = 0x85; break;
+        case 0x06: mem_00AB98EC = 0x86; break;
+        case 0x07: mem_00AB98EC = 0x87; break;
+        case 0x08: mem_00AB98EC = 0x88; break;
+        case 0x09: mem_00AB98EC = 0x89; break;
+        case 0x0A: mem_00AB98EC = 0x8a; break;
+        case 0x0B: mem_00AB98EC = 0x0a; break;
+        case 0x0C: mem_00AB98EC = 0x8c; break;
+        case 0x0D: mem_00AB98EC = 0x8d; break;
+        case 0x0E: mem_00AB98EC = 0x8e; break;
+        case 0x14: mem_00AB98EC = 0x94; break;
+        case 0x18: mem_00AB98EC = 0x98; break;
+        case 0x19: mem_00AB98EC = 0x99; break;
+        case 0x1B: mem_00AB98EC = 0x9b; break;
+        case 0x1C: mem_00AB98EC = 0x9c; break;
+        default: break;
+    }
+
+    return static_cast<int32_t>(status);
+}
+} // namespace lift_00864C10
