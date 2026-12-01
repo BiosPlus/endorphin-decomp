@@ -9151,3 +9151,25 @@ extern void __thiscall fn_006B76D0(void* self) {
     mem_00B5D254 = hook;
 }
 } // namespace lift_006B76D0
+
+// [0x006B7A00] sub_006B7A00 (33 bytes)
+namespace lift_006B7A00 {
+// Known callee 0x006B76D0: GWCPropInPlaceEdit::BeginEdit (Sizes the list rows for the in-place edit, invalidates the right edge, and installs the WH_MOUSE hook that commits the edit.)
+// Takes this in ecx (thiscall), no stack args.
+extern void __thiscall ext_006B76D0(void* self);
+// Known callee 0x006A5EA8: thunk_MFC80_ord_1903 (IAT jump thunk forwarding to MFC80!ord_1903.)
+// Takes this in ecx (thiscall), no stack args.
+extern void __thiscall ext_006A5EA8(void* self);
+
+// @name GWCPropInPlaceEdit::handleEditCode
+// @class GWCPropInPlaceEdit
+// @summary For edit codes 0x0D or 0x09, starts the in-place edit via BeginEdit; then always forwards to the MFC80 thunk with this.
+void __thiscall fn_006B7A00(void* self, uint32_t code, uint32_t arg2, uint32_t arg3) {
+    (void)arg2;
+    (void)arg3;
+    if (code == 0x0D || code == 0x09) {
+        ext_006B76D0(self);
+    }
+    ext_006A5EA8(self);
+}
+} // namespace lift_006B7A00
