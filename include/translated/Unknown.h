@@ -3265,6 +3265,7 @@ struct Unknown_Fields {
     // +0xBC  std::string              str_0xBC  (evidence: 0x004659A0) // CONFLICT: multiple definitions at +0xBC
     // +0xBC  std::string              str_0xbc  (evidence: 0x006B84A0) // CONFLICT: multiple definitions at +0xBC
     // +0xBC  uint32_t                 subobj_0xBC_vtable  (evidence: 0x00401100) // CONFLICT: multiple definitions at +0xBC
+    // +0xC0  int32_t                  childCount  (evidence: 0x0077F250) // CONFLICT: multiple definitions at +0xC0
     // +0xC0  int32_t                  count  (evidence: 0x00708D70, 0x0070AD00) // CONFLICT: multiple definitions at +0xC0
     // +0xC0  int32_t field_0xC0 (source object: entry count)  (evidence: 0x006DCFD0) // CONFLICT: multiple definitions at +0xC0
     // +0xC0  uint32_t                 count_0xC0  (evidence: 0x0043E800) // CONFLICT: multiple definitions at +0xC0
@@ -3362,6 +3363,7 @@ struct Unknown_Fields {
     // +0xD0  uint8_t field_0xd0[0x8] (sub-object; vtable pointer written 0x0092A23C)  (evidence: 0x00448540) // CONFLICT: multiple definitions at +0xD0
     // +0xD0  void** field_0xD0 (source object: entry pointer array)  (evidence: 0x006DCFD0) // CONFLICT: multiple definitions at +0xD0
     // +0xD0  unknown field_0xd0 (embedded sub-object; its address is passed as this to the callee)  (evidence: 0x00441C10) // CONFLICT: multiple definitions at +0xD0
+    // +0xD0  void*                    childArray  (evidence: 0x0077F250) // CONFLICT: multiple definitions at +0xD0
     // +0xD0  int32_t                  count  (evidence: 0x00731BE0, 0x00731C60) // CONFLICT: multiple definitions at +0xD0
     // +0xD0  void**                   entries  (evidence: 0x00708D70, 0x0070AD00) // CONFLICT: multiple definitions at +0xD0
     // +0xD0  uint32_t                 field_0x0d0  (evidence: 0x007EFF60, 0x007F0160) // CONFLICT: multiple definitions at +0xD0

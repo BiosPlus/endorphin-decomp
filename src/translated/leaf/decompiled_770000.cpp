@@ -4006,3 +4006,171 @@ __thiscall bool fn_00774E10(void* self) {
     return false;
 }
 } // namespace lift_00774E10
+
+// [0x0077F250]
+namespace lift_0077F250 {
+uint32_t ext_006FC6E0(uint32_t index);
+void* ext_006FA5A0(void* self, uint32_t arg);
+void ext_0077F520(void* self);
+void* ext_0077F4E0(void* self);
+void ext_0077F020(void* self, void* obj, uint32_t typeId);
+int ext_006BDAF0(void* self);
+extern uint32_t mem_00B5E400;
+extern uint32_t mem_00B5F060;
+
+// @name Unknown::serializeLinkedChildren_0077F250
+// @class Unknown
+// @summary Serializes each child's linked-entry chain from a 12-byte-entry table on the child list, then if flag is set walks a second table and recurses on its linked children.
+// @field Unknown +0xC0 int32_t childCount
+// @field Unknown +0xD0 void* childArray
+
+namespace {
+
+struct TableIter {
+    void* owner;     // +0x00
+    int32_t count;   // +0x04
+    int32_t cursor;  // +0x08
+};
+
+inline void* vslot(void* obj, ptrdiff_t off) {
+    return lift_field<void*>(lift_field<void*>(obj, 0), off);
+}
+
+inline void* vcallPtr(void* obj, ptrdiff_t off) {
+    return reinterpret_cast<void* (*)(void*)>(vslot(obj, off))(obj);
+}
+
+inline uint32_t vcallU32(void* obj, ptrdiff_t off) {
+    return reinterpret_cast<uint32_t (*)(void*)>(vslot(obj, off))(obj);
+}
+
+inline void* vcallPtrArg(void* obj, ptrdiff_t off, uint32_t arg) {
+    return reinterpret_cast<void* (*)(void*, uint32_t)>(vslot(obj, off))(obj, arg);
+}
+
+}  // namespace
+
+void ext_0077F250(void* self, void* obj, uint8_t flag) {
+    // Asm slot at [esp+0x18] is never written in this function; the original
+    // reads it as both a call argument and the recursive `this`. Modeled as self.
+    void* ctx = self;
+
+    TableIter it{};
+    void* e = vcallPtr(obj, 0x0C);
+    uint32_t key = ext_006FC6E0(mem_00B5E400);
+    it.owner = ext_006FA5A0(e, key);
+    ext_0077F520(&it);
+    it.count = (it.owner != nullptr) ? lift_field<int32_t>(it.owner, 0x14) : 0;
+    it.cursor = -1;
+
+    // Phase 1: walk the cursor-indexed table, serializing each linked chain.
+    void* cur = ext_0077F4E0(&it);
+    if (cur != nullptr) {
+        do {
+            uint32_t t = vcallU32(obj, 0x0C);
+            ext_0077F020(self, cur, t);
+            it.cursor += 1;
+            if (it.cursor < 0 || it.cursor >= it.count) {
+                break;
+            }
+            void* base = lift_field<void*>(it.owner, 0x10);
+            void* entry = static_cast<uint8_t*>(base) + 12 * static_cast<ptrdiff_t>(it.cursor);
+            if (ext_006BDAF0(entry) == 0) {
+                break;
+            }
+            void* link = lift_field<void*>(entry, 4);
+            cur = lift_field<void*>(link, 4);
+        } while (cur != nullptr);
+    }
+
+    // Phase 2: for each child of obj, serialize its linked-entry chain.
+    int32_t i = 0;
+    for (;;) {
+        int32_t n = lift_field<int32_t>(vcallPtr(obj, 0x0C), 0xC0);
+        if (i >= n) {
+            break;
+        }
+        void* arr = lift_field<void*>(vcallPtr(obj, 0x0C), 0xD0);
+        void* child = lift_field<void*>(arr, 4 * static_cast<ptrdiff_t>(i));
+        uint32_t key2 = ext_006FC6E0(mem_00B5E400);
+        void* r = ext_006FA5A0(child, key2);
+        int32_t cnt = (r != nullptr) ? lift_field<int32_t>(r, 0x14) : 0;
+        int32_t k = 0;
+        if (cnt > 0) {
+            void* base = lift_field<void*>(r, 0x10);
+            if (ext_006BDAF0(base) != 0) {
+                void* link = lift_field<void*>(base, 4);
+                void* nxt = lift_field<void*>(link, 4);
+                if (nxt != nullptr) {
+                    for (;;) {
+                        ext_0077F020(self, nxt, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx)));
+                        k += 1;
+                        if (k < 0 || k >= cnt) {
+                            break;
+                        }
+                        void* ent = static_cast<uint8_t*>(base) + 12 * static_cast<ptrdiff_t>(k);
+                        void* K = lift_field<void*>(ent, 4);
+                        if (K == nullptr) {
+                            break;
+                        }
+                        if (lift_field<uint32_t>(K, 0) != lift_field<uint32_t>(ent, 0)) {
+                            break;
+                        }
+                        nxt = lift_field<void*>(K, 4);
+                        if (nxt == nullptr) {
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+        i += 1;
+    }
+
+    // Phase 3 (only if flag): walk a second table and recurse on linked children.
+    if (flag == 0) {
+        return;
+    }
+    uint32_t A = vcallU32(obj, 0x08);
+    void* X = vcallPtr(obj, 0x0C);
+    uint32_t key3 = ext_006FC6E0(mem_00B5F060);
+    void* r2 = ext_006FA5A0(X, key3);
+    int32_t cnt2 = (r2 != nullptr) ? lift_field<int32_t>(r2, 0x14) : 0;
+    int32_t k2 = 0;
+    if (cnt2 > 0) {
+        void* base2 = lift_field<void*>(r2, 0x10);
+        void* K0 = lift_field<void*>(base2, 4);
+        if (K0 != nullptr && lift_field<uint32_t>(K0, 0) == lift_field<uint32_t>(base2, 0)) {
+            void* N2 = lift_field<void*>(K0, 4);
+            while (N2 != nullptr) {
+                void* R = vcallPtr(N2, 0x12C);
+                uint32_t B = vcallU32(R, 0x08);
+                uint8_t f2;
+                if (A == 1) {
+                    f2 = 1;
+                } else if (A == 10) {
+                    f2 = (B == 1 || B == 10) ? 0 : 1;
+                } else {
+                    f2 = 0;
+                }
+                void* C = vcallPtrArg(N2, 0x12C, static_cast<uint32_t>(f2));
+                ext_0077F250(ctx, C, 0);
+
+                k2 += 1;
+                if (k2 < 0 || k2 >= cnt2) {
+                    break;
+                }
+                void* ent = static_cast<uint8_t*>(base2) + 12 * static_cast<ptrdiff_t>(k2);
+                void* K = lift_field<void*>(ent, 4);
+                if (K == nullptr) {
+                    break;
+                }
+                if (lift_field<uint32_t>(K, 0) != lift_field<uint32_t>(ent, 0)) {
+                    break;
+                }
+                N2 = lift_field<void*>(K, 4);
+            }
+        }
+    }
+}
+} // namespace lift_0077F250
