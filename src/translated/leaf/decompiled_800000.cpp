@@ -7991,3 +7991,109 @@ uint32_t fn_0080BEE0(void* ctx) {
     return 0;
 }
 } // namespace lift_0080BEE0
+
+// [0x00805FA0]
+namespace lift_00805FA0 {
+// @name classic_search_local
+// @summary Searches local HASP/WPBT ports (wave, parallel, or classic enumeration) and opens a validated session.
+
+
+extern uint32_t ext_0080B530(uint32_t size);
+extern void* ext_0080B560(void* hMem);
+extern uint32_t ext_00806330(uint32_t slot, uint32_t expected_id, uint32_t flags, uint32_t param3, uint32_t param4, uint8_t* ctx, uint32_t param6, uint32_t param7);
+extern void ext_0080A800(uint32_t fmt, uint32_t arg1);
+extern void* ext_0080B570(void* dst, uint32_t value, uint32_t count);
+extern uint16_t ext_0080ACF0(uint32_t op, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+extern void ext_00806210(uint32_t unusedArg0, void* dest, uint32_t* counter);
+
+extern uint8_t mem_00AB3B10[];
+extern uint8_t mem_00AB3B60[];
+extern uint8_t mem_00AB3BB4[];
+extern uint8_t mem_00B61FEC[];
+
+uint32_t fn_00805FA0(uint32_t mode, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint8_t** out_ctx) {
+    uint32_t err_code = 7;
+    uint32_t port_count = 0x80;
+    uint32_t entry_count = 0;
+
+    uint8_t* ctx = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_0080B530(0x100)));
+    *out_ctx = ctx;
+    if (!ctx) {
+        return 3;
+    }
+
+    if (mode == 3) {
+        uint32_t res = ext_00806330(arg2, arg3, arg6, arg4, arg5, ctx, 0x100, arg1);
+        ext_0080A800(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AB3B10)), res);
+        if (res == 0) {
+            return 0;
+        }
+        ext_0080B560(*out_ctx);
+        return res;
+    }
+
+    if (mode == 2) {
+        uint32_t res = ext_00806330(arg2, arg3, arg6, arg4, arg5, ctx, 1, arg1);
+        ext_0080A800(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AB3B60)), res);
+        if (res == 0) {
+            return 0;
+        }
+        ext_0080B560(*out_ctx);
+        return res;
+    }
+
+    if (mode != 0) {
+        err_code = 0x28a;
+        ext_0080B560(*out_ctx);
+        return err_code;
+    }
+
+    ext_0080B570(ctx, 0, 0x100);
+    *reinterpret_cast<uint16_t*>(*out_ctx + 0x06) = 4;
+    *reinterpret_cast<uint16_t*>(*out_ctx + 0x1c) = 1;
+    *reinterpret_cast<uint16_t*>(*out_ctx + 0x4c) = 0x100;
+    *reinterpret_cast<uint16_t*>(*out_ctx + 0x18) = 0x27;
+
+    if (ext_0080ACF0(1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(*out_ctx)), 0, 0) == 0) {
+        port_count = *reinterpret_cast<uint16_t*>(*out_ctx + 0x3e);
+    }
+
+    for (uint32_t i = 0; i < port_count; ) {
+        ++i;
+        uint32_t res = ext_00806330(arg2, arg3, arg6, arg4, arg5, *out_ctx, 0x100, i);
+        ext_0080A800(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AB3BB4)), res);
+        if (res == 0) {
+            return 0;
+        }
+        if (res == 0x1f) {
+            err_code = 0x1f;
+        } else if (res != 7) {
+            ext_0080B560(*out_ctx);
+            return res;
+        }
+    }
+
+    ext_0080B570(mem_00B61FEC, 0, 0x28);
+    ext_00806210(0, mem_00B61FEC, &entry_count);
+
+    for (uint32_t idx = 0; idx < entry_count; ++idx) {
+        uint8_t* entry = mem_00B61FEC + idx * 4;
+        if ((entry[2] & 1) != 0) {
+            uint16_t key = *reinterpret_cast<uint16_t*>(entry);
+            uint32_t res = ext_00806330(arg2, arg3, arg6, arg4, arg5, *out_ctx, 1, key);
+            if (res == 0) {
+                return 0;
+            }
+            if (res == 0x1f) {
+                err_code = 0x1f;
+            } else if (res != 7) {
+                ext_0080B560(*out_ctx);
+                return res;
+            }
+        }
+    }
+
+    ext_0080B560(*out_ctx);
+    return err_code;
+}
+} // namespace lift_00805FA0
