@@ -5702,3 +5702,85 @@ void* fn_005F98A0(void* self, const void* other) {
     return self;
 }
 } // namespace lift_005F98A0
+
+// [0x005F0D90]
+namespace lift_005F0D90 {
+// @name Unknown::copyCtor_005F0D90
+// @class Unknown
+// @summary Copy-constructs a derived object from another instance: runs base copy-ctor, installs vtables, copies the uint32 at +0x2FC, zeroes six floats, and replaces three owned object pointers (+0x17C/+0x180/+0x184) with fresh allocations.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0C
+// @field Unknown +0x150 uint32_t field_0x150
+// @field Unknown +0x154 uint32_t field_0x154
+// @field Unknown +0x17C void* field_0x17C
+// @field Unknown +0x180 void* field_0x180
+// @field Unknown +0x184 void* field_0x184
+// @field Unknown +0x2F8 uint32_t field_0x2F8
+// @field Unknown +0x2FC uint32_t field_0x2FC
+// @field Unknown +0x300 float field_0x300
+// @field Unknown +0x304 float field_0x304
+// @field Unknown +0x308 float field_0x308
+// @field Unknown +0x30C float field_0x30C
+// @field Unknown +0x310 float field_0x310
+// @field Unknown +0x314 float field_0x314
+
+void* __thiscall ext_005EF180(void* self, const void* other);
+void __thiscall ext_005EEDB0(void* self);
+void* __cdecl ext_006A5C62(uint32_t size);
+void* __thiscall ext_0061D1E0(void* self, void* arg);
+void __thiscall ext_00587920(void* self, void* child, uint8_t addToList);
+
+void* __thiscall fn_005F0D90(void* self, const void* other) {
+    auto* base = static_cast<uint8_t*>(self);
+    const auto* src = static_cast<const uint8_t*>(other);
+
+    ext_005EF180(self, other);
+
+    *reinterpret_cast<uint32_t*>(base + 0x00) = 0x0096BC4Cu;
+    *reinterpret_cast<uint32_t*>(base + 0x04) = 0x0096BC04u;
+    *reinterpret_cast<uint32_t*>(base + 0x08) = 0x0096BBC4u;
+    *reinterpret_cast<uint32_t*>(base + 0x0C) = 0x0096BB74u;
+    *reinterpret_cast<uint32_t*>(base + 0x150) = 0x0096BB60u;
+    *reinterpret_cast<uint32_t*>(base + 0x154) = 0x0096BB58u;
+    *reinterpret_cast<uint32_t*>(base + 0x2F8) = 0x00968EB4u;
+    *reinterpret_cast<uint32_t*>(base + 0x2FC) =
+        *reinterpret_cast<const uint32_t*>(src + 0x2FC);
+
+    *reinterpret_cast<float*>(base + 0x300) = 0.0f;
+    *reinterpret_cast<float*>(base + 0x304) = 0.0f;
+    *reinterpret_cast<float*>(base + 0x308) = 0.0f;
+    *reinterpret_cast<float*>(base + 0x30C) = 0.0f;
+    *reinterpret_cast<float*>(base + 0x310) = 0.0f;
+    *reinterpret_cast<float*>(base + 0x314) = 0.0f;
+
+    ext_005EEDB0(self);
+
+    using DeletingDtor = void(__thiscall*)(void*, uint32_t);
+    auto replace_slot = [&](size_t dst_offset, size_t src_offset) {
+        void* next = nullptr;
+        void* alloc = ext_006A5C62(0x160u);
+        if (alloc != nullptr) {
+            void* src_obj = *reinterpret_cast<void* const*>(src + src_offset);
+            next = ext_0061D1E0(alloc, src_obj);
+        }
+        void* old = *reinterpret_cast<void**>(base + dst_offset);
+        if (next != old && old != nullptr) {
+            auto* vtable = *reinterpret_cast<uintptr_t**>(old);
+            reinterpret_cast<DeletingDtor>(vtable[0])(old, 1);
+        }
+        *reinterpret_cast<void**>(base + dst_offset) = next;
+    };
+
+    replace_slot(0x17C, 0x17C);
+    replace_slot(0x180, 0x180);
+    replace_slot(0x184, 0x184);
+
+    ext_00587920(self, *reinterpret_cast<void**>(base + 0x180), 0);
+    ext_00587920(*reinterpret_cast<void**>(base + 0x17C),
+                 *reinterpret_cast<void**>(base + 0x184), 0);
+
+    return self;
+}
+} // namespace lift_005F0D90
