@@ -1319,3 +1319,92 @@ int32_t fn_007EF910(uint32_t arg0, const float* arg1, const float* arg2, void* a
     return 1;
 }
 } // namespace lift_007EF910
+
+// [0x007EC720]
+namespace lift_007EC720 {
+// @name collidePointCylinder_007EC720
+// @summary Computes closest point / collision contact between a point and a capped cylinder along Z, returning false if beyond max_dist.
+
+extern void ext_006A7250(void);
+void ext_007E4770(void* self);
+float ext_007EC6E0(float x);
+
+extern float mem_0093F7B8;
+
+bool fn_007EC720(float* out_depth, float* out_normal, float* out_point, uint16_t* out_feature,
+                 float* out_inv_r, float max_dist, float radius, float half_len, float margin,
+                 const float* point) {
+    float px = point[0];
+    float py = point[1];
+    float pz = point[2];
+
+    float abs_pz = std::fabs(pz);
+    float best_dist = abs_pz - margin - half_len;
+    if (max_dist < best_dist) {
+        return false;
+    }
+
+    float r_xy = std::sqrt(px * px + py * py);
+    float d_rad = (r_xy - radius) - margin;
+    uint8_t state = 0;
+    if (!(best_dist > d_rad) && !std::isnan(best_dist) && !std::isnan(d_rad)) {
+        best_dist = d_rad;
+        state = 1;
+        if (max_dist < d_rad) {
+            return false;
+        }
+    }
+
+    float v[3] = {0.0f, 0.0f, 0.0f};
+    if (!(radius > r_xy) && !std::isnan(radius) && !std::isnan(r_xy)) {
+        if (!(half_len > abs_pz) && !std::isnan(half_len) && !std::isnan(abs_pz)) {
+            float s = radius / r_xy;
+            float signed_half_len = (0.0f < pz) ? half_len : -half_len;
+            v[0] = px * s - px;
+            v[1] = py * s - py;
+            v[2] = signed_half_len - pz;
+            float len_v = std::sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
+            ext_007E4770(v);
+            float d_edge = len_v - margin;
+            if (!(best_dist > d_edge) && !std::isnan(best_dist) && !std::isnan(d_edge)) {
+                best_dist = d_edge;
+                state = 2;
+                if (max_dist < d_edge) {
+                    return false;
+                }
+            }
+        }
+    }
+
+    *out_depth = best_dist;
+    float* dir = out_normal;
+    if (state == 0) {
+        float nz = (0.0f > pz) ? 1.0f : mem_0093F7B8;
+        out_normal[0] = 0.0f;
+        out_normal[1] = 0.0f;
+        out_normal[2] = nz;
+        *out_feature = 0x0302;
+        *out_inv_r = 0.0f;
+    } else if (state == 1) {
+        float inv_r = ext_007EC6E0(r_xy);
+        float neg_inv_r = -inv_r;
+        out_point[0] = neg_inv_r * px;
+        out_point[1] = neg_inv_r * py;
+        out_point[2] = 0.0f;
+        *out_feature = 0x0303;
+        *out_inv_r = neg_inv_r;
+        dir = out_point;
+    } else {
+        out_normal[0] = v[0];
+        out_normal[1] = v[1];
+        out_normal[2] = v[2];
+        *out_feature = 0x0301;
+        *out_inv_r = 0.0f;
+    }
+
+    out_point[0] = dir[0] * margin + px;
+    out_point[1] = dir[1] * margin + py;
+    out_point[2] = dir[2] * margin + pz;
+    return true;
+}
+} // namespace lift_007EC720
