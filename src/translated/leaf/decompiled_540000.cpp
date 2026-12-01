@@ -6115,3 +6115,97 @@ void __thiscall fn_0054C940(void* self, void* arg1) {
     ext_00640BC0(r20, lift_field<float>(self, 0xCC));
 }
 } // namespace lift_0054C940
+
+// [0x00549B60]
+namespace lift_00549B60 {
+// @name drawScaledBox
+// @summary Scales by the inverse of fields at +0x18..+0x20 and draws an axis-aligned box with OpenGL quads.
+// @field Unknown +0x18 float field_0x18
+// @field Unknown +0x1c float field_0x1c
+// @field Unknown +0x20 float field_0x20
+
+
+extern void (__stdcall *mem_00925414)();                                // glPushMatrix
+extern void (__stdcall *mem_009254B0)(float x, float y, float z);       // glScalef
+extern void (__stdcall *mem_00925490)(unsigned int mode);               // glBegin
+extern void (__stdcall *mem_009254AC)(float nx, float ny, float nz);    // glNormal3f
+extern void (__stdcall *mem_0092548C)(float x, float y, float z);       // glVertex3f
+extern void (__stdcall *mem_00925488)();                                // glEnd
+extern void (__stdcall *mem_00925404)();                                // glPopMatrix
+extern float mem_0093F7B8;                                              // -1.0f
+
+void __thiscall sub_00549B60(void* self, float hx, float hy, float hz) {
+    float inv_sx = 1.0f / lift_field<float>(self, 0x18);
+    float inv_sy = 1.0f / lift_field<float>(self, 0x1c);
+    float inv_sz = 1.0f / lift_field<float>(self, 0x20);
+
+    mem_00925414();
+    mem_009254B0(inv_sx, inv_sy, inv_sz);
+
+    auto glBegin = mem_00925490;
+    auto glNormal3f = mem_009254AC;
+    auto glVertex3f = mem_0092548C;
+    auto glEnd = mem_00925488;
+    const float neg_one = mem_0093F7B8;
+
+    const float neg_x = -hx;
+    const float neg_y = -hy;
+    const float neg_z = -hz;
+
+    // +Z face
+    glBegin(7);
+    glNormal3f(0.0f, 0.0f, 1.0f);
+    glVertex3f(neg_x, neg_y, hz);
+    glVertex3f(hx, neg_y, hz);
+    glVertex3f(hx, hy, hz);
+    glVertex3f(neg_x, hy, hz);
+    glEnd();
+
+    // +Y face
+    glBegin(7);
+    glNormal3f(0.0f, 1.0f, 0.0f);
+    glVertex3f(neg_x, hy, hz);
+    glVertex3f(hx, hy, hz);
+    glVertex3f(hx, hy, neg_z);
+    glVertex3f(neg_x, hy, neg_z);
+    glEnd();
+
+    // -Z face
+    glBegin(7);
+    glNormal3f(0.0f, 0.0f, neg_one);
+    glVertex3f(neg_x, hy, neg_z);
+    glVertex3f(hx, hy, neg_z);
+    glVertex3f(hx, neg_y, neg_z);
+    glVertex3f(neg_x, neg_y, neg_z);
+    glEnd();
+
+    // -Y face
+    glBegin(7);
+    glNormal3f(0.0f, neg_one, 0.0f);
+    glVertex3f(neg_x, neg_y, neg_z);
+    glVertex3f(hx, neg_y, neg_z);
+    glVertex3f(hx, neg_y, hz);
+    glVertex3f(neg_x, neg_y, hz);
+    glEnd();
+
+    // +X face
+    glBegin(7);
+    glNormal3f(1.0f, 0.0f, 0.0f);
+    glVertex3f(hx, neg_y, hz);
+    glVertex3f(hx, neg_y, neg_z);
+    glVertex3f(hx, hy, neg_z);
+    glVertex3f(hx, hy, hz);
+    glEnd();
+
+    // -X face
+    glBegin(7);
+    glNormal3f(neg_one, 0.0f, 0.0f);
+    glVertex3f(neg_x, neg_y, neg_z);
+    glVertex3f(neg_x, neg_y, hz);
+    glVertex3f(neg_x, hy, hz);
+    glVertex3f(neg_x, hy, neg_z);
+    glEnd();
+
+    mem_00925404();
+}
+} // namespace lift_00549B60
