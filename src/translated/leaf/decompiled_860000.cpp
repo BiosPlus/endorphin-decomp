@@ -4692,3 +4692,88 @@ uint32_t __cdecl fn_00867390(uint8_t* arg1) {
     return lift_field<uint16_t>(arg1, 0x1a);
 }
 } // namespace lift_00867390
+
+// [0x008656E0]
+namespace lift_008656E0 {
+void ext_008658B0(const uint8_t* src, uint8_t* alt, int32_t flag);
+void ext_00865960(uint32_t* state, const uint32_t* key);
+extern uint32_t mem_00AB98EC;
+
+// @name encryptBufferCBC
+// @summary Encrypts a buffer using a 64-bit block cipher in CBC mode with ciphertext stealing and a 26-word key schedule.
+void fn_008656E0(uint8_t* data, uint32_t len) {
+    uint32_t num_blocks = (len + 7) >> 3;
+    uint32_t rem = len & 7;
+    if (rem == 0) {
+        rem = 8;
+    }
+
+    uint32_t state[2] = {0, 0};
+    uint32_t tmp_key[2] = {0, 0};
+    uint32_t key_sched[26] = {};
+
+    uint32_t i = 0;
+    uint32_t limit = num_blocks - 1;
+    uint8_t* esi = data;
+
+    if (limit != 0) {
+        do {
+            reinterpret_cast<uint32_t*>(esi)[0] ^= state[0];
+            reinterpret_cast<uint32_t*>(esi)[1] ^= state[1];
+
+            if (i == 0) {
+                if (num_blocks <= 2) {
+                    ext_008658B0(esi, nullptr, 0);
+                    if (mem_00AB98EC != 0) {
+                        return;
+                    }
+                } else {
+                    ext_008658B0(esi, reinterpret_cast<uint8_t*>(tmp_key), 0);
+                    if (mem_00AB98EC != 0) {
+                        return;
+                    }
+                    key_sched[0] = tmp_key[0];
+                    for (uint32_t k = 0; k < 0x19; ++k) {
+                        key_sched[k + 1] = key_sched[k] + tmp_key[1];
+                        uint32_t rot = key_sched[k] & 0x1f;
+                        key_sched[1] ^= std::rotr(tmp_key[0], static_cast<int>(rot));
+                    }
+                }
+            } else {
+                ext_00865960(reinterpret_cast<uint32_t*>(esi), key_sched);
+            }
+
+            state[0] = reinterpret_cast<uint32_t*>(esi)[0];
+            state[1] = reinterpret_cast<uint32_t*>(esi)[1];
+            esi += 8;
+            ++i;
+        } while (i < limit);
+    }
+
+    uint8_t* state_bytes = reinterpret_cast<uint8_t*>(state);
+    for (uint32_t k = 0; k < rem; ++k) {
+        state_bytes[k] ^= esi[k];
+    }
+
+    if (num_blocks > 2) {
+        ext_00865960(state, key_sched);
+    } else {
+        if (num_blocks == 1) {
+            state[0] = reinterpret_cast<uint32_t*>(esi)[0];
+            state[1] = reinterpret_cast<uint32_t*>(esi)[1];
+        }
+        ext_008658B0(state_bytes, nullptr, 0);
+    }
+
+    if (num_blocks > 1) {
+        for (uint32_t k = 0; k < rem; ++k) {
+            esi[k] = esi[k - 8];
+        }
+        reinterpret_cast<uint32_t*>(esi - 8)[0] = state[0];
+        reinterpret_cast<uint32_t*>(esi - 8)[1] = state[1];
+    } else {
+        reinterpret_cast<uint32_t*>(esi)[0] = state[0];
+        reinterpret_cast<uint32_t*>(esi)[1] = state[1];
+    }
+}
+} // namespace lift_008656E0
