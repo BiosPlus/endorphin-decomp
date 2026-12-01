@@ -29,7 +29,7 @@ struct Node_Fields {
     // +0x0   uint32_t                 vtable0  (evidence: 0x00587FD0) // CONFLICT: multiple definitions at +0x0
     // +0x4   uint32_t                 field_0x04  (evidence: 0x00475A40, 0x00489390, 0x004EF9B0, 0x00558820, 0x005AD0E0, 0x00677C70, 0x0080D820) // CONFLICT: multiple definitions at +0x4
     // +0x4   unsigned int             field_0x04  (evidence: 0x004BBD10, 0x004BBD60) // CONFLICT: multiple definitions at +0x4
-    // +0x4   void*                    field_0x04  (evidence: 0x005881D0, 0x006E69A0, 0x006FB6D0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    field_0x04  (evidence: 0x005881D0, 0x006E69A0, 0x006FB6D0, 0x00747FA0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    linkA  (evidence: 0x0062B6F0) // CONFLICT: multiple definitions at +0x4
     // +0x4   float*                   matrix  (evidence: 0x007DB780, 0x007DC600) // CONFLICT: multiple definitions at +0x4
     // +0x4   MsvcString               name  (evidence: 0x005A7320) // CONFLICT: multiple definitions at +0x4

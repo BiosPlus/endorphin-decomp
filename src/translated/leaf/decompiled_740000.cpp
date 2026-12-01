@@ -3431,3 +3431,23 @@ void* __thiscall fn_00742B00(void* self, void* out, PathString_00742B00 arg1, Pa
     return out;
 }
 } // namespace lift_00742B00
+
+// [0x00747FA0]
+namespace lift_00747FA0 {
+// @name Node::connectByLookup_00747FA0
+// @class Node
+// @summary Looks up a node via virtual slot +0xA8 on field_0x04 using *arg2 and 0, then connects it to arg1.
+// @field Node +0x04 void* field_0x04
+
+extern uint8_t __fastcall ext_006C27E0(void* self, void* other);
+
+extern uint8_t __fastcall fn_00747FA0(void* self, void* arg1, uint32_t* arg2) {
+    uint8_t* obj = static_cast<uint8_t*>(self);
+    void* target = *reinterpret_cast<void**>(obj + 0x04);
+    void** vtable = *reinterpret_cast<void***>(target);
+    using LookupFn = void* (__fastcall*)(void* self, uint32_t key, uint32_t zero);
+    auto lookup = reinterpret_cast<LookupFn>(vtable[0xA8 / sizeof(void*)]);
+    void* node = lookup(target, *arg2, 0);
+    return ext_006C27E0(node, arg1);
+}
+} // namespace lift_00747FA0
