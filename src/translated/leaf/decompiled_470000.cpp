@@ -8697,3 +8697,91 @@ void __thiscall fn_00475240(void* self, void* /*unused*/, uint8_t* where, uint32
     lift_field<uint8_t*>(self, 0x0C) = newbuf + (static_cast<uint32_t>(new_cap) << 5);
 }
 } // namespace lift_00475240
+
+// [0x0047ACE0]
+namespace lift_0047ACE0 {
+// @name Vector12::_Insert_n
+// @class Vector12
+// @summary Inserts count copies of a 12-byte element into a std::vector at the given iterator position.
+// @field Vector12 +0x04 uint32_t* _Myfirst
+// @field Vector12 +0x08 uint32_t* _Mylast
+// @field Vector12 +0x0C uint32_t* _Myend
+
+
+extern void ext_00405FB0(void* self);
+extern int32_t __fastcall ext_00476BA0(void* self);
+extern void* ext_00539490(uint32_t count, uint32_t unused);
+extern uint32_t* ext_00477340(const uint32_t* first, const uint32_t* last, uint32_t* out, void* self, void* alloc_hint, uint32_t zero);
+extern uint32_t* __stdcall ext_00478C20(uint32_t* dst, uint32_t count, const uint32_t* src);
+extern void ext_006A5C5C(void* ptr);
+extern void ext_006A6DD2(void);
+extern uint32_t* __thiscall ext_0047A010(void* self, const uint32_t* first, const uint32_t* last, uint32_t* out);
+extern void ext_004779B0(uint32_t* first, uint32_t* last, const uint32_t* val);
+extern uint32_t* ext_004788A0(uint32_t* first, uint32_t* last, uint32_t* d_last);
+
+void __thiscall fn_0047ACE0(void* self, void* /*iter_cont*/, uint32_t* where_ptr, uint32_t count, const uint32_t* val_ptr) {
+    uint32_t val[3] = { val_ptr[0], val_ptr[1], val_ptr[2] };
+
+    uint32_t* first = lift_field<uint32_t*>(self, 0x04);
+    uint32_t cap = (first == nullptr) ? 0u : static_cast<uint32_t>((lift_field<uint32_t*>(self, 0x0C) - first) / 3);
+
+    if (count == 0) {
+        return;
+    }
+
+    uint32_t size = (first == nullptr) ? 0u : static_cast<uint32_t>((lift_field<uint32_t*>(self, 0x08) - first) / 3);
+    if (0x15555555u - size < count) {
+        ext_00405FB0(self);
+    }
+
+    size = (first == nullptr) ? 0u : static_cast<uint32_t>((lift_field<uint32_t*>(self, 0x08) - first) / 3);
+    if (cap < size + count) {
+        uint32_t half_cap = cap >> 1;
+        uint32_t new_cap = (0x15555555u - half_cap < cap) ? 0u : (cap + half_cap);
+        size = (first == nullptr) ? 0u : static_cast<uint32_t>((lift_field<uint32_t*>(self, 0x08) - first) / 3);
+        if (new_cap < size + count) {
+            new_cap = static_cast<uint32_t>(ext_00476BA0(self)) + count;
+        }
+
+        uint32_t* new_buf = static_cast<uint32_t*>(ext_00539490(new_cap, 0u));
+        try {
+            uint32_t* cur_first = lift_field<uint32_t*>(self, 0x04);
+            uint32_t* ptr = ext_00477340(cur_first, where_ptr, new_buf, self, new_buf, 0u);
+            ptr = ext_00478C20(ptr, count, val);
+            ext_00477340(where_ptr, lift_field<uint32_t*>(self, 0x08), ptr, self, new_buf, 0u);
+        } catch (...) {
+            ext_006A5C5C(new_buf);
+            ext_006A6DD2();
+        }
+
+        uint32_t* old_first = lift_field<uint32_t*>(self, 0x04);
+        uint32_t old_size = (old_first == nullptr) ? 0u : static_cast<uint32_t>((lift_field<uint32_t*>(self, 0x08) - old_first) / 3);
+        uint32_t new_size = count + old_size;
+        if (old_first != nullptr) {
+            ext_006A5C5C(old_first);
+        }
+        lift_field<uint32_t*>(self, 0x0C) = new_buf + new_cap * 3;
+        lift_field<uint32_t*>(self, 0x08) = new_buf + new_size * 3;
+        lift_field<uint32_t*>(self, 0x04) = new_buf;
+        return;
+    }
+
+    uint32_t* old_last = lift_field<uint32_t*>(self, 0x08);
+    uint32_t tail_count = static_cast<uint32_t>((old_last - where_ptr) / 3);
+    if (tail_count < count) {
+        ext_0047A010(self, where_ptr, old_last, where_ptr + count * 3);
+        uint32_t* cur_last = lift_field<uint32_t*>(self, 0x08);
+        uint32_t rem = count - static_cast<uint32_t>((cur_last - where_ptr) / 3);
+        ext_00478C20(cur_last, rem, val);
+        lift_field<uint32_t*>(self, 0x08) = reinterpret_cast<uint32_t*>(reinterpret_cast<uintptr_t>(lift_field<uint32_t*>(self, 0x08)) + count * 12);
+        uint32_t* new_last = lift_field<uint32_t*>(self, 0x08);
+        ext_004779B0(where_ptr, new_last - count * 3, val);
+    } else {
+        uint32_t* split_ptr = old_last - count * 3;
+        uint32_t* new_last = ext_0047A010(self, split_ptr, old_last, old_last);
+        lift_field<uint32_t*>(self, 0x08) = new_last;
+        ext_004788A0(where_ptr, split_ptr, old_last);
+        ext_004779B0(where_ptr, where_ptr + count * 3, val);
+    }
+}
+} // namespace lift_0047ACE0

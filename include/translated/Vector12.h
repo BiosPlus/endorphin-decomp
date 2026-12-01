@@ -8,6 +8,9 @@
 // Recovered field layout for Vector12:
 namespace lifted_layout {
 struct Vector12_Fields {
-    // +0x8   void*                    _Mylast  (evidence: 0x0048EF20)
+    // +0x4   uint32_t*                _Myfirst  (evidence: 0x0047ACE0)
+    // +0x8   uint32_t*                _Mylast  (evidence: 0x0047ACE0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    _Mylast  (evidence: 0x0048EF20) // CONFLICT: multiple definitions at +0x8
+    // +0xC   uint32_t*                _Myend  (evidence: 0x0047ACE0)
 };
 } // namespace lifted_layout
