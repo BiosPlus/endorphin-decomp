@@ -8227,3 +8227,54 @@ void __cdecl sub_007C4A90(uint8_t* s, uint8_t* tree, int32_t max_code) {
     }
 }
 } // namespace lift_007C4A90
+
+// [0x007C4840]
+namespace lift_007C4840 {
+// @name Deflate::send_all_trees
+// @class Deflate
+// @summary Writes the header counts and Huffman trees for a dynamic deflate block into the bit buffer
+// @field Deflate +0x0008 uint8_t* pending_buf
+// @field Deflate +0x0014 uint32_t pending
+// @field Deflate +0x008c uint8_t[] dyn_ltree
+// @field Deflate +0x0980 uint8_t[] dyn_dtree
+// @field Deflate +0x0a76 uint16_t[] bl_tree_len
+// @field Deflate +0x16b0 uint16_t bi_buf
+// @field Deflate +0x16b4 int32_t bi_valid
+
+
+extern const uint8_t mem_0099C84C[];
+extern void ext_007C4A90(uint8_t* s, uint8_t* tree, int32_t max_code);
+
+static inline void send_bits(uint8_t* s, uint16_t value, int32_t length) {
+    int32_t bi_valid = lift_field<int32_t>(s, 0x16b4);
+    uint16_t bi_buf = lift_field<uint16_t>(s, 0x16b0);
+    if (bi_valid > 16 - length) {
+        bi_buf |= static_cast<uint16_t>(value << bi_valid);
+        uint8_t* pending_buf = lift_field<uint8_t*>(s, 0x8);
+        uint32_t pending = lift_field<uint32_t>(s, 0x14);
+        pending_buf[pending++] = static_cast<uint8_t>(bi_buf & 0xff);
+        pending_buf[pending++] = static_cast<uint8_t>(bi_buf >> 8);
+        lift_field<uint32_t>(s, 0x14) = pending;
+        lift_field<uint16_t>(s, 0x16b0) = static_cast<uint16_t>(value >> (16 - bi_valid));
+        lift_field<int32_t>(s, 0x16b4) = bi_valid + length - 16;
+    } else {
+        lift_field<uint16_t>(s, 0x16b0) = bi_buf | static_cast<uint16_t>(value << bi_valid);
+        lift_field<int32_t>(s, 0x16b4) = bi_valid + length;
+    }
+}
+
+void fn_007C4840(uint8_t* s, int32_t lcodes, int32_t dcodes, int32_t blcodes) {
+    send_bits(s, static_cast<uint16_t>(lcodes - 257), 5);
+    send_bits(s, static_cast<uint16_t>(dcodes - 1), 5);
+    send_bits(s, static_cast<uint16_t>(blcodes - 4), 4);
+
+    for (int32_t rank = 0; rank < blcodes; ++rank) {
+        uint8_t idx = mem_0099C84C[rank];
+        uint16_t len = lift_field<uint16_t>(s, 0xa76 + static_cast<size_t>(idx) * 4);
+        send_bits(s, len, 3);
+    }
+
+    ext_007C4A90(s, s + 0x8c, lcodes - 1);
+    ext_007C4A90(s, s + 0x980, dcodes - 1);
+}
+} // namespace lift_007C4840
