@@ -8089,3 +8089,152 @@ void* fn_00705D90(void* arg1, const char* arg2, const char* arg3) {
     return arg1;
 }
 } // namespace lift_00705D90
+
+// [0x00706B10] sub_00706B10 (448 bytes)
+namespace lift_00706B10 {
+// Known callee 0x006FC6E0: Unknown::GetEntryFieldC_ByIndex (Returns field +0x0C of the entry at index arg1 in the table pointed to by mem_00B5E434->+0x10, or 0 if the table, entry, or index slot is null.)
+extern uint32_t __cdecl ext_006FC6E0(uint32_t index);
+// Known callee 0x006FA5A0: findOrCreateAcceptingEntry (Finds an accepting entry for arg, or creates and configures a new one via vfuncs +0x2C/+0x50 and ext_006FA950.)
+extern void* __thiscall ext_006FA5A0(void* self, uint32_t arg);
+// Known callee 0x00706CD0: LookupTable::findValueByIndexAndKey (Reads the 12-byte entry at (index + arg); if its linked node is non-null and the node's key matches the entry's key, returns the node's value, else 0.)
+extern uint32_t __thiscall ext_00706CD0(void* self, uint32_t arg);
+// Known callee 0x006BDAF0: Unknown::MatchesLinkedTag (Returns TRUE if the object's linked pointer at +0x04 is non-null and its first dword equals the object's own first dword at +0x00.)
+extern BOOL __thiscall ext_006BDAF0(void* self);
+// Known callee 0x00706AF0: sub_00706AF0 (Auto-lifted identical-shape clone of 0x00706EF0 (Unknown::CallWithField5COrDefault).)
+extern int32_t __fastcall ext_00706AF0(void* self);
+// Known callee 0x006E7460: sub_006E7460 (Getter returning int32_t field at offset +0x0.)
+extern int32_t __fastcall ext_006E7460(void* self);
+// Known callee 0x00705D90: joinColonCStrings_00705D90 (Joins arg2 and arg3 with a ':' separator (no doubled colon, one-sided cases copy the other side), drops one trailing ':', copies the result into the object at arg1 via initOrCopy, and returns arg1.)
+extern void* __cdecl ext_00705D90(void* arg1, const char* arg2, const char* arg3);
+// Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk forwarding to sub_006B9970.)
+extern void __thiscall ext_006B9D70(void* self);
+// Known callee 0x006B9D80: Unknown::initAssignCString_006B9D80 (Zero-initializes the object, assigns the C string argument to it, and returns this.)
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+extern int mem_00B5E400;
+extern int mem_00B5EB78;
+
+// Helpers: the original is 32-bit, so addresses are carried as uint32_t and converted.
+static inline void* ptrFromU32(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+static inline const char* asCStr(int32_t v) {
+    return reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(v)));
+}
+
+// call dword ptr [vtbl + 0x84] with this = obj (no stack args); returns eax.
+static inline int32_t callSlot84(void* obj) {
+    void* vtbl = ptrFromU32(lift_field<uint32_t>(obj, 0x00));
+    auto fn = reinterpret_cast<int32_t (*)(void*)>(
+        static_cast<uintptr_t>(lift_field<uint32_t>(vtbl, 0x84)));
+    return fn(obj);
+}
+
+// call byte [vtbl + 0x14] with this = obj and one stack arg key; returns al != 0.
+static inline bool callSlot14(void* obj, uint32_t key) {
+    void* vtbl = ptrFromU32(lift_field<uint32_t>(obj, 0x00));
+    auto fn = reinterpret_cast<uint8_t (*)(void*, uint32_t)>(
+        static_cast<uintptr_t>(lift_field<uint32_t>(vtbl, 0x14)));
+    return fn(obj, key) != 0;
+}
+
+// @name Unknown::resolveChainAndJoinName_00706B10
+// @class Unknown
+// @summary Resolves a chained entry from this (probing via vslot +0x84 and the tables at +0x10), then either joins its string value into out via ext_00705D90 (recursing once on the resolved object) or assigns a fallback C string into out; returns out.
+// @field Unknown +0x10 uint8_t* field_0x10
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x18 uint32_t field_0x18
+void* fn_00706B10(void* self, void* out) {
+    // Original stack object at esp+0x0c (0x54 bytes, ends before the SEH state slot).
+    alignas(8) unsigned char tmp[0x54];
+
+    // SEH frame setup/teardown (fs:[0] chain and state slot) omitted: no C++ EH in the lift.
+    bool ok = false;
+    do {
+        // Stage A: two probes of the vslot; derive the gate value.
+        int32_t r1 = callSlot84(self);
+        if (r1 == -1) {
+            break;
+        }
+        int32_t r2 = callSlot84(self);
+        uint32_t gate;
+        if (r2 == -1 || r2 == mem_00B5E400) {
+            gate = lift_field<uint32_t>(self, 0x18);
+        } else {
+            uint32_t v = ext_006FC6E0(static_cast<uint32_t>(r2));
+            void* p = ext_006FA5A0(self, v);
+            gate = lift_field<uint32_t>(p, 0x18);
+        }
+        if (gate == 0) {
+            break;
+        }
+
+        // Stage B: probe again; resolve the first chained value from the table base.
+        int32_t r3 = callSlot84(self);
+        void* base;
+        if (r3 == -1 || r3 == mem_00B5E400) {
+            base = static_cast<uint8_t*>(self) + 0x10;
+        } else {
+            uint32_t v2 = ext_006FC6E0(static_cast<uint32_t>(r3));
+            void* p2 = ext_006FA5A0(self, v2);
+            base = static_cast<uint8_t*>(p2) + 0x10;
+        }
+        void* e1 = ptrFromU32(ext_00706CD0(base, 0));
+        if (e1 == nullptr) {
+            break;
+        }
+        if (!callSlot14(e1, static_cast<uint32_t>(mem_00B5EB78))) {
+            break;
+        }
+        if (lift_field<uint32_t>(e1, 0x04) == 0) {
+            break;
+        }
+
+        // Stage C: third probe; pick the node N to feed the recursion.
+        int32_t r4 = callSlot84(self);
+        void* N;
+        if (r4 == -1 || r4 == mem_00B5E400) {
+            // Entry at table + 12 * index (index in +0x14, table in +0x10).
+            uint32_t tableBase = lift_field<uint32_t>(self, 0x10);
+            uint32_t idx = lift_field<uint32_t>(self, 0x14);
+            void* entry = ptrFromU32(tableBase + 12u * idx);
+            if (ext_006BDAF0(entry)) {
+                void* link = ptrFromU32(lift_field<uint32_t>(entry, 0x04));
+                N = ptrFromU32(lift_field<uint32_t>(link, 0x04));
+            } else {
+                N = nullptr;
+            }
+        } else {
+            uint32_t v3 = ext_006FC6E0(static_cast<uint32_t>(r4));
+            void* p3 = ext_006FA5A0(self, v3);
+            N = ptrFromU32(ext_00706CD0(static_cast<uint8_t*>(p3) + 0x10, 0));
+        }
+
+        // Stage D: derive the recursion's self argument Y from N.
+        void* Y = nullptr;
+        if (N != nullptr && callSlot14(N, static_cast<uint32_t>(mem_00B5EB78))) {
+            void* M = ptrFromU32(lift_field<uint32_t>(N, 0x04));
+            if (M != nullptr) {
+                Y = ptrFromU32(lift_field<uint32_t>(M, 0x04));
+            }
+        }
+
+        // Stage E: recurse on Y with tmp as the output object.
+        void* t = fn_00706B10(Y, tmp);
+
+        // Stage F: join this->getter-string with the fallback string into out.
+        int32_t s1 = ext_00706AF0(self);
+        int32_t g = ext_006E7460(t);
+        ext_00705D90(out, asCStr(g), asCStr(s1));
+        ext_006B9D70(t);
+        ok = true;
+    } while (false);
+
+    if (!ok) {
+        // Fallback: assign the C string from ext_00706AF0 into out.
+        int32_t s = ext_00706AF0(self);
+        ext_006B9D80(out, asCStr(s));
+    }
+    return out;
+}
+} // namespace lift_00706B10
