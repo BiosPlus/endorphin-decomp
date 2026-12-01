@@ -2498,3 +2498,70 @@ extern void __thiscall fn_007355B0(void* self, uint32_t arg0) {
     ext_00726840(subobj());
 }
 } // namespace lift_007355B0
+
+// [0x007313F0]
+namespace lift_007313F0 {
+// @name Unknown::buildIndexedByteBuffer_007313F0
+// @class Unknown
+// @summary Gates on keyed lookups, builds a child object, fills a byte buffer from indexed reads, and returns the child on success (else calls the child's vslot 0xA0 and returns 0).
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0xAC void* field_0xAC
+
+extern bool __thiscall ext_00726770(void* self, uint32_t key);
+extern void* __thiscall ext_006D3CF0(void* self);
+extern bool __thiscall ext_00726860(void* self);
+extern uint32_t __thiscall ext_00726B40(void* self, uint32_t key, uint32_t defaultValue);
+extern void __stdcall ext_006BB750(uint32_t** self, uint32_t value);
+extern void __thiscall ext_0072B1E0(void* self, uint32_t value);
+extern uint32_t __thiscall ext_0072B1C0(void* self);
+extern void* __thiscall ext_006BB7C0(void* self);
+extern uint32_t __thiscall ext_0072B1D0(void* self);
+extern int32_t __thiscall ext_00726AE0(void* self);
+extern void __thiscall ext_00726840(void* self);
+extern void __thiscall ext_007268D0(void* self);
+
+extern int32_t __thiscall fn_007313F0(void* self) {
+    uint8_t* owner = lift_field<uint8_t*>(self, 0xAC) + 4;
+
+    if (!ext_00726770(owner, 0x00AAD34C)) {
+        return 0;
+    }
+
+    void* child = ext_006D3CF0(lift_field<void*>(self, 0x04));
+    bool ok = false;
+
+    if (ext_00726860(owner)) {
+        ext_00726B40(owner, 0x00AACD0C, 0x64);
+        uint32_t v = ext_00726B40(owner, 0x00AAD344, 0);
+        ext_006BB750(static_cast<uint32_t**>(child), v);
+        uint32_t w = ext_00726B40(owner, 0x00AA9190, 0);
+        ext_0072B1E0(child, w);
+
+        if (ext_00726B40(owner, 0x00AAD334, 0) == 0 && ext_0072B1C0(child) != 0) {
+            if (ext_00726770(owner, 0x00AAD328)) {
+                uint8_t* buf = static_cast<uint8_t*>(ext_006BB7C0(child));
+                uint32_t count = ext_0072B1D0(child);
+                for (uint32_t i = 0; i < count; ++i) {
+                    buf[i] = static_cast<uint8_t>(ext_00726AE0(owner));
+                }
+                ext_00726840(owner);
+            }
+            ok = true;
+        }
+
+        ext_007268D0(owner);
+    }
+
+    ext_00726840(owner);
+
+    if (ok) {
+        return static_cast<int32_t>(reinterpret_cast<intptr_t>(child));
+    }
+
+    void* obj = lift_field<void*>(self, 0x04);
+    void* vt = lift_field<void*>(obj, 0);
+    auto slot = lift_field<void (*)(void*)>(vt, 0xA0);
+    slot(obj);
+    return 0;
+}
+} // namespace lift_007313F0
