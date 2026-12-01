@@ -5049,7 +5049,7 @@ struct Unknown_Fields {
     // +0x250 int32_t                  field_0x250  (evidence: 0x004407A0, 0x00725F40, 0x007266A0, 0x0072B180) // CONFLICT: multiple definitions at +0x250
     // +0x250 uint32_t                 field_0x250  (evidence: 0x004A7690, 0x00722E20, 0x00724F00, 0x00743750, 0x00792880, 0x00792900) // CONFLICT: multiple definitions at +0x250
     // +0x250 uint8_t                  field_0x250  (evidence: 0x0044D560, 0x0045E8A0) // CONFLICT: multiple definitions at +0x250
-    // +0x250 void*                    field_0x250  (evidence: 0x00544F30, 0x007266F0, 0x00726770, 0x00726E20) // CONFLICT: multiple definitions at +0x250
+    // +0x250 void*                    field_0x250  (evidence: 0x00544F30, 0x007266F0, 0x00726770, 0x00726860, 0x00726E20) // CONFLICT: multiple definitions at +0x250
     // +0x250 void**                   field_0x250  (evidence: 0x004F1340) // CONFLICT: multiple definitions at +0x250
     // +0x250 uint32_t                 itemsBegin  (evidence: 0x004F0D90) // CONFLICT: multiple definitions at +0x250
     // +0x250 void*                    lookup  (evidence: 0x00726B80) // CONFLICT: multiple definitions at +0x250
@@ -5999,7 +5999,7 @@ struct Unknown_Fields {
     // +0xEF0 uint8_t field_0xef0 (subobject; its address is passed to callees)  (evidence: 0x007275F0) // CONFLICT: multiple definitions at +0xEF0
     // +0xEF0 void*                    errorHandler  (evidence: 0x00725840) // CONFLICT: multiple definitions at +0xEF0
     // +0xEF0 uint8_t                  errorState  (evidence: 0x00723950, 0x007279A0) // CONFLICT: multiple definitions at +0xEF0
-    // +0xEF0 uint8_t                  field_0xEF0  (evidence: 0x00722E20, 0x00724C60) // CONFLICT: multiple definitions at +0xEF0
+    // +0xEF0 uint8_t                  field_0xEF0  (evidence: 0x00722E20, 0x00724C60, 0x00726860) // CONFLICT: multiple definitions at +0xEF0
     // +0xEF0 void*                    field_0xEF0  (evidence: 0x00722F80) // CONFLICT: multiple definitions at +0xEF0
     // +0xEF0 uint8_t                  field_0xef0  (evidence: 0x00727800, 0x00727C80, 0x00727E30, 0x00727FE0, 0x007283B0, 0x007284D0, 0x00728570, 0x007287E0) // CONFLICT: multiple definitions at +0xEF0
     // +0xEF0 uint8_t field_0xef0 (embedded subobject, address only)  (evidence: 0x00728260) // CONFLICT: multiple definitions at +0xEF0

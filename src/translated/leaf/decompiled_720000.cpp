@@ -6984,3 +6984,49 @@ void* fn_0072B2D0(void* self, void* arg) {
     return self;
 }
 } // namespace lift_0072B2D0
+
+// [0x00726860]
+namespace lift_00726860 {
+extern uint32_t __thiscall ext_00789BB0(void* self);
+extern uint32_t __thiscall ext_0078CBE0(void* self);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern uint32_t __thiscall ext_0078AAF0(void* self, uint32_t arg);
+extern uint8_t __thiscall ext_0078A640(void* self);
+extern void* __thiscall ext_006E7440(void* self, uint32_t index);
+
+// @name Unknown::refreshSubobject_00726860
+// @class Unknown
+// @summary Looks up the entry for the +0x250 subobject; if valid and in range, replaces the subobject with a new child and dispatches it, otherwise assigns the fallback string at +0xEF0 and returns false.
+// @field Unknown +0x250 void* field_0x250
+// @field Unknown +0xEF0 uint8_t field_0xEF0
+extern bool __thiscall fn_00726860(void* self) {
+    uint8_t* const base = static_cast<uint8_t*>(self);
+
+    void* container = *reinterpret_cast<void**>(base + 0x250);
+    void* item = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00789BB0(container)));
+    if (!item) {
+        return false;
+    }
+
+    if (!ext_0078CBE0(item)) {
+        return false;
+    }
+
+    uint32_t entry = ext_0078CBE0(item);
+    int32_t limit = ext_006E7460(reinterpret_cast<void*>(static_cast<uintptr_t>(entry)));
+    if (!limit) {
+        return false;
+    }
+
+    void* newChild = reinterpret_cast<void*>(static_cast<uintptr_t>(
+        ext_0078AAF0(*reinterpret_cast<void**>(base + 0x250), static_cast<uint32_t>(limit))));
+    *reinterpret_cast<void**>(base + 0x250) = newChild;
+
+    if (ext_0078A640(newChild) != 0) {
+        return true;
+    }
+
+    ext_006E7440(base + 0xEF0, 0);
+    return false;
+}
+} // namespace lift_00726860
