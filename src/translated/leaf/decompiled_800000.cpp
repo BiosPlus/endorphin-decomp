@@ -7395,3 +7395,101 @@ uint32_t fn_00805C80(uint32_t handle, uint32_t out_time) {
     return status;
 }
 } // namespace lift_00805A20
+
+// [0x00808B30]
+namespace lift_00808B30 {
+// @name classic_get_local_licparms
+// @summary Reads local HASP classic license parameters (program counter/flag or expiration date) via FASMEM or API_TM_READBLOCK.
+
+
+extern uint16_t ext_0080ACF0(uint32_t op, uint32_t arg1);
+extern void ext_0080A800(uint32_t fmt, uint32_t arg1);
+extern uint32_t ext_0080B060(uint32_t arg);
+extern void ext_0080F7F0(char* buf, const char* fmt, uint32_t arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+extern void ext_0080A750(const char* str);
+extern uint32_t ext_00805980(uint32_t day, uint32_t month, uint32_t year, uint32_t hour, uint32_t minute, uint32_t second, int64_t* out);
+extern uint32_t ext_00807150(void* ctx, uint32_t cache, uint32_t tag, uint32_t offset, uint32_t size, void* dst, uint32_t flag);
+
+extern const char mem_00AB51CC[];
+extern const char mem_00AB520C[];
+extern const char mem_00AB5258[];
+extern const char mem_00AB52B4[];
+extern const char mem_00AB5300[];
+
+extern uint32_t fn_00808B30(uint8_t* ctx, uint32_t prognum_in, uint32_t use_tm, uint32_t* out_val, int64_t* out_time) {
+    uint32_t prognum = prognum_in & 0xffu;
+    *out_val = 0;
+    *out_time = 0;
+
+    if (prognum == 0) {
+        *out_val = 0xffffu;
+        return 0;
+    }
+
+    if (use_tm == 0 || prognum > 8u) {
+        uint8_t buf[4] = {};
+        uint32_t status = ext_00807150(ctx, 0, 0xfff2u, 4u * prognum - 4u, 4u, buf, 1u);
+        if (status == 1u) {
+            ext_0080A800((uint32_t)(uintptr_t)mem_00AB5258, prognum);
+            return 0x2bbu;
+        }
+        if (status != 0u) {
+            ext_0080A800((uint32_t)(uintptr_t)mem_00AB52B4, status);
+            return status;
+        }
+        if (lift_field<uint16_t>(buf, 0) != 0) {
+            ext_0080A800((uint32_t)(uintptr_t)mem_00AB5300, prognum);
+            return 0x1fu;
+        }
+        *out_val = lift_field<uint16_t>(buf, 2);
+        return 0;
+    }
+
+    uint8_t tm_buf[0x100] = {};
+    lift_field<uint16_t>(ctx, 0x18) = 0x137u;
+    lift_field<uint32_t>(ctx, 0x12) = (uint32_t)(uintptr_t)tm_buf;
+    lift_field<uint16_t>(ctx, 0x10) = (uint16_t)(prognum * 2u + 0xfffeu);
+    lift_field<uint16_t>(ctx, 0x16) = 1u;
+    lift_field<uint16_t>(ctx, 0x3e) = 6u;
+
+    uint16_t st = ext_0080ACF0(1u, (uint32_t)(uintptr_t)ctx);
+    lift_field<uint16_t>(ctx, 0x16) = 0;
+    lift_field<uint16_t>(ctx, 0x3e) = 0;
+
+    ext_0080A800((uint32_t)(uintptr_t)mem_00AB51CC, (uint32_t)st);
+    if (st != 0) {
+        return ext_0080B060((uint32_t)st);
+    }
+
+    uint32_t b0 = tm_buf[0];
+    uint32_t b1 = tm_buf[1];
+    uint32_t day = b0 & 0x1fu;
+    uint32_t month = ((b1 & 1u) << 3) | (b0 >> 5);
+    uint32_t year = b1 >> 1;
+
+    char* log_buf = (char*)(tm_buf + 8);
+    ext_0080F7F0(log_buf, mem_00AB520C, prognum, day, month, year);
+    ext_0080A750(log_buf);
+
+    uint8_t al = tm_buf[0x1c];
+    uint8_t cl = tm_buf[0x1d];
+    if (al == 0 && cl == 0) {
+        *out_time = 0;
+        return 0;
+    }
+
+    if (month > 0xcu || (al == 0xffu && cl == 0xffu) || day == 0 || month == 0 || year > 0x63u) {
+        *out_time = -1;
+        return 0;
+    }
+
+    if (year < 0x5cu) {
+        year += 0x7d0u;
+    } else {
+        year += 0x76cu;
+    }
+
+    ext_00805980(day, month, year, 0, 0, 0, out_time);
+    return 0;
+}
+} // namespace lift_00808B30
