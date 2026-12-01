@@ -4397,3 +4397,172 @@ extern void __thiscall fn_005B6CB0(void* self, const float* a1) {
     ext_00647FB0(target, m);
 }
 } // namespace lift_005B6CB0
+
+// [0x005B44B0] sub_005B44B0 (752 bytes)
+namespace lift_005B44B0 {
+// Known callee 0x006404E0: Unknown::createChild_006404E0
+extern void* __thiscall ext_006404E0(void* self, const char* name);
+// Known callee 0x00640110: Unknown::findOrCreateChild_00640110
+extern void* __thiscall ext_00640110(void* self, const char* name);
+// Known callee 0x00427550: ResetChildAndAssignName (this+0x00 holds the child; assigns name)
+extern void __thiscall ext_00427550(void* self, const char* name);
+// Known callee 0x00640A80: ResetChildNameFromBool (cdecl: child, flag)
+extern void __cdecl ext_00640A80(void* child, uint8_t flag);
+// Known callee 0x00404F00: formatIntToString (cdecl: out, value)
+extern void __cdecl ext_00404F00(void* out, int32_t value);
+// Known callee 0x0067EF60: setNamedFloatChildren_0067EF60 (cdecl: self, value, name1, name2)
+extern void __cdecl ext_0067EF60(void* self, float value, const char* name1, const char* name2);
+// Known callee 0x0067F130: Unknown::buildFloatHexRowChild_0067F130 (cdecl: vec, parent, name1, name2)
+extern void __cdecl ext_0067F130(void* vec, void* parent, const char* name1, const char* name2);
+// Known callee 0x005B4070: sub_005B4070 (cdecl: vec, a2, a3, a4)
+extern uint32_t __cdecl ext_005B4070(uintptr_t vec, uintptr_t a2, uintptr_t a3, uintptr_t a4);
+
+extern int mem_00A9EF58;
+extern int mem_00A9FA6C;
+extern int mem_00A9F724;
+extern int mem_00A9F8F0;
+extern int mem_00A9FAC8;
+extern int mem_00A9F640;
+extern int mem_00A9F3C4;
+extern int mem_00A9FA18;
+extern int mem_00A9F328;
+extern int mem_00A9F840;
+extern int mem_00A9F110;
+extern int mem_00A9EED0;
+extern int mem_00A9EEE0;
+extern int mem_00A88A40[];   // name table indexed by self+0x08
+extern int mem_0095F750[];   // per-selector loop counts indexed by self+0x08
+// MSVCP80 IAT slots (called through the slot pointer, as in the original asm).
+extern int mem_00924FC8;     // operator==(const string&, const char*)
+extern int mem_00924FD0;     // operator+(const string&, const string&)
+extern int mem_00924FE4;     // basic_string::basic_string(const char*)
+extern int mem_00924FEC;     // basic_string::empty()
+extern int mem_00924FF0;     // basic_string::c_str()
+extern int mem_00924FF4;     // basic_string::~basic_string()
+// String literal data at fixed rdata addresses (contents not decoded here).
+extern const char str_00960844[];
+extern const char str_0096083C[];
+extern const char str_00928B5D[];
+
+namespace {
+
+// MSVC std::string layout (0x1C bytes); only ever touched through the MSVCP80 slots.
+struct MsvcString {
+    alignas(4) uint8_t bytes[0x1C];
+};
+
+using StrCtorCStrFn = void (*)(void* self, const char* s);
+using StrDtorFn     = void (*)(void* self);
+using StrEmptyFn    = bool (*)(void* self);
+using StrCStrFn     = const char* (*)(void* self);
+using StrPlusFn     = void* (*)(void* hiddenRet, const void* lhs, const void* rhs);
+using StrEqCStrFn   = bool (*)(const void* lhs, const char* rhs);
+
+inline void str_ctor(MsvcString* s, const char* lit) {
+    (*reinterpret_cast<StrCtorCStrFn*>(&mem_00924FE4))(s, lit);
+}
+inline void str_dtor(MsvcString* s) {
+    (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(s);
+}
+inline bool str_empty(MsvcString* s) {
+    return (*reinterpret_cast<StrEmptyFn*>(&mem_00924FEC))(s);
+}
+inline const char* str_c_str(MsvcString* s) {
+    return (*reinterpret_cast<StrCStrFn*>(&mem_00924FF0))(s);
+}
+inline void str_plus(MsvcString* out, const MsvcString* lhs, const MsvcString* rhs) {
+    (*reinterpret_cast<StrPlusFn*>(&mem_00924FD0))(out, lhs, rhs);
+}
+inline bool str_eq_cstr(const void* lhs, const char* rhs) {
+    return (*reinterpret_cast<StrEqCStrFn*>(&mem_00924FC8))(lhs, rhs);
+}
+
+inline const char* cstr_from_mem(int v) {
+    return reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(v)));
+}
+
+}  // namespace
+
+// @name Unknown::buildChildNameTree_005B44B0
+// @class Unknown
+// @summary Resets the named child tree under self, emits per-index float rows into child objects, and walks a float vector via sub_005B4070.
+// @field Unknown +0x08 uint32_t selector
+// @field Unknown +0x0C void* vtableObj
+// @field Unknown +0x10 float floatTable (indexed by loop counter)
+// @field Unknown +0x28 std::string textName
+// @field Unknown +0x44 uint8_t flag
+void* __thiscall fn_005B44B0(void* self, void* arg1) {
+    auto* obj = static_cast<uint8_t*>(self);
+
+    void* edi = ext_006404E0(arg1, cstr_from_mem(mem_00A9EF58));
+    void* tmp = ext_00640110(edi, cstr_from_mem(mem_00A9FA6C));
+
+    ext_00427550(&tmp, cstr_from_mem(mem_00A88A40[lift_field<uint32_t>(obj, 0x08)]));
+
+    if (lift_field<uint8_t>(obj, 0x44) == 0) {
+        void* x = ext_00640110(edi, cstr_from_mem(mem_00A9F724));
+        ext_00640A80(x, lift_field<uint8_t>(obj, 0x44));
+    }
+
+    MsvcString* textName = reinterpret_cast<MsvcString*>(obj + 0x28);
+    if (!str_empty(textName)) {
+        (void)ext_00640110(edi, cstr_from_mem(mem_00A9F8F0));
+        ext_00427550(&tmp, str_c_str(textName));
+    }
+
+    MsvcString prefix;
+    str_ctor(&prefix, str_00960844);
+    MsvcString suffix;
+    str_ctor(&suffix, str_0096083C);
+
+    const uint32_t selector = lift_field<uint32_t>(obj, 0x08);
+    for (uint32_t i = 0; i < static_cast<uint32_t>(mem_0095F750[selector]); ++i) {
+        MsvcString idx;
+        ext_00404F00(&idx, static_cast<int32_t>(i));
+
+        MsvcString label;
+        str_plus(&label, &prefix, &idx);
+        MsvcString name;
+        str_plus(&name, &label, &suffix);
+
+        const float value = lift_field<float>(obj, 0x10 + 4 * static_cast<ptrdiff_t>(i));
+        ext_0067EF60(edi, value, str_c_str(&label), str_c_str(&name));
+
+        str_dtor(&name);
+        str_dtor(&label);
+        str_dtor(&idx);
+    }
+
+    str_dtor(&suffix);
+    str_dtor(&prefix);
+
+    // Virtual dispatch on the object at +0x0C (vtable slots +0x20, +0x30..+0x3C).
+    void* vtObj = lift_field<void*>(obj, 0x0C);
+    void** vt = *reinterpret_cast<void***>(vtObj);
+    auto vfn = [&](int byteOffset) -> void* {
+        return reinterpret_cast<void* (*)(void*)>(vt[byteOffset / 4])(vtObj);
+    };
+
+    if (str_eq_cstr(vfn(0x20), str_00928B5D)) {
+        void* found = ext_00640110(edi, cstr_from_mem(mem_00A9F640));
+        ext_00427550(&found, str_c_str(static_cast<MsvcString*>(vfn(0x20))));
+    }
+
+    if (lift_field<uint32_t>(obj, 0x08) == 0x0F) {
+        void* vec = vfn(0x30);
+        void* vec2 = vfn(0x38);
+        void* vec3 = vfn(0x34);
+        (void)vfn(0x3C);
+
+        ext_0067F130(vec, edi, cstr_from_mem(mem_00A9FAC8), cstr_from_mem(mem_00A9F3C4));
+        ext_0067F130(vec2, edi, cstr_from_mem(mem_00A9FA18), cstr_from_mem(mem_00A9F328));
+        ext_0067F130(vec3, edi, cstr_from_mem(mem_00A9F840), cstr_from_mem(mem_00A9F110));
+
+        ext_005B4070(reinterpret_cast<uintptr_t>(vec3), reinterpret_cast<uintptr_t>(edi),
+                     static_cast<uintptr_t>(static_cast<uint32_t>(mem_00A9EED0)),
+                     static_cast<uintptr_t>(static_cast<uint32_t>(mem_00A9EEE0)));
+    }
+
+    return edi;
+}
+} // namespace lift_005B44B0
