@@ -8711,3 +8711,110 @@ uint8_t __stdcall fn_0041D090(void* prop) {
     return 1;
 }
 } // namespace lift_0041D090
+
+// [0x00414EF0]
+namespace lift_00414EF0 {
+// @name VectorU64::_Insert
+// @class VectorU64
+// @summary Inserts a range of 64-bit elements [first, last) into a std::vector<uint64_t> at the given iterator position.
+// @field VectorU64 +0x04 uint64_t* _Myfirst
+// @field VectorU64 +0x08 uint64_t* _Mylast
+// @field VectorU64 +0x0C uint64_t* _Myend
+
+extern void ext_00405FB0(void* self);
+extern void* ext_00519D50(uint32_t count);
+extern uint64_t* ext_004148F0(const uint64_t* first, const uint64_t* last, uint64_t* out, void* self, const uint64_t* unused1, uint32_t unused2);
+extern void ext_006A5C5C(void* ptr);
+extern void ext_006A6DD2(void);
+extern uint64_t* __thiscall ext_00599C10(void* self, const uint64_t* first, const uint64_t* last, uint64_t* out);
+extern uint32_t* __thiscall ext_00410D10(void* self, uint32_t* out);
+extern int32_t __thiscall ext_00414880(void* self, void* other);
+extern void ext_004148B0(void* iter, int32_t delta);
+extern uint32_t __thiscall ext_00414EC0(void* self, void* first_cont, uint64_t* first_ptr, void* last_cont, uint64_t* last_ptr, uint64_t* dst);
+extern void ext_00414DC0(void* first_cont, uint64_t* first_ptr, void* last_cont, uint64_t* last_ptr, uint64_t* dst);
+extern uint64_t* ext_004788D0(uint64_t* first, uint64_t* last, uint64_t* d_last);
+extern void (*mem_00925134)(void);
+
+void __thiscall fn_00414EF0(void* self, void* where_cont, uint64_t* where_ptr, void* first_cont, uint64_t* first_ptr, void* last_cont, uint64_t* last_ptr) {
+    if (last_cont == nullptr || last_cont != first_cont) {
+        mem_00925134();
+    }
+
+    int32_t count_signed = static_cast<int32_t>(last_ptr - first_ptr);
+    uint32_t count = static_cast<uint32_t>(count_signed);
+    uint64_t* first = lift_field<uint64_t*>(self, 0x04);
+    uint32_t cap = (first == nullptr) ? 0u : static_cast<uint32_t>(lift_field<uint64_t*>(self, 0x0C) - first);
+
+    if (count == 0) {
+        return;
+    }
+
+    uint32_t size = (first == nullptr) ? 0u : static_cast<uint32_t>(lift_field<uint64_t*>(self, 0x08) - first);
+    if (0x1FFFFFFFu - size < count) {
+        ext_00405FB0(self);
+    }
+
+    size = (first == nullptr) ? 0u : static_cast<uint32_t>(lift_field<uint64_t*>(self, 0x08) - first);
+    if (cap < size + count) {
+        uint32_t half_cap = cap >> 1;
+        uint32_t new_cap = (0x1FFFFFFFu - half_cap < cap) ? 0u : (cap + half_cap);
+        size = (first == nullptr) ? 0u : static_cast<uint32_t>(lift_field<uint64_t*>(self, 0x08) - first);
+        if (new_cap < size + count) {
+            new_cap = size + count;
+        }
+
+        uint64_t* new_buf = static_cast<uint64_t*>(ext_00519D50(new_cap));
+        try {
+            uint64_t* ptr = ext_004148F0(lift_field<uint64_t*>(self, 0x04), where_ptr, new_buf, self, first_ptr, 0u);
+            ptr = ext_004148F0(first_ptr, last_ptr, ptr, self, first_ptr, 0u);
+            ext_004148F0(where_ptr, lift_field<uint64_t*>(self, 0x08), ptr, self, nullptr, 0u);
+        } catch (...) {
+            ext_006A5C5C(new_buf);
+            ext_006A6DD2();
+        }
+
+        uint64_t* old_first = lift_field<uint64_t*>(self, 0x04);
+        uint32_t old_size = (old_first == nullptr) ? 0u : static_cast<uint32_t>(lift_field<uint64_t*>(self, 0x08) - old_first);
+        uint32_t new_size = count + old_size;
+        if (old_first != nullptr) {
+            ext_006A5C5C(old_first);
+        }
+
+        lift_field<uint64_t*>(self, 0x0C) = new_buf + new_cap;
+        lift_field<uint64_t*>(self, 0x08) = new_buf + new_size;
+        lift_field<uint64_t*>(self, 0x04) = new_buf;
+        return;
+    }
+
+    uint64_t* cur_last = lift_field<uint64_t*>(self, 0x08);
+    if (first > cur_last) {
+        mem_00925134();
+    }
+    if (self != where_cont) {
+        mem_00925134();
+    }
+
+    uint32_t tail_count = static_cast<uint32_t>(cur_last - where_ptr);
+    if (tail_count < count) {
+        ext_00599C10(self, where_ptr, lift_field<uint64_t*>(self, 0x08), where_ptr + count);
+
+        void* mid_cont = first_cont;
+        uint64_t* mid_ptr = first_ptr;
+        uint32_t range_out[2];
+        uint32_t* r = ext_00410D10(self, range_out);
+        int32_t delta = ext_00414880(r, &where_cont);
+        ext_004148B0(&mid_cont, delta);
+
+        ext_00414EC0(self, mid_cont, mid_ptr, last_cont, last_ptr, lift_field<uint64_t*>(self, 0x08));
+        lift_field<uint64_t*>(self, 0x08) = lift_field<uint64_t*>(self, 0x08) + count;
+        ext_00414DC0(first_cont, first_ptr, mid_cont, mid_ptr, where_ptr);
+    } else {
+        uint64_t* old_last = lift_field<uint64_t*>(self, 0x08);
+        uint64_t* split_ptr = old_last - count;
+        uint64_t* new_last = ext_00599C10(self, split_ptr, old_last, old_last);
+        lift_field<uint64_t*>(self, 0x08) = new_last;
+        ext_004788D0(where_ptr, split_ptr, old_last);
+        ext_00414DC0(first_cont, first_ptr, last_cont, last_ptr, where_ptr);
+    }
+}
+} // namespace lift_00414EF0
