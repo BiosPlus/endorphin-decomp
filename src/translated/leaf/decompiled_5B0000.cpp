@@ -4672,3 +4672,59 @@ extern void* __thiscall fn_005B5380(void* self, std::uint32_t selector) {
     return result;
 }
 } // namespace lift_005B5380
+
+// [0x005B5A10] sub_005B5A10 (89 bytes)
+namespace lift_005B5A10 {
+// Known callee 0x005B5380: Unknown::replaceKindObject_005B5380 (Replaces the owned polymorphic object at +0x0C with a new one chosen by selector (0..0x17), refilling zero-valued float slots from +0x10 first; returns the new object or null.)
+extern void* __fastcall ext_005B5380(void* self, int edx_unused, int selector);
+extern int mem_0093F8EC;
+extern int mem_00924EA8;
+
+// @name Unknown::resetKindState_005B5A10
+// @class Unknown
+// @summary Destroys the owned polymorphic object at +0x0C, selects kind 1 via replaceKindObject, clears float slots to 0 (+0x10 to 0.1f), resets the string at +0x28, and sets the flags at +0x04 and +0x44.
+// @field Unknown +0x04 uint8_t flag04
+// @field Unknown +0x08 int32_t kindSelector
+// @field Unknown +0x0C void* ownedObject
+// @field Unknown +0x10 float slot10
+// @field Unknown +0x14 float slot14
+// @field Unknown +0x18 float slot18
+// @field Unknown +0x1C float slot1C
+// @field Unknown +0x20 float slot20
+// @field Unknown +0x24 float slot24
+// @field Unknown +0x28 std::string name28
+// @field Unknown +0x44 uint8_t flag44
+extern void __fastcall fn_005B5A10(void* self) {
+    auto* base = static_cast<std::uint8_t*>(self);
+
+    // Destroy the old owned object via its vtable slot 0 (deleting destructor, arg 1).
+    void* obj = *reinterpret_cast<void**>(base + 0x0C);
+    if (obj != nullptr) {
+        auto* vtbl = *static_cast<void***>(obj);
+        auto dtor = reinterpret_cast<void(__fastcall*)(void*, int, int)>(vtbl[0]);
+        dtor(obj, 0, 1);
+    }
+    *reinterpret_cast<void**>(base + 0x0C) = nullptr;
+
+    *reinterpret_cast<std::int32_t*>(base + 0x08) = 1;
+    ext_005B5380(self, 0, 1);
+
+    *reinterpret_cast<std::uint8_t*>(base + 0x44) = 1;
+
+    // Zero the float slots, then set slot 0x10 to the constant 0.1f.
+    const float zero = 0.0f;
+    *reinterpret_cast<float*>(base + 0x10) = zero;
+    *reinterpret_cast<float*>(base + 0x14) = zero;
+    *reinterpret_cast<float*>(base + 0x18) = zero;
+    *reinterpret_cast<float*>(base + 0x1C) = zero;
+    *reinterpret_cast<float*>(base + 0x20) = zero;
+    *reinterpret_cast<float*>(base + 0x24) = zero;
+    *reinterpret_cast<float*>(base + 0x10) = *reinterpret_cast<const float*>(&mem_0093F8EC);
+
+    // std::string::clear() on the string at +0x28, called through the import slot.
+    auto clearFn = *reinterpret_cast<void(__fastcall**)(void*, int)>(&mem_00924EA8);
+    clearFn(base + 0x28, 0);
+
+    *reinterpret_cast<std::uint8_t*>(base + 0x04) = 1;
+}
+} // namespace lift_005B5A10
