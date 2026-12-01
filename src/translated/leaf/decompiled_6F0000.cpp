@@ -7168,3 +7168,61 @@ char* __cdecl fn_006FE2A0(char* out, const char* baseDir, const char* path) {
     return out;
 }
 } // namespace lift_006FE2A0
+
+// [0x006FAF30]
+namespace lift_006FAF30 {
+// @name Node::linkNodesChecked_006FAF30
+// @class Node
+// @summary Validates and links two node hierarchies, then delegates to ext_006FAFF0.
+// @field Node +0x08 void* parentOrNext
+// @field Node +0x34 uint32_t flags
+
+
+uint8_t __thiscall ext_006FA9F0(void* self, void* arg0, uint32_t arg1);
+uint8_t __thiscall ext_006FAA40(void* self, void* arg0, uint32_t arg1);
+uint8_t __cdecl ext_006FAFF0(void* nodeA, uint32_t arg1, void* nodeB, uint32_t arg3, uint32_t arg4);
+
+uint8_t __cdecl sub_006FAF30(void* arg0, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4) {
+    void* nodeA = arg0;
+    void* nodeB = arg2;
+
+    while (true) {
+        void* nextA = (nodeA != nullptr && (lift_field<uint32_t>(nodeA, 0x34) & 0x8u) == 0x8u)
+                          ? lift_field<void*>(nodeA, 0x08)
+                          : nullptr;
+        void* nextB = (nodeB != nullptr && (lift_field<uint32_t>(nodeB, 0x34) & 0x8u) == 0x8u)
+                          ? lift_field<void*>(nodeB, 0x08)
+                          : nullptr;
+
+        if (nodeA == nullptr || nodeB == nullptr || nodeA == nodeB) {
+            return 0;
+        }
+
+        if ((lift_field<uint8_t>(nodeB, 0x34) & 0x4u) != 0) {
+            arg4 |= 0x2u;
+        }
+
+        if (!ext_006FA9F0(nodeB, nodeA, 0)) {
+            return 0;
+        }
+
+        if ((arg4 & 0x2u) == 0) {
+            if (!ext_006FAA40(nodeA, nodeB, 0)) {
+                return 0;
+            }
+        }
+
+        if (nextA == nullptr && nextB == nullptr) {
+            break;
+        }
+        if (nextB != nullptr) {
+            nodeB = nextB;
+        }
+        if (nextA != nullptr) {
+            nodeA = nextA;
+        }
+    }
+
+    return ext_006FAFF0(nodeA, arg1, nodeB, arg3, arg4);
+}
+} // namespace lift_006FAF30
