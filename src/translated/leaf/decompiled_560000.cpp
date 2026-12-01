@@ -5639,3 +5639,130 @@ extern void __thiscall fn_005647F0(void* self, void* model, void* pose) {
     ext_0067E410(mat2, 0, rot);
 }
 } // namespace lift_005647F0
+
+// [0x0056A1E0]
+namespace lift_0056A1E0 {
+// @name sub_0056A1E0
+// @summary Parses a stream of tokens to construct and populate derived objects (0xa4 bytes) into a vector.
+// @field self +0x00 void* field_0x00
+// @field self +0x04 char[28] token_buf
+// @field obj +0x04 int32_t field_0x04
+// @field obj +0x08 char[28] field_0x08
+// @field obj +0x34 uint8_t[16] field_0x34
+// @field obj +0x44 uint8_t[16] field_0x44
+// @field obj +0x54 char[28] field_0x54
+// @field obj +0x70 char[28] field_0x70
+// @field obj +0x8c float field_0x8c
+// @field obj +0x90 float field_0x90
+// @field obj +0x94 float field_0x94
+// @field obj +0x98 float field_0x98
+// @field obj +0x9c float field_0x9c
+// @field obj +0xa0 float field_0xa0
+
+
+extern void* ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_00569E60(void* self);
+extern void __thiscall ext_0041A920(void* self, void* valuePtr);
+extern uint8_t __cdecl ext_00696BD0(void* stream, void* str);
+extern uint32_t __cdecl ext_00665570(void* str1, void* str2, void* outVec);
+extern void __thiscall ext_005699B0(void* self, void* value);
+extern void __thiscall ext_004026E0(void* this_ptr);
+extern bool __cdecl ext_006968D0(void* stream);
+
+extern uint32_t mem_009250EC;
+extern uint32_t mem_009250DC;
+extern uint32_t mem_00924FC0;
+extern uint32_t mem_00924FC8;
+extern uint32_t mem_009250D4;
+extern uint32_t mem_009250F0;
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF4;
+
+namespace {
+
+using IstreamStrFn = void* (__cdecl*)(void*, void*);
+using IosBoolFn = void* (__thiscall*)(void*);
+using StrCmpFn = uint8_t (__cdecl*)(void*, const char*);
+using IstreamIntFn = void* (__thiscall*)(void*, int32_t*);
+using IstreamFloatFn = void* (__thiscall*)(void*, float*);
+using StrCtorFn = void* (__thiscall*)(void*, const char*);
+using StrDtorFn = void (__thiscall*)(void*);
+
+inline bool stream_ok(void* stream_ret) {
+    void* vtbl = *reinterpret_cast<void**>(stream_ret);
+    int32_t vb_offset = *reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(vtbl) + 4);
+    void* ios_ptr = reinterpret_cast<uint8_t*>(stream_ret) + vb_offset;
+    return reinterpret_cast<IosBoolFn>(mem_009250DC)(ios_ptr) != nullptr;
+}
+
+inline void* alloc_and_push_obj(void* self) {
+    void* raw = ext_006A5C62(0xa4);
+    void* obj = raw ? ext_00569E60(raw) : nullptr;
+    void* vec_ptr = reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0x00)) + 0x14;
+    ext_0041A920(vec_ptr, &obj);
+    return obj;
+}
+
+inline void read_string_list_into(void* stream, void* token, void* target_vec) {
+    ext_00696BD0(stream, token);
+    uint32_t vec[3] = {0, 0, 0};
+    uint8_t delim[28];
+    reinterpret_cast<StrCtorFn>(mem_00924FE4)(delim, reinterpret_cast<const char*>(0x009525BC));
+    ext_00665570(token, delim, vec);
+    reinterpret_cast<StrDtorFn>(mem_00924FF4)(delim);
+    ext_005699B0(target_vec, vec);
+    ext_004026E0(vec);
+}
+
+} // namespace
+
+uint8_t __thiscall fn_0056A1E0(void* self, void* stream) {
+    void* obj = alloc_and_push_obj(self);
+    void* token = reinterpret_cast<uint8_t*>(self) + 0x04;
+
+    auto read_str = reinterpret_cast<IstreamStrFn>(mem_009250EC);
+    auto str_eq = reinterpret_cast<StrCmpFn>(mem_00924FC0);
+    auto str_ne = reinterpret_cast<StrCmpFn>(mem_00924FC8);
+    auto read_int = reinterpret_cast<IstreamIntFn>(mem_009250D4);
+    auto read_float = reinterpret_cast<IstreamFloatFn>(mem_009250F0);
+
+    void* sret = read_str(stream, token);
+    while (stream_ok(sret)) {
+        if (!str_ne(token, reinterpret_cast<const char*>(0x00958E64))) {
+            break;
+        }
+
+        if (str_eq(token, reinterpret_cast<const char*>(0x00958FD0))) {
+            read_int(stream, reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(obj) + 0x04));
+        } else if (str_eq(token, reinterpret_cast<const char*>(0x00958FC8))) {
+            read_str(stream, reinterpret_cast<uint8_t*>(obj) + 0x08);
+        } else if (str_eq(token, reinterpret_cast<const char*>(0x00958FC0))) {
+            ext_00696BD0(stream, reinterpret_cast<uint8_t*>(obj) + 0x54);
+        }
+
+        if (str_eq(token, reinterpret_cast<const char*>(0x00958FB8))) {
+            read_str(stream, reinterpret_cast<uint8_t*>(obj) + 0x70);
+        } else if (str_eq(token, reinterpret_cast<const char*>(0x00958FAC))) {
+            read_float(stream, reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(obj) + 0x8c));
+            read_float(stream, reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(obj) + 0x90));
+            read_float(stream, reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(obj) + 0x94));
+        } else if (str_eq(token, reinterpret_cast<const char*>(0x00958FA0))) {
+            read_float(stream, reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(obj) + 0x98));
+            read_float(stream, reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(obj) + 0x9c));
+            read_float(stream, reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(obj) + 0xa0));
+        } else if (str_eq(token, reinterpret_cast<const char*>(0x00958F94))) {
+            read_string_list_into(stream, token, reinterpret_cast<uint8_t*>(obj) + 0x34);
+        } else if (str_eq(token, reinterpret_cast<const char*>(0x00958F88))) {
+            read_string_list_into(stream, token, reinterpret_cast<uint8_t*>(obj) + 0x44);
+        } else if (str_eq(token, reinterpret_cast<const char*>(0x00958BFC))) {
+            obj = alloc_and_push_obj(self);
+        } else if (str_eq(token, reinterpret_cast<const char*>(0x0092F148))) {
+            ext_006968D0(stream);
+        }
+
+        sret = read_str(stream, token);
+    }
+
+    return 1;
+}
+} // namespace lift_0056A1E0

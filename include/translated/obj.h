@@ -8,8 +8,17 @@
 // Recovered field layout for obj:
 namespace lifted_layout {
 struct obj_Fields {
-    // +0x28  uint16_t                 field_0x28  (evidence: 0x007BC4F0)
-    // +0x2A  uint16_t                 field_0x2a  (evidence: 0x007BC4F0)
-    // +0x36  uint16_t                 field_0x36  (evidence: 0x007BC4F0)
+    // +0x4   int32_t                  field_0x04  (evidence: 0x0056A1E0)
+    // +0x8   char[28]                 field_0x08  (evidence: 0x0056A1E0)
+    // +0x34  uint8_t[16]              field_0x34  (evidence: 0x0056A1E0)
+    // +0x44  uint8_t[16]              field_0x44  (evidence: 0x0056A1E0)
+    // +0x54  char[28]                 field_0x54  (evidence: 0x0056A1E0)
+    // +0x70  char[28]                 field_0x70  (evidence: 0x0056A1E0)
+    // +0x8C  float                    field_0x8c  (evidence: 0x0056A1E0)
+    // +0x90  float                    field_0x90  (evidence: 0x0056A1E0)
+    // +0x94  float                    field_0x94  (evidence: 0x0056A1E0)
+    // +0x98  float                    field_0x98  (evidence: 0x0056A1E0)
+    // +0x9C  float                    field_0x9c  (evidence: 0x0056A1E0)
+    // +0xA0  float                    field_0xa0  (evidence: 0x0056A1E0)
 };
 } // namespace lifted_layout

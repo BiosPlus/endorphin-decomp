@@ -12,6 +12,7 @@ struct self_Fields {
     // +0x0   float                    field_0x00  (evidence: 0x0056B690) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 field_0x00  (evidence: 0x0041CEE0, 0x0065C3F0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint8_t                  field_0x00  (evidence: 0x007CA5A0, 0x007CAD50, 0x007CB470) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    field_0x00  (evidence: 0x0056A1E0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    ptr  (evidence: 0x00430EB0) // CONFLICT: multiple definitions at +0x0
     // +0x0   float[3]                 row0  (evidence: 0x0067E110) // CONFLICT: multiple definitions at +0x0
     // +0x0   void* innerObject (pointer loaded from *self; passed as the new this)  (evidence: 0x00493E50, 0x00493E60, 0x00494050) // CONFLICT: multiple definitions at +0x0
@@ -30,6 +31,7 @@ struct self_Fields {
     // +0x4   void*                    field_0x04  (evidence: 0x00462B10, 0x00489880, 0x00603230) // CONFLICT: multiple definitions at +0x4
     // +0x4   void* field_0x04 (pointer; the pointee's byte at +0x04 is set to 1 when non-null)  (evidence: 0x00528C70) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 selectedIndex  (evidence: 0x004B6AD0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   char[28]                 token_buf  (evidence: 0x0056A1E0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 vtable_4  (evidence: 0x0050D1E0) // CONFLICT: multiple definitions at +0x4
     // +0x8   uint32_t                 begin  (evidence: 0x00514290) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 end  (evidence: 0x0051F6A0, 0x00559C80, 0x00673750) // CONFLICT: multiple definitions at +0x8
