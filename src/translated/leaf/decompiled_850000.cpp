@@ -6209,3 +6209,76 @@ int32_t fn_00853410(const uint8_t* modeAndIv, const uint8_t* ctx, const uint8_t*
     return (numBlocks << 4) - static_cast<int32_t>(pad);
 }
 } // namespace lift_00853410
+
+// [0x0085D390]
+namespace lift_0085D390 {
+extern void ext_00857490(uint32_t arg);
+extern int ext_00857440(int a1, int a2, int a3);
+extern void ext_00857470(uint32_t arg);
+extern void* ext_0085D560(uint32_t size);
+extern void __cdecl ext_0086D480(void* ctx, const void* key, uint32_t keyLen, const uint8_t* ivSrc, uint32_t mode);
+extern void ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count);
+extern uint32_t __cdecl ext_0086D4D0(void* ctx, uint8_t* dst, const uint8_t* src, uint32_t size);
+extern void __cdecl ext_0085D510(uint8_t* dst, uint8_t val, uint32_t count);
+
+extern uint32_t mem_00924210;
+
+// @name Blowfish_EncryptCBC_PKCS7
+// @summary Encrypts a buffer using Blowfish-CBC with a random 8-byte IV prepended and PKCS#7 padding.
+uint32_t __cdecl fn_0085D390(const uint8_t* src, uint32_t srcLen, uint8_t* dst, uint32_t* outLen, const void* key) {
+    if (!outLen) {
+        return 0xC9;
+    }
+
+    uint32_t alignedLen = srcLen & ~7u;
+    uint32_t requiredLen = alignedLen + 0x10;
+
+    if (!dst) {
+        *outLen = requiredLen;
+        return 0;
+    }
+
+    if (*outLen < requiredLen) {
+        *outLen = requiredLen;
+        return 0xCA;
+    }
+
+    if (!src || !key) {
+        return 0xC9;
+    }
+
+    uint32_t seed1 = 0;
+    uint8_t iv[8];
+    uint32_t seed2 = 0;
+    uint8_t block[8];
+
+    ext_00857490((uint32_t)(uintptr_t)&seed1);
+    ext_00857440((int)(uintptr_t)iv, 8, (int)(uintptr_t)&seed1);
+    ext_00857470((uint32_t)(uintptr_t)&seed2);
+
+    void* ctx = ext_0085D560(0x105C);
+    if (!ctx) {
+        return 0x0C;
+    }
+
+    ext_0086D480(ctx, key, 16, iv, 1);
+    ext_0085D530(dst, iv, 8);
+    dst += 8;
+
+    if (alignedLen != 0) {
+        ext_0086D4D0(ctx, dst, src, alignedLen);
+        dst += alignedLen;
+    }
+
+    uint8_t pad = (uint8_t)(8 - (srcLen & 7u));
+    ext_0085D510(block, pad, 8);
+    ext_0085D530(block, src + alignedLen, srcLen & 7u);
+    ext_0086D4D0(ctx, dst, block, 8);
+
+    ext_0085D510(block, 0, 8);
+    ext_0085D510((uint8_t*)ctx, 0, 0x105C);
+    ((void (__stdcall*)(void*))(uintptr_t)mem_00924210)(ctx);
+
+    return 0;
+}
+} // namespace lift_0085D390
