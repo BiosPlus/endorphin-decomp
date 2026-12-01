@@ -6579,3 +6579,83 @@ void fn_007202F0(void* self, void* out, void* in) {
     }
 }
 } // namespace lift_007202F0
+
+// [0x00725940]
+namespace lift_00725940 {
+// @name FbxWriter::finalizeHeaderAndClose
+// @class FbxWriter
+// @summary Finalizes FBX header/key block writing if in a valid active state, then resets writer state.
+// @field FbxWriter +0x08 int32_t field_0x08
+// @field FbxWriter +0x10 void* stream
+// @field FbxWriter +0x15 uint8_t field_0x15
+// @field FbxWriter +0x1C4 int32_t field_0x1C4
+// @field FbxWriter +0x1C8 int32_t state
+// @field FbxWriter +0x24C void* field_0x24C
+// @field FbxWriter +0x25C uint32_t field_0x25C
+// @field FbxWriter +0x260 uint32_t field_0x260
+// @field FbxWriter +0x264 uint32_t field_0x264
+
+
+uint32_t __thiscall ext_00724FB0(void* self);
+void __thiscall ext_00789BE0(void* self);
+bool __thiscall ext_00726770(void* self, uint32_t key);
+void __thiscall ext_00726840(void* self);
+uint8_t __thiscall ext_00725650(void* self);
+void __thiscall ext_007289E0(void* self);
+void __fastcall ext_007257F0(void* self, void* edx);
+uint8_t __thiscall ext_00724F00(void* self);
+
+extern char mem_00AACF60[];
+extern char mem_00AACF58[];
+extern char mem_00AACF48[];
+
+extern uint8_t __thiscall fn_00725940(void* self) {
+    int32_t state = lift_field<int32_t>(self, 0x1C8);
+    if (state == 1) {
+        if (lift_field<uint8_t>(self, 0x15) != 0 && lift_field<int32_t>(self, 0x1C4) != -1) {
+            ext_007289E0(self);
+            ext_007257F0(self, nullptr);
+        }
+        return ext_00724F00(self);
+    }
+
+    if (state == 0 &&
+        lift_field<uint8_t>(self, 0x15) != 0 &&
+        lift_field<int32_t>(self, 0x08) == 2 &&
+        lift_field<int32_t>(self, 0x1C4) == 0 &&
+        ext_00724FB0(self) == 0) {
+        ext_00789BE0(lift_field<void*>(self, 0x24C));
+
+        bool has_header_err = false;
+        if (ext_00726770(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AACF60))) ||
+            ext_00726770(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AACF58)))) {
+            ext_00726840(self);
+            has_header_err = true;
+        }
+
+        bool has_time_err = false;
+        if (ext_00726770(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AACF48)))) {
+            ext_00726840(self);
+            has_time_err = true;
+        }
+
+        if (!has_header_err && !has_time_err) {
+            void* stream = lift_field<void*>(self, 0x10);
+            lift_field<int32_t>(self, 0x1C8) = 1;
+            lift_field<uint32_t>(self, 0x25C) = 0;
+            lift_field<uint32_t>(self, 0x260) = 0;
+            lift_field<uint32_t>(self, 0x264) = 0;
+
+            using VFn20 = void (__thiscall*)(void*, int32_t, int32_t);
+            VFn20* vtbl = *reinterpret_cast<VFn20**>(stream);
+            vtbl[0x20 / sizeof(void*)](stream, 2, -13);
+
+            ext_00725650(self);
+            ext_007289E0(self);
+            ext_007257F0(self, nullptr);
+        }
+    }
+
+    return ext_00724F00(self);
+}
+} // namespace lift_00725940

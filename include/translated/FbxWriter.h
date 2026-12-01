@@ -8,7 +8,16 @@
 // Recovered field layout for FbxWriter:
 namespace lifted_layout {
 struct FbxWriter_Fields {
-    // +0x15  uint8_t                  isActive  (evidence: 0x00725650)
+    // +0x8   int32_t                  field_0x08  (evidence: 0x00725940)
+    // +0x10  void*                    stream  (evidence: 0x00725940)
+    // +0x15  uint8_t                  field_0x15  (evidence: 0x00725940) // CONFLICT: multiple definitions at +0x15
+    // +0x15  uint8_t                  isActive  (evidence: 0x00725650) // CONFLICT: multiple definitions at +0x15
+    // +0x1C4 int32_t                  field_0x1C4  (evidence: 0x00725940)
+    // +0x1C8 int32_t                  state  (evidence: 0x00725940)
+    // +0x24C void*                    field_0x24C  (evidence: 0x00725940)
+    // +0x25C uint32_t                 field_0x25C  (evidence: 0x00725940)
+    // +0x260 uint32_t                 field_0x260  (evidence: 0x00725940)
+    // +0x264 uint32_t                 field_0x264  (evidence: 0x00725940)
     // +0xEF0 uint8_t[4]               statusSubobject  (evidence: 0x00725650)
 };
 } // namespace lifted_layout
