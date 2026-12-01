@@ -8775,3 +8775,78 @@ void __thiscall fn_004A89E0(void* self) {
     }
 }
 } // namespace lift_004A89E0
+
+// [0x004A8330]
+namespace lift_004A8330 {
+extern void __thiscall ext_004A7C20(void* self);
+extern void __thiscall ext_004A6D20(void* self);
+extern void __thiscall ext_005304A0(void* self, uint8_t value);
+extern void __fastcall ext_006426A0(void* self);
+extern void __fastcall ext_006426C0(void* self);
+extern int32_t __cdecl ext_00594000(void);
+extern void __thiscall ext_0059B5A0(void* self);
+extern void __thiscall ext_0059C770(void* self, int32_t targetStage);
+extern void (*mem_00925134)();
+
+// @name Unknown::teardownAndReset_004A8330
+// @class Unknown
+// @summary Tears down owned ranges and objects, clears subobject flags, resets global items' +0x5F0 field to 6, and sets global stage to 3.
+// @field Unknown +0x254 void* field_0x254
+// @field Unknown +0x258 int32_t field_0x258
+// @field Unknown +0x25C void* field_0x25C
+// @field Unknown +0x284 void* field_0x284
+void __thiscall fn_004A8330(void* self) {
+    ext_004A7C20(self);
+    ext_004A6D20(self);
+
+    void* obj254 = *(void**)((char*)self + 0x254);
+    void* sub30 = *(void**)((char*)obj254 + 0x30);
+    void* res = ((void* (__thiscall*)(void*))(*(void***)sub30)[0xB4 / 4])(sub30);
+    if (res != nullptr) {
+        ext_005304A0(res, 0);
+    }
+
+    void* sub25C = (char*)self + 0x25C;
+    ((void (__thiscall*)(void*))(*(void***)sub25C)[0xC / 4])(sub25C);
+
+    void* sub284 = (char*)self + 0x284;
+    ((void (__thiscall*)(void*))(*(void***)sub284)[0xC / 4])(sub284);
+
+    obj254 = *(void**)((char*)self + 0x254);
+    ext_006426A0((char*)obj254 + 0xD4);
+    obj254 = *(void**)((char*)self + 0x254);
+    ext_006426C0((char*)obj254 + 0xD4);
+
+    void* globalObj = (void*)(uintptr_t)ext_00594000();
+    if (*(int32_t*)((char*)self + 0x258) == 0) {
+        ext_0059B5A0(globalObj);
+    }
+
+    void** it = *(void***)((char*)globalObj + 0x23C);
+    void** end = *(void***)((char*)globalObj + 0x240);
+    if (it > end) {
+        mem_00925134();
+    }
+
+    while (true) {
+        end = *(void***)((char*)globalObj + 0x240);
+        if (*(void***)((char*)globalObj + 0x23C) > end) {
+            mem_00925134();
+        }
+        if (it == end) {
+            break;
+        }
+        if (it >= *(void***)((char*)globalObj + 0x240)) {
+            mem_00925134();
+        }
+        void* elem = *it;
+        *(int32_t*)((char*)elem + 0x5F0) = 6;
+        if (it >= *(void***)((char*)globalObj + 0x240)) {
+            mem_00925134();
+        }
+        ++it;
+    }
+
+    ext_0059C770(globalObj, 3);
+}
+} // namespace lift_004A8330
