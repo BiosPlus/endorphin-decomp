@@ -11692,3 +11692,144 @@ void __thiscall fn_006695C0(void* self, void* node, uint32_t tree_index) {
     }
 }
 } // namespace lift_006695C0
+
+// [0x00660DE0]
+namespace lift_00660DE0 {
+// @name sub_00660DE0
+// @summary Collects matching member and property names from a node and its ancestors into a vector of (name, kind) entries.
+
+extern uint32_t mem_00A9FB04;
+
+extern uint32_t (__thiscall *ext_00660340)(void* self, uint32_t node, uint8_t skip_last);
+extern uint32_t (__fastcall *ext_00660210)(void* ecx);
+extern void (__thiscall *ext_0040ECB0)(void* self, const void* value);
+extern void (__thiscall *ext_00470120)(void* self);
+extern void (__thiscall *ext_0041E0D0)(void* self, const uint8_t* item);
+extern void (__cdecl *ext_006A5C5C)(void* ptr);
+
+extern void (__thiscall *ext_00924FE8)(void* self);
+extern void* (__thiscall *ext_00924FDC)(void* self, const void* other);
+extern void (__thiscall *ext_00924FE4)(void* self, uint32_t cstr);
+extern void (__thiscall *ext_00924FF4)(void* self);
+extern uint32_t (__thiscall *ext_00924EAC)(void* self);
+extern void (__thiscall *ext_00924FE0)(void* self, const void* other);
+extern int32_t (__thiscall *ext_00925054)(void* self, uint32_t pos, uint32_t len, const void* str);
+extern void (__cdecl *ext_00925134)();
+
+namespace {
+
+struct Vec28 {
+    uint32_t alloc;
+    uint8_t* begin;
+    uint8_t* end;
+    uint8_t* cap;
+};
+
+struct TreeIter {
+    void* container;
+    uint8_t* node;
+};
+
+void emit_matching_entries(const Vec28& vec, void* out_vec, uint32_t kind, const uint8_t* prefix_str, uint32_t prefix_len) {
+    if (vec.begin > vec.end) {
+        ext_00925134();
+    }
+    uint8_t item[0x20];
+    for (uint8_t* p = vec.begin; p != vec.end; p += 0x1C) {
+        if (prefix_len != 0 && ext_00925054(p, 0, prefix_len, prefix_str) != 0) {
+            continue;
+        }
+        ext_00924FE0(item, p);
+        *reinterpret_cast<uint32_t*>(item + 0x1C) = kind;
+        ext_0041E0D0(out_vec, item);
+        ext_00924FF4(item);
+    }
+}
+
+void destroy_vec28(Vec28& vec) {
+    if (vec.begin != nullptr) {
+        for (uint8_t* p = vec.begin; p != vec.end; p += 0x1C) {
+            ext_00924FF4(p);
+        }
+        ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(vec.alloc)));
+    }
+    vec.alloc = 0;
+    vec.begin = nullptr;
+    vec.end = nullptr;
+    vec.cap = nullptr;
+}
+
+} // namespace
+
+uint8_t __thiscall fn_00660DE0(uint8_t* self, uint32_t node, void* out_vec) {
+    uint8_t* path_vec = self + 0x1C;
+    uint8_t* path_begin = *reinterpret_cast<uint8_t**>(path_vec + 0x04);
+    uint8_t result_flag = 0;
+
+    if (path_begin != nullptr) {
+        uint8_t* path_end = *reinterpret_cast<uint8_t**>(path_vec + 0x08);
+        uint32_t count = static_cast<uint32_t>(static_cast<int32_t>(path_end - path_begin) / 28);
+        if (count > 1) {
+            node = ext_00660340(self, node, 1);
+            if (node == 0) {
+                return 0;
+            }
+            result_flag = 1;
+        }
+    }
+
+    uint8_t prefix_str[0x1C];
+    ext_00924FE8(prefix_str);
+
+    path_begin = *reinterpret_cast<uint8_t**>(path_vec + 0x04);
+    if (path_begin != nullptr) {
+        uint8_t* path_end = *reinterpret_cast<uint8_t**>(path_vec + 0x08);
+        if (static_cast<int32_t>(path_end - path_begin) / 28 != 0) {
+            uint32_t last_str = ext_00660210(path_vec);
+            ext_00924FDC(prefix_str, reinterpret_cast<const void*>(static_cast<uintptr_t>(last_str)));
+        }
+    }
+
+    Vec28 vec1{0, nullptr, nullptr, nullptr};
+    void* node_obj = reinterpret_cast<void*>(static_cast<uintptr_t>(node));
+    auto node_vt = *reinterpret_cast<uint32_t**>(node_obj);
+    reinterpret_cast<void (__thiscall*)(void*, void*)>(node_vt[6])(node_obj, &vec1);
+
+    if (reinterpret_cast<uint32_t (__thiscall*)(void*, uint32_t)>(node_vt[4])(node_obj, 0) != 0) {
+        uint8_t tmp_str[0x1C];
+        ext_00924FE4(tmp_str, mem_00A9FB04);
+        ext_0040ECB0(&vec1, tmp_str);
+        ext_00924FF4(tmp_str);
+    }
+
+    void* cur = node_obj;
+    while (cur != nullptr) {
+        auto cur_vt = *reinterpret_cast<uint32_t**>(cur);
+        uint8_t* tree = reinterpret_cast<uint8_t* (__thiscall*)(void*)>(cur_vt[11])(cur);
+        if (tree != nullptr) {
+            uint8_t* end_node = *reinterpret_cast<uint8_t**>(tree + 0x08);
+            uint8_t* container = tree + 0x04;
+            uint8_t* head = *reinterpret_cast<uint8_t**>(container + 0x04);
+            TreeIter iter{container, *reinterpret_cast<uint8_t**>(head)};
+            while (iter.node != end_node) {
+                ext_0040ECB0(&vec1, iter.node + 0x0C);
+                ext_00470120(&iter);
+            }
+        }
+        cur = reinterpret_cast<void* (__thiscall*)(void*, uint32_t)>(cur_vt[4])(cur, 0);
+    }
+
+    Vec28 vec2{0, nullptr, nullptr, nullptr};
+    reinterpret_cast<void (__thiscall*)(void*, void*)>(node_vt[7])(node_obj, &vec2);
+
+    uint32_t prefix_len = ext_00924EAC(prefix_str);
+    emit_matching_entries(vec1, out_vec, 0, prefix_str, prefix_len);
+    emit_matching_entries(vec2, out_vec, 1, prefix_str, prefix_len);
+
+    destroy_vec28(vec2);
+    destroy_vec28(vec1);
+    ext_00924FF4(prefix_str);
+
+    return result_flag;
+}
+} // namespace lift_00660DE0
