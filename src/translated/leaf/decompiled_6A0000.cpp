@@ -5607,3 +5607,157 @@ void* fn_006A2C30(void* self, const void* arg1, void* arg2) {
     return self;
 }
 } // namespace lift_006A2C30
+
+// [0x006A0AC0]
+namespace lift_006A0AC0 {
+extern uint8_t mem_00B5CDB0;
+extern uint32_t mem_00B5CCC8;
+extern uint32_t mem_00B5CCCC;
+extern uint32_t mem_00B5CCD0;
+extern uint32_t mem_00B5CCD4;
+extern uint32_t mem_00B5CCD8;
+extern uint32_t mem_00B5CCDC;
+extern uint32_t mem_00B5CCE0;
+extern uint32_t mem_00B5CCE4;
+extern uint32_t mem_00B5CCE8;
+extern uint32_t mem_00B5CCEC;
+extern uint32_t mem_00B5CCF0;
+extern uint32_t mem_00B5CCF4;
+extern uint32_t mem_00B5CCF8;
+extern uint32_t mem_00B5CCFC;
+extern uint32_t mem_00B5CD00;
+extern uint32_t mem_00B5CD04;
+extern uint32_t mem_00B5CD08;
+extern uint32_t mem_00B5CD0C;
+extern uint32_t mem_00B5CD10;
+extern uint32_t mem_00B5CD14;
+extern uint32_t mem_00B5CD18;
+extern uint32_t mem_00B5CD1C;
+extern uint32_t mem_00B5CD20;
+extern uint32_t mem_00B5CD24;
+extern uint32_t mem_00B5CD28;
+extern uint32_t mem_00B5CD2C;
+extern uint32_t mem_00B5CD30;
+extern uint32_t mem_00B5CD34;
+extern uint32_t mem_00B5CD38;
+extern uint32_t mem_00B5CD3C;
+extern uint32_t mem_00B5CD40;
+extern uint32_t mem_00B5CD44;
+extern uint32_t mem_00B5CD48;
+extern uint32_t mem_00B5CD4C;
+extern uint32_t mem_00B5CD50;
+extern uint32_t mem_00B5CD54;
+extern uint32_t mem_00B5CD58;
+extern uint32_t mem_00B5CD5C;
+extern uint32_t mem_00B5CD60;
+extern uint32_t mem_00B5CD64;
+extern uint32_t mem_00B5CD68;
+extern uint32_t mem_00B5CD6C;
+extern uint32_t mem_00B5CD70;
+extern uint32_t mem_00B5CD74;
+extern uint32_t mem_00B5CD78;
+extern uint32_t mem_00B5CD7C;
+extern uint32_t mem_00B5CD80;
+extern uint32_t mem_00B5CD84;
+extern uint32_t mem_00B5CD88;
+extern uint32_t mem_00B5CD8C;
+extern uint32_t mem_00B5CD90;
+extern uint32_t mem_00B5CD94;
+extern uint32_t mem_00B5CD98;
+extern uint32_t mem_00B5CD9C;
+extern uint32_t mem_00B5CDA0;
+extern uint32_t mem_00B5CDA4;
+extern uint32_t mem_00B5CDA8;
+extern uint32_t mem_00B5CDAC;
+extern uint32_t mem_00B5CC48[];
+extern uint32_t mem_00B5CA88[];
+extern uint32_t mem_00B5CAF4;
+extern uint32_t mem_00B5CAF8;
+extern uint32_t mem_00B5CAD0;
+extern uint32_t mem_00B5CAD4;
+
+// @name initAndGetTableEntry
+// @summary Lazily initializes global lookup tables and returns entry at index
+uint32_t __cdecl sub_006A0AC0(uint32_t index) {
+    if (mem_00B5CDB0 == 0) {
+        mem_00B5CCC8 = 0x00AA4A20;
+        mem_00B5CCCC = 0x00AA4A24;
+        mem_00B5CCD0 = 0x00AA4A28;
+        mem_00B5CCD4 = 0x00AA4A2C;
+        mem_00B5CCD8 = 0x00AA4A30;
+        mem_00B5CCDC = 0x00AA4A34;
+        mem_00B5CCE0 = 0x00AA4A38;
+        mem_00B5CCE4 = 0x00AA4A3C;
+        mem_00B5CCE8 = 0x00AA4A40;
+        mem_00B5CCEC = 0x00AA4A44;
+        mem_00B5CCF0 = 0x00AA4A48;
+        mem_00B5CCF4 = 0x00AA4A4C;
+        mem_00B5CCF8 = 0x00AA4A50;
+        mem_00B5CD00 = 0x00AA4A5C;
+        mem_00B5CD04 = 0x00AA4A60;
+        mem_00B5CD08 = 0x00AA4A64;
+        mem_00B5CD0C = 0x00AA4A68;
+        mem_00B5CD10 = 0x00AA4A6C;
+        mem_00B5CCFC = 0x00AA4A70;
+        mem_00B5CD14 = 0x00AA4A74;
+        mem_00B5CD18 = 0x00AA4A78;
+        mem_00B5CD1C = 0x00AA4A7C;
+        mem_00B5CD20 = 0x00AA4A80;
+        mem_00B5CD24 = 0x00AA4A84;
+        mem_00B5CD28 = 0x00AA4A88;
+        mem_00B5CD2C = 0x00AA4A8C;
+        mem_00B5CD30 = 0x00AA4A90;
+        mem_00B5CD34 = 0x00AA4A94;
+        mem_00B5CD38 = 0x00AA4A98;
+        mem_00B5CD3C = 0x00AA4A54;
+        mem_00B5CD40 = 0x00AA4A58;
+        mem_00B5CD44 = 0x00AA4A9C;
+        mem_00B5CD48 = 0x00AA4AA0;
+        mem_00B5CD4C = 0x00AA4AA4;
+        mem_00B5CD50 = 0x00AA4AA8;
+        mem_00B5CD54 = 0x00AA4AAC;
+        mem_00B5CD5C = 0x00AA4AB0;
+        mem_00B5CD60 = 0x00AA4AB4;
+        mem_00B5CD58 = 0x00AA4AB8;
+        mem_00B5CD64 = 0x00AA4ABC;
+        mem_00B5CD68 = 0x00AA4AC0;
+        mem_00B5CD6C = 0x00AA4AC4;
+        mem_00B5CD70 = 0x00AA4AC8;
+        mem_00B5CD74 = 0x00AA4ACC;
+        mem_00B5CD78 = 0x00AA4AD0;
+        mem_00B5CD7C = 0x00AA4AD4;
+        mem_00B5CD80 = 0x00AA4AD8;
+        mem_00B5CD84 = 0x00AA4ADC;
+        mem_00B5CD88 = 0x00AA4AE0;
+        mem_00B5CD8C = 0x00AA4AE4;
+        mem_00B5CD90 = 0x00AA4AE8;
+        mem_00B5CD94 = 0x00AA4AEC;
+        mem_00B5CD98 = 0x00AA4AF0;
+        mem_00B5CD9C = 0x00AA4AF4;
+        mem_00B5CDA0 = 0x00AA4AF8;
+        mem_00B5CDA4 = 0x00AA4AFC;
+        mem_00B5CDA8 = 0x00AA4B00;
+        mem_00B5CDAC = 0x00AA4B04;
+
+        for (int32_t i = 0; i < 0x5A; ++i) {
+            uint32_t obj = mem_00B5CC48[i];
+            if (obj != 0) {
+                uint32_t* vtable = *reinterpret_cast<uint32_t**>(static_cast<uintptr_t>(obj));
+                using VFn = uint32_t(__thiscall*)(void*);
+                VFn fn = reinterpret_cast<VFn>(static_cast<uintptr_t>(vtable[0]));
+                mem_00B5CA88[i] = fn(reinterpret_cast<void*>(static_cast<uintptr_t>(obj)));
+            } else {
+                mem_00B5CA88[i] = static_cast<uint32_t>(i);
+            }
+        }
+
+        mem_00B5CAF4 = 0xF;
+        mem_00B5CAF8 = 0xF;
+        mem_00B5CAD0 = 0x11;
+        mem_00B5CAD4 = 0x11;
+        mem_00B5CDB0 = 1;
+    }
+
+    return mem_00B5CC48[index];
+}
+} // namespace lift_006A0AC0
