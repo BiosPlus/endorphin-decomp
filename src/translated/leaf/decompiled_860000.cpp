@@ -5297,3 +5297,24 @@ void fn_0086D620(uint8_t* ctx, const uint8_t* key, int32_t keyLen) {
     encryptPairTable(ctx, block, reinterpret_cast<uint32_t*>(ctx + 0xc48), 128);
 }
 } // namespace lift_0086D620
+
+// [0x0086D480] sub_0086D480 (80 bytes)
+namespace lift_0086D480 {
+// @name BlowfishContext::initWithIV
+// @class BlowfishContext
+// @summary Initializes a Blowfish context with mode/flags, two big-endian IV/block pairs from src, and key schedule.
+// @field BlowfishContext +0x1048 uint32_t[2] iv1
+// @field BlowfishContext +0x1050 uint32_t[2] iv2
+// @field BlowfishContext +0x1058 uint32_t mode
+
+
+extern uint32_t* __cdecl ext_0086FF80(uint32_t* dst, const uint8_t* src);
+extern void __cdecl ext_0086D620(void* ctx, const void* key, uint32_t keyLen);
+
+void __cdecl fn_0086D480(void* ctx, const void* key, uint32_t keyLen, const uint8_t* ivSrc, uint32_t mode) {
+    lift_field<uint32_t>(ctx, 0x1058) = mode;
+    ext_0086FF80(&lift_field<uint32_t>(ctx, 0x1048), ivSrc);
+    ext_0086FF80(&lift_field<uint32_t>(ctx, 0x1050), ivSrc);
+    ext_0086D620(ctx, key, keyLen);
+}
+} // namespace lift_0086D480

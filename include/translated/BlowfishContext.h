@@ -8,8 +8,10 @@
 // Recovered field layout for BlowfishContext:
 namespace lifted_layout {
 struct BlowfishContext_Fields {
-    // +0x1048 uint32_t                 iv0  (evidence: 0x0086D4D0)
+    // +0x1048 uint32_t                 iv0  (evidence: 0x0086D4D0) // CONFLICT: multiple definitions at +0x1048
+    // +0x1048 uint32_t[2]              iv1  (evidence: 0x0086D480) // CONFLICT: multiple definitions at +0x1048
     // +0x104C uint32_t                 iv1  (evidence: 0x0086D4D0)
-    // +0x1058 uint32_t                 mode  (evidence: 0x0086D4D0)
+    // +0x1050 uint32_t[2]              iv2  (evidence: 0x0086D480)
+    // +0x1058 uint32_t                 mode  (evidence: 0x0086D480, 0x0086D4D0)
 };
 } // namespace lifted_layout
