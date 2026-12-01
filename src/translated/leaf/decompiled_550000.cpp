@@ -10740,3 +10740,96 @@ void __thiscall sub_0055E990(void* self, void* arg0) {
     ext_0055E180(objRef);
 }
 } // namespace lift_0055E990
+
+// [0x00553780]
+namespace lift_00553780 {
+// @name Unknown::createMassAndCollision_00553780
+// @class Unknown
+// @summary Allocates and initializes a mass transform object with inertial and collision sub-objects, attaches it to the target node, and returns it.
+// @field Unknown +0x414 void* field_0x414
+
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_005C0E70(void* self);
+extern void __thiscall ext_005A3540(void* self, void* arg);
+extern void* __thiscall ext_005CF150(void* self);
+extern void __thiscall ext_005B6750(void* self, void* arg);
+extern void __thiscall ext_005B18E0(void* self, const std::string* src);
+extern void* __thiscall ext_005CC2F0(void* self);
+extern void __thiscall ext_005BF400(void* self, void* obj);
+extern void __thiscall ext_00587920(void* self, void* child, uint8_t addToList);
+extern void __thiscall ext_00587450(void* self, void* arg);
+
+extern void* (__cdecl* mem_00924ECC)(void* out, const void* lhs, const char* rhs);
+extern void (__thiscall* mem_00924FF4)(void* self);
+extern void* (__thiscall* mem_00924FE4)(void* self, const char* s);
+extern void* (__thiscall* mem_00924FDC)(void* self, const void* rhs);
+
+extern void* __thiscall fn_00553780(void* self, void* arg0) {
+    uint8_t* self_bytes = static_cast<uint8_t*>(self);
+    uint8_t* edi = static_cast<uint8_t*>(arg0);
+
+    void* raw_mass = ext_006A5C62(0x220);
+    uint8_t* esi = nullptr;
+    if (raw_mass != nullptr) {
+        esi = static_cast<uint8_t*>(ext_005C0E70(raw_mass));
+    }
+
+    auto vtable_edi = *reinterpret_cast<void***>(edi);
+    using GetNameFn = const void*(__thiscall*)(void*);
+    const void* base_name = reinterpret_cast<GetNameFn>(vtable_edi[0x24 / 4])(edi);
+
+    uint8_t mass_name_buf[sizeof(std::string)]{};
+    void* mass_name = mem_00924ECC(mass_name_buf, base_name, "Mass");
+    auto vtable_esi = *reinterpret_cast<void***>(esi);
+    using SetNameFn = void(__thiscall*)(void*, void*);
+    reinterpret_cast<SetNameFn>(vtable_esi[0x5c / 4])(esi, mass_name);
+    mem_00924FF4(mass_name_buf);
+
+    ext_005A3540(*reinterpret_cast<void**>(self_bytes + 0x414), esi);
+
+    void* raw_inertial = ext_006A5C62(0xb4);
+    uint8_t* inertial = nullptr;
+    if (raw_inertial != nullptr) {
+        inertial = static_cast<uint8_t*>(ext_005CF150(raw_inertial));
+    }
+
+    ext_005B6750(esi, inertial);
+
+    void* esi_p4 = esi + 0x4;
+    auto vtable_esi_p4 = *reinterpret_cast<void***>(esi_p4);
+    using VFunc4Fn = void(__thiscall*)(void*, uint32_t);
+    reinterpret_cast<VFunc4Fn>(vtable_esi_p4[0x4 / 4])(esi_p4, 2);
+
+    uint8_t inertial_str_buf[sizeof(std::string)]{};
+    mem_00924FE4(inertial_str_buf, "inertial");
+    ext_005B18E0(inertial + 0x24, reinterpret_cast<const std::string*>(inertial_str_buf));
+    mem_00924FF4(inertial_str_buf);
+
+    void* raw_collision = ext_006A5C62(0x1a0);
+    uint8_t* collision = nullptr;
+    if (raw_collision != nullptr) {
+        collision = static_cast<uint8_t*>(ext_005CC2F0(raw_collision));
+    }
+
+    const void* base_name2 = reinterpret_cast<GetNameFn>(vtable_edi[0x24 / 4])(edi);
+    uint8_t collision_name_buf[sizeof(std::string)]{};
+    void* collision_name = mem_00924ECC(collision_name_buf, base_name2, "Collision");
+    auto vtable_collision = *reinterpret_cast<void***>(collision);
+    reinterpret_cast<SetNameFn>(vtable_collision[0x5c / 4])(collision, collision_name);
+    mem_00924FF4(collision_name_buf);
+
+    *(collision + 0x19e) = 0;
+    *(collision + 0x19d) = 0;
+    ext_005BF400(esi, collision);
+
+    const void* mass_name_ref = reinterpret_cast<GetNameFn>(vtable_esi[0x24 / 4])(esi);
+    mem_00924FDC(edi + 0x1b4, mass_name_ref);
+
+    *reinterpret_cast<void**>(edi + 0x22c) = esi;
+    ext_00587920(edi, esi, 0);
+    ext_00587450(esi, edi);
+    *reinterpret_cast<void**>(esi + 0x20c) = edi;
+
+    return esi;
+}
+} // namespace lift_00553780
