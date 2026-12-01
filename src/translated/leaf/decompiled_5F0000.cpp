@@ -5596,3 +5596,109 @@ void fn_005F5700(void* self, int32_t order_bits) {
     reinterpret_cast<EulerBuild>(&ext_0067E410)(result, order_bits);
 }
 } // namespace lift_005F5700
+
+// [0x005F98A0] sub_005F98A0 (391 bytes)
+namespace lift_005F98A0 {
+// Known callee 0x0058F2F0: AnimatableTransform::AnimatableTransform (base copy-ctor, vtables, zeroed floats, flag copy)
+extern void* ext_0058F2F0(void* self, const void* other);
+// Known callee 0x00532900: Copy-initialize from source (vec4 + string + flag)
+extern void ext_00532900(void* self, const void* src);
+// Known callee 0x005B5BA0: Unknown::copyCtor_005B5BA0
+extern void ext_005B5BA0(void* self, const void* other);
+// Known callee 0x00594000: sub_00594000 (returns global int32 from mem_00B40D08)
+extern int32_t ext_00594000(void);
+// Known callee 0x00662420: sub_00662420 (auto-lifted clone of SubObject4C::forwardValue)
+extern void ext_00662420(void* self, DWORD arg);
+// IAT slot for MSVCP80 std::string copy-ctor (call through the slot value)
+extern int mem_00924FE0;
+
+// @name Unknown::copyCtor_005F98A0
+// @class Unknown
+// @summary Copy-constructs a derived Unknown object from another: runs AnimatableTransform copy-ctor, reinstalls vtable slots, copy-inits sub-objects and string at +0x1a4, copies scalar fields, then conditionally re-initializes a sub-object from a global.
+// @field Unknown +0x00 DWORD field_0x00
+// @field Unknown +0x04 DWORD field_0x04
+// @field Unknown +0x08 DWORD field_0x08
+// @field Unknown +0x0c DWORD field_0x0c
+// @field Unknown +0x150 DWORD field_0x150
+// @field Unknown +0x154 DWORD field_0x154
+// @field Unknown +0x158 DWORD field_0x158
+// @field Unknown +0x15c DWORD field_0x15c
+// @field Unknown +0x160 float field_0x160
+// @field Unknown +0x164 float field_0x164
+// @field Unknown +0x168 uint8_t field_0x168
+// @field Unknown +0x1a0 DWORD field_0x1a0
+// @field Unknown +0x1a4 uint8_t field_0x1a4
+// @field Unknown +0x1c0 uint8_t field_0x1c0
+// @field Unknown +0x20c uint8_t field_0x20c
+// @field Unknown +0x20d uint8_t field_0x20d
+// @field Unknown +0x210 DWORD field_0x210
+// @field Unknown +0x214 float field_0x214
+// @field Unknown +0x218 float field_0x218
+// @field Unknown +0x21c float field_0x21c
+// @field Unknown +0x220 float field_0x220
+// @field Unknown +0x224 float field_0x224
+// @field Unknown +0x228 float field_0x228
+// @field Unknown +0x22c float field_0x22c
+void* fn_005F98A0(void* self, const void* other) {
+    // Base copy-constructor.
+    ext_0058F2F0(self, other);
+
+    // Install vtable-style words.
+    lift_field<DWORD>(self, 0x150) = 0x928EAC;
+    lift_field<DWORD>(self, 0x154) = 0x928EFC;
+    lift_field<DWORD>(self, 0x158) = 0x96CCCC;
+    lift_field<DWORD>(self, 0x15c) = 0x949D64;
+    lift_field<DWORD>(self, 0x00) = 0x96E48C;
+    lift_field<DWORD>(self, 0x04) = 0x96E444;
+    lift_field<DWORD>(self, 0x08) = 0x96E404;
+    lift_field<DWORD>(self, 0x0c) = 0x96E3B4;
+    lift_field<DWORD>(self, 0x150) = 0x96E3A0;
+    lift_field<DWORD>(self, 0x154) = 0x96E374;
+    lift_field<DWORD>(self, 0x158) = 0x96E368;
+    lift_field<DWORD>(self, 0x15c) = 0x96E360;
+
+    lift_field<float>(self, 0x160) = lift_field<float>(other, 0x160);
+
+    // Sub-object at +0x168 copy-initialized from other's +0x168; flag +0x164 = 1.0f.
+    lift_field<float>(self, 0x164) = 1.0f;
+    ext_00532900(static_cast<unsigned char*>(self) + 0x168,
+                 static_cast<const unsigned char*>(other) + 0x168);
+
+    // std::string at +0x1a4 copy-constructed via MSVCP80 IAT slot.
+    lift_field<DWORD>(self, 0x1a0) = 0x7FFFFFFF;
+    using StringCopyCtor = void (*)(void* self, const void* src);
+    reinterpret_cast<StringCopyCtor>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FE0)))(
+        static_cast<unsigned char*>(self) + 0x1a4,
+        static_cast<const unsigned char*>(other) + 0x1a4);
+
+    // Sub-object at +0x1c0 copy-constructed from other's +0x1c0.
+    ext_005B5BA0(static_cast<unsigned char*>(self) + 0x1c0,
+                 static_cast<const unsigned char*>(other) + 0x1c0);
+
+    // Scalar copies.
+    lift_field<uint8_t>(self, 0x20c) = lift_field<uint8_t>(other, 0x20c);
+    lift_field<uint8_t>(self, 0x20d) = lift_field<uint8_t>(other, 0x20d);
+    lift_field<DWORD>(self, 0x210) = lift_field<DWORD>(other, 0x210);
+
+    // Zero the float block (0x214..0x22c).
+    lift_field<float>(self, 0x21c) = 0.0f;
+    lift_field<float>(self, 0x218) = 0.0f;
+    lift_field<float>(self, 0x214) = 0.0f;
+    lift_field<float>(self, 0x22c) = 0.0f;
+    lift_field<float>(self, 0x228) = 0.0f;
+    lift_field<float>(self, 0x224) = 0.0f;
+    lift_field<float>(self, 0x220) = 0.0f;
+
+    // If the global int32 is nonzero, re-init the sub-object at (value + 0x1c8)
+    // using self+0x15c as the argument.
+    if (ext_00594000() != 0) {
+        int32_t v = ext_00594000();
+        void* obj = reinterpret_cast<void*>(
+            static_cast<uintptr_t>(static_cast<uint32_t>(v)) + 0x1c8);
+        ext_00662420(obj, static_cast<DWORD>(reinterpret_cast<uintptr_t>(
+                                static_cast<unsigned char*>(self) + 0x15c)));
+    }
+
+    return self;
+}
+} // namespace lift_005F98A0
