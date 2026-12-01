@@ -6861,3 +6861,104 @@ extern int32_t __fastcall fn_007854A0(void* self, DWORD edx_unused, void* obj) {
     return static_cast<int32_t>(d);
 }
 } // namespace lift_007854A0
+
+// [0x00784AA0]
+namespace lift_00784AA0 {
+// @name IniFile::getString
+// @class IniFile
+// @summary Reads a string value for a given section and key from an INI file or cached sorted array, falling back to a default value.
+// @field IniFile +0x98 char[4096] valueBuffer
+// @field IniFile +0x1098 uint32_t cachedTable
+
+
+
+void ext_006A7270(void);
+void* __thiscall ext_006B9D20(void* self, void* obj);
+int32_t __fastcall ext_006E7460(void* self);
+void __thiscall ext_006B9D70(void* self);
+uint32_t __thiscall ext_00784DD0(void* self, uint32_t table, uint32_t key1, uint32_t key2, uint32_t fallback);
+
+extern FILE* (*mem_009252A8)(const char*, const char*);
+extern char* (*mem_009252C0)(char*, int, FILE*);
+extern char* (*mem_009252DC)(const char*, int);
+extern int (*mem_00925140)(const char*, const char*, size_t);
+extern int (*mem_00925264)(FILE*);
+
+extern const char* __thiscall fn_00784AA0(void* self, const char* section, const char* key, const char* defaultVal) {
+    (void)ext_006A7270;
+    uint32_t table = lift_field<uint32_t>(self, 0x1098);
+    if (table != 0) {
+        return reinterpret_cast<const char*>(static_cast<uintptr_t>(
+            ext_00784DD0(
+                self,
+                table,
+                static_cast<uint32_t>(reinterpret_cast<uintptr_t>(section)),
+                static_cast<uint32_t>(reinterpret_cast<uintptr_t>(key)),
+                static_cast<uint32_t>(reinterpret_cast<uintptr_t>(defaultVal))
+            )
+        ));
+    }
+
+    char* outBuf = reinterpret_cast<char*>(self) + 0x98;
+    bool foundSection = false;
+    bool foundKey = false;
+
+    if (defaultVal != nullptr) {
+        std::strcpy(outBuf, defaultVal);
+    }
+
+    uint8_t tmpObj[64];
+    ext_006B9D20(tmpObj, self);
+
+    const char* filename = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(tmpObj)));
+    FILE* f = mem_009252A8(filename, "r");
+    if (f != nullptr) {
+        char line[0x1000];
+        size_t sectionLen = std::strlen(section);
+        size_t keyLen = std::strlen(key);
+
+        while (mem_009252C0(line, 0x1000, f) != nullptr) {
+            char* comment = mem_009252DC(line, ';');
+            if (comment != nullptr) {
+                *comment = '\0';
+            }
+
+            char* openBracket = mem_009252DC(line, '[');
+            if (openBracket != nullptr && mem_009252DC(line, ']') != nullptr) {
+                foundSection = (mem_00925140(openBracket + 1, section, sectionLen) == 0);
+                continue;
+            }
+
+            if (foundSection) {
+                char* p = line;
+                while (*p != '\0' && static_cast<int8_t>(*p) <= 0x20) {
+                    ++p;
+                }
+                if (mem_00925140(p, key, keyLen) == 0) {
+                    p += keyLen;
+                    while (*p != '\0' && (static_cast<int8_t>(*p) <= 0x20 || *p == '=')) {
+                        ++p;
+                    }
+                    std::strcpy(outBuf, p);
+                    size_t len = std::strlen(outBuf);
+                    char* end = outBuf + len;
+                    while (end - 1 > outBuf && static_cast<int8_t>(end[-1]) <= 0x20) {
+                        --end;
+                    }
+                    *end = '\0';
+                    foundKey = true;
+                    break;
+                }
+            }
+        }
+        mem_00925264(f);
+    }
+
+    ext_006B9D70(tmpObj);
+
+    if (defaultVal == nullptr && !foundKey) {
+        return nullptr;
+    }
+    return outBuf;
+}
+} // namespace lift_00784AA0

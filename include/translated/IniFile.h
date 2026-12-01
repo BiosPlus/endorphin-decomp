@@ -11,7 +11,9 @@ struct IniFile_Fields {
     // +0x0   uint8_t[76]              targetPath  (evidence: 0x007851B0)
     // +0x4C  uint8_t                  field_0x4C  (evidence: 0x00784A00) // CONFLICT: multiple definitions at +0x4C
     // +0x4C  uint8_t[76]              tempPath  (evidence: 0x007851B0) // CONFLICT: multiple definitions at +0x4C
-    // +0x1098 void*                    sections  (evidence: 0x00784A00)
+    // +0x98  char[4096]               valueBuffer  (evidence: 0x00784AA0)
+    // +0x1098 uint32_t                 cachedTable  (evidence: 0x00784AA0) // CONFLICT: multiple definitions at +0x1098
+    // +0x1098 void*                    sections  (evidence: 0x00784A00) // CONFLICT: multiple definitions at +0x1098
     // +0x109C uint8_t                  dirty  (evidence: 0x00784A00)
 };
 } // namespace lifted_layout
