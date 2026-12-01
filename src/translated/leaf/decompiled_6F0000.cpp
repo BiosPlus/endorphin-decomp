@@ -6213,3 +6213,146 @@ void* __thiscall fn_006F93E0(void* self, uint32_t arg1) {
     return self;
 }
 } // namespace lift_006F93E0
+
+// [0x006FC9F0]
+namespace lift_006FC9F0 {
+// @name Unknown::copySlotsFrom_006FC9F0
+// @class Unknown
+// @summary Releases existing six slot children and deep-copies non-null slots from a source object.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0x0C void* field_0x0C
+// @field Unknown +0x10 void* field_0x10
+// @field Unknown +0x14 void* field_0x14
+// @field Unknown +0x18 void* field_0x18
+
+
+void __thiscall ext_006FC830(void* self);
+void* __thiscall ext_006B99C0(const void* self);
+void* __cdecl ext_006A5C62(size_t size);
+void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+void* __thiscall ext_0078D720(void* self, int32_t arg1);
+void* __thiscall ext_006D2C30(void* self, const void* arg);
+void* __thiscall ext_006D2320(void* self, const void* src);
+void* __thiscall ext_006BC380(const void* self);
+void* __thiscall ext_00715550(const void* self);
+void* __thiscall ext_006FCD50(void* self);
+void* __thiscall ext_006FCE70(void* self, const void* src);
+void* __thiscall ext_006D91C0(const void* self);
+void* __thiscall ext_006FC930(const void* self);
+void* __thiscall ext_006FCF10(void* self, int32_t arg1);
+void* __thiscall ext_006FCF30(void* self, const void* arg);
+void* __thiscall ext_006FC940(const void* self);
+void* __thiscall ext_006FCF80(void* self, int32_t count);
+void* __thiscall ext_006FCDC0(void* self, const void* src);
+
+static uint8_t* allocSlot38Header(void) {
+    uint8_t* obj = static_cast<uint8_t*>(ext_006A5C62(0x38));
+    if (obj != nullptr) {
+        lift_field<uint32_t>(obj, 0x00) = 0;
+        lift_field<uint32_t>(obj, 0x04) = 0;
+    }
+    return obj;
+}
+
+static void copyHeaderAndTailDwordArray(uint8_t* dst, const uint8_t* src) {
+    lift_field<uint32_t>(dst, 0x00) = lift_field<uint32_t>(src, 0x00);
+    lift_field<uint32_t>(dst, 0x04) = lift_field<uint32_t>(src, 0x04);
+}
+
+extern void* __thiscall fn_006FC9F0(void* self, const void* src) {
+    ext_006FC830(self);
+
+    if (ext_006B99C0(src) != nullptr) {
+        uint8_t* obj = allocSlot38Header();
+        if (obj != nullptr) {
+            uint8_t* sub = obj + 0x08;
+            ext_006D2130(sub, 0x10, 0x20);
+            lift_field<void*>(sub, 0x14) = sub + 0x10;
+            ext_0078D720(obj + 0x20, 0x10);
+        }
+        lift_field<void*>(self, 0x04) = obj;
+        const uint8_t* srcSlot = static_cast<const uint8_t*>(ext_006B99C0(src));
+        uint8_t* dstSlot = static_cast<uint8_t*>(lift_field<void*>(self, 0x04));
+        copyHeaderAndTailDwordArray(dstSlot, srcSlot);
+        ext_006D2C30(dstSlot + 0x08, srcSlot + 0x08);
+        ext_006D2320(dstSlot + 0x20, srcSlot + 0x20);
+    }
+
+    if (ext_006BC380(src) != nullptr) {
+        uint8_t* obj = allocSlot38Header();
+        if (obj != nullptr) {
+            uint8_t* sub = obj + 0x08;
+            ext_006D2130(sub, 0x10, 0x04);
+            lift_field<void*>(sub, 0x14) = sub + 0x10;
+            ext_0078D720(obj + 0x20, 0x10);
+        }
+        lift_field<void*>(self, 0x08) = obj;
+        const uint8_t* srcSlot = static_cast<const uint8_t*>(ext_006BC380(src));
+        uint8_t* dstSlot = static_cast<uint8_t*>(lift_field<void*>(self, 0x08));
+        copyHeaderAndTailDwordArray(dstSlot, srcSlot);
+        ext_006D2320(dstSlot + 0x08, srcSlot + 0x08);
+        ext_006D2320(dstSlot + 0x20, srcSlot + 0x20);
+    }
+
+    if (ext_00715550(src) != nullptr) {
+        uint8_t* obj = static_cast<uint8_t*>(ext_006A5C62(0x48));
+        if (obj != nullptr) {
+            ext_006FCD50(obj);
+            lift_field<uint32_t>(obj, 0x40) = 0;
+            lift_field<uint32_t>(obj, 0x38) = 0;
+            lift_field<uint32_t>(obj, 0x04) = 2;
+            lift_field<uint32_t>(obj, 0x44) = 0x3ff00000;
+        }
+        lift_field<void*>(self, 0x0C) = obj;
+        const uint8_t* srcSlot = static_cast<const uint8_t*>(ext_00715550(src));
+        uint8_t* dstSlot = static_cast<uint8_t*>(lift_field<void*>(self, 0x0C));
+        ext_006FCE70(dstSlot, srcSlot);
+        lift_field<uint32_t>(dstSlot, 0x38) = lift_field<uint32_t>(srcSlot, 0x38);
+        lift_field<uint32_t>(dstSlot, 0x40) = lift_field<uint32_t>(srcSlot, 0x40);
+        lift_field<uint32_t>(dstSlot, 0x44) = lift_field<uint32_t>(srcSlot, 0x44);
+    }
+
+    if (ext_006D91C0(src) != nullptr) {
+        uint8_t* obj = allocSlot38Header();
+        if (obj != nullptr) {
+            ext_0078D720(obj + 0x08, 0x10);
+            ext_0078D720(obj + 0x20, 0x10);
+        }
+        lift_field<void*>(self, 0x10) = obj;
+        const uint8_t* srcSlot = static_cast<const uint8_t*>(ext_006D91C0(src));
+        uint8_t* dstSlot = static_cast<uint8_t*>(lift_field<void*>(self, 0x10));
+        copyHeaderAndTailDwordArray(dstSlot, srcSlot);
+        ext_006D2320(dstSlot + 0x08, srcSlot + 0x08);
+        ext_006D2320(dstSlot + 0x20, srcSlot + 0x20);
+    }
+
+    if (ext_006FC930(src) != nullptr) {
+        uint8_t* obj = allocSlot38Header();
+        if (obj != nullptr) {
+            ext_006FCF10(obj + 0x08, 0x10);
+            ext_0078D720(obj + 0x20, 0x10);
+        }
+        lift_field<void*>(self, 0x14) = obj;
+        const uint8_t* srcSlot = static_cast<const uint8_t*>(ext_006FC930(src));
+        uint8_t* dstSlot = static_cast<uint8_t*>(lift_field<void*>(self, 0x14));
+        copyHeaderAndTailDwordArray(dstSlot, srcSlot);
+        ext_006FCF30(dstSlot + 0x08, srcSlot + 0x08);
+        ext_006D2320(dstSlot + 0x20, srcSlot + 0x20);
+    }
+
+    if (ext_006FC940(src) != nullptr) {
+        uint8_t* obj = allocSlot38Header();
+        if (obj != nullptr) {
+            ext_006FCF80(obj + 0x08, 0x10);
+            ext_0078D720(obj + 0x20, 0x10);
+        }
+        lift_field<void*>(self, 0x18) = obj;
+        const uint8_t* srcSlot = static_cast<const uint8_t*>(ext_006FC940(src));
+        uint8_t* dstSlot = static_cast<uint8_t*>(lift_field<void*>(self, 0x18));
+        ext_006FCDC0(dstSlot, srcSlot);
+    }
+
+    return self;
+}
+} // namespace lift_006FC9F0
