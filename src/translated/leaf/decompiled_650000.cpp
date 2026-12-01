@@ -7757,3 +7757,75 @@ void fn_00658600()
     ext_006584F0(self, rdataString(0x0098433C));
 }
 } // namespace lift_00658600
+
+// [0x0065AF50] sub_0065AF50 (173 bytes)
+namespace lift_0065AF50 {
+// Known callee 0x007CC770: fn_007CC770 (Updates the target link at +0x28, detaching from any previous target and attaching to the new target or clearing matching fields.)
+extern void ext_007CC770(void* self, void* target);
+// Known callee 0x00647F00: sub_00647F00 (Auto-lifted identical-shape clone of 0x00648480 (GetIndirectField_0x5c_0x00).)
+extern uint32_t ext_00647F00(void* self);
+// Known callee 0x007C8BC0: ItemPairHolder::releaseAndReset (Releases this holder's item pairs; on success clears the pair-set link and item id and returns 1, else 0.)
+extern uint32_t ext_007C8BC0(void* self);
+// Known callee 0x007C70E0: getWordAt24 (Returns the 16-bit value stored at offset +0x24 of the object passed as the single stack argument.)
+extern WORD ext_007C70E0(const void* obj);
+// Known callee 0x007C6FF0: loadDwordAtOffset7CFromArg (Returns the DWORD stored at offset +0x7C of the object pointed to by the first stack argument.)
+extern DWORD ext_007C6FF0(void* self);
+// Known callee 0x007C7000: sub_007C7000_derefDwordAt44Thunk (Adjusts the first argument by +0x44 and tail-forwards to derefDword (ext_007D5AE0), returning the dword read from that address.)
+extern DWORD ext_007C7000(DWORD self);
+// Known callee 0x007C7100: allocateAndInitListNode (Allocates a list node with extra payload size from ext_007CC9F0 and initializes it via ext_007C6DE0.)
+extern void* ext_007C7100(void* data);
+// Known callee 0x007C70D0: getField0x64Thunk (Adds 0x44 to the passed pointer and tail-calls getField0x20, returning the uint32 at offset 0x64 of the original pointer.)
+extern uint32_t ext_007C70D0(uint32_t arg0);
+// Known callee 0x007C70C0: sub_007C70C0_setField20Thunk (Adjusts this by +0x44 and tail-forwards the call to setField20_007D5BB0, which stores value at +0x20 of that subobject.)
+extern void ext_007C70C0(void* self, DWORD value);
+// Known callee 0x007C7130: ItemPairHolder::destroyAndUnlinkThenNotify (Calls destroyAndUnlink on self, then invokes the indirect callback in mem_00AB28C8 with (self->+0x00 + 0x4C, self).)
+extern void ext_007C7130(void* self);
+// Known callee 0x007C70F0: Unknown::setWordField24 (Stores a 16-bit value into the object at offset +0x24.)
+extern void ext_007C70F0(void* self, uint16_t value);
+// Known callee 0x007C6FE0: setField7C_007C6FE0 (Stores the second stack argument into the object's field at +0x7C (self = first stack argument).)
+extern void ext_007C6FE0(void* self, uint32_t value);
+// Known callee 0x007C7010: SetValueAndUpdateFlag (Stores two values at +0x34/+0x38 and, depending on a flag bit at +0x40 and the arguments, forwards a value to a sub-object at +0x44 and updates the flag bit.)
+extern void ext_007C7010(void* self, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
+extern void ext_0065AEF0(void* self);
+
+// Helpers: the original code treats 32-bit DWORDs as pointers.
+static inline void* P(uint32_t v) { return reinterpret_cast<void*>(static_cast<uintptr_t>(v)); }
+static inline uint32_t U(const void* p) { return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p)); }
+
+// @name relinkTargetAndSetValues
+// @class Unknown
+// @summary If obj is non-null, relink self's target from obj->+0xA4 and refresh obj; otherwise release/rebuild self's item pair and node, then store new values; both paths finish with SetValueAndUpdateFlag and sub_0065AEF0.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0xA4 uint32_t field_0xA4
+void fn_0065AF50(void* self, uint32_t arg1, void* obj, uint32_t arg3, uint32_t arg4) {
+    (void)arg1;
+    uint32_t a3 = arg3;
+
+    if (obj != nullptr) {
+        uint32_t v0 = lift_field<uint32_t>(self, 0x00);
+        uint32_t ptrA = lift_field<uint32_t>(obj, 0xA4);
+        uint32_t c = lift_field<uint32_t>(P(ptrA), 0x00);
+        ext_007CC770(P(v0), P(c));
+        a3 = ext_00647F00(obj);
+    } else {
+        uint32_t v0 = lift_field<uint32_t>(self, 0x00);
+        ext_007C8BC0(P(v0));
+        uint16_t w = ext_007C70E0(P(v0));
+        uint32_t bp = ext_007C6FF0(P(v0));
+        uint32_t t = ext_007C7000(v0);
+        void* node = ext_007C7100(P(t));
+        uint32_t t2 = ext_007C70D0(v0);
+        ext_007C70C0(node, t2);
+        ext_007C7130(P(v0));
+        lift_field<uint32_t>(self, 0x00) = U(node);
+        ext_007C70F0(node, w);
+        ext_007C6FE0(P(lift_field<uint32_t>(self, 0x00)), bp);
+    }
+
+    uint32_t v4 = lift_field<uint32_t>(self, 0x04);
+    uint32_t cur = lift_field<uint32_t>(self, 0x00);
+    ext_007C7010(P(cur), arg4, a3, v4, 0);
+    ext_0065AEF0(self);
+}
+} // namespace lift_0065AF50
