@@ -8566,3 +8566,134 @@ void fn_00474C40(void* self) {
     ext_0065C660(base);
 }
 } // namespace lift_00474C40
+
+// [0x00475240] sub_00475240 (649 bytes)
+namespace lift_00475240 {
+// Known callee 0x00405FB0: throwErrorFromLiteral (Builds a std::string from the .rdata literal at 0x928F30 and throws it wrapped in a std::exception-derived object.)
+extern void ext_00405FB0(void* self);
+// Known callee 0x005C35E0: allocArray32Checked (Allocate count*32 bytes through the CRT allocator; throws if count*32 overflows a DWORD.)
+extern void* ext_005C35E0(uint32_t count);
+// Known callee 0x00472870: CopyStringElementRange (Copy-constructs a range of 0x20-byte string elements into dst; destroys partial copy and rethrows on failure. Returns end of dst range.)
+extern uint8_t* ext_00472870(const uint8_t* src_first, const uint8_t* src_last, uint8_t* dst);
+// Known callee 0x00503C60: sub_00503C60 (Auto-lifted identical-shape clone of 0x00481DE0 (fillStructArrayAndGetEnd).) Caller passes this in ecx.
+extern uint8_t* ext_00503C60(void* self, uint8_t* dst, uint32_t count, const void* src);
+// Known callee 0x0050EE70: destroyStringRange (Destroys a contiguous range [begin, end) of 0x20-byte std::string objects.) Caller passes this in ecx.
+extern void ext_0050EE70(void* self, uint8_t* begin, uint8_t* end);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764 — operator delete.)
+extern void ext_006A5C5C(void* ptr);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* object, const void* info);
+// Known callee 0x0041DDE0: sub_0041DDE0 (Auto-lifted identical-shape clone of 0x0044C4D0 (DWORD_RangeCopy_thiscall).) Caller passes this in ecx.
+extern uint8_t* ext_0041DDE0(void* self, const uint8_t* first, const uint8_t* last, uint8_t* out);
+// Known callee 0x005FEFD0: Unknown::fillRangeFromRecord_005FEFD0 (For each 0x20-byte element in [first, last), string-assigns from src and copies src +0x1C into the element.)
+extern void ext_005FEFD0(uint8_t* first, uint8_t* last, const void* src);
+// Known callee 0x00510830: CopyRangeBackwardAndComputeDestBegin (Copies [first,last) backward ending at d_last; returns computed dest begin.)
+extern uint8_t* ext_00510830(uint8_t* first, uint8_t* last, uint8_t* d_last);
+// IAT slots for MSVCP80 std::string copy constructor (0x924FE0) and destructor (0x924FF4).
+extern int mem_00924FE0;
+extern int mem_00924FF4;
+
+namespace {
+
+constexpr uint32_t kMaxElems32 = 0x07FFFFFFu; // max element count for 0x20-byte elements
+
+inline void string_copy_construct(void* dst, const void* src) {
+    using Fn = void(__thiscall*)(void*, const void*);
+    (*reinterpret_cast<Fn*>(&mem_00924FE0))(dst, src);
+}
+
+inline void string_destruct(void* obj) {
+    using Fn = void(__thiscall*)(void*);
+    (*reinterpret_cast<Fn*>(&mem_00924FF4))(obj);
+}
+
+// 0x20-byte element: std::string (0x1C bytes) followed by a DWORD tag at +0x1C.
+struct Elem32 {
+    uint8_t str[0x1C];
+    uint32_t tag;
+
+    explicit Elem32(const uint8_t* src) {
+        string_copy_construct(str, src);
+        tag = lift_field<uint32_t>(src, 0x1C);
+    }
+    ~Elem32() { string_destruct(str); }
+    Elem32(const Elem32&) = delete;
+    Elem32& operator=(const Elem32&) = delete;
+};
+
+inline uint32_t elems_between(const uint8_t* b, const uint8_t* e) {
+    return b ? static_cast<uint32_t>((e - b) >> 5) : 0u;
+}
+
+} // namespace
+
+// @name Vector32::_Insert_n
+// @class Vector32
+// @summary Inserts count copies of a 0x20-byte string-tagged element at where in a vector, growing storage (rolling back the partial copy on exception) when capacity is insufficient.
+// @field Vector32 +0x04 uint8_t* _Myfirst
+// @field Vector32 +0x08 uint8_t* _Mylast
+// @field Vector32 +0x0C uint8_t* _Myend
+// @field Elem32 +0x1C uint32_t tag
+void __thiscall fn_00475240(void* self, void* /*unused*/, uint8_t* where, uint32_t count, const uint8_t* src) {
+    Elem32 tmp(src);
+    if (count == 0) {
+        return;
+    }
+
+    uint8_t* first = lift_field<uint8_t*>(self, 0x04);
+    uint8_t* last = lift_field<uint8_t*>(self, 0x08);
+    uint8_t* end = lift_field<uint8_t*>(self, 0x0C);
+    uint32_t size = elems_between(first, last);
+    uint32_t cap = elems_between(first, end);
+
+    if (kMaxElems32 - size < count) {
+        ext_00405FB0(self); // length_error; does not return
+    }
+
+    if (cap >= size + count) {
+        uint32_t after = static_cast<uint32_t>((last - where) >> 5);
+        uint32_t bytes = count << 5;
+        if (after >= count) {
+            uint8_t* mid_last = last - bytes;
+            uint8_t* old_last = last;
+            uint8_t* new_last = ext_0041DDE0(self, mid_last, last, last);
+            lift_field<uint8_t*>(self, 0x08) = new_last;
+            ext_00510830(where, mid_last, old_last);
+            ext_005FEFD0(where, where + bytes, &tmp);
+        } else {
+            ext_0041DDE0(self, where, last, where + bytes);
+            ext_00503C60(self, last, count - after, &tmp);
+            lift_field<uint8_t*>(self, 0x08) = last + bytes;
+            ext_005FEFD0(where, last, &tmp);
+        }
+        return;
+    }
+
+    // Grow path.
+    uint32_t half = cap >> 1;
+    uint32_t new_cap = (kMaxElems32 - half < cap) ? 0u : cap + half;
+    if (new_cap < size + count) {
+        new_cap = size + count;
+    }
+
+    uint8_t* newbuf = static_cast<uint8_t*>(ext_005C35E0(new_cap));
+    uint8_t* p = newbuf;
+    try {
+        p = ext_00472870(first, where, newbuf);
+        p = ext_00503C60(self, p, count, &tmp);
+        p = ext_00472870(where, last, p);
+    } catch (...) {
+        ext_0050EE70(self, newbuf, p);
+        ext_006A5C5C(newbuf);
+        throw;
+    }
+
+    if (first != nullptr) {
+        ext_0050EE70(self, first, last);
+        ext_006A5C5C(first);
+    }
+    lift_field<uint8_t*>(self, 0x04) = newbuf;
+    lift_field<uint8_t*>(self, 0x08) = newbuf + ((size + count) << 5);
+    lift_field<uint8_t*>(self, 0x0C) = newbuf + (static_cast<uint32_t>(new_cap) << 5);
+}
+} // namespace lift_00475240
