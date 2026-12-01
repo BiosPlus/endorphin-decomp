@@ -4118,3 +4118,58 @@ void fn_004D3E40(void* self) {
     }
 }
 } // namespace lift_004D3E40
+
+// [0x004D3FD0]
+namespace lift_004D3FD0 {
+extern void ext_004D3E40(void* self);
+extern int mem_00925134;  // IAT slot: _invalid_parameter_noinfo (cdecl void())
+extern int mem_00924FEC;  // IAT slot: MSVCP80 std::basic_string<char>::empty (thiscall)
+extern int mem_00AE6004;  // global std::string constant (empty-string sentinel)
+
+using LiftEmptyFn = bool(__thiscall*)(void*);
+using LiftInvalidParamFn = void(__cdecl*)();
+
+// @name Unknown::selectSecondStringRecord_004D3FD0
+// @class Unknown
+// @summary Runs syncTwoRecordStrings, then returns &records[1] if it is non-empty, else the global empty-string constant.
+// @field Unknown +0x170 std::string* recordsBegin
+// @field Unknown +0x174 std::string* recordsEnd
+void* fn_004D3FD0(void* self) {
+    auto* base = static_cast<std::uint8_t*>(self);
+    ext_004D3E40(self);
+
+    // Vector of 28-byte std::string records: fires the invalid-parameter
+    // handler when the begin pointer is null or the record count is 0 or 1.
+    auto recordCountIsSmall = [base]() -> bool {
+        std::uint32_t begin = *reinterpret_cast<std::uint32_t*>(base + 0x170);
+        if (begin == 0) {
+            return true;
+        }
+        std::uint32_t end = *reinterpret_cast<std::uint32_t*>(base + 0x174);
+        std::int32_t count = static_cast<std::int32_t>(end - begin) / 28;
+        return static_cast<std::uint32_t>(count) <= 1u;
+    };
+
+    if (recordCountIsSmall()) {
+        auto invalidParam = reinterpret_cast<LiftInvalidParamFn>(
+            static_cast<std::uintptr_t>(mem_00925134));
+        invalidParam();
+    }
+
+    std::uint32_t begin = *reinterpret_cast<std::uint32_t*>(base + 0x170);
+    void* second = reinterpret_cast<void*>(static_cast<std::uintptr_t>(begin) + 0x1c);
+    auto emptyFn = reinterpret_cast<LiftEmptyFn>(static_cast<std::uintptr_t>(mem_00924FEC));
+    if (emptyFn(second)) {
+        return reinterpret_cast<void*>(&mem_00AE6004);
+    }
+
+    if (recordCountIsSmall()) {
+        auto invalidParam = reinterpret_cast<LiftInvalidParamFn>(
+            static_cast<std::uintptr_t>(mem_00925134));
+        invalidParam();
+    }
+
+    begin = *reinterpret_cast<std::uint32_t*>(base + 0x170);
+    return reinterpret_cast<void*>(static_cast<std::uintptr_t>(begin) + 0x1c);
+}
+} // namespace lift_004D3FD0

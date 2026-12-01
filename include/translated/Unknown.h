@@ -4207,6 +4207,7 @@ struct Unknown_Fields {
     // +0x170 float                    inVec[3]  (evidence: 0x007D6980) // CONFLICT: multiple definitions at +0x170
     // +0x170 uint8_t                  prop_0x170  (evidence: 0x006F93E0) // CONFLICT: multiple definitions at +0x170
     // +0x170 uint32_t                 recordBegin  (evidence: 0x004D3E40) // CONFLICT: multiple definitions at +0x170
+    // +0x170 std::string*             recordsBegin  (evidence: 0x004D3FD0) // CONFLICT: multiple definitions at +0x170
     // +0x170 std::uint32_t            subobj_0x170_vfptr  (evidence: 0x00417990) // CONFLICT: multiple definitions at +0x170
     // +0x170 uint32_t                 subobject_vtable_0x170  (evidence: 0x00449A30) // CONFLICT: multiple definitions at +0x170
     // +0x174 uint8_t[1]               elementTableOwner  (evidence: 0x0074E870) // CONFLICT: multiple definitions at +0x174
@@ -4217,6 +4218,7 @@ struct Unknown_Fields {
     // +0x174 void*                    field_0x174  (evidence: 0x0047A880, 0x006AB200, 0x0079D7C0) // CONFLICT: multiple definitions at +0x174
     // +0x174 float                    frameRate  (evidence: 0x00565060) // CONFLICT: multiple definitions at +0x174
     // +0x174 uint32_t                 recordEnd  (evidence: 0x004D3E40) // CONFLICT: multiple definitions at +0x174
+    // +0x174 std::string*             recordsEnd  (evidence: 0x004D3FD0) // CONFLICT: multiple definitions at +0x174
     // +0x178 uint8_t                  enabled  (evidence: 0x0043E140) // CONFLICT: multiple definitions at +0x178
     // +0x178 double                   field_0x178  (evidence: 0x00791610) // CONFLICT: multiple definitions at +0x178
     // +0x178 float                    field_0x178  (evidence: 0x004E5990, 0x004E5C40, 0x007C5760, 0x007C9950) // CONFLICT: multiple definitions at +0x178
