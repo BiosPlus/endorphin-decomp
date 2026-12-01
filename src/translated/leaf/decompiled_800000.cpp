@@ -5561,3 +5561,52 @@ int fn_008048B0(void* arg0, void* self) {
     return (0.0f >= lastLen) ? 1 : 0;
 }
 } // namespace lift_008048B0
+
+// [0x00802FD0] sub_00802FD0 (995 bytes)
+namespace lift_00802FD0 {
+// @name Unknown::markIndexRangesByCompare_00802FD0
+// @class Unknown
+// @summary Walks two index lists; for each index in the first list, sets out/state entries from float compares of ref30 vs ref3c/ref38, then for each index in the second list sets out entries from compares against ref34 and the bias. Returns 1 if any entry was written, else 0.
+// @field Unknown +0x20 float bias20
+// @field Unknown +0x30 float* ref30
+// @field Unknown +0x34 float* ref34
+// @field Unknown +0x38 float* ref38
+// @field Unknown +0x3c float* ref3c
+int fn_00802FD0(void* self, int* out, int* state, const int* idsB, int countB, const int* idsA, int countA) {
+    const float bias20 = lift_field<float>(self, 0x20);
+    float* ref30 = lift_field<float*>(self, 0x30);
+    float* ref34 = lift_field<float*>(self, 0x34);
+    float* ref38 = lift_field<float*>(self, 0x38);
+    float* ref3c = lift_field<float*>(self, 0x3c);
+
+    int changed = 0;
+
+    for (int j = 0; j < countA; ++j) {
+        const int i = idsA[j];
+        if (ref3c[i] > ref30[i]) {
+            out[i] = -1;
+            state[i] = 0;
+            changed = 1;
+        }
+        if (ref38[i] < ref30[i]) {
+            out[i] = -1;
+            state[i] = -1;
+            changed = 1;
+        }
+    }
+
+    for (int j = 0; j < countB; ++j) {
+        const int i = idsB[j];
+        if (state[i] == 0 && -bias20 > ref34[i]) {
+            out[i] = 0;
+            changed = 1;
+        }
+        if (state[i] == -1 && bias20 < ref34[i]) {
+            out[i] = 0;
+            changed = 1;
+        }
+    }
+
+    return changed;
+}
+} // namespace lift_00802FD0

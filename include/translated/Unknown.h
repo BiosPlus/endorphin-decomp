@@ -1652,6 +1652,7 @@ struct Unknown_Fields {
     // +0x20  uint32_t                 arg20  (evidence: 0x007DFB60) // CONFLICT: multiple definitions at +0x20
     // +0x20  std::string              argB  (evidence: 0x0042F760) // CONFLICT: multiple definitions at +0x20
     // +0x20  BYTE field_0x20 (base of byte array indexed by first argument)  (evidence: 0x0071E660) // CONFLICT: multiple definitions at +0x20
+    // +0x20  float                    bias20  (evidence: 0x00802FD0) // CONFLICT: multiple definitions at +0x20
     // +0x20  void*                    buffer  (evidence: 0x0078C2F0) // CONFLICT: multiple definitions at +0x20
     // +0x20  void*                    child  (evidence: 0x005940E0, 0x005947B0, 0x00672590) // CONFLICT: multiple definitions at +0x20
     // +0x20  int32_t                  childCount  (evidence: 0x006E5230, 0x006E53E0) // CONFLICT: multiple definitions at +0x20
@@ -2038,6 +2039,7 @@ struct Unknown_Fields {
     // +0x30  void*                    owner  (evidence: 0x00472D80) // CONFLICT: multiple definitions at +0x30
     // +0x30  int32_t                  pos  (evidence: 0x00789D20) // CONFLICT: multiple definitions at +0x30
     // +0x30  uint32_t                 range_begin  (evidence: 0x005F4570, 0x005F4660, 0x005F4750) // CONFLICT: multiple definitions at +0x30
+    // +0x30  float*                   ref30  (evidence: 0x00802FD0) // CONFLICT: multiple definitions at +0x30
     // +0x30  int32_t                  segment_count  (evidence: 0x007DB390) // CONFLICT: multiple definitions at +0x30
     // +0x30  uint32_t arr_data_ptr (arr+0x14, points to arr+0x10 inline storage)  (evidence: 0x006FA030) // CONFLICT: multiple definitions at +0x30
     // +0x30  uint32_t                 strVec_begin  (evidence: 0x0055B780) // CONFLICT: multiple definitions at +0x30
@@ -2109,6 +2111,7 @@ struct Unknown_Fields {
     // +0x34  uint8_t                  ownsBuffer  (evidence: 0x0078C2F0) // CONFLICT: multiple definitions at +0x34
     // +0x34  uint32_t                 ptr_table_e  (evidence: 0x007F4CD0) // CONFLICT: multiple definitions at +0x34
     // +0x34  uint32_t                 range_end  (evidence: 0x005F4570, 0x005F4660, 0x005F4750) // CONFLICT: multiple definitions at +0x34
+    // +0x34  float*                   ref34  (evidence: 0x00802FD0) // CONFLICT: multiple definitions at +0x34
     // +0x34  uint32_t                 strVec_end  (evidence: 0x0055B780) // CONFLICT: multiple definitions at +0x34
     // +0x34  std::string              str_b  (evidence: 0x004B75A0) // CONFLICT: multiple definitions at +0x34
     // +0x34  uint32_t                 value  (evidence: 0x00622B40, 0x00624E50) // CONFLICT: multiple definitions at +0x34
@@ -2173,6 +2176,7 @@ struct Unknown_Fields {
     // +0x38  OwnedPointerRange        range  (evidence: 0x005180D0) // CONFLICT: multiple definitions at +0x38
     // +0x38  OwnedPointerRange        range_0x38  (evidence: 0x00526BE0) // CONFLICT: multiple definitions at +0x38
     // +0x38  uint8_t                  recordCopy[0x40]  (evidence: 0x004DE330) // CONFLICT: multiple definitions at +0x38
+    // +0x38  float*                   ref38  (evidence: 0x00802FD0) // CONFLICT: multiple definitions at +0x38
     // +0x38  uint32_t field_0x38 (GetEntryFieldC(-1) result)  (evidence: 0x006FA030) // CONFLICT: multiple definitions at +0x38
     // +0x38  uint32_t                 sampleCount  (evidence: 0x00514D30, 0x00514E00) // CONFLICT: multiple definitions at +0x38
     // +0x38  uint32_t                 strVec_cap  (evidence: 0x0055B780) // CONFLICT: multiple definitions at +0x38
@@ -2235,6 +2239,7 @@ struct Unknown_Fields {
     // +0x3C  float*                   pointsEnd  (evidence: 0x0053A050) // CONFLICT: multiple definitions at +0x3C
     // +0x3C  QuadricRenderer          quadric  (evidence: 0x0052F3C0) // CONFLICT: multiple definitions at +0x3C
     // +0x3C  OwnedPointerRange        range  (evidence: 0x00528040) // CONFLICT: multiple definitions at +0x3C
+    // +0x3C  float*                   ref3c  (evidence: 0x00802FD0) // CONFLICT: multiple definitions at +0x3C
     // +0x3C  std::string              resolvedPath  (evidence: 0x0042F760) // CONFLICT: multiple definitions at +0x3C
     // +0x3C  std::string              strField_3C  (evidence: 0x004B7210) // CONFLICT: multiple definitions at +0x3C
     // +0x3C  std::string              str_3C  (evidence: 0x0050E680) // CONFLICT: multiple definitions at +0x3C
