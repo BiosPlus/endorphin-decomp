@@ -7283,3 +7283,39 @@ void* __thiscall sub_004E9750(
     return self;
 }
 } // namespace lift_004E9750
+
+// [0x004E9870] sub_004E9870 (130 bytes)
+namespace lift_004E9870 {
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (cdecl allocator, called with size 0x130)
+extern void* ext_006A5C62(size_t cb);
+// Known callee 0x004E9750: Unknown::sub_004E9750 (thiscall: self in ecx, six stack args)
+extern void* ext_004E9750(void* self, void* arg1, const void* src, uint32_t field14Val, uint32_t mode, void* filterCtx1, void* filterCtx2);
+// Known callee 0x00665870: sub_00665870 (returns global int32 value from mem_00B59420)
+extern int32_t ext_00665870(void);
+// Known callee 0x00666670: Unknown::DispatchOrDrain_00666670 (thiscall with one stack arg)
+extern uint32_t ext_00666670(void* self, uint32_t arg);
+
+// @name Unknown::sub_004E9870
+// @class Unknown
+// @summary Allocates a 0x130-byte object; if allocation succeeds, initializes it via sub_004E9750 with (self, a1..a5), then passes the result and the global value from ext_00665870 to ext_00666670.
+// (self is only forwarded as an argument; no direct field accesses, so no @field lines.)
+uint32_t fn_004E9870(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5) {
+    void* obj = ext_006A5C62(0x130);
+
+    uint32_t result = 0;
+    if (obj != nullptr) {
+        void* init = ext_004E9750(obj,
+                                  self,
+                                  reinterpret_cast<const void*>(static_cast<uintptr_t>(a1)),
+                                  a2,
+                                  a3,
+                                  reinterpret_cast<void*>(static_cast<uintptr_t>(a4)),
+                                  reinterpret_cast<void*>(static_cast<uintptr_t>(a5)));
+        result = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(init));
+    }
+
+    int32_t global = ext_00665870();
+    void* ctx = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(global)));
+    return ext_00666670(ctx, result);
+}
+} // namespace lift_004E9870
