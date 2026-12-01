@@ -2385,3 +2385,44 @@ void fn_00731EA0(void* self, void* arg) {
     ext_00726840(subobject_plus4(self));
 }
 } // namespace lift_00731EA0
+
+// [0x0073AA20] sub_0073AA20 (144 bytes)
+namespace lift_0073AA20 {
+extern bool __thiscall ext_00726770(void* self, uint32_t key);
+extern bool __thiscall ext_00726860(void* self);
+extern double __thiscall ext_00726BE0(void* self);
+extern void __thiscall ext_0071DE80(void* self, uint32_t arg0, uint32_t arg1);
+extern void __thiscall ext_00726840(void* self);
+extern void __thiscall ext_007268D0(void* self);
+
+// @name Unknown::processSubobjectKeys_0073AA20
+// @class Unknown
+// @summary Probes the +0xAC+4 subobject with two keys; on success it refreshes the child slot and feeds a default double into the 0x0071DE80 setter, then resets the subobject. Always returns true.
+// @field Unknown +0xAC void* subobject
+bool fn_0073AA20(void* self, void* arg) {
+    if (!ext_00726770(static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4, 0x00AADB18u)) {
+        return true;
+    }
+
+    if (!ext_00726860(static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4)) {
+        ext_00726840(static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4);
+        return true;
+    }
+
+    if (!ext_00726770(static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4, 0x00AA9190u)) {
+        ext_007268D0(static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4);
+        ext_00726840(static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4);
+        return true;
+    }
+
+    double d = ext_00726BE0(static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4);
+    uint32_t words[2];
+    std::memcpy(words, &d, sizeof words);
+    ext_0071DE80(arg, words[0], words[1]);
+
+    ext_00726840(static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4);
+    ext_007268D0(static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4);
+    ext_00726840(static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4);
+    return true;
+}
+} // namespace lift_0073AA20
