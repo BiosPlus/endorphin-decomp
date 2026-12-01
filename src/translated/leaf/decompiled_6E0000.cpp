@@ -5180,3 +5180,77 @@ void __thiscall fn_006E8090(void* self, KeyedStringArg arg1, void* edi) {
     ext_006B9D70(&arg1);
 }
 } // namespace lift_006E8090
+
+// [0x006E7780] sub_006E7780 (1488 bytes)
+namespace lift_006E7780 {
+void* __thiscall ext_006B9EC0(void* self, const char* s);
+void __thiscall ext_0071AA20(void* self);
+void __thiscall ext_0071C110(void* self, double angleDeg);
+void __thiscall ext_0071B100(void* self, uint32_t value);
+void __thiscall ext_0071B7E0(void* self, double x);
+void __thiscall ext_0071B870(void* self, double x);
+uint32_t* __thiscall ext_006D23B0(uint32_t* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
+void __thiscall ext_0071AF70(void* self, void* arg);
+void __cdecl ext_006D80A0(void);
+void* __thiscall ext_0071B010(void* self, uint32_t arg1);
+
+extern const char mem_00AA9554[];
+
+// @name Unknown::resetViewports_006E7780
+// @class Unknown
+// @summary Resets the scene name, clears field_0x54, and initializes seven camera/viewport objects with default settings.
+// @field Unknown +0x00 void* field_0x00
+
+namespace {
+
+struct ViewportPreset {
+    uint32_t offset;
+    uint32_t mode;
+    double nearClip;
+    double farClip;
+    uint32_t pos[8];
+    uint32_t dir[8];
+};
+
+void resetViewport(void* obj, const ViewportPreset& p) {
+    void* cam = lift_field<void*>(obj, p.offset);
+    uint32_t buf[8] = {};
+    uint32_t* ptr;
+
+    ext_0071AA20(cam);
+    ext_0071C110(cam, 40.0);
+    ext_0071B100(cam, p.mode);
+    ext_0071B7E0(cam, p.nearClip);
+    ext_0071B870(cam, p.farClip);
+
+    ptr = ext_006D23B0(buf, p.pos[0], p.pos[1], p.pos[2], p.pos[3], p.pos[4], p.pos[5], p.pos[6], p.pos[7]);
+    ext_0071AF70(cam, ptr);
+    ext_006D80A0();
+
+    ptr = ext_006D23B0(buf, p.dir[0], p.dir[1], p.dir[2], p.dir[3], p.dir[4], p.dir[5], p.dir[6], p.dir[7]);
+    ext_0071B010(cam, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ptr)));
+    ext_006D80A0();
+}
+
+} // namespace
+
+void __thiscall fn_006E7780(void* self) {
+    void* obj = lift_field<void*>(self, 0x00);
+    ext_006B9EC0(static_cast<uint8_t*>(obj) + 0x08, mem_00AA9554);
+    lift_field<uint32_t>(obj, 0x54) = 0;
+
+    static const ViewportPreset kPresets[] = {
+        { 0x58, 0, 10.0,  4000.0, { 0, 0, 0x33333333u, 0x4051D333u, 0, 0x4071F800u, 0, 0x3FF00000u }, { 0, 0, 0, 0x3FF00000u, 0, 0, 0, 0x3FF00000u } },
+        { 0x5C, 1,  1.0, 30000.0, { 0, 0, 0, 0x40AF4000u, 0, 0, 0, 0x3FF00000u },                   { 0, 0, 0, 0, 0, 0xBFF00000u, 0, 0x3FF00000u } },
+        { 0x60, 1,  1.0, 30000.0, { 0, 0, 0, 0xC0AF4000u, 0, 0, 0, 0x3FF00000u },                   { 0, 0, 0, 0, 0, 0xBFF00000u, 0, 0x3FF00000u } },
+        { 0x64, 1,  1.0, 30000.0, { 0, 0, 0, 0, 0, 0x40AF4000u, 0, 0x3FF00000u },                   { 0, 0, 0, 0x3FF00000u, 0, 0, 0, 0x3FF00000u } },
+        { 0x68, 1,  1.0, 30000.0, { 0, 0, 0, 0, 0, 0xC0AF4000u, 0, 0x3FF00000u },                   { 0, 0, 0, 0x3FF00000u, 0, 0, 0, 0x3FF00000u } },
+        { 0x6C, 1,  1.0, 30000.0, { 0, 0x40AF4000u, 0, 0, 0, 0, 0, 0x3FF00000u },                   { 0, 0, 0, 0x3FF00000u, 0, 0, 0, 0x3FF00000u } },
+        { 0x70, 1,  1.0, 30000.0, { 0, 0xC0AF4000u, 0, 0, 0, 0, 0, 0x3FF00000u },                   { 0, 0, 0, 0x3FF00000u, 0, 0, 0, 0x3FF00000u } },
+    };
+
+    for (const auto& preset : kPresets) {
+        resetViewport(obj, preset);
+    }
+}
+} // namespace lift_006E7780
