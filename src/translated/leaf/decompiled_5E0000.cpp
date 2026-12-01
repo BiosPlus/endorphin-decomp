@@ -4953,3 +4953,61 @@ void* __thiscall fn_005EF8E0(void* self, const void* other) {
     return self;
 }
 } // namespace lift_005EF8E0
+
+// [0x005E1D50]
+namespace lift_005E1D50 {
+extern uint32_t __thiscall ext_004875A0(void* self);
+extern void __thiscall ext_0067DAD0(void* self, void* arg);
+extern void __thiscall ext_0067E990(void* self, uint32_t arg);
+extern void __thiscall ext_00694880(void* self, void* out);
+extern int32_t mem_00B40640;
+
+// @name NMData::HingeData::vfunc_62
+// @class NMData::HingeData
+// @summary Builds a 4x4 matrix copy and a 3x3 identity matrix via virtual calls, transforms them, and writes the result to self+0x2F8.
+// @field NMData::HingeData +0x04 void* transform_interface_vptr
+// @field NMData::HingeData +0x17C void* field_0x17c
+// @field NMData::HingeData +0x2F8 float field_0x2f8[3]
+extern void* __thiscall fn_005E1D50(void* self) {
+    using SlotFn2 = void* (__thiscall*)(void* self, int32_t g);
+    using SlotFn12 = void* (__thiscall*)(void* self);
+    using SlotFn3 = void* (__thiscall*)(void* self, int32_t g, float* out, void* x);
+
+    uint8_t* self_bytes = static_cast<uint8_t*>(self);
+    void* ti = self_bytes + 0x04;
+    void** ti_vt = *reinterpret_cast<void***>(ti);
+
+    float mat3[9] = {};
+    float m[16];
+
+    void* src = reinterpret_cast<SlotFn2>(ti_vt[2])(ti, mem_00B40640);
+    std::memcpy(m, src, sizeof(m));
+
+    void* child_base = *reinterpret_cast<void**>(self_bytes + 0x17C);
+    uint8_t* child = static_cast<uint8_t*>(child_base) + 0x04;
+
+    void* x = reinterpret_cast<SlotFn12>(ti_vt[12])(ti);
+
+    void** child_vt = *reinterpret_cast<void***>(child);
+    void* z = reinterpret_cast<SlotFn3>(child_vt[3])(child, mem_00B40640, mat3, x);
+
+    uint32_t res = ext_004875A0(z);
+    ext_0067E990(m, res);
+
+    mat3[0] = 1.0f;
+    mat3[1] = 0.0f;
+    mat3[2] = 0.0f;
+    mat3[3] = 0.0f;
+    mat3[4] = 1.0f;
+    mat3[5] = 0.0f;
+    mat3[6] = 0.0f;
+    mat3[7] = 0.0f;
+    mat3[8] = 1.0f;
+
+    ext_0067DAD0(m, mat3);
+
+    void* out = self_bytes + 0x2F8;
+    ext_00694880(mat3, out);
+    return out;
+}
+} // namespace lift_005E1D50
