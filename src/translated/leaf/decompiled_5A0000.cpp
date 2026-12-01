@@ -9582,3 +9582,173 @@ void* fn_005A5760(void* self, void* out) {
     return out;
 }
 } // namespace lift_005A5760
+
+// [0x005AE8C0]
+namespace lift_005AE8C0 {
+// @name sub_005AE8C0
+// @summary Clears two string sets and repopulates them by filtering items from a collection against exclusion/inclusion sets.
+// @field Self +0x04 void* field_0x04
+// @field Self +0x08 void* field_0x08
+// @field Self +0x10 void* field_0x10
+// @field Self +0x14 void* field_0x14
+// @field Self +0x34 void* field_0x34
+// @field Self +0x38 void* field_0x38
+// @field Self +0x40 void* field_0x40
+// @field Self +0x44 void* field_0x44
+// @field Self +0x4C void* field_0x4C
+// @field Self +0x50 void* field_0x50
+// @field Self +0x5C void* field_0x5C
+// @field Self +0x60 void* field_0x60
+
+
+struct TreeIter {
+    void* container;
+    void* node;
+};
+
+struct InsertResult {
+    TreeIter iter;
+    uint8_t inserted;
+    uint8_t pad[3];
+};
+
+struct MsvcString {
+    uint8_t data[28];
+};
+
+extern void __thiscall ext_005AE170(void* self, void* arg);
+extern void* __thiscall ext_005AE100(void* self, void* out_iter, const void* key);
+extern void* __stdcall ext_005AC3D0(void* dst_str, const void* src_str);
+extern InsertResult* __thiscall ext_005ADD30(void* self, InsertResult* ret, const void* val);
+extern void __thiscall ext_00673C20(void* self);
+
+extern uintptr_t mem_00925134;
+extern uintptr_t mem_00924FF4;
+extern uintptr_t mem_00A88880;
+extern uintptr_t mem_00925014;
+extern uintptr_t mem_00924EC4;
+
+static void clear_tree_set(void* tree_ptr) {
+    void* head = lift_field<void*>(tree_ptr, 0x04);
+    void* root = lift_field<void*>(head, 0x04);
+    ext_005AE170(tree_ptr, root);
+    head = lift_field<void*>(tree_ptr, 0x04);
+    lift_field<void*>(head, 0x04) = head;
+    lift_field<uint32_t>(tree_ptr, 0x08) = 0;
+    lift_field<void*>(head, 0x00) = head;
+    lift_field<void*>(head, 0x08) = head;
+}
+
+void __thiscall fn_005AE8C0(void* self) {
+    clear_tree_set(static_cast<uint8_t*>(self) + 0x04);
+    clear_tree_set(static_cast<uint8_t*>(self) + 0x10);
+
+    void* list_tree = static_cast<uint8_t*>(self) + 0x5C;
+    void* end_node = lift_field<void*>(self, 0x60);
+    TreeIter iter;
+    iter.container = list_tree;
+    iter.node = lift_field<void*>(end_node, 0x00);
+
+    using DtorFn = void(__thiscall*)(void*);
+    using FindFn = uint32_t(__thiscall*)(const void*, const char*, uint32_t);
+    auto dtor = reinterpret_cast<DtorFn>(mem_00924FF4);
+    auto str_find = reinterpret_cast<FindFn>(mem_00925014);
+
+    while (iter.node != end_node) {
+        if (iter.container != list_tree) {
+            reinterpret_cast<void (*)()>(mem_00925134)();
+        }
+        void* item = lift_field<void*>(iter.node, 0x28);
+        void** vtable = lift_field<void**>(item, 0x00);
+
+        using BoolFn = uint8_t(__thiscall*)(void*);
+        auto fn_cc = reinterpret_cast<BoolFn>(vtable[0xCC / 4]);
+        auto fn_d0 = reinterpret_cast<BoolFn>(vtable[0xD0 / 4]);
+
+        if ((fn_cc(item) || fn_d0(item)) && lift_field<void*>(item, 0x94) != nullptr) {
+            using GetStrFn = void*(__thiscall*)(void*, void*);
+            auto get_str = reinterpret_cast<GetStrFn>(vtable[0x0C / 4]);
+
+            MsvcString str1;
+            MsvcString str2;
+            get_str(item, &str1);
+            get_str(item, &str2);
+
+            void* set40 = static_cast<uint8_t*>(self) + 0x40;
+            void* end40 = lift_field<void*>(self, 0x44);
+            TreeIter it1;
+            ext_005AE100(set40, &it1, &str2);
+
+            bool should_process = false;
+            if (it1.node == end40) {
+                void* set34 = static_cast<uint8_t*>(self) + 0x34;
+                void* end34 = lift_field<void*>(self, 0x38);
+                TreeIter it2;
+                ext_005AE100(set34, &it2, &str1);
+
+                if (it2.node == end34) {
+                    MsvcString str_tmp;
+                    ext_005AC3D0(&str_tmp, &str1);
+
+                    void* set4c = static_cast<uint8_t*>(self) + 0x4C;
+                    void* end4c = lift_field<void*>(self, 0x50);
+                    TreeIter it3;
+                    ext_005AE100(set4c, &it3, &str_tmp);
+                    should_process = (it3.node == end4c);
+                    dtor(&str_tmp);
+                }
+            } else {
+                should_process = true;
+            }
+
+            dtor(&str2);
+
+            if (should_process) {
+                void* sub_item = lift_field<void*>(item, 0x94);
+                void** sub_vtable = lift_field<void**>(sub_item, 0x00);
+                auto sub_get_str = reinterpret_cast<GetStrFn>(sub_vtable[0x0C / 4]);
+
+                MsvcString str3;
+                sub_get_str(sub_item, &str3);
+
+                void* set4c = static_cast<uint8_t*>(self) + 0x4C;
+                void* end4c = lift_field<void*>(self, 0x50);
+                TreeIter it4;
+                ext_005AE100(set4c, &it4, &str3);
+
+                bool insert_ok = false;
+                if (it4.node != end4c) {
+                    insert_ok = true;
+                } else {
+                    MsvcString str_tmp2;
+                    ext_005AC3D0(&str_tmp2, &str3);
+
+                    void* head4c = lift_field<void*>(set4c, 0x04);
+                    TreeIter it5;
+                    ext_005AE100(set4c, &it5, &str_tmp2);
+                    insert_ok = (it5.node != head4c);
+                    dtor(&str_tmp2);
+                }
+
+                if (insert_ok) {
+                    const char* needle = *reinterpret_cast<const char* const*>(mem_00A88880);
+                    uint32_t pos = str_find(&str1, needle, 0);
+                    uint32_t npos = *reinterpret_cast<const uint32_t*>(mem_00924EC4);
+                    InsertResult ins_ret;
+                    if (pos != npos) {
+                        ext_005ADD30(static_cast<uint8_t*>(self) + 0x04, &ins_ret, &str1);
+                    } else {
+                        ext_005ADD30(static_cast<uint8_t*>(self) + 0x10, &ins_ret, &str1);
+                    }
+                }
+
+                dtor(&str3);
+            }
+
+            dtor(&str1);
+        }
+
+        ext_00673C20(&iter);
+    }
+}
+} // namespace lift_005AE8C0
