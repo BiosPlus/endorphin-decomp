@@ -3102,7 +3102,7 @@ struct Unknown_Fields {
     // +0xAC  uint32_t*                field_0xac  (evidence: 0x006BA780, 0x006BB0C0, 0x006BB150) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  uint8_t                  field_0xac  (evidence: 0x004E7F30, 0x0070EB40) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void                     field_0xac  (evidence: 0x004174F0) // CONFLICT: multiple definitions at +0xAC
-    // +0xAC  void*                    field_0xac  (evidence: 0x004012F0, 0x00486520, 0x005B6980, 0x005CE8D0, 0x006D5B10, 0x0073C5C0, 0x00760140, 0x007721B0, 0x0077EC90) // CONFLICT: multiple definitions at +0xAC
+    // +0xAC  void*                    field_0xac  (evidence: 0x004012F0, 0x00486520, 0x005B6980, 0x005CE8D0, 0x006D5B10, 0x0073C5C0, 0x00760140, 0x007721B0, 0x00778160, 0x0077EC90) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  FILE*                    file  (evidence: 0x0074F990, 0x00764360) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    file_handle  (evidence: 0x00772150) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  uint8_t                  flag_0xac  (evidence: 0x004A6F10) // CONFLICT: multiple definitions at +0xAC
@@ -5309,7 +5309,8 @@ struct Unknown_Fields {
     // +0x53C std::string              field_0x53C  (evidence: 0x00466240) // CONFLICT: multiple definitions at +0x53C
     // +0x53C uint8_t                  field_0x53C  (evidence: 0x0047D9F0) // CONFLICT: multiple definitions at +0x53C
     // +0x53C uint8_t                  str_0x53C  (evidence: 0x0047DBC0) // CONFLICT: multiple definitions at +0x53C
-    // +0x540 int32_t                  state  (evidence: 0x00737050)
+    // +0x540 int32_t                  field_0x540  (evidence: 0x00778160) // CONFLICT: multiple definitions at +0x540
+    // +0x540 int32_t                  state  (evidence: 0x00737050) // CONFLICT: multiple definitions at +0x540
     // +0x544 uint8_t                  field_0x544  (evidence: 0x0044D560) // CONFLICT: multiple definitions at +0x544
     // +0x544 uint8_t                  node_0x544  (evidence: 0x005A9970) // CONFLICT: multiple definitions at +0x544
     // +0x550 uint8_t[] field_0x550 (address only; passed as self to ext_005A1E90)  (evidence: 0x005A34C0, 0x005A3500, 0x005A3540) // CONFLICT: multiple definitions at +0x550

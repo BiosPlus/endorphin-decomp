@@ -2687,3 +2687,38 @@ extern void __thiscall fn_00777F10(void* self, void* arg) {
     ext_00728410(getTarget());
 }
 } // namespace lift_00777F10
+
+// [0x00778160] sub_00778160 (160 bytes)
+namespace lift_00778160 {
+// Direct callees (thiscall: ecx = object, one stack argument), matching the original asm:
+extern void ext_007275F0(void* ecx, const void* str);
+extern void ext_007279A0(void* ecx, const void* str);
+extern void ext_007283B0(void* ecx);
+
+// @name Unknown::emitModeStrings_00778160
+// @class Unknown
+// @summary Reads a mode value from the stack argument at +0x540; emits a fixed string pair through the subobject at this+0xAC+4 (second string selected by mode 1/2), then refreshes via ext_007283B0; always returns true.
+// @field Unknown +0xac void* field_0xac
+// @field Unknown +0x540 int32_t field_0x540
+bool fn_00778160(void* self, void* arg) {
+    const int32_t mode = lift_field<int32_t>(arg, 0x540);
+
+    // Second string depends on mode: 1 -> 0xAAD934, 2 -> 0xAAD928, otherwise (0 and default) -> 0xAAD944.
+    uintptr_t second_str;
+    if (mode == 1) {
+        second_str = 0x00AAD934;
+    } else if (mode == 2) {
+        second_str = 0x00AAD928;
+    } else {
+        second_str = 0x00AAD944;
+    }
+
+    // Subobject at this+0xAC, offset +4.
+    char* obj = static_cast<char*>(lift_field<void*>(self, 0xac)) + 4;
+
+    ext_007275F0(obj, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00AAD950)));
+    ext_007279A0(obj, reinterpret_cast<const void*>(second_str));
+    ext_007283B0(obj);
+    return true;
+}
+} // namespace lift_00778160
