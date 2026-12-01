@@ -103,6 +103,7 @@ uint8_t* CopyBytesRange(const uint8_t* first, const uint8_t* last, uint8_t* dst)
 #include <utility>
 #include <sstream>
 #include <cctype>
+#include <exception>
 
 // [0x00698A40]
 namespace lift_00698A40 {
@@ -8641,3 +8642,184 @@ void __thiscall fn_0069C760(void* self, void* out) {
     ext_00436F30(buf);
 }
 } // namespace lift_0069C760
+
+// [0x00698390]
+namespace lift_00698390 {
+// @name Unknown::loadStringPairs_00698390
+// @class Unknown
+// @summary Loads string pairs from a resource/file if the 56-byte vector at self is empty, returning true on success or false on exception.
+// @field Unknown +0x4 void* field_0x04
+// @field Unknown +0x8 void* field_0x08
+
+extern uint32_t mem_00924E90;
+extern uint32_t mem_00924E94;
+extern uint32_t mem_00924E98;
+extern uint32_t mem_00924FA0;
+extern uint32_t mem_00924FE0;
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FE8;
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00925134;
+extern uint32_t mem_0092F158;
+extern uint32_t mem_0093A6F8;
+extern uint32_t mem_0093F198;
+extern uint32_t mem_00941F08;
+extern uint32_t mem_0098CE7C;
+
+void* __thiscall ext_0059F5C0(void* self);
+void* __cdecl ext_006690D0(void);
+void* __thiscall ext_00669AD0(void* self, void* arg1, void* arg2, int arg3);
+void __cdecl ext_00663570(const char* src, void* dst);
+int __cdecl ext_00664A80(void* str, const char* find_str, const char* replace_str, bool only_first);
+uint32_t __cdecl ext_00665570(void* a1, void* a2, void* a3);
+void* __thiscall ext_006982D0(void* self, const void* key, const void* second);
+void __thiscall ext_00689FF0(void* self, void* val);
+void __cdecl ext_006A5C5C(void* ptr);
+void* __thiscall ext_005AEC70(void* self, void* ret, void* firstCont, void* firstNode, void* lastCont, void* lastNode);
+void* __cdecl ext_00679C60(uint32_t arg);
+
+struct StringVec {
+    uint32_t allocator;
+    std::string* begin;
+    std::string* end;
+    std::string* cap;
+};
+
+struct TreeMap {
+    uint32_t allocator;
+    void* head;
+    uint32_t size;
+};
+
+struct StringPair {
+    std::string first;
+    std::string second;
+};
+
+bool __thiscall fn_00698390(void* self, int arg1) {
+    (void)mem_00924E90;
+    (void)mem_00924E94;
+    (void)mem_00924E98;
+    (void)mem_00924FA0;
+    (void)mem_00924FE0;
+    (void)mem_00924FE4;
+    (void)mem_00924FE8;
+    (void)mem_00924FF0;
+    (void)mem_00924FF4;
+    (void)mem_00925134;
+
+    uint8_t* self_bytes = static_cast<uint8_t*>(self);
+    uint8_t* vec_begin = *reinterpret_cast<uint8_t**>(self_bytes + 0x4);
+    if (vec_begin != nullptr) {
+        uint8_t* vec_end = *reinterpret_cast<uint8_t**>(self_bytes + 0x8);
+        if ((static_cast<int32_t>(vec_end - vec_begin) / 56) != 0) {
+            return true;
+        }
+    }
+
+    try {
+        std::string content;
+
+        TreeMap map1{};
+        map1.allocator = mem_0098CE7C;
+        uint8_t* head1 = static_cast<uint8_t*>(ext_0059F5C0(&map1.head));
+        map1.head = head1;
+        head1[0x2d] = 1;
+        *reinterpret_cast<void**>(head1 + 0x4) = head1;
+        *reinterpret_cast<void**>(head1 + 0x0) = head1;
+        *reinterpret_cast<void**>(head1 + 0x8) = head1;
+        map1.size = 0;
+
+        TreeMap map2{};
+        map2.allocator = mem_0098CE7C;
+        uint8_t* head2 = static_cast<uint8_t*>(ext_0059F5C0(&map2.head));
+        map2.head = head2;
+        head2[0x2d] = 1;
+        *reinterpret_cast<void**>(head2 + 0x4) = head2;
+        *reinterpret_cast<void**>(head2 + 0x0) = head2;
+        *reinterpret_cast<void**>(head2 + 0x8) = head2;
+        map2.size = 0;
+
+        {
+            std::string key(reinterpret_cast<const char*>(&mem_0093A6F8));
+            void* static_obj = ext_006690D0();
+            std::string tmp_out;
+            void* res_str = ext_00669AD0(static_obj, &tmp_out, &key, arg1);
+            const char* cstr = static_cast<std::string*>(res_str)->c_str();
+            ext_00663570(cstr, &content);
+        }
+
+        ext_00664A80(
+            &content,
+            reinterpret_cast<const char*>(&mem_0093F198),
+            reinterpret_cast<const char*>(&mem_00941F08),
+            false
+        );
+
+        StringVec lines{};
+        StringVec parts{};
+
+        {
+            std::string delim(reinterpret_cast<const char*>(&mem_00941F08));
+            ext_00665570(&content, &delim, &lines);
+        }
+
+        for (std::string* it = lines.begin; it != lines.end; ++it) {
+            std::string delim(reinterpret_cast<const char*>(&mem_0092F158));
+            uint32_t count = ext_00665570(it, &delim, &parts);
+            if (count == 2) {
+                uint32_t val = 1;
+                ext_006982D0(&map2, &parts.begin[0], &val);
+                val = 1;
+                ext_006982D0(&map1, &parts.begin[1], &val);
+
+                StringPair pair{parts.begin[0], parts.begin[1]};
+                ext_00689FF0(self, &pair);
+            }
+        }
+
+        if (parts.begin != nullptr) {
+            for (std::string* p = parts.begin; p != parts.end; ++p) {
+                p->~basic_string();
+            }
+            ext_006A5C5C(parts.begin);
+            parts.begin = nullptr;
+            parts.end = nullptr;
+            parts.cap = nullptr;
+        }
+
+        if (lines.begin != nullptr) {
+            for (std::string* p = lines.begin; p != lines.end; ++p) {
+                p->~basic_string();
+            }
+            ext_006A5C5C(lines.begin);
+            lines.begin = nullptr;
+            lines.end = nullptr;
+            lines.cap = nullptr;
+        }
+
+        uint8_t iter_ret[8]{};
+        void* h2 = map2.head;
+        void* h2_left = *reinterpret_cast<void**>(h2);
+        ext_005AEC70(&map2, iter_ret, &map2, h2_left, &map2, h2);
+        ext_006A5C5C(map2.head);
+        map2.head = nullptr;
+        map2.size = 0;
+
+        void* h1 = map1.head;
+        void* h1_left = *reinterpret_cast<void**>(h1);
+        ext_005AEC70(&map1, iter_ret, &map1, h1_left, &map1, h1);
+        ext_006A5C5C(map1.head);
+        map1.head = nullptr;
+        map1.size = 0;
+
+        return true;
+    } catch (const std::exception& e) {
+        ext_00679C60(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(e.what())));
+        return false;
+    } catch (...) {
+        return false;
+    }
+}
+} // namespace lift_00698390
