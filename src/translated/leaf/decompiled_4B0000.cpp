@@ -6971,3 +6971,25 @@ void __thiscall fn_004B0630(
     ext_00666670(dispatcher, holder);
 }
 } // namespace lift_004B0630
+
+// [0x004B07E0]
+namespace lift_004B07E0 {
+// @name Unknown::dispatchSelection_004B07E0
+// @class Unknown
+// @summary Dispatches selection update to 0x004B05A0 or 0x004B0630 based on field_0x04, defaulting mode from field_0x238 when zero.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x238 uint32_t field_0x238
+
+
+extern void ext_004B05A0(void* self, const void* a1, uint32_t a2, void* a3, void* a4, uint32_t a5);
+extern void ext_004B0630(void* self, const void* src, uint32_t mode, const uint32_t* filterCtx1, const uint32_t* filterCtx2, uint32_t field14Val);
+
+void __thiscall fn_004B07E0(void* self, const void* a1, uint32_t a2, uint32_t a3, void* a4, uint32_t a5) {
+    uint32_t mode = a2 ? a2 : lift_field<uint32_t>(self, 0x238);
+    if (lift_field<uint32_t>(self, 0x4) == 0) {
+        ext_004B05A0(self, a1, a3, a4, reinterpret_cast<void*>(static_cast<uintptr_t>(a5)), mode);
+    } else {
+        ext_004B0630(self, a1, a3, reinterpret_cast<const uint32_t*>(a4), reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(a5)), mode);
+    }
+}
+} // namespace lift_004B07E0
