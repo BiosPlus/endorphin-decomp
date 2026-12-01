@@ -11,8 +11,8 @@ struct AesContext_Fields {
     // +0x0   uint8_t                  mode  (evidence: 0x008529D0)
     // +0x4   int32_t                  keyBits  (evidence: 0x008529D0)
     // +0x8   uint8_t[32]              key  (evidence: 0x008529D0)
-    // +0x1C  uint32_t                 numRounds  (evidence: 0x006A5390)
-    // +0x20  uint32_t[60]             roundKeys  (evidence: 0x006A5390)
+    // +0x1C  uint32_t                 numRounds  (evidence: 0x006A4FB0, 0x006A5390)
+    // +0x20  uint32_t[60]             roundKeys  (evidence: 0x006A4FB0, 0x006A5390)
     // +0x4C  int32_t                  rounds  (evidence: 0x008529D0)
     // +0x54  uint32_t[60]             roundKeys  (evidence: 0x008529D0)
 };

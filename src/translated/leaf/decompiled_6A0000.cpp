@@ -6294,3 +6294,89 @@ void __thiscall sub_006A5390(void* self, const uint32_t* in, uint32_t* out) {
     out[3] ^= rk[3];
 }
 } // namespace lift_006A5390
+
+// [0x006A4FB0]
+namespace lift_006A4FB0 {
+// @name AesContext::encryptBlock
+// @class AesContext
+// @summary Encrypts a 16-byte AES block using T-tables and S-box.
+// @field AesContext +0x1c uint32_t numRounds
+// @field AesContext +0x20 uint32_t[60] roundKeys
+
+
+extern uint8_t mem_00AA4C90[];
+extern uint8_t mem_00AA5090[];
+extern uint8_t mem_00AA5490[];
+extern uint8_t mem_00AA5890[];
+
+void __thiscall sub_006A4FB0(void* self, const uint32_t* in, uint32_t* out) {
+    const uint32_t* te0 = reinterpret_cast<const uint32_t*>(mem_00AA4C90);
+    const uint32_t* te1 = reinterpret_cast<const uint32_t*>(mem_00AA5090);
+    const uint32_t* te2 = reinterpret_cast<const uint32_t*>(mem_00AA5490);
+    const uint32_t* te3 = reinterpret_cast<const uint32_t*>(mem_00AA5890);
+    const uint8_t* te0Bytes = mem_00AA4C90;
+
+    uint32_t nr = lift_field<uint32_t>(self, 0x1c);
+    const uint32_t* rk = reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(self) + 0x20);
+
+    uint32_t s0 = rk[0] ^ in[0];
+    uint32_t s1 = rk[1] ^ in[1];
+    uint32_t s2 = rk[2] ^ in[2];
+    uint32_t s3 = rk[3] ^ in[3];
+
+    out[0] = te3[s3 >> 24] ^ te2[(s2 >> 16) & 0xff] ^ te1[(s1 >> 8) & 0xff] ^ te0[s0 & 0xff];
+    out[1] = te2[(s3 >> 16) & 0xff] ^ te1[(s2 >> 8) & 0xff] ^ te3[s0 >> 24] ^ te0[s1 & 0xff];
+    out[2] = te1[(s3 >> 8) & 0xff] ^ te3[s1 >> 24] ^ te2[(s0 >> 16) & 0xff] ^ te0[s2 & 0xff];
+    out[3] = te3[s2 >> 24] ^ te2[(s1 >> 16) & 0xff] ^ te1[(s0 >> 8) & 0xff] ^ te0[s3 & 0xff];
+
+    if (nr - 1 > 1) {
+        const uint32_t* rkCur = rk + 4;
+        for (uint32_t i = 1; i < nr - 1; ++i) {
+            uint32_t t0 = rkCur[0] ^ out[0];
+            uint32_t t1 = rkCur[1] ^ out[1];
+            uint32_t t2 = rkCur[2] ^ out[2];
+            uint32_t t3 = rkCur[3] ^ out[3];
+
+            out[0] = te3[t3 >> 24] ^ te2[(t2 >> 16) & 0xff] ^ te1[(t1 >> 8) & 0xff] ^ te0[t0 & 0xff];
+            out[1] = te2[(t3 >> 16) & 0xff] ^ te1[(t2 >> 8) & 0xff] ^ te3[t0 >> 24] ^ te0[t1 & 0xff];
+            out[2] = te1[(t3 >> 8) & 0xff] ^ te3[t1 >> 24] ^ te2[(t0 >> 16) & 0xff] ^ te0[t2 & 0xff];
+            out[3] = te3[t2 >> 24] ^ te2[(t1 >> 16) & 0xff] ^ te1[(t0 >> 8) & 0xff] ^ te0[t3 & 0xff];
+
+            rkCur += 4;
+        }
+    }
+
+    const uint32_t* rkFinal = rk + (nr - 1) * 4;
+    uint32_t f0 = rkFinal[0] ^ out[0];
+    uint32_t f1 = rkFinal[1] ^ out[1];
+    uint32_t f2 = rkFinal[2] ^ out[2];
+    uint32_t f3 = rkFinal[3] ^ out[3];
+
+    uint8_t* outBytes = reinterpret_cast<uint8_t*>(out);
+    outBytes[0] = te0Bytes[4 * (f0 & 0xff) + 1];
+    outBytes[1] = te0Bytes[4 * ((f1 >> 8) & 0xff) + 1];
+    outBytes[2] = te0Bytes[4 * ((f2 >> 16) & 0xff) + 1];
+    outBytes[3] = te0Bytes[4 * (f3 >> 24) + 1];
+
+    outBytes[4] = te0Bytes[4 * (f1 & 0xff) + 1];
+    outBytes[5] = te0Bytes[4 * ((f2 >> 8) & 0xff) + 1];
+    outBytes[6] = te0Bytes[4 * ((f3 >> 16) & 0xff) + 1];
+    outBytes[7] = te0Bytes[4 * (f0 >> 24) + 1];
+
+    outBytes[8] = te0Bytes[4 * (f2 & 0xff) + 1];
+    outBytes[9] = te0Bytes[4 * ((f3 >> 8) & 0xff) + 1];
+    outBytes[10] = te0Bytes[4 * ((f0 >> 16) & 0xff) + 1];
+    outBytes[11] = te0Bytes[4 * (f1 >> 24) + 1];
+
+    outBytes[12] = te0Bytes[4 * (f3 & 0xff) + 1];
+    outBytes[13] = te0Bytes[4 * ((f0 >> 8) & 0xff) + 1];
+    outBytes[14] = te0Bytes[4 * ((f1 >> 16) & 0xff) + 1];
+    outBytes[15] = te0Bytes[4 * (f2 >> 24) + 1];
+
+    const uint32_t* rkLast = rk + nr * 4;
+    out[0] ^= rkLast[0];
+    out[1] ^= rkLast[1];
+    out[2] ^= rkLast[2];
+    out[3] ^= rkLast[3];
+}
+} // namespace lift_006A4FB0
