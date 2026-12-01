@@ -4173,3 +4173,62 @@ void* fn_004D3FD0(void* self) {
     return reinterpret_cast<void*>(static_cast<std::uintptr_t>(begin) + 0x1c);
 }
 } // namespace lift_004D3FD0
+
+// [0x004D4550] sub_004D4550 (244 bytes)
+namespace lift_004D4550 {
+// Known callee 0x004D3E40: Unknown::syncTwoRecordStrings_004D3E40 (syncs string constants between the record vectors; called with this in ECX)
+extern void ext_004D3E40(void* self);
+// Known callee 0x00660A50: getSymbolResolver (Returns the active SymbolResolver from the global stack or initializes and returns a fallback Null SymbolResolver.)
+extern void* ext_00660A50(void);
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast(inptr, VfDelta, SrcType, TargetType, isReference).)
+extern void* ext_006A6E9E(void* inptr, int vfDelta, uint32_t srcType, uint32_t dstType, int isReference);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo
+extern int mem_00925134;
+
+// Signature of the virtual method at vtable +0x18 on the SymbolResolver object:
+// (record, 0, 0, 0, 0, srcType, dstType, 0) returning a pointer.
+typedef void* (*ResolverRecordFn)(void* self, uint32_t record, int a1, int a2, int a3, int a4,
+                                  uint32_t srcType, uint32_t dstType, int a7);
+
+// @name Unknown::resolveFirstTwoRecords_004D4550
+// @class Unknown
+// @summary Clears two out-pointers, syncs record strings, then stores RTTI-cast results of resolver virtual calls on the first and second 28-byte records.
+// @field Unknown +0x170 uint32_t recordsBegin
+// @field Unknown +0x174 uint32_t recordsEnd
+void fn_004D4550(void* self, void** outA, void** outB) {
+    *outB = nullptr;
+    *outA = nullptr;
+
+    ext_004D3E40(self);
+
+    // First resolution: record[0].
+    void* resolver = ext_00660A50();
+    uint32_t begin = lift_field<uint32_t>(self, 0x170);
+    uint32_t end = lift_field<uint32_t>(self, 0x174);
+    int32_t count = static_cast<int32_t>(end - begin) / 28;
+    if (begin == 0 || count == 0) {
+        (*reinterpret_cast<void (**)()>(&mem_00925134))();  // _invalid_parameter_noinfo
+    }
+
+    void** vtbl1 = lift_field<void**>(resolver, 0);
+    ResolverRecordFn fn1 = reinterpret_cast<ResolverRecordFn>(lift_field<void*>(vtbl1, 0x18));
+    void* r1 = fn1(resolver, begin, 0, 0, 0, 0, 0xA2E2F8u, 0xA2FB54u, 0);
+    r1 = ext_006A6E9E(r1, 0, 0xA2E2F8u, 0xA2FB54u, 0);
+    *outA = r1;
+
+    // Second resolution: record[1].
+    resolver = ext_00660A50();
+    begin = lift_field<uint32_t>(self, 0x170);
+    end = lift_field<uint32_t>(self, 0x174);
+    count = static_cast<int32_t>(end - begin) / 28;
+    if (begin == 0 || static_cast<uint32_t>(count) <= 1u) {
+        (*reinterpret_cast<void (**)()>(&mem_00925134))();  // _invalid_parameter_noinfo
+    }
+
+    void** vtbl2 = lift_field<void**>(resolver, 0);
+    ResolverRecordFn fn2 = reinterpret_cast<ResolverRecordFn>(lift_field<void*>(vtbl2, 0x18));
+    void* r2 = fn2(resolver, begin + 28u, 0, 0, 0, 0, 0xA2E2F8u, 0xA2FB54u, 0);
+    r2 = ext_006A6E9E(r2, 0, 0xA2E2F8u, 0xA2FB54u, 0);
+    *outB = r2;
+}
+} // namespace lift_004D4550
