@@ -9028,3 +9028,77 @@ void __thiscall fn_0047C480(void* self, uint32_t a0) {
     }
 }
 } // namespace lift_0047C480
+
+// [0x0047D7C0] sub_0047D7C0 (162 bytes)
+namespace lift_0047D7C0 {
+// Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
+// Returns a pointer-sized value in the 32-bit build; treated as an object pointer below.
+extern uint32_t ext_00594000(void);
+// Known callee 0x00587920: Node::addChild (Adds a child node, optionally appending to the list at +0x6c, sets its parent, inserts it uniquely into +0x7c, updates depths, and sets its sibling index at +0x9c.)
+extern void ext_00587920(void* self, void* child, uint8_t addToList);
+// Known callee 0x00587180: Unknown::dispatchGuarded_00587180 (Guards a dispatch under a lock taken from a vtable-returned object of a global context, then calls ext_005866C0 with the owner's inner pointer.)
+extern void ext_00587180(void* self, void* arg);
+// Known callee 0x0041A920: Unknown::push_back_0041A920 (Vector-style push_back of a 4-byte element: appends in place when capacity allows, otherwise delegates to the range-insert helper.)
+extern void ext_0041A920(void* self, uint32_t valuePtr);
+// Known callee 0x0047C0B0: DwordVector::sort (Sorts the dword range [begin,end) of the vector at this+0x30 using introsort with iterator-validity checks.)
+extern void ext_0047C0B0(void* self);
+// Known callee 0x0047D300: Unknown::updateOverlappingObjects (Collects matching objects, resets a flag via vtable+0x12C(0), then marks objects whose +0x160 falls strictly inside another's (+0x15C, +0x160) range via vtable+0x12C(1).)
+extern void ext_0047D300(void* self, uint32_t filterValue);
+// Known callee 0x0047C480: sub_0047C480 (Collects child objects whose vfunc_0xF8() == 8, gathers and sorts their [+0x15C, +0x160] bounds, and notifies each active object of strictly increasing interior values via vfunc_0x130.)
+extern void ext_0047C480(void* self, uint32_t value);
+// Known callee 0x00527AC0: Unknown::forwardDispatchThenVfunc1 (Forwards two stack arguments to dispatchToElements_00527690, then calls BaseEventDispatcher::vfunc_1 with flag 1.)
+extern void ext_00527AC0(void* self, void* arg1, void* arg2);
+
+// Calls the object's virtual slot at byte offset 0xF8 (the asm's [vtable+0xF8]) with thiscall convention.
+static int32_t callVfunc0xF8(void* obj) {
+    void** vtable = lift_field<void**>(obj, 0);
+    using Fn = int32_t (__thiscall*)(void*);
+    Fn fn = reinterpret_cast<Fn>(lift_field<void*>(vtable, 0xF8));
+    return fn(obj);
+}
+
+// @name Unknown::updateChildBounds_0047D7C0
+// @class Unknown
+// @summary Attaches an optional child node, sorts the dword vector at +0x30, then runs filtered overlap/notify passes on the argument object based on its vfunc_0xF8 type code.
+// @field Unknown +0x04 uint8_t field_0x04
+// @field Unknown +0x30 DwordVector dwordVec
+// @field Unknown +0x58 void* field_0x58
+void fn_0047D7C0(void* self, void* arg) {
+    // edi = self, esi = arg (first stack argument); ret 4 (callee pops arg).
+    uint8_t* const self8 = reinterpret_cast<uint8_t*>(self);
+    void* const argObj = arg;
+
+    void* const obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
+    if (obj != nullptr) {
+        ext_00587920(obj, argObj, 0);
+        ext_00587180(obj, argObj);
+    }
+
+    // Pass the address of the stack argument slot (asm: lea eax,[esp+0x10]).
+    ext_0041A920(self8 + 0x30, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&arg)));
+    ext_0047C0B0(self);
+
+    int32_t kind = callVfunc0xF8(argObj);
+    bool doFilter = (kind == 2);
+    if (!doFilter) {
+        kind = callVfunc0xF8(argObj);
+        doFilter = (kind == 6);
+    }
+    if (doFilter) {
+        uint32_t filter = lift_field<uint32_t>(argObj, 0x168);
+        ext_0047D300(self, filter);
+    }
+
+    kind = callVfunc0xF8(argObj);
+    if (kind == 8) {
+        uint32_t value = lift_field<uint32_t>(argObj, 0x168);
+        ext_0047C480(self, value);
+    }
+
+    void* const child = lift_field<void*>(self, 0x58);
+    lift_field<uint8_t>(self, 0x04) = 1;
+    if (child != nullptr) {
+        ext_00527AC0(child, argObj, nullptr);
+    }
+}
+} // namespace lift_0047D7C0
