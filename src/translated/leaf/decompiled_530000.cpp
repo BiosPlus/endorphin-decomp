@@ -5644,3 +5644,94 @@ bool fn_0053FC70(void* self, uint32_t count, const int32_t* records, void* a3) {
     return true;
 }
 } // namespace lift_0053FC70
+
+// [0x0053A050] sub_0053A050 (772 bytes)
+namespace lift_0053A050 {
+// Known callee 0x004909E0: vectorResize_004909E0 (thiscall on the float vector at self+0x34; one stack arg = element count)
+extern void ext_004909E0(void* self, uint32_t n);
+// Known callee 0x0067B7F0: sub_0067B7F0 (100B), thiscall on a Vector3 passed in ecx
+extern void __thiscall ext_0067B7F0(void* self);
+// Known callee 0x0067C170: Vector3::angleAxisTo (Computes the axis and angle of rotation from this unit vector to another, returning true if they are collinear.)
+extern bool __thiscall ext_0067C170(void* self, void* outAxis, float* outAngle, void* other);
+// _invalid_parameter_noinfo IAT slot
+extern void* mem_00925134;
+// 2*pi (double)
+extern double mem_00955090;
+
+// Checked element access into the float vector stored at self+0x34 (begin at +0x38, end at +0x3c).
+// Mirrors the original bounds check; calls the invalid-parameter slot when the index is out of range.
+static float& vec_elem(void* self, uint32_t idx) {
+    float* begin = lift_field<float*>(self, 0x38);
+    float* end = lift_field<float*>(self, 0x3c);
+    if (begin == nullptr) {
+        reinterpret_cast<void (*)()>(mem_00925134)();
+    }
+    const uint32_t count = static_cast<uint32_t>(
+        (reinterpret_cast<std::uintptr_t>(end) - reinterpret_cast<std::uintptr_t>(begin)) >> 2);
+    if (idx >= count) {
+        reinterpret_cast<void (*)()>(mem_00925134)();
+    }
+    return begin[idx];
+}
+
+// @name Unknown::buildHelixAndAxisAngle_0053A050
+// @class Unknown
+// @summary Fills the 3-float point vector at +0x34 with a helix of (arg3*arg4) points (radius = arg2, total height = arg1), then stores 2*|last-prev| at +0x1c and the axis/angle from the Z-up reference to that chord at +0x28/+0x24.
+// @field Unknown +0x18 uint32_t pointCount
+// @field Unknown +0x1c float field_0x1c
+// @field Unknown +0x20 float field_0x20
+// @field Unknown +0x24 float field_0x24
+// @field Unknown +0x28 Vector3 field_0x28
+// @field Unknown +0x38 float* pointsBegin
+// @field Unknown +0x3c float* pointsEnd
+void __thiscall fn_0053A050(void* self, float arg1, float arg2, int32_t arg3, int32_t arg4) {
+    lift_field<float>(self, 0x1c) = arg1;
+    lift_field<float>(self, 0x20) = arg2;
+
+    const uint32_t product = static_cast<uint32_t>(arg3) * static_cast<uint32_t>(arg4);
+    lift_field<uint32_t>(self, 0x18) = product;
+
+    ext_004909E0(static_cast<uint8_t*>(self) + 0x34, 3u * product);
+
+    const float step = static_cast<float>(mem_00955090 / static_cast<double>(arg4));
+    const float dz = static_cast<float>(static_cast<double>(arg1) / static_cast<double>(product));
+
+    float theta = 0.0f;
+    float z = 0.0f;
+    const int32_t count = static_cast<int32_t>(product);
+    for (int32_t k = 0; k < count; ++k) {
+        const float c = static_cast<float>(std::cos(static_cast<double>(theta)));
+        const float s = static_cast<float>(std::sin(static_cast<double>(theta)));
+        const uint32_t base = 3u * static_cast<uint32_t>(k);
+        const float radius = lift_field<float>(self, 0x20);
+        vec_elem(self, base + 0) = radius * c;
+        vec_elem(self, base + 1) = radius * s;
+        vec_elem(self, base + 2) = z;
+        theta = theta + step;
+        z = z + dz;
+    }
+
+    // Chord between the last two points of the helix.
+    const uint32_t n3 = 3u * product;
+    const float lx = vec_elem(self, n3 - 3);
+    const float ly = vec_elem(self, n3 - 2);
+    const float lz = vec_elem(self, n3 - 1);
+    const float px = vec_elem(self, n3 - 6);
+    const float py = vec_elem(self, n3 - 5);
+    const float pz = vec_elem(self, n3 - 4);
+
+    const double dxd = static_cast<double>(lx) - static_cast<double>(px);
+    const double dyd = static_cast<double>(ly) - static_cast<double>(py);
+    const double dzd = static_cast<double>(lz) - static_cast<double>(pz);
+    float d[3] = {static_cast<float>(dxd), static_cast<float>(dyd), static_cast<float>(dzd)};
+
+    const double sumsq = dxd * dxd + dyd * dyd + dzd * dzd;
+    const float len = static_cast<float>(std::sqrt(sumsq));
+    lift_field<float>(self, 0x1c) = len + len;
+
+    ext_0067B7F0(d);
+
+    float ref[3] = {0.0f, 1.0f, 0.0f};
+    (void)ext_0067C170(ref, static_cast<uint8_t*>(self) + 0x28, &lift_field<float>(self, 0x24), d);
+}
+} // namespace lift_0053A050
