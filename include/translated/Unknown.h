@@ -472,6 +472,7 @@ struct Unknown_Fields {
     // +0x4   void*                    first  (evidence: 0x004E9040, 0x004E9110, 0x0051F730, 0x00557820) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t                  flag  (evidence: 0x005B58C0, 0x007B2220) // CONFLICT: multiple definitions at +0x4
     // +0x4   unsigned char            flag  (evidence: 0x004685F0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t                  flag0  (evidence: 0x00610E00) // CONFLICT: multiple definitions at +0x4
     // +0x4   BYTE                     flag04  (evidence: 0x005B3500) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t                  flag04  (evidence: 0x005B5A10) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 flags  (evidence: 0x008103A0, 0x008103F0) // CONFLICT: multiple definitions at +0x4
@@ -655,10 +656,12 @@ struct Unknown_Fields {
     // +0x5   BYTE                     field_0x05  (evidence: 0x004E9BB0, 0x006F8B30, 0x006FC200, 0x007148C0, 0x007155B0, 0x0071F070) // CONFLICT: multiple definitions at +0x5
     // +0x5   uint8_t                  field_0x05  (evidence: 0x004279B0, 0x0049F300, 0x004E9BD0, 0x004EB9B0, 0x00610D70, 0x006F0120, 0x006F01A0, 0x006F0220, 0x006F08E0, 0x006F1120, 0x006F8AF0, 0x006FC200, 0x007148A0, 0x007148E0, 0x007155B0, 0x0071F070, 0x007A9230, 0x007A9920) // CONFLICT: multiple definitions at +0x5
     // +0x5   uint8_t                  field_0x5  (evidence: 0x004E9CB0) // CONFLICT: multiple definitions at +0x5
+    // +0x5   uint8_t                  flag1  (evidence: 0x00610E00) // CONFLICT: multiple definitions at +0x5
     // +0x6   BYTE                     field_0x06  (evidence: 0x004E9BB0, 0x006F8B30, 0x006FC200) // CONFLICT: multiple definitions at +0x6
     // +0x6   uint16_t                 field_0x06  (evidence: 0x007B7F20) // CONFLICT: multiple definitions at +0x6
     // +0x6   uint8_t                  field_0x06  (evidence: 0x004279B0, 0x0046CE90, 0x00488E30, 0x004A2930, 0x004B21D0, 0x004B8470, 0x004E9BD0, 0x004EA3D0, 0x0059F920, 0x005D2890, 0x005FCC10, 0x00610D70, 0x00612CA0, 0x00639730, 0x00695740, 0x006F0120, 0x006F01A0, 0x006F0220, 0x006F08E0, 0x006F1120, 0x006F8AF0, 0x006FC200, 0x007A9230) // CONFLICT: multiple definitions at +0x6
     // +0x6   uint8_t                  field_0x6  (evidence: 0x004E9CB0) // CONFLICT: multiple definitions at +0x6
+    // +0x6   uint8_t                  flag2  (evidence: 0x00610E00) // CONFLICT: multiple definitions at +0x6
     // +0x7   BYTE                     field_0x07  (evidence: 0x004E9BB0, 0x006F8B30, 0x006FC200) // CONFLICT: multiple definitions at +0x7
     // +0x7   uint8_t                  field_0x07  (evidence: 0x004E9BD0, 0x006F0120, 0x006F01A0, 0x006F0220, 0x006F08E0, 0x006F1120, 0x006F8AF0, 0x006FC200) // CONFLICT: multiple definitions at +0x7
     // +0x7   uint8_t                  field_0x7  (evidence: 0x004E9CB0) // CONFLICT: multiple definitions at +0x7
@@ -678,6 +681,7 @@ struct Unknown_Fields {
     // +0x8   float                    a_col0_row2  (evidence: 0x007DEB50) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 arg  (evidence: 0x004F0A90) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t                  arrayA  (evidence: 0x006E82D0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint8_t                  arrayBase  (evidence: 0x00610E00) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t                  array_0x08  (evidence: 0x00536A30, 0x005430B0) // CONFLICT: multiple definitions at +0x8
     // +0x8   float                    b  (evidence: 0x0066A350) // CONFLICT: multiple definitions at +0x8
     // +0x8   double*                  begin  (evidence: 0x00511870) // CONFLICT: multiple definitions at +0x8
@@ -2476,6 +2480,7 @@ struct Unknown_Fields {
     // +0x54  uint8_t field_0x54 (embedded StringMapTree, passed as self to insertNewOrThrow; address only)  (evidence: 0x00624990) // CONFLICT: multiple definitions at +0x54
     // +0x54  uint32_t                 owner  (evidence: 0x006AC710) // CONFLICT: multiple definitions at +0x54
     // +0x54  DWORD*                   stringTable  (evidence: 0x006E7440) // CONFLICT: multiple definitions at +0x54
+    // +0x54  uint8_t                  subObject  (evidence: 0x00610E00) // CONFLICT: multiple definitions at +0x54
     // +0x54  uint32_t                 subobj_0x54_vtable  (evidence: 0x00448460) // CONFLICT: multiple definitions at +0x54
     // +0x54  uint8_t[0x0c]            tree_0x54  (evidence: 0x006249D0) // CONFLICT: multiple definitions at +0x54
     // +0x54  uint32_t                 value_0x54  (evidence: 0x006B84A0) // CONFLICT: multiple definitions at +0x54
@@ -3196,6 +3201,7 @@ struct Unknown_Fields {
     // +0xA0  uint8_t                  field_0xa0[4]  (evidence: 0x006B06A0) // CONFLICT: multiple definitions at +0xA0
     // +0xA0  uint32_t                 hMemA0  (evidence: 0x00799150) // CONFLICT: multiple definitions at +0xA0
     // +0xA0  uint32_t                 lastAddedObj  (evidence: 0x0043F3A0) // CONFLICT: multiple definitions at +0xA0
+    // +0xA0  float                    paramA0  (evidence: 0x00610E00) // CONFLICT: multiple definitions at +0xA0
     // +0xA0  std::string              str_0xA0  (evidence: 0x004659A0) // CONFLICT: multiple definitions at +0xA0
     // +0xA0  void*                    subA0  (evidence: 0x0052F890) // CONFLICT: multiple definitions at +0xA0
     // +0xA1  u8                       field_0xA1  (evidence: 0x00440EE0) // CONFLICT: multiple definitions at +0xA1
@@ -3222,6 +3228,7 @@ struct Unknown_Fields {
     // +0xA4  uint32_t                 hwnd  (evidence: 0x004030F0, 0x0040BE90, 0x0040C300) // CONFLICT: multiple definitions at +0xA4
     // +0xA4  void*                    hwnd  (evidence: 0x0040C5E0) // CONFLICT: multiple definitions at +0xA4
     // +0xA4  ptr field_0xA4 (pointer to sub-object; owner class not identified)  (evidence: 0x00547CE0) // CONFLICT: multiple definitions at +0xA4
+    // +0xA4  float                    paramA4  (evidence: 0x00610E00) // CONFLICT: multiple definitions at +0xA4
     // +0xA4  void*                    ptrA4  (evidence: 0x004E5AE0) // CONFLICT: multiple definitions at +0xA4
     // +0xA4  int32_t                  selected_index  (evidence: 0x0044D8E0, 0x00452580) // CONFLICT: multiple definitions at +0xA4
     // +0xA4  uint8_t                  subobj_0xA4  (evidence: 0x004BEC60, 0x00501B40) // CONFLICT: multiple definitions at +0xA4
@@ -3249,6 +3256,7 @@ struct Unknown_Fields {
     // +0xA8  uint32_t                 hMemA8  (evidence: 0x00799150) // CONFLICT: multiple definitions at +0xA8
     // +0xA8  uint32_t                 header  (evidence: 0x0043EAA0) // CONFLICT: multiple definitions at +0xA8
     // +0xA8  void*                    node_0xA8  (evidence: 0x0043E800) // CONFLICT: multiple definitions at +0xA8
+    // +0xA8  float                    paramA8  (evidence: 0x00610E00) // CONFLICT: multiple definitions at +0xA8
     // +0xA8  std::string              str_0xA8  (evidence: 0x0049FF90) // CONFLICT: multiple definitions at +0xA8
     // +0xA8  uint8_t field_0xa8 (subobject base passed to sub_007D6260)  (evidence: 0x007C7240) // CONFLICT: multiple definitions at +0xA8
     // +0xA9  uint8_t                  flag  (evidence: 0x00441C10, 0x0044CEC0)
@@ -3286,6 +3294,7 @@ struct Unknown_Fields {
     // +0xAC  void**                   items  (evidence: 0x006BB1A0) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  std::string              modelName  (evidence: 0x00564E60) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    ownedObject  (evidence: 0x0048DDA0, 0x005CF340) // CONFLICT: multiple definitions at +0xAC
+    // +0xAC  float                    paramAC  (evidence: 0x00610E00) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  uint32_t                 pending_subobject  (evidence: 0x007555B0) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    pending_subobject  (evidence: 0x0072DAD0, 0x00774E10) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  uint32_t field_0xac (read from the sub-object at self+0x158, not from self)  (evidence: 0x005B6FE0, 0x005B7040) // CONFLICT: multiple definitions at +0xAC
@@ -3332,6 +3341,7 @@ struct Unknown_Fields {
     // +0xB0  void*                    helper_0xB0  (evidence: 0x004605F0) // CONFLICT: multiple definitions at +0xB0
     // +0xB0  FILE*                    m_file  (evidence: 0x00764930) // CONFLICT: multiple definitions at +0xB0
     // +0xB0  uint8_t field_0xB0 (subobject; address only)  (evidence: 0x0074F850) // CONFLICT: multiple definitions at +0xB0
+    // +0xB0  float                    paramB0  (evidence: 0x00610E00) // CONFLICT: multiple definitions at +0xB0
     // +0xB0  uint8_t field_0xb0 (embedded sub-object; its address is passed, not read)  (evidence: 0x006A8800) // CONFLICT: multiple definitions at +0xB0
     // +0xB0  U32Buffer                slots  (evidence: 0x0043EAA0) // CONFLICT: multiple definitions at +0xB0
     // +0xB0  std::string              str_0xB0  (evidence: 0x0044F9D0) // CONFLICT: multiple definitions at +0xB0
@@ -3366,6 +3376,7 @@ struct Unknown_Fields {
     // +0xB4  uint32_t                 hMemB4  (evidence: 0x00799150) // CONFLICT: multiple definitions at +0xB4
     // +0xB4  void*                    member  (evidence: 0x006C1B10, 0x006F3160, 0x00701DF0, 0x00704B00, 0x00704D60, 0x0070AF30, 0x0072B7F0, 0x0079C3F0) // CONFLICT: multiple definitions at +0xB4
     // +0xB4  int32_t                  mode  (evidence: 0x00464780, 0x004647A0) // CONFLICT: multiple definitions at +0xB4
+    // +0xB4  float                    paramB4  (evidence: 0x00610E00) // CONFLICT: multiple definitions at +0xB4
     // +0xB4  void** entries (array of entry pointers)  (evidence: 0x00707FB0) // CONFLICT: multiple definitions at +0xB4
     // +0xB4  DWORD                    rangeMap  (evidence: 0x0043DEE0, 0x0045E570) // CONFLICT: multiple definitions at +0xB4
     // +0xB4  uint32_t                 rangeRowTable  (evidence: 0x0043DFB0) // CONFLICT: multiple definitions at +0xB4

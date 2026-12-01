@@ -4006,3 +4006,77 @@ void* __thiscall fn_00612CA0(void* self, const void* other) {
     return self;
 }
 } // namespace lift_00612CA0
+
+// [0x00610E00] sub_00610E00 (320 bytes)
+namespace lift_00610E00 {
+// Known callee 0x005B11D0: UnknownClass::getElementPtr (Returns a pointer to the 32-bit element at the given index in an inline array at offset 0x10.)
+extern uint32_t* ext_005B11D0(uintptr_t self, uint32_t index);
+// Known callee 0x0067EE80: Unknown::lookupFloatByName_0067EE80 (Looks up a named item; on a sentinel hit it parses a float via parseFloatFromString, otherwise it hex-parses the item's string and returns the bits as a float.)
+extern float ext_0067EE80(void* self, const char* name, uint32_t sentinel);
+// Known callee 0x005B5990: Unknown::copyAssign_005B5990 (Copy-assigns from another Unknown: re-selects the owned polymorphic object at +0x0C when the selector changes, copies scalar/float fields and a 28-byte string at +0x28, then swaps the owned object's state via vtable calls)
+extern void* ext_005B5990(void* self, const void* other);
+extern uint32_t mem_00A9FA54;
+extern uint32_t mem_00A9F9D8;
+extern uint32_t mem_00A9F9E4;
+extern uint32_t mem_00A9F8C4;
+extern uint32_t mem_00A9FA5C;
+extern uint32_t mem_00A9F9FC;
+extern uint32_t mem_00A9F780;
+extern uint32_t mem_00A9FA44;
+extern uint32_t mem_00A9F9EC;
+extern uint32_t mem_00A9F770;
+
+static inline const char* lift_str(uintptr_t addr) {
+    return reinterpret_cast<const char*>(addr);
+}
+
+// @name Unknown::loadFloatParams_00610E00
+// @class Unknown
+// @summary Loads four indexed floats from the inline array at self+0x08 and six named float params into self+0xA0..+0xB4, sets three flags at +0x04..+0x06, then copy-assigns the sub-object at +0x54 from self+0x08.
+// @field Unknown +0x04 uint8_t flag0
+// @field Unknown +0x05 uint8_t flag1
+// @field Unknown +0x06 uint8_t flag2
+// @field Unknown +0x08 uint8_t arrayBase
+// @field Unknown +0x54 uint8_t subObject
+// @field Unknown +0xA0 float paramA0
+// @field Unknown +0xA4 float paramA4
+// @field Unknown +0xA8 float paramA8
+// @field Unknown +0xAC float paramAC
+// @field Unknown +0xB0 float paramB0
+// @field Unknown +0xB4 float paramB4
+void fn_00610E00(void* self, void* src) {
+    uint8_t* base = reinterpret_cast<uint8_t*>(self);
+    uintptr_t arr = reinterpret_cast<uintptr_t>(base + 0x08);
+
+    auto storeF = [](uint32_t* p, float v) {
+        float tmp = v;
+        std::memcpy(p, &tmp, sizeof(float));
+    };
+
+    // Indexed floats: element 0..3 of the inline array at +0x08.
+    uint32_t* p0 = ext_005B11D0(arr, 0);
+    storeF(p0, ext_0067EE80(src, lift_str(0x00972D54), mem_00A9FA54));
+    uint32_t* p1 = ext_005B11D0(arr, 1);
+    storeF(p1, ext_0067EE80(src, lift_str(0x00972D48), mem_00A9F9D8));
+    uint32_t* p2 = ext_005B11D0(arr, 2);
+    storeF(p2, ext_0067EE80(src, lift_str(0x00972D3C), mem_00A9F9E4));
+    uint32_t* p3 = ext_005B11D0(arr, 3);
+    storeF(p3, ext_0067EE80(src, lift_str(0x00972D34), mem_00A9F8C4));
+
+    // Named float params stored directly into the object.
+    lift_field<float>(self, 0xA0) = ext_0067EE80(src, lift_str(0x00972D24), mem_00A9FA5C);
+    lift_field<float>(self, 0xA4) = ext_0067EE80(src, lift_str(0x00972D14), mem_00A9F9FC);
+    lift_field<float>(self, 0xA8) = ext_0067EE80(src, lift_str(0x00972D00), mem_00A9F780);
+    lift_field<float>(self, 0xAC) = ext_0067EE80(src, lift_str(0x00972CF0), mem_00A9FA44);
+    lift_field<float>(self, 0xB0) = ext_0067EE80(src, lift_str(0x00972CE0), mem_00A9F9EC);
+    lift_field<float>(self, 0xB4) = ext_0067EE80(src, lift_str(0x00972CD0), mem_00A9F770);
+
+    // Flags.
+    lift_field<uint8_t>(self, 0x04) = 1;
+    lift_field<uint8_t>(self, 0x05) = 1;
+    lift_field<uint8_t>(self, 0x06) = 1;
+
+    // Copy-assign sub-object at +0x54 from the array base at +0x08.
+    ext_005B5990(base + 0x54, base + 0x08);
+}
+} // namespace lift_00610E00
