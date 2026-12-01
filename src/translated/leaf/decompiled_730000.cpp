@@ -2186,3 +2186,158 @@ void __stdcall fn_00731F10(void* arg1) {
     ext_006D2160(arr1);
 }
 } // namespace lift_00731F10
+
+// [0x00731550] sub_00731550 (800 bytes)
+namespace lift_00731550 {
+// Known callee 0x006E7460: sub_006E7460 (int32 getter at +0x0)
+extern int32_t ext_006E7460(void* self);
+// Known callee 0x006BC800: Unknown::assignIfAllChildrenPass_006BC800 (assigns C string, then virtual predicate chain)
+extern uint8_t ext_006BC800(void* self, const char* s);
+// Known callee 0x006BC380: sub_006BC380 (int32 getter at +0x8)
+extern int32_t ext_006BC380(void* self);
+// Known callee 0x006BC370: sub_006BC370 (member forwarding thunk, returns subobject pointer)
+extern uint32_t ext_006BC370(void* self);
+// Known callee 0x006B99C0: sub_006B99C0 (int32 getter at +0x4)
+extern int32_t ext_006B99C0(void* self);
+// Known callee 0x006D55F0: sub_006D55F0 (int32 getter at +0x1C)
+extern int32_t ext_006D55F0(void* self);
+// Known callee 0x006E8E20: Unknown::getFirstDwordAtIndex_006E8E20
+extern uint32_t ext_006E8E20(void* self, int32_t index);
+// Known callee 0x006C9FD0: sub_006C9FD0 (int32 getter at +0x34)
+extern int32_t ext_006C9FD0(void* self);
+// Known callee 0x006E9000: Unknown::getTableEntryFirstWord_006E9000
+extern uint32_t ext_006E9000(void* self, int32_t index);
+// Known callee 0x006DBE10: Unknown::subInt64IntoArg_006DBE10 (*arg = *self - *arg; returns arg)
+extern void* ext_006DBE10(void* self, void* unused, void* arg);
+// Known callee 0x0079DAC0: Unknown::initTimeShiftAndScaleFilter_0079DAC0
+extern void* ext_0079DAC0(void* self);
+// Known callee 0x00785450: sub_00785450 (32B, unlifted; thiscall with one pointer arg)
+extern void ext_00785450(void* self, void* range);
+// Known callee 0x00785480: sub_00785480 (32B, unlifted; thiscall with one pointer arg)
+extern void ext_00785480(void* self, void* range);
+// Known callee 0x0079DCE0: sub_007928E0 (called with (this, &L) at the call site)
+extern void* ext_0079DCE0(void* self, void* out);
+// Known callee 0x006DC480: Unknown::getIndexedEntryOrAssign_006DC480
+extern int32_t ext_006DC480(void* self);
+// Known callee 0x006C9360: sub_006C9360 (int32 getter at +0x4C)
+extern int32_t ext_006C9360(void* self);
+// Known callee 0x0079DB30: sub_0079DB30 (ThunkCallVirtualSlot4OverArray clone; (this, value, flag))
+extern uint8_t ext_0079DB30(void* self, uint32_t value, uint32_t flag);
+// Known callee 0x006DBDF0: Unknown::AddInt64ToOutParam (*dst += *self; returns dst)
+extern void* ext_006DBDF0(void* self, void* unused, void* dst);
+// Known callee 0x0079DB20: sub_0079DB20 (filter destructor tail-call)
+extern void ext_0079DB20(void* self);
+// String literal passed as the final argument to ext_006BC800
+extern const char mem_00AA8CB0[];
+
+// Guest 32-bit value -> host pointer (real pointer cast).
+template <typename T>
+static inline void* gptr(T v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(v)));
+}
+
+// Calls virtual slot at guest offset +0x30 (index 12) of obj as obj->slot(a, b).
+static inline void vcall_slot12(void* obj, void* a, void* b) {
+    const uint32_t vt = lift_field<uint32_t>(obj, 0);
+    const uint32_t fn = lift_field<uint32_t>(gptr(vt), 0x30);
+    reinterpret_cast<void (*)(void*, void*, void*)>(static_cast<uintptr_t>(fn))(obj, a, b);
+}
+
+// @name Unknown::applyTimeShiftFilterRange_00731550
+// @class Unknown
+// @summary Derives a 64-bit range from self (directly, or via virtual min/max reduction over child lists), feeds it through a TimeShiftAndScaleFilter and child lists, writes the result back to self+0xE8/+0xF0, and returns true.
+// @field Unknown +0x4C uint8_t field_0x4C
+// @field Unknown +0xE8 int64_t field_0xE8
+// @field Unknown +0xF0 int64_t field_0xF0
+// @field Unknown +0x108 int64_t field_0x108
+// @field Unknown +0x110 int32_t field_0x110
+uint8_t __stdcall fn_00731550(void* owner, void* self) {
+    // Frame layout (original esp-relative slots):
+    //   0x10 = L (int64 accumulator), 0x18 = R, 0x20 = Q (range pair for virtual reduction),
+    //   0x28 / 0x30 = range [INT64_MIN+1, INT64_MAX], 0x38 / 0x40 = unused out-params,
+    //   0x48 = TimeShiftAndScaleFilter object T.
+    alignas(8) uint8_t fr[0xD0] = {};
+    lift_field<int64_t>(fr, 0x10) = 0;
+
+    const int32_t name = ext_006E7460(&lift_field<uint8_t>(self, 0x4C));
+    ext_006BC800(owner, static_cast<const char*>(gptr(name)));
+
+    if (lift_field<int32_t>(self, 0x110) == 1) {
+        lift_field<int64_t>(fr, 0x10) = lift_field<int64_t>(self, 0x108);
+    } else {
+        lift_field<int64_t>(fr, 0x18) = static_cast<int64_t>(0x7FFFFFFFFFFFFFFFULL);
+        lift_field<int64_t>(fr, 0x20) = static_cast<int64_t>(0x8000000000000001ULL);
+
+        vcall_slot12(gptr(ext_006BC380(owner)), &fr[0x18], &fr[0x20]);
+        vcall_slot12(gptr(ext_006BC370(owner)), &fr[0x18], &fr[0x20]);
+
+        const int32_t count1 = ext_006D55F0(gptr(ext_006B99C0(owner)));
+        for (int32_t i = 0; i < count1; ++i) {
+            void* const elem = gptr(ext_006E8E20(gptr(ext_006B99C0(owner)), i));
+            vcall_slot12(elem, &fr[0x18], &fr[0x20]);
+        }
+
+        const int32_t count2 = ext_006C9FD0(gptr(ext_006B99C0(owner)));
+        for (int32_t i = 0; i < count2; ++i) {
+            void* const elem = gptr(ext_006E9000(gptr(ext_006B99C0(owner)), i));
+            vcall_slot12(elem, &fr[0x18], &fr[0x20]);
+        }
+
+        void* const r = ext_006DBE10(&lift_field<uint8_t>(self, 0x108), &fr[0x38], &fr[0x18]);
+        lift_field<int64_t>(fr, 0x10) = lift_field<int64_t>(r, 0);
+    }
+
+    if (lift_field<int64_t>(fr, 0x10) != 0) {
+        uint8_t* const T = fr + 0x48;
+        ext_0079DAC0(T);
+
+        lift_field<int64_t>(fr, 0x28) = static_cast<int64_t>(0x8000000000000001ULL);
+        lift_field<int64_t>(fr, 0x30) = static_cast<int64_t>(0x7FFFFFFFFFFFFFFFULL);
+        ext_00785450(T, &fr[0x28]);
+        ext_00785480(T, &fr[0x30]);
+        ext_0079DCE0(T, &fr[0x10]);
+
+        {
+            const int32_t v1 = ext_006DC480(gptr(ext_006BC380(owner)));
+            const int32_t v2 = ext_006C9360(gptr(v1));
+            ext_0079DB30(T, static_cast<uint32_t>(v2), 1);
+        }
+
+        const int32_t n3 = lift_field<int32_t>(gptr(ext_006B99C0(owner)), 4);
+        for (int32_t i = 0; i < n3; ++i) {
+            const uint32_t arr = lift_field<uint32_t>(gptr(ext_006B99C0(owner)), 0x14);
+            const uint32_t elem = lift_field<uint32_t>(gptr(arr), 4 * i);
+            const int32_t v1 = ext_006DC480(gptr(elem));
+            const int32_t v2 = ext_006C9360(gptr(v1));
+            ext_0079DB30(T, static_cast<uint32_t>(v2), 1);
+        }
+
+        const int32_t n4 = ext_006D55F0(gptr(ext_006B99C0(owner)));
+        for (int32_t i = 0; i < n4; ++i) {
+            const uint32_t elem = ext_006E8E20(gptr(ext_006B99C0(owner)), i);
+            const int32_t v1 = ext_006DC480(gptr(elem));
+            const int32_t v2 = ext_006C9360(gptr(v1));
+            ext_0079DB30(T, static_cast<uint32_t>(v2), 1);
+        }
+
+        const int32_t n5 = ext_006C9FD0(gptr(ext_006B99C0(owner)));
+        for (int32_t i = 0; i < n5; ++i) {
+            const uint32_t elem = ext_006E9000(gptr(ext_006B99C0(owner)), i);
+            const int32_t v1 = ext_006DC480(gptr(elem));
+            const int32_t v2 = ext_006C9360(gptr(v1));
+            ext_0079DB30(T, static_cast<uint32_t>(v2), 1);
+        }
+
+        void* const d1 = ext_006DBDF0(&lift_field<uint8_t>(self, 0xE8), &fr[0x38], &fr[0x10]);
+        lift_field<int64_t>(self, 0xE8) = lift_field<int64_t>(d1, 0);
+
+        void* const d2 = ext_006DBDF0(&lift_field<uint8_t>(self, 0xF0), &fr[0x40], &fr[0x10]);
+        lift_field<int64_t>(self, 0xF0) = lift_field<int64_t>(d2, 0);
+
+        ext_0079DB20(T);
+    }
+
+    ext_006BC800(owner, mem_00AA8CB0);
+    return 1;
+}
+} // namespace lift_00731550
