@@ -250,6 +250,7 @@ struct Unknown_Fields {
     // +0x0   uint32_t                 vectorPtr  (evidence: 0x00514F70) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    vectorPtr  (evidence: 0x004B5F40, 0x004CD7E0, 0x004CD890, 0x004DB2F0, 0x004E4D90, 0x0050DFF0, 0x005C2610, 0x005CD3D0, 0x005CDD70, 0x005DE150, 0x0063B6F0, 0x0063C2A0) // CONFLICT: multiple definitions at +0x0
     // +0x0   DWORD                    vector_ptr  (evidence: 0x0063B900) // CONFLICT: multiple definitions at +0x0
+    // +0x0   float*                   verts  (evidence: 0x007F53C0) // CONFLICT: multiple definitions at +0x0
     // +0x0   DWORD                    vfptr  (evidence: 0x006B95F0, 0x006BA780) // CONFLICT: multiple definitions at +0x0
     // +0x0   std::uint32_t            vfptr  (evidence: 0x0040C050, 0x0044F9D0, 0x004545D0, 0x004555A0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 vfptr  (evidence: 0x0063F350, 0x0063F6B0, 0x0067A670, 0x006D8B10, 0x006F93E0, 0x00700210, 0x00713DC0, 0x00714ED0) // CONFLICT: multiple definitions at +0x0
@@ -358,6 +359,7 @@ struct Unknown_Fields {
     // +0x4   void*                    callback  (evidence: 0x00810C30) // CONFLICT: multiple definitions at +0x4
     // +0x4   void* self_sub_obj (self's embedded object; its vtable slot +0x14 is called)  (evidence: 0x005C1310) // CONFLICT: multiple definitions at +0x4
     // +0x4   int                      capacity  (evidence: 0x00564530) // CONFLICT: multiple definitions at +0x4
+    // +0x4   int32_t*                 cellOffsets  (evidence: 0x007F53C0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void* next (next node in chain)  (evidence: 0x006FACA0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 child  (evidence: 0x0071CA70) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    child  (evidence: 0x004857A0, 0x00528AE0, 0x0052F7D0, 0x005DA150, 0x005DA170, 0x006305A0, 0x00672380, 0x00735CD0, 0x0077FA70) // CONFLICT: multiple definitions at +0x4
@@ -1153,7 +1155,7 @@ struct Unknown_Fields {
     // +0x10  uint32_t                 rangeLast  (evidence: 0x004F0250) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t                 rangePtr  (evidence: 0x004BB8E0) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t field_0x10 (bit 16 read)  (evidence: 0x006C9F50) // CONFLICT: multiple definitions at +0x10
-    // +0x10  uint8_t*                 records  (evidence: 0x00859FC0) // CONFLICT: multiple definitions at +0x10
+    // +0x10  uint8_t*                 records  (evidence: 0x007F53C0, 0x00859FC0) // CONFLICT: multiple definitions at +0x10
     // +0x10  void*                    records  (evidence: 0x006FC200) // CONFLICT: multiple definitions at +0x10
     // +0x10  int32_t                  rectBottom  (evidence: 0x00540DD0) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t field_0x10 (on subobject returned by ext_0071E680, i.e. self+0x40)  (evidence: 0x00711D40, 0x007155B0) // CONFLICT: multiple definitions at +0x10
@@ -1208,6 +1210,7 @@ struct Unknown_Fields {
     // +0x14  void**                   arrayData  (evidence: 0x006D4930) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t                 castResult  (evidence: 0x004B76A0) // CONFLICT: multiple definitions at +0x14
     // +0x14  void*                    castResult  (evidence: 0x004B4EE0, 0x004BB6C0, 0x00517600, 0x0060ACD0) // CONFLICT: multiple definitions at +0x14
+    // +0x14  int32_t*                 cellIndices  (evidence: 0x007F53C0) // CONFLICT: multiple definitions at +0x14
     // +0x14  void*                    child14  (evidence: 0x007895C0, 0x007895F0, 0x00789620) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t                 children_begin  (evidence: 0x00507FA0, 0x00508570) // CONFLICT: multiple definitions at +0x14
     // +0x14  int32_t                  count  (evidence: 0x006FAA90, 0x006FC200, 0x007D4720) // CONFLICT: multiple definitions at +0x14
@@ -1365,6 +1368,7 @@ struct Unknown_Fields {
     // +0x18  uint8_t* field_0x18 (begin of element-pointer array)  (evidence: 0x0052F7D0) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t                 arrayBase  (evidence: 0x00729A00) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t                 begin  (evidence: 0x0043BCA0, 0x0043BFF0) // CONFLICT: multiple definitions at +0x18
+    // +0x18  int32_t                  cellCount  (evidence: 0x007F53C0) // CONFLICT: multiple definitions at +0x18
     // +0x18  void*                    chain  (evidence: 0x007839B0) // CONFLICT: multiple definitions at +0x18
     // +0x18  int32_t                  changeCount  (evidence: 0x006CABD0) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t                 children_end  (evidence: 0x00507FA0, 0x00508570) // CONFLICT: multiple definitions at +0x18

@@ -3567,3 +3567,71 @@ void fn_007F4CD0(void* self, uint32_t nodes_raw, int32_t x, int32_t n, [[maybe_u
     }
 }
 } // namespace lift_007F4CD0
+
+// [0x007F53C0] sub_007F53C0 (791 bytes)
+namespace lift_007F53C0 {
+// @name Unknown::nearestVertexWalk_007F53C0
+// @class Unknown
+// @summary Walks cell-adjacent vertices, tracking the max dot(vertex, p) above threshold t, and writes the best vertex index to *out.
+// @field Unknown +0x00 float* verts
+// @field Unknown +0x04 int32_t* cellOffsets
+// @field Unknown +0x10 uint8_t* records
+// @field Unknown +0x14 int32_t* cellIndices
+// @field Unknown +0x18 int32_t cellCount
+float fn_007F53C0(void* self, const float* p, int32_t cur0, float t, int32_t* out) {
+    const float* verts = lift_field<float*>(self, 0x00);
+    const int32_t* cellOff = lift_field<int32_t*>(self, 0x04);
+    const uint8_t* recs = lift_field<uint8_t*>(self, 0x10);
+    const int32_t* cellIdx = lift_field<int32_t*>(self, 0x14);
+    const int32_t n = lift_field<int32_t>(self, 0x18);
+
+    auto dotv = [&](int32_t v) -> float {
+        const float* e = verts + 3 * v;
+        return (e[1] * p[1] + e[0] * p[0]) + e[2] * p[2];
+    };
+
+    int32_t cur = cur0;
+    if (cur < 0 || cur >= n) {
+        cur = 0;
+    }
+
+    if (n <= -2) {
+        *out = cur;
+        return dotv(cur);
+    }
+
+    int32_t best = cur;
+    float bv = t;
+    int32_t prev = -1;
+    int32_t k = -2;
+    for (;;) {
+        if (prev == best) {
+            break;
+        }
+        if (!(bv <= t)) {
+            break;
+        }
+        prev = best;
+        const int32_t j0 = cellOff[best];
+        const int32_t cnt = cellOff[best + 1] - j0;
+        for (int32_t j = 0; j < cnt; ++j) {
+            const int32_t idx = cellIdx[j0 + j];
+            const int32_t v = lift_field<int32_t>(recs + 20 * idx, 8);
+            if (v == -1) {
+                continue;
+            }
+            const float d = dotv(v);
+            if (d > bv) {
+                bv = d;
+                best = v;
+            }
+        }
+        ++k;
+        if (!(k < n)) {
+            break;
+        }
+    }
+    *out = best;
+    return bv;
+}
+} // namespace lift_007F53C0
