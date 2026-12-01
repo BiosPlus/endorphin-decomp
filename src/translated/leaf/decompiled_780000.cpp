@@ -7484,3 +7484,151 @@ uint8_t __thiscall fn_0078A20C(void* self, const char* name, uint32_t* out_pos) 
     return ext_0078A450(self, name);
 }
 } // namespace lift_0078A20C
+
+// [0x00784E00]
+namespace lift_00784E00 {
+// @name IniFile::parseFile
+// @class IniFile
+// @summary Parses an INI file into a two-level StringMap of section names to key-value StringMaps.
+
+
+void __cdecl ext_006A7270(void);
+void* __thiscall ext_006B9D20(void* self, void* obj);
+int32_t __fastcall ext_006E7460(void* self);
+void* __cdecl ext_006A5C62(uint32_t size);
+void __thiscall ext_00782D00(void* self, uint32_t arg);
+void __thiscall ext_00782D90(void* self, const char* key, uint32_t value);
+void __thiscall ext_00782F70(void* self);
+void __thiscall ext_006B9D70(void* self);
+
+extern uintptr_t mem_009252A8; // MSVCR80!fopen
+extern uintptr_t mem_009252C0; // MSVCR80!fgets
+extern uintptr_t mem_009252DC; // MSVCR80!strchr
+extern uintptr_t mem_009252D0; // MSVCR80!strncpy
+extern uintptr_t mem_00925208; // MSVCR80!malloc
+extern uintptr_t mem_00925264; // MSVCR80!fclose
+
+using fopen_fn = void* (__cdecl*)(const char*, const char*);
+using fgets_fn = char* (__cdecl*)(char*, int, void*);
+using strchr_fn = char* (__cdecl*)(const char*, int);
+using strncpy_fn = char* (__cdecl*)(char*, const char*, size_t);
+using malloc_fn = void* (__cdecl*)(size_t);
+using fclose_fn = int (__cdecl*)(void*);
+
+extern void __thiscall fn_00784E00(void* self, void* map) {
+    ext_006A7270();
+    uint8_t local_obj[16];
+    ext_006B9D20(local_obj, self);
+
+    const char* path = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(local_obj)));
+    auto p_fopen = reinterpret_cast<fopen_fn>(mem_009252A8);
+    void* fp = p_fopen(path, reinterpret_cast<const char*>(0x00AAE64C));
+    if (fp == nullptr) {
+        ext_006B9D70(local_obj);
+        return;
+    }
+
+    auto p_fgets = reinterpret_cast<fgets_fn>(mem_009252C0);
+    auto p_strchr = reinterpret_cast<strchr_fn>(mem_009252DC);
+    auto p_strncpy = reinterpret_cast<strncpy_fn>(mem_009252D0);
+    auto p_malloc = reinterpret_cast<malloc_fn>(mem_00925208);
+    auto p_fclose = reinterpret_cast<fclose_fn>(mem_00925264);
+
+    char line[0x1000];
+    char sec_name[0x1000];
+    char key_buf[0x1000];
+    char val_buf[0x1000];
+    void* section = nullptr;
+
+    while (p_fgets(line, 0x1000, fp) != nullptr) {
+        char* semi = p_strchr(line, ';');
+        if (semi != nullptr) {
+            *semi = '\0';
+        }
+
+        char* p = line;
+        while (*p != '\0' && (*p == ' ' || *p == '\t' || *p == '\n' || *p == '\r')) {
+            ++p;
+        }
+        if (*p == '\0') {
+            continue;
+        }
+
+        char* open_br = p_strchr(line, '[');
+        char* close_br = p_strchr(line, ']');
+        if (open_br != nullptr && close_br != nullptr && close_br > open_br) {
+            size_t len = static_cast<size_t>(close_br - open_br);
+            p_strncpy(sec_name, open_br + 1, len);
+            sec_name[len - 1] = '\0';
+
+            void* raw = ext_006A5C62(0x14);
+            if (raw != nullptr) {
+                ext_00782D00(raw, 0x14);
+                section = raw;
+            } else {
+                section = nullptr;
+            }
+
+            if (section != nullptr) {
+                ext_00782D90(map, sec_name, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(section)));
+                ext_00782F70(map);
+            }
+            continue;
+        }
+
+        if (section == nullptr) {
+            continue;
+        }
+
+        char* eq_start = line;
+        while (*eq_start != '\0' && static_cast<int8_t>(*eq_start) <= ' ') {
+            ++eq_start;
+        }
+
+        char* eq = p_strchr(eq_start, '=');
+        if (eq == nullptr) {
+            continue;
+        }
+
+        size_t raw_klen = static_cast<size_t>(eq - eq_start);
+        p_strncpy(key_buf, eq_start, raw_klen);
+        key_buf[raw_klen] = '\0';
+
+        char* k = key_buf;
+        while (*k != '\0' && (static_cast<int8_t>(*k) <= ' ' || *k == '=')) {
+            ++k;
+        }
+        if (k != key_buf) {
+            std::memmove(key_buf, k, std::strlen(k) + 1);
+        }
+
+        char* v = eq;
+        while (*v != '\0' && (static_cast<int8_t>(*v) <= ' ' || *v == '=')) {
+            ++v;
+        }
+        std::strcpy(val_buf, v);
+
+        size_t klen = std::strlen(key_buf);
+        while (klen > 0 && static_cast<int8_t>(key_buf[klen - 1]) <= ' ') {
+            --klen;
+        }
+        key_buf[klen] = '\0';
+
+        size_t vlen = std::strlen(val_buf);
+        while (vlen > 0 && static_cast<int8_t>(val_buf[vlen - 1]) <= ' ') {
+            --vlen;
+        }
+        val_buf[vlen] = '\0';
+
+        char* val_copy = static_cast<char*>(p_malloc(vlen + 1));
+        if (val_copy != nullptr) {
+            ext_00782D90(section, key_buf, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(val_copy)));
+            ext_00782F70(section);
+            std::strcpy(val_copy, val_buf);
+        }
+    }
+
+    p_fclose(fp);
+    ext_006B9D70(local_obj);
+}
+} // namespace lift_00784E00
