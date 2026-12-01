@@ -8045,3 +8045,28 @@ void* __thiscall fn_0071D630(void* self, void* other) {
     return self;
 }
 } // namespace lift_0071D630
+
+// [0x00712910]
+namespace lift_00712910 {
+// @name Node::cleanupEntries
+// @class Node
+// @summary Invokes virtual method at vtable+0xD0, then disconnects or releases matching entries based on flag bit 0 at +0x34.
+// @field Node +0x00 void** vtable
+// @field Node +0x34 uint8_t flags
+
+
+void __thiscall ext_006FBC90(void* self);
+void __thiscall ext_006FBCE0(void* self);
+
+void __thiscall sub_00712910(void* self) {
+    void** vtable = *reinterpret_cast<void***>(self);
+    auto vfn = reinterpret_cast<void(__thiscall*)(void*)>(vtable[0xD0 / sizeof(void*)]);
+    vfn(self);
+
+    if (lift_field<uint8_t>(self, 0x34) & 0x1) {
+        ext_006FBC90(self);
+    } else {
+        ext_006FBCE0(self);
+    }
+}
+} // namespace lift_00712910
