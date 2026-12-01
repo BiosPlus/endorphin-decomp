@@ -8591,3 +8591,38 @@ void __thiscall fn_00469000(void* self, const void* a, uint32_t b) {
     ext_004AEC10(child, value, a, b);
 }
 } // namespace lift_00469000
+
+// [0x00469A80] sub_00469A80 (58 bytes)
+namespace lift_00469A80 {
+// Known callee 0x004AF4D0: Unknown::forwardSelectionWithTemps_004AF4D0 (Builds a temp vector-like object and two triples, calls sub_004B07E0 on the member at +4 with them, then frees the temp buffer.)
+extern void ext_004AF4D0(void* self, uint32_t arg1, uint32_t arg2);
+extern uint32_t mem_00925134; // MSVCR80!_invalid_parameter_noinfo (IAT slot)
+
+// @name Unknown::forwardSelectedFieldsTo_00469A80
+// @class Unknown
+// @summary If flag at +0x10 is set, forwards the member at +0x2c with fields +0x24 and the first element's +0x1c to ext_004AF4D0, after a bounds check on the vector at +0x54/+0x58.
+// @field Unknown +0x10 uint8_t flag
+// @field Unknown +0x24 uint32_t selectionArg
+// @field Unknown +0x2c void* selectionTarget
+// @field Unknown +0x54 uint8_t* vecBegin
+// @field Unknown +0x58 uint8_t* vecEnd
+void fn_00469A80(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+    if (lift_field<uint8_t>(base, 0x10) == 0) {
+        return;
+    }
+
+    uint8_t* vecBegin = lift_field<uint8_t*>(base, 0x54);
+    uint32_t selectionArg = lift_field<uint32_t>(base, 0x24);
+    if (vecBegin == nullptr ||
+        ((lift_field<uint8_t*>(base, 0x58) - vecBegin) >> 2) <= 7) {
+        auto invalid_param = reinterpret_cast<void(__cdecl*)()>(mem_00925134);
+        invalid_param();
+    }
+
+    uint8_t* firstElem = lift_field<uint8_t*>(base, 0x54);
+    uint32_t elemArg = lift_field<uint32_t>(firstElem, 0x1c);
+    void* target = lift_field<void*>(base, 0x2c);
+    ext_004AF4D0(target, elemArg, selectionArg);
+}
+} // namespace lift_00469A80
