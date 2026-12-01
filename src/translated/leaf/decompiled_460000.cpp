@@ -8858,3 +8858,180 @@ void fn_00464370(void* self) {
     ext_004026E0(&vec);
 }
 } // namespace lift_00464370
+
+// [0x00461960] sub_00461960 (782 bytes)
+namespace lift_00461960 {
+// Known callee 0x006A687A: thunk_MFC80_ord_313 (IAT jump thunk forwarding to MFC80!ord_313.)
+extern std::uintptr_t ext_006A687A(...);
+// Known callee 0x006A6874: thunk_MFC80_ord_421 (IAT jump thunk forwarding to MFC80!ord_421.)
+extern std::uintptr_t ext_006A6874(...);
+// Known callee 0x006A686E: thunk_MFC80_ord_2805 (IAT jump thunk forwarding to MFC80!ord_2805.)
+extern std::uintptr_t ext_006A686E(...);
+// Known callee 0x006A6868: thunk_MFC80_ord_5107 (IAT jump thunk forwarding to MFC80!ord_5107.)
+extern std::uintptr_t ext_006A6868(...);
+// Known callee 0x006A6862: thunk_MFC80_ord_655 (IAT jump thunk forwarding to MFC80!ord_655.)
+extern std::uintptr_t ext_006A6862(...);
+// Known callee 0x006A6844: thunk_MFC80_ord_1198 (IAT jump thunk forwarding to MFC80!ord_1198.)
+extern std::uintptr_t ext_006A6844(...);
+// Known callee 0x006A685C: thunk_MFC80_ord_996 (IAT jump thunk forwarding to MFC80!ord_996.)
+extern std::uintptr_t ext_006A685C(...);
+// Known callee 0x006A6856: thunk_MFC80_ord_5662 (IAT jump thunk forwarding to MFC80!ord_5662.)
+extern std::uintptr_t ext_006A6856(...);
+// Known callee 0x006A6850: thunk_MFC80_ord_2174 (IAT jump thunk forwarding to MFC80!ord_2174.)
+extern std::uintptr_t ext_006A6850(...);
+// Known callee 0x006A684A: thunk_MFC80_ord_5287 (IAT jump thunk forwarding to MFC80!ord_5287.)
+extern std::uintptr_t ext_006A684A(...);
+// Known callee 0x00679C60: sub_00679C60 (Calls the static-object initializer 0x00679BE0 and then passes its result as `this` to 0x00679A60.)
+extern void* ext_00679C60(...);
+extern int mem_00924FE8;
+extern int mem_00924FF0;
+extern int mem_00924FD4;
+extern int mem_00924FF4;
+extern int mem_009242F0;
+extern int mem_0092431C;
+extern int mem_00924300;
+extern int mem_009242F4;
+extern int mem_009242FC;
+extern int mem_00924410;
+extern int mem_00924FF8;
+extern int mem_00924FE0;
+extern int mem_00924FD8;
+extern int mem_00924ED0;
+
+namespace lift_00461960 {
+
+// Calls an IAT slot whose current value is the target address.
+template <typename R, typename... A>
+inline R callSlot(const int& slot, A... args) {
+    return reinterpret_cast<R (*)(A...)>(static_cast<std::uintptr_t>(slot))(args...);
+}
+
+// Reads vtable entry at the given byte offset of an object's vtable.
+inline void* vtableSlot(void* obj, std::size_t byteOffset) {
+    void** vt = *static_cast<void***>(obj);
+    return vt[byteOffset / sizeof(void*)];
+}
+
+// Opaque 0x1C-byte MSVC std::string storage used as a frame temporary.
+struct StrBlob {
+    alignas(8) std::uint8_t bytes[0x1C];
+};
+
+} // namespace lift_00461960
+
+// @name Unknown::assignStringsAndDispatch_00461960
+// @class Unknown
+// @summary Builds std::string temporaries from its string arguments, calls MFC80 helpers, dispatches via vtable slots 0x54/0x5C/0x60, and returns true only on the 0xC8 path.
+// @field Unknown +0x00 void* vtable
+bool fn_00461960(void* self, void* a1, void* a2, void* a3, void* a4, void* a5) {
+    using namespace lift_00461960;
+
+    StrBlob s28{};          // [ebp-0x28] MFC-ish object (ctor 313, dtor 1198)
+    StrBlob s58{};          // [ebp-0x58] std::string
+    StrBlob s3c{};          // [ebp-0x3C] MFC-ish object (421/2805/5107/655)
+    StrBlob s18{};          // [ebp-0x18] MFC-ish object
+    StrBlob s74{};          // [ebp-0x74] std::string temporary
+    StrBlob s14{};          // [ebp-0x14] MFC-ish object (304/2902/876/578)
+    std::uint32_t f1c = 0;  // [ebp-0x1C]
+    int state = 0;          // [ebp-0x04] unwind state bookkeeping
+
+    // Shared tail: destroy s14/s3c/s58, then s28, return the given result.
+    auto cleanupAndReturn = [&](bool withS14) -> bool {
+        if (withS14) {
+            callSlot<void>(mem_009242F4, &s14);
+        }
+        state = 2;
+        ext_006A6862(&s3c);
+        state = 1;
+        callSlot<void>(mem_00924FF4, &s58);
+        state = -1;
+        ext_006A6844(&s28);
+        return false;
+    };
+
+    ext_006A687A(&s28);
+    state = 1;
+    callSlot<void>(mem_00924FE8, &s58);
+    state = 2;
+    ext_006A6874(&s3c, 0u, 1u, 0u, 0u, 0u, 0u);
+
+    state = 3;
+    auto cs1 = callSlot<const char*>(mem_00924FF0, a1);
+    auto esi = ext_006A686E(&s3c, cs1, 0x84000000u, a2, 0u, 0u);
+    auto cs3 = callSlot<const char*>(mem_00924FF0, a3);
+    esi = ext_006A6868(esi, 0u, cs3, 0u, 1u, 0u, 0u, 0x20000000u);
+    void* obj = reinterpret_cast<void*>(esi);
+
+    if (esi == 0) {
+        // 0x461A00: default path, build "lit" into s58 and assign to a5.
+        callSlot<void>(mem_00924FD4, &s58, reinterpret_cast<const char*>(0x0093895Cu));
+        auto cs58 = callSlot<const char*>(mem_00924FF0, &s58);
+        callSlot<void>(mem_00924FD4, a5, cs58);
+        return cleanupAndReturn(false);
+    }
+
+    // 0x461A5B: esi != 0 path.
+    auto cs4 = callSlot<const char*>(mem_00924FF0, a4);
+    callSlot<void>(mem_009242F0, &s14, cs4);
+    state = 4;
+    ext_006A685C(esi, reinterpret_cast<void*>(0x00938928u), 0x10000000u, static_cast<std::uintptr_t>(-1));
+    auto r2902 = callSlot<std::uint32_t>(mem_0092431C, &s14, 8u, 1u);
+    ext_006A6856(esi, r2902);
+    auto r876 = callSlot<std::uint32_t>(mem_00924300, &s14);
+    reinterpret_cast<void (*)(void*, std::uint32_t)>(vtableSlot(obj, 0x5C))(obj, r876);
+    ext_006A6850(esi, 0u, 0u, 1u);
+    if (ext_006A684A(esi, &f1c) == 0) {
+        // 0x461ACD: f1c path with null result, assign a5 and cleanup.
+        callSlot<void>(mem_00924FD4, &s58, reinterpret_cast<const char*>(0x0093895Cu));
+        auto cs58 = callSlot<const char*>(mem_00924FF0, &s58);
+        callSlot<void>(mem_00924FD4, a5, cs58);
+        return cleanupAndReturn(true);
+    }
+
+    if (f1c != 0xC8u) {
+        // 0x461B21: ord_310 on the a1 slot, ord_2322 format, vtable 0x54 call.
+        callSlot<std::uint32_t>(mem_009242FC, &a1);
+        state = 5;
+        callSlot<std::uint32_t>(mem_00924410, &a1, 0x00929F48u, f1c);
+        reinterpret_cast<void (*)(void*)>(vtableSlot(obj, 0x54))(obj);
+        callSlot<void>(mem_00924FD4, &s58, reinterpret_cast<const char*>(0x0093895Cu));
+        auto cs58 = callSlot<const char*>(mem_00924FF0, &s58);
+        callSlot<void>(mem_00924FD4, a5, cs58);
+        callSlot<void>(mem_009242F4, &a1);
+        return cleanupAndReturn(true);
+    }
+
+    // 0x461B7C: f1c == 0xC8 path. Copies a1 and appends a3/lit/a4, then calls sub_00679C60.
+    callSlot<std::uint32_t>(mem_009242FC, &s18);
+    state = 6;
+    bool bl = true;
+    while (bl) {
+        auto got = reinterpret_cast<std::uint32_t (*)(void*, void*)>(vtableSlot(obj, 0x60))(obj, &s18);
+        bl = got != 0;
+        if (!bl) {
+            break;
+        }
+        auto cs18 = callSlot<std::uint32_t>(mem_00924300, &s18);
+        callSlot<void>(mem_00924FF8, a5, cs18);
+    }
+
+    callSlot<void>(mem_00924FE0, &s74, a1);
+    state = 7;
+    callSlot<void>(mem_00924FD8, &s74, a3);
+    callSlot<void>(mem_00924ED0, &s74, reinterpret_cast<const char*>(0x0092B4A4u));
+    callSlot<void>(mem_00924FD8, &s74, a4);
+    auto cs74 = callSlot<const char*>(mem_00924FF0, &s74);
+    ext_00679C60(cs74);
+    state = 6;
+    callSlot<void>(mem_00924FF4, &s74);
+    callSlot<void>(mem_009242F4, &s18);
+    callSlot<void>(mem_009242F4, &s14);
+    state = 2;
+    ext_006A6862(&s3c);
+    state = 1;
+    callSlot<void>(mem_00924FF4, &s58);
+    state = -1;
+    ext_006A6844(&s28);
+    return true;
+}
+} // namespace lift_00461960
