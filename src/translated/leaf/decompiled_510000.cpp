@@ -2586,11 +2586,11 @@ void fn_005192B0(uint32_t* first, uint32_t* last, int32_t depth, uint32_t pred) 
 }
 } // namespace lift_005192B0
 
-// [0x00510050] partition helper: writes the two equal-range bounds into out[0] and out[1].
 namespace lift_00510920 {
 // @name IntrosortRange
 // @summary Recursive introsort over [first,last): partitions, recurses on the smaller side, falls back to heap sort at depth 0, and finishes ranges of <=32 elements with insertion sort.
 
+// 0x00510050 partition helper: writes the two equal-range bounds into out[0] and out[1].
 extern void ext_00510050(uint32_t** out, uint32_t* first, uint32_t* last, uint32_t pred);
 // [0x0050FF20] heap sort helper (last two args are always 0 at this call site).
 extern void ext_0050FF20(uint32_t* first, uint32_t* last, uint32_t pred, int32_t zero_a, int32_t zero_b);
@@ -5638,3 +5638,116 @@ uint32_t sub_00510440(uint32_t out_pair, uint32_t first, uint32_t last, uint32_t
     return out_pair;
 }
 } // namespace lift_00510440
+
+// [0x00510050]
+namespace lift_00510050 {
+// @name partitionByKey0x20Desc
+// @summary Three-way partitions a pointer range [first, last) around a median pivot in descending order by double key at +0x20
+// @field Element +0x20 double field_0x20
+
+
+extern void ext_0050FE70(uint32_t first, uint32_t mid, uint32_t last_minus_4, uint32_t pred);
+
+static inline double get_key_00510050(uint32_t ptr_addr) {
+    uint32_t obj = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(ptr_addr));
+    return *reinterpret_cast<double*>(static_cast<uintptr_t>(obj + 0x20));
+}
+
+static inline void swap_ptrs_00510050(uint32_t a, uint32_t b) {
+    uint32_t* pa = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(a));
+    uint32_t* pb = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(b));
+    uint32_t tmp = *pa;
+    *pa = *pb;
+    *pb = tmp;
+}
+
+uint32_t sub_00510050(uint32_t out_pair, uint32_t first, uint32_t last, uint32_t pred) {
+    int32_t diff = static_cast<int32_t>(last - first) >> 2;
+    uint32_t edi = first + static_cast<uint32_t>((diff / 2) * 4);
+
+    ext_0050FE70(first, edi, last - 4, pred);
+
+    uint32_t esi = edi + 4;
+    while (first < edi) {
+        double k_edi = get_key_00510050(edi);
+        double k_prev = get_key_00510050(edi - 4);
+        if (k_edi < k_prev || k_prev < k_edi) {
+            break;
+        }
+        edi -= 4;
+    }
+
+    while (esi < last) {
+        double k_edi = get_key_00510050(edi);
+        double k_esi = get_key_00510050(esi);
+        if (k_edi < k_esi || k_esi < k_edi) {
+            break;
+        }
+        esi += 4;
+    }
+
+    uint32_t ebp = edi;
+    uint32_t ecx = esi;
+
+    for (;;) {
+        while (ecx < last) {
+            double k_ecx = get_key_00510050(ecx);
+            double k_edi = get_key_00510050(edi);
+            if (k_ecx < k_edi) {
+                ecx += 4;
+            } else if (k_edi < k_ecx) {
+                break;
+            } else {
+                swap_ptrs_00510050(esi, ecx);
+                esi += 4;
+                ecx += 4;
+            }
+        }
+
+        while (first < ebp) {
+            double k_edi = get_key_00510050(edi);
+            double k_prev = get_key_00510050(ebp - 4);
+            if (k_edi < k_prev) {
+                ebp -= 4;
+            } else if (k_prev < k_edi) {
+                break;
+            } else {
+                edi -= 4;
+                swap_ptrs_00510050(edi, ebp - 4);
+                ebp -= 4;
+            }
+        }
+
+        if (ebp == first) {
+            if (ecx == last) {
+                break;
+            }
+            if (esi != ecx) {
+                swap_ptrs_00510050(esi, ecx);
+            }
+            swap_ptrs_00510050(ecx, edi);
+            esi += 4;
+            edi += 4;
+            ecx += 4;
+        } else {
+            ebp -= 4;
+            if (ecx == last) {
+                edi -= 4;
+                if (ebp != edi) {
+                    swap_ptrs_00510050(edi, ebp);
+                }
+                esi -= 4;
+                swap_ptrs_00510050(edi, esi);
+            } else {
+                swap_ptrs_00510050(ecx, ebp);
+                ecx += 4;
+            }
+        }
+    }
+
+    uint32_t* out = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(out_pair));
+    out[0] = edi;
+    out[1] = esi;
+    return out_pair;
+}
+} // namespace lift_00510050
