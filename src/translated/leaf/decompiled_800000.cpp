@@ -4509,3 +4509,100 @@ void __thiscall fn_00802600(void* self, int32_t n, void* allocator, uint32_t tag
     lift_field<uint32_t>(self, 0x4C) = alloc(alignedVecBytes, &mem_0099EEC0);
 }
 } // namespace lift_00802600
+
+// [0x00806E30]
+namespace lift_00806E30 {
+// @name BitStreamCtx::writeBytes
+// @class BitStreamCtx
+// @summary Writes a byte range to a bit-stream context, handling unaligned head/tail bytes via read-modify-write and 8-byte aligned bulk transfers.
+// @field BitStreamCtx +0x4c uint8_t flags
+
+
+extern uint16_t ext_008070E0(uint16_t op, uint8_t* ctx, uint16_t width, uint32_t bits, uint32_t param);
+extern void ext_0080A800(uint32_t fmt, uint32_t arg1);
+extern uint32_t ext_0080B060(uint32_t arg);
+extern void* ext_0080B590(void* dst, const void* src, size_t n);
+
+uint32_t fn_00806E30(uint8_t* ctx, uint32_t offset, uint32_t size, const uint8_t* src) {
+    if (size == 0) {
+        return 0;
+    }
+
+    uint8_t local_buf[8];
+    bool flag = (lift_field<uint8_t>(ctx, 0x4c) & 1) != 0;
+    uint16_t read_op = flag ? 0x17 : 0x24;
+    uint16_t write_op = flag ? 0x18 : 0x25;
+
+    if (offset & 1) {
+        uint16_t word_off = static_cast<uint16_t>((offset - 1) >> 1);
+        uint16_t err = ext_008070E0(read_op, ctx, word_off, 2, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(local_buf)));
+        if (err != 0) {
+            ext_0080A800(0xab4240, err);
+            return ext_0080B060(err);
+        }
+        local_buf[1] = *src;
+        err = ext_008070E0(write_op, ctx, word_off, 2, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(local_buf)));
+        if (err != 0) {
+            ext_0080A800(0xab4270, err);
+            return ext_0080B060(err);
+        }
+        src++;
+        offset++;
+        size--;
+    }
+
+    if (size > 1) {
+        uint32_t rem8 = size & 7;
+        if (rem8 == 0) {
+            uint32_t even_size = size & ~1u;
+            uint16_t err = ext_008070E0(write_op, ctx, static_cast<uint16_t>(offset >> 1), even_size, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(src)));
+            if (err != 0) {
+                ext_0080A800(0xab4300, err);
+                return ext_0080B060(err);
+            }
+            src += even_size;
+            offset += even_size;
+            size &= 1u;
+        } else {
+            uint32_t bulk = size & ~7u;
+            uint16_t err = ext_008070E0(write_op, ctx, static_cast<uint16_t>(offset >> 1), bulk, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(src)));
+            if (err != 0) {
+                ext_0080A800(0xab42a0, err);
+                return ext_0080B060(err);
+            }
+            src += bulk;
+            offset += bulk;
+            size = rem8;
+            if (size > 1) {
+                uint32_t even_rem = size & ~1u;
+                ext_0080B590(local_buf, src, even_rem);
+                err = ext_008070E0(write_op, ctx, static_cast<uint16_t>(offset >> 1), even_rem, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(local_buf)));
+                if (err != 0) {
+                    ext_0080A800(0xab42d0, err);
+                    return ext_0080B060(err);
+                }
+                src += even_rem;
+                offset += even_rem;
+                size &= 1u;
+            }
+        }
+    }
+
+    if (size & 1) {
+        uint16_t word_off = static_cast<uint16_t>(offset >> 1);
+        uint16_t err = ext_008070E0(read_op, ctx, word_off, 2, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(local_buf)));
+        if (err != 0) {
+            ext_0080A800(0xab4330, err);
+            return ext_0080B060(err);
+        }
+        local_buf[0] = *src;
+        err = ext_008070E0(write_op, ctx, word_off, 2, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(local_buf)));
+        if (err != 0) {
+            ext_0080A800(0xab4360, err);
+            return ext_0080B060(err);
+        }
+    }
+
+    return 0;
+}
+} // namespace lift_00806E30
