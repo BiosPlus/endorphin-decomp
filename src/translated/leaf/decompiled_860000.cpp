@@ -6395,3 +6395,85 @@ void fn_0086EE60(const void* scalar_ptr, const void* base_pt, void* out_pt, cons
     }
 }
 } // namespace lift_0086EE60
+
+// [0x0086E430]
+namespace lift_0086E430 {
+// @name generateDHParameters
+// @summary Generates a prime p, subgroup prime q, and generator g = 2^((p-1)/q) mod p, writing p and g as big-endian bytes.
+// @field DHParams +0x00 uint8_t* p_buf
+// @field DHParams +0x04 uint32_t p_len
+// @field DHParams +0x08 uint8_t* g_buf
+// @field DHParams +0x0c uint32_t g_len
+
+extern void __cdecl ext_00869F50(uint32_t* bitset, uint32_t bitIndex, uint32_t wordCount);
+extern void __cdecl ext_0086AF30(uint32_t* dst, const uint32_t* src, uint32_t count);
+extern void __cdecl ext_00869F30(uint32_t* dst, uint32_t count);
+extern uint32_t __cdecl ext_00869F90(uint32_t* dst, const uint32_t* src1, const uint32_t* src2, uint32_t count);
+extern uint32_t __cdecl ext_0086AF80(uint32_t* dst, const uint32_t* a, const uint32_t* b, uint32_t count);
+extern int __cdecl ext_00870040(uint32_t* out, const uint32_t* min_val, const uint32_t* max_val, const uint32_t* mod_val, uint32_t n, uint32_t rng_arg);
+extern uint32_t __cdecl ext_0086A1E0(uint32_t* dst, const uint32_t* src, uint32_t shift, uint32_t count);
+extern void __cdecl ext_0086A2B0(uint32_t* q, uint32_t* r, const uint32_t* u, uint32_t u_len, const uint32_t* v, uint32_t v_len);
+extern void __cdecl ext_0086A8A0(uint32_t* out, const uint32_t* a, const uint32_t* e, uint32_t e_len, const uint32_t* m, uint32_t n);
+extern void __cdecl ext_00869EC0(uint8_t* dst, int32_t dst_len, const uint32_t* src, uint32_t src_count);
+
+struct DHParams {
+    uint8_t* p_buf;
+    uint32_t p_len;
+    uint8_t* g_buf;
+    uint32_t g_len;
+};
+
+int __cdecl fn_0086E430(DHParams* out, uint32_t p_bits, uint32_t q_bits, uint32_t unused1, uint32_t unused2, uint32_t rng_arg) {
+    (void)unused1;
+    (void)unused2;
+
+    uint32_t tmp[65];
+    uint32_t min_val[65];
+    uint32_t max_val[65];
+    uint32_t g[65];
+    uint32_t p[65];
+    uint32_t q[65];
+
+    uint32_t n = (p_bits + 31) >> 5;
+
+    ext_00869F50(min_val, q_bits - 1, n);
+    ext_0086AF30(max_val, min_val, n);
+    ext_00869F30(tmp, n);
+    tmp[0] = 1;
+    ext_00869F90(tmp, min_val, tmp, n);
+    ext_0086AF80(max_val, max_val, tmp, n);
+
+    ext_00869F30(tmp, n);
+    tmp[0] = 2;
+    int err = ext_00870040(q, min_val, max_val, tmp, n, rng_arg);
+    if (err != 0) {
+        return err;
+    }
+
+    ext_00869F50(min_val, p_bits - 1, n);
+    ext_0086AF30(max_val, min_val, n);
+    ext_00869F30(tmp, n);
+    tmp[0] = 1;
+    ext_00869F90(tmp, min_val, tmp, n);
+    ext_0086AF80(max_val, max_val, tmp, n);
+
+    ext_0086A1E0(tmp, q, 1, n);
+    err = ext_00870040(p, min_val, max_val, tmp, n, rng_arg);
+    if (err != 0) {
+        return err;
+    }
+
+    ext_00869F30(g, n);
+    g[0] = 2;
+    ext_0086A2B0(min_val, max_val, p, n, q, n);
+    ext_0086A8A0(g, g, min_val, n, p, n);
+
+    uint32_t p_bytes = (p_bits + 7) >> 3;
+    out->p_len = p_bytes;
+    out->g_len = p_bytes;
+    ext_00869EC0(out->p_buf, static_cast<int32_t>(p_bytes), p, n);
+    ext_00869EC0(out->g_buf, static_cast<int32_t>(out->g_len), g, n);
+
+    return 0;
+}
+} // namespace lift_0086E430
