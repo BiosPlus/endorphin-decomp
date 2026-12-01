@@ -10635,3 +10635,40 @@ void __cdecl fn_007B7130(void* chunk) {
     lift_field<void*>(chunk, 0x0C) = nullptr;
 }
 } // namespace lift_007B7130
+
+// [0x007B3CB0] sub_007B3CB0 (64 bytes)
+namespace lift_007B3CB0 {
+extern void ext_007B2C20(void** slot);
+extern void* ext_007B3380(void* chunk);
+extern uint8_t mem_00B61218;
+extern uint8_t mem_00B61219;
+
+// @name alloc3dsChunkIntoSlot
+// @summary Ensures a 0x1C-byte chunk slot is allocated via ext_007B2C20, stores value at its first dword, and allocates chunk data via ext_007B3380 unless gated by globals.
+void* fn_007B3CB0(void** slot, uint32_t value) {
+    ext_007B2C20(slot);
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+        return nullptr;
+    }
+    lift_field<uint32_t>(*slot, 0) = value;
+    return ext_007B3380(*slot);
+}
+} // namespace lift_007B3CB0
+
+// [0x007B2530]
+namespace lift_007B2530 {
+extern void ext_007B2C20(void** slot);
+extern void* ext_007B3380(void* node);
+extern void ext_007B2E50(void* list, void* node);
+
+// @name insert3dsNodeB030
+// @summary Allocates a 0xB030 3DS chunk node, initializes its data word to 0xFFFF, and inserts it into a sorted list.
+void fn_007B2530(void* list) {
+    void* node = nullptr;
+    ext_007B2C20(&node);
+    *reinterpret_cast<uint32_t*>(node) = 0xB030;
+    void* data = ext_007B3380(node);
+    *reinterpret_cast<uint16_t*>(data) = 0xFFFF;
+    ext_007B2E50(list, node);
+}
+} // namespace lift_007B2530
