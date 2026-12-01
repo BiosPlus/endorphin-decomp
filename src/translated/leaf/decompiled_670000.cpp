@@ -10147,3 +10147,18 @@ void __cdecl fn_00675DD0(void* arg0, void* arg1, void* arg2) {
     reinterpret_cast<StringDtorFn>(mem_00924FF4)(&temp_str3);
 }
 } // namespace lift_00675DD0
+
+// [0x0067BE70]
+namespace lift_0067BE70 {
+extern void __thiscall ext_00694A70(void* self, int a1, uint32_t a2);
+extern void __thiscall ext_00694880(void* self, void* a1);
+
+// @name Unknown::buildIdentityAndCommit_0067BE70
+// @class Unknown
+// @summary Builds a 3x3 identity float matrix on the stack, calls ext_00694A70 on it with (0, arg), then ext_00694880 with this.
+void __thiscall sub_0067BE70(void* self, uint32_t arg) {
+    float m[9] = {1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f};
+    ext_00694A70(m, 0, arg);
+    ext_00694880(m, self);
+}
+} // namespace lift_0067BE70
