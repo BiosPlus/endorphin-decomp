@@ -11111,3 +11111,40 @@ void fn_005757F0(void* self, void* node, float* out_matrix) {
     ext_006A6D5C(pos_strs, 0x1C, 3, reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00924FF4)));
 }
 } // namespace lift_005757F0
+
+// [0x00577390]
+namespace lift_00577390 {
+// @name Unknown::exportFrameHeaderAndTransforms
+// @class Unknown
+// @summary Writes a frame record header (byte size, frame index, and frame value) to an output stream and recursively exports node transforms starting from an identity matrix.
+// @field Unknown +0x49c uint16_t[] field_0x49c
+
+struct Mat4_00576870 {
+    float m[16];
+};
+
+extern void* (__thiscall *mem_00925094)(void* stream, const char* data, int32_t count);
+extern void __cdecl ext_00480920();
+extern void __thiscall ext_00576870(void* self, void* outStream, int32_t frameIndex, void* node, Mat4_00576870 parentMat);
+
+void __thiscall fn_00577390(void* self, void* outStream, int32_t frameIndex, void* node, uint32_t frameValue) {
+    uint16_t frameIdx16 = static_cast<uint16_t>(frameIndex);
+    uint16_t nodeCount = *reinterpret_cast<const uint16_t*>(
+        reinterpret_cast<const char*>(self) + 2 * frameIndex + 0x49c);
+    uint16_t recordSize = static_cast<uint16_t>(nodeCount * 8 + 6);
+
+    mem_00925094(outStream, reinterpret_cast<const char*>(&recordSize), 2);
+    mem_00925094(outStream, reinterpret_cast<const char*>(&frameIdx16), 2);
+    mem_00925094(outStream, reinterpret_cast<const char*>(&frameValue), 4);
+
+    Mat4_00576870 identityMat = {
+        1.0f, 0.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f, 0.0f,
+        0.0f, 0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 0.0f, 1.0f
+    };
+
+    ext_00480920();
+    ext_00576870(self, outStream, frameIndex, node, identityMat);
+}
+} // namespace lift_00577390
