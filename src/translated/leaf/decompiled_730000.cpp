@@ -2426,3 +2426,75 @@ bool fn_0073AA20(void* self, void* arg) {
     return true;
 }
 } // namespace lift_0073AA20
+
+// [0x007355B0]
+namespace lift_007355B0 {
+extern int32_t __fastcall ext_006BC7E0(void* self);
+extern bool __thiscall ext_00726770(void* self, uint32_t key);
+extern bool __thiscall ext_00726860(void* self);
+extern int32_t __fastcall ext_006E7F90(void* self);
+extern uint32_t __thiscall ext_00726AA0(void* self, uint32_t key, uint32_t defaultValue);
+extern void* ext_006B9D80(void* ecx, const char* s);
+extern void* __thiscall ext_006B9D20(void* self, void* obj);
+extern uint32_t __thiscall ext_007421F0(void* self, void* arg);
+extern void* __thiscall ext_006B9E60(void* self, void* arg);
+extern void __thiscall ext_006B9D70(void* self);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern uint8_t __thiscall ext_006E7D50(void* self, const char* name);
+extern uint32_t __thiscall ext_006E7FB0(void* self);
+extern uint32_t __thiscall ext_00726B40(void* self, uint32_t key, uint32_t defaultValue);
+extern void __thiscall ext_006E7FA0(void* self, uint32_t value);
+extern void __thiscall ext_007268D0(void* self);
+extern void __thiscall ext_00726840(void* self);
+
+// @name Unknown::applySubobjectState_007355B0
+// @class Unknown
+// @summary Gates on a key lookup in the +0xAC subobject, then rebuilds a keyed string temporary and pushes the resulting values into the target object, finishing with a subobject refresh.
+// @field Unknown +0xAC void* field_0xAC
+extern void __thiscall fn_007355B0(void* self, uint32_t arg0) {
+    auto subobj = [self]() -> void* {
+        return lift_field<uint8_t*>(self, 0xAC) + 4;
+    };
+
+    const uint32_t edi = static_cast<uint32_t>(
+        ext_006BC7E0(reinterpret_cast<void*>(static_cast<uintptr_t>(arg0))));
+    auto target = [edi]() -> void* {
+        return reinterpret_cast<void*>(static_cast<uintptr_t>(edi));
+    };
+
+    if (!ext_00726770(subobj(), 0x00AAD890)) {
+        return;
+    }
+
+    if (ext_00726860(subobj())) {
+        const int32_t r1 = ext_006E7F90(target());
+        const uint32_t s1 = ext_00726AA0(subobj(), 0x00AAD880, static_cast<uint32_t>(r1));
+
+        alignas(8) uint8_t strTmp[0x40]{};
+        ext_006B9D80(strTmp, reinterpret_cast<const char*>(static_cast<uintptr_t>(s1)));
+
+        alignas(8) uint8_t blk[0x4c]{};
+        ext_006B9D20(blk, strTmp);
+
+        alignas(8) uint8_t keyTmp[0x20]{};
+        const uint32_t e = ext_007421F0(self, keyTmp);
+
+        alignas(8) uint8_t valTmp[0x40]{};
+        ext_006B9E60(valTmp, reinterpret_cast<void*>(static_cast<uintptr_t>(e)));
+        ext_006B9D70(strTmp);
+
+        alignas(8) uint8_t cTmp[0x10]{};
+        const int32_t r2 = ext_006E7460(cTmp);
+        ext_006E7D50(target(), reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(r2))));
+
+        const uint32_t r3 = ext_006E7FB0(target());
+        const uint32_t r4 = ext_00726B40(subobj(), 0x00AAD86C, r3);
+        ext_006E7FA0(target(), r4);
+        ext_007268D0(subobj());
+
+        ext_006B9D70(cTmp);
+    }
+
+    ext_00726840(subobj());
+}
+} // namespace lift_007355B0
