@@ -7907,3 +7907,87 @@ void __thiscall sub_008037E0(
     }
 }
 } // namespace lift_008037E0
+
+// [0x0080BEE0]
+namespace lift_0080BEE0 {
+// @name verifyRsaSha1Signature
+// @summary Decrypts an embedded RSA1 public key with RC4, reads the key, verifies a SHA-1 signature over ctx+0x04, and sets ctx+0xBC=3 on mismatch.
+// @field LicenseCtx +0x04 uint8_t[] sha1_ctx
+// @field LicenseCtx +0x08 uint32_t sig_offset
+// @field LicenseCtx +0x0C uint32_t sig_len
+// @field LicenseCtx +0xBC uint32_t status
+
+
+void* ext_00859CF0(void* data, uint32_t size);
+uint32_t ext_00859330(void* self);
+void ext_008587C0(const uint8_t* key, int32_t key_len, uint8_t* sbox);
+void ext_00857FA0(uint8_t* buf, int32_t len, uint8_t* sbox);
+uint32_t ext_00859300(void* obj, uint32_t key);
+uint32_t ext_00859E00(void* ctx, uint32_t offset, uint32_t mode);
+uint32_t ext_00859DD0(void* self);
+void ext_00859A90(void* node);
+uint32_t ext_00859E50(void* self);
+uint32_t ext_008576F0(uint8_t* out, uint32_t* out_len, const uint8_t* in, uint32_t in_len, const uint8_t* pub_key);
+void ext_00853840(uint8_t* digest, void* sha1_ctx);
+
+extern uint8_t mem_00AB5D20[];
+extern uint8_t mem_00AB5E2C[];
+extern uint32_t mem_00AB5E44;
+
+uint32_t fn_0080BEE0(void* ctx) {
+    uint32_t out_len = 0x14;
+    uint8_t dec_buf[20];
+    uint8_t sha1_digest[20];
+    uint8_t rsa_key[0x202];
+    uint8_t sbox[256];
+
+    void* key_node = ext_00859CF0(mem_00AB5D20, 0x10C);
+    uint8_t* key_buf = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_00859330(key_node)));
+
+    ext_008587C0(mem_00AB5E2C, 0x10, sbox);
+    ext_00857FA0(key_buf, 0x10C, sbox);
+
+    if (*reinterpret_cast<uint32_t*>(key_buf) != mem_00AB5E44) {
+        return 2;
+    }
+
+    ext_00859300(key_node, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(key_buf)));
+
+    std::memset(rsa_key, 0, sizeof(rsa_key));
+    *reinterpret_cast<uint16_t*>(rsa_key) = *reinterpret_cast<uint16_t*>(key_buf + 4);
+
+    ext_00859E00(key_node, 8, 2);
+
+    for (int i = 0; i < 4; ++i) {
+        rsa_key[0x201 - i] = static_cast<uint8_t>(ext_00859DD0(key_node));
+    }
+
+    int32_t byte_len = (static_cast<int32_t>(*reinterpret_cast<uint16_t*>(rsa_key)) + 7) >> 3;
+    for (int32_t i = 1; i <= byte_len; ++i) {
+        rsa_key[0x101 - (i - 1)] = static_cast<uint8_t>(ext_00859DD0(key_node));
+    }
+
+    ext_00859A90(key_node);
+
+    uint8_t* ctx_bytes = static_cast<uint8_t*>(ctx);
+    uint32_t sig_len = *reinterpret_cast<uint32_t*>(ctx_bytes + 0x0C);
+    void* sig_obj = *reinterpret_cast<void**>(ctx_bytes + 0x04);
+    uint32_t sig_base = ext_00859E50(sig_obj);
+    uint32_t sig_off = *reinterpret_cast<uint32_t*>(ctx_bytes + 0x08);
+    const uint8_t* sig_ptr = reinterpret_cast<const uint8_t*>(static_cast<uintptr_t>(sig_base + sig_off));
+
+    if (ext_008576F0(dec_buf, &out_len, sig_ptr, sig_len, rsa_key) != 0) {
+        *reinterpret_cast<uint32_t*>(ctx_bytes + 0xBC) = 3;
+        return 0;
+    }
+
+    std::memset(rsa_key, 0, sizeof(rsa_key));
+    ext_00853840(sha1_digest, ctx_bytes + 0x04);
+
+    if (std::memcmp(dec_buf, sha1_digest, 20) != 0) {
+        *reinterpret_cast<uint32_t*>(ctx_bytes + 0xBC) = 3;
+    }
+
+    return 0;
+}
+} // namespace lift_0080BEE0
