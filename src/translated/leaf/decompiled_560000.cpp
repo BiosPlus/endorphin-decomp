@@ -5917,3 +5917,80 @@ void __thiscall fn_0056DE10(void* self, void* node, void* os, MsvcString indent)
     str_dtor(&indent);
 }
 } // namespace lift_0056DE10
+
+// [0x0056B930]
+namespace lift_0056B930 {
+// @name Unknown::fn_0056B930
+// @class Unknown
+// @summary Allocates and initializes a 0x2F8-byte NullRelationshipData-like object with name, transform position, and state.
+// @field Unknown +0x414 uint32_t field_0x414
+// @field Unknown +0x420 uint32_t field_0x420
+
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_005EEEF0(void* self);
+
+extern uint32_t mem_00924ECC;
+extern uint32_t mem_00924FF4;
+
+extern void* __thiscall fn_0056B930(uint8_t* self, const float* pos, void* arg1)
+{
+    uint8_t* esi = static_cast<uint8_t*>(ext_006A5C62(0x2F8));
+    if (esi != nullptr) {
+        ext_005EEEF0(esi);
+        lift_field<uint32_t>(esi, 0x000) = 0x00958674u;
+        lift_field<uint32_t>(esi, 0x004) = 0x0095862Cu;
+        lift_field<uint32_t>(esi, 0x008) = 0x009585ECu;
+        lift_field<uint32_t>(esi, 0x00C) = 0x0095859Cu;
+        lift_field<uint32_t>(esi, 0x150) = 0x00958584u;
+        lift_field<uint32_t>(esi, 0x154) = 0x0095857Cu;
+    }
+
+    auto vfunc_24 = reinterpret_cast<void* (__thiscall*)(void*)>(
+        reinterpret_cast<uint32_t*>(lift_field<uintptr_t>(arg1, 0x0))[0x24 / 4]);
+    void* src_str = vfunc_24(arg1);
+
+    uint8_t tmp_str[0x1C];
+    auto std_str_add_cstr = reinterpret_cast<void* (__cdecl*)(void*, void*, const char*)>(
+        static_cast<uintptr_t>(mem_00924ECC));
+    void* joined_str = std_str_add_cstr(tmp_str, src_str, reinterpret_cast<const char*>(0x009590C4u));
+
+    auto vfunc_5c = reinterpret_cast<void (__thiscall*)(void*, void*)>(
+        reinterpret_cast<uint32_t*>(lift_field<uintptr_t>(esi, 0x0))[0x5C / 4]);
+    vfunc_5c(esi, joined_str);
+
+    auto std_str_dtor = reinterpret_cast<void (__thiscall*)(void*)>(
+        static_cast<uintptr_t>(mem_00924FF4));
+    std_str_dtor(tmp_str);
+
+    lift_field<uint8_t>(esi, 0x148) = 0;
+    lift_field<uint32_t>(esi, 0x18C) = lift_field<uint32_t>(self, 0x414);
+
+    uint8_t* edi = esi + 4;
+    auto edi_vfunc_0c = reinterpret_cast<uint8_t* (__thiscall*)(void*, uint32_t)>(
+        reinterpret_cast<uint32_t*>(lift_field<uintptr_t>(edi, 0x0))[0x0C / 4]);
+    uint8_t* ebp_res = edi_vfunc_0c(edi, lift_field<uint32_t>(self, 0x420));
+
+    auto edi_vfunc_2c = reinterpret_cast<void (__thiscall*)(void*)>(
+        reinterpret_cast<uint32_t*>(lift_field<uintptr_t>(edi, 0x0))[0x2C / 4]);
+    edi_vfunc_2c(edi);
+
+    lift_field<float>(ebp_res, 0x30) = pos[0];
+    lift_field<float>(ebp_res, 0x34) = pos[1];
+    lift_field<float>(ebp_res, 0x38) = pos[2];
+    lift_field<float>(ebp_res, 0x3C) = 1.0f;
+
+    auto edi_vfunc_04 = reinterpret_cast<void (__thiscall*)(void*, uint32_t)>(
+        reinterpret_cast<uint32_t*>(lift_field<uintptr_t>(edi, 0x0))[0x04 / 4]);
+    edi_vfunc_04(edi, 0);
+
+    auto vfunc_70 = reinterpret_cast<uint8_t (__thiscall*)(void*)>(
+        reinterpret_cast<uint32_t*>(lift_field<uintptr_t>(esi, 0x0))[0x70 / 4]);
+    if (vfunc_70(esi) == 0) {
+        auto vfunc_100 = reinterpret_cast<void (__thiscall*)(void*)>(
+            reinterpret_cast<uint32_t*>(lift_field<uintptr_t>(esi, 0x0))[0x100 / 4]);
+        vfunc_100(esi);
+    }
+
+    return esi;
+}
+} // namespace lift_0056B930
