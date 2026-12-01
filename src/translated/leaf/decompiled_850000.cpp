@@ -7355,3 +7355,220 @@ uint32_t fn_0085B020(void* stream, void** outTarget) {
     return 0;
 }
 } // namespace lift_0085B020
+
+// [0x00858060] sub_00858060 (1888 bytes)
+namespace lift_00858060 {
+// Known callee 0x0081CEBA: allocator (void* ext_0081CEBA(uint32_t size)), returns zeroed-size-agnostic block.
+extern void* ext_0081CEBA(uint32_t size);
+// Known callee 0x0086BE10: initBitMaskTables_0086BE10 (Calls buildWeightTables, fills mod-317 shift/weight tables and bit-count/parity tables.)
+extern void ext_0086BE10(void);
+// Known callee 0x0086AFD0: ec_gf2_find_point_from_x (Finds a GF(2^158) point from an x-coordinate and selects y.)
+extern void ext_0086AFD0(const void* x_in, const void* curve, int16_t word_idx, int16_t y_sel, void* out_pt);
+// Nibble-CRC / bit-spread table (16 dwords) at 0x00AB8C70.
+extern uint32_t mem_00AB8C70[16];
+// Curve/parameter block passed to ec_gf2_find_point_from_x at 0x00AB8CB0.
+extern uint8_t mem_00AB8CB0[];
+
+// @name decryptAndParseEncRecord
+// @summary RC4-decrypts a 12-byte-header checksummed record in place, validates two nibble-CRC16 checksums, parses its variable-length sections into a zeroed 32-bit-slot output block, and re-encrypts the record before returning the number of type-0/1 sections.
+// @field EncRecord +0x00 uint8_t key0
+// @field EncRecord +0x01 uint8_t key1
+// @field EncRecord +0x02 uint8_t key2
+// @field EncRecord +0x03 uint8_t key3
+// @field EncRecord +0x04 uint8_t key4
+// @field EncRecord +0x05 uint8_t key5
+// @field EncRecord +0x06 uint16_t crcHeader
+// @field EncRecord +0x08 uint16_t payloadLen
+// @field EncRecord +0x0a uint16_t crcBody
+// @field EncRecord +0x0c uint8_t sectionCount
+// @field EncSections +0x00 uint8_t* section0
+// @field EncSections +0x04 uint8_t* section1
+// @field EncSections +0x08 uint8_t* section2
+uint32_t fn_00858060(uint8_t* rec, uint8_t** out) {
+    uint8_t S[256];
+    uint32_t i = 0;
+    uint32_t j = 0;
+
+    auto ld16 = [](const uint8_t* p) -> uint32_t {
+        return uint32_t(p[0]) | (uint32_t(p[1]) << 8);
+    };
+    auto st16 = [](uint8_t* p, uint32_t v) {
+        p[0] = uint8_t(v);
+        p[1] = uint8_t(v >> 8);
+    };
+    auto ld32 = [](const uint8_t* p) -> uint32_t {
+        return uint32_t(p[0]) | (uint32_t(p[1]) << 8) |
+               (uint32_t(p[2]) << 16) | (uint32_t(p[3]) << 24);
+    };
+    auto st32 = [](uint8_t* p, uint32_t v) {
+        for (int b = 0; b < 4; ++b) p[b] = uint8_t(v >> (8 * b));
+    };
+    auto as_ptr = [](uint32_t v) -> uint8_t* {
+        return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(v));
+    };
+    auto as_u32 = [](const void* p) -> uint32_t {
+        return uint32_t(reinterpret_cast<uintptr_t>(p));
+    };
+
+    // RC4 key schedule: S = identity, then permute using rec[0..7] as key.
+    auto ksa = [&]() {
+        for (uint32_t n = 0; n < 256; ++n) S[n] = uint8_t(n);
+        uint32_t t = 0;
+        uint32_t k = 0;
+        for (uint32_t n = 0; n < 256; ++n) {
+            t = uint8_t(uint32_t(rec[k]) - S[n] + t);
+            uint8_t tmp = S[n];
+            S[n] = S[t];
+            S[t] = tmp;
+            k = (k + 1) & 7;
+        }
+    };
+
+    // RC4 PRGA step on the shared state (i, j persist across calls).
+    auto prga = [&]() -> uint8_t {
+        i = (i + 1) & 0xff;
+        j = (j + S[i]) & 0xff;
+        uint8_t tmp = S[i];
+        S[i] = S[j];
+        S[j] = tmp;
+        return S[(uint32_t(S[i]) + S[j]) & 0xff];
+    };
+
+    // Nibble-table CRC-16 (upper 16 bits of the accumulator are carried as in the original).
+    auto crc16 = [](const uint8_t* p, uint32_t n) -> uint32_t {
+        uint32_t d = 0;
+        for (uint32_t k = 0; k < n; ++k) {
+            uint32_t c = p[k];
+            uint32_t a = mem_00AB8C70[d & 0xf];
+            uint32_t b = c & 0xf;
+            d = (d & 0xffff0000u) | ((d & 0xffffu) >> 4);
+            a = (a & 0xffff0000u) | ((a ^ mem_00AB8C70[b]) & 0xffffu);
+            c >>= 4;
+            a ^= d;
+            d = a & 0xf;
+            a = (a & 0xffff0000u) | ((a & 0xffffu) >> 4);
+            d = mem_00AB8C70[d];
+            d = (d & 0xffff0000u) | ((d ^ mem_00AB8C70[c]) & 0xffffu);
+            d ^= a;
+        }
+        return d;
+    };
+
+    // Stage 1: key schedule from header key bytes, decrypt bytes 8..11.
+    ksa();
+    i = 0;
+    j = 0;
+    for (uint32_t n = 0; n < 4; ++n) rec[8 + n] ^= prga();
+
+    // Stage 2: validate header checksum (field at +6 is zeroed while computing it).
+    const uint32_t saved6 = ld16(rec + 6);
+    st16(rec + 6, 0);
+    if (uint16_t(crc16(rec, 12)) != uint16_t(saved6)) return 0;
+
+    // Stage 3: decrypt the payload at rec+12 with the continuing keystream.
+    const uint32_t len = ld16(rec + 8);
+    const int32_t n_payload = int32_t(len) - 12;
+    uint8_t* q = rec + 12;
+    i = 0;
+    j = 0;
+    if (n_payload > 0) {
+        for (int32_t k = 0; k < n_payload; ++k) q[k] ^= prga();
+    }
+
+    // Stage 4: validate body checksum.
+    if (uint16_t(crc16(q, uint32_t(n_payload))) != uint16_t(ld16(rec + 0xa))) return 0;
+
+    // Stage 5: first pass over sections, computing the total size and per-type slot sizes.
+    uint8_t* e = rec + 13;
+    uint32_t tw[8] = {0, 0, 0, 0, 0, 0, 0, 0};
+    uint32_t total = 0;
+    const uint32_t cnt = q[0];
+    for (uint32_t r = 0; r < cnt; ++r) {
+        const uint32_t t = e[0];
+        if (t == 0) {
+            const uint32_t tot = uint16_t(((ld16(e + 1) + 7) >> 3) + 2);
+            tw[0] = tot;
+            total += tot;
+            e += tot + 1;
+        } else if (t == 1) {
+            total += 0x203;
+            tw[1] = 0x203;
+            e += ((ld16(e + 1) + 7) >> 3) + 2;
+        } else if (t == 2) {
+            total += 0x29;
+            tw[2] = 0x29;
+            e += 0x2a;
+        }
+        // Other type codes do not advance the cursor (original behaviour).
+    }
+
+    // Stage 6: allocate and zero the output block (header 0x20 + section data).
+    const uint32_t sz = (total + 0x20) & 0xffff;
+    uint8_t* buf = static_cast<uint8_t*>(ext_0081CEBA(sz));
+    *out = buf;
+    for (uint32_t k = 0; k < sz; ++k) buf[k] = 0;
+
+    // Stage 7: fill eight 32-bit slots with section pointers (NULL when the slot size is 0).
+    for (uint32_t m = 0; m < 8; ++m) {
+        uint8_t* slot = buf + 4 * m;
+        if (tw[m] == 0) {
+            st32(slot, 0);
+        } else {
+            uint32_t sum = 0;
+            for (uint32_t jx = 0; jx < m; ++jx) sum += tw[jx];
+            st32(slot, as_u32(buf) + 0x20 + sum);
+        }
+    }
+
+    // Stage 8: second pass copies section contents into the output block.
+    uint32_t counter = 0;
+    e = rec + 13;
+    for (uint32_t r = 0; r < cnt; ++r) {
+        const uint32_t t = e[0];
+        if (t == 0) {
+            const uint32_t sz0 = tw[0];
+            uint8_t* s0 = as_ptr(ld32(buf));
+            for (uint32_t k = 0; k < sz0; ++k) s0[k] = e[1 + k];
+            e += sz0 + 1;
+            ++counter;
+        } else if (t == 1) {
+            uint8_t* s1 = as_ptr(ld32(buf + 4));
+            st16(s1, ld16(e + 1));
+            const uint32_t nb = (ld16(e + 1) + 7) >> 3;
+            for (uint32_t k = 1; k <= nb; ++k) s1[k + 0xc1] = e[k + 2];
+            s1[0x1ff] = 1;
+            s1[0x201] = 1;
+            e += nb + 2;
+            ++counter;
+        } else if (t == 2) {
+            ext_0086BE10();
+            uint32_t W[5];
+            for (uint32_t idx = 0; idx < 5; ++idx) {
+                const uint8_t* p = e + 3 + 4 * idx;
+                W[idx] = (uint32_t(p[0]) << 24) | (uint32_t(p[1]) << 16) |
+                         (uint32_t(p[2]) << 8) | uint32_t(p[3]);
+            }
+            void* outpt = as_ptr(ld32(buf + 8));
+            if (W[0] & 0x40000000u) {
+                W[0] &= ~0x40000000u;
+                ext_0086AFD0(W, mem_00AB8CB0, 4, 1, outpt);
+            } else {
+                ext_0086AFD0(W, mem_00AB8CB0, 4, 0, outpt);
+            }
+        }
+    }
+
+    // Stage 9: restore the header/payload (re-key, re-encrypt bytes 8..11 and the payload).
+    st16(rec + 6, saved6);
+    ksa();
+    i = 0;
+    j = 0;
+    for (uint32_t n = 0; n < 4; ++n) rec[8 + n] ^= prga();
+    i = 0;
+    j = 0;
+    if (n_payload > 0) {
+        for (int32_t k = 0; k < n_payload; ++k) q[k] ^= prga();
+    }
+    return counter;
+}
+} // namespace lift_00858060
