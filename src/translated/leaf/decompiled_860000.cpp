@@ -5853,3 +5853,59 @@ void __cdecl sub_0086AD30(uint32_t* out, const uint32_t* a, const uint32_t* b, u
     }
 }
 } // namespace lift_0086AD30
+
+// [0x0086EC60]
+namespace lift_0086EC60 {
+extern void ext_0086B850(const uint32_t* src, uint32_t* dst);
+extern void ext_0086B510(const uint32_t* a, const uint32_t* b, uint32_t* dst);
+extern void ext_0086B220(const void* src, void* dst);
+extern void ext_0086B180(void* self);
+
+// @name gf2_ec_double_158
+// @summary Performs elliptic curve point doubling over GF(2^158) using ONB arithmetic.
+void fn_0086EC60(const uint32_t* arg0, uint32_t* arg1, uint32_t arg2, const void* arg3) {
+    (void)arg2;
+    uint32_t buf_0c[5];
+    uint32_t buf_20[5];
+    uint32_t buf_34[5];
+    uint32_t buf_48[5];
+    uint32_t buf_5c[5];
+
+    ext_0086B850(arg0, buf_34);
+    ext_0086B510(buf_34, arg0 + 5, buf_0c);
+
+    for (int i = 0; i < 5; ++i) {
+        buf_20[i] = arg0[i] ^ buf_0c[i];
+    }
+
+    ext_0086B220(buf_20, buf_48);
+    ext_0086B180(buf_48);
+
+    if (*reinterpret_cast<const uint16_t*>(arg3) != 0) {
+        for (int i = 0; i < 5; ++i) {
+            arg1[i] = lift_field<uint32_t>(arg3, 2 + i * 4) ^ buf_20[i] ^ buf_48[i];
+        }
+    } else {
+        for (int i = 0; i < 5; ++i) {
+            arg1[i] = buf_20[i] ^ buf_48[i];
+        }
+    }
+
+    for (int i = 0; i < 5; ++i) {
+        buf_0c[i] = 0xFFFFFFFFu;
+    }
+    buf_0c[0] &= 0x3FFFFFFFu;
+
+    for (int i = 0; i < 5; ++i) {
+        buf_0c[i] ^= buf_20[i];
+    }
+
+    ext_0086B510(buf_0c, arg1, buf_5c);
+    ext_0086B220(arg0, buf_34);
+    ext_0086B180(buf_34);
+
+    for (int i = 0; i < 5; ++i) {
+        arg1[5 + i] = buf_5c[i] ^ buf_34[i];
+    }
+}
+} // namespace lift_0086EC60
