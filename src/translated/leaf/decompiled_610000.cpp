@@ -3884,3 +3884,51 @@ void* fn_00612270(void* self, uint32_t arg) {
     return self;
 }
 } // namespace lift_00612270
+
+// [0x0061E890]
+namespace lift_0061E890 {
+// Callees and globals referenced by the original asm.
+extern void* ext_0061E840(void* self);
+extern void* ext_00612030(void* self);
+extern char mem_008A2518; // SEH cleanup handler pointer pushed in the frame setup
+
+// @name Unknown::ctor_0061E890
+// @class Unknown
+// @summary Constructs the object: runs base ctor ext_0061E840, installs vtables at +0x00..+0x0C and +0x150, sets flag +0x160, constructs child at +0x164 via ext_00612030, returns this.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0C
+// @field Unknown +0x150 uint32_t field_0x150
+// @field Unknown +0x160 uint8_t field_0x160
+// @field Unknown +0x164 uint8_t field_0x164
+void* fn_0061E890(void* self) {
+    // The original wraps the body in an SEH frame (push -1 / fs:[0] linkage with
+    // mem_008A2518 as the handler). The frame only protects the constructor body
+    // and has no effect on the logic, so it is not reproduced here; the global is
+    // referenced to keep the dependency visible.
+    (void)&mem_008A2518;
+
+    // Base construction.
+    ext_0061E840(self);
+
+    auto* base = static_cast<char*>(self);
+
+    // Primary vtable pointers (32-bit slots).
+    *reinterpret_cast<uint32_t*>(base + 0x00) = 0x009763F4u;
+    *reinterpret_cast<uint32_t*>(base + 0x04) = 0x009763ACu;
+    *reinterpret_cast<uint32_t*>(base + 0x08) = 0x0097636Cu;
+    *reinterpret_cast<uint32_t*>(base + 0x0C) = 0x0097631Cu;
+
+    // Subobject vtable at +0x150.
+    *reinterpret_cast<uint32_t*>(base + 0x150) = 0x00976304u;
+
+    // Flag at +0x160.
+    *reinterpret_cast<uint8_t*>(base + 0x160) = 0x01u;
+
+    // Child object constructed at this + 0x164.
+    ext_00612030(base + 0x164);
+
+    return self;
+}
+} // namespace lift_0061E890
