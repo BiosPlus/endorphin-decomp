@@ -6211,3 +6211,258 @@ void fn_0053D3C0(void* self) {
     }
 }
 } // namespace lift_0053D3C0
+
+// [0x00531C80]
+namespace lift_00531C80 {
+// Known callee 0x00543300: ResetHeaderFields
+extern void* __thiscall ext_00543300(void* self);
+// Known callee 0x0065C5F0: sub_0065C5F0
+extern void __thiscall ext_0065C5F0(void* self);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (cdecl, takes size, returns allocation)
+extern void* ext_006A5C62(std::uint32_t size);
+// Known callee 0x0053FFC0: InitialVariableValues::ctor
+extern void* __thiscall ext_0053FFC0(void* self, std::uint32_t a1, std::uint32_t a2, void* a3, void* a4);
+// Known callee 0x00543790: Unknown::ConstructWithEmbeddedSubobject
+extern void* __thiscall ext_00543790(void* self, std::uint32_t a1, void* a2);
+// Known callee 0x005447E0: constructRotateHelperPanel
+extern void* __thiscall ext_005447E0(void* self, std::uint32_t a1, std::uint32_t a2, void* a3);
+// Known callee 0x0041A920: Unknown::push_back_0041A920 (takes pointer to value)
+extern void __thiscall ext_0041A920(void* self, const void* valuePtr);
+// Known callee 0x00547220: Unknown::ctor_00547220
+extern void* __thiscall ext_00547220(void* self, std::uint32_t a1, void* a2);
+// Known callee 0x00546FA0: RotateTool::RotateTool
+extern void* __fastcall ext_00546FA0(void* self, std::uint32_t edx_unused, std::uint32_t a1, void* a2);
+// Known callee 0x005459D0: ConstructWithQuadricAndDefaults
+extern void* __thiscall ext_005459D0(void* self, std::uint32_t a1, void* a2);
+// Known callee 0x00545940: Unknown::InitWithArgsAndSubobject9C
+extern void* __thiscall ext_00545940(void* self, std::uint32_t a1, void* a2);
+// Known callee 0x00545680: sub_00545680
+extern void* __thiscall ext_00545680(void* self, std::uint32_t a1, void* a2);
+// Known callee 0x00544FD0: sub_00544FD0
+extern void* __thiscall ext_00544FD0(void* self, std::uint32_t a1, void* a2);
+// Known callee 0x00544B30: sub_00544B30
+extern void* __thiscall ext_00544B30(void* self, std::uint32_t a1, void* a2);
+// Known callee 0x00543220: Container::setCurrentIndex
+extern void __thiscall ext_00543220(void* self, std::uint32_t a1, std::uint32_t a2);
+// Known callee 0x0044CB90: Unknown::PushBackDword_0044CB90 (takes pointer to value)
+extern void __thiscall ext_0044CB90(void* self, const void* valuePtr);
+
+// Writes a field at `self + off` as a 32-bit value.
+inline void store_u32(void* self, std::uintptr_t off, std::uint32_t value) {
+    lift_field<std::uint32_t>(self, static_cast<ptrdiff_t>(off)) = value;
+}
+
+inline void* sub_at(void* self, std::uintptr_t off) {
+    return &lift_field<std::uint8_t>(self, static_cast<ptrdiff_t>(off));
+}
+
+// Vector-style push_back: stores the value in the owner's +0x4C mirror field,
+// then appends it to the vector at `vec` via ext_0041A920 (pointer-to-value ABI).
+inline void push_back_mirror(void* self, void* vec, std::uint32_t value) {
+    store_u32(self, 0x4C, value);
+    std::uint32_t tmp = value;
+    ext_0041A920(vec, &tmp);
+}
+
+// @name Unknown::construct_00531C80
+// @class Unknown
+// @summary Constructor: stamps vtables, initializes subobjects at +0x24/+0x38/+0x98, allocates and constructs a chain of embedded objects (0xE8..0x354 byte blocks) stored at +0x64/+0x68/+0x6C, pushes their handles into the vector at +0x3C, pushes 2/3/4 into the vector at +0x54, and returns this.
+// @field Unknown +0x00 std::uint32_t vfptr
+// @field Unknown +0x04 std::uint32_t vfptr_base1
+// @field Unknown +0x08 std::uint32_t vfptr_base2
+// @field Unknown +0x0C std::uint32_t vfptr_base3
+// @field Unknown +0x10 std::uint32_t arg1
+// @field Unknown +0x14 std::uint32_t field_0x14
+// @field Unknown +0x18 std::uint32_t field_0x18
+// @field Unknown +0x1C std::uint32_t field_0x1C
+// @field Unknown +0x20 std::uint32_t field_0x20
+// @field Unknown +0x28 std::uint32_t subobj_0x24_field_0x04
+// @field Unknown +0x2C std::uint32_t subobj_0x24_field_0x08
+// @field Unknown +0x30 std::uint32_t subobj_0x24_field_0x0C
+// @field Unknown +0x34 std::uint8_t subobj_0x24_flag
+// @field Unknown +0x38 std::uint8_t subobj_0x38 (ResetHeaderFields object)
+// @field Unknown +0x3C std::uint8_t vec_0x3C (push_back target)
+// @field Unknown +0x4C std::uint32_t mirror_0x4C
+// @field Unknown +0x54 std::uint8_t vec_0x54 (push_back target)
+// @field Unknown +0x58 std::uint32_t field_0x58
+// @field Unknown +0x5C std::uint32_t field_0x5C
+// @field Unknown +0x60 std::uint32_t field_0x60
+// @field Unknown +0x64 void* ptr_0x64
+// @field Unknown +0x68 void* ptr_0x68
+// @field Unknown +0x6C void* ptr_0x6C
+// @field Unknown +0x70 std::uint32_t count_0x70
+// @field Unknown +0x74 std::uint32_t field_0x74
+// @field Unknown +0x78 std::uint32_t field_0x78
+// @field Unknown +0x7C std::uint8_t field_0x7C
+// @field Unknown +0x7D std::uint8_t field_0x7D
+// @field Unknown +0x7E std::uint8_t field_0x7E
+// @field Unknown +0x7F std::uint8_t field_0x7F
+// @field Unknown +0x80 std::uint32_t field_0x80
+// @field Unknown +0x84 std::uint8_t field_0x84
+// @field Unknown +0x85 std::uint8_t flag_0x85
+// @field Unknown +0x86 std::uint8_t field_0x86
+// @field Unknown +0x88 std::uint32_t field_0x88
+// @field Unknown +0x8C std::uint32_t field_0x8C
+// @field Unknown +0x90 std::uint32_t field_0x90
+// @field Unknown +0x94 std::uint8_t field_0x94
+// @field Unknown +0x98 std::uint8_t subobj_0x98 (passed as this to sub_0065C5F0)
+// @field Unknown +0x9C std::uint32_t field_0x9C
+// @field Unknown +0xA0 std::uint32_t field_0xA0
+// @field Unknown +0xA4 std::uint32_t field_0xA4
+// @field Unknown +0xA8 std::uint8_t field_0xA8
+void* __thiscall fn_00531C80(void* self, std::uint32_t arg1, std::uint32_t arg2) {
+    // Vtable stamps (the first set is overwritten by the second, kept for fidelity).
+    store_u32(self, 0x04, 0x009542EC);
+    store_u32(self, 0x08, 0x009355DC);
+    store_u32(self, 0x0C, 0x00934BEC);
+    store_u32(self, 0x00, 0x00954328);
+    store_u32(self, 0x04, 0x00954320);
+    store_u32(self, 0x08, 0x0095430C);
+    store_u32(self, 0x0C, 0x00954304);
+
+    store_u32(self, 0x10, arg1);
+    store_u32(self, 0x14, 0);
+    store_u32(self, 0x18, 0);
+    store_u32(self, 0x1C, 0);
+    store_u32(self, 0x20, 0);
+
+    // Subobject at +0x24.
+    void* sub24 = sub_at(self, 0x24);
+    store_u32(sub24, 0x04, 0);
+    store_u32(sub24, 0x08, 0);
+    store_u32(sub24, 0x0C, 0);
+    lift_field<std::uint8_t>(sub24, 0x10) = 1;
+
+    // Embedded object at +0x38.
+    ext_00543300(sub_at(self, 0x38));
+    store_u32(self, 0x58, 0);
+    store_u32(self, 0x5C, 0);
+    store_u32(self, 0x60, 0);
+
+    store_u32(self, 0x70, 10);
+    store_u32(self, 0x74, 0);
+    store_u32(self, 0x78, 0);
+    lift_field<std::uint8_t>(self, 0x7C) = 0;
+    lift_field<std::uint8_t>(self, 0x7D) = 0;
+    lift_field<std::uint8_t>(self, 0x7E) = 0;
+    lift_field<std::uint8_t>(self, 0x7F) = 0;
+    store_u32(self, 0x80, 0);
+    lift_field<std::uint8_t>(self, 0x84) = 0;
+    lift_field<std::uint8_t>(self, 0x85) = 1;
+    lift_field<std::uint8_t>(self, 0x86) = 0;
+    store_u32(self, 0x88, 10);
+    store_u32(self, 0x8C, 10);
+    store_u32(self, 0x90, 0);
+    lift_field<std::uint8_t>(self, 0x94) = 0;
+
+    ext_0065C5F0(sub_at(self, 0x98));
+    store_u32(self, 0x9C, 0);
+    store_u32(self, 0xA0, 0);
+    store_u32(self, 0xA4, 0);
+    lift_field<std::uint8_t>(self, 0xA8) = 0;
+
+    void* vecA = sub_at(self, 0x3C);
+    void* vec54 = sub_at(self, 0x54);
+
+    // Block 1 (0xE8 bytes) -> ext_0053FFC0 -> +0x68.
+    void* p1 = ext_006A5C62(0xE8);
+    void* r1 = nullptr;
+    if (p1 != nullptr) {
+        r1 = ext_0053FFC0(p1, arg2, arg1, sub_at(self, 0x24), sub_at(self, 0x74));
+    }
+    store_u32(self, 0x68, static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(r1)));
+
+    // Block 2 (0xC8 bytes) -> ext_00543790 -> +0x64.
+    void* p2 = ext_006A5C62(0xC8);
+    void* r2 = nullptr;
+    if (p2 != nullptr) {
+        r2 = ext_00543790(p2, arg2, sub_at(self, 0x74));
+    }
+    store_u32(self, 0x64, static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(r2)));
+
+    // Block 3 (0xEC bytes) -> ext_005447E0 -> +0x6C.
+    void* p3 = ext_006A5C62(0xEC);
+    void* r3 = nullptr;
+    if (p3 != nullptr) {
+        r3 = ext_005447E0(p3, arg2, lift_field<std::uint32_t>(self, 0x68), sub_at(self, 0x74));
+    }
+    store_u32(self, 0x6C, static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(r3)));
+
+    push_back_mirror(self, vecA, lift_field<std::uint32_t>(self, 0x64));
+    push_back_mirror(self, vecA, lift_field<std::uint32_t>(self, 0x68));
+
+    // Block 4 (0xC8 bytes) -> ext_00547220.
+    void* p4 = ext_006A5C62(0xC8);
+    std::uint32_t r4 = 0;
+    if (p4 != nullptr) {
+        r4 = static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(
+            ext_00547220(p4, arg2, sub_at(self, 0x74))));
+    }
+    push_back_mirror(self, vecA, r4);
+
+    // Block 5 (0xE8 bytes) -> ext_00546FA0.
+    void* p5 = ext_006A5C62(0xE8);
+    std::uint32_t r5 = 0;
+    if (p5 != nullptr) {
+        r5 = static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(
+            ext_00546FA0(p5, 0, arg2, sub_at(self, 0x74))));
+    }
+    push_back_mirror(self, vecA, r5);
+
+    // Block 6 (0xD0 bytes) -> ext_005459D0.
+    void* p6 = ext_006A5C62(0xD0);
+    std::uint32_t r6 = 0;
+    if (p6 != nullptr) {
+        r6 = static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(
+            ext_005459D0(p6, arg2, sub_at(self, 0x74))));
+    }
+    push_back_mirror(self, vecA, r6);
+
+    // Block 7 (0xB8 bytes) -> ext_00545940.
+    void* p7 = ext_006A5C62(0xB8);
+    std::uint32_t r7 = 0;
+    if (p7 != nullptr) {
+        r7 = static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(
+            ext_00545940(p7, arg2, sub_at(self, 0x74))));
+    }
+    push_back_mirror(self, vecA, r7);
+
+    // Block 8 (0x354 bytes) -> ext_00545680.
+    void* p8 = ext_006A5C62(0x354);
+    std::uint32_t r8 = 0;
+    if (p8 != nullptr) {
+        r8 = static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(
+            ext_00545680(p8, arg2, sub_at(self, 0x74))));
+    }
+    push_back_mirror(self, vecA, r8);
+
+    push_back_mirror(self, vecA, lift_field<std::uint32_t>(self, 0x6C));
+
+    // Block 9 (0x264 bytes) -> ext_00544FD0.
+    void* p9 = ext_006A5C62(0x264);
+    std::uint32_t r9 = 0;
+    if (p9 != nullptr) {
+        r9 = static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(
+            ext_00544FD0(p9, arg2, sub_at(self, 0x74))));
+    }
+    push_back_mirror(self, vecA, r9);
+
+    // Block 10 (0x300 bytes) -> ext_00544B30.
+    void* p10 = ext_006A5C62(0x300);
+    std::uint32_t r10 = 0;
+    if (p10 != nullptr) {
+        r10 = static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(
+            ext_00544B30(p10, arg2, sub_at(self, 0x74))));
+    }
+    push_back_mirror(self, vecA, r10);
+
+    ext_00543220(sub_at(self, 0x38), 1, 0);
+
+    // Three pushes of 2, 3, 4 into the vector at +0x54.
+    for (std::uint32_t v = 2; v <= 4; ++v) {
+        ext_0044CB90(vec54, &v);
+    }
+
+    return self;
+}
+} // namespace lift_00531C80
