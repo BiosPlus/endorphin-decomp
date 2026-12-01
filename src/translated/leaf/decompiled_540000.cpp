@@ -5529,3 +5529,103 @@ extern void* __fastcall fn_0054E7F0(void* self, int edx_unused, uint32_t a1) {
     return self;
 }
 } // namespace lift_0054E7F0
+
+// [0x00548790] sub_00548790 (643 bytes)
+namespace lift_00548790 {
+// Known callee 0x0063F530: Unknown::findNamedEntryValue_0063F530 (thiscall: self in ecx, 3 stack args, callee-cleaned)
+extern uint32_t ext_0063F530(void* self, uint32_t a, uint32_t b, uint32_t c);
+// Known callee 0x0067B930: loadThreeNamedFloats (thiscall: self in ecx, container on stack, callee-cleaned)
+extern void ext_0067B930(void* self, void* container);
+// Known callee 0x00540D60: Vec3::normalize (fastcall: self in ecx, returns self)
+extern void* ext_00540D60(void* self);
+extern int mem_00A9F1B0;
+extern int mem_00A9F3B8;
+extern int mem_00A9F054;
+extern int mem_00A9F37C;
+extern int mem_00A9EE44;
+
+// Maps the finder's failure sentinels onto the canonical 0x00B53B30 value.
+static uint32_t canonicalizeFinderResult(uint32_t v) {
+    switch (v) {
+        case 0x00B53A34u:
+        case 0x00B53B30u:
+        case 0x00B53AB0u:
+        case 0x00B53A70u:
+        case 0x00B53AF0u:
+            return 0x00B53B30u;
+        default:
+            return v;
+    }
+}
+
+static void* asPtr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+// Runs the named-entry finder with count=0/step=1 on obj and canonicalizes the result.
+static uint32_t findNamedValue(void* obj, uint32_t key) {
+    return canonicalizeFinderResult(ext_0063F530(obj, key, 0u, 1u));
+}
+
+// @name Unknown::loadNamedFloatBlocks_00548790
+// @class Unknown
+// @summary Resolves several named entries via the finder, loads float triples into this+0x68/0x74/0x80..0x8C and this+0x90..0x9C (normalized), then invokes vtable slot 0x44.
+// @field Unknown +0x80 float field_0x80
+// @field Unknown +0x84 float field_0x84
+// @field Unknown +0x88 float field_0x88
+// @field Unknown +0x8c float field_0x8c
+// @field Unknown +0x90 float field_0x90
+// @field Unknown +0x94 float field_0x94
+// @field Unknown +0x98 float field_0x98
+// @field Unknown +0x9c float field_0x9c
+void fn_00548790(void* self, void* arg) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    // Initial virtual call: this->vtbl[1](arg)
+    {
+        void** vtbl = *reinterpret_cast<void***>(self);
+        auto slot1 = reinterpret_cast<void (*)(void*, void*)>(
+            *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(vtbl) + 0x04));
+        slot1(self, arg);
+    }
+
+    // Block 1: r1 = find(arg, K1); r2 = find(r1, K2); load(this+0x68, r2)
+    uint32_t r1 = findNamedValue(arg, static_cast<uint32_t>(mem_00A9F1B0));
+    uint32_t r2 = findNamedValue(asPtr(r1), static_cast<uint32_t>(mem_00A9F3B8));
+    ext_0067B930(base + 0x68, asPtr(r2));
+
+    // Block 2: r3 = find(arg, K3); r4 = find(r3, K2); tmp = {0,0,0}; load(tmp, r4)
+    uint32_t r3 = findNamedValue(arg, static_cast<uint32_t>(mem_00A9F054));
+    uint32_t r4 = findNamedValue(asPtr(r3), static_cast<uint32_t>(mem_00A9F3B8));
+    float tmp[3] = {0.0f, 0.0f, 0.0f};
+    ext_0067B930(tmp, asPtr(r4));
+    *reinterpret_cast<float*>(base + 0x80) = tmp[0];
+    *reinterpret_cast<float*>(base + 0x84) = tmp[1];
+    *reinterpret_cast<float*>(base + 0x88) = tmp[2];
+    *reinterpret_cast<float*>(base + 0x8c) = 1.0f;
+
+    // Block 3: r5 = find(arg, K5); r6 = find(r5, K2); tmp2 = {0,0,0}; load(tmp2, r6)
+    uint32_t r5 = findNamedValue(arg, static_cast<uint32_t>(mem_00A9F37C));
+    uint32_t r6 = findNamedValue(asPtr(r5), static_cast<uint32_t>(mem_00A9F3B8));
+    float tmp2[3] = {0.0f, 0.0f, 0.0f};
+    ext_0067B930(tmp2, asPtr(r6));
+    *reinterpret_cast<float*>(base + 0x90) = tmp2[0];
+    *reinterpret_cast<float*>(base + 0x94) = tmp2[1];
+    *reinterpret_cast<float*>(base + 0x98) = tmp2[2];
+    *reinterpret_cast<float*>(base + 0x9c) = 0.0f;
+    ext_00540D60(base + 0x90);
+
+    // Block 4: r7 = find(arg, K4); r8 = find(r7, K2); load(this+0x74, r8)
+    uint32_t r7 = findNamedValue(arg, static_cast<uint32_t>(mem_00A9EE44));
+    uint32_t r8 = findNamedValue(asPtr(r7), static_cast<uint32_t>(mem_00A9F3B8));
+    ext_0067B930(base + 0x74, asPtr(r8));
+
+    // Final virtual call: this->vtbl[0x44](this)
+    {
+        void** vtbl = *reinterpret_cast<void***>(self);
+        auto slot = reinterpret_cast<void (*)(void*)>(
+            *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(vtbl) + 0x44));
+        slot(self);
+    }
+}
+} // namespace lift_00548790
