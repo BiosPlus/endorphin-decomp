@@ -7784,3 +7784,48 @@ uint32_t fn_00806330(uint32_t slot, uint32_t expected_id, uint32_t flags,
     return 0;
 }
 } // namespace lift_00806330
+
+// [0x0080A540]
+namespace lift_0080A540 {
+// @name checkVtcSig
+// @summary Verifies an RSA PKCS#1 v1.5 signature against a 20-byte digest.
+// @field VtcSigInfo +0x00 uint32_t magic
+// @field VtcSigInfo +0x04 uint32_t sigLen
+// @field VtcSigInfo +0x08 const uint8_t* sigData
+
+
+void* __cdecl ext_0080B530(uint32_t size);
+uint32_t __cdecl ext_008576F0(uint8_t* out, uint32_t* out_len, const uint8_t* in, uint32_t in_len, const uint8_t* pub_key);
+void* __cdecl ext_0080B560(void* hMem);
+void __cdecl ext_0080A750(const char* str);
+uint32_t __cdecl ext_0080B5B0(const void* a, const void* b, uint32_t c);
+extern const char mem_00AB5C38[];
+
+uint32_t __cdecl fn_0080A540(const void* sig_info, const void* expected_digest, const uint8_t* pub_key_buf) {
+    uint32_t out_len = 0x101;
+    if (lift_field<uint32_t>(sig_info, 0x00) != 0x2400) {
+        return 0x1d;
+    }
+
+    uint8_t* buf = reinterpret_cast<uint8_t*>(ext_0080B530(0x101));
+    if (!buf) {
+        return 0x3;
+    }
+
+    uint32_t sig_len = lift_field<uint32_t>(sig_info, 0x04);
+    const uint8_t* sig_data = lift_field<const uint8_t*>(sig_info, 0x08);
+    if (ext_008576F0(buf, &out_len, sig_data, sig_len, pub_key_buf + 0x0c) != 0) {
+        ext_0080B560(buf);
+        ext_0080A750(mem_00AB5C38);
+        return 0x13;
+    }
+
+    if (out_len == 0x14 && ext_0080B5B0(buf, expected_digest, 0x14) == 0) {
+        ext_0080B560(buf);
+        return 0;
+    }
+
+    ext_0080B560(buf);
+    return 0x1e;
+}
+} // namespace lift_0080A540
