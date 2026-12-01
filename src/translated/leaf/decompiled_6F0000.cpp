@@ -7852,3 +7852,25 @@ uint8_t __thiscall fn_006FC010(void* self, void* arg0, void* arg1, int32_t arg2)
     return result;
 }
 } // namespace lift_006FC010
+
+// [0x006FA320]
+namespace lift_006FA320 {
+// @name Node::cleanupEntries
+// @class Node
+// @summary Disconnects and releases matching entries if flag 0x8 is unset, then removes and releases flagged entries.
+// @field Node +0x34 uint32_t flags
+
+
+extern void __thiscall ext_006FBC90(void* self);
+extern void __thiscall ext_006FBCE0(void* self);
+extern void __thiscall ext_006FA830(void* self);
+
+extern void __thiscall fn_006FA320(void* self) {
+    uint32_t flags = lift_field<uint32_t>(self, 0x34);
+    if ((flags & 0x8u) == 0u) {
+        ext_006FBC90(self);
+        ext_006FBCE0(self);
+    }
+    ext_006FA830(self);
+}
+} // namespace lift_006FA320
