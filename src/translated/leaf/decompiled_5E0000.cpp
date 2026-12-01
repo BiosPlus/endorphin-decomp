@@ -4510,3 +4510,122 @@ void* __thiscall fn_005EF180(void* self, const void* other) {
     return self;
 }
 } // namespace lift_005EF180
+
+// [0x005EF6D0]
+namespace lift_005EF6D0 {
+void __thiscall ext_005EEEF0(void* self);
+void __thiscall ext_005EECA0(void* self);
+void* __cdecl ext_006A5C62(uint32_t size);
+void* __thiscall ext_0061E890(void* self);
+void* __thiscall ext_0061E9D0(void* self);
+void __thiscall ext_00587920(void* self, void* child, uint8_t addToList);
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::ctor_005EF6D0
+// @class Unknown
+// @summary Constructor: runs base ctor, installs vtables, attaches two lazily allocated child objects (replacing old ones), registers them with the node tree, and finalizes both children.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x04 uint32_t vtable_0x04
+// @field Unknown +0x08 uint32_t vtable_0x08
+// @field Unknown +0x0C uint32_t vtable_0x0C
+// @field Unknown +0x150 uint32_t vtable_0x150
+// @field Unknown +0x154 uint32_t vtable_0x154
+// @field Unknown +0x17C void* field_0x17C
+// @field Unknown +0x180 void* field_0x180
+void* __thiscall fn_005EF6D0(void* self) {
+    using DeletingDtor = void(__thiscall*)(void*, uint32_t);
+    using StrCtor = void(__thiscall*)(void* str, const char* text);
+    using StrDtor = void(__thiscall*)(void* str);
+    using VirtVoid = void(__thiscall*)(void* obj, void* arg);
+    using VirtInt = void(__thiscall*)(void* obj, uint32_t arg);
+
+    auto* base = static_cast<uint8_t*>(self);
+
+    ext_005EEEF0(self);
+
+    *reinterpret_cast<uint32_t*>(base + 0x00) = 0x0096B604u;
+    *reinterpret_cast<uint32_t*>(base + 0x04) = 0x0096B5BCu;
+    *reinterpret_cast<uint32_t*>(base + 0x08) = 0x0096B57Cu;
+    *reinterpret_cast<uint32_t*>(base + 0x0C) = 0x0096B52Cu;
+    *reinterpret_cast<uint32_t*>(base + 0x150) = 0x0096B514u;
+    *reinterpret_cast<uint32_t*>(base + 0x154) = 0x0096B50Cu;
+
+    ext_005EECA0(self);
+
+    // Replace the object at `offset`: release the old one via its deleting dtor (vtable[0]).
+    auto replace_ptr = [&](size_t offset, void* next) {
+        void* old = *reinterpret_cast<void**>(base + offset);
+        if (next != old && old != nullptr) {
+            auto* vtable = *reinterpret_cast<uintptr_t**>(old);
+            reinterpret_cast<DeletingDtor>(vtable[0])(old, 1);
+        }
+        *reinterpret_cast<void**>(base + offset) = next;
+    };
+
+    // Child A at +0x17C.
+    void* alloc_a = ext_006A5C62(0x1D4u);
+    void* obj_a = alloc_a ? ext_0061E890(alloc_a) : nullptr;
+    replace_ptr(0x17C, obj_a);
+
+    // Temporary std::string built from the literal at 0x0096B500, passed to obj_a->vtable[0x5C/4].
+    {
+        alignas(8) uint8_t str[0x1C] = {};
+        auto str_ctor = *reinterpret_cast<StrCtor*>(&mem_00924FE4);
+        auto str_dtor = *reinterpret_cast<StrDtor*>(&mem_00924FF4);
+        str_ctor(str, reinterpret_cast<const char*>(uintptr_t{0x0096B500u}));
+
+        auto* vtable = *reinterpret_cast<uintptr_t**>(obj_a);
+        reinterpret_cast<VirtVoid>(vtable[0x5C / 4])(obj_a, str);
+
+        str_dtor(str);
+    }
+
+    // obj_a->vtable[0xF8/4](self)
+    {
+        auto* vtable = *reinterpret_cast<uintptr_t**>(obj_a);
+        reinterpret_cast<VirtVoid>(vtable[0xF8 / 4])(obj_a, self);
+    }
+
+    // Child B at +0x180.
+    void* alloc_b = ext_006A5C62(0x164u);
+    void* obj_b = alloc_b ? ext_0061E9D0(alloc_b) : nullptr;
+    replace_ptr(0x180, obj_b);
+
+    {
+        alignas(8) uint8_t str[0x1C] = {};
+        auto str_ctor = *reinterpret_cast<StrCtor*>(&mem_00924FE4);
+        auto str_dtor = *reinterpret_cast<StrDtor*>(&mem_00924FF4);
+        str_ctor(str, reinterpret_cast<const char*>(uintptr_t{0x0096B4F4u}));
+
+        auto* vtable = *reinterpret_cast<uintptr_t**>(obj_b);
+        reinterpret_cast<VirtVoid>(vtable[0x5C / 4])(obj_b, str);
+
+        str_dtor(str);
+    }
+
+    // obj_b->vtable[0xF8/4](self)
+    {
+        auto* vtable = *reinterpret_cast<uintptr_t**>(obj_b);
+        reinterpret_cast<VirtVoid>(vtable[0xF8 / 4])(obj_b, self);
+    }
+
+    ext_00587920(self, obj_b, 0);
+
+    // (obj_a + 0x0C)->vtable[8](0)
+    {
+        uint8_t* sub_a = static_cast<uint8_t*>(obj_a) + 0x0C;
+        auto* vtable = *reinterpret_cast<uintptr_t**>(sub_a);
+        reinterpret_cast<VirtInt>(vtable[0x20 / 4])(sub_a, 0);
+    }
+
+    // (obj_b + 0x0C)->vtable[8](0)
+    {
+        uint8_t* sub_b = static_cast<uint8_t*>(obj_b) + 0x0C;
+        auto* vtable = *reinterpret_cast<uintptr_t**>(sub_b);
+        reinterpret_cast<VirtInt>(vtable[0x20 / 4])(sub_b, 0);
+    }
+
+    return self;
+}
+} // namespace lift_005EF6D0
