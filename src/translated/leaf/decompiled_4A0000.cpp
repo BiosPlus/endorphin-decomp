@@ -8103,3 +8103,35 @@ void fn_004AEEA0(void* self) {
     }
 }
 } // namespace lift_004AEEA0
+
+// [0x004AF4D0]
+namespace lift_004AF4D0 {
+extern void ext_0041A920(void* self, void* valuePtr);
+extern void* ext_00494000(void* self, uint32_t a1, uint32_t a2, uint32_t a3);
+extern void ext_004B07E0(void* self, const void* a1, uint32_t a2, uint32_t a3, void* a4, void* a5);
+extern void ext_006A5C5C(void* p);
+
+// @name Unknown::forwardSelectionWithTemps_004AF4D0
+// @class Unknown
+// @summary Builds a temp vector-like object and two triples, calls sub_004B07E0 on the member at +4 with them, then frees the temp buffer.
+// @field Unknown +0x04 void* field_0x04
+extern void fn_004AF4D0(void* self, uint32_t arg1, uint32_t arg2) {
+    uint32_t tmp[4];  // tmp[1] is a heap buffer pointer
+    tmp[1] = 0;
+    tmp[2] = 0;
+    tmp[3] = 0;
+
+    uint32_t triples[6];
+
+    ext_0041A920(tmp, &arg2);
+    ext_00494000(&triples[0], 0xFFFFFFFFu, 0, 0);
+    ext_00494000(&triples[3], 0xFFFFFFFFu, 0, 0);
+
+    void* inner = *reinterpret_cast<void**>(static_cast<char*>(self) + 0x4);
+    ext_004B07E0(inner, tmp, arg1, 0, &triples[3], &triples[0]);
+
+    if (tmp[1] != 0) {
+        ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(tmp[1])));
+    }
+}
+} // namespace lift_004AF4D0
