@@ -6831,3 +6831,49 @@ uint32_t fn_007C38C0(uint32_t crc, const uint8_t* buf, uint32_t len) {
     return ext_007C38E0(crc, buf, len);
 }
 } // namespace lift_007C38C0
+
+// [0x007C23C0] sub_007C23C0 (130 bytes)
+namespace lift_007C23C0 {
+// Known callee 0x007C3790: adler32Update (Adler-32 checksum update over a byte buffer (NMAX=5552 blocks, mod 65521); NULL buf returns 1)
+extern uint32_t ext_007C3790(uint32_t adler, const uint8_t* buf, uint32_t len);
+// Known callee 0x007C38C0: crc32UpdateGuarded (Returns 0 for a null buffer; otherwise tail-calls crc32Update with the same arguments.)
+extern uint32_t ext_007C38C0(uint32_t crc, const uint8_t* buf, uint32_t len);
+
+// @name Unknown::readChecksummedChunk_007C23C0 (descriptive; owner class not identified)
+// @class Unknown
+// @summary Copies min(remaining, want) bytes from the source cursor at +0x00 to dst, advancing the cursor, the position counter at +0x08 and decrementing remaining at +0x04; when the checksum mode at config->+0x18 is 1 (Adler-32) or 2 (CRC-32) the running checksum at +0x30 is updated over the copied bytes. Returns the byte count copied (0 if none).
+// @field Unknown +0x00 uint8_t* srcCursor
+// @field Unknown +0x04 uint32_t remaining
+// @field Unknown +0x08 uint32_t position
+// @field Unknown +0x1c void* config
+// @field Unknown +0x30 uint32_t checksum
+
+uint32_t fn_007C23C0(void* self, uint8_t* dst, uint32_t want) {
+    uint8_t*& srcCursor = lift_field<uint8_t*>(self, 0x00);
+    uint32_t& remaining = lift_field<uint32_t>(self, 0x04);
+    uint32_t& position = lift_field<uint32_t>(self, 0x08);
+    uint32_t& checksum = lift_field<uint32_t>(self, 0x30);
+    void* config = lift_field<void*>(self, 0x1c);
+    const uint32_t mode = lift_field<uint32_t>(config, 0x18);
+
+    uint32_t n = remaining;
+    if (n > want) {
+        n = want;
+    }
+    if (n == 0) {
+        return 0;
+    }
+
+    remaining -= n;
+    if (mode == 1) {
+        checksum = ext_007C3790(checksum, srcCursor, n);
+    } else if (mode == 2) {
+        checksum = ext_007C38C0(checksum, srcCursor, n);
+    }
+
+    std::memcpy(dst, srcCursor, n);
+    position += n;
+    srcCursor += n;
+    return n;
+}
+} // namespace lift_007C23C0
