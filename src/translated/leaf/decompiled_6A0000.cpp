@@ -5526,3 +5526,84 @@ void* fn_006A2B20(void* self, uint32_t arg1, void* arg2) {
     return self;
 }
 } // namespace lift_006A2B20
+
+// [0x006A2C30]
+namespace lift_006A2C30 {
+extern void ext_0069B290();
+void* fn_0069B290(void* self, void* out);
+
+extern void ext_006A2940();
+void* fn_006A2940(void* ret_buf, void* obj);
+
+// Imported MSVCR80 / MSVCP80 entry points (original asm called through IAT slots).
+extern void* ext_exception_ctor(void* self);                                            // mem_009251C4
+extern void* ext_basic_string_default_ctor(void* self);                                 // mem_00924FE8
+extern void* ext_basic_string_cstr_ctor(void* self, const char* s);                     // mem_00924FE4
+extern void* ext_basic_string_concat(void* ret, const void* lhs, const void* rhs);      // mem_00924FD0
+extern void* ext_basic_string_concat_cstr(void* ret, const void* lhs, const char* rhs); // mem_00924ECC
+extern void* ext_basic_string_assign(void* self, const void* src);                      // mem_00924FDC
+extern void* ext_basic_string_append(void* self, const void* src);                      // mem_00924FD8
+extern void ext_basic_string_dtor(void* self);                                          // mem_00924FF4
+
+extern int mem_009251C4;
+extern int mem_00924FE8;
+extern int mem_00924FE4;
+extern int mem_00924FD0;
+extern int mem_00924ECC;
+extern int mem_00924FDC;
+extern int mem_00924FD8;
+extern int mem_00924FF4;
+
+// @name ParseErrorException::ParseErrorException_006A2C30
+// @class ParseErrorException
+// @summary Constructs an exception object with vtable 0x0098FBDC, formatting its message at +0x0C from ErrorFormatter::FormatErrorPrefix_006A2940(arg2->field_0x88), formatErrorLine(arg2), and arg1.
+// @field ParseErrorException +0x00 uint32_t vptr
+// @field ParseErrorException +0x0C std::string message
+void* fn_006A2C30(void* self, const void* arg1, void* arg2) {
+    (void)&ext_0069B290;
+    (void)&ext_006A2940;
+    (void)&mem_009251C4;
+    (void)&mem_00924FE8;
+    (void)&mem_00924FE4;
+    (void)&mem_00924FD0;
+    (void)&mem_00924ECC;
+    (void)&mem_00924FDC;
+    (void)&mem_00924FD8;
+    (void)&mem_00924FF4;
+
+    ext_exception_ctor(self);
+    lift_field<uint32_t>(self, 0x00) = 0x00928EF0u;
+    void* msg_field = static_cast<uint8_t*>(self) + 0x0C;
+    ext_basic_string_default_ctor(msg_field);
+    lift_field<uint32_t>(self, 0x00) = 0x0098FBDCu;
+
+    alignas(8) uint8_t line_buf[0x1C];
+    alignas(8) uint8_t prefix_buf[0x1C];
+    alignas(8) uint8_t concat1_buf[0x1C];
+
+    void* line_str = fn_0069B290(arg2, line_buf);
+    void* err_obj = lift_field<void*>(arg2, 0x88);
+    void* prefix_str = fn_006A2940(prefix_buf, err_obj);
+    void* concat1 = ext_basic_string_concat(concat1_buf, prefix_str, line_str);
+    ext_basic_string_assign(msg_field, concat1);
+
+    ext_basic_string_dtor(concat1_buf);
+    ext_basic_string_dtor(prefix_buf);
+    ext_basic_string_dtor(line_buf);
+
+    alignas(8) uint8_t cstr_buf[0x1C];
+    alignas(8) uint8_t concat2_buf[0x1C];
+    alignas(8) uint8_t concat3_buf[0x1C];
+
+    void* cstr_str = ext_basic_string_cstr_ctor(cstr_buf, reinterpret_cast<const char*>(0x009903A4u));
+    void* concat2 = ext_basic_string_concat(concat2_buf, cstr_str, arg1);
+    void* concat3 = ext_basic_string_concat_cstr(concat3_buf, concat2, reinterpret_cast<const char*>(0x0099038Cu));
+    ext_basic_string_append(msg_field, concat3);
+
+    ext_basic_string_dtor(concat3_buf);
+    ext_basic_string_dtor(concat2_buf);
+    ext_basic_string_dtor(cstr_buf);
+
+    return self;
+}
+} // namespace lift_006A2C30

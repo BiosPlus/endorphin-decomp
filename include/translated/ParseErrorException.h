@@ -8,7 +8,7 @@
 // Recovered field layout for ParseErrorException:
 namespace lifted_layout {
 struct ParseErrorException_Fields {
-    // +0x0   uint32_t                 vptr  (evidence: 0x006A2B20)
-    // +0xC   std::string              message  (evidence: 0x006A2B20)
+    // +0x0   uint32_t                 vptr  (evidence: 0x006A2B20, 0x006A2C30)
+    // +0xC   std::string              message  (evidence: 0x006A2B20, 0x006A2C30)
 };
 } // namespace lifted_layout
