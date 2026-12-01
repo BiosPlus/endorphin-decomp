@@ -10017,3 +10017,133 @@ void __thiscall sub_0067BC40(void* self, const void* other) {
     ext_00694B60(mat, 0, static_cast<float*>(self));
 }
 } // namespace lift_0067BC40
+
+// [0x00675DD0]
+namespace lift_00675DD0 {
+// @name formatPropertyValueToString
+// @summary Formats a property value into an output std::string based on the property descriptor kind and flags.
+// @field PropertyWrapper +0x00 void* descriptor
+// @field PropertyWrapper +0x40 uint8_t[0x26] fallback_subobject
+// @field PropertyWrapper +0x66 uint8_t flag_0x66
+// @field PropertyWrapper +0x67 uint8_t flag_0x67
+// @field PropertyDescriptor +0x48 uint32_t kind
+// @field PropertyDescriptor +0xF9 uint8_t has_precision
+// @field PropertyDescriptor +0xFA uint8_t has_min
+// @field PropertyDescriptor +0xFB uint8_t has_max
+// @field PropertyDescriptor +0x104 int32_t precision
+// @field PropertyDescriptor +0x108 double min_value
+// @field PropertyDescriptor +0x110 double max_value
+
+    void* __thiscall ext_0041CEB0(void* self, void* out);
+    void* __cdecl ext_00404F00(void* out_str, int32_t value);
+    void* __thiscall ext_004EF2B0(void* self, void* out);
+    uint32_t __thiscall ext_00661950(void* self, void* arg);
+    void __thiscall ext_00493D90(void* self);
+    void* __cdecl ext_006648C0(void* out, double value, int32_t ivalue, int32_t arg_10);
+    void* __cdecl ext_00664840(void* out, float value);
+
+    extern uintptr_t mem_00924EA8;
+    extern uintptr_t mem_00924FDC;
+    extern uintptr_t mem_00924FF4;
+
+using StringClearFn = void(__thiscall*)(void*);
+using StringAssignFn = void*(__thiscall*)(void*, const void*);
+using StringDtorFn = void(__thiscall*)(void*);
+using SubobjGetFloatFn = float(__thiscall*)(void*, void*);
+using SubobjGetIntFn = int32_t(__thiscall*)(void*, void*);
+
+void __cdecl fn_00675DD0(void* arg0, void* arg1, void* arg2) {
+    uint8_t* desc = *reinterpret_cast<uint8_t**>(arg0);
+    if ((static_cast<uint8_t>(reinterpret_cast<uintptr_t>(arg2)) != 0) &&
+        (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(arg0) + 0x67) != 0)) {
+        reinterpret_cast<StringClearFn>(mem_00924EA8)(arg2);
+        return;
+    }
+
+    if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(arg0) + 0x66) != 0) {
+        std::string temp_str;
+        void* res = ext_0041CEB0(arg1, &temp_str);
+        reinterpret_cast<StringAssignFn>(mem_00924FDC)(arg2, res);
+        reinterpret_cast<StringDtorFn>(mem_00924FF4)(&temp_str);
+        return;
+    }
+
+    uint32_t kind = *reinterpret_cast<uint32_t*>(desc + 0x48);
+    if (kind == 0xC || kind == 0xB) {
+        void* subobj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(arg1) + 4);
+        void** vtable = *reinterpret_cast<void***>(subobj);
+        float val = reinterpret_cast<SubobjGetFloatFn>(vtable[1])(subobj, arg1);
+
+        if (*reinterpret_cast<uint8_t*>(desc + 0xFA) != 0) {
+            float min_val = static_cast<float>(*reinterpret_cast<double*>(desc + 0x108));
+            val = std::max(val, min_val);
+        }
+        if (*reinterpret_cast<uint8_t*>(desc + 0xFB) != 0) {
+            float max_val = static_cast<float>(*reinterpret_cast<double*>(desc + 0x110));
+            val = std::min(val, max_val);
+        }
+
+        std::string temp_str;
+        void* res = nullptr;
+        if (*reinterpret_cast<uint8_t*>(desc + 0xF9) != 0) {
+            int32_t prec = *reinterpret_cast<int32_t*>(desc + 0x104);
+            res = ext_006648C0(&temp_str, static_cast<double>(val), prec, 0);
+        } else {
+            res = ext_00664840(&temp_str, val);
+        }
+        reinterpret_cast<StringAssignFn>(mem_00924FDC)(arg2, res);
+        reinterpret_cast<StringDtorFn>(mem_00924FF4)(&temp_str);
+        return;
+    }
+
+    if (kind == 7) {
+        void* subobj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(arg1) + 4);
+        void** vtable = *reinterpret_cast<void***>(subobj);
+        int32_t v = reinterpret_cast<SubobjGetIntFn>(vtable[2])(subobj, arg1);
+        std::string temp_str;
+        void* res = ext_00404F00(&temp_str, v);
+        reinterpret_cast<StringAssignFn>(mem_00924FDC)(arg2, res);
+        reinterpret_cast<StringDtorFn>(mem_00924FF4)(&temp_str);
+        return;
+    }
+
+    if (kind == 8) {
+        void* subobj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(arg1) + 4);
+        void** vtable = *reinterpret_cast<void***>(subobj);
+        int32_t v = reinterpret_cast<SubobjGetIntFn>(vtable[2])(subobj, arg1);
+        if (v < 0) {
+            v = 0;
+        }
+        std::string temp_str;
+        void* res = ext_00404F00(&temp_str, v);
+        reinterpret_cast<StringAssignFn>(mem_00924FDC)(arg2, res);
+        reinterpret_cast<StringDtorFn>(mem_00924FF4)(&temp_str);
+        return;
+    }
+
+    if (kind == 0x13) {
+        std::string temp_str2;
+        void* s2 = ext_0041CEB0(arg1, &temp_str2);
+        uint8_t pair_out[16];
+        void* p = ext_004EF2B0(arg0, pair_out);
+        uint8_t ok = static_cast<uint8_t>(ext_00661950(p, s2));
+        ext_00493D90(pair_out);
+        reinterpret_cast<StringDtorFn>(mem_00924FF4)(&temp_str2);
+
+        void* res = nullptr;
+        if (ok != 0) {
+            res = ext_0041CEB0(arg1, &temp_str2);
+        } else {
+            res = ext_0041CEB0(reinterpret_cast<uint8_t*>(arg0) + 0x40, &temp_str2);
+        }
+        reinterpret_cast<StringAssignFn>(mem_00924FDC)(arg2, res);
+        reinterpret_cast<StringDtorFn>(mem_00924FF4)(&temp_str2);
+        return;
+    }
+
+    std::string temp_str3;
+    void* res = ext_0041CEB0(arg1, &temp_str3);
+    reinterpret_cast<StringAssignFn>(mem_00924FDC)(arg2, res);
+    reinterpret_cast<StringDtorFn>(mem_00924FF4)(&temp_str3);
+}
+} // namespace lift_00675DD0
