@@ -6186,3 +6186,23 @@ extern void __thiscall fn_007279A0(void* self, const char* str) {
     }
 }
 } // namespace lift_007279A0
+
+// [0x0072FD70]
+namespace lift_0072FD70 {
+extern int32_t __fastcall ext_006E7460(void* self);
+extern void __thiscall ext_007279A0(void* self, int32_t value);
+extern void __fastcall ext_006B9D70(void* self);
+extern int mem_008BDC58;
+
+// @name Unknown::writeTempValue_0072FD70
+// @class Unknown
+// @summary Reads an int32 from a stack-local temporary object and writes it to this, then destroys the temporary.
+extern void __fastcall fn_0072FD70(void* self) {
+    // metadata-only references (not real accesses): SEH frame scope-table constant
+    (void)&mem_008BDC58;
+    char temp[16];
+    int32_t value = ext_006E7460(temp);
+    ext_007279A0(self, value);
+    ext_006B9D70(temp);
+}
+} // namespace lift_0072FD70
