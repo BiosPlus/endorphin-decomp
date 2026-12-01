@@ -2691,3 +2691,95 @@ void fn_007325C0(void* self, void* other) {
     ext_006D80A0();
 }
 } // namespace lift_007325C0
+
+// [0x007393E0] sub_007393E0 (608 bytes)
+namespace lift_007393E0 {
+extern void* ext_006A5C62(uint32_t size);
+extern void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+extern void __thiscall ext_006D2370(void* self);
+extern void* __thiscall ext_006D2390(void* self, void* arg1);
+extern void* __fastcall ext_006D2A30(void* self);
+extern int32_t __thiscall ext_006D2BD0(void* self, uint32_t* args);
+extern void __cdecl ext_006D80A0(void);
+extern bool __thiscall ext_00726770(void* self, uint32_t key);
+extern void __thiscall ext_00726840(void* self);
+extern bool __thiscall ext_00726860(void* self);
+extern void __thiscall ext_007268D0(void* self);
+extern int32_t __thiscall ext_00726900(void* self);
+extern uint32_t __thiscall ext_00726AA0(void* self, uint32_t key, uint32_t defaultValue);
+extern int32_t __thiscall ext_00726AE0(void* self);
+extern uint32_t __thiscall ext_00726B40(void* self, uint32_t key, uint32_t defaultValue);
+extern double __thiscall ext_00726BE0(void* self);
+extern int __cdecl ext_00743480(const char* arg);
+extern int __cdecl ext_007435A0(const char* str);
+
+// @name Unknown::buildOptionRecords_007393E0
+// @class Unknown
+// @summary Repeatedly allocates a 0x38-byte record, populates two string-match codes and a 3-double vector array from the subobject at self+0xAC+4, and appends each record to container while key 0xAADBB4 succeeds.
+// @field Unknown +0xAC void* field_0xAC
+bool __thiscall fn_007393E0(void* self, void* container) {
+    auto recv = [self]() -> void* {
+        return static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    };
+
+    if (!ext_00726770(recv(), 0x00AADBB4u)) {
+        return true;
+    }
+
+    do {
+        uint8_t* obj = static_cast<uint8_t*>(ext_006A5C62(0x38));
+        if (obj != nullptr) {
+            lift_field<uint32_t>(obj, 0x00) = 0;
+            lift_field<uint32_t>(obj, 0x04) = 0;
+
+            uint8_t* arrA = obj + 0x08;
+            ext_006D2130(arrA, 0x10, 0x20);
+            lift_field<void*>(arrA, 0x14) = arrA + 0x10;
+
+            uint8_t* arrB = obj + 0x20;
+            ext_006D2130(arrB, 0x10, 4);
+            lift_field<void*>(arrB, 0x14) = arrB + 0x10;
+        }
+
+        ext_00726AE0(recv());
+
+        if (ext_00726860(recv())) {
+            ext_00726B40(recv(), 0x00AACD0Cu, 0);
+            uint32_t val1 = ext_00726AA0(recv(), 0x00AADC2Cu, 0x00B5D2C0u);
+            uint32_t val2 = ext_00726AA0(recv(), 0x00AADC10u, 0x00B5D2C0u);
+
+            lift_field<int32_t>(obj, 0x00) = ext_00743480(reinterpret_cast<const char*>(static_cast<uintptr_t>(val1)));
+            lift_field<int32_t>(obj, 0x04) = ext_007435A0(reinterpret_cast<const char*>(static_cast<uintptr_t>(val2)));
+
+            if (ext_00726770(recv(), 0x00AADC44u)) {
+                int32_t count = ext_00726900(recv()) / 3;
+                if (count > 0) {
+                    for (int32_t i = 0; i < count; ++i) {
+                        uint8_t scratch[0x20];
+                        ext_006D2370(scratch);
+                        double* vec = static_cast<double*>(ext_006D2A30(scratch));
+                        for (int j = 0; j < 3; ++j) {
+                            vec[j] = ext_00726BE0(recv());
+                        }
+                        uint8_t argCopy[0x20];
+                        ext_006D2390(argCopy, scratch);
+                        ext_006D2BD0(obj + 0x08, reinterpret_cast<uint32_t*>(argCopy));
+                        ext_006D80A0();
+                    }
+                }
+                ext_00726840(recv());
+            }
+
+            ext_007268D0(recv());
+        }
+
+        ext_00726840(recv());
+
+        int32_t insertIdx = lift_field<int32_t>(container, 0);
+        ext_006D2170(container, insertIdx, &obj);
+    } while (ext_00726770(recv(), 0x00AADBB4u));
+
+    return true;
+}
+} // namespace lift_007393E0
