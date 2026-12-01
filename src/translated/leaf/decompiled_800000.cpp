@@ -5183,3 +5183,41 @@ int fn_0080D820(int mode, void* ctx) {
     }
 }
 } // namespace lift_0080D820
+
+// [0x00804360]
+namespace lift_00804360 {
+// @name Unknown::computeOffsetDot_00804360
+// @class Unknown
+// @summary Computes out = dispatch(obj+0x34/+0x38) difference plus obj offset vector and returns dot(p2, out); branch on flag selects which dispatch receives -p2 vs p2.
+// @field Unknown +0x18 float field_0x18
+// @field Unknown +0x1c float field_0x1c
+// @field Unknown +0x20 float field_0x20
+// @field Unknown +0x34 void* field_0x34
+// @field Unknown +0x38 void* field_0x38
+
+extern void ext_007F5950(void* arg1, void* arg2, void* arg3);
+
+float fn_00804360(float* out, float* p2, int32_t flag, void* obj) {
+    float neg[3] = { -p2[0], -p2[1], -p2[2] };
+    float tmp[3];
+
+    if (flag > 0) {
+        ext_007F5950(lift_field<void*>(obj, 0x34), p2, tmp);
+        ext_007F5950(lift_field<void*>(obj, 0x38), neg, out + 3);
+    } else {
+        ext_007F5950(lift_field<void*>(obj, 0x34), neg, tmp);
+        ext_007F5950(lift_field<void*>(obj, 0x38), p2, out + 3);
+    }
+
+    out[0] = tmp[0] - out[3];
+    out[1] = tmp[1] - out[4];
+    out[2] = tmp[2] - out[5];
+
+    out[0] += lift_field<float>(obj, 0x18);
+    out[1] += lift_field<float>(obj, 0x1c);
+    out[2] += lift_field<float>(obj, 0x20);
+
+    float s = p2[1] * out[1] + p2[0] * out[0];
+    return s + p2[2] * out[2];
+}
+} // namespace lift_00804360
