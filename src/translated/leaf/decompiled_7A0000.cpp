@@ -4218,3 +4218,228 @@ void fn_007A1670(void** pObjPtr, uint32_t count1, uint32_t count2) {
     }
 }
 } // namespace lift_007A1670
+
+// [0x007ACB50]
+namespace lift_007ACB50 {
+// @name Unknown::allocOrResizeOptionalSlots_007ACB50
+// @class Unknown
+// @summary Allocates, initializes, or resizes optional array slots on self according to mask bits, releasing any slot whose count is zero.
+// @field Unknown +0x12 uint16_t field_0x12
+// @field Unknown +0x14 void* field_0x14
+// @field Unknown +0x18 uint16_t field_0x18
+// @field Unknown +0x1c void* field_0x1c
+// @field Unknown +0x20 uint16_t field_0x20
+// @field Unknown +0x24 void* field_0x24
+// @field Unknown +0xb4 uint16_t field_0xb4
+// @field Unknown +0xb8 void* field_0xb8
+// @field Unknown +0xbc void* field_0xbc
+// @field Unknown +0x128 uint16_t field_0x128
+// @field Unknown +0x12c void* field_0x12c
+// @field Unknown +0x134 uint32_t field_0x134
+// @field Unknown +0x148 void* field_0x148
+
+
+void ext_007AA510(uint32_t idx);
+void ext_007AC960(void* self, uint32_t mask);
+
+extern void* (*mem_0092522C)(size_t, size_t);
+extern void* (*mem_00925290)(void*, size_t);
+extern uint8_t mem_00B61219;
+extern uint32_t mem_009989B8;
+extern uint32_t mem_009989A8;
+extern uint32_t mem_009988B0;
+extern uint32_t mem_009988B4;
+extern uint32_t mem_009988B8;
+extern uint32_t mem_009989BA;
+extern uint32_t mem_009989AA;
+extern uint32_t mem_009988C0;
+extern uint32_t mem_009988C4;
+extern uint32_t mem_009989BC;
+extern uint32_t mem_009989AC;
+extern uint32_t mem_009988C8;
+extern uint32_t mem_009988CC;
+extern uint32_t mem_009989BE;
+extern uint32_t mem_009989AE;
+extern uint8_t mem_009989C8[];
+extern uint32_t mem_009989C0;
+extern uint32_t mem_009989B0;
+extern uint32_t mem_009989C2;
+extern uint32_t mem_009989B2;
+extern uint32_t mem_009989C4;
+extern uint32_t mem_009989B4;
+
+static bool alloc_or_realloc_slot(void* self, uint32_t count, size_t elem_size,
+                                  size_t ptr_off, void** out_ptr, bool* out_was_new) {
+    void* ptr = lift_field<void*>(self, ptr_off);
+    if (!ptr) {
+        ptr = mem_0092522C(count, elem_size);
+        lift_field<void*>(self, ptr_off) = ptr;
+        if (!ptr) {
+            ext_007AA510(1);
+            if (!mem_00B61219) {
+                return false;
+            }
+        }
+        *out_ptr = ptr;
+        *out_was_new = true;
+    } else {
+        void* new_ptr = mem_00925290(ptr, static_cast<size_t>(count) * elem_size);
+        if (!new_ptr) {
+            ext_007AA510(1);
+            if (!mem_00B61219) {
+                return false;
+            }
+        }
+        lift_field<void*>(self, ptr_off) = new_ptr;
+        *out_ptr = new_ptr;
+        *out_was_new = false;
+    }
+    return true;
+}
+
+void fn_007ACB50(void* self, uint32_t mask) {
+    if (!self) {
+        ext_007AA510(2);
+        if (!mem_00B61219) {
+            return;
+        }
+    }
+
+    if ((mask & static_cast<uint16_t>(mem_009989B8)) == static_cast<uint16_t>(mem_009989B8)) {
+        uint16_t count = lift_field<uint16_t>(self, 0x12);
+        if (count == 0) {
+            ext_007AC960(self, static_cast<uint16_t>(mem_009989A8));
+        } else {
+            void* ptr = nullptr;
+            bool was_new = false;
+            if (!alloc_or_realloc_slot(self, count, 0x0c, 0x14, &ptr, &was_new)) {
+                return;
+            }
+            if (was_new) {
+                uint16_t n = lift_field<uint16_t>(self, 0x12);
+                for (uint32_t i = 0; i < n; ++i) {
+                    uint32_t* dst = static_cast<uint32_t*>(ptr) + i * 3;
+                    dst[0] = mem_009988B0;
+                    dst[1] = mem_009988B4;
+                    dst[2] = mem_009988B8;
+                }
+            }
+        }
+    }
+
+    if ((mask & static_cast<uint16_t>(mem_009989BA)) == static_cast<uint16_t>(mem_009989BA)) {
+        uint16_t count = lift_field<uint16_t>(self, 0x20);
+        if (count == 0) {
+            ext_007AC960(self, static_cast<uint16_t>(mem_009989AA));
+        } else {
+            void* ptr = nullptr;
+            bool was_new = false;
+            if (!alloc_or_realloc_slot(self, count, 0x08, 0x24, &ptr, &was_new)) {
+                return;
+            }
+            if (was_new) {
+                uint16_t n = lift_field<uint16_t>(self, 0x20);
+                for (uint32_t i = 0; i < n; ++i) {
+                    uint32_t* dst = static_cast<uint32_t*>(ptr) + i * 2;
+                    dst[0] = mem_009988C0;
+                    dst[1] = mem_009988C4;
+                }
+            }
+        }
+    }
+
+    if ((mask & static_cast<uint16_t>(mem_009989BC)) == static_cast<uint16_t>(mem_009989BC)) {
+        uint16_t count = lift_field<uint16_t>(self, 0xb4);
+        if (count == 0) {
+            ext_007AC960(self, static_cast<uint16_t>(mem_009989AC));
+        } else {
+            void* ptr = nullptr;
+            bool was_new = false;
+            if (!alloc_or_realloc_slot(self, count, 0x08, 0xb8, &ptr, &was_new)) {
+                return;
+            }
+            if (was_new) {
+                uint16_t n = lift_field<uint16_t>(self, 0xb4);
+                for (uint32_t i = 0; i < n; ++i) {
+                    uint32_t* dst = static_cast<uint32_t*>(ptr) + i * 2;
+                    dst[0] = mem_009988C8;
+                    dst[1] = mem_009988CC;
+                }
+            }
+        }
+    }
+
+    if ((mask & static_cast<uint16_t>(mem_009989BE)) == static_cast<uint16_t>(mem_009989BE)) {
+        uint16_t count = lift_field<uint16_t>(self, 0x128);
+        if (count == 0) {
+            ext_007AC960(self, static_cast<uint16_t>(mem_009989AE));
+        } else {
+            void* ptr = nullptr;
+            bool was_new = false;
+            if (!alloc_or_realloc_slot(self, count, 0x18, 0x12c, &ptr, &was_new)) {
+                return;
+            }
+            if (was_new) {
+                uint16_t n = lift_field<uint16_t>(self, 0x128);
+                for (uint32_t i = 0; i < n; ++i) {
+                    std::memcpy(static_cast<uint8_t*>(ptr) + i * 0x18, mem_009989C8, 0x18);
+                }
+            }
+        }
+    }
+
+    if ((mask & static_cast<uint16_t>(mem_009989C0)) == static_cast<uint16_t>(mem_009989C0)) {
+        uint16_t count = lift_field<uint16_t>(self, 0xb4);
+        if (count == 0) {
+            ext_007AC960(self, static_cast<uint16_t>(mem_009989B0));
+        } else {
+            void* ptr = nullptr;
+            bool was_new = false;
+            if (!alloc_or_realloc_slot(self, count, 0x04, 0xbc, &ptr, &was_new)) {
+                return;
+            }
+            if (was_new) {
+                uint16_t n = lift_field<uint16_t>(self, 0xb4);
+                for (uint32_t i = 0; i < n; ++i) {
+                    static_cast<uint32_t*>(ptr)[i] = 0;
+                }
+            }
+        }
+    }
+
+    if ((mask & static_cast<uint16_t>(mem_009989C2)) == static_cast<uint16_t>(mem_009989C2)) {
+        uint32_t size = lift_field<uint32_t>(self, 0x134);
+        if (size == 0) {
+            ext_007AC960(self, static_cast<uint16_t>(mem_009989B2));
+        } else {
+            void* ptr = nullptr;
+            bool was_new = false;
+            if (!alloc_or_realloc_slot(self, size, 0x01, 0x148, &ptr, &was_new)) {
+                return;
+            }
+            if (was_new) {
+                std::memset(ptr, 0, lift_field<uint32_t>(self, 0x134));
+            }
+        }
+    }
+
+    if ((mask & static_cast<uint16_t>(mem_009989C4)) == static_cast<uint16_t>(mem_009989C4)) {
+        uint16_t count = lift_field<uint16_t>(self, 0x12);
+        if (count == 0) {
+            ext_007AC960(self, static_cast<uint16_t>(mem_009989B4));
+        } else {
+            void* ptr = nullptr;
+            bool was_new = false;
+            if (!alloc_or_realloc_slot(self, count, 0x02, 0x1c, &ptr, &was_new)) {
+                return;
+            }
+            if (was_new) {
+                uint16_t n = lift_field<uint16_t>(self, 0x18);
+                for (uint32_t i = 0; i < n; ++i) {
+                    static_cast<uint16_t*>(ptr)[i] = 0;
+                }
+            }
+        }
+    }
+}
+} // namespace lift_007ACB50
