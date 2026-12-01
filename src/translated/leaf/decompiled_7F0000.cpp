@@ -2960,3 +2960,121 @@ uint32_t fn_007FE360(void* self, void* out) {
     return 1;
 }
 } // namespace lift_007FE360
+
+// [0x007F2660]
+namespace lift_007F2660 {
+// @name packMatricesAoSoA4
+// @summary Packs 4x4 matrices into 4-wide AoSoA (12x4 floats per block) with padding
+
+static inline int32_t sdiv4(int32_t x) {
+    return (x + ((x >> 31) & 3)) >> 2;
+}
+
+static inline int32_t smod4(int32_t x) {
+    int32_t r = x & 0x80000003;
+    if (r < 0) {
+        r = ((r - 1) | -4) + 1;
+    }
+    return r;
+}
+
+void __cdecl sub_007F2660(
+    float* out,
+    int32_t /*a2*/,
+    int32_t /*a3*/,
+    int32_t* dst_counts,
+    int32_t /*a5*/,
+    int32_t /*a6*/,
+    int32_t* total_count_out,
+    const float* src_matrices,
+    int32_t /*a9*/,
+    int32_t /*a10*/,
+    int32_t /*a11*/,
+    int32_t /*a12*/,
+    int32_t /*a13*/,
+    int32_t /*a14*/,
+    const int32_t* sub_counts,
+    int32_t /*a16*/,
+    int32_t /*a17*/,
+    const int32_t* outer_counts,
+    int32_t num_outer
+) {
+    *total_count_out = 0;
+    if (num_outer == 0) {
+        return;
+    }
+
+    int32_t dst_idx = 0;
+    int32_t src_idx = 0;
+    int32_t sub_idx = 0;
+    const float* src = src_matrices;
+    int32_t* dst_cnt_ptr = dst_counts;
+    intptr_t outer_diff = reinterpret_cast<intptr_t>(outer_counts) - reinterpret_cast<intptr_t>(dst_counts);
+
+    for (int32_t outer = num_outer; outer != 0; --outer) {
+        *dst_cnt_ptr = 0;
+        int32_t mid_count = *reinterpret_cast<const int32_t*>(reinterpret_cast<const char*>(dst_cnt_ptr) + outer_diff);
+        for (int32_t mid = 0; mid < mid_count; ++mid) {
+            int32_t inner_count = sub_counts[sub_idx];
+            for (int32_t inner = 0; inner < inner_count; ++inner) {
+                int32_t base = sdiv4(dst_idx) * 48 + smod4(dst_idx);
+                for (int32_t r = 0; r < 4; ++r) {
+                    for (int32_t c = 0; c < 3; ++c) {
+                        out[base + r * 12 + c * 4] = src[r * 4 + c];
+                    }
+                }
+                *dst_cnt_ptr += 1;
+                src_idx += 1;
+                src += 16;
+                dst_idx += 1;
+            }
+
+            int32_t src_rem = smod4(src_idx);
+            if (src_rem != 0) {
+                int32_t pad = 4 - src_rem;
+                src += pad * 16;
+                src_idx += pad;
+            }
+
+            if (smod4(dst_idx) != 0) {
+                int32_t tmp_idx = dst_idx;
+                for (int32_t k = 0; k < 4; ++k) {
+                    int32_t base = sdiv4(tmp_idx) * 48 + smod4(tmp_idx);
+                    for (int32_t c = 0; c < 6; ++c) {
+                        out[base + c * 4] = 0.0f;
+                        out[base + 24 + c * 4] = 0.0f;
+                    }
+                    tmp_idx += 1;
+                }
+                dst_idx += 4;
+                *dst_cnt_ptr += 4;
+            }
+
+            sub_idx += 1;
+        }
+
+        int32_t dst_rem = smod4(dst_idx);
+        if (dst_rem != 0) {
+            int32_t prev = dst_idx - 4;
+            if (smod4(prev) == 0) {
+                dst_idx = prev;
+            } else {
+                dst_idx -= dst_rem;
+            }
+
+            int32_t cnt = *dst_cnt_ptr;
+            int32_t cnt_prev = cnt - 4;
+            int32_t cnt_rem = smod4(cnt_prev);
+            if (cnt_rem == 0) {
+                cnt = cnt_prev;
+            } else {
+                cnt -= cnt_rem;
+            }
+            *dst_cnt_ptr = cnt;
+        }
+
+        *total_count_out += *dst_cnt_ptr;
+        dst_cnt_ptr += 1;
+    }
+}
+} // namespace lift_007F2660
