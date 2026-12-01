@@ -9564,3 +9564,66 @@ void __thiscall fn_00403F30(void* self, const void* filename_str, int32_t width,
     ext_00403290(self);
 }
 } // namespace lift_00403F30
+
+// [0x004075D0]
+namespace lift_004075D0 {
+// @name sub_004075D0
+// @summary Saves the current tab's edits, appends a new tab and default item, and selects it
+// @field this +0x170 uint8_t tabCtrl
+// @field this +0x190 void* tabHwnd
+// @field this +0x560 uint8_t itemsVec
+// @field this +0x564 uint8_t* itemsBegin
+// @field this +0x568 uint8_t* itemsEnd
+
+#ifndef TCM_GETCURSEL
+#define TCM_GETCURSEL 0x130B
+#endif
+
+extern void __thiscall ext_00405730(void* self, int32_t index);
+extern void* __cdecl ext_00404F00(void* out_str, int32_t value);
+extern int32_t __thiscall ext_006A5F3E(void* self, uint32_t nMask, int32_t nItem, const char* lpszItem, int32_t nImage, intptr_t lParam);
+extern void* __thiscall ext_00404C60(void* self, uint32_t tag);
+extern void __thiscall ext_004073C0(void* self, const void* value);
+extern void __thiscall ext_00404CD0(void* self);
+extern void __thiscall ext_00405450(void* self, uint32_t index);
+
+extern uintptr_t mem_00925694; // USER32!SendMessageA
+extern uintptr_t mem_00924FF0; // MSVCP80 std::string::c_str()
+extern uintptr_t mem_00924FF4; // MSVCP80 std::string::~string()
+
+void __thiscall fn_004075D0(void* self) {
+    using SendMessageAFn = intptr_t(__stdcall*)(void*, uint32_t, uintptr_t, intptr_t);
+    using StrCStrFn = const char*(__thiscall*)(const void*);
+    using StrDtorFn = void(__thiscall*)(void*);
+
+    auto sendMsg = reinterpret_cast<SendMessageAFn>(mem_00925694);
+    auto strCStr = reinterpret_cast<StrCStrFn>(mem_00924FF0);
+    auto strDtor = reinterpret_cast<StrDtorFn>(mem_00924FF4);
+
+    void* tabHwnd = lift_field<void*>(self, 0x190);
+    int32_t curSel = static_cast<int32_t>(sendMsg(tabHwnd, TCM_GETCURSEL, 0, 0));
+    ext_00405730(self, curSel);
+
+    uint8_t* itemsBegin = lift_field<uint8_t*>(self, 0x564);
+    void* itemsVec = reinterpret_cast<uint8_t*>(self) + 0x560;
+    int32_t count = 0;
+    if (itemsBegin != nullptr) {
+        uint8_t* itemsEnd = lift_field<uint8_t*>(self, 0x568);
+        count = static_cast<int32_t>(itemsEnd - itemsBegin) / 0x58;
+    }
+
+    alignas(8) uint8_t strBuf[0x1C]{};
+    void* strPtr = ext_00404F00(strBuf, count);
+    const char* label = strCStr(strPtr);
+    void* tabCtrl = reinterpret_cast<uint8_t*>(self) + 0x170;
+    ext_006A5F3E(tabCtrl, 1, count, label, 0, 0);
+    strDtor(strBuf);
+
+    alignas(8) uint8_t itemBuf[0x58]{};
+    void* itemPtr = ext_00404C60(itemBuf, 0xC8);
+    ext_004073C0(itemsVec, itemPtr);
+    ext_00404CD0(itemBuf);
+
+    ext_00405450(self, static_cast<uint32_t>(count));
+}
+} // namespace lift_004075D0
