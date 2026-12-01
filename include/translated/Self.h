@@ -727,7 +727,7 @@ struct Self_Fields {
     // +0x420 void*                    field_0x420  (evidence: 0x00555AB0) // CONFLICT: multiple definitions at +0x420
     // +0x444 uint32_t                 field_0x444  (evidence: 0x00424320)
     // +0x448 char[0x5C]               subobj_448  (evidence: 0x00408470)
-    // +0x458 std::string              field_0x458  (evidence: 0x005947B0, 0x0059DDA0)
+    // +0x458 std::string              field_0x458  (evidence: 0x005947B0, 0x0059DDA0, 0x005A8C70)
     // +0x46C void*                    scratchString  (evidence: 0x00570460)
     // +0x470 void*                    field_0x470  (evidence: 0x0055DF80, 0x0055E050)
     // +0x490 void*                    field_0x490  (evidence: 0x005A5AD0)
@@ -763,10 +763,10 @@ struct Self_Fields {
     // +0x590 void*                    list1_head  (evidence: 0x005A1150) // CONFLICT: multiple definitions at +0x590
     // +0x590 void*                    tree_58C_head  (evidence: 0x005A12B0) // CONFLICT: multiple definitions at +0x590
     // +0x590 void*                    tree_head  (evidence: 0x005A1070) // CONFLICT: multiple definitions at +0x590
-    // +0x598 void*                    field_0x598  (evidence: 0x005A5AD0) // CONFLICT: multiple definitions at +0x598
+    // +0x598 void*                    field_0x598  (evidence: 0x005A5AD0, 0x005A8C70) // CONFLICT: multiple definitions at +0x598
     // +0x598 void*                    list2_sentinel  (evidence: 0x005A1150) // CONFLICT: multiple definitions at +0x598
     // +0x598 void*                    tree_598  (evidence: 0x005A12B0) // CONFLICT: multiple definitions at +0x598
-    // +0x59C void*                    field_0x59C  (evidence: 0x005A5AD0) // CONFLICT: multiple definitions at +0x59C
+    // +0x59C void*                    field_0x59C  (evidence: 0x005A5AD0, 0x005A8C70) // CONFLICT: multiple definitions at +0x59C
     // +0x59C void*                    list2_head  (evidence: 0x005A1150) // CONFLICT: multiple definitions at +0x59C
     // +0x59C void*                    tree_598_head  (evidence: 0x005A12B0) // CONFLICT: multiple definitions at +0x59C
     // +0x5B8 void*                    hwndList1  (evidence: 0x00451D30)
@@ -776,6 +776,7 @@ struct Self_Fields {
     // +0x5F8 uint32_t                 field_0x5F8  (evidence: 0x005947B0, 0x0059E060) // CONFLICT: multiple definitions at +0x5F8
     // +0x5F8 void*                    field_0x5F8  (evidence: 0x005A5AD0) // CONFLICT: multiple definitions at +0x5F8
     // +0x5F8 int32_t                  field_0x5f8  (evidence: 0x0059DBA0) // CONFLICT: multiple definitions at +0x5F8
+    // +0x5FC void*                    field_0x5FC  (evidence: 0x005A8C70)
     // +0x61C uint32_t result (written with the return value of ext_00661A90)  (evidence: 0x005947B0, 0x0059DC60)
     // +0x684 uint32_t                 index  (evidence: 0x004053C0) // CONFLICT: multiple definitions at +0x684
     // +0x684 uint32_t                 selected_index  (evidence: 0x004051A0) // CONFLICT: multiple definitions at +0x684
