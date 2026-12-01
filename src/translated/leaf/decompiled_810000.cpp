@@ -750,3 +750,35 @@ void fn_00810490(void* self, uint32_t value) {
     ext_0080F070(out, value, valHi, flags, width, precision, base);
 }
 } // namespace lift_00810490
+
+// [0x008104C0]
+namespace lift_008104C0 {
+// @name FormatIntegerFromSpec_008104C0
+// @class FormatRequest
+// @summary Unpacks a format request (output sink, value low word, spec block) and forwards it to FormatInteger64 with the sign/prefix flag bit 0x4000 forced on and a zero high word.
+// @field FormatRequest +0x00 uint32_t out_ptr
+// @field FormatRequest +0x04 uint32_t spec_ptr
+// @field FormatSpec +0x04 uint32_t flags
+// @field FormatSpec +0x08 int32_t width
+// @field FormatSpec +0x0c int32_t precision
+// @field FormatSpec +0x10 int32_t base
+
+extern void ext_0080F070(void* out, uint32_t valLo, uint32_t valHi, uint32_t flags,
+                         int32_t width, int32_t precision, int32_t base);
+
+extern void fn_008104C0(void* p, uint32_t valLo) {
+    // Addresses are 32-bit values stored inside the structs; rebuild host pointers from them.
+    const uint32_t spec_addr = lift_field<uint32_t>(p, 0x4);
+    void* spec = reinterpret_cast<void*>(static_cast<uintptr_t>(spec_addr));
+
+    const uint32_t out_addr = lift_field<uint32_t>(p, 0x0);
+    void* out = reinterpret_cast<void*>(static_cast<uintptr_t>(out_addr));
+
+    const uint32_t flags = lift_field<uint32_t>(spec, 0x4) | 0x4000u;
+    const int32_t width = lift_field<int32_t>(spec, 0x8);
+    const int32_t precision = lift_field<int32_t>(spec, 0xc);
+    const int32_t base = lift_field<int32_t>(spec, 0x10);
+
+    ext_0080F070(out, valLo, 0u, flags, width, precision, base);
+}
+} // namespace lift_008104C0
