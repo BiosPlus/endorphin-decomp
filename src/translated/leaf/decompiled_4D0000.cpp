@@ -3357,3 +3357,85 @@ void __thiscall fn_004DE020(void* self) {
     ext_004E8050(frame + 0x24);
 }
 } // namespace lift_004DE020
+
+// [0x004D9F50] sub_004D9F50 (261 bytes)
+namespace lift_004D9F50 {
+// Known callee 0x005E12F0: Unknown::forwardToChildSlot7 (If the child pointer at +0x234 is non-null, tail-calls its vtable slot at byte offset 0x1C with the child as this; otherwise returns.)
+extern void ext_005E12F0(void* self);
+// Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
+extern int32_t ext_00594000(void);
+// Known callee 0x006426A0: sub_006426A0 (Member forwarding thunk: loads subobject pointer at +0xC and tail-calls sub_006489A0.)
+extern void ext_006426A0(void* self);
+// Known callee 0x006426C0: sub_006426C0 (Member forwarding thunk: loads subobject pointer at +0xC and tail-calls sub_006489E0.)
+extern void ext_006426C0(void* self);
+// Known callee 0x005C1310: Unknown::advanceNodeAndApplyMotion_005C1310 (Validates the node link pair in p, advances the node, and applies a blended relative motion between the frame pair held at self+0x158.)
+extern void ext_005C1310(void* self, void* p, float blend);
+// Known callee 0x00673C20: sub_00673C20 (Auto-lifted identical-shape clone of 0x00667030 (advanceCursorSkipFlagged).)
+extern void ext_00673C20(void* self);
+// _invalid_parameter_noinfo import slot; the guard calls in the original are debug asserts and are not reproduced.
+extern int mem_00925134;
+
+namespace {
+
+// 32-bit guest address -> host pointer helper.
+inline void* G(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+// Loop-local cursor pair: {head sentinel, current node}, laid out as the stack pair at [esp+0x14]/[esp+0x18].
+struct PushIter {
+    uint32_t cur;
+    uint32_t nxt;
+};
+
+} // namespace
+
+// @name Unknown::forwardChildSlotsAndApplyMotions_004D9F50
+// @class Unknown
+// @summary Forwards each non-null child in the self slot array to its slot 7, then applies a unit-blend node motion for every node in the list at X+0x598 (X = self+0x214).
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x1F8 uint8_t field_0x1F8
+// @field Unknown +0x1F9 uint8_t field_0x1F9
+// @field Unknown +0x204 uint32_t field_0x204
+// @field Unknown +0x214 uint32_t field_0x214
+void __thiscall fn_004D9F50(void* self) {
+    (void)&mem_00925134;
+
+    // Phase 1: for each 4-byte slot in [self+0x04, self+0x08), forward to the child's slot 7.
+    uint32_t cur = lift_field<uint32_t>(self, 0x04);
+    while (cur != lift_field<uint32_t>(self, 0x08)) {
+        uint32_t child = lift_field<uint32_t>(G(cur), 0);
+        if (child != 0) {
+            ext_005E12F0(G(child));
+        }
+        cur += 4;
+    }
+
+    // Phase 2: global object (from ext_00594000) -> subobject at +0xF8; forward via thunks unless flagged.
+    uint32_t sub = lift_field<uint32_t>(G(static_cast<uint32_t>(ext_00594000())), 0xF8);
+    if (lift_field<uint8_t>(self, 0x1F8) == 0) {
+        ext_006426A0(G(sub));
+    }
+    if (lift_field<uint8_t>(self, 0x1F9) == 0) {
+        ext_006426C0(G(sub));
+    }
+
+    // Phase 3: X = self->[+0x214]; head sentinel H = X+0x598; sentinel link = [H+4] = [X+0x59C].
+    uint32_t x = lift_field<uint32_t>(self, 0x214);
+    uint32_t head = x + 0x598;
+    uint32_t m = lift_field<uint32_t>(G(x), 0x59C);
+    uint32_t first = lift_field<uint32_t>(G(m), 0);
+
+    PushIter it{head, first};
+    while (true) {
+        uint32_t sentinelNext = lift_field<uint32_t>(G(head), 0x04);
+        if (it.nxt == sentinelNext) {
+            break;
+        }
+        uint32_t payload = lift_field<uint32_t>(G(it.nxt), 0x28);
+        ext_005C1310(G(payload), G(lift_field<uint32_t>(self, 0x204)), 1.0f);
+        ext_00673C20(&it);
+    }
+}
+} // namespace lift_004D9F50
