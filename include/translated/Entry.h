@@ -11,6 +11,7 @@ struct Entry_Fields {
     // +0x0   std::string              field_0x00  (evidence: 0x0049ECB0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 field_0x00  (evidence: 0x007AF580, 0x007F0B60) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint8_t                  flag_0x00  (evidence: 0x00427270) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 key  (evidence: 0x00709630) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint16_t                 tag  (evidence: 0x007B0840) // CONFLICT: multiple definitions at +0x0
     // +0x1   uint8_t                  flag_0x01  (evidence: 0x00427270)
     // +0x2   uint8_t                  flag_0x02  (evidence: 0x00427270) // CONFLICT: multiple definitions at +0x2
@@ -22,6 +23,7 @@ struct Entry_Fields {
     // +0x4   void*                    field_0x04  (evidence: 0x0048A120) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t                  flag  (evidence: 0x0061E780) // CONFLICT: multiple definitions at +0x4
     // +0x4   const char*              name  (evidence: 0x0079EAE0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    object  (evidence: 0x00709630) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    vecFirst  (evidence: 0x0056E1C0) // CONFLICT: multiple definitions at +0x4
     // +0x8   DWORD                    field_0x08  (evidence: 0x005224E0, 0x0052F7D0) // CONFLICT: multiple definitions at +0x8
     // +0x8   float                    field_0x08  (evidence: 0x0061E780) // CONFLICT: multiple definitions at +0x8

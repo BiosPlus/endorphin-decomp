@@ -27,6 +27,7 @@ struct Target_Fields {
     // +0x10  void*                    field_0x10  (evidence: 0x00706A70) // CONFLICT: multiple definitions at +0x10
     // +0x14  uint32_t                 field_0x14  (evidence: 0x00706A70)
     // +0x18  double                   double_0x18  (evidence: 0x0068A200)
+    // +0x1C  uint8_t                  subTable1  (evidence: 0x00709630)
     // +0x20  uint8_t                  vector_0x20  (evidence: 0x0068A200)
     // +0x30  double                   double_0x30  (evidence: 0x0068A200)
     // +0x4C  uint32_t                 field_0x4c  (evidence: 0x006764D0)
@@ -48,5 +49,6 @@ struct Target_Fields {
     // +0x1D4 uint8_t*                 items  (evidence: 0x0073C680) // CONFLICT: multiple definitions at +0x1D4
     // +0x1D8 void**                   childrenEnd  (evidence: 0x00556020)
     // +0x3D0 uint32_t                 field_0x3d0  (evidence: 0x004FAB30)
+    // +0x40C uint8_t                  subTable2  (evidence: 0x00709630)
 };
 } // namespace lifted_layout

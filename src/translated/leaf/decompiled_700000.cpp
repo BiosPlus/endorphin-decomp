@@ -9994,3 +9994,115 @@ void fn_007055F0(void* self, DWORD key, DWORD recAddr) {
     ext_006FBC70(self, 0);
 }
 } // namespace lift_007055F0
+
+// [0x00709630]
+namespace lift_00709630 {
+// @name processAcceptingEntries
+// @summary Iterates backwards over entries in an accepting container, disconnecting or linking nodes based on tail/name checks.
+// @field Container +0x10 void* entries
+// @field Container +0x14 int32_t count
+// @field Entry +0x00 uint32_t key
+// @field Entry +0x04 void* object
+// @field Node +0x04 void* payload
+// @field Target +0x1c uint8_t subTable1
+// @field Target +0x40c uint8_t subTable2
+
+
+extern uint32_t mem_00B5E400;
+extern uint32_t mem_00B5EB78;
+
+extern uint32_t __cdecl ext_006FC6E0(uint32_t index);
+extern void* __thiscall ext_006FA5A0(void* self, uint32_t arg);
+extern void* __cdecl ext_007094A0(void* head);
+extern void* __thiscall ext_00706380(void* self);
+extern void* __thiscall ext_00709BF0(void* self, void* targetName);
+extern uint8_t __thiscall ext_006FC200(void* self, void* node);
+extern void __thiscall ext_006FBF10(void* self, void* arg0, void* arg1, uint32_t count);
+extern void __thiscall ext_006FBC70(void* self, void* node);
+
+void __cdecl fn_00709630(void* arg0, void* arg1, void* arg2) {
+    uint32_t idx = ext_006FC6E0(mem_00B5E400);
+    void* container = ext_006FA5A0(arg1, idx);
+    uint32_t arg1Count = lift_field<uint32_t>(arg1, 0x14);
+
+    int32_t count = container ? lift_field<int32_t>(container, 0x14) : 0;
+    int32_t i = count - 1;
+    if (i < 0 || i >= count) {
+        return;
+    }
+
+    char* table = lift_field<char*>(container, 0x10);
+    char* entry = table + i * 12;
+    void* obj = lift_field<void*>(entry, 0x04);
+    if (!obj || lift_field<uint32_t>(obj, 0x00) != lift_field<uint32_t>(entry, 0x00)) {
+        return;
+    }
+    void* edi = lift_field<void*>(obj, 0x04);
+    if (!edi) {
+        return;
+    }
+
+    void* cur = arg1;
+    for (;;) {
+        bool skip = false;
+        if (ext_007094A0(cur) != nullptr) {
+            void* tail = ext_007094A0(cur);
+            using VFunc11C = uint8_t(__thiscall*)(void*, void*);
+            VFunc11C fn11c = lift_field<VFunc11C>(lift_field<void*>(tail, 0), 0x11c);
+            if (fn11c(tail, edi) == 0) {
+                skip = true;
+            }
+        }
+
+        if (!skip) {
+            bool shouldDisconnect = false;
+            void* esiNode = ext_007094A0(edi);
+            if (esiNode != nullptr) {
+                using VFunc14 = uint8_t(__thiscall*)(void*, uint32_t);
+                VFunc14 fn14 = lift_field<VFunc14>(lift_field<void*>(esiNode, 0), 0x14);
+                if (fn14(esiNode, mem_00B5EB78) != 0) {
+                    void* name1 = ext_00706380(esiNode);
+                    void* entry1 = ext_00709BF0(static_cast<char*>(arg2) + 0x40c, name1);
+                    void* child1 = lift_field<void*>(entry1, 0x04);
+                    if (child1 != nullptr && lift_field<uint32_t>(child1, 0x00) == lift_field<uint32_t>(entry1, 0x00)) {
+                        shouldDisconnect = true;
+                    } else {
+                        void* name2 = ext_00706380(esiNode);
+                        void* entry2 = ext_00709BF0(static_cast<char*>(arg2) + 0x1c, name2);
+                        void* child2 = lift_field<void*>(entry2, 0x04);
+                        if (child2 != nullptr && lift_field<uint32_t>(child2, 0x00) == lift_field<uint32_t>(entry2, 0x00)) {
+                            shouldDisconnect = true;
+                        }
+                    }
+                }
+            }
+
+            if (!shouldDisconnect && ext_006FC200(arg1, edi) == 0) {
+                ext_006FBF10(edi, arg0, arg1, arg1Count);
+            } else {
+                ext_006FBC70(arg0, edi);
+            }
+        }
+
+        count = lift_field<int32_t>(container, 0x14);
+        while (i > count) {
+            i--;
+        }
+        i--;
+        if (i < 0 || i >= count) {
+            break;
+        }
+        table = lift_field<char*>(container, 0x10);
+        entry = table + i * 12;
+        obj = lift_field<void*>(entry, 0x04);
+        if (!obj || lift_field<uint32_t>(obj, 0x00) != lift_field<uint32_t>(entry, 0x00)) {
+            break;
+        }
+        edi = lift_field<void*>(obj, 0x04);
+        if (!edi) {
+            break;
+        }
+        cur = arg0;
+    }
+}
+} // namespace lift_00709630
