@@ -10857,3 +10857,34 @@ void __cdecl fn_007B2D20(void* chunk) {
     *reinterpret_cast<uint8_t*>(obj + 0x19) = val;
 }
 } // namespace lift_007B2D20
+
+// [0x007B2760]
+namespace lift_007B2760 {
+extern void* __cdecl ext_007B2570(uint32_t value, void* list);
+extern void __cdecl ext_007B2530(void* list);
+extern void __cdecl ext_007B24C0(const char* name, uint16_t field4, uint16_t field6, const char* childName, void* list);
+extern void __cdecl ext_007B25C0(uint32_t count, void* out, const void* recordsA, uint32_t flag32, void* node);
+
+// @name insert3dsObjectChunk_007B2760
+// @summary Allocates a 0xB004 or 0xB006 3DS chunk node, inserts it into a list, adds 0xB030 and 0xB010 child chunks, and clones record tables into it.
+
+extern void* __cdecl sub_007B2760(
+    const char* childName,
+    uint32_t count,
+    void* out,
+    const void* recordsA,
+    uint32_t flag32,
+    const char* name,
+    uint16_t field4,
+    uint16_t field6,
+    uint32_t useB004,
+    void* list
+) {
+    uint32_t chunkId = (useB004 != 0) ? 0xB004u : 0xB006u;
+    void* node = ext_007B2570(chunkId, list);
+    ext_007B2530(node);
+    ext_007B24C0(name, field4, field6, childName, node);
+    ext_007B25C0(count, out, recordsA, flag32, node);
+    return node;
+}
+} // namespace lift_007B2760
