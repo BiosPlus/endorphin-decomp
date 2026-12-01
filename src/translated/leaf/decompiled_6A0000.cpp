@@ -5915,3 +5915,148 @@ void __thiscall fn_006AC990(void* self, uint32_t nChar, uint32_t nRepCnt, uint32
     }
 }
 } // namespace lift_006AC990
+
+// [0x006AA590]
+namespace lift_006AA590 {
+// @name TreeListView::onVScroll
+// @class TreeListView
+// @summary Handles vertical scrollbar messages, updating the visible top item, scroll position, scrollbar button states, and selection.
+// @field TreeListView +0x20 HWND m_hWnd
+// @field TreeListView +0x68 uint32_t field_0x68
+// @field TreeListView +0xe8 int32_t rowHeight
+// @field TreeListView +0x108 uint8_t scrollBar
+// @field TreeListView +0x128 HWND scrollBarHwnd
+
+struct LiftScrollInfo {
+    uint32_t cbSize;
+    uint32_t fMask;
+    int32_t nMin;
+    int32_t nMax;
+    uint32_t nPage;
+    int32_t nPos;
+    int32_t nTrackPos;
+};
+
+void __thiscall ext_006A9210(void* self, RECT* rc);
+void __thiscall ext_00872772(void* self, int32_t nBar, LiftScrollInfo* lpScrollInfo, uint32_t nMask);
+uint32_t __fastcall ext_006AD120(uint32_t self);
+int32_t __thiscall ext_006A8140(void* self, int32_t nPos, int32_t bRedraw);
+uint32_t __thiscall ext_006AD110(uint32_t self);
+uint32_t __thiscall ext_006A88A0(void* self);
+uint32_t __thiscall ext_006A7C20(void* self, uint32_t item);
+uint32_t __thiscall ext_006A7C30(void* self, uint32_t item);
+void __thiscall ext_006AA2E0(void* self);
+void __thiscall ext_006A60D0(void* self);
+void __thiscall ext_006A65FE(void* self, uint32_t nSBCode, uint32_t nPos, void* pScrollBar);
+
+extern int32_t (__stdcall *mem_00925580)(HWND hWnd, int32_t nBar);
+extern int32_t (__stdcall *mem_0092557C)(HWND hWnd, int32_t nBar, int32_t nPos, int32_t bRedraw);
+extern int32_t (__stdcall *mem_00925688)(HWND hWnd, const RECT* lpRect, int32_t bErase);
+extern int32_t (__stdcall *mem_00925578)(HWND hWnd, uint32_t wSBflags, uint32_t wArrows);
+extern HWND (__stdcall *mem_00925654)(void);
+
+static int32_t iabs32(int32_t v) {
+    return v < 0 ? -v : v;
+}
+
+void __thiscall fn_006AA590(void* self, uint32_t nSBCode, uint32_t nPos, void* pScrollBar) {
+    RECT rc{};
+    ext_006A9210(self, &rc);
+
+    int32_t rowHeight = lift_field<int32_t>(self, 0xe8);
+    int32_t pageRows = (rc.bottom - rc.top) / rowHeight;
+
+    void* scrollBar = reinterpret_cast<uint8_t*>(self) + 0x108;
+    LiftScrollInfo si{};
+    si.cbSize = sizeof(LiftScrollInfo);
+    si.fMask = 0x3;
+    ext_00872772(scrollBar, 2, &si, 0x17);
+
+    HWND sbHwnd = lift_field<HWND>(self, 0x128);
+    HWND hWnd = lift_field<HWND>(self, 0x20);
+
+    switch (nSBCode) {
+    case 0: { // SB_LINEUP
+        int32_t pos = mem_00925580(sbHwnd, 2);
+        if (pos > 0) {
+            lift_field<uint32_t>(self, 0x68) = ext_006AD110(lift_field<uint32_t>(self, 0x68));
+            int32_t cur = mem_00925580(lift_field<HWND>(self, 0x128), 2);
+            mem_0092557C(lift_field<HWND>(self, 0x128), 2, cur - 1, 1);
+            mem_00925688(lift_field<HWND>(self, 0x20), nullptr, 1);
+        }
+        break;
+    }
+    case 1: { // SB_LINEDOWN
+        if (si.nPage != 0) {
+            int32_t pos = mem_00925580(sbHwnd, 2);
+            int32_t maxPos = static_cast<int32_t>(si.nMax - si.nPage + 1);
+            if (pos < maxPos) {
+                lift_field<uint32_t>(self, 0x68) = ext_006AD120(lift_field<uint32_t>(self, 0x68));
+                int32_t cur = mem_00925580(lift_field<HWND>(self, 0x128), 2);
+                ext_006A8140(scrollBar, cur + 1, 1);
+                mem_00925688(lift_field<HWND>(self, 0x20), nullptr, 1);
+            }
+        }
+        break;
+    }
+    case 2: { // SB_PAGEUP
+        int32_t target = mem_00925580(sbHwnd, 2) - pageRows;
+        if (target < 0) {
+            target = 0;
+        }
+        for (int32_t i = 0; i < mem_00925580(lift_field<HWND>(self, 0x128), 2) - target; ++i) {
+            lift_field<uint32_t>(self, 0x68) = ext_006A7C30(self, lift_field<uint32_t>(self, 0x68));
+        }
+        mem_0092557C(lift_field<HWND>(self, 0x128), 2, target, 1);
+        mem_00925688(lift_field<HWND>(self, 0x20), nullptr, 1);
+        break;
+    }
+    case 3: { // SB_PAGEDOWN
+        int32_t target = mem_00925580(sbHwnd, 2) + pageRows;
+        int32_t maxPos = static_cast<int32_t>(ext_006A88A0(self)) - pageRows;
+        if (target > maxPos) {
+            target = maxPos;
+        }
+        for (int32_t i = 0; i < target - mem_00925580(lift_field<HWND>(self, 0x128), 2); ++i) {
+            lift_field<uint32_t>(self, 0x68) = ext_006A7C20(self, lift_field<uint32_t>(self, 0x68));
+        }
+        mem_0092557C(lift_field<HWND>(self, 0x128), 2, target, 1);
+        mem_00925688(lift_field<HWND>(self, 0x20), nullptr, 1);
+        break;
+    }
+    case 4:
+    case 5: { // SB_THUMBPOSITION / SB_THUMBTRACK
+        int32_t target = static_cast<int32_t>(nPos);
+        for (int32_t i = 0; i < iabs32(target - mem_00925580(lift_field<HWND>(self, 0x128), 2)); ++i) {
+            if (target > mem_00925580(lift_field<HWND>(self, 0x128), 2)) {
+                lift_field<uint32_t>(self, 0x68) = ext_006A7C20(self, lift_field<uint32_t>(self, 0x68));
+            } else {
+                lift_field<uint32_t>(self, 0x68) = ext_006A7C30(self, lift_field<uint32_t>(self, 0x68));
+            }
+        }
+        mem_0092557C(lift_field<HWND>(self, 0x128), 2, target, 1);
+        mem_00925688(hWnd, nullptr, 1);
+        break;
+    }
+    default:
+        break;
+    }
+
+    ext_00872772(scrollBar, 2, &si, 0x17);
+    mem_00925578(lift_field<HWND>(self, 0x128), 2, 0);
+
+    int32_t curPos = mem_00925580(lift_field<HWND>(self, 0x128), 2);
+    int32_t maxPos = static_cast<int32_t>(si.nMax - si.nPage + 1);
+    if (curPos == maxPos) {
+        mem_00925578(lift_field<HWND>(self, 0x128), 2, 2);
+    } else if (mem_00925580(lift_field<HWND>(self, 0x128), 2) == 0) {
+        mem_00925578(lift_field<HWND>(self, 0x128), 2, 1);
+    }
+
+    ext_006AA2E0(self);
+    if (mem_00925654() != lift_field<HWND>(self, 0x20)) {
+        ext_006A60D0(self);
+    }
+    ext_006A65FE(self, nSBCode, nPos, pScrollBar);
+}
+} // namespace lift_006AA590
