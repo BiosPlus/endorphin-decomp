@@ -2497,3 +2497,52 @@ extern uint8_t __thiscall fn_0074FDB0(void* self) {
     }
 }
 } // namespace lift_0074FDB0
+
+// [0x00742540]
+namespace lift_00742540 {
+// @name Unknown::drainSubobjectIndexedValues_00742540
+// @class Unknown
+// @summary Gated loop that drains indexed values from the +0x250 subobject, appending each non-zero value (paired with its key) into a growable container; the trailing cleanup calls run on every exit path.
+
+// Known callee 0x00726770: selectAndClearSubobjectField
+extern bool ext_00726770(void* self, uint32_t key);
+// Known callee 0x00726860: Unknown::refreshSubobject_00726860
+extern bool ext_00726860(void* self);
+// Known callee 0x00726B40: sub_00726B40
+extern uint32_t ext_00726B40(void* self, uint32_t key, uint32_t defaultValue);
+// Known callee 0x00726AE0: Unknown::advanceAndReadIndexedValue
+extern int32_t ext_00726AE0(void* self);
+// Known callee 0x006E5EC0: fn_006E5EC0 (returns a value; eax is tested by the caller)
+extern uint32_t ext_006E5EC0(uint32_t a, uint32_t b, uint32_t c);
+// Known callee 0x00784650: Unknown::AppendPairGrowable
+extern int32_t ext_00784650(void* self, uint32_t value, uint32_t unusedStackArg);
+// Known callee 0x007268D0: Unknown::replaceChildSlot_007268D0
+extern void ext_007268D0(void* self);
+// Known callee 0x00726840: sub_00726840
+extern void ext_00726840(void* self);
+
+extern void __stdcall fn_00742540(void* self, void* container)
+{
+    if (!ext_00726770(self, 0xAAE5A4u)) {
+        return;
+    }
+    if (ext_00726860(self)) {
+        ext_00726B40(self, 0xAACD0Cu, 0u);
+        if (ext_00726770(self, 0xAAE5A0u)) {
+            do {
+                uint32_t key = static_cast<uint32_t>(ext_00726AE0(self));
+                if (ext_00726860(self)) {
+                    uint32_t value = ext_006E5EC0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), 0u, 0u);
+                    if (value != 0) {
+                        ext_00784650(container, key, value);
+                    }
+                    ext_007268D0(self);
+                }
+                ext_00726840(self);
+            } while (ext_00726770(self, 0xAAE5A0u));
+        }
+        ext_007268D0(self);
+    }
+    ext_00726840(self);
+}
+} // namespace lift_00742540
