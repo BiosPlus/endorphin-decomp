@@ -8,7 +8,9 @@
 // Recovered field layout for DwordVector:
 namespace lifted_layout {
 struct DwordVector_Fields {
-    // +0x34  uint32_t*                begin  (evidence: 0x0047C0B0)
-    // +0x38  uint32_t*                end  (evidence: 0x0047C0B0)
+    // +0x34  uint32_t                 begin  (evidence: 0x00597060) // CONFLICT: multiple definitions at +0x34
+    // +0x34  uint32_t*                begin  (evidence: 0x0047C0B0) // CONFLICT: multiple definitions at +0x34
+    // +0x38  uint32_t                 end  (evidence: 0x00597060) // CONFLICT: multiple definitions at +0x38
+    // +0x38  uint32_t*                end  (evidence: 0x0047C0B0) // CONFLICT: multiple definitions at +0x38
 };
 } // namespace lifted_layout

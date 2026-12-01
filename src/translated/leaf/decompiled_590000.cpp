@@ -6617,3 +6617,72 @@ void __thiscall fn_00598970(void* self) {
     ext_00594020(self, 3);
 }
 } // namespace lift_00598970
+
+// [0x00597060]
+namespace lift_00597060 {
+// @name Unknown::drainPendingRangeAndSortDwords_00597060
+// @class Unknown
+// @summary Forwards to the sub-object at +0xF8, walks the pending pointer range backwards dispatching each entry, then sorts and notifies the DWORD vector at +0x26C.
+// @field Unknown +0xf8 void* subobject_f8
+// @field Unknown +0x23c uint32_t pending_begin
+// @field Unknown +0x240 uint32_t pending_end
+// @field Unknown +0x26c DwordVector* dword_vector
+// @field DwordVector +0x34 uint32_t begin
+// @field DwordVector +0x38 uint32_t end
+
+extern void __thiscall ext_00642600(void* self);
+extern void __thiscall ext_005A13C0(void* self, uint32_t arg0);
+extern void __thiscall ext_0047C0B0(void* self);
+extern void __thiscall ext_00455450(void* self);
+
+extern void (*mem_00925134)(void);
+
+void __thiscall fn_00597060(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    void* sub = lift_field<void*>(self, 0xf8);
+    ext_00642600(sub);
+
+    uint32_t esi = lift_field<uint32_t>(self, 0x240);
+    if (lift_field<uint32_t>(self, 0x23c) > esi) {
+        mem_00925134();
+    }
+
+    for (;;) {
+        uint32_t begin = lift_field<uint32_t>(self, 0x23c);
+        if (begin > lift_field<uint32_t>(self, 0x240)) {
+            mem_00925134();
+        }
+        if (esi == begin) {
+            break;
+        }
+        if (esi <= begin) {
+            mem_00925134();
+        }
+        uint32_t slot = esi - 4;
+        if (slot >= lift_field<uint32_t>(self, 0x240)) {
+            mem_00925134();
+        }
+        void* elem = *reinterpret_cast<void**>(static_cast<uintptr_t>(slot));
+        ext_005A13C0(elem, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x168)));
+        if (esi <= lift_field<uint32_t>(self, 0x23c)) {
+            mem_00925134();
+        }
+        esi = slot;
+    }
+
+    void* q = lift_field<void*>(self, 0x26c);
+    ext_0047C0B0(q);
+
+    uint32_t it = lift_field<uint32_t>(q, 0x34);
+    uint32_t qend = lift_field<uint32_t>(q, 0x38);
+    if (it > qend) {
+        mem_00925134();
+    }
+    while (it != qend) {
+        void* elem = *reinterpret_cast<void**>(static_cast<uintptr_t>(it));
+        ext_00455450(elem);
+        it += 4;
+    }
+}
+} // namespace lift_00597060

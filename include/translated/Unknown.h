@@ -3614,6 +3614,7 @@ struct Unknown_Fields {
     // +0xF8  int32_t                  pendingCount  (evidence: 0x00731CE0) // CONFLICT: multiple definitions at +0xF8
     // +0xF8  void*                    rangeOwner  (evidence: 0x00472D80) // CONFLICT: multiple definitions at +0xF8
     // +0xF8  uint32_t                 slotIndex  (evidence: 0x005417E0, 0x00541890, 0x00541940, 0x005419F0) // CONFLICT: multiple definitions at +0xF8
+    // +0xF8  void*                    subobject_f8  (evidence: 0x00597060) // CONFLICT: multiple definitions at +0xF8
     // +0xFC  void*                    child  (evidence: 0x00497030) // CONFLICT: multiple definitions at +0xFC
     // +0xFC  void*                    child_b_slot  (evidence: 0x0058B350) // CONFLICT: multiple definitions at +0xFC
     // +0xFC  void* field_0xFC (pointer to holder struct; owner class not established)  (evidence: 0x006D7380) // CONFLICT: multiple definitions at +0xFC
@@ -4719,6 +4720,7 @@ struct Unknown_Fields {
     // +0x23C uint8_t                  field_0x23c  (evidence: 0x004AFBF0) // CONFLICT: multiple definitions at +0x23C
     // +0x23C void*                    field_0x23c  (evidence: 0x00791610) // CONFLICT: multiple definitions at +0x23C
     // +0x23C void*                    field_0x23c_begin  (evidence: 0x00596CA0) // CONFLICT: multiple definitions at +0x23C
+    // +0x23C uint32_t                 pending_begin  (evidence: 0x00597060) // CONFLICT: multiple definitions at +0x23C
     // +0x23C void*                    ptr_0x23C  (evidence: 0x0043E800) // CONFLICT: multiple definitions at +0x23C
     // +0x23C uint32_t                 rangeEnd0  (evidence: 0x004A6C70) // CONFLICT: multiple definitions at +0x23C
     // +0x23C uint32_t                 subobj_0x23C_vtable  (evidence: 0x004B01F0) // CONFLICT: multiple definitions at +0x23C
@@ -4729,6 +4731,7 @@ struct Unknown_Fields {
     // +0x240 uint8_t                  field_0x240  (evidence: 0x004F1D90, 0x00766730) // CONFLICT: multiple definitions at +0x240
     // +0x240 void*                    field_0x240  (evidence: 0x004086E0, 0x004F1850, 0x004F21C0, 0x0059ACD0) // CONFLICT: multiple definitions at +0x240
     // +0x240 void*                    field_0x240_end  (evidence: 0x00596CA0) // CONFLICT: multiple definitions at +0x240
+    // +0x240 uint32_t                 pending_end  (evidence: 0x00597060) // CONFLICT: multiple definitions at +0x240
     // +0x240 uint8_t                  tree_0x240  (evidence: 0x004F2590) // CONFLICT: multiple definitions at +0x240
     // +0x240 uint32_t                 word_0x240  (evidence: 0x0043E800) // CONFLICT: multiple definitions at +0x240
     // +0x244 uint32_t                 field_0x244  (evidence: 0x004B01F0, 0x0078D7A0) // CONFLICT: multiple definitions at +0x244
@@ -4811,6 +4814,7 @@ struct Unknown_Fields {
     // +0x268 void*                    field_0x268  (evidence: 0x00702130, 0x00702640, 0x00702780, 0x00702790, 0x007027C0, 0x007027F0, 0x007028A0, 0x00702950, 0x00702AF0, 0x0070AD00, 0x0070E390, 0x0070E3B0, 0x0070EC70) // CONFLICT: multiple definitions at +0x268
     // +0x26C uint32_t field_0x26c (stride 16, indexed by +0x260)  (evidence: 0x00728260) // CONFLICT: multiple definitions at +0x26C
     // +0x26C int32_t                  chunkItemCount  (evidence: 0x007279A0) // CONFLICT: multiple definitions at +0x26C
+    // +0x26C DwordVector*             dword_vector  (evidence: 0x00597060) // CONFLICT: multiple definitions at +0x26C
     // +0x26C uint32_t deltaCount (result of ext_00796740)  (evidence: 0x00796660) // CONFLICT: multiple definitions at +0x26C
     // +0x26C int32_t                  field_0x26C  (evidence: 0x00430260, 0x004348F0, 0x004691C0) // CONFLICT: multiple definitions at +0x26C
     // +0x26C uint32_t                 field_0x26C  (evidence: 0x00406DC0, 0x00434610, 0x00434810, 0x00434880, 0x00441C10, 0x0044F740, 0x00468E80, 0x004A7690, 0x00792880) // CONFLICT: multiple definitions at +0x26C
