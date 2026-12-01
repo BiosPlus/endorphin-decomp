@@ -2546,3 +2546,103 @@ extern void __stdcall fn_00742540(void* self, void* container)
     ext_00726840(self);
 }
 } // namespace lift_00742540
+
+// [0x00741F20]
+namespace lift_00741F20 {
+// @name parseAndLinkEntries_00741F20
+// @summary Iterates over entries in the +0xAC subobject, resolves referenced objects, and links them if not already present.
+// @field Unknown +0xAC void* field_0xAC
+
+
+extern bool __thiscall ext_00726770(void* self, uint32_t key);
+extern bool __thiscall ext_00726860(void* self);
+extern const char* __thiscall ext_00726A40(void* self);
+extern uint32_t __thiscall ext_0079C410(void* self, const char* str);
+extern uint32_t __fastcall ext_00708000(void* self, const char* name);
+extern bool __thiscall ext_006FC200(void* self, uint32_t item);
+extern uint32_t ext_006FB650(uint32_t a1, uint32_t a2, uint32_t ecx_in);
+extern void __thiscall ext_00726840(void* self);
+extern void __thiscall ext_007268D0(void* self);
+
+extern uintptr_t mem_009252D0;
+extern uint32_t mem_00B5EB78;
+
+static void* resolveCheckedObject(void* obj, void* obj_plus4) {
+    const char* name = ext_00726A40(obj_plus4);
+    uint32_t entry = ext_0079C410(obj, name);
+    if (!entry) {
+        return nullptr;
+    }
+    using QueryFn = void* (__thiscall*)(void*, uint32_t, uint32_t);
+    auto vtable = *reinterpret_cast<uintptr_t**>(entry);
+    void* target = reinterpret_cast<QueryFn>(vtable[0])(reinterpret_cast<void*>(entry), 0xDE1947F3u, 0);
+    if (!target) {
+        return nullptr;
+    }
+    using CheckFn = bool (__thiscall*)(void*, uint32_t);
+    auto target_vtable = *reinterpret_cast<uintptr_t**>(target);
+    if (reinterpret_cast<CheckFn>(target_vtable[0x14 / sizeof(uintptr_t)])(target, mem_00B5EB78)) {
+        return target;
+    }
+    return nullptr;
+}
+
+extern bool __thiscall fn_00741F20(void* self) {
+    void* obj = lift_field<void*>(self, 0xAC);
+    void* obj_plus4 = static_cast<char*>(obj) + 4;
+
+    if (!ext_00726770(obj_plus4, 0xAAE594u)) {
+        return true;
+    }
+    if (!ext_00726860(obj_plus4)) {
+        ext_00726840(obj_plus4);
+        return true;
+    }
+    if (!ext_00726770(obj_plus4, 0xAAE58Cu)) {
+        ext_007268D0(obj_plus4);
+        ext_00726840(obj_plus4);
+        return true;
+    }
+
+    using StrncpyFn = char* (__cdecl*)(char*, const char*, size_t);
+    auto strncpy_fn = reinterpret_cast<StrncpyFn>(mem_009252D0);
+
+    do {
+        char buf[32];
+        const char* s = ext_00726A40(obj_plus4);
+        strncpy_fn(buf, s, 0x1F);
+
+        void* edi = nullptr;
+        void* esi = nullptr;
+        bool should_link = false;
+
+        if (std::strcmp(buf, reinterpret_cast<const char*>(0xAAE588u)) == 0) {
+            edi = resolveCheckedObject(obj, obj_plus4);
+            esi = resolveCheckedObject(obj, obj_plus4);
+            should_link = true;
+        } else if (std::strcmp(buf, reinterpret_cast<const char*>(0xAAE584u)) != 0 &&
+                   std::strcmp(buf, reinterpret_cast<const char*>(0xAAE580u)) == 0) {
+            edi = resolveCheckedObject(obj, obj_plus4);
+            void* parent = resolveCheckedObject(obj, obj_plus4);
+            if (parent) {
+                const char* child_name = ext_00726A40(obj_plus4);
+                esi = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00708000(parent, child_name)));
+            }
+            should_link = true;
+        }
+
+        if (should_link && edi && esi) {
+            if (!ext_006FC200(esi, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(edi)))) {
+                ext_006FB650(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(edi)), 0,
+                             static_cast<uint32_t>(reinterpret_cast<uintptr_t>(esi)));
+            }
+        }
+
+        ext_00726840(obj_plus4);
+    } while (ext_00726770(obj_plus4, 0xAAE58Cu));
+
+    ext_007268D0(obj_plus4);
+    ext_00726840(obj_plus4);
+    return true;
+}
+} // namespace lift_00741F20
