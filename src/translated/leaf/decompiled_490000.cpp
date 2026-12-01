@@ -9678,3 +9678,38 @@ void __cdecl fn_00492830(void) {
     ext_0065C650(lock);
 }
 } // namespace lift_00492830
+
+// [0x004936E0]
+namespace lift_004936E0 {
+extern void __cdecl ext_00493370(void);
+extern void __thiscall ext_00492610(uint8_t* self);
+extern void __cdecl ext_00492830(void);
+
+// @name Unknown::selectSourceAndReset
+// @class Unknown
+// @summary When field_0x00 is 1, selects field_0x0C (mode 0) or field_0x10 (mode 1) into field_0x08 if nonzero, then updates payload states, status display, and resets/rewinds.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0C
+// @field Unknown +0x10 uint32_t field_0x10
+void __thiscall fn_004936E0(uint8_t* self, uint32_t mode) {
+    if (lift_field<uint32_t>(self, 0x00) != 1) {
+        return;
+    }
+
+    uint32_t val = 0;
+    if (mode == 0) {
+        val = lift_field<uint32_t>(self, 0x0C);
+    } else if (mode == 1) {
+        val = lift_field<uint32_t>(self, 0x10);
+    }
+
+    if (val != 0) {
+        lift_field<uint32_t>(self, 0x08) = val;
+    }
+
+    ext_00493370();
+    ext_00492610(self);
+    ext_00492830();
+}
+} // namespace lift_004936E0
