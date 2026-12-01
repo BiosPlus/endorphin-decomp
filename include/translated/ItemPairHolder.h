@@ -8,7 +8,8 @@
 // Recovered field layout for ItemPairHolder:
 namespace lifted_layout {
 struct ItemPairHolder_Fields {
-    // +0x0   void*                    owner  (evidence: 0x007C6E80)
+    // +0x0   void*                    owner  (evidence: 0x007C6E80) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 ownerLinkPtr  (evidence: 0x007C7130) // CONFLICT: multiple definitions at +0x0
     // +0x4   void*                    prev  (evidence: 0x007C6E80)
     // +0x8   void*                    next  (evidence: 0x007C6E80)
     // +0xC   void*                    pairSet  (evidence: 0x007C8BC0) // CONFLICT: multiple definitions at +0xC

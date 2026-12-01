@@ -6729,3 +6729,24 @@ void fn_007C6E80(void* self) {
     lift_field<int32_t>(owner, 0x18) -= 1;
 }
 } // namespace lift_007C6E80
+
+// [0x007C7130] sub_007C7130 (29 bytes)
+namespace lift_007C7130 {
+// Known callee 0x007C6E80: ItemPairHolder::destroyAndUnlink (Releases item pairs, frees optional buffer, unlinks from owner's circular list, and decrements owner count.)
+extern void ext_007C6E80(void* self);
+extern uint32_t mem_00AB28C8;
+
+// @name ItemPairHolder::destroyAndUnlinkThenNotify
+// @class ItemPairHolder
+// @summary Calls destroyAndUnlink on self, then invokes the indirect callback in mem_00AB28C8 with (self->+0x00 + 0x4C, self).
+// @field ItemPairHolder +0x00 uint32_t ownerLinkPtr
+void fn_007C7130(void* self) {
+    ext_007C6E80(self);
+
+    uint32_t base = lift_field<uint32_t>(self, 0x00);
+    uintptr_t arg1 = static_cast<uintptr_t>(base) + 0x4C;
+
+    auto fn = reinterpret_cast<void (*)(void*, void*)>(static_cast<uintptr_t>(mem_00AB28C8));
+    fn(reinterpret_cast<void*>(arg1), self);
+}
+} // namespace lift_007C7130
