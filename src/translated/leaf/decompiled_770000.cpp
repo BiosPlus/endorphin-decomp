@@ -3949,3 +3949,60 @@ extern uint8_t __thiscall fn_00779F50(void* self, void* arg0, void* arg1) {
     return 1;
 }
 } // namespace lift_00779F50
+
+// [0x00774E10] sub_00774E10 (162 bytes)
+namespace lift_00774E10 {
+// @name Unknown::releasePendingSubobjectOrRetry_00774E10
+// @class Unknown
+// @summary Releases the pending subobject at +0xAC (virtual slot 0 with arg 1, then clears the pointer). If there is no pending subobject, or its child is not ready, it first issues an assignStringByIndex call on self+8; returns true only when the child was ready and released directly.
+// @field Unknown +0xAC void* pending_subobject
+
+// Known callee 0x006E7410: Unknown::assignStringByIndexAndForward_006E7410
+extern void* __thiscall ext_006E7410(void* self, uint32_t arg1, uint32_t arg2);
+// Known callee 0x006E7440: Unknown::assignStringByIndex_006E7440
+extern void* __thiscall ext_006E7440(void* self, uint32_t index);
+// Known callee 0x00723920: Unknown::finalizeIfReady_00723920 (returns bool in al)
+extern uint8_t __thiscall ext_00723920(void* self);
+// Known callee 0x00728D40: This-adjustor thunk (this += 0xEF0) tail-calling sub_006E7460
+extern uint32_t __fastcall ext_00728D40(void* self);
+// Known callee 0x00728D50: This-adjustor thunk (this += 0xEF0) tail-calling sub_00755000
+extern uint32_t __fastcall ext_00728D50(void* self);
+
+__thiscall bool fn_00774E10(void* self) {
+    auto at = [](void* base, ptrdiff_t off) {
+        return static_cast<void*>(static_cast<uint8_t*>(base) + off);
+    };
+    // Releases the subobject at +0xAC if non-null, then clears +0xAC.
+    auto release_pending = [&]() {
+        void* pending = lift_field<void*>(self, 0x00AC);
+        if (pending != nullptr) {
+            void* sub = at(pending, 0x04);
+            void** vtbl = *reinterpret_cast<void***>(sub);
+            auto release_fn = reinterpret_cast<void (__thiscall*)(void*, uint32_t)>(vtbl[0]);
+            release_fn(sub, 1);
+        }
+        lift_field<void*>(self, 0x00AC) = nullptr;
+    };
+
+    void* pending = lift_field<void*>(self, 0x00AC);
+    if (pending == nullptr) {
+        ext_006E7440(at(self, 0x08), 1);
+        return false;
+    }
+
+    if (ext_00723920(at(pending, 0x04)) != 0) {
+        release_pending();
+        return true;
+    }
+
+    if (ext_00728D40(at(pending, 0x04)) == 3) {
+        ext_006E7440(at(self, 0x08), 1);
+    } else {
+        const uint32_t r = ext_00728D50(at(pending, 0x04));
+        ext_006E7410(at(self, 0x08), 5, r);
+    }
+
+    release_pending();
+    return false;
+}
+} // namespace lift_00774E10
