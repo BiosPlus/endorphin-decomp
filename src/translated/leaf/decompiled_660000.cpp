@@ -11183,3 +11183,206 @@ bool __thiscall fn_00669B50(void* self, const void* primaryKey, const std::strin
     return true;
 }
 } // namespace lift_00669B50
+
+// [0x00668470]
+namespace lift_00668470 {
+// @name std::_Tree_0x00668470::erase
+// @class std::_Tree_0x00668470
+// @summary Removes the element at the given iterator from a red-black tree and returns the next iterator.
+// @field std::_Tree_0x00668470 +0x04 void* myhead
+// @field std::_Tree_0x00668470 +0x08 uint32_t mysize
+// @field RBNode +0x00 RBNode* left
+// @field RBNode +0x04 RBNode* parent
+// @field RBNode +0x08 RBNode* right
+// @field RBNode +0x0C uint8_t value
+// @field RBNode +0x38 uint8_t color
+// @field RBNode +0x39 uint8_t is_nil
+
+extern void ext_0046FF90(void* self, void* node);
+extern void ext_004EF730(void* self, void* node);
+extern void* ext_00553E80(void* arg);
+extern void* ext_0059DE00(void* arg);
+extern void ext_00667030(void* self);
+extern void ext_00668000(void* self);
+extern void ext_006A5C5C(void* ptr);
+extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
+
+extern void* mem_00924FE4;
+extern void* mem_009251C4;
+extern void* mem_00924FE0;
+
+namespace {
+struct RBNode {
+    RBNode* left;
+    RBNode* parent;
+    RBNode* right;
+};
+} // namespace
+
+void* fn_00668470(void* self, void* out_iter, void* it_proxy, void* it_node) {
+    RBNode* node = reinterpret_cast<RBNode*>(it_node);
+    if (lift_field<uint8_t>(node, 0x39) != 0) {
+        uint8_t str_buf[32]{};
+        uint8_t exc_buf[48]{};
+        using StrCtorCStr = void (*)(void*, const char*);
+        using ExcCtor = void (*)(void*);
+        using StrCtorCopy = void (*)(void*, void*);
+        reinterpret_cast<StrCtorCStr>(mem_00924FE4)(str_buf, reinterpret_cast<const char*>(0x00929218));
+        reinterpret_cast<ExcCtor>(mem_009251C4)(exc_buf);
+        lift_field<uint32_t>(exc_buf, 0x00) = 0x00928ECCu;
+        reinterpret_cast<StrCtorCopy>(mem_00924FE0)(exc_buf + 0x0C, str_buf);
+        lift_field<uint32_t>(exc_buf, 0x00) = 0x00928EE4u;
+        ext_006A6DD2(exc_buf, reinterpret_cast<void*>(0x009CE164));
+    }
+
+    RBNode* erased = node;
+    void* iter_pair[2] = { it_proxy, it_node };
+    ext_00667030(iter_pair);
+    it_proxy = iter_pair[0];
+    it_node = iter_pair[1];
+
+    RBNode* fixnode = nullptr;
+    RBNode* fixnode_parent = nullptr;
+    RBNode* pnode = reinterpret_cast<RBNode*>(it_node);
+
+    bool spliced_successor = false;
+    if (lift_field<uint8_t>(erased->left, 0x39) != 0) {
+        fixnode = erased->right;
+    } else if (lift_field<uint8_t>(erased->right, 0x39) != 0) {
+        fixnode = erased->left;
+    } else if (pnode != erased) {
+        spliced_successor = true;
+        fixnode = pnode->right;
+        erased->left->parent = pnode;
+        pnode->left = erased->left;
+        if (pnode == erased->right) {
+            fixnode_parent = pnode;
+        } else {
+            fixnode_parent = pnode->parent;
+            if (lift_field<uint8_t>(fixnode, 0x39) == 0) {
+                fixnode->parent = fixnode_parent;
+            }
+            fixnode_parent->left = fixnode;
+            pnode->right = erased->right;
+            erased->right->parent = pnode;
+        }
+
+        RBNode* head = lift_field<RBNode*>(self, 0x04);
+        if (head->parent == erased) {
+            head->parent = pnode;
+        } else if (erased->parent->left == erased) {
+            erased->parent->left = pnode;
+        } else {
+            erased->parent->right = pnode;
+        }
+        pnode->parent = erased->parent;
+        uint8_t tmp_color = lift_field<uint8_t>(pnode, 0x38);
+        lift_field<uint8_t>(pnode, 0x38) = lift_field<uint8_t>(erased, 0x38);
+        lift_field<uint8_t>(erased, 0x38) = tmp_color;
+    } else {
+        fixnode = pnode->right;
+    }
+
+    if (!spliced_successor) {
+        fixnode_parent = erased->parent;
+        if (lift_field<uint8_t>(fixnode, 0x39) == 0) {
+            fixnode->parent = fixnode_parent;
+        }
+        RBNode* head = lift_field<RBNode*>(self, 0x04);
+        if (head->parent == erased) {
+            head->parent = fixnode;
+        } else if (fixnode_parent->left == erased) {
+            fixnode_parent->left = fixnode;
+        } else {
+            fixnode_parent->right = fixnode;
+        }
+
+        head = lift_field<RBNode*>(self, 0x04);
+        if (head->left == erased) {
+            head->left = (lift_field<uint8_t>(fixnode, 0x39) != 0)
+                             ? fixnode_parent
+                             : reinterpret_cast<RBNode*>(ext_0059DE00(fixnode));
+        }
+
+        head = lift_field<RBNode*>(self, 0x04);
+        if (head->right == erased) {
+            head->right = (lift_field<uint8_t>(fixnode, 0x39) != 0)
+                              ? fixnode_parent
+                              : reinterpret_cast<RBNode*>(ext_00553E80(fixnode));
+        }
+    }
+
+    if (lift_field<uint8_t>(erased, 0x38) == 1) {
+        while (fixnode != lift_field<RBNode*>(self, 0x04)->parent &&
+               lift_field<uint8_t>(fixnode, 0x38) == 1) {
+            if (fixnode == fixnode_parent->left) {
+                RBNode* w = fixnode_parent->right;
+                if (lift_field<uint8_t>(w, 0x38) == 0) {
+                    lift_field<uint8_t>(w, 0x38) = 1;
+                    lift_field<uint8_t>(fixnode_parent, 0x38) = 0;
+                    ext_0046FF90(self, fixnode_parent);
+                    w = fixnode_parent->right;
+                }
+                if (lift_field<uint8_t>(w, 0x39) == 0) {
+                    if (lift_field<uint8_t>(w->left, 0x38) == 1 &&
+                        lift_field<uint8_t>(w->right, 0x38) == 1) {
+                        lift_field<uint8_t>(w, 0x38) = 0;
+                    } else {
+                        if (lift_field<uint8_t>(w->right, 0x38) == 1) {
+                            lift_field<uint8_t>(w->left, 0x38) = 1;
+                            lift_field<uint8_t>(w, 0x38) = 0;
+                            ext_004EF730(self, w);
+                            w = fixnode_parent->right;
+                        }
+                        lift_field<uint8_t>(w, 0x38) = lift_field<uint8_t>(fixnode_parent, 0x38);
+                        lift_field<uint8_t>(fixnode_parent, 0x38) = 1;
+                        lift_field<uint8_t>(w->right, 0x38) = 1;
+                        ext_0046FF90(self, fixnode_parent);
+                        break;
+                    }
+                }
+            } else {
+                RBNode* w = fixnode_parent->left;
+                if (lift_field<uint8_t>(w, 0x38) == 0) {
+                    lift_field<uint8_t>(w, 0x38) = 1;
+                    lift_field<uint8_t>(fixnode_parent, 0x38) = 0;
+                    ext_004EF730(self, fixnode_parent);
+                    w = fixnode_parent->left;
+                }
+                if (lift_field<uint8_t>(w, 0x39) == 0) {
+                    if (lift_field<uint8_t>(w->right, 0x38) == 1 &&
+                        lift_field<uint8_t>(w->left, 0x38) == 1) {
+                        lift_field<uint8_t>(w, 0x38) = 0;
+                    } else {
+                        if (lift_field<uint8_t>(w->left, 0x38) == 1) {
+                            lift_field<uint8_t>(w->right, 0x38) = 1;
+                            lift_field<uint8_t>(w, 0x38) = 0;
+                            ext_0046FF90(self, w);
+                            w = fixnode_parent->left;
+                        }
+                        lift_field<uint8_t>(w, 0x38) = lift_field<uint8_t>(fixnode_parent, 0x38);
+                        lift_field<uint8_t>(fixnode_parent, 0x38) = 1;
+                        lift_field<uint8_t>(w->left, 0x38) = 1;
+                        ext_004EF730(self, fixnode_parent);
+                        break;
+                    }
+                }
+            }
+            fixnode = fixnode_parent;
+            fixnode_parent = fixnode_parent->parent;
+        }
+        lift_field<uint8_t>(fixnode, 0x38) = 1;
+    }
+
+    ext_00668000(reinterpret_cast<uint8_t*>(erased) + 0x0C);
+    ext_006A5C5C(erased);
+    uint32_t sz = lift_field<uint32_t>(self, 0x08);
+    if (sz > 0) {
+        lift_field<uint32_t>(self, 0x08) = sz - 1;
+    }
+
+    lift_field<void*>(out_iter, 0x00) = it_proxy;
+    lift_field<void*>(out_iter, 0x04) = it_node;
+    return out_iter;
+}
+} // namespace lift_00668470
