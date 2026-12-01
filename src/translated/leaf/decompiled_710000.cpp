@@ -7036,3 +7036,49 @@ void* __thiscall fn_00717890(void* self, void* out, const double* b) {
     return out;
 }
 } // namespace lift_00717890
+
+// [0x00713120]
+namespace lift_00713120 {
+// @name getCachedNumericFieldDecimal_00713120
+// @summary Lazily reads NumericField/Decimal from @Application.txt via INI, caches it as atoi() result, and returns the cache.
+
+void __cdecl ext_006A7270(void);
+int32_t __cdecl ext_008BCB7B(void);
+void __thiscall ext_00784860(void* self, const char* file, uint32_t flag);
+const char* __thiscall ext_00784AA0(void* self, const char* section, const char* key, const char* defaultVal);
+void __thiscall ext_00784A00(void* self);
+extern int32_t mem_00AAC080;
+extern uint32_t mem_009251E4;
+
+extern int32_t __cdecl fn_00713120(void) {
+    // SEH frame setup (handler ext_008BCB7B pushed as address, not called) is
+    // a compiler/runtime artifact and is not lifted; reference kept for metadata.
+    (void)&ext_008BCB7B;
+
+    ext_006A7270();
+
+    if (mem_00AAC080 == -1) {
+        // Stack-resident IniFile object (0x14 bytes), same frame slot for every call.
+        alignas(4) uint8_t ini[0x14] = {};
+        void* self = static_cast<void*>(ini);
+
+        ext_00784860(self,
+                     reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00AAC168)),
+                     0);
+
+        const char* value = ext_00784AA0(
+            self,
+            reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00AAC14C)),  // "NumericField"
+            reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00AAC15C)),  // "Decimal"
+            reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00AAC164)));  // default
+
+        using atoi_fn = int(__cdecl*)(const char*);
+        auto atoi_ptr = reinterpret_cast<atoi_fn>(static_cast<uintptr_t>(mem_009251E4));
+        mem_00AAC080 = atoi_ptr(value);
+
+        ext_00784A00(self);
+    }
+
+    return mem_00AAC080;
+}
+} // namespace lift_00713120
