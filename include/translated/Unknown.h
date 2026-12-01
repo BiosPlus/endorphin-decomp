@@ -4254,7 +4254,7 @@ struct Unknown_Fields {
     // +0x15C float                    field_0x15c  (evidence: 0x006125B0) // CONFLICT: multiple definitions at +0x15C
     // +0x15C uint32_t                 field_0x15c  (evidence: 0x00472540, 0x00473790) // CONFLICT: multiple definitions at +0x15C
     // +0x15C uint8_t                  field_0x15c  (evidence: 0x005DCA20, 0x0072CD20, 0x0074B860, 0x007642D0, 0x00766730) // CONFLICT: multiple definitions at +0x15C
-    // +0x15C void*                    field_0x15c  (evidence: 0x00445D80, 0x005BE9F0, 0x005C1D50, 0x005C3C00, 0x005C3CB0) // CONFLICT: multiple definitions at +0x15C
+    // +0x15C void*                    field_0x15c  (evidence: 0x00445D80, 0x005BE9F0, 0x005C1D50, 0x005C3690, 0x005C3C00, 0x005C3CB0) // CONFLICT: multiple definitions at +0x15C
     // +0x15C uint8_t[] embedded_subobject (address only; not dereferenced at this level)  (evidence: 0x00441C10, 0x00444750) // CONFLICT: multiple definitions at +0x15C
     // +0x15C int32_t                  m_itemCount  (evidence: 0x00764930) // CONFLICT: multiple definitions at +0x15C
     // +0x15C uint32_t                 member15C  (evidence: 0x00455680) // CONFLICT: multiple definitions at +0x15C

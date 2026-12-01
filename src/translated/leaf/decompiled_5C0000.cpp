@@ -6348,3 +6348,41 @@ void* fn_005CF210(void* self, const void* other) {
     return self;
 }
 } // namespace lift_005CF210
+
+// [0x005C3690]
+namespace lift_005C3690 {
+// Thiscall callee 0x005B5BA0 (fn_005B5BA0): copy-constructs from other into the new object.
+extern void* ext_005B5BA0(void* self, const void* other);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
+// cdecl, one size argument; returns allocated pointer.
+extern void* ext_006A5C62(uint32_t size);
+
+// @name Unknown::replaceCopy_005C3690
+// @class Unknown
+// @summary Allocates a 0x4c-byte object, copy-constructs it from other, replaces the owned object at +0x15c (deleting the old one through vtable slot 0), and links the new object's +0x48 back to this+0x158.
+// @field Unknown +0x15c void* field_0x15c
+void* fn_005C3690(void* self, const void* other) {
+    uint8_t* const base = static_cast<uint8_t*>(self);
+
+    void* fresh = ext_006A5C62(0x4c);
+    void* result = nullptr;
+    if (fresh != nullptr) {
+        result = ext_005B5BA0(fresh, other);
+    }
+
+    void*& slot = lift_field<void*>(self, 0x15c);
+    void* old = slot;
+    if (result != old && old != nullptr) {
+        void** vtbl = *static_cast<void***>(old);
+        using DeleteFn = void (*)(void*, int);
+        reinterpret_cast<DeleteFn>(vtbl[0])(old, 1);
+    }
+    slot = result;
+
+    void* link = base + 0x158;
+    if (result != nullptr) {
+        lift_field<void*>(result, 0x48) = link;
+    }
+    return link;
+}
+} // namespace lift_005C3690
