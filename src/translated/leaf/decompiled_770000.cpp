@@ -5337,3 +5337,185 @@ extern bool __thiscall fn_00774BB0(void* self, const char* filePath) {
     return ok != 0;
 }
 } // namespace lift_00774B30
+
+// [0x00773E10]
+namespace lift_00773E10 {
+void* __cdecl ext_006A5C62(size_t size);
+    void __cdecl ext_006A5C5C(void* ptr);
+    void __stdcall ext_006A6C99(void* ptr, size_t size, int32_t count, void* ctor, void* dtor);
+    void __stdcall ext_006A6D5C(void* ptr, size_t size, int32_t count, void* dtor);
+    void __cdecl ext_006D80A0(void);
+    uint32_t __thiscall ext_0070CE90(void* self, int32_t index);
+    int32_t __fastcall ext_0070CF00(void* self);
+    int32_t __fastcall ext_006CD320(void* self);
+    int32_t __fastcall ext_006D7A90(void* self);
+    int32_t __fastcall ext_006BC380(void* self);
+    void* __fastcall ext_00714570(void* self);
+    void __fastcall ext_00714580(void* self);
+    int32_t __fastcall ext_0070EAF0(void* self);
+    void* __thiscall ext_0070F270(void* self, void* arg);
+    void* __thiscall ext_00766280(void* self, void* out, void* target);
+    void* __thiscall ext_00717720(void* self, void* src);
+    void* __thiscall ext_0070F210(void* self, void* out);
+    void* __thiscall ext_0070F240(void* self, void* arg);
+    void* __thiscall ext_00717920(void* self, void* out);
+    void* __thiscall ext_00717890(void* self, void* out, const double* b);
+    int32_t __fastcall ext_0070F2D0(void* self);
+    int32_t __fastcall ext_0070F330(void* self);
+    int32_t __fastcall ext_0070F340(void* self);
+    void* __thiscall ext_00715E10(void* self, void* src);
+    void __stdcall ext_00766210(void* mat, double scale);
+    void __stdcall ext_00774560(void* obj, double value);
+    void __stdcall ext_00766240(void* dst, const void* src);
+    void* __thiscall ext_006D2390(void* self, uint32_t arg1);
+    void* __thiscall ext_007177C0(void* self, void* dst, const double* in);
+    void* __thiscall ext_007873F0(void* self, void* src);
+    void __fastcall ext_006D24D0(double divisor, double* self);
+    void* __thiscall ext_006D24A0(void* self, double scale);
+    void __thiscall ext_006D26D0(double* self, const double* src);
+
+// @name Unknown::applySkinningTransforms_00773E10
+// @class Unknown
+// @summary Accumulates weighted 4x4 double-precision bone/joint transforms and applies them to an array of 4D vectors according to blend mode.
+void __thiscall fn_00773E10(void* self, void* arg0, void* arg1, void* arg2) {
+    void* first_item = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0070CE90(arg1, 0)));
+    int32_t mode = ext_0070CF00(first_item);
+    int32_t outer_count = ext_006CD320(arg1);
+    int32_t count = ext_006D7A90(arg1);
+
+    size_t mat_bytes = static_cast<size_t>(count) * 0x80;
+    uint8_t* raw_mats = static_cast<uint8_t*>(ext_006A5C62(mat_bytes + 4));
+    uint8_t* arr_mats = nullptr;
+    if (raw_mats) {
+        *reinterpret_cast<int32_t*>(raw_mats) = count;
+        arr_mats = raw_mats + 4;
+        ext_006A6C99(arr_mats, 0x80, count, reinterpret_cast<void*>(ext_00714570), reinterpret_cast<void*>(ext_006D80A0));
+        std::memset(arr_mats, 0, mat_bytes);
+    }
+    double* weights = static_cast<double*>(ext_006A5C62(static_cast<size_t>(count) * 8));
+    if (weights) {
+        std::memset(weights, 0, static_cast<size_t>(count) * 8);
+    }
+
+    if (mode == 1 && count > 0) {
+        for (int32_t i = 0; i < count; ++i) {
+            ext_00714580(&arr_mats[static_cast<size_t>(i) * 0x80]);
+        }
+    }
+
+    for (int32_t i = 0; i < outer_count; ++i) {
+        void* item = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0070CE90(arg1, i)));
+        if (ext_006BC380(item) == 0) {
+            continue;
+        }
+
+        alignas(16) uint8_t m100[0x80];
+        alignas(16) uint8_t m180[0x80];
+        alignas(16) uint8_t m400[0x80];
+        alignas(16) uint8_t m300[0x80];
+        alignas(16) uint8_t m280[0x80];
+        alignas(16) uint8_t m200[0x80];
+        alignas(16) uint8_t m380[0x80];
+
+        ext_00714570(m100);
+        ext_00714570(m180);
+        ext_00714570(m400);
+        ext_00714570(m300);
+        ext_00714570(m280);
+        ext_00714570(m200);
+        ext_00714570(m380);
+
+        if (mode == 1 && ext_0070EAF0(item) != 0) {
+            ext_0070F270(item, m100);
+            int32_t idx = ext_0070EAF0(item);
+            alignas(16) uint8_t m700[0x80];
+            void* res = ext_00766280(self, m700, reinterpret_cast<void*>(static_cast<uintptr_t>(idx)));
+            ext_00717720(m180, res);
+        } else {
+            ext_0070F210(item, m100);
+            ext_00717720(m180, arg0);
+        }
+
+        ext_0070F240(item, m400);
+        int32_t idx2 = ext_006BC380(item);
+        alignas(16) uint8_t m480[0x80];
+        void* res2 = ext_00766280(self, m480, reinterpret_cast<void*>(static_cast<uintptr_t>(idx2)));
+        ext_00717720(m300, res2);
+
+        alignas(16) uint8_t m800[0x80];
+        alignas(16) uint8_t m600[0x80];
+        void* inv1 = ext_00717920(m400, m800);
+        void* prod1 = ext_00717890(inv1, m600, reinterpret_cast<const double*>(m100));
+        ext_00717720(m280, prod1);
+
+        alignas(16) uint8_t m580[0x80];
+        alignas(16) uint8_t m500[0x80];
+        void* inv2 = ext_00717920(m300, m580);
+        void* prod2 = ext_00717890(inv2, m500, reinterpret_cast<const double*>(m180));
+        ext_00717720(m200, prod2);
+
+        alignas(16) uint8_t m780[0x80];
+        alignas(16) uint8_t m680[0x80];
+        void* inv3 = ext_00717920(m200, m780);
+        void* prod3 = ext_00717890(inv3, m680, reinterpret_cast<const double*>(m280));
+        ext_00717720(m380, prod3);
+
+        int32_t inner_count = ext_0070F2D0(item);
+        for (int32_t j = 0; j < inner_count; ++j) {
+            int32_t* indices = reinterpret_cast<int32_t*>(static_cast<uintptr_t>(ext_0070F330(item)));
+            int32_t target_idx = indices[j];
+            double* item_weights = reinterpret_cast<double*>(static_cast<uintptr_t>(ext_0070F340(item)));
+            double w = item_weights[j];
+            if (w == 0.0) {
+                continue;
+            }
+
+            alignas(16) uint8_t m80[0x80];
+            ext_00715E10(m80, m380);
+            ext_00766210(m80, w);
+
+            if (mode == 1) {
+                ext_00774560(m80, 1.0 - w);
+                alignas(16) uint8_t m880[0x80];
+                void* dst_mat = &arr_mats[static_cast<size_t>(target_idx) * 0x80];
+                void* prod4 = ext_00717890(m80, m880, reinterpret_cast<const double*>(dst_mat));
+                ext_00717720(dst_mat, prod4);
+                weights[target_idx] = 1.0;
+            } else {
+                void* dst_mat = &arr_mats[static_cast<size_t>(target_idx) * 0x80];
+                ext_00766240(dst_mat, m80);
+                weights[target_idx] += w;
+            }
+        }
+    }
+
+    if (count > 0) {
+        uint8_t* out_vec = static_cast<uint8_t*>(arg2);
+        for (int32_t i = 0; i < count; ++i) {
+            alignas(16) double v[4];
+            ext_006D2390(v, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(out_vec)));
+            double w = weights[i];
+            if (w != 0.0) {
+                alignas(16) double tmp_vec[4];
+                void* res_vec = ext_007177C0(&arr_mats[static_cast<size_t>(i) * 0x80], tmp_vec, v);
+                ext_007873F0(out_vec, res_vec);
+                if (mode == 0) {
+                    ext_006D24D0(w, reinterpret_cast<double*>(out_vec));
+                } else if (mode == 2) {
+                    ext_006D24A0(v, 1.0 - w);
+                    ext_006D26D0(reinterpret_cast<double*>(out_vec), v);
+                }
+            }
+            out_vec += 0x20;
+        }
+    }
+
+    if (arr_mats) {
+        int32_t n = *reinterpret_cast<int32_t*>(arr_mats - 4);
+        ext_006A6D5C(arr_mats, 0x80, n, reinterpret_cast<void*>(ext_006D80A0));
+        ext_006A5C5C(arr_mats - 4);
+    }
+    ext_006A5C5C(weights);
+    ext_006D80A0();
+}
+} // namespace lift_00773E10
