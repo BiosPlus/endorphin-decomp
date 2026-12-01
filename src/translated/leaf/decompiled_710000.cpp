@@ -8348,3 +8348,29 @@ void __thiscall fn_0071AA20(void* self) {
     setPropDouble(lift_field<void*>(self, 0x0C), mem_00AAC548, 50.0);
 }
 } // namespace lift_0071AA20
+
+// [0x0071A1F0] sub_0071A1F0 (911 bytes)
+namespace lift_0071A1F0 {
+extern void __fastcall ext_00711220(void* self);
+extern void __fastcall ext_00705450(void* self);
+
+// @name Node::~Node_0071A1F0
+// @class Node
+// @summary Destructor for a Node subclass: destroys 53 Node subobjects at +0x0E0..+0x6B8 and +0x758..+0x1C98 (stride 0x88) and calls Node::destroy_00705450.
+// @field Node +0xE0 uint8_t field_0xE0
+// @field Node +0x6B8 uint8_t field_0x6B8
+// @field Node +0x758 uint8_t field_0x758
+// @field Node +0x1C98 uint8_t field_0x1C98
+void __fastcall fn_0071A1F0(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    for (int offset = 0x1C98; offset >= 0x758; offset -= 0x88) {
+        ext_00711220(base + offset);
+    }
+    for (int offset = 0x6B8; offset >= 0x0E0; offset -= 0x88) {
+        ext_00711220(base + offset);
+    }
+
+    ext_00705450(self);
+}
+} // namespace lift_0071A1F0

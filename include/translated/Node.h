@@ -229,6 +229,7 @@ struct Node_Fields {
     // +0x80  void**                   children_begin  (evidence: 0x004462D0, 0x00446560, 0x00446680, 0x0045C2D0, 0x00586240) // CONFLICT: multiple definitions at +0x80
     // +0x80  uint32_t                 children_iter  (evidence: 0x004461B0) // CONFLICT: multiple definitions at +0x80
     // +0x80  uint32_t                 field_0x80  (evidence: 0x00586B60, 0x00587FD0) // CONFLICT: multiple definitions at +0x80
+    // +0x80  uint8_t                  field_0x80  (evidence: 0x0070A1F0) // CONFLICT: multiple definitions at +0x80
     // +0x80  void**                   field_0x80  (evidence: 0x005881D0) // CONFLICT: multiple definitions at +0x80
     // +0x80  void**                   vec_begin  (evidence: 0x00446430) // CONFLICT: multiple definitions at +0x80
     // +0x84  uint32_t                 childrenEnd  (evidence: 0x00587920) // CONFLICT: multiple definitions at +0x84
@@ -264,7 +265,7 @@ struct Node_Fields {
     // +0xD0  uint32_t                 field_0xd0  (evidence: 0x0049FBF0) // CONFLICT: multiple definitions at +0xD0
     // +0xD4  void*                    field_0xd4  (evidence: 0x0049FBF0)
     // +0xDC  void*                    field_0xdc  (evidence: 0x004A0270)
-    // +0xE0  uint8_t                  field_0xE0  (evidence: 0x00704780) // CONFLICT: multiple definitions at +0xE0
+    // +0xE0  uint8_t                  field_0xE0  (evidence: 0x00704780, 0x0071A1F0) // CONFLICT: multiple definitions at +0xE0
     // +0xE0  void*                    field_0xe0  (evidence: 0x004A0270) // CONFLICT: multiple definitions at +0xE0
     // +0xE0  uint8_t                  subtreeFlag  (evidence: 0x00587FD0) // CONFLICT: multiple definitions at +0xE0
     // +0xE4  subobject                field_0xE4  (evidence: 0x005B6610) // CONFLICT: multiple definitions at +0xE4
@@ -376,9 +377,11 @@ struct Node_Fields {
     // +0x520 uint8_t                  field_0x520  (evidence: 0x00704780)
     // +0x5A8 uint8_t                  field_0x5A8  (evidence: 0x00704780)
     // +0x630 uint8_t                  field_0x630  (evidence: 0x00704780)
-    // +0x6B8 uint8_t                  field_0x6B8  (evidence: 0x00704780)
+    // +0x6B8 uint8_t                  field_0x6B8  (evidence: 0x00704780, 0x0071A1F0)
     // +0x740 uint8_t                  field_0x740  (evidence: 0x00704780)
+    // +0x758 uint8_t                  field_0x758  (evidence: 0x0071A1F0)
     // +0x7D0 uint8_t                  field_0x7D0  (evidence: 0x00704780)
     // +0x820 uint8_t                  field_0x820  (evidence: 0x00704780)
+    // +0x1C98 uint8_t                  field_0x1C98  (evidence: 0x0071A1F0)
 };
 } // namespace lifted_layout
