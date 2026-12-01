@@ -9601,3 +9601,143 @@ void __thiscall fn_00467340(void* self, uint32_t arg) {
     ext_00667900(lift_field<void*>(self, 0x54));
 }
 } // namespace lift_00467340
+
+// [0x00462030] sub_00462030 (664 bytes)
+namespace lift_00462030 {
+extern int32_t __cdecl ext_00594000(void);
+extern int32_t __cdecl ext_00465B40(void);
+extern void __thiscall ext_0059B5A0(void* self);
+extern void __thiscall ext_00594710(void* self);
+extern int32_t __cdecl ext_006A5EDE(void);
+extern void __thiscall ext_006A60D6(void* self);
+extern void* __thiscall ext_005A9E70(void* self);
+extern void* __cdecl ext_006690D0(void);
+extern void* __thiscall ext_00669AD0(void* self, void* arg1, void* arg2, void* arg3);
+extern void* __thiscall ext_0042F760(void* self, const void* arg1, const void* arg2);
+extern void __thiscall ext_00662120(void* self);
+extern void __thiscall ext_0059C770(void* self, int32_t targetStage);
+extern void __thiscall ext_006782E0(void* self, void* in);
+extern void __thiscall ext_0042F860(void* self);
+extern uint8_t __thiscall ext_00430380(void* self);
+extern void __thiscall ext_00434930(void* self);
+extern void __thiscall ext_006A608E(void* self, int32_t arg);
+extern void __thiscall ext_006A5FDA(void* self, int32_t arg);
+extern void __cdecl ext_006A5E60(const char* text, uint32_t type, uint32_t helpId);
+extern void __thiscall ext_005A9EE0(void* self);
+extern void __thiscall ext_0040BF20(void* self);
+
+extern void* mem_00924300; // MFC80!ord_876 (CString::operator LPCTSTR)
+extern void* mem_009244D4; // MFC80!ord_781 (CString::operator=)
+extern void* mem_00924FE4; // std::string(const char*)
+extern void* mem_00924FDC; // std::string::operator=(const std::string&)
+extern void* mem_00924FF4; // ~std::string()
+extern void* mem_00924FF0; // std::string::c_str()
+extern void* mem_00924FE0; // std::string(const std::string&)
+
+extern const char mem_0092FACC[];
+extern const char mem_0092FABC[];
+extern const char mem_0092FA8C[];
+extern const char* mem_00A9F23C;
+extern void* mem_00ACDB40;
+extern const char mem_00938B38[];
+
+// @name Unknown::exportAndNotify_00462030
+// @class Unknown
+// @summary Prepares export state, resolves paths, dispatches XML conversion and virtual callbacks, updates UI controls, and displays a completion message.
+// @field Unknown +0x74 CString field_0x74
+// @field Unknown +0x7c CString field_0x7c
+// @field Unknown +0x80 CString field_0x80
+// @field Unknown +0xd8 Unknown field_0xd8
+extern void __thiscall fn_00462030(void* self) {
+    using CStrToCStr = const char*(__thiscall*)(const void*);
+    using CStrAssign = void*(__thiscall*)(void*, const void*);
+    using StrFromCStr = void*(__thiscall*)(void*, const char*);
+    using StrCopy = void*(__thiscall*)(void*, const void*);
+    using StrAssign = void*(__thiscall*)(void*, const void*);
+    using StrDtor = void(__thiscall*)(void*);
+    using StrCStr = const char*(__thiscall*)(const void*);
+
+    void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
+
+    void* svc1 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00465B40()));
+    using Vfn0x90 = void(__thiscall*)(void*);
+    (*reinterpret_cast<Vfn0x90**>(svc1))[0x90 / sizeof(void*)](svc1);
+
+    ext_0059B5A0(obj);
+    ext_00594710(obj);
+
+    void* app = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006A5EDE()));
+    ext_006A60D6(lift_field<void*>(app, 0x04));
+
+    alignas(8) unsigned char xmlConv[0x1C];
+    ext_005A9E70(xmlConv);
+
+    alignas(8) unsigned char tmpStr1[0x1C];
+    alignas(8) unsigned char tmpStr2[0x1C];
+    alignas(8) unsigned char tmpStr3[0x1C];
+    alignas(8) unsigned char dstStr1[0x1C];
+    alignas(8) unsigned char dstStr2[0x1C];
+    alignas(8) unsigned char pathObj[0x74];
+    alignas(8) unsigned char str90[0x1C];
+
+    const char* s74 = (*reinterpret_cast<CStrToCStr*>(&mem_00924300))(
+        static_cast<const unsigned char*>(self) + 0x74);
+    (*reinterpret_cast<StrFromCStr*>(&mem_00924FE4))(tmpStr1, s74);
+    (*reinterpret_cast<StrAssign*>(&mem_00924FDC))(dstStr1, tmpStr1);
+    (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(tmpStr1);
+
+    (*reinterpret_cast<StrFromCStr*>(&mem_00924FE4))(tmpStr1, mem_0092FACC);
+    (*reinterpret_cast<StrFromCStr*>(&mem_00924FE4))(tmpStr2, mem_0092FABC);
+
+    void* staticObj = ext_006690D0();
+    void* res = ext_00669AD0(staticObj, tmpStr3, tmpStr2, tmpStr1);
+    (*reinterpret_cast<StrAssign*>(&mem_00924FDC))(dstStr2, res);
+    (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(tmpStr3);
+    (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(tmpStr2);
+    (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(tmpStr1);
+
+    void* obj2 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
+    void* sub26c = lift_field<void*>(obj2, 0x26c);
+
+    (*reinterpret_cast<StrFromCStr*>(&mem_00924FE4))(tmpStr2, mem_0092FA8C);
+    (*reinterpret_cast<StrFromCStr*>(&mem_00924FE4))(tmpStr1, mem_00A9F23C);
+    ext_0042F760(pathObj, tmpStr1, tmpStr2);
+    (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(tmpStr1);
+    (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(tmpStr2);
+
+    ext_00662120(static_cast<unsigned char*>(obj) + 0x168);
+
+    const char* cstr90 = (*reinterpret_cast<StrCStr*>(&mem_00924FF0))(str90);
+    using Vfn0x24 = void(__thiscall*)(void*, const char*, int32_t);
+    (*reinterpret_cast<Vfn0x24**>(sub26c))[0x24 / sizeof(void*)](sub26c, cstr90, 1);
+
+    ext_0059C770(obj, 0);
+
+    alignas(8) unsigned char argStr[0x1C];
+    (*reinterpret_cast<StrCopy*>(&mem_00924FE0))(argStr, str90);
+    ext_006782E0(xmlConv, argStr);
+
+    void* svc2 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00465B40()));
+    using Vfn0x0 = void(__thiscall*)(void*);
+    (*reinterpret_cast<Vfn0x0**>(svc2))[0](svc2);
+
+    lift_field<uint8_t>(sub26c, 0x04) = 1;
+    ext_0042F860(pathObj);
+
+    if (ext_00430380(mem_00ACDB40) != 0) {
+        ext_00434930(mem_00ACDB40);
+    }
+
+    (*reinterpret_cast<CStrAssign*>(&mem_009244D4))(
+        static_cast<unsigned char*>(self) + 0x7c,
+        static_cast<const unsigned char*>(self) + 0x80);
+    ext_006A608E(self, 0);
+    ext_006A5FDA(static_cast<unsigned char*>(self) + 0xd8, 0);
+    lift_field<uint8_t>(sub26c, 0x04) = 1;
+    ext_006A5E60(mem_00938B38, 0x40, 0);
+
+    ext_005A9EE0(xmlConv);
+    alignas(8) unsigned char cleanupDummy[4];
+    ext_0040BF20(cleanupDummy);
+}
+} // namespace lift_00462030
