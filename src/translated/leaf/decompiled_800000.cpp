@@ -5610,3 +5610,152 @@ int fn_00802FD0(void* self, int* out, int* state, const int* idsB, int countB, c
     return changed;
 }
 } // namespace lift_00802FD0
+
+// [0x0080F070]
+namespace lift_0080F070 {
+// @name FormatInteger64
+// @summary Formats a 64-bit (or 32-bit) integer in a given base with width, precision, sign, prefix, and grouping flags to a character-output callback.
+
+extern uint64_t ext_0085C350(uint32_t nLo, uint32_t nHi, uint32_t dLo, uint32_t dHi);
+extern uint64_t ext_00852700(uint32_t nLo, uint32_t nHi, uint32_t dLo, uint32_t dHi);
+extern uint32_t ext_0080F440(int32_t arg);
+extern uint32_t mem_00AB6AB4;
+
+void fn_0080F070(void* out, uint32_t valLo, uint32_t valHi, uint32_t flags, int32_t width, int32_t precision, int32_t base) {
+    using PutCharFn = void (*)(void*, int32_t);
+    PutCharFn putcFn = *reinterpret_cast<PutCharFn*>(out);
+
+    const char* digits = (flags & 0x8000u) ? "0123456789ABCDEF" : "0123456789abcdef";
+    if (base == -1) {
+        base = 10;
+    }
+
+    uint32_t isZero = ((valLo | valHi) == 0) ? 1u : 0u;
+    uint32_t skipDigits = 0;
+    if (isZero && precision == 0 && !((flags & 0x10u) && base == 8)) {
+        skipDigits = 1;
+    }
+
+    uint32_t isNeg = 0;
+    if (flags & 0x4000u) {
+        flags &= ~4u;
+    } else if (static_cast<int32_t>(valHi) < 0) {
+        uint64_t v = (static_cast<uint64_t>(valHi) << 32) | valLo;
+        v = static_cast<uint64_t>(-static_cast<int64_t>(v));
+        valLo = static_cast<uint32_t>(v);
+        valHi = static_cast<uint32_t>(v >> 32);
+        isNeg = 1;
+    }
+
+    if (!(flags & 0x100u)) {
+        valHi = 0;
+    }
+
+    char buf[0xc1];
+    buf[0xc0] = '\0';
+    char* p = &buf[0xbf];
+    uint32_t baseHi = static_cast<uint32_t>(base >> 31);
+
+    for (int32_t i = 1; i < 0xc1; ++i) {
+        uint64_t rem = ext_0085C350(valLo, valHi, static_cast<uint32_t>(base), baseHi);
+        *p = digits[static_cast<uint32_t>(rem)];
+        --p;
+        uint64_t quot = ext_00852700(valLo, valHi, static_cast<uint32_t>(base), baseHi);
+        valLo = static_cast<uint32_t>(quot);
+        valHi = static_cast<uint32_t>(quot >> 32);
+        if ((valLo | valHi) == 0) {
+            break;
+        }
+        if ((flags & 0x1000000u) && ext_0080F440(i + 1) != 0) {
+            int32_t sepLen = static_cast<int32_t>(mem_00AB6AB4);
+            if ((p - sepLen - buf) > 0 && sepLen > 1) {
+                for (int32_t k = sepLen - 1; k > 0; --k) {
+                    *p-- = ',';
+                }
+            }
+        }
+    }
+
+    if (!skipDigits) {
+        width += static_cast<int32_t>(p - &buf[0xc0]) + 1;
+    }
+
+    if (precision != -1) {
+        precision += static_cast<int32_t>(p - &buf[0xc0]) + 1;
+        if (precision < 0) {
+            precision = 0;
+        }
+        flags |= 0x2000u;
+    }
+
+    uint32_t leftAlign = flags & 8u;
+    int32_t zeroPadCount = (!leftAlign && precision != -1) ? precision : 0;
+
+    if (isNeg || (flags & 6u)) {
+        --width;
+    }
+
+    if ((flags & 0x10u) && !isZero) {
+        if (base == 2 || base == 16) {
+            width -= 2;
+        } else if (base == 8 && !((flags & 0x2000u) && zeroPadCount != 0)) {
+            --width;
+        }
+    }
+
+    if (!leftAlign && !((flags & 0x2000u) && precision == -1)) {
+        while (width > zeroPadCount) {
+            putcFn(out, ' ');
+            --width;
+        }
+    }
+
+    if (isNeg) {
+        putcFn(out, '-');
+    } else if (flags & 4u) {
+        putcFn(out, '+');
+    } else if (flags & 2u) {
+        putcFn(out, ' ');
+    }
+
+    if ((flags & 0x10u) && !isZero) {
+        if (base == 16) {
+            putcFn(out, '0');
+            putcFn(out, (flags & 0x8000u) ? 'X' : 'x');
+        } else if (base == 8) {
+            if (!((flags & 0x2000u) && zeroPadCount != 0)) {
+                putcFn(out, '0');
+            }
+        } else if (base == 2) {
+            putcFn(out, '0');
+            putcFn(out, (flags & 0x8000u) ? 'B' : 'b');
+        }
+    }
+
+    if (flags & 0x2000u) {
+        int32_t zp = (precision != -1) ? precision : width;
+        if (zp > 0) {
+            width -= zp;
+            while (zp > 0) {
+                putcFn(out, '0');
+                --zp;
+            }
+        }
+    }
+
+    if (!skipDigits) {
+        char* cur = p + 1;
+        while (*cur != '\0') {
+            putcFn(out, static_cast<int32_t>(*cur));
+            ++cur;
+        }
+    }
+
+    if (leftAlign) {
+        while (width > 0) {
+            putcFn(out, ' ');
+            --width;
+        }
+    }
+}
+} // namespace lift_0080F070
