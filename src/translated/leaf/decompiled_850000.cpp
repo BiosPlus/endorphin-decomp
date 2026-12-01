@@ -6785,3 +6785,93 @@ int32_t __cdecl fn_008574D0(
     return result;
 }
 } // namespace lift_008574D0
+
+// [0x00857BE0]
+namespace lift_00857BE0 {
+// @name rsa_crt_private_op
+// @summary Performs an RSA private-key operation using the Chinese Remainder Theorem (CRT) on big-endian byte buffers.
+
+
+void ext_00869E50(uint32_t* out, uint32_t count, const uint8_t* src, int32_t len);
+uint32_t ext_0086AF50(const uint32_t* data, uint32_t count);
+int32_t ext_0086AEB0(const uint32_t* a, const uint32_t* b, uint32_t count);
+void ext_0086A800(uint32_t* r, const uint32_t* u, uint32_t u_len, const uint32_t* v, uint32_t v_len);
+void ext_00869F30(uint32_t* dst, uint32_t count);
+void ext_0086A8A0(uint32_t* out, const uint32_t* a, const uint32_t* e, uint32_t e_len, const uint32_t* m, uint32_t n);
+uint32_t ext_00869F90(uint32_t* dst, const uint32_t* src1, const uint32_t* src2, uint32_t count);
+void ext_0086A840(uint32_t* out, const uint32_t* a, const uint32_t* b, const uint32_t* m, uint32_t n);
+void ext_00869FE0(uint32_t* out, const uint32_t* a, const uint32_t* b, uint32_t n);
+uint32_t ext_0086AF80(uint32_t* dst, const uint32_t* a, const uint32_t* b, uint32_t count);
+void ext_00869EC0(uint8_t* dst, int32_t dst_len, const uint32_t* src, uint32_t src_count);
+void ext_008692F0(uint8_t* dst, uint32_t value, uint32_t count);
+
+int32_t fn_00857BE0(uint8_t* out_buf, int32_t* out_len, const uint8_t* in_buf, int32_t in_len, const uint8_t* key) {
+    uint32_t buf_m[0x41];
+    uint32_t buf_p[0x41];
+    uint32_t buf_q[0x41];
+    uint32_t buf_dP[0x41];
+    uint32_t buf_dQ[0x41];
+    uint32_t buf_n[0x41];
+    uint32_t buf_qInv[0x41];
+    uint32_t buf_cp[0x41];
+    uint32_t buf_cq[0x41];
+    uint32_t buf_m1[0x41];
+    uint32_t buf_m2[0x41];
+    uint32_t buf_t[0x41];
+
+    ext_00869E50(buf_m, 0x41, in_buf, in_len);
+    ext_00869E50(buf_p, 0x41, key + 0x302, 0x80);
+    ext_00869E50(buf_q, 0x41, key + 0x382, 0x80);
+    ext_00869E50(buf_dP, 0x41, key + 0x402, 0x80);
+    ext_00869E50(buf_dQ, 0x41, key + 0x482, 0x80);
+    ext_00869E50(buf_n, 0x41, key + 0x2, 0x100);
+    ext_00869E50(buf_qInv, 0x41, key + 0x502, 0x80);
+
+    uint32_t m_len = ext_0086AF50(buf_m, 0x41);
+    uint32_t p_len = ext_0086AF50(buf_p, 0x41);
+    uint32_t n_len = ext_0086AF50(buf_n, 0x41);
+
+    if (ext_0086AEB0(buf_m, buf_n, n_len) >= 0) {
+        return 0x401;
+    }
+
+    int32_t bits = static_cast<int32_t>(*reinterpret_cast<const uint16_t*>(key));
+    *out_len = (bits + 7) >> 3;
+
+    ext_0086A800(buf_cp, buf_m, m_len, buf_p, p_len);
+    ext_0086A800(buf_cq, buf_m, m_len, buf_q, p_len);
+
+    ext_00869F30(buf_m1, n_len);
+    ext_0086A8A0(buf_m1, buf_cp, buf_dP, p_len, buf_p, p_len);
+
+    ext_00869F30(buf_m2, n_len);
+    ext_0086A8A0(buf_m2, buf_cq, buf_dQ, p_len, buf_q, p_len);
+
+    if (ext_0086AEB0(buf_m1, buf_m2, p_len) >= 0) {
+        ext_00869F90(buf_t, buf_m1, buf_m2, p_len);
+    } else {
+        ext_00869F90(buf_t, buf_m2, buf_m1, p_len);
+        ext_00869F90(buf_t, buf_p, buf_t, p_len);
+    }
+
+    ext_0086A840(buf_t, buf_t, buf_qInv, buf_p, p_len);
+    ext_00869FE0(buf_t, buf_t, buf_q, p_len);
+    ext_0086AF80(buf_t, buf_t, buf_m2, n_len);
+
+    ext_00869EC0(out_buf, *out_len, buf_t, n_len);
+
+    ext_008692F0(reinterpret_cast<uint8_t*>(buf_m), 0, 0x104);
+    ext_008692F0(reinterpret_cast<uint8_t*>(buf_cp), 0, 0x104);
+    ext_008692F0(reinterpret_cast<uint8_t*>(buf_cq), 0, 0x104);
+    ext_008692F0(reinterpret_cast<uint8_t*>(buf_dP), 0, 0x104);
+    ext_008692F0(reinterpret_cast<uint8_t*>(buf_dQ), 0, 0x104);
+    ext_008692F0(reinterpret_cast<uint8_t*>(buf_m1), 0, 0x104);
+    ext_008692F0(reinterpret_cast<uint8_t*>(buf_m2), 0, 0x104);
+    ext_008692F0(reinterpret_cast<uint8_t*>(buf_p), 0, 0x104);
+    ext_008692F0(reinterpret_cast<uint8_t*>(buf_q), 0, 0x104);
+    ext_008692F0(reinterpret_cast<uint8_t*>(buf_qInv), 0, 0x104);
+    ext_008692F0(reinterpret_cast<uint8_t*>(buf_t), 0, 0x104);
+
+    return 0;
+}
+} // namespace lift_00857BE0
