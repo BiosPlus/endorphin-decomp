@@ -3787,3 +3787,80 @@ void fn_007327E0(void* self, void* arg) {
     ext_00726840(subobject_plus4(self));
 }
 } // namespace lift_007327E0
+
+// [0x007385E0]
+namespace lift_007385E0 {
+extern bool __thiscall ext_00726770(void* self, uint32_t key);
+extern bool __thiscall ext_00726860(void* self);
+extern int32_t __thiscall ext_00726AE0(void* self);
+extern void __thiscall ext_00726840(void* self);
+extern void __thiscall ext_006C3360(void* self, uint32_t index, uint32_t value);
+extern uint32_t __fastcall ext_006C3450(void* self, int edx_unused, int32_t idx);
+extern double __thiscall ext_00726BE0(void* self);
+extern uint32_t __fastcall ext_006C3470(void* self, int edx_unused, int32_t idx);
+extern uint32_t __fastcall ext_006C3500(void* self, int edx_unused, int32_t idx);
+extern uint32_t __fastcall ext_006C3590(void* self, int edx_unused, int32_t idx);
+extern uint32_t __fastcall ext_006C35B0(void* self, int edx_unused, int32_t idx);
+extern void __thiscall ext_007268D0(void* self);
+
+// @name loadVec3EntriesFromSubobject
+// @summary Loads two indexed sets of flag and vec3 double entries from the +0xAC subobject into arg0.
+// @field Unknown +0xAC void* field_0xAC
+
+static void* getSubobject(void* self) {
+    return lift_field<uint8_t*>(self, 0xAC) + 4;
+}
+
+static void readVec3Entry(void* self, void* target, uint32_t key, int32_t idx,
+                          uint32_t (__fastcall* getter)(void*, int, int32_t)) {
+    if (!ext_00726770(getSubobject(self), key)) {
+        return;
+    }
+    double* dst = reinterpret_cast<double*>(static_cast<uintptr_t>(getter(target, 0, idx)));
+    for (int i = 0; i < 3; ++i) {
+        dst[i] = ext_00726BE0(getSubobject(self));
+    }
+    ext_00726840(getSubobject(self));
+}
+
+static void loadIndexedSection(void* self, void* target, uint32_t sectionKey, int32_t idx) {
+    if (!ext_00726770(getSubobject(self), sectionKey)) {
+        return;
+    }
+    if (!ext_00726860(getSubobject(self))) {
+        ext_00726840(getSubobject(self));
+        return;
+    }
+    if (ext_00726770(getSubobject(self), 0x00AADB40u)) {
+        int32_t val = ext_00726AE0(getSubobject(self));
+        ext_006C3360(target, static_cast<uint32_t>(idx), val == 0 ? 1u : 0u);
+        ext_00726840(getSubobject(self));
+    }
+    readVec3Entry(self, target, 0x00AADB2Cu, idx, ext_006C3450);
+    readVec3Entry(self, target, 0x00AA8C00u, idx, ext_006C3470);
+    readVec3Entry(self, target, 0x00AA8A98u, idx, ext_006C3500);
+    readVec3Entry(self, target, 0x00AA8A88u, idx, ext_006C3590);
+    readVec3Entry(self, target, 0x00AA8BC4u, idx, ext_006C35B0);
+    ext_007268D0(getSubobject(self));
+    ext_00726840(getSubobject(self));
+}
+
+extern bool __thiscall fn_007385E0(void* self, void* target) {
+    if (!ext_00726770(getSubobject(self), 0x00AADB58u)) {
+        return true;
+    }
+    if (!ext_00726860(getSubobject(self))) {
+        ext_00726840(getSubobject(self));
+        return true;
+    }
+    if (ext_00726770(getSubobject(self), 0x00AACD0Cu)) {
+        ext_00726AE0(getSubobject(self));
+        ext_00726840(getSubobject(self));
+    }
+    loadIndexedSection(self, target, 0x00AADB50u, 0);
+    loadIndexedSection(self, target, 0x00AADB24u, 1);
+    ext_007268D0(getSubobject(self));
+    ext_00726840(getSubobject(self));
+    return true;
+}
+} // namespace lift_007385E0
