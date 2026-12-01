@@ -2000,3 +2000,33 @@ extern uint8_t fn_007E4A30(const float* origin, const float* dir, uint8_t** pool
     return 1;
 }
 } // namespace lift_007E4A30
+
+// [0x007E9460]
+namespace lift_007E9460 {
+// @name clipRayToCylinderAndEmitSegment
+// @summary Clips a ray (origin edi, direction esi) against a Z-aligned finite cylinder via intersectRayCylinderZ and emits the two clipped endpoints to *outCursor if non-empty.
+
+
+extern uint8_t ext_007E8FC0(void* edi, void* esi, float* ebx, float* tMax, float radius, float halfHeight, float scale);
+
+void fn_007E9460(void* esi, void* edi, float** outCursor, float radius, float halfHeight, float tMin, float tMax, float scale) {
+    const float* dir = static_cast<const float*>(esi);
+    const float* orig = static_cast<const float*>(edi);
+
+    if (!ext_007E8FC0(edi, esi, &tMin, &tMax, radius, halfHeight, scale)) {
+        return;
+    }
+
+    float* p0 = *outCursor;
+    float* p1 = p0 + 3;
+    *outCursor = p1 + 3;
+
+    p0[0] = orig[0] + dir[0] * tMin;
+    p0[1] = orig[1] + dir[1] * tMin;
+    p0[2] = orig[2] + dir[2] * tMin;
+
+    p1[0] = orig[0] + dir[0] * tMax;
+    p1[1] = orig[1] + dir[1] * tMax;
+    p1[2] = orig[2] + dir[2] * tMax;
+}
+} // namespace lift_007E9460
