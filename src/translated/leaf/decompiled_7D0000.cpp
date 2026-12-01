@@ -6383,3 +6383,150 @@ void fn_007D3A50(
     }
 }
 } // namespace lift_007D3A50
+
+// [0x007DDA80]
+namespace lift_007DDA80 {
+// @name SweepTable::UpdateObjectBounds
+// @class SweepTable
+// @summary Updates an object's 3-axis sweep-and-prune bounds or deactivates it if out of bounds.
+// @field SweepTable +0x04 uint8_t active_val
+// @field SweepTable +0x05 uint8_t axis_mask
+// @field SweepTable +0x0c int32_t count
+// @field SweepTable +0x10 uint8_t* objects
+// @field SweepTable +0x20 uint8_t* pair_table
+// @field SweepTable +0x2c void* hash_table
+// @field SweepTable +0xa8 uint32_t free_lists[6]
+// @field SweepTable +0xc8 void* update_callback
+
+
+extern uint32_t mem_0099D148;
+
+extern uint32_t ext_007C6F50(void* arg0, float* min_bounds, float* max_bounds);
+extern uint32_t ext_007DCDD0(void* hash_table, uint32_t key0, uint32_t key1);
+extern void __thiscall ext_007DD8A0(void* this_ptr, void* node);
+extern void __thiscall ext_007DD6C0(void* this_ptr, void* node);
+extern void __thiscall ext_007DD4E0(void* this_ptr, void* node);
+extern void __thiscall ext_007DD300(void* this_ptr, void* node);
+
+void __thiscall fn_007DDA80(void* this_ptr, void* obj, float arg1) {
+    float min_bounds[3];
+    float max_bounds[3];
+
+    void* obj_inner = lift_field<void*>(obj, 0x0c);
+    auto cb = lift_field<void(__cdecl*)(void*, float)>(this_ptr, 0xc8);
+    cb(obj_inner, arg1);
+
+    if (ext_007C6F50(lift_field<void*>(obj, 0x0c), min_bounds, max_bounds) == 0) {
+        if ((lift_field<uint8_t>(obj, 0x10) & 0x2) == 0) {
+            return;
+        }
+
+        int32_t idx = lift_field<int32_t>(obj, 0x08);
+        uint8_t* objects = lift_field<uint8_t*>(this_ptr, 0x10);
+        uint32_t obj_handle = lift_field<uint32_t>(objects + idx * 0x9c, 0x0c);
+        int32_t count = lift_field<int32_t>(this_ptr, 0x0c);
+        uint8_t active_val = lift_field<uint8_t>(this_ptr, 0x04);
+        uint8_t* pair_table = lift_field<uint8_t*>(this_ptr, 0x20);
+        void* hash_table = lift_field<void*>(this_ptr, 0x2c);
+
+        for (int32_t i = 0; i < idx; ++i) {
+            int32_t tri = ((i + 1) * (i + 2)) >> 1;
+            int32_t pair_idx = i * count - tri + idx;
+            int32_t byte_off = pair_idx >> 1;
+            uint8_t shift = static_cast<uint8_t>((pair_idx & 1) * 4);
+            uint8_t nib = (pair_table[byte_off] >> shift) & 0x0f;
+            if (nib == active_val) {
+                uint32_t other_handle = lift_field<uint32_t>(objects + i * 0x9c, 0x0c);
+                ext_007DCDD0(hash_table, other_handle, obj_handle);
+            }
+            uint8_t cur = pair_table[byte_off];
+            uint8_t keep = static_cast<uint8_t>(((cur >> shift) & 0x04) << shift);
+            uint8_t mask = static_cast<uint8_t>(static_cast<int32_t>(0xf0) >> shift);
+            pair_table[byte_off] = keep | (cur & mask);
+        }
+
+        for (int32_t j = idx + 1; j < count; ++j) {
+            int32_t tri = ((idx + 2) * (idx + 1)) >> 1;
+            int32_t pair_idx = idx * count - tri + j;
+            int32_t byte_off = pair_idx >> 1;
+            uint8_t shift = static_cast<uint8_t>((pair_idx & 1) * 4);
+            uint8_t nib = (pair_table[byte_off] >> shift) & 0x0f;
+            if (nib == active_val) {
+                uint32_t other_handle = lift_field<uint32_t>(objects + j * 0x9c, 0x0c);
+                ext_007DCDD0(hash_table, obj_handle, other_handle);
+            }
+            uint8_t cur = pair_table[byte_off];
+            uint8_t keep = static_cast<uint8_t>(((cur >> shift) & 0x04) << shift);
+            uint8_t mask = static_cast<uint8_t>(static_cast<int32_t>(0xf0) >> shift);
+            pair_table[byte_off] = keep | (cur & mask);
+        }
+
+        float max_val = *reinterpret_cast<const float*>(&mem_0099D148);
+        for (int axis = 0; axis < 3; ++axis) {
+            uintptr_t head = reinterpret_cast<uintptr_t>(this_ptr) + 0xa8 + axis * 8;
+            for (int side = 0; side < 2; ++side) {
+                uint8_t* ep = reinterpret_cast<uint8_t*>(obj) + 0x24 + axis * 0x28 + side * 0x14;
+                *reinterpret_cast<float*>(ep + 0x08) = max_val;
+
+                uint32_t* ep_u32 = reinterpret_cast<uint32_t*>(ep);
+                uint32_t prev = ep_u32[0];
+                uint32_t next = ep_u32[1];
+                *reinterpret_cast<uint32_t*>(prev + 4) = next;
+                *reinterpret_cast<uint32_t*>(next) = prev;
+
+                uint32_t head_next = *reinterpret_cast<uint32_t*>(head + 4);
+                uint32_t target = (head_next != static_cast<uint32_t>(head)) ? head_next : 0;
+                ep_u32[0] = target;
+                uint32_t target_next = *reinterpret_cast<uint32_t*>(target + 4);
+                ep_u32[1] = target_next;
+                *reinterpret_cast<uint32_t*>(target_next) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ep));
+                *reinterpret_cast<uint32_t*>(ep_u32[0] + 4) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ep));
+            }
+        }
+
+        lift_field<uint32_t>(obj, 0x10) &= ~2u;
+        return;
+    }
+
+    lift_field<uint32_t>(obj, 0x10) |= 0xFFFFFFFDu;
+    uint8_t axis_mask = lift_field<uint8_t>(this_ptr, 0x05);
+    uint8_t* ep_base = reinterpret_cast<uint8_t*>(obj) + 0x40;
+
+    for (int axis = 0; axis < 3; ++axis) {
+        if ((axis_mask & (1 << axis)) != 0) {
+            float old_min = *reinterpret_cast<float*>(ep_base - 0x14);
+            float old_max = *reinterpret_cast<float*>(ep_base);
+            float new_min = min_bounds[axis];
+            float new_max = max_bounds[axis];
+
+            *reinterpret_cast<float*>(ep_base - 0x14) = new_min;
+            *reinterpret_cast<float*>(ep_base) = new_max;
+
+            bool moved_max = false;
+            if (!(new_min < old_max)) {
+                if (new_max < old_max) {
+                    ext_007DD8A0(this_ptr, ep_base - 0x08);
+                } else if (new_max > old_max) {
+                    ext_007DD6C0(this_ptr, ep_base - 0x08);
+                }
+                moved_max = true;
+            }
+
+            if (old_min > new_min) {
+                ext_007DD4E0(this_ptr, ep_base - 0x1c);
+            } else if (old_min < new_min) {
+                ext_007DD300(this_ptr, ep_base - 0x1c);
+            }
+
+            if (!moved_max) {
+                if (new_max < old_max) {
+                    ext_007DD8A0(this_ptr, ep_base - 0x08);
+                } else if (new_max > old_max) {
+                    ext_007DD6C0(this_ptr, ep_base - 0x08);
+                }
+            }
+        }
+        ep_base += 0x28;
+    }
+}
+} // namespace lift_007DDA80

@@ -8,10 +8,18 @@
 // Recovered field layout for SweepTable:
 namespace lifted_layout {
 struct SweepTable_Fields {
-    // +0x4   uint8_t                  target_count  (evidence: 0x007DD300, 0x007DD4E0, 0x007DD6C0, 0x007DD8A0)
-    // +0xC   int32_t                  item_count  (evidence: 0x007DD300, 0x007DD4E0, 0x007DD6C0, 0x007DD8A0)
-    // +0x10  uint8_t*                 items  (evidence: 0x007DD300, 0x007DD4E0, 0x007DD6C0, 0x007DD8A0)
-    // +0x20  uint8_t*                 pair_counts  (evidence: 0x007DD300, 0x007DD4E0, 0x007DD6C0, 0x007DD8A0)
-    // +0x2C  void*                    pair_table  (evidence: 0x007DD300, 0x007DD4E0, 0x007DD6C0, 0x007DD8A0)
+    // +0x4   uint8_t                  active_val  (evidence: 0x007DDA80) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t                  target_count  (evidence: 0x007DD300, 0x007DD4E0, 0x007DD6C0, 0x007DD8A0) // CONFLICT: multiple definitions at +0x4
+    // +0x5   uint8_t                  axis_mask  (evidence: 0x007DDA80)
+    // +0xC   int32_t                  count  (evidence: 0x007DDA80) // CONFLICT: multiple definitions at +0xC
+    // +0xC   int32_t                  item_count  (evidence: 0x007DD300, 0x007DD4E0, 0x007DD6C0, 0x007DD8A0) // CONFLICT: multiple definitions at +0xC
+    // +0x10  uint8_t*                 items  (evidence: 0x007DD300, 0x007DD4E0, 0x007DD6C0, 0x007DD8A0) // CONFLICT: multiple definitions at +0x10
+    // +0x10  uint8_t*                 objects  (evidence: 0x007DDA80) // CONFLICT: multiple definitions at +0x10
+    // +0x20  uint8_t*                 pair_counts  (evidence: 0x007DD300, 0x007DD4E0, 0x007DD6C0, 0x007DD8A0) // CONFLICT: multiple definitions at +0x20
+    // +0x20  uint8_t*                 pair_table  (evidence: 0x007DDA80) // CONFLICT: multiple definitions at +0x20
+    // +0x2C  void*                    hash_table  (evidence: 0x007DDA80) // CONFLICT: multiple definitions at +0x2C
+    // +0x2C  void*                    pair_table  (evidence: 0x007DD300, 0x007DD4E0, 0x007DD6C0, 0x007DD8A0) // CONFLICT: multiple definitions at +0x2C
+    // +0xA8  uint32_t                 free_lists[6]  (evidence: 0x007DDA80)
+    // +0xC8  void*                    update_callback  (evidence: 0x007DDA80)
 };
 } // namespace lifted_layout
