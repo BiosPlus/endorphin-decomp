@@ -10,6 +10,10 @@ namespace lifted_layout {
 struct TabDialog_Fields {
     // +0xAC  uint8_t                  m_ctrl1  (evidence: 0x0044F780)
     // +0x100 uint8_t                  m_tab0Ctrl0  (evidence: 0x0044F780)
+    // +0x190 HWND                     hwndTab  (evidence: 0x004067E0)
+    // +0x560 uint32_t                 vec_proxy  (evidence: 0x004067E0)
+    // +0x564 uint8_t*                 vec_first  (evidence: 0x004067E0)
+    // +0x568 uint8_t*                 vec_last  (evidence: 0x004067E0)
     // +0x598 uint8_t                  m_tab0FocusCtrl  (evidence: 0x0044F780)
     // +0x748 uint8_t                  m_tab1FocusCtrl  (evidence: 0x0044F780)
     // +0xC80 uint8_t                  m_tab0ConditionalCtrl  (evidence: 0x0044F780)

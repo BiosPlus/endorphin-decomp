@@ -9144,3 +9144,74 @@ void __thiscall fn_00405450(void* self, uint32_t index) {
     }
 }
 } // namespace lift_00405450
+
+// [0x004067E0]
+namespace lift_004067E0 {
+extern uintptr_t mem_00925694; // USER32!SendMessageA
+    extern uintptr_t mem_00925134; // MSVCR80!_invalid_parameter_noinfo
+    extern uintptr_t mem_00925668; // USER32!RedrawWindow
+
+    void* __cdecl ext_00404E40(void* first, void* last, void* dest);
+    void __cdecl ext_00406380(void* begin, void* end);
+    void __thiscall ext_00405450(void* self, uint32_t index);
+
+// @name TabDialog::removeCurrentTab
+// @class TabDialog
+// @summary Removes the currently selected tab from the tab control and its backing vector, then updates selection or redraws.
+// @field TabDialog +0x190 HWND hwndTab
+// @field TabDialog +0x560 uint32_t vec_proxy
+// @field TabDialog +0x564 uint8_t* vec_first
+// @field TabDialog +0x568 uint8_t* vec_last
+void __thiscall fn_004067E0(void* self) {
+    using SendMessageA_t = int32_t(__stdcall*)(void* hWnd, uint32_t Msg, uintptr_t wParam, intptr_t lParam);
+    using InvalidParam_t = void(__cdecl*)();
+    using RedrawWindow_t = int32_t(__stdcall*)(void* hWnd, const void* lprcUpdate, void* hrgnUpdate, uint32_t flags);
+
+    auto sendMessage = reinterpret_cast<SendMessageA_t>(mem_00925694);
+    auto invalidParam = reinterpret_cast<InvalidParam_t>(mem_00925134);
+    auto redrawWindow = reinterpret_cast<RedrawWindow_t>(mem_00925668);
+
+    void* hwndTab = lift_field<void*>(self, 0x190);
+    int32_t curSel = sendMessage(hwndTab, 0x130B, 0, 0); // TCM_GETCURSEL
+    sendMessage(hwndTab, 0x1308, static_cast<uintptr_t>(curSel), 0); // TCM_DELETEITEM
+
+    uint8_t* first = lift_field<uint8_t*>(self, 0x564);
+    uint8_t* last = lift_field<uint8_t*>(self, 0x568);
+    uint8_t* it = first;
+
+    if (it > last) {
+        invalidParam();
+    }
+
+    for (int32_t i = curSel; i > 0; --i) {
+        if (it >= lift_field<uint8_t*>(self, 0x568)) {
+            invalidParam();
+        }
+        it += 0x58;
+    }
+
+    last = lift_field<uint8_t*>(self, 0x568);
+    ext_00404E40(it + 0x58, last, it);
+
+    last = lift_field<uint8_t*>(self, 0x568);
+    ext_00406380(last - 0x58, last);
+    lift_field<uint8_t*>(self, 0x568) = last - 0x58;
+
+    if (curSel > 0) {
+        int32_t newSel = curSel - 1;
+        sendMessage(lift_field<void*>(self, 0x190), 0x130C, static_cast<uintptr_t>(newSel), 0); // TCM_SETCURSEL
+        ext_00405450(self, static_cast<uint32_t>(newSel));
+        return;
+    }
+
+    first = lift_field<uint8_t*>(self, 0x564);
+    last = lift_field<uint8_t*>(self, 0x568);
+    if (first != nullptr && (last - first) / 0x58 != 0) {
+        sendMessage(lift_field<void*>(self, 0x190), 0x130C, 0, 0); // TCM_SETCURSEL
+        ext_00405450(self, 0);
+        return;
+    }
+
+    redrawWindow(lift_field<void*>(self, 0x190), nullptr, nullptr, 0x105);
+}
+} // namespace lift_004067E0
