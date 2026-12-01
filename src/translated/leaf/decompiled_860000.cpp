@@ -6123,3 +6123,80 @@ void sub_0086AB00(uint32_t* out, const uint32_t* a, const uint32_t* b, uint32_t 
     }
 }
 } // namespace lift_0086AB00
+
+// [0x0086A8A0]
+namespace lift_0086A8A0 {
+extern void* __cdecl ext_0081CEBA(uint32_t size);
+extern void __cdecl ext_00869FE0(uint32_t* out, const uint32_t* a, const uint32_t* b, uint32_t n);
+extern void __cdecl ext_0086A2B0(uint32_t* q, uint32_t* r, const uint32_t* u, uint32_t u_len, const uint32_t* v, uint32_t v_len);
+extern void __cdecl ext_0084D8E8(void* ptr);
+
+// @name big_uint_powmod
+// @summary Computes modular exponentiation (a^e mod m) for n-limb unsigned 32-bit big integers using 2-bit windowed exponentiation.
+void __cdecl sub_0086A8A0(uint32_t* out, const uint32_t* a, const uint32_t* e, uint32_t e_len, const uint32_t* m, uint32_t n) {
+    uint32_t* acc = static_cast<uint32_t*>(ext_0081CEBA(0x104));
+    if (!acc) {
+        return;
+    }
+
+    uint32_t table[4][65];
+    uint32_t prod[130];
+    uint32_t q[130];
+
+    for (uint32_t i = 0; i < n; ++i) {
+        table[1][i] = a[i];
+    }
+
+    uint32_t nn = n + n;
+    ext_00869FE0(prod, a, a, n);
+    ext_0086A2B0(q, table[2], prod, nn, m, n);
+
+    ext_00869FE0(prod, table[2], a, n);
+    ext_0086A2B0(q, table[3], prod, nn, m, n);
+
+    for (uint32_t i = 0; i < n; ++i) {
+        acc[i] = 0;
+    }
+    acc[0] = 1;
+
+    uint32_t top = e_len;
+    if (top != 0) {
+        while (top > 0 && e[top - 1] == 0) {
+            --top;
+        }
+    }
+
+    int32_t idx = static_cast<int32_t>(top) - 1;
+    for (int32_t k = idx; k >= 0; --k) {
+        uint32_t word = e[k];
+        uint32_t bits = 32;
+        if (k == idx) {
+            while ((word & 0xc0000000u) == 0) {
+                word <<= 2;
+                bits -= 2;
+            }
+        }
+        uint32_t count = (bits + 1) >> 1;
+        for (uint32_t j = 0; j < count; ++j) {
+            ext_00869FE0(prod, acc, acc, n);
+            ext_0086A2B0(q, acc, prod, nn, m, n);
+
+            ext_00869FE0(prod, acc, acc, n);
+            ext_0086A2B0(q, acc, prod, nn, m, n);
+
+            uint32_t digit = word >> 30;
+            if (digit != 0) {
+                ext_00869FE0(prod, acc, table[digit], n);
+                ext_0086A2B0(q, acc, prod, nn, m, n);
+            }
+            word <<= 2;
+        }
+    }
+
+    for (uint32_t i = 0; i < n; ++i) {
+        out[i] = acc[i];
+    }
+
+    ext_0084D8E8(acc);
+}
+} // namespace lift_0086A8A0
