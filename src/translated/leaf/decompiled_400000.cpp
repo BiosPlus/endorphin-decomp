@@ -9023,3 +9023,124 @@ void __thiscall fn_00403BA0(void* self, int32_t width, int32_t height, uint32_t 
     }
 }
 } // namespace lift_00403BA0
+
+// [0x00405450]
+namespace lift_00405450 {
+// @name sub_00405450
+// @summary Selects a tab by index and updates its label, associated edit controls, and child windows
+// @field this +0x190 void* tabHwnd
+// @field this +0x1c4 uint8_t[1] field_0x1c4
+// @field this +0x1e4 void* field_0x1e4
+// @field this +0x218 uint8_t[1] field_0x218
+// @field this +0x238 void* field_0x238
+// @field this +0x26c uint8_t[1] field_0x26c
+// @field this +0x28c void* field_0x28c
+// @field this +0x334 void* field_0x334
+// @field this +0x388 void* field_0x388
+// @field this +0x3dc void* field_0x3dc
+// @field this +0x430 void* field_0x430
+// @field this +0x484 void* field_0x484
+// @field this +0x4d8 void* field_0x4d8
+// @field this +0x50c uint8_t[1] nameEditCtrl
+// @field this +0x564 uint8_t* itemsBegin
+// @field this +0x568 uint8_t* itemsEnd
+
+
+#ifndef TCM_SETITEMA
+#define TCM_SETITEMA 0x1306
+#endif
+#ifndef TCM_SETCURSEL
+#define TCM_SETCURSEL 0x130C
+#endif
+#ifndef TCIF_TEXT
+#define TCIF_TEXT 0x0001
+#endif
+
+struct LiftTCITEMA {
+    uint32_t mask;
+    uint32_t dwState;
+    uint32_t dwStateMask;
+    const char* pszText;
+    int32_t cchTextMax;
+    int32_t iImage;
+    intptr_t lParam;
+};
+
+    void* __cdecl ext_00404F00(void* out_str, int32_t value);
+    void __thiscall ext_006A5F50(void* self, const char* text);
+
+    extern uintptr_t mem_00925134; // MSVCR80!_invalid_parameter_noinfo
+    extern uintptr_t mem_00924FE0; // MSVCP80 std::string::string(const std::string&)
+    extern uintptr_t mem_00924FF0; // MSVCP80 std::string::c_str()
+    extern uintptr_t mem_00924FF4; // MSVCP80 std::string::~string()
+    extern uintptr_t mem_00925694; // USER32!SendMessageA
+    extern uintptr_t mem_00925668; // USER32!RedrawWindow
+
+void __thiscall fn_00405450(void* self, uint32_t index) {
+    using SendMessageAFn = intptr_t(__stdcall*)(void*, uint32_t, uintptr_t, intptr_t);
+    using RedrawWindowFn = int32_t(__stdcall*)(void*, const void*, void*, uint32_t);
+    using InvalidParamFn = void(__cdecl*)();
+
+    auto sendMsg = reinterpret_cast<SendMessageAFn>(mem_00925694);
+    auto redrawWindow = reinterpret_cast<RedrawWindowFn>(mem_00925668);
+    auto invalidParam = reinterpret_cast<InvalidParamFn>(mem_00925134);
+
+    // Keep references to imported runtime symbols for parity.
+    (void)mem_00924FE0;
+    (void)mem_00924FF0;
+    (void)mem_00924FF4;
+
+    constexpr size_t kItemStride = 0x58;
+    constexpr uint32_t kRedrawFlags = 0x105;
+
+    auto checkBounds = [&](uint32_t idx) -> uint8_t* {
+        uint8_t* begin = lift_field<uint8_t*>(self, 0x564);
+        uint8_t* end = lift_field<uint8_t*>(self, 0x568);
+        if (!begin || idx >= static_cast<size_t>(end - begin) / kItemStride) {
+            invalidParam();
+        }
+        return lift_field<uint8_t*>(self, 0x564) + static_cast<size_t>(idx) * kItemStride;
+    };
+
+    uint8_t* item = checkBounds(index);
+    std::string tabText(*reinterpret_cast<const std::string*>(item + 0x3c));
+
+    LiftTCITEMA tcitem{};
+    tcitem.mask = TCIF_TEXT;
+    tcitem.pszText = tabText.c_str();
+
+    void* tabHwnd = lift_field<void*>(self, 0x190);
+    sendMsg(tabHwnd, TCM_SETITEMA, index, reinterpret_cast<intptr_t>(&tcitem));
+    sendMsg(lift_field<void*>(self, 0x190), TCM_SETCURSEL, index, 0);
+    redrawWindow(lift_field<void*>(self, 0x190), nullptr, nullptr, kRedrawFlags);
+
+    item = checkBounds(index);
+    std::string numStr;
+    ext_00404F00(&numStr, *reinterpret_cast<const int32_t*>(item));
+    ext_006A5F50(static_cast<uint8_t*>(self) + 0x1c4, numStr.c_str());
+    redrawWindow(lift_field<void*>(self, 0x1e4), nullptr, nullptr, kRedrawFlags);
+
+    item = checkBounds(index);
+    ext_006A5F50(
+        static_cast<uint8_t*>(self) + 0x218,
+        reinterpret_cast<const std::string*>(item + 0x04)->c_str());
+    redrawWindow(lift_field<void*>(self, 0x238), nullptr, nullptr, kRedrawFlags);
+
+    item = checkBounds(index);
+    ext_006A5F50(
+        static_cast<uint8_t*>(self) + 0x26c,
+        reinterpret_cast<const std::string*>(item + 0x20)->c_str());
+
+    item = checkBounds(index);
+    ext_006A5F50(
+        static_cast<uint8_t*>(self) + 0x50c,
+        reinterpret_cast<const std::string*>(item + 0x3c)->c_str());
+
+    constexpr size_t kRedrawOffsets[] = {
+        0x4d8, 0x28c, 0x334, 0x388, 0x3dc, 0x430, 0x484
+    };
+    for (size_t offset : kRedrawOffsets) {
+        redrawWindow(lift_field<void*>(self, offset), nullptr, nullptr, kRedrawFlags);
+    }
+}
+} // namespace lift_00405450
