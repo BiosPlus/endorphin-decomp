@@ -11050,3 +11050,65 @@ void* __thiscall fn_00556840(void* self, void* unusedArg, float* src, int mode) 
     return ext_00555AB0(self, src, dir, len, mode);
 }
 } // namespace lift_00556840
+
+// [0x00550B50]
+namespace lift_00550B50 {
+// @name ObjLoader::parseFacesTripleIndex
+// @class ObjLoader
+// @summary Rewinds an OBJ file and, for each 'f' line with 3+ tokens, stores a face vertex array (+0x14) and two per-corner index arrays (+0x24 and +0x1c).
+// @field ObjModel +0x14 int32_t** faces
+// @field ObjModel +0x1c int32_t** field_0x1c
+// @field ObjModel +0x24 int32_t** field_0x24
+
+
+uintptr_t __thiscall ext_005503A0(void* self, const char* src);
+
+extern const char mem_009570D4[];
+extern int(__cdecl* mem_009252C4)(FILE*, long, int);
+extern char*(__cdecl* mem_009252C0)(char*, int, FILE*);
+extern char*(__cdecl* mem_009252BC)(char*, const char*);
+extern int(__cdecl* mem_009251E4)(const char*);
+extern void*(__cdecl* mem_00925208)(size_t);
+
+void __thiscall fn_00550B50(void* self, FILE* file, void* model, char* buf) {
+    mem_009252C4(file, 0, SEEK_SET);
+    if (mem_009252C0(buf, 0x800, file) == nullptr) {
+        return;
+    }
+
+    const char* delim = mem_009570D4;
+    size_t faceIndex = 0;
+
+    do {
+        if (buf[0] == 'f') {
+            int32_t count = static_cast<int32_t>(ext_005503A0(self, buf));
+            mem_009252BC(buf, delim);
+
+            if (count > 2) {
+                int32_t** arr24 = lift_field<int32_t**>(model, 0x24);
+                int32_t** arr1c = lift_field<int32_t**>(model, 0x1c);
+                int32_t** faces = lift_field<int32_t**>(model, 0x14);
+
+                // Allocation order and store order match the original for
+                // every count >= 3: face[i+1], arr24[i], arr1c[i] per corner.
+                int32_t* a24 = static_cast<int32_t*>(mem_00925208(static_cast<size_t>(count) * 4));
+                arr24[faceIndex] = a24;
+
+                int32_t* a1c = static_cast<int32_t*>(mem_00925208(static_cast<size_t>(count) * 4));
+                arr1c[faceIndex] = a1c;
+
+                int32_t* face = static_cast<int32_t*>(mem_00925208(static_cast<size_t>(count) * 4 + 4));
+                faces[faceIndex] = face;
+                face[0] = count;
+
+                for (int32_t i = 0; i < count; ++i) {
+                    face[i + 1] = mem_009251E4(mem_009252BC(nullptr, delim)) - 1;
+                    a24[i] = mem_009251E4(mem_009252BC(nullptr, delim)) - 1;
+                    a1c[i] = mem_009251E4(mem_009252BC(nullptr, delim)) - 1;
+                }
+            }
+            ++faceIndex;
+        }
+    } while (mem_009252C0(buf, 0x800, file) != nullptr);
+}
+} // namespace lift_00550B50

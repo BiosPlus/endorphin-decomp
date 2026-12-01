@@ -8,7 +8,8 @@
 // Recovered field layout for ObjModel:
 namespace lifted_layout {
 struct ObjModel_Fields {
-    // +0x14  int32_t**                faces  (evidence: 0x00550640, 0x00550840)
-    // +0x1C  int32_t**                field_0x1c  (evidence: 0x00550840)
+    // +0x14  int32_t**                faces  (evidence: 0x00550640, 0x00550840, 0x00550B50)
+    // +0x1C  int32_t**                field_0x1c  (evidence: 0x00550840, 0x00550B50)
+    // +0x24  int32_t**                field_0x24  (evidence: 0x00550B50)
 };
 } // namespace lifted_layout
