@@ -8068,3 +8068,38 @@ void fn_004AEC10(void* self, uint32_t arg1, const void* arg2, uint32_t arg3) {
                  static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tuple1)));
 }
 } // namespace lift_004AEC10
+
+// [0x004AEEA0]
+namespace lift_004AEEA0 {
+extern int ext_004AECC0(void* self);
+extern void* ext_00494000(void* self, uint32_t a, uint32_t b, uint32_t c);
+extern void ext_004B07E0(void* self, const void* a1, uint32_t a2, uint32_t a3, void* a4, void* a5);
+extern void ext_006A5C5C(void* p);
+
+// @name Unknown::buildTempsAndDispatch_004AEEA0
+// @class Unknown
+// @summary If the sub-object has elements, builds two triples and a temp buffer, dispatches selection on the member at +4, then frees the temp buffer if one was allocated.
+// @field Unknown +0x04 void* field_0x04
+void fn_004AEEA0(void* self) {
+    if (ext_004AECC0(self) == 0) {
+        return;
+    }
+
+    uint32_t triples[6];
+    ext_00494000(&triples[0], 0xFFFFFFFFu, 0, 0);
+    ext_00494000(&triples[3], 0xFFFFFFFFu, 0, 0);
+
+    // tmp[0] is written by the callee; tmp[1] is the heap buffer pointer to free.
+    uint32_t tmp[4];
+    tmp[1] = 0;
+    tmp[2] = 0;
+    tmp[3] = 0;
+
+    void* inner = *reinterpret_cast<void**>(reinterpret_cast<char*>(self) + 0x4);
+    ext_004B07E0(inner, &tmp[0], 0, 0, &triples[3], &triples[0]);
+
+    if (tmp[1] != 0) {
+        ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(tmp[1])));
+    }
+}
+} // namespace lift_004AEEA0
