@@ -9895,3 +9895,271 @@ void* __cdecl sub_007B3380(void* chunk) {
     return result;
 }
 } // namespace lift_007B3380
+
+// [0x007BE050]
+namespace lift_007BE050 {
+// @name packBitsCompress
+// @summary Compresses input bytes using PackBits RLE encoding into the stream buffer, flushing via ext_0079B850 as needed.
+// @field Stream +0x1d8 uint8_t* field_0x1d8
+// @field Stream +0x1dc uint32_t field_0x1dc
+// @field Stream +0x1e0 uint8_t* field_0x1e0
+// @field Stream +0x1e4 int32_t field_0x1e4
+
+
+extern uint32_t ext_0079B850(void* a1);
+extern void ext_007AF620(uint32_t a1, uint32_t a2, uint32_t a3);
+extern void __cdecl ext_0079B010(void* dst, const void* src, uint32_t count);
+extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3);
+extern uint32_t ext_0079AF40(uint32_t size);
+extern int32_t ext_007BF4E0(void* self);
+extern uint32_t __cdecl ext_0079AFE0(void* dst, uint32_t val, uint32_t size);
+
+int32_t __cdecl fn_007BE050(void* self, const uint8_t* src, int32_t len) {
+    uint8_t* base = lift_field<uint8_t*>(self, 0x1d8);
+    uint32_t size = lift_field<uint32_t>(self, 0x1dc);
+    uint8_t* buf_end = base + size;
+    uint8_t* write_ptr = lift_field<uint8_t*>(self, 0x1e0);
+
+    uint32_t state = 0;
+    uint8_t* lit_header_ptr = nullptr;
+
+    while (len > 0) {
+        uint8_t cur_byte = *src++;
+        len--;
+        int32_t run_len = 1;
+        while (len > 0 && *src == cur_byte) {
+            run_len++;
+            len--;
+            src++;
+        }
+
+        for (;;) {
+            if ((uintptr_t)(write_ptr + 2) >= (uintptr_t)buf_end) {
+                if (state == 1 || state == 3) {
+                    int32_t lit_len = (int32_t)(write_ptr - lit_header_ptr);
+                    uint8_t* old_ptr = lift_field<uint8_t*>(self, 0x1e0);
+                    lift_field<int32_t>(self, 0x1e4) += (int32_t)(lit_header_ptr - old_ptr);
+                    if (ext_0079B850(self) == 0) {
+                        return -1;
+                    }
+                    write_ptr = lift_field<uint8_t*>(self, 0x1e0);
+                    for (int32_t i = 0; i < lit_len; i++) {
+                        *write_ptr++ = *lit_header_ptr++;
+                    }
+                    lit_header_ptr = lift_field<uint8_t*>(self, 0x1e0);
+                } else {
+                    uint8_t* old_ptr = lift_field<uint8_t*>(self, 0x1e0);
+                    lift_field<int32_t>(self, 0x1e4) += (int32_t)(write_ptr - old_ptr);
+                    if (ext_0079B850(self) == 0) {
+                        return -1;
+                    }
+                    write_ptr = lift_field<uint8_t*>(self, 0x1e0);
+                }
+            }
+
+            if (state == 0) {
+                if (run_len <= 1) {
+                    lit_header_ptr = write_ptr;
+                    *write_ptr++ = 0;
+                    state = 1;
+                    *write_ptr++ = cur_byte;
+                    break;
+                }
+                state = 2;
+            } else if (state == 1) {
+                if (run_len <= 1) {
+                    uint8_t cnt = ++(*lit_header_ptr);
+                    if (cnt == 0x7F) {
+                        state = 0;
+                    }
+                    *write_ptr++ = cur_byte;
+                    break;
+                }
+                state = 3;
+            } else if (state == 2) {
+                if (run_len <= 1) {
+                    lit_header_ptr = write_ptr;
+                    *write_ptr++ = 0;
+                    state = 1;
+                    *write_ptr++ = cur_byte;
+                    break;
+                }
+            } else if (state == 3) {
+                if (run_len == 1 && write_ptr[-2] == 0xFF && *lit_header_ptr < 0x7E) {
+                    uint8_t cnt = *lit_header_ptr + 2;
+                    *lit_header_ptr = cnt;
+                    state = (cnt != 0x7F) ? 1u : 0u;
+                    write_ptr[-2] = write_ptr[-1];
+                    continue;
+                }
+                state = 2;
+                continue;
+            }
+
+            if (run_len > 0x80) {
+                *write_ptr++ = 0x81;
+                *write_ptr++ = cur_byte;
+                run_len -= 0x80;
+                continue;
+            } else {
+                *write_ptr++ = (uint8_t)(1 - run_len);
+                *write_ptr++ = cur_byte;
+                break;
+            }
+        }
+    }
+
+    uint8_t* old_ptr = lift_field<uint8_t*>(self, 0x1e0);
+    int32_t old_count = lift_field<int32_t>(self, 0x1e4);
+    lift_field<uint8_t*>(self, 0x1e0) = write_ptr;
+    lift_field<int32_t>(self, 0x1e4) = old_count + (int32_t)(write_ptr - old_ptr);
+    return 1;
+}
+
+int32_t __cdecl fn_007BE280(void* self, const uint8_t* src, int32_t len) {
+    int32_t chunk_max = lift_field<int32_t>(self, 0x1cc);
+    while (len > 0) {
+        int32_t n = (len >= chunk_max) ? chunk_max : len;
+        if (fn_007BE050(self, src, n) < 0) {
+            return -1;
+        }
+        len -= n;
+        src += n;
+    }
+    return 1;
+}
+
+int32_t __cdecl fn_007BE2E0(void* self, uint8_t* dst, int32_t out_len) {
+    uint8_t* src = lift_field<uint8_t*>(self, 0x1e0);
+    int32_t in_len = lift_field<int32_t>(self, 0x1e4);
+
+    while (in_len > 0 && out_len > 0) {
+        int32_t n = (int8_t)(*src++);
+        in_len--;
+        if (n >= 0) {
+            int32_t count = n + 1;
+            if (out_len < count) {
+                ext_007AF620(lift_field<uint32_t>(self, 0), 0xab238c, (uint32_t)(count - out_len));
+                count = out_len;
+            }
+            ext_0079B010(dst, src, (uint32_t)count);
+            dst += count;
+            out_len -= count;
+            src += count;
+            in_len -= count;
+        } else {
+            if (n == -128) {
+                break;
+            }
+            int32_t count = 1 - n;
+            if (out_len < count) {
+                ext_007AF620(lift_field<uint32_t>(self, 0), 0xab238c, (uint32_t)(count - out_len));
+                count = out_len;
+            }
+            uint8_t val = *src++;
+            in_len--;
+            out_len -= count;
+            for (int32_t i = 0; i < count; i++) {
+                *dst++ = val;
+            }
+        }
+    }
+
+    lift_field<int32_t>(self, 0x1e4) = in_len;
+    lift_field<uint8_t*>(self, 0x1e0) = src;
+    if (out_len > 0) {
+        ext_0079B140(lift_field<uint32_t>(self, 0), 0xab2358, lift_field<uint32_t>(self, 0x164));
+        return 0;
+    }
+    return 1;
+}
+
+int32_t __cdecl fn_007BE510(void* self) {
+    void* p = lift_field<void*>(self, 0x1cc);
+    if (lift_field<void*>(p, 0x64) == nullptr) {
+        void* tbl = (void*)(uintptr_t)ext_0079AF40(0x9ff8);
+        lift_field<void*>(p, 0x64) = tbl;
+        if (tbl == nullptr) {
+            ext_0079B140(0x999c1c, 0xab23f4, 0);
+            return 0;
+        }
+        uint8_t* base = (uint8_t*)tbl;
+        for (uint32_t i = 0xff; i > 0; i--) {
+            base[i * 8 + 6] = (uint8_t)i;
+            base[i * 8 + 7] = (uint8_t)i;
+            *(uint16_t*)(base + i * 8 + 4) = 1;
+            *(uint32_t*)(base + i * 8) = 0;
+        }
+    }
+    return 1;
+}
+
+int32_t __cdecl fn_007BE590(void* self) {
+    uint8_t* buf = lift_field<uint8_t*>(self, 0x1d8);
+    void* p = lift_field<void*>(self, 0x1cc);
+    if (buf[0] == 0 && (buf[1] & 1) != 0) {
+        if (lift_field<uint32_t>(p, 0x50) == 0) {
+            ext_007AF620(lift_field<uint32_t>(self, 0), 0xab2410, 0);
+            lift_field<uint32_t>(self, 0x1a0) = 0x7bea30;
+            lift_field<uint32_t>(self, 0x1a8) = 0x7bea30;
+            lift_field<uint32_t>(self, 0x1b0) = 0x7bea30;
+            fn_007BE510(self);
+            lift_field<uint32_t>(p, 0x50) = 0x7bea30;
+        }
+        lift_field<uint16_t>(p, 0x32) = 0x1ff;
+    } else {
+        lift_field<uint16_t>(p, 0x32) = 0x1fe;
+        lift_field<uint32_t>(p, 0x50) = 0x7be660;
+    }
+    uint8_t* tbl = lift_field<uint8_t*>(p, 0x64);
+    lift_field<uint16_t>(p, 0x30) = 9;
+    lift_field<uint32_t>(p, 0x3c) = 0;
+    lift_field<uint32_t>(p, 0x38) = 0;
+    lift_field<uint32_t>(p, 0x48) = 0;
+    lift_field<uint32_t>(p, 0x44) = 0x1ff;
+    lift_field<uint32_t>(p, 0x4c) = lift_field<uint32_t>(self, 0x1e4) << 3;
+    uint8_t* clear_ptr = tbl + 0x810;
+    lift_field<uint8_t*>(p, 0x5c) = clear_ptr;
+    ext_0079AFE0(clear_ptr, 0, 0x97e8);
+    lift_field<uint8_t*>(p, 0x58) = tbl - 8;
+    lift_field<uint8_t*>(p, 0x60) = tbl + lift_field<uint32_t>(p, 0x44) * 8 - 8;
+    return 1;
+}
+
+int32_t __cdecl fn_007BE420(void* self) {
+    void* p = nullptr;
+    if (lift_field<uint32_t>(self, 8) == 0) {
+        p = (void*)(uintptr_t)ext_0079AF40(0x68);
+        lift_field<void*>(self, 0x1cc) = p;
+        if (p == nullptr) {
+            ext_0079B140(0xab23c8, 0xab23d4, 0);
+            return 0;
+        }
+        lift_field<uint32_t>(p, 0x64) = 0;
+        lift_field<uint32_t>(p, 0x50) = 0;
+    } else {
+        p = (void*)(uintptr_t)ext_0079AF40(0x60);
+        lift_field<void*>(self, 0x1cc) = p;
+        if (p == nullptr) {
+            ext_0079B140(0xab23c8, 0xab23d4, 0);
+            return 0;
+        }
+        lift_field<uint32_t>(p, 0x5c) = 0;
+    }
+    lift_field<uint32_t>(p, 0x40) = lift_field<uint32_t>(self, 8);
+    lift_field<uint32_t>(self, 0x1a0) = 0x7be660;
+    lift_field<uint32_t>(self, 0x1a8) = 0x7be660;
+    lift_field<uint32_t>(self, 0x1b0) = 0x7be660;
+    lift_field<uint32_t>(self, 0x18c) = 0x7be510;
+    lift_field<uint32_t>(self, 0x190) = 0x7be590;
+    lift_field<uint32_t>(self, 0x194) = 0x7beda0;
+    lift_field<uint32_t>(self, 0x198) = 0x7bede0;
+    lift_field<uint32_t>(self, 0x19c) = 0x7bf1d0;
+    lift_field<uint32_t>(self, 0x1a4) = 0x7bee40;
+    lift_field<uint32_t>(self, 0x1ac) = 0x7bee40;
+    lift_field<uint32_t>(self, 0x1b4) = 0x7bee40;
+    lift_field<uint32_t>(self, 0x1c0) = 0x7bf2f0;
+    ext_007BF4E0(self);
+    return 1;
+}
+} // namespace lift_007BE050
