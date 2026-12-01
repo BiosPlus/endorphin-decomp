@@ -10788,3 +10788,25 @@ void* fn_00671100(DWORD index) {
     return rdata_ptr(static_cast<uintptr_t>(table_slot(index)));
 }
 } // namespace lift_00671100
+
+// [0x00671490] sub_00671490 (76 bytes)
+namespace lift_00671490 {
+// Known callee 0x00671100: Unknown::initStaticObjectTable_00671100 (One-time guarded initializer: constructs up to 12 static objects (flag-bit gated) and returns table[index].)
+extern uint32_t ext_00671100(uint32_t index);
+extern int mem_00924FC4;
+
+using StrEqFn = bool(__cdecl*)(const void* lhs, const void* rhs);
+
+// @name FindStaticTableEntry_00671490
+// @summary Linear-scans a 24-entry, 28-byte-stride table at 0x00B599C0 using the MSVCP80 string equality operator; returns ext_00671100(matching index), or ext_00671100(0) if none match.
+uint32_t fn_00671490(const void* key) {
+    auto eq = reinterpret_cast<StrEqFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FC4)));
+    uint32_t index = 0;
+    for (uint32_t addr = 0x00B599C0; addr < 0x00B59C60; addr += 0x1C, ++index) {
+        if (eq(key, reinterpret_cast<const void*>(static_cast<uintptr_t>(addr)))) {
+            return ext_00671100(index);
+        }
+    }
+    return ext_00671100(0);
+}
+} // namespace lift_00671490
