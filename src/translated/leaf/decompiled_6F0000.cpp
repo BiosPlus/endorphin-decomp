@@ -7226,3 +7226,51 @@ uint8_t __cdecl sub_006FAF30(void* arg0, uint32_t arg1, void* arg2, uint32_t arg
     return ext_006FAFF0(nodeA, arg1, nodeB, arg3, arg4);
 }
 } // namespace lift_006FAF30
+
+// [0x006FEE60]
+namespace lift_006FEE60 {
+extern uint8_t mem_00AA9444[];
+
+extern void* __cdecl ext_006FE610(void* out_str, const char* path);
+extern uint8_t __thiscall ext_006B9950(void* self);
+extern void* __cdecl ext_006FEFF0(void* self);
+extern void* __thiscall ext_006B9E60(void* self, void* arg);
+extern void __thiscall ext_006B9D70(void* self);
+extern void* __thiscall ext_006BA220(void* self, const char* str);
+extern const char* __thiscall ext_006E7460(void* self);
+extern void* __cdecl ext_006FE940(void* out, const char* fromPath, const char* toPath);
+extern void* __cdecl ext_006FE4B0(void* out, const char* path, char keepExt);
+extern char* __cdecl ext_006FE2A0(char* out, const char* baseDir, const char* path);
+
+// @name computeRelativeFilePath_006FEE60
+// @summary Computes a normalized relative path from out_str to path by extracting path's directory (falling back to CWD), computing the relative directory, and resolving path's filename against it.
+char* __cdecl fn_006FEE60(char* out_str, const char* path) {
+    alignas(4) uint8_t dirStr[0x4c];
+    alignas(4) uint8_t tmpStr[0x4c];
+
+    ext_006FE610(dirStr, path);
+
+    if (ext_006B9950(dirStr) != 0) {
+        void* cwdPtr = ext_006FEFF0(tmpStr);
+        ext_006B9E60(dirStr, cwdPtr);
+        ext_006B9D70(tmpStr);
+    } else {
+        ext_006BA220(dirStr, reinterpret_cast<const char*>(mem_00AA9444));
+    }
+
+    const char* dirCStr = ext_006E7460(dirStr);
+    void* relPtr = ext_006FE940(tmpStr, out_str, dirCStr);
+    ext_006B9E60(dirStr, relPtr);
+    ext_006B9D70(tmpStr);
+
+    void* basePtr = ext_006FE4B0(tmpStr, path, 1);
+    const char* baseCStr = ext_006E7460(basePtr);
+    const char* relDirCStr = ext_006E7460(dirStr);
+    ext_006FE2A0(out_str, relDirCStr, baseCStr);
+
+    ext_006B9D70(tmpStr);
+    ext_006B9D70(dirStr);
+
+    return out_str;
+}
+} // namespace lift_006FEE60
