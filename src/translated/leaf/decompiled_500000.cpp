@@ -11581,3 +11581,166 @@ void fn_00501F20(void* self, void* a2, const char* key, uint8_t flag) {
     }
 }
 } // namespace lift_00501F20
+
+// [0x00502280]
+namespace lift_00502280 {
+// @name Unknown::ctor_00502280
+// @class Unknown
+// @summary Constructs the object, initializes lookup binding and output directory path, populates sorted entries from node children, and links each child's +0x8C to its entry.
+// @field Unknown +0x00 void* vftable_0x00
+// @field Unknown +0x10 void* vftable_0x10
+// @field Unknown +0x14 void* field_0x14
+// @field Unknown +0x18 uint32_t field_0x18
+// @field Unknown +0x1C void* vftable_0x1C
+// @field Unknown +0x24 uint32_t field_0x24
+// @field Unknown +0x28 uint32_t field_0x28
+// @field Unknown +0x2C uint32_t field_0x2C
+// @field Unknown +0x34 uint32_t field_0x34
+// @field Unknown +0x38 uint32_t field_0x38
+// @field Unknown +0x3C uint32_t field_0x3C
+// @field Unknown +0x40 uint32_t field_0x40
+// @field Unknown +0x44 uint8_t field_0x44
+// @field Unknown +0x78 uint8_t field_0x78
+// @field Unknown +0x8C uint8_t field_0x8C
+// @field Unknown +0xA8 uint8_t field_0xA8
+// @field Node +0x130 void** field_0x130
+// @field Node +0x134 void** field_0x134
+// @field Child +0x8C uint32_t field_0x8C
+
+void* __thiscall ext_0067B140(void* self);
+void* __thiscall ext_0065C5F0(void* self);
+void* __thiscall ext_0050F7B0(void* self, void* a1, void* a2);
+void* ext_006690D0();
+void* __thiscall ext_00669B10(void* self, void* out_str, const void* arg1, const void* arg2);
+void ext_00663DB0(const char* path);
+uint32_t* __thiscall ext_00685900(void* this_ptr, uint32_t* out, uint32_t arg1, uint32_t arg2);
+bool __thiscall ext_005021B0(void* self, const void* arg1, uint32_t arg2, uint8_t throw_on_dup);
+uint32_t* __thiscall ext_00500DA0(void* self, uint32_t* out_iter, uint32_t key);
+void* ext_004276B0(void* dst, const void* src);
+void* ext_0066AD10(void* out_str, uint8_t flag);
+void ext_006A6C87(const void* arg);
+void* __thiscall ext_0041FF30(void* self, const void* arg1, const void* arg2);
+extern void ext_006A6DD2(void* obj, const void* throw_info);
+
+extern void* (__thiscall *mem_00924FE8)(void* self);
+extern void* (__thiscall *mem_00924FE4)(void* self, const char* s);
+extern void* (__thiscall *mem_00924FDC)(void* self, const void* other);
+extern void (__thiscall *mem_00924FF4)(void* self);
+extern const char* (__thiscall *mem_00924FF0)(void* self);
+extern void (*mem_00925134)();
+
+extern uint8_t mem_0093BF24[];
+extern uint8_t mem_0094EEC4[];
+extern uint8_t mem_0094EE90[];
+extern uint8_t mem_0094EE7C[];
+extern const char mem_00928B5D[];
+extern const char mem_0094EED0[];
+extern uint32_t mem_00AEB248;
+extern uint8_t mem_00AEB22C[];
+extern uint8_t mem_00A40484[];
+extern uint8_t mem_00919C80[];
+extern uint8_t mem_009D3748[];
+
+static inline void invalid_param_check(bool cond) {
+    if (!cond && mem_00925134) {
+        mem_00925134();
+    }
+}
+
+template <typename Ret, typename... Args>
+static inline Ret vcall(void* obj, size_t offset, Args... args) {
+    auto vtable = *reinterpret_cast<uintptr_t**>(obj);
+    auto fn = reinterpret_cast<Ret(__thiscall*)(void*, Args...)>(vtable[offset / sizeof(uintptr_t)]);
+    return fn(obj, args...);
+}
+
+static void raise_missing_key(const void* key) {
+    alignas(4) uint8_t str_buf[0x1c];
+    ext_004276B0(str_buf, key);
+    if ((mem_00AEB248 & 1u) == 0) {
+        mem_00AEB248 |= 1u;
+        ext_0066AD10(mem_00AEB22C, static_cast<uint8_t>(reinterpret_cast<uintptr_t>(mem_00A40484)));
+        ext_006A6C87(mem_00919C80);
+    }
+    alignas(8) uint8_t exc_obj[0x44] = {};
+    ext_0041FF30(exc_obj, mem_00AEB22C, str_buf);
+    ext_006A6DD2(exc_obj, mem_009D3748);
+}
+
+void* __thiscall fn_00502280(void* self, void* arg1) {
+    auto* s = reinterpret_cast<uint8_t*>(self);
+    auto* node = reinterpret_cast<uint8_t*>(arg1);
+
+    ext_0067B140(s);
+    *reinterpret_cast<void**>(s + 0x10) = mem_0093BF24;
+    *reinterpret_cast<void**>(s + 0x00) = mem_0094EEC4;
+    *reinterpret_cast<void**>(s + 0x10) = mem_0094EE90;
+    *reinterpret_cast<void**>(s + 0x14) = node;
+    *reinterpret_cast<uint32_t*>(s + 0x18) = 0;
+    *reinterpret_cast<uint32_t*>(s + 0x24) = 0;
+    *reinterpret_cast<uint32_t*>(s + 0x28) = 0;
+    *reinterpret_cast<uint32_t*>(s + 0x2C) = 0;
+    *reinterpret_cast<void**>(s + 0x1C) = mem_0094EE7C;
+    *reinterpret_cast<uint32_t*>(s + 0x34) = 0;
+    *reinterpret_cast<uint32_t*>(s + 0x38) = 0;
+    *reinterpret_cast<uint32_t*>(s + 0x3C) = 0;
+
+    ext_0065C5F0(s + 0x40);
+    ext_0050F7B0(s + 0x44, node + 0x2C, node + 0xE0);
+
+    uint8_t* vec = s + 0x78;
+    *reinterpret_cast<uint32_t*>(vec + 0x04) = 0;
+    *reinterpret_cast<uint32_t*>(vec + 0x08) = 0;
+    *reinterpret_cast<uint32_t*>(vec + 0x0C) = 0;
+
+    uint8_t* str_member = s + 0x8C;
+    mem_00924FE8(str_member);
+    *(s + 0xA8) = 0;
+
+    alignas(4) uint8_t str1[0x1C];
+    alignas(4) uint8_t str2[0x1C];
+    alignas(4) uint8_t tmp_str[0x1C];
+    mem_00924FE4(str1, mem_00928B5D);
+    mem_00924FE4(str2, mem_0094EED0);
+    void* static_obj = ext_006690D0();
+    void* joined = ext_00669B10(static_obj, tmp_str, str2, str1);
+    mem_00924FDC(str_member, joined);
+    mem_00924FF4(tmp_str);
+    mem_00924FF4(str2);
+    mem_00924FF4(str1);
+
+    ext_00663DB0(mem_00924FF0(str_member));
+
+    // Phase 1: insert each child's key and ref-counted pair into vec.
+    void** begin1 = *reinterpret_cast<void***>(node + 0x130);
+    void** end1 = *reinterpret_cast<void***>(node + 0x134);
+    invalid_param_check(begin1 <= end1);
+    for (void** it = begin1; it != end1; ++it) {
+        void* child = *it;
+        uint32_t pair[2] = {0, 0};
+        uint32_t* p = ext_00685900(child, pair, 0, 1);
+        void* key = vcall<void*>(child, 0x24);
+        ext_005021B0(vec, key, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p)), 1);
+        if (pair[1] != 0) {
+            vcall<void>(reinterpret_cast<void*>(static_cast<uintptr_t>(pair[1])), 0x78, &pair[0]);
+        }
+    }
+
+    // Phase 2: resolve each child's entry in vec and store entry + 0x1C at child + 0x8C.
+    void** begin2 = *reinterpret_cast<void***>(node + 0x130);
+    void** end2 = *reinterpret_cast<void***>(node + 0x134);
+    for (void** it = begin2; it != end2; ++it) {
+        auto* child = reinterpret_cast<uint8_t*>(*it);
+        void* key = vcall<void*>(child, 0x24);
+        uint32_t iter[2] = {0, 0};
+        ext_00500DA0(vec, iter, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(key)));
+        uint32_t vec_end = *reinterpret_cast<uint32_t*>(vec + 0x08);
+        if (iter[1] == vec_end || iter[1] + 0x1C == 0) {
+            raise_missing_key(key);
+        }
+        *reinterpret_cast<uint32_t*>(child + 0x8C) = iter[1] + 0x1C;
+    }
+
+    return self;
+}
+} // namespace lift_00502280
