@@ -2400,6 +2400,7 @@ struct Unknown_Fields {
     // +0x5C  void*                    owned_obj  (evidence: 0x0053C9A0) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  void*                    ptr_0x5C  (evidence: 0x0043E800) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  float                    rangeMin  (evidence: 0x00514E00) // CONFLICT: multiple definitions at +0x5C
+    // +0x5C  uint8_t                  string_map_tree  (evidence: 0x005AF230) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  uint8_t                  subobj_0x5C  (evidence: 0x00448460) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  DWORD                    table  (evidence: 0x006E91E0) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  uint32_t                 vec5_cap  (evidence: 0x0065F100) // CONFLICT: multiple definitions at +0x5C
@@ -4524,6 +4525,7 @@ struct Unknown_Fields {
     // +0x20C uint8_t                  flag  (evidence: 0x005F51D0) // CONFLICT: multiple definitions at +0x20C
     // +0x20C void*                    sub_20c  (evidence: 0x005BFA80) // CONFLICT: multiple definitions at +0x20C
     // +0x210 void* field_0x210 (address passed as ecx to ext_005B11E0; sub-object, not read directly)  (evidence: 0x005D0610, 0x005D0670) // CONFLICT: multiple definitions at +0x210
+    // +0x210 void*                    dispatcher  (evidence: 0x005AF230) // CONFLICT: multiple definitions at +0x210
     // +0x210 DWORD                    field_0x210  (evidence: 0x004A57F0, 0x0070AC00, 0x0070AD00) // CONFLICT: multiple definitions at +0x210
     // +0x210 UnknownClass             field_0x210  (evidence: 0x005D1200) // CONFLICT: multiple definitions at +0x210
     // +0x210 double                   field_0x210  (evidence: 0x00791400) // CONFLICT: multiple definitions at +0x210

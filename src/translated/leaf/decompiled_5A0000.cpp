@@ -8629,3 +8629,127 @@ void __thiscall fn_005A7D20(void* self, void* owner) {
     }
 }
 } // namespace lift_005A7D20
+
+// [0x005AF230]
+namespace lift_005AF230 {
+// @name Unknown::processPairedObjects_005AF230
+// @class Unknown
+// @summary Iterates over a map/tree range, looks up paired objects by swapped name, and dispatches newly constructed wrapper objects.
+// @field Unknown +0x5C uint8_t string_map_tree
+// @field Unknown +0x210 void* dispatcher
+
+    void* __thiscall ext_00674150(void* self, const void* key);
+    void* __stdcall ext_005AC3D0(void* dst_str, const void* src_str);
+    void* __cdecl ext_006A6E9E(void* ptr, int32_t vf_delta, const void* src_type, const void* dst_type, int32_t is_ref);
+    void* __cdecl ext_00435D00(void* os, const char* str);
+    void* __cdecl ext_006A5C62(uint32_t size);
+    void* __thiscall ext_005ACC50(void* self, void* arg0, void* arg1);
+    void* __thiscall ext_005ACEE0(void* self, void* arg0, void* arg1);
+    void __thiscall ext_00666670(void* self, void* obj);
+    void __thiscall ext_005AC8C0(void* iter);
+
+    extern uintptr_t mem_00925134;
+    extern uintptr_t mem_00924E90;
+    extern uintptr_t mem_00924FA0;
+    extern uintptr_t mem_00924E94;
+    extern uintptr_t mem_00924E98;
+    extern uintptr_t mem_00924FF4;
+
+struct MsvcTreeIter {
+    void* container;
+    void* node;
+};
+
+extern void __thiscall fn_005AF230(void* self, void* arg0, void* /*arg1*/) {
+    using InvalidParamFn = void(__cdecl*)();
+    using StringDtorFn = void(__thiscall*)(void*);
+    using OstreamStrFn = void* (__cdecl*)(void*, void*);
+    using OstreamManipFn = void* (__thiscall*)(void*, void*);
+    using Vfunc0CFn = void* (__thiscall*)(void*, void*);
+
+    auto invalid_param = reinterpret_cast<InvalidParamFn>(mem_00925134);
+    auto string_dtor = reinterpret_cast<StringDtorFn>(mem_00924FF4);
+    auto ostream_str = reinterpret_cast<OstreamStrFn>(mem_00924E94);
+    auto ostream_manip = reinterpret_cast<OstreamManipFn>(mem_00924E98);
+
+    void* end_node = *reinterpret_cast<void**>(static_cast<char*>(arg0) + 0x4);
+    MsvcTreeIter iter;
+    iter.container = arg0;
+    iter.node = *reinterpret_cast<void**>(end_node);
+
+    while (true) {
+        if (iter.container == nullptr || iter.container != arg0) {
+            invalid_param();
+        }
+        if (iter.node == end_node) {
+            break;
+        }
+        if (iter.container == nullptr) {
+            invalid_param();
+        }
+        if (iter.node == *reinterpret_cast<void**>(static_cast<char*>(iter.container) + 0x4)) {
+            invalid_param();
+        }
+
+        char* map_tree = static_cast<char*>(self) + 0x5c;
+        void** found = static_cast<void**>(ext_00674150(map_tree, static_cast<char*>(iter.node) + 0xc));
+        void* esi = *found;
+        void* edi = *reinterpret_cast<void**>(static_cast<char*>(esi) + 0x94);
+
+        uint8_t str_40[28];
+        void* edi_vtable = *reinterpret_cast<void**>(edi);
+        auto edi_vfunc_0c = *reinterpret_cast<Vfunc0CFn*>(static_cast<char*>(edi_vtable) + 0xc);
+        edi_vfunc_0c(edi, str_40);
+
+        uint8_t str_24[28];
+        ext_005AC3D0(str_24, str_40);
+        ext_00674150(map_tree, str_24);
+
+        void* edi_cast = ext_006A6E9E(edi, 0, reinterpret_cast<const void*>(0x00A2E2BC), reinterpret_cast<const void*>(0x00A2FB78), 0);
+        void* ebp_cast = ext_006A6E9E(esi, 0, reinterpret_cast<const void*>(0x00A2E2BC), reinterpret_cast<const void*>(0x00A2FC0C), 0);
+        void* ebx_cast = ext_006A6E9E(esi, 0, reinterpret_cast<const void*>(0x00A2E2BC), reinterpret_cast<const void*>(0x00A2FBE4), 0);
+
+        if (edi_cast != nullptr) {
+            if (ebp_cast != nullptr) {
+                uint8_t str_5c[28];
+                void* esi_vtable = *reinterpret_cast<void**>(esi);
+                auto esi_vfunc_0c = *reinterpret_cast<Vfunc0CFn*>(static_cast<char*>(esi_vtable) + 0xc);
+                void* name_str = esi_vfunc_0c(esi, str_5c);
+
+                void* os = ext_00435D00(reinterpret_cast<void*>(mem_00924FA0), reinterpret_cast<const char*>(0x0095F694));
+                os = ostream_str(os, name_str);
+                ostream_manip(os, reinterpret_cast<void*>(mem_00924E90));
+                string_dtor(str_5c);
+
+                void* obj = ext_006A5C62(0x2c);
+                if (obj != nullptr) {
+                    obj = ext_005ACC50(obj, edi_cast, ebp_cast);
+                }
+                void* dispatcher = *reinterpret_cast<void**>(static_cast<char*>(self) + 0x210);
+                ext_00666670(dispatcher, obj);
+            } else if (ebx_cast != nullptr) {
+                uint8_t str_78[28];
+                void* esi_vtable = *reinterpret_cast<void**>(esi);
+                auto esi_vfunc_0c = *reinterpret_cast<Vfunc0CFn*>(static_cast<char*>(esi_vtable) + 0xc);
+                void* name_str = esi_vfunc_0c(esi, str_78);
+
+                void* os = ext_00435D00(reinterpret_cast<void*>(mem_00924FA0), reinterpret_cast<const char*>(0x0095F694));
+                os = ostream_str(os, name_str);
+                ostream_manip(os, reinterpret_cast<void*>(mem_00924E90));
+                string_dtor(str_78);
+
+                void* obj = ext_006A5C62(0x2c);
+                if (obj != nullptr) {
+                    obj = ext_005ACEE0(obj, edi_cast, ebx_cast);
+                }
+                void* dispatcher = *reinterpret_cast<void**>(static_cast<char*>(self) + 0x210);
+                ext_00666670(dispatcher, obj);
+            }
+        }
+
+        string_dtor(str_24);
+        string_dtor(str_40);
+        ext_005AC8C0(&iter);
+    }
+}
+} // namespace lift_005AF230
