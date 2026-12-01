@@ -3635,3 +3635,70 @@ float fn_007F53C0(void* self, const float* p, int32_t cur0, float t, int32_t* ou
     return bv;
 }
 } // namespace lift_007F53C0
+
+// [0x007F5850] sub_007F5850 (250 bytes)
+namespace lift_007F5850 {
+// Known callee 0x007D5AE0: loadDwordFromPtrArg (Returns the 32-bit value stored at the address passed as the first (cdecl) argument.)
+extern uint32_t ext_007D5AE0(void* p);
+// Known callee 0x007D48A0: ReturnZeroWord (Returns zero in the low 16 bits of the result register (xor ax, ax; ret).)
+extern uint32_t ext_007D48A0(void* p);
+// Known callee 0x007F53C0: Unknown::nearestVertexWalk_007F53C0 (Walks cell-adjacent vertices, tracking the max dot(vertex, p) above threshold t, and writes the best vertex index to *out.)
+extern float ext_007F53C0(void* self, const float* p, int32_t cur0, float t, int32_t* out);
+// .rdata u32 0x7F7FFFFF, consumed as a float threshold.
+extern uint32_t mem_0099D148;
+
+// @name transformNearestVertexScore_007F5850
+// @summary Transforms a 3-vector by the row-major 4x4 matrix behind the handle at arg1, finds the nearest vertex of the owned vertex array via nearestVertexWalk, writes the transformed vertex to out, and returns the walk score.
+// @field Matrix4x4 +0x00 float m00
+// @field Matrix4x4 +0x04 float m01
+// @field Matrix4x4 +0x08 float m02
+// @field Matrix4x4 +0x10 float m10
+// @field Matrix4x4 +0x14 float m11
+// @field Matrix4x4 +0x18 float m12
+// @field Matrix4x4 +0x20 float m20
+// @field Matrix4x4 +0x24 float m21
+// @field Matrix4x4 +0x28 float m22
+// @field Matrix4x4 +0x30 float m30
+// @field Matrix4x4 +0x34 float m31
+// @field Matrix4x4 +0x38 float m32
+// @field Unknown +0x10 void* field_0x10
+float fn_007F5850(void* arg1, const float* a, float* out) {
+    // loadDwordFromPtrArg(arg1) -> base object pointer
+    uintptr_t base = ext_007D5AE0(arg1);
+    // ReturnZeroWord(arg1): xor ax,ax keeps the upper 16 bits of base, so the matrix
+    // pointer is base with its low word cleared. The result is computed explicitly here.
+    (void)ext_007D48A0(arg1);
+    void* m = reinterpret_cast<void*>(base & 0xFFFF0000u);
+
+    // self = base + 0x10; its first dword is the vertex array pointer.
+    void* self = reinterpret_cast<void*>(base + 0x10);
+    void* verts = reinterpret_cast<void*>(lift_field<uint32_t>(self, 0x00));
+
+    float a0 = a[0];
+    float a1 = a[1];
+    float a2 = a[2];
+    auto M = [m](ptrdiff_t off) -> float { return lift_field<float>(m, off); };
+
+    // v = M(3x3) * a (dot products of matrix rows with a)
+    float v[3];
+    v[0] = M(0x00) * a0 + M(0x04) * a1 + M(0x08) * a2;
+    v[1] = M(0x10) * a0 + M(0x14) * a1 + M(0x18) * a2;
+    v[2] = M(0x20) * a0 + M(0x24) * a1 + M(0x28) * a2;
+
+    int32_t best = 0;
+    float t = std::bit_cast<float>(mem_0099D148);
+    float score = ext_007F53C0(self, v, 0, t, &best);
+
+    // Vertex at index best (3 floats, 12-byte stride).
+    float w0 = lift_field<float>(verts, static_cast<ptrdiff_t>(best) * 12 + 0x0);
+    float w1 = lift_field<float>(verts, static_cast<ptrdiff_t>(best) * 12 + 0x4);
+    float w2 = lift_field<float>(verts, static_cast<ptrdiff_t>(best) * 12 + 0x8);
+
+    // out = w * M + row3(M) (row-vector convention)
+    out[0] = w0 * M(0x00) + w1 * M(0x10) + w2 * M(0x20) + M(0x30);
+    out[1] = ((w1 * M(0x14) + w0 * M(0x04)) + w2 * M(0x24)) + M(0x34);
+    out[2] = ((M(0x08) * w0 + M(0x18) * w1) + w2 * M(0x28)) + M(0x38);
+
+    return score;
+}
+} // namespace lift_007F5850
