@@ -10185,3 +10185,35 @@ void fn_0067E410(void* self, int32_t order_bits, const float* angles) {
     ext_0067DB10(self, m);
 }
 } // namespace lift_0067E410
+
+// [0x0067CEE0]
+namespace lift_0067CEE0 {
+extern void __thiscall ext_00694A70(void* self, int32_t order_bits, const float* angles);
+extern void __thiscall ext_0067CD10(void* self, const float* mat, uint32_t arg2);
+
+// @name Unknown::buildIdentityPairFromAnglesAndDispatch_0067CEE0
+// @class Unknown
+// @summary Builds two 3x3 matrices in a stack frame from two angle pointers (arg1, arg2, order 0), then calls Vec3 assignMulMat3Then with this, the second matrix, and the frame base.
+void __thiscall fn_0067CEE0(void* self, uint32_t arg1, uint32_t arg2) {
+    // Stack frame (18 floats, original [esp+0] .. [esp+0x47] after `sub esp,0x48`).
+    // Initial contents match the original fst/fld1 stores:
+    //   frame[0..8]  = 3x3 identity (M1)
+    //   frame[9..17] = 3x3 identity (M2)
+    float frame[18] = {
+        1.0f, 0.0f, 0.0f,  0.0f, 1.0f, 0.0f,  0.0f, 0.0f, 1.0f,
+        1.0f, 0.0f, 0.0f,  0.0f, 1.0f, 0.0f,  0.0f, 0.0f, 1.0f,
+    };
+
+    // sub_00694A70(&M2, 0, (const float*)arg1)
+    ext_00694A70(&frame[9], 0,
+                 reinterpret_cast<const float*>(static_cast<uintptr_t>(arg1)));
+
+    // sub_00694A70(&M1, 0, (const float*)arg2)
+    ext_00694A70(&frame[0], 0,
+                 reinterpret_cast<const float*>(static_cast<uintptr_t>(arg2)));
+
+    // sub_0067CD10(self, &M2, frame base as DWORD)
+    ext_0067CD10(self, &frame[9],
+                static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&frame[0])));
+}
+} // namespace lift_0067CEE0
