@@ -8401,3 +8401,126 @@ void __thiscall fn_00453CD0(void* self) {
     reinterpret_cast<str_dtor_t>(mem_00924FF4)(msg);
 }
 } // namespace lift_00453CD0
+
+// [0x00454000]
+namespace lift_00454000 {
+extern void ext_0044F9D0();
+extern void ext_0044CFC0();
+extern void ext_0044DAE0();
+extern void ext_0044CFD0();
+extern void ext_00453E20();
+extern void ext_0044D010();
+extern void ext_006A5FA4();
+extern void ext_0044CFE0();
+extern void ext_004536C0();
+extern void ext_0044FB70();
+
+extern void (__thiscall *mem_00924FF4)(void* self); // MSVCP80!std::string::~string()
+extern int (__stdcall *mem_00925690)(void* hWnd, void* rect); // USER32!GetWindowRect
+extern uint8_t mem_00AD28F4;
+extern uint8_t mem_00AD2980;
+
+void* __thiscall fn_0044F9D0(void* self, void* a0, uint32_t a1);
+void __thiscall fn_0044CFC0(void* self, void* a0);
+void* __thiscall fn_0044DAE0(void* self, void* out);
+void __thiscall fn_0044CFD0(void* self, void* a0);
+void __thiscall fn_00453E20(void* self, const void* name, uint8_t make_unique);
+void __thiscall fn_0044D010(void* self, uint32_t a0, uint32_t a1);
+int __cdecl fn_006A5FA4(void);
+void* __thiscall fn_0044CFE0(void* self, void* arg1);
+void __thiscall fn_004536C0(void* self, void* arg1);
+void __thiscall fn_0044FB70(void* self);
+
+// @name Unknown::openAddChildDialog_00454000
+// @class Unknown
+// @summary Initializes a dialog with the selected combobox text, positions it at the control's window rect, adds a child node if confirmed with IDOK (1), and destroys the dialog.
+// @field Unknown +0x74 uint32_t initArg
+// @field Unknown +0x7BC void* windowHwnd
+void __thiscall fn_00454000(void* self) {
+    (void)&ext_0044F9D0;
+    (void)&ext_0044CFC0;
+    (void)&ext_0044DAE0;
+    (void)&ext_0044CFD0;
+    (void)&ext_00453E20;
+    (void)&ext_0044D010;
+    (void)&ext_006A5FA4;
+    (void)&ext_0044CFE0;
+    (void)&ext_004536C0;
+    (void)&ext_0044FB70;
+
+    uint32_t init_arg = lift_field<uint32_t>(self, 0x74);
+    if (init_arg == 0) {
+        return;
+    }
+
+    alignas(8) uint8_t dlg[0x3CC];
+    alignas(8) uint8_t str_a[0x1C];
+    alignas(8) uint8_t str_b[0x1C];
+    alignas(4) int32_t rect[4];
+
+    fn_0044F9D0(dlg, reinterpret_cast<void*>(init_arg), 0);
+    fn_0044CFC0(dlg, &mem_00AD28F4);
+    void* sel_text = fn_0044DAE0(self, str_a);
+    fn_0044CFD0(dlg, sel_text);
+    mem_00924FF4(str_a);
+
+    fn_00453E20(dlg, &mem_00AD2980, 1);
+
+    void* hwnd = lift_field<void*>(self, 0x7BC);
+    mem_00925690(hwnd, rect);
+    fn_0044D010(dlg, static_cast<uint32_t>(rect[0]), static_cast<uint32_t>(rect[3]));
+
+    if (fn_006A5FA4() == 1) {
+        void* child_name = fn_0044CFE0(dlg, str_b);
+        fn_004536C0(self, child_name);
+        mem_00924FF4(str_b);
+    }
+
+    fn_0044FB70(dlg);
+}
+} // namespace lift_00454000
+
+// [0x00453930]
+namespace lift_00453930 {
+// @name Unknown::duplicateNodeProperties_00453930
+// @class Unknown
+// @summary Adds a child node for arg1, copies properties from arg0 entries to arg1 entries across listbox items, selects the last item, and refreshes UI state.
+// @field Unknown +0x768 void* field_0x768
+// @field Unknown +0x98c void* field_0x98c
+
+
+void __thiscall ext_004536C0(void* self, const void* key);
+void* __thiscall ext_00450120(void* self, const void* key, int32_t index);
+void __thiscall ext_005AA830(void* self, int32_t value);
+void __thiscall ext_005AA850(void* self, const float* src);
+void __thiscall ext_005AA890(void* self, const float* src);
+void __thiscall ext_00450B00(void* self);
+void __thiscall ext_00452830(void* self);
+void __cdecl ext_004519B0(void);
+
+extern intptr_t (__stdcall *mem_00925694)(void* hWnd, uint32_t msg, uintptr_t wParam, intptr_t lParam);
+
+void __thiscall fn_00453930(void* self, const void* srcKey, const void* dstKey) {
+    ext_004536C0(self, dstKey);
+
+    intptr_t count = mem_00925694(lift_field<void*>(self, 0x98C), 0x18B /* LB_GETCOUNT */, 0, 0);
+    for (int32_t i = 0; i < static_cast<int32_t>(count); ++i) {
+        void* srcObj = ext_00450120(self, srcKey, i);
+        void* dstObj = ext_00450120(self, dstKey, i);
+        if (srcObj != nullptr && dstObj != nullptr) {
+            ext_005AA830(dstObj, lift_field<int32_t>(srcObj, 0x154));
+            ext_005AA850(dstObj, &lift_field<float>(srcObj, 0x158));
+            ext_005AA890(dstObj, &lift_field<float>(srcObj, 0x164));
+        }
+        count = mem_00925694(lift_field<void*>(self, 0x98C), 0x18B /* LB_GETCOUNT */, 0, 0);
+    }
+
+    intptr_t listCount = mem_00925694(lift_field<void*>(self, 0x768), 0x18B /* LB_GETCOUNT */, 0, 0);
+    mem_00925694(lift_field<void*>(self, 0x768), 0x185 /* LB_SETSEL */, 0, -1);
+    mem_00925694(lift_field<void*>(self, 0x768), 0x185 /* LB_SETSEL */, 1, listCount - 1);
+
+    ext_00450B00(self);
+    ext_00452830(self);
+    ext_004519B0();
+}
+} // namespace lift_00453930
