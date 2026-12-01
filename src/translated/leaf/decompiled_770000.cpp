@@ -3073,3 +3073,91 @@ extern uint8_t __thiscall fn_00779A90(void* self, void* arg0, void* arg1) {
     return 1;
 }
 } // namespace lift_00779A90
+
+// [0x007796A0]
+namespace lift_007796A0 {
+// @name Unknown::serializeItems_007796A0
+// @class Unknown
+// @summary Iterates matching entries in arg0, appends active items to arg1, and serializes their metadata and dword array to the writer at +0xAC.
+// @field Unknown +0xAC void* writerContainer
+
+
+extern uint32_t __thiscall ext_006FDF30(void* self, uint32_t index);
+extern uint32_t __thiscall ext_006FDF90(void* self, uint32_t ordinal, uint32_t index);
+extern void* __thiscall ext_006BC380(void* self);
+extern int __thiscall ext_00784650(void* self, void* value, uint32_t unused_stack_arg);
+extern void __thiscall ext_007275F0(void* self, const void* str);
+extern void __thiscall ext_00727C80(void* self, int32_t val);
+extern void __thiscall ext_00728410(void* self);
+extern void __thiscall ext_007283B0(void* self);
+extern uint32_t __cdecl ext_0077F550(uint32_t index);
+extern void __thiscall ext_007279A0(void* self, const void* str);
+extern uint32_t __cdecl ext_0077F5A0(uint32_t arg0);
+extern uint32_t __thiscall ext_0077A740(void* self, uint32_t key);
+extern void __thiscall ext_007284D0(void* self);
+
+extern uint8_t __thiscall fn_007796A0(void* self, void* arg0, void* arg1) {
+    int32_t count = static_cast<int32_t>(ext_006FDF30(arg0, 2));
+    if (count <= 0) {
+        return 1;
+    }
+
+    auto get_writer = [self]() -> void* {
+        return lift_field<uint8_t*>(self, 0xAC) + 4;
+    };
+
+    for (int32_t i = 0; i < count; ++i) {
+        uint32_t entry = ext_006FDF90(arg0, static_cast<uint32_t>(i), 2);
+        void* item = ext_006BC380(reinterpret_cast<void*>(static_cast<uintptr_t>(entry)));
+        uint32_t flag = lift_field<uint32_t>(item, 0x04);
+        if (flag == 0) {
+            continue;
+        }
+
+        ext_00784650(arg1, item, static_cast<uint32_t>(i));
+
+        ext_007275F0(get_writer(), reinterpret_cast<const void*>(0x00AADBC8));
+        ext_00727C80(get_writer(), i);
+        ext_00728410(get_writer());
+
+        void* writer = get_writer();
+        ext_007275F0(writer, reinterpret_cast<const void*>(0x00AACD0C));
+        ext_00727C80(writer, 0x64);
+        ext_007283B0(writer);
+
+        uint32_t type_val = lift_field<uint32_t>(item, 0x00);
+        uint32_t str0 = ext_0077F550(type_val);
+        writer = get_writer();
+        ext_007275F0(writer, reinterpret_cast<const void*>(0x00AADC2C));
+        ext_007279A0(writer, reinterpret_cast<const void*>(static_cast<uintptr_t>(str0)));
+        ext_007283B0(writer);
+
+        uint32_t str1 = ext_0077F5A0(flag);
+        writer = get_writer();
+        ext_007275F0(writer, reinterpret_cast<const void*>(0x00AADC10));
+        ext_007279A0(writer, reinterpret_cast<const void*>(static_cast<uintptr_t>(str1)));
+        ext_007283B0(writer);
+
+        ext_007275F0(get_writer(), reinterpret_cast<const void*>(0x00AADC04));
+
+        uint32_t arr_count = lift_field<uint32_t>(item, 0x20);
+        for (uint32_t j = 0; j < arr_count; ++j) {
+            uint32_t val = lift_field<uint32_t*>(item, 0x30)[j];
+            if (flag == 2 && val != 0xFFFFFFFFu) {
+                void* subobj = lift_field<void*>(arg0, 0x04);
+                auto vtbl = *reinterpret_cast<void***>(subobj);
+                using vfn_t = uint32_t(__thiscall*)(void*, void*, uint32_t);
+                uint32_t key = reinterpret_cast<vfn_t>(vtbl[3])(subobj, item, j);
+                val = ext_0077A740(self, key);
+            }
+            ext_00727C80(get_writer(), static_cast<int32_t>(val));
+        }
+
+        ext_007283B0(get_writer());
+        ext_007284D0(get_writer());
+        ext_007283B0(get_writer());
+    }
+
+    return 1;
+}
+} // namespace lift_007796A0
