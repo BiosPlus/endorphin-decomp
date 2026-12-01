@@ -3118,7 +3118,7 @@ struct Unknown_Fields {
     // +0xAC  void*                    stream  (evidence: 0x0074D270) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    subobj  (evidence: 0x00737050) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    subobjHolder  (evidence: 0x00755D70, 0x007752E0) // CONFLICT: multiple definitions at +0xAC
-    // +0xAC  void*                    subobject  (evidence: 0x0072DBB0, 0x0075B430, 0x00760070) // CONFLICT: multiple definitions at +0xAC
+    // +0xAC  void*                    subobject  (evidence: 0x0072DBB0, 0x0075B430, 0x0075E200, 0x00760070) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    writerSubobject  (evidence: 0x0072F760) // CONFLICT: multiple definitions at +0xAC
     // +0xAD  BYTE                     field_0xAD  (evidence: 0x004A8D00)
     // +0xAE  uint8_t                  field_0xae  (evidence: 0x0074A300, 0x0074A670)
