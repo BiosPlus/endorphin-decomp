@@ -7132,3 +7132,46 @@ void fn_0042C700(void* self, const void* key) {
     ext_0042C1D0(head, erase_out, proxy, node);
 }
 } // namespace lift_0042C700
+
+// [0x0042E250] sub_0042E250 (108 bytes)
+namespace lift_0042E250 {
+// @name Unknown::rebuildAcceleratorsByName
+// @class Unknown
+// @summary Rejects the sentinel name 0xACDAB0; otherwise checks the embedded lookup object at +0x24, erases the matching tree entry, and rebuilds the accelerator table when the name matches the string at +0x34.
+// @field Unknown +0x24 void* lookup
+// @field Unknown +0x34 std::string field_0x34
+
+extern void __thiscall ext_0042C700(void* self, const void* key);
+extern bool __thiscall ext_00428130(void* self, const void* name);
+
+// Function pointer read from .rdata (mem_00924FC4 holds the MSVCP80 string-compare entry point).
+extern uint32_t mem_00924FC4;
+
+typedef uint8_t (__cdecl *StdStringEqFn)(const void* lhs, uint32_t rhs);
+typedef uint32_t (__thiscall *LookupSlot0Fn)(void* self, const void* name);
+
+extern bool __thiscall fn_0042E250(void* self, const void* name) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    auto str_eq = reinterpret_cast<StdStringEqFn>(static_cast<uintptr_t>(mem_00924FC4));
+
+    // Immediate 0x00ACDAB0 is a .rdata C string address.
+    if (str_eq(name, 0x00ACDAB0u)) {
+        return false;
+    }
+
+    // Embedded polymorphic object at self+0x24; its vtable slot 0 is the lookup routine.
+    void* lookup = base + 0x24;
+    void** vtbl = *reinterpret_cast<void***>(lookup);
+    auto slot0 = reinterpret_cast<LookupSlot0Fn>(vtbl[0]);
+    if (slot0(lookup, name) == 0) {
+        return false;
+    }
+
+    ext_0042C700(lookup, name);
+
+    if (str_eq(name, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x34)))) {
+        ext_00428130(self, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00ACDAB0u)));
+    }
+    return true;
+}
+} // namespace lift_0042E250
