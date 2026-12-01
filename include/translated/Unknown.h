@@ -3301,6 +3301,7 @@ struct Unknown_Fields {
     // +0xAC  void**                   items  (evidence: 0x006BB1A0) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  std::string              modelName  (evidence: 0x00564E60) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    ownedObject  (evidence: 0x0048DDA0, 0x005CF340) // CONFLICT: multiple definitions at +0xAC
+    // +0xAC  void*                    pSubobjectOwner  (evidence: 0x0072FEB0) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  float                    paramAC  (evidence: 0x00610E00) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  uint32_t                 pending_subobject  (evidence: 0x007555B0) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    pending_subobject  (evidence: 0x0072DAD0, 0x00774E10) // CONFLICT: multiple definitions at +0xAC

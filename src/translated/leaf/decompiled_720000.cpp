@@ -7127,3 +7127,100 @@ int32_t __thiscall fn_0072F8D0(void* self, void* arg) {
     return edi;
 }
 } // namespace lift_0072F8D0
+
+// [0x0072FEB0] sub_0072FEB0 (400 bytes)
+namespace lift_0072FEB0 {
+struct Unknown;
+
+// SEH frame handler from the prologue (boilerplate; only its address is referenced, never called).
+extern void ext_008BE016();
+
+// Known callee 0x0079D6D0: getFlag0xF88 (Reads a byte flag at offset 0xF88 from the object in ecx.)
+uint8_t ext_0079D6D0(const void* ecx);
+// Known callee 0x00726770: selectAndClearSubobjectField
+extern bool __thiscall ext_00726770(void* self, uint32_t key);
+// Known callee 0x00726860: Unknown::refreshSubobject_00726860
+extern bool __thiscall ext_00726860(void* self);
+// Known callee 0x00726A40: Unknown::advanceAndReadIndexedString
+const char* __thiscall ext_00726A40(void* self);
+// Known callee 0x006B9D80: Unknown::initAssignCString_006B9D80
+extern void* ext_006B9D80(void* ecx, const char* s);
+// Known callee 0x00743440: findFirstMatchingItem
+int ext_00743440(void* arg1, void* list);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (cdecl, takes a size and returns the allocated pointer)
+extern void* ext_006A5C62(size_t size);
+// Known callee 0x006B9D10: Unknown::InitAndReturnSelf
+Unknown* ext_006B9D10(Unknown* ecx);
+// Known callee 0x006B9E60: Unknown::conditionalAllocAndCopy_006B9E60
+void* ext_006B9E60(void* self, void* arg);
+// Known callee 0x006D2170: DynamicArray::InsertAt
+int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+// Unnamed callee 0x00726840 (32B)
+void ext_00726840(void* self);
+// Known callee 0x006B9D70: thunk forwarding to sub_006B9970 (object teardown; takes the object in ecx)
+extern void ext_006B9D70(void* self);
+// Known callee 0x007268D0: Unknown::replaceChildSlot_007268D0
+void ext_007268D0(void* self);
+extern int mem_00AAD3CC;
+extern int mem_00AAD3D8;
+
+// @name Unknown::processObjectTypeEntries_0072FEB0
+// @class Unknown
+// @summary Validates the subobject's "Definitions" and "ObjectType" keys, then for each indexed string finds or creates a matching entry and appends new ones to the list.
+// @field Unknown +0xAC void* pSubobjectOwner
+bool __thiscall fn_0072FEB0(void* self, void* arg1, void* list) {
+    (void)arg1;
+    (void)&ext_008BE016;
+    const uint32_t kDefinitions = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AAD3CC));
+    const uint32_t kObjectType = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AAD3D8));
+
+    // Subobject is embedded at owner+4.
+    auto subobj = [self]() -> void* {
+        return static_cast<char*>(lift_field<void*>(self, 0xAC)) + 4;
+    };
+
+    if (ext_0079D6D0(lift_field<void*>(self, 0xAC)) != 0) {
+        return true;
+    }
+    if (!ext_00726770(subobj(), kDefinitions)) {
+        return true;
+    }
+    if (!ext_00726860(subobj())) {
+        ext_00726840(subobj());
+        return true;
+    }
+    if (!ext_00726770(subobj(), kObjectType)) {
+        ext_007268D0(subobj());
+        ext_00726840(subobj());
+        return true;
+    }
+
+    for (;;) {
+        const char* text = ext_00726A40(subobj());
+        alignas(8) unsigned char entry[0x54];
+        ext_006B9D80(entry, text);
+
+        const int32_t found = ext_00743440(entry, list);
+        if (found == -1) {
+            void* newobj = ext_006A5C62(0xE4);
+            if (newobj != nullptr) {
+                ext_006B9D10(static_cast<Unknown*>(newobj));
+                ext_006B9D10(reinterpret_cast<Unknown*>(static_cast<char*>(newobj) + 0x4C));
+                ext_006B9D10(reinterpret_cast<Unknown*>(static_cast<char*>(newobj) + 0x98));
+            }
+            ext_006B9E60(newobj, entry);
+            const int32_t count = lift_field<int32_t>(list, 0);
+            ext_006D2170(list, count, &newobj);
+        }
+
+        ext_00726840(subobj());
+        ext_006B9D70(entry);
+
+        if (!ext_00726770(subobj(), kObjectType)) {
+            ext_007268D0(subobj());
+            ext_00726840(subobj());
+            return true;
+        }
+    }
+}
+} // namespace lift_0072FEB0
