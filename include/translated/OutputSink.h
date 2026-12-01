@@ -8,6 +8,6 @@
 // Recovered field layout for OutputSink:
 namespace lifted_layout {
 struct OutputSink_Fields {
-    // +0x0   void*                    putFn  (evidence: 0x0080F480)
+    // +0x0   void*                    putFn  (evidence: 0x0080F480, 0x0080F600)
 };
 } // namespace lifted_layout

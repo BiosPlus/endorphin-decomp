@@ -5827,3 +5827,78 @@ void fn_0080F480(void* out, uint32_t value, uint8_t flags) {
     sinkPut(out, static_cast<int>(esc));
 }
 } // namespace lift_0080F480
+
+// [0x0080F600] sub_0080F600 (256 bytes)
+namespace lift_0080F600 {
+// Known callee 0x0080F700: strlen (Returns the length of a NUL-terminated string (equivalent to repne scasb strlen idiom).)
+extern uint32_t ext_0080F700(const char* str);
+// Known callee 0x0080F480: OutputSink::putCharEscaped_0080F480 (Writes one character to a sink; when the escape flag (0x10) is set, emits C-style escapes or \x-prefixed hex for non-printable characters.)
+extern void ext_0080F480(void* out, uint32_t value, uint32_t flags);
+
+// "(null)" literal used when the string pointer is NULL.
+extern const char mem_0099F050[];
+
+// @name OutputSink::putStringPadded_0080F600
+// @class OutputSink
+// @summary Writes a NUL-terminated string to a sink with optional precision, width padding (right-justified unless flag 0x08), optional surrounding quotes (flag 0x01000000), and per-character escaping via putCharEscaped; NULL prints "(null)".
+// @field OutputSink +0x00 void* putFn
+
+namespace {
+
+// The sink's first dword is a function pointer invoked as fn(sink, ch).
+using PutFn = void(__cdecl*)(void* sink, int ch);
+
+inline void sinkPut(void* sink, int ch) {
+    PutFn fn = *reinterpret_cast<PutFn*>(sink);
+    fn(sink, ch);
+}
+
+}  // namespace
+
+void fn_0080F600(void* sink, const char* str, uint32_t flags, int32_t width, int32_t precision) {
+    int32_t len;
+
+    if (str == nullptr) {
+        str = mem_0099F050;
+        len = 5;
+        flags &= ~0x01000000u;
+        width = 0;
+    } else {
+        len = static_cast<int32_t>(ext_0080F700(str));
+    }
+
+    if (precision != -1 && precision < len) {
+        len = precision;
+    }
+
+    // Padding count = width - len (computed with wrap-safe unsigned arithmetic).
+    const int32_t pad = static_cast<int32_t>(static_cast<uint32_t>(width) - static_cast<uint32_t>(len));
+
+    const bool quote = (flags & 0x01000000u) != 0;
+    const bool leftAlign = (flags & 0x08u) != 0;
+
+    if (quote) {
+        sinkPut(sink, '"');
+    }
+
+    if (!leftAlign) {
+        for (int32_t i = 0; i < pad; ++i) {
+            sinkPut(sink, ' ');
+        }
+    }
+
+    for (int32_t i = 0; i < len; ++i) {
+        ext_0080F480(sink, static_cast<uint8_t>(str[i]), flags);
+    }
+
+    if (leftAlign) {
+        for (int32_t i = 0; i < pad; ++i) {
+            sinkPut(sink, ' ');
+        }
+    }
+
+    if (quote) {
+        sinkPut(sink, '"');
+    }
+}
+} // namespace lift_0080F600
