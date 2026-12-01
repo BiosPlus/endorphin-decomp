@@ -8927,3 +8927,136 @@ void fn_00573D40(void* self, void* out, void* owner, uint8_t* pos, const void* v
     *reinterpret_cast<uint8_t**>(out_bytes + 0x04) = result;
 }
 } // namespace lift_00573D40
+
+// [0x0057D340] sub_0057D340 (783 bytes)
+namespace lift_0057D340 {
+// Known callee 0x005541F0: sub_005541F0_copy_ctor (copy-constructs one 60-byte element from src)
+extern void* __thiscall ext_005541F0(void* self, const void* src);
+// Known callee 0x005541A0: sub_005541A0_dtor (destroys std::string members of one element)
+extern void __thiscall ext_005541A0(void* self);
+// Known callee 0x00405FB0: throwErrorFromLiteral (throws an exception; does not return)
+extern void __thiscall ext_00405FB0(void* self);
+// Known callee 0x00554110: sub_00554110 (returns current element count; growth helper)
+extern uint32_t __thiscall ext_00554110(void* self);
+// Known callee 0x00554140: allocate_60byte_array (allocates count * 60 bytes with overflow check)
+extern void* ext_00554140(uint32_t count);
+// Known callee 0x0057BF80: copyElementRangeWithCleanup_0x3C (copies [first,last) into dst; returns new end)
+extern uint8_t* ext_0057BF80(uint8_t* first, uint8_t* last, uint8_t* dst);
+// Known callee 0x0057CEA0: CopyConstructElementRangeEnd (copies count elements from src at begin; returns end; stdcall)
+extern uint8_t* __stdcall ext_0057CEA0(uint8_t* begin, uint32_t count, const void* src);
+// Known callee 0x005567D0: destroyStringRange (destroys [first, last))
+extern void ext_005567D0(uint8_t* first, uint8_t* last);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT thunk; deallocates a block)
+extern void ext_006A5C5C(void* p);
+// Known callee 0x00557360: sub_00557360 (destroys range forward on the exception path)
+extern void __thiscall ext_00557360(void* self, uint8_t* a1, uint8_t* a2);
+// Known callee 0x0057CF50: sub_0057CF50 (DWORD range copy; returns out end)
+extern uint8_t* __thiscall ext_0057CF50(void* self, uint8_t* first, uint8_t* last, uint8_t* out);
+// Known callee 0x0057CA60: sub_0057CA60 (backward range relocate; return value unused here)
+extern uint32_t ext_0057CA60(uint8_t* begin, uint8_t* end, uint8_t* value);
+// Known callee 0x0057BD30: sub_0057BD30 (assigns each element in [first, last) from value; 68B, not lifted)
+extern void ext_0057BD30(uint8_t* first, uint8_t* last, const void* value);
+
+namespace {
+
+constexpr uint32_t kElemSize = 60;          // 0x3C
+constexpr uint32_t kMaxElems = 0x04444444;  // 0xFFFFFFFF / 60
+
+// Element count between two element pointers (byte distance / 60).
+inline uint32_t elemCount(const uint8_t* b, const uint8_t* e) {
+    return static_cast<uint32_t>(static_cast<ptrdiff_t>(e - b) / static_cast<ptrdiff_t>(kElemSize));
+}
+
+// Element count of [first, last) where a null first means empty storage.
+inline uint32_t sizeOf(const uint8_t* first, const uint8_t* last) {
+    return first ? elemCount(first, last) : 0;
+}
+
+} // namespace
+
+// @name Unknown::InsertFillAtWhere_0057D340
+// @class Unknown
+// @summary Inserts count copies of the 60-byte element at val before where in the vector at self, growing storage (1.5x or exact) when needed.
+// @field Unknown +0x04 uint8_t* field_0x04
+// @field Unknown +0x08 uint8_t* field_0x08
+// @field Unknown +0x0c uint8_t* field_0x0c
+void __thiscall fn_0057D340(void* self, uint32_t a1_unused, uint8_t* where, uint32_t count, const void* val) {
+    (void)a1_unused;
+
+    alignas(8) uint8_t tmp[kElemSize];
+    ext_005541F0(tmp, val);
+
+    try {
+        if (count != 0) {
+            uint8_t* first = lift_field<uint8_t*>(self, 0x04);
+            uint8_t* last  = lift_field<uint8_t*>(self, 0x08);
+            uint8_t* eos   = lift_field<uint8_t*>(self, 0x0C);
+
+            const uint32_t cap  = sizeOf(first, eos);
+            const uint32_t size = sizeOf(first, last);
+
+            if (count > kMaxElems - size) {
+                ext_00405FB0(self);
+            }
+
+            const uint32_t needed = size + count;
+
+            if (cap >= needed) {
+                // Fits in existing capacity.
+                const uint32_t tail = elemCount(where, last);
+                const uint32_t fillBytes = count * kElemSize;
+
+                if (tail < count) {
+                    ext_0057CF50(self, where, last, where + fillBytes);
+                    ext_0057CEA0(last, count - tail, tmp);
+                    last += fillBytes;
+                    lift_field<uint8_t*>(self, 0x08) = last;
+                    ext_0057BD30(where, last - fillBytes, tmp);
+                } else {
+                    uint8_t* oldLast = last;
+                    uint8_t* newLast = ext_0057CF50(self, last - fillBytes, last, last);
+                    lift_field<uint8_t*>(self, 0x08) = newLast;
+                    ext_0057CA60(where, last - fillBytes, oldLast);
+                    ext_0057BD30(where, where + fillBytes, tmp);
+                }
+            } else {
+                // Grow: 1.5x if representable, otherwise 0 (forces exact-size path).
+                const uint32_t half = cap >> 1;
+                uint32_t newcap = (kMaxElems - half >= cap) ? cap + half : 0;
+                if (newcap < needed) {
+                    newcap = ext_00554110(self) + count;
+                }
+
+                uint8_t* newbase = static_cast<uint8_t*>(ext_00554140(newcap));
+
+                uint8_t* mid = newbase;
+                try {
+                    mid = ext_0057BF80(first, where, newbase);
+                    uint8_t* after = ext_0057CEA0(mid, count, tmp);
+                    ext_0057BF80(where, last, after);
+                } catch (...) {
+                    ext_00557360(self, newbase, mid);
+                    ext_006A5C5C(newbase);
+                    throw;
+                }
+
+                const uint32_t oldSize = sizeOf(first, last);
+                if (first) {
+                    ext_005567D0(first, last);
+                    ext_006A5C5C(first);
+                }
+
+                const uint32_t total = count + oldSize;
+                lift_field<uint8_t*>(self, 0x04) = newbase;
+                lift_field<uint8_t*>(self, 0x08) = newbase + total * kElemSize;
+                lift_field<uint8_t*>(self, 0x0C) = newbase + newcap * kElemSize;
+            }
+        }
+    } catch (...) {
+        ext_005541A0(tmp);
+        throw;
+    }
+
+    ext_005541A0(tmp);
+}
+} // namespace lift_0057D340
