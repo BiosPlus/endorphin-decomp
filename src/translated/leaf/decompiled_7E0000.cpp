@@ -3167,3 +3167,140 @@ void sub_007E6B80(const void* arg0, float** out_pts, float /*unused_arg2*/, cons
     }
 }
 } // namespace lift_007E6B80
+
+// [0x007E4B60]
+namespace lift_007E4B60 {
+// @name clipBoxEdgesToPlane
+// @summary Clips box edges against a plane and appends intersection points to an output buffer
+// @field arg3 +0x0c float* planeNormal
+
+
+    void ext_007CA310(float* dst, float s, const float* src);
+    extern const uint32_t mem_0099EC8C;
+
+static inline float flt_min_val() {
+    float f;
+    uint32_t u = mem_0099EC8C;
+    std::memcpy(&f, &u, sizeof(f));
+    return f;
+}
+
+static inline void emit_point(float** outPoints, float x, float y, float z) {
+    float* p = *outPoints;
+    p[0] = x;
+    p[1] = y;
+    p[2] = z;
+    *outPoints = p + 3;
+}
+
+void fn_007E4B60(
+    const float* c,
+    const float* d,
+    const float* s,
+    float** outPoints,
+    float arg1,
+    float arg2,
+    const void* arg3,
+    const float* ebp,
+    float arg5
+) {
+    const float flt_min = flt_min_val();
+    const float* planeNormal = *reinterpret_cast<const float* const*>(
+        reinterpret_cast<const char*>(arg3) + 0x0c
+    );
+
+    float nz = planeNormal[2];
+    int bl = (nz < 0.0f) ? 1 : 0;
+
+    if (nz != 0.0f) {
+        float invZ = (std::fabs(nz) > flt_min) ? (1.0f / nz) : arg2;
+
+        float v2c = (c[1] * s[0] - s[1] * c[0]) * arg1;
+        float v30 = (s[0] * c[4] - s[1] * c[3]) * arg1;
+        float v34 = (s[0] * c[7] - s[1] * c[6]) * arg1;
+
+        float v38 = (c[1] * d[0] - c[0] * d[1]) * arg1;
+        float v3c = (d[0] * c[4] - c[3] * d[1]) * arg1;
+        float v40 = (d[0] * c[7] - c[6] * d[1]) * arg1;
+
+        float dot_s = (planeNormal[1] * s[1] + planeNormal[0] * s[0] + planeNormal[2] * s[2]) * arg1;
+        float dot_d = (planeNormal[1] * d[1] + planeNormal[0] * d[0] + planeNormal[2] * d[2]) * arg1;
+
+        if (((ebp[2] - v2c < 0.0f) ? 1 : 0) == bl &&
+            ((ebp[5] - v30 < 0.0f) ? 1 : 0) == bl &&
+            ((ebp[8] - v34 < 0.0f) ? 1 : 0) == bl) {
+            float t = (arg5 - dot_s) * invZ;
+            if (t >= -arg2 && t <= arg2) {
+                emit_point(outPoints, s[0] * arg1, s[1] * arg1, t);
+            }
+        }
+
+        if (((ebp[2] + v2c < 0.0f) ? 1 : 0) == bl &&
+            ((ebp[5] + v30 < 0.0f) ? 1 : 0) == bl &&
+            ((ebp[8] + v34 < 0.0f) ? 1 : 0) == bl) {
+            float t = (arg5 + dot_s) * invZ;
+            if (t >= -arg2 && t <= arg2) {
+                emit_point(outPoints, s[0] * (-arg1), s[1] * (-arg1), t);
+            }
+        }
+
+        if (((ebp[2] - v38 < 0.0f) ? 1 : 0) == bl &&
+            ((ebp[5] - v3c < 0.0f) ? 1 : 0) == bl &&
+            ((ebp[8] - v40 < 0.0f) ? 1 : 0) == bl) {
+            float t = (arg5 - dot_d) * invZ;
+            if (t >= -arg2 && t <= arg2) {
+                emit_point(outPoints, d[0] * arg1, d[1] * arg1, t);
+            }
+        }
+
+        if (((ebp[2] + v38 < 0.0f) ? 1 : 0) == bl &&
+            ((ebp[5] + v3c < 0.0f) ? 1 : 0) == bl &&
+            ((ebp[8] + v40 < 0.0f) ? 1 : 0) == bl) {
+            float t = (arg5 + dot_d) * invZ;
+            if (t >= -arg2 && t <= arg2) {
+                emit_point(outPoints, d[0] * (-arg1), d[1] * (-arg1), t);
+            }
+        }
+    }
+
+    float dot_sc = planeNormal[1] * s[1] + planeNormal[0] * s[0] + planeNormal[2] * s[2];
+    bl = (dot_sc < 0.0f) ? 1 : 0;
+    if (dot_sc == 0.0f) {
+        return;
+    }
+
+    float inv_sc = (std::fabs(dot_sc) > flt_min) ? (1.0f / dot_sc) : arg2;
+
+    float m0 = ebp[1] * s[1] + ebp[0] * s[0] + ebp[2] * s[2];
+    float m1 = ebp[4] * s[1] + ebp[3] * s[0] + ebp[5] * s[2];
+    float m2 = ebp[7] * s[1] + ebp[6] * s[0] + ebp[8] * s[2];
+
+    float n0 = (c[1] * s[0] - s[1] * c[0]) * arg2;
+    float n1 = (c[4] * s[0] - c[3] * s[1]) * arg2;
+    float n2 = (c[7] * s[0] - c[6] * s[1]) * arg2;
+
+    float z_off = planeNormal[2] * arg2;
+
+    if (((n0 + m0 < 0.0f) ? 1 : 0) == bl &&
+        ((n1 + m1 < 0.0f) ? 1 : 0) == bl &&
+        ((n2 + m2 < 0.0f) ? 1 : 0) == bl) {
+        float t = (arg5 - z_off) * inv_sc;
+        if (t >= -arg1 && t <= arg1) {
+            float tmp[3];
+            ext_007CA310(tmp, t, s);
+            emit_point(outPoints, tmp[0], tmp[1], tmp[2] + arg2);
+        }
+    }
+
+    if (((m0 - n0 < 0.0f) ? 1 : 0) == bl &&
+        ((m1 - n1 < 0.0f) ? 1 : 0) == bl &&
+        ((m2 - n2 < 0.0f) ? 1 : 0) == bl) {
+        float t = (z_off + arg5) * inv_sc;
+        if (t >= -arg1 && t <= arg1) {
+            float tmp[3];
+            ext_007CA310(tmp, t, s);
+            emit_point(outPoints, tmp[0], tmp[1], tmp[2] - arg2);
+        }
+    }
+}
+} // namespace lift_007E4B60

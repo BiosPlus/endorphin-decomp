@@ -9,5 +9,6 @@
 namespace lifted_layout {
 struct arg3_Fields {
     // +0x4   uint32_t                 field_0x04  (evidence: 0x004B9D30, 0x004B9D50, 0x00500030)
+    // +0xC   float*                   planeNormal  (evidence: 0x007E4B60)
 };
 } // namespace lifted_layout
