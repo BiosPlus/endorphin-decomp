@@ -5458,3 +5458,82 @@ void sub_007F2F80(
     accumulate(idx1, n00, n01, n02, n03, n04, n05);
 }
 } // namespace lift_007F2F80
+
+// [0x007FC020]
+namespace lift_007FC020 {
+extern uint32_t ext_007C6F70(uint32_t arg0);
+extern uint32_t ext_007C7000(uint32_t arg0);
+extern float ext_007C6F30(void* self);
+extern uint32_t ext_007CA8D0(uint32_t arg0);
+extern void __thiscall ext_007E48D0(float* self, const float* a, const float* b);
+extern bool ext_007FBDB0(const float* matrix, const float* halfExtents, float* outMinZ, float** outCursor, uint16_t* outFlags, float maxZ);
+extern void __thiscall ext_007CA7C0(void* self, const float* in, float* out);
+
+extern const double mem_0092A280;
+
+// @name clipAndEmitBoxContacts
+// @summary Computes relative transform between two bodies, clips oriented box against Z slab, and emits contact points.
+uint32_t __cdecl sub_007FC020(void* arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, void* arg5) {
+    (void)arg1;
+    (void)arg2;
+    (void)arg3;
+    (void)arg4;
+
+    uint32_t* pair = (uint32_t*)arg0;
+    uint32_t a_mat = ext_007C6F70(pair[0]);
+    uint32_t b_mat = ext_007C6F70(pair[1]);
+    uint32_t a_geom = ext_007C7000(pair[0]);
+
+    double d0 = (double)ext_007C6F30((void*)(uintptr_t)pair[1]);
+    float f1 = ext_007C6F30((void*)(uintptr_t)pair[0]);
+    float maxZ = (float)(f1 + d0);
+
+    const float* halfExtents = (const float*)(uintptr_t)ext_007CA8D0(a_geom);
+
+    float matrix[16];
+    float verts[64 * 3];
+    float* outCursor = verts;
+    float outMinZ = 0.0f;
+    uint16_t outFlags = 0;
+
+    ext_007E48D0(matrix, (const float*)(uintptr_t)a_mat, (const float*)(uintptr_t)b_mat);
+
+    bool hit = ext_007FBDB0(matrix, halfExtents, &outMinZ, &outCursor, &outFlags, maxZ);
+
+    uint8_t* out = (uint8_t*)arg5;
+    uint32_t hitFlag = hit ? 1u : 0u;
+    lift_field<uint32_t>(out, 0x1c) = hitFlag;
+    if (!hitFlag) {
+        lift_field<uint32_t>(out, 0x0c) = 0;
+        return 0;
+    }
+
+    const uint8_t* bPtr = (const uint8_t*)(uintptr_t)b_mat;
+    lift_field<float>(out, 0x10) = lift_field<float>(bPtr, 0x20);
+    lift_field<float>(out, 0x14) = lift_field<float>(bPtr, 0x24);
+    lift_field<float>(out, 0x18) = lift_field<float>(bPtr, 0x28);
+
+    uint8_t* dst = lift_field<uint8_t*>(out, 0x04);
+    float threshold = (float)((double)outMinZ * mem_0092A280);
+    lift_field<uint32_t>(out, 0x0c) = 0;
+
+    for (float* cur = verts; cur != outCursor; cur += 3) {
+        if ((int32_t)lift_field<uint32_t>(out, 0x0c) >= (int32_t)lift_field<uint32_t>(out, 0x08)) {
+            break;
+        }
+        float z = cur[2];
+        if (z < threshold) {
+            ext_007CA7C0((void*)(uintptr_t)b_mat, cur, (float*)dst);
+            lift_field<float>(dst, 0x18) = z;
+            lift_field<uint16_t>(dst, 0x1c) = outFlags;
+            lift_field<float>(dst, 0x0c) = lift_field<float>(out, 0x10);
+            lift_field<float>(dst, 0x10) = lift_field<float>(out, 0x14);
+            lift_field<float>(dst, 0x14) = lift_field<float>(out, 0x18);
+            dst += 0x28;
+            lift_field<uint32_t>(out, 0x0c) += 1;
+        }
+    }
+
+    return 1;
+}
+} // namespace lift_007FC020
