@@ -2508,3 +2508,34 @@ extern uint8_t __thiscall fn_0075F580(void* self, void* arg) {
     return 1;
 }
 } // namespace lift_0075F580
+
+// [0x007555B0] sub_007555B0 (121 bytes)
+namespace lift_007555B0 {
+extern bool ext_00774E10();
+extern void ext_00784640();
+extern void ext_00754FA0();
+
+// @name Unknown::dtor_007555B0
+// @class Unknown
+// @summary Destructor: sets the Unknown vtable (0x996C10), releases the pending subobject at +0xac if present, destroys the embedded subobjects at +0xd8 and +0xc4, then runs the base destructor ext_00754FA0 on self.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0xac uint32_t pending_subobject
+// @field Unknown +0xc4 uint8_t field_0xc4
+// @field Unknown +0xd8 uint8_t field_0xd8
+void fn_007555B0(void* self) {
+    // Install this class's vtable (32-bit address from the original image).
+    lift_field<uint32_t>(self, 0x00) = 0x00996C10u;
+
+    // Release the pending subobject at +0xac, if any.
+    if (lift_field<uint32_t>(self, 0xAC) != 0) {
+        (void)reinterpret_cast<bool (*)(void*)>(&ext_00774E10)(self);
+    }
+
+    // Destroy embedded subobjects, in the original order.
+    reinterpret_cast<void (*)(void*)>(&ext_00784640)(static_cast<uint8_t*>(self) + 0xD8);
+    reinterpret_cast<void (*)(void*)>(&ext_00784640)(static_cast<uint8_t*>(self) + 0xC4);
+
+    // Chain to the base-class destructor on the whole object.
+    reinterpret_cast<void (*)(void*)>(&ext_00754FA0)(self);
+}
+} // namespace lift_007555B0
