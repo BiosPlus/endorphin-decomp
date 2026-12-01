@@ -19,6 +19,7 @@ void __stdcall fn_00766210(void* self, double scale) {
 } // namespace lift_00766210
 #include <cstdint>
 #include <cmath>
+#include <cstdio>
 
 // [0x007648F0] sub_007648F0 (64 bytes)
 namespace lift_007648F0 {
@@ -2312,3 +2313,105 @@ bool __thiscall fn_00762070(void* self, void* node) {
     return true;
 }
 } // namespace lift_00762070
+
+// [0x00765E20]
+namespace lift_00765E20 {
+extern int32_t __fastcall ext_006E7460(void* self);
+extern void* ext_006FE610(void* out_str, const char* path);
+extern void* ext_006FE4B0(void* out, const char* path, char keepExt);
+extern char* __cdecl ext_006FE2A0(char* out, const char* baseDir, const char* path);
+extern bool ext_006FE870(const char* path);
+extern void* __thiscall ext_006BA220(void* ecx, const char* str);
+extern void __thiscall ext_006B9D70(void* self);
+
+extern void* (*mem_009252A8)(const char* filename, const char* mode); // fopen
+extern void* (*mem_00925208)(size_t size);                            // malloc
+extern size_t (*mem_009252AC)(void* ptr, size_t size, size_t count, void* stream); // fread
+extern size_t (*mem_00925268)(const void* ptr, size_t size, size_t count, void* stream); // fwrite
+extern void (*mem_009251D8)(void* ptr);                               // free
+extern int (*mem_00925264)(void* stream);                             // fclose
+
+extern const char mem_00AAB92C[];
+extern const char mem_00AAB934[];
+extern const char mem_00AAEC8C[];
+extern const char mem_00AAEC6C[];
+extern const char mem_00AAEC68[];
+
+// @name Unknown::copyFileToProjectDir_00765E20
+// @class Unknown
+// @summary Resolves a destination path in the object's directory for a source file, and if the destination does not already exist, copies the source file to it in 1024-byte chunks, logging errors to the string at +0x60.
+// @field Unknown +0x60 char[0x4c] field_0x60
+// @field Unknown +0xb4 char[0x4c] field_0xb4
+extern bool __thiscall fn_00765E20(void* self, const char* srcPath) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    alignas(8) uint8_t dirStr[0x4c];
+    alignas(8) uint8_t baseNameStr[0x4c];
+    alignas(8) uint8_t destPathStr[0x4c];
+
+    ext_006FE610(dirStr, reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(base + 0xb4))));
+    ext_006FE4B0(baseNameStr, srcPath, 1);
+    ext_006FE2A0(
+        reinterpret_cast<char*>(destPathStr),
+        reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(dirStr))),
+        reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(baseNameStr))));
+
+    const char* destPath = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(destPathStr)));
+    if (ext_006FE870(destPath)) {
+        ext_006B9D70(destPathStr);
+        ext_006B9D70(baseNameStr);
+        ext_006B9D70(dirStr);
+        return true;
+    }
+
+    void* src = mem_009252A8(srcPath, mem_00AAB92C);
+    if (!src) {
+        ext_006BA220(base + 0x60, mem_00AAEC8C);
+        ext_006BA220(base + 0x60, srcPath);
+        ext_006BA220(base + 0x60, mem_00AAEC68);
+        ext_006B9D70(destPathStr);
+        ext_006B9D70(baseNameStr);
+        ext_006B9D70(dirStr);
+        return false;
+    }
+
+    void* dst = mem_009252A8(reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(destPathStr))), mem_00AAB934);
+    if (!dst) {
+        ext_006BA220(base + 0x60, mem_00AAEC6C);
+        ext_006BA220(base + 0x60, reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(destPathStr))));
+        ext_006BA220(base + 0x60, mem_00AAEC68);
+        ext_006B9D70(destPathStr);
+        ext_006B9D70(baseNameStr);
+        ext_006B9D70(dirStr);
+        return false;
+    }
+
+    void* buf = mem_00925208(0x400);
+    for (;;) {
+        size_t n = mem_009252AC(buf, 1, 0x400, src);
+        if (static_cast<int32_t>(n) <= 0) {
+            break;
+        }
+        mem_00925268(buf, 1, n, dst);
+    }
+
+    if (!std::feof(static_cast<std::FILE*>(src))) {
+        ext_006BA220(base + 0x60, mem_00AAEC6C);
+        ext_006BA220(base + 0x60, reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(destPathStr))));
+        ext_006BA220(base + 0x60, mem_00AAEC68);
+        ext_006B9D70(destPathStr);
+        ext_006B9D70(baseNameStr);
+        ext_006B9D70(dirStr);
+        return false;
+    }
+
+    mem_009251D8(buf);
+    mem_00925264(src);
+    mem_00925264(dst);
+
+    ext_006B9D70(destPathStr);
+    ext_006B9D70(baseNameStr);
+    ext_006B9D70(dirStr);
+    return true;
+}
+} // namespace lift_00765E20
