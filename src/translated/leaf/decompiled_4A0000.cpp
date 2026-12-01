@@ -7918,3 +7918,36 @@ void __thiscall fn_004AF060(void* self, void* /*unused stack arg*/, uint32_t whe
     }
 }
 } // namespace lift_004AF060
+
+// [0x004A6BC0]
+namespace lift_004A6BC0 {
+extern void ext_004A5810(void* self, uint8_t flag);
+extern uint32_t __cdecl ext_004E9540(void* vec, uint32_t flags, void* outVec);
+extern void ext_004E9870(void* self, void* outVec, void* p25C, uint32_t mode, void* p1FC, void* p208);
+extern void __cdecl ext_006A5C5C(void* p);
+
+// @name Unknown::dispatchFilteredRange_004A6BC0
+// @class Unknown
+// @summary Stores the inverted flag via ext_004A5810, filters vec into a 4-slot out buffer, forwards to ext_004E9870 with this-relative sub-objects, and calls ext_006A5C5C on outVec[1] when non-zero.
+// @field Unknown +0x04 uint8_t field_0x04
+// @field Unknown +0x1FC uint8_t field_0x1FC
+// @field Unknown +0x208 uint8_t field_0x208
+// @field Unknown +0x25C uint8_t field_0x25C
+extern void fn_004A6BC0(void* self, void* vec, uint32_t flags) {
+    ext_004A5810(self, static_cast<uint8_t>(flags));
+
+    uint32_t outVec[4];
+    outVec[1] = 0;
+    outVec[2] = 0;
+    outVec[3] = 0;
+
+    uint32_t mode = ext_004E9540(vec, flags, outVec);
+
+    char* base = reinterpret_cast<char*>(self);
+    ext_004E9870(base + 0x4, outVec, base + 0x25C, mode, base + 0x1FC, base + 0x208);
+
+    if (outVec[1] != 0) {
+        ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(outVec[1])));
+    }
+}
+} // namespace lift_004A6BC0
