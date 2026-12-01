@@ -2142,3 +2142,46 @@ extern double* __stdcall sub_0076ADB0(double* out, double x, double y, double z,
     return res;
 }
 } // namespace lift_0076ADB0
+
+// [0x00766280]
+namespace lift_00766280 {
+// @name Unknown::buildAndForwardTransform_00766280
+// @class Unknown
+// @summary Builds local helper objects from the target, computes an affine product into a temporary, forwards it into out, and returns out.
+
+extern void* __stdcall ext_007745C0(void* a1, void* a2);
+extern void* __thiscall ext_00714570(void* self);
+extern void* __thiscall ext_006C2720(void* self);
+extern void* __thiscall ext_00717890(void* self, void* out, const void* b);
+extern void* __thiscall ext_00717720(void* self, void* arg);
+extern void __cdecl ext_006D80A0(void);
+extern void __thiscall ext_00715E10(void* self, void* arg);
+
+void* __thiscall fn_00766280(void* self, void* out, void* target) {
+    uint8_t tmpA[0x80];   // esp+0x0c
+    uint8_t objB[0x80];   // esp+0x8c
+    uint8_t objC[0x80];   // esp+0x10c
+    uint8_t objD[0x80];   // esp+0x18c
+    uint8_t objE[0x10];   // esp+0x10 scratch
+
+    ext_007745C0(objB, target);
+    ext_00714570(tmpA);
+
+    void* first = ext_006C2720(target);
+    if (first != nullptr) {
+        void* second = ext_006C2720(target);
+        fn_00766280(self, objC, second);
+        void* r = ext_00717890(objC + 8, objD, objB);
+        ext_00717720(objE, r);
+        ext_006D80A0();   // dtor objD
+        ext_006D80A0();   // dtor objC
+    } else {
+        ext_00717720(objE, objB);
+    }
+
+    ext_00715E10(out, tmpA);
+    ext_006D80A0();       // dtor tmpA
+    ext_006D80A0();       // dtor objB
+    return out;
+}
+} // namespace lift_00766280
