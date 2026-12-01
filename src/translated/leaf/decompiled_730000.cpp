@@ -2565,3 +2565,60 @@ extern int32_t __thiscall fn_007313F0(void* self) {
     return 0;
 }
 } // namespace lift_007313F0
+
+// [0x00732460] sub_00732460 (352 bytes)
+namespace lift_00732460 {
+// Known callee 0x0077FB40: Unknown::setDoubleQuadToOnes (writes four doubles of 1.0 to self, returns self)
+extern void* ext_0077FB40(void* self);
+// Known callee 0x00726770: selectAndClearSubobjectField (stack arg: key)
+extern bool ext_00726770(void* self, uint32_t key);
+// Known callee 0x00726860: Unknown::refreshSubobject_00726860
+extern bool ext_00726860(void* self);
+// Known callee 0x00726BE0: Unknown::readNextDouble_00726BE0
+extern double ext_00726BE0(void* self);
+// Known callee 0x00726840: sub_00726840 (32B)
+extern void ext_00726840(void* self);
+// Known callee 0x007268D0: Unknown::replaceChildSlot_007268D0
+extern void ext_007268D0(void* self);
+// Known callee 0x006BC7D0: sub_006BC7D0 (getter for int32 at +0x6C)
+extern int32_t ext_006BC7D0(void* self);
+// Known callee 0x006E8580: sub_006E8580 (this = int value; 32-byte Color4d block passed on stack by value)
+extern void ext_006E8580(void* self, double c0, double c1, double c2, double c3);
+// Known callee 0x006D80A0: sub_006D80A0 (empty function)
+extern void ext_006D80A0();
+
+// @name Unknown::fillDoublesAndDispatch_00732460
+// @class Unknown
+// @summary Validates the +0xAC subobject chain, reads four doubles from it when the key lookups succeed, and forwards them as a Color4d block.
+// @field Unknown +0xAC void* field_0xAC
+void fn_00732460(void* self, void* other) {
+    // Subobject pointer: *(self + 0xAC) + 4
+    auto subobj = [self]() -> void* {
+        return reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    };
+
+    double buf[4];
+    ext_0077FB40(buf);
+
+    double arr[4] = {};
+
+    if (ext_00726770(subobj(), 0x00AAD4B8u)) {
+        if (ext_00726860(subobj())) {
+            if (ext_00726770(subobj(), 0x00AAD4A4u)) {
+                for (int i = 0; i < 4; ++i) {
+                    arr[i] = ext_00726BE0(subobj());
+                }
+                ext_00726840(subobj());
+            }
+            ext_007268D0(subobj());
+        }
+        ext_00726840(subobj());
+
+        int32_t v = ext_006BC7D0(other);
+        ext_006E8580(reinterpret_cast<void*>(static_cast<intptr_t>(v)),
+                     arr[0], arr[1], arr[2], arr[3]);
+    }
+
+    ext_006D80A0();
+}
+} // namespace lift_00732460
