@@ -7283,3 +7283,26 @@ void __thiscall fn_0059C770(void* self, int32_t targetStage) {
     }
 }
 } // namespace lift_0059C770
+
+// [0x0059C7A0]
+namespace lift_0059C7A0 {
+extern void __thiscall ext_0059C770(void* self, int32_t targetStage);
+extern void __thiscall ext_00661F70(void* self, int32_t targetKey);
+extern void __thiscall ext_0065D110(void* self);
+
+// @name UnknownClass::resetAndRewind_0059C7A0
+// @class UnknownClass
+// @summary Resets stage to 1 then 3, seeks iterator at +0x168 to 1, and invokes sub_0065D110 on +0xfc when stage >= 3.
+// @field UnknownClass +0xf4 int32_t stage
+// @field UnknownClass +0xfc uint8_t field_0xfc
+// @field UnknownClass +0x168 uint8_t field_0x168
+void __thiscall fn_0059C7A0(void* self) {
+    if (lift_field<int32_t>(self, 0xf4) < 3) {
+        return;
+    }
+    ext_0059C770(self, 1);
+    ext_0059C770(self, 3);
+    ext_00661F70(static_cast<uint8_t*>(self) + 0x168, 1);
+    ext_0065D110(static_cast<uint8_t*>(self) + 0xfc);
+}
+} // namespace lift_0059C7A0
