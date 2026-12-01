@@ -5041,3 +5041,92 @@ uint8_t fn_007DE8C0(void* self, int32_t index) {
     return 1;
 }
 } // namespace lift_007DE8C0
+
+// [0x007D5490]
+namespace lift_007D5490 {
+// @name integrateTransformStep
+// @summary Integrates a linear and angular velocity step into a 4x4 transform matrix.
+
+
+extern void fn_006A7250(void);
+extern void fn_006A6EAA(void);
+extern void fn_006A6EB0(void);
+extern void ext_007FC4E0(const float* src, float* dst);
+
+extern const uint32_t mem_0092A278;
+extern const double mem_00993830;
+
+void fn_007D5490(float* dst, float min_val, float dt, const float* linear_vel, const float* angular_vel, const float* src) {
+    float ax = angular_vel[0];
+    float ay = angular_vel[1];
+    float az = angular_vel[2];
+
+    float ax2 = (float)((double)(ax * ax) + (double)(*(const float*)&mem_0092A278));
+    float ax2_ay2 = ax2 + ay * ay;
+    float len_sq = az * az + ax2_ay2;
+    float len = std::sqrt(len_sq);
+
+    if (min_val > dt || len < min_val) {
+        ext_007FC4E0(src, dst);
+        double dt_d = (double)dt;
+        dst[12] = (float)(linear_vel[0] * dt_d + src[12]);
+        dst[13] = (float)(linear_vel[1] * dt_d + src[13]);
+        dst[14] = (float)(linear_vel[2] * dt_d + src[14]);
+        return;
+    }
+
+    dst[12] = linear_vel[0] * dt + src[12];
+    dst[13] = linear_vel[1] * dt + src[13];
+    dst[14] = linear_vel[2] * dt + src[14];
+    dst[15] = 1.0f;
+    dst[3] = 0.0f;
+    dst[7] = 0.0f;
+    dst[11] = 0.0f;
+
+    float theta = len * dt;
+    float inv_len_neg = (float)(mem_00993830 / (double)len);
+    double inv_len_neg_d = (double)inv_len_neg;
+
+    float c = std::cos(theta);
+    float inv_len_sq = (float)(inv_len_neg_d * inv_len_neg_d);
+    float one_minus_c_div_len_sq = (1.0f - c) * inv_len_sq;
+
+    float s = std::sin(theta);
+    float s_neg_div_len = (float)((double)s * inv_len_neg_d);
+
+    float az2 = az * az;
+    float ay2 = ay * ay;
+    float ax2_f = ax * ax;
+
+    float r22 = 1.0f - (ay2 + az2) * one_minus_c_div_len_sq;
+    float r11 = 1.0f - (ax2_f + az2) * one_minus_c_div_len_sq;
+    float r00 = 1.0f - (ax2_f + ay2) * one_minus_c_div_len_sq;
+
+    float xy_term = ax * ay * one_minus_c_div_len_sq;
+    float z_s = az * s_neg_div_len;
+    float r01 = xy_term - z_s;
+    float r10 = xy_term + z_s;
+
+    float xz_term = ax * az * one_minus_c_div_len_sq;
+    float y_s = ay * s_neg_div_len;
+    float r02 = xz_term + y_s;
+    float r20 = xz_term - y_s;
+
+    float yz_term = ay * az * one_minus_c_div_len_sq;
+    float x_s = ax * s_neg_div_len;
+    float r12 = yz_term - x_s;
+    float r21 = yz_term + x_s;
+
+    for (int row = 0; row < 3; ++row) {
+        const float* srow = src + row * 4;
+        float* drow = dst + row * 4;
+        float s0 = srow[0];
+        float s1 = srow[1];
+        float s2 = srow[2];
+
+        drow[0] = (float)(s0 * (double)r22 + s1 * (double)r10 + s2 * (double)r20);
+        drow[1] = (float)(s0 * (double)r01 + s1 * (double)r11 + s2 * (double)r21);
+        drow[2] = (float)(s0 * (double)r02 + s1 * (double)r12 + s2 * (double)r00);
+    }
+}
+} // namespace lift_007D5490
