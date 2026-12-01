@@ -6938,3 +6938,39 @@ void fn_0069C5F0(void* self) {
     *reinterpret_cast<int32_t*>(self8 + 0x94) = *reinterpret_cast<int32_t*>(self8 + 0x98);
 }
 } // namespace lift_0069C5F0
+
+// [0x00694B60] sub_00694B60 (166 bytes)
+namespace lift_00694B60 {
+// Known callee 0x00696440: Eul_FromHMatrix (Convert a 4x4 homogeneous matrix to Euler angles according to the packed axis/frame/parity/repetition order.)
+extern float* ext_00696440(float* out, const float* mat, int order);
+
+// @name EulerAnglesFromHMatrixReordered
+// @summary Copies 9 dwords of a matrix into a stack scratch frame, permutes one copy into the other, calls Eul_FromHMatrix, and stores the 3 resulting Euler angles to out.
+void fn_00694B60(const float* mat, int order, float* out) {
+    // Scratch frame, indexed by byte offset from the frame base divided by 4.
+    // f[8..10]  : output buffer for the callee
+    // f[11..26] : matrix argument for the callee (aliases f[11..18] and f[19..27])
+    float f[28];
+
+    // Two copies of the first 9 dwords of mat.
+    std::memcpy(&f[10], mat, 9 * sizeof(float));
+    std::memcpy(&f[19], mat, 9 * sizeof(float));
+
+    // Permute the second copy into the first copy.
+    f[11] = f[22];
+    f[12] = f[25];
+    f[13] = f[20];
+    f[15] = f[26];
+    f[16] = f[21];
+    f[18] = f[24];
+
+    float* ret = ext_00696440(&f[8], &f[11], order);
+
+    float r0 = ret[0];
+    float r1 = ret[1];
+    float r2 = ret[2];
+    out[0] = r0;
+    out[1] = r1;
+    out[2] = r2;
+}
+} // namespace lift_00694B60
