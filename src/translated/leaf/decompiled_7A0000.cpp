@@ -4070,3 +4070,151 @@ void __thiscall sub_007AD740(void* self, int32_t* outIndex, int32_t /*unused*/, 
     *outIndex = result;
 }
 } // namespace lift_007AD740
+
+// [0x007A1670]
+namespace lift_007A1670 {
+// @name initMeshBuffers
+// @summary Allocates and initializes a 0x48-byte mesh/geometry buffer structure and its vertex/attribute arrays.
+// @field MeshData +0x00 uint8_t field_0x00
+// @field MeshData +0x0B uint8_t field_0x0B
+// @field MeshData +0x22 uint16_t field_0x22
+// @field MeshData +0x24 uint16_t field_0x24
+// @field MeshData +0x28 uint32_t count1
+// @field MeshData +0x2C uint16_t field_0x2C
+// @field MeshData +0x30 void* buf1_28b
+// @field MeshData +0x34 void* buf1_12b
+// @field MeshData +0x38 uint32_t count2
+// @field MeshData +0x3C uint16_t field_0x3C
+// @field MeshData +0x40 void* buf2_28b
+// @field MeshData +0x44 void* buf2_12b
+
+extern void ext_007AA510(uint32_t idx);
+extern void* (*mem_00925208)(size_t);
+extern void (*mem_009251D8)(void*);
+extern void* (*mem_0092522C)(size_t, size_t);
+extern uint8_t mem_00B61219;
+extern uint32_t mem_00997ABC;
+extern uint32_t mem_00997B00[7];
+extern uint32_t mem_00997AD0;
+extern uint32_t mem_00997AD4;
+extern uint32_t mem_00997AD8;
+
+void fn_007A1670(void** pObjPtr, uint32_t count1, uint32_t count2) {
+    uint8_t* obj = static_cast<uint8_t*>(*pObjPtr);
+    if (!obj) {
+        obj = static_cast<uint8_t*>(mem_00925208(0x48));
+        *pObjPtr = obj;
+        if (!obj) {
+            ext_007AA510(1);
+            if (mem_00B61219 == 0) {
+                return;
+            }
+            obj = static_cast<uint8_t*>(*pObjPtr);
+        }
+        lift_field<uint8_t>(obj, 0x00) = 0;
+        lift_field<uint8_t>(obj, 0x0B) = 0;
+        lift_field<uint16_t>(obj, 0x24) = 0;
+        lift_field<uint16_t>(obj, 0x22) = 0;
+        lift_field<uint32_t>(obj, 0x28) = count1;
+        lift_field<uint32_t>(obj, 0x38) = count2;
+        lift_field<void*>(obj, 0x30) = nullptr;
+        lift_field<void*>(obj, 0x34) = nullptr;
+        lift_field<void*>(obj, 0x40) = nullptr;
+        lift_field<void*>(obj, 0x44) = nullptr;
+    }
+
+    if (count1 != 0) {
+        lift_field<uint16_t>(obj, 0x2C) = static_cast<uint16_t>(mem_00997ABC);
+        lift_field<uint32_t>(obj, 0x28) = count1;
+
+        if (lift_field<void*>(obj, 0x30) != nullptr) {
+            mem_009251D8(lift_field<void*>(obj, 0x30));
+            lift_field<void*>(obj, 0x30) = nullptr;
+        }
+        if (lift_field<void*>(obj, 0x34) != nullptr) {
+            mem_009251D8(lift_field<void*>(obj, 0x34));
+            lift_field<void*>(obj, 0x34) = nullptr;
+        }
+
+        void* buf1_28 = mem_0092522C(lift_field<uint32_t>(obj, 0x28), 0x1C);
+        lift_field<void*>(obj, 0x30) = buf1_28;
+        if (!buf1_28) {
+            ext_007AA510(1);
+            if (mem_00B61219 == 0) {
+                return;
+            }
+        }
+
+        uint32_t n1 = lift_field<uint32_t>(obj, 0x28);
+        uint8_t* dst28 = static_cast<uint8_t*>(lift_field<void*>(obj, 0x30));
+        for (uint32_t i = 0; i < n1; ++i) {
+            std::memcpy(dst28 + i * 0x1C, mem_00997B00, 0x1C);
+        }
+
+        void* buf1_12 = mem_0092522C(lift_field<uint32_t>(obj, 0x28), 0x0C);
+        lift_field<void*>(obj, 0x34) = buf1_12;
+        if (!buf1_12) {
+            ext_007AA510(1);
+            if (mem_00B61219 == 0) {
+                return;
+            }
+        }
+
+        n1 = lift_field<uint32_t>(obj, 0x28);
+        uint8_t* dst12 = static_cast<uint8_t*>(lift_field<void*>(obj, 0x34));
+        for (uint32_t i = 0; i < n1; ++i) {
+            uint32_t* elem = reinterpret_cast<uint32_t*>(dst12 + i * 0x0C);
+            elem[0] = mem_00997AD0;
+            elem[1] = mem_00997AD4;
+            elem[2] = mem_00997AD8;
+        }
+    }
+
+    if (count2 != 0) {
+        lift_field<uint16_t>(obj, 0x3C) = static_cast<uint16_t>(mem_00997ABC);
+        lift_field<uint32_t>(obj, 0x38) = count2;
+
+        if (lift_field<void*>(obj, 0x40) != nullptr) {
+            mem_009251D8(lift_field<void*>(obj, 0x40));
+            lift_field<void*>(obj, 0x40) = nullptr;
+        }
+        if (lift_field<void*>(obj, 0x44) != nullptr) {
+            mem_009251D8(lift_field<void*>(obj, 0x44));
+            lift_field<void*>(obj, 0x44) = nullptr;
+        }
+
+        void* buf2_28 = mem_0092522C(lift_field<uint32_t>(obj, 0x38), 0x1C);
+        lift_field<void*>(obj, 0x40) = buf2_28;
+        if (!buf2_28) {
+            ext_007AA510(1);
+            if (mem_00B61219 == 0) {
+                return;
+            }
+        }
+
+        uint32_t n2 = lift_field<uint32_t>(obj, 0x38);
+        uint8_t* dst28 = static_cast<uint8_t*>(lift_field<void*>(obj, 0x40));
+        for (uint32_t i = 0; i < n2; ++i) {
+            std::memcpy(dst28 + i * 0x1C, mem_00997B00, 0x1C);
+        }
+
+        void* buf2_12 = mem_0092522C(lift_field<uint32_t>(obj, 0x38), 0x0C);
+        lift_field<void*>(obj, 0x44) = buf2_12;
+        if (!buf2_12) {
+            ext_007AA510(1);
+            if (mem_00B61219 == 0) {
+                return;
+            }
+        }
+
+        n2 = lift_field<uint32_t>(obj, 0x38);
+        uint8_t* dst12 = static_cast<uint8_t*>(lift_field<void*>(obj, 0x44));
+        for (uint32_t i = 0; i < n2; ++i) {
+            uint32_t* elem = reinterpret_cast<uint32_t*>(dst12 + i * 0x0C);
+            elem[0] = 0x3F800000u;
+            elem[1] = 0x3F800000u;
+            elem[2] = 0x3F800000u;
+        }
+    }
+}
+} // namespace lift_007A1670
