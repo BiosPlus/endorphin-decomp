@@ -4949,3 +4949,237 @@ uint32_t fn_0080CA20(uint8_t* ctx, uint8_t* stream, uint32_t* out) {
     return 0;
 }
 } // namespace lift_0080CA20
+
+// [0x0080D820] sub_0080D820 (751 bytes)
+namespace lift_0080D820 {
+extern uint32_t ext_0085C220();
+extern uint32_t ext_00859DA0();
+extern uint32_t ext_0080CA20(void* ctx, uint32_t stream, uint32_t out);
+extern uint32_t ext_0085C1C0(uint32_t node);
+extern uint32_t ext_0085C170(uint32_t size);
+extern uint32_t ext_0085C130(uint32_t size);
+extern void ext_00859AF0(uint32_t node);
+
+namespace {
+
+// Addresses are kept as 32-bit values, matching the original 32-bit layout.
+inline uint8_t* ptr_of(uint32_t addr) {
+    return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(addr));
+}
+
+inline uint32_t addr_of(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+inline uint32_t& u32(uint32_t base, ptrdiff_t off) {
+    return lift_field<uint32_t>(ptr_of(base), off);
+}
+
+inline uint8_t& u8(uint32_t base, ptrdiff_t off) {
+    return lift_field<uint8_t>(ptr_of(base), off);
+}
+
+template <typename T>
+inline T load_at(uint32_t addr) {
+    T v;
+    std::memcpy(&v, ptr_of(addr), sizeof(T));
+    return v;
+}
+
+// Mode 0: measure pass. Allocates a node for the schema entry, advances the
+// data cursor, and reads the entry's size/reference value.
+int stepMeasure(uint32_t S, uint32_t rec, uint32_t Q) {
+    if (u32(rec, 0x0c) == 0xFFFFFFFFu) {
+        u32(Q, 0x10) |= 2u;
+        return 0x7d1;
+    }
+
+    const uint32_t n = ext_0085C220();
+    if (n == 0) {
+        return 0xc;
+    }
+    u32(n, 0x08) = 0;
+
+    const uint32_t off = u32(rec, 0x30);
+    if (u8(rec, 0x28) == 0) {
+        u32(S, 0x10) += off;
+    } else {
+        const uint32_t v = load_at<uint32_t>(u32(S, 0x10) + off);
+        u32(S, 0x10) = v;
+        if (v == 0) {
+            return 0x7d1;
+        }
+    }
+
+    if (u32(Q, 0x08) != 0) {
+        const uint32_t cnt = u32(Q, 0x0c) + 1u;
+        u32(Q, 0x0c) = cnt;
+        if (cnt >= u32(Q, 0x08)) {
+            u32(Q, 0x0c) = 0;
+            u32(Q, 0x08) = 0;
+            return 0x7d1;
+        }
+        u32(S, 0x10) += u32(rec, 0x38) * cnt;
+    } else if ((u32(rec, 0x04) & 0x2000u) != 0) {
+        const uint32_t sub = u32(u32(S, 0x04), 0x10) + 100u * u32(rec, 0x48);
+        const uint32_t ds = u32(S, 0x00);
+        const uint32_t addr = u32(ds, 0x10) + u32(sub, 0x30);
+        // Width selected by aux (1-based). Indices 0-3 are recovered from the
+        // jump table; indices 4-7 have no recovered handler and leave the value unchanged.
+        switch (u32(sub, 0x34) - 1u) {
+            case 0: u32(Q, 0x08) = load_at<uint8_t>(addr); break;
+            case 1: u32(Q, 0x08) = load_at<uint16_t>(addr); break;
+            case 2:
+            case 3: u32(Q, 0x08) = load_at<uint32_t>(addr); break;
+            default: break;
+        }
+        if (u32(Q, 0x08) == 0) {
+            ext_00859AF0(n);
+            u32(Q, 0x0c) = 0;
+            return 0x7d1;
+        }
+    }
+
+    u32(n, 0x00) = u32(rec, 0x0c);
+    const uint32_t cur = u32(Q, 0x00);
+    if ((u8(Q, 0x10) & 1u) != 0) {
+        if (cur != 0) {
+            u32(cur, 0x20) = n;
+        }
+        u32(n, 0x28) = cur;
+    } else {
+        if (cur != 0) {
+            u32(cur, 0x1c) = n;
+        }
+        u32(n, 0x24) = cur;
+    }
+
+    const uint32_t cnt = u32(Q, 0x0c);
+    u32(Q, 0x00) = n;
+    u32(Q, 0x10) |= 1u;
+    return (cnt < u32(Q, 0x08)) ? 0x7d0 : 0;
+}
+
+// Mode 1: finalize pass. Walks the cursor and recomputes record sizes.
+int stepFinalize(uint32_t Q) {
+    if ((u32(Q, 0x10) & 2u) != 0) {
+        u32(Q, 0x10) &= ~3u;
+        return 0;
+    }
+
+    if ((u32(Q, 0x10) & 1u) != 0) {
+        const uint32_t cur = u32(Q, 0x00);
+        const uint32_t prev = u32(cur, 0x24);
+        u32(prev, 0x1c) = 0;
+        ext_00859AF0(cur);
+        u32(Q, 0x00) = prev;
+        u32(Q, 0x10) &= ~1u;
+        return 0;
+    }
+
+    while (u32(u32(Q, 0x00), 0x24) != 0) {
+        u32(Q, 0x00) = u32(u32(Q, 0x00), 0x24);
+    }
+
+    const uint32_t cur = u32(Q, 0x00);
+    const uint32_t parent = u32(cur, 0x28);
+    if (parent != 0) {
+        u32(Q, 0x00) = parent;
+        u32(parent, 0x0c) = ext_0085C1C0(u32(parent, 0x20));
+        u32(Q, 0x10) &= ~1u;
+        return 0;
+    }
+
+    const uint32_t size = u32(cur, 0x00) & 0x0fffffffu;
+    u32(cur, 0x0c) = ext_0085C1C0(cur);
+    u32(cur, 0x0c) -= ext_0085C170(size);
+    const uint32_t c1 = ext_0085C130(u32(cur, 0x0c));
+    u32(cur, 0x0c) -= c1;
+    const uint32_t c2 = ext_0085C130(u32(cur, 0x0c));
+    if (c2 < c1) {
+        u32(cur, 0x0c) -= 1u;
+    }
+    u32(Q, 0x10) &= ~1u;
+    return 0;
+}
+
+// Mode 2: encode pass. Appends a new node and encodes the schema entry into its payload.
+int stepEncode(void* ctx, uint32_t rec, uint32_t Q) {
+    if (u32(rec, 0x0c) == 0xFFFFFFFFu) {
+        return 0;
+    }
+
+    const uint32_t n = ext_0085C220();
+    if (n == 0) {
+        return 0xc;
+    }
+    u32(n, 0x08) = 0;
+    u32(n, 0x00) = u32(rec, 0x0c);
+
+    const uint32_t cur = u32(Q, 0x00);
+    if ((u8(Q, 0x10) & 1u) != 0) {
+        if (cur != 0) {
+            u32(cur, 0x20) = n;
+        }
+        u32(n, 0x28) = cur;
+        u32(Q, 0x10) &= ~1u;
+    } else {
+        if (cur != 0) {
+            u32(cur, 0x1c) = n;
+        }
+        u32(n, 0x24) = cur;
+    }
+    u32(Q, 0x00) = n;
+
+    const uint32_t stream = ext_00859DA0();
+    u32(n, 0x04) = stream;
+    if (stream == 0) {
+        return 0xc;
+    }
+
+    return static_cast<int>(ext_0080CA20(ctx, stream, n + 0x0cu));
+}
+
+} // namespace
+
+// @name EncodeCtx::visitSchemaNode_0080D820
+// @class EncodeCtx
+// @summary Visit callback for schema-tree encoding: mode 0 measures and advances the cursor, mode 1 finalizes record sizes, mode 2 links a new node and encodes its schema entry.
+// @field EncodeCtx +0x00 uint32_t field_0x00
+// @field EncodeCtx +0x04 SchemaTable* schema
+// @field EncodeCtx +0x08 uint32_t entryIndex
+// @field EncodeCtx +0x10 uint32_t dataBase
+// @field EncodeCtx +0x14 uint32_t cursor
+// @field SchemaTable +0x10 uint8_t* entries
+// @field SchemaEntry +0x04 uint32_t flags
+// @field SchemaEntry +0x0c uint32_t field_0x0c
+// @field SchemaEntry +0x28 uint8_t chainHops
+// @field SchemaEntry +0x30 uint32_t dataOffset
+// @field SchemaEntry +0x34 uint32_t aux
+// @field SchemaEntry +0x38 uint32_t byteCount
+// @field SchemaEntry +0x48 uint32_t field_0x48
+// @field EncodeCursor +0x00 uint32_t current
+// @field EncodeCursor +0x08 uint32_t count
+// @field EncodeCursor +0x0c uint32_t index
+// @field EncodeCursor +0x10 uint32_t flags
+// @field Node +0x00 uint32_t field_0x00
+// @field Node +0x04 uint32_t field_0x04
+// @field Node +0x08 uint32_t field_0x08
+// @field Node +0x0c uint32_t field_0x0c
+// @field Node +0x1c uint32_t next
+// @field Node +0x20 uint32_t child
+// @field Node +0x24 uint32_t field_0x24
+// @field Node +0x28 uint32_t field_0x28
+int fn_0080D820(int mode, void* ctx) {
+    const uint32_t S = addr_of(ctx);
+    const uint32_t rec = u32(u32(S, 0x04), 0x10) + 100u * u32(S, 0x08);
+    const uint32_t Q = u32(S, 0x14);
+
+    switch (mode) {
+        case 0: return stepMeasure(S, rec, Q);
+        case 1: return stepFinalize(Q);
+        case 2: return stepEncode(ctx, rec, Q);
+        default: return static_cast<int>(S);
+    }
+}
+} // namespace lift_0080D820

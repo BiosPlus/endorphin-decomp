@@ -8,6 +8,6 @@
 // Recovered field layout for SchemaTable:
 namespace lifted_layout {
 struct SchemaTable_Fields {
-    // +0x10  uint8_t*                 entries  (evidence: 0x0080CA20)
+    // +0x10  uint8_t*                 entries  (evidence: 0x0080CA20, 0x0080D820)
 };
 } // namespace lifted_layout

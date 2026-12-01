@@ -9,12 +9,14 @@
 namespace lifted_layout {
 struct SchemaEntry_Fields {
     // +0x0   uint8_t                  kind  (evidence: 0x0080CA20)
-    // +0x4   uint32_t                 flags  (evidence: 0x0080CA20)
-    // +0x28  uint8_t                  chainHops  (evidence: 0x0080CA20)
+    // +0x4   uint32_t                 flags  (evidence: 0x0080CA20, 0x0080D820)
+    // +0xC   uint32_t                 field_0x0c  (evidence: 0x0080D820)
+    // +0x28  uint8_t                  chainHops  (evidence: 0x0080CA20, 0x0080D820)
     // +0x2C  uint32_t                 elemSize  (evidence: 0x0080CA20)
-    // +0x30  uint32_t                 dataOffset  (evidence: 0x0080CA20)
-    // +0x34  uint32_t                 aux  (evidence: 0x0080CA20)
-    // +0x38  uint32_t                 byteCount  (evidence: 0x0080CA20)
+    // +0x30  uint32_t                 dataOffset  (evidence: 0x0080CA20, 0x0080D820)
+    // +0x34  uint32_t                 aux  (evidence: 0x0080CA20, 0x0080D820)
+    // +0x38  uint32_t                 byteCount  (evidence: 0x0080CA20, 0x0080D820)
+    // +0x48  uint32_t                 field_0x48  (evidence: 0x0080D820)
     // +0x4C  uint32_t                 refIndex  (evidence: 0x0080CA20)
 };
 } // namespace lifted_layout

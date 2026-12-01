@@ -8,8 +8,10 @@
 // Recovered field layout for EncodeCtx:
 namespace lifted_layout {
 struct EncodeCtx_Fields {
-    // +0x4   SchemaTable*             schema  (evidence: 0x0080CA20)
-    // +0x8   uint32_t                 entryIndex  (evidence: 0x0080CA20)
-    // +0x10  uint32_t                 dataBase  (evidence: 0x0080CA20)
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x0080D820)
+    // +0x4   SchemaTable*             schema  (evidence: 0x0080CA20, 0x0080D820)
+    // +0x8   uint32_t                 entryIndex  (evidence: 0x0080CA20, 0x0080D820)
+    // +0x10  uint32_t                 dataBase  (evidence: 0x0080CA20, 0x0080D820)
+    // +0x14  uint32_t                 cursor  (evidence: 0x0080D820)
 };
 } // namespace lifted_layout
