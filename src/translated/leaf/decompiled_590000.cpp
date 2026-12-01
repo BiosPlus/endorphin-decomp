@@ -7049,3 +7049,60 @@ void fn_0059AE40(void* self, void* owner, const char* name) {
     }
 }
 } // namespace lift_0059AE40
+
+// [0x00596F00]
+namespace lift_00596F00 {
+// @name Unknown::forwardAndDrainPendingRange_00596F00
+// @class Unknown
+// @summary Forwards +0x26C + 0x1B0 to the sub-object at +0xF8, walks the pending pointer range backwards invoking ext_005A3660 on each entry with this+0x168, and sets +0xF4 to 4.
+// @field Unknown +0xf4 uint32_t state_0xf4
+// @field Unknown +0xf8 void* subobject_0xf8
+// @field Unknown +0x168 uint8_t field_0x168
+// @field Unknown +0x23c uint32_t pending_begin
+// @field Unknown +0x240 uint32_t pending_end
+// @field Unknown +0x26c uint32_t field_0x26c
+
+
+extern void __thiscall ext_00642660(void* self, uint32_t arg0);
+extern void __thiscall ext_005A3660(void* self, uint32_t arg0);
+
+extern void (*mem_00925134)(void);
+
+void __thiscall fn_00596F00(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    uint32_t arg = lift_field<uint32_t>(self, 0x26c) + 0x1b0u;
+    void* sub = lift_field<void*>(self, 0xf8);
+    ext_00642660(sub, arg);
+
+    uint32_t esi = lift_field<uint32_t>(self, 0x240);
+    if (lift_field<uint32_t>(self, 0x23c) > esi) {
+        mem_00925134();
+    }
+
+    for (;;) {
+        uint32_t begin = lift_field<uint32_t>(self, 0x23c);
+        if (begin > lift_field<uint32_t>(self, 0x240)) {
+            mem_00925134();
+        }
+        if (esi == begin) {
+            break;
+        }
+        if (esi <= begin) {
+            mem_00925134();
+        }
+        uint32_t slot = esi - 4u;
+        if (slot >= lift_field<uint32_t>(self, 0x240)) {
+            mem_00925134();
+        }
+        void* elem = *reinterpret_cast<void**>(static_cast<uintptr_t>(slot));
+        ext_005A3660(elem, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x168)));
+        if (esi <= lift_field<uint32_t>(self, 0x23c)) {
+            mem_00925134();
+        }
+        esi = slot;
+    }
+
+    lift_field<uint32_t>(self, 0xf4) = 4u;
+}
+} // namespace lift_00596F00
