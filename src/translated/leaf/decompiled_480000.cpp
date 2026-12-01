@@ -9018,3 +9018,95 @@ void __thiscall fn_00485A10(void* self) {
     vecA[0] = vecA[1] = vecA[2] = 0;
 }
 } // namespace lift_00485A10
+
+// [0x004817E0] sub_004817E0 (631 bytes)
+namespace lift_004817E0 {
+// Known callee 0x00480CE0: sub_00480CE0 (identical-shape clone of PivotNinther_0043B720).
+// Caller pushes four values: out, first, last, ctx. Element objects are compared inline by
+// two signed int32 keys at +0x98 (primary) and +0x9c (secondary); no comparator call.
+extern void ext_00480CE0(void** first, void** second, void** last, void* ctx);
+
+// @name partitionByNintherPivot_004817E0
+// @summary Three-way partition of [first,last) around a ninther pivot (middle element); writes the equal-to-pivot range [begin,end) to out[0], out[1].
+// @field Unknown +0x98 int32_t field_0x98
+// @field Unknown +0x9c int32_t field_0x9c
+static bool elemLess(void* x, void* y) {
+    int32_t xk = *reinterpret_cast<int32_t*>(static_cast<char*>(x) + 0x98);
+    int32_t yk = *reinterpret_cast<int32_t*>(static_cast<char*>(y) + 0x98);
+    if (xk != yk) return xk < yk;
+    int32_t xs = *reinterpret_cast<int32_t*>(static_cast<char*>(x) + 0x9c);
+    int32_t ys = *reinterpret_cast<int32_t*>(static_cast<char*>(y) + 0x9c);
+    return xs > ys;
+}
+
+void fn_004817E0(void*** out, void** first, void** last, void* ctx) {
+    // P: pivot (middle), Q: end of equal run, I: upward scan, J: downward scan bound.
+    void** P = first + (last - first) / 2;
+    ext_00480CE0(first, P, last - 1, ctx);
+    void** Q = P + 1;
+
+    // Extend equal run [P, Q) leftward.
+    if (first < P) {
+        do {
+            if (elemLess(P[-1], *P)) break;
+            if (elemLess(*P, P[-1])) break;
+            --P;
+        } while (first < P);
+    }
+
+    // Extend equal run rightward.
+    if (Q < last) {
+        do {
+            if (elemLess(*Q, *P)) break;
+            if (elemLess(*P, *Q)) break;
+            ++Q;
+        } while (Q < last);
+    }
+
+    void** I = Q;
+    void** J = P;
+
+    for (;;) {
+        // Scan I upward: skip greater, stop on less, swap equal into the run.
+        while (I < last) {
+            if (elemLess(*P, *I)) { ++I; continue; }
+            if (elemLess(*I, *P)) break;
+            std::swap(*Q, *I);
+            ++Q;
+            ++I;
+        }
+
+        // Scan J downward: skip less, stop on greater, swap equal into the run.
+        while (first < J) {
+            if (elemLess(J[-1], *P)) { --J; continue; }
+            if (elemLess(*P, J[-1])) break;
+            std::swap(P[-1], J[-1]);
+            --P;
+            --J;
+        }
+
+        if (J != first) {
+            --J;
+            if (I != last) {
+                std::swap(*I, *J);
+                ++I;
+            } else {
+                --P;
+                if (J != P) std::swap(*J, *P);
+                --Q;
+                std::swap(*P, *Q);
+            }
+        } else {
+            if (I == last) break;
+            if (Q != I) std::swap(*P, *Q);
+            ++Q;
+            std::swap(*P, *I);
+            ++P;
+            ++I;
+        }
+    }
+
+    out[0] = P;
+    out[1] = Q;
+}
+} // namespace lift_004817E0
