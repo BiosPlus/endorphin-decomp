@@ -5393,3 +5393,125 @@ int32_t fn_0085FF80(const uint8_t* mode_ptr, uint8_t* out_info, int32_t retry_on
     return result;
 }
 } // namespace lift_0085FF80
+
+// [0x0085C6E0]
+namespace lift_0085C6E0 {
+extern uint32_t __stdcall ext_0085C430(uint32_t index);
+extern uint32_t mem_009241D4;
+extern uint32_t mem_009241D8;
+extern uint32_t mem_009241DC;
+extern uint32_t mem_00924204;
+extern uint32_t mem_00924210;
+extern uint32_t mem_00924214;
+
+// @name GetDeviceInterfacePath
+// @summary Loads setupapi.dll dynamically to query a device interface path by index and copy it to the caller's buffer.
+uint32_t __stdcall fn_0085C6E0(uint32_t index, uint32_t member_index, char* out_path, uint32_t* out_path_size) {
+    using fn_load_library_t = uint32_t (__stdcall*)(const char*);
+    using fn_free_library_t = int32_t (__stdcall*)(uint32_t);
+    using fn_get_proc_address_t = uint32_t (__stdcall*)(uint32_t, const char*);
+    using fn_get_last_error_t = uint32_t (__stdcall*)();
+    using fn_local_alloc_t = void* (__stdcall*)(uint32_t, uint32_t);
+    using fn_local_free_t = uint32_t (__stdcall*)(void*);
+
+    using fn_get_class_devs_t = uint32_t (__stdcall*)(uint32_t, uint32_t, uint32_t, uint32_t);
+    using fn_enum_interfaces_t = int32_t (__stdcall*)(uint32_t, uint32_t, uint32_t, uint32_t, void*);
+    using fn_get_interface_detail_t = int32_t (__stdcall*)(uint32_t, void*, void*, uint32_t, uint32_t*, uint32_t);
+    using fn_destroy_dev_info_t = int32_t (__stdcall*)(uint32_t);
+
+    auto LoadLibraryA_fn = reinterpret_cast<fn_load_library_t>(static_cast<uintptr_t>(mem_009241D4));
+    auto GetProcAddress_fn = reinterpret_cast<fn_get_proc_address_t>(static_cast<uintptr_t>(mem_009241D8));
+    auto FreeLibrary_fn = reinterpret_cast<fn_free_library_t>(static_cast<uintptr_t>(mem_009241DC));
+    auto GetLastError_fn = reinterpret_cast<fn_get_last_error_t>(static_cast<uintptr_t>(mem_00924204));
+    auto LocalFree_fn = reinterpret_cast<fn_local_free_t>(static_cast<uintptr_t>(mem_00924210));
+    auto LocalAlloc_fn = reinterpret_cast<fn_local_alloc_t>(static_cast<uintptr_t>(mem_00924214));
+
+    uint32_t guid_ref = ext_0085C430(index);
+    if (guid_ref == 0) {
+        return 7;
+    }
+
+    uint32_t h_module = LoadLibraryA_fn(reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00AB9088)));
+    if (h_module == 0) {
+        FreeLibrary_fn(0);
+        return 2;
+    }
+
+    auto proc_get_class_devs = reinterpret_cast<fn_get_class_devs_t>(
+        static_cast<uintptr_t>(GetProcAddress_fn(h_module, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00AB9098)))));
+    if (!proc_get_class_devs) {
+        FreeLibrary_fn(h_module);
+        return 3;
+    }
+
+    auto proc_enum_interfaces = reinterpret_cast<fn_enum_interfaces_t>(
+        static_cast<uintptr_t>(GetProcAddress_fn(h_module, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00AB90B0)))));
+    if (!proc_enum_interfaces) {
+        FreeLibrary_fn(h_module);
+        return 3;
+    }
+
+    auto proc_get_interface_detail = reinterpret_cast<fn_get_interface_detail_t>(
+        static_cast<uintptr_t>(GetProcAddress_fn(h_module, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00AB90CC)))));
+    if (!proc_get_interface_detail) {
+        FreeLibrary_fn(h_module);
+        return 3;
+    }
+
+    auto proc_destroy_dev_info = reinterpret_cast<fn_destroy_dev_info_t>(
+        static_cast<uintptr_t>(GetProcAddress_fn(h_module, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00AB90F0)))));
+    if (!proc_destroy_dev_info) {
+        FreeLibrary_fn(h_module);
+        return 3;
+    }
+
+    uint32_t dev_info = proc_get_class_devs(guid_ref, 0, 0, 0x12);
+    if (dev_info == 0xFFFFFFFFu) {
+        FreeLibrary_fn(h_module);
+        return 4;
+    }
+
+    uint32_t iface_data[7] = {};
+    iface_data[0] = 0x1C;
+    if (!proc_enum_interfaces(dev_info, 0, guid_ref, member_index, iface_data)) {
+        uint32_t err = GetLastError_fn();
+        proc_destroy_dev_info(dev_info);
+        LocalFree_fn(nullptr);
+        return (err == 0x103u) ? 5u : 4u;
+    }
+
+    uint32_t required_size = 0;
+    proc_get_interface_detail(dev_info, iface_data, nullptr, 0, &required_size, 0);
+
+    void* detail_buf = LocalAlloc_fn(0x40, required_size);
+    if (!detail_buf) {
+        proc_destroy_dev_info(dev_info);
+        FreeLibrary_fn(h_module);
+        return 4;
+    }
+
+    *reinterpret_cast<uint32_t*>(detail_buf) = 5;
+    if (!proc_get_interface_detail(dev_info, iface_data, detail_buf, required_size, &required_size, 0)) {
+        proc_destroy_dev_info(dev_info);
+        LocalFree_fn(detail_buf);
+        FreeLibrary_fn(h_module);
+        return 4;
+    }
+
+    const char* device_path = reinterpret_cast<const char*>(detail_buf) + 4;
+    uint32_t path_len_with_nul = static_cast<uint32_t>(std::strlen(device_path) + 1);
+    if (path_len_with_nul > *out_path_size) {
+        *out_path_size = path_len_with_nul;
+        proc_destroy_dev_info(dev_info);
+        LocalFree_fn(detail_buf);
+        return 6;
+    }
+
+    *out_path_size = path_len_with_nul;
+    std::memcpy(out_path, device_path, path_len_with_nul);
+    proc_destroy_dev_info(dev_info);
+    LocalFree_fn(detail_buf);
+    FreeLibrary_fn(h_module);
+    return 0;
+}
+} // namespace lift_0085C6E0
