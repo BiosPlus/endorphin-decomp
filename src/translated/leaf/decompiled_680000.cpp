@@ -7948,3 +7948,131 @@ void __thiscall fn_00682590(void* self) {
     }
 }
 } // namespace lift_00682590
+
+// [0x00686830] sub_00686830 (812 bytes)
+namespace lift_00686830 {
+extern void* ext_0049BD50(void* self, const void* src);
+extern void ext_00405FB0(void* self);
+extern int32_t ext_00682E20(void* self);
+extern void* ext_00682E50(uint32_t count);
+extern void* ext_00685DA0(void* srcBegin, void* srcEnd, void* dstBegin);
+extern void* ext_00686740(void* base, uint32_t index, const void* arg2);
+extern void ext_00686710(void* begin, void* end);
+extern void ext_006A5C5C(void* buffer);
+extern void* ext_00686800(void* self, const void* first, const void* last, void* out);
+extern void ext_00686180(void* first, void* last, const void* src);
+extern uint32_t ext_00686780(void* begin, void* end, void* dstEnd);
+extern void ext_00682FD0(void* self);
+
+namespace {
+constexpr uint32_t kElemSize = 0x94;
+constexpr uint32_t kMaxElements = 0x1BACF91;
+
+// Signed element count of [first, last) in 0x94-byte records (truncating).
+inline int32_t elemsBetween(const uint8_t* first, const uint8_t* last) {
+    return static_cast<int32_t>((last - first) / static_cast<ptrdiff_t>(kElemSize));
+}
+
+// Element count with the original's null-begin shortcut.
+inline int32_t countBetween(const uint8_t* first, const uint8_t* last) {
+    if (first == nullptr) {
+        return 0;
+    }
+    return elemsBetween(first, last);
+}
+
+inline uint8_t* advanceElems(uint8_t* p, ptrdiff_t n) {
+    return p + n * static_cast<ptrdiff_t>(kElemSize);
+}
+} // namespace
+
+// @name Unknown::insertCountCopies_00686830
+// @class Unknown
+// @summary Inserts count copies of a 0x94-byte record (uint32 key + 0x90-byte subobject) at pos in the vector at self (begin +0x04, end +0x08, capacity end +0x0C); reallocates when needed and throws on overflow.
+// @field Unknown +0x04 uint8_t* field_0x04
+// @field Unknown +0x08 uint8_t* field_0x08
+// @field Unknown +0x0C uint8_t* field_0x0c
+void fn_00686830(void* self, void* sret_unused, void* pos, uint32_t count, const void* value) {
+    (void)sret_unused;
+
+    auto* base = static_cast<uint8_t*>(self);
+    uint8_t*& begin = *reinterpret_cast<uint8_t**>(base + 0x04);
+    uint8_t*& end = *reinterpret_cast<uint8_t**>(base + 0x08);
+    uint8_t*& cap = *reinterpret_cast<uint8_t**>(base + 0x0C);
+
+    // Local copy of the source record (ebp-0xb0 key, ebp-0xac subobject); the
+    // subobject is destroyed on every exit path.
+    struct TempRecord {
+        uint32_t key;
+        uint8_t sub[0x90];
+        ~TempRecord() { ext_00682FD0(sub); }
+    } tmp;
+    tmp.key = *static_cast<const uint32_t*>(value);
+    ext_0049BD50(tmp.sub, static_cast<const uint8_t*>(value) + 4);
+
+    if (count == 0) {
+        return;
+    }
+
+    uint8_t* const posPtr = static_cast<uint8_t*>(pos);
+    uint8_t* const oldBegin = begin;
+    uint8_t* const oldEnd = end;
+    const uint32_t oldSize = static_cast<uint32_t>(countBetween(oldBegin, oldEnd));
+
+    if (kMaxElements - oldSize < count) {
+        ext_00405FB0(self);
+    }
+
+    const uint32_t capCount = static_cast<uint32_t>(countBetween(oldBegin, cap));
+
+    if (capCount >= oldSize + count) {
+        // Enough capacity: shift elements in place.
+        const uint32_t elemsAfter = static_cast<uint32_t>(elemsBetween(posPtr, oldEnd));
+        if (elemsAfter >= count) {
+            uint8_t* const tailStart = advanceElems(oldEnd, -static_cast<ptrdiff_t>(count));
+            end = static_cast<uint8_t*>(ext_00686800(self, tailStart, oldEnd, oldEnd));
+            ext_00686780(posPtr, tailStart, oldEnd);
+            ext_00686180(posPtr, advanceElems(posPtr, static_cast<ptrdiff_t>(count)), &tmp);
+        } else {
+            const uint32_t extra = count - elemsAfter;
+            ext_00686800(self, posPtr, oldEnd, advanceElems(posPtr, static_cast<ptrdiff_t>(count)));
+            ext_00686740(oldEnd, extra, &tmp);
+            end = advanceElems(oldEnd, static_cast<ptrdiff_t>(count));
+            ext_00686180(posPtr, oldEnd, &tmp);
+        }
+        return;
+    }
+
+    // Reallocate: grow by 1.5x when that fits, otherwise use the scaled
+    // heuristic plus count.
+    uint32_t newCap = ((kMaxElements - capCount / 2) < capCount) ? 0u : capCount + capCount / 2;
+    if (newCap < oldSize + count) {
+        newCap = static_cast<uint32_t>(ext_00682E20(self)) + count;
+    }
+
+    uint8_t* const newBuf = static_cast<uint8_t*>(ext_00682E50(newCap));
+    uint8_t* constructedEnd = newBuf;
+    try {
+        uint8_t* dst = static_cast<uint8_t*>(ext_00685DA0(oldBegin, posPtr, newBuf));
+        constructedEnd = dst;
+        dst = static_cast<uint8_t*>(ext_00686740(dst, count, &tmp));
+        constructedEnd = dst;
+        dst = static_cast<uint8_t*>(ext_00685DA0(posPtr, oldEnd, dst));
+        constructedEnd = dst;
+    } catch (...) {
+        ext_00686710(newBuf, constructedEnd);
+        ext_006A5C5C(newBuf);
+        throw;
+    }
+
+    if (oldBegin != nullptr) {
+        ext_00686710(oldBegin, oldEnd);
+        ext_006A5C5C(oldBegin);
+    }
+
+    const uint32_t newSize = oldSize + count;
+    begin = newBuf;
+    end = advanceElems(newBuf, static_cast<ptrdiff_t>(newSize));
+    cap = advanceElems(newBuf, static_cast<ptrdiff_t>(newCap));
+}
+} // namespace lift_00686830
