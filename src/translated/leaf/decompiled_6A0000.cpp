@@ -6930,3 +6930,268 @@ void __thiscall fn_006A9C60(void* self) {
     ext_006A5EBA(paintDC);
 }
 } // namespace lift_006A9C60
+
+// [0x006AB800]
+namespace lift_006AB800 {
+// @name PropertyGrid::OnMouseMove
+// @class PropertyGrid
+// @summary Handles mouse movement for splitter dragging, button hover states, and in-place item tooltips.
+// @field PropertyGrid +0x20 void* hWnd
+// @field PropertyGrid +0x54 uint8_t field_0x54
+// @field PropertyGrid +0xdc uint8_t field_0xdc
+// @field PropertyGrid +0xe4 int32_t field_0xe4
+// @field PropertyGrid +0xe8 int16_t field_0xe8
+// @field PropertyGrid +0xec int32_t field_0xec
+// @field PropertyGrid +0xf4 uint8_t field_0xf4
+// @field PropertyGrid +0xf8 int32_t field_0xf8
+// @field PropertyGrid +0xfc uint8_t field_0xfc
+// @field PropertyGrid +0x100 uint32_t field_0x100
+// @field PropertyGrid +0x128 void* field_0x128
+// @field PropertyGrid +0x15c uint8_t field_0x15c
+// @field PropertyGrid +0x160 int32_t field_0x160
+// @field PropertyGrid +0x164 int32_t field_0x164
+// @field PropertyGrid +0x168 uint8_t field_0x168
+// @field PropertyGrid +0x169 uint8_t field_0x169
+// @field PropertyGrid +0x174 void* field_0x174
+
+struct PG_RECT {
+    int32_t left;
+    int32_t top;
+    int32_t right;
+    int32_t bottom;
+};
+
+struct PG_POINT {
+    int32_t x;
+    int32_t y;
+};
+
+struct PG_SIZE {
+    int32_t cx;
+    int32_t cy;
+};
+
+struct PG_TOOLINFOA {
+    uint32_t cbSize;
+    uint32_t uFlags;
+    void* hwnd;
+    uint32_t uId;
+    PG_RECT rect;
+    void* hinst;
+    char* lpszText;
+    uint32_t lParam;
+};
+
+    extern uint32_t mem_0092566C; // USER32!GetClientRect
+    extern uint32_t mem_00925688; // USER32!InvalidateRect
+    extern uint32_t mem_009256CC; // USER32!IsWindowVisible
+    extern uint32_t mem_0092563C; // USER32!GetSystemMetrics
+    extern uint32_t mem_00925668; // USER32!RedrawWindow
+    extern uint32_t mem_00925628; // USER32!PtInRect
+    extern uint32_t mem_00925694; // USER32!SendMessageA
+    extern uint32_t mem_00925630; // USER32!ClientToScreen
+    extern uint32_t mem_00924300; // MFC80!ord_876
+    extern uint32_t mem_009242F4; // MFC80!ord_578
+
+    void __thiscall ext_006AB410(void* self, int32_t w, int32_t h);
+    void __thiscall ext_006AA920(void* self, void* arg);
+    void* __thiscall ext_006AA1B0(void* self, PG_POINT* pt);
+    void* __cdecl ext_006AEC60(void);
+    int __thiscall ext_006A63BE(void* self, void* cls);
+    uint8_t __thiscall ext_006ACFA0(void* self);
+    PG_RECT* __thiscall ext_006ACE20(void* self, PG_RECT* out);
+    PG_RECT* __thiscall ext_006ACF10(void* self, PG_RECT* out, int32_t a2, int32_t a3, int32_t a4, int32_t a5);
+    void* __thiscall ext_006B4440(void* self);
+    void* __thiscall ext_00407830(void* self);
+    int __thiscall ext_0042EA50(void* self, void* dc);
+    int __cdecl ext_006B3280(const int32_t* pt, void* lprcDst);
+    void __thiscall ext_006A67CC(void* self, PG_RECT* rect);
+    void __thiscall ext_00872790(void* self, const char* text, void* wnd, void* hWnd);
+    uint32_t __thiscall ext_006A8160(void* self, uint32_t lParam);
+    int32_t* __thiscall ext_004077E0(void* self, PG_SIZE* out_size, void* str);
+    void __thiscall ext_006A5EA8(void* self);
+
+void __thiscall fn_006AB800(void* self, uint32_t nFlags, PG_POINT pt) {
+    (void)nFlags;
+    typedef int (__stdcall *GetClientRect_t)(void*, PG_RECT*);
+    typedef int (__stdcall *InvalidateRect_t)(void*, const PG_RECT*, int);
+    typedef int (__stdcall *IsWindowVisible_t)(void*);
+    typedef int (__stdcall *GetSystemMetrics_t)(int);
+    typedef int (__stdcall *RedrawWindow_t)(void*, const PG_RECT*, void*, uint32_t);
+    typedef int (__stdcall *PtInRect_t)(const PG_RECT*, PG_POINT);
+    typedef int32_t (__stdcall *SendMessageA_t)(void*, uint32_t, uint32_t, int32_t);
+    typedef int (__stdcall *ClientToScreen_t)(void*, PG_POINT*);
+    typedef const char* (__thiscall *GetString_t)(void*);
+    typedef void (__thiscall *CStringDtor_t)(void*);
+
+    auto fnGetClientRect = (GetClientRect_t)mem_0092566C;
+    auto fnInvalidateRect = (InvalidateRect_t)mem_00925688;
+    auto fnIsWindowVisible = (IsWindowVisible_t)mem_009256CC;
+    auto fnGetSystemMetrics = (GetSystemMetrics_t)mem_0092563C;
+    auto fnRedrawWindow = (RedrawWindow_t)mem_00925668;
+    auto fnPtInRect = (PtInRect_t)mem_00925628;
+    auto fnSendMessageA = (SendMessageA_t)mem_00925694;
+    auto fnClientToScreen = (ClientToScreen_t)mem_00925630;
+    auto fnGetString = (GetString_t)mem_00924300;
+    auto fnCStringDtor = (CStringDtor_t)mem_009242F4;
+
+    if (lift_field<uint8_t>(self, 0x15c) != 0) {
+        PG_RECT rect;
+        fnGetClientRect(lift_field<void*>(self, 0x20), &rect);
+        int32_t old_val = lift_field<int32_t>(self, 0xf8);
+        int32_t new_val = (lift_field<int32_t>(self, 0x164) - pt.y) + old_val;
+        if (new_val < 0x14) {
+            new_val = 0x14;
+        }
+        lift_field<int32_t>(self, 0xf8) = new_val;
+        int32_t offset = lift_field<uint8_t>(self, 0xfc) ? 0x1c : 0;
+        int32_t max_h = (rect.bottom - offset - rect.top) - 0x14;
+        if (lift_field<int32_t>(self, 0xf8) > max_h) {
+            lift_field<int32_t>(self, 0xf8) = max_h;
+        }
+        if (lift_field<int32_t>(self, 0xf8) != old_val) {
+            lift_field<int32_t>(self, 0x164) = pt.y;
+            lift_field<int32_t>(self, 0x160) = pt.x;
+            fnInvalidateRect(lift_field<void*>(self, 0x20), nullptr, 1);
+            ext_006AB410(self, rect.right - rect.left, rect.bottom - rect.top);
+        }
+        ext_006A5EA8(self);
+        return;
+    }
+
+    if (lift_field<uint8_t>(self, 0xf4) != 0) {
+        PG_RECT rect;
+        fnGetClientRect(lift_field<void*>(self, 0x20), &rect);
+        int32_t x = pt.x;
+        int32_t min_x = lift_field<int32_t>(self, 0xe4) + 0x14;
+        if (x < min_x) {
+            x = min_x;
+        } else {
+            int32_t max_x = (rect.right - rect.left) - 0x14;
+            if (lift_field<uint32_t>(self, 0x128) != 0 && fnIsWindowVisible(lift_field<void*>(self, 0x128))) {
+                max_x -= fnGetSystemMetrics(2);
+            }
+            if (x > max_x) {
+                x = max_x;
+            }
+        }
+        int32_t new_ec = x - lift_field<int32_t>(self, 0xe4);
+        if (lift_field<int32_t>(self, 0xec) != new_ec) {
+            lift_field<int32_t>(self, 0xec) = new_ec;
+            fnRedrawWindow(lift_field<void*>(self, 0x20), nullptr, nullptr, 0x105);
+            if (lift_field<uint32_t>(self, 0x100) != 0) {
+                ext_006AA920(self, (char*)self + 0x54);
+            }
+        }
+        ext_006A5EA8(self);
+        return;
+    }
+
+    if (lift_field<uint8_t>(self, 0xfc) != 0) {
+        PG_RECT r1 = { 3, 2, 0x1a, 0x18 };
+        if (fnPtInRect(&r1, pt)) {
+            if (lift_field<uint8_t>(self, 0x168) == 0) {
+                lift_field<uint8_t>(self, 0x168) = 1;
+                fnInvalidateRect(lift_field<void*>(self, 0x20), &r1, 0);
+            }
+        } else if (lift_field<uint8_t>(self, 0x168) != 0) {
+            lift_field<uint8_t>(self, 0x168) = 0;
+            fnInvalidateRect(lift_field<void*>(self, 0x20), &r1, 0);
+        }
+
+        PG_RECT r2 = { 0x1d, 2, 0x34, 0x18 };
+        if (fnPtInRect(&r2, pt)) {
+            if (lift_field<uint8_t>(self, 0x169) == 0) {
+                lift_field<uint8_t>(self, 0x169) = 1;
+                fnInvalidateRect(lift_field<void*>(self, 0x20), &r2, 0);
+            }
+        } else if (lift_field<uint8_t>(self, 0x169) != 0) {
+            lift_field<uint8_t>(self, 0x169) = 0;
+            fnInvalidateRect(lift_field<void*>(self, 0x20), &r2, 0);
+        }
+    }
+
+    void* tooltip = lift_field<void*>(self, 0x174);
+    if (tooltip != nullptr) {
+        PG_TOOLINFOA ti;
+        ti.cbSize = 0x2c;
+        ti.hwnd = lift_field<void*>(self, 0x20);
+        ti.uId = (uint32_t)(uintptr_t)lift_field<void*>(self, 0x20);
+        fnSendMessageA(lift_field<void*>(tooltip, 0x20), 0x411, 0, (int32_t)(uintptr_t)&ti);
+
+        void* item = ext_006AA1B0(self, &pt);
+        if (item != nullptr &&
+            ext_006A63BE(item, ext_006AEC60()) == 0 &&
+            ext_006ACFA0(item) == 0) {
+            PG_RECT clientRect;
+            ext_006ACE20(item, &clientRect);
+            PG_RECT adjRect;
+            ext_006ACF10(item, &adjRect, clientRect.left, clientRect.top, clientRect.right, clientRect.bottom);
+            if (fnPtInRect(&adjRect, pt) && ext_006B4440(item) != nullptr) {
+                void* dc = ext_00407830(self);
+                void* obj = ext_006B4440(item);
+                PG_RECT itemRect;
+                typedef void (__thiscall *GetItemRect_t)(void*, PG_RECT*, void*, void*, PG_RECT*);
+                (*(GetItemRect_t**)(obj))[4](obj, &itemRect, dc, (char*)self + 0xdc, &adjRect);
+                ext_0042EA50(self, dc);
+
+                if (fnPtInRect(&itemRect, pt)) {
+                    PG_POINT screenPt = pt;
+                    fnClientToScreen(lift_field<void*>(self, 0x20), &screenPt);
+                    PG_RECT workArea;
+                    ext_006B3280((const int32_t*)&screenPt, &workArea);
+                    PG_RECT tmpRect = itemRect;
+                    ext_006A67CC(self, &tmpRect);
+
+                    if (itemRect.right > adjRect.right || tmpRect.right > workArea.right) {
+                        PG_POINT tipPt = { itemRect.left - 3, itemRect.top - 1 };
+                        fnClientToScreen(lift_field<void*>(self, 0x20), &tipPt);
+
+                        void* str = nullptr;
+                        void* obj2 = ext_006B4440(item);
+                        typedef void (__thiscall *GetText_t)(void*, void*);
+                        (*(GetText_t**)(obj2))[2](obj2, &str);
+
+                        const char* pszText = fnGetString(&str);
+                        ext_00872790(lift_field<void*>(self, 0x174), pszText, self, lift_field<void*>(self, 0x20));
+
+                        int32_t h = (adjRect.bottom - adjRect.top) - 0x10;
+                        int32_t half = h / 2;
+                        int32_t top_pad = (half * 2 != h) ? (half + 2) : (half + 1);
+                        int32_t bot_pad = half + 1;
+                        PG_RECT margin = { 0, top_pad, 0, bot_pad };
+                        ext_006A8160(lift_field<void*>(self, 0x174), (uint32_t)(uintptr_t)&margin);
+
+                        if (tmpRect.right > workArea.right) {
+                            void* dc2 = ext_00407830(self);
+                            void* str2 = nullptr;
+                            void* obj3 = ext_006B4440(item);
+                            (*(GetText_t**)(obj3))[2](obj3, &str2);
+
+                            typedef void* (__thiscall *SelectObj_t)(void*, void*);
+                            void* oldFont = (*(SelectObj_t**)(dc2))[12](dc2, (char*)self + 0xdc);
+                            PG_SIZE sz;
+                            ext_004077E0(dc2, &sz, &str2);
+                            (*(SelectObj_t**)(dc2))[12](dc2, oldFont);
+                            ext_0042EA50(self, dc2);
+                            tipPt.x = (workArea.right - sz.cx) - 5;
+                            fnCStringDtor(&str2);
+                        }
+
+                        uint16_t y16 = (uint16_t)(lift_field<int16_t>(self, 0xe8) + (int16_t)tipPt.y);
+                        uint16_t x16 = (uint16_t)tipPt.x;
+                        int32_t lParam = (int32_t)(((uint32_t)y16 << 16) | x16);
+                        void* tt = lift_field<void*>(self, 0x174);
+                        fnSendMessageA(lift_field<void*>(tt, 0x20), 0x412, 0, lParam);
+                        tt = lift_field<void*>(self, 0x174);
+                        fnSendMessageA(lift_field<void*>(tt, 0x20), 0x411, 1, (int32_t)(uintptr_t)&ti);
+                        fnCStringDtor(&str);
+                    }
+                }
+            }
+        }
+    }
+
+    ext_006A5EA8(self);
+}
+} // namespace lift_006AB800

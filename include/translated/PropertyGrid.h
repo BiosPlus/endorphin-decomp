@@ -8,23 +8,34 @@
 // Recovered field layout for PropertyGrid:
 namespace lifted_layout {
 struct PropertyGrid_Fields {
+    // +0x20  void*                    hWnd  (evidence: 0x006AB800) // CONFLICT: multiple definitions at +0x20
     // +0x20  void*                    hwnd  (evidence: 0x006AB4F0) // CONFLICT: multiple definitions at +0x20
     // +0x20  HWND                     m_hWnd  (evidence: 0x006AB710, 0x006AC660) // CONFLICT: multiple definitions at +0x20
     // +0x20  void*                    m_hWnd  (evidence: 0x006AC410) // CONFLICT: multiple definitions at +0x20
-    // +0x54  void*                    m_selectedItem  (evidence: 0x006AC410)
-    // +0xE4  int32_t                  field_0xe4  (evidence: 0x006AB4F0)
-    // +0xEC  int32_t                  field_0xec  (evidence: 0x006AB4F0)
-    // +0xF4  uint8_t                  m_bDraggingSplitter  (evidence: 0x006AC410)
+    // +0x54  uint8_t                  field_0x54  (evidence: 0x006AB800) // CONFLICT: multiple definitions at +0x54
+    // +0x54  void*                    m_selectedItem  (evidence: 0x006AC410) // CONFLICT: multiple definitions at +0x54
+    // +0xDC  uint8_t                  field_0xdc  (evidence: 0x006AB800)
+    // +0xE4  int32_t                  field_0xe4  (evidence: 0x006AB4F0, 0x006AB800)
+    // +0xE8  int16_t                  field_0xe8  (evidence: 0x006AB800)
+    // +0xEC  int32_t                  field_0xec  (evidence: 0x006AB4F0, 0x006AB800)
+    // +0xF4  uint8_t                  field_0xf4  (evidence: 0x006AB800) // CONFLICT: multiple definitions at +0xF4
+    // +0xF4  uint8_t                  m_bDraggingSplitter  (evidence: 0x006AC410) // CONFLICT: multiple definitions at +0xF4
     // +0xF5  uint8_t                  field_0xf5  (evidence: 0x006AB4F0)
     // +0xF6  uint8_t                  field_0xf6  (evidence: 0x006AB4F0)
-    // +0xF8  int32_t                  field_0xf8  (evidence: 0x006AB4F0)
+    // +0xF8  int32_t                  field_0xf8  (evidence: 0x006AB4F0, 0x006AB800)
+    // +0xFC  uint8_t                  field_0xfc  (evidence: 0x006AB800)
     // +0xFD  uint8_t                  field_0xFD  (evidence: 0x006AC410)
-    // +0x100 uint32_t                 field_0x100  (evidence: 0x006AC410)
-    // +0x15C uint8_t                  m_bDraggingBottom  (evidence: 0x006AC410)
-    // +0x160 int32_t                  m_dragStartX  (evidence: 0x006AC410)
-    // +0x164 int32_t                  m_dragStartY  (evidence: 0x006AC410)
-    // +0x168 uint8_t                  field_0x168  (evidence: 0x006AC410)
-    // +0x169 uint8_t                  field_0x169  (evidence: 0x006AC410)
-    // +0x174 void*                    m_pToolTip  (evidence: 0x006AC410, 0x006AC660)
+    // +0x100 uint32_t                 field_0x100  (evidence: 0x006AB800, 0x006AC410)
+    // +0x128 void*                    field_0x128  (evidence: 0x006AB800)
+    // +0x15C uint8_t                  field_0x15c  (evidence: 0x006AB800) // CONFLICT: multiple definitions at +0x15C
+    // +0x15C uint8_t                  m_bDraggingBottom  (evidence: 0x006AC410) // CONFLICT: multiple definitions at +0x15C
+    // +0x160 int32_t                  field_0x160  (evidence: 0x006AB800) // CONFLICT: multiple definitions at +0x160
+    // +0x160 int32_t                  m_dragStartX  (evidence: 0x006AC410) // CONFLICT: multiple definitions at +0x160
+    // +0x164 int32_t                  field_0x164  (evidence: 0x006AB800) // CONFLICT: multiple definitions at +0x164
+    // +0x164 int32_t                  m_dragStartY  (evidence: 0x006AC410) // CONFLICT: multiple definitions at +0x164
+    // +0x168 uint8_t                  field_0x168  (evidence: 0x006AB800, 0x006AC410)
+    // +0x169 uint8_t                  field_0x169  (evidence: 0x006AB800, 0x006AC410)
+    // +0x174 void*                    field_0x174  (evidence: 0x006AB800) // CONFLICT: multiple definitions at +0x174
+    // +0x174 void*                    m_pToolTip  (evidence: 0x006AC410, 0x006AC660) // CONFLICT: multiple definitions at +0x174
 };
 } // namespace lifted_layout
