@@ -10846,3 +10846,151 @@ void fn_006722F0(void* self, void* a1, uint32_t a2) {
     reinterpret_cast<VSlotObjSelfArgs>(vtable_entry(obj, 0x84))(obj, self, a1, a2);
 }
 } // namespace lift_006722F0
+
+// [0x0067FD90]
+namespace lift_0067FD90 {
+struct Pair_0067FD90 {
+    uint32_t first;
+    void* second;
+};
+
+extern uint32_t __cdecl ext_006A0AC0(uint32_t index);
+extern void __thiscall ext_0041A920(void* self, uint32_t* valuePtr);
+extern void __thiscall ext_0067FBC0(void* self);
+extern void ext_006A6DD2(void);
+extern void* __cdecl ext_00671100(uint32_t index);
+extern void __thiscall ext_004E3D30(void* self, void* value);
+
+extern void (*mem_00925134)(void);
+extern uint32_t mem_0098C7D8[];
+
+// @name ExprParser::reduceOrShift
+// @class ExprParser
+// @summary Dispatches operator-precedence parser action from state table, reducing, shifting, evaluating, or throwing on syntax error.
+// @field ExprParser +0x04 void* opStack
+// @field ExprParser +0x08 void* valStack
+// @field ExprParser +0x14 uint32_t topOpKind
+// @field ExprParser +0x18 uint32_t lookaheadKind
+// @field ExprParser +0x1c uint32_t lookaheadToken
+// @field ExprParser +0x20 void* topOp
+void __thiscall fn_0067FD90(void* self) {
+    uint8_t* self_bytes = reinterpret_cast<uint8_t*>(self);
+    auto invalid_param = mem_00925134;
+
+    while (true) {
+        uint8_t* op_vec = *reinterpret_cast<uint8_t**>(self_bytes + 0x04);
+        uint32_t begin = *reinterpret_cast<uint32_t*>(op_vec + 0x04);
+        void* top_op = nullptr;
+        uint32_t top_kind = 0x0F;
+
+        if (begin != 0) {
+            uint32_t end = *reinterpret_cast<uint32_t*>(op_vec + 0x08);
+            int32_t count = static_cast<int32_t>(end - begin) >> 2;
+            if (count != 0) {
+                if (begin > end) {
+                    invalid_param();
+                }
+                uint32_t last_elem = end - 4;
+                if (last_elem > *reinterpret_cast<uint32_t*>(op_vec + 0x08) ||
+                    last_elem < *reinterpret_cast<uint32_t*>(op_vec + 0x04)) {
+                    invalid_param();
+                }
+                if (last_elem >= *reinterpret_cast<uint32_t*>(op_vec + 0x08)) {
+                    invalid_param();
+                }
+                top_op = *reinterpret_cast<void**>(static_cast<uintptr_t>(last_elem));
+                void** vtable = *reinterpret_cast<void***>(top_op);
+                auto get_kind = reinterpret_cast<uint32_t(__thiscall*)(void*)>(vtable[0]);
+                top_kind = get_kind(top_op);
+            }
+        }
+
+        *reinterpret_cast<void**>(self_bytes + 0x20) = top_op;
+        *reinterpret_cast<uint32_t*>(self_bytes + 0x14) = top_kind;
+
+        uint32_t idx = (top_kind << 4) + *reinterpret_cast<uint32_t*>(self_bytes + 0x18);
+        uint32_t action = mem_0098C7D8[idx];
+
+        switch (action) {
+            case 0:
+            case 1: {
+                void* op = *reinterpret_cast<void**>(self_bytes + 0x20);
+                if (op != nullptr) {
+                    void** vtable = *reinterpret_cast<void***>(op);
+                    auto reduce_fn = reinterpret_cast<void(__thiscall*)(void*, void*, void*)>(vtable[0x08 / 4]);
+                    reduce_fn(op,
+                              *reinterpret_cast<void**>(self_bytes + 0x04),
+                              *reinterpret_cast<void**>(self_bytes + 0x08));
+                }
+                uint32_t cur_top_kind = *reinterpret_cast<uint32_t*>(self_bytes + 0x14);
+                uint32_t cur_lookahead = *reinterpret_cast<uint32_t*>(self_bytes + 0x18);
+                if (cur_top_kind == 0x0E || cur_top_kind == 0x0A ||
+                    cur_lookahead == 0x0B || cur_lookahead == 0x02) {
+                    continue;
+                }
+                uint32_t entry = ext_006A0AC0(*reinterpret_cast<uint32_t*>(self_bytes + 0x1C));
+                ext_0041A920(*reinterpret_cast<void**>(self_bytes + 0x04), &entry);
+                return;
+            }
+            case 2: {
+                uint32_t entry = ext_006A0AC0(*reinterpret_cast<uint32_t*>(self_bytes + 0x1C));
+                ext_0041A920(*reinterpret_cast<void**>(self_bytes + 0x04), &entry);
+                return;
+            }
+            case 3: {
+                ext_0067FBC0(self);
+                return;
+            }
+            case 4: {
+                ext_006A6DD2();
+                return;
+            }
+            case 5: {
+                *reinterpret_cast<uint32_t*>(self_bytes + 0x18) = 0x0D;
+                fn_0067FD90(self);
+
+                uint8_t* op_vec2 = *reinterpret_cast<uint8_t**>(self_bytes + 0x04);
+                uint32_t end2 = *reinterpret_cast<uint32_t*>(op_vec2 + 0x08);
+                if (*reinterpret_cast<uint32_t*>(op_vec2 + 0x04) > end2) {
+                    invalid_param();
+                }
+                uint32_t last_elem2 = end2 - 4;
+                if (last_elem2 > *reinterpret_cast<uint32_t*>(op_vec2 + 0x08) ||
+                    last_elem2 < *reinterpret_cast<uint32_t*>(op_vec2 + 0x04)) {
+                    invalid_param();
+                }
+                if (last_elem2 >= *reinterpret_cast<uint32_t*>(op_vec2 + 0x08)) {
+                    invalid_param();
+                }
+
+                *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(last_elem2)) = ext_006A0AC0(0x39);
+                uint32_t entry3f = ext_006A0AC0(0x3F);
+                ext_0041A920(*reinterpret_cast<void**>(self_bytes + 0x04), &entry3f);
+
+                void* obj = ext_00671100(0x17);
+                Pair_0067FD90 pair{0x39, obj};
+                ext_004E3D30(*reinterpret_cast<void**>(self_bytes + 0x08), &pair);
+                if (pair.second != nullptr) {
+                    void** vtable = *reinterpret_cast<void***>(pair.second);
+                    auto cleanup = reinterpret_cast<void(__thiscall*)(void*, Pair_0067FD90*)>(vtable[0x78 / 4]);
+                    cleanup(pair.second, &pair);
+                }
+                return;
+            }
+            case 6: {
+                ext_006A6DD2();
+                return;
+            }
+            case 7: {
+                ext_006A6DD2();
+                return;
+            }
+            case 8:
+            default: {
+                ext_006A6DD2();
+                return;
+            }
+        }
+    }
+}
+} // namespace lift_0067FD90
