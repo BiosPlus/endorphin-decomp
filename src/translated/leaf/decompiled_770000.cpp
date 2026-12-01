@@ -2722,3 +2722,50 @@ bool fn_00778160(void* self, void* arg) {
     return true;
 }
 } // namespace lift_00778160
+
+// [0x00778060]
+namespace lift_00778060 {
+extern uint32_t ext_006C2ED0(void* self);
+extern int32_t ext_006C2F20(void* self);
+extern void ext_007275F0(void* self, const void* str);
+extern void ext_007279A0(void* self, const void* str);
+extern void ext_007283B0(void* self);
+extern void ext_00727800(void* self, char val);
+
+// String constants referenced by the original asm.
+extern const char mem_00AAD908[];
+extern const char mem_00AAC078[];
+extern const char mem_00AAD900[];
+
+// @name Unknown::emitConditionalRecords_00778060
+// @class Unknown
+// @summary If the child lookup on obj fails, emits a fixed string record and refresh through this+0xAC+4; then switches on obj's getter value (1..5) to emit one of five char records.
+// @field Unknown +0xAC void* subobject
+bool fn_00778060(void* self, void* obj) {
+    if (static_cast<uint8_t>(ext_006C2ED0(obj)) == 0) {
+        void* target = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+        ext_007275F0(target, mem_00AAD908);
+        ext_007279A0(target, mem_00AAC078);
+        ext_007283B0(target);
+    }
+
+    // Switch on (getter - 1), unsigned; values > 4 fall through to the end.
+    uint32_t idx = static_cast<uint32_t>(ext_006C2F20(obj)) - 1u;
+    if (idx <= 4u) {
+        void* target = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+        ext_007275F0(target, mem_00AAD900);
+        char val = 0;
+        switch (idx) {
+            case 0: val = static_cast<char>(0x57); break;
+            case 1: val = static_cast<char>(0x46); break;
+            case 2: val = static_cast<char>(0x59); break;
+            case 3: val = static_cast<char>(0x54); break;
+            default: val = static_cast<char>(0x55); break;
+        }
+        ext_00727800(target, val);
+        ext_007283B0(target);
+    }
+
+    return true;
+}
+} // namespace lift_00778060
