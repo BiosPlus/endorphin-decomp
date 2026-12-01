@@ -8111,3 +8111,20 @@ void __thiscall fn_00452C40(void* self) {
     ext_00452830(self);
 }
 } // namespace lift_00452C40
+
+// [0x00453230]
+namespace lift_00453230 {
+extern void __thiscall ext_00450B00(void* self);
+extern void __thiscall ext_00452830(void* self);
+
+// @name Unknown::refreshMultiSelectionAndControls
+// @class Unknown
+// @summary Updates multi-selection fields and refreshes control enable states if field_0x74 is non-null.
+// @field Unknown +0x74 uint32_t field_0x74
+void __thiscall fn_00453230(void* self) {
+    if (lift_field<uint32_t>(self, 0x74) != 0) {
+        ext_00450B00(self);
+        ext_00452830(self);
+    }
+}
+} // namespace lift_00453230
