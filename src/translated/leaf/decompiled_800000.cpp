@@ -5221,3 +5221,143 @@ float fn_00804360(float* out, float* p2, int32_t flag, void* obj) {
     return s + p2[2] * out[2];
 }
 } // namespace lift_00804360
+
+// [0x00804530] sub_00804530 (890 bytes)
+namespace lift_00804530 {
+// @name Unknown::updateHierarchicalCoeffs_00804530
+// @class Unknown
+// @summary Runs a power-of-two stride butterfly-style update over float block +0x78/+0xb8 driven by int counters +0x1bc/+0x1c0/+0x1c4, then if (n|sh)==15 and +0x1c8==0 recomputes four 3-term weighted sums into +0x1a8..+0x1b4.
+// @field Unknown +0x78 float field_0x78
+// @field Unknown +0x7c float field_0x7c
+// @field Unknown +0x80 float field_0x80
+// @field Unknown +0x84 float field_0x84
+// @field Unknown +0x88 float field_0x88
+// @field Unknown +0x8c float field_0x8c
+// @field Unknown +0x90 float field_0x90
+// @field Unknown +0x94 float field_0x94
+// @field Unknown +0x98 float field_0x98
+// @field Unknown +0x9c float field_0x9c
+// @field Unknown +0xa4 float field_0xa4
+// @field Unknown +0xa8 float field_0xa8
+// @field Unknown +0xac float field_0xac
+// @field Unknown +0xb0 float field_0xb0
+// @field Unknown +0xb8 float field_0xb8
+// @field Unknown +0x128 float field_0x128
+// @field Unknown +0x12c float field_0x12c
+// @field Unknown +0x130 float field_0x130
+// @field Unknown +0x168 float field_0x168
+// @field Unknown +0x16c float field_0x16c
+// @field Unknown +0x174 float field_0x174
+// @field Unknown +0x188 float field_0x188
+// @field Unknown +0x190 float field_0x190
+// @field Unknown +0x194 float field_0x194
+// @field Unknown +0x19c float field_0x19c
+// @field Unknown +0x1a0 float field_0x1a0
+// @field Unknown +0x1a4 float field_0x1a4
+// @field Unknown +0x1a8 float field_0x1a8
+// @field Unknown +0x1ac float field_0x1ac
+// @field Unknown +0x1b0 float field_0x1b0
+// @field Unknown +0x1b4 float field_0x1b4
+// @field Unknown +0x1bc int32_t field_0x1bc
+// @field Unknown +0x1c0 int32_t field_0x1c0
+// @field Unknown +0x1c4 int32_t field_0x1c4
+// @field Unknown +0x1c8 int32_t field_0x1c8
+void fn_00804530(void* self) {
+    uint8_t* const base = static_cast<uint8_t*>(self);
+    float* const B = reinterpret_cast<float*>(base + 0x78);
+    float* const A = reinterpret_cast<float*>(base + 0xb8);
+    const int32_t N = *reinterpret_cast<int32_t*>(base + 0x1c0);
+    const int32_t sh = *reinterpret_cast<int32_t*>(base + 0x1c4);
+    const int32_t n = *reinterpret_cast<int32_t*>(base + 0x1bc);
+
+    A[N + 4 * sh] = 1.0f;
+
+    if (n >= 1) {
+        float* s18 = B;
+        float* s1c = B + N;
+        float* s30 = B;
+        float* s34 = B;
+        float* const s40 = B + N;
+
+        int32_t s = 1;
+        for (int32_t k = 0; s <= n; s <<= 1, ++k) {
+            if ((s & n) != 0) {
+                const int32_t T = 4 * (s | sh);
+                A[T + N] = static_cast<float>(static_cast<double>(s18[0]) - static_cast<double>(s1c[0]));
+                float* const p48 = &A[T + N];
+                float* const Q = B + (k + 4 * N);
+                float* const p4c = &A[T + k];
+                *p4c = static_cast<float>(static_cast<double>(B[5 * N]) - static_cast<double>(Q[0]));
+
+                float* s54 = B;
+                float* s24 = s40;
+                float* s28 = s34;
+                float* s10 = s30;
+                float* p3 = B + 4 * N;
+                int32_t j = 1;
+                int32_t b = 0;
+                do {
+                    if ((j & n) != 0) {
+                        if (j >= s) {
+                            break;
+                        }
+                        const int32_t js = j | s;
+
+                        const double P = static_cast<double>(A[b + 4 * js]) *
+                                         (static_cast<double>(s54[0]) - static_cast<double>(s24[0]));
+                        const double R = static_cast<double>(A[k + 4 * js]) *
+                                         (static_cast<double>(s10[0]) - static_cast<double>(s1c[0]));
+                        A[4 * (js | sh) + N] = static_cast<float>(P + R);
+
+                        const double P2 = static_cast<double>(A[4 * (j | sh) + b]) *
+                                          (static_cast<double>(s54[0]) - static_cast<double>(s28[0]));
+                        const double R2 = static_cast<double>(A[4 * (j | sh) + N]) *
+                                          (static_cast<double>(p3[0]) - static_cast<double>(Q[0]));
+                        A[k + 4 * (js | sh)] = static_cast<float>(P2 + R2);
+
+                        const double M1 = (static_cast<double>(Q[0]) - static_cast<double>(p3[0])) *
+                                          static_cast<double>(p48[0]);
+                        const double M2 = (static_cast<double>(s18[0]) - static_cast<double>(s10[0])) *
+                                          static_cast<double>(p4c[0]);
+                        A[4 * (js | sh) + b] = static_cast<float>(M1 + M2);
+                    }
+                    s54 += 5;
+                    s24 += 4;
+                    s28 += 4;
+                    s10 += 1;
+                    j <<= 1;
+                    p3 += 1;
+                    ++b;
+                } while (j <= n);
+            }
+            s18 += 5;
+            s34 += 1;
+            s30 += 4;
+            s1c += 4;
+        }
+    }
+
+    // 0x804790
+    if ((n | sh) == 0xF && *reinterpret_cast<int32_t*>(base + 0x1c8) == 0) {
+        auto D = [&](std::size_t off) -> double {
+            return static_cast<double>(*reinterpret_cast<float*>(base + off));
+        };
+        auto Out = [&](std::size_t off, double v) {
+            *reinterpret_cast<float*>(base + off) = static_cast<float>(v);
+        };
+
+        Out(0x1a8, (D(0x8c) - D(0x88)) * D(0x19c) +
+                   (D(0x9c) - D(0x98)) * D(0x1a0) +
+                   (D(0xac) - D(0xa8)) * D(0x1a4));
+        Out(0x1ac, (D(0x78) - D(0x7c)) * D(0x188) +
+                   (D(0x98) - D(0x9c)) * D(0x190) +
+                   (D(0xa8) - D(0xac)) * D(0x194));
+        Out(0x1b0, (D(0x88) - D(0x90)) * D(0x16c) +
+                   (D(0x78) - D(0x80)) * D(0x168) +
+                   (D(0xa8) - D(0xb0)) * D(0x174));
+        Out(0x1b4, (D(0x88) - D(0x94)) * D(0x12c) +
+                   (D(0x78) - D(0x84)) * D(0x128) +
+                   (D(0x98) - D(0xa4)) * D(0x130));
+    }
+}
+} // namespace lift_00804530
