@@ -3730,3 +3730,87 @@ void __thiscall fn_007785B0(void* self, void* arg) {
     ext_007283B0(getWriter());
 }
 } // namespace lift_007785B0
+
+// [0x00779410]
+namespace lift_00779410 {
+// @name Unknown::serializeRecords_00779410
+// @class Unknown
+// @summary Iterates matching entries from arg0, records each entry's subobject in arg1, and serializes its metadata and 3D vector elements to the stream at +0xAC+0x4.
+// @field Unknown +0xAC void* field_0xAC
+
+
+extern int32_t __thiscall ext_006FDF30(void* self, uint32_t index);
+extern void* __thiscall ext_006FDF90(void* self, uint32_t ordinal, uint32_t index);
+extern uint8_t* __thiscall ext_006B99C0(void* self);
+extern int32_t __thiscall ext_00784650(void* self, uint32_t value, uint32_t unused_arg);
+extern void __thiscall ext_007275F0(void* self, const char* name);
+extern void __thiscall ext_00727C80(void* self, int32_t val);
+extern void __thiscall ext_00728410(void* self);
+extern void __thiscall ext_007283B0(void* self);
+extern const char* __cdecl ext_0077F550(uint32_t index);
+extern void __thiscall ext_007279A0(void* self, const char* str);
+extern const char* __cdecl ext_0077F5A0(uint32_t index);
+extern void* __thiscall ext_006D2AA0(void* self, void* obj, uint32_t index);
+extern double __thiscall ext_0077FAE0(void* self, int32_t index);
+extern void __thiscall ext_00727FE0(void* self, double val);
+extern void __thiscall ext_006D80A0(void* self);
+extern void __thiscall ext_007284D0(void* self);
+
+extern const char mem_00AADBB4[];
+extern const char mem_00AACD0C[];
+extern const char mem_00AADC2C[];
+extern const char mem_00AADC10[];
+extern const char mem_00AADC44[];
+
+extern uint8_t __thiscall fn_00779410(void* self, void* arg0, void* arg1) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    auto target = [base]() -> void* {
+        return lift_field<uint8_t*>(base, 0xAC) + 4;
+    };
+
+    int32_t count = ext_006FDF30(arg0, 1);
+    for (int32_t i = 0; i < count; ++i) {
+        void* entry = ext_006FDF90(arg0, static_cast<uint32_t>(i), 1);
+        uint8_t* sub = ext_006B99C0(entry);
+        ext_00784650(arg1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sub)), static_cast<uint32_t>(i));
+
+        ext_007275F0(target(), mem_00AADBB4);
+        ext_00727C80(target(), i);
+        ext_00728410(target());
+
+        ext_007275F0(target(), mem_00AACD0C);
+        ext_00727C80(target(), 0x64);
+        ext_007283B0(target());
+
+        const char* s0 = ext_0077F550(lift_field<uint32_t>(sub, 0x0));
+        ext_007275F0(target(), mem_00AADC2C);
+        ext_007279A0(target(), s0);
+        ext_007283B0(target());
+
+        const char* s1 = ext_0077F5A0(lift_field<uint32_t>(sub, 0x4));
+        ext_007275F0(target(), mem_00AADC10);
+        ext_007279A0(target(), s1);
+        ext_007283B0(target());
+
+        ext_007275F0(target(), mem_00AADC44);
+
+        uint32_t inner_count = lift_field<uint32_t>(sub, 0x8);
+        void* vec_table = sub + 0x8;
+        for (uint32_t j = 0; j < inner_count; ++j) {
+            for (int32_t k = 0; k < 3; ++k) {
+                uint8_t tmp[32] = {};
+                void* obj = ext_006D2AA0(vec_table, tmp, j);
+                double val = ext_0077FAE0(obj, k);
+                ext_00727FE0(target(), val);
+                ext_006D80A0(tmp);
+            }
+        }
+
+        ext_007283B0(target());
+        ext_007284D0(target());
+        ext_007283B0(target());
+    }
+
+    return 1;
+}
+} // namespace lift_00779410
