@@ -1627,6 +1627,7 @@ struct Unknown_Fields {
     // +0x20  uint8_t                  embeddedBuffer  (evidence: 0x006DEAB0) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint32_t                 embedded_array_data_ptr  (evidence: 0x006E99C0) // CONFLICT: multiple definitions at +0x20
     // +0x20  int32_t                  emit_counter_a  (evidence: 0x007F4CD0) // CONFLICT: multiple definitions at +0x20
+    // +0x20  Vec56                    entries  (evidence: 0x0068A630) // CONFLICT: multiple definitions at +0x20
     // +0x20  std::uint32_t*           entries  (evidence: 0x006FDF90) // CONFLICT: multiple definitions at +0x20
     // +0x20  int32_t                  fieldOffset  (evidence: 0x0078C8C0) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint32_t                 field_0x020  (evidence: 0x007EFF60, 0x007F0160) // CONFLICT: multiple definitions at +0x20

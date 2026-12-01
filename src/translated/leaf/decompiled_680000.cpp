@@ -8208,3 +8208,149 @@ void fn_00686B60(void* self, void** out, void* arg2, char* pos, uint32_t arg4) {
     out[1] = result;
 }
 } // namespace lift_00686B60
+
+// [0x0068A630]
+namespace lift_0068A630 {
+// @name Unknown::collectSortedUniqueNames_0068A630
+// @class Unknown
+// @summary Clears the 56-byte string-pair vector at +0x20, populates it from two static Vector4 SearchableMaps for the given key, sorts, and deduplicates it.
+// @field Unknown +0x20 Vec56 entries
+
+
+extern void __thiscall ext_00688E20(void* self, void* out, uint32_t a2, uint32_t first, uint32_t a4, uint32_t last);
+extern void* ext_006690D0();
+extern void* __thiscall ext_00668150(void* self, int32_t index, const void* key);
+extern void __thiscall ext_00689FF0(void* self, void* val);
+extern void __thiscall ext_004442E0(void* self);
+extern void* ext_00668EF0();
+extern void ext_00689CF0(void* first_arg, void* last_arg, int depth);
+extern void* ext_00687820(void* first, void* last);
+extern void ext_0041DD40(uint32_t begin, uint32_t end);
+
+extern uint32_t mem_00925134;
+extern uint32_t mem_00928B5D;
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FE0;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00924FDC;
+
+namespace {
+
+struct Vec56 {
+    uint32_t proxy;
+    uint8_t* first;
+    uint8_t* last;
+    uint8_t* end;
+};
+
+struct TreeIter {
+    void* container;
+    uint8_t* node;
+};
+
+void appendFromMap(Vec56* vec, void* mapObj) {
+    uint8_t* tree = reinterpret_cast<uint8_t*>(mapObj) + 0x04;
+    uint8_t* sentinel = *reinterpret_cast<uint8_t**>(tree + 0x04);
+    TreeIter it{ tree, *reinterpret_cast<uint8_t**>(sentinel) };
+
+    auto invalidParam = reinterpret_cast<void(__cdecl*)()>(mem_00925134);
+    auto strCtorCstr = reinterpret_cast<void(__thiscall*)(void*, const void*)>(mem_00924FE4);
+    auto strCtorCopy = reinterpret_cast<void(__thiscall*)(void*, const void*)>(mem_00924FE0);
+    auto strDtor = reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4);
+
+    while (true) {
+        uint8_t* curSentinel = *reinterpret_cast<uint8_t**>(tree + 0x04);
+        if (it.container == nullptr || it.container != tree) {
+            invalidParam();
+        }
+        if (it.node == curSentinel) {
+            break;
+        }
+        if (it.container == nullptr || it.node == *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(it.container) + 0x04)) {
+            invalidParam();
+        }
+
+        uint8_t emptyStr[0x1C]{};
+        strCtorCstr(emptyStr, &mem_00928B5D);
+
+        uint8_t pairBuf[0x38]{};
+        strCtorCopy(pairBuf, it.node + 0x44);
+        strCtorCopy(pairBuf + 0x1C, emptyStr);
+
+        ext_00689FF0(vec, pairBuf);
+
+        strDtor(pairBuf + 0x1C);
+        strDtor(pairBuf);
+        strDtor(emptyStr);
+
+        ext_004442E0(&it);
+    }
+}
+
+} // namespace
+
+void __thiscall fn_0068A630(void* self, const void* key) {
+    Vec56* vec = reinterpret_cast<Vec56*>(reinterpret_cast<uint8_t*>(self) + 0x20);
+    auto invalidParam = reinterpret_cast<void(__cdecl*)()>(mem_00925134);
+
+    if (vec->first > vec->last) {
+        invalidParam();
+    }
+    if (vec->first > vec->last) {
+        invalidParam();
+    }
+
+    uint8_t outPair[8]{};
+    ext_00688E20(
+        vec,
+        outPair,
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec)),
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec->first)),
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec)),
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec->last)));
+
+    void* obj1 = ext_006690D0();
+    void* map1 = ext_00668150(obj1, 1, key);
+    appendFromMap(vec, map1);
+
+    void* obj2 = ext_00668EF0();
+    void* map2 = ext_00668150(obj2, 1, key);
+    appendFromMap(vec, map2);
+
+    if (vec->first > vec->last) {
+        invalidParam();
+    }
+    if (vec->first > vec->last) {
+        invalidParam();
+    }
+
+    int32_t count = static_cast<int32_t>(vec->last - vec->first) / 0x38;
+    ext_00689CF0(vec->first, vec->last, count);
+
+    uint8_t* oldLast = vec->last;
+    if (vec->first > oldLast) {
+        invalidParam();
+    }
+    if (vec->first > vec->last) {
+        invalidParam();
+    }
+
+    uint8_t* newEnd = reinterpret_cast<uint8_t*>(ext_00687820(vec->first, vec->last));
+    if (newEnd != oldLast) {
+        uint8_t* curLast = vec->last;
+        auto strAssign = reinterpret_cast<void*(__thiscall*)(void*, const void*)>(mem_00924FDC);
+        ptrdiff_t diff = newEnd - oldLast;
+        uint8_t* src = oldLast;
+        while (src != curLast) {
+            strAssign(src + diff, src);
+            strAssign(src + 0x1C + diff, src + 0x1C);
+            src += 0x38;
+        }
+        uint8_t* eraseEnd = newEnd + (curLast - oldLast);
+        ext_0041DD40(
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(eraseEnd)),
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec->last)));
+        vec->last = eraseEnd;
+    }
+}
+} // namespace lift_0068A630
