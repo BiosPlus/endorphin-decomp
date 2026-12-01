@@ -3094,3 +3094,76 @@ void sub_007E6680(
     }
 }
 } // namespace lift_007E6680
+
+// [0x007E6B80]
+namespace lift_007E6B80 {
+// @name clipBoxAgainstBox
+// @summary Clips a box's edges and faces against another box's extents and half-spaces.
+// @field BoxClipper +0x00 const float* axis0
+// @field BoxClipper +0x04 const float* axis1
+// @field BoxClipper +0x08 const float* axis2
+// @field BoxClipper +0x0C const float* extents
+// @field BoxClipper +0x18 uint8_t edgeMask
+
+
+extern const float mem_0099EC8C;
+extern const double mem_00958CC8;
+
+void ext_007E6580(const float* dir, const float* origin, float** outPtr, const float* box, float eps);
+void ext_007E6680(const float* eax_mat, int edx_axis, int ebx_u, float** out_pts, const float* box_extents, int ebp_v, const void* arg4_struct, const float* rel_R, float plane_limit);
+
+static inline void computeInvDir(const float* v, float* out, float epsMin) {
+    out[0] = (std::fabs(v[0]) > epsMin) ? (1.0f / v[0]) : 0.0f;
+    out[1] = (std::fabs(v[1]) > epsMin) ? (1.0f / v[1]) : 0.0f;
+    out[2] = (std::fabs(v[2]) > epsMin) ? (1.0f / v[2]) : 0.0f;
+}
+
+static inline void crossVec3(const float* a, const float* b, float* out) {
+    out[0] = a[1] * b[2] - a[2] * b[1];
+    out[1] = a[2] * b[0] - a[0] * b[2];
+    out[2] = a[0] * b[1] - a[1] * b[0];
+}
+
+void sub_007E6B80(const void* arg0, float** out_pts, float /*unused_arg2*/, const float* arg3, float eps) {
+    const uint8_t* base = static_cast<const uint8_t*>(arg0);
+    const uint8_t flags = *reinterpret_cast<const uint8_t*>(base + 0x18);
+    const float* v0 = *reinterpret_cast<const float* const*>(base + 0x00);
+    const float* v1 = *reinterpret_cast<const float* const*>(base + 0x04);
+    const float* v2 = *reinterpret_cast<const float* const*>(base + 0x08);
+    const float* p3 = *reinterpret_cast<const float* const*>(base + 0x0C);
+
+    const float epsMin = mem_0099EC8C;
+    const float scaledEps = static_cast<float>(static_cast<double>(eps) * mem_00958CC8);
+
+    float dir[3];
+    if (flags & 0x04) {
+        computeInvDir(arg3 + 0, dir, epsMin);
+        ext_007E6580(dir, v0, out_pts, static_cast<const float*>(arg0), scaledEps);
+    }
+    if (flags & 0x08) {
+        computeInvDir(arg3 + 3, dir, epsMin);
+        ext_007E6580(dir, v1, out_pts, static_cast<const float*>(arg0), scaledEps);
+    }
+    if (flags & 0x10) {
+        computeInvDir(arg3 + 6, dir, epsMin);
+        ext_007E6580(dir, v2, out_pts, static_cast<const float*>(arg0), scaledEps);
+    }
+
+    float rel_R[9];
+    crossVec3(v0, v1, rel_R + 0);
+    crossVec3(v1, v2, rel_R + 3);
+    crossVec3(v2, v0, rel_R + 6);
+
+    const float plane_limit = p3[0] * v0[0] + p3[1] * v0[1] + p3[2] * v0[2];
+
+    if (p3[0] != 0.0f) {
+        ext_007E6680(arg3, 0, 1, out_pts, reinterpret_cast<const float*>(out_pts), 2, arg0, rel_R, plane_limit);
+    }
+    if (p3[1] != 0.0f) {
+        ext_007E6680(arg3, 1, 2, out_pts, reinterpret_cast<const float*>(out_pts), 0, arg0, rel_R, plane_limit);
+    }
+    if (p3[2] != 0.0f) {
+        ext_007E6680(arg3, 2, 0, out_pts, reinterpret_cast<const float*>(out_pts), 1, arg0, rel_R, plane_limit);
+    }
+}
+} // namespace lift_007E6B80
