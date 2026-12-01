@@ -8070,3 +8070,82 @@ void __thiscall sub_00712910(void* self) {
     }
 }
 } // namespace lift_00712910
+
+// [0x0071B920]
+namespace lift_0071B920 {
+// @name setPresetDimensions
+// @summary Configures preset dimension parameters based on an index (1-11) and updates the aspect ratio via virtual call.
+// @field +0xc uint8_t* field_0xc
+// @field +0xb90 double field_0xb90
+// @field +0xc18 double field_0xc18
+// @field +0xc20 void** field_0xc20
+// @field +0xd28 double field_0xd28
+// @field +0xdb0 uint32_t field_0xdb0
+
+
+namespace {
+struct PresetParams {
+    uint64_t val_b90;
+    uint64_t val_c18;
+    uint64_t val_d28;
+};
+
+constexpr PresetParams kPresets[] = {
+    {0x3fd9db22d0e56042ULL, 0x3fd2e147ae147ae1ULL, 0x3ff0000000000000ULL}, // 1
+    {0x3fdf8d4fdf3b645aULL, 0x3fd2b020c49ba5e3ULL, 0x3ff0000000000000ULL}, // 2
+    {0x3feba5e353f7ced9ULL, 0x3fe428f5c28f5c29ULL, 0x3ff0000000000000ULL}, // 3
+    {0x3fea1cac083126e9ULL, 0x3fe395810624dd2fULL, 0x3ff0000000000000ULL}, // 4
+    {0x3fef5c28f5c28f5cULL, 0x3fe7851eb851eb85ULL, 0x3ff0000000000000ULL}, // 5
+    {0x3fea666666666666ULL, 0x3fdc8b4395810625ULL, 0x3ff0000000000000ULL}, // 6
+    {0x3feba5e353f7ced9ULL, 0x3fe76c8b43958106ULL, 0x4000000000000000ULL}, // 7
+    {0x4000872b020c49baULL, 0x3fecfdf3b645a1cbULL, 0x3ff0000000000000ULL}, // 8
+    {0x3ff7c28f5c28f5c3ULL, 0x3fefb645a1cac083ULL, 0x3ff0000000000000ULL}, // 9
+    {0x4000a3d70a3d70a4ULL, 0x3ff7ae147ae147aeULL, 0x3ff0000000000000ULL}, // 10
+    {0x40062d0e56041893ULL, 0x40009374bc6a7efaULL, 0x3ff0000000000000ULL}, // 11
+};
+} // namespace
+
+void __thiscall sub_0071B920(void* self, uint32_t preset_id) {
+    uint8_t* obj = lift_field<uint8_t*>(self, 0xc);
+
+    if (preset_id >= 1 && preset_id <= 11) {
+        const PresetParams& p = kPresets[preset_id - 1];
+        lift_field<uint32_t>(obj, 0xdb0) = preset_id;
+        lift_field<uint64_t>(obj, 0xb90) = p.val_b90;
+        lift_field<uint64_t>(obj, 0xc18) = p.val_c18;
+        lift_field<uint64_t>(obj, 0xd28) = p.val_d28;
+    } else {
+        lift_field<uint32_t>(obj, 0xdb0) = 0;
+    }
+
+    double ratio = lift_field<double>(obj, 0xb90) / lift_field<double>(obj, 0xc18);
+    void* sub_obj = obj + 0xc20;
+    void** vtable = *reinterpret_cast<void***>(sub_obj);
+    using Vfn = void(__thiscall*)(void*, double*, uint32_t, uint32_t, uint32_t);
+    reinterpret_cast<Vfn>(vtable[0x8c / 4])(sub_obj, &ratio, 0, 0, 0);
+}
+} // namespace lift_0071B920
+
+// [0x007127D0] sub_007127D0 (69 bytes)
+namespace lift_007127D0 {
+extern uint32_t ext_006FC160(void* self, int32_t index, uint32_t arg1);
+extern uint32_t ext_006FC100(void* self, int32_t index, uint32_t arg1);
+
+// @name Unknown::linkSlotByFlag34
+// @class Unknown
+// @summary Invokes virtual slot 0xD0 on self, then forwards (index, arg1) to ext_006FC160 if flag bit 0 at +0x34 is set, else to ext_006FC100; returns low byte.
+// @field Unknown +0x34 uint8_t field_0x34
+uint8_t fn_007127D0(void* self, int32_t index, uint32_t arg1) {
+    void** vtbl = *reinterpret_cast<void***>(self);
+    reinterpret_cast<void (*)(void*)>(vtbl[0xD0 / sizeof(void*)])(self);
+
+    uint8_t flags = lift_field<uint8_t>(self, 0x34);
+    uint32_t result;
+    if (flags & 0x01) {
+        result = ext_006FC160(self, index, arg1);
+    } else {
+        result = ext_006FC100(self, index, arg1);
+    }
+    return static_cast<uint8_t>(result & 0xFF);
+}
+} // namespace lift_007127D0
