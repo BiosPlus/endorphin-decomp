@@ -1780,3 +1780,69 @@ void __thiscall fn_00759960(void* self, void* a1, int32_t row, int32_t expected)
     ext_007283B0(subobj());
 }
 } // namespace lift_00759960
+
+// [0x0075FD20] sub_0075FD20 (272 bytes)
+namespace lift_0075FD20 {
+// Known callee 0x006FDF90: Unknown::FindNthMatchingEntry (Returns the entry at the ordinal-th match in the pointer array at +0x20, or 0 if no match exists.)
+extern uint32_t ext_006FDF90(void* self, uint32_t ordinal, uint32_t index);
+// Known callee 0x00715550: sub_00715550 (Getter returning a pointer to the record whose first dword is the kind; record +0x30 holds an array pointer.)
+extern void* ext_00715550(void* self);
+// Known callee 0x007275F0: Unknown::serializeStringRecord_007275F0 (Gated on byte +0x15: either quotes the input string into a temporary and emits it through the object at +0x10, or stores the unquoted string length/pointer and writes a 16-byte record at +0x264 indexed by +0x260; then refreshes +0xEE8/+0xEEC from +0xEE4 and optionally assigns index 11 via the subobject at +0xEF0.)
+extern void ext_007275F0(void* self, const char* str);
+// Known callee 0x00727C80: Unknown::writeInt32_00727C80 (Writes a 32-bit integer value to the stream in text or binary mode, updating counts and error state.)
+extern void ext_00727C80(void* self, int32_t val);
+// Known callee 0x007283B0: Unknown::conditionalRefresh_007283B0 (If the getter at this+0xEF0 returns a value <= -1 and the object at +0x10 reports true via vslot 11, clears +0x25C, and if vslot 12 returns nonzero calls assignStringByIndex on this+0xEF0 with index 11.)
+extern void ext_007283B0(void* self);
+// Known callee 0x007279A0: Unknown::writeString_007279A0 (Writes a string to the output stream in text or binary mode, updating line column/chunk stats and checking for stream errors.)
+extern void ext_007279A0(void* self, const char* str);
+// Known callee 0x006D81F0: sub_006D81F0 (Getter returning int32_t field at offset +0x1C4.)
+extern int32_t ext_006D81F0(void* self);
+
+// FindNthMatchingEntry returns the record address as a 32-bit value.
+static inline void* entryPtr(void* arg) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006FDF90(arg, 0u, 3u)));
+}
+
+// String literals referenced by address from the original asm.
+extern const char mem_00AADD14[];
+extern const char mem_00AADC60[];
+extern const char mem_00AADFC4[];
+extern const char mem_00AADFD4[];
+
+// @name Unknown::emitSelectedEntries_0075FD20
+// @class Unknown
+// @summary Looks up a record via FindNthMatchingEntry(arg, 0, 3); by its kind dword emits either a labelled string pair (kind 4), or a labelled string plus per-index int32 list (kind 3). Always returns true.
+// @field Unknown +0xAC uint8_t* field_0xAC
+bool fn_0075FD20(void* self, void* arg) {
+    uint8_t* const thisp = static_cast<uint8_t*>(self);
+
+    if (ext_006FDF90(arg, 0u, 3u) == 0u) {
+        return true;
+    }
+    void* const rec = ext_00715550(entryPtr(arg));
+    const int32_t kind = *static_cast<int32_t*>(rec);
+
+    if (kind == 3) {
+        uint8_t* const sub = *reinterpret_cast<uint8_t**>(thisp + 0xAC) + 4;
+        ext_007275F0(sub, mem_00AADD14);
+        ext_007279A0(sub, mem_00AADFD4);
+        ext_007283B0(sub);
+
+        const int32_t count = ext_006D81F0(arg);
+        ext_007275F0(*reinterpret_cast<uint8_t**>(thisp + 0xAC) + 4, mem_00AADC60);
+        for (int32_t i = 0; i < count; ++i) {
+            void* const r = ext_00715550(entryPtr(arg));
+            uint8_t* const arr = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(r) + 0x30);
+            const int32_t value = *reinterpret_cast<int32_t*>(arr + 4 * static_cast<size_t>(i));
+            ext_00727C80(*reinterpret_cast<uint8_t**>(thisp + 0xAC) + 4, value);
+        }
+        ext_007283B0(*reinterpret_cast<uint8_t**>(thisp + 0xAC) + 4);
+    } else if (kind == 4) {
+        uint8_t* const sub = *reinterpret_cast<uint8_t**>(thisp + 0xAC) + 4;
+        ext_007275F0(sub, mem_00AADD14);
+        ext_007279A0(sub, mem_00AADFC4);
+        ext_007283B0(sub);
+    }
+    return true;
+}
+} // namespace lift_0075FD20
