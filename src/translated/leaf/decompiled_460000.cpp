@@ -10005,3 +10005,73 @@ void __thiscall fn_0046BB30(void* self) {
     mem_00924FF4(str3);
 }
 } // namespace lift_0046BB30
+
+// [0x00463D70]
+namespace lift_00463D70 {
+extern void* ext_00403180(void* self, void* arg0);
+extern void ext_004043B0(void* self);
+extern void ext_006A5F4A(void* self, void* arg);
+extern void* __cdecl ext_00662B20(void* dst, void* src);
+extern void ext_00463D00(void* self, void* arg1);
+extern void ext_004037C0(void* self, void* dir);
+extern void ext_00558920(void* self);
+
+extern int mem_009242F8;   // MFC80!ord_784 (CString::operator=)
+extern int mem_009242FC;   // MFC80!ord_310 (CString default ctor)
+extern int mem_00924300;   // MFC80!ord_876 (CString -> const char*)
+extern int mem_00924FE4;   // MSVCP80 std::string(const char*)
+extern int mem_00924FDC;   // MSVCP80 std::string::operator=(const std::string&)
+extern int mem_00924FF4;   // MSVCP80 ~std::string()
+extern int mem_00925694;   // USER32!SendMessageA
+extern int mem_009242F4;   // MFC80!ord_578 (CString dtor)
+extern uint32_t mem_00929364;
+extern uint32_t mem_0092935C;
+
+using ThisVoid0 = void(__thiscall*)(void*);
+using ThisVoid1 = void(__thiscall*)(void*, void*);
+using ThisPtr0 = void*(__thiscall*)(void*);
+using SendMessageAFn = LRESULT(__stdcall*)(HWND, UINT, WPARAM, LPARAM);
+
+// @name Unknown::exportBmpSequence_00463D70
+// @class Unknown
+// @summary Exports DIB frames as a BMP sequence to a configured directory, toggling UI state and notifying a child window.
+// @field Unknown +0x74 uint8_t[] field_0x74
+// @field Unknown +0x120 uint8_t[] field_0x120
+// @field Unknown +0x194 HWND field_0x194
+void __thiscall fn_00463D70(void* self, void* arg1) {
+    uint32_t cstr_tmp = 0;
+    uint8_t str_path[0x1C] = {};
+    uint8_t str_tmp[0x1C] = {};
+    uint8_t exporter[0x584] = {};
+
+    void* sub74 = self ? (static_cast<uint8_t*>(self) + 0x74) : nullptr;
+    ext_00403180(exporter, sub74);
+    (*reinterpret_cast<ThisVoid1*>(&mem_009242F8))(exporter + 0x478, arg1);
+    ext_004043B0(exporter);
+
+    (*reinterpret_cast<ThisVoid0*>(&mem_009242FC))(&cstr_tmp);
+    ext_006A5F4A(static_cast<uint8_t*>(self) + 0x120, &cstr_tmp);
+    void* cstr_ptr = (*reinterpret_cast<ThisPtr0*>(&mem_00924300))(&cstr_tmp);
+
+    (*reinterpret_cast<ThisVoid1*>(&mem_00924FE4))(str_path, cstr_ptr);
+    void* trailing = ext_00662B20(str_tmp, str_path);
+    (*reinterpret_cast<ThisVoid1*>(&mem_00924FDC))(str_path, trailing);
+    (*reinterpret_cast<ThisVoid0*>(&mem_00924FF4))(str_tmp);
+
+    ext_00463D00(self, nullptr);
+    ext_004037C0(exporter, str_path);
+
+    HWND hwnd = *reinterpret_cast<HWND*>(static_cast<uint8_t*>(self) + 0x194);
+    (*reinterpret_cast<SendMessageAFn*>(&mem_00925694))(hwnd, 0x402, 0, 0);
+
+    ext_00463D00(self, reinterpret_cast<void*>(1));
+
+    (*reinterpret_cast<ThisVoid0*>(&mem_00924FF4))(str_path);
+    (*reinterpret_cast<ThisVoid0*>(&mem_009242F4))(&cstr_tmp);
+
+    *reinterpret_cast<void**>(exporter) = &mem_00929364;
+    *reinterpret_cast<void**>(exporter + 4) = &mem_0092935C;
+    (*reinterpret_cast<ThisVoid0*>(&mem_009242F4))(exporter + 0x478);
+    ext_00558920(exporter);
+}
+} // namespace lift_00463D70
