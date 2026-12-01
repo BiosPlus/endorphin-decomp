@@ -7032,3 +7032,49 @@ int32_t fn_008579B0(uint8_t* out_buf, int32_t* out_len, const uint8_t* in_buf, u
     return 0;
 }
 } // namespace lift_008579B0
+
+// [0x0085DD70]
+namespace lift_0085DD70 {
+// @name SetNetHaspConfigPathAndInit
+// @summary Copies a NetHASP config path (up to 1024 bytes) into the global buffer and initializes config state.
+
+
+void ext_0085D510(uint8_t* dst, uint8_t val, uint32_t count);
+void ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count);
+void ext_0085DE10(void);
+int32_t ext_0085DF30(const char* filename);
+void ext_0085DE20(void);
+
+extern uint32_t mem_00AB98EC;
+extern uint8_t mem_00ABAA40[];
+extern uint32_t mem_00AB9878;
+extern uint32_t mem_00AB98AC;
+
+int32_t fn_0085DD70(const uint8_t* path, uint32_t len) {
+    mem_00AB98EC = 0;
+
+    if (len > 0x400) {
+        mem_00AB98EC = 0x14;
+        return -12;
+    }
+
+    ext_0085D510(mem_00ABAA40, 0, 0x40a);
+
+    if (len != 0) {
+        ext_0085D530(mem_00ABAA40, path, len);
+    }
+
+    ext_0085DE10();
+
+    if (mem_00AB9878 == 0) {
+        mem_00AB98EC = 1;
+        return -1;
+    }
+
+    ext_0085DF30(reinterpret_cast<const char*>(mem_00ABAA40));
+    ext_0085DE20();
+
+    mem_00AB98AC = 1;
+    return 0;
+}
+} // namespace lift_0085DD70
