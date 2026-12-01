@@ -5605,3 +5605,64 @@ void __thiscall fn_004D3370(void* self, void* arg0) {
     }
 }
 } // namespace lift_004D3370
+
+// [0x004D4650]
+namespace lift_004D4650 {
+extern void ext_004D4550();
+extern void ext_00495A60();
+extern void ext_00494300();
+extern void ext_00495B20();
+extern void ext_004D40E0();
+extern void ext_004D4060();
+extern void ext_00495490();
+extern void ext_00495AB0();
+
+extern int mem_00924FF4;
+
+void fn_004D4550(void* self, void** outA, void** outB);
+void* fn_00495A60(void* self);
+void fn_00494300(void* self, void* arg);
+void fn_00495B20(void* self);
+void* fn_004D40E0(void* self, void* ret);
+void* fn_004D4060(void* self, void* ret);
+void fn_00495490(void* self, void* keyA, void* keyB);
+void fn_00495AB0(void* self);
+
+extern void ext_basic_string_dtor(void* self);  // mem_00924FF4
+
+// @name RigManager::removeSelectedEntry_004D4650
+// @class RigManager
+// @summary Resolves the first two records, initializes a temporary RigManager, builds its file list, and removes the entry matching the two selected strings.
+void fn_004D4650(void* self, void* /*unused*/) {
+    (void)&ext_004D4550;
+    (void)&ext_00495A60;
+    (void)&ext_00494300;
+    (void)&ext_00495B20;
+    (void)&ext_004D40E0;
+    (void)&ext_004D4060;
+    (void)&ext_00495490;
+    (void)&ext_00495AB0;
+    (void)&mem_00924FF4;
+
+    void* outA = nullptr;
+    void* outB = nullptr;
+    fn_004D4550(self, &outA, &outB);
+
+    alignas(8) uint8_t rigMgr[0x2C];
+    fn_00495A60(rigMgr);
+    fn_00494300(rigMgr, outA);
+    fn_00495B20(rigMgr);
+
+    alignas(8) uint8_t str1[0x1C];
+    void* pStr1 = fn_004D40E0(self, str1);
+
+    alignas(8) uint8_t str2[0x1C];
+    void* pStr2 = fn_004D4060(self, str2);
+
+    fn_00495490(rigMgr, pStr2, pStr1);
+
+    ext_basic_string_dtor(str2);
+    ext_basic_string_dtor(str1);
+    fn_00495AB0(rigMgr);
+}
+} // namespace lift_004D4650
