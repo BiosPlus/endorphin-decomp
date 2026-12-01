@@ -8998,3 +8998,111 @@ void* __thiscall fn_0060FAE0(void* self, const void* other) {
     return self;
 }
 } // namespace lift_0060FAE0
+
+// [0x0060A770] sub_0060A770 (1048 bytes)
+namespace lift_0060A770 {
+// Known callee 0x0060A550: sub_0060A550 (Auto-lifted identical-shape clone of 0x0043B720 (PivotNinther_0043B720).)
+extern void ext_0060A550(void** first, void** second, void** last, void* ctx);
+// IAT slots (MSVCP80 std::string operator< / operator==), read and called through the slot value.
+extern uintptr_t mem_00924EF4;
+extern uintptr_t mem_00924FC4;
+
+// @name partitionThreeWayByKeyPair_0060A770
+// @summary Three-way partition of [first,last) around a median-of-three pivot; elements are ordered by a two-key std::string compare (+0x04 then +0x20); writes [begin,end) of the equal run to out[0], out[1].
+// @field Unknown +0x04 std::string field_0x04
+// @field Unknown +0x20 std::string field_0x20
+
+namespace {
+
+using StrCmpFn = uint8_t (*)(const void*, const void*);
+
+// Two-key "less": compare the +0x04 strings; on a tie, compare the +0x20 strings.
+inline bool keyLess(void* a, void* b) {
+    auto lt = reinterpret_cast<StrCmpFn>(mem_00924EF4);
+    auto eq = reinterpret_cast<StrCmpFn>(mem_00924FC4);
+    char* pa = static_cast<char*>(a);
+    char* pb = static_cast<char*>(b);
+    if (lt(pa + 0x04, pb + 0x04) != 0) return true;
+    if (eq(pa + 0x04, pb + 0x04) != 0) return lt(pa + 0x20, pb + 0x20) != 0;
+    return false;
+}
+
+inline void swapSlots(void*& x, void*& y) {
+    void* t = x;
+    x = y;
+    y = t;
+}
+
+}  // namespace
+
+void fn_0060A770(void*** out, void** first, void** last, void* ctx) {
+    void** P = first + (last - first) / 2;
+    ext_0060A550(first, P, last - 1, ctx);
+    void** Q = P + 1;
+
+    // Scan left of the pivot for elements equal to it.
+    if (first < P) {
+        do {
+            if (keyLess(P[-1], *P)) break;
+            if (keyLess(*P, P[-1])) break;
+            --P;
+        } while (first < P);
+    }
+
+    // Scan right of the pivot for elements equal to it.
+    if (Q < last) {
+        do {
+            if (keyLess(*Q, *P)) break;
+            if (keyLess(*P, *Q)) break;
+            ++Q;
+        } while (Q < last);
+    }
+
+    void** I = Q;
+    void** J = P;
+
+    for (;;) {
+        // Advance I over elements greater than the pivot; move elements equal to it to the Q run.
+        while (I < last) {
+            if (keyLess(*P, *I)) { ++I; continue; }
+            if (keyLess(*I, *P)) break;
+            swapSlots(*Q, *I);
+            ++Q;
+            ++I;
+        }
+
+        // Move J down over elements less than the pivot; move elements equal to it next to P.
+        while (first < J) {
+            if (keyLess(J[-1], *P)) { --J; continue; }
+            if (keyLess(*P, J[-1])) break;
+            swapSlots(P[-1], J[-1]);
+            --P;
+            --J;
+        }
+
+        if (J != first) {
+            --J;
+            if (I != last) {
+                swapSlots(*I, *J);
+                ++I;
+                continue;
+            }
+            --P;
+            if (J != P) swapSlots(*J, *P);
+            --Q;
+            swapSlots(*P, *Q);
+            continue;
+        }
+
+        if (I == last) break;
+        if (Q != I) swapSlots(*P, *Q);
+        swapSlots(*P, *I);
+        ++P;
+        ++Q;
+        ++I;
+    }
+
+    out[0] = P;
+    out[1] = Q;
+}
+} // namespace lift_0060A770
