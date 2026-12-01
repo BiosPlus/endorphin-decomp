@@ -1548,3 +1548,71 @@ bool fn_0075F4A0(void* self, void* arg) {
     return true;
 }
 } // namespace lift_0075F4A0
+
+// [0x00759C60] sub_00759C60 (224 bytes)
+namespace lift_00759C60 {
+// Known callee 0x006BC730: sub_006BC730 (Getter returning int32_t field at offset +0x54.)
+extern int32_t ext_006BC730(void* self);
+// Callee 0x006BC740: sub_006BC740 (32B, unlifted) - ecx = arg, one stack int32 index, returns object pointer.
+extern void* ext_006BC740(void* self, int32_t index);
+// Known callee 0x007275F0: Unknown::serializeStringRecord_007275F0
+extern void ext_007275F0(void* self, const char* s);
+// Known callee 0x006BADB0: sub_006BADB0 (This-adjustor thunk: adjusts `this` by +0x4 and tail-calls sub_006E6340.)
+extern void* ext_006BADB0(void* self);
+// Known callee 0x006B9D80: Unknown::initAssignCString_006B9D80 (Zero-initializes the object, assigns the C string argument to it, and returns this.)
+extern void* ext_006B9D80(void* self, const char* s);
+// Known callee 0x0072FD70: Unknown::writeTempValue_0072FD70 (Reads an int32 from a stack-local temporary object and writes it to this, then destroys the temporary.)
+extern void ext_0072FD70(void* self, void* temp);
+// Known callee 0x00728410: Unknown::advanceFieldEntry
+extern void ext_00728410(void* self);
+// Known callee 0x00724BF0: Unknown::writeTempStringRecord_00724BF0 (Reads an int32 from a stack-passed temporary object, emits it with the record writers, then destroys the temporary.)
+extern void ext_00724BF0(void* self, uint32_t arg, void* temp);
+// Known callee 0x00759D40: Unknown::processEntries_00759D40
+extern void ext_00759D40(void* self, void* arg);
+// Known callee 0x007284D0: Unknown::conditionalAdvance_007284D0
+extern void ext_007284D0(void* self);
+// Known callee 0x007283B0: Unknown::conditionalRefresh_007283B0
+extern void ext_007283B0(void* self);
+
+// Data references from the original asm (string constants pushed/loaded as pointers).
+extern const char mem_00AAD3FC[];
+extern const char mem_00AAD100[];
+extern const char mem_00AAD0F4[];
+extern const char mem_00AA8E24[];
+
+// @name Unknown::emitEntriesAndRefresh_00759C60
+// @class Unknown
+// @summary Calls the getter on arg, then for each returned index stages a string through the sub-object at this+0xAC+4, calls processEntries and conditional refreshes.
+// @field Unknown +0xAC void* field_0xAC
+// @field EntryRecord +0x14C uint8_t field_0x14C
+void fn_00759C60(void* self, void* arg) {
+    const int32_t count = ext_006BC730(arg);
+    for (int32_t i = 0; i < count; ++i) {
+        void* obj = ext_006BC740(arg, i);
+
+        // Subobject at this+0xAC, offset +4 (reloaded each use, as in the original).
+        auto subp = [self]() -> void* {
+            return static_cast<uint8_t*>(*reinterpret_cast<void**>(static_cast<uint8_t*>(self) + 0xAC)) + 4;
+        };
+
+        ext_007275F0(subp(), mem_00AAD3FC);
+        // ext_006BADB0 leaves its result in eax; that value is the string argument below.
+        void* eax = ext_006BADB0(obj);
+
+        alignas(8) uint8_t temp1[0x4c];
+        ext_006B9D80(temp1, static_cast<const char*>(eax));
+        ext_0072FD70(subp(), temp1);
+        ext_00728410(subp());
+
+        const uint8_t flag = *reinterpret_cast<uint8_t*>(static_cast<uint8_t*>(obj) + 0x14C);
+        const char* s = (flag == 0x62) ? mem_00AAD100 : mem_00AAD0F4;
+
+        alignas(8) uint8_t temp2[0x4c];
+        ext_006B9D80(temp2, s);
+        ext_00724BF0(subp(), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AA8E24)), temp2);
+        ext_00759D40(self, obj);
+        ext_007284D0(subp());
+        ext_007283B0(subp());
+    }
+}
+} // namespace lift_00759C60
