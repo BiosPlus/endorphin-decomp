@@ -7925,3 +7925,124 @@ void fn_004695B0(void* self, const char* path) {
     }
 }
 } // namespace lift_004695B0
+
+// [0x004611F0]
+namespace lift_004611F0 {
+// @name Unknown::refreshListBoxes_004611F0
+// @class Unknown
+// @summary Clears the pending-refresh flag, resets two list boxes, refills them from ext_006663F0 and ext_006664B0 string collections, then destroys the temporary string vectors.
+// @field Unknown +0x9c uint32_t list_hwnd_a
+// @field Unknown +0xf0 uint32_t list_hwnd_b
+// @field Unknown +0x1d0 uint8_t field_0x1d0
+// @field Unknown +0x224 uint8_t field_0x224
+// @field Unknown +0x280 uint8_t refresh_pending
+
+extern uint32_t mem_00925694;  // USER32!SendMessageA IAT slot
+extern uint32_t mem_00925134;  // MSVCR80!_invalid_parameter_noinfo IAT slot
+extern uint32_t mem_00924FF0;  // MSVCP80 basic_string::c_str IAT slot
+extern uint32_t mem_00924FF4;  // MSVCP80 basic_string dtor IAT slot
+extern uint32_t mem_009242FC;  // MFC80 ord_310 (ctor) IAT slot
+extern uint32_t mem_009242F4;  // MFC80 ord_578 (dtor) IAT slot
+extern uint32_t mem_00924300;  // MFC80 ord_876 IAT slot
+extern uint32_t mem_00924410;  // MFC80 ord_2322 (cdecl format) IAT slot
+extern uint8_t mem_0093866c;   // format string literal
+extern uint8_t mem_00938654;   // format string literal
+
+int32_t __cdecl ext_00665870(void);
+void* __thiscall ext_006663F0(void* self, void* out);
+void* __thiscall ext_006664B0(void* self, void* out);
+uint32_t __thiscall ext_0046C090(void* self);
+uint32_t __thiscall ext_006658C0(void* self);
+void __thiscall ext_006A5F50(void* self, uint32_t value);
+void ext_006A5C5C(uint32_t ptr);
+
+void __thiscall fn_004611F0(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    if (lift_field<uint8_t>(base, 0x280) == 0) {
+        return;
+    }
+    lift_field<uint8_t>(base, 0x280) = 0;
+
+    // frame layout: vec_b out-struct at +0x1c (begin +0x20, end +0x24),
+    // vec_a out-struct at +0x2c (begin +0x30, end +0x34), CString temps at +0x10/+0x14.
+    uint8_t frame[0x48] = {};
+
+    using SendMessageFn = uint32_t(__stdcall*)(uint32_t, uint32_t, uint32_t, uint32_t);
+    using ThisCallPtrFn = void(__thiscall*)(void*);
+    using ThisCallRetFn = uint32_t(__thiscall*)(void*);
+    using FormatFn = void(__cdecl*)(void*, const void*, uint32_t);
+
+    auto send = reinterpret_cast<SendMessageFn>(mem_00925694);
+    auto c_str = reinterpret_cast<ThisCallRetFn>(mem_00924FF0);
+    auto str_dtor = reinterpret_cast<ThisCallPtrFn>(mem_00924FF4);
+
+    void* owner = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_00665870())));
+
+    uint32_t list_a = lift_field<uint32_t>(base, 0x9c);
+    uint32_t list_b = lift_field<uint32_t>(base, 0xf0);
+    send(list_a, 0x184, 0, 0);  // LB_RESETCONTENT
+    send(list_b, 0x184, 0, 0);  // LB_RESETCONTENT
+
+    ext_006663F0(owner, frame + 0x2c);
+    ext_006664B0(owner, frame + 0x1c);
+
+    auto fill_list = [&](uint32_t vec_off, uint32_t hwnd) {
+        uint32_t begin = lift_field<uint32_t>(frame, vec_off + 4);
+        uint32_t end = lift_field<uint32_t>(frame, vec_off + 8);
+        if (begin > end) {
+            reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+        }
+        for (uint32_t it = begin; it != end; it += 0x1c) {
+            uint32_t text = c_str(reinterpret_cast<void*>(static_cast<uintptr_t>(it)));
+            send(hwnd, 0x180, 0, text);  // LB_ADDSTRING
+        }
+    };
+    fill_list(0x2c, list_a);
+    fill_list(0x1c, list_b);
+
+    // Build the two formatted strings and push them into ext_006A5F50 members.
+    uint8_t* tmp14 = frame + 0x14;
+    uint8_t* tmp10 = frame + 0x10;
+
+    reinterpret_cast<ThisCallPtrFn>(mem_009242FC)(tmp14);
+    uint32_t ctx = lift_field<uint32_t>(frame, 0x18);
+    uint32_t val_a = ext_0046C090(reinterpret_cast<void*>(static_cast<uintptr_t>(ctx)));
+    reinterpret_cast<FormatFn>(mem_00924410)(tmp14, &mem_0093866c, val_a);
+
+    uint32_t ptr_a = reinterpret_cast<ThisCallRetFn>(mem_00924300)(tmp14);
+    ext_006A5F50(base + 0x1d0, ptr_a);
+
+    reinterpret_cast<ThisCallPtrFn>(mem_009242FC)(tmp10);
+    uint32_t val_b = ext_006658C0(reinterpret_cast<void*>(static_cast<uintptr_t>(ctx)));
+    reinterpret_cast<FormatFn>(mem_00924410)(tmp10, &mem_00938654, val_b);
+
+    uint32_t ptr_b = reinterpret_cast<ThisCallRetFn>(mem_00924300)(tmp10);
+    ext_006A5F50(base + 0x224, ptr_b);
+
+    reinterpret_cast<ThisCallPtrFn>(mem_009242F4)(tmp10);
+    reinterpret_cast<ThisCallPtrFn>(mem_009242F4)(tmp14);
+
+    // Destroy vector B (strings at +0x20..+0x24).
+    uint32_t b_begin = lift_field<uint32_t>(frame, 0x20);
+    if (b_begin != 0) {
+        uint32_t b_end = lift_field<uint32_t>(frame, 0x24);
+        for (uint32_t it = b_begin; it != b_end; it += 0x1c) {
+            str_dtor(reinterpret_cast<void*>(static_cast<uintptr_t>(it)));
+        }
+        ext_006A5C5C(b_begin);
+    }
+    lift_field<uint32_t>(frame, 0x20) = 0;
+    lift_field<uint32_t>(frame, 0x24) = 0;
+    lift_field<uint32_t>(frame, 0x28) = 0;
+
+    // Destroy vector A (strings at +0x30..+0x34).
+    uint32_t a_begin = lift_field<uint32_t>(frame, 0x30);
+    if (a_begin != 0) {
+        uint32_t a_end = lift_field<uint32_t>(frame, 0x34);
+        for (uint32_t it = a_begin; it != a_end; it += 0x1c) {
+            str_dtor(reinterpret_cast<void*>(static_cast<uintptr_t>(it)));
+        }
+        ext_006A5C5C(a_begin);
+    }
+}
+} // namespace lift_004611F0
