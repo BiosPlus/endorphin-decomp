@@ -6606,3 +6606,172 @@ int32_t __thiscall fn_005401A0(void* self, void* pickRect, uint32_t arg2, uint8_
     return (count > 0) ? 1 : 0;
 }
 } // namespace lift_005401A0
+
+// [0x00548AB0]
+namespace lift_00548AB0 {
+// @name sub_00548AB0
+// @summary Renders an OpenGL textured overlay quad and optional dashed/blended viewport frame
+// @field Viewport +0xA0 void* field_0xA0
+// @field Viewport +0xA4 void* field_0xA4
+// @field Viewport +0xA8 uint32_t field_0xA8
+// @field Viewport +0xAC uint8_t field_0xAC
+// @field Viewport +0xC0 double field_0xC0
+
+
+extern uint8_t __fastcall ext_005481E0(void* self);
+extern void __fastcall ext_00548FBB(void* self);
+extern uint32_t __fastcall ext_00548260(void* self);
+extern float __fastcall ext_00548200(void* self);
+extern float __fastcall ext_00548220(void* self);
+extern float __fastcall ext_00548240(void* self);
+extern void __fastcall ext_00547C20(void* self);
+extern uint8_t __fastcall ext_005D0AF0(void* self);
+extern void* __fastcall ext_005DC960(void* self);
+
+extern const double mem_00993828;
+extern const float mem_00956050;
+extern const float mem_00956CB4;
+extern const float mem_0092C8CC;
+extern const float mem_009324A4;
+
+extern void (__stdcall *mem_00925414)(); // glPushMatrix
+extern void (__stdcall *mem_009253D4)(); // glLoadIdentity
+extern void (__stdcall *mem_0092546C)(uint32_t mask); // glPushAttrib
+extern void (__stdcall *mem_00925490)(uint32_t mode); // glBegin
+extern void (__stdcall *mem_00925418)(uint32_t cap); // glEnable
+extern void (__stdcall *mem_0092551C)(uint32_t face, uint32_t mode); // glPolygonMode
+extern void (__stdcall *mem_00925500)(uint32_t target, uint32_t pname, float param); // glTexEnvf
+extern void (__stdcall *mem_009254F0)(uint32_t target, uint32_t texture); // glBindTexture
+extern void (__stdcall *mem_00925508)(uint32_t target, int32_t level, int32_t xoffset, int32_t yoffset, int32_t width, int32_t height, uint32_t format, uint32_t type, const void* pixels); // glTexSubImage2D
+extern void (__stdcall *mem_009254FC)(float s, float t); // glTexCoord2f
+extern void (__stdcall *mem_0092548C)(float x, float y, float z); // glVertex3f
+extern void (__stdcall *mem_00925488)(); // glEnd
+extern void (__stdcall *mem_00925438)(uint32_t cap); // glDisable
+extern void (__stdcall *mem_0092542C)(uint32_t func); // glDepthFunc
+extern void (__stdcall *mem_0092552C)(); // glPopAttrib
+extern void (__stdcall *mem_009254A4)(float r, float g, float b); // glColor3f
+extern void (__stdcall *mem_00925520)(float width); // glLineWidth
+extern void (__stdcall *mem_00925494)(int32_t factor, uint16_t pattern); // glLineStipple
+extern void (__stdcall *mem_009254F8)(float x, float y); // glVertex2f
+extern void (__stdcall *mem_009254D0)(float r, float g, float b, float a); // glColor4f
+extern void (__stdcall *mem_00925404)(); // glPopMatrix
+
+extern void __fastcall fn_00548AB0(void* self) {
+    if (!ext_005481E0(self) && lift_field<uint32_t>(self, 0xA4) == 0) {
+        ext_00548FBB(self);
+        return;
+    }
+
+    uint32_t mode = ext_00548260(self);
+    float f20 = ext_00548200(self);
+    float f14 = static_cast<float>(lift_field<double>(self, 0xC0));
+    float f28 = ext_00548220(self);
+
+    double d28 = static_cast<double>(f28 * f20);
+    double d20 = static_cast<double>(f14) / (static_cast<double>(f28) * d28);
+    float f0c = f28 * static_cast<float>(d20);
+
+    float r240 = ext_00548240(self);
+    float f28_b = static_cast<float>(d28);
+    float f28_c = static_cast<float>(static_cast<double>(f28_b) * d20);
+    float f10 = r240 * f28_c;
+
+    if (f0c > 1.0f) {
+        f10 = f10 / f0c;
+        f0c = 1.0f;
+    }
+
+    float half_x = static_cast<float>((1.0f - f0c) * mem_00993828);
+    float half_y = static_cast<float>((f14 - f10) * mem_00993828);
+
+    mem_00925414(); // glPushMatrix
+    mem_009253D4(); // glLoadIdentity
+    mem_0092546C(0x8); // glPushAttrib(GL_ENABLE_BIT)
+
+    void* objA4 = lift_field<void*>(self, 0xA4);
+    if (objA4 != nullptr) {
+        if (lift_field<uint8_t>(self, 0xAC) != 0) {
+            ext_00547C20(self);
+        }
+        mem_00925418(0xDE1); // GL_TEXTURE_2D
+        mem_00925418(0xB71); // GL_DEPTH_TEST
+        mem_0092551C(0x404, 0x1B02); // GL_FRONT, GL_FILL
+        mem_00925500(0x2300, 0x2200, mem_00956050); // GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE
+        mem_009254F0(0xDE1, lift_field<uint32_t>(self, 0xA8));
+
+        if (ext_005D0AF0(objA4) != 0) {
+            void* pixels = ext_005DC960(objA4);
+            mem_00925508(0xDE1, 0, 0, 0, 0x100, 0x100, 0x80E0, 0x1401, pixels);
+        }
+
+        float s34 = lift_field<float>(objA4, 0x34);
+        float s38 = lift_field<float>(objA4, 0x38);
+        float s3c = lift_field<float>(objA4, 0x3C);
+        float s40 = lift_field<float>(objA4, 0x40);
+
+        float quad_w = f0c * s34;
+        float quad_x = static_cast<float>((1.0f - quad_w) * mem_00993828) - half_x + s3c;
+        float quad_h = f10 * s38;
+        float quad_y = (f14 - quad_h) * static_cast<float>(mem_00993828) - half_y + s40;
+
+        mem_00925490(0x7); // GL_QUADS
+        mem_009254FC(0.0f, 0.0f);
+        mem_0092548C(quad_x, quad_y, mem_00956CB4);
+
+        mem_009254FC(1.0f, 0.0f);
+        mem_0092548C(quad_x + quad_w, quad_y, mem_00956CB4);
+
+        mem_009254FC(1.0f, 1.0f);
+        mem_0092548C(quad_x + quad_w, quad_y + quad_h, mem_00956CB4);
+
+        mem_009254FC(0.0f, 1.0f);
+        mem_0092548C(quad_x, quad_y + quad_h, mem_00956CB4);
+
+        mem_00925488(); // glEnd
+        mem_00925438(0xDE1); // GL_TEXTURE_2D
+        mem_0092542C(0x201); // GL_LESS
+        mem_00925438(0xB71); // GL_DEPTH_TEST
+    }
+
+    if (ext_005481E0(self) != 0) {
+        if (mode == 1) {
+            mem_009254A4(1.0f, 1.0f, 1.0f);
+            mem_0092546C(0x4); // GL_LINE_BIT
+            mem_00925520(mem_0092C8CC);
+            mem_00925494(2, 0xAAAA);
+            mem_00925418(0xB24); // GL_LINE_STIPPLE
+            mem_0092551C(0x404, 0x1B01); // GL_FRONT, GL_LINE
+            mem_00925490(0x7); // GL_QUADS
+            mem_009254F8(half_x, half_y);
+            mem_009254F8(half_x + f0c, half_y);
+            mem_009254F8(half_x + f0c, half_y + f10);
+            mem_009254F8(half_x, half_y + f10);
+            mem_00925488(); // glEnd
+            mem_0092552C(); // glPopAttrib
+        } else {
+            mem_0092551C(0x404, 0x1B02); // GL_FRONT, GL_FILL
+            mem_009254D0(mem_009324A4, mem_009324A4, mem_009324A4, mem_009324A4);
+            mem_0092546C(0x2000); // GL_COLOR_BUFFER_BIT
+            if (mode == 2) {
+                mem_00925418(0xBE2); // GL_BLEND
+            }
+            mem_00925490(0x8); // GL_QUAD_STRIP
+            mem_009254F8(0.0f, 0.0f);
+            mem_009254F8(half_x, half_y);
+            mem_009254F8(0.0f, 1.0f);
+            mem_009254F8(half_x, half_y + f10);
+            mem_009254F8(f14, 1.0f);
+            mem_009254F8(half_x + f0c, half_y + f10);
+            mem_009254F8(f14, 0.0f);
+            mem_009254F8(half_x + f0c, half_y);
+            mem_009254F8(0.0f, 0.0f);
+            mem_009254F8(half_x, half_y);
+            mem_00925488(); // glEnd
+            mem_0092552C(); // glPopAttrib
+        }
+    }
+
+    mem_0092552C(); // glPopAttrib
+    mem_00925404(); // glPopMatrix
+}
+} // namespace lift_00548AB0
