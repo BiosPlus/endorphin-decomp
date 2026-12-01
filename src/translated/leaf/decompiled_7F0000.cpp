@@ -6174,3 +6174,81 @@ float fn_007FAB40(int32_t count, float* p, const float* dir, float tol, uint32_t
     return fmin;
 }
 } // namespace lift_007FAB40
+
+// [0x007F7000]
+namespace lift_007F7000 {
+// @name buildConvexHull2DGroupedByNormal
+// @summary Groups contact points by normal similarity (dot > 0.9) and builds a 2D convex hull for each group.
+// @field ContactPoint +0x0c float[3] normal
+
+extern int32_t ext_007F6AB0(const float* normal, const void* inPoints, int32_t numPoints, void* outPoints, int32_t maxOutPoints, int32_t arg5, float arg6);
+extern void ext_006A6E8C(void);
+extern void ext_006A6EC0(void);
+extern void ext_006A745E(void);
+extern uint32_t mem_00AA7E40;
+
+int32_t fn_007F7000(int32_t /*unused*/, const void* inPoints, int32_t numPoints, void* outPoints, int32_t maxOutPoints, int32_t arg5, float arg6) {
+    (void)ext_006A6E8C;
+    (void)ext_006A6EC0;
+    (void)ext_006A745E;
+    (void)mem_00AA7E40;
+    if (numPoints == 0 || maxOutPoints == 0) {
+        return 0;
+    }
+
+    if (numPoints == 1) {
+        std::memcpy(outPoints, inPoints, 40);
+        return 1;
+    }
+
+    std::vector<uint8_t> tempPoints(static_cast<size_t>(numPoints) * 40);
+    std::vector<int32_t> used(static_cast<size_t>(numPoints), 0);
+
+    const uint8_t* inBytes = static_cast<const uint8_t*>(inPoints);
+    uint8_t* outBytes = static_cast<uint8_t*>(outPoints);
+
+    int32_t totalOut = 0;
+    int32_t totalProcessed = 0;
+
+    while (totalProcessed < numPoints) {
+        int32_t batchCount = 0;
+        const float* refNormal = nullptr;
+        uint8_t* dst = tempPoints.data();
+
+        for (int32_t i = 0; i < numPoints; ++i) {
+            if (used[i] != 0) {
+                continue;
+            }
+
+            const uint8_t* pt = inBytes + static_cast<size_t>(i) * 40;
+            const float* ptNormal = reinterpret_cast<const float*>(pt + 12);
+
+            if (refNormal == nullptr) {
+                refNormal = ptNormal;
+            }
+
+            float dot = ptNormal[1] * refNormal[1] + ptNormal[0] * refNormal[0] + refNormal[2] * refNormal[2];
+            if (static_cast<double>(dot) > 0.9) {
+                std::memcpy(dst, pt, 40);
+                dst += 40;
+                ++batchCount;
+                used[i] = 1;
+            }
+        }
+
+        int32_t added = ext_007F6AB0(
+            refNormal,
+            tempPoints.data(),
+            batchCount,
+            outBytes + static_cast<size_t>(totalOut) * 40,
+            maxOutPoints,
+            arg5,
+            arg6
+        );
+        totalOut += added;
+        totalProcessed += batchCount;
+    }
+
+    return totalOut;
+}
+} // namespace lift_007F7000
