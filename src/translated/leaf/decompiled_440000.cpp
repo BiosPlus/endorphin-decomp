@@ -8517,3 +8517,129 @@ void __thiscall fn_00440B00(void* self, void* out) {
     ext_00493D90(c0);
 }
 } // namespace lift_00440B00
+
+// [0x00441E30]
+namespace lift_00441E30 {
+// @name Unknown::drawTimelineLabels
+// @class Unknown
+// @summary Draws start, end, and optional centered (ellipsized) label text within a timeline bar rectangle.
+// @field Unknown +0x48 void* field_0x48
+// @field Unknown +0xa0 uint8_t showLabel
+
+
+extern void __stdcall ext_00441A60(void* dst, const void* src);
+extern uint32_t __thiscall ext_0066A180(void* self);
+extern int32_t __thiscall ext_00441020(void* self);
+extern void* __cdecl ext_00404F00(void* out_str, int32_t value);
+extern int32_t __thiscall ext_00441040(void* self);
+extern uint32_t __thiscall ext_00414260(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+extern void* __thiscall ext_00440770(void* self);
+extern int32_t ext_006A6DE0(double val);
+
+extern uint32_t mem_00924080;
+extern uint32_t mem_009242F0;
+extern uint32_t mem_009242F4;
+extern uint32_t mem_00924300;
+extern uint32_t mem_0092431C;
+extern uint32_t mem_00924E44;
+extern uint32_t mem_00924ECC;
+extern uint32_t mem_00924FB8;
+extern uint32_t mem_00924FC8;
+extern uint32_t mem_00924FD4;
+extern uint32_t mem_00924FDC;
+extern uint32_t mem_00924FE0;
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_0092511C;
+extern uint32_t mem_00925134;
+
+void __thiscall fn_00441E30(void* self, void* arg1, void* arg2) {
+    (void)mem_00924080; (void)mem_009242F0; (void)mem_009242F4; (void)mem_00924300;
+    (void)mem_0092431C; (void)mem_00924E44; (void)mem_00924ECC; (void)mem_00924FB8;
+    (void)mem_00924FC8; (void)mem_00924FD4; (void)mem_00924FDC; (void)mem_00924FE0;
+    (void)mem_00924FF0; (void)mem_00924FF4; (void)mem_0092511C; (void)mem_00925134;
+    int32_t local_rect[4]{};
+    ext_00441A60(local_rect, arg1);
+
+    void* vtable = *reinterpret_cast<void**>(arg2);
+    auto fn_v38 = *reinterpret_cast<void(__thiscall**)(void*, uint32_t)>(
+        reinterpret_cast<uintptr_t>(vtable) + 0x38);
+    uint32_t arg_74 = ext_0066A180(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(arg1) + 0x74));
+    fn_v38(arg2, arg_74);
+
+    std::string startStr;
+    ext_00404F00(&startStr, ext_00441020(self));
+
+    std::string endStr;
+    ext_00404F00(&endStr, ext_00441040(self));
+
+    using GetTextExtentPoint32A_t = int(__stdcall*)(HDC, const char*, int, SIZE*);
+    auto getTextExtent = reinterpret_cast<GetTextExtentPoint32A_t>(static_cast<uintptr_t>(mem_00924080));
+
+    HDC hdc = *reinterpret_cast<HDC*>(reinterpret_cast<uintptr_t>(arg2) + 0x8);
+    SIZE startSize{};
+    getTextExtent(hdc, startStr.c_str(), static_cast<int>(startStr.size()), &startSize);
+
+    SIZE endSize{};
+    getTextExtent(hdc, endStr.c_str(), static_cast<int>(endStr.size()), &endSize);
+
+    int32_t totalTextWidth = startSize.cx + endSize.cx + 0x12;
+    int32_t left = lift_field<int32_t>(arg1, 0x10);
+    int32_t right = lift_field<int32_t>(arg1, 0x14);
+    int32_t width = right - left;
+
+    void* obj48 = lift_field<void*>(self, 0x48);
+    int32_t minX = lift_field<int32_t>(obj48, 0xfc);
+    int32_t maxX = lift_field<int32_t>(arg1, 0x8);
+    int32_t y = local_rect[0] + 2;
+
+    if (width >= totalTextWidth) {
+        int32_t x1 = left + 6;
+        if (x1 >= minX && (startSize.cx + x1) < maxX) {
+            ext_00414260(arg2, static_cast<uint32_t>(x1), static_cast<uint32_t>(y),
+                         static_cast<uint32_t>(reinterpret_cast<uintptr_t>(startStr.c_str())));
+        }
+
+        int32_t x2 = right - endSize.cx - 6;
+        if (x2 >= minX && (endSize.cx + x2) < maxX) {
+            ext_00414260(arg2, static_cast<uint32_t>(x2), static_cast<uint32_t>(y),
+                         static_cast<uint32_t>(reinterpret_cast<uintptr_t>(endStr.c_str())));
+        }
+    }
+
+    if (lift_field<uint8_t>(self, 0xa0) != 0) {
+        std::string label = *reinterpret_cast<std::string*>(ext_00440770(self));
+        int32_t availWidth = width - totalTextWidth - 6;
+
+        SIZE labelSize{};
+        getTextExtent(hdc, label.c_str(), static_cast<int>(label.size()), &labelSize);
+
+        if (labelSize.cx > availWidth) {
+            std::string prefix = label;
+            std::string ellipsized = label;
+            while (!prefix.empty()) {
+                prefix.pop_back();
+                ellipsized = prefix + "...";
+                getTextExtent(hdc, ellipsized.c_str(), static_cast<int>(ellipsized.size()), &labelSize);
+                if (labelSize.cx <= availWidth) {
+                    break;
+                }
+            }
+            if (!prefix.empty()) {
+                label = ellipsized;
+            } else {
+                label.clear();
+            }
+        }
+
+        if (!label.empty()) {
+            int32_t offset = ext_006A6DE0(static_cast<double>(width - labelSize.cx) * -0.5);
+            int32_t xLabel = left - offset;
+            if (xLabel >= minX && (labelSize.cx + xLabel) < maxX) {
+                ext_00414260(arg2, static_cast<uint32_t>(xLabel), static_cast<uint32_t>(y),
+                             static_cast<uint32_t>(reinterpret_cast<uintptr_t>(label.c_str())));
+            }
+        }
+    }
+}
+} // namespace lift_00441E30
