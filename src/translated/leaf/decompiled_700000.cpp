@@ -8608,3 +8608,205 @@ void* __thiscall fn_007006E0(void* self, uint32_t arg1) {
     return self;
 }
 } // namespace lift_007006E0
+
+// [0x00707500] sub_00707500 (1046 bytes)
+namespace lift_00707500 {
+extern int mem_00B5E400;
+extern int mem_00B5EB78;
+
+extern void* __thiscall ext_00706EF0(void* self);
+extern void* __thiscall ext_006B9D10(void* self);
+extern int32_t __thiscall ext_006E7460(void* self);
+extern char* ext_00705D90(char* out, const char* s1, const char* s2);
+extern void* __thiscall ext_006B9E60(void* self, void* arg);
+extern void __thiscall ext_006B9D70(void* self);
+extern uint32_t ext_006FC6E0(uint32_t index);
+extern void* __thiscall ext_006FA5A0(void* self, uint32_t arg);
+extern void* __thiscall ext_00706CD0(void* self, uint32_t arg);
+extern void __thiscall ext_006FB520(void* self, void* src);
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+extern void* __cdecl ext_007070D0(void* arg1, void* arg2, void* out);
+
+// @name Unknown::dispatchTaggedPairOp_00707500
+// @class Unknown
+// @summary Op-dispatched handler (ops 1..15) that validates a tagged pair against this object, walks a vtable-driven lookup chain, and always returns true.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x10 uint8_t field_0x10
+// @field Unknown +0x18 void* field_0x18
+bool __thiscall fn_00707500(void* self, int32_t op, void* a, int32_t b) {
+    using GetKeyFn = int32_t(__thiscall*)(void*);
+    using PredFn = uint8_t(__thiscall*)(void*, int32_t);
+    using PutFn = void(__thiscall*)(void*, int32_t);
+    using DispatchFn = void(__thiscall*)(void*, int32_t, void*, int32_t, int32_t);
+
+    // Scratch stack frame: the original addresses locals as [esp+NN]; keep the same offsets.
+    alignas(8) uint8_t frame[0x170] = {};
+    uint8_t* L1 = frame + 0x24;     // object initialised by ext_006B9D10
+    uint8_t* Tbuf = frame + 0x28;   // this for ext_006B9E60
+    uint8_t* outBuf = frame + 0x110;
+    uint8_t* Ubj = frame + 0x108;
+    uint8_t* T70 = frame + 0x70;
+    uint8_t* TBC = frame + 0xbc;
+
+    // Vtable slot access: obj->vtable[off] where off is the original byte offset.
+    auto vfunc = [](void* obj, std::ptrdiff_t off) -> void* {
+        uint8_t* vtbl = *reinterpret_cast<uint8_t**>(obj);
+        return *reinterpret_cast<void**>(vtbl + off);
+    };
+    auto keyOf = [&](void* o) -> int32_t {
+        return reinterpret_cast<GetKeyFn>(vfunc(o, 0x84))(o);
+    };
+    auto predOf = [&](void* o, int32_t arg) -> bool {
+        return reinterpret_cast<PredFn>(vfunc(o, 0x14))(o, arg) != 0;
+    };
+    auto dispatch = [&](int32_t code, void* p, int32_t x, int32_t y) {
+        reinterpret_cast<DispatchFn>(vfunc(self, 0xa4))(self, code, p, x, y);
+    };
+    // Pair layout {tag, ptr}: returns pair->ptr when non-null and its tag equals pair->tag.
+    auto pairMatches = [](void* pair) -> void* {
+        void* p = lift_field<void*>(pair, 4);
+        if (!p || lift_field<uint32_t>(p, 0) != lift_field<uint32_t>(pair, 0)) {
+            return nullptr;
+        }
+        return p;
+    };
+    auto chainOk = [&](void* q) -> bool {
+        if (keyOf(q) == -1) {
+            return false;
+        }
+        void* s = ext_00706EF0(q);
+        if (!s || lift_field<uint8_t>(s, 0) == 0) {
+            return false;
+        }
+        if (!predOf(self, keyOf(q))) {
+            return false;
+        }
+        if (!predOf(q, keyOf(q))) {
+            return false;
+        }
+        return true;
+    };
+
+    // One iteration of the lookup chain; returns false when the chain breaks.
+    auto loopStep = [&](void*& cur, void* q) -> bool {
+        int32_t v = ext_006E7460(L1);
+        void* r = ext_00706EF0(cur);
+        char* buf = ext_00705D90(reinterpret_cast<char*>(outBuf), static_cast<const char*>(r),
+                                 reinterpret_cast<const char*>(static_cast<uintptr_t>(v)));
+        ext_006B9E60(Tbuf, buf);
+        ext_006B9D70(Ubj);
+
+        int32_t k = keyOf(q);
+        void* cand;
+        if (k != -1 && k != mem_00B5E400) {
+            uint32_t idx = ext_006FC6E0(static_cast<uint32_t>(k));
+            void* node = ext_006FA5A0(cur, idx);
+            cand = lift_field<void*>(node, 0x18);
+        } else {
+            cand = lift_field<void*>(cur, 0x18);
+        }
+        if (!cand) {
+            return false;
+        }
+
+        int32_t k2 = keyOf(q);
+        void* hit;
+        if (k2 != -1 && k2 != mem_00B5E400) {
+            uint32_t idx = ext_006FC6E0(static_cast<uint32_t>(k2));
+            void* node = ext_006FA5A0(cur, idx);
+            hit = ext_00706CD0(static_cast<uint8_t*>(node) + 0x10, 0);
+        } else {
+            hit = ext_00706CD0(static_cast<uint8_t*>(cur) + 0x10, 0);
+        }
+        if (hit && !predOf(hit, mem_00B5EB78)) {
+            hit = nullptr;
+        }
+
+        // Pair 1: {key, node} loaded from hit; the node's first dword must equal the key.
+        ext_006FB520(frame + 0x14, hit);
+        void* p1 = lift_field<void*>(frame, 0x18);
+        if (!p1 || lift_field<uint32_t>(p1, 0) != lift_field<uint32_t>(frame, 0x14)) {
+            return false;
+        }
+
+        int32_t k3 = keyOf(q);
+        void* hit2;
+        if (k3 != -1 && k3 != mem_00B5E400) {
+            uint32_t idx = ext_006FC6E0(static_cast<uint32_t>(k3));
+            void* node = ext_006FA5A0(cur, idx);
+            hit2 = ext_00706CD0(static_cast<uint8_t*>(node) + 0x10, 0);
+        } else {
+            hit2 = ext_00706CD0(static_cast<uint8_t*>(cur) + 0x10, 0);
+        }
+        if (hit2 && !predOf(hit2, mem_00B5EB78)) {
+            hit2 = nullptr;
+        }
+        cur = hit2;
+
+        // Pair 2: same shape as pair 1, advances the chain via node->next.
+        ext_006FB520(frame + 0x1c, cur);
+        void* p2 = lift_field<void*>(frame, 0x20);
+        if (!p2 || lift_field<uint32_t>(p2, 0) != lift_field<uint32_t>(frame, 0x1c)) {
+            return false;
+        }
+        cur = lift_field<void*>(p2, 4);
+        return true;
+    };
+
+    // Tail reached after the chain loop exits (both normal end and early break).
+    auto tailSection = [&](void* q) {
+        ext_006B9D10(T70);
+        void* s = ext_00706EF0(q);
+        ext_006B9D80(TBC, static_cast<const char*>(s));
+        ext_007070D0(L1, TBC, T70);
+        ext_006B9D70(TBC);
+        int32_t v2 = ext_006E7460(T70);
+        reinterpret_cast<PutFn>(vfunc(q, 0x90))(q, v2);
+        ext_006B9D70(T70);
+        ext_006B9D70(L1);
+    };
+
+    // Case with a tag-equality gate on arg a: dispatch(code, a, 0, y) when the pair matches.
+    auto caseGated = [&](int32_t code, int32_t y) {
+        if (pairMatches(a)) {
+            dispatch(code, a, 0, y);
+        }
+    };
+
+    // Main case: validates the chain rooted at a->ptr->ptr and runs the lookup loop.
+    auto caseMain = [&]() {
+        dispatch(4, a, 0, b);
+        void* p = pairMatches(a);
+        if (p) {
+            void* q = lift_field<void*>(p, 4);
+            if (chainOk(q)) {
+                ext_006B9D10(L1);
+                void* cur = self;
+                while (cur && loopStep(cur, q)) {
+                }
+                tailSection(q);
+            }
+        }
+        dispatch(0x1f, a, 0, b);
+    };
+
+    // Case with no gate: two dispatches on a.
+    auto caseFixed = [&]() {
+        dispatch(5, a, 0, -1);
+        dispatch(0x1f, a, 0, b);
+    };
+
+    // Op-to-case map. The jump-table bytes at 0x707918/0x707934 could not be read
+    // here, so this assignment is UNVERIFIED (case bodies themselves follow the asm).
+    switch (op - 1) {
+        case 0: caseGated(0x1c, -1); break;
+        case 1: caseMain(); break;
+        case 2: caseFixed(); break;
+        case 3: caseGated(0x1d, -1); break;
+        case 4: caseGated(0x20, b); break;
+        case 5: caseGated(0x21, b); break;
+        default: break;
+    }
+    return true;
+}
+} // namespace lift_00707500
