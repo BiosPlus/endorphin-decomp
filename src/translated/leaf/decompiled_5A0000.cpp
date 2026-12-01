@@ -8942,3 +8942,35 @@ uint8_t __thiscall fn_005A6380(void* self, uint32_t mode) {
     }
 }
 } // namespace lift_005A6380
+
+// [0x005A1A30]
+namespace lift_005A1A30 {
+// @name Unknown::dispatchRange_005A1A30
+// @class Unknown
+// @summary Reads global mem_00B40640 twice, forwards it to ext_005A13C0 and ext_005A1150, then notifies the sub-object at this+0x04 with mode-dependent flags.
+
+extern uint32_t mem_00B40640;
+
+void ext_005A13C0(void* self, uint32_t arg0);
+extern void __fastcall ext_005A1150(void* self, void* edx, int32_t arg1, uint32_t arg2);
+extern void ext_00586A50(void* self, uint32_t arg0, uint32_t arg1);
+
+void fn_005A1A30(void* self, uint32_t arg1) {
+    uint32_t g1 = mem_00B40640;
+    ext_005A13C0(self, g1);
+
+    uint32_t g2 = mem_00B40640;
+    ext_005A1150(self, nullptr, static_cast<int32_t>(arg1), g2);
+
+    void* sub = static_cast<uint8_t*>(self) + 0x04;
+    uint32_t flag = (arg1 == 0) ? 1u : 0u;
+    ext_00586A50(sub, flag, 0x00200000u);
+
+    if (arg1 == 2 || arg1 == 4) {
+        ext_00586A50(sub, 1u, 0x01000000u);
+        return;
+    }
+
+    ext_00586A50(sub, 0u, 0x01000000u);
+}
+} // namespace lift_005A1A30
