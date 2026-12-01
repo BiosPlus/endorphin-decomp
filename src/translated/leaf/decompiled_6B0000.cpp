@@ -9241,3 +9241,189 @@ void __thiscall fn_006B7AC0(void* self, uint32_t unused_arg, LONG x, LONG y) {
     ext_006A5EA8(self);
 }
 } // namespace lift_006B7AC0
+
+// [0x006BDB10] sub_006BDB10 (912 bytes)
+namespace lift_006BDB10 {
+// Known callee 0x006B99C0: sub_006B99C0 (Getter returning int32_t field at offset +0x4.)
+extern uintptr_t __thiscall ext_006B99C0(void* self);
+// Known callee 0x006C3030: sub_006C3030 (Getter returning field at offset +0x158.)
+extern uintptr_t __thiscall ext_006C3030(void* self);
+// Known callee 0x007021F0: sub_007021F0 (Returns global int32 value from mem_00B5E75C.)
+extern int32_t __cdecl ext_007021F0(void);
+// Known callee 0x006C3150: CheckChildReturnsSix_006C3150
+extern uintptr_t __thiscall ext_006C3150(void* self);
+// Known callee 0x006C3120: Unknown::getFieldObjIfStatus5
+extern uintptr_t __thiscall ext_006C3120(void* self);
+// Known callee 0x006C30F0: Unknown::GetSubobject158IfVirtualReturns4
+extern uintptr_t __thiscall ext_006C30F0(void* self);
+// Known callee 0x006FDF30: Unknown::CountMatchingByIndex
+extern int32_t __thiscall ext_006FDF30(void* self, uint32_t index);
+// Known callee 0x006FDF90: Unknown::FindNthMatchingEntry
+extern uintptr_t __thiscall ext_006FDF90(void* self, uint32_t ordinal, uint32_t index);
+// Known callee 0x00715550: sub_00715550 (Getter returning int32_t field at offset +0xC.)
+extern uintptr_t __thiscall ext_00715550(void* self);
+// Known callee 0x006FC6E0: Unknown::GetEntryFieldC_ByIndex
+extern uintptr_t __cdecl ext_006FC6E0(uint32_t index);
+// Known callee 0x006FA5A0: findOrCreateAcceptingEntry (thiscall(self, key) -> table entry object)
+extern uintptr_t __thiscall ext_006FA5A0(void* self, uintptr_t key);
+// Known callee 0x006BDAF0: Unknown::MatchesLinkedTag
+extern BOOLEAN __thiscall ext_006BDAF0(void* self);
+// Known callee 0x006FB520: Unknown::loadPairViaPointer (pair.first = *src, pair.second = src; zeroed if src null.)
+extern void __thiscall ext_006FB520(void* pair, void* src);
+// Known callee 0x006D2170: DynamicArray::InsertAt
+extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+extern int mem_00B5E400;
+extern int mem_00B5EB78;
+
+// Pair produced by loadPairViaPointer: first = *src, second = src.
+struct Pair8 {
+    void* first;
+    void* second;
+};
+
+static inline void* as_ptr(uintptr_t v) {
+    return reinterpret_cast<void*>(v);
+}
+
+static inline void* ptr_field(const void* base, std::ptrdiff_t off) {
+    return lift_field<void*>(base, off);
+}
+
+static inline int32_t i32_field(const void* base, std::ptrdiff_t off) {
+    return lift_field<int32_t>(base, off);
+}
+
+// Virtual call helper: byte offset / 4 indexes the vtable.
+template <typename R, typename... A>
+inline R vcall(void* obj, std::size_t byte_off, A... args) {
+    void** vt = *reinterpret_cast<void***>(obj);
+    return reinterpret_cast<R (*)(void*, A...)>(vt[byte_off / 4])(obj, args...);
+}
+
+static bool containsValue(const int32_t* arr, int32_t count, int32_t value) {
+    for (int32_t i = 0; i < count; ++i) {
+        if (arr[i] == value) return true;
+    }
+    return false;
+}
+
+// Container used for the record array: P itself for the sentinel values of G,
+// otherwise findOrCreateAcceptingEntry(receiver, GetEntryFieldC_ByIndex(G)).
+static void* containerFor(void* receiver, void* P, int32_t G) {
+    if (G == -1 || G == mem_00B5E400) return P;
+    uintptr_t key = ext_006FC6E0(static_cast<uint32_t>(G));
+    return as_ptr(ext_006FA5A0(receiver, key));
+}
+
+// Record at rec: if MatchesLinkedTag(rec), candidate = rec->+4->+4; the candidate is
+// kept only if its vtable slot 5 accepts mem_00B5EB78.
+static void* linkedCandidate(void* rec) {
+    if (!ext_006BDAF0(rec)) return nullptr;
+    void* linked = ptr_field(rec, 4);
+    void* cand = ptr_field(linked, 4);
+    if (!cand) return nullptr;
+    uint8_t ok = vcall<uint8_t>(cand, 0x14, mem_00B5EB78);
+    return ok ? cand : nullptr;
+}
+
+// Value from a loaded pair: obj = second->+4, then obj's vtable slot 0x12c/4 is called
+// when *second matches pair.first (as the original compares).
+// A null obj would fault in the original; here it yields 0.
+static uint32_t pairedValue(const Pair8& pair) {
+    if (!pair.second) return 0;
+    if (ptr_field(pair.second, 0) != pair.first) return 0;
+    void* obj = ptr_field(pair.second, 4);
+    if (!obj) return 0;
+    return vcall<uint32_t>(obj, 0x12c);
+}
+
+// Entry kind 0: append linked values into the entry's dynamic array (at +0x8)
+// until it reaches the container's count (+0x14).
+static void collectZeroKind(void* self, void* P, void* ent, int32_t G) {
+    void* dyn = static_cast<char*>(ent) + 8;
+    for (;;) {
+        const int32_t cnt = i32_field(dyn, 0);
+        const int32_t limit = i32_field(containerFor(self, P, G), 0x14);
+        if (cnt >= limit) break;
+        const int32_t k = i32_field(dyn, 0);
+        void* T = containerFor(self, P, G);
+        void* rec = static_cast<char*>(ptr_field(T, 0x10)) + 12 * static_cast<std::ptrdiff_t>(k);
+        void* cand = linkedCandidate(rec);
+        Pair8 pair{};
+        ext_006FB520(&pair, cand);
+        uint32_t val = pairedValue(pair);
+        ext_006D2170(dyn, i32_field(dyn, 0), &val);
+    }
+}
+
+// Entry kind 2: for each record m of the container, if the entry's index table
+// (+0x30, length +0x20) contains m, insert the record's value into the dynamic
+// array (+0x8) and rewrite every table slot equal to m with the returned index.
+static void collectTwoKind(void* P, void* ent, int32_t G) {
+    void* dyn = static_cast<char*>(ent) + 8;
+    const int32_t n = i32_field(containerFor(P, P, G), 0x14);
+    for (int32_t m = 0; m < n; ++m) {
+        void* T = containerFor(P, P, G);
+        void* rec = static_cast<char*>(ptr_field(T, 0x10)) + 12 * static_cast<std::ptrdiff_t>(m);
+        void* cand = linkedCandidate(rec);
+        Pair8 pair{};
+        ext_006FB520(&pair, cand);
+        const int32_t c2 = i32_field(ent, 0x20);
+        int32_t* idx = reinterpret_cast<int32_t*>(ptr_field(ent, 0x30));
+        if (!containsValue(idx, c2, m)) continue;
+        uint32_t val = pairedValue(pair);
+        const int32_t r = ext_006D2170(dyn, i32_field(dyn, 0), &val);
+        if (r == m) continue;
+        const int32_t c2b = i32_field(ent, 0x20);
+        int32_t* idx2 = reinterpret_cast<int32_t*>(ptr_field(ent, 0x30));
+        for (int32_t j = 0; j < c2b; ++j) {
+            if (idx2[j] == m) idx2[j] = r;
+        }
+    }
+}
+
+// @name Unknown::collectMatchingChildrenVariant_006BDB10
+// @class Unknown
+// @summary For each child in the list at self->+4->+0x14 whose +0x158 subobject yields a selector, walks matching entries and appends linked results into their dynamic arrays.
+// @field ChildList +0x14 void* field_0x14
+// @field Entry +0x04 int32_t field_0x04
+// @field Entry +0x08 int32_t field_0x08
+// @field Entry +0x20 int32_t field_0x20
+// @field Entry +0x30 void* field_0x30
+// @field Container +0x10 void* field_0x10
+// @field Container +0x14 int32_t field_0x14
+// @field LinkedRecord +0x04 void* field_0x04
+void fn_006BDB10(void* self) {
+    const int32_t N = static_cast<int32_t>(ext_006B99C0(as_ptr(ext_006B99C0(self))));
+    for (int32_t i = 0; i < N; ++i) {
+        void* childArr = ptr_field(as_ptr(ext_006B99C0(self)), 0x14);
+        void* child = reinterpret_cast<void* const*>(childArr)[i];
+        void* sub158 = as_ptr(ext_006C3030(child));
+        void* P = vcall<void*>(child, 0x0c);
+        const int32_t G = ext_007021F0();
+        if (!sub158) continue;
+
+        const uint32_t V = vcall<uint32_t>(sub158, 0x00);
+        void* Q = nullptr;
+        switch (V) {
+            case 4: Q = as_ptr(ext_006C30F0(child)); break;
+            case 5: Q = as_ptr(ext_006C3120(child)); break;
+            case 6: Q = as_ptr(ext_006C3150(child)); break;
+            default: continue;
+        }
+        if (!Q) continue;
+
+        const int32_t M = ext_006FDF30(Q, 3);
+        for (int32_t j = 0; j < M; ++j) {
+            const uintptr_t E = ext_006FDF90(Q, static_cast<uint32_t>(j), 3);
+            void* ent = as_ptr(ext_00715550(as_ptr(E)));
+            const int32_t kind = i32_field(ent, 4);
+            if (kind == 0) {
+                collectZeroKind(self, P, ent, G);
+            } else if (kind == 2) {
+                collectTwoKind(P, ent, G);
+            }
+        }
+    }
+}
+} // namespace lift_006BDB10
