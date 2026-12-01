@@ -3938,3 +3938,143 @@ uint32_t fn_00867CA0(void* self) {
     return 0;
 }
 } // namespace lift_00867CA0
+
+// [0x00866F20]
+namespace lift_00866F20 {
+// @name InitHlsNetwork_00866F20
+// @summary Initializes HLS UDP socket, parses HLS_IPADDR tagged entries, and resolves HLSERVER host/port.
+
+
+char* ext_008671C0(const char* name);
+uint32_t ext_0085E1F0(const char* str);
+char* ext_0085E030(char* dst, const char* src);
+void ext_00867230(const char* src);
+void ext_0085D510(uint8_t* dst, uint8_t val, uint32_t count);
+void ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count);
+
+extern uint32_t mem_00AB963C;
+extern uint32_t mem_00AB9618;
+extern uint32_t mem_00AB9638;
+extern char mem_00AC05F8[];
+extern uint32_t mem_00BC63C8;
+extern uint32_t mem_00BC70E4;
+extern uint16_t mem_00BC63E0;
+extern uint16_t mem_00BC63E2;
+extern uint32_t mem_00BC63E4;
+extern uint32_t mem_00BC6724;
+extern uint32_t mem_00BC70C0;
+extern char mem_00AC0604[];
+extern uint32_t mem_00BC671C;
+extern uint32_t mem_00BC6734;
+extern char mem_00BC68D8[];
+extern uint16_t mem_00BC673A;
+extern char mem_00AC0610[];
+extern char mem_00AC0614[];
+extern uint32_t mem_00BC70E8;
+extern uint32_t mem_00BC6728;
+extern char mem_00AC0620[];
+extern uint16_t mem_00BC6400;
+extern uint16_t mem_00BC6402;
+extern uint32_t mem_00BC6404;
+extern uint32_t mem_00BC70F8;
+extern uint32_t mem_00BC6658;
+
+uint32_t sub_00866F20() {
+    uint32_t optval = 1;
+    if (mem_00AB963C != 0) {
+        return 1;
+    }
+    mem_00AB963C = 1;
+    mem_00AB9618 = 0;
+    mem_00AB9638 = 0;
+
+    char* envVal = ext_008671C0(mem_00AC05F8);
+    if (envVal != nullptr) {
+        if (ext_0085E1F0(envVal) > 0x63) {
+            envVal[0x63] = '\0';
+        }
+        char envCopy[100];
+        ext_0085E030(envCopy, envVal);
+        if (ext_0085E1F0(envCopy) != 0) {
+            char token[100];
+            token[0] = '\0';
+            uint32_t envLen = ext_0085E1F0(envCopy);
+            if (envLen != 0) {
+                uint32_t idx = 0;
+                do {
+                    char ch = envCopy[idx];
+                    if (ch == '\0' || ch == ',') {
+                        ext_00867230(token);
+                        token[4] = '\0';
+                    } else if (ch != ' ') {
+                        uint32_t tokLen = ext_0085E1F0(token);
+                        if (tokLen < 0x63) {
+                            token[tokLen] = ch;
+                            token[tokLen + 1] = '\0';
+                        }
+                    }
+                    idx++;
+                    envLen = ext_0085E1F0(envCopy);
+                } while (envLen > idx);
+            }
+            ext_00867230(token);
+        }
+    }
+
+    ext_0085D510(reinterpret_cast<uint8_t*>(&mem_00BC63C8), 0, 4);
+    using SocketFn = uint32_t(__stdcall*)(int32_t, int32_t, int32_t);
+    uint32_t sock = reinterpret_cast<SocketFn>(mem_00BC70E4)(2, 2, 0);
+    mem_00BC63C8 = sock;
+    if (sock == 0xFFFFFFFFu) {
+        return 0;
+    }
+
+    mem_00BC63E2 = 0;
+    mem_00BC63E4 = 0;
+    mem_00BC63E0 = 2;
+    using BindFn = int32_t(__stdcall*)(uint32_t, const void*, int32_t);
+    if (reinterpret_cast<BindFn>(mem_00BC6724)(sock, &mem_00BC63E0, 0x10) == -1) {
+        return 0;
+    }
+
+    using SetSockOptFn = int32_t(__stdcall*)(uint32_t, int32_t, int32_t, const void*, int32_t);
+    reinterpret_cast<SetSockOptFn>(mem_00BC70C0)(mem_00BC63C8, 0xFFFF, 0x20, &optval, 4);
+
+    if (mem_00AB9638 == 0) {
+        using GetHostByNameFn = void*(__stdcall*)(const char*);
+        void* hostent = reinterpret_cast<GetHostByNameFn>(mem_00BC671C)(mem_00AC0604);
+        if (hostent != nullptr) {
+            mem_00AB9638 = 1;
+            uint8_t** addrList = *reinterpret_cast<uint8_t***>(static_cast<uint8_t*>(hostent) + 0x0C);
+            uint32_t inAddr = 0;
+            ext_0085D530(reinterpret_cast<uint8_t*>(&inAddr), addrList[0], 4);
+            using InetNtoaFn = const char*(__stdcall*)(uint32_t);
+            const char* ipStr = reinterpret_cast<InetNtoaFn>(mem_00BC6734)(inAddr);
+            ext_0085E030(mem_00BC68D8, ipStr);
+            mem_00BC673A = 0x0BE7;
+
+            using GetServByNameFn = void*(__stdcall*)(const char*, const char*);
+            void* servent = reinterpret_cast<GetServByNameFn>(mem_00BC70E8)(mem_00AC0614, mem_00AC0610);
+            if (servent != nullptr) {
+                uint16_t netPort = *reinterpret_cast<uint16_t*>(static_cast<uint8_t*>(servent) + 0x08);
+                using NtohsFn = uint16_t(__stdcall*)(uint16_t);
+                mem_00BC673A = reinterpret_cast<NtohsFn>(mem_00BC6728)(netPort);
+            }
+        }
+        if (mem_00AB9638 == 0) {
+            mem_00AB9638 = 1;
+            ext_0085E030(mem_00BC68D8, mem_00AC0620);
+            mem_00BC673A = 0x0BE7;
+        }
+    }
+
+    ext_0085D510(reinterpret_cast<uint8_t*>(&mem_00BC6400), 0, 0x10);
+    mem_00BC6400 = 2;
+    using HtonsFn = uint16_t(__stdcall*)(uint16_t);
+    mem_00BC6402 = reinterpret_cast<HtonsFn>(mem_00BC70F8)(mem_00BC673A);
+    using InetAddrFn = uint32_t(__stdcall*)(const char*);
+    mem_00BC6404 = reinterpret_cast<InetAddrFn>(mem_00BC6658)(mem_00BC68D8);
+    mem_00AB9618 = 1;
+    return 1;
+}
+} // namespace lift_00866F20
