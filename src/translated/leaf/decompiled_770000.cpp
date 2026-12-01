@@ -2561,3 +2561,46 @@ bool fn_00779200(void* self, uint32_t /*stack_arg_popped_by_callee*/) {
     return true;
 }
 } // namespace lift_00779200
+
+// [0x0077EC90] sub_0077EC90 (144 bytes)
+namespace lift_0077EC90 {
+// Callees (direct calls, matching the original asm):
+extern void ext_007275F0(void* ecx, const void* str);
+extern void* ext_006B9D80(void* ecx, const char* s);
+extern void ext_0072FD70(void* ecx);
+extern void ext_00728410(void* ecx);
+extern void ext_007284D0(void* ecx);
+extern void ext_007283B0(void* ecx);
+
+// @name Unknown::emitTwoStrings_0077EC90
+// @class Unknown
+// @summary If the argument is non-null, emits two fixed string constants through the subobject at +0xAC+4, then refreshes the sub-object's state via four helpers.
+// @field Unknown +0xac void* field_0xac
+void fn_0077EC90(void* self, void* arg) {
+    if (arg == nullptr) {
+        return;
+    }
+
+    // First string emission through the holder subobject at +0xAC (+4).
+    ext_007275F0(static_cast<char*>(lift_field<void*>(self, 0xac)) + 4,
+                 reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00AAD3A8)));
+
+    // Temporary string object: initialized from a constant, then consumed by the writer.
+    {
+        alignas(8) unsigned char tmp[0x4c] = {};
+        ext_006B9D80(tmp, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00AAD3B4)));
+        ext_0072FD70(static_cast<char*>(lift_field<void*>(self, 0xac)) + 4);
+    }
+
+    // Second string emission, same pattern.
+    {
+        alignas(8) unsigned char tmp[0x4c] = {};
+        ext_006B9D80(tmp, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00AAD39C)));
+        ext_0072FD70(static_cast<char*>(lift_field<void*>(self, 0xac)) + 4);
+    }
+
+    ext_00728410(static_cast<char*>(lift_field<void*>(self, 0xac)) + 4);
+    ext_007284D0(static_cast<char*>(lift_field<void*>(self, 0xac)) + 4);
+    ext_007283B0(static_cast<char*>(lift_field<void*>(self, 0xac)) + 4);
+}
+} // namespace lift_0077EC90
