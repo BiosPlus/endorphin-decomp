@@ -5873,3 +5873,151 @@ bool __thiscall fn_00694D80(void* self, float* outAngles) {
     return collinear;
 }
 } // namespace lift_00694D80
+
+// [0x00698BC0]
+namespace lift_00698BC0 {
+// @name VectorU8::_Insert_range
+// @class VectorU8
+// @summary Inserts a byte range [first, last) into a std::vector<uint8_t> at the given iterator position.
+// @field VectorU8 +0x04 uint8_t* _Myfirst
+// @field VectorU8 +0x08 uint8_t* _Mylast
+// @field VectorU8 +0x0C uint8_t* _Myend
+
+extern void (__cdecl *mem_00925134)(void);
+extern int (__cdecl *mem_009251EC)(void* dest, size_t destsz, const void* src, size_t count);
+
+extern void __cdecl ext_008B63E0(void);
+extern void __thiscall ext_00405FB0(void* self);
+extern void* __cdecl ext_0041A100(uint32_t count, uint32_t unused);
+extern void __cdecl ext_006A5C5C(void* ptr);
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
+extern uint8_t* __thiscall ext_0065D540(void* self, uint8_t* first, uint8_t* last, uint8_t* dst);
+extern uint32_t* __thiscall ext_00410D10(void* self, uint32_t* out, void* iter);
+extern int __thiscall ext_0041A070(void* self);
+extern void __thiscall ext_0065F7F0(void* self, int offset);
+extern void* __cdecl ext_0041A160(const void* first, const void* last, void* destEnd);
+
+struct IterPair_00698BC0 {
+    void* cont;
+    uint8_t* ptr;
+};
+
+void __thiscall fn_00698BC0(
+    void* self,
+    void* where_cont,
+    uint8_t* where_ptr,
+    void* first_cont,
+    uint8_t* first_ptr,
+    void* last_cont,
+    uint8_t* last_ptr,
+    uint32_t /*iter_tag*/)
+{
+    if (last_cont != reinterpret_cast<void*>(static_cast<uintptr_t>(0xFFFFFFFEu)) &&
+        last_cont != nullptr &&
+        last_cont != first_cont) {
+        mem_00925134();
+    }
+
+    uint32_t count = static_cast<uint32_t>(last_ptr - first_ptr);
+    uint8_t* first = lift_field<uint8_t*>(self, 0x04);
+    uint32_t cap = (first == nullptr) ? 0u : static_cast<uint32_t>(lift_field<uint8_t*>(self, 0x0C) - first);
+
+    if (count == 0) {
+        return;
+    }
+
+    uint32_t size = (first == nullptr) ? 0u : static_cast<uint32_t>(lift_field<uint8_t*>(self, 0x08) - first);
+    if (0xFFFFFFFFu - size < count) {
+        ext_00405FB0(self);
+    }
+
+    size = (first == nullptr) ? 0u : static_cast<uint32_t>(lift_field<uint8_t*>(self, 0x08) - first);
+    if (cap < size + count) {
+        uint32_t half_cap = cap >> 1;
+        uint32_t new_cap = (0xFFFFFFFFu - half_cap < cap) ? 0u : (cap + half_cap);
+        size = (first == nullptr) ? 0u : static_cast<uint32_t>(lift_field<uint8_t*>(self, 0x08) - first);
+        if (new_cap < size + count) {
+            new_cap = size + count;
+        }
+
+        uint8_t* new_buf = static_cast<uint8_t*>(ext_0041A100(new_cap, 0));
+        uint8_t* ptr = new_buf;
+        try {
+            uint8_t* cur_first = lift_field<uint8_t*>(self, 0x04);
+            size_t prefix_len = static_cast<size_t>(where_ptr - cur_first);
+            ptr = new_buf + prefix_len;
+            if (prefix_len != 0) {
+                mem_009251EC(new_buf, prefix_len, cur_first, prefix_len);
+            }
+
+            size_t insert_len = static_cast<size_t>(last_ptr - first_ptr);
+            if (insert_len != 0) {
+                mem_009251EC(ptr, insert_len, first_ptr, insert_len);
+                ptr += insert_len;
+            }
+
+            size_t suffix_len = static_cast<size_t>(lift_field<uint8_t*>(self, 0x08) - where_ptr);
+            if (suffix_len != 0) {
+                mem_009251EC(ptr, suffix_len, where_ptr, suffix_len);
+            }
+        } catch (...) {
+            ext_006A5C5C(new_buf);
+            ext_006A6DD2(nullptr, nullptr);
+            if (false) {
+                ext_008B63E0();
+            }
+        }
+
+        uint8_t* old_first = lift_field<uint8_t*>(self, 0x04);
+        uint32_t old_size = (old_first == nullptr) ? 0u : static_cast<uint32_t>(lift_field<uint8_t*>(self, 0x08) - old_first);
+        uint32_t new_size = count + old_size;
+        if (old_first != nullptr) {
+            ext_006A5C5C(old_first);
+        }
+
+        lift_field<uint8_t*>(self, 0x0C) = new_buf + new_cap;
+        lift_field<uint8_t*>(self, 0x08) = new_buf + new_size;
+        lift_field<uint8_t*>(self, 0x04) = new_buf;
+        return;
+    }
+
+    uint8_t* last = lift_field<uint8_t*>(self, 0x08);
+    if (first > last) {
+        mem_00925134();
+    }
+    if (self != where_cont) {
+        mem_00925134();
+    }
+
+    uint32_t tail_len = static_cast<uint32_t>(last - where_ptr);
+    if (tail_len < count) {
+        ext_0065D540(self, where_ptr, last, where_ptr + count);
+
+        IterPair_00698BC0 mid = { first_cont, first_ptr };
+        uint32_t tmp[2];
+        uint32_t* range = ext_00410D10(self, tmp, &where_cont);
+        int diff = ext_0041A070(range);
+        ext_0065F7F0(&mid, diff);
+
+        size_t tail_insert_len = static_cast<size_t>(last_ptr - mid.ptr);
+        if (tail_insert_len != 0) {
+            mem_009251EC(lift_field<uint8_t*>(self, 0x08), tail_insert_len, mid.ptr, tail_insert_len);
+        }
+        lift_field<uint8_t*>(self, 0x08) += count;
+        size_t head_insert_len = static_cast<size_t>(mid.ptr - first_ptr);
+        if (head_insert_len != 0) {
+            mem_009251EC(where_ptr, head_insert_len, first_ptr, head_insert_len);
+        }
+        return;
+    }
+
+    uint8_t* old_last = lift_field<uint8_t*>(self, 0x08);
+    uint8_t* new_src_start = old_last - count;
+    lift_field<uint8_t*>(self, 0x08) = ext_0065D540(self, new_src_start, old_last, old_last);
+    ext_0041A160(where_ptr, new_src_start, old_last);
+    size_t insert_len = static_cast<size_t>(last_ptr - first_ptr);
+    if (insert_len != 0) {
+        mem_009251EC(where_ptr, insert_len, first_ptr, insert_len);
+    }
+}
+} // namespace lift_00698BC0
