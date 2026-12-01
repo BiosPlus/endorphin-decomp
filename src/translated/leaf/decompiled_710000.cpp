@@ -7846,3 +7846,85 @@ void fn_0071FD60(void* unused, double* out, const double* a, const double* b) {
     out[2] = r2;
 }
 } // namespace lift_0071FD60
+
+// [0x00716110] sub_00716110 (1232 bytes)
+namespace lift_00716110 {
+// @name Matrix4x4d::toEulerAnglesDeg
+// @class Matrix4x4d
+// @summary Extracts Euler angles (degrees) from the 3x3 block of a row-major 4x4 double matrix into a caller-provided output vector.
+extern void ext_006D2370(void* self);
+extern void ext_006C3C10(uint32_t out_ptr, uint32_t a_ptr, uint32_t b_ptr);
+extern void ext_006A73BA();
+extern void* ext_006D2390(void* self, uint32_t arg1);
+extern void ext_006D80A0();
+
+extern uint32_t mem_0092A278;
+extern double mem_0092A270;
+extern double mem_00993800;
+extern double mem_009937F8;
+extern double mem_009937F0;
+extern double mem_009937E8;
+
+void* fn_00716110(void* self, void* out_raw) {
+    double out_vec[3];
+    ext_006D2370(out_vec);
+
+    const double* m = static_cast<const double*>(self);
+
+    double v0[3] = {m[0], m[1], m[2]};
+    double v1[3] = {m[4], m[5], m[6]};
+    double v2[3] = {m[8], m[9], m[10]};
+
+    double cross[3];
+    ext_006C3C10(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(cross)),
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(v0)),
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(v1)));
+
+    const double zero = static_cast<double>(mem_0092A278);
+    const double one = mem_0092A270;
+
+    const double dot = (cross[2] * v2[2] + cross[1] * v2[1]) + cross[0] * v2[0];
+    const double sgn = (!(dot >= zero)) ? -1.0 : 1.0;
+
+    const double len0 = sgn * std::sqrt((v0[0] * v0[0] + v0[1] * v0[1]) + v0[2] * v0[2]);
+    const double len1 = sgn * std::sqrt((v1[0] * v1[0] + v1[1] * v1[1]) + v1[2] * v1[2]);
+    const double len2 = sgn * std::sqrt((v2[0] * v2[0] + v2[1] * v2[1]) + v2[2] * v2[2]);
+
+    const double s = one / len0;
+    const double t = one / len1;
+    const double u = one / len2;
+
+    const double a0 = v0[0] * s;
+    const double a1 = v0[1] * s;
+    const double a2 = v0[2] * s;
+    const double b0 = v1[0] * t;
+    const double b1 = v1[1] * t;
+    const double b2 = v1[2] * t;
+    const double c0 = v2[0] * u;
+    const double c1 = v2[1] * u;
+    const double c2 = u * v2[2];
+
+    const double k_hi = mem_00993800;      //  0.999999
+    const double k_lo = mem_009937F0;      // -0.999999
+    const double rad2deg = mem_009937F8;   //  57.29577951308232
+    const double neg_rad2deg = mem_009937E8;
+
+    if (a2 >= k_hi) {
+        out_vec[0] = std::atan2(-c1, -c0) * rad2deg;
+        out_vec[1] = -90.0;
+        out_vec[2] = 0.0;
+    } else if (a2 <= k_lo) {
+        out_vec[0] = std::atan2(b0, b1) * rad2deg;
+        out_vec[1] = 90.0;
+        out_vec[2] = 0.0;
+    } else {
+        out_vec[0] = std::atan2(b2, c2) * rad2deg;
+        out_vec[1] = std::asin(a2) * neg_rad2deg;
+        out_vec[2] = std::atan2(a1, a0) * rad2deg;
+    }
+
+    ext_006D2390(out_raw, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(out_vec)));
+    ext_006D80A0();
+    return out_raw;
+}
+} // namespace lift_00716110
