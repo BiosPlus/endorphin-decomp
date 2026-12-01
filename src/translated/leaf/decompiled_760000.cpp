@@ -1824,3 +1824,49 @@ std::uint8_t __thiscall fn_007601E0(void* self, void* arg0) {
     return result;
 }
 } // namespace lift_007601E0
+
+// [0x00763EA0] sub_00763EA0 (176 bytes)
+namespace lift_00763EA0 {
+extern int32_t ext_006BC730(void* self);
+extern int32_t ext_006BC7B0(void* self);
+extern uint8_t ext_0072CF10(void* self, int edx_unused, int index);
+extern int32_t ext_006BC600(void* self);
+extern void ext_007275F0(void* self, uint32_t arg);
+extern void ext_00728410(void* self);
+extern int32_t ext_00759A30(void* self, void* arg);
+extern void ext_00759C60(void* self, void* arg);
+extern void ext_0072FB20(void* self, void* info);
+extern void ext_007284D0(void* self);
+extern void ext_007283B0(void* self);
+
+// @name Unknown::emitSceneIfEnabled_00763EA0
+// @class Unknown
+// @summary Gate on getters for arg and the flag at +0xB4; when open, stages a string through the sub-object at +0xAC+4, emits entries and scene info, then runs two conditional refreshes.
+// @field Unknown +0xAC void* field_0xAC
+// @field Unknown +0xB4 void* field_0xB4
+void fn_00763EA0(void* self, void* arg) {
+    bool gate = false;
+    if (ext_006BC730(arg) != 0) {
+        gate = true;
+    } else if (ext_006BC7B0(arg) != 0) {
+        gate = true;
+    } else if (ext_0072CF10(lift_field<void*>(self, 0xB4), 0, 8) != 0 &&
+               ext_006BC600(arg) != 0) {
+        gate = true;
+    }
+    if (!gate) {
+        return;
+    }
+
+    ext_007275F0(lift_field<uint8_t*>(self, 0xAC) + 4, 0x00AAD2D8u);
+    ext_00728410(lift_field<uint8_t*>(self, 0xAC) + 4);
+    if (ext_0072CF10(lift_field<void*>(self, 0xB4), 0, 8) != 0) {
+        ext_00759A30(self, arg);
+    }
+    ext_00759C60(self, arg);
+    int32_t info = ext_006BC7B0(arg);
+    ext_0072FB20(self, reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(info))));
+    ext_007284D0(lift_field<uint8_t*>(self, 0xAC) + 4);
+    ext_007283B0(lift_field<uint8_t*>(self, 0xAC) + 4);
+}
+} // namespace lift_00763EA0
