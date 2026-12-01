@@ -71,13 +71,16 @@ struct _ClassName__Fields {
     // +0x24  u32                      field_0x24  (evidence: 0x0067A670) // CONFLICT: multiple definitions at +0x24
     // +0x28  WORD                     field_0x28  (evidence: 0x007BC4F0) // CONFLICT: multiple definitions at +0x28
     // +0x28  u32                      field_0x28  (evidence: 0x0067A670) // CONFLICT: multiple definitions at +0x28
+    // +0x28  void*                    field_0x28  (evidence: 0x00629460) // CONFLICT: multiple definitions at +0x28
     // +0x2A  WORD                     field_0x2a  (evidence: 0x007BC4F0)
     // +0x2C  u32                      field_0x2c  (evidence: 0x0067A670)
     // +0x30  void* ptr30 (sub-object  +0x18)  (evidence: 0x00485D80) // CONFLICT: multiple definitions at +0x30
     // +0x30  double                   field_0x30  (evidence: 0x00518030) // CONFLICT: multiple definitions at +0x30
+    // +0x30  int32_t                  field_0x30  (evidence: 0x00629460) // CONFLICT: multiple definitions at +0x30
     // +0x30  u32                      field_0x30  (evidence: 0x0067A670) // CONFLICT: multiple definitions at +0x30
     // +0x34  uint32_t field_0x34 (sub-object +0x1C)  (evidence: 0x00485D80) // CONFLICT: multiple definitions at +0x34
     // +0x34  float                    field_0x34  (evidence: 0x0054E3D0) // CONFLICT: multiple definitions at +0x34
+    // +0x34  float                    field_0x34[3]  (evidence: 0x00629460) // CONFLICT: multiple definitions at +0x34
     // +0x34  <uint8_t>                flags  (evidence: 0x007126B0) // CONFLICT: multiple definitions at +0x34
     // +0x36  WORD                     field_0x36  (evidence: 0x007BC4F0)
     // +0x38  uint32_t field_0x38 (sub-object +0x20)  (evidence: 0x00485D80) // CONFLICT: multiple definitions at +0x38

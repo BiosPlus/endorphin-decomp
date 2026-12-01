@@ -10127,3 +10127,35 @@ void __thiscall fn_0062C160(void* self, void* /*unused*/, uint8_t* where, uint32
     ext_0062B6F0(local);
 }
 } // namespace lift_0062C160
+
+// [0x00629460] sub_00629460 (64 bytes)
+namespace lift_00629460 {
+// Known callee 0x00647F00: sub_00647F00 (Auto-lifted identical-shape clone of 0x00648480 (GetIndirectField_0x5c_0x00).)
+extern uint32_t ext_00647F00(void* self);
+// Known callee 0x0067E110: ExtractMat3x3FromRows (Builds a row-major 3x3 float matrix at out from three 16-byte-strided rows of self and returns out.)
+extern void* ext_0067E110(const void* self, void* out);
+// Known callee 0x00694B60: EulerAnglesFromHMatrixReordered (Copies 9 dwords of a matrix into a stack scratch frame, permutes one copy into the other, calls Eul_FromHMatrix, and stores the 3 resulting Euler angles to out.)
+extern void ext_00694B60(const float* mat, int order, float* out);
+
+// @name ObjectEulerAnglesFromChildMatrix
+// @class <ClassName> (optional)
+// @summary Fetches a child object via self+0x28 -> +0x158 -> +0xAC, extracts its 3x3 matrix, and writes the reordered Euler angles into self+0x34.
+// @field <ClassName> +0x28 void* field_0x28
+// @field <ClassName> +0x30 int32_t field_0x30
+// @field <ClassName> +0x34 float field_0x34[3]
+void __thiscall fn_00629460(void* self) {
+    void* obj = lift_field<void*>(self, 0x28);
+    void* sub = lift_field<void*>(obj, 0x158);
+    void* target = lift_field<void*>(sub, 0xac);
+
+    uint32_t ret = ext_00647F00(target);
+    void* childObj = reinterpret_cast<void*>(static_cast<uintptr_t>(ret));
+
+    float mat[9];
+    ext_0067E110(childObj, mat);
+
+    int32_t order = lift_field<int32_t>(self, 0x30);
+    float* out = &lift_field<float>(self, 0x34);
+    ext_00694B60(mat, order, out);
+}
+} // namespace lift_00629460
