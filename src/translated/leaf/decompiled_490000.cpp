@@ -8822,3 +8822,63 @@ void fn_00496CC0(uint8_t* self, int32_t value) {
     ext_00496220(self);
 }
 } // namespace lift_00496CC0
+
+// [0x00496D00]
+namespace lift_00496D00 {
+extern void ext_00495B20(void* self);
+extern int32_t __thiscall ext_00494830(void* self);
+extern void __fastcall ext_004966F0(void* self);
+extern void __thiscall ext_00496220(void* self);
+extern uint32_t mem_00924FC0;
+extern uint32_t mem_00925134;
+extern uint32_t mem_00A3464C;
+
+// @name Unknown::findMatchAndRebuild_00496D00
+// @class Unknown
+// @summary Rebuilds the file-name list, counts entries via ext_00494830 (stored at +0x04), scans the 0x1C-byte element array at +0x0C..+0x10 for a leading-string match against the global key (stores the matching index at +0x04), then runs the hierarchy loader and tail-calls the child-range rebuilder.
+// @field Unknown +0x04 int32_t field_0x04
+// @field Unknown +0x0C uint32_t field_0x0C
+// @field Unknown +0x10 uint32_t field_0x10
+void __thiscall fn_00496D00(void* self) {
+    using StringEqFn = bool(__cdecl*)(const void*, const void*);
+    using InvalidParamFn = void(__cdecl*)();
+    constexpr uint32_t kElemSize = 0x1C;
+
+    ext_00495B20(self);
+
+    const int32_t count = ext_00494830(self);
+    lift_field<int32_t>(self, 0x04) = count;
+
+    if (count > 0) {
+        auto string_eq = reinterpret_cast<StringEqFn>(static_cast<uintptr_t>(mem_00924FC0));
+        auto invalid_parameter = reinterpret_cast<InvalidParamFn>(static_cast<uintptr_t>(mem_00925134));
+        const uint32_t key_value = mem_00A3464C;
+        const void* key = reinterpret_cast<const void*>(static_cast<uintptr_t>(key_value));
+
+        for (int32_t i = 0; i < count; ++i) {
+            const uint32_t begin = lift_field<uint32_t>(self, 0x0C);
+            // Original calls the CRT invalid-parameter handler here, which terminates the process.
+            if (begin == 0) {
+                invalid_parameter();
+                std::abort();
+            }
+            const uint32_t end = lift_field<uint32_t>(self, 0x10);
+            const int32_t slots = static_cast<int32_t>(end - begin) / static_cast<int32_t>(kElemSize);
+            if (static_cast<uint32_t>(i) >= static_cast<uint32_t>(slots)) {
+                invalid_parameter();
+                std::abort();
+            }
+
+            const uint32_t elem_addr = begin + static_cast<uint32_t>(i) * kElemSize;
+            const void* elem = reinterpret_cast<const void*>(static_cast<uintptr_t>(elem_addr));
+            if (string_eq(elem, key)) {
+                lift_field<int32_t>(self, 0x04) = i;
+                break;
+            }
+        }
+    }
+
+    ext_004966F0(self);
+    ext_00496220(self);
+}
+} // namespace lift_00496D00
