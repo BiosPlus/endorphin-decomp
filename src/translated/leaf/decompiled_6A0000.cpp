@@ -6210,3 +6210,87 @@ void fn_006A8A60(void* self, void* dc, int32_t left, int32_t top, int32_t right,
     ext_006A619C(obj30);
 }
 } // namespace lift_006A8A60
+
+// [0x006A5390]
+namespace lift_006A5390 {
+// @name AesContext::decryptBlock
+// @class AesContext
+// @summary Decrypts a 16-byte AES block using T-tables and inverse S-box.
+// @field AesContext +0x1c uint32_t numRounds
+// @field AesContext +0x20 uint32_t[60] roundKeys
+
+
+extern uint8_t mem_00AA5C90[];
+extern uint8_t mem_00AA6090[];
+extern uint8_t mem_00AA6490[];
+extern uint8_t mem_00AA6890[];
+extern uint8_t mem_00AA6C90[];
+
+void __thiscall sub_006A5390(void* self, const uint32_t* in, uint32_t* out) {
+    const uint32_t* td0 = reinterpret_cast<const uint32_t*>(mem_00AA5C90);
+    const uint32_t* td1 = reinterpret_cast<const uint32_t*>(mem_00AA6090);
+    const uint32_t* td2 = reinterpret_cast<const uint32_t*>(mem_00AA6490);
+    const uint32_t* td3 = reinterpret_cast<const uint32_t*>(mem_00AA6890);
+    const uint8_t* invSbox = mem_00AA6C90;
+
+    uint32_t nr = lift_field<uint32_t>(self, 0x1c);
+    const uint32_t* rk = reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(self) + 0x20);
+    const uint32_t* rkEnd = rk + nr * 4;
+
+    uint32_t s0 = rkEnd[0] ^ in[0];
+    uint32_t s1 = rkEnd[1] ^ in[1];
+    uint32_t s2 = rkEnd[2] ^ in[2];
+    uint32_t s3 = rkEnd[3] ^ in[3];
+
+    out[0] = td0[s0 & 0xff] ^ td1[(s3 >> 8) & 0xff] ^ td2[(s2 >> 16) & 0xff] ^ td3[(s1 >> 24) & 0xff];
+    out[1] = td0[s1 & 0xff] ^ td1[(s0 >> 8) & 0xff] ^ td2[(s3 >> 16) & 0xff] ^ td3[(s2 >> 24) & 0xff];
+    out[2] = td0[s2 & 0xff] ^ td1[(s1 >> 8) & 0xff] ^ td2[(s0 >> 16) & 0xff] ^ td3[(s3 >> 24) & 0xff];
+    out[3] = td0[s3 & 0xff] ^ td1[(s2 >> 8) & 0xff] ^ td2[(s1 >> 16) & 0xff] ^ td3[(s0 >> 24) & 0xff];
+
+    int32_t roundsLeft = static_cast<int32_t>(nr) - 1;
+    if (roundsLeft > 1) {
+        const uint32_t* rkCur = rk + (nr - 1) * 4;
+        for (int32_t i = roundsLeft - 1; i != 0; --i) {
+            uint32_t t0 = rkCur[0] ^ out[0];
+            uint32_t t1 = rkCur[1] ^ out[1];
+            uint32_t t2 = rkCur[2] ^ out[2];
+            uint32_t t3 = rkCur[3] ^ out[3];
+
+            out[0] = td0[t0 & 0xff] ^ td1[(t3 >> 8) & 0xff] ^ td2[(t2 >> 16) & 0xff] ^ td3[(t1 >> 24) & 0xff];
+            out[1] = td0[t1 & 0xff] ^ td1[(t0 >> 8) & 0xff] ^ td2[(t3 >> 16) & 0xff] ^ td3[(t2 >> 24) & 0xff];
+            out[2] = td0[t2 & 0xff] ^ td1[(t1 >> 8) & 0xff] ^ td2[(t0 >> 16) & 0xff] ^ td3[(t3 >> 24) & 0xff];
+            out[3] = td0[t3 & 0xff] ^ td1[(t2 >> 8) & 0xff] ^ td2[(t1 >> 16) & 0xff] ^ td3[(t0 >> 24) & 0xff];
+
+            rkCur -= 4;
+        }
+    }
+
+    uint32_t f0 = rk[4] ^ out[0];
+    uint32_t f1 = rk[5] ^ out[1];
+    uint32_t f2 = rk[6] ^ out[2];
+    uint32_t f3 = rk[7] ^ out[3];
+
+    uint8_t* outBytes = reinterpret_cast<uint8_t*>(out);
+    outBytes[0]  = invSbox[f0 & 0xff];
+    outBytes[1]  = invSbox[(f3 >> 8) & 0xff];
+    outBytes[2]  = invSbox[(f2 >> 16) & 0xff];
+    outBytes[3]  = invSbox[(f1 >> 24) & 0xff];
+    outBytes[4]  = invSbox[f1 & 0xff];
+    outBytes[5]  = invSbox[(f0 >> 8) & 0xff];
+    outBytes[6]  = invSbox[(f3 >> 16) & 0xff];
+    outBytes[7]  = invSbox[(f2 >> 24) & 0xff];
+    outBytes[8]  = invSbox[f2 & 0xff];
+    outBytes[9]  = invSbox[(f1 >> 8) & 0xff];
+    outBytes[10] = invSbox[(f0 >> 16) & 0xff];
+    outBytes[11] = invSbox[(f3 >> 24) & 0xff];
+    outBytes[12] = invSbox[f3 & 0xff];
+    outBytes[13] = invSbox[(f2 >> 8) & 0xff];
+    outBytes[14] = invSbox[(f1 >> 16) & 0xff];
+    outBytes[15] = invSbox[(f0 >> 24) & 0xff];
+
+    out[0] ^= rk[0];
+    out[1] ^= rk[1];
+    out[2] ^= rk[2];
+    out[3] ^= rk[3];
+}
+} // namespace lift_006A5390
