@@ -10112,3 +10112,99 @@ void __thiscall fn_0040DAE0(uintptr_t self, Win32FindDataA find_data, int32_t mo
     }
 }
 } // namespace lift_0040DAE0
+
+// [0x0040E420]
+namespace lift_0040E420 {
+extern void ext_006629B0();
+int fn_006629B0(void* self);
+
+extern void ext_0040B250();
+void* __stdcall fn_0040B250(void* out, int32_t mode);
+
+struct Win32FindDataA {
+    uint8_t data[0x140];
+};
+
+extern void ext_0040DAE0();
+void __thiscall fn_0040DAE0(uintptr_t self, Win32FindDataA find_data, int32_t mode);
+
+extern void ext_0040C5E0();
+void __thiscall fn_0040C5E0(void* self);
+
+extern int mem_00925694; // USER32!SendMessageA
+extern int mem_00924FD0; // MSVCP80 std::operator+
+extern int mem_00924FF4; // MSVCP80 std::basic_string::~basic_string
+extern int mem_00924FF0; // MSVCP80 std::basic_string::c_str
+extern int mem_009241C4; // KERNEL32!FindFirstFileA
+extern int mem_009241C8; // KERNEL32!FindNextFileA
+extern int mem_009241CC; // KERNEL32!FindClose
+
+extern uint8_t mem_00AC88A0[];
+
+// @name ListBox::populateFilesFromDir
+// @class ListBox
+// @summary Enumerates files matching a mode-based pattern in this+0x298, adds them to the ListBox, and removes the last item if none were added.
+// @field ListBox +0xa4 HWND hwnd
+// @field ListBox +0x298 std::string dir_path
+void __thiscall fn_0040E420(void* self, int32_t mode) {
+    (void)&ext_006629B0;
+    (void)&ext_0040B250;
+    (void)&ext_0040DAE0;
+    (void)&ext_0040C5E0;
+    (void)&mem_00925694;
+    (void)&mem_00924FD0;
+    (void)&mem_00924FF4;
+    (void)&mem_00924FF0;
+    (void)&mem_009241C4;
+    (void)&mem_009241C8;
+    (void)&mem_009241CC;
+
+    using SendMessageA_t = int32_t(__stdcall*)(void*, uint32_t, uint32_t, int32_t);
+    using StringConcat_t = void*(__cdecl*)(void*, const void*, const void*);
+    using StringDtor_t = void(__thiscall*)(void*);
+    using StringCstr_t = const char*(__thiscall*)(const void*);
+    using FindFirstFileA_t = void*(__stdcall*)(const char*, Win32FindDataA*);
+    using FindNextFileA_t = int32_t(__stdcall*)(void*, Win32FindDataA*);
+    using FindClose_t = int32_t(__stdcall*)(void*);
+
+    auto pSendMessageA = reinterpret_cast<SendMessageA_t>(static_cast<uintptr_t>(mem_00925694));
+    auto pStringConcat = reinterpret_cast<StringConcat_t>(static_cast<uintptr_t>(mem_00924FD0));
+    auto pStringDtor = reinterpret_cast<StringDtor_t>(static_cast<uintptr_t>(mem_00924FF4));
+    auto pStringCstr = reinterpret_cast<StringCstr_t>(static_cast<uintptr_t>(mem_00924FF0));
+    auto pFindFirstFileA = reinterpret_cast<FindFirstFileA_t>(static_cast<uintptr_t>(mem_009241C4));
+    auto pFindNextFileA = reinterpret_cast<FindNextFileA_t>(static_cast<uintptr_t>(mem_009241C8));
+    auto pFindClose = reinterpret_cast<FindClose_t>(static_cast<uintptr_t>(mem_009241CC));
+
+    void* hwnd = lift_field<void*>(self, 0xa4);
+    int32_t initial_count = pSendMessageA(hwnd, 0x18b, 0, 0);
+
+    void* dir_path = static_cast<uint8_t*>(self) + 0x298;
+    if (static_cast<uint8_t>(fn_006629B0(dir_path)) != 0) {
+        alignas(8) uint8_t mode_str[0x1C];
+        alignas(8) uint8_t tmp_concat[0x1C];
+        alignas(8) uint8_t search_pattern[0x1C];
+
+        void* mode_ptr = fn_0040B250(mode_str, mode);
+        void* concat_ptr = pStringConcat(tmp_concat, dir_path, mem_00AC88A0);
+        pStringConcat(search_pattern, concat_ptr, mode_ptr);
+        pStringDtor(tmp_concat);
+        pStringDtor(mode_str);
+
+        Win32FindDataA find_data{};
+        void* hFind = pFindFirstFileA(pStringCstr(search_pattern), &find_data);
+        if (hFind != reinterpret_cast<void*>(static_cast<intptr_t>(-1))) {
+            do {
+                fn_0040DAE0(reinterpret_cast<uintptr_t>(self), find_data, mode);
+            } while (pFindNextFileA(hFind, &find_data) != 0);
+            pFindClose(hFind);
+        }
+
+        pStringDtor(search_pattern);
+    }
+
+    int32_t new_count = pSendMessageA(lift_field<void*>(self, 0xa4), 0x18b, 0, 0);
+    if (new_count == initial_count) {
+        fn_0040C5E0(self);
+    }
+}
+} // namespace lift_0040E420

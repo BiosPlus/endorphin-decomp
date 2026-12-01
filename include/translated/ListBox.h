@@ -15,8 +15,10 @@ struct ListBox_Fields {
     // +0x20  uint32_t                 hwnd  (evidence: 0x0042F050, 0x0042F0B0) // CONFLICT: multiple definitions at +0x20
     // +0x54  void*                    selectedIndices  (evidence: 0x0042F050)
     // +0x84  void*                    selection_list  (evidence: 0x0040C510)
+    // +0xA4  HWND                     hwnd  (evidence: 0x0040E420) // CONFLICT: multiple definitions at +0xA4
     // +0xA4  uint32_t                 hwnd  (evidence: 0x0040C490) // CONFLICT: multiple definitions at +0xA4
     // +0xA4  uintptr_t                hwnd  (evidence: 0x0040C510) // CONFLICT: multiple definitions at +0xA4
-    // +0x298 std::string              basePath  (evidence: 0x0040DAE0)
+    // +0x298 std::string              basePath  (evidence: 0x0040DAE0) // CONFLICT: multiple definitions at +0x298
+    // +0x298 std::string              dir_path  (evidence: 0x0040E420) // CONFLICT: multiple definitions at +0x298
 };
 } // namespace lifted_layout
