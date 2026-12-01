@@ -349,6 +349,7 @@ struct Self_Fields {
     // +0x77  uint8_t                  field_0x77  (evidence: 0x00402970, 0x00406FC0)
     // +0x78  std::string              field_0x78  (evidence: 0x0068B540) // CONFLICT: multiple definitions at +0x78
     // +0x78  uint8_t                  field_0x78  (evidence: 0x00402970, 0x00406FC0) // CONFLICT: multiple definitions at +0x78
+    // +0x78  void*                    field_0x78  (evidence: 0x00451D30) // CONFLICT: multiple definitions at +0x78
     // +0x78  float                    invInertiaZ  (evidence: 0x007C5D30) // CONFLICT: multiple definitions at +0x78
     // +0x78  void*                    iterNode  (evidence: 0x0065D5B0) // CONFLICT: multiple definitions at +0x78
     // +0x78  uint8_t[1]               lookupContainer  (evidence: 0x00452750) // CONFLICT: multiple definitions at +0x78
@@ -730,6 +731,7 @@ struct Self_Fields {
     // +0x598 void*                    tree_598  (evidence: 0x005A12B0) // CONFLICT: multiple definitions at +0x598
     // +0x59C void*                    list2_head  (evidence: 0x005A1150) // CONFLICT: multiple definitions at +0x59C
     // +0x59C void*                    tree_598_head  (evidence: 0x005A12B0) // CONFLICT: multiple definitions at +0x59C
+    // +0x5B8 void*                    hwndList1  (evidence: 0x00451D30)
     // +0x5EC int32_t                  enabled_flag  (evidence: 0x005A1150)
     // +0x5F0 int32_t                  default_state  (evidence: 0x005A1150)
     // +0x5F4 int32_t                  current_state  (evidence: 0x005A1150)
@@ -747,7 +749,8 @@ struct Self_Fields {
     // +0x934 char[0x50]               field_0x934  (evidence: 0x004E6E90)
     // +0x984 void*                    field_0x984  (evidence: 0x004E6E90)
     // +0x988 void*                    field_0x988  (evidence: 0x004E6E90)
-    // +0x98C void*                    field_0x98C  (evidence: 0x004E6E90)
+    // +0x98C void*                    field_0x98C  (evidence: 0x004E6E90) // CONFLICT: multiple definitions at +0x98C
+    // +0x98C void*                    hwndList2  (evidence: 0x00451D30) // CONFLICT: multiple definitions at +0x98C
     // +0x9A8 char[0x08]               field_0x9A8  (evidence: 0x004E6E90)
     // +0x9AC void*                    field_0x9AC  (evidence: 0x004E6E90)
     // +0x9B4 void*                    field_0x9B4  (evidence: 0x004E6E90)

@@ -6852,3 +6852,127 @@ L_D8B:
     return 1;
 }
 } // namespace lift_00457BB0
+
+// [0x00451D30]
+namespace lift_00451D30 {
+// @name populateJointListBoxes
+// @summary Populates two list boxes with joint names and associated data from a selection/container.
+// @field Self +0x78 void* field_0x78
+// @field Self +0x5B8 void* hwndList1
+// @field Self +0x98C void* hwndList2
+
+
+void* ext_006A6E9E(void* ptr, int32_t vf_delta, void* src_type, void* dst_type, int32_t is_ref);
+void* __thiscall ext_00584A10(void* self);
+int32_t __cdecl ext_00594000(void);
+void* __thiscall ext_006AD940(void* self);
+int32_t __thiscall ext_00492550(void* self);
+int32_t __thiscall ext_00492520(void* self, int32_t selector);
+int32_t __thiscall ext_0052F600(void* self);
+void __thiscall ext_00494300(void* self, void* arg);
+void* __thiscall ext_00495420(void* self, int32_t arg);
+void* __thiscall ext_00451CE0(void* self, void* arg1, void* arg2);
+
+extern const char mem_00928B5D[];
+extern const char mem_0092AB78[];
+extern std::string mem_00AD2868;
+extern intptr_t (__stdcall *mem_00925694)(void* hwnd, uint32_t msg, uintptr_t wparam, intptr_t lparam);
+extern uint32_t mem_00924ECC;
+extern uint32_t mem_00924FC8;
+extern uint32_t mem_00924FD0;
+extern uint32_t mem_00924FD8;
+extern uint32_t mem_00924FE0;
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00925134;
+
+void __thiscall fn_00451D30(void* self, void* arg) {
+    (void)mem_00924ECC;
+    (void)mem_00924FC8;
+    (void)mem_00924FD0;
+    (void)mem_00924FD8;
+    (void)mem_00924FE0;
+    (void)mem_00924FF0;
+    (void)mem_00924FF4;
+    (void)mem_00925134;
+    if (!arg) {
+        return;
+    }
+
+    auto** begin = lift_field<void**>(arg, 0x80);
+    auto** end = lift_field<void**>(arg, 0x84);
+
+    for (void** it = begin; it != end; ++it) {
+        void* elem = *it;
+        if (!elem) {
+            continue;
+        }
+
+        void* casted = ext_006A6E9E(elem, 0, reinterpret_cast<void*>(0x00A2E2BC), reinterpret_cast<void*>(0x00A30138), 0);
+        if (!casted) {
+            continue;
+        }
+
+        std::string name(*reinterpret_cast<std::string*>(ext_00584A10(casted)));
+        if (name == mem_00928B5D) {
+            continue;
+        }
+
+        std::string label = name;
+        const auto& sub_name = *reinterpret_cast<const std::string*>(static_cast<const char*>(casted) + 0x170);
+        if (sub_name != mem_00928B5D) {
+            label += mem_00AD2868 + sub_name;
+        } else {
+            label += mem_00AD2868 + mem_0092AB78;
+        }
+
+        intptr_t ctx_base = ext_00594000();
+        void* ctx_obj = lift_field<void*>(reinterpret_cast<void*>(ctx_base), 0x26C);
+        void* node = ext_006AD940(ctx_obj);
+
+        if (ext_00492550(node)) {
+            void* obj0 = reinterpret_cast<void*>(static_cast<intptr_t>(ext_00492520(node, 0)));
+            void* obj1 = reinterpret_cast<void*>(static_cast<intptr_t>(ext_00492520(node, 1)));
+            if (obj0 && obj1) {
+                void* v11 = reinterpret_cast<void*>(static_cast<intptr_t>(ext_0052F600(node)));
+                void* field78 = static_cast<char*>(self) + 0x78;
+                auto vfunc24 = *reinterpret_cast<int32_t (__thiscall**)(void*)>(*reinterpret_cast<char**>(casted) + 0x24);
+
+                void* target = nullptr;
+                if (v11 == obj0) {
+                    ext_00494300(field78, obj1);
+                    void* resolved = ext_00495420(field78, vfunc24(casted));
+                    target = ext_00451CE0(self, obj1, resolved);
+                    ext_00494300(field78, obj0);
+                } else {
+                    ext_00494300(field78, obj0);
+                    void* resolved = ext_00495420(field78, vfunc24(casted));
+                    target = ext_00451CE0(self, obj0, resolved);
+                    ext_00494300(field78, obj1);
+                }
+
+                if (target) {
+                    const auto& target_name = *reinterpret_cast<const std::string*>(ext_00584A10(target));
+                    if (target_name != mem_00928B5D) {
+                        label += mem_00AD2868 + target_name;
+                    } else {
+                        label += mem_00AD2868 + mem_0092AB78;
+                    }
+                } else {
+                    label += mem_00AD2868 + mem_0092AB78;
+                }
+            }
+        }
+
+        void* hwnd1 = lift_field<void*>(self, 0x5B8);
+        mem_00925694(hwnd1, 0x180, 0, reinterpret_cast<intptr_t>(label.c_str()));
+        intptr_t count1 = mem_00925694(hwnd1, 0x18B, 0, 0);
+        mem_00925694(hwnd1, 0x19A, static_cast<uintptr_t>(count1 - 1), reinterpret_cast<intptr_t>(casted));
+
+        void* hwnd2 = lift_field<void*>(self, 0x98C);
+        mem_00925694(hwnd2, 0x180, 0, reinterpret_cast<intptr_t>(name.c_str()));
+        intptr_t count2 = mem_00925694(hwnd2, 0x18B, 0, 0);
+        mem_00925694(hwnd2, 0x19A, static_cast<uintptr_t>(count2 - 1), reinterpret_cast<intptr_t>(casted));
+    }
+}
+} // namespace lift_00451D30
