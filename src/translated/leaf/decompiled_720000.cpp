@@ -5758,3 +5758,116 @@ extern uint8_t __thiscall fn_0072F760(void* self, void* arg) {
     return 1;
 }
 } // namespace lift_0072F760
+
+// [0x00724380]
+namespace lift_00724380 {
+// @name sub_00724380
+// @summary Parses a version/header string from the stream at +0x10 and sets the version code at +0x4.
+// @field Class +0x4 uint32_t field_0x4
+// @field Class +0x10 void* field_0x10
+
+
+extern uint32_t mem_0092521C; // MSVCR80!sscanf
+extern uint32_t mem_009251D0; // MSVCR80!_stricmp
+
+using sscanf_t = int(__cdecl*)(const char*, const char*, ...);
+using stricmp_t = int(__cdecl*)(const char*, const char*);
+
+uint8_t __thiscall sub_00724380(void* self) {
+    void* stream = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x10);
+    void** vtable = *reinterpret_cast<void***>(stream);
+    using can_read_t = uint8_t(__thiscall*)(void*);
+    if (!reinterpret_cast<can_read_t>(vtable[0x2c / 4])(stream)) {
+        return 0;
+    }
+
+    stream = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x10);
+    vtable = *reinterpret_cast<void***>(stream);
+    using tell_t = uint32_t(__thiscall*)(void*);
+    uint32_t saved_pos = reinterpret_cast<tell_t>(vtable[0x24 / 4])(stream);
+
+    char buf[256];
+    stream = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x10);
+    vtable = *reinterpret_cast<void***>(stream);
+    using read_t = void(__thiscall*)(void*, char*, uint32_t);
+    reinterpret_cast<read_t>(vtable[0x18 / 4])(stream, buf, 0x40);
+
+    stream = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x10);
+    vtable = *reinterpret_cast<void***>(stream);
+    using seek_t = void(__thiscall*)(void*, uint32_t);
+    reinterpret_cast<seek_t>(vtable[0x28 / 4])(stream, saved_pos);
+
+    char str1[256];
+    char str2[256];
+    char str3[256];
+    uint32_t v1 = 0;
+    int32_t v2 = 0;
+    int32_t v3 = 0;
+    char c1 = 0;
+    char c2 = 0;
+    char c3 = 0;
+    uint8_t is_short_fmt = 0;
+
+    auto fn_sscanf = reinterpret_cast<sscanf_t>(mem_0092521C);
+    int n = fn_sscanf(buf, reinterpret_cast<const char*>(0x00AACE38),
+                      &c1, &v1, &c2, &v2, &c3, &v3, str3, str2, str1);
+    if (n != 9) {
+        c3 = 0x2e; // '.'
+        v3 = 0;
+        is_short_fmt = 1;
+        n = fn_sscanf(buf, reinterpret_cast<const char*>(0x00AACE24),
+                      &c1, &v1, &c2, &v2, str3, str2, str1);
+        if (n != 7) {
+            return 0;
+        }
+    }
+
+    if (c2 != 0x3b || c1 != 0x2e || c3 != 0x2e) {
+        return 0;
+    }
+
+    auto fn_stricmp = reinterpret_cast<stricmp_t>(mem_009251D0);
+    if (fn_stricmp(str2, reinterpret_cast<const char*>(0x00AACE1C)) != 0) {
+        return 0;
+    }
+    if (fn_stricmp(str1, reinterpret_cast<const char*>(0x00AACE14)) != 0) {
+        return 0;
+    }
+
+    if (is_short_fmt && std::strcmp(str3, reinterpret_cast<const char*>(0x00AACE0C)) == 0) {
+        if (v1 == 1 && v2 == 5) {
+            *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x4) = 0x3e8;
+            return 1;
+        }
+        if (v1 == 2 && v2 == 7) {
+            *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x4) = 0x7d1;
+            return 1;
+        }
+        if (v1 == 3 && v2 == 0) {
+            *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x4) = 0xbb8;
+            return 1;
+        }
+        if (v1 == 4) {
+            if (v2 == 0) {
+                *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x4) = 0xfa0;
+                return 1;
+            }
+            if (v2 == 1) {
+                *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x4) = 0xfa1;
+                return 1;
+            }
+            if (v2 == 5) {
+                *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x4) = 0xfd2;
+                return 1;
+            }
+        }
+    }
+
+    uint32_t rem1 = v1 % 0x418936u;
+    int32_t rem2 = v2 % 10;
+    int32_t rem3 = v3 % 100;
+    uint32_t version = static_cast<uint32_t>(rem3 + 100 * (rem2 + 10 * static_cast<int32_t>(rem1)));
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x4) = version;
+    return 1;
+}
+} // namespace lift_00724380
