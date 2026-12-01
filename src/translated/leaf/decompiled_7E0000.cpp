@@ -1408,3 +1408,77 @@ bool fn_007EC720(float* out_depth, float* out_normal, float* out_point, uint16_t
     return true;
 }
 } // namespace lift_007EC720
+
+// [0x007ECB20]
+namespace lift_007ECB20 {
+// @name collideCylinderSphere
+// @summary Tests collision between a cylinder and a sphere/point using relative rigid transform and populates contact output.
+
+uint32_t ext_007C6F70(uint32_t arg0);
+float ext_007C6F30(void* self);
+uint32_t ext_007C7000(uint32_t self);
+float ext_007CB970(void* self);
+float ext_007CAFC0(void* self);
+void __thiscall ext_007E48D0(float* self, const float* a, const float* b);
+bool ext_007EC720(float* out_depth, float* out_normal, float* out_point, uint16_t* out_feature,
+                  float* out_inv_r, float max_dist, float radius, float half_len, float margin,
+                  const float* point);
+void __thiscall ext_007E4870(const void* self, const float* in, float* out);
+void __thiscall ext_007CA7C0(void* self, const float* in, float* out);
+
+int32_t __cdecl fn_007ECB20(void** pair, void* out_ctx) {
+    uint32_t matA_addr = ext_007C6F70(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pair[0])));
+    uint32_t matB_addr = ext_007C6F70(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pair[1])));
+
+    double d0 = static_cast<double>(ext_007C6F30(pair[1]));
+    double d1 = static_cast<double>(ext_007C6F30(pair[0]));
+    float max_dist = static_cast<float>(d1 + d0);
+
+    lift_field<uint32_t>(out_ctx, 0x0c) = 0;
+    lift_field<uint32_t>(out_ctx, 0x1c) = 0;
+
+    void* geomA = reinterpret_cast<void*>(static_cast<uintptr_t>(
+        ext_007C7000(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pair[0])))));
+    void* geomB = reinterpret_cast<void*>(static_cast<uintptr_t>(
+        ext_007C7000(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pair[1])))));
+
+    float cyl_radius = ext_007CB970(geomA);
+    float cyl_half_len = ext_007CAFC0(geomA);
+    float point_radius = ext_007CB970(geomB);
+
+    float rel_mat[16];
+    const float* matA = reinterpret_cast<const float*>(static_cast<uintptr_t>(matA_addr));
+    const float* matB = reinterpret_cast<const float*>(static_cast<uintptr_t>(matB_addr));
+    ext_007E48D0(rel_mat, matB, matA);
+
+    float out_depth = 0.0f;
+    float out_normal[3] = {0.0f, 0.0f, 0.0f};
+    float out_point[3] = {0.0f, 0.0f, 0.0f};
+    uint16_t out_feature = 0;
+    float out_inv_r = max_dist;
+
+    if (!ext_007EC720(&out_depth, out_normal, out_point, &out_feature, &out_inv_r,
+                      max_dist, cyl_radius, cyl_half_len, point_radius, &rel_mat[12])) {
+        return 0;
+    }
+
+    if (lift_field<int32_t>(out_ctx, 0x08) > 0) {
+        float* ctx_normal = reinterpret_cast<float*>(static_cast<char*>(out_ctx) + 0x10);
+        ext_007E4870(matA, out_normal, ctx_normal);
+
+        void* contact = lift_field<void*>(out_ctx, 0x04);
+        lift_field<uint16_t>(contact, 0x1c) = out_feature;
+        lift_field<float>(contact, 0x18) = out_depth;
+
+        ext_007CA7C0(const_cast<float*>(matA), out_point, static_cast<float*>(contact));
+
+        lift_field<float>(contact, 0x0c) = ctx_normal[0];
+        lift_field<float>(contact, 0x10) = ctx_normal[1];
+        lift_field<float>(contact, 0x14) = ctx_normal[2];
+        lift_field<int32_t>(out_ctx, 0x0c) = 1;
+    }
+
+    lift_field<int32_t>(out_ctx, 0x1c) = 1;
+    return 1;
+}
+} // namespace lift_007ECB20
