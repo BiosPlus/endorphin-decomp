@@ -8406,3 +8406,50 @@ void fn_00495B20(void* self) {
     mem_00924FF4(out_x);
 }
 } // namespace lift_00495B20
+
+// [0x004923A0] sub_004923A0 (222 bytes)
+namespace lift_004923A0 {
+namespace lift_004923A0 {
+extern void __thiscall ext_0040ECB0(void* self, const void* value);
+extern void* ext_00681AA0(void);
+extern void __thiscall ext_00681970(void* self, void* other);
+extern void ext_006A5C5C(void* p);
+extern void* (__thiscall* mem_00924FE4)(void* self, const char* s);
+extern void (__thiscall* mem_00924FF4)(void* self);
+extern void (__thiscall* mem_00924FDC)(void* self, const void* other);
+extern const char* mem_00A345A4[9];
+extern const float mem_0093E990;
+
+// @name Unknown::loadStringTableAndAssign_004923A0
+// @class Unknown
+// @summary Builds a local std::vector<std::string> from the 9-entry C-string table at 0x00A345A4, hands it to the singleton's assignFromStringVector, stores 1000.0f at +0x40 and copy-assigns the argument string into +0x44, then destroys and frees the temporary vector.
+// @field Unknown +0x40 float field_0x40
+// @field Unknown +0x44 std::string field_0x44
+void fn_004923A0(const void* value) {
+    alignas(8) uint8_t frame[0x40] = {};
+    uint8_t* tmp = frame + 0x18; // temporary std::string (28 bytes)
+
+    for (int i = 0; i < 9; ++i) {
+        mem_00924FE4(tmp, mem_00A345A4[i]);
+        ext_0040ECB0(frame + 0x08, tmp);
+        mem_00924FF4(tmp);
+    }
+
+    void* obj = ext_00681AA0();
+    ext_00681970(obj, frame + 0x08);
+
+    auto* base = static_cast<uint8_t*>(obj);
+    lift_field<float>(base, 0x40) = mem_0093E990;
+    mem_00924FDC(base + 0x44, value);
+
+    uint8_t* begin = lift_field<uint8_t*>(frame, 0x0c);
+    if (begin != nullptr) {
+        uint8_t* end = lift_field<uint8_t*>(frame, 0x10);
+        for (uint8_t* p = begin; p != end; p += 0x1c) {
+            mem_00924FF4(p);
+        }
+        ext_006A5C5C(begin);
+    }
+}
+} // namespace lift_004923A0
+} // namespace lift_004923A0
