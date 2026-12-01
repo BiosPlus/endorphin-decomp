@@ -2102,3 +2102,71 @@ extern void __thiscall fn_00759540(void* self, void* arg1, uint32_t arg2, int32_
     }
 }
 } // namespace lift_00759540
+
+// [0x007597A0]
+namespace lift_007597A0 {
+extern void __thiscall ext_006F8AF0(void* self);
+extern uint8_t __thiscall ext_006F8FB0(void* self, int32_t index, void* dst);
+extern int32_t __fastcall ext_007025B0(void* self);
+extern void __thiscall ext_007275F0(void* self, const char* key);
+extern void __thiscall ext_00728410(void* self);
+extern uint32_t __cdecl ext_006F90D0(int32_t idx);
+extern void* __thiscall ext_006B9D80(void* ecx, const char* s);
+extern void __thiscall ext_00724BF0(void* self, uint32_t arg, void* temp);
+extern const char* __fastcall ext_006BADB0(void* self);
+extern void __thiscall ext_00727C80(void* self, int32_t val);
+extern void __thiscall ext_007283B0(void* self);
+extern void __thiscall ext_007284D0(void* self);
+
+// @name Unknown::serializeRecordIfMatching_007597A0
+// @class Unknown
+// @summary Copies an active 9-byte record if its +0x10C field matches arg2, then serializes its name, string, and 5 flag bytes.
+// @field Unknown +0xAC void* field_0xAC
+extern void __thiscall fn_007597A0(void* self, void* arg0, int32_t arg1, int32_t arg2) {
+    uint8_t record[12];
+    ext_006F8AF0(record);
+
+    if (!ext_006F8FB0(arg0, arg1, record)) {
+        return;
+    }
+
+    void* record_obj = *reinterpret_cast<void**>(record);
+    if (ext_007025B0(record_obj) != arg2) {
+        return;
+    }
+
+    auto get_serializer = [self]() -> void* {
+        return static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    };
+
+    ext_007275F0(get_serializer(), reinterpret_cast<const char*>(0x00AAD6AC));
+    ext_00728410(get_serializer());
+
+    uint32_t entry = ext_006F90D0(arg1);
+    uint8_t temp1[0x48];
+    ext_006B9D80(temp1, reinterpret_cast<const char*>(static_cast<uintptr_t>(entry)));
+    ext_00724BF0(get_serializer(), 0x00AAD720, temp1);
+
+    const char* str = ext_006BADB0(record_obj);
+    uint8_t temp2[0x4C];
+    ext_006B9D80(temp2, str);
+    ext_00724BF0(get_serializer(), 0x00AAD728, temp2);
+
+    static constexpr uintptr_t kFlagKeys[5] = {
+        0x00AAD7D0,
+        0x00AAD7C8,
+        0x00AAD7C0,
+        0x00AAD7AC,
+        0x00AAD798,
+    };
+    for (int i = 0; i < 5; ++i) {
+        void* serializer = get_serializer();
+        ext_007275F0(serializer, reinterpret_cast<const char*>(kFlagKeys[i]));
+        ext_00727C80(serializer, static_cast<int32_t>(record[4 + i]));
+        ext_007283B0(serializer);
+    }
+
+    ext_007284D0(get_serializer());
+    ext_007283B0(get_serializer());
+}
+} // namespace lift_007597A0
