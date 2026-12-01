@@ -4955,3 +4955,250 @@ extern void __cdecl fn_007A9CE0(void* chunk) {
     }
 }
 } // namespace lift_007A9CE0
+
+// [0x007A1DC0]
+namespace lift_007A1DC0 {
+// @name initMeshBufferSet
+// @summary Allocates and initializes a 0xA8-byte mesh/geometry buffer structure and up to five sets of vertex/attribute arrays.
+// @field MeshBufferSet +0x00 uint8_t field_0x00
+// @field MeshBufferSet +0x0B uint8_t field_0x0B
+// @field MeshBufferSet +0x22 uint16_t field_0x22
+// @field MeshBufferSet +0x24 uint16_t field_0x24
+// @field MeshBufferSet +0x28 uint32_t vec1[3]
+// @field MeshBufferSet +0x34 uint8_t field_0x34
+// @field MeshBufferSet +0x40 uint32_t vec2[3]
+// @field MeshBufferSet +0x4C uint32_t vec3[3]
+// @field MeshBufferSet +0x58 uint32_t count1
+// @field MeshBufferSet +0x5C uint16_t field_0x5C
+// @field MeshBufferSet +0x60 void* buf1_28b
+// @field MeshBufferSet +0x64 void* buf1_12b
+// @field MeshBufferSet +0x68 uint32_t count2
+// @field MeshBufferSet +0x6C uint16_t field_0x6C
+// @field MeshBufferSet +0x70 void* buf2_28b
+// @field MeshBufferSet +0x74 void* buf2_16b
+// @field MeshBufferSet +0x78 uint32_t count3
+// @field MeshBufferSet +0x7C uint16_t field_0x7C
+// @field MeshBufferSet +0x80 void* buf3_28b
+// @field MeshBufferSet +0x84 void* buf3_12b
+// @field MeshBufferSet +0x88 uint32_t count4
+// @field MeshBufferSet +0x8C uint16_t field_0x8C
+// @field MeshBufferSet +0x90 void* buf4_28b
+// @field MeshBufferSet +0x94 void* buf4_13b
+// @field MeshBufferSet +0x98 uint32_t count5
+// @field MeshBufferSet +0x9C uint16_t field_0x9C
+// @field MeshBufferSet +0xA0 void* buf5_28b
+// @field MeshBufferSet +0xA4 uint32_t field_0xA4
+
+
+extern void ext_007AA510(uint32_t idx);
+extern void* (*mem_00925208)(size_t);
+extern void (*mem_009251D8)(void*);
+extern void* (*mem_0092522C)(size_t, size_t);
+extern uint8_t mem_00B61219;
+extern uint32_t mem_00997B90;
+extern uint32_t mem_00997B94;
+extern uint32_t mem_00997B98;
+extern uint32_t mem_00997B7C;
+extern uint32_t mem_00997BC0[7];
+extern uint32_t mem_00997C20;
+extern uint32_t mem_00997C24;
+extern uint32_t mem_00997C28;
+extern uint32_t mem_00997C2C;
+
+static void freeBuffer(uint8_t* obj, size_t off) {
+    void* p = lift_field<void*>(obj, off);
+    if (p != nullptr) {
+        mem_009251D8(p);
+        lift_field<void*>(obj, off) = nullptr;
+    }
+}
+
+static void writeVec3(uint8_t* dst, uint32_t v0, uint32_t v1, uint32_t v2) {
+    lift_field<uint32_t>(dst, 0x00) = v0;
+    lift_field<uint32_t>(dst, 0x04) = v1;
+    lift_field<uint32_t>(dst, 0x08) = v2;
+}
+
+static bool allocAndFill28b(uint8_t* obj, size_t countOff, size_t bufOff) {
+    uint32_t count = lift_field<uint32_t>(obj, countOff);
+    void* buf = mem_0092522C(count, 0x1C);
+    lift_field<void*>(obj, bufOff) = buf;
+    if (buf == nullptr) {
+        ext_007AA510(1);
+        if (mem_00B61219 == 0) {
+            return false;
+        }
+    }
+    uint8_t* dst = static_cast<uint8_t*>(lift_field<void*>(obj, bufOff));
+    uint32_t n = lift_field<uint32_t>(obj, countOff);
+    for (uint32_t i = 0; i < n; ++i) {
+        for (int j = 0; j < 7; ++j) {
+            lift_field<uint32_t>(dst + i * 0x1C, j * 4) = mem_00997BC0[j];
+        }
+    }
+    return true;
+}
+
+void fn_007A1DC0(uint8_t** outObj, uint32_t count1, uint32_t count2, uint32_t count3, uint32_t count4, uint32_t count5) {
+    if (*outObj == nullptr) {
+        *outObj = static_cast<uint8_t*>(mem_00925208(0xA8));
+        if (*outObj == nullptr) {
+            ext_007AA510(1);
+            if (mem_00B61219 == 0) {
+                return;
+            }
+        }
+        uint8_t* obj = *outObj;
+        lift_field<uint8_t>(obj, 0x00) = 0;
+        lift_field<uint8_t>(obj, 0x0B) = 0;
+        lift_field<uint16_t>(obj, 0x24) = 0;
+        lift_field<uint16_t>(obj, 0x22) = 0;
+        writeVec3(obj + 0x28, mem_00997B90, mem_00997B94, mem_00997B98);
+        lift_field<uint8_t>(obj, 0x34) = 0;
+        writeVec3(obj + 0x40, mem_00997B90, mem_00997B94, mem_00997B98);
+        writeVec3(obj + 0x4C, mem_00997B90, mem_00997B94, mem_00997B98);
+        lift_field<uint32_t>(obj, 0x58) = count1;
+        lift_field<uint32_t>(obj, 0x68) = count2;
+        lift_field<uint32_t>(obj, 0x78) = count3;
+        lift_field<uint32_t>(obj, 0x88) = count4;
+        lift_field<uint32_t>(obj, 0x98) = count5;
+        lift_field<void*>(obj, 0x60) = nullptr;
+        lift_field<void*>(obj, 0x70) = nullptr;
+        lift_field<void*>(obj, 0x80) = nullptr;
+        lift_field<void*>(obj, 0x90) = nullptr;
+        lift_field<void*>(obj, 0xA0) = nullptr;
+        lift_field<void*>(obj, 0x64) = nullptr;
+        lift_field<void*>(obj, 0x74) = nullptr;
+        lift_field<void*>(obj, 0x84) = nullptr;
+        lift_field<void*>(obj, 0x94) = nullptr;
+        lift_field<uint32_t>(obj, 0xA4) = 0x41C00000;
+    }
+
+    if (count1 != 0) {
+        uint8_t* obj = *outObj;
+        lift_field<uint16_t>(obj, 0x5C) = static_cast<uint16_t>(mem_00997B7C);
+        lift_field<uint32_t>(obj, 0x58) = count1;
+        freeBuffer(obj, 0x60);
+        freeBuffer(obj, 0x64);
+        if (!allocAndFill28b(obj, 0x58, 0x60)) {
+            return;
+        }
+        uint32_t n = lift_field<uint32_t>(obj, 0x58);
+        void* buf2 = mem_0092522C(n, 0x0C);
+        lift_field<void*>(obj, 0x64) = buf2;
+        if (buf2 == nullptr) {
+            ext_007AA510(1);
+            if (mem_00B61219 == 0) {
+                return;
+            }
+        }
+        uint8_t* dst = static_cast<uint8_t*>(lift_field<void*>(obj, 0x64));
+        n = lift_field<uint32_t>(obj, 0x58);
+        for (uint32_t i = 0; i < n; ++i) {
+            writeVec3(dst + i * 0x0C, mem_00997B90, mem_00997B94, mem_00997B98);
+        }
+    }
+
+    if (count2 != 0) {
+        uint8_t* obj = *outObj;
+        lift_field<uint16_t>(obj, 0x6C) = static_cast<uint16_t>(mem_00997B7C);
+        lift_field<uint32_t>(obj, 0x68) = count2;
+        freeBuffer(obj, 0x70);
+        freeBuffer(obj, 0x74);
+        if (!allocAndFill28b(obj, 0x68, 0x70)) {
+            return;
+        }
+        uint32_t n = lift_field<uint32_t>(obj, 0x68);
+        void* buf2 = mem_0092522C(n, 0x10);
+        lift_field<void*>(obj, 0x74) = buf2;
+        if (buf2 == nullptr) {
+            ext_007AA510(1);
+            if (mem_00B61219 == 0) {
+                return;
+            }
+        }
+        uint8_t* dst = static_cast<uint8_t*>(lift_field<void*>(obj, 0x74));
+        n = lift_field<uint32_t>(obj, 0x68);
+        for (uint32_t i = 0; i < n; ++i) {
+            uint8_t* elem = dst + i * 0x10;
+            lift_field<uint32_t>(elem, 0x00) = mem_00997C20;
+            lift_field<uint32_t>(elem, 0x04) = mem_00997C24;
+            lift_field<uint32_t>(elem, 0x08) = mem_00997C28;
+            lift_field<uint32_t>(elem, 0x0C) = mem_00997C2C;
+        }
+    }
+
+    if (count3 != 0) {
+        uint8_t* obj = *outObj;
+        lift_field<uint16_t>(obj, 0x7C) = static_cast<uint16_t>(mem_00997B7C);
+        lift_field<uint32_t>(obj, 0x78) = count3;
+        freeBuffer(obj, 0x80);
+        freeBuffer(obj, 0x84);
+        if (!allocAndFill28b(obj, 0x78, 0x80)) {
+            return;
+        }
+        uint32_t n = lift_field<uint32_t>(obj, 0x78);
+        void* buf2 = mem_0092522C(n, 0x0C);
+        lift_field<void*>(obj, 0x84) = buf2;
+        if (buf2 == nullptr) {
+            ext_007AA510(1);
+            if (mem_00B61219 == 0) {
+                return;
+            }
+        }
+        uint8_t* dst = static_cast<uint8_t*>(lift_field<void*>(obj, 0x84));
+        n = lift_field<uint32_t>(obj, 0x78);
+        for (uint32_t i = 0; i < n; ++i) {
+            writeVec3(dst + i * 0x0C, 0x3F800000, 0x3F800000, 0x3F800000);
+        }
+    }
+
+    if (count4 != 0) {
+        uint8_t* obj = *outObj;
+        lift_field<uint16_t>(obj, 0x8C) = static_cast<uint16_t>(mem_00997B7C);
+        lift_field<uint32_t>(obj, 0x88) = count4;
+        freeBuffer(obj, 0x90);
+        freeBuffer(obj, 0x94);
+        if (!allocAndFill28b(obj, 0x88, 0x90)) {
+            return;
+        }
+        uint32_t n = lift_field<uint32_t>(obj, 0x88);
+        void* buf2 = mem_0092522C(n, 0x0D);
+        lift_field<void*>(obj, 0x94) = buf2;
+        if (buf2 == nullptr) {
+            ext_007AA510(1);
+            if (mem_00B61219 == 0) {
+                return;
+            }
+        }
+        uint8_t* dst = static_cast<uint8_t*>(lift_field<void*>(obj, 0x94));
+        n = lift_field<uint32_t>(obj, 0x88);
+        for (uint32_t i = 0; i < n; ++i) {
+            dst[i * 0x0D] = 0x20;
+        }
+    }
+
+    if (count5 != 0) {
+        uint8_t* obj = *outObj;
+        lift_field<uint16_t>(obj, 0x9C) = static_cast<uint16_t>(mem_00997B7C);
+        lift_field<uint32_t>(obj, 0x98) = count5;
+        freeBuffer(obj, 0xA0);
+        uint32_t n = lift_field<uint32_t>(obj, 0x98);
+        void* buf = mem_0092522C(n, 0x1C);
+        lift_field<void*>(obj, 0xA0) = buf;
+        if (lift_field<void*>(obj, 0x90) == nullptr) {
+            ext_007AA510(1);
+            if (mem_00B61219 == 0) {
+                return;
+            }
+        }
+        uint8_t* dst = static_cast<uint8_t*>(lift_field<void*>(obj, 0x90));
+        uint32_t n4 = lift_field<uint32_t>(obj, 0x88);
+        for (uint32_t i = 0; i < n4; ++i) {
+            for (int j = 0; j < 7; ++j) {
+                lift_field<uint32_t>(dst + i * 0x1C, j * 4) = mem_00997BC0[j];
+            }
+        }
+    }
+}
+} // namespace lift_007A1DC0
