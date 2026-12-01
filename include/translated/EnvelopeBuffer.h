@@ -8,9 +8,15 @@
 // Recovered field layout for EnvelopeBuffer:
 namespace lifted_layout {
 struct EnvelopeBuffer_Fields {
-    // +0x60  uint8_t[20]              ring_buffer  (evidence: 0x0063CFD0)
-    // +0x74  uint32_t                 sample_count  (evidence: 0x0063CFD0)
-    // +0x8C  uint8_t[28]              shape_name  (evidence: 0x0063CFD0)
+    // +0x60  uint8_t[0x14]            primaryRing  (evidence: 0x0063D5D0) // CONFLICT: multiple definitions at +0x60
+    // +0x60  uint8_t[20]              ring_buffer  (evidence: 0x0063CFD0) // CONFLICT: multiple definitions at +0x60
+    // +0x70  uint32_t                 primaryRingIndex  (evidence: 0x0063D5D0)
+    // +0x74  uint32_t                 sample_count  (evidence: 0x0063CFD0) // CONFLICT: multiple definitions at +0x74
+    // +0x74  uint32_t                 size  (evidence: 0x0063D5D0) // CONFLICT: multiple definitions at +0x74
+    // +0x78  uint8_t[0x14]            secondaryRing  (evidence: 0x0063D5D0)
+    // +0x88  uint32_t                 secondaryRingIndex  (evidence: 0x0063D5D0)
+    // +0x8C  uint8_t[0x1C]            shapeName  (evidence: 0x0063D5D0) // CONFLICT: multiple definitions at +0x8C
+    // +0x8C  uint8_t[28]              shape_name  (evidence: 0x0063CFD0) // CONFLICT: multiple definitions at +0x8C
     // +0xB0  float                    amplitude  (evidence: 0x0063CFD0)
 };
 } // namespace lifted_layout

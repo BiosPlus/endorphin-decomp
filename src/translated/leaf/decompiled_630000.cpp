@@ -5099,3 +5099,103 @@ void __thiscall fn_0063CFD0(void* self) {
     }
 }
 } // namespace lift_0063CFD0
+
+// [0x0063D5D0]
+namespace lift_0063D5D0 {
+// @name EnvelopeBuffer::resize
+// @class EnvelopeBuffer
+// @summary Resizes the envelope ring buffers to newSize, initializes values based on shape, and refills the primary buffer.
+// @field EnvelopeBuffer +0x60 uint8_t[0x14] primaryRing
+// @field EnvelopeBuffer +0x70 uint32_t primaryRingIndex
+// @field EnvelopeBuffer +0x74 uint32_t size
+// @field EnvelopeBuffer +0x78 uint8_t[0x14] secondaryRing
+// @field EnvelopeBuffer +0x88 uint32_t secondaryRingIndex
+// @field EnvelopeBuffer +0x8C uint8_t[0x1C] shapeName
+
+
+    void __thiscall ext_004909E0(void* self, uint32_t n, float value);
+    uint32_t __thiscall ext_0041C7C0(void* self, uint32_t index);
+    void __thiscall ext_0063CFD0(void* self);
+    void ext_0067F5B0(void);
+
+    extern bool (__cdecl* mem_00924FC0)(const void* str, const char* cstr);
+    extern void (__cdecl* mem_00925134)(void);
+
+void __thiscall fn_0063D5D0(void* self, uint32_t newSize) {
+    uint8_t* base = reinterpret_cast<uint8_t*>(self);
+    uint8_t* secondaryRing = base + 0x78;
+
+    ext_004909E0(secondaryRing, newSize, 0.0f);
+    *reinterpret_cast<uint32_t*>(secondaryRing + 0x10) = 0;
+
+    uint32_t oldSize = *reinterpret_cast<uint32_t*>(base + 0x74);
+    if (newSize > oldSize) {
+        void* shapeName = base + 0x8C;
+        if (mem_00924FC0(shapeName, reinterpret_cast<const char*>(0x009719C4))) {
+            uint32_t diff = newSize - oldSize;
+            for (uint32_t i = 0; i < diff; ++i) {
+                uint32_t begin = *reinterpret_cast<uint32_t*>(secondaryRing + 0x04);
+                uint32_t cap = begin ? static_cast<uint32_t>(*reinterpret_cast<int32_t*>(secondaryRing + 0x0C) - static_cast<int32_t>(begin)) >> 2 : 0;
+                uint32_t idx = *reinterpret_cast<uint32_t*>(secondaryRing + 0x10);
+                uint32_t rem = idx % cap;
+                if (rem == 0 && idx != 0) {
+                    *reinterpret_cast<uint32_t*>(secondaryRing + 0x10) = cap;
+                }
+                *reinterpret_cast<uint32_t*>(secondaryRing + 0x10) += 1;
+                float* elem = reinterpret_cast<float*>(ext_0041C7C0(secondaryRing, rem));
+                *elem = 0.0f;
+            }
+        } else if (mem_00924FC0(shapeName, reinterpret_cast<const char*>(0x0097CA48))) {
+            uint32_t diff = newSize - oldSize;
+            float sum = 0.0f;
+            for (uint32_t k = oldSize; k < newSize; ++k) {
+                sum += static_cast<float>(k);
+            }
+            float ratio = static_cast<float>(diff) / static_cast<float>(oldSize - 1);
+            float val = (0.0f / sum) * ratio;
+
+            if (newSize > 0) {
+                for (uint32_t i = 0; i < newSize; ++i) {
+                    uint32_t begin = *reinterpret_cast<uint32_t*>(secondaryRing + 0x04);
+                    uint32_t cap = begin ? static_cast<uint32_t>(*reinterpret_cast<int32_t*>(secondaryRing + 0x0C) - static_cast<int32_t>(begin)) >> 2 : 0;
+                    uint32_t idx = *reinterpret_cast<uint32_t*>(secondaryRing + 0x10);
+                    uint32_t rem = idx % cap;
+                    if (rem == 0 && idx != 0) {
+                        *reinterpret_cast<uint32_t*>(secondaryRing + 0x10) = cap;
+                    }
+                    *reinterpret_cast<uint32_t*>(secondaryRing + 0x10) += 1;
+
+                    if (begin == 0) {
+                        ext_0067F5B0();
+                        return;
+                    }
+                    uint32_t end = *reinterpret_cast<uint32_t*>(secondaryRing + 0x08);
+                    uint32_t count = static_cast<uint32_t>(static_cast<int32_t>(end) - static_cast<int32_t>(begin)) >> 2;
+                    if (count <= rem) {
+                        ext_0067F5B0();
+                        return;
+                    }
+                    if (begin > end) {
+                        mem_00925134();
+                    }
+                    uint32_t elemAddr = begin + 4 * rem;
+                    if (elemAddr > *reinterpret_cast<uint32_t*>(secondaryRing + 0x08) ||
+                        elemAddr < *reinterpret_cast<uint32_t*>(secondaryRing + 0x04)) {
+                        mem_00925134();
+                    }
+                    if (elemAddr >= *reinterpret_cast<uint32_t*>(secondaryRing + 0x08)) {
+                        mem_00925134();
+                    }
+                    *reinterpret_cast<float*>(elemAddr) = val;
+                }
+            }
+        }
+    }
+
+    *reinterpret_cast<uint32_t*>(base + 0x74) = newSize;
+    uint8_t* primaryRing = base + 0x60;
+    ext_004909E0(primaryRing, newSize, 0.0f);
+    *reinterpret_cast<uint32_t*>(primaryRing + 0x10) = 0;
+    ext_0063CFD0(self);
+}
+} // namespace lift_0063D5D0
