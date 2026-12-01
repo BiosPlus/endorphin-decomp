@@ -8753,3 +8753,83 @@ extern void __thiscall fn_005AF230(void* self, void* arg0, void* /*arg1*/) {
     }
 }
 } // namespace lift_005AF230
+
+// [0x005A6130] sub_005A6130 (234 bytes)
+namespace lift_005A6130 {
+// Known callee 0x00410390: sub_00410390 (Checks virtual predicate at +0x28 and compares string at +0x458 against three known values)
+extern uint8_t __fastcall ext_00410390(void* self);
+// Known callee 0x00406510: Unknown::copyStringRangeTruncate (Copies a std::string range through sub_00406090, destroys the old tail past the new end, stores the new end at this+0x08 and writes {a2, a3} to the sret pair at a1.)
+extern uint32_t __thiscall ext_00406510(void* self, void* a1, void* a2, void* a3, void* a4, void* a5);
+// Known callee 0x00495CB0: populateFilteredFileNames (Clears out_vec, enumerates matching files in the directory from index 3, strips their extension, filters by two optional containers, and falls back to a default string if empty.)
+extern void __cdecl ext_00495CB0(void* out_vec, void* filter1, void* filter2);
+// Known callee 0x004026E0: std_vector_string_Tidy (Destroys all std::string elements in a vector, frees the buffer, and resets pointers to null.)
+extern void __thiscall ext_004026E0(void* this_ptr);
+// .data u32 0x0093EAA8 (default file-name string pointer)
+extern uint32_t mem_00A34654;
+// MSVCP80!operator!=(const basic_string&, const char*) IAT slot
+extern uint32_t mem_00924FC8;
+
+// @name Unknown::hasFilteredFileNames
+// @class Unknown
+// @summary Passes when the virtual predicate at vtable+0x28 and sub_00410390 agree; then collects filtered file names via populateFilteredFileNames and returns true when the collected range is non-empty and its head string differs from the default name.
+// @field Unknown +0x00 void* vtable
+
+namespace {
+
+// Stack-resident scratch block used by the original frame (offsets relative to the
+// first local): sret pair, the vector-like object passed as `this`, and its three links.
+struct FilteredNameScratch {
+    void* sret[2];   // sret pair written by ext_00406510
+    void* vec_self;  // object handed to ext_00406510 / ext_00495CB0 / ext_004026E0
+    void* first;
+    void* last;
+    void* cap;
+};
+
+}  // namespace
+
+uint8_t __thiscall fn_005A6130(void* self) {
+    using VirtPredFn = uint8_t(__thiscall*)(void* self);
+    using NotEqualFn = uint8_t(__cdecl*)(const void* str, const char* rhs);
+
+    // Virtual predicate at vtable+0x28.
+    void* vtable = lift_field<void*>(self, 0);
+    auto predicate = reinterpret_cast<VirtPredFn>(lift_field<void*>(vtable, 0x28));
+    const bool predicate_ok = predicate(self) != 0;
+
+    bool enter_body;
+    if (predicate_ok) {
+        enter_body = ext_00410390(self) != 0;
+    } else {
+        enter_body = ext_00410390(self) == 0;
+        if (!enter_body) {
+            enter_body = ext_00410390(self) != 0;
+        }
+    }
+    if (!enter_body) {
+        return 0;
+    }
+
+    FilteredNameScratch scratch{};
+    ext_00406510(&scratch.vec_self, &scratch.sret, &scratch.vec_self, nullptr, &scratch.vec_self, nullptr);
+    ext_00495CB0(&scratch.vec_self, self, nullptr);
+
+    uint8_t found = 0;
+    void* head = scratch.sret[0];
+    if (head != nullptr) {
+        const int32_t span = static_cast<int32_t>(reinterpret_cast<uintptr_t>(scratch.last) -
+                                                  reinterpret_cast<uintptr_t>(head));
+        const int32_t count = span / 28;  // sizeof(std::string) in MSVC 2005 layout
+        if (count != 0) {
+            const char* default_name = reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A34654));
+            auto not_equal = reinterpret_cast<NotEqualFn>(static_cast<uintptr_t>(mem_00924FC8));
+            if (not_equal(head, default_name) != 0) {
+                found = 1;
+            }
+        }
+    }
+
+    ext_004026E0(&scratch.vec_self);
+    return found;
+}
+} // namespace lift_005A6130
