@@ -9341,3 +9341,39 @@ extern uint8_t __thiscall fn_0070C3B0(void* self, void* other) {
     return eq ? 1 : 0;
 }
 } // namespace lift_0070C3B0
+
+// [0x0070F140] sub_0070F140 (208 bytes)
+namespace lift_0070F140 {
+extern void ext_006D80A0();
+extern void* ext_00716070(void* self, void* out);
+extern void* ext_00716110(void* self, void* out);
+extern void* ext_007165E0(void* self, void* out);
+extern void ext_007873F0(void* self, void* value);
+
+// @name Unknown::initThreeSubobjects_0070F140
+// @class Unknown
+// @summary Marks +0x268 as 1 and fills three embedded subobjects (+0x290, +0x270, +0x2B0) from the source object.
+// @field Unknown +0x268 uint8_t field_0x268
+// @field Unknown +0x270 uint8_t field_0x270
+// @field Unknown +0x290 uint8_t field_0x290
+// @field Unknown +0x2B0 uint8_t field_0x2B0
+void fn_0070F140(void* self, void* src) {
+    unsigned char tmp1[0x20];
+    unsigned char tmp2[0x20];
+    auto* base = static_cast<unsigned char*>(self);
+
+    *reinterpret_cast<uint8_t*>(base + 0x268) = 1;
+
+    void* r1 = ext_00716110(src, tmp1);
+    ext_007873F0(base + 0x290, r1);
+    ext_006D80A0();
+
+    void* r2 = ext_00716070(src, tmp1);
+    ext_007873F0(base + 0x270, r2);
+    ext_006D80A0();
+
+    void* r3 = ext_007165E0(src, tmp2);
+    ext_007873F0(base + 0x2B0, r3);
+    ext_006D80A0();
+}
+} // namespace lift_0070F140
