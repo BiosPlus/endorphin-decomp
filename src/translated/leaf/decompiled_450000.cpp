@@ -5868,3 +5868,80 @@ extern void __thiscall fn_00451700(void* self, void* node, int32_t depth, uint8_
     }
 }
 } // namespace lift_00451700
+
+// [0x00451BE0] sub_00451BE0 (243 bytes)
+namespace lift_00451BE0 {
+// Import slots (IAT entries) referenced by the original code.
+extern uint32_t mem_00924300; // MFC80!ord_876
+extern uint32_t mem_00925694; // USER32!SendMessageA
+extern uint32_t mem_00925688; // USER32!InvalidateRect
+
+// Callees (direct calls, same convention as the original asm).
+void ext_006A5F50(void* self, uint32_t arg);           // thunk_MFC80_ord_6067
+int32_t ext_00594000(void);                            // returns global int32 (pointer to object)
+void* ext_006AD940(void* self);                        // sub_006AD940 (4B)
+int32_t ext_00492550(void* self);                      // IsStateOneWithNonZeroField8
+int32_t ext_00492520(void* self, int32_t selector);    // select field by selector
+int32_t ext_0052F600(void* self);                      // Geometry::AnimationType::vfunc_11 (4B)
+void ext_0042EE50(void* self);                         // NMData::RealChannel::clear clone
+void ext_00451700(void* self, void* node, int32_t depth, uint8_t add_items);
+void ext_0044DD70(void* self, void* list, int32_t zero);
+
+// @name Unknown::refreshListBoxSelection_00451BE0
+// @class Unknown
+// @summary Updates the owner's list box: when the flag is set resets the list (LB_RESETCONTENT), conditionally sends a selection-related message with a color/style pair chosen by comparing a vfunc result, refreshes the sub-object at +0x5FC, repopulates the node hierarchy and list contents when +0x74 is nonzero, then invalidates the list window.
+// @field Unknown +0x74 uint32_t field_0x74 (node base pointer; +0x160 is the child list)
+// @field Unknown +0x100 uint8_t field_0x100 (embedded sub-object; address only)
+// @field Unknown +0x5FC uint8_t field_0x5fc (embedded sub-object; address only)
+// @field Unknown +0x61C void* hwnd (list box window handle)
+void fn_00451BE0(void* self, uint8_t flag) {
+    using ImportCall = uint32_t (*)(uint32_t ecx);
+    using SendMessageFn = LRESULT (*)(HWND, UINT, WPARAM, LPARAM);
+    using InvalidateRectFn = BOOL (*)(HWND, const void*, BOOL);
+
+    void* sub100 = static_cast<uint8_t*>(self) + 0x100;
+
+    // First MFC ordinal call with ecx = 0xAD299C; result passed to the thunk.
+    uint32_t r0 = reinterpret_cast<ImportCall>(static_cast<uintptr_t>(mem_00924300))(0xAD299C);
+    ext_006A5F50(sub100, r0);
+
+    // Global object pointer -> +0x26C object -> probe.
+    void* gbase = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_00594000())));
+    void* obj = lift_field<void*>(gbase, 0x26C);
+    void* edi = ext_006AD940(obj);
+
+    if (static_cast<uint8_t>(ext_00492550(edi)) != 0) {
+        int32_t ebpVal = ext_00492520(edi, 0);
+        int32_t eaxVal = ext_00492520(edi, 1);
+        if (ebpVal != 0 && eaxVal != 0) {
+            int32_t vf = ext_0052F600(edi);
+            uint32_t selectorEcx = (vf == ebpVal) ? 0xAD29A0u : 0xAD29A4u;
+            uint32_t r1 = reinterpret_cast<ImportCall>(static_cast<uintptr_t>(mem_00924300))(selectorEcx);
+            ext_006A5F50(sub100, r1);
+        }
+    }
+
+    if (flag != 0) {
+        HWND hwnd = lift_field<HWND>(self, 0x61C);
+        reinterpret_cast<SendMessageFn>(static_cast<uintptr_t>(mem_00925694))(hwnd, 0x184, 0, 0); // LB_RESETCONTENT
+    }
+
+    void* sub5fc = static_cast<uint8_t*>(self) + 0x5FC;
+    ext_0042EE50(sub5fc);
+
+    uint32_t nodeBase = lift_field<uint32_t>(self, 0x74);
+    if (nodeBase == 0) {
+        return;
+    }
+
+    ext_00451700(self, reinterpret_cast<void*>(static_cast<uintptr_t>(nodeBase + 0x160)), 0, flag);
+
+    HWND hwnd2 = lift_field<HWND>(self, 0x61C);
+    reinterpret_cast<SendMessageFn>(static_cast<uintptr_t>(mem_00925694))(hwnd2, 0x186, static_cast<WPARAM>(-1), 0); // LB_SETCURSEL
+
+    ext_0044DD70(self, sub5fc, 0);
+
+    HWND hwnd3 = lift_field<HWND>(self, 0x61C);
+    reinterpret_cast<InvalidateRectFn>(static_cast<uintptr_t>(mem_00925688))(hwnd3, nullptr, TRUE);
+}
+} // namespace lift_00451BE0
