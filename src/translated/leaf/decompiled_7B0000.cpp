@@ -17,6 +17,7 @@ extern const uint8_t mem_007B7084[12] = {
 #include <bit>
 #include <cstdio>
 #include <cmath>
+#include <algorithm>
 
 // [0x007B5224] sub_007B5224 (16 bytes)
 namespace lift_007B5224 {
@@ -9339,3 +9340,49 @@ uint32_t fn_007BD960(void* self, uint32_t field, void* args) {
     return 1;
 }
 } // namespace lift_007BD960
+
+// [0x007B20F0]
+namespace lift_007B20F0 {
+// @name TempFileDeleter::destroy
+// @class TempFileDeleter
+// @summary Deletes a temporary file and removes its parent directory if empty, then cleans up the path object.
+// @field TempFileDeleter +0x4c uint8_t shouldDelete
+
+extern void* ext_006B9D20(void* self, void* obj);
+extern int32_t ext_00783700(void* arg0);
+extern void ext_00788D00(void* self);
+extern int32_t ext_006BA2F0(void* self, int8_t c);
+extern int32_t ext_006E7460(void* self);
+extern bool ext_00789120(const char* path);
+extern void ext_00788F40(void* self, const char* dirPath);
+extern void ext_00788D10(void* self);
+extern void ext_006B9D70(void* self);
+
+void fn_007B20F0(void* self) {
+    if (lift_field<uint8_t>(self, 0x4c) != 0) {
+        uint8_t tempPath[0x4c];
+        ext_006B9D20(tempPath, self);
+        ext_00783700(tempPath);
+
+        uint8_t cursor[0x658];
+        ext_00788D00(cursor);
+
+        int32_t lastSlash = ext_006BA2F0(self, '/');
+        int32_t lastBackslash = ext_006BA2F0(self, '\\');
+        int32_t lastSep = std::max(lastSlash, lastBackslash);
+
+        const char* fullPath = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(self)));
+        char dirPath[256];
+        std::strcpy(dirPath, fullPath);
+        dirPath[lastSep + 1] = '\0';
+
+        if (ext_00789120(dirPath)) {
+            ext_00788F40(cursor, dirPath);
+        }
+
+        ext_00788D10(cursor);
+    }
+
+    ext_006B9D70(self);
+}
+} // namespace lift_007B20F0
