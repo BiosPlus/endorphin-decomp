@@ -2063,3 +2063,136 @@ extern void fn_007E9320(const float* origin, const float* dir, uint8_t** poolCur
     }
 }
 } // namespace lift_007E9320
+
+// [0x007ED290] sub_007ED290 (525 bytes)
+namespace lift_007ED290 {
+// Known callee 0x007C6F70: GetField_0x44Thunk (Tail-calls getField_0x04 with arg0 + 0x44, returning the 32-bit value at object offset +0x48.)
+extern uint32_t ext_007C6F70(uint32_t arg0);
+// Known callee 0x007C6F30: readFloatAt1C (Returns the float stored at offset +0x1C of the object pointed to by the single argument.)
+extern float ext_007C6F30(void* self);
+// Known callee 0x007C7000: sub_007C7000_derefDwordAt44Thunk (Adjusts the first argument by +0x44 and tail-forwards to derefDword (ext_007D5AE0), returning the dword read from that address.)
+extern uint32_t ext_007C7000(uint32_t self);
+// Known callee 0x007CB970: readFloatAt10 (Returns the float stored at offset 0x10 of the object passed as the first argument.)
+extern float ext_007CB970(void* self);
+// Known callee 0x007CAFC0: getFloatField14 (Returns the float stored at offset 0x14 of the object passed as the single stack argument (x87 ST0 return).)
+extern float ext_007CAFC0(void* self);
+// Known callee 0x007E48D0: Matrix4x4::setRelativeRigid (Sets this to a 3x3 block a*b^T and translation b*(a_t - b_t), row-major indexing (inferred from the asm; semantics unverified).)
+extern void ext_007E48D0(float* self, const float* a, const float* b);
+// Known callee 0x007ED130: Unknown::buildPerpBasisAndClip_007ED130 (Builds a 2D perpendicular basis from this XY (fallback (0,1,0)/(1,0,0) when |XY|^2 <= threshold), writes G = field_0x38 - |Z|*a5 - |W.z|*a4 to *outP, and if a3 > G clips via ext_007ECDF0 and returns true.)
+extern bool ext_007ED130(void* eax, float* outP, void* D, float a3, float a4, float a5);
+extern int mem_0099D158;
+extern int mem_0094CE80;
+extern int mem_0092A280;
+
+// @name Unknown::clipPerpBasisRecords_007ED290
+// @class Unknown
+// @summary Builds a perpendicular basis from two object pointers, clips it against a plane test, and appends transformed 40-byte records (points plus flags) to the output buffer.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 int32_t field_0x08
+// @field Unknown +0x0c int32_t field_0x0c
+// @field Unknown +0x10 float field_0x10
+// @field Unknown +0x14 float field_0x14
+// @field Unknown +0x18 float field_0x18
+// @field Unknown +0x1c int32_t field_0x1c
+extern uint8_t fn_007ED290(void* self, void* dst)
+{
+    auto P = [](uint32_t v) -> void* { return reinterpret_cast<void*>(static_cast<uintptr_t>(v)); };
+
+    const uint32_t p0 = lift_field<uint32_t>(self, 0x00);
+    const uint32_t p4 = lift_field<uint32_t>(self, 0x04);
+
+    const uint32_t a = ext_007C6F70(p0);
+    const uint32_t b = ext_007C6F70(p4);
+
+    const double d1 = static_cast<double>(ext_007C6F30(P(p4)));
+    const float r2 = ext_007C6F30(P(p0));
+    float c = static_cast<float>(static_cast<double>(r2) + d1);
+
+    const uint32_t g1 = ext_007C7000(p0);
+    (void)ext_007C7000(p4);
+
+    lift_field<int32_t>(dst, 0x1c) = 0;
+    lift_field<int32_t>(dst, 0x0c) = 0;
+
+    const float ta = ext_007CB970(P(g1));
+    const float tb = ext_007CAFC0(P(g1));
+
+    float mtx[12];
+    ext_007E48D0(mtx, static_cast<const float*>(P(a)), static_cast<const float*>(P(b)));
+
+    // The original reads the low dword of the stored double d1 as a float here.
+    const float a3 = std::bit_cast<float>(static_cast<uint32_t>(std::bit_cast<uint64_t>(d1)));
+
+    float pts[36];
+    float* slot = pts;
+    if (!ext_007ED130(mtx, &c, &slot, a3, c, tb)) {
+        return 0;
+    }
+
+    lift_field<float>(dst, 0x10) = lift_field<float>(P(b), 0x20);
+    lift_field<float>(dst, 0x14) = lift_field<float>(P(b), 0x24);
+    lift_field<float>(dst, 0x18) = lift_field<float>(P(b), 0x28);
+
+    const double kHi = *reinterpret_cast<const double*>(&mem_0099D158);
+    const float kLo = *reinterpret_cast<const float*>(&mem_0094CE80);
+    const double kScale = *reinterpret_cast<const double*>(&mem_0092A280);
+
+    const float mt10 = mtx[10];
+    const float sq = mt10 * mt10;
+    uint32_t sel;
+    if (static_cast<double>(sq) > kHi) {
+        sel = 2;
+    } else {
+        sel = (std::isnan(sq) || sq < kLo) ? 3u : 1u;
+    }
+
+    lift_field<int32_t>(dst, 0x0c) = 0;
+
+    float* const begin = pts;
+    if (slot == begin) {
+        lift_field<int32_t>(dst, 0x1c) = 1;
+        return 1;
+    }
+
+    uint8_t* out = static_cast<uint8_t*>(P(lift_field<uint32_t>(dst, 0x04)));
+    const double thr = static_cast<double>(ta) * kScale;
+    auto M = [&](ptrdiff_t off) -> double { return static_cast<double>(lift_field<float>(P(b), off)); };
+
+    float* pt = begin;
+    for (;;) {
+        int32_t& count = lift_field<int32_t>(dst, 0x0c);
+        if (count >= lift_field<int32_t>(dst, 0x08)) {
+            break;
+        }
+
+        const float px = pt[0];
+        const float py = pt[1];
+        const float pz = pt[2];
+        if (thr > static_cast<double>(pz)) {
+            uint8_t* r = out + 40 * static_cast<size_t>(count);
+            const double u0 = M(0x00) * px + M(0x10) * py + M(0x20) * pz + M(0x30);
+            const double u1 = M(0x04) * px + M(0x14) * py + M(0x24) * pz + M(0x34);
+            const double u2 = M(0x08) * px + M(0x18) * py + M(0x28) * pz + M(0x38);
+
+            lift_field<float>(r, 0x00) = static_cast<float>(u0);
+            lift_field<float>(r, 0x04) = static_cast<float>(u1);
+            lift_field<float>(r, 0x08) = static_cast<float>(u2);
+            lift_field<float>(r, 0x0c) = lift_field<float>(dst, 0x10);
+            lift_field<float>(r, 0x10) = lift_field<float>(dst, 0x14);
+            lift_field<float>(r, 0x14) = lift_field<float>(dst, 0x18);
+            lift_field<float>(r, 0x18) = pz;
+            lift_field<uint16_t>(r, 0x1c) = static_cast<uint16_t>(sel | 0x200u);
+            ++count;
+        }
+
+        pt += 3;
+        if (pt == slot) {
+            break;
+        }
+    }
+
+    lift_field<int32_t>(dst, 0x1c) = 1;
+    return 1;
+}
+} // namespace lift_007ED290
