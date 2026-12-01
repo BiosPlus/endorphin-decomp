@@ -7645,3 +7645,47 @@ bool __thiscall fn_00724850(void* self, void* cameraInfo) {
     return true;
 }
 } // namespace lift_00724850
+
+// [0x0072EF40] sub_0072EF40 (128 bytes)
+namespace lift_0072EF40 {
+extern bool ext_00726770(void* self, uint32_t key);
+extern bool ext_00726860(void* self);
+extern int32_t ext_0072FA60(void* self);
+extern void ext_007268D0(void* self);
+extern void ext_00726840(void* self);
+
+extern int mem_00AAD2D8;
+
+static inline void* subobject_plus4(void* self) {
+    uint32_t p = lift_field<uint32_t>(self, 0xAC) + 4u;
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(p));
+}
+
+// @name Unknown::loadAndUpdateSceneInfo_0072EF40
+// @class Unknown
+// @summary Looks up the key at 0x00AAD2D8 in the +0xAC+0x4 subobject; if refreshed, releases the existing +0xB4+0x154 object via +0x4 vtable+0xA4, loads new scene info, and updates the slot.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0xAC uint32_t field_0xAC
+// @field Unknown +0xB4 void* field_0xB4
+void fn_0072EF40(void* self) {
+    uint32_t key = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AAD2D8));
+    if (!ext_00726770(subobject_plus4(self), key)) {
+        return;
+    }
+    if (ext_00726860(subobject_plus4(self))) {
+        void* obj_b4 = lift_field<void*>(self, 0xB4);
+        uint32_t existing = lift_field<uint32_t>(obj_b4, 0x154);
+        if (existing != 0) {
+            void* obj_04 = lift_field<void*>(self, 0x04);
+            void** vtable = *reinterpret_cast<void***>(obj_04);
+            using VFn = void(__thiscall*)(void*, uint32_t);
+            reinterpret_cast<VFn>(vtable[0xA4 / 4])(obj_04, existing);
+        }
+        int32_t scene_info = ext_0072FA60(self);
+        void* obj_b4_after = lift_field<void*>(self, 0xB4);
+        lift_field<int32_t>(obj_b4_after, 0x154) = scene_info;
+        ext_007268D0(subobject_plus4(self));
+    }
+    ext_00726840(subobject_plus4(self));
+}
+} // namespace lift_0072EF40
