@@ -1968,3 +1968,63 @@ void* fn_007663D0(void* self, uint32_t arg1) {
     return self;
 }
 } // namespace lift_007663D0
+
+// [0x00763AF0]
+namespace lift_00763AF0 {
+extern void* __thiscall ext_006B99C0(void* self);
+extern int32_t __thiscall ext_006C9FD0(void* self);
+extern int32_t __thiscall ext_006D55F0(void* self);
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_006E9000(void* self, int32_t index);
+extern void* __thiscall ext_006E8E20(void* self, int32_t index);
+extern uint8_t __thiscall ext_006DCB60(void* self, uint32_t a, uint32_t b, uint32_t c);
+extern int32_t __thiscall ext_00784650(void* self, void* a, void* b);
+
+static uint8_t check_three_flags(void* obj, uint32_t key) {
+    if (ext_006DCB60(obj, 0, key, 0x00AA8CA8) != 0 ||
+        ext_006DCB60(obj, 0, key, 0x00AA8CA4) != 0 ||
+        ext_006DCB60(obj, 0, key, 0x00AA8CA0) != 0) {
+        return 1;
+    }
+    return 0;
+}
+
+// @name Unknown::collectPropertyFlags_00763AF0
+// @class Unknown
+// @summary Collects property flag arrays for two tables from arg1 and appends them to this+0xC4 and this+0xD8.
+// @field Unknown +0xC4 uint8_t[] field_0xC4
+// @field Unknown +0xD8 uint8_t[] field_0xD8
+extern void __thiscall fn_00763AF0(void* self, void* arg1) {
+    void* obj1 = ext_006B99C0(arg1);
+    int32_t count1 = ext_006C9FD0(obj1);
+    for (int32_t i = 0; i < count1; ++i) {
+        uint8_t* flags = static_cast<uint8_t*>(ext_006A5C62(4));
+        void* entry = ext_006E9000(ext_006B99C0(arg1), i);
+        flags[0] = check_three_flags(entry, 0x00AA8D90);
+        flags[1] = check_three_flags(entry, 0x00AA8D9C);
+        flags[2] = check_three_flags(entry, 0x00AA8DA8);
+        flags[3] = ext_006DCB60(entry, 0, 0, 0x00AA8DB0);
+        ext_00784650(static_cast<uint8_t*>(self) + 0xC4, entry, flags);
+    }
+
+    void* obj2 = ext_006B99C0(arg1);
+    int32_t count2 = ext_006D55F0(obj2);
+    if (count2 <= 0) {
+        return;
+    }
+
+    uint8_t* list2 = static_cast<uint8_t*>(self) + 0xD8;
+    for (int32_t i = 0; i < count2; ++i) {
+        uint8_t* flags = static_cast<uint8_t*>(ext_006A5C62(7));
+        void* entry = ext_006E8E20(ext_006B99C0(arg1), i);
+        flags[0] = check_three_flags(entry, 0x00AA8DC4);
+        flags[1] = check_three_flags(entry, 0x00AA8DCC);
+        flags[2] = check_three_flags(entry, 0x00AA8DD4);
+        flags[3] = check_three_flags(entry, 0x00AA8DB8);
+        flags[4] = ext_006DCB60(entry, 0, 0, 0x00AA8DE0);
+        flags[5] = ext_006DCB60(entry, 0, 0, 0x00AA8DE8);
+        flags[6] = ext_006DCB60(entry, 0, 0, 0x00AA8DF8);
+        ext_00784650(list2, entry, flags);
+    }
+}
+} // namespace lift_00763AF0
