@@ -8,6 +8,6 @@
 // Recovered field layout for SegmentNode:
 namespace lifted_layout {
 struct SegmentNode_Fields {
-    // +0x1C  float                    field_0x1C  (evidence: 0x007E1760)
+    // +0x1C  float                    field_0x1C  (evidence: 0x007E1760, 0x007E1A10)
 };
 } // namespace lifted_layout

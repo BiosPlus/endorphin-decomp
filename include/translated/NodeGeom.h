@@ -8,7 +8,7 @@
 // Recovered field layout for NodeGeom:
 namespace lifted_layout {
 struct NodeGeom_Fields {
-    // +0x10  float                    field_0x10  (evidence: 0x007E1760)
-    // +0x14  float                    field_0x14  (evidence: 0x007E1760)
+    // +0x10  float                    field_0x10  (evidence: 0x007E1760, 0x007E1A10)
+    // +0x14  float                    field_0x14  (evidence: 0x007E1760, 0x007E1A10)
 };
 } // namespace lifted_layout

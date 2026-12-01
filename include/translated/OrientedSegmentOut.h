@@ -8,10 +8,10 @@
 // Recovered field layout for OrientedSegmentOut:
 namespace lifted_layout {
 struct OrientedSegmentOut_Fields {
-    // +0xC   uint32_t                 field_0x0C  (evidence: 0x007E1760)
-    // +0x10  float                    field_0x10  (evidence: 0x007E1760)
-    // +0x14  float                    field_0x14  (evidence: 0x007E1760)
-    // +0x18  float                    field_0x18  (evidence: 0x007E1760)
-    // +0x1C  uint32_t                 field_0x1C  (evidence: 0x007E1760)
+    // +0xC   uint32_t                 field_0x0C  (evidence: 0x007E1760, 0x007E1A10)
+    // +0x10  float                    field_0x10  (evidence: 0x007E1760, 0x007E1A10)
+    // +0x14  float                    field_0x14  (evidence: 0x007E1760, 0x007E1A10)
+    // +0x18  float                    field_0x18  (evidence: 0x007E1760, 0x007E1A10)
+    // +0x1C  uint32_t                 field_0x1C  (evidence: 0x007E1760, 0x007E1A10)
 };
 } // namespace lifted_layout

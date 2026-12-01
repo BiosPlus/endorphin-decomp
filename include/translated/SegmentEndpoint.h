@@ -8,11 +8,11 @@
 // Recovered field layout for SegmentEndpoint:
 namespace lifted_layout {
 struct SegmentEndpoint_Fields {
-    // +0x20  float                    dirX  (evidence: 0x007E1760)
-    // +0x24  float                    dirY  (evidence: 0x007E1760)
-    // +0x28  float                    dirZ  (evidence: 0x007E1760)
-    // +0x30  float                    posX  (evidence: 0x007E1760)
-    // +0x34  float                    posY  (evidence: 0x007E1760)
-    // +0x38  float                    posZ  (evidence: 0x007E1760)
+    // +0x20  float                    dirX  (evidence: 0x007E1760, 0x007E1A10)
+    // +0x24  float                    dirY  (evidence: 0x007E1760, 0x007E1A10)
+    // +0x28  float                    dirZ  (evidence: 0x007E1760, 0x007E1A10)
+    // +0x30  float                    posX  (evidence: 0x007E1760, 0x007E1A10)
+    // +0x34  float                    posY  (evidence: 0x007E1760, 0x007E1A10)
+    // +0x38  float                    posZ  (evidence: 0x007E1760, 0x007E1A10)
 };
 } // namespace lifted_layout

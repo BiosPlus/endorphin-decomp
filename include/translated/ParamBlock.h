@@ -8,6 +8,6 @@
 // Recovered field layout for ParamBlock:
 namespace lifted_layout {
 struct ParamBlock_Fields {
-    // +0xA0  float                    radius  (evidence: 0x007E1760)
+    // +0xA0  float                    radius  (evidence: 0x007E1760, 0x007E1A10)
 };
 } // namespace lifted_layout

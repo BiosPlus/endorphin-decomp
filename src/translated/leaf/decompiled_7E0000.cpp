@@ -21,6 +21,7 @@ float fn_007EC6E0(float x) {
     return 1.0f / x;
 }
 } // namespace lift_007EC6E0
+#include <cstring>
 
 // [0x007E51F0] sub_007E51F0 (57 bytes)
 namespace lift_007E51F0 {
@@ -2408,3 +2409,169 @@ bool fn_007E8150(void* self, float* outT, float* outPos, float* outNormal,
     return true;
 }
 } // namespace lift_007E8150
+
+// [0x007E1A10]
+namespace lift_007E1A10 {
+// Known callee 0x007C6F70: GetField_0x44Thunk
+extern uint32_t ext_007C6F70(uint32_t arg0);
+// Known callee 0x007C6F30: readFloatAt1C
+extern float ext_007C6F30(void* self);
+// Known callee 0x007C7000: sub_007C7000_derefDwordAt44Thunk
+extern uint32_t ext_007C7000(uint32_t self);
+// Known callee 0x007DFE30: sub_007DFE30 (argument in ECX, axis index in EAX)
+extern int ext_007DFE30(const float* sq);
+// Known callee 0x007E46B0: Vec3::normalize (returns original length)
+extern float ext_007E46B0(void* vec);
+// Known callee 0x007DFF50: addOrientedSegment
+extern void ext_007DFF50(const float* pos, const float* dir, float radius, uint32_t flagsLow,
+                         uint8_t flagsHigh, const float* extrudeDir, float extrudeLen,
+                         const float* matrix, void* buffer);
+// Known callee 0x007F7660: closestPointsOnSegments
+extern int ext_007F7660(const float* p0, const float* dir0, float min0, float max0,
+                            const float* p1, const float* dir1, float min1, float max1,
+                            float* outT0, float* outT1, float* outDistSq);
+// Rdata constant 0x0099EC70 is read as a dword (fld dword ptr).
+extern float mem_0099EC70;
+
+// @name SegmentPair::emitPerpendicularOrientedSegment
+// @class SegmentPair
+// @summary Projects the endpoint B point onto the segment from endpoint A's axis, builds a unit separation or perpendicular direction, and emits an oriented segment into out; returns out->field_0x1C.
+// @field SegmentPair +0x00 uint32_t endpointAObj
+// @field SegmentPair +0x04 uint32_t endpointBObj
+// @field SegmentEndpoint +0x20 float dirX
+// @field SegmentEndpoint +0x24 float dirY
+// @field SegmentEndpoint +0x28 float dirZ
+// @field SegmentEndpoint +0x30 float posX
+// @field SegmentEndpoint +0x34 float posY
+// @field SegmentEndpoint +0x38 float posZ
+// @field SegmentNode +0x1C float field_0x1C
+// @field NodeGeom +0x10 float field_0x10
+// @field NodeGeom +0x14 float field_0x14
+// @field ParamBlock +0xA0 float radius
+// @field OrientedSegmentOut +0x0C uint32_t field_0x0C
+// @field OrientedSegmentOut +0x10 float field_0x10
+// @field OrientedSegmentOut +0x14 float field_0x14
+// @field OrientedSegmentOut +0x18 float field_0x18
+// @field OrientedSegmentOut +0x1C uint32_t field_0x1C
+uint32_t fn_007E1A10(void* self, void* out) {
+    uint8_t* const selfBytes = static_cast<uint8_t*>(self);
+    uint8_t* const outBytes = static_cast<uint8_t*>(out);
+
+    auto addrOf = [](uint32_t v) { return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(v)); };
+    auto rdU32 = [](uint8_t* p, uintptr_t off) {
+        uint32_t v;
+        std::memcpy(&v, p + off, sizeof v);
+        return v;
+    };
+    auto rdF = [](uint8_t* p, uintptr_t off) {
+        float v;
+        std::memcpy(&v, p + off, sizeof v);
+        return v;
+    };
+    auto wrF = [](uint8_t* p, uintptr_t off, float v) { std::memcpy(p + off, &v, sizeof v); };
+    auto wrU = [](uint8_t* p, uintptr_t off, uint32_t v) { std::memcpy(p + off, &v, sizeof v); };
+
+    const uint32_t objA = rdU32(selfBytes, 0x00);
+    const uint32_t objB = rdU32(selfBytes, 0x04);
+
+    // Call order matches the original: a, b, f, c, g0, g1.
+    const uint32_t a = ext_007C6F70(objA);
+    const uint32_t b = ext_007C6F70(objB);
+    const float f = ext_007C6F30(addrOf(objB));
+    const float c = ext_007C6F30(addrOf(objA));
+    const float sumFC = static_cast<float>(static_cast<double>(f) + static_cast<double>(c));
+    const uint32_t g0 = ext_007C7000(objA);
+    const uint32_t g1 = ext_007C7000(objB);
+    (void)g0;
+
+    uint8_t* const aBytes = addrOf(a);
+    uint8_t* const bBytes = addrOf(b);
+    uint8_t* const g1Bytes = addrOf(g1);
+
+    wrU(outBytes, 0x0C, 0);
+    wrU(outBytes, 0x1C, 0);
+
+    const float radiusG1 = rdF(g1Bytes, 0x14);
+
+    // Segment parameters and outputs.
+    float t0 = 0.0f;
+    float t1 = 0.0f;
+    float distSq = 0.0f;
+    const int nonParallel = ext_007F7660(
+        reinterpret_cast<const float*>(aBytes + 0x30), reinterpret_cast<const float*>(aBytes + 0x20),
+        -rdF(aBytes, 0x14), rdF(aBytes, 0x14),
+        reinterpret_cast<const float*>(bBytes + 0x30), reinterpret_cast<const float*>(bBytes + 0x20),
+        -radiusG1, radiusG1,
+        &t0, &t1, &distSq);
+
+    // Closest points on each segment.
+    float p0[3];
+    float p1[3];
+    const float* dir0 = reinterpret_cast<const float*>(aBytes + 0x20);
+    const float* dir1 = reinterpret_cast<const float*>(bBytes + 0x20);
+    const float* pos0 = reinterpret_cast<const float*>(aBytes + 0x30);
+    const float* pos1 = reinterpret_cast<const float*>(bBytes + 0x30);
+    for (int i = 0; i < 3; ++i) {
+        p0[i] = pos0[i] + t0 * dir0[i];
+        p1[i] = pos1[i] + t1 * dir1[i];
+    }
+
+    float diff[3];
+    for (int i = 0; i < 3; ++i) {
+        diff[i] = p0[i] - p1[i];
+    }
+    float lenSq = diff[0] * diff[0] + diff[1] * diff[1] + diff[2] * diff[2];
+
+    float sep = lenSq;
+    float unit[3];
+
+    if (!(mem_0099EC70 >= lenSq)) {
+        // Non-degenerate separation: unit vector from p1 to p0.
+        const float len = static_cast<float>(std::sqrt(static_cast<double>(lenSq)));
+        const float inv = 1.0f / len;
+        sep = len;
+        for (int i = 0; i < 3; ++i) {
+            unit[i] = diff[i] * inv;
+        }
+    } else {
+        sep = 0.0f;
+        if (nonParallel != 0) {
+            unit[0] = dir0[1] * dir1[2] - dir0[2] * dir1[1];
+            unit[1] = dir0[2] * dir1[0] - dir0[0] * dir1[2];
+            unit[2] = dir0[0] * dir1[1] - dir0[1] * dir1[0];
+            ext_007E46B0(unit);
+        } else {
+            float sq[3] = {dir0[0] * dir0[0], rdF(aBytes, 0x24) * rdF(aBytes, 0x24),
+                           rdF(aBytes, 0x28) * rdF(aBytes, 0x28)};
+            const int axis = ext_007DFE30(sq);
+            float e[3] = {0.0f, 0.0f, 0.0f};
+            e[axis] = 1.0f;
+            unit[0] = dir0[1] * e[2] - dir0[2] * e[1];
+            unit[1] = dir0[2] * e[0] - dir0[0] * e[2];
+            unit[2] = dir0[0] * e[1] - dir0[1] * e[0];
+            ext_007E46B0(unit);
+        }
+    }
+
+    // Early out when the gap is at least the threshold stored in the object pointer slot.
+    // The slot holding object pointer 'a' is compared as a float bit pattern.
+    float gapThreshold;
+    std::memcpy(&gapThreshold, &a, sizeof gapThreshold);
+    const float rA = rdF(g1Bytes, 0x10);
+    const float rB = rdF(bBytes, 0x10);
+    sep = sep - (rA + rB);
+    if (gapThreshold <= sep) {
+        return rdU32(outBytes, 0x1C);
+    }
+
+    wrF(outBytes, 0x10, 0.0f);
+    wrF(outBytes, 0x14, 0.0f);
+    wrF(outBytes, 0x18, 0.0f);
+
+    const float pos[3] = {p0[0], p0[1], p0[2]};
+    ext_007DFF50(pos, unit, sumFC, 3, 3, reinterpret_cast<const float*>(bBytes + 0x20), sep,
+                 reinterpret_cast<const float*>(bBytes + 0x30), outBytes);
+
+    return rdU32(outBytes, 0x1C);
+}
+} // namespace lift_007E1A10

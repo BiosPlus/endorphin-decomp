@@ -8,7 +8,7 @@
 // Recovered field layout for SegmentPair:
 namespace lifted_layout {
 struct SegmentPair_Fields {
-    // +0x0   uint32_t                 endpointAObj  (evidence: 0x007E1760)
-    // +0x4   uint32_t                 endpointBObj  (evidence: 0x007E1760)
+    // +0x0   uint32_t                 endpointAObj  (evidence: 0x007E1760, 0x007E1A10)
+    // +0x4   uint32_t                 endpointBObj  (evidence: 0x007E1760, 0x007E1A10)
 };
 } // namespace lifted_layout
