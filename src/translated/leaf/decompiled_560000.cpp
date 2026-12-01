@@ -31,6 +31,7 @@
 #include <memory>
 #include <algorithm>
 #include <cstdarg>
+#include <fstream>
 
 // [0x005631F0]
 namespace lift_005631F0 {
@@ -6981,3 +6982,77 @@ void __thiscall sub_00564090(void* self, void* arg1, void* model) {
     }
 }
 } // namespace lift_00564090
+
+// [0x00568460]
+namespace lift_00568460 {
+// @name Unknown::saveToFile_00568460
+// @class Unknown
+// @summary Open an output file stream and serialize all sections (header, name, joint info, bonedata, records, etc.), or throw on invalid state or open failure.
+// @field Unknown +0x00 void* field_0x00
+
+
+
+void ext_00567280(void* self, void* os);
+void* ext_00567300(void* self, void* os);
+void* ext_00567340(void* self, void* os);
+void ext_00567610(void* self, void* os);
+void ext_00567B90(void* self, void* os);
+void ext_00567F40(void* self, void* os);
+void ext_00567A30(void* self, void* os);
+void ext_00567780(void* self, void* os);
+void* ext_00403560(void* self, const void* src);
+void ext_006A6DD2(void);
+
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_00925008;
+extern uint32_t mem_009250DC;
+extern uint32_t mem_009250E0;
+extern uint32_t mem_00925004;
+extern uint32_t mem_00924FCC;
+extern uint32_t mem_00924ECC;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00924FE4;
+
+void fn_00568460(void* self, const std::string* filename) {
+    (void)mem_00924FF0;
+    (void)mem_00925008;
+    (void)mem_009250DC;
+    (void)mem_009250E0;
+    (void)mem_00925004;
+    (void)mem_00924FCC;
+    (void)mem_00924ECC;
+    (void)mem_00924FF4;
+    (void)mem_00924FE4;
+
+    void* inner = lift_field<void*>(self, 0x0);
+    if (lift_field<uint8_t>(inner, 0x84) == 0) {
+        std::string msg(reinterpret_cast<const char*>(0x958E70));
+        uint8_t exc[0x28]{};
+        ext_00403560(exc, &msg);
+        *reinterpret_cast<uint32_t*>(exc) = 0x9570DC;
+        ext_006A6DD2();
+        return;
+    }
+
+    std::ofstream ofs(filename->c_str(), std::ios::out);
+    if (!ofs) {
+        std::string msg = std::string(reinterpret_cast<const char*>(0x958EE0)) + *filename +
+                          reinterpret_cast<const char*>(0x958ECC);
+        uint8_t exc[0x28]{};
+        ext_00403560(exc, &msg);
+        *reinterpret_cast<uint32_t*>(exc) = 0x9570DC;
+        ext_006A6DD2();
+        return;
+    }
+
+    ext_00567280(self, &ofs);
+    ext_00567300(self, &ofs);
+    ext_00567340(self, &ofs);
+    ext_00567610(self, &ofs);
+    ext_00567B90(self, &ofs);
+    ext_00567F40(self, &ofs);
+    ext_00567A30(self, &ofs);
+    ext_00567780(self, &ofs);
+    ofs.close();
+}
+} // namespace lift_00568460
