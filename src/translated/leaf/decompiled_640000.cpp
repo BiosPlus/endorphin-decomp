@@ -7868,3 +7868,37 @@ void fn_00648020(void* self, void* objB, void* objA, float scale, float blend) {
     ext_007C62B0(obj, delta[0], delta[1], delta[2]);
 }
 } // namespace lift_00648020
+
+// [0x00645400]
+namespace lift_00645400 {
+extern void* ext_006798D0();
+extern void __stdcall ext_006790C0(void* self, const void* a, const void* b);
+extern void ext_00658600();
+extern void ext_0064DAF0();
+extern unsigned int mem_00A9F280; // holds const char* pointer to the first source string
+extern unsigned int mem_00A9F1F8; // holds const char* pointer to the second source string
+extern unsigned int mem_00924FE4; // &basic_string(const char*) ctor thunk (metadata only)
+extern unsigned int mem_00924FF4; // &basic_string dtor thunk (metadata only)
+
+// @name registerStringPairs_00645400
+// @summary Builds two string pairs (from mem_00A9F280/mem_00A9F1F8 and a literal at 0x0097D938) and registers each with the global container via ext_006790C0, then runs ext_00658600 and ext_0064DAF0.
+void registerStringPairs_00645400()
+{
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+    {
+        std::string a(reinterpret_cast<const char*>(static_cast<std::uintptr_t>(mem_00A9F280)));
+        std::string b(reinterpret_cast<const char*>(static_cast<std::uintptr_t>(mem_00A9F1F8)));
+        void* container = ext_006798D0();
+        ext_006790C0(container, &a, &b);
+    }
+    {
+        std::string c(reinterpret_cast<const char*>(static_cast<std::uintptr_t>(0x0097D938u)));
+        std::string d(reinterpret_cast<const char*>(static_cast<std::uintptr_t>(mem_00A9F1F8)));
+        void* container = ext_006798D0();
+        ext_006790C0(container, &c, &d);
+    }
+    ext_00658600();
+    ext_0064DAF0();
+}
+} // namespace lift_00645400
