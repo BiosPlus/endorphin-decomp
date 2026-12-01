@@ -8818,3 +8818,138 @@ void __thiscall fn_00414EF0(void* self, void* where_cont, uint64_t* where_ptr, v
     }
 }
 } // namespace lift_00414EF0
+
+// [0x00417990]
+namespace lift_00417990 {
+// Known callee 0x006A5FC2: thunk_MFC80_ord_354 (IAT jump thunk forwarding to MFC80!ord_354.)
+extern void __thiscall ext_006A5FC2(void* self, std::uint32_t id, std::uint32_t arg3);
+// Known callee 0x006A5C6E: thunk_MFC80_ord_572 (IAT jump thunk forwarding to MFC80!ord_572.)
+extern void __thiscall ext_006A5C6E(void* self);
+// Known callee 0x00417630: sub_00417630 (Auto-lifted identical-shape clone of 0x00422CE0 (sub_00421AB0).)
+extern void ext_00417630(void* self, std::uint32_t value);
+
+extern void* mem_00924494;   // MFC80 ord_297 (IAT slot)
+extern void* mem_009242F0;   // MFC80 ord_304 (IAT slot)
+extern void* mem_00924FE8;   // MSVCP80 basic_string default ctor (IAT slot)
+extern const char mem_00928B5D[];  // empty-string literal passed to ord_304
+
+namespace {
+
+using MfcOrd297Fn = void(__thiscall*)(void* thisPtr, std::uint32_t arg);
+using MfcOrd304Fn = void(__thiscall*)(void* thisPtr, const char* s);
+using StringDefaultCtorFn = void(__thiscall*)(void* thisPtr);
+
+inline void call_mfc_ord297(void* thisPtr, std::uint32_t arg) {
+    (*reinterpret_cast<MfcOrd297Fn*>(&mem_00924494))(thisPtr, arg);
+}
+
+inline void call_mfc_ord304(void* thisPtr, const char* s) {
+    (*reinterpret_cast<MfcOrd304Fn*>(&mem_009242F0))(thisPtr, s);
+}
+
+inline void call_string_default_ctor(void* thisPtr) {
+    (*reinterpret_cast<StringDefaultCtorFn*>(&mem_00924FE8))(thisPtr);
+}
+
+inline void* sub_at(void* base, std::uintptr_t off) {
+    return &lift_field<std::uint8_t>(base, static_cast<ptrdiff_t>(off));
+}
+
+// Constructs an embedded MFC80 subobject at `off` and stamps its vfptr.
+inline void construct_subobject(void* self, std::uintptr_t off, std::uint32_t vfptr) {
+    ext_006A5C6E(sub_at(self, off));
+    lift_field<std::uint32_t>(self, static_cast<ptrdiff_t>(off)) = vfptr;
+}
+
+}  // namespace
+
+// @name Unknown::construct_00417990
+// @class Unknown
+// @summary Constructor: stamps vfptr 0x92CE5C, initializes MFC80 subobjects at +0x80..+0x88 (ord_297/ord_304 with empty string), three std::strings, and 28 embedded MFC80 subobjects with per-slot vfptrs; forwards arg1 to 0x00417630; returns this.
+// @field Unknown +0x00 std::uint32_t vfptr
+// @field Unknown +0x74 std::uint32_t field_0x74
+// @field Unknown +0x78 std::uint32_t field_0x78
+// @field Unknown +0x7C std::uint8_t field_0x7C
+// @field Unknown +0x80 std::uint8_t subobj_0x80
+// @field Unknown +0x84 std::uint8_t subobj_0x84
+// @field Unknown +0x88 std::uint8_t subobj_0x88
+// @field Unknown +0x8C std::uint32_t field_0x8C
+// @field Unknown +0x90 std::string str_0x90
+// @field Unknown +0xAC std::string str_0xAC
+// @field Unknown +0xC8 std::uint32_t subobj_0xC8_vfptr
+// @field Unknown +0x11C std::uint32_t subobj_0x11C_vfptr
+// @field Unknown +0x170 std::uint32_t subobj_0x170_vfptr
+// @field Unknown +0x1C4 std::uint32_t subobj_0x1C4_vfptr
+// @field Unknown +0x218 std::uint32_t subobj_0x218_vfptr
+// @field Unknown +0x26C std::uint32_t subobj_0x26C_vfptr
+// @field Unknown +0x2C0 std::uint32_t subobj_0x2C0_vfptr
+// @field Unknown +0x314 std::uint32_t subobj_0x314_vfptr
+// @field Unknown +0x368 std::uint32_t field_0x368_vfptr
+// @field Unknown +0x36C std::uint32_t field_0x36C
+// @field Unknown +0x370 std::uint32_t subobj_0x370_vfptr
+// @field Unknown +0x3C4 std::uint32_t subobj_0x3C4_vfptr
+// @field Unknown +0x418 std::uint32_t subobj_0x418_vfptr
+// @field Unknown +0x46C std::uint32_t subobj_0x46C_vfptr
+// @field Unknown +0x4C0 std::uint32_t subobj_0x4C0_vfptr
+// @field Unknown +0x514 std::uint32_t subobj_0x514_vfptr
+// @field Unknown +0x568 std::uint32_t subobj_0x568_vfptr
+// @field Unknown +0x5BC std::uint32_t subobj_0x5BC_vfptr
+// @field Unknown +0x610 std::uint32_t subobj_0x610_vfptr
+// @field Unknown +0x664 std::uint32_t subobj_0x664_vfptr
+// @field Unknown +0x6B8 std::uint32_t subobj_0x6B8_vfptr
+// @field Unknown +0x70C std::uint32_t subobj_0x70C_vfptr
+// @field Unknown +0x760 std::uint32_t subobj_0x760_vfptr
+// @field Unknown +0x7B4 std::uint32_t subobj_0x7B4_vfptr
+// @field Unknown +0x808 std::uint32_t subobj_0x808_vfptr
+// @field Unknown +0x85C std::uint32_t subobj_0x85C_vfptr
+// @field Unknown +0x8B0 std::uint32_t subobj_0x8B0_vfptr
+void* fn_00417990(void* self, std::uint32_t arg1, std::uint32_t arg2, std::uint32_t arg3) {
+    ext_006A5FC2(self, 0x121, arg3);
+
+    lift_field<std::uint32_t>(self, 0x00) = 0x92CE5C;
+    lift_field<std::uint32_t>(self, 0x74) = 0;
+    lift_field<std::uint32_t>(self, 0x78) = 0;
+    lift_field<std::uint8_t>(self, 0x7C) = 0;
+
+    call_mfc_ord297(sub_at(self, 0x80), arg2);
+    call_mfc_ord304(sub_at(self, 0x84), mem_00928B5D);
+    call_mfc_ord304(sub_at(self, 0x88), mem_00928B5D);
+
+    lift_field<std::uint32_t>(self, 0x8C) = 0;
+    call_string_default_ctor(sub_at(self, 0x90));
+    call_string_default_ctor(sub_at(self, 0xAC));
+
+    construct_subobject(self, 0xC8, 0x929CB4);
+    construct_subobject(self, 0x11C, 0x929CB4);
+    construct_subobject(self, 0x170, 0x929CB4);
+    construct_subobject(self, 0x1C4, 0x929CB4);
+    construct_subobject(self, 0x218, 0x929E0C);
+    construct_subobject(self, 0x26C, 0x9287E4);
+    construct_subobject(self, 0x2C0, 0x9287E4);
+    construct_subobject(self, 0x314, 0x9287E4);
+
+    lift_field<std::uint32_t>(self, 0x36C) = 0;
+    lift_field<std::uint32_t>(self, 0x368) = 0x92A5D4;
+
+    construct_subobject(self, 0x370, 0x929B6C);
+    construct_subobject(self, 0x3C4, 0x9287E4);
+    construct_subobject(self, 0x418, 0x929E0C);
+    construct_subobject(self, 0x46C, 0x9287E4);
+    construct_subobject(self, 0x4C0, 0x929E0C);
+    construct_subobject(self, 0x514, 0x929E0C);
+    construct_subobject(self, 0x568, 0x929E0C);
+    construct_subobject(self, 0x5BC, 0x929CB4);
+    construct_subobject(self, 0x610, 0x9287E4);
+    construct_subobject(self, 0x664, 0x929E0C);
+    construct_subobject(self, 0x6B8, 0x9287E4);
+    construct_subobject(self, 0x70C, 0x929CB4);
+    construct_subobject(self, 0x760, 0x929CB4);
+    construct_subobject(self, 0x7B4, 0x929CB4);
+    construct_subobject(self, 0x808, 0x929E0C);
+    construct_subobject(self, 0x85C, 0x929E0C);
+    construct_subobject(self, 0x8B0, 0x9287E4);
+
+    ext_00417630(self, arg1);
+    return self;
+}
+} // namespace lift_00417990
