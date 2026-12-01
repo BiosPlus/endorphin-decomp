@@ -8,6 +8,13 @@
 // Recovered field layout for AviRecorder:
 namespace lifted_layout {
 struct AviRecorder_Fields {
+    // +0x16C int32_t                  start_frame  (evidence: 0x00403F30)
+    // +0x170 int32_t                  end_frame  (evidence: 0x00403F30)
+    // +0x174 float                    fps  (evidence: 0x00403F30)
+    // +0x420 void*                    field_0x420  (evidence: 0x00403F30)
+    // +0x424 void*                    progress_bar  (evidence: 0x00403F30)
     // +0x500 void*                    aviStream  (evidence: 0x00403E80)
+    // +0x504 char[]                   filename_cstring  (evidence: 0x00403F30)
+    // +0x50C void*                    hwnd  (evidence: 0x00403F30)
 };
 } // namespace lifted_layout

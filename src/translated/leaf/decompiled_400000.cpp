@@ -9430,3 +9430,137 @@ void __thiscall fn_00404470(void* self, const void* frame_paths, void* hwnd, uin
     ext_00403290(self);
 }
 } // namespace lift_00404470
+
+// [0x00403F30]
+namespace lift_00403F30 {
+// @name AviRecorder::recordAvi
+// @class AviRecorder
+// @summary Opens an AVI file, creates a video stream, and records frames from the scene/timeline into the AVI stream.
+// @field AviRecorder +0x16c int32_t start_frame
+// @field AviRecorder +0x170 int32_t end_frame
+// @field AviRecorder +0x174 float fps
+// @field AviRecorder +0x420 void* field_0x420
+// @field AviRecorder +0x424 void* progress_bar
+// @field AviRecorder +0x504 char[] filename_cstring
+// @field AviRecorder +0x50c void* hwnd
+
+
+    void __thiscall ext_00403980(void* self);
+    int32_t ext_006A6DE0(void);
+    void __thiscall ext_00403BA0(void* self, int32_t width, int32_t height, uint32_t frame_count, void* hwnd, uint32_t fps, uint8_t show_options);
+    int32_t __cdecl ext_00594000(void);
+    float __thiscall ext_00661A30(void* self);
+    void __cdecl ext_006A6E92(void);
+    void __thiscall ext_00662120(void* self);
+    void __thiscall ext_00553760(void* self);
+    int32_t __cdecl ext_00468180(void);
+    uint32_t __thiscall ext_00468660(void* self);
+    int32_t __cdecl ext_0046F7F0(void);
+    int32_t __thiscall ext_0046C2A0(void* self);
+    void __thiscall ext_00403E80(void* self, const void* lpFormat);
+    void __thiscall ext_00403250(void* self, int32_t frame_index, void* frame_data_ptr);
+    void __thiscall ext_00403290(void* self);
+
+    extern uint32_t mem_00924FF0;
+    extern uint32_t mem_009242F8;
+    extern double mem_00993828;
+    extern uint32_t mem_009251D8;
+    extern uint32_t mem_00924FE4;
+    extern uint32_t mem_00924FF4;
+
+static inline int32_t call_vfunc_0x9c(void* obj) {
+    void** vtable = *reinterpret_cast<void***>(obj);
+    using fn_t = int32_t(__thiscall*)(void*);
+    return reinterpret_cast<fn_t>(vtable[0x9c / 4])(obj);
+}
+
+static inline void call_vfunc_0x58(void* obj, int32_t arg) {
+    void** vtable = *reinterpret_cast<void***>(obj);
+    using fn_t = void(__thiscall*)(void*, int32_t);
+    reinterpret_cast<fn_t>(vtable[0x58 / 4])(obj, arg);
+}
+
+void __thiscall fn_00403F30(void* self, const void* filename_str, int32_t width, int32_t height) {
+    using c_str_fn = const char* (__thiscall*)(const void*);
+    const char* cstr = reinterpret_cast<c_str_fn>(static_cast<uintptr_t>(mem_00924FF0))(filename_str);
+
+    using cstring_assign_fn = void(__thiscall*)(void*, const char*);
+    reinterpret_cast<cstring_assign_fn>(static_cast<uintptr_t>(mem_009242F8))(
+        static_cast<char*>(self) + 0x504, cstr);
+
+    ext_00403980(self);
+
+    float fps_f = lift_field<float>(self, 0x174);
+    int32_t end_frame = lift_field<int32_t>(self, 0x170);
+    int32_t start_frame = lift_field<int32_t>(self, 0x16c);
+    (void)ext_006A6DE0;
+    uint32_t fps = static_cast<uint32_t>(static_cast<int32_t>(fps_f));
+    void* hwnd = lift_field<void*>(self, 0x50c);
+
+    ext_00403BA0(self, width, height, static_cast<uint32_t>(end_frame - start_frame), hwnd, fps, 0);
+
+    int32_t g59 = ext_00594000();
+    void* subobj = reinterpret_cast<void*>(static_cast<uintptr_t>(g59) + 0x168);
+    lift_field<void*>(self, 0x420) = subobj;
+
+    float val = ext_00661A30(subobj);
+    double ratio = static_cast<double>(val) / static_cast<double>(lift_field<float>(self, 0x174)) + mem_00993828;
+    (void)ext_006A6E92;
+    int32_t step = static_cast<int32_t>(std::floor(ratio));
+
+    ext_00662120(lift_field<void*>(self, 0x420));
+    ext_00553760(self);
+
+    void* avio = reinterpret_cast<void*>(static_cast<uintptr_t>(
+        ext_00468660(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468180())))));
+    call_vfunc_0x58(avio, lift_field<int32_t>(self, 0x16c));
+
+    void* progress = lift_field<void*>(self, 0x424);
+    void** progress_vt = *reinterpret_cast<void***>(progress);
+    using progress_init_fn = void(__thiscall*)(void*, int32_t, int32_t);
+    reinterpret_cast<progress_init_fn>(progress_vt[0x8 / 4])(
+        progress, 0, lift_field<int32_t>(self, 0x170) - lift_field<int32_t>(self, 0x16c));
+
+    int32_t frame_idx = 0;
+    while (true) {
+        void* avio_cur = reinterpret_cast<void*>(static_cast<uintptr_t>(
+            ext_00468660(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468180())))));
+        if (call_vfunc_0x9c(avio_cur) >= lift_field<int32_t>(self, 0x170)) {
+            break;
+        }
+
+        int32_t g46 = ext_0046F7F0();
+        int32_t frame_buf = ext_0046C2A0(reinterpret_cast<void*>(static_cast<uintptr_t>(g46) + 0x180));
+        if (frame_idx == 0) {
+            ext_00403E80(self, reinterpret_cast<const void*>(static_cast<uintptr_t>(frame_buf)));
+        }
+
+        ext_00403250(self, frame_idx, &frame_buf);
+
+        using free_fn = void(__cdecl*)(void*);
+        reinterpret_cast<free_fn>(static_cast<uintptr_t>(mem_009251D8))(
+            reinterpret_cast<void*>(static_cast<uintptr_t>(frame_buf)));
+
+        frame_idx += 1;
+
+        void* avio_step = reinterpret_cast<void*>(static_cast<uintptr_t>(
+            ext_00468660(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468180())))));
+        int32_t cur_frame = call_vfunc_0x9c(avio_step);
+
+        std::string empty_label;
+        (void)mem_00924FE4;
+        (void)mem_00924FF4;
+
+        void* prog = lift_field<void*>(self, 0x424);
+        void** prog_vt = *reinterpret_cast<void***>(prog);
+        using progress_step_fn = void(__thiscall*)(void*, int32_t, const void*);
+        reinterpret_cast<progress_step_fn>(prog_vt[0x10 / 4])(prog, step, &empty_label);
+
+        void* avio_set = reinterpret_cast<void*>(static_cast<uintptr_t>(
+            ext_00468660(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468180())))));
+        call_vfunc_0x58(avio_set, cur_frame + step);
+    }
+
+    ext_00403290(self);
+}
+} // namespace lift_00403F30
