@@ -4308,3 +4308,217 @@ void fn_004F5270(void* self, float z) {
     ext_0067E410(self, 0, &frame[1]);
 }
 } // namespace lift_004F5270
+
+// [0x004F0700] sub_004F0700 (741 bytes)
+namespace lift_004F0700 {
+extern void ext_006A6DD2(void);          // _CxxThrowException
+extern void ext_006A5C5C(void* ptr);     // operator delete (MFC80 ord_764)
+extern void ext_00667030(void* iter);        // advance iterator {container, node} to successor
+extern void* ext_0059DE00(void* node);       // leftmost/predecessor walk from node
+extern void* ext_00553E80(void* node);       // rightmost descendant walk from node
+extern void ext_0046FF90(void* node);        // rotate-left about node
+extern void ext_004EF730(void* node);        // rotate-right about node
+
+// .rdata/IAT slots used only by the MSVC std::string / exception boilerplate.
+extern int mem_00924FE0;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+extern int mem_009251C4;
+
+static inline void*& rbLeft(void* n)    { return lift_field<void*>(n, 0x00); }
+static inline void*& rbParent(void* n)  { return lift_field<void*>(n, 0x04); }
+static inline void*& rbRight(void* n)   { return lift_field<void*>(n, 0x08); }
+static inline uint8_t& rbColor(void* n) { return lift_field<uint8_t>(n, 0x38); }
+static inline uint8_t& rbIsNil(void* n) { return lift_field<uint8_t>(n, 0x39); }
+
+static constexpr uint8_t kRbRed = 0;
+static constexpr uint8_t kRbBlack = 1;
+
+static void destroyStringElement(void* s) {
+    if (lift_field<uint32_t>(s, 0x14) >= 16) {
+        ext_006A5C5C(lift_field<void*>(s, 0x00));
+    }
+}
+
+// @name RBTree::eraseNode
+// @class RBTree
+// @summary Erases the node held by an iterator {container, node} from an MSVC-style red-black tree, frees the node and its value, decrements size, and writes the advanced iterator {container, successor} to *out.
+// @field RBTree +0x04 void* head
+// @field RBTree +0x08 uint32_t size
+// @field RBNode +0x00 void* left
+// @field RBNode +0x04 void* parent
+// @field RBNode +0x08 void* right
+// @field RBNode +0x0C std::string key (0x1C bytes)
+// @field RBNode +0x2C void* valueItemsBegin
+// @field RBNode +0x30 void* valueItemsEnd
+// @field RBNode +0x34 void* valueItemsCap
+// @field RBNode +0x38 uint8_t color (0 = red, 1 = black)
+// @field RBNode +0x39 uint8_t isNil (nonzero for sentinel/head)
+void** fn_004F0700(void* self, void** out, void* iterContainer, void* z) {
+    (void)&mem_00924FE0;
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+    (void)&mem_009251C4;
+
+    if (rbIsNil(z) != 0) {
+        ext_006A6DD2();
+    }
+
+    struct Iterator {
+        void* container;
+        void* node;
+    } iter = {iterContainer, z};
+
+    ext_00667030(&iter);
+
+    void* x = nullptr;
+    void* xParent = nullptr;
+    void* y = z;
+
+    if (rbIsNil(rbLeft(z)) != 0) {
+        x = rbRight(z);
+    } else if (rbIsNil(rbRight(z)) != 0) {
+        x = rbLeft(z);
+    } else {
+        y = iter.node;
+        x = rbRight(y);
+    }
+
+    void* head = lift_field<void*>(self, 0x04);
+
+    if (y == z) {
+        xParent = rbParent(z);
+        if (rbIsNil(x) == 0) {
+            rbParent(x) = xParent;
+        }
+        if (rbParent(head) == z) {
+            rbParent(head) = x;
+        } else if (rbLeft(xParent) == z) {
+            rbLeft(xParent) = x;
+        } else {
+            rbRight(xParent) = x;
+        }
+
+        if (rbLeft(head) == z) {
+            rbLeft(head) = (rbIsNil(x) != 0) ? xParent : ext_0059DE00(x);
+        }
+        if (rbRight(head) == z) {
+            rbRight(head) = (rbIsNil(x) != 0) ? xParent : ext_00553E80(x);
+        }
+    } else {
+        rbParent(rbLeft(z)) = y;
+        rbLeft(y) = rbLeft(z);
+        if (y == rbRight(z)) {
+            xParent = y;
+        } else {
+            xParent = rbParent(y);
+            if (rbIsNil(x) == 0) {
+                rbParent(x) = xParent;
+            }
+            rbLeft(xParent) = x;
+            rbRight(y) = rbRight(z);
+            rbParent(rbRight(z)) = y;
+        }
+
+        if (rbParent(head) == z) {
+            rbParent(head) = y;
+        } else if (rbLeft(rbParent(z)) == z) {
+            rbLeft(rbParent(z)) = y;
+        } else {
+            rbRight(rbParent(z)) = y;
+        }
+        rbParent(y) = rbParent(z);
+
+        uint8_t tmpColor = rbColor(y);
+        rbColor(y) = rbColor(z);
+        rbColor(z) = tmpColor;
+    }
+
+    if (rbColor(z) == kRbBlack) {
+        while (x != rbParent(lift_field<void*>(self, 0x04)) && rbColor(x) == kRbBlack) {
+            if (x == rbLeft(xParent)) {
+                void* w = rbRight(xParent);
+                if (rbColor(w) == kRbRed) {
+                    rbColor(w) = kRbBlack;
+                    rbColor(xParent) = kRbRed;
+                    ext_0046FF90(xParent);
+                    w = rbRight(xParent);
+                }
+                if (rbIsNil(w) != 0) {
+                    x = xParent;
+                    xParent = rbParent(xParent);
+                    continue;
+                }
+                if (rbColor(rbLeft(w)) == kRbBlack && rbColor(rbRight(w)) == kRbBlack) {
+                    rbColor(w) = kRbRed;
+                    x = xParent;
+                    xParent = rbParent(xParent);
+                } else {
+                    if (rbColor(rbRight(w)) == kRbBlack) {
+                        rbColor(rbLeft(w)) = kRbBlack;
+                        rbColor(w) = kRbRed;
+                        ext_004EF730(w);
+                        w = rbRight(xParent);
+                    }
+                    rbColor(w) = rbColor(xParent);
+                    rbColor(xParent) = kRbBlack;
+                    rbColor(rbRight(w)) = kRbBlack;
+                    ext_0046FF90(xParent);
+                    break;
+                }
+            } else {
+                void* w = rbLeft(xParent);
+                if (rbColor(w) == kRbRed) {
+                    rbColor(w) = kRbBlack;
+                    rbColor(xParent) = kRbRed;
+                    ext_004EF730(xParent);
+                    w = rbLeft(xParent);
+                }
+                if (rbIsNil(w) != 0) {
+                    x = xParent;
+                    xParent = rbParent(xParent);
+                    continue;
+                }
+                if (rbColor(rbRight(w)) == kRbBlack && rbColor(rbLeft(w)) == kRbBlack) {
+                    rbColor(w) = kRbRed;
+                    x = xParent;
+                    xParent = rbParent(xParent);
+                } else {
+                    if (rbColor(rbLeft(w)) == kRbBlack) {
+                        rbColor(rbRight(w)) = kRbBlack;
+                        rbColor(w) = kRbRed;
+                        ext_0046FF90(w);
+                        w = rbLeft(xParent);
+                    }
+                    rbColor(w) = rbColor(xParent);
+                    rbColor(xParent) = kRbBlack;
+                    rbColor(rbLeft(w)) = kRbBlack;
+                    ext_004EF730(xParent);
+                    break;
+                }
+            }
+        }
+        rbColor(x) = kRbBlack;
+    }
+
+    void* vecBuf = lift_field<void*>(z, 0x2C);
+    if (vecBuf != nullptr) {
+        ext_006A5C5C(vecBuf);
+    }
+    lift_field<uint32_t>(z, 0x2C) = 0;
+    lift_field<uint32_t>(z, 0x30) = 0;
+    lift_field<uint32_t>(z, 0x34) = 0;
+
+    destroyStringElement(static_cast<uint8_t*>(z) + 0x0C);
+    ext_006A5C5C(z);
+
+    uint32_t& size = lift_field<uint32_t>(self, 0x08);
+    if (size > 0) {
+        --size;
+    }
+
+    out[0] = iter.container;
+    out[1] = iter.node;
+    return out;
+}
+} // namespace lift_004F0700
