@@ -3004,3 +3004,93 @@ int __cdecl sub_007E8A00(uint32_t arg0, const float* p0World, const float* p1Wor
     return 1;
 }
 } // namespace lift_007E8A00
+
+// [0x007E6680]
+namespace lift_007E6680 {
+extern uint32_t mem_0099EC8C;
+
+// @name clipBoxFaceCorners
+// @summary Tests and clips the four corners of a box face against three half-space planes and outputs valid clipped vertices.
+// @field Arg4 +0x0c float* face_normal_or_extents
+
+void sub_007E6680(
+    const float* eax_mat,
+    int edx_axis,
+    int ebx_u,
+    float** out_pts,
+    const float* box_extents,
+    int ebp_v,
+    const void* arg4_struct,
+    const float* rel_R,
+    float plane_limit)
+{
+    const float ext_d = box_extents[edx_axis];
+    const float* n_vec = *reinterpret_cast<const float* const*>(
+        reinterpret_cast<const uint8_t*>(arg4_struct) + 0x0c);
+    const float n_d = n_vec[edx_axis];
+
+    const float min_thresh = *reinterpret_cast<const float*>(&mem_0099EC8C);
+    const float inv_nd = (fabsf(n_d) > min_thresh) ? (1.0f / n_d) : 0.0f;
+    const bool flag = (n_d > 0.0f);
+
+    const int a1 = (1 << edx_axis) & 3;
+    const int a2 = (1 << a1) & 3;
+
+    float mat[3][3];
+    float row2[3];
+    for (int r = 0; r < 3; ++r) {
+        const float* src = eax_mat + r * 3;
+        float row[3];
+        row[edx_axis] = n_d;
+        row[a1] = src[a2];
+        row[a2] = -src[a1];
+        mat[r][0] = row[0];
+        mat[r][1] = row[1];
+        mat[r][2] = row[2];
+        mat[r][ebx_u] *= box_extents[ebx_u];
+        mat[r][ebp_v] *= box_extents[ebp_v];
+        if (r == 2) {
+            row2[0] = row[0];
+            row2[1] = row[1];
+            row2[2] = row[2];
+        }
+    }
+
+    const float c_u = row2[ebx_u] * n_vec[ebx_u];
+    const float c_v = row2[ebp_v] * n_vec[ebp_v];
+
+    struct Corner {
+        float su;
+        float sv;
+        float out_su;
+        float out_sv;
+    };
+    const Corner corners[4] = {
+        { -1.0f, -1.0f,  1.0f,  1.0f },
+        { -1.0f,  1.0f,  1.0f, -1.0f },
+        {  1.0f,  1.0f, -1.0f, -1.0f },
+        {  1.0f, -1.0f, -1.0f,  1.0f },
+    };
+
+    for (int i = 0; i < 4; ++i) {
+        const float su = corners[i].su;
+        const float sv = corners[i].sv;
+
+        const bool c0 = ((rel_R[0 * 3 + edx_axis] + su * mat[0][ebx_u] + sv * mat[0][ebp_v]) < plane_limit);
+        if (c0 != flag) continue;
+        const bool c1 = ((rel_R[1 * 3 + edx_axis] + su * mat[1][ebx_u] + sv * mat[1][ebp_v]) < plane_limit);
+        if (c1 != flag) continue;
+        const bool c2 = ((rel_R[2 * 3 + edx_axis] + su * mat[2][ebx_u] + sv * mat[2][ebp_v]) < plane_limit);
+        if (c2 != flag) continue;
+
+        const float val = (ext_d + su * c_u + sv * c_v) * inv_nd;
+        if (val > -ext_d && val < ext_d) {
+            float* out = *out_pts;
+            out[edx_axis] = val;
+            out[ebx_u] = corners[i].out_su * box_extents[ebx_u];
+            out[ebp_v] = corners[i].out_sv * box_extents[ebp_v];
+            *out_pts = out + 3;
+        }
+    }
+}
+} // namespace lift_007E6680
