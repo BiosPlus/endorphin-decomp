@@ -13469,3 +13469,229 @@ void __thiscall fn_0043A100(void* self, int32_t x, int32_t y) {
     ext_006A6166(&menu0);
 }
 } // namespace lift_0043A100
+
+// [0x00436130]
+namespace lift_00436130 {
+// @name Unknown::exportAndUpdateObject_00436130
+// @class Unknown
+// @summary Exports the selected renderer object to XML via a dialog, updates its name/path, and refreshes the scene.
+// @field Unknown +0x14 void* subobject_14
+// @field Unknown +0x34 void* renderer
+// @field Unknown +0x26c void* manager_26c
+// @field Unknown +0x168 uint8_t dispatch_168
+// @field Unknown +0x490 uint8_t path_string
+
+
+extern uint32_t mem_00925134;
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_009242F8;
+extern uint32_t mem_00924FE0;
+extern uint32_t mem_00924300;
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FDC;
+extern uint32_t mem_00A9F23C;
+extern uint32_t mem_00924FF4;
+
+extern void __thiscall ext_004332B0(void* self);
+extern void* __cdecl ext_00465B30(void);
+extern void* __thiscall ext_005B11F0(void* self);
+extern void __cdecl ext_006A5E60(const char* msg, uint32_t type, uint32_t help_id);
+extern void __thiscall ext_00469040(void* self);
+extern void* __thiscall ext_00449C90(void* self, uint32_t arg);
+extern void* __thiscall ext_00584A10(void* self);
+extern uint8_t __cdecl ext_006629B0(void* self);
+extern int32_t __thiscall ext_006A5FA4(void* self);
+extern void* __cdecl ext_00594000(void);
+extern void* __cdecl ext_00465B40(void);
+extern void __thiscall ext_0059B5A0(void* self);
+extern void __thiscall ext_00594710(void* self);
+extern void* __cdecl ext_006A5EDE(void);
+extern void __thiscall ext_006A60D6(void* self);
+extern void* __thiscall ext_005A9F50(void* self);
+extern void* __thiscall ext_0042F760(void* self, void* arg1, void* arg2);
+extern void __thiscall ext_00662120(void* self);
+extern void __thiscall ext_0059C770(void* self, int32_t stage);
+extern void __thiscall ext_006782E0(void* self, ...);
+extern void __thiscall ext_0042F860(void* self);
+extern void* __thiscall ext_0047A4A0(void* self, void* name);
+extern void __thiscall ext_005A1900(void* self);
+extern void* __cdecl ext_00468180(void);
+extern void __thiscall ext_005A9FB0(void* self);
+extern void __thiscall ext_0040BF20(void* self);
+extern void __thiscall ext_00449D00(void* self);
+extern void __thiscall ext_004332D0(void* self);
+
+void __thiscall fn_00436130(void* self) {
+    using InvalidParamFn = void (__cdecl*)(void);
+    using CStrFn = const char* (__thiscall*)(void*);
+    using MfcAssignFn = void (__thiscall*)(void*, const char*);
+    using MfcGetCStrFn = const char* (__thiscall*)(void*);
+    using StrCopyCtorFn = void (__thiscall*)(void*, void*);
+    using StrPbdCtorFn = void (__thiscall*)(void*, const char*);
+    using StrAssignFn = void (__thiscall*)(void*, void*);
+    using StrDtorFn = void (__thiscall*)(void*);
+    using VCall0Fn = void* (__thiscall*)(void*);
+    using VCall1Fn = void (__thiscall*)(void*, void*);
+    using VCall2Fn = void (__thiscall*)(void*, const char*, uint32_t);
+
+    auto invalid_param = []() {
+        reinterpret_cast<InvalidParamFn>(static_cast<uintptr_t>(mem_00925134))();
+    };
+    auto c_str = [](void* s) -> const char* {
+        return reinterpret_cast<CStrFn>(static_cast<uintptr_t>(mem_00924FF0))(s);
+    };
+    auto mfc_assign = [](void* o, const char* s) {
+        reinterpret_cast<MfcAssignFn>(static_cast<uintptr_t>(mem_009242F8))(o, s);
+    };
+    auto mfc_get_cstr = [](void* o) -> const char* {
+        return reinterpret_cast<MfcGetCStrFn>(static_cast<uintptr_t>(mem_00924300))(o);
+    };
+    auto str_copy_ctor = [](void* dst, void* src) {
+        reinterpret_cast<StrCopyCtorFn>(static_cast<uintptr_t>(mem_00924FE0))(dst, src);
+    };
+    auto str_pbd_ctor = [](void* dst, const char* s) {
+        reinterpret_cast<StrPbdCtorFn>(static_cast<uintptr_t>(mem_00924FE4))(dst, s);
+    };
+    auto str_assign = [](void* dst, void* src) {
+        reinterpret_cast<StrAssignFn>(static_cast<uintptr_t>(mem_00924FDC))(dst, src);
+    };
+    auto str_dtor = [](void* s) {
+        reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4))(s);
+    };
+
+    ext_004332B0(self);
+
+    void* mgr = ext_00465B30();
+    void* obj14 = lift_field<void*>(mgr, 0x14);
+    void* renderer = lift_field<void*>(obj14, 0x34);
+    void* esi = ext_005B11F0(renderer);
+
+    void** vtbl_esi = *reinterpret_cast<void***>(esi);
+    void* vec = reinterpret_cast<VCall0Fn>(vtbl_esi[0x1c / 4])(esi);
+    uint32_t vec_begin = lift_field<uint32_t>(vec, 0x04);
+    uint32_t vec_end = lift_field<uint32_t>(vec, 0x08);
+
+    uint8_t* edi = nullptr;
+    if (vec_begin != 0 && ((static_cast<int32_t>(vec_end - vec_begin)) >> 2) != 0) {
+        void** vtbl_esi2 = *reinterpret_cast<void***>(esi);
+        void* vec2 = reinterpret_cast<VCall0Fn>(vtbl_esi2[0x1c / 4])(esi);
+        uint32_t* it = lift_field<uint32_t*>(vec2, 0x04);
+        uint32_t* end2 = lift_field<uint32_t*>(vec2, 0x08);
+        if (it > end2) {
+            invalid_param();
+        }
+        if (it >= end2) {
+            invalid_param();
+        }
+        edi = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(*it));
+    }
+
+    if (edi == nullptr) {
+        ext_006A5E60(reinterpret_cast<const char*>(0x0092FA94), 0x30, 0);
+        ext_004332D0(self);
+        return;
+    }
+
+    ext_00469040(ext_00465B30());
+
+    uint8_t dlg[0x80];
+    ext_00449C90(dlg, 0);
+
+    void* esi_sub = edi + 0x04;
+    mfc_assign(dlg + 0x74, c_str(ext_00584A10(esi_sub)));
+    mfc_assign(dlg + 0x78, reinterpret_cast<const char*>(0x00928B5D));
+
+    void* path_str = edi + 0x490;
+    if (ext_006629B0(path_str) != 0) {
+        mfc_assign(dlg + 0x78, c_str(path_str));
+    }
+
+    if (ext_006A5FA4(dlg) == 1) {
+        uint8_t str_38[28];
+        void** vtbl_sub = *reinterpret_cast<void***>(esi_sub);
+        str_copy_ctor(str_38, reinterpret_cast<VCall0Fn>(vtbl_sub[0x24 / 4])(esi_sub));
+
+        uint8_t str_00[28];
+        str_copy_ctor(str_00, ext_00584A10(esi_sub));
+
+        uint8_t str_1c[28];
+        str_pbd_ctor(str_1c, mfc_get_cstr(dlg + 0x78));
+
+        uint8_t* global_obj = static_cast<uint8_t*>(ext_00594000());
+        void* obj_465b40 = ext_00465B40();
+        void** vtbl_obj = *reinterpret_cast<void***>(obj_465b40);
+        reinterpret_cast<VCall0Fn>(vtbl_obj[0x90 / 4])(obj_465b40);
+
+        ext_0059B5A0(global_obj);
+        ext_00594710(global_obj);
+
+        void* app = ext_006A5EDE();
+        ext_006A60D6(lift_field<void*>(app, 0x04));
+
+        uint8_t xml_conv[0x80];
+        ext_005A9F50(xml_conv);
+        str_assign(xml_conv + 0x48, str_38);
+        str_assign(xml_conv + 0x2c, str_1c);
+
+        uint8_t* esi_26c = lift_field<uint8_t*>(ext_00594000(), 0x26c);
+
+        uint8_t str_b8[28];
+        str_pbd_ctor(str_b8, reinterpret_cast<const char*>(0x0092FA8C));
+
+        uint8_t str_d4[28];
+        str_pbd_ctor(str_d4, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F23C)));
+
+        uint8_t paths_obj[0x80];
+        ext_0042F760(paths_obj, str_d4, str_b8);
+        str_dtor(str_d4);
+        str_dtor(str_b8);
+
+        ext_00662120(global_obj + 0x168);
+
+        const char* temp_cstr = c_str(paths_obj + 0x58);
+        void** vtbl_26c = *reinterpret_cast<void***>(esi_26c);
+        reinterpret_cast<VCall2Fn>(vtbl_26c[0x24 / 4])(esi_26c, temp_cstr, 1);
+
+        ext_0059C770(global_obj, 0);
+
+        uint8_t arg_copy1[28];
+        uint8_t arg_copy2[28];
+        str_copy_ctor(arg_copy1, paths_obj + 0x58);
+        str_copy_ctor(arg_copy2, paths_obj + 0x58);
+        ext_006782E0(xml_conv, arg_copy2, arg_copy1);
+
+        void* obj2 = ext_00465B40();
+        void** vtbl_obj2 = *reinterpret_cast<void***>(obj2);
+        reinterpret_cast<VCall0Fn>(vtbl_obj2[0])(obj2);
+
+        lift_field<uint8_t>(esi_26c, 0x04) = 1;
+        ext_0042F860(paths_obj);
+
+        uint8_t* found = static_cast<uint8_t*>(ext_0047A4A0(esi_26c, str_38));
+        if (found != nullptr) {
+            void* sub4 = found + 0x04;
+            void** vtbl_sub4 = *reinterpret_cast<void***>(sub4);
+            reinterpret_cast<VCall1Fn>(vtbl_sub4[0x60 / 4])(sub4, str_00);
+            str_assign(found + 0x490, str_1c);
+            ext_005A1900(found);
+
+            void* obj_68180 = ext_00468180();
+            void** vtbl_68180 = *reinterpret_cast<void***>(obj_68180);
+            reinterpret_cast<VCall0Fn>(vtbl_68180[0])(obj_68180);
+        }
+
+        ext_006A5E60(reinterpret_cast<const char*>(0x0092FA6C), 0x40, 0);
+        ext_005A9FB0(xml_conv);
+
+        uint8_t dummy_67 = 0;
+        ext_0040BF20(&dummy_67);
+
+        str_dtor(str_1c);
+        str_dtor(str_00);
+        str_dtor(str_38);
+    }
+
+    ext_00449D00(dlg);
+    ext_004332D0(self);
+}
+} // namespace lift_00436130
