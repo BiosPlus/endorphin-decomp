@@ -9362,3 +9362,45 @@ extern void __thiscall fn_005AF4D0(void* self, void* arg0, void* /*arg1*/) {
     }
 }
 } // namespace lift_005AF4D0
+
+// [0x005AF820] sub_005AF820 (122 bytes)
+namespace lift_005AF820 {
+// Known callee 0x005AF230: Unknown::processPairedObjects_005AF230 (Iterates over a map/tree range, looks up paired objects by swapped name, and dispatches newly constructed wrapper objects.)
+extern void __thiscall ext_005AF230(void* self, void* arg0, void* arg1);
+// Known callee 0x005AF4D0: Unknown::dispatchPairedObjects_005AF4D0 (Iterates over a string-keyed map/tree range, looks up paired objects by swapped name, and dispatches newly constructed wrapper objects.)
+extern void __thiscall ext_005AF4D0(void* self, void* arg0, void* arg1);
+
+// @name Unknown::dispatchByState_005AF820
+// @class Unknown
+// @summary Switches on the state dword at +0x00 and dispatches the paired-object walkers over the subobjects at +0x04, +0x10 and +0x88.
+// @field Unknown +0x00 std::uint32_t state
+// @field Unknown +0x04 std::uint8_t field_0x04
+// @field Unknown +0x10 std::uint8_t field_0x10
+// @field Unknown +0x88 std::uint8_t field_0x88
+void fn_005AF820(void* self) {
+    auto* base = static_cast<std::uint8_t*>(self);
+    const std::uint32_t state = *reinterpret_cast<std::uint32_t*>(base + 0x00);
+    void* const sub04 = base + 0x04;
+    void* const sub10 = base + 0x10;
+    void* const sub88 = base + 0x88;
+
+    switch (state) {
+    case 0:
+        ext_005AF230(self, sub10, sub88);
+        ext_005AF4D0(self, sub04, sub88);
+        break;
+    case 1:
+        ext_005AF230(self, sub04, sub88);
+        ext_005AF4D0(self, sub10, sub88);
+        break;
+    case 2:
+        ext_005AF4D0(self, sub04, sub88);
+        break;
+    case 3:
+        ext_005AF4D0(self, sub10, sub88);
+        break;
+    default:
+        break;
+    }
+}
+} // namespace lift_005AF820
