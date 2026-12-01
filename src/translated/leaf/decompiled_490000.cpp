@@ -9387,3 +9387,269 @@ bool __thiscall fn_004943B0(void* self) {
     return result;
 }
 } // namespace lift_004943B0
+
+// [0x00495490]
+namespace lift_00495490 {
+// @name Unknown::removeAndSaveEntry_00495490
+// @class Unknown
+// @summary Validates the path and keys, loads the serialized container, locates matching entries, optionally removes a sub-entry, invokes vtable+0x58 on the found object, and saves the file.
+// @field Unknown +0x28 void* field_0x28
+
+
+extern uint8_t __thiscall ext_004943B0(void* self);
+extern void* __thiscall ext_004951F0(void* self, const void* arg1, const void* arg2);
+extern void* __thiscall ext_00681FE0(void* self);
+extern uint8_t __thiscall ext_0065C830(void* self, const char* path, const void* arg2);
+extern void* __thiscall ext_00427B50(void* self, void* out_iter);
+extern void* __thiscall ext_00495460(void* self, const void* src);
+extern void __thiscall ext_00427A60(void* iter);
+extern uint32_t __thiscall ext_0063EFE0(void* self, uint32_t name);
+extern uint32_t __thiscall ext_0045DB90(void* self, uint32_t key, int32_t index);
+extern uint8_t __thiscall ext_0045DB50(void* self);
+extern void* __thiscall ext_00427B80(void* self);
+extern void __thiscall ext_0063F4E0(void* self, uint32_t value);
+extern void __thiscall ext_0065C6D0(void* self, const char* filename, uint32_t flag);
+extern void __thiscall ext_00494940(void* self);
+
+extern void* mem_00924FC0; // std::string::operator==(const std::string&, const char*)
+extern void* mem_00924FC4; // std::string::operator==(const std::string&, const std::string&)
+extern void* mem_00924FC8; // std::string::operator!=(const std::string&, const char*)
+extern void* mem_00924FE0; // std::string::basic_string(const std::string&)
+extern void* mem_00924FF0; // std::string::c_str()
+extern void* mem_00924FF4; // std::string::~basic_string()
+extern void* mem_00925134; // _invalid_parameter_noinfo
+
+extern uint32_t mem_00A34650;
+extern uint32_t mem_00A9EDAC;
+extern uint32_t mem_00A9ED9C;
+extern uint32_t mem_00A9F838;
+
+namespace {
+
+struct CheckedVecIter {
+    uint32_t container;
+    uint32_t parent;
+    uint32_t ptr;
+};
+
+static inline uint8_t* addr(uint32_t a) {
+    return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(a));
+}
+
+static inline uint32_t gaddr(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+static inline bool is_sentinel(uint32_t val) {
+    return val == 0x00B53A34 || val == 0x00B53B30 || val == 0x00B53AB0 ||
+           val == 0x00B53A70 || val == 0x00B53AF0;
+}
+
+static inline uint8_t str_neq_cstr(const void* s, const char* cstr) {
+    using Fn = uint8_t (__cdecl*)(const void*, const char*);
+    return reinterpret_cast<Fn>(mem_00924FC8)(s, cstr);
+}
+
+static inline uint8_t str_eq_cstr(const void* s, const char* cstr) {
+    using Fn = uint8_t (__cdecl*)(const void*, const char*);
+    return reinterpret_cast<Fn>(mem_00924FC0)(s, cstr);
+}
+
+static inline uint8_t str_eq_str(const void* s1, const void* s2) {
+    using Fn = uint8_t (__cdecl*)(const void*, const void*);
+    return reinterpret_cast<Fn>(mem_00924FC4)(s1, s2);
+}
+
+static inline void str_copy_ctor(void* dst, const void* src) {
+    using Fn = void (__thiscall*)(void*, const void*);
+    reinterpret_cast<Fn>(mem_00924FE0)(dst, src);
+}
+
+static inline const char* str_c_str(const void* s) {
+    using Fn = const char* (__thiscall*)(const void*);
+    return reinterpret_cast<Fn>(mem_00924FF0)(s);
+}
+
+static inline void str_dtor(void* s) {
+    using Fn = void (__thiscall*)(void*);
+    reinterpret_cast<Fn>(mem_00924FF4)(s);
+}
+
+static inline void invalid_param() {
+    using Fn = void (__cdecl*)();
+    reinterpret_cast<Fn>(mem_00925134)();
+}
+
+static inline bool match_sub_string(uint32_t item, const void* target_str) {
+    uint32_t sub = ext_0063EFE0(addr(item), mem_00A9F838);
+    void* sub_ptr = addr(sub);
+    uint32_t* vtbl = *reinterpret_cast<uint32_t**>(sub_ptr);
+    using VFunc2 = void* (__thiscall*)(void*, void*);
+    uint8_t tmp_str[28];
+    void* s = reinterpret_cast<VFunc2>(addr(vtbl[2]))(sub_ptr, tmp_str);
+    uint8_t eq = str_eq_str(s, target_str);
+    str_dtor(tmp_str);
+    return eq != 0;
+}
+
+} // namespace
+
+void __thiscall fn_00495490(void* self, const void* arg1, const void* arg2) {
+    uint8_t* field_28 = lift_field<uint8_t*>(self, 0x28);
+    if (!field_28) {
+        return;
+    }
+    if (!ext_004943B0(self)) {
+        return;
+    }
+
+    const char* empty_cstr = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00928B5D));
+    uint8_t has_arg1 = str_neq_cstr(arg1, empty_cstr);
+    uint8_t has_arg2 = 0;
+    if (str_neq_cstr(arg2, empty_cstr)) {
+        const char* global_cstr = reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A34650));
+        if (str_neq_cstr(arg2, global_cstr)) {
+            has_arg2 = 1;
+        }
+    }
+    if (!has_arg1 && !has_arg2) {
+        return;
+    }
+
+    void* found = ext_004951F0(self, arg1, arg2);
+    if (!found) {
+        return;
+    }
+
+    uint8_t avi_io[12];
+    ext_00681FE0(avi_io);
+
+    uint8_t path_str[28];
+    str_copy_ctor(path_str, field_28 + 0x490);
+
+    const char* path_cstr = str_c_str(path_str);
+    const void* load_key = reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00A9EDAC));
+    if (ext_0065C830(avi_io, path_cstr, load_key)) {
+        uint8_t* root = *reinterpret_cast<uint8_t**>(avi_io + 0x04);
+        int32_t idx1 = -1;
+        int32_t idx2 = -1;
+        uint8_t flag = 0;
+
+        CheckedVecIter it_begin;
+        CheckedVecIter it_cur;
+        ext_00427B50(root, &it_begin);
+        ext_00495460(&it_cur, &it_begin);
+
+        uint8_t* vec1 = root + 0x24;
+        uint32_t matched_item = 0;
+        bool found_first = false;
+
+        for (;;) {
+            uint32_t end_ptr = *reinterpret_cast<uint32_t*>(vec1 + 0x08);
+            if (*reinterpret_cast<uint32_t*>(vec1 + 0x04) > end_ptr) {
+                invalid_param();
+            }
+            CheckedVecIter end_it{gaddr(vec1), gaddr(vec1), end_ptr};
+            ext_00427A60(&end_it);
+
+            if (!it_cur.container || it_cur.container != end_it.parent) {
+                invalid_param();
+            }
+            if (it_cur.ptr >= end_it.ptr) {
+                break;
+            }
+            if (!it_cur.container) {
+                invalid_param();
+            }
+            if (it_cur.ptr >= *reinterpret_cast<uint32_t*>(addr(it_cur.container) + 0x08)) {
+                invalid_param();
+            }
+
+            uint32_t item = *reinterpret_cast<uint32_t*>(addr(it_cur.ptr));
+            if (!is_sentinel(item)) {
+                const char* key_cstr = reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9ED9C));
+                if (str_eq_cstr(addr(item) + 0x04, key_cstr)) {
+                    idx1 += 1;
+                    if (match_sub_string(item, arg1)) {
+                        matched_item = item;
+                        found_first = true;
+                        break;
+                    }
+                }
+            }
+
+            if (it_cur.ptr >= *reinterpret_cast<uint32_t*>(addr(it_cur.container) + 0x08)) {
+                invalid_param();
+            }
+            it_cur.ptr += 4;
+            ext_00427A60(&it_cur);
+        }
+
+        if (found_first) {
+            uint32_t container2 = ext_0045DB90(addr(matched_item), mem_00A9EDAC, 0);
+            ext_00427B50(addr(container2), &it_begin);
+            ext_00495460(&it_cur, &it_begin);
+
+            uint8_t* vec2 = addr(container2) + 0x24;
+            for (;;) {
+                uint32_t end_ptr = *reinterpret_cast<uint32_t*>(vec2 + 0x08);
+                if (*reinterpret_cast<uint32_t*>(vec2 + 0x04) > end_ptr) {
+                    invalid_param();
+                }
+                CheckedVecIter end_it{gaddr(vec2), gaddr(vec2), end_ptr};
+                ext_00427A60(&end_it);
+
+                if (!it_cur.container || it_cur.container != end_it.parent) {
+                    invalid_param();
+                }
+                if (it_cur.ptr >= end_it.ptr) {
+                    break;
+                }
+                if (!it_cur.container) {
+                    invalid_param();
+                }
+                if (it_cur.ptr >= *reinterpret_cast<uint32_t*>(addr(it_cur.container) + 0x08)) {
+                    invalid_param();
+                }
+
+                uint32_t item2 = *reinterpret_cast<uint32_t*>(addr(it_cur.ptr));
+                if (!ext_0045DB50(addr(item2))) {
+                    const char* key_cstr = reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9ED9C));
+                    if (str_eq_cstr(addr(item2) + 0x04, key_cstr)) {
+                        idx2 += 1;
+                        if (match_sub_string(item2, arg2)) {
+                            flag = 1;
+                            break;
+                        }
+                    }
+                }
+                ext_00427B80(&it_cur);
+            }
+
+            uint32_t entry1 = ext_0045DB90(root, mem_00A9ED9C, idx1);
+            if (!is_sentinel(entry1)) {
+                uint32_t entry2 = ext_0045DB90(addr(entry1), mem_00A9EDAC, 0);
+                if (!ext_0045DB50(addr(entry2)) && flag != 0) {
+                    uint32_t target = ext_0045DB90(addr(entry2), mem_00A9ED9C, idx2);
+                    if (!ext_0045DB50(addr(target))) {
+                        ext_0063F4E0(addr(entry2), target);
+                    }
+                }
+            }
+
+            uint32_t entry1b = ext_0045DB90(root, mem_00A9ED9C, idx1);
+            if (!is_sentinel(entry1b)) {
+                uint32_t entry2b = ext_0045DB90(addr(entry1b), mem_00A9EDAC, 0);
+                uint32_t* vtbl = *reinterpret_cast<uint32_t**>(found);
+                using VFunc58 = void (__thiscall*)(void*, uint32_t);
+                reinterpret_cast<VFunc58>(addr(vtbl[0x58 / 4]))(found, entry2b);
+                const char* save_cstr = str_c_str(path_str);
+                ext_0065C6D0(avi_io, save_cstr, 1);
+            }
+        }
+    }
+
+    str_dtor(path_str);
+    ext_00494940(avi_io);
+}
+} // namespace lift_00495490
