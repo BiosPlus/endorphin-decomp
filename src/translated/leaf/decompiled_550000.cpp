@@ -11711,3 +11711,317 @@ void __thiscall fn_00551390(void* self, const char* src_path, void* model) {
     std::remove(tmp_path.c_str());
 }
 } // namespace lift_00551390
+
+// [0x00554530] sub_00554530 (1962 bytes)
+namespace lift_00554530 {
+// Known callee 0x00552F90: sub_00552F90 (Initializes object fields with default numeric, boolean, and string values)
+extern void ext_00552F90(void* self);
+// Known callee 0x0063EFE0: sub_0063EFE0 (thiscall lookup on node; returns item slot value or sentinel)
+extern uint32_t ext_0063EFE0(void* self, const char* name);
+// Known callee 0x0053F5F0: parseIntFromStringProp (out-int, item-slot)
+extern void ext_0053F5F0(int32_t* out, uint32_t* slot);
+// Known callee 0x0046C0A0: parseFloatFromString (out-float, item-slot)
+extern void ext_0046C0A0(float* out, uint32_t* slot);
+// Known callee 0x0067EE80: Unknown::lookupFloatByName_0067EE80 (node, key, fallback key) -> float
+extern float ext_0067EE80(void* self, const char* name, const char* fallback);
+// Known callee 0x00427640: checkStringEqualsConst (out-bool, item-slot)
+extern void ext_00427640(uint8_t* out, uint32_t* slot);
+// Known callee 0x0063F530: Unknown::findNamedEntryValue_0063F530 (node, key, 0, 1) -> uint32
+extern uint32_t ext_0063F530(void* self, const char* key, int32_t zero, int32_t one);
+// Known callee 0x00593710: ClassifyStringToken (by-value std::string -> 1, 0 or 2)
+extern int32_t ext_00593710(std::string s);
+// Known callee 0x004275E0: assignVirtualString (dst string, obj)
+extern void ext_004275E0(void* dst, void* obj);
+
+extern int mem_00A9F9B4;
+extern int mem_00A9F60C;
+extern int mem_00A9F688;
+extern int mem_00A9F684;
+extern int mem_00A9F764;
+extern int mem_00A9F4A0;
+extern int mem_00A9F7B4;
+extern int mem_00A9F4B0;
+extern int mem_00A9F73C;
+extern int mem_00A9F454;
+extern int mem_00A9F5C8;
+extern int mem_00A9F5B4;
+extern int mem_00A9F8D8;
+extern int mem_00A9F594;
+extern int mem_00A9F59C;
+extern int mem_00A9F598;
+extern int mem_00A9F474;
+extern int mem_00A9F6B4;
+extern int mem_00A9F494;
+extern int mem_00A9FA50;
+extern int mem_00A9F518;
+extern int mem_00A9F9F8;
+extern int mem_00A9F500;
+extern int mem_00A9F984;
+extern int mem_00A9F888;
+extern int mem_00A9FAB8;
+extern int mem_00A9FAA8;
+
+// Pointer helpers: interpret a 32-bit table/data address as a C string or object pointer.
+static inline const char* cstrAt(uint32_t addr) {
+    return reinterpret_cast<const char*>(static_cast<uintptr_t>(addr));
+}
+static inline void* ptrAt(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+// Sentinel "not found" results returned by the item finder (ext_0063EFE0).
+static inline bool isNotFound(uint32_t v) {
+    return v == 0x00B53A34u || v == 0x00B53B30u || v == 0x00B53AB0u ||
+           v == 0x00B53A70u || v == 0x00B53AF0u;
+}
+
+// @name DeserializeProperties_00554530
+// @summary Reads the property node into the object: ints, floats, bools and strings at fixed offsets; each optional value is set only when the lookup succeeds.
+// @field DeserializeProperties_00554530 +0x00 int32_t field_0x00
+// @field DeserializeProperties_00554530 +0x04 int32_t field_0x04
+// @field DeserializeProperties_00554530 +0x08 float field_0x08
+// @field DeserializeProperties_00554530 +0x0C int32_t field_0x0c
+// @field DeserializeProperties_00554530 +0x10 float field_0x10
+// @field DeserializeProperties_00554530 +0x14 uint8_t field_0x14
+// @field DeserializeProperties_00554530 +0x15 uint8_t field_0x15
+// @field DeserializeProperties_00554530 +0x16 uint8_t field_0x16
+// @field DeserializeProperties_00554530 +0x17 uint8_t field_0x17
+// @field DeserializeProperties_00554530 +0x18 uint8_t field_0x18
+// @field DeserializeProperties_00554530 +0x19 uint8_t field_0x19
+// @field DeserializeProperties_00554530 +0x1C float field_0x1c
+// @field DeserializeProperties_00554530 +0x20 float field_0x20
+// @field DeserializeProperties_00554530 +0x24 float field_0x24
+// @field DeserializeProperties_00554530 +0x28 int32_t field_0x28
+// @field DeserializeProperties_00554530 +0x2C int32_t field_0x2c
+// @field DeserializeProperties_00554530 +0x30 int32_t field_0x30
+// @field DeserializeProperties_00554530 +0x34 uint8_t field_0x34
+// @field DeserializeProperties_00554530 +0x6C uint8_t field_0x6c
+// @field DeserializeProperties_00554530 +0x6D uint8_t field_0x6d
+// @field DeserializeProperties_00554530 +0x70 int32_t field_0x70
+// @field DeserializeProperties_00554530 +0x74 uint8_t field_0x74
+// @field DeserializeProperties_00554530 +0x76 uint8_t field_0x76
+// @field DeserializeProperties_00554530 +0x77 uint8_t field_0x77
+// @field DeserializeProperties_00554530 +0x78 uint8_t field_0x78
+// @field DeserializeProperties_00554530 +0x79 uint8_t field_0x79
+// @field DeserializeProperties_00554530 +0x7C float field_0x7c
+// @field DeserializeProperties_00554530 +0x80 float field_0x80
+// @field DeserializeProperties_00554530 +0x84 float field_0x84
+// @field DeserializeProperties_00554530 +0x8C std::string field_0x8c
+// @field DeserializeProperties_00554530 +0xA8 uint8_t field_0xa8
+// @field DeserializeProperties_00554530 +0xB4 int32_t field_0xb4
+// @field DeserializeProperties_00554530 +0xB8 uint8_t field_0xb8
+// @field DeserializeProperties_00554530 +0xBC std::string field_0xbc
+// @field DeserializeProperties_00554530 +0xD8 std::string field_0xd8
+// @field DeserializeProperties_00554530 +0xF4 std::string field_0xf4
+
+void fn_00554530(void* self, void* node) {
+    ext_00552F90(self);
+
+    // +0x00 / +0x04 / +0x0C: int properties
+    {
+        uint32_t r = ext_0063EFE0(node, cstrAt(static_cast<uint32_t>(mem_00A9F9B4)));
+        ext_0053F5F0(&lift_field<int32_t>(self, 0x00), &r);
+    }
+    {
+        uint32_t r = ext_0063EFE0(node, cstrAt(static_cast<uint32_t>(mem_00A9F60C)));
+        ext_0053F5F0(&lift_field<int32_t>(self, 0x04), &r);
+    }
+    {
+        uint32_t r = ext_0063EFE0(node, cstrAt(static_cast<uint32_t>(mem_00A9F688)));
+        ext_0046C0A0(&lift_field<float>(self, 0x08), &r);
+    }
+    {
+        uint32_t r = ext_0063EFE0(node, cstrAt(static_cast<uint32_t>(mem_00A9F684)));
+        ext_0053F5F0(&lift_field<int32_t>(self, 0x0C), &r);
+    }
+
+    // Floats looked up directly by key pairs
+    lift_field<float>(self, 0x24) = ext_0067EE80(node,
+        cstrAt(static_cast<uint32_t>(mem_00A9F4A0)), cstrAt(static_cast<uint32_t>(mem_00A9F764)));
+    lift_field<float>(self, 0x1C) = ext_0067EE80(node,
+        cstrAt(static_cast<uint32_t>(mem_00A9F4B0)), cstrAt(static_cast<uint32_t>(mem_00A9F7B4)));
+
+    {
+        float fa = ext_0067EE80(node, cstrAt(0x009576CCu), cstrAt(0x009576D8u));
+        if (fa != 0.0f) {
+            lift_field<float>(self, 0x20) = fa;
+        }
+    }
+    {
+        float fb = ext_0067EE80(node, cstrAt(0x009576BCu), cstrAt(0x009576C4u));
+        if (fb != 0.0f) {
+            lift_field<float>(self, 0x10) = fb;
+        }
+    }
+
+    {
+        uint32_t r = ext_0063EFE0(node, cstrAt(static_cast<uint32_t>(mem_00A9F73C)));
+        ext_00427640(&lift_field<uint8_t>(self, 0x14), &r);
+    }
+
+    // Ints collected into temporaries, then stored at +0x28/+0x2C/+0x30
+    int32_t t1 = 0;
+    int32_t t2 = 0;
+    int32_t t3 = 0;
+    {
+        uint32_t r = ext_0063EFE0(node, cstrAt(static_cast<uint32_t>(mem_00A9F454)));
+        ext_0053F5F0(&t1, &r);
+    }
+    {
+        uint32_t r = ext_0063EFE0(node, cstrAt(static_cast<uint32_t>(mem_00A9F5C8)));
+        ext_0053F5F0(&t2, &r);
+    }
+    uint32_t slot9576B0 = ext_0063EFE0(node, cstrAt(0x009576B0u));
+    ext_0053F5F0(&t3, &slot9576B0);
+    lift_field<int32_t>(self, 0x28) = t2;
+    lift_field<int32_t>(self, 0x2C) = t3;
+    lift_field<int32_t>(self, 0x30) = static_cast<int32_t>(slot9576B0);
+
+    // +0x16: flag set to 1 when the lookup is not found, otherwise a string-equality bool
+    {
+        uint32_t r = ext_0063EFE0(node, cstrAt(static_cast<uint32_t>(mem_00A9F5B4)));
+        if (isNotFound(r)) {
+            lift_field<uint8_t>(self, 0x16) = 1;
+        } else {
+            uint32_t s = ext_0063EFE0(node, cstrAt(static_cast<uint32_t>(mem_00A9F5B4)));
+            ext_00427640(&lift_field<uint8_t>(self, 0x16), &s);
+        }
+    }
+
+    // +0x19: cleared when not found, otherwise bool from 0x00957684
+    {
+        uint32_t r = ext_0063EFE0(node, cstrAt(0x00957684u));
+        if (isNotFound(r)) {
+            lift_field<uint8_t>(self, 0x19) = 0;
+        } else {
+            uint32_t s = ext_0063EFE0(node, cstrAt(0x00957684u));
+            ext_00427640(&lift_field<uint8_t>(self, 0x19), &s);
+        }
+    }
+
+    // +0x74: cleared when not found, otherwise bool from 0x00957698
+    {
+        uint32_t r = ext_0063EFE0(node, cstrAt(0x00957698u));
+        if (isNotFound(r)) {
+            lift_field<uint8_t>(self, 0x74) = 0;
+        } else {
+            uint32_t s = ext_0063EFE0(node, cstrAt(0x00957698u));
+            ext_00427640(&lift_field<uint8_t>(self, 0x74), &s);
+        }
+    }
+
+    // +0x70: classified string from a named entry; 0 when not found
+    {
+        uint32_t r = ext_0063F530(node, cstrAt(static_cast<uint32_t>(mem_00A9F8D8)), 0, 1);
+        if (isNotFound(r)) {
+            lift_field<int32_t>(self, 0x70) = 0;
+        } else {
+            void* obj = ptrAt(r);
+            void** vtbl = *reinterpret_cast<void***>(obj);
+            std::string tmp;
+            reinterpret_cast<void (*)(void*, void*)>(vtbl[2])(obj, &tmp);
+            lift_field<int32_t>(self, 0x70) = ext_00593710(tmp);
+        }
+    }
+
+    // +0x76 .. +0x79 bools and +0x7C/+0x80/+0x84 floats, all gated on mem_00A9F594 being found
+    {
+        uint32_t r = ext_0063EFE0(node, cstrAt(static_cast<uint32_t>(mem_00A9F594)));
+        if (!isNotFound(r)) {
+            uint32_t s0 = ext_0063EFE0(node, cstrAt(static_cast<uint32_t>(mem_00A9F594)));
+            ext_00427640(&lift_field<uint8_t>(self, 0x76), &s0);
+            uint32_t s1 = ext_0063EFE0(node, cstrAt(static_cast<uint32_t>(mem_00A9F59C)));
+            ext_00427640(&lift_field<uint8_t>(self, 0x77), &s1);
+            uint32_t s2 = ext_0063EFE0(node, cstrAt(static_cast<uint32_t>(mem_00A9F598)));
+            ext_00427640(&lift_field<uint8_t>(self, 0x78), &s2);
+            uint32_t s3 = ext_0063EFE0(node, cstrAt(static_cast<uint32_t>(mem_00A9F474)));
+            ext_00427640(&lift_field<uint8_t>(self, 0x79), &s3);
+
+            lift_field<float>(self, 0x7C) = ext_0067EE80(node,
+                cstrAt(static_cast<uint32_t>(mem_00A9F494)), cstrAt(static_cast<uint32_t>(mem_00A9F6B4)));
+            lift_field<float>(self, 0x80) = ext_0067EE80(node,
+                cstrAt(static_cast<uint32_t>(mem_00A9F518)), cstrAt(static_cast<uint32_t>(mem_00A9FA50)));
+            lift_field<float>(self, 0x84) = ext_0067EE80(node,
+                cstrAt(static_cast<uint32_t>(mem_00A9F500)), cstrAt(static_cast<uint32_t>(mem_00A9F9F8)));
+        }
+    }
+
+    // +0x15 / +0x34 / +0x6C / +0x6D: gated on mem_00A9F984 being found
+    {
+        uint32_t r = ext_0063EFE0(node, cstrAt(static_cast<uint32_t>(mem_00A9F984)));
+        if (!isNotFound(r)) {
+            uint32_t s0 = ext_0063EFE0(node, cstrAt(static_cast<uint32_t>(mem_00A9F984)));
+            ext_00427640(&lift_field<uint8_t>(self, 0x15), &s0);
+            uint32_t s1 = ext_0063EFE0(node, cstrAt(static_cast<uint32_t>(mem_00A9F888)));
+            ext_00427640(&lift_field<uint8_t>(self, 0x34), &s1);
+            uint32_t s2 = ext_0063EFE0(node, cstrAt(static_cast<uint32_t>(mem_00A9FAB8)));
+            ext_00427640(&lift_field<uint8_t>(self, 0x6C), &s2);
+            uint32_t s3 = ext_0063EFE0(node, cstrAt(static_cast<uint32_t>(mem_00A9FAA8)));
+            ext_00427640(&lift_field<uint8_t>(self, 0x6D), &s3);
+        }
+    }
+
+    // +0xB8 bool, +0xBC string, +0xB4 int
+    {
+        uint32_t s = ext_0063EFE0(node, cstrAt(0x00957674u));
+        ext_00427640(&lift_field<uint8_t>(self, 0xB8), &s);
+    }
+    ext_004275E0(static_cast<uint8_t*>(self) + 0xBC,
+        ptrAt(ext_0063EFE0(node, cstrAt(0x00957664u))));
+    {
+        uint32_t s = ext_0063EFE0(node, cstrAt(0x00957650u));
+        ext_0053F5F0(&lift_field<int32_t>(self, 0xB4), &s);
+    }
+
+    // +0x17 / +0x18: bools gated on a found key
+    {
+        uint32_t r = ext_0063EFE0(node, cstrAt(0x00957738u));
+        if (!isNotFound(r)) {
+            uint32_t s = ext_0063EFE0(node, cstrAt(0x0095763Cu));
+            ext_00427640(&lift_field<uint8_t>(self, 0x17), &s);
+        }
+    }
+    {
+        uint32_t r = ext_0063EFE0(node, cstrAt(0x00957620u));
+        if (!isNotFound(r)) {
+            uint32_t s = ext_0063EFE0(node, cstrAt(0x00957620u));
+            ext_00427640(&lift_field<uint8_t>(self, 0x18), &s);
+        }
+    }
+
+    // +0xD8 / +0xF4 / +0x8C / +0xA8 strings and bools
+    {
+        uint32_t r = ext_0063EFE0(node, cstrAt(0x00957610u));
+        if (!isNotFound(r)) {
+            ext_004275E0(static_cast<uint8_t*>(self) + 0xD8,
+                ptrAt(ext_0063EFE0(node, cstrAt(0x00957610u))));
+        }
+    }
+    {
+        uint32_t r = ext_0063EFE0(node, cstrAt(0x00957600u));
+        if (!isNotFound(r)) {
+            ext_004275E0(static_cast<uint8_t*>(self) + 0xF4,
+                ptrAt(ext_0063EFE0(node, cstrAt(0x00957724u))));
+        }
+    }
+    ext_004275E0(static_cast<uint8_t*>(self) + 0x8C,
+        ptrAt(ext_0063EFE0(node, cstrAt(0x009575F0u))));
+    {
+        uint32_t r = ext_0063EFE0(node, cstrAt(0x009575F0u));
+        if (!isNotFound(r)) {
+            ext_004275E0(static_cast<uint8_t*>(self) + 0x8C,
+                ptrAt(ext_0063EFE0(node, cstrAt(0x009575F0u))));
+        }
+    }
+    {
+        uint32_t s = ext_0063EFE0(node, cstrAt(0x009575E0u));
+        ext_00427640(&lift_field<uint8_t>(self, 0xA8), &s);
+    }
+    {
+        uint32_t r = ext_0063EFE0(node, cstrAt(0x009575E0u));
+        if (!isNotFound(r)) {
+            uint32_t s = ext_0063EFE0(node, cstrAt(0x009575E0u));
+            ext_00427640(&lift_field<uint8_t>(self, 0xA8), &s);
+        }
+    }
+}
+} // namespace lift_00554530
