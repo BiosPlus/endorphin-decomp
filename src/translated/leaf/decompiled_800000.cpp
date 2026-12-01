@@ -7236,3 +7236,162 @@ extern uint32_t fn_00807280(uint8_t* cache, uint32_t ctxOrSize, uint32_t modeOrC
     return 0;
 }
 } // namespace lift_00807280
+
+// [0x00805A20]
+namespace lift_00805A20 {
+// @name hasp_read
+// @summary HASP API entry points for hasp_read (0x00805A20), hasp_write (0x00805AF0), hasp_get_size (0x00805BC0), and hasp_get_rtc (0x00805C80).
+// @field HaspSlot +0x00 uint32_t field_0x00
+// @field HaspSlot +0x18 uint32_t field_0x18
+
+extern void ext_0080A6A0(const char* src);
+extern uint32_t ext_0080AA80(uint32_t packed, uint32_t* out);
+extern void ext_0080A800(const char* fmt, uint32_t arg1);
+extern uint32_t ext_00806940(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
+extern uint32_t ext_00806CC0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
+extern uint32_t ext_00807280(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
+extern uint32_t ext_0080A9D0(uint32_t handle, uint32_t* out_state, uint32_t* out_value);
+extern uint32_t ext_00807330(uint32_t ctx, uint32_t out_time);
+
+extern const char mem_00AB3864[];
+extern const char mem_00AB3878[];
+extern const char mem_00AB38B8[];
+extern const char mem_00AB3898[];
+extern const char mem_00AB38D8[];
+extern const char mem_00AB38EC[];
+extern const char mem_00AB392C[];
+extern const char mem_00AB390C[];
+extern const char mem_00AB394C[];
+extern const char mem_00AB3964[];
+extern const char mem_00AB39AC[];
+extern const char mem_00AB3988[];
+extern const char mem_00AB39D0[];
+extern const char mem_00AB39E4[];
+extern const char mem_00AB3A24[];
+extern const char mem_00AB3A04[];
+
+// [0x00805A20]
+uint32_t fn_00805A20(uint32_t handle, uint32_t fileid, uint32_t offset, uint32_t length, uint32_t buffer) {
+    ext_0080A6A0(mem_00AB3864);
+
+    uint32_t slot_addr = 0;
+    uint32_t status = ext_0080AA80(handle, &slot_addr);
+    if (status != 0) {
+        ext_0080A800(mem_00AB3878, status);
+        return status;
+    }
+
+    auto* slot = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(slot_addr));
+    uint32_t field_18 = lift_field<uint32_t>(slot, 0x18);
+    uint32_t field_00 = lift_field<uint32_t>(slot, 0x00);
+    uint32_t high_bits = field_18 & 0xFFFF0000u;
+
+    if (high_bits != 0xFFFF0000u && high_bits != 0xFFFE0000u) {
+        ext_0080A800(mem_00AB38B8, 0x2BAu);
+        return 0x2BAu;
+    }
+
+    if (high_bits == 0xFFFF0000u) {
+        uint32_t is_exact = (field_18 == 0xFFFF0000u) ? 1u : 0u;
+        status = ext_00806940(field_00, slot_addr, fileid, offset, length, buffer, is_exact);
+    } else {
+        status = 0x2BAu;
+    }
+
+    ext_0080A800(mem_00AB3898, status);
+    return status;
+}
+
+// [0x00805AF0]
+uint32_t fn_00805AF0(uint32_t handle, uint32_t fileid, uint32_t offset, uint32_t length, uint32_t buffer) {
+    ext_0080A6A0(mem_00AB38D8);
+
+    uint32_t slot_addr = 0;
+    uint32_t status = ext_0080AA80(handle, &slot_addr);
+    if (status != 0) {
+        ext_0080A800(mem_00AB38EC, status);
+        return status;
+    }
+
+    auto* slot = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(slot_addr));
+    uint32_t field_18 = lift_field<uint32_t>(slot, 0x18);
+    uint32_t field_00 = lift_field<uint32_t>(slot, 0x00);
+    uint32_t high_bits = field_18 & 0xFFFF0000u;
+
+    if (high_bits != 0xFFFF0000u && high_bits != 0xFFFE0000u) {
+        ext_0080A800(mem_00AB392C, 0x2BAu);
+        return 0x2BAu;
+    }
+
+    if (high_bits == 0xFFFF0000u) {
+        uint32_t masked = field_18 & 0xFFFF00FFu;
+        uint32_t is_exact = (masked == 0xFFFF0000u) ? 1u : 0u;
+        status = ext_00806CC0(field_00, slot_addr, fileid, offset, length, buffer, is_exact);
+    } else {
+        status = 0x2BAu;
+    }
+
+    ext_0080A800(mem_00AB390C, status);
+    return status;
+}
+
+// [0x00805BC0]
+uint32_t fn_00805BC0(uint32_t handle, uint32_t fileid, uint32_t out_size) {
+    ext_0080A6A0(mem_00AB394C);
+
+    uint32_t slot_addr = 0;
+    uint32_t status = ext_0080AA80(handle, &slot_addr);
+    if (status != 0) {
+        ext_0080A800(mem_00AB3964, status);
+        return status;
+    }
+
+    auto* slot = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(slot_addr));
+    uint32_t field_18 = lift_field<uint32_t>(slot, 0x18);
+    uint32_t field_00 = lift_field<uint32_t>(slot, 0x00);
+    uint32_t high_bits = field_18 & 0xFFFF0000u;
+
+    if (high_bits != 0xFFFF0000u && high_bits != 0xFFFE0000u) {
+        ext_0080A800(mem_00AB39AC, 0x2BAu);
+        return 0x2BAu;
+    }
+
+    if (high_bits == 0xFFFF0000u) {
+        uint32_t is_exact = (field_18 == 0xFFFF0000u) ? 1u : 0u;
+        status = ext_00807280(field_00, slot_addr, fileid, out_size, is_exact);
+    } else {
+        status = 0x2BAu;
+    }
+
+    ext_0080A800(mem_00AB3988, status);
+    return status;
+}
+
+// [0x00805C80]
+uint32_t fn_00805C80(uint32_t handle, uint32_t out_time) {
+    ext_0080A6A0(mem_00AB39D0);
+
+    uint32_t state = 0;
+    uint32_t ctx = 0;
+    uint32_t status = ext_0080A9D0(handle, &state, &ctx);
+    if (status != 0) {
+        ext_0080A800(mem_00AB39E4, status);
+        return status;
+    }
+
+    uint32_t high_bits = state & 0xFFFF0000u;
+    if (high_bits != 0xFFFF0000u && high_bits != 0xFFFE0000u) {
+        ext_0080A800(mem_00AB3A24, 0x2BAu);
+        return 0x2BAu;
+    }
+
+    if (high_bits == 0xFFFF0000u) {
+        status = ext_00807330(ctx, out_time);
+    } else {
+        status = 0x2BAu;
+    }
+
+    ext_0080A800(mem_00AB3A04, status);
+    return status;
+}
+} // namespace lift_00805A20
