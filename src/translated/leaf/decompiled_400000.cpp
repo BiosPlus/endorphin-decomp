@@ -9215,3 +9215,102 @@ void __thiscall fn_004067E0(void* self) {
     redrawWindow(lift_field<void*>(self, 0x190), nullptr, nullptr, 0x105);
 }
 } // namespace lift_004067E0
+
+// [0x00405960]
+namespace lift_00405960 {
+// @name sub_00405960
+// @summary Prompts the user with an open-file dialog to set the selected item's file path and refreshes the tab
+// @field this +0x190 void* tabHwnd
+// @field this +0x564 uint8_t* itemsBegin
+// @field this +0x568 uint8_t* itemsEnd
+
+#ifndef TCM_GETCURSEL
+#define TCM_GETCURSEL 0x130B
+#endif
+
+extern void ext_00405730(void* self, int32_t index);
+extern void ext_00405450(void* self, uint32_t index);
+extern void* ext_006A5F68(void* self, int32_t bOpenFileDialog, const char* lpszDefExt, const char* lpszFileName, uint32_t dwFlags, const char* lpszFilter, void* pParentWnd, uint32_t dwSize);
+extern int32_t ext_006A5F62(void* self);
+extern void* ext_006A5F5C(void* self, void* outCStr);
+extern void ext_006A5F56(void* self);
+
+extern uintptr_t mem_00925694; // USER32!SendMessageA
+extern uintptr_t mem_00924FD0; // MSVCP80 std::operator+(std::string, std::string)
+extern uintptr_t mem_00924FF0; // MSVCP80 std::string::c_str()
+extern uintptr_t mem_00924300; // MFC80!ord_876 (CString::operator const char*)
+extern uintptr_t mem_00924FE4; // MSVCP80 std::string::string(const char*)
+extern uintptr_t mem_009242F4; // MFC80!ord_578 (CString::~CString)
+extern uintptr_t mem_00925134; // MSVCR80!_invalid_parameter_noinfo
+extern uintptr_t mem_00924FDC; // MSVCP80 std::string::operator=(const std::string&)
+extern uintptr_t mem_00924FF4; // MSVCP80 std::string::~string()
+
+extern uint8_t mem_00AD7A88[];
+extern uint8_t mem_00B59390[];
+extern uint8_t mem_00B5925C[];
+
+void fn_00405960(void* self) {
+    using SendMessageAFn = intptr_t(__stdcall*)(void*, uint32_t, uintptr_t, intptr_t);
+    using StrAddFn = void*(__cdecl*)(void*, const void*, const void*);
+    using StrCStrFn = const char*(__thiscall*)(const void*);
+    using CStrToPtrFn = const char*(__thiscall*)(const void*);
+    using StrCtorCStrFn = void*(__thiscall*)(void*, const char*);
+    using CStrDtorFn = void(__thiscall*)(void*);
+    using InvalidParamFn = void(__cdecl*)();
+    using StrAssignFn = void*(__thiscall*)(void*, const void*);
+    using StrDtorFn = void(__thiscall*)(void*);
+
+    auto sendMsg = reinterpret_cast<SendMessageAFn>(mem_00925694);
+    auto strAdd = reinterpret_cast<StrAddFn>(mem_00924FD0);
+    auto strCStr = reinterpret_cast<StrCStrFn>(mem_00924FF0);
+    auto cstrToPtr = reinterpret_cast<CStrToPtrFn>(mem_00924300);
+    auto strCtorCStr = reinterpret_cast<StrCtorCStrFn>(mem_00924FE4);
+    auto cstrDtor = reinterpret_cast<CStrDtorFn>(mem_009242F4);
+    auto invalidParam = reinterpret_cast<InvalidParamFn>(mem_00925134);
+    auto strAssign = reinterpret_cast<StrAssignFn>(mem_00924FDC);
+    auto strDtor = reinterpret_cast<StrDtorFn>(mem_00924FF4);
+
+    void* tabHwnd = lift_field<void*>(self, 0x190);
+    int32_t curSel = static_cast<int32_t>(sendMsg(tabHwnd, TCM_GETCURSEL, 0, 0));
+    ext_00405730(self, curSel);
+
+    alignas(8) uint8_t filterStr[0x1C]{};
+    strAdd(filterStr, mem_00B59390, mem_00AD7A88);
+
+    const char* filterCStr = strCStr(filterStr);
+    const char* defExtCStr = strCStr(mem_00B5925C);
+
+    alignas(8) uint8_t fileDlg[0x1D0]{};
+    ext_006A5F68(fileDlg, 1, defExtCStr, nullptr, 0x1004, filterCStr, self, 0);
+
+    if (ext_006A5F62(fileDlg) == 1) {
+        alignas(8) uint8_t pathCStr[0x10]{};
+        void* pathObj = ext_006A5F5C(fileDlg, pathCStr);
+        const char* pathPtr = cstrToPtr(pathObj);
+
+        alignas(8) uint8_t pathStdStr[0x1C]{};
+        strCtorCStr(pathStdStr, pathPtr);
+        cstrDtor(pathCStr);
+
+        tabHwnd = lift_field<void*>(self, 0x190);
+        uint32_t selIdx = static_cast<uint32_t>(sendMsg(tabHwnd, TCM_GETCURSEL, 0, 0));
+
+        uint8_t* itemsBegin = lift_field<uint8_t*>(self, 0x564);
+        uint8_t* itemsEnd = lift_field<uint8_t*>(self, 0x568);
+        if (!itemsBegin || selIdx >= static_cast<uint32_t>((itemsEnd - itemsBegin) / 0x58)) {
+            invalidParam();
+        }
+
+        uint8_t* item = itemsBegin + selIdx * 0x58;
+        strAssign(item + 0x4, pathStdStr);
+        strDtor(pathStdStr);
+    }
+
+    tabHwnd = lift_field<void*>(self, 0x190);
+    uint32_t refreshIdx = static_cast<uint32_t>(sendMsg(tabHwnd, TCM_GETCURSEL, 0, 0));
+    ext_00405450(self, refreshIdx);
+
+    ext_006A5F56(fileDlg);
+    strDtor(filterStr);
+}
+} // namespace lift_00405960
