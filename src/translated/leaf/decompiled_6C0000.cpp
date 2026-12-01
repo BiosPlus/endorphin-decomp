@@ -5817,3 +5817,31 @@ uintptr_t fn_006C8800(void* self) {
     return lift_field<Fn>(vt, 0x29C)(self);
 }
 } // namespace lift_006C8520
+
+// [0x006C4CF0] sub_006C4CF0 (128 bytes)
+namespace lift_006C4CF0 {
+// Known callee 0x006C8520: Unknown::equals16 (Returns 1 if the four uint32 words at +0x00..+0x0C of self and other are all identical, else 0.)
+extern uint8_t ext_006C8520(void* self, const void* other);
+
+// @name Unknown::findRecord16
+// @class Unknown
+// @summary Scans the 16-byte records at +0x4E0 (count at +0x4D0) for one equal to the 4-word key passed on the stack; returns its index or -1.
+// @field Unknown +0x4D0 int32_t recordCount
+// @field Unknown +0x4E0 uint8_t* records
+int32_t fn_006C4CF0(void* self, uint32_t key0, uint32_t key1, uint32_t key2, uint32_t key3) {
+    uint32_t key[4] = {key0, key1, key2, key3};
+
+    int32_t count = lift_field<int32_t>(self, 0x4D0);
+    if (count <= 0) {
+        return -1;
+    }
+
+    uint8_t* records = lift_field<uint8_t*>(self, 0x4E0);
+    for (int32_t i = 0; i < count; ++i) {
+        if (ext_006C8520(key, records + static_cast<ptrdiff_t>(i) * 16) != 0) {
+            return i;
+        }
+    }
+    return -1;
+}
+} // namespace lift_006C4CF0
