@@ -10,9 +10,20 @@ namespace lifted_layout {
 struct Joint_Fields {
     // +0x94  void*                    bodyA  (evidence: 0x007D3490)
     // +0x98  void*                    bodyB  (evidence: 0x007D3490)
-    // +0xB8  int32_t                  field_0xb8  (evidence: 0x007D3490)
-    // +0xBC  float[16]                localFrameA  (evidence: 0x007D3490)
-    // +0xFC  float[16]                localFrameB  (evidence: 0x007D3490)
+    // +0xB4  int32_t                  bodyIndex0  (evidence: 0x007CF820)
+    // +0xB8  int32_t                  bodyIndex1  (evidence: 0x007CF820) // CONFLICT: multiple definitions at +0xB8
+    // +0xB8  int32_t                  field_0xb8  (evidence: 0x007D3490) // CONFLICT: multiple definitions at +0xB8
+    // +0xBC  float[16]                localFrameA  (evidence: 0x007D3490) // CONFLICT: multiple definitions at +0xBC
+    // +0xBC  float[16]                localMat0  (evidence: 0x007CF820) // CONFLICT: multiple definitions at +0xBC
+    // +0xFC  float[16]                localFrameB  (evidence: 0x007D3490) // CONFLICT: multiple definitions at +0xFC
+    // +0xFC  float[16]                localMat1  (evidence: 0x007CF820) // CONFLICT: multiple definitions at +0xFC
+    // +0x13C float[3]                 anchor0  (evidence: 0x007CF820)
+    // +0x148 float[3]                 anchor1  (evidence: 0x007CF820)
+    // +0x160 void                     limitParams  (evidence: 0x007CF820)
+    // +0x164 int32_t                  hasAngularLimit  (evidence: 0x007CF820)
+    // +0x170 float                    field_0x170  (evidence: 0x007CF820)
+    // +0x174 float                    angle  (evidence: 0x007CF820)
+    // +0x188 float                    angularVel  (evidence: 0x007CF820)
     // +0x1A0 uint32_t                 flags_0x1a0  (evidence: 0x007D3490)
     // +0x1A4 uint32_t                 flags_0x1a4  (evidence: 0x007D3490)
     // +0x1A8 float                    limitMaxDist  (evidence: 0x007D3490)

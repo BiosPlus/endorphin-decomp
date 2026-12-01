@@ -8278,3 +8278,202 @@ void fn_007C4840(uint8_t* s, int32_t lcodes, int32_t dcodes, int32_t blcodes) {
     ext_007C4A90(s, s + 0x980, dcodes - 1);
 }
 } // namespace lift_007C4840
+
+// [0x007CF820]
+namespace lift_007CF820 {
+// @name sub_007CF820
+// @summary Builds 5 or 6 constraint Jacobian rows for a joint, computes wrapped hinge angle and relative quaternion/cross-product terms, and pads constraint buffers.
+// @field Constraint +0x00 void* rowTable
+// @field Constraint +0x04 int32_t rowBase
+// @field Constraint +0x28 float* rhsTable
+// @field Constraint +0x2C int32_t rhsIndex
+// @field Constraint +0x34 float* loTable
+// @field Constraint +0x38 int32_t loIndex
+// @field Constraint +0x40 float* hiTable
+// @field Constraint +0x44 int32_t hiIndex
+// @field Constraint +0x58 int32_t* bodyPairTable
+// @field Constraint +0x5C int32_t bodyPairIndex
+// @field Joint +0xB4 int32_t bodyIndex0
+// @field Joint +0xB8 int32_t bodyIndex1
+// @field Joint +0xBC float[16] localMat0
+// @field Joint +0xFC float[16] localMat1
+// @field Joint +0x13C float[3] anchor0
+// @field Joint +0x148 float[3] anchor1
+// @field Joint +0x160 void limitParams
+// @field Joint +0x164 int32_t hasAngularLimit
+// @field Joint +0x170 float field_0x170
+// @field Joint +0x174 float angle
+// @field Joint +0x188 float angularVel
+
+extern const double mem_00993828;   // 0.5
+extern const uint32_t mem_0093C1A8; // 0xFF7FFFFF (-FLT_MAX)
+extern const uint32_t mem_0099D148; // 0x7F7FFFFF (+FLT_MAX)
+
+extern void ext_007CE490(int32_t row, void* self, const void* src);
+extern void ext_007DEB50(float* out, const float* a, const float* b);
+extern void ext_007FC4E0(const float* src, float* dst);
+extern void ext_006A6EA4(void);
+extern void ext_007CE390(void* self, int32_t arg);
+extern void ext_007CE5E0(void* self, int32_t arg_08, int32_t arg_0c, int32_t arg_10,
+                             int32_t arg_14, int32_t arg_18, int32_t arg_1c, int32_t arg_20,
+                             const void* src, int32_t arg_28, const float* a, const float* d,
+                             const float* b, const float* c, int32_t flag);
+extern void ext_007D5170(float* out, const float* mat);
+extern bool ext_007CE340(void* limitParams, void* constraint, const float* linearDir,
+                             const float* angularDir0, const int32_t* indices,
+                             const float* angularDir1, void** bodies, int32_t rowOffset,
+                             float* boundsArg);
+extern void ext_007CDC00(void* self_ptr, uint32_t count);
+
+static inline int32_t align4Index(int32_t idx) {
+    int32_t q = idx >> 2;
+    int32_t r = idx & 3;
+    return r + 4 * q;
+}
+
+void fn_007CF820(void* constraint, void* joint, const uint8_t* transforms, void** bodies, float* boundsArg) {
+    for (int32_t row = 0; row < 6; ++row) {
+        ext_007CE490(row, constraint, joint);
+    }
+
+    int32_t body0 = lift_field<int32_t>(joint, 0xB4);
+    int32_t body1 = lift_field<int32_t>(joint, 0xB8);
+
+    float matA[16];
+    float matB[16];
+
+    ext_007DEB50(matA,
+                 reinterpret_cast<const float*>(static_cast<const uint8_t*>(joint) + 0xBC),
+                 reinterpret_cast<const float*>(transforms + (body0 << 6)));
+
+    if (body1 != -1) {
+        ext_007DEB50(matB,
+                     reinterpret_cast<const float*>(static_cast<const uint8_t*>(joint) + 0xFC),
+                     reinterpret_cast<const float*>(transforms + (body1 << 6)));
+    } else {
+        ext_007FC4E0(reinterpret_cast<const float*>(static_cast<const uint8_t*>(joint) + 0xFC), matB);
+    }
+
+    int32_t pairIdx = lift_field<int32_t>(constraint, 0x5C);
+    int32_t* pairTable = lift_field<int32_t*>(constraint, 0x58);
+    pairTable[2 * pairIdx] = body0;
+    pairTable[2 * pairIdx + 1] = body1;
+
+    if (lift_field<int32_t>(joint, 0x164) != 0) {
+        float relVel[3];
+        if (body1 != -1) {
+            const float* v0 = reinterpret_cast<const float*>(static_cast<const uint8_t*>(bodies[body0]) + 0xC0);
+            const float* v1 = reinterpret_cast<const float*>(static_cast<const uint8_t*>(bodies[body1]) + 0xC0);
+            relVel[0] = v0[0] - v1[0];
+            relVel[1] = v0[1] - v1[1];
+            relVel[2] = v0[2] - v1[2];
+        } else {
+            const float* v0 = reinterpret_cast<const float*>(static_cast<const uint8_t*>(bodies[body0]) + 0xC0);
+            relVel[0] = v0[0];
+            relVel[1] = v0[1];
+            relVel[2] = v0[2];
+        }
+
+        float y = matA[8] * matB[4] + matA[9] * matB[5] + matA[10] * matB[6];
+        float x = matA[4] * matB[4] + matA[5] * matB[5] + matA[6] * matB[6];
+        lift_field<float>(joint, 0x174) = -static_cast<float>(std::atan2(static_cast<double>(y), static_cast<double>(x)));
+        lift_field<float>(joint, 0x188) = matA[0] * relVel[0] + matA[1] * relVel[1] + matA[2] * relVel[2];
+        ext_007CE390(static_cast<uint8_t*>(joint) + 0x160, 1);
+    } else {
+        lift_field<float>(joint, 0x170) = 0.0f;
+    }
+
+    ext_007CE5E0(constraint, 0, 0, 0, 0, 0, 0, 0, joint, 0,
+                 reinterpret_cast<const float*>(transforms + (body0 << 6) + 0x30),
+                 reinterpret_cast<const float*>(transforms + (body1 << 6) + 0x30),
+                 matA, matB, (body1 != -1) ? 1 : 0);
+
+    float quatA[4];
+    float quatB[4];
+    ext_007D5170(quatA, matA);
+    ext_007D5170(quatB, matB);
+
+    float qOuter[16];
+    for (int i = 0; i < 4; ++i) {
+        for (int j = 0; j < 4; ++j) {
+            qOuter[i * 4 + j] = quatA[i] * quatB[j];
+        }
+    }
+
+    double half = mem_00993828;
+    float errX = qOuter[1] - (qOuter[12] + qOuter[7]) + qOuter[6];
+    float errY = qOuter[5] - (qOuter[8] - qOuter[11]) + qOuter[2];
+
+    float t0 = static_cast<float>((qOuter[5] + (qOuter[8] - qOuter[11]) - qOuter[2]) * half);
+    float t1 = static_cast<float>((qOuter[9] - qOuter[14] + qOuter[0] - qOuter[4]) * half);
+    float t2 = static_cast<float>((qOuter[13] + qOuter[10] + qOuter[0] + qOuter[3]) * half);
+    float t3 = static_cast<float>((qOuter[12] + qOuter[7] + qOuter[6] + qOuter[1]) * half);
+    float t4 = static_cast<float>((-(qOuter[13] + qOuter[10]) + qOuter[0] - qOuter[3]) * half);
+    float t5 = static_cast<float>((-(qOuter[9] - qOuter[14]) - qOuter[4] + qOuter[0]) * half);
+
+    uint8_t* rowTable = lift_field<uint8_t*>(constraint, 0x00);
+    int32_t rowBase = lift_field<int32_t>(constraint, 0x04);
+    float* r3 = reinterpret_cast<float*>(rowTable + ((rowBase + 3) << 6));
+    float* r4 = reinterpret_cast<float*>(rowTable + ((rowBase + 4) << 6));
+
+    r3[0] = 0.0f;
+    r4[0] = 0.0f;
+
+    float* basePtr = reinterpret_cast<float*>(rowTable + (rowBase << 6));
+    basePtr[0xD0 / 4] = t0;
+    basePtr[0x110 / 4] = t3;
+    basePtr[0xC4 / 4] = 0.0f;
+    basePtr[0xD4 / 4] = t1;
+    basePtr[0x104 / 4] = 0.0f;
+    basePtr[0x114 / 4] = t4;
+    basePtr[0xC8 / 4] = 0.0f;
+    basePtr[0xD8 / 4] = t2;
+    basePtr[0x108 / 4] = 0.0f;
+    basePtr[0x118 / 4] = t5;
+
+    if (body1 != -1) {
+        basePtr[0xE0 / 4] = 0.0f;
+        basePtr[0xF0 / 4] = -t0;
+        basePtr[0x120 / 4] = 0.0f;
+        basePtr[0x130 / 4] = -t3;
+        basePtr[0xE4 / 4] = 0.0f;
+        basePtr[0xF4 / 4] = -t1;
+        basePtr[0x124 / 4] = 0.0f;
+        basePtr[0x134 / 4] = -t4;
+        basePtr[0xE8 / 4] = 0.0f;
+        basePtr[0xF8 / 4] = -t2;
+        basePtr[0x128 / 4] = 0.0f;
+        basePtr[0x138 / 4] = -t5;
+    }
+
+    float* rhsTable = lift_field<float*>(constraint, 0x28);
+    int32_t rhsIdx = lift_field<int32_t>(constraint, 0x2C);
+    rhsTable[align4Index(rhsIdx + 3)] = -errX;
+    rhsTable[align4Index(rhsIdx + 4)] = -errY;
+
+    float* loTable = lift_field<float*>(constraint, 0x34);
+    int32_t loIdx = lift_field<int32_t>(constraint, 0x38);
+    float* hiTable = lift_field<float*>(constraint, 0x40);
+    int32_t hiIdx = lift_field<int32_t>(constraint, 0x44);
+
+    float fltMin = *reinterpret_cast<const float*>(&mem_0093C1A8);
+    float fltMax = *reinterpret_cast<const float*>(&mem_0099D148);
+    loTable[align4Index(loIdx + 3)] = fltMin;
+    hiTable[align4Index(hiIdx + 3)] = fltMax;
+    loTable[align4Index(loIdx + 4)] = fltMin;
+    hiTable[align4Index(hiIdx + 4)] = fltMax;
+
+    float angularDir[3] = {matA[0], matA[1], matA[2]};
+    bool added = ext_007CE340(static_cast<uint8_t*>(joint) + 0x160,
+                              constraint,
+                              angularDir,
+                              matA,
+                              reinterpret_cast<const int32_t*>(static_cast<const uint8_t*>(joint) + 0xB4),
+                              matA,
+                              bodies,
+                              5,
+                              boundsArg);
+
+    ext_007CDC00(constraint, added ? 6u : 5u);
+}
+} // namespace lift_007CF820

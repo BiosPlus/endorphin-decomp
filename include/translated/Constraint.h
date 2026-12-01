@@ -10,18 +10,28 @@
 // Recovered field layout for Constraint:
 namespace lifted_layout {
 struct Constraint_Fields {
-    // +0x0   float*                   jacobian  (evidence: 0x007CE160)
-    // +0x4   int32_t                  jacobianOffset  (evidence: 0x007CE160)
+    // +0x0   float*                   jacobian  (evidence: 0x007CE160) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    rowTable  (evidence: 0x007CF820) // CONFLICT: multiple definitions at +0x0
+    // +0x4   int32_t                  jacobianOffset  (evidence: 0x007CE160) // CONFLICT: multiple definitions at +0x4
+    // +0x4   int32_t                  rowBase  (evidence: 0x007CF820) // CONFLICT: multiple definitions at +0x4
     // +0x1C  float*                   rhs  (evidence: 0x007CE160)
     // +0x20  int32_t                  rhsOffset  (evidence: 0x007CE160)
     // +0x28  float*                   errorRhs  (evidence: 0x007CE160) // CONFLICT: multiple definitions at +0x28
     // +0x28  float                    field_0x28  (evidence: 0x007CE060) // CONFLICT: multiple definitions at +0x28
-    // +0x2C  int32_t                  errorRhsOffset  (evidence: 0x007CE160)
-    // +0x34  float*                   lowerLimit  (evidence: 0x007CE160)
-    // +0x38  int32_t                  lowerLimitOffset  (evidence: 0x007CE160)
-    // +0x40  float*                   upperLimit  (evidence: 0x007CE160)
-    // +0x44  int32_t                  upperLimitOffset  (evidence: 0x007CE160)
+    // +0x28  float*                   rhsTable  (evidence: 0x007CF820) // CONFLICT: multiple definitions at +0x28
+    // +0x2C  int32_t                  errorRhsOffset  (evidence: 0x007CE160) // CONFLICT: multiple definitions at +0x2C
+    // +0x2C  int32_t                  rhsIndex  (evidence: 0x007CF820) // CONFLICT: multiple definitions at +0x2C
+    // +0x34  float*                   loTable  (evidence: 0x007CF820) // CONFLICT: multiple definitions at +0x34
+    // +0x34  float*                   lowerLimit  (evidence: 0x007CE160) // CONFLICT: multiple definitions at +0x34
+    // +0x38  int32_t                  loIndex  (evidence: 0x007CF820) // CONFLICT: multiple definitions at +0x38
+    // +0x38  int32_t                  lowerLimitOffset  (evidence: 0x007CE160) // CONFLICT: multiple definitions at +0x38
+    // +0x40  float*                   hiTable  (evidence: 0x007CF820) // CONFLICT: multiple definitions at +0x40
+    // +0x40  float*                   upperLimit  (evidence: 0x007CE160) // CONFLICT: multiple definitions at +0x40
+    // +0x44  int32_t                  hiIndex  (evidence: 0x007CF820) // CONFLICT: multiple definitions at +0x44
+    // +0x44  int32_t                  upperLimitOffset  (evidence: 0x007CE160) // CONFLICT: multiple definitions at +0x44
     // +0x54  float                    field_0x54  (evidence: 0x007CE060)
-    // +0x58  float                    field_0x58  (evidence: 0x007CE060)
+    // +0x58  int32_t*                 bodyPairTable  (evidence: 0x007CF820) // CONFLICT: multiple definitions at +0x58
+    // +0x58  float                    field_0x58  (evidence: 0x007CE060) // CONFLICT: multiple definitions at +0x58
+    // +0x5C  int32_t                  bodyPairIndex  (evidence: 0x007CF820)
 };
 } // namespace lifted_layout
