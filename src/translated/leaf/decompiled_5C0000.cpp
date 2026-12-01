@@ -6176,3 +6176,43 @@ void* fn_005CE560(void* self, void* parent) {
     return child;
 }
 } // namespace lift_005CE560
+
+// [0x005CE520] sub_005CE520 (55 bytes)
+namespace lift_005CE520 {
+// Known callee 0x005B5A10: Unknown::resetKindState_005B5A10 (Destroys the owned polymorphic object at +0x0C, selects kind 1 via replaceKindObject, clears float slots to 0 (+0x10 to 0.1f), resets the string at +0x28, and sets the flags at +0x04 and +0x44.)
+extern void __fastcall ext_005B5A10(void* self);
+// Callee 0x005CE4F0 (sub_005CE4F0, 44B): not yet lifted; thiscall with the subobject as `this`.
+extern void __fastcall ext_005CE4F0(void* self);
+extern int mem_00924EA8;
+extern int mem_0092C8C4;
+
+// @name Unknown::initSubobjects_005CE520
+// @class Unknown
+// @summary Clears the string at +0x08, resets the subobject at +0x24 via resetKindState, sets the float at +0x70 to 0.75, calls sub_005CE4F0 on the subobject at +0x74, zeroes the dword at +0xB0, and stores the address of +0x04 into +0x6C.
+// @field Unknown +0x08 std::string name08
+// @field Unknown +0x24 Unknown subobject24
+// @field Unknown +0x6C void* ptr6C
+// @field Unknown +0x70 float scale70
+// @field Unknown +0x74 uint8_t field_0x74
+// @field Unknown +0xB0 uint32_t value_b0
+void fn_005CE520(void* self) {
+    auto* base = static_cast<std::uint8_t*>(self);
+
+    // std::string::clear() on the string at +0x08, called through the import slot.
+    auto clearFn = *reinterpret_cast<void(__fastcall**)(void*, int)>(&mem_00924EA8);
+    clearFn(base + 0x08, 0);
+
+    // Reset the subobject at +0x24.
+    ext_005B5A10(base + 0x24);
+
+    // Store the constant 0.75f at +0x70.
+    *reinterpret_cast<float*>(base + 0x70) = *reinterpret_cast<const float*>(&mem_0092C8C4);
+
+    // Call sub_005CE4F0 on the subobject at +0x74.
+    ext_005CE4F0(base + 0x74);
+
+    // Zero the dword at +0xB0, then store the address of +0x04 into +0x6C.
+    *reinterpret_cast<std::uint32_t*>(base + 0xB0) = 0;
+    *reinterpret_cast<void**>(base + 0x6C) = base + 0x04;
+}
+} // namespace lift_005CE520
