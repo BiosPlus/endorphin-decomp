@@ -8886,3 +8886,135 @@ void __thiscall fn_004857A0(void* self) {
     if (vecA[2] != 0) ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(vecA[2])));
 }
 } // namespace lift_004857A0
+
+// [0x00485A10]
+namespace lift_00485A10 {
+// @name Unknown::dispatchElementTable_00485A10
+// @class Unknown
+// @summary Copies two pointer vectors from the embedded child object, dispatches each element through the vtable, then releases the temporaries and the owned object.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x04 void* owned
+// @field Unknown +0x10 void* child
+
+// Known callee 0x00481BB0: InitValueAndZeroTail (Stores the single stack argument at offset 0, zeroes the 4-byte slots at +0x08/+0x0C/+0x10, returns this.)
+void* __thiscall ext_00481BB0(void* self, uint32_t value);
+// Known callee 0x004A6970: PtrVector::PtrVector (Copy constructor for a 4-byte-element vector/container, allocating storage and copying elements via memmove_s.)
+void* __thiscall ext_004A6970(void* self, const void* other);
+// Known callee 0x00485080: sub_00485080 (Auto-lifted identical-shape clone of 0x00483800 (copyDynamicCastElements).)
+void __cdecl ext_00485080(void* dst, void* src);
+// Known callee 0x00484FB0: sub_00484FB0 (Auto-lifted identical-shape clone of 0x00483800 (copyDynamicCastElements).)
+void __cdecl ext_00484FB0(void* dst, void* src);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+void __cdecl ext_006A5C5C(void* ptr);
+
+extern uint32_t mem_00925134;
+extern uint32_t mem_00B40640;
+
+static inline void* u2p(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+static inline uint32_t p2u(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+// Calls slot `off` of the vtable stored at the first dword of `vtblObj`, passing `thisArg` as this.
+template <typename R, typename... A>
+static inline R vcall_at(void* thisArg, void* vtblObj, uint32_t off, A... args) {
+    uint32_t vt = lift_field<uint32_t>(vtblObj, 0);
+    uint32_t fn = lift_field<uint32_t>(u2p(vt), off);
+    using F = R(__thiscall*)(void*, A...);
+    return reinterpret_cast<F>(static_cast<uintptr_t>(fn))(thisArg, args...);
+}
+
+static inline void invalid_param_noinfo() {
+    reinterpret_cast<void(__cdecl*)()>(static_cast<uintptr_t>(mem_00925134))();
+}
+
+static inline void release_block(uint32_t p) {
+    if (p != 0) ext_006A5C5C(u2p(p));
+}
+
+void __thiscall fn_00485A10(void* self) {
+    uint8_t* s = reinterpret_cast<uint8_t*>(self);
+
+    uint32_t objA[5];
+    ext_00481BB0(objA, p2u(self));
+
+    // vecA = copy of child->GetSource()
+    void* srcA = vcall_at<void*>(s + 0x10, s + 0x10, 0x0C);
+    uint32_t vecA[3];
+    ext_004A6970(vecA, srcA);
+
+    uint32_t fr[4] = {0, 0, 0, 0};
+    uint32_t* vecB = fr + 1;
+    ext_00485080(vecA, fr);
+
+    vcall_at<void>(self, self, 0x00);
+
+    uint32_t p = vecB[0];
+    if (p > vecB[1]) invalid_param_noinfo();
+    uint32_t carry = vecB[1];
+
+    for (;;) {
+        if (vecB[1] > carry) invalid_param_noinfo();
+        const uint32_t stop = carry;
+        if (p == stop) break;
+        if (p >= vecB[2]) invalid_param_noinfo();
+
+        uint32_t E = lift_field<uint32_t>(u2p(p), 0);
+        uint32_t arg = lift_field<uint32_t>(u2p(E), 0x158) + 0x24;
+        vcall_at<void>(self, self, 0xE8, arg, static_cast<uint32_t>(1));
+
+        void* srcB = vcall_at<void*>(s + 0x10, s + 0x10, 0x0C);
+        uint32_t vecC[3];
+        ext_004A6970(vecC, srcB);
+
+        uint32_t fr2[4] = {0, 0, 0, 0};
+        uint32_t* vecD = fr2 + 1;
+        ext_00484FB0(vecC, fr2);
+
+        if (p >= vecB[2]) invalid_param_noinfo();
+
+        uint32_t embedded = E + 4;
+        if (vecD[0] == 0) invalid_param_noinfo();
+        if (vecD[1] == vecD[0]) invalid_param_noinfo();
+        uint32_t F = lift_field<uint32_t>(u2p(vecD[0]), 0);
+
+        uint32_t Y = mem_00B40640;
+        uint32_t src = vcall_at<uint32_t>(u2p(embedded), u2p(embedded), 0x14, Y);
+
+        uint32_t Y2 = mem_00B40640;
+        uint32_t dstEmbedded = F + 4;
+        uint32_t dst = vcall_at<uint32_t>(u2p(dstEmbedded), u2p(dstEmbedded), 0x0C, Y2);
+
+        std::memcpy(u2p(dst), u2p(src), 0x10 * sizeof(uint32_t));
+
+        if (p >= vecB[2]) invalid_param_noinfo();
+        uint32_t M = lift_field<uint32_t>(u2p(E), 0x20C);
+        uint32_t mEmbedded = M + 0x0C;
+        vcall_at<void>(u2p(mEmbedded), u2p(mEmbedded), 0x30, p2u(self), objA);
+
+        vcall_at<void>(self, self, 0x00);
+
+        release_block(vecD[0]);
+        vecD[0] = vecD[1] = vecD[2] = 0;
+        release_block(vecC[0]);
+        vecC[0] = vecC[1] = vecC[2] = 0;
+
+        if (p >= vecB[2]) invalid_param_noinfo();
+        carry = vecB[2];
+        p += 4;
+    }
+
+    uint32_t owned = lift_field<uint32_t>(self, 0x04);
+    if (owned != 0) {
+        vcall_at<void>(u2p(owned), u2p(owned), 0x04);
+    }
+
+    release_block(vecB[0]);
+    release_block(vecA[0]);
+    vecB[0] = vecB[1] = vecB[2] = 0;
+    vecA[0] = vecA[1] = vecA[2] = 0;
+}
+} // namespace lift_00485A10
