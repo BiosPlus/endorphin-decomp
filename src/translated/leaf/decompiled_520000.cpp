@@ -5526,3 +5526,121 @@ void __thiscall fn_00526E40(void* self, void* arg) {
     lift_field<uint8_t>(self, 0x40) = 1;
 }
 } // namespace lift_00526E40
+
+// [0x00529D70] sub_00529D70 (684 bytes)
+namespace lift_00529D70 {
+// @name loadBmpDib
+// @summary Loads a BMP file into a memory DIB buffer, handling endianness swapping and 8/24/32-bit pixel format conversion, throwing StringExceptionWithMember on error.
+
+extern int32_t ext_00528530();
+extern void* __thiscall ext_00403560(void* self, const void* src);
+extern void ext_006A6DD2(void* exc, const void* throwInfo);
+extern uint16_t ext_00528CC0(uint16_t val);
+extern uint32_t ext_00528CD0(uint32_t val);
+extern void ext_00528D00(void* data, int32_t count);
+extern void ext_00528D30(uint16_t* data, int32_t count);
+extern void* __cdecl ext_00529120(void* bitmap, uint8_t skipSwap);
+extern void* __cdecl ext_005290A0(void* bitmap, uint8_t skipSwap);
+extern void* __cdecl ext_00528EC0(void* src_dib, uint8_t keep_bgr);
+
+extern void (__thiscall *mem_00924FE4)(void* self, const char* cstr);
+extern void* (__thiscall *mem_00924ED0)(void* self, const char* cstr);
+extern void (__thiscall *mem_00924FF4)(void* self);
+extern void* (*mem_009252A8)(const char* filename, const char* mode);
+extern size_t (*mem_009252AC)(void* ptr, size_t size, size_t count, void* stream);
+extern int (*mem_00925264)(void* stream);
+extern void* (*mem_00925208)(size_t size);
+extern void (*mem_009251D8)(void* ptr);
+
+extern const char mem_009536D8[];
+extern const char mem_009536D4[];
+extern const char mem_009536C4[];
+extern const char mem_0095364C[];
+extern const char mem_009536A8[];
+extern const uint8_t mem_009534CC[];
+extern const uint8_t mem_009F2DD4[];
+
+void* __stdcall fn_00529D70(const char* path, uint8_t flag) {
+    int32_t swapEndian = ext_00528530();
+
+    alignas(8) uint8_t errMsgBuf[0x1c];
+    mem_00924FE4(errMsgBuf, mem_009536D8);
+
+    mem_00924ED0(errMsgBuf, path);
+
+    void* fp = mem_009252A8(path, mem_009536D4);
+    if (!fp) {
+        mem_00924ED0(errMsgBuf, mem_009536C4);
+        alignas(8) uint8_t exc[0x28];
+        ext_00403560(exc, errMsgBuf);
+        *reinterpret_cast<const void**>(exc) = mem_009534CC;
+        ext_006A6DD2(exc, mem_009F2DD4);
+    }
+
+    uint16_t bfType = 0;
+    uint32_t bfSize = 0;
+    uint16_t bfReserved1 = 0;
+    uint16_t bfReserved2 = 0;
+    uint32_t bfOffBits = 0;
+
+    mem_009252AC(&bfType, 2, 1, fp);
+    mem_009252AC(&bfSize, 4, 1, fp);
+    mem_009252AC(&bfReserved1, 2, 1, fp);
+    mem_009252AC(&bfReserved2, 2, 1, fp);
+    mem_009252AC(&bfOffBits, 4, 1, fp);
+
+    if (swapEndian == 1) {
+        bfType = ext_00528CC0(bfType);
+        bfSize = ext_00528CD0(bfSize);
+        bfReserved1 = ext_00528CC0(bfReserved1);
+        bfReserved2 = ext_00528CC0(bfReserved2);
+        bfOffBits = ext_00528CD0(bfOffBits);
+    }
+
+    uint32_t dibSize = bfSize - 0x0e;
+    if (dibSize == 0) {
+        alignas(8) uint8_t exc[0x28];
+        ext_00403560(exc, errMsgBuf);
+        *reinterpret_cast<const void**>(exc) = mem_009534CC;
+        ext_006A6DD2(exc, mem_009F2DD4);
+    }
+
+    void* dib = mem_00925208(dibSize);
+    if (!dib) {
+        mem_009251D8(nullptr);
+        mem_00924ED0(errMsgBuf, mem_0095364C);
+        alignas(8) uint8_t exc[0x28];
+        ext_00403560(exc, errMsgBuf);
+        *reinterpret_cast<const void**>(exc) = mem_009534CC;
+        ext_006A6DD2(exc, mem_009F2DD4);
+    }
+
+    if (mem_009252AC(dib, dibSize, 1, fp) == 0) {
+        mem_009251D8(dib);
+        mem_00924ED0(errMsgBuf, mem_009536A8);
+        alignas(8) uint8_t exc[0x28];
+        ext_00403560(exc, errMsgBuf);
+        *reinterpret_cast<const void**>(exc) = mem_009534CC;
+        ext_006A6DD2(exc, mem_009F2DD4);
+    }
+
+    if (swapEndian == 1) {
+        ext_00528D00(dib, 3);
+        ext_00528D30(reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(dib) + 0x0c), 2);
+        ext_00528D00(reinterpret_cast<uint8_t*>(dib) + 0x10, 6);
+    }
+
+    uint16_t bpp = *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(dib) + 0x0e);
+    if (bpp == 8) {
+        dib = ext_00528EC0(dib, flag);
+    } else if (bpp == 0x18) {
+        ext_005290A0(dib, flag);
+    } else if (bpp == 0x20) {
+        ext_00529120(dib, flag);
+    }
+
+    mem_00925264(fp);
+    mem_00924FF4(errMsgBuf);
+    return dib;
+}
+} // namespace lift_00529D70
