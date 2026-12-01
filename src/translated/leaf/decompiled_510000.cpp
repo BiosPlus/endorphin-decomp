@@ -5333,3 +5333,97 @@ void __thiscall fn_0051E940(void* self) {
     }
 }
 } // namespace lift_0051E940
+
+// [0x0051BC00]
+namespace lift_0051BC00 {
+// @name Vector20::_Insert_n
+// @class Vector20
+// @summary Inserts count copies of a 20-byte (5-float) element into a std::vector at the given iterator position.
+// @field Vector20 +0x04 Elem20* _Myfirst
+// @field Vector20 +0x08 Elem20* _Mylast
+// @field Vector20 +0x0C Elem20* _Myend
+
+
+struct Elem20 {
+    float f0;
+    float f1;
+    float f2;
+    float f3;
+    float f4;
+};
+
+extern void ext_00405FB0(void* self);
+extern int32_t __thiscall ext_00553E40(void* self);
+extern void* ext_006226A0(uint32_t count);
+extern Elem20* ext_00489DC0(const Elem20* src_begin, const Elem20* src_end, Elem20* dst);
+extern Elem20* __thiscall ext_0051AF30(void* self, Elem20* dst, uint32_t count, const Elem20* val);
+extern void ext_006A5C5C(void* ptr);
+extern void ext_006A6DD2(void);
+extern Elem20* __thiscall ext_0048A9C0(void* self, const Elem20* first, const Elem20* last, Elem20* out);
+extern void ext_00519E10(float* begin, float* end, const float* src);
+extern Elem20* ext_0051AE60(Elem20* begin, Elem20* end, Elem20* value);
+
+void __thiscall fn_0051BC00(void* self, void* /*iter_cont*/, Elem20* where_ptr, uint32_t count, const Elem20* val_ptr) {
+    Elem20 val = *val_ptr;
+    Elem20* first = lift_field<Elem20*>(self, 0x04);
+    uint32_t cap = (first == nullptr) ? 0u : static_cast<uint32_t>(lift_field<Elem20*>(self, 0x0C) - first);
+
+    if (count == 0) {
+        return;
+    }
+
+    uint32_t size = (first == nullptr) ? 0u : static_cast<uint32_t>(lift_field<Elem20*>(self, 0x08) - first);
+    if (0x0CCCCCCCu - size < count) {
+        ext_00405FB0(self);
+    }
+
+    size = (first == nullptr) ? 0u : static_cast<uint32_t>(lift_field<Elem20*>(self, 0x08) - first);
+    if (cap < size + count) {
+        uint32_t half_cap = cap >> 1;
+        uint32_t new_cap = (0x0CCCCCCCu - half_cap < cap) ? 0u : (cap + half_cap);
+        size = (first == nullptr) ? 0u : static_cast<uint32_t>(lift_field<Elem20*>(self, 0x08) - first);
+        if (new_cap < size + count) {
+            new_cap = static_cast<uint32_t>(ext_00553E40(self)) + count;
+        }
+
+        Elem20* new_buf = static_cast<Elem20*>(ext_006226A0(new_cap));
+        try {
+            Elem20* cur_first = lift_field<Elem20*>(self, 0x04);
+            Elem20* ptr = ext_00489DC0(cur_first, where_ptr, new_buf);
+            ptr = ext_0051AF30(self, ptr, count, &val);
+            ext_00489DC0(where_ptr, lift_field<Elem20*>(self, 0x08), ptr);
+        } catch (...) {
+            ext_006A5C5C(new_buf);
+            ext_006A6DD2();
+        }
+
+        Elem20* old_first = lift_field<Elem20*>(self, 0x04);
+        uint32_t old_size = (old_first == nullptr) ? 0u : static_cast<uint32_t>(lift_field<Elem20*>(self, 0x08) - old_first);
+        uint32_t new_size = count + old_size;
+        if (old_first != nullptr) {
+            ext_006A5C5C(old_first);
+        }
+
+        lift_field<Elem20*>(self, 0x0C) = new_buf + new_cap;
+        lift_field<Elem20*>(self, 0x08) = new_buf + new_size;
+        lift_field<Elem20*>(self, 0x04) = new_buf;
+    } else {
+        Elem20* last = lift_field<Elem20*>(self, 0x08);
+        uint32_t tail_count = static_cast<uint32_t>(last - where_ptr);
+        if (tail_count < count) {
+            ext_0048A9C0(self, where_ptr, last, where_ptr + count);
+            Elem20* cur_last = lift_field<Elem20*>(self, 0x08);
+            uint32_t cur_tail = static_cast<uint32_t>(cur_last - where_ptr);
+            ext_0051AF30(self, cur_last, count - cur_tail, &val);
+            lift_field<Elem20*>(self, 0x08) = lift_field<Elem20*>(self, 0x08) + count;
+            ext_00519E10(reinterpret_cast<float*>(where_ptr), reinterpret_cast<float*>(lift_field<Elem20*>(self, 0x08) - count), &val.f0);
+        } else {
+            Elem20* old_end = last;
+            Elem20* split = last - count;
+            lift_field<Elem20*>(self, 0x08) = ext_0048A9C0(self, split, last, last);
+            ext_0051AE60(where_ptr, split, old_end);
+            ext_00519E10(reinterpret_cast<float*>(where_ptr), reinterpret_cast<float*>(where_ptr + count), &val.f0);
+        }
+    }
+}
+} // namespace lift_0051BC00

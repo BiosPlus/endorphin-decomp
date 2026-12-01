@@ -8,12 +8,15 @@
 // Recovered field layout for Vector20:
 namespace lifted_layout {
 struct Vector20_Fields {
+    // +0x4   Elem20*                  _Myfirst  (evidence: 0x0051BC00) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 begin  (evidence: 0x005774B0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 first  (evidence: 0x0057FD60) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t*                 first  (evidence: 0x0051C4F0) // CONFLICT: multiple definitions at +0x4
+    // +0x8   Elem20*                  _Mylast  (evidence: 0x0051BC00) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 end  (evidence: 0x005774B0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 last  (evidence: 0x0057FD60) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t*                 last  (evidence: 0x0051C4F0) // CONFLICT: multiple definitions at +0x8
-    // +0xC   uint32_t                 end  (evidence: 0x0057FD60)
+    // +0xC   Elem20*                  _Myend  (evidence: 0x0051BC00) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint32_t                 end  (evidence: 0x0057FD60) // CONFLICT: multiple definitions at +0xC
 };
 } // namespace lifted_layout
