@@ -10672,3 +10672,28 @@ void fn_007B2530(void* list) {
     ext_007B2E50(list, node);
 }
 } // namespace lift_007B2530
+
+// [0x007B2BD0]
+namespace lift_007B2BD0 {
+extern void ext_007B2C20(void** slot);
+extern void* ext_007B3380(void* chunk);
+extern char* ext_007B2480(const char* src);
+extern void ext_007B2E50(void* list, void* node);
+
+// @name add3dsChunk0x80F0
+// @summary Sets chunk ID 0x80F0 on a 3DS chunk, allocates its data buffer, duplicates the name string into it, and inserts it into a sorted list.
+void fn_007B2BD0(void* list, void* chunk) {
+    if (!chunk) {
+        return;
+    }
+
+    ext_007B2C20(&chunk);
+    *reinterpret_cast<uint32_t*>(chunk) = 0x80F0;
+
+    void* data = ext_007B3380(chunk);
+    char* dup = ext_007B2480(reinterpret_cast<const char*>(chunk));
+    *reinterpret_cast<char**>(data) = dup;
+
+    ext_007B2E50(list, chunk);
+}
+} // namespace lift_007B2BD0
