@@ -12665,3 +12665,134 @@ void __thiscall fn_0043A060(void* self) {
     ext_0041FC70(local_obj);
 }
 } // namespace lift_0043A060
+
+// [0x0043A630] sub_0043A630 (394 bytes)
+namespace lift_0043A630 {
+// Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
+extern void* ext_00594000(void);
+// Callee 0x006AD940: sub_006AD940 (4B). Takes object in ecx, returns object in eax.
+extern void* ext_006AD940(void* self);
+// Known callee 0x00492550: IsStateOneWithNonZeroField8 (Returns 1 if the dword at self+0x00 equals 1 and the dword at self+0x08 is nonzero, else 0.)
+extern int ext_00492550(void* self);
+// Known callee 0x00673C20: sub_00673C20 (Auto-lifted identical-shape clone of 0x00667030 (advanceCursorSkipFlagged).)
+extern void ext_00673C20(void* self);
+// Known callee 0x00465B40: sub_00465B40 (Auto-lifted identical-shape clone of 0x00430330 (sub_00430330).)
+extern void* ext_00465B40(void);
+// Known callee 0x00492520: fn_00492520 (select field by selector: 0 -> +0x0C, 1 -> +0x10, else 0) (Returns one of two 32-bit fields of self based on a selector argument; returns 0 for other selectors.)
+extern int32_t ext_00492520(void* self, int32_t selector);
+// Known callee 0x004303B0: sub_004303B0 (Auto-lifted identical-shape clone of 0x004E9D70 (Unknown::DispatchIndex5ToSelector).)
+extern void ext_004303B0(void* self);
+// Known callee 0x004303D0: sub_004303D0 (Auto-lifted identical-shape clone of 0x004E9D70 (Unknown::DispatchIndex5ToSelector).)
+extern void ext_004303D0(void* self);
+// Callee 0x00584C00: sub_00584C00 (4B-stub callee taking this=esi+4, returns bool in al).
+extern int ext_00584C00(void* self);
+// Known callee 0x00465B30: get_global_field_0x58 (Calls ext_004658C0 and returns the int32_t field at offset +0x58.)
+extern void* ext_00465B30(void);
+// Known callee 0x004684D0: Unknown::notifyAndDispatch_004684D0 (If obj is non-null, dispatches 8 notifications to the child at obj+4, then invokes vtable slots 0 and 1 on self.)
+extern void ext_004684D0(void* self, void* obj);
+// Known callee 0x005A6300: Vector::insertUnique (Searches for *target in the vector [begin, end) and inserts it at end if not already present.)
+extern void ext_005A6300(void* self, const uint32_t* target);
+// Known callee 0x00468180: sub_00468180 (Returns global int32 value from mem_00AD7CD8.)
+extern void* ext_00468180(void);
+// Known callee 0x00469000: Unknown::forwardSelectionPair_00469000 (Forwards a pointer and a DWORD to dispatchSelectionPair_004AEC10, passing the child at +0x2c as self and the DWORD at +0x60 as the first argument.)
+extern void ext_00469000(void* self, const void* a, uint32_t b);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(uint32_t arg);
+// IAT slot holding _invalid_parameter_noinfo (called through the slot pointer).
+extern int mem_00925134;
+
+static inline void* addr_to_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+static inline uint32_t ptr_to_addr(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+// @name Unknown::dispatchCursorSelection_0043A630
+// @class Unknown
+// @summary Walks a cursor over a child list (or inserts a key into a local vector), then dispatches notifications on self based on selector state.
+// @field Unknown +0x1C uint32_t field_0x1c
+// @field Unknown +0x24 int32_t field_0x24
+// @field Unknown +0x26C uint32_t field_0x26c
+// @field Unknown +0x28 uint32_t field_0x28
+void fn_0043A630(void* self, int32_t arg) {
+    // frame[0]: cursor node (or vector header); frame[1..3]: cursor value / vector begin, end, cap.
+    uint32_t frame[4] = {};
+
+    int32_t esi = arg - 0x81D3;
+    void* g = ext_00594000();
+    void* obj = ext_006AD940(addr_to_ptr(lift_field<uint32_t>(g, 0x26C)));
+
+    if ((ext_00492550(obj) & 0xFF) == 0) {
+        esi -= 1;
+    }
+
+    void* g2 = ext_00594000();
+    void* holder = addr_to_ptr(lift_field<uint32_t>(g2, 0x26C));
+
+    uint32_t edi = 0;
+    if (esi < 0) {
+        esi = lift_field<int32_t>(holder, 0x24);
+    } else {
+        uint32_t val = lift_field<uint32_t>(addr_to_ptr(lift_field<uint32_t>(holder, 0x1C)), 0);
+        frame[0] = ptr_to_addr(holder) + 0x18;
+        frame[1] = val;
+        if (esi > 0) {
+            do {
+                ext_00673C20(frame);
+            } while (--esi != 0);
+        }
+        edi = frame[0];
+        uint32_t ebx = frame[1];
+
+        if (edi == 0) {
+            // _invalid_parameter_noinfo (IAT slot; does not return)
+            reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+        }
+        if (ebx == lift_field<uint32_t>(addr_to_ptr(edi), 4)) {
+            reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+        }
+        esi = static_cast<int32_t>(lift_field<uint32_t>(addr_to_ptr(ebx), 0x28));
+    }
+    edi = 0;
+
+    if (esi == 0) {
+        return;
+    }
+
+    if ((ext_00492550(obj) & 0xFF) != 0) {
+        void* o = ext_00465B40();
+        uint32_t vtbl = lift_field<uint32_t>(o, 0);
+        uint32_t slot = lift_field<uint32_t>(addr_to_ptr(vtbl), 0xD4);
+        reinterpret_cast<void (*)(void*)>(static_cast<uintptr_t>(slot))(o);
+
+        if (esi == ext_00492520(obj, 0)) {
+            ext_004303B0(self);
+        } else if (esi == ext_00492520(obj, 1)) {
+            ext_004303D0(self);
+        }
+
+        uint32_t child = static_cast<uint32_t>(esi) + 4;
+        if ((ext_00584C00(addr_to_ptr(child)) & 0xFF) != 0) {
+            return;
+        }
+        ext_004684D0(ext_00465B30(), addr_to_ptr(static_cast<uint32_t>(esi)));
+        return;
+    }
+
+    // Not-state path: insert esi+4 into the local vector, then forward it.
+    frame[1] = 0;
+    frame[2] = 0;
+    frame[3] = 0;
+    esi += 4;
+    uint32_t target = static_cast<uint32_t>(esi);
+    ext_005A6300(frame, &target);
+    ext_00469000(ext_00468180(), frame, 0);
+
+    uint32_t first = frame[1];
+    if (first != 0) {
+        ext_006A5C5C(first);
+    }
+}
+} // namespace lift_0043A630
