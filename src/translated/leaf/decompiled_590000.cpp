@@ -6559,3 +6559,61 @@ void fn_00596CA0(void* self) {
     lift_field<uintptr_t>(self, 0x10) = result;
 }
 } // namespace lift_00596CA0
+
+// [0x00598970]
+namespace lift_00598970 {
+extern void __thiscall ext_00596CA0(void* self);
+extern void __thiscall ext_0049E580(void* self, void* arg1, uint32_t arg2);
+extern void __cdecl ext_006829D0(uint32_t val);
+extern uintptr_t __thiscall ext_00493E80(void* self);
+extern void __thiscall ext_00594020(void* self, int32_t value);
+extern void* mem_00925134;
+
+// @name Unknown::finalizeAndBuild_00598970
+// @class Unknown
+// @summary Processes ranges, registers vector elements, invokes vtable callbacks, and raises state to 3.
+// @field Unknown +0x10 void* field_0x10
+// @field Unknown +0xf8 uintptr_t field_0xf8
+// @field Unknown +0xfc uint8_t field_0xfc
+// @field Unknown +0x258 uint8_t field_0x258
+// @field Unknown +0x29c uintptr_t* field_0x29c
+// @field Unknown +0x2a0 uintptr_t* field_0x2a0
+// @field Unknown +0x300 uintptr_t* field_0x300
+// @field Unknown +0x304 uintptr_t* field_0x304
+void __thiscall fn_00598970(void* self) {
+    ext_00596CA0(self);
+
+    auto* base = static_cast<uint8_t*>(self);
+    auto* vec1_begin = lift_field<uintptr_t*>(self, 0x29c);
+    auto* vec1_end = lift_field<uintptr_t*>(self, 0x2a0);
+    if (vec1_begin > vec1_end) {
+        reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+    }
+    for (uintptr_t* it = vec1_begin; it != vec1_end; ++it) {
+        ext_0049E580(reinterpret_cast<void*>(*it), base + 0xfc, 0);
+    }
+
+    ext_006829D0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0xfc)));
+
+    auto* vec2_begin = lift_field<uintptr_t*>(self, 0x300);
+    auto* vec2_end = lift_field<uintptr_t*>(self, 0x304);
+    for (uintptr_t* it = vec2_begin; it != vec2_end; ++it) {
+        void* obj = reinterpret_cast<void*>(*it);
+        auto** vtable = *reinterpret_cast<void***>(obj);
+        using Fn0 = void(__thiscall*)(void*);
+        reinterpret_cast<Fn0>(vtable[0])(obj);
+    }
+
+    uintptr_t f8 = lift_field<uintptr_t>(self, 0xf8);
+    uintptr_t arg = f8 ? (f8 + 4) : 0;
+
+    uintptr_t res = ext_00493E80(base + 0x258);
+
+    void* obj10 = lift_field<void*>(self, 0x10);
+    auto** vtable10 = *reinterpret_cast<void***>(obj10);
+    using Fn3 = void(__thiscall*)(void*, uintptr_t, uintptr_t);
+    reinterpret_cast<Fn3>(vtable10[3])(obj10, res, arg);
+
+    ext_00594020(self, 3);
+}
+} // namespace lift_00598970
