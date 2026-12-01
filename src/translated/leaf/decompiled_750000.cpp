@@ -1846,3 +1846,67 @@ bool fn_0075FD20(void* self, void* arg) {
     return true;
 }
 } // namespace lift_0075FD20
+
+// [0x00759A30] sub_00759A30 (288 bytes)
+namespace lift_00759A30 {
+extern int32_t ext_006BC600(void* self);
+extern void* ext_006BC610(void* self, int32_t index);
+extern void ext_007275F0(void* self, const char* s);
+extern void* ext_006BADB0(void* self);
+extern void* ext_006B9D80(void* self, const char* s);
+extern void ext_0072FD70(void* self, void* temp);
+extern void ext_00728410(void* self);
+extern void ext_00724BF0(void* self, const char* arg, void* temp);
+extern void ext_00759B50(void* self, void* arg1);
+extern void ext_007284D0(void* self);
+extern void ext_007283B0(void* self);
+
+extern const char mem_00AAD3FC[];
+extern const char mem_00AAD3EC[];
+extern const char mem_00AA8E24[];
+extern const char mem_00AAD7E0[];
+
+// @name Unknown::emitPreparedEntries_00759A30
+// @class Unknown
+// @summary Iterates over entries from arg, serializes each entry's name and metadata through this+0xAC+4, dispatches appendPrepareAndRemove, and runs conditional refreshes.
+// @field Unknown +0xAC void* field_0xAC
+int32_t fn_00759A30(void* self, void* arg) {
+    const int32_t count = ext_006BC600(arg);
+    if (count == 0) {
+        return 0;
+    }
+
+    auto subp = [self]() -> void* {
+        return static_cast<uint8_t*>(*reinterpret_cast<void**>(static_cast<uint8_t*>(self) + 0xAC)) + 4;
+    };
+
+    for (int32_t i = 0; i < count; ++i) {
+        ext_007275F0(subp(), mem_00AAD3FC);
+
+        void* obj1 = ext_006BC610(arg, i);
+        void* str = ext_006BADB0(obj1);
+
+        alignas(8) uint8_t temp1[0x4C];
+        ext_006B9D80(temp1, static_cast<const char*>(str));
+        ext_0072FD70(subp(), temp1);
+        ext_00728410(subp());
+
+        alignas(8) uint8_t temp2[0x4C];
+        ext_006B9D80(temp2, mem_00AAD3EC);
+        ext_00724BF0(subp(), mem_00AA8E24, temp2);
+
+        ext_007275F0(subp(), mem_00AAD7E0);
+        ext_00728410(subp());
+
+        void* obj2 = ext_006BC610(arg, i);
+        ext_00759B50(self, obj2);
+
+        ext_007284D0(subp());
+        ext_007283B0(subp());
+        ext_007284D0(subp());
+        ext_007283B0(subp());
+    }
+
+    return 1;
+}
+} // namespace lift_00759A30
