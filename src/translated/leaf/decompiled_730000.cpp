@@ -4200,3 +4200,249 @@ bool __thiscall fn_0073AAB0(void* self, void* target) {
     return true;
 }
 } // namespace lift_0073AAB0
+
+// [0x0073A4B0]
+namespace lift_0073A4B0 {
+// @name sub_0073A4B0
+// @summary Initializes or updates two sub-objects on a target looked up from arg0/arg1 using properties read from this->field_0xAC.
+// @field Unknown +0xAC void* field_0xAC
+// @field Unknown +0x1B8 int32_t field_0x1B8
+// @field Unknown +0x1C8 uint32_t* field_0x1C8
+
+void* __thiscall ext_006FDF70(void* self, uint32_t arg1);
+int32_t __fastcall ext_00715550(void* self);
+void* __cdecl ext_006A5C62(uint32_t size);
+void* __thiscall ext_006FCD50(void* self);
+void __thiscall ext_006EF800(void* self, void* value);
+uint32_t __thiscall ext_00726B40(void* self, uint32_t key, uint32_t defaultValue);
+int32_t __fastcall ext_006D81F0(void* self);
+bool __thiscall ext_00726770(void* self, uint32_t key);
+int32_t __thiscall ext_00726AE0(void* self);
+void __thiscall ext_00726840(void* self);
+void __thiscall ext_00784620(void* self, uint32_t arg);
+uint32_t __thiscall ext_007846D0(void* self, uint32_t key, int32_t* outIndex);
+int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+int32_t __thiscall ext_00784650(void* self, uint32_t value, uint32_t unused);
+int32_t __thiscall ext_00784750(void* self, int32_t idx, uint32_t* outKey);
+void __thiscall ext_00784640(void* self);
+void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+void __thiscall ext_006FC9D0(void* self, void* value);
+void* __thiscall ext_0077FAB0(void* self);
+double __thiscall ext_00726BE0(void* self);
+uint32_t __thiscall ext_006D23F0(void* self, uint32_t index);
+void* __thiscall ext_0077FAC0(void* self, void* arg1);
+int32_t __thiscall ext_006D89D0(void* self, uint32_t w0, uint32_t w1, uint32_t w2, uint32_t w3);
+void __cdecl ext_006D80A0(void);
+
+namespace {
+
+struct PairBuffer16 {
+    uint32_t words[4];
+};
+
+static inline void* getPropReader(void* self) {
+    return reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+}
+
+static inline int32_t callVtable0(void* obj) {
+    using Fn = int32_t(__thiscall*)(void*);
+    auto* vtbl = *reinterpret_cast<void***>(obj);
+    return reinterpret_cast<Fn>(vtbl[0])(obj);
+}
+
+}  // namespace
+
+extern bool __thiscall fn_0073A4B0(void* self, void* arg0, uint32_t arg1) {
+    void* ebp = ext_006FDF70(arg0, arg1);
+    uint8_t* edi = reinterpret_cast<uint8_t*>(ext_00715550(ebp));
+    if (edi == nullptr) {
+        edi = reinterpret_cast<uint8_t*>(ext_006A5C62(0x48));
+        if (edi != nullptr) {
+            ext_006FCD50(edi);
+            lift_field<uint32_t>(edi, 0x40) = 0;
+            lift_field<uint32_t>(edi, 0x38) = 0;
+            lift_field<uint32_t>(edi, 0x04) = 2;
+            lift_field<uint32_t>(edi, 0x44) = 0x3FF00000;
+        }
+        ext_006EF800(ebp, edi);
+    }
+
+    uint8_t result = 1;
+    uint32_t mode = ext_00726B40(getPropReader(self), 0x00AADD14u, 0);
+    lift_field<uint32_t>(edi, 0x00) = 0;
+    lift_field<uint32_t>(edi, 0x04) = 2;
+
+    if (mode == 0) {
+        lift_field<uint32_t>(edi, 0x00) = 0;
+    } else if (mode == 2) {
+        lift_field<uint32_t>(edi, 0x00) = 4;
+    } else if (mode == 6) {
+        if (callVtable0(arg0) == 4) {
+            lift_field<uint32_t>(edi, 0x00) = 3;
+        } else {
+            result = 0;
+        }
+    } else {
+        result = 0;
+    }
+
+    lift_field<uint32_t>(edi, 0x38) = ext_00726B40(getPropReader(self), 0x00AADD00u, 2);
+
+    if (lift_field<uint32_t>(edi, 0x00) == 3) {
+        int32_t count = ext_006D81F0(arg0);
+        if (count != 0) {
+            if (ext_00726770(getPropReader(self), 0x00AADCF0u)) {
+                ext_00726AE0(getPropReader(self));
+                ext_00726840(getPropReader(self));
+            }
+            if (ext_00726770(getPropReader(self), 0x00AADC60u)) {
+                uint8_t table[0x14];
+                ext_00784620(table, 0x14);
+                uint8_t* ebx = edi + 0x20;
+                for (int32_t rem = count; rem != 0; --rem) {
+                    int32_t key = ext_00726AE0(getPropReader(self));
+                    int32_t foundIdx = 0;
+                    ext_007846D0(table, static_cast<uint32_t>(key), &foundIdx);
+                    uint32_t val = 0;
+                    if (foundIdx == -1) {
+                        uint32_t* arr = lift_field<uint32_t*>(self, 0x1C8);
+                        uint32_t elem = arr[key];
+                        int32_t insertIdx = lift_field<int32_t>(edi + 0x08, 0x00);
+                        val = static_cast<uint32_t>(ext_006D2170(edi + 0x08, insertIdx, &elem));
+                        ext_00784650(table, static_cast<uint32_t>(key), val);
+                    } else {
+                        val = static_cast<uint32_t>(ext_00784750(table, foundIdx, nullptr));
+                    }
+                    int32_t idx2 = lift_field<int32_t>(ebx, 0x00);
+                    ext_006D2170(ebx, idx2, &val);
+                    int32_t cnt2 = lift_field<int32_t>(ebx, 0x00);
+                    int32_t* buf2 = lift_field<int32_t*>(ebx, 0x10);
+                    if (buf2[cnt2 - 1] >= count) {
+                        result = 0;
+                        buf2[cnt2 - 1] = 0;
+                    }
+                }
+                ext_00726840(getPropReader(self));
+                ext_00784640(table);
+            }
+        }
+    } else {
+        int32_t idx = static_cast<int32_t>(ext_00726B40(getPropReader(self), 0x00AADC60u, 0));
+        if (idx >= 0 && idx < lift_field<int32_t>(self, 0x1B8)) {
+            uint32_t* arr = lift_field<uint32_t*>(self, 0x1C8);
+            uint32_t elem = arr[idx];
+            int32_t insertIdx = lift_field<int32_t>(edi + 0x08, 0x00);
+            uint32_t outVal = static_cast<uint32_t>(ext_006D2170(edi + 0x08, insertIdx, &elem));
+            uint8_t* ebx = edi + 0x20;
+            int32_t idx2 = lift_field<int32_t>(ebx, 0x00);
+            ext_006D2170(ebx, idx2, &outVal);
+        }
+    }
+
+    uint32_t mode2 = ext_00726B40(getPropReader(self), 0x00AADCE8u, 0);
+    if (mode2 == 0) {
+        return result != 0;
+    }
+
+    uint8_t* obj2 = reinterpret_cast<uint8_t*>(ext_006A5C62(0x38));
+    if (obj2 != nullptr) {
+        lift_field<uint32_t>(obj2, 0x00) = 0;
+        lift_field<uint32_t>(obj2, 0x04) = 0;
+        uint8_t* sub1 = obj2 + 0x08;
+        ext_006D2130(sub1, 0x10, 0x10);
+        lift_field<void*>(sub1, 0x14) = sub1 + 0x10;
+        uint8_t* sub2 = obj2 + 0x20;
+        ext_006D2130(sub2, 0x10, 0x04);
+        lift_field<void*>(sub2, 0x14) = sub2 + 0x10;
+    }
+    ext_006FC9D0(ebp, obj2);
+
+    lift_field<uint32_t>(obj2, 0x00) = 0;
+    lift_field<uint32_t>(obj2, 0x04) = 0;
+    switch (mode2) {
+        case 3:
+            lift_field<uint32_t>(obj2, 0x00) = 1;
+            lift_field<uint32_t>(obj2, 0x04) = 0;
+            break;
+        case 4:
+            lift_field<uint32_t>(obj2, 0x00) = 1;
+            lift_field<uint32_t>(obj2, 0x04) = 2;
+            break;
+        case 7:
+            if (callVtable0(arg0) == 4) {
+                lift_field<uint32_t>(obj2, 0x00) = 2;
+                lift_field<uint32_t>(obj2, 0x04) = 0;
+            } else {
+                result = 0;
+            }
+            break;
+        case 8:
+            if (callVtable0(arg0) == 4) {
+                lift_field<uint32_t>(obj2, 0x00) = 2;
+                lift_field<uint32_t>(obj2, 0x04) = 2;
+            } else {
+                result = 0;
+            }
+            break;
+        default:
+            result = 0;
+            break;
+    }
+
+    if (lift_field<uint32_t>(obj2, 0x00) == 0) {
+        return result != 0;
+    }
+
+    uint32_t pairCount = ext_00726B40(getPropReader(self), 0x00AADCE0u, 0);
+    if (pairCount != 0 && ext_00726770(getPropReader(self), 0x00AABBC0u)) {
+        uint8_t* sub1 = obj2 + 0x08;
+        uint32_t rem = pairCount;
+        do {
+            uint8_t tmp[0x10];
+            ext_0077FAB0(tmp);
+            double d0 = ext_00726BE0(getPropReader(self));
+            *reinterpret_cast<double*>(ext_006D23F0(tmp, 0)) = d0;
+            double d1 = ext_00726BE0(getPropReader(self));
+            *reinterpret_cast<double*>(ext_006D23F0(tmp, 1)) = d1;
+            PairBuffer16 copied;
+            ext_0077FAC0(&copied, tmp);
+            ext_006D89D0(sub1, copied.words[0], copied.words[1], copied.words[2], copied.words[3]);
+            ext_006D80A0();
+            --rem;
+        } while (rem != 0);
+        ext_00726840(getPropReader(self));
+    }
+
+    if (lift_field<uint32_t>(obj2, 0x04) == 2) {
+        uint32_t count2 = (lift_field<uint32_t>(obj2, 0x00) == 1)
+                              ? lift_field<uint32_t>(arg0, 0x28)
+                              : lift_field<uint32_t>(arg0, 0x1DC);
+        if (count2 != 0) {
+            if (ext_00726770(getPropReader(self), 0x00AADCD4u)) {
+                ext_00726AE0(getPropReader(self));
+                ext_00726840(getPropReader(self));
+            }
+            if (ext_00726770(getPropReader(self), 0x00AADCCCu)) {
+                uint8_t* sub2 = obj2 + 0x20;
+                int32_t limit = lift_field<int32_t>(obj2, 0x08);
+                uint32_t rem = count2;
+                do {
+                    int32_t v = ext_00726AE0(getPropReader(self));
+                    int32_t idx2 = lift_field<int32_t>(sub2, 0x00);
+                    ext_006D2170(sub2, idx2, &v);
+                    int32_t cnt2 = lift_field<int32_t>(sub2, 0x00);
+                    int32_t* buf2 = lift_field<int32_t*>(sub2, 0x10);
+                    if (buf2[cnt2 - 1] >= limit) {
+                        buf2[cnt2 - 1] = 0;
+                        result = 0;
+                    }
+                    --rem;
+                } while (rem != 0);
+                ext_00726840(getPropReader(self));
+            }
+        }
+    }
+
+    return result != 0;
+}
+} // namespace lift_0073A4B0
