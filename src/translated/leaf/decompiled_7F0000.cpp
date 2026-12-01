@@ -5213,3 +5213,80 @@ extern __cdecl INT fn_007F7240(
     return 0;
 }
 } // namespace lift_007F7240
+
+// [0x007FB960]
+namespace lift_007FB960 {
+extern void ext_007ECCD0(void* edi, void* ebx, float** outCursor, float arg);
+extern void ext_007FB860(void* edi, void* ebx, float** outCursor, float arg);
+extern uint32_t mem_0099EC8C;
+
+// @name clipOrientedBoxEdgesAndEmit
+// @summary Transforms box half-extents by a 3x4 matrix and clips all 12 OBB edges against a slab, emitting clipped endpoints.
+void fn_007FB960(const float* halfExtents, const float* matrix, float** outCursor) {
+    float u[3] = {
+        matrix[0] * halfExtents[0],
+        matrix[1] * halfExtents[0],
+        matrix[2] * halfExtents[0],
+    };
+    float v[3] = {
+        matrix[4] * halfExtents[1],
+        matrix[5] * halfExtents[1],
+        matrix[6] * halfExtents[1],
+    };
+    float w[3] = {
+        matrix[8] * halfExtents[2],
+        matrix[9] * halfExtents[2],
+        matrix[10] * halfExtents[2],
+    };
+
+    float threshold = *reinterpret_cast<const float*>(&mem_0099EC8C);
+    float invUz = (std::fabs(u[2]) > threshold) ? (1.0f / u[2]) : 0.0f;
+    float invVz = (std::fabs(v[2]) > threshold) ? (1.0f / v[2]) : 0.0f;
+    float invWz = (std::fabs(w[2]) > threshold) ? (1.0f / w[2]) : 0.0f;
+
+    float c[3] = { matrix[12], matrix[13], matrix[14] };
+    float pt[3];
+
+    float cPlusV[3]  = { c[0] + v[0], c[1] + v[1], c[2] + v[2] };
+    float cMinusV[3] = { c[0] - v[0], c[1] - v[1], c[2] - v[2] };
+
+    pt[0] = cPlusV[0] + w[0]; pt[1] = cPlusV[1] + w[1]; pt[2] = cPlusV[2] + w[2];
+    ext_007ECCD0(u, pt, outCursor, invUz);
+
+    pt[0] = cPlusV[0] - w[0]; pt[1] = cPlusV[1] - w[1]; pt[2] = cPlusV[2] - w[2];
+    ext_007ECCD0(u, pt, outCursor, invUz);
+
+    pt[0] = cMinusV[0] - w[0]; pt[1] = cMinusV[1] - w[1]; pt[2] = cMinusV[2] - w[2];
+    ext_007ECCD0(u, pt, outCursor, invUz);
+
+    pt[0] = cMinusV[0] + w[0]; pt[1] = cMinusV[1] + w[1]; pt[2] = cMinusV[2] + w[2];
+    ext_007ECCD0(u, pt, outCursor, invVz);
+
+    float cPlusU[3]  = { c[0] + u[0], c[1] + u[1], c[2] + u[2] };
+    float cMinusU[3] = { c[0] - u[0], c[1] - u[1], c[2] - u[2] };
+
+    pt[0] = cPlusU[0] + w[0]; pt[1] = cPlusU[1] + w[1]; pt[2] = cPlusU[2] + w[2];
+    ext_007ECCD0(v, pt, outCursor, invVz);
+
+    pt[0] = cMinusU[0] + w[0]; pt[1] = cMinusU[1] + w[1]; pt[2] = cMinusU[2] + w[2];
+    ext_007ECCD0(v, pt, outCursor, invVz);
+
+    pt[0] = cMinusU[0] - w[0]; pt[1] = cMinusU[1] - w[1]; pt[2] = cMinusU[2] - w[2];
+    ext_007ECCD0(v, pt, outCursor, invVz);
+
+    pt[0] = cPlusU[0] - w[0]; pt[1] = cPlusU[1] - w[1]; pt[2] = cPlusU[2] - w[2];
+    ext_007ECCD0(v, pt, outCursor, invVz);
+
+    pt[0] = cPlusU[0] + v[0]; pt[1] = cPlusU[1] + v[1]; pt[2] = cPlusU[2] + v[2];
+    ext_007FB860(w, pt, outCursor, invWz);
+
+    pt[0] = cPlusU[0] - v[0]; pt[1] = cPlusU[1] - v[1]; pt[2] = cPlusU[2] - v[2];
+    ext_007FB860(w, pt, outCursor, invWz);
+
+    pt[0] = cMinusU[0] - v[0]; pt[1] = cMinusU[1] - v[1]; pt[2] = cMinusU[2] - v[2];
+    ext_007FB860(w, pt, outCursor, invWz);
+
+    pt[0] = cMinusU[0] + v[0]; pt[1] = cMinusU[1] + v[1]; pt[2] = cMinusU[2] + v[2];
+    ext_007FB860(w, pt, outCursor, invWz);
+}
+} // namespace lift_007FB960
