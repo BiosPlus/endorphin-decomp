@@ -5866,3 +5866,113 @@ void __thiscall fn_0054F420(void* self, [[maybe_unused]] std::uint32_t hiddenArg
     ext_0054F1B0(pos, pos + shiftBytes, tmp);
 }
 } // namespace lift_0054F420
+
+// [0x00541C20] sub_00541C20 (780 bytes)
+namespace lift_00541C20 {
+// 28-byte MSVC std::string (by-value argument layout).
+struct MsvcString28 {
+    uint8_t raw[28];
+};
+
+extern void __thiscall ext_00541220(void* self, uint32_t arg1);
+extern void* __thiscall ext_005DF5C0(void* self, MsvcString28 key);
+extern void* __thiscall ext_00541580(void* self, MsvcString28 key);
+extern void __thiscall ext_00540E10(void* self, uint32_t value);
+
+// IAT slots (MSVCP80 std::string copy-ctor and const char* ctor).
+extern void* (__thiscall* mem_00924FE0)(void* str, const void* other);
+extern void* (__thiscall* mem_00924FE4)(void* str, const char* s);
+
+// Data words holding const char* literal pointers.
+extern uint32_t mem_00A44BB8;
+extern uint32_t mem_00A44BBC;
+extern uint32_t mem_00A44BC0;
+extern uint32_t mem_00A44BC4;
+
+// @name ViewportManager::applyViewportSettings
+// @class ViewportManager
+// @summary Applies a viewport settings record: when its enable byte at +0x8d is set, copies scalars into self, dispatches setSplitView, looks up 7 keyed entries (copying 14 floats and calling a virtual on each hit), then pushes four named values into self sub-objects and syncs four flag bytes.
+// @field ViewportManager +0x04 uint8_t field_0x04
+// @field ViewportManager +0x08 uint8_t field_0x08
+// @field ViewportManager +0x1c uint8_t field_0x1c
+// @field ViewportManager +0x44 uint8_t field_0x44
+// @field ViewportManager +0x58 uint8_t field_0x58
+// @field ViewportManager +0x80 uint8_t field_0x80
+// @field ViewportManager +0x94 uint8_t field_0x94
+// @field ViewportManager +0xbc uint8_t field_0xbc
+// @field ViewportManager +0xd0 uint8_t field_0xd0
+// @field ViewportManager +0xf8 uint32_t field_0xf8
+// @field ViewportManager +0x100 uint32_t field_0x100
+// @field ViewportManager +0x104 uint32_t field_0x104
+// @field ViewportManager +0x10c void* keyedMap
+// @field ViewportManager +0x130 uint32_t field_0x130
+void fn_00541C20(void* self, const void* src) {
+    uint8_t* const b = static_cast<uint8_t*>(self);
+    const uint8_t* const s = static_cast<const uint8_t*>(src);
+
+    if (lift_field<uint8_t>(s, 0x8d) == 0) {
+        return;
+    }
+
+    lift_field<uint32_t>(self, 0xf8) = lift_field<uint32_t>(s, 0x04);
+    ext_00541220(self, lift_field<uint32_t>(s, 0x00));
+    lift_field<uint8_t>(self, 0x04) = lift_field<uint8_t>(s, 0x0c);
+    lift_field<uint32_t>(self, 0x130) = lift_field<uint32_t>(s, 0x08);
+    lift_field<uint32_t>(self, 0x100) = lift_field<uint32_t>(s, 0x10);
+    lift_field<uint32_t>(self, 0x104) = lift_field<uint32_t>(s, 0x14);
+
+    // Seven keyed entries at src+0x90 with stride 0x54: a 28-byte key followed
+    // by 14 floats (copied into the looked-up object at +0x68..+0x9c).
+    for (int32_t k = 0; k < 7; ++k) {
+        const uint8_t* const entry = s + 0x90 + 0x54 * k;
+        MsvcString28 key;
+        mem_00924FE0(&key, entry);
+        void* const p = ext_005DF5C0(b + 0x10c, key);
+        if (p != nullptr) {
+            std::memcpy(static_cast<uint8_t*>(p) + 0x68, entry + 0x1c, 14 * sizeof(float));
+            void** const vtbl = *reinterpret_cast<void***>(p);
+            reinterpret_cast<void (*)(void*)>(vtbl[0x44 / 4])(p);
+        }
+    }
+
+    // Helper: build a std::string from a literal pointer word and look it up via ext_00541580.
+    auto resolve = [&](uint32_t lit) -> void* {
+        MsvcString28 k;
+        mem_00924FE4(&k, reinterpret_cast<const char*>(static_cast<uintptr_t>(lit)));
+        return ext_00541580(b + 0x10c, k);
+    };
+    auto to_u32 = [](void* v) -> uint32_t {
+        return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(v));
+    };
+
+    // Four keyed lookups (src+0x18, +0x34, +0x50, +0x6c).
+    MsvcString28 key;
+    mem_00924FE0(&key, s + 0x18);
+    void* const a = ext_005DF5C0(b + 0x10c, key);
+    mem_00924FE0(&key, s + 0x34);
+    void* const bb = ext_005DF5C0(b + 0x10c, key);
+    mem_00924FE0(&key, s + 0x50);
+    void* const c = ext_005DF5C0(b + 0x10c, key);
+    mem_00924FE0(&key, s + 0x6c);
+    void* const d = ext_005DF5C0(b + 0x10c, key);
+
+    ext_00540E10(b + 0x08, to_u32(a != nullptr ? a : resolve(mem_00A44BB8)));
+    ext_00540E10(b + 0x44, to_u32(bb != nullptr ? bb : resolve(mem_00A44BBC)));
+    ext_00540E10(b + 0x80, to_u32(c != nullptr ? c : resolve(mem_00A44BC0)));
+    ext_00540E10(b + 0xbc, to_u32(d != nullptr ? d : resolve(mem_00A44BC4)));
+
+    // Sync flag bytes: when they differ from the record, flip self's byte to (old == 0).
+    if (lift_field<uint8_t>(self, 0x1c) != lift_field<uint8_t>(s, 0x88)) {
+        lift_field<uint8_t>(self, 0x1c) = (lift_field<uint8_t>(self, 0x1c) == 0) ? 1 : 0;
+    }
+    if (lift_field<uint8_t>(self, 0x58) != lift_field<uint8_t>(s, 0x89)) {
+        lift_field<uint8_t>(self, 0x58) = (lift_field<uint8_t>(self, 0x58) == 0) ? 1 : 0;
+    }
+    if (lift_field<uint8_t>(self, 0x94) != lift_field<uint8_t>(s, 0x8a)) {
+        lift_field<uint8_t>(self, 0x94) = (lift_field<uint8_t>(self, 0x94) == 0) ? 1 : 0;
+    }
+    if (lift_field<uint8_t>(self, 0xd0) != lift_field<uint8_t>(s, 0x8b)) {
+        lift_field<uint8_t>(self, 0xd0) = (lift_field<uint8_t>(self, 0xd0) == 0) ? 1 : 0;
+    }
+}
+} // namespace lift_00541C20

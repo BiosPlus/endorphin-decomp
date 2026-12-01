@@ -10,21 +10,31 @@
 // Recovered field layout for ViewportManager:
 namespace lifted_layout {
 struct ViewportManager_Fields {
-    // +0x4   void*                    field_0x04  (evidence: 0x00541F30)
-    // +0x8   int32_t                  field_0x08  (evidence: 0x00541F30)
-    // +0x1C  uint8_t                  field_0x1c  (evidence: 0x00541F30)
-    // +0x44  int32_t                  field_0x44  (evidence: 0x00541F30)
-    // +0x58  uint8_t                  field_0x58  (evidence: 0x00541F30)
-    // +0x80  int32_t                  field_0x80  (evidence: 0x00541F30)
-    // +0x94  uint8_t                  field_0x94  (evidence: 0x00541F30)
-    // +0xBC  int32_t                  field_0xbc  (evidence: 0x00541F30)
-    // +0xD0  uint8_t                  field_0xd0  (evidence: 0x00541F30)
-    // +0xF8  DWORD                    field_0xf8  (evidence: 0x00541220, 0x00541F30)
+    // +0x4   uint8_t                  field_0x04  (evidence: 0x00541C20) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    field_0x04  (evidence: 0x00541F30) // CONFLICT: multiple definitions at +0x4
+    // +0x8   int32_t                  field_0x08  (evidence: 0x00541F30) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint8_t                  field_0x08  (evidence: 0x00541C20) // CONFLICT: multiple definitions at +0x8
+    // +0x1C  uint8_t                  field_0x1c  (evidence: 0x00541C20, 0x00541F30)
+    // +0x44  int32_t                  field_0x44  (evidence: 0x00541F30) // CONFLICT: multiple definitions at +0x44
+    // +0x44  uint8_t                  field_0x44  (evidence: 0x00541C20) // CONFLICT: multiple definitions at +0x44
+    // +0x58  uint8_t                  field_0x58  (evidence: 0x00541C20, 0x00541F30)
+    // +0x80  int32_t                  field_0x80  (evidence: 0x00541F30) // CONFLICT: multiple definitions at +0x80
+    // +0x80  uint8_t                  field_0x80  (evidence: 0x00541C20) // CONFLICT: multiple definitions at +0x80
+    // +0x94  uint8_t                  field_0x94  (evidence: 0x00541C20, 0x00541F30)
+    // +0xBC  int32_t                  field_0xbc  (evidence: 0x00541F30) // CONFLICT: multiple definitions at +0xBC
+    // +0xBC  uint8_t                  field_0xbc  (evidence: 0x00541C20) // CONFLICT: multiple definitions at +0xBC
+    // +0xD0  uint8_t                  field_0xd0  (evidence: 0x00541C20, 0x00541F30)
+    // +0xF8  DWORD                    field_0xf8  (evidence: 0x00541220, 0x00541F30) // CONFLICT: multiple definitions at +0xF8
+    // +0xF8  uint32_t                 field_0xf8  (evidence: 0x00541C20) // CONFLICT: multiple definitions at +0xF8
     // +0xFC  DWORD                    field_0xfc  (evidence: 0x00541220)
-    // +0x100 void*                    field_0x100  (evidence: 0x00541F30)
+    // +0x100 uint32_t                 field_0x100  (evidence: 0x00541C20) // CONFLICT: multiple definitions at +0x100
+    // +0x100 void*                    field_0x100  (evidence: 0x00541F30) // CONFLICT: multiple definitions at +0x100
+    // +0x104 uint32_t                 field_0x104  (evidence: 0x00541C20)
     // +0x108 DWORD                    field_0x108  (evidence: 0x00541220)
-    // +0x10C void*                    field_0x10c  (evidence: 0x00541F30)
-    // +0x130 DWORD                    field_0x130  (evidence: 0x00541F30)
+    // +0x10C void*                    field_0x10c  (evidence: 0x00541F30) // CONFLICT: multiple definitions at +0x10C
+    // +0x10C void*                    keyedMap  (evidence: 0x00541C20) // CONFLICT: multiple definitions at +0x10C
+    // +0x130 DWORD                    field_0x130  (evidence: 0x00541F30) // CONFLICT: multiple definitions at +0x130
+    // +0x130 uint32_t                 field_0x130  (evidence: 0x00541C20) // CONFLICT: multiple definitions at +0x130
     // +0x134 int32_t                  width  (evidence: 0x00541220)
     // +0x138 int32_t                  height  (evidence: 0x00541220)
     // +0x13E uint8_t                  field_0x13e  (evidence: 0x00541F30)
