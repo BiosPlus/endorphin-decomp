@@ -6815,3 +6815,19 @@ uint32_t fn_007C38E0(uint32_t crc, const uint8_t* buf, uint32_t len) {
     return ~c;
 }
 } // namespace lift_007C38E0
+
+// [0x007C38C0] sub_007C38C0 (18 bytes)
+namespace lift_007C38C0 {
+// Known callee 0x007C38E0: crc32Update (Table-driven CRC-32 update over a byte buffer (byte head, 32-byte and 4-byte slicing blocks, byte tail); returns the finalized CRC.)
+extern uint32_t ext_007C38E0(uint32_t crc, const uint8_t* buf, uint32_t len);
+
+// @name crc32UpdateGuarded
+// @class <none>
+// @summary Returns 0 for a null buffer; otherwise tail-calls crc32Update with the same arguments.
+uint32_t fn_007C38C0(uint32_t crc, const uint8_t* buf, uint32_t len) {
+    if (buf == nullptr) {
+        return 0;
+    }
+    return ext_007C38E0(crc, buf, len);
+}
+} // namespace lift_007C38C0
