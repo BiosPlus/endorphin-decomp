@@ -1145,3 +1145,86 @@ uint32_t fn_007E1760(void* self, void* out) {
     return *reinterpret_cast<uint32_t*>(outBytes + 0x1C);
 }
 } // namespace lift_007E1760
+
+// [0x007EF110] sub_007EF110 (649 bytes)
+namespace lift_007EF110 {
+extern int mem_0093F7B8;
+
+// @name SweptPointVsAabbSlab
+// @summary Sweeps point c along displacement d against per-axis bounds [a,b]; picks the latest slab entry axis k, writes the entry point (out_pos) and entry time (out_t) and info (out_info[0]=k, out_info[1]=1 if entry bound was a). Returns 1 on hit, 0 on miss, 2 if c is already inside every slab (out_pos = {0, c.y, c.z}).
+// @field Vec3 +0x00 float x
+// @field Vec3 +0x04 float y
+// @field Vec3 +0x08 float z
+int32_t fn_007EF110(const float* a, const float* b, const float* c, const float* d,
+                    float* out_pos, float* out_t, uint16_t* out_info) {
+    // Constant -1.0f at mem_0093F7B8 is used as the "no entry time" sentinel.
+    const float sentinel = *reinterpret_cast<const float*>(&mem_0093F7B8);
+
+    // Per-axis entry bound selection.
+    //   kind 1: a[i] > c[i]           -> bound = a[i]
+    //   kind 0: b[i] < c[i]           -> bound = b[i]
+    //   kind 2: neither (c inside)    -> no bound
+    float bound[3] = {0.0f, 0.0f, 0.0f};
+    int32_t kind[3] = {2, 2, 2};
+    for (int i = 0; i < 3; ++i) {
+        if (a[i] > c[i]) {
+            kind[i] = 1;
+            bound[i] = a[i];
+        } else if (b[i] < c[i]) {
+            kind[i] = 0;
+            bound[i] = b[i];
+        } else {
+            if (i == 2 && kind[0] == 2) {
+                // Already inside on every axis: report 2 and a fixed output.
+                out_pos[0] = 0.0f;
+                out_pos[1] = c[1];
+                out_pos[2] = c[2];
+                return 2;
+            }
+            kind[i] = 2;
+        }
+    }
+
+    // Entry time per axis: (bound - c) / d, or sentinel when unbounded or d == 0.
+    float t[3];
+    for (int i = 0; i < 3; ++i) {
+        if (kind[i] == 2 || d[i] == 0.0f) {
+            t[i] = sentinel;
+        } else {
+            t[i] = static_cast<float>((static_cast<double>(bound[i]) - c[i]) / d[i]);
+        }
+    }
+
+    // Argmax of entry times, ties favour the lower axis.
+    int k = 0;
+    if (t[1] > t[0]) k = 1;
+    if (t[2] > t[k]) k = 2;
+    const float m = t[k];
+
+    // Latest entry time must not be negative.
+    if (0.0f > m) {
+        return 0;
+    }
+
+    for (int i = 0; i < 3; ++i) {
+        if (k == i) {
+            out_pos[i] = bound[i];
+        } else {
+            // Position on axis i at time m, must lie within [a[i], b[i]].
+            const float w = static_cast<float>(static_cast<double>(d[i]) * m + c[i]);
+            out_pos[i] = w;
+            if (a[i] > w) {
+                return 0;
+            }
+            if (b[i] < w) {
+                return 0;
+            }
+        }
+    }
+
+    out_info[0] = static_cast<uint16_t>(k);
+    out_info[1] = (kind[k] == 1) ? 1 : 0;
+    *out_t = m;
+    return 1;
+}
+} // namespace lift_007EF110
