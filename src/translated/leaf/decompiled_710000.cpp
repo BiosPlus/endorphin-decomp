@@ -7454,3 +7454,102 @@ void fn_00716810(void* self, const void* pos) {
     m[14] = p[2];
 }
 } // namespace lift_00716810
+
+// [0x00716EF0] sub_00716EF0 (816 bytes)
+namespace lift_00716EF0 {
+// Known callee 0x006E3690: copyBlock128 (copies 128 bytes, dst <- src)
+extern void ext_006E3690(void* dst, const void* src);
+// Known callee 0x00715C10: Matrix3d::extractScale (writes 3-vector scale to out)
+extern double* ext_00715C10(double* out, const uint8_t* mat);
+// Known callee 0x006C7DB0: matrixToEulerAnglesDeg (3 Euler angles, degrees)
+extern void ext_006C7DB0(void* out_raw, const void* mat_raw);
+// Known callee 0x006C4440: eulerVecDegreesToMatrix34 (3x4 rotation from angles)
+extern void ext_006C4440(void* out, const void* angles);
+// Known callee 0x006C3FB0: Mat44d::mulAffine (out = b * a, out may alias a)
+extern void ext_006C3FB0(double* out, const double* a, const double* b);
+// Known callee 0x006D2810: Quaternion::toRotationMatrix4x4 (3x3 block of out from quat)
+extern void ext_006D2810(void* out_ptr, const void* quat_ptr);
+// Known callee 0x006C81A0: scaleMatrix3x3Rows (scales the 3x3 block rows by a 3-vector)
+extern void* ext_006C81A0(void* dst, const void* src, const void* scale);
+// Known callee 0x006C3F10: copyPartialDwords_006C3F10 (copies selected dwords, dst <- src)
+extern void ext_006C3F10(void* dst, const void* src);
+
+// @name Mat44d::recomposeScaledRotation
+// @class Mat44d
+// @summary Rebuilds the 4x4 matrix self from its 3x3 scale, Euler angles and quaternion quat (row stride 0x20, column stride 8).
+// @field Mat44d +0x00 double field_0x00
+// @field Mat44d +0x08 double field_0x08
+// @field Mat44d +0x10 double field_0x10
+// @field Mat44d +0x18 double field_0x18
+// @field Mat44d +0x20 double field_0x20
+// @field Mat44d +0x28 double field_0x28
+// @field Mat44d +0x30 double field_0x30
+// @field Mat44d +0x38 double field_0x38
+// @field Mat44d +0x40 double field_0x40
+// @field Mat44d +0x48 double field_0x48
+// @field Mat44d +0x50 double field_0x50
+// @field Mat44d +0x58 double field_0x58
+// @field Mat44d +0x60 double field_0x60
+// @field Mat44d +0x68 double field_0x68
+// @field Mat44d +0x70 double field_0x70
+// @field Mat44d +0x78 double field_0x78
+void fn_00716EF0(void* self, const void* quat) {
+    // Scratch frame (0x154 bytes) mirrors the original stack layout.
+    alignas(8) uint8_t frame[0x154] = {};
+    uint8_t* const m = frame + 0x24;       // working 4x4 copy of self
+    uint8_t* const scale = frame + 0x124;  // 3-vector from extractScale
+    uint8_t* const angles = frame + 0x04;  // negated Euler angles, later saved translation row
+    uint8_t* const euler = frame + 0x13C;  // Euler angles out of matrixToEulerAnglesDeg
+    uint8_t* const rot = frame + 0xA4;     // 4x4 identity, then 3x4 rotation
+
+    // Work on a copy of the 4x4 matrix.
+    ext_006E3690(m, self);
+
+    // Scale vector of the 3x3 block.
+    ext_00715C10(reinterpret_cast<double*>(scale), m);
+
+    // Row r of the 3x3 block is multiplied by -scale[r].
+    for (int r = 0; r < 3; ++r) {
+        const double k = -lift_field<double>(scale, r * 8);
+        for (int c = 0; c < 3; ++c) {
+            lift_field<double>(m, r * 0x20 + c * 8) *= k;
+        }
+    }
+
+    // Euler angles of the normalized 3x3 block; store their negation.
+    ext_006C7DB0(euler, m);
+    for (int i = 0; i < 3; ++i) {
+        lift_field<double>(angles, i * 8) = -lift_field<double>(euler, i * 8);
+    }
+
+    // rot = identity 4x4, then fill its 3x4 rotation from the angles.
+    for (int r = 0; r < 4; ++r) {
+        for (int c = 0; c < 4; ++c) {
+            lift_field<double>(rot, r * 0x20 + c * 8) = (r == c) ? 1.0 : 0.0;
+        }
+    }
+    ext_006C4440(rot, angles);
+
+    // m = rot * m (3x3 block and translation row).
+    ext_006C3FB0(reinterpret_cast<double*>(m),
+                 reinterpret_cast<const double*>(m),
+                 reinterpret_cast<const double*>(rot));
+
+    // Save translation row (m[3][0..2]).
+    for (int i = 0; i < 3; ++i) {
+        lift_field<double>(angles, i * 8) = lift_field<double>(m, 0x60 + i * 8);
+    }
+
+    // Overwrite the 3x3 block with the quaternion rotation, then scale rows.
+    ext_006D2810(m, quat);
+    ext_006C81A0(m, m, scale);
+
+    // Restore translation row.
+    for (int i = 0; i < 3; ++i) {
+        lift_field<double>(m, 0x60 + i * 8) = lift_field<double>(angles, i * 8);
+    }
+
+    // Write the selected fields back into self.
+    ext_006C3F10(self, m);
+}
+} // namespace lift_00716EF0

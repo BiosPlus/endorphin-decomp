@@ -8,21 +8,33 @@
 // Recovered field layout for Mat44d:
 namespace lifted_layout {
 struct Mat44d_Fields {
-    // +0x0   double                   m00  (evidence: 0x006C3FB0, 0x00716810)
-    // +0x8   double                   m01  (evidence: 0x006C3FB0, 0x00716810)
-    // +0x10  double                   m02  (evidence: 0x006C3FB0, 0x00716810)
-    // +0x18  double                   field_0x18  (evidence: 0x00716810)
-    // +0x20  double                   m10  (evidence: 0x006C3FB0, 0x00716810)
-    // +0x28  double                   m11  (evidence: 0x006C3FB0, 0x00716810)
-    // +0x30  double                   m12  (evidence: 0x006C3FB0, 0x00716810)
-    // +0x38  double                   field_0x38  (evidence: 0x00716810)
-    // +0x40  double                   m20  (evidence: 0x006C3FB0, 0x00716810)
-    // +0x48  double                   m21  (evidence: 0x006C3FB0, 0x00716810)
-    // +0x50  double                   m22  (evidence: 0x006C3FB0, 0x00716810)
-    // +0x58  double                   field_0x58  (evidence: 0x00716810)
-    // +0x60  double                   m30  (evidence: 0x006C3FB0, 0x00716810)
-    // +0x68  double                   m31  (evidence: 0x006C3FB0, 0x00716810)
-    // +0x70  double                   m32  (evidence: 0x006C3FB0, 0x00716810)
-    // +0x78  double                   field_0x78  (evidence: 0x00716810)
+    // +0x0   double                   field_0x00  (evidence: 0x00716EF0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   double                   m00  (evidence: 0x006C3FB0, 0x00716810) // CONFLICT: multiple definitions at +0x0
+    // +0x8   double                   field_0x08  (evidence: 0x00716EF0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   double                   m01  (evidence: 0x006C3FB0, 0x00716810) // CONFLICT: multiple definitions at +0x8
+    // +0x10  double                   field_0x10  (evidence: 0x00716EF0) // CONFLICT: multiple definitions at +0x10
+    // +0x10  double                   m02  (evidence: 0x006C3FB0, 0x00716810) // CONFLICT: multiple definitions at +0x10
+    // +0x18  double                   field_0x18  (evidence: 0x00716810, 0x00716EF0)
+    // +0x20  double                   field_0x20  (evidence: 0x00716EF0) // CONFLICT: multiple definitions at +0x20
+    // +0x20  double                   m10  (evidence: 0x006C3FB0, 0x00716810) // CONFLICT: multiple definitions at +0x20
+    // +0x28  double                   field_0x28  (evidence: 0x00716EF0) // CONFLICT: multiple definitions at +0x28
+    // +0x28  double                   m11  (evidence: 0x006C3FB0, 0x00716810) // CONFLICT: multiple definitions at +0x28
+    // +0x30  double                   field_0x30  (evidence: 0x00716EF0) // CONFLICT: multiple definitions at +0x30
+    // +0x30  double                   m12  (evidence: 0x006C3FB0, 0x00716810) // CONFLICT: multiple definitions at +0x30
+    // +0x38  double                   field_0x38  (evidence: 0x00716810, 0x00716EF0)
+    // +0x40  double                   field_0x40  (evidence: 0x00716EF0) // CONFLICT: multiple definitions at +0x40
+    // +0x40  double                   m20  (evidence: 0x006C3FB0, 0x00716810) // CONFLICT: multiple definitions at +0x40
+    // +0x48  double                   field_0x48  (evidence: 0x00716EF0) // CONFLICT: multiple definitions at +0x48
+    // +0x48  double                   m21  (evidence: 0x006C3FB0, 0x00716810) // CONFLICT: multiple definitions at +0x48
+    // +0x50  double                   field_0x50  (evidence: 0x00716EF0) // CONFLICT: multiple definitions at +0x50
+    // +0x50  double                   m22  (evidence: 0x006C3FB0, 0x00716810) // CONFLICT: multiple definitions at +0x50
+    // +0x58  double                   field_0x58  (evidence: 0x00716810, 0x00716EF0)
+    // +0x60  double                   field_0x60  (evidence: 0x00716EF0) // CONFLICT: multiple definitions at +0x60
+    // +0x60  double                   m30  (evidence: 0x006C3FB0, 0x00716810) // CONFLICT: multiple definitions at +0x60
+    // +0x68  double                   field_0x68  (evidence: 0x00716EF0) // CONFLICT: multiple definitions at +0x68
+    // +0x68  double                   m31  (evidence: 0x006C3FB0, 0x00716810) // CONFLICT: multiple definitions at +0x68
+    // +0x70  double                   field_0x70  (evidence: 0x00716EF0) // CONFLICT: multiple definitions at +0x70
+    // +0x70  double                   m32  (evidence: 0x006C3FB0, 0x00716810) // CONFLICT: multiple definitions at +0x70
+    // +0x78  double                   field_0x78  (evidence: 0x00716810, 0x00716EF0)
 };
 } // namespace lifted_layout
