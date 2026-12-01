@@ -6974,3 +6974,103 @@ void fn_00694B60(const float* mat, int order, float* out) {
     out[2] = r2;
 }
 } // namespace lift_00694B60
+
+// [0x0069AAA0]
+namespace lift_0069AAA0 {
+struct Vec8Val {
+    uint32_t words[2];
+};
+
+// Known callee 0x0069A590: RecordVector44::assignFrom (copy-assigns *this from src, 0x2C-byte records; returns this)
+extern void* ext_0069A590(void* self, const void* src);
+// Known callee 0x00490960: moveRangeToDestAndDestroyTail_00490960 (writes {first, dest} to out)
+extern void ext_00490960(void* self, void* out, uint32_t first, uint32_t dest, uint32_t check, uint32_t last);
+// Known callee 0x004ED7D0: Vector8::resize (resizes 8-byte-element vector to count; forwards val.words[1])
+extern void ext_004ED7D0(void* self, uint32_t count, Vec8Val val);
+
+// Import slots (IAT): 0x00924FDC = MSVCP80 basic_string::operator=, 0x00925134 = _invalid_parameter_noinfo
+extern int mem_00924FDC;
+extern int mem_00925134;
+// Global value forwarded as Vec8Val::words[1]
+extern uint32_t mem_00B599BC;
+
+// @name Unknown::assignRecordsAndSyncVec8
+// @class Unknown
+// @summary Copies a string and a record vector from src, resizes the 8-byte-element vector at +0x18 to the record count, then stores each record's +0x20 value into the vector element selected by its +0x1C index.
+// @field Unknown +0x0C uint8_t* field_0x0C
+// @field Unknown +0x10 uint8_t* field_0x10
+// @field Unknown +0x1C uint8_t* field_0x1C
+// @field Unknown +0x20 uint8_t* field_0x20
+// @field Unknown +0x28 uint8_t field_0x28[0x1C]
+void __thiscall fn_0069AAA0(void* self, const void* src) {
+    using InvalidParamFn = void(__cdecl*)();
+    using AssignStringFn = void*(__thiscall*)(void* dst, const void* rhs);
+
+    InvalidParamFn invalid_param = *reinterpret_cast<InvalidParamFn*>(&mem_00925134);
+    AssignStringFn assign_string = *reinterpret_cast<AssignStringFn*>(&mem_00924FDC);
+
+    uint8_t* base = reinterpret_cast<uint8_t*>(self);
+    const uint8_t* s = reinterpret_cast<const uint8_t*>(src);
+
+    // this+0x28 = src+0x2C (string)
+    assign_string(base + 0x28, s + 0x2C);
+    // this+0x08 (record vector) = src+0x1C
+    ext_0069A590(base + 0x08, s + 0x1C);
+
+    if (lift_field<uint8_t*>(self, 0x1C) > lift_field<uint8_t*>(self, 0x20)) {
+        invalid_param();
+    }
+
+    // Local {first, dest} pair filled by the callee.
+    uint32_t out[2] = {0, 0};
+    ext_00490960(base + 0x18,
+                 out,
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x18)),
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(lift_field<uint8_t*>(self, 0x1C))),
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x18)),
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(lift_field<uint8_t*>(self, 0x20))));
+
+    // Record count = (end - begin) / 0x2C, or 0 when begin is null.
+    uint32_t count = 0;
+    uint8_t* rv_begin = lift_field<uint8_t*>(self, 0x0C);
+    if (rv_begin != nullptr) {
+        ptrdiff_t bytes = lift_field<uint8_t*>(self, 0x10) - rv_begin;
+        count = static_cast<uint32_t>(static_cast<int32_t>(bytes) / 0x2C);
+    }
+
+    Vec8Val val{};
+    val.words[0] = 0;
+    val.words[1] = mem_00B599BC;
+    ext_004ED7D0(base + 0x18, count, val);
+
+    // Scatter loop over records.
+    uint8_t* rec = lift_field<uint8_t*>(self, 0x0C);
+    for (;;) {
+        if (lift_field<uint8_t*>(self, 0x0C) > lift_field<uint8_t*>(self, 0x10)) {
+            invalid_param();
+        }
+        if (rec == lift_field<uint8_t*>(self, 0x10)) {
+            break;
+        }
+        if (!(rec < lift_field<uint8_t*>(self, 0x10))) {
+            invalid_param();
+        }
+
+        uint32_t index = lift_field<uint32_t>(rec, 0x1C);
+        uint8_t* vec_begin = lift_field<uint8_t*>(self, 0x1C);
+        if (vec_begin == nullptr) {
+            invalid_param();
+        }
+        ptrdiff_t vec_count = (lift_field<uint8_t*>(self, 0x20) - vec_begin) >> 3;
+        if (!(index < static_cast<uint32_t>(vec_count))) {
+            invalid_param();
+        }
+
+        // vec[index].words[1] = rec->+0x20
+        lift_field<uint32_t>(vec_begin, static_cast<ptrdiff_t>(index) * 8 + 4) =
+            lift_field<uint32_t>(rec, 0x20);
+
+        rec += 0x2C;
+    }
+}
+} // namespace lift_0069AAA0
