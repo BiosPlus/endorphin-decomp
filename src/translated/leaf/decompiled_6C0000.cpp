@@ -6286,3 +6286,102 @@ extern double __fastcall fn_006CCE40(void* self, uint32_t /*unused*/, int64_t ta
     return ext_006CAEF0(self, 0, target, outIndex);
 }
 } // namespace lift_006CCE40
+
+// [0x006C2080]
+namespace lift_006C2080 {
+// @name Unknown::resetState_006C2080
+// @class Unknown
+// @summary Resets sub-objects, flags, and vector/scale fields in the struct at +0xf0.
+// @field Unknown +0xf0 uint8_t* field_0xf0
+
+
+extern void* __thiscall ext_006C25B0(void* self, void* arg);
+extern void __thiscall ext_006C25E0(void* self);
+
+static void copy24(void* dst, const void* src) {
+    std::memcpy(dst, src, 24);
+}
+
+void __thiscall fn_006C2080(void* self) {
+    uint8_t* data = lift_field<uint8_t*>(self, 0xf0);
+
+    uint32_t zero_vec[6] = {0, 0, 0, 0, 0, 0};
+
+    void* tmp = ext_006C25B0(data + 0x468, zero_vec);
+    void* res = ext_006C25B0(data + 0x3c8, tmp);
+
+    copy24(data + 0x288, res);
+    copy24(data + 0x1e8, data + 0x288);
+
+    copy24(data + 0x328, zero_vec);
+    copy24(data + 0x508, data + 0x328);
+
+    copy24(data + 0x6d0, zero_vec);
+    copy24(data + 0x630, data + 0x6d0);
+
+    lift_field<uint8_t>(data, 0x880) = 0;
+    lift_field<uint8_t>(data, 0x7f8) = 0;
+    lift_field<uint8_t>(data, 0x770) = 0;
+    lift_field<uint8_t>(data, 0x5a8) = 0;
+    lift_field<uint8_t>(data, 0xa18) = 0;
+    lift_field<uint8_t>(data, 0x990) = 0;
+    lift_field<uint8_t>(data, 0x908) = 0;
+    lift_field<uint8_t>(data, 0xb28) = 0;
+
+    using VFn8C = void(__thiscall*)(void*, void*, uint32_t, uint32_t, uint32_t);
+    uint8_t local_flag = 0;
+    void* obj_e0 = data + 0xe0;
+    (*reinterpret_cast<VFn8C**>(obj_e0))[0x8c / 4](obj_e0, &local_flag, 0, 0, 0);
+
+    lift_field<uint32_t>(data, 0xaa0) = 0;
+    lift_field<uint32_t>(data, 0xbb0) = 0;
+    lift_field<uint32_t>(data, 0xbb4) = 0;
+
+    copy24(data + 0xea0, zero_vec);
+    copy24(data + 0xe00, data + 0xea0);
+    copy24(data + 0xcd8, data + 0xe00);
+    copy24(data + 0xc38, data + 0xcd8);
+
+    uint32_t local_pair[2] = {0, 0};
+    void* obj_ec0 = data + 0xec0;
+    (*reinterpret_cast<VFn8C**>(obj_ec0))[0x8c / 4](obj_ec0, local_pair, 0, 0, 0);
+
+    uint32_t local_pair2[2] = {0, 0};
+    void* obj_f48 = data + 0xf48;
+    (*reinterpret_cast<VFn8C**>(obj_f48))[0x8c / 4](obj_f48, local_pair2, 0, 0, 0);
+
+    uint32_t local_pair3[2] = {0, 0};
+    void* obj_fd0 = data + 0xfd0;
+    (*reinterpret_cast<VFn8C**>(obj_fd0))[0x8c / 4](obj_fd0, local_pair3, 0, 0, 0);
+
+    lift_field<uint8_t>(data, 0x11e8) = 0;
+    lift_field<uint8_t>(data, 0x1160) = 0;
+    lift_field<uint8_t>(data, 0x10d8) = 0;
+    lift_field<uint8_t>(data, 0xd78) = 0;
+    lift_field<uint8_t>(data, 0x1380) = 0;
+    lift_field<uint8_t>(data, 0x12f8) = 0;
+    lift_field<uint8_t>(data, 0x1270) = 0;
+    lift_field<uint32_t>(data, 0x1408) = 0;
+
+    copy24(data + 0x15b8, zero_vec);
+    copy24(data + 0x1518, data + 0x15b8);
+
+    lift_field<uint8_t>(data, 0x1768) = 0;
+    lift_field<uint8_t>(data, 0x16e0) = 0;
+    lift_field<uint8_t>(data, 0x1658) = 0;
+    lift_field<uint8_t>(data, 0x1490) = 0;
+    lift_field<uint8_t>(data, 0x1900) = 0;
+    lift_field<uint8_t>(data, 0x1878) = 0;
+    lift_field<uint8_t>(data, 0x17f0) = 0;
+
+    copy24(data + 0x1a28, zero_vec);
+    copy24(data + 0x1988, data + 0x1a28);
+
+    lift_field<double>(data, 0x1ac8) = 1.0;
+    lift_field<double>(data, 0x1ad0) = 1.0;
+    lift_field<double>(data, 0x1ad8) = 1.0;
+
+    ext_006C25E0(data + 0x1d18);
+    ext_006C25E0(data + 0x1f08);
+}
+} // namespace lift_006C2080
