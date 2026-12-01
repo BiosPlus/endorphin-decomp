@@ -9386,3 +9386,40 @@ void fn_007B20F0(void* self) {
     ext_006B9D70(self);
 }
 } // namespace lift_007B20F0
+
+// [0x007B23E0]
+namespace lift_007B23E0 {
+extern void ext_007B20F0(void* self);
+extern void ext_006A5C5C(void* ptr);
+extern void ext_006D2250(void* self);
+
+// @name TempFileDeleterList::clear
+// @class TempFileDeleterList
+// @summary Destroys and frees all TempFileDeleter entries in the list, optionally clearing each entry's +0x4C flag first, then resets the backing buffer.
+// @field TempFileDeleterList +0x04 uint8_t field_0x04
+// @field TempFileDeleterList +0x08 int32_t count
+// @field TempFileDeleterList +0x18 void** items
+void fn_007B23E0(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+    int32_t count = lift_field<int32_t>(self, 0x08);
+    if (count > 0) {
+        int32_t i = 0;
+        do {
+            if (lift_field<uint8_t>(self, 0x04) != 0) {
+                void** items = lift_field<void**>(self, 0x18);
+                void* item = items[i];
+                lift_field<uint8_t>(item, 0x4C) = 0;
+            }
+            void** items = lift_field<void**>(self, 0x18);
+            void* item = items[i];
+            if (item != nullptr) {
+                ext_007B20F0(item);
+                ext_006A5C5C(item);
+            }
+            count = lift_field<int32_t>(self, 0x08);
+            ++i;
+        } while (i < count);
+    }
+    ext_006D2250(base + 0x08);
+}
+} // namespace lift_007B23E0
