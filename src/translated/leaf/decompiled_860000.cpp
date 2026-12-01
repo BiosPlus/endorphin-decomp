@@ -5806,3 +5806,50 @@ void __cdecl sub_0086A840(uint32_t* out, const uint32_t* a, const uint32_t* b, c
     ext_0086A2B0(q, out, prod, 2 * n, m, n);
 }
 } // namespace lift_0086A840
+
+// [0x0086AD30]
+namespace lift_0086AD30 {
+// @name big_uint_gcd
+// @summary Computes the greatest common divisor of two multi-precision unsigned integers using Euclidean algorithm
+
+
+extern void ext_0086A2B0(uint32_t* q, uint32_t* r, const uint32_t* u, uint32_t u_len, const uint32_t* v, uint32_t v_len);
+
+void __cdecl sub_0086AD30(uint32_t* out, const uint32_t* a, const uint32_t* b, uint32_t len) {
+    uint32_t buf[4][65];
+
+    for (uint32_t i = 0; i < len; ++i) {
+        buf[0][i] = b[i];
+    }
+    for (uint32_t i = 0; i < len; ++i) {
+        buf[1][i] = a[i];
+    }
+
+    int16_t idx = 1;
+    for (;;) {
+        int32_t cur = idx;
+        bool nonzero = false;
+        for (uint32_t i = 0; i < len; ++i) {
+            if (buf[cur][i] != 0) {
+                nonzero = true;
+                break;
+            }
+        }
+        if (!nonzero) {
+            break;
+        }
+
+        int32_t prev = (idx == 0) ? 2 : (cur - 1);
+        int32_t next = (idx == 2) ? 0 : (cur + 1);
+
+        ext_0086A2B0(buf[3], buf[next], buf[prev], len, buf[cur], len);
+
+        idx = (idx == 2) ? 0 : static_cast<int16_t>(cur + 1);
+    }
+
+    int32_t res_idx = (idx == 0) ? 2 : (static_cast<int32_t>(idx) - 1);
+    for (uint32_t i = 0; i < len; ++i) {
+        out[i] = buf[res_idx][i];
+    }
+}
+} // namespace lift_0086AD30
