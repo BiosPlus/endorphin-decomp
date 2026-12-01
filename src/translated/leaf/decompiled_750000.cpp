@@ -1910,3 +1910,59 @@ int32_t fn_00759A30(void* self, void* arg) {
     return 1;
 }
 } // namespace lift_00759A30
+
+// [0x0075DB50]
+namespace lift_0075DB50 {
+// @name serializeValueWithDefault
+// @summary Serializes a structured record with a double value (defaulting to 100.0 if null) and metadata fields to the stream at +0xAC.
+// @field Unknown +0xAC void* field_0xAC
+
+
+double __thiscall ext_0071DEA0(uint32_t self);
+void __thiscall ext_007275F0(void* self, uint32_t str_va);
+void __thiscall ext_007279A0(void* self, uint32_t str_va);
+void __thiscall ext_00727C80(void* self, int32_t val);
+void __thiscall ext_00727FE0(void* self, double val);
+void __thiscall ext_007283B0(void* self);
+void __thiscall ext_00728410(void* self);
+void __thiscall ext_007284D0(void* self);
+
+extern uint8_t __thiscall fn_0075DB50(void* self, uint32_t arg0) {
+    double val = 100.0;
+    if (arg0 != 0) {
+        val = ext_0071DEA0(arg0);
+    }
+
+    auto get_stream = [self]() -> void* {
+        return lift_field<uint8_t*>(self, 0xAC) + 4;
+    };
+
+    void* stream = get_stream();
+    ext_007275F0(stream, 0x00AA8E24);
+    ext_007279A0(stream, 0x00AA8CC4);
+    ext_007283B0(stream);
+
+    stream = get_stream();
+    ext_007275F0(stream, 0x00AAEB08);
+    ext_007279A0(stream, 0x00AA8CC4);
+    ext_007283B0(stream);
+
+    ext_007275F0(get_stream(), 0x00AADB18);
+    ext_00728410(get_stream());
+
+    stream = get_stream();
+    ext_007275F0(stream, 0x00AACD0C);
+    ext_00727C80(stream, 100);
+    ext_007283B0(stream);
+
+    stream = get_stream();
+    ext_007275F0(stream, 0x00AA9190);
+    ext_00727FE0(stream, val);
+    ext_007283B0(stream);
+
+    ext_007284D0(get_stream());
+    ext_007283B0(get_stream());
+
+    return 1;
+}
+} // namespace lift_0075DB50
