@@ -3408,3 +3408,149 @@ bool __thiscall fn_00735140(void* self, void* dstContainer, uint8_t flagOverride
     return true;
 }
 } // namespace lift_00735140
+
+// [0x0073D110]
+namespace lift_0073D110 {
+// @name loadColorAndIndexBuffers
+// @summary Loads color and index arrays from a serialized subobject into a target entry and validates element counts.
+// @field Unknown +0xac void* field_0xac
+// @field Unknown +0x28 uint32_t field_0x28
+// @field Unknown +0x1dc uint32_t field_0x1dc
+
+
+void ext_008BE866(void);
+bool __thiscall ext_00726770(void* self, uint32_t key);
+void* __thiscall ext_006FDF70(void* self, uint32_t index);
+uint32_t __thiscall ext_006FDE80(void* self);
+void* __thiscall ext_006FC940(void* self);
+void* __cdecl ext_006A5C62(uint32_t size);
+void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+uint32_t __thiscall ext_0078D720(void* self, int32_t arg1);
+void __thiscall ext_006FC9E0(void* self, void* value);
+void* __thiscall ext_006B9D10(void* self);
+bool __thiscall ext_00726860(void* self);
+uint32_t __thiscall ext_00726B40(void* self, uint32_t key, uint32_t defaultValue);
+uint32_t __thiscall ext_00726AA0(void* self, uint32_t key, uint32_t defaultValue);
+void* __thiscall ext_006B9EC0(void* self, const char* s);
+int32_t __thiscall ext_00726900(void* self);
+void* __thiscall ext_0077FB40(void* self);
+void __thiscall ext_006D2300(void* self, uint32_t n);
+double __thiscall ext_00726BE0(void* self);
+void* __thiscall ext_0077FD70(void* self, const double* src);
+void __thiscall ext_00726840(void* self);
+void __thiscall ext_006D80A0(void* self);
+int32_t __thiscall ext_00726AE0(void* self);
+void __thiscall ext_007268D0(void* self);
+int32_t __thiscall ext_006BA7C0(void* self, const char* other);
+void __thiscall ext_006D2250(void* self);
+void __thiscall ext_006B9D70(void* self);
+
+bool __thiscall fn_0073D110(void* self, void* target) {
+    (void)&ext_008BE866;
+    auto subobj = [&]() -> void* {
+        return static_cast<char*>(*reinterpret_cast<void**>(static_cast<char*>(self) + 0xac)) + 4;
+    };
+
+    if (!ext_00726770(subobj(), 0xaae0e4)) {
+        return true;
+    }
+
+    void* slot = ext_006FDF70(target, 0);
+    if (!slot) {
+        uint32_t idx = ext_006FDE80(target);
+        slot = ext_006FDF70(target, idx);
+    }
+
+    void* entry = ext_006FC940(slot);
+    if (!entry) {
+        entry = ext_006A5C62(0x38);
+        if (entry) {
+            auto* e = static_cast<char*>(entry);
+            *reinterpret_cast<uint32_t*>(e + 0x00) = 0;
+            *reinterpret_cast<uint32_t*>(e + 0x04) = 0;
+            ext_006D2130(e + 0x08, 0x10, 0x20);
+            *reinterpret_cast<void**>(e + 0x1c) = e + 0x18;
+            ext_0078D720(e + 0x20, 0x10);
+        } else {
+            entry = nullptr;
+        }
+        ext_006FC9E0(slot, entry);
+    }
+
+    uint8_t str_buf[32]{};
+    ext_006B9D10(str_buf);
+
+    auto* e = static_cast<char*>(entry);
+    if (ext_00726860(subobj())) {
+        ext_00726B40(subobj(), 0xaacd0c, 0);
+        const char* s = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_00726AA0(subobj(), 0xaadc2c, 0xb5d2c0)));
+        ext_006B9EC0(str_buf, s);
+        *reinterpret_cast<uint32_t*>(e + 0x04) = 2;
+
+        if (ext_00726770(subobj(), 0xaadc58)) {
+            int32_t count = ext_00726900(subobj());
+            int32_t n = count / 4;
+            double color[4];
+            ext_0077FB40(color);
+            ext_006D2300(e + 0x08, static_cast<uint32_t>(n));
+            for (int32_t i = 0; i < n; ++i) {
+                color[0] = ext_00726BE0(subobj());
+                color[1] = ext_00726BE0(subobj());
+                color[2] = ext_00726BE0(subobj());
+                color[3] = ext_00726BE0(subobj());
+                char* dst = *reinterpret_cast<char**>(e + 0x18) + i * 0x20;
+                ext_0077FD70(dst, color);
+            }
+            ext_00726840(subobj());
+            ext_006D80A0(color);
+        }
+
+        if (ext_00726770(subobj(), 0xaadc4c)) {
+            int32_t n2 = ext_00726900(subobj());
+            ext_006D2300(e + 0x20, static_cast<uint32_t>(n2));
+            for (int32_t i = 0; i < n2; ++i) {
+                int32_t val = ext_00726AE0(subobj());
+                reinterpret_cast<int32_t*>(*reinterpret_cast<void**>(e + 0x30))[i] = val;
+            }
+            ext_00726840(subobj());
+        }
+
+        ext_007268D0(subobj());
+    }
+    ext_00726840(subobj());
+
+    bool result = false;
+    uint32_t countA = *reinterpret_cast<uint32_t*>(e + 0x08);
+    if (countA != 0) {
+        uint32_t countB = *reinterpret_cast<uint32_t*>(e + 0x20);
+        auto* tgt = static_cast<char*>(target);
+        if (countB != 0) {
+            *reinterpret_cast<uint32_t*>(e + 0x04) = 2;
+            if (ext_006BA7C0(str_buf, reinterpret_cast<const char*>(static_cast<uintptr_t>(0xaadfe0)))) {
+                *reinterpret_cast<uint32_t*>(e + 0x00) = 1;
+                result = (countB == *reinterpret_cast<uint32_t*>(tgt + 0x28));
+            } else if (ext_006BA7C0(str_buf, reinterpret_cast<const char*>(static_cast<uintptr_t>(0xaae0d4)))) {
+                *reinterpret_cast<uint32_t*>(e + 0x00) = 2;
+                result = (countB == *reinterpret_cast<uint32_t*>(tgt + 0x1dc));
+            }
+        } else {
+            *reinterpret_cast<uint32_t*>(e + 0x04) = 0;
+            if (ext_006BA7C0(str_buf, reinterpret_cast<const char*>(static_cast<uintptr_t>(0xaadfe0)))) {
+                *reinterpret_cast<uint32_t*>(e + 0x00) = 1;
+                result = (countA == *reinterpret_cast<uint32_t*>(tgt + 0x28));
+            } else if (ext_006BA7C0(str_buf, reinterpret_cast<const char*>(static_cast<uintptr_t>(0xaae0d4)))) {
+                *reinterpret_cast<uint32_t*>(e + 0x00) = 2;
+                result = (countA == *reinterpret_cast<uint32_t*>(tgt + 0x1dc));
+            }
+        }
+    }
+
+    if (!result) {
+        ext_006D2250(e + 0x08);
+        ext_006D2250(e + 0x20);
+    }
+
+    ext_006B9D70(str_buf);
+    return result;
+}
+} // namespace lift_0073D110
