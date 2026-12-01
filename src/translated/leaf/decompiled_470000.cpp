@@ -8924,3 +8924,107 @@ L_OUT:
     out->second = s;
 }
 } // namespace lift_00477660
+
+// [0x0047C480] sub_0047C480 (867 bytes)
+namespace lift_0047C480 {
+extern void __thiscall ext_0041A920(void* self, uint32_t valuePtr);
+extern void __thiscall ext_0059A140(void* self, void* out, uint32_t pos, uint32_t count, uint32_t value);
+extern void __cdecl ext_0047AC10(int32_t* first, int32_t* last, int depth);
+extern void __cdecl ext_006A5C5C(void* p);
+
+extern int mem_00925134;
+
+struct LocalVecU32 {
+    uint32_t hdr;
+    uint32_t* first;
+    uint32_t* last;
+    uint32_t* end;
+};
+
+struct LocalVecI32 {
+    uint32_t hdr;
+    int32_t* first;
+    int32_t* last;
+    int32_t* end;
+};
+
+static void push_back_i32(LocalVecI32& vec, int32_t val) {
+    if (vec.first != nullptr && vec.last < vec.end) {
+        *vec.last = val;
+        ++vec.last;
+    } else {
+        uint32_t tmp[2]{};
+        ext_0059A140(&vec, tmp, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec.last)),
+                     1u, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&val)));
+    }
+}
+
+// @name sub_0047C480
+// @summary Collects child objects whose vfunc_0xF8() == 8, gathers and sorts their [+0x15C, +0x160] bounds, and notifies each active object of strictly increasing interior values via vfunc_0x130.
+// @field Unknown +0x34 uint32_t* field_0x34
+// @field Unknown +0x38 uint32_t* field_0x38
+void __thiscall fn_0047C480(void* self, uint32_t a0) {
+    (void)a0;
+    (void)&mem_00925134;
+
+    LocalVecU32 objs{};
+    uint32_t* begin = lift_field<uint32_t*>(self, 0x34);
+    uint32_t* end   = lift_field<uint32_t*>(self, 0x38);
+    for (uint32_t* it = begin; it != end; ++it) {
+        void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(*it));
+        void** vtbl = *reinterpret_cast<void***>(obj);
+        using FnF8 = int32_t (__thiscall*)(void*);
+        if (reinterpret_cast<FnF8>(vtbl[0xF8 / 4])(obj) == 8) {
+            ext_0041A920(&objs, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(it)));
+        }
+    }
+
+    if (objs.first == nullptr) {
+        return;
+    }
+    if (objs.last == objs.first) {
+        ext_006A5C5C(objs.first);
+        return;
+    }
+
+    LocalVecI32 coords{};
+    for (uint32_t* it = objs.first; it != objs.last; ++it) {
+        void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(*it));
+        void** vtbl = *reinterpret_cast<void***>(obj);
+        using Fn134 = void (__thiscall*)(void*);
+        reinterpret_cast<Fn134>(vtbl[0x134 / 4])(obj);
+
+        if (lift_field<uint8_t>(obj, 0x17C) != 0) {
+            push_back_i32(coords, lift_field<int32_t>(obj, 0x15C));
+            push_back_i32(coords, lift_field<int32_t>(obj, 0x160));
+        }
+    }
+
+    ext_0047AC10(coords.first, coords.last, static_cast<int>(coords.last - coords.first));
+
+    for (uint32_t* it = objs.first; it != objs.last; ++it) {
+        void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(*it));
+        if (lift_field<uint8_t>(obj, 0x17C) == 0) {
+            continue;
+        }
+        int32_t low  = lift_field<int32_t>(obj, 0x15C);
+        int32_t high = lift_field<int32_t>(obj, 0x160);
+        for (int32_t* c = coords.first; c != coords.last; ++c) {
+            int32_t val = *c;
+            if (val > low && val < high) {
+                void** vtbl = *reinterpret_cast<void***>(obj);
+                using Fn130 = void (__thiscall*)(void*, int32_t);
+                reinterpret_cast<Fn130>(vtbl[0x130 / 4])(obj, val);
+                low = val;
+            }
+        }
+    }
+
+    if (coords.first != nullptr) {
+        ext_006A5C5C(coords.first);
+    }
+    if (objs.first != nullptr) {
+        ext_006A5C5C(objs.first);
+    }
+}
+} // namespace lift_0047C480
