@@ -10052,3 +10052,303 @@ void __thiscall fn_006BD460(void* self) {
     ext_006B9D70(strObj);
 }
 } // namespace lift_006BD460
+
+// [0x006B8CE0]
+namespace lift_006B8CE0 {
+// @name AutoCompleteEdit::updatePopup
+// @class AutoCompleteEdit
+// @summary Updates the autocomplete listbox popup contents, selection, and position based on the current edit text and caret.
+// @field AutoCompleteEdit +0x20 uint32_t hwndEdit
+// @field AutoCompleteEdit +0x5C uint8_t popupSubobject
+// @field AutoCompleteEdit +0x7C uint32_t hwndListBox
+// @field AutoCompleteEdit +0xB0 int32_t charWidth
+// @field AutoCompleteEdit +0xB4 int32_t itemHeight
+// @field AutoCompleteEdit +0xBC uint8_t delimiterRight
+// @field AutoCompleteEdit +0xD8 uint8_t delimiterLeft
+
+
+void ext_006A5F4A(void);
+void ext_006B87B0(void* self);
+void ext_00672D10(void* self);
+void __thiscall ext_006B9640(void* self, uint32_t wParam, uint32_t lParam);
+void* ext_006A6004(void* hdc);
+void ext_006A5E4E(void);
+void ext_006A5E72(void);
+void ext_006A5C5C(void* ptr);
+
+extern uint32_t mem_0092561C;
+extern uint32_t mem_009242FC;
+extern uint32_t mem_00925694;
+extern uint32_t mem_009244EC;
+extern uint32_t mem_00924CEC;
+extern uint32_t mem_00924494;
+extern uint32_t mem_009242F4;
+extern uint32_t mem_00924B78;
+extern uint32_t mem_00924FD0;
+extern uint32_t mem_00924CE4;
+extern uint32_t mem_00924300;
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_009242F0;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00925134;
+extern uint32_t mem_00924FC4;
+extern uint32_t mem_00925658;
+extern uint32_t mem_00924080;
+extern uint32_t mem_00925614;
+extern uint32_t mem_00925690;
+extern uint32_t mem_009256B8;
+extern uint32_t mem_00924CF0;
+extern uint8_t mem_0092F1B4[];
+
+struct MsvcStdString {
+    uint32_t allocator_proxy;
+    union {
+        char buf[16];
+        char* ptr;
+    } data;
+    uint32_t size;
+    uint32_t capacity;
+};
+
+struct StdStringVector {
+    uint32_t proxy;
+    MsvcStdString* first;
+    MsvcStdString* last;
+    MsvcStdString* end;
+};
+
+struct Point {
+    int32_t x;
+    int32_t y;
+};
+
+struct Size {
+    int32_t cx;
+    int32_t cy;
+};
+
+struct Rect {
+    int32_t left;
+    int32_t top;
+    int32_t right;
+    int32_t bottom;
+};
+
+static const char* std_string_cstr(const MsvcStdString* s) {
+    return (s->capacity >= 16) ? s->data.ptr : s->data.buf;
+}
+
+void __thiscall fn_006B8CE0(void* self, uint8_t forceShow) {
+    uint8_t* popupObj = static_cast<uint8_t*>(self) + 0x5C;
+    uint32_t popupHwnd = popupObj ? lift_field<uint32_t>(popupObj, 0x20) : 0;
+
+    using IsWindowFn = int32_t (__stdcall*)(uint32_t);
+    if (!reinterpret_cast<IsWindowFn>(mem_0092561C)(popupHwnd)) {
+        return;
+    }
+
+    using CStringCtorFn = void (__thiscall*)(void*);
+    using CStringCopyCtorFn = void (__thiscall*)(void*, const void*);
+    using CStringDtorFn = void (__thiscall*)(void*);
+    using CStringAssignCStrFn = void (__thiscall*)(void*, const char*);
+    using CStringGetCStrFn = const char* (__thiscall*)(void*);
+    using CStringLeftFn = void* (__thiscall*)(void*, void*, int32_t);
+    using CStringMidFn = void* (__thiscall*)(void*, void*, int32_t, int32_t);
+    using CStringUnaryFn = void* (__thiscall*)(void*);
+    using CStringSpanFn = void* (__thiscall*)(void*, void*, const char*);
+    using GetWindowTextFn = void (__thiscall*)(void*, void*);
+    using SendMessageFn = int32_t (__stdcall*)(uint32_t, uint32_t, uintptr_t, intptr_t);
+    using StdStringConcatFn = MsvcStdString* (__cdecl*)(MsvcStdString*, const MsvcStdString*, const MsvcStdString*);
+    using StdStringFromCStrFn = void (__thiscall*)(MsvcStdString*, const char*);
+    using StdStringDtorFn = void (__thiscall*)(MsvcStdString*);
+    using StdStringEqFn = bool (__cdecl*)(const MsvcStdString*, const MsvcStdString*);
+    using InvalidParamFn = void (__cdecl*)();
+
+    uint32_t editText[1] = {};
+    reinterpret_cast<CStringCtorFn>(mem_009242FC)(editText);
+    reinterpret_cast<GetWindowTextFn>(ext_006A5F4A)(self, editText);
+
+    int32_t selStart = 0;
+    int32_t selEnd = 0;
+    reinterpret_cast<SendMessageFn>(mem_00925694)(
+        lift_field<uint32_t>(self, 0x20),
+        0x00B0,
+        reinterpret_cast<uintptr_t>(&selStart),
+        reinterpret_cast<intptr_t>(&selEnd));
+    if (selEnd < selStart) {
+        int32_t tmp = selStart;
+        selStart = selEnd;
+        selEnd = tmp;
+    }
+
+    uint32_t tmpStr[1] = {};
+    uint32_t leftStr[1] = {};
+    void* leftRes = reinterpret_cast<CStringLeftFn>(mem_009244EC)(editText, tmpStr, selStart);
+    void* trimmedLeft = reinterpret_cast<CStringUnaryFn>(mem_00924CEC)(leftRes);
+    reinterpret_cast<CStringCopyCtorFn>(mem_00924494)(leftStr, trimmedLeft);
+    reinterpret_cast<CStringDtorFn>(mem_009242F4)(tmpStr);
+
+    uint32_t rightStr[1] = {};
+    reinterpret_cast<CStringMidFn>(mem_00924B78)(editText, rightStr, selEnd, -1);
+
+    MsvcStdString* delimLeft = reinterpret_cast<MsvcStdString*>(static_cast<uint8_t*>(self) + 0xD8);
+    MsvcStdString* delimRight = reinterpret_cast<MsvcStdString*>(static_cast<uint8_t*>(self) + 0xBC);
+    MsvcStdString combinedDelim = {};
+    reinterpret_cast<StdStringConcatFn>(mem_00924FD0)(&combinedDelim, delimLeft, delimRight);
+
+    MsvcStdString prefixStr = {};
+    void* spanLeft = reinterpret_cast<CStringSpanFn>(mem_00924CE4)(leftStr, tmpStr, std_string_cstr(&combinedDelim));
+    void* spanLeftTrim = reinterpret_cast<CStringUnaryFn>(mem_00924CEC)(spanLeft);
+    reinterpret_cast<StdStringFromCStrFn>(mem_00924FE4)(
+        &prefixStr, reinterpret_cast<CStringGetCStrFn>(mem_00924300)(spanLeftTrim));
+    reinterpret_cast<CStringDtorFn>(mem_009242F4)(tmpStr);
+
+    MsvcStdString tokenLeft = {};
+    void* spanTokenLeft = reinterpret_cast<CStringSpanFn>(mem_00924CE4)(leftStr, tmpStr, std_string_cstr(delimLeft));
+    reinterpret_cast<StdStringFromCStrFn>(mem_00924FE4)(
+        &tokenLeft, reinterpret_cast<CStringGetCStrFn>(mem_00924300)(spanTokenLeft));
+    reinterpret_cast<CStringDtorFn>(mem_009242F4)(tmpStr);
+
+    MsvcStdString tokenRight = {};
+    void* spanTokenRight = reinterpret_cast<CStringSpanFn>(mem_00924CE4)(rightStr, tmpStr, std_string_cstr(&combinedDelim));
+    reinterpret_cast<StdStringFromCStrFn>(mem_00924FE4)(
+        &tokenRight, reinterpret_cast<CStringGetCStrFn>(mem_00924300)(spanTokenRight));
+    reinterpret_cast<CStringDtorFn>(mem_009242F4)(tmpStr);
+
+    if (!forceShow && tokenRight.size > tokenLeft.size) {
+        ext_006B87B0(self);
+    } else {
+        MsvcStdString concatToken = {};
+        reinterpret_cast<StdStringConcatFn>(mem_00924FD0)(&concatToken, &prefixStr, &tokenLeft);
+        uint32_t searchStr[1] = {};
+        reinterpret_cast<CStringAssignCStrFn>(mem_009242F0)(searchStr, std_string_cstr(&concatToken));
+        reinterpret_cast<StdStringDtorFn>(mem_00924FF4)(&concatToken);
+
+        void* searchTrim = reinterpret_cast<CStringUnaryFn>(mem_00924CEC)(searchStr);
+        void* searchSpan = reinterpret_cast<CStringSpanFn>(mem_00924CE4)(searchTrim, tmpStr, std_string_cstr(delimLeft));
+        void* searchSpanTrim = reinterpret_cast<CStringUnaryFn>(mem_00924CEC)(searchSpan);
+        MsvcStdString queryStr = {};
+        reinterpret_cast<StdStringFromCStrFn>(mem_00924FE4)(
+            &queryStr, reinterpret_cast<CStringGetCStrFn>(mem_00924300)(searchSpanTrim));
+        reinterpret_cast<CStringDtorFn>(mem_009242F4)(tmpStr);
+
+        if (!forceShow && prefixStr.size == 0) {
+            ext_006B87B0(self);
+        } else {
+            StdStringVector candidates = {};
+            void* prefixCStrArg = reinterpret_cast<CStringLeftFn>(mem_009244EC)(editText, tmpStr, selStart);
+            const char* prefixCStr = reinterpret_cast<CStringGetCStrFn>(mem_00924300)(prefixCStrArg);
+            using VMethod13C = void (__thiscall*)(void*, MsvcStdString*, StdStringVector*, const char*);
+            uintptr_t* vtable = lift_field<uintptr_t*>(self, 0);
+            reinterpret_cast<VMethod13C>(vtable[0x13C / 4])(self, &queryStr, &candidates, prefixCStr);
+            reinterpret_cast<CStringDtorFn>(mem_009242F4)(tmpStr);
+
+            if (candidates.first != nullptr &&
+                (candidates.last - candidates.first) == 1 &&
+                reinterpret_cast<StdStringEqFn>(mem_00924FC4)(candidates.first, &queryStr)) {
+                ext_006B87B0(self);
+                ext_00672D10(&candidates);
+            } else {
+                uint32_t listHwnd = lift_field<uint32_t>(self, 0x7C);
+                reinterpret_cast<SendMessageFn>(mem_00925694)(listHwnd, 0x0184, 0, 0);
+
+                if (candidates.first > candidates.last) {
+                    reinterpret_cast<InvalidParamFn>(mem_00925134)();
+                }
+                for (MsvcStdString* it = candidates.first; it != candidates.last; ++it) {
+                    if (it >= candidates.last) {
+                        reinterpret_cast<InvalidParamFn>(mem_00925134)();
+                    }
+                    int32_t idx = reinterpret_cast<SendMessageFn>(mem_00925694)(
+                        lift_field<uint32_t>(self, 0x7C),
+                        0x0181,
+                        static_cast<uintptr_t>(-1),
+                        reinterpret_cast<intptr_t>(std_string_cstr(it)));
+                    if (it->capacity == 0) {
+                        ext_006B9640(popupObj, static_cast<uint32_t>(idx), 1);
+                    }
+                }
+
+                int32_t count = reinterpret_cast<SendMessageFn>(mem_00925694)(
+                    lift_field<uint32_t>(self, 0x7C), 0x018B, 0, 0);
+                if (count > 0) {
+                    int32_t maxLen = 0;
+                    for (int32_t i = 0; i < count; ++i) {
+                        int32_t len = reinterpret_cast<SendMessageFn>(mem_00925694)(
+                            lift_field<uint32_t>(self, 0x7C), 0x018A, static_cast<uint32_t>(i), 0);
+                        if (len > maxLen) {
+                            maxLen = len;
+                        }
+                    }
+
+                    using GetDCFn = void* (__stdcall*)(uint32_t);
+                    using GetTextExtentFn = int32_t (__stdcall*)(void*, const char*, int32_t, Size*);
+                    using GetCaretPosFn = int32_t (__stdcall*)(Point*);
+                    using GetWindowRectFn = int32_t (__stdcall*)(uint32_t, Rect*);
+                    using SystemParamsFn = int32_t (__stdcall*)(uint32_t, uint32_t, void*, uint32_t);
+                    using SetWindowPosFn = void (__thiscall*)(void*, uint32_t, int32_t, int32_t, int32_t, int32_t, uint32_t);
+                    using ShowWindowFn = void (__thiscall*)(void*, int32_t);
+
+                    void* hdc = reinterpret_cast<GetDCFn>(mem_00925658)(lift_field<uint32_t>(self, 0x20));
+                    void* cdc = ext_006A6004(hdc);
+                    Size textSize = {};
+                    reinterpret_cast<GetTextExtentFn>(mem_00924080)(
+                        lift_field<void*>(cdc, 4),
+                        reinterpret_cast<const char*>(mem_0092F1B4),
+                        maxLen + 3,
+                        &textSize);
+
+                    Point caret = {};
+                    reinterpret_cast<GetCaretPosFn>(mem_00925614)(&caret);
+                    caret.y += textSize.cy;
+
+                    Rect editRect = {};
+                    reinterpret_cast<GetWindowRectFn>(mem_00925690)(lift_field<uint32_t>(self, 0x20), &editRect);
+                    caret.x += editRect.left;
+                    caret.y += editRect.top;
+
+                    int32_t width = lift_field<int32_t>(self, 0xB0) * maxLen + 3;
+                    int32_t visibleRows = (count < 0x19) ? count : 0x19;
+                    int32_t height = (lift_field<int32_t>(self, 0xB4) + 4) * visibleRows + 3;
+
+                    Rect workArea = {};
+                    reinterpret_cast<SystemParamsFn>(mem_009256B8)(0x30, 0, &workArea, 0);
+                    if (width >= workArea.right - caret.x) {
+                        width = workArea.right - caret.x;
+                    }
+                    if (height >= workArea.bottom - caret.y) {
+                        height = workArea.bottom - caret.y;
+                    }
+
+                    reinterpret_cast<SetWindowPosFn>(ext_006A5E4E)(
+                        popupObj, mem_00924CF0, caret.x, caret.y, width, height, 0x10);
+                    reinterpret_cast<ShowWindowFn>(ext_006A5E72)(popupObj, 8);
+                    reinterpret_cast<SendMessageFn>(mem_00925694)(
+                        lift_field<uint32_t>(self, 0x7C), 0x0186, 0, 0);
+                } else {
+                    using ShowWindowFn = void (__thiscall*)(void*, int32_t);
+                    reinterpret_cast<ShowWindowFn>(ext_006A5E72)(popupObj, 0);
+                }
+
+                if (candidates.first != nullptr) {
+                    for (MsvcStdString* it = candidates.first; it != candidates.last; ++it) {
+                        reinterpret_cast<StdStringDtorFn>(mem_00924FF4)(it);
+                    }
+                    ext_006A5C5C(candidates.first);
+                }
+            }
+        }
+
+        reinterpret_cast<StdStringDtorFn>(mem_00924FF4)(&queryStr);
+        reinterpret_cast<CStringDtorFn>(mem_009242F4)(searchStr);
+    }
+
+    reinterpret_cast<StdStringDtorFn>(mem_00924FF4)(&tokenRight);
+    reinterpret_cast<StdStringDtorFn>(mem_00924FF4)(&tokenLeft);
+    reinterpret_cast<StdStringDtorFn>(mem_00924FF4)(&prefixStr);
+    reinterpret_cast<StdStringDtorFn>(mem_00924FF4)(&combinedDelim);
+    reinterpret_cast<CStringDtorFn>(mem_009242F4)(rightStr);
+    reinterpret_cast<CStringDtorFn>(mem_009242F4)(leftStr);
+    reinterpret_cast<CStringDtorFn>(mem_009242F4)(editText);
+}
+} // namespace lift_006B8CE0
