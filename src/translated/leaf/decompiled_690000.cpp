@@ -6347,3 +6347,127 @@ void fn_0069BBE0(void* self) {
     ext_00412690(*reinterpret_cast<void**>(s + 4), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pair)));
 }
 } // namespace lift_0069BBE0
+
+// [0x0069D540]
+namespace lift_0069D540 {
+// @name sub_0069D540
+// @summary Resolves a symbol component, appends it to internal vectors, and optionally registers it in a lookup table.
+// @field Unknown +0x04 void* field_0x4
+// @field Unknown +0x08 void* field_0x8
+// @field Unknown +0x10 void* field_0x10
+// @field Unknown +0x30 uint8_t[0x10] field_0x30
+// @field Unknown +0x70 uint8_t[0x10] field_0x70
+// @field Unknown +0x84 uint32_t field_0x84
+// @field Unknown +0x93 uint8_t field_0x93
+
+
+void* __thiscall ext_006609B0(void* self, void* arg1);
+void* __thiscall ext_00660D50(void* self, void* out, void* a1, uint32_t a2, uint32_t a3);
+void __thiscall ext_00412690(void* self, uint32_t arg1);
+void __thiscall ext_004E3D30(void* thisp, void* value);
+void* __thiscall ext_00505D50(void* self, void* key);
+bool __thiscall ext_00673050(void* self, const void* name, const uint32_t* key, bool throwOnDup);
+void __thiscall ext_006601E0(void* self);
+void __fastcall ext_0065F440(void* self);
+void* __thiscall ext_006A2C30(void* self, const void* arg1, void* arg2);
+void ext_006A6DD2(void);
+
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FD8;
+extern uint32_t mem_00925134;
+extern uint32_t mem_00B599BC;
+extern uint32_t mem_00B5A0B8;
+extern uint32_t mem_00924FF4;
+
+uint32_t __thiscall fn_0069D540(void* self, const void* arg0, uint32_t arg1) {
+    uint8_t s[28];
+    reinterpret_cast<void*(__thiscall*)(void*, const char*)>(mem_00924FE4)(
+        s, reinterpret_cast<const char*>(0x00984B6C));
+    reinterpret_cast<void*(__thiscall*)(void*, const void*)>(mem_00924FD8)(s, arg0);
+
+    uint8_t* vec_edi = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(self) + 0x10);
+    uint32_t begin = *reinterpret_cast<uint32_t*>(vec_edi + 0x4);
+    if (begin == 0) {
+        reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+    } else {
+        uint32_t end = *reinterpret_cast<uint32_t*>(vec_edi + 0x8);
+        uint32_t count = static_cast<uint32_t>(static_cast<int32_t>(end - begin) >> 2);
+        if (arg1 >= count) {
+            reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+        }
+    }
+
+    uint32_t* elems = *reinterpret_cast<uint32_t**>(vec_edi + 0x4);
+    uint32_t elem = elems[arg1];
+
+    uint32_t local_struct[2];
+    local_struct[0] = 0x0098FB90;
+    local_struct[1] = elem;
+
+    uint8_t resolver[16];
+    ext_006609B0(resolver, local_struct);
+
+    void* out_obj = nullptr;
+    ext_00660D50(resolver, &out_obj, s, 0, 0);
+
+    if (out_obj == nullptr || reinterpret_cast<uintptr_t>(out_obj) == static_cast<uintptr_t>(mem_00B599BC)) {
+        uint8_t exc[64];
+        ext_006A2C30(exc, s, self);
+        reinterpret_cast<void(__stdcall*)(void*, uint32_t)>(ext_006A6DD2)(exc, 0x00A1AAEC);
+    }
+
+    uint8_t* vec8 = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(self) + 0x8);
+    uint32_t v8_begin = *reinterpret_cast<uint32_t*>(vec8 + 0x4);
+    uint32_t v8_count = 0;
+    if (v8_begin != 0) {
+        uint32_t v8_end = *reinterpret_cast<uint32_t*>(vec8 + 0x8);
+        v8_count = static_cast<uint32_t>(static_cast<int32_t>(v8_end - v8_begin) >> 3);
+    }
+
+    uint32_t pair[2];
+    pair[0] = 0x13;
+    pair[1] = v8_count;
+    ext_00412690(*reinterpret_cast<void**>(static_cast<uint8_t*>(self) + 0x4),
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pair)));
+
+    uint32_t arg1_copy = arg1;
+    ext_004E3D30(*reinterpret_cast<void**>(static_cast<uint8_t*>(self) + 0x8), &arg1_copy);
+
+    *(static_cast<uint8_t*>(self) + 0x93) = 0;
+
+    if (mem_00B5A0B8 != 0 && *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(self) + 0x84) != 0) {
+        uint8_t* map_ptr = static_cast<uint8_t*>(self) + 0x30;
+        uint32_t map_begin = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(self) + 0x34);
+        uint32_t idx = 0;
+        if (map_begin != 0) {
+            uint32_t map_end = *reinterpret_cast<uint32_t*>(map_ptr + 0x8);
+            idx = static_cast<uint32_t>(static_cast<int32_t>(map_end - map_begin) >> 5);
+        }
+
+        void* found = ext_00505D50(map_ptr, s);
+        if (found != nullptr) {
+            idx = *reinterpret_cast<uint32_t*>(found);
+        } else {
+            ext_00673050(map_ptr, s, &idx, true);
+        }
+
+        uint32_t pair2[2];
+        pair2[0] = idx;
+        pair2[1] = v8_count;
+        ext_00412690(static_cast<uint8_t*>(self) + 0x70,
+                     static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pair2)));
+    }
+
+    if (out_obj != nullptr) {
+        void** vtable = *reinterpret_cast<void***>(out_obj);
+        auto vfunc = reinterpret_cast<void(__thiscall*)(void*, uint32_t*)>(vtable[0x78 / 4]);
+        vfunc(out_obj, &arg1_copy);
+    }
+
+    ext_006601E0(resolver);
+    ext_0065F440(local_struct);
+    reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4)(s);
+
+    return 0x13;
+}
+} // namespace lift_0069D540
