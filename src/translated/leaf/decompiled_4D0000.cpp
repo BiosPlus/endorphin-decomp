@@ -3462,3 +3462,77 @@ void fn_004DA060(void* self) {
     }
 }
 } // namespace lift_004DA060
+
+// [0x004DA090] sub_004DA090 (226 bytes)
+namespace lift_004DA090 {
+// Known callee 0x004DA060: Unknown::flushPendingChildren_004DA060 (If the pending flag at +0x211 is set, runs the child forwarding, child dispatch and invalidation helpers, then clears the flag.)
+extern void ext_004DA060(void* self);
+// Known callee 0x0050BE20: Vector_eraseTailChecked (Validates the vector's begin/end/bound pointers, deletes the owned elements through ext_00536230, then erases the tail range via ext_00596660.)
+extern void ext_0050BE20(void* self);
+// Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
+extern int32_t ext_00594000();
+// Known callee 0x0065C640: CriticalSectionLock::enter (Enters the CRITICAL_SECTION whose pointer is stored at offset 0 of self.)
+extern void ext_0065C640(void* self);
+// Known callee 0x0065C650: CriticalSectionLock::leave (Releases the critical section pointed to by the first field)
+extern void ext_0065C650(void* self);
+
+// @name Unknown::flushAndResetFloats_004DA090
+// @class Unknown
+// @summary Flushes pending children and the vector tail, then under a lock obtained via virtual calls resets a block of float fields at +0x1a4..+0x1e0.
+// @field Unknown +0x10 void* field_0x10
+// @field Unknown +0x1a4 float field_0x1a4
+// @field Unknown +0x1a8 float field_0x1a8
+// @field Unknown +0x1ac float field_0x1ac
+// @field Unknown +0x1b0 float field_0x1b0
+// @field Unknown +0x1b4 float field_0x1b4
+// @field Unknown +0x1b8 float field_0x1b8
+// @field Unknown +0x1bc float field_0x1bc
+// @field Unknown +0x1c0 float field_0x1c0
+// @field Unknown +0x1c4 float field_0x1c4
+// @field Unknown +0x1c8 float field_0x1c8
+// @field Unknown +0x1cc float field_0x1cc
+// @field Unknown +0x1d0 float field_0x1d0
+// @field Unknown +0x1d4 float field_0x1d4
+// @field Unknown +0x1d8 float field_0x1d8
+// @field Unknown +0x1dc float field_0x1dc
+// @field Unknown +0x1e0 float field_0x1e0
+void fn_004DA090(void* self) {
+    ext_004DA060(self);
+    ext_0050BE20(self);
+
+    // Global owner object; its +0x258 slot holds the object whose vtable slot 0x1d8 yields the lock.
+    auto* owner = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_00594000())));
+    void* obj = lift_field<void*>(owner, 0x258);
+    void* obj_vtbl = *static_cast<void**>(obj);
+    auto get_lock = reinterpret_cast<void*(__thiscall*)(void*)>(lift_field<void*>(obj_vtbl, 0x1d8));
+    void* lock = get_lock(obj);
+
+    ext_0065C640(lock);
+
+    // Virtual call on the embedded subobject at self+0x10 (this = self+0x10, vtable slot 0x84).
+    void* sub = static_cast<uint8_t*>(self) + 0x10;
+    void* sub_vtbl = lift_field<void*>(self, 0x10);
+    auto sub_fn = reinterpret_cast<void(__thiscall*)(void*)>(lift_field<void*>(sub_vtbl, 0x84));
+    sub_fn(sub);
+
+    // 1.0f at 0x1a4, 0x1b8, 0x1cc, 0x1e0; 0.0f everywhere else in this block.
+    lift_field<float>(self, 0x1a4) = 1.0f;
+    lift_field<float>(self, 0x1a8) = 0.0f;
+    lift_field<float>(self, 0x1ac) = 0.0f;
+    lift_field<float>(self, 0x1b0) = 0.0f;
+    lift_field<float>(self, 0x1b4) = 0.0f;
+    lift_field<float>(self, 0x1b8) = 1.0f;
+    lift_field<float>(self, 0x1bc) = 0.0f;
+    lift_field<float>(self, 0x1c0) = 0.0f;
+    lift_field<float>(self, 0x1c4) = 0.0f;
+    lift_field<float>(self, 0x1c8) = 0.0f;
+    lift_field<float>(self, 0x1cc) = 1.0f;
+    lift_field<float>(self, 0x1d0) = 0.0f;
+    lift_field<float>(self, 0x1d4) = 0.0f;
+    lift_field<float>(self, 0x1d8) = 0.0f;
+    lift_field<float>(self, 0x1dc) = 0.0f;
+    lift_field<float>(self, 0x1e0) = 1.0f;
+
+    ext_0065C650(lock);
+}
+} // namespace lift_004DA090
