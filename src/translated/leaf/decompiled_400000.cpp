@@ -10016,3 +10016,99 @@ void __thiscall fn_00407220(void* self) {
     mem_009242F4(cs);
 }
 } // namespace lift_00407220
+
+// [0x0040DAE0]
+namespace lift_0040DAE0 {
+// @name ListBox::addFilteredFileEntry
+// @class ListBox
+// @summary Filters a WIN32_FIND_DATAA entry by extension and mode, adding its base name to the ListBox if it passes.
+// @field ListBox +0x298 std::string basePath
+
+
+void* ext_00664ED0(void* self);
+void* __cdecl ext_00663C00(void* dest, const char* path);
+void* ext_00665010(void* self);
+void* __stdcall ext_0040B300(uintptr_t self, void* out_str, void* mode_or_ptr);
+void* __stdcall ext_0040AC20(uintptr_t self, void* out_str);
+int ext_006629B0(void* self);
+bool __stdcall ext_0040B6B0(uintptr_t self, const void* str);
+void __thiscall ext_0040C490(uintptr_t self, uintptr_t rhs_ptr);
+
+extern std::string mem_00B59208;
+extern std::string mem_00AC88A0;
+extern void* mem_00924FB0;
+extern void* mem_00924FB4;
+extern void* mem_00924FD0;
+extern void* mem_00924FDC;
+extern void* mem_00924FE0;
+extern void* mem_00924FE4;
+extern void* mem_00924FF0;
+extern void* mem_00924FF4;
+extern void* mem_00925120;
+
+struct Win32FindDataA {
+    uint8_t header[0x2c];
+    char cFileName[0x114];
+};
+
+void __thiscall fn_0040DAE0(uintptr_t self, Win32FindDataA find_data, int32_t mode) {
+    (void)mem_00924FB0;
+    (void)mem_00924FB4;
+    (void)mem_00924FD0;
+    (void)mem_00924FDC;
+    (void)mem_00924FE0;
+    (void)mem_00924FE4;
+    (void)mem_00924FF0;
+    (void)mem_00924FF4;
+    (void)mem_00925120;
+
+    std::string file_name(find_data.cFileName);
+    std::string base_name(file_name);
+    std::string upper_name(file_name);
+    ext_00664ED0(&upper_name);
+
+    std::string ext;
+    ext_00663C00(&ext, upper_name.c_str());
+    if (ext != mem_00B59208) {
+        return;
+    }
+
+    std::string lower_name(file_name);
+    ext_00665010(&lower_name);
+
+    std::string sep;
+    ext_0040B300(self, &sep, reinterpret_cast<void*>(static_cast<uintptr_t>(mode)));
+    size_t pos = lower_name.find(sep, 0);
+    if (static_cast<int32_t>(pos) >= 0) {
+        base_name = lower_name.substr(0, pos);
+    }
+
+    bool should_add = true;
+    if (mode == 0) {
+        std::string mode1_sep;
+        ext_0040B300(self, &mode1_sep, reinterpret_cast<void*>(static_cast<uintptr_t>(1)));
+        size_t pos2 = lower_name.find(mode1_sep, 0);
+        if (static_cast<int32_t>(pos2) >= 0) {
+            should_add = false;
+        }
+    } else if (mode == 1) {
+        std::string fmt;
+        ext_0040AC20(self, &fmt);
+        std::string path = lift_field<std::string>(reinterpret_cast<void*>(self), 0x298) + mem_00AC88A0 + base_name + fmt;
+        if (!ext_006629B0(&path)) {
+            should_add = false;
+        }
+    } else if (mode == 2) {
+        std::string fmt;
+        ext_0040AC20(self, &fmt);
+        std::string path = lift_field<std::string>(reinterpret_cast<void*>(self), 0x298) + mem_00AC88A0 + base_name + fmt;
+        if (ext_006629B0(&path)) {
+            should_add = false;
+        }
+    }
+
+    if (should_add && !ext_0040B6B0(self, &base_name)) {
+        ext_0040C490(self, reinterpret_cast<uintptr_t>(&base_name));
+    }
+}
+} // namespace lift_0040DAE0
