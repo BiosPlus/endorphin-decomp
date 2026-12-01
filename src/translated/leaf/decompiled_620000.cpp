@@ -10610,3 +10610,143 @@ void* __thiscall fn_006201B0(void* self) {
     return self;
 }
 } // namespace lift_006201B0
+
+// [0x00621D50]
+namespace lift_00621D50 {
+// @name UnknownElementVector::loadFromXml
+// @class UnknownElementVector
+// @summary Deserializes two element vectors from an XML node, loading string entries and 72-byte named value-pair entries
+// @field UnknownElementVector +0x00 uint8_t[16] field_0x00
+// @field UnknownElementVector +0x10 uint8_t[16] field_0x10
+
+extern void __thiscall ext_00621AC0(void* self);
+extern void* __thiscall ext_0063F530(void* self, const char* name, uint32_t a, uint32_t b);
+extern void __thiscall ext_00427A60(void* self);
+extern void __thiscall ext_0040ECB0(void* self, const void* value);
+extern void* __thiscall ext_0063EFE0(void* self, const char* name);
+extern std::string* __thiscall ext_004275C0(void* self, std::string* out);
+extern void __thiscall ext_00621CA0(void* self, const void* val);
+
+extern const char* mem_00A9EFE8;
+extern const char* mem_00A9F268;
+extern const char* mem_00A9F168;
+extern const char* mem_00A9F154;
+extern const char* mem_00A9F5F8;
+extern const char* mem_00A9F630;
+extern const char* mem_00A9F238;
+extern const char* mem_00A9F78C;
+extern const char* mem_00A9FA8C;
+extern double mem_00993830;
+extern void* mem_00924FC0;
+extern void* mem_00924FDC;
+extern void* mem_00924FE8;
+extern void* mem_00924FF0;
+extern void* mem_00924FF4;
+extern void* mem_00925134;
+extern void* mem_009251F0;
+
+namespace {
+
+bool is_xml_sentinel(void* p) {
+    uintptr_t addr = reinterpret_cast<uintptr_t>(p);
+    return addr == 0x00B53A34 || addr == 0x00B53B30 ||
+           addr == 0x00B53AB0 || addr == 0x00B53A70 ||
+           addr == 0x00B53AF0;
+}
+
+struct CheckedVecIter {
+    void* container;
+    void* proxy;
+    void** ptr;
+};
+
+struct Entry72 {
+    std::string s1;
+    std::string s2;
+    double d1;
+    double d2;
+};
+
+using GetStrFn = std::string* (__thiscall*)(void* self, std::string* out);
+
+} // namespace
+
+void __thiscall fn_00621D50(void* self, void* xmlNode) {
+    (void)mem_00924FC0;
+    (void)mem_00924FDC;
+    (void)mem_00924FE8;
+    (void)mem_00924FF0;
+    (void)mem_00924FF4;
+    (void)mem_00925134;
+    (void)mem_009251F0;
+    ext_00621AC0(self);
+
+    void* list1 = ext_0063F530(xmlNode, mem_00A9EFE8, 0, 1);
+    if (is_xml_sentinel(list1)) {
+        list1 = reinterpret_cast<void*>(0x00B53B30);
+    }
+
+    uint8_t* vec1 = static_cast<uint8_t*>(list1) + 0x24;
+    CheckedVecIter it1{vec1, vec1, *reinterpret_cast<void***>(vec1 + 0x4)};
+    ext_00427A60(&it1);
+    CheckedVecIter end1{vec1, vec1, *reinterpret_cast<void***>(vec1 + 0x8)};
+    ext_00427A60(&end1);
+
+    for (; it1.ptr != end1.ptr; ++it1.ptr, ext_00427A60(&it1)) {
+        void* elem = *it1.ptr;
+        auto* elemName = reinterpret_cast<std::string*>(static_cast<uint8_t*>(elem) + 0x4);
+        if (*elemName == mem_00A9F268) {
+            std::string tmp;
+            GetStrFn getStr = (*reinterpret_cast<GetStrFn**>(elem))[2];
+            getStr(elem, &tmp);
+            ext_0040ECB0(self, &tmp);
+        }
+    }
+
+    void* list2 = ext_0063F530(xmlNode, mem_00A9F168, 0, 1);
+    if (is_xml_sentinel(list2)) {
+        list2 = reinterpret_cast<void*>(0x00B53B30);
+    }
+
+    uint8_t* vec2 = static_cast<uint8_t*>(list2) + 0x24;
+    CheckedVecIter it2{vec2, vec2, *reinterpret_cast<void***>(vec2 + 0x4)};
+    ext_00427A60(&it2);
+    CheckedVecIter end2{vec2, vec2, *reinterpret_cast<void***>(vec2 + 0x8)};
+    ext_00427A60(&end2);
+
+    for (; it2.ptr != end2.ptr; ++it2.ptr, ext_00427A60(&it2)) {
+        void* elem = *it2.ptr;
+        auto* elemName = reinterpret_cast<std::string*>(static_cast<uint8_t*>(elem) + 0x4);
+        if (*elemName == mem_00A9F154) {
+            Entry72 entry;
+            entry.d1 = 1.0;
+            entry.d2 = mem_00993830;
+
+            void* item1 = ext_0063EFE0(elem, mem_00A9F5F8);
+            std::string tmp1;
+            (*reinterpret_cast<GetStrFn**>(item1))[2](item1, &tmp1);
+            entry.s2 = tmp1;
+
+            void* item2 = ext_0063EFE0(elem, mem_00A9F630);
+            std::string tmp2;
+            (*reinterpret_cast<GetStrFn**>(item2))[2](item2, &tmp2);
+            entry.s1 = tmp2;
+
+            void* sub = ext_0063F530(elem, mem_00A9F238, 0, 1);
+            if (!is_xml_sentinel(sub)) {
+                void* attr1 = ext_0063EFE0(sub, mem_00A9F78C);
+                std::string tmp3;
+                ext_004275C0(&attr1, &tmp3);
+                entry.d2 = std::atof(tmp3.c_str());
+
+                void* attr2 = ext_0063EFE0(sub, mem_00A9FA8C);
+                std::string tmp4;
+                ext_004275C0(&attr2, &tmp4);
+                entry.d1 = std::atof(tmp4.c_str());
+            }
+
+            ext_00621CA0(static_cast<uint8_t*>(self) + 0x10, &entry);
+        }
+    }
+}
+} // namespace lift_00621D50
