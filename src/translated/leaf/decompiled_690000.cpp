@@ -8823,3 +8823,140 @@ bool __thiscall fn_00698390(void* self, int arg1) {
     }
 }
 } // namespace lift_00698390
+
+// [0x00697340]
+namespace lift_00697340 {
+// @name Unknown::reconcileAndDispatch_00697340
+// @class Unknown
+// @summary Clears and updates two binding lists at +0x58 and +0xd4, then matches items between +0x0c and +0x38 and dispatches matching pairs via +0xd4 vtable slot 1.
+// @field Unknown +0x0c uint32_t* field_0x0c
+// @field Unknown +0x10 uint32_t* field_0x10
+// @field Unknown +0x24 int32_t field_0x24
+// @field Unknown +0x38 uint32_t* field_0x38
+// @field Unknown +0x3c uint32_t* field_0x3c
+// @field Unknown +0x50 int32_t field_0x50
+// @field Unknown +0x58 uint8_t[0x7c] field_0x58
+// @field Unknown +0xd4 uint8_t[0x7c] field_0xd4
+// @field Unknown +0x150 uint8_t[0x10] field_0x150
+
+uint8_t** ext_004F0340(void* self, uint8_t** out, uint8_t* sentinelA, uint8_t* first, uint8_t* sentinelB, uint8_t* last);
+void __thiscall ext_00677FB0(void* self, const void* arg1, uint32_t arg2, uint8_t arg3);
+void __thiscall ext_00661650(void* self, uint32_t arg1);
+void __thiscall ext_004AF570(void* self, DWORD value);
+void __thiscall ext_00493D90(void* self);
+uint8_t __thiscall ext_006872D0(void* self);
+uint8_t __thiscall ext_006872C0(void* self);
+uint32_t __thiscall ext_0041CEB0(void* self, uint32_t arg1);
+void* ext_00435D00(void* os, const char* str);
+
+extern void (*mem_00925134)();
+extern uint8_t (__cdecl* mem_00924FC4)(const void* a, const void* b);
+extern void* mem_00924E90;
+extern void* mem_00924FA0;
+extern void* (__cdecl* mem_00924E94)(void* os, const void* str);
+extern void (__thiscall* mem_00924E98)(void* os, void* manipulator);
+extern void (__thiscall* mem_00924FF4)(void* str);
+
+static void clearAndUpdateBinding(uint8_t* vec, void* target, uint32_t arg) {
+    uint8_t* out_pair[2];
+    uint8_t* end_ptr = *reinterpret_cast<uint8_t**>(vec + 0x08);
+    if (*reinterpret_cast<uint8_t**>(vec + 0x04) > end_ptr) {
+        mem_00925134();
+    }
+    uint8_t* begin_ptr = *reinterpret_cast<uint8_t**>(vec + 0x04);
+    if (begin_ptr > *reinterpret_cast<uint8_t**>(vec + 0x08)) {
+        mem_00925134();
+    }
+    ext_004F0340(vec, out_pair, vec, begin_ptr, vec, end_ptr);
+    ext_00677FB0(target, nullptr, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec)), 1);
+
+    uint8_t temp_item[8];
+    ext_00661650(temp_item, arg);
+    ext_004AF570(vec, static_cast<DWORD>(reinterpret_cast<uintptr_t>(temp_item)));
+    ext_00493D90(temp_item);
+    ext_00677FB0(target, nullptr, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec)), 1);
+}
+
+uint8_t __thiscall fn_00697340(void* self, uint32_t arg1, uint32_t arg2, uint8_t arg3) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    uint8_t* vec = base + 0x150;
+
+    clearAndUpdateBinding(vec, base + 0x58, arg1);
+    clearAndUpdateBinding(vec, base + 0xd4, arg2);
+
+    int32_t count_j = *reinterpret_cast<int32_t*>(base + 0x50);
+    int32_t count_i = *reinterpret_cast<int32_t*>(base + 0x24);
+    int32_t j = 0;
+
+    for (int32_t i = 0; i < count_i; ++i) {
+        if (j >= count_j) {
+            break;
+        }
+
+        uint32_t begin1 = *reinterpret_cast<uint32_t*>(base + 0x0c);
+        if (!begin1 || static_cast<uint32_t>(i) >= ((*reinterpret_cast<uint32_t*>(base + 0x10) - begin1) >> 2)) {
+            mem_00925134();
+        }
+        uint8_t* item1 = reinterpret_cast<uint8_t**>(static_cast<uintptr_t>(begin1))[i];
+        uint8_t* obj1 = *reinterpret_cast<uint8_t**>(item1 + 0x40);
+        uint32_t val1 = *reinterpret_cast<uint32_t*>(obj1);
+
+        int32_t k = j;
+        uint8_t* item2 = nullptr;
+        uint8_t* obj2 = nullptr;
+        uint32_t val2 = 0;
+        bool matched = false;
+
+        for (; k < count_j; ++k) {
+            uint32_t begin2 = *reinterpret_cast<uint32_t*>(base + 0x38);
+            if (!begin2 || static_cast<uint32_t>(k) >= ((*reinterpret_cast<uint32_t*>(base + 0x3c) - begin2) >> 2)) {
+                mem_00925134();
+            }
+            item2 = reinterpret_cast<uint8_t**>(static_cast<uintptr_t>(begin2))[k];
+            obj2 = *reinterpret_cast<uint8_t**>(item2 + 0x40);
+            val2 = *reinterpret_cast<uint32_t*>(obj2);
+
+            if (mem_00924FC4(item1, item2) && val1 == val2) {
+                matched = true;
+                break;
+            }
+        }
+
+        if (!matched) {
+            continue;
+        }
+
+        if (k == j) {
+            ++j;
+        }
+
+        uint8_t* val2_ptr = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(val2));
+        if (val2_ptr[0xbb] != 0 && ext_006872D0(val2_ptr) != 0 && ext_006872C0(val2_ptr) == 0) {
+            if (arg3 != 0) {
+                uint8_t str1[28];
+                uint8_t str2[28];
+                uint32_t s1 = ext_0041CEB0(obj1 + 0x34, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(str1)));
+                uint32_t s2 = ext_0041CEB0(obj2 + 0x34, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(str2)));
+
+                void* os = ext_00435D00(mem_00924FA0, reinterpret_cast<const char*>(0x0098f670));
+                os = mem_00924E94(os, item1);
+                os = ext_00435D00(os, reinterpret_cast<const char*>(0x0098f684));
+                os = mem_00924E94(os, reinterpret_cast<const void*>(static_cast<uintptr_t>(s2)));
+                os = ext_00435D00(os, reinterpret_cast<const char*>(0x0098f68c));
+                os = mem_00924E94(os, reinterpret_cast<const void*>(static_cast<uintptr_t>(s1)));
+                mem_00924E98(os, mem_00924E90);
+
+                mem_00924FF4(str2);
+                mem_00924FF4(str1);
+            }
+
+            void* dispatch_obj = base + 0xd4;
+            void** vtable = *reinterpret_cast<void***>(dispatch_obj);
+            auto vfunc1 = reinterpret_cast<void(__thiscall*)(void*, uint8_t*, uint8_t*)>(vtable[1]);
+            vfunc1(dispatch_obj, obj2, obj1 + 0x34);
+        }
+    }
+
+    return 1;
+}
+} // namespace lift_00697340
