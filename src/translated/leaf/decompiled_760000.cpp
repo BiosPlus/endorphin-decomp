@@ -18,6 +18,7 @@ void __stdcall fn_00766210(void* self, double scale) {
 }
 } // namespace lift_00766210
 #include <cstdint>
+#include <cmath>
 
 // [0x007648F0] sub_007648F0 (64 bytes)
 namespace lift_007648F0 {
@@ -2028,3 +2029,116 @@ extern void __thiscall fn_00763AF0(void* self, void* arg1) {
     }
 }
 } // namespace lift_00763AF0
+
+// [0x0076ADB0]
+namespace lift_0076ADB0 {
+// @name EulerAngles::normalizeDegrees
+// @class EulerAngles
+// @summary Converts Euler angles (degrees) to a rotation matrix, extracts and normalizes a quaternion, reconstructs the matrix, and converts back to Euler angles (degrees).
+
+extern double* ext_006C4220(double* out, const double* m);
+extern void __cdecl ext_006D80A0(void);
+
+extern const double mem_00993808;
+extern const double mem_0092A270;
+extern const double mem_00993CA0;
+extern const double mem_00993C88;
+extern const double mem_009324A8;
+extern const double mem_00993828;
+extern const double mem_0092A278;
+extern const double mem_0092C510;
+
+extern double* __stdcall sub_0076ADB0(double* out, double x, double y, double z, double /*unused*/) {
+    const double deg2rad = mem_00993808;
+    const double rx = x * deg2rad;
+    const double ry = y * deg2rad;
+    const double rz = z * deg2rad;
+
+    const double sx = std::sin(rx);
+    const double cx = std::cos(rx);
+    const double sy = std::sin(ry);
+    const double cy = std::cos(ry);
+    const double sz = std::sin(rz);
+    const double cz = std::cos(rz);
+
+    double m[9];
+    m[0] = cz * cy;
+    m[1] = sz * cy;
+    m[2] = -sy;
+    m[3] = (sy * sx) * cz - sz * cx;
+    m[4] = (sy * sx) * sz + cz * cx;
+    m[5] = cy * sx;
+    m[6] = (sy * cx) * cz + sz * sx;
+    m[7] = (sy * cx) * sz - cz * sx;
+    m[8] = cy * cx;
+
+    const double one = mem_0092A270;
+    const double quarter = mem_00993CA0;
+    const double eps = mem_00993C88;
+    const double half = mem_00993828;
+
+    double qx, qy, qz, qw;
+    double trace_sum = m[8] + m[4];
+    double t = (trace_sum + m[0] + one) * quarter;
+    if (t > eps) {
+        qw = std::sqrt(t);
+        double s = quarter / qw;
+        qx = (m[5] - m[7]) * s;
+        qy = (m[6] - m[2]) * s;
+        qz = (m[1] - m[3]) * s;
+    } else {
+        qw = 0.0;
+        double t2 = trace_sum * mem_009324A8;
+        if (t2 > eps) {
+            qx = std::sqrt(t2);
+            double s = half / qx;
+            qy = m[1] * s;
+            qz = m[2] * s;
+        } else {
+            qx = 0.0;
+            double t3 = (one - m[8]) * half;
+            if (t3 > eps) {
+                qy = std::sqrt(t3);
+                qz = (half / qy) * m[5];
+            } else {
+                qy = mem_0092A278;
+                qz = one;
+            }
+        }
+    }
+
+    qz = -qz;
+    double norm_sq = qw * qw + qx * qx + qy * qy + qz * qz;
+    double s = (norm_sq != mem_0092A278) ? (mem_0092C510 / norm_sq) : norm_sq;
+
+    double xs = qx * s;
+    double ys = qy * s;
+    double zs = qz * s;
+
+    double wx = qw * xs;
+    double wy = qw * ys;
+    double wz = qw * zs;
+
+    double xx = qx * xs;
+    double xy = qx * ys;
+    double xz = qx * zs;
+
+    double yy = qy * ys;
+    double yz = qy * zs;
+    double zz = qz * zs;
+
+    m[0] = one - yy - zz;
+    m[1] = xy + wz;
+    m[2] = xz - wy;
+    m[3] = xy - wz;
+    m[4] = (one - xx) - zz;
+    m[5] = yz + wx;
+    m[6] = xz + wy;
+    m[7] = yz - wx;
+    m[8] = (one - xx) - yy;
+
+    double* res = ext_006C4220(out, m);
+    ext_006D80A0();
+    return res;
+}
+} // namespace lift_0076ADB0
