@@ -8833,3 +8833,62 @@ uint8_t __thiscall fn_005A6130(void* self) {
     return found;
 }
 } // namespace lift_005A6130
+
+// [0x005A12B0]
+namespace lift_005A12B0 {
+void __thiscall ext_005A1150(void* self, int32_t arg1, uint32_t arg2);
+void __thiscall ext_005C2C30(void* self, uint32_t arg0);
+void __thiscall ext_005EBAC0(void* self, uint32_t arg0);
+void __thiscall ext_00673C20(void* iter);
+
+extern void(__cdecl* mem_00925134)();
+
+struct TreeIterator {
+    void* container;
+    uint8_t* node;
+};
+
+static void traverse_tree_598(uint8_t* tree, uint32_t arg0, bool use_5c2c30) {
+    uint8_t* head = *reinterpret_cast<uint8_t**>(tree + 0x04);
+    uint8_t* node = *reinterpret_cast<uint8_t**>(head);
+    TreeIterator it{tree, node};
+
+    for (;;) {
+        uint8_t* end_node = *reinterpret_cast<uint8_t**>(tree + 0x04);
+        if (it.container == nullptr || it.container != tree) {
+            mem_00925134();
+        }
+        if (it.node == end_node) {
+            break;
+        }
+        if (it.container == nullptr) {
+            mem_00925134();
+        }
+        if (it.node == *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(it.container) + 0x04)) {
+            mem_00925134();
+        }
+
+        uint8_t* obj = *reinterpret_cast<uint8_t**>(it.node + 0x28);
+        if (use_5c2c30) {
+            ext_005C2C30(obj, arg0);
+        } else {
+            ext_005EBAC0(obj, arg0);
+        }
+        ext_00673C20(&it);
+    }
+}
+
+// @name sub_005A12B0
+// @summary Sets state to 0 via ext_005A1150, traverses tree +0x598 calling ext_005C2C30, updates +0x160 and traverses tree +0x58C calling ext_005EBAC0.
+// @field Self +0x160 uint8_t field_0x160
+// @field Self +0x58C void* tree_58C
+// @field Self +0x590 void* tree_58C_head
+// @field Self +0x598 void* tree_598
+// @field Self +0x59C void* tree_598_head
+void __thiscall sub_005A12B0(uint8_t* self, uint32_t arg0) {
+    ext_005A1150(self, 0, arg0);
+    traverse_tree_598(self + 0x598, arg0, true);
+    ext_005EBAC0(self + 0x160, arg0);
+    traverse_tree_598(self + 0x58C, arg0, false);
+}
+} // namespace lift_005A12B0

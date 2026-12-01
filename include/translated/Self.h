@@ -563,7 +563,7 @@ struct Self_Fields {
     // +0x15C uint8_t                  tree_base  (evidence: 0x005BEC50) // CONFLICT: multiple definitions at +0x15C
     // +0x160 DWORD                    field_0x160  (evidence: 0x007B1E20) // CONFLICT: multiple definitions at +0x160
     // +0x160 uint32_t                 field_0x160  (evidence: 0x0051FBB0) // CONFLICT: multiple definitions at +0x160
-    // +0x160 uint8_t                  field_0x160  (evidence: 0x005A1070) // CONFLICT: multiple definitions at +0x160
+    // +0x160 uint8_t                  field_0x160  (evidence: 0x005A1070, 0x005A12B0) // CONFLICT: multiple definitions at +0x160
     // +0x160 void*                    field_0x160  (evidence: 0x005BF5F0) // CONFLICT: multiple definitions at +0x160
     // +0x160 uintptr_t                m_nTimerID  (evidence: 0x00430FA0) // CONFLICT: multiple definitions at +0x160
     // +0x160 void*                    subobject  (evidence: 0x005A1150) // CONFLICT: multiple definitions at +0x160
@@ -705,11 +705,15 @@ struct Self_Fields {
     // +0x568 void*                    vec_end  (evidence: 0x004051A0) // CONFLICT: multiple definitions at +0x568
     // +0x570 uint8_t                  field_0x570  (evidence: 0x004051A0)
     // +0x58C void*                    list1_sentinel  (evidence: 0x005A1150) // CONFLICT: multiple definitions at +0x58C
+    // +0x58C void*                    tree_58C  (evidence: 0x005A12B0) // CONFLICT: multiple definitions at +0x58C
     // +0x58C void*                    tree_container  (evidence: 0x005A1070) // CONFLICT: multiple definitions at +0x58C
     // +0x590 void*                    list1_head  (evidence: 0x005A1150) // CONFLICT: multiple definitions at +0x590
+    // +0x590 void*                    tree_58C_head  (evidence: 0x005A12B0) // CONFLICT: multiple definitions at +0x590
     // +0x590 void*                    tree_head  (evidence: 0x005A1070) // CONFLICT: multiple definitions at +0x590
-    // +0x598 void*                    list2_sentinel  (evidence: 0x005A1150)
-    // +0x59C void*                    list2_head  (evidence: 0x005A1150)
+    // +0x598 void*                    list2_sentinel  (evidence: 0x005A1150) // CONFLICT: multiple definitions at +0x598
+    // +0x598 void*                    tree_598  (evidence: 0x005A12B0) // CONFLICT: multiple definitions at +0x598
+    // +0x59C void*                    list2_head  (evidence: 0x005A1150) // CONFLICT: multiple definitions at +0x59C
+    // +0x59C void*                    tree_598_head  (evidence: 0x005A12B0) // CONFLICT: multiple definitions at +0x59C
     // +0x5EC int32_t                  enabled_flag  (evidence: 0x005A1150)
     // +0x5F0 int32_t                  default_state  (evidence: 0x005A1150)
     // +0x5F4 int32_t                  current_state  (evidence: 0x005A1150)
