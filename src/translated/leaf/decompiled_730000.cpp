@@ -2988,3 +2988,253 @@ bool __thiscall fn_00739C00(void* self, void* container) {
     return true;
 }
 } // namespace lift_00739C00
+
+// [0x007321A0] sub_007321A0 (704 bytes)
+namespace lift_007321A0 {
+struct FlaggedBlock_007321A0 {
+    uint8_t data[0x48];
+};
+
+extern void ext_006D2370(void* self);
+extern int32_t ext_006BC7D0(void* self);
+extern int32_t ext_006E8900(void* self);
+extern bool ext_00726770(void* self, uint32_t key);
+extern bool ext_00726860(void* self);
+extern uint32_t ext_00726B40(void* self, uint32_t key, uint32_t defaultValue);
+extern void ext_007268D0(void* self);
+extern void ext_006E82D0(void* self);
+extern double ext_00726BE0(void* self);
+extern int32_t ext_00726AE0(void* self);
+extern void ext_007873F0(void* self, void* arg1);
+extern void* ext_006D2390(void* self, void* arg1);
+extern int32_t ext_006E8860(void* self, FlaggedBlock_007321A0 arg);
+extern void ext_00726840(void* self);
+extern void ext_006D80A0(void* self);
+extern void ext_006E8790(void* self, uint8_t value);
+extern double ext_00726C20(void* self, uint32_t key, double dflt);
+extern void ext_006E87B0(void* self, double val);
+
+// @name Unknown::readVectorPairsAndDispatch_007321A0
+// @class Unknown
+// @summary Validates the +0xAC subobject chain, reads a count of vector pairs with flags, and dispatches them along with a trailing flag and clamped double to the target object.
+// @field Unknown +0xAC void* field_0xAC
+void fn_007321A0(void* self, void* other) {
+    auto subobj = [self]() -> void* {
+        return reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    };
+    auto target = [other]() -> void* {
+        return reinterpret_cast<void*>(static_cast<intptr_t>(ext_006BC7D0(other)));
+    };
+
+    uint8_t vec0[0x20];
+    uint8_t vec1[0x20];
+    ext_006D2370(vec0);
+    ext_006D2370(vec1);
+
+    ext_006E8900(target());
+
+    if (ext_00726770(subobj(), 0x00AAD494u)) {
+        if (ext_00726860(subobj())) {
+            int32_t count = static_cast<int32_t>(ext_00726B40(subobj(), 0x00AAD48Cu, 0));
+            if (count <= 0) {
+                ext_007268D0(subobj());
+                ext_006D80A0(vec1);
+                ext_006D80A0(vec0);
+                return;
+            }
+
+            do {
+                FlaggedBlock_007321A0 block;
+                ext_006E82D0(&block);
+
+                if (ext_00726770(subobj(), 0x00AAD484u)) {
+                    double* d0 = reinterpret_cast<double*>(vec0);
+                    for (int i = 0; i < 3; ++i) {
+                        d0[i] = ext_00726BE0(subobj());
+                    }
+                    double* d1 = reinterpret_cast<double*>(vec1);
+                    for (int i = 0; i < 3; ++i) {
+                        d1[i] = ext_00726BE0(subobj());
+                    }
+
+                    int32_t flag = ext_00726AE0(subobj());
+                    block.data[0] = flag != 0 ? 1 : 0;
+
+                    ext_007873F0(block.data + 0x08, vec0);
+                    ext_007873F0(block.data + 0x28, vec1);
+
+                    FlaggedBlock_007321A0 arg;
+                    arg.data[0] = block.data[0];
+                    ext_006D2390(arg.data + 0x08, block.data + 0x08);
+                    ext_006D2390(arg.data + 0x28, block.data + 0x28);
+
+                    ext_006E8860(target(), arg);
+                    ext_00726840(subobj());
+                }
+
+                ext_006D80A0(block.data + 0x28);
+                ext_006D80A0(block.data + 0x08);
+            } while (--count != 0);
+
+            uint32_t bval = ext_00726B40(subobj(), 0x00AAD478u, 0);
+            ext_006E8790(target(), bval != 0 ? 1 : 0);
+
+            double dval = ext_00726C20(subobj(), 0x00AAD468u, 0.0);
+            ext_006E87B0(target(), dval);
+
+            ext_007268D0(subobj());
+        }
+        ext_00726840(subobj());
+    }
+
+    ext_006D80A0(vec1);
+    ext_006D80A0(vec0);
+}
+} // namespace lift_007321A0
+
+// [0x00735300]
+namespace lift_00735300 {
+// @name sub_00735300
+// @summary Reads a configuration/extension block and populates an array of items on the target object.
+// @field Unknown +0xAC void* readerHolder
+
+
+struct LiftItem60 {
+    uint8_t raw[0x60];
+};
+
+void* __thiscall ext_006BC7F0(void* self);
+void __thiscall ext_006BB730(void* self);
+bool __thiscall ext_00726770(void* self, uint32_t key);
+bool __thiscall ext_00726860(void* self);
+uint32_t __thiscall ext_00726AA0(void* self, uint32_t key, uint32_t defaultValue);
+void* __thiscall ext_006B9D80(void* self, const char* s);
+uint8_t __thiscall ext_006BA7C0(void* self, const char* other);
+uint32_t __thiscall ext_006BB760(void* self);
+uint32_t __thiscall ext_00726B40(void* self, uint32_t key, uint32_t defaultValue);
+uint32_t __cdecl ext_006D97C0(uint32_t key);
+const char* __thiscall ext_006E7460(void* self);
+uint32_t __cdecl ext_006D9800(const char* name);
+void __thiscall ext_006BB750(void* self, uint32_t value);
+uint32_t __thiscall ext_006BB790(void* self);
+void __thiscall ext_006BB780(void* self, uint32_t value);
+uintptr_t __thiscall ext_006BB7C0(void* self);
+void __thiscall ext_006BB7B0(void* self, uint32_t value);
+int32_t __thiscall ext_007266C0(void* self, uint32_t key);
+void* __thiscall ext_006BB5D0(void* self);
+const char* __thiscall ext_00726A40(void* self);
+void* __thiscall ext_006B9EC0(void* self, const char* s);
+uint64_t* __thiscall ext_00726C60(void* self, uint64_t* out, uint32_t key);
+void __thiscall ext_007268D0(void* self);
+void* __thiscall ext_006BB5F0(void* self, void* src);
+void __thiscall ext_006BB870(void* self, LiftItem60 item);
+void __thiscall ext_00726840(void* self);
+uint32_t __thiscall ext_006BB7D0(void* self);
+uintptr_t __thiscall ext_006BB820(void* self);
+uint8_t __thiscall ext_006BB7E0(void* self, uint32_t index);
+void __thiscall ext_006B9D70(void* self);
+
+void __thiscall sub_00735300(void* self, void* arg0) {
+    void* edi = ext_006BC7F0(arg0);
+    ext_006BB730(edi);
+
+    void* reader = lift_field<uint8_t*>(self, 0xAC) + 4;
+    if (!ext_00726770(reader, 0x00AAD860u)) {
+        return;
+    }
+
+    reader = lift_field<uint8_t*>(self, 0xAC) + 4;
+    if (!ext_00726860(reader)) {
+        reader = lift_field<uint8_t*>(self, 0xAC) + 4;
+        ext_00726840(reader);
+        return;
+    }
+
+    reader = lift_field<uint8_t*>(self, 0xAC) + 4;
+    uint32_t val = ext_00726AA0(reader, 0x00AABC84u, 0x00AAD85Cu);
+
+    uint8_t str_78[0x40];
+    ext_006B9D80(str_78, reinterpret_cast<const char*>(static_cast<uintptr_t>(val)));
+
+    uint32_t res;
+    if (ext_006BA7C0(str_78, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00AAD85Cu)))) {
+        uint32_t def_val = ext_006BB760(edi);
+        reader = lift_field<uint8_t*>(self, 0xAC) + 4;
+        uint32_t k = ext_00726B40(reader, 0x00AAD850u, def_val);
+        res = ext_006D97C0(k);
+    } else {
+        const char* s = ext_006E7460(str_78);
+        res = ext_006D9800(s);
+    }
+
+    ext_006BB750(edi, res);
+
+    uint32_t def2 = ext_006BB790(edi);
+    reader = lift_field<uint8_t*>(self, 0xAC) + 4;
+    uint32_t val2 = ext_00726B40(reader, 0x00AAD844u, def2);
+    ext_006BB780(edi, val2);
+
+    uintptr_t def3 = ext_006BB7C0(edi);
+    reader = lift_field<uint8_t*>(self, 0xAC) + 4;
+    uint32_t val3 = ext_00726B40(reader, 0x00AAD834u, static_cast<uint32_t>(def3));
+    ext_006BB7B0(edi, val3);
+
+    reader = lift_field<uint8_t*>(self, 0xAC) + 4;
+    int32_t count = ext_007266C0(reader, 0x00AAD828u);
+    if (count > 0) {
+        int32_t ebp = count;
+        do {
+            LiftItem60 item_18;
+            ext_006BB5D0(&item_18);
+
+            reader = lift_field<uint8_t*>(self, 0xAC) + 4;
+            if (ext_00726770(reader, 0x00AAD828u)) {
+                reader = lift_field<uint8_t*>(self, 0xAC) + 4;
+                const char* s2 = ext_00726A40(reader);
+                ext_006B9EC0(&item_18, s2);
+
+                reader = lift_field<uint8_t*>(self, 0xAC) + 4;
+                if (ext_00726860(reader)) {
+                    uint64_t tmp64 = 0;
+                    reader = lift_field<uint8_t*>(self, 0xAC) + 4;
+                    uint64_t* out64 = ext_00726C60(reader, &tmp64, 0x00AAC1C4u);
+                    lift_field<uint32_t>(&item_18, 0x50) = static_cast<uint32_t>(*out64 & 0xFFFFFFFFu);
+                    lift_field<uint32_t>(&item_18, 0x54) = static_cast<uint32_t>((*out64 >> 32) & 0xFFFFFFFFu);
+
+                    uint32_t b58 = lift_field<uint8_t>(&item_18, 0x58);
+                    reader = lift_field<uint8_t*>(self, 0xAC) + 4;
+                    lift_field<uint8_t>(&item_18, 0x58) = (ext_00726B40(reader, 0x00AABC10u, b58) != 0) ? 1 : 0;
+
+                    reader = lift_field<uint8_t*>(self, 0xAC) + 4;
+                    ext_007268D0(reader);
+
+                    LiftItem60 item_copy;
+                    ext_006BB5F0(&item_copy, &item_18);
+                    ext_006BB870(edi, item_copy);
+                }
+
+                reader = lift_field<uint8_t*>(self, 0xAC) + 4;
+                ext_00726840(reader);
+            }
+
+            if (ext_006BB7D0(edi) != 0) {
+                uintptr_t def4 = ext_006BB820(edi);
+                reader = lift_field<uint8_t*>(self, 0xAC) + 4;
+                uint32_t val4 = ext_00726B40(reader, 0x00AAD814u, static_cast<uint32_t>(def4));
+                ext_006BB7E0(edi, val4);
+            }
+
+            ext_006B9D70(&item_18);
+            --ebp;
+        } while (ebp != 0);
+    }
+
+    reader = lift_field<uint8_t*>(self, 0xAC) + 4;
+    ext_007268D0(reader);
+
+    ext_006B9D70(str_78);
+
+    reader = lift_field<uint8_t*>(self, 0xAC) + 4;
+    ext_00726840(reader);
+}
+} // namespace lift_00735300
