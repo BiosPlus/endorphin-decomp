@@ -5533,3 +5533,114 @@ void fn_00534060(void* self, void* viewport, int32_t mode) {
     mem_009253D8(0x1700);
 }
 } // namespace lift_00534060
+
+// [0x0053FC70] sub_0053FC70 (776 bytes)
+namespace lift_0053FC70 {
+// Known callee 0x00596660: eraseInt32Range (erases [first,last) from an int32 buffer, shifting the tail down, sets end, writes a 2-pointer result to out)
+extern void ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+// Known callee 0x0043D780: AllocAndInitRecord (allocates a 0x18-byte tree head record, self-linked, isnil=1)
+extern void* ext_0043D780();
+// Known callee 0x0053FAD0: _Tree::InsertUnique (int32 key insert, returns pair<iterator,bool>)
+extern void ext_0053FAD0(void* self, void* out, const int32_t* key);
+// Known callee 0x0059A140: vector insert(pos, count, value) helper
+extern void ext_0059A140(void* self, void* out, void* pos, uint32_t count, uint32_t value);
+// Known callee 0x00419F50: TreeIterator::increment
+extern void ext_00419F50(void* self);
+// Known callee 0x005DF840: Tree::eraseRange (clears tree over [first,last))
+extern void ext_005DF840(void* self, void* a1, void* a2, void* first, void* a4, void* last);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (frees the tree head record)
+extern void ext_006A5C5C(void* head);
+
+// IAT slots: _invalid_parameter_noinfo and MSVCR80!memmove_s
+extern int mem_00925134;
+extern int mem_009251EC;
+
+// @name Unknown::rebuildBufferFromRecordTree_0053FC70
+// @class Unknown
+// @summary Clears the int32 buffer at +0xB8, builds a tree from packed records (skipping 0xBAADF00D markers), copies the tree keys back into the buffer, rotates the buffer by +0xE0 entries, then tears the tree down.
+// @field Unknown +0xb8 void* buffer
+// @field Unknown +0xe0 uint32_t rotateCount
+bool fn_0053FC70(void* self, uint32_t count, const int32_t* records, void* a3) {
+    (void)a3;
+
+    void* vec = lift_field<void*>(self, 0xb8);
+    int32_t* first = lift_field<int32_t*>(vec, 0x04);
+    int32_t* last = lift_field<int32_t*>(vec, 0x08);
+    if (first > last) {
+        using InvalidParamFn = void (*)();
+        InvalidParamFn invalidParam = *reinterpret_cast<InvalidParamFn*>(&mem_00925134);
+        invalidParam();
+    }
+
+    void* eraseOut[2] = {nullptr, nullptr};
+    ext_00596660(vec, eraseOut, vec, first, vec, last);
+
+    if (count == 0) {
+        return false;
+    }
+
+    struct TreeLocal {
+        void* head;
+        uint32_t size;
+    } tree{};
+    tree.head = ext_0043D780();
+
+    const int32_t* rec = records;
+    for (uint32_t i = count; i != 0; --i) {
+        const uint32_t n = static_cast<uint32_t>(rec[0]);
+        int32_t pr[2] = {rec[1], rec[4]};
+        if (static_cast<uint32_t>(pr[1]) != 0xbaadf00du) {
+            uint8_t insOut[8];
+            ext_0053FAD0(&tree, insOut, &pr[0]);
+        }
+        rec = reinterpret_cast<const int32_t*>(
+            reinterpret_cast<const uint8_t*>(rec) + 4 * static_cast<size_t>(n) + 0xc);
+    }
+
+    struct TreeIter {
+        TreeLocal* tree;
+        void* node;
+    } it{&tree, lift_field<void*>(tree.head, 0)};
+
+    while (it.node != tree.head) {
+        const uint32_t key = static_cast<uint32_t>(lift_field<int32_t>(it.node, 0x10));
+        ext_0059A140(vec, eraseOut, lift_field<int32_t*>(vec, 0x08), 1u, key);
+        ext_00419F50(&it);
+    }
+
+    const uint32_t rot = lift_field<uint32_t>(self, 0xe0);
+    if (rot >= tree.size) {
+        lift_field<uint32_t>(self, 0xe0) = 0;
+    } else {
+        for (uint32_t k = 0; k < rot; ++k) {
+            int32_t* begin = lift_field<int32_t*>(vec, 0x04);
+            int32_t* end = lift_field<int32_t*>(vec, 0x08);
+            const int32_t val = *begin;
+
+            const ptrdiff_t tailBytes = reinterpret_cast<uint8_t*>(end) -
+                                        reinterpret_cast<uint8_t*>(begin + 1);
+            if (tailBytes > 0) {
+                using MemmoveSFn = int (*)(void*, size_t, const void*, size_t);
+                MemmoveSFn memmoveS = *reinterpret_cast<MemmoveSFn*>(&mem_009251EC);
+                memmoveS(begin, static_cast<size_t>(tailBytes), begin + 1,
+                         static_cast<size_t>(tailBytes));
+            }
+            lift_field<int32_t*>(vec, 0x08) = end - 1;
+
+            int32_t* cur = lift_field<int32_t*>(vec, 0x08);
+            int32_t* cap = lift_field<int32_t*>(vec, 0x0c);
+            if (cur < cap) {
+                *cur = val;
+                lift_field<int32_t*>(vec, 0x08) = cur + 1;
+            } else {
+                ext_0059A140(vec, eraseOut, cur, 1u, static_cast<uint32_t>(val));
+            }
+        }
+    }
+
+    void* treeBegin = lift_field<void*>(tree.head, 0);
+    ext_005DF840(&tree, &tree, &tree, treeBegin, &tree, tree.head);
+    ext_006A5C5C(tree.head);
+    return true;
+}
+} // namespace lift_0053FC70

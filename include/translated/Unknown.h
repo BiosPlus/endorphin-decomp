@@ -3219,6 +3219,7 @@ struct Unknown_Fields {
     // +0xB5  uint8_t                  flag_b5  (evidence: 0x00747F00, 0x00747FD0) // CONFLICT: multiple definitions at +0xB5
     // +0xB6  uint8_t                  field_0xB6  (evidence: 0x00689E20)
     // +0xB7  uint8_t                  field_0xB7  (evidence: 0x00689E20)
+    // +0xB8  void*                    buffer  (evidence: 0x0053FC70) // CONFLICT: multiple definitions at +0xB8
     // +0xB8  uint32_t                 childCount  (evidence: 0x006DC2C0) // CONFLICT: multiple definitions at +0xB8
     // +0xB8  int32_t                  count  (evidence: 0x006DC370, 0x006DC560) // CONFLICT: multiple definitions at +0xB8
     // +0xB8  int32_t field_0xB8 (result of ext_006D3530)  (evidence: 0x006F9A10) // CONFLICT: multiple definitions at +0xB8
@@ -3484,6 +3485,7 @@ struct Unknown_Fields {
     // +0xE0  void* field_0xe0 (list holder pointer; sentinel is the holder node itself)  (evidence: 0x0049E580, 0x0049E700) // CONFLICT: multiple definitions at +0xE0
     // +0xE0  DWORD                    listEnd  (evidence: 0x0049F040) // CONFLICT: multiple definitions at +0xE0
     // +0xE0  uint8_t                  prop_size  (evidence: 0x006D8B10) // CONFLICT: multiple definitions at +0xE0
+    // +0xE0  uint32_t                 rotateCount  (evidence: 0x0053FC70) // CONFLICT: multiple definitions at +0xE0
     // +0xE0  uint32_t                 subobj1_vtable  (evidence: 0x00447680) // CONFLICT: multiple definitions at +0xE0
     // +0xE0  uint8_t                  subobj_0xE0  (evidence: 0x004BEC60, 0x00501B40) // CONFLICT: multiple definitions at +0xE0
     // +0xE0  uint32_t                 subobj_0xE0_vtable  (evidence: 0x0041BBF0) // CONFLICT: multiple definitions at +0xE0
