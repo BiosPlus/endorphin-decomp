@@ -10,6 +10,7 @@ namespace lifted_layout {
 struct XSIImporter_Fields {
     // +0x5C  uint8_t[1]               field_0x5c  (evidence: 0x005647F0) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  UnitConverter            unit_converter  (evidence: 0x00564A00) // CONFLICT: multiple definitions at +0x5C
+    // +0x414 uint8_t*                 field_0x414  (evidence: 0x00566CE0)
     // +0x418 void*                    object_registry  (evidence: 0x00564A00)
     // +0x420 int32_t                  current_frame_index  (evidence: 0x00564A00) // CONFLICT: multiple definitions at +0x420
     // +0x420 uint32_t                 field_0x420  (evidence: 0x005647F0) // CONFLICT: multiple definitions at +0x420
