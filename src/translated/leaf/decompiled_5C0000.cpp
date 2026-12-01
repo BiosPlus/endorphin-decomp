@@ -5787,3 +5787,36 @@ void fn_005C1310(void* self, void* p, float blend) {
     }
 }
 } // namespace lift_005C1310
+
+// [0x005C8560]
+namespace lift_005C8560 {
+extern uint32_t __cdecl ext_00480920();
+extern void __thiscall ext_00648420(void* self, void* a, uint32_t b, uint32_t c);
+extern uint32_t mem_00B40640;
+
+// @name Unknown::relayRelinkWithDefaults_5C8560
+// @class Unknown
+// @summary Relays a relink call through self->+0x16C, resolving default payload/id arguments when omitted.
+// @field Unknown +0x04 void* vtable_0x04
+// @field Unknown +0x16C void* field_0x16C
+void __thiscall fn_005C8560(void* self, void* a, uint32_t b, uint32_t c) {
+    void* target = lift_field<void*>(self, 0x16C);
+    if (!target) {
+        return;
+    }
+
+    if (b == 0 && a == nullptr) {
+        b = ext_00480920();
+    }
+
+    if (c == 0) {
+        void* subobj = static_cast<uint8_t*>(self) + 0x4;
+        void** vtable = *reinterpret_cast<void***>(subobj);
+        using Vfn = uint32_t (__thiscall*)(void*, uint32_t);
+        Vfn fn = reinterpret_cast<Vfn>(vtable[3]);
+        c = fn(subobj, mem_00B40640);
+    }
+
+    ext_00648420(target, a, b, c);
+}
+} // namespace lift_005C8560
