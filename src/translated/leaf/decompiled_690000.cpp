@@ -7467,3 +7467,77 @@ void __thiscall fn_0069E880(void* self, [[maybe_unused]] std::uint32_t hiddenArg
     }
 }
 } // namespace lift_0069E880
+
+// [0x0069EB70]
+namespace lift_0069EB70 {
+// @name Unknown::insertOneAndGetIterator_0069EB70
+// @class Unknown
+// @summary Inserts one 0x50-byte element at pos (validated against owner) and writes {self, iterator} to out.
+// @field Unknown +0x04 uint8_t* begin
+// @field Unknown +0x08 uint8_t* end
+
+extern void ext_0069E880(void* self, std::uint32_t hiddenArg0, std::uint8_t* pos, std::uint32_t count, const void* value);
+extern int mem_00925134; // MSVCR80!_invalid_parameter_noinfo IAT slot (failure path only)
+
+namespace {
+
+constexpr std::intptr_t kElemSize = 0x50; // 80-byte elements
+
+inline std::uintptr_t addr(const void* p) {
+    return reinterpret_cast<std::uintptr_t>(p);
+}
+
+inline uint8_t* at_addr(std::uintptr_t a) {
+    return reinterpret_cast<uint8_t*>(a);
+}
+
+// Calls the CRT invalid-parameter handler through the IAT slot (real access).
+inline void invalid_parameter() {
+    using Fn = void (*)();
+    (*reinterpret_cast<Fn*>(&mem_00925134))();
+}
+
+} // namespace
+
+void fn_0069EB70(void* self, void* out, void* owner, uint8_t* pos, const void* value) {
+    // Phase 1: compute the insertion index of pos relative to begin.
+    uint8_t* begin = lift_field<uint8_t*>(self, 0x04);
+    std::intptr_t index = 0;
+
+    if (begin != nullptr) {
+        uint8_t* end = lift_field<uint8_t*>(self, 0x08);
+        std::intptr_t count = (static_cast<std::intptr_t>(addr(end)) -
+                               static_cast<std::intptr_t>(addr(begin))) / kElemSize;
+        if (count != 0) {
+            if (addr(begin) > addr(end)) {
+                invalid_parameter(); // range invariant violated
+            }
+            if (owner == nullptr || owner != self) {
+                invalid_parameter(); // owner must be the container itself
+            }
+            index = (static_cast<std::intptr_t>(addr(pos)) -
+                     static_cast<std::intptr_t>(addr(begin))) / kElemSize;
+        }
+    }
+
+    // Phase 2: insert one element before pos.
+    ext_0069E880(self, static_cast<std::uint32_t>(addr(owner)), pos, 1, value);
+
+    // Phase 3: re-read the range and rebuild the iterator from the index.
+    uint8_t* new_begin = lift_field<uint8_t*>(self, 0x04);
+    uint8_t* new_end = lift_field<uint8_t*>(self, 0x08);
+    if (addr(new_begin) > addr(new_end)) {
+        invalid_parameter();
+    }
+
+    uint8_t* result = at_addr(addr(new_begin) + static_cast<std::uintptr_t>(index * kElemSize));
+    if (addr(result) > addr(new_end) || addr(result) < addr(new_begin)) {
+        invalid_parameter();
+    }
+
+    // Output: {self, iterator}.
+    auto* out_bytes = static_cast<uint8_t*>(out);
+    *reinterpret_cast<void**>(out_bytes) = self;
+    *reinterpret_cast<uint8_t**>(out_bytes + 4) = result;
+}
+} // namespace lift_0069EB70
