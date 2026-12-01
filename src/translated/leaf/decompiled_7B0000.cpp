@@ -8909,3 +8909,57 @@ uint32_t fn_007B0A40(void* ctx, void* entry) {
     }
 }
 } // namespace lift_007B0A40
+
+// [0x007B16E0] sub_007B16E0 (224 bytes)
+namespace lift_007B16E0 {
+// Known callee 0x007B0A40: TIFFFetchNormalTag (Fetches a normal TIFF directory tag entry and sets the corresponding field on the TIFF context.)
+extern uint32_t ext_007B0A40(void* ctx, void* entry);
+// Known callee 0x007B04C0: AllocZeroOrNotifyHook (Allocates a zeroed global block of the given size; on failure, dispatches (*out, 0x00AB13D8, arg3) to the optional hook and returns 0.)
+extern uint32_t ext_007B04C0(uint32_t* out, uint32_t size, uint32_t arg3);
+// Known callee 0x007B10D0: tiffDirEntryGetOrWriteValue (If entry->field_04 == 1, store inline entry->field_08 to *out and return 1; otherwise call ext_007B06F0 and return 1 on success, 0 on failure.)
+extern uint32_t ext_007B10D0(uint32_t ctx, uint32_t entry, uint32_t out);
+// Callee 0x00798FF0: sub_00798FF0 (32B), called as (ctx, tag, buf)
+extern uint32_t ext_00798FF0(void* ctx, uint32_t tag, uint32_t buf);
+// Known callee 0x0079AF50: FreeGlobalMemory (Frees the global memory handle passed as its single stack argument via GlobalFree and returns GlobalFree's result.)
+extern uint32_t ext_0079AF50(uint32_t hMem);
+// .rdata string "for \"ReferenceBlackWhite\" array"
+extern int mem_00999410;
+
+// @name tiffReadFloatArrayTag
+// @summary Reads a TIFF directory entry's value array: RATIONAL (type 5) entries are delegated to ext_007B0A40; otherwise the raw uint32 values are fetched into a temporary buffer, converted to floats in a second buffer, and handed to ext_00798FF0, with both temporary buffers freed.
+// @field TIFFDirEntry +0x00 uint16_t tag
+// @field TIFFDirEntry +0x02 uint16_t type
+// @field TIFFDirEntry +0x04 uint32_t count
+uint32_t fn_007B16E0(void* ctx, void* entry) {
+    if (lift_field<uint16_t>(entry, 0x02) == 5) {
+        return ext_007B0A40(ctx, entry);
+    }
+
+    const uint32_t count = lift_field<uint32_t>(entry, 0x04);
+    const uint32_t tag = lift_field<uint16_t>(entry, 0x00);
+    const uint32_t desc = (uint32_t)(uintptr_t)&mem_00999410;
+    const uint32_t ctxVal = (uint32_t)(uintptr_t)ctx;
+    const uint32_t entryVal = (uint32_t)(uintptr_t)entry;
+
+    uint32_t result = 0;
+    uint32_t first = ext_007B04C0(reinterpret_cast<uint32_t*>(ctx), count << 2, desc);
+
+    if (first != 0 && ext_007B10D0(ctxVal, entryVal, first) != 0) {
+        uint32_t second = ext_007B04C0(reinterpret_cast<uint32_t*>(ctx), count << 2, desc);
+        if (second != 0) {
+            const uint32_t* src = reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(first));
+            float* dst = reinterpret_cast<float*>(static_cast<uintptr_t>(second));
+            for (uint32_t i = 0; i < count; ++i) {
+                dst[i] = static_cast<float>(static_cast<int64_t>(src[i]));
+            }
+            result = ext_00798FF0(ctx, tag, second);
+            ext_0079AF50(second);
+        }
+    }
+
+    if (first != 0) {
+        ext_0079AF50(first);
+    }
+    return result;
+}
+} // namespace lift_007B16E0

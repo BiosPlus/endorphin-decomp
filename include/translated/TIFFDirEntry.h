@@ -8,8 +8,11 @@
 // Recovered field layout for TIFFDirEntry:
 namespace lifted_layout {
 struct TIFFDirEntry_Fields {
-    // +0x0   uint16_t                 tdir_tag  (evidence: 0x007BA3E0, 0x007BA4B0)
-    // +0x2   uint16_t                 tdir_type  (evidence: 0x007BA3E0, 0x007BA4B0)
+    // +0x0   uint16_t                 tag  (evidence: 0x007B16E0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint16_t                 tdir_tag  (evidence: 0x007BA3E0, 0x007BA4B0) // CONFLICT: multiple definitions at +0x0
+    // +0x2   uint16_t                 tdir_type  (evidence: 0x007BA3E0, 0x007BA4B0) // CONFLICT: multiple definitions at +0x2
+    // +0x2   uint16_t                 type  (evidence: 0x007B16E0) // CONFLICT: multiple definitions at +0x2
+    // +0x4   uint32_t                 count  (evidence: 0x007B16E0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 tdir_count  (evidence: 0x007BA3E0, 0x007BA470, 0x007BA4B0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 type  (evidence: 0x007B08E0) // CONFLICT: multiple definitions at +0x4
     // +0x8   uint32_t                 tdir_offset  (evidence: 0x007BA3E0, 0x007BA470, 0x007BA4B0) // CONFLICT: multiple definitions at +0x8
