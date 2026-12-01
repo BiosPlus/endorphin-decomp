@@ -9570,3 +9570,160 @@ extern void __fastcall fn_006D8D60(void* self) {
     ext_00705450(self);
 }
 } // namespace lift_006D8D60
+
+// [0x006DA370] sub_006DA370 (1884 bytes)
+namespace lift_006DA370 {
+// Known callee 0x006D98D0: sub_006D98D0 (Returns global int32 value from mem_00AA91C0.)
+extern int32_t ext_006D98D0(void);
+// Unlifted helper 0x006A6F00 (832B): 64-bit binary op, stdcall with two int64 args.
+extern int64_t ext_006A6F00(int64_t x, int64_t y);
+
+namespace {
+
+// Call helper with explicit 64-bit operands (matches the asm's push-pair layout).
+inline int64_t op64(int64_t x, int64_t y) { return ext_006A6F00(x, y); }
+
+// Sign-extend a 32-bit argument to 64 bits (asm uses cdq for this).
+inline int64_t sx(int32_t v) { return static_cast<int64_t>(v); }
+
+// One link of a fold chain: acc = op64(acc + sign_extend(a), c).
+inline int64_t step(int64_t acc, int32_t a, int64_t c) { return op64(acc + sx(a), c); }
+
+// Shared arm for the three selectors that split a2 by 10 (asm: 0x66666667 magic).
+// q = a2 / 10, rem = a2 % 10. rem == 0 takes the "zero" path; otherwise an
+// index derived from a3/a4 is computed and a5 is replaced by that index.
+int64_t digit_arm(int32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5,
+                  int64_t zero_c, int64_t w_c, int64_t y_c, int64_t t_c,
+                  int64_t g_c, uint32_t k3) {
+    const int32_t q = a2 / 10;
+    const int32_t rem = a2 % 10;
+
+    int64_t v;
+    int32_t slot;  // the a5 stack slot (overwritten by idx on the nonzero path)
+    if (rem == 0) {
+        v = op64(sx(a3), zero_c) + sx(a4);
+        slot = a5;
+    } else {
+        const uint32_t e = (a3 == 0) ? 2u : 0u;
+        const int32_t am = static_cast<int32_t>(static_cast<uint32_t>(a4) - e);
+        const int32_t pos = (a3 - 1) < 0 ? 0 : (a3 - 1);
+        const int32_t base = am < 0 ? 0 : am;
+        const uint32_t idx_u = static_cast<uint32_t>(base) + 2u * static_cast<uint32_t>(pos) +
+                               k3 * static_cast<uint32_t>(a3);
+        const int32_t idx = static_cast<int32_t>(idx_u);
+        const int64_t g = op64(sx(rem - 1), g_c);
+        const uint64_t sign_word = (idx < 0) ? 0xFFFFFFFFull : 0ull;
+        v = static_cast<int64_t>((sign_word << 32) + static_cast<uint32_t>(a3) +
+                                 static_cast<uint64_t>(g) + static_cast<uint64_t>(g_c + 2));
+        slot = idx;
+    }
+
+    const int64_t w = op64(v, w_c);
+    const int64_t x = op64(sx(a1), 6);
+    const int64_t y = op64(x + sx(q), y_c);
+    const int64_t t = op64(y + sx(slot), t_c);
+    return t + w;
+}
+
+}  // namespace
+
+// @name Int64SelectorFold
+// @summary Selector-driven 64-bit fold of six int32 inputs; result stored through self.
+// @field <none> +0x00 int64_t result
+void fn_006DA370(void* self, int32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5,
+                 int32_t a6) {
+    const int32_t sel = (a6 != 0) ? a6 : ext_006D98D0();
+    const uint32_t which = static_cast<uint32_t>(sel) - 1u;
+    if (which > 12u) {
+        return;  // out-of-range selector: asm returns without storing
+    }
+
+    int64_t r = 0;
+    switch (which) {
+        case 0: {  // selector 1
+            int64_t v = step(0, a1, 60);
+            v = step(v, a2, 60);
+            v = step(v, a3, 25);
+            v = step(v, a4, 2);
+            r = step(v, a5, 0x370ee598);
+            break;
+        }
+        case 1: {  // selector 2
+            int64_t v = step(0, a1, 60);
+            v = step(v, a2, 60);
+            v = step(v, a3, 50);
+            r = step(v, a4, 0x370ee598);
+            break;
+        }
+        case 2: {  // selector 3
+            int64_t v = step(0, a1, 60);
+            v = step(v, a2, 60);
+            v = step(v, a3, 100);
+            r = step(v, a4, 0x1b8772cc);
+            break;
+        }
+        case 3: {  // selector 4
+            int64_t v = step(0, a1, 60);
+            v = step(v, a2, 60);
+            v = step(v, a3, 30);
+            v = step(v, a4, 2);
+            r = step(v, a5, 0x2de1bf54);
+            break;
+        }
+        case 4:  // selector 5
+            r = digit_arm(a1, a2, a3, a4, a5, 0x1e, 0x5bc37ea8, 0x8c7c, 0x2de1bf54, 0x706, 28u);
+            break;
+        case 5: {  // selector 6
+            int64_t v = step(0, a1, 60);
+            v = step(v, a2, 60);
+            v = step(v, a3, 60);
+            r = step(v, a4, 0x2de1bf54);
+            break;
+        }
+        case 6: {  // selector 7
+            int64_t v = step(0, a1, 60);
+            v = step(v, a2, 60);
+            v = step(v, a3, 120);
+            r = step(v, a4, 0x16f0dfaa);
+            break;
+        }
+        case 7: {  // selector 8
+            int64_t v = step(0, a1, 60);
+            v = step(v, a2, 60);
+            v = step(v, a3, 1000);
+            r = step(v, a4, 0x02c0beae);
+            break;
+        }
+        case 8: {  // selector 9
+            int64_t v = step(0, a1, 60);
+            v = step(v, a2, 60);
+            v = step(v, a3, 24);
+            r = step(v, a4, 0x72b45e52);
+            break;
+        }
+        case 9: {  // selector 10
+            int64_t v = step(0, a1, 60);
+            v = step(v, a2, 60);
+            v = step(v, a3, 48);
+            r = step(v, a4, 0x395a2f29);
+            break;
+        }
+        case 10:  // selector 11
+            r = digit_arm(a1, a2, a3, a4, a5, 0x1e, 0x5bdafd3e, 0x8c7c, 0x2ded7e9f, 0x706, 28u);
+            break;
+        case 11: {  // selector 12
+            int64_t v = step(0, a1, 60);
+            v = step(v, a2, 60);
+            v = step(v, a3, 30);
+            v = step(v, a4, 2);
+            r = step(v, a5, 0x2ded7e9f);
+            break;
+        }
+        case 12:  // selector 13
+            r = digit_arm(a1, a2, a3, a4, a5, 0x18, 0x72d1c320, 0x705c, 0x3968e190, 0x59e, 22u);
+            break;
+    }
+
+    *static_cast<int64_t*>(self) = r;
+}
+} // namespace lift_006DA370
