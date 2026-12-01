@@ -2622,3 +2622,72 @@ void fn_00732460(void* self, void* other) {
     ext_006D80A0();
 }
 } // namespace lift_00732460
+
+// [0x007325C0] sub_007325C0 (544 bytes)
+namespace lift_007325C0 {
+extern void* ext_0077FB40(void* self);
+extern bool ext_00726770(void* self, uint32_t key);
+extern bool ext_00726860(void* self);
+extern uint32_t ext_00726B40(void* self, uint32_t key, uint32_t defaultValue);
+extern int32_t ext_006BC7D0(void* self);
+extern void ext_006E8600(void* self, uint8_t value);
+extern void ext_006E86A0(void* self, uint32_t value);
+extern double ext_00726C20(void* self, uint32_t key, double dflt);
+extern void ext_006E86C0(void* self, double value);
+extern void ext_006E86F0(void* self, double value);
+extern void ext_006E8750(void* self, double value);
+extern double ext_00726BE0(void* self);
+extern void ext_00726840(void* self);
+extern void ext_006E8620(void* self, double c0, double c1, double c2, double c3);
+extern void ext_007268D0(void* self);
+extern void ext_006D80A0();
+
+// @name Unknown::readPropertiesAndDispatch_007325C0
+// @class Unknown
+// @summary Validates the +0xAC subobject chain, reads boolean, integer, scalar double, and Color4d properties, and dispatches them to the target object.
+// @field Unknown +0xAC void* field_0xAC
+void fn_007325C0(void* self, void* other) {
+    auto subobj = [self]() -> void* {
+        return reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    };
+    auto target = [other]() -> void* {
+        return reinterpret_cast<void*>(static_cast<intptr_t>(ext_006BC7D0(other)));
+    };
+
+    double buf[4];
+    ext_0077FB40(buf);
+
+    if (ext_00726770(subobj(), 0x00AAD510u)) {
+        if (ext_00726860(subobj())) {
+            uint32_t bval = ext_00726B40(subobj(), 0x00AAD504u, 0);
+            ext_006E8600(target(), bval != 0 ? 1 : 0);
+
+            uint32_t uval = ext_00726B40(subobj(), 0x00AAD4FCu, 0);
+            ext_006E86A0(target(), uval);
+
+            double d0 = ext_00726C20(subobj(), 0x00AAD4F0u, 0.0);
+            ext_006E86C0(target(), d0);
+
+            double d1 = ext_00726C20(subobj(), 0x00AAD4E4u, 0.0);
+            ext_006E86F0(target(), d1);
+
+            double d2 = ext_00726C20(subobj(), 0x00AAD4DCu, 0.0);
+            ext_006E8750(target(), d2);
+
+            double arr[4] = {};
+            if (ext_00726770(subobj(), 0x00AAD4D0u)) {
+                for (int i = 0; i < 4; ++i) {
+                    arr[i] = ext_00726BE0(subobj());
+                }
+                ext_00726840(subobj());
+            }
+
+            ext_006E8620(target(), arr[0], arr[1], arr[2], arr[3]);
+            ext_007268D0(subobj());
+        }
+        ext_00726840(subobj());
+    }
+
+    ext_006D80A0();
+}
+} // namespace lift_007325C0
