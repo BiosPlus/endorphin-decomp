@@ -7874,3 +7874,35 @@ extern void __thiscall fn_006FA320(void* self) {
     ext_006FA830(self);
 }
 } // namespace lift_006FA320
+
+// [0x006FC160] sub_006FC160 (91 bytes)
+namespace lift_006FC160 {
+extern DWORD ext_006FC010(void* self, DWORD payload, DWORD arg1, int32_t flag);
+extern DWORD ext_006FB650(void* self, DWORD arg1, DWORD arg2);
+
+// @name Node::linkSlotIfInBounds_006FC160
+// @class Node
+// @summary If index < field_0x14, looks up 12-byte entry at field_0x10[index] and forwards its record's second DWORD (or 0) with arg1 and -1 to ext_006FC010; otherwise forwards arg1 and 0 to ext_006FB650.
+// @field Node +0x10 DWORD field_0x10
+// @field Node +0x14 int32_t field_0x14
+DWORD fn_006FC160(void* self, int32_t index, DWORD arg1) {
+    int32_t count = lift_field<int32_t>(self, 0x14);
+    if (index >= count) {
+        return ext_006FB650(self, arg1, 0);
+    }
+
+    DWORD table = lift_field<DWORD>(self, 0x10);
+    void* entry = reinterpret_cast<void*>(static_cast<uintptr_t>(table) + 12u * static_cast<uintptr_t>(index));
+
+    DWORD entryKey = lift_field<DWORD>(entry, 0);
+    DWORD recAddr = lift_field<DWORD>(entry, 4);
+    DWORD payload = 0;
+    if (recAddr != 0) {
+        void* rec = reinterpret_cast<void*>(static_cast<uintptr_t>(recAddr));
+        if (lift_field<DWORD>(rec, 0) == entryKey) {
+            payload = lift_field<DWORD>(rec, 4);
+        }
+    }
+    return ext_006FC010(self, payload, arg1, -1);
+}
+} // namespace lift_006FC160
