@@ -11148,3 +11148,58 @@ void __thiscall fn_00577390(void* self, void* outStream, int32_t frameIndex, voi
     ext_00576870(self, outStream, frameIndex, node, identityMat);
 }
 } // namespace lift_00577390
+
+// [0x00575FB0]
+namespace lift_00575FB0 {
+extern void __thiscall ext_005757F0(void* self, void* node, float* out_matrix);
+extern void __thiscall ext_0067E820(void* self, const float* rhs);
+extern void __thiscall ext_0067E650(void* self, float a);
+extern void __thiscall ext_0067E990(void* self, const float* rhs);
+
+extern float mem_00957754;
+
+static void init_identity_matrix(float* m) {
+    for (int i = 0; i < 16; ++i) {
+        m[i] = 0.0f;
+    }
+    m[0] = 1.0f;
+    m[5] = 1.0f;
+    m[10] = 1.0f;
+    m[15] = 1.0f;
+}
+
+// @name Unknown::applyNodeAndRotationTransform
+// @class Unknown
+// @summary Applies node hierarchy transform if enabled (+0xc8) and a 90-degree rotation transform if flag (+0x70) is clear.
+// @field Unknown +0x70 uint8_t skipRotationFlag
+// @field Unknown +0xc8 uint8_t applyNodeTransformFlag
+// @field Unknown +0x420 uint32_t transformIndex
+void __thiscall sub_00575FB0(void* self, void* arg1, void* arg2) {
+    void** vtbl = *reinterpret_cast<void***>(arg1);
+    using CheckFn = uint8_t(__thiscall*)(void*);
+    if (!reinterpret_cast<CheckFn>(vtbl[0x70 / 4])(arg1)) {
+        return;
+    }
+
+    float mat[16];
+    void* sub_obj = static_cast<char*>(arg1) + 4;
+    void** sub_vtbl = *reinterpret_cast<void***>(sub_obj);
+    using GetTargetFn = void*(__thiscall*)(void*, uint32_t);
+    auto get_target = reinterpret_cast<GetTargetFn>(sub_vtbl[0x0c / 4]);
+    uint32_t idx = lift_field<uint32_t>(self, 0x420);
+
+    if (lift_field<uint8_t>(self, 0xc8) != 0) {
+        init_identity_matrix(mat);
+        ext_005757F0(self, arg2, mat);
+        void* target = get_target(sub_obj, idx);
+        ext_0067E820(target, mat);
+    }
+
+    if (lift_field<uint8_t>(self, 0x70) == 0) {
+        init_identity_matrix(mat);
+        ext_0067E650(mat, mem_00957754);
+        void* target = get_target(sub_obj, idx);
+        ext_0067E990(target, mat);
+    }
+}
+} // namespace lift_00575FB0
