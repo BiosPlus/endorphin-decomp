@@ -3944,3 +3944,64 @@ void fn_004DA180(void* self, uint32_t n, Str28 val) {
     string_dtor();
 }
 } // namespace lift_004DA180
+
+// [0x004D3A40] sub_004D3A40 (231 bytes)
+namespace lift_004D3A40 {
+// Known callee 0x004EE590: Unknown::assignFirstRecordAndRebind (thiscall: self=ecx, one stack arg: const std::string&).
+void __thiscall ext_004EE590(void* self, const void* value);
+// MSVCP80 IAT slot: std::basic_string<char>::basic_string(const char*), __thiscall.
+extern uint32_t mem_00924FE4;
+// MSVCP80 IAT slot: std::basic_string<char>::operator=(const basic_string&), __thiscall -> basic_string&.
+extern uint32_t mem_00924FDC;
+// MSVCP80 IAT slot: std::basic_string<char>::~basic_string(), __thiscall.
+extern uint32_t mem_00924FF4;
+
+// @name Unknown::bindLiteralRecords_004D3A40
+// @class Unknown
+// @summary Assigns two literal std::strings into this+0x3B4 and this+0x404, then registers this+0x180 as the target of two records at this+0x398 and this+0x3E8 via assignFirstRecordAndRebind.
+// @field Unknown +0x180 uint8_t field_0x180
+// @field Unknown +0x398 uint8_t field_0x398
+// @field Unknown +0x3B4 uint8_t str_3B4
+// @field Unknown +0x3D0 uint32_t flag_3D0
+// @field Unknown +0x3E4 void* ptr_3E4
+// @field Unknown +0x3E8 uint8_t field_0x3E8
+// @field Unknown +0x404 uint8_t str_404
+// @field Unknown +0x420 uint32_t flag_420
+// @field Unknown +0x434 void* ptr_434
+void fn_004D3A40(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    // MSVC std::string (VS2005 layout) is 0x1C bytes; these are opaque temporaries for the MSVCP80 calls.
+    alignas(8) uint8_t tmp1[0x1C];
+    alignas(8) uint8_t tmp2[0x1C];
+
+    using CtorFn = void(__thiscall*)(void* self, const char* s);
+    using AssignFn = void*(__thiscall*)(void* self, const void* src);
+    using DtorFn = void(__thiscall*)(void* self);
+
+    auto strCtor = reinterpret_cast<CtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    auto strAssign = reinterpret_cast<AssignFn>(static_cast<uintptr_t>(mem_00924FDC));
+    auto strDtor = reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+
+    // The original SEH frame (fs:[0] registration and state updates) only guards the temporaries
+    // against exceptions and carries no data, so it is not reproduced.
+
+    // First literal: this+0x3B4 = std::string("...") via a temporary.
+    strCtor(tmp1, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0094834Cu)));
+    strAssign(base + 0x3B4, tmp1);
+    strDtor(tmp1);
+
+    lift_field<uint32_t>(self, 0x3D0) = 1;
+    lift_field<void*>(self, 0x3E4) = base + 0x180;
+    ext_004EE590(base + 0x398, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00AE6004u)));
+
+    // Second literal: this+0x404 = std::string("...") via a temporary.
+    strCtor(tmp2, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00948338u)));
+    strAssign(base + 0x404, tmp2);
+    strDtor(tmp2);
+
+    lift_field<uint32_t>(self, 0x420) = 1;
+    lift_field<void*>(self, 0x434) = base + 0x180;
+    ext_004EE590(base + 0x3E8, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00AE6154u)));
+}
+} // namespace lift_004D3A40
