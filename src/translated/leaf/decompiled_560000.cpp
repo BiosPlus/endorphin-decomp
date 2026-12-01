@@ -7477,3 +7477,184 @@ void __thiscall fn_00565300(void* self, void* target, void* model) {
     ext_00563FE0(self, target, model);
 }
 } // namespace lift_00565300
+
+// [0x00564A00]
+namespace lift_00564A00 {
+namespace {
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct MsvcString {
+    uint8_t storage[0x1c];
+};
+} // namespace
+
+void __stdcall ext_00563520(void* out_str, void* model);
+void* __thiscall ext_005A0F70(void* self, const void* key);
+void* __thiscall ext_007C5664(void* model);
+uint8_t __thiscall ext_00563260(void* self, void* model);
+void* __thiscall ext_007C5658(void* model);
+int32_t __thiscall ext_007C56C4(void* xform);
+void** __thiscall ext_007C56BE(void* xform);
+Vec3* __thiscall ext_007C5676(void* xform, Vec3* out);
+Vec3* __thiscall ext_00554EB0(void* self, Vec3* out, float x, float y, float z);
+Vec3* __thiscall ext_007C5670(void* xform, Vec3* out);
+Vec3* __thiscall ext_00553340(void* self, Vec3* out, float x, float y, float z);
+int32_t __thiscall ext_007C56B8(void* fcurve);
+float __thiscall ext_007C56B2(void* fcurve, float frame);
+float __thiscall ext_00554D40(void* self, float value);
+float __thiscall ext_00553170(void* self, float value);
+void __thiscall ext_00563A40(void* self, void* model, float* out_scale);
+void __thiscall ext_0067E410(void* self, int32_t order_bits, const float* angles);
+void __thiscall ext_00563E80(void* self, void* target, void* model);
+void __thiscall ext_00563FE0(void* self, void* target, void* model);
+void** __thiscall ext_007C5616(void* model);
+int32_t __thiscall ext_007C561C(void* model);
+
+extern uintptr_t mem_00924FF4; // MSVCP80!std::string::~basic_string()
+
+// @name XSIImporter::importModelHierarchyFrame
+// @class XSIImporter
+// @summary Imports translation and Euler rotation FCurves for a CSLModel and its children at the current frame.
+// @field XSIImporter +0x5c UnitConverter unit_converter
+// @field XSIImporter +0x418 void* object_registry
+// @field XSIImporter +0x420 int32_t current_frame_index
+// @field XSIImporter +0x474 float current_frame_time
+extern void __thiscall fn_00564A00(void* self, void* model) {
+    if (model == nullptr) {
+        return;
+    }
+
+    MsvcString name_str{};
+    ext_00563520(&name_str, model);
+
+    void* obj = ext_005A0F70(lift_field<void*>(self, 0x418), &name_str);
+    if (obj != nullptr) {
+        if (ext_007C5664(model) != nullptr) {
+            void* xform = ext_007C5664(model);
+            void* rot_xform = ext_007C5664(model);
+            if (ext_00563260(self, model) != 0) {
+                rot_xform = ext_007C5658(model);
+            }
+
+            int32_t fcurve_count = ext_007C56C4(xform);
+            void** fcurves = ext_007C56BE(xform);
+
+            Vec3 tmp{};
+            float trans[3];
+            trans[0] = ext_007C5676(xform, &tmp)->x;
+            trans[1] = ext_007C5676(xform, &tmp)->y;
+            trans[2] = ext_007C5676(xform, &tmp)->z;
+
+            void* unit_conv = static_cast<uint8_t*>(self) + 0x5c;
+            Vec3* scaled_trans = ext_00554EB0(unit_conv, &tmp, trans[0], trans[1], trans[2]);
+            trans[0] = scaled_trans->x;
+            trans[1] = scaled_trans->y;
+            trans[2] = scaled_trans->z;
+
+            float rot[3] = {0.0f, 0.0f, 0.0f};
+            rot[0] = ext_007C5670(rot_xform, &tmp)->x;
+            rot[1] = ext_007C5670(rot_xform, &tmp)->y;
+            rot[2] = ext_007C5670(rot_xform, &tmp)->z;
+
+            Vec3* scaled_rot = ext_00553340(unit_conv, &tmp, rot[0], rot[1], rot[2]);
+            rot[0] = scaled_rot->x;
+            rot[1] = scaled_rot->y;
+            rot[2] = scaled_rot->z;
+
+            bool has_trans = false;
+            bool has_rot = false;
+
+            for (int32_t i = 0; i < fcurve_count; ++i) {
+                void* fcurve = fcurves[i];
+                if (fcurve == nullptr) {
+                    continue;
+                }
+
+                int32_t type = ext_007C56B8(fcurve);
+                bool is_tx = (type == 0x27);
+                bool is_ty = (type == 0x28);
+                bool is_tz = (type == 0x29);
+                bool is_trans = is_tx || is_ty || is_tz;
+
+                bool is_rx = (type == 0x24);
+                bool is_ry = (type == 0x25);
+                bool is_rz = (type == 0x26);
+                bool is_rot = is_rx || is_ry || is_rz;
+
+                if (!is_trans && !is_rot) {
+                    continue;
+                }
+
+                float val = ext_007C56B2(fcurve, lift_field<float>(self, 0x474));
+                if (is_trans) {
+                    val = ext_00554D40(unit_conv, val);
+                    if (is_tx) {
+                        trans[0] = val;
+                    } else if (is_ty) {
+                        trans[1] = val;
+                    } else if (is_tz) {
+                        trans[2] = val;
+                    }
+                    has_trans = true;
+                } else if (is_rot) {
+                    val = ext_00553170(unit_conv, val);
+                    if (is_rx) {
+                        rot[0] = val;
+                    } else if (is_ry) {
+                        rot[1] = val;
+                    } else if (is_rz) {
+                        rot[2] = val;
+                    }
+                    has_rot = true;
+                }
+            }
+
+            void* subobj = static_cast<uint8_t*>(obj) + 4;
+            using VfnSetFlag = void(__thiscall*)(void*, int32_t);
+            using VfnGetMatrix = void*(__thiscall*)(void*, int32_t);
+
+            reinterpret_cast<VfnSetFlag>((*reinterpret_cast<void***>(subobj))[1])(subobj, 2);
+
+            if (has_trans) {
+                float scale[3] = {0.0f, 0.0f, 0.0f};
+                ext_00563A40(self, model, scale);
+                trans[0] *= scale[0];
+                trans[1] *= scale[1];
+                trans[2] *= scale[2];
+
+                void* mat = reinterpret_cast<VfnGetMatrix>(
+                    (*reinterpret_cast<void***>(subobj))[3])(subobj, lift_field<int32_t>(self, 0x420));
+                lift_field<float>(mat, 0x30) = trans[0];
+                lift_field<float>(mat, 0x34) = trans[1];
+                lift_field<float>(mat, 0x38) = trans[2];
+                lift_field<float>(mat, 0x3c) = 1.0f;
+            }
+
+            if (has_rot) {
+                void* mat = reinterpret_cast<VfnGetMatrix>(
+                    (*reinterpret_cast<void***>(subobj))[3])(subobj, lift_field<int32_t>(self, 0x420));
+                ext_0067E410(mat, 0, rot);
+            }
+
+            if (has_trans) {
+                ext_00563E80(self, obj, model);
+            }
+        }
+
+        ext_00563FE0(self, obj, model);
+
+        void** children = ext_007C5616(model);
+        int32_t child_count = ext_007C561C(model);
+        for (int32_t i = 0; i < child_count; ++i) {
+            fn_00564A00(self, children[i]);
+        }
+    }
+
+    using StringDtor = void(__thiscall*)(void*);
+    reinterpret_cast<StringDtor>(mem_00924FF4)(&name_str);
+}
+} // namespace lift_00564A00
