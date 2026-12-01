@@ -988,3 +988,218 @@ int fn_00810C70(const char* base, const int32_t* offset, uint32_t* flags, void* 
     }
 }
 } // namespace lift_00810C70
+
+// [0x008107D0]
+namespace lift_008107D0 {
+// @name ScanfCore
+// @summary Core formatted input scanner (scanf-like) interpreting format string and specifier table.
+// @field Scanner +0x04 void* next_char_fn
+// @field Scanner +0x0C int32_t current_char
+// @field Scanner +0x14 int32_t chars_read
+// @field FormatSpec +0x00 int32_t type
+// @field FormatSpec +0x04 uint32_t flags
+// @field FormatSpec +0x08 int32_t width
+// @field FormatSpec +0x10 int32_t base
+// @field FormatSpec +0x18 int32_t fmt_next_idx
+// @field FormatSpec +0x20 void* dest_ptr
+
+
+    int32_t ext_008111B0(void* self, uint64_t* out_val, uint32_t flags, int32_t max_chars, int32_t base);
+    int32_t ext_00811530(void* self, char* buf, uint32_t flags, int32_t max_len);
+    void* ext_00859740(void* dst, uint8_t value, uint32_t count);
+    int32_t ext_00810C70(const char* base, const int32_t* offset, uint32_t* flags, void* self);
+    int32_t ext_008115A0(void* self, uint8_t* out, const uint32_t* table, uint32_t flags, int32_t maxCount);
+    int32_t ext_008113E0(void* self, char* buf, uint32_t flags, int32_t max_len);
+    int32_t ext_00811610(void* self, void* dest, uint32_t flags);
+    int32_t ext_00810C30(void* self);
+
+    extern uint16_t mem_00AB8E00[];
+
+int32_t fn_008107D0(void* scanner, const char* fmt, uint8_t* specs) {
+    using NextCharFn = void(*)(void*, int32_t*);
+    auto call_next = [&](int32_t* out_ch) {
+        NextCharFn fn = *reinterpret_cast<NextCharFn*>(reinterpret_cast<uint8_t*>(scanner) + 0x04);
+        fn(scanner, out_ch);
+    };
+
+    int32_t assigned_count = 0;
+    int32_t fmt_idx = 0;
+    int32_t spec_idx = 0;
+    int32_t ch = 0;
+
+    call_next(&ch);
+
+    uint8_t cl = static_cast<uint8_t>(fmt[fmt_idx]);
+    if (cl == 0) {
+        return assigned_count;
+    }
+
+    while (cl != 0) {
+        if (ch == -1) {
+            uint8_t* cur_spec = specs + spec_idx * 0x168;
+            if (*reinterpret_cast<int32_t*>(cur_spec) != 6) {
+                return (assigned_count > 0) ? assigned_count : -1;
+            }
+        }
+
+        if (cl == '%') {
+            if (static_cast<uint8_t>(fmt[fmt_idx + 1]) == '%') {
+                if (ch != '%') {
+                    return -2 - (fmt_idx << 8);
+                }
+                call_next(&ch);
+                fmt_idx += 2;
+            } else {
+                uint8_t* cur_spec = specs + spec_idx * 0x168;
+                while (*reinterpret_cast<int32_t*>(cur_spec) == 7) {
+                    spec_idx++;
+                    cur_spec += 0x168;
+                }
+
+                uint32_t flags = *reinterpret_cast<uint32_t*>(cur_spec + 0x04);
+                int32_t width = *reinterpret_cast<int32_t*>(cur_spec + 0x08);
+                if (flags & 0x20000) {
+                    width = *reinterpret_cast<int32_t*>(specs + width * 0x168 + 0x20);
+                }
+                int32_t base = *reinterpret_cast<int32_t*>(cur_spec + 0x10);
+                if (flags & 0x200000) {
+                    base = *reinterpret_cast<int32_t*>(specs + base * 0x168 + 0x20);
+                }
+
+                int32_t type = *reinterpret_cast<int32_t*>(cur_spec);
+                switch (type) {
+                    case 1:
+                    case 2: {
+                        if (base == 0) {
+                            base = 10;
+                        }
+                        uint64_t val64 = 0;
+                        if (ext_008111B0(scanner, &val64, flags, width, base) == 0) {
+                            return assigned_count;
+                        }
+                        if (!(flags & 0x8000000)) {
+                            assigned_count++;
+                            void* dest = *reinterpret_cast<void**>(cur_spec + 0x20);
+                            if (flags & 0x400) {
+                                *reinterpret_cast<uint32_t*>(dest) = static_cast<uint32_t>(val64);
+                            } else if (flags & 0x800) {
+                                *reinterpret_cast<uint32_t*>(dest) = static_cast<uint32_t>(val64);
+                            } else if (flags & 0x1000) {
+                                *reinterpret_cast<uint64_t*>(dest) = val64;
+                            } else if (flags & 0x100) {
+                                *reinterpret_cast<uint64_t*>(dest) = val64;
+                            } else if (flags & 0x80) {
+                                *reinterpret_cast<uint32_t*>(dest) = static_cast<uint32_t>(val64);
+                            } else if (flags & 0x20) {
+                                *reinterpret_cast<uint16_t*>(dest) = static_cast<uint16_t>(val64);
+                            } else {
+                                *reinterpret_cast<uint32_t*>(dest) = static_cast<uint32_t>(val64);
+                            }
+                        }
+                        break;
+                    }
+                    case 3: {
+                        char* buf = (flags & 0x8000000) ? nullptr : *reinterpret_cast<char**>(cur_spec + 0x20);
+                        if (ext_00811530(scanner, buf, flags, width) == 0) {
+                            return assigned_count;
+                        }
+                        if (!(flags & 0x8000000)) {
+                            assigned_count++;
+                        }
+                        break;
+                    }
+                    case 4: {
+                        while (fmt[fmt_idx] != '[') {
+                            fmt_idx++;
+                        }
+                        fmt_idx++;
+                        uint32_t counts[257];
+                        ext_00859740(counts, 0, 0x404);
+                        int32_t res = ext_00810C70(fmt, &fmt_idx, &flags, counts);
+                        if (res < 0) {
+                            return res;
+                        }
+                        uint8_t* out = (flags & 0x8000000) ? nullptr : *reinterpret_cast<uint8_t**>(cur_spec + 0x20);
+                        if (ext_008115A0(scanner, out, counts, flags, *reinterpret_cast<int32_t*>(cur_spec + 0x08)) == 0) {
+                            return assigned_count;
+                        }
+                        if (!(flags & 0x8000000)) {
+                            assigned_count++;
+                        }
+                        break;
+                    }
+                    case 6: {
+                        void* dest = *reinterpret_cast<void**>(cur_spec + 0x20);
+                        if (dest != nullptr) {
+                            int32_t count = *reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(scanner) + 0x14);
+                            if (ch != -1) {
+                                count--;
+                            }
+                            if (flags & 0x400) {
+                                *reinterpret_cast<int32_t*>(dest) = count;
+                            } else if (flags & 0x800) {
+                                *reinterpret_cast<int32_t*>(dest) = count;
+                            } else if (flags & 0x1000) {
+                                *reinterpret_cast<int64_t*>(dest) = static_cast<int64_t>(count);
+                            } else if (flags & 0x100) {
+                                *reinterpret_cast<int64_t*>(dest) = static_cast<int64_t>(count);
+                            } else if (flags & 0x80) {
+                                *reinterpret_cast<int32_t*>(dest) = count;
+                            } else if (flags & 0x20) {
+                                *reinterpret_cast<uint16_t*>(dest) = static_cast<uint16_t>(count);
+                            } else {
+                                *reinterpret_cast<int32_t*>(dest) = count;
+                            }
+                        }
+                        break;
+                    }
+                    case 5: {
+                        if (width == 0) {
+                            width = 1;
+                        }
+                        char* buf = (flags & 0x8000000) ? nullptr : *reinterpret_cast<char**>(cur_spec + 0x20);
+                        if (ext_008113E0(scanner, buf, flags, width) == 0) {
+                            return assigned_count;
+                        }
+                        if (!(flags & 0x8000000)) {
+                            assigned_count++;
+                        }
+                        break;
+                    }
+                    case 8: {
+                        void* dest = (flags & 0x8000000) ? nullptr : *reinterpret_cast<void**>(cur_spec + 0x20);
+                        if (ext_00811610(scanner, dest, flags) == 0) {
+                            return assigned_count;
+                        }
+                        if (!(flags & 0x8000000)) {
+                            assigned_count++;
+                        }
+                        break;
+                    }
+                    default:
+                        return -2 - (fmt_idx << 8);
+                }
+
+                fmt_idx = *reinterpret_cast<int32_t*>(cur_spec + 0x18);
+                ch = *reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(scanner) + 0x0C);
+                spec_idx++;
+            }
+        } else {
+            int8_t s_cl = static_cast<int8_t>(cl);
+            if (mem_00AB8E00[s_cl] & 0x8) {
+                ch = ext_00810C30(scanner);
+            } else {
+                if (ch != static_cast<int32_t>(s_cl)) {
+                    return assigned_count;
+                }
+                call_next(&ch);
+            }
+            fmt_idx++;
+        }
+
+        cl = static_cast<uint8_t>(fmt[fmt_idx]);
+    }
+
+    return assigned_count;
+}
+} // namespace lift_008107D0
