@@ -8463,3 +8463,43 @@ void fn_00656F10(void* self) {
     ext_00645A00(self);
 }
 } // namespace lift_00656F10
+
+// [0x00659D20] sub_00659D20 (132 bytes)
+namespace lift_00659D20 {
+struct Val24 {
+    uint8_t bytes[24];
+};
+
+extern void ext_00645E20(void* self);
+extern void ext_0065C360(void* member);
+extern void ext_0064CF50(void* vec, uint32_t n, Val24 val);
+extern void ext_00645A00(void* self);
+
+// @name Unknown::initStateAndResize6_00659D20
+// @class Unknown
+// @summary Runs the default-state constructor, stores three vtable pointers, initializes member at +0x68, resizes the 24-byte vector at +0x0C to 6 with a zeroed element, zeroes the double-triple range, clears byte +0x64, and returns this.
+// @field Unknown +0x00 DWORD field_0x00
+// @field Unknown +0x04 DWORD field_0x04
+// @field Unknown +0x08 DWORD field_0x08
+// @field Unknown +0x0C Vector24 field_0x0C
+// @field Unknown +0x64 BYTE field_0x64
+// @field Unknown +0x68 DWORD field_0x68
+void* fn_00659D20(void* self) {
+    ext_00645E20(self);
+
+    lift_field<uint32_t>(self, 0x00) = 0x0097DBFC;
+    lift_field<uint32_t>(self, 0x04) = 0x0097DBE4;
+    lift_field<uint32_t>(self, 0x08) = 0x0097DBB0;
+
+    ext_0065C360(static_cast<uint8_t*>(self) + 0x68);
+
+    Val24 zero{};
+    void* vec = static_cast<uint8_t*>(self) + 0x0C;
+    ext_0064CF50(vec, 6u, zero);
+
+    ext_00645A00(self);
+    lift_field<uint8_t>(self, 0x64) = 0;
+
+    return self;
+}
+} // namespace lift_00659D20
