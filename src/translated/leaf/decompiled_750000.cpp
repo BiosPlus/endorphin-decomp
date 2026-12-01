@@ -3250,3 +3250,109 @@ void __stdcall sub_00754AF0(int32_t index, double* out_rgb) {
     }
 }
 } // namespace lift_00754AF0
+
+// [0x007590D0]
+namespace lift_007590D0 {
+// @name Unknown::serializePoseProperties_007590D0
+// @class Unknown
+// @summary Serializes pose/effector properties, body-part sections, and effector records to the stream at +0xAC+4.
+// @field Unknown +0xAC void* field_0xAC
+
+
+extern int32_t __fastcall ext_006B99C0(void* self);
+extern void __thiscall ext_007275F0(void* self, const char* str);
+extern void __thiscall ext_00727C80(void* self, int32_t val);
+extern void __thiscall ext_007283B0(void* self);
+extern uint8_t __fastcall ext_006F8E20(void* self);
+extern uint8_t __fastcall ext_006F8E40(void* self);
+extern void __thiscall ext_00728410(void* self);
+extern void __thiscall ext_007596B0(void* self, void* arg1, uint32_t value, int32_t arg2);
+extern void __thiscall ext_007284D0(void* self);
+extern void __thiscall ext_00759540(void* self, void* arg1, uint32_t arg2, int32_t arg3, uint8_t arg4);
+extern void __thiscall ext_007597A0(void* self, void* arg0, int32_t arg1, int32_t arg2);
+extern void __thiscall ext_00759960(void* self, void* a1, int32_t row, int32_t expected);
+
+extern const char mem_00AAD790[];
+extern const char mem_00AAD690[];
+extern const char mem_00AAD684[];
+extern const char mem_00AAD64C[];
+extern const char mem_00AAD60C[];
+extern const char mem_00AAD600[];
+extern const char mem_00AAD5F8[];
+extern const char mem_00AAD5F0[];
+extern const char mem_00AAD5E8[];
+extern const char mem_00AAD5E0[];
+extern const char mem_00AAD5D4[];
+extern const char mem_00AAD5C8[];
+extern const char mem_00AAD5BC[];
+extern const char mem_00AAD5B0[];
+extern const char mem_00AAD784[];
+extern const char mem_00AAD774[];
+
+static inline void* getStream(void* self) {
+    return *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(self) + 0xAC) + 4;
+}
+
+static void writeIntField(void* self, const char* name, int32_t val) {
+    void* stream = getStream(self);
+    ext_007275F0(stream, name);
+    ext_00727C80(stream, val);
+    ext_007283B0(stream);
+}
+
+extern void __thiscall fn_007590D0(void* self, void* arg1, int32_t arg2, uint8_t arg3) {
+    writeIntField(self, mem_00AAD790, ext_006B99C0(arg1));
+    writeIntField(self, mem_00AAD690, static_cast<int32_t>(ext_006F8E20(arg1)));
+    writeIntField(self, mem_00AAD684, static_cast<int32_t>(ext_006F8E40(arg1)));
+
+    {
+        void* stream = getStream(self);
+        ext_007275F0(stream, mem_00AAD64C);
+        ext_00728410(getStream(self));
+        ext_007596B0(self, arg1, 0x43, arg2);
+        ext_007284D0(getStream(self));
+        ext_007283B0(getStream(self));
+    }
+
+    struct Section {
+        const char* name;
+        uint32_t id;
+    };
+    const Section sections[] = {
+        {mem_00AAD60C, 0x0},
+        {mem_00AAD600, 0x1},
+        {mem_00AAD5F8, 0x2},
+        {mem_00AAD5F0, 0x9},
+        {mem_00AAD5E8, 0x3},
+        {mem_00AAD5E0, 0x4},
+        {mem_00AAD5D4, 0x5},
+        {mem_00AAD5C8, 0x6},
+        {mem_00AAD5BC, 0xA},
+        {mem_00AAD5B0, 0xB},
+    };
+
+    for (const auto& s : sections) {
+        ext_007275F0(getStream(self), s.name);
+        ext_00728410(getStream(self));
+        ext_00759540(self, arg1, s.id, arg2, arg3);
+        ext_007284D0(getStream(self));
+        ext_007283B0(getStream(self));
+    }
+
+    ext_007275F0(getStream(self), mem_00AAD784);
+    ext_00728410(getStream(self));
+    for (int32_t i = 0; i < 0x2C; ++i) {
+        ext_007597A0(self, arg1, i, arg2);
+    }
+    ext_007284D0(getStream(self));
+    ext_007283B0(getStream(self));
+
+    ext_007275F0(getStream(self), mem_00AAD774);
+    ext_00728410(getStream(self));
+    for (int32_t i = 0; i < 0x2C; ++i) {
+        ext_00759960(self, arg1, i, arg2);
+    }
+    ext_007284D0(getStream(self));
+    ext_007283B0(getStream(self));
+}
+} // namespace lift_007590D0
