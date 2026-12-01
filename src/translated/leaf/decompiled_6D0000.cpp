@@ -9137,3 +9137,51 @@ void sub_006D5F20(void* self, const char* s)
     }
 }
 } // namespace lift_006D5F20
+
+// [0x006D5F50] sub_006D5F50 (128 bytes)
+namespace lift_006D5F50 {
+// Known callee 0x006D6350: Unknown::rebindKindObject_006D6350 (Compares the String at +0x5C against a constant; on match stores index 6 into +0x04 and returns 0. Otherwise releases the object at [+0xFC]+0x04, rebuilds it from the kind in [+0xFC] (0..3), then dispatches on its virtual slot 1 and either updates the kind and calls helpers (returning 0) or returns 1.)
+extern uint8_t ext_006D6350(void* self);
+// Known callee 0x006E7440: Unknown::assignStringByIndex_006E7440 (Stores the index in this, looks up the C string at that index in the table at +0x54, and assigns it via ext_006B9EC0 on (this + 8); returns that call's result.)
+extern void* ext_006E7440(void* self, DWORD index);
+// Known callee 0x006D68B0: Unknown::CopyFrom_006D68B0 (Clears and frees the element array at +0x150, deep-copies elements from src+0xF0/+0x100, recreates +0x168 from src+0x154, copies two sub-objects, and copies 11 byte flags from src slots into +0x1B8..+0x1C2.)
+extern void ext_006D68B0(void* self, void* src);
+extern int mem_00B60288;
+
+// @name Unknown::dispatchKindObject_006D5F50
+// @class Unknown
+// @summary Ensures the kind object at [+0xFC]+0x04 exists, dispatches a virtual query on it, and on success copies the result into this via CopyFrom.
+// @field Unknown +0xFC void* field_0xFC
+void* fn_006D5F50(void* self, uint32_t arg) {
+    // Ensure the kind object exists; if not, rebuild it. Failure returns null.
+    void* holder = lift_field<void*>(self, 0xFC);
+    if (lift_field<void*>(holder, 0x04) == nullptr && ext_006D6350(self) == 0) {
+        return nullptr;
+    }
+
+    // Re-read the kind object (it may have been rebuilt above).
+    void* obj = lift_field<void*>(lift_field<void*>(self, 0xFC), 0x04);
+
+    // Virtual slot 0x10 on obj: called with (arg == 0) as a flag.
+    using SlotFn10 = void* (*)(void* thiz, uint32_t flag);
+    auto slot10 = reinterpret_cast<SlotFn10>(lift_field<void*>(lift_field<void*>(obj, 0), 0x10));
+    void* result = slot10(obj, static_cast<uint32_t>(arg == 0));
+
+    if (result == nullptr) {
+        if (arg == 0) {
+            // Original pushes 7 and calls the string-assign helper on (this + 4).
+            ext_006E7440(static_cast<uint8_t*>(self) + 4, 7);
+        }
+        return nullptr;
+    }
+
+    // Virtual slot 0x14 on result: called with the global tag; nonzero means copy.
+    using SlotFn14 = uint8_t (*)(void* thiz, uint32_t tag);
+    auto slot14 = reinterpret_cast<SlotFn14>(lift_field<void*>(lift_field<void*>(result, 0), 0x14));
+    uint32_t tag = static_cast<uint32_t>(mem_00B60288);
+    if (slot14(result, tag) != 0) {
+        ext_006D68B0(self, result);
+    }
+    return result;
+}
+} // namespace lift_006D5F50
