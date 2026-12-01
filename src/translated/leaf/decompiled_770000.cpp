@@ -2769,3 +2769,57 @@ bool fn_00778060(void* self, void* obj) {
     return true;
 }
 } // namespace lift_00778060
+
+// [0x0077E620]
+namespace lift_0077E620 {
+// @name Unknown::emitRecordTree_0077E620
+// @class Unknown
+// @summary Emits a header record for the sub-object at +0xAC+0x4, flushes the arg's record via vslot 6, then recursively processes each child entry of arg.
+// @field Unknown +0xAC void* field_0xAC
+
+extern void __thiscall ext_007275F0(void* self, const char* name);
+extern void* __fastcall ext_006BADB0(void* self);
+extern void __thiscall ext_007279A0(void* self, int32_t value);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern void __thiscall ext_006B9D70(void* self);
+extern void __thiscall ext_00728410(void* self);
+extern void __thiscall ext_007284D0(void* self);
+extern void __thiscall ext_007283B0(void* self);
+extern int32_t __thiscall ext_006C2860(void* self, uint32_t recursive);
+extern void* __thiscall ext_006C28D0(void* self, uint32_t index);
+
+extern const char mem_00AAD264[];
+
+extern void __thiscall fn_0077E620(void* self, void* arg) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    auto getTarget = [base]() -> void* {
+        uint8_t* ptr = lift_field<uint8_t*>(base, 0xAC);
+        return ptr + 0x4;
+    };
+
+    ext_007275F0(getTarget(), mem_00AAD264);
+
+    void* val1 = ext_006BADB0(arg);
+    ext_007279A0(getTarget(), static_cast<int32_t>(reinterpret_cast<uintptr_t>(val1)));
+
+    uint8_t local_obj[0x48];
+    void** vtable = *reinterpret_cast<void***>(arg);
+    using VSlot6Fn = void* (__thiscall*)(void*, void*);
+    void* res = reinterpret_cast<VSlot6Fn>(vtable[6])(arg, local_obj);
+
+    int32_t val2 = ext_006E7460(res);
+    ext_007279A0(getTarget(), val2);
+
+    ext_006B9D70(local_obj);
+
+    ext_00728410(getTarget());
+    ext_007284D0(getTarget());
+    ext_007283B0(getTarget());
+
+    int32_t count = ext_006C2860(arg, 0);
+    for (int32_t i = 0; i < count; ++i) {
+        void* child = ext_006C28D0(arg, static_cast<uint32_t>(i));
+        fn_0077E620(self, child);
+    }
+}
+} // namespace lift_0077E620
