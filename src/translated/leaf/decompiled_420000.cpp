@@ -7430,3 +7430,67 @@ extern void fn_00421650(void* self, void* arg0, uint32_t* out) {
     mem_009242F4(&cstring_buf);
 }
 } // namespace lift_00421650
+
+// [0x00421550]
+namespace lift_00421550 {
+// @name Unknown::selectAndBindMatch_00421550
+// @class Unknown
+// @summary Reads the selected list item, fetches its text, builds a key string from it, binds it through the embedded object at +0xC8 and the item lookup at 0x00420A90, then clears the out pointer.
+// @field Unknown +0x74 uint8_t field_0x74
+// @field Unknown +0x94 void* hwnd
+// @field Unknown +0xC8 void* field_0xc8
+
+extern void* ext_006A63FA(void* self, void* retbuf, int32_t nItem, int32_t nSubItem);
+extern bool ext_0042E3D0(void* self, const void* key, const void* name);
+extern void ext_00420A90(void* self, const void* name);
+extern uint32_t mem_00925694; // USER32!SendMessageA
+extern uint32_t mem_00924300; // MFC80!ord_876 (CString::operator LPCTSTR)
+extern uint32_t mem_00924FE4; // MSVCP80 std::string::basic_string(const char*)
+extern uint32_t mem_00924FF4; // MSVCP80 std::string::~basic_string
+extern uint32_t mem_009242F4; // MFC80!ord_578 (CString::~CString)
+
+void fn_00421550(void* self, void* keyRec, uint32_t* outPtr) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    using SendMessageA_t = intptr_t(__stdcall*)(void* hwnd, uint32_t msg, uintptr_t wParam, intptr_t lParam);
+    auto send_message = reinterpret_cast<SendMessageA_t>(static_cast<uintptr_t>(mem_00925694));
+    void* hwnd = lift_field<void*>(self, 0x94);
+    const int32_t item = static_cast<int32_t>(
+        send_message(hwnd, 0x100Cu, static_cast<uintptr_t>(-1), 2));
+    (void)send_message(hwnd, 0x100Cu, static_cast<uintptr_t>(item), 2);
+
+    uint8_t cstr[4];
+    void* cs_ret = ext_006A63FA(base + 0x74, cstr, item, 0);
+
+    using CStringLPCTSTR_t = const char*(__thiscall*)(void* self);
+    auto cstring_to_cstr = reinterpret_cast<CStringLPCTSTR_t>(static_cast<uintptr_t>(mem_00924300));
+    const char* text = cstring_to_cstr(cs_ret);
+
+    using StrCtor_t = void*(__thiscall*)(void* self, const char* s);
+    auto str_ctor = reinterpret_cast<StrCtor_t>(static_cast<uintptr_t>(mem_00924FE4));
+    using StrDtor_t = void(__thiscall*)(void* self);
+    auto str_dtor = reinterpret_cast<StrDtor_t>(static_cast<uintptr_t>(mem_00924FF4));
+
+    uint8_t str_text[0x1C];
+    str_ctor(str_text, text);
+
+    const char* src = lift_field<const char*>(keyRec, 0x20);
+    if (src != nullptr) {
+        uint8_t str_name[0x1C];
+        str_ctor(str_name, src);
+
+        void* self_c8 = lift_field<void*>(self, 0xC8);
+        (void)ext_0042E3D0(self_c8, str_text, str_name);
+
+        *outPtr = 0u;
+        ext_00420A90(self, str_name);
+
+        str_dtor(str_name);
+    }
+
+    str_dtor(str_text);
+
+    using CStringDtor_t = void(__thiscall*)(void* self);
+    reinterpret_cast<CStringDtor_t>(static_cast<uintptr_t>(mem_009242F4))(cstr);
+}
+} // namespace lift_00421550
