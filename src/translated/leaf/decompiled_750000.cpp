@@ -3652,3 +3652,181 @@ void* __thiscall fn_007527C0(void* self) {
     return meshObj;
 }
 } // namespace lift_007527C0
+
+// [0x00751CA0]
+namespace lift_00751CA0 {
+// @name ObjLoader::parseFaceVertex_00751CA0
+// @class ObjLoader
+// @summary Parses a face vertex/normal/material block from the stream, inserts vertex/normal into the mesh, and appends indices to the face array.
+// @field ObjLoader +0xac void* stream
+// @field ObjLoader +0x124 uint8_t deduplicateVertices
+// @field ObjLoader +0x128 SortedArray materialMap
+
+
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void __cdecl ext_006A5C5C(void* ptr);
+extern uint8_t __thiscall ext_007515F0(void* self, int32_t* outType, char* outBuf);
+extern uint32_t* __thiscall ext_006D23B0(uint32_t* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
+extern uint32_t __thiscall ext_00782E70(void* self, uint32_t key, int32_t* outIndex);
+extern bool __thiscall ext_00754760(void* self, const char* key, void* map1, void* map2);
+extern void* __thiscall ext_006D2390(void* self, uint32_t arg1);
+extern int32_t __thiscall ext_006D2AD0(void* self, const void* value);
+extern int32_t __thiscall ext_006D2BD0(void* self, uint32_t* args);
+extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+extern void __cdecl ext_006D80A0(void);
+
+extern void* mem_00925184;
+extern void* mem_0092521C;
+extern void* mem_009252C4;
+
+typedef int32_t (__cdecl *ftell_fn)(void*);
+typedef int32_t (__cdecl *fseek_fn)(void*, int32_t, int32_t);
+typedef int32_t (__cdecl *sscanf_fn)(const char*, const char*, ...);
+
+static inline uint32_t dbl_lo(double v) {
+    uint64_t u;
+    std::memcpy(&u, &v, sizeof(u));
+    return (uint32_t)(u & 0xffffffffu);
+}
+
+static inline uint32_t dbl_hi(double v) {
+    uint64_t u;
+    std::memcpy(&u, &v, sizeof(u));
+    return (uint32_t)(u >> 32);
+}
+
+void __thiscall fn_00751CA0(void* self, void* map1, void* map2) {
+    char* buf1 = (char*)ext_006A5C62(0x4d8);
+    void* stream = lift_field<void*>(self, 0xac);
+    int32_t savedPos = ((ftell_fn)mem_00925184)(stream);
+    char* buf2 = (char*)ext_006A5C62(0x4d8);
+
+    int32_t tokenType = 0;
+    int32_t matId = 0;
+    double d24 = 0.0, d2c = 0.0, d34 = 0.0, d3c = 0.0;
+    double d44 = 0.0, d4c = 0.0, d58 = 0.0, d5c = 0.0;
+    double d64 = 0.0, d6c = 0.0;
+
+    if (!ext_007515F0(self, &tokenType, buf1)) {
+        ext_006A5C5C(buf1);
+        ext_006A5C5C(buf2);
+        return;
+    }
+
+    while (tokenType != 0) {
+        savedPos = ((ftell_fn)mem_00925184)(lift_field<void*>(self, 0xac));
+        switch (tokenType) {
+            case 8: {
+                char* dst = buf2;
+                const char* src = buf1;
+                while ((*dst++ = *src++) != '\0') {}
+                break;
+            }
+            case 0x35:
+                ((sscanf_fn)mem_0092521C)(buf1, (const char*)0x00aae640, &d2c);
+                break;
+            case 0x36:
+                ((sscanf_fn)mem_0092521C)(buf1, (const char*)0x00aae640, &d4c);
+                break;
+            case 0x37:
+                ((sscanf_fn)mem_0092521C)(buf1, (const char*)0x00aae640, &d34);
+                break;
+            case 0x38:
+                ((sscanf_fn)mem_0092521C)(buf1, (const char*)0x00aae640, &d3c);
+                break;
+            case 0x39:
+                ((sscanf_fn)mem_0092521C)(buf1, (const char*)0x00aae640, &d44);
+                break;
+            case 0x3a:
+                ((sscanf_fn)mem_0092521C)(buf1, (const char*)0x00aae640, &d24);
+                break;
+            case 0x3b:
+                ((sscanf_fn)mem_0092521C)(buf1, (const char*)0x00aa86a4, &matId);
+                break;
+            case 0x3c:
+                ((sscanf_fn)mem_0092521C)(buf1, (const char*)0x00aae640, &d6c);
+                break;
+            case 0x3d:
+                ((sscanf_fn)mem_0092521C)(buf1, (const char*)0x00aae640, &d5c);
+                break;
+            case 0x3e:
+                ((sscanf_fn)mem_0092521C)(buf1, (const char*)0x00aae640, &d64);
+                break;
+            default:
+                break;
+        }
+
+        if (!ext_007515F0(self, &tokenType, buf1)) {
+            ext_006A5C5C(buf1);
+            ext_006A5C5C(buf2);
+            return;
+        }
+    }
+
+    ((fseek_fn)mem_009252C4)(lift_field<void*>(self, 0xac), savedPos, 0);
+
+    uint32_t vec1[8];
+    ext_006D23B0(vec1, dbl_lo(d2c), dbl_hi(d2c), dbl_lo(d34), dbl_hi(d34),
+                 dbl_lo(-d58), dbl_hi(-d58), 0, 0x3ff00000);
+
+    uint32_t vec2[8];
+    ext_006D23B0(vec2, dbl_lo(d3c), dbl_hi(d3c), dbl_lo(d24), dbl_hi(d24),
+                 dbl_lo(-d44), dbl_hi(-d44), 0, 0x3ff00000);
+
+    uint32_t meshPtr = ext_00782E70(map1, (uint32_t)(uintptr_t)buf2, nullptr);
+    if (meshPtr == 0) {
+        ext_00754760(self, buf2, map1, map2);
+        meshPtr = ext_00782E70(map1, (uint32_t)(uintptr_t)buf2, nullptr);
+    }
+
+    void* faceArr = (void*)(uintptr_t)ext_00782E70(map2, (uint32_t)(uintptr_t)buf2, nullptr);
+    if (matId == 0) {
+        int32_t v = (int32_t)ext_00782E70((uint8_t*)self + 0x128, (uint32_t)(uintptr_t)buf2, nullptr);
+        matId = (v < 0) ? -v : v;
+    }
+    if (matId > 0) {
+        uint32_t* arrData = lift_field<uint32_t*>(faceArr, 0x10);
+        arrData[0] = 1;
+    }
+    uint32_t* arrData = lift_field<uint32_t*>(faceArr, 0x10);
+    arrData[1] = 1;
+
+    int32_t vertIdx = 0;
+    int32_t normIdx = -1;
+    if (lift_field<uint8_t>(self, 0x124) != 0) {
+        uint32_t tmp1[8];
+        ext_006D2390(tmp1, (uint32_t)(uintptr_t)vec1);
+        vertIdx = ext_006D2AD0((void*)(uintptr_t)meshPtr, tmp1);
+
+        uint32_t tmp2[8];
+        ext_006D2390(tmp2, (uint32_t)(uintptr_t)vec2);
+        normIdx = ext_006D2AD0((void*)(uintptr_t)meshPtr, tmp2);
+    }
+    if (vertIdx < 0) {
+        uint32_t tmp1[8];
+        ext_006D2390(tmp1, (uint32_t)(uintptr_t)vec1);
+        vertIdx = ext_006D2BD0((void*)(uintptr_t)meshPtr, tmp1);
+    }
+    if (normIdx < 0) {
+        uint32_t tmp2[8];
+        ext_006D2390(tmp2, (uint32_t)(uintptr_t)vec2);
+        normIdx = ext_006D2BD0((void*)(uintptr_t)meshPtr, tmp2);
+    }
+
+    int32_t elem = 3;
+    ext_006D2170(faceArr, lift_field<int32_t>(faceArr, 0), &elem);
+    elem = matId;
+    ext_006D2170(faceArr, lift_field<int32_t>(faceArr, 0), &elem);
+    elem = vertIdx;
+    ext_006D2170(faceArr, lift_field<int32_t>(faceArr, 0), &elem);
+    elem = normIdx;
+    ext_006D2170(faceArr, lift_field<int32_t>(faceArr, 0), &elem);
+    elem = vertIdx;
+    ext_006D2170(faceArr, lift_field<int32_t>(faceArr, 0), &elem);
+
+    ext_006A5C5C(buf2);
+    ext_006A5C5C(buf1);
+    ext_006D80A0();
+    ext_006D80A0();
+}
+} // namespace lift_00751CA0
