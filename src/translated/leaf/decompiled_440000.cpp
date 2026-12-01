@@ -7919,3 +7919,142 @@ void __thiscall sub_0044D8E0(void* self) {
     send_msg(hwnd, 0x14e, static_cast<uintptr_t>(sel), 0);
 }
 } // namespace lift_0044D8E0
+
+// [0x0044DD70] sub_0044DD70 (680 bytes)
+namespace lift_0044DD70 {
+// Known callee 0x006A61BA: thunk_MFC80_ord_330 (IAT jump thunk forwarding to MFC80!ord_330.)
+extern void __thiscall ext_006A61BA(void* self);
+// Known callee 0x006A5C68: thunk_MFC80_ord_2368 (IAT jump thunk forwarding to MFC80!ord_2368.)
+extern uint32_t __stdcall ext_006A5C68(uint32_t arg);
+// Known callee 0x006A5EC6: thunk_MFC80_ord_5642 (IAT jump thunk forwarding to MFC80!ord_5642.)
+extern void __thiscall ext_006A5EC6(void* self, uint32_t arg);
+// Known callee 0x006A6C99: sub_006A6C99 (77B)
+extern void __stdcall ext_006A6C99(void* out, int four, int two, uint32_t k2, uint32_t k1);
+// Known callee 0x006A60E8: thunk_MFC80_ord_3406 (IAT jump thunk forwarding to MFC80!ord_3406.)
+extern uint8_t __thiscall ext_006A60E8(void* self, int index, void* strs);
+// Known callee 0x006A6DE0: sub_006A6DE0 (171B) - converts scaled width (double) to a tab stop value.
+extern uint32_t ext_006A6DE0(double value);
+// Known callee 0x006A6D5C: sub_006A6D5C (75B)
+extern void __stdcall ext_006A6D5C(void* out, int four, int two, uint32_t k1);
+// Known callee 0x006A61B4: thunk_MFC80_ord_589 (IAT jump thunk forwarding to MFC80!ord_589.)
+extern void __thiscall ext_006A61B4(void* self);
+extern int mem_00925694;
+extern int mem_009242F4;
+extern int mem_009242FC;
+extern int mem_009242F8;
+extern int mem_00924FF0;
+extern int mem_00924930;
+extern int mem_0092431C;
+extern int mem_0092492C;
+extern int mem_009244D4;
+extern int mem_009244EC;
+extern int mem_00924300;
+extern int mem_00924080;
+extern double mem_009357B0;
+
+// @name Unknown::populateListBoxWithMeasuredText
+// @class Unknown
+// @summary Fills a listbox (hwnd at +0x20) with measured text rows, then sets its horizontal extent and tab stop from the widest row.
+// @field Unknown +0x20 HWND hwnd
+void fn_0044DD70(void* self) {
+    using SendMessageFn = intptr_t(__stdcall*)(void*, uint32_t, uintptr_t, intptr_t);
+    using ExtentFn = int(__stdcall*)(void*, const char*, int, void*);
+    using CStrFn = const char*(__thiscall*)(void*);
+    using CStrOutFn = const char*(__thiscall*)(void*, uint32_t*);
+    using VoidThisFn = void(__thiscall*)(void*);
+    using IntThisFn = uint32_t(__thiscall*)(void*);
+    using Ord6138Fn = void(__thiscall*)(void*, void*, const char*);
+    using Ord5563Fn = uint32_t(__thiscall*)(void*, void*, int);
+    using Ord3997Fn = uint32_t(__thiscall*)(void*, void*, int);
+    using Ord781Fn = void(__thiscall*)(void*, uint32_t);
+
+    auto slot = [](int v) { return static_cast<uintptr_t>(static_cast<uint32_t>(v)); };
+    auto sendMessageA = reinterpret_cast<SendMessageFn>(slot(mem_00925694));
+    auto getTextExtent = reinterpret_cast<ExtentFn>(slot(mem_00924080));
+    auto cStrOf = reinterpret_cast<CStrFn>(slot(mem_00924300));
+    auto cStrCtor = reinterpret_cast<void(__thiscall*)(void*, const char*)>(slot(mem_009242F8));
+    auto cStrGlobal = reinterpret_cast<CStrOutFn>(slot(mem_00924FF0));
+    auto ord6138 = reinterpret_cast<Ord6138Fn>(slot(mem_00924930));
+    auto ord2902 = reinterpret_cast<IntThisFn>(slot(mem_0092431C));
+    auto ord5563 = reinterpret_cast<Ord5563Fn>(slot(mem_0092492C));
+    auto ord781 = reinterpret_cast<Ord781Fn>(slot(mem_009244D4));
+    auto ord3997 = reinterpret_cast<Ord3997Fn>(slot(mem_009244EC));
+    auto ord578 = reinterpret_cast<VoidThisFn>(slot(mem_009242F4));
+
+    constexpr uint32_t kWmGetFont = 0x31;
+    constexpr uint32_t kLbGetCount = 0x18B;
+    constexpr uint32_t kLbSetTabStops = 0x192;
+    constexpr uint32_t kLbSetHorizontalExtent = 0x194;
+    const char* kItemLiteral = reinterpret_cast<const char*>(uintptr_t{0x928B5D});
+    void* globalStr = reinterpret_cast<void*>(uintptr_t{0xAD2868});
+
+    uint32_t tmpStr = 0;       // local CString at +0x3c
+    uint32_t text[2] = {0, 0}; // local CString array at +0x20
+    int32_t widths[2] = {0, 0}; // per-column max width at +0x28
+    int32_t sizeCx = 0;        // GetTextExtentPoint32A result at +0x30
+    uint32_t hdc = 0;          // device context at +0x40
+    uint32_t tab = 0;          // tab stop value at +0x60
+    uint32_t rowCount = 0;     // at +0x5c
+    uint32_t local1c = 0;
+    uint32_t local2c = 0;
+    bool ok = false;
+
+    ext_006A61BA(&tmpStr);
+    void* hwnd = lift_field<void*>(self, 0x20);
+    uint32_t hfont = static_cast<uint32_t>(sendMessageA(hwnd, kWmGetFont, 0, 0));
+    uint32_t prevFont = ext_006A5C68(hfont);
+    ext_006A5EC6(&tmpStr, prevFont);
+    ext_006A6C99(&hdc, 4, 2, static_cast<uint32_t>(mem_009242FC), static_cast<uint32_t>(mem_009242F4));
+
+    int32_t count = static_cast<int32_t>(sendMessageA(hwnd, kLbGetCount, 0, 0));
+    int32_t index = 0;
+    if (count > 0) {
+        do {
+            cStrCtor(&text[0], kItemLiteral);
+            cStrCtor(&text[1], kItemLiteral);
+            rowCount = 0;
+            ok = ext_006A60E8(self, index, text) != 0;
+
+            if (ok) {
+                const char* cs = cStrGlobal(globalStr, &rowCount);
+                ord6138(&local2c, &local1c, cs);
+                ord578(&local1c);
+                uint32_t n2 = ord2902(&text[0]);
+                if (rowCount != n2 + 1) {
+                    uint32_t diff = ord2902(&text[0]) - rowCount;
+                    uint32_t extra = ord5563(&text[0], &local1c, static_cast<int>(diff));
+                    ord781(&widths[0], extra);
+                    ord578(&local1c);
+                    ord3997(&widths[0], &text[0], static_cast<int>(rowCount - 1));
+                    ord781(&widths[1], static_cast<uint32_t>(rowCount));
+                    ord578(&local1c);
+                }
+            }
+
+            for (int32_t k = 0; k < 2; ++k) {
+                const char* s = cStrOf(&text[k]);
+                int32_t len = static_cast<int32_t>(std::strlen(s));
+                getTextExtent(reinterpret_cast<void*>(static_cast<uintptr_t>(hdc)), s, len, &sizeCx);
+                if (sizeCx > widths[k]) {
+                    widths[k] = sizeCx;
+                }
+            }
+
+            ++index;
+            count = static_cast<int32_t>(sendMessageA(hwnd, kLbGetCount, 0, 0));
+        } while (index < count);
+    }
+
+    if (ok) {
+        sendMessageA(hwnd, kLbSetHorizontalExtent,
+                     static_cast<uintptr_t>(sizeCx + widths[0] + 5), 0);
+        tab = ext_006A6DE0(static_cast<double>(widths[0]) * mem_009357B0);
+        sendMessageA(hwnd, kLbSetTabStops, 1, reinterpret_cast<intptr_t>(&tab));
+    } else {
+        sendMessageA(hwnd, kLbSetHorizontalExtent, static_cast<uintptr_t>(widths[0]), 0);
+    }
+
+    ext_006A6D5C(&hdc, 4, 2, static_cast<uint32_t>(mem_009242F4));
+    ext_006A61B4(&tmpStr);
+}
+} // namespace lift_0044DD70
