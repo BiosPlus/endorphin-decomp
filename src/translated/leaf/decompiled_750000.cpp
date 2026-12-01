@@ -5147,3 +5147,159 @@ void __thiscall fn_00752BF0(void* self, void* map1, void* map2) {
     ext_006A6D5C(dummyVecs, 0x20, 4, (void*)&ext_006D80A0);
 }
 } // namespace lift_00752BF0
+
+// [0x0075DC70]
+namespace lift_0075DC70 {
+struct LiftStr0x4C {
+    uint8_t data[0x4C];
+};
+
+extern void* __thiscall ext_006C3070(void* self);
+extern void* __thiscall ext_00715600(void* self, void* out);
+extern int32_t __thiscall ext_00715550(void* self);
+extern void __thiscall ext_007275F0(void* self, const char* name);
+extern void __thiscall ext_007279A0(void* self, const char* val);
+extern void __thiscall ext_007283B0(void* self);
+extern void __thiscall ext_00728410(void* self);
+extern void __thiscall ext_00727C80(void* self, int32_t val);
+extern uint32_t __thiscall ext_00715570(void* self);
+extern double __thiscall ext_007155A0(void* self);
+extern void __thiscall ext_00727FE0(void* self, double val);
+extern uint8_t __thiscall ext_00715660(void* self);
+extern void __thiscall ext_007284D0(void* self);
+extern uint8_t __thiscall ext_006DCBB0(void* self, uint32_t a, uint32_t b, uint32_t c);
+extern float __thiscall ext_007156B0(void* self);
+extern float __thiscall ext_00715710(void* self);
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+extern void __thiscall ext_0072FD70(void* self, LiftStr0x4C s);
+extern void __thiscall ext_006D80A0(void* self);
+
+extern const char mem_00AA8E24[];
+extern const char mem_00AAC354[];
+extern const char mem_00AAC374[];
+extern const char mem_00AAC368[];
+extern const char mem_00AAC35C[];
+extern const char mem_00AAEB08[];
+extern const char mem_00AADB18[];
+extern const char mem_00AACD0C[];
+extern const char mem_00AAC324[];
+extern const char mem_00AA9190[];
+extern const char mem_00AA8CEC[];
+extern const char mem_00AAC318[];
+extern const char mem_00AADD30[];
+extern const char mem_00AADD20[];
+extern const char mem_00AA9470[];
+extern const char mem_00AA8CA8[];
+extern const char mem_00AA8CB0[];
+extern const char mem_00AA8CA4[];
+extern const char mem_00AA8CA0[];
+extern uint32_t mem_00AAC134;
+extern uint32_t mem_00AAC138;
+
+// @name Unknown::serializeNodeParams_0075DC70
+// @class Unknown
+// @summary Serializes node parameters, vector components, and optional type-2 attributes to the stream at +0xAC+0x4.
+// @field Unknown +0xAC void* field_0xAC
+
+extern uint8_t __thiscall fn_0075DC70(void* self, void* arg) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    auto stream = [base]() -> void* {
+        return lift_field<uint8_t*>(base, 0xAC) + 4;
+    };
+
+    void* obj = ext_006C3070(arg);
+    double vec[3] = {};
+    ext_00715600(obj, vec);
+
+    int32_t kind = ext_00715550(obj);
+    const char* kind_str = nullptr;
+    switch (kind) {
+    case 0: kind_str = mem_00AAC354; break;
+    case 1: kind_str = mem_00AAC374; break;
+    case 2: kind_str = mem_00AAC368; break;
+    case 3: kind_str = mem_00AAC35C; break;
+    default: break;
+    }
+    if (kind_str != nullptr) {
+        ext_007275F0(stream(), mem_00AA8E24);
+        ext_007279A0(stream(), kind_str);
+        ext_007283B0(stream());
+    }
+
+    ext_007275F0(stream(), mem_00AAEB08);
+    ext_007279A0(stream(), mem_00AAC354);
+    ext_007283B0(stream());
+
+    ext_007275F0(stream(), mem_00AADB18);
+    ext_00728410(stream());
+
+    ext_007275F0(stream(), mem_00AACD0C);
+    ext_00727C80(stream(), 0x64);
+    ext_007283B0(stream());
+
+    uint32_t uval = ext_00715570(obj);
+    ext_007275F0(stream(), mem_00AAC324);
+    ext_00727C80(stream(), static_cast<int32_t>(uval));
+    ext_007283B0(stream());
+
+    double dval = ext_007155A0(obj);
+    ext_007275F0(stream(), mem_00AA9190);
+    ext_00727FE0(stream(), dval);
+    ext_007283B0(stream());
+
+    ext_007275F0(stream(), mem_00AA8CEC);
+    ext_00727FE0(stream(), vec[0]);
+    ext_00727FE0(stream(), vec[1]);
+    ext_00727FE0(stream(), vec[2]);
+    ext_007283B0(stream());
+
+    uint8_t bval = ext_00715660(obj);
+    ext_007275F0(stream(), mem_00AAC318);
+    ext_00727C80(stream(), static_cast<int32_t>(bval));
+    ext_007283B0(stream());
+
+    ext_007284D0(stream());
+    ext_007283B0(stream());
+
+    if (ext_00715550(obj) == 2) {
+        if (ext_006DCBB0(arg, 0, 0, mem_00AAC134) == 0) {
+            double f1 = static_cast<double>(ext_007156B0(obj));
+            ext_007275F0(stream(), mem_00AADD30);
+            ext_00727FE0(stream(), f1);
+            ext_007283B0(stream());
+        }
+        if (ext_006DCBB0(arg, 0, 0, mem_00AAC138) == 0) {
+            double f2 = static_cast<double>(ext_00715710(obj));
+            ext_007275F0(stream(), mem_00AADD20);
+            ext_00727FE0(stream(), f2);
+            ext_007283B0(stream());
+        }
+    }
+
+    auto write_named_str = [&stream](const char* s) {
+        ext_007275F0(stream(), mem_00AA9470);
+        LiftStr0x4C tmp = {};
+        ext_006B9D80(&tmp, s);
+        ext_0072FD70(stream(), tmp);
+        ext_00728410(stream());
+    };
+
+    write_named_str(mem_00AA8CEC);
+
+    const char* axis_names[3] = { mem_00AA8CA8, mem_00AA8CA4, mem_00AA8CA0 };
+    for (int i = 0; i < 3; ++i) {
+        write_named_str(axis_names[i]);
+        ext_007275F0(stream(), mem_00AA8CB0);
+        ext_00727FE0(stream(), vec[i]);
+        ext_007283B0(stream());
+        ext_007284D0(stream());
+        ext_007283B0(stream());
+    }
+
+    ext_007284D0(stream());
+    ext_007283B0(stream());
+
+    ext_006D80A0(vec);
+    return 1;
+}
+} // namespace lift_0075DC70
