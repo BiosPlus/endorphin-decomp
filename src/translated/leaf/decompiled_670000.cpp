@@ -10994,3 +10994,24 @@ void __thiscall fn_0067FD90(void* self) {
     }
 }
 } // namespace lift_0067FD90
+
+// [0x0067E820]
+namespace lift_0067E820 {
+// @name Matrix4x4::multiplyOrthonormalized
+// @class Matrix4x4
+// @summary Copies rhs, orthonormalizes its 3x3 rotation part, multiplies this * rhs, and stores the result in this.
+
+extern double mem_00AA2078;
+extern void __thiscall ext_0067E7B0(void* self, float tol);
+extern float* __thiscall ext_004875A0(const float* self, float* out, const float* rhs);
+
+void __thiscall sub_0067E820(float* self, const float* rhs) {
+    float tol = static_cast<float>(mem_00AA2078);
+    float matCopy[16];
+    float out[16];
+    std::memcpy(matCopy, rhs, sizeof(matCopy));
+    ext_0067E7B0(matCopy, tol);
+    float* res = ext_004875A0(self, out, matCopy);
+    std::memcpy(self, res, sizeof(out));
+}
+} // namespace lift_0067E820
