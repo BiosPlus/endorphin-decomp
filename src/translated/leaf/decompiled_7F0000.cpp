@@ -4090,3 +4090,94 @@ extern __cdecl INT fn_007F7660(
     return 0;
 }
 } // namespace lift_007F7660
+
+// [0x007FCF50] sub_007FCF50 (480 bytes)
+namespace lift_007FCF50 {
+// Known callee 0x007FC700: RaySlab::intersect4 (Tests a 4-way SIMD-like slab intersection against 3 axes, updating tMin/tMax and returning a 4-bit hit mask.)
+extern int ext_007FC700(const float* dir, const float* halfExtents, const float* center,
+                            float* outMin, float* outMax, float eps);
+// Helpers 0x007FC230 / 0x007FC1D0: ecx = float* block, one stack arg = const float* constant; return a 4-bit lane mask.
+extern int ext_007FC230(float* block, const float* k);
+extern int ext_007FC1D0(float* block, const float* k);
+extern int mem_00AB2CBC;
+extern int mem_00AB2CC0;
+extern int mem_00AB2CC4;
+extern int mem_00AB2CC8;
+extern int mem_00AB2CCC;
+extern int mem_00AB2CD0;
+extern int mem_00AB2CD4;
+extern int mem_00AB2CD8;
+
+// @name RaySlab::intersect4AndEmit_007FCF50
+// @class RaySlab
+// @summary Runs the 4-lane slab test on this->4 vec3 records, then for each lane passing tMin/tMax appends record + t*dir to the output cursor.
+// @field RaySlab +0x00 float field_0x00
+// @field RaySlab +0x04 float field_0x04
+// @field RaySlab +0x08 float field_0x08
+// @field RaySlab +0x0C float field_0x0C
+// @field RaySlab +0x10 float field_0x10
+// @field RaySlab +0x14 float field_0x14
+// @field RaySlab +0x18 float field_0x18
+// @field RaySlab +0x1C float field_0x1C
+// @field RaySlab +0x20 float field_0x20
+// @field RaySlab +0x24 float field_0x24
+// @field RaySlab +0x28 float field_0x28
+// @field RaySlab +0x2C float field_0x2C
+//
+// Asm-level signature: ecx = self, edi = dir, [esp+4] = float** outCursor,
+// [esp+8] = const float* center, [esp+12] = float eps. Returns eax (hit mask of the last axis test).
+int fn_007FCF50(void* self, const float* dir, float** outCursor, const float* center, float eps) {
+    // Frame words: frame[i] == [esp + 4*i] in the original. Words 0..2 hold saved registers in asm, unused here.
+    float frame[37] = {};
+
+    // tMin / tMax initial values (asm stores at 0x44..0x60).
+    frame[17] = std::bit_cast<float>(mem_00AB2CC0);
+    frame[18] = std::bit_cast<float>(mem_00AB2CC4);
+    frame[20] = std::bit_cast<float>(mem_00AB2CC8);
+    frame[21] = std::bit_cast<float>(mem_00AB2CCC);
+    frame[22] = std::bit_cast<float>(mem_00AB2CD0);
+    frame[23] = std::bit_cast<float>(mem_00AB2CD4);
+    frame[24] = std::bit_cast<float>(mem_00AB2CD8);
+
+    // Transpose 4 vec3 records at self (12-byte stride) into three SoA lanes:
+    // x -> frame[25..28], y -> frame[29..32], z -> frame[33..36].
+    const float* rec = static_cast<const float*>(self);
+    for (int k = 0; k < 4; ++k) {
+        frame[25 + k] = rec[3 * k + 0];
+        frame[29 + k] = rec[3 * k + 1];
+        frame[33 + k] = rec[3 * k + 2];
+    }
+
+    // Slab test over 4 lanes. Result: mask in eax.
+    const int mask = ext_007FC700(dir, &frame[25], center, &frame[17], &frame[21], eps);
+    if (mask == 0) {
+        return 0;
+    }
+
+    // Per-end masks, restricted to the lanes that hit.
+    const int m1 = ext_007FC230(&frame[17], reinterpret_cast<const float*>(&mem_00AB2CBC)) & mask;
+    const int m2 = ext_007FC1D0(&frame[21], reinterpret_cast<const float*>(&mem_00AB2CCC)) & mask;
+
+    // For each lane: emit tMin hit (if m1 bit) then tMax hit (if m2 bit).
+    for (int i = 0; i < 4; ++i) {
+        const float* p = rec + 3 * i;
+        for (int pass = 0; pass < 2; ++pass) {
+            const int m = (pass == 0) ? m1 : m2;
+            if (!(m & (1 << i))) {
+                continue;
+            }
+            const float t = (pass == 0) ? frame[17 + i] : frame[21 + i];
+            float* out = *outCursor;
+            *outCursor = out + 3;
+            const float tx = t * dir[0];
+            const float ty = t * dir[1];
+            const float tz = t * dir[2];
+            out[0] = p[0] + tx;
+            out[1] = p[1] + ty;
+            out[2] = p[2] + tz;
+        }
+    }
+
+    return m2;
+}
+} // namespace lift_007FCF50
