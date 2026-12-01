@@ -6669,3 +6669,63 @@ void fn_007C8D00(void* self) {
     ext_007DD040(self);
 }
 } // namespace lift_007C8D00
+
+// [0x007C6E80]
+namespace lift_007C6E80 {
+// @name ItemPairHolder::destroyAndUnlink
+// @class ItemPairHolder
+// @summary Releases item pairs, frees optional buffer, unlinks from owner's circular list, and decrements owner count.
+// @field ItemPairHolder +0x00 void* owner
+// @field ItemPairHolder +0x04 void* prev
+// @field ItemPairHolder +0x08 void* next
+// @field ItemPairHolder +0x0c uint32_t pairSetLink
+// @field ItemPairHolder +0x34 void* field_0x34
+// @field ItemPairHolder +0x40 uint32_t flags
+// @field ItemPairHolder +0x44 uint8_t field_0x44
+
+
+extern uint32_t ext_007C8BC0(void* self);
+extern uint16_t ext_007D48A0();
+extern void ext_007D5A00(void* owner, void* field_0x44);
+
+void fn_007C6E80(void* self) {
+    if (lift_field<uint32_t>(self, 0x0c) != 0) {
+        ext_007C8BC0(self);
+    }
+
+    if ((lift_field<uint8_t>(self, 0x40) & 0x1) != 0) {
+        void* owner = lift_field<void*>(self, 0x00);
+        void* alloc = lift_field<void*>(owner, 0xb0);
+        auto free_fn = lift_field<void (*)(void*)>(alloc, 0x10);
+        free_fn(lift_field<void*>(self, 0x34));
+
+        owner = lift_field<void*>(self, 0x00);
+        alloc = lift_field<void*>(owner, 0xb0);
+        uint16_t zero_word = ext_007D48A0();
+        auto free_fn2 = lift_field<void (*)(uint32_t, void*)>(alloc, 0x10);
+        free_fn2(static_cast<uint32_t>(zero_word), static_cast<uint8_t*>(self) + 0x44);
+
+        lift_field<uint32_t>(self, 0x40) &= ~1u;
+    }
+
+    void* owner = lift_field<void*>(self, 0x00);
+    ext_007D5A00(owner, static_cast<uint8_t*>(self) + 0x44);
+
+    if (lift_field<void*>(owner, 0x08) == self) {
+        void* next = lift_field<void*>(self, 0x08);
+        lift_field<void*>(owner, 0x08) = (next != self) ? next : nullptr;
+    }
+
+    auto on_destroy = lift_field<void (*)(void*)>(owner, 0x9c);
+    if (on_destroy != nullptr) {
+        on_destroy(self);
+    }
+
+    void* next = lift_field<void*>(self, 0x08);
+    void* prev = lift_field<void*>(self, 0x04);
+    lift_field<void*>(next, 0x04) = prev;
+    lift_field<void*>(prev, 0x08) = next;
+
+    lift_field<int32_t>(owner, 0x18) -= 1;
+}
+} // namespace lift_007C6E80
