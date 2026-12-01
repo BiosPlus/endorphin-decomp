@@ -8,9 +8,9 @@
 // Recovered field layout for LzwEntry:
 namespace lifted_layout {
 struct LzwEntry_Fields {
-    // +0x0   BYTE*                    prefix  (evidence: 0x007BEA30)
-    // +0x4   WORD                     len  (evidence: 0x007BEA30)
-    // +0x6   BYTE                     suffix  (evidence: 0x007BEA30)
-    // +0x7   BYTE                     first  (evidence: 0x007BEA30)
+    // +0x0   BYTE*                    prefix  (evidence: 0x007BE660, 0x007BEA30)
+    // +0x4   WORD                     len  (evidence: 0x007BE660, 0x007BEA30)
+    // +0x6   BYTE                     suffix  (evidence: 0x007BE660, 0x007BEA30)
+    // +0x7   BYTE                     first  (evidence: 0x007BE660, 0x007BEA30)
 };
 } // namespace lifted_layout

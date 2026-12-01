@@ -8485,3 +8485,232 @@ uint32_t fn_007BEE40(void* self, const uint8_t* src, int32_t count) {
     return 1;
 }
 } // namespace lift_007BEE40
+
+// [0x007BE660] sub_007BE660 (944 bytes)
+namespace lift_007BE660 {
+// @name Unknown::lzwDecodeToBuffer_007BE660
+// @class Unknown
+// @summary GIF-style LZW decoder: emits up to count bytes into dst from a 9..12-bit code stream at self+0x1E0 using the table at ctx+0x64; resumes skipped output from ctx+0x48; returns 1 on completion, or 0 after calling the optional hook when input ran out early.
+// @field Unknown +0x00 DWORD field_0x00
+// @field Unknown +0x164 DWORD field_0x164
+// @field Unknown +0x16C DWORD field_0x16C
+// @field Unknown +0x1CC LzwState* lzwState
+// @field Unknown +0x1E0 BYTE* inputPtr
+// @field LzwState +0x30 WORD codeWidth
+// @field LzwState +0x38 DWORD bitBuffer
+// @field LzwState +0x3C INT bitCount
+// @field LzwState +0x44 DWORD codeMask
+// @field LzwState +0x48 DWORD pendingSkip
+// @field LzwState +0x4C INT inputBitsAvail
+// @field LzwState +0x54 BYTE* curEntry
+// @field LzwState +0x58 BYTE* prevEntry
+// @field LzwState +0x5C BYTE* nextFreeEntry
+// @field LzwState +0x60 BYTE* entryLimit
+// @field LzwState +0x64 BYTE* tableBase
+// @field LzwEntry +0x00 BYTE* prefix
+// @field LzwEntry +0x04 WORD len
+// @field LzwEntry +0x06 BYTE suffix
+// @field LzwEntry +0x07 BYTE first
+
+namespace lift_007BE660 {
+
+extern void ext_007AF620(uint32_t a1, void* a2, uint32_t a3);
+extern void ext_007BEA10(void* self);
+extern void ext_0079B140(uint32_t a1, void* a2, uint32_t a3, uint32_t a4);
+
+extern int mem_00AB2470;
+extern int mem_00AB2434;
+
+static inline uint8_t* lzw_next(const uint8_t* entry) {
+    return lift_field<uint8_t*>(entry, 0);
+}
+
+int fn_007BE660(void* self, uint8_t* dst, int32_t count) {
+    uint8_t* const S = static_cast<uint8_t*>(self);
+    uint8_t* const ctx = lift_field<uint8_t*>(S, 0x1CC);
+
+    uint8_t* out = dst;
+    int32_t rem = count;
+
+    uint32_t skip = lift_field<uint32_t>(ctx, 0x48);
+    if (skip != 0) {
+        uint8_t* cur = lift_field<uint8_t*>(ctx, 0x54);
+        int32_t n = static_cast<int32_t>(lift_field<uint16_t>(cur, 0x04)) - static_cast<int32_t>(skip);
+        if (n > count) {
+            lift_field<uint32_t>(ctx, 0x48) = skip + static_cast<uint32_t>(count);
+            cur = lzw_next(cur);
+            n--;
+            while (n > count && cur != nullptr) {
+                cur = lzw_next(cur);
+                n--;
+            }
+            if (cur != nullptr) {
+                uint8_t* w = dst + count;
+                do {
+                    w--;
+                    *w = lift_field<uint8_t>(cur, 0x06);
+                    cur = lzw_next(cur);
+                    rem--;
+                } while (rem != 0 && cur != nullptr);
+            }
+            return 1;
+        } else {
+            uint8_t* w = dst + n;
+            rem = count - n;
+            out = w;
+            do {
+                w--;
+                *w = lift_field<uint8_t>(cur, 0x06);
+                cur = lzw_next(cur);
+                n--;
+            } while (n != 0 && cur != nullptr);
+            lift_field<uint32_t>(ctx, 0x48) = 0;
+        }
+    }
+
+    uint32_t mask = lift_field<uint32_t>(ctx, 0x44);
+    uint8_t* ip = lift_field<uint8_t*>(S, 0x1E0);
+    uint8_t* prev = lift_field<uint8_t*>(ctx, 0x58);
+    uint32_t bits = lift_field<uint32_t>(ctx, 0x38);
+    int32_t bitCount = lift_field<int32_t>(ctx, 0x3C);
+    uint8_t* limit = lift_field<uint8_t*>(ctx, 0x60);
+    uint8_t* nextFree = lift_field<uint8_t*>(ctx, 0x5C);
+    int32_t width = static_cast<int32_t>(lift_field<uint16_t>(ctx, 0x30));
+
+    while (rem > 0) {
+        int32_t avail = lift_field<int32_t>(ctx, 0x4C);
+        if (avail < width) {
+            ext_007AF620(lift_field<uint32_t>(S, 0x00), &mem_00AB2470, lift_field<uint32_t>(S, 0x16C));
+            break;
+        }
+
+        bits = (bits << 8) | *ip++;
+        bitCount += 8;
+        if (bitCount < width) {
+            bits = (bits << 8) | *ip++;
+            bitCount += 8;
+        }
+
+        bitCount -= width;
+        uint32_t code = (static_cast<uint32_t>(static_cast<int32_t>(bits) >> bitCount)) & mask;
+        lift_field<int32_t>(ctx, 0x4C) = avail - width;
+
+        uint16_t code16 = static_cast<uint16_t>(code);
+        if (code16 == 0x101) {
+            break;
+        }
+
+        if (code16 == 0x100) {
+            uint8_t* base = lift_field<uint8_t*>(ctx, 0x64);
+            int32_t avail2 = lift_field<int32_t>(ctx, 0x4C);
+            width = 9;
+            mask = 0x1FF;
+            nextFree = base + 0x810;
+            limit = base + 0xFF0;
+            if (avail2 < 9) {
+                ext_007AF620(lift_field<uint32_t>(S, 0x00), &mem_00AB2470, lift_field<uint32_t>(S, 0x16C));
+                break;
+            }
+
+            bits = (bits << 8) | *ip++;
+            bitCount += 8;
+            if (bitCount < 9) {
+                bits = (bits << 8) | *ip++;
+                bitCount += 8;
+            }
+
+            bitCount -= 9;
+            uint32_t c2 = (static_cast<uint32_t>(static_cast<int32_t>(bits) >> bitCount)) & 0x1FF;
+            lift_field<int32_t>(ctx, 0x4C) = avail2 - 9;
+
+            if (static_cast<uint16_t>(c2) == 0x101) {
+                break;
+            }
+
+            *out++ = static_cast<uint8_t>(c2);
+            rem--;
+            prev = lift_field<uint8_t*>(ctx, 0x64) + (static_cast<uint16_t>(c2) * 8);
+            continue;
+        }
+
+        uint8_t* base = lift_field<uint8_t*>(ctx, 0x64);
+        uint8_t* e = base + (code16 * 8);
+
+        lift_field<uint8_t*>(nextFree, 0x00) = prev;
+        lift_field<uint8_t>(nextFree, 0x07) = lift_field<uint8_t>(prev, 0x07);
+        lift_field<uint16_t>(nextFree, 0x04) = static_cast<uint16_t>(lift_field<uint16_t>(prev, 0x04) + 1);
+        lift_field<uint8_t>(nextFree, 0x06) = (e < nextFree) ? lift_field<uint8_t>(e, 0x07) : lift_field<uint8_t>(nextFree, 0x07);
+
+        nextFree += 8;
+        if (nextFree > limit) {
+            width++;
+            if (width > 12) {
+                width = 12;
+            }
+            mask = (1u << width) - 1u;
+            limit = lift_field<uint8_t*>(ctx, 0x64) + mask * 8 - 8;
+        }
+
+        prev = e;
+        if (code16 < 0x100) {
+            *out++ = static_cast<uint8_t>(code16);
+            rem--;
+        } else {
+            int32_t len = static_cast<int32_t>(lift_field<uint16_t>(e, 0x04));
+            if (len > rem) {
+                lift_field<uint8_t*>(ctx, 0x54) = e;
+                e = lzw_next(e);
+                while (e != nullptr && static_cast<int32_t>(lift_field<uint16_t>(e, 0x04)) > rem) {
+                    e = lzw_next(e);
+                }
+                if (e != nullptr) {
+                    lift_field<int32_t>(ctx, 0x48) = rem;
+                    uint8_t* w = out + rem;
+                    do {
+                        w--;
+                        *w = lift_field<uint8_t>(e, 0x06);
+                        e = lzw_next(e);
+                        rem--;
+                    } while (rem != 0 && e != nullptr);
+                    if (rem == 0 && e != nullptr) {
+                        ext_007BEA10(self);
+                    }
+                }
+                break;
+            } else {
+                uint8_t* w = out + len;
+                uint8_t* saved_w = w;
+                do {
+                    w--;
+                    *w = lift_field<uint8_t>(e, 0x06);
+                    e = lzw_next(e);
+                } while (e != nullptr && w > out);
+                if (e != nullptr) {
+                    ext_007BEA10(self);
+                    break;
+                }
+                out = saved_w;
+                rem -= len;
+            }
+        }
+    }
+
+    lift_field<uint8_t*>(S, 0x1E0) = ip;
+    lift_field<uint32_t>(ctx, 0x44) = mask;
+    lift_field<uint8_t*>(ctx, 0x5C) = nextFree;
+    lift_field<uint8_t*>(ctx, 0x58) = prev;
+    lift_field<uint16_t>(ctx, 0x30) = static_cast<uint16_t>(width);
+    lift_field<uint32_t>(ctx, 0x38) = bits;
+    lift_field<int32_t>(ctx, 0x3C) = bitCount;
+    lift_field<uint8_t*>(ctx, 0x60) = limit;
+
+    if (rem <= 0) {
+        return 1;
+    }
+
+    ext_0079B140(lift_field<uint32_t>(S, 0x00), &mem_00AB2434, lift_field<uint32_t>(S, 0x164), static_cast<uint32_t>(rem));
+    return 0;
+}
+
+} // namespace lift_007BE660
+} // namespace lift_007BE660
