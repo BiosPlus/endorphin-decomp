@@ -8626,3 +8626,32 @@ void fn_00469A80(void* self) {
     ext_004AF4D0(target, elemArg, selectionArg);
 }
 } // namespace lift_00469A80
+
+// [0x00468FB0]
+namespace lift_00468FB0 {
+extern void* __cdecl ext_00660A50();
+extern void* __cdecl ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
+extern void __thiscall ext_004AF4D0(void* self, uint32_t arg1, void* arg2);
+
+extern uint32_t mem_00A2E2D8;
+extern uint32_t mem_00A2E2F8;
+
+// @name Unknown::resolveAndForwardSelection_00468FB0
+// @class Unknown
+// @summary Resolves a symbol via the active SymbolResolver vtable slot +0x18, dynamic-casts the result, and if non-null forwards it with the object's +0x2C/+0x60 fields to sub_004AF4D0.
+// @field Unknown +0x2C void* field_0x2C
+// @field Unknown +0x60 uint32_t field_0x60
+void __thiscall fn_00468FB0(void* self, uint32_t arg0) {
+    void* resolver = ext_00660A50();
+    void** vtable = *reinterpret_cast<void***>(resolver);
+    using ResolveFn = void* (__thiscall*)(void*, uint32_t, uint32_t, uint32_t, uint32_t);
+    auto resolve = reinterpret_cast<ResolveFn>(vtable[6]);
+    void* result = resolve(resolver, arg0, 0, 0, 0);
+    void* casted = ext_006A6E9E(result, 0, &mem_00A2E2F8, &mem_00A2E2D8, 0);
+    if (casted != nullptr) {
+        void* target = lift_field<void*>(self, 0x2C);
+        uint32_t arg1 = lift_field<uint32_t>(self, 0x60);
+        ext_004AF4D0(target, arg1, casted);
+    }
+}
+} // namespace lift_00468FB0
