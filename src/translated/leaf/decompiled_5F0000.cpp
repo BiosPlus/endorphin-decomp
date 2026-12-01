@@ -5784,3 +5784,110 @@ void* __thiscall fn_005F0D90(void* self, const void* other) {
     return self;
 }
 } // namespace lift_005F0D90
+
+// [0x005FB060]
+namespace lift_005FB060 {
+// @name sub_005FB060
+// @summary Constructor: initializes AnimatableTransform base, vtables, subobjects at +0x168/+0x1A4/+0x1C0, float fields +0x214..+0x22C, and optionally registers +0x15C via ext_00662420.
+// @field Unknown +0x00 uint32_t vtable_00
+// @field Unknown +0x04 uint32_t vtable_04
+// @field Unknown +0x08 uint32_t vtable_08
+// @field Unknown +0x0C uint32_t vtable_0C
+// @field Unknown +0x150 uint32_t vtable_150
+// @field Unknown +0x154 uint32_t vtable_154
+// @field Unknown +0x158 uint32_t vtable_158
+// @field Unknown +0x15C uint32_t vtable_15C
+// @field Unknown +0x160 float field_0x160
+// @field Unknown +0x164 float field_0x164
+// @field Unknown +0x168 uint8_t subobj_168
+// @field Unknown +0x1A0 uint32_t field_0x1A0
+// @field Unknown +0x1A4 uint8_t str_1A4
+// @field Unknown +0x1C0 uint8_t subobj_1C0
+// @field Unknown +0x20C uint8_t field_0x20C
+// @field Unknown +0x20D uint8_t field_0x20D
+// @field Unknown +0x210 uint32_t field_0x210
+// @field Unknown +0x214 float field_0x214
+// @field Unknown +0x218 float field_0x218
+// @field Unknown +0x21C float field_0x21C
+// @field Unknown +0x220 float field_0x220
+// @field Unknown +0x224 float field_0x224
+// @field Unknown +0x228 float field_0x228
+// @field Unknown +0x22C float field_0x22C
+
+
+extern void* __thiscall ext_0058F200(void* self);
+extern void* __thiscall ext_005327F0(void* self, uint32_t a0, float a1, float a2, float a3, uint32_t a4);
+extern void* __cdecl ext_005B58C0(void* self, uint32_t kind, int32_t count, ...);
+extern int32_t __cdecl ext_00594000(void);
+extern void __thiscall ext_00662420(void* self, uint32_t arg);
+
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF4;
+
+void* __thiscall fn_005FB060(void* self) {
+    ext_0058F200(self);
+
+    lift_field<uint32_t>(self, 0x150) = 0x00928EACu;
+    lift_field<uint32_t>(self, 0x154) = 0x00928EFCu;
+    lift_field<uint32_t>(self, 0x158) = 0x0096CCCCu;
+    lift_field<uint32_t>(self, 0x15C) = 0x00949D64u;
+    lift_field<float>(self, 0x160) = 1.0f;
+    lift_field<float>(self, 0x164) = 1.0f;
+
+    lift_field<uint32_t>(self, 0x00) = 0x0096E48Cu;
+    lift_field<uint32_t>(self, 0x04) = 0x0096E444u;
+    lift_field<uint32_t>(self, 0x08) = 0x0096E404u;
+    lift_field<uint32_t>(self, 0x0C) = 0x0096E3B4u;
+    lift_field<uint32_t>(self, 0x150) = 0x0096E3A0u;
+    lift_field<uint32_t>(self, 0x154) = 0x0096E374u;
+    lift_field<uint32_t>(self, 0x158) = 0x0096E368u;
+    lift_field<uint32_t>(self, 0x15C) = 0x0096E360u;
+
+    uint8_t local_str[0x1C];
+    using StrCtorFn = void(__thiscall*)(void*, const char*);
+    using StrDtorFn = void(__thiscall*)(void*);
+    reinterpret_cast<StrCtorFn>(static_cast<uintptr_t>(mem_00924FE4))(
+        local_str, reinterpret_cast<const char*>(0x00928B5Du));
+
+    ext_005327F0(
+        static_cast<uint8_t*>(self) + 0x168,
+        std::bit_cast<uint32_t>(1.0f),
+        0.0f,
+        0.0f,
+        1.0f,
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(local_str)));
+
+    reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4))(local_str);
+
+    lift_field<uint32_t>(self, 0x1A0) = 0x7FFFFFFFu;
+    reinterpret_cast<StrCtorFn>(static_cast<uintptr_t>(mem_00924FE4))(
+        static_cast<uint8_t*>(self) + 0x1A4, reinterpret_cast<const char*>(0x0096CD4Cu));
+
+    ext_005B58C0(
+        static_cast<uint8_t*>(self) + 0x1C0,
+        8u,
+        2,
+        static_cast<double>(lift_field<float>(self, 0x160)),
+        1.0);
+
+    lift_field<uint8_t>(self, 0x20C) = 0;
+    lift_field<uint8_t>(self, 0x20D) = 1;
+    lift_field<uint32_t>(self, 0x210) = 2u;
+    lift_field<float>(self, 0x21C) = 0.0f;
+    lift_field<float>(self, 0x218) = 0.0f;
+    lift_field<float>(self, 0x214) = 0.0f;
+    lift_field<float>(self, 0x22C) = 0.0f;
+    lift_field<float>(self, 0x228) = 0.0f;
+    lift_field<float>(self, 0x224) = 0.0f;
+    lift_field<float>(self, 0x220) = 0.0f;
+
+    if (ext_00594000() != 0) {
+        int32_t obj = ext_00594000();
+        ext_00662420(
+            reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(obj)) + 0x1C8u),
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(static_cast<uint8_t*>(self) + 0x15C)));
+    }
+
+    return self;
+}
+} // namespace lift_005FB060
