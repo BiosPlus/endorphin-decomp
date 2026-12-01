@@ -7274,3 +7274,38 @@ char* __cdecl fn_006FEE60(char* out_str, const char* path) {
     return out_str;
 }
 } // namespace lift_006FEE60
+
+// [0x006FB5C0]
+namespace lift_006FB5C0 {
+// @name Node::linkNodesByIndex_006FB5C0
+// @class Node
+// @summary Resolves two node entries by index from their respective arrays and delegates to ext_006FAF30.
+// @field Node +0x10 uint8_t* field_0x10
+// @field Node +0x14 int32_t field_0x14
+// @field Node +0x18 int32_t field_0x18
+
+extern uint8_t __cdecl ext_006FAF30(void* arg0, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4);
+
+uint8_t __cdecl sub_006FB5C0(void* arg0, int32_t arg1, void* arg2, int32_t arg3, uint32_t arg4) {
+    uint32_t resolved0 = 0;
+    if (arg1 >= 0 && arg1 < lift_field<int32_t>(arg0, 0x18)) {
+        int32_t idx = lift_field<int32_t>(arg0, 0x14) + arg1;
+        uint8_t* entry = lift_field<uint8_t*>(arg0, 0x10) + idx * 12;
+        uint32_t* ptr = lift_field<uint32_t*>(entry, 0x4);
+        if (ptr != nullptr && *ptr == *reinterpret_cast<uint32_t*>(entry)) {
+            resolved0 = lift_field<uint32_t>(ptr, 0x4);
+        }
+    }
+
+    uint32_t resolved1 = 0;
+    if (arg3 >= 0 && arg3 < lift_field<int32_t>(arg2, 0x14)) {
+        uint8_t* entry = lift_field<uint8_t*>(arg2, 0x10) + arg3 * 12;
+        uint32_t* ptr = lift_field<uint32_t*>(entry, 0x4);
+        if (ptr != nullptr && *ptr == *reinterpret_cast<uint32_t*>(entry)) {
+            resolved1 = lift_field<uint32_t>(ptr, 0x4);
+        }
+    }
+
+    return ext_006FAF30(arg0, resolved0, arg2, resolved1, arg4);
+}
+} // namespace lift_006FB5C0
