@@ -1543,6 +1543,7 @@ struct Unknown_Fields {
     // +0x20  BYTE field_0x20 (base of byte array indexed by first argument)  (evidence: 0x0071E660) // CONFLICT: multiple definitions at +0x20
     // +0x20  void*                    buffer  (evidence: 0x0078C2F0) // CONFLICT: multiple definitions at +0x20
     // +0x20  void*                    child  (evidence: 0x005940E0, 0x005947B0, 0x00672590) // CONFLICT: multiple definitions at +0x20
+    // +0x20  int32_t                  childCount  (evidence: 0x006E53E0) // CONFLICT: multiple definitions at +0x20
     // +0x20  void**                   childItems  (evidence: 0x006FDEF0) // CONFLICT: multiple definitions at +0x20
     // +0x20  void**                   chunkTable  (evidence: 0x006CA570) // CONFLICT: multiple definitions at +0x20
     // +0x20  double field_0x20 (element value compared)  (evidence: 0x00518550) // CONFLICT: multiple definitions at +0x20
@@ -1847,6 +1848,7 @@ struct Unknown_Fields {
     // +0x30  void** field_0x30 (entry pointer array)  (evidence: 0x006DE770) // CONFLICT: multiple definitions at +0x30
     // +0x30  float                    block_0x30[14]  (evidence: 0x00547E50) // CONFLICT: multiple definitions at +0x30
     // +0x30  uint32_t                 bufferUsed  (evidence: 0x0078A660) // CONFLICT: multiple definitions at +0x30
+    // +0x30  void**                   children  (evidence: 0x006E53E0) // CONFLICT: multiple definitions at +0x30
     // +0x30  uint8_t*                 childrenLast  (evidence: 0x0063DF00) // CONFLICT: multiple definitions at +0x30
     // +0x30  void*                    container  (evidence: 0x00506ED0) // CONFLICT: multiple definitions at +0x30
     // +0x30  void*                    ctxB  (evidence: 0x007DCED0) // CONFLICT: multiple definitions at +0x30
@@ -2012,6 +2014,7 @@ struct Unknown_Fields {
     // +0x38  uint8_t                  sub_0x38  (evidence: 0x0078C2F0) // CONFLICT: multiple definitions at +0x38
     // +0x38  float                    sumX  (evidence: 0x0063DF00) // CONFLICT: multiple definitions at +0x38
     // +0x38  uint32_t                 tableBase  (evidence: 0x007DFB60) // CONFLICT: multiple definitions at +0x38
+    // +0x38  void*                    track  (evidence: 0x006E53E0) // CONFLICT: multiple definitions at +0x38
     // +0x38  int32_t                  value_38  (evidence: 0x004C2410) // CONFLICT: multiple definitions at +0x38
     // +0x38  float[3]                 vec  (evidence: 0x0063DE30) // CONFLICT: multiple definitions at +0x38
     // +0x38  uint32_t                 vec3_end  (evidence: 0x0065F100) // CONFLICT: multiple definitions at +0x38

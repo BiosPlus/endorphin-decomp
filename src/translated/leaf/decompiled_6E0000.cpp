@@ -4709,3 +4709,74 @@ void __cdecl sub_006E05C0(double* out, const double* angles, uint32_t flags) {
     }
 }
 } // namespace lift_006E05C0
+
+// [0x006E53E0]
+namespace lift_006E53E0 {
+// @name Unknown::FindNextTimestamp
+// @class Unknown
+// @summary Recursively finds the smallest timestamp strictly greater than target across this node's track and its children, or returns target if none exists.
+// @field Unknown +0x20 int32_t childCount
+// @field Unknown +0x30 void** children
+// @field Unknown +0x38 void* track
+
+
+    double __fastcall ext_006CAEF0(void* self, DWORD /*unused*/, int64_t target, int32_t* outIndex);
+    int32_t __fastcall ext_006CA6A0(void* self);
+    void* __fastcall ext_006CA060(void* self, DWORD /*unused*/, int32_t index);
+    DWORD* __fastcall ext_006C9F00(BYTE* self, DWORD* /*unused*/, DWORD* out);
+
+    extern double mem_00993810;
+    extern double mem_0092A278;
+    extern double (__cdecl* mem_0092520C)(double);
+
+extern int64_t* __fastcall fn_006E53E0(void* self, DWORD /*unused*/, int64_t* out, int64_t target, const uint8_t* flags) {
+    uint8_t default_flags[4] = { 1, 1, 1, 1 };
+    int64_t best = 0x7FFFFFFFFFFFFFFFLL;
+
+    if (flags == nullptr) {
+        flags = default_flags;
+    }
+
+    auto* base = static_cast<uint8_t*>(self);
+    void* track = *reinterpret_cast<void**>(base + 0x38);
+    if (track != nullptr && flags[0] != 0) {
+        double idx_d = ext_006CAEF0(track, 0, target, nullptr) + mem_00993810;
+        double ceil_d = mem_0092520C(idx_d);
+        if (!(ceil_d < mem_0092A278)) {
+            int32_t count = ext_006CA6A0(track);
+            if (static_cast<double>(count) > ceil_d) {
+                int32_t idx = static_cast<int32_t>(ceil_d);
+                void* item = ext_006CA060(track, 0, idx);
+                int64_t pair = 0;
+                int64_t* p = reinterpret_cast<int64_t*>(
+                    ext_006C9F00(static_cast<BYTE*>(item), 0, reinterpret_cast<DWORD*>(&pair))
+                );
+                if (*p > target) {
+                    best = *reinterpret_cast<int64_t*>(
+                        ext_006C9F00(static_cast<BYTE*>(item), 0, reinterpret_cast<DWORD*>(&pair))
+                    );
+                }
+            }
+        }
+    }
+
+    int32_t child_count = *reinterpret_cast<int32_t*>(base + 0x20);
+    for (int32_t i = 0; i < child_count; ++i, ++flags) {
+        if (flags[0] != 0) {
+            void** children = *reinterpret_cast<void***>(base + 0x30);
+            int64_t child_res = 0;
+            fn_006E53E0(children[i], 0, &child_res, target, flags);
+            if (child_res > target && child_res < best) {
+                best = child_res;
+            }
+        }
+    }
+
+    if (best == 0x7FFFFFFFFFFFFFFFLL) {
+        *out = target;
+    } else {
+        *out = best;
+    }
+    return out;
+}
+} // namespace lift_006E53E0
