@@ -8293,3 +8293,41 @@ void fn_004E4690(void* self) {
     }
 }
 } // namespace lift_004E4690
+
+// [0x004E4E40]
+namespace lift_004E4E40 {
+extern void* ext_004E13C0(void* out, void* value);
+extern void* ext_0041CF50(void* self, void* other);
+extern void ext_004C4650(void* self, void* val);
+extern void ext_004E3DE0(void* self);
+extern void ext_004E4690(void* self);
+
+static void call_vslot_0x78(void* obj, void* arg) {
+    void** vtbl = lift_field<void**>(obj, 0);
+    void* slot = lift_field<void*>(vtbl, 0x78);
+    reinterpret_cast<void (*)(void*, void*)>(slot)(obj, arg);
+}
+
+// @name Unknown::updateAndRunSimulation_004E4E40
+// @class Unknown
+// @summary Refreshes the +0x9A8 slot, propagates it to the +0x18C tree, configures from global, and runs the simulation step.
+// @field Unknown +0x18C uint8_t field_0x18c
+// @field Unknown +0x9A8 uint8_t field_0x9a8
+void fn_004E4E40(void* self) {
+    uint8_t* obj = reinterpret_cast<uint8_t*>(self);
+    uint32_t frame[2] = {};
+
+    void* t0 = ext_004E13C0(&frame[0], obj);
+    void* slot_9a8 = obj + 0x9A8;
+    ext_0041CF50(slot_9a8, t0);
+
+    void* old0 = reinterpret_cast<void*>(static_cast<uintptr_t>(frame[1]));
+    if (old0 != nullptr) {
+        call_vslot_0x78(old0, &frame[0]);
+    }
+
+    ext_004C4650(obj + 0x18C, slot_9a8);
+    ext_004E3DE0(obj);
+    ext_004E4690(obj);
+}
+} // namespace lift_004E4E40
