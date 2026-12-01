@@ -11,10 +11,10 @@ struct ObjLoader_Fields {
     // +0x4   void*                    scene  (evidence: 0x007516A0)
     // +0x8   uint32_t                 hasTextureCoords  (evidence: 0x005505B0)
     // +0x20  float**                  textureCoordPtrs  (evidence: 0x005505B0)
-    // +0xAC  void*                    stream  (evidence: 0x007516A0, 0x00751CA0, 0x00752240)
+    // +0xAC  void*                    stream  (evidence: 0x007516A0, 0x00751CA0, 0x00752240, 0x007531B0)
     // +0xFC  int32_t                  materialCounter  (evidence: 0x007516A0)
-    // +0x124 uint8_t                  deduplicateVertices  (evidence: 0x00751CA0, 0x00752240)
-    // +0x128 SortedArray              materialMap  (evidence: 0x007516A0, 0x00751CA0, 0x00752240, 0x00754200)
+    // +0x124 uint8_t                  deduplicateVertices  (evidence: 0x00751CA0, 0x00752240, 0x007531B0)
+    // +0x128 SortedArray              materialMap  (evidence: 0x007516A0, 0x00751CA0, 0x00752240, 0x007531B0, 0x00754200)
     // +0x13C void*                    materials[]  (evidence: 0x007516A0)
 };
 } // namespace lifted_layout
