@@ -10268,3 +10268,110 @@ void __thiscall Node_disconnectAndReleaseSubnodes(void* self) {
     }
 }
 } // namespace lift_00705640
+
+// [0x007094E0]
+namespace lift_007094E0 {
+// @name processAcceptingEntries_007094E0
+// @summary Iterates backwards over entries in an accepting container, disconnecting or relinking nodes based on tail/name checks.
+// @field Container +0x10 uint8_t subTable
+// @field Container +0x14 int32_t baseIndex
+// @field Container +0x18 int32_t count
+// @field Entry +0x04 void* object
+// @field Object +0x04 void* node
+// @field Target +0x1c uint8_t subTable1
+// @field Target +0x40c uint8_t subTable2
+
+extern uint32_t mem_00B5E400;
+extern uint32_t mem_00B608E8;
+extern uint32_t mem_00B5EB78;
+
+extern uint32_t __cdecl ext_006FC6E0(uint32_t index);
+extern void* __thiscall ext_006FA5A0(void* self, uint32_t arg);
+extern uint8_t __thiscall ext_006BDAF0(void* self);
+extern void* __cdecl ext_007094A0(void* head);
+extern void* __thiscall ext_00706380(void* self);
+extern void* __thiscall ext_00709BF0(void* self, void* targetName);
+extern uint8_t __thiscall ext_006FC250(void* self, void* arg);
+extern void __thiscall ext_006FC010(void* self, void* arg0, void* arg1, uint32_t count);
+extern void __thiscall ext_006FBC50(void* self, void* node);
+extern void* __thiscall ext_00706CD0(void* self, int32_t index);
+
+void __cdecl fn_007094E0(void* arg0, void* arg1, void* arg2) {
+    uint32_t idx = ext_006FC6E0(mem_00B5E400);
+    void* container = ext_006FA5A0(arg1, idx);
+    uint32_t arg1Count = lift_field<uint32_t>(arg1, 0x18);
+
+    int32_t count = lift_field<int32_t>(container, 0x18);
+    int32_t i = count - 1;
+    if (i < 0 || i >= count) {
+        return;
+    }
+
+    int32_t baseIndex = lift_field<int32_t>(container, 0x14);
+    char* table = lift_field<char*>(container, 0x10);
+    char* entry = table + (baseIndex + i) * 12;
+    if (ext_006BDAF0(entry) == 0) {
+        return;
+    }
+
+    void* obj = lift_field<void*>(entry, 0x04);
+    void* node = lift_field<void*>(obj, 0x04);
+    if (!node) {
+        return;
+    }
+
+    using VFunc14 = uint8_t(__thiscall*)(void*, uint32_t);
+    for (;;) {
+        VFunc14 nodeFn14 = lift_field<VFunc14>(lift_field<void*>(node, 0), 0x14);
+        if (nodeFn14(node, mem_00B608E8) == 0) {
+            bool disconnect = false;
+            void* tail = ext_007094A0(node);
+            if (tail != nullptr) {
+                VFunc14 tailFn14 = lift_field<VFunc14>(lift_field<void*>(tail, 0), 0x14);
+                if (tailFn14(tail, mem_00B5EB78) != 0) {
+                    void* name1 = ext_00706380(tail);
+                    void* found1 = ext_00709BF0(static_cast<char*>(arg2) + 0x40c, name1);
+                    void* found1Obj = lift_field<void*>(found1, 0x04);
+                    if (found1Obj != nullptr &&
+                        lift_field<uint32_t>(found1Obj, 0x00) == lift_field<uint32_t>(found1, 0x00)) {
+                        disconnect = true;
+                    } else {
+                        void* name2 = ext_00706380(tail);
+                        void* found2 = ext_00709BF0(static_cast<char*>(arg2) + 0x1c, name2);
+                        void* found2Obj = lift_field<void*>(found2, 0x04);
+                        if (found2Obj != nullptr &&
+                            lift_field<uint32_t>(found2Obj, 0x00) == lift_field<uint32_t>(found2, 0x00)) {
+                            disconnect = true;
+                        }
+                    }
+                }
+            }
+
+            if (!disconnect) {
+                if (ext_006FC250(arg1, node) != 0) {
+                    disconnect = true;
+                }
+            }
+
+            if (disconnect) {
+                ext_006FBC50(arg0, node);
+            } else {
+                ext_006FC010(node, arg0, arg1, arg1Count);
+            }
+        }
+
+        int32_t curCount = lift_field<int32_t>(container, 0x18);
+        while (i > curCount) {
+            --i;
+        }
+        --i;
+        if (i < 0 || i >= curCount) {
+            break;
+        }
+        node = ext_00706CD0(static_cast<char*>(container) + 0x10, i);
+        if (!node) {
+            break;
+        }
+    }
+}
+} // namespace lift_007094E0

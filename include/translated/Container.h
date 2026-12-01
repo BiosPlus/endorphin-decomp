@@ -43,7 +43,9 @@ struct Container_Fields {
     // +0x10  void*                    entries  (evidence: 0x00709630) // CONFLICT: multiple definitions at +0x10
     // +0x10  void*                    field_0x10  (evidence: 0x006BDB10) // CONFLICT: multiple definitions at +0x10
     // +0x10  void*                    primary  (evidence: 0x004E1DC0) // CONFLICT: multiple definitions at +0x10
+    // +0x10  uint8_t                  subTable  (evidence: 0x007094E0) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t                 tree1_size  (evidence: 0x00679770) // CONFLICT: multiple definitions at +0x10
+    // +0x14  int32_t                  baseIndex  (evidence: 0x007094E0) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t*                begin  (evidence: 0x00517530) // CONFLICT: multiple definitions at +0x14
     // +0x14  int32_t                  count  (evidence: 0x00709630) // CONFLICT: multiple definitions at +0x14
     // +0x14  int32_t                  field_0x14  (evidence: 0x006BDB10) // CONFLICT: multiple definitions at +0x14
@@ -54,6 +56,7 @@ struct Container_Fields {
     // +0x14  uint8_t field_0x14 (std::string, address only)  (evidence: 0x00493940) // CONFLICT: multiple definitions at +0x14
     // +0x14  void*                    slotBits  (evidence: 0x00783BC0) // CONFLICT: multiple definitions at +0x14
     // +0x18  void**                   begin  (evidence: 0x0054C640) // CONFLICT: multiple definitions at +0x18
+    // +0x18  int32_t                  count  (evidence: 0x007094E0) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t*                end  (evidence: 0x00517530) // CONFLICT: multiple definitions at +0x18
     // +0x18  int32_t*                 field_0x18  (evidence: 0x007D70A0) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t                 field_0x18  (evidence: 0x00517230) // CONFLICT: multiple definitions at +0x18
