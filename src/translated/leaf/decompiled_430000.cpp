@@ -12453,3 +12453,114 @@ void fn_004314E0(void* self) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(ebp + 0x1c);
 }
 } // namespace lift_004314E0
+
+// [0x004385D0]
+namespace lift_004385D0 {
+// @name MenuManager::updateMenuShortcuts
+// @class MenuManager
+// @summary Recursively updates menu item labels with formatted key binding shortcuts.
+// @field MenuManager +0xe4 void* keyBindingMap
+
+
+struct MenuItemInfoA {
+    uint32_t cbSize;
+    uint32_t fMask;
+    uint32_t fType;
+    uint32_t fState;
+    uint32_t wID;
+    void*    hSubMenu;
+    void*    hbmpChecked;
+    void*    hbmpUnchecked;
+    uintptr_t dwItemData;
+    char*    dwTypeData;
+    uint32_t cch;
+    void*    hbmpItem;
+};
+
+extern void* __stdcall ext_006A64DE(void* hMenu); // thunk_MFC80_ord_2371 (CMenu::FromHandle)
+extern void* __thiscall ext_00427EA0(void* self, uint32_t id); // Unknown::findNamedEntry_00427EA0
+extern void* __thiscall ext_00427FE0(void* self, void** entryPtr); // checkBoundedIndexOrThrow_00427FE0
+extern void* __cdecl ext_006A6E8C(void* dst, int val, size_t size); // thunk_MSVCR80_memset
+extern void __cdecl ext_00664560(const std::string& src, const std::string& delim, std::string& dstA, std::string& dstB); // splitOnFirstDelimiter
+extern void __thiscall ext_0042F6F0(void* self, std::string* outStr); // KeyBinding::formatString
+
+    extern int (__stdcall* mem_009255D8)(void*); // USER32!GetMenuItemCount
+    extern uint32_t (__stdcall* mem_009255D4)(void*, int); // USER32!GetMenuItemID
+    extern void* (__stdcall* mem_009255C8)(void*, int); // USER32!GetSubMenu
+    extern int32_t (__stdcall* mem_009255D0)(void*, uint32_t, int32_t, MenuItemInfoA*); // USER32!GetMenuItemInfoA
+    extern int32_t (__stdcall* mem_009255CC)(void*, uint32_t, int32_t, const MenuItemInfoA*); // USER32!SetMenuItemInfoA
+    extern void* mem_00924FE4; // MSVCP80!std::string::string(const char*)
+    extern void* mem_00924FE8; // MSVCP80!std::string::string()
+    extern void* mem_00924FF4; // MSVCP80!std::string::~string()
+    extern void* mem_00924ECC; // MSVCP80!operator+(const std::string&, const char*)
+    extern void* mem_00924FD0; // MSVCP80!operator+(const std::string&, const std::string&)
+    extern void* mem_00924FDC; // MSVCP80!std::string::operator=(const std::string&)
+    extern void* mem_00924FF0; // MSVCP80!std::string::c_str()
+    extern void* mem_00924EAC; // MSVCP80!std::string::size()
+
+void __thiscall fn_004385D0(void* self, void* menu, uint32_t arg1, void* arg2) {
+    (void)mem_00924FE4;
+    (void)mem_00924FE8;
+    (void)mem_00924FF4;
+    (void)mem_00924ECC;
+    (void)mem_00924FD0;
+    (void)mem_00924FDC;
+    (void)mem_00924FF0;
+    (void)mem_00924EAC;
+
+    void* hMenu = lift_field<void*>(menu, 0x04);
+    int count = mem_009255D8(hMenu);
+    if (count <= 0) {
+        return;
+    }
+
+    for (uint32_t i = 0; i < static_cast<uint32_t>(mem_009255D8(hMenu)); ++i) {
+        uint32_t itemId = mem_009255D4(hMenu, static_cast<int>(i));
+        if (itemId == static_cast<uint32_t>(-1)) {
+            void* subHMenu = mem_009255C8(hMenu, static_cast<int>(i));
+            void* subMenu = ext_006A64DE(subHMenu);
+            fn_004385D0(self, subMenu, arg1, arg2);
+            continue;
+        }
+        if (static_cast<int32_t>(itemId) <= 0) {
+            continue;
+        }
+
+        void* entry = ext_00427EA0(lift_field<void*>(self, 0xe4), itemId);
+        void* keyBinding = nullptr;
+        if (entry != nullptr) {
+            keyBinding = ext_00427FE0(static_cast<uint8_t*>(arg2) + 4, &entry);
+        }
+
+        MenuItemInfoA mii;
+        char buf[0x100];
+        ext_006A6E8C(&mii, 0, sizeof(mii));
+        ext_006A6E8C(buf, 0, sizeof(buf));
+        mii.cbSize = sizeof(mii);
+        mii.fMask = 0x40; // MIIM_STRING
+        mii.fType = 0;
+        mii.dwTypeData = buf;
+        mii.cch = sizeof(buf);
+
+        mem_009255D0(hMenu, i, 1, &mii);
+        if (mii.dwTypeData == nullptr || mii.fType != 0) {
+            continue;
+        }
+
+        std::string fullText(buf);
+        std::string label;
+        std::string shortcut;
+        std::string delim("\t");
+        ext_00664560(fullText, delim, label, shortcut);
+
+        if (keyBinding != nullptr) {
+            ext_0042F6F0(keyBinding, &shortcut);
+            fullText = label + "\t" + shortcut;
+        }
+
+        mii.dwTypeData = const_cast<char*>(fullText.c_str());
+        mii.cch = static_cast<uint32_t>(fullText.size() + 1);
+        mem_009255CC(hMenu, i, 1, &mii);
+    }
+}
+} // namespace lift_004385D0
