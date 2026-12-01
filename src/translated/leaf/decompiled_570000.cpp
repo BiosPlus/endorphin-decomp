@@ -9502,3 +9502,44 @@ void fn_0057FBA0(void* self, void* out, void* where, void* val, uint32_t arg4) {
     lift_field<uint32_t>(out, 0x4) = result_ptr;
 }
 } // namespace lift_0057FBA0
+
+// [0x0057FAE0] sub_0057FAE0 (184 bytes)
+namespace lift_0057FAE0 {
+// Known callee 0x0057F330: thiscall, 4 stack args (val, where, 1, arg4).
+extern void ext_0057F330(void* self, void* val, void* where, uint32_t one, uint32_t arg4);
+
+// IAT slot for MSVCR80!_invalid_parameter_noinfo (CRT debug checks, omitted below).
+extern int mem_00925134;
+
+// @name Unknown::insertFillReturnIterator_0057FAE0
+// @class Unknown
+// @summary Computes the element index of where relative to begin (0 when empty), inserts one copy of val via ext_0057F330, then writes {container, begin + index*28} into out.
+// @field Unknown +0x04 uint32_t begin
+// @field Unknown +0x08 uint32_t end
+//
+// Notes: elements are 28 bytes. The MSVC _invalid_parameter_noinfo range/identity
+// checks are CRT debug boilerplate and are omitted. arg4 is passed through unchanged.
+void fn_0057FAE0(void* self, void* out, void* val, void* where, uint32_t arg4) {
+    (void)&mem_00925134;  // metadata-only: CRT check slot, not a real access
+
+    const uint32_t begin = lift_field<uint32_t>(self, 0x4);
+    const uint32_t end   = lift_field<uint32_t>(self, 0x8);
+
+    // edi in the asm: element index of 'where' relative to begin (0 when container empty).
+    int32_t index = 0;
+
+    if (begin != 0 && static_cast<int32_t>(end - begin) / 28 != 0) {
+        const uint32_t where_addr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(where));
+        index = static_cast<int32_t>(where_addr - begin) / 28;
+    }
+
+    ext_0057F330(self, val, where, 1, arg4);
+
+    // Recompute the element pointer from the (possibly reallocated) begin.
+    const uint32_t new_begin = lift_field<uint32_t>(self, 0x4);
+    const uint32_t result_ptr = new_begin + static_cast<uint32_t>(index) * 28u;
+
+    lift_field<uint32_t>(out, 0x4) = result_ptr;
+    lift_field<uint32_t>(out, 0x0) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+}
+} // namespace lift_0057FAE0
