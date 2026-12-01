@@ -10352,3 +10352,45 @@ void __thiscall fn_006B8CE0(void* self, uint8_t forceShow) {
     reinterpret_cast<CStringDtorFn>(mem_009242F4)(editText);
 }
 } // namespace lift_006B8CE0
+
+// [0x006B94E0]
+namespace lift_006B94E0 {
+extern uintptr_t mem_00925128; // MSVCP80!std::string::find(const char*, size_t, size_t)
+extern uintptr_t mem_00924EC4; // MSVCP80!std::string::npos
+
+extern uint8_t __thiscall ext_006B8B70(void* self);
+extern void __thiscall ext_006B87F0(void* self, uint8_t notifyRedraw);
+extern void __thiscall ext_006A5EA8(void* self);
+extern void __thiscall ext_006B8CE0(void* self, uint8_t arg);
+
+// @name AutoCompleteEdit::OnChar
+// @class AutoCompleteEdit
+// @summary Handles character input by committing selection on trigger chars, forwarding non-ignored chars, and updating the autocomplete popup.
+// @field AutoCompleteEdit +0x5c void* field_0x5c
+// @field AutoCompleteEdit +0xbc std::string field_0xbc
+// @field AutoCompleteEdit +0xf4 std::string field_0xf4
+void __thiscall fn_006B94E0(void* self, uint32_t nChar, uint32_t nRepCnt, uint32_t nFlags) {
+    (void)nRepCnt;
+    (void)nFlags;
+
+    using StringFindFn = uint32_t(__thiscall*)(void*, const char*, uint32_t, uint32_t);
+    auto str_find = reinterpret_cast<StringFindFn>(mem_00925128);
+    uint32_t npos = *reinterpret_cast<const uint32_t*>(mem_00924EC4);
+
+    char ch = static_cast<char>(nChar & 0xFF);
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    bool foundInBC = (str_find(base + 0xbc, &ch, 0, 1) != npos);
+    if (foundInBC && ext_006B8B70(base + 0x5c) != 0) {
+        ext_006B87F0(self, 0);
+    }
+
+    if (str_find(base + 0xf4, &ch, 0, 1) == npos) {
+        ext_006A5EA8(self);
+    }
+
+    if (foundInBC || ext_006B8B70(base + 0x5c) != 0) {
+        ext_006B8CE0(self, 0);
+    }
+}
+} // namespace lift_006B94E0

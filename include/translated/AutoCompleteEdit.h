@@ -9,11 +9,14 @@
 namespace lifted_layout {
 struct AutoCompleteEdit_Fields {
     // +0x20  uint32_t                 hwndEdit  (evidence: 0x006B8CE0)
-    // +0x5C  uint8_t                  popupSubobject  (evidence: 0x006B8CE0)
+    // +0x5C  void*                    field_0x5c  (evidence: 0x006B94E0) // CONFLICT: multiple definitions at +0x5C
+    // +0x5C  uint8_t                  popupSubobject  (evidence: 0x006B8CE0) // CONFLICT: multiple definitions at +0x5C
     // +0x7C  uint32_t                 hwndListBox  (evidence: 0x006B8CE0)
     // +0xB0  int32_t                  charWidth  (evidence: 0x006B8CE0)
     // +0xB4  int32_t                  itemHeight  (evidence: 0x006B8CE0)
-    // +0xBC  uint8_t                  delimiterRight  (evidence: 0x006B8CE0)
+    // +0xBC  uint8_t                  delimiterRight  (evidence: 0x006B8CE0) // CONFLICT: multiple definitions at +0xBC
+    // +0xBC  std::string              field_0xbc  (evidence: 0x006B94E0) // CONFLICT: multiple definitions at +0xBC
     // +0xD8  uint8_t                  delimiterLeft  (evidence: 0x006B8CE0)
+    // +0xF4  std::string              field_0xf4  (evidence: 0x006B94E0)
 };
 } // namespace lifted_layout
