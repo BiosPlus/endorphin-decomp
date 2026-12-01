@@ -7234,3 +7234,168 @@ bool __thiscall fn_0042E3D0(void* self, const void* key, const void* name) {
     return true;
 }
 } // namespace lift_0042E3D0
+
+// [0x00420D10]
+namespace lift_00420D10 {
+// @name KeyMappingDialog::populateKeyList_00420D10
+// @class KeyMappingDialog
+// @summary Populates the list control with key mappings for the selected command name
+// @field KeyMappingDialog +0xc8 void* field_0xc8
+// @field KeyMappingDialog +0xcc uint32_t field_0xcc
+// @field KeyMappingDialog +0xec uint32_t hwndList
+// @field KeyMappingDialog +0x17c uint32_t currentCommandName
+
+
+extern void __thiscall ext_006A608E(void* self, int32_t arg0);
+extern void* __thiscall ext_0042E7B0(void* self, const void* key);
+extern void __thiscall ext_006A6406(void* self, int32_t item, uint32_t state, uint32_t mask);
+extern void* __cdecl ext_00420600(void);
+extern void* __thiscall ext_0041FF30(void* self, const void* arg1, const void* arg2);
+extern void __stdcall ext_006A6DD2(void* exc, uint32_t throw_info);
+
+extern void* (__thiscall *mem_00924FDC)(void* dst, const void* src);
+extern int32_t (__stdcall *mem_00925694)(uint32_t hwnd, uint32_t msg, uint32_t wparam, uint32_t lparam);
+extern void* (__thiscall *mem_009242F0)(void* cstr, const void* src);
+extern const char* (__thiscall *mem_00924300)(void* cstr);
+extern void (__thiscall *mem_009242F4)(void* cstr);
+extern const char* (__thiscall *mem_00924FF0)(const void* std_str);
+extern void (__cdecl *mem_00925134)(void);
+
+extern const char mem_0092E3D4[];
+extern const char mem_0092E3D0[];
+extern const char mem_0092E3C8[];
+extern const char mem_00928B5D[];
+extern uint32_t mem_009D3748;
+
+struct LvItemA_00420D10 {
+    uint32_t mask;
+    int32_t iItem;
+    int32_t iSubItem;
+    uint32_t state;
+    uint32_t stateMask;
+    const char* pszText;
+    int32_t cchTextMax;
+    int32_t iImage;
+    uint32_t lParam;
+    int32_t iIndent;
+    int32_t iGroupId;
+    uint32_t cColumns;
+    uint32_t puColumns;
+};
+
+void __thiscall fn_00420D10(void* self, const void* arg0) {
+    uint8_t* self_b = static_cast<uint8_t*>(self);
+
+    mem_00924FDC(self_b + 0x17c, arg0);
+    ext_006A608E(self, 0);
+
+    uint32_t hwnd = lift_field<uint32_t>(self_b, 0xec);
+    int32_t next_item = mem_00925694(hwnd, 0x100c, static_cast<uint32_t>(-1), 2);
+    int32_t sel_idx = 0;
+    if (next_item + 1 != 0) {
+        sel_idx = next_item;
+        mem_00925694(lift_field<uint32_t>(self_b, 0xec), 0x100c, static_cast<uint32_t>(sel_idx), 2);
+    }
+
+    mem_00925694(lift_field<uint32_t>(self_b, 0xec), 0x1009, 0, 0);
+
+    uint32_t str_ctrl = 0;
+    uint32_t str_alt = 0;
+    uint32_t str_shift = 0;
+    uint32_t str_empty = 0;
+    mem_009242F0(&str_ctrl, mem_0092E3D4);
+    mem_009242F0(&str_alt, mem_0092E3D0);
+    mem_009242F0(&str_shift, mem_0092E3C8);
+    mem_009242F0(&str_empty, mem_00928B5D);
+
+    uint8_t* map_ptr = reinterpret_cast<uint8_t*>(lift_field<uintptr_t>(self_b, 0xc8)) + 0x24;
+    void* vec_ptr = ext_0042E7B0(map_ptr, arg0);
+    if (!vec_ptr) {
+        uint8_t exc_buf[64];
+        void* msg_arg = ext_00420600();
+        ext_0041FF30(exc_buf, msg_arg, arg0);
+        ext_006A6DD2(exc_buf, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_009D3748)));
+        return;
+    }
+
+    uint8_t* vec_b = static_cast<uint8_t*>(vec_ptr);
+    uint8_t* it = reinterpret_cast<uint8_t*>(lift_field<uintptr_t>(vec_b, 0x08));
+    uint8_t* end = reinterpret_cast<uint8_t*>(lift_field<uintptr_t>(vec_b, 0x0c));
+    if (it > end) {
+        mem_00925134();
+    }
+
+    int32_t item_idx = 0;
+    while (true) {
+        uint8_t* cur_end = reinterpret_cast<uint8_t*>(lift_field<uintptr_t>(vec_b, 0x0c));
+        if (reinterpret_cast<uint8_t*>(lift_field<uintptr_t>(vec_b, 0x08)) > cur_end) {
+            mem_00925134();
+        }
+        if (it == cur_end) {
+            break;
+        }
+        if (it >= cur_end) {
+            mem_00925134();
+        }
+
+        uint32_t tmp_str0 = 0;
+        mem_009242F0(&tmp_str0, reinterpret_cast<const void*>(lift_field<uintptr_t>(it, 0x00)));
+        const char* text0 = mem_00924300(&tmp_str0);
+
+        LvItemA_00420D10 lvi{};
+        lvi.mask = 1;
+        lvi.iItem = item_idx;
+        lvi.iSubItem = 0;
+        lvi.pszText = text0;
+        mem_00925694(lift_field<uint32_t>(self_b, 0xec), 0x1007, 0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&lvi)));
+
+        lvi.iSubItem = 1;
+        if (it >= reinterpret_cast<uint8_t*>(lift_field<uintptr_t>(vec_b, 0x0c))) {
+            mem_00925134();
+        }
+        lvi.pszText = mem_00924300(lift_field<uint8_t>(it, 0x04) != 0 ? &str_ctrl : &str_empty);
+        mem_00925694(lift_field<uint32_t>(self_b, 0xec), 0x1006, 0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&lvi)));
+
+        lvi.iSubItem = 2;
+        if (it >= reinterpret_cast<uint8_t*>(lift_field<uintptr_t>(vec_b, 0x0c))) {
+            mem_00925134();
+        }
+        lvi.pszText = mem_00924300(lift_field<uint8_t>(it, 0x06) != 0 ? &str_shift : &str_empty);
+        mem_00925694(lift_field<uint32_t>(self_b, 0xec), 0x1006, 0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&lvi)));
+
+        lvi.iSubItem = 3;
+        if (it >= reinterpret_cast<uint8_t*>(lift_field<uintptr_t>(vec_b, 0x0c))) {
+            mem_00925134();
+        }
+        lvi.pszText = mem_00924300(lift_field<uint8_t>(it, 0x05) != 0 ? &str_alt : &str_empty);
+        mem_00925694(lift_field<uint32_t>(self_b, 0xec), 0x1006, 0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&lvi)));
+
+        lvi.iSubItem = 4;
+        if (it >= reinterpret_cast<uint8_t*>(lift_field<uintptr_t>(vec_b, 0x0c))) {
+            mem_00925134();
+        }
+        const char* key_cstr = mem_00924FF0(it + 0x08);
+        uint32_t tmp_str1 = 0;
+        mem_009242F0(&tmp_str1, key_cstr);
+        lvi.pszText = mem_00924300(&tmp_str1);
+        mem_00925694(lift_field<uint32_t>(self_b, 0xec), 0x1006, 0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&lvi)));
+
+        mem_009242F4(&tmp_str1);
+        mem_009242F4(&tmp_str0);
+
+        if (it >= reinterpret_cast<uint8_t*>(lift_field<uintptr_t>(vec_b, 0x0c))) {
+            mem_00925134();
+        }
+        it += 0x24;
+        item_idx += 1;
+    }
+
+    ext_006A6406(self_b + 0xcc, sel_idx, 2, 3);
+    mem_00925694(lift_field<uint32_t>(self_b, 0xec), 0x1013, static_cast<uint32_t>(sel_idx), 0);
+
+    mem_009242F4(&str_empty);
+    mem_009242F4(&str_alt);
+    mem_009242F4(&str_shift);
+    mem_009242F4(&str_ctrl);
+}
+} // namespace lift_00420D10
