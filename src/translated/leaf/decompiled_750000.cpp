@@ -1418,3 +1418,37 @@ bool fn_0075E200(void* self, uint32_t /*stack_arg_popped_by_callee*/) {
     return true;
 }
 } // namespace lift_0075E200
+
+// [0x0075B350] sub_0075B350 (80 bytes)
+namespace lift_0075B350 {
+// Known callee 0x007275F0: Unknown::serializeStringRecord_007275F0 (Gated on byte +0x15: either quotes the input string into a temporary and emits it through the object at +0x10, or stores the unquoted string length/pointer and writes a 16-byte record at +0x264 indexed by +0x260; then refreshes +0xEE8/+0xEEC from +0xEE4 and optionally assigns index 11 via the subobject at +0xEF0.)
+extern void __thiscall ext_007275F0(void* self, const void* str);
+// Known callee 0x006BADB0: sub_006BADB0 (This-adjustor thunk: adjusts `this` by +0x4 and tail-calls sub_006E6340.)
+extern int32_t __fastcall ext_006BADB0(void* self);
+// Known callee 0x007279A0: Unknown::writeString_007279A0 (Writes a string to the output stream in text or binary mode, updating line column/chunk stats and checking for stream errors.)
+extern void __thiscall ext_007279A0(void* self, int32_t val);
+// Known callee 0x00728410: Unknown::advanceFieldEntry (If the sub-object at +0xef0 has a negative value and the stream at +0x10 is ready, advances entry counters, writes separators and optionally flags state.)
+extern void __thiscall ext_00728410(void* self);
+extern int mem_00AAD264;
+
+// @name Unknown::emitModelRecord_0075B350
+// @class Unknown
+// @summary Serializes the "Model" tag into the sub-object at +0xAC+4, forwards the argument through the this-adjust thunk, writes the result as a string, then advances the field entry. Returns true.
+// @field Unknown +0xAC void* subobject
+bool fn_0075B350(void* self, void* arg) {
+    void* sub = lift_field<void*>(self, 0xAC);
+    void* target = static_cast<uint8_t*>(sub) + 4;
+
+    ext_007275F0(target, reinterpret_cast<const void*>(&mem_00AAD264));
+
+    int32_t val = ext_006BADB0(arg);
+
+    target = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    ext_007279A0(target, val);
+
+    target = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    ext_00728410(target);
+
+    return true;
+}
+} // namespace lift_0075B350
