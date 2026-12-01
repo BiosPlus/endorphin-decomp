@@ -8766,3 +8766,154 @@ void __thiscall fn_006B5AE0(void* self, uint32_t arg0) {
     ext_006A5E5A(self, static_cast<uint32_t>(tmp[0]), half, bias, v, 0);
 }
 } // namespace lift_006B5AE0
+
+// [0x006B87F0]
+namespace lift_006B87F0 {
+// @name CComboBoxExEdit::OnComboSelChange
+// @class CComboBoxExEdit
+// @summary Updates the edit control text and selection from the selected combo box item, optionally notifying the subobject window to redraw.
+// @field CComboBoxExEdit +0x20 void* m_hEditWnd
+// @field CComboBoxExEdit +0x5C uint8_t m_comboBox
+// @field CComboBoxExEdit +0x7C void* m_hComboWnd
+// @field CComboBoxExEdit +0xBC std::string m_delimiters1
+// @field CComboBoxExEdit +0xD8 std::string m_delimiters2
+// @field CComboBoxExEdit +0x118 uint8_t m_bAutoComplete
+
+
+extern void ext_006A60E8(void* self, int index, void* out_cstr);
+extern void ext_006A5F4A(void* self, void* out_cstr);
+extern void ext_006B87B0(void* self);
+
+extern uintptr_t mem_00925694; // USER32!SendMessageA
+extern uintptr_t mem_009242FC; // MFC80!ord_310 (CString::CString)
+extern uintptr_t mem_0092431C; // MFC80!ord_2902 (CString::GetLength)
+extern uintptr_t mem_009244EC; // MFC80!ord_3997 (CString::Left)
+extern uintptr_t mem_00924CEC; // MFC80!ord_4083
+extern uintptr_t mem_00924494; // MFC80!ord_297 (CString::CString(const char*))
+extern uintptr_t mem_00924CE8; // MFC80!ord_2292
+extern uintptr_t mem_00924CE4; // MFC80!ord_6101
+extern uintptr_t mem_009242F4; // MFC80!ord_578 (CString::~CString)
+extern uintptr_t mem_00924300; // MFC80!ord_876 (CString::operator const char*)
+extern uintptr_t mem_00924FE4; // MSVCP80!std::string::basic_string(const char*)
+extern uintptr_t mem_00924FD0; // MSVCP80!std::operator+
+extern uintptr_t mem_00925060; // MSVCP80!std::string::find_first_not_of
+extern uintptr_t mem_00924FF4; // MSVCP80!std::string::~basic_string
+
+void fn_006B87F0(void* self, uint8_t notifyRedraw) {
+    using SendMessageA_t = intptr_t (__stdcall*)(void* hWnd, uint32_t Msg, uintptr_t wParam, intptr_t lParam);
+    using CStringCtor_t = void (__thiscall*)(void* self);
+    using CStringCtorStr_t = void (__thiscall*)(void* self, const char* str);
+    using CStringDtor_t = void (__thiscall*)(void* self);
+    using CStringGetLen_t = int (__thiscall*)(void* self);
+    using CStringLeft_t = void* (__thiscall*)(void* self, void* out, int count);
+    using CStringOpCstr_t = const char* (__thiscall*)(void* self);
+    using CStringFindStr_t = int (__thiscall*)(void* self, const char* sub);
+    using CStringSpan_t = void* (__thiscall*)(void* self, void* out, const char* charset);
+    using StdStrCtor_t = void (__thiscall*)(void* self, const char* str);
+    using StdStrDtor_t = void (__thiscall*)(void* self);
+    using StdStrConcat_t = void* (__cdecl*)(void* out, const void* lhs, const void* rhs);
+    using StdStrFindFirstNotOf_t = size_t (__thiscall*)(void* self, const char* ptr, size_t pos, size_t count);
+
+    auto sendMessage = reinterpret_cast<SendMessageA_t>(mem_00925694);
+    auto cstrCtor = reinterpret_cast<CStringCtor_t>(mem_009242FC);
+    auto cstrCtorStr = reinterpret_cast<CStringCtorStr_t>(mem_00924494);
+    auto cstrDtor = reinterpret_cast<CStringDtor_t>(mem_009242F4);
+    auto cstrGetLen = reinterpret_cast<CStringGetLen_t>(mem_0092431C);
+    auto cstrLeft = reinterpret_cast<CStringLeft_t>(mem_009244EC);
+    auto cstrOp4083 = reinterpret_cast<CStringOpCstr_t>(mem_00924CEC);
+    auto cstrFindStr = reinterpret_cast<CStringFindStr_t>(mem_00924CE8);
+    auto cstrSpan = reinterpret_cast<CStringSpan_t>(mem_00924CE4);
+    auto cstrCStr = reinterpret_cast<CStringOpCstr_t>(mem_00924300);
+    auto stdStrCtor = reinterpret_cast<StdStrCtor_t>(mem_00924FE4);
+    auto stdStrDtor = reinterpret_cast<StdStrDtor_t>(mem_00924FF4);
+    auto stdStrConcat = reinterpret_cast<StdStrConcat_t>(mem_00924FD0);
+    auto stdStrFindFirstNotOf = reinterpret_cast<StdStrFindFirstNotOf_t>(mem_00925060);
+
+    void* hComboWnd = lift_field<void*>(self, 0x7C);
+    int selIndex = static_cast<int>(sendMessage(hComboWnd, 0x188, 0, 0)); // LB_GETCURSEL
+    if (selIndex > -1) {
+        alignas(4) uint8_t lbText[16]{};
+        cstrCtor(lbText);
+        ext_006A60E8(&lift_field<uint8_t>(self, 0x5C), selIndex, lbText);
+
+        if (cstrGetLen(lbText) > 0) {
+            if (lift_field<uint8_t>(self, 0x118) != 0) {
+                void* hEditWnd = lift_field<void*>(self, 0x20);
+                uint32_t selStart = 0;
+                uint32_t selEnd = 0;
+                sendMessage(hEditWnd, 0xB0, reinterpret_cast<uintptr_t>(&selStart), reinterpret_cast<intptr_t>(&selEnd)); // EM_GETSEL
+                int caretPos = (static_cast<int>(selStart) < static_cast<int>(selEnd))
+                    ? static_cast<int>(selStart)
+                    : static_cast<int>(selEnd);
+
+                alignas(4) uint8_t winText[16]{};
+                cstrCtor(winText);
+                ext_006A5F4A(self, winText);
+
+                alignas(4) uint8_t leftText[16]{};
+                cstrLeft(winText, leftText, caretPos);
+
+                alignas(4) uint8_t revText[16]{};
+                cstrCtorStr(revText, cstrOp4083(leftText));
+
+                const char* delim1 = (lift_field<uint32_t>(self, 0xD4) >= 0x10)
+                    ? lift_field<const char*>(self, 0xC0)
+                    : &lift_field<const char>(self, 0xC0);
+
+                int startPos = 0;
+                int found = cstrFindStr(revText, delim1);
+                if (found >= 0) {
+                    startPos = cstrGetLen(revText) - found;
+                }
+
+                uint8_t* delim2Obj = &lift_field<uint8_t>(self, 0xD8);
+                const char* delim2 = (lift_field<uint32_t>(self, 0xF0) >= 0x10)
+                    ? lift_field<const char*>(delim2Obj, 0x4)
+                    : &lift_field<const char>(delim2Obj, 0x4);
+
+                alignas(4) uint8_t spanTmp[16]{};
+                void* spanRes = cstrSpan(revText, spanTmp, delim2);
+                int spanLen = cstrGetLen(spanRes);
+                cstrDtor(spanTmp);
+
+                int altStart = cstrGetLen(revText) - spanLen;
+                if (startPos <= altStart) {
+                    startPos = altStart;
+                }
+
+                alignas(4) uint8_t stdWinText[32]{};
+                stdStrCtor(stdWinText, cstrCStr(winText));
+
+                alignas(4) uint8_t stdCombinedDelims[32]{};
+                uint8_t* concatRes = static_cast<uint8_t*>(
+                    stdStrConcat(stdCombinedDelims, delim2Obj, &lift_field<uint8_t>(self, 0xBC)));
+
+                uint32_t concatLen = *reinterpret_cast<uint32_t*>(concatRes + 0x14);
+                const char* concatPtr = (*reinterpret_cast<uint32_t*>(concatRes + 0x18) >= 0x10)
+                    ? *reinterpret_cast<const char**>(concatRes + 0x4)
+                    : reinterpret_cast<const char*>(concatRes + 0x4);
+
+                size_t endPos = stdStrFindFirstNotOf(stdWinText, concatPtr, static_cast<size_t>(caretPos), concatLen);
+                stdStrDtor(stdCombinedDelims);
+
+                sendMessage(hEditWnd, 0xB1, static_cast<uintptr_t>(startPos), static_cast<intptr_t>(endPos)); // EM_SETSEL
+                sendMessage(hEditWnd, 0xB7, 0, 0); // EM_SCROLLCARET
+                sendMessage(hEditWnd, 0xC2, 1, reinterpret_cast<intptr_t>(cstrCStr(lbText))); // EM_REPLACESEL
+
+                stdStrDtor(stdWinText);
+                cstrDtor(revText);
+                cstrDtor(leftText);
+                cstrDtor(winText);
+            } else {
+                void* hEditWnd = lift_field<void*>(self, 0x20);
+                sendMessage(hEditWnd, 0xC2, 1, reinterpret_cast<intptr_t>(cstrCStr(lbText))); // EM_REPLACESEL
+            }
+        }
+        cstrDtor(lbText);
+    }
+
+    if (notifyRedraw != 0) {
+        ext_006B87B0(self);
+    }
+}
+} // namespace lift_006B87F0
