@@ -3851,3 +3851,91 @@ void __thiscall fn_005ED750(void* self) {
     dtor(str1);
 }
 } // namespace lift_005ED750
+
+// [0x005E1370]
+namespace lift_005E1370 {
+extern uint32_t mem_00B40640;
+extern double mem_0092A270;
+extern double mem_00968EA0;
+
+extern void __thiscall ext_005E05C0(void* self, void* arg);
+extern void __thiscall ext_004F9950(void* self, float* out);
+extern void __thiscall ext_0047FFA0(const float* a, float* out, const float* b);
+extern float* __thiscall ext_0053B470(const float* self, float* out, float scale);
+extern float* __fastcall ext_00540D60(float* self);
+extern float* __thiscall ext_00547820(const float* self, float* out, const float* rhs);
+extern uint8_t __cdecl ext_0056B670(double val, double target, double eps);
+extern void __thiscall ext_006936C0(const float* self, void* out1, void* out2, const float* rhs);
+
+// @name Unknown::computeOffsetTransform_005E1370
+// @class Unknown
+// @summary Computes relative displacement ratio and rotation between this object's transform with an offset and its target object at +0x190.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x190 void* field_0x190
+void __thiscall fn_005E1370(void* self, const float* offset, void* outResult) {
+    ext_005E05C0(self, outResult);
+
+    void* target = lift_field<void*>(self, 0x190);
+    if (!target) {
+        return;
+    }
+
+    float mat1[16];
+    float mat2[16];
+    float mat3[16];
+
+    void* selfSub = (char*)self + 4;
+    void** selfVtbl = *(void***)selfSub;
+    typedef void (__thiscall *GetTransformFn)(void*, float*, int, uint32_t);
+    ((GetTransformFn)selfVtbl[4])(selfSub, mat1, 0, mem_00B40640);
+
+    void* targetSub = (char*)target + 4;
+    void** targetVtbl = *(void***)targetSub;
+    ((GetTransformFn)targetVtbl[4])(targetSub, mat2, 0, mem_00B40640);
+
+    std::memcpy(mat3, mat1, sizeof(mat1));
+    mat3[12] = mat1[12] + offset[0];
+    mat3[13] = mat1[13] + offset[1];
+    mat3[14] = mat1[14] + offset[2];
+
+    float vecTarget[4];
+    float vecSelf[4];
+    float vecOffset[4];
+    ext_004F9950(mat2, vecTarget);
+    ext_004F9950(mat1, vecSelf);
+    ext_004F9950(mat3, vecOffset);
+
+    float diffSelf[4];
+    float diffOffset[4];
+    ext_0047FFA0(vecSelf, diffSelf, vecTarget);
+    ext_0047FFA0(vecOffset, diffOffset, vecTarget);
+
+    float lenSelf = std::sqrt(diffSelf[0] * diffSelf[0] + diffSelf[1] * diffSelf[1] + diffSelf[2] * diffSelf[2]);
+    if (lenSelf != 0.0f) {
+        float lenOffset = std::sqrt(diffOffset[0] * diffOffset[0] + diffOffset[1] * diffOffset[1] + diffOffset[2] * diffOffset[2]);
+        float ratio = lenOffset / lenSelf;
+        lift_field<float>(outResult, 0x10) = ratio;
+        float delta = ratio - (float)mem_0092A270;
+        float tmpVec[4];
+        float* scaled = ext_0053B470(diffOffset, tmpVec, delta);
+        float* outF = (float*)outResult;
+        outF[0] = scaled[0];
+        outF[1] = scaled[1];
+        outF[2] = scaled[2];
+        outF[3] = scaled[3];
+    }
+
+    float n1[4] = { diffSelf[0], diffSelf[1], diffSelf[2], diffSelf[3] };
+    float n2[4] = { diffOffset[0], diffOffset[1], diffOffset[2], diffOffset[3] };
+    ext_00540D60(n1);
+    ext_00540D60(n2);
+
+    float crossOut[4];
+    ext_00547820(n1, crossOut, n2);
+
+    float crossLen = std::sqrt(crossOut[0] * crossOut[0] + crossOut[1] * crossOut[1] + crossOut[2] * crossOut[2]);
+    if (!ext_0056B670((double)crossLen, 0.0, mem_00968EA0)) {
+        ext_006936C0(n1, (char*)outResult + 0x18, (char*)outResult + 0x14, n2);
+    }
+}
+} // namespace lift_005E1370
