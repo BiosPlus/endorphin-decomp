@@ -6304,3 +6304,197 @@ void __thiscall fn_004542B0(void* self, void* unused) {
     fn_0044FB70(dlg);
 }
 } // namespace lift_004542B0
+
+// [0x0045FFC0]
+namespace lift_0045FFC0 {
+// MSVCP80 basic_string members reached through IAT slots.
+typedef void* (__thiscall* msvcp_string_ctor_cstr_t)(void* self, const char* s);
+typedef void (__thiscall* msvcp_string_dtor_t)(void* self);
+typedef const char* (__thiscall* msvcp_string_c_str_t)(void* self);
+
+// Virtual slots reached through object vtables.
+typedef void (__thiscall* named_vfn_t)(void* self, const char* name, int32_t flags);
+typedef void (__thiscall* release_vfn_t)(void* self, int32_t flags);
+
+// Known callee 0x0043EFA0: Unknown::ctor_0043EFA0
+void* __thiscall ext_0043EFA0(void* self);
+// Known callee 0x0045F4B0: InitDualTreeAndPair
+void* __thiscall ext_0045F4B0(void* self, uint32_t arg0, uint32_t arg1);
+// Known callee 0x0059F5C0: sub_0059F5C0 (returns a freshly allocated sentinel node)
+void* __thiscall ext_0059F5C0(void* self);
+// Known callee 0x0066A330: Unknown::SetFloat4
+void __thiscall ext_0066A330(void* self, float a0, float a1, float a2, float a3);
+// Known callee 0x006690D0: getStaticObject_00B59548
+void* __cdecl ext_006690D0(void);
+// Known callee 0x00669AD0: Unknown::forwardTo_00669140
+int32_t __thiscall ext_00669AD0(void* self, void* arg1, void* arg2, void* arg3);
+// Known callee 0x006629B0: fileExistsFromString
+int32_t __cdecl ext_006629B0(void* self);
+// Known callee 0x00594000: sub_00594000 (returns global int32 from mem_00B40D08)
+int32_t __cdecl ext_00594000(void);
+// Known callee 0x004543F0: sub_004543F0 (ForwardSubobjectArg_00451AE0 clone)
+void __thiscall ext_004543F0(void* self, void* arg);
+// Known callee 0x00468180: sub_00468180 (returns global pointer; one stack argument pushed)
+void* __stdcall ext_00468180(void* arg);
+// Known callee 0x00468F30: sub_00468F30 (member forwarding thunk)
+void __fastcall ext_00468F30(void* self);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (operator new forwarder)
+void* __cdecl ext_006A5C62(uint32_t size);
+// Known callee 0x004605F0: Unknown::ctor_004605F0
+void* __thiscall ext_004605F0(void* self, void* arg1);
+
+// MSVCP80 IAT slots.
+extern msvcp_string_ctor_cstr_t mem_00924FE4;
+extern msvcp_string_dtor_t mem_00924FF4;
+extern msvcp_string_c_str_t mem_00924FF0;
+
+// rdata constants referenced by the function.
+extern const float mem_009324A4;
+extern const char mem_00937FB0[];
+extern const char mem_00937FA4[];
+
+static inline uint8_t* lift_ptr(int32_t v) {
+    return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(static_cast<uint32_t>(v)));
+}
+
+// @name Unknown::initUserTimeLine_0045FFC0
+// @class Unknown
+// @summary Constructs the user timeline object: installs vtables, builds sentinel/tree state, optionally resolves a named file-backed entry, creates a helper object, and wires pointer fields to the float block at +0x2D4.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x20 void* field_0x20
+// @field Unknown +0xC4 void* field_0xc4
+// @field Unknown +0xC8 void* field_0xc8
+// @field Unknown +0xD0 void* field_0xd0
+// @field Unknown +0xD4 void* field_0xd4
+// @field Unknown +0xD8 void* field_0xd8
+// @field Unknown +0xDC void* field_0xdc
+// @field Unknown +0xE0 void* field_0xe0
+// @field Unknown +0xE4 void* field_0xe4
+// @field Unknown +0x248 uint32_t subobject_0x248_vtable
+// @field Unknown +0x24C uint32_t subobject_0x24c_vtable
+// @field Unknown +0x250 uint32_t subobject_0x250_vtable
+// @field Unknown +0x254 uint32_t subobject_0x254_vtable
+// @field Unknown +0x258 uint8_t field_0x258
+// @field Unknown +0x278 uint32_t sentinel_vtable
+// @field Unknown +0x280 void* sentinel_node
+// @field Unknown +0x284 uint32_t sentinel_size
+// @field Unknown +0x288 void* field_0x288
+// @field Unknown +0x28C void* field_0x28c
+// @field Unknown +0x290 void* field_0x290
+// @field Unknown +0x294 void* field_0x294
+// @field Unknown +0x298 void* field_0x298
+// @field Unknown +0x29C void* field_0x29c
+// @field Unknown +0x2A0 void* field_0x2a0
+// @field Unknown +0x2A4 void* field_0x2a4
+// @field Unknown +0x2A8 void* field_0x2a8
+// @field Unknown +0x2AC void* field_0x2ac
+// @field Unknown +0x2B0 void* field_0x2b0
+// @field Unknown +0x2B4 void* field_0x2b4
+// @field Unknown +0x2B8 void* field_0x2b8
+// @field Unknown +0x2BC void* field_0x2bc
+// @field Unknown +0x2C0 void* field_0x2c0
+// @field Unknown +0x2C4 void* field_0x2c4
+// @field Unknown +0x2C8 void* field_0x2c8
+// @field Unknown +0x2CC void* field_0x2cc
+// @field Unknown +0x2D0 void* field_0x2d0
+// @field Unknown +0x2D4 float float4_0x2d4[4]
+void* __thiscall fn_0045FFC0(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    ext_0043EFA0(self);
+
+    // Initial rdata pointers for the embedded base slots (overwritten below).
+    lift_field<uint32_t>(base, 0x248) = 0x9328B8;
+    lift_field<uint32_t>(base, 0x24C) = 0x9355DC;
+    lift_field<uint32_t>(base, 0x250) = 0x9328CC;
+    lift_field<uint32_t>(base, 0x254) = 0x928EFC;
+
+    // Vtables for the primary object and its embedded bases.
+    lift_field<uint32_t>(base, 0x000) = 0x93808C;
+    lift_field<uint32_t>(base, 0x248) = 0x938078;
+    lift_field<uint32_t>(base, 0x24C) = 0x938064;
+    lift_field<uint32_t>(base, 0x250) = 0x93805C;
+    lift_field<uint32_t>(base, 0x254) = 0x938030;
+
+    ext_0045F4B0(base + 0x258, 0, 0);
+
+    // Sentinel node at 0x280 for the head at 0x27C.
+    lift_field<uint32_t>(base, 0x278) = 0x938028;
+    void* node = ext_0059F5C0(base + 0x27C);
+    lift_field<void*>(base, 0x280) = node;
+    lift_field<uint8_t>(node, 0x2D) = 1;
+    lift_field<void*>(node, 0x04) = node;
+    lift_field<void*>(node, 0x00) = node;
+    lift_field<void*>(node, 0x08) = node;
+    lift_field<uint32_t>(base, 0x284) = 0;
+    lift_field<void*>(base, 0x2D0) = nullptr;
+
+    // Float block at 0x2D4: (0.5, 0.5, 0.5, 1.0).
+    const float half = mem_009324A4;
+    ext_0066A330(base + 0x2D4, half, half, half, 1.0f);
+
+    // Two MSVCP strings: "userTimeLine" and "TimeLine".
+    alignas(8) uint8_t str_user[0x1C];
+    alignas(8) uint8_t str_time[0x1C];
+    alignas(8) uint8_t path_buf[0x1C];
+    mem_00924FE4(str_user, const_cast<char*>(mem_00937FB0));
+    mem_00924FE4(str_time, const_cast<char*>(mem_00937FA4));
+
+    void* static_obj = ext_006690D0();
+    ext_00669AD0(static_obj, path_buf, str_time, str_user);
+
+    mem_00924FF4(str_time);
+    mem_00924FF4(str_user);
+
+    // Gate: if the built path exists, dispatch through the field at +0x20.
+    if (static_cast<uint8_t>(ext_006629B0(path_buf)) != 0) {
+        const char* cpath = mem_00924FF0(path_buf);
+        named_vfn_t fn = reinterpret_cast<named_vfn_t>(
+            static_cast<uintptr_t>(lift_field<uint32_t>(base, 0x20)));
+        fn(base + 0x254, cpath, 0);
+    }
+
+    // Forwarding chains on the global object.
+    {
+        uint8_t* g1 = lift_ptr(ext_00594000());
+        uint32_t p2 = lift_field<uint32_t>(g1, 0x2DC);
+        ext_004543F0(lift_ptr(static_cast<int32_t>(p2)), base + 0x248);
+    }
+    {
+        uint8_t* g2 = lift_ptr(ext_00594000());
+        uint32_t p3 = lift_field<uint32_t>(g2, 0x26C);
+        uint32_t p4 = lift_field<uint32_t>(lift_ptr(static_cast<int32_t>(p3)), 0x58);
+        ext_004543F0(lift_ptr(static_cast<int32_t>(p4)), base + 0x24C);
+    }
+
+    void* got = ext_00468180(base + 0x250);
+    ext_00468F30(got);
+
+    // Helper object creation (0x1B4 bytes), replacing the stored helper at +0x2D0.
+    void* raw = ext_006A5C62(0x1B4);
+    void* fresh = (raw != nullptr) ? ext_004605F0(raw, self) : nullptr;
+
+    void* old = lift_field<void*>(base, 0x2D0);
+    if (old != fresh && old != nullptr) {
+        void** vtbl = *reinterpret_cast<void***>(old);
+        release_vfn_t rel = reinterpret_cast<release_vfn_t>(vtbl[1]);
+        rel(old, 1);
+    }
+    lift_field<void*>(base, 0x2D0) = fresh;
+
+    // Point the list/tree head fields at the float block (edi == self+0x2D4).
+    static constexpr ptrdiff_t kFloatBlockRefs[] = {
+        0x2B8, 0x288, 0x28C, 0x2C0, 0x2BC, 0x2C8, 0x2CC, 0x2C4,
+        0x0C4, 0x0C8, 0x0D0, 0x0D4, 0x0D8, 0x0DC, 0x0E0, 0x0E4,
+        0x2B4, 0x290, 0x294, 0x298, 0x29C, 0x2A0, 0x2A4, 0x2A8,
+        0x2AC, 0x2B0,
+    };
+    for (ptrdiff_t off : kFloatBlockRefs) {
+        lift_field<void*>(base, off) = base + 0x2D4;
+    }
+
+    mem_00924FF4(path_buf);
+
+    return self;
+}
+} // namespace lift_0045FFC0
