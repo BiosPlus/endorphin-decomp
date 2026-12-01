@@ -10230,3 +10230,183 @@ void fn_0055E2D0(void* self, void* arg1, void* arg2) {
     ext_006D80A0(block_pos);
 }
 } // namespace lift_0055E2D0
+
+// [0x00556AE0]
+namespace lift_00556AE0 {
+// MSVC std::string (0x1C bytes) used by the MSVCP80 import slots below.
+// Key passed to ext_005A0F70: head word followed by the copy-constructed string at +4.
+struct MsvcStringParam {
+    uint32_t head;
+    uint8_t str[0x1C];
+};
+
+// Known callee 0x005DF940: UnknownClass::LowerBoundValue (Tree lower-bound lookup: returns value field (+0x10) of the first node with key >= key, or 0 if tree is empty or no node matches.)
+extern void* ext_005DF940(void* self, uint32_t key);
+// Known callee 0x0055C880: traverseNodeListRecursive (Recursively traverses a debug-checked node list from this->field_0x4, calling itself on each node's object at +0x28 and advancing via ext_00673C20.)
+extern void ext_0055C880(void* self);
+// Known callee 0x00673C20: sub_00673C20 (Auto-lifted identical-shape clone of 0x00667030 (advanceCursorSkipFlagged).)
+extern void ext_00673C20(void* self);
+// Known callee 0x00662120: ConfigureAndDispatchFromSource (Caches source->+0x60 and *(source->+0x64) into self+0x8/+0xC, sets self+0x0 flag to 1, then calls DispatchRangeWithDefault on self+0x38 with self as arg1 and 0 as arg2.)
+extern void ext_00662120(void* self);
+// Known callee 0x00661F70: SeekListIteratorAndNotify (Advances or rewinds a checked list iterator to match a target int32 key, sets dirty flag, and dispatches notification)
+extern void ext_00661F70(void* self, int32_t targetKey);
+// Known callee 0x005A0F70: findNamedObject (Looks up a named object in two tree maps or falls back to an embedded subobject if its name matches.)
+extern void* ext_005A0F70(void* self, const MsvcStringParam* key);
+// Known callee 0x005DF6B0: TreeLowerBoundIter (descriptive; owner class not yet identified) (Tree search for first node with key >= *key; returns {self, node} pair, or {self, head} when no match.)
+extern void ext_005DF6B0(void* self, void* out, const uint32_t* key);
+// Known callee 0x00556020: sub_00556020 (Recursively computes and assigns transform matrices for an object hierarchy.)
+extern void ext_00556020(void* self, uint32_t idx, uint32_t idx2, uint32_t flag, void* arg_a, void* arg_b);
+// Known callee 0x006620E0: Unknown::InitRangeAndMarkActive_006620E0 (Runs ext_0065EEB0 on the sub-object at +0x04, sets the active byte at +0x00 to 1, then dispatches the object range at +0x10 via fn_00466BA0 with arg1=0 and arg2=self.)
+extern void ext_006620E0(void* self);
+// Known callee 0x00556250: Unknown::updateSubtreeTransforms (Early-outs when vtable slot 59 yields a string equal to the global literal; otherwise rebuilds the 3x3 matrices from the child objects at +0x17C/+0x180 and recurses over the child pointer vector at +0x1D0.)
+extern void ext_00556250(void* self, void* obj);
+
+// MSVCP80 / MSVCR80 import slots (called through the slot value, not by name).
+extern uint32_t mem_00924FE4; // std::string(const char*) ctor
+extern uint32_t mem_00924FF4; // std::string dtor
+extern uint32_t mem_00924FE0; // std::string(const std::string&) copy ctor
+extern uint32_t mem_00924FEC; // std::string::empty
+extern uint32_t mem_00925134; // _invalid_parameter_noinfo
+
+using StrFromCStrFn = void(__thiscall*)(void* self, const char* s);
+using StrCopyFn = void(__thiscall*)(void* self, const void* src);
+using StrDtorFn = void(__thiscall*)(void* self);
+using StrEmptyFn = bool(__thiscall*)(const void* self);
+using VirtSretFn = void(__thiscall*)(void* self, void* sret);
+using VirtVoidFn = void(__thiscall*)(void* self);
+
+static inline uint32_t rd32(void* base, ptrdiff_t off) {
+    return lift_field<uint32_t>(base, off);
+}
+
+static inline void* rdp(void* base, ptrdiff_t off) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(rd32(base, off)));
+}
+
+static inline void invalid_parameter_noinfo() {
+    reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+}
+
+static inline bool str_empty(void* s) {
+    auto fn = reinterpret_cast<StrEmptyFn>(static_cast<uintptr_t>(mem_00924FEC));
+    return fn(s);
+}
+
+// @name Unknown::refreshKeyedNodesAndNotify_00556AE0
+// @class Unknown
+// @summary Flushes the lowest-key sub-list of the keyed container at +0x438/+0x42C (clearing per-node flags), notifies arg_b, resolves a named object from arg_a, then for each index >= 1 clears sub-list flags, recomputes transforms, and conditionally updates subtree transforms.
+// @field Unknown +0x0AC std::string field_0xAC
+// @field Unknown +0x0C8 uint8_t field_0xC8
+// @field Unknown +0x424 void* field_0x424
+// @field Unknown +0x42C uint8_t field_0x42C
+// @field Unknown +0x438 void* field_0x438
+void fn_00556AE0(void* self, void* arg_a, void* arg_b) {
+    // Debug/log temp (asm 556B09..556B43): built from literal 0x0095776C, then the
+    // object at +0x424 is asked (vtable slot 3) for a string, which is destroyed.
+    // The literal temp has no destructor call in the asm and is not destroyed here either.
+    if (rdp(self, 0x424) != nullptr) {
+        uint8_t lit[0x1C];
+        auto ctorCStr = reinterpret_cast<StrFromCStrFn>(static_cast<uintptr_t>(mem_00924FE4));
+        ctorCStr(lit, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0095776Cu)));
+
+        void* obj = rdp(self, 0x424);
+        void* vt = rdp(obj, 0);
+        auto slot3 = reinterpret_cast<VirtSretFn>(static_cast<uintptr_t>(rd32(vt, 0x0C)));
+        uint8_t tmp[0x1C];
+        slot3(obj, tmp);
+        auto dtor = reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+        dtor(tmp);
+    }
+
+    // Container: self+0x438 when non-null, otherwise the embedded container at self+0x42C.
+    void* X = rdp(self, 0x438);
+    if (X == nullptr) {
+        X = static_cast<uint8_t*>(self) + 0x42C;
+    }
+
+    // Phase 1: lowest-key entry (key 0) -> its sub-list; clear each node object's +0xC,
+    // traversing it first.
+    void* v0 = ext_005DF940(X, 0);
+    if (v0 == nullptr) {
+        invalid_parameter_noinfo();
+    }
+    void* it0[2] = { v0, rdp(rdp(v0, 4), 0) };
+    for (;;) {
+        if (it0[1] == rdp(it0[0], 4)) {
+            break;
+        }
+        void* obj = rdp(it0[1], 0x28);
+        ext_0055C880(obj);
+        lift_field<uint32_t>(rdp(it0[1], 0x28), 0x0C) = 0;
+        ext_00673C20(it0);
+    }
+
+    ext_00662120(arg_b);
+    ext_00661F70(arg_b, 1);
+
+    // Named lookup: key is a copy of self->name (+0xAC), searched in arg_a.
+    MsvcStringParam key;
+    key.head = 0; // not initialised in the asm
+    auto copyCtor = reinterpret_cast<StrCopyFn>(static_cast<uintptr_t>(mem_00924FE0));
+    copyCtor(key.str, static_cast<uint8_t*>(self) + 0xAC);
+
+    void* found = ext_005A0F70(arg_a, &key);
+    if (str_empty(static_cast<uint8_t*>(self) + 0xAC) || found == nullptr) {
+        found = static_cast<uint8_t*>(arg_a) + 0x160;
+    }
+
+    // Phase 2: for each index i in [1, count) of X.
+    for (uint32_t i = 1; i < rd32(X, 8); ++i) {
+        uint32_t key_i = i;
+        void* pair[2] = { nullptr, nullptr };
+        ext_005DF6B0(X, &pair[1], &key_i); // pair[0] = self, pair[1] = node
+        void* pself = pair[0];
+        void* pnode = pair[1];
+        if (pself == nullptr || pself != X) {
+            invalid_parameter_noinfo();
+        }
+
+        // V = value of the matched node, or null if no match.
+        void* V = nullptr;
+        if (pnode != rdp(X, 4)) {
+            if (pself == nullptr) {
+                invalid_parameter_noinfo();
+            }
+            if (pnode == rdp(pself, 4)) {
+                invalid_parameter_noinfo();
+            }
+            V = rdp(pnode, 0x10);
+        }
+
+        // Clear per-node flags of V's sub-list.
+        if (V != nullptr) {
+            void* it1[2] = { V, rdp(rdp(V, 4), 0) };
+            while (it1[1] != rdp(it1[0], 4)) {
+                lift_field<uint32_t>(rdp(it1[1], 0x28), 0x0C) = 0;
+                ext_00673C20(it1);
+            }
+        }
+
+        uint8_t flag = lift_field<uint8_t>(self, 0xC8);
+        ext_00556020(self, i, i, static_cast<uint32_t>(flag), arg_a, arg_b);
+
+        if (i + 1 < rd32(X, 8)) {
+            ext_006620E0(arg_b);
+        }
+
+        if (i == 1 && str_empty(static_cast<uint8_t*>(arg_a) + 0x458)) {
+            ext_00556250(self, found);
+        }
+
+        void* obj = rdp(self, 0x424);
+        if (obj != nullptr) {
+            void* vt = rdp(obj, 0);
+            auto slot0 = reinterpret_cast<VirtVoidFn>(static_cast<uintptr_t>(rd32(vt, 0)));
+            slot0(obj);
+        }
+    }
+
+    auto dtorKey = reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+    dtorKey(&key);
+}
+} // namespace lift_00556AE0
