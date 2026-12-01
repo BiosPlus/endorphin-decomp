@@ -7906,3 +7906,93 @@ DWORD fn_006FC160(void* self, int32_t index, DWORD arg1) {
     return ext_006FC010(self, payload, arg1, -1);
 }
 } // namespace lift_006FC160
+
+// [0x006FA300]
+namespace lift_006FA300 {
+// @name Node::notifyAndCleanupEntries
+// @class Node
+// @summary Dispatches a notification via vtable+0x3c and cleans up node entries.
+// @field Node +0x00 void* vtable
+
+
+extern void __thiscall ext_006FA320(void* self);
+
+extern void __thiscall fn_006FA300(void* self) {
+    auto vtable = *reinterpret_cast<uintptr_t**>(self);
+    using VFunc3C = void(__stdcall*)(uint32_t, uint32_t, void*, uint32_t, uint32_t, uint32_t);
+    auto vfunc = reinterpret_cast<VFunc3C>(vtable[0x3c / sizeof(uintptr_t)]);
+    vfunc(0, 0x17, self, 0, 0, 0);
+    ext_006FA320(self);
+}
+} // namespace lift_006FA300
+
+// [0x006FA230]
+namespace lift_006FA230 {
+extern void __thiscall ext_006FA320(void* self);
+extern void* ext_006F9DE0(void);
+extern void ext_006F9ED0(void);
+extern void __thiscall ext_006D2160(void* self);
+
+extern void* mem_009242E0;
+extern uint32_t mem_00AAB8E0;
+extern void* mem_009241BC;
+extern uint32_t mem_00B5E428;
+extern void* mem_009251D8;
+
+// @name Node::destroy_006FA230
+// @class Node
+// @summary Cleans up node entries, unlinks the node from the global singleton's list under its critical section, decrements the global refcount, destroys member at +0x1c, and frees the buffer at +0x10..+0x18.
+// @field Node +0x00 uint32_t vtable
+// @field Node +0x04 void* field_0x04
+// @field Node +0x10 void* field_0x10
+// @field Node +0x14 void* field_0x14
+// @field Node +0x18 void* field_0x18
+// @field Node +0x1c uint8_t field_0x1c
+void __thiscall fn_006FA230(void* self)
+{
+    char* base = static_cast<char*>(self);
+
+    *reinterpret_cast<uint32_t*>(base) = 0x0099500C;
+    ext_006FA320(self);
+
+    void* singleton = ext_006F9DE0();
+    void* cs = lift_field<void*>(singleton, 0x1c);
+    if (cs != nullptr) {
+        reinterpret_cast<void(__stdcall*)(void*)>(mem_009242E0)(cs);
+    }
+
+    void* entry = lift_field<void*>(self, 0x04);
+    if (entry != nullptr) {
+        uint32_t sentinel = mem_00AAB8E0;
+        if (*reinterpret_cast<uint32_t*>(entry) != sentinel &&
+            lift_field<void*>(entry, 0x04) == self) {
+            *reinterpret_cast<uint32_t*>(entry) = sentinel;
+            void* cur = lift_field<void*>(self, 0x04);
+            lift_field<void*>(cur, 0x04) = lift_field<void*>(singleton, 0x18);
+            lift_field<void*>(singleton, 0x18) = lift_field<void*>(self, 0x04);
+            lift_field<void*>(self, 0x04) = nullptr;
+        }
+    }
+
+    void* cs_leave = lift_field<void*>(singleton, 0x1c);
+    if (cs_leave != nullptr) {
+        reinterpret_cast<void(__stdcall*)(void*)>(mem_009241BC)(cs_leave);
+    }
+
+    uint32_t refcount = mem_00B5E428 - 1;
+    mem_00B5E428 = refcount;
+    if (refcount == 0) {
+        ext_006F9ED0();
+    }
+
+    ext_006D2160(base + 0x1c);
+
+    void* buf = lift_field<void*>(self, 0x10);
+    if (buf != nullptr) {
+        reinterpret_cast<void(__cdecl*)(void*)>(mem_009251D8)(buf);
+        lift_field<void*>(self, 0x10) = nullptr;
+        lift_field<void*>(self, 0x14) = nullptr;
+        lift_field<void*>(self, 0x18) = nullptr;
+    }
+}
+} // namespace lift_006FA230
