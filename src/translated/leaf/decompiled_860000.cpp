@@ -5111,3 +5111,54 @@ extern uint32_t sub_0086DF60(void* ctx, uint32_t* block) {
     return out0;
 }
 } // namespace lift_0086DF60
+
+// [0x0086DA90]
+namespace lift_0086DA90 {
+// @name blowfishEncryptBlock
+// @summary Encrypts an 8-byte block in place using Blowfish with endianness-aware byte swapping.
+// @field BlowfishCtx +0x00 uint32_t[18] p
+// @field BlowfishCtx +0x48 uint32_t[256] s0
+// @field BlowfishCtx +0x448 uint32_t[256] s1
+// @field BlowfishCtx +0x848 uint32_t[256] s2
+// @field BlowfishCtx +0xc48 uint32_t[256] s3
+
+extern uint32_t mem_00AC4A88;
+
+static inline uint32_t bswap32_u(uint32_t v) {
+    return ((v >> 24) & 0xffu) | ((v >> 8) & 0xff00u) | ((v << 8) & 0xff0000u) | ((v << 24) & 0xff000000u);
+}
+
+static inline uint32_t blowfish_f(const uint32_t* ctx, uint32_t x) {
+    uint32_t s0 = ctx[0x48 / 4 + ((x >> 24) & 0xffu)];
+    uint32_t s1 = ctx[0x448 / 4 + ((x >> 16) & 0xffu)];
+    uint32_t s2 = ctx[0x848 / 4 + ((x >> 8) & 0xffu)];
+    uint32_t s3 = ctx[0xc48 / 4 + (x & 0xffu)];
+    return ((s1 + s0) ^ s2) + s3;
+}
+
+void __cdecl sub_0086DA90(void* ctx_ptr, uint32_t* block) {
+    const uint32_t* ctx = static_cast<const uint32_t*>(ctx_ptr);
+
+    if ((mem_00AC4A88 & 0xff00u) != 0x2300u) {
+        block[0] = bswap32_u(block[0]);
+        block[1] = bswap32_u(block[1]);
+    }
+
+    uint32_t l = block[0] ^ ctx[0];
+    uint32_t r = block[1] ^ blowfish_f(ctx, l) ^ ctx[1];
+
+    for (int i = 2; i <= 14; i += 2) {
+        l ^= blowfish_f(ctx, r) ^ ctx[i];
+        r ^= blowfish_f(ctx, l) ^ ctx[i + 1];
+    }
+    l ^= blowfish_f(ctx, r) ^ ctx[16];
+
+    block[0] = ctx[17] ^ r;
+    block[1] = l;
+
+    if ((mem_00AC4A88 & 0xff00u) != 0x2300u) {
+        block[0] = bswap32_u(block[0]);
+        block[1] = bswap32_u(block[1]);
+    }
+}
+} // namespace lift_0086DA90
