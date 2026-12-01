@@ -7163,3 +7163,180 @@ extern void fn_007D8E80(void** bodies, void* out_matrices, uint32_t count, float
     ext_007D8970(bodies, out_matrices, count, dt);
 }
 } // namespace lift_007D8E80
+
+// [0x007D96C0]
+namespace lift_007D96C0 {
+// @name initBufferLayout
+// @summary Computes aligned element counts and allocates 64-byte-aligned buffer offsets for a layout struct.
+// @field Layout +0x00 uint32_t field_0x00
+// @field Layout +0x04 uint32_t field_0x04
+// @field Layout +0x08 int32_t field_0x08
+// @field Layout +0x0C uint32_t field_0x0C
+// @field Layout +0x10 uint32_t field_0x10
+// @field Layout +0x14 int32_t field_0x14
+// @field Layout +0x18 uint32_t field_0x18
+// @field Layout +0x1C uint32_t field_0x1C
+// @field Layout +0x20 int32_t field_0x20
+// @field Layout +0x24 uint32_t field_0x24
+// @field Layout +0x28 uint32_t field_0x28
+// @field Layout +0x2C int32_t field_0x2C
+// @field Layout +0x30 uint32_t field_0x30
+// @field Layout +0x34 uint32_t field_0x34
+// @field Layout +0x38 int32_t field_0x38
+// @field Layout +0x3C uint32_t field_0x3C
+// @field Layout +0x40 uint32_t field_0x40
+// @field Layout +0x44 int32_t field_0x44
+// @field Layout +0x48 uint32_t field_0x48
+// @field Layout +0x4C uint32_t field_0x4C
+// @field Layout +0x50 int32_t field_0x50
+// @field Layout +0x54 uint32_t field_0x54
+// @field Layout +0x58 uint32_t field_0x58
+// @field Layout +0x5C int32_t field_0x5C
+// @field Layout +0x60 uint32_t field_0x60
+// @field Layout +0x64 uint32_t field_0x64
+// @field Layout +0x68 int32_t field_0x68
+// @field Layout +0x6C uint32_t field_0x6C
+// @field Layout +0x70 uint32_t field_0x70
+// @field Layout +0x74 int32_t field_0x74
+// @field Layout +0x78 uint32_t field_0x78
+// @field Layout +0x80 int32_t field_0x80
+// @field Layout +0x84 uint32_t field_0x84
+// @field Layout +0x8C int32_t field_0x8C
+// @field Layout +0x90 uint32_t field_0x90
+// @field Layout +0x98 int32_t field_0x98
+// @field Layout +0x9C uint32_t field_0x9C
+// @field Layout +0xA4 int32_t field_0xA4
+// @field Layout +0xA8 uint32_t field_0xA8
+// @field Layout +0xB0 int32_t field_0xB0
+
+
+extern uint32_t ext_007D9680(void* cursor, uint32_t n, uint32_t arg3, uint32_t arg4);
+
+static inline int32_t roundUpSigned(int32_t v, int32_t align) {
+    int32_t rem = v % align;
+    return rem != 0 ? (v - rem + align) : v;
+}
+
+static inline uint32_t allocAligned4(void* cursor, int32_t count, uint32_t tag, uint32_t arg4) {
+    uint32_t bytes = static_cast<uint32_t>(count) * 4u;
+    uint32_t rem = bytes & 0x3Fu;
+    if (rem != 0) {
+        bytes = bytes + 0x40u - rem;
+    }
+    return ext_007D9680(cursor, bytes + 0x40u, tag, arg4);
+}
+
+static inline uint32_t allocAligned32(void* cursor, int32_t count, uint32_t tag, uint32_t arg4) {
+    uint32_t u = static_cast<uint32_t>(count);
+    uint32_t rem = ((0u - u) << 5) & 0x3Fu;
+    uint32_t bytes = rem == 0 ? (u << 5) : (((u + 2u) << 5) - rem);
+    return ext_007D9680(cursor, bytes + 0x40u, tag, arg4);
+}
+
+static inline uint32_t align64(uint32_t v) {
+    return (v + 0x3Fu) & ~0x3Fu;
+}
+
+void fn_007D96C0(
+    void* outLayout,
+    const int32_t* sizes,
+    uint32_t /*arg3*/,
+    uint32_t /*arg4*/,
+    const int32_t* flags,
+    uint32_t /*arg6*/,
+    uint32_t /*arg7*/,
+    uint32_t /*arg8*/,
+    int32_t count,
+    void* cursor,
+    uint32_t arg11
+) {
+    int32_t sum12 = 0;
+    int32_t sum4 = 0;
+
+    for (int32_t i = 0; i < count; ++i) {
+        if (flags[i] > 0) {
+            int32_t v = sizes[i];
+            sum12 += roundUpSigned(v, 12) / 4;
+            sum4 += roundUpSigned(v, 4) / 4;
+        }
+    }
+
+    int32_t origSum12 = sum12;
+    int32_t origSum4 = sum4;
+
+    int32_t alignedSum12 = roundUpSigned(sum12, 16);
+    int32_t alignedSum4 = roundUpSigned(sum4, 16);
+    int32_t alignedSum4x4 = roundUpSigned(4 * origSum4, 16);
+
+    int32_t fiveSum4 = (10 * origSum4) / 2;
+    lift_field<int32_t>(outLayout, 0x14) = fiveSum4;
+    lift_field<int32_t>(outLayout, 0x20) = fiveSum4;
+    lift_field<int32_t>(outLayout, 0x2C) = alignedSum4x4;
+    lift_field<int32_t>(outLayout, 0x80) = alignedSum12;
+    lift_field<int32_t>(outLayout, 0x98) = alignedSum4;
+
+    int32_t evenSum4 = roundUpSigned(origSum4, 2);
+    lift_field<int32_t>(outLayout, 0xB0) = evenSum4;
+    lift_field<int32_t>(outLayout, 0x8C) = roundUpSigned(origSum12, 2);
+    lift_field<int32_t>(outLayout, 0xA4) = evenSum4;
+
+    int32_t alignedCount = roundUpSigned(count, 16);
+
+    lift_field<int32_t>(outLayout, 0x38) = alignedSum4x4;
+    lift_field<int32_t>(outLayout, 0x44) = alignedSum4x4;
+    lift_field<int32_t>(outLayout, 0x50) = alignedSum4x4;
+    lift_field<int32_t>(outLayout, 0x5C) = alignedSum4x4;
+    lift_field<int32_t>(outLayout, 0x68) = alignedSum4x4;
+    lift_field<int32_t>(outLayout, 0x74) = alignedSum4x4;
+    lift_field<int32_t>(outLayout, 0x08) = alignedCount;
+
+    uint32_t fiveBytes = (static_cast<uint32_t>(fiveSum4) * 3u) << 6;
+    lift_field<uint32_t>(outLayout, 0x0C) = ext_007D9680(cursor, fiveBytes + 0x40u, 0x99e1dc, arg11);
+
+    uint32_t fiveBytes2 = (static_cast<uint32_t>(lift_field<int32_t>(outLayout, 0x20)) * 3u) << 6;
+    lift_field<uint32_t>(outLayout, 0x18) = ext_007D9680(cursor, fiveBytes2 + 0x40u, 0x99e1d8, arg11);
+
+    lift_field<uint32_t>(outLayout, 0x24) = allocAligned4(cursor, lift_field<int32_t>(outLayout, 0x2C), 0x99df80, arg11);
+    lift_field<uint32_t>(outLayout, 0x78) = allocAligned4(cursor, lift_field<int32_t>(outLayout, 0x80), 0x99e1c8, arg11);
+    lift_field<uint32_t>(outLayout, 0x90) = allocAligned4(cursor, lift_field<int32_t>(outLayout, 0x98), 0x99e1c0, arg11);
+
+    lift_field<uint32_t>(outLayout, 0xA8) = allocAligned32(cursor, lift_field<int32_t>(outLayout, 0xB0), 0x99e1b4, arg11);
+    lift_field<uint32_t>(outLayout, 0x84) = allocAligned32(cursor, lift_field<int32_t>(outLayout, 0x8C), 0x99e1a0, arg11);
+    lift_field<uint32_t>(outLayout, 0x9C) = allocAligned32(cursor, lift_field<int32_t>(outLayout, 0xA4), 0x99e198, arg11);
+
+    lift_field<uint32_t>(outLayout, 0x00) = allocAligned4(cursor, lift_field<int32_t>(outLayout, 0x08), 0x99e17c, arg11);
+    lift_field<uint32_t>(outLayout, 0x30) = allocAligned4(cursor, lift_field<int32_t>(outLayout, 0x38), 0x99e174, arg11);
+    lift_field<uint32_t>(outLayout, 0x3C) = allocAligned4(cursor, lift_field<int32_t>(outLayout, 0x44), 0x99e170, arg11);
+    lift_field<uint32_t>(outLayout, 0x48) = allocAligned4(cursor, lift_field<int32_t>(outLayout, 0x50), 0x99e16c, arg11);
+    lift_field<uint32_t>(outLayout, 0x54) = allocAligned4(cursor, lift_field<int32_t>(outLayout, 0x5C), 0x98ce1c, arg11);
+    lift_field<uint32_t>(outLayout, 0x60) = allocAligned4(cursor, lift_field<int32_t>(outLayout, 0x68), 0x98ce44, arg11);
+    uint32_t last = allocAligned4(cursor, lift_field<int32_t>(outLayout, 0x74), 0x99e160, arg11);
+
+    lift_field<uint32_t>(outLayout, 0x0C) = align64(lift_field<uint32_t>(outLayout, 0x0C));
+    lift_field<uint32_t>(outLayout, 0x18) = align64(lift_field<uint32_t>(outLayout, 0x18));
+    lift_field<uint32_t>(outLayout, 0x24) = align64(lift_field<uint32_t>(outLayout, 0x24));
+    lift_field<uint32_t>(outLayout, 0x78) = align64(lift_field<uint32_t>(outLayout, 0x78));
+    lift_field<uint32_t>(outLayout, 0x90) = align64(lift_field<uint32_t>(outLayout, 0x90));
+    lift_field<uint32_t>(outLayout, 0xA8) = align64(lift_field<uint32_t>(outLayout, 0xA8));
+    lift_field<uint32_t>(outLayout, 0x84) = align64(lift_field<uint32_t>(outLayout, 0x84));
+    lift_field<uint32_t>(outLayout, 0x9C) = align64(lift_field<uint32_t>(outLayout, 0x9C));
+    lift_field<uint32_t>(outLayout, 0x00) = align64(lift_field<uint32_t>(outLayout, 0x00));
+    lift_field<uint32_t>(outLayout, 0x30) = align64(lift_field<uint32_t>(outLayout, 0x30));
+    lift_field<uint32_t>(outLayout, 0x3C) = align64(lift_field<uint32_t>(outLayout, 0x3C));
+    lift_field<uint32_t>(outLayout, 0x48) = align64(lift_field<uint32_t>(outLayout, 0x48));
+    lift_field<uint32_t>(outLayout, 0x54) = align64(lift_field<uint32_t>(outLayout, 0x54));
+    lift_field<uint32_t>(outLayout, 0x60) = align64(lift_field<uint32_t>(outLayout, 0x60));
+    lift_field<uint32_t>(outLayout, 0x6C) = align64(last);
+
+    lift_field<uint32_t>(outLayout, 0x10) = 0;
+    lift_field<uint32_t>(outLayout, 0x1C) = 0;
+    lift_field<uint32_t>(outLayout, 0x04) = 0;
+    lift_field<uint32_t>(outLayout, 0x28) = 0;
+    lift_field<uint32_t>(outLayout, 0x34) = 0;
+    lift_field<uint32_t>(outLayout, 0x40) = 0;
+    lift_field<uint32_t>(outLayout, 0x4C) = 0;
+    lift_field<uint32_t>(outLayout, 0x58) = 0;
+    lift_field<uint32_t>(outLayout, 0x64) = 0;
+    lift_field<uint32_t>(outLayout, 0x70) = 0;
+}
+} // namespace lift_007D96C0
