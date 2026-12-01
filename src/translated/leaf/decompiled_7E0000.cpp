@@ -1855,3 +1855,115 @@ int fn_007EF3A0(void* a, const float* B, const float* C, float* O) {
     return 1;
 }
 } // namespace lift_007EF3A0
+
+// [0x007E8FC0]
+namespace lift_007E8FC0 {
+extern float ext_007EC6E0(float x);
+extern uint32_t mem_0099EC98;
+extern uint32_t mem_0099EC90;
+
+// @name intersectRayCylinderZ
+// @summary Clips a ray interval [tMin, tMax] against a Z-aligned finite cylinder.
+extern uint8_t fn_007E8FC0(
+    const float* origin,
+    const float* dir,
+    float* tMin,
+    float* tMax,
+    float radius,
+    float halfHeight,
+    float scale)
+{
+    float c = (origin[0] * origin[0] + origin[1] * origin[1]) - radius * radius;
+    float b = origin[0] * dir[0] + origin[1] * dir[1];
+    float a = dir[0] * dir[0] + dir[1] * dir[1];
+
+    float disc = b * b - a * c;
+    if (disc < 0.0f) {
+        return 0;
+    }
+
+    float negB = -b;
+    float tMaxTest = negB - (*tMax) * a;
+    if (tMaxTest >= 0.0f && tMaxTest * tMaxTest > disc) {
+        return 0;
+    }
+
+    float tMinTest = b + (*tMin) * a;
+    if (tMinTest >= 0.0f && disc < tMinTest * tMinTest) {
+        return 0;
+    }
+
+    float sqrtDisc = std::sqrt(disc);
+    float t0Num = negB - sqrtDisc;
+    float t1Num = sqrtDisc - b;
+
+    float oz = origin[2];
+    float dz = dir[2];
+    float absDz;
+    float signedOz;
+    if (dz < 0.0f) {
+        signedOz = oz;
+        absDz = -dz;
+    } else {
+        signedOz = -oz;
+        absDz = dz;
+    }
+
+    float z0Num = signedOz - halfHeight;
+    if ((*tMax) * absDz < z0Num) {
+        return 0;
+    }
+
+    float z1Num = signedOz + halfHeight;
+    if ((*tMin) * absDz > z1Num) {
+        return 0;
+    }
+
+    double z0Cross = static_cast<double>(z0Num) * static_cast<double>(a);
+    double t1Cross = static_cast<double>(absDz) * static_cast<double>(t1Num);
+    if (z0Cross > t1Cross) {
+        return 0;
+    }
+
+    double z1Cross = static_cast<double>(z1Num) * static_cast<double>(a);
+    double t0Cross = static_cast<double>(absDz) * static_cast<double>(t0Num);
+    if (t0Cross > z1Cross) {
+        return 0;
+    }
+
+    double c98 = *reinterpret_cast<const double*>(&mem_0099EC98);
+    double c90 = *reinterpret_cast<const double*>(&mem_0099EC90);
+
+    float tMinCand;
+    float tMaxCand;
+
+    if (c98 * static_cast<double>(scale) * static_cast<double>(scale) > static_cast<double>(a)) {
+        if (0.0f < c) {
+            return 0;
+        }
+        float invDz = ext_007EC6E0(absDz);
+        tMinCand = invDz * z0Num;
+        tMaxCand = invDz * z1Num;
+    } else if (static_cast<double>(scale) * c90 > static_cast<double>(std::fabs(absDz))) {
+        if (std::fabs(oz) > halfHeight) {
+            return 0;
+        }
+        float invA = ext_007EC6E0(a);
+        tMinCand = invA * t0Num;
+        tMaxCand = invA * t1Num;
+    } else {
+        float invDz = ext_007EC6E0(absDz);
+        float invA = ext_007EC6E0(a);
+        tMinCand = (z0Cross > t0Cross) ? (invDz * z0Num) : (invA * t0Num);
+        tMaxCand = (t1Cross > z1Cross) ? (invDz * z1Num) : (invA * t1Num);
+    }
+
+    if (*tMin < tMinCand) {
+        *tMin = tMinCand;
+    }
+    if (*tMax > tMaxCand) {
+        *tMax = tMaxCand;
+    }
+    return 1;
+}
+} // namespace lift_007E8FC0
