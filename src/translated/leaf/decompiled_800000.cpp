@@ -8289,3 +8289,34 @@ uint32_t fn_00805DB0(uint32_t arg0, uint32_t arg1, uint32_t arg2, const uint8_t*
     return status;
 }
 } // namespace lift_00805DB0
+
+// [0x00804C10]
+namespace lift_00804C10 {
+// @name haspLoginWrapper_00804C10
+// @summary Logs HASP login attempt, validates handle prefix, delegates to haspLogin_00805DB0, and logs result.
+
+
+extern void __cdecl ext_0080A6A0(const char* src);
+extern void __cdecl ext_0080A800(uint32_t fmt, uint32_t arg1);
+extern uint32_t __cdecl ext_00805DB0(uint32_t arg0, uint32_t arg1, uint32_t arg2, const uint8_t* src, uint32_t* out);
+
+uint32_t __stdcall fn_00804C10(uint32_t feature, const uint8_t* vendorCode, uint32_t* handleOut) {
+    ext_0080A6A0(reinterpret_cast<const char*>(0x00AB2D48u));
+
+    uint32_t prefix = feature & 0xFFFF0000u;
+    if (prefix != 0xFFFF0000u && prefix != 0xFFFE0000u) {
+        ext_0080A800(0x00AB2DA4u, 0x1Cu);
+        return 0x1Cu;
+    }
+
+    ext_0080A800(0x00AB2D5Cu, feature);
+
+    uint32_t status = 0x1Cu;
+    if (prefix == 0xFFFF0000u) {
+        status = ext_00805DB0(0u, 0u, feature, vendorCode, handleOut);
+    }
+
+    ext_0080A800(0x00AB2D84u, status);
+    return status;
+}
+} // namespace lift_00804C10
