@@ -7403,3 +7403,185 @@ std::string* __thiscall fn_006A4040(void* self, std::string* ret_str, int32_t ke
     return ret_str;
 }
 } // namespace lift_006A4040
+
+// [0x006A3A30]
+namespace lift_006A3A30 {
+// @name encryptStringAesCbc
+// @summary Encrypts an input std::string with AES-256-CBC and PKCS#7 padding using a derived license key, resizing the output std::string or throwing on error.
+
+
+void __thiscall ext_006A3700(void* self, uint32_t n, const uint8_t* src);
+void ext_006A3760(void* src, void* out_vec);
+void __thiscall ext_006A4CD0(void* self);
+int32_t __thiscall ext_006A5740(void* self, int32_t mode, int32_t direction, const uint8_t* key, int32_t keySize, const uint8_t* iv);
+int32_t __thiscall ext_006A5860(void* self, const uint8_t* in, int32_t len, uint8_t* out);
+void* ext_00404F00(void* out_str, int32_t value);
+void* __thiscall ext_00403560(void* self, const void* src);
+void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
+void __thiscall ext_00493D90(void* self);
+void ext_006A5C5C(void* ptr);
+
+extern void (__thiscall *mem_00925058)(void* self, uint32_t new_size);
+extern void (*mem_00925134)(void);
+extern void* (*mem_00924FCC)(void* out_str, const char* lhs, const void* rhs);
+
+struct MsvcString {
+    uint32_t alloc_proxy;
+    union {
+        char buf[16];
+        char* ptr;
+    } bx;
+    uint32_t size;
+    uint32_t res;
+};
+
+struct ByteVec {
+    uint32_t alloc_proxy;
+    uint8_t* first;
+    uint8_t* last;
+    uint8_t* end;
+};
+
+void fn_006A3A30(const MsvcString* in_str, MsvcString* out_str, void* key_src, int32_t len) {
+    if (len == 0) {
+        len = static_cast<int32_t>(in_str->size);
+    }
+
+    const uint8_t* in_ptr = (in_str->res >= 0x10)
+        ? reinterpret_cast<const uint8_t*>(in_str->bx.ptr)
+        : reinterpret_cast<const uint8_t*>(in_str->bx.buf);
+
+    uint8_t zero_byte = 0;
+    ByteVec key_vec{};
+    ext_006A3700(&key_vec, 0x20, &zero_byte);
+    ext_006A3760(key_src, &key_vec);
+
+    mem_00925058(out_str, static_cast<uint32_t>(len + 0x10));
+
+    uint8_t aes_ctx[0x110]{};
+    ext_006A4CD0(aes_ctx);
+
+    if (key_vec.first == nullptr || (key_vec.last - key_vec.first) == 0) {
+        mem_00925134();
+    }
+
+    ext_006A5740(aes_ctx, 1, 0, key_vec.first, 2, nullptr);
+
+    uint8_t* out_ptr = (out_str->res >= 0x10)
+        ? reinterpret_cast<uint8_t*>(out_str->bx.ptr)
+        : reinterpret_cast<uint8_t*>(out_str->bx.buf);
+
+    int32_t enc_len = ext_006A5860(aes_ctx, in_ptr, len, out_ptr);
+    if (enc_len < 0) {
+        MsvcString err_num{};
+        MsvcString err_msg{};
+        uint8_t exc[0x28]{};
+        ext_00404F00(&err_num, enc_len);
+        mem_00924FCC(&err_msg, reinterpret_cast<const char*>(0x009904BC), &err_num);
+        ext_00403560(exc, &err_msg);
+        *reinterpret_cast<uint32_t*>(exc) = 0x009904B4;
+        ext_006A6DD2(exc, reinterpret_cast<void*>(0x00A1B424));
+    }
+
+    mem_00925058(out_str, static_cast<uint32_t>(enc_len));
+    ext_00493D90(aes_ctx);
+    if (key_vec.first != nullptr) {
+        ext_006A5C5C(key_vec.first);
+    }
+}
+} // namespace lift_006A3A30
+
+// [0x006A3BB0]
+namespace lift_006A3BB0 {
+// @name decryptLicenseString
+// @summary Decrypts an AES-CBC-padded license string using a 32-byte XOR-derived key and writes the plaintext to an output std::string.
+
+extern void ext_006A4CD0(void* self);
+extern void ext_006A3700(void* self, uint32_t n, const uint8_t* src);
+extern void ext_006A3760(void* ctx, void* out_vec);
+extern int32_t ext_006A5740(void* self, int32_t mode, int32_t direction, const uint8_t* key, int32_t keySize, const uint8_t* iv);
+extern int32_t ext_006A5A30(void* self, const uint8_t* in, int32_t len, uint8_t* out);
+extern void* ext_00403560(void* self, const void* src);
+extern void ext_006A6DD2(void);
+extern void ext_006A5C5C(void* ptr);
+extern void ext_00493D90(void* self);
+
+extern const uint32_t mem_00925134;
+extern const uint32_t mem_00924FE4;
+extern const uint32_t mem_00925058;
+
+struct Msvc8Vec {
+    uint32_t proxy;
+    uint8_t* begin;
+    uint8_t* end;
+    uint8_t* cap;
+};
+
+static const uint8_t* msvc8_str_ptr(const void* s) {
+    uint32_t cap = *reinterpret_cast<const uint32_t*>(static_cast<const uint8_t*>(s) + 0x18);
+    if (cap >= 0x10) {
+        return *reinterpret_cast<const uint8_t* const*>(static_cast<const uint8_t*>(s) + 0x04);
+    }
+    return static_cast<const uint8_t*>(s) + 0x04;
+}
+
+static uint8_t* msvc8_str_ptr_mut(void* s) {
+    uint32_t cap = *reinterpret_cast<const uint32_t*>(static_cast<const uint8_t*>(s) + 0x18);
+    if (cap >= 0x10) {
+        return *reinterpret_cast<uint8_t* const*>(static_cast<const uint8_t*>(s) + 0x04);
+    }
+    return static_cast<uint8_t*>(s) + 0x04;
+}
+
+void fn_006A3BB0(const void* in_str, void* out_str, void* license_ctx) {
+    alignas(16) uint8_t aes_ctx[0x120]{};
+    ext_006A4CD0(aes_ctx);
+
+    uint32_t in_len = *reinterpret_cast<const uint32_t*>(static_cast<const uint8_t*>(in_str) + 0x14);
+    uint8_t dummy = 0;
+
+    Msvc8Vec in_buf{};
+    ext_006A3700(&in_buf, in_len, &dummy);
+
+    const uint8_t* src_ptr = msvc8_str_ptr(in_str);
+    for (uint32_t i = 0; i < in_len; ++i) {
+        in_buf.begin[i] = src_ptr[i];
+    }
+
+    Msvc8Vec out_buf{};
+    ext_006A3700(&out_buf, in_len, &dummy);
+
+    Msvc8Vec key_buf{};
+    ext_006A3700(&key_buf, 0x20, &dummy);
+
+    ext_006A3760(license_ctx, &key_buf);
+    ext_006A5740(aes_ctx, 1, 1, key_buf.begin, 2, nullptr);
+
+    int32_t dec_len = ext_006A5A30(aes_ctx, in_buf.begin, static_cast<int32_t>(in_len), out_buf.begin);
+    if (dec_len < 0) {
+        (void)mem_00925134;
+        (void)mem_00924FE4;
+        uint8_t exc_str[0x20]{};
+        uint8_t exc_obj[0x30]{};
+        ext_00403560(exc_obj, exc_str);
+        ext_006A6DD2();
+    } else {
+        (void)mem_00925058;
+        uint8_t* dst_ptr = msvc8_str_ptr_mut(out_str);
+        for (int32_t i = 0; i < dec_len; ++i) {
+            dst_ptr[i] = out_buf.begin[i];
+        }
+    }
+
+    if (key_buf.begin) {
+        ext_006A5C5C(key_buf.begin);
+    }
+    if (out_buf.begin) {
+        ext_006A5C5C(out_buf.begin);
+    }
+    if (in_buf.begin) {
+        ext_006A5C5C(in_buf.begin);
+    }
+    ext_00493D90(aes_ctx);
+}
+} // namespace lift_006A3BB0
