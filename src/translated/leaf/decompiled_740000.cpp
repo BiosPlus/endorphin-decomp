@@ -2198,3 +2198,99 @@ extern uint8_t __thiscall fn_0074B440(void* self, const char* line) {
     return 1;
 }
 } // namespace lift_0074B440
+
+// [0x00743750]
+namespace lift_00743750 {
+// @name Unknown::initWithArgAndSubobjects_00743750
+// @class Unknown
+// @summary Constructor taking one stack arg: initializes base subobjects via ctorInitSubobjects_0072CF30, initializes 22 embedded clamped list sub-objects (count 16, arg 4) each self-linked at sub+0x14, sets vtable 0x00996B60, zeroes several uint32 fields, and sets flag bytes at +0xAC..+0xB6; returns this.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0xAC uint8_t field_0xAC
+// @field Unknown +0xAD uint8_t field_0xAD
+// @field Unknown +0xAE uint8_t field_0xAE
+// @field Unknown +0xAF uint8_t field_0xAF
+// @field Unknown +0xB0 uint8_t field_0xB0
+// @field Unknown +0xB1 uint8_t field_0xB1
+// @field Unknown +0xB2 uint8_t field_0xB2
+// @field Unknown +0xB3 uint8_t field_0xB3
+// @field Unknown +0xB4 uint8_t field_0xB4
+// @field Unknown +0xB5 uint8_t field_0xB5
+// @field Unknown +0xB6 uint8_t field_0xB6
+// @field Unknown +0xB8 uint32_t field_0xB8
+// @field Unknown +0xBC uint32_t field_0xBC
+// @field Unknown +0xC0 uint32_t field_0xC0
+// @field Unknown +0xDC uint32_t field_0xDC
+// @field Unknown +0xE0 uint8_t field_0xE0[0x18]
+// @field Unknown +0xF8 uint8_t field_0xF8[0x18]
+// @field Unknown +0x110 uint32_t field_0x110
+// @field Unknown +0x114 uint8_t field_0x114[0x18]
+// @field Unknown +0x12C uint8_t field_0x12C[0x18]
+// @field Unknown +0x144 uint32_t field_0x144
+// @field Unknown +0x148 uint32_t field_0x148
+// @field Unknown +0x14C uint32_t field_0x14C
+// @field Unknown +0x150 uint8_t field_0x150[0x18]
+// @field Unknown +0x168 uint32_t field_0x168
+// @field Unknown +0x16C uint32_t field_0x16C
+// @field Unknown +0x170 uint8_t field_0x170[0x18]
+// @field Unknown +0x188 uint8_t field_0x188[0x18]
+// @field Unknown +0x1A0 uint8_t field_0x1A0[0x18]
+// @field Unknown +0x1B8 uint32_t field_0x1B8
+// @field Unknown +0x1BC uint8_t field_0x1BC[0x18]
+// @field Unknown +0x1D4 uint32_t field_0x1D4
+// @field Unknown +0x1D8 uint8_t field_0x1D8[0x18]
+// @field Unknown +0x1F0 uint8_t field_0x1F0[0x18]
+// @field Unknown +0x208 uint8_t field_0x208[0x18]
+// @field Unknown +0x220 uint8_t field_0x220[0x18]
+// @field Unknown +0x238 uint8_t field_0x238[0x18]
+// @field Unknown +0x250 uint32_t field_0x250
+// @field Unknown +0x254 uint8_t field_0x254[0x18]
+// @field Unknown +0x26C uint32_t field_0x26C
+// @field Unknown +0x270 uint8_t field_0x270[0x18]
+// @field Unknown +0x288 uint32_t field_0x288
+// @field Unknown +0x28C uint8_t field_0x28C[0x18]
+// @field Unknown +0x2A4 uint8_t field_0x2A4[0x18]
+// @field Unknown +0x2BC uint8_t field_0x2BC[0x18]
+// @field Unknown +0x2D4 uint8_t field_0x2D4[0x18]
+// @field Unknown +0x2EC uint8_t field_0x2EC[0x18]
+// @field Unknown +0x304 uint8_t field_0x304[0x18]
+
+
+void* ext_0072CF30(void* self, uint32_t arg1);
+void ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+
+void* fn_00743750(void* self, uint32_t arg1) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    ext_0072CF30(self, arg1);
+
+    // 22 embedded list sub-objects: init(16, 4), then self-link at sub+0x14.
+    static constexpr uint32_t kListOffsets[] = {
+        0x0E0, 0x0F8, 0x114, 0x12C, 0x150, 0x170, 0x188, 0x1A0, 0x1BC, 0x1D8, 0x1F0,
+        0x208, 0x220, 0x238, 0x254, 0x270, 0x28C, 0x2A4, 0x2BC, 0x2D4, 0x2EC, 0x304,
+    };
+    for (uint32_t off : kListOffsets) {
+        uint8_t* sub = base + off;
+        ext_006D2130(sub, 0x10, 4);
+        *reinterpret_cast<void**>(sub + 0x14) = sub + 0x10;
+    }
+
+    *reinterpret_cast<uint32_t*>(base + 0x00) = 0x00996B60;
+
+    static constexpr uint32_t kZeroFields[] = {
+        0x0B8, 0x0BC, 0x0C0, 0x148, 0x0DC, 0x110, 0x288, 0x250,
+        0x1B8, 0x144, 0x1D4, 0x16C, 0x26C, 0x14C, 0x168,
+    };
+    for (uint32_t off : kZeroFields) {
+        *reinterpret_cast<uint32_t*>(base + off) = 0;
+    }
+
+    static constexpr uint8_t kFlagBytes[] = {
+        1, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1,
+    };
+    for (uint32_t i = 0; i < sizeof(kFlagBytes); ++i) {
+        base[0x0AC + i] = kFlagBytes[i];
+    }
+
+    return self;
+}
+} // namespace lift_00743750
