@@ -7728,3 +7728,215 @@ void fn_007DF670(void* ebx_self, void* arg0, void* arg1) {
     }
 }
 } // namespace lift_007DF670
+
+// [0x007D3490]
+namespace lift_007D3490 {
+// @name Joint::countConstraints
+// @class Joint
+// @summary Counts active constraint rows for a joint based on body transforms, flags, and angular/linear limits.
+// @field Joint +0x94 void* bodyA
+// @field Joint +0x98 void* bodyB
+// @field Joint +0xb8 int32_t field_0xb8
+// @field Joint +0xbc float[16] localFrameA
+// @field Joint +0xfc float[16] localFrameB
+// @field Joint +0x1a0 uint32_t flags_0x1a0
+// @field Joint +0x1a4 uint32_t flags_0x1a4
+// @field Joint +0x1a8 float limitMaxDist
+// @field Joint +0x1ac float field_0x1ac
+// @field Joint +0x1b0 float field_0x1b0
+// @field Joint +0x1b4 float field_0x1b4
+// @field Joint +0x1b8 uint32_t flags_0x1b8
+// @field Joint +0x1bc float limitMinDist
+// @field Joint +0x1c8 float field_0x1c8
+// @field Joint +0x1d4 float field_0x1d4
+// @field Joint +0x1d8 float field_0x1d8
+// @field Joint +0x1e4 uint8_t flags_0x1e4
+// @field Joint +0x1f4 uint32_t flags_0x1f4
+
+void ext_007D5170(float* out, const float* mat);
+void ext_007CD880(const float* a, const float* b, float* out);
+void ext_007FC2D0(float* dst, const float* src);
+void ext_007CFEC0(const float* m, const float* v, float* linear, float* point);
+void ext_007FC440(const float* m, const float* v, float* out);
+void ext_007FC4E0(const float* src, float* dst);
+void ext_007CD780(float* dst, const float* src);
+float ext_007E46B0(float* vec);
+float ext_006A7250(float x);
+
+extern uint32_t mem_0094CE80;
+extern float mem_0093F8F0;
+
+int __cdecl fn_007D3490(void* arg0) {
+    uint8_t* base = reinterpret_cast<uint8_t*>(arg0);
+    uint8_t* bodyA = *reinterpret_cast<uint8_t**>(base + 0x94);
+    uint8_t* bodyB = *reinterpret_cast<uint8_t**>(base + 0x98);
+
+    const float* bodyAMat = reinterpret_cast<const float*>(bodyA + 0x110);
+    const float* bodyBMat = reinterpret_cast<const float*>(bodyB + 0x110);
+    const float* bodyAQuat = reinterpret_cast<const float*>(bodyA + 0xd0);
+    const float* bodyBQuat = reinterpret_cast<const float*>(bodyB + 0xd0);
+
+    float qA[4];
+    float qWorldA[4];
+    float matA[16];
+    float vLinearA[3];
+    float vPointA[3];
+
+    ext_007D5170(qA, reinterpret_cast<const float*>(base + 0xbc));
+    ext_007CD880(qA, bodyAQuat, qWorldA);
+    ext_007FC2D0(matA, qWorldA);
+    ext_007CFEC0(bodyAMat, reinterpret_cast<const float*>(base + 0xec), vLinearA, vPointA);
+
+    float qB[4];
+    float qWorldB[4];
+    float matB[16];
+    float vPointB[3];
+
+    if (*reinterpret_cast<int32_t*>(base + 0xb8) != -1 && bodyB != nullptr) {
+        ext_007D5170(qB, reinterpret_cast<const float*>(base + 0xfc));
+        ext_007CD880(qB, bodyBQuat, qWorldB);
+        ext_007FC2D0(matB, qWorldB);
+        ext_007FC440(bodyBMat, reinterpret_cast<const float*>(base + 0x12c), vPointB);
+    } else {
+        ext_007FC4E0(reinterpret_cast<const float*>(base + 0xfc), matB);
+        ext_007D5170(qWorldB, matB);
+        vPointB[0] = matB[12];
+        vPointB[1] = matB[13];
+        vPointB[2] = matB[14];
+    }
+
+    float prod[4][4];
+    for (int i = 0; i < 4; ++i) {
+        for (int j = 0; j < 4; ++j) {
+            prod[i][j] = qWorldA[i] * qWorldB[j];
+        }
+    }
+
+    float qRel[4];
+    qRel[0] = prod[1][1] + prod[0][0] + prod[2][2] + prod[3][3];
+    qRel[1] = prod[0][1] - prod[1][0] + prod[3][2] - prod[2][3];
+    qRel[2] = prod[0][2] - prod[2][0] + prod[1][3] - prod[3][1];
+    qRel[3] = prod[2][1] - prod[3][0] - prod[1][2] + prod[0][3];
+
+    float mRel[9];
+    ext_007CD780(mRel, qRel);
+
+    float delta[3];
+    delta[0] = vPointA[0] - vPointB[0];
+    delta[1] = vPointA[1] - vPointB[1];
+    delta[2] = vPointA[2] - vPointB[2];
+
+    uint32_t flags = *reinterpret_cast<uint32_t*>(base + 0x1a0);
+    uint32_t f100 = flags & 0x100;
+    uint32_t f200 = flags & 0x200;
+    uint32_t f400 = flags & 0x400;
+    uint32_t f1 = flags & 0x1;
+
+    int count = (f100 != 0) ? 1 : 0;
+    if (f200 != 0) count += 1;
+    if (f400 != 0) count += 1;
+    if (f1 != 0) count += 1;
+
+    uint32_t f6 = flags & 0x6;
+    if (f6 == 2 || f6 == 4) {
+        count += 1;
+    } else if (f6 == 6) {
+        count += 2;
+    }
+
+    float vNorm[3] = { delta[0], delta[1], delta[2] };
+    float len = ext_007E46B0(vNorm);
+
+    uint32_t flagsA4 = *reinterpret_cast<uint32_t*>(base + 0x1a4);
+    bool handledDist = false;
+    if ((flagsA4 & 0x700) != 0) {
+        if ((len - *reinterpret_cast<float*>(base + 0x1a8)) > 0.0f) {
+            count += 1;
+            handledDist = true;
+        }
+    }
+    if (!handledDist && (*reinterpret_cast<uint32_t*>(base + 0x1b8) & 0x700) != 0) {
+        if ((len - *reinterpret_cast<float*>(base + 0x1bc)) <= 0.0f) {
+            count += 1;
+        }
+    }
+
+    float eps = *reinterpret_cast<const float*>(&mem_0094CE80);
+    if (std::fabs(qRel[0] * qRel[0]) <= eps && std::fabs(qRel[1] * qRel[1]) <= eps) {
+        return (count == 0) ? 1 : count;
+    }
+
+    uint8_t f1e4 = *reinterpret_cast<uint8_t*>(base + 0x1e4);
+    if (f100 == 0 && (f1e4 & 3) != 0) count += 1;
+    if (f200 == 0 && (f1e4 & 3) != 0) count += 1;
+    if (f400 == 0 && (f1e4 & 3) != 0) count += 1;
+
+    uint32_t flags1f4 = *reinterpret_cast<uint32_t*>(base + 0x1f4);
+    if ((flags1f4 & 3) != 0) {
+        if ((flags & 0x7) == 0 && (flags1f4 & 8) != 0) {
+            count += 3;
+        } else {
+            if (f1 == 0) count += 1;
+            uint32_t invFlags = ~flags;
+            if (invFlags != 0) {
+                float val = 2.0f * (mRel[0] + 1.0f);
+                if ((invFlags & 2) != 0 && val <= mem_0093F8F0) {
+                    count += 1;
+                }
+                if ((invFlags & 4) != 0 && val <= mem_0093F8F0) {
+                    count += 1;
+                }
+            }
+        }
+    }
+
+    float c1ac = *reinterpret_cast<float*>(base + 0x1ac);
+    float c1c8 = *reinterpret_cast<float*>(base + 0x1c8);
+    float m3 = mRel[3];
+    float m6 = mRel[6];
+    float diff1 = 1.0f - c1c8;
+
+    bool skipSecondCheck = false;
+    if ((flagsA4 & 1) != 0) {
+        float t = (1.0f - c1ac * c1ac) - (m3 * m3 + m6 * m6);
+        if (t <= 0.0f) {
+            count += 1;
+            skipSecondCheck = true;
+        }
+    }
+    if (!skipSecondCheck && (*reinterpret_cast<uint32_t*>(base + 0x1b8) & 1) != 0) {
+        float lhs = (m3 * m3 + m6 * m6) - (diff1 * diff1);
+        if (lhs <= 0.0f) {
+            count += 1;
+        }
+    }
+
+    float r = ext_006A7250(m3 * m3 + m6 * m6);
+    float denom = 2.0f * (r + 1.0f);
+    float d4 = *reinterpret_cast<float*>(base + 0x1d4);
+    float d8 = *reinterpret_cast<float*>(base + 0x1d8);
+    float t1 = ((d4 + r) * m3) / (r + 1.0f);
+    float t2 = ((d8 + r) * m6) / (r + 1.0f);
+    float dot1 = t1 * m3 + t2 * m6;
+
+    if ((flagsA4 & 6) != 0) {
+        float b0 = *reinterpret_cast<float*>(base + 0x1b0);
+        float b4 = *reinterpret_cast<float*>(base + 0x1b4);
+        float s1 = ((b0 + r) * m3) / (r + 1.0f);
+        float s2 = ((b4 + r) * m6) / (r + 1.0f);
+        float dot2 = s1 * m3 + s2 * m6;
+        if (dot2 > denom * denom) {
+            count += 1;
+            return (count == 0) ? 1 : count;
+        }
+    }
+
+    if ((*reinterpret_cast<uint32_t*>(base + 0x1b8) & 6) != 0) {
+        if (dot1 <= denom * denom) {
+            count += 1;
+        }
+    }
+
+    return (count == 0) ? 1 : count;
+}
+} // namespace lift_007D3490
