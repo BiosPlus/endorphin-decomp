@@ -7713,3 +7713,212 @@ void __thiscall fn_00583C90(void* self, void* arg0, void* node) {
     }
 }
 } // namespace lift_00583C90
+
+// [0x00582270]
+namespace lift_00582270 {
+// @name Unknown::parseStreamRecords_00582270
+// @class Unknown
+// @summary Reads a header and record blocks from an istream and inserts them into the object's map.
+// @field Unknown +0x00 void* field_0x00
+// @field Unknown +0x04 uint8_t[28] field_0x04
+
+extern void* (__thiscall* ext_00696D90)(void* self);
+extern bool (__cdecl* ext_00696B70)(void* is, void* str);
+extern void (__thiscall* ext_00697070)(void* self, void* src_str);
+extern void* (__cdecl* ext_00404F00)(void* out_str, int32_t value);
+extern void (__cdecl* ext_006A6C87)(void* fn);
+extern bool (__thiscall* ext_0057FF70)(void* self, const void* name, const void* src, uint8_t flag);
+extern void (__thiscall* ext_0040ECB0)(void* self, const void* value);
+extern void* (__thiscall* ext_0057CD50)(void* self, const void* key);
+extern uint8_t (__cdecl* ext_00696BD0)(void* stream, void* str);
+extern uint32_t (__cdecl* ext_00665570)(void* str, void* delim, void* out_vec);
+extern void (__cdecl* ext_006A5C5C)(void* ptr);
+extern void (__thiscall* ext_0057DCE0)(void* self, const void* src);
+extern bool (__thiscall* ext_00582100)(void* this_ptr, int32_t* key_ptr, void* val, uint8_t throw_if_exists);
+extern void (__thiscall* ext_00558B90)(void* self);
+
+extern void* (__cdecl* mem_009250EC)(void* is, void* str);
+extern void* (__thiscall* mem_009250DC)(void* ios_base);
+extern bool (__cdecl* mem_00924FB0)(const void* a, const void* b);
+extern void (__thiscall* mem_00924FF4)(void* str);
+extern uint32_t mem_00B3D8D4;
+extern uint32_t mem_00B3D8C8;
+extern uint32_t mem_00B3D8CC;
+extern uint32_t mem_00B3D8D0;
+extern uint8_t mem_0091CDD0[];
+extern uint8_t mem_00B3D8C4[];
+extern const char mem_009525BC[];
+extern void* (__thiscall* mem_00924FE4)(void* str, const char* s);
+extern void (__cdecl* mem_00925134)();
+extern bool (__cdecl* mem_00924FC0)(const void* str, const char* s);
+extern const char mem_0092B4B0[];
+extern void* (__thiscall* mem_00924FE8)(void* str);
+extern const char mem_0095A058[];
+extern void* (__thiscall* mem_00924FDC)(void* dst, const void* src);
+extern void (__thiscall* mem_00924EA8)(void* str);
+extern bool (__cdecl* mem_00924FC4)(const void* a, const void* b);
+
+struct Vec3Ptr {
+    uint8_t* begin;
+    uint8_t* end;
+    uint8_t* cap;
+};
+
+static void destroyStringVector(Vec3Ptr& vec) {
+    if (vec.begin != nullptr) {
+        for (uint8_t* p = vec.begin; p != vec.end; p += 0x1C) {
+            mem_00924FF4(p);
+        }
+        ext_006A5C5C(vec.begin);
+    }
+    vec.begin = nullptr;
+    vec.end = nullptr;
+    vec.cap = nullptr;
+}
+
+static void destroyRecordVector(Vec3Ptr& vec) {
+    if (vec.begin != nullptr) {
+        for (uint8_t* p = vec.begin; p != vec.end; p += 0x2C) {
+            ext_00558B90(p);
+        }
+        ext_006A5C5C(vec.begin);
+    }
+    vec.begin = nullptr;
+    vec.end = nullptr;
+    vec.cap = nullptr;
+}
+
+int32_t __thiscall fn_00582270(void* self, int32_t arg1, int32_t arg2) {
+    int32_t ret_val = arg1 + 1;
+    void* stream = reinterpret_cast<void*>(static_cast<uintptr_t>(arg1));
+    void* str_field = reinterpret_cast<uint8_t*>(self) + 0x04;
+
+    uint8_t header[0x14];
+    ext_00696D90(header);
+
+    Vec3Ptr map_vec{nullptr, nullptr, nullptr};
+    Vec3Ptr str_vec{nullptr, nullptr, nullptr};
+
+    if (ext_00696B70(stream, str_field)) {
+        ext_00697070(header, str_field);
+    }
+
+    for (;;) {
+        void* is_res = mem_009250EC(stream, str_field);
+        uint8_t* vtable = *reinterpret_cast<uint8_t**>(is_res);
+        int32_t ios_offset = *reinterpret_cast<int32_t*>(vtable + 0x04);
+        void* ios_ptr = reinterpret_cast<uint8_t*>(is_res) + ios_offset;
+
+        bool cont = false;
+        if (mem_009250DC(ios_ptr) != nullptr) {
+            uint8_t tmp_str[0x1C];
+            ext_00404F00(tmp_str, arg1);
+            if (mem_00924FB0(str_field, tmp_str)) {
+                cont = true;
+            }
+            mem_00924FF4(tmp_str);
+        }
+
+        if (!cont) {
+            break;
+        }
+
+        Vec3Ptr tokens{nullptr, nullptr, nullptr};
+        if ((mem_00B3D8D4 & 1) == 0) {
+            mem_00B3D8D4 |= 1;
+            mem_00B3D8C8 = 0;
+            mem_00B3D8CC = 0;
+            mem_00B3D8D0 = 0;
+            ext_006A6C87(mem_0091CDD0);
+        }
+
+        ext_0057FF70(&map_vec, str_field, mem_00B3D8C4, 1);
+        ext_0040ECB0(&str_vec, str_field);
+        void* record_list = ext_0057CD50(&map_vec, str_field);
+        uint8_t flag = 0;
+
+        for (;;) {
+            ext_00696BD0(stream, str_field);
+            uint8_t delim_str[0x1C];
+            mem_00924FE4(delim_str, mem_009525BC);
+            ext_00665570(str_field, delim_str, &tokens);
+            mem_00924FF4(delim_str);
+
+            if (tokens.begin > tokens.end) {
+                mem_00925134();
+            }
+
+            uint8_t* it = tokens.begin;
+            while (it != tokens.end) {
+                if (it >= tokens.end) {
+                    mem_00925134();
+                }
+                if (mem_00924FC0(it, mem_0092B4B0)) {
+                    flag = 1;
+                } else {
+                    uint8_t rec[0x3C];
+                    rec[0] = flag;
+                    mem_00924FE8(rec + 0x04);
+                    mem_00924FE8(rec + 0x20);
+                    flag = 0;
+
+                    void* obj0 = *reinterpret_cast<void**>(self);
+                    int32_t mode = *reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(obj0) + 0xE0);
+                    if (mode == 1) {
+                        Vec3Ptr sub_tokens{nullptr, nullptr, nullptr};
+                        uint8_t sub_delim[0x1C];
+                        mem_00924FE4(sub_delim, mem_0095A058);
+                        ext_00665570(it, sub_delim, &sub_tokens);
+                        mem_00924FF4(sub_delim);
+
+                        if (sub_tokens.begin == nullptr || (sub_tokens.end - sub_tokens.begin) / 0x1C == 0) {
+                            mem_00925134();
+                        }
+                        mem_00924FDC(rec + 0x04, sub_tokens.begin);
+
+                        if (sub_tokens.begin == nullptr || static_cast<uint32_t>((sub_tokens.end - sub_tokens.begin) / 0x1C) <= 1) {
+                            mem_00925134();
+                        }
+                        mem_00924FDC(rec + 0x20, sub_tokens.begin + 0x1C);
+                        destroyStringVector(sub_tokens);
+                    } else if (mode == 0) {
+                        mem_00924EA8(rec + 0x04);
+                        if (it >= tokens.end) {
+                            mem_00925134();
+                        }
+                        mem_00924FDC(rec + 0x20, it);
+                    }
+
+                    ext_0057DCE0(record_list, rec);
+                    mem_00924FF4(rec + 0x20);
+                    mem_00924FF4(rec + 0x04);
+                }
+
+                if (it >= tokens.end) {
+                    mem_00925134();
+                }
+                it += 0x1C;
+            }
+
+            if (flag == 0) {
+                break;
+            }
+        }
+
+        destroyStringVector(tokens);
+    }
+
+    void* obj0 = *reinterpret_cast<void**>(self);
+    ext_00582100(reinterpret_cast<uint8_t*>(obj0) + 0xE4, &arg2, header, 1);
+
+    uint8_t end_str[0x1C];
+    ext_00404F00(end_str, arg1);
+    bool matched = mem_00924FC4(str_field, end_str);
+    mem_00924FF4(end_str);
+
+    destroyStringVector(str_vec);
+    destroyRecordVector(map_vec);
+
+    return matched ? ret_val : -1;
+}
+} // namespace lift_00582270

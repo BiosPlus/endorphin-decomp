@@ -185,7 +185,7 @@ struct Unknown_Fields {
     // +0x0   void** vtable (read via vtable dispatch on both self and other)  (evidence: 0x00711DE0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void** outList (array of visited object pointers, length outCount)  (evidence: 0x007DA920) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 owner  (evidence: 0x0066BA00) // CONFLICT: multiple definitions at +0x0
-    // +0x0   void*                    owner  (evidence: 0x0050F7B0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    owner  (evidence: 0x0050F7B0, 0x006BD460) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t field_0x00 (pointer to grid owner)  (evidence: 0x007F63D0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    ownerRef  (evidence: 0x0050EDF0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint8_t p_flag (p is the first stack argument; offsets below are relative to p)  (evidence: 0x005C1310) // CONFLICT: multiple definitions at +0x0
