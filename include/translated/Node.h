@@ -260,8 +260,8 @@ struct Node_Fields {
     // +0x154 std::string              field_0x154  (evidence: 0x008707F0) // CONFLICT: multiple definitions at +0x154
     // +0x154 void*                    field_0x154  (evidence: 0x0051E940) // CONFLICT: multiple definitions at +0x154
     // +0x158 float[3]                 field_0x158  (evidence: 0x00496350) // CONFLICT: multiple definitions at +0x158
-    // +0x158 uint8_t                  field_0x158  (evidence: 0x0051E940, 0x005C8900, 0x005CC200) // CONFLICT: multiple definitions at +0x158
-    // +0x15C void*                    ownedObject  (evidence: 0x005C8900, 0x005CC200)
+    // +0x158 uint8_t                  field_0x158  (evidence: 0x0051E940, 0x005C86A0, 0x005C8900, 0x005CC200) // CONFLICT: multiple definitions at +0x158
+    // +0x15C void*                    ownedObject  (evidence: 0x005C86A0, 0x005C8900, 0x005CC200)
     // +0x160 uint8_t                  field_0x160  (evidence: 0x005CC200)
     // +0x164 float[3]                 field_0x164  (evidence: 0x00496350) // CONFLICT: multiple definitions at +0x164
     // +0x164 uint32_t                 field_0x164  (evidence: 0x007DA8E0) // CONFLICT: multiple definitions at +0x164
@@ -271,12 +271,18 @@ struct Node_Fields {
     // +0x174 void*                    field_0x174  (evidence: 0x005C0200)
     // +0x179 uint8_t                  field_0x179  (evidence: 0x00451700) // CONFLICT: multiple definitions at +0x179
     // +0x179 uint8_t                  isDisabled  (evidence: 0x00451A20) // CONFLICT: multiple definitions at +0x179
+    // +0x17C uint8_t                  field_0x17c  (evidence: 0x005C86A0)
     // +0x18C void*                    context  (evidence: 0x005ED750) // CONFLICT: multiple definitions at +0x18C
     // +0x18C void*                    owner  (evidence: 0x005F15D0) // CONFLICT: multiple definitions at +0x18C
     // +0x190 void*                    fallbackNode  (evidence: 0x005ED750)
     // +0x194 uint32_t                 field_0x194  (evidence: 0x005EBAC0)
+    // +0x198 uint32_t                 field_0x198  (evidence: 0x005C86A0) // CONFLICT: multiple definitions at +0x198
     // +0x198 uint8_t[0x1c]            key_198  (evidence: 0x005F15D0) // CONFLICT: multiple definitions at +0x198
     // +0x198 MsvcString               targetNameA  (evidence: 0x005ED750) // CONFLICT: multiple definitions at +0x198
+    // +0x19C uint8_t                  field_0x19c  (evidence: 0x005C86A0)
+    // +0x19D uint8_t                  field_0x19d  (evidence: 0x005C86A0)
+    // +0x19E uint8_t                  field_0x19e  (evidence: 0x005C86A0)
+    // +0x19F uint8_t                  field_0x19f  (evidence: 0x005C86A0)
     // +0x1B4 uint8_t[0x1c]            key_1b4  (evidence: 0x005F15D0) // CONFLICT: multiple definitions at +0x1B4
     // +0x1B4 std::string              label  (evidence: 0x00451700) // CONFLICT: multiple definitions at +0x1B4
     // +0x1B4 MsvcString               targetNameB  (evidence: 0x005ED750) // CONFLICT: multiple definitions at +0x1B4

@@ -6518,3 +6518,83 @@ void* __thiscall fn_005CC200(void* self, const void* other) {
     return self;
 }
 } // namespace lift_005CC200
+
+// [0x005C86A0] sub_005C86A0 (283 bytes)
+namespace lift_005C86A0 {
+// Known callee 0x005B6610: Node::assignFromFull_005B6610 (Copy-assigns src into this node via Node::assignFrom, then copies the +0xE4..+0x14C state. Returns this.)
+extern void* ext_005B6610(void* self, const void* other);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
+extern void* ext_006A5C62(std::size_t size);
+// Known callee 0x005B5BA0: Unknown::copyCtor_005B5BA0 (Copy-constructs from another Unknown.)
+extern void* ext_005B5BA0(void* self, const void* other);
+// IAT slot for MSVCP80 std::basic_string<char>::operator=(const basic_string&).
+extern int mem_00924FDC;
+
+// Scalar deleting destructor slot (vtable + 0) invoked on an owned object.
+typedef void(__thiscall* ObjectDeleteFn)(void* self, uint32_t flags);
+// Thiscall string operator= (this, src) -> this.
+typedef void*(__thiscall* StringAssignFn)(void* self, const void* other);
+
+// @name Node::assignFullOwnedString_005C86A0
+// @class Node
+// @summary Self-guarded full copy: copy-assigns src into this node, releases the owned object at +0x15C, optionally deep-copies src's owned object (0x4C bytes) and back-links it to this node's +0x158, then copy-assigns the +0x17C string and copies the four trailing flag bytes at +0x19C..+0x19F. Returns this.
+// @field Node +0x158 uint8_t field_0x158
+// @field Node +0x15C void* ownedObject
+// @field Node +0x17C uint8_t field_0x17c
+// @field Node +0x198 uint32_t field_0x198
+// @field Node +0x19C uint8_t field_0x19c
+// @field Node +0x19D uint8_t field_0x19d
+// @field Node +0x19E uint8_t field_0x19e
+// @field Node +0x19F uint8_t field_0x19f
+// @field Unknown +0x48 void* ownerRef
+void* __thiscall fn_005C86A0(void* self, const void* other) {
+    if (self == other) {
+        return self;
+    }
+
+    ext_005B6610(self, other);
+
+    // Release the currently owned object (if any) and clear the slot.
+    auto& ownedSlot = lift_field<void*>(self, 0x15C);
+    if (void* old = ownedSlot; old != nullptr) {
+        void** vtable = *reinterpret_cast<void***>(old);
+        reinterpret_cast<ObjectDeleteFn>(vtable[0])(old, 1);
+    }
+    ownedSlot = nullptr;
+
+    void* srcOwned = lift_field<void*>(other, 0x15C);
+    if (srcOwned != nullptr) {
+        void* allocated = ext_006A5C62(0x4C);
+        void* copied = nullptr;
+        if (allocated != nullptr) {
+            copied = ext_005B5BA0(allocated, srcOwned);
+        }
+
+        // Replace the slot with the copy, releasing whatever is there now.
+        void* current = ownedSlot;
+        if (copied != current && current != nullptr) {
+            void** vtable = *reinterpret_cast<void***>(current);
+            reinterpret_cast<ObjectDeleteFn>(vtable[0])(current, 1);
+        }
+        ownedSlot = copied;
+
+        // Back-reference to this node's +0x158 sub-object.
+        // (Original writes unconditionally; guarded here so an allocation failure does not fault.)
+        if (copied != nullptr) {
+            lift_field<void*>(copied, 0x48) = static_cast<uint8_t*>(self) + 0x158;
+        }
+    }
+
+    // String assign at +0x17C through the MSVCP80 IAT slot.
+    auto stringAssign = reinterpret_cast<StringAssignFn>(static_cast<uintptr_t>(mem_00924FDC));
+    stringAssign(static_cast<uint8_t*>(self) + 0x17C, static_cast<const uint8_t*>(other) + 0x17C);
+
+    lift_field<uint32_t>(self, 0x198) = 0;
+    lift_field<uint8_t>(self, 0x19C) = lift_field<uint8_t>(other, 0x19C);
+    lift_field<uint8_t>(self, 0x19D) = lift_field<uint8_t>(other, 0x19D);
+    lift_field<uint8_t>(self, 0x19E) = lift_field<uint8_t>(other, 0x19E);
+    lift_field<uint8_t>(self, 0x19F) = lift_field<uint8_t>(other, 0x19F);
+
+    return self;
+}
+} // namespace lift_005C86A0
