@@ -7593,3 +7593,194 @@ void __thiscall sub_008034D0(
     }
 }
 } // namespace lift_008034D0
+
+// [0x00806330]
+namespace lift_00806330 {
+// @name BitStreamCtx::openSessionAndValidate
+// @class BitStreamCtx
+// @summary Opens a HASP/WPBT session, validates device capabilities, expiration date, or WPBT slot counter.
+// @field BitStreamCtx +0x06 uint16_t field_0x06
+// @field BitStreamCtx +0x08 uint32_t field_0x08
+// @field BitStreamCtx +0x0c uint32_t field_0x0c
+// @field BitStreamCtx +0x10 uint16_t field_0x10
+// @field BitStreamCtx +0x12 uint32_t field_0x12
+// @field BitStreamCtx +0x16 uint16_t field_0x16
+// @field BitStreamCtx +0x18 uint16_t field_0x18
+// @field BitStreamCtx +0x1c uint16_t field_0x1c
+// @field BitStreamCtx +0x1e uint16_t field_0x1e
+// @field BitStreamCtx +0x3e uint16_t field_0x3e
+// @field BitStreamCtx +0x4c uint16_t field_0x4c
+// @field BitStreamCtx +0x52 uint8_t field_0x52
+// @field BitStreamCtx +0x55 uint8_t field_0x55
+
+
+extern void ext_0080F7F0(char* buf, const char* fmt, ...);
+extern void ext_0080A750(uint32_t str);
+extern void* ext_0080B570(void* dst, uint32_t value, uint32_t count);
+extern uint16_t ext_0080ACF0(uint32_t op, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+extern void ext_0080A800(uint32_t fmt, uint32_t arg1);
+extern uint32_t ext_0080B060(uint32_t arg);
+extern uint32_t ext_00809580(uint8_t* ctx, uint32_t* out1, uint32_t* out2, uint32_t* out4,
+                                  uint32_t* out5, uint32_t* out3_b, uint32_t* out3_a,
+                                  uint32_t* out6, uint32_t* out7, uint32_t* out8);
+extern uint32_t ext_00807580(uint8_t* ctx, uint32_t expDay, uint32_t expMonth, uint32_t expYear);
+extern uint32_t ext_00807150(uint8_t* ctx, uint8_t* cache, uint32_t tag, uint32_t offset, uint32_t size, uint8_t* dst);
+extern uint32_t ext_008071E0(uint8_t* cache, uint8_t* ctx, uint32_t magic, uint32_t offset,
+                                  uint32_t size, const uint8_t* src, uint32_t flag);
+
+uint32_t fn_00806330(uint32_t slot, uint32_t expected_id, uint32_t flags,
+                     uint32_t param3, uint32_t param4, uint8_t* ctx,
+                     uint32_t param6, uint32_t param7) {
+    char msg[256];
+    const uint32_t tag_addr = (param6 == 0x100) ? 0x00AB3C1Cu : 0x00AB3C20u;
+    ext_0080F7F0(msg, reinterpret_cast<const char*>(0x00AB3C2Cu), slot, param7, tag_addr);
+    ext_0080A750(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(msg)));
+
+    ext_0080B570(ctx, 0, 0x100);
+    lift_field<uint16_t>(ctx, 0x4c) = static_cast<uint16_t>(param6);
+    lift_field<uint16_t>(ctx, 0x06) = 4;
+    lift_field<uint16_t>(ctx, 0x1c) = 1;
+    lift_field<uint32_t>(ctx, 0x08) = param3 & 0xffffu;
+    lift_field<uint32_t>(ctx, 0x0c) = param4 & 0xffffu;
+    lift_field<uint8_t>(ctx, 0x52) = 0x48;
+    lift_field<uint16_t>(ctx, 0x1e) = static_cast<uint16_t>(param7);
+    if (flags & 0x800u) {
+        lift_field<uint8_t>(ctx, 0x55) = 1;
+    }
+
+    lift_field<uint16_t>(ctx, 0x18) = 0;
+    uint16_t status = ext_0080ACF0(1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx)), 0, 0);
+    lift_field<uint8_t>(ctx, 0x55) = 0;
+    ext_0080A800(0x00AB3C74u, static_cast<uint32_t>(status));
+    if (status != 0) {
+        return ext_0080B060(status);
+    }
+
+    uint32_t out1 = 0;
+    uint32_t out2 = 0;
+    uint32_t out3_a = 0;
+    uint32_t out5 = 0;
+    uint32_t qres = ext_00809580(ctx, &out1, &out2, nullptr, &out5, nullptr, &out3_a, nullptr, nullptr, nullptr);
+    if (qres != 0) {
+        ext_0080A800(0x00AB3CB4u, qres);
+        lift_field<uint16_t>(ctx, 0x18) = 1;
+        ext_0080ACF0(1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx)), 0, 0);
+        return qres;
+    }
+
+    if ((flags & 0x1000u) == 0 && (static_cast<uint8_t>(out1) & 0xa0u) == 0) {
+        lift_field<uint16_t>(ctx, 0x18) = 1;
+        ext_0080ACF0(1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx)), 0, 0);
+        return 7;
+    }
+
+    if (expected_id != 0 && out2 != expected_id) {
+        ext_0080F7F0(msg, reinterpret_cast<const char*>(0x00AB3CF4u), expected_id, out2);
+        ext_0080A750(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(msg)));
+        lift_field<uint16_t>(ctx, 0x18) = 1;
+        ext_0080ACF0(1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx)), 0, 0);
+        return ext_0080B060(7);
+    }
+
+    if (slot == 0) {
+        return 0;
+    }
+
+    uint8_t data[4] = {};
+    if (slot <= 8 && out3_a != 0) {
+        if (out2 != out5) {
+            lift_field<uint16_t>(ctx, 0x18) = 1;
+            ext_0080ACF0(1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx)), 0, 0);
+            return 0x19;
+        }
+
+        lift_field<uint16_t>(ctx, 0x18) = 0x137;
+        lift_field<uint32_t>(ctx, 0x12) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(data));
+        lift_field<uint16_t>(ctx, 0x10) = static_cast<uint16_t>(slot * 2u + 0xfffeu);
+        lift_field<uint16_t>(ctx, 0x16) = 1;
+        lift_field<uint16_t>(ctx, 0x3e) = 6;
+        status = ext_0080ACF0(1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx)), 0, 0);
+        lift_field<uint16_t>(ctx, 0x3e) = 0;
+        lift_field<uint16_t>(ctx, 0x16) = 0;
+        ext_0080A800(0x00AB3D3Cu, static_cast<uint32_t>(status));
+
+        if (status == 0) {
+            uint32_t b0 = data[0];
+            uint32_t b1 = data[1];
+            uint32_t day = b0 & 0x1fu;
+            uint32_t month = ((b1 & 1u) << 3) | (b0 >> 5);
+            uint32_t year_raw = b1 >> 1;
+            ext_0080F7F0(msg, reinterpret_cast<const char*>(0x00AB3D78u), slot, day, month, year_raw);
+            ext_0080A750(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(msg)));
+
+            if (data[0] == 0 && data[1] == 0) {
+                return 0;
+            }
+            if (month <= 12 && !(data[0] == 0xff && data[1] == 0xff) && day != 0 && month != 0 && year_raw <= 0x63u) {
+                uint32_t year = (year_raw < 0x5cu) ? (year_raw + 2000u) : (year_raw + 1900u);
+                if (data[0] == 0 && data[1] == 0) {
+                    return 0;
+                }
+                if (ext_00807580(ctx, day, month, year) != 0) {
+                    return 0;
+                }
+            }
+            lift_field<uint16_t>(ctx, 0x18) = 1;
+            ext_0080ACF0(1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx)), 0, 0);
+            return 0x1f;
+        } else if (status != 0x35) {
+            lift_field<uint16_t>(ctx, 0x18) = 1;
+            ext_0080ACF0(1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx)), 0, 0);
+            return ext_0080B060(status);
+        }
+    }
+
+    uint32_t r = ext_00807150(ctx, nullptr, 0xfff2u, slot * 4u - 4u, 4, data);
+    if (r == 1) {
+        ext_0080A750(0x00AB3DC4u);
+        lift_field<uint16_t>(ctx, 0x18) = 1;
+        ext_0080ACF0(1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx)), 0, 0);
+        return 0x1f;
+    }
+    if (r != 0) {
+        ext_0080A800(0x00AB3E0Cu, r);
+        lift_field<uint16_t>(ctx, 0x18) = 1;
+        ext_0080ACF0(1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx)), 0, 0);
+        return r;
+    }
+
+    uint16_t lo = static_cast<uint16_t>(data[0] | (static_cast<uint16_t>(data[1]) << 8));
+    if (lo != 0) {
+        ext_0080A800(0x00AB3E54u, slot);
+        ext_0080A800(0x00AB3E90u, static_cast<uint32_t>(lo));
+        lift_field<uint16_t>(ctx, 0x18) = 1;
+        ext_0080ACF0(1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx)), 0, 0);
+        return 0x1f;
+    }
+
+    uint16_t hi = static_cast<uint16_t>(data[2] | (static_cast<uint16_t>(data[3]) << 8));
+    if (hi == 0) {
+        ext_0080A800(0x00AB3EA0u, slot);
+        lift_field<uint16_t>(ctx, 0x18) = 1;
+        ext_0080ACF0(1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx)), 0, 0);
+        return 0x1f;
+    }
+    if (hi == 0xffffu) {
+        ext_0080A750(0x00AB3F0Cu);
+        return 0;
+    }
+
+    ext_0080A800(0x00AB3EDCu, static_cast<uint32_t>(hi));
+    uint16_t dec_hi = static_cast<uint16_t>(hi - 1u);
+    data[2] = static_cast<uint8_t>(dec_hi & 0xffu);
+    data[3] = static_cast<uint8_t>((dec_hi >> 8) & 0xffu);
+    uint32_t wres = ext_008071E0(nullptr, ctx, 0xfff2u, slot * 4u - 2u, 2, &data[2], 1);
+    if (wres != 0) {
+        ext_0080A800(0x00AB3F44u, wres);
+        lift_field<uint16_t>(ctx, 0x18) = 1;
+        ext_0080ACF0(1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx)), 0, 0);
+        return wres;
+    }
+    return 0;
+}
+} // namespace lift_00806330
