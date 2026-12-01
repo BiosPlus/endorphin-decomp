@@ -8174,3 +8174,66 @@ int32_t __cdecl sub_0078B210(uint8_t* a0) {
     return 1;
 }
 } // namespace lift_0078B210
+
+// [0x00788F40]
+namespace lift_00788F40 {
+// @name DeleteDirectoryContents
+// @summary Deletes all files in a directory and then removes the directory itself.
+
+
+void __cdecl ext_006A7270();
+void __cdecl ext_006FF870(uint16_t* out, const uint16_t* src);
+
+extern int(__stdcall* mem_009241FC)(uint32_t CodePage, uint32_t dwFlags, const char* lpMultiByteStr, int cbMultiByte, uint16_t* lpWideCharStr, int cchWideChar);
+extern uint16_t*(__cdecl* mem_0092515C)(uint16_t* dest, const uint16_t* src);
+extern uint16_t*(__cdecl* mem_00925164)(uint16_t* dest, const uint16_t* src);
+extern void*(__stdcall* mem_00924168)(const uint16_t* lpFileName, void* lpFindFileData);
+extern int(__stdcall* mem_00924170)(void* hFindFile, void* lpFindFileData);
+extern int(__stdcall* mem_0092417C)(const uint16_t* lpFileName, uint32_t dwFileAttributes);
+extern int(__stdcall* mem_00924178)(const uint16_t* lpFileName);
+extern int(__stdcall* mem_009241CC)(void* hFindFile);
+extern int(__stdcall* mem_00924174)(const uint16_t* lpPathName);
+
+void __thiscall fn_00788F40(void* self, const char* dirPath) {
+    ext_006A7270();
+    uint16_t wDirPath[0x400];
+    uint16_t pattern[0x400];
+    uint16_t wPatternSuffix[0x400];
+    uint16_t filePath[0x400];
+    uint16_t wSlash[0x400];
+    uint16_t wDirToRemove[0x400];
+
+    mem_009241FC(0xFDE9, 0, dirPath, -1, wDirPath, 0x400);
+    mem_0092515C(pattern, wDirPath);
+    mem_009241FC(0xFDE9, 0, reinterpret_cast<const char*>(0x00AAB938), -1, wPatternSuffix, 0x400);
+    mem_00925164(pattern, wPatternSuffix);
+    ext_006FF870(pattern, pattern);
+
+    void* findData = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(self) + 4);
+    void* hFind = mem_00924168(pattern, findData);
+    if (hFind == reinterpret_cast<void*>(static_cast<intptr_t>(-1))) {
+        return;
+    }
+
+    mem_00924170(hFind, findData);
+    if (mem_00924170(hFind, findData)) {
+        const uint16_t* fileName = reinterpret_cast<const uint16_t*>(reinterpret_cast<uintptr_t>(self) + 0x30);
+        do {
+            mem_0092515C(filePath, wDirPath);
+            mem_009241FC(0xFDE9, 0, reinterpret_cast<const char*>(0x00AA9444), -1, wSlash, 0x400);
+            mem_00925164(filePath, wSlash);
+            mem_00925164(filePath, fileName);
+            ext_006FF870(filePath, filePath);
+            mem_0092417C(filePath, 0x80);
+            mem_00924178(filePath);
+        } while (mem_00924170(hFind, findData));
+    }
+
+    mem_009241CC(hFind);
+
+    mem_009241FC(0xFDE9, 0, dirPath, -1, wDirToRemove, 0x400);
+    ext_006FF870(wDirToRemove, wDirToRemove);
+    mem_0092417C(wDirToRemove, 0x80);
+    mem_00924174(wDirToRemove);
+}
+} // namespace lift_00788F40
