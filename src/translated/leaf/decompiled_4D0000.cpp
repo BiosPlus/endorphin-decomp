@@ -5233,3 +5233,163 @@ void* __thiscall fn_004DA8F0(void* self, const void* str_arg) {
     return self;
 }
 } // namespace lift_004DA8F0
+
+// [0x004DC710]
+namespace lift_004DC710 {
+// @name CharacterImportData::CharacterImportData
+// @class CharacterImportData
+// @summary Copy-constructs a CharacterImportData object, initializing base AnimationEventData, AnimatableTransformDerived, sub-objects, vtables, and import entries.
+// @field CharacterImportData +0x180 uint32_t vtable_180
+// @field CharacterImportData +0x184 uint32_t vtable_184
+// @field CharacterImportData +0x188 uint8_t dirtyFlag
+// @field CharacterImportData +0x18c uint32_t field_0x18c
+// @field CharacterImportData +0x190 uint8_t field_0x190
+// @field CharacterImportData +0x191 uint8_t field_0x191
+// @field CharacterImportData +0x192 uint8_t field_0x192
+// @field CharacterImportData +0x193 uint8_t field_0x193
+// @field CharacterImportData +0x194 uint8_t field_0x194
+// @field CharacterImportData +0x195 uint8_t field_0x195
+// @field CharacterImportData +0x196 uint8_t field_0x196
+// @field CharacterImportData +0x197 uint8_t field_0x197
+// @field CharacterImportData +0x198 float field_0x198
+// @field CharacterImportData +0x19c AnimatableTransformDerived transform
+// @field CharacterImportData +0x334 uint32_t field_0x334
+// @field CharacterImportData +0x338 uint32_t field_0x338
+// @field CharacterImportData +0x33c uint32_t field_0x33c
+// @field CharacterImportData +0x340 uint32_t field_0x340
+// @field CharacterImportData +0x344 uint32_t field_0x344
+// @field CharacterImportData +0x348 Unknown subobj_348
+// @field CharacterImportData +0x394 uint32_t field_0x394
+// @field CharacterImportData +0x398 Unknown subobj_398
+// @field CharacterImportData +0x3e4 void* owner_3e4
+// @field CharacterImportData +0x3e8 Unknown subobj_3e8
+// @field CharacterImportData +0x434 void* owner_434
+// @field CharacterImportData +0x438 uint8_t field_0x438
+// @field CharacterImportData +0x43c uint32_t field_0x43c
+// @field CharacterImportData +0x440 uint32_t field_0x440
+// @field CharacterImportData +0x444 ArrayBlock array_444
+// @field CharacterImportData +0x458 uint32_t field_0x458
+// @field CharacterImportData +0x45c uint32_t field_0x45c
+// @field CharacterImportData +0x460 uint32_t field_0x460
+
+
+void __thiscall ext_004C32A0(void* self, const void* other);
+void* __thiscall ext_005ABA70(void* self, const void* other);
+void* __thiscall ext_005B5BA0(void* self, const void* other);
+void* __thiscall ext_004C2410(void* self, void* src);
+void* __thiscall ext_00402800(void* self, void* src);
+void __thiscall ext_004C1A80(void* self, const void* str);
+void __thiscall ext_00587920(void* self, void* child, uint8_t addToList);
+std::string* __thiscall ext_004D4060(void* self, std::string* out);
+void __thiscall ext_004DBBE0(void* self, const void* str);
+void* __thiscall ext_004D40E0(void* self, void* ret);
+uint32_t __thiscall ext_0047A4A0(void* self, const void* name);
+void __thiscall ext_004D9480(void* self, const void* target_str, void* container);
+
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00925134;
+extern uint32_t mem_00AE29D0;
+
+extern void* __thiscall fn_004DC710(void* self, void* other) {
+    uint8_t* self_b = static_cast<uint8_t*>(self);
+    uint8_t* other_b = static_cast<uint8_t*>(other);
+
+    ext_004C32A0(self, other);
+
+    void* sub_180 = self_b + 0x180;
+    lift_field<uint8_t>(self, 0x188) = 1;
+
+    lift_field<uint32_t>(self, 0x00) = 0x00949b0c;
+    lift_field<uint32_t>(self, 0x04) = 0x00949ac4;
+    lift_field<uint32_t>(self, 0x08) = 0x00949a84;
+    lift_field<uint32_t>(self, 0x0c) = 0x00949a34;
+    lift_field<uint32_t>(self, 0x150) = 0x00949a20;
+    lift_field<uint32_t>(self, 0x154) = 0x00949a10;
+    lift_field<uint32_t>(self, 0x158) = 0x009499e4;
+    lift_field<uint32_t>(self, 0x180) = 0x009499dc;
+    lift_field<uint32_t>(self, 0x184) = 0x009499d0;
+    lift_field<uint32_t>(self, 0x18c) = 0;
+
+    for (size_t i = 0; i < 8; ++i) {
+        lift_field<uint8_t>(self, 0x190 + i) = lift_field<uint8_t>(other, 0x190 + i);
+    }
+
+    lift_field<float>(self, 0x198) = lift_field<float>(other, 0x198);
+
+    void* transform_self = self_b + 0x19c;
+    ext_005ABA70(transform_self, other_b + 0x19c);
+    lift_field<uint32_t>(transform_self, 0x00) = 0x0093f004;
+    lift_field<uint32_t>(transform_self, 0x04) = 0x0093efbc;
+    lift_field<uint32_t>(transform_self, 0x08) = 0x0093ef7c;
+    lift_field<uint32_t>(transform_self, 0x0c) = 0x0093ef2c;
+    lift_field<uint32_t>(transform_self, 0x150) = 0x0093ef18;
+
+    lift_field<uint32_t>(self, 0x334) = 0;
+    lift_field<uint32_t>(self, 0x338) = 0;
+    lift_field<uint32_t>(self, 0x33c) = 0;
+    lift_field<uint32_t>(self, 0x340) = lift_field<uint32_t>(other, 0x340);
+    lift_field<uint32_t>(self, 0x344) = lift_field<uint32_t>(other, 0x344);
+    ext_005B5BA0(self_b + 0x348, other_b + 0x348);
+
+    lift_field<uint32_t>(self, 0x394) = lift_field<uint32_t>(other, 0x394);
+    ext_004C2410(self_b + 0x398, other_b + 0x398);
+    lift_field<uint32_t>(self, 0x398) = 0x0094524c;
+    lift_field<uint32_t>(self, 0x39c) = 0x00945220;
+    lift_field<uint32_t>(self, 0x3b0) = 0x00945210;
+
+    ext_004C2410(self_b + 0x3e8, other_b + 0x3e8);
+    lift_field<uint32_t>(self, 0x3e8) = 0x0094524c;
+    lift_field<uint32_t>(self, 0x3ec) = 0x00945220;
+    lift_field<uint32_t>(self, 0x400) = 0x00945210;
+
+    lift_field<uint8_t>(self, 0x438) = lift_field<uint8_t>(other, 0x438);
+    lift_field<uint32_t>(self, 0x43c) = 0;
+    lift_field<uint32_t>(self, 0x440) = 0;
+    ext_00402800(self_b + 0x444, other_b + 0x444);
+
+    lift_field<uint32_t>(self, 0x458) = 0;
+    lift_field<uint32_t>(self, 0x45c) = 0;
+    lift_field<uint32_t>(self, 0x460) = 0;
+
+    using GetNameFn = const void*(__thiscall*)(void*);
+    uintptr_t* other_vtable = *reinterpret_cast<uintptr_t**>(other);
+    GetNameFn get_name = reinterpret_cast<GetNameFn>(other_vtable[0x24 / 4]);
+    ext_004C1A80(self, get_name(other));
+
+    ext_00587920(self, transform_self, 0);
+
+    lift_field<void*>(self, 0x3e4) = sub_180;
+    lift_field<void*>(self, 0x434) = sub_180;
+
+    {
+        std::string tmp1;
+        std::string* str1 = ext_004D4060(other, &tmp1);
+        ext_004DBBE0(self, str1);
+        (void)mem_00924FF4;
+    }
+
+    {
+        std::string tmp2;
+        void* str2 = ext_004D40E0(other, &tmp2);
+
+        void* sub_400 = self_b + 0x400;
+        using GetVecFn = void*(__thiscall*)(void*);
+        uintptr_t* sub_400_vtbl = *reinterpret_cast<uintptr_t**>(sub_400);
+        GetVecFn get_vec = reinterpret_cast<GetVecFn>(sub_400_vtbl[0x08 / 4]);
+        void* vec = get_vec(sub_400);
+
+        uintptr_t begin = lift_field<uintptr_t>(vec, 0x04);
+        uintptr_t end = lift_field<uintptr_t>(vec, 0x08);
+        if (begin == 0 || (static_cast<int32_t>(end - begin) / 28) == 0) {
+            reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+        }
+
+        void* elem0 = reinterpret_cast<void*>(lift_field<uintptr_t>(vec, 0x04));
+        void* global_mgr = reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00AE29D0));
+        uint32_t container = ext_0047A4A0(global_mgr, elem0);
+        ext_004D9480(self, str2, reinterpret_cast<void*>(static_cast<uintptr_t>(container)));
+    }
+
+    return self;
+}
+} // namespace lift_004DC710
