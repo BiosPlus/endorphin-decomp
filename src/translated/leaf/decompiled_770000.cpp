@@ -2844,3 +2844,36 @@ extern void __thiscall fn_0077E5D0(void* self, void* arg)
     }
 }
 } // namespace lift_0077E5D0
+
+// [0x0077D910] sub_0077D910 (80 bytes)
+namespace lift_0077D910 {
+// Known callee 0x006B9950: sub_006B0050 (Stores address of mem_00991168 into field at offset +0x0.)
+// The disassembly tests al after this call, so it is treated as returning a bool gate.
+extern bool __fastcall ext_006B9950(void* self);
+// Known callee 0x006E7460: sub_006E7460 (Getter returning int32_t field at offset +0x0.)
+extern int32_t __fastcall ext_006E7460(void* self);
+// Known callee 0x00725F40: Unknown::stageAndEmitString_00725F40 (Gated on flags, stages a string temporary and emits it through the writer, then sets the done flag at +0x1E8.)
+extern void __fastcall ext_00725F40(void* self, const char* arg);
+
+// @name Unknown::gatedEmitString_0077D910
+// @class Unknown
+// @summary If the sub-object at +0xB4 has its ready byte (+0x158) set and its ext_006B9950 gate is clear, emits the int32 from ext_006E7460 as a string via the writer at +0xAC+4.
+// @field Unknown +0xAC void* field_0xAC
+// @field Unknown +0xB4 void* field_0xB4
+void fn_0077D910(void* self) {
+    void* sub = lift_field<void*>(self, 0xB4);
+    if (lift_field<uint8_t>(sub, 0x158) != 1) {
+        return;
+    }
+
+    void* sub_obj = static_cast<char*>(sub) + 0x15C;
+    if (ext_006B9950(sub_obj)) {
+        return;
+    }
+
+    const int32_t value = ext_006E7460(sub_obj);
+
+    void* writer = static_cast<char*>(lift_field<void*>(self, 0xAC)) + 0x04;
+    ext_00725F40(writer, reinterpret_cast<const char*>(static_cast<intptr_t>(value)));
+}
+} // namespace lift_0077D910
