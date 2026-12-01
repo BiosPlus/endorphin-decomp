@@ -4350,3 +4350,163 @@ void* __thiscall fn_005EEEF0(void* self) {
     return self;
 }
 } // namespace lift_005EEEF0
+
+// [0x005EF180]
+namespace lift_005EF180 {
+void* __thiscall ext_0058F2F0(void* self, const void* other);
+void* ext_004EBE30();
+void __stdcall ext_006A6C99(void* ptr, uint32_t size, uint32_t count, uint32_t ctor, uint32_t dtor);
+void* __thiscall ext_005B5BA0(void* self, const void* other);
+void* ext_005E4DE0();
+
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00924FE8;
+
+// @name Unknown::copyCtor_005EF180
+// @class Unknown
+// @summary Copy-constructs an AnimatableTransform-derived object, installing vtables, initializing two RB-tree heads, arrays, a std::string, copying floats and embedded subobject at +0x23C, and calling vtable+0x104.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x04 uint32_t vtable_0x04
+// @field Unknown +0x08 uint32_t vtable_0x08
+// @field Unknown +0x0C uint32_t vtable_0x0C
+// @field Unknown +0x150 uint32_t vtable_0x150
+// @field Unknown +0x154 uint32_t vtable_0x154
+// @field Unknown +0x158 uint32_t vtable_0x158
+// @field Unknown +0x160 uint32_t tree1_head
+// @field Unknown +0x164 uint32_t tree1_size
+// @field Unknown +0x16C uint32_t field_0x16C
+// @field Unknown +0x170 uint32_t field_0x170
+// @field Unknown +0x174 uint32_t field_0x174
+// @field Unknown +0x178 uint8_t field_0x178
+// @field Unknown +0x179 uint8_t field_0x179
+// @field Unknown +0x17A uint8_t field_0x17A
+// @field Unknown +0x17C uint32_t[3] array_0x17C
+// @field Unknown +0x188 uint32_t field_0x188
+// @field Unknown +0x18C uint32_t field_0x18C
+// @field Unknown +0x190 uint32_t field_0x190
+// @field Unknown +0x194 uint32_t field_0x194
+// @field Unknown +0x198 std::string[2] str_array_0x198
+// @field Unknown +0x1D4 uint32_t field_0x1D4
+// @field Unknown +0x1D8 uint32_t field_0x1D8
+// @field Unknown +0x1DC uint32_t field_0x1DC
+// @field Unknown +0x1E0 uint32_t field_0x1E0
+// @field Unknown +0x1E4 std::string str_0x1E4
+// @field Unknown +0x204 uint32_t field_0x204
+// @field Unknown +0x208 uint32_t field_0x208
+// @field Unknown +0x20C uint32_t field_0x20C
+// @field Unknown +0x210 float[6] floats_0x210
+// @field Unknown +0x228 uint32_t field_0x228
+// @field Unknown +0x22C uint32_t field_0x22C
+// @field Unknown +0x230 uint8_t field_0x230
+// @field Unknown +0x234 uint32_t field_0x234
+// @field Unknown +0x238 uint32_t field_0x238
+// @field Unknown +0x23C subobj subobj_0x23C
+// @field Unknown +0x288 float[3] floats_0x288
+// @field Unknown +0x294 uint32_t field_0x294
+// @field Unknown +0x298 uint32_t field_0x298
+// @field Unknown +0x29C float[9] floats_0x29C
+// @field Unknown +0x2C0 uint32_t field_0x2C0
+// @field Unknown +0x2C4 float[9] floats_0x2C4
+// @field Unknown +0x2E8 uint32_t field_0x2E8
+// @field Unknown +0x2F0 uint32_t tree2_head
+// @field Unknown +0x2F4 uint32_t tree2_size
+
+void* __thiscall fn_005EF180(void* self, const void* other) {
+    uint8_t* const s = static_cast<uint8_t*>(self);
+    const uint8_t* const o = static_cast<const uint8_t*>(other);
+
+    ext_0058F2F0(self, other);
+
+    lift_field<uint32_t>(s, 0x00) = 0x0096B1CCu;
+    lift_field<uint32_t>(s, 0x04) = 0x0096B184u;
+    lift_field<uint32_t>(s, 0x08) = 0x0096B144u;
+    lift_field<uint32_t>(s, 0x0C) = 0x0096B0F4u;
+    lift_field<uint32_t>(s, 0x150) = 0x0096B0DCu;
+    lift_field<uint32_t>(s, 0x154) = 0x0096B0D4u;
+    lift_field<uint32_t>(s, 0x158) = 0x0094B890u;
+
+    uint8_t* const tree1 = s + 0x15C;
+    void* const head1 = ext_004EBE30();
+    const uint32_t head1_addr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(head1));
+    lift_field<uint32_t>(tree1, 0x04) = head1_addr;
+    lift_field<uint8_t>(head1, 0x45) = 1;
+    lift_field<uint32_t>(head1, 0x04) = head1_addr;
+    lift_field<uint32_t>(head1, 0x00) = head1_addr;
+    lift_field<uint32_t>(head1, 0x08) = head1_addr;
+    lift_field<uint32_t>(tree1, 0x08) = 0;
+
+    lift_field<uint32_t>(s, 0x16C) = 0;
+    lift_field<uint32_t>(s, 0x170) = 0;
+    lift_field<uint32_t>(s, 0x174) = 0;
+    lift_field<uint8_t>(s, 0x178) = 1;
+    lift_field<uint8_t>(s, 0x179) = lift_field<uint8_t>(o, 0x179);
+    lift_field<uint8_t>(s, 0x17A) = 0;
+
+    ext_006A6C99(s + 0x17C, 4, 3, 0x005E0E60u, 0x00871860u);
+
+    lift_field<uint32_t>(s, 0x188) = 0;
+    lift_field<uint32_t>(s, 0x18C) = 0;
+    lift_field<uint32_t>(s, 0x190) = 0;
+    lift_field<uint32_t>(s, 0x194) = 0;
+
+    ext_006A6C99(s + 0x198, 0x1C, 2, mem_00924FE8, mem_00924FF4);
+
+    lift_field<uint32_t>(s, 0x1D4) = 0;
+    lift_field<uint32_t>(s, 0x1D8) = 0;
+    lift_field<uint32_t>(s, 0x1DC) = 0;
+    lift_field<uint32_t>(s, 0x1E0) = 0;
+
+    using StringCtorFn = void(__thiscall*)(void*);
+    reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE8))(s + 0x1E4);
+
+    lift_field<uint32_t>(s, 0x204) = 0;
+    lift_field<uint32_t>(s, 0x208) = 0;
+    lift_field<uint32_t>(s, 0x20C) = 0;
+
+    for (uint32_t i = 0; i < 6; ++i) {
+        lift_field<float>(s, 0x210 + i * 4) = lift_field<float>(o, 0x210 + i * 4);
+    }
+
+    lift_field<uint8_t>(s, 0x230) = 0;
+    lift_field<uint32_t>(s, 0x234) = 0;
+    lift_field<uint32_t>(s, 0x238) = 0;
+
+    ext_005B5BA0(s + 0x23C, o + 0x23C);
+
+    for (uint32_t i = 0; i < 3; ++i) {
+        lift_field<float>(s, 0x288 + i * 4) = 0.0f;
+    }
+    lift_field<uint32_t>(s, 0x294) = 0;
+    lift_field<uint32_t>(s, 0x298) = 0;
+
+    for (uint32_t i = 0; i < 9; ++i) {
+        lift_field<float>(s, 0x29C + i * 4) = 0.0f;
+    }
+    lift_field<uint32_t>(s, 0x2C0) = 0;
+
+    for (uint32_t i = 0; i < 9; ++i) {
+        lift_field<float>(s, 0x2C4 + i * 4) = 0.0f;
+    }
+    lift_field<uint32_t>(s, 0x2E8) = 0;
+
+    uint8_t* const tree2 = s + 0x2EC;
+    void* const head2 = ext_005E4DE0();
+    const uint32_t head2_addr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(head2));
+    lift_field<uint32_t>(tree2, 0x04) = head2_addr;
+    lift_field<uint8_t>(head2, 0x51) = 1;
+    lift_field<uint32_t>(head2, 0x04) = head2_addr;
+    lift_field<uint32_t>(head2, 0x00) = head2_addr;
+    lift_field<uint32_t>(head2, 0x08) = head2_addr;
+    lift_field<uint32_t>(tree2, 0x08) = 0;
+
+    lift_field<uint32_t>(s, 0x228) = 0;
+    lift_field<uint32_t>(s, 0x22C) = 0;
+
+    using VFunc104 = void(__thiscall*)(void*, const void*);
+    const uint32_t vtable_addr = lift_field<uint32_t>(s, 0x00);
+    const uint32_t vfunc_addr = lift_field<uint32_t>(reinterpret_cast<const void*>(static_cast<uintptr_t>(vtable_addr)), 0x104);
+    reinterpret_cast<VFunc104>(static_cast<uintptr_t>(vfunc_addr))(self, other);
+
+    return self;
+}
+} // namespace lift_005EF180
