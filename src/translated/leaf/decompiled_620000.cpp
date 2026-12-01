@@ -10469,3 +10469,109 @@ extern Vector72Iter* __thiscall sub_00621BF0(
     return ret_iter;
 }
 } // namespace lift_00621BF0
+
+// [0x006212A0]
+namespace lift_006212A0 {
+// @name Unknown::serializeEntries_006212A0
+// @class Unknown
+// @summary Creates child nodes for each string in the first string list, then for each entry in the second list emits its name string and (when set) its two double-valued children.
+// @field Unknown +0x04 char* strListBegin
+// @field Unknown +0x08 char* strListEnd
+// @field Unknown +0x14 char* entryListBegin
+// @field Unknown +0x18 char* entryListEnd
+// @field Unknown::Entry +0x00 char[0x1C] valueStr
+// @field Unknown::Entry +0x1C char[0x1C] nameStr
+// @field Unknown::Entry +0x38 double valueA
+// @field Unknown::Entry +0x40 double valueB
+
+void* __thiscall ext_006404E0(void* self, uint32_t key);
+void* __thiscall ext_00640110(void* self, uint32_t key);
+void __thiscall ext_0063F8D0(void* self);
+void __thiscall ext_00640270(void* self, void* name);
+void __cdecl ext_00640AD0(void* self, double value);
+
+extern uint32_t mem_00A9EDF4;
+extern uint32_t mem_00A9EFE8;
+extern uint32_t mem_00A9F268;
+extern uint32_t mem_00A9F168;
+extern uint32_t mem_00A9F154;
+extern uint32_t mem_00A9F5F8;
+extern uint32_t mem_00A9F630;
+extern uint32_t mem_00A9F238;
+extern uint32_t mem_00A9F78C;
+extern uint32_t mem_00A9FA8C;
+extern double mem_00993830;
+
+extern bool (__thiscall* mem_00924FEC)(const void* self);           // std::string::empty
+extern const char* (__thiscall* mem_00924FF0)(const void* self);    // std::string::c_str
+extern void (__thiscall* mem_00924FE4)(void* self, const char* s);  // std::string::basic_string(const char*)
+extern void (__thiscall* mem_00924FF4)(void* self);                 // std::string::~basic_string()
+extern void (__cdecl* mem_00925134)();                              // _invalid_parameter_noinfo
+
+void __thiscall fn_006212A0(void* self, void* arg0) {
+    char* base = static_cast<char*>(self);
+
+    void* root = ext_006404E0(arg0, mem_00A9EDF4);
+    void* owner = ext_006404E0(root, mem_00A9EFE8);
+
+    // Loop 1: for each string in the first list, create a child under owner,
+    // clear its owned objects, and assign a copy of the string.
+    char* strCur = lift_field<char*>(base, 0x04);
+    char* strEnd = lift_field<char*>(base, 0x08);
+    if (strCur > strEnd) {
+        mem_00925134();
+    }
+    for (; strCur != strEnd; strCur += 0x1C) {
+        if (!(strCur < strEnd)) {
+            mem_00925134();
+        }
+        void* child = ext_006404E0(owner, mem_00A9F268);
+        const char* s = mem_00924FF0(strCur);
+        ext_0063F8D0(child);
+        alignas(8) char tmp[0x1C];
+        mem_00924FE4(tmp, s);
+        ext_00640270(child, tmp);
+        mem_00924FF4(tmp);
+    }
+
+    // Loop 2: for each entry, build a node chain and assign its name; optionally
+    // assign its value string and/or its two double values.
+    void* list = ext_006404E0(root, mem_00A9F168);
+    char* entCur = lift_field<char*>(base, 0x14);
+    char* entEnd = lift_field<char*>(base, 0x18);
+    for (; entCur != entEnd; entCur += 0x48) {
+        if (!(entCur < entEnd)) {
+            mem_00925134();
+        }
+        void* c = ext_006404E0(list, mem_00A9F154);
+        void* d = ext_00640110(c, mem_00A9F5F8);
+        const char* nameS = mem_00924FF0(entCur + 0x1C);
+        ext_0063F8D0(d);
+        alignas(8) char nameTmp[0x1C];
+        mem_00924FE4(nameTmp, nameS);
+        ext_00640270(d, nameTmp);
+        mem_00924FF4(nameTmp);
+
+        if (!mem_00924FEC(entCur)) {
+            void* e = ext_00640110(root, mem_00A9F630);
+            const char* valS = mem_00924FF0(entCur);
+            ext_0063F8D0(e);
+            alignas(8) char valTmp[0x1C];
+            mem_00924FE4(valTmp, valS);
+            ext_00640270(e, valTmp);
+            mem_00924FF4(valTmp);
+        }
+
+        double valueA = lift_field<double>(entCur, 0x38);
+        double valueB = lift_field<double>(entCur, 0x40);
+        if (!(valueA == 1.0) || !(valueB == mem_00993830)) {
+            void* g = ext_006404E0(root, mem_00A9F238);
+            void* h = ext_00640110(g, mem_00A9F78C);
+            ext_00640AD0(h, valueB);
+
+            void* h2 = ext_00640110(g, mem_00A9FA8C);
+            ext_00640AD0(h2, valueA);
+        }
+    }
+}
+} // namespace lift_006212A0
