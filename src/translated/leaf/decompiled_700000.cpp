@@ -8290,3 +8290,91 @@ void* __thiscall fn_00706F10(void* self, void* out, uint8_t flag) {
     return out;
 }
 } // namespace lift_00706F10
+
+// [0x00706380] sub_00706380 (372 bytes)
+namespace lift_00706380 {
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762; allocates 0x4C bytes.)
+extern void* ext_006A5C62(size_t size);
+// Known callee 0x006B9D10: Unknown::InitAndReturnSelf (zero-inits fields, sets vtable, returns the same object.)
+extern void* ext_006B9D10(void* self);
+// Known callee 0x00705D70: Unknown::InitThenDispatchVirtual33 (calls ext_006B9960 on b, then tail-dispatches a's vslot 33 if a != null.)
+extern void ext_00705D70(void* a, void* b);
+// Known callee 0x00706B10: Unknown::resolveChainAndJoinName_00706B10 (resolves a chained entry and writes its name into out; returns out.)
+extern void* ext_00706B10(void* self, void* out);
+// Known callee 0x006E7460: sub_006E7460 (getter returning the pointer-sized field at +0x0.)
+extern void* ext_006E7460(void* self);
+// Known callee 0x00705B60: buildDelimitedString_00705B60 (concatenates up to three C strings with delimiters into out_str; returns out_str.)
+extern void* ext_00705B60(void* out_str, void* unused, const char* s1, const char* s2, const char* s3);
+// Known callee 0x006B9E60: Unknown::conditionalAllocAndCopy_006B9E60 (copies getter values from arg into self's allocator; returns self.)
+extern void* ext_006B9E60(void* self, void* arg);
+// Known callee 0x006B9D70: sub_006B9D70 (pure jump thunk forwarding to sub_006B9970; destroys an object.)
+extern void ext_006B9D70(void* self);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764; frees a block.)
+extern void ext_006A5C5C(void* p);
+extern int mem_00B5D268;
+
+// @name Unknown::rebuildCachedName_00706380
+// @class Unknown
+// @summary If the dirty flag at +0x64 is set, rebuilds the cached name object at +0x60 from vtable getters, clears the flag, and drops the cached object when its string is empty; then calls the getter on the cached object (or a global default).
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x60 void* cachedObject
+// @field Unknown +0x64 uint8_t dirtyFlag
+void fn_00706380(void* self) {
+    if (lift_field<uint8_t>(self, 0x64) != 0) {
+        // Lazily create the cached object.
+        if (lift_field<void*>(self, 0x60) == nullptr) {
+            void* mem = ext_006A5C62(0x4c);
+            void* created = (mem != nullptr) ? ext_006B9D10(mem) : nullptr;
+            lift_field<void*>(self, 0x60) = created;
+        }
+
+        // Scratch objects (0x4C bytes each, matching the allocation size).
+        alignas(8) unsigned char tmp1[0x4c];
+        alignas(8) unsigned char tmp2[0x4c];
+        alignas(8) unsigned char outStr[0x4c];
+
+        ext_006B9D10(tmp1);
+        ext_00705D70(self, tmp1);
+        void* out = ext_00706B10(self, tmp2);
+
+        void* vtbl = lift_field<void*>(self, 0);
+        auto vslot8c = reinterpret_cast<void* (*)(void*)>(lift_field<void*>(vtbl, 0x8c));
+        void* v1 = vslot8c(self);
+        void* v2 = ext_006E7460(out);
+
+        vtbl = lift_field<void*>(self, 0);
+        auto vslot28 = reinterpret_cast<void* (*)(void*)>(lift_field<void*>(vtbl, 0x28));
+        void* v3 = vslot28(self);
+        void* v4 = ext_006E7460(tmp1);
+
+        void* str = ext_00705B60(outStr, v4,
+                                 reinterpret_cast<const char*>(v3),
+                                 reinterpret_cast<const char*>(v2),
+                                 reinterpret_cast<const char*>(v1));
+        ext_006B9E60(lift_field<void*>(self, 0x60), str);
+
+        ext_006B9D70(outStr);
+        ext_006B9D70(tmp2);
+
+        // Clear the dirty flag and drop the cached object if its string is empty.
+        void* cached = lift_field<void*>(self, 0x60);
+        lift_field<uint8_t>(self, 0x64) = 0;
+        if (cached != nullptr &&
+            *reinterpret_cast<const char*>(ext_006E7460(cached)) == 0) {
+            ext_006B9D70(cached);
+            ext_006A5C5C(cached);
+            cached = nullptr;
+        }
+        lift_field<void*>(self, 0x60) = cached;
+
+        ext_006B9D70(tmp1);
+    }
+
+    // Final getter call on the cached object, or on the global default object.
+    void* target = lift_field<void*>(self, 0x60);
+    if (target == nullptr) {
+        target = reinterpret_cast<void*>(&mem_00B5D268);
+    }
+    ext_006E7460(target);
+}
+} // namespace lift_00706380
