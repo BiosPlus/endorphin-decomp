@@ -6121,3 +6121,168 @@ uint8_t __thiscall fn_006C19F0(
     return ext_00707A90(self, a1, a2, a3, a4, a5, a6, a7);
 }
 } // namespace lift_006C19F0
+
+// [0x006CCE40]
+namespace lift_006CCE40 {
+// @name Unknown::FindTimestampIndexWithWrap
+// @class Unknown
+// @summary Evaluates a fractional timestamp index with pre/post boundary clamping, looping, or ping-pong wrapping.
+// @field Unknown +0x24 int32_t count
+// @field Unknown +0x34 uint32_t preWrapCycles
+// @field Unknown +0x3C uint32_t postWrapCycles
+
+
+    void* __fastcall ext_006CA060(void* self, uint32_t /*unused*/, int32_t index);
+    int64_t* __fastcall ext_006C9F00(void* slot, uint32_t /*unused*/, int64_t* out);
+    int32_t __fastcall ext_006C9FA0(void* self);
+    int64_t* __fastcall ext_006DBE10(int64_t* self, uint32_t /*unused*/, int64_t* out, int64_t* b);
+    int64_t __stdcall ext_006A6F00(int64_t a, int64_t b);
+    int64_t* __fastcall ext_006DBDF0(int64_t* self, uint32_t /*unused*/, int64_t* out, int64_t* b);
+    double __fastcall ext_006CAEF0(void* self, uint32_t /*unused*/, int64_t target, int32_t* outIndex);
+    int32_t __fastcall ext_006DEEC0(void* self);
+    int64_t* __fastcall ext_006DBE60(int64_t* a, uint32_t /*unused*/, int64_t* out, int64_t* b);
+
+extern double __fastcall fn_006CCE40(void* self, uint32_t /*unused*/, int64_t target, int32_t* outIndex) {
+    int32_t count = lift_field<int32_t>(self, 0x24);
+    if (count == 0) {
+        return -1.0;
+    }
+
+    int64_t t0 = 0;
+    ext_006C9F00(ext_006CA060(self, 0, 0), 0, &t0);
+
+    if (target < t0) {
+        int32_t preMode = ext_006C9FA0(self);
+        if (preMode == 1) {
+            if (outIndex != nullptr) {
+                *outIndex = 0;
+            }
+            return 0.0;
+        }
+
+        int64_t tLast = 0;
+        ext_006C9F00(ext_006CA060(self, 0, count - 1), 0, &tLast);
+
+        int64_t span = 0;
+        ext_006DBE10(&tLast, 0, &span, &t0);
+
+        ext_006C9F00(ext_006CA060(self, 0, 0), 0, &t0);
+
+        int64_t preCycles = static_cast<int64_t>(lift_field<uint32_t>(self, 0x34));
+        double t0D = static_cast<double>(t0);
+        double spanD = static_cast<double>(span);
+        double limitD = t0D - static_cast<double>(preCycles) * spanD;
+
+        int64_t limitI = 0;
+        if (limitD < 0.0) {
+            int64_t k = static_cast<int64_t>((0.0 - limitD) / spanD) + 1;
+            limitI = ext_006A6F00(k, span) + t0;
+        } else {
+            limitI = static_cast<int64_t>(limitD);
+        }
+
+        if (limitI >= target) {
+            if (outIndex != nullptr) {
+                *outIndex = 0;
+            }
+            return 0.0;
+        }
+
+        double diffD = static_cast<double>(target) - t0D;
+        int32_t negN = -static_cast<int32_t>(diffD / spanD);
+        int64_t rem = static_cast<int64_t>(static_cast<double>(negN) * spanD + diffD);
+
+        if (preMode == 2) {
+            int64_t wrapped = 0;
+            int64_t tmp = 0;
+            ext_006DBDF0(&t0, 0, &tmp, &span);
+            ext_006DBDF0(&tmp, 0, &wrapped, &rem);
+            return ext_006CAEF0(self, 0, wrapped, outIndex);
+        } else if (preMode == 3) {
+            if ((negN % 2) != 0) {
+                int64_t wrapped = 0;
+                int64_t tmp = 0;
+                ext_006DBDF0(&t0, 0, &tmp, &span);
+                ext_006DBDF0(&tmp, 0, &wrapped, &rem);
+                return ext_006CAEF0(self, 0, wrapped, outIndex);
+            } else {
+                int64_t wrapped = 0;
+                ext_006DBE10(&t0, 0, &wrapped, &rem);
+                return ext_006CAEF0(self, 0, wrapped, outIndex);
+            }
+        }
+
+        return ext_006CAEF0(self, 0, target, outIndex);
+    }
+
+    int64_t tLast = 0;
+    ext_006C9F00(ext_006CA060(self, 0, count - 1), 0, &tLast);
+    if (target <= tLast) {
+        return ext_006CAEF0(self, 0, target, outIndex);
+    }
+
+    int32_t postMode = ext_006DEEC0(self);
+    if (postMode == 1) {
+        if (outIndex != nullptr) {
+            *outIndex = count - 1;
+        }
+        return static_cast<double>(count - 1);
+    }
+
+    int64_t span = 0;
+    ext_006DBE10(&tLast, 0, &span, &t0);
+    ext_006C9F00(ext_006CA060(self, 0, 0), 0, &t0);
+
+    int64_t tLast2 = 0;
+    ext_006C9F00(ext_006CA060(self, 0, count - 1), 0, &tLast2);
+
+    int64_t postCycles = static_cast<int64_t>(lift_field<uint32_t>(self, 0x3C));
+    double limitD = static_cast<double>(tLast2) + static_cast<double>(postCycles) * static_cast<double>(span);
+
+    int64_t limitI = 0;
+    if (limitD > 0.0) {
+        limitI = 0x7FFFFFFFFFFFFFFFLL;
+    } else {
+        limitI = static_cast<int64_t>(limitD);
+    }
+
+    if (limitI <= target) {
+        if (outIndex != nullptr) {
+            *outIndex = count - 1;
+        }
+        return static_cast<double>(count) - 1.0;
+    }
+
+    int64_t diffTarget = 0;
+    ext_006DBE10(&target, 0, &diffTarget, &t0);
+    int64_t n64 = 0;
+    ext_006DBE60(&diffTarget, 0, &n64, &span);
+    int32_t n = static_cast<int32_t>(n64);
+    int64_t nSpan = ext_006A6F00(static_cast<int64_t>(n), span);
+
+    int64_t rem = 0;
+    int64_t tmpDiff = 0;
+    ext_006DBE10(&target, 0, &tmpDiff, &t0);
+    ext_006DBE10(&tmpDiff, 0, &rem, &nSpan);
+
+    if (postMode == 2) {
+        int64_t wrapped = 0;
+        ext_006DBDF0(&t0, 0, &wrapped, &rem);
+        return ext_006CAEF0(self, 0, wrapped, outIndex);
+    } else if (postMode == 3) {
+        if ((n % 2) == 0) {
+            int64_t wrapped = 0;
+            int64_t tmp = 0;
+            ext_006DBDF0(&t0, 0, &tmp, &span);
+            ext_006DBE10(&tmp, 0, &wrapped, &rem);
+            return ext_006CAEF0(self, 0, wrapped, outIndex);
+        } else {
+            int64_t wrapped = 0;
+            ext_006DBDF0(&t0, 0, &wrapped, &rem);
+            return ext_006CAEF0(self, 0, wrapped, outIndex);
+        }
+    }
+
+    return ext_006CAEF0(self, 0, target, outIndex);
+}
+} // namespace lift_006CCE40
