@@ -11310,3 +11310,111 @@ void __thiscall fn_00676EC0(void* self, void* arg0, uintptr_t arg1_0, uintptr_t 
     ext_00493D90(arg1);
 }
 } // namespace lift_00676EC0
+
+// [0x00677460]
+namespace lift_00677460 {
+extern uint32_t mem_00925134;
+
+extern uint32_t ext_0067ADA0(void);
+extern void __thiscall ext_004AEE60(void* self);
+extern void* __thiscall ext_00661620(void* self);
+extern void* __thiscall ext_006764D0(void* self, uint32_t a0, uint32_t a1, uint32_t b0, uint32_t b1, void* target);
+extern void __thiscall ext_00493D90(void* self);
+extern void __thiscall ext_00676EC0(void* self, void* obj, uint32_t id0, uint32_t id1, void* treeRoot, void* out);
+
+// @name Unknown::rebuildDialogTree_00677460
+// @class Unknown
+// @summary Rebuilds the dialog tree on the owning thread by clearing the view, resolving each registered entry, and populating tree nodes.
+// @field Unknown +0x10 void* view
+// @field Unknown +0x14 uint8_t listHead
+// @field Unknown +0x20 uint32_t entriesVec
+// @field Unknown +0x24 uint32_t entriesBegin
+// @field Unknown +0x28 uint32_t entriesEnd
+// @field Unknown +0x6c uint32_t field_0x6c
+// @field Unknown +0x74 uint32_t ownerThreadId
+// @field Unknown +0x78 uint32_t savedState
+void __thiscall fn_00677460(void* self) {
+    if (lift_field<uint32_t>(self, 0x74) != ext_0067ADA0()) {
+        return;
+    }
+
+    void* view = lift_field<void*>(self, 0x10);
+    if (!view) {
+        return;
+    }
+
+    auto vtable = lift_field<void**>(view, 0);
+    reinterpret_cast<void(__thiscall*)(void*)>(vtable[2])(view);
+
+    view = lift_field<void*>(self, 0x10);
+    void* listHead = static_cast<uint8_t*>(self) + 0x14;
+    uint32_t savedState = lift_field<uint32_t>(self, 0x78);
+    vtable = lift_field<void**>(view, 0);
+    reinterpret_cast<void(__thiscall*)(void*, void*, uint32_t)>(vtable[4])(view, listHead, savedState);
+
+    ext_004AEE60(listHead);
+
+    view = lift_field<void*>(self, 0x10);
+    vtable = lift_field<void**>(view, 0);
+    reinterpret_cast<void(__thiscall*)(void*)>(vtable[1])(view);
+
+    lift_field<uint32_t>(self, 0x6c) = 0;
+
+    view = lift_field<void*>(self, 0x10);
+    vtable = lift_field<void**>(view, 0);
+    void* root = reinterpret_cast<void*(__thiscall*)(void*)>(vtable[6])(view);
+
+    view = lift_field<void*>(self, 0x10);
+    void* treeRoot = reinterpret_cast<void*(__thiscall*)(void*, void*)>(vtable[8])(view, root);
+
+    auto noinfo = reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134));
+    uint8_t* vec = static_cast<uint8_t*>(self) + 0x20;
+    uint32_t it = lift_field<uint32_t>(self, 0x24);
+    if (it > lift_field<uint32_t>(self, 0x28)) {
+        noinfo();
+    }
+
+    for (;;) {
+        uint32_t end = lift_field<uint32_t>(vec, 0x8);
+        if (lift_field<uint32_t>(vec, 0x4) > end) {
+            noinfo();
+        }
+        if (it == end) {
+            break;
+        }
+
+        alignas(8) uint8_t buf1[8] = {};
+        uint32_t* p1 = static_cast<uint32_t*>(ext_00661620(buf1));
+        if (it >= lift_field<uint32_t>(vec, 0x8)) {
+            noinfo();
+        }
+        uint32_t* pair = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(it));
+        void* resolved = ext_006764D0(self, p1[0], p1[1], pair[0], pair[1], nullptr);
+        ext_00493D90(buf1);
+
+        if (resolved != nullptr) {
+            alignas(8) uint8_t buf2[8] = {};
+            void* p2 = ext_00661620(buf2);
+            if (it >= lift_field<uint32_t>(vec, 0x8)) {
+                noinfo();
+            }
+            pair = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(it));
+            ext_00676EC0(self, resolved, pair[0], pair[1], treeRoot, p2);
+            ext_00493D90(buf2);
+        }
+
+        if (it >= lift_field<uint32_t>(vec, 0x8)) {
+            noinfo();
+        }
+        it += 8;
+    }
+
+    view = lift_field<void*>(self, 0x10);
+    vtable = lift_field<void**>(view, 0);
+    reinterpret_cast<void(__thiscall*)(void*)>(vtable[3])(view);
+
+    view = lift_field<void*>(self, 0x10);
+    vtable = lift_field<void**>(view, 0);
+    lift_field<uint32_t>(self, 0x78) = reinterpret_cast<uint32_t(__thiscall*)(void*)>(vtable[9])(view);
+}
+} // namespace lift_00677460
