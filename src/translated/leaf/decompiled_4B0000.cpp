@@ -6993,3 +6993,151 @@ void __thiscall fn_004B07E0(void* self, const void* a1, uint32_t a2, uint32_t a3
     }
 }
 } // namespace lift_004B07E0
+
+// [0x004BAC60]
+namespace lift_004BAC60 {
+// Callees (signatures from liftwork metadata / asm call sites).
+extern void __cdecl ext_0067EF60(void* self, float value, uint32_t name1, uint32_t name2);
+extern void __cdecl ext_0067F040(void* value, void* dst);
+extern void* __thiscall ext_00640390(void* self, uint32_t key, uint32_t flag);
+extern void* __thiscall ext_00640110(void* self, uint32_t key);
+extern void __cdecl ext_00640A50(void* xmlNode, int32_t value);
+extern void __cdecl ext_00640A80(void* xmlNode, uint32_t value);
+extern void __cdecl ext_00640BC0(void* self, float value);
+extern void* __thiscall ext_006404E0(void* self, const char* name);
+extern void __thiscall ext_0063F8D0(void* self);
+extern void __thiscall ext_00640270(void* self, void* strObj);
+extern void __cdecl ext_004BA7A0(void* a, void* b, uint32_t c, uint32_t d, uint32_t e);
+extern void __cdecl ext_004BA860(void* a, void* b, uint32_t c, uint32_t d, uint32_t e);
+
+// Data constants (keys and names).
+extern uint32_t mem_00A9F8A8;
+extern uint32_t mem_00A9F4CC;
+extern uint32_t mem_00A9F980;
+extern uint32_t mem_00A9F4E4;
+extern uint32_t mem_00A9EF7C;
+extern uint32_t mem_00A9F290;
+extern uint32_t mem_00A9F3D4;
+extern uint32_t mem_00A9F9B0;
+extern uint32_t mem_00A9F608;
+extern uint32_t mem_00A9F194;
+extern uint32_t mem_00A9F234;
+extern uint32_t mem_00A9F84C;
+extern uint32_t mem_00A9F600;
+extern uint32_t mem_00A9FA80;
+extern uint32_t mem_00A9FA84;
+extern uint32_t mem_00A9F078;
+extern uint32_t mem_00A9F084;
+extern uint32_t mem_00A9F06C;
+extern uint32_t mem_00A9F838;
+extern uint32_t mem_00A9F070;
+extern uint32_t mem_00A9F074;
+extern uint32_t mem_00A9F07C;
+extern uint32_t mem_00A9F080;
+
+// MSVC import slots (IAT): called indirectly, as the original does via `call [slot]`.
+extern uint32_t mem_00924FE4; // std::string::basic_string(const char*)
+extern uint32_t mem_00924FF0; // std::string::c_str
+extern uint32_t mem_00924FF4; // std::string::~basic_string
+extern uint32_t mem_00925134; // _invalid_parameter_noinfo
+
+using c_str_fn_t = const char* (__thiscall*)(void* self);
+using str_ctor_fn_t = void(__thiscall*)(void* self, const char* s);
+using str_dtor_fn_t = void(__thiscall*)(void* self);
+using invalid_param_fn_t = void(__cdecl*)();
+
+// Bounds guard equivalent to the original `jbe/jb ok; call [925134]` pattern.
+static inline void check_iter(bool ok) {
+    if (!ok) {
+        reinterpret_cast<invalid_param_fn_t>(static_cast<uintptr_t>(mem_00925134))();
+    }
+}
+
+// @name Unknown::saveToXML_004BAC60
+// @class Unknown
+// @summary Serializes this object's float, int, and bool fields plus a string vector into child nodes under xmlNode.
+// @field Unknown +0x04 uint8_t field_0x04
+// @field Unknown +0x10 uint8_t field_0x10
+// @field Unknown +0x1C float field_0x1C
+// @field Unknown +0x20 float field_0x20
+// @field Unknown +0x28 int32_t field_0x28
+// @field Unknown +0x2C int32_t field_0x2C
+// @field Unknown +0x30 int32_t field_0x30
+// @field Unknown +0x34 int32_t field_0x34
+// @field Unknown +0x38 int32_t field_0x38
+// @field Unknown +0x3C int32_t field_0x3C
+// @field Unknown +0x40 uint8_t field_0x40
+// @field Unknown +0x41 uint8_t field_0x41
+// @field Unknown +0x44 float field_0x44
+// @field Unknown +0x48 float field_0x48
+// @field Unknown +0x4C int32_t field_0x4C
+// @field Unknown +0x54 uint8_t* field_0x54
+// @field Unknown +0x58 uint8_t* field_0x58
+// @field Unknown +0x60 uint8_t field_0x60
+// @field Unknown +0x70 uint8_t field_0x70
+// @field Unknown +0x83 uint8_t field_0x83
+void* __thiscall fn_004BAC60(void* self, void* xmlNode) {
+    uint8_t* const base = static_cast<uint8_t*>(self);
+
+    // Float children (name1/name2 are stack-passed keys).
+    ext_0067EF60(xmlNode, lift_field<float>(self, 0x1C), mem_00A9F4CC, mem_00A9F8A8);
+    ext_0067EF60(xmlNode, lift_field<float>(self, 0x20), mem_00A9F4E4, mem_00A9F980);
+
+    ext_0067F040(ext_00640390(xmlNode, mem_00A9EF7C, 0), base + 0x04);
+    ext_0067F040(ext_00640390(xmlNode, mem_00A9F290, 0), base + 0x10);
+
+    void* const node = ext_00640390(xmlNode, mem_00A9F3D4, 0);
+    ext_00640A50(ext_00640110(node, mem_00A9F9B0), lift_field<int32_t>(self, 0x28));
+    ext_00640A50(ext_00640110(node, mem_00A9F608), lift_field<int32_t>(self, 0x2C));
+
+    if (lift_field<uint8_t>(self, 0x40) != 0) {
+        void* const n = ext_00640390(xmlNode, mem_00A9F194, 0);
+        ext_00640A50(ext_00640110(n, mem_00A9F9B0), lift_field<int32_t>(self, 0x38));
+        ext_00640A50(ext_00640110(n, mem_00A9F608), lift_field<int32_t>(self, 0x3C));
+    }
+    if (lift_field<uint8_t>(self, 0x41) != 0) {
+        void* const n = ext_00640390(xmlNode, mem_00A9F234, 0);
+        ext_00640A50(ext_00640110(n, mem_00A9F9B0), lift_field<int32_t>(self, 0x30));
+        ext_00640A50(ext_00640110(n, mem_00A9F608), lift_field<int32_t>(self, 0x34));
+    }
+
+    ext_00640A50(ext_00640110(xmlNode, mem_00A9F84C), lift_field<int32_t>(self, 0x4C));
+    ext_00640A80(ext_00640110(xmlNode, mem_00A9F600), lift_field<uint8_t>(self, 0x83));
+    ext_00640BC0(ext_00640110(xmlNode, mem_00A9FA80), lift_field<float>(self, 0x44));
+    ext_00640BC0(ext_00640110(xmlNode, mem_00A9FA84), lift_field<float>(self, 0x48));
+
+    void* const res078 = ext_00640390(xmlNode, mem_00A9F078, 0);
+
+    // Iterate the string vector at +0x54 (begin) .. +0x58 (end); elements are 0x1C-byte
+    // MSVC std::string objects, so the stride is byte-based.
+    check_iter(lift_field<uint8_t*>(self, 0x54) <= lift_field<uint8_t*>(self, 0x58));
+    uint8_t* cur = lift_field<uint8_t*>(self, 0x54);
+    for (;;) {
+        uint8_t* const end = lift_field<uint8_t*>(self, 0x58);
+        if (cur == end) {
+            break;
+        }
+        check_iter(cur < end);
+
+        void* const r1 = ext_00640390(res078, mem_00A9F084, 0);
+        void* const child = ext_006404E0(r1, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F06C)));
+        void* const obj = ext_00640110(child, mem_00A9F838);
+
+        const char* const s = reinterpret_cast<c_str_fn_t>(static_cast<uintptr_t>(mem_00924FF0))(cur);
+        ext_0063F8D0(obj);
+
+        alignas(8) uint8_t tmp[0x1C];
+        reinterpret_cast<str_ctor_fn_t>(static_cast<uintptr_t>(mem_00924FE4))(tmp, s);
+        ext_00640270(obj, tmp);
+        reinterpret_cast<str_dtor_fn_t>(static_cast<uintptr_t>(mem_00924FF4))(tmp);
+
+        check_iter(cur < lift_field<uint8_t*>(self, 0x58));
+        cur += 0x1C;
+    }
+
+    ext_004BA7A0(base + 0x60, res078, mem_00A9F074, mem_00A9F070, 0);
+    ext_004BA860(base + 0x70, res078, mem_00A9F080, mem_00A9F07C, 0);
+
+    return xmlNode;
+}
+} // namespace lift_004BAC60
