@@ -7245,3 +7245,29 @@ void* __thiscall fn_007131E0(void* self, DWORD arg) {
     return self;
 }
 } // namespace lift_007131E0
+
+// [0x00713F70] sub_00713F70 (160 bytes)
+namespace lift_00713F70 {
+extern void ext_007131E0(uint32_t arg);
+extern void ext_00713FB0();
+extern void ext_006A6C87();
+extern void ext_00714060();
+extern uint32_t mem_00AAC08C;
+
+// @name Unknown::initObject_00713F70
+// @class Unknown
+// @summary Initializes object: runs ext_007131E0 on the stack arg, sets vtable to 0x996140, stores global mem_00AAC08C at +0x10, returns self.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x10 uint32_t field_0x10
+void* fn_00713F70(void* self, uint32_t arg) {
+    ext_007131E0(arg);
+    // Metadata-only references: these callees belong to neighbouring entry points
+    // (0x713FB0/0x713FC0/0x714060), not to this function. Address-only, no call emitted.
+    (void)&ext_00713FB0;
+    (void)&ext_006A6C87;
+    (void)&ext_00714060;
+    lift_field<uint32_t>(self, 0x00) = 0x996140u;
+    lift_field<uint32_t>(self, 0x10) = mem_00AAC08C;
+    return self;
+}
+} // namespace lift_00713F70
