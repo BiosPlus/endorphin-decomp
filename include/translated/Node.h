@@ -24,7 +24,7 @@ struct Node_Fields {
     // +0x0   void*                    parent  (evidence: 0x007C6DE0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    target  (evidence: 0x006E68B0) // CONFLICT: multiple definitions at +0x0
     // +0x0   float                    threshold  (evidence: 0x00567910) // CONFLICT: multiple definitions at +0x0
-    // +0x0   uint32_t                 vtable  (evidence: 0x0056BC30, 0x006FA230) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 vtable  (evidence: 0x0056BC30, 0x006FA230, 0x007056E0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    vtable  (evidence: 0x006FA300) // CONFLICT: multiple definitions at +0x0
     // +0x0   void**                   vtable  (evidence: 0x00586240, 0x005862A0, 0x006C27E0, 0x006DE7C0, 0x00712910) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 vtable0  (evidence: 0x00587FD0) // CONFLICT: multiple definitions at +0x0
@@ -227,7 +227,7 @@ struct Node_Fields {
     // +0x84  uint32_t                 children_end  (evidence: 0x004461B0) // CONFLICT: multiple definitions at +0x84
     // +0x84  uint32_t*                children_end  (evidence: 0x004464D0, 0x004465F0, 0x00586300) // CONFLICT: multiple definitions at +0x84
     // +0x84  void**                   children_end  (evidence: 0x004462D0, 0x00446560, 0x00446680, 0x0045C2D0, 0x00586240) // CONFLICT: multiple definitions at +0x84
-    // +0x84  uint32_t                 field_0x84  (evidence: 0x00586B60, 0x00587FD0) // CONFLICT: multiple definitions at +0x84
+    // +0x84  uint32_t                 field_0x84  (evidence: 0x00586B60, 0x00587FD0, 0x007056E0) // CONFLICT: multiple definitions at +0x84
     // +0x84  void**                   field_0x84  (evidence: 0x005881D0) // CONFLICT: multiple definitions at +0x84
     // +0x84  void**                   vec_end  (evidence: 0x00446430) // CONFLICT: multiple definitions at +0x84
     // +0x88  uint32_t                 field_0x88  (evidence: 0x00587FD0)

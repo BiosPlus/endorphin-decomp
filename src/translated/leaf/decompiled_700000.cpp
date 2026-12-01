@@ -10429,3 +10429,45 @@ extern uint8_t __fastcall fn_007098D0(
     return 1;
 }
 } // namespace lift_007098D0
+
+// [0x007056E0]
+namespace lift_007056E0 {
+extern void __thiscall ext_00711CF0(void* self, uint32_t mask, uint8_t flag);
+extern void __thiscall ext_007057B0(void* self);
+extern void __thiscall ext_006FA300(void* self);
+
+extern uint32_t mem_00B5EB80;
+
+typedef void(__thiscall* VtableFnBC)(void* self, uint32_t value);
+typedef void(__thiscall* VtableFnA4)(void* self, uint32_t a1, uint32_t a2, uint32_t a3, int32_t a4);
+typedef void(__thiscall* VtableFn0)(void* self);
+
+// @name Node::resetAndCleanup_007056E0
+// @class Node
+// @summary Sets flag bit 0x8 at +0x78, invokes vtable slots 0xBC, 0xA4, 0x78, and 0x74, then releases child and cleans up node entries.
+// @field Node +0x00 uint32_t vtable
+// @field Node +0x84 uint32_t field_0x84
+void __thiscall fn_007056E0(void* self) {
+    ext_00711CF0(self, 8, 1);
+
+    uint32_t field84 = lift_field<uint32_t>(self, 0x84) & ~1u;
+    void* vtbl = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x00)));
+    auto fnBC = reinterpret_cast<VtableFnBC>(static_cast<uintptr_t>(lift_field<uint32_t>(vtbl, 0xBC)));
+    fnBC(self, field84);
+
+    vtbl = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x00)));
+    auto fnA4 = reinterpret_cast<VtableFnA4>(static_cast<uintptr_t>(lift_field<uint32_t>(vtbl, 0xA4)));
+    fnA4(self, 1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00B5EB80)), 0, -1);
+
+    vtbl = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x00)));
+    auto fn78 = reinterpret_cast<VtableFn0>(static_cast<uintptr_t>(lift_field<uint32_t>(vtbl, 0x78)));
+    fn78(self);
+
+    vtbl = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x00)));
+    auto fn74 = reinterpret_cast<VtableFn0>(static_cast<uintptr_t>(lift_field<uint32_t>(vtbl, 0x74)));
+    fn74(self);
+
+    ext_007057B0(self);
+    ext_006FA300(self);
+}
+} // namespace lift_007056E0
