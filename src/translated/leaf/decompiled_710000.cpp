@@ -7778,3 +7778,71 @@ void fn_00716BA0(void* self, const void* angles) {
     // 716EE6 mov esp,ebp ; 716EE8 pop ebp ; 716EE9 ret 4
 }
 } // namespace lift_00716BA0
+
+// [0x0071FD60]
+namespace lift_0071FD60 {
+// Known callee 0x006C4A90: sub_006C4A90 (112B)
+extern void __cdecl ext_006C4A90(void* buf);
+// Known callee 0x006C4340: eulerDegreesToMatrix34 (Converts X, Y, Z Euler angles in degrees into a 3x4 double rotation matrix)
+extern void __cdecl ext_006C4340(void* out, double angleX, double angleY, double angleZ);
+// Known callee 0x006C8200: Mat33d::mul (out = b * a, 3x3 double matrices with 32-byte row stride)
+extern void __cdecl ext_006C8200(double* out, const double* a, const double* b);
+// Known callee 0x006A73BA: thunk_MSVCR80__CIasin (IAT jump thunk forwarding to MSVCR80!_CIasin.)
+// The original passes/returns the value on the x87 stack (ST0); modeled here as double in/out.
+extern double ext_006A73BA(double x);
+extern const double mem_00993800;  // 0.999999
+extern const double mem_009937F8;  // 180/pi
+extern const double mem_00993C70;  // -90
+extern const double mem_009937F0;  // -0.999999
+extern const double mem_00993C68;  // 90
+extern const double mem_009937E8;  // -180/pi
+
+// @name composeEulerAnglesDegrees
+// @summary Builds rotation matrices from two Euler-angle triples (degrees), multiplies them, and extracts a 3-vector of Euler angles (degrees) from the product's 3x3 part.
+void fn_0071FD60(void* unused, double* out, const double* a, const double* b) {
+    (void)unused;
+
+    // Matrix A: 3x4 double matrix (32-byte row stride = 4 doubles), built in a 112-byte scratch buffer.
+    double scratchA[14] = {};
+    ext_006C4A90(scratchA);
+    double* ma = scratchA;
+    ext_006C4340(ma, a[0], a[1], a[2]);
+
+    // Matrix B: 4x4 identity, rows 0..2 overwritten by the Euler-to-matrix conversion.
+    double mb[16] = {1, 0, 0, 0,
+                     0, 1, 0, 0,
+                     0, 0, 1, 0,
+                     0, 0, 0, 1};
+    ext_006C4340(mb, b[0], b[1], b[2]);
+
+    // Product 3x3 (stride 4 doubles): m3 = mb * ma.
+    double m3[12] = {};
+    ext_006C8200(m3, ma, mb);
+
+    const double rad2deg = mem_009937F8;
+    const double m02 = m3[2];
+    double r0;
+    double r1;
+    double r2;
+
+    if (m02 >= mem_00993800) {
+        // Gimbal case: m02 ~ +1.
+        r0 = std::atan2(-m3[9], -m3[8]) * rad2deg;
+        r1 = mem_00993C70;
+        r2 = 0.0;
+    } else if (m02 <= mem_009937F0) {
+        // Gimbal case: m02 ~ -1.
+        r0 = std::atan2(m3[4], m3[5]) * rad2deg;
+        r1 = mem_00993C68;
+        r2 = 0.0;
+    } else {
+        r0 = std::atan2(m3[6], m3[10]) * rad2deg;
+        r1 = ext_006A73BA(m02) * mem_009937E8;
+        r2 = std::atan2(m3[1], m3[0]) * rad2deg;
+    }
+
+    out[0] = r0;
+    out[1] = r1;
+    out[2] = r2;
+}
+} // namespace lift_0071FD60
