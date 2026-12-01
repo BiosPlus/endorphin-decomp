@@ -1495,3 +1495,56 @@ uint8_t fn_0075D2E0(void* self, void* node) {
     return 1;
 }
 } // namespace lift_0075D2E0
+
+// [0x0075F4A0] sub_0075F4A0 (224 bytes)
+namespace lift_0075F4A0 {
+extern void ext_007275F0(void* self, const void* str);
+extern void ext_007279A0(void* self, const void* str);
+extern void ext_007283B0(void* self);
+extern void ext_00727C80(void* self, int32_t val);
+extern int64_t ext_006E9AE0(void* self);
+
+// String constants referenced by the original asm.
+extern const char mem_00AAEB1C[];
+extern const char mem_00AAEB14[];
+extern const char mem_00AACD0C[];
+extern const char mem_00AA8E74[];
+extern const char mem_00AA873C[];
+extern const char mem_00AAD450[];
+extern const char mem_00AACD68[];
+
+// @name Unknown::emitMixedRecords_0075F4A0
+// @class Unknown
+// @summary Emits five string records and three int32 records through the subobject at this+0xAC+4, each followed by a conditional refresh; the middle int record uses the value derived from the stack argument; returns true.
+// @field Unknown +0xAC void* subobject
+bool fn_0075F4A0(void* self, void* arg) {
+    void* target = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    ext_007275F0(target, mem_00AAEB1C);
+    ext_007279A0(target, mem_00AAEB14);
+    ext_007283B0(target);
+
+    target = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    ext_007275F0(target, mem_00AACD0C);
+    ext_00727C80(target, 0x64);
+    ext_007283B0(target);
+
+    target = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    ext_007275F0(target, mem_00AA8E74);
+    ext_007279A0(target, mem_00AA873C);
+    ext_007283B0(target);
+
+    int32_t derived = static_cast<int32_t>(ext_006E9AE0(arg));
+
+    target = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    ext_007275F0(target, mem_00AAD450);
+    ext_00727C80(target, derived);
+    ext_007283B0(target);
+
+    target = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    ext_007275F0(target, mem_00AACD68);
+    ext_00727C80(target, 0x64);
+    ext_007283B0(target);
+
+    return true;
+}
+} // namespace lift_0075F4A0
