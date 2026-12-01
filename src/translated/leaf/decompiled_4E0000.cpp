@@ -6799,3 +6799,74 @@ void __thiscall fn_004E31D0(void* self, void* /*unused*/, uint32_t where, uint32
     }
 }
 } // namespace lift_004E31D0
+
+// [0x004ED7D0] sub_004ED7D0 (237 bytes)
+namespace lift_004ED7D0 {
+extern void ext_004E31D0(void* self, void* unused, uint32_t where, uint32_t count, const uint32_t* val);
+extern void ext_00490960(void* self, void* out, uint32_t first, uint32_t dest, uint32_t check, uint32_t last);
+extern uint32_t mem_00925134;  // IAT slot for MSVCR80!_invalid_parameter_noinfo
+
+struct Vec8Val {
+    uint32_t words[2];
+};
+
+// @name Vector8::resize
+// @class Vector8
+// @summary Resizes a vector of 8-byte elements to count: grows by count-size via ext_004E31D0 when count > size, erases [begin+count*8, end) via ext_00490960 when count < size, no-op when count == size or empty; forwards val.words[1] (if nonzero) to a virtual method at vtable slot 30.
+// @field Vector8 +0x04 uint8_t* begin
+// @field Vector8 +0x08 uint8_t* end
+void fn_004ED7D0(void* self, uint32_t count, Vec8Val val) {
+    // Calls through the IAT slot for _invalid_parameter_noinfo; the original
+    // asm continues execution after each such call, so we do the same.
+    auto invalid_parameter = []() {
+        reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+    };
+
+    uint8_t* const begin = lift_field<uint8_t*>(self, 0x04);
+    uint8_t* const end   = lift_field<uint8_t*>(self, 0x08);
+
+    const uintptr_t begin_v = reinterpret_cast<uintptr_t>(begin);
+    const uintptr_t end_v   = reinterpret_cast<uintptr_t>(end);
+
+    const uint32_t size = (begin != nullptr)
+        ? static_cast<uint32_t>(static_cast<int32_t>(end_v - begin_v) >> 3)
+        : 0u;
+
+    if (size < count) {
+        // Grow path: count > size.
+        if (begin_v > end_v) {
+            invalid_parameter();
+        }
+        ext_004E31D0(self, nullptr, static_cast<uint32_t>(end_v), count - size, &val.words[0]);
+    } else if (begin != nullptr && count < size) {
+        // Shrink path: count < size, buffer non-empty.
+        if (begin_v > end_v) {
+            invalid_parameter();
+        }
+        if (begin_v > end_v) {
+            invalid_parameter();
+        }
+
+        const uintptr_t newpos_v = begin_v + static_cast<uintptr_t>(count) * 8u;
+        if (newpos_v > end_v || newpos_v < begin_v) {
+            invalid_parameter();
+        }
+
+        uint32_t out_iter[2] = {0u, 0u};
+        ext_00490960(self, out_iter,
+                     static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)),
+                     static_cast<uint32_t>(newpos_v),
+                     static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)),
+                     static_cast<uint32_t>(end_v));
+    }
+
+    // Common exit: if val.words[1] is nonzero, it is an object; call its
+    // virtual method at vtable slot 30 (offset 0x78) with an out pointer.
+    if (val.words[1] != 0) {
+        void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(val.words[1]));
+        void** vtbl = *static_cast<void***>(obj);
+        uint32_t out_result = 0u;
+        reinterpret_cast<void (__thiscall*)(void*, uint32_t*)>(vtbl[30])(obj, &out_result);
+    }
+}
+} // namespace lift_004ED7D0

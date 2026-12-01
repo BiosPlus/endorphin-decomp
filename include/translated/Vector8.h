@@ -10,11 +10,13 @@ namespace lifted_layout {
 struct Vector8_Fields {
     // +0x4   uint32_t                 _Myfirst  (evidence: 0x004AF060, 0x004E31D0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 begin  (evidence: 0x004ECA40, 0x0067A670, 0x0067F910) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t*                 begin  (evidence: 0x004ED7D0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 field_0x04  (evidence: 0x00503D30) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t*                 field_0x04  (evidence: 0x004F0E70) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t*                 first  (evidence: 0x004E3D30) // CONFLICT: multiple definitions at +0x4
     // +0x8   uint32_t                 _Mylast  (evidence: 0x004AF060, 0x004E31D0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 end  (evidence: 0x004ECA40, 0x0067A670, 0x0067F910) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint8_t*                 end  (evidence: 0x004ED7D0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 field_0x08  (evidence: 0x00503D30) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t*                 field_0x08  (evidence: 0x004F0E70) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t*                 last  (evidence: 0x004E3D30) // CONFLICT: multiple definitions at +0x8
