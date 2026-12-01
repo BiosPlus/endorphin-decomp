@@ -9231,3 +9231,132 @@ void __thiscall fn_00483B10(void* self, void* arg) {
     ext_00436F30(scratch38);
 }
 } // namespace lift_00483B10
+
+// [0x0048CF10]
+namespace lift_0048CF10 {
+extern void* ext_0051CD30(void* self, const void* src);
+extern void ext_00405FB0(void* self);
+extern int32_t ext_00504990(void* self);
+extern void* ext_00486EA0(uint32_t count);
+extern uint8_t* ext_0048CAE0(uint8_t* src, uint8_t* src_end, uint8_t* dst, void* ctx);
+extern uint8_t* ext_0048CC30(uint8_t* base, uint32_t index, const void* arg2);
+extern void ext_0048CB80(uint8_t* first, uint8_t* last);
+extern void ext_0048CCA0(void* self, int edx_unused, int a1, int a2);
+extern void ext_006A5C5C(void* buffer);
+extern uint8_t* ext_0048CDB0(void* self, const uint8_t* first, const uint8_t* last, uint8_t* out);
+extern uint32_t ext_0048C8A0(void* self, const void* other);
+extern uint32_t ext_0048CC70(uint8_t* begin, uint8_t* end, uint8_t* value);
+extern void ext_00519CE0(void* ecx);
+
+constexpr std::ptrdiff_t kElemSize = 0x68;
+constexpr uint32_t kRecordSize = 0x64;
+constexpr uint32_t kMaxElements = 0x2762762;
+
+// Temporary element built from *value: key at +0x00, record at +0x04 (ebp-0x84 / ebp-0x80).
+struct TempElement {
+    uint32_t key;
+    uint8_t rec[kRecordSize];
+};
+
+// (last - first) / 0x68 as an element count; 0 when first is null.
+static uint32_t elemsIn(const uint8_t* first, const uint8_t* last) {
+    if (first == nullptr) {
+        return 0;
+    }
+    return static_cast<uint32_t>((last - first) / kElemSize);
+}
+
+// Assigns the prototype element to every slot in [first, last).
+static void fillElems(uint8_t* first, uint8_t* last, const TempElement& proto) {
+    for (uint8_t* p = first; p != last; p += kElemSize) {
+        *reinterpret_cast<uint32_t*>(p) = proto.key;
+        ext_0048C8A0(p + 4, proto.rec);
+    }
+}
+
+// @name UnknownElement vector insert-n (InsertCountCopies)
+// @class UnknownElement
+// @summary Inserts count copies of a 0x68-byte {key, record} element at pos in the vector at self (begin +0x04, end +0x08, capacity end +0x0C); grows the buffer when needed and throws on overflow.
+// @field UnknownElement +0x04 uint8_t* field_0x04
+// @field UnknownElement +0x08 uint8_t* field_0x08
+// @field UnknownElement +0x0C uint8_t* field_0x0c
+void fn_0048CF10(void* self, void* unused_arg, void* pos_raw, uint32_t count, const void* value_raw) {
+    (void)unused_arg;
+    uint8_t* const pos = static_cast<uint8_t*>(pos_raw);
+    const auto* value = static_cast<const uint8_t*>(value_raw);
+
+    TempElement tmp{};
+    tmp.key = *reinterpret_cast<const uint32_t*>(value);
+    ext_0051CD30(tmp.rec, value + 4);
+
+    if (count == 0) {
+        ext_00519CE0(tmp.rec);
+        return;
+    }
+
+    uint8_t*& begin = lift_field<uint8_t*>(self, 0x04);
+    uint8_t*& end = lift_field<uint8_t*>(self, 0x08);
+    uint8_t*& capEnd = lift_field<uint8_t*>(self, 0x0C);
+
+    const uint32_t oldCap = elemsIn(begin, capEnd);
+    const uint32_t oldSize = elemsIn(begin, end);
+    if (kMaxElements - oldSize < count) {
+        ext_00405FB0(self);
+    }
+    const uint32_t needed = oldSize + count;
+
+    if (oldCap >= needed) {
+        // In-place insert: enough capacity.
+        uint8_t* const oldEnd = end;
+        const uint32_t elemsAfter = elemsIn(pos, oldEnd);
+        const std::ptrdiff_t shift = static_cast<std::ptrdiff_t>(count) * kElemSize;
+        if (elemsAfter >= count) {
+            uint8_t* const tailStart = oldEnd - shift;
+            end = ext_0048CDB0(self, tailStart, oldEnd, oldEnd);
+            ext_0048CC70(pos, tailStart, oldEnd);
+            fillElems(pos, pos + shift, tmp);
+        } else {
+            ext_0048CDB0(self, pos, oldEnd, pos + shift);
+            ext_0048CC30(oldEnd, count - elemsAfter, &tmp);
+            end += shift;
+            fillElems(pos, oldEnd, tmp);
+        }
+        ext_00519CE0(tmp.rec);
+        return;
+    }
+
+    // Growth path: new capacity = cap * 1.5 (or 0 on overflow), at least needed.
+    uint32_t newCap = 0;
+    if (kMaxElements - oldCap / 2 >= oldCap) {
+        newCap = oldCap + oldCap / 2;
+    }
+    if (newCap < needed) {
+        newCap = static_cast<uint32_t>(ext_00504990(self)) + count;
+    }
+
+    uint8_t* const newBuf = static_cast<uint8_t*>(ext_00486EA0(newCap));
+    uint8_t* cursor = newBuf;
+    try {
+        cursor = ext_0048CAE0(begin, pos, newBuf, self);
+        cursor = ext_0048CC30(cursor, count, &tmp);
+        ext_0048CAE0(pos, end, cursor, self);
+    } catch (...) {
+        ext_0048CCA0(self, 0,
+                     static_cast<int>(reinterpret_cast<uintptr_t>(newBuf)),
+                     static_cast<int>(reinterpret_cast<uintptr_t>(cursor)));
+        ext_006A5C5C(newBuf);
+        ext_00519CE0(tmp.rec);
+        throw;
+    }
+
+    const uint32_t total = count + oldSize;
+    if (begin != nullptr) {
+        ext_0048CB80(begin, end);
+        ext_006A5C5C(begin);
+    }
+    begin = newBuf;
+    end = newBuf + static_cast<std::ptrdiff_t>(total) * kElemSize;
+    capEnd = newBuf + static_cast<std::ptrdiff_t>(newCap) * kElemSize;
+    ext_00519CE0(tmp.rec);
+}
+} // namespace lift_0048CF10

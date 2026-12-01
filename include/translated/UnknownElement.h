@@ -8,6 +8,9 @@
 // Recovered field layout for UnknownElement:
 namespace lifted_layout {
 struct UnknownElement_Fields {
+    // +0x4   uint8_t*                 field_0x04  (evidence: 0x0048CF10)
+    // +0x8   uint8_t*                 field_0x08  (evidence: 0x0048CF10)
+    // +0xC   uint8_t*                 field_0x0c  (evidence: 0x0048CF10)
     // +0x34  uint32_t                 field_0x34  (evidence: 0x0048CB80)
     // +0x38  uint32_t                 field_0x38  (evidence: 0x0048CB80)
     // +0x3C  uint32_t                 field_0x3C  (evidence: 0x0048CB80)
