@@ -12,8 +12,10 @@ struct Context_Fields {
     // +0x0   uint8_t                  mode  (evidence: 0x0078B320) // CONFLICT: multiple definitions at +0x0
     // +0x4   int32_t                  alignedBits  (evidence: 0x0078B320) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 field_0x04  (evidence: 0x007F82D0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   int32_t                  multiThreaded  (evidence: 0x007D8F60) // CONFLICT: multiple definitions at +0x4
     // +0x4   int32_t                  useDither  (evidence: 0x007BD030) // CONFLICT: multiple definitions at +0x4
-    // +0x8   char[64]                 keyHexCopy  (evidence: 0x0078B320)
+    // +0x8   char[64]                 keyHexCopy  (evidence: 0x0078B320) // CONFLICT: multiple definitions at +0x8
+    // +0x8   int32_t                  threadCount  (evidence: 0x007D8F60) // CONFLICT: multiple definitions at +0x8
     // +0xC   uint32_t                 flags  (evidence: 0x007994D0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t*                outBuffer  (evidence: 0x007BD030) // CONFLICT: multiple definitions at +0xC
     // +0x10  void*                    entries  (evidence: 0x006BDEA0) // CONFLICT: multiple definitions at +0x10
@@ -26,9 +28,12 @@ struct Context_Fields {
     // +0x18  float                    localCenterZ  (evidence: 0x007EFB70) // CONFLICT: multiple definitions at +0x18
     // +0x18  int32_t                  mid_count  (evidence: 0x006BDEA0) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint8_t[0x138]           state_block  (evidence: 0x007994D0) // CONFLICT: multiple definitions at +0x18
-    // +0x1C  float                    halfExtentX  (evidence: 0x007EFB70)
-    // +0x20  float                    halfExtentY  (evidence: 0x007EFB70)
-    // +0x24  float                    halfExtentZ  (evidence: 0x007EFB70)
+    // +0x1C  float                    halfExtentX  (evidence: 0x007EFB70) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  void*                    inlineTask  (evidence: 0x007D8F60) // CONFLICT: multiple definitions at +0x1C
+    // +0x20  float                    halfExtentY  (evidence: 0x007EFB70) // CONFLICT: multiple definitions at +0x20
+    // +0x20  int32_t                  inlineFlag  (evidence: 0x007D8F60) // CONFLICT: multiple definitions at +0x20
+    // +0x24  float                    halfExtentZ  (evidence: 0x007EFB70) // CONFLICT: multiple definitions at +0x24
+    // +0x24  uint8_t                  workerSlots  (evidence: 0x007D8F60) // CONFLICT: multiple definitions at +0x24
     // +0x2C  uint32_t                 field_0x2c  (evidence: 0x007994D0)
     // +0x30  int32_t                  field_0x30  (evidence: 0x007994D0)
     // +0x34  int32_t                  field_0x34  (evidence: 0x007994D0)
@@ -66,5 +71,8 @@ struct Context_Fields {
     // +0x21C uint32_t                 field_0x21c  (evidence: 0x007994D0, 0x007BBA50)
     // +0x220 uint32_t                 field_0x220  (evidence: 0x007994D0, 0x007BBA50)
     // +0x224 uint32_t                 field_0x224  (evidence: 0x007994D0)
+    // +0x2D0 uint32_t                 field_0x2d0  (evidence: 0x007D8F60)
+    // +0x2D4 int32_t                  field_0x2d4  (evidence: 0x007D8F60)
+    // +0x2F8 void*                    eventHandles  (evidence: 0x007D8F60)
 };
 } // namespace lifted_layout

@@ -8261,3 +8261,125 @@ int32_t fn_007DFC20(void* self, void* arg1, void* arg2, int32_t* arg3, int32_t a
     return 0;
 }
 } // namespace lift_007DFC20
+
+// [0x007D8F60]
+namespace lift_007D8F60 {
+// @name dispatchBlockBlendTasks
+// @summary Dispatches block-blending tasks across worker threads or runs them inline, then blends and accumulates blocks.
+// @field Context +0x04 int32_t multiThreaded
+// @field Context +0x08 int32_t threadCount
+// @field Context +0x1c void* inlineTask
+// @field Context +0x20 int32_t inlineFlag
+// @field Context +0x24 uint8_t workerSlots
+// @field Context +0x2d0 uint32_t field_0x2d0
+// @field Context +0x2d4 int32_t field_0x2d4
+// @field Context +0x2f8 void* eventHandles
+
+extern void ext_006A7270();
+extern void ext_007F4CD0(void* out, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3,
+                         uint32_t b0, uint32_t b1, uint32_t b2,
+                         uint32_t c0, uint32_t c1, uint32_t c2);
+extern int32_t ext_007D5E50(void* arg1, void* arg2);
+extern void ext_007F0290(void* task);
+extern void ext_007F4AB0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4,
+                         uint32_t a5, uint32_t a6, int32_t a7, uint32_t a8,
+                         uint32_t a9, uint32_t a10, uint32_t a11, uint32_t a12,
+                         uint32_t a13);
+
+extern uintptr_t mem_00924260;
+extern uintptr_t mem_009241AC;
+
+struct StackArgs_007D8F60 {
+    uint32_t blockA[12];   // +0x00 (0x2568)
+    uint32_t blockB[46];   // +0x30 (0x2598)
+    uint32_t blockC[14];   // +0xE8 (0x2650)
+    void*    ctx;          // +0x120 (0x2688)
+    uint32_t param_268c;   // +0x124 (0x268c)
+    uint32_t param_2690;   // +0x128 (0x2690)
+    uint32_t param_2694;   // +0x12C (0x2694)
+};
+
+void sub_007D8F60(StackArgs_007D8F60 args) {
+    ext_006A7270();
+    uint8_t tasksA[8 * 0x244];
+    uint8_t tasksB[8 * 0x244];
+
+    for (int i = 0; i < 8; ++i) {
+        *reinterpret_cast<uint32_t*>(tasksB + i * 0x244) = 0x0099E0BCu;
+        *reinterpret_cast<uint32_t*>(tasksA + i * 0x244) = 0x0099E0CCu;
+    }
+
+    uint8_t* primary = reinterpret_cast<uint8_t*>(args.blockC[9]);
+    uint8_t* taskBase = (*reinterpret_cast<uint32_t*>(primary + 0x30) == 2) ? tasksA : tasksB;
+    *reinterpret_cast<uint32_t*>(taskBase + 0x240) = args.param_268c;
+
+    uint32_t* ebx = reinterpret_cast<uint32_t*>(args.blockC[0]);
+    ext_007F4CD0(
+        args.blockB,
+        ebx[0], ebx[1], ebx[2], ebx[3],
+        ebx[0x88 / 4], ebx[0x8C / 4], ebx[0x90 / 4],
+        ebx[0x94 / 4], ebx[0x98 / 4], ebx[0x9C / 4]
+    );
+
+    uint32_t* paramPtr = reinterpret_cast<uint32_t*>(args.blockC[10]);
+    float f0 = *reinterpret_cast<float*>(primary + 0x00);
+    float f8 = *reinterpret_cast<float*>(primary + 0x08);
+    (void)f0;
+    (void)f8;
+
+    using VFn0 = void(__thiscall*)(void*, ...);
+    uint32_t* vtable = *reinterpret_cast<uint32_t**>(taskBase);
+    reinterpret_cast<VFn0>(vtable[0])(taskBase);
+    reinterpret_cast<VFn0>(vtable[1])(taskBase);
+
+    float invParam0 = 1.0f / *reinterpret_cast<float*>(paramPtr);
+    (void)invParam0;
+
+    uint8_t* ctx = reinterpret_cast<uint8_t*>(args.ctx);
+    if (*reinterpret_cast<int32_t*>(ctx + 0x04) != 0 && ext_007D5E50(ctx, ebx) != 0) {
+        int32_t count = *reinterpret_cast<int32_t*>(ctx + 0x08);
+        uint8_t* dst = taskBase + 0x14;
+        uint8_t* slot = ctx + 0x24;
+        for (int32_t i = 0; i < count; ++i) {
+            std::memcpy(dst + 0x100, args.blockA, 0x30);
+            std::memcpy(dst + 0x130, args.blockB, 0xB8);
+            std::memcpy(dst + 0x1E8, args.blockC, 0x38);
+            *reinterpret_cast<uint32_t*>(slot - 4) = 1;
+            *reinterpret_cast<uint32_t*>(slot) = *reinterpret_cast<uint32_t*>(ctx + 0x2D0);
+            *reinterpret_cast<void**>(slot - 8) = dst - 0x14;
+            *reinterpret_cast<uint32_t*>(dst + 0x228) = 0;
+            dst += 0x244;
+            slot += 0x38;
+        }
+
+        *reinterpret_cast<int32_t*>(ctx + 0x2D4) = 0;
+        using SetEventFn = int(__stdcall*)(void*);
+        SetEventFn setEvent = reinterpret_cast<SetEventFn>(mem_00924260);
+        for (int32_t i = 0; i < count; ++i) {
+            void* evt = *reinterpret_cast<void**>(ctx + 0x3C + i * 0x38);
+            setEvent(evt);
+        }
+
+        using WaitForMultipleFn = uint32_t(__stdcall*)(uint32_t, void**, int32_t, uint32_t);
+        WaitForMultipleFn waitForMultiple = reinterpret_cast<WaitForMultipleFn>(mem_009241AC);
+        waitForMultiple(static_cast<uint32_t>(count), reinterpret_cast<void**>(ctx + 0x2F8), 1, 0xFFFFFFFFu);
+    } else {
+        std::memcpy(taskBase + 0x114, args.blockA, 0x30);
+        std::memcpy(taskBase + 0x144, args.blockB, 0xB8);
+        std::memcpy(taskBase + 0x1FC, args.blockC, 0x38);
+        *reinterpret_cast<uint32_t*>(taskBase + 0x23C) = 0;
+        *reinterpret_cast<uint32_t*>(taskBase + 0x234) = 0;
+        *reinterpret_cast<uint32_t*>(taskBase + 0x238) = ebx[0xA8 / 4];
+        *reinterpret_cast<uint32_t*>(ctx + 0x20) = 1;
+        *reinterpret_cast<void**>(ctx + 0x1C) = taskBase;
+        ext_007F0290(taskBase);
+    }
+
+    ext_007F4AB0(
+        args.blockB[2], args.blockB[5], args.blockC[11], args.blockC[12],
+        args.param_2690, ebx[0], ebx[1], ebx[2],
+        ebx[3], ebx[0x58 / 4], ebx[0x5C / 4], ebx[0x60 / 4],
+        args.blockA[0]
+    );
+}
+} // namespace lift_007D8F60
