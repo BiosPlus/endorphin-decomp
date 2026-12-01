@@ -7587,3 +7587,125 @@ extern void __thiscall fn_00682D40(void* self, uint32_t arg0, uint8_t arg1) {
     *reinterpret_cast<uint32_t*>(selfAddr + 0x88u) = r;
 }
 } // namespace lift_00682D40
+
+// [0x00689270] sub_00689270 (756 bytes)
+namespace lift_00689270 {
+// Known callee 0x00405FB0: throwErrorFromLiteral (Builds a std::string from the .rdata literal at 0x928F30 and throws it wrapped in a std::exception-derived object.)
+extern void ext_00405FB0(void* self);
+// Known callee 0x0049AD70: Unknown::SpanDividedBy36OrZero (Returns 0 if field +0x04 is zero; otherwise (field +0x08 - field +0x04) / 36 (signed, truncating).)
+extern std::int32_t ext_0049AD70(void* self);
+// Known callee 0x004277B0: std_allocate_36byte_array (Allocates an array of 36-byte elements with overflow check, throwing std::bad_alloc on overflow.)
+extern void* ext_004277B0(std::uint32_t count, std::uint32_t zero);
+// Known callee 0x00687FC0: copyStringRecordRange_00687FC0 (Copy-constructs a range of 0x24-byte records (u32, u8, std::string) into dst; on throw, destroys built strings and rethrows. Called with 6 cdecl args: srcBegin, srcEnd, dst, self, newBuf, zero.)
+extern std::uint8_t* ext_00687FC0(std::uint8_t* srcBegin, std::uint8_t* srcEnd, std::uint8_t* dst,
+                                      void* self, std::uint8_t* newBuf, std::uint32_t zero);
+// Known callee 0x00688C10: sub_00688C10 (Auto-lifted identical-shape clone of 0x00501090 (copyConstructElementRangeEnd). thiscall: self in ecx, then begin, count, rhs.)
+extern std::uint8_t* ext_00688C10(void* self, std::uint8_t* begin, std::uint32_t count, const void* rhs);
+// Known callee 0x00688BE0: DestroyStringRange (Destroys the std::string member (at +0x08) of each 0x24-byte element in [begin, end). thiscall: self in ecx.)
+extern void ext_00688BE0(void* self, std::uint8_t* begin, std::uint8_t* end);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764 (operator delete).)
+extern void ext_006A5C5C(void* p);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException; called with (0, 0) to rethrow.)
+extern void ext_006A6DD2(void* exc, void* throwInfo);
+// Known callee 0x00688D30: sub_00688D30 (Auto-lifted identical-shape clone of 0x0044C4D0 (DWORD_RangeCopy_thiscall). thiscall: self in ecx, then first, last, out.)
+extern std::uint8_t* ext_00688D30(void* self, const std::uint8_t* first, const std::uint8_t* last, std::uint8_t* out);
+// Known callee 0x006878E0: fill_0x24_array (Fills a range [begin, end) of 0x24-byte structs by copying fields and std::string at +0x08 from value)
+extern void ext_006878E0(std::uint8_t* begin, std::uint8_t* end, const void* value);
+// Known callee 0x00688700: sub_00688700 (Auto-lifted identical-shape clone of 0x0054F290 (Unknown::RelocateRangeBackwardWrapper_0054F290).)
+extern std::uint32_t ext_00688700(std::uint8_t* begin, std::uint8_t* end, std::uint8_t* dst);
+// .rdata IAT slots for MSVCP80 basic_string<char>: copy-ctor (0x924FE0) and dtor (0x924FF4).
+extern int mem_00924FE0;
+extern int mem_00924FF4;
+
+// @name Unknown::insertCopiesOfStringRecord_00689270
+// @class Unknown
+// @summary Inserts `count` copies of the 0x24-byte record (u32, u8, std::string) at *value before pos in a begin/end/capEnd vector, reallocating with geometric growth when capacity is short; throws if the result would exceed max size.
+// @field Unknown +0x04 std::uint8_t* begin
+// @field Unknown +0x08 std::uint8_t* end
+// @field Unknown +0x0C std::uint8_t* capEnd
+void __thiscall fn_00689270(void* self, [[maybe_unused]] std::uint32_t hiddenArg0,
+                            std::uint8_t* pos, std::uint32_t count, const void* value) {
+    constexpr std::uint32_t kMaxElements = 0x071C71C7u;
+    constexpr std::size_t kElemSize = 0x24u;
+
+    auto elemCount = [](const std::uint8_t* from, const std::uint8_t* to) -> std::uint32_t {
+        return static_cast<std::uint32_t>((to - from) / static_cast<std::ptrdiff_t>(kElemSize));
+    };
+
+    // Local copy of *value: u32 at +0, u8 at +4, std::string at +8.
+    alignas(4) std::uint8_t tmp[kElemSize];
+    const auto* src = static_cast<const std::uint8_t*>(value);
+    *reinterpret_cast<std::uint32_t*>(tmp) = *reinterpret_cast<const std::uint32_t*>(src);
+    tmp[4] = src[4];
+    reinterpret_cast<void (*)(void*, const void*)>(static_cast<std::uintptr_t>(mem_00924FE0))(tmp + 8, src + 8);
+    struct TempRecord {
+        std::uint8_t* p;
+        ~TempRecord() {
+            reinterpret_cast<void (*)(void*)>(static_cast<std::uintptr_t>(mem_00924FF4))(p + 8);
+        }
+    } guard{tmp};
+
+    if (count == 0) {
+        return;
+    }
+
+    std::uint8_t* const oldBegin = lift_field<std::uint8_t*>(self, 0x04);
+    std::uint8_t* const oldEnd   = lift_field<std::uint8_t*>(self, 0x08);
+    std::uint8_t* const oldCap   = lift_field<std::uint8_t*>(self, 0x0C);
+
+    const std::uint32_t capCount = oldBegin ? elemCount(oldBegin, oldCap) : 0u;
+    const std::uint32_t size     = oldBegin ? elemCount(oldBegin, oldEnd) : 0u;
+
+    if (kMaxElements - size < count) {
+        ext_00405FB0(self);  // throws length_error
+    }
+    const std::uint32_t needed = size + count;
+
+    if (capCount < needed) {
+        // Geometric growth, falling back to exactly `needed` on overflow.
+        const std::uint32_t half = capCount >> 1;
+        std::uint32_t newCap = (kMaxElements - half >= capCount) ? capCount + half : 0u;
+        if (newCap < needed) {
+            newCap = static_cast<std::uint32_t>(ext_0049AD70(self)) + count;
+        }
+
+        std::uint8_t* const newBuf = static_cast<std::uint8_t*>(ext_004277B0(newCap, 0u));
+        std::uint8_t* built = newBuf;
+        try {
+            std::uint8_t* const afterPrefix = ext_00687FC0(oldBegin, pos, newBuf, self, newBuf, 0u);
+            built = afterPrefix;
+            std::uint8_t* const afterInsert = ext_00688C10(self, afterPrefix, count, tmp);
+            built = afterInsert;
+            built = ext_00687FC0(pos, oldEnd, afterInsert, self, afterInsert, 0u);
+        } catch (...) {
+            ext_00688BE0(self, newBuf, built);
+            ext_006A5C5C(newBuf);
+            ext_006A6DD2(nullptr, nullptr);
+        }
+
+        if (oldBegin) {
+            ext_00688BE0(self, oldBegin, oldEnd);
+            ext_006A5C5C(oldBegin);
+        }
+        lift_field<std::uint8_t*>(self, 0x0C) = newBuf + kElemSize * newCap;
+        lift_field<std::uint8_t*>(self, 0x08) = newBuf + kElemSize * needed;
+        lift_field<std::uint8_t*>(self, 0x04) = newBuf;
+        return;
+    }
+
+    // Enough capacity: shift the tail and fill in place.
+    const std::uint32_t tail = elemCount(pos, oldEnd);
+    const std::size_t spanBytes = kElemSize * static_cast<std::size_t>(count);
+    if (tail < count) {
+        ext_00688D30(self, pos, oldEnd, pos + spanBytes);
+        ext_00688C10(self, oldEnd, count - tail, tmp);
+        lift_field<std::uint8_t*>(self, 0x08) = oldEnd + spanBytes;
+        ext_006878E0(pos, oldEnd, tmp);
+    } else {
+        std::uint8_t* const midBegin = oldEnd - spanBytes;
+        lift_field<std::uint8_t*>(self, 0x08) = ext_00688D30(self, midBegin, oldEnd, oldEnd);
+        ext_00688700(pos, midBegin, oldEnd);
+        ext_006878E0(pos, pos + spanBytes, tmp);
+    }
+}
+} // namespace lift_00689270
