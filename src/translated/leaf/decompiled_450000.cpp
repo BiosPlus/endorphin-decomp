@@ -6976,3 +6976,118 @@ void __thiscall fn_00451D30(void* self, void* arg) {
     }
 }
 } // namespace lift_00451D30
+
+// [0x00452830] sub_00452830 (1027 bytes)
+namespace lift_00452830 {
+// Known callees (signatures inferred from the disassembly call sites).
+extern uint32_t ext_0044CF80(void* self);        // thiscall, this in ECX
+extern intptr_t ext_0044E020();                  // no explicit args at call site
+extern intptr_t ext_0044E100(void* self);        // pingWindowMessages
+extern intptr_t ext_0044DA40(void* self);        // SendWindowMessageSequence
+extern intptr_t ext_0044DA90(void* self);        // NotifyWindowPair
+extern void* ext_004512C0(void* self, void* arg); // findEntryByKeyString
+extern intptr_t ext_00452100(void* self, intptr_t arg); // forwardField74; eax preserved as result
+extern int32_t ext_0044F740();                   // subsystem check (no explicit args)
+extern uint8_t ext_00430380(void* obj);          // isGlobalObjectField60Is1(global obj)
+extern void ext_006A5FDA(void* ctrl, int32_t enable); // MFC80!ord_2164 (thiscall-style, ctrl in ECX)
+extern void* ext_006A5E00(void* hwnd);           // MFC80!ord_2372 (CWnd::FromHandle-like)
+extern void* ext_006A6E9E(void* in, long vfDelta, void* srcType, void* dstType, int isReference); // MSVCR80!__RTDynamicCast
+
+// Win32 / global IAT and data slots.
+extern int mem_00925694; // USER32!SendMessageA IAT slot
+extern int mem_00925654; // USER32!GetFocus IAT slot
+extern int mem_00ACDB40; // global object pointer
+
+static inline unsigned char* field_ptr(void* self, ptrdiff_t off) {
+    return static_cast<unsigned char*>(self) + off;
+}
+
+static inline intptr_t send_message_a(void* hwnd, uint32_t msg, uintptr_t wp, intptr_t lp) {
+    using SendMessageAFn = intptr_t(__stdcall*)(void*, uint32_t, uintptr_t, intptr_t);
+    SendMessageAFn fn = *reinterpret_cast<SendMessageAFn*>(&mem_00925694);
+    return fn(hwnd, msg, wp, lp);
+}
+
+// @name Unknown::refreshControlEnableStates
+// @class Unknown
+// @summary Recomputes enable/disable state flags for a dialog's child controls from window messages and subsystem state, then pushes them to the control objects and focus-dependent dynamic-cast target.
+// @field Unknown +0x74 uint32_t field_0x74
+// @field Unknown +0x768 uint32_t field_0x768
+// @field Unknown +0xA9 uint8_t field_0xa9
+void fn_00452830(void* self) {
+    const bool hasF74 = lift_field<uint32_t>(self, 0x74) != 0;
+
+    bool bl = false; // result of ext_0044CF80 (has-f74 flag)
+    bool fA = false; // probe result (ext_0044E020)
+    bool fB = false; // pingWindowMessages result
+    bool fC = false;
+    bool fD = false;
+    bool fE = false; // SendMessageA(hwnd, 0x190, 0, 0) == 1
+    bool fF = false; // global field60 != 1
+
+    if (hasF74) {
+        bl = static_cast<uint8_t>(ext_0044CF80(self)) != 0;
+        fA = static_cast<uint8_t>(ext_0044E020()) != 0;
+        fB = static_cast<uint8_t>(ext_0044E100(self)) != 0;
+
+        void* hwnd = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x768)));
+        fE = send_message_a(hwnd, 0x190, 0, 0) == 1;
+
+        const intptr_t edi = ext_0044DA40(self);
+        const intptr_t ebp = ext_0044DA90(self);
+        void* found = ext_004512C0(self, reinterpret_cast<void*>(ebp));
+        const intptr_t r = ext_00452100(self, edi);
+
+        fC = edi != 0 && ebp != 0 && edi != reinterpret_cast<intptr_t>(found) && ebp != r;
+        fD = edi != 0 && r != 0;
+
+        if (ext_0044F740() != 0) {
+            const bool zeroA9 = lift_field<uint8_t>(self, 0xA9) == 0;
+            fC = fC && zeroA9;
+            fD = fD && zeroA9;
+        }
+
+        if (bl && fA && fB) {
+            void* global = *reinterpret_cast<void**>(&mem_00ACDB40);
+            fF = static_cast<uint8_t>(ext_00430380(global)) == 0;
+        }
+    }
+
+    const bool gA = bl && fA;          // gate: bl && F_a
+    const bool gAB = gA && fB;         // gate: bl && F_a && F_b
+
+    ext_006A5FDA(field_ptr(self, 0xAC), gA);
+    ext_006A5FDA(field_ptr(self, 0x598), gA);
+    ext_006A5FDA(field_ptr(self, 0x5FC), gA);
+    ext_006A5FDA(field_ptr(self, 0x660), gA && fC);
+    ext_006A5FDA(field_ptr(self, 0x6D4), gA && fD);
+    ext_006A5FDA(field_ptr(self, 0x748), gA);
+    ext_006A5FDA(field_ptr(self, 0x79C), gA);
+    ext_006A5FDA(field_ptr(self, 0x810), gA && fE);
+    ext_006A5FDA(field_ptr(self, 0x884), gAB);
+    ext_006A5FDA(field_ptr(self, 0x8F8), gAB && fE);
+    ext_006A5FDA(field_ptr(self, 0x96C), gA);
+    ext_006A5FDA(field_ptr(self, 0x9C0), gAB);
+    ext_006A5FDA(field_ptr(self, 0xA14), gAB);
+    ext_006A5FDA(field_ptr(self, 0xA68), gAB);
+    ext_006A5FDA(field_ptr(self, 0xABC), gAB);
+    ext_006A5FDA(field_ptr(self, 0xB10), gAB);
+    ext_006A5FDA(field_ptr(self, 0xB64), gAB);
+    ext_006A5FDA(field_ptr(self, 0xBB8), gAB);
+    ext_006A5FDA(field_ptr(self, 0xC0C), fF);
+
+    using GetFocusFn = void*(__stdcall*)();
+    GetFocusFn getFocus = *reinterpret_cast<GetFocusFn*>(&mem_00925654);
+    void* focus = getFocus();
+
+    void* wnd = ext_006A5E00(focus);
+    void* target = ext_006A6E9E(wnd, 0, reinterpret_cast<void*>(static_cast<uintptr_t>(0x00A2E034)),
+                                reinterpret_cast<void*>(static_cast<uintptr_t>(0x00A2E4A4)), 0);
+    if (target != nullptr) {
+        void* hwndA = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(target, 0x20)));
+        send_message_a(hwndA, 0xB1, 0, -1);
+        void* hwndB = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(target, 0x20)));
+        send_message_a(hwndB, 0xB7, 0, 0);
+    }
+}
+} // namespace lift_00452830
