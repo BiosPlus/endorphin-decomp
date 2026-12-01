@@ -4460,3 +4460,66 @@ void __thiscall fn_004DB940(void* self, void* arg) {
     str_dtor(str1);
 }
 } // namespace lift_004DB940
+
+// [0x004DC370] sub_004DC370 (221 bytes)
+namespace lift_004DC370 {
+// Known callee 0x004D4060: Owner::getElementOrDefault
+extern void ext_004D4060(void* self, void* out);
+// Known callee 0x004D40E0: IndexedStringElementOrFallback
+extern void ext_004D40E0(void* self, void* ret);
+// Known callee 0x004DA510: Unknown::refreshFilteredFileList_004DA510
+extern void ext_004DA510(void* self);
+// Known callee 0x004D8C30: findFirstNonMatchingEntry_004D8C30
+extern int32_t ext_004D8C30(void* self, const void* name);
+// Callee 0x004D4160 (sub_004D4160), returns the sentinel/count compared against the match index
+extern int32_t ext_004D4160(void* self);
+// Known callee 0x004D42A0: Owner::populateMatchingElements
+extern void ext_004D42A0(void* self, void* container);
+// Known callee 0x004D8D70: clone of findFirstNonMatchingEntry_004D8C30
+extern int32_t ext_004D8D70(void* self, const void* name);
+// Callee 0x004D4190 (sub_004D4190), returns the sentinel/count compared against the match index
+extern int32_t ext_004D4190(void* self);
+// Known callee 0x004DB070: Unknown::rebuildFromNamedObject_004DB070
+extern void ext_004DB070(void* self, void* arg1);
+extern int mem_00924FF4;
+
+using StringDtorFn = void(__thiscall*)(void* self);
+
+// @name Owner::refreshSelectionMatches
+// @class Owner
+// @summary Resolves the selected name, refreshes the filtered file list, and recomputes match indices at +0x43C/+0x440; a sentinel match clears the index and rebuilds the element list from the container at +0x168.
+// @field Owner +0x43C int32_t field_0x43C
+// @field Owner +0x440 int32_t field_0x440
+// @field Owner +0x168 void* field_0x168
+void __thiscall fn_004DC370(void* self) {
+    // The MSVC SEH frame and unwind-state bookkeeping are dropped; the two
+    // std::string temporaries are destroyed explicitly in the original order
+    // (fallbackName first, then selectedName).
+    alignas(8) uint8_t selectedName[0x1C];
+    alignas(8) uint8_t fallbackName[0x1C];
+
+    StringDtorFn str_dtor = *reinterpret_cast<StringDtorFn*>(&mem_00924FF4);
+
+    ext_004D4060(self, selectedName);
+    ext_004D40E0(self, fallbackName);
+    ext_004DA510(self);
+
+    int32_t firstIndex = ext_004D8C30(self, selectedName);
+    lift_field<int32_t>(self, 0x43C) = firstIndex;
+    if (firstIndex == ext_004D4160(self)) {
+        lift_field<int32_t>(self, 0x43C) = 0;
+    }
+
+    ext_004D42A0(self, lift_field<void*>(self, 0x168));
+
+    int32_t secondIndex = ext_004D8D70(self, fallbackName);
+    lift_field<int32_t>(self, 0x440) = secondIndex;
+    if (secondIndex == ext_004D4190(self)) {
+        lift_field<int32_t>(self, 0x440) = 0;
+        ext_004DB070(self, lift_field<void*>(self, 0x168));
+    }
+
+    str_dtor(fallbackName);
+    str_dtor(selectedName);
+}
+} // namespace lift_004DC370
