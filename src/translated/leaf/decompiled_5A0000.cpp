@@ -8283,3 +8283,153 @@ void __thiscall fn_005A45A0(void* self, void* arg1) {
     }
 }
 } // namespace lift_005A45A0
+
+// [0x005A4AE0]
+namespace lift_005A4AE0 {
+// @name Endorphin::rebuildTreeAndRegisterMatches
+// @class Endorphin
+// @summary Resets the sentinel list at +0x5E0; for a non-sentinel item, walks its +0x24 vector to the first element matching the predicate, builds a named Marker for each match, attaches it to the resolved node, and throws if the resolver yields nothing.
+// @field Endorphin +0x5E0 void* field_0x5e0
+// @field Endorphin +0x5E4 void* field_0x5e4
+
+struct CheckedVecIter {
+    void* container;
+    void* container2;
+    void** ptr;
+};
+
+struct MsvcStringStorage {
+    uint32_t data[7];
+};
+
+// Known callee 0x005A0910: TreeIterator_EraseRange_005A0910 (Walks a tree iterator from first toward last_cont, advancing it and deleting each visited node's payload.)
+extern void __thiscall ext_005A0910(void* self, void* a0, void* a1, void* a2, void* a3);
+// Known callee 0x005AE480: ReleaseChainNodes (Recursively releases a sibling chain.)
+extern void __thiscall ext_005AE480(void* self, void* arg0);
+// Known callee 0x00427A60: advanceIteratorUntilMatch (Advances a checked vector iterator until end or match.)
+extern void __thiscall ext_00427A60(void* self);
+// Known callee 0x0063EFE0: sub_0063EFE0 (Searches item vector at +0x3c for a matching name, returning it or a sentinel.)
+extern void* __thiscall ext_0063EFE0(void* self, const char* name);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762 = operator new.)
+extern void* __cdecl ext_006A5C62(uint32_t size);
+// Known callee 0x008709B0: NMData::Marker::Marker (Constructor, returns this.)
+extern void* __thiscall ext_008709B0(void* self, void* arg);
+// Known callee 0x00584A40: resolveAndDynamicCast_00584A40 (Resolves a symbol via the active SymbolResolver and dynamic-casts it.)
+extern void* __thiscall ext_00584A40(void* self, void* arg0);
+// Known callee 0x00587920: Node::addChild (Adds a child node.)
+extern void __thiscall ext_00587920(void* self, void* child, uint8_t addToList);
+// Known callee 0x005A2F30: Endorphin::registerNamed (Copies the name and forwards it to the sub-object at +0x5E0.)
+extern void* __thiscall ext_005A2F30(void* self, const MsvcStringStorage* name, void* out);
+// Known callee 0x0041FF30: Unknown::ConstructDecoratedExceptionMessage_0041FF30 (Builds the exception-style object from two strings.)
+extern void* __thiscall ext_0041FF30(void* self, const void* arg1, const void* arg2);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException.)
+extern void __cdecl ext_006A6DD2(void* exc, const void* throwInfo);
+
+extern void (__cdecl* mem_00925134)(void);
+extern void* (__thiscall* mem_00924FDC)(void* dst, const void* src);
+extern void (__thiscall* mem_00924FF4)(void* str);
+extern void* (__thiscall* mem_00924FE4)(void* str, const char* cstr);
+extern void* (__thiscall* mem_00924FE8)(void* str);
+
+extern const char* mem_00A9F838;
+extern const char mem_0095E7BC[];
+extern const char mem_009D3748[];
+
+static bool is_sentinel_node(uint32_t addr) {
+    return addr == 0x00B53A34 || addr == 0x00B53B30 || addr == 0x00B53AB0 ||
+           addr == 0x00B53A70 || addr == 0x00B53AF0;
+}
+
+void __thiscall fn_005A4AE0(void* self, void* arg0) {
+    if (is_sentinel_node(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg0)))) {
+        return;
+    }
+
+    // Reset the sentinel list rooted at self+0x5E0.
+    void* head = static_cast<uint8_t*>(self) + 0x5E0;
+    void* root_cell = lift_field<void*>(self, 0x5E4);
+    void* root_val = *static_cast<void**>(root_cell);
+    ext_005A0910(head, head, root_val, head, root_cell);
+
+    void* first = lift_field<void*>(head, 0x4);
+    ext_005AE480(head, lift_field<void*>(first, 0x4));
+
+    first = lift_field<void*>(head, 0x4);
+    lift_field<void*>(first, 0x4) = first;
+    lift_field<void*>(head, 0x8) = nullptr;
+    first = lift_field<void*>(head, 0x4);
+    lift_field<void*>(first, 0x0) = first;
+    first = lift_field<void*>(head, 0x4);
+    lift_field<void*>(first, 0x8) = first;
+
+    // Walk the vector at arg0+0x24 (begin at +0x4, end at +0x8).
+    uint8_t* vec = static_cast<uint8_t*>(arg0) + 0x24;
+    void* begin = lift_field<void*>(vec, 0x4);
+    if (reinterpret_cast<uintptr_t>(begin) > reinterpret_cast<uintptr_t>(lift_field<void*>(vec, 0x8))) {
+        mem_00925134();
+    }
+    CheckedVecIter it1{vec, vec, static_cast<void**>(begin)};
+    ext_00427A60(&it1);
+
+    if (reinterpret_cast<uintptr_t>(lift_field<void*>(vec, 0x4)) >
+        reinterpret_cast<uintptr_t>(lift_field<void*>(vec, 0x8))) {
+        mem_00925134();
+    }
+    CheckedVecIter it2{vec, vec, static_cast<void**>(lift_field<void*>(vec, 0x8))};
+    ext_00427A60(&it2);
+
+    for (;;) {
+        if (it1.container2 == nullptr || it1.container2 != it2.container2) {
+            mem_00925134();
+        }
+        if (it1.ptr == it2.ptr) {
+            break;
+        }
+        void* container = it1.container2;
+        if (reinterpret_cast<uintptr_t>(it1.ptr) >=
+            reinterpret_cast<uintptr_t>(lift_field<void*>(container, 0x8))) {
+            mem_00925134();
+        }
+
+        void* item = *it1.ptr;
+
+        MsvcStringStorage name{};
+        mem_00924FE8(&name);
+
+        void* found = ext_0063EFE0(item, mem_00A9F838);
+        void** vtbl = *static_cast<void***>(found);
+        MsvcStringStorage tmp{};
+        void* (*get_name)(void*, void*) = reinterpret_cast<void* (*)(void*, void*)>(vtbl[2]);
+        void* ret = get_name(found, &tmp);
+        mem_00924FDC(&name, ret);
+        mem_00924FF4(&tmp);
+
+        void* marker = nullptr;
+        void* raw = ext_006A5C62(0x178);
+        if (raw != nullptr) {
+            marker = ext_008709B0(raw, item);
+        }
+
+        void* resolved = ext_00584A40(static_cast<uint8_t*>(container) + 4,
+                                      static_cast<uint8_t*>(marker) + 0x154);
+        if (resolved == nullptr) {
+            MsvcStringStorage lit{};
+            mem_00924FE4(&lit, mem_0095E7BC);
+            MsvcStringStorage exc{};
+            void* exc_obj = ext_0041FF30(&exc, &lit, static_cast<uint8_t*>(marker) + 0x154);
+            ext_006A6DD2(exc_obj, mem_009D3748);
+        }
+
+        ext_00587920(resolved, marker, 0);
+        ext_005A2F30(container, &name, marker);
+        mem_00924FF4(&name);
+
+        if (reinterpret_cast<uintptr_t>(it1.ptr) >=
+            reinterpret_cast<uintptr_t>(lift_field<void*>(container, 0x8))) {
+            mem_00925134();
+        }
+        it1.ptr = it1.ptr + 1;
+        ext_00427A60(&it1);
+    }
+}
+} // namespace lift_005A4AE0
