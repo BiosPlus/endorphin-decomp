@@ -4010,3 +4010,193 @@ bool __thiscall fn_00738CB0(void* self, void* container) {
     return true;
 }
 } // namespace lift_00738CB0
+
+// [0x0073AAB0]
+namespace lift_0073AAB0 {
+// @name Unknown::deserializeAndSetup_0073AAB0
+// @class Unknown
+// @summary Deserializes object parameters, vector/matrix fields, and trigger/child nodes from the +0xAC subobject into the target object.
+// @field Unknown +0xAC void* field_0xAC
+
+
+void* __thiscall ext_00715600(void* self, void* out);
+bool __thiscall ext_00726770(void* self, uint32_t key);
+bool __thiscall ext_00726860(void* self);
+uint32_t __thiscall ext_00715570(void* self);
+uint32_t __thiscall ext_00726B40(void* self, uint32_t key, uint32_t defaultValue);
+void __thiscall ext_00715560(void* self, uint32_t value);
+double __thiscall ext_007155A0(void* self);
+double __thiscall ext_00726C20(void* self, uint32_t key, double dflt);
+void __thiscall ext_00715580(void* self, double value);
+double __thiscall ext_00726BE0(void* self);
+void __thiscall ext_00726840(void* self);
+void __thiscall ext_006D2370(void* self);
+uint32_t __thiscall ext_006D23F0(void* self, uint32_t index);
+void __thiscall ext_00715670(void* self, const void* src);
+void __thiscall ext_006D80A0(void* self);
+uint8_t __thiscall ext_00715660(void* self);
+void __thiscall ext_00715650(void* self, uint8_t value);
+void __thiscall ext_007268D0(void* self);
+const char* __thiscall ext_00726A40(void* self);
+void* __thiscall ext_006B9D80(void* self, const char* s);
+int32_t __thiscall ext_006BA660(void* self, const char* other);
+void __thiscall ext_006B9D70(void* self);
+void __thiscall ext_00726690(void* self);
+void __thiscall ext_007155B0(void* self, ...);
+int32_t __thiscall ext_00715550(void* self);
+void __thiscall ext_007156E0(void* self, double arg);
+void __thiscall ext_00715740(void* self, double arg);
+void* __thiscall ext_006D91C0(void* self);
+uint32_t __thiscall ext_00708000(void* self, const char* name);
+uint32_t __cdecl ext_00712FC0(const char* name);
+uint32_t __cdecl ext_00712A80(uint32_t ptr);
+void* __thiscall ext_0071E680(void* self);
+void __thiscall ext_00710F80(void* target, uint32_t mask, uint8_t flag);
+void __thiscall ext_00711CF0(void* self, uint32_t mask, uint8_t flag);
+
+extern uint8_t mem_00AADB18[];
+extern uint8_t mem_00AAC324[];
+extern uint8_t mem_00AA9190[];
+extern uint8_t mem_00AA8CEC[];
+extern uint8_t mem_00AAC310[];
+extern uint8_t mem_00AAC318[];
+extern uint8_t mem_00AA9470[];
+extern uint8_t mem_00AA8CA8[];
+extern uint8_t mem_00AA8CA4[];
+extern uint8_t mem_00AA8CA0[];
+extern uint8_t mem_00AA8CB0[];
+extern uint8_t mem_00AADD30[];
+extern uint8_t mem_00AADD20[];
+extern uint8_t mem_00AAD1C4[];
+extern uint8_t mem_00AAD1DC[];
+
+struct Local32 {
+    uint32_t d[8];
+};
+
+static void setupChildNode(void* parent, const char* name) {
+    if (ext_00708000(parent, name) != 0) {
+        return;
+    }
+    uint32_t val = ext_00712FC0(name);
+    uint32_t cls = ext_00712A80(val);
+    using VFuncDC = void* (__thiscall*)(void*, const char*, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
+    auto vtable = *reinterpret_cast<void***>(parent);
+    void* child = reinterpret_cast<VFuncDC>(vtable[0xDC / 4])(parent, name, cls, val, 0, 0, 0);
+    ext_00710F80(ext_0071E680(child), 2, 1);
+    ext_00711CF0(child, 8, 1);
+}
+
+bool __thiscall fn_0073AAB0(void* self, void* target) {
+    double localVec[4];
+    ext_00715600(target, localVec);
+
+    auto getStream = [self]() -> void* {
+        return reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    };
+
+    if (ext_00726770(getStream(), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AADB18)))) {
+        if (ext_00726860(getStream())) {
+            uint32_t v1 = ext_00715570(target);
+            uint32_t v2 = ext_00726B40(getStream(), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AAC324)), v1);
+            ext_00715560(target, v2);
+
+            double d1 = ext_007155A0(target);
+            double d2 = ext_00726C20(getStream(), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AA9190)), d1);
+            ext_00715580(target, d2);
+
+            if (ext_00726770(getStream(), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AA8CEC)))) {
+                localVec[0] = ext_00726BE0(getStream());
+                localVec[1] = ext_00726BE0(getStream());
+                localVec[2] = ext_00726BE0(getStream());
+                ext_00726840(getStream());
+            }
+
+            if (ext_00726770(getStream(), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AAC310)))) {
+                uint8_t localMat[24];
+                ext_006D2370(localMat);
+                for (uint32_t i = 0; i < 3; ++i) {
+                    double d = ext_00726BE0(getStream());
+                    uint32_t addr = ext_006D23F0(localMat, i);
+                    *reinterpret_cast<double*>(static_cast<uintptr_t>(addr)) = d;
+                }
+                ext_00715670(target, localMat);
+                ext_00726840(getStream());
+                ext_006D80A0(localMat);
+            }
+
+            uint8_t b = ext_00715660(target);
+            uint32_t flag = ext_00726B40(getStream(), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AAC318)), b);
+            ext_00715650(target, flag != 0 ? 1 : 0);
+            ext_007268D0(getStream());
+        }
+        ext_00726840(getStream());
+    } else {
+        bool found = false;
+        while (ext_00726770(getStream(), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AA9470)))) {
+            const char* s = ext_00726A40(getStream());
+            uint8_t localStr[16];
+            ext_006B9D80(localStr, s);
+            if (ext_006BA660(localStr, reinterpret_cast<const char*>(mem_00AA8CEC)) == 0) {
+                found = true;
+            } else {
+                ext_00726840(getStream());
+            }
+            ext_006B9D70(localStr);
+            if (found) {
+                break;
+            }
+        }
+
+        if (found) {
+            if (ext_00726860(getStream())) {
+                while (ext_00726770(getStream(), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AA9470)))) {
+                    const char* s = ext_00726A40(getStream());
+                    uint8_t localStr[16];
+                    ext_006B9D80(localStr, s);
+
+                    double* slot = nullptr;
+                    if (ext_006BA660(localStr, reinterpret_cast<const char*>(mem_00AA8CA8)) == 0) {
+                        slot = &localVec[0];
+                    } else if (ext_006BA660(localStr, reinterpret_cast<const char*>(mem_00AA8CA4)) == 0) {
+                        slot = &localVec[1];
+                    } else if (ext_006BA660(localStr, reinterpret_cast<const char*>(mem_00AA8CA0)) == 0) {
+                        slot = &localVec[2];
+                    }
+
+                    if (slot != nullptr && ext_00726860(getStream())) {
+                        *slot = ext_00726C20(getStream(), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AA8CB0)), *slot);
+                        ext_007268D0(getStream());
+                    }
+
+                    ext_00726840(getStream());
+                    ext_006B9D70(localStr);
+                }
+                ext_007268D0(getStream());
+            }
+            ext_00726840(getStream());
+        }
+        ext_00726690(getStream());
+    }
+
+    Local32 vecCopy;
+    std::memcpy(&vecCopy, localVec, sizeof(vecCopy));
+    ext_007155B0(target, vecCopy);
+
+    if (ext_00715550(target) == 2) {
+        double v1 = ext_00726C20(getStream(), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AADD30)), 0.0);
+        ext_007156E0(target, v1);
+        double v2 = ext_00726C20(getStream(), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AADD20)), 0.0);
+        ext_00715740(target, v2);
+
+        void* parent = ext_006D91C0(target);
+        if (parent != nullptr) {
+            setupChildNode(parent, reinterpret_cast<const char*>(mem_00AAD1C4));
+            setupChildNode(parent, reinterpret_cast<const char*>(mem_00AAD1DC));
+        }
+    }
+
+    ext_006D80A0(localVec);
+    return true;
+}
+} // namespace lift_0073AAB0
