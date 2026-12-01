@@ -468,6 +468,7 @@ struct Unknown_Fields {
     // +0x4   uint32_t                 header  (evidence: 0x0041A530, 0x0045E700) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    header  (evidence: 0x004774B0, 0x00641350) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    helperObj  (evidence: 0x006AD1D0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   BYTE field_0x04 (address taken only, passed to ext_0065E530; not dereferenced here)  (evidence: 0x00682D40) // CONFLICT: multiple definitions at +0x4
     // +0x4   void* field_0x04 (read indirectly via ext_006AD180, not directly here)  (evidence: 0x0041CB80) // CONFLICT: multiple definitions at +0x4
     // +0x4   DWORD                    hi  (evidence: 0x006DBE10) // CONFLICT: multiple definitions at +0x4
     // +0x4   int32_t                  hi  (evidence: 0x006DBE30) // CONFLICT: multiple definitions at +0x4
@@ -1758,6 +1759,7 @@ struct Unknown_Fields {
     // +0x28  void*                    owner  (evidence: 0x00627530, 0x00627610, 0x00627680, 0x006297B0) // CONFLICT: multiple definitions at +0x28
     // +0x28  uint32_t                 pairVec_cap  (evidence: 0x0055B780) // CONFLICT: multiple definitions at +0x28
     // +0x28  void* field_0x28 (vector first element pointer)  (evidence: 0x0047BB50) // CONFLICT: multiple definitions at +0x28
+    // +0x28  void* field_0x28 (object pointer; its vtable slot +0x58 is called as a predicate)  (evidence: 0x00682D40) // CONFLICT: multiple definitions at +0x28
     // +0x28  PtrVector                ptrVector  (evidence: 0x0062CD80) // CONFLICT: multiple definitions at +0x28
     // +0x28  void*                    quadric  (evidence: 0x00549F40) // CONFLICT: multiple definitions at +0x28
     // +0x28  uint32_t                 range2End  (evidence: 0x005B3E90) // CONFLICT: multiple definitions at +0x28
@@ -2795,6 +2797,7 @@ struct Unknown_Fields {
     // +0x85  uint8_t                  field_0x85  (evidence: 0x00530C40)
     // +0x86  BYTE                     field_0x86  (evidence: 0x00530740) // CONFLICT: multiple definitions at +0x86
     // +0x86  uint8_t                  field_0x86  (evidence: 0x00530C40) // CONFLICT: multiple definitions at +0x86
+    // +0x88  int32_t field_0x88 (checked against -1 when arg1 != 0; written with return value of ext_0065E530)  (evidence: 0x00682D40) // CONFLICT: multiple definitions at +0x88
     // +0x88  float                    f88  (evidence: 0x006465F0) // CONFLICT: multiple definitions at +0x88
     // +0x88  BYTE                     field_0x88  (evidence: 0x006B7C30) // CONFLICT: multiple definitions at +0x88
     // +0x88  Buffer                   field_0x88  (evidence: 0x0071E5F0) // CONFLICT: multiple definitions at +0x88

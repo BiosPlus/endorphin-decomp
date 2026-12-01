@@ -7552,3 +7552,38 @@ extern void __thiscall fn_006822D0(void* self, void* out) {
     ext_00436F30(temp);
 }
 } // namespace lift_006822D0
+
+// [0x00682D40]
+namespace lift_00682D40 {
+extern uint32_t __thiscall ext_0065E530(void* self, uint32_t arg0);
+
+// @name Unknown::registerNodeIfNeeded_00682D40
+// @class Unknown
+// @summary If arg1 is 0 or field_0x88 is -1, and the object at +0x28 reports true via vtable slot 0x58, stores ext_0065E530(arg0, self+0x4) into field_0x88.
+// @field Unknown +0x04 BYTE field_0x04 (address taken only, passed to ext_0065E530; not dereferenced here)
+// @field Unknown +0x28 void* field_0x28 (object pointer; its vtable slot +0x58 is called as a predicate)
+// @field Unknown +0x88 int32_t field_0x88 (checked against -1 when arg1 != 0; written with return value of ext_0065E530)
+extern void __thiscall fn_00682D40(void* self, uint32_t arg0, uint8_t arg1) {
+    const uintptr_t selfAddr = reinterpret_cast<uintptr_t>(self);
+
+    if (arg1 != 0 && *reinterpret_cast<int32_t*>(selfAddr + 0x88u) != -1) {
+        return;
+    }
+
+    const uint32_t objAddr = *reinterpret_cast<uint32_t*>(selfAddr + 0x28u);
+    const uint32_t vtbl = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(objAddr));
+    const uint32_t predFn = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(vtbl + 0x58u));
+
+    using PredicateFn = uint8_t(__thiscall*)(void* self);
+    const uint8_t ok = reinterpret_cast<PredicateFn>(static_cast<uintptr_t>(predFn))(
+        reinterpret_cast<void*>(static_cast<uintptr_t>(objAddr)));
+    if (ok == 0) {
+        return;
+    }
+
+    const uint32_t subobjectAddr = static_cast<uint32_t>(selfAddr + 0x4u);
+    const uint32_t r = ext_0065E530(reinterpret_cast<void*>(static_cast<uintptr_t>(arg0)),
+                                    subobjectAddr);
+    *reinterpret_cast<uint32_t*>(selfAddr + 0x88u) = r;
+}
+} // namespace lift_00682D40
