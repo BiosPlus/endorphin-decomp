@@ -7996,3 +7996,96 @@ void fn_00705620(void* self, void* item) {
     ext_00732CB0(0);
 }
 } // namespace lift_00705620
+
+// [0x00705D90] sub_00705D90 (631 bytes)
+namespace lift_00705D90 {
+// Known callee 0x006B9D10: Unknown::InitAndReturnSelf (Calls sub_006B9910 on the object (zero-inits fields, sets vtable) and returns the same object pointer.)
+extern void* ext_006B9D10(void* self);
+// Known callee 0x006B9EC0: Unknown::assignCString_006B9EC0 (Assigns a C string: a null pointer resets via sub_006B9920, otherwise forwards strlen(s) and s to allocAndCopy; always returns this.)
+extern void* ext_006B9EC0(void* self, const char* s);
+// Known callee 0x006B9D80: Unknown::initAssignCString_006B9D80 (Zero-initializes the object, assigns the C string argument to it, and returns this.)
+extern void* ext_006B9D80(void* self, const char* s);
+// Known callee 0x006B9F80: Unknown::concatInto_006B9F80 (Builds a temp buffer (concatenation of two objects if both are tagged), copies it into out, destroys temp, returns out.)
+extern void* ext_006B9F80(void* out, void* a, void* b);
+// Known callee 0x006B9E60: Unknown::conditionalAllocAndCopy_006B9E60 (If the argument's type tag check passes, copies its getter values into this object's allocator; otherwise calls sub_006B9920 on this. Returns this.)
+extern void* ext_006B9E60(void* self, void* arg);
+// Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk forwarding to sub_006B9970.)
+extern void ext_006B9D70(void* self);
+// Known callee 0x006BA0C0: callWithTempCString (Builds a temporary from the C string arg3, forwards (arg1, arg2, temp) to ext_006B9F80, tears down the guard object, and returns arg1.)
+extern void* ext_006BA0C0(void* arg1, void* arg2, const char* arg3);
+// Known callee 0x006E7460: sub_006E7460 (Getter returning int32_t field at offset +0x0.)
+extern int32_t __fastcall ext_006E7460(void* self);
+// Known callee 0x006B9D20: Unknown::initOrCopy_006B9D20 (Initializes self; if ext_006B9940(obj) is nonzero, passes ext_006E7460(obj) as src and ext_006B99C0(obj) as len to ext_006B9B40, otherwise calls ext_006B9920. Returns self.)
+extern void* ext_006B9D20(void* self, void* obj);
+
+// String literal addresses pushed as constant arguments in the original.
+extern const char mem_00B5D2C0[];
+extern const char mem_00AAB948[];
+
+// The getter at +0x0 yields a 32-bit char pointer (the original compares it byte-wise).
+static inline char* getCStr(void* obj) {
+    return reinterpret_cast<char*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006E7460(obj))));
+}
+
+// @name joinColonCStrings_00705D90
+// @summary Joins arg2 and arg3 with a ':' separator (no doubled colon, one-sided cases copy the other side), drops one trailing ':', copies the result into the object at arg1 via initOrCopy, and returns arg1.
+void* fn_00705D90(void* arg1, const char* arg2, const char* arg3) {
+    // Local temporaries live in the original stack frame; offsets below are relative to its base.
+    alignas(8) unsigned char frame[0x190];
+
+    unsigned char* const acc = frame + 0x0c;  // accumulator object A
+    ext_006B9D10(acc);
+
+    if (*arg2 == '\0') {
+        // arg2 empty: take arg3 (one leading ':' skipped), or "" when arg3 is also empty.
+        if (*arg3 == '\0') {
+            ext_006B9EC0(acc, mem_00B5D2C0);
+        } else {
+            ext_006B9EC0(acc, *arg3 == ':' ? arg3 + 1 : arg3);
+        }
+    } else if (*arg3 == '\0') {
+        // arg3 empty: take arg2 as-is.
+        ext_006B9EC0(acc, arg2);
+    } else if (*arg3 == ':') {
+        // Both non-empty and arg3 already starts with ':': concatenate arg2 + arg3.
+        unsigned char* const tmpA = frame + 0xa4;
+        unsigned char* const tmpB = frame + 0xf0;
+        unsigned char* const out = frame + 0x58;
+        ext_006B9D80(tmpA, arg3);
+        ext_006B9D80(tmpB, arg2);
+        ext_006B9F80(out, tmpB, tmpA);
+        ext_006B9E60(acc, out);
+        ext_006B9D70(out);
+        ext_006B9D70(tmpB);
+        ext_006B9D70(tmpA);
+    } else {
+        // Both non-empty, arg3 has no leading ':': concatenate arg2 + ":" + arg3.
+        unsigned char* const tmpC = frame + 0x13c;  // arg3 copy
+        unsigned char* const tmpD = frame + 0x58;   // arg2 copy
+        unsigned char* const tmpE = frame + 0xf0;   // separator-joined temp (returned by callWithTempCString)
+        unsigned char* const tmpF = frame + 0xa4;   // final concatenation
+        ext_006B9D80(tmpC, arg3);
+        ext_006B9D80(tmpD, arg2);
+        void* joined = ext_006BA0C0(tmpE, tmpD, mem_00AAB948);
+        ext_006B9F80(tmpF, joined, tmpC);
+        ext_006B9E60(acc, tmpF);
+        ext_006B9D70(tmpF);
+        ext_006B9D70(tmpE);
+        ext_006B9D70(tmpD);
+        ext_006B9D70(tmpC);
+    }
+
+    // Drop one trailing ':' from the accumulated string.
+    char* s = getCStr(acc);
+    if (*s != '\0') {
+        size_t n = strlen(s);
+        if (s[n - 1] == ':') {
+            s[n - 1] = '\0';
+        }
+    }
+
+    ext_006B9D20(arg1, acc);
+    ext_006B9D70(acc);
+    return arg1;
+}
+} // namespace lift_00705D90
