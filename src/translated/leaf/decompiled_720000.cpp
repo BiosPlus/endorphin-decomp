@@ -7348,3 +7348,90 @@ bool __thiscall fn_00723E40(void* self, uint32_t arg1, void* arg2) {
     return result;
 }
 } // namespace lift_00723E40
+
+// [0x00724FE0]
+namespace lift_00724FE0 {
+// @name Unknown::loadFrame_00724FE0
+// @class Unknown
+// @summary Loads and validates a frame object by index, caching frame 0 and resolving metadata/string state.
+// @field Unknown +0x10 uint32_t field_0x10
+// @field Unknown +0x15 uint8_t field_0x15
+// @field Unknown +0x16 uint8_t field_0x16
+// @field Unknown +0x194 int32_t frameCount
+// @field Unknown +0x1A4 uint32_t* frameDataArray
+// @field Unknown +0x1C4 int32_t currentFrameIndex
+// @field Unknown +0x1C8 uint32_t field_0x1C8
+// @field Unknown +0x24C void* activeFrameObj
+// @field Unknown +0x250 void* field_0x250
+// @field Unknown +0x254 uint8_t hasCachedFrame0
+// @field Unknown +0x258 void* cachedFrame0Obj
+// @field Unknown +0xEF0 uint8_t errorStringObj
+
+
+extern void* __thiscall ext_006E7440(void* self, DWORD index);
+extern void* __cdecl ext_006A5C62(size_t size);
+extern void* __thiscall ext_00789A30(void* self, uint32_t arg1, uint32_t arg2, uint8_t arg3, uint8_t arg4, uint32_t arg5);
+extern bool __thiscall ext_0078A640(void* self);
+extern BOOLEAN __thiscall ext_00724F00(void* self);
+extern bool __thiscall ext_00725180(void* self);
+extern void __thiscall ext_00725440(void* self);
+
+extern bool __thiscall fn_00724FE0(void* self, int32_t frameIndex) {
+    if (lift_field<int32_t>(self, 0x1C4) != -1) {
+        return false;
+    }
+
+    if (lift_field<int32_t>(self, 0x194) <= frameIndex) {
+        ext_006E7440(&lift_field<uint8_t>(self, 0xEF0), 7);
+        return false;
+    }
+
+    lift_field<int32_t>(self, 0x1C4) = frameIndex;
+
+    if (frameIndex == 0 && lift_field<uint8_t>(self, 0x254) != 0) {
+        void* cached = lift_field<void*>(self, 0x258);
+        lift_field<void*>(self, 0x24C) = cached;
+        lift_field<void*>(self, 0x250) = cached;
+    } else {
+        void* obj = ext_006A5C62(0x44);
+        if (obj != nullptr) {
+            uint8_t arg4 = lift_field<uint8_t>(self, 0x16);
+            uint8_t arg3 = lift_field<uint8_t>(self, 0x15);
+            uint32_t* frameDataArray = lift_field<uint32_t*>(self, 0x1A4);
+            uint32_t arg2 = frameDataArray[frameIndex];
+            uint32_t arg1 = lift_field<uint32_t>(self, 0x10);
+            obj = ext_00789A30(obj, arg1, arg2, arg3, arg4, 0);
+        }
+
+        lift_field<void*>(self, 0x24C) = obj;
+        lift_field<void*>(self, 0x250) = obj;
+
+        if (!ext_0078A640(obj)) {
+            ext_00724F00(self);
+            ext_006E7440(&lift_field<uint8_t>(self, 0xEF0), 0);
+            return false;
+        }
+
+        if (lift_field<uint8_t>(self, 0x15) != 0) {
+            if (!ext_00725180(self)) {
+                ext_00724F00(self);
+                ext_006E7440(&lift_field<uint8_t>(self, 0xEF0), 0);
+                return false;
+            }
+        }
+
+        if (lift_field<int32_t>(self, 0x1C4) == 0) {
+            void* active = lift_field<void*>(self, 0x24C);
+            lift_field<uint8_t>(self, 0x254) = 1;
+            lift_field<void*>(self, 0x258) = active;
+        }
+    }
+
+    if (lift_field<uint8_t>(self, 0x15) != 0) {
+        ext_00725440(self);
+    }
+
+    lift_field<uint32_t>(self, 0x1C8) = 0;
+    return true;
+}
+} // namespace lift_00724FE0
