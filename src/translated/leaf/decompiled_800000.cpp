@@ -16,6 +16,7 @@ uint32_t fn_0080FC40(uint32_t size) {
 } // namespace lift_0080FC40
 #include <cstdarg>
 #include <cmath>
+#include <vector>
 
 // [0x0080B530] sub_0080B530 (16 bytes)
 namespace lift_0080B530 {
@@ -8097,3 +8098,120 @@ uint32_t fn_00805FA0(uint32_t mode, uint32_t arg1, uint32_t arg2, uint32_t arg3,
     return err_code;
 }
 } // namespace lift_00805FA0
+
+// [0x008023C0]
+namespace lift_008023C0 {
+extern void ext_006A6EC0();
+extern void ext_006A745E();
+extern uint32_t mem_00AA7E40;
+
+extern void __thiscall ext_004D3930(void* self, void* arg);
+extern void __thiscall ext_00802B80(void* self, void* arg);
+extern int32_t __thiscall ext_00802B90(void* self);
+extern void __thiscall ext_00802D40(uintptr_t ecx);
+extern void __thiscall ext_00802D90(void* self, int32_t* out1, int32_t* out2);
+extern void ext_007D95F0(void* arg);
+extern void __thiscall ext_00802E10(void* self, int32_t* a1, int32_t* a2, int32_t* a3, int32_t* a4, int32_t* a5, int32_t* a6);
+extern void __thiscall ext_008037E0(void* self, const float* arg1, const int32_t* arg2, int32_t arg3, const int32_t* arg4, int32_t arg5, void* arg6);
+extern int32_t __thiscall ext_00802FD0(void* self, int32_t* out, int32_t* state, const int32_t* idsB, int32_t countB, const int32_t* idsA, int32_t countA);
+extern uint32_t ext_00802320(uint32_t* a1, uint32_t* a2, uint32_t* a3, uint32_t* a4, int32_t a5, int32_t a6);
+extern int32_t __thiscall ext_00802E90(void* self, int32_t bitMask, int32_t* outFlag, int32_t* outSel, const int32_t* inBits, const int32_t* inAux);
+extern void ext_007D9610(uint32_t* self);
+
+// @name solveConstrainedSystem_008023C0
+// @summary Iteratively partitions indices, solves linear systems, and checks convergence/cycling via bitmask history.
+// @field Self +0x04 int32_t count
+// @field Self +0x14 int32_t field_0x14
+// @field Self +0x18 void* field_0x18
+// @field Self +0x1C void* field_0x1C
+// @field Self +0x20 float field_0x20
+// @field Self +0x24 void* field_0x24
+// @field Self +0x28 void* field_0x28
+// @field Self +0x30 void* field_0x30
+// @field Self +0x44 void* field_0x44
+void __thiscall sub_008023C0(
+    void* self,
+    void* arg0,
+    const float* arg1,
+    void* arg2,
+    void* arg3,
+    int32_t max_iters,
+    void* arg5,
+    float arg6,
+    void* arg7)
+{
+    int32_t count = lift_field<int32_t>(self, 0x04);
+    (void)ext_006A6EC0;
+    (void)ext_006A745E;
+    (void)mem_00AA7E40;
+    std::vector<int32_t> buf1(count);
+    std::vector<int32_t> buf2(count);
+    std::vector<uint32_t> buf3(count);
+    std::vector<uint32_t> buf4(count);
+    std::vector<int32_t> buf5(count);
+    std::vector<int32_t> buf6(count);
+
+    lift_field<float>(self, 0x20) = arg6;
+    lift_field<void*>(self, 0x18) = arg5;
+    lift_field<void*>(self, 0x28) = arg0;
+
+    using VFunc4 = void(__thiscall*)(void*, void*, const float*);
+    void** vtable = *reinterpret_cast<void***>(arg0);
+    reinterpret_cast<VFunc4>(vtable[4])(arg0, lift_field<void*>(self, 0x30), arg1);
+
+    ext_004D3930(self, arg3);
+    ext_00802B80(self, arg2);
+
+    if (ext_00802B90(self) == count) {
+        return;
+    }
+
+    ext_00802D40(reinterpret_cast<uintptr_t>(self));
+    ext_00802D90(self, buf1.data(), buf2.data());
+
+    std::memset(lift_field<void*>(self, 0x24), 0, static_cast<size_t>(count) * 4);
+    std::memset(lift_field<void*>(self, 0x44), 0, static_cast<size_t>(lift_field<int32_t>(self, 0x14)) * 4);
+
+    int32_t iter = 0;
+    int32_t done = 0;
+    int32_t changed = 1;
+
+    while (iter != max_iters && done == 0 && changed != 0) {
+        ext_007D95F0(lift_field<void*>(self, 0x1C));
+
+        for (int32_t i = 0; i < count; ++i) {
+            buf3[i] = (buf3[i] << 1) | (static_cast<uint32_t>(buf1[i]) & 1u);
+            buf4[i] = (buf4[i] << 1) | (static_cast<uint32_t>(buf2[i]) & 1u);
+        }
+
+        int32_t countA = 0;
+        int32_t countB = 0;
+        ext_00802E10(self, buf5.data(), buf6.data(), &countA, &countB, buf1.data(), buf2.data());
+        ext_008037E0(self, arg1, buf6.data(), countB, buf5.data(), countA, arg7);
+        changed = ext_00802FD0(self, buf1.data(), buf2.data(), buf5.data(), countA, buf6.data(), countB);
+
+        if (changed != 0) {
+            uint32_t mask = ext_00802320(
+                reinterpret_cast<uint32_t*>(buf1.data()),
+                reinterpret_cast<uint32_t*>(buf2.data()),
+                buf4.data(),
+                buf3.data(),
+                iter,
+                count);
+            done = static_cast<int32_t>(mask);
+            if (mask != 0) {
+                done = ext_00802E90(
+                    self,
+                    static_cast<int32_t>(mask),
+                    buf1.data(),
+                    buf2.data(),
+                    reinterpret_cast<const int32_t*>(buf3.data()),
+                    reinterpret_cast<const int32_t*>(buf4.data()));
+            }
+        }
+
+        ext_007D9610(lift_field<uint32_t*>(self, 0x1C));
+        ++iter;
+    }
+}
+} // namespace lift_008023C0
