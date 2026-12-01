@@ -4181,3 +4181,241 @@ int fn_007FCF50(void* self, const float* dir, float** outCursor, const float* ce
     return m2;
 }
 } // namespace lift_007FCF50
+
+// [0x007FB180] sub_007FB180 (992 bytes)
+namespace lift_007FB180 {
+// Known callee 0x006A7250: thunk_MSVCR80__CIsqrt (IAT jump thunk forwarding to MSVCR80!_CIsqrt.)
+extern void ext_006A7250();
+extern int mem_0092A278;
+extern int mem_0099D148;
+extern int mem_0092C180;
+extern int mem_0093F7B8;
+
+// @name classifyDeltaAndOffset_007FB180
+// @summary Classifies per-axis deltas between two vectors, writes a normalized direction, computes an offset point o = a + t1*p, and returns a packed flag word through u; returns false on the early-out branch.
+bool fn_007FB180(const float* a, const float* b, float* p, float* o, float* x,
+                 uint16_t* u, float t0, float t1) {
+    // Stack frame: fr[k] mirrors the original [esp+k] slots (k = 0..0x33).
+    // The x87 stack is modelled with double locals; every fstp dword rounds to float.
+    alignas(8) unsigned char fr[0x34] = {};
+    std::memcpy(fr + 0x2C, &t0, 4);
+    std::memcpy(fr + 0x30, &t1, 4);
+
+    auto put_f = [&](int k, double v) { float f = static_cast<float>(v); std::memcpy(fr + k, &f, 4); };
+    auto get_f = [&](int k) -> double { float f; std::memcpy(&f, fr + k, 4); return f; };
+    auto put_d = [&](int k, double v) { std::memcpy(fr + k, &v, 8); };
+    auto get_d = [&](int k) -> double { double v; std::memcpy(&v, fr + k, 8); return v; };
+    auto get_i = [&](int k) -> int32_t { int32_t v; std::memcpy(&v, fr + k, 4); return v; };
+
+    const double kSum = *reinterpret_cast<const double*>(&mem_0092A278);
+    const double kCmp = *reinterpret_cast<const double*>(&mem_0092C180);
+    const float  kMax = *reinterpret_cast<const float*>(&mem_0099D148);
+    const float  kNeg1 = *reinterpret_cast<const float*>(&mem_0093F7B8);
+
+    int32_t ecx = 0;
+
+    // ---- Stage 1: per-axis classification -------------------------------
+    put_f(8, 0.0);                       // fst [esp+4] before push: L8 = 0
+    p[0] = 0.0f;
+    p[1] = 0.0f;
+    p[2] = 0.0f;
+
+    // x axis
+    {
+        const double ax = a[0];
+        const double bx = b[0];
+        bool taken = false;
+        double s = 0.0;
+        if (bx < ax) {
+            taken = true;
+            s = bx;
+        } else if (-bx > ax) {
+            taken = true;
+            s = -bx;
+        }
+        if (taken) {
+            ecx = 1;
+            put_f(4, s - ax);
+            const double d = get_f(4);
+            put_f(8, d * d + kSum);
+            p[0] = static_cast<float>(d);
+        }
+    }
+
+    // y and z axes (identical shape; accumulate squares into L8, count into ecx)
+    for (int i = 1; i <= 2; ++i) {
+        const double ai = a[i];
+        const double bi = b[i];
+        bool taken = false;
+        double s = 0.0;
+        if (bi < ai) {
+            taken = true;
+            s = bi;
+        } else if (-bi > ai) {
+            taken = true;
+            s = -bi;
+        }
+        if (taken) {
+            ecx += 1;
+            put_f(4, s - ai);
+            const double d = get_f(4);
+            put_f(8, d * d + get_f(8));
+            p[i] = static_cast<float>(d);
+        }
+    }
+
+    // ---- Stage 2: compare (T0+T1)^2 against accumulated L8 ---------------
+    const double L8 = get_f(8);
+    put_d(8, static_cast<double>(t1));  // fst qword [esp+8]: overlays L8 with double(T1)
+    {
+        const double sm = static_cast<double>(t0) + static_cast<double>(t1);
+        put_f(0x2C, sm * sm);
+    }
+    const double s2 = get_f(0x2C);
+    if (s2 < L8) {
+        return false;                    // fall-through: al = 0
+    }
+
+    put_f(0x2C, static_cast<double>(t0) * static_cast<double>(t0));
+    const double t0sq = get_f(0x2C);
+
+    if (t0sq < L8) {
+        // ---- Path H: normalize p, build offset o from a/b, return true ----
+        *u = static_cast<uint16_t>((3 - ecx) | 0x300);
+
+        const double s3 = (static_cast<double>(p[0]) * p[0] +
+                           static_cast<double>(p[1]) * p[1]) +
+                          static_cast<double>(p[2]) * p[2];
+        put_f(0x2C, s3);
+        const double sv = get_f(0x2C);
+        ext_006A7250();                  // CRT _CIsqrt (x87 ST0 in/out)
+        put_f(0x2C, std::sqrt(sv));
+        const double r = get_f(0x2C);
+
+        put_f(0x28, 1.0 / r);
+        const double inv = get_f(0x28);
+
+        put_f(0x28, static_cast<double>(p[0]) * inv);
+        const double n0 = get_f(0x28);
+        p[0] = static_cast<float>(n0);
+
+        put_f(0x28, static_cast<double>(p[1]) * inv);
+        const double n1 = get_f(0x28);
+        p[1] = static_cast<float>(n1);
+
+        put_f(0x28, static_cast<double>(p[2]) * inv);
+        const double q2 = get_f(0x28);
+        p[2] = static_cast<float>(q2);
+
+        const double D = get_d(4);
+        put_f(4, n0 * D);
+        put_f(8, n1 * D);
+        put_f(0x0C, q2 * D);
+
+        put_f(0x10, static_cast<double>(a[0]) + get_f(4));
+        put_f(0x14, get_f(8) + static_cast<double>(a[1]));
+        put_f(0x18, static_cast<double>(a[2]) + get_f(0x0C));
+
+        o[0] = static_cast<float>(get_f(0x10));
+        o[1] = static_cast<float>(get_f(0x14));
+        o[2] = static_cast<float>(get_f(0x18));
+
+        *x = static_cast<float>(r - D);
+        return true;
+    }
+
+    // ---- Path G: candidate-axis search, then o = a + p*t1 ------------------
+    put_f(0x2C, kMax);
+    {
+        const double b0 = b[0];
+        const double a0 = a[0];
+        put_f(0x30, b0 - a0);
+        put_f(0x30, std::fabs(get_f(0x30)));
+        const double ad0 = get_f(0x30);
+        if (ad0 < kCmp) {
+            ecx = 0;
+            put_f(0x2C, ad0);
+            put_f(0x30, kNeg1);
+        } else {
+            ecx = get_i(0x2C);
+        }
+
+        put_f(8, a0 + b0);
+        put_f(8, std::fabs(get_f(8)));
+        const double aS = get_f(8);
+        const double m = get_f(0x2C);
+        if (m > aS) {
+            ecx = 0;
+            put_f(0x2C, aS);
+            put_f(0x30, 1.0);
+        }
+    }
+
+    // y candidate
+    {
+        const double b1 = b[1];
+        const double a1 = a[1];
+        put_f(8, b1 - a1);
+        put_f(8, std::fabs(get_f(8)));
+        const double ad1 = get_f(8);
+        if (get_f(0x2C) > ad1) {
+            put_f(0x2C, ad1);
+            ecx = 1;
+            put_f(0x30, kNeg1);
+        }
+        put_f(8, a1 + b1);
+        put_f(8, std::fabs(get_f(8)));
+        const double aS1 = get_f(8);
+        if (get_f(0x2C) > aS1) {
+            put_f(0x2C, aS1);
+            ecx = 1;
+            put_f(0x30, 1.0);
+        }
+    }
+
+    // z candidate
+    {
+        const double b2 = b[2];
+        const double a2 = a[2];
+        put_f(8, b2 - a2);
+        put_f(8, std::fabs(get_f(8)));
+        const double ad2 = get_f(8);
+        if (get_f(0x2C) > ad2) {
+            put_f(0x2C, ad2);
+            ecx = 2;
+            put_f(0x30, kNeg1);
+        }
+        put_f(8, a2 + b2);
+        put_f(8, std::fabs(get_f(8)));
+        const double aS2 = get_f(8);
+        if (get_f(0x2C) > aS2) {
+            put_f(0x30, 1.0);
+            ecx = 2;
+        }
+    }
+
+    const double v30 = get_f(0x30);
+    const int k = ecx;
+    p[k] = static_cast<float>(v30);
+
+    put_f(0x2C, std::fabs(static_cast<double>(a[k])));
+    const double ak = get_f(0x2C);
+    const double e = ak - static_cast<double>(b[k]);
+    x[0] = static_cast<float>(e - static_cast<double>(t1));
+
+    put_f(0x14, static_cast<double>(p[0]) * static_cast<double>(t1));
+    put_f(0x18, static_cast<double>(p[1]) * static_cast<double>(t1));
+    put_f(0x1C, static_cast<double>(p[2]) * static_cast<double>(t1));
+
+    put_f(8, get_f(0x14) + static_cast<double>(a[0]));
+    put_f(0x0C, get_f(0x18) + static_cast<double>(a[1]));
+    put_f(0x10, static_cast<double>(a[2]) + get_f(0x1C));
+
+    o[0] = static_cast<float>(get_f(8));
+    o[1] = static_cast<float>(get_f(0x0C));
+    o[2] = static_cast<float>(get_f(0x10));
+
+    *u = 0x302;
+    return true;
+}
+} // namespace lift_007FB180
