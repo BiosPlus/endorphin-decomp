@@ -9436,3 +9436,88 @@ float* __thiscall sub_004875A0(const float* self, float* out, const float* rhs) 
     return out;
 }
 } // namespace lift_004875A0
+
+// [0x0048A1D0]
+namespace lift_0048A1D0 {
+void* __thiscall ext_005A0FF0(void* self, const void* arg0);
+void __thiscall ext_0067E820(float* self, const float* rhs);
+float* __thiscall ext_004875A0(const float* self, float* out, const float* rhs);
+void __thiscall ext_0067E990(float* self, const float* rhs);
+void __thiscall ext_0051D130(void* self, float arg1, const float* arg2);
+void __thiscall ext_00519CF0(void* self);
+extern uintptr_t mem_00925134;
+
+// @name sub_0048A1D0
+// @summary Evaluates transforms for each entry in the vector and updates its vector channel at +0x4.
+// @field VectorContainer +0x04 uint8_t* begin
+// @field VectorContainer +0x08 uint8_t* end
+void __thiscall fn_0048A1D0(void* self, void* arg0, uint32_t arg1) {
+    uint8_t* begin = lift_field<uint8_t*>(self, 0x04);
+    uint8_t* end = lift_field<uint8_t*>(self, 0x08);
+    auto invalid_param = reinterpret_cast<void(__cdecl*)()>(mem_00925134);
+
+    if (begin > end) {
+        invalid_param();
+    }
+
+    for (uint8_t* esi = begin; esi != end; esi += 0x68) {
+        if (esi >= end) {
+            invalid_param();
+        }
+
+        uint8_t* entry_obj = lift_field<uint8_t*>(esi, 0x00);
+        void* lookup_ctx = lift_field<void*>(arg0, 0x168);
+        void* ebp = ext_005A0FF0(lookup_ctx, entry_obj + 0x20);
+        if (!ebp) {
+            continue;
+        }
+
+        void* obj4 = static_cast<uint8_t*>(ebp) + 0x04;
+        auto get_mat_obj = *reinterpret_cast<float* (__thiscall**)(void*, uint32_t)>(
+            *reinterpret_cast<uintptr_t*>(obj4) + 0x0c);
+        const float* src_mat = get_mat_obj(obj4, arg1);
+
+        float mat[16];
+        for (int i = 0; i < 16; ++i) {
+            mat[i] = src_mat[i];
+        }
+
+        void* alt = lift_field<void*>(ebp, 0x180);
+        if (alt) {
+            void* alt4 = static_cast<uint8_t*>(alt) + 0x04;
+            auto get_mat_alt = *reinterpret_cast<float* (__thiscall**)(void*, uint32_t)>(
+                *reinterpret_cast<uintptr_t*>(alt4) + 0x0c);
+            const float* alt_mat = get_mat_alt(alt4, arg1);
+            for (int i = 0; i < 16; ++i) {
+                mat[i] = alt_mat[i];
+            }
+            const float* obj_mat = get_mat_obj(obj4, arg1);
+            ext_0067E820(mat, obj_mat);
+        }
+
+        void* sub_obj = lift_field<void*>(ebp, 0x17c);
+        void* sub4 = static_cast<uint8_t*>(sub_obj) + 0x04;
+        auto get_rhs = *reinterpret_cast<const float* (__thiscall**)(void*)>(
+            *reinterpret_cast<uintptr_t*>(obj4) + 0x2c);
+        const float* rhs = get_rhs(obj4);
+
+        auto get_mat_sub = *reinterpret_cast<const float* (__thiscall**)(void*, uint32_t)>(
+            *reinterpret_cast<uintptr_t*>(sub4) + 0x0c);
+        const float* sub_mat = get_mat_sub(sub4, arg1);
+
+        float tmp_mat[16];
+        float* mul_res = ext_004875A0(sub_mat, tmp_mat, rhs);
+        ext_0067E990(mat, mul_res);
+
+        float vec4[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+        void* target = lift_field<void*>(entry_obj, 0x40);
+        auto eval_fn = *reinterpret_cast<void(__thiscall**)(void*, float*, float*)>(
+            *reinterpret_cast<uintptr_t*>(target) + 0x7c);
+        eval_fn(target, vec4, mat);
+
+        void* chan = esi + 0x04;
+        ext_0051D130(chan, 0.0f, vec4);
+        ext_00519CF0(chan);
+    }
+}
+} // namespace lift_0048A1D0
