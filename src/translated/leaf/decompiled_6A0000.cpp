@@ -7585,3 +7585,240 @@ void fn_006A3BB0(const void* in_str, void* out_str, void* license_ctx) {
     ext_00493D90(aes_ctx);
 }
 } // namespace lift_006A3BB0
+
+// [0x006A95E0] sub_006A95E0 (1664 bytes)
+namespace lift_006A95E0 {
+extern void __thiscall ext_006A5C6E(void* self);
+extern void __thiscall ext_006A6778(void* self);
+extern void __thiscall ext_00872742(void* self, uint32_t arg1);
+extern int32_t __cdecl ext_006A84D0(void);
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_006B2900(void* self, void* arg0, uint32_t arg1, uint32_t arg2);
+extern void __thiscall ext_006A8800(void* self, uint32_t arg1, void* arg2);
+extern void* __thiscall ext_006B2590(void* self, void* arg0, uint32_t arg1);
+extern void* __thiscall ext_006B2400(void* self, void* arg0);
+extern void* __thiscall ext_006B2230(void* self, void* arg0, uint8_t arg1, uint8_t arg2, uint8_t arg3, uint8_t arg4);
+extern void* __thiscall ext_006B20A0(void* self, void* arg0);
+extern void* __thiscall ext_006B1E60(void* self, void* arg0);
+extern void* __thiscall ext_006B1C00(void* self, void* arg0);
+extern void* __thiscall ext_006B1AA0(void* self, void* arg0);
+extern void __thiscall ext_006A5FFE(void* self, uint32_t arg1);
+extern uint32_t __thiscall ext_006A9340(void* self, void* arg1);
+extern void* __thiscall ext_006B19B0(void* self);
+extern void* __thiscall ext_006B1900(void* self);
+extern void* __thiscall ext_006B1830(void* self);
+extern uint32_t __stdcall ext_006A63D6(uint32_t lpszName, uint32_t lpszType);
+
+extern uint32_t mem_00924100;
+extern uint32_t mem_009256D4;
+extern uint32_t mem_00925680;
+
+// @name Unknown::ctor_006A95E0
+// @class Unknown
+// @summary Constructor: initializes base CWnd and embedded subobjects, registers window class, populates 16 indexed items and 5 auxiliary items, loads stock/bitmap GDI resources, and caches system colors.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x54 uint32_t field_0x54
+// @field Unknown +0x58 uint32_t field_0x58
+// @field Unknown +0x5C uint32_t field_0x5C
+// @field Unknown +0x60 uint32_t field_0x60
+// @field Unknown +0x64 uint32_t field_0x64
+// @field Unknown +0x68 uint32_t field_0x68
+// @field Unknown +0x74 uint32_t field_0x74
+// @field Unknown +0x88 uint32_t field_0x88
+// @field Unknown +0x9C uint32_t field_0x9C
+// @field Unknown +0xB0 uint32_t field_0xB0
+// @field Unknown +0xCC uint32_t field_0xCC
+// @field Unknown +0xD0 uint32_t field_0xD0
+// @field Unknown +0xD4 uint32_t field_0xD4
+// @field Unknown +0xD8 uint32_t field_0xD8
+// @field Unknown +0xDC uint32_t field_0xDC
+// @field Unknown +0xE0 uint32_t field_0xE0
+// @field Unknown +0xE4 uint32_t field_0xE4
+// @field Unknown +0xE8 uint32_t field_0xE8
+// @field Unknown +0xEC uint32_t field_0xEC
+// @field Unknown +0xF0 uint32_t field_0xF0
+// @field Unknown +0xF4 uint8_t field_0xF4
+// @field Unknown +0xF5 uint8_t field_0xF5
+// @field Unknown +0xF6 uint8_t field_0xF6
+// @field Unknown +0xF8 uint32_t field_0xF8
+// @field Unknown +0xFC uint8_t field_0xFC
+// @field Unknown +0xFD uint8_t field_0xFD
+// @field Unknown +0x100 uint32_t field_0x100
+// @field Unknown +0x104 uint32_t field_0x104
+// @field Unknown +0x108 uint32_t field_0x108
+// @field Unknown +0x15C uint8_t field_0x15C
+// @field Unknown +0x168 uint8_t field_0x168
+// @field Unknown +0x169 uint8_t field_0x169
+// @field Unknown +0x16C uint32_t field_0x16C
+// @field Unknown +0x170 uint8_t field_0x170
+// @field Unknown +0x174 uint32_t field_0x174
+// @field Unknown +0x178 uint8_t field_0x178
+// @field Unknown +0x179 uint8_t field_0x179
+// @field Unknown +0x17C uint32_t field_0x17C
+// @field Unknown +0x180 uint8_t field_0x180
+// @field Unknown +0x184 uint32_t field_0x184
+// @field Unknown +0x188 uint32_t field_0x188
+// @field Unknown +0x18C uint32_t field_0x18C
+// @field Unknown +0x190 uint32_t field_0x190
+// @field Unknown +0x194 uint32_t field_0x194
+// @field Unknown +0x198 uint8_t field_0x198
+// @field Unknown +0x19C uint32_t field_0x19C
+
+namespace {
+
+inline void* sub_ptr(void* base, size_t offset) {
+    return static_cast<uint8_t*>(base) + offset;
+}
+
+void init_subobj_530(void* self, size_t offset, uint32_t vtable) {
+    void* sub = sub_ptr(self, offset);
+    ext_006A6778(sub);
+    *static_cast<uint32_t*>(sub) = vtable;
+}
+
+void init_vtbl_only(void* self, void* obj, uint32_t vtable) {
+    if (obj) {
+        *static_cast<uint32_t*>(obj) = vtable;
+    }
+    ext_006A9340(self, obj);
+}
+
+} // namespace
+
+void* __thiscall fn_006A95E0(void* self) {
+    ext_006A5C6E(self);
+    *static_cast<uint32_t*>(self) = 0x00990BB4u;
+
+    for (size_t off = 0x54; off <= 0x68; off += 4) {
+        lift_field<uint32_t>(self, off) = 0;
+    }
+
+    init_subobj_530(self, 0x74, 0x00990924u);
+    init_subobj_530(self, 0x88, 0x0099093Cu);
+    init_subobj_530(self, 0x9C, 0x00990954u);
+
+    void* sub_b0 = sub_ptr(self, 0xB0);
+    ext_00872742(sub_b0, 10);
+    *static_cast<uint32_t*>(sub_b0) = 0x0099096Cu;
+
+    lift_field<uint32_t>(self, 0xD0) = 0;
+    lift_field<uint32_t>(self, 0xCC) = 0x0092C4ACu;
+    lift_field<uint32_t>(self, 0xD8) = 0;
+    lift_field<uint32_t>(self, 0xD4) = 0x0092C4ACu;
+
+    void* sub_dc = sub_ptr(self, 0xDC);
+    lift_field<uint32_t>(self, 0xE0) = 0;
+    lift_field<uint32_t>(self, 0xDC) = 0x0092A5D4u;
+
+    lift_field<uint32_t>(self, 0xE4) = 0x10;
+    lift_field<uint32_t>(self, 0xE8) = 0xFFFFFFFFu;
+    lift_field<uint32_t>(self, 0xEC) = 0;
+    lift_field<uint32_t>(self, 0xF0) = 0;
+    lift_field<uint8_t>(self, 0xF4) = 0;
+    lift_field<uint8_t>(self, 0xF5) = 1;
+    lift_field<uint8_t>(self, 0xF6) = 0;
+    lift_field<uint32_t>(self, 0xF8) = 0x28;
+    lift_field<uint8_t>(self, 0xFC) = 0;
+    lift_field<uint8_t>(self, 0xFD) = 1;
+    lift_field<uint32_t>(self, 0x100) = 0;
+    lift_field<uint32_t>(self, 0x104) = 0;
+
+    void* sub_108 = sub_ptr(self, 0x108);
+    ext_006A5C6E(sub_108);
+    *static_cast<uint32_t*>(sub_108) = 0x00990994u;
+
+    lift_field<uint8_t>(self, 0x15C) = 0;
+    lift_field<uint8_t>(self, 0x168) = 0;
+    lift_field<uint8_t>(self, 0x169) = 0;
+    lift_field<uint32_t>(self, 0x16C) = 1;
+    lift_field<uint8_t>(self, 0x170) = 0;
+    lift_field<uint32_t>(self, 0x174) = 0;
+    lift_field<uint8_t>(self, 0x178) = 0;
+    lift_field<uint8_t>(self, 0x179) = 0;
+    lift_field<uint32_t>(self, 0x17C) = 0;
+    lift_field<uint8_t>(self, 0x180) = 0;
+    lift_field<uint32_t>(self, 0x184) = 0x00C0C0C0u;
+    lift_field<uint8_t>(self, 0x198) = 0;
+    lift_field<uint32_t>(self, 0x19C) = 0;
+
+    ext_006A84D0();
+
+    void* obj = ext_006A5C62(0x14);
+    ext_006A8800(self, 0x0092DFC8u, obj ? ext_006B2900(obj, self, 0, 0) : nullptr);
+
+    obj = ext_006A5C62(0x14);
+    ext_006A8800(self, 0x00990BA4u, obj ? ext_006B2900(obj, self, 1, 0) : nullptr);
+
+    obj = ext_006A5C62(0x14);
+    ext_006A8800(self, 0x00990B98u, obj ? ext_006B2900(obj, self, 0, 1) : nullptr);
+
+    obj = ext_006A5C62(0x14);
+    ext_006A8800(self, 0x0092DF88u, obj ? ext_006B2590(obj, self, 0) : nullptr);
+
+    obj = ext_006A5C62(0x10);
+    ext_006A8800(self, 0x00990B8Cu, obj ? ext_006B2400(obj, self) : nullptr);
+
+    obj = ext_006A5C62(0x14);
+    ext_006A8800(self, 0x00990B84u, obj ? ext_006B2590(obj, self, 1) : nullptr);
+
+    obj = ext_006A5C62(0x14);
+    ext_006A8800(self, 0x0092DF90u, obj ? ext_006B2230(obj, self, 0, 0, 0, 0) : nullptr);
+
+    obj = ext_006A5C62(0x14);
+    ext_006A8800(self, 0x00990B78u, obj ? ext_006B2230(obj, self, 1, 0, 0, 0) : nullptr);
+
+    obj = ext_006A5C62(0x14);
+    ext_006A8800(self, 0x00990B70u, obj ? ext_006B2230(obj, self, 0, 1, 0, 0) : nullptr);
+
+    obj = ext_006A5C62(0x14);
+    ext_006A8800(self, 0x00990B64u, obj ? ext_006B2230(obj, self, 1, 1, 0, 0) : nullptr);
+
+    obj = ext_006A5C62(0x14);
+    ext_006A8800(self, 0x0092DFA8u, obj ? ext_006B2230(obj, self, 1, 1, 1, 0) : nullptr);
+
+    obj = ext_006A5C62(0x10);
+    ext_006A8800(self, 0x00990B58u, obj ? ext_006B20A0(obj, self) : nullptr);
+
+    obj = ext_006A5C62(0x10);
+    ext_006A8800(self, 0x00990B4Cu, obj ? ext_006B1E60(obj, self) : nullptr);
+
+    obj = ext_006A5C62(0x10);
+    ext_006A8800(self, 0x00990B44u, obj ? ext_006B1C00(obj, self) : nullptr);
+
+    obj = ext_006A5C62(0x10);
+    ext_006A8800(self, 0x0092DFD0u, obj ? ext_006B1AA0(obj, self) : nullptr);
+
+    obj = ext_006A5C62(0x14);
+    ext_006A8800(self, 0x0092DF98u, obj ? ext_006B2230(obj, self, 0, 0, 0, 1) : nullptr);
+
+    using GetStockObjectFn = uint32_t(__stdcall*)(int32_t);
+    auto get_stock_object = reinterpret_cast<GetStockObjectFn>(mem_00924100);
+    ext_006A5FFE(sub_dc, get_stock_object(0x11));
+
+    init_vtbl_only(self, ext_006A5C62(0x04), 0x0099090Cu);
+    init_vtbl_only(self, ext_006A5C62(0x04), 0x00990918u);
+
+    obj = ext_006A5C62(0x04);
+    ext_006A9340(self, obj ? ext_006B19B0(obj) : nullptr);
+
+    obj = ext_006A5C62(0x04);
+    ext_006A9340(self, obj ? ext_006B1900(obj) : nullptr);
+
+    obj = ext_006A5C62(0x04);
+    ext_006A9340(self, obj ? ext_006B1830(obj) : nullptr);
+
+    using LoadBitmapAFn = uint32_t(__stdcall*)(uint32_t, uint32_t);
+    auto load_bitmap_a = reinterpret_cast<LoadBitmapAFn>(mem_009256D4);
+    ext_006A5FFE(sub_ptr(self, 0xCC), load_bitmap_a(ext_006A63D6(0x7D4, 2), 0x7D4));
+    ext_006A5FFE(sub_ptr(self, 0xD4), load_bitmap_a(ext_006A63D6(0x7D2, 2), 0x7D2));
+
+    using GetSysColorFn = uint32_t(__stdcall*)(int32_t);
+    auto get_sys_color = reinterpret_cast<GetSysColorFn>(mem_00925680);
+    lift_field<uint32_t>(self, 0x188) = get_sys_color(0x0D);
+    lift_field<uint32_t>(self, 0x18C) = get_sys_color(0x05);
+    lift_field<uint32_t>(self, 0x190) = get_sys_color(0x0E);
+    lift_field<uint32_t>(self, 0x194) = get_sys_color(0x08);
+
+    return self;
+}
+} // namespace lift_006A95E0
