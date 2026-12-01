@@ -3343,3 +3343,107 @@ extern uint8_t __thiscall fn_00778930(void* self, void* arg0) {
     return 1;
 }
 } // namespace lift_00778930
+
+// [0x00778B20]
+namespace lift_00778B20 {
+// @name Unknown::serializeTypeAndFlags_00778B20
+// @class Unknown
+// @summary Serializes the Type string and TypeFlags string list from arg (or "Null" fallback) to this->+0xAC+4, then cleans up temporaries.
+// @field Unknown +0xAC void* serializer
+
+
+extern void ext_008C130F(void);
+extern void* __thiscall ext_006B9D80(void* ecx, const char* s);
+extern void* __thiscall ext_006E72A0(void* self);
+extern double __thiscall ext_0071DEA0(void* self);
+extern void* __thiscall ext_006B9E60(void* self, void* arg);
+extern void __thiscall ext_006B9D70(void* self);
+extern void* __thiscall ext_006E7390(void* self, uint32_t arg1);
+extern void* __thiscall ext_0077F650(void* self, uint32_t flags);
+extern void __thiscall ext_006D2250(void* self);
+extern void __thiscall ext_006D2160(void* self);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern void __thiscall ext_007275F0(void* self, const char* key);
+extern void __thiscall ext_007279A0(void* self, int32_t val);
+extern void __thiscall ext_007283B0(void* self);
+extern void __cdecl ext_006A5C5C(void* ptr);
+
+extern uint8_t __thiscall fn_00778B20(void* self, void* arg) {
+    (void)&ext_008C130F;
+    alignas(4) uint8_t local_str[0x4c]{};
+    alignas(4) uint8_t local_flags[0x20]{};
+    alignas(4) uint8_t items_obj[0x20]{};
+    alignas(4) uint8_t tmp_obj[0x4c]{};
+
+    ext_006B9D80(local_str, reinterpret_cast<const char*>(0x00AA8CC4u));
+    ext_006E72A0(local_flags);
+
+    if (arg != nullptr) {
+        (void)ext_0071DEA0(arg);
+        uint32_t* arg_vtable = *reinterpret_cast<uint32_t**>(arg);
+
+        using Vfn7 = void*(__thiscall*)(void*, void*);
+        void* v7 = reinterpret_cast<Vfn7>(arg_vtable[7])(arg, tmp_obj);
+        ext_006B9E60(local_str, v7);
+        ext_006B9D70(tmp_obj);
+
+        using Vfn8 = uint32_t(__thiscall*)(void*, void*);
+        uint32_t v8 = reinterpret_cast<Vfn8>(arg_vtable[8])(arg, items_obj);
+        ext_006E7390(local_flags, v8);
+
+        *reinterpret_cast<uint32_t*>(items_obj) = 0x00993CE0u;
+        int32_t item_count = *reinterpret_cast<int32_t*>(items_obj + 0x04);
+        for (int32_t i = 0; i < item_count; ++i) {
+            void** items = *reinterpret_cast<void***>(items_obj + 0x14);
+            void* item = items[i];
+            if (item != nullptr) {
+                ext_0077F650(item, 1u);
+            }
+        }
+        ext_006D2250(items_obj + 0x04);
+        ext_006D2160(items_obj + 0x04);
+    } else {
+        uint32_t* lf_vtable = *reinterpret_cast<uint32_t**>(local_flags);
+        uint32_t arg_val = *reinterpret_cast<uint32_t*>(local_flags + 0x04);
+        using Vfn2 = void(__thiscall*)(void*, uint32_t, uint32_t, uint32_t);
+        reinterpret_cast<Vfn2>(lf_vtable[2])(local_flags, arg_val, 0x00AA8CC4u, 0u);
+    }
+
+    int32_t type_val = ext_006E7460(local_str);
+    uint8_t* writer = *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(self) + 0xac) + 4;
+    ext_007275F0(writer, reinterpret_cast<const char*>(0x00AA8E24u));
+    ext_007279A0(writer, type_val);
+    ext_007283B0(writer);
+
+    writer = *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(self) + 0xac) + 4;
+    ext_007275F0(writer, reinterpret_cast<const char*>(0x00AAEB08u));
+
+    int32_t flag_count = *reinterpret_cast<int32_t*>(local_flags + 0x04);
+    for (int32_t i = 0; i < flag_count; ++i) {
+        void** items = *reinterpret_cast<void***>(local_flags + 0x14);
+        int32_t flag_val = ext_006E7460(items[i]);
+        writer = *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(self) + 0xac) + 4;
+        ext_007279A0(writer, flag_val);
+    }
+
+    writer = *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(self) + 0xac) + 4;
+    ext_007283B0(writer);
+
+    *reinterpret_cast<uint32_t*>(local_flags) = 0x00993CE0u;
+    int32_t cleanup_count = *reinterpret_cast<int32_t*>(local_flags + 0x04);
+    for (int32_t i = 0; i < cleanup_count; ++i) {
+        void** items = *reinterpret_cast<void***>(local_flags + 0x14);
+        void* item = items[i];
+        if (item != nullptr) {
+            ext_006B9D70(item);
+            ext_006A5C5C(item);
+        }
+    }
+
+    ext_006D2250(local_flags + 0x04);
+    ext_006D2160(local_flags + 0x04);
+    ext_006B9D70(local_str);
+
+    return 1;
+}
+} // namespace lift_00778B20
