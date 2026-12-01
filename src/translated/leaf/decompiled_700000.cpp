@@ -9975,3 +9975,22 @@ void* __thiscall fn_00703FE0(void* self, uint32_t arg1) {
     return self;
 }
 } // namespace lift_00703FE0
+
+// [0x007055F0] sub_007055F0 (43 bytes)
+namespace lift_007055F0 {
+extern void ext_006FBC70(void* self, DWORD arg);
+
+// @name Node::disconnectIfMatch
+// @class Node
+// @summary If rec is non-null and its first DWORD matches key, forwards rec's second DWORD to ext_006FBC70, otherwise forwards 0.
+void fn_007055F0(void* self, DWORD key, DWORD recAddr) {
+    if (recAddr != 0) {
+        void* rec = reinterpret_cast<void*>(static_cast<uintptr_t>(recAddr));
+        if (lift_field<DWORD>(rec, 0) == key) {
+            ext_006FBC70(self, lift_field<DWORD>(rec, 4));
+            return;
+        }
+    }
+    ext_006FBC70(self, 0);
+}
+} // namespace lift_007055F0
