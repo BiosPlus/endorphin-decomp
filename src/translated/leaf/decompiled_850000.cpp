@@ -6939,3 +6939,96 @@ extern int32_t fn_0085DF30(const char* filename) {
     return 0;
 }
 } // namespace lift_0085DF30
+
+// [0x008578E0]
+namespace lift_008578E0 {
+extern void __cdecl ext_00869310(uint8_t* dst, const uint8_t* src, uint32_t count);
+extern int32_t __cdecl ext_00857BE0(uint8_t* out_buf, int32_t* out_len, const uint8_t* in_buf, int32_t in_len, const uint8_t* key);
+extern void __cdecl ext_008692F0(uint8_t* dst, uint32_t value, uint32_t count);
+
+// @name rsa_pkcs1_v15_sign
+// @summary Pads input data with PKCS#1 v1.5 type 1 padding and performs an RSA CRT private-key operation.
+// @field key +0x00 uint16_t modulus_bits
+int32_t fn_008578E0(uint8_t* out_buf, int32_t* out_len, const uint8_t* in_buf, int32_t in_len, const uint8_t* key) {
+    uint8_t buf[256];
+    uint32_t modulus_bits = *reinterpret_cast<const uint16_t*>(key);
+    int32_t modulus_bytes = static_cast<int32_t>((modulus_bits + 7) >> 3);
+
+    if (static_cast<uint32_t>(in_len + 11) > static_cast<uint32_t>(modulus_bytes)) {
+        return 0x406;
+    }
+
+    uint32_t pad_end = static_cast<uint32_t>(modulus_bytes - in_len - 1);
+    buf[0] = 0x00;
+    buf[1] = 0x01;
+    if (pad_end > 2) {
+        for (uint32_t i = 2; i < pad_end; ++i) {
+            buf[i] = 0xFF;
+        }
+    }
+
+    buf[pad_end] = 0x00;
+    ext_00869310(&buf[pad_end + 1], in_buf, static_cast<uint32_t>(in_len));
+
+    int32_t res = ext_00857BE0(out_buf, out_len, buf, modulus_bytes, key);
+    ext_008692F0(buf, 0, sizeof(buf));
+    return res;
+}
+} // namespace lift_008578E0
+
+// [0x008579B0]
+namespace lift_008579B0 {
+// @name rsa_pkcs1_decrypt
+// @summary Decrypts a PKCS#1 v1.5 padded RSA ciphertext using the CRT private key operation.
+// @field key +0x00 uint16_t modulus_bits
+
+extern int32_t ext_00857BE0(uint8_t* out_buf, int32_t* out_len, const uint8_t* in_buf, int32_t in_len, const uint8_t* key);
+extern void ext_00869310(uint8_t* dst, const uint8_t* src, uint32_t count);
+extern void ext_008692F0(uint8_t* dst, uint32_t value, uint32_t count);
+
+int32_t fn_008579B0(uint8_t* out_buf, int32_t* out_len, const uint8_t* in_buf, uint32_t in_len, const uint8_t* key) {
+    uint16_t bits = *reinterpret_cast<const uint16_t*>(key);
+    int32_t mod_len = static_cast<int32_t>(bits + 7) / 8;
+
+    if (in_len > static_cast<uint32_t>(mod_len)) {
+        return 0x406;
+    }
+
+    uint8_t block[256];
+    int32_t dec_len = 0;
+
+    int32_t err = ext_00857BE0(block, &dec_len, in_buf, static_cast<int32_t>(in_len), key);
+    if (err != 0) {
+        return err;
+    }
+
+    if (dec_len != mod_len) {
+        return 0x406;
+    }
+
+    if (block[0] != 0 || block[1] != 2) {
+        return 0x401;
+    }
+
+    uint32_t idx = 2;
+    uint32_t limit = static_cast<uint32_t>(mod_len - 1);
+    while (idx < limit && block[idx] != 0) {
+        idx++;
+    }
+    idx++;
+
+    if (idx >= static_cast<uint32_t>(mod_len)) {
+        return 0x401;
+    }
+
+    uint32_t data_len = static_cast<uint32_t>(mod_len) - idx;
+    *out_len = static_cast<int32_t>(data_len);
+    if (data_len + 0xb > static_cast<uint32_t>(mod_len)) {
+        return 0x401;
+    }
+
+    ext_00869310(out_buf, &block[idx], data_len);
+    ext_008692F0(block, 0, 0x100);
+    return 0;
+}
+} // namespace lift_008579B0
