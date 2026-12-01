@@ -4727,3 +4727,50 @@ uint8_t fn_0073EF50(void* self, void* target) {
     return 1;
 }
 } // namespace lift_0073EF50
+
+// [0x00731870]
+namespace lift_00731870 {
+// @name Unknown::finalizeAndApply_00731870
+// @class Unknown
+// @summary Connects pending nodes, optionally remaps child targets, and applies indexed children updates when enabled by flag 0xF88 on field_0xAC.
+// @field Unknown +0xAC void* field_0xAC
+// @field Unknown +0xB4 void* field_0xB4
+
+
+extern uint8_t __fastcall ext_0079D6D0(const void* self, int edx_unused);
+extern uint8_t __fastcall ext_007318F0(void* self, int edx_unused, void* arg1);
+extern uint8_t __fastcall ext_0072CF10(void* self, int edx_unused, int index);
+extern uint8_t __fastcall ext_00731A10(void* self, int edx_unused, void* arg1, void* arg2);
+extern uint8_t __fastcall ext_00731BE0(void* self, int edx_unused, void* arg);
+extern uint8_t __fastcall ext_00731C60(void* self, int edx_unused, void* arg);
+
+extern uint8_t __fastcall fn_00731870(void* self, int edx_unused, void* arg)
+{
+    (void)edx_unused;
+    void* obj_ac = lift_field<void*>(self, 0xAC);
+    if (!ext_0079D6D0(obj_ac, 0)) {
+        return 1;
+    }
+
+    if (!ext_007318F0(self, 0, arg)) {
+        return 0;
+    }
+
+    void* obj_b4 = lift_field<void*>(self, 0xB4);
+    if (ext_0072CF10(obj_b4, 0, 4)) {
+        if (!ext_00731A10(self, 0, arg, arg)) {
+            return 0;
+        }
+    }
+
+    if (!ext_00731BE0(self, 0, arg)) {
+        return 0;
+    }
+
+    if (!ext_00731C60(self, 0, arg)) {
+        return 0;
+    }
+
+    return 1;
+}
+} // namespace lift_00731870
