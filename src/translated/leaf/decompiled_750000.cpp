@@ -1966,3 +1966,77 @@ extern uint8_t __thiscall fn_0075DB50(void* self, uint32_t arg0) {
     return 1;
 }
 } // namespace lift_0075DB50
+
+// [0x0075FBC0] sub_0075FBC0 (352 bytes)
+namespace lift_0075FBC0 {
+extern int32_t ext_006D86C0(void* self);
+extern void ext_007275F0(void* self, const char* str);
+extern void ext_007279A0(void* self, const char* str);
+extern void ext_007283B0(void* self);
+extern int32_t ext_006D81F0(void* self);
+extern int32_t ext_006D7A90(void* self);
+extern void* ext_006FDF70(void* self, int32_t arg1);
+extern int32_t ext_006BC380(void* self);
+extern int32_t ext_006FD980(void* self, int32_t arg1);
+extern int32_t ext_006D8680(void* self);
+extern void ext_00727C80(void* self, int32_t val);
+
+extern const char mem_00AADFEC[];
+extern const char mem_00AADFCC[];
+extern const char mem_00AADFD4[];
+extern const char mem_00AADFE0[];
+extern const char mem_00AADC04[];
+
+// @name Unknown::emitMaterialAssignation_0075FBC0
+// @class Unknown
+// @summary Emits MaterialAssignation mode ("ByVertice", "ByPolygon", or "AllSame") and the Materials int32 array for the given object. Always returns true.
+// @field Unknown +0xAC uint8_t* field_0xAC
+bool fn_0075FBC0(void* self, void* arg) {
+    uint8_t* const thisp = static_cast<uint8_t*>(self);
+    uint8_t* const sub = *reinterpret_cast<uint8_t**>(thisp + 0xAC) + 4;
+
+    const int32_t mode = ext_006D86C0(arg);
+    const char* mode_str = mem_00AADFCC;
+    int32_t count = 1;
+
+    if (mode == 1) {
+        mode_str = mem_00AADFE0;
+    } else if (mode == 3) {
+        mode_str = mem_00AADFD4;
+    }
+
+    ext_007275F0(sub, mem_00AADFEC);
+    ext_007279A0(sub, mode_str);
+    ext_007283B0(sub);
+
+    if (mode == 1) {
+        count = ext_006D7A90(arg);
+    } else if (mode == 3) {
+        count = ext_006D81F0(arg);
+    }
+
+    int32_t kind = 0;
+    void* const obj = ext_006FDF70(arg, 0);
+    if (obj != nullptr && ext_006BC380(obj) != 0) {
+        uint8_t* const inner = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006BC380(obj))));
+        kind = *reinterpret_cast<int32_t*>(inner + 4);
+    }
+
+    ext_007275F0(*reinterpret_cast<uint8_t**>(thisp + 0xAC) + 4, mem_00AADC04);
+    for (int32_t i = 0; i < count; ++i) {
+        int32_t val = 0;
+        if (ext_006FD980(arg, 0) != 0) {
+            if ((kind == 1 || kind == 2) && ext_006D8680(arg) != 0) {
+                int32_t* const arr = reinterpret_cast<int32_t*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006D8680(arg))));
+                val = arr[i];
+            } else {
+                val = ext_006FD980(arg, 0) - 1;
+            }
+        }
+        ext_00727C80(*reinterpret_cast<uint8_t**>(thisp + 0xAC) + 4, val);
+    }
+    ext_007283B0(*reinterpret_cast<uint8_t**>(thisp + 0xAC) + 4);
+
+    return true;
+}
+} // namespace lift_0075FBC0
