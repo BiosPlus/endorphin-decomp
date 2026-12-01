@@ -10276,3 +10276,36 @@ void fn_0067C6B0(void* self, const float* axis, float angle) {
 }
 } // namespace lift_0067C6B0
 } // namespace lift_0067C6B0
+
+// [0x0067E470] sub_0067E470 (157 bytes)
+namespace lift_0067E470 {
+// @name Unknown::buildPaddedEulerFromChannelName_0067E470
+// @class Unknown
+// @summary Copies the by-value channel name string, builds an identity 3x3 via ext_00694FB0 using the angles pointer, then copies the packed result into the padded matrix at this via ext_0067DB10.
+
+// Known callee 0x00694FB0: Unknown::buildEulerMatrixFromChannel_00694FB0 (Maps a channel name string to an Euler order, zero-pads missing angle components, and builds a 3x3 matrix.)
+extern void ext_00694FB0(void* self, void* channel_name_str, const float* angles);
+// Known callee 0x0067DB10: copyPacked3x3ToPaddedMatrix (Copies a packed 3x3 float matrix (36 bytes) from src into a 4-float-stride matrix at self.)
+extern void ext_0067DB10(void* self, const void* src);
+// MSVCP80 basic_string copy-constructor IAT slot: (this, src)
+extern void (*mem_00924FE0)(void* self, const void* src);
+// MSVCP80 basic_string destructor IAT slot: (this)
+extern void (*mem_00924FF4)(void* self);
+
+void fn_0067E470(void* self, const void* name, const float* angles) {
+    // Temporary std::string (0x1C bytes) copy-constructed from the by-value argument.
+    alignas(8) uint8_t nameCopy[0x1C];
+    mem_00924FE0(nameCopy, name);
+
+    // 3x3 identity matrix, packed row-major (36 bytes).
+    alignas(4) float euler[9] = {
+        1.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 1.0f,
+    };
+    ext_00694FB0(euler, nameCopy, angles);
+    ext_0067DB10(self, euler);
+
+    mem_00924FF4(nameCopy);
+}
+} // namespace lift_0067E470
