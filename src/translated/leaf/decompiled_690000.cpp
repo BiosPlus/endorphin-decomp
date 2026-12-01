@@ -7201,3 +7201,32 @@ void fn_00694A70(void* self, int32_t order_bits, const float* angles) {
     lift_field<float>(self, 0x20) = out[8];
 }
 } // namespace lift_00694A70
+
+// [0x00694FB0]
+namespace lift_00694FB0 {
+// @name Unknown::buildEulerMatrixFromChannel_00694FB0
+// @class Unknown
+// @summary Maps a channel name string to an Euler order, zero-pads missing angle components, and builds a 3x3 matrix.
+
+
+extern uint32_t mem_00AA3BAE;
+extern uint32_t mem_00924FE0;
+extern uint32_t mem_00924FF4;
+extern uint32_t ext_00696820(void* str, uint32_t* out_size, uint8_t flag);
+extern void ext_00694A70(void* self, int32_t order_bits, const float* angles);
+
+void fn_00694FB0(void* self, void* channel_name_str, const float* angles) {
+    (void)mem_00924FE0;
+    (void)mem_00924FF4;
+    float local_angles[3] = { angles[0], angles[1], angles[2] };
+    uint32_t count = 0;
+    uint8_t flag = static_cast<uint8_t>(mem_00AA3BAE & 0xFFu);
+    uint32_t order_bits = ext_00696820(channel_name_str, &count, flag);
+    if (count < 3) {
+        for (uint32_t i = count; i < 3; ++i) {
+            local_angles[i] = 0.0f;
+        }
+    }
+    ext_00694A70(self, static_cast<int32_t>(order_bits), local_angles);
+}
+} // namespace lift_00694FB0
