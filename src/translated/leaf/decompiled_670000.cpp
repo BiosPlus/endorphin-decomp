@@ -10361,3 +10361,193 @@ void fn_00679E10(void* self) {
     }
 }
 } // namespace lift_00679E10
+
+// [0x006768F0] sub_006768F0 (883 bytes)
+namespace lift_006768F0 {
+extern uint32_t mem_00B599BC;
+extern uint32_t mem_00A9F838;
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00925134;
+
+extern void ext_00671F30(uint32_t* out);
+extern void* __thiscall ext_00661710(void* self, void* out, uint32_t key);
+extern void* __thiscall ext_0041CF50(void* self, void* other);
+extern void* __thiscall ext_006616C0(void* self);
+extern void* __stdcall ext_00675660(void* a, void* b, void* c, uint32_t d);
+extern void* __thiscall ext_00679030(void* self);
+extern void* __thiscall ext_0041CEB0(void* self, void* arg1);
+extern void* __thiscall ext_00673D00(void* self, void* arg1, uint32_t arg2, const void* arg3);
+extern uint32_t __stdcall ext_004EF9B0(uint32_t arg1, uint32_t arg2, uint32_t arg3);
+extern void __thiscall ext_004EF8D0(void* self, uint32_t n);
+extern void __thiscall ext_00673AB0(void* self);
+extern intptr_t __thiscall ext_00673B90(void* self);
+extern void __thiscall ext_00673B80(void* self, uint32_t value);
+
+namespace {
+
+using FnRelease = void (*)(void*, void*);                 // vtable+0x78 (this, out)
+using FnVtGetA = uint32_t (*)(void*, void*);              // vtable+0x08 (this, out)
+using FnVtGetB = uint8_t (*)(void*, void*);               // vtable+0x0c (this, out)
+using FnVtSlot40 = uint32_t (*)(void*, uint32_t);         // vtable+0x40 (this, arg)
+using FnVtSlot0 = uint32_t (*)(void*, void*, uint32_t, uint32_t);  // vtable+0x00
+using FnCtor = void (*)(void*, const void*);              // IAT 0x924FE4 (std::string ctor)
+using FnDtor = void (*)(void*);                           // IAT 0x924FF4 (std::string dtor)
+using FnInvalidParam = void (*)();                        // IAT 0x925134
+
+inline void* asPtr(uint32_t v) { return reinterpret_cast<void*>(static_cast<uintptr_t>(v)); }
+inline uint32_t asVal(const void* p) { return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p)); }
+
+// Load the dword at vtable offset `off` of the object `obj`.
+inline uint32_t vslot(const void* obj, uint32_t off) {
+    return lift_field<uint32_t>(asPtr(lift_field<uint32_t>(obj, 0)), off);
+}
+
+template <typename F>
+inline F fnAt(uint32_t v) {
+    return reinterpret_cast<F>(static_cast<uintptr_t>(v));
+}
+
+} // namespace
+
+// @name Unknown::buildDialogNode_006768F0
+// @class Unknown
+// @summary Builds a 0x70-byte list node from the a3/a4 descriptors and the a2 owner, links it into the list held at this+0x14, optionally invokes the virtual hooks gated by flag bytes at a0+0xB1/0xB6/0xB7, and returns the node payload pointer.
+// @field Unknown +0x10 void* field_0x10
+// @field Unknown +0x18 void* field_0x18
+void* __thiscall fn_006768F0(void* self, void* a0, uint32_t a1, void* a2, void* a3, void* a4, void* a5) {
+    // Compile-time check: the holder keeps two dwords (+0 and +4).
+    uint32_t o14[2] = {};
+    ext_00671F30(o14);
+
+    uint32_t v24 = (a2 != nullptr) ? lift_field<uint32_t>(a2, 0x3c) : 0u;
+
+    uint8_t flag = 0;               // set when the subobject path owns s2c
+    uint32_t t20 = 0;               // out slot of ext_00661710 (read back as object)
+    uint32_t t1c = 0;               // scratch out slot for vtable release calls
+    alignas(8) uint8_t s2c[0x1c] = {};   // MSVC std::string storage
+    alignas(8) uint8_t obj48[0x80] = {}; // dialog object constructed by ext_00673D00
+
+    void* esi = self;
+
+    if (lift_field<uint8_t>(a0, 0xb5) != 0) {
+        ext_00661710(a3, &t20, 0x2d4);
+        ext_0041CF50(&o14[0], &t20);
+
+        if (t20 != 0) {
+            fnAt<FnRelease>(vslot(asPtr(t20), 0x78))(asPtr(t20), &t1c);
+        }
+
+        if (o14[1] == 0 || o14[1] == mem_00B599BC) {
+            void* r = ext_006616C0(a3);
+            if (r != nullptr) {
+                (*reinterpret_cast<FnCtor*>(&mem_00924FE4))(s2c, asPtr(mem_00A9F838));
+                void* r2 = ext_00675660(&t1c, r, s2c, 0);
+                void* r3 = ext_00679030(r2);
+                ext_0041CF50(&o14[0], r3);
+
+                if (t20 != 0) {
+                    fnAt<FnRelease>(vslot(asPtr(t20), 0x78))(asPtr(t20), &t1c);
+                }
+                (*reinterpret_cast<FnDtor*>(&mem_00924FF4))(s2c);
+            }
+        }
+    }
+
+    void* arg3;
+    if (o14[1] == 0 || o14[1] == mem_00B599BC) {
+        arg3 = a5;
+    } else {
+        arg3 = ext_0041CEB0(&o14[0], s2c);
+        flag = 1;
+    }
+
+    void* r673 = ext_00673D00(obj48, a0, a1, arg3);
+
+    // esi = self; edi = self->+0x18 (list head); edx = head->+4
+    void* edi = asPtr(lift_field<uint32_t>(self, 0x18));
+    uint32_t edx = lift_field<uint32_t>(edi, 0x04);
+    esi = static_cast<uint8_t*>(self) + 0x14;
+
+    void* node = asPtr(ext_004EF9B0(asVal(edi), edx, asVal(r673)));
+    ext_004EF8D0(esi, 1);
+    lift_field<uint32_t>(edi, 0x04) = asVal(node);
+    void* eax = asPtr(lift_field<uint32_t>(node, 0x04));
+    lift_field<uint32_t>(eax, 0) = asVal(node);
+
+    ext_00673AB0(obj48);
+    if (flag != 0) {
+        (*reinterpret_cast<FnDtor*>(&mem_00924FF4))(s2c);
+    }
+
+    // Walk the list: eax = esi->+4 (list head), edi = eax->+4
+    void* head = asPtr(lift_field<uint32_t>(esi, 0x04));
+    void* nextNode = asPtr(lift_field<uint32_t>(head, 0x04));
+    if (asVal(nextNode) == asVal(head)) {
+        (*reinterpret_cast<FnInvalidParam*>(&mem_00925134))();
+    }
+    if (asVal(nextNode) == lift_field<uint32_t>(esi, 0x04)) {
+        (*reinterpret_cast<FnInvalidParam*>(&mem_00925134))();
+    }
+    esi = asPtr(asVal(nextNode) + 8);
+
+    lift_field<uint32_t>(esi, 0x10) = lift_field<uint32_t>(a3, 0x00);
+    lift_field<uint32_t>(esi, 0x14) = lift_field<uint32_t>(a3, 0x04);
+    lift_field<uint32_t>(esi, 0x04) = lift_field<uint32_t>(a4, 0x00);
+    lift_field<uint32_t>(esi, 0x0c) = asVal(a2);
+    lift_field<uint32_t>(esi, 0x08) = lift_field<uint32_t>(a4, 0x04);
+
+    uint32_t r = static_cast<uint32_t>(ext_00673B90(esi));
+    if (r != 0) {
+        uint32_t argOwner = lift_field<uint32_t>(a0, 0x4c);
+        uint32_t res = fnAt<FnVtSlot40>(vslot(asPtr(r), 0x40))(asPtr(r), argOwner);
+        if (res != 0) {
+            lift_field<uint32_t>(esi, 0x50) = res;
+        }
+    }
+
+    if (lift_field<uint8_t>(a0, 0xb6) != 0) {
+        uint32_t tmp0c = 0;
+        ext_00661710(a3, &tmp0c, 0x387);
+        uint32_t c = tmp0c;
+        if (c != 0 && c != mem_00B599BC) {
+            uint32_t outv = 0;
+            uint32_t val = fnAt<FnVtGetA>(vslot(asPtr(c), 0x08))(asPtr(c), &outv);
+            ext_00673B80(esi, val);
+        }
+        if (c != 0) {
+            fnAt<FnRelease>(vslot(asPtr(c), 0x78))(asPtr(c), &t1c);
+        }
+    }
+
+    if (lift_field<uint8_t>(a0, 0xb7) != 0) {
+        uint32_t tmp10 = 0;
+        ext_00661710(a3, &tmp10, 0x388);
+        uint32_t c2 = tmp10;
+        if (c2 != 0 && c2 != mem_00B599BC) {
+            ext_0041CF50(static_cast<uint8_t*>(esi) + 0x48, &tmp10);
+            c2 = tmp10;
+            uint32_t vo = 0;
+            uint8_t rb = fnAt<FnVtGetB>(vslot(asPtr(c2), 0x0c))(asPtr(c2), &vo);
+            lift_field<uint8_t>(esi, 0x64) = rb;
+        }
+        if (c2 != 0) {
+            fnAt<FnRelease>(vslot(asPtr(c2), 0x78))(asPtr(c2), &t1c);
+        }
+    }
+
+    if (lift_field<uint8_t>(a0, 0xb1) != 0) {
+        void* objv = asPtr(lift_field<uint32_t>(self, 0x10));
+        uint32_t res3 = fnAt<FnVtSlot0>(vslot(objv, 0x00))(objv, esi, v24, 0);
+        lift_field<uint32_t>(esi, 0x3c) = res3;
+    } else {
+        lift_field<uint32_t>(esi, 0x3c) = lift_field<uint32_t>(a2, 0x3c);
+    }
+
+    if (o14[1] != 0) {
+        fnAt<FnRelease>(vslot(asPtr(o14[1]), 0x78))(asPtr(o14[1]), &o14[0]);
+    }
+
+    return esi;
+}
+} // namespace lift_006768F0
