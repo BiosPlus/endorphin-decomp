@@ -5963,3 +5963,87 @@ void fn_0086EAF0(const void* arg1, void* arg2, const void* arg3) {
     }
 }
 } // namespace lift_0086EAF0
+
+// [0x0086E880]
+namespace lift_0086E880 {
+// @name SolveQuadraticGF2_158
+// @summary Solves x^2 + x = arg1/arg0^2 in GF(2^158) ONB, outputting roots to arg2[0..4] and arg2[5..9].
+
+extern void ext_0086B220(const void* src, void* dst);
+extern void ext_0086B1C0(uint32_t* p);
+extern void ext_0086B850(const uint32_t* src, uint32_t* dst);
+extern void ext_0086B180(void* self);
+extern void ext_0086B510(const void* a, const void* b, void* dst);
+extern void ext_0086B200(void* self);
+
+int fn_0086E880(const uint32_t* arg0, const uint32_t* arg1, uint32_t* arg2) {
+    uint32_t or_acc = 0;
+    for (int i = 0; i < 5; ++i) {
+        or_acc |= arg0[i];
+    }
+
+    if (or_acc == 0) {
+        ext_0086B220(arg1, arg2);
+        ext_0086B1C0(arg2);
+        ext_0086B220(arg2, arg2 + 5);
+        return 0;
+    }
+
+    uint32_t buf3[5];
+    uint32_t buf2[5];
+    ext_0086B850(arg0, buf3);
+    ext_0086B180(buf3);
+    ext_0086B510(arg1, buf3, buf2);
+    ext_0086B1C0(buf2);
+
+    uint32_t parity = 0;
+    for (int i = 0; i < 5; ++i) {
+        parity ^= buf2[i];
+    }
+
+    for (int shift = 16; shift > 0; shift >>= 1) {
+        uint32_t mask = 0xFFFFFFFFu >> shift;
+        parity = (parity & mask) ^ (parity >> shift);
+    }
+
+    if (parity != 0) {
+        ext_0086B200(arg2);
+        ext_0086B200(arg2 + 5);
+        return 1;
+    }
+
+    uint32_t buf1[5];
+    ext_0086B200(buf1);
+
+    uint32_t mask = 1;
+    for (int i = 0; i < 0x9E; ++i) {
+        int word_idx = 4 - (i >> 5);
+        int next_word_idx = 4 - ((i + 1) >> 5);
+        uint32_t bit = (buf2[word_idx] ^ buf1[word_idx]) & mask;
+        if (next_word_idx == word_idx) {
+            bit <<= 1;
+            mask <<= 1;
+            buf1[next_word_idx] |= bit;
+        } else {
+            mask = 1;
+            if (bit != 0) {
+                buf1[next_word_idx] = 1;
+            }
+        }
+    }
+
+    if (((buf2[0] ^ buf1[0]) & 0x20000000u) != 0) {
+        ext_0086B200(arg2);
+        ext_0086B200(arg2 + 5);
+        return 2;
+    }
+
+    ext_0086B510(arg0, buf1, arg2);
+    ext_0086B200(arg2 + 5);
+    for (int i = 0; i < 5; ++i) {
+        arg2[i + 5] = arg0[i] ^ arg2[i];
+    }
+
+    return 0;
+}
+} // namespace lift_0086E880
