@@ -8,17 +8,20 @@
 // Recovered field layout for RaySlab:
 namespace lifted_layout {
 struct RaySlab_Fields {
-    // +0x0   float                    field_0x00  (evidence: 0x007FCF50, 0x007FD130)
-    // +0x4   float                    field_0x04  (evidence: 0x007FCF50, 0x007FD130)
-    // +0x8   float                    field_0x08  (evidence: 0x007FCF50, 0x007FD130)
+    // +0x0   float                    field_0x00  (evidence: 0x007FCF50, 0x007FD130, 0x007FD4D0)
+    // +0x4   float                    field_0x04  (evidence: 0x007FCF50, 0x007FD130, 0x007FD4D0)
+    // +0x8   float                    field_0x08  (evidence: 0x007FCF50, 0x007FD130, 0x007FD4D0)
     // +0xC   float                    field_0x0C  (evidence: 0x007FCF50, 0x007FD130)
-    // +0x10  float                    field_0x10  (evidence: 0x007FCF50, 0x007FD130)
-    // +0x14  float                    field_0x14  (evidence: 0x007FCF50, 0x007FD130)
-    // +0x18  float                    field_0x18  (evidence: 0x007FCF50, 0x007FD130)
+    // +0x10  float                    field_0x10  (evidence: 0x007FCF50, 0x007FD130, 0x007FD4D0)
+    // +0x14  float                    field_0x14  (evidence: 0x007FCF50, 0x007FD130, 0x007FD4D0)
+    // +0x18  float                    field_0x18  (evidence: 0x007FCF50, 0x007FD130, 0x007FD4D0)
     // +0x1C  float                    field_0x1C  (evidence: 0x007FCF50, 0x007FD130)
-    // +0x20  float                    field_0x20  (evidence: 0x007FCF50, 0x007FD130)
-    // +0x24  float                    field_0x24  (evidence: 0x007FCF50, 0x007FD130)
-    // +0x28  float                    field_0x28  (evidence: 0x007FCF50, 0x007FD130)
+    // +0x20  float                    field_0x20  (evidence: 0x007FCF50, 0x007FD130, 0x007FD4D0)
+    // +0x24  float                    field_0x24  (evidence: 0x007FCF50, 0x007FD130, 0x007FD4D0)
+    // +0x28  float                    field_0x28  (evidence: 0x007FCF50, 0x007FD130, 0x007FD4D0)
     // +0x2C  float                    field_0x2C  (evidence: 0x007FCF50, 0x007FD130)
+    // +0x30  float                    field_0x30  (evidence: 0x007FD4D0)
+    // +0x34  float                    field_0x34  (evidence: 0x007FD4D0)
+    // +0x38  float                    field_0x38  (evidence: 0x007FD4D0)
 };
 } // namespace lifted_layout

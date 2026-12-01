@@ -4580,3 +4580,494 @@ int fn_007FD130(const float* self, const float* dir, float** outCursor, const fl
     return mask;
 }
 } // namespace lift_007FD130
+
+// [0x007FD4D0] sub_007FD4D0 (960 bytes)
+namespace lift_007FD4D0 {
+// Known callee 0x007FCF50: RaySlab::intersect4AndEmit_007FCF50 (Runs the 4-lane slab test on this->4 vec3 records, then for each lane passing tMin/tMax appends record + t*dir to the output cursor.)
+extern int ext_007FCF50(void* self, const float* dir, float** outCursor, const float* center, float eps);
+// Known callee 0x007FD130: RaySlab::intersect4AndEmitPairs_007FD130 (Runs the 4-lane slab test on the four vec3 records at this, then for each passing lane appends the entry and exit points (record + tMin*dir, record + tMax*dir) to the output cursor.)
+extern int ext_007FD130(const float* self, const float* dir, float** outCursor, const float* center, float eps);
+
+// @name RaySlab::buildAndEmitSlabPairs_007FD4D0
+// @class RaySlab
+// @summary Builds three 4-lane slab setups from the ray direction and the four RaySlab records, runs ext_007FCF50 twice and ext_007FD130 once, and returns the last callee's result.
+// @field RaySlab +0x00 float field_0x00
+// @field RaySlab +0x04 float field_0x04
+// @field RaySlab +0x08 float field_0x08
+// @field RaySlab +0x10 float field_0x10
+// @field RaySlab +0x14 float field_0x14
+// @field RaySlab +0x18 float field_0x18
+// @field RaySlab +0x20 float field_0x20
+// @field RaySlab +0x24 float field_0x24
+// @field RaySlab +0x28 float field_0x28
+// @field RaySlab +0x30 float field_0x30
+// @field RaySlab +0x34 float field_0x34
+// @field RaySlab +0x38 float field_0x38
+//
+// Asm-level inputs: eax = dir (floats at +0,+4,+8), edx = RaySlab records (stride 0x10),
+// ecx = center, [ebp+8] = float** outCursor, [ebp+0xc] = float eps.
+// The original keeps intermediates in a stack frame addressed by esp. That frame is modelled
+// by `mem` below, with `sp` tracking the esp offset from the post-`sub esp,0xcc` base so every
+// [esp+X] access keeps its original meaning. The x87 register stack is modelled by `st`.
+int fn_007FD4D0(const float* dir, void* self, const float* center, float** outCursor, float eps) {
+    const float* rec = static_cast<const float*>(self);
+
+    alignas(8) float mem[0x200 / 4] = {};
+    unsigned char* bytes = reinterpret_cast<unsigned char*>(mem);
+    double st[8] = {};
+    int sp = 0;          // esp relative to the frame base
+    int ecxB = 0;        // frame offsets captured by lea
+    int ediB = 0;
+    int esiB = 0;
+    const float* ebx = center;   // ebx = original ecx (center)
+    float** eaxOut = nullptr;
+
+    // Helpers. Every access is relative to the current sp, as in the asm.
+    auto addr = [&](int off) { return static_cast<size_t>(sp + off + 0x100); };
+    auto rd32 = [&](int off) {
+        float v;
+        std::memcpy(&v, &bytes[addr(off)], 4);
+        return static_cast<double>(v);
+    };
+    auto wr32 = [&](int off, double v) {
+        float x = static_cast<float>(v);
+        std::memcpy(&bytes[addr(off)], &x, 4);
+    };
+    auto rd64 = [&](int off) {
+        double v;
+        std::memcpy(&v, &bytes[addr(off)], 8);
+        return v;
+    };
+    auto wr64 = [&](int off, double v) { std::memcpy(&bytes[addr(off)], &v, 8); };
+    auto push = [&](double v) {
+        for (int i = 7; i > 0; --i) st[i] = st[i - 1];
+        st[0] = v;
+    };
+    auto pop = [&]() {
+        double v = st[0];
+        for (int i = 0; i < 7; ++i) st[i] = st[i + 1];
+        st[7] = 0.0;
+        return v;
+    };
+    auto xch = [&](int i) { std::swap(st[0], st[i]); };
+    auto blk = [&](int b) { return reinterpret_cast<float*>(&bytes[b + 0x100]); };
+
+    // 4DC fld [eax]
+    push(dir[0]);
+    // 4DE push ebx
+    sp -= 4;
+    // 4DF fstp [esp+8]
+    wr32(8, pop());
+    // 4E3 push esi
+    sp -= 4;
+    // 4E4 fld [esp+0xc]
+    push(rd32(0xc));
+    // 4EA fld [esi]
+    push(rec[0]);
+    // 4EC push edi
+    sp -= 4;
+    // 4ED fmul st, st(1)
+    st[0] *= st[1];
+    // 4F1 fstp [esp+0x28]
+    wr32(0x28, pop());
+    // 4F5 fld [esi+4]
+    push(rec[1]);
+    // 4F8 fmul st, st(1)
+    st[0] *= st[1];
+    // 4FA fstp [esp+0x2c]
+    wr32(0x2c, pop());
+    // 4FE fmul [esi+8]
+    st[0] *= rec[2];
+    // 501 fstp [esp+0x30]
+    wr32(0x30, pop());
+    // 505 fld [esp+0x28]; 509 fstp [esp+0xac]
+    push(rd32(0x28));
+    wr32(0xac, pop());
+    // 510 fld [esp+0x2c]; 514 fstp [esp+0xb0]
+    push(rd32(0x2c));
+    wr32(0xb0, pop());
+    // 51B fld [esp+0x30]; 51F fstp [esp+0xb4]
+    push(rd32(0x30));
+    wr32(0xb4, pop());
+    // 526 fld [eax+4]; 529 fstp [esp+0x10]
+    push(dir[1]);
+    wr32(0x10, pop());
+    // 52D fld [esp+0x10]
+    push(rd32(0x10));
+    // 531 fld [esi+0x10]
+    push(rec[4]);
+    // 534 fmul st, st(1); 536 fstp [esp+0x18]
+    st[0] *= st[1];
+    wr32(0x18, pop());
+    // 53A fld [esi+0x14]
+    push(rec[5]);
+    // 53D fmul st, st(1); 53F fstp [esp+0x1c]
+    st[0] *= st[1];
+    wr32(0x1c, pop());
+    // 543 fmul [esi+0x18]; 546 fstp [esp+0x20]
+    st[0] *= rec[6];
+    wr32(0x20, pop());
+    // 54A fld [esp+0x18]; 54E fst [esp+0xb8]
+    push(rd32(0x18));
+    wr32(0xb8, st[0]);
+    // 555 fld [esp+0x1c]; 559 fst [esp+0xbc]
+    push(rd32(0x1c));
+    wr32(0xbc, st[0]);
+    // 560 fld [esp+0x20]; 564 fst [esp+0xc0]
+    push(rd32(0x20));
+    wr32(0xc0, st[0]);
+    // 56B fld [eax+8]; 56E fstp [esp+0x10]
+    push(dir[2]);
+    wr32(0x10, pop());
+    // 572 fld [esp+0x10]
+    push(rd32(0x10));
+    // 576 fld [esi+0x20]
+    push(rec[8]);
+    // 579 fmul st, st(1); 57B fstp [esp+0x18]
+    st[0] *= st[1];
+    wr32(0x18, pop());
+    // 57F fld [esi+0x24]
+    push(rec[9]);
+    // 582 fmul st, st(1); 584 fstp [esp+0x1c]
+    st[0] *= st[1];
+    wr32(0x1c, pop());
+    // 588 fmul [esi+0x28]; 58B fstp [esp+0x20]
+    st[0] *= rec[10];
+    wr32(0x20, pop());
+    // 58F fld [esp+0x18]; 593 fst [esp+0xc4]
+    push(rd32(0x18));
+    wr32(0xc4, st[0]);
+    // 59A fld [esp+0x1c]; 59E fst [esp+0xc8]
+    push(rd32(0x1c));
+    wr32(0xc8, st[0]);
+    // 5A5 fld [esp+0x20]; 5A9 fst [esp+0xcc]
+    push(rd32(0x20));
+    wr32(0xcc, st[0]);
+    // 5B0 fld [esi+0x30]; 5B3 fst qword [esp+0x68]
+    push(rec[12]);
+    wr64(0x68, st[0]);
+    // 5B7 fxch st(6); 5B9 fst qword [esp+0x78]
+    xch(6);
+    wr64(0x78, st[0]);
+    // 5BD fld st(0); 5BF faddp st(7), st
+    push(st[0]);
+    st[7] += st[0];
+    pop();
+    // 5C1 fxch st(6); 5C3 fst qword [esp+0x88]
+    xch(6);
+    wr64(0x88, st[0]);
+    // 5CA fxch st(3); 5CC fst qword [esp+0x98]
+    xch(3);
+    wr64(0x98, st[0]);
+    // 5D3 fld st(0); 5D5 faddp st(4), st
+    push(st[0]);
+    st[4] += st[0];
+    pop();
+    // 5D7 fxch st(3); 5D9 fstp [esp+0x38]
+    xch(3);
+    wr32(0x38, pop());
+    // 5DD fld [esi+0x34]; 5E0 fst qword [esp+0x70]
+    push(rec[13]);
+    wr64(0x70, st[0]);
+    // 5E4 fxch st(5); 5E6 fst qword [esp+0x80]
+    xch(5);
+    wr64(0x80, st[0]);
+    // 5ED fld st(0); 5EF faddp st(6), st
+    push(st[0]);
+    st[6] += st[0];
+    pop();
+    // 5F1 fxch st(5); 5F3 fst qword [esp+0xa0]
+    xch(5);
+    wr64(0xa0, st[0]);
+    // 5FA fxch st(2); 5FC fst qword [esp+0x90]
+    xch(2);
+    wr64(0x90, st[0]);
+    // 603 fld st(0); 605 faddp st(3), st
+    push(st[0]);
+    st[3] += st[0];
+    pop();
+    // 607 mov eax, [ebp+8]
+    eaxOut = outCursor;
+    // 60A fxch st(2)
+    xch(2);
+    // 60C push ecx
+    sp -= 4;
+    // 60D lea edi, [esp+0xb0]
+    ediB = sp + 0xb0;
+    // 614 fstp [esp+0x40]
+    wr32(0x40, pop());
+    // 618 lea ecx, [esp+0x3c]
+    ecxB = sp + 0x3c;
+    // 61C fld [esi+0x38]
+    push(rec[14]);
+    // 61F fst qword [esp+0x14]
+    wr64(0x14, st[0]);
+    // 623 fxch st(4); 625 fst qword [esp+0x1c]
+    xch(4);
+    wr64(0x1c, st[0]);
+    // 629 fld st(0); 62B faddp st(5), st
+    push(st[0]);
+    st[5] += st[0];
+    pop();
+    // 62D fxch st(1); 62F fst qword [esp+0xd4]
+    xch(1);
+    wr64(0xd4, st[0]);
+    // 636 fld st(0); 638 fadd st, st(5); 63A fstp [esp+0x44]
+    push(st[0]);
+    st[0] += st[5];
+    wr32(0x44, pop());
+    // 63E fld qword [esp+0x6c]; 642 fsubrp st(7), st
+    push(rd64(0x6c));
+    st[7] = st[0] - st[7];
+    pop();
+    // 644 fld st(6); 646 fadd st, st(4); 648 fstp [esp+0x48]
+    push(st[6]);
+    st[0] += st[4];
+    wr32(0x48, pop());
+    // 64C fld qword [esp+0x74]; 650 fsubrp st(6), st
+    push(rd64(0x74));
+    st[6] = st[0] - st[6];
+    pop();
+    // 652 fld st(5); 654 fadd st, st(3); 656 fstp [esp+0x4c]
+    push(st[5]);
+    st[0] += st[3];
+    wr32(0x4c, pop());
+    // 65A fld qword [esp+0x14]; 65E fsubrp st(2), st
+    push(rd64(0x14));
+    st[2] = st[0] - st[2];
+    pop();
+    // 660 fld st(1); 662 fadd st, st(1); 664 fstp [esp+0x50]
+    push(st[1]);
+    st[0] += st[1];
+    wr32(0x50, pop());
+    // 668 fld qword [esp+0x8c]; 66F fsub st, st(4); 671 fstp [esp+0x54]
+    push(rd64(0x8c));
+    st[0] -= st[4];
+    wr32(0x54, pop());
+    // 675 fld qword [esp+0xa4]; 67C fsub st, st(3); 67E fstp [esp+0x58]
+    push(rd64(0xa4));
+    st[0] -= st[3];
+    wr32(0x58, pop());
+    // 682 fsub st(4), st; 684 fxch st(4); 686 fstp [esp+0x5c]
+    st[4] -= st[0];
+    xch(4);
+    wr32(0x5c, pop());
+    // 68A fxch st(5); 68C fsubrp st(2), st; 68E fxch st(1); 690 fstp [esp+0x60]
+    xch(5);
+    st[2] = st[0] - st[2];
+    pop();
+    xch(1);
+    wr32(0x60, pop());
+    // 694 fsubp st(2), st; 696 fxch st(1); 698 fstp [esp+0x64]
+    st[2] -= st[0];
+    pop();
+    xch(1);
+    wr32(0x64, pop());
+    // 69C fsubp st(1), st; 69E fstp [esp+0x68]
+    st[1] -= st[0];
+    pop();
+    wr32(0x68, pop());
+
+    // 6A2 fld [ebp+0xc]; 6A5 fstp [esp]
+    push(eps);
+    wr32(0, pop());
+    // 6A8 push ebx; 6A9 push eax
+    sp -= 8;
+    // 6AA call 0x007FCF50: ecx = self block, edi = dir block, stack = outCursor, center, eps
+    ext_007FCF50(blk(ecxB), blk(ediB), eaxOut, ebx, eps);
+
+    // 6AF fld [esi+0x30]; 6B2 fld [esp+0x34]; 6B6 fst qword [esp+0x1c]
+    push(rec[12]);
+    push(rd32(0x34));
+    wr64(0x1c, st[0]);
+    // 6BA fld st(0); 6BC fadd st, st(2); 6BE fst qword [esp+0xac]
+    push(st[0]);
+    st[0] += st[2];
+    wr64(0xac, st[0]);
+    // 6C5 fld qword [esp+0xa4]; 6CC fadd st(1), st; 6CE fxch st(1); 6D0 fstp [esp+0x44]
+    push(rd64(0xa4));
+    st[1] += st[0];
+    xch(1);
+    wr32(0x44, pop());
+    // 6D4 fld [esi+0x34]; 6D7 fst qword [esp+0xa4]
+    push(rec[13]);
+    wr64(0xa4, st[0]);
+    // 6DE fld [esp+0x38]; 6E2 fst qword [esp+0x7c]
+    push(rd32(0x38));
+    wr64(0x7c, st[0]);
+    // 6E6 fld st(0); 6E8 faddp st(2), st; 6EA fxch st(1); 6EC fst qword [esp+0x94]
+    push(st[0]);
+    st[2] += st[0];
+    pop();
+    xch(1);
+    wr64(0x94, st[0]);
+    // 6F3 fld qword [esp+0x9c]; 6FA fadd st(1), st; 6FC fxch st(1); 6FE fstp [esp+0x48]
+    push(rd64(0x9c));
+    st[1] += st[0];
+    xch(1);
+    wr32(0x48, pop());
+    // 702 fld [esi+0x38]; 705 fst qword [esp+0x9c]
+    push(rec[14]);
+    wr64(0x9c, st[0]);
+    // 70C fld [esp+0x3c]; 710 fst qword [esp+0x74]
+    push(rd32(0x3c));
+    wr64(0x74, st[0]);
+    // 714 mov ecx, [ebp+8]
+    // 717 fld st(0); 719 add esp, 8
+    push(st[0]);
+    sp += 8;
+    // 71C faddp st(2), st; 71E lea edi, [esp+0xbc]
+    st[2] += st[0];
+    pop();
+    ediB = sp + 0xbc;
+    // 725 fxch st(1); 727 fst qword [esp+0x2c]
+    xch(1);
+    wr64(0x2c, st[0]);
+    // 72B fld qword [esp+0xd4]; 732 fadd st(1), st; 734 fxch st(1); 736 fstp [esp+0x44]
+    push(rd64(0xd4));
+    st[1] += st[0];
+    xch(1);
+    wr32(0x44, pop());
+    // 73A fxch st(6); 73C fsubrp st(5), st; 73E fld st(4); 740 fadd st, st(4); 742 fstp [esp+0x48]
+    xch(6);
+    st[5] = st[0] - st[5];
+    pop();
+    push(st[4]);
+    st[0] += st[4];
+    wr32(0x48, pop());
+    // 746 fld qword [esp+0x9c]; 74D fsubrp st(3), st; 74F fld st(2); 751 fadd st, st(2); 753 fstp [esp+0x4c]
+    push(rd64(0x9c));
+    st[3] = st[0] - st[3];
+    pop();
+    push(st[2]);
+    st[0] += st[2];
+    wr32(0x4c, pop());
+    // 757 fsubr qword [esp+0x94]; 75E fld st(0); 760 fadd st, st(6); 762 fstp [esp+0x50]
+    st[0] = rd64(0x94) - st[0];
+    push(st[0]);
+    st[0] += st[6];
+    wr32(0x50, pop());
+    // 766 fld qword [esp+0xa4]; 76D fsub st, st(4); 76F fstp [esp+0x54]
+    push(rd64(0xa4));
+    st[0] -= st[4];
+    wr32(0x54, pop());
+    // 773 fld qword [esp+0x8c]; 77A fsub st, st(2); 77C fstp [esp+0x58]
+    push(rd64(0x8c));
+    st[0] -= st[2];
+    wr32(0x58, pop());
+    // 780 fld qword [esp+0x2c]; 784 fsub st, st(6); 786 fstp [esp+0x5c]
+    push(rd64(0x2c));
+    st[0] -= st[6];
+    wr32(0x5c, pop());
+    // 78A fxch st(4); 78C fsubrp st(3), st; 78E fxch st(2); 790 fstp [esp+0x60]
+    xch(4);
+    st[3] = st[0] - st[3];
+    pop();
+    xch(2);
+    wr32(0x60, pop());
+    // 794 fsubrp st(1), st; 796 fstp [esp+0x64]; 79A fsubrp st(1), st; 79C fstp [esp+0x68]
+    st[1] = st[0] - st[1];
+    pop();
+    wr32(0x64, pop());
+    st[1] = st[0] - st[1];
+    pop();
+    wr32(0x68, pop());
+
+    // 7A0 fld [ebp+0xc]; 7A3 fstp [esp]
+    push(eps);
+    wr32(0, pop());
+    // 7A6 push ebx; 7A7 push ecx
+    sp -= 8;
+    // 7A8 lea ecx, [esp+0x44]
+    ecxB = sp + 0x44;
+    // 7AC call 0x007FCF50: ecx = self block, edi = dir block, stack = outCursor, center, eps
+    ext_007FCF50(blk(ecxB), blk(ediB), eaxOut, ebx, eps);
+
+    // 7B1 fld [esi+0x30]; 7B4 fld qword [esp+0x1c]; 7B8 fadd st, st(1); 7BA fld st(0)
+    push(rec[12]);
+    push(rd64(0x1c));
+    st[0] += st[1];
+    push(st[0]);
+    // 7BC fld qword [esp+0x84]; 7C3 fadd st(1), st; 7C5 fxch st(1); 7C7 fstp [esp+0x44]
+    push(rd64(0x84));
+    st[1] += st[0];
+    xch(1);
+    wr32(0x44, pop());
+    // 7CB fld [esi+0x34]; 7CE fld qword [esp+0x7c]; 7D2 fadd st, st(1); 7D4 fld st(0)
+    push(rec[13]);
+    push(rd64(0x7c));
+    st[0] += st[1];
+    push(st[0]);
+    // 7D6 fld qword [esp+0x8c]; 7DD fadd st(1), st; 7DF fxch st(1); 7E1 fstp [esp+0x48]
+    push(rd64(0x8c));
+    st[1] += st[0];
+    xch(1);
+    wr32(0x48, pop());
+    // 7E5 fld [esi+0x38]; 7E8 fst qword [esp+0x8c]; 7EF fadd qword [esp+0x74]; 7F3 fst qword [esp+0x84]
+    push(rec[14]);
+    wr64(0x8c, st[0]);
+    st[0] += rd64(0x74);
+    wr64(0x84, st[0]);
+    // 7FA fld qword [esp+0x24]; 7FE fadd st(1), st; 800 fxch st(1); 802 fstp [esp+0x4c]
+    push(rd64(0x24));
+    st[1] += st[0];
+    xch(1);
+    wr32(0x4c, pop());
+    // 806 fxch st(6); 808 fsub qword [esp+0x1c]; 80C fld st(0); 80E fadd st, st(5); 810 fstp [esp+0x50]
+    xch(6);
+    st[0] -= rd64(0x1c);
+    push(st[0]);
+    st[0] += st[5];
+    wr32(0x50, pop());
+    // 814 fxch st(3); 816 fsub qword [esp+0x7c]; 81A fld st(0); 81C fadd st, st(2)
+    xch(3);
+    st[0] -= rd64(0x7c);
+    push(st[0]);
+    st[0] += st[2];
+    // 81E add esp, 8; 821 lea esi, [esp+0xc8]; 828 lea edi, [esp+0x3c]
+    sp += 8;
+    esiB = sp + 0xc8;
+    ediB = sp + 0x3c;
+    // 82C fstp [esp+0x4c]
+    wr32(0x4c, pop());
+    // 830 fld qword [esp+0x84]; 837 fsub qword [esp+0x6c]; 83B fst qword [esp+0x1c]; 83F fadd st, st(7)
+    push(rd64(0x84));
+    st[0] -= rd64(0x6c);
+    wr64(0x1c, st[0]);
+    st[0] += st[7];
+    // 841 fstp [esp+0x50]
+    wr32(0x50, pop());
+    // 845 fxch st(5); 847 fsub st, st(4); 849 fstp [esp+0x54]
+    xch(5);
+    st[0] -= st[4];
+    wr32(0x54, pop());
+    // 84D fsub st(1), st; 84F fxch st(1); 851 fstp [esp+0x58]
+    st[1] -= st[0];
+    xch(1);
+    wr32(0x58, pop());
+    // 855 fld qword [esp+0x7c]; 859 fsub st, st(5); 85B fstp [esp+0x5c]
+    push(rd64(0x7c));
+    st[0] -= st[5];
+    wr32(0x5c, pop());
+    // 85F fxch st(1); 861 fsubrp st(2), st; 863 fxch st(1); 865 fstp [esp+0x60]
+    xch(1);
+    st[2] = st[0] - st[2];
+    pop();
+    xch(1);
+    wr32(0x60, pop());
+    // 869 fsubp st(1), st; 86B fstp [esp+0x64]
+    st[1] -= st[0];
+    pop();
+    wr32(0x64, pop());
+    // 86F fsubr qword [esp+0x1c]; 873 fstp [esp+0x68]
+    st[0] = rd64(0x1c) - st[0];
+    wr32(0x68, pop());
+    // 877 fld [ebp+0xc]; 87A fstp [esp]
+    push(eps);
+    wr32(0, pop());
+    // 87D push ebx (center); 87E mov ebx, [ebp+8]
+    sp -= 4;
+    // 881 call 0x007FD130: edi = self block, esi = dir block, ebx = outCursor, stack = center, eps
+    return ext_007FD130(blk(ediB), blk(esiB), outCursor, center, eps);
+}
+} // namespace lift_007FD4D0
