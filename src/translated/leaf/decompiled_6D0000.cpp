@@ -8567,3 +8567,28 @@ void* fn_006D2D20(void* self) {
     return self;
 }
 } // namespace lift_006D2D20
+
+// [0x006D4020]
+namespace lift_006D4020 {
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_007006E0(void* self, uint32_t arg1);
+extern void* __thiscall ext_006D8DD0(void* self, uint32_t arg1);
+extern void* __thiscall ext_006D7D00(void* self, uint32_t arg1);
+
+// @name Unknown::allocAndConstruct_006D4020
+// @class Unknown
+// @summary Allocates 0x5C bytes via MFC operator new and constructs an object with ext_007006E0, returning nullptr on allocation failure.
+void* __thiscall fn_006D4020(void* self) {
+    void* obj = ext_006A5C62(0x5Cu);
+    if (obj == nullptr) {
+        return nullptr;
+    }
+    return ext_007006E0(obj, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)));
+
+    // Unreachable merged tails at 0x006D4080 and 0x006D40E0 in the disassembly.
+    if (false) {
+        (void)ext_006D8DD0(nullptr, 0);
+        (void)ext_006D7D00(nullptr, 0);
+    }
+}
+} // namespace lift_006D4020
