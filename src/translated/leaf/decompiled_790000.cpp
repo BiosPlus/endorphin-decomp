@@ -6495,3 +6495,26 @@ uint8_t __thiscall fn_0079CD60(void* self, LiftList* list, void* factory) {
     return 1;
 }
 } // namespace lift_0079CD60
+
+// [0x0079D680]
+namespace lift_0079D680 {
+// @name resolveAndRegisterFile_0079D680
+// @summary Resolves and caches a file via ext_00726E90, registers it in the global list via ext_007B2040/ext_007B2340 if found, and optionally outputs the status flag.
+
+extern uint8_t __stdcall ext_00726E90(void* arg1, void* arg2, const char* dirPath, uint8_t* outFlag);
+extern void* __cdecl ext_007B2040();
+extern void __thiscall ext_007B2340(void* self, void* arg, uint32_t flag);
+
+uint8_t __stdcall fn_0079D680(void* arg1, void* arg2, const char* dirPath, uint8_t* outFlag) {
+    uint32_t localFlag = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(dirPath));
+    uint8_t ok = ext_00726E90(arg1, arg2, dirPath, reinterpret_cast<uint8_t*>(&localFlag));
+    if (ok != 0) {
+        void* listObj = ext_007B2040();
+        ext_007B2340(listObj, arg1, localFlag);
+    }
+    if (outFlag != nullptr) {
+        *outFlag = static_cast<uint8_t>(localFlag & 0xFFu);
+    }
+    return ok;
+}
+} // namespace lift_0079D680
