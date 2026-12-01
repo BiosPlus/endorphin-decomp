@@ -37,6 +37,7 @@ struct Class_Fields {
     // +0x1C  float                    field_0x1c  (evidence: 0x00607D50) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  uint32_t                 field_0x1c  (evidence: 0x0078A280) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  uint32_t*                field_0x1c  (evidence: 0x00527690) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  HWND                     hwndEdit  (evidence: 0x00415820) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  void**                   items  (evidence: 0x006E9C30) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  uint8_t*                 vec2_begin  (evidence: 0x00699FA0) // CONFLICT: multiple definitions at +0x1C
     // +0x20  float                    field_0x20  (evidence: 0x00607D50) // CONFLICT: multiple definitions at +0x20
@@ -47,7 +48,9 @@ struct Class_Fields {
     // +0x24  float                    field_0x24  (evidence: 0x00607D50)
     // +0x28  float                    field_0x28  (evidence: 0x00607D50) // CONFLICT: multiple definitions at +0x28
     // +0x28  void                     field_0x28  (evidence: 0x006E8470) // CONFLICT: multiple definitions at +0x28
-    // +0x2C  float                    field_0x2c  (evidence: 0x00607D50)
+    // +0x28  uint8_t                  isUpdating  (evidence: 0x00415820) // CONFLICT: multiple definitions at +0x28
+    // +0x2C  CRITICAL_SECTION         cs  (evidence: 0x00415820) // CONFLICT: multiple definitions at +0x2C
+    // +0x2C  float                    field_0x2c  (evidence: 0x00607D50) // CONFLICT: multiple definitions at +0x2C
     // +0x30  float                    field_0x30  (evidence: 0x00607D50)
     // +0x34  uint32_t                 field_0x34  (evidence: 0x00607D50)
     // +0x38  uint32_t                 field_0x38  (evidence: 0x00607D50)
@@ -55,7 +58,9 @@ struct Class_Fields {
     // +0x40  uint32_t                 field_0x40  (evidence: 0x00607D50, 0x0060B990)
     // +0x44  uint32_t                 field_0x44  (evidence: 0x00607D50) // CONFLICT: multiple definitions at +0x44
     // +0x44  uint8_t                  field_0x44  (evidence: 0x00626E80) // CONFLICT: multiple definitions at +0x44
-    // +0x48  uint32_t                 field_0x48  (evidence: 0x00607D50)
+    // +0x44  uint8_t                  hasPending  (evidence: 0x00415820) // CONFLICT: multiple definitions at +0x44
+    // +0x48  uint32_t                 field_0x48  (evidence: 0x00607D50) // CONFLICT: multiple definitions at +0x48
+    // +0x48  std::wstring             pendingText  (evidence: 0x00415820) // CONFLICT: multiple definitions at +0x48
     // +0x4C  uint32_t                 field_0x4c  (evidence: 0x00607D50)
     // +0x50  uint32_t                 field_0x50  (evidence: 0x00607D50)
     // +0x54  uint32_t                 field_0x54  (evidence: 0x00607D50) // CONFLICT: multiple definitions at +0x54

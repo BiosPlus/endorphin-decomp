@@ -47,8 +47,10 @@ void __thiscall fn_0041A4F0(uint8_t* self) {
 #include <cmath>
 #include <cstdlib>
 #include <cstring>
+#include <vector>
+#include <cwchar>
 
-// [0x004137F0] sub_004137F0 (23 bytes)
+#include <cwchar>
 namespace lift_004137F0 {
 // Known callee 0x00454BA0: sub_00454BA0 (Destructor tail-call: restores vtable mem_0093652C and tail-calls base destructor sub_00455EB0.)
 // Imported slot at 0x009242F4 (MFC80 ordinal 578); the IAT entry holds an unresolved ordinal thunk at file level.
@@ -8953,3 +8955,188 @@ void* fn_00417990(void* self, std::uint32_t arg1, std::uint32_t arg2, std::uint3
     return self;
 }
 } // namespace lift_00417990
+
+// [0x00415820]
+namespace lift_00415820 {
+#ifndef WM_GETTEXTLENGTH
+#define WM_GETTEXTLENGTH 0x000E
+#endif
+#ifndef EM_GETSEL
+#define EM_GETSEL 0x00B0
+#endif
+#ifndef EM_SETSEL
+#define EM_SETSEL 0x00B1
+#endif
+#ifndef EM_LINESCROLL
+#define EM_LINESCROLL 0x00B6
+#endif
+#ifndef EM_REPLACESEL
+#define EM_REPLACESEL 0x00C2
+#endif
+#ifndef EM_GETFIRSTVISIBLELINE
+#define EM_GETFIRSTVISIBLELINE 0x00CE
+#endif
+#ifndef EM_CHARFROMPOS
+#define EM_CHARFROMPOS 0x00D7
+#endif
+#ifndef SB_VERT
+#define SB_VERT 1
+#endif
+#ifndef SIF_RANGE
+#define SIF_RANGE 0x0001
+#define SIF_PAGE 0x0002
+#define SIF_POS 0x0004
+#define SIF_TRACKPOS 0x0010
+#endif
+#ifndef MAKELPARAM
+#define MAKELPARAM(l, h) ((LPARAM)(uint32_t)(((uint16_t)((uintptr_t)(l) & 0xffff)) | ((uint32_t)((uint16_t)((uintptr_t)(h) & 0xffff))) << 16))
+#endif
+
+struct SCROLLINFO {
+    uint32_t cbSize;
+    uint32_t fMask;
+    int32_t nMin;
+    int32_t nMax;
+    uint32_t nPage;
+    int32_t nPos;
+    int32_t nTrackPos;
+};
+
+using EnterCriticalSection_t = void(__stdcall*)(void*);
+using LeaveCriticalSection_t = void(__stdcall*)(void*);
+using SendMessageA_t = LRESULT(__stdcall*)(HWND, uint32_t, WPARAM, LPARAM);
+using SendMessageW_t = LRESULT(__stdcall*)(HWND, uint32_t, WPARAM, LPARAM);
+using GetScrollInfo_t = int(__stdcall*)(HWND, int, SCROLLINFO*);
+using GetCaretPos_t = int(__stdcall*)(POINT*);
+
+// @name flushPendingText
+// @summary Flushes buffered wide text to an edit control if selection/scroll conditions allow
+// @field Class +0x1C HWND hwndEdit
+// @field Class +0x28 uint8_t isUpdating
+// @field Class +0x2C CRITICAL_SECTION cs
+// @field Class +0x44 uint8_t hasPending
+// @field Class +0x48 std::wstring pendingText
+
+extern uint8_t mem_00AC9CD4;
+extern uint32_t mem_009241BC;
+extern uint32_t mem_009242E0;
+extern uint32_t mem_00924ED4;
+extern uint32_t mem_00924ED8;
+extern uint32_t mem_00924EDC;
+extern uint32_t mem_00924EE0;
+extern uint32_t mem_00924EF0;
+extern uint32_t mem_0092560C;
+extern uint32_t mem_00925610;
+extern uint32_t mem_00925614;
+extern uint32_t mem_00925694;
+extern void ext_006A6EC0();
+extern char* ext_004155A0(LPCWSTR src, LPSTR dst);
+
+static void replaceEditSel(HWND hwnd, const std::wstring& text) {
+    auto pSendMessageA = reinterpret_cast<SendMessageA_t>(mem_00925694);
+    auto pSendMessageW = reinterpret_cast<SendMessageW_t>(mem_00925610);
+    if (mem_00AC9CD4 != 0) {
+        pSendMessageW(hwnd, EM_REPLACESEL, 0, reinterpret_cast<LPARAM>(text.c_str()));
+        return;
+    }
+    const wchar_t* wstr = text.c_str();
+    if (!wstr) {
+        pSendMessageA(hwnd, EM_REPLACESEL, 0, 0);
+        return;
+    }
+    size_t len = wcslen(wstr) + 1;
+    std::vector<char> buf(len * 2 + 2);
+    char* ansi = ext_004155A0(wstr, buf.data());
+    pSendMessageA(hwnd, EM_REPLACESEL, 0, reinterpret_cast<LPARAM>(ansi));
+}
+
+bool __thiscall fn_00415820(void* self, bool forceScroll) {
+    (void)ext_006A6EC0;
+    (void)mem_009241BC;
+    (void)mem_009242E0;
+    (void)mem_00924ED4;
+    (void)mem_00924ED8;
+    (void)mem_00924EDC;
+    (void)mem_00924EE0;
+    (void)mem_00924EF0;
+    (void)mem_0092560C;
+    (void)mem_00925610;
+    (void)mem_00925614;
+    (void)mem_00925694;
+
+    auto pEnterCriticalSection = reinterpret_cast<EnterCriticalSection_t>(mem_009242E0);
+    auto pLeaveCriticalSection = reinterpret_cast<LeaveCriticalSection_t>(mem_009241BC);
+    auto pSendMessageA = reinterpret_cast<SendMessageA_t>(mem_00925694);
+    auto pGetScrollInfo = reinterpret_cast<GetScrollInfo_t>(mem_0092560C);
+    auto pGetCaretPos = reinterpret_cast<GetCaretPos_t>(mem_00925614);
+
+    bool flushed = false;
+    std::wstring text;
+
+    HWND hwnd = lift_field<HWND>(self, 0x1C);
+    void* cs = reinterpret_cast<uint8_t*>(self) + 0x2C;
+    pEnterCriticalSection(cs);
+    std::wstring* pending = reinterpret_cast<std::wstring*>(reinterpret_cast<uint8_t*>(self) + 0x48);
+    text = *pending;
+    lift_field<uint8_t>(self, 0x44) = 0;
+    pLeaveCriticalSection(cs);
+
+    size_t copiedLen = text.size();
+
+    DWORD selStart = 0;
+    DWORD selEnd = 0;
+    pSendMessageA(hwnd, EM_GETSEL, reinterpret_cast<WPARAM>(&selStart), reinterpret_cast<LPARAM>(&selEnd));
+    LRESULT textLen = pSendMessageA(hwnd, WM_GETTEXTLENGTH, 0, 0);
+
+    if (selStart == static_cast<DWORD>(textLen) && static_cast<DWORD>(textLen) == selEnd) {
+        SCROLLINFO si{};
+        si.cbSize = sizeof(SCROLLINFO);
+        si.fMask = SIF_RANGE | SIF_PAGE | SIF_POS | SIF_TRACKPOS;
+        pGetScrollInfo(hwnd, SB_VERT, &si);
+        if (si.nPos >= (si.nMax - static_cast<int>(si.nPage) + 1)) {
+            pSendMessageA(hwnd, EM_SETSEL, static_cast<WPARAM>(textLen), static_cast<LPARAM>(textLen));
+            replaceEditSel(hwnd, text);
+            flushed = true;
+        } else if (forceScroll) {
+            lift_field<uint8_t>(self, 0x28) = 1;
+            LRESULT firstLineBefore = pSendMessageA(hwnd, EM_GETFIRSTVISIBLELINE, 0, 0);
+            pSendMessageA(hwnd, EM_SETSEL, static_cast<WPARAM>(textLen), static_cast<LPARAM>(textLen));
+            replaceEditSel(hwnd, text);
+            pSendMessageA(hwnd, EM_SETSEL, static_cast<WPARAM>(selStart), static_cast<LPARAM>(selEnd));
+            LRESULT firstLineAfter = pSendMessageA(hwnd, EM_GETFIRSTVISIBLELINE, 0, 0);
+            pSendMessageA(hwnd, EM_LINESCROLL, 0, firstLineBefore - firstLineAfter);
+            lift_field<uint8_t>(self, 0x28) = 0;
+            flushed = true;
+        }
+    } else if (forceScroll) {
+        lift_field<uint8_t>(self, 0x28) = 1;
+        pSendMessageA(hwnd, EM_GETFIRSTVISIBLELINE, 0, 0);
+        if (selStart != selEnd) {
+            POINT caretPos{};
+            pGetCaretPos(&caretPos);
+            LPARAM posParam = MAKELPARAM(caretPos.x, caretPos.y);
+            LRESULT charIdx = pSendMessageA(hwnd, EM_CHARFROMPOS, 0, posParam);
+            uint16_t caretChar = static_cast<uint16_t>(charIdx);
+            int distStart = std::abs(static_cast<int>(selStart % 0xFFFF) - static_cast<int>(caretChar));
+            int distEnd = std::abs(static_cast<int>(selEnd % 0xFFFF) - static_cast<int>(caretChar));
+            if (distStart < distEnd) {
+                DWORD tmp = selStart;
+                selStart = selEnd;
+                selEnd = tmp;
+            }
+        }
+        pSendMessageA(hwnd, EM_SETSEL, static_cast<WPARAM>(textLen), static_cast<LPARAM>(textLen));
+        replaceEditSel(hwnd, text);
+        lift_field<uint8_t>(self, 0x28) = 0;
+        flushed = true;
+    }
+
+    if (flushed) {
+        pEnterCriticalSection(cs);
+        pending->erase(0, copiedLen);
+        pLeaveCriticalSection(cs);
+    }
+
+    return flushed;
+}
+} // namespace lift_00415820
