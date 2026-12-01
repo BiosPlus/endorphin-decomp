@@ -5327,3 +5327,57 @@ bool fn_007FBDB0(const float* matrix, const float* halfExtents, float* outMinZ, 
     return true;
 }
 } // namespace lift_007FBDB0
+
+// [0x007F82D0]
+namespace lift_007F82D0 {
+// @name QuerySphereSweptTriangles
+// @summary Queries triangles along a swept segment and computes closest points to the segment start.
+// @field Context +0x04 uint32_t field_0x04
+// @field Info +0x28 uint32_t field_0x28
+// @field Info +0x30 void* queryFn
+// @field Info +0x34 void* overrideFn
+// @field Info +0x38 TriEntry* entries
+
+
+uintptr_t ext_007C7000(uintptr_t self);
+float ext_007F7FA0(const float* a, const float* b);
+float ext_007D4D40(float* out, const float* P, const float* A, const float* B, const float* C);
+extern const double mem_00993828;
+
+int fn_007F82D0(void* ctx, float radius, const float* start, const float* end) {
+    void* info = reinterpret_cast<void*>(ext_007C7000(lift_field<uintptr_t>(ctx, 0x04)));
+    void* overrideFn = lift_field<void*>(info, 0x34);
+    if (overrideFn != nullptr) {
+        using OverrideFn = int(__cdecl*)(void*, const float*, const float*, float);
+        return reinterpret_cast<OverrideFn>(overrideFn)(ctx, start, end, radius);
+    }
+
+    float mid[3];
+    double half = mem_00993828;
+    mid[0] = static_cast<float>((static_cast<double>(end[0] - start[0]) * half) + static_cast<double>(start[0]));
+    mid[1] = static_cast<float>((static_cast<double>(end[1] - start[1]) * half) + static_cast<double>(start[1]));
+    mid[2] = static_cast<float>((static_cast<double>(end[2] - start[2]) * half) + static_cast<double>(start[2]));
+
+    float len = ext_007F7FA0(start, end);
+    float queryRadius = static_cast<float>(static_cast<double>(len) * half) + radius;
+
+    uint32_t userArg = lift_field<uint32_t>(info, 0x28);
+    void* queryFn = lift_field<void*>(info, 0x30);
+    void* entries = lift_field<void*>(info, 0x38);
+
+    using QueryFn = int(__cdecl*)(void*, void*, float*, float, uint32_t);
+    int count = reinterpret_cast<QueryFn>(queryFn)(ctx, entries, mid, queryRadius, userArg);
+
+    uint8_t* entryPtr = lift_field<uint8_t*>(info, 0x38);
+    for (int i = 0; i < count; ++i) {
+        const float* A = lift_field<const float*>(entryPtr, 0x00);
+        const float* B = lift_field<const float*>(entryPtr, 0x04);
+        const float* C = lift_field<const float*>(entryPtr, 0x08);
+        float out[3];
+        lift_field<float>(entryPtr, 0x10) = ext_007D4D40(out, start, A, B, C);
+        entryPtr += 0x1C;
+    }
+
+    return count;
+}
+} // namespace lift_007F82D0
