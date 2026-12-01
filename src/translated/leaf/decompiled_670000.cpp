@@ -11059,3 +11059,254 @@ void __thiscall sub_0067E6C0(float* self, const float* plane) {
     }
 }
 } // namespace lift_0067E6C0
+
+// [0x00676EC0]
+namespace lift_00676EC0 {
+// @name Unknown::buildDialogTree_00676EC0
+// @class Unknown
+// @summary Recursively builds dialog tree nodes for an object's properties and child elements.
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0x6c void* field_0x6c
+
+
+uintptr_t __thiscall ext_00661710(void* self, uintptr_t arg1, uint32_t arg2);
+void* __thiscall ext_006720E0(void* self, void* arg0);
+void* __thiscall ext_0041CF50(void* self, void* other);
+void* __thiscall ext_006768F0(void* self, void* a0, void* a1, uintptr_t a2, void* a3, uintptr_t a4, void* a5);
+void* __thiscall ext_006616C0(void* self);
+void* __thiscall ext_00661740(void* self, void* arg0, void* arg1);
+uintptr_t __thiscall ext_0041CEB0(void* self, uintptr_t arg1);
+extern const char* ext_00692000(uint32_t index);
+void* __thiscall ext_0067A050(void* self, void* arg0);
+void* __thiscall ext_00661840(void* self, void* arg1, void* arg2);
+uint8_t __thiscall ext_006616B0(void* self);
+void* __thiscall ext_00661860(void* self, void* arg1, void* arg2);
+void __thiscall ext_00493D90(void* self);
+uint8_t __thiscall ext_00661880(void* self);
+void* __thiscall ext_006764D0(void* self, uintptr_t arg0_0, uintptr_t arg0_1, uintptr_t arg1_0, uintptr_t arg1_1, void* target);
+void* __thiscall ext_00676D70(void* self, void* a1, void* a2, void* a3, void* a4, void* a5);
+void __thiscall ext_006618A0(void* self, void* arg1);
+void __thiscall ext_00676EC0(void* self, void* arg0, uintptr_t arg1_0, uintptr_t arg1_1, uintptr_t arg2, uintptr_t arg3);
+
+extern uint32_t mem_00B599BC;
+extern void* mem_00924FE8; // MSVCP80!basic_string()
+extern void* mem_00924FF4; // MSVCP80!~basic_string()
+extern void* mem_00928B5D; // ""
+extern void* mem_00924FE4; // MSVCP80!basic_string(const char*)
+extern void* mem_00925134; // MSVCR80!_invalid_parameter_noinfo
+extern void* mem_00924FDC; // MSVCP80!basic_string::operator=(const basic_string&)
+extern void* mem_00924EA8; // MSVCP80!basic_string::clear()
+
+namespace {
+
+struct SmartPtrPair {
+    void* obj;
+    void* vtbl_obj;
+};
+
+struct Msvcp80String {
+    uint8_t raw[0x1C];
+};
+
+using StrCtorFn = void(__thiscall*)(void*);
+using StrCtorCStrFn = void(__thiscall*)(void*, const char*);
+using StrAssignFn = void*(__thiscall*)(void*, const void*);
+using StrClearFn = void(__thiscall*)(void*);
+using StrDtorFn = void(__thiscall*)(void*);
+using InvalidParamFn = void(__cdecl*)();
+
+static inline void releaseSmartPtr(SmartPtrPair& sp) {
+    if (sp.vtbl_obj) {
+        using ReleaseFn = void(__thiscall*)(void*, void**);
+        void** vtbl = *reinterpret_cast<void***>(sp.vtbl_obj);
+        reinterpret_cast<ReleaseFn>(vtbl[0x78 / 4])(sp.vtbl_obj, &sp.obj);
+    }
+}
+
+} // namespace
+
+void __thiscall fn_00676EC0(void* self, void* arg0, uintptr_t arg1_0, uintptr_t arg1_1, uintptr_t arg2, uintptr_t arg3) {
+    uintptr_t arg1[2] = { arg1_0, arg1_1 };
+
+    if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x6C) == nullptr) {
+        *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x6C) = arg0;
+    }
+
+    SmartPtrPair sp_2C{};
+    ext_00661710(arg1, reinterpret_cast<uintptr_t>(&sp_2C), 0x386);
+
+    if (sp_2C.vtbl_obj == nullptr || reinterpret_cast<uintptr_t>(sp_2C.vtbl_obj) == mem_00B599BC) {
+        Msvcp80String str_34;
+        reinterpret_cast<StrCtorFn>(mem_00924FE8)(&str_34);
+        SmartPtrPair sp_18{};
+        ext_006720E0(&sp_18, &str_34);
+        ext_0041CF50(&sp_2C, &sp_18);
+        releaseSmartPtr(sp_18);
+        reinterpret_cast<StrDtorFn>(mem_00924FF4)(&str_34);
+    }
+
+    Msvcp80String str_88;
+    reinterpret_cast<StrCtorCStrFn>(mem_00924FE4)(&str_88, reinterpret_cast<const char*>(&mem_00928B5D));
+    void* node_20 = ext_006768F0(self, arg0, &sp_2C, arg2, arg1, arg3, &str_88);
+    reinterpret_cast<StrDtorFn>(mem_00924FF4)(&str_88);
+
+    Msvcp80String str_50;
+    reinterpret_cast<StrCtorFn>(mem_00924FE8)(&str_50);
+    void* ebx_obj = ext_006616C0(arg1);
+
+    uint8_t* arg0_bytes = reinterpret_cast<uint8_t*>(arg0);
+    uint32_t* prop_begin = *reinterpret_cast<uint32_t**>(arg0_bytes + 0x144);
+    uint32_t* prop_end = *reinterpret_cast<uint32_t**>(arg0_bytes + 0x148);
+    if (prop_begin > prop_end) {
+        reinterpret_cast<InvalidParamFn>(mem_00925134)();
+    }
+
+    uint8_t* prop_iter = reinterpret_cast<uint8_t*>(prop_begin);
+    for (;;) {
+        uint8_t* cur_end = *reinterpret_cast<uint8_t**>(arg0_bytes + 0x148);
+        if (*reinterpret_cast<uint8_t**>(arg0_bytes + 0x144) > cur_end) {
+            reinterpret_cast<InvalidParamFn>(mem_00925134)();
+        }
+        if (prop_iter == cur_end) {
+            break;
+        }
+        if (prop_iter >= cur_end) {
+            reinterpret_cast<InvalidParamFn>(mem_00925134)();
+        }
+
+        uint8_t* prop_obj = *reinterpret_cast<uint8_t**>(prop_iter);
+        SmartPtrPair sp_24{};
+        ext_00661740(arg1, &sp_24, prop_obj);
+
+        if (*reinterpret_cast<uint32_t*>(prop_obj + 0x48) == 6) {
+            Msvcp80String str_34;
+            uintptr_t res = ext_0041CEB0(&sp_24, reinterpret_cast<uintptr_t>(&str_34));
+            reinterpret_cast<StrAssignFn>(mem_00924FDC)(&str_50, reinterpret_cast<const void*>(res));
+            reinterpret_cast<StrDtorFn>(mem_00924FF4)(&str_34);
+        } else {
+            if (sp_24.vtbl_obj != nullptr && reinterpret_cast<uintptr_t>(sp_24.vtbl_obj) != mem_00B599BC) {
+                if (ebx_obj != nullptr) {
+                    uint32_t prop_id = *reinterpret_cast<uint32_t*>(prop_obj + 0x4C);
+                    if (prop_id != 0x384) {
+                        using LookupFn = void(__thiscall*)(void*, uint32_t, void*, uint8_t**);
+                        void** vtbl = *reinterpret_cast<void***>(ebx_obj);
+                        uint8_t* found = nullptr;
+                        void* self_f8 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x8);
+                        reinterpret_cast<LookupFn>(vtbl[0x44 / 4])(ebx_obj, prop_id, self_f8, &found);
+                        if (found != nullptr) {
+                            prop_obj = found;
+                        } else if (prop_id != *reinterpret_cast<uint32_t*>(prop_obj + 0x4C)) {
+                            const char* name = ext_00692000(prop_id);
+                            Msvcp80String str_6C;
+                            reinterpret_cast<StrCtorCStrFn>(mem_00924FE4)(&str_6C, name);
+                            uint8_t* found2 = reinterpret_cast<uint8_t*>(ext_0067A050(self_f8, &str_6C));
+                            reinterpret_cast<StrDtorFn>(mem_00924FF4)(&str_6C);
+                            if (found2 != nullptr) {
+                                prop_obj = found2;
+                            }
+                        }
+                    }
+                }
+                if (prop_obj[0xB1] != 0) {
+                    ext_006768F0(self, prop_obj, &sp_24, reinterpret_cast<uintptr_t>(node_20), arg1, arg3, &str_50);
+                }
+            }
+            reinterpret_cast<StrClearFn>(mem_00924EA8)(&str_50);
+        }
+
+        releaseSmartPtr(sp_24);
+
+        if (prop_iter >= *reinterpret_cast<uint8_t**>(arg0_bytes + 0x148)) {
+            reinterpret_cast<InvalidParamFn>(mem_00925134)();
+        }
+        prop_iter += 0x24;
+    }
+
+    uint8_t* child_begin = *reinterpret_cast<uint8_t**>(arg0_bytes + 0x134);
+    uint8_t* child_end = *reinterpret_cast<uint8_t**>(arg0_bytes + 0x138);
+    if (child_begin > child_end) {
+        reinterpret_cast<InvalidParamFn>(mem_00925134)();
+    }
+
+    uint8_t* child_iter = child_begin;
+    for (;;) {
+        uint8_t* cur_end = *reinterpret_cast<uint8_t**>(arg0_bytes + 0x138);
+        if (*reinterpret_cast<uint8_t**>(arg0_bytes + 0x134) > cur_end) {
+            reinterpret_cast<InvalidParamFn>(mem_00925134)();
+        }
+        if (child_iter == cur_end) {
+            break;
+        }
+        if (child_iter >= cur_end) {
+            reinterpret_cast<InvalidParamFn>(mem_00925134)();
+        }
+
+        uint8_t* child_obj = *reinterpret_cast<uint8_t**>(child_iter);
+        uint32_t child_id = *reinterpret_cast<uint32_t*>(child_obj + 0x4C);
+        SmartPtrPair sp_10{};
+        ext_00661840(arg1, &sp_10, reinterpret_cast<void*>(static_cast<uintptr_t>(child_id)));
+
+        if (ext_006616B0(&sp_10) != 0) {
+            SmartPtrPair sp_24{};
+            ext_00661860(arg1, &sp_24, child_obj + 0x10);
+            sp_10 = sp_24;
+            ext_00493D90(&sp_24);
+        }
+
+        if (ext_006616B0(&sp_10) != 0) {
+            SmartPtrPair sp_18{};
+            ext_00661740(arg1, &sp_18, child_obj);
+            if (sp_18.vtbl_obj != nullptr && reinterpret_cast<uintptr_t>(sp_18.vtbl_obj) != mem_00B599BC) {
+                Msvcp80String str_34;
+                reinterpret_cast<StrCtorCStrFn>(mem_00924FE4)(&str_34, reinterpret_cast<const char*>(&mem_00928B5D));
+                ext_006768F0(self, child_obj, &sp_18, reinterpret_cast<uintptr_t>(node_20), arg1, arg3, &str_34);
+                reinterpret_cast<StrDtorFn>(mem_00924FF4)(&str_34);
+            }
+            releaseSmartPtr(sp_18);
+        } else if (ext_00661880(&sp_10) != 0) {
+            void* resolved = ext_006764D0(
+                self,
+                arg1[0],
+                arg1[1],
+                reinterpret_cast<uintptr_t>(sp_10.obj),
+                reinterpret_cast<uintptr_t>(sp_10.vtbl_obj),
+                child_obj
+            );
+            if (resolved != nullptr) {
+                uint8_t rec_6C[0x1C];
+                void* elem_ptr = ext_00676D70(rec_6C, self, resolved, node_20, &sp_10, arg1);
+                ext_006618A0(&sp_10, elem_ptr);
+                ext_00493D90(rec_6C + 0x10);
+            }
+        } else {
+            void* resolved = ext_006764D0(
+                self,
+                arg1[0],
+                arg1[1],
+                reinterpret_cast<uintptr_t>(sp_10.obj),
+                reinterpret_cast<uintptr_t>(sp_10.vtbl_obj),
+                child_obj
+            );
+            ext_00676EC0(
+                self,
+                resolved,
+                reinterpret_cast<uintptr_t>(sp_10.obj),
+                reinterpret_cast<uintptr_t>(sp_10.vtbl_obj),
+                reinterpret_cast<uintptr_t>(node_20),
+                reinterpret_cast<uintptr_t>(arg1)
+            );
+        }
+
+        ext_00493D90(&sp_10);
+
+        if (child_iter >= *reinterpret_cast<uint8_t**>(arg0_bytes + 0x138)) {
+            reinterpret_cast<InvalidParamFn>(mem_00925134)();
+        }
+        child_iter += 0x2C;
+    }
+
+    reinterpret_cast<StrDtorFn>(mem_00924FF4)(&str_50);
+    releaseSmartPtr(sp_2C);
+    ext_00493D90(arg1);
+}
+} // namespace lift_00676EC0
