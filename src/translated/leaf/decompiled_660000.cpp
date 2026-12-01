@@ -11386,3 +11386,139 @@ void* fn_00668470(void* self, void* out_iter, void* it_proxy, void* it_node) {
     return out_iter;
 }
 } // namespace lift_00668470
+
+// [0x00664200]
+namespace lift_00664200 {
+// @name readFileToString
+// @summary Reads up to max_bytes (or entire file if 0) from filename into dst_str, throwing StringExceptionWithMember on open failure.
+
+extern void (*mem_009250C4)(); // MSVCP80!basic_ifstream::ctor(const char*, int, int)
+extern void (*mem_009250DC)(); // MSVCP80!ios_base::operator void*()
+extern void (*mem_00925084)(); // MSVCP80!allocator<char>::ctor()
+extern void (*mem_00925110)(); // MSVCP80!allocator<char>::ctor(const allocator&)
+extern void (*mem_009250BC)(); // MSVCP80!basic_istream::get(char&)
+extern void (*mem_009250C8)(); // MSVCP80!basic_ifstream::close()
+extern void (*mem_00925134)(); // MSVCR80!_invalid_parameter_noinfo
+extern void (*mem_00925124)(); // MSVCP80!allocator<char>::deallocate(char*, size_t)
+extern void (*mem_009250CC)(); // MSVCP80!basic_ifstream::dtor()
+extern void (*mem_00924FE4)(); // MSVCP80!basic_string::ctor(const char*)
+extern void (*mem_00924FD0)(); // MSVCP80!operator+(const string&, const string&)
+extern void (*mem_00924ECC)(); // MSVCP80!operator+(const string&, const char*)
+extern void (*mem_00924FF4)(); // MSVCP80!basic_string::dtor()
+
+extern void ext_00578EA0(void* self, const char* val);
+extern void* ext_00664040(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5);
+extern void ext_00679C40(const void* msg);
+extern void* ext_00403560(void* self, const void* src);
+extern void ext_006A6DD2(void* exc, void* throw_info);
+
+namespace {
+
+struct VectorU8 {
+    uint8_t alloc;
+    uint8_t pad[3];
+    uint32_t first;
+    uint32_t last;
+    uint32_t end;
+};
+
+} // namespace
+
+bool fn_00664200(const char* filename, void* dst_str, int32_t max_bytes) {
+    if (std::strlen(filename) == 0) {
+        return false;
+    }
+
+    uint8_t stream[0x98]{};
+    using IfstreamCtor = void(__thiscall*)(void*, const char*, int, int, int);
+    reinterpret_cast<IfstreamCtor>(mem_009250C4)(stream, filename, 1, 0x40, 1);
+
+    using IosOpBool = void*(__thiscall*)(void*);
+    uint32_t vbase_off = *reinterpret_cast<uint32_t*>(*reinterpret_cast<uintptr_t*>(stream) + 4);
+    if (!reinterpret_cast<IosOpBool>(mem_009250DC)(stream + vbase_off)) {
+        uint8_t s_file[0x1c]{};
+        uint8_t s_prefix[0x1c]{};
+        uint8_t s_tmp[0x1c]{};
+        uint8_t s_msg[0x1c]{};
+
+        using StrCtor = void*(__thiscall*)(void*, const char*);
+        using StrAddStr = void*(__cdecl*)(void*, void*, void*);
+        using StrAddCStr = void*(__cdecl*)(void*, void*, const char*);
+        using StrDtor = void(__thiscall*)(void*);
+
+        void* p_file = reinterpret_cast<StrCtor>(mem_00924FE4)(s_file, filename);
+        void* p_prefix = reinterpret_cast<StrCtor>(mem_00924FE4)(s_prefix, reinterpret_cast<const char*>(0x0095975C));
+        void* p_tmp = reinterpret_cast<StrAddStr>(mem_00924FD0)(s_tmp, p_prefix, p_file);
+        reinterpret_cast<StrAddCStr>(mem_00924ECC)(s_msg, p_tmp, reinterpret_cast<const char*>(0x009877E8));
+
+        reinterpret_cast<StrDtor>(mem_00924FF4)(s_tmp);
+        reinterpret_cast<StrDtor>(mem_00924FF4)(s_prefix);
+        reinterpret_cast<StrDtor>(mem_00924FF4)(s_file);
+
+        ext_00679C40(s_msg);
+
+        uint8_t exc[0x28]{};
+        ext_00403560(exc, s_msg);
+        *reinterpret_cast<uint32_t*>(exc) = 0x009570DC;
+        ext_006A6DD2(exc, reinterpret_cast<void*>(0x009F8908));
+        return false;
+    }
+
+    uint8_t tmp_alloc = 0;
+    using AllocCtor = void(__thiscall*)(void*);
+    using AllocCopy = void(__thiscall*)(void*, const void*);
+    reinterpret_cast<AllocCtor>(mem_00925084)(&tmp_alloc);
+
+    VectorU8 vec{};
+    reinterpret_cast<AllocCopy>(mem_00925110)(&vec, &tmp_alloc);
+    vec.first = 0;
+    vec.last = 0;
+    vec.end = 0;
+
+    using IstreamGet = void*(__thiscall*)(void*, char*);
+    char ch = 0;
+    if (max_bytes == 0) {
+        while (true) {
+            void* strm = reinterpret_cast<IstreamGet>(mem_009250BC)(stream, &ch);
+            uint32_t off = *reinterpret_cast<uint32_t*>(*reinterpret_cast<uintptr_t*>(strm) + 4);
+            if (!reinterpret_cast<IosOpBool>(mem_009250DC)(static_cast<uint8_t*>(strm) + off)) {
+                break;
+            }
+            ext_00578EA0(&vec, &ch);
+        }
+    } else if (max_bytes > 0) {
+        for (int32_t i = max_bytes; i != 0; --i) {
+            void* strm = reinterpret_cast<IstreamGet>(mem_009250BC)(stream, &ch);
+            uint32_t off = *reinterpret_cast<uint32_t*>(*reinterpret_cast<uintptr_t*>(strm) + 4);
+            if (reinterpret_cast<IosOpBool>(mem_009250DC)(static_cast<uint8_t*>(strm) + off)) {
+                ext_00578EA0(&vec, &ch);
+            }
+        }
+    }
+
+    using IfstreamClose = void(__thiscall*)(void*);
+    reinterpret_cast<IfstreamClose>(mem_009250C8)(stream);
+
+    if (vec.first > vec.last) {
+        reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+    }
+    if (vec.first > vec.last) {
+        reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+    }
+
+    ext_00664040(dst_str, reinterpret_cast<uintptr_t>(&vec.first), vec.first, reinterpret_cast<uintptr_t>(&vec.first), vec.last, 0);
+
+    if (vec.first != 0) {
+        using AllocDealloc = void(__thiscall*)(void*, void*, uint32_t);
+        reinterpret_cast<AllocDealloc>(mem_00925124)(&vec, reinterpret_cast<void*>(static_cast<uintptr_t>(vec.first)), vec.end - vec.first);
+    }
+    vec.first = 0;
+    vec.last = 0;
+    vec.end = 0;
+
+    using IfstreamDtor = void(__thiscall*)(void*);
+    reinterpret_cast<IfstreamDtor>(mem_009250CC)(stream);
+
+    return true;
+}
+} // namespace lift_00664200
