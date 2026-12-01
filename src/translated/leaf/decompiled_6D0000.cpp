@@ -9185,3 +9185,136 @@ void* fn_006D5F50(void* self, uint32_t arg) {
     return result;
 }
 } // namespace lift_006D5F50
+
+// [0x006D5FD0] sub_006D5FD0 (464 bytes)
+namespace lift_006D5FD0 {
+// Known callee 0x0072CBF0: Unknown::ctor_0072CBF0
+void* __thiscall ext_0072CBF0(void* self);
+// Known callee 0x006D6350: Unknown::rebindKindObject_006D6350
+uint8_t __thiscall ext_006D6350(void* self);
+// Known callee 0x0072CD20: Unknown::Destruct0072CD20
+void __thiscall ext_0072CD20(void* self);
+// Known callee 0x006D66D0: Unknown::CopyTo_006D66D0
+void __thiscall ext_006D66D0(void* self, void* dst);
+// Known callee 0x006D5F50: Unknown::dispatchKindObject_006D5F50
+void* __thiscall ext_006D5F50(void* self, uint32_t arg);
+// Known callee 0x006BC7B0: sub_006BC7B0 (getter, field +0xDC)
+int32_t __thiscall ext_006BC7B0(void* self);
+// Known callee 0x006BC7C0: sub_006BC7C0 (setter, field +0xDC)
+void __thiscall ext_006BC7C0(void* self, int32_t value);
+// Known callee 0x006D3D30: Unknown::appendVirtualSlot23Result_006D3D30
+int32_t __thiscall ext_006D3D30(void* self);
+// Known callee 0x0072B0A0: Unknown::copyEmbeddedObjects_0072B0A0
+void* __thiscall ext_0072B0A0(void* self, void* other);
+// Known callee 0x006B9960: sub_006B9960 (InitAndReturnSelf clone)
+void* __thiscall ext_006B9960(void* self);
+// Callee 0x00755020 (16B, unnamed)
+void __thiscall ext_00755020(void* self, void* arg);
+// Callee 0x00755000: this-adjustor thunk, returns int32_t
+int32_t __thiscall ext_00755000(void* self);
+// Known callee 0x006E7410: Unknown::assignStringByIndexAndForward_006E7410
+void* __thiscall ext_006E7410(void* self, uint32_t index, uint32_t arg2);
+// Known callee 0x006E7440: Unknown::assignStringByIndex_006E7440
+void* __thiscall ext_006E7440(void* self, uint32_t index);
+
+// @name Unknown::ensureFcKindAndDispatch_006D5FD0
+// @class Unknown
+// @summary Ensures the FC kind object exists, dispatches arg1/arg2 through its vtable slot 5, updates this+0xAC and the embedded sub-objects, then releases the local temporary and returns the dispatch result.
+// @field Unknown +0x04 uint8_t field_0x04
+// @field Unknown +0xA8 void* field_0xA8
+// @field Unknown +0xAC uint32_t field_0xAC
+// @field Unknown +0xB0 uint8_t field_0xB0
+// @field Unknown +0xFC void* field_0xFC
+// @field Unknown +0x100 uint8_t field_0x100
+// @field Unknown +0x168 void* field_0x168
+uint8_t __thiscall fn_006D5FD0(void* self, void* arg1, void* arg2) {
+    // Local temporary object constructed at esp+0x10 in the original frame.
+    alignas(8) uint8_t local[0x1D4] = {};
+    ext_0072CBF0(local);
+
+    auto ld_ptr = [](void* base, ptrdiff_t off) -> void* {
+        return reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(base, off)));
+    };
+    auto to_ptr = [](int32_t v) -> void* {
+        return reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(v)));
+    };
+
+    uint8_t* s = static_cast<uint8_t*>(self);
+    uint8_t flag = 0;   // original [esp+0x0F]
+    uint8_t bl = 0;
+
+    // Initial check: if FC object is absent, try to rebind; on failure bail out.
+    if (ld_ptr(ld_ptr(self, 0xFC), 4) == nullptr && ext_006D6350(self) == 0) {
+        ext_0072CD20(local);
+        return 0;
+    }
+
+    void* edi = arg2;
+    if (edi == nullptr) {
+        void* fx = ld_ptr(self, 0xFC);
+        uint32_t kind = lift_field<uint32_t>(fx, 0);
+        bool copied = false;
+        if ((kind == 0 || kind == 1 || kind == 2) && lift_field<uint8_t>(self, 0x100) != 0) {
+            ext_006D66D0(self, local);
+            edi = local;
+            copied = true;
+        }
+        if (!copied) {
+            edi = ext_006D5F50(self, 0);
+            if (edi == nullptr) {
+                ext_0072CD20(local);
+                return 0;
+            }
+            lift_field<uint8_t>(self, 0x100) = 1;
+            flag = 1;
+        }
+    }
+
+    lift_field<uint32_t>(self, 0xAC) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(edi));
+
+    // Dispatch through FC object vtable slot 5 (offset +0x14).
+    {
+        void* x = ld_ptr(ld_ptr(self, 0xFC), 4);
+        void** vt = *reinterpret_cast<void***>(x);
+        auto slot5 = reinterpret_cast<uint8_t(__thiscall*)(void*, void*, void*)>(vt[5]);
+        bl = slot5(x, arg1, edi);
+    }
+
+    if (bl != 0 && ld_ptr(self, 0x168) != nullptr) {
+        if (ext_006BC7B0(arg1) == 0) {
+            int32_t v = ext_006D3D30(ld_ptr(self, 0xA8));
+            ext_006BC7C0(arg1, v);
+        }
+        void* other = ld_ptr(self, 0x168);
+        int32_t r = ext_006BC7B0(arg1);
+        ext_0072B0A0(to_ptr(r), other);
+    }
+
+    uint8_t* sub = s + 0xB0;
+    ext_006B9960(sub);
+    {
+        void* x = ld_ptr(ld_ptr(self, 0xFC), 4);
+        ext_00755020(x, sub);
+    }
+    lift_field<uint32_t>(self, 0xAC) = 0;
+
+    if (bl == 0) {
+        void* x = ld_ptr(ld_ptr(self, 0xFC), 4);
+        int32_t r = ext_00755000(x);
+        if (r == 5) {
+            ext_006E7410(s + 4, 9, 0xAA90A4);
+        } else {
+            ext_006E7440(s + 4, 7);
+        }
+    }
+
+    if (flag != 0 && edi != nullptr) {
+        void** vt = *reinterpret_cast<void***>(edi);
+        auto slot1 = reinterpret_cast<void(__thiscall*)(void*, uint32_t)>(vt[1]);
+        slot1(edi, 0);
+    }
+
+    ext_0072CD20(local);
+    return bl;
+}
+} // namespace lift_006D5FD0
