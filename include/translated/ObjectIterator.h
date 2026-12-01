@@ -8,7 +8,7 @@
 // Recovered field layout for ObjectIterator:
 namespace lifted_layout {
 struct ObjectIterator_Fields {
-    // +0x8   void*                    container  (evidence: 0x0065E010)
-    // +0xC   uint32_t                 holder  (evidence: 0x0065E010)
+    // +0x8   void*                    container  (evidence: 0x0065E010, 0x0065E150)
+    // +0xC   uint32_t                 holder  (evidence: 0x0065E010, 0x0065E150)
 };
 } // namespace lifted_layout

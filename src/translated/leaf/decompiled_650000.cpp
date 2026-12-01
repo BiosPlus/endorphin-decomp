@@ -7912,3 +7912,76 @@ uint32_t fn_0065DEE0(void* self, uint32_t item) {
     return idx;
 }
 } // namespace lift_0065DEE0
+
+// [0x0065E150]
+namespace lift_0065E150 {
+// @name ObjectVector::ResetPositions
+// @class ObjectVector
+// @summary Validates the iterator, resizes its 12-byte Vec3 vector at +0x1c to self's count with zero vectors, and calls vfunc[0] on each non-null object with its Vec3 slot.
+// @field ObjectVector +0x14 uint32_t m_begin
+// @field ObjectVector +0x18 uint32_t m_end
+// @field ObjectIterator +0x08 void* container
+// @field ObjectIterator +0x0c uint32_t holder
+
+struct Vec3Val {
+    float x;
+    float y;
+    float z;
+};
+
+extern void ext_0053E570(void* self, uint32_t n, Vec3Val val);
+extern void (*mem_00925134)();
+
+static inline void* addr_ptr(uint32_t a) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(a));
+}
+
+void fn_0065E150(void* self, void* arg) {
+    if (lift_field<uint32_t>(arg, 0x8) == 0) {
+        mem_00925134();
+    }
+    void* container = lift_field<void*>(arg, 0x8);
+    if (lift_field<uint32_t>(arg, 0xc) == lift_field<uint32_t>(container, 0x4)) {
+        mem_00925134();
+    }
+    void* dst = addr_ptr(lift_field<uint32_t>(arg, 0xc) + 0x1c);
+
+    int32_t count = 0;
+    uint32_t src_begin = lift_field<uint32_t>(self, 0x14);
+    if (src_begin != 0) {
+        uint32_t src_end = lift_field<uint32_t>(self, 0x18);
+        count = static_cast<int32_t>(src_end - src_begin) >> 2;
+    }
+
+    Vec3Val zero{0.0f, 0.0f, 0.0f};
+    ext_0053E570(dst, static_cast<uint32_t>(count), zero);
+
+    for (int32_t i = 0; i < count; ++i) {
+        uint32_t begin1 = lift_field<uint32_t>(self, 0x14);
+        if (begin1 == 0 ||
+            static_cast<uint32_t>(i) >= static_cast<uint32_t>(static_cast<int32_t>(lift_field<uint32_t>(self, 0x18) - begin1) >> 2)) {
+            mem_00925134();
+        }
+        uint32_t ptr_val = lift_field<uint32_t>(addr_ptr(lift_field<uint32_t>(self, 0x14) + static_cast<uint32_t>(i) * 4), 0);
+        if (ptr_val == 0) {
+            continue;
+        }
+
+        uint32_t begin2 = lift_field<uint32_t>(self, 0x14);
+        if (begin2 == 0 ||
+            static_cast<uint32_t>(i) >= static_cast<uint32_t>(static_cast<int32_t>(lift_field<uint32_t>(self, 0x18) - begin2) >> 2)) {
+            mem_00925134();
+        }
+        void* obj = lift_field<void*>(addr_ptr(lift_field<uint32_t>(self, 0x14) + static_cast<uint32_t>(i) * 4), 0);
+
+        uint32_t dst_begin = lift_field<uint32_t>(dst, 0x4);
+        if (dst_begin == 0 ||
+            static_cast<uint32_t>(i) >= static_cast<uint32_t>(static_cast<int32_t>(lift_field<uint32_t>(dst, 0x8) - dst_begin) / 12)) {
+            mem_00925134();
+        }
+        void* slot = addr_ptr(lift_field<uint32_t>(dst, 0x4) + static_cast<uint32_t>(i) * 12);
+        void** vt = lift_field<void**>(obj, 0);
+        reinterpret_cast<void (*)(void*, void*)>(vt[0])(obj, slot);
+    }
+}
+} // namespace lift_0065E150

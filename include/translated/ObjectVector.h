@@ -10,5 +10,7 @@ namespace lifted_layout {
 struct ObjectVector_Fields {
     // +0x4   uint32_t                 m_begin  (evidence: 0x0065E010)
     // +0x8   uint32_t                 m_end  (evidence: 0x0065E010)
+    // +0x14  uint32_t                 m_begin  (evidence: 0x0065E150)
+    // +0x18  uint32_t                 m_end  (evidence: 0x0065E150)
 };
 } // namespace lifted_layout
