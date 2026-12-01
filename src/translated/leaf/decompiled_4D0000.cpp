@@ -4696,3 +4696,62 @@ void fn_004DCC80(void* self, const void* str) {
     (void)&mem_00924FF4;
 }
 } // namespace lift_004DCC80
+
+// [0x004DCB90]
+namespace lift_004DCB90 {
+// @name Unknown::refreshSelectionFromString_004DCB90
+// @class Unknown
+// @summary Validates the 28-byte record vector, assigns the argument string into the first record, rebuilds the derived entries, and updates the matching index and flag.
+// @field Unknown +0x168 void* field_0x168
+// @field Unknown +0x170 void* field_0x170
+// @field Unknown +0x174 void* field_0x174
+// @field Unknown +0x3E8 void* field_0x3E8
+
+extern uint32_t mem_00925134;  // MSVCR80!_invalid_parameter_noinfo (IAT slot)
+extern uint32_t mem_00924FDC;  // MSVCP80 std::string operator= (IAT slot, replaced by C++ assignment)
+extern uint32_t mem_00924FF4;  // MSVCP80 std::string dtor (IAT slot, replaced by RAII)
+
+void ext_004EE590(void* self, const void* value);
+std::string* ext_004D4060(void* self, std::string* out);
+void* ext_004D40E0(void* self, void* ret);
+void ext_004DBBE0(void* self, const void* str);
+void ext_004D9480(void* self, const void* target_str, void* container);
+void ext_004C0340();
+
+void fn_004DCB90(void* self, const void* str) {
+    // String copy/destroy slots are replaced by std::string semantics; the
+    // slot addresses are kept as metadata-only references.
+    (void)&mem_00924FDC;
+    (void)&mem_00924FF4;
+
+    // Guard: the record vector must be non-empty, otherwise the CRT
+    // invalid-parameter handler is invoked through its IAT slot.
+    void* begin = lift_field<void*>(self, 0x170);
+    void* end = lift_field<void*>(self, 0x174);
+    bool bad = (begin == nullptr);
+    if (!bad) {
+        int32_t n = static_cast<int32_t>(reinterpret_cast<uintptr_t>(end) -
+                                         reinterpret_cast<uintptr_t>(begin));
+        int32_t q = n / 28;
+        bad = (q + static_cast<int32_t>(static_cast<uint32_t>(q) >> 31)) == 0;
+    }
+    if (bad) {
+        reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+    }
+
+    // Assign the argument into the first record, then rebind the sub-object.
+    *static_cast<std::string*>(lift_field<void*>(self, 0x170)) =
+        *static_cast<const std::string*>(str);
+    ext_004EE590(lift_field<void*>(self, 0x3E8), str);
+
+    // Temp string (tmp) and result string (ret) are destroyed in reverse order
+    // at scope exit, matching the original cleanup sequence.
+    std::string tmp;
+    ext_004D4060(self, &tmp);
+    std::string ret;
+    ext_004D40E0(self, &ret);
+    ext_004DBBE0(self, &tmp);
+    ext_004D9480(self, &ret, lift_field<void*>(self, 0x168));
+    ext_004C0340();
+}
+} // namespace lift_004DCB90
