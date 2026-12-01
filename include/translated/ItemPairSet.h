@@ -14,6 +14,7 @@ struct ItemPairSet_Fields {
     // +0x14  uint32_t                 freeIdArray  (evidence: 0x007DE8C0)
     // +0x18  int32_t                  freeIdCount  (evidence: 0x007DE8C0)
     // +0x20  uint32_t                 pairStateBits  (evidence: 0x007DE8C0)
-    // +0x2C  uint32_t                 pairTable  (evidence: 0x007DE8C0)
+    // +0x2C  uint32_t                 pairTable  (evidence: 0x007DE8C0) // CONFLICT: multiple definitions at +0x2C
+    // +0x2C  void*                    pairTable  (evidence: 0x007C8BC0) // CONFLICT: multiple definitions at +0x2C
 };
 } // namespace lifted_layout

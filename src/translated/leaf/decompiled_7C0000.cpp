@@ -6606,3 +6606,38 @@ int sub_007CA8E0(void* bounds, const void* secondMatrix) {
     return 1;
 }
 } // namespace lift_007CA8E0
+
+// [0x007C8BC0] sub_007C8BC0 (70 bytes)
+namespace lift_007C8BC0 {
+// Known callee 0x007DE8C0: ItemPairSet::releaseItemPairs (Validates index, resets the item's six list blocks, clears its pair-state nibbles against every other item (calling PairTable_RemoveOrMarkEntry on matches), unlinks it if flagged, then pushes its id onto the free-id array and marks the slot free.)
+extern uint8_t ext_007DE8C0(uint32_t id);
+// Known callee 0x007DCED0: Unknown::flushHashedEntries_007DCED0 (Drains hash-indexed list A (removing each node from its bucket chain and notifying callbacks), then rebuilds list B into a MemoryChunk-backed buffer and resets both lists.)
+extern void ext_007DCED0(void* self);
+
+// @name ItemPairHolder::releaseAndReset
+// @class ItemPairHolder
+// @summary Releases this holder's item pairs; on success clears the pair-set link and item id and returns 1, else 0.
+// @field ItemPairHolder +0x0C void* pairSet
+// @field ItemPairHolder +0x20 uint32_t itemId
+// @field ItemPairSet +0x2C void* pairTable
+uint32_t fn_007C8BC0(void* self) {
+    void* set = lift_field<void*>(self, 0x0C);
+    if (set == nullptr) {
+        return 0;
+    }
+
+    uint8_t released = ext_007DE8C0(lift_field<uint32_t>(self, 0x20));
+
+    // The original re-reads the pair-set pointer after the first call.
+    set = lift_field<void*>(self, 0x0C);
+    ext_007DCED0(lift_field<void*>(set, 0x2C));
+
+    if (released == 0) {
+        return 0;
+    }
+
+    lift_field<void*>(self, 0x0C) = nullptr;
+    lift_field<uint32_t>(self, 0x20) = 0xFFFFFFFFu;
+    return 1;
+}
+} // namespace lift_007C8BC0
