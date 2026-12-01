@@ -8715,3 +8715,146 @@ void fn_0046BF80(void* self) {
     ext_006A5C5C(temp[0]);
 }
 } // namespace lift_0046BF80
+
+// [0x00464370]
+namespace lift_00464370 {
+// @name Unknown::exportCollectedFramesToAvi
+// @class Unknown
+// @summary Collects frame paths into a string vector, reads a numeric and two CString settings, builds a trailing-backslash path, sizes the window rect, writes the frames to an AVI, then reports any exception via AfxMessageBox.
+// @field Unknown +0x20 void* field_0x20
+// @field Unknown +0x74 uint8_t field_0x74
+// @field Unknown +0x78 uint32_t field_0x78
+// @field Unknown +0x194 void* field_0x194
+// @field Unknown +0x1C8 uint32_t field_0x1c8
+// @field Unknown +0x21C uint32_t field_0x21c
+
+
+
+// Win32 / MFC / MSVCP imports are called through their IAT slots.
+extern uint32_t mem_00ACDB40;  // global: application/main object pointer
+extern uint32_t mem_009242FC;  // MFC80!ord_310 (CString::CString())
+extern uint32_t mem_009242F8;  // MFC80!ord_784 (CString::CString(LPCTSTR))
+extern uint32_t mem_009242F4;  // MFC80!ord_578 (CString::~CString)
+extern uint32_t mem_00924300;  // MFC80!ord_876 (CString::operator LPCTSTR)
+extern uint32_t mem_009251E4;  // MSVCR80!atoi
+extern uint32_t mem_00924FE4;  // MSVCP80 std::string::basic_string(const char*)
+extern uint32_t mem_00924FDC;  // MSVCP80 std::string::operator=(const std::string&)
+extern uint32_t mem_00924ED0;  // MSVCP80 std::string::operator+=(const char*)
+extern uint32_t mem_00924FF0;  // MSVCP80 std::string::c_str
+extern uint32_t mem_00924FF4;  // MSVCP80 std::string::~basic_string
+extern uint32_t mem_00925690;  // USER32!GetWindowRect
+extern uint32_t mem_00925688;  // USER32!InvalidateRect
+extern uint32_t mem_00925694;  // USER32!SendMessageA
+
+extern void ext_00464210(void* self, void* out);                 // collectListItemPaths_00464210
+extern void ext_006A5F4A(void* self, const void* other);         // thunk_MFC80_ord_3761 (CString::operator=)
+extern void* ext_00662B20(void* dst, void* src);                 // ensureTrailingBackslash
+extern void ext_00463D00(void* self, void* arg1);                // sub_00463D00
+extern void ext_00404470(void* self, const void* frame_paths, void* hwnd,
+                         uint32_t fps, int32_t width, int32_t height); // AviWriter::writeFramesFromBmps
+extern void ext_004032D0(void* self, void* arg);                 // sub_004032D0
+extern void ext_00403350(void* self);                            // sub_00403350
+extern void ext_004026E0(void* self);                            // std_vector_string_Tidy
+extern void ext_006A5E60(const char* text, uint32_t a, uint32_t b); // thunk_MFC80_ord_1123 (AfxMessageBox)
+
+using CStringCtor_t = void (*)(void* self);
+using CStringFromLPCTSTR_t = void (*)(void* self, const char* s);
+using CStringLPCTSTR_t = const char* (*)(void* self);
+using CStringDtor_t = void (*)(void* self);
+using StrCtor_t = void (*)(void* self, const char* s);
+using StrAssign_t = void* (*)(void* self, const void* s);
+using StrAppendCStr_t = void* (*)(void* self, const char* s);
+using StrCStr_t = const char* (*)(void* self);
+using StrDtor_t = void (*)(void* self);
+using AtoiFn_t = int32_t (*)(const char* s);
+using GetWindowRect_t = int32_t (*)(void* hwnd, void* rect);
+using InvalidateRect_t = int32_t (*)(void* hwnd, const void* rect, int32_t erase);
+using SendMessageA_t = intptr_t (*)(void* hwnd, uint32_t msg, uintptr_t wParam, intptr_t lParam);
+
+template <typename Fn>
+inline Fn slot(uint32_t v) {
+    return reinterpret_cast<Fn>(static_cast<uintptr_t>(v));
+}
+
+// std::vector<std::string> object at ebp-0x24 (16 bytes; begin/end/cap at +4/+8/+0xC).
+struct StrVec {
+    void* proxy;
+    uint8_t* begin;
+    uint8_t* end;
+    uint8_t* cap;
+};
+
+void fn_00464370(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    StrVec vec{};  // ebp-0x24
+    ext_00464210(self, &vec);
+
+    const size_t count =
+        vec.begin ? static_cast<size_t>(vec.end - vec.begin) / 0x1C : 0;
+
+    if (count != 0) {
+        uint8_t cs[4]{};            // CString at ebp-0x14
+        alignas(8) uint8_t str5c[0x1C];  // std::string at ebp-0x5c
+        alignas(8) uint8_t str78[0x1C];  // std::string at ebp-0x78
+        alignas(8) uint8_t msg84[4];     // CString at ebp-0x84
+        alignas(8) uint8_t writer[0x500]; // local object at ebp-0x588 (size not recovered)
+        int32_t rect[4];                 // RECT at ebp-0x38
+
+        slot<CStringCtor_t>(mem_009242FC)(cs);
+
+        try {
+            ext_006A5F4A(base + 0x21C, cs);
+            const int32_t fps = slot<AtoiFn_t>(mem_009251E4)(
+                slot<CStringLPCTSTR_t>(mem_00924300)(cs));
+
+            ext_006A5F4A(base + 0x1C8, cs);
+
+            slot<StrCtor_t>(mem_00924FE4)(
+                str5c, slot<CStringLPCTSTR_t>(mem_00924300)(cs));
+
+            void* r = ext_00662B20(str78, str5c);  // ensureTrailingBackslash
+            slot<StrAssign_t>(mem_00924FDC)(str5c, r);
+            slot<StrDtor_t>(mem_00924FF4)(str78);
+
+            ext_006A5F4A(base + 0x78, cs);
+            slot<StrAppendCStr_t>(mem_00924ED0)(
+                str5c, slot<CStringLPCTSTR_t>(mem_00924300)(cs));
+
+            // Window rect of the object at global +0x100 -> +0x20 (main window).
+            void* gobj = reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00ACDB40));
+            void* main_wnd = lift_field<void*>(lift_field<void*>(gobj, 0x100), 0x20);
+            slot<GetWindowRect_t>(mem_00925690)(main_wnd, rect);
+
+            void* sub_arg = (self != nullptr) ? static_cast<void*>(base + 0x74) : nullptr;
+            ext_004032D0(writer, sub_arg);
+
+            const char* text = slot<StrCStr_t>(mem_00924FF0)(str5c);
+            slot<CStringFromLPCTSTR_t>(mem_009242F8)(msg84, text);
+
+            ext_00463D00(self, nullptr);
+
+            void* hwnd = lift_field<void*>(self, 0x20);
+            slot<InvalidateRect_t>(mem_00925688)(hwnd, nullptr, 1);
+
+            const int32_t height = rect[3] - rect[1];  // bottom - top
+            const int32_t width = rect[2] - rect[0];   // right - left
+
+            ext_00404470(writer, &vec, hwnd, static_cast<uint32_t>(fps), width, height);
+        } catch (uint8_t* ex) {
+            // Exception object: its +0xC holds a std::string message.
+            const char* text = slot<StrCStr_t>(mem_00924FF0)(ex + 0xC);
+            ext_006A5E60(text, 0, 0);
+        }
+
+        ext_00463D00(self, reinterpret_cast<void*>(uintptr_t{1}));
+        slot<SendMessageA_t>(mem_00925694)(
+            lift_field<void*>(self, 0x194), 0x402, 0, 0);
+        ext_00403350(writer);
+        slot<StrDtor_t>(mem_00924FF4)(str5c);
+        slot<CStringDtor_t>(mem_009242F4)(cs);
+    }
+
+    ext_004026E0(&vec);
+}
+} // namespace lift_00464370
