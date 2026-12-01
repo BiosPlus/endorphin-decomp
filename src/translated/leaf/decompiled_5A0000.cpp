@@ -8892,3 +8892,20 @@ void __thiscall sub_005A12B0(uint8_t* self, uint32_t arg0) {
     traverse_tree_598(self + 0x58C, arg0, false);
 }
 } // namespace lift_005A12B0
+
+// [0x005A13C0] sub_005A13C0 (37 bytes)
+namespace lift_005A13C0 {
+extern void ext_005A12B0(void* self, uint32_t arg0);
+extern void ext_00624630(void* self);
+
+// @name TraverseTreeAndDispatchRanges_005A13C0
+// @summary If field_0x5ec is non-null, calls ext_005A12B0(self, arg0) and then ext_00624630(field_0x5ec).
+// @field (unknown) +0x5ec void* field_0x5ec
+void fn_005A13C0(void* self, uint32_t arg0) {
+    if (lift_field<void*>(self, 0x5ec) == nullptr) {
+        return;
+    }
+    ext_005A12B0(self, arg0);
+    ext_00624630(lift_field<void*>(self, 0x5ec));
+}
+} // namespace lift_005A13C0

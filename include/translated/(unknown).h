@@ -36,5 +36,6 @@ struct (unknown)_Fields {
     // +0x1D4 int32_t*                 field_0x1D4  (evidence: 0x006D8240)
     // +0x1EC int32_t*                 field_0x1EC  (evidence: 0x006D8240)
     // +0x32C uint8_t                  field_0x32c  (evidence: 0x0045AE60)
+    // +0x5EC void*                    field_0x5ec  (evidence: 0x005A13C0)
 };
 } // namespace lifted_layout
