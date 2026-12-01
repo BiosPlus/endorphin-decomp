@@ -5758,3 +5758,72 @@ void __thiscall fn_00523290(void* self, [[maybe_unused]] std::uint32_t hiddenArg
     lift_field<std::uint8_t*>(self, 0x04) = newBuf;
 }
 } // namespace lift_00523290
+
+// [0x00523630]
+namespace lift_00523630 {
+// Callees (direct calls, names from CALLEES).
+extern void ext_00523290(void* self, uint32_t hiddenArg0, uint8_t* pos, uint32_t count, const void* value);
+extern void ext_005230B0(void* self, void* out, const void* first, void* dst, const void* expectedFirst, const void* srcBegin);
+extern void __fastcall ext_0065F440(void* self);
+
+// IAT slots (see RDATA_CONSTANTS / disassembly).
+extern uint32_t mem_00925134;  // IAT slot for MSVCR80!_invalid_parameter_noinfo
+extern uint32_t mem_00924FF4;  // IAT slot for MSVCP80 std::basic_string<char> dtor (thiscall)
+
+// 40-byte (0x28) element passed by value on the stack.
+struct Elem40 {
+    uint8_t bytes[40];
+};
+
+// @name Unknown::resize40ByteElement
+// @class Unknown
+// @summary Resizes a vector of 0x28-byte elements to n: grows by inserting n-size copies of val before end via ext_00523290 when n > size, shrinks via ext_005230B0 when n < size, no-op otherwise; then destroys the string member of val and re-initializes it via ext_0065F440.
+// @field Unknown +0x04 uint8_t* begin
+// @field Unknown +0x08 uint8_t* end
+void fn_00523630(void* self, uint32_t n, Elem40 val) {
+    // Calls through the IAT slot; the original asm continues after each such call.
+    auto invalid_parameter = []() {
+        reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+    };
+
+    uint8_t* const begin = lift_field<uint8_t*>(self, 0x04);
+    uint8_t* const end   = lift_field<uint8_t*>(self, 0x08);
+
+    const uint32_t size = (begin != nullptr)
+        ? static_cast<uint32_t>(static_cast<int32_t>(end - begin) / 40)
+        : 0u;
+
+    if (n > size) {
+        // Grow path.
+        if (begin > end) {
+            invalid_parameter();
+        }
+        ext_00523290(self,
+                     static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)),
+                     end,
+                     n - size,
+                     &val);
+    } else if (begin != nullptr) {
+        // Shrink path: n < size, buffer non-empty.
+        if (begin > end) {
+            invalid_parameter();
+        }
+
+        uint8_t* const newpos = begin + static_cast<size_t>(n) * 40u;
+        if (newpos > end || newpos < begin) {
+            invalid_parameter();
+        }
+        if (begin > end) {
+            invalid_parameter();
+        }
+
+        uint32_t out_pair[2] = {0u, 0u};
+        ext_005230B0(self, out_pair, self, newpos, self, end);
+    }
+
+    // Exit: destroy the string member at val+0x0C, then re-init val+0x00 via ext_0065F440.
+    auto string_dtor = reinterpret_cast<void (__fastcall*)(void*)>(static_cast<uintptr_t>(mem_00924FF4));
+    string_dtor(reinterpret_cast<uint8_t*>(&val) + 0x0C);
+    ext_0065F440(&val);
+}
+} // namespace lift_00523630
