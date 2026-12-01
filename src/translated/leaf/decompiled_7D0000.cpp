@@ -6770,3 +6770,93 @@ bool __thiscall fn_007DDEE0(void* this_ptr, float arg1) {
     return true;
 }
 } // namespace lift_007DDEE0
+
+// [0x007DBF50]
+namespace lift_007DBF50 {
+// @name computeCompositeRigidBodyInertia
+// @summary Computes the total mass, composite center-of-mass transform, and combined 3x3 inertia tensor of a list of rigid body parts.
+// @field BodyList +0x10 float* localTransforms
+// @field BodyList +0x14 void** bodies
+// @field BodyList +0x18 int32_t count
+
+extern void ext_007CCA60(void* body, float* out_transform, float* out_inertia, float* out_mass);
+extern void ext_007DEB50(float* out, const float* a, const float* b);
+extern void ext_007DBAD0(
+    float* out_mass,
+    const float* body1,
+    const float* inertia1,
+    float mass1,
+    const float* body2,
+    const float* inertia2,
+    float mass2,
+    float* out_transform,
+    float* out_inertia);
+
+void fn_007DBF50(void* bodyList, float* out_transform, float* out_inertia, float* out_mass) {
+    *out_mass = 0.0f;
+
+    // Initialize out_transform to 4x4 identity
+    for (int i = 0; i < 16; ++i) {
+        out_transform[i] = (i % 5 == 0) ? 1.0f : 0.0f;
+    }
+
+    // Initialize out_inertia to zero
+    for (int i = 0; i < 9; ++i) {
+        out_inertia[i] = 0.0f;
+    }
+
+    int32_t count = lift_field<int32_t>(bodyList, 0x18);
+    void** bodies = lift_field<void**>(bodyList, 0x14);
+    const float* localTransforms = lift_field<const float*>(bodyList, 0x10);
+
+    float local_mat[16];
+    float local_inertia[9];
+    float local_mass = 0.0f;
+
+    for (int32_t i = 0; i < count; ++i) {
+        ext_007CCA60(bodies[i], local_mat, local_inertia, &local_mass);
+        *out_mass += local_mass;
+    }
+
+    float inv_total_mass = 1.0f / *out_mass;
+    float running_mass = 0.0f;
+
+    for (int32_t i = 0; i < count; ++i) {
+        for (int j = 0; j < 16; ++j) {
+            local_mat[j] = (j % 5 == 0) ? 1.0f : 0.0f;
+        }
+
+        ext_007CCA60(bodies[i], local_mat, local_inertia, &local_mass);
+
+        float combined_mat[16];
+        ext_007DEB50(combined_mat, localTransforms + i * 16, local_mat);
+
+        float scaled_mass = local_mass * inv_total_mass;
+        float temp_transform[16];
+        float temp_inertia[9];
+
+        ext_007DBAD0(
+            &running_mass,
+            out_transform,
+            out_inertia,
+            running_mass,
+            combined_mat,
+            local_inertia,
+            scaled_mass,
+            temp_transform,
+            temp_inertia);
+
+        for (int j = 0; j < 16; ++j) {
+            out_transform[j] = temp_transform[j];
+        }
+        for (int j = 0; j < 9; ++j) {
+            out_inertia[j] = temp_inertia[j];
+        }
+    }
+
+    // Symmetrize 3x3 inertia tensor
+    out_inertia[1] = out_inertia[3];
+    out_inertia[2] = out_inertia[6];
+    out_inertia[7] = out_inertia[5];
+}
+} // namespace lift_007DBF50
