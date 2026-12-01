@@ -8,15 +8,27 @@
 // Recovered field layout for deflate_state:
 namespace lifted_layout {
 struct deflate_state_Fields {
+    // +0x0   void*                    strm  (evidence: 0x007C1B00)
+    // +0x4   int32_t                  status  (evidence: 0x007C1B00)
+    // +0x8   uint8_t*                 pending_buf  (evidence: 0x007C1B00)
+    // +0x14  uint32_t                 pending  (evidence: 0x007C1B00)
+    // +0x18  int32_t                  wrap  (evidence: 0x007C1B00)
+    // +0x20  int32_t                  last_flush  (evidence: 0x007C1B00)
     // +0x24  uint32_t                 w_size  (evidence: 0x007C27C0)
+    // +0x28  int32_t                  w_bits  (evidence: 0x007C1B00)
     // +0x2C  uint32_t                 w_mask  (evidence: 0x007C27C0)
     // +0x30  uint8_t*                 window  (evidence: 0x007C27C0)
     // +0x38  uint16_t*                prev  (evidence: 0x007C27C0)
-    // +0x64  uint32_t                 strstart  (evidence: 0x007C27C0)
+    // +0x3C  uint16_t*                head  (evidence: 0x007C1B00)
+    // +0x44  uint32_t                 hash_size  (evidence: 0x007C1B00)
+    // +0x64  int32_t                  dict  (evidence: 0x007C1B00) // CONFLICT: multiple definitions at +0x64
+    // +0x64  uint32_t                 strstart  (evidence: 0x007C27C0) // CONFLICT: multiple definitions at +0x64
     // +0x68  uint32_t                 match_start  (evidence: 0x007C27C0)
-    // +0x6C  uint32_t                 lookahead  (evidence: 0x007C27C0)
+    // +0x6C  uint32_t                 lookahead  (evidence: 0x007C1B00, 0x007C27C0)
     // +0x70  uint32_t                 prev_length  (evidence: 0x007C27C0)
     // +0x74  uint32_t                 max_chain_length  (evidence: 0x007C27C0)
+    // +0x7C  int32_t                  level  (evidence: 0x007C1B00)
+    // +0x80  int32_t                  strategy  (evidence: 0x007C1B00)
     // +0x84  uint32_t                 good_match  (evidence: 0x007C27C0)
     // +0x88  uint32_t                 nice_match  (evidence: 0x007C27C0)
 };

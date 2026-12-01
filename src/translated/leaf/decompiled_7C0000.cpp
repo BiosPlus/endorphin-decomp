@@ -7386,3 +7386,219 @@ void fn_007CBD10(void* self, void* other) {
     }
 }
 } // namespace lift_007CBD10
+
+// [0x007C1B00]
+namespace lift_007C1B00 {
+// @name deflate
+// @summary Compresses input data into zlib or gzip format according to the flush mode and stream state.
+// @field z_stream +0x00 uint8_t* next_in
+// @field z_stream +0x04 uint32_t avail_in
+// @field z_stream +0x08 uint32_t total_in
+// @field z_stream +0x0C uint8_t* next_out
+// @field z_stream +0x10 uint32_t avail_out
+// @field z_stream +0x18 uint32_t msg
+// @field z_stream +0x1C uint8_t* state
+// @field z_stream +0x30 uint32_t adler
+// @field z_stream +0x32 uint16_t adler_hi
+// @field deflate_state +0x00 void* strm
+// @field deflate_state +0x04 int32_t status
+// @field deflate_state +0x08 uint8_t* pending_buf
+// @field deflate_state +0x14 uint32_t pending
+// @field deflate_state +0x18 int32_t wrap
+// @field deflate_state +0x20 int32_t last_flush
+// @field deflate_state +0x28 int32_t w_bits
+// @field deflate_state +0x3C uint16_t* head
+// @field deflate_state +0x44 uint32_t hash_size
+// @field deflate_state +0x64 int32_t dict
+// @field deflate_state +0x6C uint32_t lookahead
+// @field deflate_state +0x7C int32_t level
+// @field deflate_state +0x80 int32_t strategy
+
+
+extern uint32_t ext_007C38C0(uint32_t crc, const uint8_t* buf, uint32_t len);
+extern void ext_007C1F60(void* self, uint32_t value);
+extern uint32_t ext_007C3790(uint32_t adler, const uint8_t* buf, uint32_t len);
+extern void ext_007C1F90(void* self);
+extern void ext_007C3D50(void* self);
+extern void ext_007C3CB0(void* self, const uint8_t* src, uint32_t v, uint32_t bits);
+
+extern uint32_t mem_0099A5D4;
+extern uint8_t mem_0099A540[];
+extern uint32_t mem_0099A5C8;
+
+int32_t __cdecl sub_007C1B00(void* strm_ptr, int32_t flush) {
+    if (!strm_ptr) {
+        return -2;
+    }
+    uint8_t* strm = reinterpret_cast<uint8_t*>(strm_ptr);
+    uint8_t* state = *reinterpret_cast<uint8_t**>(strm + 0x1C);
+    if (!state || flush > 4 || flush < 0) {
+        return -2;
+    }
+
+    if (*reinterpret_cast<void**>(strm + 0x0C) == nullptr ||
+        (*reinterpret_cast<void**>(strm + 0x00) == nullptr && *reinterpret_cast<uint32_t*>(strm + 0x04) != 0)) {
+        *reinterpret_cast<uint32_t*>(strm + 0x18) = mem_0099A5C8;
+        return -2;
+    }
+
+    int32_t status = *reinterpret_cast<int32_t*>(state + 0x04);
+    if (status == 0x29A && flush != 4) {
+        *reinterpret_cast<uint32_t*>(strm + 0x18) = mem_0099A5C8;
+        return -2;
+    }
+
+    if (*reinterpret_cast<uint32_t*>(strm + 0x10) == 0) {
+        *reinterpret_cast<uint32_t*>(strm + 0x18) = mem_0099A5D4;
+        return -5;
+    }
+
+    int32_t old_flush = *reinterpret_cast<int32_t*>(state + 0x20);
+    *reinterpret_cast<void**>(state + 0x00) = strm;
+    *reinterpret_cast<int32_t*>(state + 0x20) = flush;
+
+    auto put_pending_byte = [&](uint8_t b) {
+        uint8_t* pending_buf = *reinterpret_cast<uint8_t**>(state + 0x08);
+        uint32_t pending = *reinterpret_cast<uint32_t*>(state + 0x14);
+        pending_buf[pending] = b;
+        *reinterpret_cast<uint32_t*>(state + 0x14) = pending + 1;
+    };
+
+    if (status == 0x2A) {
+        int32_t wrap = *reinterpret_cast<int32_t*>(state + 0x18);
+        if (wrap == 2) {
+            put_pending_byte(0x1F);
+            put_pending_byte(0x8B);
+            put_pending_byte(0x08);
+            put_pending_byte(0x00);
+            put_pending_byte(0x00);
+            put_pending_byte(0x00);
+            put_pending_byte(0x00);
+            put_pending_byte(0x00);
+
+            int32_t level = *reinterpret_cast<int32_t*>(state + 0x7C);
+            uint8_t xflags = 0;
+            if (level == 9) {
+                xflags = 2;
+            } else if (*reinterpret_cast<int32_t*>(state + 0x80) >= 2 || level < 2) {
+                xflags = 4;
+            }
+            put_pending_byte(xflags);
+            put_pending_byte(0xFF);
+            *reinterpret_cast<int32_t*>(state + 0x04) = 0x71;
+            *reinterpret_cast<uint32_t*>(strm + 0x30) = ext_007C38C0(0, nullptr, 0);
+        } else {
+            uint32_t header = (static_cast<uint32_t>(*reinterpret_cast<int32_t*>(state + 0x28)) << 12) - 0x7800;
+            int32_t strategy = *reinterpret_cast<int32_t*>(state + 0x80);
+            uint32_t level_flags = 0;
+            if (strategy < 2) {
+                int32_t level = *reinterpret_cast<int32_t*>(state + 0x7C);
+                if (level >= 2) {
+                    if (level < 6) {
+                        level_flags = 1;
+                    } else {
+                        level_flags = (level != 6) ? 3 : 2;
+                    }
+                }
+            }
+            header |= (level_flags << 6);
+            if (*reinterpret_cast<int32_t*>(state + 0x64) != 0) {
+                header |= 0x20;
+            }
+            *reinterpret_cast<int32_t*>(state + 0x04) = 0x71;
+            header += 0x1F - (header % 0x1F);
+            ext_007C1F60(state, header);
+            if (*reinterpret_cast<int32_t*>(state + 0x64) != 0) {
+                ext_007C1F60(state, *reinterpret_cast<uint16_t*>(strm + 0x32));
+                ext_007C1F60(state, *reinterpret_cast<uint32_t*>(strm + 0x30) & 0xFFFF);
+            }
+            *reinterpret_cast<uint32_t*>(strm + 0x30) = ext_007C3790(0, nullptr, 0);
+        }
+    }
+
+    if (*reinterpret_cast<uint32_t*>(state + 0x14) != 0) {
+        ext_007C1F90(strm);
+        if (*reinterpret_cast<uint32_t*>(strm + 0x10) == 0) {
+            *reinterpret_cast<int32_t*>(state + 0x20) = -1;
+            return 0;
+        }
+    } else if (*reinterpret_cast<uint32_t*>(strm + 0x04) == 0 && flush <= old_flush && flush != 4) {
+        *reinterpret_cast<uint32_t*>(strm + 0x18) = mem_0099A5D4;
+        return -5;
+    }
+
+    status = *reinterpret_cast<int32_t*>(state + 0x04);
+    uint32_t avail_in = *reinterpret_cast<uint32_t*>(strm + 0x04);
+    if (status == 0x29A && avail_in != 0) {
+        *reinterpret_cast<uint32_t*>(strm + 0x18) = mem_0099A5D4;
+        return -5;
+    }
+
+    if (avail_in != 0 || *reinterpret_cast<uint32_t*>(state + 0x6C) != 0 || (flush != 0 && status != 0x29A)) {
+        using deflate_func_t = int32_t(__cdecl*)(void*, int32_t);
+        int32_t level = *reinterpret_cast<int32_t*>(state + 0x7C);
+        deflate_func_t func = *reinterpret_cast<deflate_func_t*>(mem_0099A540 + level * 12);
+        int32_t bstate = func(state, flush);
+
+        if (bstate == 2 || bstate == 3) {
+            *reinterpret_cast<int32_t*>(state + 0x04) = 0x29A;
+        }
+        if (bstate == 0 || bstate == 2) {
+            if (*reinterpret_cast<uint32_t*>(strm + 0x10) == 0) {
+                *reinterpret_cast<int32_t*>(state + 0x20) = -1;
+            }
+            return 0;
+        }
+        if (bstate == 1) {
+            if (flush == 1) {
+                ext_007C3D50(state);
+            } else {
+                ext_007C3CB0(state, nullptr, 0, 0);
+                if (flush == 3) {
+                    uint32_t hash_size = *reinterpret_cast<uint32_t*>(state + 0x44);
+                    uint16_t* head = *reinterpret_cast<uint16_t**>(state + 0x3C);
+                    head[hash_size - 1] = 0;
+                    std::memset(head, 0, (hash_size - 1) * 2);
+                }
+            }
+            ext_007C1F90(strm);
+            if (*reinterpret_cast<uint32_t*>(strm + 0x10) == 0) {
+                *reinterpret_cast<int32_t*>(state + 0x20) = -1;
+                return 0;
+            }
+        }
+    }
+
+    if (flush != 4) {
+        return 0;
+    }
+
+    int32_t wrap = *reinterpret_cast<int32_t*>(state + 0x18);
+    if (wrap <= 0) {
+        return 1;
+    }
+
+    if (wrap == 2) {
+        uint32_t adler = *reinterpret_cast<uint32_t*>(strm + 0x30);
+        uint32_t total_in = *reinterpret_cast<uint32_t*>(strm + 0x08);
+        put_pending_byte(static_cast<uint8_t>(adler & 0xFF));
+        put_pending_byte(static_cast<uint8_t>((adler >> 8) & 0xFF));
+        put_pending_byte(static_cast<uint8_t>((adler >> 16) & 0xFF));
+        put_pending_byte(static_cast<uint8_t>((adler >> 24) & 0xFF));
+        put_pending_byte(static_cast<uint8_t>(total_in & 0xFF));
+        put_pending_byte(static_cast<uint8_t>((total_in >> 8) & 0xFF));
+        put_pending_byte(static_cast<uint8_t>((total_in >> 16) & 0xFF));
+        put_pending_byte(static_cast<uint8_t>((total_in >> 24) & 0xFF));
+    } else {
+        ext_007C1F60(state, *reinterpret_cast<uint16_t*>(strm + 0x32));
+        ext_007C1F60(state, *reinterpret_cast<uint32_t*>(strm + 0x30) & 0xFFFF);
+    }
+
+    ext_007C1F90(strm);
+    wrap = *reinterpret_cast<int32_t*>(state + 0x18);
+    if (wrap > 0) {
+        *reinterpret_cast<int32_t*>(state + 0x18) = -wrap;
+    }
+    return (*reinterpret_cast<uint32_t*>(state + 0x14) == 0) ? 1 : 0;
+}
+} // namespace lift_007C1B00
