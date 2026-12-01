@@ -10740,3 +10740,21 @@ void fn_007B2910(uint32_t count, uint32_t flag32, const void* recordsA, const vo
     ext_007B2E50(list, slot);
 }
 } // namespace lift_007B2910
+
+// [0x007B70E8]
+namespace lift_007B70E8 {
+// @name free3dsChunkDataIfFlagged
+// @summary Conditionally frees a 3DS chunk's payload data if its flag byte at +0x18 resolves to true.
+// @field Chunk3ds +0x18 uint8_t field_0x18
+
+
+extern uint32_t ext_0079EB80(uint32_t arg);
+extern void ext_007B7130(void* chunk);
+
+void __cdecl fn_007B70E8(void* chunk) {
+    uint8_t flag = lift_field<uint8_t>(chunk, 0x18);
+    if (static_cast<uint8_t>(ext_0079EB80(static_cast<uint32_t>(flag))) != 0) {
+        ext_007B7130(chunk);
+    }
+}
+} // namespace lift_007B70E8
