@@ -8453,3 +8453,250 @@ void __thiscall fn_004AE5C0(void* self, const std::string* pathStr, uint8_t chec
     ext_004026E0(&lines);
 }
 } // namespace lift_004AE5C0
+
+// [0x004A8430]
+namespace lift_004A8430 {
+// @name Unknown::rebuildSelectionState_004A8430
+// @class Unknown
+// @summary Tears down existing pointer ranges, rebuilds +0x244/+0x234 from the +0x04 subobject's vector, updates associated +0x224/+0x214 entries, and notifies each element's +0x0C interface.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x214 uint8_t field_0x214
+// @field Unknown +0x224 uint8_t field_0x224
+// @field Unknown +0x234 uint8_t field_0x234
+// @field Unknown +0x244 uint8_t field_0x244
+
+struct PtrVec32 {
+    void* proxy;
+    void** begin;
+    void** end;
+    void** cap;
+};
+
+struct PtrVecIter32 {
+    void* container;
+    void** ptr;
+};
+
+void __thiscall ext_004A7C20(void* self);
+void __cdecl ext_004A71F0(void* dst_vec, void* src_vec);
+void __thiscall ext_0041A920(void* vec, void** value_ptr);
+void __cdecl ext_004A7B40(void* vec);
+void __cdecl ext_0046B190(void* out_vec, void* src_vec);
+void __thiscall ext_005A1150(void* self, int32_t arg1, uint32_t arg2);
+void __thiscall ext_005ECCA0(void* self);
+void __thiscall ext_00645220(void* self);
+void* __thiscall ext_004A5A80(void* self, void* arg0);
+PtrVecIter32* __thiscall ext_004A6810(void* vec, PtrVecIter32* out, uint32_t key);
+void __thiscall ext_006452D0(void* self);
+void __thiscall ext_006452C0(void* self);
+void* __thiscall ext_004A70D0(void* self, void* obj, uint32_t unused_arg);
+void __thiscall ext_00644F30(void* self);
+void __cdecl ext_006A5C5C(void* ptr);
+void __thiscall ext_005E1350(void* self);
+
+extern void (*mem_00925134)();
+extern uint32_t mem_00B40640;
+
+static inline void invalid_param_check(bool cond) {
+    if (!cond && mem_00925134) {
+        mem_00925134();
+    }
+}
+
+template <typename Ret, typename... Args>
+static inline Ret vcall(void* obj, size_t offset, Args... args) {
+    auto vtable = *reinterpret_cast<uintptr_t**>(obj);
+    auto fn = reinterpret_cast<Ret(__thiscall*)(void*, Args...)>(vtable[offset / sizeof(uintptr_t)]);
+    return fn(obj, args...);
+}
+
+void __thiscall fn_004A8430(void* self) {
+    auto* base = reinterpret_cast<uint8_t*>(self);
+    ext_004A7C20(self);
+
+    auto* src_vec = vcall<PtrVec32*>(base + 0x04, 0x0c);
+    if (!src_vec->begin || (src_vec->end - src_vec->begin) == 0) {
+        return;
+    }
+
+    auto* vec_244 = reinterpret_cast<PtrVec32*>(base + 0x244);
+    ext_004A71F0(vec_244, src_vec);
+    if (!vec_244->begin || (vec_244->end - vec_244->begin) == 0) {
+        return;
+    }
+
+    auto* vec_234 = reinterpret_cast<PtrVec32*>(base + 0x234);
+    void** it = vec_244->begin;
+    invalid_param_check(it <= vec_244->end);
+    while (true) {
+        void** end = vec_244->end;
+        invalid_param_check(vec_244->begin <= end);
+        if (it == end) {
+            break;
+        }
+        invalid_param_check(it < vec_244->end);
+        void* node = *it;
+        void* parent = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(node) + 0x190);
+        void* cur = node;
+        while (parent != nullptr) {
+            if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(parent) + 0x230) != 0) {
+                break;
+            }
+            cur = parent;
+            parent = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(parent) + 0x190);
+        }
+        ext_0041A920(vec_234, &cur);
+        invalid_param_check(it < vec_244->end);
+        ++it;
+    }
+
+    ext_004A7B40(vec_234);
+    ext_004A7B40(vec_244);
+
+    PtrVec32 tmp_vec = {};
+    ext_0046B190(&tmp_vec, vec_234);
+
+    void** tmp_it = tmp_vec.begin;
+    invalid_param_check(tmp_it <= tmp_vec.end);
+    while (true) {
+        void** tmp_end = tmp_vec.end;
+        invalid_param_check(tmp_vec.begin <= tmp_end);
+        if (tmp_it == tmp_end) {
+            break;
+        }
+        invalid_param_check(tmp_it < tmp_vec.end);
+        ext_005A1150(*tmp_it, 3, mem_00B40640);
+        invalid_param_check(tmp_it < tmp_vec.end);
+        ++tmp_it;
+    }
+
+    void** it234 = vec_234->begin;
+    invalid_param_check(it234 <= vec_234->end);
+    while (true) {
+        void** end234 = vec_234->end;
+        invalid_param_check(vec_234->begin <= end234);
+        if (it234 == end234) {
+            break;
+        }
+        invalid_param_check(it234 < vec_234->end);
+        vcall<void>(*it234, 0xfc, 5, mem_00B40640);
+        invalid_param_check(it234 < vec_234->end);
+        ext_005ECCA0(*it234);
+        invalid_param_check(it234 < vec_234->end);
+        vcall<void>(reinterpret_cast<uint8_t*>(*it234) + 0x0c, 0x24, 2);
+        invalid_param_check(it234 < vec_234->end);
+        vcall<void>(reinterpret_cast<uint8_t*>(*it234) + 0x0c, 0x28, 2, 1);
+        invalid_param_check(it234 < vec_234->end);
+        ++it234;
+    }
+
+    auto* vec_224 = reinterpret_cast<PtrVec32*>(base + 0x224);
+    void** it224 = vec_224->begin;
+    invalid_param_check(it224 <= vec_224->end);
+    while (true) {
+        void** end224 = vec_224->end;
+        invalid_param_check(vec_224->begin <= end224);
+        if (it224 == end224) {
+            break;
+        }
+        invalid_param_check(it224 < vec_224->end);
+        ext_00645220(*it224);
+        invalid_param_check(it224 < vec_224->end);
+        auto* inner = *reinterpret_cast<uint8_t**>(*it224);
+        vcall<void>(inner + 0x0c, 0x24, 5);
+        invalid_param_check(it224 < vec_224->end);
+        inner = *reinterpret_cast<uint8_t**>(*it224);
+        vcall<void>(inner + 0x0c, 0x28, 5, 1);
+        invalid_param_check(it224 < vec_224->end);
+        inner = *reinterpret_cast<uint8_t**>(*it224);
+        auto* nested = *reinterpret_cast<uint8_t**>(inner + 0x20c);
+        vcall<void>(nested + 0x0c, 0x24, 5);
+        invalid_param_check(it224 < vec_224->end);
+        ++it224;
+    }
+
+    if (vec_244->begin && (vec_244->end - vec_244->begin) != 0) {
+        void** first_it = vec_244->begin;
+        invalid_param_check(first_it <= vec_244->end);
+        invalid_param_check(first_it < vec_244->end);
+        auto* first_elem = reinterpret_cast<uint8_t*>(*first_it);
+        auto* sub = *reinterpret_cast<uint8_t**>(first_elem + 0x22c);
+        if (sub != nullptr && *reinterpret_cast<uint32_t*>(sub + 0x158) != 0) {
+            void* created = ext_004A5A80(self, sub);
+            if (created != nullptr) {
+                uint32_t key = vcall<uint32_t>(sub, 0x24);
+                PtrVecIter32 found = {};
+                ext_004A6810(vec_224, &found, key);
+                void** end224 = vec_224->end;
+                invalid_param_check(vec_224->begin <= end224);
+                invalid_param_check(found.container != nullptr && found.container == vec_224);
+                if (found.ptr != end224) {
+                    invalid_param_check(found.container != nullptr);
+                    invalid_param_check(found.ptr < reinterpret_cast<PtrVec32*>(found.container)->end);
+                    if (*found.ptr != nullptr) {
+                        ext_006452D0(*found.ptr);
+                    }
+                }
+                ext_006452C0(created);
+                void* transferred = created;
+                created = nullptr;
+                ext_004A70D0(base + 0x214, transferred, 0);
+
+                void** f_it = vec_244->begin;
+                invalid_param_check(f_it <= vec_244->end);
+                invalid_param_check(f_it < vec_244->end);
+                auto* f_obj = reinterpret_cast<uint8_t*>(*f_it);
+                vcall<void>(f_obj + 0x0c, 0x24, 6);
+                vcall<void>(sub + 0x0c, 0x24, 6);
+                vcall<void>(sub + 0x0c, 0x28, 6, 1);
+            }
+            if (created != nullptr) {
+                ext_00644F30(created);
+                ext_006A5C5C(created);
+            }
+        }
+
+        void** rem_it = vec_244->begin;
+        invalid_param_check(rem_it <= vec_244->end);
+        invalid_param_check(rem_it < vec_244->end);
+        ++rem_it;
+        while (true) {
+            void** rem_end = vec_244->end;
+            invalid_param_check(vec_244->begin <= rem_end);
+            if (rem_it == rem_end) {
+                break;
+            }
+            invalid_param_check(rem_it < vec_244->end);
+            auto* elem = reinterpret_cast<uint8_t*>(*rem_it);
+            auto* elem_sub = *reinterpret_cast<uint8_t**>(elem + 0x22c);
+            if (elem_sub != nullptr) {
+                uint32_t key = vcall<uint32_t>(elem_sub, 0x24);
+                PtrVecIter32 found = {};
+                ext_004A6810(vec_224, &found, key);
+                void** end224 = vec_224->end;
+                invalid_param_check(vec_224->begin <= end224);
+                invalid_param_check(found.container != nullptr && found.container == vec_224);
+                if (found.ptr != end224) {
+                    invalid_param_check(found.container != nullptr);
+                    invalid_param_check(found.ptr < reinterpret_cast<PtrVec32*>(found.container)->end);
+                    if (*found.ptr != nullptr) {
+                        ext_006452D0(*found.ptr);
+                    }
+                }
+                invalid_param_check(rem_it < vec_244->end);
+                ext_005E1350(*rem_it);
+                invalid_param_check(rem_it < vec_244->end);
+                vcall<void>(reinterpret_cast<uint8_t*>(*rem_it) + 0x0c, 0x24, 7);
+                vcall<void>(elem_sub + 0x0c, 0x24, 7);
+                vcall<void>(elem_sub + 0x0c, 0x28, 7, 1);
+            }
+            invalid_param_check(rem_it < vec_244->end);
+            ++rem_it;
+        }
+    }
+
+    if (tmp_vec.begin != nullptr) {
+        ext_006A5C5C(tmp_vec.begin);
+    }
+}
+} // namespace lift_004A8430
