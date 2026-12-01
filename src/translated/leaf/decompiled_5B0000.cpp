@@ -4566,3 +4566,109 @@ void* __thiscall fn_005B44B0(void* self, void* arg1) {
     return edi;
 }
 } // namespace lift_005B44B0
+
+// [0x005B5380] sub_005B5380 (894 bytes)
+namespace lift_005B5380 {
+extern void* __cdecl ext_006A5C62(std::uint32_t size);
+extern void* __thiscall ext_005B1930(void* self);
+extern void* __thiscall ext_005B51E0(void* self);
+extern void* __thiscall ext_005B1830(void* self);
+extern std::uint32_t mem_0095F750[];
+
+namespace {
+
+// Allocates `size` bytes, stores `vtable` at offset 0, and returns the object (or null).
+inline void* allocWithVtable(std::uint32_t size, std::uint32_t vtable) {
+    void* obj = ext_006A5C62(size);
+    if (obj != nullptr) {
+        lift_field<std::uint32_t>(obj, 0x00) = vtable;
+    }
+    return obj;
+}
+
+} // namespace
+
+// @name Unknown::replaceKindObject_005B5380
+// @class Unknown
+// @summary Replaces the owned polymorphic object at +0x0C with a new one chosen by selector (0..0x17), refilling zero-valued float slots from +0x10 first; returns the new object or null.
+// @field Unknown +0x0C void* ownedObject
+// @field Unknown +0x10 float field_0x10
+// @field Unknown +0x14 float field_0x14
+extern void* __thiscall fn_005B5380(void* self, std::uint32_t selector) {
+    // Refill zero-valued float slots at +0x14 (count-1 entries, count = mem_0095F750[selector]).
+    const std::uint32_t count = mem_0095F750[selector];
+    if (count > 1) {
+        for (std::uint32_t i = 1; i < count; ++i) {
+            const std::ptrdiff_t off = 0x14 + 4 * static_cast<std::ptrdiff_t>(i - 1);
+            float& slot = lift_field<float>(self, off);
+            if (slot == 0.0f) {
+                slot = lift_field<float>(self, 0x10);
+            }
+        }
+    }
+
+    // Selectors above 0x17 skip the object swap entirely.
+    if (selector > 0x17) {
+        return nullptr;
+    }
+
+    void* result = nullptr;
+    switch (selector) {
+    case 0:  result = allocWithVtable(4, 0x0095FD94); break;
+    case 1:  result = allocWithVtable(4, 0x0095F8E4); break;
+    case 2:  result = allocWithVtable(4, 0x0095F9D4); break;
+    case 3:  result = allocWithVtable(4, 0x0095FA24); break;
+    case 4:  result = allocWithVtable(4, 0x0095F934); break;
+    case 5:  result = allocWithVtable(4, 0x0095F984); break;
+    case 6:  result = allocWithVtable(4, 0x0095FA74); break;
+    case 7:  result = allocWithVtable(4, 0x0095FAC4); break;
+    case 8:  result = allocWithVtable(4, 0x0095FB14); break;
+    case 9:  result = allocWithVtable(4, 0x0095FB64); break;
+    case 10: result = allocWithVtable(4, 0x0095FBB4); break;
+    case 11: result = allocWithVtable(4, 0x0095FC54); break;
+    case 12: result = allocWithVtable(4, 0x0095FCA4); break;
+    case 13: {
+        void* obj = ext_006A5C62(0x20);
+        if (obj != nullptr) {
+            result = ext_005B1930(obj);
+        }
+        break;
+    }
+    case 14: result = allocWithVtable(4, 0x0095FD44); break;
+    case 15: {
+        void* obj = ext_006A5C62(0x44);
+        if (obj != nullptr) {
+            result = ext_005B51E0(obj);
+        }
+        break;
+    }
+    case 16: result = allocWithVtable(4, 0x0095FDE4); break;
+    case 17: result = allocWithVtable(4, 0x0095FE34); break;
+    case 18: result = allocWithVtable(4, 0x0095FE84); break;
+    case 19: result = allocWithVtable(4, 0x0095FED4); break;
+    case 20: result = allocWithVtable(4, 0x0095FF24); break;
+    case 21: result = allocWithVtable(4, 0x0095FF74); break;
+    case 22: result = allocWithVtable(4, 0x0095FC04); break;
+    case 23: {
+        void* obj = ext_006A5C62(0x0C);
+        if (obj != nullptr) {
+            result = ext_005B1830(obj);
+        }
+        break;
+    }
+    default:
+        result = nullptr;
+        break;
+    }
+
+    // Release the previous owned object (scalar deleting dtor, vtable slot 0) if it differs.
+    void* old = lift_field<void*>(self, 0x0C);
+    if (result != old && old != nullptr) {
+        void** vtable = *reinterpret_cast<void***>(old);
+        auto deleting_dtor = reinterpret_cast<void(__thiscall*)(void*, std::uint32_t)>(vtable[0]);
+        deleting_dtor(old, 1);
+    }
+    lift_field<void*>(self, 0x0C) = result;
+    return result;
+}
+} // namespace lift_005B5380
