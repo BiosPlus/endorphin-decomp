@@ -6620,3 +6620,50 @@ void __cdecl sub_004EEDC0(void* self) {
     ext_004EE4E0(out_buf, static_cast<const char*>(mem_00A9F848));
 }
 } // namespace lift_004EEDC0
+
+// [0x004EF030]
+namespace lift_004EF030 {
+extern void* mem_00924FE4;
+extern void* mem_00924FF4;
+extern void* mem_00A9F260;
+
+extern void* __cdecl ext_006798D0(void);
+extern void* __thiscall ext_004EED30(void* self, void* out, const char* p);
+extern void __thiscall ext_004EE630(void* self, const char* arg);
+extern void __thiscall ext_004EE6B0(void* self, const char* name);
+extern void __thiscall ext_006790C0(void* self, const void* a, const void* b);
+
+// @name populateBuiltInKeyValueTable_004EF030
+// @summary Builds a 0x1c local object via ext_004EED30, runs two setup calls on it, then inserts five literal-value/shared-key string pairs into the container returned by ext_006798D0.
+void __cdecl sub_004EF030(void) {
+    using StrCtorFn = void(__thiscall*)(void*, const char*);
+    using StrDtorFn = void(__thiscall*)(void*);
+
+    auto str_ctor = reinterpret_cast<StrCtorFn>(mem_00924FE4);
+    auto str_dtor = reinterpret_cast<StrDtorFn>(mem_00924FF4);
+
+    uint8_t obj[0x1c];
+    ext_004EED30(ext_006798D0(), obj, reinterpret_cast<const char*>(0x0094C088));
+    ext_004EE630(obj, reinterpret_cast<const char*>(0x0094C078));
+    ext_004EE6B0(obj, reinterpret_cast<const char*>(0x0094C060));
+
+    const char* key_cstr = static_cast<const char*>(mem_00A9F260);
+    const char* values[] = {
+        reinterpret_cast<const char*>(0x0094C04C),
+        reinterpret_cast<const char*>(0x0094C02C),
+        reinterpret_cast<const char*>(0x0094C018),
+        reinterpret_cast<const char*>(0x0094C000),
+        reinterpret_cast<const char*>(0x0094BFEC),
+    };
+
+    for (const char* val_cstr : values) {
+        uint8_t val_str[0x1c];
+        uint8_t key_str[0x1c];
+        str_ctor(val_str, val_cstr);
+        str_ctor(key_str, key_cstr);
+        ext_006790C0(ext_006798D0(), key_str, val_str);
+        str_dtor(key_str);
+        str_dtor(val_str);
+    }
+}
+} // namespace lift_004EF030
