@@ -8402,3 +8402,23 @@ void __thiscall fn_006B6CF0(void* self, void* strArg) {
     }
 }
 } // namespace lift_006B6CF0
+
+// [0x006B7360] sub_006B7360 (28 bytes)
+namespace lift_006B7360 {
+// Known callee 0x006B6CF0: GWCPropInPlaceEdit::CommitAndRefresh_006B6CF0 (Shows and refreshes the in-place edit host: unhooks the hook, repaints the client rect, then commits the edit text to the property if it changed.)
+extern void __thiscall ext_006B6CF0(void* self, void* strArg);
+// Known callee 0x006A5EA8: thunk_MFC80_ord_1903 (IAT jump thunk forwarding to MFC80!ord_1903.)
+extern void ext_006A5EA8(void);
+
+// @name GWCPropInPlaceEdit::ConditionalCommitAndRefresh_006B7360
+// @class GWCPropInPlaceEdit
+// @summary When the first argument is zero, runs CommitAndRefresh with a null string, then forwards to the MFC80 thunk ord_1903 on this.
+void __thiscall fn_006B7360(void* self, void* arg0, void* arg1) {
+    if (arg0 == nullptr) {
+        ext_006B6CF0(self, nullptr);
+    }
+    // ecx still holds self when the thunk is reached
+    using ThunkFn = void(__thiscall*)(void* self);
+    reinterpret_cast<ThunkFn>(ext_006A5EA8)(self);
+}
+} // namespace lift_006B7360
