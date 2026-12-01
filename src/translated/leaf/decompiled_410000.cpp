@@ -8480,3 +8480,92 @@ void __thiscall fn_004118A0(void* self, int32_t idx) {
     }
 }
 } // namespace lift_004118A0
+
+// [0x00411680]
+namespace lift_00411680 {
+extern void* ext_006A5C62(uint32_t size);                      // thunk_MFC80_ord_762 (operator new)
+extern void ext_006A5C5C(void* ptr);                           // thunk_MFC80_ord_764 (operator delete)
+void* __thiscall ext_0043BB40(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+bool __thiscall ext_00413750(void* self, uint32_t value, uint32_t count);
+void __thiscall ext_0059A140(void* self, void* out, void* vec, uint32_t* pos, const uint32_t* valuePtr);
+void __thiscall ext_0043F520(void* self, void* arg1, uint32_t arg2);
+void __thiscall ext_00410D40(void* self);
+void __thiscall ext_0043DC90(void* self, int32_t arg1);
+
+extern void (*mem_00925134)(void);                                 // MSVCR80!_invalid_parameter_noinfo IAT slot
+extern void* mem_00925688;                                     // USER32!InvalidateRect IAT slot
+extern void* mem_0092568C;                                     // USER32!UpdateWindow IAT slot
+
+// @name Unknown::rebuildAndDispatch_00411680
+// @class Unknown
+// @summary Creates a 0x40-byte helper object, pushes it through ext_00413750, collects the entries in [this+0x08 + arg0*4, end) into a temp vector, dispatches each entry's inner list, then invalidates and updates the owner window and dispatches via ext_0043DC90.
+// @field Unknown +0x08 uint32_t* field_0x08
+// @field Unknown +0x0C uint32_t* field_0x0C
+// @field Unknown +0x30 void* field_0x30
+// @field Unknown +0x50 uint32_t field_0x50
+bool __thiscall fn_00411680(void* self, uint32_t arg0) {
+    struct TempVector {
+        uint32_t* begin;
+        uint32_t* end;
+        uint32_t* cap;
+    };
+
+    auto* base = static_cast<uint8_t*>(self);
+    (void)&mem_00925134;  // CRT _invalid_parameter_noinfo guard (failure path only, omitted)
+
+    void* newObj = nullptr;
+    void* raw = ext_006A5C62(0x40);
+    if (raw != nullptr) {
+        newObj = ext_0043BB40(raw, 0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)),
+                             *reinterpret_cast<uint32_t*>(base + 0x50));
+    }
+    ext_00413750(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(newObj)), arg0);
+
+    TempVector tmp{};
+    uint32_t** pBegin = reinterpret_cast<uint32_t**>(base + 0x08);
+    uint32_t** pEnd = reinterpret_cast<uint32_t**>(base + 0x0C);
+
+    uint32_t* end = *pEnd;
+    for (uint32_t* it = *pBegin + arg0; it != end; ++it) {
+        auto* elem = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(*it));
+        uint32_t** innerBegin = reinterpret_cast<uint32_t**>(elem + 0x18);
+        uint32_t** innerEnd = reinterpret_cast<uint32_t**>(elem + 0x1C);
+
+        for (uint32_t* in = *innerBegin; in != *innerEnd; ++in) {
+            uint32_t value = *in;
+
+            if (tmp.begin != nullptr) {
+                ptrdiff_t size = tmp.end - tmp.begin;
+                ptrdiff_t cap = tmp.cap - tmp.begin;
+                if (size < cap) {
+                    *tmp.end = value;
+                    ++tmp.end;
+                    continue;
+                }
+            }
+
+            uint32_t insertOut[2] = {0, 0};
+            ext_0059A140(&tmp, insertOut, &tmp, tmp.end, &value);
+        }
+    }
+
+    auto* owner = *reinterpret_cast<uint8_t**>(base + 0x30);
+    ext_0043F520(owner, &tmp, 0);
+    ext_00410D40(self);
+
+    owner = *reinterpret_cast<uint8_t**>(base + 0x30);
+    void* hwnd = *reinterpret_cast<void**>(owner + 0x20);
+    (*reinterpret_cast<int32_t(__stdcall**)(void*, void*, int32_t)>(&mem_00925688))(hwnd, nullptr, 1);
+
+    owner = *reinterpret_cast<uint8_t**>(base + 0x30);
+    hwnd = *reinterpret_cast<void**>(owner + 0x20);
+    (*reinterpret_cast<int32_t(__stdcall**)(void*)>(&mem_0092568C))(hwnd);
+
+    ext_0043DC90(*reinterpret_cast<void**>(base + 0x30), -1);
+
+    if (tmp.begin != nullptr) {
+        ext_006A5C5C(tmp.begin);
+    }
+    return false;
+}
+} // namespace lift_00411680
