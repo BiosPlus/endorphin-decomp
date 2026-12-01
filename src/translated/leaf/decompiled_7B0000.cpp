@@ -7500,3 +7500,136 @@ int fn_007BDC20(void* self, uint32_t dst_addr, int32_t count) {
     return 1;
 }
 } // namespace lift_007BDC20
+
+// [0x007B12E0] sub_007B12E0 (640 bytes)
+namespace lift_007B12E0 {
+// Known callee 0x007B08E0: TIFFPackEntryValueWords (Fast path for TIFF entry types 1..4: packs the 4 value bytes at entry+0x08 into four 16-bit slots in buf (order chosen by file byte order at ctx+0x150); other types fall back to TIFFWriteDirectoryEntryValue.)
+extern uint32_t ext_007B08E0(uint32_t ctx, uint32_t entry, uint32_t buf);
+// Known callee 0x007B09C0: TIFFWriteDirectoryEntryInline (For entries whose field_0x04 is 0..2, writes the inline 32-bit value (field_0x08) as 0, 1 or 2 16-bit words into out, honoring the context byte order (0x4d4d = big-endian); otherwise delegates to TIFFWriteDirectoryEntryValue. Returns 1 on success, 0 on failure.)
+extern uint32_t ext_007B09C0(uint32_t ctx, uint32_t entry, uint32_t out);
+// Known callee 0x007B10D0: tiffDirEntryGetOrWriteValue (If entry->field_04 == 1, store inline entry->field_08 to *out and return 1; otherwise call ext_007B06F0 and return 1 on success, 0 on failure.)
+extern uint32_t ext_007B10D0(uint32_t ctx, uint32_t entry, uint32_t out);
+// Known callee 0x007B1030: TiffDirEntryComputeRatioArray (Allocates a buffer of count*elemSize(type) bytes, writes the entry value through ext_007B06F0, then computes one normalized ratio per 8-byte buffer element into the array at arg3; frees the buffer and returns the last ratio result (0 on any failure or zero count).)
+extern uint32_t ext_007B1030(uint32_t ctx, uint32_t entry, uint32_t out);
+extern uint32_t ext_007B1110(uint32_t ctx, uint32_t entry, uint32_t out);
+// Known callee 0x007AF5E0: LookupEntryByKeyWithFallback (Looks up a cached entry by (a1, a2) with key2 = 0; if not found, dispatches a fallback hook with a2 and returns the (null) result.)
+extern uint32_t ext_007AF5E0(uint32_t a1, uint32_t a2);
+// Known callee 0x0079B140: DispatchThreeArgsToOptionalHook (If the global hook pointer mem_00AAFC2C is non-null, call it with (a1, a2, &a3); otherwise do nothing.)
+extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3);
+
+namespace {
+
+// Second argument passed to ext_0079B140 by the default (unknown type) path.
+constexpr uint32_t kHookTag = 0x00AB1520u;
+
+// Guest 32-bit address -> host pointer.
+void* GuestPtr(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+// In-place expansion, high index first: buf holds n packed 16-bit values;
+// on return buf holds n doubles (8 bytes each). Each element is read before
+// its double slot is written, matching the original loop order.
+void ExpandU16ToDouble(void* buf, int32_t n, bool isSigned) {
+    auto* base = static_cast<uint8_t*>(buf);
+    for (int32_t i = n - 1; i >= 0; --i) {
+        const ptrdiff_t src = 2 * static_cast<ptrdiff_t>(i);
+        const ptrdiff_t dst = 8 * static_cast<ptrdiff_t>(i);
+        uint16_t raw;
+        std::memcpy(&raw, base + src, sizeof raw);
+        const double v = isSigned ? static_cast<double>(static_cast<int16_t>(raw))
+                                  : static_cast<double>(raw);
+        std::memcpy(base + dst, &v, sizeof v);
+    }
+}
+
+// Same as above for 32-bit elements (stride 4 packed, stride 8 doubles).
+void ExpandU32ToDouble(void* buf, int32_t n, bool isSigned) {
+    auto* base = static_cast<uint8_t*>(buf);
+    for (int32_t i = n - 1; i >= 0; --i) {
+        const ptrdiff_t src = 4 * static_cast<ptrdiff_t>(i);
+        const ptrdiff_t dst = 8 * static_cast<ptrdiff_t>(i);
+        uint32_t raw;
+        std::memcpy(&raw, base + src, sizeof raw);
+        const double v = isSigned ? static_cast<double>(static_cast<int32_t>(raw))
+                                  : static_cast<double>(raw);
+        std::memcpy(base + dst, &v, sizeof v);
+    }
+}
+
+// Same as above for IEEE single-precision elements widened to double.
+void ExpandF32ToDouble(void* buf, int32_t n) {
+    auto* base = static_cast<uint8_t*>(buf);
+    for (int32_t i = n - 1; i >= 0; --i) {
+        const ptrdiff_t src = 4 * static_cast<ptrdiff_t>(i);
+        const ptrdiff_t dst = 8 * static_cast<ptrdiff_t>(i);
+        float raw;
+        std::memcpy(&raw, base + src, sizeof raw);
+        const double v = static_cast<double>(raw);
+        std::memcpy(base + dst, &v, sizeof v);
+    }
+}
+
+}  // namespace
+
+// @name TiffDirEntryExpandValuesToDouble
+// @summary Dispatches on a TIFF directory entry's type, fetches its values into buf via a per-type helper, then expands them in place into count doubles; unknown types go through a cached-entry lookup and the optional hook.
+// @field TiffDirEntry +0x00 uint16_t tag
+// @field TiffDirEntry +0x02 uint16_t type
+// @field TiffDirEntry +0x04 uint32_t count
+uint32_t fn_007B12E0(uint32_t entry, uint32_t unusedA2, uint32_t buf) {
+    // The original never reads the third stack argument at [esp+0x18]; kept for the ABI.
+    (void)unusedA2;
+
+    // The original passes the entry pointer both as ctx and as entry.
+    const uint16_t type = lift_field<uint16_t>(GuestPtr(entry), 2);
+
+    switch (type) {
+    case 1:   // BYTE: 16-bit slots, unsigned
+    case 6: { // SBYTE: 16-bit slots, signed
+        if (ext_007B08E0(entry, entry, buf) == 0) return 0;
+        const int32_t n = static_cast<int32_t>(lift_field<uint32_t>(GuestPtr(entry), 4));
+        ExpandU16ToDouble(GuestPtr(buf), n, type != 1);
+        return 1;
+    }
+    case 3:   // SHORT: unsigned
+    case 8: { // SSHORT: signed
+        if (ext_007B09C0(entry, entry, buf) == 0) return 0;
+        const int32_t n = static_cast<int32_t>(lift_field<uint32_t>(GuestPtr(entry), 4));
+        ExpandU16ToDouble(GuestPtr(buf), n, type != 3);
+        return 1;
+    }
+    case 4:   // LONG: unsigned
+    case 9: { // SLONG: signed
+        if (ext_007B10D0(entry, entry, buf) == 0) return 0;
+        const int32_t n = static_cast<int32_t>(lift_field<uint32_t>(GuestPtr(entry), 4));
+        ExpandU32ToDouble(GuestPtr(buf), n, type != 4);
+        return 1;
+    }
+    case 5:   // RATIONAL
+    case 10: { // SRATIONAL: ratio array, then widen floats
+        if (ext_007B1030(entry, entry, buf) == 0) return 0;
+        const int32_t n = static_cast<int32_t>(lift_field<uint32_t>(GuestPtr(entry), 4));
+        ExpandF32ToDouble(GuestPtr(buf), n);
+        return 1;
+    }
+    case 11: { // FLOAT
+        if (ext_007B10D0(entry, entry, buf) == 0) return 0;
+        const int32_t n = static_cast<int32_t>(lift_field<uint32_t>(GuestPtr(entry), 4));
+        ExpandF32ToDouble(GuestPtr(buf), n);
+        return 1;
+    }
+    case 12: // DOUBLE: helper writes doubles directly; its result is returned as-is
+        return ext_007B1110(entry, entry, buf);
+    default: {
+        // Unknown type: look up the cached entry and dispatch the hook.
+        const uint16_t tag = lift_field<uint16_t>(GuestPtr(entry), 0);
+        const uint32_t rec = ext_007AF5E0(entry, tag);
+        const uint32_t hookArg = lift_field<uint32_t>(GuestPtr(rec), 0x10);
+        const uint32_t word0 = lift_field<uint32_t>(GuestPtr(entry), 0);
+        ext_0079B140(word0, kHookTag, hookArg);
+        return 0;
+    }
+    }
+}
+} // namespace lift_007B12E0
