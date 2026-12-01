@@ -12627,3 +12627,41 @@ void fn_00439FD0(void* self) {
     ext_006A6DD2(excObj, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D3748)));
 }
 } // namespace lift_00439FD0
+
+// [0x0043A060]
+namespace lift_0043A060 {
+// @name Unknown::buildTempAndRefreshAccel_0043A060
+// @class Unknown
+// @summary Primes the scene, builds a temporary helper object from self+0xE4, runs an MFC thunk and refreshes the accelerator table when it reports 1, then destroys the temporary.
+// @field Unknown +0xE4 uint32_t field_0xE4
+
+void __thiscall ext_00436070(void* self);
+void* ext_00465B40(void);
+void* __thiscall ext_004200C0(void* self, uint32_t arg);
+int32_t __thiscall ext_006A5FA4(void* self);
+void __thiscall ext_00439FD0(void* self);
+void __thiscall ext_0041FC70(void* self);
+
+void __thiscall fn_0043A060(void* self) {
+    // Stack-local helper object (frame offset 4 in the original); size covers its subobjects and string member.
+    alignas(8) uint8_t local_obj[0x198] = {};
+
+    ext_00436070(self);
+
+    void* obj = ext_00465B40();
+    void* vtbl = *reinterpret_cast<void**>(obj);
+    using VFn = void(__thiscall*)(void*);
+    reinterpret_cast<VFn>(*reinterpret_cast<void**>(static_cast<uint8_t*>(vtbl) + 0xD4))(obj);
+
+    ext_004200C0(local_obj, 0);
+
+    *reinterpret_cast<uint32_t*>(local_obj + 0xC8) =
+        *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(self) + 0xE4);
+
+    if (ext_006A5FA4(local_obj) == 1) {
+        ext_00439FD0(self);
+    }
+
+    ext_0041FC70(local_obj);
+}
+} // namespace lift_0043A060
