@@ -8040,3 +8040,155 @@ int32_t fn_00864C10(uint32_t arg04, uint32_t arg08, uint32_t arg0c, uint32_t arg
     return static_cast<int32_t>(status);
 }
 } // namespace lift_00864C10
+
+// [0x00863B40] sub_00863B40 (741 bytes)
+namespace lift_00863B40 {
+// Callees (direct calls; arg order follows the original pushes).
+extern int32_t ext_00860670(void);
+extern void ext_00860950(uint8_t a1, uint16_t a2, uint16_t a3, uint32_t a4, uint8_t a5);
+extern int32_t ext_0085F7E0(void* dst, int32_t kind);
+extern int32_t ext_0085FF80(const uint8_t* mode_ptr, uint8_t* out_info, int32_t retry_on_timeout);
+extern int32_t ext_0085F750(const uint8_t* a, const uint8_t* b);
+extern void ext_0085E720(const char* src, int32_t len, const char* extra);
+extern void ext_0085F700(void* self);
+extern uint32_t ext_0085F740(uint32_t self);
+extern int32_t ext_0085D9D0(uint16_t a1, uint16_t a2, uint16_t a3, uint32_t a4);
+extern void ext_0085DB40(uint16_t a0, uint16_t a1, uint16_t a2, uint32_t a3, uint8_t* out);
+
+// Globals.
+extern uint16_t mem_00AB98A8;
+extern uint32_t mem_00AB98EC;
+extern uint32_t mem_00AB98B8;
+extern uint32_t mem_00AB98BC;
+extern uint32_t mem_00AB9864;
+extern uint8_t mem_00BC6389;
+extern uint32_t mem_00AB98E0;
+extern uint32_t mem_009242DC; // IAT slot: CreateSemaphoreA
+extern uint32_t mem_00924274; // IAT slot: WaitForSingleObject
+
+namespace {
+
+template <typename T>
+inline T* va(uintptr_t addr) {
+    return reinterpret_cast<T*>(addr);
+}
+
+using CreateSemaphoreAFn = void*(__stdcall*)(void*, int32_t, int32_t, const char*);
+using WaitForSingleObjectFn = uint32_t(__stdcall*)(void*, uint32_t);
+
+// Maps a jump-table target (case label VA in the original) to the edx value it sets.
+// Any other target (the default path) leaves edx at 0.
+uint32_t caseCodeForTarget(uint32_t target) {
+    switch (target) {
+    case 0x00863CB0: return 0x81;
+    case 0x00863CB7: return 0x82;
+    case 0x00863CBE: return 0x83;
+    case 0x00863CC5: return 0x84;
+    case 0x00863CCC: return 0x85;
+    case 0x00863CD3: return 0x86;
+    case 0x00863CDA: return 0x87;
+    case 0x00863CE1: return 0x88;
+    case 0x00863CE8: return 0x89;
+    case 0x00863CEF: return 0x8A;
+    case 0x00863CF6: return 0x0A;
+    case 0x00863CFD: return 0x8C;
+    case 0x00863D04: return 0x8D;
+    case 0x00863D0B: return 0x8E;
+    case 0x00863D12: return 0x94;
+    case 0x00863D19: return 0x98;
+    case 0x00863D20: return 0x99;
+    case 0x00863D27: return 0x9B;
+    case 0x00863D2E: return 0x9C;
+    default: return 0;
+    }
+}
+
+} // namespace
+
+// @name NetHaspSendAndAwaitReply_00863B40
+// @summary Initializes the NetHASP transport, sends a request built from the arguments and shared state, then retries receives until a 62- or 70-byte reply matches; registers the reply in a 1000-entry handle table with a semaphore and returns the case-selected code byte (-1 or -270 on failure).
+int32_t fn_00863B40(uint16_t a1, uint16_t a2, uint32_t a3, uint8_t a4) {
+    mem_00AB98A8 = 0;
+    mem_00AB98EC = 0;
+    if (ext_00860670() == 0) return -270; // 0xFFFFFEF2
+
+    ext_00860950(0x2A, a1, a2, a3, a4);
+
+    // Frame scratch: offsets match the original esp-relative offsets from the frame base.
+    alignas(8) uint8_t frame[0x80] = {};
+
+    // Copy the 13-byte header block from the globals into frame+0x10.
+    lift_field<uint32_t>(frame, 0x10) = mem_00AB98B8;
+    lift_field<uint32_t>(frame, 0x14) = mem_00AB98BC;
+    lift_field<uint32_t>(frame, 0x18) = lift_field<uint32_t>(&mem_00AB98B8, 8);
+    lift_field<uint8_t>(frame, 0x1C) = lift_field<uint8_t>(&mem_00AB98B8, 0xC);
+
+    {
+        int32_t sent = ext_0085F7E0(frame + 0x10, 1);
+        if (sent != 0) return sent;
+    }
+
+    // Receive loop: retry until a 62- or 70-byte reply matches the stored header.
+    for (;;) {
+        int32_t n = ext_0085FF80(frame + 0x10, frame + 0x20, 1);
+        if (n == 0) return -1;
+        if (n == 0x3E || n == 0x46) {
+            if (ext_0085F750(frame + 0x20, reinterpret_cast<const uint8_t*>(&mem_00AB98B8)) != 0) {
+                break;
+            }
+        }
+    }
+
+    // Byte buffer at 0x00BC6388; mem_00BC6389 is its +1 byte.
+    const uintptr_t kByteBuf = 0x00BC6388;
+    if (mem_00AB9864 != 0) {
+        ext_0085E720(reinterpret_cast<const char*>(kByteBuf), 0x3E, reinterpret_cast<const char*>(uintptr_t{0x00AC05A8}));
+    }
+    if (mem_00AB9864 != 0) {
+        ext_0085F700(reinterpret_cast<void*>(kByteBuf));
+    } else {
+        ext_0085F740(static_cast<uint32_t>(kByteBuf));
+    }
+
+    // Selector: sel = byte - 1; if sel <= 0x1B, index table -> jump slot -> edx code.
+    mem_00AB98EC = 0;
+    uint32_t code = 0;
+    const uint32_t sel = static_cast<uint32_t>(mem_00BC6389) - 1u;
+    if (sel <= 0x1B) {
+        const uint8_t slot = va<const uint8_t>(0x00863E78)[sel];
+        const uint32_t target = va<const uint32_t>(0x00863E28)[slot];
+        code = caseCodeForTarget(target);
+    }
+    mem_00AB98EC = code;
+    if (code != 0) return static_cast<int32_t>(mem_00BC6389);
+
+    // Entry table: 1000 records of 20 bytes at 0x00ABB360 + 20*n (n is 1-based).
+    uint8_t* const table = va<uint8_t>(0x00ABB360);
+    const int32_t idx = ext_0085D9D0(a1, a2, static_cast<uint16_t>(a4), mem_00AB98E0);
+    if (idx >= 0) {
+        ++lift_field<uint32_t>(table, 20 * static_cast<ptrdiff_t>(idx) + 0xC);
+    } else {
+        const int32_t n = -idx;
+        if (n > 0 && n <= 1000) {
+            uint8_t* const e = table + 20 * static_cast<ptrdiff_t>(n);
+            lift_field<uint16_t>(e, 0) = a1;
+            lift_field<uint16_t>(e, 2) = a2;
+            lift_field<uint16_t>(e, 4) = static_cast<uint16_t>(a4);
+            lift_field<uint32_t>(e, 8) = mem_00AB98E0;
+            lift_field<uint32_t>(e, 0xC) = 1;
+            lift_field<uint32_t>(e, 0x10) = 0;
+
+            ext_0085DB40(a1, a2, static_cast<uint16_t>(a4), mem_00AB98E0, frame + 0x30);
+
+            auto create = reinterpret_cast<CreateSemaphoreAFn>(static_cast<uintptr_t>(mem_009242DC));
+            void* handle = create(nullptr, 0x3E7, 0x3E8, reinterpret_cast<const char*>(frame + 0x30));
+            lift_field<uint32_t>(e, 0x10) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(handle));
+            if (handle != nullptr) {
+                auto wait = reinterpret_cast<WaitForSingleObjectFn>(static_cast<uintptr_t>(mem_00924274));
+                wait(handle, 0);
+            }
+        }
+    }
+    return static_cast<int32_t>(mem_00BC6389);
+}
+} // namespace lift_00863B40
