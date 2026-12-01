@@ -4835,3 +4835,46 @@ void fn_007A3A00(void* list, const void* mapPtr) {
     }
 }
 } // namespace lift_007A3A00
+
+// [0x007A92B0]
+namespace lift_007A92B0 {
+// @name Unknown::Destroy3dsScene
+// @class Unknown
+// @summary Frees a 3DS chunk tree, three owned entry arrays at +0x08/+0x0C/+0x10, and the object itself, nulling the pointer unless aborted by global flags.
+// @field Unknown +0x00 void* field_0x00
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0x0C void* field_0x0C
+// @field Unknown +0x10 void* field_0x10
+
+
+extern void ext_007B2CD0(void** chunkPtr);
+extern void ext_007B3120(void* self);
+extern uint8_t mem_00B61218;
+extern uint8_t mem_00B61219;
+extern void* mem_009251D8;
+
+void fn_007A92B0(void** pObj) {
+    if (pObj == nullptr || *pObj == nullptr) {
+        return;
+    }
+
+    if (*static_cast<void**>(*pObj) != nullptr) {
+        ext_007B2CD0(static_cast<void**>(*pObj));
+    }
+
+    constexpr size_t kArrayOffsets[] = {0x08, 0x0C, 0x10};
+    for (size_t offset : kArrayOffsets) {
+        void* field = static_cast<uint8_t*>(*pObj) + offset;
+        if (*static_cast<void**>(field) != nullptr) {
+            ext_007B3120(field);
+            if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+                return;
+            }
+        }
+    }
+
+    auto free_fn = reinterpret_cast<void (*)(void*)>(mem_009251D8);
+    free_fn(*pObj);
+    *pObj = nullptr;
+}
+} // namespace lift_007A92B0
