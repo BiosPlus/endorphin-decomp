@@ -35,6 +35,7 @@ void fn_007F0B60(void* self) {
 }
 } // namespace lift_007F0B60
 #include <xmmintrin.h>
+#include <bit>
 
 // [0x007F1480] sub_007F1480 (36 bytes)
 namespace lift_007F1480 {
@@ -2848,3 +2849,114 @@ void fn_007F3440(int* out0, int* out1, const float* p, int count, int unused_14,
     *out1 = comp;
 }
 } // namespace lift_007F3440
+
+// [0x007FE360] sub_007FE360 (650 bytes)
+namespace lift_007FE360 {
+// Known callee 0x007C6F70: GetField_0x44Thunk (Tail-calls getField_0x04 with arg0 + 0x44, returning the 32-bit value at object offset +0x48.)
+extern uint32_t ext_007C6F70(uint32_t arg0);
+// Known callee 0x007C6F30: readFloatAt1C (Returns the float stored at offset +0x1C of the object pointed to by the single argument.)
+extern float ext_007C6F30(void* self);
+// Known callee 0x007C7000: sub_007C7000_derefDwordAt44Thunk (Adjusts the first argument by +0x44 and tail-forwards to derefDword (ext_007D5AE0), returning the dword read from that address.)
+extern uint32_t ext_007C7000(uint32_t self);
+// Known callee 0x007CB970: readFloatAt10 (Returns the float stored at offset 0x10 of the object passed as the first argument.)
+extern float ext_007CB970(void* self);
+// Known callee 0x007EC6E0: reciprocalOrZero_007EC6E0 (Returns 1/x for x with |x| > FLT_MIN (0x00800000), otherwise 0.0f (also for NaN).)
+extern float ext_007EC6E0(float x);
+// rdata 0x0099EC8C: u32 0x00800000 (FLT_MIN threshold)
+extern int mem_0099EC8C;
+
+// @name ComputeNormalizedPairDirection
+// @summary Takes two object handles from self+0x00/+0x04, forms the difference of their +0x30..+0x38 float vectors, normalizes it (or defaults to +Z), and writes a blended direction and flags into the output struct (second argument).
+// @field <unknown> +0x00 uint32_t field_0x00
+// @field <unknown> +0x04 uint32_t field_0x04
+uint32_t fn_007FE360(void* self, void* out) {
+    auto toPtr = [](uint32_t v) -> void* {
+        return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+    };
+
+    const uint32_t objA = lift_field<uint32_t>(self, 0x00);
+    const uint32_t objB = lift_field<uint32_t>(self, 0x04);
+
+    const uint32_t vecA = ext_007C6F70(objA);
+    const uint32_t vecB = ext_007C6F70(objB);
+
+    const float fB = ext_007C6F30(toPtr(objB));
+    const float fA = ext_007C6F30(toPtr(objA));
+    const float s1 = fA + fB;
+
+    const uint32_t dA = ext_007C7000(objA);
+    const uint32_t dB = ext_007C7000(objB);
+
+    lift_field<int32_t>(out, 0x0C) = 0;
+    lift_field<int32_t>(out, 0x1C) = 0;
+
+    const float f3 = ext_007CB970(toPtr(dA));
+    const float f4 = ext_007CB970(toPtr(dB));
+    const float t1 = f3 + f4;
+
+    void* a = toPtr(vecA);
+    void* b = toPtr(vecB);
+    const float dx = lift_field<float>(a, 0x30) - lift_field<float>(b, 0x30);
+    const float dy = lift_field<float>(a, 0x34) - lift_field<float>(b, 0x34);
+    const float dz = lift_field<float>(a, 0x38) - lift_field<float>(b, 0x38);
+    const float dsq = dx * dx + dy * dy + dz * dz;
+
+    const float minNormal = std::bit_cast<float>(static_cast<uint32_t>(mem_0099EC8C));
+
+    float nx;
+    float ny;
+    float nz;
+    float len;
+    if (dsq == 0.0f) {
+        nx = 0.0f;
+        ny = 0.0f;
+        nz = 1.0f;
+        len = 0.0f;
+    } else {
+        len = static_cast<float>(std::sqrt(static_cast<double>(dsq)));
+        const float inv = (std::fabs(len) > minNormal) ? 1.0f / len : 0.0f;
+        nx = dx * inv;
+        ny = dy * inv;
+        nz = dz * inv;
+    }
+
+    const float w = len - t1;
+
+    if (s1 < w) {
+        // out+0x0C and out+0x1C were already cleared above.
+        return 0;
+    }
+
+    const int32_t count = lift_field<int32_t>(out, 0x08);
+    if (count <= 0) {
+        lift_field<int32_t>(out, 0x0C) = 0;
+        lift_field<int32_t>(out, 0x1C) = 1;
+        return 1;
+    }
+
+    void* R = toPtr(lift_field<uint32_t>(out, 0x04));
+    lift_field<uint16_t>(R, 0x1C) = 0x0303;
+    lift_field<float>(R, 0x0C) = nx;
+    lift_field<float>(R, 0x10) = ny;
+    lift_field<float>(R, 0x14) = nz;
+    lift_field<float>(R, 0x18) = w;
+
+    const float r = ext_007EC6E0(t1);
+    const float A3 = r * f3;
+    const float A4 = r * f4;
+
+    const float sx = lift_field<float>(a, 0x30) * A4 + lift_field<float>(b, 0x30) * A3;
+    const float sy = lift_field<float>(a, 0x34) * A4 + lift_field<float>(b, 0x34) * A3;
+    const float sz = lift_field<float>(a, 0x38) * A4 + lift_field<float>(b, 0x38) * A3;
+    lift_field<float>(R, 0x00) = sx;
+    lift_field<float>(R, 0x04) = sy;
+    lift_field<float>(R, 0x08) = sz;
+
+    lift_field<float>(out, 0x10) = nx;
+    lift_field<float>(out, 0x14) = ny;
+    lift_field<float>(out, 0x18) = nz;
+    lift_field<int32_t>(out, 0x0C) = 1;
+    lift_field<int32_t>(out, 0x1C) = 1;
+    return 1;
+}
+} // namespace lift_007FE360
