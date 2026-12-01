@@ -6442,3 +6442,84 @@ uint8_t __thiscall sub_006C27E0(void* self, void* other)
     return ext_006FB650(selfNode, otherNode, 0);
 }
 } // namespace lift_006C27E0
+
+// [0x006C7230]
+namespace lift_006C7230 {
+// @name Unknown::CopyConfigToTarget
+// @class Unknown
+// @summary Copies 24-byte blocks, scalar fields, and 3-channel byte/subobject data from field_0x4C8 and field_0xF0 into field_0xF0.
+// @field Unknown +0xF0 void* field_0xF0
+// @field Unknown +0x4C8 void* field_0x4C8
+
+
+extern void* __fastcall ext_006D2A30(void* self);
+extern uint8_t __fastcall ext_00714980(void* self);
+extern void __thiscall ext_00714880(const uint8_t* src, uint8_t* dst0, uint8_t* dst1, uint8_t* dst2);
+extern void __thiscall ext_007148C0(void* self, uint8_t* out0, uint8_t* out1, uint8_t* out2);
+extern void* __thiscall ext_00714920(void* self, void* arg);
+extern void __cdecl ext_006D80A0(void);
+extern void* __thiscall ext_00714950(void* self, void* arg);
+extern uint8_t __fastcall ext_007149B0(void* self);
+extern uint8_t __fastcall ext_007149D0(void* self);
+
+static inline void copy_24_via_6D2A30(uint8_t* dst, uint32_t dst_off, const uint8_t* src_ptr) {
+    void* p = ext_006D2A30(const_cast<uint8_t*>(src_ptr));
+    std::memcpy(dst + dst_off, p, 24);
+}
+
+extern void __thiscall fn_006C7230(void* self) {
+    uint8_t* dst = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(self) + 0xF0);
+    uint8_t* src = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(self) + 0x4C8);
+
+    struct CopyPair {
+        uint32_t src_off;
+        uint32_t dst_off;
+    };
+    static constexpr CopyPair kDirectCopies[] = {
+        {0x1D18, 0x01E8},
+        {0x1D38, 0x0288},
+        {0x1D58, 0x0328},
+        {0x1D78, 0x0C38},
+        {0x1D98, 0x0CD8},
+        {0x1DB8, 0x03C8},
+        {0x1DD8, 0x0468},
+        {0x1DF8, 0x0508},
+        {0x1E18, 0x1988},
+        {0x1E38, 0x1A28},
+        {0x1E58, 0x1AC8},
+    };
+    for (const auto& pair : kDirectCopies) {
+        copy_24_via_6D2A30(dst, pair.dst_off, dst + pair.src_off);
+    }
+
+    *reinterpret_cast<uint32_t*>(dst + 0xAA0) = *reinterpret_cast<uint32_t*>(dst + 0x1E78);
+    dst[0xB28] = dst[0x1E7C];
+
+    uint8_t tmp[0x20];
+    uint8_t tmp2[0x20];
+
+    dst[0x5A8] = ext_00714980(src);
+    ext_00714880(src, dst + 0x770, dst + 0x7F8, dst + 0x880);
+    ext_007148C0(src, dst + 0x908, dst + 0x990, dst + 0xA18);
+    copy_24_via_6D2A30(dst, 0x0630, static_cast<uint8_t*>(ext_00714920(src, tmp)));
+    ext_006D80A0();
+    copy_24_via_6D2A30(dst, 0x06D0, static_cast<uint8_t*>(ext_00714950(src, tmp)));
+    ext_006D80A0();
+
+    dst[0xD78] = ext_007149B0(src);
+    ext_00714880(src + 0x48, dst + 0x10D8, dst + 0x1160, dst + 0x11E8);
+    ext_007148C0(src + 0x48, dst + 0x1270, dst + 0x12F8, dst + 0x1380);
+    copy_24_via_6D2A30(dst, 0x0E00, static_cast<uint8_t*>(ext_00714920(src + 0x48, tmp)));
+    ext_006D80A0();
+    copy_24_via_6D2A30(dst, 0x0EA0, static_cast<uint8_t*>(ext_00714950(src + 0x48, tmp)));
+    ext_006D80A0();
+
+    dst[0x1490] = ext_007149D0(src);
+    ext_00714880(src + 0x90, dst + 0x1658, dst + 0x16E0, dst + 0x1768);
+    ext_007148C0(src + 0x90, dst + 0x17F0, dst + 0x1878, dst + 0x1900);
+    copy_24_via_6D2A30(dst, 0x1518, static_cast<uint8_t*>(ext_00714920(src + 0x90, tmp)));
+    ext_006D80A0();
+    copy_24_via_6D2A30(dst, 0x15B8, static_cast<uint8_t*>(ext_00714950(src + 0x90, tmp2)));
+    ext_006D80A0();
+}
+} // namespace lift_006C7230

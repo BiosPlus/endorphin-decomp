@@ -3474,7 +3474,7 @@ struct Unknown_Fields {
     // +0xAA  uint8_t                  field_0xaa  (evidence: 0x004513B0) // CONFLICT: multiple definitions at +0xAA
     // +0xAC  float field_0xac_record (record 0; 14 zeroed floats at +0xac..+0xe0, stride 0x54)  (evidence: 0x004D0050) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    config  (evidence: 0x00732BF0) // CONFLICT: multiple definitions at +0xAC
-    // +0xAC  void*                    config_subobject  (evidence: 0x00732840, 0x00757830) // CONFLICT: multiple definitions at +0xAC
+    // +0xAC  void*                    config_subobject  (evidence: 0x0072E9D0, 0x00732840, 0x00757830) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  uint32_t                 field_0x0ac  (evidence: 0x007EFF60, 0x007F0160) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void* field_0xAC (on the object pointed to by field_0x158)  (evidence: 0x005B67A0, 0x005B7040) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  BYTE                     field_0xAC  (evidence: 0x004A8D00) // CONFLICT: multiple definitions at +0xAC
@@ -3600,6 +3600,7 @@ struct Unknown_Fields {
     // +0xB4  void** entries (array of entry pointers)  (evidence: 0x00707FB0) // CONFLICT: multiple definitions at +0xB4
     // +0xB4  DWORD                    rangeMap  (evidence: 0x0043DEE0, 0x0045E570) // CONFLICT: multiple definitions at +0xB4
     // +0xB4  uint32_t                 rangeRowTable  (evidence: 0x0043DFB0) // CONFLICT: multiple definitions at +0xB4
+    // +0xB4  void*                    target_subobject  (evidence: 0x0072E9D0) // CONFLICT: multiple definitions at +0xB4
     // +0xB5  uint8_t                  field_0xB5  (evidence: 0x00689E20, 0x00743750, 0x00748070, 0x00748290) // CONFLICT: multiple definitions at +0xB5
     // +0xB5  uint8_t                  flag_b5  (evidence: 0x00747F00, 0x00747FD0) // CONFLICT: multiple definitions at +0xB5
     // +0xB6  uint8_t                  field_0xB6  (evidence: 0x00689E20, 0x00743750)
