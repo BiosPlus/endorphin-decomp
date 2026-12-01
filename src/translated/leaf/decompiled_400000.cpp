@@ -8734,3 +8734,32 @@ void* __thiscall fn_0040C7F0(void* self, void* out_str, uint32_t mode) {
     return out_str;
 }
 } // namespace lift_0040C7F0
+
+// [0x0040DF30] sub_0040DF30 (122 bytes)
+namespace lift_0040DF30 {
+// Known callee 0x0040C7F0: getSelectedListItemName (Gets the trimmed selected list box item name if its companion file exists on disk or it matches a special mode entry.)
+extern void* ext_0040C7F0(void* self, void* out_str, uint32_t mode);
+// Known callee 0x0040B3C0: Unknown::buildPrefixedPath_0040B3C0 (Builds out from b: empty b yields empty out; otherwise compares b against cached strings and, on a match, rebuilds a prefix from the static object and fn_0040AC20 output, then concatenates the formatted tail. Returns out.)
+extern void* ext_0040B3C0(void* self, void* out, const void* b);
+// std::string destructor pointer slot (MSVCP80) at 0x00924FF4.
+extern int mem_00924FF4;
+
+// @name Unknown::buildSelectedItemPrefix_0040DF30
+// @class Unknown
+// @summary Fetches the selected list item name into a temporary string, rebuilds it from b, destroys the temporary, and returns b.
+void* fn_0040DF30(void* self, void* b, uint32_t mode) {
+    // 0x1C-byte MSVC std::string temporary on the stack.
+    alignas(4) uint8_t tmp[0x1C] = {};
+
+    ext_0040C7F0(self, tmp, mode);
+    ext_0040B3C0(self, tmp, b);
+
+    // Call the string destructor through its slot pointer (thiscall -> plain call on tmp).
+    using string_dtor_fn = void (*)(void*);
+    auto dtor = reinterpret_cast<string_dtor_fn>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FF4)));
+    dtor(tmp);
+
+    return b;
+}
+} // namespace lift_0040DF30
