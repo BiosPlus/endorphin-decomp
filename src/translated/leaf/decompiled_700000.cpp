@@ -10556,3 +10556,172 @@ void __thiscall fn_00705450(void* self) {
     ext_006FA230(self);
 }
 } // namespace lift_00705450
+
+// [0x00703300]
+namespace lift_00703300 {
+// @name Unknown::equals_00703300
+// @class Unknown
+// @summary Compares two objects by trimmed name prefix, computed double triples/scalar, fixed fields, child properties, and embedded strings/double pairs.
+// @field Unknown +0xf0 uint32_t[9] field_0xf0
+// @field Unknown +0x114 uint8_t[0x98] field_0x114
+// @field Unknown +0x1ac uint8_t[0x4c] field_0x1ac
+// @field Unknown +0x1f8 uint8_t[0x50] field_0x1f8
+// @field Unknown +0x248 double[2] field_0x248
+// @field Unknown +0x258 double[2] field_0x258
+// @field Unknown +0x268 void* field_0x268
+
+
+
+const char* __thiscall ext_006BADB0(void* self);
+void* __thiscall ext_006B9D80(void* self, const char* s);
+int32_t __thiscall ext_006B99C0(void* self);
+const uint8_t* __thiscall ext_006BA2C0(void* self, int32_t index);
+void* __thiscall ext_006BA890(void* self, void* out, int32_t count);
+void* __thiscall ext_006B9E60(void* self, void* arg);
+void __thiscall ext_006B9D70(void* self);
+void __thiscall ext_006D2370(void* self);
+double* __thiscall ext_00702A00(void* self, double* out);
+double* __thiscall ext_00702A50(void* self, double* out);
+double* __thiscall ext_00702AA0(void* self, double* out);
+double __thiscall ext_00702B40(void* self);
+const char* __thiscall ext_006E7460(void* self);
+int32_t __thiscall ext_006BA660(void* self, const char* other);
+double* __thiscall ext_006D23F0(void* self, uint32_t index);
+uint8_t __thiscall ext_006BA7A0(void* self, void* arg);
+uint8_t __thiscall ext_0077FB10(void* self, void* arg);
+void __thiscall ext_006D80A0(void* self);
+
+extern int(__cdecl* mem_00925320)(int);
+extern int(__cdecl* mem_0092531c)(int);
+
+static void trim_trailing_digits_and_spaces(uint8_t* str_obj) {
+    int32_t idx = ext_006B99C0(str_obj) - 1;
+    uint8_t ch = *ext_006BA2C0(str_obj, idx);
+    bool trimmed = false;
+    while (idx >= 0) {
+        int32_t c = static_cast<int32_t>(static_cast<int8_t>(ch));
+        if (mem_00925320(c) != 0 || mem_0092531c(c) != 0) {
+            --idx;
+            ch = *ext_006BA2C0(str_obj, idx);
+            trimmed = true;
+        } else {
+            break;
+        }
+    }
+    if (trimmed) {
+        uint8_t tmp[0x4c];
+        void* copied = ext_006BA890(str_obj, tmp, idx + 1);
+        ext_006B9E60(str_obj, copied);
+        ext_006B9D70(tmp);
+    }
+}
+
+extern bool __thiscall fn_00703300(void* self, void* other) {
+    uint8_t s1[0x4c];
+    uint8_t s2[0x4c];
+    ext_006B9D80(s1, ext_006BADB0(self));
+    ext_006B9D80(s2, ext_006BADB0(other));
+
+    trim_trailing_digits_and_spaces(s1);
+    trim_trailing_digits_and_spaces(s2);
+
+    uint8_t v1_a[0x20];
+    uint8_t v2_a[0x20];
+    uint8_t v3_a[0x20];
+    uint8_t v1_b[0x20];
+    uint8_t v2_b[0x20];
+    uint8_t v3_b[0x20];
+
+    ext_006D2370(v1_a);
+    ext_006D2370(v2_a);
+    ext_006D2370(v3_a);
+    ext_006D2370(v1_b);
+    ext_006D2370(v2_b);
+    ext_006D2370(v3_b);
+
+    ext_00702A00(self, reinterpret_cast<double*>(v1_a));
+    ext_00702A50(self, reinterpret_cast<double*>(v2_a));
+    ext_00702AA0(self, reinterpret_cast<double*>(v3_a));
+    double d_a = ext_00702B40(self);
+
+    ext_00702A00(other, reinterpret_cast<double*>(v1_b));
+    ext_00702A50(other, reinterpret_cast<double*>(v2_b));
+    ext_00702AA0(other, reinterpret_cast<double*>(v3_b));
+    double d_b = ext_00702B40(other);
+
+    bool equal = true;
+    if (ext_006BA660(s1, ext_006E7460(s2)) != 0 ||
+        *ext_006D23F0(v1_a, 0) != *ext_006D23F0(v1_b, 0) ||
+        *ext_006D23F0(v1_a, 1) != *ext_006D23F0(v1_b, 1) ||
+        *ext_006D23F0(v2_a, 0) != *ext_006D23F0(v2_b, 0) ||
+        *ext_006D23F0(v2_a, 1) != *ext_006D23F0(v2_b, 1) ||
+        *ext_006D23F0(v2_a, 2) != *ext_006D23F0(v2_b, 2) ||
+        *ext_006D23F0(v3_a, 0) != *ext_006D23F0(v3_b, 0) ||
+        *ext_006D23F0(v3_a, 1) != *ext_006D23F0(v3_b, 1) ||
+        d_a != d_b) {
+        equal = false;
+    }
+
+    if (equal) {
+        for (uint32_t off = 0xf0; off <= 0x110; off += 4) {
+            if (lift_field<uint32_t>(self, off) != lift_field<uint32_t>(other, off)) {
+                equal = false;
+                break;
+            }
+        }
+    }
+
+    if (equal) {
+        void* child_a = lift_field<void*>(self, 0x268);
+        void* child_b = lift_field<void*>(other, 0x268);
+        if (lift_field<uint8_t>(child_a, 0x270) != lift_field<uint8_t>(child_b, 0x270) ||
+            lift_field<uint32_t>(child_a, 0x160) != lift_field<uint32_t>(child_b, 0x160) ||
+            lift_field<uint8_t>(child_a, 0x408) != lift_field<uint8_t>(child_b, 0x408)) {
+            equal = false;
+        }
+    }
+
+    if (equal) {
+        uint8_t* p_a = static_cast<uint8_t*>(self);
+        uint8_t* p_b = static_cast<uint8_t*>(other);
+        if (ext_006BA7A0(p_a + 0x114, p_b + 0x114) != 0 ||
+            ext_006BA7A0(p_a + 0x1ac, p_b + 0x1ac) != 0 ||
+            ext_006BA7A0(p_a + 0x1f8, p_b + 0x1f8) != 0 ||
+            ext_0077FB10(p_a + 0x248, p_b + 0x248) != 0 ||
+            ext_0077FB10(p_a + 0x258, p_b + 0x258) != 0) {
+            equal = false;
+        }
+    }
+
+    ext_006D80A0(v3_b);
+    ext_006D80A0(v2_b);
+    ext_006D80A0(v1_b);
+    ext_006D80A0(v3_a);
+    ext_006D80A0(v2_a);
+    ext_006D80A0(v1_a);
+    ext_006B9D70(s2);
+    ext_006B9D70(s1);
+
+    return equal;
+}
+} // namespace lift_00703300
+
+// [0x007005B0]
+namespace lift_007005B0 {
+extern void __fastcall ext_00712580(void* self);
+extern void __fastcall ext_00711220(void* self);
+extern void __fastcall ext_00705450(void* self);
+
+// @name sub_007005B0
+// @summary Destructor body: destroys member subobjects at +0x388, +0x300, +0x278, +0x1f0, +0x168, +0xe0 in reverse order, then calls base destructor.
+extern void __fastcall fn_007005B0(void* self) {
+    uint8_t* p = static_cast<uint8_t*>(self);
+    ext_00712580(p + 0x388);
+    ext_00711220(p + 0x300);
+    ext_00711220(p + 0x278);
+    ext_00711220(p + 0x1f0);
+    ext_00711220(p + 0x168);
+    ext_00711220(p + 0xe0);
+    ext_00705450(self);
+}
+} // namespace lift_007005B0
