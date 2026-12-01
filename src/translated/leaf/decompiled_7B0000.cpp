@@ -10497,3 +10497,141 @@ uint32_t fn_007B9660(void* tif_ptr) {
     return 1;
 }
 } // namespace lift_007B9660
+
+// [0x007B7130]
+namespace lift_007B7130 {
+// @name free3dsChunkData
+// @summary Frees the payload buffer (and any owned sub-buffers) of a 3DS chunk based on its chunk ID, then zeroes the payload pointer.
+// @field Chunk +0x00 uint32_t id
+// @field Chunk +0x0C void* data
+
+
+extern void* mem_009251D8;
+extern void* mem_00925268;
+extern void* mem_009252AC;
+extern uint32_t mem_00999784;
+extern uint8_t mem_00B61219;
+
+extern int32_t __cdecl ext_0079EBE0(void);
+extern void __cdecl ext_007AA510(uint32_t idx);
+
+[[maybe_unused]] static void __cdecl writeByte_007B7720(uint8_t val) {
+    using FwriteFn = size_t(__cdecl*)(const void*, size_t, size_t, void*);
+    FwriteFn fwrite_fn = *reinterpret_cast<FwriteFn*>(&mem_00925268);
+    void* stream = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0079EBE0()));
+    if (fwrite_fn(&val, mem_00999784, 1, stream) != 1) {
+        ext_007AA510(0x11);
+    }
+}
+
+[[maybe_unused]] static uint8_t __cdecl readByte_007B7750(void) {
+    using FreadFn = size_t(__cdecl*)(void*, size_t, size_t, void*);
+    FreadFn fread_fn = *reinterpret_cast<FreadFn*>(&mem_009252AC);
+    uint8_t val = 0;
+    void* stream = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0079EBE0()));
+    if (fread_fn(&val, mem_00999784, 1, stream) != 1) {
+        ext_007AA510(0x0D);
+        if (mem_00B61219 == 0) {
+            return 0;
+        }
+    }
+    return val;
+}
+
+void __cdecl fn_007B7130(void* chunk) {
+    void* data = lift_field<void*>(chunk, 0x0C);
+    if (!data) {
+        return;
+    }
+
+    using FreeFn = void(__cdecl*)(void*);
+    FreeFn free_fn = *reinterpret_cast<FreeFn*>(&mem_009251D8);
+
+    uint32_t id = lift_field<uint32_t>(chunk, 0x00);
+
+    switch (id) {
+        case 0x1100:
+        case 0x3080:
+        case 0x4000:
+        case 0x4181:
+        case 0x4653:
+        case 0x4654:
+        case 0x8002:
+        case 0x8003:
+        case 0x80F0:
+        case 0xA000:
+        case 0xA300:
+        case 0xB010:
+        case 0xB011:
+            free_fn(lift_field<void*>(data, 0x00));
+            break;
+
+        case 0x4110:
+        case 0x4111:
+        case 0x4120:
+        case 0x4140:
+        case 0x4150:
+        case 0x4182:
+        case 0x8001:
+        case 0xA320:
+        case 0xA321:
+        case 0xA322:
+        case 0xA324:
+        case 0xA325:
+        case 0xA326:
+        case 0xA328:
+        case 0xA32A:
+        case 0xA32C:
+        case 0xA32E:
+        case 0xA330:
+        case 0xA332:
+        case 0xA334:
+        case 0xA336:
+        case 0xA338:
+        case 0xB00A:
+            free_fn(lift_field<void*>(data, 0x04));
+            break;
+
+        case 0x4130:
+            free_fn(lift_field<void*>(data, 0x08));
+            free_fn(lift_field<void*>(data, 0x00));
+            break;
+
+        case 0x4190: {
+            void** arr = reinterpret_cast<void**>(data);
+            for (int i = 0; i < 6; ++i) {
+                free_fn(arr[i]);
+            }
+            break;
+        }
+
+        case 0x7011:
+        case 0x7012:
+            free_fn(lift_field<void*>(data, 0x28));
+            break;
+
+        case 0xB020:
+        case 0xB021:
+        case 0xB022:
+        case 0xB023:
+        case 0xB024:
+        case 0xB025:
+        case 0xB026:
+        case 0xB027:
+        case 0xB028:
+            free_fn(lift_field<void*>(data, 0x10));
+            free_fn(lift_field<void*>(data, 0x14));
+            break;
+
+        case 0xB029:
+            free_fn(lift_field<void*>(data, 0x10));
+            break;
+
+        default:
+            break;
+    }
+
+    free_fn(lift_field<void*>(chunk, 0x0C));
+    lift_field<void*>(chunk, 0x0C) = nullptr;
+}
+} // namespace lift_007B7130

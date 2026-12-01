@@ -8,7 +8,9 @@
 // Recovered field layout for Chunk:
 namespace lifted_layout {
 struct Chunk_Fields {
-    // +0x0   uint32_t                 tag  (evidence: 0x007B82E0)
+    // +0x0   uint32_t                 id  (evidence: 0x007B7130) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 tag  (evidence: 0x007B82E0) // CONFLICT: multiple definitions at +0x0
     // +0x4   int32_t                  size  (evidence: 0x007B82E0)
+    // +0xC   void*                    data  (evidence: 0x007B7130)
 };
 } // namespace lifted_layout
