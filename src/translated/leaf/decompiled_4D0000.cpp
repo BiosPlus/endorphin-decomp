@@ -4005,3 +4005,116 @@ void fn_004D3A40(void* self) {
     ext_004EE590(base + 0x3E8, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00AE6154u)));
 }
 } // namespace lift_004D3A40
+
+// [0x004D3E40] sub_004D3E40 (388 bytes)
+namespace lift_004D3E40 {
+// Known callee 0x0041CCC0: Vector28::at (Checked element access for a 28-byte element vector)
+extern void ext_0041CCC0();
+// Known callee 0x004EE590: Unknown::assignFirstRecordAndRebind (Builds a temp std::string, resizes the 28-byte record vector at +0x3C to one element, assigns the stack string argument into the first record, then rebinds the Vector8 via ext_004EDC90.)
+extern void ext_004EE590();
+extern int mem_00924FB0;  // MSVCP80 std::basic_string<char> operator== (IAT slot)
+extern int mem_00AE6154;  // global std::string constant
+extern int mem_00924FDC;  // MSVCP80 std::basic_string<char> operator= (IAT slot)
+extern int mem_00924EA8;  // MSVCP80 std::basic_string<char> clear (IAT slot)
+extern int mem_00AE6004;  // global std::string constant
+
+// @name Unknown::syncTwoRecordStrings_004D3E40
+// @class Unknown
+// @summary If the 28-byte record vector at +0x16C has exactly 2 records, assign string constants into record[0] and record[1] of the vectors reached through the vtable objects at +0x400 and +0x3B0, or clear and reset the strings at +0x3E8 and +0x398 when those views are empty or mismatched.
+// @field Unknown +0x16C uint8_t field_0x16C
+// @field Unknown +0x170 uint32_t recordBegin
+// @field Unknown +0x174 uint32_t recordEnd
+// @field Unknown +0x398 uint8_t field_0x398
+// @field Unknown +0x3B0 uint8_t field_0x3B0
+// @field Unknown +0x3E8 uint8_t field_0x3E8
+// @field Unknown +0x400 uint8_t field_0x400
+void fn_004D3E40(void* self) {
+    auto* base = static_cast<unsigned char*>(self);
+
+    // Number of 28-byte elements in the vector object at a given address (begin @+4, end @+8).
+    auto recordCount = [](void* vec) -> int32_t {
+        uint32_t begin = lift_field<uint32_t>(vec, 4);
+        if (begin == 0) return 0;
+        return static_cast<int32_t>(lift_field<uint32_t>(vec, 8) - begin) / 28;
+    };
+
+    // Polymorphic dispatch: vtable pointer at +0, slot 2 at +0x8.
+    auto vslot2 = [](void* obj) -> uintptr_t {
+        uint32_t vt = lift_field<uint32_t>(obj, 0);
+        return static_cast<uintptr_t>(lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(vt)), 8));
+    };
+    auto vcall0 = [&](void* obj) -> void* {
+        using Fn = void* (*)(void*);
+        return reinterpret_cast<Fn>(vslot2(obj))(obj);
+    };
+    auto vcall1 = [&](void* obj, uint32_t a) -> void* {
+        using Fn = void* (*)(void*, uint32_t);
+        return reinterpret_cast<Fn>(vslot2(obj))(obj, a);
+    };
+
+    // Vector28::at
+    auto at1 = [](void* self_) -> void* {
+        return reinterpret_cast<void* (*)(void*)>(ext_0041CCC0)(self_);
+    };
+    auto at2 = [](void* self_, uint32_t idx) -> void* {
+        return reinterpret_cast<void* (*)(void*, uint32_t)>(ext_0041CCC0)(self_, idx);
+    };
+
+    // MSVCP80 string helpers (thiscall via IAT slots)
+    auto strEq = [](void* lhs, void* rhs) -> bool {
+        auto fn = static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FB0));
+        return reinterpret_cast<bool (*)(void*, void*)>(fn)(lhs, rhs);
+    };
+    auto strAssign = [](void* dst, void* src) {
+        auto fn = static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FDC));
+        reinterpret_cast<void* (*)(void*, void*)>(fn)(dst, src);
+    };
+    auto strClear = [](void* dst) {
+        auto fn = static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924EA8));
+        reinterpret_cast<void (*)(void*)>(fn)(dst);
+    };
+
+    // Early out unless the record vector at +0x16C holds exactly two records.
+    if (recordCount(base + 0x16C) != 2) return;
+
+    // Part A: vtable object at +0x400, compare record[0] against the global string, then assign.
+    {
+        void* objA = base + 0x400;
+        void* viewA = vcall0(objA);
+        bool done = false;
+        if (recordCount(viewA) != 0) {
+            void* e1 = at1(vcall1(objA, 0));
+            if (strEq(e1, &mem_00AE6154)) {
+                void* e2 = at1(vcall1(objA, 0));
+                void* e3 = at2(base + 0x16C, 0);
+                strAssign(e3, e2);
+                done = true;
+            }
+        }
+        if (!done) {
+            strClear(at2(base + 0x16C, 0));
+            reinterpret_cast<void (*)(void*, const void*)>(ext_004EE590)(base + 0x3E8, &mem_00AE6154);
+        }
+    }
+
+    // Part B: vtable object at +0x3B0, same shape with the second global string and record[1].
+    {
+        void* objB = base + 0x3B0;
+        void* viewB = vcall0(objB);
+        bool done = false;
+        if (recordCount(viewB) != 0) {
+            void* f1 = at1(vcall1(objB, 0));
+            if (strEq(f1, &mem_00AE6004)) {
+                void* f2 = at1(vcall1(objB, 0));
+                void* f3 = at2(base + 0x16C, 1);
+                strAssign(f3, f2);
+                done = true;
+            }
+        }
+        if (!done) {
+            strClear(at2(base + 0x16C, 1));
+            reinterpret_cast<void (*)(void*, const void*)>(ext_004EE590)(base + 0x398, &mem_00AE6004);
+        }
+    }
+}
+} // namespace lift_004D3E40
