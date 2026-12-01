@@ -7290,3 +7290,120 @@ void __thiscall sub_00450630(void* this_ptr, int32_t width, int32_t height) {
     invalidate_rect(lift_field<void*>(this_ptr, 0x5B8), nullptr, 1);
 }
 } // namespace lift_00450630
+
+// [0x00452120]
+namespace lift_00452120 {
+// @name populateCharacterListBoxes
+// @summary Clears and repopulates character/joint list boxes based on current selection and hierarchy state.
+// @field Unknown +0x74 uint32_t field_0x74
+// @field Unknown +0x78 uint8_t field_0x78
+// @field Unknown +0xA4 int32_t field_0xA4
+// @field Unknown +0x598 uint8_t field_0x598
+// @field Unknown +0x5B8 void* field_0x5B8
+// @field Unknown +0x96C uint8_t field_0x96C
+// @field Unknown +0x98C void* field_0x98C
+
+
+#ifndef LB_ADDSTRING
+#define LB_ADDSTRING 0x0180
+#define LB_RESETCONTENT 0x0184
+#define LB_SETSEL 0x0185
+#define LB_SETCURSEL 0x0186
+#define LB_GETCOUNT 0x018B
+#endif
+
+using SendMessageAFn = intptr_t (__stdcall*)(void* hWnd, uint32_t Msg, uintptr_t wParam, intptr_t lParam);
+extern SendMessageAFn mem_00925694;
+
+extern uintptr_t mem_00924FCC;
+extern uintptr_t mem_00924FD0;
+extern uintptr_t mem_00924FDC;
+extern uintptr_t mem_00924FF0;
+extern uintptr_t mem_00924FF4;
+
+extern const char mem_00AD2868[];
+extern const char mem_00AD2884[];
+extern const char mem_00AD28A0[];
+extern const char mem_00AD28BC[];
+extern const char mem_00AD28D8[];
+extern const char mem_0092AB78[];
+
+extern int32_t __cdecl ext_00594000(void);
+extern void* __thiscall ext_006AD940(void* self);
+extern uint8_t __thiscall ext_00492550(void* self);
+extern int32_t __thiscall ext_00492520(void* self, int32_t selector);
+extern int32_t __thiscall ext_0052F600(void* self);
+extern void __thiscall ext_0042F050(void* self, int32_t index, uint8_t selected);
+extern void __thiscall ext_00495A20(void* self);
+extern void __thiscall ext_00496CC0(void* self, int32_t value);
+extern void __thiscall ext_00494300(void* self, uint32_t value);
+extern void* __thiscall ext_00495320(void* self, int32_t index);
+extern void __thiscall ext_00451D30(void* self, void* arg);
+extern void __thiscall ext_0044DD70(void* self, void* listBox, uint32_t flag);
+
+void __thiscall fn_00452120(void* self) {
+    (void)mem_00924FCC;
+    (void)mem_00924FD0;
+    (void)mem_00924FDC;
+    (void)mem_00924FF0;
+    (void)mem_00924FF4;
+
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    void* hwnd1 = lift_field<void*>(base, 0x5B8);
+    mem_00925694(hwnd1, LB_RESETCONTENT, 0, 0);
+
+    void* hwnd2 = lift_field<void*>(base, 0x98C);
+    mem_00925694(hwnd2, LB_RESETCONTENT, 0, 0);
+
+    uint32_t field74 = lift_field<uint32_t>(base, 0x74);
+    if (field74 == 0) {
+        return;
+    }
+
+    std::string label = std::string(mem_00AD2884) + std::string(mem_00AD2868) + std::string(mem_00AD28A0);
+
+    int32_t globalObj = ext_00594000();
+    void* subObj = lift_field<void*>(reinterpret_cast<uint8_t*>(static_cast<intptr_t>(globalObj)), 0x26C);
+    void* animObj = ext_006AD940(subObj);
+
+    if (ext_00492550(animObj) != 0) {
+        int32_t val0 = ext_00492520(animObj, 0);
+        int32_t val1 = ext_00492520(animObj, 1);
+        if (val0 != 0 && val1 != 0) {
+            if (ext_0052F600(animObj) == val0) {
+                label = std::string(mem_00AD2884) + std::string(mem_00AD2868) + std::string(mem_00AD28BC) + std::string(mem_00AD2868) + std::string(mem_00AD28D8);
+            } else {
+                label = std::string(mem_00AD2884) + std::string(mem_00AD2868) + std::string(mem_00AD28D8) + std::string(mem_00AD2868) + std::string(mem_00AD28BC);
+            }
+
+            mem_00925694(lift_field<void*>(base, 0x5B8), LB_ADDSTRING, 0, reinterpret_cast<intptr_t>(label.c_str()));
+            intptr_t count = mem_00925694(lift_field<void*>(base, 0x5B8), LB_GETCOUNT, 0, 0);
+            ext_0042F050(base + 0x598, static_cast<int32_t>(count - 1), 1);
+
+            label = std::string(mem_0092AB78) + std::string(mem_00AD2868) + std::string(mem_00AD28A0) + std::string(mem_00AD2868) + std::string(mem_00AD28A0);
+        }
+    }
+
+    mem_00925694(lift_field<void*>(base, 0x5B8), LB_ADDSTRING, 0, reinterpret_cast<intptr_t>(label.c_str()));
+    intptr_t count = mem_00925694(lift_field<void*>(base, 0x5B8), LB_GETCOUNT, 0, 0);
+    ext_0042F050(base + 0x598, static_cast<int32_t>(count - 1), 1);
+
+    uint8_t* field78 = base + 0x78;
+    ext_00495A20(field78);
+    ext_00496CC0(field78, lift_field<int32_t>(base, 0xA4));
+    ext_00494300(field78, lift_field<uint32_t>(base, 0x74));
+    void* resolvedObj = ext_00495320(field78, lift_field<int32_t>(base, 0xA4));
+    ext_00451D30(self, resolvedObj);
+
+    mem_00925694(lift_field<void*>(base, 0x5B8), LB_SETCURSEL, static_cast<uintptr_t>(-1), 0);
+    mem_00925694(lift_field<void*>(base, 0x98C), LB_SETSEL, 0, -1);
+
+    if (mem_00925694(lift_field<void*>(base, 0x98C), LB_GETCOUNT, 0, 0) > 0) {
+        mem_00925694(lift_field<void*>(base, 0x98C), LB_SETSEL, 1, 0);
+    }
+
+    ext_0044DD70(self, base + 0x598, 1);
+    ext_0044DD70(self, base + 0x96C, 0);
+}
+} // namespace lift_00452120
