@@ -4780,3 +4780,69 @@ extern int64_t* __fastcall fn_006E53E0(void* self, DWORD /*unused*/, int64_t* ou
     return out;
 }
 } // namespace lift_006E53E0
+
+// [0x006E5230]
+namespace lift_006E5230 {
+// @name Unknown::FindPrevTimestamp
+// @class Unknown
+// @summary Recursively finds the largest timestamp strictly less than target across this node and its children, or returns target if none exists.
+// @field Unknown +0x20 int32_t childCount
+// @field Unknown +0x30 void** children
+// @field Unknown +0x38 void* timeline
+
+
+extern double __fastcall ext_006CAEF0(void* self, DWORD unused, int64_t target, int32_t* outIndex);
+extern int32_t __fastcall ext_006CA6A0(void* self, DWORD unused);
+extern void* __fastcall ext_006CA060(void* self, DWORD unused, int32_t index);
+extern int64_t* __fastcall ext_006C9F00(void* self, DWORD unused, int64_t* out);
+extern int64_t* __fastcall ext_006E5230(void* self, DWORD unused, int64_t* out, int64_t target, const uint8_t* flags);
+
+extern double mem_00993810;
+extern double (__cdecl *mem_009251DC)(double);
+
+extern int64_t* __fastcall fn_006E5230(void* self, DWORD /*unused*/, int64_t* out, int64_t target, const uint8_t* flags) {
+    uint8_t default_flags[4] = {1, 1, 1, 1};
+    if (flags == nullptr) {
+        flags = default_flags;
+    }
+
+    constexpr int64_t kSentinel = static_cast<int64_t>(0x8000000000000001ULL);
+    int64_t best = kSentinel;
+
+    void* timeline = lift_field<void*>(self, 0x38);
+    if (timeline != nullptr && flags[0] != 0) {
+        double idx = ext_006CAEF0(timeline, 0, target, nullptr);
+        double floored = mem_009251DC(idx - mem_00993810);
+        if (floored >= 0.0) {
+            int32_t count = ext_006CA6A0(timeline, 0);
+            if (static_cast<double>(count) > floored) {
+                int32_t i = static_cast<int32_t>(floored);
+                void* item = ext_006CA060(timeline, 0, i);
+                int64_t pair = 0;
+                int64_t* res = ext_006C9F00(item, 0, &pair);
+                if (*res < target) {
+                    res = ext_006C9F00(item, 0, &pair);
+                    best = *res;
+                }
+            }
+        }
+    }
+
+    int32_t childCount = lift_field<int32_t>(self, 0x20);
+    for (int32_t k = 0; k < childCount; ++k) {
+        if (flags[k] != 0) {
+            void** children = lift_field<void**>(self, 0x30);
+            int64_t child_res = 0;
+            int64_t* res = ext_006E5230(children[k], 0, &child_res, target, &flags[k]);
+            if (*res < target) {
+                if (*res > best) {
+                    best = *res;
+                }
+            }
+        }
+    }
+
+    *out = (best == kSentinel) ? target : best;
+    return out;
+}
+} // namespace lift_006E5230
