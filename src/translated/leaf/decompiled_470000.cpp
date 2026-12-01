@@ -9102,3 +9102,90 @@ void fn_0047D7C0(void* self, void* arg) {
     }
 }
 } // namespace lift_0047D7C0
+
+// [0x00472420]
+namespace lift_00472420 {
+// @name Unknown::initOrResetStage_00472420
+// @class Unknown
+// @summary Releases/stops timer, lazily initializes or resets stage and subobjects under critical section, and invokes vtable +0x154.
+// @field Unknown +0x30 void* field_0x30
+// @field Unknown +0x34 void* field_0x34
+// @field Unknown +0x38 void* field_0x38
+// @field Unknown +0xcc void* field_0xcc
+// @field Unknown +0x1a0 void* field_0x1a0
+
+
+void __thiscall ext_00472350(void* self);
+void* __thiscall ext_0052FF10(void* self);
+void* ext_0052EE10(void);
+void __thiscall ext_004804A0(void* self);
+uint32_t __thiscall ext_00493E10(void* self, uint32_t arg);
+void __thiscall ext_0065C640(void* self);
+void __thiscall ext_00530610(void* self, void* arg);
+void __thiscall ext_0059C770(void* self, int32_t targetStage);
+void __thiscall ext_0065C650(void* self);
+
+extern uint8_t mem_00AD89B0;
+
+void __thiscall fn_00472420(void* self) {
+    ext_00472350(self);
+
+    void* obj30 = lift_field<void*>(self, 0x30);
+    void* lockObj = nullptr;
+
+    if (obj30 == nullptr) {
+        if (mem_00AD89B0 != 0) {
+            obj30 = ext_0052FF10(nullptr);
+        } else {
+            obj30 = ext_0052EE10();
+        }
+        lift_field<void*>(self, 0x30) = obj30;
+
+        void* obj34 = lift_field<void*>(self, 0x34);
+        ext_004804A0(obj34);
+
+        void* obj38 = lift_field<void*>(self, 0x38);
+        if (obj38 != nullptr) {
+            void* cur34 = lift_field<void*>(self, 0x34);
+            lift_field<void*>(cur34, 0x4) = obj38;
+        }
+
+        void* objCC = lift_field<void*>(self, 0xcc);
+        void* sub258 = static_cast<uint8_t*>(objCC) + 0x258;
+        uint32_t byteArg = lift_field<uint8_t>(sub258, 0x8);
+        lift_field<void*>(sub258, 0x0) = lift_field<void*>(self, 0x30);
+        ext_00493E10(sub258, byteArg);
+
+        void* cur30 = lift_field<void*>(self, 0x30);
+        lift_field<void*>(self, 0x1a0) = cur30;
+
+        using GetLockFn = void* (__thiscall*)(void*);
+        void** vtable30 = *static_cast<void***>(cur30);
+        lockObj = reinterpret_cast<GetLockFn>(vtable30[0x1d8 / 4])(cur30);
+        ext_0065C640(lockObj);
+
+        void* cur30_2 = lift_field<void*>(self, 0x30);
+        using GetElemFn = void* (__thiscall*)(void*);
+        void** vtable30_2 = *static_cast<void***>(cur30_2);
+        void* elem = reinterpret_cast<GetElemFn>(vtable30_2[0xb4 / 4])(cur30_2);
+        if (elem != nullptr) {
+            ext_00530610(elem, lift_field<void*>(self, 0x34));
+        }
+    } else {
+        using GetLockFn = void* (__thiscall*)(void*);
+        void** vtable30 = *static_cast<void***>(obj30);
+        lockObj = reinterpret_cast<GetLockFn>(vtable30[0x1d8 / 4])(obj30);
+        ext_0065C640(lockObj);
+
+        ext_0059C770(lift_field<void*>(self, 0xcc), 1);
+        ext_004804A0(lift_field<void*>(self, 0x34));
+    }
+
+    ext_0065C650(lockObj);
+
+    void* final30 = lift_field<void*>(self, 0x30);
+    using FinalFn = void (__thiscall*)(void*);
+    void** finalVtable = *static_cast<void***>(final30);
+    reinterpret_cast<FinalFn>(finalVtable[0x154 / 4])(final30);
+}
+} // namespace lift_00472420
