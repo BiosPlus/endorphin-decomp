@@ -12140,3 +12140,169 @@ void fn_004302B0(void) {
     dtor(str);                 // ~std::string()
 }
 } // namespace lift_004302B0
+
+// [0x00437B10] sub_00437B10 (682 bytes)
+namespace lift_00437B10 {
+extern void __thiscall ext_006A6166(void* self);   // thunk_MFC80_ord_1955
+extern void ext_006A5C5C(void* arg);               // thunk_MFC80_ord_764 (free-style, one stack arg)
+extern void __thiscall ext_00678DE0(void* self);   // sub_00678DE0 (clone of 0x00503CD0)
+extern void __thiscall ext_00493D90(void* self);   // AddCharacterDialog::vfunc_3
+extern void __thiscall ext_0041DE30(void* self);   // UnknownClass::destructor_0041DE30
+extern void __thiscall ext_004369D0(void* self);   // sub_004369D0
+extern void __thiscall ext_006A6544(void* self);   // thunk_MFC80_ord_635 (base dtor tail)
+
+extern uint32_t mem_00ACDB40;  // global zeroed during teardown
+extern int mem_00924FF4;       // IAT slot: MSVCP80 std::basic_string dtor
+extern int mem_009242F4;       // IAT slot: MFC80!ord_578
+
+namespace {
+
+using ThiscallFn = void(__thiscall*)(void*);
+using ThiscallDeleteFn = void(__thiscall*)(void*, int);
+
+// Equivalent of: if (p) { mov edx,[eax+4]; push 1; call edx }  (vtable slot 1, deleting dtor)
+inline void release_vslot1(void* obj) {
+    if (obj == nullptr) return;
+    auto** vtbl = static_cast<void**>(lift_field<void*>(obj, 0));
+    reinterpret_cast<ThiscallDeleteFn>(vtbl[1])(obj, 1);
+}
+
+// Equivalent of: if (p) { mov edx,[eax]; push 1; call edx }  (vtable slot 0, deleting dtor)
+inline void release_vslot0(void* obj) {
+    if (obj == nullptr) return;
+    auto** vtbl = static_cast<void**>(lift_field<void*>(obj, 0));
+    reinterpret_cast<ThiscallDeleteFn>(vtbl[0])(obj, 1);
+}
+
+// call dword ptr [0x924ff4]  -> MSVCP80 std::basic_string dtor, ecx = obj
+inline void call_string_dtor_import(void* obj) {
+    auto fn = reinterpret_cast<ThiscallFn>(
+        static_cast<uintptr_t>(lift_field<uint32_t>(&mem_00924FF4, 0)));
+    fn(obj);
+}
+
+// call dword ptr [0x9242f4]  -> MFC80!ord_578, ecx = obj
+inline void call_ord578_import(void* obj) {
+    auto fn = reinterpret_cast<ThiscallFn>(
+        static_cast<uintptr_t>(lift_field<uint32_t>(&mem_009242F4, 0)));
+    fn(obj);
+}
+
+} // namespace
+
+// @name Class_00437B10::~Class_00437B10
+// @class Class_00437B10
+// @summary Destructor: stamps its vtables, zeroes global mem_00ACDB40, re-inits sub-objects at +0x1a8/+0x1b0 via ord_1955, then releases/destroys pointer members (vtable slot 1 or 0 deleting dtors, MFC frees), destroys std::string members, and tail-calls base dtor ord_635. SEH frame bookkeeping omitted.
+// @field Class_00437B10 +0x00 uint32_t vptr
+// @field Class_00437B10 +0xd4 uint32_t field_0xd4
+// @field Class_00437B10 +0xd8 void* field_0xd8
+// @field Class_00437B10 +0xdc void* field_0xdc
+// @field Class_00437B10 +0xe0 void* field_0xe0
+// @field Class_00437B10 +0xe4 void* field_0xe4
+// @field Class_00437B10 +0xe8 uint8_t field_0xe8
+// @field Class_00437B10 +0x104 void* field_0x104
+// @field Class_00437B10 +0x108 void* field_0x108
+// @field Class_00437B10 +0x10c void* field_0x10c
+// @field Class_00437B10 +0x110 void* field_0x110
+// @field Class_00437B10 +0x114 void* field_0x114
+// @field Class_00437B10 +0x118 uint8_t field_0x118
+// @field Class_00437B10 +0x11c void* field_0x11c
+// @field Class_00437B10 +0x120 void* field_0x120
+// @field Class_00437B10 +0x124 void* field_0x124
+// @field Class_00437B10 +0x128 uint8_t field_0x128
+// @field Class_00437B10 +0x144 void* field_0x144
+// @field Class_00437B10 +0x14c void* field_0x14c
+// @field Class_00437B10 +0x150 void* field_0x150
+// @field Class_00437B10 +0x154 void* field_0x154
+// @field Class_00437B10 +0x158 void* field_0x158
+// @field Class_00437B10 +0x15c void* field_0x15c
+// @field Class_00437B10 +0x168 uint8_t field_0x168
+// @field Class_00437B10 +0x180 void* field_0x180
+// @field Class_00437B10 +0x18c uint8_t field_0x18c
+// @field Class_00437B10 +0x1a8 uint8_t field_0x1a8
+// @field Class_00437B10 +0x1b0 uint8_t field_0x1b0
+void __thiscall fn_00437B10(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    // mov dword ptr [esi], 0x92fb84
+    lift_field<uint32_t>(self, 0x00) = 0x0092FB84u;
+    // mov dword ptr [esi+0xd4], 0x92fb7c
+    lift_field<uint32_t>(self, 0xD4) = 0x0092FB7Cu;
+    // mov dword ptr [0xacdb40], 0
+    mem_00ACDB40 = 0;
+
+    // +0x1b0: vptr = 0x92bd7c; thunk_MFC80_ord_1955(this = +0x1b0)
+    void* sub1b0 = base + 0x1B0;
+    lift_field<uint32_t>(sub1b0, 0) = 0x0092BD7Cu;
+    ext_006A6166(sub1b0);
+
+    // +0x1a8: vptr = 0x92bd7c; thunk_MFC80_ord_1955(this = +0x1a8)
+    void* sub1a8 = base + 0x1A8;
+    lift_field<uint32_t>(sub1a8, 0) = 0x0092BD7Cu;
+    ext_006A6166(sub1a8);
+
+    // +0x18c: std::basic_string dtor via IAT slot
+    call_string_dtor_import(base + 0x18C);
+
+    // if (+0x180) thunk_MFC80_ord_764(ptr)
+    void* p180 = lift_field<void*>(self, 0x180);
+    if (p180 != nullptr) {
+        ext_006A5C5C(p180);
+    }
+
+    // +0x168 sub-object: zero +0x18/+0x1c/+0x20, then sub_00678DE0(this = +0x168)
+    void* sub168 = base + 0x168;
+    lift_field<uint32_t>(sub168, 0x18) = 0;
+    lift_field<uint32_t>(sub168, 0x1C) = 0;
+    lift_field<uint32_t>(sub168, 0x20) = 0;
+    ext_00678DE0(sub168);
+
+    // Vtable-slot-1 releases, descending offsets.
+    release_vslot1(lift_field<void*>(self, 0x15C));
+    release_vslot1(lift_field<void*>(self, 0x158));
+    release_vslot1(lift_field<void*>(self, 0x154));
+    release_vslot1(lift_field<void*>(self, 0x150));
+
+    // +0x14c: AddCharacterDialog::vfunc_3(p); thunk_MFC80_ord_764(p)
+    if (void* p14c = lift_field<void*>(self, 0x14C); p14c != nullptr) {
+        ext_00493D90(p14c);
+        ext_006A5C5C(p14c);
+    }
+
+    release_vslot1(lift_field<void*>(self, 0x144));
+
+    // +0x128: std::basic_string dtor via IAT slot
+    call_string_dtor_import(base + 0x128);
+
+    release_vslot1(lift_field<void*>(self, 0x124));
+
+    // +0x120: sub_0041DE30(p); thunk_MFC80_ord_764(p)
+    if (void* p120 = lift_field<void*>(self, 0x120); p120 != nullptr) {
+        ext_0041DE30(p120);
+        ext_006A5C5C(p120);
+    }
+
+    release_vslot1(lift_field<void*>(self, 0x11C));
+
+    // +0x118: MFC80!ord_578 through IAT slot, this = +0x118
+    call_ord578_import(base + 0x118);
+
+    release_vslot1(lift_field<void*>(self, 0x114));
+    release_vslot1(lift_field<void*>(self, 0x110));
+    release_vslot1(lift_field<void*>(self, 0x10C));
+    release_vslot1(lift_field<void*>(self, 0x108));
+    release_vslot1(lift_field<void*>(self, 0x104));
+
+    // sub_004369D0(this = +0xe8)
+    ext_004369D0(base + 0xE8);
+
+    // vtable slot 0 (push 1) for +0xe4, then slot 1 for +0xe0, +0xdc, +0xd8
+    release_vslot0(lift_field<void*>(self, 0xE4));
+    release_vslot1(lift_field<void*>(self, 0xE0));
+    release_vslot1(lift_field<void*>(self, 0xDC));
+    release_vslot1(lift_field<void*>(self, 0xD8));
+
+    // Tail: thunk_MFC80_ord_635 (base dtor), ecx = self
+    ext_006A6544(self);
+}
+} // namespace lift_00437B10
