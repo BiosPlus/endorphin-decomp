@@ -8321,3 +8321,110 @@ void __thiscall fn_0047C190(void* self, void* nameOut) {
     reinterpret_cast<FnStrDtor>(mem_00924FF4)(baseName);
 }
 } // namespace lift_0047C190
+
+// [0x0047B500]
+namespace lift_0047B500 {
+// Known callee 0x0050BE20: Vector_eraseTailChecked
+extern void ext_0050BE20(void* self);
+// Known callee 0x00427A60: advanceIteratorUntilMatch
+extern void ext_00427A60(void* self);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (operator new)
+extern void* ext_006A5C62(size_t size);
+// Known callee 0x004AC5A0: Unknown::ctor_004AC5A0
+extern void* ext_004AC5A0(void* self, const void* a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
+// Known callee 0x0041A920: Unknown::push_back_0041A920
+extern void ext_0041A920(void* self, void* valuePtr);
+
+// Import slots (MSVCR80 / MSVCP80)
+extern uintptr_t mem_00925134; // _invalid_parameter_noinfo
+extern uintptr_t mem_00924FC0; // operator==(const std::string&, const char*)
+extern uintptr_t mem_00924FE4; // std::string::basic_string(const char*)
+extern uintptr_t mem_00924FF0; // std::string::c_str()
+extern uintptr_t mem_00924FF4; // std::string::~basic_string()
+extern char mem_00928B5D[];    // "" literal
+extern char mem_00ADF3CC[];    // global std::string object
+
+struct CheckedVectorIterator {
+    void* container;
+    void* container_check;
+    uint32_t* ptr;
+};
+
+// @name collectMatchingItems_0047B500
+// @class Unknown
+// @summary Iterates the checked item vector at self+0x24; for each item whose name matches the target string, allocates a 1000-byte wrapper, constructs it, invokes its vfunc(+0x54) with the item, and appends the wrapper to arg1 via push_back.
+// @field Unknown +0x28 void* items_begin
+// @field Unknown +0x2c void* items_end
+void fn_0047B500(void* arg0, void* arg1, const char* arg2, uint8_t arg3) {
+    if (arg3 != 0) {
+        ext_0050BE20(arg1);
+    }
+
+    using InvalidParamFn = void (*)();
+    using StrEqFn = bool (*)(const void* lhs, const char* rhs);
+    using StrCtorFn = void (*)(void* self, const char* s);
+    using StrCStrFn = const char* (*)(void* self);
+    using StrDtorFn = void (*)(void* self);
+    using VFn = void (*)(void* self, void* item);
+
+    auto invalid_param = reinterpret_cast<InvalidParamFn>(mem_00925134);
+
+    void* vec = static_cast<uint8_t*>(arg0) + 0x24;
+    uint32_t* begin_ptr = lift_field<uint32_t*>(arg0, 0x28);
+    uint32_t* end_ptr = lift_field<uint32_t*>(arg0, 0x2c);
+    if (begin_ptr > end_ptr) {
+        invalid_param();
+    }
+
+    CheckedVectorIterator it{vec, vec, begin_ptr};
+    ext_00427A60(&it);
+
+    end_ptr = lift_field<uint32_t*>(arg0, 0x2c);
+    if (lift_field<uint32_t*>(arg0, 0x28) > end_ptr) {
+        invalid_param();
+    }
+
+    CheckedVectorIterator end_it{vec, vec, end_ptr};
+    ext_00427A60(&end_it);
+
+    for (;;) {
+        if (it.container_check == nullptr || it.container_check != end_it.container_check) {
+            invalid_param();
+        }
+
+        if (it.ptr >= end_it.ptr) {
+            break;
+        }
+
+        if (!(it.ptr < lift_field<uint32_t*>(it.container_check, 0x08))) {
+            invalid_param();
+        }
+
+        void* item = reinterpret_cast<void*>(static_cast<uintptr_t>(*it.ptr));
+        void* name = static_cast<uint8_t*>(item) + 0x04;
+
+        if (reinterpret_cast<StrEqFn>(mem_00924FC0)(name, arg2)) {
+            void* wrapper = ext_006A5C62(0x3e8);
+            if (wrapper != nullptr) {
+                alignas(8) uint8_t tmp_name[0x1c];
+                reinterpret_cast<StrCtorFn>(mem_00924FE4)(tmp_name, mem_00928B5D);
+                const char* cstr = reinterpret_cast<StrCStrFn>(mem_00924FF0)(mem_00ADF3CC);
+                wrapper = ext_004AC5A0(wrapper, tmp_name, 0, 0x14, 0,
+                                       static_cast<uint32_t>(reinterpret_cast<uintptr_t>(cstr)));
+                reinterpret_cast<StrDtorFn>(mem_00924FF4)(tmp_name);
+
+                void* vtbl = lift_field<void*>(wrapper, 0x00);
+                void* slot = lift_field<void*>(vtbl, 0x54);
+                reinterpret_cast<VFn>(slot)(wrapper, item);
+            }
+            ext_0041A920(arg1, &wrapper);
+        }
+
+        if (!(it.ptr < lift_field<uint32_t*>(it.container_check, 0x08))) {
+            invalid_param();
+        }
+        it.ptr += 1;
+        ext_00427A60(&it);
+    }
+}
+} // namespace lift_0047B500

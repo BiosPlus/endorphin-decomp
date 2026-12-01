@@ -1721,6 +1721,7 @@ struct Unknown_Fields {
     // +0x28  float                    field_0x28_m  (evidence: 0x007D5A40) // CONFLICT: multiple definitions at +0x28
     // +0x28  void*                    hashTable  (evidence: 0x007DCED0) // CONFLICT: multiple definitions at +0x28
     // +0x28  uint32_t                 itemsEnd  (evidence: 0x004EF7E0) // CONFLICT: multiple definitions at +0x28
+    // +0x28  void*                    items_begin  (evidence: 0x0047B500) // CONFLICT: multiple definitions at +0x28
     // +0x28  void**                   items_end  (evidence: 0x004F2040) // CONFLICT: multiple definitions at +0x28
     // +0x28  int32_t                  limit_b  (evidence: 0x0078C690) // CONFLICT: multiple definitions at +0x28
     // +0x28  float                    m22  (evidence: 0x00480010) // CONFLICT: multiple definitions at +0x28
@@ -1797,6 +1798,7 @@ struct Unknown_Fields {
     // +0x2C  uint32_t                 flushListHead  (evidence: 0x007C8C10) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  int32_t                  idx28  (evidence: 0x007CE490) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  void**                   items  (evidence: 0x006D5210, 0x006D5300, 0x006D53F0, 0x006D54F0) // CONFLICT: multiple definitions at +0x2C
+    // +0x2C  void*                    items_end  (evidence: 0x0047B500) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  void**                   list_items  (evidence: 0x00771C10, 0x00771E00) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  float                    m23  (evidence: 0x00480010) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  uint32_t                 mode  (evidence: 0x005530F0) // CONFLICT: multiple definitions at +0x2C
