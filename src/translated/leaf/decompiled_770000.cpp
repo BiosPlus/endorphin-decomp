@@ -4174,3 +4174,99 @@ void ext_0077F250(void* self, void* obj, uint8_t flag) {
     }
 }
 } // namespace lift_0077F250
+
+// [0x0077EE70] sub_0077EE70 (416 bytes)
+namespace lift_0077EE70 {
+// Known callee 0x007287E0: sub_007287E0 (Writes a string and newline to the stream at +0x10 if preconditions hold, updating error status at +0xef0.)
+extern void ext_007287E0(void* self, void* edx, const char* text);
+// Known callee 0x007275F0: Unknown::serializeStringRecord_007275F0 (Gated on byte +0x15: either quotes the input string into a temporary and emits it through the object at +0x10, or stores the unquoted string length/pointer and writes a 16-byte record at +0x264 indexed by +0x260; then refreshes +0xEE8/+0xEEC from +0xEE4 and optionally assigns index 11 via the subobject at +0xEF0.)
+extern void ext_007275F0(void* self, const char* text);
+// Known callee 0x00728410: Unknown::advanceFieldEntry (If the sub-object at +0xef0 has a negative value and the stream at +0x10 is ready, advances entry counters, writes separators and optionally flags state.)
+extern void ext_00728410(void* self);
+// Known callee 0x006BC370: sub_006BC370 (Member forwarding thunk: loads subobject pointer at +0x4 and tail-calls sub_006E7460.)
+extern void* ext_006BC370(void* self);
+// Known callee 0x006BADB0: sub_006BADB0 (This-adjustor thunk: adjusts `this` by +0x4 and tail-calls sub_006E6340.)
+extern void* ext_006BADB0(void* self);
+// Known callee 0x006B9D80: Unknown::initAssignCString_006B9D80 (Zero-initializes the object, assigns the C string argument to it, and returns this.)
+extern void* ext_006B9D80(void* self, const char* s);
+// Known callee 0x006BAC80: Unknown::setSubobjectNameFromType_006BAC80 (Maps vfunc(+0x8) result to a prefix string, builds a path/name with arg1, and forwards it to subobject at +0x4.)
+extern void ext_006BAC80(void* self, const char* arg1);
+// Known callee 0x0077F250: Unknown::serializeLinkedChildren_0077F250 (Serializes each child's linked-entry chain from a 12-byte-entry table on the child list, then if flag is set walks a second table and recurses on its linked children.)
+extern void ext_0077F250(void* self, void* child, int32_t flag);
+// Known callee 0x006E7460: sub_006E7460 (Getter returning int32_t field at offset +0x0.)
+extern int32_t ext_006E7460(void* self);
+// Known callee 0x0072CF10: Unknown::GetByte1A9Checked (Returns byte at this+0x1A9+index for index in [0,13); returns 0 for out-of-range index.)
+extern uint8_t ext_0072CF10(void* self, int edx_unused, int index);
+// Known callee 0x006CA6A0: sub_006CA6A0 (Getter returning int32_t field at offset +0x24.)
+extern int32_t ext_006CA6A0(void* self);
+extern void* ext_006BC520(void* self, int32_t index);
+// Known callee 0x00715550: sub_00715550 (Getter returning int32_t field at offset +0xC.)
+extern int32_t ext_00715550(void* self);
+extern void* ext_006BC440(void* self, int32_t index);
+// Known callee 0x007284D0: Unknown::conditionalAdvance_007284D0 (If the getter at this+0xEF0 returns <= -1 and vslot 11 on the object at +0x10 is true, either (byte +0x15 == 0) decrements +0xEE4, calls ext_00728570, notifies via vslot 15, and clears +0x25C, or (else) calls ext_007289E0 and decrements +0x260 and +0xEE4; then if vslot 12 is nonzero calls ext_006E7440 on this+0xEF0 with index 11.)
+extern void ext_007284D0(void* self);
+// Known callee 0x007283B0: Unknown::conditionalRefresh_007283B0 (If the getter at this+0xEF0 returns a value <= -1 and the object at +0x10 reports true via vslot 11, clears +0x25C, and if vslot 12 returns nonzero calls assignStringByIndex on this+0xEF0 with index 11.)
+extern void ext_007283B0(void* self);
+// Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk forwarding to sub_006B9970.)
+extern void ext_006B9D70(void* self);
+
+// Constant strings referenced from .rdata.
+extern const char mem_00B5D2C0[];
+extern const char mem_00AAF028[];
+extern const char mem_00AAEF3C[];
+extern const char mem_00AAE594[];
+extern const char mem_00AAD1FC[];
+
+// @name Unknown::serializeFieldRecords_0077EE70
+// @class Unknown
+// @summary Emits a fixed set of string records through the subobject at +0xAC+4, serializes the child lists of the argument object, then refreshes the conditional state of the subobject and releases a temporary string.
+// @field Unknown +0xAC void* field_0xAC
+// @field Unknown +0xB4 void* field_0xB4
+void fn_0077EE70(void* self, void* arg1) {
+    // Subobject at this+0xAC, offset by +4; re-read on each use as the asm does.
+    auto sink = [self]() -> void* {
+        return static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    };
+
+    ext_007287E0(sink(), nullptr, mem_00B5D2C0);
+    ext_007287E0(sink(), nullptr, mem_00AAF028);
+    ext_007287E0(sink(), nullptr, mem_00AAEF3C);
+    ext_007287E0(sink(), nullptr, mem_00B5D2C0);
+    ext_007275F0(sink(), mem_00AAE594);
+    ext_00728410(sink());
+
+    void* obj = arg1;
+
+    // Stack temporary string at frame offset +0x0C (size taken from the frame layout up to the EH state slot at +0x60).
+    alignas(8) uint8_t cstr_tmp[0x54];
+    ext_006B9D80(cstr_tmp, static_cast<const char*>(ext_006BADB0(ext_006BC370(obj))));
+
+    ext_006BAC80(ext_006BC370(obj), mem_00AAD1FC);
+
+    ext_0077F250(self, ext_006BC370(obj), 1);
+
+    int32_t len = ext_006E7460(cstr_tmp);
+    ext_006BAC80(ext_006BC370(obj),
+                 reinterpret_cast<const char*>(static_cast<intptr_t>(len)));
+
+    if (ext_0072CF10(lift_field<void*>(self, 0xB4), 0, 8) != 0) {
+        for (int32_t i = 0, n = ext_006CA6A0(obj); i < n; ++i, n = ext_006CA6A0(obj)) {
+            void* p = ext_006BC520(obj, i);
+            if (p != nullptr) {
+                ext_0077F250(self, p, 0);
+            }
+        }
+
+        for (int32_t j = 0, m = ext_00715550(obj); j < m; ++j, m = ext_00715550(obj)) {
+            void* p = ext_006BC440(obj, j);
+            if (p != nullptr) {
+                ext_0077F250(self, p, 0);
+            }
+        }
+    }
+
+    ext_007284D0(sink());
+    ext_007283B0(sink());
+    ext_006B9D70(cstr_tmp);
+}
+} // namespace lift_0077EE70
