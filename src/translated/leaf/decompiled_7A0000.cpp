@@ -4878,3 +4878,80 @@ void fn_007A92B0(void** pObj) {
     *pObj = nullptr;
 }
 } // namespace lift_007A92B0
+
+// [0x007A9CE0]
+namespace lift_007A9CE0 {
+extern uint8_t mem_00B61218;
+extern uint8_t mem_00B61219;
+
+extern void __cdecl ext_0079EA90(uint32_t a1);
+extern void __cdecl ext_007B82E0(const void* chunk);
+extern int32_t __cdecl ext_0079EEC0(void);
+extern void __cdecl ext_007B2C20(void** slot);
+extern void __cdecl ext_007AA510(uint32_t idx);
+extern uint8_t __cdecl ext_0079EB70(void);
+extern void __cdecl ext_007B7D10(uint32_t* outWord, int32_t* outDword);
+extern void __cdecl ext_007B2E20(void* self, void* value);
+extern void __cdecl ext_007B2CD0(void** chunkPtr);
+extern void __cdecl ext_0079EED0(int32_t offset);
+
+static inline bool shouldAbort() {
+    if (mem_00B61218) {
+        ext_007AA510(0xF);
+        if (mem_00B61218 && !mem_00B61219) {
+            return true;
+        }
+    }
+    return false;
+}
+
+// @name parse3dsSubChunks
+// @summary Recursively parses 3DS sub-chunks within a parent chunk's byte range and appends valid ones (0x8002..0x800F) to its child list.
+// @field Chunk +0x04 uint32_t size
+// @field Chunk +0x08 uint32_t offset
+// @field Chunk +0x18 uint8_t field_0x18
+extern void __cdecl fn_007A9CE0(void* chunk) {
+    ext_0079EA90(lift_field<uint8_t>(chunk, 0x18));
+    ext_007B82E0(chunk);
+
+    uint32_t chunkEnd = lift_field<uint32_t>(chunk, 0x08) + lift_field<uint32_t>(chunk, 0x04);
+    while (static_cast<uint32_t>(ext_0079EEC0()) < chunkEnd) {
+        void* child = nullptr;
+        ext_007B2C20(&child);
+        if (shouldAbort()) {
+            return;
+        }
+
+        lift_field<uint32_t>(child, 0x08) = static_cast<uint32_t>(ext_0079EEC0());
+        if (shouldAbort()) {
+            return;
+        }
+
+        lift_field<uint8_t>(child, 0x18) = ext_0079EB70();
+        ext_007B7D10(reinterpret_cast<uint32_t*>(child), &lift_field<int32_t>(child, 0x04));
+        if (shouldAbort()) {
+            return;
+        }
+
+        int32_t tag = lift_field<int32_t>(child, 0x00);
+        if (tag >= 0x8002 && tag <= 0x800F) {
+            uint32_t childEnd = lift_field<uint32_t>(child, 0x08) + lift_field<uint32_t>(child, 0x04);
+            if (childEnd <= chunkEnd) {
+                ext_007B2E20(chunk, child);
+                if (shouldAbort()) {
+                    return;
+                }
+                fn_007A9CE0(child);
+                if (shouldAbort()) {
+                    return;
+                }
+            } else {
+                ext_007B2CD0(&child);
+            }
+        } else {
+            ext_007B2CD0(&child);
+            ext_0079EED0(static_cast<int32_t>(chunkEnd));
+        }
+    }
+}
+} // namespace lift_007A9CE0
