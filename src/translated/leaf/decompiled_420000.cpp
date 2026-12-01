@@ -6713,3 +6713,146 @@ void fn_00423260(void* self) {
     ext_006A5F6E(self);
 }
 } // namespace lift_00423260
+
+// [0x00428130] sub_00428130 (824 bytes)
+namespace lift_00428130 {
+// Known callee 0x00505C00: RangeFindStringKey (Lower-bounds value in the std::string range [self+4, self+8); writes {self, match-or-end} to out and returns out.)
+extern void* ext_00505C00(void* self, void* out, const void* value);
+// Known callee 0x00428050: findOrThrow_00428050 (Looks up an entry by key via ext_00505D50 and returns its value pointer, or constructs and throws an exception if not found.)
+extern void* ext_00428050(void* self, const void* key);
+// Known callee 0x00420600: StaticInitOnce_00420600 (One-time guarded initializer; always returns &mem_00ACCBC4.)
+extern void* ext_00420600(void* frame);
+// Known callee 0x0041FF30: Unknown::ConstructDecoratedExceptionMessage_0041FF30 (Builds the exception-style object at self from the guard result.)
+extern void* ext_0041FF30(void* self, const void* arg1);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(const void* exc, const void* throw_info);
+// IAT slot: MSVCP80 std::string copy constructor
+extern int mem_00924FE0;
+// IAT slot: MSVCP80 std::string operator=
+extern int mem_00924FDC;
+// IAT slot: MSVCP80 std::string constructor from const char*
+extern int mem_00924FE4;
+// IAT slot: MSVCP80 std::string destructor
+extern int mem_00924FF4;
+// IAT slot: MSVCR80!_invalid_parameter_noinfo
+extern int mem_00925134;
+// IAT slot: KERNEL32!LocalAlloc
+extern int mem_00924214;
+// IAT slot: KERNEL32!LocalFree
+extern int mem_00924210;
+// IAT slot: USER32!DestroyAcceleratorTable
+extern int mem_00925698;
+// IAT slot: USER32!CreateAcceleratorTableA
+extern int mem_009255DC;
+// Default key-name std::string object.
+extern int mem_00ACDAB0;
+
+// @name Unknown::buildAcceleratorTable_00428130
+// @class Unknown
+// @summary Rebuilds the HACCEL at self+0x50 from key-binding entries (36-byte elements) resolved through a lookup object at self+0x24; writes 6-byte ACCEL records and returns true, or throws if the lookup fails.
+// @field Unknown +0x24 void* keyLookup
+// @field Unknown +0x34 std::string lastName
+// @field Unknown +0x50 void* hAccel
+bool fn_00428130(void* self, const void* name) {
+    // MSVC ABI layouts: std::string is 0x1C bytes; key entry is 0x24 bytes
+    // {const char* name; uint8_t ctrl; uint8_t shift; uint8_t alt; ...; key-name at +0x08};
+    // ACCEL record is 6 bytes {uint8_t fVirt; uint16_t key; uint16_t cmd}.
+    constexpr size_t kEntrySize = 0x24;
+    constexpr size_t kAccelSize = 6;
+    constexpr size_t kStringSize = 0x1C;
+
+    using StrCopyFn = void* (*)(void* self, const void* other);
+    using StrCtorCStrFn = void* (*)(void* self, const char* s);
+    using StrAssignFn = void* (*)(void* self, const void* other);
+    using StrDtorFn = void (*)(void* self);
+    using LookupFn = void* (*)(void* obj, void* out);
+    using InvalidParamFn = void (*)();
+    using LocalAllocFn = void* (*)(unsigned int flags, size_t bytes);
+    using LocalFreeFn = void* (*)(void* mem);
+    using DestroyAccelFn = int (*)(void* haccel);
+    using CreateAccelFn = void* (*)(void* accel, int count);
+
+    auto* base = static_cast<uint8_t*>(self);
+    void* member = base + 0x24;
+
+    alignas(8) uint8_t key[kStringSize];      // local at [esp+0x30]
+    alignas(8) uint8_t scratch[kStringSize];  // out slot at [esp+0x2c]
+
+    StrCopyFn str_copy = *reinterpret_cast<StrCopyFn*>(&mem_00924FE0);
+    StrAssignFn str_assign = *reinterpret_cast<StrAssignFn*>(&mem_00924FDC);
+    StrDtorFn str_dtor = *reinterpret_cast<StrDtorFn*>(&mem_00924FF4);
+    str_copy(key, name);
+
+    // First lookup through vtable slot 0 of the member; on a miss, key takes the default name.
+    void* vtbl = lift_field<void*>(member, 0);
+    LookupFn lookup = reinterpret_cast<LookupFn>(reinterpret_cast<void**>(vtbl)[0]);
+    void* first = lookup(member, scratch);
+    if (first == nullptr) {
+        str_assign(key, &mem_00ACDAB0);
+    }
+
+    // Destroy the previous accelerator table, then store the new name in self+0x34.
+    DestroyAccelFn destroy_accel = *reinterpret_cast<DestroyAccelFn*>(&mem_00925698);
+    destroy_accel(lift_field<void*>(self, 0x50));
+    str_assign(base + 0x34, scratch);
+
+    // Second lookup selects the entry vector; a miss throws.
+    void* rec = lookup(member, scratch);
+    if (rec == nullptr) {
+        void* guard = ext_00420600(scratch);
+        void* exc = ext_0041FF30(key, guard);
+        ext_006A6DD2(exc, &mem_00925134);
+        return true;
+    }
+
+    auto* rec_bytes = static_cast<uint8_t*>(rec);
+    uint8_t* begin = lift_field<uint8_t*>(rec_bytes, 0x08);
+    uint8_t* end = lift_field<uint8_t*>(rec_bytes, 0x0C);
+    if (begin > end) {
+        InvalidParamFn invalid_param = *reinterpret_cast<InvalidParamFn*>(&mem_00925134);
+        invalid_param();
+    }
+
+    size_t count = (begin == nullptr) ? 0 : static_cast<size_t>(end - begin) / kEntrySize;
+    LocalAllocFn local_alloc = *reinterpret_cast<LocalAllocFn*>(&mem_00924214);
+    auto* accel = static_cast<uint8_t*>(local_alloc(0x40 /* LMEM_ZEROINIT */, count * kAccelSize));
+
+    StrCtorCStrFn str_ctor_cstr = *reinterpret_cast<StrCtorCStrFn*>(&mem_00924FE4);
+    size_t written = 0;
+    for (uint8_t* entry = begin; entry != end; entry += kEntrySize) {
+        // Resolve this entry's name against the range object at rec+4.
+        alignas(8) uint8_t entry_name[kStringSize];
+        str_ctor_cstr(entry_name, lift_field<const char*>(entry, 0));
+        void* range_out[2] = {nullptr, nullptr};
+        ext_00505C00(rec_bytes + 4, range_out, entry_name);
+        void* match = range_out[1];
+        bool matched = (match != lift_field<void*>(rec_bytes, 0x08));
+
+        uint8_t* out = accel + written * kAccelSize;
+        uint8_t flags = 0x01;                                       // FVIRTKEY
+        if (lift_field<uint8_t>(entry, 0x04) != 0) flags |= 0x08;   // FCONTROL
+        if (lift_field<uint8_t>(entry, 0x05) != 0) flags |= 0x04;   // FSHIFT
+        if (lift_field<uint8_t>(entry, 0x06) != 0) flags |= 0x10;   // FALT
+        lift_field<uint8_t>(out, 0) = flags;
+
+        uint16_t word = lift_field<uint16_t>(ext_00428050(rec_bytes, entry + 0x08), 0);
+        if (matched) {
+            lift_field<uint16_t>(out, 4) = word;  // cmd
+        } else {
+            lift_field<uint16_t>(out, 2) = word;  // key
+        }
+        str_dtor(entry_name);
+        ++written;
+    }
+
+    CreateAccelFn create_accel = *reinterpret_cast<CreateAccelFn*>(&mem_009255DC);
+    lift_field<void*>(self, 0x50) = create_accel(accel, static_cast<int>(written));
+
+    LocalFreeFn local_free = *reinterpret_cast<LocalFreeFn*>(&mem_00924210);
+    local_free(accel);
+
+    str_dtor(scratch);
+    str_dtor(key);
+    return true;
+}
+} // namespace lift_00428130

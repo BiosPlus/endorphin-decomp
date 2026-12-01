@@ -1738,6 +1738,7 @@ struct Unknown_Fields {
     // +0x24  HDC                      hdc  (evidence: 0x00534060) // CONFLICT: multiple definitions at +0x24
     // +0x24  uint32_t                 itemsBegin  (evidence: 0x004EF7E0) // CONFLICT: multiple definitions at +0x24
     // +0x24  void**                   items_begin  (evidence: 0x004F2040) // CONFLICT: multiple definitions at +0x24
+    // +0x24  void*                    keyLookup  (evidence: 0x00428130) // CONFLICT: multiple definitions at +0x24
     // +0x24  float                    m21  (evidence: 0x00480010) // CONFLICT: multiple definitions at +0x24
     // +0x24  std::string              name  (evidence: 0x0063E460) // CONFLICT: multiple definitions at +0x24
     // +0x24  int32_t childCount (on   node)  (evidence: 0x004F1EF0) // CONFLICT: multiple definitions at +0x24
@@ -2022,6 +2023,7 @@ struct Unknown_Fields {
     // +0x34  DynamicArray             items  (evidence: 0x006D3720) // CONFLICT: multiple definitions at +0x34
     // +0x34  void**                   itemsBegin  (evidence: 0x004C2790) // CONFLICT: multiple definitions at +0x34
     // +0x34  void*                    items_begin  (evidence: 0x00478030) // CONFLICT: multiple definitions at +0x34
+    // +0x34  std::string              lastName  (evidence: 0x00428130) // CONFLICT: multiple definitions at +0x34
     // +0x34  float                    m31  (evidence: 0x00480010) // CONFLICT: multiple definitions at +0x34
     // +0x34  void* field_0x34 (optional owner; +0x298 cleared when non-null)  (evidence: 0x004E1F50) // CONFLICT: multiple definitions at +0x34
     // +0x34  uint8_t                  ownsBuffer  (evidence: 0x0078C2F0) // CONFLICT: multiple definitions at +0x34
@@ -2369,6 +2371,7 @@ struct Unknown_Fields {
     // +0x50  void                     field_0x50  (evidence: 0x0072DA80) // CONFLICT: multiple definitions at +0x50
     // +0x50  void*                    field_0x50  (evidence: 0x004AEC60, 0x004EE200, 0x004F1850, 0x004F21C0, 0x006B2AC0, 0x006DE060, 0x006E6800, 0x00706010, 0x00709F10, 0x007149E0) // CONFLICT: multiple definitions at +0x50
     // +0x50  void*                    getter  (evidence: 0x007051F0) // CONFLICT: multiple definitions at +0x50
+    // +0x50  void*                    hAccel  (evidence: 0x00428130) // CONFLICT: multiple definitions at +0x50
     // +0x50  int32_t                  idx4c  (evidence: 0x007CE490) // CONFLICT: multiple definitions at +0x50
     // +0x50  uint8_t                  list_0x50  (evidence: 0x004F2590) // CONFLICT: multiple definitions at +0x50
     // +0x50  void*                    nameSetHead  (evidence: 0x005B0080) // CONFLICT: multiple definitions at +0x50
