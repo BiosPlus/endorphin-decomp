@@ -6029,3 +6029,126 @@ void __thiscall fn_00452580(void* self) {
     }
 }
 } // namespace lift_00452580
+
+// [0x00456E40]
+namespace lift_00456E40 {
+extern void ext_006A652C(void* self, void* wnd);
+extern void ext_006A67CC(void* self, RECT* rect);
+extern void ext_006A61A2(void* self);
+extern void ext_006A6190(void* self, uint32_t hdc);
+extern void ext_006A5FFE(void* self, uint32_t hobj);
+extern uint32_t ext_006A6196(uint32_t hdc, uint32_t hobj);
+extern uint32_t ext_00455D40(void* self, int index, RECT* outRect);
+extern uint32_t ext_00456510(void* self, RECT rect, uint32_t hitCode);
+extern void ext_006A61C6(void* self, RECT* rect, uint32_t clrTopLeft, uint32_t clrBottomRight);
+extern void ext_006A67C6(void* self, RECT* rect);
+extern void ext_006A67C0(void* self, RECT* rect);
+extern void ext_006A5FF2(void* self);
+extern void ext_006A6748(void* self);
+extern void ext_006A619C(void* self);
+extern void ext_006A6526(void* self);
+
+extern uint32_t mem_0092566C; // USER32!GetClientRect
+extern uint32_t mem_00925690; // USER32!GetWindowRect
+extern uint32_t mem_0092564C; // USER32!OffsetRect
+extern uint32_t mem_009240AC; // GDI32!CreateCompatibleDC
+extern uint32_t mem_0092408C; // GDI32!CreateCompatibleBitmap
+extern uint32_t mem_00925648; // USER32!FillRect
+extern uint32_t mem_009240F8; // GDI32!BitBlt
+extern uint32_t mem_00925620; // USER32!ReleaseDC
+extern uint32_t mem_0092C4AC;
+extern uint32_t mem_0092A23C;
+
+// @name Unknown::paintNonClientOffscreen
+// @class Unknown
+// @summary Paints the non-client frame and optional 3D edge borders into an offscreen compatible bitmap and blits it to the window DC.
+// @field Unknown +0x20 HWND hwnd
+// @field Unknown +0x94 uint8_t field_0x94
+// @field Unknown +0x100 HBRUSH field_0x100
+// @field Unknown +0x104 uint32_t field_0x104
+void fn_00456E40(void* self) {
+    using GetClientRectFn = BOOL (*)(HWND, RECT*);
+    using GetWindowRectFn = BOOL (*)(HWND, RECT*);
+    using OffsetRectFn = BOOL (*)(RECT*, int, int);
+    using CreateCompatibleDCFn = HDC (*)(HDC);
+    using CreateCompatibleBitmapFn = HBITMAP (*)(HDC, int, int);
+    using FillRectFn = int (*)(HDC, const RECT*, HBRUSH);
+    using BitBltFn = BOOL (*)(HDC, int, int, int, int, HDC, int, int, uint32_t);
+    using ReleaseDCFn = int (*)(HWND, HDC);
+
+    auto getClientRect = reinterpret_cast<GetClientRectFn>(static_cast<uintptr_t>(mem_0092566C));
+    auto getWindowRect = reinterpret_cast<GetWindowRectFn>(static_cast<uintptr_t>(mem_00925690));
+    auto offsetRect = reinterpret_cast<OffsetRectFn>(static_cast<uintptr_t>(mem_0092564C));
+    auto createCompatibleDC = reinterpret_cast<CreateCompatibleDCFn>(static_cast<uintptr_t>(mem_009240AC));
+    auto createCompatibleBitmap = reinterpret_cast<CreateCompatibleBitmapFn>(static_cast<uintptr_t>(mem_0092408C));
+    auto fillRect = reinterpret_cast<FillRectFn>(static_cast<uintptr_t>(mem_00925648));
+    auto bitBlt = reinterpret_cast<BitBltFn>(static_cast<uintptr_t>(mem_009240F8));
+    auto releaseDC = reinterpret_cast<ReleaseDCFn>(static_cast<uintptr_t>(mem_00925620));
+
+    uint32_t winDcObj[2] = {0, 0};
+    ext_006A652C(winDcObj, self);
+
+    HWND hwnd = lift_field<HWND>(self, 0x20);
+    RECT clientRc{};
+    getClientRect(hwnd, &clientRc);
+    ext_006A67CC(self, &clientRc);
+
+    RECT winRc{};
+    getWindowRect(hwnd, &winRc);
+    offsetRect(&clientRc, -winRc.left, -winRc.top);
+    offsetRect(&winRc, -winRc.left, -winRc.top);
+
+    uint32_t memDcObj[2] = {0, 0};
+    ext_006A61A2(memDcObj);
+
+    HDC winDc = reinterpret_cast<HDC>(static_cast<uintptr_t>(winDcObj[1]));
+    HDC memDc = createCompatibleDC(winDc);
+    ext_006A6190(memDcObj, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(memDc)));
+
+    uint32_t bmpObj[2] = {mem_0092C4AC, 0};
+    HBITMAP hBmp = createCompatibleBitmap(winDc, winRc.right - winRc.left, winRc.bottom - winRc.top);
+    ext_006A5FFE(bmpObj, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(hBmp)));
+
+    uint32_t oldBmp = ext_006A6196(memDcObj[1], bmpObj[1]);
+
+    RECT fillRc = winRc;
+    auto** vtable = *reinterpret_cast<void***>(self);
+    using Vfunc150Fn = void (*)(void*, void*, RECT*);
+    reinterpret_cast<Vfunc150Fn>(vtable[0x150 / 4])(self, memDcObj, &fillRc);
+
+    HBRUSH hBrush = lift_field<HBRUSH>(self, 0x100);
+    fillRect(reinterpret_cast<HDC>(static_cast<uintptr_t>(memDcObj[1])), &fillRc, hBrush);
+
+    if ((lift_field<uint8_t>(self, 0x94) & 0x10) != 0) {
+        for (int i = 0; i < 4; ++i) {
+            RECT edgeRc{};
+            uint32_t hitCode = ext_00455D40(self, i, &edgeRc);
+            if (ext_00456510(self, winRc, hitCode) != 0) {
+                uint32_t color = lift_field<uint32_t>(self, 0x104);
+                ext_006A61C6(memDcObj, &edgeRc, color, color);
+            }
+        }
+    }
+
+    using Vfunc194Fn = void (*)(void*, void*, RECT);
+    reinterpret_cast<Vfunc194Fn>(vtable[0x194 / 4])(self, memDcObj, clientRc);
+
+    ext_006A67C6(winDcObj, &winRc);
+    ext_006A67C0(winDcObj, &clientRc);
+
+    bitBlt(winDc, 0, 0, winRc.right - winRc.left, winRc.bottom - winRc.top,
+           reinterpret_cast<HDC>(static_cast<uintptr_t>(memDcObj[1])), 0, 0, 0x00CC0020);
+
+    releaseDC(hwnd, winDc);
+
+    uint32_t oldBmpHandle = oldBmp ? *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(oldBmp) + 4) : 0;
+    ext_006A6196(memDcObj[1], oldBmpHandle);
+
+    ext_006A5FF2(bmpObj);
+    ext_006A6748(memDcObj);
+    bmpObj[0] = mem_0092A23C;
+    ext_006A5FF2(bmpObj);
+    ext_006A619C(memDcObj);
+    ext_006A6526(winDcObj);
+}
+} // namespace lift_00456E40
