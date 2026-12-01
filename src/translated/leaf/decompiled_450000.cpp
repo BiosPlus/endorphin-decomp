@@ -7407,3 +7407,35 @@ void __thiscall fn_00452120(void* self) {
     ext_0044DD70(self, base + 0x96C, 0);
 }
 } // namespace lift_00452120
+
+// [0x00452E20] (113 bytes)
+namespace lift_00452E20 {
+extern uint32_t mem_00925694; // USER32!SendMessageA IAT slot
+extern void __thiscall ext_00451BE0(void* self, uint8_t flag);
+extern void __thiscall ext_00452120(void* self);
+extern void __thiscall ext_00452830(void* self);
+
+// @name refreshListBoxesPreservingSelection
+// @summary Saves the current selection of two list boxes (+0x5b8 and +0x61c), refreshes and repopulates them, restores their selections, and updates control enable states.
+// @field Unknown +0x5b8 uint32_t field_0x5b8
+// @field Unknown +0x61c uint32_t field_0x61c
+void __thiscall fn_00452E20(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+    auto sendMessage = reinterpret_cast<uint32_t(__stdcall*)(uint32_t, uint32_t, uint32_t, uint32_t)>(
+        static_cast<uintptr_t>(mem_00925694));
+
+    uint32_t hwnd5b8 = lift_field<uint32_t>(base, 0x5b8);
+    uint32_t sel1 = sendMessage(hwnd5b8, 0x188, 0, 0); // LB_GETCURSEL
+
+    uint32_t hwnd61c = lift_field<uint32_t>(base, 0x61c);
+    uint32_t sel2 = sendMessage(hwnd61c, 0x188, 0, 0); // LB_GETCURSEL
+
+    ext_00451BE0(self, 0);
+    ext_00452120(self);
+
+    sendMessage(lift_field<uint32_t>(base, 0x5b8), 0x186, sel1, 0); // LB_SETCURSEL
+    sendMessage(lift_field<uint32_t>(base, 0x61c), 0x186, sel2, 0); // LB_SETCURSEL
+
+    ext_00452830(self);
+}
+} // namespace lift_00452E20
