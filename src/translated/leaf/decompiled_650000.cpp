@@ -8771,3 +8771,64 @@ void __thiscall fn_0065B6A0(void* self, void* node_arg) {
     }
 }
 } // namespace lift_0065B6A0
+
+// [0x0065BA80]
+namespace lift_0065BA80 {
+void* __cdecl ext_007CCD10(void* a, int32_t count, uint32_t value);
+void __cdecl ext_007CD580(void* a, void* b);
+void __cdecl ext_007C8A70(void* a, uint32_t value);
+void __thiscall ext_0046A510(void* self, void* node);
+void __thiscall ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+void __thiscall ext_0065B6A0(void* self, void* src);
+extern void (__cdecl *mem_00925134)(void);
+
+// @name Unknown::rebuildIndexFromRange_0065BA80
+// @class Unknown
+// @summary Resets a tree at +0x28 and a vector at +0x18, allocates a buffer sized from src's 28-byte entry range, updates owner-side tables, then calls the entry-index rebuild helper on src.
+// @field Unknown +0x00 void* obj_ptr
+// @field Unknown +0x04 void* owner_ptr
+// @field Unknown +0x1c int32_t* vec_first
+// @field Unknown +0x20 int32_t* vec_last
+// @field Unknown +0x2c void** tree_head
+// @field Unknown +0x30 uint32_t tree_size
+// @field Unknown +0x34 void* buf_34
+void __thiscall fn_0065BA80(void* self, void* src) {
+    char* base = (char*)self;
+    char* s = (char*)src;
+
+    // Entry count from src range [+0x54, +0x58), 28-byte elements; 0 if begin is null.
+    int32_t n = 0;
+    if (*(uint32_t*)(s + 0x54) != 0) {
+        int32_t diff = (int32_t)(*(uint32_t*)(s + 0x58) - *(uint32_t*)(s + 0x54));
+        n = diff / 28;
+    }
+    void* owner = *(void**)(base + 0x04);
+    void* buf = ext_007CCD10(*(void**)((char*)owner + 0x10), n + 1, 1000);
+    *(void**)(base + 0x34) = buf;
+
+    // Reset tree at base+0x28 (head pointer at +0x2c, size at +0x30).
+    void** hdr = *(void***)(base + 0x2c);
+    ext_0046A510(base + 0x28, hdr[1]);
+    hdr = *(void***)(base + 0x2c);
+    hdr[1] = hdr;
+    *(uint32_t*)(base + 0x30) = 0;
+    hdr[0] = hdr;
+    hdr = *(void***)(base + 0x2c);
+    hdr[2] = hdr;
+
+    // Vector at base+0x18: first at +0x1c, last at +0x20.
+    if (*(uint32_t*)(base + 0x1c) > *(uint32_t*)(base + 0x20)) mem_00925134();
+    if (*(uint32_t*)(base + 0x1c) > *(uint32_t*)(base + 0x20)) mem_00925134();
+    void* out[2];
+    ext_00596660(base + 0x18, (void**)out, base + 0x18,
+                 *(int32_t**)(base + 0x1c), base + 0x18, *(int32_t**)(base + 0x20));
+
+    owner = *(void**)(base + 0x04);
+    ext_007CD580(*(void**)(*(char**)base + 0x40), *(void**)((char*)owner + 0x10));
+
+    owner = *(void**)(base + 0x04);
+    ext_007C8A70(*(void**)((char*)owner + 0x10), 0x00493D90u);
+
+    ext_0065B6A0(base, src);
+}
+} // namespace lift_0065BA80
