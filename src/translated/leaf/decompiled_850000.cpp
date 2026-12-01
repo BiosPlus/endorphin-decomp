@@ -6479,3 +6479,105 @@ int32_t sub_0085EA10(const char* line) {
     return 0;
 }
 } // namespace lift_0085EA10
+
+// [0x0085E770]
+namespace lift_0085E770 {
+// @name ParseConfigFile
+// @summary Opens and parses an INI-style configuration file line by line, tracking line numbers and sections, and dispatching key=value pairs.
+
+uint32_t ext_0085E1F0(const char* str);
+int ext_0085DA90(const char* filename);
+int ext_0081743A(const char* filename, int32_t* out_handle);
+int ext_0081D9A4(int32_t handle, char* buf, int32_t count);
+void ext_0085E3A0(char* str);
+char* ext_0085E030(char* dst, const char* src);
+char* ext_0085E9E0(char* dst, const char* src);
+int32_t ext_0085EA10(const char* line);
+void ext_00843D46(int32_t handle);
+
+extern uint32_t mem_00AB98EC;
+extern uint32_t mem_00ABB25C;
+extern char mem_00ABAE50[];
+extern uint32_t mem_00ABAE54;
+extern const char mem_00AC02D8[];
+extern const uint32_t mem_00AC02DC;
+extern const char mem_00AC02E8[];
+
+int32_t sub_0085E770(const char* filename) {
+    if (ext_0085E1F0(filename) == 0) {
+        return 0;
+    }
+
+    int line_ending_mode = ext_0085DA90(filename);
+    int32_t handle = 0;
+    if (ext_0081743A(filename, &handle) == 0) {
+        mem_00AB98EC = 0x14;
+        return 1;
+    }
+
+    int32_t line_idx = 0;
+    char ch = 0;
+    char line[0x10c] = {};
+    char section[0x10c] = {};
+    char full_key[0x200] = {};
+
+    mem_00ABB25C = 1;
+
+    while (ext_0081D9A4(handle, &ch, 1) != 0) {
+        if (ch != '\n' && ch != '\r') {
+            if (static_cast<uint8_t>(ch) < 0x20) {
+                ch = ' ';
+            }
+            if (ext_0085E1F0(line) < 0x100) {
+                line[line_idx++] = ch;
+                line[line_idx] = '\0';
+            }
+        } else {
+            ext_0085E3A0(line);
+            uint32_t len = ext_0085E1F0(line);
+            if (static_cast<int32_t>(len) < 0x400) {
+                ext_0085E030(mem_00ABAE50, line);
+            } else {
+                ext_0085E030(mem_00ABAE50, mem_00AC02D8);
+                mem_00ABAE54 = mem_00AC02DC;
+            }
+
+            if (len != 0) {
+                if (line[0] == '[' && line[len - 1] == ']') {
+                    line[0] = ' ';
+                    line[len - 1] = ' ';
+                    ext_0085E3A0(line);
+                    ext_0085E030(section, line);
+                } else {
+                    ext_0085E030(full_key, section);
+                    ext_0085E9E0(full_key, mem_00AC02E8);
+                    ext_0085E9E0(full_key, line);
+                    ext_0085EA10(full_key);
+                    if (mem_00AB98EC == 0x13) {
+                        break;
+                    }
+                }
+            }
+
+            line[0] = '\0';
+            line_idx = 0;
+        }
+
+        if (ch == '\n') {
+            if (line_ending_mode == 3) {
+                mem_00ABB25C++;
+            }
+            if (line_ending_mode == 1) {
+                mem_00ABB25C++;
+            }
+        } else if (ch == '\r') {
+            if (line_ending_mode == 2) {
+                mem_00ABB25C++;
+            }
+        }
+    }
+
+    ext_00843D46(handle);
+    return (mem_00AB98EC < 1) ? 1 : 0;
+}
+} // namespace lift_0085E770
