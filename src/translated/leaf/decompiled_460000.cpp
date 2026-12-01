@@ -8358,3 +8358,194 @@ int32_t fn_00464890(void* unused) {
     return 1;
 }
 } // namespace lift_00464890
+
+// [0x0046A020]
+namespace lift_0046A020 {
+// @name Unknown::resetMembers_0046A020
+// @class Unknown
+// @summary Sets the four base vtables, builds two temporary strings and a virtual-call message, then tears down and resets the owned subobjects at +0x14..+0x38, the range at +0x40 and the vector at +0x54..+0x58.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0c uint32_t field_0x0c
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x18 uint32_t field_0x18
+// @field Unknown +0x1c uint32_t field_0x1c
+// @field Unknown +0x20 uint32_t field_0x20
+// @field Unknown +0x24 uint32_t field_0x24
+// @field Unknown +0x28 uint32_t field_0x28
+// @field Unknown +0x2c uint32_t field_0x2c
+// @field Unknown +0x30 uint32_t field_0x30
+// @field Unknown +0x34 uint32_t field_0x34
+// @field Unknown +0x38 uint32_t field_0x38
+// @field Unknown +0x40 uint8_t[0x10] field_0x40
+// @field Unknown +0x54 uint32_t field_0x54
+// @field Unknown +0x58 uint32_t field_0x58
+// @field Unknown +0x5c uint32_t field_0x5c
+
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00925134;
+extern uint32_t mem_00AD7CD8;
+extern uint32_t mem_00ADF358;
+
+void* ext_006690D0();
+uint32_t __thiscall ext_00669AD0(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+void __thiscall ext_0065C640(void* self);
+void __thiscall ext_0065C650(void* self);
+void* ext_004A2410();
+void __thiscall ext_00469FD0(void* self);
+void ext_006A5C5C(uint32_t ptr);
+void __thiscall ext_006246B0(void* self);
+void __thiscall ext_00666360(void* self);
+void __fastcall ext_004AEB60(void* self);
+
+static inline void* to_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+static inline uint32_t to_u32(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+// Reads the vtable pointer at obj[0] and returns the function stored at byte offset byte_off.
+static void* vtable_entry(void* obj, uint32_t byte_off) {
+    uint32_t vt = *static_cast<uint32_t*>(obj);
+    return to_ptr(*static_cast<uint32_t*>(to_ptr(vt + byte_off)));
+}
+
+// Virtual call with no extra arguments.
+static void vcall0(void* obj, uint32_t byte_off) {
+    reinterpret_cast<void(__thiscall*)(void*)>(vtable_entry(obj, byte_off))(obj);
+}
+
+// Virtual deleting-destructor call (flag 1) on a non-null object.
+static void release_if(uint32_t p, uint32_t byte_off) {
+    if (p != 0) {
+        void* obj = to_ptr(p);
+        reinterpret_cast<void(__thiscall*)(void*, uint32_t)>(vtable_entry(obj, byte_off))(obj, 1u);
+    }
+}
+
+static void invalid_parameter() {
+    reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+}
+
+// MSVCP80 std::string(const char*) through its import slot.
+static void str_ctor(void* obj, uint32_t lit) {
+    reinterpret_cast<void(__thiscall*)(void*, const char*)>(mem_00924FE4)(
+        obj, reinterpret_cast<const char*>(to_ptr(lit)));
+}
+
+// MSVCP80 ~std::string through its import slot.
+static void str_dtor(void* obj) {
+    reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4)(obj);
+}
+
+void __thiscall fn_0046A020(void* self) {
+    uint8_t* esi = static_cast<uint8_t*>(self);
+
+    lift_field<uint32_t>(esi, 0x00) = 0x0093A5E4u;
+    lift_field<uint32_t>(esi, 0x04) = 0x0093A5DCu;
+    lift_field<uint32_t>(esi, 0x08) = 0x0093A5D4u;
+    lift_field<uint32_t>(esi, 0x0C) = 0x0093A5CCu;
+
+    uint8_t str_a[0x1c];
+    uint8_t str_b[0x1c];
+    uint8_t str_c[0x1c];
+
+    str_ctor(str_a, 0x0093A578u);
+    str_ctor(str_b, 0x0093A568u);
+
+    void* obj20 = to_ptr(lift_field<uint32_t>(esi, 0x20));
+    void* s1 = ext_006690D0();
+    (void)ext_00669AD0(s1, to_u32(str_c), to_u32(str_b), to_u32(str_a));
+
+    const char* cs = reinterpret_cast<const char*(__thiscall*)(void*)>(mem_00924FF0)(str_c);
+    reinterpret_cast<void(__thiscall*)(void*, const char*, uint32_t)>(vtable_entry(obj20, 0x24))(
+        obj20, cs, 1u);
+
+    str_dtor(str_c);
+    str_dtor(str_b);
+    str_dtor(str_a);
+
+    uint32_t p14 = lift_field<uint32_t>(esi, 0x14);
+    if (p14 != 0) {
+        uint32_t p30 = lift_field<uint32_t>(static_cast<uint8_t*>(to_ptr(p14)), 0x30);
+        if (p30 != 0) {
+            void* obj30 = to_ptr(p30);
+            void* lock = reinterpret_cast<void*(__thiscall*)(void*)>(vtable_entry(obj30, 0x1d8))(obj30);
+            ext_0065C640(lock);
+
+            uint32_t begin = lift_field<uint32_t>(esi, 0x54);
+            uint32_t end = lift_field<uint32_t>(esi, 0x58);
+            if (begin > end) {
+                invalid_parameter();
+            }
+            for (uint32_t p = begin; p != end; p += 4) {
+                if (p >= end) {
+                    invalid_parameter();
+                }
+                uint32_t item = *static_cast<uint32_t*>(to_ptr(p));
+                if (item != 0) {
+                    vcall0(to_ptr(item), 0x0C);
+                }
+            }
+            ext_0065C650(lock);
+        }
+    }
+
+    void* s2 = ext_004A2410();
+    vcall0(s2, 0x0C);
+
+    uint32_t old18 = lift_field<uint32_t>(esi, 0x18);
+    lift_field<uint32_t>(esi, 0x18) = 0;
+    ext_00469FD0(esi);
+    uint32_t cur18 = lift_field<uint32_t>(esi, 0x18);
+    if (old18 != cur18) {
+        release_if(cur18, 0x00);
+    }
+    lift_field<uint32_t>(esi, 0x18) = old18;
+
+    mem_00AD7CD8 = 0;
+    mem_00ADF358 = 0;
+
+    uint32_t p54 = lift_field<uint32_t>(esi, 0x54);
+    if (p54 != 0) {
+        ext_006A5C5C(p54);
+    }
+    lift_field<uint32_t>(esi, 0x54) = 0;
+    lift_field<uint32_t>(esi, 0x58) = 0;
+    lift_field<uint32_t>(esi, 0x5C) = 0;
+
+    ext_006246B0(esi + 0x40);
+
+    uint32_t p38 = lift_field<uint32_t>(esi, 0x38);
+    if (p38 != 0) {
+        ext_00666360(to_ptr(p38));
+        ext_006A5C5C(p38);
+    }
+
+    release_if(lift_field<uint32_t>(esi, 0x34), 0x00);
+
+    uint32_t p30 = lift_field<uint32_t>(esi, 0x30);
+    if (p30 != 0) {
+        ext_004AEB60(to_ptr(p30));
+        ext_006A5C5C(p30);
+    }
+
+    release_if(lift_field<uint32_t>(esi, 0x2C), 0x04);
+
+    uint32_t p28 = lift_field<uint32_t>(esi, 0x28);
+    if (p28 != 0) {
+        release_if(p28 + 0x10, 0x00);
+    }
+
+    release_if(lift_field<uint32_t>(esi, 0x24), 0x00);
+    release_if(lift_field<uint32_t>(esi, 0x20), 0x00);
+    release_if(lift_field<uint32_t>(esi, 0x1C), 0x00);
+    release_if(lift_field<uint32_t>(esi, 0x18), 0x00);
+    release_if(lift_field<uint32_t>(esi, 0x14), 0x00);
+}
+} // namespace lift_0046A020
