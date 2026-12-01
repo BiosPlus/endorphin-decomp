@@ -10,12 +10,17 @@ namespace lifted_layout {
 struct DeflateState_Fields {
     // +0x0   void*                    strm  (evidence: 0x007C22B0)
     // +0x24  uint32_t                 w_size  (evidence: 0x007C22B0)
-    // +0x30  uint8_t*                 window  (evidence: 0x007C22B0)
-    // +0x34  uint32_t                 window_size  (evidence: 0x007C22B0)
+    // +0x30  uint8_t                  field_0x30  (evidence: 0x007BD870) // CONFLICT: multiple definitions at +0x30
+    // +0x30  uint8_t*                 window  (evidence: 0x007C22B0) // CONFLICT: multiple definitions at +0x30
+    // +0x34  uint32_t                 field_0x34  (evidence: 0x007BD870) // CONFLICT: multiple definitions at +0x34
+    // +0x34  uint32_t                 window_size  (evidence: 0x007C22B0) // CONFLICT: multiple definitions at +0x34
     // +0x38  uint16_t*                prev  (evidence: 0x007C22B0)
-    // +0x3C  uint16_t*                head  (evidence: 0x007C22B0)
-    // +0x40  uint32_t                 ins_h  (evidence: 0x007C22B0)
+    // +0x3C  uint32_t                 field_0x3c  (evidence: 0x007BD870) // CONFLICT: multiple definitions at +0x3C
+    // +0x3C  uint16_t*                head  (evidence: 0x007C22B0) // CONFLICT: multiple definitions at +0x3C
+    // +0x40  uint32_t                 field_0x40  (evidence: 0x007BD870) // CONFLICT: multiple definitions at +0x40
+    // +0x40  uint32_t                 ins_h  (evidence: 0x007C22B0) // CONFLICT: multiple definitions at +0x40
     // +0x44  uint32_t                 hash_size  (evidence: 0x007C22B0)
+    // +0x48  uint32_t                 field_0x48  (evidence: 0x007BD870)
     // +0x4C  uint32_t                 hash_mask  (evidence: 0x007C22B0)
     // +0x50  uint32_t                 hash_shift  (evidence: 0x007C22B0)
     // +0x54  uint32_t                 block_start  (evidence: 0x007C22B0)

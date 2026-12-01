@@ -8,7 +8,7 @@
 // Recovered field layout for Stream:
 namespace lifted_layout {
 struct Stream_Fields {
-    // +0x0   uint32_t                 field_0x00  (evidence: 0x0079B750, 0x00859E00) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x0079B750, 0x007BD870, 0x00859E00) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    field_0x00  (evidence: 0x0085BF70) // CONFLICT: multiple definitions at +0x0
     // +0x0   void**                   vtable  (evidence: 0x0078BF70) // CONFLICT: multiple definitions at +0x0
     // +0x4   uint32_t                 size  (evidence: 0x00859E00)
@@ -33,16 +33,19 @@ struct Stream_Fields {
     // +0x184 uint32_t                 field_0x184  (evidence: 0x0079B850)
     // +0x19C uint32_t(*)(void*)       preFlushCallback  (evidence: 0x007AF3A0)
     // +0x1CC void*                    field_0x1CC  (evidence: 0x007BCBC0) // CONFLICT: multiple definitions at +0x1CC
+    // +0x1CC void*                    field_0x1cc  (evidence: 0x007BD870) // CONFLICT: multiple definitions at +0x1CC
     // +0x1CC void*                    state  (evidence: 0x007BD910) // CONFLICT: multiple definitions at +0x1CC
-    // +0x1D8 uint32_t                 field_0x1d8  (evidence: 0x0079B850)
+    // +0x1D8 uint32_t                 field_0x1d8  (evidence: 0x0079B850, 0x007BD870)
     // +0x1DC int32_t                  bufferCapacity  (evidence: 0x007BF390) // CONFLICT: multiple definitions at +0x1DC
     // +0x1DC int32_t                  field_0x1DC  (evidence: 0x007BCBC0) // CONFLICT: multiple definitions at +0x1DC
+    // +0x1DC uint32_t                 field_0x1dc  (evidence: 0x007BD870) // CONFLICT: multiple definitions at +0x1DC
     // +0x1E0 uint8_t*                 field_0x1E0  (evidence: 0x007BCBC0) // CONFLICT: multiple definitions at +0x1E0
     // +0x1E0 uint32_t                 field_0x1e0  (evidence: 0x0079B850) // CONFLICT: multiple definitions at +0x1E0
     // +0x1E0 uint8_t*                 writePtr  (evidence: 0x007BF390) // CONFLICT: multiple definitions at +0x1E0
     // +0x1E4 int32_t                  bufferPos  (evidence: 0x007BF390) // CONFLICT: multiple definitions at +0x1E4
     // +0x1E4 int32_t                  field_0x1E4  (evidence: 0x007BCBC0) // CONFLICT: multiple definitions at +0x1E4
     // +0x1E4 int32_t                  field_0x1e4  (evidence: 0x0079B850) // CONFLICT: multiple definitions at +0x1E4
+    // +0x1E4 uint32_t                 field_0x1e4  (evidence: 0x007BD870) // CONFLICT: multiple definitions at +0x1E4
     // +0x1F8 uint32_t                 field_0x1f8  (evidence: 0x0079B750)
     // +0x200 void*                    field_0x200  (evidence: 0x0079B750)
     // +0x204 void*                    field_0x204  (evidence: 0x0079B750)

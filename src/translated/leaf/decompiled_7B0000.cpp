@@ -9022,3 +9022,49 @@ extern uint32_t fn_007BD7D0(void* a1, uint32_t a2, uint32_t a3) {
     }
 }
 } // namespace lift_007BD7D0
+
+// [0x007BD870]
+namespace lift_007BD870 {
+int32_t ext_007C1B00(void* strm_ptr, int32_t flush);
+    uint32_t ext_0079B850(void* a1);
+    void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
+
+// @name finishDeflateStream
+// @summary Finishes zlib deflate compression on a stream, flushing output buffers and reporting errors on failure.
+// @field Stream +0x00 uint32_t field_0x00
+// @field Stream +0x1cc void* field_0x1cc
+// @field Stream +0x1d8 uint32_t field_0x1d8
+// @field Stream +0x1dc uint32_t field_0x1dc
+// @field Stream +0x1e4 uint32_t field_0x1e4
+// @field DeflateState +0x30 uint8_t field_0x30
+// @field DeflateState +0x34 uint32_t field_0x34
+// @field DeflateState +0x3c uint32_t field_0x3c
+// @field DeflateState +0x40 uint32_t field_0x40
+// @field DeflateState +0x48 uint32_t field_0x48
+extern int32_t fn_007BD870(void* stream) {
+    void* state = lift_field<void*>(stream, 0x1cc);
+    void* zstrm = static_cast<uint8_t*>(state) + 0x30;
+    lift_field<uint32_t>(state, 0x34) = 0;
+
+    int32_t ret = ext_007C1B00(zstrm, 4);
+    while (ret >= 0 && ret <= 1) {
+        uint32_t avail_out = lift_field<uint32_t>(state, 0x40);
+        uint32_t buf_size = lift_field<uint32_t>(stream, 0x1dc);
+        if (avail_out != buf_size) {
+            lift_field<uint32_t>(stream, 0x1e4) = buf_size - avail_out;
+            ext_0079B850(stream);
+            lift_field<uint32_t>(state, 0x3c) = lift_field<uint32_t>(stream, 0x1d8);
+            lift_field<uint32_t>(state, 0x40) = lift_field<uint32_t>(stream, 0x1dc);
+        }
+        if (ret == 1) {
+            return 1;
+        }
+        ret = ext_007C1B00(zstrm, 4);
+    }
+
+    uint32_t msg = lift_field<uint32_t>(state, 0x48);
+    uint32_t stream_id = lift_field<uint32_t>(stream, 0x0);
+    ext_0079B140(0x00999bb8, 0x00ab2254, stream_id, msg);
+    return 0;
+}
+} // namespace lift_007BD870
