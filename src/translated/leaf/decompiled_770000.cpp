@@ -2524,3 +2524,40 @@ extern void __thiscall fn_00771C10(void* self) {
     (void)&helper_00771CB0;
 }
 } // namespace lift_00771C10
+
+// [0x00779200] sub_00779200 (128 bytes)
+namespace lift_00779200 {
+extern void ext_007275F0(void* self, const void* str);
+extern void ext_007279A0(void* self, const void* str);
+extern void ext_007283B0(void* self);
+extern void ext_00727C80(void* self, int32_t val);
+
+// String constants referenced by the original asm.
+extern const char mem_00AA8E24[];
+extern const char mem_00AABA0C[];
+extern const char mem_00AAEB08[];
+extern const char mem_00AAE104[];
+
+// @name Unknown::emitRecordsWithInt_00779200
+// @class Unknown
+// @summary Emits two string-record pairs and one int32 record (value 0x7C) through the subobject at this+0xAC+4, each followed by a conditional refresh; returns true.
+// @field Unknown +0xAC void* subobject
+bool fn_00779200(void* self, uint32_t /*stack_arg_popped_by_callee*/) {
+    void* target = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    ext_007275F0(target, mem_00AA8E24);
+    ext_007279A0(target, mem_00AABA0C);
+    ext_007283B0(target);
+
+    target = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    ext_007275F0(target, mem_00AAEB08);
+    ext_007279A0(target, mem_00AABA0C);
+    ext_007283B0(target);
+
+    target = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    ext_007275F0(target, mem_00AAE104);
+    ext_00727C80(target, 0x7C);
+    ext_007283B0(target);
+
+    return true;
+}
+} // namespace lift_00779200
