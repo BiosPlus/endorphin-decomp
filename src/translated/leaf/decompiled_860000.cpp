@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <bit>
 #include <cpuid.h>
+#include <cstring>
 
 // [0x0086086B] sub_0086086B (5 bytes)
 // @name sub_0086086B
@@ -4777,3 +4778,103 @@ void fn_008656E0(uint8_t* data, uint32_t len) {
     }
 }
 } // namespace lift_008656E0
+
+// [0x008659D0]
+namespace lift_008659D0 {
+// @name decryptCbcWithCiphertextStealing
+// @summary Decrypts a buffer in CBC mode with ciphertext stealing using a 12-round block cipher.
+
+
+extern uint32_t mem_00AB98EC;
+extern void ext_008658B0(const uint8_t* src, const uint8_t* alt);
+extern void* ext_00865C00(void* pair, void* table);
+
+void fn_008659D0(uint8_t* buf, uint32_t len) {
+    uint32_t numBlocks = (len + 7) >> 3;
+    uint32_t rem = len & 7;
+    if (rem == 0) {
+        rem = 8;
+    }
+
+    uint32_t prev[2] = {0, 0};
+    uint32_t saved[2] = {0, 0};
+    uint32_t tmp[2] = {0, 0};
+    uint32_t table[26] = {};
+
+    if (numBlocks > 1) {
+        uint32_t limit = numBlocks - 2;
+        if (limit != 0) {
+            for (uint32_t i = 0; i < limit; ++i) {
+                std::memcpy(saved, buf, 8);
+                if (i == 0) {
+                    ext_008658B0(buf, reinterpret_cast<const uint8_t*>(tmp));
+                    if (mem_00AB98EC != 0) {
+                        return;
+                    }
+                    table[0] = tmp[0];
+                    for (uint32_t j = 0; j < 25; ++j) {
+                        table[j + 1] = table[j] + tmp[1];
+                        uint8_t shift = static_cast<uint8_t>(table[j] & 0x1F);
+                        table[1] ^= std::rotr(tmp[0], shift);
+                    }
+                } else {
+                    ext_00865C00(buf, table);
+                }
+
+                uint32_t blk[2];
+                std::memcpy(blk, buf, 8);
+                blk[0] ^= prev[0];
+                blk[1] ^= prev[1];
+                std::memcpy(buf, blk, 8);
+
+                buf += 8;
+                prev[0] = saved[0];
+                prev[1] = saved[1];
+            }
+        }
+    }
+
+    prev[0] = 0;
+    prev[1] = 0;
+    if (rem != 0) {
+        std::memcpy(prev, buf + 8, rem);
+    }
+
+    if (numBlocks == 1 || numBlocks == 2) {
+        ext_008658B0(buf, nullptr);
+        if (mem_00AB98EC != 0) {
+            return;
+        }
+    } else {
+        ext_00865C00(buf, table);
+    }
+
+    if (numBlocks > 1) {
+        uint32_t blk[2];
+        std::memcpy(blk, buf, 8);
+        prev[0] ^= blk[0];
+        prev[1] ^= blk[1];
+
+        const uint8_t* prevBytes = reinterpret_cast<const uint8_t*>(prev);
+        for (uint32_t i = 0; i < rem; ++i) {
+            buf[i] = buf[i + 8];
+            buf[i + 8] = prevBytes[i];
+        }
+
+        if (numBlocks == 2) {
+            ext_008658B0(buf, nullptr);
+            if (mem_00AB98EC != 0) {
+                return;
+            }
+        } else {
+            ext_00865C00(buf, table);
+        }
+    }
+
+    uint32_t blk[2];
+    std::memcpy(blk, buf, 8);
+    blk[0] ^= saved[0];
+    blk[1] ^= saved[1];
+    std::memcpy(buf, blk, 8);
+}
+} // namespace lift_008659D0
