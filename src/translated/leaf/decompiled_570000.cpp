@@ -11203,3 +11203,24 @@ void __thiscall sub_00575FB0(void* self, void* arg1, void* arg2) {
     }
 }
 } // namespace lift_00575FB0
+
+// [0x005764F0] (56 bytes)
+namespace lift_005764F0 {
+extern void ext_00574A30(void* obj, void* registry);
+extern void ext_00574AE0(void* self, void* child);
+extern void ext_00575400(void* self, void* arg1, void* arg2);
+extern void ext_00575FB0(void* self, void* arg1, void* arg2);
+
+// @name Container::addAndConfigureChild
+// @class Container
+// @summary If child is non-null, updates its string property from registry, attaches it if not rejected, and applies rotation and node transforms.
+void fn_005764F0(void* self, void* child, void* registry) {
+    if (!child) {
+        return;
+    }
+    ext_00574A30(child, registry);
+    ext_00574AE0(self, child);
+    ext_00575400(self, child, registry);
+    ext_00575FB0(self, child, registry);
+}
+} // namespace lift_005764F0
