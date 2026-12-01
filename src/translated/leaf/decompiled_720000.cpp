@@ -8323,3 +8323,35 @@ void __thiscall fn_00727400(void* self, void* basePrefix, void* suffix, void* ou
     }
 }
 } // namespace lift_00727400
+
+// [0x00726550]
+namespace lift_00726550 {
+extern void* ext_006BA0C0(void* out_str, void* base_str, const char* suffix);
+extern const char* ext_006E7460(void* self);
+extern void* ext_006FEE60(void* out_str, const char* base_path, const char* path);
+extern void* ext_006B9E60(void* self, void* src);
+extern void ext_006B9D70(void* self);
+
+extern char mem_00AA9444[];
+
+// @name resolveAndStoreRelativePath_00726550
+// @summary Appends a fixed suffix to the string at +0x18, computes a relative path against arg1, stores it in +0x148, and returns its C string.
+// @field Unknown +0x18 uint8_t field_0x18[0x4C]
+// @field Unknown +0x148 uint8_t field_0x148[0x4C]
+const char* fn_00726550(void* self, const char* path) {
+    alignas(8) uint8_t tmp1[0x4C];
+    alignas(8) uint8_t tmp2[0x4C];
+
+    void* base_obj = ext_006BA0C0(tmp1, reinterpret_cast<uint8_t*>(self) + 0x18, mem_00AA9444);
+    const char* base_cstr = ext_006E7460(base_obj);
+    void* rel_obj = ext_006FEE60(tmp2, base_cstr, path);
+
+    void* target_field = reinterpret_cast<uint8_t*>(self) + 0x148;
+    ext_006B9E60(target_field, rel_obj);
+
+    ext_006B9D70(tmp2);
+    ext_006B9D70(tmp1);
+
+    return ext_006E7460(target_field);
+}
+} // namespace lift_00726550
