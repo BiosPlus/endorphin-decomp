@@ -9110,3 +9110,124 @@ void fn_004817E0(void*** out, void** first, void** last, void* ctx) {
     out[1] = Q;
 }
 } // namespace lift_004817E0
+
+// [0x00483B10] sub_00483B10 (522 bytes)
+namespace lift_00483B10 {
+// Callees (direct calls; signatures follow the CALLEES list and the asm call conventions).
+extern int32_t ext_00594000(void);
+extern void __thiscall ext_00587920(void* self, void* child, uint8_t addToList);
+extern void __thiscall ext_00587180(void* self, void* arg);
+extern void __thiscall ext_0041A920(void* self, uint32_t valuePtr);
+extern void ext_00483750(void* srcVec, void* self);
+extern void* __thiscall ext_00494000(void* self, uint32_t a1, uint32_t a2, uint32_t a3);
+extern void __thiscall ext_004B07E0(void* self, const void* a1, uint32_t a2, uint32_t a3, void* a4, uint32_t a5);
+extern int32_t __thiscall ext_005963F0(void* self);
+extern int32_t __thiscall ext_005940C0(void* self);
+extern void* __thiscall ext_00403560(void* self, const void* src);
+extern void ext_006A6DD2(void* exc, const void* info);
+extern int32_t __thiscall ext_00598D10(void* self);
+extern int32_t __thiscall ext_005940D0(void* self);
+extern uint32_t __thiscall ext_005314C0(void* self);
+extern void __thiscall ext_00436F30(void* self);
+
+// MSVCP80 std::string(const char*) constructor, reached through its IAT slot.
+extern int mem_00924FE4;
+using StrCtorFn = void*(__thiscall*)(void* self, const char* s);
+
+// Calls the vtable slot at byte offset `slot_off` of obj (thiscall, no args).
+static void call_vslot_void(void* obj, size_t slot_off) {
+    void** vt = *reinterpret_cast<void***>(obj);
+    reinterpret_cast<void(__thiscall*)(void*)>(vt[slot_off / sizeof(void*)])(obj);
+}
+
+// Builds a std::string from `msg`, stores `code` in the exception object, constructs
+// the StringExceptionWithMember and throws it through the CRT thunk.
+static void raise_string_exception(const char* msg, uint8_t code) {
+    alignas(4) uint8_t strObj[28];
+    alignas(4) uint8_t excObj[0x34];
+    auto ctor = *reinterpret_cast<StrCtorFn*>(&mem_00924FE4);
+    void* str = ctor(strObj, msg);
+    excObj[0x30] = code;
+    ext_00403560(excObj, str);
+    ext_006A6DD2(excObj, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D47A4u)));
+}
+
+// @name Unknown::buildDwordSetsAndValidateCounts_00483B10
+// @class Unknown
+// @summary Fetches the global context, runs the node-add/dispatch helpers on it, builds two dword vectors (one from the other), then validates the counts reported by the context and by the +0x3B0 subobject, throwing a string exception on each violated invariant before releasing the scratch vectors.
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0x30 void* field_0x30
+// @field Unknown +0x3B0 void* field_0x3b0
+// @field Unknown +0xF8 void* field_0xf8
+void __thiscall fn_00483B10(void* self, void* arg) {
+    if (arg == nullptr) {
+        return;
+    }
+
+    void* ctx = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_00594000())));
+
+    // Scratch dword vectors and slots (frame locals in the original).
+    uint32_t vecA[3] = {0, 0, 0};
+    uint32_t vecB[3] = {0, 0, 0};
+    uint32_t objC[3] = {0, 0, 0};
+    uint8_t scratch38[12] = {};
+    uint32_t scratch20[3] = {0, 0, 0};
+    uint32_t scratch10[3] = {0, 0, 0};
+    uint32_t zeroSlot = 0;
+
+    ext_00587920(ctx, arg, 1);
+    ext_00587180(ctx, arg);
+    ext_0041A920(vecA, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&zeroSlot)));
+
+    call_vslot_void(self, 0x00);
+
+    vecB[1] = 0;
+    vecB[2] = 0;
+    *reinterpret_cast<uint8_t*>(&zeroSlot) = 1;
+    ext_00483750(vecA, vecB);
+
+    ext_00494000(objC, 0xFFFFFFFFu, 0, 0);
+    ext_00494000(vecB, 0xFFFFFFFFu, 0, 0);
+
+    ext_004B07E0(reinterpret_cast<uint8_t*>(self) + 0x08,
+                 scratch38, 0, 0, scratch20,
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(scratch10)));
+
+    // First invariant: dispatch count from ctx vs. the value reported by ext_005940C0.
+    const int32_t sumA = ext_005963F0(ctx);
+    const int32_t limitA = ext_005940C0(ctx);
+    if (sumA > limitA) {
+        call_vslot_void(self, 0xF8);
+        raise_string_exception(reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0093C564u)), 2);
+    }
+
+    // Second invariant: the sum from ext_00598D10 vs. ext_005940D0.
+    const int32_t sumB = ext_00598D10(ctx);
+    const int32_t limitB = ext_005940D0(ctx);
+    if (sumB > limitB) {
+        call_vslot_void(self, 0xF8);
+        raise_string_exception(reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0093C534u)), 3);
+    }
+
+    // Third invariant: subobject chain self->+0x3B0->+0x30 queried through vtable slot 0xB4.
+    // Resolves the object at self->+0x3B0->+0x30 and queries its vtable slot 0xB4 (thiscall, no args).
+    void* sub30 = reinterpret_cast<void*>(static_cast<uintptr_t>(
+        lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x3B0))), 0x30)));
+    void** vt30 = *reinterpret_cast<void***>(sub30);
+    void* resolvedObj = reinterpret_cast<void*>(static_cast<uintptr_t>(
+        reinterpret_cast<uint32_t(__thiscall*)(void*)>(vt30[0xB4 / sizeof(void*)])(sub30)));
+
+    // The original issues the same chain again and discards the result.
+    void** vt30b = *reinterpret_cast<void***>(sub30);
+    (void)reinterpret_cast<uint32_t(__thiscall*)(void*)>(vt30b[0xB4 / sizeof(void*)])(sub30);
+
+    const int32_t resolved = static_cast<int32_t>(ext_005314C0(resolvedObj));
+    if (resolved > 0x11) {
+        call_vslot_void(self, 0xF8);
+        raise_string_exception(reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0093C508u)), 4);
+    }
+
+    ext_00436F30(vecB);
+    ext_00436F30(scratch38);
+}
+} // namespace lift_00483B10
