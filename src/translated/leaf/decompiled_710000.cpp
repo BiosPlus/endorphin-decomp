@@ -7553,3 +7553,228 @@ void fn_00716EF0(void* self, const void* quat) {
     ext_006C3F10(self, m);
 }
 } // namespace lift_00716EF0
+
+// [0x00716BA0] sub_00716BA0 (848 bytes)
+namespace lift_00716BA0 {
+// Known callee 0x006E3690: copyBlock128 (Copies a 128-byte (32 x DWORD) block from src to dst, word by word.)
+extern void ext_006E3690(void* dst, const void* src);
+// Known callee 0x00715C10: Matrix3d::extractScale (Extracts the 3-axis scale vector from a 3x3 double matrix, negating all components if the determinant is negative.)
+extern double* ext_00715C10(double* out, const uint8_t* mat);
+// Known callee 0x006C7DB0: matrixToEulerAnglesDeg (Extracts Euler angles (degrees) from the 3x3 block of a row-major 4x4 double matrix: rows 0-2 are orthonormalized, and the angles come from atan2/asin with gimbal-lock handling.)
+extern void ext_006C7DB0(void* out_raw, const void* mat_raw);
+// Known callee 0x006C4440: eulerVecDegreesToMatrix34 (Converts a 3-element X, Y, Z Euler angle vector in degrees into a 3x4 double rotation matrix)
+extern void ext_006C4440(void* out, const void* angles);
+// Known callee 0x006C3FB0: Mat44d::mulAffine (Multiplies two double 4x4 matrices (32-byte row stride) as out = b * a for the 3x3 block and row 3 (translation row), handling out==a aliasing; column 3 is not written.)
+extern void ext_006C3FB0(double* out, const double* a, const double* b);
+// Known callee 0x006C81A0: scaleMatrix3x3Rows (Scales the three 3-element rows (stride 0x20) of a double matrix by a 3-element double vector.)
+extern void* ext_006C81A0(void* dst, const void* src, const void* scale);
+// Known callee 0x006C3F10: copyPartialDwords_006C3F10 (Copies 0x78 bytes worth of selected 32-bit fields from src to dst, skipping gaps (cdecl, void return).)
+extern void ext_006C3F10(void* dst, const void* src);
+
+namespace {
+
+// Minimal x87 register stack used to replay the fld/fchs/fmul/fstp sequence exactly.
+struct X87 {
+    double s[8] = {};
+    int n = 0;
+
+    void fld(double v) { s[n++] = v; }
+    void fld_st0() { s[n] = s[n - 1]; ++n; }
+    void fchs() { s[n - 1] = -s[n - 1]; }
+    void mul_st1() { s[n - 1] *= s[n - 2]; }
+    void mul_m64(double m) { s[n - 1] *= m; }
+    double pop() { return s[--n]; }
+};
+
+inline double ld64(const uint8_t* p) { double v; std::memcpy(&v, p, 8); return v; }
+inline void st64(uint8_t* p, double v) { std::memcpy(p, &v, 8); }
+inline uintptr_t ld32(const uint8_t* p) { uint32_t w; std::memcpy(&w, p, 4); return w; }
+inline void st32(uint8_t* p, uintptr_t v) {
+    const uint32_t w = static_cast<uint32_t>(v);
+    std::memcpy(p, &w, 4);
+}
+inline uint8_t* P(uintptr_t v) { return reinterpret_cast<uint8_t*>(v); }
+
+} // namespace
+
+// @name Mat44d::recomposeEulerScaled
+// @class Mat44d
+// @summary Rebuilds the 4x4 transform in self from its scale vector and a Euler-angle vector (degrees), via temporary frame buffers and the helper matrix routines.
+void fn_00716BA0(void* self, const void* angles) {
+    // Emulated call frame: L is the x86 frame base (esp right after `sub esp,0x154`),
+    // d is the number of bytes currently pushed below L, so esp == L - d.
+    alignas(16) uint8_t frame[0x300] = {};
+    uint8_t* const L = frame + 0x180;
+    int d = 0;
+    auto at = [&](int disp) -> uint8_t* { return L - d + disp; };
+    auto lea = [&](int disp) -> uintptr_t { return reinterpret_cast<uintptr_t>(at(disp)); };
+
+    uintptr_t eax = 0, ecx = 0, edx = 0;
+    const uintptr_t esi_self = reinterpret_cast<uintptr_t>(self);
+
+    // 716BAC push esi ; 716BAD mov esi,ecx
+    d += 4;
+    // 716BAF lea eax,[esp+0x28]
+    eax = lea(0x28);
+    // 716BB3 push esi ; 716BB4 push eax
+    d += 8;
+    // 716BB5 call copyBlock128(dst, src=self)
+    ext_006E3690(P(eax), P(esi_self));
+
+    // 716BBA lea ecx,[esp+0x30] ; 716BBE lea edx,[esp+0x130]
+    ecx = lea(0x30);
+    edx = lea(0x130);
+    // 716BC5 push ecx ; 716BC6 push edx
+    d += 8;
+    // 716BC7 call extractScale(out=edx, mat=ecx)
+    ext_00715C10(reinterpret_cast<double*>(P(edx)), P(ecx));
+
+    // 716BCC..716BEB: negate the three scale components into scratch slots
+    X87 f;
+    f.fld(ld64(at(0x138))); f.fchs();
+    f.fld(ld64(at(0x140))); f.fchs();
+    st64(at(0x20), f.pop());
+    f.fld(ld64(at(0x148))); f.fchs();
+    st64(at(0x28), f.pop());
+
+    // 716BEF lea eax,[esp+0x38] ; 716BF3 lea ecx,[esp+0x150]
+    eax = lea(0x38);
+    ecx = lea(0x150);
+    // 716BFA fld st(0) ; 716BFC fmul [esp+0x38]
+    f.fld_st0();
+    f.mul_m64(ld64(at(0x38)));
+    // 716C00 push eax ; 716C01 push ecx
+    d += 8;
+    // 716C02 fstp [esp+0x40]
+    st64(at(0x40), f.pop());
+    // 716C06..716C16: scale two more elements of this block by st(1)
+    f.fld(ld64(at(0x48))); f.mul_st1(); st64(at(0x48), f.pop());
+    f.fld(ld64(at(0x50))); f.mul_st1(); st64(at(0x50), f.pop());
+    // 716C1A fstp st(0)
+    f.pop();
+
+    // 716C1C..716C74: scale the 3x3 rows by the stored values
+    f.fld(ld64(at(0x28)));
+    f.fld(ld64(at(0x60))); f.mul_st1(); st64(at(0x60), f.pop());
+    f.fld(ld64(at(0x68))); f.mul_st1(); st64(at(0x68), f.pop());
+    f.fld(ld64(at(0x70))); f.mul_st1(); st64(at(0x70), f.pop());
+    // 716C3E fstp st(0)
+    f.pop();
+    f.fld(ld64(at(0x30)));
+    f.fld(ld64(at(0x80))); f.mul_st1(); st64(at(0x80), f.pop());
+    f.fld(ld64(at(0x88))); f.mul_st1(); st64(at(0x88), f.pop());
+    f.fld(ld64(at(0x90))); f.mul_st1(); st64(at(0x90), f.pop());
+    // 716C74 fstp st(0)
+    f.pop();
+
+    // 716C76 call matrixToEulerAnglesDeg(out_raw=ecx, mat_raw=eax)
+    ext_006C7DB0(P(ecx), P(eax));
+
+    // 716C7B..716C9E: negate the three Euler angles into the argument slot at esp-8
+    f.fld(ld64(at(0x158))); f.fchs(); st64(at(0x20), f.pop());
+    f.fld(ld64(at(0x160))); f.fchs(); st64(at(0x28), f.pop());
+    f.fld(ld64(at(0x168))); f.fchs(); st64(at(0x30), f.pop());
+
+    // 716CA2..716D05: constant initialisation (1.0 on the diagonal, 0.0 for the rest)
+    st64(at(0x138), 1.0);
+    st64(at(0x110), 1.0);
+    st64(at(0xe8), 1.0);
+    st64(at(0xc0), 1.0);
+    st64(at(0x130), 0.0);
+
+    // 716D10 lea edx,[esp+0x20] ; 716D14 lea eax,[esp+0xc0]
+    edx = lea(0x20);
+    eax = lea(0xc0);
+    // 716D1B push edx ; 716D1C push eax
+    d += 8;
+    // 716D1D..716E04: zero the scratch doubles used as the 3x4 result
+    st64(at(0x130), 0.0);
+    st64(at(0x128), 0.0);
+    st64(at(0x120), 0.0);
+    st64(at(0x110), 0.0);
+    st64(at(0x108), 0.0);
+    st64(at(0x100), 0.0);
+    st64(at(0xf8), 0.0);
+    st64(at(0xe8), 0.0);
+    st64(at(0xe0), 0.0);
+    st64(at(0xd8), 0.0);
+    st64(at(0xd0), 0.0);
+    // 716E0F call eulerVecDegreesToMatrix34(out=eax, angles=edx)
+    ext_006C4440(P(eax), P(edx));
+
+    // 716E14 lea ecx,[esp+0xc8] ; 716E1B lea edx,[esp+0x48]
+    ecx = lea(0xc8);
+    edx = lea(0x48);
+    // 716E1F push ecx ; 716E20 lea eax,[esp+0x4c] ; 716E24 push edx ; 716E25 push eax
+    d += 4;
+    eax = lea(0x4c);
+    d += 4;
+    d += 4;
+    // 716E26 call Mat44d::mulAffine(out=eax, a=edx, b=ecx)
+    ext_006C3FB0(reinterpret_cast<double*>(P(eax)),
+                 reinterpret_cast<const double*>(P(edx)),
+                 reinterpret_cast<const double*>(P(ecx)));
+
+    // 716E2B..716E65: shuffle dwords between scratch slots
+    ecx = ld32(at(0xb4));
+    edx = ld32(at(0xb8));
+    eax = ld32(at(0xbc));
+    st32(at(0x34), ecx);
+    ecx = ld32(at(0xc0));
+    st32(at(0x38), edx);
+    edx = ld32(at(0xc4));
+    st32(at(0x40), ecx);
+    ecx = reinterpret_cast<uintptr_t>(angles);
+    st32(at(0x44), edx);
+    st32(at(0x3c), eax);
+    eax = ld32(at(0xc8));
+
+    // 716E6C lea edx,[esp+0x54]
+    edx = lea(0x54);
+    // 716E70 push ecx ; 716E71 push edx
+    d += 8;
+    // 716E72 mov [esp+0x50], eax
+    st32(at(0x50), eax);
+    // 716E76 call eulerVecDegreesToMatrix34(out=edx, angles=ecx)
+    ext_006C4440(P(edx), P(ecx));
+
+    // 716E7B lea eax,[esp+0x15c] ; 716E82 lea ecx,[esp+0x5c]
+    eax = lea(0x15c);
+    ecx = lea(0x5c);
+    // 716E86 push eax ; 716E87 lea edx,[esp+0x60] ; 716E8B push ecx ; 716E8C push edx
+    d += 4;
+    edx = lea(0x60);
+    d += 4;
+    d += 4;
+    // 716E8D call scaleMatrix3x3Rows(dst=edx, src=ecx, scale=eax)
+    ext_006C81A0(P(edx), P(ecx), P(eax));
+
+    // 716E92..716EA5: move results into the self-relative block
+    eax = ld32(at(0x48));
+    ecx = ld32(at(0x4c));
+    edx = ld32(at(0x50));
+    st32(at(0xc8), eax);
+    eax = ld32(at(0x54));
+    // 716EA9 add esp,0x40
+    d -= 0x40;
+    // 716EAC..716EC9
+    st32(at(0x94), eax);
+    eax = lea(0x28);
+    st32(at(0x8c), ecx);
+    ecx = ld32(at(0x18));
+    st32(at(0x90), edx);
+    edx = ld32(at(0x1c));
+    // 716ECD push eax ; 716ECE push esi
+    d += 8;
+    // 716ECF..716ED6
+    st32(at(0xa0), ecx);
+    st32(at(0xa4), edx);
+    // 716EDD call copyPartialDwords(dst=self, src=eax)
+    ext_006C3F10(P(esi_self), P(eax));
+
+    // 716EE2 add esp,8 ; 716EE5 pop esi
+    d -= 8;
+    d -= 4;
+    // 716EE6 mov esp,ebp ; 716EE8 pop ebp ; 716EE9 ret 4
+}
+} // namespace lift_00716BA0
