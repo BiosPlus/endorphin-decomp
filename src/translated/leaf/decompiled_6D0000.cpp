@@ -9119,3 +9119,21 @@ uint8_t fn_006D6350(void* self) {
     return 0;
 }
 } // namespace lift_006D6350
+
+// [0x006D5F20]
+namespace lift_006D5F20 {
+void ext_006D5E30(void* self);
+uint8_t ext_006D5AD0(void* self, const char* s);
+uint8_t ext_006D6350(void* self);
+
+// @name Unknown::setStringAndRebind_006D5F20
+// @class Unknown
+// @summary Resets owned subobjects, assigns the given string to the +0x5C sub-object, and rebinds the kind object when the assignment succeeds.
+void sub_006D5F20(void* self, const char* s)
+{
+    ext_006D5E30(self);
+    if (ext_006D5AD0(self, s) != 0) {
+        ext_006D6350(self);
+    }
+}
+} // namespace lift_006D5F20
