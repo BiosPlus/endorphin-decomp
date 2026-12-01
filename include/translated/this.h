@@ -24,7 +24,8 @@ struct this_Fields {
     // +0x38  uint32_t*                vec_last  (evidence: 0x00477F30)
     // +0x54  uint32_t*                field_0x54  (evidence: 0x006AF8E0)
     // +0x58  int32_t                  field_0x58  (evidence: 0x006AF8E0)
-    // +0x74  void*                    field_0x74  (evidence: 0x004247C0)
+    // +0x74  void*                    editCtrlWrapper  (evidence: 0x00405B10) // CONFLICT: multiple definitions at +0x74
+    // +0x74  void*                    field_0x74  (evidence: 0x004247C0) // CONFLICT: multiple definitions at +0x74
     // +0x78  void*                    field_0x78  (evidence: 0x004247C0)
     // +0xC0  void* listHead (intrusive doubly-linked list)  (evidence: 0x007DD0A0)
     // +0xF0  uint32_t                 field_0xf0  (evidence: 0x0058AB90) // CONFLICT: multiple definitions at +0xF0
@@ -40,7 +41,7 @@ struct this_Fields {
     // +0x168 uint32_t                 hwnd  (evidence: 0x0044A2D0)
     // +0x170 uint8_t                  tabCtrl  (evidence: 0x004075D0)
     // +0x17C std::string              field_0x17c  (evidence: 0x005C3EA0)
-    // +0x190 void*                    tabHwnd  (evidence: 0x00405450, 0x00405960, 0x00405E30, 0x004075D0)
+    // +0x190 void*                    tabHwnd  (evidence: 0x00405450, 0x00405960, 0x00405B10, 0x00405E30, 0x004075D0)
     // +0x198 uint32_t                 field_0x198  (evidence: 0x005C3EA0)
     // +0x1C4 uint8_t[1]               field_0x1c4  (evidence: 0x00405450, 0x00405730)
     // +0x1E4 void*                    field_0x1e4  (evidence: 0x00405450)
@@ -59,8 +60,8 @@ struct this_Fields {
     // +0x4D8 void*                    field_0x4d8  (evidence: 0x00405450)
     // +0x50C uint8_t[1]               nameEditCtrl  (evidence: 0x00405450, 0x00405730, 0x00405E30)
     // +0x560 uint8_t                  itemsVec  (evidence: 0x004075D0)
-    // +0x564 uint8_t*                 itemsBegin  (evidence: 0x00405450, 0x00405730, 0x00405960, 0x00405E30, 0x004075D0)
-    // +0x568 uint8_t*                 itemsEnd  (evidence: 0x00405450, 0x00405730, 0x00405960, 0x00405E30, 0x004075D0)
+    // +0x564 uint8_t*                 itemsBegin  (evidence: 0x00405450, 0x00405730, 0x00405960, 0x00405B10, 0x00405E30, 0x004075D0)
+    // +0x568 uint8_t*                 itemsEnd  (evidence: 0x00405450, 0x00405730, 0x00405960, 0x00405B10, 0x00405E30, 0x004075D0)
     // +0x5C8 uint8_t[1]               field_0x5c8  (evidence: 0x004247C0)
     // +0x61C uint8_t[1]               field_0x61c  (evidence: 0x004247C0)
     // +0x63C uint32_t                 field_0x63c  (evidence: 0x004247C0)

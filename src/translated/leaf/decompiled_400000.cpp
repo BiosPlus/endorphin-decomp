@@ -9627,3 +9627,153 @@ void __thiscall fn_004075D0(void* self) {
     ext_00405450(self, static_cast<uint32_t>(count));
 }
 } // namespace lift_004075D0
+
+// [0x00405B10]
+namespace lift_00405B10 {
+// @name Unknown::updateItemFromEditsAndPickPath
+// @class Unknown
+// @summary Updates an item's integer field and three string fields from four edit controls
+// @field this +0x74 void* editCtrlWrapper
+// @field this +0x190 void* tabHwnd
+// @field this +0x564 uint8_t* itemsBegin
+// @field this +0x568 uint8_t* itemsEnd
+
+#ifndef TCM_GETCURSEL
+#define TCM_GETCURSEL 0x130B
+#endif
+
+extern void ext_00405730(void* self, int32_t index);
+extern void ext_00405450(void* self, uint32_t index);
+extern void ext_006A5F4A(void* self, void* outCStr);
+extern void* ext_00665010(void* self);
+extern void* ext_00419940(void* self, void* arg);
+extern BOOL ext_004199B0(void* self, LPCSTR title);
+
+extern uintptr_t mem_00925694; // USER32!SendMessageA
+extern uintptr_t mem_00924FD0; // MSVCP80 operator+(std::string, std::string)
+extern uintptr_t mem_00924FCC; // MSVCP80 operator+(const char*, const std::string&)
+extern uintptr_t mem_00924FF0; // MSVCP80 std::string::c_str()
+extern uintptr_t mem_00924300; // MFC80!ord_876 (CString::operator const char*)
+extern uintptr_t mem_00924FE4; // MSVCP80 std::string::string(const char*)
+extern uintptr_t mem_009242FC; // MFC80!ord_310 (CString::CString)
+extern uintptr_t mem_009242F0; // MFC80!ord_304 (CString::CString(LPCSTR))
+extern uintptr_t mem_009242F4; // MFC80!ord_578 (CString::~CString)
+extern uintptr_t mem_00925134; // MSVCR80!_invalid_parameter_noinfo
+extern uintptr_t mem_00924FDC; // MSVCP80 std::string::operator=(const std::string&)
+extern uintptr_t mem_00924FF4; // MSVCP80 std::string::~string()
+
+extern uint8_t mem_00929F5C[]; // "*."
+extern uint8_t mem_00929F50[]; // "Choose Path"
+extern uint8_t mem_00AD7B30[]; // std::string global
+extern uint8_t mem_00AD7AF8[]; // std::string global
+extern uint8_t mem_00AD7B84[]; // std::string global
+extern uint8_t mem_00AD7BD8[]; // std::string global
+extern uint8_t mem_00AD7BF4[]; // std::string global
+extern uint8_t mem_00AD7A88[]; // std::string global
+
+void fn_00405B10(void* self) {
+    using SendMessageAFn = intptr_t(__stdcall*)(void*, uint32_t, uintptr_t, intptr_t);
+    using CStrCtorFn = void*(__thiscall*)(void*);
+    using CStrCtorCStrFn = void*(__thiscall*)(void*, const char*);
+    using CStrToPtrFn = const char*(__thiscall*)(const void*);
+    using CStrDtorFn = void(__thiscall*)(void*);
+    using StrCtorCStrFn = void*(__thiscall*)(void*, const char*);
+    using StrAddCStrFn = void*(__cdecl*)(void*, const char*, const void*);
+    using StrAddFn = void*(__cdecl*)(void*, const void*, const void*);
+    using StrCStrFn = const char*(__thiscall*)(const void*);
+    using StrAssignFn = void*(__thiscall*)(void*, const void*);
+    using StrDtorFn = void(__thiscall*)(void*);
+    using InvalidParamFn = void(__cdecl*)();
+
+    auto sendMsg = reinterpret_cast<SendMessageAFn>(mem_00925694);
+    auto cstrCtor = reinterpret_cast<CStrCtorFn>(mem_009242FC);
+    auto cstrCtorCStr = reinterpret_cast<CStrCtorCStrFn>(mem_009242F0);
+    auto cstrToPtr = reinterpret_cast<CStrToPtrFn>(mem_00924300);
+    auto cstrDtor = reinterpret_cast<CStrDtorFn>(mem_009242F4);
+    auto strCtorCStr = reinterpret_cast<StrCtorCStrFn>(mem_00924FE4);
+    auto strAddCStr = reinterpret_cast<StrAddCStrFn>(mem_00924FCC);
+    auto strAdd = reinterpret_cast<StrAddFn>(mem_00924FD0);
+    auto strCStr = reinterpret_cast<StrCStrFn>(mem_00924FF0);
+    auto strAssign = reinterpret_cast<StrAssignFn>(mem_00924FDC);
+    auto strDtor = reinterpret_cast<StrDtorFn>(mem_00924FF4);
+    auto invalidParam = reinterpret_cast<InvalidParamFn>(mem_00925134);
+
+    // Current tab selection -> refresh the item from the edit controls.
+    void* tabHwnd = lift_field<void*>(self, 0x190);
+    int32_t curSel = static_cast<int32_t>(sendMsg(tabHwnd, TCM_GETCURSEL, 0, 0));
+    ext_00405730(self, curSel);
+
+    // Text of the edit control at +0x74 -> std::string (extension).
+    alignas(4) uint8_t editText[4]{};
+    cstrCtor(editText);
+    ext_006A5F4A(static_cast<uint8_t*>(self) + 0x74, editText);
+    alignas(8) uint8_t ext[0x1C]{};
+    strCtorCStr(ext, cstrToPtr(editText));
+    ext_00665010(ext);
+
+    // pattern = "*." + ext; ext = pattern.
+    alignas(8) uint8_t pattern[0x1C]{};
+    strAddCStr(pattern, reinterpret_cast<const char*>(mem_00929F5C), ext);
+    strAssign(ext, pattern);
+    strDtor(pattern);
+
+    // Filter chain from the six global std::string pieces.
+    alignas(8) uint8_t t74[0x1C]{};
+    alignas(8) uint8_t t68[0x1C]{};
+    alignas(8) uint8_t tAC[0x1C]{};
+    alignas(8) uint8_t t48[0x1C]{};
+    alignas(8) uint8_t tE0[0x1C]{};
+    strAdd(t74, mem_00AD7AF8, mem_00AD7B30);
+    strAdd(t68, t74, mem_00AD7B84);
+    strAdd(tAC, t68, mem_00AD7BD8);
+    strAdd(t48, tAC, mem_00AD7BF4);
+    strAdd(tE0, t48, mem_00AD7A88);
+    strDtor(tE0);
+    strDtor(t48);
+    strDtor(tAC);
+    strDtor(t68);
+    strDtor(t74);
+
+    // Selected item -> bounds check, then pick a folder if the user confirms.
+    tabHwnd = lift_field<void*>(self, 0x190);
+    int32_t sel = static_cast<int32_t>(sendMsg(tabHwnd, TCM_GETCURSEL, 0, 0));
+    uint8_t* itemsBegin = lift_field<uint8_t*>(self, 0x564);
+    uint8_t* itemsEnd = lift_field<uint8_t*>(self, 0x568);
+    if (itemsBegin == nullptr ||
+        static_cast<uint32_t>(sel) >= static_cast<uint32_t>((itemsEnd - itemsBegin) / 0x58)) {
+        invalidParam();
+    }
+    uint8_t* item = itemsBegin + static_cast<ptrdiff_t>(sel) * 0x58;
+
+    alignas(4) uint8_t pathCs[4]{};
+    cstrCtorCStr(pathCs, strCStr(item + 0x20));
+    alignas(8) uint8_t browseCtx[0x40]{};
+    ext_00419940(browseCtx, pathCs);
+
+    if (ext_004199B0(browseCtx, reinterpret_cast<LPCSTR>(mem_00929F50)) != FALSE) {
+        alignas(8) uint8_t picked[0x1C]{};
+        strCtorCStr(picked, cstrToPtr(pathCs));
+
+        tabHwnd = lift_field<void*>(self, 0x190);
+        sel = static_cast<int32_t>(sendMsg(tabHwnd, TCM_GETCURSEL, 0, 0));
+        itemsBegin = lift_field<uint8_t*>(self, 0x564);
+        itemsEnd = lift_field<uint8_t*>(self, 0x568);
+        if (itemsBegin == nullptr ||
+            static_cast<uint32_t>(sel) >= static_cast<uint32_t>((itemsEnd - itemsBegin) / 0x58)) {
+            invalidParam();
+        }
+        item = itemsBegin + static_cast<ptrdiff_t>(sel) * 0x58;
+        strAssign(item + 0x20, picked);
+        strDtor(picked);
+    }
+
+    // Re-select the tab and refresh its label/controls.
+    tabHwnd = lift_field<void*>(self, 0x190);
+    uint32_t newSel = static_cast<uint32_t>(sendMsg(tabHwnd, TCM_GETCURSEL, 0, 0));
+    ext_00405450(self, newSel);
+
+    cstrDtor(pathCs);
+    strDtor(ext);
+    cstrDtor(editText);
+}
+} // namespace lift_00405B10
