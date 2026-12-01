@@ -6530,3 +6530,121 @@ void __thiscall fn_007DDA80(void* this_ptr, void* obj, float arg1) {
     }
 }
 } // namespace lift_007DDA80
+
+// [0x007D4D40]
+namespace lift_007D4D40 {
+// @name ClosestPointOnTriangle
+// @summary Computes the closest point on triangle (A, B, C) to point P, stores it in out, and returns the Euclidean distance.
+
+
+extern float __cdecl fn_007D4D40(float* out, const float* P, const float* A, const float* B, const float* C) {
+    float e0x = B[0] - A[0];
+    float e0y = B[1] - A[1];
+    float e0z = B[2] - A[2];
+
+    float e1x = C[0] - A[0];
+    float e1y = C[1] - A[1];
+    float e1z = C[2] - A[2];
+
+    float dx = A[0] - P[0];
+    float dy = A[1] - P[1];
+    float dz = A[2] - P[2];
+
+    float a = e0x * e0x + e0y * e0y + e0z * e0z;
+    float b = e0x * e1x + e0y * e1y + e0z * e1z;
+    float c = e1x * e1x + e1y * e1y + e1z * e1z;
+    float d = e0x * dx + e0y * dy + e0z * dz;
+    float e = e1x * dx + e1y * dy + e1z * dz;
+
+    float det = a * c - b * b;
+    float s = b * e - c * d;
+    float t = b * d - a * e;
+
+    int region;
+    if (s + t <= det) {
+        if (s < 0.0f) {
+            if (t < 0.0f) {
+                // region 4
+                if (d < 0.0f) {
+                    region = 0; // clamp s on t=0
+                } else {
+                    region = 1; // clamp t on s=0
+                }
+            } else {
+                region = 1;
+            }
+        } else if (t < 0.0f) {
+            region = 0;
+        } else {
+            region = 3;
+        }
+    } else {
+        if (s < 0.0f) {
+            float tmp0 = b + d;
+            float tmp1 = c + e;
+            if (tmp1 > tmp0) {
+                region = 2;
+            } else {
+                region = 1;
+            }
+        } else if (t < 0.0f) {
+            float tmp0 = b + e;
+            float tmp1 = a + d;
+            if (tmp1 > tmp0) {
+                region = 2;
+            } else {
+                region = 0;
+            }
+        } else {
+            region = 2;
+        }
+    }
+
+    if (region == 0) {
+        t = 0.0f;
+        if (d >= 0.0f) {
+            s = 0.0f;
+        } else if (-d >= a) {
+            s = 1.0f;
+        } else {
+            s = -d / a;
+        }
+    } else if (region == 1) {
+        s = 0.0f;
+        if (e >= 0.0f) {
+            t = 0.0f;
+        } else if (-e >= c) {
+            t = 1.0f;
+        } else {
+            t = -e / c;
+        }
+    } else if (region == 2) {
+        float numer = (c + e) - (b + d);
+        if (numer <= 0.0f) {
+            s = 0.0f;
+        } else {
+            float denom = a - 2.0f * b + c;
+            if (numer >= denom) {
+                s = 1.0f;
+            } else {
+                s = numer / denom;
+            }
+        }
+        t = 1.0f - s;
+    } else {
+        float invDet = (det > 0.0f) ? (1.0f / det) : 0.0f;
+        s *= invDet;
+        t *= invDet;
+    }
+
+    out[0] = A[0] + s * e0x + t * e1x;
+    out[1] = A[1] + s * e0y + t * e1y;
+    out[2] = A[2] + s * e0z + t * e1z;
+
+    float rx = out[0] - P[0];
+    float ry = out[1] - P[1];
+    float rz = out[2] - P[2];
+    float distSq = rx * rx + ry * ry + rz * rz;
+    return std::sqrt(distSq);
+}
+} // namespace lift_007D4D40
