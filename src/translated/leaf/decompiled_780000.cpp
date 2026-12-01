@@ -23,6 +23,7 @@ void __thiscall fn_00780250(void* self) {
 }
 } // namespace lift_00780250
 #include <cmath>
+#include <cstddef>
 
 // [0x00782B10]
 namespace lift_00782B10 {
@@ -7171,3 +7172,150 @@ LA015:
     goto L9DBF;
 }
 } // namespace lift_00789D20
+
+// [0x0078A8B0] sub_0078A8B0 (510 bytes)
+namespace lift_0078A8B0 {
+// Known callee 0x006B9D10: Unknown::InitAndReturnSelf (zero-inits the object and returns it).
+extern void* __thiscall ext_006B9D10(void* self);
+// Known callee 0x00789D20: Unknown::appendSourceLine_00789D20 (skips whitespace, pulls lines from the source, appends to the buffer).
+extern void __thiscall ext_00789D20(void* self);
+// Known callee 0x0078A090: scanDelimitedToken_0078A090 (scans one token, stores start/end indices, returns the stop index).
+extern int __thiscall ext_0078A090(void* self, const char* src, int32_t* outStart, int32_t* outEnd, char* outChar, uint8_t* flag);
+// Known callee 0x006B9EC0: Unknown::assignCString_006B9EC0 (assigns a C string, returns this).
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+// Known callee 0x006E7460: sub_006E7460 (getter returning the int32_t at +0x0).
+extern int32_t __fastcall ext_006E7460(void* self);
+// Known callee 0x00789CA0: getOrCreateEntryAndInsert (looks up a key in the map, creates the entry if missing, returns it).
+extern void* __thiscall ext_00789CA0(void* self, const char* key);
+// Known callee 0x0078CB90: GetIndexedDwordIfInRange (returns the indexed dword or 0).
+extern uint32_t __thiscall ext_0078CB90(void* self);
+// Known callee 0x00789BA0: sub_00789BA0 (setter storing an int32_t into +0x0).
+extern void __fastcall ext_00789BA0(void* self, int edx_unused, int32_t value);
+// Known callee 0x0078C3B0: Unknown::storeCopyOfStringAndAppend_0078C3B0 (heap-copies the string, appends it, returns InsertAt's result).
+extern int32_t __thiscall ext_0078C3B0(void* self, const char* s);
+// Known callee 0x006B9D70: sub_006B9D70 (pure jump thunk, destroys the local object).
+extern void __fastcall ext_006B9D70(void* self, int edx_unused);
+// CRT imports called through their IAT slots (MSVCR80.dll isspace / atol).
+extern int mem_0092531C;
+extern int mem_00925234;
+
+template <typename T>
+static inline T& field(void* base, std::size_t off) {
+    return *reinterpret_cast<T*>(static_cast<std::uint8_t*>(base) + off);
+}
+
+// Token loop: skips whitespace, scans a token, dispatches on the stop character.
+static void parseSourceTokens(void* self, void* a) {
+    using IsSpaceFn = int(__cdecl*)(int);
+    using AtolFn = long(__cdecl*)(const char*);
+    const auto isspace_fn = reinterpret_cast<IsSpaceFn>(static_cast<std::uintptr_t>(static_cast<std::uint32_t>(mem_0092531C)));
+    const auto atol_fn = reinterpret_cast<AtolFn>(static_cast<std::uintptr_t>(static_cast<std::uint32_t>(mem_00925234)));
+
+    void* entry = nullptr;
+
+    for (;;) {
+        // Skip whitespace and newlines while there is still data before the end.
+        for (;;) {
+            char* buf = field<char*>(self, 0x24);
+            int32_t pos = field<int32_t>(self, 0x30);
+            const int c = buf[pos];
+            const bool skippable = (isspace_fn(c) != 0) || (c == '\n');
+            if (!skippable || field<int32_t>(self, 0x34) - pos <= 0) {
+                break;
+            }
+            field<int32_t>(self, 0x30) = pos + 1;
+        }
+
+        const int32_t pos = field<int32_t>(self, 0x30);
+        if (pos >= field<int32_t>(self, 0x34)) {
+            return;
+        }
+
+        char* buf = field<char*>(self, 0x24);
+        uint8_t flag = 0;
+        char outChar = 0;
+        int32_t outStart = 0;
+        int32_t outEnd = 0;
+        const int stop = ext_0078A090(self, buf + pos, &outStart, &outEnd, &outChar, &flag);
+
+        char* tok = buf + pos + outStart;
+        buf[pos + outEnd] = 0;
+
+        if (stop != 0) {
+            switch (static_cast<signed char>(outChar)) {
+            case ':':
+                // Assign the token as a key and look up / create its entry.
+                ext_006B9EC0(a, tok);
+                entry = ext_00789CA0(self, reinterpret_cast<const char*>(static_cast<std::uintptr_t>(
+                                               static_cast<std::uint32_t>(ext_006E7460(a)))));
+                break;
+            case ',':
+                // Numeric value: store atol(token) into the entry's indexed slot.
+                if (entry == nullptr) {
+                    entry = ext_00789CA0(self, reinterpret_cast<const char*>(static_cast<std::uintptr_t>(
+                                                   static_cast<std::uint32_t>(ext_006E7460(a)))));
+                    if (entry == nullptr) {
+                        break;
+                    }
+                }
+                {
+                    const int32_t value = static_cast<int32_t>(atol_fn(tok));
+                    void* slot = reinterpret_cast<void*>(static_cast<std::uintptr_t>(ext_0078CB90(entry)));
+                    ext_00789BA0(slot, 0, value);
+                }
+                break;
+            case '@':
+                // String value: skip empty tokens unless the flag is set.
+                if (tok[0] == 0 && flag == 0) {
+                    break;
+                }
+                if (entry == nullptr) {
+                    entry = ext_00789CA0(self, reinterpret_cast<const char*>(static_cast<std::uintptr_t>(
+                                                   static_cast<std::uint32_t>(ext_006E7460(a)))));
+                }
+                {
+                    void* slot = reinterpret_cast<void*>(static_cast<std::uintptr_t>(ext_0078CB90(entry)));
+                    ext_0078C3B0(slot, tok);
+                }
+                break;
+            default:
+                break;
+            }
+        }
+
+        // Every path (including stop == 0) advances the cursor by stop + 1.
+        field<int32_t>(self, 0x30) += stop + 1;
+    }
+}
+
+// @name Unknown::parseSourceTokens_0078A8B0
+// @class Unknown
+// @summary Skips whitespace in the source buffer, scans tokens and dispatches on the stop character; always returns true.
+// @field Unknown +0x18 void* source
+// @field Unknown +0x1c int32_t field_0x1c
+// @field Unknown +0x24 char* buffer
+// @field Unknown +0x30 int32_t cursor
+// @field Unknown +0x34 int32_t bufferEnd
+// @field Unknown +0x38 uint8_t field_0x38
+bool __thiscall fn_0078A8B0(void* self) {
+    // Local 0x4C-byte object (frame slot F+0x20), initialized by ext_006B9D10 and destroyed at exit.
+    alignas(8) uint8_t local[0x4C] = {};
+    ext_006B9D10(local);
+
+    void* source = field<void*>(self, 0x18);
+    void** vt = *reinterpret_cast<void***>(source);
+    const bool hasLine = reinterpret_cast<bool(__thiscall*)(void*)>(vt[11])(source);
+
+    if (hasLine) {
+        source = field<void*>(self, 0x18);
+        vt = *reinterpret_cast<void***>(source);
+        reinterpret_cast<void(__thiscall*)(void*, int32_t)>(vt[10])(source, field<int32_t>(self, 0x1c));
+        field<uint8_t>(self, 0x38) = 0;
+        ext_00789D20(self);
+        parseSourceTokens(self, local);
+    }
+
+    ext_006B9D70(local, 0);
+    return true;
+}
+} // namespace lift_0078A8B0
