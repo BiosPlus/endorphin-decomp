@@ -5379,3 +5379,125 @@ uint8_t __thiscall fn_00755630(void* self, const char* filePath) {
     return ok ? 1 : 0;
 }
 } // namespace lift_00755630
+
+// [0x00758890]
+namespace lift_00758890 {
+// @name Unknown::writeTransformEntry_00758890
+// @class Unknown
+// @summary Loads an entry at index from obj, validates its ID, and serializes its model, name, and 9 transform doubles (twice if writeAll is non-zero) to the stream at +0xAC.
+// @field Unknown +0xAC void* field_0xac
+
+
+extern const char mem_00AAD728[]; // "MODEL"
+extern const char mem_00AAD720[]; // "NAME"
+extern const char mem_00AAD714[]; // "TOFFSETX"
+extern const char mem_00AAD708[]; // "TOFFSETY"
+extern const char mem_00AAD6FC[]; // "TOFFSETZ"
+extern const char mem_00AAD6F0[]; // "ROFFSETX"
+extern const char mem_00AAD6E4[]; // "ROFFSETY"
+extern const char mem_00AAD6D8[]; // "ROFFSETZ"
+extern const char mem_00AAD6CC[]; // "SOFFSETX"
+extern const char mem_00AAD6C0[]; // "SOFFSETY"
+extern const char mem_00AAD6B4[]; // "SOFFSETZ"
+
+extern void ext_008BFB47(void);
+extern void* __thiscall ext_006EA6D0(void* self);
+extern void __thiscall ext_006D2370(void* self);
+extern bool __thiscall ext_006F7680(void* self, int32_t index, void* arg);
+extern int32_t __thiscall ext_007025B0(void* self);
+extern uint8_t __thiscall ext_006B9950(void* self);
+extern int32_t __thiscall ext_006BADB0(void* self);
+extern int32_t __thiscall ext_006E7460(void* self);
+extern void __thiscall ext_007275F0(void* self, const char* s);
+extern void __thiscall ext_007279A0(void* self, int32_t val);
+extern void __thiscall ext_007283B0(void* self);
+extern void __thiscall ext_007873F0(void* self, void* out);
+extern void __thiscall ext_00727FE0(void* self, double val);
+extern void __thiscall ext_006D80A0(void* self);
+extern void __thiscall ext_006B9D70(void* self);
+extern void __thiscall ext_00787430(
+    void* self,
+    uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3,
+    uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
+
+static void writeStreamInt(void* self, const char* key, int32_t val) {
+    void* stream = reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    ext_007275F0(stream, key);
+    ext_007279A0(stream, val);
+    ext_007283B0(stream);
+}
+
+static void writeStreamDouble(void* self, const char* key, double val) {
+    void* stream = reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    ext_007275F0(stream, key);
+    ext_00727FE0(stream, val);
+    ext_007283B0(stream);
+}
+
+static void writeTransformDoubles(void* self, const uint8_t* vec0, const uint8_t* vec1, const uint8_t* vec2) {
+    writeStreamDouble(self, mem_00AAD714, lift_field<double>(vec0, 0x00));
+    writeStreamDouble(self, mem_00AAD708, lift_field<double>(vec0, 0x08));
+    writeStreamDouble(self, mem_00AAD6FC, lift_field<double>(vec0, 0x10));
+    writeStreamDouble(self, mem_00AAD6F0, lift_field<double>(vec1, 0x00));
+    writeStreamDouble(self, mem_00AAD6E4, lift_field<double>(vec1, 0x08));
+    writeStreamDouble(self, mem_00AAD6D8, lift_field<double>(vec1, 0x10));
+    writeStreamDouble(self, mem_00AAD6CC, lift_field<double>(vec2, 0x00));
+    writeStreamDouble(self, mem_00AAD6C0, lift_field<double>(vec2, 0x08));
+    writeStreamDouble(self, mem_00AAD6B4, lift_field<double>(vec2, 0x10));
+}
+
+extern void __thiscall fn_00758890(void* self, void* obj, int32_t index, int32_t expectedId, uint8_t writeAll) {
+    (void)&ext_008BFB47;
+    uint8_t slot[0x100];
+    uint8_t vec0[32];
+    uint8_t vec1[32];
+    uint8_t vec2[32];
+    uint8_t tmp0[32];
+    uint8_t tmp1[32];
+    uint8_t tmp2[32];
+
+    ext_006EA6D0(slot);
+    ext_006D2370(vec0);
+    ext_006D2370(vec1);
+    ext_006D2370(vec2);
+
+    bool ok = ext_006F7680(obj, index, slot);
+    if (ok) {
+        void* entryPtr = lift_field<void*>(slot, 0x00);
+        if ((entryPtr != nullptr && ext_007025B0(entryPtr) == expectedId) ||
+            ext_006B9950(slot + 0x04) == 0) {
+            if (entryPtr != nullptr) {
+                writeStreamInt(self, mem_00AAD728, ext_006BADB0(entryPtr));
+            }
+            if (ext_006B9950(slot + 0x04) == 0) {
+                writeStreamInt(self, mem_00AAD720, ext_006E7460(slot + 0x04));
+            }
+            ext_007873F0(vec0, tmp0);
+            ext_007873F0(vec1, tmp1);
+            ext_007873F0(vec2, tmp2);
+            writeTransformDoubles(self, vec0, vec1, vec2);
+            if (writeAll != 0) {
+                writeTransformDoubles(self, vec0, vec1, vec2);
+            }
+            goto cleanup;
+        }
+    }
+
+    ext_00787430(vec0, 0, 0, 0, 0, 0, 0, 0, 0x3FF00000u);
+    ext_00787430(vec1, 0, 0, 0, 0, 0, 0, 0, 0x3FF00000u);
+    ext_00787430(vec2, 0, 0x3FF00000u, 0, 0x3FF00000u, 0, 0x3FF00000u, 0, 0x3FF00000u);
+    if (writeAll != 0) {
+        writeTransformDoubles(self, vec0, vec1, vec2);
+        writeTransformDoubles(self, vec0, vec1, vec2);
+    }
+
+cleanup:
+    ext_006D80A0(vec2);
+    ext_006D80A0(vec1);
+    ext_006D80A0(vec0);
+    ext_006D80A0(tmp2);
+    ext_006D80A0(tmp1);
+    ext_006D80A0(tmp0);
+    ext_006B9D70(slot + 0x04);
+}
+} // namespace lift_00758890
