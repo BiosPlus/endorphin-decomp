@@ -10975,3 +10975,139 @@ void __thiscall fn_00576870(void* self, void* outStream, int32_t frameIndex, voi
     }
 }
 } // namespace lift_00576870
+
+// [0x005757F0]
+namespace lift_005757F0 {
+// @name Unknown::applyNodeTransformRecursive
+// @class Unknown
+// @summary Recursively walks node->parent (offset +0x20), parses translation and rotation attributes, and multiplies them into out_matrix.
+// @field Unknown +0x5C uint8_t unitConverter
+
+extern void* ext_006A6E9E(void* ptr, int32_t vf_delta, void* src_type, void* dst_type, int32_t is_ref);
+extern void ext_006A6C99(void* ptr, uint32_t size, uint32_t count, void* ctor, void* dtor);
+extern void ext_006A6D5C(void* ptr, uint32_t size, uint32_t count, void* dtor);
+extern void* ext_0063F620(void* self, const char* name);
+extern uint8_t ext_0045DB50(void* self);
+extern void __stdcall ext_00574B10(void* src_val, void* out1, void* out2, void* out3);
+extern float ext_00574C20(void* self);
+extern float* ext_00554EB0(void* self, float* out, float x, float y, float z);
+extern float* ext_00553340(void* self, float* out, float x, float y, float z);
+extern double ext_006A7250(double x);
+extern void ext_0067B7F0(float* vec3);
+extern float ext_00553170(void* self, float value);
+extern void ext_004803F0(void* mat);
+extern void ext_005753B0(void* self, const float* axis, float angle);
+extern void ext_0067E820(float* self, const float* rhs);
+
+extern uint32_t mem_00924FE0;
+extern uint32_t mem_00924FE8;
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_00924FF4;
+
+static bool is_sentinel_node(const void* ptr) {
+    uintptr_t v = reinterpret_cast<uintptr_t>(ptr);
+    return v == 0x00B53A34u || v == 0x00B53B30u || v == 0x00B53AB0u ||
+           v == 0x00B53A70u || v == 0x00B53AF0u;
+}
+
+void fn_005757F0(void* self, void* node, float* out_matrix) {
+    if (is_sentinel_node(node)) {
+        return;
+    }
+
+    void* parent = lift_field<void*>(node, 0x20);
+    if (is_sentinel_node(parent)) {
+        return;
+    }
+
+    void* elem_container = ext_006A6E9E(
+        parent,
+        0,
+        reinterpret_cast<void*>(static_cast<uintptr_t>(0x00A8584Cu)),
+        reinterpret_cast<void*>(static_cast<uintptr_t>(0x00A85878u)),
+        0
+    );
+    if (!elem_container) {
+        return;
+    }
+
+    float pos_x = 0.0f;
+    float pos_y = 0.0f;
+    float pos_z = 0.0f;
+    float rot_x = 0.0f;
+    float rot_y = 0.0f;
+    float rot_z = 0.0f;
+
+    uint8_t pos_strs[3 * 0x1C];
+    ext_006A6C99(pos_strs, 0x1C, 3, reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00924FE8)), reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00924FF4)));
+    using CStrFn = const char* (*)(void*);
+    const char* trans_key_cstr = reinterpret_cast<CStrFn>(static_cast<uintptr_t>(mem_00924FF0))(reinterpret_cast<void*>(static_cast<uintptr_t>(0x00B3D4C8u)));
+    void* trans_elem = ext_0063F620(elem_container, trans_key_cstr);
+    if (!ext_0045DB50(trans_elem)) {
+        using GetValueFn = void (*)(void*, std::string*);
+        auto get_val = reinterpret_cast<GetValueFn>((*reinterpret_cast<uintptr_t**>(trans_elem))[2]);
+        std::string val;
+        get_val(trans_elem, &val);
+        ext_00574B10(&val, &pos_strs[0], &pos_strs[0x1C], &pos_strs[0x38]);
+        (void)mem_00924FE0;
+        pos_x = ext_00574C20(self);
+        pos_y = ext_00574C20(self);
+        pos_z = ext_00574C20(self);
+        float tmp[3];
+        float* scaled = ext_00554EB0(static_cast<uint8_t*>(self) + 0x5C, tmp, pos_x, pos_y, pos_z);
+        pos_x = scaled[0];
+        pos_y = scaled[1];
+        pos_z = scaled[2];
+    }
+
+    uint8_t rot_strs[3 * 0x1C];
+    ext_006A6C99(rot_strs, 0x1C, 3, reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00924FE8)), reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00924FF4)));
+    const char* rot_key_cstr = reinterpret_cast<CStrFn>(static_cast<uintptr_t>(mem_00924FF0))(reinterpret_cast<void*>(static_cast<uintptr_t>(0x00B3D4E4u)));
+    void* rot_elem = ext_0063F620(elem_container, rot_key_cstr);
+    if (!ext_0045DB50(rot_elem)) {
+        using GetValueFn = void (*)(void*, std::string*);
+        auto get_val = reinterpret_cast<GetValueFn>((*reinterpret_cast<uintptr_t**>(rot_elem))[2]);
+        std::string val;
+        get_val(rot_elem, &val);
+        ext_00574B10(&val, &rot_strs[0], &rot_strs[0x1C], &rot_strs[0x38]);
+        rot_x = ext_00574C20(self);
+        rot_y = ext_00574C20(self);
+        rot_z = ext_00574C20(self);
+        float tmp[3];
+        float* scaled = ext_00553340(static_cast<uint8_t*>(self) + 0x5C, tmp, rot_x, rot_y, rot_z);
+        rot_x = scaled[0];
+        rot_y = scaled[1];
+        rot_z = scaled[2];
+    }
+
+    float axis[3] = { rot_x, rot_y, rot_z };
+    float len = static_cast<float>(ext_006A7250(
+        static_cast<double>(rot_x) * static_cast<double>(rot_x) +
+        static_cast<double>(rot_y) * static_cast<double>(rot_y) +
+        static_cast<double>(rot_z) * static_cast<double>(rot_z)
+    ));
+    if (len > 0.0f) {
+        ext_0067B7F0(axis);
+    }
+
+    (void)ext_00553170(static_cast<uint8_t*>(self) + 0x5C, 0.0f);
+
+    float mat[16];
+    ext_004803F0(mat);
+    mat[0] = 1.0f;
+    mat[5] = 1.0f;
+    mat[10] = 1.0f;
+    mat[15] = 1.0f;
+    ext_005753B0(mat, axis, 0.0f);
+
+    mat[12] = pos_x;
+    mat[13] = pos_y;
+    mat[14] = pos_z;
+    mat[15] = 1.0f;
+
+    ext_0067E820(out_matrix, mat);
+    fn_005757F0(self, parent, out_matrix);
+    ext_006A6D5C(rot_strs, 0x1C, 3, reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00924FF4)));
+    ext_006A6D5C(pos_strs, 0x1C, 3, reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00924FF4)));
+}
+} // namespace lift_005757F0
