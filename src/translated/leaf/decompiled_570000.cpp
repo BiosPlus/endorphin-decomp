@@ -11361,3 +11361,92 @@ void __thiscall fn_005778A0(void* self, void* parentNode, void* registry) {
     }
 }
 } // namespace lift_005778A0
+
+// [0x00579100]
+namespace lift_00579100 {
+// @name Container::buildHierarchyFromRecords
+// @class Container
+// @summary Resets the binding tree, loads float bindings, finds the root node by own name, and builds/aligns the child hierarchy.
+// @field Container +0x27C void* field_0x27c
+// @field Container +0x414 void* field_0x414
+// @field Container +0x490 void* field_0x490
+// @field Container +0x494 void* field_0x494
+
+extern void __thiscall ext_005AE480(void* self, void* node);
+extern void __thiscall ext_00577B80(void* self, void* arg0);
+extern void* __thiscall ext_00577760(void* self, void* arg0);
+extern void __thiscall ext_005764F0(void* self, void* child, void* registry);
+extern uint32_t __thiscall ext_0063EFE0(void* self, const char* name);
+extern void __thiscall ext_005778A0(void* self, void* child, void* registry);
+extern void __thiscall ext_005788D0(void* self);
+
+extern uint32_t mem_00924FE0;
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_00924FF4;
+
+extern void __thiscall fn_00579100(void* self, void* arg0) {
+    (void)mem_00924FE0;
+    (void)mem_00924FE4;
+    (void)mem_00924FF0;
+    (void)mem_00924FF4;
+
+    uint8_t* esi = static_cast<uint8_t*>(self);
+
+    void* obj_414 = *reinterpret_cast<void**>(esi + 0x414);
+    void* iface_414 = static_cast<uint8_t*>(obj_414) + 0x4;
+    auto vtable_414 = *reinterpret_cast<void***>(iface_414);
+    using VFunc84 = void(__thiscall*)(void*);
+    reinterpret_cast<VFunc84>(vtable_414[0x84 / 4])(iface_414);
+
+    std::string str_44 = *reinterpret_cast<const std::string*>(0x00B3D570);
+    std::string str_28 = *reinterpret_cast<const std::string*>(0x00B3D58C);
+
+    obj_414 = *reinterpret_cast<void**>(esi + 0x414);
+    iface_414 = static_cast<uint8_t*>(obj_414) + 0x4;
+    vtable_414 = *reinterpret_cast<void***>(iface_414);
+    using VFunc5C = void(__thiscall*)(void*, void*);
+    reinterpret_cast<VFunc5C>(vtable_414[0x5C / 4])(iface_414, &str_44);
+
+    obj_414 = *reinterpret_cast<void**>(esi + 0x414);
+    iface_414 = static_cast<uint8_t*>(obj_414) + 0x4;
+    vtable_414 = *reinterpret_cast<void***>(iface_414);
+    using VFunc60 = void(__thiscall*)(void*, void*);
+    reinterpret_cast<VFunc60>(vtable_414[0x60 / 4])(iface_414, &str_28);
+
+    void* obj_27c = esi + 0x27C;
+    auto vtable_27c = *reinterpret_cast<void***>(obj_27c);
+    reinterpret_cast<VFunc84>(vtable_27c[0x84 / 4])(obj_27c);
+
+    uint8_t* node_494 = *reinterpret_cast<uint8_t**>(esi + 0x494);
+    void* root_node = *reinterpret_cast<void**>(node_494 + 0x4);
+    uint8_t* tree_490 = esi + 0x490;
+    ext_005AE480(tree_490, root_node);
+
+    uint8_t* head = *reinterpret_cast<uint8_t**>(tree_490 + 0x4);
+    *reinterpret_cast<void**>(head + 0x4) = head;
+    head = *reinterpret_cast<uint8_t**>(tree_490 + 0x4);
+    *reinterpret_cast<uint32_t*>(tree_490 + 0x8) = 0;
+    *reinterpret_cast<void**>(head + 0x0) = head;
+    head = *reinterpret_cast<uint8_t**>(tree_490 + 0x4);
+    *reinterpret_cast<void**>(head + 0x8) = head;
+
+    ext_00577B80(esi, arg0);
+
+    uint8_t* iface_160 = *reinterpret_cast<uint8_t**>(esi + 0x414) + 0x160;
+    if (iface_160 != nullptr) {
+        std::string tmp_str(reinterpret_cast<const char*>(0x00928B5D));
+        auto vtable_160 = *reinterpret_cast<void***>(iface_160);
+        reinterpret_cast<VFunc5C>(vtable_160[0x5C / 4])(iface_160, &tmp_str);
+    }
+
+    void* found = ext_00577760(esi, arg0);
+    if (found != nullptr) {
+        ext_005764F0(esi, iface_160, found);
+        const char* name = reinterpret_cast<const std::string*>(0x00B3D27C)->c_str();
+        ext_0063EFE0(found, name);
+        ext_005778A0(esi, iface_160, found);
+        ext_005788D0(esi);
+    }
+}
+} // namespace lift_00579100
