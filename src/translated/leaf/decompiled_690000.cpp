@@ -7155,3 +7155,49 @@ extern void __cdecl fn_00695F90(float a0, float a1, float a2, float order, float
     }
 }
 } // namespace lift_00695F90
+
+// [0x00694A70] sub_00694A70 (225 bytes)
+namespace lift_00694A70 {
+// Known callee 0x00695F90: eulerToMatrix3x3 (Converts Euler angles and a packed Euler order into a 3x3 rotation matrix.)
+extern void ext_00695F90(float a0, float a1, float a2, float order, float* out_matrix);
+extern int mem_0092F678;
+
+// @name Unknown::buildEulerMatrix_00694A70
+// @class Unknown
+// @summary Converts a 3-float angle vector and a signed-int order word into a 3x3 matrix at self, and stores the raw order word at +0x1C.
+// @field Unknown +0x00 float field_0x00
+// @field Unknown +0x04 float field_0x04
+// @field Unknown +0x08 float field_0x08
+// @field Unknown +0x0C float field_0x0C
+// @field Unknown +0x10 float field_0x10
+// @field Unknown +0x14 float field_0x14
+// @field Unknown +0x18 float field_0x18
+// @field Unknown +0x1C float field_0x1C
+// @field Unknown +0x20 float field_0x20
+void fn_00694A70(void* self, int32_t order_bits, const float* angles) {
+    // Unsigned fix-up: a negative order word is offset by 2^32 before conversion.
+    double order_d = static_cast<double>(order_bits);
+    if (order_bits < 0) {
+        order_d += static_cast<double>(std::bit_cast<float>(mem_0092F678));
+    }
+    const float order = static_cast<float>(order_d);
+
+    const float a0 = angles[0];
+    const float a1 = angles[1];
+    const float a2 = angles[2];
+
+    float out[9] = {};
+    ext_00695F90(a0, a1, a2, order, out);
+
+    // Stored transposed relative to the callee's row-major output.
+    lift_field<float>(self, 0x00) = out[0];
+    lift_field<float>(self, 0x04) = out[3];
+    lift_field<float>(self, 0x08) = out[6];
+    lift_field<float>(self, 0x0C) = out[1];
+    lift_field<float>(self, 0x10) = out[4];
+    lift_field<float>(self, 0x14) = out[7];
+    lift_field<float>(self, 0x18) = out[2];
+    lift_field<float>(self, 0x1C) = std::bit_cast<float>(order_bits);
+    lift_field<float>(self, 0x20) = out[8];
+}
+} // namespace lift_00694A70
