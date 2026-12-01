@@ -8662,3 +8662,32 @@ void fn_007CD110(void* arg0, void* /*arg1*/, void* arg2, void* arg3) {
     } while (done == 0);
 }
 } // namespace lift_007CD110
+
+// [0x007C8AC0]
+namespace lift_007C8AC0 {
+extern int32_t __thiscall ext_007DE210(void* self, void* item, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a2);
+
+// @name Broadphase::addItem_007C8AC0
+// @class Broadphase
+// @summary Registers an item in the broadphase if not already registered, or checks if it belongs to this broadphase.
+// @field Broadphase +0x0c int32_t capacity
+// @field Broadphase +0x10 uint8_t* items
+uint32_t __cdecl fn_007C8AC0(void* broadphase, void* item, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5) {
+    void* existingBroadphase = lift_field<void*>(item, 0xc);
+    if (existingBroadphase != nullptr) {
+        return existingBroadphase == broadphase ? 1u : 0u;
+    }
+
+    int32_t id = ext_007DE210(broadphase, item, a3, a4, a5, a2);
+    if (id < 0 || id >= lift_field<int32_t>(broadphase, 0xc)) {
+        return 0u;
+    }
+
+    uint8_t* items = lift_field<uint8_t*>(broadphase, 0x10);
+    if (lift_field<int32_t>(items + static_cast<size_t>(id) * 0x9c, 0x8) != id) {
+        return 0u;
+    }
+
+    return 1u;
+}
+} // namespace lift_007C8AC0

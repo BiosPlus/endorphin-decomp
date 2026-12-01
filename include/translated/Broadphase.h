@@ -9,8 +9,8 @@
 namespace lifted_layout {
 struct Broadphase_Fields {
     // +0x4   uint8_t                  defaultPairState  (evidence: 0x007DE210)
-    // +0xC   int32_t                  capacity  (evidence: 0x007DE210)
-    // +0x10  uint8_t*                 items  (evidence: 0x007DE210)
+    // +0xC   int32_t                  capacity  (evidence: 0x007C8AC0, 0x007DE210)
+    // +0x10  uint8_t*                 items  (evidence: 0x007C8AC0, 0x007DE210)
     // +0x14  int32_t*                 freeList  (evidence: 0x007DE210)
     // +0x18  int32_t                  freeCount  (evidence: 0x007DE210)
     // +0x20  uint8_t*                 pairMatrix  (evidence: 0x007DE210)
