@@ -6143,14 +6143,17 @@ struct Unknown_Fields {
     // +0x6A0 uint8_t                  vec_0x6A0  (evidence: 0x0057AD10) // CONFLICT: multiple definitions at +0x6A0
     // +0x6A4 void*                    buf_0x6A4  (evidence: 0x0057AD10) // CONFLICT: multiple definitions at +0x6A4
     // +0x6A4 uint32_t                 field_0x6A4  (evidence: 0x0057AB30) // CONFLICT: multiple definitions at +0x6A4
+    // +0x6A4 uint8_t*                 records54Begin  (evidence: 0x0057B1B0) // CONFLICT: multiple definitions at +0x6A4
     // +0x6A8 void*                    end_0x6A8  (evidence: 0x0057AD10) // CONFLICT: multiple definitions at +0x6A8
     // +0x6A8 uint32_t                 field_0x6A8  (evidence: 0x0057AB30) // CONFLICT: multiple definitions at +0x6A8
+    // +0x6A8 uint8_t*                 records54End  (evidence: 0x0057B1B0) // CONFLICT: multiple definitions at +0x6A8
     // +0x6AC void*                    cap_0x6AC  (evidence: 0x0057AD10) // CONFLICT: multiple definitions at +0x6AC
     // +0x6AC uint32_t                 field_0x6AC  (evidence: 0x0057AB30) // CONFLICT: multiple definitions at +0x6AC
     // +0x6B0 float                    field_0x6b0  (evidence: 0x0057AE30) // CONFLICT: multiple definitions at +0x6B0
     // +0x6B0 uint32_t                 field_0x6b0  (evidence: 0x005798B0) // CONFLICT: multiple definitions at +0x6B0
     // +0x6B4 uint8_t                  field_0x6B4  (evidence: 0x0057AB30) // CONFLICT: multiple definitions at +0x6B4
     // +0x6B4 void*                    field_0x6b4  (evidence: 0x0057AE30) // CONFLICT: multiple definitions at +0x6B4
+    // +0x6B4 void*                    records20  (evidence: 0x0057B1B0) // CONFLICT: multiple definitions at +0x6B4
     // +0x6B4 uint8_t                  vec_0x6B4  (evidence: 0x0057AD10) // CONFLICT: multiple definitions at +0x6B4
     // +0x6B8 void*                    buf_0x6B8  (evidence: 0x0057AD10) // CONFLICT: multiple definitions at +0x6B8
     // +0x6B8 uint32_t                 field_0x6B8  (evidence: 0x0057AB30) // CONFLICT: multiple definitions at +0x6B8

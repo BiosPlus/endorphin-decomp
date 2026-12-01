@@ -10279,3 +10279,211 @@ void fn_00575400(void* self, void* arg1, void* arg2) {
     ext_0067E510(esi, rowv);
 }
 } // namespace lift_00575400
+
+// [0x0057B1B0] sub_0057B1B0 (1062 bytes)
+namespace lift_0057B1B0 {
+// Callees (lifted at their own VAs; prototypes match the caller's pushes).
+extern void __thiscall ext_00575D50(void* self, void* stream, void* out0, void* out1, void* out2);
+extern void* __thiscall ext_00574D30(void* self);
+// Known callee 0x00574F70: setVectorComponentByName (stdcall: obj, key string, float value)
+extern uint8_t __stdcall ext_00574F70(void* obj, const void* key, float value);
+extern void* __thiscall ext_00574D90(void* self);
+extern void __thiscall ext_00579520(void* self, void* elem);
+extern void __thiscall ext_0057B100(void* self, void* elemRef);
+extern void __cdecl ext_00556740(void* begin, void* end, void* vecObj, uint32_t count);
+extern void __cdecl ext_006A5C5C(uint32_t arg);
+
+extern int mem_0089E084;
+extern int mem_0092508C;
+extern int mem_00925078;
+extern int mem_00925088;
+extern int mem_00925090;
+extern int mem_00925134;
+extern int mem_00924FDC;
+extern int mem_00924FC4;
+extern int mem_0092B4A8;
+extern int mem_00924ECC;
+extern int mem_00924FD0;
+extern int mem_00924FF4;
+
+// IAT/CRT slot function types (MSVC80 ABI).
+using AssignFn   = void* (__thiscall*)(void* self, const void* src);
+using EqFn       = bool (__cdecl*)(const void* a, const void* b);
+using PlusCStrFn = void* (__cdecl*)(void* ret, const void* lhs, const char* rhs);
+using PlusStrFn  = void* (__cdecl*)(void* ret, const void* lhs, const void* rhs);
+using DtorFn     = void (__thiscall*)(void* self);
+using ReadFn     = void* (__thiscall*)(void* self, void* buf, int32_t n);
+using TellgFn    = void* (__thiscall*)(void* self, void* ret);
+using SeekgFn    = void* (__thiscall*)(void* self, const void* pos);
+using EofFn      = bool (__thiscall*)(void* self);
+using InvalidFn  = void (__cdecl*)(void);
+
+// Frame bytes: f[X] corresponds to asm [S+X], where S is esp after `push edi`.
+// Element addresses are 32-bit values stored in the frame, as in the original.
+static inline uint8_t* P(uint32_t a) {
+    return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(a));
+}
+
+// @name Unknown::readCountedRecordsFromStream_0057B1B0
+// @class Unknown
+// @summary Reads a counted block of records from a std::istream; matches or appends 0xA0-byte entries and pushes one 20-byte record, returning false unless the stream check fails.
+// @field Unknown +0x6A4 uint8_t* records54Begin
+// @field Unknown +0x6A8 uint8_t* records54End
+// @field Unknown +0x6B4 void* records20
+uint8_t __thiscall fn_0057B1B0(void* self, void* stream, int32_t expected)
+{
+    (void)&mem_0089E084; // SEH scope-table reference from the prologue (boilerplate)
+
+    alignas(8) uint8_t f[0x190] = {};
+    auto U32 = [&](ptrdiff_t off) -> uint32_t& { return lift_field<uint32_t>(f, off); };
+    auto I32 = [&](ptrdiff_t off) -> int32_t& { return lift_field<int32_t>(f, off); };
+    auto U8  = [&](ptrdiff_t off) -> uint8_t& { return lift_field<uint8_t>(f, off); };
+
+    // 0x57B1EA: ecx=self; args (stream, &[S+0x18], &[S+0x1c], &[S+0x30])
+    ext_00575D50(self, stream, f + 0x18, f + 0x1C, f + 0x30);
+
+    // 0x57B1F6: stream->tellg() via IAT slot, fpos returned through [S+0x16c]
+    uint8_t* pos = static_cast<uint8_t*>(
+        (*reinterpret_cast<TellgFn*>(&mem_0092508C))(stream, f + 0x16C));
+    int32_t edi = lift_field<int32_t>(pos, 8) + lift_field<int32_t>(pos, 0);
+
+    if (expected != I32(0x18)) {
+        // 0x57B211..0x57B249: seek to (edi + [S+0x10] - 6), then report eof on the stream.
+        int32_t fpos[6] = {};
+        fpos[0] = edi + static_cast<int32_t>(U32(0x10)) - 6;
+        (*reinterpret_cast<SeekgFn*>(&mem_00925078))(stream, fpos);
+        uint8_t* vtbl = *reinterpret_cast<uint8_t**>(stream);
+        void* ios = static_cast<uint8_t*>(stream) + lift_field<int32_t>(vtbl, 4);
+        bool eof = (*reinterpret_cast<EofFn*>(&mem_00925088))(ios);
+        return eof ? 1 : 0;
+    }
+
+    // 0x57B24E: main path (count matches expected)
+    U32(0x24) = 0;
+    U32(0x28) = 0;
+    U32(0x2C) = 0;
+    uint32_t eaxOld = U32(0x10);
+    U8(0x18C) = 0;
+    int32_t esi = edi + static_cast<int32_t>(eaxOld) - 6;
+    U32(0x10) = 0;
+    ext_00574D30(f + 0x40); // temp ThreeStrings
+    U32(0x1C) = U32(0x30);
+    U8(0x18C) = 1;
+
+    if (edi < esi) {
+        // 0x57B290..0x57B29F: loop count = ((esi - edi - 1) >> 3) + 1
+        I32(0x18) = static_cast<int32_t>((static_cast<uint32_t>(esi - edi - 1) >> 3) + 1);
+        uint32_t ebx = 0;
+        for (;;) {
+            // 0x57B2A5: read 8 bytes (one double) into [S+0x38]
+            (*reinterpret_cast<ReadFn*>(&mem_00925090))(stream, f + 0x38, 8);
+
+            // bounds check against records54 (begin/end, stride 0x54)
+            uint32_t begin = lift_field<uint32_t>(self, 0x6A4);
+            uint32_t endp = lift_field<uint32_t>(self, 0x6A8);
+            int32_t size = static_cast<int32_t>(endp - begin) / 0x54;
+            if (begin == 0 || !(U32(0x10) < static_cast<uint32_t>(size))) {
+                (*reinterpret_cast<InvalidFn*>(&mem_00925134))();
+            }
+            uint32_t rec = begin + ebx;
+
+            // copy the three strings of the record into temp ThreeStrings at [S+0x40]
+            (*reinterpret_cast<AssignFn*>(&mem_00924FDC))(f + 0x40, P(rec));
+            (*reinterpret_cast<AssignFn*>(&mem_00924FDC))(f + 0x5C, P(rec + 0x1C));
+            (*reinterpret_cast<AssignFn*>(&mem_00924FDC))(f + 0x78, P(rec + 0x38));
+
+            uint32_t cur = U32(0x24);
+            uint32_t endv = U32(0x28);
+            U32(0x10) += 1;
+            ebx += 0x54;
+            U32(0x34) = ebx;
+            bool found = false;
+            if (cur > endv) {
+                (*reinterpret_cast<InvalidFn*>(&mem_00925134))();
+            }
+
+            // scan the 0xA0-byte vector at [S+0x24] for an entry whose first two strings match
+            for (;;) {
+                if (!(U32(0x24) <= endv)) {
+                    (*reinterpret_cast<InvalidFn*>(&mem_00925134))();
+                }
+                if (cur >= endv) break;
+
+                bool match0 = (*reinterpret_cast<EqFn*>(&mem_00924FC4))(P(cur), f + 0x40);
+                if (match0) {
+                    if (!(cur < U32(0x28))) {
+                        (*reinterpret_cast<InvalidFn*>(&mem_00925134))();
+                    }
+                    bool match1 = (*reinterpret_cast<EqFn*>(&mem_00924FC4))(P(cur + 0x1C), f + 0x5C);
+                    if (match1) {
+                        if (!(cur < U32(0x28))) {
+                            (*reinterpret_cast<InvalidFn*>(&mem_00925134))();
+                        }
+                        found = true;
+                        float v = static_cast<float>(lift_field<double>(f, 0x38));
+                        lift_field<float>(f, 0x14) = v;
+                        ext_00574F70(P(cur), f + 0x78, v);
+                    }
+                }
+
+                // 0x57B3C2: advance by one 0xA0 entry
+                endv = U32(0x28);
+                if (!(cur < endv)) {
+                    (*reinterpret_cast<InvalidFn*>(&mem_00925134))();
+                }
+                cur += 0xA0;
+            }
+
+            if (!found) {
+                // 0x57B3E7: build a new FourStringsAndFloats at [S+0xCC]
+                ext_00574D90(f + 0xCC);
+                (*reinterpret_cast<AssignFn*>(&mem_00924FDC))(f + 0xCC, f + 0x40);
+                (*reinterpret_cast<AssignFn*>(&mem_00924FDC))(f + 0xE8, f + 0x5C);
+                (*reinterpret_cast<AssignFn*>(&mem_00924FDC))(f + 0x104, f + 0x78);
+
+                // composed key string: (str0 + ":") + [S+0xB0] -> [S+0x5C] -> element.str3
+                (*reinterpret_cast<PlusCStrFn*>(&mem_00924ECC))(
+                    f + 0x94, f + 0x40, reinterpret_cast<const char*>(&mem_0092B4A8));
+                (*reinterpret_cast<PlusStrFn*>(&mem_00924FD0))(f + 0x5C, f + 0x94, f + 0xB0);
+                (*reinterpret_cast<AssignFn*>(&mem_00924FDC))(f + 0x120, f + 0x5C);
+
+                (*reinterpret_cast<DtorFn*>(&mem_00924FF4))(f + 0xB0);
+                (*reinterpret_cast<DtorFn*>(&mem_00924FF4))(f + 0x94);
+
+                float v2 = static_cast<float>(lift_field<double>(f, 0x38));
+                lift_field<float>(f, 0x14) = v2;
+                ext_00574F70(f + 0xCC, f + 0x78, v2);
+
+                // append the 0xA0 element to the vector at [S+0x20] (lea ecx,[esp+0x24] after push)
+                ext_00579520(f + 0x20, f + 0xCC);
+
+                (*reinterpret_cast<DtorFn*>(&mem_00924FF4))(f + 0x120);
+                (*reinterpret_cast<DtorFn*>(&mem_00924FF4))(f + 0x104);
+                (*reinterpret_cast<DtorFn*>(&mem_00924FF4))(f + 0xE8);
+                (*reinterpret_cast<DtorFn*>(&mem_00924FF4))(f + 0xCC);
+            }
+
+            // 0x57B531: loop counter
+            I32(0x18) -= 1;
+            if (I32(0x18) == 0) {
+                break;
+            }
+            ebx = U32(0x34);
+        }
+    }
+
+    // 0x57B53E: append a 20-byte record by reference to records20 (self+0x6B4)
+    ext_0057B100(static_cast<uint8_t*>(self) + 0x6B4, f + 0x1C);
+
+    (*reinterpret_cast<DtorFn*>(&mem_00924FF4))(f + 0x78);
+    (*reinterpret_cast<DtorFn*>(&mem_00924FF4))(f + 0x5C);
+    (*reinterpret_cast<DtorFn*>(&mem_00924FF4))(f + 0x40);
+
+    uint32_t vb = U32(0x24);
+    if (vb != 0) {
+        ext_00556740(P(vb), P(U32(0x2C)), f + 0x24, U32(0x14));
+        ext_006A5C5C(U32(0x34));
+    }
+    return 0; // xor al,al
+}
+} // namespace lift_0057B1B0
