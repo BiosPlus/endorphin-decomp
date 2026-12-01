@@ -10,12 +10,20 @@
 // Recovered field layout for Grid:
 namespace lifted_layout {
 struct Grid_Fields {
-    // +0x0   int32_t                  baseOffset  (evidence: 0x00518650)
+    // +0x0   int32_t                  baseOffset  (evidence: 0x00518650) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void**                   vtable  (evidence: 0x0078D940) // CONFLICT: multiple definitions at +0x0
     // +0x4   int32_t                  width  (evidence: 0x00518650)
-    // +0x48  int32_t                  width  (evidence: 0x00791FF0)
-    // +0x4C  int32_t                  height  (evidence: 0x00791FF0)
+    // +0x18  int32_t                  field_0x18  (evidence: 0x0078D940)
+    // +0x1C  int32_t                  field_0x1c  (evidence: 0x0078D940)
+    // +0x48  int32_t                  field_0x48  (evidence: 0x0078D940) // CONFLICT: multiple definitions at +0x48
+    // +0x48  int32_t                  width  (evidence: 0x00791FF0) // CONFLICT: multiple definitions at +0x48
+    // +0x4C  int32_t                  field_0x4c  (evidence: 0x0078D940) // CONFLICT: multiple definitions at +0x4C
+    // +0x4C  int32_t                  height  (evidence: 0x00791FF0) // CONFLICT: multiple definitions at +0x4C
     // +0x50  double*                  data  (evidence: 0x00791FF0)
-    // +0x60  int32_t                  field_0x60  (evidence: 0x00791FF0)
+    // +0x54  void*                    field_0x54  (evidence: 0x0078D940)
+    // +0x58  void*                    field_0x58  (evidence: 0x0078D940)
+    // +0x5C  int32_t                  field_0x5c  (evidence: 0x0078D940)
+    // +0x60  int32_t                  field_0x60  (evidence: 0x0078D940, 0x00791FF0)
     // +0x64  uint8_t                  leftDegenerate  (evidence: 0x00791FF0)
     // +0x65  uint8_t                  rightDegenerate  (evidence: 0x00791FF0)
     // +0x66  uint8_t                  topDegenerate  (evidence: 0x00791FF0)

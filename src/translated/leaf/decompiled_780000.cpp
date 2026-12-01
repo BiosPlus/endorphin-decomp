@@ -7897,3 +7897,75 @@ extern uint8_t __fastcall fn_007858A0(void* self, void* /*edx*/, void* node, uin
     return result;
 }
 } // namespace lift_007858A0
+
+// [0x0078D940]
+namespace lift_0078D940 {
+// @name Grid::rebuildAndUpdate
+// @class Grid
+// @summary Rebuilds grid buffers if dirty, checks boundary degeneracy, and updates state.
+// @field Grid +0x00 void** vtable
+// @field Grid +0x18 int32_t field_0x18
+// @field Grid +0x1c int32_t field_0x1c
+// @field Grid +0x48 int32_t field_0x48
+// @field Grid +0x4c int32_t field_0x4c
+// @field Grid +0x54 void* field_0x54
+// @field Grid +0x58 void* field_0x58
+// @field Grid +0x5c int32_t field_0x5c
+// @field Grid +0x60 int32_t field_0x60
+
+
+extern void __cdecl ext_006A5C5C(void* ptr);
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void __thiscall ext_00791FF0(void* self);
+
+using Vfn0 = void(__thiscall*)(void*);
+using Vfn1 = void(__thiscall*)(void*, void*);
+
+extern void __thiscall fn_0078D940(void* self, void* arg1) {
+    if (lift_field<int32_t>(self, 0x5c) != 0) {
+        for (int32_t off = 0x48; off <= 0x5c; off += 4) {
+            void** vtbl = lift_field<void**>(self, 0x00);
+            reinterpret_cast<Vfn0>(vtbl[off / 4])(self);
+        }
+
+        void* buf54 = lift_field<void*>(self, 0x54);
+        if (buf54 != nullptr) {
+            ext_006A5C5C(buf54);
+        }
+
+        void* buf58 = lift_field<void*>(self, 0x58);
+        if (buf58 != nullptr) {
+            ext_006A5C5C(buf58);
+        }
+
+        int32_t count = lift_field<int32_t>(self, 0x48)
+                      * lift_field<int32_t>(self, 0x1c)
+                      * lift_field<int32_t>(self, 0x18)
+                      * lift_field<int32_t>(self, 0x4c);
+        uint32_t bytes = static_cast<uint32_t>(count) << 5;
+
+        lift_field<void*>(self, 0x54) = ext_006A5C62(bytes);
+
+        int32_t count2 = lift_field<int32_t>(self, 0x48)
+                       * lift_field<int32_t>(self, 0x1c)
+                       * lift_field<int32_t>(self, 0x18)
+                       * lift_field<int32_t>(self, 0x4c);
+        uint32_t bytes2 = static_cast<uint32_t>(count2) << 5;
+
+        lift_field<void*>(self, 0x58) = ext_006A5C62(bytes2);
+        lift_field<int32_t>(self, 0x5c) = 0;
+    }
+
+    if (lift_field<int32_t>(self, 0x60) != 0) {
+        ext_00791FF0(self);
+    }
+
+    void** vtbl = lift_field<void**>(self, 0x00);
+    reinterpret_cast<Vfn0>(vtbl[0x60 / 4])(self);
+
+    if (arg1 != nullptr) {
+        void** vtbl2 = lift_field<void**>(self, 0x00);
+        reinterpret_cast<Vfn1>(vtbl2[0x64 / 4])(self, arg1);
+    }
+}
+} // namespace lift_0078D940
