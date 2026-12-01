@@ -5008,7 +5008,7 @@ struct Unknown_Fields {
     // +0x1D4 int32_t*                 field_0x1d4  (evidence: 0x006D8280) // CONFLICT: multiple definitions at +0x1D4
     // +0x1D4 std::uint8_t             field_0x1d4  (evidence: 0x007C6810) // CONFLICT: multiple definitions at +0x1D4
     // +0x1D4 uint32_t                 field_0x1d4  (evidence: 0x005EBC10, 0x005ECBA0, 0x005EDA00, 0x006D8210, 0x00717EC0, 0x00725AE0, 0x007C8490, 0x007CAF70) // CONFLICT: multiple definitions at +0x1D4
-    // +0x1D4 uint8_t*                 field_0x1d4  (evidence: 0x00558E90) // CONFLICT: multiple definitions at +0x1D4
+    // +0x1D4 uint8_t*                 field_0x1d4  (evidence: 0x00558E90, 0x00565E70) // CONFLICT: multiple definitions at +0x1D4
     // +0x1D4 void*                    field_0x1d4  (evidence: 0x00556250) // CONFLICT: multiple definitions at +0x1D4
     // +0x1D4 void**                   field_0x1d4  (evidence: 0x005ECCA0) // CONFLICT: multiple definitions at +0x1D4
     // +0x1D4 void**                   itemsBegin  (evidence: 0x005EB9E0) // CONFLICT: multiple definitions at +0x1D4
@@ -5030,7 +5030,7 @@ struct Unknown_Fields {
     // +0x1D8 uint32_t                 field_0x1d8  (evidence: 0x005EBC10, 0x005ECBA0, 0x005EDA00, 0x00725AE0, 0x00798570, 0x0079B160, 0x007BEE40, 0x007EFF60) // CONFLICT: multiple definitions at +0x1D8
     // +0x1D8 uint64_t                 field_0x1d8  (evidence: 0x00791400) // CONFLICT: multiple definitions at +0x1D8
     // +0x1D8 uint8_t                  field_0x1d8  (evidence: 0x00743AD0) // CONFLICT: multiple definitions at +0x1D8
-    // +0x1D8 uint8_t*                 field_0x1d8  (evidence: 0x00558E90) // CONFLICT: multiple definitions at +0x1D8
+    // +0x1D8 uint8_t*                 field_0x1d8  (evidence: 0x00558E90, 0x00565E70) // CONFLICT: multiple definitions at +0x1D8
     // +0x1D8 void*                    field_0x1d8  (evidence: 0x00556250) // CONFLICT: multiple definitions at +0x1D8
     // +0x1D8 void**                   field_0x1d8  (evidence: 0x005ECCA0) // CONFLICT: multiple definitions at +0x1D8
     // +0x1D8 uint32_t                 globalHandle  (evidence: 0x0079B5B0) // CONFLICT: multiple definitions at +0x1D8

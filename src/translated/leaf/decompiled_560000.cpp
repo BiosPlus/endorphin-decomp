@@ -7658,3 +7658,99 @@ extern void __thiscall fn_00564A00(void* self, void* model) {
     reinterpret_cast<StringDtor>(mem_00924FF4)(&name_str);
 }
 } // namespace lift_00564A00
+
+// [0x00565E70]
+namespace lift_00565E70 {
+extern uint8_t __stdcall ext_00553960(void* obj);
+extern void* __thiscall ext_00565120(void* self, void* nameSource);
+extern void __thiscall ext_005655C0(void* self, void* model, void* obj);
+extern void(__cdecl* mem_00925134)(void);
+
+// @name Unknown::exportTransformKeyframesRecursive
+// @class Unknown
+// @summary Exports transform keyframes for obj if valid and a matching CSLModel exists, then recurses over its child-pointer vector at +0x1d4..+0x1d8.
+// @field Unknown +0x1d4 uint8_t* field_0x1d4
+// @field Unknown +0x1d8 uint8_t* field_0x1d8
+void __thiscall fn_00565E70(void* self, void* obj) {
+    if (obj == nullptr) {
+        return;
+    }
+    if (ext_00553960(obj) != 0) {
+        return;
+    }
+    void* model = ext_00565120(self, obj);
+    if (model == nullptr) {
+        return;
+    }
+
+    ext_005655C0(self, model, obj);
+
+    uint8_t* ob = reinterpret_cast<uint8_t*>(obj);
+    uint8_t* it = *reinterpret_cast<uint8_t**>(ob + 0x1d4);
+    if (it > *reinterpret_cast<uint8_t**>(ob + 0x1d8)) {
+        mem_00925134();
+    }
+
+    for (;;) {
+        uint8_t* end = *reinterpret_cast<uint8_t**>(ob + 0x1d8);
+        if (*reinterpret_cast<uint8_t**>(ob + 0x1d4) > end) {
+            mem_00925134();
+        }
+        if (it == end) {
+            break;
+        }
+        if (it >= *reinterpret_cast<uint8_t**>(ob + 0x1d8)) {
+            mem_00925134();
+        }
+        void* elem = *reinterpret_cast<void**>(it);
+        fn_00565E70(self, elem);
+        if (it >= *reinterpret_cast<uint8_t**>(ob + 0x1d8)) {
+            mem_00925134();
+        }
+        it += 4;
+    }
+}
+} // namespace lift_00565E70
+
+// [0x00566CE0]
+namespace lift_00566CE0 {
+extern void* ext_00564E60(void* self);
+extern void __thiscall ext_00565300(void* self, void* target, void* model);
+extern void __thiscall ext_00566020(void* self, int32_t arg1, int32_t arg2);
+extern void __thiscall ext_005788D0(void* self);
+
+extern int mem_00924FE4; // MSVCP80 std::basic_string<char>::basic_string(const char*)
+extern int mem_00924FF4; // MSVCP80 std::basic_string<char>::~basic_string()
+
+using StringCtorCStrFn = void(__thiscall*)(void* self, const char* str);
+using StringDtorFn     = void(__thiscall*)(void* self);
+using VFunc5CFn        = void(__thiscall*)(void* self, const void* str);
+
+// @name XSIImporter::importModelHierarchy
+// @class XSIImporter
+// @summary Initializes the target node's name, finds the model or root, imports the model node, and aligns the hierarchy.
+// @field XSIImporter +0x414 uint8_t* field_0x414
+void __thiscall fn_00566CE0(void* self) {
+    uint8_t* base = *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(self) + 0x414);
+    uint8_t* target = base + 0x160;
+    if (target != nullptr) {
+        alignas(4) uint8_t temp[0x1C];
+        auto ctor = *reinterpret_cast<StringCtorCStrFn*>(&mem_00924FE4);
+        auto dtor = *reinterpret_cast<StringDtorFn*>(&mem_00924FF4);
+
+        ctor(temp, reinterpret_cast<const char*>(0x00928B5D));
+        void** vtable = *reinterpret_cast<void***>(target);
+        auto vfunc = reinterpret_cast<VFunc5CFn>(vtable[0x5C / sizeof(void*)]);
+        vfunc(target, temp);
+        dtor(temp);
+    }
+
+    void* model = ext_00564E60(self);
+    if (model != nullptr) {
+        ext_00565300(self, target, model);
+        ext_00566020(self, static_cast<int32_t>(reinterpret_cast<uintptr_t>(target)),
+                     static_cast<int32_t>(reinterpret_cast<uintptr_t>(model)));
+        ext_005788D0(self);
+    }
+}
+} // namespace lift_00566CE0
