@@ -8643,3 +8643,59 @@ void __thiscall fn_00441E30(void* self, void* arg1, void* arg2) {
     }
 }
 } // namespace lift_00441E30
+
+// [0x0044AE80] sub_0044AE80 (124 bytes)
+namespace lift_0044AE80 {
+extern void __thiscall ext_0045D270(void* self);
+extern void* __cdecl ext_00468180(void);
+extern void __thiscall ext_0044A900(void* self);
+
+extern void* mem_00925688; // USER32!InvalidateRect
+extern void* mem_0092568C; // USER32!UpdateWindow
+
+namespace lift_0044AE80 {
+
+using VSlot0Void = void(__thiscall*)(void* self);
+using InvalidateRectFn = int32_t(__stdcall*)(void* hwnd, const void* rect, int32_t erase);
+using UpdateWindowFn = int32_t(__stdcall*)(void* hwnd);
+
+inline void* vtable_entry(void* obj, size_t index) {
+    void** vtable = *reinterpret_cast<void***>(obj);
+    return vtable[index];
+}
+
+// @name sub_0044AE80
+// @summary Updates child controls at +0xe0/+0xe4/+0xe8, invalidates and repaints their windows, invokes vslot+0x04 on global object, and tail-calls ext_0044A900.
+// @field Unknown +0xe0 void* field_0xe0
+// @field Unknown +0xe4 void* field_0xe4
+// @field Unknown +0xe8 void* field_0xe8
+void __thiscall fn_0044AE80(void* self) {
+    void* objE0 = lift_field<void*>(self, 0xe0);
+    reinterpret_cast<VSlot0Void>(vtable_entry(objE0, 0x1b4 / 4))(objE0);
+
+    void* objE4 = lift_field<void*>(self, 0xe4);
+    ext_0045D270(objE4);
+
+    auto invalidateRect = reinterpret_cast<InvalidateRectFn>(mem_00925688);
+    auto updateWindow = reinterpret_cast<UpdateWindowFn>(mem_0092568C);
+
+    void* hwndE4 = lift_field<void*>(lift_field<void*>(self, 0xe4), 0x20);
+    invalidateRect(hwndE4, nullptr, 1);
+
+    hwndE4 = lift_field<void*>(lift_field<void*>(self, 0xe4), 0x20);
+    updateWindow(hwndE4);
+
+    void* hwndE8 = lift_field<void*>(lift_field<void*>(self, 0xe8), 0x20);
+    invalidateRect(hwndE8, nullptr, 1);
+
+    hwndE8 = lift_field<void*>(lift_field<void*>(self, 0xe8), 0x20);
+    updateWindow(hwndE8);
+
+    void* globalObj = ext_00468180();
+    reinterpret_cast<VSlot0Void>(vtable_entry(globalObj, 0x4 / 4))(globalObj);
+
+    ext_0044A900(self);
+}
+
+} // namespace lift_0044AE80
+} // namespace lift_0044AE80
