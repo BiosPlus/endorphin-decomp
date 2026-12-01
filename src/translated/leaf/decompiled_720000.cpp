@@ -7499,3 +7499,149 @@ bool __thiscall fn_00724FD0(void* self, int32_t index) {
     return ext_00724FE0(self, index + 1);
 }
 } // namespace lift_00724FD0
+
+// [0x00724850] sub_00724850 (928 bytes)
+namespace lift_00724850 {
+struct FbxStringTemp {
+    uint8_t data[0x4c];
+};
+
+extern void __thiscall ext_007275F0(void* self, const char* name);
+extern void __thiscall ext_00728410(void* self);
+extern void __thiscall ext_00727C80(void* self, int32_t val);
+extern void __thiscall ext_007283B0(void* self);
+extern int32_t __fastcall ext_006B99C0(void* self);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern void __thiscall ext_007279A0(void* self, int32_t val);
+extern void __thiscall ext_00727FE0(void* self, double val);
+extern void __thiscall ext_007284D0(void* self);
+extern void* __thiscall ext_006B9D10(void* self);
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+extern void* __thiscall ext_006BA220(void* self, const char* s);
+extern void* __thiscall ext_006B9D80(void* self, int32_t s);
+extern void __thiscall ext_00724BF0(void* self, const char* name, FbxStringTemp temp);
+extern void __thiscall ext_006B9D70(void* self);
+
+extern const char mem_00AACDE0[];
+extern const char mem_00AACDCC[];
+extern const char mem_00AACDC0[];
+extern const char mem_00AACDB0[];
+extern const char mem_00AACD74[];
+extern const char mem_00AACD68[];
+extern const char mem_00AACD50[];
+extern const char mem_00AACD3C[];
+extern const char mem_00AACD28[];
+extern const char mem_00AACD14[];
+extern const char mem_00AACD0C[];
+extern const char mem_00AACD04[];
+extern const char mem_00AACCFC[];
+extern const char mem_00AACCF8[];
+extern const char mem_00AACCF0[];
+extern const char mem_00AACCE8[];
+extern const char mem_00AACCE0[];
+extern const char mem_00AACCD4[];
+extern const char mem_00AACE80[];
+extern const char mem_00AACE78[];
+extern const char mem_00AACE6C[];
+extern const char mem_00AACCCC[];
+extern const char mem_00AACCC0[];
+extern const char mem_00AACCB8[];
+
+// @name Unknown::writeFbxHeaderExtension_00724850
+// @class Unknown
+// @summary Writes the FBXHeaderExtension block including version, encryption, optional camera resolution, creation timestamp, creator string, and other flags.
+// @field Unknown +0x04 int32_t fbxVersion
+// @field Unknown +0x15 uint8_t field_0x15
+// @field Unknown +0x17 uint8_t encryptionType
+// @field Unknown +0x1cc int32_t year
+// @field Unknown +0x1d0 int32_t month
+// @field Unknown +0x1d4 int32_t day
+// @field Unknown +0x1d8 int32_t hour
+// @field Unknown +0x1dc int32_t minute
+// @field Unknown +0x1e0 int32_t second
+// @field Unknown +0x1e4 int32_t millisecond
+bool __thiscall fn_00724850(void* self, void* cameraInfo) {
+    auto writeIntRecord = [&](const char* key, int32_t val) {
+        ext_007275F0(self, key);
+        ext_00727C80(self, val);
+        ext_007283B0(self);
+    };
+
+    ext_007275F0(self, mem_00AACDE0);
+    ext_00728410(self);
+
+    writeIntRecord(mem_00AACDCC, 0x3eb);
+    writeIntRecord(mem_00AACDC0, lift_field<int32_t>(self, 0x4));
+
+    if (lift_field<uint8_t>(self, 0x15) != 0) {
+        int32_t enc = lift_field<uint8_t>(self, 0x17) != 0 ? 1 : 0;
+        writeIntRecord(mem_00AACDB0, enc);
+    }
+
+    if (cameraInfo != nullptr && lift_field<uint8_t>(cameraInfo, 0) != 0) {
+        uint8_t* cam = static_cast<uint8_t*>(cameraInfo);
+        if (ext_006B99C0(cam + 0x50) != 0) {
+            ext_007275F0(self, mem_00AACD74);
+            ext_00728410(self);
+
+            int32_t camName = ext_006E7460(cam + 0x4);
+            ext_007275F0(self, mem_00AACD68);
+            ext_007279A0(self, camName);
+            ext_007283B0(self);
+
+            int32_t camMode = ext_006E7460(cam + 0x50);
+            ext_007275F0(self, mem_00AACD50);
+            ext_007279A0(self, camMode);
+            ext_007283B0(self);
+
+            ext_007275F0(self, mem_00AACD3C);
+            ext_00727FE0(self, lift_field<double>(cameraInfo, 0xa0));
+            ext_007283B0(self);
+
+            ext_007275F0(self, mem_00AACD28);
+            ext_00727FE0(self, lift_field<double>(cameraInfo, 0xa8));
+            ext_007283B0(self);
+
+            ext_007284D0(self);
+            ext_007283B0(self);
+        }
+    }
+
+    ext_007275F0(self, mem_00AACD14);
+    ext_00728410(self);
+
+    writeIntRecord(mem_00AACD0C, 0x3e8);
+    writeIntRecord(mem_00AACD04, lift_field<int32_t>(self, 0x1cc));
+    writeIntRecord(mem_00AACCFC, lift_field<int32_t>(self, 0x1d0));
+    writeIntRecord(mem_00AACCF8, lift_field<int32_t>(self, 0x1d4));
+    writeIntRecord(mem_00AACCF0, lift_field<int32_t>(self, 0x1d8));
+    writeIntRecord(mem_00AACCE8, lift_field<int32_t>(self, 0x1dc));
+    writeIntRecord(mem_00AACCE0, lift_field<int32_t>(self, 0x1e0));
+    writeIntRecord(mem_00AACCD4, lift_field<int32_t>(self, 0x1e4));
+
+    ext_007284D0(self);
+    ext_007283B0(self);
+
+    FbxStringTemp creatorStr = {};
+    ext_006B9D10(&creatorStr);
+    ext_006B9EC0(&creatorStr, mem_00AACE80);
+    ext_006BA220(&creatorStr, mem_00AACE78);
+    ext_006BA220(&creatorStr, mem_00AACE6C);
+
+    int32_t cstr = ext_006E7460(&creatorStr);
+    FbxStringTemp tempArg = {};
+    ext_006B9D80(&tempArg, cstr);
+    ext_00724BF0(self, mem_00AACCCC, tempArg);
+
+    ext_007275F0(self, mem_00AACCC0);
+    ext_00728410(self);
+    writeIntRecord(mem_00AACCB8, 0);
+    ext_007284D0(self);
+    ext_007283B0(self);
+    ext_007284D0(self);
+    ext_007283B0(self);
+
+    ext_006B9D70(&creatorStr);
+    return true;
+}
+} // namespace lift_00724850
