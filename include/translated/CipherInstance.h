@@ -8,7 +8,7 @@
 // Recovered field layout for CipherInstance:
 namespace lifted_layout {
 struct CipherInstance_Fields {
-    // +0x0   uint8_t                  mode  (evidence: 0x00852B30)
-    // +0x1   uint8_t[16]              iv  (evidence: 0x00852B30)
+    // +0x0   uint8_t                  mode  (evidence: 0x00852B30, 0x008530B0)
+    // +0x1   uint8_t[16]              iv  (evidence: 0x00852B30, 0x008530B0)
 };
 } // namespace lifted_layout

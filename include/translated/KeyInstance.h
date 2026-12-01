@@ -8,8 +8,8 @@
 // Recovered field layout for KeyInstance:
 namespace lifted_layout {
 struct KeyInstance_Fields {
-    // +0x0   uint8_t                  direction  (evidence: 0x00852B30)
-    // +0x4C  int32_t                  Nr  (evidence: 0x00852B30)
-    // +0x54  uint32_t[]               rk  (evidence: 0x00852B30)
+    // +0x0   uint8_t                  direction  (evidence: 0x00852B30, 0x008530B0)
+    // +0x4C  int32_t                  Nr  (evidence: 0x00852B30, 0x008530B0)
+    // +0x54  uint32_t[]               rk  (evidence: 0x00852B30, 0x008530B0)
 };
 } // namespace lifted_layout
