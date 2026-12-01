@@ -6990,3 +6990,140 @@ extern int32_t fn_00865240(uint8_t a1, uint16_t a2, uint16_t a3, uint16_t a4, ui
     return ret;
 }
 } // namespace lift_00865240
+
+// [0x00863380]
+namespace lift_00863380 {
+// @name DiscoverIpxNethaspServers
+// @summary Broadcasts IPX NetHASP discovery packets and collects unique server responses.
+
+
+extern int32_t ext_00860670(void);
+extern void ext_0085D510(uint8_t* dst, uint8_t val, uint32_t count);
+extern void* ext_0085D560(uint32_t size);
+extern void ext_00868510(void);
+extern void ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count);
+extern int32_t ext_008635C0(const uint8_t* rec);
+
+extern uint8_t mem_00BC6660[];
+extern uint32_t mem_00BC70F8;
+extern uint8_t mem_00BC666C[];
+extern uint32_t mem_00AB9610;
+extern uint32_t mem_00924210;
+extern uint32_t mem_00924248;
+extern uint32_t mem_00BC6720;
+extern uint32_t mem_00BC70D8;
+extern uint32_t mem_00BC70BC;
+extern uint8_t mem_00BC6578[];
+extern uint32_t mem_00BC70F4;
+
+struct LiftFdSet {
+    uint32_t fd_count;
+    uint32_t fd_array[1];
+};
+
+struct LiftTimeval {
+    int32_t tv_sec;
+    int32_t tv_usec;
+};
+
+int32_t __cdecl fn_00863380(void) {
+    if (ext_00860670() == 0) {
+        return static_cast<int32_t>(0xFFFFFEF2);
+    }
+
+    ext_0085D510(mem_00BC6660 + 2, 0, 4);
+    ext_0085D510(mem_00BC6660 + 6, 0xFF, 6);
+    *reinterpret_cast<uint16_t*>(mem_00BC6660) = 6;
+
+    using HtonsFn = uint16_t (__stdcall *)(uint16_t);
+    auto htons_fn = reinterpret_cast<HtonsFn>(static_cast<uintptr_t>(mem_00BC70F8));
+    *reinterpret_cast<uint16_t*>(mem_00BC666C) = htons_fn(0x452);
+
+    uint8_t* recv_buf = static_cast<uint8_t*>(ext_0085D560(0x604));
+    if (recv_buf == nullptr) {
+        return 1;
+    }
+
+    mem_00AB9610 = 4;
+    uint8_t* send_buf = static_cast<uint8_t*>(ext_0085D560(4));
+
+    using LocalFreeFn = void* (__stdcall *)(void*);
+    auto local_free = reinterpret_cast<LocalFreeFn>(static_cast<uintptr_t>(mem_00924210));
+
+    if (send_buf == nullptr) {
+        local_free(recv_buf);
+        return 1;
+    }
+
+    *reinterpret_cast<uint16_t*>(send_buf) = htons_fn(1);
+    *reinterpret_cast<uint16_t*>(send_buf + 2) = htons_fn(0x142);
+
+    ext_00868510();
+
+    using SleepFn = void (__stdcall *)(uint32_t);
+    auto sleep_fn = reinterpret_cast<SleepFn>(static_cast<uintptr_t>(mem_00924248));
+
+    using SendtoFn = int32_t (__stdcall *)(uint32_t, const void*, int32_t, int32_t, const void*, int32_t);
+    auto sendto_fn = reinterpret_cast<SendtoFn>(static_cast<uintptr_t>(mem_00BC70D8));
+
+    using SelectFn = int32_t (__stdcall *)(int32_t, LiftFdSet*, void*, void*, const LiftTimeval*);
+    auto select_fn = reinterpret_cast<SelectFn>(static_cast<uintptr_t>(mem_00BC70BC));
+
+    using RecvfromFn = int32_t (__stdcall *)(uint32_t, void*, int32_t, int32_t, void*, int32_t*);
+    auto recvfrom_fn = reinterpret_cast<RecvfromFn>(static_cast<uintptr_t>(mem_00BC70F4));
+
+    int32_t from_len = 0x10;
+    int32_t retry = 3;
+
+    do {
+        sleep_fn(0);
+        sendto_fn(mem_00BC6720, send_buf, 4, 0, mem_00BC6660, 0x10);
+
+        for (;;) {
+            LiftFdSet readfds{};
+            readfds.fd_count = 1;
+            readfds.fd_array[0] = mem_00BC6720;
+
+            LiftTimeval tv{};
+            tv.tv_sec = 0;
+            tv.tv_usec = 0x61A80;
+
+            int32_t sel_ret = select_fn(static_cast<int32_t>(mem_00BC6720 + 1), &readfds, nullptr, nullptr, &tv);
+            if (sel_ret <= 0) {
+                break;
+            }
+
+            int32_t recv_len = recvfrom_fn(mem_00BC6720, recv_buf, 0x5FA, 0, mem_00BC6578, &from_len);
+            if (recv_len <= 0 || recv_len >= 0x5FA) {
+                break;
+            }
+
+            int32_t count = (recv_len - 2) >> 6;
+            if (count != 0) {
+                uint8_t* ptr = recv_buf + (count << 6) + 0x33;
+                while (count != 0) {
+                    *(ptr - 0x40) = 0;
+                    ptr -= 0x40;
+                    --count;
+                    if (*(ptr - 0x2F) == 0x4E) {
+                        uint8_t rec[13];
+                        ext_0085D510(rec, 0, 13);
+                        rec[0] = 1;
+                        ext_0085D530(rec + 1, ptr + 1, 12);
+                        ext_008635C0(rec);
+                    }
+                }
+            }
+        }
+    } while (--retry != 0);
+
+    if (send_buf != nullptr) {
+        local_free(send_buf);
+    }
+    if (recv_buf != nullptr) {
+        local_free(recv_buf);
+    }
+
+    return 0;
+}
+} // namespace lift_00863380
