@@ -6104,3 +6104,108 @@ int32_t __cdecl fn_008530B0(void* cipher, void* key, const uint8_t* input, int32
     return -5;
 }
 } // namespace lift_008530B0
+
+// [0x00853410]
+namespace lift_00853410 {
+// @name aesDecryptPadded
+// @summary Decrypts AES-ECB or AES-CBC ciphertext with PKCS#7 padding removal.
+// @field AesContext +0x00 uint8_t initialized
+// @field AesContext +0x4c int numRounds
+// @field AesContext +0x54 uint32_t[] roundKeys
+
+
+extern void ext_00868E70(const uint8_t* in, uint8_t* out, const uint32_t* rk, int nr);
+
+int32_t fn_00853410(const uint8_t* modeAndIv, const uint8_t* ctx, const uint8_t* in, int32_t len, uint8_t* out) {
+    if (!modeAndIv || !ctx || *ctx == 0) {
+        return -5;
+    }
+    if (!in || len <= 0) {
+        return 0;
+    }
+    if ((len & 0xF) != 0) {
+        return -8;
+    }
+
+    int32_t numBlocks = len >> 4;
+    uint8_t mode = *modeAndIv;
+    uint8_t block[16];
+
+    if (mode == 1) {
+        int32_t fullBlocks = numBlocks - 1;
+        const uint8_t* src = in;
+        uint8_t* dst = out;
+        for (int32_t i = 0; i < fullBlocks; ++i) {
+            ext_00868E70(src, dst, reinterpret_cast<const uint32_t*>(ctx + 0x54),
+                         *reinterpret_cast<const int32_t*>(ctx + 0x4c));
+            src += 16;
+            dst += 16;
+        }
+        ext_00868E70(src, block, reinterpret_cast<const uint32_t*>(ctx + 0x54),
+                     *reinterpret_cast<const int32_t*>(ctx + 0x4c));
+
+        uint32_t pad = block[15];
+        if (pad >= 16) {
+            return -8;
+        }
+        uint32_t rem = 16 - pad;
+        for (uint32_t i = rem; i < 16; ++i) {
+            if (block[i] != pad) {
+                return -8;
+            }
+        }
+        std::memcpy(dst, block, rem);
+        return (numBlocks << 4) - static_cast<int32_t>(pad);
+    }
+
+    if (mode != 2) {
+        return -5;
+    }
+
+    const uint8_t* iv = modeAndIv + 1;
+    uint32_t iv0 = *reinterpret_cast<const uint32_t*>(iv + 0);
+    uint32_t iv1 = *reinterpret_cast<const uint32_t*>(iv + 4);
+    uint32_t iv2 = *reinterpret_cast<const uint32_t*>(iv + 8);
+    uint32_t iv3 = *reinterpret_cast<const uint32_t*>(iv + 12);
+
+    int32_t fullBlocks = numBlocks - 1;
+    const uint8_t* src = in;
+    uint8_t* dst = out;
+    for (int32_t i = 0; i < fullBlocks; ++i) {
+        ext_00868E70(src, block, reinterpret_cast<const uint32_t*>(ctx + 0x54),
+                     *reinterpret_cast<const int32_t*>(ctx + 0x4c));
+        *reinterpret_cast<uint32_t*>(dst + 0) = *reinterpret_cast<const uint32_t*>(block + 0) ^ iv0;
+        *reinterpret_cast<uint32_t*>(dst + 4) = *reinterpret_cast<const uint32_t*>(block + 4) ^ iv1;
+        *reinterpret_cast<uint32_t*>(dst + 8) = *reinterpret_cast<const uint32_t*>(block + 8) ^ iv2;
+        *reinterpret_cast<uint32_t*>(dst + 12) = *reinterpret_cast<const uint32_t*>(block + 12) ^ iv3;
+
+        iv0 = *reinterpret_cast<const uint32_t*>(src + 0);
+        iv1 = *reinterpret_cast<const uint32_t*>(src + 4);
+        iv2 = *reinterpret_cast<const uint32_t*>(src + 8);
+        iv3 = *reinterpret_cast<const uint32_t*>(src + 12);
+
+        src += 16;
+        dst += 16;
+    }
+
+    ext_00868E70(src, block, reinterpret_cast<const uint32_t*>(ctx + 0x54),
+                 *reinterpret_cast<const int32_t*>(ctx + 0x4c));
+    *reinterpret_cast<uint32_t*>(block + 0) ^= iv0;
+    *reinterpret_cast<uint32_t*>(block + 4) ^= iv1;
+    *reinterpret_cast<uint32_t*>(block + 8) ^= iv2;
+    *reinterpret_cast<uint32_t*>(block + 12) ^= iv3;
+
+    uint32_t pad = block[15];
+    if (pad == 0 || pad > 16) {
+        return -8;
+    }
+    uint32_t rem = 16 - pad;
+    for (uint32_t i = rem; i < 16; ++i) {
+        if (block[i] != pad) {
+            return -8;
+        }
+    }
+    std::memcpy(dst, block, rem);
+    return (numBlocks << 4) - static_cast<int32_t>(pad);
+}
+} // namespace lift_00853410
