@@ -9314,3 +9314,119 @@ void fn_00405960(void* self) {
     strDtor(filterStr);
 }
 } // namespace lift_00405960
+
+// [0x00404470]
+namespace lift_00404470 {
+// @name AviWriter::writeFramesFromBmps
+// @class AviWriter
+// @summary Opens an AVI file, creates a video stream, loads each BMP frame into a DIB and writes it to the AVI stream, then releases AVI handles.
+// @field AviWriter +0x508 void* progress_callback
+
+
+void __thiscall ext_00403980(void* self);
+void __thiscall ext_00403BA0(void* self, int32_t width, int32_t height, uint32_t frame_count, void* hwnd, uint32_t fps, uint8_t show_options);
+void* __thiscall ext_00529D70(void* ctx, const char* path, uint8_t flag);
+void __thiscall ext_00403E80(void* self, const void* lpFormat);
+void __thiscall ext_00403250(void* self, uint32_t frame_idx, void** dib_ptr);
+void __thiscall ext_00528CA0(void* ctx, void* ptr);
+void ext_006A5E60(const char* text, uint32_t type, uint32_t help_id);
+void __thiscall ext_00403290(void* self);
+
+extern uintptr_t mem_00925134;
+extern uintptr_t mem_00924FF0;
+extern uintptr_t mem_009241D0;
+
+void __thiscall fn_00404470(void* self, const void* frame_paths, void* hwnd, uint32_t fps, int32_t width, int32_t height) {
+    const uint8_t* vec_first = lift_field<const uint8_t*>(frame_paths, 0x04);
+    const uint8_t* vec_last = lift_field<const uint8_t*>(frame_paths, 0x08);
+    if (!vec_first) {
+        return;
+    }
+
+    uint32_t frame_count = static_cast<uint32_t>((vec_last - vec_first) / 0x1c);
+    if (frame_count == 0) {
+        return;
+    }
+
+    ext_00403980(self);
+
+    vec_first = lift_field<const uint8_t*>(frame_paths, 0x04);
+    vec_last = lift_field<const uint8_t*>(frame_paths, 0x08);
+    frame_count = vec_first ? static_cast<uint32_t>((vec_last - vec_first) / 0x1c) : 0;
+
+    ext_00403BA0(self, width, height, frame_count, hwnd, fps, 1);
+
+    void* progress = lift_field<void*>(self, 0x508);
+    if (progress) {
+        vec_first = lift_field<const uint8_t*>(frame_paths, 0x04);
+        vec_last = lift_field<const uint8_t*>(frame_paths, 0x08);
+        frame_count = vec_first ? static_cast<uint32_t>((vec_last - vec_first) / 0x1c) : 0;
+
+        using ProgressInitFn = void(__thiscall*)(void*, uint32_t, uint32_t);
+        uintptr_t* vtbl = *reinterpret_cast<uintptr_t**>(progress);
+        reinterpret_cast<ProgressInitFn>(vtbl[2])(progress, 0, frame_count);
+    }
+
+    using InvalidParamFn = void(__cdecl*)();
+    using CStrFn = const char*(__thiscall*)(const void*);
+    using GlobalLockFn = void*(__stdcall*)(void*);
+
+    auto invalid_param = reinterpret_cast<InvalidParamFn>(mem_00925134);
+    auto c_str_fn = reinterpret_cast<CStrFn>(mem_00924FF0);
+    auto global_lock = reinterpret_cast<GlobalLockFn>(mem_009241D0);
+
+    const uint8_t* cur = lift_field<const uint8_t*>(frame_paths, 0x04);
+    if (cur > lift_field<const uint8_t*>(frame_paths, 0x08)) {
+        invalid_param();
+    }
+
+    uint32_t frame_idx = 0;
+    uint8_t local_ctx = 0;
+
+    while (true) {
+        const uint8_t* end = lift_field<const uint8_t*>(frame_paths, 0x08);
+        if (lift_field<const uint8_t*>(frame_paths, 0x04) > end) {
+            invalid_param();
+        }
+        if (cur == end) {
+            break;
+        }
+        if (cur >= lift_field<const uint8_t*>(frame_paths, 0x08)) {
+            invalid_param();
+        }
+
+        const char* path = c_str_fn(cur);
+        void* dib = nullptr;
+        try {
+            void* hmem = ext_00529D70(&local_ctx, path, 1);
+            dib = global_lock(hmem);
+        } catch (const uint8_t* exc) {
+            ext_006A5E60(c_str_fn(exc + 0x0c), 0, 0);
+            ext_00403290(self);
+            return;
+        }
+
+        if (frame_idx == 0) {
+            ext_00403E80(self, dib);
+        }
+        ext_00403250(self, frame_idx, &dib);
+
+        progress = lift_field<void*>(self, 0x508);
+        if (progress) {
+            using ProgressStepFn = void(__thiscall*)(void*, uint32_t);
+            uintptr_t* vtbl = *reinterpret_cast<uintptr_t**>(progress);
+            reinterpret_cast<ProgressStepFn>(vtbl[1])(progress, frame_idx);
+        }
+
+        ext_00528CA0(&local_ctx, dib);
+
+        if (cur >= lift_field<const uint8_t*>(frame_paths, 0x08)) {
+            invalid_param();
+        }
+        cur += 0x1c;
+        frame_idx += 1;
+    }
+
+    ext_00403290(self);
+}
+} // namespace lift_00404470

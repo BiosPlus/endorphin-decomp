@@ -13,5 +13,6 @@ struct AviWriter_Fields {
     // +0x474 uint8_t[0x8C]            stream_info  (evidence: 0x00403BA0)
     // +0x500 void*                    compressed_stream  (evidence: 0x00403BA0)
     // +0x504 void*                    filename_cstr  (evidence: 0x00403980)
+    // +0x508 void*                    progress_callback  (evidence: 0x00404470)
 };
 } // namespace lifted_layout
