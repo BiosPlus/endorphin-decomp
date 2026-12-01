@@ -5386,3 +5386,167 @@ void fn_0079C220(void* self, const char* s, void* obj) {
     }
 }
 } // namespace lift_0079C220
+
+// [0x0079D3B0] sub_0079D3B0 (649 bytes)
+namespace lift_0079D3B0 {
+// @name Unknown::dispatchKeyedRead_0079D3B0
+// @class Unknown
+// @summary Gate on two probes of the object, then keyed lookup in the subobject at this+0x4, and dispatch on a 1-based index (17-entry jump table) to forward reads/writes through the second object's vtable; unexpected index formats a message with sprintf.
+// @field Unknown +0x04 uint8_t field_0x04
+
+// Known callee 0x00711D20: Unknown::TestMaskedFieldAt0x78 (Returns true when (this->field_0x78 & mask) is nonzero, else false.)
+extern bool ext_00711D20(void* self, DWORD mask);
+// Known callee 0x00711A50: Unknown::CompareArgWithTwo (Calls 0x00711A20 with self as this and the constant 2 as its stack argument, returning that result.)
+extern uint8_t ext_00711A50(void* self);
+// Known callee 0x00712000: getSubobjectField_00712000 (Calls fn_0071E680(self) and returns the uint32_t at offset +0x4 of the returned subobject.)
+extern uint32_t ext_00712000(void* self);
+// Known callee 0x00726770: selectAndClearSubobjectField (Looks up a key in the subobject at +0x250, sets its index, and clears offset +0x1C of its indexed entry.)
+extern bool ext_00726770(void* self, uint32_t key);
+// Known callee 0x00711DB0: getSubobjectField28 (Calls ext_0071E680 on self and returns the 32-bit field at offset +0x28 of the returned pointer.)
+extern uint32_t ext_00711DB0(void* self);
+// Known callee 0x00726B40: sub_00726B40 (Auto-lifted identical-shape clone of 0x00726AA0 (selectKeyAndFetchOrDefault).)
+extern uint32_t ext_00726B40(void* self, uint32_t key, uint32_t defaultValue);
+// Known callee 0x00726C20: Unknown::readDoubleOrDefault_00726C20 (Selects the key in the subobject; if found, reads the next double and returns it after a follow-up call, otherwise returns the caller-supplied default.)
+extern double ext_00726C20(void* self, uint32_t key, double dflt);
+// Known callee 0x00726CB0: Unknown::readDispatchedInt64_00726CB0 (Dispatches on the byte at +0x15 and the value at +0x1C4 to either read a 64-bit value directly or read a double, scale it and truncate it to int64; the result is written through the out pointer.)
+extern void ext_00726CB0(void* self, uint64_t* out);
+// Known callee 0x006B9D10: Unknown::InitAndReturnSelf (Calls sub_006B9910 on the object (zero-inits fields, sets vtable) and returns the same object pointer.)
+extern void* ext_006B9D10(void* self);
+// Known callee 0x006E7460: sub_006E7460 (Getter returning int32_t field at offset +0x0.)
+extern int32_t ext_006E7460(void* self);
+// Known callee 0x00726AA0: selectKeyAndFetchOrDefault (If key selection succeeds, fetches a value then finalizes and returns it; otherwise returns the default argument.)
+extern uint32_t ext_00726AA0(void* self, uint32_t key, uint32_t defaultValue);
+// Known callee 0x006B9D80: Unknown::initAssignCString_006B9D80 (Zero-initializes the object, assigns the C string argument to it, and returns this.)
+extern void* ext_006B9D80(void* self, const char* s);
+// Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk forwarding to sub_006B9970.)
+extern void ext_006B9D70(void* self);
+// Known callee 0x00726DB0: Unknown::readDoublesOrCopyQwords_00726DB0 (If the key selects a subobject, fill count doubles at dst via readNextDouble and finish; otherwise copy count 8-byte entries from src to dst (when src is non-null).)
+extern void ext_00726DB0(void* self, uint32_t key, void* dst, const void* src, uint32_t count);
+// Known callee 0x00726840: sub_00726840 (32B)
+extern void ext_00726840(void* self);
+
+// IAT slot for MSVCR80 sprintf (call [0x925218]).
+extern uintptr_t mem_00925218;
+// .rdata format string passed to sprintf (push 0xaafeb4).
+extern const char mem_00AAFEB4[];
+
+namespace {
+
+using FnU32 = uint32_t (*)(void*);
+using FnVoidU32 = void (*)(void*, uint32_t);
+using FnDbl = double (*)(void*);
+using FnVoidDbl = void (*)(void*, double);
+using FnVoidPtr4 = void (*)(void*, void*, uint32_t, uint32_t, uint32_t);
+using SprintfFn = int (*)(char*, const char*, ...);
+
+// Vtable slot of obj at byte offset `off` (vtable pointer lives at obj+0).
+template <typename Fn>
+inline Fn vfn(void* obj, ptrdiff_t off) {
+    void* vtbl = lift_field<void*>(obj, 0);
+    return reinterpret_cast<Fn>(lift_field<void*>(vtbl, off));
+}
+
+// Jump table at 0x0079D63C: 17 entries for idx 0..16 (idx = n - 1).
+// Handler ids: 0=A(42D) 1=B(453) 2=C(48E) 3=D(4B6) 4=E(553) 5=F(5A2).
+// UNVERIFIED: the table bytes are not readable in this environment; only the
+// six handler labels are known. This idx -> handler map is a placeholder.
+constexpr uint8_t kHandlerForIdx[17] = {
+    0, 1, 2, 3, 4, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+
+} // namespace
+
+uint8_t fn_0079D3B0(void* self, void* p) {
+    uint8_t bl = 0;
+
+    if (ext_00711D20(p, 0x10)) {
+        return bl;
+    }
+    if (ext_00711A50(p)) {
+        return bl;
+    }
+
+    // edi = this + 4 from here on.
+    uint8_t* const sub = static_cast<uint8_t*>(self) + 4;
+    uint32_t key = ext_00712000(p);
+    if (!ext_00726770(sub, key)) {
+        return bl;
+    }
+
+    uint32_t idx = ext_00711DB0(p) - 1;
+
+    // Locals with destructors in the original frame; sizes inferred from frame offsets.
+    alignas(8) uint8_t obj18[0x80] = {};
+    alignas(8) uint8_t obj98[0x80] = {};
+    char buf[0x80] = {};
+
+    if (idx <= 0x10) {
+        switch (kHandlerForIdx[idx]) {
+        case 0: { // L_42D
+            uint32_t v = vfn<FnU32>(p, 0x74)(p);
+            uint32_t k = ext_00712000(p);
+            uint32_t r = ext_00726B40(sub, k, v);
+            vfn<FnVoidU32>(p, 0x78)(p, r);
+            bl = 1;
+            break;
+        }
+        case 1: { // L_453
+            double d1 = vfn<FnDbl>(p, 0x7C)(p);
+            uint32_t k = ext_00712000(p);
+            double d2 = ext_00726C20(sub, k, d1);
+            vfn<FnVoidDbl>(p, 0x80)(p, d2);
+            bl = 1;
+            break;
+        }
+        case 2: { // L_48E
+            uint64_t out = 0;
+            ext_00726CB0(sub, &out);
+            vfn<FnVoidPtr4>(p, 0x8C)(p, &out, 0, 0, 0);
+            bl = 1;
+            break;
+        }
+        case 3: { // L_4B6
+            ext_006B9D10(obj18);
+            vfn<FnVoidPtr4>(p, 0x88)(p, obj18, 0, 0, 0);
+            int32_t v = ext_006E7460(obj18);
+            uint32_t k = ext_00712000(p);
+            uint32_t r = ext_00726AA0(sub, k, static_cast<uint32_t>(v));
+            ext_006B9D80(obj98, reinterpret_cast<const char*>(static_cast<uintptr_t>(r)));
+            vfn<FnVoidPtr4>(p, 0x8C)(p, obj98, 0, 0, 0);
+            ext_006B9D70(obj98);
+            ext_006B9D70(obj18);
+            bl = 1;
+            break;
+        }
+        case 4: { // L_553
+            vfn<FnVoidPtr4>(p, 0x88)(p, obj98, 0, 0, 0);
+            uint32_t k = ext_00712000(p);
+            ext_00726DB0(sub, k, obj18, obj98, 4);
+            vfn<FnVoidPtr4>(p, 0x8C)(p, obj18, 0, 0, 0);
+            bl = 1;
+            break;
+        }
+        case 5: { // L_5A2
+            vfn<FnVoidPtr4>(p, 0x88)(p, obj98, 0, 0, 0);
+            uint32_t k = ext_00712000(p);
+            ext_00726DB0(sub, k, obj18, obj98, 3);
+            vfn<FnVoidPtr4>(p, 0x8C)(p, obj18, 0, 0, 0);
+            bl = 1;
+            break;
+        }
+        default:
+            break;
+        }
+    } else { // L_5F1
+        uint32_t n = ext_00711DB0(p);
+        uint32_t k = ext_00712000(p);
+        auto sprintfFn = reinterpret_cast<SprintfFn>(static_cast<uintptr_t>(mem_00925218));
+        sprintfFn(buf, mem_00AAFEB4, k, n);
+        bl = 0;
+    }
+
+    // L_619
+    ext_00726840(sub);
+    return bl;
+}
+} // namespace lift_0079D3B0
