@@ -6775,3 +6775,195 @@ extern void __fastcall fn_00548AB0(void* self) {
     mem_00925404(); // glPopMatrix
 }
 } // namespace lift_00548AB0
+
+// [0x0054B180]
+namespace lift_0054B180 {
+extern uint32_t mem_00AF6108;
+extern uint32_t mem_0092546C;   // glPushAttrib
+extern uint32_t mem_00925520;   // glLineWidth
+extern uint32_t mem_009253CC;   // glPushName
+extern uint32_t mem_009254D0;   // glColor4f
+extern uint32_t mem_00925490;   // glBegin
+extern uint32_t mem_0092548C;   // glVertex3f
+extern uint32_t mem_00925488;   // glEnd
+extern uint32_t mem_00925414;   // glPushMatrix
+extern uint32_t mem_009253D0;   // glTranslatef
+extern uint32_t mem_00925404;   // glPopMatrix
+extern uint32_t mem_00925524;   // glPopName
+extern uint32_t mem_009254CC;   // glRotatef
+extern uint32_t mem_0092551C;   // glPolygonMode
+extern uint32_t mem_0092552C;   // glPopAttrib
+
+extern double mem_00932468;     // 0.15000000596046448
+extern double mem_00955080;     // 0.07999999821186066
+extern float mem_00932478;      // 0.4f
+extern float mem_009324A4;      // 0.5f
+extern float mem_00955D14;      // -90.0f
+extern float mem_00955A30;      // 90.0f
+
+void __thiscall ext_00549B60(void* self, float hx, float hy, float hz);
+void __thiscall ext_00549A30(void* self, float a, float b);
+void __stdcall ext_0054B030(float a);
+
+// @name Unknown::drawSelectableTranslationGizmo_0054B180
+// @class Unknown
+// @summary Draws a 3-axis translation gizmo (axis lines with scaled end boxes, three partial-disk arcs, and a center quad) with per-piece highlight colors and GL_SELECT name push/pop.
+// @field Unknown +0x04 float field_0x04
+// @field Unknown +0x08 float field_0x08
+// @field Unknown +0x0c float field_0x0c
+// @field Unknown +0x10 int32_t field_0x10
+
+void __thiscall fn_0054B180(void* self, int32_t mode, int32_t arg2) {
+    (void)arg2;
+
+    auto glPushAttrib = reinterpret_cast<void(__stdcall*)(uint32_t)>(mem_0092546C);
+    auto glLineWidth = reinterpret_cast<void(__stdcall*)(float)>(mem_00925520);
+    auto glPushName = reinterpret_cast<void(__stdcall*)(uint32_t)>(mem_009253CC);
+    auto glColor4f = reinterpret_cast<void(__stdcall*)(float, float, float, float)>(mem_009254D0);
+    auto glBegin = reinterpret_cast<void(__stdcall*)(uint32_t)>(mem_00925490);
+    auto glVertex3f = reinterpret_cast<void(__stdcall*)(float, float, float)>(mem_0092548C);
+    auto glEnd = reinterpret_cast<void(__stdcall*)()>(mem_00925488);
+    auto glPushMatrix = reinterpret_cast<void(__stdcall*)()>(mem_00925414);
+    auto glTranslatef = reinterpret_cast<void(__stdcall*)(float, float, float)>(mem_009253D0);
+    auto glPopMatrix = reinterpret_cast<void(__stdcall*)()>(mem_00925404);
+    auto glPopName = reinterpret_cast<void(__stdcall*)()>(mem_00925524);
+    auto glRotatef = reinterpret_cast<void(__stdcall*)(float, float, float, float)>(mem_009254CC);
+    auto glPolygonMode = reinterpret_cast<void(__stdcall*)(uint32_t, uint32_t)>(mem_0092551C);
+    auto glPopAttrib = reinterpret_cast<void(__stdcall*)()>(mem_0092552C);
+
+    void* g = reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00AF6108));
+    const float gc8 = lift_field<float>(g, 0xC8);
+    const float gc4 = lift_field<float>(g, 0xC4);
+    const float f04 = lift_field<float>(self, 0x04);
+    const float f08 = lift_field<float>(self, 0x08);
+    const float fc = lift_field<float>(self, 0x0C);
+    const int32_t i10 = lift_field<int32_t>(self, 0x10);
+
+    const float t = static_cast<float>(static_cast<double>(gc8) * f08 * f04);
+    const float a = static_cast<float>(mem_00932468 * static_cast<double>(t));
+    const float b = static_cast<float>(mem_00955080 * static_cast<double>(t));
+    const float c = t + b;
+    const float alpha = mem_00932478;
+
+    const bool selectMode = (mode == 0x1C02);
+
+    glPushAttrib(4);
+    glLineWidth(gc4);
+
+    // Piece 0: X axis line + box
+    if (selectMode) {
+        glPushName(0);
+    } else if (i10 == 0 || i10 == 5 || i10 == 4 || i10 == 6) {
+        glColor4f(1.0f, 1.0f, 0.0f, alpha);
+    } else {
+        glColor4f(fc, 0.0f, 0.0f, alpha);
+    }
+    glBegin(1);
+    glVertex3f(c, 0.0f, 0.0f);
+    glVertex3f(t, 0.0f, 0.0f);
+    glEnd();
+    glPushMatrix();
+    glTranslatef(c, 0.0f, 0.0f);
+    ext_00549B60(self, b, b, b);
+    glPopMatrix();
+
+    // Piece 1: Y axis line + box
+    if (selectMode) {
+        glPopName();
+        glPushName(1);
+    } else if (i10 == 1 || i10 == 5 || i10 == 3 || i10 == 6) {
+        glColor4f(1.0f, 1.0f, 0.0f, alpha);
+    } else {
+        glColor4f(0.0f, fc, 0.0f, alpha);
+    }
+    glBegin(1);
+    glVertex3f(0.0f, c, 0.0f);
+    glVertex3f(0.0f, t, 0.0f);
+    glEnd();
+    glPushMatrix();
+    glTranslatef(0.0f, c, 0.0f);
+    ext_00549B60(self, b, b, b);
+    glPopMatrix();
+
+    // Piece 2: Z axis line + box
+    if (selectMode) {
+        glPopName();
+        glPushName(2);
+    } else if (i10 == 2 || i10 == 3 || i10 == 4 || i10 == 6) {
+        glColor4f(1.0f, 1.0f, 0.0f, alpha);
+    } else {
+        glColor4f(0.0f, 0.0f, fc, alpha);
+    }
+    glBegin(1);
+    glVertex3f(0.0f, 0.0f, c);
+    glVertex3f(0.0f, 0.0f, t);
+    glEnd();
+    glPushMatrix();
+    glTranslatef(0.0f, 0.0f, c);
+    ext_00549B60(self, b, b, b);
+    glPopMatrix();
+
+    if (selectMode) {
+        glPopName();
+    }
+    glLineWidth(mem_009324A4);
+
+    // Piece 3: YZ plane arc
+    if (selectMode) {
+        glPushName(3);
+    } else if (i10 == 3) {
+        glColor4f(1.0f, 1.0f, 0.0f, alpha);
+    } else {
+        glColor4f(0.0f, fc, fc, alpha);
+    }
+    glPushMatrix();
+    glRotatef(mem_00955D14, 0.0f, 1.0f, 0.0f);
+    ext_00549A30(self, a, t);
+    glPopMatrix();
+
+    // Piece 4: XZ plane arc
+    if (selectMode) {
+        glPopName();
+        glPushName(4);
+    } else if (i10 == 4) {
+        glColor4f(1.0f, 1.0f, 0.0f, alpha);
+    } else {
+        glColor4f(fc, 0.0f, fc, alpha);
+    }
+    glPushMatrix();
+    glRotatef(mem_00955A30, 1.0f, 0.0f, 0.0f);
+    ext_00549A30(self, a, t);
+    glPopMatrix();
+
+    // Piece 5: XY plane arc
+    if (selectMode) {
+        glPopName();
+        glPushName(5);
+    } else if (i10 == 5) {
+        glColor4f(1.0f, 1.0f, 0.0f, alpha);
+    } else {
+        glColor4f(fc, fc, 0.0f, alpha);
+    }
+    ext_00549A30(self, a, t);
+
+    // Piece 6: center quad
+    if (selectMode) {
+        glPopName();
+        glPushName(6);
+        glPolygonMode(0x0404, 0x1B02);
+    } else {
+        if (i10 == 6) {
+            glColor4f(1.0f, 1.0f, 0.0f, alpha);
+        } else {
+            glColor4f(fc, 0.0f, fc, alpha);
+        }
+        glPolygonMode(0x0404, 0x1B01);
+    }
+    ext_0054B030(a);
+
+    if (selectMode) {
+        glPopName();
+    }
+    glPopAttrib();
+}
+} // namespace lift_0054B180
