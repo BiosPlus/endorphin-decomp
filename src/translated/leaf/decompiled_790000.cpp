@@ -5635,3 +5635,23 @@ void fn_0079C080(void* self) {
     ext_00722F80(baseArg);
 }
 } // namespace lift_0079C080
+
+// [0x0079C050] sub_0079C050 (34 bytes)
+namespace lift_0079C050 {
+// Known callee 0x0079C080: Unknown::dtorBody_0079C080 (Installs vtables, releases the pending-entry lists at +0xF64/+0xF60/+0xF70/+0xF80 (calling each entry through thunks), clears them, releases the owned-object array at +0xF50, then runs the base-object ctor/dtor helper on the outer base.)
+extern void ext_0079C080(void* self);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* ptr);
+
+// @name Unknown::scalarDtor_0079C050
+// @class Unknown
+// @summary Runs the body destructor on this, then if flag bit 0 is set frees the block starting at this-4 via ext_006A5C5C; returns this-4.
+void* fn_0079C050(void* self, int flag) {
+    ext_0079C080(self);
+    void* block = static_cast<char*>(self) - 4;
+    if ((flag & 1) != 0) {
+        ext_006A5C5C(block);
+    }
+    return block;
+}
+} // namespace lift_0079C050
