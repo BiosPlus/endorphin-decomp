@@ -12306,3 +12306,150 @@ void __thiscall fn_00437B10(void* self) {
     ext_006A6544(self);
 }
 } // namespace lift_00437B10
+
+// [0x004314E0]
+namespace lift_004314E0 {
+// Callee signatures recovered from the original call sites (ecx = this where thiscall).
+extern void ext_006A5F68(void* self, int openFileDialog, const char* defExt, const char* fileName, unsigned int flags, const char* filter, void* parentWnd, unsigned int dwSize); // thunk_MFC80_ord_385 (CFileDialog ctor)
+extern void* ext_00430FC0(void* self, void* out_str, void* in_cstr); // formatPathToStdString
+extern int ext_006A5F62(void* self); // thunk_MFC80_ord_2021 (CFileDialog::DoModal)
+extern void* ext_006A5F5C(void* self, void* out); // thunk_MFC80_ord_3088 (CFileDialog::GetPathName)
+extern void ext_00467670(void* self, void* keyCStr, const void* pathStdStr); // saveRecentDirectory_00467670
+extern void* ext_0042F450(void* self, uint32_t arg); // ctor_0042F450
+extern int ext_006A5FA4(void* self); // thunk_MFC80_ord_2020
+extern void* ext_006A5EDE(void); // thunk_MFC80_ord_1084 (AfxGetApp-like getter)
+extern void ext_006A60D6(void* self); // thunk_MFC80_ord_1308
+extern void* ext_004658C0(void); // sub_004658C0 (returns global object pointer)
+extern void ext_00462E10(void* self, void* arg); // DispatchActionByState
+extern void* ext_00465B40(void); // sub_00465B40
+extern uint32_t ext_00462E50(void* self, void* str); // Dispatch::forwardStringIfInnerCountOne
+extern void ext_006A5E60(const char* text, unsigned int type, unsigned int helpId); // thunk_MFC80_ord_1123 (AfxMessageBox)
+extern void ext_0044B7C0(void* self); // sub_0044B7C0
+extern void ext_0040BF20(void* self); // RunAppWithExceptionHandler
+extern void ext_0042F3C0(void* self); // sub_0042F3C0_dtor
+extern void ext_006A5F56(void* self); // thunk_MFC80_ord_630
+
+extern void* mem_00924FD0; // std::operator+(string, string) slot
+extern void* mem_00924FF0; // std::string::c_str() slot
+extern void* mem_009242F0; // MFC80!ord_304 (CString::CString(LPCSTR))
+extern void* mem_009242F4; // MFC80!ord_578 (CString::~CString)
+extern void* mem_00924300; // MFC80!ord_876 (CString::operator LPCTSTR)
+extern void* mem_00924FE4; // std::string::basic_string(const char*) slot
+extern void* mem_00924E90; // std::endl
+extern void* mem_00924FA0; // std::cout
+extern void* mem_00924E94; // std::operator<<(ostream&, const string&) slot
+extern void* mem_00924E98; // std::basic_ostream::operator<<(manip) slot
+extern void* mem_00924FCC; // std::operator+(const char*, const string&) slot
+extern void* mem_00924FF4; // std::string::~basic_string() slot
+extern void* mem_0093A0A4; // .rdata pointer to CString source literal
+extern int mem_00AD7A88; // std::string global (operator+ operand)
+extern int mem_00B593AC; // std::string global (operator+ operand)
+extern int mem_00B59240; // std::string global (default extension)
+extern const char mem_0092F8F4[]; // "Load failure: "
+
+// @name Unknown::onOpenFileLoad_004314E0
+// @class Unknown
+// @summary Shows an MFC Open file dialog, saves the chosen file's directory to the recent-directory profile, dispatches the path to the global handler, runs the app loop, and reports "Load failure: " on exception.
+// @field Unknown +0x100 void* field_0x100
+void fn_004314E0(void* self) {
+    // Stack frame emulation: ebp points into a byte frame so every ebp-relative
+    // local from the original asm maps to lift_field<T>(ebp, offset).
+    alignas(8) uint8_t frame[0x480];
+    std::memset(frame, 0, sizeof frame);
+    uint8_t* ebp = frame + 0x3c0;
+
+    // Build the filter string and default-extension C-strings.
+    void* filterStr = ebp + 0x1c;
+    (*reinterpret_cast<void* (**)(void*, const void*, const void*)>(&mem_00924FD0))(
+        filterStr, &mem_00B593AC, &mem_00AD7A88);
+    const char* filterCStr = (*reinterpret_cast<const char* (**)(const void*)>(&mem_00924FF0))(filterStr);
+    const char* defExtCStr = (*reinterpret_cast<const char* (**)(const void*)>(&mem_00924FF0))(&mem_00B59240);
+
+    // Open file dialog (CFileDialog at ebp-0x3bc).
+    ext_006A5F68(ebp - 0x3bc, 1, defExtCStr, nullptr, 0x1004, filterCStr, self, 0);
+
+    // Path CString at ebp+0x6c, converted into ebp (std::string).
+    (*reinterpret_cast<void* (**)(void*, const char*)>(&mem_009242F0))(
+        ebp + 0x6c, static_cast<const char*>(mem_0093A0A4));
+    ext_00430FC0(self, ebp, ebp + 0x6c);
+    (*reinterpret_cast<void (**)(void*)>(&mem_009242F4))(ebp + 0x6c);
+    const char* pathCStr = (*reinterpret_cast<const char* (**)(const void*)>(&mem_00924FF0))(ebp);
+    lift_field<const char*>(lift_field<void*>(ebp, -0x348), 0x2c) = pathCStr;
+
+    const int ok1 = ext_006A5F62(ebp - 0x3bc);
+    if (ok1 == 1) {
+        // Dialog result CString -> std::string at ebp+0x3c.
+        void* dialogCStr = ext_006A5F5C(ebp - 0x3bc, ebp + 0x58);
+        const char* dialogPath = (*reinterpret_cast<const char* (**)(void*)>(&mem_00924300))(dialogCStr);
+        (*reinterpret_cast<void* (**)(void*, const char*)>(&mem_00924FE4))(ebp + 0x3c, dialogPath);
+        (*reinterpret_cast<void (**)(void*)>(&mem_009242F4))(ebp + 0x58);
+
+        // Recent-directory key CString at ebp+0x74, saved from the path string.
+        (*reinterpret_cast<void* (**)(void*, const char*)>(&mem_009242F0))(
+            ebp + 0x74, static_cast<const char*>(mem_0093A0A4));
+        ext_00467670(self, ebp + 0x74, ebp + 0x3c);
+        (*reinterpret_cast<void (**)(void*)>(&mem_009242F4))(ebp + 0x74);
+
+        // Dispatch object constructor at ebp-0x1f4.
+        ext_0042F450(ebp - 0x1f4, 0);
+
+        const int ok2 = ext_006A5FA4(ebp - 0x1f4);
+        if (ok2 == 1) {
+            try {
+                (void)ext_006A5EDE();
+                void* p = ext_006A5EDE();
+                ext_006A60D6(lift_field<void*>(p, 4));
+
+                void* g = ext_004658C0();
+                ext_00462E10(lift_field<void*>(g, 0x5c), ebp + 0x3c);
+
+                void* dispatch = ext_00465B40();
+
+                // Four flag bytes copied into dword-sized slots (upper bytes kept from frame).
+                lift_field<uint8_t>(ebp, 0x74) = lift_field<uint8_t>(ebp, -0x2d);
+                lift_field<uint8_t>(ebp, 0x5c) = lift_field<uint8_t>(ebp, -0x2e);
+                lift_field<uint8_t>(ebp, 0x60) = lift_field<uint8_t>(ebp, -0x30);
+                lift_field<uint8_t>(ebp, 0x64) = lift_field<uint8_t>(ebp, -0x2f);
+
+                const char* keyCStr = (*reinterpret_cast<const char* (**)(const void*)>(&mem_00924FF0))(ebp + 0x3c);
+                using VCall = void (*)(void* self, const char* s, uint32_t a, uint32_t b, uint32_t c, uint32_t d);
+                void* vtbl = *reinterpret_cast<void**>(dispatch);
+                auto slot3 = reinterpret_cast<VCall>(reinterpret_cast<void**>(vtbl)[3]);
+                slot3(dispatch, keyCStr,
+                      lift_field<uint32_t>(ebp, 0x60), lift_field<uint32_t>(ebp, 0x64),
+                      lift_field<uint32_t>(ebp, 0x5c), lift_field<uint32_t>(ebp, 0x74));
+
+                void* g2 = ext_004658C0();
+                (void)ext_00462E50(lift_field<void*>(g2, 0x5c), ebp + 0x3c);
+            } catch (...) {
+                // Catch funclet: cout << msg; AfxMessageBox("Load failure: " + msg, 0, 0)
+                void* exc = lift_field<void*>(ebp, 0x38);
+                uint8_t* msgStr = static_cast<uint8_t*>(exc) + 0x0c;
+                void* os = (*reinterpret_cast<void* (**)(void*, const void*)>(&mem_00924E94))(
+                    mem_00924FA0, msgStr);
+                (*reinterpret_cast<void* (**)(void*, void*)>(&mem_00924E98))(os, mem_00924E90);
+                (*reinterpret_cast<void* (**)(void*, const char*, const void*)>(&mem_00924FCC))(
+                    ebp - 0x2c, mem_0092F8F4, msgStr);
+                const char* text = (*reinterpret_cast<const char* (**)(const void*)>(&mem_00924FF0))(ebp - 0x2c);
+                ext_006A5E60(text, 0, 0);
+                (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(ebp - 0x2c);
+            }
+
+            // Continue after the try/catch (shared by normal and catch paths).
+            if (lift_field<void*>(self, 0x100) != nullptr) {
+                ext_0044B7C0(lift_field<void*>(self, 0x100));
+            }
+            ext_0040BF20(ebp + 0x73);
+        }
+
+        // Cleanup on the dialog-success path.
+        ext_0042F3C0(ebp - 0x1f4);
+        (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(ebp + 0x3c);
+    }
+
+    // Shared cleanup.
+    (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(ebp);
+    ext_006A5F56(ebp - 0x3bc);
+    (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(ebp + 0x1c);
+}
+} // namespace lift_004314E0
