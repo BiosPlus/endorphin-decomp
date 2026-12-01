@@ -1634,6 +1634,7 @@ struct Unknown_Fields {
     // +0x24  uint8_t*                 buffer  (evidence: 0x0078A660) // CONFLICT: multiple definitions at +0x24
     // +0x24  void* field_0x24 (virtual-check object; its vtable slot 0 is called)  (evidence: 0x0042E2C0) // CONFLICT: multiple definitions at +0x24
     // +0x24  int32_t                  count  (evidence: 0x006CAE80) // CONFLICT: multiple definitions at +0x24
+    // +0x24  uint32_t field_0x24 (per-call limit passed to decoder)  (evidence: 0x007BDC20) // CONFLICT: multiple definitions at +0x24
     // +0x24  uint32_t                 defaultArg  (evidence: 0x00466BA0) // CONFLICT: multiple definitions at +0x24
     // +0x24  float field_0x24 (multiplied into the divisor)  (evidence: 0x00554D40) // CONFLICT: multiple definitions at +0x24
     // +0x24  uint8_t field_0x24 (sub-object, passed to ext_0049EEE0)  (evidence: 0x00490BC0) // CONFLICT: multiple definitions at +0x24
@@ -4298,6 +4299,7 @@ struct Unknown_Fields {
     // +0x1CC void*                    subobject  (evidence: 0x007BEDE0) // CONFLICT: multiple definitions at +0x1CC
     // +0x1CC uint32_t field_0x1CC (state, zeroed)  (evidence: 0x00717CD0) // CONFLICT: multiple definitions at +0x1CC
     // +0x1D0 uint32_t[3]              childrenVec  (evidence: 0x005EE9A0) // CONFLICT: multiple definitions at +0x1D0
+    // +0x1D0 int32_t field_0x1d0 (per-step dst advance and count decrement)  (evidence: 0x007BDC20) // CONFLICT: multiple definitions at +0x1D0
     // +0x1D0 int32_t                  field_0x1D0  (evidence: 0x007BF4A0) // CONFLICT: multiple definitions at +0x1D0
     // +0x1D0 uint32_t                 field_0x1D0  (evidence: 0x00725B50) // CONFLICT: multiple definitions at +0x1D0
     // +0x1D0 uint8_t                  field_0x1D0  (evidence: 0x006D5E30) // CONFLICT: multiple definitions at +0x1D0

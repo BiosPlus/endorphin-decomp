@@ -7475,3 +7475,28 @@ exit_block:
     return 0u;
 }
 } // namespace lift_007BDC70
+
+// [0x007BDC20]
+namespace lift_007BDC20 {
+// @name Unknown::decodeRunsUntilCount_007BDC20
+// @class Unknown
+// @summary Repeatedly calls the nibble-stream decoder with the per-call limit at self+0x24, advancing dst by self+0x1d0 per step until count is exhausted; returns 0 if the decoder fails.
+// @field Unknown +0x24 uint32_t field_0x24 (per-call limit passed to decoder)
+// @field Unknown +0x1d0 int32_t field_0x1d0 (per-step dst advance and count decrement)
+
+uint32_t ext_007BDC70(void* self, uint32_t dst_addr, uint32_t limit_arg);
+
+int fn_007BDC20(void* self, uint32_t dst_addr, int32_t count) {
+    uint8_t* obj = static_cast<uint8_t*>(self);
+    while (count > 0) {
+        uint32_t limit = *reinterpret_cast<uint32_t*>(obj + 0x24);
+        if (ext_007BDC70(self, dst_addr, limit) == 0) {
+            return 0;
+        }
+        int32_t step = *reinterpret_cast<int32_t*>(obj + 0x1d0);
+        count -= step;
+        dst_addr += static_cast<uint32_t>(step);
+    }
+    return 1;
+}
+} // namespace lift_007BDC20
