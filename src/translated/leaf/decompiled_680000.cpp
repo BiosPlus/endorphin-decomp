@@ -7169,3 +7169,107 @@ uint32_t* __thiscall sub_00685900(void* this_ptr, uint32_t* out, uint32_t arg1, 
     }
 }
 } // namespace lift_00685900
+
+// [0x00681470]
+namespace lift_00681470 {
+// @name Vector16::_Insert_range_aligned
+// @class Vector16
+// @summary Inserts count 16-byte elements, built from an 8-byte-element source range, at where in an aligned vector, growing storage when capacity is insufficient.
+// @field Vector16 +0x04 uint8_t* _Myfirst
+// @field Vector16 +0x08 uint8_t* _Mylast
+// @field Vector16 +0x0C uint8_t* _Myend
+
+extern void* __thiscall ext_0049EEE0(void* self, const void* src);
+extern void __thiscall ext_00405FB0(void* self);
+extern void* __cdecl ext_00480310(uint32_t n);
+extern uint8_t* __cdecl ext_00681170(uint8_t* first, uint8_t* last, uint8_t* dest, void* alloc);
+extern uint8_t* __thiscall ext_006813D0(void* self, uint8_t* dst, uint32_t count, const void* src);
+extern void __cdecl ext_006812A0(uint8_t* begin, uint8_t* end);
+extern void __cdecl ext_006A5C5C(void* ptr);
+extern void __thiscall ext_006813B0(void* self, uint32_t edx_unused, uint8_t* a1, uint8_t* a2);
+extern void __stdcall ext_006A6DD2(void* object, const void* info);
+extern uint32_t* __thiscall ext_00681380(void* self, const uint8_t* first, const uint8_t* last, uint8_t* out);
+extern void __cdecl ext_00681110(uint8_t* first, uint8_t* mid, void* range);
+extern uint32_t __cdecl ext_00569470(uint8_t* first, uint8_t* last, uint8_t* destEnd);
+
+void __thiscall fn_00681470(void* self, void* /*unused*/, uint8_t* where, uint32_t count, const void* src) {
+    struct Range8Buf {
+        uint32_t w0;
+        uint8_t* begin;
+        uint32_t w8;
+        uint32_t wC;
+    };
+    Range8Buf local{};
+    ext_0049EEE0(&local, src);
+
+    auto elems = [](const uint8_t* b, const uint8_t* e) -> uint32_t {
+        return b ? static_cast<uint32_t>((e - b) >> 4) : 0u;
+    };
+
+    uint8_t* first = lift_field<uint8_t*>(self, 0x04);
+    uint32_t cap = elems(first, lift_field<uint8_t*>(self, 0x0C));
+
+    if (count != 0) {
+        uint8_t* last = lift_field<uint8_t*>(self, 0x08);
+        uint32_t size = elems(first, last);
+        if (0x0FFFFFFFu - size < count) {
+            ext_00405FB0(self);
+        }
+
+        size = elems(first, last);
+        if (cap < size + count) {
+            uint32_t half = cap >> 1;
+            uint32_t new_cap = (0x0FFFFFFFu - half < cap) ? 0u : cap + half;
+            size = elems(first, last);
+            if (new_cap < size + count) {
+                new_cap = size + count;
+            }
+
+            uint8_t* newbuf = static_cast<uint8_t*>(ext_00480310(new_cap));
+            uint8_t* oldfirst = lift_field<uint8_t*>(self, 0x04);
+            uint8_t* oldlast = lift_field<uint8_t*>(self, 0x08);
+            uint8_t* newpos = nullptr;
+            try {
+                newpos = ext_00681170(oldfirst, where, newbuf, self);
+                uint8_t* dest2 = ext_006813D0(self, newpos, count, &local);
+                ext_00681170(where, oldlast, dest2, self);
+            } catch (...) {
+                ext_006813B0(self, 0u, newpos, newbuf);
+                ext_006A5C5C(newbuf);
+                ext_006A6DD2(nullptr, nullptr);
+            }
+
+            uint32_t total = count + elems(oldfirst, oldlast);
+            if (oldfirst != nullptr) {
+                ext_006812A0(oldfirst, oldlast);
+                ext_006A5C5C(oldfirst);
+            }
+
+            lift_field<uint8_t*>(self, 0x0C) = newbuf + (static_cast<uintptr_t>(new_cap) << 4);
+            lift_field<uint8_t*>(self, 0x08) = newbuf + (static_cast<uintptr_t>(total) << 4);
+            lift_field<uint8_t*>(self, 0x04) = newbuf;
+        } else {
+            uint32_t after = elems(where, last);
+            if (after >= count) {
+                uint32_t bytes = count << 4;
+                uint8_t* move_first = last - bytes;
+                uint32_t* ret = ext_00681380(self, move_first, last, last);
+                lift_field<uint8_t*>(self, 0x08) = reinterpret_cast<uint8_t*>(ret);
+                ext_00569470(where, move_first, last);
+                ext_00681110(where, where + bytes, &local);
+            } else {
+                uint32_t bytes = count << 4;
+                ext_00681380(self, where, last, where + bytes);
+                uint32_t rem = count - after;
+                ext_006813D0(self, last, rem, &local);
+                lift_field<uint8_t*>(self, 0x08) = last + bytes;
+                ext_00681110(where, last, &local);
+            }
+        }
+    }
+
+    if (local.begin != nullptr) {
+        ext_006A5C5C(local.begin);
+    }
+}
+} // namespace lift_00681470
