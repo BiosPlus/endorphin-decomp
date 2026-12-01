@@ -7541,3 +7541,147 @@ void fn_0069EB70(void* self, void* out, void* owner, uint8_t* pos, const void* v
     *reinterpret_cast<uint8_t**>(out_bytes + 4) = result;
 }
 } // namespace lift_0069EB70
+
+// [0x0069D750]
+namespace lift_0069D750 {
+// @name resolveDottedSymbol_0069D750
+// @class Unknown
+// @summary Scans an identifier (optionally followed by a dotted segment) at *cursor, looks up the leading identifier, and either maps the dotted tail via ext_0069D540, registers a leaf entry, or resolves the full path through the global resolver (throwing ParseErrorException when unresolved) and records it in the symbol vectors.
+// @field Unknown +0x04 void* field_0x4
+// @field Unknown +0x08 void* field_0x8
+// @field Unknown +0x0C void* field_0xc
+// @field Unknown +0x24 void* field_0x24
+// @field Unknown +0x28 void* field_0x28
+// @field Unknown +0x50 uint8_t field_0x50
+// @field Unknown +0x84 uint32_t field_0x84
+// @field Unknown +0x93 uint8_t field_0x93
+
+int __cdecl ext_0069B100(int8_t c);
+int __cdecl ext_0069B140(int8_t c);
+void* __thiscall ext_00505D50(void* self, void* key);
+uint32_t __thiscall ext_0069D540(void* self, const void* arg0, uint32_t arg1);
+void __thiscall ext_00412690(void* self, uint32_t arg1);
+void* __cdecl ext_00660A50(void);
+void* __thiscall ext_006A2C30(void* self, const void* arg1, void* arg2);
+void ext_006A6DD2(void);
+bool __thiscall ext_00673050(void* self, const void* name, const uint32_t* key, bool throwOnDup);
+void __thiscall ext_00672020(void* self);
+void __thiscall ext_004E3D30(void* thisp, void* value);
+
+extern uint32_t mem_0092501C;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00924FDC;
+extern uint32_t mem_00B599BC;
+extern uint32_t mem_00B5A0B8;
+
+struct ResolveSlot {
+    uint32_t tag;
+    void* ptr;
+};
+
+uint32_t __thiscall fn_0069D750(void* self, char** cursor, uint32_t arg2, uint32_t arg3) {
+    uint8_t* self8 = static_cast<uint8_t*>(self);
+
+    char* start = *cursor;
+    char bl = *start;
+    if (ext_0069B100(static_cast<int8_t>(bl)) != 0) {
+        do {
+            ++*cursor;
+            bl = **cursor;
+        } while (ext_0069B100(static_cast<int8_t>(bl)) != 0);
+    }
+
+    // s1 = std::string(start, cursor)
+    uint8_t s1[28];
+    reinterpret_cast<void*(__thiscall*)(void*, const char*, const char*)>(mem_0092501C)(s1, start, *cursor);
+    void* lookup = ext_00505D50(*reinterpret_cast<void**>(self8 + 0x0C), s1);
+    char* afterIdent = *cursor;
+
+    if (bl == '.') {
+        ++*cursor;
+        while (ext_0069B140(static_cast<int8_t>(**cursor)) != 0) {
+            ++*cursor;
+        }
+    }
+    char* endPos = *cursor;
+
+    if (reinterpret_cast<uintptr_t>(endPos) > reinterpret_cast<uintptr_t>(afterIdent)) {
+        if (lookup != nullptr) {
+            uint8_t s2[28];
+            reinterpret_cast<void*(__thiscall*)(void*, const char*, const char*)>(mem_0092501C)(s2, afterIdent, endPos);
+            uint32_t mapped = *static_cast<uint32_t*>(lookup);
+            uint32_t result = ext_0069D540(self, s2, mapped);
+            reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4)(s2);
+            reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4)(s1);
+            return result;
+        }
+    } else if (lookup != nullptr) {
+        uint32_t mapped = *static_cast<uint32_t*>(lookup);
+        uint32_t elem[2] = {0x12, mapped};
+        ext_00412690(*reinterpret_cast<void**>(self8 + 0x04), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(elem)));
+        self8[0x93] = 0;
+        reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4)(s1);
+        return 0x12;
+    }
+
+    // Unresolved locally: resolve the full dotted path through the global resolver.
+    uint8_t s3[28];
+    reinterpret_cast<void*(__thiscall*)(void*, const char*, const char*)>(mem_0092501C)(s3, start, *cursor);
+    reinterpret_cast<void*(__thiscall*)(void*, const void*)>(mem_00924FDC)(s1, s3);
+    reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4)(s3);
+
+    void* resolver = ext_00660A50();
+    ResolveSlot tmp = {0, nullptr};
+    using ResolveFn = void*(__thiscall*)(void*, void*, const void*, uint32_t, uint32_t);
+    uint8_t* resolverVt = *static_cast<uint8_t**>(resolver);
+    ResolveFn resolveFn = reinterpret_cast<ResolveFn>(*reinterpret_cast<void**>(resolverVt + 0x14));
+    resolveFn(resolver, &tmp, s1, arg2, arg3);
+
+    if (tmp.ptr == nullptr || static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tmp.ptr)) == mem_00B599BC) {
+        uint8_t exc[0x20];
+        ext_006A2C30(exc, s1, self);
+        reinterpret_cast<void(__cdecl*)(void*, const void*)>(&ext_006A6DD2)(
+            exc, reinterpret_cast<const void*>(0x00A1AAECu));
+    }
+
+    // Record the symbol in the vectors.
+    uint8_t* vec8 = *reinterpret_cast<uint8_t**>(self8 + 0x08);
+    uint32_t count8 = 0;
+    {
+        uint32_t b = *reinterpret_cast<uint32_t*>(vec8 + 0x04);
+        if (b != 0) {
+            count8 = static_cast<uint32_t>(static_cast<int32_t>(*reinterpret_cast<uint32_t*>(vec8 + 0x08) - b) >> 3);
+        }
+    }
+
+    uint32_t idx = 0;
+    if (mem_00B5A0B8 != 0 && *reinterpret_cast<uint32_t*>(self8 + 0x84) != 0) {
+        uint8_t* vec20 = self8 + 0x20;
+        uint32_t b = *reinterpret_cast<uint32_t*>(self8 + 0x24);
+        if (b != 0) {
+            idx = static_cast<uint32_t>(static_cast<int32_t>(*reinterpret_cast<uint32_t*>(self8 + 0x28) - b) >> 5);
+        }
+        void* found = ext_00505D50(vec20, s1);
+        if (found != nullptr) {
+            idx = *static_cast<uint32_t*>(found);
+        } else {
+            ext_00673050(vec20, s1, &idx, true);
+        }
+        uint32_t elem[2] = {idx, count8};
+        ext_00412690(self8 + 0x50, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(elem)));
+    }
+
+    ext_00672020(&tmp);
+    uint32_t elem2[2] = {0x3c, count8};
+    ext_00412690(*reinterpret_cast<void**>(self8 + 0x04), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(elem2)));
+    ext_004E3D30(*reinterpret_cast<void**>(self8 + 0x08), &tmp);
+
+    self8[0x93] = 0;
+    if (tmp.ptr != nullptr) {
+        uint8_t* rvt = *reinterpret_cast<uint8_t**>(tmp.ptr);
+        reinterpret_cast<void(__thiscall*)(void*, void*)>(*reinterpret_cast<void**>(rvt + 0x78))(tmp.ptr, &tmp);
+    }
+    reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4)(s1);
+    return 0x3c;
+}
+} // namespace lift_0069D750
