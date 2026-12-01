@@ -2866,3 +2866,141 @@ int __cdecl fn_007E41C0(uint32_t arg0, uint32_t arg1, const float* arg2, float* 
     return hit;
 }
 } // namespace lift_007E41C0
+
+// [0x007E8A00]
+namespace lift_007E8A00 {
+// @name Cylinder::intersectSegment
+// @class Cylinder
+// @summary Intersects a line segment against a transformed finite cylinder and outputs hit position, normal, and distance.
+// @field HitResult +0x04 float[3] position
+// @field HitResult +0x10 float[3] normal
+// @field HitResult +0x1c float distance
+
+extern uint32_t ext_007C6F70(uint32_t arg0);
+extern uint32_t ext_007C7000(uint32_t arg0);
+extern float ext_007CB970(void* self);
+extern float ext_007CAFC0(void* self);
+extern void __thiscall ext_007E47E0(const void* self, const float* src, float* dst);
+extern void __thiscall ext_007CA7C0(void* self, const float* in, float* out);
+extern void __thiscall ext_007E4770(void* self);
+extern void __thiscall ext_007E4870(const void* self, const float* in, float* out);
+
+extern uint32_t mem_0094CE80;
+extern uint32_t mem_0099D148;
+extern uint32_t mem_0092C180;
+extern float mem_0093F7B8;
+extern double mem_0093F7B0;
+extern uint32_t mem_0099E0B4;
+
+int __cdecl sub_007E8A00(uint32_t arg0, const float* p0World, const float* p1World, void* outHit) {
+    void* transform = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007C6F70(arg0)));
+    void* geom = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007C7000(arg0)));
+
+    float radius = ext_007CB970(geom);
+    float halfLength = ext_007CAFC0(geom);
+
+    float eps = *reinterpret_cast<const float*>(&mem_0094CE80);
+    if (eps > halfLength) {
+        return 0;
+    }
+
+    float p0[3];
+    float p1[3];
+    ext_007E47E0(transform, p0World, p0);
+    ext_007E47E0(transform, p1World, p1);
+
+    float d[3] = {
+        p1[0] - p0[0],
+        p1[1] - p0[1],
+        p1[2] - p0[2]
+    };
+
+    float tBest = *reinterpret_cast<const float*>(&mem_0099D148);
+    float normal[3] = { 0.0f, 0.0f, 0.0f };
+
+    double cXY = static_cast<double>(p0[0]) * static_cast<double>(p0[0]) +
+                 static_cast<double>(p0[1]) * static_cast<double>(p0[1]);
+    double r2 = static_cast<double>(radius) * static_cast<double>(radius);
+
+    if (cXY <= r2 && p0[2] <= halfLength && p0[2] >= -halfLength) {
+        tBest = 0.0f;
+        normal[2] = 1.0f;
+    } else {
+        if (std::fabs(d[2]) > eps) {
+            float tTop = (halfLength - p0[2]) / d[2];
+            if (tTop >= 0.0f && tTop <= tBest) {
+                float x = p0[0] + tTop * d[0];
+                float y = p0[1] + tTop * d[1];
+                if (static_cast<double>(x * x + y * y) <= r2) {
+                    tBest = tTop;
+                    normal[2] = 1.0f;
+                }
+            }
+
+            float tBot = (-halfLength - p0[2]) / d[2];
+            if (tBot >= 0.0f && tBot <= tBest) {
+                float x = p0[0] + tBot * d[0];
+                float y = p0[1] + tBot * d[1];
+                if (static_cast<double>(x * x + y * y) <= r2) {
+                    tBest = tBot;
+                    normal[2] = mem_0093F7B8;
+                }
+            }
+        }
+
+        float a = d[0] * d[0] + d[1] * d[1];
+        float b = 2.0f * (p0[0] * d[0] + p0[1] * d[1]);
+        float disc = static_cast<float>(static_cast<double>(b) * static_cast<double>(b) -
+                                        mem_0093F7B0 * static_cast<double>(a) * (cXY - r2));
+
+        float minA = *reinterpret_cast<const float*>(&mem_0099E0B4);
+        if (disc >= 0.0f && std::fabs(a) > minA) {
+            float sqrtDisc = std::sqrt(disc);
+            float twoA = 2.0f * a;
+
+            float t1 = (-b + sqrtDisc) / twoA;
+            if (t1 >= 0.0f && t1 <= tBest) {
+                float z1 = p0[2] + t1 * d[2];
+                if (z1 <= halfLength && z1 >= -halfLength) {
+                    tBest = t1;
+                    normal[2] = 0.0f;
+                }
+            }
+
+            float t2 = (-b - sqrtDisc) / twoA;
+            if (t2 >= 0.0f && t2 <= tBest) {
+                float z2 = p0[2] + t2 * d[2];
+                if (z2 <= halfLength && z2 >= -halfLength) {
+                    tBest = t2;
+                    normal[2] = 0.0f;
+                }
+            }
+        }
+
+        if (tBest > 1.0f) {
+            return 0;
+        }
+    }
+
+    float hitLocal[3] = {
+        p0[0] + tBest * d[0],
+        p0[1] + tBest * d[1],
+        p0[2] + tBest * d[2]
+    };
+
+    uint8_t* outBytes = static_cast<uint8_t*>(outHit);
+    ext_007CA7C0(transform, hitLocal, reinterpret_cast<float*>(outBytes + 0x04));
+
+    float segLen = std::sqrt(d[0] * d[0] + d[1] * d[1] + d[2] * d[2]);
+    *reinterpret_cast<float*>(outBytes + 0x1c) = segLen * tBest;
+
+    if (normal[2] == 0.0f) {
+        normal[0] = hitLocal[0];
+        normal[1] = hitLocal[1];
+        ext_007E4770(normal);
+    }
+
+    ext_007E4870(transform, normal, reinterpret_cast<float*>(outBytes + 0x10));
+    return 1;
+}
+} // namespace lift_007E8A00

@@ -8,8 +8,11 @@
 // Recovered field layout for HitResult:
 namespace lifted_layout {
 struct HitResult_Fields {
-    // +0x4   float[3]                 hitPos  (evidence: 0x007EF910)
-    // +0x10  float[3]                 hitNormal  (evidence: 0x007EF910)
-    // +0x1C  float                    hitDist  (evidence: 0x007EF910)
+    // +0x4   float[3]                 hitPos  (evidence: 0x007EF910) // CONFLICT: multiple definitions at +0x4
+    // +0x4   float[3]                 position  (evidence: 0x007E8A00) // CONFLICT: multiple definitions at +0x4
+    // +0x10  float[3]                 hitNormal  (evidence: 0x007EF910) // CONFLICT: multiple definitions at +0x10
+    // +0x10  float[3]                 normal  (evidence: 0x007E8A00) // CONFLICT: multiple definitions at +0x10
+    // +0x1C  float                    distance  (evidence: 0x007E8A00) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  float                    hitDist  (evidence: 0x007EF910) // CONFLICT: multiple definitions at +0x1C
 };
 } // namespace lifted_layout
