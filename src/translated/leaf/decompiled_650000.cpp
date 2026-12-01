@@ -8369,3 +8369,25 @@ void fn_0065A820(void* self) {
     ext_00645A00(self);
 }
 } // namespace lift_0065A820
+
+// [0x0065EC70]
+namespace lift_0065EC70 {
+extern void ext_0065E010(void* self, void* iter);
+extern void ext_0065E150(void* self, void* iter);
+extern void ext_0065E6C0(void* self, void* iter);
+extern void ext_0065E7B0(void* self, void* iter);
+extern void ext_0065E8A0(void* self, void* iter);
+extern void ext_0065E990(void* self, void* iter);
+
+// @name Unknown::forwardIteratorToSubsystems_0065EC70
+// @class Unknown
+// @summary Passes its single iterator argument to six sibling sync/apply routines in sequence, all with this as self.
+void fn_0065EC70(void* self, void* iter) {
+    ext_0065E010(self, iter);
+    ext_0065E150(self, iter);
+    ext_0065E6C0(self, iter);
+    ext_0065E7B0(self, iter);
+    ext_0065E8A0(self, iter);
+    ext_0065E990(self, iter);
+}
+} // namespace lift_0065EC70
