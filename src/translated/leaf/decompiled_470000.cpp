@@ -8785,3 +8785,142 @@ void __thiscall fn_0047ACE0(void* self, void* /*iter_cont*/, uint32_t* where_ptr
     }
 }
 } // namespace lift_0047ACE0
+
+// [0x00477660] sub_00477660 (841 bytes)
+namespace lift_00477660 {
+extern void ext_00477090(float* a, float* b, float* c);
+
+struct FloatPtrPair {
+    float* first;
+    float* second;
+};
+
+static inline void lift_swap_float(float& a, float& b) {
+    float t = a;
+    a = b;
+    b = t;
+}
+
+// @name Unknown::partitionFloatRangeByMedian_00477660
+// @class Unknown
+// @summary MSVC-style median-of-3 partition over a float range; writes the resulting (cut, scan) pointer pair through out.
+void fn_00477660(FloatPtrPair* out, float* beg, float* end) {
+    float* d;
+    float* s;
+    float* c;
+    float* b;
+
+    d = beg + (end - beg) / 2;
+    ext_00477090(beg, d, end - 1);
+    s = d + 1;
+    if (!(beg < d)) goto L_B4;
+
+L1:
+    if (*d > d[-1]) goto L_B4;
+    if (!(*d < d[-1])) goto L_B4;
+    --d;
+    if (beg < d) goto L1;
+    goto L_B4;
+
+L_B4:
+    if (end - s < 4) goto L_TAIL;
+
+L4:
+    if (!(s[0] < *d)) goto L_E;
+    if (!(s[1] < *d)) { s += 1; goto L_E; }
+    if (!(s[2] < *d)) { s += 2; goto L_E; }
+    if (!(s[3] < *d)) { s += 3; goto L_E; }
+    s += 4;
+    if (s < end - 3) goto L4;
+
+L_TAIL:
+    if (!(s < end)) goto L_E;
+L_TAIL2:
+    if (!(*s < *d)) goto L_E;
+    ++s;
+    if (s < end) goto L_TAIL2;
+
+L_E:
+    c = s;
+    b = d;
+
+L_CNT:
+    if (end - c < 4) goto L_F;
+
+L_G:
+    if (*c > *d) goto G1;
+    if (!(*c < *d)) goto L_X;
+    lift_swap_float(*s, *c);
+    ++s;
+G1:
+    if (c[1] > *d) goto G2;
+    if (!(c[1] < *d)) { c += 1; goto L_X; }
+    lift_swap_float(*s, c[1]);
+    ++s;
+G2:
+    if (c[2] > *d) goto G3;
+    if (!(c[2] < *d)) { c += 2; goto L_X; }
+    lift_swap_float(*s, c[2]);
+    ++s;
+G3:
+    if (c[3] > *d) goto G4;
+    if (!(c[3] < *d)) { c += 3; goto L_X; }
+    lift_swap_float(*s, c[3]);
+    ++s;
+G4:
+    c += 4;
+    if (c < end - 3) goto L_G;
+
+L_F:
+    if (!(c < end)) goto L_X;
+L_F2:
+    if (*c > *d) goto F_NEXT;
+    if (!(*c < *d)) goto L_X;
+    lift_swap_float(*s, *c);
+    ++s;
+F_NEXT:
+    ++c;
+    if (c < end) goto L_F2;
+
+L_X:
+    if (!(b > beg)) goto L_J;
+L_P3:
+    if (*d > b[-1]) goto L_P3_NEXT;
+    if (!(*d < b[-1])) goto L_J;
+    lift_swap_float(d[-1], b[-1]);
+    --d;
+L_P3_NEXT:
+    --b;
+    if (beg < b) goto L_P3;
+
+L_J:
+    if (b != beg) goto L_Q;
+    if (c == end) goto L_OUT;
+    if (s != c) lift_swap_float(*d, *s);
+
+L_M:
+    lift_swap_float(*d, *c);
+    ++d;
+    ++s;
+    ++c;
+    goto L_CNT;
+
+L_Q:
+    --b;
+    if (c != end) goto L_R;
+    --d;
+    if (b != d) lift_swap_float(*b, *d);
+    --s;
+    lift_swap_float(*d, *s);
+    goto L_CNT;
+
+L_R:
+    lift_swap_float(*c, *b);
+    ++c;
+    goto L_CNT;
+
+L_OUT:
+    out->first = d;
+    out->second = s;
+}
+} // namespace lift_00477660
