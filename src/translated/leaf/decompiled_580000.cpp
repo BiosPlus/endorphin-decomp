@@ -7335,3 +7335,51 @@ void fn_0058AA60(void* self) {
     ext_0065C650(lock);
 }
 } // namespace lift_0058AA60
+
+// [0x0058CFE0] sub_0058CFE0 (36 bytes)
+namespace lift_0058CFE0 {
+extern void* __cdecl ext_0058B600(void);
+extern void* __cdecl ext_00594000(void);
+extern void __thiscall ext_00678130(void* self, float value);
+
+// @name ForwardFloat00ToSubobject2E0
+// @summary Reads a float at +0x00 of the pointer returned by ext_0058B600, calls ext_00594000 for a base pointer, then passes that float to ext_00678130 on base+0x2E0.
+// @field Unknown +0x00 float field_0x00
+// @field Unknown +0x2E0 void* field_0x2E0
+extern void __cdecl fn_0058CFE0(void) {
+    uint8_t* a = static_cast<uint8_t*>(ext_0058B600());
+    const float value = *reinterpret_cast<const float*>(a);
+
+    uint8_t* base = static_cast<uint8_t*>(ext_00594000());
+    ext_00678130(base + 0x2E0, value);
+}
+} // namespace lift_0058CFE0
+
+// [0x0058B140]
+namespace lift_0058B140 {
+// @name Unknown::updateOrientationFromValue_0058B140
+// @class Unknown
+// @summary Queries a virtual getter on sub-object +0x4 for a matrix, converts it to Euler angles, stores a scalar arg at +0x130 and re-applies the Euler matrices from +0x12C.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x12c float field_0x12c
+// @field Unknown +0x130 float field_0x130
+
+extern void* mem_00B40640;
+extern void* ext_0067E110(const void* self, void* out);
+extern void ext_00694B60(void* self);
+extern void ext_0058A8A0(void* self, void* arg);
+
+void sub_0058B140(void* self, float value)
+{
+    uint8_t* base = reinterpret_cast<uint8_t*>(self);
+    void* sub = *reinterpret_cast<void**>(base + 0x4);
+    void* fn = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(sub) + 0xC);
+    float buf[9];
+    using Fn = void* (*)(void* thisp, void* a, void* b, int c, void* d);
+    void* r = reinterpret_cast<Fn>(fn)(base + 0x4, mem_00B40640, buf, 0, base + 0x12C);
+    void* m = ext_0067E110(r, buf);
+    ext_00694B60(m);
+    *reinterpret_cast<float*>(base + 0x130) = value;
+    ext_0058A8A0(self, base + 0x12C);
+}
+} // namespace lift_0058B140
