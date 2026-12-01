@@ -5162,3 +5162,138 @@ void __cdecl sub_0086DA90(void* ctx_ptr, uint32_t* block) {
     }
 }
 } // namespace lift_0086DA90
+
+// [0x0086D4D0]
+namespace lift_0086D4D0 {
+// @name Blowfish_CBC
+// @class BlowfishContext
+// @summary Processes data in 8-byte blocks using Blowfish CBC mode (encrypt or decrypt) with IV update.
+// @field BlowfishContext +0x1048 uint32_t iv0
+// @field BlowfishContext +0x104c uint32_t iv1
+// @field BlowfishContext +0x1058 uint32_t mode
+
+
+extern void __cdecl ext_00869310(uint8_t* dst, const uint8_t* src, uint32_t count);
+extern void __cdecl ext_0086DF60(void* ctx, void* block);
+extern void __cdecl ext_0086DA90(void* ctx, void* block);
+extern void __cdecl ext_008692F0(uint8_t* dst, uint32_t value, uint32_t count);
+
+extern uint32_t __cdecl fn_0086D4D0(void* ctx, uint8_t* dst, const uint8_t* src, uint32_t size) {
+    uint32_t bufA[2];
+    uint32_t bufB[2];
+
+    if ((size & 0x7u) != 0) {
+        return 0x406u;
+    }
+
+    uint32_t blocks = size >> 3;
+    if (blocks != 0) {
+        uint8_t* dst_ptr = dst;
+        const uint8_t* src_ptr = src;
+        do {
+            ext_00869310(reinterpret_cast<uint8_t*>(bufB), src_ptr, 8);
+            uint32_t mode = lift_field<uint32_t>(ctx, 0x1058);
+            if (mode == 0) {
+                bufA[0] = bufB[0];
+                bufA[1] = bufB[1];
+                ext_0086DF60(ctx, bufA);
+                uint32_t iv0 = lift_field<uint32_t>(ctx, 0x1048);
+                uint32_t iv1 = lift_field<uint32_t>(ctx, 0x104c);
+                bufA[0] ^= iv0;
+                bufA[1] ^= iv1;
+                lift_field<uint32_t>(ctx, 0x104c) = bufB[1];
+                lift_field<uint32_t>(ctx, 0x1048) = bufB[0];
+            } else {
+                uint32_t iv0 = lift_field<uint32_t>(ctx, 0x1048);
+                uint32_t iv1 = lift_field<uint32_t>(ctx, 0x104c);
+                bufA[0] = iv0 ^ bufB[0];
+                bufA[1] = iv1 ^ bufB[1];
+                ext_0086DA90(ctx, bufA);
+                lift_field<uint32_t>(ctx, 0x1048) = bufA[0];
+                lift_field<uint32_t>(ctx, 0x104c) = bufA[1];
+            }
+            ext_00869310(dst_ptr, reinterpret_cast<const uint8_t*>(bufA), 8);
+            dst_ptr += 8;
+            src_ptr += 8;
+            blocks--;
+        } while (blocks != 0);
+    }
+
+    ext_008692F0(reinterpret_cast<uint8_t*>(bufA), 0, 8);
+    ext_008692F0(reinterpret_cast<uint8_t*>(bufB), 0, 8);
+    return 0;
+}
+} // namespace lift_0086D4D0
+
+// [0x0086D620]
+namespace lift_0086D620 {
+// @name blowfishInit
+// @summary Initializes Blowfish P-array and S-boxes from constant tables and a key.
+// @field BlowfishCtx +0x00 uint32_t[18] P
+// @field BlowfishCtx +0x48 uint32_t[256] S0
+// @field BlowfishCtx +0x448 uint32_t[256] S1
+// @field BlowfishCtx +0x848 uint32_t[256] S2
+// @field BlowfishCtx +0xc48 uint32_t[256] S3
+
+
+extern void ext_00869310(uint8_t* dst, const uint8_t* src, uint32_t count);
+extern void ext_0086DA90(void* ctx, uint32_t* block);
+
+extern const uint8_t mem_00AC3A40[];
+extern const uint8_t mem_00AC3A88[];
+extern const uint8_t mem_00AC3E88[];
+extern const uint8_t mem_00AC4288[];
+extern const uint8_t mem_00AC4688[];
+extern const uint8_t mem_00AC4A88[];
+
+static inline uint32_t bswap32_local(uint32_t v) {
+    return ((v & 0x000000FFu) << 24) |
+           ((v & 0x0000FF00u) << 8) |
+           ((v & 0x00FF0000u) >> 8) |
+           ((v & 0xFF000000u) >> 24);
+}
+
+static inline void swapBlockIfNeeded(uint32_t block[2]) {
+    uint32_t tag = *reinterpret_cast<const uint32_t*>(mem_00AC4A88);
+    if ((tag & 0xFF00u) != 0x2300u) {
+        block[0] = bswap32_local(block[0]);
+        block[1] = bswap32_local(block[1]);
+    }
+}
+
+static void encryptPairTable(void* ctx, uint32_t block[2], uint32_t* dst, uint32_t pairCount) {
+    for (uint32_t i = 0; i < pairCount; ++i) {
+        swapBlockIfNeeded(block);
+        ext_0086DA90(ctx, block);
+        swapBlockIfNeeded(block);
+        dst[i * 2] = block[0];
+        dst[i * 2 + 1] = block[1];
+    }
+}
+
+void fn_0086D620(uint8_t* ctx, const uint8_t* key, int32_t keyLen) {
+    ext_00869310(ctx, mem_00AC3A40, 0x48u);
+    ext_00869310(ctx + 0x48, mem_00AC3A88, 0x400u);
+    ext_00869310(ctx + 0x448, mem_00AC3E88, 0x400u);
+    ext_00869310(ctx + 0x848, mem_00AC4288, 0x400u);
+    ext_00869310(ctx + 0xc48, mem_00AC4688, 0x400u);
+
+    uint32_t* pArray = reinterpret_cast<uint32_t*>(ctx);
+    int32_t keyIdx = 0;
+    for (uint32_t i = 0; i < 18; ++i) {
+        uint32_t word = 0;
+        for (uint32_t b = 0; b < 4; ++b) {
+            word = (word << 8) | static_cast<uint32_t>(key[keyIdx]);
+            keyIdx = (keyIdx + 1) % keyLen;
+        }
+        pArray[i] ^= word;
+    }
+
+    uint32_t block[2] = {0, 0};
+    encryptPairTable(ctx, block, reinterpret_cast<uint32_t*>(ctx), 9);
+    encryptPairTable(ctx, block, reinterpret_cast<uint32_t*>(ctx + 0x48), 128);
+    encryptPairTable(ctx, block, reinterpret_cast<uint32_t*>(ctx + 0x448), 128);
+    encryptPairTable(ctx, block, reinterpret_cast<uint32_t*>(ctx + 0x848), 128);
+    encryptPairTable(ctx, block, reinterpret_cast<uint32_t*>(ctx + 0xc48), 128);
+}
+} // namespace lift_0086D620
