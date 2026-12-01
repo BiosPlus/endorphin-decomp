@@ -10162,3 +10162,26 @@ void __thiscall sub_0067BE70(void* self, uint32_t arg) {
     ext_00694880(m, self);
 }
 } // namespace lift_0067BE70
+
+// [0x0067E410]
+namespace lift_0067E410 {
+// @name Unknown::buildIdentityEulerMatrix_0067E410
+// @class Unknown
+// @summary Builds a packed 3x3 identity, fills it with a Euler matrix from (order_bits, angles) via ext_00694A70, then copies it into the padded matrix at self via ext_0067DB10.
+
+// Converts a 3-float angle vector and a signed-int order word into a 3x3 matrix.
+extern void ext_00694A70(void* self, int32_t order_bits, const float* angles);
+// Copies a packed 3x3 float matrix (36 bytes) into a 4-float-stride matrix at self.
+extern void ext_0067DB10(void* self, const void* src);
+
+void fn_0067E410(void* self, int32_t order_bits, const float* angles) {
+    // Packed 3x3 identity (row-major, 9 floats = 36 bytes).
+    float m[9] = {
+        1.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 1.0f,
+    };
+    ext_00694A70(m, order_bits, angles);
+    ext_0067DB10(self, m);
+}
+} // namespace lift_0067E410
