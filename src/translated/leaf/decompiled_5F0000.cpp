@@ -5891,3 +5891,173 @@ void* __thiscall fn_005FB060(void* self) {
     return self;
 }
 } // namespace lift_005FB060
+
+// [0x005F0300] sub_005F0300 (724 bytes)
+namespace lift_005F0300 {
+// Known callee 0x005EF180: Unknown::copyCtor_005EF180
+void* __thiscall ext_005EF180(void* self, const void* other);
+// Known callee 0x005EEDB0: NMData::FixedPathJointData::vfunc_67
+void __thiscall ext_005EEDB0(void* self);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (operator new forwarder, cdecl, one size arg)
+void* ext_006A5C62(uint32_t size);
+// Known callee 0x0061EB20: Unknown::constructSubobjects_0061EB20 (returns this)
+void* __thiscall ext_0061EB20(void* self);
+// Known callee 0x0061EA70: sub_0061EA70 (59B, returns this)
+void* __thiscall ext_0061EA70(void* self);
+// Known callee 0x005EBFA0: AnimatableTransformSub_005EBFA0::AnimatableTransformSub_005EBFA0 (returns self)
+void* __thiscall ext_005EBFA0(void* self);
+// Known callee 0x005B6610: Node::assignFromFull_005B6610 (copy-assigns src into this)
+void __thiscall ext_005B6610(void* self, const void* src);
+// Known callee 0x00587920: Node::addChild
+void __thiscall ext_00587920(void* self, void* child, uint8_t addToList);
+
+// @name Unknown::copyConstructWithSubobjects_005F0300
+// @class Unknown
+// @summary Copy-constructs an Unknown-derived object from another, installing vtables, copying the +0x308 dword, allocating or replacing three owned sub-objects (0x33C/0x164/0x16C bytes) with deferred deletion of the old ones, copy-assigning their state from the source's sub-objects, wiring them into the node graph, and zeroing float fields at +0x30C..+0x320. Returns this.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x04 uint32_t vtable_0x04
+// @field Unknown +0x08 uint32_t vtable_0x08
+// @field Unknown +0x0C uint32_t vtable_0x0C
+// @field Unknown +0x150 uint32_t vtable_0x150
+// @field Unknown +0x154 uint32_t vtable_0x154
+// @field Unknown +0x2F8 float field_0x2F8
+// @field Unknown +0x2FC float field_0x2FC
+// @field Unknown +0x300 float field_0x300
+// @field Unknown +0x304 uint32_t vtable_0x304
+// @field Unknown +0x308 uint32_t field_0x308
+// @field Unknown +0x30C float field_0x30C
+// @field Unknown +0x310 float field_0x310
+// @field Unknown +0x314 float field_0x314
+// @field Unknown +0x318 float field_0x318
+// @field Unknown +0x31C float field_0x31C
+// @field Unknown +0x320 float field_0x320
+// @field Unknown +0x17C uint32_t ptr_0x17C
+// @field Unknown +0x180 uint32_t ptr_0x180
+// @field Unknown +0x184 uint32_t ptr_0x184
+
+void* __thiscall fn_005F0300(void* self, const void* other) {
+    uint8_t* const s = static_cast<uint8_t*>(self);
+    const uint8_t* const o = static_cast<const uint8_t*>(other);
+
+    auto as_ptr = [](uint32_t v) -> void* {
+        return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+    };
+    auto as_u32 = [](const void* p) -> uint32_t {
+        return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+    };
+    // Read vtable slot at byte offset `off` of the object at address `obj`.
+    auto vslot = [&](uint32_t obj, uint32_t off) -> uint32_t {
+        const uint32_t vt = lift_field<uint32_t>(as_ptr(obj), 0);
+        return lift_field<uint32_t>(as_ptr(vt), off);
+    };
+
+    ext_005EF180(self, other);
+
+    lift_field<uint32_t>(s, 0x00) = 0x0096BA3Cu;
+    lift_field<uint32_t>(s, 0x04) = 0x0096B9F4u;
+    lift_field<uint32_t>(s, 0x08) = 0x0096B9B4u;
+    lift_field<uint32_t>(s, 0x0C) = 0x0096B964u;
+    lift_field<uint32_t>(s, 0x150) = 0x0096B950u;
+    lift_field<uint32_t>(s, 0x154) = 0x0096B948u;
+
+    lift_field<float>(s, 0x300) = 0.0f;
+    lift_field<float>(s, 0x2FC) = 0.0f;
+    lift_field<float>(s, 0x2F8) = 0.0f;
+    lift_field<uint32_t>(s, 0x304) = 0x00968EACu;
+    lift_field<uint32_t>(s, 0x308) = lift_field<uint32_t>(o, 0x308);
+
+    ext_005EEDB0(self);
+
+    // Replace the owned sub-object at `off` with `nw`, releasing the old one
+    // through its scalar deleting destructor (vtable slot 0, flag 1) first.
+    auto replace_subobject = [&](uint32_t off, void* nw) {
+        const uint32_t old = lift_field<uint32_t>(s, off);
+        const uint32_t newAddr = as_u32(nw);
+        if (old != newAddr && old != 0) {
+            using DelFn = void(__thiscall*)(void*, uint32_t);
+            reinterpret_cast<DelFn>(static_cast<uintptr_t>(vslot(old, 0)))(as_ptr(old), 1u);
+        }
+        lift_field<uint32_t>(s, off) = newAddr;
+    };
+
+    // Sub-object at +0x17C (0x33C bytes).
+    {
+        void* const p = ext_006A5C62(0x33C);
+        void* nw = nullptr;
+        if (p != nullptr) {
+            nw = ext_0061EB20(p);
+        }
+        replace_subobject(0x17C, nw);
+    }
+
+    // Sub-object at +0x180 (0x164 bytes).
+    {
+        void* const p = ext_006A5C62(0x164);
+        void* nw = nullptr;
+        if (p != nullptr) {
+            nw = ext_0061EA70(p);
+        }
+        replace_subobject(0x180, nw);
+    }
+
+    // Sub-object at +0x184 (0x16C bytes).
+    {
+        void* const p = ext_006A5C62(0x16C);
+        void* nw = nullptr;
+        if (p != nullptr) {
+            nw = ext_005EBFA0(p);
+        }
+        replace_subobject(0x184, nw);
+    }
+
+    // Copy the state of each source sub-object into this object's sub-object.
+    const uint32_t srcSub[3] = {
+        lift_field<uint32_t>(o, 0x17C),
+        lift_field<uint32_t>(o, 0x180),
+        lift_field<uint32_t>(o, 0x184),
+    };
+    const uint32_t dstOff[3] = {0x17C, 0x180, 0x184};
+    for (int i = 0; i < 3; ++i) {
+        const uint32_t dst = lift_field<uint32_t>(s, dstOff[i]);
+        ext_005B6610(as_ptr(dst), as_ptr(srcSub[i]));
+        uint8_t* const d = static_cast<uint8_t*>(as_ptr(dst));
+        const uint8_t* const src = static_cast<const uint8_t*>(as_ptr(srcSub[i]));
+        lift_field<float>(d, 0x154) = lift_field<float>(src, 0x154);
+        lift_field<float>(d, 0x158) = lift_field<float>(src, 0x158);
+        lift_field<float>(d, 0x15C) = lift_field<float>(src, 0x15C);
+    }
+
+    // Wire the two new sub-objects into the node graph.
+    ext_00587920(self, as_ptr(lift_field<uint32_t>(s, 0x180)), 0);
+
+    {
+        const uint32_t obj = lift_field<uint32_t>(s, 0x17C);
+        using VFunc = void(__thiscall*)(void*, void*);
+        reinterpret_cast<VFunc>(static_cast<uintptr_t>(vslot(obj, 0xF8)))(as_ptr(obj), self);
+    }
+    {
+        const uint32_t obj180 = lift_field<uint32_t>(s, 0x180);
+        const uint32_t arg = lift_field<uint32_t>(s, 0x17C);
+        using VFunc = void(__thiscall*)(void*, uint32_t);
+        reinterpret_cast<VFunc>(static_cast<uintptr_t>(vslot(obj180, 0x100)))(as_ptr(obj180), arg);
+    }
+
+    ext_00587920(as_ptr(lift_field<uint32_t>(s, 0x17C)), as_ptr(lift_field<uint32_t>(s, 0x184)), 0);
+
+    // Invoke vtable slot 0x20 on each sub-object's embedded subobject at +0x0C.
+    for (uint32_t off : {0x17Cu, 0x180u, 0x184u}) {
+        const uint32_t sub = lift_field<uint32_t>(s, off) + 0x0Cu;
+        using VFunc = void(__thiscall*)(void*, uint32_t);
+        reinterpret_cast<VFunc>(static_cast<uintptr_t>(vslot(sub, 0x20)))(as_ptr(sub), 0u);
+    }
+
+    lift_field<float>(s, 0x30C) = 0.0f;
+    lift_field<float>(s, 0x310) = 0.0f;
+    lift_field<float>(s, 0x314) = 0.0f;
+    lift_field<float>(s, 0x318) = 0.0f;
+    lift_field<float>(s, 0x31C) = 0.0f;
+    lift_field<float>(s, 0x320) = 0.0f;
+
+    return self;
+}
+} // namespace lift_005F0300
