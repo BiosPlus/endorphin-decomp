@@ -547,7 +547,7 @@ struct Unknown_Fields {
     // +0x4   void*                    ownedA  (evidence: 0x0050EDF0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 ownedPtr  (evidence: 0x00402CF0, 0x00402DD0, 0x004151D0, 0x00415250, 0x0041ACE0, 0x005A6650, 0x005A66D0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 ownedPtr0  (evidence: 0x004E35B0) // CONFLICT: multiple definitions at +0x4
-    // +0x4   void*                    owner  (evidence: 0x00524BC0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    owner  (evidence: 0x00524BC0, 0x00754870) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    owner_ptr  (evidence: 0x0065BA80) // CONFLICT: multiple definitions at +0x4
     // +0x4   uintptr_t                pairTable  (evidence: 0x007D5F50) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    peer  (evidence: 0x00528B90) // CONFLICT: multiple definitions at +0x4
@@ -4010,6 +4010,7 @@ struct Unknown_Fields {
     // +0xFC  uint8_t                  field_0xfc  (evidence: 0x00480700, 0x00598970) // CONFLICT: multiple definitions at +0xFC
     // +0xFC  float                    field_0xfc[3]  (evidence: 0x007C9130) // CONFLICT: multiple definitions at +0xFC
     // +0xFC  uint32_t                 hMemFC  (evidence: 0x00799150) // CONFLICT: multiple definitions at +0xFC
+    // +0xFC  int32_t                  materialCounter  (evidence: 0x00754870) // CONFLICT: multiple definitions at +0xFC
     // +0xFC  float[16]                matrix_0xfc  (evidence: 0x007C8F80) // CONFLICT: multiple definitions at +0xFC
     // +0xFC  uint8_t                  subobj_0xfc  (evidence: 0x004E5C40) // CONFLICT: multiple definitions at +0xFC
     // +0xFC  void*                    subobjectFC  (evidence: 0x004E5990) // CONFLICT: multiple definitions at +0xFC
@@ -4265,6 +4266,7 @@ struct Unknown_Fields {
     // +0x138 float                    quat_w  (evidence: 0x0058B350) // CONFLICT: multiple definitions at +0x138
     // +0x13C uint8_t field_0x13C (zeroed block of 0x400 bytes, +0x13C..+0x53B)  (evidence: 0x0074F850) // CONFLICT: multiple definitions at +0x13C
     // +0x13C uint32_t field_0x13C (vtable pointer, set to 0x94b890)  (evidence: 0x004EC4A0) // CONFLICT: multiple definitions at +0x13C
+    // +0x13C void*[256]               colorMaterials  (evidence: 0x00754870) // CONFLICT: multiple definitions at +0x13C
     // +0x13C uint8_t[4]               controlMap  (evidence: 0x00409640) // CONFLICT: multiple definitions at +0x13C
     // +0x13C std::uint32_t            field_0x13C  (evidence: 0x004545D0) // CONFLICT: multiple definitions at +0x13C
     // +0x13C uint32_t                 field_0x13C  (evidence: 0x0043EFA0, 0x004BEC60, 0x00689E20) // CONFLICT: multiple definitions at +0x13C

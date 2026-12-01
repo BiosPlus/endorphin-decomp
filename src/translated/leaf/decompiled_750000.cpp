@@ -3356,3 +3356,115 @@ extern void __thiscall fn_007590D0(void* self, void* arg1, int32_t arg2, uint8_t
     ext_007283B0(getStream(self));
 }
 } // namespace lift_007590D0
+
+// [0x00754870]
+namespace lift_00754870 {
+// @name Unknown::buildMeshFromArrays_00754870
+// @class Unknown
+// @summary Builds a mesh/geometry object from vertex and polygon index arrays, assigning per-color materials.
+// @field Unknown +0x04 void* owner
+// @field Unknown +0xfc int32_t materialCounter
+// @field Unknown +0x13c void*[256] colorMaterials
+
+
+    void* __thiscall ext_006D36F0(void* self);
+    void __thiscall ext_006D7970(void* self, int32_t count);
+    void __thiscall ext_006D8580(void* self, int32_t mode);
+    int32_t __thiscall ext_006DEEC0(void* self);
+    void __thiscall ext_007873F0(void* self, void* src);
+    void* __thiscall ext_0077FB40(void* self);
+    void* __thiscall ext_006B9D80(void* self, const char* s);
+    void* __thiscall ext_006BA260(void* self, int32_t value);
+    int32_t __thiscall ext_006E7460(void* self);
+    void* __thiscall ext_006D37E0(void* self, int32_t key);
+    void __thiscall ext_00754AF0(void* self, int32_t color_idx, void* out_color);
+    void __thiscall ext_0070C0E0(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
+    void __thiscall ext_006B9D70(void* self);
+    void __thiscall ext_006D80A0(void* self);
+    int32_t __thiscall ext_006FDB00(void* self, int32_t key, int32_t n);
+    void __thiscall ext_006D7ED0(void* self, int32_t a0, int32_t a1, int32_t a2);
+    void __thiscall ext_006D80B0(void* self, int32_t arg1, int32_t arg2);
+
+void* __thiscall fn_00754870(void* self, void* arg0, void* arg1) {
+    int32_t count = *reinterpret_cast<int32_t*>(arg0);
+    int32_t index_map[256] = {};
+
+    void* owner = lift_field<void*>(self, 0x04);
+    void* obj = ext_006D36F0(owner);
+    if (!obj) {
+        return nullptr;
+    }
+
+    int32_t* arg1_data = lift_field<int32_t*>(arg1, 0x10);
+    int32_t mode_flag = arg1_data[0];
+    ext_006D7970(obj, count);
+    if (mode_flag != 0) {
+        ext_006D8580(obj, 3);
+    }
+
+    if (count > 0) {
+        uint8_t* arg0_data = lift_field<uint8_t*>(arg0, 0x10);
+        for (int32_t i = 0; i < count; ++i) {
+            int32_t offset = i * 0x20;
+            int32_t base = ext_006DEEC0(obj);
+            ext_007873F0(reinterpret_cast<void*>(static_cast<uintptr_t>(base) + offset), arg0_data + offset);
+        }
+    }
+
+    int32_t arg1_count = *reinterpret_cast<int32_t*>(arg1);
+    int32_t idx = 2;
+    while (idx < arg1_count) {
+        int32_t* arg1_arr = lift_field<int32_t*>(arg1, 0x10);
+        int32_t poly_count = arg1_arr[idx++];
+        if (poly_count < 2) {
+            return nullptr;
+        }
+
+        int32_t color_idx = arg1_arr[idx++];
+        if (color_idx > 0) {
+            void** slots = reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x13c);
+            if (!slots[color_idx]) {
+                uint32_t color_buf[8];
+                ext_0077FB40(color_buf);
+
+                uint8_t str_buf[0x4c];
+                ext_006B9D80(str_buf, reinterpret_cast<const char*>(0x00aad40c));
+
+                int32_t counter = lift_field<int32_t>(self, 0xfc);
+                lift_field<int32_t>(self, 0xfc) = counter + 1;
+                ext_006BA260(str_buf, counter);
+
+                int32_t key = ext_006E7460(str_buf);
+                void* found = ext_006D37E0(lift_field<void*>(self, 0x04), key);
+                slots[color_idx] = found;
+
+                ext_00754AF0(self, color_idx, color_buf);
+                ext_0070C0E0(
+                    slots[color_idx],
+                    color_buf[0], color_buf[1], color_buf[2], color_buf[3],
+                    color_buf[4], color_buf[5], color_buf[6], color_buf[7]
+                );
+
+                ext_006B9D70(str_buf);
+                ext_006D80A0(color_buf);
+            }
+
+            int32_t res = ext_006FDB00(obj, static_cast<int32_t>(reinterpret_cast<uintptr_t>(slots[color_idx])), 0);
+            if (res >= 0) {
+                index_map[color_idx] = res;
+            }
+        }
+
+        ext_006D7ED0(obj, index_map[color_idx], -1, -1);
+        for (int32_t j = 0; j < poly_count; ++j) {
+            ext_006D80B0(obj, arg1_arr[idx++], -1);
+        }
+        if (poly_count == 2) {
+            ext_006D80B0(obj, arg1_arr[idx - 2], -1);
+        }
+        ext_006D80A0(obj);
+    }
+
+    return obj;
+}
+} // namespace lift_00754870
