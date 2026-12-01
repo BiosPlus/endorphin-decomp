@@ -3833,3 +3833,108 @@ uint32_t fn_008681F0(void* self) {
     return lift_field<uint16_t>(self, 0x1A);
 }
 } // namespace lift_008681F0
+
+// [0x00867CA0] sub_00867CA0 (397 bytes)
+namespace lift_00867CA0 {
+// Known callee 0x00867E30: initHardlockNetwork (Initializes Hardlock network transport, IPX broadcast socket, and HLS_*/HL_SEARCH environment settings.)
+extern uint32_t ext_00867E30();
+// Known callee 0x0085D560: AllocLocalMemory (Allocates a fixed (non-movable) local heap block of the given size via LocalAlloc(LMEM_FIXED, size).)
+extern void* ext_0085D560(uint32_t size);
+// Known callee 0x0085D530: copyBytesForward (Forward byte-by-byte copy of `count` bytes from src to dst (cdecl, no return value).)
+extern void ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count);
+// Known callee 0x0085D510: memsetBytes (Fills a memory buffer with a byte value for a given count.)
+extern void ext_0085D510(uint8_t* dst, uint8_t val, uint32_t count);
+// Known callee 0x008681F0: initHardlockPacketAndSend_008681F0 (Initializes Hardlock network, builds a 0x1C4-byte request packet and a 0x668-byte object, sends it via WinSock retrying up to 100 times until the object is validated, then frees both blocks and returns the status word at +0x1A.)
+extern uint32_t ext_008681F0(void* self);
+// Known callee 0x00868510: AllocAndPumpLocalBlock_00868510 (Allocates a 2000-byte local block (retrying once after Sleep(5)), then runs up to 100 dispatch rounds against it and frees the block.)
+extern void ext_00868510();
+extern int mem_00924210;
+
+using LocalFreeFn = void*(__stdcall*)(void* hMem);
+
+// @name Unknown::initHardlockAndSync_00867CA0
+// @class Unknown
+// @summary Initializes Hardlock network, exchanges 0x100-byte session blocks with fn_008681F0 (retry loops), copies the block back, frees it and stores accumulated fields at +0x22/+0x38.
+// @field Unknown +0x18 uint16_t field_0x18
+// @field Unknown +0x1A uint16_t field_0x1A
+// @field Unknown +0x22 uint16_t field_0x22
+// @field Unknown +0x38 uint16_t field_0x38
+// @field Unknown +0xEE uint8_t[4] field_0xEE
+// @field Unknown +0xF2 uint8_t[6] field_0xF2
+
+uint32_t fn_00867CA0(void* self) {
+    if (ext_00867E30() != 0) {
+        return 8;
+    }
+
+    uint8_t* buf = static_cast<uint8_t*>(ext_0085D560(0x100));
+    ext_0085D530(buf, static_cast<const uint8_t*>(self), 0x100);
+
+    uint16_t sumField22 = 0;
+    uint16_t sumField38 = 0;
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    // Phase 1: up to 4 attempts with code 0x3E.
+    uint32_t status = 0;
+    uint32_t remaining = 4;
+    do {
+        --remaining;
+        ext_0085D510(base + 0xEE, 0, 4);
+        ext_0085D510(base + 0xF2, 0xFF, 6);
+        lift_field<uint16_t>(self, 0x18) = 0x3E;
+        status = ext_008681F0(self);
+        if (status != 0) {
+            break;
+        }
+    } while (remaining != 0);
+
+    if (status == 0) {
+        // Phase 2: up to 64 attempts with code 0x09, accumulating fields on the fallback path.
+        uint32_t ebp = 0;
+        uint32_t remaining2 = 0x40;
+        do {
+            ext_0085D510(base + 0xEE, 0, 4);
+            ext_0085D510(base + 0xF2, 0xFF, 6);
+            lift_field<uint16_t>(self, 0x18) = 0x09;
+            ebp = ext_008681F0(self);
+            if (ebp == 0) {
+                uint16_t ax = lift_field<uint16_t>(self, 0x22);
+                lift_field<uint16_t>(self, 0x18) = 0x3D;
+                sumField38 = static_cast<uint16_t>(sumField38 + lift_field<uint16_t>(self, 0x38));
+                sumField22 = static_cast<uint16_t>(sumField22 + ax);
+                ext_008681F0(self);
+            }
+            --remaining2;
+            if (ebp != 0) {
+                break;
+            }
+        } while (remaining2 != 0);
+
+        // Phase 3: up to 4 attempts with code 0x3E (same as phase 1).
+        remaining = 4;
+        do {
+            --remaining;
+            ext_0085D510(base + 0xEE, 0, 4);
+            ext_0085D510(base + 0xF2, 0xFF, 6);
+            lift_field<uint16_t>(self, 0x18) = 0x3E;
+            status = ext_008681F0(self);
+            if (status != 0) {
+                break;
+            }
+        } while (remaining != 0);
+    }
+
+    // Copy the session block back, free the temporary buffer, and store results.
+    ext_0085D530(static_cast<uint8_t*>(self), buf, 0x100);
+    (*reinterpret_cast<LocalFreeFn*>(&mem_00924210))(buf);
+
+    lift_field<uint16_t>(self, 0x22) = sumField22;
+    lift_field<uint16_t>(self, 0x38) = sumField38;
+    if (sumField38 != 0) {
+        lift_field<uint16_t>(self, 0x1A) = 0;
+    }
+
+    ext_00868510();
+    return 0;
+}
+} // namespace lift_00867CA0
