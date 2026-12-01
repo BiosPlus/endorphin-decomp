@@ -4629,3 +4629,153 @@ void* __thiscall fn_005EF6D0(void* self) {
     return self;
 }
 } // namespace lift_005EF6D0
+
+// [0x005EFFF0] sub_005EFFF0 (692 bytes)
+namespace lift_005EFFF0 {
+extern uint32_t mem_00924ECC;
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF4;
+
+extern void* ext_005EEEF0(void* self);
+extern void ext_005EEDB0(void* self);
+extern void* ext_006A5C62(uint32_t size);
+extern void* ext_0061EB20(void* self);
+extern void* ext_0061EA70(void* self);
+extern void ext_00587920(void* self, void* child, uint8_t addToList);
+extern void* ext_005EBFA0(void* self);
+
+// @name Unknown::ctor_005EFFF0
+// @class Unknown
+// @summary Constructs an AnimatableTransform-derived object: installs vtables, runs base ctor and vfunc_67, allocates and wires three sub-objects at +0x17C/+0x180/+0x184 with literal string keys, zeroes float fields, and returns this.
+// @field Unknown +0x00 uint32_t vtable_0x00
+// @field Unknown +0x04 uint32_t vtable_0x04
+// @field Unknown +0x08 uint32_t vtable_0x08
+// @field Unknown +0x0C uint32_t vtable_0x0C
+// @field Unknown +0x14 uint8_t str_0x14
+// @field Unknown +0x150 uint32_t vtable_0x150
+// @field Unknown +0x154 uint32_t vtable_0x154
+// @field Unknown +0x17C void* field_0x17C
+// @field Unknown +0x180 void* field_0x180
+// @field Unknown +0x184 void* field_0x184
+// @field Unknown +0x2F8 float field_0x2F8
+// @field Unknown +0x2FC float field_0x2FC
+// @field Unknown +0x300 float field_0x300
+// @field Unknown +0x304 uint32_t field_0x304
+// @field Unknown +0x308 uint32_t field_0x308
+// @field Unknown +0x30C float field_0x30C
+// @field Unknown +0x310 float field_0x310
+// @field Unknown +0x314 float field_0x314
+// @field Unknown +0x318 float field_0x318
+// @field Unknown +0x31C float field_0x31C
+// @field Unknown +0x320 float field_0x320
+void* fn_005EFFF0(void* self) {
+    uint8_t* const base = static_cast<uint8_t*>(self);
+
+    // Reads the vtable pointer of obj and returns the slot at byte offset `off`.
+    auto slot = [](uint8_t* obj, uint32_t off) -> uintptr_t {
+        uint8_t* const vt = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(lift_field<uint32_t>(obj, 0x00)));
+        return static_cast<uintptr_t>(lift_field<uint32_t>(vt, off));
+    };
+
+    ext_005EEEF0(base);
+
+    lift_field<uint32_t>(base, 0x00) = 0x0096BA3Cu;
+    lift_field<uint32_t>(base, 0x04) = 0x0096B9F4u;
+    lift_field<uint32_t>(base, 0x08) = 0x0096B9B4u;
+    lift_field<uint32_t>(base, 0x0C) = 0x0096B964u;
+    lift_field<uint32_t>(base, 0x150) = 0x0096B950u;
+    lift_field<uint32_t>(base, 0x154) = 0x0096B948u;
+    lift_field<float>(base, 0x300) = 0.0f;
+    lift_field<float>(base, 0x2FC) = 0.0f;
+    lift_field<float>(base, 0x2F8) = 0.0f;
+    lift_field<uint32_t>(base, 0x304) = 0x00968EACu;
+    lift_field<uint32_t>(base, 0x308) = 0x00000700u;
+
+    ext_005EEDB0(base);
+
+    // ---- Sub-object A (+0x17C) ----
+    uint8_t* const rawA = static_cast<uint8_t*>(ext_006A5C62(0x0000033Cu));
+    uint8_t* objA = nullptr;
+    if (rawA != nullptr) {
+        objA = static_cast<uint8_t*>(ext_0061EB20(rawA));
+    }
+    uint8_t* const oldA = static_cast<uint8_t*>(lift_field<void*>(base, 0x17C));
+    if (objA != oldA && oldA != nullptr) {
+        reinterpret_cast<void (*)(void*, uint32_t)>(slot(oldA, 0x00))(oldA, 1u);
+    }
+    lift_field<void*>(base, 0x17C) = objA;
+
+    uint8_t tmpA[0x1C];
+    reinterpret_cast<void (*)(void*, void*, const char*)>(static_cast<uintptr_t>(mem_00924ECC))(
+        tmpA, base + 0x14, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0096B500u)));
+    reinterpret_cast<void (*)(void*, void*)>(slot(objA, 0x5C))(objA, tmpA);
+    reinterpret_cast<void (*)(void*)>(static_cast<uintptr_t>(mem_00924FF4))(tmpA);
+
+    // ---- Sub-object B (+0x180) ----
+    uint8_t* const rawB = static_cast<uint8_t*>(ext_006A5C62(0x00000164u));
+    uint8_t* objB = nullptr;
+    if (rawB != nullptr) {
+        objB = static_cast<uint8_t*>(ext_0061EA70(rawB));
+    }
+    uint8_t* const oldB = static_cast<uint8_t*>(lift_field<void*>(base, 0x180));
+    if (objB != oldB && oldB != nullptr) {
+        reinterpret_cast<void (*)(void*, uint32_t)>(slot(oldB, 0x00))(oldB, 1u);
+    }
+    lift_field<void*>(base, 0x180) = objB;
+
+    uint8_t tmpB[0x1C];
+    reinterpret_cast<void (*)(void*, void*, const char*)>(static_cast<uintptr_t>(mem_00924ECC))(
+        tmpB, base + 0x14, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0096B4F4u)));
+    reinterpret_cast<void (*)(void*, void*)>(slot(objB, 0x5C))(objB, tmpB);
+    reinterpret_cast<void (*)(void*)>(static_cast<uintptr_t>(mem_00924FF4))(tmpB);
+
+    ext_00587920(base, lift_field<void*>(base, 0x180), 0);
+
+    reinterpret_cast<void (*)(void*, void*)>(slot(objA, 0xF8))(objA, base);
+    uint8_t* const objB2 = static_cast<uint8_t*>(lift_field<void*>(base, 0x180));
+    reinterpret_cast<void (*)(void*, void*)>(slot(objB2, 0x100))(objB2, objA);
+
+    // ---- Sub-object C (+0x184) ----
+    uint8_t* const rawC = static_cast<uint8_t*>(ext_006A5C62(0x0000016Cu));
+    uint8_t* objC = nullptr;
+    if (rawC != nullptr) {
+        objC = static_cast<uint8_t*>(ext_005EBFA0(rawC));
+    }
+    uint8_t* const oldC = static_cast<uint8_t*>(lift_field<void*>(base, 0x184));
+    if (objC != oldC && oldC != nullptr) {
+        reinterpret_cast<void (*)(void*, uint32_t)>(slot(oldC, 0x00))(oldC, 1u);
+    }
+    lift_field<void*>(base, 0x184) = objC;
+
+    uint8_t tmpC[0x1C];
+    reinterpret_cast<void (*)(void*, const char*)>(static_cast<uintptr_t>(mem_00924FE4))(
+        tmpC, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0096B938u)));
+    reinterpret_cast<void (*)(void*, void*)>(slot(objC, 0x5C))(objC, tmpC);
+    reinterpret_cast<void (*)(void*)>(static_cast<uintptr_t>(mem_00924FF4))(tmpC);
+
+    ext_00587920(lift_field<void*>(base, 0x17C), objC, 0);
+
+    // Per-sub-object finishing calls: vslot 0x20 on the embedded subobject at +0x0C.
+    {
+        uint8_t* const sub = static_cast<uint8_t*>(lift_field<void*>(base, 0x17C)) + 0x0C;
+        reinterpret_cast<void (*)(void*, uint32_t)>(slot(sub, 0x20))(sub, 0u);
+    }
+    {
+        uint8_t* const sub = static_cast<uint8_t*>(lift_field<void*>(base, 0x180)) + 0x0C;
+        reinterpret_cast<void (*)(void*, uint32_t)>(slot(sub, 0x20))(sub, 0u);
+    }
+    {
+        uint8_t* const sub = static_cast<uint8_t*>(lift_field<void*>(base, 0x184)) + 0x0C;
+        reinterpret_cast<void (*)(void*, uint32_t)>(slot(sub, 0x20))(sub, 0u);
+    }
+
+    lift_field<float>(base, 0x30C) = 0.0f;
+    lift_field<float>(base, 0x310) = 0.0f;
+    lift_field<float>(base, 0x314) = 0.0f;
+    lift_field<float>(base, 0x318) = 0.0f;
+    lift_field<float>(base, 0x31C) = 0.0f;
+    lift_field<float>(base, 0x320) = 0.0f;
+
+    return base;
+}
+} // namespace lift_005EFFF0
