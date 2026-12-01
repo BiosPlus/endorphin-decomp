@@ -4932,3 +4932,304 @@ void fn_004D0760(void* self, uint32_t name) {
     lift_field<uint8_t>(self, 0x8d) = 1;
 }
 } // namespace lift_004D0760
+
+// [0x004DAB80] sub_004DAB80 (599 bytes)
+namespace lift_004DAB80 {
+struct Str28 {
+    uint8_t bytes[28];
+};
+
+extern void* __thiscall ext_004C31B0(void* self, const void* str_arg, uint32_t arg2, uint32_t arg3, uint32_t arg4);
+extern void* __thiscall ext_005ABD70(void* self);
+extern void* __thiscall ext_005B5810(void* self, uint32_t selector, const float* vec);
+extern void* __thiscall ext_004ED720(void* self);
+extern void __thiscall ext_004DA180(void* self, uint32_t n, Str28 val);
+extern void __thiscall ext_00587920(void* self, void* child, uint8_t addToList);
+extern void __thiscall ext_005B18E0(void* self, const void* src);
+extern void __thiscall ext_004D3A40(void* self);
+
+extern int mem_00924FE4;  // IAT slot: MSVCP80 basic_string(const char*) ctor
+extern int mem_00924FF4;  // IAT slot: MSVCP80 basic_string dtor
+
+namespace {
+
+inline void* iat_target(const int& slot) {
+    return *reinterpret_cast<void* const*>(&slot);
+}
+
+using StrCtorFn = void (__thiscall*)(void* self, const char* s);
+using StrDtorFn = void (__thiscall*)(void* self);
+
+}  // namespace
+
+// @name AnimationEventDataDerived::AnimationEventDataDerived
+// @class AnimationEventDataDerived
+// @summary Constructs an AnimationEventData-derived node with an AnimatableTransformSub child, vector/record members, and two-element string vector.
+// @field AnimationEventDataDerived +0x00 uint32_t vtable_0
+// @field AnimationEventDataDerived +0x04 uint32_t vtable_1
+// @field AnimationEventDataDerived +0x08 uint32_t vtable_2
+// @field AnimationEventDataDerived +0x0C uint32_t vtable_3
+// @field AnimationEventDataDerived +0x150 uint32_t vtable_150
+// @field AnimationEventDataDerived +0x154 uint32_t vtable_154
+// @field AnimationEventDataDerived +0x158 uint32_t vtable_158
+// @field AnimationEventDataDerived +0x16C uint8_t string_vec
+// @field AnimationEventDataDerived +0x180 uint32_t vtable_180
+// @field AnimationEventDataDerived +0x184 uint32_t vtable_184
+// @field AnimationEventDataDerived +0x188 uint8_t field_0x188
+// @field AnimationEventDataDerived +0x18C uint32_t field_0x18C
+// @field AnimationEventDataDerived +0x190 uint8_t field_0x190
+// @field AnimationEventDataDerived +0x191 uint8_t field_0x191
+// @field AnimationEventDataDerived +0x192 uint8_t field_0x192
+// @field AnimationEventDataDerived +0x193 uint8_t field_0x193
+// @field AnimationEventDataDerived +0x194 uint8_t field_0x194
+// @field AnimationEventDataDerived +0x195 uint8_t field_0x195
+// @field AnimationEventDataDerived +0x196 uint8_t field_0x196
+// @field AnimationEventDataDerived +0x197 uint8_t field_0x197
+// @field AnimationEventDataDerived +0x198 float field_0x198
+// @field AnimationEventDataDerived +0x19C uint8_t child_transform
+// @field AnimationEventDataDerived +0x334 uint32_t field_0x334
+// @field AnimationEventDataDerived +0x338 uint32_t field_0x338
+// @field AnimationEventDataDerived +0x33C uint32_t field_0x33C
+// @field AnimationEventDataDerived +0x340 uint32_t field_0x340
+// @field AnimationEventDataDerived +0x344 uint32_t field_0x344
+// @field AnimationEventDataDerived +0x348 uint8_t vec_prop
+// @field AnimationEventDataDerived +0x394 uint32_t field_0x394
+// @field AnimationEventDataDerived +0x398 uint8_t record_0
+// @field AnimationEventDataDerived +0x3E8 uint8_t record_1
+// @field AnimationEventDataDerived +0x438 uint8_t field_0x438
+// @field AnimationEventDataDerived +0x43C uint32_t field_0x43C
+// @field AnimationEventDataDerived +0x440 uint32_t field_0x440
+// @field AnimationEventDataDerived +0x448 uint32_t field_0x448
+// @field AnimationEventDataDerived +0x44C uint32_t field_0x44C
+// @field AnimationEventDataDerived +0x450 uint32_t field_0x450
+// @field AnimationEventDataDerived +0x458 uint32_t field_0x458
+// @field AnimationEventDataDerived +0x45C uint32_t field_0x45C
+// @field AnimationEventDataDerived +0x460 uint32_t field_0x460
+void* __thiscall fn_004DAB80(void* self, const void* str_arg, uint32_t arg2, uint32_t arg3, uint32_t arg4) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    ext_004C31B0(self, str_arg, arg2, arg3, arg4);
+
+    lift_field<uint32_t>(base, 0x180) = 0x00948334u;
+    lift_field<uint32_t>(base, 0x184) = 0x00947AFCu;
+    lift_field<uint8_t>(base, 0x188) = 1;
+
+    lift_field<uint32_t>(base, 0x00) = 0x00949B0Cu;
+    lift_field<uint32_t>(base, 0x04) = 0x00949AC4u;
+    lift_field<uint32_t>(base, 0x08) = 0x00949A84u;
+    lift_field<uint32_t>(base, 0x0C) = 0x00949A34u;
+    lift_field<uint32_t>(base, 0x150) = 0x00949A20u;
+    lift_field<uint32_t>(base, 0x154) = 0x00949A10u;
+    lift_field<uint32_t>(base, 0x158) = 0x009499E4u;
+    lift_field<uint32_t>(base, 0x180) = 0x009499DCu;
+    lift_field<uint32_t>(base, 0x184) = 0x009499D0u;
+
+    lift_field<uint32_t>(base, 0x18C) = 0;
+    lift_field<float>(base, 0x198) = 0.5f;
+
+    lift_field<uint8_t>(base, 0x190) = 1;
+    lift_field<uint8_t>(base, 0x191) = 1;
+    lift_field<uint8_t>(base, 0x192) = 1;
+    lift_field<uint8_t>(base, 0x193) = 0;
+    lift_field<uint8_t>(base, 0x194) = 1;
+    lift_field<uint8_t>(base, 0x195) = 1;
+    lift_field<uint8_t>(base, 0x196) = 1;
+    lift_field<uint8_t>(base, 0x197) = 0;
+
+    uint8_t* child = base + 0x19C;
+    ext_005ABD70(child);
+    lift_field<uint32_t>(child, 0x00) = 0x0093F004u;
+    lift_field<uint32_t>(child, 0x04) = 0x0093EFBCu;
+    lift_field<uint32_t>(child, 0x08) = 0x0093EF7Cu;
+    lift_field<uint32_t>(child, 0x0C) = 0x0093EF2Cu;
+    lift_field<uint32_t>(child, 0x150) = 0x0093EF18u;
+
+    lift_field<uint32_t>(base, 0x334) = 0;
+    lift_field<uint32_t>(base, 0x338) = 0;
+    lift_field<uint32_t>(base, 0x33C) = 0;
+    lift_field<uint32_t>(base, 0x340) = 8;
+    lift_field<uint32_t>(base, 0x344) = 0x14;
+
+    float vec[3] = {0.05f, 0.05f, 0.05f};
+    uint8_t* vec_prop = base + 0x348;
+    ext_005B5810(vec_prop, 2, vec);
+
+    lift_field<uint32_t>(base, 0x394) = 1;
+    ext_004ED720(base + 0x398);
+    ext_004ED720(base + 0x3E8);
+
+    lift_field<uint8_t>(base, 0x438) = 0;
+    lift_field<uint32_t>(base, 0x43C) = 0;
+    lift_field<uint32_t>(base, 0x440) = 0;
+    lift_field<uint32_t>(base, 0x448) = 0;
+    lift_field<uint32_t>(base, 0x44C) = 0;
+    lift_field<uint32_t>(base, 0x450) = 0;
+    lift_field<uint32_t>(base, 0x458) = 0;
+    lift_field<uint32_t>(base, 0x45C) = 0;
+    lift_field<uint32_t>(base, 0x460) = 0;
+
+    Str28 empty_str;
+    reinterpret_cast<StrCtorFn>(iat_target(mem_00924FE4))(&empty_str, reinterpret_cast<const char*>(0x00928B5Du));
+    ext_004DA180(base + 0x16C, 2, empty_str);
+
+    ext_00587920(self, child, 0);
+
+    Str28 prop_name;
+    reinterpret_cast<StrCtorFn>(iat_target(mem_00924FE4))(&prop_name, reinterpret_cast<const char*>(0x0093481Cu));
+    ext_005B18E0(vec_prop, &prop_name);
+    reinterpret_cast<StrDtorFn>(iat_target(mem_00924FF4))(&prop_name);
+
+    ext_004D3A40(self);
+    return self;
+}
+} // namespace lift_004DAB80
+
+// [0x004DA8F0] sub_004DA8F0 (576 bytes)
+namespace lift_004DA8F0 {
+struct Str28 {
+    uint8_t data[28];
+};
+
+extern void* __thiscall ext_004C30D0(void* self, const void* str_arg);
+extern void* __thiscall ext_005ABD70(void* self);
+extern void* __thiscall ext_005B5810(void* self, uint32_t selector, const float* vec);
+extern void* __thiscall ext_004ED720(void* self);
+extern void __thiscall ext_004DA180(void* self, uint32_t n, Str28 val);
+extern void __thiscall ext_00587920(void* self, void* child, uint8_t addToList);
+extern void __thiscall ext_005B18E0(void* self, const void* src);
+extern void __thiscall ext_004D3A40(void* self);
+
+extern uint32_t mem_00924FE4;  // IAT slot: MSVCP80 basic_string(const char*) ctor
+extern uint32_t mem_00924FF4;  // IAT slot: MSVCP80 basic_string dtor
+
+namespace {
+
+inline void* iat_target(const uint32_t& slot) {
+    return *reinterpret_cast<void* const*>(&slot);
+}
+
+using StrCtorFn = void (__thiscall*)(void* self, const char* s);
+using StrDtorFn = void (__thiscall*)(void* self);
+
+}  // namespace
+
+// @name AnimationEventDataSub::AnimationEventDataSub
+// @class AnimationEventDataSub
+// @summary Constructs an AnimationEventData-derived object with child AnimatableTransformSub, vector/record subobjects, and default properties.
+// @field AnimationEventDataSub +0x00 uint32_t vtable_0
+// @field AnimationEventDataSub +0x04 uint32_t vtable_1
+// @field AnimationEventDataSub +0x08 uint32_t vtable_2
+// @field AnimationEventDataSub +0x0C uint32_t vtable_3
+// @field AnimationEventDataSub +0x150 uint32_t vtable_150
+// @field AnimationEventDataSub +0x154 uint32_t vtable_154
+// @field AnimationEventDataSub +0x158 uint32_t vtable_158
+// @field AnimationEventDataSub +0x16C uint8_t field_0x16C
+// @field AnimationEventDataSub +0x180 uint32_t vtable_180
+// @field AnimationEventDataSub +0x184 uint32_t vtable_184
+// @field AnimationEventDataSub +0x188 uint8_t field_0x188
+// @field AnimationEventDataSub +0x18C uint32_t field_0x18C
+// @field AnimationEventDataSub +0x190 uint8_t field_0x190
+// @field AnimationEventDataSub +0x191 uint8_t field_0x191
+// @field AnimationEventDataSub +0x192 uint8_t field_0x192
+// @field AnimationEventDataSub +0x193 uint8_t field_0x193
+// @field AnimationEventDataSub +0x194 uint8_t field_0x194
+// @field AnimationEventDataSub +0x195 uint8_t field_0x195
+// @field AnimationEventDataSub +0x196 uint8_t field_0x196
+// @field AnimationEventDataSub +0x197 uint8_t field_0x197
+// @field AnimationEventDataSub +0x198 float field_0x198
+// @field AnimationEventDataSub +0x19C uint8_t childTransform
+// @field AnimationEventDataSub +0x334 uint32_t field_0x334
+// @field AnimationEventDataSub +0x338 uint32_t field_0x338
+// @field AnimationEventDataSub +0x33C uint32_t field_0x33C
+// @field AnimationEventDataSub +0x340 uint32_t field_0x340
+// @field AnimationEventDataSub +0x344 uint32_t field_0x344
+// @field AnimationEventDataSub +0x348 uint8_t field_0x348
+// @field AnimationEventDataSub +0x394 uint32_t field_0x394
+// @field AnimationEventDataSub +0x398 uint8_t field_0x398
+// @field AnimationEventDataSub +0x3E8 uint8_t field_0x3E8
+// @field AnimationEventDataSub +0x43C uint32_t field_0x43C
+// @field AnimationEventDataSub +0x440 uint32_t field_0x440
+// @field AnimationEventDataSub +0x448 uint32_t field_0x448
+// @field AnimationEventDataSub +0x44C uint32_t field_0x44C
+// @field AnimationEventDataSub +0x450 uint32_t field_0x450
+// @field AnimationEventDataSub +0x458 uint32_t field_0x458
+// @field AnimationEventDataSub +0x45C uint32_t field_0x45C
+// @field AnimationEventDataSub +0x460 uint32_t field_0x460
+void* __thiscall fn_004DA8F0(void* self, const void* str_arg) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    ext_004C30D0(self, str_arg);
+
+    lift_field<uint32_t>(base, 0x180) = 0x00948334u;
+    lift_field<uint32_t>(base, 0x184) = 0x00947AFCu;
+    lift_field<uint8_t>(base, 0x188) = 1;
+
+    lift_field<uint32_t>(base, 0x00) = 0x00949B0Cu;
+    lift_field<uint32_t>(base, 0x04) = 0x00949AC4u;
+    lift_field<uint32_t>(base, 0x08) = 0x00949A84u;
+    lift_field<uint32_t>(base, 0x0C) = 0x00949A34u;
+    lift_field<uint32_t>(base, 0x150) = 0x00949A20u;
+    lift_field<uint32_t>(base, 0x154) = 0x00949A10u;
+    lift_field<uint32_t>(base, 0x158) = 0x009499E4u;
+    lift_field<uint32_t>(base, 0x180) = 0x009499DCu;
+    lift_field<uint32_t>(base, 0x184) = 0x009499D0u;
+
+    lift_field<uint32_t>(base, 0x18C) = 0;
+    lift_field<float>(base, 0x198) = 0.5f;
+
+    lift_field<uint8_t>(base, 0x190) = 1;
+    lift_field<uint8_t>(base, 0x191) = 1;
+    lift_field<uint8_t>(base, 0x192) = 1;
+    lift_field<uint8_t>(base, 0x193) = 0;
+    lift_field<uint8_t>(base, 0x194) = 1;
+    lift_field<uint8_t>(base, 0x195) = 1;
+    lift_field<uint8_t>(base, 0x196) = 1;
+    lift_field<uint8_t>(base, 0x197) = 0;
+
+    uint8_t* child = base + 0x19C;
+    ext_005ABD70(child);
+    lift_field<uint32_t>(child, 0x00) = 0x0093F004u;
+    lift_field<uint32_t>(child, 0x04) = 0x0093EFBCu;
+    lift_field<uint32_t>(child, 0x08) = 0x0093EF7Cu;
+    lift_field<uint32_t>(child, 0x0C) = 0x0093EF2Cu;
+    lift_field<uint32_t>(child, 0x150) = 0x0093EF18u;
+
+    lift_field<uint32_t>(base, 0x334) = 0;
+    lift_field<uint32_t>(base, 0x338) = 0;
+    lift_field<uint32_t>(base, 0x33C) = 0;
+
+    const float vec[3] = {0.05f, 0.05f, 0.05f};
+    lift_field<uint32_t>(base, 0x340) = 8;
+    lift_field<uint32_t>(base, 0x344) = 0x1E;
+    ext_005B5810(base + 0x348, 2, vec);
+
+    lift_field<uint32_t>(base, 0x394) = 1;
+    ext_004ED720(base + 0x398);
+    ext_004ED720(base + 0x3E8);
+
+    lift_field<uint32_t>(base, 0x43C) = 0;
+    lift_field<uint32_t>(base, 0x440) = 0;
+    lift_field<uint32_t>(base, 0x448) = 0;
+    lift_field<uint32_t>(base, 0x44C) = 0;
+    lift_field<uint32_t>(base, 0x450) = 0;
+    lift_field<uint32_t>(base, 0x458) = 0;
+    lift_field<uint32_t>(base, 0x45C) = 0;
+    lift_field<uint32_t>(base, 0x460) = 0;
+
+    Str28 empty_str{};
+    reinterpret_cast<StrCtorFn>(iat_target(mem_00924FE4))(
+        &empty_str, reinterpret_cast<const char*>(0x00928B5Du));
+    ext_004DA180(base + 0x16C, 2, empty_str);
+
+    ext_00587920(self, child, 0);
+
+    Str28 prop_str{};
+    reinterpret_cast<StrCtorFn>(iat_target(mem_00924FE4))(
+        &prop_str, reinterpret_cast<const char*>(0x0093481Cu));
+    ext_005B18E0(base + 0x348, &prop_str);
+    reinterpret_cast<StrDtorFn>(iat_target(mem_00924FF4))(&prop_str);
+
+    ext_004D3A40(self);
+    return self;
+}
+} // namespace lift_004DA8F0
