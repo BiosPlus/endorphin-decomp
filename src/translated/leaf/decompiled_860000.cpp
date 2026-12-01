@@ -5779,3 +5779,15 @@ done_gcd:
     }
 }
 } // namespace lift_0086B850
+
+// [0x0086A800]
+namespace lift_0086A800 {
+extern void ext_0086A2B0(uint32_t* q, uint32_t* r, const uint32_t* u, uint32_t u_len, const uint32_t* v, uint32_t v_len);
+
+// @name big_uint_mod
+// @summary Computes multi-precision unsigned integer remainder by delegating to big_uint_divmod with a stack-allocated scratch quotient buffer.
+void fn_0086A800(uint32_t* r, const uint32_t* u, uint32_t u_len, const uint32_t* v, uint32_t v_len) {
+    uint32_t q[130];
+    ext_0086A2B0(q, r, u, u_len, v, v_len);
+}
+} // namespace lift_0086A800
