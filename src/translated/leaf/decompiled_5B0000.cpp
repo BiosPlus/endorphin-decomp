@@ -4778,3 +4778,69 @@ void fn_005B5A70(void* self, const char* name) {
     }
 }
 } // namespace lift_005B5A70
+
+// [0x005B5990]
+namespace lift_005B5990 {
+extern void* ext_005B5380(void* self, std::uint32_t selector);
+extern uint32_t mem_00924FDC;
+
+// @name Unknown::copyAssign_005B5990
+// @class Unknown
+// @summary Copy-assigns from another Unknown: re-selects the owned polymorphic object at +0x0C when the selector changes, copies scalar/float fields and a 28-byte string at +0x28, then swaps the owned object's state via vtable calls
+// @field Unknown +0x04 uint8_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C void* field_0x0C
+// @field Unknown +0x10 float field_0x10
+// @field Unknown +0x14 float field_0x14
+// @field Unknown +0x18 float field_0x18
+// @field Unknown +0x1C float field_0x1C
+// @field Unknown +0x20 float field_0x20
+// @field Unknown +0x24 float field_0x24
+// @field Unknown +0x28 char[28] field_0x28
+// @field Unknown +0x44 uint8_t field_0x44
+// @field Unknown +0x48 uint32_t field_0x48
+void* __thiscall fn_005B5990(void* self, const void* other) {
+    auto* dst = static_cast<uint8_t*>(self);
+    const auto* src = static_cast<const uint8_t*>(other);
+
+    if (dst == src) {
+        return self;
+    }
+
+    const std::uint32_t selector = lift_field<std::uint32_t>(src, 0x08);
+    lift_field<std::uint32_t>(dst, 0x08) = selector;
+    ext_005B5380(self, selector);
+
+    lift_field<std::uint8_t>(dst, 0x44) = lift_field<std::uint8_t>(src, 0x44);
+    lift_field<float>(dst, 0x10) = lift_field<float>(src, 0x10);
+    lift_field<float>(dst, 0x14) = lift_field<float>(src, 0x14);
+    lift_field<float>(dst, 0x18) = lift_field<float>(src, 0x18);
+    lift_field<float>(dst, 0x1C) = lift_field<float>(src, 0x1C);
+    lift_field<float>(dst, 0x20) = lift_field<float>(src, 0x20);
+    lift_field<float>(dst, 0x24) = lift_field<float>(src, 0x24);
+
+    // basic_string::operator=(const string&) through the import slot.
+    using StringAssignFn = void* (__thiscall*)(void*, const void*);
+    auto string_assign = reinterpret_cast<StringAssignFn>(
+        static_cast<std::uintptr_t>(static_cast<std::uint32_t>(mem_00924FDC)));
+    string_assign(dst + 0x28, src + 0x28);
+
+    // Virtual call on the source's owned object: vtable slot 8 (+0x20), no args.
+    void* other_obj = lift_field<void*>(src, 0x0C);
+    void** other_vtbl = *static_cast<void***>(other_obj);
+    using OtherVirtualFn = std::uint32_t (__thiscall*)(void*);
+    const std::uint32_t other_result =
+        reinterpret_cast<OtherVirtualFn>(other_vtbl[8])(other_obj);
+
+    // Virtual call on this object's owned object: vtable slot 7 (+0x1C), one arg.
+    void* self_obj = lift_field<void*>(dst, 0x0C);
+    void** self_vtbl = *static_cast<void***>(self_obj);
+    using SelfVirtualFn = void (__thiscall*)(void*, std::uint32_t);
+    reinterpret_cast<SelfVirtualFn>(self_vtbl[7])(self_obj, other_result);
+
+    lift_field<std::uint8_t>(dst, 0x04) = 1;
+    lift_field<std::uint32_t>(dst, 0x48) = 0;
+
+    return self;
+}
+} // namespace lift_005B5990
