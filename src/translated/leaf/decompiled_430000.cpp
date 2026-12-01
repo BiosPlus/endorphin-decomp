@@ -13015,3 +13015,222 @@ void __stdcall appendSelectionOrFallbackMenuItems_00437460(void* arg1, void* arg
     }
 }
 } // namespace lift_00437460
+
+// [0x0043EFA0]
+namespace lift_0043EFA0 {
+// Callees (thiscall unless noted).
+void __thiscall ext_006A5C6E(void* self);
+void* __thiscall ext_0041C820(void* self);
+void* __thiscall ext_0043D780(void* self);
+void __thiscall ext_0041B070(void* self);
+void __thiscall ext_0043C670(void* self);
+void __thiscall ext_0043C6D0(void* self);
+uint8_t __thiscall ext_0041C880(void* self, uint32_t index);
+void __thiscall ext_0050ED40(void* self, uint32_t count);
+void __thiscall ext_006A617E(void* self, uint32_t a1, uint32_t a2, uint32_t a3);
+
+// Data referenced from the original .data/.rdata.
+extern double mem_00993830;
+extern double mem_00993D00;
+extern uint32_t mem_0093A0B0;
+extern uint32_t mem_0093A0B8;
+extern uint32_t mem_0093A0BC;
+extern uint32_t mem_0093A0C0;
+
+// Import slots (IAT): called through their stored pointer values.
+extern uintptr_t mem_0092571C; // USER32!LoadCursorA
+extern uintptr_t mem_009240DC; // GDI32!GdiSetBatchLimit
+
+// @name Unknown::ctor_0043EFA0
+// @class Unknown
+// @summary Constructor installing vtable 0x009320FC, zeroing and initializing many fields, building sub-objects and sentinel records, setting default double values, loading cursors, and calling MFC-backed initializers.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x58 uint32_t field_0x58
+// @field Unknown +0x5C uint32_t field_0x5C
+// @field Unknown +0x60 uint32_t field_0x60
+// @field Unknown +0x64 uint8_t subobj_0x64
+// @field Unknown +0x84 uint32_t field_0x84
+// @field Unknown +0x88 uint32_t field_0x88
+// @field Unknown +0x8C uint32_t field_0x8C
+// @field Unknown +0x90 uint8_t subobj_0x90
+// @field Unknown +0x94 uint32_t field_0x94
+// @field Unknown +0x98 uint32_t field_0x98
+// @field Unknown +0x9C uint32_t field_0x9C
+// @field Unknown +0xA0 uint32_t field_0xA0
+// @field Unknown +0xA4 uint32_t field_0xA4
+// @field Unknown +0xA8 void* field_0xA8
+// @field Unknown +0xAC uint32_t field_0xAC
+// @field Unknown +0xB4 uint32_t field_0xB4
+// @field Unknown +0xB8 uint32_t field_0xB8
+// @field Unknown +0xBC uint32_t field_0xBC
+// @field Unknown +0xC0 uint32_t field_0xC0
+// @field Unknown +0xC4 uint32_t field_0xC4
+// @field Unknown +0xC8 uint32_t field_0xC8
+// @field Unknown +0xD0 uint32_t field_0xD0
+// @field Unknown +0xD4 uint32_t field_0xD4
+// @field Unknown +0xD8 uint32_t field_0xD8
+// @field Unknown +0xDC uint32_t field_0xDC
+// @field Unknown +0xE0 uint32_t field_0xE0
+// @field Unknown +0xE4 uint32_t field_0xE4
+// @field Unknown +0xE8 double field_0xE8
+// @field Unknown +0xF0 double field_0xF0
+// @field Unknown +0xF8 uint32_t field_0xF8
+// @field Unknown +0xFC uint32_t field_0xFC
+// @field Unknown +0x100 double field_0x100
+// @field Unknown +0x108 double field_0x108
+// @field Unknown +0x110 double field_0x110
+// @field Unknown +0x118 double field_0x118
+// @field Unknown +0x120 double field_0x120
+// @field Unknown +0x128 uint32_t hcursor_0x128
+// @field Unknown +0x12C uint32_t hcursor_0x12C
+// @field Unknown +0x130 uint32_t hcursor_0x130
+// @field Unknown +0x134 uint32_t hcursor_0x134
+// @field Unknown +0x13C uint32_t field_0x13C
+// @field Unknown +0x144 uint32_t field_0x144
+// @field Unknown +0x148 uint32_t field_0x148
+// @field Unknown +0x14C uint32_t field_0x14C
+// @field Unknown +0x154 uint32_t field_0x154
+// @field Unknown +0x158 uint32_t field_0x158
+// @field Unknown +0x15C uint32_t field_0x15C
+// @field Unknown +0x160 uint32_t field_0x160
+// @field Unknown +0x164 uint8_t flag_0x164
+// @field Unknown +0x166 uint8_t flag_0x166
+// @field Unknown +0x184 uint32_t field_0x184
+// @field Unknown +0x188 uint32_t field_0x188
+// @field Unknown +0x18C uint32_t field_0x18C
+// @field Unknown +0x190 uint8_t flag_0x190
+// @field Unknown +0x194 uint32_t field_0x194
+// @field Unknown +0x198 uint32_t field_0x198
+// @field Unknown +0x1AC uint32_t field_0x1AC
+// @field Unknown +0x1B0 uint32_t field_0x1B0
+// @field Unknown +0x1B4 uint8_t subobj_0x1B4
+// @field Unknown +0x218 uint32_t vtable_0x218
+// @field Unknown +0x21C uint32_t field_0x21C
+// @field Unknown +0x220 uint32_t vtable_0x220
+// @field Unknown +0x224 uint32_t field_0x224
+// @field Unknown +0x228 uint32_t vtable_0x228
+// @field Unknown +0x22C uint32_t field_0x22C
+// @field Unknown +0x230 uint32_t vtable_0x230
+// @field Unknown +0x234 uint32_t field_0x234
+// @field Unknown +0x23C uint32_t field_0x23C
+// @field Unknown +0x240 uint32_t field_0x240
+// @field Unknown +0x244 uint32_t field_0x244
+void* __thiscall fn_0043EFA0(void* self) {
+    ext_006A5C6E(self);
+
+    lift_field<uint32_t>(self, 0x00) = 0x009320FCu;
+    lift_field<uint32_t>(self, 0x58) = 0;
+    lift_field<uint32_t>(self, 0x5C) = 0;
+    lift_field<uint32_t>(self, 0x60) = 0;
+
+    void* sub64 = static_cast<uint8_t*>(self) + 0x64;
+    ext_0041C820(sub64);
+
+    lift_field<uint32_t>(self, 0x84) = 0;
+    lift_field<uint32_t>(self, 0x88) = 0;
+    lift_field<uint32_t>(self, 0x8C) = 0;
+
+    void* vec90 = static_cast<uint8_t*>(self) + 0x90;
+    lift_field<uint32_t>(vec90, 0x04) = 0;
+    lift_field<uint32_t>(vec90, 0x08) = 0;
+    lift_field<uint32_t>(vec90, 0x0C) = 0;
+
+    void* rec = static_cast<uint8_t*>(self) + 0xA4;
+    lift_field<uint32_t>(self, 0xA0) = 0;
+    void* record = ext_0043D780(rec);
+    lift_field<void*>(rec, 0x04) = record;
+    lift_field<uint8_t>(record, 0x15) = 1;
+    {
+        void* head = lift_field<void*>(rec, 0x04);
+        lift_field<void*>(head, 0x04) = head;
+        head = lift_field<void*>(rec, 0x04);
+        lift_field<void*>(head, 0x00) = head;
+        head = lift_field<void*>(rec, 0x04);
+        lift_field<void*>(head, 0x08) = head;
+    }
+    lift_field<uint32_t>(rec, 0x08) = 0;
+
+    lift_field<uint32_t>(self, 0xB4) = 0;
+    lift_field<uint32_t>(self, 0xB8) = 0;
+    lift_field<uint32_t>(self, 0xBC) = 0;
+    lift_field<uint32_t>(self, 0xC0) = 0;
+
+    lift_field<double>(self, 0xE8) = mem_00993830;
+    lift_field<uint32_t>(self, 0xC4) = 0;
+    lift_field<double>(self, 0xF0) = mem_00993D00;
+    lift_field<uint32_t>(self, 0xC8) = 0;
+    lift_field<uint32_t>(self, 0xD0) = 0;
+    lift_field<uint32_t>(self, 0xD4) = 0;
+    lift_field<double>(self, 0x100) = 0.0;
+    lift_field<uint32_t>(self, 0xD8) = 0;
+    lift_field<double>(self, 0x108) = 0.0;
+    lift_field<uint32_t>(self, 0xDC) = 0;
+    lift_field<double>(self, 0x110) = 0.0;
+    lift_field<uint32_t>(self, 0xE0) = 0;
+    lift_field<double>(self, 0x118) = 0.0;
+    lift_field<uint32_t>(self, 0xE4) = 0;
+    lift_field<double>(self, 0x120) = 0.0;
+    lift_field<uint32_t>(self, 0xF8) = 0;
+    lift_field<uint32_t>(self, 0xFC) = 0;
+
+    lift_field<uint32_t>(self, 0x144) = 0;
+    lift_field<uint32_t>(self, 0x148) = 0;
+    lift_field<uint32_t>(self, 0x14C) = 0;
+    lift_field<uint32_t>(self, 0x13C) = 0x0093225Cu;
+    lift_field<uint32_t>(self, 0x154) = 0;
+    lift_field<uint32_t>(self, 0x158) = 0;
+    lift_field<uint32_t>(self, 0x15C) = 0;
+    lift_field<uint32_t>(self, 0x160) = 0;
+    lift_field<uint8_t>(self, 0x164) = 0;
+    lift_field<uint8_t>(self, 0x166) = 0;
+
+    lift_field<uint32_t>(self, 0x184) = 8;
+    lift_field<uint32_t>(self, 0x188) = 1;
+    lift_field<uint32_t>(self, 0x18C) = 0;
+    lift_field<uint8_t>(self, 0x190) = 1;
+    lift_field<uint32_t>(self, 0x198) = 0;
+    lift_field<uint32_t>(self, 0x194) = 0x0092C4ACu;
+
+    void* sub1B4 = static_cast<uint8_t*>(self) + 0x1B4;
+    lift_field<uint32_t>(self, 0x1AC) = 0;
+    lift_field<uint32_t>(self, 0x1B0) = 0;
+    ext_0041B070(sub1B4);
+
+    void* rec218 = static_cast<uint8_t*>(self) + 0x218;
+    lift_field<uint32_t>(rec218, 0x04) = 0;
+    lift_field<uint32_t>(rec218, 0x00) = 0x0092A5D4u;
+    lift_field<uint32_t>(self, 0x224) = 0;
+    lift_field<uint32_t>(self, 0x220) = 0x0092A5D4u;
+    lift_field<uint32_t>(self, 0x22C) = 0;
+    lift_field<uint32_t>(self, 0x228) = 0x0092A5D4u;
+    lift_field<uint32_t>(self, 0x234) = 0;
+    lift_field<uint32_t>(self, 0x230) = 0x0092A5D4u;
+    lift_field<uint32_t>(self, 0x23C) = 0;
+    lift_field<uint32_t>(self, 0x240) = 0;
+    lift_field<uint32_t>(self, 0x244) = 0;
+
+    ext_0043C670(self);
+    ext_0043C6D0(self);
+    ext_0041C880(sub64, 0);
+
+    using LoadCursorAFn = uint32_t(__stdcall*)(uint32_t, uint32_t);
+    using GdiSetBatchLimitFn = uint32_t(__stdcall*)(uint32_t);
+    auto loadCursor = reinterpret_cast<LoadCursorAFn>(mem_0092571C);
+    auto setBatchLimit = reinterpret_cast<GdiSetBatchLimitFn>(mem_009240DC);
+
+    lift_field<uint32_t>(self, 0x128) = loadCursor(0, 0x7F00);
+    lift_field<uint32_t>(self, 0x12C) = loadCursor(0, 0x7F89);
+    lift_field<uint32_t>(self, 0x130) = loadCursor(0, 0x7F82);
+    lift_field<uint32_t>(self, 0x134) = loadCursor(0, 0x7F84);
+    setBatchLimit(0x64);
+
+    ext_0050ED40(vec90, 0xC8);
+
+    ext_006A617E(static_cast<uint8_t*>(self) + 0x220, mem_0093A0B0, mem_0093A0BC, 0);
+    ext_006A617E(rec218, mem_0093A0B0, mem_0093A0C0, 0);
+    ext_006A617E(static_cast<uint8_t*>(self) + 0x230, mem_0093A0B8, mem_0093A0BC, 0);
+    ext_006A617E(static_cast<uint8_t*>(self) + 0x228, mem_0093A0B8, mem_0093A0C0, 0);
+
+    return self;
+}
+} // namespace lift_0043EFA0
