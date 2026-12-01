@@ -5140,3 +5140,17 @@ float __thiscall fn_005E1EE0(void* self) {
     return local[0];
 }
 } // namespace lift_005E1EE0
+
+// [0x005E1F40] sub_005E1F40 (34 bytes)
+namespace lift_005E1F40 {
+extern void* __thiscall ext_005E1E10(void* self, void* arg0);
+
+// @name NMData::HingeData::getHingeAxisZ
+// @class NMData::HingeData
+// @summary Zero a local 3-float vector, populate it via ext_005E1E10, and return the third float component.
+float __thiscall fn_005E1F40(void* self) {
+    float vec[3] = {0.0f, 0.0f, 0.0f};
+    ext_005E1E10(self, vec);
+    return vec[2];
+}
+} // namespace lift_005E1F40
