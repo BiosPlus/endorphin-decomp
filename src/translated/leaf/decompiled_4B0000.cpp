@@ -6758,3 +6758,95 @@ void* fn_004BA5A0(void* dst, const void* str) {
     return dst;
 }
 } // namespace lift_004BA5A0
+
+// [0x004B0470]
+namespace lift_004B0470 {
+extern void* __thiscall ext_004B0300(void* self, const void* src);
+extern void __thiscall ext_004E91E0(
+    void* self,
+    const void* src,
+    uint32_t field14Val,
+    uint32_t mode,
+    void* filterCtx1,
+    void* filterCtx2,
+    uint8_t sortFlag,
+    uint8_t filterFlag
+);
+extern void* __thiscall ext_004940D0(void* self);
+extern void ext_006A5C5C(void* p);
+
+// @name Unknown::updateSelectionWithFallback_004B0470
+// @class Unknown
+// @summary Copies state from +0x08 to +0x264, updates selection from src, and falls back to +0x200 if selection remains empty.
+// @field Unknown +0x08 uint8_t state_0x08
+// @field Unknown +0x200 uint8_t fallbackVec_0x200
+// @field Unknown +0x264 uint8_t selectionState_0x264
+// @field Unknown +0x284 uint8_t field_0x284
+void __thiscall fn_004B0470(
+    void* self,
+    const void* src,
+    uint32_t mode,
+    void* filterCtx1,
+    void* filterCtx2,
+    uint32_t field14Val,
+    uint8_t sortFlag,
+    uint8_t filterFlag
+) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    void* selState = base + 0x264;
+
+    ext_004B0300(selState, base + 0x08);
+
+    uint32_t srcBegin = lift_field<uint32_t>(src, 0x04);
+    if (srcBegin != 0) {
+        uint32_t srcEnd = lift_field<uint32_t>(src, 0x08);
+        uint32_t srcCount = static_cast<uint32_t>(static_cast<int32_t>(srcEnd - srcBegin) >> 2);
+        if (srcCount >= 1) {
+            ext_004E91E0(selState, src, field14Val, mode, filterCtx1, filterCtx2, sortFlag, filterFlag);
+        }
+    }
+
+    bool shouldFallback = true;
+    uint32_t srcBegin2 = lift_field<uint32_t>(src, 0x04);
+    if (srcBegin2 != 0) {
+        uint32_t srcEnd2 = lift_field<uint32_t>(src, 0x08);
+        if ((static_cast<int32_t>(srcEnd2 - srcBegin2) >> 2) != 0) {
+            uint32_t selBegin = lift_field<uint32_t>(selState, 0x08);
+            if (selBegin != 0) {
+                uint32_t selEnd = lift_field<uint32_t>(selState, 0x0C);
+                if ((static_cast<int32_t>(selEnd - selBegin) >> 2) != 0 && lift_field<uint8_t>(selState, 0x20) == 0) {
+                    shouldFallback = false;
+                }
+            }
+            if (shouldFallback) {
+                uintptr_t* vtable = *reinterpret_cast<uintptr_t**>(selState);
+                typedef uint8_t (__thiscall *Vfn50)(void*);
+                Vfn50 fn50 = reinterpret_cast<Vfn50>(vtable[0x50 / 4]);
+                if (fn50(selState) != 0) {
+                    shouldFallback = false;
+                }
+            }
+        }
+    }
+
+    if (shouldFallback) {
+        uint8_t localCtx[16] = {};
+        ext_004940D0(localCtx);
+
+        struct {
+            uint32_t pad;
+            uint32_t begin;
+            uint32_t end;
+            uint32_t cap;
+        } emptyVec = {0, 0, 0, 0};
+
+        ext_004E91E0(selState, &emptyVec, 0, 0, localCtx, localCtx, 1, 1);
+        ext_004E91E0(selState, base + 0x200, field14Val, 0, localCtx, localCtx, 1, 1);
+
+        lift_field<uint8_t>(base, 0x284) = 1;
+        if (emptyVec.begin != 0) {
+            ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(emptyVec.begin)));
+        }
+    }
+}
+} // namespace lift_004B0470
