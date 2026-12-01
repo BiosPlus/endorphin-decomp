@@ -6967,3 +6967,169 @@ void __thiscall fn_0054B180(void* self, int32_t mode, int32_t arg2) {
     glPopAttrib();
 }
 } // namespace lift_0054B180
+
+// [0x0054D420]
+namespace lift_0054D420 {
+// @name sub_0054D420
+// @summary Deserializes properties and 3D float parameters from an XML node and its child list
+// @field Unknown +0x80 int32_t field_0x80
+// @field Unknown +0x84 int32_t field_0x84
+// @field Unknown +0x88 int32_t field_0x88
+// @field Unknown +0x8C int32_t field_0x8c
+// @field Unknown +0x90 int32_t field_0x90
+// @field Unknown +0x94 int32_t field_0x94
+// @field Unknown +0x98 uint8_t field_0x98
+// @field Unknown +0x9C std::string field_0x9c
+// @field Unknown +0xB8 float field_0xb8
+// @field Unknown +0xBC float field_0xbc
+// @field Unknown +0xC0 float field_0xc0
+// @field Unknown +0xC4 float field_0xc4
+// @field Unknown +0xC8 float field_0xc8
+// @field Unknown +0xCC float field_0xcc
+
+
+extern std::string* __thiscall ext_004275C0(void* self, std::string* out);
+extern void __cdecl ext_004275E0(void* dst, void* obj);
+extern void __cdecl ext_00427640(void* out, void* obj);
+extern void* __thiscall ext_004276D0(void* self);
+extern void __thiscall ext_00427A60(void* self);
+extern void __cdecl ext_0046C0A0(float* out, void* obj);
+extern void __cdecl ext_0053F5F0(int32_t* out, void* obj);
+extern void* __thiscall ext_0063EFE0(void* self, const char* name);
+extern void* __thiscall ext_0063F530(void* self, const char* name, uint32_t a, uint32_t b);
+
+extern const char* mem_00A9F1D0;
+extern const char* mem_00A9EF58;
+extern const char* mem_00A9FA6C;
+extern const char* mem_00A9F28C;
+extern const char* mem_00A9F2B0;
+extern const char* mem_00A9ED88;
+extern const char* mem_00A9ED40;
+extern const char* mem_00A9EF9C;
+extern const char* mem_00A9F278;
+extern const char* mem_00A9F268;
+extern const char* mem_00A9F988;
+extern const char* mem_00A9F990;
+extern const char* mem_00A9F340;
+extern const char* mem_00A9F76C;
+extern const char* mem_00A9F944;
+extern const char* mem_00A9F6D0;
+extern void* mem_00924FC0;
+extern void* mem_00924FDC;
+extern void* mem_00924FE8;
+extern void* mem_00924FF0;
+extern void* mem_00924FF4;
+extern void* mem_00925134;
+extern void* mem_009251F0;
+
+namespace {
+
+bool is_xml_sentinel(void* p) {
+    uintptr_t addr = reinterpret_cast<uintptr_t>(p);
+    return addr == 0x00B53A34 || addr == 0x00B53B30 ||
+           addr == 0x00B53AB0 || addr == 0x00B53A70 ||
+           addr == 0x00B53AF0;
+}
+
+void* find_xml_child(void* node, const char* name) {
+    void* res = ext_0063F530(node, name, 0, 1);
+    if (is_xml_sentinel(res)) {
+        res = reinterpret_cast<void*>(0x00B53B30);
+    }
+    return res;
+}
+
+struct CheckedVecIter {
+    void* container;
+    void* proxy;
+    void** ptr;
+};
+
+using GetStrFn = std::string* (__thiscall*)(void* self, std::string* out);
+
+float parse_attr_float(void* node, const char* attrName) {
+    void* attr = ext_0063EFE0(node, attrName);
+    std::string tmp;
+    ext_004275C0(&attr, &tmp);
+    return static_cast<float>(std::atof(tmp.c_str()));
+}
+
+} // namespace
+
+void __thiscall fn_0054D420(void* self, void* xmlNode) {
+    (void)mem_00924FC0;
+    (void)mem_00924FDC;
+    (void)mem_00924FE8;
+    (void)mem_00924FF0;
+    (void)mem_00924FF4;
+    (void)mem_00925134;
+    (void)mem_009251F0;
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    void* listNode = find_xml_child(xmlNode, mem_00A9F1D0);
+    uint8_t* vec = static_cast<uint8_t*>(listNode) + 0x24;
+    void** beginPtr = *reinterpret_cast<void***>(vec + 0x4);
+    void** endPtr = *reinterpret_cast<void***>(vec + 0x8);
+
+    CheckedVecIter it{vec, vec, beginPtr};
+    ext_00427A60(&it);
+
+    CheckedVecIter endIt{vec, vec, endPtr};
+    ext_00427A60(&endIt);
+
+    while (it.ptr < endIt.ptr) {
+        void* item = *it.ptr;
+        const std::string& itemName = *reinterpret_cast<const std::string*>(
+            static_cast<uint8_t*>(item) + 0x04);
+
+        if (itemName == mem_00A9EF58) {
+            void* prop = ext_0063EFE0(item, mem_00A9FA6C);
+            void** vtable = *reinterpret_cast<void***>(prop);
+            GetStrFn getStr = reinterpret_cast<GetStrFn>(vtable[2]);
+            std::string tmp;
+            std::string propVal = *getStr(prop, &tmp);
+
+            if (propVal == reinterpret_cast<const char*>(0x00956E78)) {
+                void* n1 = find_xml_child(item, mem_00A9F28C);
+                ext_0053F5F0(reinterpret_cast<int32_t*>(base + 0x80), &n1);
+                void* n2 = find_xml_child(item, mem_00A9F2B0);
+                ext_0053F5F0(reinterpret_cast<int32_t*>(base + 0x84), &n2);
+            } else if (propVal == reinterpret_cast<const char*>(0x00956E6C)) {
+                void* n1 = find_xml_child(item, mem_00A9F28C);
+                ext_0053F5F0(reinterpret_cast<int32_t*>(base + 0x88), &n1);
+                void* n2 = find_xml_child(item, mem_00A9F2B0);
+                ext_0053F5F0(reinterpret_cast<int32_t*>(base + 0x8C), &n2);
+                void* n3 = find_xml_child(item, mem_00A9ED88);
+                ext_00427640(base + 0x98, &n3);
+                void* n4 = find_xml_child(item, mem_00A9ED40);
+                ext_004275E0(base + 0x9C, n4);
+            } else if (propVal == mem_00A9EF9C) {
+                void* n1 = find_xml_child(item, mem_00A9F278);
+                ext_0046C0A0(reinterpret_cast<float*>(base + 0xB8), &n1);
+            } else if (propVal == mem_00A9F268) {
+                void* attr = ext_0063EFE0(item, mem_00A9F988);
+                ext_0046C0A0(reinterpret_cast<float*>(base + 0xBC), &attr);
+            } else if (propVal == reinterpret_cast<const char*>(0x00956E60)) {
+                void* elem1 = ext_004276D0(&it);
+                void* attr1 = ext_0063EFE0(elem1, mem_00A9F988);
+                ext_0046C0A0(reinterpret_cast<float*>(base + 0xC0), &attr1);
+                void* elem2 = ext_004276D0(&it);
+                void* attr2 = ext_0063EFE0(elem2, mem_00A9F990);
+                ext_0053F5F0(reinterpret_cast<int32_t*>(base + 0x90), &attr2);
+            } else if (propVal == reinterpret_cast<const char*>(0x00956E54)) {
+                void* elem = ext_004276D0(&it);
+                void* attr = ext_0063EFE0(elem, mem_00A9F990);
+                ext_0053F5F0(reinterpret_cast<int32_t*>(base + 0x94), &attr);
+            }
+        }
+
+        it.ptr += 1;
+        ext_00427A60(&it);
+    }
+
+    void* finalNode = find_xml_child(xmlNode, mem_00A9F340);
+    *reinterpret_cast<float*>(base + 0xC4) = parse_attr_float(finalNode, mem_00A9F76C);
+    *reinterpret_cast<float*>(base + 0xC8) = parse_attr_float(finalNode, mem_00A9F944);
+    *reinterpret_cast<float*>(base + 0xCC) = parse_attr_float(finalNode, mem_00A9F6D0);
+}
+} // namespace lift_0054D420
