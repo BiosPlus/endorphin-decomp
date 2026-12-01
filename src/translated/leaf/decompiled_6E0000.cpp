@@ -5113,3 +5113,70 @@ extern uint8_t __thiscall fn_006E47B0(void* self, double* out, const double* a, 
     return swapped;
 }
 } // namespace lift_006E47B0
+
+// [0x006E8090]
+namespace lift_006E8090 {
+// @name Unknown::dispatchCopyByKey_006E8090
+// @class Unknown
+// @summary Matches a key object against seven known string literals and copies state from edi into the corresponding sub-object.
+// @field Unknown +0x00 void* field_0x00
+
+
+
+uint8_t __thiscall ext_006B9950(void* self);
+void* __thiscall ext_006B9D80(void* self, const void* str);
+uint8_t __thiscall ext_006BA780(void* self, void* other);
+void __thiscall ext_006B9D70(void* self);
+void* __thiscall ext_0071D630(void* self, void* other);
+
+extern const uint8_t mem_00AA9554[];
+extern const uint8_t mem_00AA9544[];
+extern const uint8_t mem_00AA9524[];
+extern const uint8_t mem_00AA9514[];
+extern const uint8_t mem_00AA9504[];
+extern const uint8_t mem_00AA94F4[];
+extern const uint8_t mem_00AA9534[];
+
+struct KeyedStringArg {
+    uint8_t data[0x4c];
+};
+
+void __thiscall fn_006E8090(void* self, KeyedStringArg arg1, void* edi) {
+    if (ext_006B9950(&arg1) != 0 || edi == nullptr) {
+        ext_006B9D70(&arg1);
+        return;
+    }
+
+    struct Entry {
+        const void* keyStr;
+        uint32_t offset;
+    };
+
+    static const Entry kEntries[] = {
+        {mem_00AA9554, 0x58},
+        {mem_00AA9544, 0x5c},
+        {mem_00AA9524, 0x64},
+        {mem_00AA9514, 0x68},
+        {mem_00AA9504, 0x6c},
+        {mem_00AA94F4, 0x70},
+        {mem_00AA9534, 0x60},
+    };
+
+    for (const auto& entry : kEntries) {
+        KeyedStringArg temp{};
+        void* initialized = ext_006B9D80(&temp, entry.keyStr);
+        uint8_t matched = ext_006BA780(initialized, &arg1);
+        ext_006B9D70(&temp);
+        if (matched != 0) {
+            void* subTable = lift_field<void*>(self, 0x00);
+            void* target = lift_field<void*>(subTable, entry.offset);
+            if (target != nullptr) {
+                ext_0071D630(target, edi);
+            }
+            break;
+        }
+    }
+
+    ext_006B9D70(&arg1);
+}
+} // namespace lift_006E8090
