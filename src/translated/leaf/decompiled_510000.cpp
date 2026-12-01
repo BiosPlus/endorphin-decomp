@@ -5833,3 +5833,125 @@ void __thiscall fn_00516980(void* self) {
     reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924E58))(ss);
 }
 } // namespace lift_00516980
+
+// [0x00510BD0] sub_00510BD0 (391 bytes)
+namespace lift_00510BD0 {
+// Known callee 0x0041CD60: sub_0041CD60 (thiscall, self = entry vector, returns element count)
+extern uint32_t ext_0041CD60(void* self);
+// Known callee 0x0050FA20: SelectConstantByField8 (thiscall, one stack arg, returns double in st0)
+extern double ext_0050FA20(void* self, uint32_t flag);
+// Known callee 0x00504230: Unknown::emitValueSummary_00504230 (thiscall: self = src->field_0x04, stack: item, value)
+extern void ext_00504230(void* self, void* item, double value);
+// Known callee 0x00510920: IntrosortRange (cdecl: first, last, depth, pred)
+extern void ext_00510920(uint32_t* first, uint32_t* last, int32_t depth, uint32_t pred);
+// Known callee 0x00510A10: sub_00510A10 (cdecl: first, last, depth, pred)
+extern void ext_00510A10(uint32_t* first, uint32_t* last, int32_t depth, uint32_t pred);
+extern int mem_00925134;  // _invalid_parameter_noinfo IAT slot
+extern int mem_0093BD38;  // unsigned int->double fixup constant (2^32)
+
+// Address <-> pointer helpers (32-bit guest addresses).
+static inline uint8_t* as_ptr(uint32_t addr) {
+    return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(addr));
+}
+static inline uint32_t* as_u32_array(uint32_t addr) {
+    return reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(addr));
+}
+// Calls through the IAT slot, as the original `call dword ptr [0x925134]` does.
+static inline void call_invalid_parameter() {
+    using InvalidParamFn = void (*)();
+    InvalidParamFn fn = *reinterpret_cast<InvalidParamFn*>(&mem_00925134);
+    fn();
+}
+
+// @name Unknown::summarizeAndSortEntries_00510BD0
+// @class Unknown
+// @summary Emits unflagged entries of src's vector, averages their field_0x20, records first/last entry values, and sorts the vector once (flag 0x28 guards it).
+// @field Unknown +0x08 int32_t field_0x08
+// @field Unknown +0x0C void* field_0x0C
+// @field Unknown +0x10 double field_0x10
+// @field Unknown +0x18 double field_0x18
+// @field Unknown +0x20 double field_0x20
+// @field Unknown +0x28 uint8_t field_0x28
+void fn_00510BD0(void* self) {
+    uint8_t* src = as_ptr(lift_field<uint32_t>(self, 0x0C));
+    uint8_t* vec = src + 0x1C;  // entry vector: begin at +0x04, end at +0x08
+    double sum = 0.0;
+
+    // Loop over entries: emit each one whose flag at +0x28 is clear.
+    uint32_t n = ext_0041CD60(vec);
+    uint32_t i = 0;
+    if (n != 0) {
+        do {
+            uint32_t begin = lift_field<uint32_t>(vec, 0x04);
+            uint32_t end = lift_field<uint32_t>(vec, 0x08);
+            uint32_t count = static_cast<uint32_t>(static_cast<int32_t>(end - begin) >> 2);
+            if (begin == 0 || i >= count) {
+                call_invalid_parameter();
+            }
+            uint32_t item_addr = as_u32_array(begin)[i];
+            uint8_t* item = as_ptr(item_addr);
+
+            if (lift_field<uint8_t>(item, 0x28) == 0) {
+                lift_field<uint8_t>(self, 0x28) = 0;
+                double constant = ext_0050FA20(self, 0);
+                ext_00504230(as_ptr(lift_field<uint32_t>(src, 0x04)), item, constant);
+            }
+            sum += lift_field<double>(item, 0x20);
+            ++i;
+            n = ext_0041CD60(vec);
+        } while (i < n);
+    }
+
+    // Sort once, when the guard flag is clear (it was cleared above if any entry was emitted).
+    if (lift_field<uint8_t>(self, 0x28) == 0) {
+        uint32_t begin = lift_field<uint32_t>(vec, 0x04);
+        uint32_t end = lift_field<uint32_t>(vec, 0x08);
+        if (begin > end) {
+            call_invalid_parameter();
+        }
+        int32_t depth = static_cast<int32_t>(end - begin) >> 2;
+        if (lift_field<int32_t>(self, 0x08) == 1) {
+            ext_00510920(as_u32_array(begin), as_u32_array(end), depth, 0);
+        } else {
+            ext_00510A10(as_u32_array(begin), as_u32_array(end), depth, 0);
+        }
+        lift_field<uint8_t>(self, 0x28) = 1;
+    }
+
+    // Record first entry's field_0x20, the average, and the last entry's field_0x20.
+    {
+        uint32_t begin = lift_field<uint32_t>(vec, 0x04);
+        if (begin == 0 || (static_cast<int32_t>(lift_field<uint32_t>(vec, 0x08) - begin) >> 2) == 0) {
+            call_invalid_parameter();
+        }
+        uint32_t first_item = as_u32_array(begin)[0];
+        lift_field<double>(self, 0x10) = lift_field<double>(as_ptr(first_item), 0x20);
+    }
+    {
+        uint32_t begin = lift_field<uint32_t>(vec, 0x04);
+        uint32_t end = lift_field<uint32_t>(vec, 0x08);
+        int32_t count = (begin == 0) ? 0 : (static_cast<int32_t>(end - begin) >> 2);
+        double divisor = static_cast<double>(count);
+        if (count < 0) {
+            divisor += *reinterpret_cast<const double*>(&mem_0093BD38);
+        }
+        lift_field<double>(self, 0x18) = sum / divisor;
+    }
+    {
+        uint32_t begin = lift_field<uint32_t>(vec, 0x04);
+        uint32_t end = lift_field<uint32_t>(vec, 0x08);
+        uint32_t last_slot = end - 4;
+        if (begin > end) {
+            call_invalid_parameter();
+        }
+        if (last_slot > end || last_slot < begin) {
+            call_invalid_parameter();
+        }
+        if (last_slot >= end) {
+            call_invalid_parameter();
+        }
+        uint32_t last_item = as_u32_array(last_slot)[0];
+        lift_field<double>(self, 0x20) = lift_field<double>(as_ptr(last_item), 0x20);
+    }
+}
+} // namespace lift_00510BD0
