@@ -4232,3 +4232,52 @@ void fn_004D4550(void* self, void** outA, void** outB) {
     *outB = r2;
 }
 } // namespace lift_004D4550
+
+// [0x004DA510]
+namespace lift_004DA510 {
+// @name Unknown::refreshFilteredFileList_004DA510
+// @class Unknown
+// @summary Resolves the first two records, rebuilds the filtered file-name vector at +0x444, and pushes a default string when the vector has no spare capacity.
+// @field Unknown +0x444 std::vector<std::string> field_0x444
+// @field Unknown +0x448 void* field_0x448
+// @field Unknown +0x44C void* field_0x44C
+
+extern const void* mem_00A34654;
+extern const void* mem_00924FE4;
+extern const void* mem_00924FF4;
+void ext_004D4550(void* self, void** outA, void** outB);
+void ext_00495CB0(void* out_vec, void* filter1, void* filter2);
+void ext_0040ECB0(void* self, const void* value);
+
+void fn_004DA510(void* self) {
+    // Original MSVCP80 import slots (string ctor / dtor) are replaced by
+    // std::string semantics; the slot addresses are kept as metadata-only references.
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+
+    // Two out-pointers are cleared by the caller and filled by the resolver.
+    void* outA = nullptr;
+    void* outB = nullptr;
+    ext_004D4550(self, &outA, &outB);
+
+    // Rebuild the filtered file-name vector at self+0x444 from the two filters.
+    ext_00495CB0(lift_field<void*>(self, 0x444), outA, outB);
+
+    // Fall back to the default string when the vector has no end or no spare
+    // slot for one 28-byte element: (cap - end) / 28 == 0 (with sign fix-up).
+    void* end = lift_field<void*>(self, 0x448);
+    void* cap = lift_field<void*>(self, 0x44C);
+    bool fallback = (end == nullptr);
+    if (!fallback) {
+        int32_t n = static_cast<int32_t>(reinterpret_cast<uintptr_t>(cap) -
+                                         reinterpret_cast<uintptr_t>(end));
+        int32_t q = n / 28;
+        fallback = (q + static_cast<int32_t>(static_cast<uint32_t>(q) >> 31)) == 0;
+    }
+
+    if (fallback) {
+        std::string tmp(static_cast<const char*>(mem_00A34654));
+        ext_0040ECB0(lift_field<void*>(self, 0x444), &tmp);
+    }
+}
+} // namespace lift_004DA510
