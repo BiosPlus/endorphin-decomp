@@ -4635,3 +4635,64 @@ void __thiscall sub_004DBBE0(void* self, const void* str) {
     lift_field<uint8_t>(self, 0x188) = 0;
 }
 } // namespace lift_004DBBE0
+
+// [0x004DCC80]
+namespace lift_004DCC80 {
+// @name Unknown::assignFirstRecordAndRefreshEntries_004DCC80
+// @class Unknown
+// @summary Validates the 28-byte record vector (at +0x170/+0x174), assigns the argument string into the second record, rebinds the entry at +0x398, then refreshes the selected/matching entries from the two temporary strings and the container at +0x168.
+// @field Unknown +0x168 void* field_0x168
+// @field Unknown +0x170 void* field_0x170
+// @field Unknown +0x174 void* field_0x174
+// @field Unknown +0x398 void* field_0x398
+
+extern const uint32_t mem_00925134;  // MSVCR80!_invalid_parameter_noinfo (IAT slot)
+extern const uint32_t mem_00924FDC;  // MSVCP80 std::basic_string<char>::operator= (IAT slot)
+extern const uint32_t mem_00924FF4;  // MSVCP80 std::basic_string<char>::~basic_string (IAT slot)
+
+void ext_004EE590(void* self, const void* value);
+void ext_004D4060(void* self, std::string* out);
+void ext_004D40E0(void* self, std::string* ret);
+void ext_004DBBE0(void* self, const std::string* str);
+void ext_004D9480(void* self, const std::string* target, void* container);
+void ext_004C0340();
+
+[[noreturn]] static void invalid_parameter() {
+    (void)&mem_00925134;
+    std::abort();
+}
+
+void fn_004DCC80(void* self, const void* str) {
+    // Record vector: 28-byte elements between begin (+0x170) and end (+0x174).
+    uint8_t* begin = lift_field<uint8_t*>(self, 0x170);
+    uint8_t* end   = lift_field<uint8_t*>(self, 0x174);
+    int32_t count  = static_cast<int32_t>(reinterpret_cast<uintptr_t>(end) -
+                                          reinterpret_cast<uintptr_t>(begin)) / 28;
+    if (count <= 1) {
+        invalid_parameter();
+    }
+
+    // Second record (begin + 28) takes the argument string.
+    std::string& second = *reinterpret_cast<std::string*>(begin + 28);
+    (void)&mem_00924FDC;
+    second = *static_cast<const std::string*>(str);
+
+    ext_004EE590(lift_field<void*>(self, 0x398), str);
+
+    std::string tmpA;
+    ext_004D4060(self, &tmpA);
+
+    std::string tmpB;
+    ext_004D40E0(self, &tmpB);
+
+    ext_004DBBE0(self, &tmpA);
+
+    ext_004D9480(self, &tmpB, lift_field<void*>(self, 0x168));
+
+    ext_004C0340();
+
+    // tmpB and tmpA are destroyed here (reverse declaration order), matching
+    // the original std::string dtor calls through mem_00924FF4.
+    (void)&mem_00924FF4;
+}
+} // namespace lift_004DCC80
