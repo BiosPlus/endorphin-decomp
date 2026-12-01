@@ -7600,3 +7600,50 @@ void fn_00581B40(void* self, void** out, void* a2, uint8_t* pos, uint32_t unused
     out[1] = result;
 }
 } // namespace lift_00581B40
+
+// [0x00587C80]
+namespace lift_00587C80 {
+extern void* __thiscall ext_0058F2F0(void* self, const void* other);
+extern void* __thiscall ext_005B5BA0(void* self, const void* other);
+extern int mem_00928EAC;
+extern int mem_0095AC64;
+extern int mem_0095AC1C;
+extern int mem_0095ABDC;
+extern int mem_0095AB8C;
+extern int mem_0095AB74;
+
+// @name AnimatableTransform::copy_ctor
+// @class AnimatableTransform
+// @summary Copy constructor: runs the base copy-ctor, installs vtable pointers, and copy-constructs the Unknown subobject at +0x154.
+// @field AnimatableTransform +0x00 uint32_t vftable_0
+// @field AnimatableTransform +0x04 uint32_t vftable_4
+// @field AnimatableTransform +0x08 uint32_t vftable_8
+// @field AnimatableTransform +0x0C uint32_t vftable_c
+// @field AnimatableTransform +0x150 uint32_t vftable_150
+// @field AnimatableTransform +0x154 Unknown unknown_154
+void* __thiscall fn_00587C80(void* self, const void* other) {
+    (void)&mem_00928EAC;
+    (void)&mem_0095AC64;
+    (void)&mem_0095AC1C;
+    (void)&mem_0095ABDC;
+    (void)&mem_0095AB8C;
+    (void)&mem_0095AB74;
+
+    ext_0058F2F0(self, other);
+
+    auto* dst = static_cast<unsigned char*>(self);
+    const auto* src = static_cast<const unsigned char*>(other);
+
+    lift_field<uint32_t>(dst, 0x150) = 0x00928EACu;
+
+    lift_field<uint32_t>(dst, 0x00) = 0x0095AC64u;
+    lift_field<uint32_t>(dst, 0x04) = 0x0095AC1Cu;
+    lift_field<uint32_t>(dst, 0x08) = 0x0095ABDCu;
+    lift_field<uint32_t>(dst, 0x0C) = 0x0095AB8Cu;
+    lift_field<uint32_t>(dst, 0x150) = 0x0095AB74u;
+
+    ext_005B5BA0(dst + 0x154, src + 0x154);
+
+    return self;
+}
+} // namespace lift_00587C80
