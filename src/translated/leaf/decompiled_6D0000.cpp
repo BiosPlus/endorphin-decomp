@@ -8592,3 +8592,63 @@ void* __thiscall fn_006D4020(void* self) {
     }
 }
 } // namespace lift_006D4020
+
+// [0x006D9470] sub_006D9470 (799 bytes)
+namespace lift_006D9470 {
+extern uint8_t mem_00B5D910[];
+
+// @name initLookupTable_006D9470
+// @summary Fills the 12-entry, stride-0x20 lookup table at mem_00B5D910 (doubles, data VA pointers, ints, flags) and returns its address.
+// @field (free function, no class; entry stride 0x20, 12 entries) +0x00 double value
+// @field (free function, no class; entry stride 0x20) +0x08 uint32 nameVa
+// @field (free function, no class; entry stride 0x20) +0x0C int32 key
+// @field (free function, no class; entry stride 0x20) +0x10 int32 param10
+// @field (free function, no class; entry stride 0x20) +0x14 uint32 nameVa2
+// @field (free function, no class; entry stride 0x20) +0x18 int32 param18
+// @field (free function, no class; entry stride 0x20) +0x1C uint8 flag1c
+// @field (free function, no class; entry stride 0x20) +0x1D uint8 flag1d
+void* fn_006D9470() {
+    struct EntryInit {
+        uint64_t valueBits;  // +0x00 double
+        uint32_t nameVa;     // +0x08 (data VA, stored as raw value)
+        int32_t  key;        // +0x0C
+        int32_t  param10;    // +0x10
+        uint32_t nameVa2;    // +0x14 (data VA, stored as raw value)
+        int32_t  param18;    // +0x18
+        uint8_t  flag1c;     // +0x1C
+        uint8_t  flag1d;     // +0x1D
+    };
+
+    // Values transcribed from the original stores; the 0x1E/0x1F bytes of
+    // each entry are never written and are left untouched here as well.
+    static constexpr EntryInit kEntries[12] = {
+        {0x405E000000000000ull, 0xAA926C, 1,  8, 0xAA9264, 3, 1, 1},
+        {0x4059000000000000ull, 0xAA9260, 2,  7, 0xAA9258, 3, 1, 1},
+        {0x404E000000000000ull, 0xAA9254, 3,  6, 0xAA924C, 3, 1, 1},
+        {0x4049000000000000ull, 0xAA9248, 4,  5, 0xAA9240, 3, 1, 1},
+        {0x4048000000000000ull, 0xAA923C, 5,  3, 0xAA9234, 3, 1, 0},
+        {0x403E000000000000ull, 0xAA9230, 6,  3, 0xAA9228, 3, 1, 1},
+        {0x403DF853A2946A05ull, 0xAA921C, 8,  4, 0xAA9210, 3, 1, 1},
+        {0x403DF853A2946A05ull, 0xAA9204, 9,  9, 0xAA91F8, 3, 1, 1},
+        {0x4039000000000000ull, 0xAA91F4, 10, 2, 0xAA91F0, 3, 1, 1},
+        {0x4038000000000000ull, 0xAA91EC, 11, 1, 0xAA91E4, 3, 1, 1},
+        {0x403E000000000000ull, 0xAA91DC, 7, 10, 0xAA91DC, 0, 1, 1},
+        {0x4037F9DB22D0E560ull, 0xAA91D4, 13, 10, 0xAA91C8, 3, 1, 0},
+    };
+
+    uint8_t* base = mem_00B5D910;
+    for (uint32_t i = 0; i < 12; ++i) {
+        const EntryInit& src = kEntries[i];
+        uint8_t* e = base + (static_cast<ptrdiff_t>(i) << 5);
+        lift_field<double>(e, 0x00) = std::bit_cast<double>(src.valueBits);
+        lift_field<uint32_t>(e, 0x08) = src.nameVa;
+        lift_field<int32_t>(e, 0x0C) = src.key;
+        lift_field<int32_t>(e, 0x10) = src.param10;
+        lift_field<uint32_t>(e, 0x14) = src.nameVa2;
+        lift_field<int32_t>(e, 0x18) = src.param18;
+        lift_field<uint8_t>(e, 0x1C) = src.flag1c;
+        lift_field<uint8_t>(e, 0x1D) = src.flag1d;
+    }
+    return base;
+}
+} // namespace lift_006D9470
