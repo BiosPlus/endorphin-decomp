@@ -6200,3 +6200,27 @@ void __cdecl sub_0086A8A0(uint32_t* out, const uint32_t* a, const uint32_t* e, u
     ext_0084D8E8(acc);
 }
 } // namespace lift_0086A8A0
+
+// [0x0086EDC0]
+namespace lift_0086EDC0 {
+// @name ec_gf2_point_negate_add_0086EDC0
+// @summary Negates a GF(2^158) elliptic curve point (y' = x ^ y) and adds it to another point.
+
+
+extern void ext_0086B220(void* src, void* dst);
+extern void ext_0086B200(void* self);
+extern void ext_0086EAF0(const void* arg1, void* arg2, const void* arg3, const void* arg4);
+
+void fn_0086EDC0(const void* arg0, const void* arg1, const void* arg2, const void* arg3) {
+    uint32_t local[10];
+    ext_0086B220(const_cast<void*>(arg1), &local[0]);
+    ext_0086B200(&local[5]);
+
+    const uint32_t* p1 = reinterpret_cast<const uint32_t*>(arg1);
+    for (int16_t i = 0; i < 5; ++i) {
+        local[5 + i] = p1[5 + i] ^ p1[i];
+    }
+
+    ext_0086EAF0(arg0, &local[0], arg2, arg3);
+}
+} // namespace lift_0086EDC0
