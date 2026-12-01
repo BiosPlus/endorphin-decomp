@@ -8521,3 +8521,286 @@ void fn_0049E580(void* self, uint32_t arg0, uint8_t flag) {
     }
 }
 } // namespace lift_0049E580
+
+// [0x00495CB0]
+namespace lift_00495CB0 {
+// @name populateFilteredFileNames
+// @summary Clears out_vec, enumerates matching files in the directory from index 3, strips their extension, filters by two optional containers, and falls back to a default string if empty.
+
+uint32_t __thiscall ext_00406510(void* self, void* a1, void* a2, void* a3, void* a4, void* a5);
+void* __cdecl ext_006690D0();
+void* __thiscall ext_00669180(void* self, void* out, void* key);
+void __cdecl ext_006640A0(void* vec, void* dir, void* pattern, uint32_t appendFlag);
+uint32_t __cdecl ext_00494310(const void* a1, const void* a2);
+void* __thiscall ext_005860B0(void* self, const void* arg);
+void __thiscall ext_0040ECB0(void* self, const void* value);
+void __cdecl ext_006A5C5C(void* ptr);
+
+extern uint32_t mem_00925134; // MSVCR80!_invalid_parameter_noinfo
+extern uint32_t mem_00A34644; // .data u32 0x0093EAD4
+extern uint32_t mem_00924FE4; // MSVCP80!basic_string::basic_string(const char*)
+extern uint32_t mem_00924FF4; // MSVCP80!basic_string::~basic_string()
+extern uint32_t mem_00924FCC; // MSVCP80!operator+(const char*, const basic_string&)
+extern uint32_t mem_00925120; // MSVCP80!basic_string::substr(size_t, size_t)
+extern uint32_t mem_00924FDC; // MSVCP80!basic_string::operator=(const basic_string&)
+extern uint32_t mem_00A34654; // .data u32 0x0093EAA8
+
+void __cdecl fn_00495CB0(void* out_vec, void* filter1, void* filter2) {
+    using InvalidParam_t = void(__cdecl*)();
+    using StrCtorCStr_t = void(__thiscall*)(void*, const char*);
+    using StrDtor_t = void(__thiscall*)(void*);
+    using StrConcatCStr_t = void*(__cdecl*)(void*, const char*, const void*);
+    using StrSubstr_t = void*(__thiscall*)(const void*, void*, uint32_t, uint32_t);
+    using StrAssign_t = void*(__thiscall*)(void*, const void*);
+
+    auto invalid_param = reinterpret_cast<InvalidParam_t>(mem_00925134);
+    auto str_ctor_cstr = reinterpret_cast<StrCtorCStr_t>(mem_00924FE4);
+    auto str_dtor = reinterpret_cast<StrDtor_t>(mem_00924FF4);
+    auto str_concat_cstr = reinterpret_cast<StrConcatCStr_t>(mem_00924FCC);
+    auto str_substr = reinterpret_cast<StrSubstr_t>(mem_00925120);
+    auto str_assign = reinterpret_cast<StrAssign_t>(mem_00924FDC);
+
+    uint8_t* out_end = lift_field<uint8_t*>(out_vec, 0x08);
+    if (lift_field<uint8_t*>(out_vec, 0x04) > out_end) {
+        invalid_param();
+    }
+    uint8_t* out_begin = lift_field<uint8_t*>(out_vec, 0x04);
+    if (out_begin > lift_field<uint8_t*>(out_vec, 0x08)) {
+        invalid_param();
+    }
+
+    uint32_t sret_pair[2];
+    ext_00406510(out_vec, sret_pair, out_vec, out_begin, out_vec, out_end);
+
+    void* static_obj = ext_006690D0();
+    uint8_t tmp_str[0x1c];
+    str_ctor_cstr(tmp_str, reinterpret_cast<const char*>(mem_00A34644));
+
+    uint8_t dir_str[0x1c];
+    ext_00669180(static_obj, dir_str, tmp_str);
+    str_dtor(tmp_str);
+
+    struct StringVec {
+        uint32_t pad;
+        uint8_t* begin;
+        uint8_t* end;
+        uint8_t* cap;
+    };
+    StringVec found_files{};
+    uint32_t sret_pair2[2];
+    ext_00406510(&found_files, sret_pair2, &found_files, nullptr, &found_files, nullptr);
+
+    uint8_t search_pattern[0x1c];
+    str_concat_cstr(search_pattern, reinterpret_cast<const char*>(0x93f150), reinterpret_cast<const void*>(0xb59208));
+    ext_006640A0(&found_files, dir_str, search_pattern, 1);
+    str_dtor(search_pattern);
+
+    uint8_t* cur = found_files.begin;
+    if (cur > found_files.end) {
+        invalid_param();
+    }
+
+    while (true) {
+        uint8_t* end = found_files.end;
+        if (found_files.begin > end) {
+            invalid_param();
+            end = found_files.end;
+        }
+        if (cur == end) {
+            break;
+        }
+        if (cur >= end) {
+            invalid_param();
+        }
+
+        uint32_t dot_idx = ext_00494310(cur, reinterpret_cast<const void*>(0xb59208));
+        if (cur >= found_files.end) {
+            invalid_param();
+        }
+
+        uint8_t stripped[0x1c];
+        str_substr(cur, stripped, 0, dot_idx);
+        if (cur >= found_files.end) {
+            invalid_param();
+        }
+        str_assign(cur, stripped);
+        str_dtor(stripped);
+
+        bool include = true;
+        if (filter1 != nullptr) {
+            if (cur >= found_files.end) {
+                invalid_param();
+            }
+            if (ext_005860B0(static_cast<uint8_t*>(filter1) + 0x04, cur) == nullptr) {
+                include = false;
+            }
+        }
+        if (include && filter2 != nullptr) {
+            if (cur >= found_files.end) {
+                invalid_param();
+            }
+            if (ext_005860B0(static_cast<uint8_t*>(filter2) + 0x04, cur) == nullptr) {
+                include = false;
+            }
+        }
+
+        if (include) {
+            if (cur >= found_files.end) {
+                invalid_param();
+            }
+            ext_0040ECB0(out_vec, cur);
+        }
+
+        if (cur >= found_files.end) {
+            invalid_param();
+        }
+        cur += 0x1c;
+    }
+
+    uint8_t* final_begin = lift_field<uint8_t*>(out_vec, 0x04);
+    if (final_begin == nullptr || (lift_field<uint8_t*>(out_vec, 0x08) - final_begin) / 0x1c == 0) {
+        uint8_t default_str[0x1c];
+        str_ctor_cstr(default_str, reinterpret_cast<const char*>(mem_00A34654));
+        ext_0040ECB0(out_vec, default_str);
+        str_dtor(default_str);
+    }
+
+    if (found_files.begin != nullptr) {
+        for (uint8_t* p = found_files.begin; p != found_files.end; p += 0x1c) {
+            str_dtor(p);
+        }
+        ext_006A5C5C(found_files.begin);
+    }
+    str_dtor(dir_str);
+}
+} // namespace lift_00495CB0
+
+// [0x004966F0]
+namespace lift_004966F0 {
+// @name Unknown::loadAndCloneHierarchy_004966F0
+// @class Unknown
+// @summary Ensures a target node exists for field_0x4, loads an XML/resource hierarchy into a temporary AnimatableTransformSub, clones it into the target node, and cleans up.
+// @field Unknown +0x4 int32_t field_0x4
+// @field Unknown +0x28 void* field_0x28
+
+extern int32_t __cdecl ext_00594000(void);
+extern void* __thiscall ext_00495320(void* self, int32_t index);
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_004953D0(void* self);
+extern void* __thiscall ext_004950B0(void* self, void* out_str, int32_t index);
+extern void __thiscall ext_00587920(void* self, void* child, uint8_t addToList);
+extern void* __cdecl ext_006690D0(void);
+extern void* __thiscall ext_005ABD70(void* self);
+extern void* __thiscall ext_00669180(void* self, void* out_str, void* key_str);
+extern void __thiscall ext_00496350(void* self, void* targetParent, void* srcNode);
+extern void __fastcall ext_0065C660(void* self);
+extern void __thiscall ext_00495250(void* self);
+
+extern uintptr_t mem_00924FF4;
+extern uintptr_t mem_00A34644;
+extern uintptr_t mem_00924FE4;
+extern uintptr_t mem_00924ECC;
+extern uintptr_t mem_00924FD0;
+extern uintptr_t mem_00924FF0;
+extern uint8_t mem_0093F004;
+extern uint8_t mem_0093EFBC;
+extern uint8_t mem_0093EF7C;
+extern uint8_t mem_0093EF2C;
+extern uint8_t mem_0093EF18;
+extern uint8_t mem_0093EB28;
+extern uint8_t mem_0092B4B0;
+extern uint8_t mem_0092AB70;
+extern uint8_t mem_00B59208;
+
+extern void __fastcall fn_004966F0(void* self) {
+    uint8_t* esi = static_cast<uint8_t*>(self);
+
+    using StringDtor = void(__thiscall*)(void*);
+    using StringCtorCStr = void(__thiscall*)(void*, const char*);
+    using StringPlusCStr = void*(__cdecl*)(void*, void*, const char*);
+    using StringPlusStr = void*(__cdecl*)(void*, void*, void*);
+    using StringCStr = const char*(__thiscall*)(void*);
+
+    auto dtor = reinterpret_cast<StringDtor>(mem_00924FF4);
+    auto ctor_cstr = reinterpret_cast<StringCtorCStr>(mem_00924FE4);
+    auto plus_cstr = reinterpret_cast<StringPlusCStr>(mem_00924ECC);
+    auto plus_str = reinterpret_cast<StringPlusStr>(mem_00924FD0);
+    auto c_str = reinterpret_cast<StringCStr>(mem_00924FF0);
+
+    ext_00594000();
+
+    int32_t idx = *reinterpret_cast<int32_t*>(esi + 0x4);
+    void* ebx = ext_00495320(esi, idx);
+    if (ebx == nullptr) {
+        void* raw = ext_006A5C62(0x154);
+        if (raw != nullptr) {
+            ebx = ext_004953D0(raw);
+        } else {
+            ebx = nullptr;
+        }
+
+        uint8_t tmp_str[28]{};
+        void* name_str = ext_004950B0(esi, tmp_str, *reinterpret_cast<int32_t*>(esi + 0x4));
+        auto vtable_ebx = *reinterpret_cast<void***>(ebx);
+        using SetNameFn = void(__thiscall*)(void*, void*);
+        reinterpret_cast<SetNameFn>(vtable_ebx[0x5c / 4])(ebx, name_str);
+        dtor(tmp_str);
+
+        uint8_t* field28 = *reinterpret_cast<uint8_t**>(esi + 0x28);
+        ext_00587920(field28 + 0x4, ebx, 1);
+    }
+
+    void* static_obj = ext_006690D0();
+
+    uint8_t temp_node[0x194]{};
+    ext_005ABD70(temp_node);
+    *reinterpret_cast<void**>(temp_node + 0x00) = &mem_0093F004;
+    *reinterpret_cast<void**>(temp_node + 0x04) = &mem_0093EFBC;
+    *reinterpret_cast<void**>(temp_node + 0x08) = &mem_0093EF7C;
+    *reinterpret_cast<void**>(temp_node + 0x0c) = &mem_0093EF2C;
+    *reinterpret_cast<void**>(temp_node + 0x150) = &mem_0093EF18;
+
+    uint8_t key_str[28]{};
+    ctor_cstr(key_str, reinterpret_cast<const char*>(mem_00A34644));
+
+    uint8_t base_path[28]{};
+    ext_00669180(static_obj, base_path, key_str);
+    dtor(key_str);
+
+    uint8_t loader[16]{};
+    *reinterpret_cast<void**>(loader + 0x0) = &mem_0093EB28;
+    *reinterpret_cast<void**>(loader + 0x4) = temp_node;
+    *reinterpret_cast<uint32_t*>(loader + 0x8) = 0;
+    *reinterpret_cast<uint32_t*>(loader + 0xc) = 0;
+
+    uint8_t elem_name[28]{};
+    void* elem_name_ptr = ext_004950B0(esi, elem_name, *reinterpret_cast<int32_t*>(esi + 0x4));
+
+    uint8_t str_1[28]{};
+    uint8_t str_2[28]{};
+    uint8_t str_3[28]{};
+    uint8_t str_4[28]{};
+
+    void* p1 = plus_cstr(str_1, base_path, reinterpret_cast<const char*>(&mem_0092B4B0));
+    void* p2 = plus_str(str_2, p1, elem_name_ptr);
+    void* p3 = plus_cstr(str_3, p2, reinterpret_cast<const char*>(&mem_0092AB70));
+    void* p4 = plus_str(str_4, p3, &mem_00B59208);
+
+    auto vtable_loader = *reinterpret_cast<void***>(loader);
+    using LoadFn = void(__thiscall*)(void*, const char*, uint32_t);
+    reinterpret_cast<LoadFn>(vtable_loader[0x20 / 4])(loader, c_str(p4), 0);
+
+    dtor(str_4);
+    dtor(str_3);
+    dtor(str_2);
+    dtor(str_1);
+    dtor(elem_name);
+
+    ext_00496350(esi, ebx, temp_node);
+
+    *reinterpret_cast<void**>(loader + 0x0) = &mem_0093EB28;
+    ext_0065C660(loader);
+    dtor(base_path);
+    ext_00495250(temp_node);
+}
+} // namespace lift_004966F0
