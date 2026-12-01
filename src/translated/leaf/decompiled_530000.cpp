@@ -6466,3 +6466,204 @@ void* __thiscall fn_00531C80(void* self, std::uint32_t arg1, std::uint32_t arg2)
     return self;
 }
 } // namespace lift_00531C80
+
+// [0x00536F10] sub_00536F10 (697 bytes)
+namespace lift_00536F10 {
+// Known callee 0x0067B140: UnknownClass::ctor_0067B140
+extern void* __thiscall ext_0067B140(void* self);
+// Known callee 0x006799F0: PerformanceTimer::PerformanceTimer
+extern void* __thiscall ext_006799F0(void* self);
+extern void* __thiscall ext_0067B3B0(void* self);
+// Known callee 0x005430B0: Unknown::ctorWithArrayAndTreeMap
+extern void* __thiscall ext_005430B0(void* self);
+// Known callee 0x0054C700: sub_0054C700
+extern void* __thiscall ext_0054C700(void* self);
+// Known callee 0x0054C570: Unknown::ctor_0054C570
+extern void* __thiscall ext_0054C570(void* self);
+// Known callee 0x0052EC80: sub_0052EC80_ctor
+extern void* __thiscall ext_0052EC80(void* self);
+// Known callee 0x0054F3A0: Unknown::InitIdentityAndState_0054F3A0
+extern void* __thiscall ext_0054F3A0(void* self);
+// Known callee 0x0054D220: ConstructStringBlocks_0054D220
+extern void* __thiscall ext_0054D220(void* self);
+// Known callee 0x004BF680: Unknown::InitStateDefault
+extern void* __thiscall ext_004BF680(void* self);
+// Known callee 0x00532BC0: Unknown::ctorSetDefaults
+extern void* __thiscall ext_00532BC0(void* self);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (cdecl, takes size)
+extern void* __cdecl ext_006A5C62(uint32_t size);
+// Known callee 0x00531C80: Unknown::construct_00531C80 (returns this)
+extern void* __thiscall ext_00531C80(void* self, void* owner, void* list);
+extern void ext_0053A580(void);
+// Known callee 0x0067B280: Unknown::createEventAndPushHandle_0067B280
+extern uint32_t __thiscall ext_0067B280(void* self, uint8_t manualReset);
+// Known callee 0x00435D00: ostreamInsertCString (cdecl, stream + C-string)
+extern uint8_t* __cdecl ext_00435D00(void* os, const char* text);
+extern int mem_00924FE4;
+extern int mem_00AF6108;
+extern int mem_00924E90;
+extern int mem_00924FA0;
+extern int mem_00924E98;
+
+// @name Unknown::ctor_00536F10
+// @class Unknown
+// @summary Constructor: stamps vtables, constructs embedded subobjects and std::string members, allocates a 0xAC object via the MFC thunk and swaps it into +0x38 (releasing the old one), writes a diagnostic line to std::cout with std::endl, and returns this.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x18 uint32_t field_0x18
+// @field Unknown +0x2C uint32_t field_0x2C
+// @field Unknown +0x30 uint32_t field_0x30
+// @field Unknown +0x34 uint8_t field_0x34
+// @field Unknown +0x35 uint8_t field_0x35
+// @field Unknown +0x36 uint8_t field_0x36
+// @field Unknown +0x37 uint8_t field_0x37
+// @field Unknown +0x38 void* field_0x38
+// @field Unknown +0x3C uint32_t field_0x3C
+// @field Unknown +0x40 uint32_t field_0x40
+// @field Unknown +0x48 uint32_t field_0x48
+// @field Unknown +0x64 uint32_t field_0x64
+// @field Unknown +0x80 uint32_t field_0x80
+// @field Unknown +0x9C uint32_t field_0x9C
+// @field Unknown +0x288 uint8_t field_0x288
+// @field Unknown +0x1DC uint32_t field_0x1DC
+// @field Unknown +0x200 uint32_t field_0x200
+// @field Unknown +0x224 uint32_t field_0x224
+// @field Unknown +0x250 uint32_t field_0x250
+// @field Unknown +0x27C uint32_t field_0x27C
+// @field Unknown +0x2A8 uint32_t field_0x2A8
+// @field Unknown +0x2D4 uint32_t field_0x2D4
+// @field Unknown +0x300 uint32_t field_0x300
+// @field Unknown +0x314 uint32_t field_0x314
+// @field Unknown +0x33C uint32_t field_0x33C
+// @field Unknown +0x41C uint32_t field_0x41C
+// @field Unknown +0x42C uint32_t field_0x42C
+// @field Unknown +0x45C uint32_t field_0x45C
+// @field Unknown +0x460 uint32_t field_0x460
+// @field Unknown +0x48C uint32_t field_0x48C
+// @field Unknown +0x490 uint8_t field_0x490
+// @field Unknown +0x491 uint8_t field_0x491
+// @field Unknown +0x492 uint8_t field_0x492
+// @field Unknown +0x493 uint8_t field_0x493
+// @field Unknown +0x494 uint32_t field_0x494
+// @field Unknown +0x498 uint32_t field_0x498
+// @field Unknown +0x49C uint8_t field_0x49C
+// @field Unknown +0x4A0 uint32_t field_0x4A0
+// @field Unknown +0x4A4 uint32_t field_0x4A4
+// @field Unknown +0x4A8 uint32_t field_0x4A8
+// @field Unknown +0x4B4 uint32_t field_0x4B4
+// @field Unknown +0x4B8 uint8_t field_0x4B8
+void* __thiscall fn_00536F10(void* self) {
+    using StrCtor = void(__thiscall*)(void* str, const char* text);
+    using StreamOp = void*(__thiscall*)(void* os, void* manip);
+    using DeletingDtor = void(__thiscall*)(void* obj, uint32_t flags);
+    using VirtVoid0 = void(__thiscall*)(void* obj);
+
+    auto* base = static_cast<uint8_t*>(self);
+
+    // Base/member constructors and vtable stamps.
+    lift_field<uint32_t>(self, 0x00) = 0x00954474u;
+    ext_0067B140(base + 0x08);
+    lift_field<uint32_t>(self, 0x18) = 0x0093A744u;
+    lift_field<uint32_t>(self, 0x00) = 0x00954B5Cu;
+    lift_field<uint32_t>(self, 0x08) = 0x00954B4Cu;
+    lift_field<uint32_t>(self, 0x18) = 0x00954B44u;
+    lift_field<uint32_t>(self, 0x2C) = 0;
+    lift_field<uint32_t>(self, 0x30) = 0;
+    lift_field<uint8_t>(self, 0x34) = 0;
+    lift_field<uint8_t>(self, 0x35) = 0;
+    lift_field<uint8_t>(self, 0x36) = 0;
+    lift_field<uint8_t>(self, 0x37) = 0;
+    lift_field<uint32_t>(self, 0x38) = 0;
+
+    ext_006799F0(base + 0x3C);
+
+    lift_field<uint32_t>(self, 0x40) = 0;
+    ext_0067B3B0(base + 0x48);
+
+    // Two std::string members built from the same literal (0x00928B5D).
+    {
+        auto str_ctor = *reinterpret_cast<StrCtor*>(&mem_00924FE4);
+        str_ctor(base + 0x64, reinterpret_cast<const char*>(uintptr_t{0x00928B5Du}));
+        str_ctor(base + 0x80, reinterpret_cast<const char*>(uintptr_t{0x00928B5Du}));
+    }
+
+    ext_005430B0(base + 0x9C);
+    ext_0054C700(base + 0x1DC);
+    ext_0054C700(base + 0x200);
+    ext_0054C570(base + 0x224);
+    ext_0054C570(base + 0x250);
+    ext_0054C570(base + 0x27C);
+    ext_0054C570(base + 0x2A8);
+    ext_0054C570(base + 0x2D4);
+    ext_0052EC80(base + 0x300);
+    ext_0054F3A0(base + 0x314);
+    ext_0054D220(base + 0x33C);
+    ext_004BF680(base + 0x41C);
+
+    ext_00532BC0(base + 0x42C);
+    lift_field<uint32_t>(self, 0x42C) = 0x009547FCu;
+    lift_field<uint32_t>(self, 0x45C) = 0;
+
+    ext_0054C570(base + 0x460);
+    lift_field<uint32_t>(self, 0x460) = 0x00954864u;
+    lift_field<uint32_t>(self, 0x48C) = 0;
+
+    lift_field<uint8_t>(self, 0x490) = 0;
+    lift_field<uint8_t>(self, 0x491) = 0;
+    lift_field<uint8_t>(self, 0x492) = 0;
+    lift_field<uint8_t>(self, 0x493) = 0;
+    lift_field<uint32_t>(self, 0x494) = 0x0093A444u;
+    lift_field<uint32_t>(self, 0x498) = 0;
+    lift_field<uint8_t>(self, 0x49C) = 0;
+    lift_field<uint32_t>(self, 0x4A4) = 0;
+    lift_field<uint32_t>(self, 0x4A8) = 0;
+    lift_field<uint32_t>(self, 0x4B4) = 0;
+
+    // Allocate 0xAC bytes through the MFC thunk; construct the object if allocation succeeded.
+    void* tmp = ext_006A5C62(0xACu);
+    if (tmp != nullptr) {
+        tmp = ext_00531C80(tmp, self, base + 0x9C);
+    }
+
+    // Release the previous owner at +0x38 (via its deleting dtor, vtable[0]) unless unchanged.
+    void* old = *reinterpret_cast<void**>(base + 0x38);
+    if (tmp != old && old != nullptr) {
+        void** vtbl = *reinterpret_cast<void***>(old);
+        reinterpret_cast<DeletingDtor>(vtbl[0])(old, 1);
+    }
+    *reinterpret_cast<void**>(base + 0x38) = tmp;
+
+    // Toggle flag: +0x288 = (+0x288 == 0).
+    uint8_t* flag = base + 0x288;
+    *flag = (*flag == 0) ? 1 : 0;
+
+    // Virtual slot 0 on the object at +0x494.
+    {
+        void* obj = base + 0x494;
+        void** vtbl = *reinterpret_cast<void***>(obj);
+        reinterpret_cast<VirtVoid0>(vtbl[0])(obj);
+    }
+
+    // Publish +0x33C through the global at 0x00AF6108.
+    *reinterpret_cast<uint32_t*>(&mem_00AF6108) =
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x33C));
+
+    ext_0053A580();
+
+    lift_field<uint32_t>(self, 0x4A0) = ext_0067B280(base + 0x08, 1);
+
+    // std::cout << "<literal 0x00954D54>" << std::endl;
+    {
+        auto endl_val = *reinterpret_cast<uint32_t*>(&mem_00924E90);
+        auto cout_val = *reinterpret_cast<uint32_t*>(&mem_00924FA0);
+        uint8_t* os = ext_00435D00(reinterpret_cast<void*>(static_cast<uintptr_t>(cout_val)),
+                                   reinterpret_cast<const char*>(uintptr_t{0x00954D54u}));
+        auto stream_op = *reinterpret_cast<StreamOp*>(&mem_00924E98);
+        stream_op(os, reinterpret_cast<void*>(static_cast<uintptr_t>(endl_val)));
+    }
+
+    lift_field<uint8_t>(self, 0x4B8) = 0;
+    lift_field<uint8_t>(self, 0x49C) = 1;
+    return self;
+}
+} // namespace lift_00536F10
