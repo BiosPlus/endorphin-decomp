@@ -8096,3 +8096,62 @@ void fn_0064CF50(void* self, uint32_t n, Val24 val) {
     ext_0064CC10(self, out_iter, self, newpos, self, end);
 }
 } // namespace lift_0064CF50
+
+// [0x0064D030] sub_0064D030 (165 bytes)
+namespace lift_0064D030 {
+// Known callee 0x00645E20: ConstructDefaultStateObject (thiscall, no args).
+extern void __fastcall ext_00645E20(void* self);
+// Known callee 0x0064CF50: Vector24::resize. Receiver = vector at this+0x0C,
+// n in the stack argument, 24-byte fill value passed by pointer in eax.
+extern void __fastcall ext_0064CF50(void* self, void* val, int n);
+// Known callee 0x00645A00: ZeroDoubleTripleRange (thiscall, receiver = this).
+extern void __fastcall ext_00645A00(void* self);
+
+// Vtable images in the exe's .rdata (vtables 0x0097DD2C / 0x0097DD14 / 0x0097DCE0).
+extern int mem_0097DD2C;
+extern int mem_0097DD14;
+extern int mem_0097DCE0;
+
+// @name Unknown::ctor_0064D030
+// @class Unknown
+// @summary Constructor: runs the default-state initializer, installs three vtable pointers, zeroes nine float fields and the flag byte at +0x98, resizes the Vector24 at +0x0C to 6 zeroed entries, then zeroes the three doubles of every entry in the range at +0x10/+0x14.
+// @field Unknown +0x00 uint32_t vptr0
+// @field Unknown +0x04 uint32_t vptr1
+// @field Unknown +0x08 uint32_t vptr2
+// @field Unknown +0x0C Vector24 vec
+// @field Unknown +0x6C float field_0x6C
+// @field Unknown +0x70 float field_0x70
+// @field Unknown +0x74 float field_0x74
+// @field Unknown +0x78 float field_0x78
+// @field Unknown +0x7C float field_0x7C
+// @field Unknown +0x80 float field_0x80
+// @field Unknown +0x84 float field_0x84
+// @field Unknown +0x88 float field_0x88
+// @field Unknown +0x8C float field_0x8C
+// @field Unknown +0x98 uint8_t field_0x98
+void fn_0064D030(void* self) {
+    ext_00645E20(self);
+
+    lift_field<uint32_t>(self, 0x00) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_0097DD2C));
+    lift_field<uint32_t>(self, 0x04) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_0097DD14));
+    lift_field<uint32_t>(self, 0x08) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_0097DCE0));
+
+    lift_field<float>(self, 0x74) = 0.0f;
+    lift_field<float>(self, 0x70) = 0.0f;
+    lift_field<float>(self, 0x6C) = 0.0f;
+    lift_field<float>(self, 0x80) = 0.0f;
+    lift_field<float>(self, 0x7C) = 0.0f;
+    lift_field<float>(self, 0x78) = 0.0f;
+    lift_field<float>(self, 0x8C) = 0.0f;
+    lift_field<float>(self, 0x88) = 0.0f;
+    lift_field<float>(self, 0x84) = 0.0f;
+
+    lift_field<uint8_t>(self, 0x98) = 0;
+
+    double val[3] = {0.0, 0.0, 0.0};
+    void* vec = &lift_field<uint8_t>(self, 0x0C);
+    ext_0064CF50(vec, val, 6);
+
+    ext_00645A00(self);
+}
+} // namespace lift_0064D030
