@@ -7951,3 +7951,98 @@ extern void fn_004A6BC0(void* self, void* vec, uint32_t flags) {
     }
 }
 } // namespace lift_004A6BC0
+
+// [0x004A7240]
+namespace lift_004A7240 {
+// @name sub_004A7240
+// @summary Updates object state, filters dynamic-cast elements, and dispatches triple/buffer operations
+// @field Unknown +0x100 uint8_t[0xFC] field_0x100
+// @field Unknown +0x1fc uint8_t[0x0C] field_0x1fc
+// @field Unknown +0x208 uint8_t field_0x208
+// @field Unknown +0x254 void* field_0x254
+// @field Unknown +0x284 uint8_t field_0x284
+
+
+extern void __thiscall ext_004A5810(void* thisPtr, uint8_t flag);
+extern void* __thiscall ext_004A6F10(void* self, void* other);
+extern void ext_004E94C0(void* srcVec, void* dstVec);
+extern void __thiscall ext_00494100(void* self, const void* src, void* dst, uint8_t flag);
+extern uint8_t ext_00481E60(void* a, void* b);
+extern void __thiscall ext_004E99E0(void* self, uint32_t arg1);
+extern uint32_t __thiscall ext_004E9870(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
+extern void __fastcall ext_004E8050(char* self);
+extern void ext_006A5C5C(void* ptr);
+
+void __thiscall fn_004A7240(void* self, void* srcVec, uint32_t flag) {
+    ext_004A5810(self, (uint8_t)flag);
+
+    char* sub100 = (char*)self + 0x100;
+    uint8_t copyObj1[0x100];
+    ext_004A6F10(copyObj1, sub100);
+
+    uint32_t vec1[4] = {0, 0, 0, 0};
+    uint32_t vec2[4] = {0, 0, 0, 0};
+
+    ext_004E94C0(srcVec, vec1);
+
+    char* sub1fc = (char*)self + 0x1fc;
+    ext_00494100(sub1fc, vec1, vec2, 0);
+
+    if (vec2[1] != 0) {
+        int32_t count = (int32_t)(vec2[2] - vec2[1]) >> 2;
+        if (count != 0) {
+            void* obj254 = lift_field<void*>(self, 0x254);
+            void* obj30 = lift_field<void*>(obj254, 0x30);
+            void* vtable = lift_field<void*>(obj30, 0);
+            using VFn = void* (__thiscall*)(void*);
+            void* res = lift_field<VFn>(vtable, 0xb4)(obj30);
+            if (res != nullptr) {
+                lift_field<uint8_t>(res, 0x86) = 1;
+            }
+
+            if ((flag & 0x8) != 0) {
+                ext_004E9870(
+                    sub100,
+                    (uint32_t)(uintptr_t)vec1,
+                    (uint32_t)(uintptr_t)((char*)self + 0x284),
+                    1,
+                    (uint32_t)(uintptr_t)sub1fc,
+                    (uint32_t)(uintptr_t)((char*)self + 0x208)
+                );
+            } else {
+                void* vtable100 = lift_field<void*>(sub100, 0);
+                using VFnRange = void* (__thiscall*)(void*);
+                void* range = lift_field<VFnRange>(vtable100, 0x8)(sub100);
+                if (ext_00481E60(range, vec2) != 0) {
+                    ext_004E99E0(sub100, (uint32_t)(uintptr_t)((char*)self + 0x284));
+                } else {
+                    ext_004E9870(
+                        sub100,
+                        (uint32_t)(uintptr_t)vec1,
+                        (uint32_t)(uintptr_t)((char*)self + 0x284),
+                        0,
+                        (uint32_t)(uintptr_t)sub1fc,
+                        (uint32_t)(uintptr_t)((char*)self + 0x208)
+                    );
+                }
+            }
+
+            uint8_t copyObj2[0x100];
+            ext_004A6F10(copyObj2, sub100);
+            ext_004E8050((char*)copyObj2);
+
+            if (vec2[1] != 0) {
+                ext_006A5C5C((void*)(uintptr_t)vec2[1]);
+            }
+        } else {
+            ext_006A5C5C((void*)(uintptr_t)vec2[1]);
+        }
+    }
+
+    if (vec1[1] != 0) {
+        ext_006A5C5C((void*)(uintptr_t)vec1[1]);
+    }
+
+    ext_004E8050((char*)copyObj1);
+}
+} // namespace lift_004A7240
