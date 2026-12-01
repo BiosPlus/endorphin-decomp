@@ -6120,3 +6120,197 @@ int32_t fn_0080ECA0(void* sink, const char* fmt, void* table) {
     return lift_field<int32_t>(sink, 0x10);
 }
 } // namespace lift_0080ECA0
+
+// [0x00809580]
+namespace lift_00809580 {
+// @name BitStreamCtx::queryDeviceInfo
+// @class BitStreamCtx
+// @summary Queries device/stream capabilities and parameters from the context into optional output pointers.
+// @field BitStreamCtx +0x10 uint16_t field_0x10
+// @field BitStreamCtx +0x12 uint32_t field_0x12
+// @field BitStreamCtx +0x16 uint16_t field_0x16
+// @field BitStreamCtx +0x18 uint16_t field_0x18
+// @field BitStreamCtx +0x1c uint16_t field_0x1c
+// @field BitStreamCtx +0x3e uint16_t field_0x3e
+// @field BitStreamCtx +0x4c uint8_t field_0x4c
+// @field BitStreamCtx +0x82 uint16_t field_0x82
+// @field BitStreamCtx +0x84 uint16_t field_0x84
+
+
+extern uint16_t ext_0080ACF0(uint32_t op, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+extern void ext_0080A800(uint32_t fmt, uint32_t arg1);
+extern uint32_t ext_0080B060(uint32_t arg);
+extern uint16_t ext_008070E0(uint16_t op, uint8_t* ctx, uint16_t width, uint32_t bits, uint32_t param);
+
+uint32_t fn_00809580(
+    uint8_t* ctx,
+    uint32_t* out1,
+    uint32_t* out2,
+    uint32_t* out4,
+    uint32_t* out5,
+    uint32_t* out3_b,
+    uint32_t* out3_a,
+    uint32_t* out6,
+    uint32_t* out7,
+    uint32_t* out8) {
+    if (out1 != nullptr) {
+        lift_field<uint16_t>(ctx, 0x18) = 0x12f;
+        lift_field<uint16_t>(ctx, 0x10) = 1;
+        lift_field<uint16_t>(ctx, 0x84) = 0;
+        uint16_t err = ext_0080ACF0(1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx)), 0, 0);
+        lift_field<uint16_t>(ctx, 0x3e) = 0;
+        if (err != 0) {
+            ext_0080A800(0xab5608u, err);
+            return ext_0080B060(err);
+        }
+        if ((lift_field<uint8_t>(ctx, 0x4c) & 1) != 0) {
+            uint16_t v10 = lift_field<uint16_t>(ctx, 0x10);
+            *out1 = (v10 != 0) ? 8u : 0u;
+        } else {
+            uint16_t v84 = lift_field<uint16_t>(ctx, 0x84);
+            if (v84 != 0) {
+                *out1 = v84;
+            } else {
+                *out1 = lift_field<uint16_t>(ctx, 0x10);
+            }
+        }
+    }
+
+    if (out2 != nullptr) {
+        lift_field<uint16_t>(ctx, 0x18) = 0x1d;
+        uint16_t err = ext_0080ACF0(1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx)), 0, 0);
+        if (err != 0) {
+            if (err == 0x2c) {
+                *out2 = 0;
+            } else {
+                ext_0080A800(0xab5644u, err);
+                return ext_0080B060(err);
+            }
+        } else {
+            *out2 = (static_cast<uint32_t>(lift_field<uint16_t>(ctx, 0x82)) << 16) |
+                    static_cast<uint32_t>(lift_field<uint16_t>(ctx, 0x10));
+        }
+    }
+
+    if (out3_a != nullptr || out3_b != nullptr) {
+        lift_field<uint16_t>(ctx, 0x18) = 0x12d;
+        uint16_t err = ext_0080ACF0(1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx)), 0, 0);
+        if (err != 0) {
+            ext_0080A800(0xab567cu, err);
+            return ext_0080B060(err);
+        }
+        if (out3_b != nullptr) {
+            *out3_b = 0;
+        }
+        uint16_t v10 = lift_field<uint16_t>(ctx, 0x10);
+        if (v10 == 1) {
+            if (out3_a != nullptr) *out3_a = 0x70;
+        } else if (v10 == 4) {
+            if (out3_a != nullptr) *out3_a = 0x1f0;
+        } else {
+            if (out3_a != nullptr) *out3_a = 0;
+        }
+
+        uint16_t v82 = lift_field<uint16_t>(ctx, 0x82);
+        if (v82 == 3) {
+            if (out3_b != nullptr) *out3_b = 1;
+            if (out3_a != nullptr) *out3_a = 0x70;
+        } else if (v82 == 5) {
+            if (out3_b != nullptr) *out3_b = 1;
+            if (out3_a != nullptr) *out3_a = 0x1f0;
+        }
+    }
+
+    if (out4 != nullptr) {
+        lift_field<uint16_t>(ctx, 0x18) = 0x134;
+        uint16_t err = ext_0080ACF0(1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx)), 0, 0);
+        lift_field<uint16_t>(ctx, 0x3e) = 0;
+        if (err != 0) {
+            if (err == 0x35) {
+                *out4 = 0;
+            } else {
+                ext_0080A800(0xab56b8u, err);
+                return ext_0080B060(err);
+            }
+        } else {
+            *out4 = (static_cast<uint32_t>(lift_field<uint16_t>(ctx, 0x82)) << 16) |
+                    static_cast<uint32_t>(lift_field<uint16_t>(ctx, 0x10));
+        }
+    }
+
+    if (out6 != nullptr || out7 != nullptr || out5 != nullptr || out8 != nullptr) {
+        if (lift_field<uint16_t>(ctx, 0x1c) == 1) {
+            if (out6 != nullptr) *out6 = 1;
+            if (out7 != nullptr) *out7 = 0xffffffffu;
+            if (out8 != nullptr) *out8 = 0xffffffffu;
+            if (out5 != nullptr) {
+                lift_field<uint16_t>(ctx, 0x18) = 0x13b;
+                uint16_t err = ext_0080ACF0(1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx)), 0, 0);
+                lift_field<uint16_t>(ctx, 0x3e) = 0;
+                uint32_t tmp = 0;
+                if (err != 0) {
+                    if (err == 3) {
+                        uint16_t err2 = ext_008070E0(
+                            0x17, ctx, static_cast<uint16_t>(0xfffffffdu), 2,
+                            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&tmp)));
+                        if (err2 != 0) {
+                            if (err2 == 0x2c) {
+                                *out5 = 0;
+                            } else {
+                                ext_0080A800(0xab5734u, err2);
+                                return ext_0080B060(err2);
+                            }
+                        } else {
+                            *out5 = tmp & 0xffffu;
+                        }
+                    } else {
+                        ext_0080A800(0xab56f4u, err);
+                        return ext_0080B060(err);
+                    }
+                } else {
+                    switch (lift_field<uint16_t>(ctx, 0x10)) {
+                        case 1: *out5 = 5; break;
+                        case 2: *out5 = 10; break;
+                        case 3: *out5 = 20; break;
+                        case 4: *out5 = 50; break;
+                        case 5: *out5 = 100; break;
+                        case 6: *out5 = 0xffff; break;
+                        default: *out5 = 0; break;
+                    }
+                }
+                if (*out5 != 0) {
+                    uint16_t err3 = ext_008070E0(
+                        0x17, ctx, static_cast<uint16_t>(0xffffffffu), 2,
+                        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&tmp)));
+                    if (err3 != 0) {
+                        ext_0080A800(0xab5770u, err3);
+                        return ext_0080B060(err3);
+                    }
+                    if ((tmp & 1u) != 0) {
+                        *out5 = 0;
+                        return 0;
+                    }
+                }
+            }
+        } else {
+            uint16_t buf[4] = {};
+            lift_field<uint16_t>(ctx, 0x16) = 1;
+            lift_field<uint32_t>(ctx, 0x12) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(buf));
+            lift_field<uint16_t>(ctx, 0x18) = 0x180;
+            uint16_t err = ext_0080ACF0(1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx)), 0, 0);
+            lift_field<uint16_t>(ctx, 0x3e) = 0;
+            lift_field<uint16_t>(ctx, 0x16) = 0;
+            if (err != 0) {
+                ext_0080A800(0xab57acu, err);
+                return ext_0080B060(err);
+            }
+            if (out6 != nullptr) *out6 = buf[0];
+            if (out7 != nullptr) *out7 = buf[1];
+            if (out5 != nullptr) *out5 = buf[2];
+            if (out8 != nullptr) *out8 = buf[3];
+        }
+    }
+
+    return 0;
+}
+} // namespace lift_00809580
