@@ -6471,3 +6471,90 @@ uint32_t __thiscall fn_0069D540(void* self, const void* arg0, uint32_t arg1) {
     return 0x13;
 }
 } // namespace lift_0069D540
+
+// [0x0069C4A0]
+namespace lift_0069C4A0 {
+// @name ResolveControlFlowStack_0069C4A0
+// @summary Pops and patches pending control-flow/jump entries on the stack until empty.
+// @field Self +0x00 void* field_0x00
+// @field Self +0x04 void* field_0x04
+// @field Self +0x98 uint32_t field_0x98
+
+extern void ext_0069BD80(void* self);
+extern void* ext_006A2B20(void* self, uint32_t arg1, void* arg2);
+extern void ext_006A6DD2(void* exc, uint32_t throw_info);
+extern uintptr_t mem_00925134;
+
+void fn_0069C4A0(void* self) {
+    uint8_t* s = static_cast<uint8_t*>(self);
+    *reinterpret_cast<uint32_t*>(s + 0x98) = 0;
+
+    while (true) {
+        uint8_t* vec0 = *reinterpret_cast<uint8_t**>(s);
+        uint32_t begin0 = *reinterpret_cast<uint32_t*>(vec0 + 4);
+        if (begin0 == 0) {
+            return;
+        }
+        uint32_t end0 = *reinterpret_cast<uint32_t*>(vec0 + 8);
+        if ((static_cast<int32_t>(end0 - begin0) >> 3) == 0) {
+            return;
+        }
+
+        if (begin0 > end0) {
+            reinterpret_cast<void (*)()>(mem_00925134)();
+        }
+        uint32_t elem0_addr = end0 - 8;
+        if (elem0_addr > *reinterpret_cast<uint32_t*>(vec0 + 8) ||
+            elem0_addr < *reinterpret_cast<uint32_t*>(vec0 + 4)) {
+            reinterpret_cast<void (*)()>(mem_00925134)();
+        }
+        if (elem0_addr >= *reinterpret_cast<uint32_t*>(vec0 + 8)) {
+            reinterpret_cast<void (*)()>(mem_00925134)();
+        }
+
+        uint32_t* elem0 = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(elem0_addr));
+        uint32_t op = elem0[0];
+
+        if (op == 0x15 || op == 0x17) {
+            uint32_t idx = elem0[1];
+            uint8_t* vec1 = *reinterpret_cast<uint8_t**>(s + 4);
+            uint32_t begin1 = *reinterpret_cast<uint32_t*>(vec1 + 4);
+            if (begin1 == 0 ||
+                idx >= static_cast<uint32_t>(static_cast<int32_t>(*reinterpret_cast<uint32_t*>(vec1 + 8) - begin1) >> 3)) {
+                reinterpret_cast<void (*)()>(mem_00925134)();
+            }
+            uint8_t* base1 = *reinterpret_cast<uint8_t**>(vec1 + 4);
+            uint32_t* target = reinterpret_cast<uint32_t*>(base1 + 8 * idx);
+            if (target[0] != op) {
+                uint8_t exc[48];
+                ext_006A2B20(exc, 5, self);
+                ext_006A6DD2(exc, 0x00A1A86C);
+                return;
+            }
+
+            vec1 = *reinterpret_cast<uint8_t**>(s + 4);
+            begin1 = *reinterpret_cast<uint32_t*>(vec1 + 4);
+            uint32_t count1 = (begin1 == 0)
+                                  ? 0
+                                  : static_cast<uint32_t>(static_cast<int32_t>(*reinterpret_cast<uint32_t*>(vec1 + 8) - begin1) >> 3);
+            target[1] = count1;
+
+            vec0 = *reinterpret_cast<uint8_t**>(s);
+            begin0 = *reinterpret_cast<uint32_t*>(vec0 + 4);
+            if (begin0 != 0) {
+                end0 = *reinterpret_cast<uint32_t*>(vec0 + 8);
+                if ((static_cast<int32_t>(end0 - begin0) >> 3) != 0) {
+                    *reinterpret_cast<uint32_t*>(vec0 + 8) = end0 - 8;
+                }
+            }
+        } else if (op == 0x1B) {
+            ext_0069BD80(self);
+        } else {
+            uint8_t exc[48];
+            ext_006A2B20(exc, 5, self);
+            ext_006A6DD2(exc, 0x00A1A86C);
+            return;
+        }
+    }
+}
+} // namespace lift_0069C4A0
