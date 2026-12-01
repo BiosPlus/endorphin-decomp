@@ -6777,3 +6777,52 @@ extern int32_t fn_00860670(void) {
     return 1;
 }
 } // namespace lift_00860670
+
+// [0x0086AFD0]
+namespace lift_0086AFD0 {
+extern void ext_0086B220(const void* src, void* dst);
+extern void ext_0086EA60(const void* x, const void* curve, void* out);
+extern int ext_0086E880(const uint32_t* arg0, const uint32_t* arg1, uint32_t* arg2);
+extern void ext_0086EE60(const void* scalar_ptr, const void* base_pt, void* out_pt, const void* curve);
+extern void ext_0086EAF0(const void* arg1, void* arg2, const void* arg3);
+extern const uint8_t mem_00BC8900[];
+
+// @name ec_gf2_find_point_from_x
+// @summary Finds a valid GF(2^158) elliptic curve point from an x-coordinate by incrementing a word until a quadratic root exists, then selects y.
+void fn_0086AFD0(const void* x_in, const void* curve, int16_t word_idx, int16_t y_sel, void* out_pt) {
+    if (word_idx < 0 || word_idx > 4) {
+        word_idx = 0;
+    }
+
+    uint32_t* out_words = reinterpret_cast<uint32_t*>(out_pt);
+    ext_0086B220(x_in, out_words);
+
+    uint32_t rhs[5];
+    uint32_t roots[10];
+
+    ext_0086EA60(out_words, curve, rhs);
+    if (ext_0086E880(out_words, rhs, roots) != 0) {
+        uint32_t* target_word = &out_words[word_idx];
+        do {
+            (*target_word)++;
+            ext_0086EA60(out_words, curve, rhs);
+        } while (ext_0086E880(out_words, rhs, roots) != 0);
+    }
+
+    ext_0086B220(&roots[(y_sel & 1) * 5], out_words + 5);
+}
+
+[[maybe_unused]] static void sub_0086B080(const void* a0, const void* a1, const void* a2, const void* a3, const void* a4, void* a5) {
+    uint8_t tmp1[0x28];
+    uint8_t tmp2[0x28];
+    uint8_t tmp3[0x28];
+    ext_0086EE60(a2, a2, tmp1, mem_00BC8900);
+    ext_0086EE60(a4, tmp2, tmp3, mem_00BC8900);
+    ext_0086EAF0(a4, tmp3, mem_00BC8900);
+    ext_0086EE60(a0, tmp1, tmp2, mem_00BC8900);
+    ext_0086EE60(a1, tmp2, tmp3, mem_00BC8900);
+    ext_0086EE60(a3, tmp3, tmp2, mem_00BC8900);
+    ext_0086EE60(a2, tmp1, tmp3, mem_00BC8900);
+    ext_0086EAF0(tmp2, tmp3, a5);
+}
+} // namespace lift_0086AFD0
