@@ -4,6 +4,7 @@
 #include <cfenv>
 #include <cmath>
 #include <cstring>
+#include <vector>
 
 // [0x007D8850]
 namespace lift_007D8850 {
@@ -5686,3 +5687,180 @@ uint32_t fn_007DAFF0(void* a1, float* a2) {
     return 1;
 }
 } // namespace lift_007DAFF0
+
+// [0x007DA920] sub_007DA920 (1047 bytes)
+namespace lift_007DA920 {
+extern void ext_006A6EC0();
+extern void ext_006A745E();
+extern int mem_00AA7E40;
+extern void* ext_007D4A70(void* root);
+extern void ext_007DA8D0(void* rec);
+extern void ext_007DA8E0(void* rec, void* node);
+extern void* ext_007D4AA0(void* head, void* key);
+extern int ext_007C6780(void* self);
+extern int ext_007C5F50(void* self);
+extern void ext_007C6710(void* self);
+extern void* ext_007DA820(void* root, void* node);
+
+// @name Unknown::rebuildLinkSetsAndWalk_007DA920
+// @class Unknown
+// @summary Rebuilds the per-group link bookkeeping for the root's link chain (flag bit 0x02 marks queued nodes, 0x100 marks groups), accumulates 12-byte group records, walks the chain via ext_007DA820, invokes an optional callback per group, then clears all queued flags.
+// @field Unknown +0x00 void** outList (array of visited object pointers, length outCount)
+// @field Unknown +0x04 uint32_t* outIdx (per-group index of outCount at group start)
+// @field Unknown +0x08 uint32_t* hitCnt (per-group counter of visited objects)
+// @field Unknown +0x0c uint32_t outCount
+// @field Unknown +0x10 uint32_t cap2 (capacity of the trail scratch array; scratch size = this)
+// @field Unknown +0x14 void** pend (queue of pending link nodes)
+// @field Unknown +0x18 uint32_t* pendStart (per-group start index into pend)
+// @field Unknown +0x1c uint32_t* nodeCnt (per-group count of queued nodes)
+// @field Unknown +0x20 uint32_t pendTotal
+// @field Unknown +0x24 uint32_t cap1 (capacity of the queued-node scratch array; scratch size = this)
+// @field Unknown +0x28 void* recs (array of 12-byte group records: +0 aligned size, +4 sum1, +8 sum2)
+// @field Unknown +0x2c uint32_t groupIdx
+// @field Unknown +0x34 uint32_t sum0
+// @field Unknown +0x38 uint32_t sum1
+// @field Unknown +0x3c uint32_t sum2
+// @field LinkNode +0x14 void* owner (object reached through a link node)
+// @field LinkNode +0x1b8 uint32_t groupOf (group index of the node)
+// @field LinkNode +0x1bc uint32_t rangeEnd
+// @field LinkNode +0x1c0 uint32_t rangeStart
+// @field LinkNode +0x1c4 uint32_t flags (bit 0x02 queued, bit 0x100 group-flagged)
+// @field LinkNode +0x1d4 void* chainHead (link subobject passed as head)
+// @field LinkNode +0x94 void* childA
+// @field LinkNode +0x98 void* childB
+// @field LinkNode +0x9c uint32_t ownerFlags (bit 0x02 = already visited)
+void fn_007DA920(void* root, void* self, void (*cb)(void*, void*), void* cbCtx) {
+    // Compiler boilerplate only: the stack-probe (ext_006A6EC0) that sized the
+    // variable-length scratch arrays and the stack-cookie check (ext_006A745E /
+    // mem_00AA7E40) are replaced by std::vector and omitted; referenced by address only.
+    (void)&ext_006A6EC0;
+    (void)&ext_006A745E;
+    (void)&mem_00AA7E40;
+
+    lift_field<uint32_t>(self, 0x2c) = 0;
+    lift_field<uint32_t>(self, 0x20) = 0;
+    lift_field<uint32_t>(self, 0x0c) = 0;
+    lift_field<uint32_t>(self, 0x38) = 0;
+    lift_field<uint32_t>(self, 0x3c) = 0;
+    lift_field<uint32_t>(self, 0x34) = 0;
+
+    // Scratch arrays (originally stack VLAs sized from +0x24 and +0x10).
+    std::vector<void*> queued(lift_field<uint32_t>(self, 0x24));
+    std::vector<void*> visited(lift_field<uint32_t>(self, 0x10));
+
+    void** outList = lift_field<void**>(self, 0x00);
+    uint32_t* outIdx = lift_field<uint32_t*>(self, 0x04);
+    uint32_t* hitCnt = lift_field<uint32_t*>(self, 0x08);
+    void** pend = lift_field<void**>(self, 0x14);
+    uint32_t* pendStart = lift_field<uint32_t*>(self, 0x18);
+    uint32_t* nodeCnt = lift_field<uint32_t*>(self, 0x1c);
+    void* recs = lift_field<void*>(self, 0x28);
+
+    uint32_t queuedCount = 0;
+    uint32_t visitedCount = 0;
+
+    void* cur = ext_007D4A70(root);
+    while (cur != nullptr) {
+        uint32_t idx = lift_field<uint32_t>(self, 0x2c);
+        void* obj = lift_field<void*>(cur, 0x14);
+
+        nodeCnt[idx] = 0;
+        hitCnt[idx] = 0;
+        ext_007DA8D0(&lift_field<uint8_t>(recs, 12u * idx));
+
+        pendStart[idx] = lift_field<uint32_t>(self, 0x20);
+        outIdx[idx] = lift_field<uint32_t>(self, 0x0c);
+        uint32_t start = pendStart[idx];
+
+        pend[start] = obj;
+        queued[queuedCount] = obj;
+        lift_field<uint32_t>(obj, 0x1c0) = nodeCnt[idx];
+        lift_field<uint32_t>(obj, 0x1bc) = nodeCnt[idx] + pendStart[idx];
+        lift_field<uint32_t>(obj, 0x1c4) |= 2u;
+        lift_field<uint32_t>(obj, 0x1b8) = idx;
+        lift_field<uint32_t>(self, 0x20) += 1;
+        nodeCnt[idx] += 1;
+        queuedCount += 1;
+
+        uint32_t k2 = start + 1;
+        uint32_t i = start;
+
+        auto attachNode = [&](void* node) {
+            pend[k2] = node;
+            k2 += 1;
+            queued[queuedCount] = node;
+            lift_field<uint32_t>(node, 0x1c0) = nodeCnt[idx];
+            queuedCount += 1;
+            lift_field<uint32_t>(node, 0x1bc) = nodeCnt[idx] + pendStart[idx];
+            lift_field<uint32_t>(node, 0x1c4) |= 2u;
+            lift_field<uint32_t>(node, 0x1b8) = idx;
+            lift_field<uint32_t>(self, 0x20) += 1;
+            nodeCnt[idx] += 1;
+        };
+
+        while (i < nodeCnt[idx] + pendStart[idx]) {
+            void* obj2 = pend[i];
+            i += 1;
+
+            void* cur2 = ext_007D4A70(&lift_field<uint8_t>(obj2, 0x1d4));
+            while (cur2 != nullptr) {
+                void* obj3 = lift_field<void*>(cur2, 0x14);
+                if ((lift_field<uint32_t>(obj3, 0x9c) & 2u) == 0) {
+                    uint32_t cnt0 = lift_field<uint32_t>(self, 0x0c);
+                    outList[cnt0] = obj3;
+                    visited[visitedCount] = obj3;
+                    lift_field<uint32_t>(self, 0x0c) = cnt0 + 1;
+                    visitedCount += 1;
+                    hitCnt[idx] += 1;
+                    ext_007DA8E0(&lift_field<uint8_t>(recs, 12u * idx), obj3);
+                    lift_field<uint32_t>(obj3, 0x9c) |= 2u;
+
+                    void* a = lift_field<void*>(obj3, 0x94);
+                    if (a != nullptr && a != obj2 &&
+                        (lift_field<uint32_t>(a, 0x1c4) & 2u) == 0) {
+                        attachNode(a);
+                    }
+                    void* b = lift_field<void*>(obj3, 0x98);
+                    if (b != nullptr && b != obj2 &&
+                        (lift_field<uint32_t>(b, 0x1c4) & 2u) == 0) {
+                        attachNode(b);
+                    }
+                }
+                cur2 = ext_007D4AA0(&lift_field<uint8_t>(obj2, 0x1d4), cur2);
+            }
+
+            if (ext_007C6780(obj2) == 0 && ext_007C5F50(obj2) != 0) {
+                ext_007C6710(obj2);
+                lift_field<uint32_t>(obj2, 0x1c4) |= 0x100u;
+            } else {
+                lift_field<uint32_t>(obj2, 0x1c4) &= ~0x100u;
+            }
+        }
+
+        // Finalize group record: round size up to a multiple of 4 (C-style remainder), then accumulate.
+        void* rec = &lift_field<uint8_t>(recs, 12u * idx);
+        uint32_t v0 = lift_field<uint32_t>(rec, 0);
+        int32_t rem = static_cast<int32_t>(v0) % 4;
+        if (rem != 0) {
+            v0 = v0 - static_cast<uint32_t>(rem) + 4u;
+        }
+        lift_field<uint32_t>(rec, 0) = v0;
+        lift_field<uint32_t>(self, 0x34) += v0;
+        lift_field<uint32_t>(self, 0x3c) += lift_field<uint32_t>(rec, 8);
+        lift_field<uint32_t>(self, 0x38) += lift_field<uint32_t>(rec, 4);
+        lift_field<uint32_t>(self, 0x2c) = idx + 1;
+
+        cur = ext_007DA820(root, cur);
+        if (cb != nullptr) {
+            cb(self, cbCtx);
+        }
+    }
+
+    for (uint32_t k = 0; k < visitedCount; ++k) {
+        lift_field<uint32_t>(visited[k], 0x9c) &= ~2u;
+    }
+    for (uint32_t k = 0; k < queuedCount; ++k) {
+        lift_field<uint32_t>(queued[k], 0x1c4) &= ~2u;
+    }
+}
+} // namespace lift_007DA920

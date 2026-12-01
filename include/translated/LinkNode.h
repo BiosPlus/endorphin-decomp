@@ -13,6 +13,15 @@ struct LinkNode_Fields {
     // +0x8   void*                    link8  (evidence: 0x004A5D20, 0x00666CE0)
     // +0x14  std::uint32_t            field_0x14  (evidence: 0x007C6810) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t field_0x14 (payload passed to per-node helper)  (evidence: 0x007C7240) // CONFLICT: multiple definitions at +0x14
+    // +0x14  void* owner (object reached through a link node)  (evidence: 0x007DA920) // CONFLICT: multiple definitions at +0x14
+    // +0x94  void*                    childA  (evidence: 0x007DA920)
+    // +0x98  void*                    childB  (evidence: 0x007DA920)
+    // +0x9C  uint32_t ownerFlags (bit 0x02 = already visited)  (evidence: 0x007DA920)
     // +0xAD  uint8_t                  flag  (evidence: 0x004A5D20, 0x00666CE0)
+    // +0x1B8 uint32_t groupOf (group index of the node)  (evidence: 0x007DA920)
+    // +0x1BC uint32_t                 rangeEnd  (evidence: 0x007DA920)
+    // +0x1C0 uint32_t                 rangeStart  (evidence: 0x007DA920)
+    // +0x1C4 uint32_t flags (bit 0x02 queued, bit 0x100 group-flagged)  (evidence: 0x007DA920)
+    // +0x1D4 void* chainHead (link subobject passed as head)  (evidence: 0x007DA920)
 };
 } // namespace lifted_layout
