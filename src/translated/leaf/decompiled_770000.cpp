@@ -4719,3 +4719,114 @@ extern void __thiscall fn_007773F0(void* self, void* arg1, uint32_t arg2, int32_
     }
 }
 } // namespace lift_007773F0
+
+// [0x00776ED0]
+namespace lift_00776ED0 {
+// @name Unknown::serializeBodyPartTransforms_00776ED0
+// @class Unknown
+// @summary Serializes header flags, primary transform entries, and matching body-part transform sections to the stream at +0xAC+4.
+// @field Unknown +0xAC void* field_0xAC
+
+
+extern void* __thiscall ext_006BC440(void* self, void* arg);
+extern int32_t __fastcall ext_006B99C0(void* self);
+extern void __thiscall ext_007275F0(void* self, const char* str);
+extern void __thiscall ext_00727C80(void* self, int32_t val);
+extern void __thiscall ext_007283B0(void* self);
+extern void __thiscall ext_00728410(void* self);
+extern void __thiscall ext_00777580(void* self, void* obj, int32_t index, int32_t expectedId);
+extern void __thiscall ext_007284D0(void* self);
+extern void __thiscall ext_007773F0(void* self, void* arg1, uint32_t arg2, int32_t arg3);
+
+extern const char mem_00AAD69C[];
+extern const char mem_00AAD690[];
+extern const char mem_00AAD684[];
+extern const char mem_00AAD64C[];
+extern const char mem_00AAD640[];
+extern const char mem_00AAD634[];
+extern const char mem_00AAD624[];
+extern const char mem_00AAD614[];
+extern const char mem_00AAD60C[];
+extern const char mem_00AAD600[];
+extern const char mem_00AAD5F8[];
+extern const char mem_00AAD5F0[];
+extern const char mem_00AAD5E8[];
+extern const char mem_00AAD5E0[];
+extern const char mem_00AAD5D4[];
+extern const char mem_00AAD5C8[];
+extern const char mem_00AAD5BC[];
+extern const char mem_00AAD5B0[];
+extern const char mem_00AAD5A8[];
+
+static inline void* getStream(void* self) {
+    return *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(self) + 0xAC) + 4;
+}
+
+static void writeIntField(void* self, const char* name, int32_t val) {
+    void* stream = getStream(self);
+    ext_007275F0(stream, name);
+    ext_00727C80(stream, val);
+    ext_007283B0(stream);
+}
+
+static void writeTransformSection(void* self, const char* name, void* obj, int32_t index, int32_t expectedId) {
+    ext_007275F0(getStream(self), name);
+    ext_00728410(getStream(self));
+    ext_00777580(self, obj, index, expectedId);
+    ext_007284D0(getStream(self));
+    ext_007283B0(getStream(self));
+}
+
+static void writeMatchingTransformsSection(void* self, const char* name, void* obj, uint32_t filterId, int32_t expectedId) {
+    ext_007275F0(getStream(self), name);
+    ext_00728410(getStream(self));
+    ext_007773F0(self, obj, filterId, expectedId);
+    ext_007284D0(getStream(self));
+    ext_007283B0(getStream(self));
+}
+
+extern void __thiscall fn_00776ED0(void* self, void* arg1, void* arg2) {
+    void* obj = ext_006BC440(arg1, arg2);
+    int32_t expectedId = ext_006B99C0(arg1);
+
+    writeIntField(self, mem_00AAD69C, 1);
+    writeIntField(self, mem_00AAD690, 0);
+    writeIntField(self, mem_00AAD684, 0);
+
+    struct TransformEntrySpec {
+        const char* name;
+        int32_t index;
+    };
+    static const TransformEntrySpec kTransformEntries[] = {
+        { mem_00AAD64C, 0x43 },
+        { mem_00AAD640, 0x44 },
+        { mem_00AAD634, 0x45 },
+        { mem_00AAD624, 0x58 },
+        { mem_00AAD614, 0x59 },
+    };
+    for (const auto& spec : kTransformEntries) {
+        writeTransformSection(self, spec.name, obj, spec.index, expectedId);
+    }
+
+    struct MatchingSectionSpec {
+        const char* name;
+        uint32_t filterId;
+    };
+    static const MatchingSectionSpec kMatchingSections[] = {
+        { mem_00AAD60C, 0x0 },
+        { mem_00AAD600, 0x1 },
+        { mem_00AAD5F8, 0x2 },
+        { mem_00AAD5F0, 0x9 },
+        { mem_00AAD5E8, 0x3 },
+        { mem_00AAD5E0, 0x4 },
+        { mem_00AAD5D4, 0x5 },
+        { mem_00AAD5C8, 0x6 },
+        { mem_00AAD5BC, 0xA },
+        { mem_00AAD5B0, 0xB },
+        { mem_00AAD5A8, 0x7 },
+    };
+    for (const auto& spec : kMatchingSections) {
+        writeMatchingTransformsSection(self, spec.name, obj, spec.filterId, expectedId);
+    }
+}
+} // namespace lift_00776ED0
