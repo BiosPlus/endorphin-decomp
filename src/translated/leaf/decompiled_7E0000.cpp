@@ -1738,3 +1738,120 @@ bool fn_007ED130(void* eax, float* outP, void* D, float a3, float a4, float a5) 
     return false;
 }
 } // namespace lift_007ED130
+
+// [0x007EF3A0] sub_007EF3A0 (841 bytes)
+namespace lift_007EF3A0 {
+// Known callee 0x007C7000: sub_007C7000_derefDwordAt44Thunk (Adjusts the first argument by +0x44 and tail-forwards to derefDword (ext_007D5AE0), returning the dword read from that address.)
+extern void* ext_007C7000(void* self);
+// Known callee 0x007C6F70: GetField_0x44Thunk (Tail-calls getField_0x04 with arg0 + 0x44, returning the 32-bit value at object offset +0x48.)
+extern void* ext_007C6F70(void* arg0);
+// Known callee 0x007CB970: readFloatAt10 (Returns the float stored at offset 0x10 of the object passed as the first argument.)
+extern float ext_007CB970(void* self);
+// Known callee 0x007EC6E0: reciprocalOrZero_007EC6E0 (Returns 1/x for x with |x| > FLT_MIN (0x00800000), otherwise 0.0f (also for NaN).)
+extern float ext_007EC6E0(float x);
+extern int mem_0094CE80;   // .rdata u32 0x358637BD (~1e-6f)
+extern int mem_0099EC8C;   // .rdata u32 0x00800000 (FLT_MIN)
+
+// @name Unknown::raySphereClosestHit_007EF3A0
+// @summary Ray/sphere test along segment B->C against a sphere centred at Q+0x30 (radius from readFloatAt10); writes hit data to O and returns 1 on hit, 0 otherwise.
+// @field Unknown +0x04 float field_0x04 (O[1]: hit x, or B.x when inside sphere)
+// @field Unknown +0x08 float field_0x08 (O[2]: hit y, or B.y when inside sphere)
+// @field Unknown +0x0c float field_0x0c (O[3]: hit z, or B.z when inside sphere)
+// @field Unknown +0x10 float field_0x10 (O[4]: normalised (hit - center).x / radius)
+// @field Unknown +0x14 float field_0x14 (O[5]: normalised (hit - center).y / radius)
+// @field Unknown +0x18 float field_0x18 (O[6]: normalised (hit - center).z / radius)
+// @field Unknown +0x1c float field_0x1c (O[7]: hit distance along segment, 0 when inside)
+// @field Unknown +0x30 float field_0x30 (sphere centre x, read via Q)
+// @field Unknown +0x34 float field_0x34 (sphere centre y, read via Q)
+// @field Unknown +0x38 float field_0x38 (sphere centre z, read via Q)
+int fn_007EF3A0(void* a, const float* B, const float* C, float* O) {
+    const float kEpsLen = std::bit_cast<float>(mem_0094CE80);
+    const float kMinNormal = std::bit_cast<float>(mem_0099EC8C);
+
+    void* P = ext_007C7000(a);
+    char* Q = static_cast<char*>(ext_007C6F70(a));
+
+    const float s = ext_007CB970(P);                                  // radius
+    const float px = *reinterpret_cast<float*>(Q + 0x30);             // sphere centre
+    const float py = *reinterpret_cast<float*>(Q + 0x34);
+    const float pz = *reinterpret_cast<float*>(Q + 0x38);
+    const float r2 = s * s;
+
+    // d = C - B (segment direction, unnormalised)
+    const float dx = C[0] - B[0];
+    const float dy = C[1] - B[1];
+    const float dz = C[2] - B[2];
+    const float d2 = static_cast<float>(static_cast<double>(dx) * dx +
+                                        static_cast<double>(dy) * dy +
+                                        static_cast<double>(dz) * dz);
+    const float len = static_cast<float>(std::sqrt(static_cast<double>(d2)));
+    if (len < kEpsLen) {
+        return 0;
+    }
+
+    // e = centre - B, ee = |e|^2
+    const float ex = static_cast<float>(static_cast<double>(px) - B[0]);
+    const float ey = static_cast<float>(static_cast<double>(py) - B[1]);
+    const float ez = static_cast<float>(static_cast<double>(pz) - B[2]);
+    const float ee = static_cast<float>(static_cast<double>(ex) * ex +
+                                        static_cast<double>(ey) * ey +
+                                        static_cast<double>(ez) * ez);
+
+    if (r2 > ee) {
+        // B is already inside the sphere.
+        O[1] = B[0];
+        O[2] = B[1];
+        O[3] = B[2];
+        O[7] = 0.0f;
+        return 1;
+    }
+
+    // Unit direction n = d / |d| (zero when |len| <= FLT_MIN).
+    const float inv = (std::fabs(len) > kMinNormal)
+                          ? static_cast<float>(1.0 / static_cast<double>(len))
+                          : 0.0f;
+    const float nx = static_cast<float>(static_cast<double>(dx) * inv);
+    const float ny = static_cast<float>(static_cast<double>(dy) * inv);
+    const float nz = static_cast<float>(static_cast<double>(dz) * inv);
+
+    // D = dot(n, e): signed projection of centre onto the ray.
+    const float D = static_cast<float>(static_cast<double>(nx) * ex +
+                                       static_cast<double>(ny) * ey +
+                                       static_cast<double>(nz) * ez);
+    if (D < 0.0f && ee > r2) {
+        return 0;
+    }
+
+    const float D2s = static_cast<float>(static_cast<double>(D) * D);
+    const float h2 = static_cast<float>(static_cast<double>(r2) - D2s);
+    if (h2 > D) {
+        return 0;
+    }
+
+    const float t1 = static_cast<float>(static_cast<double>(D) - h2);
+    const float q1 = static_cast<float>(std::sqrt(static_cast<double>(t1)));
+    const float tn = static_cast<float>(static_cast<double>(D) - q1);
+    if (len < tn) {
+        return 0;
+    }
+
+    // Hit point z = B + n * tn.
+    const float wx = static_cast<float>(static_cast<double>(nx) * tn);
+    const float wy = static_cast<float>(static_cast<double>(ny) * tn);
+    const float wz = static_cast<float>(static_cast<double>(nz) * tn);
+    const float zx = static_cast<float>(static_cast<double>(wx) + B[0]);
+    const float zy = static_cast<float>(static_cast<double>(wy) + B[1]);
+    const float zz = static_cast<float>(static_cast<double>(wz) + B[2]);
+
+    const float R = ext_007EC6E0(s);   // 1 / radius (or 0)
+
+    O[1] = zx;
+    O[2] = zy;
+    O[3] = zz;
+    O[4] = static_cast<float>((static_cast<double>(zx) - px) * R);
+    O[5] = static_cast<float>((static_cast<double>(zy) - py) * R);
+    O[6] = static_cast<float>((static_cast<double>(zz) - pz) * R);
+    O[7] = tn;
+    return 1;
+}
+} // namespace lift_007EF3A0
