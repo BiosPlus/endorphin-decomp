@@ -8237,3 +8237,126 @@ void __thiscall fn_00788F40(void* self, const char* dirPath) {
     mem_00924174(wDirToRemove);
 }
 } // namespace lift_00788F40
+
+// [0x0078B450]
+namespace lift_0078B450 {
+// @name Twofish_blockEncrypt
+// @summary Encrypts data using Twofish in ECB, CBC, or 1-bit CFB mode.
+// @field TwofishCipher +0x00 uint8_t mode
+// @field TwofishCipher +0x01 uint8_t[16] cfbShiftReg
+// @field TwofishCipher +0x14 uint32_t magic
+// @field TwofishCipher +0x18 uint32_t[4] iv32
+// @field TwofishKey +0x04 int32_t keySizeFlag
+// @field TwofishKey +0x4C uint32_t magic
+// @field TwofishKey +0x50 int32_t numRounds
+// @field TwofishKey +0x74 uint8_t[16] sboxKeys
+// @field TwofishKey +0x84 uint32_t[4] inputWhitening
+// @field TwofishKey +0x94 uint32_t[4] outputWhitening
+// @field TwofishKey +0xA4 uint32_t[32] roundSubkeys
+
+extern int32_t __cdecl ext_0078B450(uint8_t* cipher, uint8_t* key, const uint8_t* input, int32_t inputLen, uint8_t* outBuffer);
+extern uint32_t __cdecl ext_0078AC90(uint32_t a1, const uint8_t* a2, int32_t a3);
+
+static inline uint32_t rotl32(uint32_t x, int n) {
+    return (x << n) | (x >> (32 - n));
+}
+
+static inline uint32_t rotr32(uint32_t x, int n) {
+    return (x >> n) | (x << (32 - n));
+}
+
+int32_t __cdecl sub_0078B450(uint8_t* cipher, uint8_t* key, const uint8_t* input, int32_t inputLen, uint8_t* outBuffer) {
+    if (!cipher || lift_field<uint32_t>(cipher, 0x14) != 0x48534946u) {
+        return -5;
+    }
+
+    int32_t rounds = lift_field<int32_t>(key, 0x50);
+    if (!key || lift_field<uint32_t>(key, 0x4C) != 0x48534946u || rounds < 2 || rounds > 16 || (rounds & 1) != 0) {
+        return -3;
+    }
+
+    uint8_t mode = cipher[0];
+    if (mode != 3 && (inputLen % 128) != 0) {
+        return -6;
+    }
+
+    if (mode == 3) {
+        cipher[0] = 1;
+        if (inputLen > 0) {
+            uint8_t outBlock[16];
+            for (int32_t i = 0; i < inputLen; ++i) {
+                ext_0078B450(cipher, key, cipher + 1, 128, outBlock);
+                int32_t byteIdx = i / 8;
+                int32_t bitIdx = i & 7;
+                uint8_t mask = static_cast<uint8_t>(0x80 >> bitIdx);
+                uint8_t bit = static_cast<uint8_t>(((outBlock[0] & 0x80) >> bitIdx) ^ (input[byteIdx] & mask));
+                outBuffer[byteIdx] = static_cast<uint8_t>((outBuffer[byteIdx] & static_cast<uint8_t>(~mask)) | bit);
+
+                uint8_t carry = static_cast<uint8_t>(bit >> (7 - bitIdx));
+                for (int32_t j = 16; j >= 1; --j) {
+                    uint8_t b = cipher[j];
+                    cipher[j] = static_cast<uint8_t>((b << 1) ^ carry);
+                    carry = static_cast<uint8_t>(b >> 7);
+                }
+            }
+        }
+        cipher[0] = 3;
+        return inputLen;
+    }
+
+    if (inputLen <= 0) {
+        return inputLen;
+    }
+
+    uint32_t numBlocks = static_cast<uint32_t>(inputLen + 127) >> 7;
+    const uint32_t* in32 = reinterpret_cast<const uint32_t*>(input);
+    uint32_t* out32 = reinterpret_cast<uint32_t*>(outBuffer);
+
+    for (uint32_t b = 0; b < numBlocks; ++b) {
+        uint32_t block[4];
+        for (int32_t k = 0; k < 4; ++k) {
+            uint32_t val = in32[k] ^ lift_field<uint32_t>(key, 0x84 + k * 4);
+            if (cipher[0] == 2) {
+                val ^= lift_field<uint32_t>(cipher, 0x18 + k * 4);
+            }
+            block[k] = val;
+        }
+
+        const uint8_t* sboxKeys = key + 0x74;
+        int32_t keySizeFlag = lift_field<int32_t>(key, 0x04);
+        for (int32_t r = 0; r < rounds; ++r) {
+            uint32_t t0 = ext_0078AC90(block[0], sboxKeys, keySizeFlag);
+            uint32_t t1 = ext_0078AC90(rotl32(block[1], 8), sboxKeys, keySizeFlag);
+            uint32_t k0 = lift_field<uint32_t>(key, 0xA4 + r * 8);
+            uint32_t k1 = lift_field<uint32_t>(key, 0xA8 + r * 8);
+
+            uint32_t new2 = rotr32(block[2] ^ (k0 + t1 + t0), 1);
+            uint32_t new3 = rotl32(block[3], 1) ^ (k1 + 2u * t1 + t0);
+            block[2] = new2;
+            block[3] = new3;
+
+            if (r < rounds - 1) {
+                uint32_t tmp0 = block[0];
+                uint32_t tmp1 = block[1];
+                block[0] = block[2];
+                block[1] = block[3];
+                block[2] = tmp0;
+                block[3] = tmp1;
+            }
+        }
+
+        for (int32_t k = 0; k < 4; ++k) {
+            uint32_t outWord = block[k] ^ lift_field<uint32_t>(key, 0x94 + k * 4);
+            out32[k] = outWord;
+            if (cipher[0] == 2) {
+                lift_field<uint32_t>(cipher, 0x18 + k * 4) = outWord;
+            }
+        }
+
+        in32 += 4;
+        out32 += 4;
+    }
+
+    return inputLen;
+}
+} // namespace lift_0078B450
