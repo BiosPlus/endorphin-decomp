@@ -6813,3 +6813,42 @@ extern uint8_t __thiscall fn_00723920(void* self) {
     return 1;
 }
 } // namespace lift_00723920
+
+// [0x00723B30]
+namespace lift_00723B30 {
+// Known callee 0x00723920: Unknown::finalizeIfReady_00723920
+// __thiscall, no stack args, returns uint8_t.
+extern uint8_t ext_00723920(void* self);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
+// Cdecl, one stack argument (size). Returns heap pointer.
+extern void* ext_006A5C62(uint32_t size);
+// Known callee 0x00789260: ConstructRecord4
+// Constructor-style init: stores four args at +0x04..+0x10, zeroes +0x14, sets vtable; returns self.
+extern void* ext_00789260(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint8_t a4);
+
+// @name Unknown::initChildRecord_00723B30
+// @class Unknown
+// @summary Finalizes the child at this+0x10 when ready, allocates a 0x18-byte record and constructs it into this+0x0c/+0x10, then clears the flag at this+0xf48.
+// @field Unknown +0x0c void* field_0x0c
+// @field Unknown +0x10 void* field_0x10
+// @field Unknown +0xf48 uint8_t field_0xf48
+void fn_00723B30(void* self) {
+    uint8_t* obj = static_cast<uint8_t*>(self);
+
+    // Finalize the child if it reports ready (result is not used by this routine).
+    ext_00723920(self);
+
+    // Allocate a 0x18-byte record.
+    void* block = ext_006A5C62(0x18);
+
+    void* result = nullptr;
+    if (block != nullptr) {
+        // Construct the record with args (0, 0, 0, 1).
+        result = ext_00789260(block, 0, 0, 0, 1);
+    }
+
+    *reinterpret_cast<void**>(obj + 0x0c) = result;
+    *reinterpret_cast<void**>(obj + 0x10) = result;
+    obj[0xf48] = 0;
+}
+} // namespace lift_00723B30
