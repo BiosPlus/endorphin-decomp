@@ -8145,3 +8145,23 @@ void fn_00469800(void* self, const char* path) {
     reinterpret_cast<void (*)(void*)>(vt[1])(sub);
 }
 } // namespace lift_00469800
+
+// [0x00461470] sub_00461470 (35 bytes)
+namespace lift_00461470 {
+// Known callee 0x004611F0: Unknown::refreshListBoxes_004611F0 (Clears the pending-refresh flag, resets two list boxes, refills them from ext_006663F0 and ext_006664B0 string collections, then destroys the temporary string vectors.)
+extern void ext_004611F0(void* self);
+// Known callee 0x006A5ECC: thunk_MFC80_ord_501 (IAT jump thunk forwarding to MFC80!ord_501.) Called thiscall with a stack argument.
+extern void ext_006A5ECC(void* self, void* arg);
+// Known callee 0x006A5EBA: thunk_MFC80_ord_709 (IAT jump thunk forwarding to MFC80!ord_709.) Called thiscall with no stack argument.
+extern void ext_006A5EBA(void* self);
+
+// @name Unknown::refreshListBoxesAndRelease_00461470
+// @class Unknown
+// @summary Calls the list-box refresh routine on self, then runs two MFC80 thunks on an 0x54-byte local scratch object.
+void fn_00461470(void* self) {
+    unsigned char scratch[0x54];
+    ext_004611F0(self);
+    ext_006A5ECC(scratch, self);
+    ext_006A5EBA(scratch);
+}
+} // namespace lift_00461470
