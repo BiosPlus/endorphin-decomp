@@ -9842,3 +9842,166 @@ uint8_t __thiscall fn_00469200(void* self, void* arg0) {
     return 1;
 }
 } // namespace lift_00469200
+
+// [0x0046BB30]
+namespace lift_0046BB30 {
+typedef void* (__thiscall* msvcp_string_ctor_cstr_t)(void* self, const char* s);
+typedef void (__thiscall* msvcp_string_dtor_t)(void* self);
+typedef const char* (__thiscall* msvcp_string_c_str_t)(void* self);
+
+typedef void (__thiscall* vfn_ptr_t)(void* self, void* arg);
+typedef void* (__thiscall* vfn_ret_ptr_t)(void* self);
+typedef void (__thiscall* vfn_release_t)(void* self, int32_t flags);
+typedef void (__thiscall* vfn_cstr_int_t)(void* self, const char* s, int32_t flags);
+
+void __thiscall ext_00472350(void* self);
+void __thiscall ext_0046F830(void* self);
+void __thiscall ext_00469040(void* self);
+void __thiscall ext_00469530(void* self, uint32_t index, int32_t arg);
+void __thiscall ext_00666120(void* self);
+void __thiscall ext_00472540(void* self);
+void __thiscall ext_00679E10(void* self);
+void __thiscall ext_0059A8D0(void* self, void* str, void* arg);
+void __thiscall ext_00675D60(void* self);
+void* __cdecl ext_00594000(void);
+void* __cdecl ext_006690D0(void);
+uint32_t __thiscall ext_00669A90(void* self, void* a1, void* a2, void* a3);
+void __thiscall ext_00472420(void* self);
+void __thiscall ext_005A6300(void* self, const void* target);
+void __thiscall ext_004543F0(void* self, void* arg);
+void* __cdecl ext_006A5C62(uint32_t size);
+void* __thiscall ext_004B0D50(void* self, void* arg0);
+int32_t __thiscall ext_00669AD0(void* self, void* arg1, void* arg2, void* arg3);
+void __thiscall ext_0046F810(void* self);
+uint8_t __thiscall ext_004690C0(void* self);
+
+extern msvcp_string_ctor_cstr_t mem_00924FE4;
+extern msvcp_string_dtor_t mem_00924FF4;
+extern msvcp_string_c_str_t mem_00924FF0;
+extern const char* mem_00A9EE88;
+extern const char* mem_00A9F1BC;
+extern uint32_t mem_00B37F40;
+
+// @name Unknown::resetAndStartSession_0046BB30
+// @class Unknown
+// @summary Resets sub-objects and timers, clears/updates session state and configuration strings, initializes or updates the controller at +0x1c, and starts the worker thread.
+// @field Unknown +0x0c uint8_t field_0x0c
+// @field Unknown +0x11 uint8_t field_0x11
+// @field Unknown +0x14 void* field_0x14
+// @field Unknown +0x18 void* field_0x18
+// @field Unknown +0x1c void* field_0x1c
+// @field Unknown +0x24 uint32_t field_0x24
+// @field Unknown +0x28 void* field_0x28
+// @field Unknown +0x2c void* field_0x2c
+// @field Unknown +0x34 void* field_0x34
+// @field Unknown +0x38 void* field_0x38
+void __thiscall fn_0046BB30(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    uint8_t str1[32];
+    uint8_t str2[32];
+    uint8_t str3[32];
+    uint8_t strA[32];
+    uint8_t strB[32];
+    uint8_t strC[32];
+
+    lift_field<uint8_t>(base, 0x11) = 0;
+
+    ext_00472350(lift_field<void*>(base, 0x14));
+    ext_0046F830(lift_field<void*>(base, 0x14));
+    ext_00469040(self);
+    ext_00469530(self, 2, 0);
+    ext_00666120(lift_field<void*>(base, 0x38));
+    ext_00472540(lift_field<void*>(base, 0x14));
+    ext_00679E10(lift_field<void*>(base, 0x34));
+
+    void* f28 = lift_field<void*>(base, 0x28);
+    void* arg_edi = f28 ? (static_cast<uint8_t*>(f28) + 0x10) : nullptr;
+
+    mem_00924FE4(str1, reinterpret_cast<const char*>(0x0093A708));
+    uint8_t* f14 = lift_field<uint8_t*>(base, 0x14);
+    ext_0059A8D0(lift_field<void*>(f14, 0xcc), str1, arg_edi);
+    mem_00924FF4(str1);
+
+    uint8_t* f2c = lift_field<uint8_t*>(base, 0x2c);
+    ext_00675D60(lift_field<void*>(f2c, 0x8));
+
+    uint8_t* g_obj = static_cast<uint8_t*>(ext_00594000());
+    uint8_t* ebp = lift_field<uint8_t*>(g_obj, 0x26c);
+    lift_field<uint32_t>(ebp, 0x514) = lift_field<uint32_t>(base, 0x24);
+
+    void* st_obj = ext_006690D0();
+    mem_00924FE4(str2, reinterpret_cast<const char*>(0x00928B5D));
+    mem_00924FE4(str1, mem_00A9EE88);
+    ext_00669A90(st_obj, str3, str1, str2);
+    mem_00924FF4(str1);
+    mem_00924FF4(str2);
+
+    void* f14_obj = lift_field<void*>(base, 0x14);
+    void** f14_vtable = *reinterpret_cast<void***>(f14_obj);
+    reinterpret_cast<vfn_ptr_t>(f14_vtable[0x1c / 4])(f14_obj, str3);
+
+    ext_00472420(lift_field<void*>(base, 0x14));
+
+    f14 = lift_field<uint8_t*>(base, 0x14);
+    void* f14_30 = lift_field<void*>(f14, 0x30);
+    if (f14_30 != nullptr) {
+        void** f30_vtable = *reinterpret_cast<void***>(f14_30);
+        void* obj = reinterpret_cast<vfn_ret_ptr_t>(f30_vtable[0xb4 / 4])(f14_30);
+        if (obj != nullptr) {
+            uint8_t* obj_bytes = static_cast<uint8_t*>(obj);
+            void* tmp_ptr = obj_bytes + 0x4;
+            uint8_t* f18 = lift_field<uint8_t*>(base, 0x18);
+            ext_005A6300(f18 + 0x10, &tmp_ptr);
+
+            uint8_t* g_obj2 = static_cast<uint8_t*>(ext_00594000());
+            uint8_t* p26c = lift_field<uint8_t*>(g_obj2, 0x26c);
+            ext_004543F0(lift_field<void*>(p26c, 0x58), obj_bytes + 0x8);
+        }
+
+        uint8_t* g_obj3 = static_cast<uint8_t*>(ext_00594000());
+        uint8_t* vec_ptr = g_obj3 + 0x238;
+        void* f1c = lift_field<void*>(base, 0x1c);
+        if (f1c == nullptr) {
+            void* mem = ext_006A5C62(0x14);
+            void* new_obj = mem ? ext_004B0D50(mem, vec_ptr) : nullptr;
+            void* old_f1c = lift_field<void*>(base, 0x1c);
+            if (new_obj != old_f1c && old_f1c != nullptr) {
+                void** old_vt = *reinterpret_cast<void***>(old_f1c);
+                reinterpret_cast<vfn_release_t>(old_vt[0])(old_f1c, 1);
+            }
+            lift_field<void*>(base, 0x1c) = new_obj;
+
+            mem_00924FE4(strA, reinterpret_cast<const char*>(0x0093A588));
+            mem_00924FE4(strB, mem_00A9F1BC);
+            void* st_obj2 = ext_006690D0();
+            int32_t res = ext_00669AD0(st_obj2, strC, strB, strA);
+            const char* cstr = mem_00924FF0(reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(res))));
+            void** new_vt = *reinterpret_cast<void***>(new_obj);
+            reinterpret_cast<vfn_cstr_int_t>(new_vt[0x20 / 4])(new_obj, cstr, 0);
+
+            mem_00924FF4(strC);
+            mem_00924FF4(strB);
+            mem_00924FF4(strA);
+        } else {
+            lift_field<void*>(static_cast<uint8_t*>(f1c), 0x4) = vec_ptr;
+        }
+
+        uint32_t begin = lift_field<uint32_t>(vec_ptr, 0x4);
+        uint32_t count = begin ? static_cast<uint32_t>(static_cast<int32_t>(lift_field<uint32_t>(vec_ptr, 0x8) - begin) >> 2) : 0;
+        mem_00B37F40 = count;
+    }
+
+    lift_field<uint32_t>(ebp, 0x558) = 0;
+    ext_00469530(self, 1, 0);
+    ext_0046F810(lift_field<void*>(base, 0x14));
+    if (ext_004690C0(self) != 0) {
+        void* tmp_ptr = base + 0xc;
+        uint8_t* g_obj4 = static_cast<uint8_t*>(ext_00594000());
+        uint8_t* p270 = lift_field<uint8_t*>(g_obj4, 0x270);
+        uint8_t* p140 = lift_field<uint8_t*>(p270, 0x140);
+        ext_005A6300(p140 + 0x30, &tmp_ptr);
+    }
+
+    mem_00924FF4(str3);
+}
+} // namespace lift_0046BB30
