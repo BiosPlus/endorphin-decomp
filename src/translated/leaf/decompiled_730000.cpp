@@ -3748,3 +3748,42 @@ void __thiscall fn_00732840(void* self, void* arg1) {
     ext_006D2160(arr1);
 }
 } // namespace lift_00732840
+
+// [0x007327E0] sub_007327E0 (96 bytes)
+namespace lift_007327E0 {
+// Known callee 0x00726770: selectAndClearSubobjectField (Looks up a key in the subobject at +0x250, sets its index, and clears offset +0x1C of its indexed entry.)
+extern bool ext_00726770(void* self, uint32_t key);
+// Known callee 0x00726860: Unknown::refreshSubobject_00726860 (Looks up the entry for the +0x250 subobject; if valid and in range, replaces the subobject with a new child and dispatches it, otherwise assigns the fallback string at +0xEF0 and returns false.)
+extern bool ext_00726860(void* self);
+// Known callee 0x00732840: Unknown::applyConfigMappings (Loads config entries from +0xAC, matches them against named child objects in arg1, applies properties, and cleans up unmatched entries.)
+extern void ext_00732840(void* self, void* arg1);
+// Known callee 0x007268D0: Unknown::replaceChildSlot_007268D0 (If the +0x250 slot holds an object, query its replacement via ext_006CD320; if one is returned, store it in the slot and release the previous object via ext_0078ABA0.)
+extern void ext_007268D0(void* self);
+// Known callee 0x00726840: sub_00726840 (32B)
+extern void ext_00726840(void* self);
+// Rdata string "GoboManager" at 0x00AAD51C
+extern int mem_00AAD51C;
+
+// Returns this->field_0xAC + 4 (32-bit guest pointer arithmetic, ecx = [esi+0xAC] + 4).
+static inline void* subobject_plus4(void* self) {
+    uint32_t p = lift_field<uint32_t>(self, 0xAC) + 4u;
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(p));
+}
+
+// @name Unknown::applyGoboManagerChild_007327E0
+// @class Unknown
+// @summary Looks up the "GoboManager" key in the subobject at +0xAC; if found and refreshed, applies config mappings from arg, then runs the slot-replace call, and always runs the cleanup call on the subobject.
+// @field Unknown +0xAC uint32_t field_0xAC
+void fn_007327E0(void* self, void* arg) {
+    uint32_t key = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AAD51C));
+    if (!ext_00726770(subobject_plus4(self), key)) {
+        ext_00726840(subobject_plus4(self));
+        return;
+    }
+    if (ext_00726860(subobject_plus4(self))) {
+        ext_00732840(self, arg);
+        ext_007268D0(subobject_plus4(self));
+    }
+    ext_00726840(subobject_plus4(self));
+}
+} // namespace lift_007327E0
