@@ -7439,3 +7439,109 @@ void __thiscall fn_00452E20(void* self) {
     ext_00452830(self);
 }
 } // namespace lift_00452E20
+
+// [0x004502E0]
+namespace lift_004502E0 {
+// Known callees
+extern uint8_t __thiscall ext_004943B0(void* self);
+extern int ext_006A5E60(const char* text, uint32_t type, uint32_t help_id);
+extern void* ext_006639E0(void* out, const char* path);
+extern void* __thiscall ext_0044DAE0(void* self, void* out);
+extern void* __thiscall ext_00450220(void* self, void* out);
+extern void* __thiscall ext_0044DBF0(void* self, void* out, int index);
+extern void __thiscall ext_00495490(void* self, void* key1, void* key2);
+
+// MSVCP80 std::string imports (IAT slots)
+extern void (__thiscall *mem_00924FE4)(void* self, const char* cstr);
+extern void (__thiscall *mem_00924FE0)(void* self, const void* other);
+extern const char* (__thiscall *mem_00924FF0)(const void* self);
+extern void (__thiscall *mem_00924FF4)(void* self);
+extern void* (__thiscall *mem_00924FDC)(void* self, const void* rhs);
+extern void* (*mem_00924FCC)(void* out, const char* lhs, const void* rhs);
+extern void* (*mem_00924ECC)(void* out, const void* lhs, const char* rhs);
+extern void* (*mem_00924FD0)(void* out, const void* lhs, const void* rhs);
+
+// USER32 SendMessageA
+extern int (__stdcall *mem_00925694)(void* hwnd, uint32_t msg, uintptr_t wparam, intptr_t lparam);
+
+// .rdata string constants
+extern const char mem_009359B0[];
+extern const char mem_00935970[];
+extern const char mem_0093596C[];
+extern const char mem_00935948[];
+extern const char mem_00935934[];
+
+// @name Unknown::saveSelectedRigGroups_004502E0
+// @class Unknown
+// @summary Validates the character file, prompts for confirmation with the target filename and selected rig group(s), and saves each selected listbox entry.
+// @field Unknown +0x74 void* field_0x74
+// @field Unknown +0x78 uint8_t field_0x78
+// @field Unknown +0x768 void* field_0x768
+void __thiscall fn_004502E0(void* self) {
+    void* obj = lift_field<void*>(self, 0x74);
+    if (!obj) {
+        return;
+    }
+
+    if (!ext_004943B0(static_cast<uint8_t*>(self) + 0x78)) {
+        alignas(8) uint8_t err_str[0x1C];
+        mem_00924FE4(err_str, mem_009359B0);
+        ext_006A5E60(mem_00924FF0(err_str), 0, 0);
+        mem_00924FF4(err_str);
+        return;
+    }
+
+    alignas(8) uint8_t str_path[0x1C];
+    alignas(8) uint8_t str_filename[0x1C];
+    alignas(8) uint8_t str_combo[0x1C];
+    alignas(8) uint8_t str_prompt[0x1C];
+
+    mem_00924FE0(str_path, static_cast<uint8_t*>(obj) + 0x490);
+    ext_006639E0(str_filename, mem_00924FF0(str_path));
+    ext_0044DAE0(self, str_combo);
+
+    alignas(8) uint8_t str_tmp[0x1C];
+    mem_00924FCC(str_tmp, mem_00935970, str_filename);
+    mem_00924ECC(str_prompt, str_tmp, mem_0093596C);
+    mem_00924FF4(str_tmp);
+
+    if (mem_00925694(lift_field<void*>(self, 0x768), 0x190, 0, 0) == 1) {
+        alignas(8) uint8_t str_sel[0x1C];
+        alignas(8) uint8_t str_t1[0x1C];
+        alignas(8) uint8_t str_t2[0x1C];
+        alignas(8) uint8_t str_t3[0x1C];
+        alignas(8) uint8_t str_t4[0x1C];
+
+        ext_00450220(self, str_sel);
+        mem_00924FCC(str_t1, mem_00935948, str_sel);
+        mem_00924ECC(str_t2, str_t1, mem_00935934);
+        mem_00924FD0(str_t3, str_t2, str_filename);
+        mem_00924ECC(str_t4, str_t3, mem_0093596C);
+        mem_00924FDC(str_prompt, str_t4);
+
+        mem_00924FF4(str_t4);
+        mem_00924FF4(str_t3);
+        mem_00924FF4(str_t2);
+        mem_00924FF4(str_t1);
+        mem_00924FF4(str_sel);
+    }
+
+    if (ext_006A5E60(mem_00924FF0(str_prompt), 1, 0) == 1) {
+        int count = mem_00925694(lift_field<void*>(self, 0x768), 0x18B, 0, 0);
+        for (int i = 0; i < count; ++i) {
+            if (mem_00925694(lift_field<void*>(self, 0x768), 0x187, static_cast<uintptr_t>(i), 0) != 0) {
+                alignas(8) uint8_t str_item[0x1C];
+                ext_0044DBF0(self, str_item, i);
+                ext_00495490(static_cast<uint8_t*>(self) + 0x78, str_combo, str_item);
+                mem_00924FF4(str_item);
+            }
+            count = mem_00925694(lift_field<void*>(self, 0x768), 0x18B, 0, 0);
+        }
+    }
+
+    mem_00924FF4(str_prompt);
+    mem_00924FF4(str_combo);
+    mem_00924FF4(str_filename);
+    mem_00924FF4(str_path);
+}
+} // namespace lift_004502E0
