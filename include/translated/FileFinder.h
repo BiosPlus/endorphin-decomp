@@ -8,7 +8,10 @@
 // Recovered field layout for FileFinder:
 namespace lifted_layout {
 struct FileFinder_Fields {
-    // +0x0   void*                    hFind  (evidence: 0x00788DF0)
-    // +0x4   uint8_t                  find_data  (evidence: 0x00788DF0)
+    // +0x0   void*                    hFind  (evidence: 0x00788DF0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 handle  (evidence: 0x00788D20) // CONFLICT: multiple definitions at +0x0
+    // +0x4   uint8_t                  find_data  (evidence: 0x00788DF0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t                  find_data[0x650]  (evidence: 0x00788D20) // CONFLICT: multiple definitions at +0x4
+    // +0x654 uint8_t                  found  (evidence: 0x00788D20)
 };
 } // namespace lifted_layout

@@ -8060,3 +8060,117 @@ uint32_t __cdecl sub_0078AC90(uint32_t a1, const uint8_t* a2, int32_t a3) {
     return eax;
 }
 } // namespace lift_0078AC90
+
+// [0x00788D20]
+namespace lift_00788D20 {
+// @name FileFinder::FindFirst
+// @class FileFinder
+// @summary Converts a UTF-8 path to UTF-16, appends a wildcard if missing, normalizes it, and starts a FindFirstFileW search.
+// @field FileFinder +0x00 uint32_t handle
+// @field FileFinder +0x04 uint8_t find_data[0x650]
+// @field FileFinder +0x654 uint8_t found
+
+
+extern uint32_t (__stdcall *mem_0092416C)(uint32_t);
+extern int32_t (__stdcall *mem_009241FC)(uint32_t, uint32_t, const char*, int32_t, uint16_t*, int32_t);
+extern uint16_t* (__cdecl *mem_00925170)(const uint16_t*, uint16_t);
+extern uint16_t* (__cdecl *mem_00925164)(uint16_t*, const uint16_t*);
+extern uint32_t (__stdcall *mem_00924168)(const uint16_t*, void*);
+extern void __cdecl ext_006A7270();
+extern void __cdecl ext_006FF870(uint16_t* out, const uint16_t* src);
+
+uint8_t __thiscall fn_00788D20(void* self, const char* path) {
+    ext_006A7270();
+    uint16_t wide_path[0x400];
+    uint16_t wide_suffix[0x400];
+    uint8_t found = 0;
+
+    mem_0092416C(1);
+    mem_009241FC(0xFDE9, 0, path, -1, wide_path, 0x400);
+
+    if (mem_00925170(wide_path, 0x2A) == nullptr) {
+        mem_009241FC(0xFDE9, 0, reinterpret_cast<const char*>(0x00AAB938), -1, wide_suffix, 0x400);
+        mem_00925164(wide_path, wide_suffix);
+    }
+
+    ext_006FF870(wide_path, wide_path);
+
+    uint32_t handle = mem_00924168(wide_path, reinterpret_cast<uint8_t*>(self) + 0x4);
+    lift_field<uint32_t>(self, 0x0) = handle;
+    if (handle != 0xFFFFFFFFu) {
+        found = 1;
+    }
+
+    mem_0092416C(0);
+    lift_field<uint8_t>(self, 0x654) = found;
+    return found;
+}
+} // namespace lift_00788D20
+
+// [0x0078B210]
+namespace lift_0078B210 {
+// @name sub_0078B210
+// @summary Initializes key schedule arrays and derives round subkeys using hash_mix_u64 and aes_inv_mix_round.
+// @field KeyState +0x04 int32_t field_0x04
+// @field KeyState +0x50 int32_t field_0x50
+// @field KeyState +0x54 uint32_t field_0x54
+// @field KeyState +0x58 uint32_t field_0x58
+// @field KeyState +0x70 uint32_t field_0x70
+// @field KeyState +0x84 uint32_t field_0x84
+// @field KeyState +0x88 uint32_t field_0x88
+
+
+extern uint32_t ext_0078B180(uint32_t a0, uint32_t a1);
+extern uint32_t ext_0078AC90(uint32_t a1, const uint8_t* a2, int32_t a3);
+
+static inline uint32_t rotl32(uint32_t v, int n) {
+    return (v << n) | (v >> (32 - n));
+}
+
+int32_t __cdecl sub_0078B210(uint8_t* a0) {
+    int32_t key_bits = lift_field<int32_t>(a0, 0x04);
+    int32_t rounds_param = lift_field<int32_t>(a0, 0x50);
+    int32_t edi_val = rounds_param * 2 + 8;
+
+    if ((key_bits % 64) != 0 || key_bits < 0x80 || edi_val > 0x28) {
+        return -3;
+    }
+
+    uint32_t arr0[4] = {};
+    uint32_t arr1[4] = {};
+
+    int32_t num_words = key_bits / 64;
+    if (num_words > 0) {
+        uint8_t* src = a0 + 0x58;
+        uint8_t* dst = a0 + 4 * num_words + 0x70;
+        for (int32_t i = 0; i < num_words; ++i) {
+            uint32_t lo = lift_field<uint32_t>(src, -4);
+            uint32_t hi = lift_field<uint32_t>(src, 0);
+            arr0[i] = lo;
+            arr1[i] = hi;
+            *reinterpret_cast<uint32_t*>(dst) = ext_0078B180(lo, hi);
+            src += 8;
+            dst -= 4;
+        }
+    }
+
+    int32_t half_edi = edi_val / 2;
+    if (half_edi > 0) {
+        uint8_t* out = a0 + 0x88;
+        uint32_t esi_val = 0;
+        for (int32_t i = 0; i < half_edi; ++i) {
+            uint32_t ebx_val = ext_0078AC90(esi_val, reinterpret_cast<const uint8_t*>(arr0), key_bits);
+            uint32_t eax_val = ext_0078AC90(esi_val + 0x01010101u, reinterpret_cast<const uint8_t*>(arr1), key_bits);
+            esi_val += 0x02020202u;
+            eax_val = rotl32(eax_val, 8);
+            uint32_t ecx_val = eax_val + ebx_val;
+            uint32_t edx_val = rotl32(ebx_val + 2u * eax_val, 9);
+            out += 8;
+            lift_field<uint32_t>(out, -0x0c) = ecx_val;
+            lift_field<uint32_t>(out, -0x08) = edx_val;
+        }
+    }
+
+    return 1;
+}
+} // namespace lift_0078B210
