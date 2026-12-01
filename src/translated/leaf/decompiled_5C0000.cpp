@@ -6294,3 +6294,57 @@ void* fn_005CF150(void* self) {
     return self;
 }
 } // namespace lift_005CF150
+
+// [0x005CF210] sub_005CF210 (152 bytes)
+namespace lift_005CF210 {
+// IAT slot (MSVCP80): std::basic_string<char> copy-constructor, __thiscall(this, const string& src).
+extern uint32_t mem_00924FE0;
+
+// Leaf callees (lifted elsewhere).
+void ext_00661980(void* self);
+void* ext_005B5BA0(void* self, const void* other);
+void* ext_005404B0(void* self, const void* src);
+
+namespace {
+using StringCopyCtorFn = void(__thiscall*)(void* self, const void* src);
+} // namespace
+
+// @name Unknown::copyCtor_005CF210
+// @class Unknown
+// @summary Copy-constructs from another Unknown: installs vtables, copy-constructs the string at +0x08, copy-constructs the nested Unknown at +0x24, copies the float at +0x70, copies 14 floats at +0x74, and clears the dword at +0xac.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 std::string field_0x08
+// @field Unknown +0x24 Unknown field_0x24
+// @field Unknown +0x6c uint32_t field_0x6c
+// @field Unknown +0x70 float field_0x70
+// @field Unknown +0x74 float field_0x74[14]
+// @field Unknown +0xac uint32_t field_0xac
+void* fn_005CF210(void* self, const void* other) {
+    const auto copy_string = [](void* dst, const void* from) {
+        reinterpret_cast<StringCopyCtorFn>(static_cast<uintptr_t>(mem_00924FE0))(dst, from);
+    };
+
+    auto* dst = static_cast<uint8_t*>(self);
+    const auto* from = static_cast<const uint8_t*>(other);
+
+    ext_00661980(dst);
+
+    lift_field<uint32_t>(dst, 0x04) = 0x963234u;
+    copy_string(dst + 0x08, from + 0x08);
+
+    lift_field<uint32_t>(dst, 0x00) = 0x965c7cu;
+    lift_field<uint32_t>(dst, 0x04) = 0x965c70u;
+
+    ext_005B5BA0(dst + 0x24, from + 0x24);
+
+    lift_field<float>(dst, 0x70) = lift_field<float>(from, 0x70);
+
+    ext_005404B0(dst + 0x74, from + 0x74);
+
+    lift_field<uint32_t>(dst, 0xac) = 0u;
+    lift_field<uint32_t>(dst, 0x6c) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(dst + 0x04));
+
+    return self;
+}
+} // namespace lift_005CF210
