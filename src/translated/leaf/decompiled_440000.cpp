@@ -8058,3 +8058,126 @@ void fn_0044DD70(void* self) {
     ext_006A61B4(&tmpStr);
 }
 } // namespace lift_0044DD70
+
+// [0x0044D560] sub_0044D560 (730 bytes)
+namespace lift_0044D560 {
+extern void __fastcall ext_006A5FF2(void* self);
+extern void __fastcall ext_00415EF0(void* self);
+extern void __fastcall ext_0040FD00(void* self);
+extern void __fastcall ext_0040EF90(void* self);
+extern void __fastcall ext_006A5F38(void* self);
+extern void __fastcall ext_006A5F2C(void* self);
+extern void __fastcall ext_006A64A2(void* self);
+extern void __fastcall ext_0042EC80(void* self);
+extern void __fastcall ext_006A5EFC(void* self);
+extern void __fastcall ext_00495AB0(void* self);
+extern void __fastcall ext_006A5F6E(void* self);
+
+// @name Unknown::~Unknown
+// @class Unknown
+// @summary Destructor for a large MFC dialog/window object: installs vtable at +0x00, tears down 40 member subobjects, and calls base destructor via MFC80!ord_605.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x78 uint8_t field_0x78
+// @field Unknown +0xAC uint8_t field_0xAC
+// @field Unknown +0x100 uint8_t field_0x100
+// @field Unknown +0x154 uint8_t field_0x154
+// @field Unknown +0x1A8 uint8_t field_0x1A8
+// @field Unknown +0x1FC uint8_t field_0x1FC
+// @field Unknown +0x250 uint8_t field_0x250
+// @field Unknown +0x2A4 uint8_t field_0x2A4
+// @field Unknown +0x2F8 uint8_t field_0x2F8
+// @field Unknown +0x34C uint8_t field_0x34C
+// @field Unknown +0x3A0 uint8_t field_0x3A0
+// @field Unknown +0x3F4 uint8_t field_0x3F4
+// @field Unknown +0x448 uint8_t field_0x448
+// @field Unknown +0x49C uint8_t field_0x49C
+// @field Unknown +0x4F0 uint8_t field_0x4F0
+// @field Unknown +0x544 uint8_t field_0x544
+// @field Unknown +0x598 uint8_t field_0x598
+// @field Unknown +0x5FC uint8_t field_0x5FC
+// @field Unknown +0x660 uint8_t field_0x660
+// @field Unknown +0x6D4 uint8_t field_0x6D4
+// @field Unknown +0x748 uint8_t field_0x748
+// @field Unknown +0x79C uint8_t field_0x79C
+// @field Unknown +0x810 uint8_t field_0x810
+// @field Unknown +0x884 uint8_t field_0x884
+// @field Unknown +0x8F8 uint8_t field_0x8F8
+// @field Unknown +0x96C uint8_t field_0x96C
+// @field Unknown +0x9C0 uint8_t field_0x9C0
+// @field Unknown +0xA14 uint8_t field_0xA14
+// @field Unknown +0xA68 uint8_t field_0xA68
+// @field Unknown +0xABC uint8_t field_0xABC
+// @field Unknown +0xB10 uint8_t field_0xB10
+// @field Unknown +0xB64 uint8_t field_0xB64
+// @field Unknown +0xBB8 uint8_t field_0xBB8
+// @field Unknown +0xC0C uint8_t field_0xC0C
+// @field Unknown +0xC80 uint8_t field_0xC80
+// @field Unknown +0xCF4 uint8_t field_0xCF4
+// @field Unknown +0xD5C uint32_t field_0xD5C
+// @field Unknown +0xD64 uint32_t field_0xD64
+// @field Unknown +0xD6C uint32_t field_0xD6C
+// @field Unknown +0xD74 uint32_t field_0xD74
+void __fastcall fn_0044D560(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+    lift_field<uint32_t>(self, 0x00) = 0x00935644u;
+
+    lift_field<uint32_t>(self, 0xD74) = 0x0092A23Cu;
+    ext_006A5FF2(base + 0xD74);
+
+    lift_field<uint32_t>(self, 0xD6C) = 0x0092A23Cu;
+    ext_006A5FF2(base + 0xD6C);
+
+    lift_field<uint32_t>(self, 0xD64) = 0x0092A23Cu;
+    ext_006A5FF2(base + 0xD64);
+
+    lift_field<uint32_t>(self, 0xD5C) = 0x0092A23Cu;
+    ext_006A5FF2(base + 0xD5C);
+
+    ext_00415EF0(base + 0xCF4);
+    ext_0040FD00(base + 0xC80);
+    ext_0040EF90(base + 0xC0C);
+
+    ext_006A5F38(base + 0xBB8);
+    ext_006A5F38(base + 0xB64);
+    ext_006A5F38(base + 0xB10);
+    ext_006A5F38(base + 0xABC);
+    ext_006A5F38(base + 0xA68);
+    ext_006A5F38(base + 0xA14);
+
+    ext_006A5F2C(base + 0x9C0);
+    ext_006A64A2(base + 0x96C);
+
+    ext_0040EF90(base + 0x8F8);
+    ext_0040EF90(base + 0x884);
+    ext_0040EF90(base + 0x810);
+    ext_0040EF90(base + 0x79C);
+
+    ext_006A64A2(base + 0x748);
+
+    ext_0040EF90(base + 0x6D4);
+    ext_0040EF90(base + 0x660);
+
+    ext_0042EC80(base + 0x5FC);
+    ext_0042EC80(base + 0x598);
+
+    ext_006A5EFC(base + 0x544);
+    ext_006A5EFC(base + 0x4F0);
+    ext_006A5EFC(base + 0x49C);
+    ext_006A5EFC(base + 0x448);
+    ext_006A5EFC(base + 0x3F4);
+    ext_006A5EFC(base + 0x3A0);
+    ext_006A5EFC(base + 0x34C);
+    ext_006A5EFC(base + 0x2F8);
+    ext_006A5EFC(base + 0x2A4);
+    ext_006A5EFC(base + 0x250);
+    ext_006A5EFC(base + 0x1FC);
+    ext_006A5EFC(base + 0x1A8);
+    ext_006A5EFC(base + 0x154);
+    ext_006A5EFC(base + 0x100);
+
+    ext_006A5F2C(base + 0xAC);
+    ext_00495AB0(base + 0x78);
+
+    ext_006A5F6E(self);
+}
+} // namespace lift_0044D560
