@@ -8103,3 +8103,152 @@ uint32_t __thiscall fn_0065E530(void* self, uint32_t arg0) {
     return index;
 }
 } // namespace lift_0065E530
+
+// [0x0065E990]
+namespace lift_0065E990 {
+// @name Unknown::syncNodeVectorFromList_0065E990
+// @class Unknown
+// @summary Resizes the 8-byte vector at node+0x5c (node taken from arg+0xc) to the element count of this's pointer list at +0x54/+0x58, then for each non-null list entry obtains a handle via vtable[0], stores it into the matching vector slot, and releases temporaries.
+// @field Unknown +0x54 void* field_0x54
+// @field Unknown +0x58 void* field_0x58
+
+struct Vec8Val {
+    uint32_t words[2];
+};
+
+struct PairSlot {
+    uint32_t obj;
+    uint32_t value;
+};
+
+extern void ext_004ED7D0(void* self, uint32_t count, Vec8Val val);
+extern PairSlot* ext_004ECB40(const void* self, PairSlot* out);
+extern void* ext_0041CF50(void* self, void* other);
+extern void (*mem_00925134)();
+extern uint32_t mem_00B599BC;
+
+typedef uint32_t (__thiscall* VFn0)(void*);
+typedef void (__thiscall* VFn30)(void*, void*);
+typedef uint32_t* (__thiscall* VFn28)(void*, void*, void*);
+
+void __thiscall fn_0065E990(void* self, void* arg) {
+    uint8_t* thisObj = (uint8_t*)self;
+    uint8_t* argObj = (uint8_t*)arg;
+
+    uint32_t nodeAVal = lift_field<uint32_t>(argObj, 8);
+    if (nodeAVal == 0) {
+        mem_00925134();
+    }
+    uint8_t* nodeA = (uint8_t*)(uintptr_t)nodeAVal;
+    uint32_t nodeBVal = lift_field<uint32_t>(argObj, 0xc);
+    if (nodeBVal == lift_field<uint32_t>(nodeA, 4)) {
+        mem_00925134();
+    }
+    uint8_t* vec = (uint8_t*)(uintptr_t)nodeBVal + 0x5c;
+
+    uint32_t beginThis = lift_field<uint32_t>(thisObj, 0x54);
+    int32_t count = 0;
+    if (beginThis != 0) {
+        count = ((int32_t)lift_field<uint32_t>(thisObj, 0x58) - (int32_t)beginThis) >> 2;
+    }
+
+    Vec8Val fill{};
+    fill.words[0] = 0;
+    fill.words[1] = mem_00B599BC;
+    ext_004ED7D0(vec, (uint32_t)count, fill);
+
+    for (int32_t i = 0; i < count; ++i) {
+        uint32_t beginNow = lift_field<uint32_t>(thisObj, 0x54);
+        if (beginNow == 0) {
+            mem_00925134();
+        }
+        int32_t listSize = ((int32_t)lift_field<uint32_t>(thisObj, 0x58) - (int32_t)beginNow) >> 2;
+        if ((uint32_t)i >= (uint32_t)listSize) {
+            mem_00925134();
+        }
+        uint32_t entryVal = lift_field<uint32_t>((uint8_t*)(uintptr_t)beginNow, (ptrdiff_t)i * 4);
+        if (entryVal == 0) {
+            continue;
+        }
+
+        uint8_t* entry = (uint8_t*)(uintptr_t)entryVal;
+        uint32_t* entryVt = (uint32_t*)(uintptr_t)lift_field<uint32_t>(entry, 0);
+        uint32_t hVal = ((VFn0)(uintptr_t)entryVt[0])(entry);
+        uint8_t* h = (uint8_t*)(uintptr_t)hVal;
+
+        uint32_t slot24 = 0;
+        uint32_t slot28 = 0;
+        uint32_t hField4 = lift_field<uint32_t>(h, 4);
+        if (hField4 != 0) {
+            uint8_t* f4 = (uint8_t*)(uintptr_t)hField4;
+            uint32_t* f4Vt = (uint32_t*)(uintptr_t)lift_field<uint32_t>(f4, 0);
+            VFn28 fn70 = (VFn28)(uintptr_t)f4Vt[28];
+            uint32_t* r = fn70(f4, &slot24, h);
+            slot28 = *r;
+        }
+
+        uint32_t L2C = hField4;
+        if (L2C != 0 && L2C != mem_00B599BC) {
+            PairSlot pair{};
+            PairSlot* out = ext_004ECB40(&L2C, &pair);
+
+            uint32_t vecBegin = lift_field<uint32_t>(vec, 4);
+            if (vecBegin == 0) {
+                mem_00925134();
+            }
+            int32_t vecSize = ((int32_t)lift_field<uint32_t>(vec, 8) - (int32_t)vecBegin) >> 3;
+            if ((uint32_t)i >= (uint32_t)vecSize) {
+                mem_00925134();
+            }
+            uint8_t* elem = (uint8_t*)(uintptr_t)vecBegin + (ptrdiff_t)i * 8;
+            ext_0041CF50(elem, out);
+
+            uint32_t outValue = out->value;
+            if (outValue != 0) {
+                uint8_t* ov = (uint8_t*)(uintptr_t)outValue;
+                uint32_t* ovVt = (uint32_t*)(uintptr_t)lift_field<uint32_t>(ov, 0);
+                VFn30 fn78 = (VFn30)(uintptr_t)ovVt[30];
+                fn78(ov, out);
+            }
+        } else {
+            uint32_t vecBegin = lift_field<uint32_t>(vec, 4);
+            if (vecBegin == 0) {
+                mem_00925134();
+            }
+            int32_t vecSize = ((int32_t)lift_field<uint32_t>(vec, 8) - (int32_t)vecBegin) >> 3;
+            if ((uint32_t)i >= (uint32_t)vecSize) {
+                mem_00925134();
+            }
+            uint8_t* elem = (uint8_t*)(uintptr_t)vecBegin + (ptrdiff_t)i * 8;
+            // Alias guard kept from the original: element slot must not be the local temp.
+            if ((uintptr_t)elem != (uintptr_t)&slot28) {
+                uint32_t oldF4 = lift_field<uint32_t>(elem, 4);
+                if (oldF4 != 0) {
+                    uint8_t* old = (uint8_t*)(uintptr_t)oldF4;
+                    uint32_t* oldVt = (uint32_t*)(uintptr_t)lift_field<uint32_t>(old, 0);
+                    VFn30 fn78 = (VFn30)(uintptr_t)oldVt[30];
+                    fn78(old, elem);
+                }
+                lift_field<uint32_t>(elem, 4) = L2C;
+
+                uint32_t elemF0 = 0;
+                if (L2C != 0) {
+                    uint8_t* l2 = (uint8_t*)(uintptr_t)L2C;
+                    uint32_t* l2Vt = (uint32_t*)(uintptr_t)lift_field<uint32_t>(l2, 0);
+                    VFn28 fn70 = (VFn28)(uintptr_t)l2Vt[28];
+                    uint32_t* r = fn70(l2, &slot28, &slot28);
+                    elemF0 = *r;
+                }
+                lift_field<uint32_t>(elem, 0) = elemF0;
+            }
+        }
+
+        if (L2C != 0) {
+            uint8_t* l2 = (uint8_t*)(uintptr_t)L2C;
+            uint32_t* l2Vt = (uint32_t*)(uintptr_t)lift_field<uint32_t>(l2, 0);
+            VFn30 fn78 = (VFn30)(uintptr_t)l2Vt[30];
+            fn78(l2, &slot28);
+        }
+    }
+}
+} // namespace lift_0065E990
