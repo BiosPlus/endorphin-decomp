@@ -6060,3 +6060,153 @@ void __thiscall fn_006AA590(void* self, uint32_t nSBCode, uint32_t nPos, void* p
     ext_006A65FE(self, nSBCode, nPos, pScrollBar);
 }
 } // namespace lift_006AA590
+
+// [0x006A8A60] sub_006A8A60 (814 bytes)
+namespace lift_006A8A60 {
+// MFC80 thiscall thunks (self = this pointer in ecx; remaining args on stack).
+// Named by the MFC ordinal they forward to.
+extern void ext_006A6172(void* self, const int32_t* rect, uint32_t color);      // ord_2264 (CDC::FillSolidRect)
+extern void ext_006A6106(void* self, void* pt, int32_t x, int32_t y);           // ord_4123
+extern void ext_006A6100(void* self, int32_t x, int32_t y);                     // ord_4001 (CDC::LineTo)
+extern void ext_006A6148(void* self, int32_t style, int32_t width, uint32_t c); // ord_502 (CPen::CreatePen)
+extern void* ext_006A610C(void* self, void* obj);                               // ord_5641 (CDC::SelectObject)
+extern void ext_006A5FF2(void* self);                                           // ord_1934 (CGdiObject attach/detach)
+extern void ext_006A61A2(void* self);                                           // ord_347 (object ctor)
+extern void ext_006A619C(void* self);                                           // ord_602 (object dtor)
+extern void ext_006A6190(void* self, void* hdc);                                // ord_1279 (CDC::Attach)
+extern void* ext_006A6196(void* hdc, void* obj);                                // ord_5637 (::SelectObject)
+extern void ext_0087277E(void* self, ...);                                      // ord_2074 (variadic: 5 or 6 int args)
+// Non-thunk callee sub_006A8180 (CDC::DrawTransparent-style masked blit; 7 stack args).
+extern void ext_006A8180(void* self, int32_t a0, int32_t a1, int32_t a2, void* a3,
+                             int32_t a4, int32_t a5, uint32_t a6);
+
+// Import-slot globals (IAT values): GetSysColor and GDI32!CreateCompatibleDC.
+extern int mem_00925680;
+extern int mem_009240AC;
+
+using GetSysColorFn = uint32_t (*)(int);
+using CreateCompatibleDCFn = void* (*)(void*);
+
+static inline uint32_t callGetSysColor(int index) {
+    auto fn = reinterpret_cast<GetSysColorFn>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00925680)));
+    return fn(index);
+}
+
+static inline void* callCreateCompatibleDC(void* hdc) {
+    auto fn = reinterpret_cast<CreateCompatibleDCFn>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_009240AC)));
+    return fn(hdc);
+}
+
+// @name Unknown::paintBevelAndMaskedBitmaps
+// @class Unknown
+// @summary Fills a rect with the button-face color, draws bevel lines and up to two bitmap-masked (magenta-keyed) blits through a compatible memory DC, gated by the owner's flag bytes.
+// @field Unknown +0xfd uint8_t flagFd
+// @field Unknown +0x168 uint8_t flag168
+// @field Unknown +0x169 uint8_t flag169
+// @field Unknown +0x179 uint8_t flag179
+// @field Unknown +0xd0 void* bitmapA
+// @field Unknown +0xd8 void* bitmapB
+// @field CDC +0x04 void* m_hDC
+void fn_006A8A60(void* self, void* dc, int32_t left, int32_t top, int32_t right, int32_t bottom) {
+    // Stack-resident MFC objects / points: opaque storage the thunks populate.
+    alignas(8) uint8_t pt28[16];
+    alignas(8) uint8_t pen24[32];
+    alignas(8) uint8_t obj18[32];
+    alignas(8) uint8_t obj10[32];
+    alignas(8) uint8_t obj1c[32];
+    alignas(8) uint8_t obj30[32];
+    alignas(8) uint8_t obj34[32];
+    alignas(8) uint8_t blk3c[32];
+
+    const int32_t rc[4] = {left, top, right, bottom};
+
+    // Fill the rect with COLOR_BTNFACE.
+    uint32_t btnFace = callGetSysColor(15);
+    ext_006A6172(dc, rc, btnFace);
+
+    if (lift_field<uint8_t>(self, 0x179) == 0) {
+        // Virtual slot 11 on the DC (SetBkMode-style call with 6).
+        void** vtable = *reinterpret_cast<void***>(dc);
+        reinterpret_cast<void (*)(void*, int32_t)>(vtable[11])(dc, 6);
+
+        // Top bevel line and right edge.
+        ext_006A6106(dc, pt28, left, bottom - 3);
+        ext_006A6100(dc, right, bottom - 3);
+
+        // Light pen (COLOR_BTNTEXT) selected in, remembering the previous object.
+        uint32_t penColorA = callGetSysColor(22);
+        ext_006A6148(pen24, 0, 1, penColorA);
+        void* oldSel = ext_006A610C(dc, obj18);
+
+        ext_006A6106(dc, pt28, left, bottom - 2);
+        ext_006A6100(dc, right, bottom - 2);
+
+        uint32_t penColorB = callGetSysColor(16);
+        ext_006A6148(obj1c, 0, 1, penColorB);
+        ext_006A610C(dc, obj10);
+
+        ext_006A6106(dc, pt28, left, bottom - 1);
+        ext_006A6100(dc, right, bottom - 1);
+
+        // Restore previous object, then wrap both stock handles.
+        ext_006A610C(dc, oldSel);
+        *reinterpret_cast<uint32_t*>(obj10) = 0x0092A23Cu;
+        ext_006A5FF2(obj10);
+        *reinterpret_cast<uint32_t*>(obj18) = 0x0092A23Cu;
+        ext_006A5FF2(obj18);
+    }
+
+    if (lift_field<uint8_t>(self, 0xfd) != 0 && lift_field<uint8_t>(self, 0x168) == 0) {
+        int32_t frame[4] = {3, 2, 0x1A, 0x18};
+        uint32_t frameColor = callGetSysColor(10);
+        ext_006A6172(dc, frame, frameColor);
+    }
+
+    if (lift_field<uint8_t>(self, 0xfd) == 0 && lift_field<uint8_t>(self, 0x169) == 0) {
+        int32_t frame[4] = {0x1D, 2, 0x34, 0x18};
+        uint32_t frameColor = callGetSysColor(10);
+        ext_006A6172(dc, frame, frameColor);
+    }
+
+    // Build the memory DC from the owner DC's handle and attach it.
+    ext_006A61A2(obj30);
+    void* srcHdc = dc ? lift_field<void*>(dc, 0x04) : nullptr;
+    void* memDC = callCreateCompatibleDC(srcHdc);
+    ext_006A6190(obj34, memDC);
+    void* memHdc = lift_field<void*>(obj34, 0x00);
+
+    // Select bitmap A into the memory DC; remember what it replaced.
+    void* bitmapA = lift_field<void*>(self, 0xD0);
+    void* oldBmp = ext_006A6196(memHdc, bitmapA);
+
+    ext_006A8180(dc, 6, 5, 0x10, blk3c, 0, 0, 0x00FF00FFu);
+
+    void* bitmapB = lift_field<void*>(self, 0xD8);
+    ext_006A6196(memHdc, bitmapB);
+
+    ext_006A8180(dc, 0x20, 5, 0x10, blk3c, 0, 0, 0x00FF00FFu);
+
+    // Restore the replaced bitmap handle into the memory DC.
+    void* oldHandle = oldBmp ? lift_field<void*>(oldBmp, 0x04) : oldBmp;
+    ext_006A6196(memHdc, oldHandle);
+
+    uint32_t glyphColor = callGetSysColor(16);
+    if (lift_field<uint8_t>(self, 0xfd) != 0) {
+        ext_0087277E(dc, 3, 2, 0x17, 0x16, glyphColor);
+        if (lift_field<uint8_t>(self, 0x169) != 0) {
+            uint32_t c = callGetSysColor(16);
+            ext_0087277E(dc, 0x1D, 2, 0x17, 0x16, 0x00FFFFFFu, c);
+        }
+    } else {
+        ext_0087277E(dc, 0x1D, 2, 0x17, 0x16, glyphColor);
+        if (lift_field<uint8_t>(self, 0x168) != 0) {
+            uint32_t c = callGetSysColor(16);
+            ext_0087277E(dc, 3, 2, 0x17, 0x16, 0x00FFFFFFu, c);
+        }
+    }
+
+    ext_006A619C(obj30);
+}
+} // namespace lift_006A8A60
