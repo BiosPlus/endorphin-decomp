@@ -7701,3 +7701,153 @@ uint32_t fn_007B1200(void* a1, void* a2, double* out) {
     return result;
 }
 } // namespace lift_007B1200
+
+// [0x007BCCA0] sub_007BCCA0 (744 bytes)
+namespace lift_007BCCA0 {
+// Known callee 0x0079B850: flushStreamBuffer (Flushes the stream write buffer, optionally applying byte lookup encoding, and resets buffer state.)
+extern uint32_t ext_0079B850(void* a1);
+
+// @name Unknown::encodeBitPlaneRle_007BCCA0
+// @class Unknown
+// @summary Encodes a dword array into the stream buffer one byte-plane at a time (shifts 24/16/8/0), emitting RLE runs of >=4 equal masked values and literal chunks; flushes via 0x0079B850 when the buffer runs low and returns 0xFFFFFFFF if that flush fails.
+// @field Unknown +0x1cc void* encodeParams
+// @field Unknown +0x1dc int32_t bufLimit
+// @field Unknown +0x1e0 uint8_t* outCursor
+// @field Unknown +0x1e4 int32_t bufUsed
+uint32_t fn_007BCCA0(void* a1, void* a2, int32_t a3) {
+    uint8_t* self = static_cast<uint8_t*>(a1);
+    uint8_t* params = lift_field<uint8_t*>(self, 0x1CC);
+
+    // units = count / params->divisor (params+0x08)
+    const int32_t units = a3 / lift_field<int32_t>(params, 0x08);
+
+    uint32_t* data;
+    if (lift_field<int32_t>(params, 0x00) != 2) {
+        // Mode != 2: params->fn(params, src, units) fills a staging buffer at params+0x0C.
+        using FillFn = void (*)(void*, void*, int32_t);
+        lift_field<FillFn>(params, 0x14)(params, a2, units);
+        data = static_cast<uint32_t*>(lift_field<void*>(params, 0x0C));
+    } else {
+        data = static_cast<uint32_t*>(a2);
+    }
+
+    const int32_t limit = lift_field<int32_t>(self, 0x1DC);
+    uint8_t* out = lift_field<uint8_t*>(self, 0x1E0);
+    int32_t remain = limit - lift_field<int32_t>(self, 0x1E4);
+
+    for (int32_t shift = 24; shift >= 0; shift -= 8) {
+        int32_t pos = 0;
+        if (units <= 0) {
+            continue;
+        }
+
+        do {
+            // Keep at least 4 bytes of room; otherwise flush the buffer.
+            if (remain < 4) {
+                lift_field<uint8_t*>(self, 0x1E0) = out;
+                lift_field<int32_t>(self, 0x1E4) = limit - remain;
+                if (ext_0079B850(self) == 0) {
+                    return 0xFFFFFFFFu;
+                }
+                out = lift_field<uint8_t*>(self, 0x1E0);
+                remain = limit - lift_field<int32_t>(self, 0x1E4);
+            }
+
+            const uint32_t mask = 0xFFu << shift;
+            const int32_t litStart = pos;
+            int32_t scan = pos;
+            int32_t runCnt = 0;
+
+            // Scan forward: short equal runs (<4) are absorbed into the pending literal;
+            // stop at the first run of >=4 equal masked values.
+            while (scan < units) {
+                const uint32_t key = data[scan] & mask;
+                int32_t cnt = 1;
+                for (;;) {
+                    const int32_t j = scan + cnt;
+                    if (j >= units) {
+                        break;
+                    }
+                    if ((data[j] & mask) != key) {
+                        break;
+                    }
+                    ++cnt;
+                    if (cnt >= 0x81) {
+                        break;
+                    }
+                }
+                runCnt = cnt;
+                if (cnt >= 4) {
+                    break;
+                }
+                scan += cnt;
+            }
+
+            // Pending literal is [litStart, scan).
+            int32_t lit = litStart;
+            const int32_t litLen = scan - litStart;
+            bool handled = false;
+            if (litLen == 2 || litLen == 3) {
+                // Two or three equal values: emit as a short run record.
+                const uint32_t first = data[litStart] & mask;
+                bool allEqual = (data[litStart + 1] & mask) == first;
+                for (int32_t k = litStart + 2; allEqual && k < scan; ++k) {
+                    allEqual = (data[k] & mask) == first;
+                }
+                if (allEqual) {
+                    out[0] = static_cast<uint8_t>((scan - litStart) + 0x7E);
+                    out[1] = static_cast<uint8_t>(first >> shift);
+                    out += 2;
+                    remain -= 2;
+                    lit = scan;
+                    handled = true;
+                }
+            }
+
+            if (!handled) {
+                // General literal emission in chunks of up to 0x7F values.
+                while (lit < scan) {
+                    int32_t n = scan - lit;
+                    if (n > 0x7F) {
+                        n = 0x7F;
+                    }
+                    if (remain < n + 3) {
+                        lift_field<uint8_t*>(self, 0x1E0) = out;
+                        lift_field<int32_t>(self, 0x1E4) = limit - remain;
+                        if (ext_0079B850(self) == 0) {
+                            return 0xFFFFFFFFu;
+                        }
+                        out = lift_field<uint8_t*>(self, 0x1E0);
+                        remain = limit - lift_field<int32_t>(self, 0x1E4);
+                    }
+                    out[0] = static_cast<uint8_t>(n);
+                    out += 1;
+                    remain -= 1;
+                    for (int32_t k = 0; k < n; ++k) {
+                        out[k] = static_cast<uint8_t>(data[lit + k] >> shift);
+                    }
+                    out += n;
+                    remain -= n;
+                    lit += n;
+                }
+            }
+
+            // Emit the run that terminated the scan (if any).
+            if (runCnt >= 4) {
+                out[0] = static_cast<uint8_t>(runCnt + 0x7E);
+                out[1] = static_cast<uint8_t>(data[scan] >> shift);
+                out += 2;
+                remain -= 2;
+            } else {
+                runCnt = 0;
+            }
+
+            pos = scan + runCnt;
+        } while (pos < units);
+    }
+
+    lift_field<uint8_t*>(self, 0x1E0) = out;
+    lift_field<int32_t>(self, 0x1E4) = limit - remain;
+    return 0;
+}
+} // namespace lift_007BCCA0
