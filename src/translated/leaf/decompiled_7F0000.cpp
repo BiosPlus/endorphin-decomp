@@ -5071,3 +5071,44 @@ int fn_007FD4D0(const float* dir, void* self, const float* center, float** outCu
     return ext_007FD130(blk(ediB), blk(esiB), outCursor, center, eps);
 }
 } // namespace lift_007FD4D0
+
+// [0x007FDF50] sub_007FDF50 (235 bytes)
+namespace lift_007FDF50 {
+// Known callee 0x007FD4D0: RaySlab::buildAndEmitSlabPairs_007FD4D0
+int ext_007FD4D0(const float* dir, void* self, const float* center, float** outCursor, float eps);
+// Callee 0x007E5230 (3 bytes, un-lifted): per-element callback, used with thiscall convention.
+void __thiscall ext_007E5230(void* self);
+// Known callee 0x007E8F00: Matrix4x4::setInverseRigid
+void __thiscall ext_007E8F00(float* self, const float* src);
+// Known callee 0x00401000: IterateStridedCallback
+void ext_00401000(void* base, std::int32_t stride, std::int32_t count, void (*callback)(void*));
+// Known callee 0x007CA7C0: Matrix4x4::transformPoint
+void __thiscall ext_007CA7C0(void* self, const float* in, float* out);
+
+// @name buildTransformedSlabPairs_007FDF50
+// @summary Emits slab pairs for dir, then transforms each emitted point by dir into the caller's output cursor.
+void fn_007FDF50(float** outCursor, const float* dir, void* a3, const float* a4, float eps) {
+    float inverse[16];          // [ebp-0x160] Matrix4x4 temp
+    float buf[72];              // [ebp-0x120] 24 elements, stride 12 bytes
+    float* end = buf;           // [ebp-0x168] output cursor advanced by ext_007FD4D0
+    float* in = buf;            // [ebp-0x164] input cursor
+
+    ext_007FD4D0(dir, a3, a4, outCursor, eps);
+    ext_007E5230(inverse);
+    ext_007E8F00(inverse, dir);
+    ext_00401000(buf, 12, 24, reinterpret_cast<void (*)(void*)>(ext_007E5230));
+
+    end = buf;
+    in = buf;
+    ext_007FD4D0(inverse, const_cast<void*>(static_cast<const void*>(a4)),
+                 reinterpret_cast<const float*>(a3), &end, eps);
+
+    while (in != end) {
+        float* p = *outCursor;
+        float* q = in;
+        in += 3;
+        *outCursor += 3;
+        ext_007CA7C0(const_cast<float*>(dir), q, p);
+    }
+}
+} // namespace lift_007FDF50
