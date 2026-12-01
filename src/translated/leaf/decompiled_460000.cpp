@@ -8243,3 +8243,118 @@ extern void __fastcall fn_00460310(void* self) {
     ext_0043E800(self);
 }
 } // namespace lift_00460310
+
+// [0x00464890] sub_00464890 (523 bytes)
+namespace lift_00464890 {
+// Callees (direct calls only)
+extern void ext_00662F20(void);
+extern void* ext_004658C0(void);
+extern uint8_t ext_006679D0(void* self);
+extern int ext_006A5E60(const char* msg, unsigned int type, unsigned int helpId);
+extern void ext_006A5F68(void* self, int openFileDialog, const char* defExt, const char* fileName, unsigned int flags, const char* filter, void* parentWnd, unsigned int dwSize);
+extern int ext_006A5F62(void* self);
+extern void* ext_006A5EDE(void);
+extern void ext_006A60D6(void* self);
+extern void* ext_006A5F5C(void* self, void* out);
+extern void ext_006A5F56(void* self);
+extern int32_t ext_00465B30(void);
+extern void ext_00469800(void* self, const char* path);
+extern void ext_0040BF20(void);
+
+// Data / IAT slots and literal-address globals
+extern int mem_00924234;   // KERNEL32!SetUnhandledExceptionFilter
+extern int mem_00924300;   // MFC80!ord_876 (CString::operator LPCTSTR)
+extern int mem_00924FE4;   // std::basic_string(const char*)
+extern int mem_00924EB4;   // std::basic_string::append(const char*)
+extern int mem_00924FD0;   // std::operator+(string, string)
+extern int mem_00924FF0;   // std::basic_string::c_str()
+extern int mem_009242F4;   // MFC80!ord_578 (CString dtor)
+extern int mem_00924FF4;   // std::basic_string::~basic_string()
+extern int mem_009396D8;   // message: yes/no prompt
+extern int mem_00939648;   // message: warning (no match)
+extern int mem_009396AC;   // message: follow-up notice
+extern int mem_009396CC;   // suffix literal appended to the file name
+extern int mem_00B593AC;   // filter prefix string object
+extern int mem_00AD7A88;   // filter suffix string object
+extern int mem_00B5925C;   // default-extension string object
+
+// @name Unknown::openSaveDialogAndDispatchPath_00464890
+// @summary Validates a nested tree, builds a file-dialog filter, shows an MFC CFileDialog, and dispatches the chosen path to a path-splitting helper; always returns 1.
+// @field Unknown +0x20 CString field_0x20
+// @field Unknown +0x54 void* field_0x54
+int32_t fn_00464890(void* unused) {
+    using SetUEF = void*(__stdcall*)(void*);
+    using CStrToCStr = const char*(__thiscall*)(const void*);
+    using StrFromCStr = void*(__thiscall*)(void*, const char*);
+    using StrAppend = void*(__thiscall*)(void*, const char*);
+    using StrConcat = void*(__cdecl*)(void*, const void*, const void*);
+    using StrCStr = const char*(__thiscall*)(const void*);
+    using StrDtor = void(__thiscall*)(void*);
+    using CStrDtor = void(__thiscall*)(void*);
+    using VirtStrFn = void(__thiscall*)(void*, const char*);
+
+    (void)unused;  // SEH frame (fs:[0]) setup/teardown omitted; no exceptions modelled
+
+    (*reinterpret_cast<SetUEF*>(&mem_00924234))(reinterpret_cast<void*>(static_cast<uintptr_t>(0x00464610u)));
+    ext_00662F20();
+
+    void* obj = ext_004658C0();
+    void* nested = *reinterpret_cast<void**>(static_cast<char*>(obj) + 0x54);
+    if (ext_006679D0(nested) == 0) {
+        ext_006A5E60(reinterpret_cast<const char*>(&mem_00939648), 0x30, 0);
+        return 1;
+    }
+
+    if (ext_006A5E60(reinterpret_cast<const char*>(&mem_009396D8), 0x34, 0) != 6) {
+        return 1;
+    }
+
+    // Build the file name prefix: CString(obj+0x20) -> std::string, then append suffix.
+    void* obj2 = ext_004658C0();
+    const char* cstrA = (*reinterpret_cast<CStrToCStr*>(&mem_00924300))(static_cast<char*>(obj2) + 0x20);
+    alignas(8) unsigned char fileNameStr[0x1C];
+    (*reinterpret_cast<StrFromCStr*>(&mem_00924FE4))(fileNameStr, cstrA);
+    (*reinterpret_cast<StrAppend*>(&mem_00924EB4))(fileNameStr, reinterpret_cast<const char*>(&mem_009396CC));
+
+    // Build the filter string: prefix + suffix.
+    alignas(8) unsigned char filterStr[0x1C];
+    (*reinterpret_cast<StrConcat*>(&mem_00924FD0))(filterStr, &mem_00B593AC, &mem_00AD7A88);
+
+    const char* filterCStr = (*reinterpret_cast<StrCStr*>(&mem_00924FF0))(filterStr);
+    const char* defExtCStr = (*reinterpret_cast<StrCStr*>(&mem_00924FF0))(&mem_00B5925C);
+    const char* fileNameCStr = (*reinterpret_cast<StrCStr*>(&mem_00924FF0))(fileNameStr);
+
+    alignas(8) unsigned char dlg[0x1C0];
+    ext_006A5F68(dlg, 0, defExtCStr, fileNameCStr, 2, filterCStr, nullptr, 0);
+
+    if (ext_006A5F62(dlg) == 1) {
+        void* t = ext_006A5EDE();
+        ext_006A60D6(*reinterpret_cast<void**>(static_cast<char*>(t) + 4));
+
+        alignas(8) unsigned char pathCStr[8];
+        void* pathRet = ext_006A5F5C(dlg, pathCStr);
+        const char* pathStr = (*reinterpret_cast<CStrToCStr*>(&mem_00924300))(pathRet);
+        int32_t g = ext_00465B30();
+        ext_00469800(reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(g))), pathStr);
+        (*reinterpret_cast<CStrDtor*>(&mem_009242F4))(pathCStr);
+
+        void* t2 = ext_006A5EDE();
+        void* target = *reinterpret_cast<void**>(static_cast<char*>(t2) + 4);
+        alignas(8) unsigned char pathCStr2[8];
+        void* pathRet2 = ext_006A5F5C(dlg, pathCStr2);
+        const char* pathStr2 = (*reinterpret_cast<CStrToCStr*>(&mem_00924300))(pathRet2);
+        void* vtbl = *reinterpret_cast<void**>(target);
+        auto virt = *reinterpret_cast<VirtStrFn*>(static_cast<char*>(vtbl) + 0x94);
+        virt(target, pathStr2);
+        (*reinterpret_cast<CStrDtor*>(&mem_009242F4))(pathCStr2);
+
+        ext_0040BF20();
+    }
+
+    ext_006A5E60(reinterpret_cast<const char*>(&mem_009396AC), 0, 0);
+    ext_006A5F56(dlg);
+    (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(filterStr);
+    (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(fileNameStr);
+    return 1;
+}
+} // namespace lift_00464890
