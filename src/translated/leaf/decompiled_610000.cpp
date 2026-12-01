@@ -3818,3 +3818,40 @@ void* fn_00612030(void* self) {
     return self;
 }
 } // namespace lift_00612030
+
+// [0x006128F0]
+namespace lift_006128F0 {
+extern void* __thiscall ext_005B5BA0(void* self, const void* other);
+
+// @name Unknown::copyCtor_006128F0
+// @class Unknown
+// @summary Copy-constructs from another Unknown: installs vtable 0x00972D84, copies scalar fields, copy-constructs subobject at +0x20 via ext_005B5BA0, and copies +0x6C.
+// @field Unknown +0x00 uint32_t vftable
+// @field Unknown +0x04 uint8_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0C
+// @field Unknown +0x10 uint32_t field_0x10
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x18 uint32_t field_0x18
+// @field Unknown +0x1C uint32_t field_0x1C
+// @field Unknown +0x20 Unknown field_0x20
+// @field Unknown +0x6C uint32_t field_0x6C
+void* __thiscall fn_006128F0(void* self, const void* other) {
+    uint8_t* obj = static_cast<uint8_t*>(self);
+    const uint8_t* src = static_cast<const uint8_t*>(other);
+
+    *reinterpret_cast<uint32_t*>(obj + 0x00) = 0x00972D84u;
+    *reinterpret_cast<uint8_t*>(obj + 0x04) = *reinterpret_cast<const uint8_t*>(src + 0x04);
+    *reinterpret_cast<uint32_t*>(obj + 0x08) = *reinterpret_cast<const uint32_t*>(src + 0x08);
+    *reinterpret_cast<uint32_t*>(obj + 0x0C) = *reinterpret_cast<const uint32_t*>(src + 0x0C);
+    *reinterpret_cast<uint32_t*>(obj + 0x10) = *reinterpret_cast<const uint32_t*>(src + 0x10);
+    *reinterpret_cast<uint32_t*>(obj + 0x14) = *reinterpret_cast<const uint32_t*>(src + 0x14);
+    *reinterpret_cast<uint32_t*>(obj + 0x18) = *reinterpret_cast<const uint32_t*>(src + 0x18);
+    *reinterpret_cast<uint32_t*>(obj + 0x1C) = *reinterpret_cast<const uint32_t*>(src + 0x1C);
+
+    ext_005B5BA0(obj + 0x20, src + 0x20);
+
+    *reinterpret_cast<uint32_t*>(obj + 0x6C) = *reinterpret_cast<const uint32_t*>(src + 0x6C);
+    return self;
+}
+} // namespace lift_006128F0
