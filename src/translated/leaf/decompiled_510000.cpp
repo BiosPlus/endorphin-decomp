@@ -5955,3 +5955,156 @@ void fn_00510BD0(void* self) {
     }
 }
 } // namespace lift_00510BD0
+
+// [0x00519820] sub_00519820 (691 bytes)
+namespace lift_00519820 {
+// Known callee 0x006955D0: sub_006955D0 (35B). Returns the shared random source object.
+extern void* ext_006955D0();
+// Known callee 0x005184F0: FillUniqueRandomIndices (Fills out[0..n) with distinct values produced by ext_005111E0 bounded by m-1 (0 when m == 0), rerolling duplicates.)
+extern void ext_005184F0(uint32_t* out, int32_t n, int32_t m);
+// Known callee 0x004B69A0: VectorU32::resize (Resizes a std::vector<uint32_t> (begin at +0x04, end at +0x08) to n elements: grows via ext_004B67E0, shrinks by erasing the tail via ext_00596660.)
+extern void ext_004B69A0(void* self, uint32_t n, uint32_t value);
+// Known callee 0x00504230: Unknown::emitValueSummary_00504230 (Fills self's value vector from group index list via a virtual evaluator, optionally prints a report to os, and sets the result through ext_00507F50.)
+extern void ext_00504230(void* self, void* group, double weight, void* os);
+// Known callee 0x005191C0: introSortRange_005191C0 (Introsort driver over uint32_t range [first,last): partitions recursively with depth limit, heapsorts when ideal depth exhausted, insertion-sorts small leftovers (MSVC std::_Sort shape).)
+extern void ext_005191C0(uint32_t* first, uint32_t* last, int32_t ideal, void* pred);
+// Known callee 0x005192B0: introsortLoop_005192B0 (Introsort driver over a uint32_t range: partitions while the range is larger than 32 elements (recursing on the smaller side), falls back to heap sort when depth is exhausted, and finishes with insertion sort.)
+extern void ext_005192B0(uint32_t* first, uint32_t* last, int32_t depth, void* pred);
+// Callee 0x005111E0: sub_005111E0 (139B). Thiscall on the random source; returns a bounded random value.
+extern uint32_t ext_005111E0(void* rng, const uint32_t* bound);
+// Known callee 0x005084E0: copyChannelDataFrom (Copies RecordVector104 elements (at +0x20 of each pointer in +0x14..+0x18) and scalar fields (+0x20 double, +0x28 uint8_t) from src into *this.)
+extern void ext_005084E0(void* self, const void* src);
+// Data slot at 0x00925134 holding the invalid-parameter handler pointer (MSVCR80!_invalid_parameter_noinfo).
+extern uint32_t mem_00925134;
+
+namespace {
+
+inline void invalidParameter() {
+    auto handler = reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134));
+    handler();
+}
+
+// Returns the address of element `idx` of a vector whose begin/end live at
+// base+beginOff / base+beginOff+4 (or +8 when the pointer is 8 bytes wide).
+// Mirrors the asm guard: null begin or idx >= count triggers the handler.
+inline uintptr_t elemAt(uintptr_t begin, uintptr_t end, uint32_t idx, uintptr_t elemSize) {
+    if (begin == 0 || static_cast<uintptr_t>(idx) >= (end - begin) / elemSize) {
+        invalidParameter();
+    }
+    return begin + static_cast<uintptr_t>(idx) * elemSize;
+}
+
+inline uintptr_t loadPtr(uintptr_t addr) {
+    return *reinterpret_cast<const uintptr_t*>(addr);
+}
+
+inline uint32_t loadU32(uintptr_t addr) {
+    return *reinterpret_cast<const uint32_t*>(addr);
+}
+
+inline void storeU32(uintptr_t addr, uint32_t value) {
+    *reinterpret_cast<uint32_t*>(addr) = value;
+}
+
+} // namespace
+
+// @name Unknown::sampleAndCopyGroupRecords_00519820
+// @class Unknown
+// @summary Draws two random entries from an 8-byte record vector, builds a uint32 index vector with emitted summaries, sorts it with introsort, then copies sampled record payloads between owner elements.
+// @field Unknown +0x08 int32_t field_0x08
+// @field Unknown +0x0C void* field_0x0C
+// @field Unknown +0x20 double field_0x20
+// @field Unknown +0x34 uintptr_t field_0x34
+// @field Unknown +0x38 uintptr_t field_0x38
+// @field Unknown +0x40 int32_t field_0x40
+// @field Unknown +0x48 int32_t field_0x48
+// @field Unknown +0x58 double field_0x58
+// @field Unknown +0x60 uint8_t field_0x60
+// @field Unknown +0x64 uintptr_t field_0x64
+// @field Unknown +0x68 uintptr_t field_0x68
+void __thiscall fn_00519820(void* self) {
+    const uintptr_t F = reinterpret_cast<uintptr_t>(self);
+
+    const int32_t count40 = lift_field<int32_t>(self, 0x40);
+    if (count40 < 2) {
+        return;
+    }
+
+    void* rng = ext_006955D0();
+
+    const uintptr_t owner = lift_field<uintptr_t>(self, 0x0C);
+
+    uint32_t idx[2] = {0, 0};
+    ext_005184F0(idx, 2, count40);
+
+    const uintptr_t recBegin = loadPtr(F + 0x34);
+    const uintptr_t recEnd = loadPtr(F + 0x38);
+    const uintptr_t e0 = elemAt(recBegin, recEnd, idx[0], 8);
+    // Second index is validated the same way; its element is not otherwise read.
+    (void)elemAt(recBegin, recEnd, idx[1], 8);
+
+    const int32_t count48 = lift_field<int32_t>(self, 0x48);
+    ext_004B69A0(reinterpret_cast<void*>(F + 0x60), static_cast<uint32_t>(count48), 0);
+
+    // Loop 1: for i in [0, count48): record j = base + i, emit a summary for
+    // owner entry j when its flag byte is clear, then store j into the index vector.
+    for (int32_t i = 0; i < count48; ++i) {
+        const uint32_t j = loadU32(e0) + static_cast<uint32_t>(i);
+        const uintptr_t ownerVecBegin = loadPtr(owner + 0x04);
+        const uintptr_t ownerVecEnd = loadPtr(owner + 0x08);
+        const uintptr_t group = loadPtr(elemAt(ownerVecBegin, ownerVecEnd, j, 4));
+        if (*reinterpret_cast<const uint8_t*>(group + 0x28) == 0) {
+            ext_00504230(reinterpret_cast<void*>(owner + 0x1C), reinterpret_cast<void*>(group),
+                         lift_field<double>(self, 0x20), nullptr);
+        }
+        const uintptr_t idxBegin = loadPtr(F + 0x64);
+        const uintptr_t idxEnd = loadPtr(F + 0x68);
+        storeU32(elemAt(idxBegin, idxEnd, static_cast<uint32_t>(i), 4), j);
+    }
+
+    // Sort the index vector [begin, end) with pred = owner.
+    {
+        const uintptr_t first = loadPtr(F + 0x64);
+        const uintptr_t last = loadPtr(F + 0x68);
+        if (lift_field<int32_t>(self, 0x08) == 1) {
+            if (first > last) invalidParameter();
+            if (first > last) invalidParameter();
+            ext_005191C0(reinterpret_cast<uint32_t*>(first), reinterpret_cast<uint32_t*>(last),
+                         static_cast<int32_t>((last - first) >> 2), reinterpret_cast<void*>(owner));
+        } else {
+            if (first > last) invalidParameter();
+            ext_005192B0(reinterpret_cast<uint32_t*>(first), reinterpret_cast<uint32_t*>(last),
+                         static_cast<int32_t>((last - first) >> 2), reinterpret_cast<void*>(owner));
+        }
+    }
+
+    // Number of sampled pairs: truncate(count48 * weight58).
+    const double scaled = static_cast<double>(count48) * lift_field<double>(self, 0x58);
+    const int64_t total = static_cast<int64_t>(scaled);
+    const uint32_t totalLo = static_cast<uint32_t>(total);
+    int32_t pairCount = 0;
+    if (totalLo != 0) {
+        uint32_t bound[2] = {totalLo, totalLo - 1};
+        pairCount = static_cast<int32_t>(ext_005111E0(rng, bound));
+    }
+
+    for (int32_t k = 0; k < pairCount; ++k) {
+        uint32_t off = 0;
+        if (static_cast<uint32_t>(count48) != 0) {
+            const uint32_t bound = static_cast<uint32_t>(count48) - 1;
+            off = ext_005111E0(rng, &bound);
+        }
+        const uint32_t j2 = loadU32(e0) + off;
+
+        const uintptr_t idxBegin = loadPtr(F + 0x64);
+        const uintptr_t idxEnd = loadPtr(F + 0x68);
+        const uint32_t m = loadU32(elemAt(idxBegin, idxEnd, static_cast<uint32_t>(k), 4));
+
+        const uintptr_t ownerVecBegin = loadPtr(owner + 0x04);
+        const uintptr_t ownerVecEnd = loadPtr(owner + 0x08);
+        const uintptr_t src = elemAt(ownerVecBegin, ownerVecEnd, j2, 4);
+        const uintptr_t dst = elemAt(ownerVecBegin, ownerVecEnd, m, 4);
+        ext_005084E0(reinterpret_cast<void*>(loadPtr(dst)), reinterpret_cast<const void*>(loadPtr(src)));
+    }
+}
+} // namespace lift_00519820
