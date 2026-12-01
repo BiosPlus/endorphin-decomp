@@ -6290,3 +6290,90 @@ bool fn_00725F40(void* self, const char* arg) {
     return true;
 }
 } // namespace lift_00725F40
+
+// [0x00725650]
+namespace lift_00725650 {
+// @name FbxWriter::writeHeader_00725650
+// @class FbxWriter
+// @summary Writes FBX header fields (FileId, CreationTime, Creator) and returns whether the subobject at +0xEF0 is uninitialized (-1).
+// @field FbxWriter +0x15 uint8_t isActive
+// @field FbxWriter +0xEF0 uint8_t[4] statusSubobject
+
+
+extern void* ext_00725AE0(void* self, void* target);
+extern void* ext_00725D60(void* self, void* target);
+extern int32_t ext_006E7460(void* self);
+extern void ext_00725DE0(uint8_t* buf, const uint8_t* key);
+extern void ext_007275F0(void* self, const char* name);
+extern uint8_t ext_00728230(void* self, uint32_t arg1, uint32_t arg2);
+extern void ext_007283B0(void* self);
+extern void* ext_006B9D80(void* self, const char* s);
+extern void ext_00724BF0(void* self, const char* name, void* temp);
+extern void* ext_006B9D10(void* self);
+extern void* ext_006B9EC0(void* self, const char* s);
+extern void* ext_006BA220(void* self, const char* s);
+extern void ext_006B9D70(void* self);
+
+extern uint32_t mem_00AACB1C;
+extern uint32_t mem_00AACB20;
+extern uint32_t mem_00AACB24;
+extern uint32_t mem_00AACB28;
+extern const char* mem_00AACF60;
+extern const char* mem_00AACF48;
+extern const char* mem_00AACE80;
+extern const char* mem_00AACE78;
+extern const char* mem_00AACE6C;
+extern const char* mem_00AACCCC;
+
+extern uint8_t fn_00725650(void* self) {
+    uint8_t ctime_str[0x4C]{};
+    uint8_t fileid_str[0x4C]{};
+    uint8_t creator_str[0x4C]{};
+
+    ext_00725AE0(self, ctime_str);
+    ext_00725D60(self, fileid_str);
+
+    uint32_t key_buf[4]{
+        mem_00AACB1C,
+        mem_00AACB20,
+        mem_00AACB24,
+        mem_00AACB28,
+    };
+
+    int32_t fileid_ptr = ext_006E7460(fileid_str);
+    ext_00725DE0(
+        reinterpret_cast<uint8_t*>(key_buf),
+        reinterpret_cast<const uint8_t*>(static_cast<uintptr_t>(fileid_ptr))
+    );
+
+    if (lift_field<uint8_t>(self, 0x15) != 0) {
+        ext_007275F0(self, mem_00AACF60);
+        ext_00728230(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(key_buf)), 0x10);
+        ext_007283B0(self);
+    }
+
+    int32_t ctime_ptr = ext_006E7460(ctime_str);
+    uint8_t temp_ctime[0x4C]{};
+    ext_006B9D80(temp_ctime, reinterpret_cast<const char*>(static_cast<uintptr_t>(ctime_ptr)));
+    ext_00724BF0(self, mem_00AACF48, temp_ctime);
+
+    ext_006B9D10(creator_str);
+    ext_006B9EC0(creator_str, mem_00AACE80);
+    ext_006BA220(creator_str, mem_00AACE78);
+    ext_006BA220(creator_str, mem_00AACE6C);
+
+    int32_t creator_ptr = ext_006E7460(creator_str);
+    uint8_t temp_creator[0x4C]{};
+    ext_006B9D80(temp_creator, reinterpret_cast<const char*>(static_cast<uintptr_t>(creator_ptr)));
+    ext_00724BF0(self, mem_00AACCCC, temp_creator);
+
+    int32_t status = ext_006E7460(static_cast<uint8_t*>(self) + 0xEF0);
+    uint8_t result = (status == -1) ? 1 : 0;
+
+    ext_006B9D70(creator_str);
+    ext_006B9D70(fileid_str);
+    ext_006B9D70(ctime_str);
+
+    return result;
+}
+} // namespace lift_00725650
