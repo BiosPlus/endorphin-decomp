@@ -7685,3 +7685,130 @@ uint32_t __thiscall fn_0069D750(void* self, char** cursor, uint32_t arg2, uint32
     return 0x3c;
 }
 } // namespace lift_0069D750
+
+// [0x0069B9E0]
+namespace lift_0069B9E0 {
+// @name Unknown::processTailElement_0069B9E0
+// @class Unknown
+// @summary Processes the last element of the secondary vector when the primary vector's last element maps to type 0x11, cloning/updating it and appending a tagged 8-byte entry to the primary vector.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x08 void* field_0x08
+
+
+    uint32_t __thiscall ext_0067F910(uintptr_t self);
+    uint32_t __fastcall ext_0067F5A0(void* self);
+    void* __thiscall ext_0041CF00(void* self, void* src);
+    void* __thiscall ext_004ECB40(const void* self, void* out);
+    void* __thiscall ext_0041CF50(void* self, void* other);
+    uint32_t ext_00671100(int32_t index);
+    void __thiscall ext_00412690(void* self, void* arg1);
+    void __thiscall ext_00401CC0(void* self);
+    void* __thiscall ext_00403560(void* self, const void* src);
+    void ext_006A6DD2(void);
+
+    extern void* mem_00B599BC;
+    extern void* mem_00924FE4;
+
+struct Pair8_0069B9E0 {
+    uint32_t value;
+    void* obj;
+};
+
+static void releasePairObj_0069B9E0(Pair8_0069B9E0* pair) {
+    if (pair->obj != nullptr) {
+        uintptr_t* vtable = *reinterpret_cast<uintptr_t**>(pair->obj);
+        auto fn78 = reinterpret_cast<void(__thiscall*)(void*, void*)>(vtable[0x78 / 4]);
+        fn78(pair->obj, pair);
+    }
+}
+
+void __thiscall fn_0069B9E0(void* self) {
+    void* vec2 = lift_field<void*>(self, 0x08);
+    uintptr_t vec2_begin = lift_field<uintptr_t>(vec2, 0x04);
+    if (vec2_begin == 0) {
+        return;
+    }
+    uintptr_t vec2_end = lift_field<uintptr_t>(vec2, 0x08);
+    if ((static_cast<int32_t>(vec2_end - vec2_begin) >> 3) == 0) {
+        return;
+    }
+
+    void* vec1 = lift_field<void*>(self, 0x04);
+    uintptr_t vec1_begin = lift_field<uintptr_t>(vec1, 0x04);
+    if (vec1_begin == 0) {
+        return;
+    }
+    uintptr_t vec1_end = lift_field<uintptr_t>(vec1, 0x08);
+    if ((static_cast<int32_t>(vec1_end - vec1_begin) >> 3) == 0) {
+        return;
+    }
+
+    uint32_t vec1_back = ext_0067F910(reinterpret_cast<uintptr_t>(vec1));
+    if (ext_0067F5A0(reinterpret_cast<void*>(static_cast<uintptr_t>(vec1_back))) != 0x11) {
+        return;
+    }
+
+    uint32_t vec2_back = ext_0067F910(reinterpret_cast<uintptr_t>(vec2));
+    Pair8_0069B9E0 var_pair{};
+    ext_0041CF00(&var_pair, reinterpret_cast<void*>(static_cast<uintptr_t>(vec2_back)));
+
+    uintptr_t* vtable90 = *reinterpret_cast<uintptr_t**>(var_pair.obj);
+    auto fn90 = reinterpret_cast<uint8_t(__thiscall*)(void*)>(vtable90[0x90 / 4]);
+    if (fn90(var_pair.obj) != 0) {
+        Pair8_0069B9E0 tmp_pair{};
+        void* cloned = ext_004ECB40(&var_pair, &tmp_pair);
+        ext_0041CF50(&var_pair, cloned);
+        releasePairObj_0069B9E0(&tmp_pair);
+    }
+
+    void* obj = var_pair.obj;
+    if (obj == nullptr || obj == mem_00B599BC) {
+        releasePairObj_0069B9E0(&var_pair);
+        return;
+    }
+
+    if (obj == reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00671100(6)))) {
+        uint32_t back2 = ext_0067F910(reinterpret_cast<uintptr_t>(lift_field<void*>(self, 0x08)));
+        ext_0041CF50(reinterpret_cast<void*>(static_cast<uintptr_t>(back2)), &var_pair);
+        uint32_t entry[2] = { 0x38, 0 };
+        ext_00412690(lift_field<void*>(self, 0x04), entry);
+        ext_00401CC0(&var_pair);
+        return;
+    }
+
+    uintptr_t* obj_vtable = *reinterpret_cast<uintptr_t**>(obj);
+    auto fn4c = reinterpret_cast<uint8_t(__thiscall*)(void*)>(obj_vtable[0x4C / 4]);
+    uint8_t flag = fn4c(obj);
+
+    obj_vtable = *reinterpret_cast<uintptr_t**>(obj);
+    auto fn54 = reinterpret_cast<uint32_t(__thiscall*)(void*, void*)>(obj_vtable[0x54 / 4]);
+    uint32_t mode = fn54(obj, &var_pair);
+
+    uint32_t tag = 0;
+    switch (mode) {
+        case 0:
+            ext_00401CC0(&var_pair);
+            return;
+        case 1:
+            tag = 0x36;
+            break;
+        case 2:
+            tag = (flag != 0) ? 0x37 : 0x46;
+            break;
+        default: {
+            uint8_t str_buf[32]{};
+            uint8_t exc_buf[64]{};
+            auto str_ctor = reinterpret_cast<void(__thiscall*)(void*, const char*)>(mem_00924FE4);
+            str_ctor(str_buf, reinterpret_cast<const char*>(0x0098FBC0));
+            ext_00403560(exc_buf, str_buf);
+            auto throw_fn = reinterpret_cast<void(__stdcall*)(void*, uint32_t)>(ext_006A6DD2);
+            throw_fn(exc_buf, 0x009D47A4);
+            return;
+        }
+    }
+
+    uint32_t entry[2] = { tag, 0 };
+    ext_00412690(lift_field<void*>(self, 0x04), entry);
+    releasePairObj_0069B9E0(&var_pair);
+}
+} // namespace lift_0069B9E0
