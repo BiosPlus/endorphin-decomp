@@ -4556,3 +4556,109 @@ extern void* __stdcall fn_007745C0(void* a1, void* a2) {
     return a1;
 }
 } // namespace lift_007745C0
+
+// [0x00777580]
+namespace lift_00777580 {
+// @name Unknown::writeTransformEntry_00777580
+// @class Unknown
+// @summary Loads an entry at index from obj, validates its ID, and serializes its name and 9 transform doubles to the stream at +0xAC.
+// @field Unknown +0xAC void* field_0xac
+
+
+extern void* __thiscall ext_006EA6D0(void* self);
+extern void __thiscall ext_006D2370(void* self);
+extern bool __thiscall ext_006F7680(void* self, int32_t index, void* arg);
+extern int32_t __thiscall ext_007025B0(void* self);
+extern uint8_t __thiscall ext_006B9950(void* self);
+extern int32_t __thiscall ext_006E7460(void* self);
+extern void __thiscall ext_007275F0(void* self, const char* s);
+extern void __thiscall ext_007279A0(void* self, int32_t val);
+extern void __thiscall ext_007283B0(void* self);
+extern void __thiscall ext_007873F0(void* self, void* out);
+extern void __thiscall ext_00727FE0(void* self, double val);
+extern void __thiscall ext_006D80A0(void* self);
+extern void __thiscall ext_006B9D70(void* self);
+extern void __thiscall ext_00787430(
+    void* self,
+    uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3,
+    uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
+
+extern void __thiscall fn_00777580(void* self, void* obj, int32_t index, int32_t expectedId) {
+    uint8_t slot[0x100];
+    uint8_t vec0[32];
+    uint8_t vec1[32];
+    uint8_t vec2[32];
+    uint8_t tmp0[32];
+    uint8_t tmp1[32];
+    uint8_t tmp2[32];
+
+    ext_006EA6D0(slot);
+    ext_006D2370(vec0);
+    ext_006D2370(vec1);
+    ext_006D2370(vec2);
+
+    bool ok = ext_006F7680(obj, index, slot);
+    if (ok) {
+        void* entryPtr = lift_field<void*>(slot, 0x00);
+        if (entryPtr != nullptr && ext_007025B0(entryPtr) == expectedId) {
+            goto valid_entry;
+        }
+        if (ext_006B9950(slot + 0x04) == 0) {
+            goto valid_entry;
+        }
+    }
+
+    ext_00787430(vec0, 0, 0, 0, 0, 0, 0, 0, 0x3FF00000u);
+    ext_00787430(vec1, 0, 0, 0, 0, 0, 0, 0, 0x3FF00000u);
+    ext_00787430(vec2, 0, 0x3FF00000u, 0, 0x3FF00000u, 0, 0x3FF00000u, 0, 0x3FF00000u);
+    goto cleanup;
+
+valid_entry:
+    if (ext_006B9950(slot + 0x04) == 0) {
+        int32_t val = ext_006E7460(slot + 0x04);
+        void* stream = reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+        ext_007275F0(stream, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00AAD720u)));
+        ext_007279A0(stream, val);
+        ext_007283B0(stream);
+    }
+
+    ext_007873F0(vec0, tmp0);
+    ext_007873F0(vec1, tmp1);
+    ext_007873F0(vec2, tmp2);
+
+    {
+        struct WriteItem {
+            const uint8_t* vec;
+            uint32_t offset;
+            uint32_t tag;
+        };
+        const WriteItem items[9] = {
+            {vec0, 0x00, 0x00AAD714u},
+            {vec0, 0x08, 0x00AAD708u},
+            {vec0, 0x10, 0x00AAD6FCu},
+            {vec1, 0x00, 0x00AAD6F0u},
+            {vec1, 0x08, 0x00AAD6E4u},
+            {vec1, 0x10, 0x00AAD6D8u},
+            {vec2, 0x00, 0x00AAD6CCu},
+            {vec2, 0x08, 0x00AAD6C0u},
+            {vec2, 0x10, 0x00AAD6B4u},
+        };
+        for (const auto& item : items) {
+            void* stream = reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+            double v = *reinterpret_cast<const double*>(item.vec + item.offset);
+            ext_007275F0(stream, reinterpret_cast<const char*>(static_cast<uintptr_t>(item.tag)));
+            ext_00727FE0(stream, v);
+            ext_007283B0(stream);
+        }
+    }
+
+cleanup:
+    ext_006D80A0(vec2);
+    ext_006D80A0(vec1);
+    ext_006D80A0(vec0);
+    ext_006D80A0(tmp2);
+    ext_006D80A0(tmp1);
+    ext_006D80A0(tmp0);
+    ext_006B9D70(slot + 0x04);
+}
+} // namespace lift_00777580
