@@ -5928,3 +5928,135 @@ int __cdecl fn_007F6AB0(
     return outCount;
 }
 } // namespace lift_007F6AB0
+
+// [0x007FE840]
+namespace lift_007FE840 {
+// @name sub_007FE840
+// @summary Initializes 4x4 block matrix pointers, extracts a symmetric submatrix into 4-wide column-major blocks, and computes rhs - M * x.
+// @field this +0x08 int32_t field_0x08
+// @field this +0x10 float* field_0x10
+// @field this +0x14 int32_t field_0x14
+// @field this +0x20 float** field_0x20
+// @field this +0x2c int32_t* field_0x2c
+// @field this +0x30 int32_t* field_0x30
+void __thiscall sub_007FE840(
+    void* self,
+    float* arg1,
+    const void* arg2,
+    const float* arg3,
+    const float* arg4,
+    const int32_t* arg5,
+    const int32_t* arg6,
+    int32_t arg7,
+    int32_t arg8,
+    int32_t arg9)
+{
+    int32_t field_0x08 = lift_field<int32_t>(self, 0x08);
+    float* field_0x10 = lift_field<float*>(self, 0x10);
+    int32_t field_0x14 = lift_field<int32_t>(self, 0x14);
+    float** field_0x20 = lift_field<float**>(self, 0x20);
+    int32_t* field_0x2c = lift_field<int32_t*>(self, 0x2c);
+    int32_t* field_0x30 = lift_field<int32_t*>(self, 0x30);
+
+    if (field_0x14 > 0) {
+        float* blk_base = field_0x10;
+        for (int32_t i = 0; i < field_0x14; ++i) {
+            float* cur = blk_base;
+            for (int32_t j = 0; j < field_0x14; ++j) {
+                field_0x20[i * field_0x14 + j] = cur;
+                cur += 16;
+            }
+            field_0x30[i] = 0;
+            field_0x2c[i] = field_0x14 - 1;
+            blk_base += field_0x14 * 16;
+        }
+    }
+
+    float* const* src_blocks = lift_field<float* const*>(arg2, 0x1c);
+    float* dst_row_blk = field_0x10;
+    int32_t col_in_blk = 0;
+
+    for (int32_t i = 0; i < arg7; ++i) {
+        int32_t row_idx = arg5[i];
+        int32_t row_blk = row_idx >> 2;
+        float* out_ptr = dst_row_blk + col_in_blk;
+
+        for (int32_t j = 0; j < arg7; ++j) {
+            int32_t col_idx = arg5[j];
+            int32_t blk_idx = (col_idx <= row_idx)
+                ? (row_blk * arg9 + (col_idx >> 2))
+                : ((col_idx >> 2) * arg9 + row_blk);
+            const float* blk = src_blocks[blk_idx];
+            if (blk != nullptr) {
+                int32_t elem_idx = (col_idx <= row_idx)
+                    ? ((row_idx & 3) + 4 * (col_idx & 3))
+                    : ((col_idx & 3) + 4 * (row_idx & 3));
+                *out_ptr = blk[elem_idx];
+            } else {
+                *out_ptr = 0.0f;
+            }
+            out_ptr += 4;
+        }
+
+        for (int32_t j = arg7; j < field_0x08; ++j) {
+            dst_row_blk[col_in_blk + 4 * j] = 0.0f;
+        }
+
+        col_in_blk = (col_in_blk + 1) & 3;
+        uint32_t adv = static_cast<uint32_t>(col_in_blk - 1) & static_cast<uint32_t>(field_0x08);
+        dst_row_blk += adv * 4;
+    }
+
+    if (col_in_blk != 0 && col_in_blk != 4) {
+        int32_t rem = 4 - col_in_blk;
+        float* pad_ptr = dst_row_blk + col_in_blk;
+        col_in_blk += rem;
+        for (int32_t c = 0; c < rem; ++c) {
+            for (int32_t j = 0; j < field_0x08; ++j) {
+                pad_ptr[4 * j] = 0.0f;
+            }
+            pad_ptr += 1;
+        }
+    }
+
+    int32_t tail_mod = ((arg7 - 1) & 3) + 1;
+    if (tail_mod < 4) {
+        int32_t diag_idx = field_0x08 - 1;
+        int32_t diag_col = col_in_blk - 1;
+        for (int32_t k = 0; k < 4 - tail_mod; ++k) {
+            dst_row_blk[4 * diag_idx + diag_col] = 1.0f;
+            diag_idx -= 1;
+            diag_col -= 1;
+        }
+    }
+
+    for (int32_t i = 0; i < arg7; ++i) {
+        arg1[i] = arg3[arg5[i]];
+    }
+    for (int32_t i = arg7; i < field_0x08; ++i) {
+        arg1[i] = 0.0f;
+    }
+
+    for (int32_t m = 0; m < arg8; ++m) {
+        int32_t col_c = arg6[m];
+        float val_c = arg4[col_c];
+        if (val_c == 0.0f) {
+            continue;
+        }
+        int32_t col_blk = col_c >> 2;
+        for (int32_t i = 0; i < arg7; ++i) {
+            int32_t row_d = arg5[i];
+            int32_t blk_idx = (row_d <= col_c)
+                ? (col_blk * arg9 + (row_d >> 2))
+                : ((row_d >> 2) * arg9 + col_blk);
+            const float* blk = src_blocks[blk_idx];
+            if (blk != nullptr) {
+                int32_t elem_idx = (row_d <= col_c)
+                    ? ((col_c & 3) + 4 * (row_d & 3))
+                    : ((row_d & 3) + 4 * (col_c & 3));
+                arg1[i] -= blk[elem_idx] * val_c;
+            }
+        }
+    }
+}
+} // namespace lift_007FE840
