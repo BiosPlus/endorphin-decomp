@@ -5819,3 +5819,73 @@ uint32_t __stdcall fn_0085C980(uint8_t* table, uint32_t class_index) {
     return 0;
 }
 } // namespace lift_0085C980
+
+// [0x00852EA0]
+namespace lift_00852EA0 {
+// @name aesEncryptPadded
+// @summary Encrypts data using AES in ECB or CBC mode with PKCS#7 padding.
+// @field AesContext +0x00 uint8_t mode_flag
+// @field AesContext +0x4C uint32_t rounds
+// @field AesContext +0x54 uint8_t round_keys
+
+extern void ext_008689F0(const uint8_t* in, uint8_t* out, const void* round_keys, uint32_t rounds);
+
+int32_t sub_00852EA0(const uint8_t* mode_iv, const uint8_t* ctx, const uint8_t* in, int32_t len, uint8_t* out) {
+    if (!mode_iv || !ctx || *ctx == 1) {
+        return -5;
+    }
+    if (!in || len <= 0) {
+        return 0;
+    }
+
+    uint8_t mode = *mode_iv;
+    if (mode != 1 && mode != 2) {
+        return -5;
+    }
+
+    int32_t num_blocks = len / 16;
+    int32_t padded_len = (num_blocks + 1) * 16;
+    int32_t pad_len = padded_len - len;
+    int32_t rem_len = 16 - pad_len;
+
+    uint32_t rounds = lift_field<uint32_t>(ctx, 0x4C);
+    const void* round_keys = ctx + 0x54;
+
+    uint8_t block[16];
+
+    if (mode == 2) {
+        const uint8_t* iv = mode_iv + 1;
+        for (int32_t i = 0; i < num_blocks; ++i) {
+            for (int j = 0; j < 4; ++j) {
+                uint32_t v_in = lift_field<uint32_t>(in, j * 4);
+                uint32_t v_iv = lift_field<uint32_t>(iv, j * 4);
+                lift_field<uint32_t>(block, j * 4) = v_in ^ v_iv;
+            }
+            ext_008689F0(block, out, round_keys, rounds);
+            iv = out;
+            in += 16;
+            out += 16;
+        }
+        for (int32_t i = 0; i < rem_len; ++i) {
+            block[i] = iv[i] ^ in[i];
+        }
+        for (int32_t i = rem_len; i < 16; ++i) {
+            block[i] = iv[i] ^ static_cast<uint8_t>(pad_len);
+        }
+        ext_008689F0(block, out, round_keys, rounds);
+    } else {
+        for (int32_t i = 0; i < num_blocks; ++i) {
+            ext_008689F0(in, out, round_keys, rounds);
+            in += 16;
+            out += 16;
+        }
+        if (rem_len > 0) {
+            std::memcpy(block, in, static_cast<size_t>(rem_len));
+        }
+        std::memset(block + rem_len, static_cast<uint8_t>(pad_len), static_cast<size_t>(pad_len));
+        ext_008689F0(block, out, round_keys, rounds);
+    }
+
+    return padded_len;
+}
+} // namespace lift_00852EA0

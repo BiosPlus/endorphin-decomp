@@ -10,6 +10,7 @@ namespace lifted_layout {
 struct AesContext_Fields {
     // +0x0   uint32_t                 field_0x00  (evidence: 0x006A5860, 0x006A5A30) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint8_t                  mode  (evidence: 0x008529D0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint8_t                  mode_flag  (evidence: 0x00852EA0) // CONFLICT: multiple definitions at +0x0
     // +0x4   int32_t                  keyBits  (evidence: 0x008529D0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 mode  (evidence: 0x006A5860, 0x006A5A30) // CONFLICT: multiple definitions at +0x4
     // +0x8   uint32_t                 field_0x08  (evidence: 0x006A5860, 0x006A5A30) // CONFLICT: multiple definitions at +0x8
@@ -21,7 +22,9 @@ struct AesContext_Fields {
     // +0x18  uint32_t                 iv3  (evidence: 0x006A5A30)
     // +0x1C  uint32_t                 numRounds  (evidence: 0x006A4FB0, 0x006A5390)
     // +0x20  uint32_t[60]             roundKeys  (evidence: 0x006A4FB0, 0x006A5390)
-    // +0x4C  int32_t                  rounds  (evidence: 0x008529D0)
-    // +0x54  uint32_t[60]             roundKeys  (evidence: 0x008529D0)
+    // +0x4C  int32_t                  rounds  (evidence: 0x008529D0) // CONFLICT: multiple definitions at +0x4C
+    // +0x4C  uint32_t                 rounds  (evidence: 0x00852EA0) // CONFLICT: multiple definitions at +0x4C
+    // +0x54  uint32_t[60]             roundKeys  (evidence: 0x008529D0) // CONFLICT: multiple definitions at +0x54
+    // +0x54  uint8_t                  round_keys  (evidence: 0x00852EA0) // CONFLICT: multiple definitions at +0x54
 };
 } // namespace lifted_layout
