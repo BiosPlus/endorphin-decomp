@@ -3439,3 +3439,26 @@ void __thiscall fn_004D9F50(void* self) {
     }
 }
 } // namespace lift_004D9F50
+
+// [0x004DA060] sub_004DA060 (40 bytes)
+namespace lift_004DA060 {
+// Known callee 0x004D9F50: Unknown::forwardChildSlotsAndApplyMotions_004D9F50 (Forwards each non-null child in the self slot array to its slot 7, then applies a unit-blend node motion for every node in the list at X+0x598 (X = self+0x214).)
+extern void ext_004D9F50();
+// Known callee 0x004D9C60: Unknown::visitChildRangeDispatch22C (For each DWORD child pointer in [this->field_0x04, this->field_0x08) (end re-read each iteration), if child->field_0x22c is non-null and this->field_0x1fa is set, call ext_00586A50(child->field_0x22c, 0x400, 0).)
+extern void ext_004D9C60();
+// Known callee 0x004D9BC0: invalidateChildrenAndHierarchy (If field_0x1fa is non-zero, notifies each element in the vector at field_0x20c via 0x00528BB0(0x1000, 0) and recurses on this+0x10 via 0x00586A50(0x1000, 0).)
+extern void ext_004D9BC0();
+
+// @name Unknown::flushPendingChildren_004DA060
+// @class Unknown
+// @summary If the pending flag at +0x211 is set, runs the child forwarding, child dispatch and invalidation helpers, then clears the flag.
+// @field Unknown +0x211 uint8_t pendingFlag
+void fn_004DA060(void* self) {
+    if (lift_field<uint8_t>(self, 0x211) != 0) {
+        ext_004D9F50();
+        ext_004D9C60();
+        ext_004D9BC0();
+        lift_field<uint8_t>(self, 0x211) = 0;
+    }
+}
+} // namespace lift_004DA060

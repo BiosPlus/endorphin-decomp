@@ -4508,7 +4508,8 @@ struct Unknown_Fields {
     // +0x210 uint32_t                 field_0x210  (evidence: 0x005AFB30, 0x005D1020, 0x007BBC80, 0x007CC770, 0x007CD510, 0x007CD530) // CONFLICT: multiple definitions at +0x210
     // +0x210 uint8_t                  field_0x210  (evidence: 0x004821F0, 0x004D9D70, 0x004D9DF0, 0x005DCA20) // CONFLICT: multiple definitions at +0x210
     // +0x210 uint32_t                 subobj_0x210_vtable  (evidence: 0x004B01F0) // CONFLICT: multiple definitions at +0x210
-    // +0x211 uint8_t                  field_0x211  (evidence: 0x004D9DF0)
+    // +0x211 uint8_t                  field_0x211  (evidence: 0x004D9DF0) // CONFLICT: multiple definitions at +0x211
+    // +0x211 uint8_t                  pendingFlag  (evidence: 0x004DA060) // CONFLICT: multiple definitions at +0x211
     // +0x214 DynamicArray             arr_214  (evidence: 0x00710310) // CONFLICT: multiple definitions at +0x214
     // +0x214 void*                    contextProvider  (evidence: 0x005B0080) // CONFLICT: multiple definitions at +0x214
     // +0x214 DWORD                    field_0x214  (evidence: 0x0070AC00, 0x0070AD00) // CONFLICT: multiple definitions at +0x214
