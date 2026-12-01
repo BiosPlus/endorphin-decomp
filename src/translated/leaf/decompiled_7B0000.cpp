@@ -9068,3 +9068,220 @@ extern int32_t fn_007BD870(void* stream) {
     return 0;
 }
 } // namespace lift_007BD870
+
+// [0x007B9D00]
+namespace lift_007B9D00 {
+// @name TIFFWriteNormalTag
+// @summary Dispatches writing a normal TIFF directory tag based on its field type and write count.
+// @field TIFFDirEntry +0x00 uint16_t tdir_tag
+// @field TIFFDirEntry +0x02 uint16_t tdir_type
+// @field TIFFDirEntry +0x04 uint32_t tdir_count
+// @field TIFFDirEntry +0x08 uint32_t tdir_offset
+// @field TIFFFieldInfo +0x00 uint32_t field_tag
+// @field TIFFFieldInfo +0x06 int16_t field_writecount
+// @field TIFFFieldInfo +0x08 uint32_t field_type
+// @field TIFF +0x150 uint16_t tif_header_magic
+// @field TIFF +0x15C uint32_t* tif_typeshift
+// @field TIFF +0x160 uint32_t* tif_typemask
+
+
+extern uint32_t ext_007990D0(uint32_t, ...);
+extern uint32_t ext_007BA4B0(uint32_t, uint32_t, uint32_t, void*, uint32_t, uint32_t);
+extern uint32_t ext_007BA690(uint32_t, uint32_t, uint32_t, void*, uint32_t, uint32_t);
+extern uint32_t ext_007BA550(void*, uint32_t, uint32_t, void*, uint32_t, const void*);
+extern uint32_t ext_007BA6D0(uint32_t, uint32_t, uint32_t, void*, uint32_t, uint32_t);
+extern uint32_t ext_007BA470(void*, void*, uint32_t);
+
+uint32_t fn_007B9D00(uint32_t tif, void* dir, const void* fip) {
+    uint16_t tag = lift_field<uint16_t>(fip, 0x00);
+    uint16_t writecount = lift_field<uint16_t>(fip, 0x06);
+    uint16_t field_type_w = lift_field<uint16_t>(fip, 0x08);
+    uint32_t field_type = lift_field<uint32_t>(fip, 0x08);
+    uint32_t field_tag = lift_field<uint32_t>(fip, 0x00);
+
+    lift_field<uint16_t>(dir, 0x00) = tag;
+    lift_field<uint16_t>(dir, 0x02) = field_type_w;
+    lift_field<uint32_t>(dir, 0x04) = static_cast<uint32_t>(writecount);
+
+    switch (field_type) {
+    case 3:  // TIFF_SHORT
+    case 8: { // TIFF_SSHORT
+        if (writecount > 1) {
+            uint32_t ptr = 0;
+            uint32_t wc = writecount;
+            if (writecount == 0xFFFF) {
+                ext_007990D0(tif, field_tag, &wc, &ptr);
+            } else {
+                ext_007990D0(tif, field_tag, &ptr);
+            }
+            if (!ext_007BA4B0(tif, field_type, field_tag, dir, wc & 0xFFFF, ptr)) {
+                return 0;
+            }
+        } else {
+            uint32_t val = 0;
+            ext_007990D0(tif, field_tag, &val);
+            uint32_t type_idx = lift_field<uint16_t>(dir, 0x02);
+            const uint32_t* typemask = lift_field<const uint32_t*>(reinterpret_cast<const void*>(static_cast<uintptr_t>(tif)), 0x160);
+            uint32_t masked = typemask[type_idx] & (val & 0xFFFF);
+            if (lift_field<uint16_t>(reinterpret_cast<const void*>(static_cast<uintptr_t>(tif)), 0x150) == 0x4D4D) {
+                const uint32_t* typeshift = lift_field<const uint32_t*>(reinterpret_cast<const void*>(static_cast<uintptr_t>(tif)), 0x15C);
+                masked <<= typeshift[type_idx];
+            }
+            lift_field<uint32_t>(dir, 0x08) = masked;
+        }
+        return 1;
+    }
+
+    case 4:  // TIFF_LONG
+    case 9: { // TIFF_SLONG
+        if (writecount > 1) {
+            uint32_t ptr = 0;
+            uint32_t wc = writecount;
+            if (writecount == 0xFFFF) {
+                ext_007990D0(tif, field_tag, &wc, &ptr);
+            } else {
+                ext_007990D0(tif, field_tag, &ptr);
+            }
+            if (!ext_007BA690(tif, field_type, field_tag, dir, wc & 0xFFFF, ptr)) {
+                return 0;
+            }
+        } else {
+            ext_007990D0(tif, field_tag, reinterpret_cast<uint8_t*>(dir) + 0x08);
+        }
+        return 1;
+    }
+
+    case 5:   // TIFF_RATIONAL
+    case 10: { // TIFF_SRATIONAL
+        if (writecount > 1) {
+            uint32_t ptr = 0;
+            uint32_t wc = writecount;
+            if (writecount == 0xFFFF) {
+                ext_007990D0(tif, field_tag, &wc, &ptr);
+            } else {
+                ext_007990D0(tif, field_tag, &ptr);
+            }
+            if (!ext_007BA550(reinterpret_cast<void*>(static_cast<uintptr_t>(tif)), field_type, field_tag, dir, wc & 0xFFFF, reinterpret_cast<const void*>(static_cast<uintptr_t>(ptr)))) {
+                return 0;
+            }
+        } else {
+            uint32_t val = 0;
+            ext_007990D0(tif, field_tag, &val);
+            if (!ext_007BA550(reinterpret_cast<void*>(static_cast<uintptr_t>(tif)), field_type, field_tag, dir, writecount, &val)) {
+                return 0;
+            }
+        }
+        return 1;
+    }
+
+    case 11: { // TIFF_FLOAT
+        if (writecount > 1) {
+            uint32_t ptr = 0;
+            uint32_t wc = writecount;
+            if (writecount == 0xFFFF) {
+                ext_007990D0(tif, field_tag, &wc, &ptr);
+            } else {
+                ext_007990D0(tif, field_tag, &ptr);
+            }
+            if (!ext_007BA690(tif, field_type, field_tag, dir, wc & 0xFFFF, ptr)) {
+                return 0;
+            }
+        } else {
+            uint32_t val = 0;
+            ext_007990D0(tif, field_tag, &val);
+            if (!ext_007BA690(tif, field_type, field_tag, dir, writecount, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&val)))) {
+                return 0;
+            }
+        }
+        return 1;
+    }
+
+    case 12: { // TIFF_DOUBLE
+        if (writecount > 1) {
+            uint32_t ptr = 0;
+            uint32_t wc = writecount;
+            if (writecount == 0xFFFF) {
+                ext_007990D0(tif, field_tag, &wc, &ptr);
+            } else {
+                ext_007990D0(tif, field_tag, &ptr);
+            }
+            if (!ext_007BA6D0(tif, field_type, field_tag, dir, wc & 0xFFFF, ptr)) {
+                return 0;
+            }
+        } else {
+            double val = 0.0;
+            ext_007990D0(tif, field_tag, &val);
+            if (!ext_007BA6D0(tif, field_type, field_tag, dir, writecount, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&val)))) {
+                return 0;
+            }
+        }
+        return 1;
+    }
+
+    case 2: { // TIFF_ASCII
+        uint32_t str_ptr = 0;
+        ext_007990D0(tif, field_tag, &str_ptr);
+        const char* s = reinterpret_cast<const char*>(static_cast<uintptr_t>(str_ptr));
+        uint32_t len = 0;
+        while (s[len] != '\0') {
+            len++;
+        }
+        lift_field<uint32_t>(dir, 0x04) = len + 1;
+        if (!ext_007BA470(reinterpret_cast<void*>(static_cast<uintptr_t>(tif)), dir, str_ptr)) {
+            return 0;
+        }
+        return 1;
+    }
+
+    case 1:  // TIFF_BYTE
+    case 6: { // TIFF_SBYTE
+        if (writecount > 1) {
+            uint32_t ptr = 0;
+            if (writecount == 0xFFFF) {
+                uint32_t wc = 0;
+                ext_007990D0(tif, field_tag, &wc, &ptr);
+                lift_field<uint32_t>(dir, 0x04) = wc & 0xFFFF;
+            } else if (writecount == 0xFFFD) {
+                uint32_t wc = 0;
+                ext_007990D0(tif, field_tag, &wc, &ptr);
+                lift_field<uint32_t>(dir, 0x04) = wc;
+            } else {
+                ext_007990D0(tif, field_tag, &ptr);
+            }
+            if (!ext_007BA470(reinterpret_cast<void*>(static_cast<uintptr_t>(tif)), dir, ptr)) {
+                return 0;
+            }
+        } else {
+            uint32_t val = 0;
+            ext_007990D0(tif, field_tag, &val);
+            if (!ext_007BA470(reinterpret_cast<void*>(static_cast<uintptr_t>(tif)), dir, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&val)))) {
+                return 0;
+            }
+        }
+        return 1;
+    }
+
+    case 7: { // TIFF_UNDEFINED
+        uint32_t ptr = 0;
+        if (writecount == 0xFFFF) {
+            uint32_t wc = 0;
+            ext_007990D0(tif, field_tag, &wc, &ptr);
+            lift_field<uint32_t>(dir, 0x04) = wc & 0xFFFF;
+        } else if (writecount == 0xFFFD) {
+            uint32_t wc = 0;
+            ext_007990D0(tif, field_tag, &wc, &ptr);
+            lift_field<uint32_t>(dir, 0x04) = wc;
+        } else {
+            ext_007990D0(tif, field_tag, &ptr);
+        }
+        if (!ext_007BA470(reinterpret_cast<void*>(static_cast<uintptr_t>(tif)), dir, ptr)) {
+            return 0;
+        }
+        return 1;
+    }
+
+    default:
+        return 1;
+    }
+}
+} // namespace lift_007B9D00
