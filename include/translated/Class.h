@@ -74,6 +74,7 @@ struct Class_Fields {
     // +0xC0  uint32_t                 deque_mysize  (evidence: 0x0043D620)
     // +0xF8  int32_t                  field_0xf8  (evidence: 0x0043CE40)
     // +0x100 uint32_t                 cached_offset  (evidence: 0x007513B0)
+    // +0x128 StringMap                field_0x128  (evidence: 0x0074FDB0)
     // +0x158 void*                    field_0x158  (evidence: 0x006C30A0)
     // +0x240 void*                    field_0x240  (evidence: 0x00480130)
     // +0x268 void*                    field_0x268  (evidence: 0x00702660)

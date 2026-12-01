@@ -2393,3 +2393,107 @@ void* fn_007421F0(void* self) {
     return self;
 }
 } // namespace lift_007421F0
+
+// [0x0074FDB0]
+namespace lift_0074FDB0 {
+// @name sub_0074FDB0
+// @summary Parses key-value pairs from a token stream into a StringMap at +0x128
+// @field Class +0x128 StringMap field_0x128
+
+
+
+extern void* ext_006A5C62(uint32_t size);
+extern void ext_006A5C5C(void* ptr);
+extern uint8_t __thiscall ext_007515F0(void* self, uint32_t* token_type, char* buf);
+extern void __thiscall ext_00782D90(void* self, const char* key, uint32_t value);
+
+extern uint32_t mem_0092521C;
+
+extern uint8_t __thiscall fn_0074FDB0(void* self) {
+    char* buf = static_cast<char*>(ext_006A5C62(0x4D8));
+    char* name_buf = static_cast<char*>(ext_006A5C62(0x4D8));
+    uint32_t token_type = 0xFFFFFFFFu;
+    uint32_t val1 = 0;
+    uint32_t val2 = 1;
+
+    using sscanf_fn = int(__cdecl*)(const char*, const char*, ...);
+
+    auto cleanup_fail = [&]() -> uint8_t {
+        ext_006A5C5C(buf);
+        ext_006A5C5C(name_buf);
+        return 0;
+    };
+
+    while (true) {
+        if (token_type == 0 && std::strcmp(buf, reinterpret_cast<const char*>(0x00AAE834)) == 0) {
+            ext_006A5C5C(buf);
+            ext_006A5C5C(name_buf);
+            return 1;
+        }
+
+        if (!ext_007515F0(self, &token_type, buf)) {
+            return cleanup_fail();
+        }
+        if (token_type != 0) {
+            continue;
+        }
+        if (std::strcmp(buf, reinterpret_cast<const char*>(0x00AAE82C)) != 0) {
+            continue;
+        }
+
+        if (!ext_007515F0(self, &token_type, buf)) {
+            return cleanup_fail();
+        }
+        if (token_type != 2 || std::strcmp(buf, reinterpret_cast<const char*>(0x00AAE824)) != 0) {
+            while (true) {
+                if (token_type == 0 && std::strcmp(buf, reinterpret_cast<const char*>(0x00AAE81C)) == 0) {
+                    break;
+                }
+                if (!ext_007515F0(self, &token_type, buf)) {
+                    return cleanup_fail();
+                }
+            }
+            continue;
+        }
+
+        if (!ext_007515F0(self, &token_type, buf)) {
+            return cleanup_fail();
+        }
+
+        while (true) {
+            if (token_type == 0) {
+                if (std::strcmp(buf, reinterpret_cast<const char*>(0x00AAE81C)) == 0) {
+                    break;
+                }
+                if (std::strcmp(buf, reinterpret_cast<const char*>(0x00AAE824)) == 0) {
+                    if (!ext_007515F0(self, &token_type, buf)) {
+                        return cleanup_fail();
+                    }
+                    while (token_type != 0) {
+                        if (token_type == 2) {
+                            std::strcpy(name_buf, buf);
+                        } else if (token_type == 0x3E) {
+                            reinterpret_cast<sscanf_fn>(mem_0092521C)(
+                                buf, reinterpret_cast<const char*>(0x00AA86A4), &val1);
+                        } else if (token_type == 0x122) {
+                            reinterpret_cast<sscanf_fn>(mem_0092521C)(
+                                buf, reinterpret_cast<const char*>(0x00AA86A4), &val2);
+                        }
+                        if (!ext_007515F0(self, &token_type, buf)) {
+                            return cleanup_fail();
+                        }
+                    }
+                    if (std::strcmp(name_buf, reinterpret_cast<const char*>(0x00B5D2C0)) != 0) {
+                        ext_00782D90(static_cast<uint8_t*>(self) + 0x128, name_buf, val1);
+                    }
+                    continue;
+                }
+            }
+
+            if (!ext_007515F0(self, &token_type, buf)) {
+                return cleanup_fail();
+            }
+        }
+    }
+}
+} // namespace lift_0074FDB0
