@@ -6707,3 +6707,226 @@ void fn_006A8D90(void* self, void* dc, int32_t a, int32_t b, int32_t c, int32_t 
     reinterpret_cast<CStrDtor_t>(fp(mem_009242F4))(cs_main);
 }
 } // namespace lift_006A8D90
+
+// [0x006A9C60]
+namespace lift_006A9C60 {
+// @name Unknown::onPaint_006A9C60
+// @class Unknown
+// @summary Handles WM_PAINT for the control, rendering background, bevel/masked bitmaps, grid/item rows, selection highlight, and footer bevels via a compatible memory DC.
+// @field Unknown +0x20 HWND hWnd
+// @field Unknown +0x68 void* field_0x68
+// @field Unknown +0xe4 int32_t field_0xe4
+// @field Unknown +0xe8 int32_t field_0xe8
+// @field Unknown +0xf6 uint8_t field_0xf6
+// @field Unknown +0xf8 int32_t field_0xf8
+// @field Unknown +0xfc uint8_t field_0xfc
+// @field Unknown +0x179 uint8_t field_0x179
+// @field Unknown +0x184 uint32_t field_0x184
+// @field Unknown +0x18c uint32_t field_0x18c
+
+
+void __thiscall ext_006A9210(void* self, RECT* rc);
+void __thiscall ext_006A5ECC(void* self, void* wnd);
+void __thiscall ext_006A61A2(void* self);
+void __thiscall ext_006A6190(void* self, HDC hdc);
+void __thiscall ext_006A5FFE(void* self, void* obj);
+void* __stdcall ext_006A6196(HDC hdc, void* obj);
+void __thiscall ext_006A8A60(void* self, void* dc, RECT rc);
+void __thiscall ext_006A6172(void* self, const RECT* rc, uint32_t color);
+uint32_t __thiscall ext_006A7BA0(void* self);
+void __thiscall ext_006A6148(void* self, int style, int width, uint32_t color);
+void* __thiscall ext_006A610C(void* self, void* pen);
+int32_t __thiscall ext_00626440(void* self);
+void* __thiscall ext_006A6106(void* self, POINT* ret, int x, int y);
+void __thiscall ext_006A6100(void* self, int x, int y);
+void* __thiscall ext_006A7C20(void* self, void* node);
+void __cdecl ext_006B1510(uint32_t rgb, double* h, double* s, double* l);
+int32_t __cdecl ext_006B13F0(double h, double s, double l);
+void __thiscall ext_006A636A(void* self, int index);
+void __thiscall ext_006A5FF2(void* self);
+void __thiscall ext_006A8D90(void* self, void* dc, RECT rc);
+void __thiscall ext_006A619C(void* self);
+void __thiscall ext_006A5EBA(void* self);
+
+extern uintptr_t mem_0092566C;
+extern uintptr_t mem_009240AC;
+extern uintptr_t mem_0092408C;
+extern uintptr_t mem_009240F8;
+extern uintptr_t mem_0092564C;
+extern uintptr_t mem_00925678;
+extern double mem_00990D30;
+extern uintptr_t mem_009240A0;
+
+void __thiscall fn_006A9C60(void* self) {
+    using GetClientRectFn = BOOL(__stdcall*)(HWND, RECT*);
+    using CreateCompatibleDCFn = HDC(__stdcall*)(HDC);
+    using CreateCompatibleBitmapFn = HBITMAP(__stdcall*)(HDC, int, int);
+    using BitBltFn = BOOL(__stdcall*)(HDC, int, int, int, int, HDC, int, int, DWORD);
+    using OffsetRectFn = BOOL(__stdcall*)(RECT*, int, int);
+    using InflateRectFn = BOOL(__stdcall*)(RECT*, int, int);
+    using RectangleFn = BOOL(__stdcall*)(HDC, int, int, int, int);
+
+    auto pGetClientRect = reinterpret_cast<GetClientRectFn>(mem_0092566C);
+    auto pCreateCompatibleDC = reinterpret_cast<CreateCompatibleDCFn>(mem_009240AC);
+    auto pCreateCompatibleBitmap = reinterpret_cast<CreateCompatibleBitmapFn>(mem_0092408C);
+    auto pBitBlt = reinterpret_cast<BitBltFn>(mem_009240F8);
+    auto pOffsetRect = reinterpret_cast<OffsetRectFn>(mem_0092564C);
+    auto pInflateRect = reinterpret_cast<InflateRectFn>(mem_00925678);
+    auto pRectangle = reinterpret_cast<RectangleFn>(mem_009240A0);
+
+    RECT clientRect{};
+    pGetClientRect(lift_field<HWND>(self, 0x20), &clientRect);
+
+    RECT adjRect{};
+    ext_006A9210(self, &adjRect);
+
+    uint8_t paintDC[128]{};
+    ext_006A5ECC(paintDC, self);
+    HDC paintHdc = *reinterpret_cast<HDC*>(paintDC + 4);
+
+    uint8_t memDC[32]{};
+    ext_006A61A2(memDC);
+    ext_006A6190(memDC, pCreateCompatibleDC(paintHdc));
+    HDC memHdc = *reinterpret_cast<HDC*>(memDC + 4);
+
+    uint8_t bmp[16]{};
+    HBITMAP hBmp = pCreateCompatibleBitmap(
+        paintHdc,
+        clientRect.right - clientRect.left,
+        clientRect.bottom - clientRect.top);
+    ext_006A5FFE(bmp, hBmp);
+    HBITMAP hBmpObj = *reinterpret_cast<HBITMAP*>(bmp + 4);
+    void* oldBmp = ext_006A6196(memHdc, hBmpObj);
+
+    if (lift_field<uint8_t>(self, 0xfc) != 0) {
+        RECT topRect{};
+        topRect.left = clientRect.left;
+        topRect.top = clientRect.top;
+        topRect.right = clientRect.right;
+        topRect.bottom = clientRect.top + 0x1c;
+        ext_006A8A60(self, memDC, topRect);
+        pBitBlt(
+            paintHdc,
+            0,
+            0,
+            clientRect.right - clientRect.left,
+            topRect.bottom - topRect.top,
+            memHdc,
+            0,
+            0,
+            0x00CC0020);
+    }
+
+    ext_006A6172(memDC, &adjRect, lift_field<uint32_t>(self, 0x18c));
+
+    uint8_t pen[16]{};
+    ext_006A6148(pen, 0, 1, ext_006A7BA0(self));
+    void* oldPen = ext_006A610C(memDC, pen);
+
+    POINT pt{};
+    if (lift_field<uint8_t>(self, 0x179) != 0) {
+        int32_t w = ext_00626440(self);
+        RECT boxRect{};
+        boxRect.left = adjRect.left;
+        boxRect.top = adjRect.top;
+        boxRect.right = w + adjRect.left + 1;
+        boxRect.bottom = adjRect.bottom;
+        ext_006A6172(memDC, &boxRect, ext_006A7BA0(self));
+    } else {
+        int32_t x = lift_field<int32_t>(self, 0xe4);
+        ext_006A6106(memDC, &pt, x, adjRect.top);
+        ext_006A6100(memDC, x, adjRect.bottom);
+    }
+
+    RECT rowRect{};
+    rowRect.left = adjRect.left;
+    rowRect.top = adjRect.top;
+    rowRect.right = adjRect.right;
+    rowRect.bottom = adjRect.top + lift_field<int32_t>(self, 0xe8);
+
+    void* node = lift_field<void*>(self, 0x68);
+    while (node != nullptr) {
+        int32_t visible = 1;
+        using NodeVisFn = void(__thiscall*)(void*, RECT, int32_t*);
+        auto vtbl = *reinterpret_cast<uintptr_t**>(node);
+        auto fn = reinterpret_cast<NodeVisFn>(vtbl[0x1c / sizeof(uintptr_t)]);
+        fn(node, rowRect, &visible);
+
+        if (visible != 0) {
+            ext_006A610C(memDC, pen);
+            int32_t x = lift_field<int32_t>(self, 0xe4);
+            ext_006A6106(memDC, &pt, x, rowRect.bottom - 1);
+            ext_006A6100(memDC, rowRect.right, rowRect.bottom - 1);
+        }
+
+        pOffsetRect(&rowRect, 0, lift_field<int32_t>(self, 0xe8));
+        node = ext_006A7C20(self, node);
+        if (rowRect.top > adjRect.bottom) {
+            break;
+        }
+    }
+
+    if (lift_field<uint8_t>(self, 0x179) != 0) {
+        double h = 0.0;
+        double s = 0.0;
+        double l = 0.0;
+        ext_006B1510(lift_field<uint32_t>(self, 0x184), &h, &s, &l);
+        int32_t borderColor = ext_006B13F0(h, s, mem_00990D30);
+
+        RECT frameRect = adjRect;
+        pInflateRect(&frameRect, 1, 1);
+
+        uint8_t framePen[16]{};
+        ext_006A6148(framePen, 0, 1, static_cast<uint32_t>(borderColor));
+        void* prevPen = ext_006A610C(memDC, framePen);
+        ext_006A636A(memDC, 5);
+        pRectangle(memHdc, frameRect.left, frameRect.top, frameRect.right, frameRect.bottom);
+        ext_006A610C(memDC, prevPen);
+        ext_006A5FF2(framePen);
+    }
+
+    ext_006A610C(memDC, oldPen);
+
+    if (lift_field<uint8_t>(self, 0x179) != 0) {
+        pInflateRect(&adjRect, 1, 1);
+    }
+
+    pBitBlt(
+        paintHdc,
+        adjRect.left,
+        adjRect.top,
+        adjRect.right - adjRect.left,
+        adjRect.bottom - adjRect.top,
+        memHdc,
+        adjRect.left,
+        adjRect.top,
+        0x00CC0020);
+
+    if (lift_field<uint8_t>(self, 0xf6) != 0) {
+        RECT bottomRect{};
+        bottomRect.left = clientRect.left;
+        bottomRect.top = clientRect.bottom - lift_field<int32_t>(self, 0xf8);
+        bottomRect.right = clientRect.right;
+        bottomRect.bottom = clientRect.bottom;
+        ext_006A8D90(self, memDC, bottomRect);
+        pBitBlt(
+            paintHdc,
+            bottomRect.left,
+            bottomRect.top,
+            bottomRect.right - bottomRect.left,
+            bottomRect.bottom - bottomRect.top,
+            memHdc,
+            bottomRect.left,
+            bottomRect.top,
+            0x00CC0020);
+    }
+
+    void* restoreBmp = oldBmp ? *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(oldBmp) + 4) : nullptr;
+    ext_006A6196(memHdc, restoreBmp);
+
+    ext_006A5FF2(pen);
+    ext_006A5FF2(bmp);
+    ext_006A619C(memDC);
+    ext_006A5EBA(paintDC);
+}
+} // namespace lift_006A9C60
