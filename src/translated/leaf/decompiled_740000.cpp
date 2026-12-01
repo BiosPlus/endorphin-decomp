@@ -3176,3 +3176,195 @@ extern void __stdcall fn_00742ED0(void* self) {
     applyNamedTransform(self, container, 0x00AA88D0, 0x00AA8C98, 1.0);
 }
 } // namespace lift_00742ED0
+
+// [0x0074EA30]
+namespace lift_0074EA30 {
+// @name Mesh::computeSmoothingGroupNormals
+// @class Mesh
+// @summary Computes and assigns face or averaged vertex normals per smoothing group.
+// @field Mesh +0x174 byte[0x30] field_0x174
+// @field Mesh +0x1A4 byte[0x30] field_0x1A4
+
+
+    void __thiscall ext_00784620(void* self, uint32_t arg);
+    void __thiscall ext_00784640(void* self);
+    void* __thiscall ext_00784750(void* self, int32_t idx, uint32_t* outKey);
+    void __stdcall ext_006A6C99(void* arr, uint32_t elemSize, uint32_t count, void* ctor, void* dtor);
+    void* __thiscall ext_006D2AA0(void* self, void* out, uint32_t index);
+    void* __thiscall ext_007873F0(void* self, const void* src);
+    void __thiscall ext_006D80A0(void* self);
+    void* __stdcall ext_0074F530(void* out, const void* src);
+    void* __thiscall ext_006D2390(void* self, const void* src);
+    int32_t __thiscall ext_006D2BD0(void* self, uint32_t* args);
+    void __stdcall ext_006A6D5C(void* arr, uint32_t elemSize, uint32_t count, void* dtor);
+    uint32_t __thiscall ext_007846D0(void* self, uint32_t key, int32_t* outIndex);
+    void* __cdecl ext_006A5C62(uint32_t size);
+    void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+    int32_t __thiscall ext_00784650(void* self, uint32_t value, uint32_t payload);
+    int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+    void __thiscall ext_006D2370(void* self);
+    void __thiscall ext_006D26D0(void* self, const void* src);
+    void __thiscall ext_006D29A0(void* self);
+    void __thiscall ext_006D2160(void* self);
+    void __cdecl ext_006A5C5C(void* ptr);
+    void __thiscall ext_00784720(void* self);
+
+bool __thiscall fn_0074EA30(void* self, void* smoothingGroups) {
+    uint8_t localTable[0x14];
+    ext_00784620(localTable, 0x14);
+
+    uint32_t groupKey = 0;
+    int32_t groupCount = lift_field<int32_t>(smoothingGroups, 0x04);
+    if (groupCount <= 0) {
+        ext_00784640(localTable);
+        return false;
+    }
+
+    ext_00784750(smoothingGroups, 0, nullptr);
+
+    for (int32_t outerIdx = 0; outerIdx < groupCount; ++outerIdx) {
+        void* groupPtr = ext_00784750(smoothingGroups, outerIdx, &groupKey);
+        int32_t faceCount = lift_field<int32_t>(groupPtr, 0x00);
+
+        if (groupKey == 0) {
+            for (int32_t i = 0; i < faceCount; ++i) {
+                void** faces = lift_field<void**>(groupPtr, 0x10);
+                void* face = faces[i];
+                int32_t vertCount = lift_field<int32_t>(face, 0x04);
+
+                if (lift_field<uint8_t>(face, 0x00) == 0) {
+                    uint8_t verts[3 * 0x20];
+                    ext_006A6C99(verts, 0x20, 3, (void*)&ext_006D2370, (void*)&ext_006D80A0);
+
+                    uint32_t* vIndices = lift_field<uint32_t*>(face, 0x24);
+                    for (int32_t k = 0; k < 3; ++k) {
+                        uint8_t tmp[0x20];
+                        void* p = ext_006D2AA0((uint8_t*)self + 0x174, tmp, vIndices[k]);
+                        ext_007873F0(&verts[k * 0x20], p);
+                        ext_006D80A0(tmp);
+                    }
+
+                    uint8_t normalOut[0x20];
+                    ext_0074F530(normalOut, verts);
+
+                    uint8_t normalArg[0x20];
+                    ext_006D2390(normalArg, normalOut);
+                    int32_t normIdx = ext_006D2BD0((uint8_t*)self + 0x1A4, (uint32_t*)normalArg);
+
+                    int32_t* normSlots = lift_field<int32_t*>(face, 0x54);
+                    for (int32_t m = 0; m < vertCount; ++m) {
+                        normSlots[m] = normIdx;
+                    }
+
+                    ext_006D80A0(normalOut);
+                    ext_006A6D5C(verts, 0x20, 3, (void*)&ext_006D80A0);
+                }
+            }
+        } else {
+            for (int32_t i = 0; i < faceCount; ++i) {
+                void** faces = lift_field<void**>(groupPtr, 0x10);
+                void* face = faces[i];
+                int32_t vertCount = lift_field<int32_t>(face, 0x04);
+                uint32_t* vIndices = lift_field<uint32_t*>(face, 0x24);
+
+                for (int32_t j = 0; j < vertCount; ++j) {
+                    uint32_t vIdx = vIndices[j];
+                    void* arr = (void*)(uintptr_t)ext_007846D0(localTable, vIdx, nullptr);
+                    if (!arr) {
+                        arr = ext_006A5C62(0x18);
+                        if (arr) {
+                            ext_006D2130(arr, 0x10, 4);
+                            lift_field<uintptr_t>(arr, 0x14) = (uintptr_t)((uint8_t*)arr + 0x10);
+                        }
+                        ext_00784650(localTable, vIdx, (uint32_t)(uintptr_t)arr);
+                    }
+                    int32_t pairVal = i;
+                    ext_006D2170(arr, lift_field<int32_t>(arr, 0x00), &pairVal);
+                    pairVal = j;
+                    ext_006D2170(arr, lift_field<int32_t>(arr, 0x00), &pairVal);
+                }
+            }
+
+            int32_t tableCount = lift_field<int32_t>(localTable, 0x04);
+            for (int32_t t = 0; t < tableCount; ++t) {
+                void* arr = ext_00784750(localTable, t, nullptr);
+                int32_t arrCount = lift_field<int32_t>(arr, 0x00);
+
+                uint8_t sumNorm[0x20];
+                uint8_t faceNorm[0x20];
+                ext_006D2370(sumNorm);
+                ext_006D2370(faceNorm);
+
+                bool anyComputed = false;
+                int32_t* entries = lift_field<int32_t*>(arr, 0x10);
+                void** faces = lift_field<void**>(groupPtr, 0x10);
+
+                for (int32_t k = 0; k < arrCount; k += 2) {
+                    int32_t fIdx = entries[k];
+                    int32_t vPos = entries[k + 1];
+                    void* face = faces[fIdx];
+                    int32_t* normSlots = lift_field<int32_t*>(face, 0x54);
+                    int32_t nIdx = normSlots[vPos];
+
+                    if (nIdx == -1) {
+                        anyComputed = true;
+                        uint8_t verts[3 * 0x20];
+                        ext_006A6C99(verts, 0x20, 3, (void*)&ext_006D2370, (void*)&ext_006D80A0);
+
+                        uint32_t* vIndices = lift_field<uint32_t*>(face, 0x24);
+                        for (int32_t m = 0; m < 3; ++m) {
+                            uint8_t tmp[0x20];
+                            void* p = ext_006D2AA0((uint8_t*)self + 0x174, tmp, vIndices[m]);
+                            ext_007873F0(&verts[m * 0x20], p);
+                            ext_006D80A0(tmp);
+                        }
+
+                        uint8_t normalOut[0x20];
+                        void* res = ext_0074F530(normalOut, verts);
+                        ext_007873F0(faceNorm, res);
+                        ext_006D80A0(normalOut);
+                        ext_006D26D0(sumNorm, faceNorm);
+                        ext_006A6D5C(verts, 0x20, 3, (void*)&ext_006D80A0);
+                    } else {
+                        uint8_t tmp[0x20];
+                        void* p = ext_006D2AA0((uint8_t*)self + 0x1A4, tmp, nIdx);
+                        ext_007873F0(faceNorm, p);
+                        ext_006D80A0(tmp);
+                        ext_006D26D0(sumNorm, faceNorm);
+                    }
+                }
+
+                if (anyComputed) {
+                    ext_006D29A0(sumNorm);
+                    uint8_t normalArg[0x20];
+                    ext_006D2390(normalArg, sumNorm);
+                    int32_t newNormIdx = ext_006D2BD0((uint8_t*)self + 0x1A4, (uint32_t*)normalArg);
+
+                    for (int32_t k = 0; k < arrCount; k += 2) {
+                        int32_t fIdx = entries[k];
+                        int32_t vPos = entries[k + 1];
+                        void* face = faces[fIdx];
+                        int32_t* normSlots = lift_field<int32_t*>(face, 0x54);
+                        if (normSlots[vPos] == -1) {
+                            normSlots[vPos] = newNormIdx;
+                        }
+                    }
+                }
+
+                if (arr) {
+                    ext_006D2160(arr);
+                    ext_006A5C5C(arr);
+                }
+
+                ext_006D80A0(faceNorm);
+                ext_006D80A0(sumNorm);
+            }
+        }
+
+        ext_00784720(localTable);
+    }
+
+    ext_00784640(localTable);
+    return true;
+}
+} // namespace lift_0074EA30
