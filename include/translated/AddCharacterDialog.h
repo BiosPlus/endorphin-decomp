@@ -17,6 +17,7 @@ struct AddCharacterDialog_Fields {
     // +0x54  void* field_0x54 (sub-object passed as this to vfunc_3)  (evidence: 0x0043B4D0)
     // +0x64  void* field_0x64 (sub-object passed as this to vfunc_3)  (evidence: 0x0043B4D0)
     // +0x74  void* field_0x74 (sub-object passed as this to vfunc_3)  (evidence: 0x0043B4D0)
-    // +0x340 uint8_t field_0x340[1] (embedded CWnd control passed as this to ext_006A5FDA)  (evidence: 0x0040D070)
+    // +0x340 uint8_t field_0x340[1] (embedded CWnd control passed as this to ext_006A5FDA)  (evidence: 0x0040D070) // CONFLICT: multiple definitions at +0x340
+    // +0x340 uint8_t field_0x340[4] (embedded control object; its vptr is read and vtable slot 0x148 is called with this=+0x340)  (evidence: 0x0040CF60) // CONFLICT: multiple definitions at +0x340
 };
 } // namespace lifted_layout

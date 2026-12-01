@@ -8763,3 +8763,54 @@ void* fn_0040DF30(void* self, void* b, uint32_t mode) {
     return b;
 }
 } // namespace lift_0040DF30
+
+// [0x0040CF60]
+namespace lift_0040CF60 {
+// @name AddCharacterDialog::isSelectionValid
+// @class AddCharacterDialog
+// @summary Returns true if (first name empty and second non-empty) or (both selected names non-empty and the control at +0x340 vfunc 0x148 returns nonzero).
+// @field AddCharacterDialog +0x340 uint8_t field_0x340[4] (embedded control object; its vptr is read and vtable slot 0x148 is called with this=+0x340)
+
+extern void* __thiscall ext_0040C7F0(void* self, void* out_str, uint32_t mode);
+
+extern int mem_00924FC0;          // MSVCP80!operator==(const std::string&, const char*)
+extern int mem_00924FC8;          // MSVCP80!operator!=(const std::string&, const char*)
+extern int mem_00924FF4;          // MSVCP80!std::string::~string()
+extern const char mem_00928B5D[]; // empty string literal
+
+bool __thiscall fn_0040CF60(void* self) {
+    using StrCmpCStrFn = bool (__cdecl*)(const void* str, const char* cstr);
+    using StrDtorFn = void (__thiscall*)(void* str);
+    using CtrlStateFn = int (__thiscall*)(void* ctrl);
+
+    uint8_t str0[28] = {};
+    ext_0040C7F0(self, str0, 0);
+
+    uint8_t str1[28] = {};
+    ext_0040C7F0(self, str1, 1);
+
+    auto str_eq = *reinterpret_cast<StrCmpCStrFn*>(&mem_00924FC0);
+    auto str_ne = *reinterpret_cast<StrCmpCStrFn*>(&mem_00924FC8);
+    auto str_dtor = *reinterpret_cast<StrDtorFn*>(&mem_00924FF4);
+
+    // A: str0 == "" && str1 != ""
+    bool first_empty_second_set = str_eq(str0, mem_00928B5D)
+        && str_ne(str1, mem_00928B5D);
+
+    // C: str0 != "" && str1 != ""
+    bool both_set = str_ne(str0, mem_00928B5D)
+        && str_ne(str1, mem_00928B5D);
+
+    // D: vfunc slot 0x148 of the embedded control at +0x340 (always called)
+    uint8_t* ctrl = static_cast<uint8_t*>(self) + 0x340;
+    uint8_t* vtbl = *reinterpret_cast<uint8_t**>(ctrl);
+    auto ctrl_state = *reinterpret_cast<CtrlStateFn*>(vtbl + 0x148);
+    bool ctrl_ok = ctrl_state(ctrl) != 0;
+
+    bool result = first_empty_second_set || (both_set && ctrl_ok);
+
+    str_dtor(str1);
+    str_dtor(str0);
+    return result;
+}
+} // namespace lift_0040CF60
