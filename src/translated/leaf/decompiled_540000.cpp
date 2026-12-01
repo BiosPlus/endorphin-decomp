@@ -7133,3 +7133,214 @@ void __thiscall fn_0054D420(void* self, void* xmlNode) {
     *reinterpret_cast<float*>(base + 0xCC) = parse_attr_float(finalNode, mem_00A9F6D0);
 }
 } // namespace lift_0054D420
+
+// [0x005428E0]
+namespace lift_005428E0 {
+// @name ViewportManager::initDefaultCameras
+// @class ViewportManager
+// @summary Clears the camera map, creates default perspective and orthogonal cameras, and assigns them to the four viewport panes.
+// @field ViewportManager +0x04 uint8_t field_0x04
+// @field ViewportManager +0x08 uint8_t pane0
+// @field ViewportManager +0x1c uint8_t pane0Flag
+// @field ViewportManager +0x44 uint8_t pane1
+// @field ViewportManager +0x58 uint8_t pane1Flag
+// @field ViewportManager +0x80 uint8_t pane2
+// @field ViewportManager +0x94 uint8_t pane2Flag
+// @field ViewportManager +0xbc uint8_t pane3
+// @field ViewportManager +0xd0 uint8_t pane3Flag
+// @field ViewportManager +0xf8 uint32_t field_0xf8
+// @field ViewportManager +0x100 uint32_t width
+// @field ViewportManager +0x104 uint32_t height
+// @field ViewportManager +0x108 uint32_t field_0x108
+// @field ViewportManager +0x10c uint8_t cameraMap
+// @field ViewportManager +0x130 uint32_t field_0x130
+// @field ViewportManager +0x13e uint8_t field_0x13e
+
+
+struct MsvcString {
+    uint32_t data[7];
+};
+
+static inline void* ptr_add(void* p, uintptr_t off) {
+    return static_cast<uint8_t*>(p) + off;
+}
+
+void* ext_005A0910(void* self, void* out, void* first, void* tree, void* last_cont);
+void ext_005AE480(void* self, void* node);
+void* ext_006A5C62(uint32_t size);
+void* ext_00552720(void* self, uint32_t arg1, uint32_t arg2);
+void* ext_005404B0(void* self, const void* src);
+void* ext_005319E0(void* self, void* out, MsvcString arg_str);
+void* ext_00552020(void* self, uint32_t arg1, uint32_t arg2);
+void* ext_00540D60(void* self);
+void* ext_00541580(void* self, MsvcString arg_str);
+void ext_00540E10(void* self, int32_t value);
+
+extern const char* mem_00A44BB8;
+extern const char* mem_00A44BBC;
+extern const char* mem_00A44BC0;
+extern const char* mem_00A44BC4;
+extern const char* mem_00A44BC8;
+extern const char* mem_00A44BCC;
+extern const char* mem_00A44BD0;
+extern void* mem_00924FD4;
+extern void* mem_00924FE4;
+
+static MsvcString make_msvc_string(const char* s) {
+    MsvcString str{};
+    using CtorFn = void (*)(void*, const char*);
+    if (mem_00924FE4) {
+        reinterpret_cast<CtorFn>(mem_00924FE4)(&str, s);
+    }
+    return str;
+}
+
+static void assign_msvc_string(void* dst, const char* s) {
+    using AssignFn = void* (*)(void*, const char*);
+    if (mem_00924FD4) {
+        reinterpret_cast<AssignFn>(mem_00924FD4)(dst, s);
+    }
+}
+
+static void init_ortho_camera(
+    void* self,
+    void* camera_map,
+    const char* name,
+    float nx, float ny, float nz, float nw,
+    const float m[9],
+    const float pos[3]
+) {
+    void* mem = ext_006A5C62(0x118);
+    void* cam = nullptr;
+    if (mem) {
+        cam = ext_00552020(
+            mem,
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ptr_add(self, 0x4))),
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ptr_add(self, 0x13e)))
+        );
+    }
+    lift_field<float>(cam, 0x58) = nx;
+    lift_field<float>(cam, 0x5c) = ny;
+    lift_field<float>(cam, 0x60) = nz;
+    lift_field<float>(cam, 0x64) = nw;
+    ext_00540D60(ptr_add(cam, 0x58));
+
+    lift_field<float>(cam, 0x3c) = m[0];
+    lift_field<float>(cam, 0x40) = m[1];
+    lift_field<float>(cam, 0x44) = m[2];
+    lift_field<float>(cam, 0x48) = m[3];
+    lift_field<float>(cam, 0x4c) = m[4];
+    lift_field<float>(cam, 0x50) = m[5];
+    lift_field<float>(cam, 0x54) = m[6];
+    lift_field<float>(cam, 0x30) = pos[0];
+    lift_field<float>(cam, 0x34) = pos[1];
+    lift_field<float>(cam, 0x38) = pos[2];
+
+    assign_msvc_string(ptr_add(cam, 0x8), name);
+    ext_005404B0(ptr_add(cam, 0x68), ptr_add(cam, 0x30));
+
+    using VFunc17 = void (*)(void*);
+    void** vtable = *reinterpret_cast<void***>(cam);
+    reinterpret_cast<VFunc17>(vtable[0x44 / sizeof(void*)])(cam);
+
+    ext_005319E0(camera_map, cam, make_msvc_string(name));
+}
+
+void fn_005428E0(void* self) {
+    void* camera_map = ptr_add(self, 0x10c);
+    lift_field<uint32_t>(self, 0x108) = 0;
+    lift_field<uint32_t>(self, 0xf8) = 0;
+    lift_field<uint8_t>(self, 0x4) = 1;
+    lift_field<uint32_t>(self, 0x130) = 1;
+    lift_field<uint32_t>(self, 0x100) = 0x140;
+    lift_field<uint32_t>(self, 0x104) = 0xf0;
+
+    void* head = lift_field<void*>(camera_map, 0x4);
+    void* first = *reinterpret_cast<void**>(head);
+    void* erase_out = nullptr;
+    ext_005A0910(camera_map, &erase_out, first, camera_map, head);
+
+    head = lift_field<void*>(camera_map, 0x4);
+    ext_005AE480(camera_map, lift_field<void*>(head, 0x4));
+
+    head = lift_field<void*>(camera_map, 0x4);
+    lift_field<void*>(head, 0x4) = head;
+    lift_field<uint32_t>(camera_map, 0x8) = 0;
+    *reinterpret_cast<void**>(head) = head;
+    head = lift_field<void*>(camera_map, 0x4);
+    lift_field<void*>(head, 0x8) = head;
+
+    void* persp_mem = ext_006A5C62(0x100);
+    void* persp = nullptr;
+    if (persp_mem) {
+        persp = ext_00552720(
+            persp_mem,
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ptr_add(self, 0x4))),
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ptr_add(self, 0x13e)))
+        );
+    }
+
+    lift_field<float>(persp, 0x58) = 0.0f;
+    lift_field<float>(persp, 0x5c) = 1.0f;
+    lift_field<float>(persp, 0x60) = 1.0f;
+    lift_field<float>(persp, 0x64) = 1.0f;
+    lift_field<float>(persp, 0x3c) = -0.8f;
+    lift_field<float>(persp, 0x40) = 0.15f;
+    lift_field<float>(persp, 0x44) = 0.0f;
+    lift_field<float>(persp, 0x48) = 0.0f;
+    lift_field<float>(persp, 0x4c) = 0.8f;
+    lift_field<float>(persp, 0x50) = 0.0f;
+    lift_field<float>(persp, 0x54) = 0.0f;
+    lift_field<float>(persp, 0x30) = -0.5f;
+    lift_field<float>(persp, 0x34) = 1.0f;
+    lift_field<float>(persp, 0x38) = 3.25f;
+    lift_field<double>(persp, 0xd0) = 0.10000000149011612;
+    lift_field<double>(persp, 0xc8) = 100.0;
+
+    assign_msvc_string(ptr_add(persp, 0x8), mem_00A44BB8);
+    ext_005404B0(ptr_add(persp, 0x68), ptr_add(persp, 0x30));
+
+    using VFunc17 = void (*)(void*);
+    void** persp_vt = *reinterpret_cast<void***>(persp);
+    reinterpret_cast<VFunc17>(persp_vt[0x44 / sizeof(void*)])(persp);
+    ext_005319E0(camera_map, persp, make_msvc_string(mem_00A44BB8));
+
+    const float m1[9] = {0.0f, -1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f};
+    const float p1[3] = {1.0f, 1.0f, 3.0f};
+    init_ortho_camera(self, camera_map, mem_00A44BBC, 0.0f, 0.0f, -1.0f, 0.0f, m1, p1);
+
+    const float m2[9] = {-1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f};
+    const float p2[3] = {1.0f, 1.0f, 3.0f};
+    init_ortho_camera(self, camera_map, mem_00A44BC0, 0.0f, 1.0f, 1.0f, 1.0f, m2, p2);
+
+    const float m3[9] = {0.0f, 0.0f, -1.0f, 0.0f, 1.0f, 0.0f, 0.0f};
+    const float p3[3] = {1.0f, 1.0f, 3.0f};
+    init_ortho_camera(self, camera_map, mem_00A44BC4, 0.0f, 4.0f, 4.0f, 4.0f, m3, p3);
+
+    const float m4[9] = {0.0f, 1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f};
+    const float p4[3] = {0.0f, 0.0f, 3.0f};
+    init_ortho_camera(self, camera_map, mem_00A44BC8, 0.0f, 0.0f, 1.0f, 1.0f, m4, p4);
+
+    const float m5[9] = {1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f};
+    const float p5[3] = {0.0f, 0.0f, 3.0f};
+    init_ortho_camera(self, camera_map, mem_00A44BCC, 0.0f, 1.0f, 1.0f, 1.0f, m5, p5);
+
+    const float m6[9] = {0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 0.0f, 0.0f};
+    const float p6[3] = {0.0f, 0.0f, 3.0f};
+    init_ortho_camera(self, camera_map, mem_00A44BD0, 0.0f, 1.0f, 1.0f, 1.0f, m6, p6);
+
+    const uint32_t pane_offsets[4] = {0x8, 0x44, 0x80, 0xbc};
+    const char* pane_names[4] = {mem_00A44BB8, mem_00A44BBC, mem_00A44BC0, mem_00A44BC4};
+    for (int i = 0; i < 4; ++i) {
+        void* resolved = ext_00541580(camera_map, make_msvc_string(pane_names[i]));
+        ext_00540E10(ptr_add(self, pane_offsets[i]), static_cast<int32_t>(reinterpret_cast<uintptr_t>(resolved)));
+    }
+
+    const uint32_t flag_offsets[4] = {0x1c, 0x58, 0x94, 0xd0};
+    for (int i = 0; i < 4; ++i) {
+        if (lift_field<uint8_t>(self, flag_offsets[i]) != 0) {
+            lift_field<uint8_t>(self, flag_offsets[i]) = 0;
+        }
+    }
+}
+} // namespace lift_005428E0
