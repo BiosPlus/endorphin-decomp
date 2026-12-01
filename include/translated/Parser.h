@@ -9,6 +9,11 @@
 // Recovered field layout for Parser:
 namespace lifted_layout {
 struct Parser_Fields {
+    // +0x4   void*                    tokenStream  (evidence: 0x0069DA50)
     // +0x8   void* m_pairVector (passed as Vector8* to push_back)  (evidence: 0x0069C330)
+    // +0xC   void*                    symbolTable  (evidence: 0x0069DA50)
+    // +0x10  void*                    lineNumbers  (evidence: 0x0069DA50)
+    // +0x14  void*                    declarations  (evidence: 0x0069DA50)
+    // +0x93  uint8_t                  field_0x93  (evidence: 0x0069DA50)
 };
 } // namespace lifted_layout

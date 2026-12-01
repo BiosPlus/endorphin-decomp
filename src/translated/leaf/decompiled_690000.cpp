@@ -102,6 +102,7 @@ uint8_t* CopyBytesRange(const uint8_t* first, const uint8_t* last, uint8_t* dst)
 #include <stdexcept>
 #include <utility>
 #include <sstream>
+#include <cctype>
 
 // [0x00698A40]
 namespace lift_00698A40 {
@@ -7881,3 +7882,143 @@ void* fn_0069B800(void* self, void* arg1, void* arg2, void* arg3, const void* ar
     return found;
 }
 } // namespace lift_0069B800
+
+// [0x0069DA50]
+namespace lift_0069DA50 {
+// @name Parser::parseDeclaration
+// @class Parser
+// @summary Parses an identifier declaration, registers it, and optionally parses its default value and trailing comment.
+// @field Parser +0x04 void* tokenStream
+// @field Parser +0x0c void* symbolTable
+// @field Parser +0x10 void* lineNumbers
+// @field Parser +0x14 void* declarations
+// @field Parser +0x93 uint8_t field_0x93
+
+
+extern int __cdecl ext_0069B100(int8_t c);
+extern bool __thiscall ext_00673050(void* self, const void* name, const uint32_t* key, bool throwOnDup);
+extern void __thiscall ext_0041A920(void* self, uint32_t valuePtr);
+extern void __thiscall ext_00412690(void* self, uint32_t arg1);
+extern void __thiscall ext_0069C330(void* self, char** cursor, uint8_t flag);
+extern void __cdecl ext_006649D0(void* self);
+extern void* __thiscall ext_006829E0(void* self);
+extern void* __thiscall ext_0069B800(void* self, void* arg1, void* arg2, void* arg3, const void* arg4);
+
+extern uint32_t mem_0092531C;
+extern uint32_t mem_0092501C;
+extern uint32_t mem_00924FE8;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00924FDC;
+
+bool __thiscall fn_0069DA50(void* self, char** cursor, uint32_t lineNumber) {
+    (void)mem_0092531C;
+    (void)mem_0092501C;
+    (void)mem_00924FE8;
+    (void)mem_00924FF4;
+    (void)mem_00924FDC;
+    char* esi = *cursor;
+    if (!std::isspace(static_cast<unsigned char>(*esi))) {
+        return false;
+    }
+
+    while (std::isspace(static_cast<unsigned char>(*esi))) {
+        ++esi;
+    }
+
+    if (*esi == '\0') {
+        return false;
+    }
+
+    const char* identStart = esi;
+    while (ext_0069B100(static_cast<int8_t>(*esi)) != 0) {
+        ++esi;
+    }
+
+    std::string name(identStart, static_cast<const char*>(esi));
+    if (name.empty()) {
+        return false;
+    }
+
+    *cursor = esi;
+
+    void* symbolTable = lift_field<void*>(self, 0x0C);
+    uint32_t begin = lift_field<uint32_t>(symbolTable, 0x04);
+    uint32_t index = 0;
+    if (begin != 0) {
+        uint32_t end = lift_field<uint32_t>(symbolTable, 0x08);
+        index = static_cast<uint32_t>(static_cast<int32_t>(end - begin) >> 5);
+    }
+
+    ext_00673050(symbolTable, &name, &index, true);
+
+    void* lineNumbers = lift_field<void*>(self, 0x10);
+    ext_0041A920(lineNumbers, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&lineNumber)));
+
+    void* tokenStream = lift_field<void*>(self, 0x04);
+    struct {
+        uint32_t kind;
+        uint32_t index;
+    } tokenPair = {0x12, index};
+    ext_00412690(tokenStream, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&tokenPair)));
+
+    lift_field<uint8_t>(self, 0x93) = 0;
+    if (lift_field<uint32_t>(self, 0x14) == 0) {
+        return true;
+    }
+
+    std::string value;
+    std::string comment;
+
+    while (std::isspace(static_cast<unsigned char>(*esi))) {
+        ++esi;
+    }
+
+    bool parseComment = true;
+    if (*esi == '=') {
+        ++esi;
+        while (std::isspace(static_cast<unsigned char>(*esi))) {
+            ++esi;
+        }
+
+        const char* valStart = esi;
+        bool active = true;
+        while (*esi != '\0' && active) {
+            char ch = *esi;
+            ++esi;
+            if (std::isspace(static_cast<unsigned char>(ch))) {
+                continue;
+            }
+            if (ch == '"') {
+                ext_0069C330(self, &esi, 0);
+            } else if (ch == ';') {
+                active = false;
+                value = std::string(valStart, static_cast<const char*>(esi - 1));
+            }
+        }
+        if (active) {
+            parseComment = false;
+        }
+    }
+
+    if (parseComment && *esi != '\0') {
+        ++esi;
+        while (std::isspace(static_cast<unsigned char>(*esi))) {
+            ++esi;
+        }
+        if (*esi == '#') {
+            ++esi;
+            const char* cmtStart = esi;
+            while (*esi != '\0' && *esi != '\n') {
+                ++esi;
+            }
+            comment = std::string(cmtStart, static_cast<const char*>(esi));
+        }
+    }
+
+    ext_006649D0(&value);
+    void* entry = ext_006829E0(self);
+    ext_0069B800(self, &name, entry, &value, &comment);
+
+    return true;
+}
+} // namespace lift_0069DA50
