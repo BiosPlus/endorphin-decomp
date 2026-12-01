@@ -8128,3 +8128,92 @@ void __thiscall fn_00453230(void* self) {
     }
 }
 } // namespace lift_00453230
+
+// [0x00453A30]
+namespace lift_00453A30 {
+extern void ext_0044DAE0();
+void* __thiscall fn_0044DAE0(void* self, void* out);
+
+extern void ext_0059DCD0();
+void* __thiscall fn_0059DCD0(void* self, void* key);
+
+extern void ext_0044DBF0();
+void* __thiscall fn_0044DBF0(void* self, void* out, int index);
+
+extern void ext_0059DD00();
+void* __thiscall fn_0059DD00(void* self, void* arg1, const void* arg2);
+
+extern void ext_00587470();
+void __thiscall fn_00587470(void* self, uint32_t nodeAddr);
+
+extern void ext_00452580();
+void __thiscall fn_00452580(void* self);
+
+extern void ext_00450B00();
+void __thiscall fn_00450B00(void* self);
+
+extern void ext_00452830();
+void __thiscall fn_00452830(void* self);
+
+extern void ext_004519B0();
+extern void __cdecl fn_004519B0(void);
+
+extern void (__stdcall *mem_00924FF4)(void* self); // MSVCP80!std::string::~string()
+extern int (__stdcall *mem_00925694)(void* hWnd, uint32_t Msg, uintptr_t wParam, intptr_t lParam); // USER32!SendMessageA
+
+// @name detachSelectedNodesAndRefresh
+// @summary Detaches selected listbox items from the container resolved via the combobox key, refreshes the listbox, selects item 0, and updates dependent UI and type-7 objects.
+// @field Self +0x74 void* field_0x74
+// @field Self +0x768 void* listBoxHwnd
+void __thiscall fn_00453A30(void* self) {
+    (void)&ext_0044DAE0;
+    (void)&ext_0059DCD0;
+    (void)&ext_0044DBF0;
+    (void)&ext_0059DD00;
+    (void)&ext_00587470;
+    (void)&ext_00452580;
+    (void)&ext_00450B00;
+    (void)&ext_00452830;
+    (void)&ext_004519B0;
+
+    alignas(8) uint8_t combo_str_buf[0x1C];
+    void* combo_str = fn_0044DAE0(self, combo_str_buf);
+    void* container = fn_0059DCD0(lift_field<void*>(self, 0x74), combo_str);
+    mem_00924FF4(combo_str_buf);
+
+    void* hwnd = lift_field<void*>(self, 0x768);
+    int count = mem_00925694(hwnd, 0x18Bu, 0, 0); // LB_GETCOUNT
+    for (int i = 0; i < count; ++i) {
+        hwnd = lift_field<void*>(self, 0x768);
+        if (mem_00925694(hwnd, 0x187u, static_cast<uintptr_t>(i), 0) != 0) { // LB_GETSEL
+            alignas(8) uint8_t list_str_buf[0x1C];
+            alignas(8) uint8_t inner_combo_str_buf[0x1C];
+
+            void* list_str = fn_0044DBF0(self, list_str_buf, i);
+            void* inner_combo_str = fn_0044DAE0(self, inner_combo_str_buf);
+            void* node = fn_0059DD00(lift_field<void*>(self, 0x74), inner_combo_str, list_str);
+
+            mem_00924FF4(inner_combo_str_buf);
+            mem_00924FF4(list_str_buf);
+
+            if (container != nullptr || node != nullptr) {
+                fn_00587470(container, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(node)));
+            }
+        }
+        hwnd = lift_field<void*>(self, 0x768);
+        count = mem_00925694(hwnd, 0x18Bu, 0, 0); // LB_GETCOUNT
+    }
+
+    fn_00452580(self);
+
+    hwnd = lift_field<void*>(self, 0x768);
+    mem_00925694(hwnd, 0x185u, 0, -1); // LB_SETSEL (deselect all)
+
+    hwnd = lift_field<void*>(self, 0x768);
+    mem_00925694(hwnd, 0x185u, 1, 0); // LB_SETSEL (select index 0)
+
+    fn_00450B00(self);
+    fn_00452830(self);
+    fn_004519B0();
+}
+} // namespace lift_00453A30
