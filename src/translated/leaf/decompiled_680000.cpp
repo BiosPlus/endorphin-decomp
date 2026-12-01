@@ -7857,3 +7857,94 @@ void __thiscall fn_00688F60(void* self, void* unusedArg8, std::uint8_t* pos,
     lift_field<std::uint8_t*>(self, 0x0C) = newBase + bytesFor(newCap);
 }
 } // namespace lift_00688F60
+
+// [0x00682590]
+namespace lift_00682590 {
+// Callees (signatures from liftwork metadata / asm call sites).
+extern void __thiscall ext_004DA180(void* self, uint32_t count);
+extern void __thiscall ext_00673C20(void* self);
+extern void __cdecl ext_00682280(void* begin, void* end, void* gen, uint32_t extra);
+
+// Import slots (MSVCP80 std::string ctor/assign, MSVCR80 _invalid_parameter_noinfo).
+extern uint32_t mem_00924FE8;
+extern uint32_t mem_00924FDC;
+extern uint32_t mem_00925134;
+
+// Invalid-parameter path: calls through the IAT slot, as the original does, then aborts.
+[[noreturn]] static void lift_invalid_parameter() {
+    reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+    std::abort();
+}
+
+// Iterator state held in the caller frame at [esp+0x1c] (container) and [esp+0x20] (node).
+struct Cursor {
+    uint8_t* container;
+    uint8_t* node;
+};
+
+// @name Unknown::fillAndShuffleStrings_00682590
+// @class Unknown
+// @summary Resizes the std::string vector at +0x10 to count +0x0C, copies each string of the node list rooted at +0x08 into it (advancing the cursor via ext_00673C20), then shuffles the vector via ext_00682280 when non-empty.
+// @field Unknown +0x08 uint8_t* field_0x08
+// @field Unknown +0x0C uint32_t field_0x0C
+// @field Unknown +0x14 uint8_t* field_0x14
+// @field Unknown +0x18 uint8_t* field_0x18
+void __thiscall fn_00682590(void* self) {
+    uint8_t* const base = static_cast<uint8_t*>(self);
+    uint8_t* const expected_container = base + 0x04;
+
+    // Temporary std::string (28 bytes) default-constructed through the ctor slot.
+    alignas(8) uint8_t temp[0x1C];
+    reinterpret_cast<void* (*)(void*)>(static_cast<uintptr_t>(mem_00924FE8))(temp);
+
+    const uint32_t count = lift_field<uint32_t>(self, 0x0C);
+    ext_004DA180(base + 0x10, count);
+
+    // Head of the node list; its first node is the initial cursor node.
+    uint8_t* const head = lift_field<uint8_t*>(self, 0x08);
+    uint8_t* const first = *reinterpret_cast<uint8_t* const*>(head);
+
+    Cursor cur{expected_container, first};
+    uint32_t i = 0;
+
+    for (;;) {
+        // Cursor must belong to this container (original: edi must equal this+4).
+        if (cur.container != expected_container) {
+            lift_invalid_parameter();
+        }
+        if (cur.node == head) {
+            break;
+        }
+
+        uint8_t* const src = cur.node + 0x0C;  // string payload of the current node
+        uint8_t* const vbegin = lift_field<uint8_t*>(self, 0x14);
+        uint8_t* const vend = lift_field<uint8_t*>(self, 0x18);
+
+        if (vbegin == nullptr) {
+            lift_invalid_parameter();
+        }
+        // Element stride is 0x1C (28-byte std::string); i must be within the vector.
+        const ptrdiff_t size = (vend - vbegin) / 0x1C;
+        if (static_cast<ptrdiff_t>(i) >= size) {
+            lift_invalid_parameter();
+        }
+
+        const ptrdiff_t off = static_cast<ptrdiff_t>(i) * 0x1C;
+        void* const dst = vbegin + off;
+        // std::string::operator=(const std::string&) through the IAT slot (thiscall: self first).
+        reinterpret_cast<void* (*)(void*, const void*)>(static_cast<uintptr_t>(mem_00924FDC))(dst, src);
+
+        ++i;
+        ext_00673C20(&cur);
+    }
+
+    uint8_t* const vbegin = lift_field<uint8_t*>(self, 0x14);
+    uint8_t* const vend = lift_field<uint8_t*>(self, 0x18);
+    if (reinterpret_cast<uintptr_t>(vbegin) > reinterpret_cast<uintptr_t>(vend)) {
+        lift_invalid_parameter();
+    }
+    if (vbegin != vend) {
+        ext_00682280(vbegin, vend, &cur, 0);
+    }
+}
+} // namespace lift_00682590
