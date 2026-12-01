@@ -243,6 +243,7 @@ struct UnknownClass_Fields {
     // +0xE6  uint16_t                 field_0xe6  (evidence: 0x00798750)
     // +0xF0  uint32_t                 field_0xF0  (evidence: 0x0058AB60)
     // +0xF4  int32_t                  field_0xF4  (evidence: 0x00594040, 0x00597150, 0x0059DE20) // CONFLICT: multiple definitions at +0xF4
+    // +0xF4  int32_t                  field_0xf4  (evidence: 0x0059C770) // CONFLICT: multiple definitions at +0xF4
     // +0xF4  int32_t                  state  (evidence: 0x0059C150) // CONFLICT: multiple definitions at +0xF4
     // +0xF8  uint32_t                 field_0xF8  (evidence: 0x00597150)
     // +0xFC  void*                    entryOwner  (evidence: 0x0049F490) // CONFLICT: multiple definitions at +0xFC

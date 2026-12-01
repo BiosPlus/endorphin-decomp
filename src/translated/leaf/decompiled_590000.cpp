@@ -7261,3 +7261,25 @@ void __thiscall fn_00599C40(void* self, int32_t targetStage) {
     }
 }
 } // namespace lift_00599C40
+
+// [0x0059C770]
+namespace lift_0059C770 {
+extern void __thiscall ext_00599C40(void* self, int32_t targetStage);
+extern void __thiscall ext_0059C150(void* self, int32_t targetState);
+
+// @name UnknownClass::setStage_0059C770
+// @class UnknownClass
+// @summary Transitions the object's stage to targetStage by advancing or resetting as needed.
+// @field UnknownClass +0xf4 int32_t field_0xf4
+void __thiscall fn_0059C770(void* self, int32_t targetStage) {
+    int32_t currentStage = lift_field<int32_t>(self, 0xf4);
+    if (currentStage == targetStage) {
+        return;
+    }
+    if (currentStage < targetStage) {
+        ext_00599C40(self, targetStage);
+    } else {
+        ext_0059C150(self, targetStage);
+    }
+}
+} // namespace lift_0059C770
