@@ -6048,3 +6048,48 @@ void fn_005241E0(void* self, uint32_t n, Elem104 val) {
     ext_005149F0(&val);
 }
 } // namespace lift_005241E0
+
+// [0x0052F890]
+namespace lift_0052F890 {
+// Known callee 0x0053B240: Unknown::initAnimationDerived_0053B240 (base-initializes self)
+extern void* ext_0053B240(void* self);
+// Known callee 0x00537E50: sub_00537E50 (31B, ecx = this)
+extern void ext_00537E50(void* self);
+// Known callee 0x0053A4B0: Unknown::ctor_0053A4B0 (GLU quadric + helix init)
+extern void* ext_0053A4B0(void* self);
+// Known callee 0x00538530: Unknown::InitWithVTableAndDefaults
+extern void* ext_00538530(void* self);
+// Known callee 0x0066A310: identityVec4Init (writes (0,0,0,1) at self)
+extern void ext_0066A310(void* self);
+
+// @name Unknown::ctor_0052F890
+// @class Unknown
+// @summary Constructor: base-inits self, sets vtables at +0x00/+0x14, constructs subobjects at +0x40/+0x5C/+0xA0/+0xBC (sets vtable 0x953B8C at +0xA0); returns this.
+// @field Unknown +0x00 uint32_t vtbl
+// @field Unknown +0x14 uint32_t vtbl14
+// @field Unknown +0x40 void* sub40
+// @field Unknown +0x5C void* sub5C
+// @field Unknown +0xA0 void* subA0
+// @field Unknown +0xBC void* subBC
+void* fn_0052F890(void* self) {
+    ext_0053B240(self);
+
+    lift_field<uint32_t>(self, 0x00) = 0x0095401C;
+    lift_field<uint32_t>(self, 0x14) = 0x00954014;
+
+    void* sub40 = static_cast<uint8_t*>(self) + 0x40;
+    ext_00537E50(sub40);
+
+    void* sub5C = static_cast<uint8_t*>(self) + 0x5C;
+    ext_0053A4B0(sub5C);
+
+    void* subA0 = static_cast<uint8_t*>(self) + 0xA0;
+    ext_00538530(subA0);
+    lift_field<uint32_t>(subA0, 0) = 0x00953B8C;
+
+    void* subBC = static_cast<uint8_t*>(self) + 0xBC;
+    ext_0066A310(subBC);
+
+    return self;
+}
+} // namespace lift_0052F890
