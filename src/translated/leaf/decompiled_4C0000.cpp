@@ -6930,3 +6930,167 @@ void __cdecl sub_004C4100(void* self) {
     }
 }
 } // namespace lift_004C4100
+
+// [0x004CC720]
+namespace lift_004CC720 {
+// @name sub_004CC720
+// @summary Updates or propagates state across a vector of child objects based on mode and flags.
+// @field Unknown +0x04 void** begin
+// @field Unknown +0x08 void** end
+// @field Unknown +0x10 int32_t mode
+// @field Unknown +0x14 uint8_t flag_0x14
+// @field Unknown +0x15 uint8_t flag_0x15
+// @field Unknown +0x16 uint8_t flag_0x16
+// @field Unknown +0x18 float[3] vec_0x18
+// @field Unknown +0x24 float[3] vec_0x24
+
+
+extern void (*mem_00925134)();
+extern uint32_t mem_00B40640;
+
+extern void __thiscall ext_00586D00(void* self);
+extern void* __thiscall ext_005B6850(void* self, void* out);
+extern void __thiscall ext_00645730(void* self, const void* v);
+extern float* __thiscall ext_005B67E0(void* self, float* outAngles);
+extern void __thiscall ext_00645670(void* self, const float* v);
+extern void __thiscall ext_005E12D0(void* self);
+extern void __thiscall ext_0067E990(void* self);
+extern int32_t __cdecl ext_00594000(void);
+extern void __thiscall ext_00662400(void* self, uint32_t arg);
+extern uint32_t __thiscall ext_00528BB0(void* self, uint32_t arg0, uint32_t arg1);
+extern void __thiscall ext_00528BF0(void* self, uint32_t a0, uint32_t a1, uint32_t a2);
+
+void __thiscall fn_004CC720(void* self) {
+    if (lift_field<uint8_t>(self, 0x14) != 0) {
+        void** it = lift_field<void**>(self, 0x04);
+        if (it > lift_field<void**>(self, 0x08)) {
+            mem_00925134();
+        }
+        while (true) {
+            void** end = lift_field<void**>(self, 0x08);
+            if (lift_field<void**>(self, 0x04) > end) {
+                mem_00925134();
+            }
+            if (it == end) {
+                break;
+            }
+            if (it >= lift_field<void**>(self, 0x08)) {
+                mem_00925134();
+            }
+            void* item = *it;
+            ext_00586D00(item);
+            if (lift_field<uint8_t>(self, 0x15) != 0) {
+                if (it >= lift_field<void**>(self, 0x08)) {
+                    mem_00925134();
+                }
+                void* sub = lift_field<void*>(*it, 0x234);
+                using VFn0 = void(__thiscall*)(void*);
+                ((VFn0)(*(void***)sub)[0])(sub);
+            }
+            if (it >= lift_field<void**>(self, 0x08)) {
+                mem_00925134();
+            }
+            ++it;
+        }
+        lift_field<uint8_t>(self, 0x15) = 0;
+        return;
+    }
+
+    void** it = lift_field<void**>(self, 0x04);
+    if (it > lift_field<void**>(self, 0x08)) {
+        mem_00925134();
+    }
+    while (true) {
+        void** end = lift_field<void**>(self, 0x08);
+        if (lift_field<void**>(self, 0x04) > end) {
+            mem_00925134();
+        }
+        if (it == end) {
+            break;
+        }
+        if (it >= lift_field<void**>(self, 0x08)) {
+            mem_00925134();
+        }
+        void* item = *it;
+        void* child234 = lift_field<void*>(item, 0x234);
+        float zeroVec[3] = {0.0f, 0.0f, 0.0f};
+        int32_t mode = lift_field<int32_t>(self, 0x10);
+
+        using VFnPtr = void(__thiscall*)(void*, void*);
+        void* argA8 = (mode == 0) ? (void*)zeroVec : (void*)((char*)self + 0x24);
+        void* argA4 = (mode == 1) ? (void*)zeroVec : (void*)((char*)self + 0x18);
+        ((VFnPtr)(*(void***)child234)[0xA8 / 4])(child234, argA8);
+        ((VFnPtr)(*(void***)child234)[0xA4 / 4])(child234, argA4);
+
+        if (it >= lift_field<void**>(self, 0x08)) {
+            mem_00925134();
+        }
+        void* child22C = lift_field<void*>(*it, 0x22C);
+        float buf1[3];
+        void* r1 = ext_005B6850(child22C, buf1);
+        ext_00645730(child234, r1);
+        float buf2[3];
+        float* r2 = ext_005B67E0(child22C, buf2);
+        ext_00645670(child234, r2);
+
+        using VFn0 = void(__thiscall*)(void*);
+        ((VFn0)(*(void***)child234)[0])(child234);
+
+        if (it >= lift_field<void**>(self, 0x08)) {
+            mem_00925134();
+        }
+        ext_005E12D0(*it);
+
+        if (lift_field<int32_t>(self, 0x10) == 3) {
+            if (it >= lift_field<void**>(self, 0x08)) {
+                mem_00925134();
+            }
+            void* cur = *it;
+            void* sub94 = lift_field<void*>(cur, 0x94);
+            if (lift_field<uint8_t>(self, 0x16) != 0) {
+                if (it >= lift_field<void**>(self, 0x08)) {
+                    mem_00925134();
+                }
+                void* c1 = (char*)child22C + 4;
+                void* c2 = (char*)(*it) + 4;
+                using VFn14 = void*(__thiscall*)(void*, uint32_t);
+                using VFn0C_1 = void*(__thiscall*)(void*, uint32_t);
+                void* src = ((VFn14)(*(void***)c1)[0x14 / 4])(c1, mem_00B40640);
+                void* dst = ((VFn0C_1)(*(void***)c2)[0x0C / 4])(c2, mem_00B40640);
+                std::memcpy(dst, src, 0x40);
+
+                if (sub94 != nullptr) {
+                    if (it >= lift_field<void**>(self, 0x08)) {
+                        mem_00925134();
+                    }
+                    void* c3 = (char*)sub94 + 4;
+                    void* c2b = (char*)(*it) + 4;
+                    void* a = ((VFn14)(*(void***)c3)[0x14 / 4])(c3, mem_00B40640);
+                    using VFn0C_2 = void*(__thiscall*)(void*, uint32_t, void*);
+                    void* b = ((VFn0C_2)(*(void***)c2b)[0x0C / 4])(c2b, mem_00B40640, a);
+                    ext_0067E990(b);
+                }
+            }
+            if (it >= lift_field<void**>(self, 0x08)) {
+                mem_00925134();
+            }
+            void* cur2 = *it;
+            void* target = cur2 ? (void*)((char*)cur2 + 0x154) : nullptr;
+            int32_t g_val = ext_00594000();
+            ext_00662400((void*)(uintptr_t)(g_val + 0x168), (uint32_t)(uintptr_t)target);
+        }
+
+        void* child22C_0C = (char*)child22C + 0x0C;
+        ext_00528BB0(child22C_0C, 0x20, 1);
+        int32_t g_val2 = ext_00594000();
+        ext_00528BF0(child22C_0C, 0x20, 1, (uint32_t)(g_val2 + 0x168));
+        lift_field<uint8_t>(self, 0x14) = 1;
+        lift_field<uint8_t>(self, 0x15) = 0;
+
+        if (it >= lift_field<void**>(self, 0x08)) {
+            mem_00925134();
+        }
+        ++it;
+    }
+}
+} // namespace lift_004CC720
