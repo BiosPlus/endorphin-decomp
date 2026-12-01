@@ -8333,3 +8333,71 @@ void __thiscall fn_004536C0(void* self, void* arg0) {
     }
 }
 } // namespace lift_004536C0
+
+// [0x00453CD0]
+namespace lift_00453CD0 {
+extern void* __thiscall ext_00450220(void* self, void* out);
+extern int __cdecl ext_006A5E60(const char* text, uint32_t type, uint32_t help_id);
+extern void __thiscall ext_00453A30(void* self);
+
+extern void* mem_00924FE4; // MSVCP80!std::string::string(const char*)
+extern void* mem_00925694; // USER32!SendMessageA
+extern void* mem_00924FCC; // MSVCP80!operator+(const char*, const std::string&)
+extern void* mem_00924ECC; // MSVCP80!operator+(const std::string&, const char*)
+extern void* mem_00924FDC; // MSVCP80!std::string::operator=(const std::string&)
+extern void* mem_00924FF4; // MSVCP80!std::string::~string()
+extern void* mem_00924FF0; // MSVCP80!std::string::c_str()
+
+// @name RigGroupDialog::confirmAndDeleteSelectedRigGroups
+// @class RigGroupDialog
+// @summary Prompts the user to confirm deletion of selected rig group(s) and detaches them if confirmed.
+// @field RigGroupDialog +0x74 uint32_t field_0x74
+// @field RigGroupDialog +0x768 void* listbox_hwnd
+void __thiscall fn_00453CD0(void* self) {
+    if (lift_field<uint32_t>(self, 0x74) == 0) {
+        return;
+    }
+
+    using str_ctor_t = void(__thiscall*)(void* str, const char* s);
+    using str_dtor_t = void(__thiscall*)(void* str);
+    using str_assign_t = void*(__thiscall*)(void* dst, const void* src);
+    using str_cstr_t = const char*(__thiscall*)(const void* str);
+    using str_add_cstr_str_t = void*(__cdecl*)(void* out, const char* lhs, const void* rhs);
+    using str_add_str_cstr_t = void*(__cdecl*)(void* out, const void* lhs, const char* rhs);
+    using send_msg_t = intptr_t(__stdcall*)(void* hWnd, uint32_t msg, uintptr_t wParam, intptr_t lParam);
+
+    uint8_t msg[28]{};
+    reinterpret_cast<str_ctor_t>(mem_00924FE4)(
+        msg, reinterpret_cast<const char*>(0x00935E08));
+
+    void* listbox_hwnd = lift_field<void*>(self, 0x768);
+    intptr_t sel_count = reinterpret_cast<send_msg_t>(mem_00925694)(
+        listbox_hwnd, 0x190, 0, 0);
+
+    if (sel_count == 1) {
+        uint8_t name_buf[28]{};
+        void* name_str = ext_00450220(self, name_buf);
+
+        uint8_t prefix_buf[28]{};
+        void* prefix_str = reinterpret_cast<str_add_cstr_str_t>(mem_00924FCC)(
+            prefix_buf, reinterpret_cast<const char*>(0x00935DE0), name_str);
+
+        uint8_t full_buf[28]{};
+        void* full_str = reinterpret_cast<str_add_str_cstr_t>(mem_00924ECC)(
+            full_buf, prefix_str, reinterpret_cast<const char*>(0x00935DD0));
+
+        reinterpret_cast<str_assign_t>(mem_00924FDC)(msg, full_str);
+
+        reinterpret_cast<str_dtor_t>(mem_00924FF4)(full_buf);
+        reinterpret_cast<str_dtor_t>(mem_00924FF4)(prefix_buf);
+        reinterpret_cast<str_dtor_t>(mem_00924FF4)(name_buf);
+    }
+
+    const char* msg_cstr = reinterpret_cast<str_cstr_t>(mem_00924FF0)(msg);
+    if (ext_006A5E60(msg_cstr, 1, 0) == 1) {
+        ext_00453A30(self);
+    }
+
+    reinterpret_cast<str_dtor_t>(mem_00924FF4)(msg);
+}
+} // namespace lift_00453CD0
