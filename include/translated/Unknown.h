@@ -57,6 +57,7 @@ struct Unknown_Fields {
     // +0x0   uint32_t                 bufferPtr  (evidence: 0x006B9C10) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint8_t[0x1C] str0 (MSVC std::string; assigned from arg and read via c_str)  (evidence: 0x005535B0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void** vtable (of each constructed node; slot +0x14 is called)  (evidence: 0x006ADC80) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    child  (evidence: 0x004CE950) // CONFLICT: multiple definitions at +0x0
     // +0x0   void* field_0x00 (container header pointer, passed through to compareIndexedElementsGreater)  (evidence: 0x00518700) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t ptr_0x00 (pointer value used as "self" for copyFieldsFrom)  (evidence: 0x004BF710) // CONFLICT: multiple definitions at +0x0
     // +0x0   int                      count  (evidence: 0x00564530, 0x007839B0) // CONFLICT: multiple definitions at +0x0
@@ -570,6 +571,7 @@ struct Unknown_Fields {
     // +0x4   void* field_0x04 (arg2: inner object pointer whose vtable slot 6 yields src)  (evidence: 0x0066B860) // CONFLICT: multiple definitions at +0x4
     // +0x4   float                    src_y  (evidence: 0x007C8490, 0x007CA310, 0x007CAF70) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t                  started  (evidence: 0x0067AFB0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   int32_t                  state  (evidence: 0x004CE950) // CONFLICT: multiple definitions at +0x4
     // +0x4   char[28]                 str  (evidence: 0x00677900) // CONFLICT: multiple definitions at +0x4
     // +0x4   std::string              str0  (evidence: 0x006098F0) // CONFLICT: multiple definitions at +0x4
     // +0x4   std::string              strField_04  (evidence: 0x004B7210) // CONFLICT: multiple definitions at +0x4
@@ -826,6 +828,7 @@ struct Unknown_Fields {
     // +0x8   uint32_t                 uncastPtr  (evidence: 0x004B76A0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t field_0x08 (sub-object passed by address to ext_00476360; type unknown)  (evidence: 0x005FBEB0) // CONFLICT: multiple definitions at +0x8
     // +0x8   unsigned char field_0x08 (sub-object passed by address to ext_00476360; type unknown)  (evidence: 0x005F4FF0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   float                    value  (evidence: 0x004CE950) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 value_08  (evidence: 0x004AFD40, 0x004B0060) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 value_a2  (evidence: 0x004B75A0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 vec0_end  (evidence: 0x0065F100) // CONFLICT: multiple definitions at +0x8

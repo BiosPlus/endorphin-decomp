@@ -7094,3 +7094,50 @@ void __thiscall fn_004CC720(void* self) {
     }
 }
 } // namespace lift_004CC720
+
+// [0x004CE950] sub_004CE950 (150 bytes)
+namespace lift_004CE950 {
+// Known callee 0x005A13C0: TraverseTreeAndDispatchRanges_005A13C0 (If field_0x5ec is non-null, calls ext_005A12B0(self, arg0) and then ext_00624630(field_0x5ec).)
+extern void ext_005A13C0(void* self, uint32_t arg0);
+// Known callee 0x005A1150: sub_005A1150 (Updates state if enabled and changed, notifies subobject at +0x160 and list at +0x58c, and propagates to list at +0x598 when state > 1 and increasing.)
+extern void __fastcall ext_005A1150(void* self, void* edx, int32_t arg1, uint32_t arg2);
+// Known callee 0x00586A50: forwardToChildAndRecurseRange (Forwards (arg0, arg1) to the sub-object at this+0x0C via 0x00528BB0, then recursively calls itself on each DWORD pointer in the range [this->field_0x80, this->field_0x84).)
+extern void ext_00586A50(void* self, DWORD arg0, DWORD arg1);
+extern int mem_00B40640;
+
+// @name Unknown::propagateStateToChild
+// @class Unknown
+// @summary Notifies the child object at +0x00 of the current state, sets its scale at +0x604 (1.0 unless state==4, then self+0x08), and forwards state flags to its range-recursion helper.
+// @field Unknown +0x00 void* child
+// @field Unknown +0x04 int32_t state
+// @field Unknown +0x08 float value
+void fn_004CE950(void* self) {
+    void* child = lift_field<void*>(self, 0x00);
+    if (child == nullptr) {
+        return;
+    }
+
+    ext_005A13C0(child, static_cast<uint32_t>(mem_00B40640));
+
+    ext_005A1150(child, nullptr, lift_field<int32_t>(self, 0x04),
+                 static_cast<uint32_t>(mem_00B40640));
+
+    if (lift_field<int32_t>(self, 0x04) == 4) {
+        lift_field<float>(child, 0x604) = lift_field<float>(self, 0x08);
+    } else {
+        lift_field<float>(child, 0x604) = 1.0f;
+    }
+
+    void* childBase = static_cast<uint8_t*>(child) + 0x04;
+    ext_00586A50(childBase, 0x00200000u,
+                 static_cast<DWORD>(lift_field<int32_t>(self, 0x04) == 0));
+
+    int32_t state = lift_field<int32_t>(self, 0x04);
+    if (state == 2 || state == 4) {
+        ext_00586A50(childBase, 0x01000000u, 1u);
+    } else {
+        ext_00586A50(childBase, 0x01000000u,
+                     static_cast<uint32_t>(state) & 0xFFFFFF00u);
+    }
+}
+} // namespace lift_004CE950
