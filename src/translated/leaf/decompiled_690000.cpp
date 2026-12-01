@@ -6070,3 +6070,50 @@ std::string* __thiscall sub_0069B290(void* self, std::string* out) {
     return out;
 }
 } // namespace lift_0069B290
+
+// [0x00698F80] sub_00698F80 (116 bytes)
+namespace lift_00698F80 {
+extern void __thiscall ext_00698BC0(void* self, void* where_cont, uint8_t* where_ptr,
+                                    void* first_cont, uint8_t* first_ptr,
+                                    void* last_cont, uint8_t* last_ptr,
+                                    uint32_t iter_tag);
+extern void __thiscall ext_0041A8B0(void* self, const char* val);
+
+extern void (*mem_00925134)(); // MSVCR80!_invalid_parameter_noinfo
+extern int mem_009250AC;           // MSVCP80!std::string::end() const
+extern int mem_009250A8;           // MSVCP80!std::string::begin() const
+
+// @name VectorU8::appendStringWithNull
+// @class VectorU8
+// @summary Appends the contents of a std::string followed by a null terminator to the byte vector.
+// @field VectorU8 +0x04 uint8_t* _Myfirst
+// @field VectorU8 +0x08 uint8_t* _Mylast
+void __thiscall fn_00698F80(void* self, const void* str) {
+    uint8_t* first = lift_field<uint8_t*>(self, 0x04);
+    uint8_t* last = lift_field<uint8_t*>(self, 0x08);
+    if (first > last) {
+        mem_00925134();
+    }
+
+    using IterFn = void* (__thiscall*)(const void* str_obj, void* out_iter);
+    IterFn end_fn = *reinterpret_cast<IterFn*>(&mem_009250AC);
+    IterFn begin_fn = *reinterpret_cast<IterFn*>(&mem_009250A8);
+
+    uint32_t end_iter[2] = {};
+    uint32_t begin_iter[2] = {};
+
+    void* re = end_fn(str, end_iter);
+    void* last_cont = lift_field<void*>(re, 0);
+    uint8_t* last_ptr = lift_field<uint8_t*>(re, 4);
+
+    void* rb = begin_fn(str, begin_iter);
+    void* first_cont = lift_field<void*>(rb, 0);
+    uint8_t* first_ptr = lift_field<uint8_t*>(rb, 4);
+
+    ext_00698BC0(self, self, last, first_cont, first_ptr, last_cont, last_ptr,
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(str)));
+
+    const char zero = '\0';
+    ext_0041A8B0(self, &zero);
+}
+} // namespace lift_00698F80
