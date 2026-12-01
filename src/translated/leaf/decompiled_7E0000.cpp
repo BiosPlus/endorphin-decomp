@@ -1228,3 +1228,94 @@ int32_t fn_007EF110(const float* a, const float* b, const float* c, const float*
     return 1;
 }
 } // namespace lift_007EF110
+
+// [0x007EF910]
+namespace lift_007EF910 {
+// @name SweptRayVsBox
+// @summary Transforms a ray segment into box local space, performs a swept point-vs-AABB slab test, and writes the world-space hit point, normal, and distance.
+// @field HitResult +0x04 float[3] hitPos
+// @field HitResult +0x10 float[3] hitNormal
+// @field HitResult +0x1c float hitDist
+
+
+extern uint32_t ext_007C7000(uint32_t self);
+extern uint32_t ext_007C6F70(uint32_t self);
+extern void __thiscall ext_007E47E0(const void* self, const float* src, float* dst);
+extern uint32_t ext_007CA8D0(uint32_t arg0);
+extern void ext_006A7250(void);
+extern int32_t ext_007EF110(const float* a, const float* b, const float* c, const float* d, float* out_pos, float* out_t, uint16_t* out_info);
+extern void __thiscall ext_007CA7C0(void* self, const float* in, float* out);
+
+extern uint32_t mem_0094CE80;
+extern uint32_t mem_0099EC8C;
+
+int32_t fn_007EF910(uint32_t arg0, const float* arg1, const float* arg2, void* arg3) {
+    uint32_t box_obj = ext_007C7000(arg0);
+    uint32_t transform = ext_007C6F70(arg0);
+
+    float local_p1[3];
+    float local_p0[3];
+    ext_007E47E0(reinterpret_cast<const void*>(transform), arg1, local_p1);
+    ext_007E47E0(reinterpret_cast<const void*>(transform), arg2, local_p0);
+
+    const float* half_extents = reinterpret_cast<const float*>(ext_007CA8D0(box_obj));
+    float box_min[3] = { -half_extents[0], -half_extents[1], -half_extents[2] };
+    float box_max[3] = {  half_extents[0],  half_extents[1],  half_extents[2] };
+
+    double dx = static_cast<double>(local_p0[0] - local_p1[0]);
+    double dy = static_cast<double>(local_p0[1] - local_p1[1]);
+    double dz = static_cast<double>(local_p0[2] - local_p1[2]);
+
+    float len_sq = static_cast<float>(dx * dx + dy * dy + dz * dz);
+    float len = std::sqrt(len_sq);
+    (void)&ext_006A7250;
+
+    float min_len = *reinterpret_cast<const float*>(&mem_0094CE80);
+    if (len < min_len) {
+        return 0;
+    }
+
+    double d_len = static_cast<double>(len);
+    float eps = *reinterpret_cast<const float*>(&mem_0099EC8C);
+    float inv_len = (std::fabs(len) <= eps) ? 0.0f : (1.0f / len);
+
+    float dir[3] = {
+        static_cast<float>(dx * inv_len),
+        static_cast<float>(dy * inv_len),
+        static_cast<float>(dz * inv_len)
+    };
+
+    float out_pos[3];
+    float out_t = 0.0f;
+    uint16_t out_info[2] = { 0, 0 };
+
+    int32_t hit = ext_007EF110(box_min, box_max, local_p1, dir, out_pos, &out_t, out_info);
+    if (hit == 0) {
+        return 0;
+    }
+
+    if (static_cast<double>(out_t) > d_len) {
+        return 0;
+    }
+
+    uint8_t* out_bytes = reinterpret_cast<uint8_t*>(arg3);
+    ext_007CA7C0(reinterpret_cast<void*>(transform), out_pos, reinterpret_cast<float*>(out_bytes + 0x04));
+
+    if (hit == 1) {
+        uint16_t axis = out_info[0];
+        const float* col = reinterpret_cast<const float*>(reinterpret_cast<const uint8_t*>(transform) + (static_cast<uint32_t>(axis) << 4));
+        float* normal = reinterpret_cast<float*>(out_bytes + 0x10);
+        normal[0] = col[0];
+        normal[1] = col[1];
+        normal[2] = col[2];
+        if (out_info[1] != 0) {
+            normal[0] = -normal[0];
+            normal[1] = -normal[1];
+            normal[2] = -normal[2];
+        }
+    }
+
+    *reinterpret_cast<float*>(out_bytes + 0x1c) = out_t;
+    return 1;
+}
+} // namespace lift_007EF910
