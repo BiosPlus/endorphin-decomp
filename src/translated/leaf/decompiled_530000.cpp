@@ -7016,3 +7016,108 @@ int32_t __thiscall sub_005362C0(void* self, void* selectBufferVec, void* pickRec
     return hits;
 }
 } // namespace lift_005362C0
+
+// [0x00534F30]
+namespace lift_00534F30 {
+// @name ViewportWindow::renderFrame
+// @class ViewportWindow
+// @summary Renders single or quad OpenGL viewports, overlays, swaps buffers, and updates frame timing under a critical section.
+// @field ViewportWindow +0x04 uint32_t frameCount
+// @field ViewportWindow +0x24 void* hdc
+// @field ViewportWindow +0x37 uint8_t field_0x37
+// @field ViewportWindow +0x38 void* sceneContext
+// @field ViewportWindow +0x3C uint8_t frameTimer[8]
+// @field ViewportWindow +0x9C uint8_t viewportLayout[0x100]
+// @field ViewportWindow +0x194 int32_t activeViewportIndex
+// @field ViewportWindow +0x1A4 int32_t quadViewEnabled
+// @field ViewportWindow +0x375 uint8_t hasPendingClear
+// @field ViewportWindow +0x493 uint8_t isRendering
+// @field ViewportWindow +0x49C uint8_t needsRedraw
+
+extern uint8_t mem_00AEDC30;
+extern void (__stdcall* const mem_00925440)(uint32_t mask);       // glClear
+extern void (__stdcall* const mem_00925418)(uint32_t cap);        // glEnable
+extern void (__stdcall* const mem_009253D8)(uint32_t mode);       // glMatrixMode
+extern void (__stdcall* const mem_009253D4)();                   // glLoadIdentity
+extern void (__stdcall* const mem_00925438)(uint32_t cap);        // glDisable
+extern void (__stdcall* const mem_0092543C)();                   // glFinish
+extern int32_t (__stdcall* const mem_009240BC)(void* hdc);        // SwapBuffers
+
+extern void __thiscall ext_00530270(void* lock, void* self);
+extern void __thiscall ext_005302D0(void* sceneContext);
+extern void __thiscall ext_00530660(void* sceneContext);
+extern void __thiscall ext_00533F10(void* viewportEntry);
+extern void __thiscall ext_00532C30(void* viewportEntry);
+extern void __thiscall ext_005348E0(void* self, void* viewportEntry, uint32_t mode);
+extern void __thiscall ext_00534060(void* self, void* viewportEntry, int32_t mode);
+extern void __thiscall ext_00540890(void* layout);
+extern void __thiscall ext_00533F50(void* layout, int32_t index);
+extern void __thiscall ext_005409C0(void* layout);
+extern void __thiscall ext_00679A30(void* timer);
+extern void __thiscall ext_0065C650(void* lock);
+
+void __thiscall fn_00534F30(void* self) {
+    if (lift_field<uint8_t>(self, 0x49C) == 0) {
+        return;
+    }
+    if (lift_field<uint8_t>(self, 0x37) != 0) {
+        return;
+    }
+
+    uint8_t* isRendering = &lift_field<uint8_t>(self, 0x493);
+    if (*isRendering != 0 || mem_00AEDC30 != 0) {
+        return;
+    }
+
+    void* lock = nullptr;
+    ext_00530270(&lock, self);
+    *isRendering = 1;
+
+    (*reinterpret_cast<void (__thiscall***)(void*)>(self))[0x1DC / 4](self);
+    ext_005302D0(lift_field<void*>(self, 0x38));
+
+    lift_field<uint32_t>(self, 0x4) += 1;
+    lift_field<uint8_t>(self, 0x49C) = 0;
+    mem_00925440(0x4100);
+
+    if (lift_field<uint8_t>(self, 0x375) != 0) {
+        ext_00530660(lift_field<void*>(self, 0x38));
+    }
+
+    uint8_t* layout = &lift_field<uint8_t>(self, 0x9C);
+    if (lift_field<int32_t>(self, 0x1A4) == 0) {
+        int32_t idx = lift_field<int32_t>(self, 0x194);
+        lift_field<int32_t>(layout, 0xFC) = idx;
+        ext_00533F10(layout + 0x08 + idx * 60);
+
+        ext_00532C30(layout + 0x08 + lift_field<int32_t>(layout, 0xF8) * 60);
+        ext_005348E0(self, layout + 0x08 + lift_field<int32_t>(layout, 0xF8) * 60, 0x1C00);
+        ext_00534060(self, layout + 0x08 + lift_field<int32_t>(layout, 0xF8) * 60, 0x1C00);
+        ext_00540890(layout);
+    } else {
+        mem_00925418(0x0C11);
+        for (int32_t i = 0; i < 4; ++i) {
+            ext_00533F50(layout, i);
+
+            uint8_t* entry = layout + 0x08 + lift_field<int32_t>(layout, 0xFC) * 60;
+            mem_009253D8(0x1701);
+            mem_009253D4();
+            void* cam = *reinterpret_cast<void**>(entry);
+            (*reinterpret_cast<void (__thiscall***)(void*)>(cam))[0x10 / 4](cam);
+
+            ext_005348E0(self, layout + 0x08 + lift_field<int32_t>(layout, 0xFC) * 60, 0x1C00);
+            ext_00534060(self, layout + 0x08 + lift_field<int32_t>(layout, 0xFC) * 60, 0x1C00);
+        }
+        mem_00925438(0x0C11);
+        ext_005409C0(layout);
+    }
+
+    mem_0092543C();
+    mem_009240BC(lift_field<void*>(self, 0x24));
+    (*reinterpret_cast<void (__thiscall***)(void*)>(self))[0x1E0 / 4](self);
+    ext_00679A30(&lift_field<uint8_t>(self, 0x3C));
+
+    *isRendering = 0;
+    ext_0065C650(&lock);
+}
+} // namespace lift_00534F30
