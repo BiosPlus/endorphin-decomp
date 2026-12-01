@@ -7235,3 +7235,51 @@ void __thiscall fn_004E91E0(
     }
 }
 } // namespace lift_004E91E0
+
+// [0x004E9750]
+namespace lift_004E9750 {
+// @name Unknown::sub_004E9750
+// @class Unknown
+// @summary Constructor that initializes base state, copies a PtrVectorHolder at +0x14 and a selection state at +0x34, and updates the selection.
+// @field Unknown +0x00 void* vftable
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x10 void* field_0x10
+// @field Unknown +0x14 uint8_t field_0x14
+// @field Unknown +0x34 uint8_t field_0x34
+
+
+extern void* __thiscall ext_006657F0(void* self, uint32_t arg);
+extern void* __thiscall ext_004E82C0(void* self, void* other);
+extern void* __thiscall ext_004A6F10(void* self, void* other);
+extern void __thiscall ext_004E91E0(
+    void* self,
+    const void* src,
+    uint32_t field14Val,
+    uint32_t mode,
+    void* filterCtx1,
+    void* filterCtx2,
+    uint8_t sortFlag,
+    uint8_t filterFlag);
+
+void* __thiscall sub_004E9750(
+    void* self,
+    void* arg1,
+    const void* src,
+    uint32_t field14Val,
+    uint32_t mode,
+    void* filterCtx1,
+    void* filterCtx2) {
+    ext_006657F0(self, 0);
+    lift_field<uint32_t>(self, 0x00) = 0x0094B0EC;
+    lift_field<void*>(self, 0x10) = arg1;
+    ext_004E82C0(static_cast<uint8_t*>(self) + 0x14, arg1);
+
+    void* selection = static_cast<uint8_t*>(self) + 0x34;
+    ext_004A6F10(selection, lift_field<void*>(self, 0x10));
+
+    lift_field<uint32_t>(self, 0x08) = field14Val;
+    ext_004E91E0(selection, src, field14Val, mode, filterCtx1, filterCtx2, 1, 0);
+
+    return self;
+}
+} // namespace lift_004E9750
