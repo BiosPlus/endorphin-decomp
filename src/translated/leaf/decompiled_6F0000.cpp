@@ -7389,3 +7389,287 @@ uint8_t __thiscall fn_006FBF10(void* self, void* arg0, void* arg1, int32_t arg2)
     return result;
 }
 } // namespace lift_006FBF10
+
+// [0x006FB6D0]
+namespace lift_006FB6D0 {
+// @name Node::disconnectPair
+// @summary Disconnects two nodes and their matching children, removing entries from their connection arrays and firing notifications.
+// @field Node +0x04 void* field_0x04
+// @field Node +0x08 Node* parent
+// @field Node +0x10 uint8_t* entries
+// @field Node +0x14 int32_t inCount
+// @field Node +0x18 int32_t outCount
+// @field Node +0x1C int32_t childCount
+// @field Node +0x2C Node** children
+// @field Node +0x34 uint32_t flags
+
+
+    bool ext_006FA990(void* self, uint32_t arg, uint32_t unused);
+    bool ext_006FA9C0(void* self, uint32_t arg);
+    void ext_006FB520(void* self, void* src);
+    bool ext_006BD210(const void* self, const void* other);
+    int32_t ext_006FB550(void* self, void* key);
+    void ext_006FA3E0(void* self);
+    void ext_006FA400(void* self);
+    extern uint32_t mem_0092528C;
+
+static void make_pair(void* node, uint32_t out_pair[2]) {
+    if (node) {
+        uint32_t* p = *reinterpret_cast<uint32_t**>(reinterpret_cast<uint8_t*>(node) + 0x04);
+        out_pair[1] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+        out_pair[0] = *p;
+    } else {
+        out_pair[0] = 0;
+        out_pair[1] = 0;
+    }
+}
+
+static void notify_slot40(void* obj, uint32_t a1, uint32_t a2, void* a3, int32_t a4, void* a5, uint32_t a6, uint32_t a7) {
+    using Fn = void(__thiscall*)(void*, uint32_t, uint32_t, void*, int32_t, void*, uint32_t, uint32_t);
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    reinterpret_cast<Fn>(vtbl[0x40 / 4])(obj, a1, a2, a3, a4, a5, a6, a7);
+}
+
+static void call_slot60(void* obj) {
+    using Fn = void(__thiscall*)(void*);
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    reinterpret_cast<Fn>(vtbl[0x60 / 4])(obj);
+}
+
+static void call_slot64(void* obj) {
+    using Fn = void(__thiscall*)(void*);
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    reinterpret_cast<Fn>(vtbl[0x64 / 4])(obj);
+}
+
+bool fn_006FB6D0(void* arg0, void* arg1) {
+    uint8_t* ebp = static_cast<uint8_t*>(arg0);
+    uint8_t* esi = static_cast<uint8_t*>(arg1);
+
+    while (true) {
+        uint8_t* next_ebp = (ebp && ((*reinterpret_cast<uint32_t*>(ebp + 0x34) & 0x8) == 0x8))
+            ? *reinterpret_cast<uint8_t**>(ebp + 0x08)
+            : nullptr;
+        uint8_t* next_esi = (esi && ((*reinterpret_cast<uint32_t*>(esi + 0x34) & 0x8) == 0x8))
+            ? *reinterpret_cast<uint8_t**>(esi + 0x08)
+            : nullptr;
+
+        if (!ebp || !esi) {
+            return false;
+        }
+        if (!next_ebp && !next_esi) {
+            break;
+        }
+        if (next_esi) {
+            esi = next_esi;
+        }
+        if (next_ebp) {
+            ebp = next_ebp;
+        }
+    }
+
+    if (!ext_006FA990(esi, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ebp)), 0)) {
+        return false;
+    }
+    if (!ext_006FA9C0(ebp, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(esi)))) {
+        return false;
+    }
+
+    int32_t idx_esi = -1;
+    int32_t esi_in_count = *reinterpret_cast<int32_t*>(esi + 0x14);
+    for (int32_t i = esi_in_count - 1; i >= 0; --i) {
+        uint32_t pair[2];
+        ext_006FB520(pair, ebp);
+        uint8_t* entry = *reinterpret_cast<uint8_t**>(esi + 0x10) + i * 12;
+        if (ext_006BD210(entry, pair)) {
+            idx_esi = i;
+            break;
+        }
+    }
+
+    int32_t idx_ebp = ext_006FB550(ebp + 0x10, esi);
+    if (idx_ebp == -1 && idx_esi == -1) {
+        return false;
+    }
+
+    int32_t esi_child_idx[256];
+    int32_t ebp_child_idx[256];
+
+    if (idx_esi != -1) {
+        int32_t count = *reinterpret_cast<int32_t*>(esi + 0x1C);
+        for (int32_t i = 0; i < count; ++i) {
+            esi_child_idx[i] = 0;
+            uint8_t* child = (*reinterpret_cast<uint8_t***>(esi + 0x2C))[i];
+            if (!ext_006FA990(child, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ebp)), 0)) {
+                esi_child_idx[i] = -1;
+            }
+        }
+    }
+
+    if (idx_ebp != -1) {
+        int32_t count = *reinterpret_cast<int32_t*>(ebp + 0x1C);
+        for (int32_t i = 0; i < count; ++i) {
+            ebp_child_idx[i] = 0;
+            uint8_t* child = (*reinterpret_cast<uint8_t***>(ebp + 0x2C))[i];
+            if (!ext_006FA9C0(child, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(esi)))) {
+                ebp_child_idx[i] = -1;
+            }
+        }
+    }
+
+    call_slot60(esi);
+    call_slot60(ebp);
+    ext_006FA3E0(esi);
+    ext_006FA3E0(ebp);
+
+    if (idx_esi != -1) {
+        notify_slot40(esi, 0, 6, esi, -1, ebp, 0, 0);
+    }
+    if (idx_ebp != -1) {
+        notify_slot40(ebp, 0, 7, ebp, -1, esi, 0, 0);
+    }
+    if (idx_esi != -1) {
+        int32_t count = *reinterpret_cast<int32_t*>(esi + 0x1C);
+        for (int32_t i = 0; i < count; ++i) {
+            if (esi_child_idx[i] != -1) {
+                uint8_t* child = (*reinterpret_cast<uint8_t***>(esi + 0x2C))[i];
+                notify_slot40(child, 0, 6, child, -1, ebp, 0, 0);
+            }
+        }
+    }
+    if (idx_ebp != -1) {
+        int32_t count = *reinterpret_cast<int32_t*>(ebp + 0x1C);
+        for (int32_t i = 0; i < count; ++i) {
+            if (ebp_child_idx[i] != -1) {
+                uint8_t* child = (*reinterpret_cast<uint8_t***>(ebp + 0x2C))[i];
+                notify_slot40(child, 0, 7, child, -1, esi, 0, 0);
+            }
+        }
+    }
+
+    if (idx_esi != -1) {
+        int32_t count = *reinterpret_cast<int32_t*>(esi + 0x1C);
+        for (int32_t i = 0; i < count; ++i) {
+            uint8_t* arr = (*reinterpret_cast<uint8_t***>(esi + 0x2C))[i] + 0x10;
+            int32_t c1 = *reinterpret_cast<int32_t*>(arr + 0x04);
+            int32_t found = -1;
+            for (int32_t j = c1 - 1; j >= 0; --j) {
+                uint32_t pair[2];
+                make_pair(ebp, pair);
+                uint8_t* entry = *reinterpret_cast<uint8_t**>(arr) + j * 12;
+                if (ext_006BD210(entry, pair)) {
+                    found = j;
+                    break;
+                }
+            }
+            esi_child_idx[i] = found;
+        }
+    }
+
+    if (idx_ebp != -1) {
+        int32_t count = *reinterpret_cast<int32_t*>(ebp + 0x1C);
+        for (int32_t i = 0; i < count; ++i) {
+            uint8_t* arr = (*reinterpret_cast<uint8_t***>(ebp + 0x2C))[i] + 0x10;
+            int32_t c1 = *reinterpret_cast<int32_t*>(arr + 0x04);
+            int32_t c2 = *reinterpret_cast<int32_t*>(arr + 0x08);
+            int32_t found = -1;
+            for (int32_t j = c1 + c2 - 1; j >= c1; --j) {
+                uint32_t pair[2];
+                make_pair(esi, pair);
+                uint8_t* entry = *reinterpret_cast<uint8_t**>(arr) + j * 12;
+                if (ext_006BD210(entry, pair)) {
+                    found = j - c1;
+                    break;
+                }
+            }
+            ebp_child_idx[i] = found;
+        }
+    }
+
+    (void)mem_0092528C;
+
+    if (idx_esi != -1) {
+        int32_t move_count = *reinterpret_cast<int32_t*>(esi + 0x18) - idx_esi + *reinterpret_cast<int32_t*>(esi + 0x14) - 1;
+        if (move_count >= 0) {
+            uint8_t* base = *reinterpret_cast<uint8_t**>(esi + 0x10);
+            std::memmove(base + idx_esi * 12, base + (idx_esi + 1) * 12, static_cast<size_t>(move_count) * 12);
+        }
+        (*reinterpret_cast<int32_t*>(esi + 0x14))--;
+    }
+
+    if (idx_ebp != -1) {
+        int32_t move_count = *reinterpret_cast<int32_t*>(ebp + 0x18) - idx_ebp - 1;
+        if (move_count >= 0) {
+            int32_t pos = idx_ebp + *reinterpret_cast<int32_t*>(ebp + 0x14);
+            uint8_t* base = *reinterpret_cast<uint8_t**>(ebp + 0x10);
+            std::memmove(base + pos * 12, base + (pos + 1) * 12, static_cast<size_t>(move_count) * 12);
+        }
+        (*reinterpret_cast<int32_t*>(ebp + 0x18))--;
+    }
+
+    if (idx_esi != -1) {
+        int32_t count = *reinterpret_cast<int32_t*>(esi + 0x1C);
+        for (int32_t i = 0; i < count; ++i) {
+            int32_t idx = esi_child_idx[i];
+            if (idx != -1) {
+                uint8_t* arr = (*reinterpret_cast<uint8_t***>(esi + 0x2C))[i] + 0x10;
+                int32_t move_count = *reinterpret_cast<int32_t*>(arr + 0x08) - idx + *reinterpret_cast<int32_t*>(arr + 0x04) - 1;
+                if (move_count >= 0) {
+                    uint8_t* base = *reinterpret_cast<uint8_t**>(arr);
+                    std::memmove(base + idx * 12, base + (idx + 1) * 12, static_cast<size_t>(move_count) * 12);
+                }
+                (*reinterpret_cast<int32_t*>(arr + 0x04))--;
+            }
+        }
+    }
+
+    if (idx_ebp != -1) {
+        int32_t count = *reinterpret_cast<int32_t*>(ebp + 0x1C);
+        for (int32_t i = 0; i < count; ++i) {
+            int32_t idx = ebp_child_idx[i];
+            if (idx != -1) {
+                uint8_t* arr = (*reinterpret_cast<uint8_t***>(ebp + 0x2C))[i] + 0x10;
+                int32_t move_count = *reinterpret_cast<int32_t*>(arr + 0x08) - idx - 1;
+                if (move_count >= 0) {
+                    int32_t pos = idx + *reinterpret_cast<int32_t*>(arr + 0x04);
+                    uint8_t* base = *reinterpret_cast<uint8_t**>(arr);
+                    std::memmove(base + pos * 12, base + (pos + 1) * 12, static_cast<size_t>(move_count) * 12);
+                }
+                (*reinterpret_cast<int32_t*>(arr + 0x08))--;
+            }
+        }
+    }
+
+    if (idx_esi != -1) {
+        notify_slot40(esi, 0, 8, esi, idx_esi, ebp, 0, 0);
+    }
+    if (idx_ebp != -1) {
+        notify_slot40(ebp, 0, 9, ebp, idx_ebp, esi, 0, 0);
+    }
+    if (idx_esi != -1) {
+        int32_t count = *reinterpret_cast<int32_t*>(esi + 0x1C);
+        for (int32_t i = 0; i < count; ++i) {
+            if (esi_child_idx[i] != -1) {
+                uint8_t* child = (*reinterpret_cast<uint8_t***>(esi + 0x2C))[i];
+                notify_slot40(child, 0, 8, child, esi_child_idx[i], ebp, 0, 0);
+            }
+        }
+    }
+    if (idx_ebp != -1) {
+        int32_t count = *reinterpret_cast<int32_t*>(ebp + 0x1C);
+        for (int32_t i = 0; i < count; ++i) {
+            if (ebp_child_idx[i] != -1) {
+                uint8_t* child = (*reinterpret_cast<uint8_t***>(ebp + 0x2C))[i];
+                notify_slot40(child, 0, 9, child, ebp_child_idx[i], esi, 0, 0);
+            }
+        }
+    }
+
+    call_slot64(esi);
+    call_slot64(ebp);
+    ext_006FA400(esi);
+    ext_006FA400(ebp);
+
+    return true;
+}
+} // namespace lift_006FB6D0
