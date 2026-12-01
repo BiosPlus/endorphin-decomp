@@ -10114,3 +10114,19 @@ void fn_00556250(void* self, void* obj) {
     }
 }
 } // namespace lift_00556250
+
+// [0x00552170] sub_00552170 (92 bytes)
+namespace lift_00552170 {
+extern void* ext_00548280(void* self, uint32_t arg1, uint32_t arg2);
+extern void ext_005484E0(void* self, uint32_t arg1);
+
+// @name sub_00552170
+// @summary Constructor: calls base constructor ext_00548280(arg2, arg3), sets vtable to 0x0095748C, calls ext_005484E0(arg1), and returns self.
+// @field Unknown +0x00 void* vtable
+void* fn_00552170(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3) {
+    ext_00548280(self, arg2, arg3);
+    lift_field<uint32_t>(self, 0x00) = 0x0095748Cu;
+    ext_005484E0(self, arg1);
+    return self;
+}
+} // namespace lift_00552170
