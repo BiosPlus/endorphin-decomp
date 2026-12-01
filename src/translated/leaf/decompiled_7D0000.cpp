@@ -5864,3 +5864,410 @@ void fn_007DA920(void* root, void* self, void (*cb)(void*, void*), void* cbCtx) 
     }
 }
 } // namespace lift_007DA920
+
+// [0x007DEF80] sub_007DEF80 (1052 bytes)
+namespace lift_007DEF80 {
+// Known callee 0x007CC9F0: readDwordAt0x0C (Returns the 32-bit value stored at offset 0x0C of the object passed as the first argument.)
+extern uint32_t ext_007CC9F0(void* self);
+// Callee 0x007C8B70 (24B, no label): cdecl, one pointer argument, zero/nonzero result tested by caller.
+extern uint32_t ext_007C8B70(void* self);
+// Known callee 0x007C6F60: offsetBy0x44 (Returns the first argument offset by 0x44 bytes.)
+extern uint32_t ext_007C6F60(uint32_t arg0);
+// Known callee 0x007C89F0: GetElement24Ptr (Returns a pointer to element (self->field_0x00 * b + a) in the 24-byte-stride array at self->field_0x28.)
+extern void* ext_007C89F0(void* self, int32_t a, int32_t b);
+// Known callee 0x007C6F30: readFloatAt1C (Returns the float stored at offset +0x1C of the object pointed to by the single argument.)
+extern float ext_007C6F30(void* self);
+// Known callee 0x007DECB0: sub_007DECB0 (Recursively tests bounding boxes and inserts collision/overlap pairs into spatial hash)
+extern int32_t ext_007DECB0(void* self, uint32_t flags, void* a2, void* a3, float a4, float a5);
+
+// @name Unknown::rebuildOverlapPairs
+// @class Unknown
+// @summary Clears the cell and index tables, then walks the pair list at arg1: each entry's nodes are tested via ext_007C8B70 and GetElement24Ptr, and either a record is filled in directly or ext_007DECB0 is called; returns 1 while the record count is below its limit.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C int32_t field_0x0C
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x1C int32_t field_0x1C
+// @field Unknown +0x20 uint32_t field_0x20
+// @field Unknown +0x24 int32_t field_0x24
+// @field Unknown +0x28 int32_t field_0x28
+// @field Unknown +0x2C uint32_t field_0x2C
+// @field Unknown +0x30 int32_t field_0x30
+// @field Unknown +0x34 int32_t field_0x34
+// @field Unknown +0x38 uint32_t field_0x38
+// @field Unknown +0x3C int32_t field_0x3C
+// @field Unknown +0x40 int32_t field_0x40
+// @field Unknown +0x44 int32_t field_0x44
+int32_t fn_007DEF80(void* self, void* list) {
+    // Byte-accurate x86 frame: fr[esp + off] mirrors the asm stack, esp tracks the asm esp.
+    // Entry esp is 0x100; the first stack argument (list) lives at entry+4.
+    alignas(8) uint8_t fr[0x200] = {};
+    int esp = 0x100;
+
+    auto P = [](uint32_t a) -> uint8_t* { return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(a)); };
+    auto G = [](const void* p) -> uint32_t { return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p)); };
+    auto mr = [&](uint32_t a) -> uint32_t { uint32_t v; std::memcpy(&v, P(a), 4); return v; };
+    auto mr16 = [&](uint32_t a) -> uint32_t { uint16_t v; std::memcpy(&v, P(a), 2); return v; };
+    auto mw = [&](uint32_t a, uint32_t v) { std::memcpy(P(a), &v, 4); };
+    auto mw16 = [&](uint32_t a, uint16_t v) { std::memcpy(P(a), &v, 2); };
+    auto mwf = [&](uint32_t a, float v) { std::memcpy(P(a), &v, 4); };
+    auto fr32 = [&](int off) -> uint32_t { uint32_t v; std::memcpy(&v, fr + esp + off, 4); return v; };
+    auto fw32 = [&](int off, uint32_t v) { std::memcpy(fr + esp + off, &v, 4); };
+    auto frf = [&](int off) -> float { float v; std::memcpy(&v, fr + esp + off, 4); return v; };
+    auto fwf = [&](int off, float v) { std::memcpy(fr + esp + off, &v, 4); };
+    auto push = [&](uint32_t v) { esp -= 4; fw32(0, v); };
+
+    uint32_t eax = 0, ebx = 0, ecx = 0, edx = 0, esi = 0, ebp = 0;
+    uint16_t ax = 0, cx = 0;
+    float f = 0.0f;
+    bool isA = false;
+
+    const uint32_t edi = G(self);
+    fw32(4, G(list));
+
+    // 007DEF80 .. 007DEFA1: prologue, zero the counters
+    ecx = mr(edi + 0x0c);
+    esp -= 0x18;
+    push(ebx);
+    push(ebp);
+    push(esi);
+    esi = ecx;
+    esi = esi * ecx;
+    edx = 0;
+    eax = 0;
+    mw(edi + 0x28, edx);
+    mw(edi + 0x1c, edx);
+    mw(edi + 0x3c, 1);
+    mw(edi + 0x34, edx);
+    // 007DEFA4 jle 007DEFBB
+    if (static_cast<int32_t>(esi) > 0) {
+        do {
+            ecx = mr(edi + 0x04);                 // 007DEFA6
+            mw(ecx + 4 * eax, edx);               // 007DEFA9
+            ecx = mr(edi + 0x0c);                 // 007DEFAC
+            esi = ecx;                            // 007DEFAF
+            esi = esi * ecx;                      // 007DEFB1
+            eax += 1;                             // 007DEFB4
+        } while (static_cast<int32_t>(eax) < static_cast<int32_t>(esi));   // 007DEFB7/B9
+    }
+
+    // 007DEFBB: zero the 12-byte-stride table at [edi+0x38], 129 entries
+    eax = 0;
+    do {
+        ecx = mr(edi + 0x38);                     // 007DEFC0
+        mw(ecx + eax + 4, edx);                   // 007DEFC3
+        eax += 0x0c;                              // 007DEFC7
+    } while (static_cast<int32_t>(eax) <= 0x600); // 007DEFCA/CF
+
+    // 007DEFD1: outer loop over list entries
+    edx = mr(edi + 0x44);
+    eax = fr32(0x28);
+    if (static_cast<int32_t>(edx) >= static_cast<int32_t>(mr(eax + 0x08))) goto L_314;   // 007DEFD8/DB
+
+L_E1:  // 007DEFE1
+    eax = mr(edi + 0x34);
+    if (static_cast<int32_t>(eax) >= static_cast<int32_t>(mr(edi + 0x30))) goto L_314;   // 007DEFE4/E7
+    edx = mr(edi + 0x2c);
+    ecx = eax * 5;                                // lea ecx,[eax+4*eax]
+    eax = mr(edi + 0x44);
+    esi = edx + 4 * ecx;                          // lea esi,[edx+4*ecx]
+    ecx = fr32(0x28);
+    edx = mr(ecx);
+    eax = mr(edx + 4 * eax);
+    mw(esi, eax);                                 // 007DF002
+    ebx = mr(eax);                                // 007DF004
+    ebp = mr(eax + 4);                            // 007DF006
+    push(ebx);                                    // 007DF009
+    fw32(0x20, esi);                              // 007DF00A
+    fw32(0x18, ebx);                              // 007DF00E
+    fw32(0x1c, ebp);                              // 007DF012
+    eax = ext_007CC9F0(P(ebx));                   // 007DF016
+    esp += 4;                                     // 007DF01B
+    if (eax == 0) goto L_055;                     // 007DF020
+    push(ebp);                                    // 007DF022
+    eax = ext_007CC9F0(P(ebp));                   // 007DF023
+    esp += 4;
+    if (eax == 0) goto L_055;                     // 007DF02D
+    push(ebx);                                    // 007DF02F
+    eax = ext_007C8B70(P(ebx));                   // 007DF030
+    esp += 4;
+    if (eax == 0) goto L_055;                     // 007DF03A
+    push(ebp);                                    // 007DF03C
+    eax = ext_007C8B70(P(ebp));                   // 007DF03D
+    esp += 4;
+    if (eax == 0) goto L_055;                     // 007DF047
+    mw(esi + 0x10, 8);                            // 007DF049
+    goto L_2F9;                                   // 007DF050
+
+L_055:  // 007DF055
+    push(ebx);
+    eax = ext_007C6F60(ebx);                      // 007DF056
+    push(ebp);                                    // 007DF05B
+    ebx = eax;                                    // 007DF05C
+    eax = ext_007C6F60(ebp);                      // 007DF05E
+    ebp = eax;                                    // 007DF063
+    eax = mr(ebx);                                // 007DF065
+    ecx = mr(ebp);                                // 007DF067
+    eax = mr(eax);                                // 007DF06A
+    ecx = mr(ecx);                                // 007DF06C
+    eax &= 0xff;                                  // 007DF06E
+    ecx &= 0xff;                                  // 007DF073
+    esp += 8;                                     // 007DF079
+    fw32(0x0c, eax);                              // 007DF07F
+    fw32(0x10, ecx);                              // 007DF083
+    if (eax == 8) goto L_214;                     // 007DF087
+    if (ecx == 8) goto L_214;                     // 007DF090
+
+    // 007DF096
+    eax = mr(edi + 0x28);
+    if (static_cast<int32_t>(eax) >= static_cast<int32_t>(mr(edi + 0x24))) goto L_393;   // 007DF099/09C
+    edx = fr32(0x1c);                             // 007DF0A2
+    esi = eax * 3;                                // 007DF0A6 lea esi,[eax+2*eax]
+    eax += 1;                                     // 007DF0A9
+    esi <<= 5;                                    // 007DF0AC
+    esi += mr(edi + 0x20);                        // 007DF0AF
+    mw(edi + 0x28, eax);                          // 007DF0B2
+    eax = fr32(0x0c);                             // 007DF0B5
+    push(ecx);                                    // 007DF0B9 (tB)
+    mw(esi + 0x50, 0);                            // 007DF0BA
+    mw(esi + 0x5c, edx);                          // 007DF0C1
+    ecx = mr(edi + 0x08);                         // 007DF0C4
+    push(eax);                                    // 007DF0C7 (tA)
+    push(ecx);                                    // 007DF0C8 (self)
+    eax = G(ext_007C89F0(P(fr32(0)), static_cast<int32_t>(fr32(4)), static_cast<int32_t>(fr32(8))));   // 007DF0C9
+    esp += 0x0c;                                  // 007DF0CE
+    if (mr(eax + 0x0c) != 0) goto L_168;          // 007DF0D1/D5
+
+    // --- cell->+0x0C == 0 path (007DF0DB) ---
+    edx = fr32(0x14);                             // 007DF0DB
+    push(edx);                                    // 007DF0DF
+    f = ext_007C6F30(P(edx));                     // 007DF0E0
+    fwf(0x18, f);                                 // 007DF0E5 fstp [esp+0x18]
+    ax = static_cast<uint16_t>(fr32(0x10));       // 007DF0E9 mov ax,[esp+0x10]
+    ecx = ebx + 8;                                // 007DF0F2
+    mwf(esi + 8, frf(0x18));                      // 007DF0EE/F5
+    edx = ebx + 0x14;                             // 007DF0F8
+    mw(esi + 4, edx);                             // 007DF0FB
+    edx = fr32(0x1c);                             // 007DF0FE
+    mw16(esi + 0x14, ax);                         // 007DF102
+    mw(esi, ecx);                                 // 007DF106
+    eax = mr(ebx);                                // 007DF108
+    mw(esi + 0x10, eax);                          // 007DF10A
+    ecx = mr(ebx + 4);                            // 007DF10D
+    push(edx);                                    // 007DF110
+    mw(esi + 0x0c, ecx);                          // 007DF111
+    f = ext_007C6F30(P(edx));                     // 007DF114
+    fwf(0x20, f);                                 // 007DF119 fstp [esp+0x20]
+    ecx = fr32(0x18);                             // 007DF11D
+    cx = static_cast<uint16_t>(ecx);
+    mw16(esi + 0x2c, cx);                         // 007DF125
+    mwf(esi + 0x20, frf(0x20));                   // 007DF121/129
+    eax = ebp + 8;                                // 007DF12C
+    mw(esi + 0x18, eax);                          // 007DF12F
+    edx = ebp + 0x14;                             // 007DF132
+    mw(esi + 0x1c, edx);                          // 007DF135
+    eax = mr(ebp);                                // 007DF138
+    mw(esi + 0x28, eax);                          // 007DF13B
+    edx = mr(ebp + 4);                            // 007DF13E
+    mw(esi + 0x24, edx);                          // 007DF141
+    mw(esi + 0x48, ebx);                          // 007DF144
+    mw(esi + 0x4c, ebp);                          // 007DF147
+    eax = mr(edi + 0x0c);                         // 007DF14A
+    eax = eax * fr32(0x14);                       // 007DF14D imul eax,[esp+0x14]
+    esp += 8;                                     // 007DF152
+    eax += ecx;                                   // 007DF155
+    mw(esi + 0x54, 0);                            // 007DF157
+    ecx = 1;                                      // 007DF15E
+    goto L_1EC_store;                             // 007DF163
+
+L_168:  // 007DF168 (cell->+0x0C != 0)
+    eax = fr32(0x18);                             // 007DF168
+    push(eax);                                    // 007DF16C
+    f = ext_007C6F30(P(eax));                     // 007DF16D
+    fwf(0x1c, f);                                 // 007DF172 fstp [esp+0x1c]
+    cx = static_cast<uint16_t>(fr32(0x14));       // 007DF176
+    mwf(esi + 8, frf(0x1c));                      // 007DF17B/182
+    edx = ebp + 8;                                // 007DF17F
+    eax = ebp + 0x14;                             // 007DF185
+    mw(esi + 4, eax);                             // 007DF188
+    eax = fr32(0x18);                             // 007DF18B
+    mw16(esi + 0x14, cx);                         // 007DF18F
+    mw(esi, edx);                                 // 007DF193
+    ecx = mr(ebp);                                // 007DF195
+    mw(esi + 0x10, ecx);                          // 007DF198
+    edx = mr(ebp + 4);                            // 007DF19B
+    push(eax);                                    // 007DF19E
+    mw(esi + 0x0c, edx);                          // 007DF19F
+    f = ext_007C6F30(P(eax));                     // 007DF1A2
+    fwf(0x20, f);                                 // 007DF1A7 fstp [esp+0x20]
+    ecx = fr32(0x14);                             // 007DF1AB
+    cx = static_cast<uint16_t>(ecx);
+    mw16(esi + 0x2c, cx);                         // 007DF1B3
+    mwf(esi + 0x20, frf(0x20));                   // 007DF1AF/B7
+    edx = ebx + 8;                                // 007DF1BA
+    mw(esi + 0x18, edx);                          // 007DF1BD
+    eax = ebx + 0x14;                             // 007DF1C0
+    mw(esi + 0x1c, eax);                          // 007DF1C3
+    edx = mr(ebx);                                // 007DF1C6
+    mw(esi + 0x28, edx);                          // 007DF1C8
+    eax = mr(ebx + 4);                            // 007DF1CB
+    mw(esi + 0x24, eax);                          // 007DF1CE
+    mw(esi + 0x48, ebp);                          // 007DF1D1
+    mw(esi + 0x4c, ebx);                          // 007DF1D4
+    eax = mr(edi + 0x0c);                         // 007DF1D7
+    eax = eax * fr32(0x18);                       // 007DF1DA imul eax,[esp+0x18]
+    esp += 8;                                     // 007DF1DF
+    eax += ecx;                                   // 007DF1E2
+    ecx = 1;                                      // 007DF1E4
+    mw(esi + 0x54, ecx);                          // 007DF1E9
+
+L_1EC_store:  // 007DF1EC
+    edx = mr(edi + 0x04);
+    edx = mr(edx + 4 * eax);
+    mw(esi + 0x58, edx);                          // 007DF1EF/F2
+    edx = mr(edi + 0x04);                         // 007DF1F5
+    mw(edx + 4 * eax, esi);                       // 007DF1F8
+    eax = fr32(0x1c);                             // 007DF1FB
+    mw(eax + 4, esi);                             // 007DF1FF
+    mw(eax + 8, ecx);                             // 007DF202
+    mw(eax + 0x0c, 0);                            // 007DF205
+    mw(eax + 0x10, ecx);                          // 007DF20C
+    goto L_2F9;                                   // 007DF20F
+
+L_214:  // 007DF214 (tA == 8 or tB == 8)
+    eax = fr32(0x14);                             // 007DF214
+    push(eax);                                    // 007DF218
+    f = ext_007C6F30(P(eax));                     // 007DF219
+    fwf(0x20, f);                                 // 007DF21E fstp [esp+0x20]
+    ecx = fr32(0x1c);                             // 007DF222
+    push(ecx);                                    // 007DF226
+    f = ext_007C6F30(P(ecx));                     // 007DF227
+    fwf(0x20, f);                                 // 007DF22C fstp [esp+0x20]
+    edx = mr(edi + 0x44);                         // 007DF230
+    eax = mr(edi + 0x28);                         // 007DF233
+    ecx = mr(edi + 0x1c);                         // 007DF236
+    fw32(0x28, edx);                              // 007DF239
+    edx = eax * 3;                                // 007DF23D lea edx,[eax+2*eax]
+    edx <<= 5;                                    // 007DF240
+    edx += mr(edi + 0x20);                        // 007DF243
+    esp += 8;                                     // 007DF246
+    esp -= 8;                                     // 007DF249
+    isA = (fr32(0x14) == 8);                      // 007DF24C
+    fw32(0x1c, eax);                              // 007DF251
+    fw32(0x18, ecx);                              // 007DF255
+    mw(esi + 4, edx);                             // 007DF259
+    if (isA) {                                    // 007DF25C jne
+        fwf(4, frf(0x20));                        // 007DF25E/262
+        fwf(0, frf(0x24));                        // 007DF266/26A
+        push(ebp);                                // 007DF26D
+        push(ebx);                                // 007DF26E
+        push(0);                                  // 007DF26F
+    } else {
+        fwf(4, frf(0x24));                        // 007DF273/277
+        fwf(0, frf(0x20));                        // 007DF27B/27F
+        push(ebx);                                // 007DF282
+        push(ebp);                                // 007DF283
+        push(1);                                  // 007DF284
+    }
+    push(edi);                                    // 007DF286
+    eax = static_cast<uint32_t>(ext_007DECB0(P(fr32(0)), fr32(4), P(fr32(8)), P(fr32(0x0c)), frf(0x10), frf(0x14)));   // 007DF287
+    edx = fr32(0x2c);                             // 007DF28C
+    ecx = 0;                                      // 007DF290
+    esp += 0x18;                                  // 007DF292
+    if (static_cast<int32_t>(eax) == 0) goto L_326;   // 007DF295/297
+
+    eax = mr(edi + 0x28);                         // 007DF29D
+    ebx = edx + 1;                                // 007DF2A0
+    if (static_cast<int32_t>(eax) <= static_cast<int32_t>(ebx)) goto L_2AF;   // 007DF2A3/A5
+    ebx = mr(edi + 0x3c);                         // 007DF2A7
+    if (static_cast<int32_t>(ebx) >= static_cast<int32_t>(mr(edi + 0x40))) goto L_326;   // 007DF2AA/AD
+
+L_2AF:  // 007DF2AF
+    eax -= edx;                                   // 007DF2AF sub eax,edx
+    edx = eax;                                    // 007DF2B1
+    {
+        const bool cf = (edx != 0);               // neg edx sets CF = (edx != 0)
+        edx = cf ? 0xFFFFFFFFu : 0u;              // sbb edx,edx
+    }
+    edx += 2;                                     // 007DF2B7
+    edx |= 0x10;                                  // 007DF2BA
+    mw(esi + 8, eax);                             // 007DF2C0
+    mw(esi + 0x0c, ecx);                          // 007DF2C3
+    mw(esi + 0x10, edx);                          // 007DF2C6
+    if (static_cast<int32_t>(eax) > 1) {          // 007DF2BD/C9 cmp eax,1; jle
+        edx = mr(edi + 0x3c);                     // 007DF2CB
+        eax = edx + 1;                            // 007DF2CE
+        mw(edi + 0x3c, eax);                      // 007DF2D1
+    } else {
+        edx = 0;                                  // 007DF2D6
+    }
+    // 007DF2D8: cmp [esi+8], ecx; jle 007DF2F9
+    if (static_cast<int32_t>(mr(esi + 8)) > static_cast<int32_t>(ecx)) {
+        eax = 0;                                  // 007DF2DD
+        do {
+            ebx = mr(esi + 4);                    // 007DF2E0
+            mw(eax + ebx + 0x5c, esi);            // 007DF2E3
+            ebx = mr(esi + 4);                    // 007DF2E7
+            mw(eax + ebx + 0x50, edx);            // 007DF2EA
+            ecx += 1;                             // 007DF2EE
+            eax += 0x60;                          // 007DF2F1
+        } while (static_cast<int32_t>(ecx) < static_cast<int32_t>(mr(esi + 8)));   // 007DF2F4/F7
+    }
+
+L_2F9:  // 007DF2F9
+    edx = fr32(0x28);
+    eax = 1;
+    mw(edi + 0x44, mr(edi + 0x44) + eax);         // 007DF302
+    mw(edi + 0x34, mr(edi + 0x34) + eax);         // 007DF305
+    ecx = mr(edi + 0x44);                         // 007DF308
+    if (static_cast<int32_t>(ecx) < static_cast<int32_t>(mr(edx + 0x08))) goto L_E1;   // 007DF30B/30E
+
+L_314:  // 007DF314
+    ecx = mr(edi + 0x34);
+    eax = 0;
+    return (static_cast<int32_t>(ecx) < static_cast<int32_t>(mr(edi + 0x30))) ? 1 : 0;
+
+L_326:  // 007DF326
+    eax = mr(edi + 0x28);
+    eax -= 1;                                     // 007DF329
+    if (static_cast<int32_t>(eax) < static_cast<int32_t>(edx)) goto L_367;   // 007DF32C/2E
+    ecx = eax * 3;                                // 007DF330 lea ecx,[eax+2*eax]
+    eax -= edx;                                   // 007DF333
+    ecx <<= 5;                                    // 007DF335
+    eax += 1;                                     // 007DF338
+    esi = eax;                                    // 007DF33B
+    do {
+        eax = mr(edi + 0x20);                     // 007DF340
+        ebx = mr16(eax + ecx + 0x14) * mr(edi + 0x0c);   // 007DF343/348
+        ebp = mr16(eax + ecx + 0x2c);             // 007DF34C
+        eax += ecx;                               // 007DF351
+        eax = mr(eax + 0x58);                     // 007DF353
+        ebx += ebp;                               // 007DF356
+        ebp = mr(edi + 0x04);                     // 007DF358
+        ecx -= 0x60;                              // 007DF35B
+        esi -= 1;                                 // 007DF35E
+        mw(ebp + 4 * ebx, eax);                   // 007DF361
+    } while (esi != 0);                           // 007DF365
+
+L_367:  // 007DF367
+    ecx = fr32(0x10);                             // 007DF367
+    mw(edi + 0x28, edx);                          // 007DF36E
+    eax = ecx;                                    // 007DF371
+    if (static_cast<int32_t>(ecx) < static_cast<int32_t>(mr(edi + 0x1c))) {   // 007DF36B/373
+        do {
+            edx = mr(edi + 0x14);                 // 007DF375
+            edx = mr(edx + 4 * eax);              // 007DF378
+            eax += 1;                             // 007DF37B
+            mw(edx, 0);                           // 007DF37E
+        } while (static_cast<int32_t>(eax) < static_cast<int32_t>(mr(edi + 0x1c)));   // 007DF384/387
+    }
+
+    // 007DF389
+    eax = fr32(0x20);
+    mw(edi + 0x1c, ecx);                          // 007DF38D
+    mw(edi + 0x44, eax);                          // 007DF390
+    // 007DF393 (also the early-out from 007DF09C)
+L_393:
+    return 0;
+}
+} // namespace lift_007DEF80
