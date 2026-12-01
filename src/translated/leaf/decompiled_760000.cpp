@@ -1712,3 +1712,115 @@ bool fn_007611C0(void* self, void* arg) {
     }
 }
 } // namespace lift_007611C0
+
+// [0x007601E0]
+namespace lift_007601E0 {
+// @name Unknown::serializeEntry_007601E0
+// @class Unknown
+// @summary Validates an entry from the target object and serializes its string label, 4-double records, and optional int32 array to the stream writer.
+// @field Unknown +0xAC void* field_0xAC
+
+
+void* __thiscall ext_006B9D10(void* self);
+std::uint32_t __thiscall ext_006FDF90(void* self, std::uint32_t ordinal, std::uint32_t index);
+std::int32_t __thiscall ext_006FC940(void* self);
+void* __thiscall ext_006B9EC0(void* self, const char* s);
+void __thiscall ext_007275F0(void* self, const char* s);
+void __thiscall ext_00728410(void* self);
+void __thiscall ext_00727C80(void* self, std::int32_t val);
+void __thiscall ext_007283B0(void* self);
+std::int32_t __thiscall ext_006E7460(void* self);
+void __thiscall ext_007279A0(void* self, const char* s);
+void __thiscall ext_00727FE0(void* self, double val);
+void __thiscall ext_007284D0(void* self);
+void __thiscall ext_006B9D70(void* self);
+
+std::uint8_t __thiscall fn_007601E0(void* self, void* arg0) {
+    std::uint8_t local_obj[0x4C];
+    std::uint8_t result = 1;
+    ext_006B9D10(local_obj);
+
+    void* esi = nullptr;
+    std::uint32_t kind = 0;
+    std::uint32_t entry = ext_006FDF90(arg0, 0, 6);
+    if (entry != 0) {
+        entry = ext_006FDF90(arg0, 0, 6);
+        esi = reinterpret_cast<void*>(static_cast<std::uintptr_t>(
+            ext_006FC940(reinterpret_cast<void*>(static_cast<std::uintptr_t>(entry)))));
+        kind = lift_field<std::uint32_t>(esi, 0x0);
+    }
+
+    const char* label = nullptr;
+    if (kind == 1) {
+        std::uint32_t mode = lift_field<std::uint32_t>(esi, 0x4);
+        std::uint32_t expected = lift_field<std::uint32_t>(arg0, 0x28);
+        if ((mode == 0 && lift_field<std::uint32_t>(esi, 0x8) == expected) ||
+            (mode == 2 && lift_field<std::uint32_t>(esi, 0x20) == expected)) {
+            label = reinterpret_cast<const char*>(0xAADFE0);
+        } else {
+            result = 0;
+        }
+    } else if (kind == 2) {
+        std::uint32_t mode = lift_field<std::uint32_t>(esi, 0x4);
+        std::uint32_t expected = lift_field<std::uint32_t>(arg0, 0x1DC);
+        if ((mode == 0 && lift_field<std::uint32_t>(esi, 0x8) == expected) ||
+            (mode == 2 && lift_field<std::uint32_t>(esi, 0x20) == expected)) {
+            label = reinterpret_cast<const char*>(0xAAE0D4);
+        } else {
+            result = 0;
+        }
+    }
+
+    if (label != nullptr) {
+        ext_006B9EC0(local_obj, label);
+
+        auto get_writer = [self]() -> void* {
+            return lift_field<std::uint8_t*>(self, 0xAC) + 4;
+        };
+
+        ext_007275F0(get_writer(), reinterpret_cast<const char*>(0xAAE0E4));
+        ext_00728410(get_writer());
+
+        void* writer = get_writer();
+        ext_007275F0(writer, reinterpret_cast<const char*>(0xAACD0C));
+        ext_00727C80(writer, 0x64);
+        ext_007283B0(writer);
+
+        std::int32_t str_val = ext_006E7460(local_obj);
+        writer = get_writer();
+        ext_007275F0(writer, reinterpret_cast<const char*>(0xAADC2C));
+        ext_007279A0(writer, reinterpret_cast<const char*>(static_cast<std::uintptr_t>(str_val)));
+        ext_007283B0(writer);
+
+        ext_007275F0(get_writer(), reinterpret_cast<const char*>(0xAADC58));
+
+        std::int32_t count = lift_field<std::int32_t>(esi, 0x8);
+        for (std::int32_t i = 0; i < count; ++i) {
+            std::uint8_t* arr = lift_field<std::uint8_t*>(esi, 0x18);
+            const double* vals = reinterpret_cast<const double*>(arr + i * 0x20);
+            ext_00727FE0(get_writer(), vals[0]);
+            ext_00727FE0(get_writer(), vals[1]);
+            ext_00727FE0(get_writer(), vals[2]);
+            ext_00727FE0(get_writer(), vals[3]);
+        }
+
+        ext_007283B0(get_writer());
+
+        if (lift_field<std::uint32_t>(esi, 0x4) == 2) {
+            ext_007275F0(get_writer(), reinterpret_cast<const char*>(0xAADC4C));
+            std::int32_t count2 = lift_field<std::int32_t>(esi, 0x20);
+            for (std::int32_t i = 0; i < count2; ++i) {
+                std::int32_t* arr2 = lift_field<std::int32_t*>(esi, 0x30);
+                ext_00727C80(get_writer(), arr2[i]);
+            }
+            ext_007283B0(get_writer());
+        }
+
+        ext_007284D0(get_writer());
+        ext_007283B0(get_writer());
+    }
+
+    ext_006B9D70(local_obj);
+    return result;
+}
+} // namespace lift_007601E0
