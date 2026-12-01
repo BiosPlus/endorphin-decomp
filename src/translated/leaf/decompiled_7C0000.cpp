@@ -7893,3 +7893,221 @@ extern int32_t __cdecl sub_007C1A30(void* strm_ptr, int32_t level, int32_t strat
     return ret;
 }
 } // namespace lift_007C1A30
+
+// [0x007C2E80]
+namespace lift_007C2E80 {
+// @name inflate_fast
+// @summary Fast zlib inflate loop for literal/length and distance decoding
+// @field z_stream +0x00 uint8_t* next_in
+// @field z_stream +0x04 uint32_t avail_in
+// @field z_stream +0x0c uint8_t* next_out
+// @field z_stream +0x10 uint32_t avail_out
+// @field z_stream +0x18 uint32_t msg
+// @field z_stream +0x1c uint8_t* state
+// @field inflate_state +0x00 uint32_t mode
+// @field inflate_state +0x20 uint32_t* dcode
+// @field inflate_state +0x24 uint8_t* window
+// @field inflate_state +0x2c uint32_t wsize
+// @field inflate_state +0x30 uint32_t hold
+// @field inflate_state +0x34 uint32_t bits
+// @field inflate_state +0x44 uint32_t write
+// @field inflate_state +0x48 uint32_t* lcode
+// @field inflate_state +0x4c uint32_t lbits
+// @field inflate_state +0x50 uint32_t dbits
+
+
+void __cdecl sub_007C2E80(uint8_t* strm, uint32_t start) {
+    uint8_t* in = lift_field<uint8_t*>(strm, 0x00) - 1;
+    uint32_t avail_in = lift_field<uint32_t>(strm, 0x04);
+    uint8_t* state = lift_field<uint8_t*>(strm, 0x1c);
+    uint8_t* out = lift_field<uint8_t*>(strm, 0x0c) - 1;
+    uint32_t avail_out = lift_field<uint32_t>(strm, 0x10);
+
+    uint8_t* last = in + (avail_in - 5);
+    uint8_t* beg = out - (start - avail_out);
+    uint8_t* end = out + (avail_out - 257);
+
+    uint32_t* dcode = lift_field<uint32_t*>(state, 0x20);
+    uint8_t* window = lift_field<uint8_t*>(state, 0x24);
+    uint32_t wsize = lift_field<uint32_t>(state, 0x2c);
+    uint32_t write = lift_field<uint32_t>(state, 0x44);
+    uint32_t* lcode = lift_field<uint32_t*>(state, 0x48);
+    uint32_t lbits = lift_field<uint32_t>(state, 0x4c);
+    uint32_t dbits = lift_field<uint32_t>(state, 0x50);
+    uint32_t hold = lift_field<uint32_t>(state, 0x30);
+    uint32_t bits = lift_field<uint32_t>(state, 0x34);
+
+    uint32_t lmask = (1u << lbits) - 1u;
+    uint32_t dmask = (1u << dbits) - 1u;
+
+    do {
+        if (bits < 15u) {
+            hold += static_cast<uint32_t>(*++in) << bits;
+            bits += 8u;
+            hold += static_cast<uint32_t>(*++in) << bits;
+            bits += 8u;
+        }
+
+        uint32_t here = lcode[hold & lmask];
+        for (;;) {
+            uint32_t op = (here >> 8) & 0xffu;
+            hold >>= op;
+            bits -= op;
+            op = here & 0xffu;
+
+            if (op == 0u) {
+                *++out = static_cast<uint8_t>(here >> 16);
+                break;
+            }
+            if (op & 16u) {
+                uint32_t len = (here >> 16) & 0xffffu;
+                op &= 15u;
+                if (op != 0u) {
+                    if (bits < op) {
+                        hold += static_cast<uint32_t>(*++in) << bits;
+                        bits += 8u;
+                    }
+                    len += hold & ((1u << op) - 1u);
+                    hold >>= op;
+                    bits -= op;
+                }
+
+                if (bits < 15u) {
+                    hold += static_cast<uint32_t>(*++in) << bits;
+                    bits += 8u;
+                    hold += static_cast<uint32_t>(*++in) << bits;
+                    bits += 8u;
+                }
+
+                here = dcode[hold & dmask];
+                for (;;) {
+                    op = (here >> 8) & 0xffu;
+                    hold >>= op;
+                    bits -= op;
+                    op = here & 0xffu;
+
+                    if (op & 16u) {
+                        uint32_t dist = (here >> 16) & 0xffffu;
+                        op &= 15u;
+                        if (bits < op) {
+                            hold += static_cast<uint32_t>(*++in) << bits;
+                            bits += 8u;
+                            if (bits < op) {
+                                hold += static_cast<uint32_t>(*++in) << bits;
+                                bits += 8u;
+                            }
+                        }
+                        dist += hold & ((1u << op) - 1u);
+                        hold >>= op;
+                        bits -= op;
+
+                        uint32_t avail = static_cast<uint32_t>(out - beg);
+                        if (dist > avail) {
+                            uint32_t back = dist - avail;
+                            if (back > write) {
+                                lift_field<uint32_t>(strm, 0x18) = 0x00AB265Cu;
+                                lift_field<uint32_t>(state, 0x00) = 27u;
+                                goto done;
+                            }
+                            uint8_t* from = window - 1;
+                            if (write == 0u) {
+                                from += wsize - back;
+                                if (back < len) {
+                                    len -= back;
+                                    do {
+                                        *++out = *++from;
+                                    } while (--back != 0u);
+                                    from = out - dist;
+                                }
+                            } else if (write < back) {
+                                from += wsize + write - back;
+                                back -= write;
+                                if (back < len) {
+                                    len -= back;
+                                    do {
+                                        *++out = *++from;
+                                    } while (--back != 0u);
+                                    from = window - 1;
+                                    if (write < len) {
+                                        len -= write;
+                                        uint32_t cnt = write;
+                                        do {
+                                            *++out = *++from;
+                                        } while (--cnt != 0u);
+                                        from = out - dist;
+                                    }
+                                }
+                            } else {
+                                from += write - back;
+                                if (back < len) {
+                                    len -= back;
+                                    do {
+                                        *++out = *++from;
+                                    } while (--back != 0u);
+                                    from = out - dist;
+                                }
+                            }
+                            while (len > 2u) {
+                                *++out = *++from;
+                                *++out = *++from;
+                                *++out = *++from;
+                                len -= 3u;
+                            }
+                            if (len != 0u) {
+                                *++out = *++from;
+                                if (len > 1u) {
+                                    *++out = *++from;
+                                }
+                            }
+                        } else {
+                            uint8_t* from = out - dist;
+                            do {
+                                *++out = *++from;
+                                *++out = *++from;
+                                *++out = *++from;
+                                len -= 3u;
+                            } while (len > 2u);
+                            if (len != 0u) {
+                                *++out = *++from;
+                                if (len > 1u) {
+                                    *++out = *++from;
+                                }
+                            }
+                        }
+                        break;
+                    } else if ((op & 64u) == 0u) {
+                        here = dcode[((here >> 16) & 0xffffu) + (hold & ((1u << op) - 1u))];
+                    } else {
+                        lift_field<uint32_t>(strm, 0x18) = 0x00AB267Cu;
+                        lift_field<uint32_t>(state, 0x00) = 27u;
+                        goto done;
+                    }
+                }
+                break;
+            } else if ((op & 64u) == 0u) {
+                here = lcode[((here >> 16) & 0xffffu) + (hold & ((1u << op) - 1u))];
+            } else if (op & 32u) {
+                lift_field<uint32_t>(state, 0x00) = 11u;
+                goto done;
+            } else {
+                lift_field<uint32_t>(strm, 0x18) = 0x00AB2694u;
+                lift_field<uint32_t>(state, 0x00) = 27u;
+                goto done;
+            }
+        }
+    } while (in < last && out < end);
+
+done:
+    uint32_t len_bytes = bits >> 3;
+    in -= len_bytes;
+    bits -= len_bytes << 3;
+    hold &= (1u << bits) - 1u;
+
+    lift_field<uint8_t*>(strm, 0x00) = in + 1;
+    lift_field<uint8_t*>(strm, 0x0c) = out + 1;
+    lift_field<uint32_t>(strm, 0x04) = static_cast<uint32_t>(last - in + 5);
+    lift_field<uint32_t>(strm, 0x10) = static_cast<uint32_t>(end - out + 257);
+    lift_field<uint32_t>(state, 0x30) = hold;
+    lift_field<uint32_t>(state, 0x34) = bits;
+}
+} // namespace lift_007C2E80

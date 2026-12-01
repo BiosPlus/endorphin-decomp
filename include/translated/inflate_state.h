@@ -8,12 +8,19 @@
 // Recovered field layout for inflate_state:
 namespace lifted_layout {
 struct inflate_state_Fields {
-    // +0x0   uint32_t                 mode  (evidence: 0x007C15F0)
+    // +0x0   uint32_t                 mode  (evidence: 0x007C15F0, 0x007C2E80)
     // +0x8   int32_t                  wrap  (evidence: 0x007BFE40)
     // +0x1C  int32_t                  wbits  (evidence: 0x007BFE40)
-    // +0x2C  void*                    window  (evidence: 0x007BFE40)
-    // +0x30  uint32_t                 hold  (evidence: 0x007C15F0)
-    // +0x34  uint32_t                 bits  (evidence: 0x007C15F0)
+    // +0x20  uint32_t*                dcode  (evidence: 0x007C2E80)
+    // +0x24  uint8_t*                 window  (evidence: 0x007C2E80)
+    // +0x2C  void*                    window  (evidence: 0x007BFE40) // CONFLICT: multiple definitions at +0x2C
+    // +0x2C  uint32_t                 wsize  (evidence: 0x007C2E80) // CONFLICT: multiple definitions at +0x2C
+    // +0x30  uint32_t                 hold  (evidence: 0x007C15F0, 0x007C2E80)
+    // +0x34  uint32_t                 bits  (evidence: 0x007C15F0, 0x007C2E80)
+    // +0x44  uint32_t                 write  (evidence: 0x007C2E80)
+    // +0x48  uint32_t*                lcode  (evidence: 0x007C2E80)
+    // +0x4C  uint32_t                 lbits  (evidence: 0x007C2E80)
+    // +0x50  uint32_t                 dbits  (evidence: 0x007C2E80)
     // +0x60  uint32_t                 have  (evidence: 0x007C15F0)
 };
 } // namespace lifted_layout
