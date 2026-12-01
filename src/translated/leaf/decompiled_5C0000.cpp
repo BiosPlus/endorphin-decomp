@@ -6894,3 +6894,196 @@ void* fn_005C1060(void* self, const void* other) {
     return self;
 }
 } // namespace lift_005C1060
+
+// [0x005CF4C0]
+namespace lift_005CF4C0 {
+// @name Unknown::loadFromConfig_005CF4C0
+// @class Unknown
+// @summary Initializes subobjects and loads named properties, floats, vectors, and geometry from a config container.
+// @field Unknown +0x08 uint8_t[28] field_0x08
+// @field Unknown +0x24 uint8_t[76] field_0x24
+// @field Unknown +0x70 float field_0x70
+// @field Unknown +0x74 uint8_t[12] field_0x74
+// @field Unknown +0x80 uint8_t[12] field_0x80
+// @field Unknown +0x8c float field_0x8c
+// @field Unknown +0x90 float field_0x90
+// @field Unknown +0x94 uint8_t[12] field_0x94
+// @field Unknown +0xa0 uint8_t[12] field_0xa0
+
+
+void __thiscall ext_005CE520(void* self);
+uint32_t __thiscall ext_0063EFE0(void* self, uint32_t name);
+void __cdecl ext_004275E0(void* dst, uint32_t obj);
+uint32_t __thiscall ext_0063F530(void* self, uint32_t name, uint32_t arg1, uint32_t arg2);
+void __cdecl ext_0046C0A0(void* out_val, uint32_t* obj_ptr);
+void __thiscall ext_00427A60(void* iter);
+void __thiscall ext_005B18E0(void* self, const void* str);
+void __thiscall ext_005B5E50(void* self, uint32_t item);
+void __thiscall ext_0067B930(void* self, uint32_t container);
+uint32_t __thiscall ext_0045DFB0(void* self, uint32_t name);
+uint32_t __thiscall ext_004276D0(void* iter);
+
+extern uint32_t mem_00A9F838;
+extern uint32_t mem_00A9F03C;
+extern uint32_t mem_00A9ED24;
+extern uint32_t mem_00A9EFC4;
+extern uint32_t mem_00A9F5B8;
+extern uint32_t mem_00A9EE1C;
+extern uint32_t mem_00A9EF58;
+extern uint32_t mem_00A9F038;
+extern uint32_t mem_00A9F3B8;
+extern uint32_t mem_00A9ED20;
+extern uint32_t mem_00A9EF20;
+extern uint32_t mem_00A9F348;
+
+extern void* mem_00924FC0;
+extern void* mem_00924FE4;
+extern void* mem_00924FF4;
+extern void* mem_00925134;
+
+namespace {
+
+struct CheckedVecIter {
+    uint32_t container;
+    uint32_t parent;
+    uint32_t ptr;
+};
+
+static inline uint8_t* addr(uint32_t a) {
+    return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(a));
+}
+
+static inline uint32_t gaddr(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+static inline void invalid_param() {
+    reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+}
+
+static inline bool str_eq_cstr(const void* str_obj, uint32_t cstr_ptr) {
+    return reinterpret_cast<bool(__cdecl*)(const void*, uint32_t)>(mem_00924FC0)(str_obj, cstr_ptr);
+}
+
+static inline void str_ctor_cstr(void* str_obj, uint32_t cstr_ptr) {
+    reinterpret_cast<void(__thiscall*)(void*, uint32_t)>(mem_00924FE4)(str_obj, cstr_ptr);
+}
+
+static inline void str_dtor(void* str_obj) {
+    reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4)(str_obj);
+}
+
+static inline bool is_sentinel(uint32_t val) {
+    return val == 0x00B53A34u || val == 0x00B53B30u || val == 0x00B53AB0u ||
+           val == 0x00B53A70u || val == 0x00B53AF0u;
+}
+
+static inline uint32_t normalize_sentinel(uint32_t val) {
+    return is_sentinel(val) ? 0x00B53B30u : val;
+}
+
+} // namespace
+
+void __thiscall fn_005CF4C0(void* self, void* src) {
+    uint8_t* self_bytes = static_cast<uint8_t*>(self);
+    uint8_t* src_bytes = static_cast<uint8_t*>(src);
+
+    ext_005CE520(self);
+
+    uint32_t name_obj = ext_0063EFE0(src, mem_00A9F838);
+    ext_004275E0(self_bytes + 0x08, name_obj);
+
+    uint32_t tmp = normalize_sentinel(ext_0063F530(src, mem_00A9F03C, 0, 1));
+    ext_0046C0A0(self_bytes + 0x8C, &tmp);
+
+    tmp = normalize_sentinel(ext_0063F530(src, mem_00A9ED24, 0, 1));
+    ext_0046C0A0(self_bytes + 0x90, &tmp);
+
+    uint8_t* vec = src_bytes + 0x24;
+    uint32_t vec_addr = gaddr(vec);
+    uint32_t first = lift_field<uint32_t>(vec, 0x04);
+    if (first > lift_field<uint32_t>(vec, 0x08)) {
+        invalid_param();
+    }
+    CheckedVecIter it{vec_addr, vec_addr, first};
+    ext_00427A60(&it);
+
+    for (;;) {
+        uint32_t last = lift_field<uint32_t>(vec, 0x08);
+        if (lift_field<uint32_t>(vec, 0x04) > last) {
+            invalid_param();
+        }
+        CheckedVecIter end{vec_addr, vec_addr, last};
+        ext_00427A60(&end);
+
+        if (it.parent == 0 || it.parent != end.parent) {
+            invalid_param();
+        }
+        if (it.ptr >= end.ptr) {
+            break;
+        }
+        if (it.parent == 0 || it.ptr >= lift_field<uint32_t>(addr(it.parent), 0x08)) {
+            invalid_param();
+        }
+
+        uint32_t item = *reinterpret_cast<uint32_t*>(addr(it.ptr));
+        void* item_name = addr(item + 0x04);
+
+        if (str_eq_cstr(item_name, mem_00A9EFC4)) {
+            if (it.ptr >= lift_field<uint32_t>(addr(it.parent), 0x08)) {
+                invalid_param();
+            }
+            uint32_t cur_item = *reinterpret_cast<uint32_t*>(addr(it.ptr));
+            uint32_t found = ext_0063EFE0(addr(cur_item), mem_00A9F5B8);
+            if (is_sentinel(found)) {
+                found = normalize_sentinel(ext_0063F530(addr(cur_item), mem_00A9EE1C, 0, 1));
+            } else {
+                found = ext_0063EFE0(addr(cur_item), mem_00A9F5B8);
+            }
+            tmp = found;
+            ext_0046C0A0(self_bytes + 0x70, &tmp);
+        } else if (str_eq_cstr(item_name, mem_00A9EF58)) {
+            uint8_t str_buf[28];
+            str_ctor_cstr(str_buf, 0x009349D8u);
+            ext_005B18E0(self_bytes + 0x24, str_buf);
+            str_dtor(str_buf);
+
+            if (it.ptr >= lift_field<uint32_t>(addr(it.parent), 0x08)) {
+                invalid_param();
+            }
+            uint32_t cur_item = *reinterpret_cast<uint32_t*>(addr(it.ptr));
+            ext_005B5E50(self_bytes + 0x24, cur_item);
+        } else if (str_eq_cstr(item_name, mem_00A9F038)) {
+            if (it.ptr >= lift_field<uint32_t>(addr(it.parent), 0x08)) {
+                invalid_param();
+            }
+            uint32_t cur_item = *reinterpret_cast<uint32_t*>(addr(it.ptr));
+            uint32_t val = normalize_sentinel(ext_0063F530(addr(cur_item), mem_00A9F3B8, 0, 1));
+            ext_0067B930(self_bytes + 0x74, val);
+        } else if (str_eq_cstr(item_name, mem_00A9ED20)) {
+            if (it.ptr >= lift_field<uint32_t>(addr(it.parent), 0x08)) {
+                invalid_param();
+            }
+            uint32_t cur_item = *reinterpret_cast<uint32_t*>(addr(it.ptr));
+            uint32_t val = normalize_sentinel(ext_0063F530(addr(cur_item), mem_00A9F3B8, 0, 1));
+            ext_0067B930(self_bytes + 0x80, val);
+        } else if (str_eq_cstr(item_name, mem_00A9EF20)) {
+            if (it.ptr >= lift_field<uint32_t>(addr(it.parent), 0x08)) {
+                invalid_param();
+            }
+            uint32_t cur_item = *reinterpret_cast<uint32_t*>(addr(it.ptr));
+            uint32_t val = ext_0045DFB0(addr(cur_item), mem_00A9F3B8);
+            ext_0067B930(self_bytes + 0x94, val);
+        } else if (str_eq_cstr(item_name, mem_00A9F348)) {
+            uint32_t cur_item = ext_004276D0(&it);
+            uint32_t val = ext_0045DFB0(addr(cur_item), mem_00A9F3B8);
+            ext_0067B930(self_bytes + 0xA0, val);
+        }
+
+        if (it.parent == 0 || it.ptr >= lift_field<uint32_t>(addr(it.parent), 0x08)) {
+            invalid_param();
+        }
+        it.ptr += 4;
+    }
+}
+} // namespace lift_005CF4C0
