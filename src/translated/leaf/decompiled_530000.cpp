@@ -7121,3 +7121,132 @@ void __thiscall fn_00534F30(void* self) {
     ext_0065C650(&lock);
 }
 } // namespace lift_00534F30
+
+// [0x00537ED0]
+namespace lift_00537ED0 {
+extern void __thiscall ext_0067B7F0(float* vec);
+extern void __stdcall ext_0063E01E(void* quad, uint32_t orientation);
+extern void __stdcall ext_0063E018(void* quad, double inner, double outer, int slices, int loops, double start, double sweep);
+
+extern void(__stdcall* mem_00925490)(uint32_t mode);
+extern void(__stdcall* mem_0092549C)(const float* v);
+extern void(__stdcall* mem_00925498)(const float* v);
+extern void(__stdcall* mem_00925488)(void);
+extern void(__stdcall* mem_009253D0)(float x, float y, float z);
+
+// @name RenderPieSlice
+// @summary Renders a 3D pie-slice / partial cylinder with top and bottom caps using OpenGL and GLU.
+// @field RenderPieSlice +0x00 void* quadric
+
+void __thiscall fn_00537ED0(void* self, float radius, float height, float startAngle, float sweepAngle, int slices) {
+    float halfHeight = height * 0.5f;
+    float negHalfHeight = -halfHeight;
+    float angle = startAngle;
+    float stepAngle = sweepAngle / static_cast<float>(slices);
+
+    mem_00925490(0x7); // GL_QUADS
+    {
+        float y = std::cos(startAngle) * radius;
+        float x = std::sin(startAngle) * radius;
+
+        float v0[3] = {0.0f, 0.0f, negHalfHeight};
+        float v1[3] = {0.0f, 0.0f, halfHeight};
+        float v2[3] = {x, y, halfHeight};
+        float v3[3] = {x, y, negHalfHeight};
+
+        float d1[3] = {0.0f, 0.0f, negHalfHeight - halfHeight};
+        float d2[3] = {x, y, negHalfHeight - halfHeight};
+        float normal[3] = {
+            d1[1] * d2[2] - d1[2] * d2[1],
+            d1[2] * d2[0] - d1[0] * d2[2],
+            d1[0] * d2[1] - d1[1] * d2[0]
+        };
+        ext_0067B7F0(normal);
+
+        mem_0092549C(normal);
+        mem_00925498(v0);
+        mem_00925498(v1);
+        mem_00925498(v2);
+        mem_00925498(v3);
+    }
+    mem_00925488(); // glEnd
+
+    if (sweepAngle > 0.0f) {
+        mem_00925490(0x8); // GL_QUAD_STRIP
+        for (int i = 0; i <= slices; ++i) {
+            float y = std::cos(angle) * radius;
+            float x = std::sin(angle) * radius;
+
+            float vBot[3] = {x, y, negHalfHeight};
+            float vTop[3] = {x, y, halfHeight};
+
+            float prevAngle = angle - stepAngle;
+            float nextAngle = angle + stepAngle;
+            float px = std::sin(prevAngle) * radius;
+            float py = std::cos(prevAngle) * radius;
+            float nx = std::sin(nextAngle) * radius;
+            float ny = std::cos(nextAngle) * radius;
+
+            float d1[3] = {nx - px, ny - py, 0.0f};
+            float d2[3] = {0.0f, 0.0f, negHalfHeight - halfHeight};
+            float normal[3] = {
+                d2[1] * d1[2] - d2[2] * d1[1],
+                d2[2] * d1[0] - d2[0] * d1[2],
+                d2[0] * d1[1] - d2[1] * d1[0]
+            };
+            ext_0067B7F0(normal);
+
+            mem_0092549C(normal);
+            mem_00925498(vBot);
+            mem_00925498(vTop);
+
+            if (i < slices) {
+                angle = nextAngle;
+            }
+        }
+        mem_00925488(); // glEnd
+    }
+
+    mem_00925490(0x7); // GL_QUADS
+    {
+        float y = std::cos(angle) * radius;
+        float x = std::sin(angle) * radius;
+
+        float v0[3] = {x, y, negHalfHeight};
+        float v1[3] = {x, y, halfHeight};
+        float v2[3] = {0.0f, 0.0f, halfHeight};
+        float v3[3] = {0.0f, 0.0f, negHalfHeight};
+
+        float d1[3] = {x, y, negHalfHeight - halfHeight};
+        float d2[3] = {-x, -y, 0.0f};
+        float normal[3] = {
+            d2[1] * d1[2] - d2[2] * d1[1],
+            d2[2] * d1[0] - d2[0] * d1[2],
+            d2[0] * d1[1] - d2[1] * d1[0]
+        };
+        ext_0067B7F0(normal);
+
+        mem_0092549C(normal);
+        mem_00925498(v0);
+        mem_00925498(v1);
+        mem_00925498(v2);
+        mem_00925498(v3);
+    }
+    mem_00925488(); // glEnd
+
+    if (sweepAngle > 0.0f) {
+        void* quadric = lift_field<void*>(self, 0x0);
+        constexpr double kRadToDeg = 57.29577951308232;
+        double startDeg = static_cast<double>(startAngle * static_cast<float>(kRadToDeg));
+        double sweepDeg = static_cast<double>(sweepAngle * static_cast<float>(kRadToDeg));
+
+        mem_009253D0(0.0f, 0.0f, halfHeight);
+        ext_0063E01E(quadric, 0x186b4);
+        ext_0063E018(quadric, 0.0, static_cast<double>(radius), slices, 1, startDeg, sweepDeg);
+
+        mem_009253D0(0.0f, 0.0f, -height);
+        ext_0063E01E(quadric, 0x186b5);
+        ext_0063E018(quadric, 0.0, static_cast<double>(radius), slices, 1, startDeg, sweepDeg);
+    }
+}
+} // namespace lift_00537ED0
