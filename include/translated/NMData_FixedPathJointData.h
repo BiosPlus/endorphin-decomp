@@ -14,9 +14,13 @@ struct NMData_FixedPathJointData_Fields {
     // +0x0   void* vtable (vptr; vfunc_60 at slot +0xF0 is the element count)  (evidence: 0x005EEDB0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    vptr  (evidence: 0x005E4C80) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    vtable  (evidence: 0x005EB920, 0x005EE760) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 vtable_0x00  (evidence: 0x005EFEE0) // CONFLICT: multiple definitions at +0x0
     // +0x4   void*                    TransformInterface_vptr  (evidence: 0x005E4710) // CONFLICT: multiple definitions at +0x4
     // +0x4   void* field_0x04 (TransformInterface vptr; virtual calls via this+0x04)  (evidence: 0x005EE760) // CONFLICT: multiple definitions at +0x4
-    // +0xC   uint8_t field_0x0c (RenderObjectOwner/Updateable sub-object; address passed)  (evidence: 0x005EE760)
+    // +0x4   uint32_t                 vtable_0x04  (evidence: 0x005EFEE0) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint32_t                 vtable_0x08  (evidence: 0x005EFEE0)
+    // +0xC   uint8_t field_0x0c (RenderObjectOwner/Updateable sub-object; address passed)  (evidence: 0x005EE760) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint32_t                 vtable_0x0c  (evidence: 0x005EFEE0) // CONFLICT: multiple definitions at +0xC
     // +0x14  uint8_t field_0x14 (at this+0x8, passed as string/name)  (evidence: 0x005EE110)
     // +0x44  int32_t field_0x44 (dispatch mode; 0..6 handled)  (evidence: 0x005E4900)
     // +0x74  void** field_0x74 (begin of child pointer array)  (evidence: 0x005E1060, 0x005EB890)
@@ -32,8 +36,10 @@ struct NMData_FixedPathJointData_Fields {
     // +0x140 int32_t field_0x140 (non-zero disables the function)  (evidence: 0x005E1060) // CONFLICT: multiple definitions at +0x140
     // +0x144 int32_t field_0x144 (non-zero selects the primary-base forward in modes 5/6)  (evidence: 0x005E4900)
     // +0x148 std::uint32_t field_0x148 (object value forwarded in modes 0/2/4 when non-zero)  (evidence: 0x005E4900)
+    // +0x150 uint32_t                 vtable_0x150  (evidence: 0x005EFEE0)
     // +0x154 void*                    FrameBufferTickEventListener_base  (evidence: 0x005E4710) // CONFLICT: multiple definitions at +0x154
     // +0x154 void*                    field_0x154  (evidence: 0x005E4850) // CONFLICT: multiple definitions at +0x154
+    // +0x154 uint32_t                 vtable_0x154  (evidence: 0x005EFEE0) // CONFLICT: multiple definitions at +0x154
     // +0x168 void* field_0x168 (address taken; vector container base for erase)  (evidence: 0x005EEDB0) // CONFLICT: multiple definitions at +0x168
     // +0x168 std_vector_8             field_0x168  (evidence: 0x005EDFD0) // CONFLICT: multiple definitions at +0x168
     // +0x16C uint32_t field_0x16c (erase range begin)  (evidence: 0x005EEDB0) // CONFLICT: multiple definitions at +0x16C

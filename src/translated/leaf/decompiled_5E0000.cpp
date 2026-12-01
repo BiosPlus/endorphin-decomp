@@ -4779,3 +4779,30 @@ void* fn_005EFFF0(void* self) {
     return base;
 }
 } // namespace lift_005EFFF0
+
+// [0x005EFEE0] sub_005EFEE0 (114 bytes)
+namespace lift_005EFEE0 {
+extern void* ext_005EEEF0(void* self);
+extern void ext_005EEDB0(void* self);
+
+// @name NMData::FixedPathJointData::ctor_005EFEE0
+// @class NMData::FixedPathJointData
+// @summary Calls base constructor ext_005EEEF0, installs six vtable pointers, calls ext_005EEDB0, and returns self.
+// @field NMData::FixedPathJointData +0x00 uint32_t vtable_0x00
+// @field NMData::FixedPathJointData +0x04 uint32_t vtable_0x04
+// @field NMData::FixedPathJointData +0x08 uint32_t vtable_0x08
+// @field NMData::FixedPathJointData +0x0c uint32_t vtable_0x0c
+// @field NMData::FixedPathJointData +0x150 uint32_t vtable_0x150
+// @field NMData::FixedPathJointData +0x154 uint32_t vtable_0x154
+void* fn_005EFEE0(void* self) {
+    ext_005EEEF0(self);
+    lift_field<uint32_t>(self, 0x00) = 0x0096B814u;
+    lift_field<uint32_t>(self, 0x04) = 0x0096B7CCu;
+    lift_field<uint32_t>(self, 0x08) = 0x0096B78Cu;
+    lift_field<uint32_t>(self, 0x0C) = 0x0096B73Cu;
+    lift_field<uint32_t>(self, 0x150) = 0x0096B728u;
+    lift_field<uint32_t>(self, 0x154) = 0x0096B720u;
+    ext_005EEDB0(self);
+    return self;
+}
+} // namespace lift_005EFEE0
