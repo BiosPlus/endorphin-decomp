@@ -2983,3 +2983,83 @@ bool __thiscall fn_00741A10(void* self, void* arg0) {
     return true;
 }
 } // namespace lift_00741A10
+
+// [0x0074D5F0]
+namespace lift_0074D5F0 {
+// @name openTokenizedFiles_0074D5F0
+// @summary Splits a delimited file list string, opens each file (falling back to relative to +0xb0 dirname), and appends FILE* handles to the array at +0x15c.
+// @field Unknown +0xb0 uint8_t[0x4c] field_0xb0
+// @field Unknown +0x15c uint32_t field_0x15c
+
+extern void* __thiscall ext_006B9D80(void* ecx, const char* s);
+extern void* __thiscall ext_006B9D10(void* ecx);
+extern int32_t __thiscall ext_006BA4D0(void* ecx, const char* s);
+extern void __thiscall ext_006B9D70(void* ecx);
+extern void* __thiscall ext_006BA570(void* self, void* sret, int32_t index, const char* delim);
+extern void* __thiscall ext_006B9E60(void* self, void* arg);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern void* __cdecl ext_006FE610(void* out_str, const char* path);
+extern char* __cdecl ext_006FE2A0(char* out, const char* baseDir, const char* path);
+extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+
+extern uint32_t mem_009252A8;
+
+extern uint8_t __thiscall fn_0074D5F0(void* self, const char* file_list) {
+    uint8_t str1[0x4c];
+    uint8_t str2[0x4c];
+
+    ext_006B9D80(str1, file_list);
+    ext_006B9D10(str2);
+
+    uint8_t ok = 1;
+    int32_t count = ext_006BA4D0(str1, reinterpret_cast<const char*>(0x00AA9490));
+    if (count < 1) {
+        ext_006B9D70(str2);
+        ext_006B9D70(str1);
+        return 0;
+    }
+
+    using FopenFn = void* (__cdecl*)(const char*, const char*);
+    FopenFn fopen_fn = reinterpret_cast<FopenFn>(mem_009252A8);
+
+    for (int32_t i = 0; i < count; ++i) {
+        uint8_t temp_token[0x4c];
+        void* tok = ext_006BA570(str1, temp_token, i, reinterpret_cast<const char*>(0x00AA9490));
+        ext_006B9E60(str2, tok);
+        ext_006B9D70(temp_token);
+
+        const char* path = reinterpret_cast<const char*>(ext_006E7460(str2));
+        void* fp = fopen_fn(path, reinterpret_cast<const char*>(0x00AAE64C));
+        if (!fp) {
+            uint8_t dir_str[0x4c];
+            uint8_t resolved_str[0x4c];
+            const char* base_path = reinterpret_cast<const char*>(
+                ext_006E7460(reinterpret_cast<uint8_t*>(self) + 0xb0));
+            ext_006FE610(dir_str, base_path);
+
+            const char* rel_path = reinterpret_cast<const char*>(ext_006E7460(str2));
+            const char* dir_path = reinterpret_cast<const char*>(ext_006E7460(dir_str));
+            ext_006FE2A0(reinterpret_cast<char*>(resolved_str), dir_path, rel_path);
+
+            const char* full_path = reinterpret_cast<const char*>(ext_006E7460(resolved_str));
+            fp = fopen_fn(full_path, reinterpret_cast<const char*>(0x00AAE64C));
+
+            ext_006B9D70(resolved_str);
+            ext_006B9D70(dir_str);
+            if (!fp) {
+                ok = 0;
+                continue;
+            }
+        }
+
+        void* arr = reinterpret_cast<uint8_t*>(self) + 0x15c;
+        int32_t arr_count = lift_field<int32_t>(self, 0x15c);
+        void* fp_elem = fp;
+        ext_006D2170(arr, arr_count, &fp_elem);
+    }
+
+    ext_006B9D70(str2);
+    ext_006B9D70(str1);
+    return ok;
+}
+} // namespace lift_0074D5F0

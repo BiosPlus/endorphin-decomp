@@ -3511,6 +3511,7 @@ struct Unknown_Fields {
     // +0xB0  int32_t                  field_0xb0  (evidence: 0x00409120) // CONFLICT: multiple definitions at +0xB0
     // +0xB0  uint32_t                 field_0xb0  (evidence: 0x00612CA0, 0x007C5760, 0x007C9950, 0x007DAD70, 0x007DDF30) // CONFLICT: multiple definitions at +0xB0
     // +0xB0  uint8_t                  field_0xb0  (evidence: 0x00544130, 0x005447E0, 0x0074B860, 0x0074F910, 0x007721B0) // CONFLICT: multiple definitions at +0xB0
+    // +0xB0  uint8_t[0x4c]            field_0xb0  (evidence: 0x0074D5F0) // CONFLICT: multiple definitions at +0xB0
     // +0xB0  void*                    field_0xb0  (evidence: 0x004012F0, 0x004086E0, 0x00764740, 0x007CA750, 0x007DB4C0) // CONFLICT: multiple definitions at +0xB0
     // +0xB0  uint32_t                 hMemB0  (evidence: 0x00799150) // CONFLICT: multiple definitions at +0xB0
     // +0xB0  void*                    helper_0xB0  (evidence: 0x004605F0) // CONFLICT: multiple definitions at +0xB0
@@ -4481,7 +4482,7 @@ struct Unknown_Fields {
     // +0x15C uint8_t                  field_0x15C[0x18]  (evidence: 0x007663D0) // CONFLICT: multiple definitions at +0x15C
     // +0x15C DWORD                    field_0x15c  (evidence: 0x005F98A0) // CONFLICT: multiple definitions at +0x15C
     // +0x15C float                    field_0x15c  (evidence: 0x006125B0) // CONFLICT: multiple definitions at +0x15C
-    // +0x15C uint32_t                 field_0x15c  (evidence: 0x00472540, 0x00473790) // CONFLICT: multiple definitions at +0x15C
+    // +0x15C uint32_t                 field_0x15c  (evidence: 0x00472540, 0x00473790, 0x0074D5F0) // CONFLICT: multiple definitions at +0x15C
     // +0x15C uint8_t                  field_0x15c  (evidence: 0x005DCA20, 0x0072CD20, 0x0074B860, 0x007642D0, 0x00766730) // CONFLICT: multiple definitions at +0x15C
     // +0x15C void*                    field_0x15c  (evidence: 0x00445D80, 0x005BE9F0, 0x005C1D50, 0x005C3690, 0x005C3C00, 0x005C3CB0) // CONFLICT: multiple definitions at +0x15C
     // +0x15C uint8_t[] embedded_subobject (address only; not dereferenced at this level)  (evidence: 0x00441C10, 0x00444750) // CONFLICT: multiple definitions at +0x15C
