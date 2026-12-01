@@ -6060,3 +6060,74 @@ void __thiscall sub_007FE840(
     }
 }
 } // namespace lift_007FE840
+
+// [0x007FA560]
+namespace lift_007FA560 {
+// @name rtsafe_root_find
+// @summary Safe Newton-Raphson / bisection root finder returning f(root) and storing root in *out_x
+float __cdecl sub_007FA560(
+    float* out_x,
+    float x1,
+    float x2,
+    float x3,
+    float (*func)(float),
+    float (*dfunc)(float),
+    float xacc)
+{
+    float lo = x1;
+    float hi = x3;
+    if (lo > hi) {
+        lo = x3;
+        hi = x1;
+    }
+
+    float fl = func(lo);
+    float fh = func(hi);
+    float df = dfunc(x2);
+
+    float xl = lo;
+    float xh = hi;
+    float rts = 0.5f * (lo + hi);
+    float dxold = std::fabs(hi - lo);
+    float dx = dxold;
+
+    float f = 0.0f;
+    for (int j = 0; j < 100; ++j) {
+        if ((((rts - xh) * df - f) * ((rts - xl) * df - f) > 0.0f) ||
+            (std::fabs(2.0f * f) > std::fabs(dxold * df))) {
+            dxold = dx;
+            dx = 0.5f * (xh - xl);
+            rts = xl + dx;
+            if (xl == rts) {
+                *out_x = rts;
+                return f;
+            }
+        } else {
+            dxold = dx;
+            dx = f / df;
+            float temp = rts;
+            rts -= dx;
+            if (temp == rts) {
+                *out_x = rts;
+                return f;
+            }
+        }
+
+        if (std::fabs(dx) < xacc) {
+            *out_x = rts;
+            return f;
+        }
+
+        f = func(rts);
+        df = dfunc(rts);
+
+        if (f < 0.0f) {
+            xl = rts;
+        } else {
+            xh = rts;
+        }
+    }
+
+    return func(*out_x);
+}
+} // namespace lift_007FA560
