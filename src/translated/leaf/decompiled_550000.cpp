@@ -9888,3 +9888,97 @@ void* __thiscall fn_0055DC60(void* self, void* out, void* obj) {
     return out;
 }
 } // namespace lift_0055DC60
+
+// [0x0055F850]
+namespace lift_0055F850 {
+// @name Vector16::_Insert_n
+// @class Vector16
+// @summary Inserts count copies of a 16-byte (4-float) element into a std::vector at the given iterator position.
+// @field Vector16 +0x04 uint8_t* _Myfirst
+// @field Vector16 +0x08 uint8_t* _Mylast
+// @field Vector16 +0x0C uint8_t* _Myend
+
+
+extern void __thiscall ext_00405FB0(void* self);
+extern void* __cdecl ext_00480310(uint32_t count, uint32_t hint);
+extern uint8_t* __cdecl ext_0055E940(const uint8_t* first, const uint8_t* last, uint8_t* dst, void* self, uint8_t* buf, uint32_t unused);
+extern uint8_t* __stdcall ext_0055F670(uint8_t* dst, uint32_t count, const void* src);
+extern void __cdecl ext_006A5C5C(void* ptr);
+extern void __stdcall ext_006A6DD2(void* object, const void* info);
+extern uint8_t* __thiscall ext_0055F800(void* self, const uint8_t* first, const uint8_t* last, uint8_t* dst);
+extern uint8_t* __cdecl ext_0055F620(uint8_t* first, uint8_t* last, uint8_t* d_last);
+
+void __thiscall fn_0055F850(void* self, void* /*iter_cont*/, uint8_t* where_ptr, uint32_t count, const void* val_ptr) {
+    struct Block16 {
+        float words[4];
+    };
+    Block16 val = *static_cast<const Block16*>(val_ptr);
+
+    uint8_t* first = lift_field<uint8_t*>(self, 0x04);
+    uint32_t cap = (first == nullptr) ? 0u : static_cast<uint32_t>(lift_field<uint8_t*>(self, 0x0C) - first) >> 4;
+
+    if (count == 0) {
+        return;
+    }
+
+    uint32_t size = (first == nullptr) ? 0u : static_cast<uint32_t>(lift_field<uint8_t*>(self, 0x08) - first) >> 4;
+    if (0x0FFFFFFFu - size < count) {
+        ext_00405FB0(self);
+    }
+
+    size = (first == nullptr) ? 0u : static_cast<uint32_t>(lift_field<uint8_t*>(self, 0x08) - first) >> 4;
+    if (cap < size + count) {
+        uint32_t half_cap = cap >> 1;
+        uint32_t new_cap = (0x0FFFFFFFu - half_cap < cap) ? 0u : (cap + half_cap);
+        size = (first == nullptr) ? 0u : static_cast<uint32_t>(lift_field<uint8_t*>(self, 0x08) - first) >> 4;
+        if (new_cap < size + count) {
+            new_cap = size + count;
+        }
+
+        uint8_t* new_buf = static_cast<uint8_t*>(ext_00480310(new_cap, 0u));
+        try {
+            uint8_t* cur_first = lift_field<uint8_t*>(self, 0x04);
+            uint8_t* ptr = ext_0055E940(cur_first, where_ptr, new_buf, self, new_buf, 0u);
+            ptr = ext_0055F670(ptr, count, &val);
+            ext_0055E940(where_ptr, lift_field<uint8_t*>(self, 0x08), ptr, self, new_buf, 0u);
+        } catch (...) {
+            ext_006A5C5C(new_buf);
+            ext_006A6DD2(nullptr, nullptr);
+        }
+
+        uint8_t* old_first = lift_field<uint8_t*>(self, 0x04);
+        uint32_t old_size = (old_first == nullptr) ? 0u : static_cast<uint32_t>(lift_field<uint8_t*>(self, 0x08) - old_first) >> 4;
+        if (old_first != nullptr) {
+            ext_006A5C5C(old_first);
+        }
+        lift_field<uint8_t*>(self, 0x0C) = new_buf + (new_cap << 4);
+        lift_field<uint8_t*>(self, 0x08) = new_buf + ((old_size + count) << 4);
+        lift_field<uint8_t*>(self, 0x04) = new_buf;
+        return;
+    }
+
+    uint8_t* old_last = lift_field<uint8_t*>(self, 0x08);
+    uint32_t tail_count = static_cast<uint32_t>(old_last - where_ptr) >> 4;
+    if (tail_count < count) {
+        uint32_t byte_count = count << 4;
+        ext_0055F800(self, where_ptr, old_last, where_ptr + byte_count);
+        uint8_t* cur_last = lift_field<uint8_t*>(self, 0x08);
+        uint32_t cur_tail = static_cast<uint32_t>(cur_last - where_ptr) >> 4;
+        ext_0055F670(cur_last, count - cur_tail, &val);
+        lift_field<uint8_t*>(self, 0x08) += byte_count;
+        uint8_t* fill_end = lift_field<uint8_t*>(self, 0x08) - byte_count;
+        for (uint8_t* p = where_ptr; p != fill_end; p += 16) {
+            *reinterpret_cast<Block16*>(p) = val;
+        }
+    } else {
+        uint32_t byte_count = count << 4;
+        uint8_t* split_ptr = old_last - byte_count;
+        lift_field<uint8_t*>(self, 0x08) = ext_0055F800(self, split_ptr, old_last, old_last);
+        ext_0055F620(where_ptr, split_ptr, old_last);
+        uint8_t* fill_end = where_ptr + byte_count;
+        for (uint8_t* p = where_ptr; p != fill_end; p += 16) {
+            *reinterpret_cast<Block16*>(p) = val;
+        }
+    }
+}
+} // namespace lift_0055F850
