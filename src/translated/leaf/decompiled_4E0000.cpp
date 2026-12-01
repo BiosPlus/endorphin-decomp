@@ -7565,3 +7565,26 @@ L_EC0E8:
     ret[1] = where;
 }
 } // namespace lift_004EBE70
+
+// [0x004E99E0]
+namespace lift_004E99E0 {
+extern void* ext_00494000(void* self, uint32_t a, uint32_t b, uint32_t c);
+extern uint32_t ext_004E9870(void* self, void* a1, uint32_t a2, uint32_t a3, void* a4, void* a5);
+extern void ext_006A5C5C(void* p);
+
+// @name Unknown::forwardTriples_004E99E0
+// @class Unknown
+// @summary Initializes two 3-DWORD triples and an out slot, calls sub_004E9870 with them and the argument, then frees the buffer in triples[1] if one was returned.
+extern void fn_004E99E0(void* self, uint32_t arg1) {
+    uint32_t frame[7] = {0, 0, 0, 0, 0, 0, 0};  // frame[0..2] and frame[3..5] are the triples; frame[6] is the out slot
+
+    ext_00494000(&frame[0], 0xFFFFFFFFu, 0, 0);
+    ext_00494000(&frame[3], 0xFFFFFFFFu, 0, 0);
+
+    ext_004E9870(self, &frame[6], arg1, 0, &frame[3], &frame[0]);
+
+    if (frame[4] != 0) {
+        ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(frame[4])));
+    }
+}
+} // namespace lift_004E99E0
