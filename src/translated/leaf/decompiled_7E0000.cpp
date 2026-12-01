@@ -2727,3 +2727,142 @@ int __cdecl fn_007E8530(void* pairPtr, void* resultPtr) {
     return hasContacts;
 }
 } // namespace lift_007E8530
+
+// [0x007E41C0]
+namespace lift_007E41C0 {
+// @name intersectRayCapsule
+// @summary Tests a ray/segment against a transformed capsule and outputs the world-space hit point, normal, and distance.
+
+extern uint32_t ext_007C7000(uint32_t self);
+extern uint32_t ext_007C6F70(uint32_t self);
+extern void ext_007DB640(const float* src, const float* m, float* out);
+extern float ext_007E46B0(float* vec);
+extern int ext_007E3FF0(const float* sphereCenter, float radius, const float* rayOrigin, const float* rayDir, float maxDist, void* hitInfo);
+
+struct CapsuleHitLocal {
+    uint32_t pad0;
+    float pos[3];
+    float normal[3];
+    float dist;
+};
+
+int __cdecl fn_007E41C0(uint32_t arg0, uint32_t arg1, const float* arg2, float* arg3) {
+    (void)arg1;
+    const void* capsule = reinterpret_cast<const void*>(static_cast<uintptr_t>(ext_007C7000(arg0)));
+    const float* m = reinterpret_cast<const float*>(static_cast<uintptr_t>(ext_007C6F70(arg0)));
+
+    float p0[3];
+    float p1[3];
+    ext_007DB640(arg3, m, p0);
+    ext_007DB640(arg2, m, p1);
+
+    float radius = lift_field<float>(capsule, 0x10);
+    float halfLen = lift_field<float>(capsule, 0x14);
+
+    int testTop = 0;
+    int testCyl = 0;
+    int testBot = 0;
+
+    if (p0[2] >= halfLen) {
+        testTop = 1;
+        if (p1[2] < halfLen) {
+            testCyl = 1;
+            if (p1[2] < -halfLen) {
+                testBot = 1;
+            }
+        }
+    } else if (p0[2] >= -halfLen) {
+        testCyl = 1;
+        if (p1[2] >= halfLen) {
+            testTop = 1;
+        }
+        if (p1[2] < -halfLen) {
+            testBot = 1;
+        }
+    } else {
+        testBot = 1;
+        if (p1[2] >= -halfLen) {
+            testCyl = 1;
+            if (p1[2] >= halfLen) {
+                testTop = 1;
+            }
+        }
+    }
+
+    float sphereCenter[3] = {0.0f, 0.0f, 0.0f};
+    float dir[3] = {p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]};
+    float maxDist = ext_007E46B0(dir);
+
+    int hit = 0;
+    CapsuleHitLocal hitLocal{};
+
+    if (testTop) {
+        sphereCenter[2] = halfLen;
+        hit = ext_007E3FF0(sphereCenter, radius, p0, dir, maxDist, &hitLocal);
+        if (hit && hitLocal.pos[2] < halfLen) {
+            hit = 0;
+        }
+    }
+
+    if (testBot && !hit) {
+        sphereCenter[2] = -halfLen;
+        hit = ext_007E3FF0(sphereCenter, radius, p0, dir, maxDist, &hitLocal);
+        if (hit && hitLocal.pos[2] > -halfLen) {
+            hit = 0;
+        }
+    }
+
+    if (testCyl) {
+        if (!hit) {
+            if (p0[0] * p0[0] + p0[1] * p0[1] <= radius * radius &&
+                p0[2] <= halfLen && p0[2] >= -halfLen) {
+                hitLocal.pos[0] = p0[0];
+                hitLocal.pos[1] = p0[1];
+                hitLocal.pos[2] = p0[2];
+                hit = 1;
+            } else {
+                float a = dir[0] * dir[0] + dir[1] * dir[1];
+                float b = 2.0f * (p0[0] * dir[0] + p0[1] * dir[1]);
+                float c = p0[0] * p0[0] + p0[1] * p0[1] - radius * radius;
+                float disc = b * b - 4.0f * a * c;
+                if (disc < 0.0f) {
+                    return 0;
+                }
+                if (std::fabs(a) <= 1e-12f) {
+                    return 0;
+                }
+                float t = (-b - std::sqrt(disc)) / (2.0f * a);
+                float z = p0[2] + t * dir[2];
+                if (t < 0.0f || t > maxDist) {
+                    return 0;
+                }
+                if (z > halfLen || z < -halfLen) {
+                    return 0;
+                }
+                hitLocal.dist = t;
+                hitLocal.pos[0] = p0[0] + t * dir[0];
+                hitLocal.pos[1] = p0[1] + t * dir[1];
+                hitLocal.pos[2] = z;
+                hitLocal.normal[0] = hitLocal.pos[0];
+                hitLocal.normal[1] = hitLocal.pos[1];
+                hitLocal.normal[2] = 0.0f;
+                ext_007E46B0(hitLocal.normal);
+                hit = 1;
+            }
+        }
+    } else if (!hit) {
+        return 0;
+    }
+
+    arg3[1] = hitLocal.pos[0] * m[0] + hitLocal.pos[1] * m[4] + hitLocal.pos[2] * m[8] + m[12];
+    arg3[2] = hitLocal.pos[0] * m[1] + hitLocal.pos[1] * m[5] + hitLocal.pos[2] * m[9] + m[13];
+    arg3[3] = hitLocal.pos[0] * m[2] + hitLocal.pos[1] * m[6] + hitLocal.pos[2] * m[10] + m[14];
+
+    arg3[4] = hitLocal.normal[0] * m[0] + hitLocal.normal[1] * m[4] + hitLocal.normal[2] * m[8];
+    arg3[5] = hitLocal.normal[0] * m[1] + hitLocal.normal[1] * m[5] + hitLocal.normal[2] * m[9];
+    arg3[6] = hitLocal.normal[0] * m[2] + hitLocal.normal[1] * m[6] + hitLocal.normal[2] * m[10];
+
+    arg3[7] = hitLocal.dist;
+    return hit;
+}
+} // namespace lift_007E41C0
