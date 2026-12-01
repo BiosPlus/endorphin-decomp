@@ -7329,3 +7329,149 @@ extern uint32_t fn_007BAB60(void* self) {
     return 1;
 }
 } // namespace lift_007BAB60
+
+// [0x007BDC70] sub_007BDC70 (627 bytes)
+namespace lift_007BDC70 {
+// Known callee 0x0079B140: DispatchThreeArgsToOptionalHook (If the global hook pointer mem_00AAFC2C is non-null, call it with (a1, a2, &a3); otherwise do nothing.)
+// The caller pushes six stack arguments (cdecl, add esp,0x18), so the stub is declared with those.
+extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
+
+// Delta tables used by the pixel decoder (4-entry and 8-entry dword tables).
+extern const uint32_t mem_00999BEC[4];
+extern const uint32_t mem_00999BFC[8];
+
+// @name decodeNibbleStreamToBuffer
+// @class Unknown (free function; object fields accessed through self)
+// @summary Decodes a 4bpp run/delta stream from self+0x1E0 (byte budget self+0x1E4) into dst until limit pixels are produced; reports via ext_0079B140 if the budget or limit mismatches.
+// @field Unknown +0x000 uint32_t field_0x000
+// @field Unknown +0x164 uint32_t field_0x164
+// @field Unknown +0x1E0 uint32_t field_0x1E0
+// @field Unknown +0x1E4 int32_t field_0x1E4
+uint32_t fn_007BDC70(void* self, uint32_t dst_addr, uint32_t limit_arg) {
+    uint8_t* src = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x1E0)));
+    int32_t rem = static_cast<int32_t>(lift_field<uint32_t>(self, 0x1E4));
+    uint8_t* dst = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(dst_addr));
+    const int32_t limit = static_cast<int32_t>(limit_arg);
+    int32_t n = 0;         // output pixel index (eax)
+    uint32_t v = 0;        // current pixel value (edx)
+    uint32_t b = 0;        // control byte (esi)
+    uint32_t idx = 0;
+    int32_t cnt = 0;
+    uint32_t fill = 0;
+    uint8_t c = 0;
+
+    // Writes one 4-bit pixel: even pixels set the high nibble, odd pixels OR the low nibble and advance.
+    auto emit = [&](uint32_t pv) {
+        if ((n & 1) == 0) {
+            *dst = static_cast<uint8_t>(pv << 4);
+        } else {
+            *dst = static_cast<uint8_t>(*dst | pv);
+            dst++;
+        }
+        n++;
+    };
+
+    if (rem <= 0) {
+        goto exit_block;
+    }
+
+loop_head:
+    if (n >= limit) {
+        goto exit_block;
+    }
+    b = *src;
+    src++;
+    rem--;
+    switch (b & 0xC0u) {
+        case 0x00u: goto case_run;
+        case 0x40u: goto case_3px;
+        case 0x80u: goto case_2px;
+        default:    goto case_literal;
+    }
+
+case_run:
+    cnt = static_cast<int32_t>(b);
+    if ((n & 1) != 0) {
+        c = static_cast<uint8_t>(*dst | static_cast<uint8_t>(v));
+        v = c;
+        *dst = c;
+        dst++;
+        n++;
+        cnt--;
+    } else {
+        v = v | (v << 4);
+    }
+    n += cnt;
+    if (cnt > 0) {
+        fill = static_cast<uint32_t>(cnt + 1) >> 1;
+        std::memset(dst, static_cast<int>(v & 0xFFu), fill);
+        dst += fill;
+        cnt -= static_cast<int32_t>(2u * fill);
+    }
+    if (cnt == -1) {
+        c = static_cast<uint8_t>(dst[-1] & 0xF0u);
+        dst--;
+        *dst = c;
+    }
+    v &= 0xFu;
+    goto after_case;
+
+case_3px:
+    idx = (b >> 4) & 3u;
+    if (idx != 2u) {
+        v = (v + mem_00999BEC[idx]) & 0xFu;
+        emit(v);
+    }
+    idx = (b >> 2) & 3u;
+    if (idx != 2u) {
+        v = (v + mem_00999BEC[idx]) & 0xFu;
+        emit(v);
+    }
+    idx = b & 3u;
+    if (idx != 2u) {
+        v = (v + mem_00999BEC[idx]) & 0xFu;
+        emit(v);
+    }
+    goto after_case;
+
+case_2px:
+    idx = (b >> 3) & 7u;
+    if (idx != 4u) {
+        v = (v + mem_00999BFC[idx]) & 0xFu;
+        emit(v);
+    }
+    idx = b & 7u;
+    if (idx != 4u) {
+        v = (v + mem_00999BFC[idx]) & 0xFu;
+        emit(v);
+    }
+    goto after_case;
+
+case_literal:
+    v = b & 0xFu;
+    emit(v);
+    goto after_case;
+
+after_case:
+    if (rem > 0) {
+        goto loop_head;
+    }
+
+exit_block:
+    lift_field<uint32_t>(self, 0x1E0) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(src));
+    lift_field<uint32_t>(self, 0x1E4) = static_cast<uint32_t>(rem);
+    if (n == limit) {
+        return 1u;
+    }
+    {
+        const uint32_t which = (n < limit) ? 0xAB234Cu : 0xAB2340u;
+        ext_0079B140(lift_field<uint32_t>(self, 0x000),
+                     0xAB230Cu,
+                     which,
+                     lift_field<uint32_t>(self, 0x164),
+                     static_cast<uint32_t>(n),
+                     static_cast<uint32_t>(limit));
+    }
+    return 0u;
+}
+} // namespace lift_007BDC70
