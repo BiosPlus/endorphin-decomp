@@ -3675,3 +3675,104 @@ void fn_004DADE0(void* self) {
     ext_004C2330(self);
 }
 } // namespace lift_004DADE0
+
+// [0x004D27D0] sub_004D27D0 (338 bytes)
+namespace lift_004D27D0 {
+// Known callee 0x005A13C0: TraverseTreeAndDispatchRanges_005A13C0 (If field_0x5ec is non-null, calls ext_005A12B0(self, arg0) and then ext_00624630(field_0x5ec).)
+extern void ext_005A13C0(void* self, uint32_t arg0);
+// Known callee 0x005A1150: sub_005A1150 (Updates state if enabled and changed, notifies subobject at +0x160 and list at +0x58c, and propagates to list at +0x598 when state > 1 and increasing.)
+extern void ext_005A1150(void* self, void* edx, int32_t arg1, uint32_t arg2);
+// Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
+extern int32_t ext_00594000(void);
+// Known callee 0x00586AD0: Unknown::ApplyToChildTree (Forwards (a0, a1, a2) to the sub-object at this+0x0C, then recursively applies the same call to every child pointer stored in the vector at this+0x80..this+0x84.)
+extern void ext_00586AD0(void* self, uint32_t a0, uint32_t a1, uint32_t a2);
+// Known callee 0x00586A50: forwardToChildAndRecurseRange (Forwards (arg0, arg1) to the sub-object at this+0x0C via 0x00528BB0, then recursively calls itself on each DWORD pointer in the range [this->field_0x80, this->field_0x84).)
+extern void ext_00586A50(void* self, uint32_t arg0, uint32_t arg1);
+// Known callee 0x0059DCA0: sub_0059DCA0 (Setter storing float argument into field at offset +0x618.)
+extern void ext_0059DCA0(void* self, int edx_unused, float value);
+// Known callee 0x005E02F0: Unknown::initZeroedStateWithArg (Stores the single stack argument at +0x294, zeroes the float block at +0x29C..+0x2E4, and clears the DWORDs at +0x2C0 and +0x2E8.)
+extern void ext_005E02F0(void* self, uint32_t arg);
+// Known callee 0x005E12D0: forwardToChild (If the object at self+0x234 is non-null, tail-dispatch to its vtable slot 6 with that object as `this`; otherwise return.)
+extern void ext_005E12D0(void* self);
+extern int mem_00B40640;
+extern int mem_00925134; // IAT slot: MSVCR80!_invalid_parameter_noinfo
+
+// Iterator-validity failure path: call through the IAT slot (real access in asm).
+static void invalid_parameter_noinfo() {
+    (*reinterpret_cast<void (**)()>(&mem_00925134))();
+}
+
+// @name Unknown::syncAndDispatch_004D27D0
+// @class Unknown
+// @summary Syncs float state into the child object at [self], propagates ranges/flags to child trees, copies four floats into the child at +0x608..+0x614, runs the setter, then dispatches to the pointers at +0x1CC and +0x1D0.
+// @field Unknown +0x00 void* field_0x00
+// @field Unknown +0x0C uint8_t* field_0x0c
+// @field Unknown +0x10 uint8_t* field_0x10
+// @field Unknown +0x18 float field_0x18
+// @field Unknown +0x1C float field_0x1c
+// @field Unknown +0x28 float field_0x28
+// @field Unknown +0x2C float field_0x2c
+// @field Unknown +0x30 float field_0x30
+// @field Unknown +0x34 float field_0x34
+// @field Unknown +0x1CC void* field_0x1cc
+// @field Unknown +0x1D0 void* field_0x1d0
+void fn_004D27D0(void* self) {
+    // fld [self+0x1c]; fstp [self+0x18]
+    lift_field<float>(self, 0x18) = lift_field<float>(self, 0x1c);
+
+    // Traverse with global mem_00B40640 as arg0
+    uint32_t g = static_cast<uint32_t>(mem_00B40640);
+    ext_005A13C0(lift_field<void*>(self, 0x00), g);
+
+    // State update: arg1=6, arg2=mem_00B40640
+    ext_005A1150(lift_field<void*>(self, 0x00), nullptr, 6,
+                 static_cast<uint32_t>(mem_00B40640));
+
+    // Child at *self+4: apply (0x200000, 0, global+0x168), then range-recurse (0x200000, 0)
+    uint32_t r = static_cast<uint32_t>(ext_00594000() + 0x168);
+    ext_00586AD0(static_cast<uint8_t*>(lift_field<void*>(self, 0x00)) + 4, 0x200000, 0, r);
+    ext_00586A50(static_cast<uint8_t*>(lift_field<void*>(self, 0x00)) + 4, 0x200000, 0);
+
+    // Same pattern with 0x1000000
+    r = static_cast<uint32_t>(ext_00594000() + 0x168);
+    ext_00586AD0(static_cast<uint8_t*>(lift_field<void*>(self, 0x00)) + 4, 0x1000000, 0, r);
+    ext_00586A50(static_cast<uint8_t*>(lift_field<void*>(self, 0x00)) + 4, 0x1000000, 0);
+
+    // Copy four floats from self into the child object (*self) at +0x608..+0x614
+    void* obj = lift_field<void*>(self, 0x00);
+    lift_field<float>(obj, 0x608) = lift_field<float>(self, 0x28);
+    lift_field<float>(obj, 0x60C) = lift_field<float>(self, 0x2c);
+    lift_field<float>(obj, 0x610) = lift_field<float>(self, 0x30);
+    lift_field<float>(obj, 0x614) = lift_field<float>(self, 0x34);
+
+    // Setter on child with float self+0x18 (stores into child +0x618)
+    ext_0059DCA0(lift_field<void*>(self, 0x00), 0, lift_field<float>(self, 0x18));
+
+    // Child at *self+4: range-recurse (0x4000000, 1)
+    ext_00586A50(static_cast<uint8_t*>(lift_field<void*>(self, 0x00)) + 4, 0x4000000, 1);
+
+    // Iterate pointer array [self+0x0C, self+0x10): zero-init each element with arg = &self[0x18]
+    uint8_t* it = lift_field<uint8_t*>(self, 0x0c);
+    if (reinterpret_cast<uintptr_t>(it) > reinterpret_cast<uintptr_t>(lift_field<uint8_t*>(self, 0x10))) {
+        invalid_parameter_noinfo();
+    }
+    while (it != lift_field<uint8_t*>(self, 0x10)) {
+        if (reinterpret_cast<uintptr_t>(it) >= reinterpret_cast<uintptr_t>(lift_field<uint8_t*>(self, 0x10))) {
+            invalid_parameter_noinfo();
+        }
+        void* elem = *reinterpret_cast<void**>(it);
+        ext_005E02F0(elem, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(static_cast<uint8_t*>(self) + 0x18)));
+        it += 4;
+    }
+
+    // Dispatch to +0x1CC (if non-null), then tail-dispatch to +0x1D0 (if non-null)
+    void* p1cc = lift_field<void*>(self, 0x1cc);
+    if (p1cc) {
+        ext_005E12D0(p1cc);
+    }
+    void* p1d0 = lift_field<void*>(self, 0x1d0);
+    if (p1d0) {
+        ext_005E12D0(p1d0);
+    }
+}
+} // namespace lift_004D27D0
