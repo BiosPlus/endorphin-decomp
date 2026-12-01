@@ -9524,3 +9524,52 @@ extern void __thiscall fn_006BC970(void* self, void* outArray) {
     }
 }
 } // namespace lift_006BC970
+
+// [0x006BCF30]
+namespace lift_006BCF30 {
+extern void __fastcall ext_006D2130(void* self, void* edx_unused, int32_t arg1, int32_t arg2);
+extern void __fastcall ext_006BC970(void* self, void* edx_unused, void* outArray);
+extern uint8_t __fastcall ext_006BA780(void* self, void* edx_unused, void* item);
+extern void __fastcall ext_006B9D70(void* self);
+extern void __cdecl ext_006A5C5C(void* ptr);
+extern void __fastcall ext_006D2250(void* self);
+extern void __fastcall ext_006D2160(void* self);
+
+// @name Unknown::containsMatchingEntry_006BCF30
+// @class Unknown
+// @summary Collects unique entries from self into a temporary array, checks if any entry matches arg0 via 0x006BA780, cleans up the temporary array, and returns whether a match was found.
+// @field Unknown +0x00 int32_t count
+// @field Unknown +0x10 void** items
+// @field Unknown +0x14 void* self_ptr
+extern uint8_t __fastcall fn_006BCF30(void* self, void* edx_unused, void* arg0) {
+    alignas(4) uint8_t list[0x18]{};
+    ext_006D2130(list, nullptr, 0x10, 4);
+    lift_field<void*>(list, 0x14) = &list[0x10];
+
+    uint8_t found = 0;
+    ext_006BC970(self, nullptr, list);
+
+    int32_t count = lift_field<int32_t>(list, 0x00);
+    for (int32_t i = 0; i < count; ++i) {
+        void* item = lift_field<void**>(list, 0x10)[i];
+        if (ext_006BA780(arg0, nullptr, item) != 0) {
+            found = 1;
+            break;
+        }
+    }
+
+    int32_t idx = lift_field<int32_t>(list, 0x00);
+    while (idx != 0) {
+        --idx;
+        void* item = lift_field<void**>(list, 0x10)[idx];
+        if (item != nullptr) {
+            ext_006B9D70(item);
+            ext_006A5C5C(item);
+        }
+    }
+
+    ext_006D2250(list);
+    ext_006D2160(list);
+    return found;
+}
+} // namespace lift_006BCF30
