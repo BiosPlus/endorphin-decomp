@@ -6659,3 +6659,128 @@ extern uint8_t __thiscall fn_00725940(void* self) {
     return ext_00724F00(self);
 }
 } // namespace lift_00725940
+
+// [0x007254A0]
+namespace lift_007254A0 {
+uint8_t __thiscall ext_00725340(void* self, uint32_t endPos, uint32_t* outOffset1, uint32_t* outOffset2);
+uint8_t __thiscall ext_00725650(void* self);
+void __thiscall ext_006D2200(void* self, int32_t index);
+uint8_t __thiscall ext_00725840(void* self, uint32_t arg0, uint32_t arg1);
+int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+
+// @name FbxWriter::beginWrite
+// @class FbxWriter
+// @summary Initializes or appends an FBX section in the output stream, writing headers and updating section offset arrays.
+// @field FbxWriter +0x04 uint32_t field_0x04
+// @field FbxWriter +0x08 uint32_t mode
+// @field FbxWriter +0x10 void* stream
+// @field FbxWriter +0x15 uint8_t isWritingEnabled
+// @field FbxWriter +0x17 uint8_t field_0x17
+// @field FbxWriter +0x194 DynArray<uint32_t> sectionOffsets
+// @field FbxWriter +0x1ac DynArray<uint32_t> sectionIds
+// @field FbxWriter +0x1bc uint32_t* sectionIdsData
+// @field FbxWriter +0x1c4 int32_t currentSectionIndex
+// @field FbxWriter +0x1c8 uint32_t isSectionActive
+uint8_t __thiscall fn_007254A0(void* self, uint32_t arg0) {
+    void* stream = lift_field<void*>(self, 0x10);
+    if (stream != nullptr) {
+        void** vtable = *reinterpret_cast<void***>(stream);
+        auto is_open = reinterpret_cast<uint8_t(__thiscall*)(void*)>(vtable[0x2c / 4]);
+        if (is_open(stream) == 0) {
+            return 0;
+        }
+    }
+
+    if (lift_field<int32_t>(self, 0x1c4) != -1) {
+        return 0;
+    }
+
+    if (lift_field<uint8_t>(self, 0x15) == 0) {
+        return 0;
+    }
+
+    uint32_t mode = lift_field<uint32_t>(self, 0x8);
+    uint8_t ok = 0;
+
+    if (mode == 1) {
+        ok = 1;
+    } else if (mode == 2) {
+        if (lift_field<uint8_t>(self, 0x17) != 0) {
+            return 0;
+        }
+
+        stream = lift_field<void*>(self, 0x10);
+        void** vtable = *reinterpret_cast<void***>(stream);
+        auto seek = reinterpret_cast<void(__thiscall*)(void*, uint32_t, uint32_t)>(vtable[0x20 / 4]);
+        seek(stream, 2, 0);
+
+        stream = lift_field<void*>(self, 0x10);
+        vtable = *reinterpret_cast<void***>(stream);
+        auto tell = reinterpret_cast<uint32_t(__thiscall*)(void*)>(vtable[0x24 / 4]);
+        uint32_t endPos = tell(stream);
+
+        uint32_t local_c = 0;
+        uint32_t local_10 = 0;
+        if (ext_00725340(self, endPos, &local_c, &local_10) != 0) {
+            ok = 1;
+            if (static_cast<uint8_t>(arg0) != 0 && local_c != 0) {
+                stream = lift_field<void*>(self, 0x10);
+                vtable = *reinterpret_cast<void***>(stream);
+                auto seek_abs = reinterpret_cast<void(__thiscall*)(void*, uint32_t, uint32_t)>(vtable[0x20 / 4]);
+                seek_abs(stream, 0, local_c);
+
+                stream = lift_field<void*>(self, 0x10);
+                vtable = *reinterpret_cast<void***>(stream);
+                auto truncate_stream = reinterpret_cast<void(__thiscall*)(void*, uint32_t)>(vtable[0x40 / 4]);
+                truncate_stream(stream, local_c);
+
+                int32_t idx = lift_field<int32_t>(self, 0x194) - 1;
+                lift_field<int32_t>(self, 0x1c4) = idx;
+                uint32_t* idsData = lift_field<uint32_t*>(self, 0x1bc);
+                idsData[idx] = lift_field<uint32_t>(self, 0x4);
+
+                lift_field<uint32_t>(self, 0x1c8) = 1;
+                if (ext_00725650(self) != 0) {
+                    return ok;
+                }
+
+                ext_006D2200(static_cast<char*>(self) + 0x194, lift_field<int32_t>(self, 0x194) - 1);
+                ext_006D2200(static_cast<char*>(self) + 0x1ac, lift_field<int32_t>(self, 0x1ac) - 1);
+                lift_field<int32_t>(self, 0x1c4) = -1;
+                lift_field<uint32_t>(self, 0x1c8) = 0;
+                return 0;
+            }
+        } else {
+            ok = ext_00725840(self, 0, lift_field<uint32_t>(self, 0x4));
+            if (ok == 0) {
+                return 0;
+            }
+        }
+    } else {
+        return 0;
+    }
+
+    stream = lift_field<void*>(self, 0x10);
+    void** vtable = *reinterpret_cast<void***>(stream);
+    auto tell = reinterpret_cast<uint32_t(__thiscall*)(void*)>(vtable[0x24 / 4]);
+    uint32_t pos = tell(stream);
+
+    int32_t idx = ext_006D2170(static_cast<char*>(self) + 0x194, lift_field<int32_t>(self, 0x194), &pos);
+    lift_field<int32_t>(self, 0x1c4) = idx;
+
+    uint32_t val = lift_field<uint32_t>(self, 0x4);
+    idx = ext_006D2170(static_cast<char*>(self) + 0x1ac, lift_field<int32_t>(self, 0x1ac), &val);
+    lift_field<int32_t>(self, 0x1c4) = idx;
+
+    lift_field<uint32_t>(self, 0x1c8) = 1;
+    if (ext_00725650(self) != 0) {
+        return ok;
+    }
+
+    ext_006D2200(static_cast<char*>(self) + 0x194, lift_field<int32_t>(self, 0x194) - 1);
+    ext_006D2200(static_cast<char*>(self) + 0x1ac, lift_field<int32_t>(self, 0x1ac) - 1);
+    lift_field<int32_t>(self, 0x1c4) = -1;
+    lift_field<uint32_t>(self, 0x1c8) = 0;
+    return 0;
+}
+} // namespace lift_007254A0
