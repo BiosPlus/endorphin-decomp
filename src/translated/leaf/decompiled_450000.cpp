@@ -7545,3 +7545,166 @@ void __thiscall fn_004502E0(void* self) {
     mem_00924FF4(str_path);
 }
 } // namespace lift_004502E0
+
+// [0x0045A8C0]
+namespace lift_0045A8C0 {
+extern void* __thiscall ext_004135C0(void* self, std::uint32_t a1, void* a2, std::uint32_t a3);
+extern void* ext_006A5C62(std::uint32_t size);
+extern void* __thiscall ext_0043BB40(void* self, std::uint32_t arg1, void* arg2, std::uint32_t arg3);
+extern void* __thiscall ext_00441C80(void* self, std::uint32_t a0, void* a1, std::uint32_t a2, void* a3, void* a4, float f0, float f1, float f2, float f3);
+extern bool __thiscall ext_0043C070(void* self, void* elem);
+extern void __thiscall ext_00413710(void* self, void* elem);
+extern void* __thiscall ext_00459210(void* self, std::uint32_t arg1, void* arg2, std::uint32_t arg3);
+extern void* __thiscall ext_00459300(void* self, std::uint32_t a0, void* a1, std::uint32_t a2, void* a3, void* a4, float f0, float f1, float f2, float f3);
+extern void* __thiscall ext_004419A0(void* self, std::uint32_t a0, void* a1, std::uint32_t a2, void* a3, void* a4, float f0, float f1, float f2, float f3);
+extern void* __cdecl ext_00468180(void);
+extern void __thiscall ext_00408B90(void* self, std::uint32_t index, void* value);
+
+extern std::uintptr_t mem_009242F0;
+extern std::uintptr_t mem_009244D4;
+extern std::uintptr_t mem_009242F4;
+extern std::uintptr_t mem_00924FE4;
+extern std::uintptr_t mem_00924FDC;
+extern std::uintptr_t mem_00924FF4;
+
+namespace {
+
+inline void* ptr_at(void* base, std::ptrdiff_t off) {
+    return &lift_field<std::uint8_t>(base, off);
+}
+
+inline void assign_mfc_string(void* dst, std::uintptr_t str_addr) {
+    using ctor_fn = void(__thiscall*)(void*, const char*);
+    using assign_fn = void*(__thiscall*)(void*, const void*);
+    using dtor_fn = void(__thiscall*)(void*);
+    std::uint8_t tmp[16]{};
+    reinterpret_cast<ctor_fn>(mem_009242F0)(tmp, reinterpret_cast<const char*>(str_addr));
+    reinterpret_cast<assign_fn>(mem_009244D4)(dst, tmp);
+    reinterpret_cast<dtor_fn>(mem_009242F4)(tmp);
+}
+
+inline void assign_std_string(void* dst, std::uintptr_t str_addr) {
+    using ctor_fn = void(__thiscall*)(void*, const char*);
+    using assign_fn = void*(__thiscall*)(void*, const void*);
+    using dtor_fn = void(__thiscall*)(void*);
+    std::uint8_t tmp[32]{};
+    reinterpret_cast<ctor_fn>(mem_00924FE4)(tmp, reinterpret_cast<const char*>(str_addr));
+    reinterpret_cast<assign_fn>(mem_00924FDC)(dst, tmp);
+    reinterpret_cast<dtor_fn>(mem_00924FF4)(tmp);
+}
+
+} // namespace
+
+// @name Unknown::ctor_0045A8C0
+// @class Unknown
+// @summary Constructor: initializes base object, sets vtables, allocates and registers four panel/item pairs at +0x5C..+0x78, and dispatches +0x50/+0x54 to global containers.
+// @field Unknown +0x00 std::uint32_t vfptr
+// @field Unknown +0x50 std::uint32_t vfptr_50
+// @field Unknown +0x54 std::uint32_t vfptr_54
+// @field Unknown +0x58 std::uint32_t arg2
+// @field Unknown +0x5C void* panel_5C
+// @field Unknown +0x60 void* panel_60
+// @field Unknown +0x64 void* panel_64
+// @field Unknown +0x68 void* panel_68
+// @field Unknown +0x6C void* item_6C
+// @field Unknown +0x70 void* item_70
+// @field Unknown +0x74 void* item_74
+// @field Unknown +0x78 void* item_78
+void* __thiscall fn_0045A8C0(void* self, std::uint32_t arg0, void* arg1, std::uint32_t arg2) {
+    ext_004135C0(self, arg0, arg1, arg2);
+
+    lift_field<std::uint32_t>(self, 0x50) = 0x0092A214;
+    lift_field<std::uint32_t>(self, 0x54) = 0x0093791C;
+    lift_field<std::uint32_t>(self, 0x00) = 0x009379C4;
+    lift_field<std::uint32_t>(self, 0x50) = 0x009379BC;
+    lift_field<std::uint32_t>(self, 0x54) = 0x009379B4;
+    lift_field<std::uint32_t>(self, 0x58) = arg2;
+
+    void* arg2_ptr = reinterpret_cast<void*>(static_cast<std::uintptr_t>(arg2));
+
+    // Block 1: panel at +0x60, item at +0x70
+    void* p60 = ext_006A5C62(0x40);
+    p60 = p60 ? ext_0043BB40(p60, 1, self, arg2) : nullptr;
+    lift_field<void*>(self, 0x60) = p60;
+    assign_mfc_string(ptr_at(p60, 0x08), 0x00937A00);
+
+    void* p70 = ext_006A5C62(0xA8);
+    if (p70) {
+        const float* rect = lift_field<const float*>(arg2_ptr, 0xC4);
+        p70 = ext_00441C80(
+            p70, 1, lift_field<void*>(self, 0x60), arg2,
+            ptr_at(arg2_ptr, 0x2C8), ptr_at(arg2_ptr, 0x2C4),
+            rect[0], rect[1], rect[2], rect[3]);
+    }
+    lift_field<void*>(self, 0x70) = p70;
+    lift_field<std::uint8_t>(p70, 0x8C) = 0;
+    lift_field<std::uint8_t>(p70, 0x8E) = 0;
+    ext_0043C070(lift_field<void*>(self, 0x60), lift_field<void*>(self, 0x70));
+    ext_00413710(self, lift_field<void*>(self, 0x60));
+
+    // Block 2: panel at +0x5C, item at +0x6C
+    void* p5c = ext_006A5C62(0x44);
+    p5c = p5c ? ext_00459210(p5c, 3, self, arg2) : nullptr;
+    lift_field<void*>(self, 0x5C) = p5c;
+    assign_mfc_string(ptr_at(p5c, 0x08), 0x00934528);
+
+    void* p6c = ext_006A5C62(0xA8);
+    if (p6c) {
+        const float* rect = lift_field<const float*>(arg2_ptr, 0xC4);
+        p6c = ext_00459300(
+            p6c, 0, lift_field<void*>(self, 0x5C), arg2,
+            ptr_at(arg2_ptr, 0x2B8), ptr_at(arg2_ptr, 0x2C4),
+            rect[0], rect[1], rect[2], rect[3]);
+    }
+    lift_field<void*>(self, 0x6C) = p6c;
+    ext_0043C070(lift_field<void*>(self, 0x5C), p6c);
+    ext_00413710(self, lift_field<void*>(self, 0x5C));
+
+    // Block 3: panel at +0x64, item at +0x74
+    void* p64 = ext_006A5C62(0x40);
+    p64 = p64 ? ext_0043BB40(p64, 2, self, arg2) : nullptr;
+    lift_field<void*>(self, 0x64) = p64;
+    assign_mfc_string(ptr_at(p64, 0x08), 0x009379F4);
+
+    void* p74 = ext_006A5C62(0xA8);
+    if (p74) {
+        const float* rect = lift_field<const float*>(arg2_ptr, 0xC4);
+        p74 = ext_004419A0(
+            p74, 2, lift_field<void*>(self, 0x64), arg2,
+            ptr_at(arg2_ptr, 0x2C0), ptr_at(arg2_ptr, 0x2C4),
+            rect[0], rect[1], rect[2], rect[3]);
+    }
+    lift_field<void*>(self, 0x74) = p74;
+    assign_std_string(ptr_at(p74, 0x0C), 0x009379F4);
+    lift_field<std::uint8_t>(p74, 0xA2) = 0;
+    lift_field<std::uint8_t>(p74, 0x8E) = 0;
+    ext_0043C070(lift_field<void*>(self, 0x64), p74);
+    ext_00413710(self, lift_field<void*>(self, 0x64));
+
+    // Block 4: panel at +0x68, item at +0x78
+    void* p68 = ext_006A5C62(0x40);
+    p68 = p68 ? ext_0043BB40(p68, 4, self, arg2) : nullptr;
+    lift_field<void*>(self, 0x68) = p68;
+    assign_mfc_string(ptr_at(p68, 0x08), 0x0093458C);
+
+    void* p78 = ext_006A5C62(0xA8);
+    if (p78) {
+        const float* rect = lift_field<const float*>(arg2_ptr, 0xC4);
+        p78 = ext_004419A0(
+            p78, 3, lift_field<void*>(self, 0x68), arg2,
+            ptr_at(arg2_ptr, 0x2BC), ptr_at(arg2_ptr, 0x2C4),
+            rect[0], rect[1], rect[2], rect[3]);
+    }
+    lift_field<void*>(self, 0x78) = p78;
+    assign_std_string(ptr_at(p78, 0x0C), 0x0093458C);
+    lift_field<std::uint8_t>(p78, 0xA2) = 0;
+    lift_field<std::uint8_t>(p78, 0x8E) = 0;
+    ext_0043C070(lift_field<void*>(self, 0x68), p78);
+    ext_00413710(self, lift_field<void*>(self, 0x68));
+
+    ext_00408B90(ext_00468180(), 5, ptr_at(self, 0x50));
+    ext_00408B90(ext_00468180(), 8, ptr_at(self, 0x54));
+
+    return self;
+}
+} // namespace lift_0045A8C0
