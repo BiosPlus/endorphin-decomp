@@ -5282,3 +5282,107 @@ void* __cdecl fn_0079EC50(const char* name, const char* mode) {
     return rec;
 }
 } // namespace lift_0079EC50
+
+// [0x0079C220] sub_0079C220 (464 bytes)
+namespace lift_0079C220 {
+// Known callee 0x006B9D80: Unknown::initAssignCString_006B9D80 (Zero-initializes the object, assigns the C string argument to it, and returns this.)
+extern void* ext_006B9D80(void* self, const char* s);
+// Known callee 0x006E7460: sub_006E7460 (Getter returning int32_t field at offset +0x0.)
+extern int32_t ext_006E7460(void* self);
+// Known callee 0x00782D90: StringMap::append (Appends a copied string key and 32-bit value pair, growing the backing array by chunkSize if full.)
+extern void ext_00782D90(void* self, const char* key, uint32_t value);
+// Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk forwarding to sub_006B9970.)
+extern void ext_006B9D70(void* self);
+// Known callee 0x00706F10: Unknown::joinChainedStringOrFallback_00706F10 (If flag is set, resolves a chained entry via ext_00706B10 and joins its string (via virtual +0x8c and ext_006E7460) into out with ext_00705B60, then destroys the temp; otherwise joins ext_00706AF0's result the same way. Always returns out.)
+extern void* ext_00706F10(void* self, void* out, uint32_t flag);
+// Known callee 0x006B99C0: sub_006B99C0 (Getter returning int32_t field at offset +0x4.)
+extern int32_t ext_006B99C0(void* self);
+// Known callee 0x00782E70: sub_00782E70 (Auto-lifted identical-shape clone of 0x007846D0 (SortedArray::findValue).)
+extern uint32_t ext_00782E70(void* self, uint32_t key);
+
+// IAT slot for MSVCR80!strstr (called through the slot, as in the original asm).
+extern int mem_00925240;
+// rdata: needle passed to strstr (string bytes not recovered here).
+extern const char mem_00AA870C[];
+
+using StrstrFn = const char* (*)(const char*, const char*);
+static inline const char* callStrstrViaSlot(const char* hay, const char* needle) {
+    StrstrFn fn = *reinterpret_cast<StrstrFn*>(&mem_00925240);
+    return fn(hay, needle);
+}
+// rdata: default value string used when no chained entry resolves.
+extern const char mem_00B5D2C0[];
+
+// Pointer-width-safe view of a 32-bit getter result as a char buffer.
+static inline char* asCharPtr(int32_t v) {
+    return reinterpret_cast<char*>(static_cast<uintptr_t>(static_cast<uint32_t>(v)));
+}
+
+// @name Unknown::appendParsedStringEntry_0079C220
+// @class Unknown
+// @summary Parses a key ending in "&&" (strips the suffix) and appends key/value pairs to the StringMap at +0xf64, with an optional chained-entry lookup via the obj vtable.
+// @field Unknown +0xf64 void* stringMap
+void fn_0079C220(void* self, const char* s, void* obj) {
+    uint8_t needAppend = 1;             // [esp+0x13]
+    uint8_t chainResolved = 0;          // [esp+0x14]
+    alignas(8) uint8_t strTmp[0x48];    // string temporary (ecx = esp+0x64/0x68 in asm)
+    alignas(8) uint8_t countTmp[0x8];   // count holder (esp+0x18)
+    alignas(8) uint8_t valueTmp[0x8];   // value holder (esp+0x1c)
+    alignas(8) uint8_t chainTmp[0x48];  // chained-entry temp (esp+0xb0)
+
+    void* map = lift_field<void*>(self, 0xf64);
+    auto appendEntry = [map](const char* key, void* value) {
+        ext_00782D90(map, key, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(value)));
+    };
+
+    if (callStrstrViaSlot(s, mem_00AA870C) == nullptr) {
+        appendEntry(s, obj);
+        return;
+    }
+
+    const size_t len = std::strlen(s);
+    if (len > 4 && s[len - 1] == '&' && s[len - 5] == '&') {
+        ext_006B9D80(strTmp, s);
+        char* buf = asCharPtr(ext_006E7460(strTmp));
+        buf[len - 5] = '\0';
+        const char* key = asCharPtr(ext_006E7460(strTmp));
+        appendEntry(key, obj);
+        needAppend = 0;
+        ext_006B9D70(strTmp);
+    }
+
+    // Resolve the value string: chained entry via obj vtable slot 0, else default.
+    const char* value = mem_00B5D2C0;
+    if (obj != nullptr) {
+        using VSlot0Fn = void* (*)(void* self, uint32_t a, uint32_t b);
+        void** vtbl = *reinterpret_cast<void***>(obj);
+        void* resolved = reinterpret_cast<VSlot0Fn>(vtbl[0])(obj, 0x98abd146u, 0u);
+        if (resolved != nullptr) {
+            ext_00706F10(resolved, chainTmp, 1);
+            chainResolved = 1;
+            value = asCharPtr(ext_006E7460(chainTmp));
+        }
+    }
+
+    ext_006B9D80(valueTmp, value);
+
+    if (chainResolved & 1) {
+        ext_006B9D70(chainTmp);
+    }
+
+    if (ext_006B99C0(countTmp) != 0 &&
+        static_cast<size_t>(static_cast<uint32_t>(ext_006B99C0(countTmp))) < len) {
+        const uint32_t key1 = static_cast<uint32_t>(ext_006E7460(valueTmp));
+        if (ext_00782E70(map, key1) == 0) {
+            const char* key2 = asCharPtr(ext_006E7460(valueTmp));
+            appendEntry(key2, obj);
+        }
+    }
+
+    ext_006B9D70(countTmp);
+
+    if (needAppend) {
+        appendEntry(s, obj);
+    }
+}
+} // namespace lift_0079C220
