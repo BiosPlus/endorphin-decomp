@@ -9653,3 +9653,28 @@ void __thiscall fn_00495490(void* self, const void* arg1, const void* arg2) {
     ext_00494940(avi_io);
 }
 } // namespace lift_00495490
+
+// [0x00492830] sub_00492830 (108 bytes)
+namespace lift_00492830 {
+extern void* __cdecl ext_00594000(void);
+extern void __thiscall ext_0065C640(void* self);
+extern void __thiscall ext_0059C7A0(void* self);
+extern void __thiscall ext_0065C650(void* self);
+
+// @name ResetAndRewindWithLock
+// @summary Acquires the critical section from the global manager's subobject at +0x258 via vfunc +0x1d8, resets and rewinds the manager, then releases the lock.
+// @field Unknown +0x258 void* field_0x258
+void __cdecl fn_00492830(void) {
+    void* mgr = ext_00594000();
+    void* subobj = lift_field<void*>(mgr, 0x258);
+    void** vtable = lift_field<void**>(subobj, 0x00);
+    using GetLockFn = void* (__thiscall*)(void*);
+    GetLockFn get_lock = reinterpret_cast<GetLockFn>(vtable[0x1d8 / 4]);
+    void* lock = get_lock(subobj);
+
+    ext_0065C640(lock);
+    void* mgr2 = ext_00594000();
+    ext_0059C7A0(mgr2);
+    ext_0065C650(lock);
+}
+} // namespace lift_00492830
