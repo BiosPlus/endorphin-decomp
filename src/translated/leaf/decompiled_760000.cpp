@@ -1599,3 +1599,80 @@ extern uint8_t __thiscall fn_00761550(void* self, void* arg) {
     return 1;
 }
 } // namespace lift_00761550
+
+// [0x00761360]
+namespace lift_00761360 {
+// @name Unknown::emitRecordBlock_00761360
+// @class Unknown
+// @summary Emits a sequence of string, double, and integer records to the stream at +0xAC+0x4, including a 3-double vector from the argument object.
+// @field Unknown +0xAC void* field_0xAC
+
+
+extern void __thiscall ext_007275F0(void* self, const char* name);
+extern void __thiscall ext_007279A0(void* self, const char* str);
+extern void __thiscall ext_007283B0(void* self);
+extern double __thiscall ext_006D9010(void* self);
+extern void __thiscall ext_00727FE0(void* self, double val);
+extern void __thiscall ext_00728410(void* self);
+extern void __thiscall ext_00727C80(void* self, int32_t val);
+extern double __thiscall ext_006D9060(void* self);
+extern void* __thiscall ext_006D90D0(void* self, void* out);
+extern void __thiscall ext_007284D0(void* self);
+extern void __thiscall ext_006D80A0(void* self);
+
+extern const char mem_00AA8E24[];
+extern const char mem_00AA91A4[];
+extern const char mem_00AAEB08[];
+extern const char mem_00AA91B4[];
+extern const char mem_00AA9184[];
+extern const char mem_00AADB18[];
+extern const char mem_00AACD0C[];
+extern const char mem_00AA9190[];
+extern const char mem_00AA8CEC[];
+
+extern uint8_t __thiscall fn_00761360(void* self, void* arg) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    auto target = [base]() -> void* {
+        return lift_field<uint8_t*>(base, 0xAC) + 4;
+    };
+
+    ext_007275F0(target(), mem_00AA8E24);
+    ext_007279A0(target(), mem_00AA91A4);
+    ext_007283B0(target());
+
+    ext_007275F0(target(), mem_00AAEB08);
+    ext_007279A0(target(), mem_00AA91B4);
+    ext_007283B0(target());
+
+    double d1 = ext_006D9010(arg);
+    ext_007275F0(target(), mem_00AA9184);
+    ext_00727FE0(target(), d1);
+    ext_007283B0(target());
+
+    ext_007275F0(target(), mem_00AADB18);
+    ext_00728410(target());
+
+    ext_007275F0(target(), mem_00AACD0C);
+    ext_00727C80(target(), 0x64);
+    ext_007283B0(target());
+
+    double d2 = ext_006D9060(arg);
+    ext_007275F0(target(), mem_00AA9190);
+    ext_00727FE0(target(), d2);
+    ext_007283B0(target());
+
+    ext_007275F0(target(), mem_00AA8CEC);
+    double buf[4] = {};
+    ext_006D90D0(arg, buf);
+    ext_00727FE0(target(), buf[0]);
+    ext_00727FE0(target(), buf[1]);
+    ext_00727FE0(target(), buf[2]);
+    ext_007283B0(target());
+
+    ext_007284D0(target());
+    ext_007283B0(target());
+    ext_006D80A0(buf);
+
+    return 1;
+}
+} // namespace lift_00761360
