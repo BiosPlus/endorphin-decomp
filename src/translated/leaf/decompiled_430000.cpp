@@ -13347,3 +13347,125 @@ extern void __thiscall fn_004388B0(void* self, void* arg0, void* arg1) {
     ext_004026E0(&vec1);
 }
 } // namespace lift_004388B0
+
+// [0x0043A100] sub_0043A100 (745 bytes)
+namespace lift_0043A100 {
+struct CMenuStub {
+    uint32_t vftable;
+    void* hMenu;
+};
+
+using FnCreatePopupMenu = void* (__stdcall*)();
+using FnAppendMenuA = int32_t (__stdcall*)(void* hMenu, uint32_t flags, uintptr_t idNewItem, const char* lpNewItem);
+using FnPostMessageA = int32_t (__stdcall*)(void* hWnd, uint32_t msg, uintptr_t wParam, intptr_t lParam);
+
+    void __thiscall ext_006A616C(void* self, void* hMenu);
+    void __thiscall ext_00433370(void* self, void* menu, void* subMenu);
+    void __thiscall ext_00437460(void* self, void* menu, void* subMenu);
+    void __thiscall ext_00437DF0(void* self, void* menu, void* subMenu1, void* subMenu2);
+    void __thiscall ext_004388B0(void* self, void* menu, void* subMenu);
+    void* __cdecl ext_006A62FE(void);
+    uint32_t __thiscall ext_006A65E0(void* self, uint32_t flags, int32_t x, int32_t y, void* wnd, void* rect);
+    void __thiscall ext_0044B6A0(void* self);
+    void __thiscall ext_006A6166(void* self);
+
+    extern FnCreatePopupMenu mem_00925638;
+    extern FnAppendMenuA mem_00925634;
+    extern FnPostMessageA mem_00925618;
+
+    extern const char mem_0092FF48[];
+    extern const char mem_0092FF38[];
+    extern const char mem_0092FF28[];
+    extern const char mem_0092FF18[];
+    extern const char mem_0092FF04[];
+    extern const char mem_0092FEF4[];
+    extern const char mem_0092EFB8[];
+    extern const char mem_0092EFA8[];
+    extern const char mem_0092A94C[];
+
+// @name ContextMenuHost::showContextMenu_0043A100
+// @class ContextMenuHost
+// @summary Builds and displays a popup context menu at (x, y) and posts the selected command to the main window.
+// @field ContextMenuHost +0x100 void* field_0x100
+void __thiscall fn_0043A100(void* self, int32_t x, int32_t y) {
+    constexpr uint32_t kCMenuVftable = 0x0092BD7C;
+
+    CMenuStub menu0{kCMenuVftable, nullptr};
+    CMenuStub menu5{kCMenuVftable, nullptr};
+    CMenuStub menu4{kCMenuVftable, nullptr};
+    CMenuStub menu3{kCMenuVftable, nullptr};
+    CMenuStub menu2{kCMenuVftable, nullptr};
+    CMenuStub menu6{kCMenuVftable, nullptr};
+    CMenuStub menu1{kCMenuVftable, nullptr};
+
+    FnCreatePopupMenu createPopupMenu = mem_00925638;
+    ext_006A616C(&menu0, createPopupMenu());
+    ext_006A616C(&menu5, createPopupMenu());
+    ext_006A616C(&menu4, createPopupMenu());
+    ext_006A616C(&menu3, createPopupMenu());
+    ext_006A616C(&menu2, createPopupMenu());
+    ext_006A616C(&menu1, createPopupMenu());
+
+    FnAppendMenuA appendMenuA = mem_00925634;
+    appendMenuA(menu0.hMenu, 0, 0x8168, mem_0092FF48);
+    appendMenuA(menu0.hMenu, 0, 0x8169, mem_0092FF38);
+    appendMenuA(menu0.hMenu, 0, 0x8110, mem_0092FF28);
+    appendMenuA(menu0.hMenu, 0x800, 0, nullptr);
+    appendMenuA(menu0.hMenu, 0, 0x8030, mem_0092FF18);
+    appendMenuA(menu0.hMenu, 0, 0x802F, mem_0092FF04);
+    appendMenuA(menu0.hMenu, 0, 0x82A1, mem_0092FEF4);
+
+    ext_00433370(self, &menu0, &menu2);
+    appendMenuA(menu0.hMenu, 0x800, 0, nullptr);
+
+    ext_00437460(self, &menu0, &menu3);
+    appendMenuA(menu0.hMenu, 0x800, 0, nullptr);
+
+    ext_00437DF0(self, &menu0, &menu5, &menu4);
+    appendMenuA(menu0.hMenu, 0x800, 0, nullptr);
+
+    ext_004388B0(self, &menu0, &menu1);
+    appendMenuA(menu0.hMenu, 0x800, 0, nullptr);
+
+    appendMenuA(menu0.hMenu, 0, 0x6B, mem_0092EFB8);
+    appendMenuA(menu0.hMenu, 0, 0x6D, mem_0092EFA8);
+    appendMenuA(menu0.hMenu, 0, 0x8111, mem_0092A94C);
+
+    void* app = ext_006A62FE();
+    void* targetWnd = nullptr;
+    if (app != nullptr) {
+        using FnGetWnd = void* (__thiscall*)(void*);
+        void** vtable = *reinterpret_cast<void***>(app);
+        targetWnd = reinterpret_cast<FnGetWnd>(vtable[0x7C / sizeof(void*)])(app);
+    }
+
+    uint32_t cmd = ext_006A65E0(&menu0, 0x100, x, y, targetWnd, nullptr);
+    if (cmd != 0) {
+        ext_0044B6A0(lift_field<void*>(self, 0x100));
+        void* app2 = ext_006A62FE();
+        void* postWnd = nullptr;
+        if (app2 != nullptr) {
+            using FnGetWnd = void* (__thiscall*)(void*);
+            void** vtable = *reinterpret_cast<void***>(app2);
+            postWnd = reinterpret_cast<FnGetWnd>(vtable[0x7C / sizeof(void*)])(app2);
+        }
+        void* hwnd = lift_field<void*>(postWnd, 0x20);
+        mem_00925618(hwnd, 0x111, cmd, 0);
+    }
+
+    menu1.vftable = kCMenuVftable;
+    ext_006A6166(&menu1);
+    menu6.vftable = kCMenuVftable;
+    ext_006A6166(&menu6);
+    menu2.vftable = kCMenuVftable;
+    ext_006A6166(&menu2);
+    menu3.vftable = kCMenuVftable;
+    ext_006A6166(&menu3);
+    menu4.vftable = kCMenuVftable;
+    ext_006A6166(&menu4);
+    menu5.vftable = kCMenuVftable;
+    ext_006A6166(&menu5);
+    menu0.vftable = kCMenuVftable;
+    ext_006A6166(&menu0);
+}
+} // namespace lift_0043A100
