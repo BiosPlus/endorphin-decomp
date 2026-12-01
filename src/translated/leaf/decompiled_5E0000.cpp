@@ -5271,3 +5271,86 @@ extern void* __thiscall fn_005E1B20(void* self, float arg0) {
     return ext_00493EE0(base + 0x258);
 }
 } // namespace lift_005E1B20
+
+// [0x005E1F70]
+namespace lift_005E1F70 {
+// @name Unknown::setTransformFromParam_005E1F70
+// @class Unknown
+// @summary Computes a relative orthonormalized transform from a parameter and updates Euler matrices on self.
+// @field Unknown +0x04 void* subObject_0x04
+// @field Unknown +0x17C void* field_0x17C
+// @field Unknown +0x180 void* field_0x180
+
+extern uint32_t mem_00B40640;
+extern uint32_t mem_00B40644;
+
+extern void* __thiscall ext_006619D0(void* self, const void* src);
+extern void __thiscall ext_0067E600(void* self, const void* p);
+extern float* __thiscall ext_004875A0(const float* self, float* out, const float* rhs);
+extern void __thiscall ext_0067E820(float* self, const float* rhs);
+extern void __thiscall ext_0067E880(void* self);
+extern void __thiscall ext_0067DAD0(const float* self, float* out);
+extern void __thiscall ext_00694B60(const float* mat, int order, float* out);
+extern void __thiscall ext_0058A8A0(void* self, const float* angles);
+extern int32_t __cdecl ext_00594000(void);
+extern void* __thiscall ext_00493EE0(void* ecx);
+
+void __thiscall fn_005E1F70(void* self, const void* param) {
+    ext_006619D0(reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00B40640)),
+                 reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00B40644)));
+
+    float matA[16] = {
+        1.0f, 0.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f, 0.0f,
+        0.0f, 0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 0.0f, 1.0f
+    };
+    ext_0067E600(matA, param);
+
+    void* sub04 = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(self) + 0x04);
+    using Slot11Fn = const float* (__thiscall*)(void*);
+    void** vtbl04 = *reinterpret_cast<void***>(sub04);
+    const float* mat1 = reinterpret_cast<Slot11Fn>(vtbl04[0x2C / sizeof(void*)])(sub04);
+
+    void* obj17C = *reinterpret_cast<void**>(reinterpret_cast<uintptr_t>(self) + 0x17C);
+    void* sub17C = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(obj17C) + 0x04);
+    using Slot3Fn = const float* (__thiscall*)(void*, uint32_t);
+    void** vtbl17C = *reinterpret_cast<void***>(sub17C);
+    const float* mat2 = reinterpret_cast<Slot3Fn>(vtbl17C[0x0C / sizeof(void*)])(sub17C, mem_00B40640);
+
+    float matB[16];
+    float* mulRes = ext_004875A0(mat2, matB, mat1);
+    ext_0067E820(matA, mulRes);
+
+    void* obj180 = *reinterpret_cast<void**>(reinterpret_cast<uintptr_t>(self) + 0x180);
+    void* sub180 = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(obj180) + 0x04);
+    void** vtbl180 = *reinterpret_cast<void***>(sub180);
+    const float* mat3 = reinterpret_cast<Slot3Fn>(vtbl180[0x0C / sizeof(void*)])(sub180, mem_00B40640);
+
+    float matC[16];
+    std::memcpy(matC, mat3, sizeof(matC));
+    ext_0067E880(matC);
+
+    float* mulRes2 = ext_004875A0(matC, matB, matA);
+    std::memcpy(matA, mulRes2, sizeof(matA));
+
+    matB[0] = 1.0f;
+    matB[1] = 0.0f;
+    matB[2] = 0.0f;
+    matB[3] = 0.0f;
+    matB[4] = 1.0f;
+    matB[5] = 0.0f;
+    matB[6] = 0.0f;
+    matB[7] = 0.0f;
+    matB[8] = 1.0f;
+
+    ext_0067DAD0(matA, matB);
+
+    float eulerAngles[3];
+    ext_00694B60(matB, 0, eulerAngles);
+    ext_0058A8A0(self, eulerAngles);
+
+    int32_t obj = ext_00594000();
+    ext_00493EE0(reinterpret_cast<void*>(static_cast<uintptr_t>(obj) + 0x258));
+}
+} // namespace lift_005E1F70
