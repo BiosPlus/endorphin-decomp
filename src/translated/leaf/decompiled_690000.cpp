@@ -8180,3 +8180,348 @@ void fn_00693820(const float* a, float* out, void* s) {
     out[2] = static_cast<float>(static_cast<double>(G) * R[2]);
 }
 } // namespace lift_00693820
+
+// [0x00694520]
+namespace lift_00694520 {
+// Known callee 0x006940C0: Quat4f::toAxisAngle (Converts a unit-ish quaternion (w,x,y,z) to axis-angle: angle = 2*acos(w), axis = xyz/sin(half-angle), or (1,0,0) when the sine is below 1e-6; normalizes first when w > 1.)
+// Callee pops its two stack args (ret 8); self is passed in ecx.
+extern void ext_006940C0(float* self, float* axis, float* angle);
+// Known callee 0x00693820: unwrapRotationVector_00693820 (rotation vector from a, unwrapped against the state history.)
+// Callee pops its three stack args (ret 0xC).
+extern void ext_00693820(const float* a, float* out, void* s);
+// Known callee 0x0067B7F0: fallback-axis / normalize helper. self in ecx, one float arg left on the stack
+// by the callee (not popped), returns a pointer in eax.
+extern void* ext_0067B7F0(void* self, float len);
+// Known callee 0x00575350: Quat::setAxisAngle (Sets a quaternion (w, x, y, z) from an axis vector and rotation angle in radians.)
+// self in ecx; stack args axis, angle (ret 8).
+extern void ext_00575350(void* self, const float* axis, float angle);
+// Note: the original calls thunk_MSVCR80__CIsqrt (0x006A7250), an IAT forwarder to CRT sqrt.
+// It is replaced here with std::sqrt on the modeled x87 stack.
+
+namespace {
+inline float ld_f(const uint8_t* p) { float f; std::memcpy(&f, p, 4); return f; }
+inline void  st_f(uint8_t* p, float f) { std::memcpy(p, &f, 4); }
+inline uint32_t ld_u(const uint8_t* p) { uint32_t u; std::memcpy(&u, p, 4); return u; }
+inline void  st_u(uint8_t* p, uint32_t u) { std::memcpy(p, &u, 4); }
+inline float* ptr_f(uint32_t v) { return reinterpret_cast<float*>(static_cast<uintptr_t>(v)); }
+}  // namespace
+
+// @name Quat::blendAxisAngleUnwrapped
+// @class Quat
+// @summary Blends two quaternions a1 and a2 in axis-angle space with weight a3 (t): each is converted to axis-angle, each rotation vector is unwrapped against its stored history (0x693820), the blend (1-t)*r1 + t*r2 is taken, and this quaternion is set from its norm and direction via Quat::setAxisAngle.
+// (Transcribed instruction-by-instruction: a byte-addressed frame `fr` with a tracked esp `sp`
+//  (entry esp = 0x60; [esp+X] = fr[sp+X]); the x87 stack is modeled as st[8] with `top`.
+//  Stack args: a1 (0x64), a2 (0x68), a3 float t (0x6C), a4 (0x70), a5 (0x74).)
+void fn_00694520(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5) {
+    alignas(8) uint8_t fr[0x80] = {};
+    int sp = 0x60;                       // entry esp
+    st_u(fr + 0x64, a1);
+    st_u(fr + 0x68, a2);
+    st_u(fr + 0x6C, a3);
+    st_u(fr + 0x70, a4);
+    st_u(fr + 0x74, a5);
+
+    double st[8] = {};
+    int top = 0;
+    auto S = [&](int off) -> uint8_t* { return fr + sp + off; };
+    auto fpush = [&](double v) { top = (top + 7) & 7; st[top] = v; };
+    auto fpop = [&] { top = (top + 1) & 7; };
+    auto ST = [&](int i) -> double& { return st[(top + i) & 7]; };
+    auto fxch = [&](int i) { double t = ST(0); ST(0) = ST(i); ST(i) = t; };
+
+    uint32_t ecx = 0, edx = 0, eax = 0;
+    int ecx_i = 0, edx_i = 0, eax_i = 0;
+    void* esi = self;
+
+    // 694520: sub esp,0x40
+    sp -= 0x40;
+    // 694523: fldz
+    fpush(0.0);
+    // 694525: push esi            (caller's esi is not modeled)
+    sp -= 4;
+    // 694526: fst dword [esp+0x10]
+    st_f(S(0x10), (float)ST(0));
+    // 69452A: mov esi,ecx
+    esi = self;
+    // 69452C: fst dword [esp+0xc]
+    st_f(S(0x0C), (float)ST(0));
+    // 694530: lea eax,[esp+0x48]          -> &a1 slot
+    eax_i = sp + 0x48;
+    // 694534: fst dword [esp+0x8]
+    st_f(S(0x08), (float)ST(0));
+    // 694538: push eax                    (pointer, consumed by callee below)
+    sp -= 4;
+    // 694539: fst dword [esp+0x20]
+    st_f(S(0x20), (float)ST(0));
+    // 69453D: lea ecx,[esp+0xc]           -> axis slot
+    ecx_i = sp + 0x0C;
+    // 694541: fst dword [esp+0x1c]
+    st_f(S(0x1C), (float)ST(0));
+    // 694545: push ecx                    (pointer)
+    sp -= 4;
+    // 694546: mov ecx,[esp+0x50]          -> a1 (quaternion pointer)
+    ecx = ld_u(S(0x50));
+    // 69454A: fstp dword [esp+0x1c]
+    st_f(S(0x1C), (float)ST(0));
+    fpop();
+    // 69454E: fld dword [esp+0x58]        -> a3 (t)
+    fpush(ld_f(S(0x58)));
+    // 694552: fld1
+    fpush(1.0);
+    // 694554: fsubrp st(1), st            -> ST1 = ST0 - ST1 = 1 - t
+    ST(1) = ST(0) - ST(1);
+    fpop();
+    // 694556: fstp dword [esp+0xc]        -> (1 - t)
+    st_f(S(0x0C), (float)ST(0));
+    fpop();
+    // 69455A: call sub_006940C0           (self=ecx=a1, axis=slot, angle=&a1 slot; ret 8)
+    ext_006940C0(ptr_f(ecx), reinterpret_cast<float*>(fr + ecx_i), reinterpret_cast<float*>(fr + eax_i));
+    sp += 8;
+    // 69455F: mov ecx,[esp+0x4c]          -> a2
+    ecx = ld_u(S(0x4C));
+    // 694563: lea edx,[esp+0x4c]          -> &a2 slot
+    edx_i = sp + 0x4C;
+    // 694567: push edx
+    sp -= 4;
+    // 694568: lea eax,[esp+0x18]          -> out slot
+    eax_i = sp + 0x18;
+    // 69456C: push eax
+    sp -= 4;
+    // 69456D: call sub_006940C0           (self=ecx=a2, axis=eax slot, angle=&a2 slot; ret 8)
+    ext_006940C0(ptr_f(ecx), reinterpret_cast<float*>(fr + eax_i), reinterpret_cast<float*>(fr + edx_i));
+    sp += 8;
+    // 694572: fld dword [esp+0x8]         -> axis1.x
+    fpush(ld_f(S(0x08)));
+    // 694576: fld dword [esp+0x48]        -> angle1
+    fpush(ld_f(S(0x48)));
+    // 69457A: mov ecx,[esp+0x54]          -> a4
+    ecx = ld_u(S(0x54));
+    // 69457E: fld st(0)
+    fpush(ST(0));
+    // 694580: push ecx                    (a4 stored in the slot as s for 0x693820)
+    sp -= 4;
+    st_u(S(0), ecx);
+    // 694581: fmulp st(2), st             -> ST2 = ST2 * ST0; pop
+    ST(2) = ST(2) * ST(0);
+    fpop();
+    // 694583: lea edx,[esp+0xc]           -> axis1 out
+    edx_i = sp + 0x0C;
+    // 694587: fxch st(1)
+    fxch(1);
+    // 694589: push edx
+    sp -= 4;
+    // 69458A: lea eax,[esp+0x34]          -> vector a (0x48)
+    eax_i = sp + 0x34;
+    // 69458E: fstp dword [esp+0x34]
+    st_f(S(0x34), (float)ST(0));
+    fpop();
+    // 694592: push eax
+    sp -= 4;
+    // 694593: fld dword [esp+0x18]        -> axis1.y
+    fpush(ld_f(S(0x18)));
+    // 694597: mov ecx,esi                 (ecx is reloaded before use; not needed)
+    // 694599: fmul st, st(1)
+    ST(0) = ST(0) * ST(1);
+    // 69459B: fstp dword [esp+0x3c]
+    st_f(S(0x3C), (float)ST(0));
+    fpop();
+    // 69459F: fmul dword [esp+0x1c]       -> * axis1.z
+    ST(0) = ST(0) * (double)ld_f(S(0x1C));
+    // 6945A3: fstp dword [esp+0x40]
+    st_f(S(0x40), (float)ST(0));
+    fpop();
+    // 6945A7: fld dword [esp+0x20]        -> axis2.x
+    fpush(ld_f(S(0x20)));
+    // 6945AB: fld dword [esp+0x58]        -> angle2
+    fpush(ld_f(S(0x58)));
+    // 6945AF: fld st(0)
+    fpush(ST(0));
+    // 6945B1: fmulp st(2), st
+    ST(2) = ST(2) * ST(0);
+    fpop();
+    // 6945B3: fxch st(1)
+    fxch(1);
+    // 6945B5: fstp dword [esp+0x44]
+    st_f(S(0x44), (float)ST(0));
+    fpop();
+    // 6945B9: fld dword [esp+0x24]        -> axis2.y
+    fpush(ld_f(S(0x24)));
+    // 6945BD: fmul st, st(1)
+    ST(0) = ST(0) * ST(1);
+    // 6945BF: fstp dword [esp+0x48]
+    st_f(S(0x48), (float)ST(0));
+    fpop();
+    // 6945C3: fmul dword [esp+0x28]       -> * axis2.z
+    ST(0) = ST(0) * (double)ld_f(S(0x28));
+    // 6945C7: fstp dword [esp+0x4c]
+    st_f(S(0x4C), (float)ST(0));
+    fpop();
+    // 6945CB: fldz
+    fpush(0.0);
+    // 6945CD: fst dword [esp+0x1c]
+    st_f(S(0x1C), (float)ST(0));
+    // 6945D1: fst dword [esp+0x18]
+    st_f(S(0x18), (float)ST(0));
+    // 6945D5: fst dword [esp+0x14]
+    st_f(S(0x14), (float)ST(0));
+    // 6945D9: fst dword [esp+0x28]
+    st_f(S(0x28), (float)ST(0));
+    // 6945DD: fst dword [esp+0x24]
+    st_f(S(0x24), (float)ST(0));
+    // 6945E1: fstp dword [esp+0x20]
+    st_f(S(0x20), (float)ST(0));
+    fpop();
+    // 6945E5: call sub_00693820           (a=vector at 0x48, out=0x24, s=a4; ret 0xC)
+    ext_00693820(reinterpret_cast<const float*>(fr + eax_i), reinterpret_cast<float*>(fr + edx_i), ptr_f(a4));
+    sp += 12;
+    // 6945EA: mov ecx,[esp+0x58]          -> a5
+    ecx = ld_u(S(0x58));
+    // 6945EE: push ecx                    (a5 stored as s)
+    sp -= 4;
+    st_u(S(0), ecx);
+    // 6945EF: lea edx,[esp+0x18]          -> out2 (0x30)
+    edx_i = sp + 0x18;
+    // 6945F3: push edx
+    sp -= 4;
+    // 6945F4: lea eax,[esp+0x40]          -> vector b (0x54)
+    eax_i = sp + 0x40;
+    // 6945F8: push eax
+    sp -= 4;
+    // 6945F9: mov ecx,esi
+    // 6945FB: call sub_00693820           (a=b, out=out2, s=a5; ret 0xC)
+    ext_00693820(reinterpret_cast<const float*>(fr + eax_i), reinterpret_cast<float*>(fr + edx_i), ptr_f(a5));
+    sp += 12;
+    // 694600: fld dword [esp+0x14]        -> out2.x
+    fpush(ld_f(S(0x14)));
+    // 694604: fld dword [esp+0x50]        -> a3 (t)
+    fpush(ld_f(S(0x50)));
+    // 694608: fld st(0)
+    fpush(ST(0));
+    // 69460A: fmulp st(2), st
+    ST(2) = ST(2) * ST(0);
+    fpop();
+    // 69460C: fxch st(1)
+    fxch(1);
+    // 69460E: fstp dword [esp+0x2c]
+    st_f(S(0x2C), (float)ST(0));
+    fpop();
+    // 694612: fld dword [esp+0x18]        -> out2.y
+    fpush(ld_f(S(0x18)));
+    // 694616: fmul st, st(1)
+    ST(0) = ST(0) * ST(1);
+    // 694618: fstp dword [esp+0x30]
+    st_f(S(0x30), (float)ST(0));
+    fpop();
+    // 69461C: fmul dword [esp+0x1c]       -> * out2.z
+    ST(0) = ST(0) * (double)ld_f(S(0x1C));
+    // 694620: fstp dword [esp+0x34]
+    st_f(S(0x34), (float)ST(0));
+    fpop();
+    // 694624: fld dword [esp+0x8]         -> out1.x
+    fpush(ld_f(S(0x08)));
+    // 694628: fld dword [esp+0x4]         -> (1 - t)
+    fpush(ld_f(S(0x04)));
+    // 69462C: fld st(0)
+    fpush(ST(0));
+    // 69462E: fmulp st(2), st
+    ST(2) = ST(2) * ST(0);
+    fpop();
+    // 694630: fxch st(1)
+    fxch(1);
+    // 694632: fstp dword [esp+0x14]
+    st_f(S(0x14), (float)ST(0));
+    fpop();
+    // 694636: fld dword [esp+0xc]         -> out1.y
+    fpush(ld_f(S(0x0C)));
+    // 69463A: fmul st, st(1)
+    ST(0) = ST(0) * ST(1);
+    // 69463C: fstp dword [esp+0x18]
+    st_f(S(0x18), (float)ST(0));
+    fpop();
+    // 694640: fmul dword [esp+0x10]       -> * out1.z
+    ST(0) = ST(0) * (double)ld_f(S(0x10));
+    // 694644: fstp dword [esp+0x1c]
+    st_f(S(0x1C), (float)ST(0));
+    fpop();
+    // 694648: fld dword [esp+0x14]        -> (1-t)*out1.x
+    fpush(ld_f(S(0x14)));
+    // 69464C: fadd dword [esp+0x2c]       -> + t*out2.x
+    ST(0) = ST(0) + (double)ld_f(S(0x2C));
+    // 694650: fstp dword [esp+0x20]
+    st_f(S(0x20), (float)ST(0));
+    fpop();
+    // 694654: fld dword [esp+0x18]        -> (1-t)*out1.y
+    fpush(ld_f(S(0x18)));
+    // 694658: fadd dword [esp+0x30]       -> + t*out2.y
+    ST(0) = ST(0) + (double)ld_f(S(0x30));
+    // 69465C: fstp dword [esp+0x24]
+    st_f(S(0x24), (float)ST(0));
+    fpop();
+    // 694660: fld dword [esp+0x1c]        -> (1-t)*out1.z
+    fpush(ld_f(S(0x1C)));
+    // 694664: fadd dword [esp+0x34]       -> + t*out2.z
+    ST(0) = ST(0) + (double)ld_f(S(0x34));
+    // 694668: fstp dword [esp+0x28]
+    st_f(S(0x28), (float)ST(0));
+    fpop();
+    // 69466C: fld dword [esp+0x24]        -> R.y
+    fpush(ld_f(S(0x24)));
+    // 694670: fld dword [esp+0x20]        -> R.x
+    fpush(ld_f(S(0x20)));
+    // 694674: fld dword [esp+0x28]        -> R.z
+    fpush(ld_f(S(0x28)));
+    // 694678: fld st(2)                   -> copy of R.y
+    fpush(ST(2));
+    // 69467A: fmulp st(3), st             -> ST3 = R.y * R.y; pop
+    ST(3) = ST(3) * ST(0);
+    fpop();
+    // 69467C: fld st(1)                   -> copy of R.x
+    fpush(ST(1));
+    // 69467E: fmulp st(2), st             -> ST2 = R.x * R.x; pop
+    ST(2) = ST(2) * ST(0);
+    fpop();
+    // 694680: fxch st(2)
+    fxch(2);
+    // 694682: faddp st(1), st
+    ST(1) = ST(1) + ST(0);
+    fpop();
+    // 694684: fld st(1)                   -> copy of R.z
+    fpush(ST(1));
+    // 694686: fmulp st(2), st             -> ST2 = R.z * R.z; pop
+    ST(2) = ST(2) * ST(0);
+    fpop();
+    // 694688: faddp st(1), st             -> |R|^2
+    ST(1) = ST(1) + ST(0);
+    fpop();
+    // 69468A: call thunk_MSVCR80__CIsqrt  -> ST0 = sqrt(ST0)
+    ST(0) = std::sqrt(ST(0));
+    // 69468F: fstp dword [esp+0x50]       -> |R| overwrites the a3 slot
+    st_f(S(0x50), (float)ST(0));
+    fpop();
+    // 694693: fld dword [esp+0x50]        -> |R|
+    fpush(ld_f(S(0x50)));
+    // 694697: push ecx                    (placeholder, overwritten next)
+    sp -= 4;
+    // 694698: lea ecx,[esp+0x24]          -> R (vector at 0x3C)
+    ecx_i = sp + 0x24;
+    // 69469C: fstp dword [esp]            -> |R| as stack arg
+    st_f(S(0), (float)ST(0));
+    fpop();
+    // 69469F: call sub_0067B7F0           (self=ecx=&R, arg |R| left on stack; returns eax)
+    void* ret_eax = ext_0067B7F0(fr + ecx_i, ld_f(S(0)));
+    // 6946A4: push eax                    (axis pointer)
+    sp -= 4;
+    // 6946A5: mov ecx,esi
+    // 6946A7: call sub_00575350           (self=esi, axis=eax, angle=|R| at [esp+4]; ret 8)
+    ext_00575350(esi, static_cast<const float*>(ret_eax), ld_f(S(4)));
+    sp += 8;
+    // 6946AC: pop esi
+    sp += 4;
+    // 6946AD: add esp,0x40
+    sp += 0x40;
+    // 6946B0: ret 0x14                    (sp == entry esp here)
+    (void)eax;
+    (void)edx;
+    (void)ecx;
+}
+} // namespace lift_00694520
