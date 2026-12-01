@@ -5983,3 +5983,81 @@ bool fn_006C5600(void* self, uint32_t arg1, uint8_t arg2, uint8_t arg3) {
     return true;
 }
 } // namespace lift_006C5600
+
+// [0x006C7DB0] sub_006C7DB0 (1008 bytes)
+namespace lift_006C7DB0 {
+// Known callee 0x006C3C10: vec3dCross (Computes the 3D cross product of two double-precision vectors: out = a x b.)
+extern void ext_006C3C10(uint32_t out_ptr, uint32_t a_ptr, uint32_t b_ptr);
+// Known callee 0x006A73BA: thunk_MSVCR80__CIasin (IAT jump thunk forwarding to MSVCR80!_CIasin.)
+// Not referenced: the x87-convention thunk is replaced by std::asin (same CRT function).
+extern void ext_006A73BA();
+extern uint32_t mem_0092A278;
+extern double mem_0092A270;
+extern double mem_00993800;
+extern double mem_009937F8;
+extern double mem_009937F0;
+extern double mem_009937E8;
+
+// @name matrixToEulerAnglesDeg
+// @summary Extracts Euler angles (degrees) from the 3x3 block of a row-major 4x4 double matrix: rows 0-2 are orthonormalized, and the angles come from atan2/asin with gimbal-lock handling.
+void fn_006C7DB0(void* out_raw, const void* mat_raw) {
+    double* out = static_cast<double*>(out_raw);
+    const double* m = static_cast<const double*>(mat_raw);
+
+    // Rows 0..2 of the 4x4 matrix (row stride = 4 doubles); the 4th row is never read by the math.
+    double v0[3] = {m[0], m[1], m[2]};
+    double v1[3] = {m[4], m[5], m[6]};
+    double v2[3] = {m[8], m[9], m[10]};
+
+    double cross[3];
+    ext_006C3C10(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(cross)),
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(v0)),
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(v1)));
+
+    const double zero = static_cast<double>(mem_0092A278);
+    const double one = mem_0092A270;
+
+    // Sign of det(v0, v1, v2) = (v0 x v1) . v2; a negative determinant flips the normalization lengths.
+    const double dot = (cross[2] * v2[2] + cross[1] * v2[1]) + cross[0] * v2[0];
+    const double sgn = (!(dot >= zero)) ? -1.0 : 1.0;
+
+    const double len0 = sgn * std::sqrt((v0[0] * v0[0] + v0[1] * v0[1]) + v0[2] * v0[2]);
+    const double len1 = sgn * std::sqrt((v1[0] * v1[0] + v1[1] * v1[1]) + v1[2] * v1[2]);
+    const double len2 = sgn * std::sqrt((v2[0] * v2[0] + v2[1] * v2[1]) + v2[2] * v2[2]);
+
+    const double s = one / len0;
+    const double t = one / len1;
+    const double u = one / len2;
+
+    const double a0 = v0[0] * s;
+    const double a1 = v0[1] * s;
+    const double a2 = v0[2] * s;
+    const double b0 = v1[0] * t;
+    const double b1 = v1[1] * t;
+    const double b2 = v1[2] * t;
+    const double c0 = v2[0] * u;
+    const double c1 = v2[1] * u;
+    const double c2 = u * v2[2];
+
+    const double k_hi = mem_00993800;      //  0.999999
+    const double k_lo = mem_009937F0;      // -0.999999
+    const double rad2deg = mem_009937F8;   //  57.29577951308232
+    const double neg_rad2deg = mem_009937E8;
+
+    if (!(a2 < k_hi)) {
+        // Gimbal lock at a2 ~= +1.
+        out[0] = std::atan2(-c1, -c0) * rad2deg;
+        out[1] = -90.0;
+        out[2] = 0.0;
+    } else if (!(a2 > k_lo)) {
+        // Gimbal lock at a2 ~= -1.
+        out[0] = std::atan2(b0, b1) * rad2deg;
+        out[1] = 90.0;
+        out[2] = 0.0;
+    } else {
+        out[0] = std::atan2(b2, c2) * rad2deg;
+        out[1] = std::asin(a2) * neg_rad2deg;
+        out[2] = std::atan2(a1, a0) * rad2deg;
+    }
+}
+} // namespace lift_006C7DB0
