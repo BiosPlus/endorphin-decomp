@@ -8453,3 +8453,71 @@ void fn_004923A0(const void* value) {
 }
 } // namespace lift_004923A0
 } // namespace lift_004923A0
+
+// [0x0049E580] sub_0049E580 (383 bytes)
+namespace lift_0049E580 {
+// Callees
+uint32_t ext_0065E350(void* self, uint32_t arg0);
+void ext_00497320(void* self, uint32_t arg0, uint8_t arg1);
+void ext_00682D40(void* self, uint32_t arg0, uint8_t arg1);
+extern void* mem_00925134; // MSVCR80 _invalid_parameter_noinfo IAT slot (debug iterator checks)
+
+// Read a 32-bit pointer-sized slot at base+off as an address value.
+static inline uintptr_t ptr_at(const void* base, ptrdiff_t off) {
+    return static_cast<uintptr_t>(lift_field<uint32_t>(base, off));
+}
+
+static inline void* as_ptr(uintptr_t addr) {
+    return reinterpret_cast<void*>(addr);
+}
+
+// @name Unknown::walkAndRegisterAll_0049E580
+// @class Unknown
+// @summary Lazily registers this object's index when flag is 0 or the index is unset, recurses into one intrusive list, forwards to two more lists, then calls ext_00682D40 on each vector element.
+// @field Unknown +0x0C8 void* field_0xc8 (list holder pointer; sentinel is the holder node itself)
+// @field Unknown +0x0D4 void* field_0xd4 (list holder pointer; sentinel is the holder node itself)
+// @field Unknown +0x0E0 void* field_0xe0 (list holder pointer; sentinel is the holder node itself)
+// @field Unknown +0x120 void* field_0x120 (vector begin)
+// @field Unknown +0x124 void* field_0x124 (vector end)
+// @field Unknown +0x134 int32_t field_0x134 (registered index; -1 means unregistered)
+void fn_0049E580(void* self, uint32_t arg0, uint8_t flag) {
+    (void)&mem_00925134; // iterator-debug invalid_parameter checks are no-ops in the release path; omitted
+
+    // Register this object's index when forced (flag != 0 means only when unset).
+    if (flag == 0 || static_cast<int32_t>(ptr_at(self, 0x134)) == -1) {
+        uint32_t ctx = (self != nullptr)
+            ? static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self) + 0x14)
+            : 0u;
+        uint32_t idx = ext_0065E350(as_ptr(arg0), ctx);
+        lift_field<uint32_t>(self, 0x134) = idx;
+    }
+
+    // List 1: recurse into each element's payload (+8).
+    uintptr_t holderA = ptr_at(self, 0xE0);
+    for (uintptr_t node = ptr_at(as_ptr(holderA), 0); node != holderA;
+         node = ptr_at(as_ptr(node), 0)) {
+        fn_0049E580(as_ptr(node + 8), arg0, flag);
+    }
+
+    // List 2: forward to ext_00497320 for each element's payload (+8).
+    uintptr_t holderB = ptr_at(self, 0xC8);
+    for (uintptr_t node = ptr_at(as_ptr(holderB), 0); node != holderB;
+         node = ptr_at(as_ptr(node), 0)) {
+        ext_00497320(as_ptr(node + 8), arg0, flag);
+    }
+
+    // List 3: same as list 2, different holder.
+    uintptr_t holderC = ptr_at(self, 0xD4);
+    for (uintptr_t node = ptr_at(as_ptr(holderC), 0); node != holderC;
+         node = ptr_at(as_ptr(node), 0)) {
+        ext_00497320(as_ptr(node + 8), arg0, flag);
+    }
+
+    // Vector: each stored 32-bit pointer is forwarded to ext_00682D40 as `this`.
+    uintptr_t end = ptr_at(self, 0x124);
+    for (uintptr_t it = ptr_at(self, 0x120); it != end; it += 4) {
+        uintptr_t elem = ptr_at(as_ptr(it), 0);
+        ext_00682D40(as_ptr(elem), arg0, flag);
+    }
+}
+} // namespace lift_0049E580
