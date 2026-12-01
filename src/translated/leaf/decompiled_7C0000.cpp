@@ -6962,3 +6962,112 @@ void fn_007C22B0(void* self) {
     } while (lookahead < 0x106u && lift_field<uint32_t>(lift_field<void*>(self, 0x00), 0x04) != 0);
 }
 } // namespace lift_007C22B0
+
+// [0x007CE5E0]
+namespace lift_007CE5E0 {
+// @name Unknown::fillFrameRows_007CE5E0
+// @class Unknown
+// @summary Seeds three row-table slots with 1.0, writes per-axis float differences of two float[3] vectors into the row table and an index-addressed float table, and optionally fills a second column set from c-d differences.
+// @field Unknown +0x00 uint8_t* row_table
+// @field Unknown +0x04 int32_t row
+// @field Unknown +0x28 float* col_a_table
+// @field Unknown +0x2c int32_t col_a_index
+// @field Unknown +0x34 float* col_b_table
+// @field Unknown +0x38 int32_t col_b_index
+// @field Unknown +0x40 float* col_c_table
+// @field Unknown +0x44 int32_t col_c_index
+
+extern const float mem_0093F7B8;     // -1.0f
+extern const double mem_00993830;    // -1.0 (double)
+extern const uint32_t mem_0093C1A8;  // 0xFF7FFFFF (-FLT_MAX)
+extern const uint32_t mem_0099D148;  // 0x7F7FFFFF (+FLT_MAX)
+
+void ext_007CE490(int32_t row, void* self, const void* src);  // Unknown::fillStridedTables_007CE490
+
+void fn_007CE5E0(void* self,
+                 [[maybe_unused]] int32_t arg_08,
+                 [[maybe_unused]] int32_t arg_0c,
+                 [[maybe_unused]] int32_t arg_10,
+                 [[maybe_unused]] int32_t arg_14,
+                 [[maybe_unused]] int32_t arg_18,
+                 [[maybe_unused]] int32_t arg_1c,
+                 [[maybe_unused]] int32_t arg_20,
+                 const void* src,
+                 [[maybe_unused]] int32_t arg_28,
+                 const float* a,
+                 const float* d,
+                 const float* b,
+                 const float* c,
+                 int32_t flag)
+{
+    ext_007CE490(0, self, src);
+    ext_007CE490(1, self, src);
+    ext_007CE490(2, self, src);
+
+    uint8_t* base = lift_field<uint8_t*>(self, 0x00);
+    const int32_t row = lift_field<int32_t>(self, 0x04);
+    uint8_t* P = base + (static_cast<uint32_t>(row) << 6);  // row slot, 64-byte stride
+
+    const float neg1 = static_cast<float>(mem_00993830);
+    const float negFltMax = std::bit_cast<float>(mem_0093C1A8);
+    const float fltMax = std::bit_cast<float>(mem_0099D148);
+
+    // Unit marks at row+0x00, +0x44, +0x88.
+    lift_field<float>(P, 0x00) = 1.0f;
+    lift_field<float>(P, 0x44) = 1.0f;
+    lift_field<float>(P, 0x88) = 1.0f;
+
+    // Per-axis differences b - a.
+    const float dx = b[0] - a[0];
+    const float dy = b[1] - a[1];
+    const float dz = b[2] - a[2];
+    lift_field<float>(P, 0x10) = 0.0f;
+    lift_field<float>(P, 0x14) = dz;
+    lift_field<float>(P, 0x18) = -dy;
+    lift_field<float>(P, 0x50) = -dz;
+    lift_field<float>(P, 0x54) = 0.0f;
+    lift_field<float>(P, 0x58) = dx;
+    lift_field<float>(P, 0x90) = dy;
+    lift_field<float>(P, 0x94) = -dx;
+    lift_field<float>(P, 0x98) = 0.0f;
+
+    // Index-addressed table A: b - c at k, k+1, k+2.
+    float* colA = lift_field<float*>(self, 0x28);
+    const int32_t kA = lift_field<int32_t>(self, 0x2c);
+    colA[kA + 0] = b[0] - c[0];
+    colA[kA + 1] = b[1] - c[1];
+    colA[kA + 2] = b[2] - c[2];
+
+    if (flag != 0) {
+        lift_field<float>(P, 0x20) = mem_0093F7B8;
+        lift_field<float>(P, 0x64) = mem_0093F7B8;
+        lift_field<float>(P, 0xa8) = mem_0093F7B8;
+
+        // c - d differences.
+        const float fx = c[0] - d[0];
+        const float fy = c[1] - d[1];
+        const float fz = c[2] - d[2];
+        lift_field<float>(P, 0x30) = 0.0f;
+        lift_field<float>(P, 0x34) = fz * neg1;
+        lift_field<float>(P, 0x38) = fy;
+        lift_field<float>(P, 0x70) = fz;
+        lift_field<float>(P, 0x74) = 0.0f;
+        lift_field<float>(P, 0x78) = fx * neg1;
+        lift_field<float>(P, 0xb0) = fy * neg1;
+        lift_field<float>(P, 0xb4) = fx;
+        lift_field<float>(P, 0xb8) = 0.0f;
+    }
+
+    // Tail: table B and table C seeded with -FLT_MAX / +FLT_MAX at index and index+1/+2.
+    const int32_t m = lift_field<int32_t>(self, 0x38);
+    const int32_t n = lift_field<int32_t>(self, 0x44);
+    float* colB = lift_field<float*>(self, 0x34);
+    float* colC = lift_field<float*>(self, 0x40);
+    colB[m + 0] = negFltMax;
+    colC[n + 0] = fltMax;
+    colB[m + 1] = negFltMax;
+    colC[n + 1] = fltMax;
+    colB[m + 2] = negFltMax;
+    colC[n + 2] = fltMax;
+}
+} // namespace lift_007CE5E0

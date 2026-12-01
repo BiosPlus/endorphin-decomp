@@ -204,6 +204,7 @@ struct Unknown_Fields {
     // +0x0   float* field_0x00 (pointer to the float value to read)  (evidence: 0x0066F010, 0x0066F0C0, 0x0066F170, 0x00670880) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    record  (evidence: 0x0080C7E0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint8_t                  records  (evidence: 0x008635C0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint8_t*                 row_table  (evidence: 0x007CE5E0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 selector  (evidence: 0x007155B0, 0x0071A790) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    self  (evidence: 0x00493EE0, 0x0067C940, 0x00700FA0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void* field_0x00 (pointer to the sorted vector object; read as* self)  (evidence: 0x005DDDE0) // CONFLICT: multiple definitions at +0x0
@@ -563,6 +564,7 @@ struct Unknown_Fields {
     // +0x4   uint32_t                 remaining  (evidence: 0x007C23C0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t                  requestStopEnabled  (evidence: 0x00468630) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    resolvedB  (evidence: 0x0050F7B0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   int32_t                  row  (evidence: 0x007CE5E0) // CONFLICT: multiple definitions at +0x4
     // +0x4   int32_t                  rowBase  (evidence: 0x007CE490) // CONFLICT: multiple definitions at +0x4
     // +0x4   SearchableMap<NM::Vector4, GetNameFromAttribute<NM::Vector4>> searchMap  (evidence: 0x00678E10) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t[3]              selectionVec  (evidence: 0x004E91E0) // CONFLICT: multiple definitions at +0x4
@@ -1763,6 +1765,7 @@ struct Unknown_Fields {
     // +0x28  std::uint32_t            cachedEnd  (evidence: 0x00790EE0) // CONFLICT: multiple definitions at +0x28
     // +0x28  void* field_0x28 (opaque context passed to allocator callback)  (evidence: 0x007C1480) // CONFLICT: multiple definitions at +0x28
     // +0x28  int32_t                  capacity  (evidence: 0x006CA570) // CONFLICT: multiple definitions at +0x28
+    // +0x28  float*                   col_a_table  (evidence: 0x007CE5E0) // CONFLICT: multiple definitions at +0x28
     // +0x28  void**                   data_28  (evidence: 0x0078D6B0) // CONFLICT: multiple definitions at +0x28
     // +0x28  int32_t                  defaultCount  (evidence: 0x006D7990) // CONFLICT: multiple definitions at +0x28
     // +0x28  void*                    delegate_ptr  (evidence: 0x006275A0) // CONFLICT: multiple definitions at +0x28
@@ -1844,6 +1847,7 @@ struct Unknown_Fields {
     // +0x2C  uint32_t                 bufferCapacity  (evidence: 0x0078A660) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  uint8_t*                 childrenFirst  (evidence: 0x0063DF00) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  int32_t                  chunkCount  (evidence: 0x006CA570, 0x006CABD0) // CONFLICT: multiple definitions at +0x2C
+    // +0x2C  int32_t                  col_a_index  (evidence: 0x007CE5E0) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  void*                    ctxA  (evidence: 0x007DCED0) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  void**                   elemLast  (evidence: 0x0047B830) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  uint32_t                 elementTable  (evidence: 0x0078C8C0) // CONFLICT: multiple definitions at +0x2C
@@ -1977,6 +1981,7 @@ struct Unknown_Fields {
     // +0x34  int32_t                  array_count  (evidence: 0x006D3780) // CONFLICT: multiple definitions at +0x34
     // +0x34  uint32_t*                begin_0x34  (evidence: 0x00477EC0) // CONFLICT: multiple definitions at +0x34
     // +0x34  void*                    buf_0x34  (evidence: 0x00501DC0) // CONFLICT: multiple definitions at +0x34
+    // +0x34  float*                   col_b_table  (evidence: 0x007CE5E0) // CONFLICT: multiple definitions at +0x34
     // +0x34  void*                    criticalSection  (evidence: 0x007D5F50) // CONFLICT: multiple definitions at +0x34
     // +0x34  DynamicArray             dynArray  (evidence: 0x006D3660) // CONFLICT: multiple definitions at +0x34
     // +0x34  int32_t                  elemCount  (evidence: 0x006E90D0) // CONFLICT: multiple definitions at +0x34
@@ -2036,6 +2041,7 @@ struct Unknown_Fields {
     // +0x38  HWND                     altHwnd  (evidence: 0x006B7A30) // CONFLICT: multiple definitions at +0x38
     // +0x38  void*                    buf_0x38  (evidence: 0x00501DC0) // CONFLICT: multiple definitions at +0x38
     // +0x38  void*                    child  (evidence: 0x00673960) // CONFLICT: multiple definitions at +0x38
+    // +0x38  int32_t                  col_b_index  (evidence: 0x007CE5E0) // CONFLICT: multiple definitions at +0x38
     // +0x38  void                     container  (evidence: 0x00530290) // CONFLICT: multiple definitions at +0x38
     // +0x38  int32_t                  countA  (evidence: 0x007DCED0) // CONFLICT: multiple definitions at +0x38
     // +0x38  uint32_t                 depth  (evidence: 0x007AF240) // CONFLICT: multiple definitions at +0x38
@@ -2154,6 +2160,7 @@ struct Unknown_Fields {
     // +0x40  float field_0x40         (bulk-copied)  (evidence: 0x00506310) // CONFLICT: multiple definitions at +0x40
     // +0x40  void field_0x40 (subobject passed as this to 0x00537E50)  (evidence: 0x0053C910) // CONFLICT: multiple definitions at +0x40
     // +0x40  uint16_t                 bits_per_unit  (evidence: 0x007AF240) // CONFLICT: multiple definitions at +0x40
+    // +0x40  float*                   col_c_table  (evidence: 0x007CE5E0) // CONFLICT: multiple definitions at +0x40
     // +0x40  uint8_t                  dirty_flag  (evidence: 0x00526E40) // CONFLICT: multiple definitions at +0x40
     // +0x40  float                    elemStddev  (evidence: 0x00514E00) // CONFLICT: multiple definitions at +0x40
     // +0x40  uint32_t                 field_0x040  (evidence: 0x007EFF60, 0x007F0160) // CONFLICT: multiple definitions at +0x40
@@ -2202,6 +2209,7 @@ struct Unknown_Fields {
     // +0x44  int32_t                  cachedIndex  (evidence: 0x006CAEF0) // CONFLICT: multiple definitions at +0x44
     // +0x44  uint32_t                 cached_begin  (evidence: 0x0062B2E0) // CONFLICT: multiple definitions at +0x44
     // +0x44  MemoryChunk              chunk  (evidence: 0x007DCED0) // CONFLICT: multiple definitions at +0x44
+    // +0x44  int32_t                  col_c_index  (evidence: 0x007CE5E0) // CONFLICT: multiple definitions at +0x44
     // +0x44  int32_t                  count_n_copy2  (evidence: 0x007F4CD0) // CONFLICT: multiple definitions at +0x44
     // +0x44  void**                   elemData  (evidence: 0x006E90D0) // CONFLICT: multiple definitions at +0x44
     // +0x44  uint32_t*                entries  (evidence: 0x006D4AC0) // CONFLICT: multiple definitions at +0x44
