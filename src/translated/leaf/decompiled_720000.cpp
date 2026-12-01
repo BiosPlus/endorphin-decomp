@@ -7486,3 +7486,16 @@ extern int32_t __thiscall fn_0072FA60(void* self) {
     return result;
 }
 } // namespace lift_0072FA60
+
+// [0x00724FD0] sub_00724FD0 (16 bytes)
+namespace lift_00724FD0 {
+// Known callee 0x00724FE0: Unknown::loadFrame_00724FE0 (Loads and validates a frame object by index, caching frame 0 and resolving metadata/string state.)
+extern bool __thiscall ext_00724FE0(void* self, int32_t frameIndex);
+
+// @name Unknown::loadFrameNext_00724FD0
+// @class Unknown
+// @summary Calls loadFrame on this with frameIndex + 1 and returns its bool result.
+bool __thiscall fn_00724FD0(void* self, int32_t index) {
+    return ext_00724FE0(self, index + 1);
+}
+} // namespace lift_00724FD0
