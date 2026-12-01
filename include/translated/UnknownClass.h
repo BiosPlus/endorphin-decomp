@@ -185,6 +185,7 @@ struct UnknownClass_Fields {
     // +0x54  float                    field_0x54  (evidence: 0x0048C8A0) // CONFLICT: multiple definitions at +0x54
     // +0x54  uint32_t                 field_0x54  (evidence: 0x0078D850) // CONFLICT: multiple definitions at +0x54
     // +0x54  uint8_t[0x1C]            field_0x54  (evidence: 0x00476530) // CONFLICT: multiple definitions at +0x54
+    // +0x54  void*                    field_0x54  (evidence: 0x00467340) // CONFLICT: multiple definitions at +0x54
     // +0x54  uint8_t                  field_0x54[16]  (evidence: 0x0065DC10) // CONFLICT: multiple definitions at +0x54
     // +0x58  float                    field_0x58  (evidence: 0x0048C8A0) // CONFLICT: multiple definitions at +0x58
     // +0x58  uint32_t                 field_0x58  (evidence: 0x0078D850) // CONFLICT: multiple definitions at +0x58

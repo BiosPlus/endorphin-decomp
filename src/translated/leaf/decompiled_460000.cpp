@@ -9579,3 +9579,25 @@ void __thiscall fn_00467150(void* self) {
     ext_00466360(self);
 }
 } // namespace lift_00467150
+
+// [0x00467340] (49 bytes)
+namespace lift_00467340 {
+extern void* mem_00ACDB40;
+
+extern uint32_t __thiscall ext_0042FDD0(void* self);
+extern uint8_t __thiscall ext_004660F0(void* self, uint32_t arg);
+extern void __thiscall ext_00467150(void* self);
+extern void __thiscall ext_00667900(void* self);
+
+// @name UnknownClass::validateSaveAndWalkTrees
+// @class UnknownClass
+// @summary Forwards slot 14 on global object, validates/assigns strings, saves progress if valid, and walks nested trees at +0x54.
+// @field UnknownClass +0x54 void* field_0x54
+void __thiscall fn_00467340(void* self, uint32_t arg) {
+    ext_0042FDD0(mem_00ACDB40);
+    if (ext_004660F0(self, arg) != 0) {
+        ext_00467150(self);
+    }
+    ext_00667900(lift_field<void*>(self, 0x54));
+}
+} // namespace lift_00467340
