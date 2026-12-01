@@ -8185,3 +8185,166 @@ extern void __fastcall fn_00711220(void* self) {
     ext_006FA230(self);
 }
 } // namespace lift_00711220
+
+// [0x0071AA20] sub_0071AA20 (1360 bytes)
+namespace lift_0071AA20 {
+uint32_t* __thiscall ext_006D23B0(uint32_t* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
+void __thiscall ext_0071AF70(void* self, void* arg);
+void __cdecl ext_006D80A0(void);
+void* __thiscall ext_0071B010(void* self, uint32_t arg1);
+void* __thiscall ext_0071B040(void* self, uint32_t arg1);
+uint32_t __thiscall ext_0071B070(void* self, uint32_t arg0, uint32_t arg1);
+uint32_t __fastcall ext_00708000(void* self, const char* name);
+uint8_t __thiscall ext_0071B0B0(void* self, uint32_t arg0, uint32_t arg1);
+void __thiscall ext_0071B920(void* self, uint32_t preset_id);
+void* __thiscall ext_006B9EC0(void* self, const char* s);
+void __thiscall ext_0077FC70(void* self, double a, double b, double c, double d);
+
+extern const char mem_00AA8D10[];
+extern const char mem_00AA8D1C[];
+extern const char mem_00AA8D2C[];
+extern const char mem_00AA8D3C[];
+extern const char mem_00AA8D4C[];
+extern const char mem_00AA8D70[];
+extern const char mem_00AAC828[];
+extern const char mem_00B5D2C0[];
+extern const char mem_00AAC568[];
+extern const char mem_00AAC558[];
+extern const char mem_00AAC548[];
+
+// @name Unknown::resetDefaults_0071AA20
+// @class Unknown
+// @summary Resets camera/viewport and scene properties to their default values.
+// @field Unknown +0x0C void* field_0x0C
+// @field Unknown +0x50 uint8_t field_0x50
+// @field Unknown +0x9C uint8_t field_0x9C
+// @field Unknown +0xE8 uint8_t field_0xE8
+// @field Unknown +0xE9 uint8_t field_0xE9
+// @field Unknown +0xEA uint8_t field_0xEA
+// @field Unknown +0xF0 uint8_t field_0xF0
+// @field Unknown +0x110 uint32_t field_0x110
+// @field Unknown +0x114 uint32_t field_0x114
+
+static void setPropDouble(void* obj, const char* name, double val) {
+    void* prop = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00708000(obj, name)));
+    typedef void (__thiscall *SetDoubleFn)(void*, double);
+    (*reinterpret_cast<SetDoubleFn*>(*reinterpret_cast<uintptr_t*>(prop) + 0x80))(prop, val);
+}
+
+static void setPropVec3(void* prop, const double* vec) {
+    typedef void (__thiscall *SetVec3Fn)(void*, const double*, uint32_t, uint32_t, uint32_t);
+    (*reinterpret_cast<SetVec3Fn*>(*reinterpret_cast<uintptr_t*>(prop) + 0x8C))(prop, vec, 0, 0, 0);
+}
+
+void __thiscall fn_0071AA20(void* self) {
+    uint32_t buf[8] = {};
+    uint32_t* ptr;
+
+    ptr = ext_006D23B0(buf, 0, 0, 0, 0, 0, 0xC0490000u, 0, 0x3FF00000u);
+    ext_0071AF70(self, ptr);
+    ext_006D80A0();
+
+    ptr = ext_006D23B0(buf, 0, 0, 0, 0x3FF00000u, 0, 0, 0, 0x3FF00000u);
+    ext_0071B010(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ptr)));
+    ext_006D80A0();
+
+    ptr = ext_006D23B0(buf, 0, 0, 0, 0, 0, 0, 0, 0x3FF00000u);
+    ext_0071B040(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ptr)));
+    ext_006D80A0();
+
+    void* obj = lift_field<void*>(self, 0x0C);
+    lift_field<uint32_t>(obj, 0x1850) = 0;
+    ext_0071B070(self, 0, 0);
+
+    setPropDouble(lift_field<void*>(self, 0x0C), mem_00AA8D10, 40.0);
+    setPropDouble(lift_field<void*>(self, 0x0C), mem_00AA8D1C, 1.0);
+    setPropDouble(lift_field<void*>(self, 0x0C), mem_00AA8D2C, 1.0);
+    setPropDouble(lift_field<void*>(self, 0x0C), mem_00AA8D3C, 0.0);
+    setPropDouble(lift_field<void*>(self, 0x0C), mem_00AA8D4C, 0.0);
+
+    double zero_vec[3] = {0.0, 0.0, 0.0};
+    void* vec_prop = reinterpret_cast<void*>(static_cast<uintptr_t>(
+        ext_00708000(lift_field<void*>(self, 0x0C), mem_00AA8D70)));
+    setPropVec3(vec_prop, zero_vec);
+
+    ext_0071B0B0(self, 0, 0);
+
+    lift_field<uint8_t>(lift_field<void*>(self, 0x0C), 0x160) = 1;
+    setPropDouble(lift_field<void*>(self, 0x0C), mem_00AAC828, 1.0);
+
+    lift_field<uint8_t>(lift_field<void*>(self, 0x0C), 0x1E8) = 0;
+    lift_field<uint8_t>(lift_field<void*>(self, 0x0C), 0x270) = 1;
+    lift_field<uint32_t>(lift_field<void*>(self, 0x0C), 0x490) = 0;
+    lift_field<uint32_t>(lift_field<void*>(self, 0x0C), 0x380) = 0;
+    lift_field<double>(lift_field<void*>(self, 0x0C), 0x518) = 320.0;
+    lift_field<double>(lift_field<void*>(self, 0x0C), 0x5A0) = 200.0;
+    lift_field<double>(lift_field<void*>(self, 0x0C), 0x628) = 1.0;
+    lift_field<uint8_t>(lift_field<void*>(self, 0x0C), 0x1168) = 0;
+
+    ext_0071B920(self, 4);
+
+    lift_field<uint32_t>(lift_field<void*>(self, 0x0C), 0x408) = 2;
+    lift_field<double>(lift_field<void*>(self, 0x0C), 0xA80) = 10.0;
+    lift_field<double>(lift_field<void*>(self, 0x0C), 0xB08) = 4000.0;
+    lift_field<double>(lift_field<void*>(self, 0x0C), 0x2F8) = 35.0;
+
+    ext_006B9EC0(&lift_field<uint8_t>(self, 0x50), mem_00B5D2C0);
+    ext_006B9EC0(&lift_field<uint8_t>(self, 0x9C), mem_00B5D2C0);
+
+    lift_field<uint32_t>(lift_field<void*>(self, 0x0C), 0xF48) = 2;
+    lift_field<uint32_t>(lift_field<void*>(self, 0x0C), 0x1498) = 0;
+    lift_field<uint8_t>(lift_field<void*>(self, 0x0C), 0x15A8) = 1;
+    lift_field<double>(lift_field<void*>(self, 0x0C), 0x1520) = 0.5;
+    lift_field<uint8_t>(lift_field<void*>(self, 0x0C), 0x1278) = 0;
+    lift_field<uint8_t>(lift_field<void*>(self, 0x0C), 0x1388) = 1;
+    lift_field<uint8_t>(lift_field<void*>(self, 0x0C), 0x1410) = 1;
+    lift_field<uint8_t>(lift_field<void*>(self, 0x0C), 0x1300) = 0;
+    lift_field<double>(lift_field<void*>(self, 0x0C), 0xFD0) = 100.0;
+    lift_field<uint32_t>(lift_field<void*>(self, 0x0C), 0x1058) = 0;
+    lift_field<uint8_t>(lift_field<void*>(self, 0x0C), 0xE38) = 1;
+    lift_field<uint8_t>(lift_field<void*>(self, 0x0C), 0xEC0) = 0;
+    lift_field<uint8_t>(lift_field<void*>(self, 0x0C), 0x10E0) = 1;
+    lift_field<uint8_t>(lift_field<void*>(self, 0x0C), 0x860) = 1;
+    lift_field<uint8_t>(lift_field<void*>(self, 0x0C), 0x970) = 1;
+    lift_field<uint8_t>(lift_field<void*>(self, 0x0C), 0x7D8) = 1;
+    lift_field<uint8_t>(self, 0xE8) = 1;
+    lift_field<uint8_t>(lift_field<void*>(self, 0x0C), 0x9F8) = 0;
+    lift_field<uint8_t>(lift_field<void*>(self, 0x0C), 0x8E8) = 0;
+    lift_field<uint8_t>(lift_field<void*>(self, 0x0C), 0x1630) = 0;
+    lift_field<uint32_t>(lift_field<void*>(self, 0x0C), 0x16B8) = 1;
+
+    uint64_t val_1_333_bits = 0x3FF5555555555546ULL;
+    double val_1_333;
+    std::memcpy(&val_1_333, &val_1_333_bits, sizeof(val_1_333));
+    setPropVec3(&lift_field<uint8_t>(lift_field<void*>(self, 0x0C), 0x16C0), &val_1_333);
+
+    lift_field<uint8_t>(self, 0xE9) = 0;
+    lift_field<uint8_t>(self, 0xEA) = 0;
+    ext_0077FC70(&lift_field<uint8_t>(self, 0xF0), 0.0, 1.0, 0.0, 1.0);
+
+    lift_field<uint8_t>(lift_field<void*>(self, 0x0C), 0x6B0) = 0;
+    double vec_03[3] = {0.3, 0.3, 0.3};
+    setPropVec3(&lift_field<uint8_t>(lift_field<void*>(self, 0x0C), 0x6B8), vec_03);
+
+    lift_field<uint8_t>(lift_field<void*>(self, 0x0C), 0x18D8) = 0;
+    lift_field<uint8_t>(lift_field<void*>(self, 0x0C), 0x1B80) = 0;
+    uint64_t val_c08_bits = 0x3FE8E37DE939EADDULL;
+    double val_c08;
+    std::memcpy(&val_c08, &val_c08_bits, sizeof(val_c08));
+    lift_field<double>(lift_field<void*>(self, 0x0C), 0x1C08) = val_c08;
+
+    lift_field<uint32_t>(self, 0x110) = 0;
+    lift_field<uint32_t>(lift_field<void*>(self, 0x0C), 0x1D18) = 7;
+    lift_field<uint32_t>(self, 0x114) = 1;
+    lift_field<uint8_t>(lift_field<void*>(self, 0x0C), 0x1C90) = 0;
+    lift_field<uint8_t>(lift_field<void*>(self, 0x0C), 0x1960) = 0;
+    lift_field<uint32_t>(lift_field<void*>(self, 0x0C), 0x19E8) = 0;
+    lift_field<double>(lift_field<void*>(self, 0x0C), 0x1AF8) = 200.0;
+    lift_field<double>(lift_field<void*>(self, 0x0C), 0x1A70) = 3.5;
+    lift_field<uint8_t>(lift_field<void*>(self, 0x0C), 0x17C8) = 0;
+
+    setPropDouble(lift_field<void*>(self, 0x0C), mem_00AAC568, 100.0);
+    setPropDouble(lift_field<void*>(self, 0x0C), mem_00AAC558, 50.0);
+    setPropDouble(lift_field<void*>(self, 0x0C), mem_00AAC548, 50.0);
+}
+} // namespace lift_0071AA20
