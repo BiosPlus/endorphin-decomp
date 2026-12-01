@@ -5537,3 +5537,168 @@ uint32_t __cdecl sub_007FC020(void* arg0, uint32_t arg1, uint32_t arg2, uint32_t
     return 1;
 }
 } // namespace lift_007FC020
+
+// [0x007F8550]
+namespace lift_007F8550 {
+// @name sweepSphereMeshCollision
+// @summary Sweeps a sphere-bounded object against a triangle mesh over a timestep and returns the earliest collision.
+// @field Pair +0x00 void* body
+// @field Pair +0x04 void* meshObj
+// @field OutResult +0x00 void* pair
+// @field OutResult +0x04 float hitTime
+// @field OutResult +0x0C uint32_t hitData
+// @field MeshCtx +0x28 int32_t itemCount
+// @field MeshCtx +0x38 void* itemsBuffer
+
+
+extern void* ext_007C7000(void* self);
+extern float* ext_007DB720(void* self);
+extern float* ext_007C6F70(void* self);
+extern void ext_007C6F40(void* self, float* outPos, float* outRadius);
+extern float* ext_007C6FA0(void* self);
+extern float* ext_007C6FC0(void* self);
+extern int32_t ext_006A6DE0(double val);
+extern void* ext_006A6EC0(size_t size);
+extern void ext_006A745E(uint32_t cookie);
+extern int ext_007F82D0(void* ctx, float radius, const float* start, const float* end);
+extern float ext_007E46B0(float* vec);
+extern void ext_007D58E0(int level, void* logger, const char* msg);
+extern void ext_007F83B0(float* dst_transforms, void* node, int count, float dt);
+extern int32_t ext_007F7FF0(
+    const float* const* verts,
+    float* out_t,
+    void* obj,
+    void* unused,
+    uint8_t* items,
+    int32_t count,
+    float step_t,
+    const float* dir,
+    void* body);
+
+extern uint32_t mem_00925298;
+extern uint32_t mem_00AA7E40;
+
+static int cmp_hit_item(const void* a, const void* b) {
+    float da = *reinterpret_cast<const float*>(reinterpret_cast<const uint8_t*>(a) + 0x10);
+    float db = *reinterpret_cast<const float*>(reinterpret_cast<const uint8_t*>(b) + 0x10);
+    if (da < db) return -1;
+    if (da > db) return 1;
+    return 0;
+}
+
+static const double kAngVelScale = 2.5477705001831055;
+static const double kHalf = 0.5;
+static const double kTimeBias = 0.004999999888241291;
+
+int fn_007F8550(void* pair, float dt, void* outResult) {
+    uint32_t cookie = mem_00AA7E40;
+    void* body = *reinterpret_cast<void**>(pair);
+    ext_007C7000(body);
+    void* meshObj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pair) + 0x04);
+    uint8_t* meshCtx = reinterpret_cast<uint8_t*>(ext_007C7000(meshObj));
+
+    *reinterpret_cast<void**>(outResult) = pair;
+    *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(outResult) + 0x04) = dt;
+
+    float* localCenter = ext_007DB720(body);
+    float* mat = ext_007C6F70(body);
+
+    float p0[3];
+    p0[0] = mat[0] * localCenter[0] + mat[4] * localCenter[1] + mat[8] * localCenter[2] + mat[12];
+    p0[1] = mat[1] * localCenter[0] + mat[5] * localCenter[1] + mat[9] * localCenter[2] + mat[13];
+    p0[2] = mat[2] * localCenter[0] + mat[6] * localCenter[1] + mat[10] * localCenter[2] + mat[14];
+
+    float pos48[3];
+    float radius = 0.0f;
+    ext_007C6F40(body, pos48, &radius);
+
+    float diff[3];
+    diff[0] = pos48[0] - p0[0];
+    diff[1] = pos48[1] - p0[1];
+    diff[2] = pos48[2] - p0[2];
+    float dist = std::sqrt(diff[0] * diff[0] + diff[1] * diff[1] + diff[2] * diff[2]);
+    radius += dist;
+
+    float* vel = ext_007C6FA0(body);
+    float* angVel = ext_007C6FC0(body);
+
+    float endPos[3];
+    endPos[0] = p0[0] + vel[0] * dt;
+    endPos[1] = p0[1] + vel[1] * dt;
+    endPos[2] = p0[2] + vel[2] * dt;
+
+    int32_t maxItems = *reinterpret_cast<int32_t*>(meshCtx + 0x28);
+    (void)ext_006A6EC0;
+    std::vector<uint8_t> itemsStorage(static_cast<size_t>(maxItems) * 0x1c);
+    *reinterpret_cast<uint8_t**>(meshCtx + 0x38) = itemsStorage.data();
+
+    int numHits = ext_007F82D0(pair, radius, p0, endPos);
+    if (numHits == 0) {
+        ext_006A745E(cookie);
+        return 0;
+    }
+
+    uint8_t* items = *reinterpret_cast<uint8_t**>(meshCtx + 0x38);
+    if (numHits > 1) {
+        (void)mem_00925298;
+        std::qsort(items, static_cast<size_t>(numHits), 0x1c, cmp_hit_item);
+    }
+
+    float dir[3] = {vel[0], vel[1], vel[2]};
+    float velLen = ext_007E46B0(dir);
+
+    float angVelLen = std::sqrt(angVel[0] * angVel[0] + angVel[1] * angVel[1] + angVel[2] * angVel[2]);
+    int32_t steps = ext_006A6DE0(static_cast<double>(angVelLen * dt) * kAngVelScale + kHalf);
+    if (steps < 1) {
+        steps = 1;
+    } else if (steps > 50) {
+        void** vtable = *reinterpret_cast<void***>(body);
+        ext_007D58E0(0, vtable[0xb0 / sizeof(void*)], nullptr);
+        steps = 50;
+    }
+
+    float stepDt = dt / static_cast<float>(steps);
+    float bestT = dt;
+    uint8_t* hitItem = nullptr;
+
+    std::vector<float> transforms(static_cast<size_t>(steps) * 16 + 4, 0.0f);
+    uintptr_t addr = reinterpret_cast<uintptr_t>(transforms.data());
+    float* alignedTransforms = reinterpret_cast<float*>((addr + 0x0f) & ~static_cast<uintptr_t>(0x0f));
+    ext_007F83B0(alignedTransforms, body, steps, stepDt);
+
+    for (int32_t i = 0; i < numHits; ++i) {
+        uint8_t* item = items + static_cast<size_t>(i) * 0x1c;
+        float itemDist = *reinterpret_cast<float*>(item + 0x10);
+        if (bestT * velLen + radius < itemDist) {
+            break;
+        }
+        int32_t hit = ext_007F7FF0(
+            nullptr,
+            &bestT,
+            body,
+            meshObj,
+            reinterpret_cast<uint8_t*>(alignedTransforms),
+            steps,
+            stepDt,
+            dir,
+            item);
+        if (hit != 0) {
+            hitItem = item;
+        }
+    }
+
+    if (bestT < dt) {
+        bestT = static_cast<float>(static_cast<double>(bestT) + static_cast<double>(bestT) * kTimeBias);
+        if (dt < bestT) {
+            bestT = dt;
+        }
+    }
+
+    *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(outResult) + 0x04) = bestT;
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(outResult) + 0x0c) =
+        hitItem ? *reinterpret_cast<uint32_t*>(hitItem + 0x14) : 0;
+
+    ext_006A745E(cookie);
+    return (bestT < dt) ? 1 : 0;
+}
+} // namespace lift_007F8550
