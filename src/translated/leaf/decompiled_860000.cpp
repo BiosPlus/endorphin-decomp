@@ -6826,3 +6826,167 @@ void fn_0086AFD0(const void* x_in, const void* curve, int16_t word_idx, int16_t 
     ext_0086EAF0(tmp2, tmp3, a5);
 }
 } // namespace lift_0086AFD0
+
+// [0x00865370]
+namespace lift_00865370 {
+// @name haspEncryptOrDecryptPacket
+// @summary Initializes NetHASP network, validates command/length, builds packet buffers, and encrypts or decrypts payload via CBC.
+
+
+    int32_t ext_00860670(void);
+    void ext_0085D510(uint8_t* dst, uint8_t val, uint32_t count);
+    uint32_t ext_0085F740(uint32_t self);
+    void ext_00860950(uint8_t a1, uint16_t a2, uint16_t a3, uint16_t a4, uint8_t a5);
+    void ext_008656E0(uint8_t* data, uint32_t len);
+    void ext_008659D0(uint8_t* buf, uint32_t len);
+
+    extern uint32_t mem_00AB98EC;
+    extern uint8_t mem_00BC6388;
+    extern uint8_t mem_00BC6389;
+
+extern int32_t fn_00865370(
+    uint8_t cmd,
+    uint16_t a2,
+    uint16_t a3,
+    uint16_t a4,
+    uint8_t a5,
+    uint8_t* buf,
+    uint32_t len,
+    uint32_t flag)
+{
+    mem_00AB98EC = 0;
+
+    if (ext_00860670() == 0) {
+        return static_cast<int32_t>(0xFFFFFEF2u);
+    }
+
+    if (cmd != 0x58 && cmd != 0x59) {
+        ext_0085D510(&mem_00BC6388, 0, 0x3E);
+        mem_00BC6389 = 0x0A;
+        ext_0085F740(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00BC6388)));
+        mem_00AB98EC = 0x8D;
+        return 0x0A;
+    }
+
+    if (flag != 0) {
+        mem_00AB98EC = 0x18;
+        return 0x0A;
+    }
+
+    if (len < 8) {
+        mem_00AB98EC = 0x9D;
+        return 0x18;
+    }
+
+    ext_00860950(cmd, a2, a3, a4, a5);
+
+    if (cmd == 0x58) {
+        ext_008656E0(buf, len);
+    } else if (cmd == 0x59) {
+        ext_008659D0(buf, len);
+    }
+
+    return (mem_00AB98EC == 0) ? 0 : 0x19;
+}
+} // namespace lift_00865370
+
+// [0x0086BF80]
+namespace lift_0086BF80 {
+// @name ec_gf2_generate_keypair
+// @summary Generates a random scalar modulo the curve order and computes the corresponding public key point on the GF(2^158) elliptic curve.
+
+void __cdecl ext_0086F8A0(uint32_t* out);
+void __cdecl ext_0086F050(const uint32_t* src, uint32_t* dst);
+void __cdecl ext_0086F240(const uint32_t* dividend, const uint32_t* divisor, uint32_t* quotient, uint32_t* remainder);
+void __cdecl ext_0086F0A0(const uint32_t* src, uint32_t* dst);
+void __cdecl ext_0086EE60(const void* scalar_ptr, const void* base_pt, void* out_pt, const void* curve);
+
+void __cdecl fn_0086BF80(const void* curve, void* out_keypair) {
+    uint32_t rand_dwords[5];
+    uint32_t divisor[20];
+    uint32_t dividend[20];
+    uint32_t remainder[20];
+    uint32_t quotient[20];
+
+    ext_0086F8A0(rand_dwords);
+    ext_0086F050(rand_dwords, dividend);
+    ext_0086F050(reinterpret_cast<const uint32_t*>(static_cast<const uint8_t*>(curve) + 0x52), divisor);
+    ext_0086F240(dividend, divisor, quotient, remainder);
+    ext_0086F0A0(remainder, static_cast<uint32_t*>(out_keypair));
+    ext_0086EE60(
+        out_keypair,
+        static_cast<const uint8_t*>(curve) + 0x2a,
+        static_cast<uint8_t*>(out_keypair) + 0x14,
+        curve
+    );
+}
+} // namespace lift_0086BF80
+
+// [0x00865240]
+namespace lift_00865240 {
+extern int32_t ext_00860670(void);
+extern void ext_0085D510(uint8_t* dst, uint8_t val, uint32_t count);
+extern void ext_00860950(uint8_t a1, uint16_t a2, uint16_t a3, uint16_t a4, uint8_t a5);
+extern void ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count);
+extern int32_t ext_00865470(void);
+
+extern uint32_t mem_00AB98EC;
+extern uint8_t mem_00BC6389;
+extern uint16_t mem_00BC667B;
+extern uint16_t mem_00BC6679;
+
+// @name sendNethaspCryptPacket
+// @summary Validates parameters, initializes packet buffers, sends a NetHASP crypt/decrypt request, and copies the response payload.
+extern int32_t fn_00865240(uint8_t a1, uint16_t a2, uint16_t a3, uint16_t a4, uint8_t a5, uint8_t* a6, uint32_t a7) {
+    mem_00AB98EC = 0;
+    if (ext_00860670() == 0) {
+        return static_cast<int32_t>(0xFFFFFEF2u);
+    }
+
+    if (a1 != 0x58 && a1 != 0x59) {
+        ext_0085D510(reinterpret_cast<uint8_t*>(0x00BC6388), 0, 0x3E);
+        mem_00AB98EC = 0x8D;
+        mem_00BC6389 = 0x0A;
+        return 0x0A;
+    }
+
+    if (a7 == 0) {
+        mem_00AB98EC = 0x9D;
+        mem_00BC6389 = 0x18;
+        return 0x18;
+    }
+
+    if (a7 > 0x30) {
+        mem_00AB98EC = 0x18;
+        mem_00BC6389 = 0x0A;
+        return 0x0A;
+    }
+
+    ext_00860950(a1, a2, a3, a4, a5);
+    ext_0085D530(reinterpret_cast<uint8_t*>(0x00BC667D), a6, a7);
+    mem_00BC667B = static_cast<uint16_t>(a7);
+    mem_00BC6679 = 0;
+
+    int32_t res = ext_00865470();
+    int32_t ret = res;
+    uint32_t status;
+    if (res == 0x18) {
+        ret = 0x98;
+        status = 0x98;
+        mem_00AB98EC = status;
+    } else if (res == 0x19) {
+        ret = 0x99;
+        status = 0x99;
+        mem_00AB98EC = status;
+    } else {
+        status = mem_00AB98EC;
+        mem_00AB98EC = status;
+    }
+
+    if (status == 0) {
+        ext_0085D530(a6, reinterpret_cast<const uint8_t*>(0x00BC6396), a7);
+    }
+
+    return ret;
+}
+} // namespace lift_00865240
