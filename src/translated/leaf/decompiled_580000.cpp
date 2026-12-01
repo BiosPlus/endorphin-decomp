@@ -7922,3 +7922,72 @@ int32_t __thiscall fn_00582270(void* self, int32_t arg1, int32_t arg2) {
     return matched ? ret_val : -1;
 }
 } // namespace lift_00582270
+
+// [0x00583DD0] sub_00583DD0 (252 bytes)
+namespace lift_00583DD0 {
+extern uint32_t __thiscall ext_005821E0(void* self, int32_t key);
+extern void* __thiscall ext_0049EEE0(void* self, void* src);
+extern void __thiscall ext_00557430(void* self, void* arg1, void* channels, uint8_t flags);
+extern void __thiscall ext_00583AE0(void* self, void* arg0, void* arg1, void* arg2);
+extern void __thiscall ext_00583C90(void* self, void* arg0, void* node);
+extern void __cdecl ext_006A5C5C(void* ptr);
+
+extern int mem_00924FE4;  // MSVCP80!std::string::string(const char*)
+extern int mem_00924FDC;  // MSVCP80!std::string::operator=(const std::string&)
+extern int mem_00924FF4;  // MSVCP80!std::string::~string()
+extern int mem_0093E1E4;  // .rdata string
+extern int mem_00955998;  // .rdata float 2.0f
+
+// @name Unknown::updateNodeTransformChannels_00583DD0
+// @class Unknown
+// @summary Looks up or inserts an entry for key, extracts transform channels from the root node at +0x414, updates entries, and traverses child nodes.
+// @field Unknown +0x414 void* field_0x414
+// @field Unknown +0x46C float field_0x46C
+
+void __thiscall fn_00583DD0(void* self, int32_t key) {
+    auto* selfBytes = static_cast<uint8_t*>(self);
+    void* entry = reinterpret_cast<void*>(static_cast<uintptr_t>(
+        ext_005821E0(selfBytes + 0x46C, key)));
+
+    uint8_t* node = *reinterpret_cast<uint8_t**>(selfBytes + 0x414) + 0x160;
+
+    alignas(8) uint8_t str[0x1C] = {};
+    alignas(8) uint8_t channels[0x10] = {};
+
+    using StringCtorCStrFn = void (__thiscall*)(void*, const char*);
+    using StringAssignFn = void* (__thiscall*)(void*, const void*);
+    using StringDtorFn = void (__thiscall*)(void*);
+    using GetNameFn = const void* (__thiscall*)(void*);
+
+    auto strCtorCStr = reinterpret_cast<StringCtorCStrFn>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FE4)));
+    auto strAssign = reinterpret_cast<StringAssignFn>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FDC)));
+    auto strDtor = reinterpret_cast<StringDtorFn>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FF4)));
+
+    strCtorCStr(str, reinterpret_cast<const char*>(&mem_0093E1E4));
+
+    float threshold = *reinterpret_cast<const float*>(&mem_00955998);
+    if (*reinterpret_cast<const float*>(selfBytes + 0x46C) >= threshold) {
+        auto vtable = *reinterpret_cast<uintptr_t**>(node);
+        auto getName = reinterpret_cast<GetNameFn>(vtable[9]);
+        strAssign(str, getName(node));
+    }
+
+    ext_0049EEE0(channels, node + 0x168);
+    ext_00557430(self, node, channels, 0);
+    ext_00583AE0(self, entry, str, channels);
+    ext_00583C90(self, entry, node);
+
+    void** chanPtrs = reinterpret_cast<void**>(channels);
+    if (chanPtrs[1] != nullptr) {
+        ext_006A5C5C(chanPtrs[1]);
+    }
+    chanPtrs[1] = nullptr;
+    chanPtrs[2] = nullptr;
+    chanPtrs[3] = nullptr;
+
+    strDtor(str);
+}
+} // namespace lift_00583DD0
