@@ -10,5 +10,6 @@ namespace lifted_layout {
 struct SlotTable_Fields {
     // +0xC   int32_t                  count  (evidence: 0x007C8C90, 0x007CAF70)
     // +0x10  uint8_t*                 entries  (evidence: 0x007C8C90, 0x007CAF70)
+    // +0x2C  void*                    field_0x2c  (evidence: 0x007C8D00)
 };
 } // namespace lifted_layout

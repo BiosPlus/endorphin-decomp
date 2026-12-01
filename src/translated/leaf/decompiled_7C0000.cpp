@@ -6641,3 +6641,31 @@ uint32_t fn_007C8BC0(void* self) {
     return 1;
 }
 } // namespace lift_007C8BC0
+
+// [0x007C8D00]
+namespace lift_007C8D00 {
+// @name SlotTable::releaseAllAndFlush
+// @class SlotTable
+// @summary Iterates all valid slots in the table, releases each ItemPairHolder, flushes hashed entries at +0x2c, and notifies/resets the pair.
+// @field SlotTable +0x2c void* field_0x2c
+
+
+extern uint32_t* ext_007C8C70(uint32_t arg0_unused, uint32_t* p);
+extern int32_t ext_007C8C90(void* self, int32_t* cursor, int32_t* out);
+extern uint32_t ext_007C8BC0(void* self);
+extern void ext_007DCED0(void* self);
+extern void ext_007DD040(void* self);
+
+void fn_007C8D00(void* self) {
+    uint32_t cursor[2];
+    ext_007C8C70(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), cursor);
+
+    int32_t out = 0;
+    while (ext_007C8C90(self, reinterpret_cast<int32_t*>(cursor), &out) != 0) {
+        ext_007C8BC0(reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(out))));
+    }
+
+    ext_007DCED0(lift_field<void*>(self, 0x2c));
+    ext_007DD040(self);
+}
+} // namespace lift_007C8D00
