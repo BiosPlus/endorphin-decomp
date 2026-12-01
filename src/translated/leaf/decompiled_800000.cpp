@@ -7493,3 +7493,103 @@ extern uint32_t fn_00808B30(uint8_t* ctx, uint32_t prognum_in, uint32_t use_tm, 
     return 0;
 }
 } // namespace lift_00808B30
+
+// [0x008034D0]
+namespace lift_008034D0 {
+extern void __thiscall ext_007FE840(
+    void* self,
+    float* arg1,
+    const void* arg2,
+    const float* arg3,
+    const float* arg4,
+    const int32_t* arg5,
+    const int32_t* arg6,
+    int32_t arg7,
+    int32_t arg8,
+    int32_t arg9);
+
+extern void* __cdecl ext_006A6E8C(void* dst, int val, size_t size);
+
+// @name sub_008034D0
+// @summary Solves a constrained linear subsystem, scatters boundary/active values into the solution vector, and computes the residual.
+// @field Self +0x04 int32_t field_0x04
+// @field Self +0x08 int32_t field_0x08
+// @field Self +0x0c int32_t field_0x0c
+// @field Self +0x18 int32_t field_0x18
+// @field Self +0x1c int32_t field_0x1c
+// @field Self +0x28 void* field_0x28
+// @field Self +0x30 float* field_0x30
+// @field Self +0x34 float* field_0x34
+// @field Self +0x44 float* field_0x44
+// @field Self +0x4c float* field_0x4c
+void __thiscall sub_008034D0(
+    void* self,
+    const int32_t* arg1,
+    int32_t arg2,
+    const int32_t* arg3,
+    int32_t arg4,
+    const float* arg5,
+    int32_t arg6)
+{
+    uint32_t local_48[13] = {};
+    uint32_t local_14[13] = {};
+    local_48[0] = 0x0099ECE4u;
+    local_14[0] = 0x0099ED0Cu;
+
+    void* obj = (lift_field<int32_t>(self, 0x18) == 2) ? static_cast<void*>(local_14) : static_cast<void*>(local_48);
+
+    using Vfn0 = void(__thiscall*)(void*, int32_t, int32_t, int32_t);
+    using Vfn3 = void(__thiscall*)(void*);
+    using Vfn4 = void(__thiscall*)(void*, float*, float*);
+    using Vfn5 = void(__thiscall*)(void*, float*, float*);
+
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    reinterpret_cast<Vfn0>(vtbl[0])(obj, arg2, lift_field<int32_t>(self, 0x1C), arg6);
+
+    float* field_4c = lift_field<float*>(self, 0x4C);
+    void* field_28 = lift_field<void*>(self, 0x28);
+    float* field_44 = lift_field<float*>(self, 0x44);
+    int32_t field_08 = lift_field<int32_t>(self, 0x08);
+
+    ext_007FE840(obj, field_4c, field_28, arg5, field_44, arg1, arg3, arg2, arg4, field_08);
+
+    vtbl = *reinterpret_cast<void***>(obj);
+    reinterpret_cast<Vfn3>(vtbl[3])(obj);
+
+    field_4c = lift_field<float*>(self, 0x4C);
+    vtbl = *reinterpret_cast<void***>(obj);
+    reinterpret_cast<Vfn4>(vtbl[4])(obj, field_4c, field_4c);
+
+    int32_t field_04 = lift_field<int32_t>(self, 0x04);
+    int32_t field_0c = lift_field<int32_t>(self, 0x0C);
+    float* field_30 = lift_field<float*>(self, 0x30);
+    ext_006A6E8C(field_30 + field_04, 0, static_cast<size_t>(field_0c - field_04) * sizeof(float));
+
+    for (int32_t i = 0; i < arg4; ++i) {
+        int32_t idx = arg3[i];
+        lift_field<float*>(self, 0x30)[idx] = lift_field<float*>(self, 0x44)[idx];
+    }
+
+    for (int32_t i = 0; i < arg2; ++i) {
+        int32_t idx = arg1[i];
+        lift_field<float*>(self, 0x30)[idx] = lift_field<float*>(self, 0x4C)[i];
+    }
+
+    void* obj28 = lift_field<void*>(self, 0x28);
+    void** vtbl28 = *reinterpret_cast<void***>(obj28);
+    reinterpret_cast<Vfn5>(vtbl28[5])(
+        obj28,
+        lift_field<float*>(self, 0x34),
+        lift_field<float*>(self, 0x30));
+
+    int32_t count_04 = lift_field<int32_t>(self, 0x04);
+    float* field_34 = lift_field<float*>(self, 0x34);
+    for (int32_t i = 0; i < count_04; ++i) {
+        field_34[i] -= arg5[i];
+    }
+
+    for (int32_t i = 0; i < arg2; ++i) {
+        lift_field<float*>(self, 0x34)[arg1[i]] = 0.0f;
+    }
+}
+} // namespace lift_008034D0
