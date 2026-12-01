@@ -4670,3 +4670,33 @@ uint32_t fn_0080B740(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4)
     return status;
 }
 } // namespace lift_0080B740
+
+// [0x0080B6C0]
+namespace lift_0080B6C0 {
+extern uint32_t ext_0080C090(const uint8_t* src, uint32_t is_base64, uint8_t** out_buf, uint8_t** out_payload, uint32_t* out_len);
+extern uint32_t ext_0080B740(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4);
+extern uint32_t ext_00859730(void* hMem);
+
+// @name decodeAndValidatePayload_0080B6C0
+// @summary Decodes a payload via ext_0080C090, validates it via ext_0080B740 on success, frees the decode buffer and returns the status (0 on success).
+uint32_t fn_0080B6C0(const uint8_t* src, uint32_t is_base64, uint32_t* out_flag) {
+    uint8_t* out_buf = nullptr;
+    uint8_t* out_payload = nullptr;
+    uint32_t out_len = 0;
+
+    uint32_t status = ext_0080C090(src, is_base64, &out_buf, &out_payload, &out_len);
+    if (status == 0) {
+        status = ext_0080B740((uint32_t)(uintptr_t)out_payload, out_len, 0, (uint32_t)(uintptr_t)out_flag);
+        if (status != 0) {
+            *out_flag = 0;
+        }
+    } else {
+        *out_flag = 0;
+    }
+
+    if (out_buf != nullptr) {
+        ext_00859730(out_buf);
+    }
+    return status;
+}
+} // namespace lift_0080B6C0
