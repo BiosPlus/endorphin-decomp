@@ -9585,3 +9585,149 @@ void fn_0057FE10(void* self, const void* value) {
     ext_0057FAE0(self, out_iter, self, last, value);
 }
 } // namespace lift_0057FE10
+
+// [0x0057A800] sub_0057A800 (815 bytes)
+namespace lift_0057A800 {
+// Known callee 0x00557820: copyRecordVector_00557820 (Copy-constructs a std::vector of 0xA0-byte (160-byte) records from another vector, destroying and rethrowing on exception.)
+extern void* ext_00557820(void* self, const void* other);
+// Known callee 0x00405FB0: throwErrorFromLiteral (Builds a std::string from the .rdata literal at 0x928F30 and throws it wrapped in a std::exception-derived object.)
+extern void ext_00405FB0(void* self);
+// Known callee 0x00553E40: sub_00553E40 (Auto-lifted identical-shape clone of 0x0051C7A0 (NMData::QuatChannel::vfunc_9).)
+extern std::int32_t ext_00553E40(void* self);
+// Known callee 0x006226A0: allocateElements20 (Allocates count * 20 bytes via MFC operator new, throwing std::bad_alloc on 32-bit overflow)
+extern void* ext_006226A0(std::uint32_t count);
+// Known callee 0x00579FA0: copyConstructRecordVectorRange (Copy-constructs 0x14-byte elements (uint32_t + 0x10-byte record vector) from [src, src_end) into dst, advancing both; on exception destroys already-constructed elements and rethrows. Returns the one-past-last dst cursor.)
+// Called with 6 cdecl args: src, srcEnd, dst, ctx, newBuf, zero.
+extern std::uint8_t* ext_00579FA0(std::uint8_t* src, std::uint8_t* srcEnd, std::uint8_t* dst,
+                                      void* ctx, std::uint8_t* newBuf, std::uint32_t zero);
+// Known callee 0x0057A730: sub_0057A730 (Auto-lifted identical-shape clone of 0x0051AF30 (ComputeStride20Address).)
+extern std::uint32_t ext_0057A730(std::uint32_t self, std::uint32_t a1, std::uint32_t a2, std::uint32_t a3);
+// Known callee 0x00559840: destroyEntryRange_00559840 (Walks [begin, end) in 0x14-byte entries; for each entry with a non-zero dword at +0x08, calls ext_00556740 and ext_006A5C5C on its fields, then zeroes the three dwords at +0x08..+0x10.)
+// Called with 4 cdecl args: begin, end, self, filled.
+extern void ext_00559840(std::uint8_t* begin, std::uint8_t* end, void* self, std::uint32_t filled);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* p);
+// Known callee 0x00559C30: sub_00559C30 (Auto-lifted identical-shape clone of 0x005694F0 (DestroyRangeForward_005694F0).)
+extern void ext_00559C30(void* self, int edxUnused, std::uint32_t a1, std::uint32_t a2);
+// Known callee 0x0057A7D0: sub_0057A7D0 (Auto-lifted identical-shape clone of 0x0044C4D0 (DWORD_RangeCopy_thiscall).)
+extern std::uint8_t* ext_0057A7D0(void* self, const std::uint8_t* first, const std::uint8_t* last, std::uint8_t* out);
+// Known callee 0x00578740: RecordVector160::assignFrom (Copy-assigns *this from src (160-byte records), reusing or reallocating storage as needed; returns this.)
+extern void* ext_00578740(void* self, const void* src);
+// Known callee 0x0057A250: sub_0057A250 (Auto-lifted identical-shape clone of 0x0054F290 (Unknown::RelocateRangeBackwardWrapper_0054F290).)
+extern std::uint32_t ext_0057A250(std::uint32_t begin, std::uint32_t end, std::uint32_t value);
+// Known callee 0x00556740: destroyStructArray_00556740 (Destroys a contiguous range of 0xa0-byte structs containing four std::string members)
+extern void ext_00556740(std::uint8_t* begin, std::uint8_t* end);
+
+// @name Unknown::insertCopiesOfRecord20_0057A800
+// @class Unknown
+// @summary Inserts `count` copies of a 20-byte element (u32 key at +0, record vector object at +4) before pos in a begin/end/capEnd vector, reallocating with geometric growth when capacity is short; throws if the result would exceed max size.
+// @field Unknown +0x04 std::uint8_t* begin
+// @field Unknown +0x08 std::uint8_t* end
+// @field Unknown +0x0C std::uint8_t* capEnd
+void __thiscall fn_0057A800(void* self, [[maybe_unused]] std::uint32_t hiddenArg0,
+                            std::uint8_t* pos, std::uint32_t count, const void* value) {
+    constexpr std::uint32_t kMaxElems = 0x0CCCCCCCu;
+    constexpr std::uint32_t kElemSize = 0x14u;
+
+    auto ptrOf = [](std::uint32_t a) -> std::uint8_t* {
+        return reinterpret_cast<std::uint8_t*>(static_cast<std::uintptr_t>(a));
+    };
+    auto addrOf = [](const void* p) -> std::uint32_t {
+        return static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(p));
+    };
+    auto elemsBetween = [](std::uint32_t from, std::uint32_t to) -> std::uint32_t {
+        return static_cast<std::uint32_t>(static_cast<std::int32_t>(to - from) / 20);
+    };
+
+    auto& begin = lift_field<std::uint32_t>(self, 0x4);
+    auto& end = lift_field<std::uint32_t>(self, 0x8);
+    auto& capEnd = lift_field<std::uint32_t>(self, 0xC);
+
+    // Local element copy of *value: key @+0, record vector object @+4 (begin @+8, end @+0xC, capEnd @+0x10).
+    alignas(4) std::uint8_t tmp[kElemSize] = {};
+    const auto* src = static_cast<const std::uint8_t*>(value);
+    lift_field<std::uint32_t>(tmp, 0) = lift_field<std::uint32_t>(src, 0);
+    ext_00557820(tmp + 4, src + 4);
+
+    struct TempGuard {
+        std::uint8_t* t;
+        ~TempGuard() {
+            const std::uint32_t tb = lift_field<std::uint32_t>(t, 0x8);
+            if (tb != 0) {
+                ext_00556740(reinterpret_cast<std::uint8_t*>(static_cast<std::uintptr_t>(tb)),
+                             reinterpret_cast<std::uint8_t*>(static_cast<std::uintptr_t>(
+                                 lift_field<std::uint32_t>(t, 0xC))));
+                ext_006A5C5C(reinterpret_cast<std::uint8_t*>(static_cast<std::uintptr_t>(tb)));
+            }
+        }
+    } guard{tmp};
+
+    if (count == 0) {
+        return;
+    }
+
+    const std::uint32_t cap = elemsBetween(begin, capEnd);
+    const std::uint32_t size = elemsBetween(begin, end);
+    if (kMaxElems - size < count) {
+        ext_00405FB0(self);
+    }
+    const std::uint32_t newSize = size + count;
+    const std::uint32_t posAddr = addrOf(pos);
+
+    if (cap < newSize) {
+        std::uint32_t newCap = (kMaxElems - cap / 2 >= cap) ? cap + cap / 2 : 0u;
+        if (newCap < newSize) {
+            newCap = static_cast<std::uint32_t>(ext_00553E40(self)) + count;
+        }
+
+        std::uint8_t* newBuf = static_cast<std::uint8_t*>(ext_006226A0(newCap));
+        const std::uint32_t nb = addrOf(newBuf);
+        std::uint32_t filled = nb;
+        try {
+            const std::uint32_t mid = addrOf(ext_00579FA0(ptrOf(begin), pos, newBuf, self, newBuf, 0));
+            filled = ext_0057A730(addrOf(self), mid, count, addrOf(tmp));
+            (void)ext_00579FA0(pos, ptrOf(end), ptrOf(filled), self, ptrOf(filled), 0);
+        } catch (...) {
+            ext_00559C30(self, 0, filled, nb);
+            ext_006A5C5C(newBuf);
+            throw;
+        }
+
+        const std::uint32_t oldBegin = begin;
+        const std::uint32_t oldEnd = end;
+        if (oldBegin != 0) {
+            ext_00559840(ptrOf(oldBegin), ptrOf(oldEnd), self, filled);
+            ext_006A5C5C(ptrOf(oldBegin));
+        }
+
+        begin = nb;
+        end = nb + kElemSize * newSize;
+        capEnd = nb + kElemSize * newCap;
+        return;
+    }
+
+    // In-place insertion: capacity already suffices.
+    const std::uint32_t oldEnd = end;
+    const std::uint32_t elemsAfter = elemsBetween(posAddr, oldEnd);
+    const std::uint32_t bytes = count * kElemSize;
+
+    auto writeRange = [&](std::uint32_t stop) {
+        for (std::uint8_t* p = pos; addrOf(p) != stop; p += kElemSize) {
+            lift_field<std::uint32_t>(p, 0) = lift_field<std::uint32_t>(tmp, 0);
+            ext_00578740(p + 4, tmp + 4);
+        }
+    };
+
+    if (elemsAfter < count) {
+        (void)ext_0057A7D0(self, pos, ptrOf(oldEnd), ptrOf(posAddr + bytes));
+        ext_0057A730(addrOf(self), oldEnd, count - elemsAfter, addrOf(tmp));
+        end = oldEnd + bytes;
+        writeRange(oldEnd);
+    } else {
+        const std::uint32_t tailStart = oldEnd - bytes;
+        end = addrOf(ext_0057A7D0(self, ptrOf(tailStart), ptrOf(oldEnd), ptrOf(oldEnd)));
+        ext_0057A250(posAddr, tailStart, oldEnd);
+        writeRange(posAddr + bytes);
+    }
+}
+} // namespace lift_0057A800
