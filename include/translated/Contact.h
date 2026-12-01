@@ -11,10 +11,13 @@ struct Contact_Fields {
     // +0x0   float                    posX  (evidence: 0x007FAF80)
     // +0x4   float                    posY  (evidence: 0x007FAF80)
     // +0x8   float                    posZ  (evidence: 0x007FAF80)
-    // +0xC   float                    normalX  (evidence: 0x007FAF80)
+    // +0xC   float[3]                 normal  (evidence: 0x007FE040) // CONFLICT: multiple definitions at +0xC
+    // +0xC   float                    normalX  (evidence: 0x007FAF80) // CONFLICT: multiple definitions at +0xC
     // +0x10  float                    normalY  (evidence: 0x007FAF80)
     // +0x14  float                    normalZ  (evidence: 0x007FAF80)
-    // +0x18  float                    separation  (evidence: 0x007FAF80)
-    // +0x1C  uint16_t                 flags  (evidence: 0x007FAF80)
+    // +0x18  float                    penetration  (evidence: 0x007FE040) // CONFLICT: multiple definitions at +0x18
+    // +0x18  float                    separation  (evidence: 0x007FAF80) // CONFLICT: multiple definitions at +0x18
+    // +0x1C  uint16_t                 featureId  (evidence: 0x007FE040) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  uint16_t                 flags  (evidence: 0x007FAF80) // CONFLICT: multiple definitions at +0x1C
 };
 } // namespace lifted_layout

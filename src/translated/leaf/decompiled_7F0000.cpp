@@ -6833,3 +6833,99 @@ void sub_007F0370(void* arg0, void* arg1) {
     lift_field<int32_t>(esi, 0x08) = lift_field<int32_t>(esi, 0x04);
 }
 } // namespace lift_007F0370
+
+// [0x007FE040]
+namespace lift_007FE040 {
+extern uint32_t ext_007C6F70(uint32_t arg0);
+extern float __cdecl ext_007C6F30(void* self);
+extern uint32_t ext_007C7000(uint32_t self);
+extern uint32_t ext_007CA8D0(uint32_t arg0);
+extern void __thiscall ext_007E5230(void* self);
+extern void __thiscall ext_007E48D0(void* self, const void* a, const void* b);
+extern uint8_t __cdecl ext_007FD890(float* outDepth, float* outNormal, float* outDist, uint16_t* outFeature, float eps, uint32_t boxA, uint32_t boxB, const void* relMat);
+extern void __cdecl ext_00401000(void* base, int32_t stride, int32_t count, void (*callback)(void*));
+extern void __cdecl ext_007FDF50(float** outCursor, const void* dir, uint32_t a3, uint32_t a4, float eps);
+extern void ext_007FC490(const void* m, const float* v, float* out);
+extern float ext_007FC2B0(const float* a, const float* b);
+extern void ext_007FC440(const float* pt, const void* m, float* out);
+extern void ext_007FC290(const float* src, float* dst);
+
+extern const double mem_0092A280;
+
+// @name BoxBoxCollide
+// @summary Performs SAT box-box collision detection and generates contact points.
+// @field CollisionPair +0x00 void* bodyA
+// @field CollisionPair +0x04 void* bodyB
+// @field ContactResult +0x04 void* contacts
+// @field ContactResult +0x0C uint32_t contactCount
+// @field ContactResult +0x10 float[3] normal
+// @field ContactResult +0x1C uint32_t status
+// @field Contact +0x0C float[3] normal
+// @field Contact +0x18 float penetration
+// @field Contact +0x1C uint16_t featureId
+uint32_t __cdecl sub_007FE040(uint32_t* pair, uint8_t* result) {
+    uint32_t matA = ext_007C6F70(pair[0]);
+    uint32_t matB = ext_007C6F70(pair[1]);
+
+    float f0 = ext_007C6F30(reinterpret_cast<void*>(pair[0]));
+    float f1 = ext_007C6F30(reinterpret_cast<void*>(pair[1]));
+    float eps = f0 + f1;
+
+    uint32_t shapeA = ext_007C7000(pair[0]);
+    uint32_t shapeB = ext_007C7000(pair[1]);
+
+    *reinterpret_cast<uint32_t*>(result + 0x1C) = 0;
+    *reinterpret_cast<uint32_t*>(result + 0x0C) = 0;
+
+    uint32_t boxA = ext_007CA8D0(shapeA);
+    uint32_t boxB = ext_007CA8D0(shapeB);
+
+    float relMat[16];
+    ext_007E5230(relMat);
+    ext_007E48D0(relMat, reinterpret_cast<const void*>(matB), reinterpret_cast<const void*>(matA));
+
+    uint32_t bodyA0 = *reinterpret_cast<uint32_t*>(pair[0]);
+
+    float normal[3];
+    ext_007E5230(normal);
+
+    float depth = 0.0f;
+    float dist = 0.0f;
+    uint16_t featureId = 0;
+
+    if (!ext_007FD890(&depth, normal, &dist, &featureId, eps, boxA, boxB, relMat)) {
+        return 0;
+    }
+
+    float pts[48 * 3];
+    ext_00401000(pts, 0xC, 0x30, ext_007E5230);
+
+    float* outCursor = pts;
+    float paramA0 = *reinterpret_cast<const float*>(bodyA0 + 0xA0);
+    ext_007FDF50(&outCursor, relMat, boxA, boxB, paramA0);
+
+    uint32_t count = static_cast<uint32_t>((reinterpret_cast<uintptr_t>(outCursor) - reinterpret_cast<uintptr_t>(pts)) / 12);
+    float* curPt = pts;
+    uint8_t* outContact = *reinterpret_cast<uint8_t**>(result + 0x04);
+    *reinterpret_cast<uint32_t*>(result + 0x0C) = 0;
+
+    ext_007FC490(reinterpret_cast<const void*>(matA), normal, reinterpret_cast<float*>(result + 0x10));
+
+    double threshold = static_cast<double>(depth) * mem_0092A280;
+    for (uint32_t i = 0; i < count; ++i) {
+        float pen = ext_007FC2B0(curPt, normal) - dist;
+        if (static_cast<double>(pen) <= threshold) {
+            ext_007FC440(curPt, reinterpret_cast<const void*>(matA), reinterpret_cast<float*>(outContact));
+            *reinterpret_cast<uint16_t*>(outContact + 0x1C) = featureId;
+            *reinterpret_cast<float*>(outContact + 0x18) = pen;
+            ext_007FC290(reinterpret_cast<const float*>(result + 0x10), reinterpret_cast<float*>(outContact + 0x0C));
+            *reinterpret_cast<uint32_t*>(result + 0x0C) += 1;
+            outContact += 0x28;
+        }
+        curPt += 3;
+    }
+
+    *reinterpret_cast<uint32_t*>(result + 0x1C) = 1;
+    return 1;
+}
+} // namespace lift_007FE040
