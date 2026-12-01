@@ -8837,3 +8837,125 @@ uint8_t fn_006D72B0(void* self) {
     return 0;
 }
 } // namespace lift_006D72B0
+
+// [0x006D6D10] sub_006D6D10 (480 bytes)
+namespace lift_006D6D10 {
+// Known callee 0x0072CBF0: Unknown::ctor_0072CBF0 (Constructs object by calling base constructor, initializing array at +0xF0 and subobjects at +0x108 and +0x15C, setting vtable 0x9969F0, and resetting state.)
+void* __thiscall ext_0072CBF0(void* self);
+// Known callee 0x006D73A0: Unknown::CopyFlagsAndStateToTarget_006D73A0 (Invokes virtual method +0x128 on target, conditionally copies subobject +0x100 if +0x100 check returns false, and copies 11 byte flags (+0x14C..+0x156) into target's byte array.)
+void __thiscall ext_006D73A0(void* self, void* target);
+// Known callee 0x006BC7B0: sub_006BC7B0 (Getter returning int32_t field at offset +0xDC.)
+int32_t __thiscall ext_006BC7B0(void* self);
+// Known callee 0x006D3D30: Unknown::appendVirtualSlot23Result_006D3D30 (Calls vtable slot +0x5c on self; if it returns nonzero, appends that value to the DynamicArray at self+0x10c and returns it.)
+int32_t __thiscall ext_006D3D30(void* self);
+// Known callee 0x006BC7C0: sub_006BC7C0 (Setter storing int32_t argument into field at offset +0xDC.)
+void __thiscall ext_006BC7C0(void* self, int32_t value);
+// Known callee 0x0072B0A0: Unknown::copyEmbeddedObjects_0072B0A0 (For each embedded sub-object at +0x00, +0x4C, +0x98, +0xE4, +0x130, +0x17C, calls conditionalAllocAndCopy(this_sub, other_sub); then copies the DWORD at +0x1C8 from other to this. Returns this.)
+void* __thiscall ext_0072B0A0(void* self, void* other);
+// Known callee 0x006D72B0: Unknown::checkAndRouteFcState_006D72B0 (If this->field_0x5C equals the constant string, assigns index 6 and returns 0; otherwise queries the FC subobject via its vtable slot 1 and returns 1 if it accepts, else classifies the FC state and assigns/forwards it and returns 0.)
+uint8_t __thiscall ext_006D72B0(void* self);
+// Known callee 0x006E7440: Unknown::assignStringByIndex_006E7440 (Stores the index in this, looks up the C string at that index in the table at +0x54, and assigns it via ext_006B9EC0 on (this + 8); returns that call's result.)
+void* __thiscall ext_006E7440(void* self, uint32_t index);
+// Known callee 0x0072CD20: Unknown::Destruct0072CD20 (Destructor that destroys an array of 3-field elements at +0xf0, frees the array buffer, destroys two member objects at +0x15c and +0x108, and calls the base destructor.)
+void __thiscall ext_0072CD20(void* self);
+// Known callee 0x006B9960: sub_006B9960 (Auto-lifted identical-shape clone of 0x006B9D10 (Unknown::InitAndReturnSelf).)
+void* __thiscall ext_006B9960(void* self);
+// Callee 0x00755020 (16B, unnamed): called with this = FC subobject and one pointer argument.
+void __thiscall ext_00755020(void* self, void* arg);
+// Known callee 0x006D7380: Unknown::ReleaseSubobjectFC (Releases the object held at this->field_0xFC->field_0x04 via its vtable slot 0 (deleting dtor, flag 1), then nulls that pointer.)
+void __thiscall ext_006D7380(void* self);
+
+// @name Unknown::dispatchFcState_006D6D10
+// @class Unknown
+// @summary Copies flags from a local object and runs embedded-object copy logic when arg2 is null, then checks FC state and dispatches arg1/arg2 through the FC subobject's vtable slot 5, updating this+0xAC and releasing the FC subobject.
+// @field Unknown +0x04 uint8_t field_0x04
+// @field Unknown +0xA8 void* field_0xA8
+// @field Unknown +0xAC uint32_t field_0xAC
+// @field Unknown +0xB0 uint8_t field_0xB0
+// @field Unknown +0xFC void* field_0xFC
+uint8_t __thiscall fn_006D6D10(void* self, void* arg1, void* arg2) {
+    // Local object constructed at esp+0x0C; the DWORD at local+0x154 is read/written below.
+    alignas(8) uint8_t local[0x1D4] = {};
+    ext_0072CBF0(local);
+
+    // Helpers for 32-bit field access (layout-preserving).
+    auto load_ptr = [](void* base, ptrdiff_t off) -> void* {
+        return reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(base, off)));
+    };
+    auto store_u32 = [](void* base, ptrdiff_t off, uint32_t v) {
+        lift_field<uint32_t>(base, off) = v;
+    };
+    auto to_ptr = [](int32_t v) -> void* {
+        return reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(v)));
+    };
+    auto is_fc_small = [](int32_t k) { return k >= 0 && k <= 4; };
+
+    void* edi = arg2;
+    if (arg2 == nullptr) {
+        void* fx = load_ptr(self, 0xFC);
+        int32_t kind = lift_field<int32_t>(fx, 0);
+        if (!is_fc_small(kind)) {
+            ext_006E7440(static_cast<uint8_t*>(self) + 4, 10);
+            ext_0072CD20(local);
+            return 0;
+        }
+
+        ext_006D73A0(self, local);
+        int32_t g1 = ext_006BC7B0(arg1);
+        int32_t t = lift_field<int32_t>(local, 0x154);
+
+        if (g1 != 0) {
+            if (t != 0) {
+                int32_t g2 = ext_006BC7B0(arg1);
+                ext_0072B0A0(to_ptr(g2), to_ptr(t));
+            } else {
+                int32_t d = ext_006D3D30(load_ptr(self, 0xA8));
+                lift_field<int32_t>(local, 0x154) = d;
+                int32_t g2 = ext_006BC7B0(arg1);
+                ext_0072B0A0(to_ptr(d), to_ptr(g2));
+            }
+        } else if (t != 0) {
+            int32_t d = ext_006D3D30(load_ptr(self, 0xA8));
+            ext_006BC7C0(arg1, d);
+            int32_t g2 = ext_006BC7B0(arg1);
+            ext_0072B0A0(to_ptr(g2), to_ptr(t));
+        }
+        edi = local;
+    }
+
+    uint8_t fcAccepted = ext_006D72B0(self);
+    if (!fcAccepted) {
+        ext_006E7440(static_cast<uint8_t*>(self) + 4, 4);
+        ext_0072CD20(local);
+        return 0;
+    }
+
+    void* fx = load_ptr(self, 0xFC);
+    if (is_fc_small(lift_field<int32_t>(fx, 0))) {
+        store_u32(self, 0xAC, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(edi)));
+    }
+
+    void* sub = load_ptr(fx, 4);
+    using FcVirtual5 = uint8_t (*)(void* self, void* a, void* b);
+    void* vtbl = load_ptr(sub, 0);
+    FcVirtual5 vfn = reinterpret_cast<FcVirtual5>(
+        static_cast<uintptr_t>(lift_field<uint32_t>(vtbl, 0x14)));
+    uint8_t bl = vfn(sub, arg1, edi);
+
+    void* b0 = static_cast<uint8_t*>(self) + 0xB0;
+    ext_006B9960(b0);
+    ext_00755020(load_ptr(load_ptr(self, 0xFC), 4), b0);
+
+    void* fx2 = load_ptr(self, 0xFC);
+    if (is_fc_small(lift_field<int32_t>(fx2, 0))) {
+        store_u32(self, 0xAC, 0);
+    }
+    ext_006D7380(self);
+
+    if (!bl) {
+        ext_006E7440(static_cast<uint8_t*>(self) + 4, 5);
+    }
+    ext_0072CD20(local);
+    return bl;
+}
+} // namespace lift_006D6D10
