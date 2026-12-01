@@ -3078,3 +3078,54 @@ void __cdecl sub_007F2660(
     }
 }
 } // namespace lift_007F2660
+
+// [0x007F83B0]
+namespace lift_007F83B0 {
+extern void ext_007FC4E0(const float* src, float* dst);
+extern uint32_t ext_007DB720(void* self);
+extern void ext_007D5490(float* dst, float min_val, float dt, const float* linear_vel, const float* angular_vel, const float* src);
+extern float mem_0094CE80;
+
+// @name integrateTransformTrajectory
+// @summary Integrates a sequence of 4x4 transform matrices over count steps using linear/angular velocities and a pivot offset.
+// @field Node +0x10 const float* linear_vel
+// @field Node +0x14 const float* angular_vel
+// @field Node +0x48 const float* initial_transform
+void fn_007F83B0(float* dst_transforms, void* node, int count, float dt) {
+    const float* initial_transform = lift_field<const float*>(node, 0x48);
+    ext_007FC4E0(initial_transform, dst_transforms);
+
+    if (count <= 1) {
+        return;
+    }
+
+    float* cur = dst_transforms;
+    for (int i = count - 1; i != 0; --i) {
+        const float* pivot = reinterpret_cast<const float*>(static_cast<uintptr_t>(ext_007DB720(node)));
+
+        float v0_x = cur[0] * pivot[0] + cur[4] * pivot[1] + cur[8]  * pivot[2];
+        float v0_y = cur[1] * pivot[0] + cur[5] * pivot[1] + cur[9]  * pivot[2];
+        float v0_z = cur[2] * pivot[0] + cur[6] * pivot[1] + cur[10] * pivot[2];
+
+        const float* linear_vel = lift_field<const float*>(node, 0x10);
+        const float* angular_vel = lift_field<const float*>(node, 0x14);
+        float* next = cur + 16;
+
+        ext_007D5490(next, mem_0094CE80, dt, linear_vel, angular_vel, cur);
+
+        next[12] += v0_x;
+        next[13] += v0_y;
+        next[14] += v0_z;
+
+        float v1_x = next[0] * pivot[0] + next[4] * pivot[1] + next[8]  * pivot[2];
+        float v1_y = next[1] * pivot[0] + next[5] * pivot[1] + next[9]  * pivot[2];
+        float v1_z = next[2] * pivot[0] + next[6] * pivot[1] + next[10] * pivot[2];
+
+        next[12] -= v1_x;
+        next[13] -= v1_y;
+        next[14] -= v1_z;
+
+        cur = next;
+    }
+}
+} // namespace lift_007F83B0
