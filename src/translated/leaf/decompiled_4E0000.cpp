@@ -8180,3 +8180,116 @@ void __thiscall fn_004E3F20(void* self, void* a1, void* a2) {
     strDtor(&s1);
 }
 } // namespace lift_004E3F20
+
+// [0x004E4690]
+namespace lift_004E4690 {
+extern void* ext_00594000(void);
+extern void ext_0065ECB0(void* self);
+extern void ext_0065D0A0(void* self, float value);
+extern void ext_005865D0(void* self, void* arg1, void* arg2);
+extern void ext_0041A920(void* self, void* valuePtr);
+extern void ext_00673C20(void* self);
+extern void ext_0059A140(void* self, void* out, void* pos, void* count, void* value);
+extern void ext_004E3A30(void* self);
+extern void ext_004E3F20(void* self, void* a1, void* a2);
+extern void ext_004E1E90(void* self);
+extern void ext_00662120(void* self);
+extern void ext_006620E0(void* self);
+extern void ext_004E1F50(void* self);
+extern void ext_004E35B0(void* self);
+extern void ext_006A5C5C(void* ptr);
+
+extern void* mem_00B40640;
+extern uint8_t mem_00A85D54[];
+extern void (*mem_00925134)(void);
+
+// @name Unknown::runSimulationStep_004E4690
+// @class Unknown
+// @summary Initializes state, collects active elements, dispatches simulation sub-objects, and cleans up.
+// @field Unknown +0x1a0 uint8_t field_0x1a0
+// @field Unknown +0x2fc uint8_t field_0x2fc
+// @field Unknown +0x594 uint32_t field_0x594
+// @field Unknown +0x740 uint8_t field_0x740
+// @field Unknown +0x744 void* field_0x744
+// @field Unknown +0x7f8 uint8_t field_0x7f8
+// @field Unknown +0x864 uint8_t field_0x864
+// @field Unknown +0x9d0 int32_t field_0x9d0
+void fn_004E4690(void* self) {
+    uint8_t* s = static_cast<uint8_t*>(self);
+    uint8_t* globalObj = static_cast<uint8_t*>(ext_00594000());
+    float val = *reinterpret_cast<float*>(globalObj + 0x234);
+
+    void* sub7f8 = s + 0x7f8;
+    void* sub864 = s + 0x864;
+    ext_0065ECB0(sub7f8);
+    ext_0065D0A0(sub7f8, val);
+    ext_005865D0(s + 0x1a0, globalObj + 0x258, sub864);
+
+    mem_00B40640 = sub864;
+
+    struct PtrVec {
+        uint32_t pad;
+        uint32_t* begin;
+        uint32_t* end;
+        uint32_t* cap;
+    } vec = {0, nullptr, nullptr, nullptr};
+
+    uint32_t firstElem = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(s + 0x2fc));
+    ext_0041A920(&vec, &firstElem);
+
+    struct ListIter {
+        void* container;
+        void* node;
+    };
+    void* listContainer = s + 0x740;
+    void* sentinel = *reinterpret_cast<void**>(s + 0x744);
+    ListIter it = {listContainer, *reinterpret_cast<void**>(sentinel)};
+
+    while (true) {
+        if (it.container == nullptr || it.container != listContainer) {
+            mem_00925134();
+        }
+        if (it.node == *reinterpret_cast<void**>(static_cast<uint8_t*>(listContainer) + 4)) {
+            break;
+        }
+        if (it.container == nullptr || it.node == *reinterpret_cast<void**>(static_cast<uint8_t*>(it.container) + 4)) {
+            mem_00925134();
+        }
+        uint32_t* elemPtr = reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(it.node) + 0x28);
+        if (vec.begin != nullptr && (vec.end - vec.begin) < (vec.cap - vec.begin)) {
+            *vec.end = *elemPtr;
+            vec.end += 1;
+        } else {
+            if (vec.begin > vec.end) {
+                mem_00925134();
+            }
+            uint8_t dummyOut[16];
+            ext_0059A140(&vec, dummyOut, &vec, vec.end, elemPtr);
+        }
+        ext_00673C20(&it);
+    }
+
+    uint8_t state[0x80];
+    ext_004E3A30(state);
+    ext_004E3F20(state, self, &vec);
+    ext_004E1E90(state);
+
+    *reinterpret_cast<uint32_t*>(s + 0x594) = 0;
+    mem_00A85D54[0] = 1;
+
+    ext_00662120(sub864);
+    int32_t count = *reinterpret_cast<int32_t*>(s + 0x9d0);
+    for (int32_t i = 0; i <= count; ++i) {
+        ext_006620E0(sub864);
+    }
+
+    ext_004E1F50(state);
+    mem_00B40640 = globalObj + 0x168;
+    mem_00A85D54[0] = 0;
+    ext_004E35B0(state);
+
+    if (vec.begin != nullptr) {
+        ext_006A5C5C(vec.begin);
+    }
+}
+} // namespace lift_004E4690
