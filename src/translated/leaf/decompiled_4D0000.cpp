@@ -4755,3 +4755,180 @@ void fn_004DCB90(void* self, const void* str) {
     ext_004C0340();
 }
 } // namespace lift_004DCB90
+
+// [0x004D0760]
+namespace lift_004D0760 {
+// Known callee 0x004D0050: Unknown::resetStringTablesAndFloats_004D0050
+extern void __thiscall ext_004D0050(void* self);
+// Known callee 0x0063EFE0: sub_0063EFE0 (vector search by name; returns item or sentinel)
+extern uint32_t __thiscall ext_0063EFE0(void* self, uint32_t name);
+// Known callee 0x0053F5F0: parseIntFromStringProp (cdecl: dst int*, item slot)
+extern void __cdecl ext_0053F5F0(void* out, void* item_slot);
+// Known callee 0x00427640: checkStringEqualsConst (cdecl: out bool*, obj_ptr_ptr)
+extern void __cdecl ext_00427640(void* out_bool, void* obj_ptr_ptr);
+// Known callee 0x0063F530: Unknown::findNamedEntryValue_0063F530
+extern uint32_t __thiscall ext_0063F530(void* self, uint32_t a0, uint32_t a1, uint32_t a2);
+// Known callee 0x004D0260: sub_004D0260 (looks up two named items in container; parses ints into self+0/+4)
+extern void __thiscall ext_004D0260(void* self, uint32_t container);
+// Known callee 0x004275E0: assignVirtualString (cdecl: dst std::string*, obj)
+extern void __cdecl ext_004275E0(void* dst, void* obj);
+// Known callee 0x00427A60: advanceIteratorUntilMatch (iter is a 3-dword checked iterator)
+extern void __thiscall ext_00427A60(void* iter);
+// Known callee 0x004D0360: Unknown::loadTransformData_004D0360
+extern void __thiscall ext_004D0360(void* self, uint32_t elem);
+
+extern uint32_t mem_00A9FAD0;
+extern uint32_t mem_00A9F73C;
+extern uint32_t mem_00A9F68C;
+extern uint32_t mem_00A9ED8C;
+extern uint32_t mem_00A9F3D8;
+extern uint32_t mem_00A9F444;
+extern uint32_t mem_00A9F53C;
+extern uint32_t mem_00A9F540;
+extern uint32_t mem_00A9F544;
+extern uint32_t mem_00A9F548;
+extern uint32_t mem_00A9F410;
+extern uint32_t mem_00925134;
+extern uint32_t mem_00A9ED7C;
+extern uint32_t mem_00924FC0;
+
+static inline bool is_sentinel_004D0760(uint32_t p) {
+    return p == 0x00B53A34u || p == 0x00B53B30u || p == 0x00B53AB0u ||
+           p == 0x00B53A70u || p == 0x00B53AF0u;
+}
+
+static inline uint32_t normalize_004D0760(uint32_t p) {
+    return is_sentinel_004D0760(p) ? 0x00B53B30u : p;
+}
+
+static inline void* addr_to_ptr_004D0760(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+// Original calls _invalid_parameter_noinfo on failed bounds/null checks.
+static inline void check_004D0760(bool ok) {
+    if (!ok) {
+        std::abort();
+    }
+}
+
+static inline uint32_t find_004D0760(uint32_t key, uint32_t name) {
+    return ext_0063EFE0(addr_to_ptr_004D0760(key), name);
+}
+
+// Stores the item found by (key, name) into a temp and calls checkStringEquals into self+off.
+static inline void check_string_004D0760(void* self, ptrdiff_t off, uint32_t key, uint32_t name) {
+    uint32_t slot = find_004D0760(key, name);
+    ext_00427640(&lift_field<uint8_t>(self, off), &slot);
+}
+
+// Assigns the string property of the found item into the std::string at self+off.
+static inline void assign_string_004D0760(void* self, ptrdiff_t off, uint32_t key, uint32_t name) {
+    uint32_t item = find_004D0760(key, name);
+    ext_004275E0(&lift_field<uint8_t>(self, off), addr_to_ptr_004D0760(item));
+}
+
+// Parses an int from the found item into self+off.
+static inline void parse_int_004D0760(void* self, ptrdiff_t off, uint32_t key, uint32_t name) {
+    uint32_t slot = find_004D0760(key, name);
+    ext_0053F5F0(&lift_field<uint8_t>(self, off), &slot);
+}
+
+// @name Unknown::loadNamedTransformHeader_004D0760
+// @class Unknown
+// @summary Resets the object, parses ints and bool flags from named items of a node, fills four std::string slots, and walks the node's record range to populate 0x54-byte records; clears or sets the validity flag at +0x8d.
+// @field Unknown +0x00 int32_t field_0x00
+// @field Unknown +0x04 int32_t field_0x04
+// @field Unknown +0x08 int32_t field_0x08
+// @field Unknown +0x0c uint8_t field_0x0c
+// @field Unknown +0x10 uint8_t field_0x10
+// @field Unknown +0x18 std::string field_0x18
+// @field Unknown +0x34 std::string field_0x34
+// @field Unknown +0x50 std::string field_0x50
+// @field Unknown +0x6c std::string field_0x6c
+// @field Unknown +0x88 uint8_t field_0x88
+// @field Unknown +0x89 uint8_t field_0x89
+// @field Unknown +0x8a uint8_t field_0x8a
+// @field Unknown +0x8b uint8_t field_0x8b
+// @field Unknown +0x8d uint8_t field_0x8d
+// @field Unknown +0x90 uint8_t field_0x90
+
+void fn_004D0760(void* self, uint32_t name) {
+    (void)&mem_00925134;
+    (void)&mem_00924FC0;
+
+    ext_004D0050(self);
+
+    uint32_t key = name;
+    if (is_sentinel_004D0760(key)) {
+        lift_field<uint8_t>(self, 0x8d) = 0;
+        return;
+    }
+
+    parse_int_004D0760(self, 0x00, key, mem_00A9FAD0);
+    check_string_004D0760(self, 0x0c, key, mem_00A9F73C);
+    parse_int_004D0760(self, 0x08, key, mem_00A9F68C);
+
+    uint32_t anim = normalize_004D0760(ext_0063F530(addr_to_ptr_004D0760(key), mem_00A9ED8C, 0, 1));
+    ext_004D0260(&lift_field<uint8_t>(self, 0x10), anim);
+
+    uint32_t c = normalize_004D0760(ext_0063F530(addr_to_ptr_004D0760(key), mem_00A9F3D8, 0, 1));
+    parse_int_004D0760(self, 0x04, c, mem_00A9F444);
+
+    assign_string_004D0760(self, 0x18, c, mem_00A9F53C);
+    assign_string_004D0760(self, 0x34, c, mem_00A9F540);
+    assign_string_004D0760(self, 0x50, c, mem_00A9F544);
+    assign_string_004D0760(self, 0x6c, c, mem_00A9F548);
+
+    c = normalize_004D0760(ext_0063F530(addr_to_ptr_004D0760(key), mem_00A9F410, 0, 1));
+    check_string_004D0760(self, 0x88, c, mem_00A9F53C);
+    check_string_004D0760(self, 0x89, c, mem_00A9F540);
+    check_string_004D0760(self, 0x8a, c, mem_00A9F544);
+    check_string_004D0760(self, 0x8b, c, mem_00A9F548);
+
+    // Range iteration over the container at key+0x24: [+4] = begin, [+8] = end.
+    uint32_t* container_words = reinterpret_cast<uint32_t*>(addr_to_ptr_004D0760(key + 0x24));
+    uint32_t container = key + 0x24;
+
+    check_004D0760(container_words[1] <= container_words[2]);
+    uint32_t iter1[3] = {container, container, container_words[1]};
+    ext_00427A60(iter1);
+
+    uint32_t end_val = container_words[2];
+    check_004D0760(container_words[1] <= end_val);
+    uint32_t iter2[3] = {container, container, end_val};
+    ext_00427A60(iter2);
+
+    uint8_t* rec = &lift_field<uint8_t>(self, 0x90);
+
+    for (;;) {
+        uint32_t cont = iter1[1];
+        check_004D0760(cont != 0 && cont == iter2[1]);
+
+        uint32_t cur = iter1[2];
+        if (cur >= iter2[2]) {
+            break;
+        }
+
+        check_004D0760(cont != 0);
+        check_004D0760(cur < *reinterpret_cast<uint32_t*>(addr_to_ptr_004D0760(cont + 8)));
+
+        uint32_t elem = *reinterpret_cast<uint32_t*>(addr_to_ptr_004D0760(cur));
+        const char* wanted = reinterpret_cast<const char*>(addr_to_ptr_004D0760(mem_00A9ED7C));
+        bool eq = *reinterpret_cast<std::string*>(addr_to_ptr_004D0760(elem + 4)) == wanted;
+
+        if (eq) {
+            uint8_t* out_rec = rec;
+            rec += 0x54;
+            check_004D0760(cur < *reinterpret_cast<uint32_t*>(addr_to_ptr_004D0760(cont + 8)));
+            ext_004D0360(out_rec, elem);
+        }
+
+        check_004D0760(cur < *reinterpret_cast<uint32_t*>(addr_to_ptr_004D0760(cont + 8)));
+        iter1[2] = cur + 4;
+        ext_00427A60(iter1);
+    }
+
+    lift_field<uint8_t>(self, 0x8d) = 1;
+}
+} // namespace lift_004D0760
