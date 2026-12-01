@@ -3468,3 +3468,187 @@ void* __thiscall fn_00754870(void* self, void* arg0, void* arg1) {
     return obj;
 }
 } // namespace lift_00754870
+
+// [0x007527C0]
+namespace lift_007527C0 {
+// @name DxfReader::read3DFace
+// @class DxfReader
+// @summary Reads a DXF 3DFACE entity from the input stream, creates a 3- or 4-vertex mesh object with material/color, and returns it.
+// @field DxfReader +0x04 void* sceneDoc
+// @field DxfReader +0xac void* fileHandle
+// @field DxfReader +0xfc int32_t materialCounter
+// @field DxfReader +0x128 uint8_t layerColorMap
+// @field DxfReader +0x13c void*[256] colorMaterials
+
+
+
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void __cdecl ext_006A5C5C(void* ptr);
+extern uint8_t __thiscall ext_007515F0(void* self, int32_t* outTag, char* outLine);
+extern int32_t __thiscall ext_006D36F0(void* self);
+extern void* __thiscall ext_0077FB40(void* self);
+extern void __thiscall ext_006D7970(void* self, uint32_t n);
+extern uint32_t __thiscall ext_00782E70(void* self, uint32_t key, int32_t* outIndex);
+extern void* __fastcall ext_006B9D80(void* ecx, const char* s);
+extern void* __thiscall ext_006BA260(void* self, int32_t value);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern void* __thiscall ext_006D37E0(void* self, uint32_t arg);
+extern void __thiscall ext_00754AF0(void* self, int32_t colorIndex, double* outRgba);
+extern void __thiscall ext_0070C0E0(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
+extern void __fastcall ext_006B9D70(void* self);
+extern void __thiscall ext_006D8580(void* self, int32_t mode);
+extern int32_t __thiscall ext_006FDB00(void* self, int32_t key, int32_t n);
+extern int32_t __fastcall ext_006DEEC0(void* self);
+extern void __thiscall ext_006D2400(void* self, int32_t index, double value);
+extern void __thiscall ext_006D7ED0(void* self, int32_t a0, int32_t a1, int32_t a2);
+extern void __thiscall ext_006D80B0(void* self, int32_t arg1, int32_t arg2);
+extern void __cdecl ext_006D80A0(void* self);
+
+extern uintptr_t mem_00925184;
+extern uintptr_t mem_0092521C;
+extern uintptr_t mem_009252C4;
+
+void* __thiscall fn_007527C0(void* self) {
+    using FtellFn = int32_t(__cdecl*)(void*);
+    using FseekFn = int32_t(__cdecl*)(void*, int32_t, int32_t);
+    using SscanfFn = int32_t(__cdecl*)(const char*, const char*, ...);
+
+    auto ftell_fn = reinterpret_cast<FtellFn>(mem_00925184);
+    auto fseek_fn = reinterpret_cast<FseekFn>(mem_009252C4);
+    auto sscanf_fn = reinterpret_cast<SscanfFn>(mem_0092521C);
+
+    char* lineBuf = static_cast<char*>(ext_006A5C62(0x4d8));
+    char* nameBuf = static_cast<char*>(ext_006A5C62(0x4d8));
+
+    double coords[4][3] = {};
+    int32_t tag = 0;
+    int32_t colorIndex = 0;
+    int32_t val_28 = 0;
+
+    void* fileHandle = lift_field<void*>(self, 0xac);
+    int32_t filePos = ftell_fn(fileHandle);
+
+    if (!ext_007515F0(self, &tag, lineBuf)) {
+        ext_006A5C5C(lineBuf);
+        ext_006A5C5C(nameBuf);
+        return nullptr;
+    }
+
+    while (true) {
+        switch (tag) {
+            case 8:
+                std::strcpy(nameBuf, lineBuf);
+                break;
+            case 10:
+            case 11:
+            case 12:
+            case 13:
+                sscanf_fn(lineBuf, reinterpret_cast<const char*>(0xaae640), &coords[tag - 10][0]);
+                break;
+            case 20:
+            case 21:
+            case 22:
+            case 23:
+                sscanf_fn(lineBuf, reinterpret_cast<const char*>(0xaae640), &coords[tag - 20][1]);
+                break;
+            case 30:
+            case 31:
+            case 32:
+            case 33:
+                sscanf_fn(lineBuf, reinterpret_cast<const char*>(0xaae640), &coords[tag - 30][2]);
+                break;
+            case 62:
+                sscanf_fn(lineBuf, reinterpret_cast<const char*>(0xaa86a4), &colorIndex);
+                break;
+            case 70:
+                sscanf_fn(lineBuf, reinterpret_cast<const char*>(0xaa86a4), &val_28);
+                break;
+            default:
+                break;
+        }
+
+        if (tag == 0) {
+            break;
+        }
+
+        filePos = ftell_fn(lift_field<void*>(self, 0xac));
+        if (!ext_007515F0(self, &tag, lineBuf)) {
+            ext_006A5C5C(lineBuf);
+            ext_006A5C5C(nameBuf);
+            return nullptr;
+        }
+    }
+
+    fseek_fn(lift_field<void*>(self, 0xac), filePos, 0);
+
+    void* sceneDoc = lift_field<void*>(self, 0x04);
+    void* meshObj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006D36F0(sceneDoc)));
+
+    int32_t numVerts = 4;
+    if (coords[2][0] == coords[3][0] &&
+        coords[2][1] == coords[3][1] &&
+        coords[2][2] == coords[3][2]) {
+        numVerts = 3;
+    }
+
+    double colorRgba[4];
+    ext_0077FB40(colorRgba);
+    ext_006D7970(meshObj, static_cast<uint32_t>(numVerts));
+
+    int32_t groupIdx = 0;
+
+    if (colorIndex == 0) {
+        int32_t idx = static_cast<int32_t>(
+            ext_00782E70(static_cast<uint8_t*>(self) + 0x128,
+                         static_cast<uint32_t>(reinterpret_cast<uintptr_t>(nameBuf)),
+                         nullptr));
+        colorIndex = idx < 0 ? -idx : idx;
+    }
+
+    if (colorIndex > 0) {
+        void** matSlot = &lift_field<void*>(self, 0x13c + 4 * colorIndex);
+        if (*matSlot == nullptr) {
+            uint8_t matName[64];
+            ext_006B9D80(matName, reinterpret_cast<const char*>(0xaad40c));
+            int32_t matCounter = lift_field<int32_t>(self, 0xfc);
+            lift_field<int32_t>(self, 0xfc) = matCounter + 1;
+            ext_006BA260(matName, matCounter);
+            int32_t key = ext_006E7460(matName);
+            void* mat = ext_006D37E0(lift_field<void*>(self, 0x04), static_cast<uint32_t>(key));
+            *matSlot = mat;
+            ext_00754AF0(self, colorIndex, colorRgba);
+
+            uint32_t raw[8];
+            std::memcpy(raw, colorRgba, sizeof(raw));
+            ext_0070C0E0(*matSlot, raw[0], raw[1], raw[2], raw[3], raw[4], raw[5], raw[6], raw[7]);
+            ext_006B9D70(matName);
+        }
+
+        ext_006D8580(meshObj, 3);
+        int32_t g = ext_006FDB00(meshObj, static_cast<int32_t>(reinterpret_cast<uintptr_t>(*matSlot)), 0);
+        if (g >= 0) {
+            groupIdx = g;
+        }
+    }
+
+    uint8_t* vertPtr = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_006DEEC0(meshObj)));
+    for (int32_t i = numVerts - 1; i >= 0; --i) {
+        ext_006D2400(vertPtr, 0, coords[i][0]);
+        ext_006D2400(vertPtr, 1, coords[i][2]);
+        ext_006D2400(vertPtr, 2, -coords[i][1]);
+        vertPtr += 0x20;
+    }
+
+    ext_006D7ED0(meshObj, groupIdx, -1, -1);
+    for (int32_t i = 0; i < numVerts; ++i) {
+        ext_006D80B0(meshObj, i, -1);
+    }
+
+    ext_006D80A0(meshObj);
+    ext_006A5C5C(nameBuf);
+    ext_006A5C5C(lineBuf);
+    ext_006D80A0(colorRgba);
+
+    return meshObj;
+}
+} // namespace lift_007527C0
