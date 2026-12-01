@@ -8623,3 +8623,138 @@ void __thiscall fn_00452F90(void* self) {
     ext_006A6D5C(strVec1, 4, 3, reinterpret_cast<void*>(mem_009242F4));
 }
 } // namespace lift_00452F90
+
+// [0x0045D270]
+namespace lift_0045D270 {
+// @name initShaderOrMaterialParams_0045D270
+// @summary Looks up 27 named entries via mem_00AED9D0/ext_0052ADA0 into fields +0xC4..+0xE4 and +0x288..+0x2CC, then initializes +0x2CC alpha to 0.5f via ext_00669E40.
+// @field Unknown +0xC4 std::uint32_t field_0xc4
+// @field Unknown +0xC8 std::uint32_t field_0xc8
+// @field Unknown +0xCC std::uint32_t field_0xcc
+// @field Unknown +0xD0 std::uint32_t field_0xd0
+// @field Unknown +0xD4 std::uint32_t field_0xd4
+// @field Unknown +0xD8 std::uint32_t field_0xd8
+// @field Unknown +0xDC std::uint32_t field_0xdc
+// @field Unknown +0xE0 std::uint32_t field_0xe0
+// @field Unknown +0xE4 std::uint32_t field_0xe4
+// @field Unknown +0x288 std::uint32_t field_0x288
+// @field Unknown +0x28C std::uint32_t field_0x28c
+// @field Unknown +0x290 std::uint32_t field_0x290
+// @field Unknown +0x294 std::uint32_t field_0x294
+// @field Unknown +0x298 std::uint32_t field_0x298
+// @field Unknown +0x29C std::uint32_t field_0x29c
+// @field Unknown +0x2A0 std::uint32_t field_0x2a0
+// @field Unknown +0x2A4 std::uint32_t field_0x2a4
+// @field Unknown +0x2A8 std::uint32_t field_0x2a8
+// @field Unknown +0x2AC std::uint32_t field_0x2ac
+// @field Unknown +0x2B0 std::uint32_t field_0x2b0
+// @field Unknown +0x2B4 std::uint32_t field_0x2b4
+// @field Unknown +0x2B8 std::uint32_t field_0x2b8
+// @field Unknown +0x2BC std::uint32_t field_0x2bc
+// @field Unknown +0x2C0 std::uint32_t field_0x2c0
+// @field Unknown +0x2C4 std::uint32_t field_0x2c4
+// @field Unknown +0x2C8 std::uint32_t field_0x2c8
+// @field Unknown +0x2CC void* field_0x2cc
+
+extern std::uint32_t __thiscall ext_0052ADA0(void* self, void* str);
+extern void __thiscall ext_00669E40(void* self, float a0, float a1, float a2, float a3);
+
+extern void* mem_00AED9D0;
+extern void* mem_00924FE4; // MSVCP80 basic_string(const char*) ctor (IAT slot)
+extern void* mem_00924FF4; // MSVCP80 ~basic_string() dtor (IAT slot)
+extern const char* mem_00A9ED90;
+extern const char* mem_00A9ED60;
+extern float mem_009324A4;
+
+namespace {
+
+using StringCtorFn = void(__thiscall*)(void* thisPtr, const char* s);
+using StringDtorFn = void(__thiscall*)(void* thisPtr);
+
+inline void call_string_ctor(void* thisPtr, const char* s) {
+    (*reinterpret_cast<StringCtorFn*>(&mem_00924FE4))(thisPtr, s);
+}
+
+inline void call_string_dtor(void* thisPtr) {
+    (*reinterpret_cast<StringDtorFn*>(&mem_00924FF4))(thisPtr);
+}
+
+inline std::uint32_t lookup_entry(void* registry, const char* name) {
+    alignas(4) std::uint8_t tempStr[0x1C];
+    call_string_ctor(tempStr, name);
+    std::uint32_t result = ext_0052ADA0(registry, tempStr);
+    call_string_dtor(tempStr);
+    return result;
+}
+
+struct LookupSlot {
+    std::uintptr_t offset;
+    std::uintptr_t nameAddr;
+};
+
+constexpr LookupSlot kLiteralSlots1[] = {
+    {0x2B8, 0x00934448u},
+    {0x0C4, 0x009346B8u},
+    {0x0C8, 0x00934678u},
+    {0x0CC, 0x00934638u},
+    {0x0D0, 0x009344A8u},
+    {0x0D4, 0x00934474u},
+    {0x0D8, 0x00934608u},
+    {0x288, 0x00934528u},
+};
+
+constexpr LookupSlot kLiteralSlots2[] = {
+    {0x2C0, 0x0093455Cu},
+    {0x2BC, 0x0093458Cu},
+    {0x2C8, 0x009344CCu},
+    {0x2CC, 0x009344CCu},
+    {0x2C4, 0x009347E4u},
+    {0x0DC, 0x009345D8u},
+    {0x0E0, 0x00937F18u},
+    {0x0E4, 0x00937F08u},
+    {0x2B4, 0x009344F0u},
+    {0x290, 0x009347B4u},
+    {0x294, 0x00934804u},
+    {0x298, 0x00928D38u},
+};
+
+constexpr LookupSlot kLiteralSlots3[] = {
+    {0x2A0, 0x00934884u},
+    {0x2A4, 0x00928D30u},
+    {0x2A8, 0x0093481Cu},
+    {0x2AC, 0x00934860u},
+    {0x2B0, 0x00928C00u},
+};
+
+} // namespace
+
+void __thiscall fn_0045D270(void* self) {
+    void* registry = mem_00AED9D0;
+
+    for (const auto& slot : kLiteralSlots1) {
+        lift_field<std::uint32_t>(self, static_cast<ptrdiff_t>(slot.offset)) =
+            lookup_entry(registry, reinterpret_cast<const char*>(slot.nameAddr));
+    }
+
+    lift_field<std::uint32_t>(self, 0x28C) = lookup_entry(registry, mem_00A9ED90);
+
+    for (const auto& slot : kLiteralSlots2) {
+        lift_field<std::uint32_t>(self, static_cast<ptrdiff_t>(slot.offset)) =
+            lookup_entry(registry, reinterpret_cast<const char*>(slot.nameAddr));
+    }
+
+    lift_field<std::uint32_t>(self, 0x29C) = lookup_entry(registry, mem_00A9ED60);
+
+    for (const auto& slot : kLiteralSlots3) {
+        lift_field<std::uint32_t>(self, static_cast<ptrdiff_t>(slot.offset)) =
+            lookup_entry(registry, reinterpret_cast<const char*>(slot.nameAddr));
+    }
+
+    void* target = lift_field<void*>(self, 0x2CC);
+    float a0 = lift_field<float>(target, 0x0);
+    float a1 = lift_field<float>(target, 0x4);
+    float a2 = lift_field<float>(target, 0x8);
+    float a3 = mem_009324A4;
+    ext_00669E40(target, a0, a1, a2, a3);
+}
+} // namespace lift_0045D270
