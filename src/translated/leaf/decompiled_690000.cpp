@@ -7812,3 +7812,72 @@ void __thiscall fn_0069B9E0(void* self) {
     releasePairObj_0069B9E0(&var_pair);
 }
 } // namespace lift_0069B9E0
+
+// [0x0069B800] sub_0069B800 (277 bytes)
+namespace lift_0069B800 {
+// Known callee 0x005010D0: ObjectRange::findByVirtualKeyChecked (thiscall: self = [this+0x18], arg = value; returns found element or null)
+extern void* ext_005010D0(void* self, void* value);
+// Known callee 0x00685E40: FindCachedEntry_00685E40 (thiscall: self = found element, arg = key string)
+extern void ext_00685E40(void* self, void* key);
+// Known callee 0x00685AE0: Unknown::setStringAndRefreshRef_00685AE0 (thiscall: self = found element, arg = string)
+extern void ext_00685AE0(void* self, const void* arg);
+// Known callee 0x0041A920: Unknown::push_back_0041A920 (thiscall: self = vector, arg = pointer to 4-byte element)
+extern void ext_0041A920(void* self, uintptr_t* valuePtr);
+// Known callee 0x00527EC0: VectorPtrFindAndErase (thiscall: self = vector, arg = pointer to the element pointer)
+extern int32_t ext_00527EC0(void* self, uintptr_t* target_ptr);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT thunk, cdecl: operator new(size); returns allocation or null)
+extern void* ext_006A5C62(uint32_t size);
+// Known callee 0x006862C0: sub_006862C0 (thiscall: self = new object, args = arg1, arg2, arg3; returns this)
+extern void* ext_006862C0(void* self, void* arg1, void* arg2, void* arg3);
+// IAT slot MSVCP80 std::basic_string<char>::operator=(const string&); called through the slot.
+extern int mem_00924FDC;
+
+// @name Unknown::resolveAndInsert_0069B800
+// @class Unknown
+// @summary Returns null unless +0x14 is set; looks up arg1 via +0x18 (or allocates a 0x90-byte object on miss), initializes the element with arg2/arg3/arg4, assigns arg4 to its +0x6C string, pushes the element into the +0x14 vector and, on the lookup-hit path, also erases it from the +0x18 vector; returns the element.
+// @field Unknown +0x14 void* field_0x14
+// @field Unknown +0x18 void* field_0x18
+void* fn_0069B800(void* self, void* arg1, void* arg2, void* arg3, const void* arg4) {
+    using StringAssignFn = void* (*)(void* self, const void* rhs);
+
+    if (lift_field<void*>(self, 0x14) == nullptr) {
+        return nullptr;
+    }
+
+    void* ptr18 = lift_field<void*>(self, 0x18);
+    void* found = nullptr;
+
+    if (ptr18 != nullptr) {
+        found = ext_005010D0(ptr18, arg1);
+        if (found != nullptr) {
+            ext_00685E40(found, arg2);
+            ext_00685AE0(found, arg3);
+            (*reinterpret_cast<StringAssignFn*>(&mem_00924FDC))(
+                static_cast<uint8_t*>(found) + 0x6C, arg4);
+
+            uintptr_t slotInsert = reinterpret_cast<uintptr_t>(found);
+            ext_0041A920(lift_field<void*>(self, 0x14), &slotInsert);
+
+            uintptr_t slotErase = reinterpret_cast<uintptr_t>(found);
+            ext_00527EC0(ptr18, &slotErase);
+            return found;
+        }
+    }
+
+    // Miss path: allocate a 0x90-byte object and initialize it (null if allocation failed;
+    // the original then assigns through a null-based address, same as the asm).
+    void* obj = ext_006A5C62(0x90);
+    if (obj != nullptr) {
+        found = ext_006862C0(obj, arg1, arg2, arg3);
+    } else {
+        found = nullptr;
+    }
+
+    (*reinterpret_cast<StringAssignFn*>(&mem_00924FDC))(
+        static_cast<uint8_t*>(found) + 0x6C, arg4);
+
+    uintptr_t slotPush = reinterpret_cast<uintptr_t>(found);
+    ext_0041A920(lift_field<void*>(self, 0x14), &slotPush);
+    return found;
+}
+} // namespace lift_0069B800
