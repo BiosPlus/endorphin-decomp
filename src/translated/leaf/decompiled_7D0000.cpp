@@ -8197,3 +8197,67 @@ int32_t sub_007DC220(void* arg0, void* arg1) {
     return lift_field<int32_t>(res, 0x1c);
 }
 } // namespace lift_007DC220
+
+// [0x007DFC20]
+namespace lift_007DFC20 {
+extern int32_t ext_007DEF80(void* self, void* list);
+extern uint32_t ext_007DF610(void* self_ptr);
+extern int32_t ext_007DF800(void* arg0, void* arg1, int32_t* arg2, int32_t arg3, void* arg4, int32_t* arg5, int32_t arg6);
+
+// @name ContactGroupProcessor::updateAndProcessContacts
+// @class ContactGroupProcessor
+// @summary Rebuilds overlap pairs, processes collision cells and contact groups, and resets cell counts if successful.
+// @field ContactGroupProcessor +0x00 uint32_t flags
+// @field ContactGroupProcessor +0x14 int32_t** activeCells
+// @field ContactGroupProcessor +0x1c int32_t activeCellCount
+// @field ContactGroupProcessor +0x44 int32_t field_0x44
+// @field ContactGroupProcessor +0x48 int32_t field_0x48
+// @field ContactGroupProcessor +0x4c int32_t field_0x4c
+int32_t fn_007DFC20(void* self, void* arg1, void* arg2, int32_t* arg3, int32_t arg4, void* arg5, int32_t* arg6, int32_t arg7) {
+    *arg3 = 0;
+    *arg6 = 0;
+
+    uint32_t flags = lift_field<uint32_t>(self, 0x00);
+    if ((flags & 0x4u) == 0) {
+        if ((flags & 0x6u) == 0) {
+            if (flags == 0) {
+                lift_field<int32_t>(self, 0x44) = 0;
+            }
+            if (ext_007DEF80(self, arg1) != 0) {
+                lift_field<uint32_t>(self, 0x00) &= ~0x1u;
+            } else {
+                lift_field<uint32_t>(self, 0x00) |= 0x1u;
+            }
+        }
+        if (ext_007DF610(self) != 0) {
+            lift_field<uint32_t>(self, 0x00) &= ~0x2u;
+        } else {
+            lift_field<uint32_t>(self, 0x00) |= 0x2u;
+        }
+        lift_field<int32_t>(self, 0x48) = 0;
+        lift_field<int32_t>(self, 0x4c) = 0;
+    }
+
+    if (ext_007DF800(self, arg2, arg3, arg4, arg5, arg6, arg7) != 0) {
+        lift_field<uint32_t>(self, 0x00) &= ~0x4u;
+    } else {
+        lift_field<uint32_t>(self, 0x00) |= 0x4u;
+    }
+
+    if ((lift_field<uint8_t>(self, 0x00) & 0x6u) == 0) {
+        int32_t count = lift_field<int32_t>(self, 0x1c);
+        if (count > 0) {
+            int32_t** cells = lift_field<int32_t**>(self, 0x14);
+            for (int32_t i = 0; i < count; ++i) {
+                *cells[i] = 0;
+            }
+        }
+        lift_field<int32_t>(self, 0x1c) = 0;
+        if (lift_field<uint32_t>(self, 0x00) == 0) {
+            return 1;
+        }
+    }
+
+    return 0;
+}
+} // namespace lift_007DFC20

@@ -8,10 +8,16 @@
 // Recovered field layout for ContactGroupProcessor:
 namespace lifted_layout {
 struct ContactGroupProcessor_Fields {
+    // +0x0   uint32_t                 flags  (evidence: 0x007DFC20)
     // +0x8   void*                    context  (evidence: 0x007DF800)
+    // +0x14  int32_t**                activeCells  (evidence: 0x007DFC20)
+    // +0x1C  int32_t                  activeCellCount  (evidence: 0x007DFC20)
     // +0x2C  uint8_t*                 entries  (evidence: 0x007DF800)
     // +0x34  int32_t                  entryCount  (evidence: 0x007DF800)
-    // +0x48  int32_t                  pairIndex  (evidence: 0x007DF800)
-    // +0x4C  int32_t                  groupIndex  (evidence: 0x007DF800)
+    // +0x44  int32_t                  field_0x44  (evidence: 0x007DFC20)
+    // +0x48  int32_t                  field_0x48  (evidence: 0x007DFC20) // CONFLICT: multiple definitions at +0x48
+    // +0x48  int32_t                  pairIndex  (evidence: 0x007DF800) // CONFLICT: multiple definitions at +0x48
+    // +0x4C  int32_t                  field_0x4c  (evidence: 0x007DFC20) // CONFLICT: multiple definitions at +0x4C
+    // +0x4C  int32_t                  groupIndex  (evidence: 0x007DF800) // CONFLICT: multiple definitions at +0x4C
 };
 } // namespace lifted_layout
