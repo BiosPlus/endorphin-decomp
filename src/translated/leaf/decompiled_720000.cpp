@@ -8126,3 +8126,28 @@ uint8_t __thiscall fn_0072F230(void* self, uint32_t arg0) {
     return 1;
 }
 } // namespace lift_0072F230
+
+// [0x00726610] sub_00726610 (128 bytes)
+namespace lift_00726610 {
+extern int32_t __fastcall ext_006E7460(void* self);
+extern char* __cdecl ext_006FE2A0(char* out, const char* baseDir, const char* path);
+extern void* __thiscall ext_006B9E60(void* self, void* arg);
+extern void __thiscall ext_006B9D70(void* self);
+
+// @name ResolveAndSetPath
+// @class Unknown
+// @summary Resolves a path relative to the base directory at +0x18, stores it in the field at +0x148, and returns its value.
+// @field Unknown +0x18 void* field_0x18
+// @field Unknown +0x148 void* field_0x148
+int32_t __thiscall fn_00726610(void* self, const char* path) {
+    alignas(8) char resolved[0x48];
+    const char* baseDir = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(static_cast<uint8_t*>(self) + 0x18)));
+    char* res = ext_006FE2A0(resolved, baseDir, path);
+
+    void* target = static_cast<uint8_t*>(self) + 0x148;
+    ext_006B9E60(target, res);
+    ext_006B9D70(resolved);
+
+    return ext_006E7460(target);
+}
+} // namespace lift_00726610
