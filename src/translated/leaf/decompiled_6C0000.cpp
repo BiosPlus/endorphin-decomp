@@ -5845,3 +5845,141 @@ int32_t fn_006C4CF0(void* self, uint32_t key0, uint32_t key1, uint32_t key2, uin
     return -1;
 }
 } // namespace lift_006C4CF0
+
+// [0x006C5600] sub_006C5600 (832 bytes)
+namespace lift_006C5600 {
+// Callees (32-bit thiscall/fastcall ABI, modelled as plain C++ functions).
+extern int32_t ext_007025B0(void* self);
+extern void* ext_0071E380(void* self, int32_t arg1);
+extern void ext_0071F070(void* self, void* owner);
+extern void* ext_0071E680(void* self);
+extern void* ext_0071E6C0(void* self);
+extern void* ext_0071E6E0(void* self);
+extern void* ext_0071E6A0(void* self);
+extern void* ext_006E7440(void* self, uint32_t index);
+extern void ext_0071E510(void* self);
+extern void* ext_0071E670(void* self);
+extern uint8_t ext_006E8C60(void* self, uint32_t key);
+extern void* ext_0071E690(void* self);
+extern uint8_t ext_006E8F70(void* self, uint32_t value);
+extern void* ext_0071E6B0(void* self);
+extern uint8_t ext_006E9150(void* self, uint32_t key);
+extern void* ext_0071E6D0(void* self);
+extern uint8_t ext_006E9390(void* self, uint32_t key);
+extern int32_t ext_006E7460(void* self);
+extern void ext_006E98E0(void* self);
+extern uint8_t ext_006E8BF0(void* self, int32_t index);
+extern uint8_t ext_006E8EF0(void* self, uint32_t key);
+extern uint8_t ext_006E90D0(void* self, uint32_t key);
+extern uint8_t ext_006E92B0(void* self, uint32_t arg0);
+
+namespace {
+
+// Converts a 32-bit guest address/value to a host pointer.
+inline void* as_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+// Element count of a DynArray-style header (count at +0x00).
+inline int32_t dyn_count(void* arr) {
+    return lift_field<int32_t>(arr, 0x00);
+}
+
+// Element i of a DynArray-style header (data pointer at +0x10, 4-byte entries).
+inline uint32_t dyn_at(void* arr, int32_t i) {
+    uint32_t data = lift_field<uint32_t>(arr, 0x10);
+    return static_cast<uint32_t*>(as_ptr(data))[i];
+}
+
+} // namespace
+
+// @name Unknown::applyStateAndRefreshLists_006C5600
+// @class Unknown
+// @summary Returns true when the object's current state matches arg1; otherwise reports a state code via ext_006E7440 (returns false) or, in the normal path, rebuilds the keyed lists on the current/arg1 objects (recursing once for arg3 == 1) and returns true.
+// @field Unknown +0x4E8 uint8_t field_0x4E8
+
+bool fn_006C5600(void* self, uint32_t arg1, uint8_t arg2, uint8_t arg3) {
+    // Two stack temporaries (esp+0x0C and esp+0x10 in the original frame) share
+    // one buffer, preserving the original aliasing. SEH frame and state-slot writes are omitted.
+    alignas(8) uint8_t frame[0x130] = {};
+    void* objA = frame;        // esp+0x0C: constructed with the flag value
+    void* objB = frame + 4;    // esp+0x10: constructed with self as owner
+
+    const int32_t cur = ext_007025B0(self);
+    void* curp = as_ptr(static_cast<uint32_t>(cur));
+    if (static_cast<uint32_t>(cur) == arg1) {
+        return true;
+    }
+
+    // Value passed to the objA constructor: arg1 when arg2 == 1, otherwise 0.
+    const uint32_t flagValue = (arg2 == 1) ? arg1 : 0u;
+    ext_0071E380(objA, static_cast<int32_t>(flagValue));
+    ext_0071F070(objB, self);
+
+    // Pick a state code from the first non-zero status slot of objA; -1 means none.
+    int32_t status = -1;
+    if (lift_field<int32_t>(ext_0071E680(objA), 0) != 0) {
+        status = 1;
+    } else if (lift_field<int32_t>(ext_0071E6C0(objA), 0) != 0) {
+        status = 3;
+    } else if (lift_field<int32_t>(ext_0071E6E0(objA), 0) != 0) {
+        status = 4;
+    } else if (lift_field<int32_t>(ext_0071E6A0(objA), 0) != 0) {
+        status = 2;
+    }
+
+    if (status >= 0) {
+        ext_006E7440(static_cast<uint8_t*>(self) + 0x4E8, static_cast<uint32_t>(status));
+        ext_0071E510(objA);
+        return false;
+    }
+
+    if (cur != 0) {
+        // Remove each key in the +0x28 list from the object identified by cur; clear its +0x10C.
+        for (int32_t i = 0; i < dyn_count(ext_0071E670(objB)); ++i) {
+            ext_006E8C60(curp, dyn_at(ext_0071E670(objB), i));
+            lift_field<uint32_t>(as_ptr(dyn_at(ext_0071E670(objB), i)), 0x10C) = 0;
+        }
+        // Release one reference per key in the +0x58 list.
+        for (int32_t i = 0; i < dyn_count(ext_0071E690(objB)); ++i) {
+            ext_006E8F70(curp, dyn_at(ext_0071E690(objB), i));
+        }
+        // Release one entry per key in the +0x88 list.
+        for (int32_t i = 0; i < dyn_count(ext_0071E6B0(objB)); ++i) {
+            ext_006E9150(curp, dyn_at(ext_0071E6B0(objB), i));
+        }
+        // Release one entry per key in the +0xB8 list.
+        for (int32_t i = 0; i < dyn_count(ext_0071E6D0(objB)); ++i) {
+            ext_006E9390(curp, dyn_at(ext_0071E6D0(objB), i));
+        }
+    }
+
+    if (arg1 != 0) {
+        if (arg3 == 1) {
+            const int32_t r = ext_006E7460(as_ptr(arg1));
+            if (r != 0) {
+                fn_006C5600(as_ptr(static_cast<uint32_t>(r)), 0u, 1, 0);
+            }
+            ext_006E98E0(as_ptr(arg1));
+        }
+
+        // Register arg1 against each key in the +0x28 list; tag each element's +0x10C with arg1.
+        for (int32_t i = 0; i < dyn_count(ext_0071E670(objB)); ++i) {
+            ext_006E8BF0(as_ptr(arg1), dyn_at(ext_0071E670(objB), i));
+            lift_field<uint32_t>(as_ptr(dyn_at(ext_0071E670(objB), i)), 0x10C) = arg1;
+        }
+        for (int32_t i = 0; i < dyn_count(ext_0071E690(objB)); ++i) {
+            ext_006E8EF0(as_ptr(arg1), dyn_at(ext_0071E690(objB), i));
+        }
+        for (int32_t i = 0; i < dyn_count(ext_0071E6B0(objB)); ++i) {
+            ext_006E90D0(as_ptr(arg1), dyn_at(ext_0071E6B0(objB), i));
+        }
+        for (int32_t i = 0; i < dyn_count(ext_0071E6D0(objB)); ++i) {
+            ext_006E92B0(as_ptr(arg1), dyn_at(ext_0071E6D0(objB), i));
+        }
+    }
+
+    ext_0071E510(objB);
+    return true;
+}
+} // namespace lift_006C5600

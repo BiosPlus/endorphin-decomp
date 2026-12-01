@@ -5533,7 +5533,8 @@ struct Unknown_Fields {
     // +0x4E0 void*                    field_0x4E0  (evidence: 0x006C1DD0) // CONFLICT: multiple definitions at +0x4E0
     // +0x4E0 uint8_t*                 records  (evidence: 0x006C4CF0) // CONFLICT: multiple definitions at +0x4E0
     // +0x4E2 uint8_t                  field_0x4E2  (evidence: 0x004104E0)
-    // +0x4E8 int32_t field_0x4E8 (on the object returned by ext_00594620)  (evidence: 0x00412CE0)
+    // +0x4E8 int32_t field_0x4E8 (on the object returned by ext_00594620)  (evidence: 0x00412CE0) // CONFLICT: multiple definitions at +0x4E8
+    // +0x4E8 uint8_t                  field_0x4E8  (evidence: 0x006C5600) // CONFLICT: multiple definitions at +0x4E8
     // +0x4EC uint32_t                 field_0x4EC  (evidence: 0x00424520, 0x004246E0) // CONFLICT: multiple definitions at +0x4EC
     // +0x4EC HWND                     field_0x4ec  (evidence: 0x00424600) // CONFLICT: multiple definitions at +0x4EC
     // +0x4F0 uint8_t                  dirtyFlag  (evidence: 0x00484770) // CONFLICT: multiple definitions at +0x4F0
