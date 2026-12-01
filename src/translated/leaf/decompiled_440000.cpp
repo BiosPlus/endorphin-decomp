@@ -8400,3 +8400,120 @@ void* __thiscall fn_0044D190(void* self, std::uint32_t /*unused*/) {
     return self;
 }
 } // namespace lift_0044D190
+
+// [0x00440B00]
+namespace lift_00440B00 {
+// @name ColorScheme::computeColors
+// @class ColorScheme
+// @summary Computes a set of derived RGBA colors (primary, secondary, shadow, highlight, lowlight, and base) into the output structure.
+// @field ColorScheme +0x48 void* field_0x48
+// @field ColorScheme +0x70 void** field_0x70
+// @field ColorScheme +0x74 void** field_0x74
+// @field ColorScheme +0x88 uint8_t field_0x88
+// @field ColorScheme +0x8B uint8_t field_0x8B
+// @field ColorScheme +0xA2 uint8_t field_0xA2
+
+
+extern void __thiscall ext_0066A310(void* self);
+extern void __thiscall ext_00669E60(void* self, const void* src);
+extern void __thiscall ext_0066A330(void* self, float a0, float a1, float a2, float a3);
+extern void __thiscall ext_00669F60(void* self, float* outH, float* outS, float* outL);
+extern void __thiscall ext_0066A3F0(void* self, float h, float s, float l);
+extern void __thiscall ext_00493D90(void* self);
+
+extern const float mem_0093247C;
+extern const float mem_00932478;
+extern const double mem_00932470;
+extern const double mem_00932468;
+
+void __thiscall fn_00440B00(void* self, void* out) {
+    float c0[4];
+    ext_0066A310(c0);
+    ext_00669E60(c0, *lift_field<const void**>(self, 0x70));
+    if (lift_field<uint8_t>(self, 0x88) != 0) {
+        ext_00669E60(c0, *lift_field<const void**>(self, 0x74));
+    }
+    if (lift_field<uint8_t>(self, 0x8B) == 0) {
+        c0[3] = mem_0093247C;
+    }
+
+    float* out_c0 = &lift_field<float>(out, 0x24);
+    for (int i = 0; i < 4; ++i) {
+        out_c0[i] = c0[i];
+    }
+
+    float c1[4];
+    ext_0066A310(c1);
+    ext_00669E60(c1, *lift_field<const void**>(self, 0x70));
+    if (lift_field<uint8_t>(self, 0x88) != 0) {
+        ext_00669E60(c1, *lift_field<const void**>(self, 0x74));
+    }
+    c1[3] = (lift_field<uint8_t>(self, 0x8B) != 0) ? mem_0093247C : mem_00932478;
+
+    float* out_c1 = &lift_field<float>(out, 0x34);
+    for (int i = 0; i < 4; ++i) {
+        out_c1[i] = c1[i];
+    }
+
+    float c2[4];
+    ext_0066A330(c2, 0.0f, 0.0f, 0.0f, 1.0f);
+    if (lift_field<uint8_t>(self, 0xA2) == 0) {
+        const float* src = lift_field<const float*>(lift_field<const void*>(self, 0x48), 0xD8);
+        float tmp[4];
+        for (int i = 0; i < 4; ++i) {
+            tmp[i] = src[i];
+        }
+        float h = 0.0f, s = 0.0f, l = 0.0f;
+        ext_00669F60(tmp, &h, &s, &l);
+        ext_0066A3F0(tmp, h, s, static_cast<float>(static_cast<double>(l) - mem_00932470));
+        ext_00669E60(c2, tmp);
+        ext_00493D90(tmp);
+    }
+
+    float* out_c2 = &lift_field<float>(out, 0x44);
+    for (int i = 0; i < 4; ++i) {
+        out_c2[i] = c2[i];
+    }
+
+    float h2 = 0.0f, s2 = 0.0f, l2 = 0.0f;
+    ext_00669F60(out_c0, &h2, &s2, &l2);
+
+    float c3[4];
+    ext_0066A310(c3);
+    float c4[4];
+    ext_0066A310(c4);
+
+    ext_0066A3F0(c3, h2, s2, static_cast<float>(static_cast<double>(l2) + mem_00932468));
+    ext_0066A3F0(c4, h2, s2, static_cast<float>(static_cast<double>(l2) - mem_00932468));
+
+    float* out_c3 = &lift_field<float>(out, 0x54);
+    float* out_c4 = &lift_field<float>(out, 0x64);
+    for (int i = 0; i < 4; ++i) {
+        out_c3[i] = c3[i];
+        out_c4[i] = c4[i];
+    }
+
+    float c5[4];
+    ext_0066A310(c5);
+    const void* obj48 = lift_field<const void*>(self, 0x48);
+    const void* src2 = nullptr;
+    if (lift_field<uint8_t>(self, 0x88) == 0 && lift_field<uint8_t>(self, 0x8B) == 0) {
+        src2 = lift_field<const void*>(obj48, 0xD8);
+    } else {
+        src2 = lift_field<const void*>(obj48, 0xD4);
+    }
+    ext_00669E60(c5, src2);
+
+    float* out_c5 = &lift_field<float>(out, 0x74);
+    for (int i = 0; i < 4; ++i) {
+        out_c5[i] = c5[i];
+    }
+
+    ext_00493D90(c5);
+    ext_00493D90(c4);
+    ext_00493D90(c3);
+    ext_00493D90(c2);
+    ext_00493D90(c1);
+    ext_00493D90(c0);
+}
+} // namespace lift_00440B00
