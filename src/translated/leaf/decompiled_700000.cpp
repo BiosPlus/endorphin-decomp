@@ -8810,3 +8810,221 @@ bool __thiscall fn_00707500(void* self, int32_t op, void* a, int32_t b) {
     return true;
 }
 } // namespace lift_00707500
+
+// [0x00707A90]
+namespace lift_00707A90 {
+// @name sub_00707A90
+// @class Unknown
+// @summary Handles object connection/disconnection events, manages listener list at +0x8C, and dispatches virtual notifications.
+// @field Unknown +0x48 uint32_t field_0x48
+// @field Unknown +0x4C void* field_0x4C
+// @field Unknown +0x8C int32_t listenerCount
+// @field Unknown +0x9C void* listenerData
+
+    void* __thiscall ext_006F9DC0(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint8_t arg4);
+    int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+    void __fastcall ext_006D2200(void* self, void* edx, int32_t index);
+    bool __thiscall ext_007057E0(void* self, uint32_t mask);
+    uint32_t __fastcall ext_00711DB0(void* self);
+    uint32_t __fastcall ext_00711BC0(void* self);
+    uint32_t __thiscall ext_00708C10(void* self, uint32_t target);
+    uint32_t __thiscall ext_006FADF0(void* self, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7, uint32_t a8);
+    extern uint32_t mem_00B5EB78;
+    extern uint32_t mem_00B5F1F8;
+
+uint8_t __thiscall fn_00707A90(
+    void* self,
+    uint32_t a1,
+    uint32_t a2,
+    void* a3,
+    uint32_t a4,
+    void* a5,
+    uint32_t a6,
+    uint32_t a7)
+{
+    uint8_t ok = 1;
+    struct {
+        uint32_t val;
+        uint32_t* ptr;
+    } handle = { 0, nullptr };
+
+    if (a3 != nullptr) {
+        typedef uint8_t(__thiscall* vt14_t)(void*, uint32_t);
+        void** vt = *reinterpret_cast<void***>(a3);
+        if (reinterpret_cast<vt14_t>(vt[0x14 / 4])(a3, mem_00B5EB78)) {
+            uint32_t* p = *reinterpret_cast<uint32_t**>(reinterpret_cast<uint8_t*>(a3) + 4);
+            handle.ptr = p;
+            handle.val = *p;
+        }
+    }
+
+    uint8_t tmp1[16];
+    uint8_t tmp2[16];
+    void* listPtr = reinterpret_cast<uint8_t*>(self) + 0x8C;
+
+    if (a2 == 0xA) {
+        ext_006F9DC0(tmp1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(a3)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(a3)), a7, 1);
+        for (int i = 0; i < 16; ++i) tmp2[i] = tmp1[i];
+        ext_006D2170(listPtr, *reinterpret_cast<int32_t*>(listPtr), tmp2);
+    } else if (a2 == 0xC) {
+        ext_006F9DC0(tmp2, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(a3)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(a3)), a7, 0);
+        for (int i = 0; i < 16; ++i) tmp1[i] = tmp2[i];
+        ext_006D2170(listPtr, *reinterpret_cast<int32_t*>(listPtr), tmp1);
+    } else if (a2 == 0xB) {
+        int32_t count = *reinterpret_cast<int32_t*>(listPtr);
+        if (count > 0) {
+            uint8_t* elem = *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(self) + 0x9C);
+            for (int32_t i = 0; i < count; ++i, elem += 0x10) {
+                if (*reinterpret_cast<void**>(elem) == a3 &&
+                    *reinterpret_cast<void**>(elem + 4) == a3 &&
+                    *(elem + 0xC) != 0) {
+                    ext_006D2200(listPtr, nullptr, i);
+                    break;
+                }
+            }
+        }
+    } else if (a2 == 0xD) {
+        int32_t count = *reinterpret_cast<int32_t*>(listPtr);
+        if (count > 0) {
+            uint8_t* elem = *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(self) + 0x9C);
+            for (int32_t i = 0; i < count; ++i, elem += 0x10) {
+                if (*reinterpret_cast<void**>(elem) == a3 &&
+                    *reinterpret_cast<void**>(elem + 4) == a3 &&
+                    *(elem + 0xC) == 0) {
+                    ext_006D2200(listPtr, nullptr, i);
+                    break;
+                }
+            }
+        }
+    }
+
+    typedef uint8_t(__thiscall* vtC4_t)(void*, void*, uint32_t, void*, uint32_t);
+    typedef void(__thiscall* vtC8_t)(void*, uint32_t, void*, uint32_t);
+    typedef void(__thiscall* vtCC_t)(void*, uint32_t, void*, uint32_t);
+
+    void** selfVt = *reinterpret_cast<void***>(self);
+
+    if (handle.ptr != nullptr && *handle.ptr == handle.val) {
+        if (a3 == self) {
+            switch (a2) {
+                case 2:
+                    reinterpret_cast<vtC4_t>(selfVt[0xC4 / 4])(self, self, 1, &handle, a4);
+                    reinterpret_cast<vtC8_t>(selfVt[0xC8 / 4])(self, 1, &handle, a4);
+                    break;
+                case 3:
+                    reinterpret_cast<vtC4_t>(selfVt[0xC4 / 4])(self, self, 4, &handle, a4);
+                    reinterpret_cast<vtC8_t>(selfVt[0xC8 / 4])(self, 4, &handle, a4);
+                    break;
+                case 4:
+                    reinterpret_cast<vtC4_t>(selfVt[0xC4 / 4])(self, self, 2, &handle, a4);
+                    reinterpret_cast<vtC8_t>(selfVt[0xC8 / 4])(self, 2, &handle, a4);
+                    break;
+                case 5:
+                    reinterpret_cast<vtC4_t>(selfVt[0xC4 / 4])(self, self, 5, &handle, a4);
+                    reinterpret_cast<vtC8_t>(selfVt[0xC8 / 4])(self, 5, &handle, a4);
+                    break;
+                case 6:
+                    reinterpret_cast<vtCC_t>(selfVt[0xCC / 4])(self, 1, &handle, a4);
+                    break;
+                case 7:
+                    reinterpret_cast<vtCC_t>(selfVt[0xCC / 4])(self, 4, &handle, a4);
+                    break;
+                case 8:
+                    reinterpret_cast<vtCC_t>(selfVt[0xCC / 4])(self, 2, &handle, a4);
+                    break;
+                case 9:
+                    reinterpret_cast<vtCC_t>(selfVt[0xCC / 4])(self, 5, &handle, a4);
+                    break;
+                case 14:
+                    reinterpret_cast<vtC8_t>(selfVt[0xC8 / 4])(self, 0xE, &handle, a4);
+                    break;
+                case 15:
+                    reinterpret_cast<vtC8_t>(selfVt[0xC8 / 4])(self, 0xF, &handle, a4);
+                    break;
+                default:
+                    goto after_dispatch;
+            }
+            ok = 1;
+            goto after_dispatch;
+        } else {
+            uint32_t kind = 0;
+            bool doC4 = true;
+            switch (a2) {
+                case 2: kind = 1; break;
+                case 3: kind = 4; break;
+                case 4: kind = 2; break;
+                case 8:
+                    if (ext_007057E0(self, 8)) {
+                        goto after_dispatch;
+                    }
+                    kind = 5;
+                    break;
+                default:
+                    doC4 = false;
+                    break;
+            }
+            if (doC4) {
+                ok = reinterpret_cast<vtC4_t>(selfVt[0xC4 / 4])(self, a3, kind, &handle, a4);
+                if (!ok) {
+                    return 0;
+                }
+            }
+            goto after_dispatch;
+        }
+    } else {
+        if (a2 == 7) {
+            typedef uint8_t(__thiscall* vt30_t)(void*, void*, void*);
+            if (!reinterpret_cast<vt30_t>(selfVt[0x30 / 4])(self, a3, a3)) {
+                void* obj1 = nullptr;
+                if (a3 != nullptr) {
+                    typedef uint8_t(__thiscall* vt14_t)(void*, uint32_t);
+                    void** vt = *reinterpret_cast<void***>(a3);
+                    if (reinterpret_cast<vt14_t>(vt[0x14 / 4])(a3, mem_00B5F1F8)) {
+                        obj1 = a3;
+                    }
+                }
+                if (a5 != nullptr) {
+                    typedef uint8_t(__thiscall* vt14_t)(void*, uint32_t);
+                    void** vt = *reinterpret_cast<void***>(a5);
+                    if (reinterpret_cast<vt14_t>(vt[0x14 / 4])(a5, mem_00B5F1F8) && obj1 != nullptr) {
+                        if (ext_00711DB0(a5) == 0x11) {
+                            uint32_t sub = ext_00711BC0(a5);
+                            ext_00708C10(reinterpret_cast<void*>(static_cast<uintptr_t>(sub)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(a5)));
+                        }
+                    }
+                }
+            }
+        }
+        if (a2 == 0x10 || a2 == 0x11) {
+            uint32_t kind = (a2 == 0x10) ? 6 : 7;
+            ok = reinterpret_cast<vtC4_t>(selfVt[0xC4 / 4])(self, a3, kind, &handle, a4);
+            if (!ok) {
+                return 0;
+            }
+        }
+    }
+
+after_dispatch:
+    uint32_t* f4c = *reinterpret_cast<uint32_t**>(reinterpret_cast<uint8_t*>(self) + 0x4C);
+    if (f4c != nullptr && *f4c == *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x48)) {
+        void* target = reinterpret_cast<void*>(static_cast<uintptr_t>(f4c[1]));
+        typedef uint8_t(__thiscall* vt130_t)(void*, uint32_t, uint32_t, void*, uint32_t, void*, uint32_t, uint32_t);
+        void** vt = *reinterpret_cast<void***>(target);
+        ok = reinterpret_cast<vt130_t>(vt[0x130 / 4])(target, a1, a2, a3, a4, a5, a6, a7);
+    }
+
+    if (!ok) {
+        return 0;
+    }
+
+    return static_cast<uint8_t>(ext_006FADF0(
+        self,
+        a1,
+        a2,
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(a3)),
+        a4,
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(a5)),
+        a6,
+        a7));
+}
+} // namespace lift_00707A90
