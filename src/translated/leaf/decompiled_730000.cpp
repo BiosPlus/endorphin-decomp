@@ -4589,3 +4589,141 @@ uint8_t __thiscall fn_007318F0(void* self, void* arg1) {
     return 1;
 }
 } // namespace lift_007318F0
+
+// [0x0073EF50] sub_0073EF50 (1231 bytes)
+namespace lift_0073EF50 {
+extern uint8_t ext_0079D6D0(const void* ecx);
+extern const char* ext_00726A40(void* self);
+extern void ext_006BAC80(void* self, const char* arg1);
+extern bool ext_00726860(void* self);
+extern void* ext_0077FB40(void* self);
+extern uint32_t ext_00726AA0(void* self, uint32_t key, uint32_t defaultValue);
+extern void* ext_006B9D80(void* ecx, const char* s);
+extern void* ext_006BAA50(void* self, void* out);
+extern int32_t ext_006E7460(void* self);
+extern uint32_t ext_0070BB60(void* self, int edx_unused, uint32_t arg);
+extern void ext_006B9D70(void* self);
+extern bool ext_00726770(void* self, uint32_t key);
+extern double ext_00726BE0(void* self);
+extern void ext_00726840(void* self);
+extern void* ext_0070BB80(void* self, const double* values);
+extern void* ext_0070BC20(void* self, const double* values);
+extern void* ext_0070BCC0(void* self, const double* values);
+extern void* ext_0070BD60(void* self, const double* values);
+extern int32_t ext_00725A60(void* self, int32_t arg);
+extern void ext_0070BEA0(void* self, double x);
+extern void ext_0070BF50(void* self, double x);
+extern void ext_0070BE00(void* self, double x);
+extern void ext_007268D0(void* self);
+extern void ext_006D80A0(void* self);
+extern uint32_t ext_00726B40(void* self, uint32_t key, uint32_t defaultValue);
+extern void ext_0070BFF0(void* self, int edx_unused, uint8_t value);
+extern void ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+extern uint8_t ext_0079CD60(void* self, void* list, void* factory);
+extern void ext_006DC9E0(void* self);
+extern void ext_00742E60(void* self, void* arg0);
+extern void ext_006D2160(void* self);
+
+extern double mem_00995B48;
+extern double mem_009939D8;
+
+// @name Unknown::loadOrDeserializeProperties_0073EF50
+// @class Unknown
+// @summary Loads or deserializes node properties, transforms, and child callbacks from the +0xAC serialization subobject into the target object.
+// @field Unknown +0xAC void* field_0xAC
+uint8_t fn_0073EF50(void* self, void* target) {
+    auto get_subobj = [self]() -> void* {
+        return reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    };
+
+    if (ext_0079D6D0(lift_field<void*>(self, 0xAC)) != 0) {
+        const char* name = ext_00726A40(get_subobj());
+        ext_006BAC80(target, name);
+
+        if (!ext_00726860(get_subobj())) {
+            return 1;
+        }
+
+        double vec[4];
+        ext_0077FB40(vec);
+
+        uint32_t key_val = ext_00726AA0(get_subobj(), 0x00AAE4D0u, 0x00AABD8Cu);
+        uint8_t str0[0x4C];
+        uint8_t str1[0x4C];
+        void* tmp0 = ext_006B9D80(str0, reinterpret_cast<const char*>(static_cast<uintptr_t>(key_val)));
+        void* tmp1 = ext_006BAA50(tmp0, str1);
+        int32_t name_id = ext_006E7460(tmp1);
+        ext_0070BB60(target, 0, static_cast<uint32_t>(name_id));
+        ext_006B9D70(str1);
+        ext_006B9D70(str0);
+
+        auto read_triple_and_dispatch = [&](uint32_t key, void* (*dispatch_fn)(void*, const double*)) {
+            if (ext_00726770(get_subobj(), key)) {
+                for (int i = 0; i < 3; ++i) {
+                    vec[i] = ext_00726BE0(get_subobj());
+                }
+                ext_00726840(get_subobj());
+                dispatch_fn(target, vec);
+            }
+        };
+
+        read_triple_and_dispatch(0x00AA8DC4u, ext_0070BB80);
+        read_triple_and_dispatch(0x00AA8DCCu, ext_0070BC20);
+        read_triple_and_dispatch(0x00AA8DD4u, ext_0070BCC0);
+        read_triple_and_dispatch(0x00AA8DB8u, ext_0070BD60);
+
+        if (ext_00726770(get_subobj(), 0x00AA8DF8u)) {
+            double val = ext_00726BE0(get_subobj());
+            int32_t ver_arg = lift_field<int32_t>(lift_field<void*>(self, 0xAC), 0x1C8);
+            int32_t ver = ext_00725A60(get_subobj(), ver_arg);
+            val *= (ver < 0xBB8) ? mem_00995B48 : mem_009939D8;
+            ext_0070BEA0(target, val);
+            ext_00726840(get_subobj());
+        }
+
+        if (ext_00726770(get_subobj(), 0x00AA8DE8u)) {
+            double val = ext_00726BE0(get_subobj());
+            ext_00726840(get_subobj());
+            ext_0070BF50(target, val);
+        }
+
+        if (ext_00726770(get_subobj(), 0x00AA8DB0u)) {
+            double val = ext_00726BE0(get_subobj());
+            ext_00726840(get_subobj());
+            ext_0070BE00(target, val);
+        }
+
+        ext_007268D0(get_subobj());
+        ext_006D80A0(vec);
+    } else {
+        ext_00726B40(get_subobj(), 0x00AACD0Cu, 0x64u);
+        uint32_t key_val = ext_00726AA0(get_subobj(), 0x00AAE4D0u, 0x00AABD8Cu);
+        uint8_t str0[0x4C];
+        uint8_t str1[0x4C];
+        void* tmp0 = ext_006B9D80(str1, reinterpret_cast<const char*>(static_cast<uintptr_t>(key_val)));
+        void* tmp1 = ext_006BAA50(tmp0, str0);
+        int32_t name_id = ext_006E7460(tmp1);
+        ext_0070BB60(target, 0, static_cast<uint32_t>(name_id));
+        ext_006B9D70(str0);
+        ext_006B9D70(str1);
+
+        uint32_t flag = ext_00726B40(get_subobj(), 0x00AAD91Cu, 0u);
+        ext_0070BFF0(target, 0, flag != 0 ? 1 : 0);
+
+        uint8_t list[0x18];
+        ext_006D2130(list, 0x10, 4);
+        *reinterpret_cast<void**>(list + 0x14) = list + 0x10;
+
+        void** vtable = *reinterpret_cast<void***>(target);
+        reinterpret_cast<void(__thiscall*)(void*, void*)>(vtable[0x10 / 4])(target, list);
+        void* owner = reinterpret_cast<void*(__thiscall*)(void*)>(vtable[0x0C / 4])(target);
+
+        ext_0079CD60(lift_field<void*>(self, 0xAC), list, owner);
+        ext_006DC9E0(target);
+        ext_00742E60(self, target);
+        ext_006D2160(list);
+    }
+
+    return 1;
+}
+} // namespace lift_0073EF50
