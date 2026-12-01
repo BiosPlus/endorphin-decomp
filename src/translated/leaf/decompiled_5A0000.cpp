@@ -9404,3 +9404,181 @@ void fn_005AF820(void* self) {
     }
 }
 } // namespace lift_005AF820
+
+// [0x005A5760]
+namespace lift_005A5760 {
+// Known callee 0x00406510: Unknown::copyStringRangeTruncate
+extern void ext_00406510();
+extern uint32_t fn_00406510(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
+// Known callee 0x00410390: sub_00410390 (virtual predicate helper, compares string at +0x458)
+extern void ext_00410390();
+extern uint8_t fn_00410390(void* self);
+// Known callee 0x0040ECB0: Unknown::PushBackString_0040ECB0 (push_back of one std::string)
+extern void ext_0040ECB0();
+extern void fn_0040ECB0(void* self, const void* value);
+// Known callee 0x00664F50: StringUpperFirstCharRange (uppercases first char of string, returns string ref)
+extern void ext_00664F50();
+extern void* fn_00664F50(void* self);
+// Known callee 0x006629B0: fileExistsFromString
+extern void ext_006629B0();
+extern int fn_006629B0(void* self);
+
+// MSVCP80 std::string entry points, called through their IAT slots.
+extern int mem_00924FE8; // default ctor
+extern int mem_00924FC4; // operator==(const string&, const string&)
+extern int mem_00924FDC; // operator=(const string&)
+extern int mem_00924FC8; // operator!=(const string&, const char*)
+extern int mem_00924FCC; // operator+(const char*, const string&)
+extern int mem_00924FF4; // dtor
+extern int mem_00924FF0; // c_str
+extern int mem_00924FD4; // operator=(const char*)
+
+// String literals and static std::string objects referenced by the original code.
+extern const char mem_00928B5D[];
+extern const char mem_0095E7F8[];
+extern const char mem_0095E7F0[];
+extern const char mem_0095E7E8[];
+extern const char mem_0095E7DC[];
+extern const char mem_0095E7CC[];
+extern const uint8_t mem_00B41B64[];
+extern const uint8_t mem_00B41B80[];
+extern const uint8_t mem_00B41B48[];
+extern const uint8_t mem_00B41B2C[];
+extern const uint8_t mem_00B41B10[];
+
+namespace {
+
+using CtorFn = void (*)(void* self);
+using AssignFn = void* (*)(void* self, const void* other);
+using AssignCStrFn = void* (*)(void* self, const char* s);
+using CStrFn = const char* (*)(void* self);
+using EqFn = bool (*)(const void* lhs, const void* rhs);
+using NeFn = bool (*)(const void* lhs, const char* rhs);
+using ConcatFn = void* (*)(void* ret, const char* lhs, const void* rhs);
+using VirtPredFn = uint8_t (*)(void* self);
+
+template <typename F>
+inline F iat(const int& slot) {
+    return *reinterpret_cast<F*>(const_cast<int*>(&slot));
+}
+
+inline void str_ctor(void* s) { iat<CtorFn>(mem_00924FE8)(s); }
+inline void str_dtor(void* s) { iat<CtorFn>(mem_00924FF4)(s); }
+inline void str_assign(void* dst, const void* src) { iat<AssignFn>(mem_00924FDC)(dst, src); }
+inline void str_assign_cstr(void* dst, const char* s) { iat<AssignCStrFn>(mem_00924FD4)(dst, s); }
+inline const char* str_c_str(void* s) { return iat<CStrFn>(mem_00924FF0)(s); }
+inline bool str_eq(const void* a, const void* b) { return iat<EqFn>(mem_00924FC4)(a, b); }
+inline bool str_ne(const void* a, const char* lit) { return iat<NeFn>(mem_00924FC8)(a, lit); }
+inline void str_concat(void* ret, const char* lhs, const void* rhs) { iat<ConcatFn>(mem_00924FCC)(ret, lhs, rhs); }
+
+// Virtual predicate at vtable slot +0x28.
+inline bool vcall28(void* self) {
+    void* vtbl = lift_field<void*>(self, 0);
+    VirtPredFn f = *reinterpret_cast<VirtPredFn*>(static_cast<uint8_t*>(vtbl) + 0x28);
+    return f(self) != 0;
+}
+
+inline uint32_t as_u32(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+} // namespace
+
+// @name Unknown::collectDisplayStrings
+// @class Unknown
+// @summary Fills a string vector at the out pointer with up to one display string built from this's name strings and file-existence check.
+// @field Unknown +0x18 std::string field_0x18
+// @field Unknown +0x34 std::string field_0x34
+// @field Unknown +0x458 std::string field_0x458
+// @field Unknown +0x490 std::string field_0x490
+void* fn_005A5760(void* self, void* out) {
+    (void)&ext_00406510;
+    (void)&ext_00410390;
+    (void)&ext_0040ECB0;
+    (void)&ext_00664F50;
+    (void)&ext_006629B0;
+
+    uint8_t* edi = static_cast<uint8_t*>(self);
+
+    // Local std::string (28 bytes) and a temporary for concatenations.
+    alignas(8) uint8_t tmp[0x1c];
+    alignas(8) uint8_t temp[0x1c];
+
+    // Clear the out-vector {begin, end, capacity}.
+    lift_field<uint32_t>(out, 0x4) = 0;
+    lift_field<uint32_t>(out, 0x8) = 0;
+    lift_field<uint32_t>(out, 0xC) = 0;
+
+    // Callee writes {out, 0} into the pair at tmp+8 (seeded with 1).
+    lift_field<uint32_t>(tmp, 0x8) = 1;
+    fn_00406510(out, as_u32(tmp + 0x8), as_u32(out), 0, as_u32(out), 0);
+
+    str_ctor(tmp);
+
+    // Phase 1: choose the initial value and push it.
+    if (vcall28(self)) {
+        str_assign(tmp, mem_00B41B64);
+    } else if (!vcall28(self) && str_eq(edi + 0x458, mem_00B41B80)) {
+        str_assign(tmp, mem_00B41B48);
+    } else if (fn_00410390(self)) {
+        str_assign(tmp, mem_00B41B2C);
+    } else if (!vcall28(self) && !fn_00410390(self)) {
+        str_assign(tmp, mem_00B41B10);
+    }
+    fn_0040ECB0(out, tmp);
+
+    // Phase 2: name at +0x458 differs from the empty literal and passes predicates.
+    if (str_ne(edi + 0x458, mem_00928B5D)) {
+        if (!vcall28(self) && !fn_00410390(self)) {
+            str_assign(tmp, edi + 0x458);
+            str_assign(tmp, fn_00664F50(tmp));
+            str_concat(temp, mem_0095E7F8, tmp);
+            str_assign(tmp, temp);
+            str_dtor(temp);
+            fn_0040ECB0(out, tmp);
+        }
+    }
+
+    // Phase 3: +0x34 (or +0x18 fallback) when the predicate is false.
+    if (!vcall28(self)) {
+        const uint8_t* src = str_ne(edi + 0x34, mem_00928B5D) ? edi + 0x34 : edi + 0x18;
+        str_assign(tmp, src);
+        str_assign(tmp, fn_00664F50(tmp));
+        str_concat(temp, mem_0095E7F0, tmp);
+        str_assign(tmp, temp);
+        str_dtor(temp);
+        fn_0040ECB0(out, tmp);
+    }
+
+    // Phase 4: +0x18 non-empty and predicate false.
+    if (str_ne(edi + 0x18, mem_00928B5D)) {
+        if (!vcall28(self)) {
+            str_assign(tmp, edi + 0x18);
+            str_assign(tmp, fn_00664F50(tmp));
+            str_concat(temp, mem_0095E7E8, tmp);
+            str_assign(tmp, temp);
+            str_dtor(temp);
+            fn_0040ECB0(out, tmp);
+        }
+    }
+
+    // Phase 5: +0x490 non-empty and predicate false; file-existence chooses the text.
+    if (str_ne(edi + 0x490, mem_00928B5D)) {
+        if (!vcall28(self)) {
+            if (fn_006629B0(edi + 0x490)) {
+                str_assign_cstr(tmp, str_c_str(edi + 0x490));
+                str_assign(tmp, fn_00664F50(tmp));
+            } else {
+                str_assign_cstr(tmp, mem_0095E7DC);
+            }
+            str_concat(temp, mem_0095E7CC, tmp);
+            str_assign(tmp, temp);
+            str_dtor(temp);
+            fn_0040ECB0(out, tmp);
+        }
+    }
+
+    str_dtor(tmp);
+    return out;
+}
+} // namespace lift_005A5760
