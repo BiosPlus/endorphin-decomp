@@ -5,6 +5,7 @@
 #include <cstdint>
 #include <cstring>
 #include <cstddef>
+#include <memory>
 
 // [0x004409D0] sub_004409D0 (10 bytes)
 namespace lift_004409D0 {
@@ -8181,3 +8182,92 @@ void __fastcall fn_0044D560(void* self) {
     ext_006A5F6E(self);
 }
 } // namespace lift_0044D560
+
+// [0x00447130]
+namespace lift_00447130 {
+extern int32_t __cdecl ext_00468180(void);
+extern void __fastcall ext_00468F40(void* self, uint32_t arg);
+extern void __fastcall ext_00468F30(void* self, uint32_t arg);
+extern uint32_t __thiscall ext_0045BED0(void* self, uint32_t arg1);
+extern void __thiscall ext_00469040(void* self);
+extern void __thiscall ext_0045C1C0(void* self);
+extern void __thiscall ext_0045BE30(void* self);
+extern void* __cdecl ext_00660A50(void);
+extern void* __cdecl ext_006A6E9E(void* inptr, int32_t vfdelta, const void* src, const void* dst, int32_t isref);
+extern void __thiscall ext_005A6300(void* self, const uint32_t* target);
+extern int32_t __thiscall ext_0045BBE0(void* self);
+extern void __thiscall ext_00469000(void* self, const void* a, uint32_t b);
+extern void __thiscall ext_00446080(void* self, void* vecPtr);
+extern void __cdecl ext_006A5C5C(void* p);
+
+extern const char* const mem_00A9F414;
+extern void* const mem_00924FC0; // MSVCP80 operator==(const string&, const char*) IAT slot
+extern void* const mem_00924FF4; // MSVCP80 ~basic_string IAT slot
+
+// @name Unknown::handleNamedSelection_00447130
+// @class Unknown
+// @summary Reads a named string from a child tree object and either refreshes the tree (on match) or resolves a dynamic-cast target and syncs the selection vector before refreshing.
+// @field Unknown +0x148 void* child_148_ptr
+// @field Unknown +0x15C void* tree_15C
+// @field Unknown +0x1B8 uint8_t enabled_1B8
+void __thiscall fn_00447130(void* self, uint32_t arg1, uint32_t arg2)
+{
+    (void)arg1;
+    (void)arg2;
+
+    char* base = static_cast<char*>(self);
+    if (lift_field<uint8_t>(base, 0x1B8) == 0) {
+        return;
+    }
+
+    uint32_t esi = static_cast<uint32_t>(ext_00468180());
+    void* childSub = base + 0x148;
+    ext_00468F40(reinterpret_cast<void*>(static_cast<uintptr_t>(esi)),
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(childSub)));
+
+    void* tree = base + 0x15C;
+
+    alignas(std::string) unsigned char sbuf[sizeof(std::string)];
+    ext_0045BED0(tree, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sbuf)));
+    std::string& s = *reinterpret_cast<std::string*>(sbuf);
+
+    using StrEqFn = bool(__cdecl*)(const std::string&, const char*);
+    using StrDtorFn = void(__thiscall*)(void*);
+    const bool eq = reinterpret_cast<StrEqFn>(mem_00924FC0)(s, mem_00A9F414);
+
+    if (eq) {
+        ext_00469040(reinterpret_cast<void*>(static_cast<uintptr_t>(esi)));
+        ext_00468F30(reinterpret_cast<void*>(static_cast<uintptr_t>(esi)),
+                     static_cast<uint32_t>(reinterpret_cast<uintptr_t>(childSub)));
+        ext_0045C1C0(tree);
+        ext_0045BE30(tree);
+    } else {
+        void* resolver = ext_00660A50();
+        void** vtbl = *reinterpret_cast<void***>(resolver);
+        using VirtFn = int32_t(__thiscall*)(void*, void*, uint32_t, uint32_t, uint32_t);
+        uint32_t scratch = 0;
+        reinterpret_cast<VirtFn>(vtbl[6])(resolver, &scratch, 0u, 0u, 0u);
+
+        void* p = ext_006A6E9E(resolver, 0, reinterpret_cast<const void*>(0x00A2E2F8),
+                               reinterpret_cast<const void*>(0x00A2E2D8), 0);
+        uint32_t castResult = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+
+        if (castResult != 0) {
+            uint32_t vec[3] = {0, 0, 0};
+            ext_005A6300(vec, &castResult);
+            int32_t ctrl = ext_0045BBE0(tree);
+            ext_00469000(reinterpret_cast<void*>(static_cast<uintptr_t>(esi)), vec,
+                         static_cast<uint32_t>(ctrl));
+            ext_00446080(base, vec);
+            if (vec[0] != 0) {
+                ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(vec[0])));
+            }
+            vec[0] = vec[1] = vec[2] = 0;
+        }
+        ext_00468F30(reinterpret_cast<void*>(static_cast<uintptr_t>(esi)),
+                     static_cast<uint32_t>(reinterpret_cast<uintptr_t>(childSub)));
+    }
+
+    reinterpret_cast<StrDtorFn>(mem_00924FF4)(sbuf);
+}
+} // namespace lift_00447130

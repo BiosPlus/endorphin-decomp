@@ -3907,6 +3907,7 @@ struct Unknown_Fields {
     // +0x144 void*                    subobject  (evidence: 0x0043CCB0) // CONFLICT: multiple definitions at +0x144
     // +0x148 void* field_0x148 (of the child at +0x114)  (evidence: 0x004331D0) // CONFLICT: multiple definitions at +0x148
     // +0x148 uint32_t field_0x148 (RB-tree size, initialized to 0)  (evidence: 0x004EC4A0) // CONFLICT: multiple definitions at +0x148
+    // +0x148 void*                    child_148_ptr  (evidence: 0x00447130) // CONFLICT: multiple definitions at +0x148
     // +0x148 uint8_t*                 elems_end  (evidence: 0x00688670) // CONFLICT: multiple definitions at +0x148
     // +0x148 void* field_0x148 (child array end)  (evidence: 0x0051E800) // CONFLICT: multiple definitions at +0x148
     // +0x148 uint32_t                 entries_end  (evidence: 0x006885F0) // CONFLICT: multiple definitions at +0x148
@@ -4032,6 +4033,7 @@ struct Unknown_Fields {
     // +0x15C uint32_t*                shift_table  (evidence: 0x007B0FC0) // CONFLICT: multiple definitions at +0x15C
     // +0x15C std::uint32_t            subobj15C_vfptr  (evidence: 0x004555A0) // CONFLICT: multiple definitions at +0x15C
     // +0x15C uint8_t                  treeCtrl  (evidence: 0x00446080) // CONFLICT: multiple definitions at +0x15C
+    // +0x15C void*                    tree_15C  (evidence: 0x00447130) // CONFLICT: multiple definitions at +0x15C
     // +0x15C uint32_t                 vtable_0x15C  (evidence: 0x005A9970) // CONFLICT: multiple definitions at +0x15C
     // +0x15C uint32_t                 word_0x15C  (evidence: 0x0043E800) // CONFLICT: multiple definitions at +0x15C
     // +0x160 void**                   children  (evidence: 0x0072B990) // CONFLICT: multiple definitions at +0x160
@@ -4329,6 +4331,7 @@ struct Unknown_Fields {
     // +0x1B5 uint8_t                  field_0x1B5  (evidence: 0x0072CE00)
     // +0x1B8 int32_t field_0x1B8 (int32_t[6] array, indexed 0..5)  (evidence: 0x0072B180, 0x0072CEB0) // CONFLICT: multiple definitions at +0x1B8
     // +0x1B8 BYTE                     busyFlag  (evidence: 0x004447E0) // CONFLICT: multiple definitions at +0x1B8
+    // +0x1B8 uint8_t                  enabled_1B8  (evidence: 0x00447130) // CONFLICT: multiple definitions at +0x1B8
     // +0x1B8 float                    field_0x1B8  (evidence: 0x00803DF0) // CONFLICT: multiple definitions at +0x1B8
     // +0x1B8 int32_t[6]               field_0x1B8  (evidence: 0x0072B180, 0x0072CED0) // CONFLICT: multiple definitions at +0x1B8
     // +0x1B8 uint32_t                 field_0x1B8  (evidence: 0x00413DF0, 0x006D2D20, 0x006D5E30) // CONFLICT: multiple definitions at +0x1B8
