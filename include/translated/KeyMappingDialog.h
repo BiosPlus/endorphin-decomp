@@ -8,10 +8,15 @@
 // Recovered field layout for KeyMappingDialog:
 namespace lifted_layout {
 struct KeyMappingDialog_Fields {
-    // +0x74  uint8_t                  field_0x74  (evidence: 0x00421650)
-    // +0xC8  void*                    field_0xc8  (evidence: 0x00420D10)
-    // +0xCC  uint32_t                 field_0xcc  (evidence: 0x00420D10)
-    // +0xEC  uint32_t                 hwndList  (evidence: 0x00420D10)
+    // +0x74  uint8_t                  field_0x74  (evidence: 0x00421650) // CONFLICT: multiple definitions at +0x74
+    // +0x74  uint8_t[32]              field_0x74  (evidence: 0x004216F0) // CONFLICT: multiple definitions at +0x74
+    // +0x94  uint32_t                 field_0x94  (evidence: 0x004216F0)
+    // +0xC8  uint32_t                 field_0xc8  (evidence: 0x004216F0) // CONFLICT: multiple definitions at +0xC8
+    // +0xC8  void*                    field_0xc8  (evidence: 0x00420D10) // CONFLICT: multiple definitions at +0xC8
+    // +0xCC  uint32_t                 field_0xcc  (evidence: 0x00420D10) // CONFLICT: multiple definitions at +0xCC
+    // +0xCC  uint8_t[32]              field_0xcc  (evidence: 0x004216F0) // CONFLICT: multiple definitions at +0xCC
+    // +0xEC  uint32_t                 field_0xec  (evidence: 0x004216F0) // CONFLICT: multiple definitions at +0xEC
+    // +0xEC  uint32_t                 hwndList  (evidence: 0x00420D10) // CONFLICT: multiple definitions at +0xEC
     // +0x17C uint32_t                 currentCommandName  (evidence: 0x00420D10)
 };
 } // namespace lifted_layout

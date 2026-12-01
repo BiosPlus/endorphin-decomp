@@ -7573,3 +7573,201 @@ void __thiscall fn_00421410(void* self) {
     reinterpret_cast<StrDtorFn>(slotPtr(&mem_009242F4))(cstr);
 }
 } // namespace lift_00421410
+
+// [0x004216F0]
+namespace lift_004216F0 {
+// @name KeyMappingDialog::editSelectedHotkey_004216F0
+// @class KeyMappingDialog
+// @summary Opens the hotkey edit dialog for the selected command and key mapping, validates conflicts, and refreshes the key list.
+// @field KeyMappingDialog +0x74 uint8_t[32] field_0x74
+// @field KeyMappingDialog +0x94 uint32_t field_0x94
+// @field KeyMappingDialog +0xc8 uint32_t field_0xc8
+// @field KeyMappingDialog +0xcc uint8_t[32] field_0xcc
+// @field KeyMappingDialog +0xec uint32_t field_0xec
+
+
+void __thiscall ext_006A63FA(void* self, void* out, int32_t item, int32_t subitem);
+uint32_t __thiscall ext_00427210(void* self, void* str_ptr);
+void __thiscall ext_00421E00(void* self, uint32_t arg0);
+void __thiscall ext_00421D80(void* self, uint32_t arg0);
+void* __thiscall ext_0042E7B0(void* self, const void* key);
+uint32_t __thiscall ext_00427FE0(void* self, void* arg);
+void __thiscall ext_00421CE0(void* self, uint32_t arg0);
+void __thiscall ext_00421DB0(void* self, const void* arg0);
+int32_t __thiscall ext_006A5FA4(void* self);
+uint32_t __thiscall ext_00428BD0(void* self, const void* key, uint32_t entry, void* out_binding);
+int32_t __cdecl ext_006A5E60(const char* text, uint32_t type, uint32_t help_id);
+uint32_t __thiscall ext_004207B0(void* self, const void* key);
+uint32_t* __thiscall ext_00489320(void* self, uint32_t* out);
+uint32_t* __thiscall ext_00492A50(void* self);
+void __thiscall ext_00420D10(void* self, const void* arg0);
+void __thiscall ext_00421C10(void* self);
+void* __cdecl ext_00420600(void);
+void* __thiscall ext_0041FF30(void* self, const void* arg1, const void* arg2);
+[[noreturn]] void __stdcall ext_006A6DD2(void* exc, uint32_t throw_info);
+
+extern void* mem_00925694; // USER32!SendMessageA
+extern void* mem_00924300; // MFC80!ord_876
+extern void* mem_00924FE4; // MSVCP80!basic_string(const char*)
+extern void* mem_009244D4; // MFC80!ord_781
+extern void* mem_009242F4; // MFC80!ord_578
+extern void* mem_00924FD4; // MSVCP80!basic_string::operator=(const char*)
+extern void* mem_00925134; // MSVCR80!_invalid_parameter_noinfo
+extern void* mem_00924FB0; // MSVCP80!operator!=(const string&, const string&)
+extern void* mem_00924ED0; // MSVCP80!basic_string::operator+=(const char*)
+extern void* mem_00924EC0; // MSVCP80!basic_string::operator+=(char)
+extern void* mem_00924FF0; // MSVCP80!basic_string::c_str()
+extern void* mem_00924FF4; // MSVCP80!~basic_string()
+
+static inline uint8_t* addr_u8(uint32_t a) {
+    return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(a));
+}
+
+void __thiscall fn_004216F0(void* self) {
+    using SendMessageAFn = int32_t(__stdcall*)(uint32_t, uint32_t, int32_t, int32_t);
+    using MfcGetCStrFn = const char*(__thiscall*)(void*);
+    using MfcAssignCStrFn = void(__thiscall*)(void*, void*);
+    using MfcDtorCStrFn = void(__thiscall*)(void*);
+    using StrCtorCStrFn = void(__thiscall*)(void*, const char*);
+    using StrAssignCStrFn = void(__thiscall*)(void*, const char*);
+    using StrDtorFn = void(__thiscall*)(void*);
+    using StrNeqFn = uint8_t(__cdecl*)(const void*, const void*);
+    using StrAppendCStrFn = void(__thiscall*)(void*, const char*);
+    using StrAppendCharFn = void(__thiscall*)(void*, char);
+    using StrCStrFn = const char*(__thiscall*)(const void*);
+    using InvalidParamFn = void(__cdecl*)();
+
+    auto send_msg = reinterpret_cast<SendMessageAFn>(mem_00925694);
+    auto mfc_get_cstr = reinterpret_cast<MfcGetCStrFn>(mem_00924300);
+    auto mfc_assign_cstr = reinterpret_cast<MfcAssignCStrFn>(mem_009244D4);
+    auto mfc_dtor_cstr = reinterpret_cast<MfcDtorCStrFn>(mem_009242F4);
+    auto str_ctor_cstr = reinterpret_cast<StrCtorCStrFn>(mem_00924FE4);
+    auto str_assign_cstr = reinterpret_cast<StrAssignCStrFn>(mem_00924FD4);
+    auto str_dtor = reinterpret_cast<StrDtorFn>(mem_00924FF4);
+    auto str_neq = reinterpret_cast<StrNeqFn>(mem_00924FB0);
+    auto str_append_cstr = reinterpret_cast<StrAppendCStrFn>(mem_00924ED0);
+    auto str_append_char = reinterpret_cast<StrAppendCharFn>(mem_00924EC0);
+    auto str_cstr = reinterpret_cast<StrCStrFn>(mem_00924FF0);
+    auto invalid_param = reinterpret_cast<InvalidParamFn>(mem_00925134);
+
+    uint32_t hwnd_ec = lift_field<uint32_t>(self, 0xEC);
+    int32_t sel_ec = send_msg(hwnd_ec, 0x100C, -1, 2);
+    send_msg(hwnd_ec, 0x100C, sel_ec, 2);
+
+    uint8_t cstr_main[4]{};
+    ext_006A63FA(static_cast<uint8_t*>(self) + 0xCC, cstr_main, sel_ec, 0);
+
+    uint8_t cmd_name_str[28]{};
+    str_ctor_cstr(cmd_name_str, mfc_get_cstr(cstr_main));
+
+    void* mgr = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0xC8)));
+    uint32_t matched_entry = ext_00427210(mgr, cmd_name_str);
+    if (matched_entry == 0) {
+        str_dtor(cmd_name_str);
+        mfc_dtor_cstr(cstr_main);
+        return;
+    }
+
+    uint32_t hwnd_94 = lift_field<uint32_t>(self, 0x94);
+    int32_t sel_94 = send_msg(hwnd_94, 0x100C, -1, 2);
+    send_msg(hwnd_94, 0x100C, sel_94, 2);
+
+    uint8_t cstr_temp[4]{};
+    ext_006A63FA(static_cast<uint8_t*>(self) + 0x74, cstr_temp, sel_94, 0);
+    mfc_assign_cstr(cstr_main, cstr_temp);
+    mfc_dtor_cstr(cstr_temp);
+
+    str_assign_cstr(cmd_name_str, mfc_get_cstr(cstr_main));
+
+    uint8_t dialog[0x200]{};
+    ext_00421E00(dialog, 0);
+    ext_00421D80(dialog, matched_entry);
+
+    uint8_t* mgr_bytes = addr_u8(lift_field<uint32_t>(self, 0xC8));
+    void* map_node = ext_0042E7B0(mgr_bytes + 0x24, cmd_name_str);
+    if (map_node == nullptr) {
+        uint8_t exc[0x40]{};
+        void* static_obj = ext_00420600();
+        ext_0041FF30(exc, static_obj, cmd_name_str);
+        ext_006A6DD2(exc, 0x009D3748);
+    }
+
+    uint32_t saved_entry = matched_entry;
+    uint32_t bounded_val = ext_00427FE0(static_cast<uint8_t*>(map_node) + 4, &saved_entry);
+    ext_00421CE0(dialog, bounded_val);
+    ext_00421DB0(dialog, cmd_name_str);
+
+    if (ext_006A5FA4(dialog) == 1) {
+        uint8_t binding[0x30]{};
+        uint32_t assign_res = ext_00428BD0(
+            reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0xC8))),
+            cmd_name_str,
+            matched_entry,
+            binding
+        );
+        if (assign_res == 1) {
+            ext_006A5E60(reinterpret_cast<const char*>(addr_u8(0x0092E48C)), 0, 0);
+        } else if (assign_res == 2) {
+            uint8_t* mgr_bytes2 = addr_u8(lift_field<uint32_t>(self, 0xC8));
+            uint32_t found_obj = ext_004207B0(mgr_bytes2 + 0x24, cmd_name_str);
+            uint32_t vec_addr = found_obj + 4;
+            uint32_t cursor[2]{};
+            ext_00489320(addr_u8(vec_addr), cursor);
+
+            uint32_t cur_ptr = cursor[1];
+            uint32_t container_addr = vec_addr;
+            while (true) {
+                uint32_t vec_end = lift_field<uint32_t>(addr_u8(container_addr), 0x08);
+                if (lift_field<uint32_t>(addr_u8(container_addr), 0x04) > vec_end) {
+                    invalid_param();
+                }
+                if (cursor[0] == 0 || cursor[0] != container_addr) {
+                    invalid_param();
+                }
+                if (cur_ptr == vec_end) {
+                    cursor[1] = cur_ptr;
+                    break;
+                }
+                if (cursor[0] == 0) {
+                    invalid_param();
+                }
+                if (cur_ptr >= lift_field<uint32_t>(addr_u8(cursor[0]), 0x08)) {
+                    invalid_param();
+                }
+
+                uint8_t* item = addr_u8(cur_ptr);
+                if (item[4] == binding[0] &&
+                    item[6] == binding[2] &&
+                    item[5] == binding[1] &&
+                    str_neq(item + 8, binding + 4) == 0) {
+                    if (cur_ptr >= lift_field<uint32_t>(addr_u8(cursor[0]), 0x08)) {
+                        invalid_param();
+                    }
+                    if (lift_field<uint32_t>(item, 0x00) != saved_entry) {
+                        cursor[1] = cur_ptr;
+                        uint8_t msg_str[28]{};
+                        str_ctor_cstr(msg_str, reinterpret_cast<const char*>(addr_u8(0x0092E468)));
+                        uint32_t* name_ptr = ext_00492A50(cursor);
+                        str_append_cstr(msg_str, reinterpret_cast<const char*>(addr_u8(*name_ptr)));
+                        str_append_cstr(msg_str, reinterpret_cast<const char*>(addr_u8(0x0092E45C)));
+                        str_append_char(msg_str, '\n');
+                        str_append_cstr(msg_str, reinterpret_cast<const char*>(addr_u8(0x0092E43C)));
+                        ext_006A5E60(str_cstr(msg_str), 0, 0);
+                        str_dtor(msg_str);
+                        break;
+                    }
+                }
+                if (cur_ptr >= lift_field<uint32_t>(addr_u8(cursor[0]), 0x08)) {
+                    invalid_param();
+                }
+                cur_ptr += 0x24;
+            }
+        }
+        ext_00420D10(self, cmd_name_str);
+    }
+
+    ext_00421C10(dialog);
+    str_dtor(cmd_name_str);
+    mfc_dtor_cstr(cstr_main);
+}
+} // namespace lift_004216F0
