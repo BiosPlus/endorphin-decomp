@@ -7211,3 +7211,33 @@ void* __thiscall fn_0058B600(void* self) {
     return self;
 }
 } // namespace lift_0058B600
+
+// [0x0058A8A0]
+namespace lift_0058A8A0 {
+extern uint8_t mem_00A85D54;
+extern uint32_t mem_00B40640;
+
+extern void ext_0067E410(void* self, int32_t order_bits, const float* angles);
+
+using VSlotGetPtrNoArgFn = void* (*)(void* self);
+using VSlotGetPtrU32ArgFn = void* (*)(void* self, uint32_t arg);
+
+// @name Unknown::setEulerMatrices_0058A8A0
+// @class Unknown
+// @summary Selects a matrix via vtable slot 11 or 9 on the +0x04 sub-object based on mem_00A85D54, builds a Euler matrix into it, then queries slot 3 with mem_00B40640 and builds a Euler matrix into that result.
+// @field Unknown +0x04 void* field_0x04
+void fn_0058A8A0(void* self, const float* angles) {
+    uint8_t* sub04 = static_cast<uint8_t*>(self) + 0x04;
+    void** vt = *reinterpret_cast<void***>(sub04);
+
+    VSlotGetPtrNoArgFn get_target = reinterpret_cast<VSlotGetPtrNoArgFn>(
+        mem_00A85D54 != 0 ? vt[0x2C / sizeof(void*)] : vt[0x24 / sizeof(void*)]
+    );
+    void* mat1 = get_target(sub04);
+    ext_0067E410(mat1, 0, angles);
+
+    void** vt2 = *reinterpret_cast<void***>(sub04);
+    void* mat2 = reinterpret_cast<VSlotGetPtrU32ArgFn>(vt2[0x0C / sizeof(void*)])(sub04, mem_00B40640);
+    ext_0067E410(mat2, 0, angles);
+}
+} // namespace lift_0058A8A0
