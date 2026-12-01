@@ -3451,3 +3451,68 @@ extern uint8_t __fastcall fn_00747FA0(void* self, void* arg1, uint32_t* arg2) {
     return ext_006C27E0(node, arg1);
 }
 } // namespace lift_00747FA0
+
+// [0x00748290]
+namespace lift_00748290 {
+// @name Unknown::connectAndSyncNodes_00748290
+// @class Unknown
+// @summary Resolves target object and connects/syncs node pairs from arrays at +0x2E4 and +0x2FC using lookup strings at +0x29C.
+// @field Unknown +0xB5 uint8_t field_0xB5
+// @field Unknown +0x148 void* field_0x148
+// @field Unknown +0x288 uint32_t field_0x288
+// @field Unknown +0x29C char** field_0x29C
+// @field Unknown +0x2E4 void** field_0x2E4
+// @field Unknown +0x2FC void** field_0x2FC
+
+
+extern void* __fastcall ext_006BC370(void* self);
+extern uint8_t __thiscall ext_006C27E0(void* self, void* other);
+extern uint8_t __thiscall ext_00747FA0(void* self, void* arg1, const char** arg2);
+extern void __thiscall ext_006C2B60(void* self, void* arg);
+
+uint8_t __thiscall sub_00748290(void* self, void* arg) {
+    if (lift_field<uint8_t>(self, 0xB5) != 0) {
+        arg = lift_field<void*>(self, 0x148);
+    } else {
+        arg = ext_006BC370(arg);
+    }
+
+    uint32_t count = lift_field<uint32_t>(self, 0x288);
+    for (uint32_t i = 0; i < count; ++i) {
+        char* entry = lift_field<char**>(self, 0x29C)[i];
+        const char* str1 = entry + 0x0B;
+        const char* str2 = entry + 0x58;
+
+        void** arr_2e4 = lift_field<void**>(self, 0x2E4);
+        void** arr_2fc = lift_field<void**>(self, 0x2FC);
+
+        if (str1[0] == '\0') {
+            ext_006C27E0(arg, arr_2e4[i]);
+            if (str2[0] == '\0' || ext_00747FA0(self, arr_2fc[i], &str2) != 1) {
+                ext_006C27E0(arg, arr_2fc[i]);
+            }
+        } else {
+            uint8_t res = ext_00747FA0(self, arr_2e4[i], &str1);
+            if (res != 1) {
+                ext_006C27E0(arg, arr_2e4[i]);
+            }
+
+            if (str2[0] == '\0') {
+                if (res != 1 || ext_00747FA0(self, arr_2fc[i], &str1) != 1) {
+                    ext_006C27E0(arg, arr_2fc[i]);
+                }
+            } else {
+                if (ext_00747FA0(self, arr_2fc[i], &str2) != 1) {
+                    ext_006C27E0(arg, arr_2fc[i]);
+                }
+            }
+        }
+
+        arr_2e4 = lift_field<void**>(self, 0x2E4);
+        arr_2fc = lift_field<void**>(self, 0x2FC);
+        ext_006C2B60(arr_2e4[i], arr_2fc[i]);
+    }
+
+    return 1;
+}
+} // namespace lift_00748290
