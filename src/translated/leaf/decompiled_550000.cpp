@@ -10833,3 +10833,69 @@ extern void* __thiscall fn_00553780(void* self, void* arg0) {
     return esi;
 }
 } // namespace lift_00553780
+
+// [0x005551E0]
+namespace lift_005551E0 {
+extern void ext_006A5C62(void);
+extern void* ext_005EFFF0(void* self);
+extern uint32_t* __thiscall ext_005B11D0(uintptr_t self, uint32_t index);
+
+extern double mem_00957760;
+extern float mem_00957758;
+
+// @name createTransformLimits
+// @summary Allocates and configures an AnimatableTransform-derived object with joint limit/damping parameters based on mode.
+// @field Unknown +0xd3 uint8_t field_0xd3
+// @field Unknown +0xd4 uint8_t field_0xd4
+// @field Unknown +0xdc float field_0xdc
+// @field Unknown +0xe0 float field_0xe0
+void* __thiscall fn_005551E0(void* self, uint32_t mode) {
+    void* raw = reinterpret_cast<void* (*)(uint32_t)>(ext_006A5C62)(0x324);
+    void* obj = raw ? ext_005EFFF0(raw) : nullptr;
+
+    void* esi = *reinterpret_cast<void**>(static_cast<uint8_t*>(obj) + 0x17c);
+    uintptr_t* vtable = *reinterpret_cast<uintptr_t**>(esi);
+
+    void* edi = reinterpret_cast<void* (__thiscall*)(void*)>(vtable[0x120 / 4])(esi);
+    void* v10 = reinterpret_cast<void* (__thiscall*)(void*)>(vtable[0x128 / 4])(esi);
+
+    uintptr_t ebx = reinterpret_cast<uintptr_t>(edi) + 0x8;
+    float val_dc = (mode == 2) ? 0.0f : lift_field<float>(self, 0xdc);
+    *reinterpret_cast<float*>(ext_005B11D0(ebx, 0)) = val_dc;
+    *reinterpret_cast<uint8_t*>(static_cast<uint8_t*>(edi) + 0x4) = 1;
+
+    uintptr_t edi2 = reinterpret_cast<uintptr_t>(v10) + 0x8;
+    float val_dc_sub = (mode == 2)
+        ? 0.0f
+        : static_cast<float>(static_cast<double>(lift_field<float>(self, 0xdc)) - mem_00957760);
+    *reinterpret_cast<float*>(ext_005B11D0(edi2, 0)) = val_dc_sub;
+    *reinterpret_cast<uint8_t*>(static_cast<uint8_t*>(v10) + 0x4) = 1;
+
+    auto set_flag = reinterpret_cast<void(__thiscall*)(void*, uint32_t, uint32_t)>(vtable[0x108 / 4]);
+    set_flag(esi, 0, lift_field<uint8_t>(self, 0xd3));
+
+    float val_e0 = (mode == 3) ? 0.0f : lift_field<float>(self, 0xe0);
+    *reinterpret_cast<float*>(ext_005B11D0(ebx, 1)) = val_e0;
+    *reinterpret_cast<float*>(ext_005B11D0(ebx, 2)) = val_e0;
+    *reinterpret_cast<uint8_t*>(static_cast<uint8_t*>(edi) + 0x5) = 1;
+
+    float val_e0_sub = (mode == 3)
+        ? 0.0f
+        : static_cast<float>(static_cast<double>(lift_field<float>(self, 0xe0)) - mem_00957760);
+    *reinterpret_cast<float*>(ext_005B11D0(edi2, 1)) = val_e0_sub;
+    *reinterpret_cast<float*>(ext_005B11D0(edi2, 2)) = val_e0_sub;
+    *reinterpret_cast<uint8_t*>(static_cast<uint8_t*>(v10) + 0x5) = 1;
+
+    set_flag(esi, 1, lift_field<uint8_t>(self, 0xd4));
+
+    *reinterpret_cast<float*>(ext_005B11D0(ebx, 3)) = 1.0f;
+    *reinterpret_cast<uint8_t*>(static_cast<uint8_t*>(edi) + 0x6) = 1;
+
+    *reinterpret_cast<float*>(ext_005B11D0(edi2, 3)) = mem_00957758;
+    *reinterpret_cast<uint8_t*>(static_cast<uint8_t*>(v10) + 0x6) = 1;
+
+    set_flag(esi, 2, 0);
+
+    return obj;
+}
+} // namespace lift_005551E0

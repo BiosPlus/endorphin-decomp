@@ -3611,6 +3611,7 @@ struct Unknown_Fields {
     // +0xD0  uint32_t field_0xD0 (accessed on the object returned by ord_3085(self), not on self)  (evidence: 0x00456DE0) // CONFLICT: multiple definitions at +0xD0
     // +0xD0  uint32_t                 subobj_0xD0_vtable  (evidence: 0x00449270, 0x004609F0) // CONFLICT: multiple definitions at +0xD0
     // +0xD0  uint32_t                 tablePtr  (evidence: 0x00798220) // CONFLICT: multiple definitions at +0xD0
+    // +0xD3  uint8_t                  field_0xd3  (evidence: 0x005551E0)
     // +0xD4  void*                    child  (evidence: 0x006B6030) // CONFLICT: multiple definitions at +0xD4
     // +0xD4  void**                   entries  (evidence: 0x006D5640) // CONFLICT: multiple definitions at +0xD4
     // +0xD4  uint8_t                  field_0x0D4[0x18]  (evidence: 0x007663D0) // CONFLICT: multiple definitions at +0xD4
@@ -3621,7 +3622,7 @@ struct Unknown_Fields {
     // +0xD4  float                    field_0xd4  (evidence: 0x00587650) // CONFLICT: multiple definitions at +0xD4
     // +0xD4  int32_t                  field_0xd4  (evidence: 0x0053F990) // CONFLICT: multiple definitions at +0xD4
     // +0xD4  uint32_t                 field_0xd4  (evidence: 0x0054D220, 0x006B4FF0, 0x00798570, 0x0079B4C0) // CONFLICT: multiple definitions at +0xD4
-    // +0xD4  uint8_t                  field_0xd4  (evidence: 0x00474C40, 0x004E7F30, 0x00766730) // CONFLICT: multiple definitions at +0xD4
+    // +0xD4  uint8_t                  field_0xd4  (evidence: 0x00474C40, 0x004E7F30, 0x005551E0, 0x00766730) // CONFLICT: multiple definitions at +0xD4
     // +0xD4  void*                    field_0xd4  (evidence: 0x0045FFC0) // CONFLICT: multiple definitions at +0xD4
     // +0xD4  uint8_t                  flag_0xd4  (evidence: 0x004A6F10) // CONFLICT: multiple definitions at +0xD4
     // +0xD4  uint32_t                 hMemD4  (evidence: 0x00799150) // CONFLICT: multiple definitions at +0xD4
@@ -3660,7 +3661,7 @@ struct Unknown_Fields {
     // +0xDC  uint8_t                  field_0xDC  (evidence: 0x00423260, 0x0049F8D0) // CONFLICT: multiple definitions at +0xDC
     // +0xDC  void*                    field_0xDC  (evidence: 0x006BBE90) // CONFLICT: multiple definitions at +0xDC
     // +0xDC  DWORD                    field_0xdc  (evidence: 0x0044A820) // CONFLICT: multiple definitions at +0xDC
-    // +0xDC  float                    field_0xdc  (evidence: 0x00587650) // CONFLICT: multiple definitions at +0xDC
+    // +0xDC  float                    field_0xdc  (evidence: 0x005551E0, 0x00587650) // CONFLICT: multiple definitions at +0xDC
     // +0xDC  int32_t                  field_0xdc  (evidence: 0x0053F990) // CONFLICT: multiple definitions at +0xDC
     // +0xDC  u32                      field_0xdc  (evidence: 0x00456280) // CONFLICT: multiple definitions at +0xDC
     // +0xDC  uint32_t                 field_0xdc  (evidence: 0x00416820, 0x0043E140, 0x00456340, 0x004E7F30, 0x0070AD00, 0x00763E40) // CONFLICT: multiple definitions at +0xDC
@@ -3686,7 +3687,7 @@ struct Unknown_Fields {
     // +0xE0  BYTE                     field_0xe0  (evidence: 0x0045B450) // CONFLICT: multiple definitions at +0xE0
     // +0xE0  DWORD                    field_0xe0  (evidence: 0x0044A820) // CONFLICT: multiple definitions at +0xE0
     // +0xE0  double                   field_0xe0  (evidence: 0x00791610) // CONFLICT: multiple definitions at +0xE0
-    // +0xE0  float                    field_0xe0  (evidence: 0x007C6AA0, 0x007D8EB0) // CONFLICT: multiple definitions at +0xE0
+    // +0xE0  float                    field_0xe0  (evidence: 0x005551E0, 0x007C6AA0, 0x007D8EB0) // CONFLICT: multiple definitions at +0xE0
     // +0xE0  int32_t                  field_0xe0  (evidence: 0x00457BB0, 0x0057CFC0) // CONFLICT: multiple definitions at +0xE0
     // +0xE0  uint32_t                 field_0xe0  (evidence: 0x004561C0, 0x004E7F30) // CONFLICT: multiple definitions at +0xE0
     // +0xE0  uint8_t                  field_0xe0  (evidence: 0x00587650, 0x00743AD0) // CONFLICT: multiple definitions at +0xE0
