@@ -5361,3 +5361,203 @@ void fn_00804530(void* self) {
     }
 }
 } // namespace lift_00804530
+
+// [0x008048B0] sub_008048B0 (784 bytes)
+namespace lift_008048B0 {
+struct Vec3;
+
+// Callees (direct-call spelling as in the original asm).
+// 0x00804440 is unlifted: float(float* out, float best, arg0, self, k)
+extern float ext_00804440(float* out, float best, void* arg0, void* self, int k);
+extern int32_t ext_00803CF0(const void* arg0);
+extern void ext_008044A0(void* self);
+extern void ext_00804530(void* self);
+extern int ext_00803F20(float* out, int mask, int flag, void* base);
+extern float ext_007E46B0(Vec3* vec);
+extern int ext_00803DF0(float* out, int mask, int flag, void* base);
+
+// Rdata constants
+extern int mem_0094CE80;
+extern int mem_009324A4;
+extern int mem_0093247C;
+extern int mem_0099F04C;
+extern int mem_0099F048;
+extern int mem_009453D8;
+extern int mem_0099F040;
+extern int mem_009334D8;
+extern int mem_00993828;
+// Row-pointer table indexed by self->+0x1BC (each row is zero-terminated int32 array)
+extern int mem_00AB2CE0;
+
+// @name Unknown::selectBestVectorIterative_008048B0
+// @class Unknown
+// @summary Scores candidate vectors from arg0 against a row-table-driven bitmask loop, normalizes the chosen one into arg0 with accumulated weights, and returns a 0/1/2 status code.
+// @field Unknown +0x00 float field_0x00
+// @field Unknown +0x04 float field_0x04
+// @field Unknown +0x08 float field_0x08
+// @field Unknown +0x0C float field_0x0c
+// @field Unknown +0x10 float field_0x10
+// @field Unknown +0x14 float field_0x14
+// @field Unknown +0x24 float field_0x24
+// @field Unknown +0x28 float field_0x28
+// @field Unknown +0x2C float field_0x2c
+// @field Unknown +0x30 float field_0x30
+// @field Unknown +0x34 void* field_0x34
+// @field Unknown +0x1B8 float scaledEpsilon
+// @field Unknown +0x1BC int32_t activeIndex
+// @field Unknown +0x1C4 int32_t pendingMask
+// @field Unknown +0x1C8 int32_t resetFlag
+int fn_008048B0(void* arg0, void* self) {
+    const float eps   = *reinterpret_cast<const float*>(&mem_0094CE80);
+    const float c05   = *reinterpret_cast<const float*>(&mem_009324A4);
+    const float c06   = *reinterpret_cast<const float*>(&mem_0093247C);
+    const float c0624 = *reinterpret_cast<const float*>(&mem_0099F04C);
+    const float big   = *reinterpret_cast<const float*>(&mem_0099F048);
+    const double scale1e4 = *reinterpret_cast<const double*>(&mem_009453D8);
+    const double big1e9   = *reinterpret_cast<const double*>(&mem_0099F040);
+    const double c100     = *reinterpret_cast<const double*>(&mem_009334D8);
+    const double half     = *reinterpret_cast<const double*>(&mem_00993828);
+
+    // Scaled epsilon from arg0 -> +0x34 object -> vtable chain -> +0xA0.
+    void* ptr34 = lift_field<void*>(arg0, 0x34);
+    void* vt    = lift_field<void*>(ptr34, 0);
+    void* q     = lift_field<void*>(vt, 0xC);
+    const float v = lift_field<float>(q, 0xA0);
+    const float tol = static_cast<float>(static_cast<double>(v) * scale1e4);
+
+    lift_field<int32_t>(self, 0x1BC) = 0;
+    lift_field<int32_t>(self, 0x1C8) = 0;
+    lift_field<float>(self, 0x1B8) = tol;
+
+    const float S = lift_field<float>(arg0, 0x24) + lift_field<float>(arg0, 0x28);
+
+    if (static_cast<double>(tol) >= big1e9) {
+        return 1;
+    }
+
+    float best = big;      // best candidate length
+    float maxD = eps;      // running maximum of distances
+    float V[3] = {c05, c06, c0624};
+    float lastLen = 0.0f;
+    int cnt = 0;
+    int k = 1;
+    bool doStore = false;
+
+    for (;;) {
+        const float d = ext_00804440(V, best, arg0, self, k);
+        lastLen = d;
+        const float x = d - S;
+        lift_field<float>(arg0, 0x30) = x;
+        if (!(maxD >= d)) {
+            maxD = d;
+        }
+
+        ++k;
+        if (k > 50) {
+            lift_field<float>(arg0, 0x30) = 1.0f;
+            return 2;
+        }
+
+        const int32_t cv = ext_00803CF0(self);
+        const float tolv = lift_field<float>(self, 0x1B8);
+        const float f2c = lift_field<float>(arg0, 0x2C);
+
+        bool store = false;
+        if (f2c < x) {
+            store = true;
+        } else if (maxD + tolv > best) {
+            store = true;
+        } else if (cv != 0) {
+            const double t = static_cast<double>(tolv) * c100 + static_cast<double>(S);
+            if (t > static_cast<double>(best)) {
+                store = true;
+            } else if (++cnt > 5) {
+                return 2;
+            }
+        }
+
+        if (store) {
+            doStore = true;
+            break;
+        }
+
+        ext_008044A0(self);
+        ext_00804530(self);
+
+        // Inner loop over the bit-rows selected by self->+0x1BC.
+        int32_t sel = 0;
+        int j = 0;
+        int32_t rowVal = 0;
+        do {
+            const int32_t activeIdx = lift_field<int32_t>(self, 0x1BC);
+            const uint32_t rowAddr = lift_field<uint32_t>(static_cast<void*>(&mem_00AB2CE0), 4 * activeIdx);
+            const int32_t* row = reinterpret_cast<const int32_t*>(static_cast<uintptr_t>(rowAddr));
+            rowVal = row[j];
+
+            bool doCall = true;
+            if (j == 0 && eps < maxD) {
+                if ((lift_field<int32_t>(self, 0x1C4) | rowVal) == 0xF) {
+                    doCall = false;
+                }
+            }
+
+            if (doCall) {
+                float tmp[3];
+                const int r = ext_00803F20(tmp, rowVal, 0, self);
+                if (r != 0) {
+                    const float len = ext_007E46B0(reinterpret_cast<Vec3*>(tmp));
+                    lastLen = len;
+                    if (!(sel != 0 && best < len)) {
+                        best = len;
+                        sel = rowVal;
+                        V[0] = tmp[0];
+                        V[1] = tmp[1];
+                        V[2] = tmp[2];
+                    }
+                }
+            }
+
+            ++j;
+        } while (rowVal != 0);
+
+        const int32_t comb = lift_field<int32_t>(self, 0x1C4) | sel;
+        lift_field<int32_t>(self, 0x1BC) = comb;
+        if (comb == 0xF) {
+            doStore = false;
+            break;
+        }
+        if (tolv < best) {
+            // Continue outer loop with the same k (saved counter).
+            continue;
+        }
+        doStore = false;
+        break;
+    }
+
+    if (!doStore) {
+        return (eps < maxD) ? 2 : 1;
+    }
+
+    // STORE path: copy chosen vector into arg0, normalize, accumulate weighted terms.
+    lift_field<float>(arg0, 0x0) = V[0];
+    lift_field<float>(arg0, 0x4) = V[1];
+    lift_field<float>(arg0, 0x8) = V[2];
+    ext_007E46B0(reinterpret_cast<Vec3*>(arg0));
+
+    const int32_t mask = lift_field<int32_t>(self, 0x1BC);
+    float* out = static_cast<float*>(arg0) + 3;
+    ext_00803DF0(out, mask, 1, self);
+
+    const float t = static_cast<float>(static_cast<double>(lift_field<float>(arg0, 0x30)) * half
+                                       + static_cast<double>(lift_field<float>(arg0, 0x28)));
+
+    const float f0 = lift_field<float>(arg0, 0x0);
+    const float f4 = lift_field<float>(arg0, 0x4);
+    const float f8 = lift_field<float>(arg0, 0x8);
+    out[0] = f0 * t + out[0];
+    out[1] = f4 * t + out[1];
+    out[2] = t * f8 + out[2];
+
+    return (0.0f >= lastLen) ? 1 : 0;
+}
+} // namespace lift_008048B0
