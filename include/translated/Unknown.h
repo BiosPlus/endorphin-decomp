@@ -4180,6 +4180,7 @@ struct Unknown_Fields {
     // +0x140 subobject                field_0x140  (evidence: 0x004EC300) // CONFLICT: multiple definitions at +0x140
     // +0x140 uint32_t                 field_0x140  (evidence: 0x00469130, 0x00469150, 0x004BEC60, 0x00501B40) // CONFLICT: multiple definitions at +0x140
     // +0x140 uint8_t                  field_0x140  (evidence: 0x00449270, 0x0051E1E0, 0x0068AB70, 0x006C1350, 0x006C1580, 0x006C25E0, 0x00766730) // CONFLICT: multiple definitions at +0x140
+    // +0x140 void*                    field_0x140  (evidence: 0x00502D60) // CONFLICT: multiple definitions at +0x140
     // +0x140 uint8_t                  field_0x140[0x18]  (evidence: 0x007663D0) // CONFLICT: multiple definitions at +0x140
     // +0x140 float                    outVec[3]  (evidence: 0x007D6980) // CONFLICT: multiple definitions at +0x140
     // +0x140 float                    quat_y  (evidence: 0x0058B350) // CONFLICT: multiple definitions at +0x140

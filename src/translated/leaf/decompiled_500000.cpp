@@ -11744,3 +11744,46 @@ void* __thiscall fn_00502280(void* self, void* arg1) {
     return self;
 }
 } // namespace lift_00502280
+
+// [0x00502D60]
+namespace lift_00502D60 {
+// Thiscall callee 0x006A5C62 (thunk_MFC80_ord_762): cdecl, one size argument; returns allocated pointer.
+extern void* ext_006A5C62(uint32_t size);
+// Thiscall callee 0x00502280 (Unknown::ctor_00502280): this = new object, one stack arg (owner).
+extern void* ext_00502280(void* self, void* owner);
+
+// @name Unknown::rebuildSubobject_00502D60
+// @class Unknown
+// @summary Destroys the object held at +0x140, allocates a 0xAC-byte replacement and constructs it bound to this, then stores the result back at +0x140 (deleting any object left there).
+// @field Unknown +0x140 void* field_0x140
+void* fn_00502D60(void* self) {
+    using DeleteFn = void (*)(void*, int);
+
+    // Release the existing object held at +0x140 via its vtable slot 0.
+    void*& slot = lift_field<void*>(self, 0x140);
+    void* old = slot;
+    if (old != nullptr) {
+        void** vtbl = *static_cast<void***>(old);
+        reinterpret_cast<DeleteFn>(vtbl[0])(old, 1);
+    }
+    slot = nullptr;
+
+    // Allocate and construct the replacement.
+    void* fresh = ext_006A5C62(0xAC);
+    void* result = nullptr;
+    if (fresh != nullptr) {
+        result = ext_00502280(fresh, self);
+    }
+
+    // Delete anything that was installed at +0x140 during construction, if it differs from the result.
+    void*& cur_slot = lift_field<void*>(self, 0x140);
+    void* cur = cur_slot;
+    if (result != cur && cur != nullptr) {
+        void** vtbl = *static_cast<void***>(cur);
+        reinterpret_cast<DeleteFn>(vtbl[0])(cur, 1);
+    }
+
+    cur_slot = result;
+    return result;
+}
+} // namespace lift_00502D60
