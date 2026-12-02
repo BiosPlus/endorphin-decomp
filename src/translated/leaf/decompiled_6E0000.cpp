@@ -5254,3 +5254,80 @@ void __thiscall fn_006E7780(void* self) {
     }
 }
 } // namespace lift_006E7780
+
+// [0x006E7490]
+namespace lift_006E7490 {
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_006B9D10(void* self);
+extern void* __thiscall ext_006E73B0(void* self, uint32_t arg1, uint32_t arg2);
+extern int32_t __thiscall ext_006D3660(void* self);
+extern void* __thiscall ext_006D3560(void* self, uint32_t arg1);
+extern void* __thiscall ext_006C2F50(void* self, void* newChild);
+extern void __thiscall ext_006E7780(void* self);
+
+// @name Unknown::createAndAttachChildren_006E7490
+// @class Unknown
+// @summary Allocates a 0xE8-byte object (initialized from arg1/arg2 and sub-init at +0x08/+0x90), stores it at this+0, fills 7 count fields (+0x58..+0x70) and 7 child slots (+0x74..+0x8C) with attachments, resets viewports, and returns this.
+// @field Unknown +0x00 void* field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x58 uint32_t field_0x58
+// @field Unknown +0x5C uint32_t field_0x5c
+// @field Unknown +0x60 uint32_t field_0x60
+// @field Unknown +0x64 uint32_t field_0x64
+// @field Unknown +0x68 uint32_t field_0x68
+// @field Unknown +0x6C uint32_t field_0x6c
+// @field Unknown +0x70 uint32_t field_0x70
+// @field Unknown +0x74 void* field_0x74
+// @field Unknown +0x78 void* field_0x78
+// @field Unknown +0x7C void* field_0x7c
+// @field Unknown +0x80 void* field_0x80
+// @field Unknown +0x84 void* field_0x84
+// @field Unknown +0x88 void* field_0x88
+// @field Unknown +0x8C void* field_0x8c
+void* fn_006E7490(void* self, void* arg1, uint32_t arg2) {
+    auto as_ptr = [](uint32_t v) { return reinterpret_cast<void*>(static_cast<uintptr_t>(v)); };
+
+    void* obj = ext_006A5C62(0xE8);
+    if (obj != nullptr) {
+        lift_field<void*>(obj, 0x00) = arg1;
+        lift_field<uint32_t>(obj, 0x04) = arg2;
+        ext_006B9D10(reinterpret_cast<uint8_t*>(obj) + 0x08);
+        ext_006E73B0(reinterpret_cast<uint8_t*>(obj) + 0x90, 0x00AA94C4u, 2u);
+    } else {
+        obj = nullptr;
+    }
+    lift_field<void*>(self, 0x00) = obj;
+
+    lift_field<uint32_t>(obj, 0x58) = static_cast<uint32_t>(ext_006D3660(arg1));
+    lift_field<uint32_t>(obj, 0x5C) = static_cast<uint32_t>(ext_006D3660(arg1));
+    lift_field<uint32_t>(obj, 0x60) = static_cast<uint32_t>(ext_006D3660(arg1));
+    lift_field<uint32_t>(obj, 0x64) = static_cast<uint32_t>(ext_006D3660(arg1));
+    lift_field<uint32_t>(obj, 0x68) = static_cast<uint32_t>(ext_006D3660(arg1));
+    lift_field<uint32_t>(obj, 0x6C) = static_cast<uint32_t>(ext_006D3660(arg1));
+    lift_field<uint32_t>(obj, 0x70) = static_cast<uint32_t>(ext_006D3660(arg1));
+
+    lift_field<void*>(obj, 0x74) = ext_006D3560(arg1, 0x00AA9554u);
+    ext_006C2F50(lift_field<void*>(obj, 0x74), as_ptr(lift_field<uint32_t>(obj, 0x58)));
+
+    lift_field<void*>(obj, 0x78) = ext_006D3560(arg1, 0x00AA9544u);
+    ext_006C2F50(lift_field<void*>(obj, 0x78), as_ptr(lift_field<uint32_t>(obj, 0x5C)));
+
+    lift_field<void*>(obj, 0x7C) = ext_006D3560(arg1, 0x00AA9534u);
+    ext_006C2F50(lift_field<void*>(obj, 0x7C), as_ptr(lift_field<uint32_t>(obj, 0x60)));
+
+    lift_field<void*>(obj, 0x80) = ext_006D3560(arg1, 0x00AA9524u);
+    ext_006C2F50(lift_field<void*>(obj, 0x80), as_ptr(lift_field<uint32_t>(obj, 0x64)));
+
+    lift_field<void*>(obj, 0x84) = ext_006D3560(arg1, 0x00AA9514u);
+    ext_006C2F50(lift_field<void*>(obj, 0x84), as_ptr(lift_field<uint32_t>(obj, 0x68)));
+
+    lift_field<void*>(obj, 0x88) = ext_006D3560(arg1, 0x00AA9504u);
+    ext_006C2F50(lift_field<void*>(obj, 0x88), as_ptr(lift_field<uint32_t>(obj, 0x6C)));
+
+    lift_field<void*>(obj, 0x8C) = ext_006D3560(arg1, 0x00AA94F4u);
+    ext_006C2F50(lift_field<void*>(obj, 0x8C), as_ptr(lift_field<uint32_t>(obj, 0x70)));
+
+    ext_006E7780(self);
+    return self;
+}
+} // namespace lift_006E7490
