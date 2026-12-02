@@ -5844,3 +5844,19 @@ extern void __thiscall fn_0077D960(void* self, void* arg0) {
     ext_007283B0(getWriter(self));
 }
 } // namespace lift_0077D960
+
+// [0x0077FE50]
+namespace lift_0077FE50 {
+void* ext_007802A0();
+
+// @name getParameterEntry_0077FE50
+// @summary Returns the address of parameter descriptor entry `index` (304-byte stride, +4 header offset) from the lazily initialized parameter table.
+// @field ParameterTable +0x04 uint32_t field_0x04
+
+void* fn_0077FE50(uint32_t index) {
+    uint8_t* table = static_cast<uint8_t*>(ext_007802A0());
+    uint32_t base = *reinterpret_cast<uint32_t*>(table + 0x04);
+    uint32_t addr = base + index * 304u + 0x04u;
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+} // namespace lift_0077FE50
