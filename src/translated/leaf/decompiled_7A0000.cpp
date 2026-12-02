@@ -10138,3 +10138,338 @@ void fn_007A7530(void* src_chunk, void** out_obj) {
     ext_007B2CD0(&local_chunk);
 }
 } // namespace lift_007A7530
+
+// [0x007A3E40]
+namespace lift_007A3E40 {
+// @name parse3dsMaterialChunk
+// @summary Parses a 3DS material chunk (0xAFFF) and its child chunks into a 0x8B4-byte material descriptor.
+// @field Material3ds +0x00 char[16] name
+// @field Material3ds +0x14 float[3] ambient
+// @field Material3ds +0x20 float[3] diffuse
+// @field Material3ds +0x2C float[3] specular
+// @field Material3ds +0x38 float shininess
+// @field Material3ds +0x3C float shininess2
+// @field Material3ds +0x40 float transparency
+// @field Material3ds +0x44 float xpfall
+// @field Material3ds +0x48 float refblur
+// @field Material3ds +0x4C float selfIllumPct
+// @field Material3ds +0x50 uint32_t wireSize
+// @field Material3ds +0x54 int32_t shading
+// @field Material3ds +0x58 uint8_t field_0x58
+// @field Material3ds +0x59 uint8_t field_0x59
+// @field Material3ds +0x5A uint8_t twoSided
+// @field Material3ds +0x5B uint8_t selfIllum
+// @field Material3ds +0x5C uint8_t additive
+// @field Material3ds +0x5E uint8_t field_0x5E
+// @field Material3ds +0x5F uint8_t field_0x5F
+// @field Material3ds +0x60 uint8_t field_0x60
+// @field Material3ds +0x64 uint8_t[0x84] texMap
+// @field Material3ds +0xE8 uint8_t[0x84] tex2Map
+// @field Material3ds +0x16C uint8_t[0x84] shinMap
+// @field Material3ds +0x1F0 uint8_t[0x84] selfIlMap
+// @field Material3ds +0x274 uint8_t[0x84] opacMap
+// @field Material3ds +0x2F8 uint8_t[0x84] map_0x2F8
+// @field Material3ds +0x37C uint8_t[0x84] bumpMap
+// @field Material3ds +0x38C float bumpAmount
+// @field Material3ds +0x400 uint8_t[0x84] map_0x400
+// @field Material3ds +0x484 uint8_t[0x84] specMap
+// @field Material3ds +0x508 uint8_t[0x84] map_0x508
+// @field Material3ds +0x58C uint8_t[0x84] map_0x58C
+// @field Material3ds +0x610 uint8_t[0x84] map_0x610
+// @field Material3ds +0x694 uint8_t[0x84] map_0x694
+// @field Material3ds +0x718 uint8_t[0x84] map_0x718
+// @field Material3ds +0x79C uint8_t[0x84] reflMap
+// @field Material3ds +0x820 uint8_t field_0x820
+// @field Material3ds +0x824 uint8_t field_0x824
+// @field Material3ds +0x825 uint8_t field_0x825
+// @field Material3ds +0x828 uint32_t field_0x828
+// @field Material3ds +0x82C uint32_t field_0x82C
+// @field Material3ds +0x830 uint8_t[0x84] map_0x830
+
+
+extern void ext_007AA510(uint32_t idx);
+extern uint16_t ext_007A3210(void** outObj);
+extern void ext_007B2F70(void* src, void** dst_slot);
+extern void* ext_007B3CF0(void* chunk);
+extern void ext_007B2D80(void* root, uint32_t key, void** out);
+extern float ext_007A4B70(void* root, uint32_t a2);
+extern void ext_007A3530(void* chunk, void* dstMap);
+extern void ext_007B2CD0(void** chunkPtr);
+
+extern uint8_t mem_00B61219;
+extern float mem_00997CF8;
+extern uint32_t mem_00997C30;
+extern uint32_t mem_00997CD6;
+extern float mem_0093F8F0;
+extern uint32_t mem_00997CF4;
+extern uint32_t mem_00997CF6;
+
+static inline void read_rgb_bytes(const uint8_t* rgb, uint8_t* obj, uint32_t offset) {
+    float scale = mem_00997CF8;
+    lift_field<float>(obj, offset + 0) = static_cast<float>(rgb[0]) * scale;
+    lift_field<float>(obj, offset + 4) = static_cast<float>(rgb[1]) * scale;
+    lift_field<float>(obj, offset + 8) = static_cast<float>(rgb[2]) * scale;
+}
+
+static inline void copy_mask_pair(void* chunk, uint8_t* obj, uint32_t offset) {
+    ext_007B3CF0(chunk);
+    uint32_t* data = lift_field<uint32_t*>(chunk, 0x0C);
+    lift_field<uint32_t>(obj, offset) = data[0];
+    lift_field<uint32_t>(obj, offset + 4) = data[1];
+    data[1] = 0;
+}
+
+void fn_007A3E40(void* chunk, void** outObj) {
+    if (chunk == nullptr || outObj == nullptr) {
+        ext_007AA510(2);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    if (lift_field<uint32_t>(chunk, 0x00) != 0xAFFF) {
+        ext_007AA510(4);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    ext_007A3210(outObj);
+
+    void* child = lift_field<void*>(chunk, 0x14);
+    if (child == nullptr) {
+        return;
+    }
+
+    while (child != nullptr) {
+        void* cloned = nullptr;
+        ext_007B2F70(child, &cloned);
+
+        uint32_t tag = lift_field<uint32_t>(cloned, 0x00);
+        if ((tag & 0xFF00) != 0x8000) {
+            uint8_t* obj = static_cast<uint8_t*>(*outObj);
+            switch (tag) {
+                case 0xA000: {
+                    ext_007B3CF0(cloned);
+                    const char* src = *lift_field<const char**>(cloned, 0x0C);
+                    std::strcpy(reinterpret_cast<char*>(obj), src);
+                    break;
+                }
+                case 0xA010: {
+                    void* c11 = nullptr;
+                    ext_007B2D80(cloned, 0x11, &c11);
+                    const uint8_t* rgb = static_cast<const uint8_t*>(ext_007B3CF0(cloned));
+                    read_rgb_bytes(rgb, obj, 0x14);
+                    void* c12 = nullptr;
+                    ext_007B2D80(cloned, 0x12, &c12);
+                    if (c12 != nullptr) {
+                        ext_007B3CF0(c12);
+                        const uint8_t* rgb2 = lift_field<const uint8_t*>(c12, 0x0C);
+                        read_rgb_bytes(rgb2, obj, 0x14);
+                    }
+                    break;
+                }
+                case 0xA020: {
+                    void* c11 = nullptr;
+                    ext_007B2D80(cloned, 0x11, &c11);
+                    if (c11 == nullptr) {
+                        ext_007AA510(7);
+                        if (mem_00B61219 == 0) {
+                            return;
+                        }
+                    }
+                    ext_007B3CF0(c11);
+                    const uint8_t* rgb = lift_field<const uint8_t*>(c11, 0x0C);
+                    read_rgb_bytes(rgb, obj, 0x20);
+                    void* c12 = nullptr;
+                    ext_007B2D80(cloned, 0x12, &c12);
+                    if (c12 != nullptr) {
+                        ext_007B3CF0(c12);
+                        const uint8_t* rgb2 = lift_field<const uint8_t*>(c12, 0x0C);
+                        read_rgb_bytes(rgb2, obj, 0x20);
+                    }
+                    break;
+                }
+                case 0xA030: {
+                    void* c11 = nullptr;
+                    ext_007B2D80(cloned, 0x11, &c11);
+                    if (c11 == nullptr) {
+                        ext_007AA510(7);
+                        if (mem_00B61219 == 0) {
+                            return;
+                        }
+                    }
+                    ext_007B3CF0(c11);
+                    const uint8_t* rgb = lift_field<const uint8_t*>(c11, 0x0C);
+                    read_rgb_bytes(rgb, obj, 0x2C);
+                    void* c12 = nullptr;
+                    ext_007B2D80(cloned, 0x12, &c12);
+                    if (c12 != nullptr) {
+                        ext_007B3CF0(c12);
+                        const uint8_t* rgb2 = lift_field<const uint8_t*>(c12, 0x0C);
+                        read_rgb_bytes(rgb2, obj, 0x2C);
+                    }
+                    break;
+                }
+                case 0xA040:
+                    lift_field<float>(obj, 0x38) = ext_007A4B70(cloned, 0);
+                    break;
+                case 0xA041:
+                    lift_field<float>(obj, 0x3C) = ext_007A4B70(cloned, 0);
+                    break;
+                case 0xA050:
+                    lift_field<float>(obj, 0x40) = ext_007A4B70(cloned, 0);
+                    break;
+                case 0xA052:
+                    lift_field<float>(obj, 0x44) = ext_007A4B70(cloned, 0);
+                    break;
+                case 0xA053:
+                    lift_field<float>(obj, 0x48) = ext_007A4B70(cloned, 0);
+                    break;
+                case 0xA080:
+                    lift_field<uint8_t>(obj, 0x5B) = static_cast<uint8_t>(mem_00997C30);
+                    break;
+                case 0xA081:
+                    lift_field<uint8_t>(obj, 0x5A) = static_cast<uint8_t>(mem_00997C30);
+                    break;
+                case 0xA083:
+                    lift_field<uint8_t>(obj, 0x5C) = static_cast<uint8_t>(mem_00997C30);
+                    break;
+                case 0xA084:
+                    lift_field<float>(obj, 0x4C) = ext_007A4B70(cloned, 0);
+                    break;
+                case 0xA085:
+                    lift_field<uint32_t>(obj, 0x54) = static_cast<uint16_t>(mem_00997CD6);
+                    break;
+                case 0xA087:
+                    lift_field<uint8_t>(obj, 0x5E) = static_cast<uint8_t>(mem_00997C30);
+                    break;
+                case 0xA088:
+                    lift_field<float>(obj, 0x44) = -lift_field<float>(obj, 0x44);
+                    break;
+                case 0xA08A: {
+                    ext_007B3CF0(cloned);
+                    uint32_t* data = lift_field<uint32_t*>(cloned, 0x0C);
+                    lift_field<uint32_t>(obj, 0x50) = *data;
+                    break;
+                }
+                case 0xA08C:
+                    lift_field<uint8_t>(obj, 0x5F) = static_cast<uint8_t>(mem_00997C30);
+                    break;
+                case 0xA08E:
+                    lift_field<uint8_t>(obj, 0x60) = static_cast<uint8_t>(mem_00997C30);
+                    break;
+                case 0xA100: {
+                    ext_007B3CF0(cloned);
+                    int16_t* data = lift_field<int16_t*>(cloned, 0x0C);
+                    lift_field<int32_t>(obj, 0x54) = static_cast<int32_t>(*data);
+                    break;
+                }
+                case 0xA200:
+                    ext_007A3530(cloned, obj + 0x64);
+                    break;
+                case 0xA204:
+                    ext_007A3530(cloned, obj + 0x484);
+                    break;
+                case 0xA210:
+                    ext_007A3530(cloned, obj + 0x274);
+                    break;
+                case 0xA220:
+                    ext_007A3530(cloned, obj + 0x79C);
+                    break;
+                case 0xA230: {
+                    ext_007A3530(cloned, obj + 0x37C);
+                    void* cA252 = nullptr;
+                    ext_007B2D80(cloned, 0xA252, &cA252);
+                    if (cA252 != nullptr) {
+                        int16_t* val = static_cast<int16_t*>(ext_007B3CF0(cA252));
+                        lift_field<float>(obj, 0x38C) = static_cast<float>(*val) * mem_0093F8F0;
+                    }
+                    break;
+                }
+                case 0xA240:
+                    lift_field<uint8_t>(obj, 0x59) = static_cast<uint8_t>(mem_00997C30);
+                    break;
+                case 0xA250:
+                    lift_field<uint8_t>(obj, 0x58) = static_cast<uint8_t>(mem_00997C30);
+                    break;
+                case 0xA310: {
+                    uint8_t* data = static_cast<uint8_t*>(ext_007B3CF0(cloned));
+                    lift_field<uint8_t>(obj, 0x820) = static_cast<uint8_t>(mem_00997C30);
+                    int16_t flags = lift_field<int16_t>(data, 0x02);
+                    int32_t m1 = static_cast<int16_t>(mem_00997CF4 & 0xFFFF);
+                    lift_field<uint8_t>(obj, 0x824) = ((flags & m1) == static_cast<int32_t>(mem_00997CF4 & 0xFFFF)) ? 1 : 0;
+                    int32_t m2 = static_cast<int16_t>(mem_00997CF6 & 0xFFFF);
+                    lift_field<uint8_t>(obj, 0x825) = ((flags & m2) == static_cast<int32_t>(mem_00997CF6 & 0xFFFF)) ? 1 : 0;
+                    lift_field<uint32_t>(obj, 0x828) = lift_field<uint32_t>(data, 0x04);
+                    lift_field<uint32_t>(obj, 0x82C) = lift_field<uint32_t>(data, 0x08);
+                    break;
+                }
+                case 0xA320: {
+                    uint32_t* data = static_cast<uint32_t*>(ext_007B3CF0(cloned));
+                    lift_field<uint32_t>(obj, 0xE0) = data[0];
+                    lift_field<uint32_t>(obj, 0xE4) = data[1];
+                    data[1] = 0;
+                    break;
+                }
+                case 0xA322: copy_mask_pair(cloned, obj, 0x164); break;
+                case 0xA324: copy_mask_pair(cloned, obj, 0x1E8); break;
+                case 0xA326: copy_mask_pair(cloned, obj, 0x26C); break;
+                case 0xA328: copy_mask_pair(cloned, obj, 0x2F0); break;
+                case 0xA32A: copy_mask_pair(cloned, obj, 0x374); break;
+                case 0xA32C: copy_mask_pair(cloned, obj, 0x8AC); break;
+                case 0xA32E: copy_mask_pair(cloned, obj, 0x3F8); break;
+                case 0xA330: copy_mask_pair(cloned, obj, 0x47C); break;
+                case 0xA332: copy_mask_pair(cloned, obj, 0x500); break;
+                case 0xA334: copy_mask_pair(cloned, obj, 0x584); break;
+                case 0xA336: copy_mask_pair(cloned, obj, 0x608); break;
+                case 0xA338: copy_mask_pair(cloned, obj, 0x68C); break;
+                case 0xA339: copy_mask_pair(cloned, obj, 0x710); break;
+                case 0xA33B: copy_mask_pair(cloned, obj, 0x794); break;
+                case 0xA33A:
+                    ext_007A3530(cloned, obj + 0xE8);
+                    break;
+                case 0xA33C:
+                    ext_007A3530(cloned, obj + 0x16C);
+                    break;
+                case 0xA33D:
+                    ext_007A3530(cloned, obj + 0x1F0);
+                    break;
+                case 0xA33E:
+                    ext_007A3530(cloned, obj + 0x2F8);
+                    break;
+                case 0xA340:
+                    ext_007A3530(cloned, obj + 0x830);
+                    break;
+                case 0xA342:
+                    ext_007A3530(cloned, obj + 0x400);
+                    break;
+                case 0xA344:
+                    ext_007A3530(cloned, obj + 0x508);
+                    break;
+                case 0xA346:
+                    ext_007A3530(cloned, obj + 0x58C);
+                    break;
+                case 0xA348:
+                    ext_007A3530(cloned, obj + 0x610);
+                    break;
+                case 0xA34A:
+                    ext_007A3530(cloned, obj + 0x694);
+                    break;
+                case 0xA34C:
+                    ext_007A3530(cloned, obj + 0x718);
+                    break;
+                default:
+                    ext_007AA510(4);
+                    if (mem_00B61219 == 0) {
+                        return;
+                    }
+                    break;
+            }
+        }
+
+        ext_007B2CD0(&cloned);
+        child = lift_field<void*>(child, 0x10);
+    }
+}
+} // namespace lift_007A3E40
