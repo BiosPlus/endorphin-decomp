@@ -8,12 +8,12 @@
 // Recovered field layout for ContactResult:
 namespace lifted_layout {
 struct ContactResult_Fields {
-    // +0x4   void*                    contacts  (evidence: 0x007E5D10, 0x007E8530, 0x007FE040)
-    // +0xC   int32_t                  contactCount  (evidence: 0x007E5D10, 0x007E8530) // CONFLICT: multiple definitions at +0xC
+    // +0x4   void*                    contacts  (evidence: 0x007E5D10, 0x007E7A20, 0x007E8530, 0x007FE040)
+    // +0xC   int32_t                  contactCount  (evidence: 0x007E5D10, 0x007E7A20, 0x007E8530) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 contactCount  (evidence: 0x007FE040) // CONFLICT: multiple definitions at +0xC
-    // +0x10  float[3]                 accumNormal  (evidence: 0x007E5D10, 0x007E8530) // CONFLICT: multiple definitions at +0x10
+    // +0x10  float[3]                 accumNormal  (evidence: 0x007E5D10, 0x007E7A20, 0x007E8530) // CONFLICT: multiple definitions at +0x10
     // +0x10  float[3]                 normal  (evidence: 0x007FE040) // CONFLICT: multiple definitions at +0x10
-    // +0x1C  int32_t                  hasContacts  (evidence: 0x007E5D10, 0x007E8530) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  int32_t                  hasContacts  (evidence: 0x007E5D10, 0x007E7A20, 0x007E8530) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  uint32_t                 status  (evidence: 0x007FE040) // CONFLICT: multiple definitions at +0x1C
 };
 } // namespace lifted_layout

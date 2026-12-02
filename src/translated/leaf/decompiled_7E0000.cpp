@@ -23,6 +23,7 @@ float fn_007EC6E0(float x) {
 } // namespace lift_007EC6E0
 #include <cstring>
 #include <vector>
+#include <cstdlib>
 
 // [0x007E51F0] sub_007E51F0 (57 bytes)
 namespace lift_007E51F0 {
@@ -5283,3 +5284,186 @@ finish:
     return static_cast<uint8_t>(*outContactCount != initialCount);
 }
 } // namespace lift_007EE320
+
+// [0x007E7A20]
+namespace lift_007E7A20 {
+// @name collideBoxMesh
+// @summary Performs box-vs-triangle-mesh contact detection, transforming candidate triangles into box-local space and recording up to 400 contacts.
+// @field CollisionPair +0x00 void* bodyA
+// @field CollisionPair +0x04 void* bodyB
+// @field BoxDesc +0xa0 float field_0xa0
+// @field MeshShape +0x28 int32_t triCount
+// @field MeshShape +0x30 void* queryFn
+// @field MeshShape +0x38 void* triBuffer
+// @field ContactResult +0x04 void* contacts
+// @field ContactResult +0x0c int32_t contactCount
+// @field ContactResult +0x10 float[3] accumNormal
+// @field ContactResult +0x1c int32_t hasContacts
+
+    uint32_t ext_007C7000(void* body);
+    float __cdecl ext_007C6F30(void* body);
+    uint32_t ext_007C6F70(void* body);
+    uint32_t ext_007CA8D0(uint32_t shape);
+    void __thiscall ext_007E47E0(const void* self, const float* src, float* dst);
+    void __cdecl ext_007CAB10(uint32_t shape, float* outCenter, float* outRadius);
+    void __thiscall ext_007E48D0(float* self, const void* a, const void* b);
+    uint8_t __cdecl ext_007E7000(float* outDepth, float* outNormal, void* clipper,
+                                 float** outPointsEnd, uint16_t* outFlags,
+                                 float totalMargin, uint32_t boxExtents,
+                                 const float** triPtrs, float fieldA0, float* outPoints);
+    float ext_007E46B0(float* vec);
+    void ext_006A6EC0();
+    void ext_006A745E();
+    extern uint32_t mem_00AA7E40;
+
+namespace {
+
+struct ContactPoint {
+    float pos[3];
+    float normal[3];
+    float depth;
+    uint16_t flags;
+    uint16_t pad1e;
+    uint32_t field20;
+    uint32_t material;
+};
+
+struct TriEntry {
+    const float* v0;
+    const float* v1;
+    const float* v2;
+    const float* normal;
+    uint32_t field10;
+    uint32_t material;
+    uint32_t flags;
+};
+
+using MeshQueryFn = int32_t(__cdecl*)(void* pair, TriEntry* triBuf, const float* center,
+                                      float radius, int32_t maxTris);
+
+inline void transformPoint(const float* m, const float* src, float* dst) {
+    dst[0] = m[0] * src[0] + m[1] * src[1] + m[2] * src[2] + m[12];
+    dst[1] = m[4] * src[0] + m[5] * src[1] + m[6] * src[2] + m[13];
+    dst[2] = m[8] * src[0] + m[9] * src[1] + m[10] * src[2] + m[14];
+}
+
+inline void transformDir(const float* m, const float* src, float* dst) {
+    dst[0] = m[0] * src[0] + m[1] * src[1] + m[2] * src[2];
+    dst[1] = m[4] * src[0] + m[5] * src[1] + m[6] * src[2];
+    dst[2] = m[8] * src[0] + m[9] * src[1] + m[10] * src[2];
+}
+
+} // namespace
+
+int32_t __cdecl fn_007E7A20(void* pair, void* result) {
+    (void)mem_00AA7E40;
+    ext_006A6EC0();
+    void* bodyA = lift_field<void*>(pair, 0x00);
+    void* bodyB = lift_field<void*>(pair, 0x04);
+
+    uint32_t shapeA = ext_007C7000(bodyA);
+    uint32_t shapeB = ext_007C7000(bodyB);
+
+    float marginB = ext_007C6F30(bodyB);
+    float marginA = ext_007C6F30(bodyA);
+    float totalMargin = marginA + marginB;
+
+    const float* transformA = reinterpret_cast<const float*>(ext_007C6F70(bodyA));
+    const float* transformB = reinterpret_cast<const float*>(ext_007C6F70(bodyB));
+
+    void* boxDesc = lift_field<void*>(bodyA, 0x00);
+    lift_field<int32_t>(result, 0x0c) = 0;
+    lift_field<int32_t>(result, 0x1c) = 0;
+
+    uint32_t boxExtents = ext_007CA8D0(shapeA);
+
+    float centerInB[3];
+    ext_007E47E0(transformB, transformA + 12, centerInB);
+
+    float shapeCenter[3];
+    float radiusA = 0.0f;
+    ext_007CAB10(shapeA, shapeCenter, &radiusA);
+
+    int32_t triCount = lift_field<int32_t>(reinterpret_cast<void*>(shapeB), 0x28);
+    TriEntry* triBuf = static_cast<TriEntry*>(alloca(static_cast<size_t>(triCount) * sizeof(TriEntry)));
+    lift_field<TriEntry*>(reinterpret_cast<void*>(shapeB), 0x38) = triBuf;
+
+    MeshQueryFn queryFn = lift_field<MeshQueryFn>(reinterpret_cast<void*>(shapeB), 0x30);
+    int32_t hitCount = queryFn(pair, triBuf, centerInB, radiusA + totalMargin, triCount);
+
+    float* accumNormal = reinterpret_cast<float*>(static_cast<char*>(result) + 0x10);
+    accumNormal[0] = 0.0f;
+    accumNormal[1] = 0.0f;
+    accumNormal[2] = 0.0f;
+
+    if (hitCount == 0) {
+        return 0;
+    }
+
+    ContactPoint* contactOut = lift_field<ContactPoint*>(result, 0x04);
+    float relTransform[16];
+    ext_007E48D0(relTransform, transformB, transformA);
+
+    float v0Local[3];
+    float v1Local[3];
+    float v2Local[3];
+    float nLocal[3];
+    const float* triPtrs[4] = { v0Local, v1Local, v2Local, nLocal };
+
+    for (int32_t i = 0; i < hitCount; ++i) {
+        const TriEntry& tri = triBuf[i];
+        transformPoint(relTransform, tri.v0, v0Local);
+        transformPoint(relTransform, tri.v1, v1Local);
+        transformPoint(relTransform, tri.v2, v2Local);
+        transformDir(relTransform, tri.normal, nLocal);
+
+        float outDepth = 0.0f;
+        float outNormal[3];
+        uint8_t clipper[64];
+        float outPoints[64 * 3];
+        float* outPointsEnd = outPoints;
+        uint16_t outFlags = 0;
+        float fieldA0 = lift_field<float>(boxDesc, 0xa0);
+
+        if (ext_007E7000(&outDepth, outNormal, clipper, &outPointsEnd, &outFlags,
+                         totalMargin, boxExtents, triPtrs, fieldA0, outPoints)) {
+            float worldNormal[3];
+            worldNormal[0] = transformA[0] * outNormal[0] + transformA[4] * outNormal[1] + transformA[8] * outNormal[2];
+            worldNormal[1] = transformA[1] * outNormal[0] + transformA[5] * outNormal[1] + transformA[9] * outNormal[2];
+            worldNormal[2] = transformA[2] * outNormal[0] + transformA[6] * outNormal[1] + transformA[10] * outNormal[2];
+
+            for (const float* p = outPoints; p != outPointsEnd; p += 3) {
+                int32_t& count = lift_field<int32_t>(result, 0x0c);
+                if (count >= 400) {
+                    break;
+                }
+                contactOut->pos[0] = transformA[0] * p[0] + transformA[4] * p[1] + transformA[8] * p[2] + transformA[12];
+                contactOut->pos[1] = transformA[1] * p[0] + transformA[5] * p[1] + transformA[9] * p[2] + transformA[13];
+                contactOut->pos[2] = transformA[2] * p[0] + transformA[6] * p[1] + transformA[10] * p[2] + transformA[14];
+                contactOut->normal[0] = worldNormal[0];
+                contactOut->normal[1] = worldNormal[1];
+                contactOut->normal[2] = worldNormal[2];
+                contactOut->depth = outDepth;
+                contactOut->flags = outFlags;
+                contactOut->material = tri.material;
+                ++contactOut;
+                ++count;
+            }
+
+            accumNormal[0] += worldNormal[0];
+            accumNormal[1] += worldNormal[1];
+            accumNormal[2] += worldNormal[2];
+        }
+    }
+
+    if (lift_field<int32_t>(result, 0x0c) > 0) {
+        ext_007E46B0(accumNormal);
+        lift_field<int32_t>(result, 0x1c) = 1;
+    } else {
+        lift_field<int32_t>(result, 0x1c) = 0;
+    }
+
+    ext_006A745E();
+    return lift_field<int32_t>(result, 0x1c);
+}
+} // namespace lift_007E7A20
