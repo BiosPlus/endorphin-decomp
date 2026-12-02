@@ -6635,3 +6635,79 @@ void* fn_0051EE90(void* self, void* arg1, uint32_t arg2) {
     return self;
 }
 } // namespace lift_0051EE90
+
+// [0x0051E5B0] sub_0051E5B0 (242 bytes)
+namespace lift_0051E5B0 {
+extern void ext_00405FB0(void* self);
+extern void* ext_0051DF00(uint32_t count);
+extern void* ext_00520380(void* first, void* last, void* dest, void* self,
+                          uint32_t flagHi, uint32_t flagLo);
+extern void ext_0051E560(void* self);
+extern void ext_006A6DD2(uint32_t a, uint32_t b);
+extern void* mem_00925134;
+
+// @name Unknown::AssignFromRange_0051E5B0
+// @class Unknown
+// @summary Resets this range (begin/end/capEnd) and reallocates storage for the source element count (each element 0x168 bytes), then copies the source range into it.
+// @field Unknown +0x04 void* begin
+// @field Unknown +0x08 void* end
+// @field Unknown +0x0C void* capEnd
+void* fn_0051E5B0(void* self, void* src) {
+    // Clear begin/end/capEnd first (asm stores these before the count branch).
+    lift_field<void*>(self, 0x04) = nullptr;
+    lift_field<void*>(self, 0x08) = nullptr;
+    lift_field<void*>(self, 0x0C) = nullptr;
+
+    // Element count from the source range: (end - begin) / 0x168, 0 when begin is null.
+    ptrdiff_t count = 0;
+    void* const srcBegin0 = lift_field<void*>(src, 0x04);
+    if (srcBegin0 != nullptr) {
+        ptrdiff_t bytes = static_cast<uint8_t*>(lift_field<void*>(src, 0x08)) -
+                          static_cast<uint8_t*>(srcBegin0);
+        count = bytes / 0x168;
+    }
+    if (count == 0) {
+        return self;
+    }
+
+    // Unsigned compare: negative counts also take the overflow path.
+    const uint32_t n = static_cast<uint32_t>(count);
+    if (n > 0x00B60B60u) {
+        ext_00405FB0(nullptr);
+    }
+
+    void* const buf = ext_0051DF00(n);
+    lift_field<void*>(self, 0x04) = buf;
+    lift_field<void*>(self, 0x08) = buf;
+    lift_field<void*>(self, 0x0C) =
+        static_cast<uint8_t*>(buf) + static_cast<size_t>(n) * 0x168;
+
+    try {
+        void* const srcEnd = lift_field<void*>(src, 0x08);
+
+        auto invalidParameter = []() {
+            using InvalidParamFn = void (*)();
+            reinterpret_cast<InvalidParamFn>(mem_00925134)();
+        };
+
+        if (lift_field<void*>(src, 0x04) > srcEnd) {
+            invalidParameter();
+        }
+        void* const srcBegin = lift_field<void*>(src, 0x04);
+        if (srcBegin > lift_field<void*>(src, 0x08)) {
+            invalidParameter();
+        }
+
+        void* const dstBegin = lift_field<void*>(self, 0x04);
+        // Low byte of [ebp+0x8] is cleared; upper bytes are preserved in asm, passed as 0 here.
+        lift_field<void*>(self, 0x08) =
+            ext_00520380(srcBegin, srcEnd, dstBegin, self, 0, 0);
+    } catch (...) {
+        ext_0051E560(self);
+        ext_006A6DD2(0, 0);
+        throw;
+    }
+
+    return self;
+}
+} // namespace lift_0051E5B0
