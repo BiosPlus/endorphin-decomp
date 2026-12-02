@@ -8774,3 +8774,189 @@ void* __thiscall fn_004E6940(void* self, uint32_t arg) {
     return self;
 }
 } // namespace lift_004E6940
+
+// [0x004E6630] sub_004E6630 (692 bytes)
+namespace lift_004E6630 {
+// Callees. Signatures match the existing lifted/leaf declarations where they exist.
+extern void* ext_004C31B0(void* self, const void* str_arg, uint32_t arg2, uint32_t arg3, uint32_t arg4);
+extern void ext_004C4C40(void* self);
+extern void* ext_005A9110(void* self);
+extern void* ext_0065F100(void* self);
+extern void* ext_005B5810(void* self, uint32_t selector, const float* vec);
+extern void* ext_006720C0(void* self);
+extern void* ext_005ABD70(void* self);
+extern void* ext_004E13C0(void* out, void* value);
+extern void* ext_0041CF50(void* self, void* other);
+extern void ext_004C4650(void* self, void* val);
+extern void ext_005B18E0(void* self, const void* src);
+extern void* ext_00594000();
+extern void ext_00662420(void* self, void* arg);
+
+// Globals: float constants, IAT slots (MSVCP80 std::string ctor/dtor), and the string literal.
+extern int mem_009499C8;
+extern int mem_0093F8EC;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+extern int mem_00934860;
+
+// @name Unknown::ctor_004E6630
+// @class Unknown
+// @summary Constructor: runs the AnimationEventData base ctor on self, installs vtables on self and its embedded sub-objects (+0x18C, +0x19C, +0x7F8, +0x934, +0x9A8, +0x9E0), initializes scalar fields, builds a std::string temp via the IAT slot and assigns it into +0x934, releases/assigns the +0x9A8 sub-object through a stored singleton, and returns self. SEH frame setup/teardown and EH state writes omitted.
+// @field Unknown +0x000 void* vptr
+// @field Unknown +0x004 void* vptr_0x04
+// @field Unknown +0x008 void* vptr_0x08
+// @field Unknown +0x00C void* vptr_0x0C
+// @field Unknown +0x150 void* vptr_0x150
+// @field Unknown +0x154 void* vptr_0x154
+// @field Unknown +0x158 void* vptr_0x158
+// @field Unknown +0x180 void* vptr_0x180
+// @field Unknown +0x184 void* vptr_0x184
+// @field Unknown +0x188 void* vptr_0x188
+// @field Unknown +0x18C void* sub_0x18C (passed as self to ext_004C4C40 and ext_004C4650)
+// @field Unknown +0x19C void* sub_0x19C (passed as self to ext_005A9110; virtual-call argument)
+// @field Unknown +0x7F8 void* sub_0x7F8 (passed as self to ext_0065F100)
+// @field Unknown +0x8C4 void* sub_0x8C4 (address passed as virtual-call argument)
+// @field Unknown +0x934 void* sub_0x934 (passed as self to ext_005B5810 and ext_005B18E0)
+// @field Unknown +0x940 void* field_0x940 (object whose vtable slot 0x28 is called)
+// @field Unknown +0x984 uint32_t field_0x984
+// @field Unknown +0x988 uint32_t field_0x988
+// @field Unknown +0x98C uint32_t field_0x98C
+// @field Unknown +0x990 uint8_t field_0x990
+// @field Unknown +0x994 float field_0x994
+// @field Unknown +0x998 float field_0x998
+// @field Unknown +0x99C uint8_t field_0x99C
+// @field Unknown +0x9A0 uint32_t field_0x9A0
+// @field Unknown +0x9A4 uint32_t field_0x9A4
+// @field Unknown +0x9A8 void* sub_0x9A8 (assigned via ext_0041CF50; passed to ext_006720C0 and ext_004C4650)
+// @field Unknown +0x9B4 uint32_t field_0x9B4
+// @field Unknown +0x9B8 uint32_t field_0x9B8
+// @field Unknown +0x9BC uint32_t field_0x9BC
+// @field Unknown +0x9C0 uint32_t field_0x9C0
+// @field Unknown +0x9C4 uint32_t field_0x9C4
+// @field Unknown +0x9D0 uint32_t field_0x9D0
+// @field Unknown +0x9D4 uint8_t field_0x9D4
+// @field Unknown +0x9D5 uint8_t field_0x9D5
+// @field Unknown +0x9D6 uint8_t field_0x9D6
+// @field Unknown +0x9D8 float field_0x9D8
+// @field Unknown +0x9DC float field_0x9DC
+// @field Unknown +0x9E0 void* sub_0x9E0 (AnimatableTransformSub-style sub-object constructed by ext_005ABD70)
+// @field Unknown +0xB30 void* vptr_0xB30 (sub_0x9E0 +0x150)
+// @field Unknown +0xB70 void* field_0xB70 (points to self+0x188)
+// @field Unknown +0xB74 uint32_t field_0xB74
+// @field Unknown +0xB78 uint32_t field_0xB78
+void* __thiscall fn_004E6630(void* self, const void* p1, uint32_t p2, uint32_t p3, uint32_t p4) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    // Base constructor (self is ecx; p1..p4 are the stack arguments, callee-cleaned).
+    ext_004C31B0(self, p1, p2, p3, p4);
+
+    // Vtable installs on the AnimationEventData-level sub-object chain.
+    lift_field<uint32_t>(self, 0x180) = 0x00949D5Cu;
+    lift_field<uint32_t>(self, 0x184) = 0x00949D64u;
+    lift_field<uint32_t>(self, 0x188) = 0x00947AFCu;
+
+    lift_field<uint32_t>(self, 0x000) = 0x0094AF44u;
+    lift_field<uint32_t>(self, 0x004) = 0x0094AEFCu;
+    lift_field<uint32_t>(self, 0x008) = 0x0094AEBCu;
+    lift_field<uint32_t>(self, 0x00C) = 0x0094AE6Cu;
+    lift_field<uint32_t>(self, 0x150) = 0x0094AE58u;
+    lift_field<uint32_t>(self, 0x154) = 0x0094AE48u;
+    lift_field<uint32_t>(self, 0x158) = 0x0094AE1Cu;
+    lift_field<uint32_t>(self, 0x180) = 0x0094AE14u;
+    lift_field<uint32_t>(self, 0x184) = 0x0094AE0Cu;
+    lift_field<uint32_t>(self, 0x188) = 0x0094AE00u;
+
+    void* sub18C = base + 0x18C;
+    ext_004C4C40(sub18C);
+
+    void* sub19C = base + 0x19C;
+    ext_005A9110(sub19C);
+
+    void* sub7F8 = base + 0x7F8;
+    ext_0065F100(sub7F8);
+
+    // Build float3 {0.05, 0.05, 0.05} in a frame temp (frame+0x14..+0x20) and pass it to ext_005B5810.
+    alignas(8) uint8_t frame[0x40] = {};
+    const float c005 = *reinterpret_cast<const float*>(&mem_009499C8);
+    lift_field<float>(frame, 0x14) = c005;
+    lift_field<float>(frame, 0x18) = c005;
+    lift_field<float>(frame, 0x1C) = c005;
+
+    void* sub934 = base + 0x934;
+    ext_005B5810(sub934, 0x17u, reinterpret_cast<const float*>(frame + 0x14));
+
+    lift_field<uint32_t>(self, 0x984) = 0;
+    lift_field<uint32_t>(self, 0x988) = 0;
+    lift_field<uint32_t>(self, 0x98C) = 0;
+    lift_field<float>(self, 0x994) = 0.0f;
+
+    void* sub9A8 = base + 0x9A8;
+    lift_field<float>(self, 0x998) = *reinterpret_cast<const float*>(&mem_0093F8EC);
+    lift_field<uint8_t>(self, 0x990) = 1;
+    lift_field<uint8_t>(self, 0x99C) = 0;
+    lift_field<uint32_t>(self, 0x9A0) = 0;
+    lift_field<uint32_t>(self, 0x9A4) = 0;
+    ext_006720C0(sub9A8);
+
+    lift_field<uint32_t>(self, 0x9B4) = 0;
+    lift_field<uint32_t>(self, 0x9B8) = 0;
+    lift_field<uint32_t>(self, 0x9BC) = 0;
+    lift_field<uint32_t>(self, 0x9C0) = 0;
+    lift_field<uint32_t>(self, 0x9C4) = 0;
+
+    lift_field<uint32_t>(self, 0x9D0) = 0;
+    lift_field<uint8_t>(self, 0x9D4) = 0;
+    void* sub9E0 = base + 0x9E0;
+    lift_field<float>(self, 0x9D8) = 0.0f;
+    lift_field<float>(self, 0x9DC) = 0.0f;
+    lift_field<uint8_t>(self, 0x9D5) = 0;
+    lift_field<uint8_t>(self, 0x9D6) = 1;
+    ext_005ABD70(sub9E0);
+
+    lift_field<uint32_t>(sub9E0, 0x000) = 0x0093EE24u;
+    lift_field<uint32_t>(sub9E0, 0x004) = 0x0093EDDCu;
+    lift_field<uint32_t>(sub9E0, 0x008) = 0x0093ED9Cu;
+    lift_field<uint32_t>(sub9E0, 0x00C) = 0x0093ED4Cu;
+    lift_field<uint32_t>(sub9E0, 0x150) = 0x0093ED38u;
+
+    lift_field<uint32_t>(self, 0xB74) = 0;
+    lift_field<uint32_t>(self, 0xB78) = 0;
+
+    // Virtual call: obj = self->field_0x940, vtable slot 0x28, args (sub_0x19C, sub_0x8C4).
+    void* obj940 = lift_field<void*>(self, 0x940);
+    void** vtbl940 = lift_field<void**>(obj940, 0);
+    auto vfn = reinterpret_cast<void* (*)(void*, void*, void*)>(lift_field<void*>(vtbl940, 0x28));
+    vfn(obj940, sub19C, base + 0x8C4);
+
+    // Store a 4-byte value into a temp pair, then assign it into sub_0x9A8.
+    void* dst = ext_004E13C0(frame + 0x14, self);
+    ext_0041CF50(sub9A8, dst);
+
+    // If the singleton stored at dst[1] is non-null, release it through vtable slot 0x78.
+    void* obj = lift_field<void*>(dst, 4);
+    if (obj != nullptr) {
+        void** vtbl = lift_field<void**>(obj, 0);
+        auto release = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(vtbl, 0x78));
+        release(obj, dst);
+    }
+
+    ext_004C4650(base + 0x18C, sub9A8);
+
+    // Build std::string from the literal via the MSVCP80 IAT slot, assign it into sub_0x934, then destroy it.
+    alignas(8) uint8_t str[0x20] = {};
+    auto strCtor = *reinterpret_cast<void (**)(void*, const char*)>(&mem_00924FE4);
+    strCtor(str, reinterpret_cast<const char*>(&mem_00934860));
+    ext_005B18E0(sub934, str);
+    auto strDtor = *reinterpret_cast<void (**)(void*)>(&mem_00924FF4);
+    strDtor(str);
+
+    // Second singleton-based sub-object init.
+    void* g = ext_00594000();
+    void* sub1C8 = static_cast<uint8_t*>(g) + 0x1C8;
+    ext_00662420(sub1C8, base + 0x184);
+
+    lift_field<void*>(self, 0xB70) = base + 0x188;
+
+    return self;
+}
+} // namespace lift_004E6630
