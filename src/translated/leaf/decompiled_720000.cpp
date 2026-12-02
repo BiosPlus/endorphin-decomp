@@ -10924,3 +10924,102 @@ int32_t __thiscall fn_00729280(void* self, void* arg) {
     return result;
 }
 } // namespace lift_00729280
+
+// [0x007294F0]
+namespace lift_007294F0 {
+// @name Unknown::rebuildChildAndCopyStates_007294F0
+// @class Unknown
+// @summary Rebuilds the child mesh/grid on arg, clones and copies state nodes across elements, notifies self's vtable[30], and cleans up temporary cloned states.
+
+
+extern void* __thiscall ext_006C30A0(void* self);
+extern void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+extern void* __thiscall ext_006C30F0(void* self);
+extern void* __thiscall ext_00728DF0(void* self, void* src);
+extern void* __thiscall ext_006C3150(void* self);
+extern void* __thiscall ext_007290D0(void* self, void* arg);
+extern void* __thiscall ext_006C3120(void* self);
+extern void* __thiscall ext_00729280(void* self, void* arg);
+extern int32_t __fastcall ext_006DC550(void* self);
+extern void* __thiscall ext_006DC510(void* self, int32_t index);
+extern int32_t __fastcall ext_0070CF00(void* self);
+extern void* __thiscall ext_0070CF90(void* self, void* target, int32_t index);
+extern void* __fastcall ext_006CE800(void* self, void* edx, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4);
+extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+extern void* __thiscall ext_006C2F50(void* self, void* newChild);
+extern void __fastcall ext_006CE720(void* self, void* edx, void* src, uint32_t flag);
+extern void __thiscall ext_006D2250(void* self);
+extern void __thiscall ext_006D2160(void* self);
+
+struct TempArray_007294F0 {
+    int32_t count;
+    int32_t capacity;
+    int32_t minCap;
+    int32_t elemSize;
+    void** data;
+};
+
+uint8_t __thiscall sub_007294F0(void* self, void* arg) {
+    void* oldChild = ext_006C30A0(arg);
+    TempArray_007294F0 arr;
+    ext_006D2130(&arr, 0x10, 4);
+
+    void* newChild = nullptr;
+    if (ext_006C30F0(arg) != nullptr) {
+        newChild = ext_00728DF0(self, ext_006C30F0(arg));
+    } else if (ext_006C3150(arg) != nullptr) {
+        newChild = ext_007290D0(self, ext_006C3150(arg));
+    } else if (ext_006C3120(arg) != nullptr) {
+        newChild = ext_00729280(self, ext_006C3120(arg));
+    } else {
+        ext_006D2160(&arr);
+        return 0;
+    }
+
+    int32_t totalCount = ext_006DC550(arg);
+    for (int32_t i = 1; i < totalCount; ++i) {
+        void* elem = ext_006DC510(arg, i);
+        int32_t subCount = ext_0070CF00(oldChild);
+        for (int32_t j = 0; j < subCount; ++j) {
+            void* node = ext_0070CF90(newChild, elem, j);
+            void* cloned = ext_006CE800(node, nullptr, 1, 0x80000000u, 0xFFFFFFFFu, 0x7FFFFFFFu);
+            ext_006D2170(&arr, arr.count, &cloned);
+        }
+    }
+
+    ext_006C2F50(arg, newChild);
+
+    totalCount = ext_006DC550(arg);
+    for (int32_t i = 1; i < totalCount; ++i) {
+        void* elem = ext_006DC510(arg, i);
+        int32_t subCount = ext_0070CF00(oldChild);
+        if (subCount > 0) {
+            int32_t baseIdx = (i - 1) * subCount;
+            for (int32_t j = 0; j < subCount; ++j) {
+                void* srcCloned = arr.data[baseIdx + j];
+                void* dstNode = ext_0070CF90(newChild, elem, j);
+                ext_006CE720(dstNode, nullptr, srcCloned, 1);
+            }
+        }
+    }
+
+    using Vfn30 = void (__thiscall*)(void*, void*);
+    void** selfVtbl = *reinterpret_cast<void***>(self);
+    reinterpret_cast<Vfn30>(selfVtbl[0x78 / 4])(self, oldChild);
+
+    int32_t count = arr.count;
+    while (count != 0) {
+        --count;
+        void* obj = arr.data[count];
+        if (obj != nullptr) {
+            using DtorFn = void (__thiscall*)(void*, uint32_t);
+            void** objVtbl = *reinterpret_cast<void***>(obj);
+            reinterpret_cast<DtorFn>(objVtbl[0])(obj, 1);
+        }
+    }
+
+    ext_006D2250(&arr);
+    ext_006D2160(&arr);
+    return 1;
+}
+} // namespace lift_007294F0
