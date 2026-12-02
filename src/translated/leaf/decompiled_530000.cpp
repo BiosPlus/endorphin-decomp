@@ -7380,3 +7380,158 @@ void fn_00534660(void* self) {
     ext_00493D90(vec4);
 }
 } // namespace lift_00534660
+
+// [0x00537590]
+namespace lift_00537590 {
+// @name OglRenderer::init
+// @class OglRenderer
+// @summary Initializes the OpenGL renderer, context, palette, shaders/map lookups, lights, fonts, display lists, viewport, and timer.
+// @field OglRenderer +0x24 void* hdc
+// @field OglRenderer +0x28 void* hglrc
+// @field OglRenderer +0x34 uint8_t initialized
+// @field OglRenderer +0x35 uint8_t contextCurrent
+// @field OglRenderer +0x1C4 void* editActiveViewColor
+// @field OglRenderer +0x1C8 void* field_0x1c8
+// @field OglRenderer +0x1DC uint8_t fontPrimary
+// @field OglRenderer +0x1E0 uint32_t fontPrimaryHeight
+// @field OglRenderer +0x1E4 uint8_t fontPrimaryName
+// @field OglRenderer +0x204 uint32_t fontDoubleHeight
+// @field OglRenderer +0x208 uint8_t fontDoubleName
+// @field OglRenderer +0x300 uint8_t colorMap
+// @field OglRenderer +0x370 uint32_t timerInterval
+// @field OglRenderer +0x379 uint8_t useAltParams
+// @field OglRenderer +0x37C float param0_a
+// @field OglRenderer +0x380 float param1_a
+// @field OglRenderer +0x384 uint32_t param2_a
+// @field OglRenderer +0x388 uint32_t param3_a
+// @field OglRenderer +0x38C float param0_b
+// @field OglRenderer +0x390 float param1_b
+// @field OglRenderer +0x394 uint32_t param2_b
+// @field OglRenderer +0x398 uint32_t param3_b
+// @field OglRenderer +0x39C uint8_t fontNameString
+// @field OglRenderer +0x3B8 uint32_t baseFontHeight
+// @field OglRenderer +0x42C uint8_t field_0x42c
+// @field OglRenderer +0x440 void* gridMajorColor
+// @field OglRenderer +0x444 void* gridMinorColor
+// @field OglRenderer +0x45C uint32_t displayList1
+// @field OglRenderer +0x48C uint32_t displayList2
+
+
+void* ext_00679C60(const char* fileLine);
+void __thiscall ext_00534380(void* self);
+uint8_t __thiscall ext_00535AC0(void* self, void* hwnd);
+void __thiscall ext_00534660(void* self);
+void* __thiscall ext_0052AD00(void* self, const void* key);
+int __thiscall ext_00535700(void* self);
+void __thiscall ext_00535880(void* self);
+void __thiscall ext_00538FA0(void* self, float f0, float f1, uint32_t d0, uint32_t d1);
+void __thiscall ext_0054C770(void* self, void* hdc);
+void __thiscall ext_00532C90(void* self, int32_t width, int32_t height);
+void __thiscall ext_00537380(void* self, uint32_t arg0);
+
+extern const char* mem_00954E30;
+extern const char* mem_00954E14;
+extern const char* mem_00954DF8;
+extern const char* mem_00954DDC;
+extern const char* mem_00954DC0;
+extern const char* mem_0093439C;
+extern const char* mem_009343FC;
+extern const char* mem_009343D4;
+extern const char* mem_00A9F444;
+
+extern int32_t (__stdcall *mem_009253E0)(void* hdc, void* hglrc);
+extern void* (__thiscall *mem_00924FE4)(void* str, const char* s);
+extern void (__thiscall *mem_00924FF4)(void* str);
+extern const char* (__thiscall *mem_00924FF0)(const void* str);
+extern void* (__thiscall *mem_00924FD4)(void* str, const char* s);
+extern uint32_t (__stdcall *mem_009253EC)(int32_t range);
+extern int32_t (__stdcall *mem_0092566C)(void* hwnd, void* rect);
+
+struct LiftRect {
+    int32_t left;
+    int32_t top;
+    int32_t right;
+    int32_t bottom;
+};
+
+void __thiscall fn_00537590(void* self, void* hwnd) {
+    uint8_t* base = reinterpret_cast<uint8_t*>(self);
+
+    ext_00679C60(mem_00954E30);
+    ext_00534380(self);
+    ext_00679C60(mem_00954E14);
+
+    if (*reinterpret_cast<uint8_t*>(base + 0x34) == 0) {
+        ext_00535AC0(self, hwnd);
+        ext_00679C60(mem_00954DF8);
+
+        *reinterpret_cast<uint8_t*>(base + 0x35) = 1;
+        mem_009253E0(
+            *reinterpret_cast<void**>(base + 0x24),
+            *reinterpret_cast<void**>(base + 0x28)
+        );
+
+        ext_00679C60(mem_00954DDC);
+        ext_00534660(self);
+
+        void* colorMap = base + 0x300;
+        uint8_t strBuf1[28];
+        uint8_t strBuf2[28];
+
+        mem_00924FE4(strBuf1, mem_00A9F444);
+        void* res1 = ext_0052AD00(colorMap, strBuf1);
+        *reinterpret_cast<void**>(base + 0x1C8) = reinterpret_cast<uint8_t*>(res1) + 8;
+        mem_00924FF4(strBuf1);
+
+        mem_00924FE4(strBuf1, mem_0093439C);
+        void* res2 = ext_0052AD00(colorMap, strBuf1);
+        *reinterpret_cast<void**>(base + 0x1C4) = reinterpret_cast<uint8_t*>(res2) + 8;
+        mem_00924FF4(strBuf1);
+
+        ext_00535700(self);
+        ext_00535880(self);
+        ext_00679C60(mem_00954DC0);
+
+        bool useAlt = (*reinterpret_cast<uint8_t*>(base + 0x379) != 0);
+        uint32_t d1 = useAlt ? *reinterpret_cast<uint32_t*>(base + 0x398) : *reinterpret_cast<uint32_t*>(base + 0x388);
+        uint32_t d0 = useAlt ? *reinterpret_cast<uint32_t*>(base + 0x394) : *reinterpret_cast<uint32_t*>(base + 0x384);
+        float f1 = useAlt ? *reinterpret_cast<float*>(base + 0x390) : *reinterpret_cast<float*>(base + 0x380);
+        float f0 = useAlt ? *reinterpret_cast<float*>(base + 0x38C) : *reinterpret_cast<float*>(base + 0x37C);
+        ext_00538FA0(base + 0x42C, f0, f1, d0, d1);
+
+        mem_00924FE4(strBuf1, mem_009343FC);
+        void* res3 = ext_0052AD00(colorMap, strBuf1);
+        *reinterpret_cast<void**>(base + 0x440) = reinterpret_cast<uint8_t*>(res3) + 8;
+        mem_00924FF4(strBuf1);
+
+        mem_00924FE4(strBuf2, mem_009343D4);
+        void* res4 = ext_0052AD00(colorMap, strBuf2);
+        *reinterpret_cast<void**>(base + 0x444) = reinterpret_cast<uint8_t*>(res4) + 8;
+        mem_00924FF4(strBuf2);
+
+        uint32_t baseHeight = *reinterpret_cast<uint32_t*>(base + 0x3B8);
+        *reinterpret_cast<uint32_t*>(base + 0x1E0) = baseHeight;
+
+        const void* srcFontName = base + 0x39C;
+        mem_00924FD4(base + 0x1E4, mem_00924FF0(srcFontName));
+
+        *reinterpret_cast<uint32_t*>(base + 0x204) = baseHeight + baseHeight;
+        mem_00924FD4(base + 0x208, mem_00924FF0(srcFontName));
+
+        ext_0054C770(base + 0x1DC, *reinterpret_cast<void**>(base + 0x24));
+
+        *reinterpret_cast<uint32_t*>(base + 0x45C) = mem_009253EC(1);
+        *reinterpret_cast<uint32_t*>(base + 0x48C) = mem_009253EC(1);
+
+        LiftRect rect{};
+        mem_0092566C(hwnd, &rect);
+        if (rect.right > 0 && rect.bottom > 0) {
+            ext_00532C90(self, rect.right - rect.left, rect.bottom - rect.top);
+        }
+
+        *reinterpret_cast<uint8_t*>(base + 0x34) = 1;
+    }
+
+    ext_00537380(self, *reinterpret_cast<uint32_t*>(base + 0x370));
+}
+} // namespace lift_00537590
