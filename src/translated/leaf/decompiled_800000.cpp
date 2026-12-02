@@ -8320,3 +8320,102 @@ uint32_t __stdcall fn_00804C10(uint32_t feature, const uint8_t* vendorCode, uint
     return status;
 }
 } // namespace lift_00804C10
+
+// [0x0080C4F0] sub_0080C4F0 (416 bytes)
+namespace lift_0080C4F0 {
+// Known callee 0x0085B2C0: sub_0085B2C0 (32B). Called as (data, size); returns container address or 0.
+extern uint32_t ext_0085B2C0(const uint8_t* data, uint32_t size);
+// Known callee 0x0085B020: StreamDstLoad_0085B020. Called as (container, outp); returns 0 on success.
+extern uint32_t ext_0085B020(uint32_t container, uint32_t* outp);
+// Known callee 0x00859A90: releaseRefCountedBuffer. Called as (container).
+extern void ext_00859A90(uint32_t node);
+// Known callee 0x00859F60: AllocDataRecord. Called as (buf, size); returns record address or 0.
+extern uint32_t ext_00859F60(uint32_t buf, uint32_t size);
+// Known callee 0x0080C790: findFirstMatchingEntry. Called as (key); returns matching entry or 0.
+extern uint32_t ext_0080C790(uint32_t key);
+// Known callee 0x00859E90: Unknown::destroyTaggedNode. Called as (node).
+extern void ext_00859E90(uint32_t node);
+// Known callee 0x0080C690: sub_0080C690 (GlobalFreeForwarder clone). Called as (hMem).
+extern uint32_t ext_0080C690(uint32_t hMem);
+
+static inline uint32_t be32(const uint8_t* p) {
+    return (static_cast<uint32_t>(p[0]) << 24) | (static_cast<uint32_t>(p[1]) << 16) |
+           (static_cast<uint32_t>(p[2]) << 8) | static_cast<uint32_t>(p[3]);
+}
+
+static inline uint32_t le32(const uint8_t* p) {
+    return static_cast<uint32_t>(p[0]) | (static_cast<uint32_t>(p[1]) << 8) |
+           (static_cast<uint32_t>(p[2]) << 16) | (static_cast<uint32_t>(p[3]) << 24);
+}
+
+static inline uint8_t* as_host(uint32_t addr) {
+    return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(addr));
+}
+
+// @name loadDstStreamHeader_0080C4F0
+// @summary Validates a !DST header (big- or little-endian, version 2), allocates its container, and loads the three entry tables into *outp.
+// @field DstHeader +0x08 uint32_t entry_count
+// @field DstHeader +0x14 uint32_t entries_ptr
+// @field DstHeader +0x18 uint32_t table_ptr
+// Entry element (16B, stride 0x10 in entries_ptr): +0x00 uint32_t key, +0x0c uint32_t match (set by findFirstMatchingEntry).
+uint32_t fn_0080C4F0(const uint8_t* data, uint32_t* outp) {
+    if (*outp != 0) {
+        return 0xdd;
+    }
+
+    bool bigEndian = false;
+    uint32_t version;
+    if (be32(data) == 0x54534421u) {
+        bigEndian = true;
+        version = be32(data + 4);
+    } else {
+        if (le32(data) != 0x54534421u) {
+            return 0xd8;
+        }
+        version = le32(data + 4);
+    }
+    if (version != 2) {
+        return 0xdf;
+    }
+
+    uint32_t count = bigEndian ? be32(data + 0x14) : le32(data + 0x14);
+    uint32_t container = ext_0085B2C0(data, count + 0x20u);
+    if (container == 0) {
+        return 0xc;
+    }
+
+    uint32_t r = ext_0085B020(container, outp);
+    ext_00859A90(container);
+    if (r != 0) {
+        return r;
+    }
+
+    uint8_t* hdr = as_host(*outp);
+    uint32_t n = lift_field<uint32_t>(hdr, 0x08);
+    if (n == 0) {
+        return 0;
+    }
+
+    for (uint32_t i = 0; i < n; ++i) {
+        uint8_t* entry = as_host(lift_field<uint32_t>(hdr, 0x14)) + static_cast<size_t>(i) * 0x10u;
+        uint32_t key = lift_field<uint32_t>(entry, 0x00);
+        uint8_t* slot = as_host(lift_field<uint32_t>(hdr, 0x18)) + static_cast<size_t>(key) * 8u;
+        uint32_t rec = ext_00859F60(lift_field<uint32_t>(slot, 4), lift_field<uint32_t>(slot, 0));
+        if (rec == 0) {
+            ext_0080C690(*outp);
+            return 0xc;
+        }
+
+        uint32_t found = ext_0080C790(rec);
+        lift_field<uint32_t>(entry, 0x0c) = found;
+        ext_00859E90(rec);
+
+        if (lift_field<uint32_t>(entry, 0x0c) == 0) {
+            ext_0080C690(*outp);
+            return 0x7d0;
+        }
+    }
+
+    return 0;
+}
+} // namespace lift_0080C4F0
