@@ -6240,3 +6240,76 @@ uint8_t __thiscall fn_00734EE0(void* self, void* arg1) {
     return result;
 }
 } // namespace lift_00734EE0
+
+// [0x007348E0]
+namespace lift_007348E0 {
+// @name Unknown::loadSlotFromConfig_007348E0
+// @class Unknown
+// @summary Looks up a slot index and target key from config, reads its 5 boolean flags, and updates the slot in arg1.
+// @field Unknown +0xAC void* field_0xAC
+
+
+extern uint32_t __thiscall ext_00726AA0(void* self, uint32_t key, uint32_t defaultValue);
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+extern int32_t __thiscall ext_006E7460(void* self);
+extern int32_t __cdecl ext_006F90F0(const char* s);
+extern uint8_t __thiscall ext_006B9950(void* self);
+extern void* __cdecl ext_006D57D0(void* out, const char* prefix, const char* src);
+extern uint32_t __thiscall ext_00736C90(void* self, uint32_t key);
+extern void __thiscall ext_006B9D70(void* self);
+extern void __thiscall ext_006F8AF0(void* self);
+extern uint8_t __thiscall ext_006F8FB0(void* self, int32_t index, void* dst);
+extern uint32_t __thiscall ext_00726B40(void* self, uint32_t key, uint32_t defaultValue);
+extern uint8_t __thiscall ext_006F8F30(void* self, int32_t idx, int32_t a2, int32_t a3, int32_t a4);
+
+void __thiscall fn_007348E0(void* self, void* target) {
+    uint8_t str1[0x4C];
+    uint8_t str2[0x4C];
+    uint8_t str3[0x4C];
+    uint8_t rec[12];
+
+    uint8_t* cfg = lift_field<uint8_t*>(self, 0xAC) + 4;
+    uint32_t slotName = ext_00726AA0(cfg, 0x00AAD720u, 0x00AAD7D8u);
+    ext_006B9D80(str1, reinterpret_cast<const char*>(static_cast<uintptr_t>(slotName)));
+
+    int32_t idx = ext_006F90F0(reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(str1))));
+    if (idx != -1) {
+        uint8_t* cfg2 = lift_field<uint8_t*>(self, 0xAC) + 4;
+        uint32_t valName = ext_00726AA0(cfg2, 0x00AAD728u, 0x00B5D2C0u);
+        ext_006B9D80(str2, reinterpret_cast<const char*>(static_cast<uintptr_t>(valName)));
+
+        if (!ext_006B9950(str2)) {
+            ext_006D57D0(str3, reinterpret_cast<const char*>(0x00AA8704u),
+                         reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(str2))));
+            uint32_t found = ext_00736C90(self, static_cast<uint32_t>(ext_006E7460(str3)));
+            if (found != 0) {
+                ext_006F8AF0(rec);
+                ext_006F8FB0(target, idx, rec);
+                *reinterpret_cast<uint32_t*>(rec + 0) = found;
+
+                static constexpr uint32_t kFlagKeys[5] = {
+                    0x00AAD7D0u,
+                    0x00AAD7C8u,
+                    0x00AAD7C0u,
+                    0x00AAD7ACu,
+                    0x00AAD798u,
+                };
+                for (int i = 0; i < 5; ++i) {
+                    uint8_t* cfgFlag = lift_field<uint8_t*>(self, 0xAC) + 4;
+                    uint32_t res = ext_00726B40(cfgFlag, kFlagKeys[i], rec[4 + i]);
+                    rec[4 + i] = (res != 0) ? 1 : 0;
+                }
+
+                ext_006F8F30(target, idx,
+                             *reinterpret_cast<int32_t*>(rec + 0),
+                             *reinterpret_cast<int32_t*>(rec + 4),
+                             *reinterpret_cast<int32_t*>(rec + 8));
+            }
+            ext_006B9D70(str3);
+        }
+        ext_006B9D70(str2);
+    }
+
+    ext_006B9D70(str1);
+}
+} // namespace lift_007348E0
