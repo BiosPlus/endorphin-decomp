@@ -7026,3 +7026,121 @@ bool __thiscall fn_0073D4B0(void* self, void* target) {
     return true;
 }
 } // namespace lift_0073D4B0
+
+// [0x0073DCD0]
+namespace lift_0073DCD0 {
+// @name Unknown::loadSceneOrNode_0073DCD0
+// @class Unknown
+// @summary Loads scene/node properties, parameters, and 3D point entries from the +0xAC subobject into the target object, then dispatches to either subsystem init or attribute/node loaders.
+// @field Unknown +0xAC void* field_0xAC
+// @field Unknown +0x1C8 int32_t field_0x1C8
+
+
+    uint32_t __thiscall ext_00726B40(void* self, uint32_t key, uint32_t defaultValue);
+    bool __thiscall ext_00726770(void* self, uint32_t key);
+    int32_t __thiscall ext_0073E0D0(void* self, void* arg);
+    void __thiscall ext_00726840(void* self);
+    int32_t __thiscall ext_00726AE0(void* self);
+    void __thiscall ext_006D7C40(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
+    void __thiscall ext_006D7C80(void* self, uint32_t a1, uint32_t a2);
+    void __thiscall ext_006D7CA0(void* self, uint8_t a, uint8_t b);
+    void __thiscall ext_006D7CC0(void* self, uint8_t a, uint8_t b);
+    void __thiscall ext_006D7CE0(void* self, uint8_t a, uint8_t b);
+    int32_t __thiscall ext_006D7A90(void* self);
+    int32_t __thiscall ext_006DEEC0(void* self);
+    double __thiscall ext_00726BE0(void* self);
+    uint32_t __thiscall ext_006D23F0(uint32_t self, uint32_t index);
+    uint8_t __thiscall ext_0079D6D0(const void* self);
+    void __thiscall ext_007097B0(void* self, void* arg);
+    bool __thiscall ext_00738C70(void* self, void* arg);
+    void __thiscall ext_00738CB0(void* self, void* arg);
+    uint8_t __thiscall ext_0073A1D0(void* self, void* arg);
+    bool __thiscall ext_0073A260(void* self, void* arg);
+
+static inline void* getSub4(void* self) {
+    return static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+}
+
+bool __thiscall fn_0073DCD0(void* self, void* target) {
+    int32_t v1 = 4;
+    int32_t v2 = 4;
+
+    ext_00726B40(getSub4(self), 0x00AAE350, 0x64);
+
+    if (ext_00726770(getSub4(self), 0x00AAE344)) {
+        v1 = ext_0073E0D0(self, target);
+        v2 = ext_0073E0D0(self, target);
+        ext_00726840(getSub4(self));
+    }
+
+    if (ext_00726770(getSub4(self), 0x00AAE2AC)) {
+        uint32_t a = static_cast<uint32_t>(ext_00726AE0(getSub4(self)));
+        uint32_t b = static_cast<uint32_t>(ext_00726AE0(getSub4(self)));
+        ext_00726840(getSub4(self));
+        ext_006D7C40(target, a, static_cast<uint32_t>(v1), b, static_cast<uint32_t>(v2));
+    }
+
+    if (ext_00726770(getSub4(self), 0x00AAE2C0)) {
+        lift_field<int32_t>(target, 0x1C8) = ext_00726AE0(getSub4(self));
+        uint32_t x = static_cast<uint32_t>(ext_00726AE0(getSub4(self)));
+        uint32_t y = static_cast<uint32_t>(ext_00726AE0(getSub4(self)));
+        ext_00726840(getSub4(self));
+        ext_006D7C80(target, x, y);
+    }
+
+    if (ext_00726770(getSub4(self), 0x00AAE2B8)) {
+        uint32_t x = static_cast<uint32_t>(ext_00726AE0(getSub4(self)));
+        uint32_t y = static_cast<uint32_t>(ext_00726AE0(getSub4(self)));
+        ext_00726840(getSub4(self));
+        ext_006D7C80(target, x, y);
+    }
+
+    if (ext_00726770(getSub4(self), 0x00AAE300)) {
+        uint8_t b1 = ext_00726AE0(getSub4(self)) != 0 ? 1 : 0;
+        uint8_t b2 = ext_00726AE0(getSub4(self)) != 0 ? 1 : 0;
+        ext_00726840(getSub4(self));
+        ext_006D7CA0(target, b1, b2);
+    }
+
+    if (ext_00726770(getSub4(self), 0x00AAE33C)) {
+        uint8_t b1 = ext_00726AE0(getSub4(self)) != 0 ? 1 : 0;
+        uint8_t b2 = ext_00726AE0(getSub4(self)) != 0 ? 1 : 0;
+        ext_00726840(getSub4(self));
+        ext_006D7CC0(target, b1, b2);
+    }
+
+    if (ext_00726770(getSub4(self), 0x00AAE334)) {
+        uint8_t b1 = ext_00726AE0(getSub4(self)) != 0 ? 1 : 0;
+        uint8_t b2 = ext_00726AE0(getSub4(self)) != 0 ? 1 : 0;
+        ext_00726840(getSub4(self));
+        ext_006D7CE0(target, b1, b2);
+    }
+
+    if (ext_00726770(getSub4(self), 0x00AAE2A4)) {
+        int32_t count = ext_006D7A90(target);
+        for (int32_t i = 0, offset = 0; i < count; ++i, offset += 0x20) {
+            uint32_t base = static_cast<uint32_t>(ext_006DEEC0(target)) + static_cast<uint32_t>(offset);
+            double d0 = ext_00726BE0(getSub4(self));
+            *reinterpret_cast<double*>(static_cast<uintptr_t>(ext_006D23F0(base, 0))) = d0;
+            double d1 = ext_00726BE0(getSub4(self));
+            *reinterpret_cast<double*>(static_cast<uintptr_t>(ext_006D23F0(base, 1))) = d1;
+            double d2 = ext_00726BE0(getSub4(self));
+            *reinterpret_cast<double*>(static_cast<uintptr_t>(ext_006D23F0(base, 2))) = d2;
+            *reinterpret_cast<double*>(static_cast<uintptr_t>(ext_006D23F0(base, 3))) = 1.0;
+            count = ext_006D7A90(target);
+        }
+        ext_00726840(getSub4(self));
+    }
+
+    if (ext_0079D6D0(lift_field<void*>(self, 0xAC)) != 0) {
+        ext_007097B0(self, target);
+        ext_00738C70(self, target);
+        return true;
+    }
+
+    ext_00738CB0(self, target);
+    ext_0073A1D0(self, target);
+    ext_0073A260(self, target);
+    return true;
+}
+} // namespace lift_0073DCD0
