@@ -6574,3 +6574,185 @@ extern void fn_00798870(void* tif) {
     ext_0079AF50(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tif)));
 }
 } // namespace lift_00798870
+
+// [0x0079A290]
+namespace lift_0079A290 {
+// @name GetImageProperty
+// @summary Dispatches an image/decoder property tag (a2) on object a1 and writes the value(s) to output pointer array a3.
+
+
+extern uint32_t ext_007AF5E0(uint32_t a1, uint32_t a2);
+extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3, ...);
+
+extern uint8_t mem_00AAFAA0[];
+extern uint8_t mem_00AAFAC0[];
+extern uint8_t mem_00AAFBF8[];
+extern uint8_t mem_00B5D2C0[];
+
+static inline void write_u32(uint32_t** out, size_t idx, uint32_t val) {
+    *out[idx] = val;
+}
+
+static inline void write_u16(uint32_t** out, size_t idx, uint16_t val) {
+    *reinterpret_cast<uint16_t*>(out[idx]) = val;
+}
+
+static inline void write_u32_pair(uint32_t** out, uint32_t v0, uint32_t v1) {
+    out[0][0] = v0;
+    out[0][1] = v1;
+}
+
+uint32_t fn_0079A290(uint32_t a1, uint32_t a2, uint32_t a3) {
+    void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(a1));
+    uint32_t** out = reinterpret_cast<uint32_t**>(static_cast<uintptr_t>(a3));
+
+    switch (a2) {
+        case 0xfe:   write_u32(out, 0, lift_field<uint32_t>(obj, 0x3c)); return 1;
+        case 0x100:  write_u32(out, 0, lift_field<uint32_t>(obj, 0x24)); return 1;
+        case 0x101:  write_u32(out, 0, lift_field<uint32_t>(obj, 0x28)); return 1;
+        case 0x102:  write_u16(out, 0, lift_field<uint16_t>(obj, 0x40)); return 1;
+        case 0x103:  write_u16(out, 0, lift_field<uint16_t>(obj, 0x44)); return 1;
+        case 0x106:  write_u16(out, 0, lift_field<uint16_t>(obj, 0x46)); return 1;
+        case 0x107:  write_u16(out, 0, lift_field<uint16_t>(obj, 0x48)); return 1;
+        case 0x10a:  write_u16(out, 0, lift_field<uint16_t>(obj, 0x4a)); return 1;
+        case 0x10d:  write_u32(out, 0, lift_field<uint32_t>(obj, 0xa0)); return 1;
+        case 0x10e:  write_u32(out, 0, lift_field<uint32_t>(obj, 0xb0)); return 1;
+        case 0x10f:  write_u32(out, 0, lift_field<uint32_t>(obj, 0xb4)); return 1;
+        case 0x110:  write_u32(out, 0, lift_field<uint32_t>(obj, 0xb8)); return 1;
+        case 0x111:
+        case 0x144:  write_u32(out, 0, lift_field<uint32_t>(obj, 0xd0)); return 1;
+        case 0x112:  write_u16(out, 0, lift_field<uint16_t>(obj, 0x4c)); return 1;
+        case 0x115:  write_u16(out, 0, lift_field<uint16_t>(obj, 0x4e)); return 1;
+        case 0x116:  write_u32(out, 0, lift_field<uint32_t>(obj, 0x50)); return 1;
+        case 0x117:
+        case 0x145:  write_u32(out, 0, lift_field<uint32_t>(obj, 0xd4)); return 1;
+        case 0x118:  write_u16(out, 0, lift_field<uint16_t>(obj, 0x54)); return 1;
+        case 0x119:  write_u16(out, 0, lift_field<uint16_t>(obj, 0x56)); return 1;
+        case 0x11a:  write_u32(out, 0, lift_field<uint32_t>(obj, 0x68)); return 1;
+        case 0x11b:  write_u32(out, 0, lift_field<uint32_t>(obj, 0x6c)); return 1;
+        case 0x11c:  write_u16(out, 0, lift_field<uint16_t>(obj, 0x72)); return 1;
+        case 0x11d:  write_u32(out, 0, lift_field<uint32_t>(obj, 0xc4)); return 1;
+        case 0x11e:  write_u32(out, 0, lift_field<uint32_t>(obj, 0x74)); return 1;
+        case 0x11f:  write_u32(out, 0, lift_field<uint32_t>(obj, 0x78)); return 1;
+        case 0x128:  write_u16(out, 0, lift_field<uint16_t>(obj, 0x70)); return 1;
+        case 0x129:
+            write_u16(out, 0, lift_field<uint16_t>(obj, 0x7c));
+            write_u16(out, 1, lift_field<uint16_t>(obj, 0x7e));
+            return 1;
+        case 0x12d:
+            write_u32(out, 0, lift_field<uint32_t>(obj, 0xf8));
+            if (static_cast<int32_t>(static_cast<uint32_t>(lift_field<uint16_t>(obj, 0x4e)) -
+                                     static_cast<uint32_t>(lift_field<uint16_t>(obj, 0x90))) > 1) {
+                write_u32(out, 1, lift_field<uint32_t>(obj, 0xfc));
+                write_u32(out, 2, lift_field<uint32_t>(obj, 0x100));
+            }
+            return 1;
+        case 0x131:  write_u32(out, 0, lift_field<uint32_t>(obj, 0xbc)); return 1;
+        case 0x132:  write_u32(out, 0, lift_field<uint32_t>(obj, 0xa8)); return 1;
+        case 0x13b:  write_u32(out, 0, lift_field<uint32_t>(obj, 0xa4)); return 1;
+        case 0x13c:  write_u32(out, 0, lift_field<uint32_t>(obj, 0xac)); return 1;
+        case 0x13e:  write_u32(out, 0, lift_field<uint32_t>(obj, 0xec)); return 1;
+        case 0x13f:  write_u32(out, 0, lift_field<uint32_t>(obj, 0xf0)); return 1;
+        case 0x140:
+            write_u32(out, 0, lift_field<uint32_t>(obj, 0x80));
+            write_u32(out, 1, lift_field<uint32_t>(obj, 0x84));
+            write_u32(out, 2, lift_field<uint32_t>(obj, 0x88));
+            return 1;
+        case 0x141:
+            write_u16(out, 0, lift_field<uint16_t>(obj, 0x8c));
+            write_u16(out, 1, lift_field<uint16_t>(obj, 0x8e));
+            return 1;
+        case 0x142:  write_u32(out, 0, lift_field<uint32_t>(obj, 0x30)); return 1;
+        case 0x143:  write_u32(out, 0, lift_field<uint32_t>(obj, 0x34)); return 1;
+        case 0x14a:
+            write_u16(out, 0, lift_field<uint16_t>(obj, 0xd8));
+            write_u32(out, 1, lift_field<uint32_t>(obj, 0xdc));
+            return 1;
+        case 0x14c:  write_u16(out, 0, lift_field<uint16_t>(obj, 0x104)); return 1;
+        case 0x14d:  write_u32(out, 0, lift_field<uint32_t>(obj, 0x110)); return 1;
+        case 0x14e:  write_u16(out, 0, lift_field<uint16_t>(obj, 0x106)); return 1;
+        case 0x150:
+            write_u16(out, 0, lift_field<uint16_t>(obj, 0x108));
+            write_u16(out, 1, lift_field<uint16_t>(obj, 0x10a));
+            return 1;
+        case 0x151:  write_u32(out, 0, lift_field<uint32_t>(obj, 0x114)); return 1;
+        case 0x152:
+            write_u16(out, 0, lift_field<uint16_t>(obj, 0x90));
+            write_u32(out, 1, lift_field<uint32_t>(obj, 0x94));
+            return 1;
+        case 0x153:  write_u16(out, 0, lift_field<uint16_t>(obj, 0x42)); return 1;
+        case 0x154:
+            write_u32_pair(out, lift_field<uint32_t>(obj, 0x58), lift_field<uint32_t>(obj, 0x5c));
+            return 1;
+        case 0x155:
+            write_u32_pair(out, lift_field<uint32_t>(obj, 0x60), lift_field<uint32_t>(obj, 0x64));
+            return 1;
+        case 0x211:  write_u32(out, 0, lift_field<uint32_t>(obj, 0xe0)); return 1;
+        case 0x212:
+            write_u16(out, 0, lift_field<uint16_t>(obj, 0xe4));
+            write_u16(out, 1, lift_field<uint16_t>(obj, 0xe6));
+            return 1;
+        case 0x213:  write_u16(out, 0, lift_field<uint16_t>(obj, 0xe8)); return 1;
+        case 0x214:  write_u32(out, 0, lift_field<uint32_t>(obj, 0xf4)); return 1;
+        case 0x80e3: {
+            uint16_t val = 0;
+            if (lift_field<uint16_t>(obj, 0x90) == 1) {
+                void* ptr = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(obj, 0x94)));
+                if (lift_field<uint16_t>(ptr, 0x0) == 1) {
+                    val = 1;
+                }
+            }
+            write_u16(out, 0, val);
+            return 1;
+        }
+        case 0x80e4: {
+            switch (lift_field<uint16_t>(obj, 0x42)) {
+                case 1: write_u16(out, 0, 2); break;
+                case 2: write_u16(out, 0, 1); break;
+                case 3: write_u16(out, 0, 3); break;
+                case 4: write_u16(out, 0, 0); break;
+                default: break;
+            }
+            return 1;
+        }
+        case 0x80e5: write_u32(out, 0, lift_field<uint32_t>(obj, 0x2c)); return 1;
+        case 0x80e6: write_u32(out, 0, lift_field<uint32_t>(obj, 0x38)); return 1;
+        case 0x8214: write_u32(out, 0, lift_field<uint32_t>(obj, 0x130)); return 1;
+        case 0x8215: write_u32(out, 0, lift_field<uint32_t>(obj, 0x134)); return 1;
+        case 0x8216: write_u32(out, 0, lift_field<uint32_t>(obj, 0x138)); return 1;
+        case 0x8217: write_u32(out, 0, lift_field<uint32_t>(obj, 0x13c)); return 1;
+        case 0x8218: write_u32(out, 0, lift_field<uint32_t>(obj, 0x140)); return 1;
+        case 0x8219: write_u32(out, 0, lift_field<uint32_t>(obj, 0x144)); return 1;
+        case 0x821a: write_u32(out, 0, lift_field<uint32_t>(obj, 0x148)); return 1;
+        case 0x8298: write_u32(out, 0, lift_field<uint32_t>(obj, 0xc0)); return 1;
+        case 0x83bb:
+            write_u32(out, 0, lift_field<uint32_t>(obj, 0x128));
+            write_u32(out, 1, lift_field<uint32_t>(obj, 0x12c));
+            return 1;
+        case 0x8649:
+            write_u32(out, 0, lift_field<uint32_t>(obj, 0x120));
+            write_u32(out, 1, lift_field<uint32_t>(obj, 0x124));
+            return 1;
+        case 0x8773:
+            write_u32(out, 0, lift_field<uint32_t>(obj, 0x118));
+            write_u32(out, 1, lift_field<uint32_t>(obj, 0x11c));
+            return 1;
+        case 0x923f:
+            write_u32_pair(out, lift_field<uint32_t>(obj, 0x98), lift_field<uint32_t>(obj, 0x9c));
+            return 1;
+        default: {
+            uint32_t edi = (a2 > 0xffff)
+                ? static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AAFAA0))
+                : static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00B5D2C0));
+            void* entry = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007AF5E0(a1, a2)));
+            uint32_t ecx = lift_field<uint32_t>(entry, 0x10);
+            uint32_t edx = lift_field<uint32_t>(obj, 0x0);
+            ext_0079B140(
+                static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AAFBF8)),
+                static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AAFAC0)),
+                edx, edi, ecx);
+            return 1;
+        }
+    }
+}
+} // namespace lift_0079A290
