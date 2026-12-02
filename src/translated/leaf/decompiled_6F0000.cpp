@@ -8501,3 +8501,25 @@ void* __thiscall fn_006F9760(void* self, uint32_t arg1, uint32_t arg2) {
     return self;
 }
 } // namespace lift_006F9760
+
+// [0x006F69F0]
+namespace lift_006F69F0 {
+// @name Unknown::setFlag2968
+// @class Unknown
+// @summary Sets the boolean flag at +0x2968 and updates parameter table entry 0xAB.
+// @field Unknown +0x2968 uint8_t field_0x2968
+// @field Unknown +0x6958 void* field_0x6958
+
+
+extern int32_t __fastcall ext_006F76F0(void* self);
+extern void __thiscall ext_0077FEF0(void* self, uint32_t index, uint32_t value);
+extern void __thiscall ext_0077FF90(void* self, int32_t index, double value);
+
+void __thiscall fn_006F69F0(void* self, uint8_t value) {
+    (void)ext_0077FF90;
+    lift_field<uint8_t>(self, 0x2968) = value;
+    void* obj = lift_field<void*>(self, 0x6958);
+    void* table = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006F76F0(obj)));
+    ext_0077FEF0(table, 0xAB, value != 0 ? 1u : 0u);
+}
+} // namespace lift_006F69F0
