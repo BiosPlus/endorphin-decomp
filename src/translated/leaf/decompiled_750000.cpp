@@ -6933,3 +6933,237 @@ void fn_00757EC0(void* self, void* arg) {
     }
 }
 } // namespace lift_00757EC0
+
+// [0x0075A890]
+namespace lift_0075A890 {
+// @name AssetExporter::exportMediaAssets_0075A890
+// @class AssetExporter
+// @summary Collects, deduplicates, and exports media/video assets from the scene to the archive stream.
+// @field AssetExporter +0xAC void* field_0xAC
+
+
+struct StringObj75A890 {
+    uint8_t data[0x4C];
+};
+
+struct DynArray75A890 {
+    int32_t count;
+    uint8_t pad[0x0C];
+    void** data;
+};
+
+    void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+    void* __thiscall ext_006B99C0(void* self);
+    int32_t __thiscall ext_00702200(void* self);
+    void* __cdecl ext_006FF230(void* out, const char* src);
+    int32_t __thiscall ext_006E7460(void* self);
+    void* __cdecl ext_006FE4B0(void* out, const char* path, char keepExt);
+    uint8_t __thiscall ext_006B9950(void* self);
+    void* __thiscall ext_006B9D20(void* self, void* obj);
+    int32_t __stdcall ext_00742A70(StringObj75A890 key, void* list);
+    void* __thiscall ext_006B9E60(void* self, void* arg);
+    void* __thiscall ext_006BA260(void* self, int32_t value);
+    void* __cdecl ext_006A5C62(uint32_t size);
+    int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+    void __thiscall ext_006B9D70(void* self);
+    uint32_t __thiscall ext_00703B60(void* self, uint32_t arg);
+    void __thiscall ext_006E8D10(void* self, void* outArray, uint32_t targetType, uint8_t recursive);
+    int32_t __thiscall ext_006C3030(void* self);
+    int32_t __thiscall ext_0071C300(void* self);
+    void* __thiscall ext_0071C320(void* self, uint32_t arg1);
+    void __thiscall ext_007275F0(void* self, const char* str);
+    void __thiscall ext_00728410(void* self);
+    void __thiscall ext_007279A0(void* self, const char* str);
+    void __thiscall ext_007283B0(void* self);
+    uint8_t __thiscall ext_0075AFE0(void* self, void* pathObj, uint8_t includeContent, uint8_t* outConverted);
+    void __thiscall ext_007284D0(void* self);
+    uint32_t __thiscall ext_006D59B0(void* self, uint32_t index);
+    int32_t __cdecl ext_00783700(StringObj75A890 arg0);
+    void __cdecl ext_006A5C5C(void* ptr);
+    void __thiscall ext_006D2250(void* self);
+    void __thiscall ext_006D2160(void* self);
+    void ext_008BFC35(void);
+
+    extern const char mem_00AAD214[];
+    extern const char mem_00AAD20C[];
+    extern const char mem_00AA8E24[];
+    extern const char mem_00AABD1C[];
+
+static StringObj75A890 makeByValCopy(void* src) {
+    StringObj75A890 tmp;
+    ext_006B9D20(&tmp, src);
+    return tmp;
+}
+
+uint8_t __thiscall fn_0075A890(void* self, void* sceneObj, uint8_t includeContent, int32_t* outCount) {
+    (void)&ext_008BFC35;
+    DynArray75A890 arr1;
+    DynArray75A890 arr2;
+    DynArray75A890 arr3;
+    StringObj75A890 str1;
+    StringObj75A890 str2;
+    StringObj75A890 str3;
+
+    ext_006D2130(&arr1, 0x10, 4);
+    ext_006D2130(&arr2, 0x10, 4);
+    ext_006D2130(&arr3, 0x10, 4);
+
+    int32_t count1 = lift_field<int32_t>(ext_006B99C0(sceneObj), 0x34);
+    for (int32_t i = 0; i < count1; ++i) {
+        void** list1 = lift_field<void**>(ext_006B99C0(sceneObj), 0x44);
+        void* elem = *reinterpret_cast<void**>(list1[i]);
+        const char* rawPath = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_00702200(elem)));
+        ext_006FF230(&str3, rawPath);
+        const char* normPath = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(&str3)));
+        ext_006FE4B0(&str1, normPath, 0);
+
+        if (!ext_006B9950(&str3) && !ext_006B9950(&str1)) {
+            int32_t idx = ext_00742A70(makeByValCopy(&str3), &arr2);
+            if (idx == -1) {
+                ext_006B9D20(&str2, &str1);
+                int32_t suffix = 1;
+                while (ext_00742A70(makeByValCopy(&str2), &arr1) != -1) {
+                    ext_006B9E60(&str2, &str1);
+                    ext_006BA260(&str2, suffix);
+                    ++suffix;
+                }
+                ext_006B9E60(&str1, &str2);
+
+                void* pPath = ext_006A5C62(0x4C);
+                if (pPath) {
+                    pPath = ext_006B9D20(pPath, &str3);
+                }
+                ext_006D2170(&arr2, arr2.count, &pPath);
+
+                void* pName = ext_006A5C62(0x4C);
+                if (pName) {
+                    pName = ext_006B9D20(pName, &str1);
+                }
+                ext_006D2170(&arr1, arr1.count, &pName);
+
+                ext_006B9D70(&str2);
+            } else {
+                ext_006B9E60(&str1, arr1.data[idx]);
+            }
+        }
+
+        const char* finalName = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(&str1)));
+        ext_00703B60(elem, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(finalName)));
+        ext_006B9D70(&str1);
+        ext_006B9D70(&str3);
+    }
+
+    ext_006E8D10(ext_006B99C0(sceneObj), &arr3, 7, 0);
+    int32_t count3 = arr3.count;
+    for (int32_t i = 0; i < count3; ++i) {
+        void* sub = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006C3030(arr3.data[i])));
+        const char* rawPath = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_0071C300(sub)));
+        ext_006FF230(&str2, rawPath);
+        const char* normPath = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(&str2)));
+        ext_006FE4B0(&str1, normPath, 1);
+
+        if (!ext_006B9950(&str2) && !ext_006B9950(&str1)) {
+            int32_t idx = ext_00742A70(makeByValCopy(&str2), &arr2);
+            if (idx == -1) {
+                ext_006B9D20(&str3, &str1);
+                int32_t suffix = 1;
+                while (ext_00742A70(makeByValCopy(&str3), &arr1) != -1) {
+                    ext_006B9E60(&str3, &str1);
+                    ext_006BA260(&str3, suffix);
+                    ++suffix;
+                }
+                ext_006B9E60(&str1, &str3);
+
+                void* pPath = ext_006A5C62(0x4C);
+                if (pPath) {
+                    pPath = ext_006B9D20(pPath, &str2);
+                }
+                ext_006D2170(&arr2, arr2.count, &pPath);
+
+                void* pName = ext_006A5C62(0x4C);
+                if (pName) {
+                    pName = ext_006B9D20(pName, &str1);
+                }
+                ext_006D2170(&arr1, arr1.count, &pName);
+
+                ext_006B9D70(&str3);
+            } else {
+                ext_006B9E60(&str1, arr1.data[idx]);
+            }
+        }
+
+        const char* finalName = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(&str1)));
+        ext_0071C320(sub, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(finalName)));
+        ext_006B9D70(&str1);
+        ext_006B9D70(&str2);
+    }
+
+    auto getWriter = [self]() -> void* {
+        return lift_field<uint8_t*>(self, 0xAC) + 4;
+    };
+
+    ext_007275F0(getWriter(), mem_00AAD214);
+    ext_00728410(getWriter());
+    ext_007275F0(getWriter(), mem_00AAD20C);
+    ext_00728410(getWriter());
+
+    int32_t total = arr1.count;
+    *outCount = total;
+    uint8_t* flags = total ? static_cast<uint8_t*>(ext_006A5C62(static_cast<uint32_t>(total))) : nullptr;
+
+    for (int32_t i = 0; i < *outCount; ++i) {
+        ext_007275F0(getWriter(), mem_00AAD20C);
+        const char* clipName = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(arr1.data[i])));
+        ext_007279A0(getWriter(), clipName);
+        ext_00728410(getWriter());
+
+        void* writer = getWriter();
+        ext_007275F0(writer, mem_00AA8E24);
+        ext_007279A0(writer, mem_00AABD1C);
+        ext_007283B0(writer);
+
+        ext_0075AFE0(self, arr2.data[i], includeContent, flags + i);
+
+        ext_007284D0(getWriter());
+        ext_007283B0(getWriter());
+    }
+
+    ext_007284D0(getWriter());
+    ext_007283B0(getWriter());
+    ext_007284D0(getWriter());
+    ext_007283B0(getWriter());
+
+    for (int32_t i = 0; i < *outCount; ++i) {
+        if (flags[i] != 0) {
+            void** pElem = reinterpret_cast<void**>(static_cast<uintptr_t>(ext_006D59B0(&arr2, static_cast<uint32_t>(i))));
+            ext_00783700(makeByValCopy(*pElem));
+        }
+    }
+
+    ext_006A5C5C(flags);
+
+    for (int32_t i = arr1.count; i > 0; --i) {
+        void* elem = arr1.data[i - 1];
+        if (elem) {
+            ext_006B9D70(elem);
+            ext_006A5C5C(elem);
+        }
+    }
+    ext_006D2250(&arr1);
+
+    for (int32_t i = arr2.count; i > 0; --i) {
+        void* elem = arr2.data[i - 1];
+        if (elem) {
+            ext_006B9D70(elem);
+            ext_006A5C5C(elem);
+        }
+    }
+    ext_006D2250(&arr2);
+
+    ext_006D2160(&arr3);
+    ext_006D2160(&arr2);
+    ext_006D2160(&arr1);
+
+    return 1;
+}
+} // namespace lift_0075A890
