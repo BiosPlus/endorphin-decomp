@@ -6656,3 +6656,140 @@ void fn_007A62F0(void* chunk, void** outCamera) {
     ext_007B2CD0(&cloned);
 }
 } // namespace lift_007A62F0
+
+// [0x007A9950]
+namespace lift_007A9950 {
+// @name Unknown::Build3dsObjectTable
+// @class Unknown
+// @summary Builds an Array8 table of 3DS object/node names (tags 0xB001..0xB007) from the 0xB000 keyframer chunk.
+// @field Unknown +0x00 uint32_t rootChunk
+// @field Unknown +0x06 uint8_t dirtyFlag
+// @field Unknown +0x10 void* objectArrayHeader
+
+void ext_007B3120(void* self);
+void ext_007B2D80(uint32_t root, uint32_t key, uint32_t* out);
+void ext_007B3060(uint32_t** out, uint32_t count);
+void ext_007B2DF0(uint32_t head, uint32_t key, uint32_t* out);
+void* ext_007B3CF0(void* chunk);
+char* ext_007B2480(const char* src);
+void ext_007AA510(uint32_t idx);
+
+extern uint8_t mem_00B61218;
+extern uint8_t mem_00B61219;
+extern void* (__cdecl* mem_00925290)(void*, uint32_t);
+extern uint32_t mem_00998071;
+
+void fn_007A9950(void* self) {
+    if (lift_field<uint8_t>(self, 0x6) == 0) {
+        return;
+    }
+
+    uint32_t** array_holder = reinterpret_cast<uint32_t**>(reinterpret_cast<uint8_t*>(self) + 0x10);
+    ext_007B3120(array_holder);
+
+    uint32_t root = lift_field<uint32_t>(self, 0x0);
+    uint32_t node = 0;
+    ext_007B2D80(root, 0xb000, &node);
+
+    uint32_t count = 0;
+    if (node != 0) {
+        uint32_t child = lift_field<uint32_t>(reinterpret_cast<void*>(node), 0x14);
+        while (child != 0) {
+            uint32_t tag = lift_field<uint32_t>(reinterpret_cast<void*>(child), 0x0);
+            if (static_cast<int32_t>(tag) >= 0xb001 && static_cast<int32_t>(tag) <= 0xb007) {
+                count++;
+            }
+            child = lift_field<uint32_t>(reinterpret_cast<void*>(child), 0x10);
+        }
+    }
+
+    ext_007B3060(array_holder, count);
+
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+        return;
+    }
+    if (count == 0) {
+        return;
+    }
+
+    uint32_t cur = lift_field<uint32_t>(reinterpret_cast<void*>(node), 0x14);
+    uint32_t byte_offset = 0;
+
+    while (cur != 0) {
+        uint32_t tag = lift_field<uint32_t>(reinterpret_cast<void*>(cur), 0x0);
+        if (static_cast<int32_t>(tag) >= 0xb001 && static_cast<int32_t>(tag) <= 0xb007) {
+            uint32_t sub_list = lift_field<uint32_t>(reinterpret_cast<void*>(cur), 0x14);
+            uint32_t found = 0;
+            ext_007B2DF0(sub_list, 0xb010, &found);
+
+            void* parsed_name = nullptr;
+            if (found != 0) {
+                parsed_name = ext_007B3CF0(reinterpret_cast<void*>(found));
+                if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+                    return;
+                }
+
+                void* hdr = *array_holder;
+                uint8_t* arr = lift_field<uint8_t*>(hdr, 0x4);
+                *reinterpret_cast<uint32_t*>(arr + byte_offset + 4) = cur;
+
+                const char* src_str = *reinterpret_cast<const char**>(parsed_name);
+                char* dup = ext_007B2480(src_str);
+
+                hdr = *array_holder;
+                arr = lift_field<uint8_t*>(hdr, 0x4);
+                *reinterpret_cast<char**>(arr + byte_offset) = dup;
+
+                if (dup == nullptr) {
+                    ext_007AA510(1);
+                    if (mem_00B61219 == 0) {
+                        return;
+                    }
+                }
+            }
+
+            if (lift_field<uint32_t>(reinterpret_cast<void*>(cur), 0x0) == 0xb002) {
+                uint32_t sub_list2 = lift_field<uint32_t>(reinterpret_cast<void*>(cur), 0x14);
+                uint32_t found2 = 0;
+                ext_007B2DF0(sub_list2, 0xb011, &found2);
+
+                if (found2 != 0) {
+                    void* parsed_name2 = ext_007B3CF0(reinterpret_cast<void*>(found2));
+                    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+                        return;
+                    }
+
+                    const char* s1 = *reinterpret_cast<const char**>(parsed_name);
+                    const char* s2 = *reinterpret_cast<const char**>(parsed_name2);
+                    size_t len = std::strlen(s1) + std::strlen(s2) + 2;
+
+                    void* hdr = *array_holder;
+                    uint8_t* arr = lift_field<uint8_t*>(hdr, 0x4);
+                    char* cur_str = *reinterpret_cast<char**>(arr + byte_offset);
+
+                    char* new_str = static_cast<char*>(mem_00925290(cur_str, static_cast<uint32_t>(len)));
+
+                    hdr = *array_holder;
+                    arr = lift_field<uint8_t*>(hdr, 0x4);
+                    *reinterpret_cast<char**>(arr + byte_offset) = new_str;
+
+                    if (new_str == nullptr) {
+                        ext_007AA510(1);
+                        if (mem_00B61219 == 0) {
+                            return;
+                        }
+                    }
+
+                    std::strcat(new_str, ".");
+                    std::strcat(new_str, s2);
+                }
+            }
+
+            byte_offset += 8;
+        }
+        cur = lift_field<uint32_t>(reinterpret_cast<void*>(cur), 0x10);
+    }
+
+    lift_field<uint8_t>(self, 0x6) = static_cast<uint8_t>(mem_00998071 & 0xFF);
+}
+} // namespace lift_007A9950

@@ -211,6 +211,7 @@ struct Unknown_Fields {
     // +0x0   float* field_0x00 (pointer to the float value to read)  (evidence: 0x0066F010, 0x0066F0C0, 0x0066F170, 0x00670880) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    record  (evidence: 0x0080C7E0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint8_t                  records  (evidence: 0x008635C0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 rootChunk  (evidence: 0x007A9950) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 root_chunk  (evidence: 0x007A95F0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint8_t*                 row_table  (evidence: 0x007CE5E0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 selector  (evidence: 0x007155B0, 0x0071A790) // CONFLICT: multiple definitions at +0x0
@@ -692,6 +693,7 @@ struct Unknown_Fields {
     // +0x5   uint8_t                  field_0x05  (evidence: 0x004279B0, 0x0049F300, 0x004E9BD0, 0x004EB9B0, 0x00610D70, 0x006F0120, 0x006F01A0, 0x006F0220, 0x006F08E0, 0x006F1120, 0x006F8AF0, 0x006FC200, 0x007148A0, 0x007148E0, 0x007155B0, 0x0071F070, 0x007A9230, 0x007A9920) // CONFLICT: multiple definitions at +0x5
     // +0x5   uint8_t                  field_0x5  (evidence: 0x004E9CB0) // CONFLICT: multiple definitions at +0x5
     // +0x5   uint8_t                  flag1  (evidence: 0x00610E00) // CONFLICT: multiple definitions at +0x5
+    // +0x6   uint8_t                  dirtyFlag  (evidence: 0x007A9950) // CONFLICT: multiple definitions at +0x6
     // +0x6   BYTE                     field_0x06  (evidence: 0x004E9BB0, 0x006F8B30, 0x006FC200) // CONFLICT: multiple definitions at +0x6
     // +0x6   uint16_t                 field_0x06  (evidence: 0x007B7F20) // CONFLICT: multiple definitions at +0x6
     // +0x6   uint8_t                  field_0x06  (evidence: 0x004279B0, 0x0046CE90, 0x00488E30, 0x004A2930, 0x004B21D0, 0x004B8470, 0x004E9BD0, 0x004EA3D0, 0x0059F920, 0x005D2890, 0x005FCC10, 0x00610D70, 0x00612CA0, 0x00639730, 0x00695740, 0x006F0120, 0x006F01A0, 0x006F0220, 0x006F08E0, 0x006F1120, 0x006F8AF0, 0x006FC200, 0x007A9230) // CONFLICT: multiple definitions at +0x6
@@ -1247,6 +1249,7 @@ struct Unknown_Fields {
     // +0x10  uint32_t                 nodePoolCount  (evidence: 0x007F0B00) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t                 nodePtr  (evidence: 0x006AEB40) // CONFLICT: multiple definitions at +0x10
     // +0x10  void**                   nodesEnd  (evidence: 0x00674320) // CONFLICT: multiple definitions at +0x10
+    // +0x10  void*                    objectArrayHeader  (evidence: 0x007A9950) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint8_t                  oneShot  (evidence: 0x00640CB0, 0x00648A20) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t                 owner  (evidence: 0x00530940, 0x00530B00) // CONFLICT: multiple definitions at +0x10
     // +0x10  void*                    owner  (evidence: 0x00480B00, 0x00530370) // CONFLICT: multiple definitions at +0x10
