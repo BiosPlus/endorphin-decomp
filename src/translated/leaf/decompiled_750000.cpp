@@ -6611,3 +6611,136 @@ void fn_00758F40(void* self, void* arg) {
     }
 }
 } // namespace lift_00758F40
+
+// [0x0075AFE0]
+namespace lift_0075AFE0 {
+struct Arg76 {
+    uint8_t data[0x4c];
+};
+
+void ext_008BFC69(void);
+void __thiscall ext_0072BF40(void* self);
+void __fastcall ext_0072C050(void* self, int edx_unused, uint8_t value);
+void* __thiscall ext_006B9D20(void* self, void* obj);
+void __thiscall ext_0072C060(uint8_t* self, void* arg);
+bool __thiscall ext_0072C110(void* self, uint32_t arg1, void* path, uint32_t arg3);
+uint8_t ext_0072C870(void* filename_obj, void* img, uint32_t unused, uint8_t compress);
+int32_t __fastcall ext_006E7460(void* self);
+const char* __thiscall ext_00726550(void* self, const char* path);
+void* __thiscall ext_006B9D80(void* self, const char* s);
+void __thiscall ext_007275F0(void* self, const char* key);
+void __thiscall ext_00727C80(void* self, int32_t val);
+void __thiscall ext_007283B0(void* self);
+void* __thiscall ext_0072CB00(void* self, void* arg);
+void __thiscall ext_007279A0(void* self, const char* s);
+void ext_006B9D70(void);
+uint8_t __thiscall ext_007285D0(void* self, Arg76 arg1, Arg76 arg2);
+void __thiscall ext_0072BF70(void* self);
+
+extern const char mem_00AACD0C[];
+extern const char mem_00AAD8DC[];
+extern const char mem_00AAD8C8[];
+extern const char mem_00AAD8BC[];
+extern const char mem_00AAD8A8[];
+extern const char mem_00AAD8A0[];
+
+// @name AssetExporter::exportMediaFile_0075AFE0
+// @class AssetExporter
+// @summary Exports a media/image file to the archive stream, optionally converting it to TIFF and embedding its content.
+// @field AssetExporter +0x04 void* handlerManager
+// @field AssetExporter +0xAC void* archiveWriter
+uint8_t __thiscall fn_0075AFE0(void* self, void* pathObj, uint8_t includeContent, uint8_t* outConverted) {
+    (void)ext_008BFC69;
+    uint8_t local_1c[0x68];
+    ext_0072BF40(local_1c);
+    ext_0072C050(local_1c, 0, 1);
+
+    Arg76 tmp1;
+    ext_006B9D20(&tmp1, pathObj);
+    ext_0072C060(local_1c, &tmp1);
+
+    *outConverted = 0;
+    uint8_t flag = 0;
+
+    if (includeContent != 0) {
+        void* archive = lift_field<void*>(self, 0xac);
+        if (lift_field<uint8_t>(archive, 0x19) != 0) {
+            flag = 1;
+            if (local_1c[0x64] == 0) {
+                void* mgr = lift_field<void*>(self, 0x4);
+                int32_t count = lift_field<int32_t>(mgr, 0x16c);
+                void** handlers = lift_field<void**>(mgr, 0x17c);
+                for (int32_t i = 0; i < count; ++i) {
+                    if (ext_0072C110(handlers[i], 0, pathObj, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(local_1c)))) {
+                        if (local_1c[0x65] != 0) {
+                            Arg76 tmp2;
+                            ext_006B9D20(&tmp2, pathObj);
+                            *outConverted = ext_0072C870(&tmp2, local_1c, 0, 1);
+                        }
+                        break;
+                    }
+                    if (local_1c[0x64] != 0) {
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
+    const char* pathCStr = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(pathObj)));
+    void* stream = static_cast<uint8_t*>(lift_field<void*>(self, 0xac)) + 4;
+    const char* relPath = ext_00726550(stream, pathCStr);
+    uint8_t local_84[0x4c];
+    ext_006B9D80(local_84, relPath);
+
+    if (flag != 0) {
+        stream = static_cast<uint8_t*>(lift_field<void*>(self, 0xac)) + 4;
+        ext_007275F0(stream, mem_00AACD0C);
+        ext_00727C80(stream, 0x65);
+        ext_007283B0(stream);
+
+        stream = static_cast<uint8_t*>(lift_field<void*>(self, 0xac)) + 4;
+        ext_007275F0(stream, mem_00AAD8DC);
+        ext_00727C80(stream, static_cast<int32_t>(includeContent));
+        ext_007283B0(stream);
+
+        uint8_t local_d0[0x4c];
+        void* origObj = ext_0072CB00(local_1c, local_d0);
+        const char* origCStr = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(origObj)));
+        stream = static_cast<uint8_t*>(lift_field<void*>(self, 0xac)) + 4;
+        ext_007275F0(stream, mem_00AAD8C8);
+        ext_007279A0(stream, origCStr);
+        ext_007283B0(stream);
+        ext_006B9D70();
+    }
+
+    const char* fnCStr = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(pathObj)));
+    stream = static_cast<uint8_t*>(lift_field<void*>(self, 0xac)) + 4;
+    ext_007275F0(stream, mem_00AAD8BC);
+    ext_007279A0(stream, fnCStr);
+    ext_007283B0(stream);
+
+    const char* relCStr = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(local_84)));
+    stream = static_cast<uint8_t*>(lift_field<void*>(self, 0xac)) + 4;
+    ext_007275F0(stream, mem_00AAD8A8);
+    ext_007279A0(stream, relCStr);
+    ext_007283B0(stream);
+
+    uint8_t result = 1;
+    if (flag != 0) {
+        stream = static_cast<uint8_t*>(lift_field<void*>(self, 0xac)) + 4;
+        ext_007275F0(stream, mem_00AAD8A0);
+        Arg76 a1, a2;
+        ext_006B9D20(&a1, local_84);
+        ext_006B9D20(&a2, pathObj);
+        stream = static_cast<uint8_t*>(lift_field<void*>(self, 0xac)) + 4;
+        result = ext_007285D0(stream, a1, a2) != 0 ? 1 : 0;
+        stream = static_cast<uint8_t*>(lift_field<void*>(self, 0xac)) + 4;
+        ext_007283B0(stream);
+    }
+
+    ext_006B9D70();
+    ext_0072BF70(local_1c);
+    return result;
+}
+} // namespace lift_0075AFE0
