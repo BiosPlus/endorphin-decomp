@@ -9325,3 +9325,503 @@ uint32_t fn_00860F60() {
     return edi;
 }
 } // namespace lift_00860F60
+
+// [0x00862010]
+namespace lift_00862010 {
+// @name dispatchNetHaspService
+// @summary Dispatches NetHASP service commands from a request struct, invoking transport/packet handlers and mapping status codes.
+// @field NetHaspRequest +0x08 uint32_t field_0x08
+// @field NetHaspRequest +0x0C uint32_t field_0x0c
+// @field NetHaspRequest +0x10 uint16_t field_0x10
+// @field NetHaspRequest +0x12 uint32_t field_0x12
+// @field NetHaspRequest +0x16 uint16_t field_0x16
+// @field NetHaspRequest +0x18 uint16_t command
+// @field NetHaspRequest +0x1A uint16_t mappedStatus
+// @field NetHaspRequest +0x34 uint32_t field_0x34
+// @field NetHaspRequest +0x3E uint16_t field_0x3e
+// @field NetHaspRequest +0x55 uint8_t field_0x55
+// @field NetHaspRequest +0x56 uint16_t field_0x56
+// @field NetHaspRequest +0x82 uint16_t field_0x82
+// @field NetHaspRequest +0x84 uint16_t field_0x84
+// @field NetHaspRequest +0xEE uint8_t[13] field_0xee
+// @field NetHaspRequest +0xFE uint8_t field_0xfe
+
+
+extern uint32_t mem_00AB98B8;
+extern uint32_t mem_00AB98C8;
+extern uint32_t mem_00AB98E0;
+extern uint32_t mem_00AB98E8;
+extern uint32_t mem_00AB98EC;
+extern uint32_t mem_00AB98F0;
+extern uint32_t mem_00AB98F4;
+
+int32_t ext_0083DC86(uint32_t* out);
+int32_t ext_00862FA0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
+void ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count);
+int32_t ext_00863B40(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
+uint32_t ext_0085DA60(void);
+int32_t ext_00860FD0(uint32_t a1, uint32_t a2, uint32_t a3);
+int32_t ext_00864430(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint8_t* a7, uint32_t a8);
+int32_t ext_00864790(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint8_t* a7, uint32_t a8);
+int32_t ext_00864AF0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7, uint32_t a8);
+int32_t ext_00864B80(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7, uint32_t a8);
+int32_t ext_00864F50(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t* a5);
+int32_t ext_00861AF0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint16_t* a6);
+int32_t ext_00864C10(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
+int32_t ext_00861440(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint16_t* a6, uint16_t* a7);
+int32_t ext_00865240(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
+int32_t ext_00861760(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
+int32_t ext_00860A00(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
+int32_t ext_0085DD70(uint32_t a1, uint32_t a2);
+int32_t ext_0085F310(uint32_t a1, uint32_t a2);
+void ext_00862980(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
+int32_t ext_0085F3B0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
+int32_t ext_00865370(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7, uint32_t a8);
+void ext_00860CB0(uint32_t a1, uint32_t a2, uint32_t a3, uint16_t* a4);
+uint32_t ext_00862970(void);
+int32_t ext_00864F30(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
+int32_t ext_00864180(uint32_t a1, uint32_t a2, uint32_t a3);
+void ext_0085DA40(void);
+int32_t ext_00863EA0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
+void ext_00860F60(void);
+uint16_t ext_00861DF0(int32_t arg);
+
+int32_t fn_00862010(uint8_t* req) {
+    uint16_t cmd = lift_field<uint16_t>(req, 0x18);
+    if (cmd == 0x183) {
+        lift_field<uint16_t>(req, 0x10) = static_cast<uint16_t>(mem_00AB98EC);
+        lift_field<uint16_t>(req, 0x82) = static_cast<uint16_t>(mem_00AB98F0);
+        lift_field<uint16_t>(req, 0x1A) = 0;
+        lift_field<uint16_t>(req, 0x84) = static_cast<uint16_t>(mem_00AB98F4);
+        return 0;
+    }
+
+    int32_t result = 0;
+    mem_00AB98EC = 0;
+    mem_00AB98F0 = 0;
+    mem_00AB98F4 = 0;
+
+    bool write_global_status = false;
+
+    switch (cmd) {
+    case 0x00:
+        lift_field<uint8_t>(req, 0xFE) = 0xFF;
+        result = 0;
+        mem_00AB98EC = 0;
+        lift_field<uint16_t>(req, 0x84) = 0;
+        break;
+
+    case 0x01:
+        result = 0;
+        lift_field<uint8_t>(req, 0xFE) = 0;
+        mem_00AB98EC = 0;
+        lift_field<uint16_t>(req, 0x84) = 0;
+        break;
+
+    case 0x07: {
+        mem_00AB98E0 = 0;
+        if (ext_0083DC86(&mem_00AB98E8) != 0) {
+            mem_00AB98E0 = mem_00AB98E8;
+        }
+        result = 0;
+        if (mem_00AB98C8 != 0) {
+            result = ext_00862FA0(
+                lift_field<uint32_t>(req, 0x08),
+                lift_field<uint32_t>(req, 0x0C),
+                1,
+                lift_field<uint16_t>(req, 0x56));
+        }
+        if (result == 0) {
+            ext_0085D530(req + 0xEE, reinterpret_cast<const uint8_t*>(&mem_00AB98B8), 0x0D);
+            result = ext_00863B40(
+                lift_field<uint32_t>(req, 0x08),
+                lift_field<uint32_t>(req, 0x0C),
+                1,
+                lift_field<uint16_t>(req, 0x56));
+        }
+        mem_00AB98C8 = ext_0085DA60();
+        write_global_status = true;
+        break;
+    }
+
+    case 0x08:
+        result = ext_00860FD0(
+            lift_field<uint32_t>(req, 0x08),
+            lift_field<uint32_t>(req, 0x0C),
+            lift_field<uint16_t>(req, 0x56));
+        mem_00AB98C8 = ext_0085DA60();
+        lift_field<uint16_t>(req, 0x84) = static_cast<uint16_t>(mem_00AB98EC);
+        break;
+
+    case 0x14: {
+        uint16_t tmp = 0;
+        result = ext_00864430(
+            lift_field<uint32_t>(req, 0x08),
+            lift_field<uint32_t>(req, 0x0C),
+            1,
+            lift_field<uint16_t>(req, 0x56),
+            lift_field<uint16_t>(req, 0x10),
+            1,
+            reinterpret_cast<uint8_t*>(&tmp),
+            0);
+        lift_field<uint16_t>(req, 0x82) = tmp;
+        write_global_status = true;
+        break;
+    }
+
+    case 0x15:
+        result = ext_00864790(
+            lift_field<uint32_t>(req, 0x08),
+            lift_field<uint32_t>(req, 0x0C),
+            1,
+            lift_field<uint16_t>(req, 0x56),
+            lift_field<uint16_t>(req, 0x10),
+            1,
+            req + 0x82,
+            0);
+        lift_field<uint16_t>(req, 0x84) = static_cast<uint16_t>(mem_00AB98EC);
+        break;
+
+    case 0x17: {
+        uint16_t count = static_cast<uint16_t>((lift_field<uint16_t>(req, 0x16) << 3) - lift_field<uint16_t>(req, 0x3E));
+        result = ext_00864AF0(
+            lift_field<uint32_t>(req, 0x08),
+            lift_field<uint32_t>(req, 0x0C),
+            1,
+            lift_field<uint16_t>(req, 0x56),
+            lift_field<uint16_t>(req, 0x10),
+            count,
+            lift_field<uint32_t>(req, 0x12),
+            0);
+        lift_field<uint16_t>(req, 0x84) = static_cast<uint16_t>(mem_00AB98EC);
+        break;
+    }
+
+    case 0x18: {
+        uint16_t count = static_cast<uint16_t>((lift_field<uint16_t>(req, 0x16) << 3) - lift_field<uint16_t>(req, 0x3E));
+        result = ext_00864B80(
+            lift_field<uint32_t>(req, 0x08),
+            lift_field<uint32_t>(req, 0x0C),
+            1,
+            lift_field<uint16_t>(req, 0x56),
+            lift_field<uint16_t>(req, 0x10),
+            count,
+            lift_field<uint32_t>(req, 0x12),
+            0);
+        lift_field<uint16_t>(req, 0x84) = static_cast<uint16_t>(mem_00AB98EC);
+        break;
+    }
+
+    case 0x1D: {
+        uint32_t val = 0;
+        result = ext_00864F50(
+            lift_field<uint32_t>(req, 0x08),
+            lift_field<uint32_t>(req, 0x0C),
+            1,
+            lift_field<uint16_t>(req, 0x56),
+            &val);
+        lift_field<uint16_t>(req, 0x10) = static_cast<uint16_t>(val);
+        lift_field<uint16_t>(req, 0x82) = static_cast<uint16_t>(val >> 16);
+        lift_field<uint16_t>(req, 0x84) = static_cast<uint16_t>(mem_00AB98EC);
+        break;
+    }
+
+    case 0x24: {
+        uint16_t count = static_cast<uint16_t>((lift_field<uint16_t>(req, 0x16) << 3) - lift_field<uint16_t>(req, 0x3E));
+        result = ext_00864AF0(
+            lift_field<uint32_t>(req, 0x08),
+            lift_field<uint32_t>(req, 0x0C),
+            1,
+            lift_field<uint16_t>(req, 0x56),
+            lift_field<uint16_t>(req, 0x10),
+            count,
+            lift_field<uint32_t>(req, 0x12),
+            1);
+        lift_field<uint16_t>(req, 0x84) = static_cast<uint16_t>(mem_00AB98EC);
+        break;
+    }
+
+    case 0x25: {
+        uint16_t count = static_cast<uint16_t>((lift_field<uint16_t>(req, 0x16) << 3) - lift_field<uint16_t>(req, 0x3E));
+        result = ext_00864B80(
+            lift_field<uint32_t>(req, 0x08),
+            lift_field<uint32_t>(req, 0x0C),
+            1,
+            lift_field<uint16_t>(req, 0x56),
+            lift_field<uint16_t>(req, 0x10),
+            count,
+            lift_field<uint32_t>(req, 0x12),
+            1);
+        lift_field<uint16_t>(req, 0x84) = static_cast<uint16_t>(mem_00AB98EC);
+        break;
+    }
+
+    case 0x26:
+        ext_00861AF0(
+            lift_field<uint32_t>(req, 0x08),
+            lift_field<uint32_t>(req, 0x0C),
+            lift_field<uint16_t>(req, 0x56),
+            lift_field<uint16_t>(req, 0x3E),
+            lift_field<uint8_t>(req, 0x55),
+            reinterpret_cast<uint16_t*>(req + 0x10));
+        result = static_cast<int32_t>(mem_00AB98EC);
+        break;
+
+    case 0x12D:
+        result = 0;
+        mem_00AB98EC = 0;
+        lift_field<uint16_t>(req, 0x10) = 4;
+        lift_field<uint16_t>(req, 0x82) = 1;
+        lift_field<uint16_t>(req, 0x84) = 0;
+        break;
+
+    case 0x12E:
+        result = ext_00864C10(
+            lift_field<uint32_t>(req, 0x08),
+            lift_field<uint32_t>(req, 0x0C),
+            lift_field<uint16_t>(req, 0x10),
+            lift_field<uint16_t>(req, 0x56),
+            lift_field<uint32_t>(req, 0x12));
+        break;
+
+    case 0x12F:
+        mem_00AB98EC = 0;
+        ext_00861440(
+            lift_field<uint32_t>(req, 0x08),
+            lift_field<uint32_t>(req, 0x0C),
+            lift_field<uint16_t>(req, 0x56),
+            lift_field<uint16_t>(req, 0x10),
+            lift_field<uint16_t>(req, 0x82),
+            reinterpret_cast<uint16_t*>(req + 0x10),
+            reinterpret_cast<uint16_t*>(req + 0x84));
+        result = static_cast<int32_t>(mem_00AB98EC);
+        break;
+
+    case 0x13C: {
+        uint16_t count = static_cast<uint16_t>((lift_field<uint16_t>(req, 0x16) << 3) - lift_field<uint16_t>(req, 0x3E));
+        result = ext_00865240(
+            0x58,
+            lift_field<uint32_t>(req, 0x08),
+            lift_field<uint32_t>(req, 0x0C),
+            1,
+            lift_field<uint16_t>(req, 0x56),
+            lift_field<uint32_t>(req, 0x12),
+            count);
+        mem_00AB98EC = 0;
+        lift_field<uint16_t>(req, 0x84) = 0;
+        break;
+    }
+
+    case 0x13D: {
+        uint16_t count = static_cast<uint16_t>((lift_field<uint16_t>(req, 0x16) << 3) - lift_field<uint16_t>(req, 0x3E));
+        result = ext_00865240(
+            0x59,
+            lift_field<uint32_t>(req, 0x08),
+            lift_field<uint32_t>(req, 0x0C),
+            1,
+            lift_field<uint16_t>(req, 0x56),
+            lift_field<uint32_t>(req, 0x12),
+            count);
+        mem_00AB98EC = 0;
+        lift_field<uint16_t>(req, 0x84) = 0;
+        break;
+    }
+
+    case 0x13F:
+    case 0x140:
+        ext_00861760(
+            cmd,
+            lift_field<uint32_t>(req, 0x08),
+            lift_field<uint32_t>(req, 0x0C),
+            lift_field<uint16_t>(req, 0x56),
+            lift_field<uint32_t>(req, 0x12),
+            lift_field<uint16_t>(req, 0x16),
+            lift_field<uint8_t>(req, 0x55));
+        result = static_cast<int32_t>(mem_00AB98EC);
+        break;
+
+    case 0x17C:
+        result = ext_00864F50(
+            lift_field<uint32_t>(req, 0x08),
+            lift_field<uint32_t>(req, 0x0C),
+            1,
+            lift_field<uint16_t>(req, 0x56),
+            reinterpret_cast<uint32_t*>(req + 0x34));
+        lift_field<uint16_t>(req, 0x84) = static_cast<uint16_t>(mem_00AB98EC);
+        break;
+
+    case 0x17D:
+        result = ext_00860A00(
+            lift_field<uint32_t>(req, 0x08),
+            lift_field<uint32_t>(req, 0x0C),
+            lift_field<uint16_t>(req, 0x10),
+            lift_field<uint16_t>(req, 0x56));
+        lift_field<uint16_t>(req, 0x84) = static_cast<uint16_t>(mem_00AB98EC);
+        break;
+
+    case 0x17E:
+        result = ext_0085DD70(
+            lift_field<uint32_t>(req, 0x12),
+            lift_field<uint16_t>(req, 0x82));
+        lift_field<uint16_t>(req, 0x84) = static_cast<uint16_t>(mem_00AB98EC);
+        break;
+
+    case 0x17F:
+        result = ext_0085F310(
+            lift_field<uint32_t>(req, 0x12),
+            lift_field<uint16_t>(req, 0x82));
+        if (mem_00AB98EC == 0) {
+            ext_00862980(
+                lift_field<uint32_t>(req, 0x08),
+                lift_field<uint32_t>(req, 0x0C),
+                1,
+                lift_field<uint16_t>(req, 0x56));
+            if (mem_00AB98EC == 0) {
+                mem_00AB98C8 = 0;
+            }
+        }
+        write_global_status = true;
+        break;
+
+    case 0x180:
+        result = ext_0085F3B0(
+            lift_field<uint32_t>(req, 0x08),
+            lift_field<uint32_t>(req, 0x0C),
+            lift_field<uint16_t>(req, 0x56),
+            lift_field<uint32_t>(req, 0x12));
+        break;
+
+    case 0x181:
+        result = ext_00865370(
+            0x58,
+            lift_field<uint32_t>(req, 0x08),
+            lift_field<uint32_t>(req, 0x0C),
+            1,
+            lift_field<uint16_t>(req, 0x56),
+            lift_field<uint32_t>(req, 0x12),
+            lift_field<uint16_t>(req, 0x3E),
+            lift_field<uint16_t>(req, 0x10));
+        lift_field<uint16_t>(req, 0x84) = static_cast<uint16_t>(mem_00AB98EC);
+        break;
+
+    case 0x182:
+        result = ext_00865370(
+            0x59,
+            lift_field<uint32_t>(req, 0x08),
+            lift_field<uint32_t>(req, 0x0C),
+            1,
+            lift_field<uint16_t>(req, 0x56),
+            lift_field<uint32_t>(req, 0x12),
+            lift_field<uint16_t>(req, 0x3E),
+            lift_field<uint16_t>(req, 0x10));
+        lift_field<uint16_t>(req, 0x84) = static_cast<uint16_t>(mem_00AB98EC);
+        break;
+
+    case 0x184:
+        ext_00860CB0(
+            lift_field<uint32_t>(req, 0x12),
+            lift_field<uint16_t>(req, 0x10),
+            lift_field<uint16_t>(req, 0x82),
+            reinterpret_cast<uint16_t*>(req + 0x82));
+        lift_field<uint16_t>(req, 0x84) = static_cast<uint16_t>(mem_00AB98EC);
+        break;
+
+    case 0x185:
+        result = 0;
+        mem_00AB98EC = 0;
+        lift_field<uint16_t>(req, 0x84) = 0;
+        break;
+
+    case 0x186:
+        mem_00AB98E0 = 0;
+        if (ext_0083DC86(&mem_00AB98E8) != 0) {
+            mem_00AB98E0 = mem_00AB98E8;
+        }
+        if (lift_field<uint16_t>(req, 0x10) != 0) {
+            mem_00AB98E0 = ext_00862970();
+        }
+        result = 0;
+        if (mem_00AB98C8 != 0) {
+            result = ext_00862FA0(
+                lift_field<uint32_t>(req, 0x08),
+                lift_field<uint32_t>(req, 0x0C),
+                1,
+                lift_field<uint16_t>(req, 0x56));
+        }
+        if (result == 0) {
+            ext_0085D530(req + 0xEE, reinterpret_cast<const uint8_t*>(&mem_00AB98B8), 0x0D);
+            result = ext_00863B40(
+                lift_field<uint32_t>(req, 0x08),
+                lift_field<uint32_t>(req, 0x0C),
+                1,
+                lift_field<uint16_t>(req, 0x56));
+        }
+        mem_00AB98C8 = ext_0085DA60();
+        write_global_status = true;
+        break;
+
+    case 0x187:
+        result = ext_00864F30(
+            lift_field<uint32_t>(req, 0x08),
+            lift_field<uint32_t>(req, 0x0C),
+            lift_field<uint16_t>(req, 0x10),
+            lift_field<uint16_t>(req, 0x56),
+            lift_field<uint32_t>(req, 0x12));
+        break;
+
+    case 0x188:
+        result = ext_00864180(
+            lift_field<uint32_t>(req, 0x08),
+            lift_field<uint32_t>(req, 0x0C),
+            lift_field<uint16_t>(req, 0x56));
+        mem_00AB98C8 = 1;
+        ext_0085DA40();
+        lift_field<uint16_t>(req, 0x84) = static_cast<uint16_t>(mem_00AB98EC);
+        break;
+
+    case 0x189:
+        mem_00AB98E0 = 0;
+        if (ext_0083DC86(&mem_00AB98E8) != 0) {
+            mem_00AB98E0 = mem_00AB98E8;
+        }
+        if (lift_field<uint16_t>(req, 0x10) != 0) {
+            mem_00AB98E0 = ext_00862970();
+        }
+        result = ext_00862FA0(
+            lift_field<uint32_t>(req, 0x08),
+            lift_field<uint32_t>(req, 0x0C),
+            1,
+            lift_field<uint16_t>(req, 0x56));
+        if (result == 0) {
+            ext_0085D530(req + 0xEE, reinterpret_cast<const uint8_t*>(&mem_00AB98B8), 0x0D);
+            result = ext_00863EA0(
+                lift_field<uint32_t>(req, 0x08),
+                lift_field<uint32_t>(req, 0x0C),
+                1,
+                lift_field<uint16_t>(req, 0x56));
+        }
+        write_global_status = true;
+        break;
+
+    case 0x18D:
+        mem_00AB98EC = 0;
+        ext_00860F60();
+        mem_00AB98C8 = 1;
+        write_global_status = true;
+        break;
+
+    default:
+        result = 4;
+        mem_00AB98EC = 0x0D;
+        write_global_status = true;
+        break;
+    }
+
+    if (write_global_status) {
+        lift_field<uint16_t>(req, 0x84) = static_cast<uint16_t>(mem_00AB98EC);
+    }
+
+    lift_field<uint16_t>(req, 0x1A) = ext_00861DF0(result);
+    return result;
+}
+} // namespace lift_00862010
