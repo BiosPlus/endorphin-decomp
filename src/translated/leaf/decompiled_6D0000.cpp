@@ -10701,3 +10701,36 @@ void* fn_006D82F0(void* self, void* src) {
     return self;
 }
 } // namespace lift_006D82F0
+
+// [0x006DF100]
+namespace lift_006DF100 {
+// @name Node::collectValues
+// @class Node
+// @summary Recursively evaluates and collects double values from this node and its children into an output buffer.
+// @field Node +0x00 void** vtable
+// @field Node +0x38 void* field_0x38
+
+
+extern double __thiscall ext_006CD350(void* self, uint32_t a2, uint32_t a3, uint32_t a4);
+
+extern double* __thiscall fn_006DF100(void* self, double* out, uint32_t a2, uint32_t a3, uint32_t a4) {
+    void* field_0x38 = lift_field<void*>(self, 0x38);
+    if (field_0x38 != nullptr) {
+        *out = ext_006CD350(field_0x38, a2, a3, a4);
+        out++;
+    }
+
+    using GetCountFn = int32_t(__thiscall*)(void*);
+    using GetChildFn = void*(__thiscall*)(void*, int32_t);
+
+    void** vtable = *reinterpret_cast<void***>(self);
+    int32_t count = reinterpret_cast<GetCountFn>(vtable[0x14 / 4])(self);
+    for (int32_t i = 0; i < count; ++i) {
+        vtable = *reinterpret_cast<void***>(self);
+        void* child = reinterpret_cast<GetChildFn>(vtable[0x18 / 4])(self, i);
+        out = fn_006DF100(child, out, a2, a3, a4);
+    }
+
+    return out;
+}
+} // namespace lift_006DF100
