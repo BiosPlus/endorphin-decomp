@@ -7996,3 +7996,36 @@ void __thiscall fn_006FA230(void* self)
     }
 }
 } // namespace lift_006FA230
+
+// [0x006F24E0]
+namespace lift_006F24E0 {
+// @name Node::~Node_006F24E0
+// @class Node
+// @summary Destructor that tears down 5 subobjects via sub_00712580, 191 subobjects via Node::~Node_00711220, and calls Node::destroy_00705450.
+
+
+extern void __fastcall ext_00712580(void* self);
+extern void __fastcall ext_00711220(void* self);
+extern void __fastcall ext_00705450(void* self);
+
+extern void __fastcall fn_006F24E0(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    for (std::uintptr_t off = 0x68c8; off >= 0x6688; off -= 0x90) {
+        ext_00712580(base + off);
+    }
+
+    for (std::uintptr_t off = 0x6600; off >= 0x1a08; off -= 0x88) {
+        ext_00711220(base + off);
+    }
+
+    ext_00711220(base + 0x1968);
+    ext_00711220(base + 0x18c8);
+
+    for (std::uintptr_t off = 0x1840; off >= 0x00e0; off -= 0x88) {
+        ext_00711220(base + off);
+    }
+
+    ext_00705450(self);
+}
+} // namespace lift_006F24E0
