@@ -9992,3 +9992,20 @@ void fn_0048A360(void* self, float arg) {
     lift_field<float>(self, 0x70) = lift_field<float>(self, 0x74) + lift_field<float>(self, 0x70);
 }
 } // namespace lift_0048A360
+
+// [0x0048ABB0] sub_0048ABB0 (22 bytes)
+namespace lift_0048ABB0 {
+// Known callee 0x0048A360: Unknown::clampThenAccumulateElements_0048A360 (Clamps a float input against 1e-5 and a sentinel, runs a key-gated per-element virtual pass over a 0x68-stride range, then folds +0x74 into +0x70.)
+// Called with this = self->+0x234 and a single float argument 0.0f (callee pops its argument).
+extern void ext_0048A360(void* self, float v);
+
+// @name forwardZeroClampToChild_0048ABB0
+// @summary If the pointer at +0x234 is non-null, invoke 0x0048A360 on it with a 0.0f argument.
+// @field Unknown +0x234 void* field_0x234
+void fn_0048ABB0(void* self) {
+    void* child = lift_field<void*>(self, 0x234);
+    if (child != nullptr) {
+        ext_0048A360(child, 0.0f);
+    }
+}
+} // namespace lift_0048ABB0
