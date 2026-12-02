@@ -10009,3 +10009,21 @@ void fn_0048ABB0(void* self) {
     }
 }
 } // namespace lift_0048ABB0
+
+// [0x0048ABD0] sub_0048ABD0 (26 bytes)
+namespace lift_0048ABD0 {
+// Known callee 0x0048A360: Unknown::clampThenAccumulateElements_0048A360 (Clamps a float input against 1e-5 and a sentinel, runs a key-gated per-element virtual pass over a 0x68-stride range, then folds +0x74 into +0x70.)
+void __thiscall ext_0048A360(void* self, float arg);
+
+// @name Unknown::forwardClampToSubobject_0048ABD0
+// @class Unknown
+// @summary Forwards a float to the clamp/accumulate routine on the object at +0x234, if that pointer is non-null.
+// @field Unknown +0x234 void* field_0x234
+
+void __thiscall fn_0048ABD0(void* self, float arg) {
+    void* target = lift_field<void*>(self, 0x234);
+    if (target != nullptr) {
+        ext_0048A360(target, arg);
+    }
+}
+} // namespace lift_0048ABD0
