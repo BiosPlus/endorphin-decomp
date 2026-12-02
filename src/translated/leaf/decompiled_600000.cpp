@@ -9204,3 +9204,42 @@ void __thiscall sub_00609730(void* self) {
     fn(adjusted);
 }
 } // namespace lift_00609730
+
+// [0x0060B0F0] sub_0060B0F0 (238 bytes)
+namespace lift_0060B0F0 {
+extern void ext_0060A600(uint32_t* first, uint32_t* last, uint32_t pred, uint32_t a4, uint32_t a5);
+extern void ext_0060A770(uint32_t** cut, uint32_t* first, uint32_t* last, uint32_t pred);
+extern void ext_0060AB90(uint32_t* first, uint32_t* last, uint32_t pred);
+extern void ext_0060AF10(uint32_t* first, uint32_t* last, uint32_t pred);
+
+// @name IntrosortLoop
+// @summary Introsort partition loop over uint32_t range [first,last) with depth limit; falls back to heap sort at depth 0 and finishes small ranges with insertion sort.
+void fn_0060B0F0(uint32_t* first, uint32_t* last, int32_t depth, uint32_t pred) {
+    std::ptrdiff_t size = last - first;
+    while (size > 32) {
+        if (depth <= 0) {
+            if (last - first > 1) {
+                ext_0060A600(first, last, pred, 0, 0);
+            }
+            ext_0060AF10(first, last, pred);
+            return;
+        }
+        uint32_t* cut[2] = {nullptr, nullptr};
+        ext_0060A770(cut, first, last, pred);
+        uint32_t* lo = cut[0];
+        uint32_t* hi = cut[1];
+        depth = depth / 2 + (depth / 2) / 2;
+        if (lo - first < last - hi) {
+            fn_0060B0F0(first, lo, depth, pred);
+            first = hi;
+        } else {
+            fn_0060B0F0(hi, last, depth, pred);
+            last = lo;
+        }
+        size = last - first;
+    }
+    if (size > 1) {
+        ext_0060AB90(first, last, pred);
+    }
+}
+} // namespace lift_0060B0F0
