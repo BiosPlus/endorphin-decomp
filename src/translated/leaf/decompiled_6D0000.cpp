@@ -12344,3 +12344,502 @@ double* __thiscall fn_006DF190(void* self, double* out, uint32_t t_lo, uint32_t 
     return ret_out;
 }
 } // namespace lift_006DF190
+
+// [0x006D0D30]
+namespace lift_006D0D30 {
+// @name KeyframeTrack::Deserialize
+// @class KeyframeTrack
+// @summary Deserializes a keyframe track from a stream reader, including keyframes, tangents, extrapolation modes, and optional triplet data.
+// @field Reader +0x15 uint8_t field_0x15
+
+
+    void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+    void __thiscall ext_006CA2F0(void* self);
+    double __thiscall ext_00726BE0(void* self);
+    uint32_t __thiscall ext_006CD330(void* self, float value);
+    void __thiscall ext_00726840(void* self);
+    void __thiscall ext_006D2160(void* self);
+    uint32_t __thiscall ext_00726B40(void* self, uint32_t key, uint32_t defaultValue);
+    void __thiscall ext_006CA500(void* self, int32_t n);
+    uint32_t __thiscall ext_006CA540(void* self, uint32_t value);
+    bool __thiscall ext_00726770(void* self, uint32_t key);
+    uint8_t __thiscall ext_00726980(void* self);
+    void* __thiscall ext_006CA060(void* self, int32_t index);
+    void __thiscall ext_006C9DA0(void* self, uint32_t arg);
+    void __thiscall ext_006C9F20(void* self, uint8_t flag);
+    int32_t __thiscall ext_00726940(void* self);
+    void __thiscall ext_00726CB0(void* self, uint64_t* out);
+    void __thiscall ext_0079E5B0(void* self, uint32_t lo, uint32_t hi);
+    uint32_t __thiscall ext_006C9D30(void* self, uint32_t value, uint32_t flags);
+    void __thiscall ext_006C9DF0(void* self, int32_t index, float value);
+    void __thiscall ext_00789BA0(void* self, float value);
+    uint8_t __thiscall ext_007269C0(void* self);
+    void __thiscall ext_006C9C40(void* self, uint32_t arg);
+    uint32_t __thiscall ext_006C9C30(void* self);
+    void __thiscall ext_006C9D00(void* self, uint32_t arg);
+    void __thiscall ext_006C9E70(void* self, int32_t idx, float value);
+    uint32_t __thiscall ext_006C9CD0(void* self);
+    uint32_t* __thiscall ext_006C9F00(void* self, uint32_t* out);
+    void* __thiscall ext_006DBE10(void* self, void* arg);
+    float __thiscall ext_006C9E80(void* self);
+    float __thiscall ext_006C9DC0(void* self, int32_t idx);
+    double __thiscall ext_006DADE0(void* self);
+    float __thiscall ext_006CC600(void* self, int32_t index);
+    float __thiscall ext_006CBDB0(void* self, int32_t index);
+    uint32_t __thiscall ext_006C9D20(void* self);
+    void __thiscall ext_006C9CE0(void* self, uint32_t arg);
+    void __thiscall ext_006CBBD0(void* self, int32_t index, float value);
+    int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+    bool __thiscall ext_00726860(void* self);
+    uint8_t __thiscall ext_00726A00(void* self, uint32_t key, uint8_t defaultValue);
+    uint32_t __thiscall ext_006C9F80(void* self, uint32_t arg0);
+    uint32_t __thiscall ext_006C9FB0(void* self, uint32_t arg0);
+    void __thiscall ext_007268D0(void* self);
+    uint32_t __thiscall ext_006C9FE0(void* self, uint32_t arg0);
+    uint32_t __thiscall ext_006CA000(void* self, uint32_t arg0);
+    void __thiscall ext_006CA2D0(void* self, const float* src);
+    int32_t __thiscall ext_006CA7D0(void* self, int32_t index);
+    int32_t __thiscall ext_006CA6A0(void* self);
+    double __thiscall ext_006CBF00(void* self, int32_t idx);
+    float __thiscall ext_006C9E60(void* self, uint32_t idx);
+    double __thiscall ext_006CB190(void* self, int32_t idx);
+
+    extern char mem_00AA8E50[];
+    extern char mem_00AA8E44[];
+    extern char mem_00AA8E40[];
+    extern char mem_00AA8E2C[];
+    extern char mem_00AA8E24[];
+    extern char mem_00AA8E18[];
+    extern char mem_00AA8E04[];
+    extern char mem_00AA8CEC[];
+
+    extern float mem_00993858;
+    extern float mem_00993870;
+    extern double mem_00993868;
+    extern double mem_0092A278;
+    extern double mem_0092A270;
+    extern double mem_00993828;
+
+static uint32_t map_extrap_char(uint8_t ch) {
+    switch (ch) {
+        case 'C': return 1;
+        case 'L': return 2;
+        case 'O': return 3;
+        case 'R': return 4;
+        default: return 0;
+    }
+}
+
+uint32_t __thiscall fn_006D0D30(void* self, void* reader, uint8_t flag1, uint8_t flag2) {
+    uint8_t arr_buf[32];
+    ext_006D2130(arr_buf, 16, 4);
+    *(void**)(arr_buf + 0x14) = arr_buf + 0x10;
+
+    ext_006CA2F0(self);
+    float init_val = static_cast<float>(ext_00726BE0(reader));
+    ext_006CD330(self, init_val);
+    ext_00726840(reader);
+
+    if (flag1 != 0) {
+        ext_006D2160(arr_buf);
+        return 0;
+    }
+
+    int32_t version = static_cast<int32_t>(ext_00726B40(reader, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AA8E50)), 0));
+    int32_t count = static_cast<int32_t>(ext_00726B40(reader, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AA8E44)), 0));
+
+    if (count != 0) {
+        ext_006CA2F0(self);
+        ext_006CA500(self, count);
+        ext_006CA540(self, static_cast<uint32_t>(count));
+        ext_006CA500(self, count);
+        ext_00726770(reader, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AA8E40)));
+        uint8_t expected_type = ext_00726980(reader);
+
+        bool prev_was_B = false;
+        for (int32_t i = 0; i < count; ++i) {
+            bool mark_delete = false;
+            void* kf = ext_006CA060(self, i);
+            void* prev_kf = (i > 0) ? ext_006CA060(self, i - 1) : nullptr;
+
+            ext_006C9DA0(kf, 0);
+            ext_006C9F20(kf, 0);
+
+            if (lift_field<uint8_t>(reader, 0x15) != 0) {
+                while (ext_00726980(reader) != expected_type && ext_00726940(reader) > 0) {
+                    uint64_t dummy_t;
+                    ext_00726CB0(reader, &dummy_t);
+                }
+            }
+
+            uint32_t t_lo = 0, t_hi = 0;
+            if (lift_field<uint8_t>(reader, 0x15) != 0 && ext_00726980(reader) != expected_type) {
+                t_lo = 0xFFFFFFFFu;
+                t_hi = 0x7FFFFFFFu;
+                mark_delete = true;
+            } else {
+                uint64_t t_val = 0;
+                ext_00726CB0(reader, &t_val);
+                t_lo = static_cast<uint32_t>(t_val & 0xFFFFFFFFull);
+                t_hi = static_cast<uint32_t>(t_val >> 32);
+                int32_t t_hi_s = static_cast<int32_t>(t_hi);
+                if (t_hi_s > 0x7FFFFFFF || (t_hi_s == 0x7FFFFFFF && t_lo > 0xFFFFFFFFu) ||
+                    t_hi_s < static_cast<int32_t>(0x80000000u) || (t_hi_s == static_cast<int32_t>(0x80000000u) && t_lo < 1u)) {
+                    mark_delete = true;
+                }
+            }
+
+            ext_0079E5B0(kf, t_lo, t_hi);
+            ext_006C9D30(kf, 0, 0x3000000u);
+            ext_006C9DF0(kf, 2, 1.0f / 3.0f);
+            ext_006C9DF0(kf, 3, 1.0f / 3.0f);
+            ext_006C9DF0(kf, 4, 0.0f);
+            ext_006C9DF0(kf, 5, 0.0f);
+
+            float val = 0.0f;
+            if (lift_field<uint8_t>(reader, 0x15) == 0 || ext_00726980(reader) == 'D' || ext_00726980(reader) == 'F') {
+                val = static_cast<float>(ext_00726BE0(reader));
+            } else {
+                val = 0.0f;
+                mark_delete = true;
+            }
+            ext_00789BA0(kf, val);
+
+            uint8_t interp_ch = 0;
+            if (lift_field<uint8_t>(reader, 0x15) == 0 || ext_00726980(reader) == 'C') {
+                interp_ch = ext_007269C0(reader);
+            } else {
+                interp_ch = 0;
+                mark_delete = true;
+            }
+
+            bool handle_mode_8 = false;
+            switch (interp_ch) {
+                case 'L':
+                    ext_006C9C40(kf, 2);
+                    break;
+                case 'S':
+                    ext_006C9C40(kf, 4);
+                    break;
+                case 'C':
+                    ext_006C9C40(kf, 8);
+                    break;
+                case 'B':
+                case 'T':
+                    ext_006C9C40(kf, 8);
+                    handle_mode_8 = true;
+                    break;
+                default:
+                    mark_delete = true;
+                    break;
+            }
+
+            if (handle_mode_8) {
+                if (interp_ch == 'T') {
+                    ext_006C9D00(kf, 0x200);
+                    ext_006C9E70(kf, 0, static_cast<float>(ext_00726BE0(reader)));
+                    ext_006C9E70(kf, 1, static_cast<float>(ext_00726BE0(reader)));
+                    ext_006C9E70(kf, 2, static_cast<float>(ext_00726BE0(reader)));
+                } else {
+                    uint8_t sub_ch = ext_007269C0(reader);
+                    switch (sub_ch) {
+                        case 'A':
+                            ext_006C9D00(kf, 0x100);
+                            break;
+                        case 'F': {
+                            ext_006C9D00(kf, 0xC00);
+                            float f1 = static_cast<float>(ext_00726BE0(reader));
+                            if (prev_kf != nullptr && ext_006C9CD0(prev_kf) != 0x200) {
+                                ext_006C9DF0(prev_kf, 1, f1);
+                            }
+                            float f2 = static_cast<float>(ext_00726BE0(reader));
+                            ext_006C9DF0(kf, 0, f2);
+                            break;
+                        }
+                        default: {
+                            ext_006C9D00(kf, 0x400);
+                            float f1 = static_cast<float>(ext_00726BE0(reader));
+                            if (prev_kf != nullptr && ext_006C9CD0(prev_kf) != 0x200) {
+                                ext_006C9DF0(prev_kf, 1, f1);
+                            }
+                            ext_006C9DF0(kf, 0, f1);
+                            break;
+                        }
+                    }
+                }
+
+                if (prev_was_B) {
+                    uint32_t prev_pair[2];
+                    uint32_t curr_pair[2];
+                    uint32_t* p_prev = ext_006C9F00(prev_kf, prev_pair);
+                    uint32_t* p_curr = ext_006C9F00(kf, curr_pair);
+                    void* diff = ext_006DBE10(p_curr, p_prev);
+                    double dt = ext_006DADE0(diff);
+                    float prev_val = ext_006C9E80(prev_kf);
+                    float prev_p0 = ext_006C9DC0(prev_kf, 0);
+                    float new_p0 = static_cast<float>(((prev_p0 - prev_val) * mem_00993858) / dt);
+                    ext_006C9DF0(prev_kf, 0, new_p0);
+                    if (interp_ch == 'B') {
+                        float curr_val = ext_006C9E80(kf);
+                        float prev_p1 = ext_006C9DC0(prev_kf, 1);
+                        float new_p1 = static_cast<float>(((prev_p1 - curr_val) * mem_00993870) / dt);
+                        ext_006C9DF0(prev_kf, 1, new_p1);
+                    } else {
+                        ext_006C9DF0(prev_kf, 1, 0.0f);
+                    }
+                }
+            } else {
+                if (ext_006C9C30(kf) == 8) {
+                    uint8_t sub_ch = 'a';
+                    if (lift_field<uint8_t>(reader, 0x15) == 0 || ext_00726980(reader) == 'C') {
+                        sub_ch = ext_007269C0(reader);
+                    }
+                    switch (sub_ch) {
+                        case 'a':
+                            ext_006C9D00(kf, 0x100);
+                            break;
+                        case 't':
+                            ext_006C9D00(kf, 0x200);
+                            ext_006C9E70(kf, 0, static_cast<float>(ext_00726BE0(reader)));
+                            ext_006C9E70(kf, 1, static_cast<float>(ext_00726BE0(reader)));
+                            ext_006C9E70(kf, 2, static_cast<float>(ext_00726BE0(reader)));
+                            break;
+                        case 's':
+                        case 'b': {
+                            ext_006C9D00(kf, (sub_ch == 's') ? 0x400 : 0xC00);
+                            ext_006C9DF0(kf, 0, static_cast<float>(ext_00726BE0(reader)));
+                            ext_006C9DF0(kf, 1, static_cast<float>(ext_00726BE0(reader)));
+                            if (version < 4000 && prev_kf != nullptr && ext_006C9C30(prev_kf) == 8 && ext_006C9CD0(prev_kf) == 0x100) {
+                                ext_006C9DF0(prev_kf, 1, ext_006C9DC0(kf, 0));
+                            }
+                            if (version >= 4002) {
+                                uint32_t wflags = 0;
+                                ext_006C9D30(kf, wflags, 0x3000000u);
+                                if (ext_006C9D20(kf) & 0x1000000u) {
+                                    ext_006C9DF0(kf, 2, static_cast<float>(ext_00726BE0(reader)));
+                                }
+                                if (ext_006C9D20(kf) & 0x2000000u) {
+                                    ext_006C9DF0(kf, 3, static_cast<float>(ext_00726BE0(reader)));
+                                }
+                            }
+                            break;
+                        }
+                        case 'f': {
+                            ext_006C9D00(kf, 0x100);
+                            ext_006C9DF0(kf, 0, static_cast<float>(ext_00726BE0(reader)));
+                            ext_006C9DF0(kf, 1, static_cast<float>(ext_00726BE0(reader)));
+                            if (prev_kf != nullptr) {
+                                float sum = ext_006CC600(self, i) + ext_006CBDB0(self, i);
+                                if (std::fabs(static_cast<double>(sum)) <= mem_00993868) {
+                                    ext_006C9D00(kf, 0x900);
+                                }
+                            }
+                            break;
+                        }
+                        default:
+                            mark_delete = true;
+                            break;
+                    }
+                } else if (ext_006C9C30(kf) == 2) {
+                    uint32_t flag = 0;
+                    if (version >= 4004 && (lift_field<uint8_t>(reader, 0x15) == 0 || ext_00726980(reader) == 'C')) {
+                        if (ext_007269C0(reader) == 'n') {
+                            flag = 0x100;
+                        }
+                    }
+                    ext_006C9CE0(kf, flag);
+                    if (version < 4004 && prev_kf != nullptr && ext_006C9C30(prev_kf) == 8 && (ext_006C9CD0(prev_kf) & 0x100)) {
+                        ext_006CBBD0(self, i, 100.0f);
+                    }
+                } else if (ext_006C9C30(kf) == 4) {
+                    if (version < 4004 && prev_kf != nullptr && ext_006C9C30(prev_kf) == 8 && (ext_006C9CD0(prev_kf) & 0x100)) {
+                        ext_006CBBD0(self, i, 100.0f);
+                    }
+                }
+            }
+
+            if (prev_kf != nullptr) {
+                uint32_t curr_pair[2];
+                uint32_t prev_pair[2];
+                uint32_t* p_curr = ext_006C9F00(kf, curr_pair);
+                uint32_t* p_prev = ext_006C9F00(prev_kf, prev_pair);
+                int32_t c_hi = static_cast<int32_t>(p_curr[1]);
+                int32_t p_hi = static_cast<int32_t>(p_prev[1]);
+                if (c_hi > p_hi || (c_hi == p_hi && p_curr[0] >= p_prev[0])) {
+                    mark_delete = true;
+                }
+            }
+
+            prev_was_B = (interp_ch == 'B');
+            if (mark_delete) {
+                int32_t idx_val = i;
+                int32_t arr_cnt = *reinterpret_cast<int32_t*>(arr_buf + 0x08);
+                ext_006D2170(arr_buf, arr_cnt, &idx_val);
+            }
+        }
+
+        ext_00726840(reader);
+        ext_006CA540(self, static_cast<uint32_t>(count));
+
+        if (ext_00726770(reader, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AA8E2C)))) {
+            ext_00726860(reader);
+            uint8_t ch = ext_00726A00(reader, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AA8E24)), '0');
+            ext_006C9F80(self, map_extrap_char(ch));
+            uint32_t v = ext_00726B40(reader, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AA8E18)), 0);
+            ext_006C9FB0(self, v);
+            ext_007268D0(reader);
+            ext_00726840(reader);
+        }
+
+        if (ext_00726770(reader, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AA8E04)))) {
+            ext_00726860(reader);
+            uint8_t ch = ext_00726A00(reader, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AA8E24)), '0');
+            ext_006C9FE0(self, map_extrap_char(ch));
+            uint32_t v = ext_00726B40(reader, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AA8E18)), 0);
+            ext_006CA000(self, v);
+            ext_007268D0(reader);
+            ext_00726840(reader);
+        }
+    }
+
+    if (flag2 != 0 && ext_00726770(reader, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AA8CEC)))) {
+        float triplet[3];
+        triplet[0] = static_cast<float>(ext_00726BE0(reader));
+        triplet[1] = static_cast<float>(ext_00726BE0(reader));
+        triplet[2] = static_cast<float>(ext_00726BE0(reader));
+        ext_006CA2D0(self, triplet);
+        ext_00726840(reader);
+    }
+
+    int32_t del_cnt = *reinterpret_cast<int32_t*>(arr_buf + 0x08);
+    int32_t* del_data = *reinterpret_cast<int32_t**>(arr_buf + 0x10);
+    for (int32_t j = del_cnt - 1; j >= 0; --j) {
+        ext_006CA7D0(self, del_data[j]);
+    }
+
+    if (version < 4000 && ext_006CA6A0(self) > 0) {
+        int32_t n = ext_006CA6A0(self);
+        if (n >= 1) {
+            void* last_kf = ext_006CA060(self, n - 1);
+            ext_006C9C40(last_kf, 8);
+            ext_006C9D00(last_kf, 0x100);
+        }
+
+        void* curr_kf = ext_006CA060(self, n - 1);
+        void* next_kf = nullptr;
+        for (int32_t j = n - 1; j >= 0; --j) {
+            void* prev_kf = (j > 0) ? ext_006CA060(self, j - 1) : nullptr;
+            if (prev_kf != nullptr) {
+                uint32_t cm = ext_006C9C30(curr_kf);
+                uint32_t cf = ext_006C9CD0(curr_kf);
+                if (cm == 8 && cf == 0x400) {
+                    if (ext_006C9C30(prev_kf) == 8 && ext_006C9CD0(prev_kf) == 0x200) {
+                        ext_006C9D00(curr_kf, 0xC00);
+                    }
+                } else if (cm == 4) {
+                    if (ext_006C9C30(prev_kf) == 8 && ext_006C9CD0(prev_kf) == 0x200) {
+                        float t = static_cast<float>(ext_006CBF00(self, j));
+                        ext_006C9C40(curr_kf, 8);
+                        ext_006C9D00(curr_kf, 0xC00);
+                        ext_006C9DF0(curr_kf, 0, t);
+                        ext_006C9DF0(curr_kf, 1, t);
+                    }
+                } else if (cm == 8 && cf == 0x100) {
+                    float out_t = (j < n - 1) ? static_cast<float>(ext_006CBF00(self, j + 1)) : static_cast<float>(mem_0092A278);
+                    if (j + 1 == n - 1) {
+                        uint32_t p1[2], p2[2];
+                        uint32_t* pp1 = ext_006C9F00(curr_kf, p1);
+                        uint32_t* pp2 = ext_006C9F00(next_kf, p2);
+                        double dt = ext_006DADE0(ext_006DBE10(pp2, pp1));
+                        out_t = static_cast<float>((ext_006C9E80(next_kf) - ext_006C9E80(curr_kf)) / dt);
+                    }
+                    uint32_t pm = ext_006C9C30(prev_kf);
+                    uint32_t pf = ext_006C9CD0(prev_kf);
+                    if (pm == 8 && (pf == 0x400 || pf == 0xC00)) {
+                        ext_006C9D00(curr_kf, 0x400);
+                        ext_006C9DF0(curr_kf, 0, ext_006C9DC0(prev_kf, 1));
+                        ext_006C9DF0(curr_kf, 1, out_t);
+                    } else if (pm == 8 && pf == 0x200) {
+                        ext_006C9D00(curr_kf, 0x200);
+                        ext_006C9E70(curr_kf, 0, ext_006C9E60(prev_kf, 0));
+                        ext_006C9E70(curr_kf, 1, ext_006C9E60(prev_kf, 1));
+                        ext_006C9E70(curr_kf, 2, ext_006C9E60(prev_kf, 2));
+                        if (next_kf != nullptr) {
+                            float in_t = static_cast<float>(ext_006CB190(self, j));
+                            ext_006C9D00(curr_kf, 0x400);
+                            ext_006C9DF0(curr_kf, 0, in_t);
+                            ext_006C9DF0(curr_kf, 1, out_t);
+                        }
+                    } else if (pm == 2) {
+                        ext_006C9D00(curr_kf, 0x400);
+                        ext_006C9DF0(curr_kf, 0, 0.0f);
+                        ext_006C9DF0(curr_kf, 1, out_t);
+                    }
+                }
+            }
+            next_kf = curr_kf;
+            curr_kf = prev_kf;
+        }
+
+        void* k0 = ext_006CA060(self, 0);
+        for (int32_t j = 1; j < n; ++j) {
+            void* kj = ext_006CA060(self, j);
+            if (kj != nullptr && ext_006C9C30(k0) == 8 && ext_006C9CD0(k0) == 0x100) {
+                if (!(ext_006C9C30(kj) == 8 && ext_006C9CD0(kj) == 0x100)) {
+                    float t0 = static_cast<float>(ext_006CBF00(self, j - 1));
+                    float t1 = static_cast<float>(ext_006CBF00(self, j));
+                    ext_006C9D00(k0, 0x400);
+                    ext_006C9DF0(k0, 0, t0);
+                    ext_006C9DF0(k0, 1, t1);
+                }
+            }
+            k0 = kj;
+        }
+
+        curr_kf = ext_006CA060(self, n - 1);
+        next_kf = nullptr;
+        for (int32_t j = n - 2; j >= 0; --j) {
+            void* prev_kf = ext_006CA060(self, j);
+            if (prev_kf != nullptr && ext_006C9C30(curr_kf) == 8 && ext_006C9CD0(curr_kf) == 0x200) {
+                uint32_t pf = ext_006C9CD0(prev_kf);
+                if (ext_006C9C30(prev_kf) == 8 && (pf == 0x400 || pf == 0xC00)) {
+                    float t_out = static_cast<float>(ext_006CBF00(self, j));
+                    float t_in = static_cast<float>(ext_006CB190(self, j + 1));
+                    if (next_kf == nullptr || (ext_006C9C30(next_kf) == 8 && ext_006C9CD0(next_kf) == 0x200)) {
+                        ext_006C9D00(curr_kf, 0xC00);
+                        ext_006C9DF0(curr_kf, 0, t_out);
+                        ext_006C9DF0(curr_kf, 1, t_in);
+                    } else {
+                        void* after_kf = (j + 2 < n) ? ext_006CA060(self, j + 2) : nullptr;
+                        float tension = ext_006C9E60(curr_kf, 0);
+                        float continuity = ext_006C9E60(curr_kf, 1);
+                        float bias = ext_006C9E60(curr_kf, 2);
+                        float new_in = t_in;
+                        if (after_kf != nullptr) {
+                            uint32_t p_next[2], p_after[2];
+                            double dt1 = ext_006DADE0(ext_006DBE10(ext_006C9F00(after_kf, p_after), ext_006C9F00(next_kf, p_next)));
+                            double dt0 = ext_006DADE0(ext_006DBE10(ext_006C9F00(next_kf, p_next), ext_006C9F00(curr_kf, p_after)));
+                            double d1 = ((ext_006C9E80(after_kf) - ext_006C9E80(next_kf)) * (mem_0092A270 + continuity) * (mem_0092A270 - bias)) / dt1;
+                            double d0 = ((ext_006C9E80(next_kf) - ext_006C9E80(curr_kf)) * (mem_0092A270 + bias) * (mem_0092A270 - continuity)) / dt0;
+                            new_in = static_cast<float>((d1 + d0) * (mem_0092A270 - tension) * mem_00993828);
+                        } else {
+                            uint32_t p_next[2], p_curr[2];
+                            double dt0 = ext_006DADE0(ext_006DBE10(ext_006C9F00(next_kf, p_next), ext_006C9F00(curr_kf, p_curr)));
+                            double d0 = ((ext_006C9E80(next_kf) - ext_006C9E80(curr_kf)) * (mem_0092A270 + bias) * (mem_0092A270 - continuity)) / dt0;
+                            new_in = static_cast<float>(d0 * (mem_0092A270 - tension));
+                        }
+                        ext_006C9D00(curr_kf, 0xC00);
+                        ext_006C9DF0(curr_kf, 0, t_out);
+                        ext_006C9DF0(curr_kf, 1, new_in);
+                    }
+                }
+            }
+            next_kf = curr_kf;
+            curr_kf = prev_kf;
+        }
+    }
+
+    ext_006D2160(arr_buf);
+    return 0;
+}
+} // namespace lift_006D0D30
