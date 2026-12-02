@@ -9592,3 +9592,196 @@ void __thiscall fn_004825C0(void* self) {
     lift_field<void*>(base, 0x3F4) = nullptr;
 }
 } // namespace lift_004825C0
+
+// [0x00482660] sub_00482660 (806 bytes)
+namespace lift_00482660 {
+// Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
+extern int32_t ext_00594000(void);
+// Known callee 0x0059B5A0: Unknown::mergeRangeEntries_0059B5A0 (merges a range of list entries into a base subobject.)
+extern void ext_0059B5A0(void* self);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
+extern void* ext_006A5C62(size_t size);
+// Known callee 0x005A9BC0: Unknown::ctor_005A9BC0 (Constructor, returns self.)
+extern void* ext_005A9BC0(void* self);
+// Known callee 0x006690D0: getStaticObject_00B59548 (returns address of static object.)
+extern void* ext_006690D0(void);
+// Known callee 0x00669A90: SubobjectDispatch_00669A90 (forwards args, returns first arg.)
+extern DWORD ext_00669A90(void* self, DWORD a1, DWORD a2, DWORD a3);
+// Known callee 0x005DF5C0: TreeMap::findValue (looks up a string key, returns pointer or null.)
+struct MsvcStringParam {
+    alignas(8) uint8_t bytes[0x1c];
+};
+extern void* ext_005DF5C0(void* self, MsvcStringParam key);
+// Known callee 0x00481FD0: sub_00481FD0 (identical-shape clone of 0x00479620 ResolveOrThrowMissing.)
+extern void* ext_00481FD0(void* self, const void* arg0);
+// Known callee 0x005CC390: SubObject::construct (constructor, runs base init, returns self.)
+extern void* ext_005CC390(void* self, DWORD arg);
+// Known callee 0x005C0E70: AnimatableTransformSub::AnimatableTransformSub (constructor, returns self.)
+extern void* ext_005C0E70(void* self);
+// Known callee 0x005A3540: sub_005A3540 (identical-shape clone of 0x005A34C0.)
+extern void ext_005A3540(void* self, void* arg);
+// Known callee 0x00587920: Node::addChild (adds a child node.)
+extern void ext_00587920(void* self, void* child, uint8_t addToList);
+// Known callee 0x005BF400: Registrar::attach (registers an object.)
+extern void ext_005BF400(void* self, void* obj);
+
+extern DWORD mem_0093BED0;
+extern DWORD mem_00A9ED58;
+extern DWORD mem_0093BED4;
+extern DWORD mem_0093BED8;
+extern void* mem_00924FE4; // MSVCP80 basic_string ctor(const char*)
+extern void* mem_00924FE0; // MSVCP80 basic_string ctor(const basic_string&)
+extern void* mem_00924FDC; // MSVCP80 basic_string operator=
+extern void* mem_00924FF4; // MSVCP80 basic_string dtor
+extern void* mem_00925134; // MSVCR80!_invalid_parameter_noinfo
+
+namespace lift_00482660 {
+using StrCtorCStrFn = void (*)(void*, const char*);
+using StrCopyFn = void (*)(void*, const void*);
+using StrAssignFn = void* (*)(void*, const void*);
+using StrDtorFn = void (*)(void*);
+using VFnWithPtr = void (*)(void*, const void*);
+using VFnWithDword = void (*)(void*, DWORD);
+using VFnDeleting = void (*)(void*, int32_t);
+using InvalidParamFn = void (*)(void);
+
+struct MsvcString {
+    alignas(8) uint8_t bytes[0x1c];
+};
+
+inline void* as_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+inline DWORD as_dw(const void* p) {
+    return static_cast<DWORD>(reinterpret_cast<uintptr_t>(p));
+}
+inline void** vtbl_of(void* obj) {
+    return *reinterpret_cast<void***>(obj);
+}
+inline void str_ctor(MsvcString& s, DWORD cstr) {
+    reinterpret_cast<StrCtorCStrFn>(mem_00924FE4)(&s, static_cast<const char*>(as_ptr(cstr)));
+}
+inline void str_copy(MsvcString& dst, const MsvcString& src) {
+    reinterpret_cast<StrCopyFn>(mem_00924FE0)(&dst, &src);
+}
+inline void str_dtor(MsvcString& s) {
+    reinterpret_cast<StrDtorFn>(mem_00924FF4)(&s);
+}
+inline MsvcStringParam as_key(const MsvcString& s) {
+    MsvcStringParam k{};
+    for (size_t i = 0; i < sizeof(k.bytes); ++i) {
+        k.bytes[i] = s.bytes[i];
+    }
+    return k;
+}
+} // namespace lift_00482660
+
+// @name Unknown::buildPropertyEntries_00482660
+// @class Unknown
+// @summary Builds property entries: constructs a 0x65C child, runs the static dispatcher, looks up tree-map entries in the owner and the global base, attaches the resulting nodes, and updates owner flags.
+// @field Unknown +0x04 void* field_0x04
+void fn_00482660(void* self) {
+    using namespace lift_00482660;
+
+    // Phase 1: owner lookup and initial hook.
+    void* owner = as_ptr(static_cast<uint32_t>(ext_00594000()));
+    ext_0059B5A0(owner);
+
+    // Phase 2: allocate and construct the 0x65C child object.
+    void* obj = nullptr;
+    void* child = ext_006A5C62(0x65c);
+    if (child != nullptr) {
+        obj = ext_005A9BC0(child);
+    }
+
+    // Phase 3: string temporaries for the static dispatcher; slot 7 on the child receives the result.
+    MsvcString sA{};
+    MsvcString sB{};
+    MsvcString sE{};
+    str_ctor(sA, mem_0093BED0);
+    str_ctor(sB, mem_00A9ED58);
+    void* stat = ext_006690D0();
+    DWORD r = ext_00669A90(stat, as_dw(&sA), as_dw(&sB), as_dw(&sE));
+    if (obj != nullptr) {
+        reinterpret_cast<VFnWithDword>(vtbl_of(obj)[7])(obj, r);
+    }
+    str_dtor(sE);
+    str_dtor(sB);
+    str_dtor(sA);
+
+    // Phase 4: second string pair.
+    MsvcString sC{};
+    MsvcString sD{};
+    str_ctor(sC, mem_0093BED4);
+    str_ctor(sD, mem_0093BED8);
+
+    // Phase 5: lookup in the child-owner tree; build a 0x1A0 node and attach it.
+    MsvcStringParam key5 = as_key(sD);
+    void* found = nullptr;
+    if (obj != nullptr) {
+        found = ext_005DF5C0(reinterpret_cast<char*>(obj) + 0x598, key5);
+    }
+    void* ebx = nullptr;
+    if (found != nullptr) {
+        void* node = ext_006A5C62(0x1a0);
+        if (node != nullptr) {
+            MsvcString tmp{};
+            str_copy(tmp, sD);
+            void* nameRef = ext_00481FD0(reinterpret_cast<char*>(found) + 0x15c, &tmp);
+            ebx = ext_005CC390(node, as_dw(nameRef));
+            str_dtor(tmp);
+        }
+    }
+
+    // Phase 6: global base; locate first element of the vector at +0x23c and look up its tree entry.
+    void* base = as_ptr(static_cast<uint32_t>(ext_00594000()));
+    uint32_t vecBegin = lift_field<uint32_t>(base, 0x23c);
+    uint32_t vecEnd = lift_field<uint32_t>(base, 0x240);
+    if (vecBegin == 0 || ((vecEnd - vecBegin) >> 2) == 0) {
+        reinterpret_cast<InvalidParamFn>(mem_00925134)();
+    }
+    void* entry = *reinterpret_cast<void**>(as_ptr(vecBegin));
+    MsvcString sF{};
+    str_copy(sF, sC);
+    void* esi = ext_005DF5C0(reinterpret_cast<char*>(entry) + 0x598, as_key(sF));
+    if (esi == nullptr) {
+        void* fresh = ext_006A5C62(0x220);
+        if (fresh != nullptr) {
+            esi = ext_005C0E70(fresh);
+        }
+        reinterpret_cast<VFnWithPtr>(vtbl_of(esi)[23])(esi, &sC);
+        void* tgt = reinterpret_cast<char*>(entry) + 0x160;
+        lift_field<void*>(esi, 0x20c) = tgt;
+        reinterpret_cast<StrAssignFn>(mem_00924FDC)(reinterpret_cast<char*>(entry) + 0x314, &sC);
+        lift_field<void*>(entry, 0x38c) = esi;
+        lift_field<uint8_t>(esi, 0x8c) = 1;
+        ext_005A3540(entry, esi);
+        ext_00587920(tgt, esi, 0);
+    }
+
+    // Phase 7: virtual slot 23 on the phase-5 node, mark it, and attach to the owner.
+    reinterpret_cast<VFnWithPtr>(vtbl_of(ebx)[23])(ebx, &sD);
+    lift_field<uint8_t>(ebx, 0x8c) = 1;
+    ext_005BF400(esi, ebx);
+
+    // Phase 8: flag the global's sub-object.
+    void* cfg = as_ptr(static_cast<uint32_t>(ext_00594000()));
+    void* sub = lift_field<void*>(cfg, 0x26c);
+    lift_field<uint8_t>(sub, 0x531) = 1;
+
+    // Phase 9: release the optional sub-object held at self+0x04.
+    void* held = lift_field<void*>(self, 0x04);
+    if (held != nullptr) {
+        reinterpret_cast<VFnDeleting>(vtbl_of(held)[1])(held, 0);
+    }
+
+    str_dtor(sF);
+    str_dtor(sD);
+    str_dtor(sC);
+
+    // Phase 10: deleting destruction of the child object.
+    if (obj != nullptr) {
+        reinterpret_cast<VFnDeleting>(vtbl_of(obj)[0])(obj, 1);
+    }
+}
+} // namespace lift_00482660
