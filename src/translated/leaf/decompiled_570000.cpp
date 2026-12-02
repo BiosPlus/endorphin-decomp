@@ -64,6 +64,7 @@ DWORD* __thiscall fn_00578050(void* self, const DWORD* first, const DWORD* last,
 } // namespace lift_00578050
 #include <memory>
 #include <fstream>
+#include <sstream>
 
 // [0x0057A7D0] sub_0057A7D0 (41 bytes)
 namespace lift_0057A7D0 {
@@ -11450,3 +11451,197 @@ extern void __thiscall fn_00579100(void* self, void* arg0) {
     }
 }
 } // namespace lift_00579100
+
+// [0x00573EB0]
+namespace lift_00573EB0 {
+// @name ObjLoader::parseObjStream
+// @class ObjLoader
+// @summary Parses a Wavefront OBJ stream (v, vn, vt, f, #) into mesh vertex, normal, texcoord, and face containers.
+// @field ObjMesh +0x0C void* field_0x0C
+
+struct Vec3_00573EB0 {
+    float x;
+    float y;
+    float z;
+};
+
+struct RawVec_00573EB0 {
+    uint32_t pad;
+    uint32_t begin;
+    uint32_t end;
+    uint32_t capEnd;
+};
+
+struct FaceEntry_00573EB0 {
+    RawVec_00573EB0 indices[3];
+};
+
+extern uint8_t __cdecl ext_00696BD0(void* stream, void* str);
+extern void __thiscall ext_00539FB0(void* self, const void* value);
+extern void __stdcall ext_006A6C99(void* arr, uint32_t elemSize, uint32_t count, void* ctor, void* dtor);
+extern int32_t __stdcall ext_00573740(const std::string* src, void* dst_vec);
+extern void __thiscall ext_0041A920(void* self, const void* valuePtr);
+extern void __cdecl ext_006A5C5C(void* ptr);
+extern uint8_t __thiscall ext_005B34C0(void* self);
+extern void __thiscall ext_00573E00(void* self, const void* arg1);
+extern void __stdcall ext_006A6D5C(void* arr, uint32_t elemSize, uint32_t count, void* dtor);
+extern uint8_t __cdecl ext_006968D0(void* stream);
+
+extern uint32_t mem_00924E44;
+extern uint32_t mem_00924EBC;
+extern uint32_t mem_00924FC0;
+extern uint32_t mem_00924FE8;
+extern uint32_t mem_00924FEC;
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_0092509C;
+extern uint32_t mem_009250A0;
+extern uint32_t mem_009250A4;
+extern uint32_t mem_009250C0;
+extern uint32_t mem_009250D0;
+extern uint32_t mem_009250DC;
+extern uint32_t mem_009250EC;
+extern uint32_t mem_009250F0;
+extern uint32_t mem_0092511C;
+extern uint32_t mem_00925134;
+extern uint32_t mem_009251E4;
+extern uint32_t mem_00959844;
+extern uint32_t mem_00959840;
+extern uint32_t mem_0095983C;
+extern uint32_t mem_00959838;
+extern uint32_t mem_0092F148;
+extern uint32_t mem_0092B4B0;
+
+bool __thiscall fn_00573EB0(void* self, void* arg1, void* arg2) {
+    (void)self;
+    (void)mem_00924E44;
+    (void)mem_00924EBC;
+    (void)mem_00924FC0;
+    (void)mem_00924FE8;
+    (void)mem_00924FEC;
+    (void)mem_00924FF0;
+    (void)mem_00924FF4;
+    (void)mem_0092509C;
+    (void)mem_009250A0;
+    (void)mem_009250A4;
+    (void)mem_009250C0;
+    (void)mem_009250D0;
+    (void)mem_009250DC;
+    (void)mem_009250EC;
+    (void)mem_009250F0;
+    (void)mem_0092511C;
+    (void)mem_00925134;
+    (void)mem_009251E4;
+    void* meshObj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(arg1) + 0x0C);
+    void** vtable = *reinterpret_cast<void***>(meshObj);
+
+    using GetVecFn = void*(__thiscall*)(void*);
+    void* vecPos = reinterpret_cast<GetVecFn>(vtable[0x30 / 4])(meshObj);
+    void* vecVt = reinterpret_cast<GetVecFn>(vtable[0x34 / 4])(meshObj);
+    void* vecNorm = reinterpret_cast<GetVecFn>(vtable[0x38 / 4])(meshObj);
+    void* vecFaces = reinterpret_cast<GetVecFn>(vtable[0x3C / 4])(meshObj);
+
+    auto* stream = reinterpret_cast<std::istream*>(arg2);
+    std::string token;
+
+    while ((*stream >> token)) {
+        if (token == reinterpret_cast<const char*>(&mem_00959844)) {
+            ext_00696BD0(stream, &token);
+            std::istringstream ss(token);
+            Vec3_00573EB0 v{0.0f, 0.0f, 0.0f};
+            if (!(ss >> v.x) || !(ss >> v.y) || !(ss >> v.z)) {
+                return false;
+            }
+            ext_00539FB0(vecPos, &v);
+        } else if (token == reinterpret_cast<const char*>(&mem_00959840)) {
+            ext_00696BD0(stream, &token);
+            std::istringstream ss(token);
+            Vec3_00573EB0 vn{0.0f, 0.0f, 0.0f};
+            if (!(ss >> vn.x) || !(ss >> vn.y)) {
+                return false;
+            }
+            if (!(ss >> vn.z)) {
+                vn.z = 0.0f;
+            }
+            ext_00539FB0(vecNorm, &vn);
+        } else if (token == reinterpret_cast<const char*>(&mem_0095983C)) {
+            ext_00696BD0(stream, &token);
+            std::istringstream ss(token);
+            Vec3_00573EB0 vt{0.0f, 0.0f, 0.0f};
+            ss >> vt.x >> vt.y >> vt.z;
+            ext_00539FB0(vecVt, &vt);
+        } else if (token == reinterpret_cast<const char*>(&mem_00959838)) {
+            ext_00696BD0(stream, &token);
+            for (;;) {
+                bool hasBackslash = false;
+                auto it = token.begin();
+                while (it != token.end()) {
+                    if (*it == '\\') {
+                        std::string nextLine;
+                        ext_00696BD0(stream, &nextLine);
+                        token.erase(it, token.end());
+                        token.append(nextLine);
+                        hasBackslash = true;
+                        break;
+                    }
+                    hasBackslash = false;
+                    ++it;
+                }
+                if (!hasBackslash) {
+                    break;
+                }
+            }
+
+            FaceEntry_00573EB0 faceEntry{};
+            ext_006A6C99(&faceEntry, 0x10, 3, reinterpret_cast<void*>(0x006A0670), reinterpret_cast<void*>(0x00436F30));
+
+            std::istringstream ss(token);
+            std::string faceVert;
+            while (ss >> faceVert) {
+                (void)mem_0092B4B0;
+                struct {
+                    std::string* begin;
+                    std::string* end;
+                    std::string* capEnd;
+                } parts{nullptr, nullptr, nullptr};
+
+                ext_00573740(&faceVert, &parts);
+
+                int idxSlot = 0;
+                for (std::string* p = parts.begin; p != parts.end; ++p, ++idxSlot) {
+                    if (idxSlot >= 3) {
+                        if (parts.begin != nullptr) {
+                            for (std::string* q = parts.begin; q != parts.end; ++q) {
+                                q->~basic_string();
+                            }
+                            ext_006A5C5C(parts.begin);
+                        }
+                        ext_006A6D5C(&faceEntry, 0x10, 3, reinterpret_cast<void*>(0x00436F30));
+                        return false;
+                    }
+                    if (!p->empty()) {
+                        int32_t idx = std::atoi(p->c_str()) - 1;
+                        ext_0041A920(&faceEntry.indices[idxSlot], &idx);
+                    }
+                }
+
+                if (parts.begin != nullptr) {
+                    for (std::string* q = parts.begin; q != parts.end; ++q) {
+                        q->~basic_string();
+                    }
+                    ext_006A5C5C(parts.begin);
+                }
+            }
+
+            if (!ext_005B34C0(&faceEntry)) {
+                ext_00573E00(vecFaces, &faceEntry);
+            }
+            ext_006A6D5C(&faceEntry, 0x10, 3, reinterpret_cast<void*>(0x00436F30));
+        } else if (token == reinterpret_cast<const char*>(&mem_0092F148)) {
+            ext_006968D0(stream);
+        }
+    }
+
+    return true;
+}
+} // namespace lift_00573EB0
