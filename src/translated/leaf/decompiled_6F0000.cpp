@@ -9071,3 +9071,151 @@ void fn_006F8CF0(void* ecx) {
     }
 }
 } // namespace lift_006F8CF0
+
+// [0x006F7470]
+namespace lift_006F7470 {
+// @name Unknown::ResetState
+// @class Unknown
+// @summary Resets state fields, clears 191 entries at +0x1A0, and resets the sub-object at +0x8AE8.
+// @field Unknown +0x198 uint32_t field_0x198
+// @field Unknown +0x19C uint32_t field_0x19C
+// @field Unknown +0x1A0 uint8_t[191 * 0xB8] entries
+// @field Unknown +0x8AE8 void* field_0x8AE8
+
+
+extern void ext_006BAF60(uint32_t arg0);
+extern void ext_006C4DB0(void* arg0, uint32_t arg1, int32_t arg2, uint32_t arg3);
+extern void ext_006EA740(void* ecx);
+extern void ext_006F8CF0(void* ecx);
+
+void fn_006F7470(void* ecx) {
+    uint8_t* self = static_cast<uint8_t*>(ecx);
+    ext_006BAF60(0x00B5D2C0);
+    lift_field<uint32_t>(self, 0x198) = 4;
+    lift_field<uint32_t>(self, 0x19C) = 0;
+
+    uint8_t* entry = self + 0x1A0;
+    for (int32_t i = 0; i < 0xBF; ++i) {
+        void* obj = lift_field<void*>(entry, 0);
+        if (obj != nullptr) {
+            ext_006C4DB0(self, 0, i, 0);
+        }
+        ext_006EA740(entry);
+        entry += 0xB8;
+    }
+
+    void* sub = lift_field<void*>(self, 0x8AE8);
+    ext_006F8CF0(sub);
+}
+} // namespace lift_006F7470
+
+// [0x006F9150]
+namespace lift_006F9150 {
+extern uint32_t mem_00B5E240;
+extern uint32_t mem_00B5F060;
+
+extern void __thiscall ext_006FC9A0(void* self, uint32_t a1);
+extern void __fastcall ext_006F8E00(void* self, int edx_unused, uint8_t value);
+extern void* __thiscall ext_006F8A70(void* self);
+extern void __thiscall ext_006F8AF0(void* self);
+extern void __thiscall ext_006F8CF0(void* self);
+extern void* __thiscall ext_006F8AC0(void* self);
+extern uint8_t __thiscall ext_006F8E50(void* self, int32_t idx, const void* src);
+extern void __thiscall ext_006F8B10(void* self);
+extern uint8_t __thiscall ext_006F8F30(void* self, int32_t idx, int32_t a2, int32_t a3, int32_t a4);
+extern uint8_t __thiscall ext_006F8FF0(void* self, int32_t a1, int32_t a2, int32_t a3);
+extern void __thiscall ext_006B9D70(void* self);
+
+// @name Unknown::initFromSource_006F9150
+// @class Unknown
+// @summary Initializes state and populates primary and secondary slot tables from a source object.
+// @field Source +0x288 int32_t field_0x288
+// @field Source +0x298 void** field_0x298
+// @field Source +0x2A0 int32_t field_0x2A0
+// @field Source +0x2B0 void** field_0x2B0
+// @field SourceItem +0x0C int32_t field_0x0C
+extern void __thiscall fn_006F9150(void* self, void* arg1) {
+    using VfnGetObj = void* (__thiscall*)(void*);
+    using VfnIsType = uint8_t (__thiscall*)(void*, uint32_t);
+    using VfnGetU32 = uint32_t (__thiscall*)(void*);
+    using VfnGetI32 = int32_t (__thiscall*)(void*);
+    using VfnGetAt = void* (__thiscall*)(void*, int32_t);
+
+    auto vcall = [](void* obj, size_t offset) -> void* {
+        auto vtbl = *reinterpret_cast<void***>(obj);
+        return vtbl[offset / sizeof(void*)];
+    };
+
+    void* esi = reinterpret_cast<VfnGetObj>(vcall(arg1, 0x0C))(arg1);
+    if (esi != nullptr) {
+        if (reinterpret_cast<VfnIsType>(vcall(esi, 0x14))(esi, mem_00B5E240) == 0) {
+            esi = nullptr;
+        }
+    }
+
+    uint32_t v134 = reinterpret_cast<VfnGetU32>(vcall(esi, 0x134))(esi);
+    ext_006FC9A0(self, v134);
+
+    uint32_t v13c = reinterpret_cast<VfnGetU32>(vcall(esi, 0x13C))(esi);
+    ext_006F8E00(self, 0, static_cast<uint8_t>(v13c));
+
+    alignas(4) uint8_t slot80[0x50];
+    ext_006F8A70(slot80);
+
+    int32_t slot12[3];
+    ext_006F8AF0(slot12);
+
+    ext_006F8CF0(self);
+
+    int32_t count1 = lift_field<int32_t>(esi, 0x288);
+    for (int32_t i = 0; i < count1; ++i) {
+        ext_006F8AC0(slot80);
+        void** arr1 = lift_field<void**>(esi, 0x298);
+        void* item = arr1[i];
+        int32_t n = reinterpret_cast<VfnGetI32>(vcall(item, 0xAC))(item);
+        if (n > 0) {
+            void* sub = reinterpret_cast<VfnGetAt>(vcall(item, 0xB0))(item, 0);
+            void* target = nullptr;
+            if (sub != nullptr && reinterpret_cast<VfnIsType>(vcall(sub, 0x14))(sub, mem_00B5F060) != 0) {
+                target = sub;
+            }
+            uint32_t val = reinterpret_cast<VfnGetU32>(vcall(target, 0x12C))(target);
+            *reinterpret_cast<uint32_t*>(slot80) = val;
+        }
+        arr1 = lift_field<void**>(esi, 0x298);
+        item = arr1[i];
+        int32_t id = lift_field<int32_t>(item, 0x0C);
+        ext_006F8E50(self, id, slot80);
+    }
+
+    int32_t count2 = lift_field<int32_t>(esi, 0x2A0);
+    for (int32_t i = 0; i < count2; ++i) {
+        ext_006F8B10(slot12);
+        void** arr2 = lift_field<void**>(esi, 0x2B0);
+        void* item = arr2[i];
+        int32_t sub_count = reinterpret_cast<VfnGetI32>(vcall(item, 0xAC))(item);
+        for (int32_t j = 0; j < sub_count; ++j) {
+            arr2 = lift_field<void**>(esi, 0x2B0);
+            item = arr2[i];
+            void* sub = reinterpret_cast<VfnGetAt>(vcall(item, 0xB0))(item, j);
+            void* target = nullptr;
+            if (sub != nullptr && reinterpret_cast<VfnIsType>(vcall(sub, 0x14))(sub, mem_00B5F060) != 0) {
+                target = sub;
+            }
+            int32_t val = static_cast<int32_t>(reinterpret_cast<VfnGetU32>(vcall(target, 0x12C))(target));
+            slot12[0] = val;
+
+            arr2 = lift_field<void**>(esi, 0x2B0);
+            item = arr2[i];
+            int32_t id = lift_field<int32_t>(item, 0x0C);
+            if (j == 0) {
+                ext_006F8F30(self, id, slot12[0], slot12[1], slot12[2]);
+            } else {
+                ext_006F8FF0(self, id, val, j);
+            }
+        }
+    }
+
+    ext_006B9D70(slot80 + 4);
+}
+} // namespace lift_006F9150
