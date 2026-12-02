@@ -9670,3 +9670,172 @@ void fn_006C8E40() {
     fn_006C8E30();
 }
 } // namespace lift_006C8E00
+
+// [0x006C8520]
+namespace lift_006C8520 {
+// @name equals128AndPropertyAccessors
+// @summary Compares two 16-byte values at 0x006C8520 and defines adjacent property/destructor helpers in the 744B block.
+// @field Unknown +0x00 uint32_t[4] field_0x00 (16-byte value compared in fn_006C8520)
+// @field Unknown +0x08 void* field_0x08 (target object pointer)
+// @field Unknown +0x50 void* field_0x50 (getter callback pointer)
+// @field Unknown +0x54 void* field_0x54 (setter enabled/callback flag)
+// @field Unknown +0x80 uint8_t[24] field_0x80 (cached property value storage)
+
+
+void* __fastcall ext_0071E680(void* self);
+int32_t __fastcall ext_006BC380(void* self);
+void ext_00701C00(void);
+void ext_006A5C5C(void);
+
+namespace {
+
+struct PropertyValue24 {
+    uint32_t words[6];
+};
+
+struct PropertyValue32 {
+    uint32_t words[6];
+    uint32_t pad0;
+    uint32_t weight_hi;
+};
+
+using NotifyFn = void(__thiscall*)(void* self, int32_t a1, int32_t event_id, void* sender, const void* new_val, void* old_val, int32_t a6);
+
+} // namespace
+
+// 0x006C8520: compare 16 bytes (4 x uint32_t)
+extern uint8_t __thiscall fn_006C8520(const void* self, const void* other) {
+    const auto* lhs = static_cast<const uint32_t*>(self);
+    const auto* rhs = static_cast<const uint32_t*>(other);
+    for (int i = 0; i < 4; ++i) {
+        if (lhs[i] != rhs[i]) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+// 0x006C8560: get uint8_t property
+extern void __thiscall fn_006C8560(void* self, uint8_t* out_val, uint32_t /*arg1*/, uint32_t /*arg2*/, uint32_t /*arg3*/) {
+    using GetterFn = uint8_t(__thiscall*)(void* target);
+    auto getter = lift_field<GetterFn>(self, 0x50);
+    if (getter != nullptr) {
+        uint8_t val = getter(lift_field<void*>(self, 0x8));
+        lift_field<uint8_t>(self, 0x80) = val;
+        *out_val = val;
+        return;
+    }
+    *out_val = lift_field<uint8_t>(self, 0x80);
+}
+
+// 0x006C8590: set uint8_t property
+extern void __thiscall fn_006C8590(void* self, const uint8_t* new_val, uint32_t /*arg1*/, uint32_t /*arg2*/, uint32_t /*arg3*/) {
+    auto vtable = lift_field<void**>(self, 0x0);
+    auto notify = reinterpret_cast<NotifyFn>(vtable[0x38 / sizeof(void*)]);
+    uint8_t* cached = &lift_field<uint8_t>(self, 0x80);
+    notify(self, 0, 0x14, self, new_val, cached, 0);
+
+    if (lift_field<void*>(self, 0x54) != nullptr) {
+        void* target = lift_field<void*>(self, 0x8);
+        void* subobj = ext_0071E680(self);
+        using SetterFn = void(__thiscall*)(void* target, uint32_t val);
+        auto setter = lift_field<SetterFn>(subobj, 0x14);
+        setter(target, *new_val);
+    } else {
+        *cached = *new_val;
+    }
+
+    vtable = lift_field<void**>(self, 0x0);
+    notify = reinterpret_cast<NotifyFn>(vtable[0x38 / sizeof(void*)]);
+    notify(self, 0, 0x15, self, new_val, nullptr, 0);
+}
+
+// 0x006C85F0: get 24-byte property
+extern void __thiscall fn_006C85F0(void* self, PropertyValue24* out_val, uint32_t /*arg1*/, uint32_t /*arg2*/, uint32_t /*arg3*/) {
+    using GetterFn = PropertyValue24*(__thiscall*)(void* target, PropertyValue24* tmp);
+    auto getter = lift_field<GetterFn>(self, 0x50);
+    if (getter != nullptr) {
+        PropertyValue24 tmp{};
+        PropertyValue24* res = getter(lift_field<void*>(self, 0x8), &tmp);
+        lift_field<PropertyValue24>(self, 0x80) = *res;
+    }
+    *out_val = lift_field<PropertyValue24>(self, 0x80);
+}
+
+// 0x006C8690: set 24-byte property
+extern void __thiscall fn_006C8690(void* self, const PropertyValue24* new_val, uint32_t /*arg1*/, uint32_t /*arg2*/, uint32_t /*arg3*/) {
+    auto vtable = lift_field<void**>(self, 0x0);
+    auto notify = reinterpret_cast<NotifyFn>(vtable[0x38 / sizeof(void*)]);
+    auto* cached = &lift_field<PropertyValue24>(self, 0x80);
+    notify(self, 0, 0x14, self, new_val, cached, 0);
+
+    if (lift_field<void*>(self, 0x54) != nullptr) {
+        PropertyValue32 arg{};
+        for (int i = 0; i < 6; ++i) {
+            arg.words[i] = new_val->words[i];
+        }
+        arg.pad0 = 0;
+        arg.weight_hi = 0x3FF00000u;
+
+        void* subobj = ext_0071E680(self);
+        int32_t target = ext_006BC380(self);
+        using SetterFn = void(__thiscall*)(int32_t target, PropertyValue32 val);
+        auto setter = lift_field<SetterFn>(subobj, 0x14);
+        setter(target, arg);
+    } else {
+        *cached = *new_val;
+    }
+
+    vtable = lift_field<void**>(self, 0x0);
+    notify = reinterpret_cast<NotifyFn>(vtable[0x38 / sizeof(void*)]);
+    notify(self, 0, 0x15, self, new_val, nullptr, 0);
+}
+
+// 0x006C8740: get double property
+extern void __thiscall fn_006C8740(void* self, double* out_val, uint32_t /*arg1*/, uint32_t /*arg2*/, uint32_t /*arg3*/) {
+    using GetterFn = double(__thiscall*)(void* target);
+    auto getter = lift_field<GetterFn>(self, 0x50);
+    if (getter != nullptr) {
+        lift_field<double>(self, 0x80) = getter(lift_field<void*>(self, 0x8));
+    }
+    *out_val = lift_field<double>(self, 0x80);
+}
+
+// 0x006C8780: set double property
+extern void __thiscall fn_006C8780(void* self, const double* new_val, uint32_t /*arg1*/, uint32_t /*arg2*/, uint32_t /*arg3*/) {
+    auto vtable = lift_field<void**>(self, 0x0);
+    auto notify = reinterpret_cast<NotifyFn>(vtable[0x38 / sizeof(void*)]);
+    auto* cached = &lift_field<double>(self, 0x80);
+    notify(self, 0, 0x14, self, new_val, cached, 0);
+
+    if (lift_field<void*>(self, 0x54) != nullptr) {
+        void* target = lift_field<void*>(self, 0x8);
+        void* subobj = ext_0071E680(self);
+        using SetterFn = void(__thiscall*)(void* target, double val);
+        auto setter = lift_field<SetterFn>(subobj, 0x14);
+        setter(target, *new_val);
+    } else {
+        *cached = *new_val;
+    }
+
+    vtable = lift_field<void**>(self, 0x0);
+    notify = reinterpret_cast<NotifyFn>(vtable[0x38 / sizeof(void*)]);
+    notify(self, 0, 0x15, self, new_val, nullptr, 0);
+}
+
+// 0x006C87E0: scalar deleting destructor
+extern void* __thiscall fn_006C87E0(void* self, uint32_t flags) {
+    reinterpret_cast<void(__thiscall*)(void*)>(ext_00701C00)(self);
+    if ((flags & 1u) != 0u) {
+        reinterpret_cast<void(__cdecl*)(void*)>(ext_006A5C5C)(self);
+    }
+    return self;
+}
+
+// 0x006C8800: vtable +0x29c thunk
+extern void __thiscall fn_006C8800(void* self) {
+    auto vtable = lift_field<void**>(self, 0x0);
+    auto fn = reinterpret_cast<void(__thiscall*)(void*)>(vtable[0x29C / sizeof(void*)]);
+    fn(self);
+}
+} // namespace lift_006C8520
