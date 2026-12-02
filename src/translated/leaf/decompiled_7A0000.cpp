@@ -7165,3 +7165,49 @@ void fn_007A3530(void* chunk, void* outp) {
     }
 }
 } // namespace lift_007A3530
+
+// [0x007A67C0]
+namespace lift_007A67C0 {
+extern uint8_t mem_00B61219;
+extern void ext_007AA510(uint32_t idx);
+extern void ext_007A9360(uint32_t self);
+extern uint32_t ext_007B2D80(uint32_t root, uint32_t key, uint32_t* out);
+
+// @name Scene3ds::countObjectsWithoutSubchunk4610
+// @class Scene3ds
+// @summary Loads objects on the scene and counts object entries that have a 0x4600 chunk without a 0x4610 subchunk.
+// @field Scene3ds +0x08 uint32_t objectList
+uint32_t fn_007A67C0(uint32_t self)
+{
+    uint32_t count = 0;
+    if (self == 0) {
+        ext_007AA510(2);
+        if (mem_00B61219 == 0) {
+            return 0;
+        }
+    }
+    ext_007A9360(self);
+    uint32_t list = *(uint32_t*)(self + 0x8);
+    if (list == 0) {
+        return 0;
+    }
+    uint32_t i = 0;
+    if (*(uint32_t*)list != 0) {
+        do {
+            uint32_t arr = *(uint32_t*)(list + 4);
+            uint32_t out1;
+            ext_007B2D80(*(uint32_t*)(arr + 8 * i + 4), 0x4600, &out1);
+            if (out1 != 0) {
+                uint32_t out2;
+                ext_007B2D80(out1, 0x4610, &out2);
+                if (out2 == 0) {
+                    count++;
+                }
+            }
+            list = *(uint32_t*)(self + 0x8);
+            i++;
+        } while (i < *(uint32_t*)list);
+    }
+    return count;
+}
+} // namespace lift_007A67C0
