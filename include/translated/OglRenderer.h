@@ -23,6 +23,7 @@ struct OglRenderer_Fields {
     // +0x24  void*                    hdc  (evidence: 0x00537590) // CONFLICT: multiple definitions at +0x24
     // +0x28  HGLRC                    field_0x28  (evidence: 0x00533090, 0x00536E50) // CONFLICT: multiple definitions at +0x28
     // +0x28  void*                    hglrc  (evidence: 0x00537590) // CONFLICT: multiple definitions at +0x28
+    // +0x2C  void*                    hwnd  (evidence: 0x00537870)
     // +0x30  uint32_t                 field_0x30  (evidence: 0x00533090, 0x005330D0, 0x00536E50, 0x00536E80)
     // +0x34  uint8_t                  field_0x34  (evidence: 0x005372F0) // CONFLICT: multiple definitions at +0x34
     // +0x34  uint8_t                  initialized  (evidence: 0x00537590) // CONFLICT: multiple definitions at +0x34
@@ -93,8 +94,15 @@ struct OglRenderer_Fields {
     // +0x33C uint8_t                  field_0x33C  (evidence: 0x00533BC0, 0x00536AB0) // CONFLICT: multiple definitions at +0x33C
     // +0x33C uint8_t                  field_0x33c  (evidence: 0x00534450) // CONFLICT: multiple definitions at +0x33C
     // +0x33C void*                    field_0x33c  (evidence: 0x00533AF0) // CONFLICT: multiple definitions at +0x33C
+    // +0x340 uint32_t                 field_0x340  (evidence: 0x00537870)
+    // +0x344 uint32_t                 field_0x344  (evidence: 0x00537870)
+    // +0x348 uint32_t                 field_0x348  (evidence: 0x00537870)
+    // +0x34C uint32_t                 field_0x34c  (evidence: 0x00537870)
+    // +0x350 uint32_t                 field_0x350  (evidence: 0x00537870)
+    // +0x354 uint8_t[0x1c]            title_str  (evidence: 0x00537870)
     // +0x370 uint32_t                 field_0x370  (evidence: 0x005360B0, 0x005360F0, 0x005373F0) // CONFLICT: multiple definitions at +0x370
     // +0x370 uint32_t                 timerInterval  (evidence: 0x00537590) // CONFLICT: multiple definitions at +0x370
+    // +0x374 uint8_t                  field_0x374  (evidence: 0x00537870)
     // +0x376 uint8_t                  field_0x376  (evidence: 0x005373F0)
     // +0x378 uint8_t                  field_0x378  (evidence: 0x005331F0, 0x00535610, 0x00545B80)
     // +0x379 uint8_t                  field_0x379  (evidence: 0x00533340, 0x00533380, 0x005333C0, 0x00533400, 0x00533BC0) // CONFLICT: multiple definitions at +0x379

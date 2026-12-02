@@ -7535,3 +7535,70 @@ void __thiscall fn_00537590(void* self, void* hwnd) {
     ext_00537380(self, *reinterpret_cast<uint32_t*>(base + 0x370));
 }
 } // namespace lift_00537590
+
+// [0x00537870]
+namespace lift_00537870 {
+// @name OglRenderer::createWindowAndInit
+// @class OglRenderer
+// @summary Creates the OpenGL renderer window if needed and initializes the renderer.
+// @field OglRenderer +0x2c void* hwnd
+// @field OglRenderer +0x340 uint32_t field_0x340
+// @field OglRenderer +0x344 uint32_t field_0x344
+// @field OglRenderer +0x348 uint32_t field_0x348
+// @field OglRenderer +0x34c uint32_t field_0x34c
+// @field OglRenderer +0x350 uint32_t field_0x350
+// @field OglRenderer +0x354 uint8_t[0x1c] title_str
+// @field OglRenderer +0x374 uint8_t field_0x374
+
+
+void* ext_00679C60(uint32_t arg);
+void __thiscall ext_00537590(void* self, void* hwnd);
+
+extern const char* (__thiscall* mem_00924FF0)(void* str_obj);
+extern int (__stdcall* mem_009255E0)(void* hwnd, const char* text, const char* caption, uint32_t type);
+
+void __thiscall fn_00537870(void* self) {
+    using fn_5371F0_t = void* (*)();
+    using fn_534380_t = void (__thiscall*)(void*);
+    using fn_537430_t = int (__thiscall*)(void*, const char*, uint32_t, uint32_t, uint32_t);
+
+    ext_00679C60(0x00954EDCu);
+    void* obj = reinterpret_cast<fn_5371F0_t>(0x005371F0u)();
+    ext_00679C60(0x00954EC0u);
+    reinterpret_cast<fn_534380_t>(0x00534380u)(obj);
+    ext_00679C60(0x00954EA4u);
+
+    if (lift_field<void*>(self, 0x2c) == nullptr) {
+        uint32_t arg4 = lift_field<uint32_t>(self, 0x350);
+        void* str_obj = static_cast<uint8_t*>(self) + 0x354;
+        const char* title = mem_00924FF0(str_obj);
+        auto create_win = reinterpret_cast<fn_537430_t>(0x00537430u);
+
+        if (lift_field<uint8_t>(self, 0x374) != 0) {
+            uint32_t arg2 = lift_field<uint32_t>(self, 0x348);
+            uint32_t arg3 = lift_field<uint32_t>(self, 0x34c);
+            if (create_win(self, title, arg2, arg3, arg4) == 0) {
+                mem_009255E0(
+                    nullptr,
+                    reinterpret_cast<const char*>(0x00954E80u),
+                    reinterpret_cast<const char*>(0x0095477Cu),
+                    0x40u);
+            }
+        } else {
+            uint32_t arg2 = lift_field<uint32_t>(self, 0x340);
+            uint32_t arg3 = lift_field<uint32_t>(self, 0x344);
+            if (create_win(self, title, arg2, arg3, arg4) == 0) {
+                mem_009255E0(
+                    nullptr,
+                    reinterpret_cast<const char*>(0x00954E68u),
+                    reinterpret_cast<const char*>(0x0095477Cu),
+                    0x40u);
+            }
+        }
+    }
+
+    ext_00679C60(0x00954E4Cu);
+    void* hwnd = lift_field<void*>(self, 0x2c);
+    ext_00537590(self, hwnd);
+}
+} // namespace lift_00537870
