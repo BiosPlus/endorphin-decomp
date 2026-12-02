@@ -4499,3 +4499,303 @@ bool __thiscall fn_0074D850(void* self, const char* name, void** outMaterial, vo
     return true;
 }
 } // namespace lift_0074D850
+
+// [0x00740470]
+namespace lift_00740470 {
+// @name Unknown::applyPropsToTransforms_00740470
+// @class Unknown
+// @summary Reads properties from the +0xAC sub-object, rebuilds the two 4x4 affine transforms at +0x230 and +0x2B0 from Euler/scale data, combines them into +0x330, and fills the sample arrays at +0x3B0.
+// @field Unknown +0xAC void* subSource
+// @field Unknown +0x158 double field_0x158
+// @field Unknown +0x160 uint32_t field_0x160
+// @field Unknown +0x164 uint8_t field_0x164
+// @field Unknown +0x1B0 uint8_t field_0x1B0
+// @field Unknown +0x1FC uint8_t field_0x1FC
+// @field Unknown +0x20C uint32_t* field_0x20C
+// @field Unknown +0x214 uint8_t field_0x214
+// @field Unknown +0x224 double* field_0x224
+// @field Unknown +0x230 double[16] mat230
+// @field Unknown +0x2B0 double[16] mat2B0
+// @field Unknown +0x330 double[16] mat330
+// @field Unknown +0x3B0 double[16] samples3B0
+// @field Unknown +0x430 uint8_t field_0x430
+
+extern const double mem_0092A270;  // 1.0 (fld qword)
+extern const double mem_0092A278;  // 0.0 (fcomp qword)
+
+extern uint32_t __thiscall ext_00726B40(void* self, uint32_t key, uint32_t defaultValue);
+extern void __thiscall ext_007102F0(void* self, uint8_t value);
+extern void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+extern uint8_t __thiscall ext_0079CD60(void* self, void* list, void* factory);
+extern int32_t __thiscall ext_006BA6C0(void* self, const char* other);
+extern void __thiscall ext_006B9D70(void* self);
+extern bool __thiscall ext_00726770(void* self, uint32_t key);
+extern double __thiscall ext_00726BE0(void* self);
+extern const char* __thiscall ext_00726A40(void* self);
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+extern void __thiscall ext_00726840(void* self);
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+extern uint32_t __thiscall ext_00726900(void* self);
+extern void __thiscall ext_006D2300(void* self, uint32_t n);
+extern int32_t __thiscall ext_00726AE0(void* self);
+extern void __thiscall ext_00714580(void* self);
+extern void __thiscall ext_00726DB0(void* self, uint32_t key, void* dst, const void* src, uint32_t count);
+extern void __cdecl ext_006C7DB0(void* out, const void* mat);
+extern void __cdecl ext_00715C10(void* out, const void* mat);
+extern void __cdecl ext_00741450(void* out, const void* pos, const void* angles, const void* scale);
+extern int32_t __cdecl ext_006C42E0(const void* mat);
+extern void __cdecl ext_006C4440(void* out, const void* angles);
+extern void* __cdecl ext_006C81A0(void* dst, const void* src, const void* scale);
+extern void __cdecl ext_006C3FB0(double* out, const double* a, const double* b);
+extern bool __thiscall ext_00726860(void* self);
+extern void* __thiscall ext_00714570(void* self);
+extern void __cdecl ext_006C3F10(void* dst, const void* src);
+extern void __cdecl ext_006C3EE0(double* out, const double* in, double scalar);
+extern double* __cdecl ext_006C4220(double* out, const double* mat);
+extern void* __cdecl ext_006C3C10(void* out, const void* a, const void* b);
+extern double __cdecl ext_006C3EC0(const void* a, const void* b);
+extern void __cdecl ext_006C4340(void* out, double angleX, double angleY, double angleZ);
+extern void __thiscall ext_006D80A0(void* self);
+extern void __thiscall ext_007268D0(void* self);
+extern void __thiscall ext_006D2160(void* self);
+
+namespace {
+
+// sqrt(x*x + y*y + z*z) in the same evaluation order as the x87 sequence.
+inline double norm3(const double* v) {
+    return std::sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
+}
+
+// Address of a string literal stored in the executable's .rdata section.
+inline const char* rdata_cstr(uintptr_t va) {
+    return reinterpret_cast<const char*>(va);
+}
+
+using VtGetFn = void* (*)(void*);
+using VtSetFn = void (*)(void*, void*);
+using VtQueryFn = void* (*)(void*, void*);
+
+}  // namespace
+
+bool __thiscall fn_00740470(void* self, void* target) {
+    uint8_t* const tg = static_cast<uint8_t*>(target);
+    uint8_t* const obj = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC));
+    void* const sub = obj + 4;
+
+    // Original kept the loop counter in edi, zeroed at entry and only reloaded on one path.
+    uint32_t cnt = 0;
+
+    alignas(8) uint8_t listB8[0x18] = {};
+    alignas(8) uint8_t str174[0x20] = {};
+    alignas(8) double buf[16] = {};      // 4x4 sample block read from sub
+    alignas(8) double m228[16] = {};     // normalized copy of buf
+    alignas(8) double m2a8[16] = {};     // affine built from M2 Euler + scale
+    alignas(8) double m328[16] = {};     // composed M1 transform
+    alignas(8) double m3c8[16] = {};     // composed buf transform
+
+    double pos108[3] = {};
+    double rot0a0[3] = {};
+    double scl88[3] = {};
+    double pos128[3] = {};
+    double rot70[3] = {};
+    double scl58[3] = {};
+    double t348[3] = {};
+    double angB[3] = {};
+    double sclB[3] = {};
+    double cross128[3] = {};
+
+    double* const M1 = reinterpret_cast<double*>(tg + 0x230);
+    double* const M2 = reinterpret_cast<double*>(tg + 0x2B0);
+
+    void* factory = nullptr;
+    void** vt = nullptr;
+    void* s = nullptr;
+    int32_t c = 0;
+    bool flag = false;
+    bool detPos = false;
+    double sg = 1.0;
+    double sb = 1.0;
+    double sgn = 0.0;
+
+    // ---- property flags -> setter at +0x150
+    (void)ext_00726B40(sub, 0x00AACD0C, 0x64);
+    const uint32_t flagVal = ext_00726B40(sub, 0x00AAD91C, 0);
+    ext_007102F0(tg, static_cast<uint8_t>(flagVal != 0));
+
+    // ---- serialize-into-list via vtable, then dispatch on the sub-object
+    ext_006D2130(listB8, 0x10, 4);
+    vt = *reinterpret_cast<void***>(tg);
+    reinterpret_cast<VtSetFn>(vt[4])(tg, listB8);
+    factory = reinterpret_cast<VtGetFn>(vt[3])(tg);
+    (void)ext_0079CD60(obj, listB8, factory);
+
+    // ---- first string test
+    vt = *reinterpret_cast<void***>(tg);
+    s = reinterpret_cast<VtQueryFn>(vt[6])(tg, str174);
+    c = ext_006BA6C0(s, rdata_cstr(0x00AA87B0));
+    flag = (c == 0);
+    ext_006B9D70(str174);
+    if (!flag) goto L_582;
+
+    if (!ext_00726770(sub, 0x00AAE530)) goto L_end;
+    {
+        const double val = ext_00726BE0(sub);
+        lift_field<double>(tg, 0x158) = val;
+    }
+    ext_00726840(sub);
+    goto L_end;
+
+L_582:
+    vt = *reinterpret_cast<void***>(tg);
+    s = reinterpret_cast<VtQueryFn>(vt[6])(tg, str174);
+    c = ext_006BA6C0(s, rdata_cstr(0x00AA8788));
+    flag = (c == 0);
+    ext_006B9D70(str174);
+    if (!flag) goto L_end;
+
+    lift_field<uint32_t>(tg, 0x160) = 0;
+    if (!ext_00726770(sub, 0x00AAE528)) goto L_656;
+    {
+        const char* name = ext_00726A40(sub);
+        ext_006B9D80(str174, name);
+        c = ext_006BA6C0(str174, rdata_cstr(0x00AABB6C));
+        if (c == 0) {
+            lift_field<uint32_t>(tg, 0x160) = 1;
+        } else if (ext_006BA6C0(str174, rdata_cstr(0x00AAE520)) == 0) {
+            lift_field<uint32_t>(tg, 0x160) = 2;
+        }
+        ext_00726840(sub);
+        ext_006B9D70(str174);
+    }
+
+L_656:
+    if (ext_00726770(sub, 0x00AAD39C)) {
+        ext_006B9EC0(tg + 0x164, ext_00726A40(sub));
+        ext_006B9EC0(tg + 0x1B0, ext_00726A40(sub));
+        ext_00726840(sub);
+    }
+
+    // ---- integer array sized by the sub-object count
+    if (ext_00726770(sub, 0x00AAE518)) {
+        cnt = ext_00726900(sub);
+        ext_006D2300(tg + 0x1FC, cnt);
+        ext_006D2300(tg + 0x214, cnt);
+        for (int32_t i = 0; i < static_cast<int32_t>(cnt); ++i) {
+            uint32_t* p = lift_field<uint32_t*>(tg, 0x20C) + i;
+            *p = static_cast<uint32_t>(ext_00726AE0(sub));
+        }
+        ext_00726840(sub);
+    }
+
+    // ---- double array sized by the same count
+    if (ext_00726770(sub, 0x00AAE510)) {
+        for (int32_t i = 0; i < static_cast<int32_t>(cnt); ++i) {
+            double* d = lift_field<double*>(tg, 0x224) + i;
+            *d = ext_00726BE0(sub);
+        }
+        ext_00726840(sub);
+    }
+
+L_791:
+    ext_00714580(M1);
+    ext_00726DB0(sub, 0x00AA8CB8, M1, nullptr, 0x10);
+    ext_00714580(M2);
+    if (ext_00726770(sub, 0x00AAE500)) {
+        double* dst = M2;
+        for (int k = 0x10; k != 0; --k) {
+            *dst = ext_00726BE0(sub);
+            ++dst;
+        }
+        ext_00726840(sub);
+    }
+
+    // ---- decompose M1: translation, Euler, scale
+    for (int k = 0; k < 3; ++k) pos108[k] = M1[12 + k];
+    scl88[0] = scl88[1] = scl88[2] = 1.0;
+    ext_006C7DB0(rot0a0, M1);
+    ext_00715C10(scl88, M1);
+
+    // ---- compose M1 transform into m328
+    m328[15] = 1.0;
+    ext_00741450(m328, pos108, rot0a0, scl88);
+
+    // ---- decompose M2: translation, Euler, signed row-norm scale
+    for (int k = 0; k < 3; ++k) pos128[k] = M2[12 + k];
+    ext_006C7DB0(rot70, M2);
+    detPos = (static_cast<uint8_t>(ext_006C42E0(M2)) != 0);
+    sg = detPos ? 1.0 : -1.0;
+    scl58[0] = sg * norm3(M2);
+    scl58[1] = sg * norm3(M2 + 4);
+    scl58[2] = sg * norm3(M2 + 8);
+
+    // ---- build M2 affine, combine with m328, store into M1
+    m2a8[15] = 1.0;
+    ext_006C4440(m2a8, rot70);
+    ext_006C81A0(m2a8, m2a8, scl58);
+    for (int k = 0; k < 3; ++k) m2a8[12 + k] = pos128[k];
+    ext_006C3FB0(m328, m2a8, m328);
+    std::memcpy(M1, m328, sizeof m328);
+
+    // ---- gated branch on sub-object flags
+    if (!ext_00726770(sub, 0x00AAE4F0)) goto L_13c8;
+    if (!ext_00726860(sub)) goto L_13ba;
+    if (!ext_00726770(sub, 0x00AA8CB8)) goto L_13ac;
+
+    ext_00714570(buf);
+    for (int k = 0; k < 16; ++k) buf[k] = ext_00726BE0(sub);
+
+    for (int k = 0; k < 3; ++k) t348[k] = buf[12 + k];
+    ext_006C3F10(m228, buf);
+
+    // ---- normalize rows of m228 (sign follows det), then Euler of the result
+    detPos = (static_cast<uint8_t>(ext_006C42E0(m228)) != 0);
+    sg = detPos ? 1.0 : -1.0;
+    {
+        const double n0 = sg * norm3(m228);
+        const double n1 = sg * norm3(m228 + 4);
+        const double n2 = sg * norm3(m228 + 8);
+        ext_006C3EE0(m228, m228, mem_0092A270 / n0);
+        ext_006C3EE0(m228 + 4, m228 + 4, mem_0092A270 / n1);
+        ext_006C3EE0(m228 + 8, m228 + 8, mem_0092A270 / n2);
+    }
+    ext_006C4220(angB, m228);
+
+    // ---- sign from triple product of buf rows 0..2
+    ext_006C3C10(cross128, buf, buf + 4);
+    sgn = ext_006C3EC0(cross128, buf + 8);
+    sb = (sgn < mem_0092A278) ? -1.0 : 1.0;
+    sclB[0] = sb * norm3(buf);
+    sclB[1] = sb * norm3(buf + 4);
+    sclB[2] = sb * norm3(buf + 8);
+
+    // ---- compose buf transform into m3c8
+    m3c8[15] = 1.0;
+    ext_006C4340(m3c8, angB[0], angB[1], angB[2]);
+    ext_006C81A0(m3c8, m3c8, sclB);
+    for (int k = 0; k < 3; ++k) m3c8[12 + k] = t348[k];
+    ext_006C3FB0(m3c8, m2a8, m3c8);
+    std::memcpy(tg + 0x330, m3c8, sizeof m3c8);
+    ext_00726840(sub);
+
+    ext_006D80A0(buf);
+
+L_13ac:
+    ext_007268D0(sub);
+
+L_13ba:
+    ext_00726840(sub);
+
+L_13c8:
+    if (!ext_00726770(sub, 0x00AAE4E0)) goto L_end;
+    tg[0x430] = 1;
+    {
+        double* dst = reinterpret_cast<double*>(tg + 0x3B0);
+        for (int k = 0; k < 16; ++k) dst[k] = ext_00726BE0(sub);
+    }
+    ext_00726840(sub);
+
+L_end:
+    ext_006D2160(listB8);
+    return true;
+}
+} // namespace lift_00740470
