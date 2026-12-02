@@ -60,6 +60,7 @@ struct Node_Fields {
     // +0x8   void*                    parentOrNext  (evidence: 0x006FAF30) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t                  payload  (evidence: 0x004EF9B0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t                  payload[0x44]  (evidence: 0x00673EA0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   const char*              primary_name  (evidence: 0x007B8E60) // CONFLICT: multiple definitions at +0x8
     // +0x8   Node*                    right  (evidence: 0x005ED330) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    right  (evidence: 0x00475E50, 0x004ADB20, 0x0056EE50, 0x005A0000, 0x005AD1F0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t field_0x08 (embedded subobject; only its address is taken)  (evidence: 0x0062B6F0) // CONFLICT: multiple definitions at +0x8
@@ -77,6 +78,7 @@ struct Node_Fields {
     // +0xC   void*                    list  (evidence: 0x007CC930) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    next  (evidence: 0x00673B90) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint8_t[0x2C]            payload  (evidence: 0x00558820) // CONFLICT: multiple definitions at +0xC
+    // +0xC   const char*              secondary_name  (evidence: 0x007B8E60) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 vtable3  (evidence: 0x00587FD0) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    vtable_or_subobj  (evidence: 0x00446240) // CONFLICT: multiple definitions at +0xC
     // +0x10  float                    boundsMin_z  (evidence: 0x007DB780) // CONFLICT: multiple definitions at +0x10
@@ -88,6 +90,7 @@ struct Node_Fields {
     // +0x10  uint8_t*                 field_0x10  (evidence: 0x006FB5C0) // CONFLICT: multiple definitions at +0x10
     // +0x10  void*                    field_0x10  (evidence: 0x006FA230, 0x006FC010, 0x007DB6C0) // CONFLICT: multiple definitions at +0x10
     // +0x10  const float*             linear_vel  (evidence: 0x007F83B0) // CONFLICT: multiple definitions at +0x10
+    // +0x10  uint16_t                 parent_key  (evidence: 0x007B8E60) // CONFLICT: multiple definitions at +0x10
     // +0x14  const float*             angular_vel  (evidence: 0x007F83B0) // CONFLICT: multiple definitions at +0x14
     // +0x14  int32_t                  baseIndex  (evidence: 0x00705640) // CONFLICT: multiple definitions at +0x14
     // +0x14  float                    boundsMax_x  (evidence: 0x007DB780) // CONFLICT: multiple definitions at +0x14

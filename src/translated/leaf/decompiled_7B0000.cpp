@@ -13830,3 +13830,99 @@ extern uint32_t fn_007BD670(void* a1, uint32_t a2, uint32_t a3) {
     return 0;
 }
 } // namespace lift_007BD670
+
+// [0x007B8E60]
+namespace lift_007B8E60 {
+extern uint32_t ext_007B2D80(uint32_t root, uint32_t key, uint32_t* out);
+extern void* ext_007B3CF0(uint32_t chunk);
+extern uint32_t ext_007B9050(uint16_t key);
+extern void ext_007B2BD0(uint32_t list, const char* name);
+extern void ext_007B2DF0(uint32_t head, uint32_t key, uint32_t* out);
+
+extern uint32_t mem_00AB16BC[];
+extern void* (*mem_00925208)(size_t);
+extern int (*mem_00925218)(char*, const char*, ...);
+extern void (*mem_009251D8)(void*);
+
+// @name resolve3dsObjectNames
+// @summary Resolves and updates 0x80F0 name chunks for 3DS scene nodes matching tag IDs in mem_00AB16BC.
+// @field Node +0x08 const char* primary_name
+// @field Node +0x0C const char* secondary_name
+// @field Node +0x10 uint16_t parent_key
+// @field Chunk +0x10 uint32_t next
+void fn_007B8E60(uint32_t* root_ptr) {
+    uint32_t node_b000 = 0;
+    const char* name_a = nullptr;
+    const char* name_b = nullptr;
+
+    ext_007B2D80(*root_ptr, 0xB000, &node_b000);
+    if (!node_b000) {
+        return;
+    }
+
+    uint32_t* tag_ptr = mem_00AB16BC;
+    if (*tag_ptr == 0) {
+        return;
+    }
+
+    while (*tag_ptr != 0) {
+        uint32_t cur_node = 0;
+        ext_007B2D80(node_b000, *tag_ptr, &cur_node);
+
+        while (cur_node != 0) {
+            uint32_t node_b010 = 0;
+            ext_007B2D80(cur_node, 0xB010, &node_b010);
+            if (node_b010 != 0) {
+                uint32_t node_b030 = 0;
+                ext_007B2D80(cur_node, 0xB030, &node_b030);
+                if (node_b030 != 0) {
+                    uint16_t* data = (uint16_t*)ext_007B3CF0(node_b030);
+                    if (data != nullptr) {
+                        uint32_t node1 = ext_007B9050(*data);
+                        if (node1 != 0) {
+                            uint16_t parent_key = *(uint16_t*)((char*)node1 + 0x10);
+                            if (parent_key != 0xFFFF) {
+                                uint32_t node2 = ext_007B9050(parent_key);
+                                if (node2 != 0) {
+                                    name_a = *(const char**)((char*)node2 + 0x08);
+                                    name_b = *(const char**)((char*)node2 + 0x0C);
+                                }
+                                if (name_a != nullptr) {
+                                    const char* final_name = name_a;
+                                    char* combined = nullptr;
+                                    if (name_b != nullptr) {
+                                        size_t len = std::strlen(name_a) + std::strlen(name_b) + 2;
+                                        combined = (char*)mem_00925208(len);
+                                        mem_00925218(combined, "%s.%s", name_a, name_b);
+                                        final_name = combined;
+                                    }
+
+                                    uint32_t node_80f0 = 0;
+                                    ext_007B2D80(node_b010, 0x80F0, &node_80f0);
+                                    if (node_80f0 != 0) {
+                                        char** pstr = (char**)ext_007B3CF0(node_80f0);
+                                        if (pstr != nullptr) {
+                                            std::strcpy(*pstr, final_name);
+                                        }
+                                    } else {
+                                        ext_007B2BD0(node_b010, final_name);
+                                    }
+
+                                    if (name_b != nullptr) {
+                                        mem_009251D8(combined);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            uint32_t next_head = *(uint32_t*)((char*)cur_node + 0x10);
+            ext_007B2DF0(next_head, *tag_ptr, &cur_node);
+        }
+
+        ++tag_ptr;
+    }
+}
+} // namespace lift_007B8E60

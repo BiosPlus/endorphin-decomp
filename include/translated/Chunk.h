@@ -16,6 +16,7 @@ struct Chunk_Fields {
     // +0x4   uint32_t                 size  (evidence: 0x007A9CE0, 0x007A9E90, 0x007B52A0, 0x007B6210) // CONFLICT: multiple definitions at +0x4
     // +0x8   uint32_t                 offset  (evidence: 0x007A9CE0, 0x007A9E90)
     // +0xC   void*                    data  (evidence: 0x007B52A0, 0x007B6210, 0x007B7130)
+    // +0x10  uint32_t                 next  (evidence: 0x007B8E60)
     // +0x18  uint8_t                  field_0x18  (evidence: 0x007A9CE0, 0x007A9E90)
     // +0x19  uint8_t                  field_0x19  (evidence: 0x007B52A0)
 };
