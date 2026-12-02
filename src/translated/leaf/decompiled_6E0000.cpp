@@ -3373,37 +3373,6 @@ void fn_006E37C0(double* out, const double* a, const double* b, double t, int n)
 }
 } // namespace lift_006E37C0
 
-// [0x006E6360]
-namespace lift_006E6360 {
-extern const uint32_t* mem_00925284; // pointer to CRT _HUGE (double)
-extern uint32_t mem_00B5DD98;
-extern uint32_t mem_00B5DD9C;
-extern double mem_00B5DD90;
-extern void ext_006DC2C0();
-extern void ext_007641C0();
-extern void ext_006B9D70();
-
-// Callee references retained from the original listing (not invoked here).
-[[maybe_unused]] static void (* const k_callee_refs[])() = {
-    ext_006DC2C0, ext_007641C0, ext_006B9D70,
-};
-
-// @name initHugeValueCopy
-// @summary Copies the 8 bytes of CRT _HUGE into a global (as two dwords); a second adjacent stub at 0x6E6390 stores -_HUGE into another global.
-void fn_006E6360() {
-    const uint32_t* p = mem_00925284;
-    uint32_t lo = p[0];
-    uint32_t hi = p[1];
-    mem_00B5DD98 = lo;
-    mem_00B5DD9C = hi;
-}
-
-// [0x006E6390]
-void fn_006E6390() {
-    mem_00B5DD90 = -*reinterpret_cast<const double*>(mem_00925284);
-}
-} // namespace lift_006E6360
-
 // [0x006E68B0]
 namespace lift_006E68B0 {
 extern uint32_t __fastcall ext_00711DB0(void* self);
@@ -9011,3 +8980,37 @@ void __thiscall fn_006E0990(void* self, double* out, uint32_t time_lo, uint32_t 
     }
 }
 } // namespace lift_006E0990
+
+// [0x006E6360]
+namespace lift_006E6360 {
+// @name init_huge_constants_006E6360
+// @summary Block of 2 small routines: copies the two dwords of the _HUGE double into mem_00B5DD98/9C; stores -(_HUGE double) into mem_00B5DD90.
+// @field none
+
+
+extern uint32_t mem_00925284;   // .rdata pointer to MSVCR80!_HUGE
+extern uint32_t mem_00B5DD98;
+extern uint32_t mem_00B5DD9C;
+extern double   mem_00B5DD90;
+
+static inline const uint8_t* huge_ptr() {
+    return reinterpret_cast<const uint8_t*>(static_cast<uintptr_t>(mem_00925284));
+}
+
+// 0x006E6360 -> 0x006E6370: copy the two dwords of _HUGE into mem_00B5DD98 / mem_00B5DD9C
+void fn_006E6360() {
+    const uint8_t* p = huge_ptr();
+    uint32_t lo, hi;
+    std::memcpy(&lo, p, 4);
+    std::memcpy(&hi, p + 4, 4);
+    mem_00B5DD98 = lo;
+    mem_00B5DD9C = hi;
+}
+
+// 0x006E6390 -> 0x006E63A0: mem_00B5DD90 = -(*(double*)_HUGE)
+void fn_006E6390() {
+    double v;
+    std::memcpy(&v, huge_ptr(), sizeof v);
+    mem_00B5DD90 = -v;
+}
+} // namespace lift_006E6360
