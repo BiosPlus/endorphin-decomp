@@ -9882,3 +9882,50 @@ extern int32_t fn_0080DD00(int32_t mode, uintptr_t fmt_arg, uintptr_t params_arg
     return i;
 }
 } // namespace lift_0080DD00
+
+// [0x0080A600]
+namespace lift_0080A600 {
+// @name computeSha1Digest
+// @summary Computes a SHA-1 digest over a mapped buffer region when command == 0x10020.
+// @field Request +0x00 uint32_t command
+// @field Request +0x08 uint8_t** outDigestPtr
+// @field Request +0x0C void* handle
+// @field Request +0x18 uint32_t offset
+// @field Request +0x1C uint32_t length
+
+
+extern uint32_t ext_00859330(void* self);
+extern void ext_00853680(uint8_t* ctx);
+extern void ext_008536D0(uint8_t* ctx, const uint8_t* data, uint32_t len);
+extern void ext_00853840(uint8_t* digest, uint8_t* ctx);
+extern uint32_t ext_00859300(void* obj, uint32_t key);
+
+uint32_t fn_0080A600(void* req) {
+    uint32_t command = lift_field<uint32_t>(req, 0x00);
+    if (command <= 1) {
+        return 0;
+    }
+    if (command != 0x10020) {
+        return 0x16;
+    }
+
+    uint8_t** out_digest_ptr = lift_field<uint8_t**>(req, 0x08);
+    uint8_t* out_digest = *out_digest_ptr;
+    void* handle = lift_field<void*>(req, 0x0C);
+    uint32_t base = ext_00859330(handle);
+    if (base == 0) {
+        return 0x0D;
+    }
+
+    uint8_t ctx[0x5C];
+    ext_00853680(ctx);
+
+    uint32_t offset = lift_field<uint32_t>(req, 0x18);
+    uint32_t length = lift_field<uint32_t>(req, 0x1C);
+    const uint8_t* data = reinterpret_cast<const uint8_t*>(static_cast<uintptr_t>(base + offset));
+    ext_008536D0(ctx, data, length);
+    ext_00853840(out_digest, ctx);
+
+    return ext_00859300(lift_field<void*>(req, 0x0C), base);
+}
+} // namespace lift_0080A600
