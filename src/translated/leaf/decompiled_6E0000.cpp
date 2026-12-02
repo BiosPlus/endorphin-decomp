@@ -8229,3 +8229,66 @@ extern uint32_t __thiscall fn_006E5A60(void* self, void* arg1, void* arg2, void*
     return 0;
 }
 } // namespace lift_006E5A60
+
+// [0x006E3870]
+namespace lift_006E3870 {
+// @name Unknown::CollectValues
+// @class Unknown
+// @summary Traverses a node hierarchy to evaluate and collect double values into an output buffer.
+// @field Unknown +0x00 void** vtable
+// @field Unknown +0x38 void* field_0x38
+// @field Unknown +0x40 void* field_0x40
+// @field Unknown +0x54 int32_t field_0x54
+// @field Unknown +0x58 int32_t field_0x58
+
+
+uint32_t __thiscall ext_006E5710(void* self, uint32_t value);
+double __thiscall ext_006CD350(void* self, uint32_t a1, uint32_t a2, uint32_t a3);
+void __thiscall ext_006E0990(void* self, void* out, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
+
+extern void* __thiscall fn_006E3870(void* self, void* out, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5) {
+    void* cur = self;
+    uint32_t key = ext_006E5710(cur, a4);
+    int32_t node_key = lift_field<int32_t>(cur, 0x58);
+
+    while (node_key != static_cast<int32_t>(key)) {
+        if (node_key >= static_cast<int32_t>(key)) {
+            return out;
+        }
+        cur = lift_field<void*>(cur, 0x40);
+        if (!cur) {
+            return out;
+        }
+        key = ext_006E5710(cur, key);
+        node_key = lift_field<int32_t>(cur, 0x58);
+    }
+
+    uint8_t* out_ptr = static_cast<uint8_t*>(out);
+    void* evaluator = lift_field<void*>(cur, 0x38);
+    if (evaluator) {
+        double val = ext_006CD350(evaluator, a2, a3, a5);
+        *reinterpret_cast<double*>(out_ptr) = val;
+        out_ptr += 8;
+    }
+
+    if (lift_field<int32_t>(cur, 0x54) == 2) {
+        ext_006E0990(cur, out_ptr, a2, a3, a5, 0);
+        return out_ptr;
+    }
+
+    using GetCountFn = int32_t(__thiscall*)(void*);
+    using GetChildFn = void*(__thiscall*)(void*, int32_t);
+
+    void** vtable = lift_field<void**>(cur, 0x00);
+    int32_t count = reinterpret_cast<GetCountFn>(vtable[5])(cur);
+    for (int32_t i = 0; i < count; ++i) {
+        vtable = lift_field<void**>(cur, 0x00);
+        void* child = reinterpret_cast<GetChildFn>(vtable[6])(cur, i);
+        out_ptr = static_cast<uint8_t*>(fn_006E3870(child, out_ptr, a2, a3, key, a5));
+        vtable = lift_field<void**>(cur, 0x00);
+        count = reinterpret_cast<GetCountFn>(vtable[5])(cur);
+    }
+
+    return out_ptr;
+}
+} // namespace lift_006E3870
