@@ -4527,108 +4527,6 @@ void* fn_0085D0C0(const uint8_t* p, uint32_t limit, uint32_t* out) {
 }
 } // namespace lift_0085D0C0
 
-// [0x0085CE00] sub_0085CE00 (344 bytes; the 0x0085CE90 serializer shares this span but is a separate entry)
-namespace lift_0085CE00 {
-void ext_00869310(uint8_t* dst, const uint8_t* src, uint32_t count);
-
-// @name TlvNode::encodedSize
-// @class TlvNode
-// @summary Returns the serialized byte size of a TLV node: sizes both child nodes (caching the first child's size into the length field), then adds a 2-6 byte header depending on the length magnitude.
-// @field TlvNode +0x04 uint32_t length
-// @field TlvNode +0x14 TlvNode* child0
-// @field TlvNode +0x18 TlvNode* child1
-uint32_t fn_0085CE00(void* node) {
-    if (node == nullptr) {
-        return 0;
-    }
-
-    uint32_t& length = lift_field<uint32_t>(node, 0x04);
-    void* child0 = lift_field<void*>(node, 0x14);
-    void* child1 = lift_field<void*>(node, 0x18);
-
-    uint32_t total;
-    if (child0 != nullptr) {
-        length = fn_0085CE00(child0);
-    }
-    total = length;
-
-    if (child1 != nullptr) {
-        total += fn_0085CE00(child1);
-    }
-
-    // Header: 1 tag byte + length encoding (1 byte if < 0x80, else 1 marker + 1..4 length bytes).
-    if (length < 0x80u) {
-        return total + 2u;
-    }
-    if (length < 0x100u) {
-        return total + 3u;
-    }
-    if (length <= 0xFFFFu) {
-        return total + 4u;
-    }
-    if (length <= 0xFFFFFFu) {
-        return total + 5u;
-    }
-    return total + 6u;
-}
-
-// [0x0085CE90] sub_0085CE90 (second entry inside the 0x0085CE00 span)
-// @name TlvNode::serialize
-// @class TlvNode
-// @summary Writes a TLV node into dst (tag byte, length header, then payload: children serialized recursively, or the raw payload copied from +0x08 when no first child); returns the node's encoded size.
-// @field TlvNode +0x00 uint8_t tag
-// @field TlvNode +0x04 uint32_t length
-// @field TlvNode +0x08 const uint8_t* payload
-// @field TlvNode +0x14 TlvNode* child0
-// @field TlvNode +0x18 TlvNode* child1
-uint32_t fn_0085CE90(uint8_t* dst, void* node) {
-    uint32_t size = fn_0085CE00(node);
-    if (dst == nullptr) {
-        return 0;
-    }
-
-    uint32_t length = lift_field<uint32_t>(node, 0x04);
-    uint8_t* out = dst;
-    *out++ = lift_field<uint8_t>(node, 0x00);
-
-    if (length < 0x80u) {
-        *out++ = static_cast<uint8_t>(length);
-    } else {
-        uint32_t n;
-        if (length <= 0xFFu) {
-            n = 1;
-        } else if (length <= 0xFFFFu) {
-            n = 2;
-        } else if (length <= 0xFFFFFFu) {
-            n = 3;
-        } else {
-            n = 4;
-        }
-        out[0] = static_cast<uint8_t>(0x80u | n);
-        for (uint32_t i = 1; i <= n; ++i) {
-            out[i] = static_cast<uint8_t>(length >> ((n - i) * 8u));
-        }
-        out += n + 1u;
-    }
-
-    void* child0 = lift_field<void*>(node, 0x14);
-    if (child0 != nullptr) {
-        out += fn_0085CE90(out, child0);
-    } else {
-        const uint8_t* payload = lift_field<const uint8_t*>(node, 0x08);
-        ext_00869310(out, payload, length);
-        out += length;
-    }
-
-    void* child1 = lift_field<void*>(node, 0x18);
-    if (child1 != nullptr) {
-        fn_0085CE90(out, child1);
-    }
-
-    return size;
-}
-} // namespace lift_0085CE00
-
 // [0x00859450] sub_00859450 (352 bytes)
 namespace lift_00859450 {
 // Base64 alphabet (64 chars + NUL) at .data 0x00AB8D30
@@ -8468,3 +8366,101 @@ int32_t sub_0085D570(uint8_t* req) {
     return 3;
 }
 } // namespace lift_0085D570
+
+// [0x0085CE00] sub_0085CE00 (344 bytes)
+namespace lift_0085CE00 {
+// Known callee 0x00869310: CopyBytesForward (Forward byte-by-byte copy of `count` bytes from src to dst; no-op when count is zero.)
+extern void ext_00869310(uint8_t* dst, const uint8_t* src, uint32_t count);
+
+// @name ComputeBerTlvEncodedSize
+// @summary Recursively updates content lengths and computes the total BER/TLV encoded byte size of a node tree.
+// @field BerTlvNode +0x00 uint8_t tag
+// @field BerTlvNode +0x04 uint32_t contentLength
+// @field BerTlvNode +0x08 const uint8_t* data
+// @field BerTlvNode +0x14 void* firstChild
+// @field BerTlvNode +0x18 void* nextSibling
+uint32_t __cdecl fn_0085CE00(void* node) {
+    if (!node) {
+        return 0;
+    }
+
+    uint32_t totalSize = 0;
+    void* firstChild = lift_field<void*>(node, 0x14);
+    if (firstChild) {
+        uint32_t childSize = fn_0085CE00(firstChild);
+        lift_field<uint32_t>(node, 0x04) = childSize;
+        totalSize = childSize;
+    } else {
+        totalSize = lift_field<uint32_t>(node, 0x04);
+    }
+
+    void* nextSibling = lift_field<void*>(node, 0x18);
+    if (nextSibling) {
+        totalSize += fn_0085CE00(nextSibling);
+    }
+
+    uint32_t contentLength = lift_field<uint32_t>(node, 0x04);
+    uint32_t headerSize;
+    if (contentLength < 0x80) {
+        headerSize = 2;
+    } else if (contentLength < 0x100) {
+        headerSize = 3;
+    } else if (contentLength <= 0xFFFF) {
+        headerSize = 4;
+    } else if (contentLength <= 0xFFFFFF) {
+        headerSize = 5;
+    } else {
+        headerSize = 6;
+    }
+
+    return totalSize + headerSize;
+}
+
+// Companion encoder at 0x0085CE90 within the same 344-byte symbol block.
+[[maybe_unused]] static uint32_t __cdecl EncodeBerTlv(uint8_t* dst, void* node) {
+    uint32_t totalSize = fn_0085CE00(node);
+    if (!dst) {
+        return 0;
+    }
+
+    *dst++ = lift_field<uint8_t>(node, 0x00);
+    uint32_t contentLength = lift_field<uint32_t>(node, 0x04);
+    if (contentLength < 0x80) {
+        *dst++ = static_cast<uint8_t>(contentLength);
+    } else {
+        int32_t numLenBytes;
+        if (contentLength <= 0xFF) {
+            numLenBytes = 1;
+        } else if (contentLength <= 0xFFFF) {
+            numLenBytes = 2;
+        } else if (contentLength <= 0xFFFFFF) {
+            numLenBytes = 3;
+        } else {
+            numLenBytes = 4;
+        }
+        *dst++ = static_cast<uint8_t>(numLenBytes | 0x80);
+        for (int32_t i = 1; i <= numLenBytes; ++i) {
+            uint8_t shift = static_cast<uint8_t>((numLenBytes - i) * 8);
+            dst[i - 1] = static_cast<uint8_t>(contentLength >> shift);
+        }
+        dst += numLenBytes;
+    }
+
+    void* firstChild = lift_field<void*>(node, 0x14);
+    if (firstChild) {
+        dst += EncodeBerTlv(dst, firstChild);
+    } else {
+        const uint8_t* src = lift_field<const uint8_t*>(node, 0x08);
+        uint32_t len = lift_field<uint32_t>(node, 0x04);
+        ext_00869310(dst, src, len);
+        dst += len;
+    }
+
+    void* nextSibling = lift_field<void*>(node, 0x18);
+    if (nextSibling) {
+        EncodeBerTlv(dst, nextSibling);
+    }
+
+    return totalSize;
+}
+} // namespace lift_0085CE00
