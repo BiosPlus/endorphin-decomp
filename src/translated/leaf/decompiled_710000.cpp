@@ -8374,3 +8374,33 @@ void __fastcall fn_0071A1F0(void* self) {
     ext_00705450(self);
 }
 } // namespace lift_0071A1F0
+
+// [0x00710B20]
+namespace lift_00710B20 {
+// Known callee 0x00708080: Unknown::createChildNode_00708080 (Builds a unique child name (name + space + index), allocates a node of the requested kind, initializes it, registers it via vtable+0xE0, and returns it.)
+// Original: stdcall-style stack args (self, obj, name, type=0, arg3, arg5), callee cleans 0x18.
+extern void* __stdcall ext_00708080(void* self, void* obj, int32_t name, int32_t type, uint32_t arg3, uint32_t arg5);
+
+// Known callee 0x0071E680: sub_0071E680 (Returns pointer to subobject/field at offset +0x40.)
+// Original: __fastcall, self in ECX, no stack args consumed.
+extern void* __fastcall ext_0071E680(void* self);
+
+// Known callee 0x00710F80: UnknownBitfield::setOrClearBits (Sets (flag != 0) or clears (flag == 0) the bits in mask within the DWORD pointed to by target.)
+// Original: __thiscall (target in ECX), stack args mask, flag; callee cleans 8.
+extern void __thiscall ext_00710F80(uint32_t* target, uint32_t mask, uint8_t flag);
+
+// @name Unknown::createChildNodeFlagged_00710B20
+// @class Unknown
+// @summary Creates a child node via createChildNode; if the node is non-null and the flag argument is nonzero, sets bit 0x2 in the DWORD of the subobject returned by fn_0071E680(node), then returns the node.
+// (No direct self-field offsets are accessed in this function; self is only forwarded to ext_00708080.)
+void* __stdcall fn_00710B20(void* arg1, void* arg2, int32_t arg3, uint8_t arg4, uint32_t arg5, uint32_t arg6) {
+    void* node = ext_00708080(arg1, arg2, arg3, 0, arg5, arg6);
+    if (node == nullptr || arg4 == 0) {
+        return node;
+    }
+
+    void* subobject = ext_0071E680(node);
+    ext_00710F80(static_cast<uint32_t*>(subobject), 2u, 1);
+    return node;
+}
+} // namespace lift_00710B20
