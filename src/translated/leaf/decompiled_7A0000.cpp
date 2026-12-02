@@ -5593,3 +5593,211 @@ void fn_007AAF80(void* arg1, void* arg2) {
     }
 }
 } // namespace lift_007AAF80
+
+// [0x007A0470]
+namespace lift_007A0470 {
+// @name MeshBufferSet::rebuildArrays
+// @class MeshBufferSet
+// @summary Allocates the 0xA4-byte MeshBufferSet on first use, then (re)builds up to six count-driven sub-arrays: 0x1C-byte records zero-filled from mem_00997A40, 12-byte triples filled from mem_00997A10/14/18, and dword arrays set to 0x42B40000 (90.0f) or zero.
+// @field MeshBufferSet +0x00 uint8_t field_0x00
+// @field MeshBufferSet +0x0B uint8_t field_0x0B
+// @field MeshBufferSet +0x22 uint16_t field_0x22
+// @field MeshBufferSet +0x24 uint16_t field_0x24
+// @field MeshBufferSet +0x28 uint32_t count1
+// @field MeshBufferSet +0x2C uint16_t field_0x2C
+// @field MeshBufferSet +0x30 void* buf1_28b
+// @field MeshBufferSet +0x34 void* buf1_12b
+// @field MeshBufferSet +0x38 uint32_t count2
+// @field MeshBufferSet +0x3C uint16_t field_0x3C
+// @field MeshBufferSet +0x40 void* buf2_28b
+// @field MeshBufferSet +0x44 void* buf2_12b
+// @field MeshBufferSet +0x48 uint32_t count3
+// @field MeshBufferSet +0x4C uint16_t field_0x4C
+// @field MeshBufferSet +0x50 void* buf3_28b
+// @field MeshBufferSet +0x54 void* buf3_dw
+// @field MeshBufferSet +0x58 uint32_t count4
+// @field MeshBufferSet +0x5C uint16_t field_0x5C
+// @field MeshBufferSet +0x60 void* buf4_28b
+// @field MeshBufferSet +0x64 void* buf4_dw
+// @field MeshBufferSet +0x68 uint32_t count5
+// @field MeshBufferSet +0x6C uint16_t field_0x6C
+// @field MeshBufferSet +0x70 void* buf5_28b
+// @field MeshBufferSet +0x74 void* buf5_dw
+// @field MeshBufferSet +0x78 uint8_t field_0x78
+// @field MeshBufferSet +0x90 uint32_t count6
+// @field MeshBufferSet +0x94 uint16_t field_0x94
+// @field MeshBufferSet +0x98 void* buf6_28b
+// @field MeshBufferSet +0x9C void* buf6_12b
+// @field MeshBufferSet +0xA0 uint16_t field_0xA0
+// @field MeshBufferSet +0xA2 uint16_t field_0xA2
+
+extern void ext_007AA510(uint32_t idx);
+extern void* (*mem_00925208)(size_t);
+extern void (*mem_009251D8)(void*);
+extern void* (*mem_0092522C)(size_t, size_t);
+extern uint8_t mem_00B61219;
+extern uint16_t mem_009979FC;
+extern uint32_t mem_00997A40[7];
+extern uint32_t mem_00997A10;
+extern uint32_t mem_00997A14;
+extern uint32_t mem_00997A18;
+
+// Frees the pointer stored at obj+off (if any) and clears the slot.
+static void freeSlot(void* obj, ptrdiff_t off) {
+    void* p = lift_field<void*>(obj, off);
+    if (p != nullptr) {
+        mem_009251D8(p);
+        lift_field<void*>(obj, off) = nullptr;
+    }
+}
+
+// calloc(count, elemSize) into obj+off. On failure reports via ext_007AA510(1);
+// returns false when the original code would have bailed out of the function.
+static bool allocSlot(void* obj, ptrdiff_t off, uint32_t count, size_t elemSize) {
+    lift_field<void*>(obj, off) = mem_0092522C(count, elemSize);
+    if (lift_field<void*>(obj, off) == nullptr) {
+        ext_007AA510(1);
+        if (mem_00B61219 == 0) {
+            return false;
+        }
+    }
+    return true;
+}
+
+// Copies the 7-dword zero template into each 0x1C-byte record.
+static void fillRecords28(void* base, uint32_t count) {
+    for (uint32_t i = 0; i < count; ++i) {
+        std::memcpy(static_cast<uint8_t*>(base) + static_cast<size_t>(i) * 0x1C,
+                    mem_00997A40, sizeof(mem_00997A40));
+    }
+}
+
+// Writes the (mem_00997A10, mem_00997A14, mem_00997A18) triple into each 12-byte record.
+static void fillTriples12(void* base, uint32_t count) {
+    for (uint32_t i = 0; i < count; ++i) {
+        const ptrdiff_t rec = static_cast<ptrdiff_t>(i) * 12;
+        lift_field<uint32_t>(base, rec + 0) = mem_00997A10;
+        lift_field<uint32_t>(base, rec + 4) = mem_00997A14;
+        lift_field<uint32_t>(base, rec + 8) = mem_00997A18;
+    }
+}
+
+// Stores a dword value into each element of a dword array.
+static void fillDwords(void* base, uint32_t count, uint32_t value) {
+    for (uint32_t i = 0; i < count; ++i) {
+        lift_field<uint32_t>(base, static_cast<ptrdiff_t>(i) * 4) = value;
+    }
+}
+
+void fn_007A0470(void** pself, uint32_t a2, uint32_t a3, uint32_t a4,
+                 uint32_t a5, uint32_t a6, uint32_t a7) {
+    if (*pself == nullptr) {
+        *pself = mem_00925208(0xA4);
+        if (*pself == nullptr) {
+            ext_007AA510(1);
+            if (mem_00B61219 == 0) {
+                return;
+            }
+        }
+        void* obj = *pself;
+        lift_field<uint8_t>(obj, 0x00) = 0;
+        lift_field<uint8_t>(obj, 0x0B) = 0;
+        lift_field<uint8_t>(obj, 0x78) = 0;
+        lift_field<uint16_t>(obj, 0x24) = 0;
+        lift_field<uint16_t>(obj, 0x22) = 0;
+        lift_field<uint16_t>(obj, 0xA2) = 0;
+        lift_field<uint16_t>(obj, 0xA0) = 0;
+        lift_field<uint32_t>(obj, 0x28) = a2;
+        lift_field<uint32_t>(obj, 0x38) = a3;
+        lift_field<uint32_t>(obj, 0x48) = a4;
+        lift_field<uint32_t>(obj, 0x58) = a5;
+        lift_field<uint32_t>(obj, 0x68) = a6;
+        lift_field<uint32_t>(obj, 0x90) = a7;
+        lift_field<void*>(obj, 0x30) = nullptr;
+        lift_field<void*>(obj, 0x40) = nullptr;
+        lift_field<void*>(obj, 0x50) = nullptr;
+        lift_field<void*>(obj, 0x60) = nullptr;
+        lift_field<void*>(obj, 0x70) = nullptr;
+        lift_field<void*>(obj, 0x98) = nullptr;
+        lift_field<void*>(obj, 0x34) = nullptr;
+        lift_field<void*>(obj, 0x44) = nullptr;
+        lift_field<void*>(obj, 0x54) = nullptr;
+        lift_field<void*>(obj, 0x64) = nullptr;
+        lift_field<void*>(obj, 0x74) = nullptr;
+        lift_field<void*>(obj, 0x9C) = nullptr;
+    }
+
+    void* obj = *pself;
+
+    // Group 1 (count1 @ +0x28): 28-byte records + 12-byte triples.
+    if (a2 != 0) {
+        lift_field<uint16_t>(obj, 0x2C) = mem_009979FC;
+        lift_field<uint32_t>(obj, 0x28) = a2;
+        freeSlot(obj, 0x30);
+        freeSlot(obj, 0x34);
+        if (!allocSlot(obj, 0x30, a2, 0x1C)) return;
+        fillRecords28(lift_field<void*>(obj, 0x30), a2);
+        if (!allocSlot(obj, 0x34, a2, 0x0C)) return;
+        fillTriples12(lift_field<void*>(obj, 0x34), a2);
+    }
+
+    // Group 2 (count2 @ +0x38): 28-byte records + bare 12-byte array.
+    if (a3 != 0) {
+        lift_field<uint16_t>(obj, 0x3C) = mem_009979FC;
+        lift_field<uint32_t>(obj, 0x38) = a3;
+        freeSlot(obj, 0x40);
+        freeSlot(obj, 0x44);
+        if (!allocSlot(obj, 0x40, a3, 0x1C)) return;
+        fillRecords28(lift_field<void*>(obj, 0x40), a3);
+        if (!allocSlot(obj, 0x44, a3, 0x0C)) return;
+    }
+
+    // Group 3 (count3 @ +0x48): 28-byte records + dword array of 90.0f.
+    if (a4 != 0) {
+        lift_field<uint16_t>(obj, 0x4C) = mem_009979FC;
+        lift_field<uint32_t>(obj, 0x48) = a4;
+        freeSlot(obj, 0x50);
+        freeSlot(obj, 0x54);
+        if (!allocSlot(obj, 0x50, a4, 0x1C)) return;
+        fillRecords28(lift_field<void*>(obj, 0x50), a4);
+        if (!allocSlot(obj, 0x54, a4, 0x04)) return;
+        fillDwords(lift_field<void*>(obj, 0x54), a4, 0x42B40000u);
+    }
+
+    // Group 4 (count4 @ +0x58): 28-byte records + dword array of 90.0f.
+    if (a5 != 0) {
+        lift_field<uint16_t>(obj, 0x5C) = mem_009979FC;
+        lift_field<uint32_t>(obj, 0x58) = a5;
+        freeSlot(obj, 0x60);
+        freeSlot(obj, 0x64);
+        if (!allocSlot(obj, 0x60, a5, 0x1C)) return;
+        fillRecords28(lift_field<void*>(obj, 0x60), a5);
+        if (!allocSlot(obj, 0x64, a5, 0x04)) return;
+        fillDwords(lift_field<void*>(obj, 0x64), a5, 0x42B40000u);
+    }
+
+    // Group 5 (count5 @ +0x68): 28-byte records + zeroed dword array.
+    if (a6 != 0) {
+        lift_field<uint16_t>(obj, 0x6C) = mem_009979FC;
+        lift_field<uint32_t>(obj, 0x68) = a6;
+        freeSlot(obj, 0x70);
+        freeSlot(obj, 0x74);
+        if (!allocSlot(obj, 0x70, a6, 0x1C)) return;
+        fillRecords28(lift_field<void*>(obj, 0x70), a6);
+        if (!allocSlot(obj, 0x74, a6, 0x04)) return;
+        fillDwords(lift_field<void*>(obj, 0x74), a6, 0);
+    }
+
+    // Group 6 (count6 @ +0x90): 28-byte records + 12-byte triples.
+    if (a7 != 0) {
+        lift_field<uint16_t>(obj, 0x94) = mem_009979FC;
+        lift_field<uint32_t>(obj, 0x90) = a7;
+        freeSlot(obj, 0x98);
+        freeSlot(obj, 0x9C);
+        if (!allocSlot(obj, 0x98, a7, 0x1C)) return;
+        fillRecords28(lift_field<void*>(obj, 0x98), a7);
+        if (!allocSlot(obj, 0x9C, a7, 0x0C)) return;
+        fillTriples12(lift_field<void*>(obj, 0x9C), a7);
+    }
+}
+} // namespace lift_007A0470
