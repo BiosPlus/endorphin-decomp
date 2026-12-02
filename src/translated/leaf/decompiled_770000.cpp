@@ -6126,3 +6126,77 @@ uint8_t __thiscall fn_0077D0D0(void* self, void* arg1) {
     return 1;
 }
 } // namespace lift_0077D0D0
+
+// [0x00776680]
+namespace lift_00776680 {
+// @name Unknown::serializeItems_00776680
+// @class Unknown
+// @summary Iterates over items from the argument, serializes each item's name, vslot-6 string, and vslot-4 property list to the stream at +0xAC.
+// @field Unknown +0xAC void* field_0xAC
+
+
+extern int32_t __thiscall ext_006BC390(void* self);
+extern void* __thiscall ext_006BC3A0(void* self, int32_t index);
+extern void __thiscall ext_007275F0(void* self, const char* name);
+extern const char* __thiscall ext_006BADB0(void* self);
+extern void __thiscall ext_007279A0(void* self, const char* str);
+extern const char* __thiscall ext_006E7460(void* self);
+extern void __thiscall ext_006B9D70(void* self);
+extern void __thiscall ext_00728410(void* self);
+extern void __thiscall ext_00727C80(void* self, int32_t val);
+extern void __thiscall ext_007283B0(void* self);
+extern void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+extern void __thiscall ext_0079C4F0(void* self, void* list);
+extern void __thiscall ext_006D2160(void* self);
+extern void __thiscall ext_007284D0(void* self);
+
+extern const char mem_00AA96F8[];
+extern const char mem_00AACD0C[];
+
+extern bool __thiscall fn_00776680(void* self, void* arg) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    auto getTarget = [base]() -> void* {
+        uint8_t* ptr = lift_field<uint8_t*>(base, 0xAC);
+        return ptr + 0x4;
+    };
+
+    int32_t count = ext_006BC390(arg);
+    if (count <= 0) {
+        return true;
+    }
+
+    for (int32_t i = 0; i < count; ++i) {
+        void* item = ext_006BC3A0(arg, i);
+        void** vtbl = *reinterpret_cast<void***>(item);
+
+        ext_007275F0(getTarget(), mem_00AA96F8);
+        ext_007279A0(getTarget(), ext_006BADB0(item));
+
+        uint8_t tmpStr[32] = {};
+        using VSlot6Fn = void* (__thiscall*)(void*, void*);
+        void* strObj = reinterpret_cast<VSlot6Fn>(vtbl[6])(item, tmpStr);
+        ext_007279A0(getTarget(), ext_006E7460(strObj));
+        ext_006B9D70(tmpStr);
+
+        ext_00728410(getTarget());
+        ext_007275F0(getTarget(), mem_00AACD0C);
+        ext_00727C80(getTarget(), 0x64);
+        ext_007283B0(getTarget());
+
+        uint8_t propList[64] = {};
+        ext_006D2130(propList, 0x10, 0x4);
+        *reinterpret_cast<void**>(propList + 0x14) = propList + 0x10;
+
+        using VSlot4Fn = void (__thiscall*)(void*, void*);
+        reinterpret_cast<VSlot4Fn>(vtbl[4])(item, propList);
+
+        ext_0079C4F0(lift_field<void*>(base, 0xAC), propList);
+        ext_006D2160(propList);
+
+        ext_007284D0(getTarget());
+        ext_007283B0(getTarget());
+    }
+
+    return true;
+}
+} // namespace lift_00776680
