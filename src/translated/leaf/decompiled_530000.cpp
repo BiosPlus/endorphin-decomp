@@ -7271,3 +7271,22 @@ void fn_00534380(void* self) {
     ext_0054D2A0(base + 0x33c);
 }
 } // namespace lift_00534380
+
+// [0x005379C0]
+namespace lift_005379C0 {
+extern void* ext_005371F0();
+extern void __thiscall ext_00537870(void* self);
+extern void __thiscall ext_00534F30(void* self);
+
+// @name ViewportWindow::getSingletonAndRender
+// @class ViewportWindow
+// @summary Gets the singleton ViewportWindow, sets field_0x2c, initializes via ext_00537870, renders a frame, and returns the instance.
+// @field ViewportWindow +0x2C uint32_t field_0x2c
+void* sub_005379C0(uint32_t arg0) {
+    void* obj = ext_005371F0();
+    *reinterpret_cast<uint32_t*>(static_cast<char*>(obj) + 0x2c) = arg0;
+    ext_00537870(obj);
+    ext_00534F30(obj);
+    return obj;
+}
+} // namespace lift_005379C0

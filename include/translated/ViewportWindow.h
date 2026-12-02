@@ -10,6 +10,7 @@ namespace lifted_layout {
 struct ViewportWindow_Fields {
     // +0x4   uint32_t                 frameCount  (evidence: 0x00534F30)
     // +0x24  void*                    hdc  (evidence: 0x00534F30)
+    // +0x2C  uint32_t                 field_0x2c  (evidence: 0x005379C0)
     // +0x37  uint8_t                  field_0x37  (evidence: 0x00534F30)
     // +0x38  void*                    sceneContext  (evidence: 0x00534F30)
     // +0x3C  uint8_t                  frameTimer[8]  (evidence: 0x00534F30)
