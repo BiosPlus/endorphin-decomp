@@ -6612,3 +6612,431 @@ void* __thiscall fn_0076EBB0(void* self, void* arg) {
     return result;
 }
 } // namespace lift_0076EBB0
+
+// [0x0076CED0]
+namespace lift_0076CED0 {
+// @name Unknown::buildMeshBufferSet
+// @class Unknown
+// @summary Samples animation/transform curves from an input object and its named child into a newly allocated MeshBufferSet.
+// @field Unknown +0x300 uint8_t field_0x300
+
+    void __thiscall ext_006D2370(void* self);
+    void* __thiscall ext_0077FB40(void* self);
+    void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+    void __thiscall ext_006D2160(void* self);
+    void __thiscall ext_006D80A0(void* self);
+    void __thiscall ext_006D2300(void* self, uint32_t n);
+    void* __thiscall ext_006DC480(void* self);
+    void __thiscall ext_006C9340(void* self, int64_t* p, int64_t* q);
+    int64_t __thiscall ext_006DABA0(void* self, uint8_t flag, int32_t mode);
+    void* __thiscall ext_006C9370(void* self);
+    void* __thiscall ext_006C9390(void* self);
+    void* __thiscall ext_006C93B0(void* self);
+    void* __thiscall ext_006C93D0(void* self);
+    void* __thiscall ext_006C93F0(void* self);
+    void* __thiscall ext_006C9410(void* self);
+    void* __thiscall ext_006C9490(void* self);
+    void* __thiscall ext_006C94B0(void* self);
+    void* __thiscall ext_006C94D0(void* self);
+    void* __thiscall ext_006C9500(void* self);
+    int32_t __thiscall ext_006CA6A0(void* self);
+    int64_t __thiscall ext_006DA370(void* self, int32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5, int32_t sel);
+    void* __thiscall ext_006C3250(void* self, void* out);
+    void* __cdecl ext_006A5C62(uint32_t size);
+    void* __thiscall ext_006CA140(void* self);
+    void __thiscall ext_006CA500(void* self, int32_t n);
+    void* __thiscall ext_006CA020(void* self, int32_t n);
+    double* __thiscall ext_006D23F0(void* self, uint32_t index);
+    void __thiscall ext_006C9B70(void* self, uint32_t lo, uint32_t hi, float val, uint32_t a4, uint32_t a5, uint32_t a6);
+    uint32_t __thiscall ext_006CA540(void* self, uint32_t value);
+    void* __thiscall ext_006C32C0(void* self, void* out);
+    void* __thiscall ext_006C3030(void* self);
+    double* __thiscall ext_00700990(void* self, double* out);
+    float __thiscall ext_00700A00(void* self);
+    void* __thiscall ext_006C2BB0(void* self);
+    void __thiscall ext_006D9FC0(void* self, const char* str, int32_t sel);
+    void __thiscall ext_00787430(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
+    double __thiscall ext_006CD350(void* self, uint32_t lo, uint32_t hi, uint32_t flag);
+    void __thiscall ext_006D26D0(double* self, const double* src);
+    void __thiscall ext_007873F0(void* self, const void* src);
+    void __cdecl ext_007A0470(void** out, int32_t c0, int32_t c1, int32_t c2, int32_t c3, int32_t c4, int32_t c5);
+    const char* __thiscall ext_006BADB0(void* self);
+    void* __thiscall ext_006C2720(void* self);
+    void* __thiscall ext_006B9D10(void* self);
+    void* __thiscall ext_00714570(void* self);
+    void* __thiscall ext_006B9EC0(void* self, const char* s);
+    void* __thiscall ext_006BA220(void* self, const char* s);
+    const char* __thiscall ext_006E7460(void* self);
+    void __thiscall ext_006B9D70(void* self);
+    uint8_t __thiscall ext_007709E0(void* self, void* a0, void* a1, void* a2, void* a3, void* a4, uint32_t count);
+    bool __thiscall ext_007713B0(void* self, void* entries, void* points, void* cX, void* cY, void* cZ, uint32_t count);
+    uint8_t __thiscall ext_007714C0(void* self, void* items, float* out_floats, void* ctx, uint32_t count);
+
+    extern double mem_00993808;
+    extern uint32_t mem_00925218;
+    extern uint32_t mem_009252D0;
+
+static void* alloc_and_init_curve(int64_t val64, float fval) {
+    void* mem = ext_006A5C62(0x98);
+    void* obj = mem ? ext_006CA140(mem) : nullptr;
+    ext_006CA500(obj, 1);
+    void* entry = ext_006CA020(obj, 0);
+    ext_006C9B70(entry, static_cast<uint32_t>(val64 & 0xFFFFFFFFULL), static_cast<uint32_t>(static_cast<uint64_t>(val64) >> 32), fval, 0, 0, 0);
+    ext_006CA540(obj, 1);
+    return obj;
+}
+
+static void delete_virtual_obj(void* obj) {
+    if (obj) {
+        using DtorFn = void(__thiscall*)(void*, int32_t);
+        void** vtbl = *reinterpret_cast<void***>(obj);
+        reinterpret_cast<DtorFn>(vtbl[0])(obj, 1);
+    }
+}
+
+static int32_t get_obj_type_id(void* obj) {
+    void* sub = ext_006C3030(obj);
+    using GetTypeFn = int32_t(__thiscall*)(void*);
+    void** vtbl = *reinterpret_cast<void***>(sub);
+    return reinterpret_cast<GetTypeFn>(vtbl[0])(sub);
+}
+
+static void copy_truncated_name(void* targetObj, char* dst, size_t maxLen, bool usePrefix) {
+    if (usePrefix) {
+        uint8_t strObj[0x20];
+        ext_006B9D10(strObj);
+        ext_006B9EC0(strObj, reinterpret_cast<const char*>(0x00AAED44));
+        ext_006BA220(strObj, ext_006BADB0(targetObj));
+        const char* s = ext_006E7460(strObj);
+        std::strcpy(dst, s);
+        ext_006B9D70(strObj);
+    } else {
+        const char* s = ext_006BADB0(targetObj);
+        size_t len = std::strlen(s);
+        if (len < maxLen) {
+            std::memcpy(dst, s, len + 1);
+        } else {
+            using StrncpyFn = char*(__cdecl*)(char*, const char*, size_t);
+            reinterpret_cast<StrncpyFn>(mem_009252D0)(dst, s, maxLen);
+            dst[maxLen] = '\0';
+        }
+    }
+}
+
+extern void* __thiscall fn_0076CED0(void* self, void* arg0) {
+    uint8_t v174[0x20];
+    uint8_t v1d4[0x20];
+    uint8_t v1b4[0x20];
+    uint8_t v1f4[0x20];
+    double v104[4];
+
+    ext_006D2370(v174);
+    ext_006D2370(v1d4);
+    ext_006D2370(v1b4);
+    ext_006D2370(v1f4);
+    ext_0077FB40(v104);
+
+    void* result = nullptr;
+
+    uint8_t vec0[0x18];
+    uint8_t vec1[0x18];
+    uint8_t vec2[0x18];
+    uint8_t vec3[0x18];
+    uint8_t bvec0[0x18];
+    uint8_t bvec1[0x18];
+    uint8_t bvec2[0x18];
+    uint8_t bvec3[0x18];
+
+    ext_006D2130(vec0, 16, 4);
+    *reinterpret_cast<void**>(vec0 + 0x14) = vec0 + 0x10;
+    ext_006D2130(vec1, 16, 4);
+    *reinterpret_cast<void**>(vec1 + 0x14) = vec1 + 0x10;
+    ext_006D2130(vec2, 16, 4);
+    *reinterpret_cast<void**>(vec2 + 0x14) = vec2 + 0x10;
+    ext_006D2130(vec3, 16, 4);
+    *reinterpret_cast<void**>(vec3 + 0x14) = vec3 + 0x10;
+
+    ext_006D2130(bvec0, 16, 1);
+    *reinterpret_cast<void**>(bvec0 + 0x14) = bvec0 + 0x10;
+    ext_006D2130(bvec1, 16, 1);
+    *reinterpret_cast<void**>(bvec1 + 0x14) = bvec1 + 0x10;
+    ext_006D2130(bvec2, 16, 1);
+    *reinterpret_cast<void**>(bvec2 + 0x14) = bvec2 + 0x10;
+    ext_006D2130(bvec3, 16, 1);
+    *reinterpret_cast<void**>(bvec3 + 0x14) = bvec3 + 0x10;
+
+    if (!arg0) {
+        ext_006D2160(bvec3);
+        ext_006D2160(bvec2);
+        ext_006D2160(bvec1);
+        ext_006D2160(bvec0);
+        ext_006D2160(vec3);
+        ext_006D2160(vec2);
+        ext_006D2160(vec1);
+        ext_006D2160(vec0);
+        ext_006D80A0(v104);
+        ext_006D80A0(v1f4);
+        ext_006D80A0(v1b4);
+        ext_006D80A0(v1d4);
+        ext_006D80A0(v174);
+        return nullptr;
+    }
+
+    ext_006D2300(vec0, 3);
+    ext_006D2300(vec1, 3);
+    ext_006D2300(vec2, 3);
+    ext_006D2300(vec3, 3);
+    ext_006D2300(bvec0, 3);
+    ext_006D2300(bvec1, 3);
+    ext_006D2300(bvec2, 3);
+    ext_006D2300(bvec3, 3);
+
+    void** ptr_array_0 = *reinterpret_cast<void***>(vec0 + 0x10);
+    void** ptr_array_1 = *reinterpret_cast<void***>(vec1 + 0x10);
+    void** ptr_array_2 = *reinterpret_cast<void***>(vec2 + 0x10);
+    void** ptr_array_3 = *reinterpret_cast<void***>(vec3 + 0x10);
+
+    uint8_t* bool_array_0 = *reinterpret_cast<uint8_t**>(bvec0 + 0x10);
+    uint8_t* bool_array_1 = *reinterpret_cast<uint8_t**>(bvec1 + 0x10);
+    uint8_t* bool_array_2 = *reinterpret_cast<uint8_t**>(bvec2 + 0x10);
+    uint8_t* bool_array_3 = *reinterpret_cast<uint8_t**>(bvec3 + 0x10);
+
+    for (int i = 0; i < 3; ++i) {
+        bool_array_0[i] = 0;
+        bool_array_1[i] = 0;
+        bool_array_2[i] = 0;
+        bool_array_3[i] = 0;
+    }
+
+    uint8_t flag_0b = 0;
+    int64_t val64 = 0;
+    int64_t t0 = 0;
+    int64_t t1 = 0;
+    int32_t frameCount = 1;
+    void* c4 = nullptr;
+    void* c4_2 = nullptr;
+
+    if (lift_field<uint8_t>(self, 0x300) != 0) {
+        ext_006C9340(ext_006DC480(arg0), &t0, &t1);
+        frameCount = static_cast<int32_t>(ext_006DABA0(&t1, 1, 6)) + 1;
+
+        ptr_array_0[0] = ext_006C9370(ext_006DC480(arg0));
+        ptr_array_0[1] = ext_006C9390(ext_006DC480(arg0));
+        ptr_array_0[2] = ext_006C93B0(ext_006DC480(arg0));
+
+        ptr_array_1[0] = ext_006C93D0(ext_006DC480(arg0));
+        ptr_array_1[1] = ext_006C93F0(ext_006DC480(arg0));
+        ptr_array_1[2] = ext_006C9410(ext_006DC480(arg0));
+
+        ptr_array_2[0] = ext_006C9490(ext_006DC480(arg0));
+        ptr_array_2[1] = ext_006C94B0(ext_006DC480(arg0));
+        ptr_array_2[2] = ext_006C94D0(ext_006DC480(arg0));
+
+        c4 = ext_006C9500(ext_006DC480(arg0));
+
+        for (int i = 0; i < 3; ++i) {
+            if (ext_006CA6A0(ptr_array_0[i]) == 0) {
+                ext_006DA370(&val64, 0, 0, 0, 0, 0, 6);
+                ext_006C3250(arg0, v174);
+                ptr_array_0[i] = alloc_and_init_curve(val64, static_cast<float>(*ext_006D23F0(v174, i)));
+                bool_array_0[i] = 1;
+            }
+        }
+        for (int i = 0; i < 3; ++i) {
+            if (ext_006CA6A0(ptr_array_1[i]) == 0) {
+                ext_006DA370(&val64, 0, 0, 0, 0, 0, 6);
+                ext_006C32C0(arg0, v1d4);
+                ptr_array_1[i] = alloc_and_init_curve(val64, static_cast<float>(*ext_006D23F0(v1d4, i)));
+                bool_array_1[i] = 1;
+            }
+        }
+        for (int i = 0; i < 3; ++i) {
+            if (ext_006CA6A0(ptr_array_2[i]) == 0) {
+                ext_006DA370(&val64, 0, 0, 0, 0, 0, 6);
+                ext_00700990(ext_006C3030(arg0), v104);
+                *ext_006D23F0(v1b4, i) = v104[i];
+                ptr_array_2[i] = alloc_and_init_curve(val64, static_cast<float>(*ext_006D23F0(v1b4, i)));
+                bool_array_2[i] = 1;
+            }
+        }
+        if (ext_006CA6A0(c4) == 0) {
+            ext_006DA370(&val64, 0, 0, 0, 0, 0, 6);
+            double d = static_cast<double>(ext_00700A00(ext_006C3030(arg0)));
+            c4 = alloc_and_init_curve(val64, static_cast<float>(d));
+            flag_0b = 1;
+        }
+        ext_006DA370(&val64, 0, 0, 0, 0, 0, 6);
+        c4_2 = alloc_and_init_curve(val64, 0.0f);
+    } else {
+        frameCount = 1;
+        ext_006DA370(&val64, 0, 0, 0, 0, 0, 6);
+        ext_006C3250(arg0, v174);
+        ext_006C32C0(arg0, v1d4);
+        ext_00700990(ext_006C3030(arg0), v104);
+        for (int i = 0; i < 3; ++i) {
+            *ext_006D23F0(v1b4, i) = v104[i];
+        }
+        double d = static_cast<double>(ext_00700A00(ext_006C3030(arg0)));
+
+        for (int i = 0; i < 3; ++i) {
+            ptr_array_0[i] = alloc_and_init_curve(val64, static_cast<float>(*ext_006D23F0(v174, i)));
+            ptr_array_1[i] = alloc_and_init_curve(val64, static_cast<float>(*ext_006D23F0(v1d4, i)));
+            ptr_array_2[i] = alloc_and_init_curve(val64, static_cast<float>(*ext_006D23F0(v1b4, i)));
+            bool_array_0[i] = 1;
+            bool_array_1[i] = 1;
+            bool_array_2[i] = 1;
+        }
+        c4 = alloc_and_init_curve(val64, static_cast<float>(d));
+        flag_0b = 1;
+        c4_2 = alloc_and_init_curve(val64, 0.0f);
+    }
+
+    void* namedChild = ext_006C2BB0(arg0);
+    int32_t childFrameCount = 0;
+    if (namedChild != nullptr) {
+        ext_006C9340(ext_006DC480(namedChild), &t0, &t1);
+        childFrameCount = static_cast<int32_t>(ext_006DABA0(&t1, 1, 6)) + 1;
+
+        bool doSample = true;
+        if (lift_field<uint8_t>(self, 0x300) != 0) {
+            ptr_array_3[0] = ext_006C9370(ext_006DC480(namedChild));
+            ptr_array_3[1] = ext_006C9390(ext_006DC480(namedChild));
+            ptr_array_3[2] = ext_006C93B0(ext_006DC480(namedChild));
+
+            for (int i = 0; i < 3; ++i) {
+                if (ext_006CA6A0(ptr_array_3[i]) == 0) {
+                    ext_006DA370(&val64, 0, 0, 0, 0, 0, 6);
+                    ext_006C3250(namedChild, v174);
+                    ptr_array_3[i] = alloc_and_init_curve(val64, static_cast<float>(*ext_006D23F0(v174, i)));
+                    bool_array_3[i] = 1;
+                }
+            }
+            if (static_cast<uint32_t>(ext_006CA6A0(ptr_array_3[2])) > 1U) {
+                doSample = false;
+            }
+        }
+
+        if (doSample) {
+            for (int32_t frame = 0; frame < frameCount; ++frame) {
+                int64_t time64 = 0;
+                ext_006DA370(&time64, 0, 0, 0, 0, 0, 6);
+                uint8_t strBuf[0x20];
+                ext_00714570(strBuf);
+                char buf[32];
+                using SprintfFn = int(__cdecl*)(char*, const char*, ...);
+                reinterpret_cast<SprintfFn>(mem_00925218)(buf, "%d", frame);
+                ext_006D9FC0(&time64, buf, 6);
+                ext_006B9D70(strBuf);
+                ext_00787430(v1f4, 0, 0, 0, 0, 0, 0, 0, 0x3FF00000);
+
+                double pos[4] = {0, 0, 0, 0};
+                double rot[4] = {0, 0, 0, 0};
+                for (int i = 0; i < 3; ++i) {
+                    pos[i] = ext_006CD350(ptr_array_0[i], static_cast<uint32_t>(time64 & 0xFFFFFFFFULL), static_cast<uint32_t>(static_cast<uint64_t>(time64) >> 32), 0);
+                    rot[i] = ext_006CD350(ptr_array_1[i], static_cast<uint32_t>(time64 & 0xFFFFFFFFULL), static_cast<uint32_t>(static_cast<uint64_t>(time64) >> 32), 0);
+                }
+
+                double rx = rot[0] * mem_00993808;
+                double ry = rot[1] * mem_00993808;
+                double rz = rot[2] * mem_00993808;
+                double sx = std::sin(rx), cx = std::cos(rx);
+                double sy = std::sin(ry), cy = std::cos(ry);
+                double sz = std::sin(rz), cz = std::cos(rz);
+
+                double m00 = cy * cz;
+                double m01 = cy * sz;
+                double m02 = -sy;
+                double m10 = sx * sy * cz - cx * sz;
+                double m11 = sx * sy * sz + cx * cz;
+                double m12 = sx * cy;
+                double m20 = cx * sy * cz + sx * sz;
+                double m21 = cx * sy * sz - sx * cz;
+                double m22 = cx * cy;
+
+                double vec[4] = {-10.0, 0.0, 0.0, 1.0};
+                double res[4] = {
+                    vec[0] * m00 + vec[1] * m10 + vec[2] * m20,
+                    vec[0] * m01 + vec[1] * m11 + vec[2] * m21,
+                    vec[0] * m02 + vec[1] * m12 + vec[2] * m22,
+                    1.0
+                };
+                ext_006D26D0(res, pos);
+                ext_007873F0(v1f4, res);
+
+                for (int i = 0; i < 3; ++i) {
+                    void* entry = ext_006CA020(ptr_array_3[i], frame);
+                    ext_006C9B70(entry, static_cast<uint32_t>(time64 & 0xFFFFFFFFULL), static_cast<uint32_t>(static_cast<uint64_t>(time64) >> 32), static_cast<float>(*ext_006D23F0(v1f4, i)), 0, 0, 0);
+                }
+            }
+            for (int i = 0; i < 3; ++i) {
+                ext_006CA540(ptr_array_3[i], frameCount);
+            }
+        }
+    }
+
+    ext_007A0470(&result, frameCount, frameCount, frameCount, frameCount, 1, childFrameCount);
+    char* resBytes = reinterpret_cast<char*>(result);
+    resBytes[0x0A] = '\0';
+    copy_truncated_name(arg0, resBytes, 10, false);
+    resBytes[0x1F] = '\0';
+
+    void* activeEntry = ext_006C2720(arg0);
+    bool isSpecialType = false;
+    if (ext_006C3030(activeEntry) != nullptr) {
+        int32_t tid = get_obj_type_id(activeEntry);
+        if (tid == 4 || tid == 5 || tid == 6 || tid == 9 || tid == 7) {
+            isSpecialType = true;
+        }
+    }
+    copy_truncated_name(activeEntry, resBytes + 0x0B, 20, !isSpecialType);
+
+    if (namedChild != nullptr) {
+        bool isChildSpecial = false;
+        if (ext_006C3030(namedChild) != nullptr) {
+            int32_t tid = get_obj_type_id(namedChild);
+            if (tid == 4 || tid == 5 || tid == 6 || tid == 9 || tid == 7) {
+                isChildSpecial = true;
+            }
+        }
+        copy_truncated_name(namedChild, resBytes + 0x78, 20, !isChildSpecial);
+    } else {
+        std::strcpy(resBytes + 0x78, resBytes + 0x0B);
+    }
+
+    ext_007709E0(self, *reinterpret_cast<void**>(resBytes + 0x30), *reinterpret_cast<void**>(resBytes + 0x34), ptr_array_0[0], ptr_array_0[1], ptr_array_0[2], frameCount);
+    ext_007713B0(self, *reinterpret_cast<void**>(resBytes + 0x40), *reinterpret_cast<void**>(resBytes + 0x44), ptr_array_2[0], ptr_array_2[1], ptr_array_2[2], frameCount);
+    ext_007714C0(self, *reinterpret_cast<void**>(resBytes + 0x50), *reinterpret_cast<float**>(resBytes + 0x54), c4, frameCount);
+    ext_007714C0(self, *reinterpret_cast<void**>(resBytes + 0x60), *reinterpret_cast<float**>(resBytes + 0x64), c4, frameCount);
+    ext_007714C0(self, *reinterpret_cast<void**>(resBytes + 0x70), *reinterpret_cast<float**>(resBytes + 0x74), c4_2, 1);
+    ext_007709E0(self, *reinterpret_cast<void**>(resBytes + 0x98), *reinterpret_cast<void**>(resBytes + 0x9C), ptr_array_3[0], ptr_array_3[1], ptr_array_3[2], childFrameCount);
+
+    if (lift_field<uint8_t>(self, 0x300) == 0) {
+        for (int i = 0; i < 3; ++i) {
+            if (bool_array_0[i]) delete_virtual_obj(ptr_array_0[i]);
+            if (bool_array_1[i]) delete_virtual_obj(ptr_array_1[i]);
+            if (bool_array_2[i]) delete_virtual_obj(ptr_array_2[i]);
+            if (bool_array_3[i]) delete_virtual_obj(ptr_array_3[i]);
+        }
+    }
+    if (flag_0b) {
+        delete_virtual_obj(c4);
+    }
+    delete_virtual_obj(c4_2);
+
+    ext_006D2160(bvec3);
+    ext_006D2160(bvec2);
+    ext_006D2160(bvec1);
+    ext_006D2160(bvec0);
+    ext_006D2160(vec3);
+    ext_006D2160(vec2);
+    ext_006D2160(vec1);
+    ext_006D2160(vec0);
+    ext_006D80A0(v104);
+    ext_006D80A0(v1f4);
+    ext_006D80A0(v1b4);
+    ext_006D80A0(v1d4);
+    ext_006D80A0(v174);
+
+    return result;
+}
+} // namespace lift_0076CED0
