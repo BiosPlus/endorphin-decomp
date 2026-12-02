@@ -8731,3 +8731,82 @@ void* __thiscall fn_0071A880(void* self, uint32_t arg1) {
     return self;
 }
 } // namespace lift_0071A880
+
+// [0x00718100]
+namespace lift_00718100 {
+// @name Object::copyFrom_00718100
+// @class Object
+// @summary Resets this object, copies scalar properties, buffer sizes, and four owned buffers from another instance, and rebuilds sub-object state.
+// @field Object +0x1a8 int32_t field_0x1a8
+// @field Object +0x1ac int32_t field_0x1ac
+// @field Object +0x1b0 uint32_t field_0x1b0
+// @field Object +0x1b4 uint32_t field_0x1b4
+// @field Object +0x1b8 int32_t field_0x1b8
+// @field Object +0x1bc int32_t field_0x1bc
+// @field Object +0x1c0 int32_t field_0x1c0
+// @field Object +0x1c4 int32_t field_0x1c4
+// @field Object +0x1c8 void* field_0x1c8
+// @field Object +0x1cc void* field_0x1cc
+// @field Object +0x1d0 void* field_0x1d0
+// @field Object +0x1d4 void* field_0x1d4
+// @field Object +0x1d8 int32_t field_0x1d8
+
+
+extern uint32_t mem_00925284;
+extern double mem_00B5FCA0;
+extern uint32_t mem_00B5FCA8;
+extern uint32_t mem_00B5FCAC;
+void __thiscall ext_00717DE0(void* self);
+uint8_t __thiscall ext_007180D0(void* self);
+void __thiscall ext_007180C0(void* self, uint8_t value);
+uint8_t __thiscall ext_007180F0(void* self);
+void __thiscall ext_007180E0(void* self, uint8_t value);
+void __thiscall ext_00718090(void* self, int32_t value);
+void __thiscall ext_00717EA0(void* self, int32_t a, int32_t b);
+void __thiscall ext_006D7C80(void* self, int32_t a, int32_t b);
+void __thiscall ext_00717EC0(void* self, uint32_t a, int32_t b, uint32_t c, int32_t d);
+uint32_t __thiscall ext_00718030(void* self);
+void* __thiscall ext_00718010(void* self);
+uint32_t __thiscall ext_00718060(void* self);
+void* __thiscall ext_00718020(void* self);
+void* __thiscall ext_007180A0(void* self);
+void* __thiscall ext_007180B0(void* self);
+void* __thiscall ext_0070E3D0(void* self, void* arg);
+
+void* __thiscall fn_00718100(void* self, void* other) {
+    ext_00717DE0(self);
+
+    ext_007180C0(self, ext_007180D0(other));
+    ext_007180E0(self, ext_007180F0(other));
+    ext_00718090(self, lift_field<int32_t>(other, 0x1d8));
+
+    ext_00717EA0(self, lift_field<int32_t>(other, 0x1a8), lift_field<int32_t>(other, 0x1ac));
+    ext_006D7C80(self, lift_field<int32_t>(other, 0x1b8), lift_field<int32_t>(other, 0x1bc));
+
+    uint32_t count3 = lift_field<uint32_t>(other, 0x1b0);
+    uint32_t count4 = lift_field<uint32_t>(other, 0x1b4);
+    ext_00717EC0(
+        self,
+        count3,
+        lift_field<int32_t>(other, 0x1c0),
+        count4,
+        lift_field<int32_t>(other, 0x1c4)
+    );
+
+    uint32_t bytes1 = ext_00718030(other) << 3;
+    std::memcpy(lift_field<void*>(self, 0x1c8), ext_00718010(other), bytes1);
+
+    uint32_t bytes2 = ext_00718060(other) << 3;
+    std::memcpy(lift_field<void*>(self, 0x1cc), ext_00718020(other), bytes2);
+
+    std::memcpy(lift_field<void*>(self, 0x1d0), ext_007180A0(other), count3 * 4);
+    std::memcpy(lift_field<void*>(self, 0x1d4), ext_007180B0(other), count4 * 4);
+
+    ext_0070E3D0(self, other);
+    (void)mem_00925284;
+    (void)mem_00B5FCA0;
+    (void)mem_00B5FCA8;
+    (void)mem_00B5FCAC;
+    return self;
+}
+} // namespace lift_00718100
