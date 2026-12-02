@@ -9059,3 +9059,120 @@ void __thiscall fn_0044E600(void* self, int32_t cx, int32_t cy) {
     move_cwnd(self, 0x0c0c, r_0c2c);
 }
 } // namespace lift_0044E600
+
+// [0x00444830]
+namespace lift_00444830 {
+// @name CSceneTreeBar::OnCreate
+// @class CSceneTreeBar
+// @summary Creates the embedded tree control, populates its 48-icon masked image list from bitmap resources, and attaches it.
+// @field CSceneTreeBar +0x150 void* field_0x150
+// @field CSceneTreeBar +0x154 void* m_imageList
+// @field CSceneTreeBar +0x158 void* m_imageListHandle
+// @field CSceneTreeBar +0x15c void* m_treeCtrl
+// @field CSceneTreeBar +0x17c void* m_treeHwnd
+// @field CSceneTreeBar +0x1b0 void* field_0x1b0
+
+
+extern int32_t ext_00455C80(void* self, int32_t arg);
+extern int32_t ext_006A661C(void* self, uint32_t style, const void* rect, void* parentWnd, uint32_t id);
+extern void* ext_006A6616(void* self, uint32_t mask, const void* text, int32_t image, int32_t selectedImage,
+                          uint32_t state, uint32_t stateMask, uintptr_t lParam, void* parent, void* insertAfter);
+extern void ext_00444660(void* self);
+extern void* ext_006A63D6(uintptr_t resourceName, uintptr_t resourceType);
+extern int32_t ext_006A5FFE(void* self, void* hObject);
+extern int32_t ext_006A6412(void* self, void* hImageList);
+extern void* ext_006A5EDE(void);
+extern int32_t ext_00444390(void* self, void* hImageList, void* hBitmap, uint32_t crMask);
+extern void* ext_006A6400(void* hImageList);
+extern int32_t ext_006A5FF2(void* self);
+
+extern void* mem_00A9F414;
+extern void* mem_009256D4; // USER32!LoadBitmapA
+extern void* mem_00924068; // COMCTL32!ImageList_Create
+extern void* mem_00925694; // USER32!SendMessageA
+
+namespace {
+
+struct Rect32 {
+    int32_t left;
+    int32_t top;
+    int32_t right;
+    int32_t bottom;
+};
+
+struct GdiBitmapObj {
+    uintptr_t vtable;
+    void* hObject;
+};
+
+constexpr uintptr_t kBitmapResourceIds[48] = {
+    0x2EC, 0x2ED, 0x2EE, 0x2EF, 0x2F0, 0x2F1, 0x2F2, 0x341,
+    0x2F3, 0x2F4, 0x2F5, 0x318, 0x2F6, 0x2F7, 0x2F8, 0x2F9,
+    0x2FA, 0x2FB, 0x2FC, 0x345, 0x2FD, 0x2FE, 0x2FF, 0x319,
+    0x300, 0x301, 0x302, 0x303, 0x304, 0x305, 0x306, 0x343,
+    0x307, 0x308, 0x309, 0x31A, 0x30A, 0x30B, 0x30C, 0x30D,
+    0x30E, 0x30F, 0x310, 0x344, 0x311, 0x312, 0x313, 0x31B,
+};
+
+} // namespace
+
+int32_t fn_00444830(void* self, int32_t lpCreateStruct) {
+    if (ext_00455C80(self, lpCreateStruct) == -1) {
+        return -1;
+    }
+
+    Rect32 rect{0, 0, 0, 0};
+    void* treeCtrl = static_cast<uint8_t*>(self) + 0x15C;
+    ext_006A661C(treeCtrl, 0x50000213u, &rect, self, 0x42Cu);
+
+    ext_006A6616(treeCtrl, 1u, mem_00A9F414, 0, 0, 0u, 0u, 0, nullptr,
+                 reinterpret_cast<void*>(static_cast<uintptr_t>(0xFFFF0002u)));
+
+    lift_field<void*>(self, 0x1B0) = self ? (static_cast<uint8_t*>(self) + 0x150) : nullptr;
+    ext_00444660(self);
+
+    GdiBitmapObj bitmaps[48];
+    for (int i = 0; i < 48; ++i) {
+        bitmaps[i].vtable = 0x0092C4ACu;
+        bitmaps[i].hObject = nullptr;
+    }
+
+    using LoadBitmapAFn = void* (*)(void*, uintptr_t);
+    auto loadBitmapA = reinterpret_cast<LoadBitmapAFn>(mem_009256D4);
+
+    for (int i = 0; i < 48; ++i) {
+        uintptr_t resId = kBitmapResourceIds[i];
+        void* hInst = ext_006A63D6(resId, 2u);
+        void* hBmp = loadBitmapA(hInst, resId);
+        ext_006A5FFE(&bitmaps[i], hBmp);
+    }
+
+    using ImageListCreateFn = void* (*)(int32_t, int32_t, uint32_t, int32_t, int32_t);
+    auto imageListCreate = reinterpret_cast<ImageListCreateFn>(mem_00924068);
+    void* hImageList = imageListCreate(16, 16, 9u, 8, 1);
+
+    void* imageListObj = static_cast<uint8_t*>(self) + 0x154;
+    ext_006A6412(imageListObj, hImageList);
+
+    for (int i = 0; i < 48; ++i) {
+        void* listHandle = lift_field<void*>(self, 0x158);
+        void* moduleState = ext_006A5EDE();
+        void** slot = lift_field<void**>(moduleState, 0x94);
+        ext_00444390(*slot, listHandle, bitmaps[i].hObject, 0x00756662u);
+    }
+
+    void* safeHandle = imageListObj ? lift_field<void*>(imageListObj, 0x4) : nullptr;
+    void* treeHwnd = lift_field<void*>(self, 0x17C);
+    using SendMessageAFn = void* (*)(void*, uint32_t, uintptr_t, void*);
+    auto sendMessageA = reinterpret_cast<SendMessageAFn>(mem_00925694);
+    void* prevImageList = sendMessageA(treeHwnd, 0x1109u, 0, safeHandle);
+    ext_006A6400(prevImageList);
+
+    for (int i = 47; i >= 0; --i) {
+        bitmaps[i].vtable = 0x0092A23Cu;
+        ext_006A5FF2(&bitmaps[i]);
+    }
+
+    return 0;
+}
+} // namespace lift_00444830
