@@ -8987,3 +8987,39 @@ void fn_0042C840(void* self) {
     }
 }
 } // namespace lift_0042C840
+
+// [0x0042E770]
+namespace lift_0042E770 {
+// Known callee 0x0042C510: TreeMap::eraseSubtree
+extern void __thiscall ext_0042C510(void* this_ptr, void* node);
+// Known callee 0x0042C840: Unknown::registerKeyedBindingTable_0042C840
+extern void __thiscall ext_0042C840(void* this_ptr);
+
+// @name Unknown::resetKeyedBindingTree_0042E770
+// @class Unknown
+// @summary Erases the string-keyed tree held in the embedded map at +0x28, re-initializes its sentinel head node to empty, then runs keyed binding registration.
+// @field Unknown +0x2c uint32_t field_0x2c
+// @field Unknown +0x30 uint32_t field_0x30
+void fn_0042E770(void* self) {
+    uint8_t* p = static_cast<uint8_t*>(self);
+
+    // mov eax, [self+0x2c]; mov ecx, [eax+4]; call eraseSubtree(this=self+0x28, node)
+    uint32_t head = *reinterpret_cast<uint32_t*>(p + 0x2c);
+    uint32_t root = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(head) + 4);
+    ext_0042C510(p + 0x28, reinterpret_cast<void*>(static_cast<uintptr_t>(root)));
+
+    uint8_t* h = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(head));
+
+    // head->+4 = head
+    *reinterpret_cast<uint32_t*>(h + 0x4) = head;
+    // size = 0
+    *reinterpret_cast<uint32_t*>(p + 0x30) = 0;
+    // head->+0 = head
+    *reinterpret_cast<uint32_t*>(h + 0x0) = head;
+    // head->+8 = head
+    *reinterpret_cast<uint32_t*>(h + 0x8) = head;
+
+    // tail jump: registration with this = self
+    ext_0042C840(self);
+}
+} // namespace lift_0042E770
