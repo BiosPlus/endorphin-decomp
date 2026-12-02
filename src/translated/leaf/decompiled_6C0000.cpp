@@ -7672,3 +7672,55 @@ extern uint8_t __fastcall fn_006CEBB0(void* self, DWORD /*unused*/, int64_t t1, 
     return ext_006CE8B0(self, 0, startIdx, endIdx);
 }
 } // namespace lift_006CEBB0
+
+// [0x006CBDB0]
+namespace lift_006CBDB0 {
+// @name sub_006CBDB0
+// @summary Computes or retrieves an element's parameter at index based on the current and previous elements.
+
+void* __thiscall ext_006CA060(void* self, int32_t index);
+uint32_t __thiscall ext_006C9C30(void* self);
+uint32_t __thiscall ext_006C9CD0(void* self);
+float __thiscall ext_006C9DC0(void* self, int32_t idx);
+double __thiscall ext_006CB190(void* self, int32_t index);
+void* __cdecl ext_00722D00(double* out, double* in, void* src, int32_t index);
+
+extern float mem_00993838;
+extern float mem_00943350;
+
+extern float __thiscall fn_006CBDB0(void* self, int32_t index) {
+    float result = 0.0f;
+    if (index <= 0) {
+        if (index == 0) {
+            void* elem = ext_006CA060(self, 0);
+            if (ext_006C9C30(elem) == 8) {
+                if (ext_006C9CD0(elem) == 0x100 || ext_006C9CD0(elem) == 0x900) {
+                    return ext_006C9DC0(elem, 0);
+                }
+            }
+        }
+        return result;
+    }
+
+    void* elem = ext_006CA060(self, index);
+    void* prev_elem = ext_006CA060(self, index - 1);
+    if (ext_006C9C30(prev_elem) == 2) {
+        return mem_00993838;
+    }
+    if (ext_006C9C30(prev_elem) == 4) {
+        return mem_00943350;
+    }
+
+    if (ext_006C9C30(elem) == 8) {
+        if (ext_006C9CD0(elem) == 0x100 || ext_006C9CD0(elem) == 0x900) {
+            void* prev = ext_006CA060(self, index - 1);
+            return ext_006C9DC0(prev, 1);
+        }
+    }
+
+    double in_val = ext_006CB190(self, index);
+    double out_val = 0.0;
+    ext_00722D00(&out_val, &in_val, self, index);
+    return static_cast<float>(out_val);
+}
+} // namespace lift_006CBDB0
