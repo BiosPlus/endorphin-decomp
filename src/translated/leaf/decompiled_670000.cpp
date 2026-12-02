@@ -11969,3 +11969,86 @@ void fn_006734B0(void* self, void* arg0) {
     ext_00673130(self, reinterpret_cast<uint8_t*>(arg0) + 0x2C, 0);
 }
 } // namespace lift_006734B0
+
+// [0x006735D0]
+namespace lift_006735D0 {
+extern void (*mem_00925134)();
+    void* __thiscall ext_00660870(void* self, void* out_iter, void* first_container, void* first_ptr, void* last_container, void* last_ptr);
+    void __thiscall ext_00596660(void* self, void* out, void* a2, void* first, void* a4, void* last);
+    uint8_t __thiscall ext_00673130(void* self, void* arg0, int32_t arg1);
+    uint8_t __thiscall ext_006734B0(void* self, void* elem);
+
+// @name sub_006735D0
+// @summary Clears two vectors, runs ext_00673130, and if arg1 == 0 && arg2 > 0 searches a 0x50-stride vector for an interval containing arg2 and calls ext_006734B0.
+// @field this +0x04 void* field_0x04
+// @field this +0x08 void* field_0x08
+// @field this +0x0C void* field_0x0C
+// @field this +0x14 void* field_0x14
+// @field this +0x18 void* field_0x18
+// @field this +0x1C void* field_0x1C
+// @field this +0x24 void* field_0x24
+// @field this +0x28 void* field_0x28
+// @field this +0x2C void* field_0x2C
+uint8_t __thiscall fn_006735D0(void* self, void* arg0, int32_t arg1, int32_t arg2) {
+    uint8_t* vec1 = reinterpret_cast<uint8_t*>(self) + 0x04;
+    void* vec1_end = *reinterpret_cast<void**>(vec1 + 0x08);
+    if (*reinterpret_cast<void**>(vec1 + 0x04) > vec1_end) {
+        mem_00925134();
+    }
+    void* vec1_begin = *reinterpret_cast<void**>(vec1 + 0x04);
+    if (vec1_begin > *reinterpret_cast<void**>(vec1 + 0x08)) {
+        mem_00925134();
+    }
+    void* tmp_iter[2] = {nullptr, nullptr};
+    ext_00660870(vec1, tmp_iter, vec1, vec1_begin, vec1, vec1_end);
+
+    uint8_t* vec2 = reinterpret_cast<uint8_t*>(self) + 0x14;
+    void* vec2_end = *reinterpret_cast<void**>(vec2 + 0x08);
+    if (*reinterpret_cast<void**>(vec2 + 0x04) > vec2_end) {
+        mem_00925134();
+    }
+    void* vec2_begin = *reinterpret_cast<void**>(vec2 + 0x04);
+    if (vec2_begin > *reinterpret_cast<void**>(vec2 + 0x08)) {
+        mem_00925134();
+    }
+    ext_00596660(vec2, tmp_iter, vec2, vec2_begin, vec2, vec2_end);
+
+    uint8_t ok = ext_00673130(self, arg0, arg1);
+    if (arg1 == 0 && arg2 > 0) {
+        uint8_t* vec3 = reinterpret_cast<uint8_t*>(self) + 0x24;
+        uint8_t* begin = *reinterpret_cast<uint8_t**>(vec3 + 0x04);
+        if (begin != nullptr) {
+            uint8_t* end = *reinterpret_cast<uint8_t**>(vec3 + 0x08);
+            if ((end - begin) / 0x50 != 0) {
+                uint8_t* cur = begin;
+                if (cur > end) {
+                    mem_00925134();
+                }
+                while (true) {
+                    uint8_t* cur_end = *reinterpret_cast<uint8_t**>(vec3 + 0x08);
+                    if (*reinterpret_cast<uint8_t**>(vec3 + 0x04) > cur_end) {
+                        mem_00925134();
+                    }
+                    if (cur == cur_end) {
+                        break;
+                    }
+                    if (cur >= cur_end) {
+                        mem_00925134();
+                    }
+                    int32_t low = *reinterpret_cast<int32_t*>(cur + 0x48);
+                    int32_t high = *reinterpret_cast<int32_t*>(cur + 0x4C);
+                    if (low < arg2 && arg2 < high) {
+                        uint8_t res = ext_006734B0(self, cur);
+                        return (res != 0 && ok != 0) ? 1 : 0;
+                    }
+                    if (cur >= cur_end) {
+                        mem_00925134();
+                    }
+                    cur += 0x50;
+                }
+            }
+        }
+    }
+    return ok;
+}
+} // namespace lift_006735D0
