@@ -7288,3 +7288,154 @@ extern void* __thiscall fn_006C3640(void* self, void* out, uint32_t index, uint8
     return out;
 }
 } // namespace lift_006C3640
+
+// [0x006C4550]
+namespace lift_006C4550 {
+// @name Node::updateTransformHierarchy
+// @class Node
+// @summary Computes the local-to-world transform matrix for node slot `index` and recursively updates child nodes.
+// @field Node +0xF0 uint8_t* field_0xF0
+
+extern void* __fastcall ext_00714570(void* self);
+extern void __cdecl ext_006C4A90(void* mat);
+extern void __fastcall ext_006D2370(void* vec);
+extern int32_t __fastcall ext_006C2860(void* self, int edx_unused, uint32_t recursive);
+extern void* __fastcall ext_006C2720(void* self);
+extern void* __fastcall ext_006C35D0(void* self, int edx_unused, uint32_t index, uint8_t force);
+extern void __cdecl ext_006C3F10(void* dst, const void* src);
+extern double* __fastcall ext_006C3250(void* self, int edx_unused, void* out);
+extern double* __fastcall ext_006C3470(void* self, int edx_unused, int32_t idx);
+extern void __fastcall ext_007873F0(void* dst, int edx_unused, const void* src);
+extern double* __fastcall ext_006C3590(void* self, int edx_unused, int32_t idx);
+extern void __cdecl ext_006C4340(void* out, double angleX, double angleY, double angleZ);
+extern void __cdecl ext_006C4B00(void* out, const void* in);
+extern void __cdecl ext_006C4A30(double* out, const double* mat, const double* vec);
+extern void __cdecl ext_006D80A0(void);
+extern double* __fastcall ext_006C3450(void* self, int edx_unused, int32_t idx);
+extern double* __fastcall ext_006C3500(void* self, int edx_unused, int32_t idx);
+extern double* __fastcall ext_006C32C0(void* self, int edx_unused, void* out);
+extern double* __fastcall ext_006C3330(void* self, int edx_unused, void* out);
+extern void __cdecl ext_006C3FB0(double* out, const double* a, const double* b);
+extern void* __fastcall ext_006C28D0(void* self, int edx_unused, int32_t childIdx, int32_t slotIdx);
+extern void __fastcall ext_006C4550(void* self, int edx_unused, int32_t index);
+
+extern void __fastcall fn_006C4550(void* self, int edx_unused, int32_t index) {
+    (void)edx_unused;
+
+    uint8_t parentData[0x80];
+    ext_00714570(parentData);
+
+    double mat0[16];
+    double mat1[16];
+    double mat2[16];
+    double mat3[16];
+    double mat4[16];
+    ext_006C4A90(mat0);
+    ext_006C4A90(mat1);
+    ext_006C4A90(mat2);
+    ext_006C4A90(mat3);
+    ext_006C4A90(mat4);
+
+    uint8_t vec0[0x20];
+    uint8_t vec1[0x20];
+    uint8_t vec2[0x20];
+    ext_006D2370(vec0);
+    ext_006D2370(vec1);
+    ext_006D2370(vec2);
+
+    int32_t childCount = ext_006C2860(self, 0, 0);
+    uint8_t* table = lift_field<uint8_t*>(self, 0xF0);
+    ptrdiff_t slotOffset = static_cast<ptrdiff_t>(index) * 0x1F0;
+    bool isZero = (*reinterpret_cast<uint32_t*>(table + slotOffset + 0x1F04) == 0);
+
+    if (ext_006C2720(self) != nullptr) {
+        void* parent = ext_006C2720(self);
+        void* entry = ext_006C35D0(parent, 0, static_cast<uint32_t>(index), 0);
+        ext_006C3F10(parentData, entry);
+    }
+
+    double* v0 = ext_006C3250(self, 0, vec0);
+    double pos[3] = { v0[0], v0[1], v0[2] };
+
+    if (isZero) {
+        double* a = ext_006C3470(self, 0, index);
+        pos[0] += a[0];
+        pos[1] += a[1];
+        pos[2] += a[2];
+    }
+
+    if (ext_006C2720(self) != nullptr) {
+        double vecTmp[4];
+        ext_006D2370(vecTmp);
+        double matTmp[16];
+        ext_006C4A90(matTmp);
+
+        void* parent = ext_006C2720(self);
+        uint8_t* parentTable = lift_field<uint8_t*>(parent, 0xF0);
+        if (*reinterpret_cast<uint32_t*>(parentTable + slotOffset + 0x1F04) == 0) {
+            void* p1 = ext_006C2720(self);
+            double* addr1 = ext_006C3470(p1, 0, index);
+            ext_007873F0(vecTmp, 0, addr1);
+
+            void* p2 = ext_006C2720(self);
+            double* ang = ext_006C3590(p2, 0, index);
+            ext_006C4340(matTmp, ang[0], ang[1], ang[2]);
+            ext_006C4B00(matTmp, matTmp);
+            ext_006C4A30(vecTmp, matTmp, vecTmp);
+
+            pos[0] -= vecTmp[0];
+            pos[1] -= vecTmp[1];
+            pos[2] -= vecTmp[2];
+        }
+        ext_006D80A0();
+    }
+
+    if (isZero) {
+        double* a = ext_006C3450(self, 0, index);
+        pos[0] += a[0];
+        pos[1] += a[1];
+        pos[2] += a[2];
+
+        double* ang = ext_006C3500(self, 0, index);
+        ext_006C4340(mat1, ang[0], ang[1], ang[2]);
+    }
+
+    double* ang1 = ext_006C32C0(self, 0, vec1);
+    ext_006C4340(mat2, ang1[0], ang1[1], ang1[2]);
+
+    if (isZero) {
+        double* ang2 = ext_006C3590(self, 0, index);
+        ext_006C4340(mat3, ang2[0], ang2[1], ang2[2]);
+    }
+
+    double* scale = ext_006C3330(self, 0, vec2);
+    mat4[0] = scale[0];
+    mat4[5] = scale[1];
+    mat4[10] = scale[2];
+
+    mat0[12] = pos[0];
+    mat0[13] = pos[1];
+    mat0[14] = pos[2];
+
+    ext_006C3FB0(mat0, mat0, mat1);
+    ext_006C3FB0(mat0, mat0, mat2);
+    ext_006C3FB0(mat0, mat0, mat3);
+    ext_006C3FB0(mat0, mat0, mat4);
+
+    double* outMat = reinterpret_cast<double*>(table + slotOffset + 0x1E80);
+    double* parentMat = reinterpret_cast<double*>(parentData + 0x30);
+    ext_006C3FB0(outMat, parentMat, mat0);
+
+    table[static_cast<ptrdiff_t>(index + 0x10) * 0x1F0] = 1;
+
+    for (int32_t i = 0; i < childCount; ++i) {
+        void* child = ext_006C28D0(self, 0, i, index);
+        ext_006C4550(child, 0, index);
+    }
+
+    ext_006D80A0();
+    ext_006D80A0();
+    ext_006D80A0();
+    ext_006D80A0();
+}
+} // namespace lift_006C4550
