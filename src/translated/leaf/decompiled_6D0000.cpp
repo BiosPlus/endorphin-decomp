@@ -10878,3 +10878,61 @@ extern void __fastcall fn_006DEBA0(void* self, int edx_unused, int32_t mode, int
     lift_field<int32_t>(self, 0x54) = mode;
 }
 } // namespace lift_006DEBA0
+
+// [0x006DC6A0]
+namespace lift_006DC6A0 {
+// @name Unknown::findOrCreateItem_006DC6A0
+// @class Unknown
+// @summary Searches the item array for a matching name; if found, notifies field_0xEC and returns null, otherwise allocates/constructs a new item, inserts it, and returns it.
+// @field Unknown +0x00 void** vtable
+// @field Unknown +0xB8 int32_t count
+// @field Unknown +0xC8 void** items
+// @field Unknown +0xEC void* field_0xEC
+
+
+extern const char* __thiscall ext_006C9330(void* self);
+extern void* __thiscall ext_006DC460(void* self);
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_006C91E0(void* self, void* obj);
+extern void* __thiscall ext_006E7410(void* self, uint32_t arg1, uint32_t arg2);
+extern void* __thiscall ext_006C9320(void* self, const char* name);
+extern void* __thiscall ext_006C9170(void* self, const char* name);
+extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+
+extern void* __thiscall fn_006DC6A0(void* self, const char* name) {
+    int32_t count = lift_field<int32_t>(self, 0xB8);
+    if (count > 0) {
+        void** items = lift_field<void**>(self, 0xC8);
+        for (int32_t i = 0; i < count; ++i) {
+            const char* item_name = ext_006C9330(items[i]);
+            if (std::strcmp(item_name, name) == 0) {
+                ext_006E7410(lift_field<void*>(self, 0xEC), 0, 0x00AA9428u);
+                return nullptr;
+            }
+        }
+    }
+
+    void* existing = ext_006DC460(self);
+    void* new_obj = nullptr;
+    if (existing != nullptr) {
+        void* mem = ext_006A5C62(0xA8);
+        if (mem != nullptr) {
+            new_obj = ext_006C91E0(mem, existing);
+        }
+        ext_006C9320(new_obj, name);
+    } else {
+        void* mem = ext_006A5C62(0xA8);
+        if (mem != nullptr) {
+            new_obj = ext_006C9170(mem, name);
+        }
+        using VFunc = void(__thiscall*)(void*, void*);
+        void** vtable = lift_field<void**>(self, 0x00);
+        reinterpret_cast<VFunc>(vtable[0x34 / 4])(self, new_obj);
+    }
+
+    void* array_ptr = static_cast<uint8_t*>(self) + 0xB8;
+    int32_t insert_idx = lift_field<int32_t>(self, 0xB8);
+    ext_006D2170(array_ptr, insert_idx, &new_obj);
+    return new_obj;
+}
+} // namespace lift_006DC6A0
