@@ -10,9 +10,13 @@ namespace lifted_layout {
 struct DeflateState_Fields {
     // +0x0   void*                    strm  (evidence: 0x007C2160, 0x007C22B0, 0x007C2450, 0x007C2A00)
     // +0x8   uint8_t*                 pending_buf  (evidence: 0x007C3F60)
-    // +0xC   uint32_t                 pending_buf_size  (evidence: 0x007C2160)
-    // +0x14  uint32_t                 pending  (evidence: 0x007C3F60)
-    // +0x1C  uint8_t                  data_type  (evidence: 0x007C3F60)
+    // +0xC   uint8_t*                 out_cursor  (evidence: 0x007C1F90) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint32_t                 pending_buf_size  (evidence: 0x007C2160) // CONFLICT: multiple definitions at +0xC
+    // +0x10  uint32_t                 count  (evidence: 0x007C1F90)
+    // +0x14  uint32_t                 pending  (evidence: 0x007C3F60) // CONFLICT: multiple definitions at +0x14
+    // +0x14  uint32_t                 transferred  (evidence: 0x007C1F90) // CONFLICT: multiple definitions at +0x14
+    // +0x1C  uint8_t                  data_type  (evidence: 0x007C3F60) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  SrcStream*               src  (evidence: 0x007C1F90) // CONFLICT: multiple definitions at +0x1C
     // +0x24  uint32_t                 w_size  (evidence: 0x007C2160, 0x007C22B0, 0x007C2450, 0x007C2A00)
     // +0x2C  uint32_t                 w_mask  (evidence: 0x007C2450, 0x007C2A00)
     // +0x30  uint8_t                  field_0x30  (evidence: 0x007BD870) // CONFLICT: multiple definitions at +0x30
@@ -42,11 +46,15 @@ struct DeflateState_Fields {
     // +0x80  int32_t                  strategy  (evidence: 0x007C2450, 0x007C2A00)
     // +0x8C  uint8_t                  dyn_ltree  (evidence: 0x007C3F60) // CONFLICT: multiple definitions at +0x8C
     // +0x8C  uint8_t                  dyn_ltree[]  (evidence: 0x007C46E0) // CONFLICT: multiple definitions at +0x8C
+    // +0x8C  uint16_t                 dyn_ltree_freq  (evidence: 0x007C3C40) // CONFLICT: multiple definitions at +0x8C
     // +0x8C  uint16_t[]               dyn_ltree_freq  (evidence: 0x007C2450, 0x007C2A00) // CONFLICT: multiple definitions at +0x8C
+    // +0x48C uint16_t                 dyn_ltree_end_block_freq  (evidence: 0x007C3C40)
     // +0x490 uint16_t[]               dyn_ltree_len_freq  (evidence: 0x007C2450, 0x007C2A00)
     // +0x980 uint8_t                  dyn_dtree  (evidence: 0x007C3F60) // CONFLICT: multiple definitions at +0x980
     // +0x980 uint8_t                  dyn_dtree[]  (evidence: 0x007C46E0) // CONFLICT: multiple definitions at +0x980
+    // +0x980 uint16_t                 dyn_dtree_freq  (evidence: 0x007C3C40) // CONFLICT: multiple definitions at +0x980
     // +0x980 uint16_t[]               dyn_dtree_freq  (evidence: 0x007C2450, 0x007C2A00) // CONFLICT: multiple definitions at +0x980
+    // +0xA74 uint16_t                 bl_tree_freq  (evidence: 0x007C3C40)
     // +0xA76 uint16_t                 bl_tree_len[]  (evidence: 0x007C46E0)
     // +0xB10 uint8_t                  l_desc  (evidence: 0x007C3F60)
     // +0xB14 int32_t                  l_desc_max_code  (evidence: 0x007C3F60, 0x007C46E0)
@@ -63,12 +71,13 @@ struct DeflateState_Fields {
     // +0x1450 uint8_t[]                depth  (evidence: 0x007C4150, 0x007C4370)
     // +0x1690 uint8_t*                 l_buf  (evidence: 0x007C2450, 0x007C2A00)
     // +0x1694 uint32_t                 lit_bufsize  (evidence: 0x007C2450, 0x007C2A00)
-    // +0x1698 uint32_t                 last_lit  (evidence: 0x007C2450, 0x007C2A00)
+    // +0x1698 uint32_t                 last_lit  (evidence: 0x007C2450, 0x007C2A00, 0x007C3C40)
     // +0x169C uint16_t*                d_buf  (evidence: 0x007C2450, 0x007C2A00)
     // +0x16A0 int32_t                  opt_len  (evidence: 0x007C4150, 0x007C46E0) // CONFLICT: multiple definitions at +0x16A0
-    // +0x16A0 uint32_t                 opt_len  (evidence: 0x007C3F60, 0x007C4450) // CONFLICT: multiple definitions at +0x16A0
+    // +0x16A0 uint32_t                 opt_len  (evidence: 0x007C3C40, 0x007C3F60, 0x007C4450) // CONFLICT: multiple definitions at +0x16A0
     // +0x16A4 int32_t                  static_len  (evidence: 0x007C4150) // CONFLICT: multiple definitions at +0x16A4
-    // +0x16A4 uint32_t                 static_len  (evidence: 0x007C3F60, 0x007C4450) // CONFLICT: multiple definitions at +0x16A4
+    // +0x16A4 uint32_t                 static_len  (evidence: 0x007C3C40, 0x007C3F60, 0x007C4450) // CONFLICT: multiple definitions at +0x16A4
+    // +0x16A8 uint32_t                 matches  (evidence: 0x007C3C40)
     // +0x16B0 uint16_t                 bi_buf  (evidence: 0x007C3F60)
     // +0x16B4 int32_t                  bi_valid  (evidence: 0x007C3F60)
 };
