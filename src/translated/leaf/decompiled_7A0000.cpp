@@ -5801,3 +5801,481 @@ void fn_007A0470(void** pself, uint32_t a2, uint32_t a3, uint32_t a4,
     }
 }
 } // namespace lift_007A0470
+
+// [0x007AF940]
+namespace lift_007AF940 {
+// @name TIFFReadDirectory
+// @summary Reads and validates a TIFF directory from the stream or in-memory buffer and populates the TIFF context fields.
+// @field TiffContext +0x00 uint32_t namePtr
+// @field TiffContext +0x0c uint32_t flags
+// @field TiffContext +0x10 uint32_t diroff
+// @field TiffContext +0x14 uint32_t nextdiroff
+// @field TiffContext +0x18 uint32_t fieldSetBitmask[4]
+// @field TiffContext +0x24 uint32_t imageWidth
+// @field TiffContext +0x2c uint32_t imageDepth
+// @field TiffContext +0x30 uint32_t tileWidth
+// @field TiffContext +0x34 uint32_t tileLength
+// @field TiffContext +0x38 uint32_t tileDepth
+// @field TiffContext +0x40 uint16_t bitsPerSample
+// @field TiffContext +0x44 uint16_t compression
+// @field TiffContext +0x46 uint16_t photometric
+// @field TiffContext +0x4e uint16_t samplesPerPixel
+// @field TiffContext +0x50 uint32_t rowsPerStrip
+// @field TiffContext +0x56 uint16_t maxSampleValue
+// @field TiffContext +0x72 uint16_t planarConfig
+// @field TiffContext +0xc8 uint32_t stripsPerImage
+// @field TiffContext +0xcc uint32_t nStrips
+// @field TiffContext +0xd0 uint32_t* stripOffsets
+// @field TiffContext +0xd4 uint32_t* stripByteCounts
+// @field TiffContext +0x150 uint16_t headerMagic
+// @field TiffContext +0x15c uint32_t* typeShiftTable
+// @field TiffContext +0x160 uint32_t* typeMaskTable
+// @field TiffContext +0x164 uint32_t rawdata
+// @field TiffContext +0x168 uint16_t curdir
+// @field TiffContext +0x16c uint32_t curstrip
+// @field TiffContext +0x180 uint32_t row
+// @field TiffContext +0x184 uint32_t col
+// @field TiffContext +0x188 uint32_t scanlineSize
+// @field TiffContext +0x1c0 void* cleanupFunc
+// @field TiffContext +0x1d0 uint32_t tileSize
+// @field TiffContext +0x1e8 uint8_t* memBase
+// @field TiffContext +0x1ec uint32_t memSize
+// @field TiffContext +0x1f8 uint32_t clientData
+// @field TiffContext +0x1fc void* readProc
+// @field TiffContext +0x204 void* seekProc
+// @field TiffContext +0x20c void* sizeProc
+// @field TiffContext +0x214 uint32_t* fieldInfoTable
+// @field TiffContext +0x218 int32_t fieldInfoCount
+
+
+void ext_0079B140(uint32_t a1, uint32_t a2);
+void ext_007AEFD0(void* p);
+uint32_t ext_007B04C0(void* ctx, uint32_t size, uint32_t arg3);
+void ext_0079B010(void* dst, const void* src, uint32_t count);
+void ext_007AEFF0(void* ptr);
+void ext_00799150(void* self);
+uint32_t ext_007994D0(void* self);
+uint32_t ext_00798FF0(void* ctx, uint32_t tag, ...);
+void ext_007AF010(void* buffer, uint32_t count);
+void ext_007AF040(void* data, uint32_t count);
+uint32_t ext_007B0A40(void* ctx, void* entry);
+int32_t ext_0079ABF0(int32_t op, uint32_t value);
+void ext_007AF620(uint32_t a1, uint32_t a2, ...);
+uint32_t ext_007B06A0(void* a1, void* a2, uint32_t a3);
+uint32_t ext_007B1130(void* a1, void* a2, uint32_t* out);
+void ext_007B1660(void* ctx, void* entry);
+uint32_t ext_00798710(void* self);
+uint32_t ext_007AF180(void* self);
+uint32_t ext_007B06F0(void* ctx, void* entry, void* buf);
+uint32_t ext_0079AF50(uint32_t hMem);
+uint32_t ext_007B1590(void* a1, void* a2, uint32_t a3, void* out);
+uint32_t ext_007B1200(void* a1, void* a2, double* out);
+uint32_t ext_007B16E0(void* ctx, void* entry);
+uint32_t ext_007B0840(void* ctx, void* entry);
+void ext_007B0680(void* self, uint32_t a2);
+uint32_t ext_007AF5E0(void* a1, uint32_t a2);
+void ext_007B0500(void* self, void* dir, uint32_t tagCount);
+void ext_007B17C0(void* self);
+uint32_t ext_007AF2F0(const void* self);
+uint32_t ext_00798840(void* self);
+
+static inline uint32_t tiff_extract_short_or_long(uint8_t* ctx, uint8_t* entry) {
+    uint16_t type = *reinterpret_cast<uint16_t*>(entry + 0x02);
+    uint32_t val = *reinterpret_cast<uint32_t*>(entry + 0x08);
+    uint32_t* masks = *reinterpret_cast<uint32_t**>(ctx + 0x160);
+    if (*reinterpret_cast<uint16_t*>(ctx + 0x150) == 0x4D4D) {
+        uint32_t* shifts = *reinterpret_cast<uint32_t**>(ctx + 0x15c);
+        return (val >> (shifts[type] & 0x1F)) & masks[type];
+    }
+    return masks[type] & val;
+}
+
+uint32_t __cdecl fn_007AF940(void* ctx) {
+    uint8_t* esi = static_cast<uint8_t*>(ctx);
+    uint32_t dir_unsorted = 0;
+    uint32_t nextdiroff = *reinterpret_cast<uint32_t*>(esi + 0x14);
+    *reinterpret_cast<uint32_t*>(esi + 0x10) = nextdiroff;
+    if (nextdiroff == 0) {
+        return 0;
+    }
+
+    typedef void(__cdecl* CleanupFn)(void*);
+    CleanupFn cleanup = *reinterpret_cast<CleanupFn*>(esi + 0x1c0);
+    cleanup(esi);
+
+    (*reinterpret_cast<uint16_t*>(esi + 0x168))++;
+    uint32_t next_off = 0;
+    uint16_t dircount = 0;
+    uint32_t dir_buf_addr = 0;
+
+    uint32_t flags = *reinterpret_cast<uint32_t*>(esi + 0x0c);
+    if ((flags & 0x800) == 0) {
+        typedef uint32_t(__cdecl* SeekFn)(uint32_t, uint32_t, uint32_t);
+        typedef uint32_t(__cdecl* ReadFn)(uint32_t, void*, uint32_t);
+        SeekFn seek_fn = *reinterpret_cast<SeekFn*>(esi + 0x204);
+        ReadFn read_fn = *reinterpret_cast<ReadFn*>(esi + 0x1fc);
+        uint32_t client = *reinterpret_cast<uint32_t*>(esi + 0x1f8);
+        uint32_t diroff = *reinterpret_cast<uint32_t*>(esi + 0x10);
+        if (seek_fn(client, diroff, 0) != *reinterpret_cast<uint32_t*>(esi + 0x10)) {
+            ext_0079B140(*reinterpret_cast<uint32_t*>(esi), 0x00AB13B4u);
+            return 0;
+        }
+        if (read_fn(*reinterpret_cast<uint32_t*>(esi + 0x1f8), &dircount, 2) != 2) {
+            ext_0079B140(*reinterpret_cast<uint32_t*>(esi), 0x00AB135Cu);
+            return 0;
+        }
+        if ((*reinterpret_cast<uint8_t*>(esi + 0x0c) & 0x80) != 0) {
+            ext_007AEFD0(&dircount);
+        }
+        uint32_t dir_bytes = static_cast<uint32_t>(dircount) * 12u;
+        dir_buf_addr = ext_007B04C0(esi, dir_bytes, 0x00AB139Cu);
+        if (dir_buf_addr == 0) {
+            return 0;
+        }
+        uint32_t req_bytes = static_cast<uint32_t>(dircount) * 12u;
+        if (read_fn(*reinterpret_cast<uint32_t*>(esi + 0x1f8), reinterpret_cast<void*>(static_cast<uintptr_t>(dir_buf_addr)), req_bytes) != req_bytes) {
+            ext_0079B140(*reinterpret_cast<uint32_t*>(esi), 0x00AB1380u);
+            ext_0079AF50(dir_buf_addr);
+            return 0;
+        }
+        read_fn(*reinterpret_cast<uint32_t*>(esi + 0x1f8), &next_off, 4);
+    } else {
+        uint32_t diroff = *reinterpret_cast<uint32_t*>(esi + 0x10);
+        uint32_t mem_size = *reinterpret_cast<uint32_t*>(esi + 0x1ec);
+        uint32_t pos = diroff + 2;
+        if (pos > mem_size) {
+            ext_0079B140(*reinterpret_cast<uint32_t*>(esi), 0x00AB135Cu);
+            return 0;
+        }
+        uint8_t* mem_base = *reinterpret_cast<uint8_t**>(esi + 0x1e8);
+        ext_0079B010(&dircount, mem_base + diroff, 2);
+        if ((*reinterpret_cast<uint8_t*>(esi + 0x0c) & 0x80) != 0) {
+            ext_007AEFD0(&dircount);
+        }
+        uint32_t dir_bytes = static_cast<uint32_t>(dircount) * 12u;
+        dir_buf_addr = ext_007B04C0(esi, dir_bytes, 0x00AB139Cu);
+        if (dir_buf_addr == 0) {
+            return 0;
+        }
+        uint32_t req_bytes = static_cast<uint32_t>(dircount) * 12u;
+        if (pos + req_bytes > *reinterpret_cast<uint32_t*>(esi + 0x1ec)) {
+            ext_0079B140(*reinterpret_cast<uint32_t*>(esi), 0x00AB1380u);
+            ext_0079AF50(dir_buf_addr);
+            return 0;
+        }
+        ext_0079B010(reinterpret_cast<void*>(static_cast<uintptr_t>(dir_buf_addr)), *reinterpret_cast<uint8_t**>(esi + 0x1e8) + pos, req_bytes);
+        pos += req_bytes;
+        if (pos + 4 <= *reinterpret_cast<uint32_t*>(esi + 0x1ec)) {
+            ext_0079B010(&next_off, *reinterpret_cast<uint8_t**>(esi + 0x1e8) + pos, 4);
+        }
+    }
+
+    if ((*reinterpret_cast<uint8_t*>(esi + 0x0c) & 0x80) != 0) {
+        ext_007AEFF0(&next_off);
+    }
+    *reinterpret_cast<uint32_t*>(esi + 0x14) = next_off;
+    *reinterpret_cast<uint32_t*>(esi + 0x0c) &= ~0x40u;
+
+    ext_00799150(esi);
+    ext_007994D0(esi);
+    ext_00798FF0(esi, 0x11C, 1);
+
+    uint8_t* dir_entries = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(dir_buf_addr));
+    int32_t count = static_cast<int32_t>(dircount);
+    uint8_t* dp = dir_entries;
+    for (int32_t i = count; i > 0; --i, dp += 12) {
+        if ((*reinterpret_cast<uint8_t*>(esi + 0x0c) & 0x80) != 0) {
+            ext_007AF010(dp, 2);
+            ext_007AF040(dp + 4, 2);
+        }
+        if (*reinterpret_cast<uint16_t*>(dp) == 0x115) {
+            if (ext_007B0A40(esi, dp) == 0) {
+                ext_0079AF50(dir_buf_addr);
+                return 0;
+            }
+            *reinterpret_cast<uint16_t*>(dp) = 0;
+        }
+    }
+
+    int32_t fip_idx = 0;
+    dp = dir_entries;
+    for (int32_t n = static_cast<int32_t>(dircount); n > 0; --n, dp += 12) {
+        uint16_t tag = *reinterpret_cast<uint16_t*>(dp);
+        if (ext_0079ABF0(1, tag) != 0) {
+            *reinterpret_cast<uint16_t*>(dp) = 0;
+        }
+        tag = *reinterpret_cast<uint16_t*>(dp);
+        if (tag == 0) {
+            continue;
+        }
+
+        uint32_t** field_table = *reinterpret_cast<uint32_t***>(esi + 0x214);
+        if (static_cast<uint32_t>(tag) < *field_table[fip_idx]) {
+            if (dir_unsorted == 0) {
+                ext_007AF620(*reinterpret_cast<uint32_t*>(esi), 0x00AB131Cu);
+                dir_unsorted = 1;
+            }
+            fip_idx = 0;
+        }
+
+        int32_t field_count = *reinterpret_cast<int32_t*>(esi + 0x218);
+        field_table = *reinterpret_cast<uint32_t***>(esi + 0x214);
+        while (fip_idx < field_count && *field_table[fip_idx] < static_cast<uint32_t>(tag)) {
+            ++fip_idx;
+        }
+
+        if (fip_idx == field_count || *field_table[fip_idx] != static_cast<uint32_t>(tag)) {
+            ext_007AF620(*reinterpret_cast<uint32_t*>(esi), 0x00AB12C4u, static_cast<uint32_t>(tag), static_cast<uint32_t>(tag));
+            *reinterpret_cast<uint16_t*>(dp) = 0;
+            fip_idx = 0;
+            continue;
+        }
+
+        uint8_t* fip = reinterpret_cast<uint8_t*>(field_table[fip_idx]);
+        if (*reinterpret_cast<uint16_t*>(fip + 0x0c) == 0) {
+            *reinterpret_cast<uint16_t*>(dp) = 0;
+            continue;
+        }
+
+        uint16_t dp_type = *reinterpret_cast<uint16_t*>(dp + 0x02);
+        while (dp_type != *reinterpret_cast<uint16_t*>(fip + 0x08) && *reinterpret_cast<uint32_t*>(fip + 0x08) != 0) {
+            fip += 0x14;
+            ++fip_idx;
+            if (fip_idx == field_count || *reinterpret_cast<uint32_t*>(fip) != static_cast<uint32_t>(tag)) {
+                uint32_t name_ptr = *reinterpret_cast<uint32_t*>(fip - 0x04);
+                ext_007AF620(*reinterpret_cast<uint32_t*>(esi), 0x00AB12F0u, static_cast<uint32_t>(dp_type), name_ptr);
+                *reinterpret_cast<uint16_t*>(dp) = 0;
+                goto next_first_pass;
+            }
+        }
+
+        {
+            int16_t expected_count = *reinterpret_cast<int16_t*>(fip + 0x04);
+            if (expected_count != -1) {
+                int32_t check_count = (expected_count == -2) ? static_cast<int32_t>(*reinterpret_cast<uint16_t*>(esi + 0x4e)) : static_cast<int32_t>(expected_count);
+                if (ext_007B06A0(esi, dp, static_cast<uint32_t>(check_count)) == 0) {
+                    *reinterpret_cast<uint16_t*>(dp) = 0;
+                    continue;
+                }
+            }
+        }
+
+        if (tag == 0x102 || tag == 0x103) {
+            if (*reinterpret_cast<uint32_t*>(dp + 0x04) == 1) {
+                uint32_t val = tiff_extract_short_or_long(esi, dp);
+                if (ext_00798FF0(esi, static_cast<uint32_t>(tag), val) == 0) {
+                    ext_0079AF50(dir_buf_addr);
+                    return 0;
+                }
+            } else {
+                uint32_t val = 0;
+                if (ext_007B1130(esi, dp, &val) == 0) {
+                    ext_0079AF50(dir_buf_addr);
+                    return 0;
+                }
+                if (ext_00798FF0(esi, static_cast<uint32_t>(tag), val) == 0) {
+                    ext_0079AF50(dir_buf_addr);
+                    return 0;
+                }
+                *reinterpret_cast<uint16_t*>(dp) = 0;
+            }
+        } else if (tag == 0x11C || tag == 0x80E5 || tag == 0x80E6) {
+            if (ext_007B0A40(esi, dp) == 0) {
+                ext_0079AF50(dir_buf_addr);
+                return 0;
+            }
+            *reinterpret_cast<uint16_t*>(dp) = 0;
+        } else if (tag >= 0x142 && tag <= 0x145) {
+            uint16_t bit = *reinterpret_cast<uint16_t*>(fip + 0x0c);
+            *reinterpret_cast<uint32_t*>(esi + 0x18 + (bit >> 5) * 4) |= (1u << (bit & 0x1F));
+        } else if (tag == 0x152) {
+            ext_007B1660(esi, dp);
+            *reinterpret_cast<uint16_t*>(dp) = 0;
+        }
+
+    next_first_pass:;
+    }
+
+    uint32_t bitmask0 = *reinterpret_cast<uint32_t*>(esi + 0x18);
+    if ((bitmask0 & 0x2) == 0) {
+        ext_007B0680(esi, 0x00AB1058u);
+        ext_0079AF50(dir_buf_addr);
+        return 0;
+    }
+    if ((bitmask0 & 0x100000) == 0) {
+        ext_007B0680(esi, 0x00AB0F34u);
+        ext_0079AF50(dir_buf_addr);
+        return 0;
+    }
+
+    if ((bitmask0 & 0x4) == 0) {
+        *reinterpret_cast<uint32_t*>(esi + 0xcc) = ext_00798710(esi);
+        *reinterpret_cast<uint32_t*>(esi + 0x30) = *reinterpret_cast<uint32_t*>(esi + 0x24);
+        *reinterpret_cast<uint32_t*>(esi + 0x34) = *reinterpret_cast<uint32_t*>(esi + 0x50);
+        *reinterpret_cast<uint32_t*>(esi + 0x38) = *reinterpret_cast<uint32_t*>(esi + 0x2c);
+        *reinterpret_cast<uint32_t*>(esi + 0x0c) &= ~0x400u;
+    } else {
+        *reinterpret_cast<uint32_t*>(esi + 0xcc) = ext_007AF180(esi);
+        *reinterpret_cast<uint32_t*>(esi + 0x0c) |= 0x400u;
+    }
+
+    uint32_t nstrips = *reinterpret_cast<uint32_t*>(esi + 0xcc);
+    *reinterpret_cast<uint32_t*>(esi + 0xc8) = nstrips;
+    if (*reinterpret_cast<uint16_t*>(esi + 0x72) == 2) {
+        *reinterpret_cast<uint32_t*>(esi + 0xc8) = nstrips / static_cast<uint32_t>(*reinterpret_cast<uint16_t*>(esi + 0x4e));
+    }
+
+    if ((*reinterpret_cast<uint32_t*>(esi + 0x18) & 0x2000000) == 0) {
+        uint32_t msg = ((*reinterpret_cast<uint32_t*>(esi + 0x0c) & 0x400) != 0) ? 0x00AB0DF4u : 0x00AB0FB0u;
+        ext_007B0680(esi, msg);
+        ext_0079AF50(dir_buf_addr);
+        return 0;
+    }
+
+    dp = dir_entries;
+    for (int32_t n = static_cast<int32_t>(dircount); n > 0; --n, dp += 12) {
+        uint16_t tag = *reinterpret_cast<uint16_t*>(dp);
+        if (tag == 0) {
+            continue;
+        }
+        if (tag == 0xFF) {
+            uint32_t val = tiff_extract_short_or_long(esi, dp);
+            if (val == 2) {
+                ext_00798FF0(esi, 0xFE, 1);
+            } else if (val == 3) {
+                ext_00798FF0(esi, 0xFE, 2);
+            }
+        } else if (tag == 0x102 || tag == 0x103 || tag == 0x11C || tag == 0x152) {
+            // Handled in first pass
+        } else if (tag == 0x140) {
+            uint32_t ncolors = 1u << (*reinterpret_cast<uint8_t*>(esi + 0x40) & 0x1F);
+            if (tag == 0x140 || *reinterpret_cast<uint32_t*>(dp + 0x04) != ncolors) {
+                if (ext_007B06A0(esi, dp, ncolors * 3u) == 0) {
+                    continue;
+                }
+            }
+            uint32_t cmap_addr = ext_007B04C0(esi, *reinterpret_cast<uint32_t*>(dp + 0x04) * 2u, 0x00AB12A4u);
+            if (cmap_addr == 0) {
+                continue;
+            }
+            uint8_t* cmap = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(cmap_addr));
+            if (ext_007B06F0(esi, dp, cmap) != 0) {
+                uint32_t half = ncolors * 2u;
+                if (*reinterpret_cast<uint32_t*>(dp + 0x04) == (1u << (*reinterpret_cast<uint8_t*>(esi + 0x40) & 0x1F))) {
+                    half = 0;
+                }
+                ext_00798FF0(esi, static_cast<uint32_t>(tag), cmap, cmap + half, cmap + half * 2u);
+            }
+            ext_0079AF50(cmap_addr);
+        } else if (tag == 0x111 || tag == 0x144) {
+            if (ext_007B1590(esi, dp, *reinterpret_cast<uint32_t*>(esi + 0xcc), esi + 0xd0) == 0) {
+                ext_0079AF50(dir_buf_addr);
+                return 0;
+            }
+        } else if (tag == 0x117 || tag == 0x145) {
+            if (ext_007B1590(esi, dp, *reinterpret_cast<uint32_t*>(esi + 0xcc), esi + 0xd4) == 0) {
+                ext_0079AF50(dir_buf_addr);
+                return 0;
+            }
+        } else if (tag == 0x154 || tag == 0x155) {
+            double dval = 0.0;
+            if (ext_007B1200(esi, dp, &dval) == 0) {
+                ext_0079AF50(dir_buf_addr);
+                return 0;
+            }
+            uint32_t* dwords = reinterpret_cast<uint32_t*>(&dval);
+            if (ext_00798FF0(esi, static_cast<uint32_t>(tag), dwords[0], dwords[1]) == 0) {
+                ext_0079AF50(dir_buf_addr);
+                return 0;
+            }
+        } else if (tag == 0x212) {
+            ext_007B0840(esi, dp);
+        } else if (tag == 0x214) {
+            ext_007B16E0(esi, dp);
+        } else if (tag == 0x80E5) {
+            uint32_t val = 0;
+            if (ext_007B1130(esi, dp, &val) == 0) {
+                ext_0079AF50(dir_buf_addr);
+                return 0;
+            }
+            if (ext_00798FF0(esi, static_cast<uint32_t>(tag), val) == 0) {
+                ext_0079AF50(dir_buf_addr);
+                return 0;
+            }
+        } else {
+            ext_007B0A40(esi, dp);
+        }
+    }
+
+    if (*reinterpret_cast<uint16_t*>(esi + 0x46) == 3 && (*reinterpret_cast<uint32_t*>(esi + 0x18) & 0x4000000) == 0) {
+        ext_007B0680(esi, 0x00AB1298u);
+        ext_0079AF50(dir_buf_addr);
+        return 0;
+    }
+
+    if ((*reinterpret_cast<uint32_t*>(esi + 0x18) & 0x1000000) == 0) {
+        uint16_t pc = *reinterpret_cast<uint16_t*>(esi + 0x72);
+        if ((pc == 1 && *reinterpret_cast<uint32_t*>(esi + 0xcc) > 1) ||
+            (pc == 2 && *reinterpret_cast<uint32_t*>(esi + 0xcc) != static_cast<uint32_t>(*reinterpret_cast<uint16_t*>(esi + 0x4e)))) {
+            ext_007B0680(esi, 0x00AB0F80u);
+            ext_0079AF50(dir_buf_addr);
+            return 0;
+        }
+        uint32_t entry_addr = ext_007AF5E0(esi, 0x117);
+        uint32_t field_name = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(entry_addr) + 0x10);
+        ext_007AF620(*reinterpret_cast<uint32_t*>(esi), 0x00AB124Cu, field_name);
+        ext_007B0500(esi, dir_entries, static_cast<uint32_t>(dircount));
+    } else {
+        if (*reinterpret_cast<uint32_t*>(esi + 0xcc) == 1) {
+            uint32_t* bytecounts = *reinterpret_cast<uint32_t**>(esi + 0xd4);
+            uint32_t* offsets = *reinterpret_cast<uint32_t**>(esi + 0xd0);
+            bool need_fix = false;
+            if (bytecounts[0] == 0) {
+                if (offsets[0] != 0) {
+                    need_fix = true;
+                }
+            }
+            if (!need_fix && *reinterpret_cast<uint16_t*>(esi + 0x44) == 1) {
+                typedef uint32_t(__cdecl* SizeFn)(uint32_t);
+                SizeFn size_fn = *reinterpret_cast<SizeFn*>(esi + 0x20c);
+                uint32_t fsize = size_fn(*reinterpret_cast<uint32_t*>(esi + 0x1f8));
+                if (bytecounts[0] > fsize - offsets[0]) {
+                    need_fix = true;
+                }
+            }
+            if (need_fix) {
+                uint32_t entry_addr = ext_007AF5E0(esi, 0x117);
+                uint32_t field_name = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(entry_addr) + 0x10);
+                ext_007AF620(*reinterpret_cast<uint32_t*>(esi), 0x00AB1210u, field_name);
+                ext_007B0500(esi, dir_entries, static_cast<uint32_t>(dircount));
+            }
+        }
+    }
+
+    ext_0079AF50(dir_buf_addr);
+
+    if ((*reinterpret_cast<uint32_t*>(esi + 0x18) & 0x80000) == 0) {
+        uint32_t max_val = (1u << (*reinterpret_cast<uint8_t*>(esi + 0x40) & 0x1F)) - 1u;
+        *reinterpret_cast<uint16_t*>(esi + 0x56) = static_cast<uint16_t>(max_val);
+    }
+
+    if ((*reinterpret_cast<uint8_t*>(esi + 0x18) & 0x80) == 0) {
+        ext_00798FF0(esi, 0x103, 1);
+    }
+
+    if (*reinterpret_cast<uint32_t*>(esi + 0xcc) == 1 &&
+        *reinterpret_cast<uint16_t*>(esi + 0x44) == 1 &&
+        (*reinterpret_cast<uint32_t*>(esi + 0x0c) & 0x8400) == 0x8000) {
+        ext_007B17C0(esi);
+    }
+
+    *reinterpret_cast<uint32_t*>(esi + 0x164) = 0xFFFFFFFFu;
+    *reinterpret_cast<uint32_t*>(esi + 0x16c) = 0xFFFFFFFFu;
+    *reinterpret_cast<uint32_t*>(esi + 0x180) = 0xFFFFFFFFu;
+    *reinterpret_cast<uint32_t*>(esi + 0x184) = 0xFFFFFFFFu;
+    *reinterpret_cast<uint32_t*>(esi + 0x188) = ext_007AF2F0(esi);
+    *reinterpret_cast<uint32_t*>(esi + 0x1d0) = ext_00798840(esi);
+
+    return 1;
+}
+} // namespace lift_007AF940

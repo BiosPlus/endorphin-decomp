@@ -10,44 +10,79 @@ namespace lifted_layout {
 struct TiffContext_Fields {
     // +0x0   uint32_t                 field_0x00  (evidence: 0x007B06F0, 0x007BAA40) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 name  (evidence: 0x007B9660) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 namePtr  (evidence: 0x007AF940) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 tif_name  (evidence: 0x007BD7D0) // CONFLICT: multiple definitions at +0x0
     // +0x8   uint32_t                 mode  (evidence: 0x007B9660)
-    // +0xC   uint32_t                 flags  (evidence: 0x007B9660) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint32_t                 flags  (evidence: 0x007AF940, 0x007B9660) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint8_t                  flags  (evidence: 0x007B06F0, 0x007BAA40) // CONFLICT: multiple definitions at +0xC
     // +0xD   uint8_t                  flagsHi  (evidence: 0x007B06F0)
-    // +0x10  uint32_t                 diroff  (evidence: 0x007B9660)
-    // +0x14  uint32_t                 nextdiroff  (evidence: 0x007B9660)
-    // +0x18  uint32_t[3]              field_set  (evidence: 0x007B9660)
+    // +0x10  uint32_t                 diroff  (evidence: 0x007AF940, 0x007B9660)
+    // +0x14  uint32_t                 nextdiroff  (evidence: 0x007AF940, 0x007B9660)
+    // +0x18  uint32_t                 fieldSetBitmask[4]  (evidence: 0x007AF940) // CONFLICT: multiple definitions at +0x18
+    // +0x18  uint32_t[3]              field_set  (evidence: 0x007B9660) // CONFLICT: multiple definitions at +0x18
+    // +0x24  uint32_t                 imageWidth  (evidence: 0x007AF940)
+    // +0x2C  uint32_t                 imageDepth  (evidence: 0x007AF940)
+    // +0x30  uint32_t                 tileWidth  (evidence: 0x007AF940)
+    // +0x34  uint32_t                 tileLength  (evidence: 0x007AF940)
+    // +0x38  uint32_t                 tileDepth  (evidence: 0x007AF940)
+    // +0x40  uint16_t                 bitsPerSample  (evidence: 0x007AF940)
+    // +0x44  uint16_t                 compression  (evidence: 0x007AF940)
+    // +0x46  uint16_t                 photometric  (evidence: 0x007AF940)
+    // +0x4E  uint16_t                 samplesPerPixel  (evidence: 0x007AF940)
+    // +0x50  uint32_t                 rowsPerStrip  (evidence: 0x007AF940)
+    // +0x56  uint16_t                 maxSampleValue  (evidence: 0x007AF940)
+    // +0x72  uint16_t                 planarConfig  (evidence: 0x007AF940)
+    // +0xC8  uint32_t                 stripsPerImage  (evidence: 0x007AF940)
+    // +0xCC  uint32_t                 nStrips  (evidence: 0x007AF940)
+    // +0xD0  uint32_t*                stripOffsets  (evidence: 0x007AF940)
+    // +0xD4  uint32_t*                stripByteCounts  (evidence: 0x007AF940)
     // +0x150 uint16_t                 byte_order  (evidence: 0x007B0A40) // CONFLICT: multiple definitions at +0x150
     // +0x150 uint16_t                 field_0x150  (evidence: 0x007B09C0) // CONFLICT: multiple definitions at +0x150
-    // +0x15C uint32_t*                shift_table  (evidence: 0x007B0A40)
-    // +0x160 uint32_t*                mask_table  (evidence: 0x007B0A40)
-    // +0x168 uint16_t                 curdir  (evidence: 0x007B9660)
+    // +0x150 uint16_t                 headerMagic  (evidence: 0x007AF940) // CONFLICT: multiple definitions at +0x150
+    // +0x15C uint32_t*                shift_table  (evidence: 0x007B0A40) // CONFLICT: multiple definitions at +0x15C
+    // +0x15C uint32_t*                typeShiftTable  (evidence: 0x007AF940) // CONFLICT: multiple definitions at +0x15C
+    // +0x160 uint32_t*                mask_table  (evidence: 0x007B0A40) // CONFLICT: multiple definitions at +0x160
+    // +0x160 uint32_t*                typeMaskTable  (evidence: 0x007AF940) // CONFLICT: multiple definitions at +0x160
+    // +0x164 uint32_t                 rawdata  (evidence: 0x007AF940)
+    // +0x168 uint16_t                 curdir  (evidence: 0x007AF940, 0x007B9660)
+    // +0x16C uint32_t                 curstrip  (evidence: 0x007AF940)
     // +0x174 uint32_t                 dataOffset  (evidence: 0x007BAA40) // CONFLICT: multiple definitions at +0x174
     // +0x174 uint32_t                 dataoff  (evidence: 0x007B9660) // CONFLICT: multiple definitions at +0x174
     // +0x178 uint16_t                 inknameslen  (evidence: 0x007B9660)
     // +0x17C uint32_t                 inknamesoff  (evidence: 0x007B9660)
+    // +0x180 uint32_t                 row  (evidence: 0x007AF940)
+    // +0x184 uint32_t                 col  (evidence: 0x007AF940)
+    // +0x188 uint32_t                 scanlineSize  (evidence: 0x007AF940)
     // +0x19C fn_ptr                   postencode  (evidence: 0x007B9660)
     // +0x1B8 fn_ptr                   prewrite  (evidence: 0x007B9660)
-    // +0x1C0 fn_ptr                   postwrite  (evidence: 0x007B9660)
+    // +0x1C0 void*                    cleanupFunc  (evidence: 0x007AF940) // CONFLICT: multiple definitions at +0x1C0
+    // +0x1C0 fn_ptr                   postwrite  (evidence: 0x007B9660) // CONFLICT: multiple definitions at +0x1C0
     // +0x1CC uint8_t*                 tif_data  (evidence: 0x007BD7D0)
+    // +0x1D0 uint32_t                 tileSize  (evidence: 0x007AF940)
     // +0x1D8 uint32_t                 rawdata  (evidence: 0x007B9660) // CONFLICT: multiple definitions at +0x1D8
     // +0x1D8 uint32_t                 tif_rawdata  (evidence: 0x007BD7D0) // CONFLICT: multiple definitions at +0x1D8
     // +0x1DC uint32_t                 rawdatasize  (evidence: 0x007B9660) // CONFLICT: multiple definitions at +0x1DC
     // +0x1DC uint32_t                 tif_rawdatasize  (evidence: 0x007BD7D0) // CONFLICT: multiple definitions at +0x1DC
     // +0x1E4 int32_t                  rawcc  (evidence: 0x007B9660) // CONFLICT: multiple definitions at +0x1E4
     // +0x1E4 uint32_t                 tif_rawcc  (evidence: 0x007BD7D0) // CONFLICT: multiple definitions at +0x1E4
-    // +0x1E8 uint32_t                 field_0x1e8  (evidence: 0x007B06F0)
-    // +0x1EC uint32_t                 field_0x1ec  (evidence: 0x007B06F0)
-    // +0x1F8 uint32_t                 clientData  (evidence: 0x007B06F0, 0x007BAA40) // CONFLICT: multiple definitions at +0x1F8
+    // +0x1E8 uint32_t                 field_0x1e8  (evidence: 0x007B06F0) // CONFLICT: multiple definitions at +0x1E8
+    // +0x1E8 uint8_t*                 memBase  (evidence: 0x007AF940) // CONFLICT: multiple definitions at +0x1E8
+    // +0x1EC uint32_t                 field_0x1ec  (evidence: 0x007B06F0) // CONFLICT: multiple definitions at +0x1EC
+    // +0x1EC uint32_t                 memSize  (evidence: 0x007AF940) // CONFLICT: multiple definitions at +0x1EC
+    // +0x1F8 uint32_t                 clientData  (evidence: 0x007AF940, 0x007B06F0, 0x007BAA40) // CONFLICT: multiple definitions at +0x1F8
     // +0x1F8 uint32_t                 clientdata  (evidence: 0x007B9660) // CONFLICT: multiple definitions at +0x1F8
-    // +0x1FC uint32_t                 field_0x1fc  (evidence: 0x007B06F0)
+    // +0x1FC uint32_t                 field_0x1fc  (evidence: 0x007B06F0) // CONFLICT: multiple definitions at +0x1FC
+    // +0x1FC void*                    readProc  (evidence: 0x007AF940) // CONFLICT: multiple definitions at +0x1FC
     // +0x200 WriteProc                writeProc  (evidence: 0x007BAA40) // CONFLICT: multiple definitions at +0x200
     // +0x200 fn_ptr                   writeproc  (evidence: 0x007B9660) // CONFLICT: multiple definitions at +0x200
     // +0x204 SeekProc                 seekProc  (evidence: 0x007BAA40) // CONFLICT: multiple definitions at +0x204
     // +0x204 uint32_t                 seekProc  (evidence: 0x007B06F0) // CONFLICT: multiple definitions at +0x204
+    // +0x204 void*                    seekProc  (evidence: 0x007AF940) // CONFLICT: multiple definitions at +0x204
     // +0x204 fn_ptr                   seekproc  (evidence: 0x007B9660) // CONFLICT: multiple definitions at +0x204
-    // +0x214 uint32_t*                fieldinfo  (evidence: 0x007B9660)
-    // +0x218 int32_t                  nfields  (evidence: 0x007B9660)
+    // +0x20C void*                    sizeProc  (evidence: 0x007AF940)
+    // +0x214 uint32_t*                fieldInfoTable  (evidence: 0x007AF940) // CONFLICT: multiple definitions at +0x214
+    // +0x214 uint32_t*                fieldinfo  (evidence: 0x007B9660) // CONFLICT: multiple definitions at +0x214
+    // +0x218 int32_t                  fieldInfoCount  (evidence: 0x007AF940) // CONFLICT: multiple definitions at +0x218
+    // +0x218 int32_t                  nfields  (evidence: 0x007B9660) // CONFLICT: multiple definitions at +0x218
 };
 } // namespace lifted_layout
