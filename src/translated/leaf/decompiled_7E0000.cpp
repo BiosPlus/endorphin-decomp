@@ -6922,3 +6922,70 @@ void fn_007ED6A0(void* pair, float dt, void* outResult) {
     }
 }
 } // namespace lift_007ED6A0
+
+// [0x007EC9F0]
+namespace lift_007EC9F0 {
+// @name testSweptCylinderSphereObbApproximation
+// @summary Approximates a swept collision test between a cylinder/capsule and a sphere using an OBB-vs-OBB SAT test with scaled half-extents and writes the resulting contact time to the output struct.
+// @field Pair +0x00 uint32_t obj0
+// @field Pair +0x04 uint32_t obj1
+// @field ContactResult +0x00 void* pair
+// @field ContactResult +0x04 float time
+
+extern uint32_t ext_007C7000(uint32_t obj);
+extern uint32_t ext_007C6FA0(uint32_t obj);
+extern float ext_007CB970(uint32_t shape);
+extern float ext_007CAFC0(uint32_t shape);
+extern uint32_t ext_007C6F70(uint32_t obj);
+extern int ext_007F88F0(
+    const float* box0,
+    uint32_t vel0,
+    uint32_t xform0,
+    const float* box1,
+    uint32_t vel1,
+    uint32_t xform1,
+    float dt,
+    float* outTime,
+    float* outScratch);
+
+extern double mem_0092C510; // 2.0
+extern double mem_0092A270; // 1.0
+
+void fn_007EC9F0(void* pair, float dt, void* outResult) {
+    lift_field<float>(outResult, 0x4) = dt;
+    lift_field<void*>(outResult, 0x0) = pair;
+
+    uint32_t obj0 = lift_field<uint32_t>(pair, 0x0);
+    uint32_t shape0 = ext_007C7000(obj0);
+
+    uint32_t obj1 = lift_field<uint32_t>(pair, 0x4);
+    uint32_t shape1 = ext_007C7000(obj1);
+
+    uint32_t xform0 = ext_007C6FA0(lift_field<uint32_t>(pair, 0x0));
+    uint32_t xform1 = ext_007C6FA0(lift_field<uint32_t>(pair, 0x4));
+
+    float r0 = ext_007CB970(shape0);
+    float h0 = ext_007CAFC0(shape0);
+
+    float sqrt2 = static_cast<float>(std::sqrt(mem_0092C510));
+    double scale = mem_0092C510 / (static_cast<double>(sqrt2) + mem_0092A270);
+    float scaledR0 = static_cast<float>(scale * static_cast<double>(r0));
+
+    float r1 = ext_007CB970(shape1);
+    float scaledR1 = static_cast<float>(static_cast<double>(r1) * scale);
+
+    uint32_t vel0 = ext_007C6F70(lift_field<uint32_t>(pair, 0x0));
+    uint32_t vel1 = ext_007C6F70(lift_field<uint32_t>(pair, 0x4));
+
+    float box0[3] = { scaledR0, scaledR0, h0 };
+    float box1[3] = { scaledR1, scaledR1, scaledR1 };
+    float contactTime = 0.0f;
+    float outScratch[3] = {};
+
+    if (ext_007F88F0(box0, vel0, xform0, box1, vel1, xform1, dt, &contactTime, outScratch)) {
+        lift_field<float>(outResult, 0x4) = contactTime;
+    } else {
+        lift_field<float>(outResult, 0x4) = dt;
+    }
+}
+} // namespace lift_007EC9F0

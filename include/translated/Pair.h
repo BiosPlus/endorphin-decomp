@@ -11,11 +11,11 @@ struct Pair_Fields {
     // +0x0   void*                    body  (evidence: 0x007F8550) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 field_0x00  (evidence: 0x0049D390, 0x004BA740, 0x006BA780, 0x006BD210) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 first  (evidence: 0x007FADC0) // CONFLICT: multiple definitions at +0x0
-    // +0x0   uint32_t                 obj0  (evidence: 0x007E97C0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 obj0  (evidence: 0x007E97C0, 0x007EC9F0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 objA  (evidence: 0x007FB560) // CONFLICT: multiple definitions at +0x0
     // +0x4   uint32_t                 field_0x04  (evidence: 0x0049D390, 0x004BA740, 0x006BA780, 0x006BD210) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    meshObj  (evidence: 0x007F8550) // CONFLICT: multiple definitions at +0x4
-    // +0x4   uint32_t                 obj1  (evidence: 0x007E97C0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 obj1  (evidence: 0x007E97C0, 0x007EC9F0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 objB  (evidence: 0x007FB560) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 second  (evidence: 0x007FADC0) // CONFLICT: multiple definitions at +0x4
 };

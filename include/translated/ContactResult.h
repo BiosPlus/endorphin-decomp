@@ -9,9 +9,9 @@
 namespace lifted_layout {
 struct ContactResult_Fields {
     // +0x0   const void*              pair  (evidence: 0x007FB560) // CONFLICT: multiple definitions at +0x0
-    // +0x0   void*                    pair  (evidence: 0x007E97C0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    pair  (evidence: 0x007E97C0, 0x007EC9F0) // CONFLICT: multiple definitions at +0x0
     // +0x4   void*                    contacts  (evidence: 0x007E5D10, 0x007E7A20, 0x007E8530, 0x007FE040) // CONFLICT: multiple definitions at +0x4
-    // +0x4   float                    time  (evidence: 0x007E97C0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   float                    time  (evidence: 0x007E97C0, 0x007EC9F0) // CONFLICT: multiple definitions at +0x4
     // +0x4   float                    timeOfImpact  (evidence: 0x007FB560) // CONFLICT: multiple definitions at +0x4
     // +0xC   int32_t                  contactCount  (evidence: 0x007E5D10, 0x007E7A20, 0x007E8530) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 contactCount  (evidence: 0x007FE040) // CONFLICT: multiple definitions at +0xC
