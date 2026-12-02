@@ -11068,3 +11068,40 @@ extern void* __thiscall fn_00708080(void* self, const char* name, int32_t kind,
     return result;
 }
 } // namespace lift_00708080
+
+// [0x00704C40] sub_00704C40 (148 bytes)
+namespace lift_00704C40 {
+// @name Unknown::ctorInitWithProperties_00704C40
+// @class Unknown
+// @summary Constructor: calls base initializer with args and 0xB5E948, sets vtable to 0x995708, allocates and initializes 0x870-byte subobject at +0xF0, and calls post-init helpers.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0xF0 void* field_0xF0
+
+
+extern void* __thiscall ext_006DC200(void* self, uint32_t arg1, const char* arg2, void* arg3);
+extern void* ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_00703FE0(void* self, void* arg1);
+extern void __thiscall ext_006DCB40(void* self);
+extern void __thiscall ext_007051B0(void* self);
+
+extern int mem_00995708;
+extern int mem_00B5E948;
+
+void* __thiscall fn_00704C40(void* self, uint32_t arg1, const char* arg2) {
+    ext_006DC200(self, arg1, arg2, &mem_00B5E948);
+
+    lift_field<uint32_t>(self, 0x00) = 0x995708u;
+    (void)&mem_00995708;
+
+    void* payload = ext_006A5C62(0x870);
+    void* result = nullptr;
+    if (payload != nullptr) {
+        result = ext_00703FE0(payload, self);
+    }
+    lift_field<void*>(self, 0xF0) = result;
+
+    ext_006DCB40(self);
+    ext_007051B0(self);
+    return self;
+}
+} // namespace lift_00704C40
