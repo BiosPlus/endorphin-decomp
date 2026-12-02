@@ -1967,3 +1967,74 @@ bool __thiscall fn_00872510(void* self, void* cursor) {
     return false;
 }
 } // namespace lift_00872510
+
+// [0x00872070]
+namespace lift_00872070 {
+uint8_t __thiscall ext_00870E90(void* cursor);
+void __thiscall ext_00870EF0(void* cursor);
+void __thiscall ext_00640300(void* self, void* src, uint32_t tail_len);
+void __thiscall ext_00871EA0(void* self, void* cursor);
+bool __thiscall ext_00872510(void* self, void* cursor);
+bool __thiscall ext_00870F40(void* cursor, const char* str);
+void __thiscall ext_00870E40(void* cursor, uint32_t code);
+
+// @name XmlNode::parseContent
+// @class XmlNode
+// @summary Parses XML element content (text, character/entity references, child nodes, and closing tag) until the closing tag is reached or an error is thrown.
+// @field TextCursor +0x08 uint32_t field_0x08
+// @field TextCursor +0x10 uint32_t field_0x10
+// @field TextCursor +0x14 uint32_t field_0x14
+void __thiscall fn_00872070(void* self, void* cursor) {
+    struct TextRange {
+        void* cursor;
+        uint32_t f8;
+        uint32_t f10;
+        uint32_t f14;
+    };
+
+    TextRange range{
+        cursor,
+        lift_field<uint32_t>(cursor, 0x8),
+        lift_field<uint32_t>(cursor, 0x10),
+        lift_field<uint32_t>(cursor, 0x14),
+    };
+
+    for (;;) {
+        int8_t ch = static_cast<int8_t>(ext_00870E90(cursor));
+        switch (ch) {
+        case '\0':
+            ext_00870E40(cursor, 1);
+            return;
+        case '&':
+            ext_00870EF0(cursor);
+            ext_00640300(self, &range, 0);
+            ext_00871EA0(self, cursor);
+            range.f8 = lift_field<uint32_t>(range.cursor, 0x8);
+            range.f10 = lift_field<uint32_t>(range.cursor, 0x10);
+            range.f14 = lift_field<uint32_t>(range.cursor, 0x14);
+            break;
+        case '<':
+            ext_00870EF0(cursor);
+            ext_00640300(self, &range, 0);
+            if (ext_00872510(self, cursor)) {
+                return;
+            }
+            range.f8 = lift_field<uint32_t>(range.cursor, 0x8);
+            range.f10 = lift_field<uint32_t>(range.cursor, 0x10);
+            range.f14 = lift_field<uint32_t>(range.cursor, 0x14);
+            break;
+        case ']':
+            if (ext_00870F40(cursor, "]>")) {
+                ext_00870E40(cursor, 0xf);
+            }
+            break;
+        default:
+            if (ch == '\t' || ch == '\n' || ch == '\r' || ch >= ' ') {
+                break;
+            }
+            ext_00870E40(cursor, 2);
+            return;
+        }
+    }
+}
+} // namespace lift_00872070
