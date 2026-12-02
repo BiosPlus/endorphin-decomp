@@ -9257,3 +9257,23 @@ void __cdecl sub_0086C1D0(const uint8_t* curve, const void* base_pt, void* out_p
     ext_0086EE60(r, base_pt, out_pt, curve);
 }
 } // namespace lift_0086C1D0
+
+// [0x0086C180] sub_0086C180 (79 bytes)
+namespace lift_0086C180 {
+// Known callee 0x0086AFD0: ec_gf2_find_point_from_x (Finds a valid GF(2^158) elliptic curve point from an x-coordinate by incrementing a word until a quadratic root exists, then selects y.)
+extern void ext_0086AFD0(const void* x_in, const void* curve, int16_t word_idx, int16_t y_sel, void* out_pt);
+// Known callee 0x0086C020: ec_gf2_sign_rs_0086C020 (Computes signature components r and s over GF(2^158) from the curve order and a nonce, writing each as five packed dwords.)
+extern void ext_0086C020(const uint8_t* curve, uint32_t* r_out, uint32_t* s_out);
+// Known callee 0x0086EE60: ec_gf2_scalar_mul_naf (Performs elliptic curve scalar multiplication over GF(2^158) using Non-Adjacent Form (NAF) representation.)
+extern void ext_0086EE60(const void* scalar_ptr, const void* base_pt, void* out_pt, const void* curve);
+
+// @name ec_gf2_sign_and_mul_0086C180
+// @summary Derives a GF(2^158) point from x_in, signs with r/s (s written to caller buffer), then multiplies the point by r into out_pt.
+void fn_0086C180(const uint8_t* curve, const void* x_in, void* out_pt, uint32_t* s_out) {
+    uint32_t r[5];     // frame +0x00..+0x13
+    uint32_t pt[10];   // frame +0x14..+0x3B
+    ext_0086AFD0(x_in, curve, 0, 0, pt);
+    ext_0086C020(curve, r, s_out);
+    ext_0086EE60(r, pt, out_pt, curve);
+}
+} // namespace lift_0086C180
