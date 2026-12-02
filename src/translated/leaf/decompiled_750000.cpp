@@ -5837,3 +5837,66 @@ uint8_t fn_0075C840(void* self, void* obj) {
     return 1;
 }
 } // namespace lift_0075C840
+
+// [0x0075D520]
+namespace lift_0075D520 {
+int32_t __thiscall ext_006FD980(void* self, int32_t arg1);
+uint32_t __thiscall ext_006FDD40(void* self, int32_t arg1, int32_t arg2);
+void __thiscall ext_00762070(void* self, uint32_t arg0);
+int32_t __thiscall ext_006D91C0(void* self);
+int32_t __thiscall ext_006FD480(void* self, int32_t arg1);
+uint32_t __thiscall ext_006FD600(void* self, int32_t arg1, int32_t arg2);
+void __thiscall ext_00761720(void* self, uint32_t arg0);
+int32_t __thiscall ext_006CD320(void* self);
+uint32_t __thiscall ext_0070CE90(void* self, int32_t index);
+void __thiscall ext_00762570(void* self, uint32_t arg0);
+int32_t __thiscall ext_0070CF00(void* self);
+int32_t __thiscall ext_0070CF50(void* self, int32_t index, void* obj);
+void* __thiscall ext_006B9D80(void* self, const char* s);
+uint32_t __thiscall ext_0070CF10(void* self, int32_t index);
+void __thiscall ext_00762ED0(void* self, uint32_t arg0, ...);
+uint8_t __thiscall ext_0075D650(void* self, void* obj);
+
+// @name Unknown::serializeAllSections_0075D520
+// @class Unknown
+// @summary Serializes node attributes, joint attributes, joint transforms, transform diffs, and filtered entries for an object.
+uint8_t __thiscall fn_0075D520(void* self, void* arg0) {
+    int32_t count = ext_006FD980(arg0, 0);
+    for (int32_t i = 0; i < count; ++i) {
+        uint32_t val = ext_006FDD40(arg0, i, 0);
+        ext_00762070(self, val);
+        count = ext_006FD980(arg0, 0);
+    }
+
+    int32_t outerCount = ext_006D91C0(arg0);
+    for (int32_t i = 0; i < outerCount; ++i) {
+        int32_t innerCount = ext_006FD480(arg0, i);
+        for (int32_t j = 0; j < innerCount; ++j) {
+            uint32_t val = ext_006FD600(arg0, j, i);
+            ext_00761720(self, val);
+            innerCount = ext_006FD480(arg0, i);
+        }
+        outerCount = ext_006D91C0(arg0);
+    }
+
+    int32_t jointCount = ext_006CD320(arg0);
+    for (int32_t i = 0; i < jointCount; ++i) {
+        uint32_t val = ext_0070CE90(arg0, i);
+        ext_00762570(self, val);
+        jointCount = ext_006CD320(arg0);
+    }
+
+    int32_t diffCount = ext_0070CF00(arg0);
+    for (int32_t i = 0; i < diffCount; ++i) {
+        int32_t entry = ext_0070CF50(arg0, i, arg0);
+        uint8_t strBuf[0x4C];
+        ext_006B9D80(strBuf, reinterpret_cast<const char*>(static_cast<uintptr_t>(entry)));
+        uint32_t idxEntry = ext_0070CF10(arg0, i);
+        ext_00762ED0(self, idxEntry);
+        diffCount = ext_0070CF00(arg0);
+    }
+
+    ext_0075D650(self, arg0);
+    return 1;
+}
+} // namespace lift_0075D520
