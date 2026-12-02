@@ -8329,3 +8329,108 @@ int __cdecl fn_0086CA70(const uint8_t* msg, int msg_len, const void* curve, cons
     return 1;
 }
 } // namespace lift_0086CA70
+
+// [0x00864790]
+namespace lift_00864790 {
+extern uint8_t mem_00AB98B8[];
+extern uint32_t mem_00AB9864;
+extern uint32_t mem_00AB98EC;
+extern uint16_t mem_00BC6679;
+extern uint16_t mem_00BC667B;
+extern uint8_t mem_00BC667D[];
+extern uint8_t mem_00BC6388[];
+extern uint8_t mem_00BC6389;
+extern uint8_t mem_00AC05B8[];
+
+extern int32_t ext_00860670(void);
+extern void ext_00860950(uint8_t, uint16_t, uint16_t, uint16_t, uint8_t);
+extern void ext_0085D530(void*, const void*, uint32_t);
+extern int32_t ext_0085F7E0(void*, int32_t);
+extern int32_t ext_0085FF80(void*, void*, int32_t);
+extern int32_t ext_0085F750(void*, void*);
+extern void ext_0085E720(void*, int32_t, void*);
+extern void ext_0085F700(void*);
+extern uint32_t ext_0085F740(void*);
+
+// @name exchangeNetHaspPacketChecked
+// @summary Validates the request length and flags, copies the payload into the global request buffer, sends it, waits for a matching 62- or 70-byte reply, and maps the reply status code to mem_00AB98EC.
+int32_t fn_00864790(uint16_t a0, uint16_t a1, uint16_t a2, uint8_t a3,
+                    uint16_t a4, uint16_t a5, const uint8_t* a6, uint32_t a7) {
+    mem_00AB98EC = 0;
+
+    if (a5 == 0 || a5 > 0x18) {
+        mem_00AB98EC = 0x17;
+        return 1;
+    }
+    if (a7 == 0 && a4 > 0xf7) {
+        mem_00AB98EC = 0x17;
+        return 0x2b;
+    }
+
+    if (ext_00860670() == 0) {
+        return -270;
+    }
+
+    const uint8_t cl = (a7 != 0) ? 0xf2 : 0x35;
+    ext_00860950(cl, a0, a1, a2, a3);
+
+    mem_00BC6679 = a4;
+    mem_00BC667B = a5;
+    ext_0085D530(mem_00BC667D, a6, static_cast<uint32_t>(a5) * 2u);
+
+    int32_t err = ext_0085F7E0(mem_00AB98B8, 1);
+    if (err != 0) {
+        return err;
+    }
+
+    int32_t matched = 0;
+    uint8_t out_info[16]{};
+    while (matched == 0) {
+        int32_t len = ext_0085FF80(mem_00AB98B8, out_info, 1);
+        if (len == 0) {
+            return -1;
+        }
+        if ((len == 0x3e || len == 0x46) && ext_0085F750(out_info, mem_00AB98B8) != 0) {
+            matched = 1;
+        }
+    }
+
+    if (mem_00AB9864 != 0) {
+        ext_0085E720(mem_00BC6388, 0x3e, mem_00AC05B8);
+    }
+    if (mem_00AB9864 != 0) {
+        ext_0085F700(mem_00BC6388);
+    }
+    ext_0085F740(mem_00BC6388);
+
+    const uint8_t code = mem_00BC6389;
+    mem_00AB98EC = 0;
+    switch (code) {
+        case 0x01: mem_00AB98EC = 0x81; break;
+        case 0x02: mem_00AB98EC = 0x82; break;
+        case 0x03: mem_00AB98EC = 0x83; break;
+        case 0x04: mem_00AB98EC = 0x84; break;
+        case 0x05: mem_00AB98EC = 0x85; break;
+        case 0x06: mem_00AB98EC = 0x86; break;
+        case 0x07: mem_00AB98EC = 0x87; break;
+        case 0x08: mem_00AB98EC = 0x88; break;
+        case 0x09: mem_00AB98EC = 0x89; break;
+        case 0x0a: mem_00AB98EC = 0x8a; break;
+        case 0x0b: mem_00AB98EC = 0x0a; break;
+        case 0x0c: mem_00AB98EC = 0x8c; break;
+        case 0x0d: mem_00AB98EC = 0x8d; break;
+        case 0x0e: mem_00AB98EC = 0x8e; break;
+        case 0x14: mem_00AB98EC = 0x94; break;
+        case 0x18: mem_00AB98EC = 0x98; break;
+        case 0x19: mem_00AB98EC = 0x99; break;
+        case 0x1b: mem_00AB98EC = 0x9b; break;
+        case 0x1c: mem_00AB98EC = 0x9c; break;
+        default: break;
+    }
+
+    if (code == 3 || code == 4) {
+        return 0x2b;
+    }
+    return static_cast<int32_t>(code);
+}
+} // namespace lift_00864790
