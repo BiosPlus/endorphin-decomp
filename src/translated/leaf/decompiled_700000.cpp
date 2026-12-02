@@ -3009,42 +3009,6 @@ extern int32_t __thiscall fn_0070CF50(void* self, int32_t index) {
 }
 } // namespace lift_0070CF50
 
-// [0x0070C860] sub_0070C860 (112 bytes)
-namespace lift_0070C860 {
-// Known callee 0x006B9EC0: Unknown::assignCString_006B9EC0 (Assigns a C string: a null pointer resets via sub_006B9920, otherwise forwards strlen(s) and s to allocAndCopy; always returns this.)
-extern void* __thiscall ext_006B9EC0(void* self, const char* s);
-extern uint32_t mem_00925284;
-extern uint32_t mem_00B5ED40;
-extern uint32_t mem_00B5ED44;
-extern double mem_00B5ED38;
-
-// @name initDefaultsAndClearFlag_0070C860
-// @summary Calls Unknown::assignCString_006B9EC0 on the sub-object at +0xF4 with the literal string at 0x00AABD8C, then clears the byte flag at +0x198.
-// @field Unknown +0xF4 uint8_t field_0xF4
-// @field Unknown +0x198 uint8_t field_0x198
-void __thiscall fn_0070C860(void* self) {
-    uint8_t* obj = static_cast<uint8_t*>(self);
-    void* sub = obj + 0xF4;
-    ext_006B9EC0(sub, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00AABD8Cu)));
-    obj[0x198] = 0;
-}
-
-// [0x0070C890] reachable only via jmp at 0x0070C880 (separate block in the same 112B region)
-// Copies the two dwords at *(mem_00925284) into mem_00B5ED40 / mem_00B5ED44.
-void fn_0070C890() {
-    uint32_t* src = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(mem_00925284));
-    mem_00B5ED40 = src[0];
-    mem_00B5ED44 = src[1];
-}
-
-// [0x0070C8C0] reachable only via jmp at 0x0070C8B0 (separate block in the same 112B region)
-// Stores the negation of the double at *(mem_00925284) into mem_00B5ED38.
-void fn_0070C8C0() {
-    const double* src = reinterpret_cast<const double*>(static_cast<uintptr_t>(mem_00925284));
-    mem_00B5ED38 = -(*src);
-}
-} // namespace lift_0070C860
-
 // [0x00704BF0] sub_00704BF0 (18 bytes)
 namespace lift_00704BF0 {
 // Known callee 0x006E73B0: Unknown::initWithArgs_006E73B0 (Initializes the sub-object at +0x08, stores two constructor arguments at +0x04 and +0x54, runs the reset helper, and returns this.)
@@ -12047,3 +12011,46 @@ extern void __thiscall fn_0070DDB0(void* self, void* arg0, int32_t index) {
     ext_006B9D70(&strA);
 }
 } // namespace lift_0070DDB0
+
+// [0x0070C860]
+namespace lift_0070C860 {
+// @name init_huge_and_reset_0070C860
+// @summary Assigns mem_00AABD8C string to self+0xf4 via ext_006B9EC0 and clears byte at self+0x198; copies _HUGE dwords to mem_00B5ED40/44 and -_HUGE to mem_00B5ED38.
+// @field unknown +0xf4 char* field_0xf4
+// @field unknown +0x198 uint8_t field_0x198
+
+
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+
+extern const char mem_00AABD8C[];
+extern uint32_t mem_00925284;   // .rdata pointer to MSVCR80!_HUGE
+extern uint32_t mem_00B5ED40;
+extern uint32_t mem_00B5ED44;
+extern double   mem_00B5ED38;
+
+static inline const uint8_t* huge_ptr() {
+    return reinterpret_cast<const uint8_t*>(static_cast<uintptr_t>(mem_00925284));
+}
+
+void __thiscall fn_0070C860(void* self) {
+    ext_006B9EC0(&lift_field<uint8_t>(self, 0xf4), mem_00AABD8C);
+    lift_field<uint8_t>(self, 0x198) = 0;
+}
+
+// 0x0070C880 -> 0x0070C890: copy the two dwords of _HUGE into mem_00B5ED40 / mem_00B5ED44
+void fn_0070C880() {
+    const uint8_t* p = huge_ptr();
+    uint32_t lo, hi;
+    std::memcpy(&lo, p, 4);
+    std::memcpy(&hi, p + 4, 4);
+    mem_00B5ED40 = lo;
+    mem_00B5ED44 = hi;
+}
+
+// 0x0070C8B0 -> 0x0070C8C0: mem_00B5ED38 = -(*(double*)_HUGE)
+void fn_0070C8B0() {
+    double v;
+    std::memcpy(&v, huge_ptr(), sizeof v);
+    mem_00B5ED38 = -v;
+}
+} // namespace lift_0070C860
