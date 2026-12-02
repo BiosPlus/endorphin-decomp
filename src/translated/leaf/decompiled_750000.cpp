@@ -7503,3 +7503,91 @@ uint8_t __thiscall fn_0075D230(void* self, void* arg1) {
     return 1;
 }
 } // namespace lift_0075D230
+
+// [0x0075CFE0]
+namespace lift_0075CFE0 {
+// @name Unknown::serializeNode_0075CFE0
+// @class Unknown
+// @summary Dispatches serialization of a node's child object based on its vtable type ID and a capability byte.
+// @field Unknown +0xB4 void* field_0xB4
+
+extern int32_t __fastcall ext_006C3030(void* self);
+extern uint8_t __fastcall ext_0072CF10(void* self, int edx_unused, int index);
+extern void __thiscall ext_00760490(void* self, void* arg);
+extern bool __thiscall ext_00760700(void* self, void* other);
+extern bool __thiscall ext_00760CD0(void* self, void* other);
+extern void* __fastcall ext_006C3040(void* self);
+extern uint8_t __thiscall ext_0075DB50(void* self, uint32_t arg0);
+extern uint8_t __thiscall ext_0075DC70(void* self, void* arg);
+extern void __thiscall ext_0075E260(void* self, void* arg, uint32_t flag);
+extern bool __thiscall ext_0075F4A0(void* self, void* arg);
+extern uint8_t __thiscall ext_0075F580(void* self, void* arg);
+extern bool __thiscall ext_007611C0(void* self, void* arg);
+extern bool __thiscall ext_0075E200(void* self, uint32_t arg);
+
+using VtableSlot0Fn = int32_t(__thiscall*)(void*);
+
+extern uint8_t __thiscall fn_0075CFE0(void* self, void* arg) {
+    if (ext_006C3030(arg) == 0) {
+        ext_0075DB50(self, 0);
+        return 1;
+    }
+
+    bool allow_geometry = ext_0072CF10(lift_field<void*>(self, 0xB4), 0, 0) != 0;
+    void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006C3030(arg))));
+    void** vtable = *reinterpret_cast<void***>(obj);
+    int32_t kind = reinterpret_cast<VtableSlot0Fn>(vtable[0])(obj);
+
+    switch (kind) {
+        case 1:
+            ext_0075DB50(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006C3040(arg))));
+            break;
+        case 2:
+            ext_0075DC70(self, arg);
+            break;
+        case 3:
+            ext_007611C0(self, reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006C3030(arg)))));
+            break;
+        case 4:
+            if (allow_geometry) {
+                ext_00760490(self, reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006C3030(arg)))));
+            } else {
+                ext_0075DB50(self, 0);
+            }
+            break;
+        case 5:
+            if (allow_geometry) {
+                ext_00760700(self, reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006C3030(arg)))));
+            } else {
+                ext_0075DB50(self, 0);
+            }
+            break;
+        case 6:
+            if (allow_geometry) {
+                ext_00760CD0(self, reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006C3030(arg)))));
+            } else {
+                ext_0075DB50(self, 0);
+            }
+            break;
+        case 7:
+            ext_0075E260(self, reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006C3030(arg)))), 0);
+            break;
+        case 8:
+            ext_0075F4A0(self, reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006C3030(arg)))));
+            break;
+        case 9:
+            ext_0075F580(self, reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006C3030(arg)))));
+            break;
+        case 10:
+            ext_0075E200(self, static_cast<uint32_t>(ext_006C3030(arg)));
+            break;
+        default:
+            if (!allow_geometry) {
+                ext_0075DB50(self, 0);
+            }
+            break;
+    }
+
+    return 1;
+}
+} // namespace lift_0075CFE0
