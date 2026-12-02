@@ -7924,3 +7924,147 @@ extern uint32_t __thiscall fn_006E57B0(
     return 0;
 }
 } // namespace lift_006E57B0
+
+// [0x006E5EE0]
+namespace lift_006E5EE0 {
+// @name readAndPopulateNode
+// @summary Reads a node name from the stream, looks up or allocates the node in the parent, populates it, and links its prototype.
+// @field Node +0x14 void* field_0x14
+// @field Node +0x38 uint32_t field_0x38
+// @field Node +0x58 int32_t field_0x58
+
+
+bool __thiscall ext_00726770(void* self, uint32_t key);
+const char* __thiscall ext_00726A40(void* self);
+void* __thiscall ext_006B9D80(void* ecx, const char* s);
+int32_t __fastcall ext_006B99C0(void* self);
+int32_t __fastcall ext_006E7460(void* self);
+void __thiscall ext_00726840(void* self);
+void* __cdecl ext_006A5C62(uint32_t size);
+void* __thiscall ext_006DDF00(void* self, const char* arg1, const char* arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5);
+void* __cdecl ext_006E5EE0(void* arg1, void* arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5);
+void __thiscall ext_006B9D70(void* self);
+void __thiscall ext_006E5A60(void* self, void* arg1, uint32_t arg3, uint32_t arg4, uint32_t arg5);
+int32_t __fastcall ext_006DECD0(void* self);
+void __fastcall ext_006DECE0(void* self, int edx_unused, int32_t value);
+void __thiscall ext_006DE3F0(void* self, void* newObj);
+
+extern uint32_t mem_00AAC100;
+extern uint32_t mem_00AAC104;
+extern uint32_t mem_00AAC108;
+extern char* (__cdecl* mem_009252DC)(const char*, int);
+
+extern void* __cdecl fn_006E5EE0(void* arg1, void* arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5) {
+    if (!ext_00726770(arg1, 0x00AA9470u)) {
+        return nullptr;
+    }
+
+    uint8_t local_str[0x4C];
+    const char* name = ext_00726A40(arg1);
+    ext_006B9D80(local_str, name);
+
+    void* node = nullptr;
+
+    if (arg2 != nullptr) {
+        if (ext_006B99C0(local_str) == 1) {
+            const char* s = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(local_str)));
+            char ch = s[0];
+            uint32_t key = 0;
+            bool matched = true;
+            if (ch == 'R') {
+                key = mem_00AAC108;
+            } else if (ch == 'S') {
+                key = mem_00AAC104;
+            } else if (ch == 'T') {
+                key = mem_00AAC100;
+            } else {
+                matched = false;
+            }
+            if (matched) {
+                using Fn20 = void* (__thiscall*)(void*, uint32_t);
+                void** vtbl = *reinterpret_cast<void***>(arg2);
+                node = reinterpret_cast<Fn20>(vtbl[0x20 / 4])(arg2, key);
+            }
+        }
+
+        if (node == nullptr) {
+            using Fn28 = void* (__thiscall*)(void*, const char*);
+            using Fn18 = void* (__thiscall*)(void*, void*);
+            void** vtbl = *reinterpret_cast<void***>(arg2);
+            const char* s = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(local_str)));
+            void* tmp = reinterpret_cast<Fn28>(vtbl[0x28 / 4])(arg2, s);
+            node = reinterpret_cast<Fn18>(vtbl[0x18 / 4])(arg2, tmp);
+        }
+
+        if (node == nullptr) {
+            char buf[0x400];
+            const char* s = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(local_str)));
+            std::strcpy(buf, s);
+            char* paren = mem_009252DC(buf + 4, '(');
+            if (paren != nullptr) {
+                if (paren[-1] == ' ') {
+                    paren--;
+                    if (paren[-1] == ' ') {
+                        paren--;
+                    }
+                }
+                *paren = '\0';
+                using Fn28 = void* (__thiscall*)(void*, const char*);
+                using Fn18 = void* (__thiscall*)(void*, void*);
+                void** vtbl = *reinterpret_cast<void***>(arg2);
+                void* tmp = reinterpret_cast<Fn28>(vtbl[0x28 / 4])(arg2, buf);
+                node = reinterpret_cast<Fn18>(vtbl[0x18 / 4])(arg2, tmp);
+            }
+        }
+
+        if (node == nullptr && lift_field<uint32_t>(arg2, 0x38) != 0) {
+            ext_00726840(arg1);
+            void* res = ext_006E5EE0(arg1, arg2, arg3, arg4, 0);
+            ext_006B9D70(local_str);
+            return res;
+        }
+    }
+
+    if (node == nullptr) {
+        if ((arg4 & 0xFFu) != 0) {
+            void* obj = ext_006A5C62(0xA0);
+            if (obj != nullptr) {
+                const char* s1 = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(local_str)));
+                const char* s2 = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(local_str)));
+                obj = ext_006DDF00(obj, s1, s2, 0, 0, 0);
+            }
+            node = obj;
+            if (arg2 != nullptr) {
+                using Fn08 = void (__thiscall*)(void*, void*);
+                void** vtbl = *reinterpret_cast<void***>(arg2);
+                reinterpret_cast<Fn08>(vtbl[0x08 / 4])(arg2, node);
+            }
+        } else {
+            ext_00726840(arg1);
+            void* res = ext_006E5EE0(arg1, arg2, arg3, 0, 0);
+            ext_006B9D70(local_str);
+            return res;
+        }
+    }
+
+    ext_006E5A60(node, arg1, arg3, arg4, arg5);
+    ext_00726840(arg1);
+
+    if (lift_field<int32_t>(node, 0x58) >= 1 && arg2 != nullptr) {
+        void* protoParent = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006DECD0(arg2)));
+        using Fn28 = void* (__thiscall*)(void*, const char*);
+        using Fn18 = void* (__thiscall*)(void*, void*);
+        void** vtbl = *reinterpret_cast<void***>(protoParent);
+        const char* s = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(local_str)));
+        void* tmp = reinterpret_cast<Fn28>(vtbl[0x28 / 4])(protoParent, s);
+        void* proto = reinterpret_cast<Fn18>(vtbl[0x18 / 4])(protoParent, tmp);
+        if (proto != nullptr) {
+            ext_006DECE0(node, 0, static_cast<int32_t>(reinterpret_cast<uintptr_t>(proto)));
+            ext_006DE3F0(node, lift_field<void*>(proto, 0x14));
+        }
+    }
+
+    ext_006B9D70(local_str);
+    return node;
+}
+} // namespace lift_006E5EE0
