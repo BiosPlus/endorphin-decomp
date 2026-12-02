@@ -61,6 +61,7 @@ extern void fn_0043CB80(uint32_t arg1, uint32_t arg2) {
 }
 } // namespace lift_0043CB80
 #include <utility>
+#include <chrono>
 
 // [0x00434E30] sub_00434E30 (11 bytes)
 namespace lift_00434E30 {
@@ -15017,3 +15018,80 @@ void __thiscall fn_00434190(void* self) {
     ext_00409810(lift_field<void*>(self, 0xe0));
 }
 } // namespace lift_00434190
+
+// [0x00436800]
+namespace lift_00436800 {
+extern uint8_t* ext_00435D00(void* os, const char* str);
+extern void* ext_006A5EDE(void);
+extern void ext_006A60D6(void);
+extern void ext_00440620(void* self);
+extern void* ext_006788E0(void);
+extern void ext_0040BF20(void);
+
+extern uintptr_t mem_00924E90;
+extern uintptr_t mem_00924FA0;
+extern uintptr_t mem_00924E98;
+extern uintptr_t mem_00924E4C;
+extern uintptr_t mem_00924E50;
+extern uintptr_t mem_00924E54;
+extern uintptr_t mem_00924E94;
+extern uintptr_t mem_00924FF4;
+extern uintptr_t mem_00924E58;
+
+// @name benchmarkTimelinePaint
+// @summary Benchmarks TimelineView::OnPaint over 1000 iterations using RDTSC and logs the elapsed time to std::cout.
+// @field BenchmarkTarget +0x108 void* timelineView
+void __thiscall fn_00436800(void* self) {
+    using endl_fn = void* (__cdecl*)(void*);
+    using ostream_manip_fn = void* (__thiscall*)(void*, endl_fn);
+    using ostream_double_fn = void* (__thiscall*)(void*, double);
+    using ostringstream_ctor_fn = void* (__thiscall*)(void*, int, int);
+    using ostringstream_str_fn = void* (__thiscall*)(void*, void*);
+    using ostringstream_dtor_fn = void (__thiscall*)(void*);
+    using string_dtor_fn = void (__thiscall*)(void*);
+    using ostream_string_fn = void* (__cdecl*)(void*, void*);
+
+    void* cout_obj = reinterpret_cast<void*>(mem_00924FA0);
+    endl_fn endl_ptr = reinterpret_cast<endl_fn>(mem_00924E90);
+    ostream_manip_fn op_manip = reinterpret_cast<ostream_manip_fn>(mem_00924E98);
+
+    uint8_t* os = ext_00435D00(cout_obj, reinterpret_cast<const char*>(0x0092FB30));
+    op_manip(os, endl_ptr);
+
+    void* app_state = ext_006A5EDE();
+    (void)lift_field<void*>(app_state, 0x4);
+    ext_006A60D6();
+
+    uint64_t start_tsc = static_cast<uint64_t>(std::chrono::steady_clock::now().time_since_epoch().count());
+    for (int i = 0; i < 1000; ++i) {
+        void* timeline_view = lift_field<void*>(self, 0x108);
+        ext_00440620(timeline_view);
+    }
+    uint64_t end_tsc = static_cast<uint64_t>(std::chrono::steady_clock::now().time_since_epoch().count());
+
+    uint8_t oss_buf[0x80]{};
+    reinterpret_cast<ostringstream_ctor_fn>(mem_00924E4C)(oss_buf, 2, 1);
+
+    void* timer_obj = ext_006788E0();
+    uint32_t freq_lo = lift_field<uint32_t>(timer_obj, 0x8);
+    uint32_t freq_hi = lift_field<uint32_t>(timer_obj, 0xC);
+    uint64_t freq = (static_cast<uint64_t>(freq_hi) << 32) | freq_lo;
+
+    double elapsed = static_cast<double>(end_tsc - start_tsc) / static_cast<double>(freq);
+
+    uint8_t* oss_os = ext_00435D00(oss_buf, reinterpret_cast<const char*>(0x0092FB08));
+    void* oss_after_dbl = reinterpret_cast<ostream_double_fn>(mem_00924E50)(oss_os, elapsed);
+    uint8_t* oss_after_str = ext_00435D00(oss_after_dbl, reinterpret_cast<const char*>(0x0092FB2C));
+    op_manip(oss_after_str, endl_ptr);
+
+    uint8_t str_buf[0x20]{};
+    void* str_ptr = reinterpret_cast<ostringstream_str_fn>(mem_00924E54)(oss_buf, str_buf);
+    void* cout_after_str = reinterpret_cast<ostream_string_fn>(mem_00924E94)(cout_obj, str_ptr);
+    op_manip(cout_after_str, endl_ptr);
+
+    reinterpret_cast<string_dtor_fn>(mem_00924FF4)(str_buf);
+    reinterpret_cast<ostringstream_dtor_fn>(mem_00924E58)(oss_buf);
+
+    ext_0040BF20();
+}
+} // namespace lift_00436800
