@@ -10564,3 +10564,128 @@ tail:
     (void)ext_0067AEB0(static_cast<uint8_t*>(self) + 0x160, lift_field<INT>(self, 0x14c));
 }
 } // namespace lift_00473940
+
+// [0x0047A040]
+namespace lift_0047A040 {
+// @name sub_0047A040
+// @summary Allocates and initializes an object from a named-entry record, resolves its file paths and optional child hierarchy, and registers it.
+// @field Self +0x18 uint8_t field_0x18
+// @field Self +0x558 void* field_0x558
+// @field Arg0 +0x50 int32_t field_0x50
+// @field Arg0 +0x5c int32_t field_0x5c
+// @field Obj +0x04 uint8_t field_0x04
+// @field Obj +0x474 std::string field_0x474
+// @field Obj +0x490 std::string field_0x490
+
+
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_005A9110(void* self);
+extern void* __thiscall ext_0063EFE0(void* self, uint32_t name);
+extern void __cdecl ext_004275E0(void* dst, void* obj);
+extern uint32_t __thiscall ext_0063F530(void* self, uint32_t name, uint32_t a1, uint32_t a2);
+extern void* __cdecl ext_006690D0();
+extern void* __thiscall ext_00668150(void* self, int32_t index, const void* key);
+extern void* __thiscall ext_00667F10(void* self, const void* key);
+extern void* __cdecl ext_00668EF0();
+extern void* __thiscall ext_00669370(void* self, void* out_str, const void* base_path);
+extern void __cdecl ext_0046C0A0(void* item, float* out_val);
+extern void __thiscall ext_005A2DC0(void* self);
+extern void* __thiscall ext_0045DFB0(void* self, uint32_t name);
+extern void __thiscall ext_00589D40(void* self, void* arg);
+extern void __thiscall ext_005A7FA0(void* self, void* arg0, uint8_t flag);
+extern void* __thiscall ext_004796D0(void* self, std::string arg_str, void* out);
+
+extern uint32_t mem_00A9F6C8;
+extern uint32_t mem_00A9F288;
+extern uint32_t mem_00A9ED98;
+extern uint32_t mem_00A9F8E8;
+extern uint32_t mem_00A9EDAC;
+extern uint32_t mem_00A9F838;
+extern float mem_0093C188;
+extern const char mem_0092FABC[];
+extern const char mem_00928B5D[];
+extern const char mem_0093C170[];
+extern uint32_t mem_00924FDC;
+extern uint32_t mem_00924FE0;
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FE8;
+extern uint32_t mem_00924FEC;
+extern uint32_t mem_00924FF4;
+
+static inline bool is_sentinel_0047A040(uint32_t v) {
+    return v == 0x00B53A34u || v == 0x00B53B30u || v == 0x00B53AB0u ||
+           v == 0x00B53A70u || v == 0x00B53AF0u;
+}
+
+void __thiscall fn_0047A040(void* self, void* arg0, int32_t arg1) {
+    (void)mem_00924FDC; (void)mem_00924FE0; (void)mem_00924FE4;
+    (void)mem_00924FE8; (void)mem_00924FEC; (void)mem_00924FF4;
+
+    void* raw = ext_006A5C62(0x65c);
+    void* obj = raw ? ext_005A9110(raw) : nullptr;
+
+    std::string str1;
+    ext_004275E0(&str1, ext_0063EFE0(arg0, mem_00A9F6C8));
+    lift_field<std::string>(obj, 0x474) = str1;
+
+    uint32_t res = ext_0063F530(arg0, mem_00A9F288, 0, 1);
+    bool fallback = true;
+
+    if (is_sentinel_0047A040(res)) {
+        uint32_t item = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_0063EFE0(arg0, mem_00A9F6C8)));
+        if (!is_sentinel_0047A040(item)) {
+            std::string key1(reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9ED98)));
+            void* entry = ext_00667F10(ext_00668150(ext_006690D0(), 0, &key1), &str1);
+            if (!entry) {
+                std::string key2(mem_0092FABC);
+                entry = ext_00667F10(ext_00668150(ext_00668EF0(), 1, &key2), &str1);
+            }
+            if (entry) {
+                fallback = false;
+                std::string base1(mem_00928B5D);
+                std::string resolved1;
+                ext_00669370(entry, &resolved1, &base1);
+                using VFunc1C = void (__thiscall*)(void*, void*);
+                (*reinterpret_cast<VFunc1C**>(obj))[7](obj, &resolved1);
+
+                std::string base2(mem_00928B5D);
+                std::string resolved2;
+                ext_00669370(entry, &resolved2, &base2);
+                lift_field<std::string>(obj, 0x490) = resolved2;
+
+                float val = 0.0f;
+                ext_0046C0A0(ext_0063EFE0(arg0, mem_00A9F8E8), &val);
+                if (val >= mem_0093C188) {
+                    ext_005A2DC0(obj);
+                    ext_00589D40(&lift_field<uint8_t>(obj, 0x04), ext_0045DFB0(arg0, mem_00A9EDAC));
+                }
+            }
+        }
+    }
+
+    if (fallback) {
+        ext_005A7FA0(obj, arg0, arg1 >= 4 ? 1 : 0);
+    }
+
+    if (!str1.empty()) {
+        std::string str2;
+        ext_004275E0(&str2, ext_0063EFE0(arg0, mem_00A9F838));
+        void* sub = &lift_field<uint8_t>(obj, 0x04);
+        using VFunc5C = void (__thiscall*)(void*, void*);
+        (*reinterpret_cast<VFunc5C**>(sub))[0x5c / 4](sub, &str2);
+    }
+
+    void* sub = &lift_field<uint8_t>(obj, 0x04);
+    using VFunc24 = std::string* (__thiscall*)(void*);
+    std::string str_copy(*(*reinterpret_cast<VFunc24**>(sub))[0x24 / 4](sub));
+    ext_004796D0(&lift_field<uint8_t>(self, 0x18), str_copy, obj);
+
+    void* listener = lift_field<void*>(self, 0x558);
+    if (listener) {
+        std::string s(mem_0093C170);
+        int32_t diff = lift_field<int32_t>(arg0, 0x5c) - lift_field<int32_t>(arg0, 0x50);
+        using VFunc10 = void (__thiscall*)(void*, int32_t, void*);
+        (*reinterpret_cast<VFunc10**>(listener))[0x10 / 4](listener, diff, &s);
+    }
+}
+} // namespace lift_0047A040

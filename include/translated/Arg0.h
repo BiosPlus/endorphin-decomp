@@ -16,5 +16,7 @@ struct Arg0_Fields {
     // +0x8   float                    field_0x08  (evidence: 0x007CDDE0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 field_0x08  (evidence: 0x00433080, 0x007CD110) // CONFLICT: multiple definitions at +0x8
     // +0xC   const std::int16_t*      samples  (evidence: 0x007BC160)
+    // +0x50  int32_t                  field_0x50  (evidence: 0x0047A040)
+    // +0x5C  int32_t                  field_0x5c  (evidence: 0x0047A040)
 };
 } // namespace lifted_layout

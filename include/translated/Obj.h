@@ -28,6 +28,7 @@ struct Obj_Fields {
     // +0x4   std::string              field_0x04  (evidence: 0x005541F0) // CONFLICT: multiple definitions at +0x4
     // +0x4   std_string               field_0x04  (evidence: 0x005DC730) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 field_0x04  (evidence: 0x00524540, 0x00524610, 0x0052F7D0, 0x00595B70, 0x00661B50, 0x0069C220, 0x0077F9E0, 0x007C8490, 0x007CAF70) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t                  field_0x04  (evidence: 0x0047A040) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t[1]               field_0x04  (evidence: 0x00566F70) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    field_0x04  (evidence: 0x0046C120, 0x004ECB40) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 id  (evidence: 0x00687150) // CONFLICT: multiple definitions at +0x4
@@ -232,6 +233,8 @@ struct Obj_Fields {
     // +0x414 void*                    objectMap  (evidence: 0x00556020)
     // +0x42C uint8_t                  inlineTreeCtx  (evidence: 0x00556020)
     // +0x438 void*                    treeCtxPtr  (evidence: 0x00556020)
+    // +0x474 std::string              field_0x474  (evidence: 0x0047A040)
+    // +0x490 std::string              field_0x490  (evidence: 0x0047A040)
     // +0x598 void*                    treeMapLookup  (evidence: 0x005A63F0)
     // +0x650 void*                    treeContainer  (evidence: 0x005A63F0)
     // +0x654 void*                    treeHead  (evidence: 0x005A63F0)
